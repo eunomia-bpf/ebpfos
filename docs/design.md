@@ -73,9 +73,12 @@ only the coordination edges they actually require.
 
 Linux initially supplies every implementation and the unmodified application
 ABI. Adapters progressively register Linux objects in the stable registry. eBPF
-components then take ownership of real operations. The irreducible native
-nucleus retains machine control, verifier/runtime integrity, capabilities, and
-epoch switching.
+components then take ownership of real operations. Linux C also initially
+implements machine control, verification, capabilities, and epoch switching,
+but those facilities are self-eliminating migration scaffolding. The terminal
+machine substrate is generated or verified non-C code and exposes only the
+minimal hardware and component-execution primitives described in
+[`zero-c-architecture.md`](zero-c-architecture.md).
 
 ## First vertical slice
 
