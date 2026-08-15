@@ -35,14 +35,22 @@ preserves the application's global observable trace.
 
 eBPFOS boots an ordinary Linux ABI and progressively moves live objects from
 Linux implementations to verified eBPF component graphs. Linux begins as the
-compatibility implementation and rollback provider. A small native nucleus
-retains irreducible machine responsibilities: exceptions, MMU/TLB control,
-interrupts, DMA/IOMMU mediation, capability enforcement, verification, and the
-atomic epoch switch. Syscalls, VFS, networking, storage, memory policy,
-scheduling, security, and drivers become adapters to the same object and
-component model rather than independent extension frameworks. A later handoff
-may reclaim the now-unreachable Linux implementation while applications keep
-their identities and state.
+compatibility implementation and rollback provider, but it is not the terminal
+host. Syscalls, VFS, networking, storage, memory policy, scheduling, security,
+and drivers become adapters to the same object and component model rather than
+independent extension frameworks. Each adapter has a death certificate:
+retirement is complete only after its control flow, authoritative state,
+allocation ownership, and capability or hardware authority have transferred,
+so that its C text and data can be reclaimed while applications keep their
+identities and state.
+
+The prototype initially implements replacement and machine mediation in Linux
+C so that the handoff can start on commodity hardware. This code is explicitly
+self-eliminating scaffolding. The terminal system has zero reachable Linux C:
+all OS policy and object semantics are eBPF components, while the unavoidable
+bootstrap cycle (first instruction, exception entry, MMU transition, verifier
+and component dispatch) is a minimal machine-generated or machine-verified
+non-C substrate rather than a smaller C kernel.
 
 ### Intended contributions
 
@@ -60,11 +68,22 @@ their identities and state.
 
 ### Scope
 
-The target is all replaceable OS logic, not a promise that hardware bootstrap
-and the trusted runtime recursively implement themselves in eBPF. Unmodified
-Linux applications retain the Linux UAPI. The research asks whether the
-implementation behind that UAPI can leave Linux completely for a declared
-workload while only a small, stable machine and verification nucleus remains.
+The target is zero reachable native Linux C, not merely zero calls on selected
+hot paths. Unmodified Linux applications retain the Linux UAPI while every OS
+object implementation, policy, and service migrates into the component graph.
+eBPF cannot execute before an instruction engine exists, so the literal
+self-reference is broken by a minimal non-C machine substrate. That substrate
+is not allowed to grow into a hidden kernel: it provides only hardware entry,
+verification, capability mediation, and component execution primitives, and is
+generated or verified independently of Linux.
+
+Component authors normally write restricted C or Rust and use LLVM's existing
+BPF backend. A component-aware frontend adds contracts, abstract-state schema,
+effects, capabilities, and migration metadata before ordinary BPF code
+generation. Raw or inline assembly is an exceptional leaf case: a
+ReverseSim/NativeBPF-style path may supply a verifier-facing semantics for an
+instruction unavailable in eBPF, but that leaf remains subordinate to the same
+typed component boundary and cannot become a general native-code escape hatch.
 
 ### Provisional research questions
 
