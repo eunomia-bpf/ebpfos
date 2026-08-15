@@ -47,3 +47,11 @@ eBPF 是必要的吗, 目前来看?
 ---
 
 把我给的原始指令记录下来了吗?
+
+---
+
+然后把东西搬进来, 去迭代继续实现这个 idea; 也需要 fork 一个 ebpfos-linux 的 kernel tree, 作为 submodule, ebpfos 目标类似 wasm componet model, 把整个 OS 变成动态可组合可替换的, 把整个 OS 都替换成 eBPF, 不是只是 xxx ext 而是全部都替换, 这样原先的 linux 就是 bootloader, 启动之后边跑边换成一个从 0 开始的新系统, 应用还能继续跑, 底下的 kernel 已经动态迭代到最合适的形态. 演化裁剪到你要有一个漂亮的数学模型, 而不是从 schedext 那样的渐进, 从文件系统, kernel driver, 到各种策略到 sys call都要能替换. 你从 research 和真正的生产环境的优势思考一下, 如何才能最快速度, 最少 enginner effort, 最 smart 的实现这个问题, 做到一个看起来不可能的科幻的事情? 最好能更 cracy 一点. 不需要严格按照 research skills, 你要尽可能按照内核上游的标准做这个事情. “Linux 最终零原生 C” 是终局目标, 不要走弯路. 可以逐步迁移, 你可以开始的时候原始 linux 是 botloader 后面逐步切换. 你可以优先用 grok, kimi, opencode glm 5.2/5.3 作为 subagent, 先做设计, 然后逐步迭代实现. 做一步 commit push 一步
+
+---
+
+你点名的 Grok/Kimi/GLM 当前不在这个工作区可选的 subagent 模型列表里. 记住, 用命令行工具调用
