@@ -1,0 +1,9 @@
+/.build/
+/results/
+*.o
+*.a
+*.so
+*.aux
+*.log
+*.out
+*.pdf

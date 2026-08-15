@@ -1,0 +1,197 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\newcommand{\system}{eBPFOS}
+\newcommand{\placeholder}[1]{\textbf{[RESULT PLACEHOLDER: #1]}}
+
+\title{eBPFOS: Evolving a Running Operating System Without Restarting Its Applications}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Operating-system implementations still have machine-length lifetimes: even
+live patching and safe extensions preserve the kernel that owns each live
+object. \system{} separates object lifetime from implementation lifetime.
+Files, sockets, tasks, address spaces, and device queues retain stable typed
+capabilities and abstract state while verified components replace their
+implementations. A small native nucleus is designed to check authority and
+contracts, migrate state, linearize in-flight calls at an epoch boundary, and
+roll back failed replacements. Linux supplies the initial implementation and
+unmodified application ABI, then progressively leaves each workload path. We
+target a formalization of local replacement as trace refinement with
+abstract-state preservation and authority non-amplification, including
+composition across an OS graph. The current KVM artifact establishes bootstrap
+dispatch and a bounded custom-object dependency test; real Linux-object
+replacement remains under implementation.
+\placeholder{Summarize continuity, retired-Linux-path, overhead, and recovery
+results after the final evaluation.}
+\end{abstract}
+
+\section{Introduction}
+
+Cloud services change implementation continuously, but a running operating
+system remains largely immutable. Reboots replace the whole machine state;
+live patching changes code while preserving its architecture; extension
+frameworks replace selected policies while the host kernel continues to own
+objects and mechanisms. None lets an open file, established connection, or
+running task outlive the operating-system implementation beneath it.
+
+This limitation is not merely operational. It prevents kernels from adapting
+their architecture to a workload, makes broad redesign incompatible with
+deployed applications, and turns every cross-subsystem change into a new
+kernel. We ask whether Linux can instead be the bootstrap implementation of a
+system that replaces itself while applications continue to run.
+
+Our principle is simple: object identity and abstract state persist;
+implementations may die. Every live OS object is addressed by a stable typed
+capability. Its current implementation realizes an abstract state machine. A
+replacement supplies a state transformer, uses no additional authority, and
+refines the contract's visible traces. The runtime shadows the candidate,
+captures concurrent state changes, atomically changes the object's epoch, and
+retains the previous implementation until validation commits.
+
+\system{} applies this principle to commodity Linux. Linux initially provides
+the application ABI and every implementation. Compatibility adapters register
+Linux objects with a common component runtime; verified eBPF components then
+take over real operations. The end state for a workload is not ``more hooks''
+but zero execution in retired Linux providers. A small native nucleus retains
+hardware control, capability enforcement, verification, and epoch switching.
+
+The completed paper must make four contributions. First, it gives a
+compositional model for live OS replacement covering types, state, authority,
+concurrency, and failure.
+Second, it builds a common per-object runtime that spans OS subsystems rather
+than defining another policy-specific extension API. Third, it demonstrates
+progressive replacement beneath unmodified applications on a modified Linux
+kernel in KVM. Fourth, it evaluates continuity, correctness, performance,
+recovery, engineering effort, and the disappearance of Linux implementation
+paths on real workloads.
+
+\section{Problem and Goal}
+
+The application UAPI names durable resources through process IDs, file
+descriptors, virtual addresses, and other handles. Conventional kernels bind
+those logical identities to hidden implementation state and code. Safe
+replacement therefore requires more than atomic function-pointer update: it
+must preserve the resource's meaning, pending operations, access rights, and
+failure behavior under concurrency.
+
+Our goal is to let a declared workload continue while all replaceable logic on
+its paths moves out of Linux. We do not recursively implement the verifier or
+machine-control nucleus in the language it hosts. Instead, we minimize and
+stabilize that nucleus in the same sense that a component engine remains while
+its components change.
+
+\section{Replacement Model}
+
+A contract is $C=(I,O,A,\rightarrow,Inv,Cap)$: typed calls and results, abstract
+state, allowed transitions, invariants, and required authority. A concrete
+implementation is $M=(X,\delta,\alpha)$, where $\alpha:X\rightarrow A$ maps
+implementation state to the contract state.
+
+The running system is $K=(G,H,Q,\rho,e)$: a typed component graph, stable object
+routing, uniquely sequenced in-flight calls, capability ownership, and an
+epoch. Replacing $M$ by $M'$ with migration $\mu:X\rightarrow X'$ requires
+
+\begin{equation}
+  \alpha_M(x)=\alpha_{M'}(\mu(x)), \qquad Cap(M')\subseteq Cap(M),
+\end{equation}
+
+contract-compatible boundaries, per-call epoch linearizability, and trace
+refinement. Under assume/guarantee compatibility at graph edges, these local
+obligations imply preservation of the application's global observable trace.
+\placeholder{State the mechanized theorem and proof scope.}
+
+For workload distribution $W$, we measure residual Linux dependence as
+
+\begin{equation}
+D_L(K,W)=E_{\tau\sim W}[\text{retired Linux-provider calls per operation}].
+\end{equation}
+
+System evolution minimizes latency, energy, risk, and $D_L$ subject to semantic
+and service-level constraints.
+
+\section{Design}
+
+Each object record contains a stable identity, contract, rights, current epoch,
+versioned state, and implementation route. Components import only typed
+capabilities; raw Linux pointers never cross the stable boundary. Linux
+subsystem hooks are generated compatibility adapters that resolve native
+objects to these records.
+
+A replacement transaction loads and verifies a candidate, checks type and
+authority compatibility, runs it in shadow mode, migrates bulk state, captures
+concurrent deltas, validates invariants, changes routing at one linearization
+point, drains old calls, and commits or rolls back. Coupled objects participate
+in one transaction only when a named invariant requires it.
+
+The nucleus owns exceptions, MMU and TLB control, interrupt and DMA mediation,
+capability enforcement, verification, epoch routing, and failure containment.
+Everything else is a component candidate. Linux starts as the universal
+provider and rollback implementation; once a provider is unreachable for the
+declared workload, a later live handoff can reclaim it.
+
+\section{Implementation}
+
+Our x86-64 prototype starts from Linux 7.1.8 and uses the in-kernel eBPF
+verifier, JIT, maps, links, and typed operations. A transactional graph manager
+publishes new implementations through RCU. Compatibility adapters cover system
+call entry, VFS, memory reclaim, block I/O, network receive and transmit, and
+driver lifecycle; native integrations cover scheduling, security, and TCP.
+The current common-object dependency slice adds capability, epoch, bounded
+delta, and rollback machinery for a custom CELL. The claim-bearing runtime must
+replace these bootstrap decision boundaries with provider-owned state and
+versioned migration on already-live Linux objects.
+
+The current artifact builds from a pinned public kernel fork and boots a
+self-testing initramfs in KVM. All operation traces and failure evidence are
+preserved outside the guest. \placeholder{Report implementation size and trusted
+computing base after the object runtime is complete.}
+
+\section{Evaluation}
+
+We organize evaluation around four questions.
+
+\textbf{RQ1: Are the replacement conditions sufficient?} We mechanize the
+local refinement theorem, generate adversarial interleavings from its missing
+premises, and compare them with runtime traces.
+
+\textbf{RQ2: Does one mechanism span OS subsystems?} We replace stateful
+implementations for filesystem, network, memory, scheduling, syscall,
+security, storage, and device operations in KVM, using the same object and
+migration protocol.
+
+\textbf{RQ3: Can Linux stop implementing a live workload?} An unmodified
+application retains its PID, descriptors, connections, and memory while its
+objects change implementation and state layout. We verify exactly-once
+operations, final-state oracles, unchanged rights, and $D_L=0$ on covered
+paths. \placeholder{Report continuity and extinction results.}
+
+\textbf{RQ4: Is replacement practical?} We compare against reboot, Linux live
+update, specialized extension frameworks, and prior dynamic systems using
+throughput, tail latency, disruption, recovery, engineering effort, and trusted
+code. \placeholder{Report performance and effort results.}
+
+\section{Related Work}
+
+Dynamic operating systems, live kernel update, safe kernel extensibility,
+library operating systems, capability systems, language-based isolation, eBPF
+extension frameworks, and typed component models each solve part of the
+problem. Our distinction is progressive replacement of live commodity-Linux
+objects through one behavioral, stateful, authority-constrained model while
+measuring the host implementation's disappearance. This section will be
+completed from verified primary sources before the scientific contract freezes.
+
+\section{Conclusion}
+
+Operating-system objects need not die with their implementations. By making
+identity, abstract state, and authority explicit, \system{} turns live kernel
+replacement into a compositional state-machine refinement and turns Linux into
+an initial provider rather than a permanent architecture. The result is a path
+from a deployed Linux workload to a new, continuously specialized system
+without restarting its applications.
+
+\end{document}

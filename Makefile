@@ -1,0 +1,59 @@
+SHELL := /bin/sh
+
+ROOT := $(CURDIR)
+KERNEL := $(ROOT)/kernel
+KERNEL_OUT := $(ROOT)/.build/kernel-x86_64
+BPF_OUT := $(ROOT)/.build/bpf-native
+INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
+BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
+TLA_TOOLS := $(ROOT)/.build/tools/tla2tools.jar
+TLA_TOOLS_URL := https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+TLA_TOOLS_SHA256 := 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+JOBS ?= $(shell nproc)
+RESULTS ?= $(ROOT)/results
+RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
+
+.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test formal-setup formal-check
+
+all: build
+
+build: initramfs
+
+check-submodule:
+	@test -f "$(KERNEL)/kernel/ebpfos/Kconfig" || { \
+		echo "kernel submodule missing; run git submodule update --init --depth 1" >&2; \
+		exit 2; \
+	}
+
+kernel-image: check-submodule
+	@KERNEL_OUT="$(KERNEL_OUT)" ./scripts/build-kernel-image.sh "$(KERNEL)" "$(JOBS)"
+
+bpftool: check-submodule
+	@$(MAKE) -C "$(KERNEL)/tools/bpf/bpftool" -j"$(JOBS)"
+
+bpf-components: kernel-image bpftool
+	@BPFTOOL="$(BPFTOOL)" VMLINUX="$(KERNEL_OUT)/vmlinux" \
+		./scripts/build-native-bpf.sh "$(KERNEL)" "$(BPF_OUT)"
+
+initramfs: bpf-components
+	@EBPFOS_BPF_DIR="$(BPF_OUT)" ./scripts/build-initramfs.sh "$(INITRAMFS)"
+
+kvm-test: initramfs
+	@RUN_ID="$(RUN_ID)" RESULTS="$(RESULTS)" \
+		./scripts/run-qemu.sh "$(KERNEL)" "$(INITRAMFS)" kvm
+
+formal-setup:
+	@mkdir -p "$(dir $(TLA_TOOLS))"
+	@curl -fL "$(TLA_TOOLS_URL)" -o "$(TLA_TOOLS).tmp"
+	@printf '%s  %s\n' "$(TLA_TOOLS_SHA256)" "$(TLA_TOOLS).tmp" | sha256sum -c -
+	@mv "$(TLA_TOOLS).tmp" "$(TLA_TOOLS)"
+
+formal-check:
+	@./formal/static-check.sh
+	@test -f "$(TLA_TOOLS)" || { \
+		echo "missing .build/tools/tla2tools.jar; run make formal-setup" >&2; \
+		exit 2; \
+	}
+	@cd formal && java -XX:+UseParallelGC \
+		-jar "$(TLA_TOOLS)" \
+		-config EpochReplace.cfg EpochReplace.tla

@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 set -eu
-ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 KERNEL=${1:-"$ROOT/kernel"}
 OUT=${2:-"$ROOT/.build/libbpf"}
 JOBS=${JOBS:-2}

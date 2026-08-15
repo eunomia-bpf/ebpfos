@@ -84,7 +84,7 @@ static int native_bpf_replacement_test(void)
 	pid_t ppid = getppid();
 	int failures = 0;
 
-	if (install("/opt/ebpfos/test_override.bpf.o",
+	if (install("/opt/components/test_override.bpf.o",
 		    "raw_tp/ebpfos_syscall_test", "0", "0x6d23c2ef91efa8b9"))
 		failures++;
 	if (getppid() != 4242) {
@@ -93,7 +93,7 @@ static int native_bpf_replacement_test(void)
 	} else {
 		puts("EBPFOS_SYSCALL_REPLACE_PASS");
 	}
-	if (install("/opt/ebpfos/syscall.bpf.o", "raw_tp/ebpfos_syscall",
+	if (install("/opt/components/syscall.bpf.o", "raw_tp/ebpfos_syscall",
 		    "0", "0x6d23c2ef91efa8b9"))
 		failures++;
 	if (getppid() != ppid) {
@@ -105,48 +105,49 @@ static int native_bpf_replacement_test(void)
 	}
 
 	mount_one("tmpfs", "/tmp", "tmpfs");
-	if (touch_file("/tmp/denyxx") || touch_file("/tmp/allow"))
+	if ((mkdir("/tmp/denyxx", 0755) && errno != EEXIST) ||
+	    touch_file("/tmp/denyxx/file") || touch_file("/tmp/allow"))
 		failures++;
-	if (install("/opt/ebpfos/test_deny_len6.bpf.o",
+	if (install("/opt/components/test_deny_len6.bpf.o",
 		    "raw_tp/ebpfos_vfs_test", "2", "0x15ad64cb3a2fddd5"))
 		failures++;
-	if (expect_open("/tmp/denyxx", 0) || expect_open("/tmp/allow", 1)) {
+	if (expect_open("/tmp/denyxx/file", 0) || expect_open("/tmp/allow", 1)) {
 		puts("EBPFOS_VFS_REPLACE_FAIL");
 		failures++;
 	} else {
 		puts("EBPFOS_VFS_REPLACE_PASS");
 	}
-	if (install("/opt/ebpfos/filesystem.bpf.o",
+	if (install("/opt/components/filesystem.bpf.o",
 		    "raw_tp/ebpfos_vfs_lookup", "2", "0x15ad64cb3a2fddd5"))
 		failures++;
-	if (expect_open("/tmp/denyxx", 1)) {
+	if (expect_open("/tmp/denyxx/file", 1)) {
 		puts("EBPFOS_VFS_ROLLFORWARD_FAIL");
 		failures++;
 	} else {
 		puts("EBPFOS_VFS_ROLLFORWARD_PASS");
 	}
 
-	failures += install("/opt/ebpfos/syscall.bpf.o", "raw_tp/ebpfos_syscall",
+	failures += install("/opt/components/syscall.bpf.o", "raw_tp/ebpfos_syscall",
 			    "1", "0xccaea0a5c69ba3b3") != 0;
-	failures += install("/opt/ebpfos/filesystem.bpf.o", "raw_tp/ebpfos_vfs_readdir",
+	failures += install("/opt/components/filesystem.bpf.o", "raw_tp/ebpfos_vfs_readdir",
 			    "3", "0x76a4934657508e52") != 0;
-	failures += install("/opt/ebpfos/scheduler.bpf.o", "raw_tp/ebpfos_sched",
+	failures += install("/opt/components/scheduler.bpf.o", "raw_tp/ebpfos_sched",
 			    "4", "0xe9bf4388fce4d2d3") != 0;
-	failures += install("/opt/ebpfos/scheduler.bpf.o", "raw_tp/ebpfos_sched",
+	failures += install("/opt/components/scheduler.bpf.o", "raw_tp/ebpfos_sched",
 			    "5", "0x27b841226676ba43") != 0;
-	failures += install("/opt/ebpfos/memory.bpf.o", "raw_tp/ebpfos_mm",
+	failures += install("/opt/components/memory.bpf.o", "raw_tp/ebpfos_mm",
 			    "6", "0xe1137d1be95f0529") != 0;
-	failures += install("/opt/ebpfos/block.bpf.o", "raw_tp/ebpfos_block",
+	failures += install("/opt/components/block.bpf.o", "raw_tp/ebpfos_block",
 			    "7", "0xbdcaa660e509145b") != 0;
-	failures += install("/opt/ebpfos/network.bpf.o", "raw_tp/ebpfos_net_rx",
+	failures += install("/opt/components/network.bpf.o", "raw_tp/ebpfos_net_rx",
 			    "8", "0x702a869a2a96a073") != 0;
-	failures += install("/opt/ebpfos/network.bpf.o", "raw_tp/ebpfos_net_tx",
+	failures += install("/opt/components/network.bpf.o", "raw_tp/ebpfos_net_tx",
 			    "9", "0xf9d9b7dfcf0fb589") != 0;
-	failures += install("/opt/ebpfos/security.bpf.o", "raw_tp/ebpfos_security",
+	failures += install("/opt/components/security.bpf.o", "raw_tp/ebpfos_security",
 			    "10", "0x8fa27536eeabab62") != 0;
-	failures += install("/opt/ebpfos/driver.bpf.o", "raw_tp/ebpfos_driver",
+	failures += install("/opt/components/driver.bpf.o", "raw_tp/ebpfos_driver",
 			    "11", "0x087fa77d3aa0d222") != 0;
-	failures += install("/opt/ebpfos/lifecycle.bpf.o",
+	failures += install("/opt/components/lifecycle.bpf.o",
 			    "raw_tp/ebpfos_driver_lifecycle", "12",
 			    "0x8a7fbda2b451c51c") != 0;
 
@@ -157,8 +158,9 @@ static int native_bpf_replacement_test(void)
 
 int main(void)
 {
-	int status_result, demo_result, native_result;
+	int status_result, demo_result, stateful_result, native_result;
 	char *const clear_syscall[] = { "/bin/ebpfosctl", "clear", "0", NULL };
+	char *const stateful_test[] = { "/bin/ebpfos-stateful-test", NULL };
 
 	mount_one("proc", "/proc", "proc");
 	mount_one("sysfs", "/sys", "sysfs");
@@ -166,15 +168,16 @@ int main(void)
 	puts("EBPFOS_TEST_BEGIN");
 	status_result = run1("/bin/ebpfosctl", "status");
 	demo_result = run1("/bin/ebpfosctl", "demo");
+	stateful_result = runv(stateful_test);
 	native_result = native_bpf_replacement_test();
-	if (!status_result && !demo_result && !native_result)
+	if (!status_result && !demo_result && !stateful_result && !native_result)
 		puts("EBPFOS_TEST_PASS");
 	else
-		printf("EBPFOS_TEST_FAIL status=%d demo=%d native=%d\n",
-		       status_result, demo_result, native_result);
+		printf("EBPFOS_TEST_FAIL status=%d demo=%d stateful=%d native=%d\n",
+		       status_result, demo_result, stateful_result, native_result);
 	(void)runv(clear_syscall);
 	fflush(NULL);
 	sync();
 	reboot(LINUX_REBOOT_CMD_POWER_OFF);
-	return status_result || demo_result || native_result;
+	return status_result || demo_result || stateful_result || native_result;
 }

@@ -1,14 +1,17 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 set -eu
-ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 KERNEL=${1:-"$ROOT/kernel"}
 JOBS=${2:-2}
 OUT=${KERNEL_OUT:-"$ROOT/.build/kernel-x86_64"}
 for tool in make gcc flex bison bc pahole; do
 	command -v "$tool" >/dev/null || { echo "missing $tool" >&2; exit 2; }
 done
-"$ROOT/scripts/integrate-kernel.sh" "$KERNEL"
+test -f "$KERNEL/kernel/ebpfos/Kconfig" || {
+	echo "$KERNEL is not the pinned eBPFOS kernel submodule" >&2
+	exit 2
+}
 mkdir -p "$OUT"
 make -C "$KERNEL" O="$OUT" x86_64_defconfig
 "$KERNEL/scripts/kconfig/merge_config.sh" -m -O "$OUT" "$OUT/.config" "$ROOT/configs/ebpfos.config"
