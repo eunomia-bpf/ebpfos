@@ -5,15 +5,29 @@ set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 SPEC="$ROOT/EpochReplace.tla"
 CFG="$ROOT/EpochReplace.cfg"
+MUTANTS="$ROOT/check-mutants.sh"
+STREAM_SPEC="$ROOT/StreamingCatchup.tla"
+STREAM_CFG="$ROOT/StreamingCatchup.cfg"
+STREAM_CHECK="$ROOT/check-streaming.sh"
+RECOVERY_SPEC="$ROOT/RecoveryAdmission.tla"
+RECOVERY_CFG="$ROOT/RecoveryAdmission.cfg"
+RECOVERY_CHECK="$ROOT/check-recovery.sh"
 
 test -s "$SPEC"
 test -s "$CFG"
+test -x "$MUTANTS"
+test -s "$STREAM_SPEC"
+test -s "$STREAM_CFG"
+test -x "$STREAM_CHECK"
+test -s "$RECOVERY_SPEC"
+test -s "$RECOVERY_CFG"
+test -x "$RECOVERY_CHECK"
 grep -q '^Init ==' "$SPEC"
 grep -q '^Next ==' "$SPEC"
 grep -q '^Spec ==' "$SPEC"
 grep -q '^SPECIFICATION Spec$' "$CFG"
-grep -q '^AbstractCounterSpec ==' "$SPEC"
-grep -q '^PROPERTY AbstractCounterSpec$' "$CFG"
+grep -q '^AbstractHistorySpec ==' "$SPEC"
+grep -q '^PROPERTY AbstractHistorySpec$' "$CFG"
 
 awk '/^INVARIANT / { print $2 }' "$CFG" |
 while IFS= read -r invariant; do
@@ -24,20 +38,149 @@ while IFS= read -r invariant; do
 done
 
 for action in Invoke CommitActive BeginReplace ReplayOne FreezeFrontier \
-              CommitReplacement PrepareFault CandidateCallFault \
-              RollbackFreshEpoch; do
+              CommitReplacement AbortReplacement ArmE3 AcquireE3 CommitE3 \
+              AcquireE3BeforeMutation AcquireE3BetweenMutationAndFence \
+              AcquireE3AfterFenceMutant MutateE3 FenceE3 \
+              DrainDiscardBeginE4 ReplayE3Delta \
+              PublishE4AndRetry; do
     grep -q "^${action}" "$SPEC" || {
         echo "missing action: $action" >&2
         exit 1
     }
 done
 
-grep -q 'CandidateCallFault(c)' "$SPEC"
 grep -q 'epochHistory.*Append' "$SPEC" || {
     echo "fresh-epoch witness not found" >&2
     exit 1
 }
 grep -q 'CandidateRights.*\\subseteq.*capRights' "$SPEC"
+grep -q '^GhostValue.*Len(opLog)' "$SPEC"
+if grep -q '^[[:space:]]*value,' "$SPEC"; then
+    echo "writable ghost value variable found" >&2
+    exit 1
+fi
+grep -Fq '![c] = e3State + 1' "$SPEC"
+grep -Fq '[] OTHER                  -> e4State + 1' "$SPEC"
+grep -q 'faultPhase.*"mutated"' "$SPEC"
+grep -q 'fenceAcquireIndex.*Len(e3AcquireLog)' "$SPEC"
+grep -q 'e3MapState.*"discarded"' "$SPEC"
+grep -q 'recoveryLog = e3DeltaLog' "$SPEC"
+grep -q 'retryCount.*0..1' "$SPEC"
+if grep -Eq '(^|[^A-Za-z0-9_])(WF_|SF_)' "$SPEC"; then
+    echo "fairness operator found in safety-only model" >&2
+    exit 1
+fi
+
+for mutant in MutantFenceAfterAcquire MutantPublishNoEpoch \
+              MutantRewriteBaseClearDelta; do
+    test -s "$ROOT/$mutant.cfg"
+done
+
+grep -q '^Init ==' "$STREAM_SPEC"
+grep -q '^Next ==' "$STREAM_SPEC"
+grep -q '^Spec ==' "$STREAM_SPEC"
+grep -q '^SPECIFICATION Spec$' "$STREAM_CFG"
+
+awk '/^INVARIANT / { print $2 }' "$STREAM_CFG" |
+while IFS= read -r invariant; do
+    grep -q "^${invariant} ==" "$STREAM_SPEC" || {
+        echo "missing streaming invariant definition: $invariant" >&2
+        exit 1
+    }
+done
+
+for action in SelectFresh ReselectWoken CommitSource \
+              CommitSourceWhileFullMutant BlockOnFull TakeBatch ReplayBatch \
+              VerifyBatch ReleaseBatch Freeze ValidateFullImage Publish \
+              Abort CommitTerminal; do
+    grep -q "^${action}" "$STREAM_SPEC" || {
+        echo "missing streaming action: $action" >&2
+        exit 1
+    }
+done
+
+grep -Fq 'Len(ring) < RingCapacity' "$STREAM_SPEC"
+grep -Fq 'n \in 1..BatchSize' "$STREAM_SPEC"
+grep -Fq 'candidateBytes = SourceBytes' "$STREAM_SPEC"
+grep -Fq 'ENABLED ReselectWoken(w)' "$STREAM_SPEC"
+grep -Fq 'captured = replayed' "$STREAM_SPEC"
+grep -Fq 'replayed = verified' "$STREAM_SPEC"
+grep -Fq 'captured = released \o batch \o ring' "$STREAM_SPEC"
+grep -Fq 'dequeued = released \o batch' "$STREAM_SPEC"
+grep -Fq 'fullValidation.state = "validated"' "$STREAM_SPEC"
+grep -q '^ValidateFullImage ==' "$STREAM_SPEC"
+if grep -q 'GhostValue' "$STREAM_SPEC"; then
+    echo "ghost value found in evidence-driven streaming model" >&2
+    exit 1
+fi
+if grep -Eq '(^|[^A-Za-z0-9_])(WF_|SF_)' "$STREAM_SPEC"; then
+    echo "fairness operator found in streaming safety-only model" >&2
+    exit 1
+fi
+
+for mutant in StreamingMutantLostDelta StreamingMutantDuplicateReplay \
+              StreamingMutantDropBatchPayload \
+              StreamingMutantUnverifiedOwnershipDrop \
+              StreamingMutantFullRingCommit StreamingMutantStaleWaiter \
+              StreamingMutantSkipFullValidation \
+              StreamingMutantCorruptReleasedPublish; do
+    test -s "$ROOT/$mutant.cfg"
+done
+test -s "$ROOT/StreamingCatchupWitness.cfg"
+test -s "$ROOT/StreamingOwnershipWitness.cfg"
+
+grep -q '^Init ==' "$RECOVERY_SPEC"
+grep -q '^Next ==' "$RECOVERY_SPEC"
+grep -q '^Spec ==' "$RECOVERY_SPEC"
+grep -q '^SPECIFICATION Spec$' "$RECOVERY_CFG"
+grep -q '^AbstractHistorySpec ==' "$RECOVERY_SPEC"
+grep -q '^PROPERTY AbstractHistorySpec$' "$RECOVERY_CFG"
+
+awk '/^INVARIANT / { print $2 }' "$RECOVERY_CFG" |
+while IFS= read -r invariant; do
+    grep -q "^${invariant} ==" "$RECOVERY_SPEC" || {
+        echo "missing recovery invariant definition: $invariant" >&2
+        exit 1
+    }
+done
+
+for action in PrepareRecovery PublishRecoverableE3 AcquireBeforeMarker \
+              AcquireBetweenMutationAndFence AcquireAfterFenceMutant \
+              EnterE3Mutex CommitE3 CommitWhileFullMutant \
+              BackpressureOnFull ReleaseToken FaultPrivateMutation \
+              OpenRaceWindow FenceAdmissions DrainTokens BeginE4Rebuild \
+              ReplayOneDelta MarkE4Ready PublishE4 \
+              PublishUnpreparedE4Mutant AcquireRetry EnterRetryMutex \
+              CommitRetry AcquireSecondRetryMutant; do
+    grep -q "^${action}" "$RECOVERY_SPEC" || {
+        echo "missing recovery action: $action" >&2
+        exit 1
+    }
+done
+
+grep -Fq 'canonicalBase = BaseImage' "$RECOVERY_SPEC"
+grep -Fq 'Len(deltaLog) < LogCapacity' "$RECOVERY_SPEC"
+grep -Fq 'Len(deltaLog) = LogCapacity' "$RECOVERY_SPEC"
+grep -Fq 'boundProvider[c] = "e3"' "$RECOVERY_SPEC"
+grep -Fq 'boundEpoch[c] = e3Epoch' "$RECOVERY_SPEC"
+grep -Fq 'forensicAcquireId = acquireId[FaultCall]' "$RECOVERY_SPEC"
+grep -Fq 'e4Image = canonicalBase \o frozenDelta' "$RECOVERY_SPEC"
+grep -Fq 'retryInvocation[FaultCall] = FaultCall' "$RECOVERY_SPEC"
+if grep -Eq '(^|[^A-Za-z0-9_])(WF_|SF_)' "$RECOVERY_SPEC"; then
+    echo "fairness operator found in recovery safety-only model" >&2
+    exit 1
+fi
+
+for mutant in RecoveryMutantFenceBeforeRace \
+              RecoveryMutantPostFenceAcquire RecoveryMutantMutableBase \
+              RecoveryMutantLostDelta RecoveryMutantReorderedDelta \
+              RecoveryMutantPublishUnpreparedE4 RecoveryMutantStaleEpoch \
+              RecoveryMutantFaultAttemptCommitted RecoveryMutantDoubleRetry \
+              RecoveryMutantCapacityOverflow; do
+    test -s "$ROOT/$mutant.cfg"
+done
+test -s "$ROOT/RecoveryAdmissionRaceWitness.cfg"
+test -s "$ROOT/RecoveryAdmissionFullWitness.cfg"
 
 echo "STATIC_CHECK_PASS files, configured invariants, and required actions present"
 echo "STATIC_CHECK_LIMITATION no TLA+ parsing or state-space exploration performed"

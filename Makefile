@@ -13,7 +13,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test formal-setup formal-check
+.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -57,3 +57,26 @@ formal-check:
 	@cd formal && java -XX:+UseParallelGC \
 		-jar "$(TLA_TOOLS)" \
 		-config EpochReplace.cfg EpochReplace.tla
+	@./formal/check-streaming.sh "$(TLA_TOOLS)" check
+	@./formal/check-recovery.sh "$(TLA_TOOLS)" check
+
+formal-coverage:
+	@./formal/static-check.sh
+	@test -f "$(TLA_TOOLS)" || { \
+		echo "missing .build/tools/tla2tools.jar; run make formal-setup" >&2; \
+		exit 2; \
+	}
+	@cd formal && java -XX:+UseParallelGC \
+		-jar "$(TLA_TOOLS)" -coverage 1 \
+		-config EpochReplace.cfg EpochReplace.tla
+	@./formal/check-streaming.sh "$(TLA_TOOLS)" coverage
+	@./formal/check-streaming.sh "$(TLA_TOOLS)" witness
+	@./formal/check-recovery.sh "$(TLA_TOOLS)" coverage
+	@./formal/check-recovery.sh "$(TLA_TOOLS)" witness
+
+formal-mutants:
+	@test -f "$(TLA_TOOLS)" || { \
+		echo "missing .build/tools/tla2tools.jar; run make formal-setup" >&2; \
+		exit 2; \
+	}
+	@./formal/check-mutants.sh "$(TLA_TOOLS)"

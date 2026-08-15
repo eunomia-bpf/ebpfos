@@ -1,75 +1,84 @@
-# First executable replacement model
+# Bounded epoch-replacement safety model
 
-`EpochReplace.tla` is the first deliberately small formal artifact for the
-eBPFOS live-object protocol. It models one stable object and capability, an
-increment-only abstract state machine, concurrent calls, snapshot plus ordered
-delta capture, atomic cutover to a fresh epoch, pure candidate faults, forward
-rollback at another fresh epoch, and rights non-amplification.
+`EpochReplace.tla` is a deliberately finite protocol model for one live
+eBPFOS object. It checks stable object/capability identity, non-amplifying
+provider authority, ordered replacement, a state-mutating E3 fault, an
+acquisition/fence race, and reconstruction of E4 from retained evidence.
 
-This is a protocol model, not a model of Linux, eBPF instructions, the verifier,
-or KVM.
+This is a protocol model, not a model of Linux, eBPF instructions, BPF maps,
+the verifier, SRCU, kernel memory ordering, or KVM.
 
-## Modeled transition system
+## Concrete providers and the refinement map
 
-The only application-visible state transition is `CommitActive(c)`. A call ID
-goes from `idle` to `pending` to `committed` and can enter the authoritative
-`opLog` once. The active provider is treated as a pure transition function;
-only the nucleus commit step changes `value`, records the call epoch, and makes
-the result visible.
+There is no writable abstract `value` variable. `GhostValue` is defined only
+as `Len(opLog)`, where `opLog` is the history of successful calls. The old,
+E2, E3, and E4 providers instead own concrete `oldState`, `e2State`,
+`e3State`, and `e4State` variables.
 
-Replacement uses these concrete actions:
+Every successful provider action computes `callResult` from its concrete
+provider state and then appends the call ID to `opLog`. In particular,
+`CommitE3(c)` returns `e3State + 1`, and the E4 branch of `CommitActive(c)`
+returns `e4State + 1`. `ProviderConcreteRefinement` checks that the active
+provider's concrete state agrees with the history-derived ghost state and
+that each E3 delta result follows from the frozen E2 base plus its concrete
+E3 commit position.
 
-1. `BeginReplace` records snapshot state and log index `b`.
-2. Old-provider commits continue and are appended, in order, to `deltaLog`.
-3. `ReplayOne` applies that ordered suffix to private candidate state.
-4. `FreezeFrontier` models taking and holding the per-object commit mutex at
-   frontier `f`; invocations may queue, but no call can commit.
-5. `CommitReplacement` requires complete replay and equal abstract state, then
-   atomically publishes the candidate at epoch `e+1`.
-6. `PrepareFault` discards only private migration state. `CandidateCallFault`
-   marks a failed pure attempt without committing its pending call or changing
-   abstract state. Both refine to abstract stuttering.
-7. `RollbackFreshEpoch` reconstructs the old provider from the current
-   abstract state and publishes it at another fresh epoch. It never restores a
-   stale snapshot or reuses an epoch.
+The abstract refinement map contains stable identity, capability rights,
+`opLog`, call statuses, and results. It hides all provider state, epochs,
+routes, migration state, poison state, fences, reconstruction, and retries.
+`AbstractHistorySpec` therefore permits only invocation and one successful
+history append; every control step and the private poison mutation must
+project to an abstract stutter.
 
-`capRights` is the immutable authority of the stable capability FD.
-`providerRights` is always a subset and changes only between the configured old
-and candidate delegations. The model intentionally has no ambient helpers,
-capability exports, grants, revocations, or external device effects.
+## Modeled protocol
 
-## Safety invariants
+The old-to-E2 path retains the snapshot/delta/freeze protocol:
 
-The TLC configuration asks for:
+1. `BeginReplace` copies concrete `oldState` and the history frontier.
+2. Old commits continue while `migrationDelta` records their order.
+3. `ReplayOne` applies each delta to private concrete `e2State`.
+4. `FreezeFrontier` stops successful old commits.
+5. `CommitReplacement` publishes E2 only after exact catch-up. It appends a
+   fresh epoch and a matching route-audit record.
 
-- `TypeOK`: every variable remains in its declared finite model domain.
-- `StableIdentity`: object and capability identities never change.
-- `RightsNonAmplification`: stable rights are immutable and active-provider
-  rights never exceed them.
-- `CallAccounting`: authoritative state equals the unique committed log; each
-  committed call has exactly one result and one commit epoch.
-- `MigrationLogExact`: during replacement, `deltaLog` is exactly the ordered
-  suffix of commits after the snapshot.
-- `ReplayIsExactPrefix`: candidate state is snapshot state plus exactly the
-  replayed delta prefix.
-- `CutoverStateReady`: a caught-up frozen candidate equals current
-  authoritative state at the chosen frontier.
-- `EpochsAreFresh`: every route change appends exactly the next epoch; rollback
-  cannot create ABA.
-- `FaultIsolation`: a recorded provider fault can exist only for the active
-  candidate outside a migration transaction.
-- `MigrationControl`: the old provider remains active and unfaulted throughout
-  snapshot/copy/freeze; candidate publication is the single route change.
+The E3-to-E4 path makes the fault race and recovery evidence explicit:
 
-The corresponding abstract refinement map is `abstractVars`: it hides
-provider identity, epoch, migration buffers, delegated provider rights, and
-fault-control state. `AbstractCounterSpec` admits only `AbstractInvoke` and
-`AbstractCommit`; the TLC configuration requests it as a temporal refinement
-property. Preparation, cutover, candidate faults, and rollback must therefore
-project to abstract stuttering steps, while invocation and successful nucleus
-commit match the two abstract transitions.
+1. `ArmE3` publishes E3 at a fresh epoch and stores the current history index
+   in the E3 route record. `e2BaseState` and `e2BaseLog` must remain equal to
+   that immutable capture.
+2. `AcquireE3BeforeMutation` records normal route acquisitions.
+3. `MutateE3` changes E3's concrete private poison bit and marks its call
+   faulted, but deliberately does not fence the route.
+4. `AcquireE3BetweenMutationAndFence` permits the real acquisition race in
+   that open window. `FenceE3` then records the exact acquisition frontier.
+   The canonical model permits no new E3 acquisition afterward.
+5. Already acquired non-faulting calls may finish. Only `CommitE3` can append
+   `e3DeltaLog`, and it appends only a successful call while deriving the
+   result from concrete `e3State`.
+6. `DrainDiscardBeginE4` requires every acquired E3 call to have finished,
+   records the successful-call frontier, freezes the delta, discards E3, and
+   initializes concrete `e4State` from the original E2 base.
+7. `ReplayE3Delta` consumes the frozen delta in order. E4 publication requires
+   exact replay and appends a fresh route/epoch record before the faulting
+   invocation is retried once.
 
-## Run with TLC
+`routeHistory` records provider, epoch, captured base, and publication
+frontier. `RouteEpochBinding` constrains the complete provider sequence
+`old -> e2 -> e3 -> e4`, binds the active route to the last audit record, and
+binds every record to `epochHistory`. `EpochsAreFresh` requires consecutive,
+never-reused epochs. Together these prevent an unrecorded or same-epoch route
+change.
+
+`E2BaseImmutable` does not merely compare the base with a mutable shadow. It
+reconstructs the required base from the immutable base index in the E3 route
+record and the corresponding prefix of `opLog`. `E3DeltaExact` similarly
+requires the delta to be exactly the successful E3 suffix through the drained
+frontier, with every entry committed in the E3 epoch. After drain,
+`deltaFrozen` remains true and the suffix cannot be relabeled or cleared.
+`RecoveryConsumesFrozenInputs` requires each E4 reconstruction state to equal
+the original route-captured base plus an exact prefix of that frozen delta.
+
+## Positive TLC gate
 
 Install the pinned official TLA+ 1.7.4 jar and verify its SHA-256:
 
@@ -77,78 +86,331 @@ Install the pinned official TLA+ 1.7.4 jar and verify its SHA-256:
 make formal-setup
 ```
 
-Then run the checked finite model:
+Run the structural check and the canonical TLC configuration:
 
 ```sh
 make formal-check
 ```
 
-`formal-setup` downloads
-`https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar`
-and refuses the artifact unless its digest is
+`formal-setup` accepts the jar only at SHA-256
 `936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`.
-
-The configuration has three calls, five possible epochs, and counter bound
-three. Increase them only after this small instance passes; TLC is finite-state
-evidence, not an unbounded proof.
-
-An Apalache run can be added later, but no Apalache-specific annotations or
-configuration are claimed in this artifact.
-
-## Validation status
-
-The official TLA+ 1.7.4 `tla2tools.jar` was downloaded from the
-`tlaplus/tlaplus` release and checked locally on 2026-08-15. Its SHA-256 is
-`936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`.
-TLC 2.19 parsed the module, checked all ten invariants and the refinement
-property, and exhaustively completed this finite configuration:
+The canonical configuration fixes `Mutation = "none"`, uses three calls, five
+possible epochs, and a counter bound of three. TLC 2.19 checked the temporal
+refinement property and all nineteen invariants on 2026-08-15:
 
 ```text
 Model checking completed. No error has been found.
-5397 states generated, 2772 distinct states found, 0 states left on queue.
-The depth of the complete state graph search is 19.
+4219 states generated, 2620 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 20.
 ```
 
-This is bounded model-check evidence, not the unbounded theorem. The structural
-fallback remains available as:
+Run line/action coverage separately:
 
 ```sh
-./formal/static-check.sh
+make formal-coverage
 ```
 
-It checks that the spec/config exist, all configured invariant names resolve,
-and all required protocol actions and authority/epoch witnesses are present.
-It does not parse TLA+ and is not a substitute for the TLC result.
-
-Observed on the audit host:
+The coverage run completed the same state graph. All canonical fault-path
+actions had nonzero successor counts. Crucially, the named race-window action
+was exercised rather than only parsed:
 
 ```text
-$ ./formal/static-check.sh
-STATIC_CHECK_PASS files, configured invariants, and required actions present
-STATIC_CHECK_LIMITATION no TLA+ parsing or state-space exploration performed
-$ sh -n formal/static-check.sh
-(exit 0)
-$ shellcheck formal/static-check.sh
-(exit 0)
+<AcquireE3BeforeMutation ...>: 120:174
+<AcquireE3BetweenMutationAndFence ...>: 0:54
+<CommitE3 ...>: 294:558
+<MutateE3 ...>: 294:294
+<FenceE3 ...>: 294:294
+<DrainDiscardBeginE4 ...>: 180:180
+<ReplayE3Delta ...>: 132:132
+<PublishE4AndRetry ...>: 180:180
 ```
 
-## Explicitly not proved yet
+The first number is newly discovered distinct successors and the second is
+all successors. The race-window action's 54 successors were duplicates of
+states reachable by other interleavings, hence `0:54`; they still show that
+TLC executed the transition. Coverage is a non-vacuity check, not liveness.
 
-- **Liveness:** `Spec` has no fairness conditions. It does not prove that calls,
-  replay, cutover, rollback, or recovery eventually finish, nor any disruption
-  bound.
-- **Open-system composition:** this is one object with one contract. There is
-  no assume/guarantee interface, contextual refinement proof, shared-invariant
-  coordination domain, feedback, interrupt, DMA, or callback model.
-- **Crash durability:** faults are fail-stop component faults while the nucleus
-  and authoritative memory remain correct. Power loss, durable journals,
-  acknowledgment ordering, and external-effect fencing are not modeled.
-- **Implementation correspondence:** no theorem connects kernel C/RCU/eBPF
-  execution or a KVM audit trace to these actions.
-- **Unbounded theorem:** the general crash-safe open epoch-replacement theorem
-  still requires a proof, preferably in Rocq/Iris. TLC can find bounded
-  protocol counterexamples but cannot substitute for that proof.
+## Executable negative-model gate
 
-The next honest formal gate is to add deliberate mutant modules that remove
-delta capture, epoch freshness, or rights checks and preserve TLC's shortest
-counterexamples, then begin the unbounded open-composition proof.
+The `EpochReplace` portion of `make formal-mutants` runs three intentionally
+broken configurations and requires TLC to reject each for its named semantic
+property. A parse error, type error, wrong invariant, or unexpectedly
+successful run fails the gate. The streaming portion is documented below.
+
+```text
+MUTANT_CAUGHT name=MutantFenceAfterAcquire invariant=AdmissionFence 1898 states generated, 972 distinct states found, 247 states left on queue.
+MUTANT_CAUGHT name=MutantPublishNoEpoch invariant=RouteEpochBinding 1969 states generated, 1004 distinct states found, 247 states left on queue.
+MUTANT_CAUGHT name=MutantRewriteBaseClearDelta invariant=E2BaseImmutable 2898 states generated, 1604 distinct states found, 323 states left on queue.
+FORMAL_MUTANTS_PASS all deliberately broken protocols were rejected
+```
+
+The injected defects are:
+
+- `fence_after_acquire`: admits a new E3 acquisition after `FenceE3` fixed its
+  frontier; `AdmissionFence` detects the additional acquisition.
+- `publish_no_epoch`: changes the active route to E4 without adding a fresh
+  epoch/route record; `RouteEpochBinding` detects the unrecorded route.
+- `rewrite_base_clear_delta`: rewrites the retained base to current E3 state
+  and clears a nonempty successful delta at drain; `E2BaseImmutable` detects
+  disagreement with the original E3 route capture.
+
+`formal/static-check.sh` remains a structural fallback. It checks configured
+names, required actions, the absence of a writable ghost value, and mutant
+artifacts. It is not a parser or model checker.
+
+## Explicit safety-only boundary
+
+`Spec` contains no `WF_` or `SF_` fairness condition. These runs establish
+bounded safety only. They do not prove that a pending call drains, E3 is
+fenced, replay completes, E4 is published, or any retry returns.
+
+The model also does not prove:
+
+- implementation correspondence between C/SRCU/eBPF/KVM behavior and these
+  TLA+ actions;
+- unbounded safety beyond three calls, one object, and five epochs;
+- open-system composition, cross-object invariants, interrupts, DMA,
+  callbacks, or external side effects;
+- crash durability or power-loss acknowledgment ordering;
+- full POSIX file semantics, offsets, mappings, metadata, or tmpfs/VFS
+  behavior.
+
+The next formal obligation is an implementation-refinement connection and an
+unbounded open-composition proof. Passing this finite safety model must not be
+reported as either result.
+
+## Streaming catch-up model
+
+`StreamingCatchup.tla` is a separate, one-shot refinement of the old-to-E2
+replacement path. Keeping it separate avoids multiplying the E3/E4 fault
+state space and, more importantly, makes the streaming evidence explicit
+rather than deriving it from the counter ghost in `EpochReplace.tla`.
+
+The bounded configuration has three unique writer IDs, a two-entry fixed
+ring, and one-entry controller batches. A writer ID also denotes one distinct
+byte chunk. The state machine keeps these independently writable histories
+and frontiers:
+
+- `sourceEffects` is the concrete order of source-side writer effects;
+- `enqueueAcks` records effects that atomically obtained a ring slot;
+- `captured = dequeued \o ring` separates payload transferred out of the
+  physical ring from payload still occupying ring slots;
+- `dequeued = released \o batch` and therefore
+  `captured = released \o batch \o ring` express payload custody: every
+  unverified dequeued chunk remains in the persistent inflight batch;
+- `replayed` and `candidateBytes` are the candidate's cumulative replay and
+  concrete exported byte image;
+- `verified` and `verifiedBytes` are cumulative per-batch evidence: they
+  advance when the current batch interval exports the expected bytes, but do
+  not assert that previously released intervals remain unchanged;
+- `fullValidation` is a distinct freeze-time witness over the complete
+  source and candidate images, including all previously released batches;
+- `head`, `tail`, `replayFrontier`, `verifyFrontier`, and `freezeTail` are
+  explicit protocol frontiers, not aliases for a writable abstract value.
+
+`TakeBatch` atomically copies a bounded FIFO prefix into `batch`, advances the
+physical `head`, removes those entries from `ring`, and wakes backpressured
+writers. The freed physical slots may be reused immediately while the old
+payload remains owned by the persistent batch. `ReplayBatch` applies that
+owned payload in FIFO order. `VerifyBatch` compares the concrete candidate
+bytes only over the current batch interval. Only `ReleaseBatch` may discard
+the batch, and only after that incremental check. Thus slot reuse and payload
+reclamation are intentionally different events, and incremental validation
+is intentionally not a full-image claim. Freeze keeps source effects from
+advancing past `freezeTail`; while frozen the ordered frontiers satisfy
+`verifyFrontier <= replayFrontier <= head <= freezeTail = tail`.
+After those frontiers agree, the separate `ValidateFullImage` action compares
+the entire candidate image with `SourceBytes` and records the validated tail.
+Publication requires `head = freezeTail = tail`,
+`captured = replayed = verified = released`, and that exact full-image witness
+for the same frozen tail before it changes the route and epoch.
+
+Both publication and abort advance a selection generation and convert old
+selected or waiting writers to `woken`. `TerminalWaitersCanReselect` checks
+that no terminal state strands a waiter, that each terminal wake has a stale
+pre-transition generation, and that `ReselectWoken(w)` is enabled. This is an
+enabledness safety check only; it does not claim that the scheduler will
+eventually take the reselect action.
+
+Run the canonical check with the same pinned TLA+ jar used by the epoch
+model:
+
+```sh
+./formal/check-streaming.sh .build/tools/tla2tools.jar check
+```
+
+TLC 2.19 exhaustively checked the declared bounds on 2026-08-15:
+
+```text
+Model checking completed. No error has been found.
+3453 states generated, 2025 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 22.
+```
+
+Run action coverage and a full streaming-publication reachability witness:
+
+```sh
+./formal/check-streaming.sh .build/tools/tla2tools.jar coverage
+./formal/check-streaming.sh .build/tools/tla2tools.jar witness
+```
+
+Every canonical action had a nonzero successor count. Selected counts were:
+
+```text
+<BlockOnFull ...>: 6:6
+<TakeBatch ...>: 72:126
+<ReplayBatch ...>: 78:144
+<VerifyBatch ...>: 78:144
+<ReleaseBatch ...>: 78:144
+<ValidateFullImage ...>: 50:100
+<Publish ...>: 38:50
+<Abort ...>: 488:702
+<ReselectWoken ...>: 0:528
+```
+
+As in the epoch model, the first coverage number counts new distinct
+successors and the second counts all successors. `ReselectWoken` therefore
+was executed 528 times even though those interleavings reached states found
+through other schedules. The witness gate deliberately negates one target
+state and requires TLC to produce a trace with `phase = "published"`,
+`freezeTail = head = 3`, the exact three-chunk candidate image, and
+`fullValidation = [state |-> "validated", tail |-> 3]`. Because
+`BatchSize = 1`, that trace necessarily performs three take/replay/verify/
+release rounds followed by the final full-image action; it is not a
+zero-delta, single-batch, or validation-free publication.
+
+The same witness command also requires a second trace with a nonempty
+`batch`, `batchPhase = "taken"`, and a physically full two-entry ring after
+the third write. This demonstrates the correspondence-critical interleaving:
+the producer reused the transferred slot before replay or verification, while
+the batch still retained the old payload. TLC reached that target after 739
+generated and 456 distinct states.
+
+`make formal-mutants` now checks the original three epoch mutants and eight
+streaming mutants. The streaming results were:
+
+```text
+MUTANT_CAUGHT name=StreamingMutantLostDelta invariant=NoLostOrDuplicateDelta 9 states generated, 9 distinct states found, 6 states left on queue.
+MUTANT_CAUGHT name=StreamingMutantDuplicateReplay invariant=ReplayFIFOFrontier 121 states generated, 86 distinct states found, 53 states left on queue.
+MUTANT_CAUGHT name=StreamingMutantDropBatchPayload invariant=PayloadCustody 39 states generated, 32 distinct states found, 22 states left on queue.
+MUTANT_CAUGHT name=StreamingMutantUnverifiedOwnershipDrop invariant=ReleasedOnlyAfterVerify 293 states generated, 189 distinct states found, 102 states left on queue.
+MUTANT_CAUGHT name=StreamingMutantFullRingCommit invariant=WriterEffectOnlyAfterEnqueue 421 states generated, 266 distinct states found, 129 states left on queue.
+MUTANT_CAUGHT name=StreamingMutantStaleWaiter invariant=TerminalWaitersCanReselect 738 states generated, 456 distinct states found, 189 states left on queue.
+MUTANT_CAUGHT name=StreamingMutantSkipFullValidation invariant=PublishRequiresFullValidation 23 states generated, 20 distinct states found, 14 states left on queue.
+MUTANT_CAUGHT name=StreamingMutantCorruptReleasedPublish invariant=PublishedFullImageExact 3279 states generated, 1903 distinct states found, 107 states left on queue.
+```
+
+The mutations respectively drop an acknowledged delta, replay a batch twice,
+lose the copied batch payload while reusing its ring slot, release batch
+ownership before byte verification, apply a writer effect while the ring is
+full without an enqueue acknowledgment, and leave a backpressured writer
+asleep across publication or abort. The final two defects publish without a
+full validation witness and corrupt an already released interval while a
+later batch still passes its local interval check, then publish. The latter
+is the executable counterexample to treating per-batch validation as
+cumulative full-image equivalence.
+
+The streaming model is bounded safety, not an unbounded ring proof. It has no
+`WF_`/`SF_` condition and proves neither controller progress nor writer
+progress. Writer IDs stand for byte chunks rather than arbitrary byte arrays,
+crashes and durability are absent, and there is no correspondence proof from
+the TLA+ actions to the kernel C implementation, locks, memory ordering, or
+KVM observations.
+
+## Recovery admission and preinstalled E4 model
+
+`RecoveryAdmission.tla` isolates the correspondence-critical E3 fault path
+from the broader counter model.  Its canonical configuration has four
+invocations, a two-entry recovery log, and the fixed route epochs
+`E2@2 -> E3@3 -> E4@4`.  The model makes these protocol obligations explicit:
+
+1. The kernel-owned canonical E2 byte image never changes.  A private E4
+   resource and bounded delta log are prepared before E3 can be published.
+2. Every E3 admission binds provider, epoch, and a unique acquire ID before
+   that invocation may enter the single execution mutex.
+3. The faulting E3 attempt writes a private forensic marker first.  A
+   separate `OpenRaceWindow` action then enables
+   `AcquireBetweenMutationAndFence`; only afterward may
+   `FenceAdmissions` close E3 admission.
+4. Tokens bound before the fence remain valid.  Under the execution mutex,
+   each nonfaulting token either appends one semantic effect and its delta in
+   the same commit-order action, or releases without an effect.  If the log
+   is full, `BackpressureOnFull` releases the mutex without changing the E3
+   image, commit history, or delta.
+5. Drain freezes the successful-E3 delta.  E4 reconstruction consumes the
+   immutable E2 base and that delta in order.  Publication requires the
+   prepared E4 resource, exact replay, and a fresh epoch.
+6. The original faulting invocation is then rebound to E4 with a new acquire
+   ID before it re-enters the mutex.  Only that retry may commit the
+   invocation, and it may do so exactly once.
+
+The abstract refinement property exposes only `commitLog`.  Preparation,
+admission, the private fault, fencing, reconstruction, epoch changes, and
+retry binding must project to stuttering steps; an E3 success or the final E4
+retry projects to one unique abstract commit.
+
+Run all positive, coverage, witness, and negative gates directly with:
+
+```sh
+./formal/check-recovery.sh .build/tools/tla2tools.jar all
+```
+
+TLC 2.19 exhaustively checked the canonical bounds on 2026-08-15:
+
+```text
+Model checking completed. No error has been found.
+50628 states generated, 26052 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 27.
+```
+
+Every canonical action had nonzero successor coverage.  Selected counts were:
+
+```text
+<AcquireBeforeMarker ...>: 64:1234
+<AcquireBetweenMutationAndFence ...>: 399:651
+<EnterE3Mutex ...>: 2581:7192
+<CommitE3 ...>: 1554:4893
+<BackpressureOnFull ...>: 540:1044
+<FaultPrivateMutation ...>: 277:1255
+<OpenRaceWindow ...>: 2089:2089
+<FenceAdmissions ...>: 5053:5053
+<DrainTokens ...>: 1159:1159
+<ReplayOneDelta ...>: 1845:1845
+<PublishE4 ...>: 1159:1159
+<AcquireRetry ...>: 1159:1159
+<CommitRetry ...>: 1159:1159
+```
+
+Coverage alone is not treated as a progress proof.  Two false-invariant
+reachability gates additionally require concrete traces.  TLC reached a
+post-fence state containing an actual between-mutation-and-fence acquisition
+after 1,717 generated / 922 distinct states.  It also reached a complete
+recovery with a full two-entry delta, a race-window acquisition, a
+race-window token that is backpressured, exact E4 bytes, a fresh epoch, and
+exactly one same-ID
+retry commit after 50,275 generated / 25,699 distinct states.
+
+Ten executable mutants are each required to fail their named semantic
+invariant, rather than fail parsing or type checking:
+
+```text
+RecoveryMutantFenceBeforeRace          -> ForensicRaceOrdering
+RecoveryMutantPostFenceAcquire         -> AdmissionFence
+RecoveryMutantMutableBase              -> CanonicalBaseImmutable
+RecoveryMutantLostDelta                -> DeltaCommitExact
+RecoveryMutantReorderedDelta           -> DeltaCommitExact
+RecoveryMutantPublishUnpreparedE4      -> PublicationRequiresPreparedE4
+RecoveryMutantStaleEpoch               -> FreshEpochPublication
+RecoveryMutantFaultAttemptCommitted    -> FaultAttemptNeverCommits
+RecoveryMutantDoubleRetry              -> RetryExactlyOnce
+RecoveryMutantCapacityOverflow         -> BoundedLogBackpressure
+```
+
+This result is bounded safety only.  There are no `WF_` or `SF_` assumptions,
+so it proves no liveness: it does not establish that fencing, drain,
+reconstruction, publication, or retry eventually happens.  It is not a
+refinement proof from the kernel C implementation, SRCU/mutex operations,
+eBPF execution, compiler output, or KVM traces to these TLA+ actions.  It also
+models no kernel crash, provider-process crash, power loss, persistence, or
+post-crash recovery.  Passing this model must not be reported as any of those
+stronger results.

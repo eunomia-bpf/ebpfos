@@ -38,7 +38,7 @@ are written under `results/`.
 The bounded protocol model can be checked independently with:
 
 ```sh
-make formal-setup formal-check
+make formal-setup formal-check formal-mutants
 ```
 
 The current custom CELL object is only a dependency test for the nucleus. The
