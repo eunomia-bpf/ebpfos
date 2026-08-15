@@ -10,14 +10,28 @@ The project is organized around one principle:
 
 Every file, socket, task, address space, and device queue should be represented
 by a stable capability whose implementation can change after a checked state
-migration. eBPF supplies safe, loadable implementations. A small native nucleus
-owns hardware primitives, verifies authority, and linearizes replacement.
+migration. eBPF supplies safe, loadable implementations.
+
+The terminal condition is deliberately stronger than "Linux leaves the hot
+path": all original Linux C code and data become unreachable and reclaimable.
+A retired Linux provider must have no control-flow entry, authoritative state,
+allocation ownership, or hardware/capability authority. The native C runtime
+in this prototype is migration scaffolding, not the permanent trusted core.
+The eventual bootstrap, exception, MMU, verifier, and epoch-switch substrate
+must itself be emitted as machine-generated or machine-verified low-level code;
+all OS policy and object semantics above that substrate are eBPF components.
+The normal implementation path remains ordinary C or Rust compiled by LLVM's
+BPF backend. ReverseSim/NativeBPF-style machinery is reserved for bounded
+assembly leaves that the eBPF ISA cannot express; it must prove and bind the
+leaf's semantics without bypassing the component contract or its authority.
+The exact terminal certificate and staged handoff are specified in
+[`docs/zero-c-architecture.md`](docs/zero-c-architecture.md).
 
 This repository is an early research prototype. It currently contains a Linux
-7.1.8 nucleus with transactional eBPF dispatch and real syscall, VFS, memory,
-block, network, driver, scheduler, security, and TCP integration points. Those
-points are bootstrap scaffolding, not evidence that the corresponding Linux
-subsystems have already been replaced.
+7.1.8 migration runtime with transactional eBPF dispatch and real syscall, VFS,
+memory, block, network, driver, scheduler, security, and TCP integration points.
+Those points are bootstrap scaffolding, not evidence that the corresponding
+Linux subsystems have already been replaced.
 
 ## Build and boot in KVM
 
