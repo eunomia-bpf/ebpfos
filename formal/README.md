@@ -1,5 +1,8 @@
 # Bounded epoch-replacement safety model
 
+The kernel-enforced component-admission model and its standalone TLC gates are
+documented in [`AdmissionREADME.md`](AdmissionREADME.md).
+
 `EpochReplace.tla` is a deliberately finite protocol model for one live
 eBPFOS object. It checks stable object/capability identity, non-amplifying
 provider authority, ordered replacement, a state-mutating E3 fault, an

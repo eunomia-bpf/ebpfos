@@ -12,6 +12,9 @@ STREAM_CHECK="$ROOT/check-streaming.sh"
 RECOVERY_SPEC="$ROOT/RecoveryAdmission.tla"
 RECOVERY_CFG="$ROOT/RecoveryAdmission.cfg"
 RECOVERY_CHECK="$ROOT/check-recovery.sh"
+ADMISSION_SPEC="$ROOT/Admission.tla"
+ADMISSION_CFG="$ROOT/Admission.cfg"
+ADMISSION_CHECK="$ROOT/check-admission.sh"
 
 test -s "$SPEC"
 test -s "$CFG"
@@ -22,6 +25,9 @@ test -x "$STREAM_CHECK"
 test -s "$RECOVERY_SPEC"
 test -s "$RECOVERY_CFG"
 test -x "$RECOVERY_CHECK"
+test -s "$ADMISSION_SPEC"
+test -s "$ADMISSION_CFG"
+test -x "$ADMISSION_CHECK"
 grep -q '^Init ==' "$SPEC"
 grep -q '^Next ==' "$SPEC"
 grep -q '^Spec ==' "$SPEC"
@@ -181,6 +187,84 @@ for mutant in RecoveryMutantFenceBeforeRace \
 done
 test -s "$ROOT/RecoveryAdmissionRaceWitness.cfg"
 test -s "$ROOT/RecoveryAdmissionFullWitness.cfg"
+
+grep -q '^Init ==' "$ADMISSION_SPEC"
+grep -q '^Next ==' "$ADMISSION_SPEC"
+grep -q '^Spec ==' "$ADMISSION_SPEC"
+grep -q '^SPECIFICATION Spec$' "$ADMISSION_CFG"
+grep -q '^AbstractAdmissionSpec ==' "$ADMISSION_SPEC"
+grep -q '^PROPERTY AbstractAdmissionSpec$' "$ADMISSION_CFG"
+
+awk '/^INVARIANT / { print $2 }' "$ADMISSION_CFG" |
+while IFS= read -r invariant; do
+    grep -q "^${invariant} ==" "$ADMISSION_SPEC" || {
+        echo "missing admission invariant definition: $invariant" >&2
+        exit 1
+    }
+done
+
+for action in LegacyBegin LegacyCommitBeforeActivation RemoveLegacyBinding \
+              ActivatePolicy LegacyCommitAfterActivation FileEnroll \
+              PublishUnadmittedMutant CorruptOwner BeginSeal \
+              ConcurrentSealAttempt SealCopyoutSuccess SealCopyoutFault \
+              CloseSourceFds BeginOrdinary BeginStaleClaimMutant \
+              CloseClaimedGrant ReuseClosedGrantFd AbortOrdinary \
+              PublishOrdinary ReuseConsumedGrantMutant \
+              AcquireBeforeRotation RotatePolicy AcquireWhileDraining \
+              ExecuteWaitingMutant ExecuteAcquired BeginRecoveryPair \
+              RejectInvalidPair AttemptRotateWhileStaged \
+              AbortRecoveryBeforeArm AttemptOldArm ArmV2 RetryWaiting \
+              MarkRecoveryReady PublishE4 PublishUnreadyE4Mutant \
+              FailRecoveryAfterArm; do
+    grep -q "^${action}" "$ADMISSION_SPEC" || {
+        echo "missing admission action: $action" >&2
+        exit 1
+    }
+done
+
+grep -Fq 'route.managed' "$ADMISSION_SPEC"
+grep -Fq 'nativeVerified' "$ADMISSION_SPEC"
+grep -Fq 'program = "sealing"' "$ADMISSION_SPEC"
+grep -Fq 'programDigest = ExpectedProgramDigest(g)' "$ADMISSION_SPEC"
+grep -Fq 'mapDigest = ExpectedMapDigest(g)' "$ADMISSION_SPEC"
+grep -Fq 'contractDigest = ExpectedContractDigest(g)' "$ADMISSION_SPEC"
+grep -Fq 'EffectiveGrantState(g)' "$ADMISSION_SPEC"
+grep -Fq 'StagedGrants = {}' "$ADMISSION_SPEC"
+grep -Fq 'gateHeld = FALSE' "$ADMISSION_SPEC"
+grep -Fq 'flags.armInputCopied' "$ADMISSION_SPEC"
+grep -Fq 'grants[GE4].state = "staged_recovery"' "$ADMISSION_SPEC"
+grep -Fq 'GrantId(g) # GrantContent(g)' "$ADMISSION_SPEC"
+if grep -Eq '(^|[^A-Za-z0-9_])(WF_|SF_)' "$ADMISSION_SPEC"; then
+    echo "fairness operator found in admission safety-only model" >&2
+    exit 1
+fi
+
+for mutant in AdmissionMutantUntrustedRoot AdmissionMutantWrongRealm \
+              AdmissionMutantPolicyRollback AdmissionMutantWrongPrevious \
+              AdmissionMutantActivateWithLegacy AdmissionMutantFakeNative \
+              AdmissionMutantUnadmittedPublish AdmissionMutantCopyoutOrphan \
+              AdmissionMutantSealWithoutReservation \
+              AdmissionMutantOwnerMismatch AdmissionMutantSealStalePolicy \
+              AdmissionMutantWrongProgramDigest \
+              AdmissionMutantWrongMapDigest \
+              AdmissionMutantWrongContractDigest \
+              AdmissionMutantAuthorityAmplification \
+              AdmissionMutantOrdinaryNonatomicClaim \
+              AdmissionMutantWrongPredecessor AdmissionMutantStaleClaim \
+              AdmissionMutantPairPartial AdmissionMutantPairBadChain \
+              AdmissionMutantDrainingExecute AdmissionMutantWaitHoldsGate \
+              AdmissionMutantLegacyCommit AdmissionMutantArmCopyout \
+              AdmissionMutantOldArmPublish AdmissionMutantRotateWhileStaged \
+              AdmissionMutantContentGrantConfusion AdmissionMutantFdRebind \
+              AdmissionMutantPublishUnreadyE4 \
+              AdmissionMutantDoubleConsume; do
+    test -s "$ROOT/$mutant.cfg"
+done
+for witness in AdmissionOrdinaryWitness AdmissionRecoveryWitness \
+               AdmissionRollbackWitness AdmissionStaleWitness \
+               AdmissionFdWitness; do
+    test -s "$ROOT/$witness.cfg"
+done
 
 echo "STATIC_CHECK_PASS files, configured invariants, and required actions present"
 echo "STATIC_CHECK_LIMITATION no TLA+ parsing or state-space exploration performed"
