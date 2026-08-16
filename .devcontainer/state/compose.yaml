@@ -1,0 +1,45 @@
+name: ebpfos-state-devcontainer
+
+services:
+  dev:
+    image: ${EBPFOS_STATE_IMAGE:?set EBPFOS_STATE_IMAGE or install ~/.config/ebpfos-agent/state-image}
+    pull_policy: missing
+    hostname: ebpfos-dev
+    init: true
+    command: sleep infinity
+    environment:
+      CODEX_HOME: /home/vscode/.codex
+      EBPFOS_AGENTSIGHT_ENDPOINT: http://127.0.0.1:7395
+    devices:
+      - /dev/kvm:/dev/kvm
+    group_add:
+      - "${EBPFOS_KVM_GID}"
+    labels:
+      com.agentsight.managed: "true"
+      com.agentsight.project: ebpfos
+      com.agentsight.agent: codex
+      com.agentsight.user: vscode
+      com.agentsight.workspace: /workspaces/ebpfos
+      com.agentsight.codex-home: /home/vscode/.codex
+    ports:
+      - "127.0.0.1:${EBPFOS_AGENTSIGHT_PORT:-17395}:7395"
+    volumes:
+      - ../..:/workspaces/ebpfos:cached
+      - type: bind
+        source: ${EBPFOS_CODEX_AUTH_FILE}
+        target: /home/vscode/.codex/auth.json
+        read_only: true
+      - type: bind
+        source: ${EBPFOS_BPFTOOL_FILE}
+        target: /usr/local/sbin/bpftool
+        read_only: true
+      - type: bind
+        source: ${EBPFOS_GITHUB_AUTH_DIR}
+        target: /run/secrets/ebpfos/github
+        read_only: true
+      - type: bind
+        source: ${EBPFOS_AGENTSIGHT_CONFIG_DIR}
+        target: /home/vscode/.config/agentsight
+      - type: bind
+        source: ${EBPFOS_AGENTSIGHT_DATA_DIR}
+        target: /home/vscode/.agentsight

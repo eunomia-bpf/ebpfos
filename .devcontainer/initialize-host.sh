@@ -21,6 +21,11 @@ codex_state_dir=${EBPFOS_CODEX_STATE_DIR:-"${HOME}/.local/share/ebpfos-devcontai
 agentsight_config_dir=${EBPFOS_AGENTSIGHT_CONFIG_DIR:-"${HOME}/.config/agentsight-ebpfos"}
 agentsight_data_dir=${EBPFOS_AGENTSIGHT_DATA_DIR:-"${HOME}/.local/share/agentsight-ebpfos"}
 agentsight_port=${EBPFOS_AGENTSIGHT_PORT:-17395}
+state_image_file=${EBPFOS_STATE_IMAGE_FILE:-"${HOME}/.config/ebpfos-agent/state-image"}
+state_image=${EBPFOS_STATE_IMAGE:-}
+if [[ -z ${state_image} && -f ${state_image_file} ]]; then
+  state_image=$(<"${state_image_file}")
+fi
 kvm_gid=$(stat -c '%g' /dev/kvm)
 
 if [[ ! -f ${codex_auth_file} ]]; then
@@ -43,7 +48,9 @@ for path in \
   "${github_auth_dir}" \
   "${codex_state_dir}" \
   "${agentsight_config_dir}" \
-  "${agentsight_data_dir}"; do
+  "${agentsight_data_dir}" \
+  "${state_image_file}" \
+  "${state_image}"; do
   if [[ ${path} == *$'\n'* || ${path} == *"'"* ]]; then
     echo "unsupported quote or newline in bind-mount path: ${path}" >&2
     exit 2
@@ -72,6 +79,9 @@ trap 'rm -f -- "${tmp_file}"' EXIT
   printf "EBPFOS_AGENTSIGHT_CONFIG_DIR='%s'\n" "${agentsight_config_dir}"
   printf "EBPFOS_AGENTSIGHT_DATA_DIR='%s'\n" "${agentsight_data_dir}"
   printf "EBPFOS_AGENTSIGHT_PORT='%s'\n" "${agentsight_port}"
+  if [[ -n ${state_image} ]]; then
+    printf "EBPFOS_STATE_IMAGE='%s'\n" "${state_image}"
+  fi
 } >"${tmp_file}"
 chmod 600 "${tmp_file}"
 mv -f -- "${tmp_file}" "${env_file}"

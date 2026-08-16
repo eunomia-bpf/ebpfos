@@ -3,7 +3,6 @@ set -euo pipefail
 
 codex_version=${EBPFOS_CODEX_VERSION:-0.147.0}
 codex_home=${CODEX_HOME:-"${HOME}/.codex"}
-codex_source=/run/secrets/ebpfos/codex-auth.json
 github_key=/run/secrets/ebpfos/github/id_ed25519
 github_kernel_key=/run/secrets/ebpfos/github/id_ed25519-ebpfos-linux
 
@@ -15,12 +14,10 @@ if ! command -v codex >/dev/null 2>&1 \
   npm install --global "@openai/codex@${codex_version}"
 fi
 
-# Seed a writable container credential once. The host credential remains a
-# read-only mount and is never copied into the image or repository.
-if [[ ! -f ${codex_home}/auth.json ]]; then
-  install -m 0600 "${codex_source}" "${codex_home}/auth.json"
+if [[ ! -r ${codex_home}/auth.json ]]; then
+  echo "Codex auth must be mounted read-only at ${codex_home}/auth.json" >&2
+  exit 2
 fi
-chmod 600 "${codex_home}/auth.json"
 
 cat >"${HOME}/.ssh/known_hosts" <<'EOF'
 github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl

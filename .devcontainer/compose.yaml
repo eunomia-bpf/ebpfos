@@ -19,6 +19,7 @@ services:
       com.agentsight.managed: "true"
       com.agentsight.project: ebpfos
       com.agentsight.agent: codex
+      com.agentsight.user: vscode
       com.agentsight.workspace: /workspaces/ebpfos
       com.agentsight.codex-home: /home/vscode/.codex
     ports:
@@ -30,7 +31,7 @@ services:
         target: /home/vscode/.codex
       - type: bind
         source: ${EBPFOS_CODEX_AUTH_FILE}
-        target: /run/secrets/ebpfos/codex-auth.json
+        target: /home/vscode/.codex/auth.json
         read_only: true
       - type: bind
         source: ${EBPFOS_BPFTOOL_FILE}
