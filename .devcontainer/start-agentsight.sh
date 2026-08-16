@@ -14,7 +14,11 @@ start_process() {
   if [[ -f ${pid_file} ]]; then
     local old_pid
     old_pid=$(<"${pid_file}")
-    if [[ ${old_pid} =~ ^[0-9]+$ ]] && kill -0 "${old_pid}" 2>/dev/null; then
+    if [[ ${old_pid} =~ ^[0-9]+$ ]] \
+      && kill -0 "${old_pid}" 2>/dev/null \
+      && [[ -r /proc/${old_pid}/cmdline ]] \
+      && grep -aq agentsight "/proc/${old_pid}/cmdline" \
+      && grep -aq "${name}" "/proc/${old_pid}/cmdline"; then
       return
     fi
   fi
