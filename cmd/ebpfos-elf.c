@@ -10,7 +10,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
 #include <unistd.h>
@@ -90,25 +89,54 @@ int ebpfos_map_update(int map_fd, const void *key, const void *value,
 	return bpf_syscall(BPF_MAP_UPDATE_ELEM, &attr);
 }
 
-static void *map_file(const char *path, size_t *size_out)
+static void *read_file_snapshot(const char *path, size_t *size_out)
 {
 	struct stat stat_buffer;
-	void *data;
+	unsigned char *data = NULL;
+	size_t offset = 0;
+	size_t size;
 	int fd = open(path, O_RDONLY | O_CLOEXEC);
 
 	if (fd < 0)
-		return MAP_FAILED;
-	if (fstat(fd, &stat_buffer) || stat_buffer.st_size <= 0) {
-		close(fd);
+		return NULL;
+	if (fstat(fd, &stat_buffer))
+		goto out_error;
+	if (!S_ISREG(stat_buffer.st_mode) || stat_buffer.st_size <= 0 ||
+	    (uintmax_t)stat_buffer.st_size > SIZE_MAX) {
 		errno = EINVAL;
-		return MAP_FAILED;
+		goto out_error;
 	}
-	data = mmap(NULL, (size_t)stat_buffer.st_size, PROT_READ, MAP_PRIVATE,
-		    fd, 0);
+	size = (size_t)stat_buffer.st_size;
+	data = malloc(size);
+	if (!data)
+		goto out_error;
+	while (offset < size) {
+		ssize_t count = read(fd, data + offset, size - offset);
+
+		if (count < 0) {
+			if (errno == EINTR)
+				continue;
+			goto out_error;
+		}
+		if (!count) {
+			errno = EIO;
+			goto out_error;
+		}
+		offset += (size_t)count;
+	}
 	close(fd);
-	if (data != MAP_FAILED)
-		*size_out = (size_t)stat_buffer.st_size;
+	*size_out = size;
 	return data;
+
+out_error:
+	{
+		int saved_errno = errno;
+
+		free(data);
+		close(fd);
+		errno = saved_errno;
+	}
+	return NULL;
 }
 
 static const Elf64_Shdr *elf_sections(const void *data, size_t size,
@@ -279,7 +307,7 @@ int ebpfos_load_program(const char *path, const char *section,
 	const Elf64_Shdr *program;
 	union bpf_attr attr = { 0 };
 	struct bpf_insn *instructions = NULL;
-	void *data = MAP_FAILED;
+	void *data = NULL;
 	char *log = NULL;
 	size_t log_size;
 	size_t size = 0;
@@ -291,8 +319,8 @@ int ebpfos_load_program(const char *path, const char *section,
 		errno = EINVAL;
 		return -1;
 	}
-	data = map_file(path, &size);
-	if (data == MAP_FAILED) {
+	data = read_file_snapshot(path, &size);
+	if (!data) {
 		perror(path);
 		return -1;
 	}
@@ -361,7 +389,7 @@ int ebpfos_load_program(const char *path, const char *section,
 out:
 	free(instructions);
 	free(log);
-	munmap(data, size);
+	free(data);
 	return fd;
 }
 
