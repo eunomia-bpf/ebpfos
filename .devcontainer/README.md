@@ -22,11 +22,13 @@ No credential is built into the image or committed to Git.
   `/run/secrets/ebpfos/codex-auth.json`. On first creation, `post-create.sh`
   seeds a private, writable container copy under a host-persisted project state
   directory. This lets Codex refresh its cache without rewriting the host file.
-- Git pushes use one write-enabled deploy key scoped only to
-  `eunomia-bpf/ebpfos`. Provision it on each host with:
+- Git pushes use separate write-enabled deploy keys scoped to the parent and
+  kernel repositories. GitHub does not allow one deploy key to be reused across
+  repositories. Provision both keys on each host with:
 
   ```sh
   .devcontainer/provision-github-deploy-key.sh
+  .devcontainer/provision-github-deploy-key.sh eunomia-bpf/ebpfos-linux
   ```
 
   A deploy key cannot open pull requests or write issues. For those API actions,

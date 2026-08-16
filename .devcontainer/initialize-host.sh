@@ -79,5 +79,8 @@ trap - EXIT
 
 echo "prepared eBPFOS devcontainer host paths"
 if [[ ! -f ${github_auth_dir}/id_ed25519 ]]; then
-  echo "GitHub deploy key is not provisioned; run .devcontainer/provision-github-deploy-key.sh on the host" >&2
+  echo "parent GitHub deploy key is not provisioned; run .devcontainer/provision-github-deploy-key.sh on the host" >&2
+fi
+if [[ ! -f ${github_auth_dir}/id_ed25519-ebpfos-linux ]]; then
+  echo "kernel GitHub deploy key is not provisioned; run .devcontainer/provision-github-deploy-key.sh eunomia-bpf/ebpfos-linux on the host" >&2
 fi

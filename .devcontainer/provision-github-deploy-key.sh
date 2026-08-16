@@ -4,10 +4,22 @@ set -euo pipefail
 
 repo=${1:-eunomia-bpf/ebpfos}
 github_auth_dir=${EBPFOS_GITHUB_AUTH_DIR:-"${HOME}/.config/ebpfos-agent/github"}
-private_key=${github_auth_dir}/id_ed25519
+case "${repo}" in
+  eunomia-bpf/ebpfos)
+    key_name=id_ed25519
+    ;;
+  eunomia-bpf/ebpfos-linux)
+    key_name=id_ed25519-ebpfos-linux
+    ;;
+  *)
+    echo "unsupported repository: ${repo}" >&2
+    exit 2
+    ;;
+esac
+private_key=${github_auth_dir}/${key_name}
 public_key=${private_key}.pub
 host_label=$(hostname -s | tr -cd 'A-Za-z0-9._-')
-title="ebpfos-devcontainer-${host_label:-host}"
+title="$(basename "${repo}")-devcontainer-${host_label:-host}"
 
 command -v gh >/dev/null || { echo "missing gh CLI on host" >&2; exit 2; }
 gh auth status >/dev/null

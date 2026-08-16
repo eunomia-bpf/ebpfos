@@ -5,6 +5,7 @@ codex_version=${EBPFOS_CODEX_VERSION:-0.147.0}
 codex_home=${CODEX_HOME:-"${HOME}/.codex"}
 codex_source=/run/secrets/ebpfos/codex-auth.json
 github_key=/run/secrets/ebpfos/github/id_ed25519
+github_kernel_key=/run/secrets/ebpfos/github/id_ed25519-ebpfos-linux
 
 mkdir -p "${codex_home}" "${HOME}/.local/bin" "${HOME}/.ssh"
 chmod 700 "${codex_home}" "${HOME}/.ssh"
@@ -40,6 +41,23 @@ EOF
   git config --global --replace-all \
     'url.git@github-ebpfos:eunomia-bpf/ebpfos.git.insteadOf' \
     'https://github.com/eunomia-bpf/ebpfos.git'
+fi
+
+if [[ -f ${github_kernel_key} ]]; then
+  cat >>"${HOME}/.ssh/config" <<EOF
+
+Host github-ebpfos-linux
+  HostName github.com
+  User git
+  IdentityFile ${github_kernel_key}
+  IdentitiesOnly yes
+  StrictHostKeyChecking yes
+  UserKnownHostsFile ${HOME}/.ssh/known_hosts
+EOF
+  chmod 600 "${HOME}/.ssh/config"
+  git config --global --replace-all \
+    'url.git@github-ebpfos-linux:eunomia-bpf/ebpfos-linux.git.insteadOf' \
+    'https://github.com/eunomia-bpf/ebpfos-linux.git'
 fi
 
 ln -sfn /workspaces/ebpfos/.devcontainer/bin/gh-agent "${HOME}/.local/bin/gh-agent"
