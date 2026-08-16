@@ -61,9 +61,12 @@ EBPFOS_IMPORTED_CODEX_HOME=/path/to/second/sanitized/codex-home \
 
 The builder uses the project state at
 `~/.local/share/ebpfos-devcontainer/codex`, merges unique sessions from the
-second state directory, rejects session collisions, excludes auth and
-credential-named files, pushes an immutable tag, and writes the resulting
-digest reference to `~/.config/ebpfos-agent/state-image`. Copy that small,
+second state directory, accepts only byte-identical or append-only versions of
+the same task, and rejects divergent collisions. Both sanitized source
+snapshots remain under `.imports` while the longer append-only version becomes
+the resumable session. The builder excludes auth and credential-named files,
+pushes an immutable tag, and writes the resulting digest reference to
+`~/.config/ebpfos-agent/state-image`. Copy that small,
 non-secret reference to another host along with its host-local credentials, or
 set `EBPFOS_STATE_IMAGE` explicitly before opening the state configuration.
 The image's `/usr/local/share/ebpfos/state-manifest.json` records only revision

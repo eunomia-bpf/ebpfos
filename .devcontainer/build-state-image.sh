@@ -47,6 +47,8 @@ copy_sanitized() {
 }
 
 copy_sanitized "${primary_home}" "${stage}/codex-home"
+mkdir -p "${stage}/codex-home/.imports/primary"
+copy_sanitized "${primary_home}" "${stage}/codex-home/.imports/primary"
 primary_sessions=$(find "${primary_home}/sessions" -type f -name '*.jsonl' 2>/dev/null | wc -l)
 imported_sessions=0
 if [[ -n ${imported_home} ]]; then
@@ -56,6 +58,26 @@ if [[ -n ${imported_home} ]]; then
   copy_sanitized "${stage}/imported" "${stage}/codex-home/.imports/secondary"
   rsync -a --ignore-existing "${stage}/imported/" "${stage}/codex-home/"
   imported_sessions=$(find "${imported_home}/sessions" -type f -name '*.jsonl' 2>/dev/null | wc -l)
+  while IFS= read -r -d '' imported_session; do
+    relative=${imported_session#"${stage}/imported/"}
+    merged_session="${stage}/codex-home/${relative}"
+    if cmp -s "${merged_session}" "${imported_session}"; then
+      continue
+    fi
+    merged_size=$(stat -c '%s' "${merged_session}")
+    imported_size=$(stat -c '%s' "${imported_session}")
+    if (( merged_size < imported_size )) \
+      && cmp -s -n "${merged_size}" "${merged_session}" "${imported_session}"; then
+      cp -a "${imported_session}" "${merged_session}"
+      continue
+    fi
+    if (( imported_size < merged_size )) \
+      && cmp -s -n "${imported_size}" "${merged_session}" "${imported_session}"; then
+      continue
+    fi
+    echo "divergent session collision: ${relative}" >&2
+    exit 2
+  done < <(find "${stage}/imported/sessions" -type f -name '*.jsonl' -print0 2>/dev/null)
 fi
 
 for forbidden in \
@@ -69,8 +91,8 @@ for forbidden in \
 done
 
 merged_sessions=$(find "${stage}/codex-home/sessions" -type f -name '*.jsonl' 2>/dev/null | wc -l)
-if (( merged_sessions < primary_sessions + imported_sessions )); then
-  echo "session collision detected while merging Codex homes" >&2
+if (( merged_sessions < primary_sessions || merged_sessions < imported_sessions )); then
+  echo "session loss detected while merging Codex homes" >&2
   exit 2
 fi
 
