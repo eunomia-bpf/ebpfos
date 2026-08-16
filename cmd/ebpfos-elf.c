@@ -18,6 +18,10 @@
 #error "bpf syscall number is unavailable"
 #endif
 
+#ifndef R_BPF_64_64
+#define R_BPF_64_64 1
+#endif
+
 #define EBPFOS_DEFAULT_VERIFIER_LOG_SIZE (1U << 20)
 #define EBPFOS_PROVIDER_VERIFIER_LOG_SIZE (16U << 20)
 #define EBPFOS_MAX_VERIFIER_LOG_SIZE (64U << 20)
@@ -298,8 +302,9 @@ static int patch_map_relocations(const void *data, size_t size,
 	return map_symbol && !patched ? -1 : 0;
 }
 
-int ebpfos_load_program(const char *path, const char *section,
-			const struct ebpfos_program_load_opts *opts)
+int ebpfos_load_program_snapshot(const void *data, size_t size,
+				 const char *source, const char *section,
+				 const struct ebpfos_program_load_opts *opts)
 {
 	static const char license[] = "GPL";
 	const Elf64_Ehdr *header;
@@ -307,21 +312,14 @@ int ebpfos_load_program(const char *path, const char *section,
 	const Elf64_Shdr *program;
 	union bpf_attr attr = { 0 };
 	struct bpf_insn *instructions = NULL;
-	void *data = NULL;
 	char *log = NULL;
 	size_t log_size;
-	size_t size = 0;
 	size_t instruction_count;
 	unsigned int program_index;
 	int fd = -1;
 
-	if (!opts) {
+	if (!data || !size || !source || !section || !opts) {
 		errno = EINVAL;
-		return -1;
-	}
-	data = read_file_snapshot(path, &size);
-	if (!data) {
-		perror(path);
 		return -1;
 	}
 	sections = elf_sections(data, size, &header);
@@ -329,7 +327,8 @@ int ebpfos_load_program(const char *path, const char *section,
 	if (!program || !program->sh_size ||
 	    program->sh_size % sizeof(struct bpf_insn)) {
 		errno = ENOEXEC;
-		fprintf(stderr, "%s: invalid or missing section %s\n", path, section);
+		fprintf(stderr, "%s: invalid or missing section %s\n", source,
+			section);
 		goto out;
 	}
 	instruction_count = program->sh_size / sizeof(struct bpf_insn);
@@ -345,7 +344,7 @@ int ebpfos_load_program(const char *path, const char *section,
 					       opts->map_fd)) {
 		errno = ENOEXEC;
 		fprintf(stderr, "%s: unsupported relocation in section %s\n",
-			path, section);
+			source, section);
 		goto out;
 	}
 
@@ -384,11 +383,31 @@ int ebpfos_load_program(const char *path, const char *section,
 	if (fd < 0)
 		fprintf(stderr,
 			"BPF_PROG_LOAD %s/%s: %s (log=%zu true=%u)\n%s\n",
-			path, section, strerror(errno), log_size,
+			source, section, strerror(errno), log_size,
 			attr.log_true_size, log);
 out:
 	free(instructions);
 	free(log);
+	return fd;
+}
+
+int ebpfos_load_program(const char *path, const char *section,
+			const struct ebpfos_program_load_opts *opts)
+{
+	void *data;
+	size_t size = 0;
+	int fd;
+
+	if (!path || !section || !opts) {
+		errno = EINVAL;
+		return -1;
+	}
+	data = read_file_snapshot(path, &size);
+	if (!data) {
+		perror(path);
+		return -1;
+	}
+	fd = ebpfos_load_program_snapshot(data, size, path, section, opts);
 	free(data);
 	return fd;
 }

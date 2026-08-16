@@ -2,6 +2,7 @@
 #ifndef EBPFOS_ELF_H
 #define EBPFOS_ELF_H
 
+#include <stddef.h>
 #include <stdint.h>
 
 /* Mirrors the pinned kernel fork without depending on the host's bpf.h. */
@@ -21,6 +22,15 @@ struct ebpfos_program_load_opts {
  */
 int ebpfos_load_program(const char *path, const char *section,
 			const struct ebpfos_program_load_opts *opts);
+
+/*
+ * Load from a caller-owned immutable snapshot.  Package admission uses this
+ * entrypoint so whole-ELF hashing, parsing, relocation, and BPF_PROG_LOAD all
+ * consume the same bytes instead of reopening a pathname.
+ */
+int ebpfos_load_program_snapshot(const void *data, size_t size,
+				 const char *source, const char *section,
+				 const struct ebpfos_program_load_opts *opts);
 
 int ebpfos_create_array_map(uint32_t key_size, uint32_t value_size,
 			    uint32_t max_entries, uint32_t map_flags);

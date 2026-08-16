@@ -39,11 +39,13 @@ RUN apt-get update \
         libzstd-dev \
         lld \
         llvm \
+        musl-tools \
         ninja-build \
         openjdk-21-jre-headless \
         openssh-client \
         pkg-config \
         python3 \
+        python3-jsonschema \
         python3-pip \
         python3-venv \
         qemu-system-x86 \

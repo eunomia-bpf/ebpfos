@@ -15,6 +15,7 @@ if [[ ! -c /dev/kvm ]]; then
 fi
 
 codex_auth_file=${EBPFOS_CODEX_AUTH_FILE:-"${HOME}/.codex/auth.json"}
+bpftool_file=${EBPFOS_BPFTOOL_FILE:-"${HOME}/.local/share/ebpfos-toolchain/bpftool-v7.7.0"}
 github_auth_dir=${EBPFOS_GITHUB_AUTH_DIR:-"${HOME}/.config/ebpfos-agent/github"}
 codex_state_dir=${EBPFOS_CODEX_STATE_DIR:-"${HOME}/.local/share/ebpfos-devcontainer/codex"}
 agentsight_config_dir=${EBPFOS_AGENTSIGHT_CONFIG_DIR:-"${HOME}/.config/agentsight-ebpfos"}
@@ -27,9 +28,18 @@ if [[ ! -f ${codex_auth_file} ]]; then
   echo "run 'codex login' on the host or set EBPFOS_CODEX_AUTH_FILE" >&2
   exit 2
 fi
+if [[ ! -f ${bpftool_file} ]]; then
+  echo "missing policy-pinned bpftool: ${bpftool_file}" >&2
+  echo "install the eBPFOS v7.7.0 toolchain binary or set EBPFOS_BPFTOOL_FILE" >&2
+  exit 2
+fi
+printf '%s  %s\n' \
+  8d90219edf52eacd3416ded92f2137f7ab87eeef2379b5d4b24e5395a79c9587 \
+  "${bpftool_file}" | sha256sum -c - >/dev/null
 
 for path in \
   "${codex_auth_file}" \
+  "${bpftool_file}" \
   "${github_auth_dir}" \
   "${codex_state_dir}" \
   "${agentsight_config_dir}" \
@@ -56,6 +66,7 @@ trap 'rm -f -- "${tmp_file}"' EXIT
 {
   printf "EBPFOS_KVM_GID='%s'\n" "${kvm_gid}"
   printf "EBPFOS_CODEX_AUTH_FILE='%s'\n" "${codex_auth_file}"
+  printf "EBPFOS_BPFTOOL_FILE='%s'\n" "${bpftool_file}"
   printf "EBPFOS_GITHUB_AUTH_DIR='%s'\n" "${github_auth_dir}"
   printf "EBPFOS_CODEX_STATE_DIR='%s'\n" "${codex_state_dir}"
   printf "EBPFOS_AGENTSIGHT_CONFIG_DIR='%s'\n" "${agentsight_config_dir}"

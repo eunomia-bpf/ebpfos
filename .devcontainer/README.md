@@ -9,6 +9,11 @@ The container includes the kernel, eBPF, QEMU/KVM, TLA+, Codex, and AgentSight
 tooling used by this repository. `/dev/kvm` is passed through with the host KVM
 group instead of running the container privileged.
 
+The admission policy also pins an exact bpftool binary. Keep the verified
+binary at `~/.local/share/ebpfos-toolchain/bpftool-v7.7.0`, or set
+`EBPFOS_BPFTOOL_FILE` to its host path before opening the container. The
+initializer checks its SHA-256 before mounting it read-only.
+
 ## Credential boundaries
 
 No credential is built into the image or committed to Git.
@@ -30,7 +35,7 @@ No credential is built into the image or committed to Git.
   `~/.config/ebpfos-agent/github/token`. Inside the container, use `gh-agent`
   rather than `gh`; the GitHub App private key must remain on the host.
 
-Override host paths with `EBPFOS_CODEX_AUTH_FILE`,
+Override host paths with `EBPFOS_CODEX_AUTH_FILE`, `EBPFOS_BPFTOOL_FILE`,
 `EBPFOS_GITHUB_AUTH_DIR`, `EBPFOS_CODEX_STATE_DIR`,
 `EBPFOS_AGENTSIGHT_CONFIG_DIR`, or `EBPFOS_AGENTSIGHT_DATA_DIR` before opening
 the container. This is the portability boundary when moving to another Linux

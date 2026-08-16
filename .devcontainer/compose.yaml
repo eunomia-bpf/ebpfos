@@ -33,6 +33,10 @@ services:
         target: /run/secrets/ebpfos/codex-auth.json
         read_only: true
       - type: bind
+        source: ${EBPFOS_BPFTOOL_FILE}
+        target: /usr/local/sbin/bpftool
+        read_only: true
+      - type: bind
         source: ${EBPFOS_GITHUB_AUTH_DIR}
         target: /run/secrets/ebpfos/github
         read_only: true

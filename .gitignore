@@ -1,6 +1,7 @@
 /.build/
 /results/
 /.devcontainer/.env
+__pycache__/
 *.o
 *.a
 *.so
