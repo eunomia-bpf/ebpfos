@@ -10,6 +10,7 @@ ARG SOURCE_REVISION
 USER root
 
 RUN npm install --global "@openai/codex@${CODEX_VERSION}"
+RUN install -d -m 0755 /usr/local/share/ebpfos
 
 COPY --chmod=0755 agentsight /usr/local/bin/agentsight
 COPY --chown=vscode:vscode codex-home/ /home/vscode/.codex/
