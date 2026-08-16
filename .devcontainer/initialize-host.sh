@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Prepare host-only bind-mount paths without reading or copying credential contents.
+set -euo pipefail
+
+root_dir=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+env_file="${root_dir}/.env"
+
+if [[ $(uname -s) != Linux ]]; then
+  echo "eBPFOS devcontainer requires a Linux Docker host" >&2
+  exit 2
+fi
+if [[ ! -c /dev/kvm ]]; then
+  echo "missing /dev/kvm on the Docker host" >&2
+  exit 2
+fi
+
+codex_auth_file=${EBPFOS_CODEX_AUTH_FILE:-"${HOME}/.codex/auth.json"}
+github_auth_dir=${EBPFOS_GITHUB_AUTH_DIR:-"${HOME}/.config/ebpfos-agent/github"}
+codex_state_dir=${EBPFOS_CODEX_STATE_DIR:-"${HOME}/.local/share/ebpfos-devcontainer/codex"}
+agentsight_config_dir=${EBPFOS_AGENTSIGHT_CONFIG_DIR:-"${HOME}/.config/agentsight-ebpfos"}
+agentsight_data_dir=${EBPFOS_AGENTSIGHT_DATA_DIR:-"${HOME}/.local/share/agentsight-ebpfos"}
+agentsight_port=${EBPFOS_AGENTSIGHT_PORT:-17395}
+kvm_gid=$(stat -c '%g' /dev/kvm)
+
+if [[ ! -f ${codex_auth_file} ]]; then
+  echo "missing Codex file credential: ${codex_auth_file}" >&2
+  echo "run 'codex login' on the host or set EBPFOS_CODEX_AUTH_FILE" >&2
+  exit 2
+fi
+
+for path in \
+  "${codex_auth_file}" \
+  "${github_auth_dir}" \
+  "${codex_state_dir}" \
+  "${agentsight_config_dir}" \
+  "${agentsight_data_dir}"; do
+  if [[ ${path} == *$'\n'* || ${path} == *"'"* ]]; then
+    echo "unsupported quote or newline in bind-mount path: ${path}" >&2
+    exit 2
+  fi
+done
+
+mkdir -p \
+  "${github_auth_dir}" \
+  "${codex_state_dir}" \
+  "${agentsight_config_dir}" \
+  "${agentsight_data_dir}"
+chmod 700 \
+  "${github_auth_dir}" \
+  "${codex_state_dir}" \
+  "${agentsight_config_dir}" \
+  "${agentsight_data_dir}"
+
+tmp_file=$(mktemp "${env_file}.tmp.XXXXXX")
+trap 'rm -f -- "${tmp_file}"' EXIT
+{
+  printf "EBPFOS_KVM_GID='%s'\n" "${kvm_gid}"
+  printf "EBPFOS_CODEX_AUTH_FILE='%s'\n" "${codex_auth_file}"
+  printf "EBPFOS_GITHUB_AUTH_DIR='%s'\n" "${github_auth_dir}"
+  printf "EBPFOS_CODEX_STATE_DIR='%s'\n" "${codex_state_dir}"
+  printf "EBPFOS_AGENTSIGHT_CONFIG_DIR='%s'\n" "${agentsight_config_dir}"
+  printf "EBPFOS_AGENTSIGHT_DATA_DIR='%s'\n" "${agentsight_data_dir}"
+  printf "EBPFOS_AGENTSIGHT_PORT='%s'\n" "${agentsight_port}"
+} >"${tmp_file}"
+chmod 600 "${tmp_file}"
+mv -f -- "${tmp_file}" "${env_file}"
+trap - EXIT
+
+echo "prepared eBPFOS devcontainer host paths"
+if [[ ! -f ${github_auth_dir}/id_ed25519 ]]; then
+  echo "GitHub deploy key is not provisioned; run .devcontainer/provision-github-deploy-key.sh on the host" >&2
+fi
