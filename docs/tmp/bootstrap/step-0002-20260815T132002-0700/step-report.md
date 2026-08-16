@@ -153,6 +153,18 @@ deliberately broken epoch, streaming, and recovery mutants were rejected by
 their intended invariants.  These are bounded safety results, not a proof of
 liveness, crash durability, or C-to-model correspondence.
 
+## Component-Compiler Gate
+
+The component-compiler MVP keeps the ordinary restricted-C-to-LLVM-BPF path.
+Its hermetic host-admission gate pinned canonical policy
+`e3b89623146b7ddc1468a31148d37c90d93b60aa470e8cd82f1959a06df30be9`,
+V1 ELF `62be096f1fd1f2fe6ba7c03994264481ef1e7af9c776550c22b0fd79ba24c159`,
+and V2 ELF `8912e35cf545b4011044029db6a313814ce4bfce716b3a2356d52a05243b0f89`.
+All 18 source origins matched, both dependency closures stayed inside the
+private snapshot, and 38 positive/negative tests plus two byte-identical full
+generations passed.  This is a host package gate; independent kernel-side
+policy/package enrollment remains future work.
+
 ## Evidence Boundary And Next Node
 
 This result establishes the load-bearing mechanism for one real Linux-owned,

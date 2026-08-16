@@ -1,0 +1,341 @@
+{
+  "$schema": "contracts/schema/admission-policy.schema.json",
+  "format_version": 1,
+  "identity": {
+    "id": "file-provider-production",
+    "version": 1,
+    "component_id": "0x46494c4500000001"
+  },
+  "toolchain": {
+    "clang": {
+      "executable": "clang",
+      "sha256": "sha256:8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+    },
+    "bpftool": {
+      "executable": "bpftool",
+      "sha256": "sha256:8d90219edf52eacd3416ded92f2137f7ab87eeef2379b5d4b24e5395a79c9587"
+    },
+    "cflags": [
+      "-target",
+      "bpf",
+      "-O2",
+      "-g",
+      "-nostdinc",
+      "-fdebug-compilation-dir=.",
+      "-D__TARGET_ARCH_x86",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "ir_cflags": ["-target", "bpf", "-O2", "-g"],
+    "include_dirs": ["components/include"]
+  },
+  "contract_constraints": {
+    "interface_hash": "sha256:3d0babb8fb7351d8ceb433fac23fdc910fb866cbe38cb6e24065e3da4bf7b69a",
+    "source_checks_hash": "sha256:45624f0bfcec6bf2a8e97763d195cc62892b37be331b9eadb597ef9f00008a6c",
+    "authority_hash": "sha256:156f5fea1b3ee5dba1fa08185b309a7f5e8307d84c1fae45068cc8df8d127393",
+    "abstract_schema_hash": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999"
+  },
+  "origins": [
+    {
+      "role": "provider-v1-source",
+      "path": "components/file/file_v1.bpf.c",
+      "sha256": "sha256:77646bca4bf81d710c2041c28253f05795944f156841b8c1cd22f7755dfe1e7d"
+    },
+    {
+      "role": "provider-v1-layout",
+      "path": "components/file/file_v1.h",
+      "sha256": "sha256:4dfa458c00fd535403a6430eb0963cd6b1278a39d2f1538f7ff252512090665c"
+    },
+    {
+      "role": "provider-v2-source",
+      "path": "components/file/file_v2.bpf.c",
+      "sha256": "sha256:8ec5a7a7c7d991b77367f0f828c6d1bcc681f248aa9115d896e8043f0c4bb0fd"
+    },
+    {
+      "role": "provider-v2-layout",
+      "path": "components/file/file_v2.h",
+      "sha256": "sha256:6ae08e25ca18d8924fb628d513a567884b28d609e6546088ca2fb1a7a90ba48e"
+    },
+    {
+      "role": "component-abi",
+      "path": "components/include/ebpfos_bpf.h",
+      "sha256": "sha256:504cea46ade1bfdc0ef1d28210a9f15d5c64dfb1bff04be0cee6a533253b113a"
+    },
+    {
+      "role": "linux-uapi",
+      "path": "kernel/include/uapi/linux/ebpfos.h",
+      "sha256": "sha256:e1dc0e3a5f9c013bb007fbcebe6295834936d5f71da5d3672334fe9c791d871e"
+    },
+    {
+      "role": "linux-uapi-ioctl",
+      "path": "kernel/include/uapi/linux/ioctl.h",
+      "sha256": "sha256:ba73b5892de6605e6c40b151820e367dfcb98cbdb3f8f468c5ef2bd8437df873"
+    },
+    {
+      "role": "asm-generic-ioctl",
+      "path": "kernel/include/uapi/asm-generic/ioctl.h",
+      "sha256": "sha256:8629514cdd724a7100fc6eea84d93db5fbc3285431a1631a77c7f8006b70bce0"
+    },
+    {
+      "role": "linux-uapi-types",
+      "path": "kernel/include/uapi/linux/types.h",
+      "sha256": "sha256:f22c5bf977c0bb939577ce7aaa3f69c74e2f5cfa4cd42ff6fb768ce119c9c6fd"
+    },
+    {
+      "role": "asm-generic-types",
+      "path": "kernel/include/uapi/asm-generic/types.h",
+      "sha256": "sha256:e768a8355242ccf2c18e629ff7cebd9cbeda19e7f6823e16f163efa02ce29d35"
+    },
+    {
+      "role": "asm-generic-int-ll64",
+      "path": "kernel/include/uapi/asm-generic/int-ll64.h",
+      "sha256": "sha256:faca16150492e943a43c83e6b3069531dd498ef15dc612fb2051b88f7da83afc"
+    },
+    {
+      "role": "x86-uapi-bitsperlong",
+      "path": "kernel/arch/x86/include/uapi/asm/bitsperlong.h",
+      "sha256": "sha256:8ef5efeb3f25ae47ce03ba892f5caf77631b1257715fc12de72c21e61db17e43"
+    },
+    {
+      "role": "asm-generic-bitsperlong",
+      "path": "kernel/include/uapi/asm-generic/bitsperlong.h",
+      "sha256": "sha256:fa25db88dc972820b72f8baf9cea6f39ca7f5bd0cf39182089409f6676fa90b6"
+    },
+    {
+      "role": "linux-uapi-posix-types",
+      "path": "kernel/include/uapi/linux/posix_types.h",
+      "sha256": "sha256:bc68636a383418f235d3457e4b21cf27cefc7c7f3edea4c1f6706f1018db196f"
+    },
+    {
+      "role": "linux-uapi-stddef",
+      "path": "kernel/include/uapi/linux/stddef.h",
+      "sha256": "sha256:3703ea363b0f4d3b75a3a1f59b7daaa0b81f2e18cc459fedd6b1df331e8662b8"
+    },
+    {
+      "role": "x86-uapi-posix-types",
+      "path": "kernel/arch/x86/include/uapi/asm/posix_types.h",
+      "sha256": "sha256:c7273fd75b14e5e029619af15bf176f5c676bf3ac0cf71ec7de9e1b3586acd19"
+    },
+    {
+      "role": "x86-uapi-posix-types-64",
+      "path": "kernel/arch/x86/include/uapi/asm/posix_types_64.h",
+      "sha256": "sha256:5cdabc01dac0a3e9731ac16353210a615ca44e85b6ec9eafd2e79206e0b26c76"
+    },
+    {
+      "role": "asm-generic-posix-types",
+      "path": "kernel/include/uapi/asm-generic/posix_types.h",
+      "sha256": "sha256:7f53b56be32916547aca34f8cede9eb1018adea3d223b9f01ba30b1ff0e7ef3a"
+    }
+  ],
+  "source_check_origins": {
+    "components": [
+      "components/file/file_v1.h",
+      "components/file/file_v2.h",
+      "components/include/ebpfos_bpf.h"
+    ],
+    "linux-uapi": ["kernel/include/uapi/linux/ebpfos.h"]
+  },
+  "source_check_profiles": {
+    "components": {
+      "nostdinc": true,
+      "defines": [],
+      "dependencies": [
+        "components/file/file_v1.h",
+        "components/file/file_v2.h",
+        "components/include/ebpfos_bpf.h"
+      ],
+      "generated_headers": []
+    },
+    "linux-uapi": {
+      "nostdinc": true,
+      "defines": ["__EXPORTED_HEADERS__=1"],
+      "dependencies": [
+        "kernel/arch/x86/include/uapi/asm/bitsperlong.h",
+        "kernel/arch/x86/include/uapi/asm/posix_types.h",
+        "kernel/arch/x86/include/uapi/asm/posix_types_64.h",
+        "kernel/include/uapi/asm-generic/bitsperlong.h",
+        "kernel/include/uapi/asm-generic/int-ll64.h",
+        "kernel/include/uapi/asm-generic/ioctl.h",
+        "kernel/include/uapi/asm-generic/posix_types.h",
+        "kernel/include/uapi/asm-generic/types.h",
+        "kernel/include/uapi/linux/ebpfos.h",
+        "kernel/include/uapi/linux/ioctl.h",
+        "kernel/include/uapi/linux/posix_types.h",
+        "kernel/include/uapi/linux/stddef.h",
+        "kernel/include/uapi/linux/types.h"
+      ],
+      "generated_headers": [
+        {
+          "path": "asm/ioctl.h",
+          "sha256": "sha256:9c6ca9e365296a6b66747cbebdcf76972b8cce7aab91e55bf4ab1f3581df9c2a",
+          "content": "#include <asm-generic/ioctl.h>\n"
+        },
+        {
+          "path": "asm/types.h",
+          "sha256": "sha256:b6bdcd528bce555b2ecb58e8a1624e3e13e09312c31318023c4e86b957e2b01f",
+          "content": "#include <asm-generic/types.h>\n"
+        }
+      ]
+    }
+  },
+  "authority": {
+    "capabilities": [
+      {
+        "id": 1,
+        "name": "file.read",
+        "effects": ["map.lookup", "object.read", "state.read"]
+      },
+      {
+        "id": 2,
+        "name": "file.append",
+        "effects": ["map.lookup", "map.update", "object.write", "state.read", "state.write"]
+      },
+      {
+        "id": 3,
+        "name": "file.migrate",
+        "effects": ["map.lookup", "map.update", "state.read", "state.write"]
+      }
+    ],
+    "ceiling": ["file.append", "file.migrate", "file.read"]
+  },
+  "providers": [
+    {
+      "name": "file-v1",
+      "expected_elf_sha256": "sha256:62be096f1fd1f2fe6ba7c03994264481ef1e7af9c776550c22b0fd79ba24c159",
+      "contract": {
+        "id": 1,
+        "name": "file-v1",
+        "language": "c",
+        "source": "components/file/file_v1.bpf.c",
+        "program": {
+          "section": "syscall/ebpfos_file_v1",
+          "symbol": "ebpfos_file_v1"
+        },
+        "schema_hash": "sha256:e20817b49ed142373257ef9b90e4141c292354237243a4a3737d41bbb5151474",
+        "runtime_schema_hash": "0xc63b53e891db458e",
+        "runtime_schema_symbols": {
+          "components": "EBPFOS_FILE_V1_SCHEMA_HASH",
+          "linux-uapi": "EBPFOS_FILE_SCHEMA_V1"
+        },
+        "maps": [
+          {
+            "id": 1,
+            "name": "state",
+            "symbol": "ebpfos_file_v1_state",
+            "type": "array",
+            "key_size": 4,
+            "value_size": 256,
+            "max_entries": 131073,
+            "flags": ["user-frozen-before-attach"],
+            "source_tuple": {
+              "group": "linux-uapi",
+              "key_size": "EBPFOS_FILE_V1_KEY_SIZE",
+              "value_size": "EBPFOS_FILE_V1_VALUE_SIZE",
+              "max_entries": "EBPFOS_FILE_V1_MAX_ENTRIES"
+            }
+          }
+        ],
+        "capabilities": ["file.append", "file.migrate", "file.read"],
+        "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+        "budgets": {
+          "max_stack_bytes": 512,
+          "max_instructions": 1000000,
+          "max_maps": 1,
+          "max_map_bytes": 34078980,
+          "max_call_bytes": 1024,
+          "max_loop_iterations": 1024,
+          "max_tail_calls": 0
+        }
+      },
+      "dependencies": [
+        "components/file/file_v1.bpf.c",
+        "components/file/file_v1.h",
+        "components/include/ebpfos_bpf.h"
+      ],
+      "audit": {
+        "map_type_ids": [2],
+        "allowed_helpers": [
+          {
+            "id": 1,
+            "name": "map-lookup-elem",
+            "count": 1,
+            "effects": ["map.lookup", "map.update", "state.read", "state.write"]
+          }
+        ],
+        "context_effects": ["object.read", "object.write"],
+        "derived_effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+        "max_static_instructions": 4096
+      }
+    },
+    {
+      "name": "file-v2",
+      "expected_elf_sha256": "sha256:8912e35cf545b4011044029db6a313814ce4bfce716b3a2356d52a05243b0f89",
+      "contract": {
+        "id": 2,
+        "name": "file-v2",
+        "language": "c",
+        "source": "components/file/file_v2.bpf.c",
+        "program": {
+          "section": "syscall/ebpfos_file_v2",
+          "symbol": "ebpfos_file_v2"
+        },
+        "schema_hash": "sha256:4de66179de968df82e67828230135238eb0c0b72c3a80ea7fe726659a03cf41c",
+        "runtime_schema_hash": "0xeee4a07cb179aee4",
+        "runtime_schema_symbols": {
+          "components": "EBPFOS_FILE_V2_SCHEMA_HASH",
+          "linux-uapi": "EBPFOS_FILE_SCHEMA_V2"
+        },
+        "maps": [
+          {
+            "id": 1,
+            "name": "state",
+            "symbol": "ebpfos_file_v2_state",
+            "type": "array",
+            "key_size": 4,
+            "value_size": 1056,
+            "max_entries": 32770,
+            "flags": ["user-frozen-before-attach"],
+            "source_tuple": {
+              "group": "linux-uapi",
+              "key_size": "EBPFOS_FILE_V2_KEY_SIZE",
+              "value_size": "EBPFOS_FILE_V2_VALUE_SIZE",
+              "max_entries": "EBPFOS_FILE_V2_MAX_ENTRIES"
+            }
+          }
+        ],
+        "capabilities": ["file.append", "file.migrate", "file.read"],
+        "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+        "budgets": {
+          "max_stack_bytes": 512,
+          "max_instructions": 1000000,
+          "max_maps": 1,
+          "max_map_bytes": 34736200,
+          "max_call_bytes": 1024,
+          "max_loop_iterations": 1024,
+          "max_tail_calls": 0
+        }
+      },
+      "dependencies": [
+        "components/file/file_v2.bpf.c",
+        "components/file/file_v2.h",
+        "components/include/ebpfos_bpf.h"
+      ],
+      "audit": {
+        "map_type_ids": [2],
+        "allowed_helpers": [
+          {
+            "id": 1,
+            "name": "map-lookup-elem",
+            "count": 1,
+            "effects": ["map.lookup", "map.update", "state.read", "state.write"]
+          }
+        ],
+        "context_effects": ["object.read", "object.write"],
+        "derived_effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+        "max_static_instructions": 4096
+      }
+    }
+  ],
+  "assembly_leaves": []
+}

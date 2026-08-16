@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eunomia-bpf.github.io/ebpfos/schemas/admission-policy-v1.json",
+  "title": "eBPFOS component admission policy v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "format_version",
+    "identity",
+    "toolchain",
+    "contract_constraints",
+    "origins",
+    "source_check_origins",
+    "source_check_profiles",
+    "authority",
+    "providers",
+    "assembly_leaves"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "format_version": {"const": 1},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "component_id"],
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "version": {"type": "integer", "minimum": 1},
+        "component_id": {"$ref": "#/$defs/declaredInteger"}
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clang", "bpftool", "cflags", "ir_cflags", "include_dirs"],
+      "properties": {
+        "clang": {"$ref": "#/$defs/tool"},
+        "bpftool": {"$ref": "#/$defs/tool"},
+        "cflags": {"$ref": "#/$defs/nonemptyStrings"},
+        "ir_cflags": {"$ref": "#/$defs/nonemptyStrings"},
+        "include_dirs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/relativePath"}
+        }
+      }
+    },
+    "contract_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interface_hash",
+        "source_checks_hash",
+        "authority_hash",
+        "abstract_schema_hash"
+      ],
+      "properties": {
+        "interface_hash": {"$ref": "#/$defs/sha256"},
+        "source_checks_hash": {"$ref": "#/$defs/sha256"},
+        "authority_hash": {"$ref": "#/$defs/sha256"},
+        "abstract_schema_hash": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "origins": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "path", "sha256"],
+        "properties": {
+          "role": {"$ref": "#/$defs/identifier"},
+          "path": {"$ref": "#/$defs/relativePath"},
+          "sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "source_check_origins": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/identifier"},
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {"$ref": "#/$defs/relativePath"}
+      }
+    },
+    "source_check_profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/identifier"},
+      "additionalProperties": {"$ref": "#/$defs/sourceCheckProfile"}
+    },
+    "authority": {"$ref": "#/$defs/authority"},
+    "providers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/providerPolicy"}
+    },
+    "assembly_leaves": {
+      "type": "array",
+      "maxItems": 0
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "cIdentifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "declaredInteger": {
+      "oneOf": [
+        {"type": "integer", "minimum": 0},
+        {"type": "string", "pattern": "^0x[0-9a-f]+$"}
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "runtimeSchemaHash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{16}$"
+    },
+    "effect": {
+      "enum": [
+        "atomic",
+        "call.block",
+        "call.yield",
+        "dma",
+        "helper.call",
+        "iommu",
+        "irq",
+        "leaf.call",
+        "map.lookup",
+        "map.update",
+        "memory.allocate",
+        "memory.free",
+        "mmio",
+        "object.read",
+        "object.write",
+        "page_table",
+        "state.read",
+        "state.write",
+        "tlb"
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/effect"}
+    },
+    "nonemptyStrings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executable", "sha256"],
+      "properties": {
+        "executable": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "generatedHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "content"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "content": {"type": "string"}
+      }
+    },
+    "sourceCheckProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nostdinc", "defines", "dependencies", "generated_headers"],
+      "properties": {
+        "nostdinc": {"const": true},
+        "defines": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:=[A-Za-z0-9_]+)?$"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/relativePath"}
+        },
+        "generated_headers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/generatedHeader"}
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capabilities", "ceiling"],
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "effects"],
+            "properties": {
+              "id": {"type": "integer", "minimum": 1},
+              "name": {"$ref": "#/$defs/identifier"},
+              "effects": {"$ref": "#/$defs/effects"}
+            }
+          }
+        },
+        "ceiling": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/identifier"}
+        }
+      }
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section", "symbol"],
+      "properties": {
+        "section": {"type": "string", "pattern": "^[A-Za-z0-9_./+-]+$"},
+        "symbol": {"$ref": "#/$defs/cIdentifier"}
+      }
+    },
+    "sourceTuple": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["group", "key_size", "value_size", "max_entries"],
+      "properties": {
+        "group": {"$ref": "#/$defs/identifier"},
+        "key_size": {"$ref": "#/$defs/cIdentifier"},
+        "value_size": {"$ref": "#/$defs/cIdentifier"},
+        "max_entries": {"$ref": "#/$defs/cIdentifier"}
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "symbol",
+        "type",
+        "key_size",
+        "value_size",
+        "max_entries",
+        "flags",
+        "source_tuple"
+      ],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "symbol": {"$ref": "#/$defs/cIdentifier"},
+        "type": {"enum": ["array", "hash", "percpu_array", "percpu_hash"]},
+        "key_size": {"type": "integer", "minimum": 1},
+        "value_size": {"type": "integer", "minimum": 1},
+        "max_entries": {"type": "integer", "minimum": 1},
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/identifier"}
+        },
+        "source_tuple": {"$ref": "#/$defs/sourceTuple"}
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_stack_bytes",
+        "max_instructions",
+        "max_maps",
+        "max_map_bytes",
+        "max_call_bytes",
+        "max_loop_iterations",
+        "max_tail_calls"
+      ],
+      "properties": {
+        "max_stack_bytes": {"type": "integer", "minimum": 1},
+        "max_instructions": {"type": "integer", "minimum": 1},
+        "max_maps": {"type": "integer", "minimum": 1},
+        "max_map_bytes": {"type": "integer", "minimum": 1},
+        "max_call_bytes": {"type": "integer", "minimum": 1},
+        "max_loop_iterations": {"type": "integer", "minimum": 1},
+        "max_tail_calls": {"type": "integer", "minimum": 0}
+      }
+    },
+    "providerContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "language",
+        "source",
+        "program",
+        "schema_hash",
+        "runtime_schema_hash",
+        "runtime_schema_symbols",
+        "maps",
+        "capabilities",
+        "effects",
+        "budgets"
+      ],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "language": {"enum": ["c", "rust"]},
+        "source": {"$ref": "#/$defs/relativePath"},
+        "program": {"$ref": "#/$defs/program"},
+        "schema_hash": {"$ref": "#/$defs/sha256"},
+        "runtime_schema_hash": {"$ref": "#/$defs/runtimeSchemaHash"},
+        "runtime_schema_symbols": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/identifier"},
+          "additionalProperties": {"$ref": "#/$defs/cIdentifier"}
+        },
+        "maps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {"$ref": "#/$defs/map"}
+        },
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/identifier"}
+        },
+        "effects": {"$ref": "#/$defs/effects"},
+        "budgets": {"$ref": "#/$defs/budgets"}
+      }
+    },
+    "helper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "count", "effects"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 0},
+        "name": {"$ref": "#/$defs/identifier"},
+        "count": {"type": "integer", "minimum": 1},
+        "effects": {"$ref": "#/$defs/effects"}
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "map_type_ids",
+        "allowed_helpers",
+        "context_effects",
+        "derived_effects",
+        "max_static_instructions"
+      ],
+      "properties": {
+        "map_type_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {"type": "integer", "minimum": 1}
+        },
+        "allowed_helpers": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/helper"}
+        },
+        "context_effects": {"$ref": "#/$defs/effects"},
+        "derived_effects": {"$ref": "#/$defs/effects"},
+        "max_static_instructions": {"type": "integer", "minimum": 1}
+      }
+    },
+    "providerPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "expected_elf_sha256", "contract", "dependencies", "audit"],
+      "properties": {
+        "name": {"$ref": "#/$defs/identifier"},
+        "expected_elf_sha256": {"$ref": "#/$defs/sha256"},
+        "contract": {"$ref": "#/$defs/providerContract"},
+        "dependencies": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/relativePath"}
+        },
+        "audit": {"$ref": "#/$defs/audit"}
+      }
+    }
+  }
+}

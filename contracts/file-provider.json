@@ -1,0 +1,511 @@
+{
+  "$schema": "schema/component-contract.schema.json",
+  "format_version": 1,
+  "component": {
+    "id": "0x46494c4500000001",
+    "name": "file-provider",
+    "version": 1
+  },
+  "abi": {
+    "id": "0x46494c4541424901",
+    "version": 1,
+    "context": {
+      "name": "ebpfos_file_bpf_ctx",
+      "size": 1152,
+      "align": 8,
+      "fields": [
+        {"id": 1, "name": "op", "type": {"kind": "u32"}, "offset": 0},
+        {"id": 2, "name": "flags", "type": {"kind": "u32"}, "offset": 4},
+        {"id": 3, "name": "route_id", "type": {"kind": "u64"}, "offset": 8},
+        {"id": 4, "name": "file_cookie", "type": {"kind": "u64"}, "offset": 16},
+        {"id": 5, "name": "epoch", "type": {"kind": "u64"}, "offset": 24},
+        {"id": 6, "name": "sequence", "type": {"kind": "u64"}, "offset": 32},
+        {"id": 7, "name": "offset", "type": {"kind": "u64"}, "offset": 40},
+        {"id": 8, "name": "count", "type": {"kind": "u64"}, "offset": 48},
+        {"id": 9, "name": "visible_size", "type": {"kind": "u64"}, "offset": 56},
+        {"id": 10, "name": "result", "type": {"kind": "i64"}, "offset": 64},
+        {"id": 11, "name": "result_offset", "type": {"kind": "u64"}, "offset": 72},
+        {"id": 12, "name": "result_visible_size", "type": {"kind": "u64"}, "offset": 80},
+        {"id": 13, "name": "data_size", "type": {"kind": "u64"}, "offset": 88},
+        {"id": 14, "name": "reserved", "type": {"kind": "bytes", "max_length": 32}, "offset": 96},
+        {"id": 15, "name": "data", "type": {"kind": "bytes", "max_length": 1024}, "offset": 128}
+      ]
+    },
+    "flags": [
+      {"id": 1, "name": "append", "bit": 0, "c_symbol": "EBPFOS_FILE_F_APPEND"},
+      {"id": 2, "name": "foreground", "bit": 1, "c_symbol": "EBPFOS_FILE_F_FOREGROUND"},
+      {"id": 3, "name": "shadow", "bit": 2, "c_symbol": "EBPFOS_FILE_F_SHADOW"},
+      {"id": 4, "name": "source_snapshot", "bit": 3, "c_symbol": "EBPFOS_FILE_F_SOURCE_SNAPSHOT"}
+    ]
+  },
+  "authority": {
+    "capabilities": [
+      {
+        "id": 1,
+        "name": "file.read",
+        "effects": ["map.lookup", "object.read", "state.read"]
+      },
+      {
+        "id": 2,
+        "name": "file.append",
+        "effects": ["map.lookup", "map.update", "object.write", "state.read", "state.write"]
+      },
+      {
+        "id": 3,
+        "name": "file.migrate",
+        "effects": ["map.lookup", "map.update", "state.read", "state.write"]
+      }
+    ],
+    "ceiling": ["file.append", "file.migrate", "file.read"]
+  },
+  "abstract_state": {
+    "id": "file.abstract.v1",
+    "version": 1,
+    "schema_hash": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999",
+    "fields": [
+      {"id": 1, "name": "contents", "type": {"kind": "bytes", "max_length": 33554432}},
+      {"id": 2, "name": "visible_size", "type": {"kind": "u64"}}
+    ],
+    "invariants": [
+      "visible_size equals the length of contents",
+      "successful append extends contents atomically at the pre-call visible_size"
+    ]
+  },
+  "resources": [
+    {
+      "id": 1,
+      "name": "file",
+      "handle": {"representation": "u64", "identity": "stable"},
+      "abstract_state": "file.abstract.v1",
+      "method_ids": [1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "methods": [
+    {
+      "id": 1,
+      "name": "read",
+      "c_symbol": "EBPFOS_FILE_OP_READ",
+      "resource": "file",
+      "receiver": "borrow",
+      "params": [
+        {"id": 1, "name": "offset", "type": {"kind": "u64"}},
+        {"id": 2, "name": "count", "type": {"kind": "u64"}}
+      ],
+      "results": [
+        {"id": 1, "name": "data", "type": {"kind": "bytes", "max_length": 1024}},
+        {"id": 2, "name": "count", "type": {"kind": "u64"}},
+        {"id": 3, "name": "visible_size", "type": {"kind": "u64"}}
+      ],
+      "capabilities": ["file.read"],
+      "effects": ["map.lookup", "object.read", "state.read"]
+    },
+    {
+      "id": 2,
+      "name": "write",
+      "c_symbol": "EBPFOS_FILE_OP_WRITE",
+      "resource": "file",
+      "receiver": "borrow",
+      "params": [
+        {"id": 1, "name": "data", "type": {"kind": "bytes", "max_length": 1024}},
+        {"id": 2, "name": "count", "type": {"kind": "u64"}}
+      ],
+      "results": [
+        {"id": 1, "name": "offset", "type": {"kind": "u64"}},
+        {"id": 2, "name": "count", "type": {"kind": "u64"}},
+        {"id": 3, "name": "visible_size", "type": {"kind": "u64"}}
+      ],
+      "capabilities": ["file.append"],
+      "effects": ["map.lookup", "map.update", "object.write", "state.read", "state.write"]
+    },
+    {
+      "id": 3,
+      "name": "describe",
+      "c_symbol": "EBPFOS_FILE_OP_DESCRIBE",
+      "resource": "file",
+      "receiver": "borrow",
+      "params": [],
+      "results": [
+        {"id": 1, "name": "visible_size", "type": {"kind": "u64"}}
+      ],
+      "capabilities": ["file.read"],
+      "effects": ["map.lookup", "object.read", "state.read"]
+    },
+    {
+      "id": 4,
+      "name": "export_chunk",
+      "c_symbol": "EBPFOS_FILE_OP_EXPORT_CHUNK",
+      "resource": "file",
+      "receiver": "borrow",
+      "params": [
+        {"id": 1, "name": "offset", "type": {"kind": "u64"}},
+        {"id": 2, "name": "count", "type": {"kind": "u64"}}
+      ],
+      "results": [
+        {"id": 1, "name": "data", "type": {"kind": "bytes", "max_length": 1024}},
+        {"id": 2, "name": "count", "type": {"kind": "u64"}}
+      ],
+      "capabilities": ["file.migrate"],
+      "effects": ["map.lookup", "state.read"]
+    },
+    {
+      "id": 5,
+      "name": "import_begin",
+      "c_symbol": "EBPFOS_FILE_OP_IMPORT_BEGIN",
+      "resource": "file",
+      "receiver": "borrow",
+      "params": [
+        {"id": 1, "name": "target_size", "type": {"kind": "u64"}}
+      ],
+      "results": [],
+      "capabilities": ["file.migrate"],
+      "effects": ["map.lookup", "map.update", "state.read", "state.write"]
+    },
+    {
+      "id": 6,
+      "name": "import_chunk",
+      "c_symbol": "EBPFOS_FILE_OP_IMPORT_CHUNK",
+      "resource": "file",
+      "receiver": "borrow",
+      "params": [
+        {"id": 1, "name": "offset", "type": {"kind": "u64"}},
+        {"id": 2, "name": "data", "type": {"kind": "bytes", "max_length": 1024}}
+      ],
+      "results": [
+        {"id": 1, "name": "count", "type": {"kind": "u64"}}
+      ],
+      "capabilities": ["file.migrate"],
+      "effects": ["map.lookup", "map.update", "state.read", "state.write"]
+    },
+    {
+      "id": 7,
+      "name": "import_end",
+      "c_symbol": "EBPFOS_FILE_OP_IMPORT_END",
+      "resource": "file",
+      "receiver": "borrow",
+      "params": [],
+      "results": [
+        {"id": 1, "name": "visible_size", "type": {"kind": "u64"}}
+      ],
+      "capabilities": ["file.migrate"],
+      "effects": ["map.lookup", "map.update", "state.read", "state.write"]
+    }
+  ],
+  "providers": [
+    {
+      "id": 1,
+      "name": "file-v1",
+      "language": "c",
+      "source": "components/file/file_v1.bpf.c",
+      "program": {
+        "section": "syscall/ebpfos_file_v1",
+        "symbol": "ebpfos_file_v1"
+      },
+      "concrete_state": {
+        "id": "file.concrete.v1",
+        "version": 1,
+        "schema_hash": "sha256:e20817b49ed142373257ef9b90e4141c292354237243a4a3737d41bbb5151474",
+        "runtime_schema_hash": "0xc63b53e891db458e",
+        "fields": [
+          {"id": 1, "name": "metadata_value", "type": {"kind": "bytes", "max_length": 256}},
+          {"id": 2, "name": "data_blocks", "type": {"kind": "bytes", "max_length": 33554432}},
+          {"id": 3, "name": "block_size", "type": {"kind": "u32"}}
+        ],
+        "invariants": [
+          "map key zero contains the 256-byte V1 metadata value",
+          "keys 1 through 131072 contain 256-byte data blocks",
+          "active metadata logical_size equals import_target and imported"
+        ]
+      },
+      "runtime_schema_symbols": {
+        "components": "EBPFOS_FILE_V1_SCHEMA_HASH",
+        "linux-uapi": "EBPFOS_FILE_SCHEMA_V1"
+      },
+      "maps": [
+        {
+          "id": 1,
+          "name": "state",
+          "symbol": "ebpfos_file_v1_state",
+          "type": "array",
+          "key_size": 4,
+          "value_size": 256,
+          "max_entries": 131073,
+          "flags": ["user-frozen-before-attach"],
+          "source_tuple": {
+            "group": "linux-uapi",
+            "key_size": "EBPFOS_FILE_V1_KEY_SIZE",
+            "value_size": "EBPFOS_FILE_V1_VALUE_SIZE",
+            "max_entries": "EBPFOS_FILE_V1_MAX_ENTRIES"
+          }
+        }
+      ],
+      "capabilities": ["file.append", "file.migrate", "file.read"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "budgets": {
+        "max_stack_bytes": 512,
+        "max_instructions": 1000000,
+        "max_maps": 1,
+        "max_map_bytes": 34078980,
+        "max_call_bytes": 1024,
+        "max_loop_iterations": 1024,
+        "max_tail_calls": 0
+      },
+      "assembly_leaves": []
+    },
+    {
+      "id": 2,
+      "name": "file-v2",
+      "language": "c",
+      "source": "components/file/file_v2.bpf.c",
+      "program": {
+        "section": "syscall/ebpfos_file_v2",
+        "symbol": "ebpfos_file_v2"
+      },
+      "concrete_state": {
+        "id": "file.concrete.v2",
+        "version": 2,
+        "schema_hash": "sha256:4de66179de968df82e67828230135238eb0c0b72c3a80ea7fe726659a03cf41c",
+        "runtime_schema_hash": "0xeee4a07cb179aee4",
+        "fields": [
+          {"id": 1, "name": "metadata_value", "type": {"kind": "bytes", "max_length": 1056}},
+          {"id": 2, "name": "data_extents", "type": {"kind": "bytes", "max_length": 33554432}},
+          {"id": 3, "name": "extent_size", "type": {"kind": "u32"}},
+          {"id": 4, "name": "forensic_value", "type": {"kind": "bytes", "max_length": 1056}}
+        ],
+        "invariants": [
+          "map key zero contains the 1056-byte V2 metadata value",
+          "keys 1 through 32768 contain checksummed 1024-byte extents",
+          "key 32769 is provider-private forensic state",
+          "active metadata logical_size equals import_target and imported"
+        ]
+      },
+      "runtime_schema_symbols": {
+        "components": "EBPFOS_FILE_V2_SCHEMA_HASH",
+        "linux-uapi": "EBPFOS_FILE_SCHEMA_V2"
+      },
+      "maps": [
+        {
+          "id": 1,
+          "name": "state",
+          "symbol": "ebpfos_file_v2_state",
+          "type": "array",
+          "key_size": 4,
+          "value_size": 1056,
+          "max_entries": 32770,
+          "flags": ["user-frozen-before-attach"],
+          "source_tuple": {
+            "group": "linux-uapi",
+            "key_size": "EBPFOS_FILE_V2_KEY_SIZE",
+            "value_size": "EBPFOS_FILE_V2_VALUE_SIZE",
+            "max_entries": "EBPFOS_FILE_V2_MAX_ENTRIES"
+          }
+        }
+      ],
+      "capabilities": ["file.append", "file.migrate", "file.read"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "budgets": {
+        "max_stack_bytes": 512,
+        "max_instructions": 1000000,
+        "max_maps": 1,
+        "max_map_bytes": 34736200,
+        "max_call_bytes": 1024,
+        "max_loop_iterations": 1024,
+        "max_tail_calls": 0
+      },
+      "assembly_leaves": []
+    }
+  ],
+  "migrations": [
+    {
+      "id": 1,
+      "from": "file-v1",
+      "to": "file-v2",
+      "operations": [
+        "capture_delta",
+        "drain_old",
+        "export_state",
+        "import_state",
+        "publish_epoch",
+        "replay_delta",
+        "retire_old",
+        "rollback",
+        "validate_refinement"
+      ],
+      "capabilities": ["file.migrate"],
+      "max_deltas": 1024,
+      "max_batch": 64
+    }
+  ],
+  "source_checks": {
+    "groups": [
+      {
+        "id": "components",
+        "include_dirs": ["components/file", "components/include"],
+        "headers": ["ebpfos_bpf.h", "file_v1.h", "file_v2.h"],
+        "constants": [
+          {"name": "EBPFOS_FILE_OP_READ", "value": 1},
+          {"name": "EBPFOS_FILE_OP_WRITE", "value": 2},
+          {"name": "EBPFOS_FILE_OP_DESCRIBE", "value": 3},
+          {"name": "EBPFOS_FILE_OP_EXPORT_CHUNK", "value": 4},
+          {"name": "EBPFOS_FILE_OP_IMPORT_BEGIN", "value": 5},
+          {"name": "EBPFOS_FILE_OP_IMPORT_CHUNK", "value": 6},
+          {"name": "EBPFOS_FILE_OP_IMPORT_END", "value": 7},
+          {"name": "EBPFOS_FILE_F_APPEND", "value": 1},
+          {"name": "EBPFOS_FILE_F_FOREGROUND", "value": 2},
+          {"name": "EBPFOS_FILE_F_SHADOW", "value": 4},
+          {"name": "EBPFOS_FILE_F_SOURCE_SNAPSHOT", "value": 8},
+          {"name": "EBPFOS_FILE_BPF_DATA_SIZE", "value": 1024},
+          {"name": "EBPFOS_FILE_BPF_CTX_SIZE", "value": 1152},
+          {"name": "EBPFOS_FILE_V1_SCHEMA_HASH", "value": "0xc63b53e891db458e"},
+          {"name": "EBPFOS_FILE_V1_BLOCK_SIZE", "value": 256},
+          {"name": "EBPFOS_FILE_V1_MAP_ENTRIES", "value": 131073},
+          {"name": "EBPFOS_FILE_V1_MAX_BYTES", "value": 33554432},
+          {"name": "EBPFOS_FILE_V2_SCHEMA_HASH", "value": "0xeee4a07cb179aee4"},
+          {"name": "EBPFOS_FILE_V2_EXTENT_SIZE", "value": 1024},
+          {"name": "EBPFOS_FILE_V2_VALUE_SIZE", "value": 1056},
+          {"name": "EBPFOS_FILE_V2_MAP_ENTRIES", "value": 32770},
+          {"name": "EBPFOS_FILE_V2_FORENSIC_KEY", "value": 32769},
+          {"name": "EBPFOS_FILE_V2_MAX_BYTES", "value": 33554432}
+        ],
+        "layouts": [
+          {"kind": "type", "name": "__u32", "size": 4, "align": 4, "fields": []},
+          {
+            "kind": "struct",
+            "name": "ebpfos_file_bpf_ctx",
+            "size": 1152,
+            "align": 8,
+            "fields": [
+              {"name": "op", "offset": 0},
+              {"name": "flags", "offset": 4},
+              {"name": "route_id", "offset": 8},
+              {"name": "file_cookie", "offset": 16},
+              {"name": "epoch", "offset": 24},
+              {"name": "sequence", "offset": 32},
+              {"name": "offset", "offset": 40},
+              {"name": "count", "offset": 48},
+              {"name": "visible_size", "offset": 56},
+              {"name": "result", "offset": 64},
+              {"name": "result_offset", "offset": 72},
+              {"name": "result_visible_size", "offset": 80},
+              {"name": "data_size", "offset": 88},
+              {"name": "reserved", "offset": 96},
+              {"name": "data", "offset": 128}
+            ]
+          },
+          {
+            "kind": "struct",
+            "name": "ebpfos_file_v1_meta",
+            "size": 256,
+            "align": 8,
+            "fields": [
+              {"name": "magic", "offset": 0},
+              {"name": "schema_hash", "offset": 8},
+              {"name": "generation", "offset": 16},
+              {"name": "last_sequence", "offset": 24},
+              {"name": "phase", "offset": 32},
+              {"name": "logical_size", "offset": 40},
+              {"name": "import_target", "offset": 48},
+              {"name": "imported", "offset": 56},
+              {"name": "reserved", "offset": 64}
+            ]
+          },
+          {"kind": "union", "name": "ebpfos_file_v1_value", "size": 256, "align": 8, "fields": []},
+          {
+            "kind": "struct",
+            "name": "ebpfos_file_v2_extent",
+            "size": 1056,
+            "align": 8,
+            "fields": [
+              {"name": "logical_offset", "offset": 0},
+              {"name": "checksum", "offset": 8},
+              {"name": "generation", "offset": 16},
+              {"name": "used", "offset": 24},
+              {"name": "kind", "offset": 28},
+              {"name": "bytes", "offset": 32}
+            ]
+          },
+          {
+            "kind": "struct",
+            "name": "ebpfos_file_v2_forensic",
+            "size": 1056,
+            "align": 8,
+            "fields": [
+              {"name": "config_magic", "offset": 0},
+              {"name": "config_version", "offset": 8},
+              {"name": "fault_ordinal", "offset": 16},
+              {"name": "foreground_writes", "offset": 24},
+              {"name": "runtime_generation", "offset": 32},
+              {"name": "route_id", "offset": 40},
+              {"name": "epoch", "offset": 48},
+              {"name": "sequence", "offset": 56},
+              {"name": "file_cookie", "offset": 64},
+              {"name": "visible_size", "offset": 72},
+              {"name": "count", "offset": 80},
+              {"name": "offset", "offset": 88},
+              {"name": "payload_digest", "offset": 96},
+              {"name": "runtime_magic", "offset": 104},
+              {"name": "payload_size", "offset": 112},
+              {"name": "flags", "offset": 116},
+              {"name": "payload", "offset": 120},
+              {"name": "reserved", "offset": 216}
+            ]
+          },
+          {"kind": "union", "name": "ebpfos_file_v2_value", "size": 1056, "align": 8, "fields": []}
+        ]
+      },
+      {
+        "id": "linux-uapi",
+        "include_dirs": ["kernel/arch/x86/include/uapi", "kernel/include/uapi"],
+        "headers": ["linux/ebpfos.h"],
+        "constants": [
+          {"name": "EBPFOS_UAPI_VERSION", "value": 8},
+          {"name": "EBPFOS_FILE_OP_READ", "value": 1},
+          {"name": "EBPFOS_FILE_OP_WRITE", "value": 2},
+          {"name": "EBPFOS_FILE_OP_DESCRIBE", "value": 3},
+          {"name": "EBPFOS_FILE_OP_EXPORT_CHUNK", "value": 4},
+          {"name": "EBPFOS_FILE_OP_IMPORT_BEGIN", "value": 5},
+          {"name": "EBPFOS_FILE_OP_IMPORT_CHUNK", "value": 6},
+          {"name": "EBPFOS_FILE_OP_IMPORT_END", "value": 7},
+          {"name": "EBPFOS_FILE_F_APPEND", "value": 1},
+          {"name": "EBPFOS_FILE_F_FOREGROUND", "value": 2},
+          {"name": "EBPFOS_FILE_F_SHADOW", "value": 4},
+          {"name": "EBPFOS_FILE_F_SOURCE_SNAPSHOT", "value": 8},
+          {"name": "EBPFOS_FILE_BPF_DATA_SIZE", "value": 1024},
+          {"name": "EBPFOS_FILE_BPF_CTX_SIZE", "value": 1152},
+          {"name": "EBPFOS_FILE_SCHEMA_V1", "value": "0xc63b53e891db458e"},
+          {"name": "EBPFOS_FILE_V1_KEY_SIZE", "value": 4},
+          {"name": "EBPFOS_FILE_V1_VALUE_SIZE", "value": 256},
+          {"name": "EBPFOS_FILE_V1_MAX_ENTRIES", "value": 131073},
+          {"name": "EBPFOS_FILE_SCHEMA_V2", "value": "0xeee4a07cb179aee4"},
+          {"name": "EBPFOS_FILE_V2_KEY_SIZE", "value": 4},
+          {"name": "EBPFOS_FILE_V2_VALUE_SIZE", "value": 1056},
+          {"name": "EBPFOS_FILE_V2_MAX_ENTRIES", "value": 32770}
+        ],
+        "layouts": [
+          {
+            "kind": "struct",
+            "name": "ebpfos_file_bpf_ctx",
+            "size": 1152,
+            "align": 8,
+            "fields": [
+              {"name": "op", "offset": 0},
+              {"name": "flags", "offset": 4},
+              {"name": "route_id", "offset": 8},
+              {"name": "file_cookie", "offset": 16},
+              {"name": "epoch", "offset": 24},
+              {"name": "sequence", "offset": 32},
+              {"name": "offset", "offset": 40},
+              {"name": "count", "offset": 48},
+              {"name": "visible_size", "offset": 56},
+              {"name": "result", "offset": 64},
+              {"name": "result_offset", "offset": 72},
+              {"name": "result_visible_size", "offset": 80},
+              {"name": "data_size", "offset": 88},
+              {"name": "reserved", "offset": 96},
+              {"name": "data", "offset": 128}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

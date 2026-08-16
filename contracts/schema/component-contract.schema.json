@@ -1,0 +1,532 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eunomia-bpf.github.io/ebpfos/schemas/component-contract-v1.json",
+  "title": "eBPFOS component contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "format_version",
+    "component",
+    "abi",
+    "authority",
+    "abstract_state",
+    "resources",
+    "methods",
+    "providers",
+    "migrations",
+    "source_checks"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "format_version": {"const": 1},
+    "component": {"$ref": "#/$defs/component"},
+    "abi": {"$ref": "#/$defs/abi"},
+    "authority": {"$ref": "#/$defs/authority"},
+    "abstract_state": {"$ref": "#/$defs/abstractState"},
+    "resources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/resource"}
+    },
+    "methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/method"}
+    },
+    "providers": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/provider"}
+    },
+    "migrations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/migration"}
+    },
+    "source_checks": {"$ref": "#/$defs/sourceChecks"}
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "cIdentifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    "declaredInteger": {
+      "oneOf": [
+        {"type": "integer", "minimum": 0},
+        {"type": "string", "pattern": "^0x[0-9a-f]+$"}
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "runtimeSchemaHash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{16}$"
+    },
+    "effect": {
+      "enum": [
+        "atomic",
+        "call.block",
+        "call.yield",
+        "dma",
+        "helper.call",
+        "iommu",
+        "irq",
+        "leaf.call",
+        "map.lookup",
+        "map.update",
+        "memory.allocate",
+        "memory.free",
+        "mmio",
+        "object.read",
+        "object.write",
+        "page_table",
+        "state.read",
+        "state.write",
+        "tlb"
+      ]
+    },
+    "scalarType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": ["bool", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64"]
+        }
+      }
+    },
+    "typeSpec": {
+      "oneOf": [
+        {"$ref": "#/$defs/scalarType"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "max_length"],
+          "properties": {
+            "kind": {"const": "bytes"},
+            "max_length": {"type": "integer", "minimum": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "resource", "mode"],
+          "properties": {
+            "kind": {"const": "handle"},
+            "resource": {"$ref": "#/$defs/identifier"},
+            "mode": {"enum": ["borrow", "own"]}
+          }
+        }
+      ]
+    },
+    "typedField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "type": {"$ref": "#/$defs/typeSpec"},
+        "doc": {"type": "string"}
+      }
+    },
+    "scalarField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "type": {"$ref": "#/$defs/scalarType"},
+        "doc": {"type": "string"}
+      }
+    },
+    "layoutField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type", "offset"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "type": {"$ref": "#/$defs/typeSpec"},
+        "offset": {"type": "integer", "minimum": 0},
+        "doc": {"type": "string"}
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "version"],
+      "properties": {
+        "id": {"$ref": "#/$defs/declaredInteger"},
+        "name": {"$ref": "#/$defs/identifier"},
+        "version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "abi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "context", "flags"],
+      "properties": {
+        "id": {"$ref": "#/$defs/declaredInteger"},
+        "version": {"type": "integer", "minimum": 1},
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "size", "align", "fields"],
+          "properties": {
+            "name": {"$ref": "#/$defs/cIdentifier"},
+            "size": {"type": "integer", "minimum": 1},
+            "align": {"type": "integer", "minimum": 1},
+            "fields": {"type": "array", "items": {"$ref": "#/$defs/layoutField"}}
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "bit", "c_symbol"],
+            "properties": {
+              "id": {"type": "integer", "minimum": 1},
+              "name": {"$ref": "#/$defs/identifier"},
+              "bit": {"type": "integer", "minimum": 0, "maximum": 31},
+              "c_symbol": {"$ref": "#/$defs/cIdentifier"}
+            }
+          }
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capabilities", "ceiling"],
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "effects"],
+            "properties": {
+              "id": {"type": "integer", "minimum": 1},
+              "name": {"$ref": "#/$defs/identifier"},
+              "effects": {"type": "array", "items": {"$ref": "#/$defs/effect"}}
+            }
+          }
+        },
+        "ceiling": {"type": "array", "items": {"$ref": "#/$defs/identifier"}}
+      }
+    },
+    "abstractState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "schema_hash", "fields", "invariants"],
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "version": {"type": "integer", "minimum": 1},
+        "schema_hash": {"$ref": "#/$defs/sha256"},
+        "fields": {"type": "array", "items": {"$ref": "#/$defs/typedField"}},
+        "invariants": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "concreteState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "schema_hash",
+        "runtime_schema_hash",
+        "fields",
+        "invariants"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "version": {"type": "integer", "minimum": 1},
+        "schema_hash": {"$ref": "#/$defs/sha256"},
+        "runtime_schema_hash": {"$ref": "#/$defs/runtimeSchemaHash"},
+        "fields": {"type": "array", "items": {"$ref": "#/$defs/typedField"}},
+        "invariants": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "handle", "abstract_state", "method_ids"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "handle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["representation", "identity"],
+          "properties": {
+            "representation": {"const": "u64"},
+            "identity": {"const": "stable"}
+          }
+        },
+        "abstract_state": {"$ref": "#/$defs/identifier"},
+        "method_ids": {"type": "array", "items": {"type": "integer", "minimum": 1}}
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "c_symbol",
+        "resource",
+        "receiver",
+        "params",
+        "results",
+        "capabilities",
+        "effects"
+      ],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "c_symbol": {"$ref": "#/$defs/cIdentifier"},
+        "resource": {"$ref": "#/$defs/identifier"},
+        "receiver": {"enum": ["borrow", "own"]},
+        "params": {"type": "array", "items": {"$ref": "#/$defs/typedField"}},
+        "results": {"type": "array", "items": {"$ref": "#/$defs/typedField"}},
+        "capabilities": {"type": "array", "items": {"$ref": "#/$defs/identifier"}},
+        "effects": {"type": "array", "items": {"$ref": "#/$defs/effect"}}
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "symbol",
+        "type",
+        "key_size",
+        "value_size",
+        "max_entries",
+        "flags",
+        "source_tuple"
+      ],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "symbol": {"$ref": "#/$defs/cIdentifier"},
+        "type": {"enum": ["array", "hash", "percpu_array", "percpu_hash"]},
+        "key_size": {"type": "integer", "minimum": 1},
+        "value_size": {"type": "integer", "minimum": 1},
+        "max_entries": {"type": "integer", "minimum": 1},
+        "flags": {"type": "array", "items": {"const": "user-frozen-before-attach"}},
+        "source_tuple": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["group", "key_size", "value_size", "max_entries"],
+          "properties": {
+            "group": {"$ref": "#/$defs/identifier"},
+            "key_size": {"$ref": "#/$defs/cIdentifier"},
+            "value_size": {"$ref": "#/$defs/cIdentifier"},
+            "max_entries": {"$ref": "#/$defs/cIdentifier"}
+          }
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_stack_bytes",
+        "max_instructions",
+        "max_maps",
+        "max_map_bytes",
+        "max_call_bytes",
+        "max_loop_iterations",
+        "max_tail_calls"
+      ],
+      "properties": {
+        "max_stack_bytes": {"type": "integer", "minimum": 1, "maximum": 512},
+        "max_instructions": {"type": "integer", "minimum": 1},
+        "max_maps": {"type": "integer", "minimum": 1},
+        "max_map_bytes": {"type": "integer", "minimum": 1},
+        "max_call_bytes": {"type": "integer", "minimum": 1},
+        "max_loop_iterations": {"type": "integer", "minimum": 1},
+        "max_tail_calls": {"type": "integer", "minimum": 0}
+      }
+    },
+    "assemblyLeaf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "semantic_hash",
+        "inputs",
+        "outputs",
+        "effects",
+        "max_instructions",
+        "architectures"
+      ],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "semantic_hash": {"$ref": "#/$defs/sha256"},
+        "inputs": {"type": "array", "items": {"$ref": "#/$defs/scalarField"}},
+        "outputs": {"type": "array", "items": {"$ref": "#/$defs/scalarField"}},
+        "effects": {"type": "array", "maxItems": 0},
+        "max_instructions": {"type": "integer", "minimum": 1, "maximum": 64},
+        "architectures": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"enum": ["aarch64", "riscv64", "x86_64"]}
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "language",
+        "source",
+        "program",
+        "concrete_state",
+        "runtime_schema_symbols",
+        "maps",
+        "capabilities",
+        "effects",
+        "budgets",
+        "assembly_leaves"
+      ],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/identifier"},
+        "language": {"enum": ["c", "rust"]},
+        "source": {"type": "string"},
+        "program": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["section", "symbol"],
+          "properties": {
+            "section": {"type": "string"},
+            "symbol": {"$ref": "#/$defs/cIdentifier"}
+          }
+        },
+        "concrete_state": {"$ref": "#/$defs/concreteState"},
+        "runtime_schema_symbols": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/identifier"},
+          "additionalProperties": {"$ref": "#/$defs/cIdentifier"}
+        },
+        "maps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {"$ref": "#/$defs/map"}
+        },
+        "capabilities": {"type": "array", "items": {"$ref": "#/$defs/identifier"}},
+        "effects": {"type": "array", "items": {"$ref": "#/$defs/effect"}},
+        "budgets": {"$ref": "#/$defs/budgets"},
+        "assembly_leaves": {"type": "array", "items": {"$ref": "#/$defs/assemblyLeaf"}}
+      }
+    },
+    "migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "operations", "capabilities", "max_deltas", "max_batch"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "from": {"$ref": "#/$defs/identifier"},
+        "to": {"$ref": "#/$defs/identifier"},
+        "operations": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "capture_delta",
+              "drain_old",
+              "export_state",
+              "import_state",
+              "publish_epoch",
+              "replay_delta",
+              "retire_old",
+              "rollback",
+              "validate_refinement"
+            ]
+          }
+        },
+        "capabilities": {"type": "array", "items": {"$ref": "#/$defs/identifier"}},
+        "max_deltas": {"type": "integer", "minimum": 1},
+        "max_batch": {"type": "integer", "minimum": 1}
+      }
+    },
+    "sourceChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["groups"],
+      "properties": {
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "include_dirs", "headers", "constants", "layouts"],
+            "properties": {
+              "id": {"$ref": "#/$defs/identifier"},
+              "include_dirs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "headers": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "constants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "value"],
+                  "properties": {
+                    "name": {"$ref": "#/$defs/cIdentifier"},
+                    "value": {"$ref": "#/$defs/declaredInteger"}
+                  }
+                }
+              },
+              "layouts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "name", "size", "align", "fields"],
+                  "properties": {
+                    "kind": {"enum": ["struct", "type", "union"]},
+                    "name": {"$ref": "#/$defs/cIdentifier"},
+                    "size": {"type": "integer", "minimum": 1},
+                    "align": {"type": "integer", "minimum": 1},
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["name", "offset"],
+                        "properties": {
+                          "name": {"$ref": "#/$defs/cIdentifier"},
+                          "offset": {"type": "integer", "minimum": 0}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
