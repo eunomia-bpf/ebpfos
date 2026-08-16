@@ -6,8 +6,12 @@ KERNEL=${1:-"$ROOT/kernel"}
 OUT=${2:-"$ROOT/.build/bpf-native"}
 CLANG=${CLANG:-clang}
 BPFTOOL=${BPFTOOL:-bpftool}
+LLVM_READELF=${LLVM_READELF:-llvm-readelf}
+LLVM_OBJDUMP=${LLVM_OBJDUMP:-llvm-objdump}
 VMLINUX=${VMLINUX:-"$ROOT/.build/kernel-x86_64/vmlinux"}
 command -v "$CLANG" >/dev/null || { echo "missing $CLANG" >&2; exit 2; }
+command -v "$LLVM_READELF" >/dev/null || { echo "missing $LLVM_READELF" >&2; exit 2; }
+command -v "$LLVM_OBJDUMP" >/dev/null || { echo "missing $LLVM_OBJDUMP" >&2; exit 2; }
 if [ "${BPFTOOL#/}" != "$BPFTOOL" ]; then
 	test -x "$BPFTOOL" || { echo "missing executable $BPFTOOL" >&2; exit 2; }
 else
@@ -15,10 +19,171 @@ else
 fi
 printf 'int x;' | "$CLANG" -target bpf -x c -c -o /dev/null - 2>/dev/null || { echo "$CLANG does not include the BPF backend" >&2; exit 2; }
 mkdir -p "$OUT"
-for source in components/syscall/syscall.bpf.c components/syscall/test_override.bpf.c components/filesystem/filesystem.bpf.c components/filesystem/test_deny_len6.bpf.c components/memory/memory.bpf.c components/block/block.bpf.c components/driver/driver.bpf.c components/driver/lifecycle.bpf.c components/network/network.bpf.c components/scheduler/scheduler.bpf.c components/security/security.bpf.c components/object/cell_v1.bpf.c components/object/cell_v2.bpf.c components/object/cell_fault.bpf.c; do
+for source in components/syscall/syscall.bpf.c components/syscall/test_override.bpf.c components/filesystem/filesystem.bpf.c components/filesystem/test_deny_len6.bpf.c components/memory/memory.bpf.c components/block/block.bpf.c components/driver/driver.bpf.c components/driver/lifecycle.bpf.c components/network/network.bpf.c components/scheduler/scheduler.bpf.c components/security/security.bpf.c components/object/cell_v1.bpf.c components/object/cell_v2.bpf.c components/object/cell_fault.bpf.c components/file/file_v1.bpf.c components/file/file_v2.bpf.c components/file/file_v2_fault.bpf.c; do
 	name=$(basename "$source" .bpf.c)
 	"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 -I"$ROOT/components/include" -Wall -Wextra -Werror -c "$ROOT/$source" -o "$OUT/$name.bpf.o"
 done
+"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+	-DEBPFOS_FILE_V1_TEST_LOSSY_EXPORT=1 \
+	-I"$ROOT/components/include" -Wall -Wextra -Werror \
+	-c "$ROOT/components/file/file_v1.bpf.c" \
+	-o "$OUT/file_lossy.bpf.o"
+
+audit_file_provider()
+{
+	provider_object=$1
+	provider_section=$2
+	provider_map=$3
+
+"$LLVM_READELF" --file-header "$provider_object" |
+	grep -Eq 'Machine:[[:space:]]*(Linux BPF|EM_BPF)' || {
+	echo "$provider_object is not a BPF-target ELF" >&2
+	exit 2
+}
+"$LLVM_READELF" --sections --wide "$provider_object" |
+	grep -Fq " $provider_section " || {
+	echo "$provider_object lacks $provider_section" >&2
+	exit 2
+}
+"$LLVM_READELF" --sections --wide "$provider_object" |
+	grep -Fq ' .maps ' || {
+	echo "$provider_object lacks its private ARRAY map definition" >&2
+	exit 2
+}
+	provider_relocs=$("$LLVM_READELF" --relocations "$provider_object" |
+		awk -v map="$provider_map" '$0 ~ /R_BPF_64_64/ && $0 ~ map { count++ } END { print count + 0 }')
+test "$provider_relocs" -eq 1 || {
+	echo "$provider_object must contain exactly one relocation to $provider_map (found $provider_relocs)" >&2
+	exit 2
+}
+	provider_program_relocs=$("$LLVM_READELF" --relocations "$provider_object" |
+	awk -v section=".rel$provider_section" '
+		/^Relocation section / { active = index($0, "\047" section "\047") != 0; next }
+		active && /R_BPF_/ { count++ }
+		END { print count + 0 }
+	')
+test "$provider_program_relocs" -eq 1 || {
+	echo "$provider_object has unsupported program relocations (found $provider_program_relocs)" >&2
+	exit 2
+}
+	provider_disasm=$("$LLVM_OBJDUMP" --no-show-raw-insn --section="$provider_section" -d "$provider_object")
+	provider_section_size_hex=$("$LLVM_READELF" --sections --wide "$provider_object" |
+	awk -v section="$provider_section" '$3 == section { print $7 }')
+test -n "$provider_section_size_hex" || {
+	echo "$provider_object has no measurable $provider_section section" >&2
+	exit 2
+}
+	provider_section_size=$(printf '%d' "0x$provider_section_size_hex")
+test $((provider_section_size % 8)) -eq 0 || {
+	echo "$provider_object program section is not a whole number of BPF instructions" >&2
+	exit 2
+}
+	provider_insns=$((provider_section_size / 8))
+if test "$provider_insns" -le 0 || test "$provider_insns" -gt 4096; then
+	echo "$provider_object has an invalid instruction count ($provider_insns)" >&2
+	exit 2
+fi
+	provider_calls=$(printf '%s\n' "$provider_disasm" |
+	awk '/^[[:space:]]*[0-9]+:.*call/ { count++ } END { print count + 0 }')
+	provider_lookups=$(printf '%s\n' "$provider_disasm" |
+	awk '/^[[:space:]]*[0-9]+:.*call[[:space:]]+0x1([[:space:]]|$)/ { count++ } END { print count + 0 }')
+if test "$provider_calls" -ne 1 || test "$provider_lookups" -ne 1; then
+	echo "$provider_object must have one map_lookup_elem call and no subprogram, kfunc, or other helper calls" >&2
+	exit 2
+fi
+printf '%s\n' "audited $provider_object: target=bpf section=$provider_section instructions=$provider_insns relocations=$provider_relocs helper_calls=$provider_lookups"
+}
+
+audit_fault_delay()
+{
+	fault_object=$1
+	fault_section=$2
+	fault_iterations=16384
+	fault_verifier_reserve=700000
+	fault_verifier_limit=1000000
+	fault_disasm=$("$LLVM_OBJDUMP" --no-show-raw-insn \
+		--section="$fault_section" -d "$fault_object")
+
+	fault_markers=$(printf '%s\n' "$fault_disasm" |
+		awk '/xchg_64\(.* \+ 0x68,/ { count++ } END { print count + 0 }')
+	test "$fault_markers" -eq 1 || {
+		echo "$fault_object must publish exactly one aligned forensic marker" >&2
+		exit 2
+	}
+	fault_loop_branches=$(printf '%s\n' "$fault_disasm" |
+		awk '$0 ~ /!= 0x4000 goto -0x[0-9a-f]+/ { count++ } END { print count + 0 }')
+	test "$fault_loop_branches" -eq 1 || {
+		echo "$fault_object must retain one 16384-iteration delay back edge" >&2
+		exit 2
+	}
+	fault_branch_pc=$(printf '%s\n' "$fault_disasm" |
+		awk '$0 ~ /!= 0x4000 goto -0x[0-9a-f]+/ { sub(":", "", $1); print $1 }')
+	fault_back_offset=$(printf '%s\n' "$fault_disasm" |
+		awk '$0 ~ /!= 0x4000 goto -0x[0-9a-f]+/ { sub("-", "", $7); print $7 }')
+	case "$fault_branch_pc:$fault_back_offset" in
+		*[!0-9:xa-f]*|:*|*:) echo "$fault_object has an unparseable delay back edge" >&2; exit 2 ;;
+	esac
+	fault_loop_first=$((fault_branch_pc + 1 - fault_back_offset))
+	fault_loop_slots=$((fault_branch_pc - fault_loop_first + 1))
+	if ! test "$fault_loop_first" -gt 0 ||
+	   ! test "$fault_loop_slots" -gt 0; then
+		echo "$fault_object has an invalid delay-loop span" >&2
+		exit 2
+	fi
+	fault_internal_branches=$(printf '%s\n' "$fault_disasm" |
+		awk -v first="$fault_loop_first" -v last="$fault_branch_pc" '
+			/^[[:space:]]*[0-9]+:/ {
+				pc = $1 + 0
+				if (pc >= first && pc <= last && ($0 ~ / goto /))
+					count++
+			}
+			END { print count + 0 }
+		')
+	test "$fault_internal_branches" -eq 1 || {
+		echo "$fault_object delay loop gained an input-dependent verifier branch" >&2
+		exit 2
+	}
+	fault_divides=$(printf '%s\n' "$fault_disasm" |
+		awk -v first="$fault_loop_first" -v last="$fault_branch_pc" '
+			/^[[:space:]]*[0-9]+:/ {
+				pc = $1 + 0
+				if (pc >= first && pc <= last && $0 ~ /\/= /)
+					count++
+			}
+			END { print count + 0 }
+		')
+	test "$fault_divides" -eq 1 || {
+		echo "$fault_object delay loop must retain exactly one ALU64 division" >&2
+		exit 2
+	}
+	fault_loop_processed=$((fault_iterations * fault_loop_slots))
+	fault_verifier_estimate=$((fault_loop_processed + fault_verifier_reserve))
+	test "$fault_verifier_estimate" -lt "$fault_verifier_limit" || {
+		echo "$fault_object delay exceeds the conservative verifier budget ($fault_verifier_estimate >= $fault_verifier_limit)" >&2
+		exit 2
+	}
+	printf '%s\n' "audited $fault_object delay: iterations=$fault_iterations loop_slots=$fault_loop_slots div64=$fault_divides verifier_estimate=$fault_verifier_estimate verifier_limit=$fault_verifier_limit reserve=$fault_verifier_reserve"
+}
+
+audit_file_provider "$OUT/file_v1.bpf.o" syscall/ebpfos_file_v1 ebpfos_file_v1_state
+audit_file_provider "$OUT/file_v2.bpf.o" syscall/ebpfos_file_v2 ebpfos_file_v2_state
+audit_file_provider "$OUT/file_v2_fault.bpf.o" syscall/ebpfos_file_v2_fault ebpfos_file_v2_fault_state
+audit_fault_delay "$OUT/file_v2_fault.bpf.o" syscall/ebpfos_file_v2_fault
+audit_file_provider "$OUT/file_lossy.bpf.o" syscall/ebpfos_file_lossy ebpfos_file_lossy_state
+if cmp -s "$OUT/file_v1.bpf.o" "$OUT/file_lossy.bpf.o"; then
+	echo "$OUT/file_lossy.bpf.o must differ from the faithful V1 provider" >&2
+	exit 2
+fi
+lossy_export_xors=$("$LLVM_OBJDUMP" --no-show-raw-insn \
+	--section=syscall/ebpfos_file_lossy -d "$OUT/file_lossy.bpf.o" |
+	awk '/\^= 0x1$/ { count++ } END { print count + 0 }')
+faithful_export_xors=$("$LLVM_OBJDUMP" --no-show-raw-insn \
+	--section=syscall/ebpfos_file_v1 -d "$OUT/file_v1.bpf.o" |
+	awk '/\^= 0x1$/ { count++ } END { print count + 0 }')
+if test "$lossy_export_xors" -ne 1 || test "$faithful_export_xors" -ne 0; then
+	echo "lossy provider must contain exactly one test-only xor-one mutation" >&2
+	exit 2
+fi
 test -d "$KERNEL/tools/sched_ext/include" || { echo "$KERNEL is not a Linux tree with sched_ext tools" >&2; exit 2; }
 if [ -f "$VMLINUX" ]; then
 	"$BPFTOOL" btf dump file "$VMLINUX" format c > "$OUT/vmlinux.h"

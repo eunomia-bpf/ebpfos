@@ -2,6 +2,33 @@
 #ifndef EBPFOS_ELF_H
 #define EBPFOS_ELF_H
 
+#include <stdint.h>
+
+/* Mirrors the pinned kernel fork without depending on the host's bpf.h. */
+#define EBPFOS_BPF_F_PROVIDER (1U << 8)
+
+struct ebpfos_program_load_opts {
+	uint32_t prog_type;
+	uint32_t prog_flags;
+	const char *map_symbol;
+	int map_fd;
+};
+
+/*
+ * Load one ELF program section.  The deliberately narrow relocation path
+ * accepts either no relocations or references to exactly one caller-created
+ * map symbol, patched to map_fd.
+ */
+int ebpfos_load_program(const char *path, const char *section,
+			const struct ebpfos_program_load_opts *opts);
+
+int ebpfos_create_array_map(uint32_t key_size, uint32_t value_size,
+			    uint32_t max_entries, uint32_t map_flags);
+int ebpfos_map_freeze(int map_fd);
+int ebpfos_map_lookup(int map_fd, const void *key, void *value);
+int ebpfos_map_update(int map_fd, const void *key, const void *value,
+			      uint64_t flags);
+
 /* Load one no-relocation ELF section as a RAW_TRACEPOINT-compatible program. */
 int ebpfos_load_raw_program(const char *path, const char *section);
 

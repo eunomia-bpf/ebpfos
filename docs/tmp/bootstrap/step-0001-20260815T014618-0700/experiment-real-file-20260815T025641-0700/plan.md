@@ -11,8 +11,10 @@ byte-string rather than broad POSIX semantics, and a userspace-direct E3 map
 mutation witness; those repairs are now part of this plan.
 Round 3 found no remaining load-bearing scientific defect and approved the
 design. Execution remains explicitly implementation-gated: the real-file
-route, providers, tracer/checkers, and state-mutating formal extension do not
-yet exist.
+route, providers, and tracer/checkers do not yet exist. The bounded
+state-mutating formal extension now exists and passes its declared TLC
+configuration; this discharges only the formal-model implementation item, not
+the runtime implementation or C-to-model correspondence obligation.
 
 The earlier CELL experiment remains unchanged in its original directory. Its
 latest KVM run,
@@ -518,19 +520,33 @@ conditions without claiming an unbounded proof or open-system composition:
 Runtime records map to the formal actions as follows: migration BEGIN to
 `BeginReplace`; old-provider committed appends to `CommitActive` and the exact
 delta suffix; candidate replay to `ReplayOne`; the short publication barrier to
-`FreezeFrontier`; route publication to `CommitReplacement`; and E3
-fault/fence/discard plus fresh E4 publication to fault stuttering and
-`RollbackFreshEpoch`.
+`FreezeFrontier`; route publication to `CommitReplacement`; an E3 route
+acquisition to `AcquireE3`; successful pre/post-fence E3 commits to `CommitE3`;
+the private-map mutation to `MutateE3`; the later admission fence to
+`FenceE3`; the acquired-call drain, poisoned-map discard, and E4
+initialization to `DrainDiscardBeginE4`; commit-ordered reconstruction to
+`ReplayE3Delta`; and fresh E4 publication plus retry issuance to
+`PublishE4AndRetry`.
 
-The existing `formal/EpochReplace.tla` models a pure candidate fault, so it is
-**not yet sufficient** for the E3 map-mutation case. Before a full run is
-eligible for paper interpretation, the formal model must represent
-provider-private concrete state, mutation before a failed return, fencing,
-discard, and fresh recovery while preserving abstract stuttering. The bounded
-TLC check remains supporting RQ1 evidence, not proof that kernel C refines the
-spec. The runtime correspondence checker only establishes that every observed
-event has a legal action mapping and that required witnesses are present; it
-cannot replace the proof.
+`formal/EpochReplace.tla` now explicitly represents provider-private E3 map
+state, mutation before a failed return, admission fencing, successful E3
+drain commits in commit order, poisoned-state discard, E4 reconstruction from
+the immutable E2 base plus E3 deltas, and one retry issue for the faulting
+invocation. Its declared three-call/five-epoch TLC instance completed with all
+nineteen invariants and `AbstractHistorySpec` passing (4,219 states generated;
+2,620 distinct; depth 20). A coverage run observed every fault/recovery action,
+including acquisition in the explicit mutation-to-fence race window. A
+separate mutant gate also confirms that delaying the fence, publishing without
+a new epoch, or rewriting the immutable E2 base while clearing the delta log
+violates a named invariant. These checks make the bounded model non-vacuous;
+they do not extend its scope.
+
+This remains bounded supporting RQ1 evidence, not proof that kernel C refines
+the spec. In particular, the model does not contain Linux, SRCU/locking, BPF
+map/verifier semantics, byte strings, or ptrace histories. The runtime
+correspondence checker can establish only that every observed event has the
+declared action shape and required witnesses; it cannot prove C/KVM-to-TLA+
+refinement.
 
 ## Execution
 

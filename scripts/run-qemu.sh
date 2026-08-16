@@ -4,11 +4,26 @@ set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 KERNEL=${1:-"$ROOT/kernel"}; INITRD=${2:-"$ROOT/.build/initramfs.cpio.gz"}; MODE=${3:-kvm}
 RESULTS=${RESULTS:-"$ROOT/results"}; RUN_ID=${RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}
-KERNEL_OUT="$ROOT/.build/kernel-x86_64"; IMAGE="$KERNEL_OUT/arch/x86/boot/bzImage"
+KERNEL_OUT=${KERNEL_OUT:-"$ROOT/.build/kernel-x86_64"}
+case "$KERNEL_OUT" in
+	/*) ;;
+	*) KERNEL_OUT="$ROOT/$KERNEL_OUT" ;;
+esac
+case "$INITRD" in
+	/*) ;;
+	*) INITRD="$ROOT/$INITRD" ;;
+esac
+IMAGE="$KERNEL_OUT/arch/x86/boot/bzImage"
 QEMU=${QEMU:-qemu-system-x86_64}
-VCPUS=${VCPUS:-1}
+VCPUS=${VCPUS:-4}
+TIMEOUT_SECONDS=${TIMEOUT_SECONDS:-300}
+TIMEOUT_KILL_AFTER_SECONDS=${TIMEOUT_KILL_AFTER_SECONDS:-10}
 case "$VCPUS" in *[!0-9]*|'') echo "invalid VCPUS: $VCPUS" >&2; exit 2 ;; esac
-[ "$VCPUS" -gt 0 ] || { echo "VCPUS must be positive" >&2; exit 2; }
+[ "$VCPUS" -ge 4 ] || { echo "VCPUS must be at least 4 for the recovery admission oracle" >&2; exit 2; }
+case "$TIMEOUT_SECONDS" in *[!0-9]*|'') echo "invalid TIMEOUT_SECONDS: $TIMEOUT_SECONDS" >&2; exit 2 ;; esac
+[ "$TIMEOUT_SECONDS" -gt 0 ] || { echo "TIMEOUT_SECONDS must be positive" >&2; exit 2; }
+case "$TIMEOUT_KILL_AFTER_SECONDS" in *[!0-9]*|'') echo "invalid TIMEOUT_KILL_AFTER_SECONDS: $TIMEOUT_KILL_AFTER_SECONDS" >&2; exit 2 ;; esac
+[ "$TIMEOUT_KILL_AFTER_SECONDS" -gt 0 ] || { echo "TIMEOUT_KILL_AFTER_SECONDS must be positive" >&2; exit 2; }
 case "$MODE" in
 	kvm) set -- -enable-kvm -cpu host ;;
 	tcg) set -- -accel tcg ;;
@@ -20,7 +35,11 @@ if ! command -v "$QEMU" >/dev/null; then result_finish blocked 2 "qemu unavailab
 if [ "$MODE" = kvm ] && { [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; }; then result_finish blocked 2 "KVM unavailable"; exit 2; fi
 if [ ! -f "$IMAGE" ]; then result_finish blocked 2 "kernel image not built"; exit 2; fi
 set +e
-timeout 120 "$QEMU" "$@" -nographic -no-reboot -smp "$VCPUS" -m 512M -kernel "$IMAGE" -initrd "$INITRD" -append 'console=ttyS0 panic=-1 init=/init' >"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
+timeout --kill-after="${TIMEOUT_KILL_AFTER_SECONDS}s" "${TIMEOUT_SECONDS}s" \
+	"$QEMU" "$@" -nographic -no-reboot -smp "$VCPUS" -m 512M \
+	-kernel "$IMAGE" -initrd "$INITRD" \
+	-append 'console=ttyS0 panic=-1 init=/init' </dev/null \
+	>"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
 code=$?
 set -e
 cat "$RESULT_DIR/stdout.log"
@@ -52,6 +71,58 @@ if ! grep -q 'Hypervisor detected: KVM' "$RESULT_DIR/stdout.log"; then
 fi
 if ! grep -q EBPFOS_STATEFUL_SLICE_PASS "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "stateful slice marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_REAL_FILE_ROUTE_SMOKE_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "real file route smoke marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_PROVIDER_VERIFIER_KVM_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "provider verifier marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_REAL_FILE_V1_REPLACE_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "real file V1 replacement marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_BUSYBOX_4OFD_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "stock BusyBox four-OFD marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_STREAMING_CATCHUP_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "streaming catch-up marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_STREAMING_BOUNDED_FREEZE_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "bounded streaming freeze marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "streaming file replacement marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_REAL_FILE_V1_TO_V2_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "live V1-to-V2 marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_RECOVERY_ADMISSION_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "recovery admission marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_RECOVERY_FORENSIC_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "recovery forensic marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_RECOVERY_E4_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "fresh E4 recovery marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_RECOVERY_RETIRE_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "recovery retirement marker absent"
+	exit 1
+fi
+if ! grep -q EBPFOS_FILE_REFINEMENT_GATE_PASS "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "file refinement gate marker absent"
 	exit 1
 fi
 if ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then

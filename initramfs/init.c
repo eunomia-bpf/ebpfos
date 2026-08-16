@@ -158,26 +158,57 @@ static int native_bpf_replacement_test(void)
 
 int main(void)
 {
-	int status_result, demo_result, stateful_result, native_result;
+	int status_result, demo_result, stateful_result, native_result, file_result;
+	int verifier_result, migration_result, streaming_result;
+	int refinement_result;
 	char *const clear_syscall[] = { "/bin/ebpfosctl", "clear", "0", NULL };
 	char *const stateful_test[] = { "/bin/ebpfos-stateful-test", NULL };
+	char *const file_test[] = { "/bin/ebpfos-file-smoke", NULL };
+	char *const verifier_test[] = {
+		"/bin/ebpfos-provider-verifier-test", NULL
+	};
+	char *const migration_test[] = {
+		"/bin/ebpfos-file-migration-test", NULL
+	};
+	char *const streaming_test[] = {
+		"/bin/ebpfos-file-streaming-test", NULL
+	};
+	char *const refinement_test[] = {
+		"/bin/ebpfos-file-refinement-test", NULL
+	};
 
 	mount_one("proc", "/proc", "proc");
 	mount_one("sysfs", "/sys", "sysfs");
 	mount_one("devtmpfs", "/dev", "devtmpfs");
+	mount_one("tmpfs", "/tmp", "tmpfs");
 	puts("EBPFOS_TEST_BEGIN");
 	status_result = run1("/bin/ebpfosctl", "status");
 	demo_result = run1("/bin/ebpfosctl", "demo");
 	stateful_result = runv(stateful_test);
 	native_result = native_bpf_replacement_test();
-	if (!status_result && !demo_result && !stateful_result && !native_result)
+	file_result = runv(file_test);
+	verifier_result = runv(verifier_test);
+	migration_result = runv(migration_test);
+	streaming_result = runv(streaming_test);
+	refinement_result = runv(refinement_test);
+	if (!status_result && !demo_result && !stateful_result && !native_result &&
+	    !file_result && !verifier_result && !migration_result &&
+	    !streaming_result && !refinement_result)
 		puts("EBPFOS_TEST_PASS");
 	else
-		printf("EBPFOS_TEST_FAIL status=%d demo=%d stateful=%d native=%d\n",
-		       status_result, demo_result, stateful_result, native_result);
+		printf("EBPFOS_TEST_FAIL status=%d demo=%d stateful=%d native=%d "
+		       "file=%d verifier=%d migration=%d streaming=%d "
+		       "refinement=%d\n",
+		       status_result,
+		       demo_result,
+		       stateful_result, native_result, file_result,
+		       verifier_result, migration_result, streaming_result,
+		       refinement_result);
 	(void)runv(clear_syscall);
 	fflush(NULL);
 	sync();
 	reboot(LINUX_REBOOT_CMD_POWER_OFF);
-	return status_result || demo_result || stateful_result || native_result;
+	return status_result || demo_result || stateful_result || native_result ||
+	       file_result || verifier_result || migration_result ||
+	       streaming_result || refinement_result;
 }

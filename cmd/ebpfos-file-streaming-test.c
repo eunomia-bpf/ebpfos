@@ -1,0 +1,2325 @@
+// SPDX-License-Identifier: MIT
+#include "ebpfos-elf.h"
+#include "ebpfos_uapi.h"
+
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/bpf.h>
+#include <sched.h>
+#include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/ptrace.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/user.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#ifndef BPF_F_SLEEPABLE
+#define BPF_F_SLEEPABLE (1U << 4)
+#endif
+#ifndef EBPFOS_BUSYBOX_SHA256
+#define EBPFOS_BUSYBOX_SHA256 "unrecorded"
+#endif
+#ifndef __WALL
+#define __WALL 0x40000000
+#endif
+
+#define PREFIX_SIZE (16U * 1024U * 1024U)
+#define RECORD_SIZE 96U
+#define WRITER_COUNT 4U
+#define RECORDS_PER_WRITER 4096U
+#define TOTAL_RECORDS (WRITER_COUNT * RECORDS_PER_WRITER)
+#define FIRST_PHASE_RECORDS (RECORDS_PER_WRITER / 2U)
+#define V1_POST_RECORDS 64U
+#define E2_POST_RECORDS 64U
+#define V1_STAGE_END (FIRST_PHASE_RECORDS + V1_POST_RECORDS)
+#define E2_STAGE_END (V1_STAGE_END + E2_POST_RECORDS)
+#define MIN_STREAMED_CAPTURE 4096U
+#define CATCHUP_MAX_BATCHES 1U
+#define WAIT_ATTEMPTS 100000U
+#define V1_META_MAGIC 0x31564f5346504245ULL
+#define V1_PHASE_ACTIVE 2ULL
+#define V1_BLOCK_SIZE 256U
+#define V2_META_MAGIC 0x32564f5346504245ULL
+#define V2_PHASE_ACTIVE 2ULL
+#define V2_EXTENT_SIZE 1024U
+#define V2_EXTENT_DATA 1U
+#define V2_FORENSIC_KEY 32769U
+#define V2_FORENSIC_CONFIG_MAGIC 0x334746434f534642ULL
+#define V2_FORENSIC_CONFIG_VERSION 1ULL
+#define V2_FORENSIC_RUNTIME_MAGIC 0x334e55524f534642ULL
+#define V2_FAULT_REASON 0x0e3f0001U
+#define V2_FORENSIC_PAYLOAD_SIZE 96U
+#define RECOVERY_FAULT_ORDINAL 1ULL
+#define RECOVERY_LOG_CAPACITY 16U
+
+static const char test_path[] = "/tmp/ebpfos-streaming-migration";
+static const char provider_path[] = "/opt/components/file_v1.bpf.o";
+static const char provider_section[] = "syscall/ebpfos_file_v1";
+static const char provider_map_symbol[] = "ebpfos_file_v1_state";
+static const char v2_provider_path[] = "/opt/components/file_v2.bpf.o";
+static const char v2_provider_section[] = "syscall/ebpfos_file_v2";
+static const char v2_provider_map_symbol[] = "ebpfos_file_v2_state";
+static const char fault_provider_path[] =
+	"/opt/components/file_v2_fault.bpf.o";
+static const char fault_provider_section[] =
+	"syscall/ebpfos_file_v2_fault";
+static const char fault_provider_map_symbol[] =
+	"ebpfos_file_v2_fault_state";
+static const char busybox_path[] = "/bin/busybox";
+
+enum feeder_command {
+	FEEDER_COMMAND_V1 = 1,
+	FEEDER_COMMAND_E2 = 2,
+	FEEDER_COMMAND_RECOVERY_PREPARE = 3,
+	FEEDER_COMMAND_RECOVERY_GO = 4,
+};
+
+enum feeder_event_kind {
+	FEEDER_EVENT_NATIVE_V1_DONE = 1,
+	FEEDER_EVENT_V1_DONE = 2,
+	FEEDER_EVENT_E2_DONE = 3,
+	FEEDER_EVENT_RECOVERY_READY = 4,
+	FEEDER_EVENT_RECOVERY_DONE = 5,
+};
+
+struct feeder_event {
+	uint32_t kind;
+	uint32_t writer;
+};
+
+struct v1_meta_oracle {
+	uint64_t magic;
+	uint64_t schema_hash;
+	uint64_t generation;
+	uint64_t last_sequence;
+	uint64_t phase;
+	uint64_t logical_size;
+	uint64_t import_target;
+	uint64_t imported;
+	uint64_t reserved[24];
+};
+
+union v1_value_oracle {
+	struct v1_meta_oracle meta;
+	unsigned char bytes[V1_BLOCK_SIZE];
+};
+
+struct v2_meta_oracle {
+	uint64_t magic;
+	uint64_t schema_hash;
+	uint64_t generation;
+	uint64_t last_sequence;
+	uint64_t phase;
+	uint64_t logical_size;
+	uint64_t import_target;
+	uint64_t imported;
+	uint64_t reserved[124];
+};
+
+struct v2_extent_oracle {
+	uint64_t logical_offset;
+	uint64_t checksum;
+	uint64_t generation;
+	uint32_t used;
+	uint32_t kind;
+	unsigned char bytes[V2_EXTENT_SIZE];
+};
+
+struct v2_forensic_oracle {
+	uint64_t config_magic;
+	uint64_t config_version;
+	uint64_t fault_ordinal;
+	uint64_t foreground_writes;
+	uint64_t runtime_generation;
+	uint64_t route_id;
+	uint64_t epoch;
+	uint64_t sequence;
+	uint64_t file_cookie;
+	uint64_t visible_size;
+	uint64_t count;
+	uint64_t offset;
+	uint64_t payload_digest;
+	uint64_t runtime_magic;
+	uint32_t payload_size;
+	uint32_t flags;
+	unsigned char payload[V2_FORENSIC_PAYLOAD_SIZE];
+	unsigned char reserved[840];
+};
+
+union v2_value_oracle {
+	struct v2_meta_oracle meta;
+	struct v2_extent_oracle extent;
+	struct v2_forensic_oracle forensic;
+	unsigned char bytes[EBPFOS_FILE_V2_VALUE_SIZE];
+};
+
+struct writer {
+	int file_fd;
+	int input_fd;
+	pid_t pid;
+	int traced;
+	int reaped;
+	int wait_status;
+	uint64_t cookie;
+	struct ebpfos_ioc_file_status initial_status;
+	pid_t feeder_pid;
+	int feeder_release_fd;
+	int feeder_witness_fd;
+	int feeder_reaped;
+	int feeder_wait_status;
+	uint32_t feeder_witness_phase;
+};
+
+_Static_assert(sizeof(union v1_value_oracle) == EBPFOS_FILE_V1_VALUE_SIZE,
+	       "V1 oracle value layout drift");
+_Static_assert(sizeof(union v2_value_oracle) == EBPFOS_FILE_V2_VALUE_SIZE,
+	       "V2 oracle value layout drift");
+_Static_assert(V2_FORENSIC_PAYLOAD_SIZE == RECORD_SIZE,
+	       "the forensic witness must retain one whole workload record");
+_Static_assert(TOTAL_RECORDS >= 16384U, "streaming load is too small");
+_Static_assert(E2_STAGE_END < RECORDS_PER_WRITER,
+	       "the recovery stage must contain foreground writes");
+_Static_assert(RECORD_SIZE <= EBPFOS_FILE_BPF_DATA_SIZE,
+	       "one append must fit the provider context");
+
+static uint64_t digest_bytes(const unsigned char *bytes, size_t size)
+{
+	uint64_t digest = 0xcbf29ce484222325ULL;
+	size_t index;
+
+	for (index = 0; index < size; index++)
+		digest = (digest ^ bytes[index]) * 0x100000001b3ULL;
+	return digest;
+}
+
+static int make_record(unsigned char record[RECORD_SIZE], unsigned int writer,
+		       unsigned int local)
+{
+	char formatted[RECORD_SIZE + 1U];
+	unsigned int unique = writer * RECORDS_PER_WRITER + local;
+	unsigned int checksum = unique * 131U + writer * 17U + local * 7U;
+	int length;
+
+	length = snprintf(formatted, sizeof(formatted),
+			  "E%01u:%08u:%08u:%074u\n", writer, unique,
+			  local, checksum);
+	if (length != (int)RECORD_SIZE)
+		return -1;
+	memcpy(record, formatted, RECORD_SIZE);
+	return 0;
+}
+
+static int write_all(int fd, const void *buffer, size_t size)
+{
+	const unsigned char *cursor = buffer;
+
+	while (size) {
+		ssize_t written = write(fd, cursor, size);
+
+		if (written < 0) {
+			if (errno == EINTR)
+				continue;
+			return -1;
+		}
+		if (!written) {
+			errno = EIO;
+			return -1;
+		}
+		cursor += written;
+		size -= (size_t)written;
+	}
+	return 0;
+}
+
+static int read_all(int fd, void *buffer, size_t size)
+{
+	unsigned char *cursor = buffer;
+
+	while (size) {
+		ssize_t received = read(fd, cursor, size);
+
+		if (received < 0) {
+			if (errno == EINTR)
+				continue;
+			return -1;
+		}
+		if (!received) {
+			errno = EPIPE;
+			return -1;
+		}
+		cursor += received;
+		size -= (size_t)received;
+	}
+	return 0;
+}
+
+static int file_status(int control, int file,
+		       struct ebpfos_ioc_file_status *status)
+{
+	memset(status, 0, sizeof(*status));
+	status->file_fd = file;
+	return ioctl(control, EBPFOS_IOC_FILE_STATUS, status);
+}
+
+static int replacement_status(
+	int control, int file, uint64_t route_id,
+	struct ebpfos_ioc_file_replace_status *status)
+{
+	memset(status, 0, sizeof(*status));
+	status->file_fd = file;
+	status->expected_route_id = route_id;
+	return ioctl(control, EBPFOS_IOC_FILE_REPLACE_STATUS, status);
+}
+
+static int catchup(int control,
+		   const struct ebpfos_ioc_file_replace_begin *begin)
+{
+	struct ebpfos_ioc_file_replace_catchup request = {
+		.file_fd = begin->file_fd,
+		.max_batches = CATCHUP_MAX_BATCHES,
+		.txn_id = begin->txn_id,
+		.expected_route_id = begin->expected_route_id,
+		.expected_epoch = begin->expected_epoch,
+		.expected_schema_hash = begin->expected_schema_hash,
+	};
+
+	if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_CATCHUP, &request))
+		return -1;
+	return 0;
+}
+
+static int capture_phase_counts_valid(
+	const struct ebpfos_ioc_file_replace_status *status)
+{
+	return status->snapshotting_captured_deltas +
+		       status->importing_captured_deltas +
+		       status->catching_up_captured_deltas ==
+		       status->captured_deltas &&
+	       status->snapshotting_captured_deltas +
+		       status->importing_captured_deltas >
+		       0;
+}
+
+static void dump_catchup_status(
+	const char *label, const struct ebpfos_ioc_file_replace_status *status)
+{
+	fprintf(stderr,
+		"CATCHUP_STATUS %s captured=%llu phases=%llu,%llu,%llu "
+		"dequeued=%llu replayed=%llu verified=%llu batches=%llu "
+		"bytes=%llu,%llu,%llu,%llu visible=%llu,%llu,%llu "
+		"sequence=%llu,%llu,%llu ring=%llu inflight=%u/%u "
+		"busy=%u fatal=%d\n",
+		label,
+		(unsigned long long)status->captured_deltas,
+		(unsigned long long)status->snapshotting_captured_deltas,
+		(unsigned long long)status->importing_captured_deltas,
+		(unsigned long long)status->catching_up_captured_deltas,
+		(unsigned long long)status->dequeued_deltas,
+		(unsigned long long)status->replayed_deltas,
+		(unsigned long long)status->verified_deltas,
+		(unsigned long long)status->replay_batches,
+		(unsigned long long)status->captured_delta_bytes,
+		(unsigned long long)status->dequeued_delta_bytes,
+		(unsigned long long)status->replayed_delta_bytes,
+		(unsigned long long)status->verified_delta_bytes,
+		(unsigned long long)status->dequeue_visible,
+		(unsigned long long)status->candidate_visible,
+		(unsigned long long)status->verified_visible,
+		(unsigned long long)status->dequeue_last_write_sequence,
+		(unsigned long long)status->candidate_last_write_sequence,
+		(unsigned long long)status->verified_last_write_sequence,
+		(unsigned long long)status->queued_deltas,
+		status->inflight_batch_count,
+		status->inflight_batch_applied,
+		status->candidate_busy, status->fatal_error);
+}
+
+static int verify_one_batch_catchup(
+	const struct ebpfos_ioc_file_replace_status *before,
+	const struct ebpfos_ioc_file_replace_status *after)
+{
+	uint64_t verified;
+	uint64_t bytes;
+
+	if (!capture_phase_counts_valid(before) ||
+	    !capture_phase_counts_valid(after) ||
+	    after->captured_deltas < before->captured_deltas ||
+	    after->snapshotting_captured_deltas !=
+		before->snapshotting_captured_deltas ||
+	    after->importing_captured_deltas !=
+		before->importing_captured_deltas ||
+	    after->catching_up_captured_deltas <
+		before->catching_up_captured_deltas ||
+	    after->catching_up_captured_deltas -
+		before->catching_up_captured_deltas !=
+		after->captured_deltas - before->captured_deltas ||
+	    after->replay_batches != before->replay_batches + 1U ||
+	    after->dequeued_deltas < before->dequeued_deltas ||
+	    after->replayed_deltas < before->replayed_deltas ||
+	    after->verified_deltas < before->verified_deltas ||
+	    after->dequeued_delta_bytes < before->dequeued_delta_bytes ||
+	    after->replayed_delta_bytes < before->replayed_delta_bytes ||
+	    after->verified_delta_bytes < before->verified_delta_bytes) {
+		dump_catchup_status("before", before);
+		dump_catchup_status("after", after);
+		return -1;
+	}
+	if (after->verified_visible < before->verified_visible ||
+	    after->verified_last_write_sequence <
+		before->verified_last_write_sequence) {
+		dump_catchup_status("before", before);
+		dump_catchup_status("after", after);
+		return -1;
+	}
+	verified = after->verified_deltas - before->verified_deltas;
+	bytes = after->verified_delta_bytes - before->verified_delta_bytes;
+	if (!verified || verified > EBPFOS_FILE_CATCHUP_BATCH ||
+	    bytes != verified * RECORD_SIZE ||
+	    after->dequeued_deltas - before->dequeued_deltas != verified ||
+	    after->replayed_deltas - before->replayed_deltas != verified ||
+	    after->dequeued_delta_bytes - before->dequeued_delta_bytes != bytes ||
+	    after->replayed_delta_bytes - before->replayed_delta_bytes != bytes ||
+	    after->verified_visible - before->verified_visible != bytes ||
+	    after->candidate_visible != after->verified_visible ||
+	    after->verified_last_write_sequence -
+		before->verified_last_write_sequence != verified ||
+	    after->candidate_last_write_sequence !=
+		after->verified_last_write_sequence ||
+	    after->inflight_batch_count || after->inflight_batch_applied ||
+	    after->candidate_busy || after->fatal_error) {
+		dump_catchup_status("before", before);
+		dump_catchup_status("after", after);
+		return -1;
+	}
+	return 0;
+}
+
+static int spawn_writer(struct writer *writer)
+{
+	int input[2] = { -1, -1 };
+	pid_t child;
+
+	if (pipe2(input, O_CLOEXEC))
+		return -1;
+	child = fork();
+	if (child < 0) {
+		close(input[0]);
+		close(input[1]);
+		return -1;
+	}
+	if (!child) {
+		if (dup2(input[0], STDIN_FILENO) < 0 ||
+		    dup2(writer->file_fd, STDOUT_FILENO) < 0)
+			_exit(126);
+		close(input[0]);
+		close(input[1]);
+		execl(busybox_path, "busybox", "dd", "bs=96", "count=4096",
+		      "iflag=fullblock", "oflag=append", "status=none",
+		      (char *)NULL);
+		_exit(127);
+	}
+	close(input[0]);
+	writer->input_fd = input[1];
+	writer->pid = child;
+	return 0;
+}
+
+static int refresh_writer(struct writer *writer)
+{
+	pid_t result;
+
+	if (writer->reaped)
+		return 0;
+	result = waitpid(writer->pid, &writer->wait_status, WNOHANG);
+	if (result < 0) {
+		if (errno == EINTR)
+			return 1;
+		return -1;
+	}
+	if (!result)
+		return 1;
+	writer->reaped = 1;
+	return 0;
+}
+
+static int all_writers_live(struct writer writers[WRITER_COUNT])
+{
+	unsigned int index;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		int live = refresh_writer(&writers[index]);
+
+		if (live != 1)
+			return 0;
+	}
+	return 1;
+}
+
+static int wait_for_trace_stop(pid_t pid, int *status_out)
+{
+	int status;
+
+	for (;;) {
+		pid_t result = waitpid(pid, &status, __WALL);
+
+		if (result == pid)
+			break;
+		if (result < 0 && errno == EINTR)
+			continue;
+		return -1;
+	}
+	if (!WIFSTOPPED(status)) {
+		errno = ECHILD;
+		return -1;
+	}
+	*status_out = status;
+	return 0;
+}
+
+static int trace_interrupt_writer(struct writer *writer)
+{
+	int status;
+
+	if (ptrace(PTRACE_SEIZE, writer->pid, NULL,
+		   (void *)(uintptr_t)PTRACE_O_TRACESYSGOOD))
+		return -1;
+	writer->traced = 1;
+	if (ptrace(PTRACE_INTERRUPT, writer->pid, NULL, NULL) ||
+	    wait_for_trace_stop(writer->pid, &status))
+		return -1;
+	return 0;
+}
+
+static int trace_to_append_entry(struct writer *writer)
+{
+#if defined(__x86_64__)
+	unsigned int attempt;
+
+	for (attempt = 0; attempt < WAIT_ATTEMPTS; attempt++) {
+		struct user_regs_struct regs;
+		int status;
+
+		if (ptrace(PTRACE_SYSCALL, writer->pid, NULL, NULL) ||
+		    wait_for_trace_stop(writer->pid, &status))
+			return -1;
+		if (WSTOPSIG(status) != (SIGTRAP | 0x80)) {
+			errno = EINTR;
+			return -1;
+		}
+		if (ptrace(PTRACE_GETREGS, writer->pid, NULL, &regs))
+			return -1;
+		if (regs.orig_rax == SYS_write &&
+		    (int64_t)regs.rax == -ENOSYS &&
+		    regs.rdi == STDOUT_FILENO && regs.rdx == RECORD_SIZE)
+			return 0;
+	}
+	errno = ETIMEDOUT;
+	return -1;
+#else
+	(void)writer;
+	errno = EOPNOTSUPP;
+	return -1;
+#endif
+}
+
+static int detach_writer(struct writer *writer)
+{
+	if (!writer->traced)
+		return 0;
+	if (ptrace(PTRACE_DETACH, writer->pid, NULL, NULL))
+		return -1;
+	writer->traced = 0;
+	return 0;
+}
+
+static int feed_records(struct writer *writer, unsigned int writer_index,
+			unsigned int first, unsigned int end)
+{
+	unsigned char record[RECORD_SIZE];
+	unsigned int local;
+
+	for (local = first; local < end; local++) {
+		if (make_record(record, writer_index, local) ||
+		    write_all(writer->input_fd, record, sizeof(record)))
+			return -1;
+		usleep(50);
+	}
+	return 0;
+}
+
+static int send_feeder_event(int fd, unsigned int writer_index,
+			     uint32_t kind)
+{
+	struct feeder_event event = {
+		.kind = kind,
+		.writer = writer_index,
+	};
+
+	return write_all(fd, &event, sizeof(event));
+}
+
+static int expect_feeder_command(int fd, uint32_t expected)
+{
+	uint32_t command;
+
+	if (read_all(fd, &command, sizeof(command)))
+		return -1;
+	if (command != expected) {
+		errno = EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
+static int feeder_main(struct writer writers[WRITER_COUNT],
+		       unsigned int writer_index, int release_fd,
+		       int witness_fd)
+{
+	struct ebpfos_ioc_file_status status;
+	uint32_t phase = EBPFOS_FILE_MIGRATION_IDLE;
+	unsigned int attempt;
+	unsigned int index;
+	int control;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (index != writer_index && writers[index].input_fd >= 0)
+			close(writers[index].input_fd);
+		if (index != writer_index && writers[index].file_fd >= 0)
+			close(writers[index].file_fd);
+		if (writers[index].feeder_release_fd >= 0)
+			close(writers[index].feeder_release_fd);
+		if (writers[index].feeder_witness_fd >= 0)
+			close(writers[index].feeder_witness_fd);
+	}
+	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
+	if (control < 0)
+		return 1;
+	for (attempt = 0; attempt < WAIT_ATTEMPTS; attempt++) {
+		if (file_status(control, writers[writer_index].file_fd, &status))
+			return 1;
+		phase = status.migration_phase;
+		if (phase == EBPFOS_FILE_MIGRATION_SNAPSHOTTING ||
+		    phase == EBPFOS_FILE_MIGRATION_IMPORTING)
+			break;
+		if (phase != EBPFOS_FILE_MIGRATION_IDLE)
+			return 1;
+		usleep(50);
+	}
+	close(control);
+	close(writers[writer_index].file_fd);
+	if (attempt == WAIT_ATTEMPTS ||
+	    write_all(witness_fd, &phase, sizeof(phase)))
+		return 1;
+	if (feed_records(&writers[writer_index], writer_index, 0,
+			 FIRST_PHASE_RECORDS) ||
+	    send_feeder_event(witness_fd, writer_index,
+			      FEEDER_EVENT_NATIVE_V1_DONE) ||
+	    expect_feeder_command(release_fd, FEEDER_COMMAND_V1) ||
+	    feed_records(&writers[writer_index], writer_index,
+			 FIRST_PHASE_RECORDS, V1_STAGE_END) ||
+	    send_feeder_event(witness_fd, writer_index,
+			      FEEDER_EVENT_V1_DONE) ||
+	    expect_feeder_command(release_fd, FEEDER_COMMAND_E2) ||
+	    feed_records(&writers[writer_index], writer_index, V1_STAGE_END,
+			 E2_STAGE_END) ||
+	    send_feeder_event(witness_fd, writer_index,
+			      FEEDER_EVENT_E2_DONE) ||
+	    expect_feeder_command(release_fd,
+				  FEEDER_COMMAND_RECOVERY_PREPARE) ||
+	    send_feeder_event(witness_fd, writer_index,
+			      FEEDER_EVENT_RECOVERY_READY) ||
+	    expect_feeder_command(release_fd, FEEDER_COMMAND_RECOVERY_GO) ||
+	    feed_records(&writers[writer_index], writer_index, E2_STAGE_END,
+			 RECORDS_PER_WRITER) ||
+	    send_feeder_event(witness_fd, writer_index,
+			      FEEDER_EVENT_RECOVERY_DONE))
+		return 1;
+	close(release_fd);
+	close(witness_fd);
+	close(writers[writer_index].input_fd);
+	return 0;
+}
+
+static int spawn_feeder(struct writer writers[WRITER_COUNT],
+			unsigned int writer_index)
+{
+	int release_pipe[2] = { -1, -1 };
+	int witness_pipe[2] = { -1, -1 };
+	pid_t child;
+
+	if (pipe2(release_pipe, O_CLOEXEC) ||
+	    pipe2(witness_pipe, O_CLOEXEC)) {
+		if (release_pipe[0] >= 0) {
+			close(release_pipe[0]);
+			close(release_pipe[1]);
+		}
+		return -1;
+	}
+	child = fork();
+	if (child < 0) {
+		close(release_pipe[0]);
+		close(release_pipe[1]);
+		close(witness_pipe[0]);
+		close(witness_pipe[1]);
+		return -1;
+	}
+	if (!child) {
+		int status;
+
+		close(release_pipe[1]);
+		close(witness_pipe[0]);
+		status = feeder_main(writers, writer_index, release_pipe[0],
+				     witness_pipe[1]);
+		_exit(status);
+	}
+	close(release_pipe[0]);
+	close(witness_pipe[1]);
+	writers[writer_index].feeder_pid = child;
+	writers[writer_index].feeder_release_fd = release_pipe[1];
+	writers[writer_index].feeder_witness_fd = witness_pipe[0];
+	close(writers[writer_index].input_fd);
+	writers[writer_index].input_fd = -1;
+	return 0;
+}
+
+static int refresh_feeder(struct writer *writer)
+{
+	pid_t result;
+
+	if (writer->feeder_reaped)
+		return 0;
+	result = waitpid(writer->feeder_pid, &writer->feeder_wait_status,
+			 WNOHANG);
+	if (result < 0) {
+		if (errno == EINTR)
+			return 1;
+		return -1;
+	}
+	if (!result)
+		return 1;
+	writer->feeder_reaped = 1;
+	return 0;
+}
+
+static int all_feeders_live(struct writer writers[WRITER_COUNT])
+{
+	unsigned int index;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		int live = refresh_feeder(&writers[index]);
+
+		if (live != 1)
+			return 0;
+	}
+	return 1;
+}
+
+static int collect_feeder_witnesses(struct writer writers[WRITER_COUNT])
+{
+	unsigned int index;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (read_all(writers[index].feeder_witness_fd,
+			     &writers[index].feeder_witness_phase,
+			     sizeof(writers[index].feeder_witness_phase)))
+			return -1;
+		if (writers[index].feeder_witness_phase !=
+			    EBPFOS_FILE_MIGRATION_SNAPSHOTTING &&
+		    writers[index].feeder_witness_phase !=
+			    EBPFOS_FILE_MIGRATION_IMPORTING) {
+			errno = EPROTO;
+			return -1;
+		}
+	}
+	return 0;
+}
+
+static int collect_feeder_events(struct writer writers[WRITER_COUNT],
+				 uint32_t expected)
+{
+	unsigned int index;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		struct feeder_event event;
+
+		if (read_all(writers[index].feeder_witness_fd, &event,
+			     sizeof(event)))
+			return -1;
+		if (event.kind != expected || event.writer != index) {
+			errno = EPROTO;
+			return -1;
+		}
+	}
+	return 0;
+}
+
+static int command_feeders(struct writer writers[WRITER_COUNT],
+			   uint32_t command)
+{
+	unsigned int index;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (write_all(writers[index].feeder_release_fd, &command,
+			      sizeof(command)))
+			return -1;
+	}
+	return 0;
+}
+
+static int command_one_feeder(struct writer *writer, uint32_t command)
+{
+	return write_all(writer->feeder_release_fd, &command,
+			 sizeof(command));
+}
+
+static int finish_feeders(struct writer writers[WRITER_COUNT])
+{
+	unsigned int index;
+	int failed = 0;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (!writers[index].feeder_reaped) {
+			while (waitpid(writers[index].feeder_pid,
+				       &writers[index].feeder_wait_status, 0) < 0) {
+				if (errno != EINTR) {
+					failed = 1;
+					break;
+				}
+			}
+			writers[index].feeder_reaped = 1;
+		}
+		if (!WIFEXITED(writers[index].feeder_wait_status) ||
+		    WEXITSTATUS(writers[index].feeder_wait_status))
+			failed = 1;
+		if (writers[index].feeder_release_fd >= 0) {
+			close(writers[index].feeder_release_fd);
+			writers[index].feeder_release_fd = -1;
+		}
+		if (writers[index].feeder_witness_fd >= 0) {
+			close(writers[index].feeder_witness_fd);
+			writers[index].feeder_witness_fd = -1;
+		}
+	}
+	return failed ? -1 : 0;
+}
+
+static int wait_for_writes(int control, int file, uint64_t expected,
+			   struct ebpfos_ioc_file_status *status)
+{
+	unsigned int attempt;
+
+	for (attempt = 0; attempt < WAIT_ATTEMPTS; attempt++) {
+		if (file_status(control, file, status))
+			return -1;
+		if (status->write_calls == expected)
+			return 0;
+		if (status->write_calls > expected) {
+			errno = ERANGE;
+			return -1;
+		}
+		usleep(100);
+	}
+	errno = ETIMEDOUT;
+	return -1;
+}
+
+static int finish_writers(struct writer writers[WRITER_COUNT])
+{
+	unsigned int index;
+	int failed = 0;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (writers[index].input_fd >= 0) {
+			close(writers[index].input_fd);
+			writers[index].input_fd = -1;
+		}
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (!writers[index].pid || writers[index].reaped)
+			continue;
+		while (waitpid(writers[index].pid, &writers[index].wait_status, 0) <
+		       0) {
+			if (errno != EINTR) {
+				failed = 1;
+				break;
+			}
+		}
+		writers[index].reaped = 1;
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (!writers[index].pid || !writers[index].reaped ||
+		    !WIFEXITED(writers[index].wait_status) ||
+		    WEXITSTATUS(writers[index].wait_status))
+			failed = 1;
+	}
+	return failed ? -1 : 0;
+}
+
+static void kill_feeders(struct writer writers[WRITER_COUNT])
+{
+	unsigned int index;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (writers[index].feeder_release_fd >= 0) {
+			close(writers[index].feeder_release_fd);
+			writers[index].feeder_release_fd = -1;
+		}
+		if (writers[index].feeder_witness_fd >= 0) {
+			close(writers[index].feeder_witness_fd);
+			writers[index].feeder_witness_fd = -1;
+		}
+		if (writers[index].feeder_pid > 0 &&
+		    !writers[index].feeder_reaped)
+			kill(writers[index].feeder_pid, SIGKILL);
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (writers[index].feeder_pid > 0 &&
+		    !writers[index].feeder_reaped)
+			while (waitpid(writers[index].feeder_pid, NULL, 0) < 0 &&
+			       errno == EINTR)
+				;
+		writers[index].feeder_reaped = 1;
+	}
+}
+
+static void kill_writers(struct writer writers[WRITER_COUNT])
+{
+	unsigned int index;
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (writers[index].input_fd >= 0) {
+			close(writers[index].input_fd);
+			writers[index].input_fd = -1;
+		}
+		if (writers[index].pid > 0 && !writers[index].reaped)
+			kill(writers[index].pid, SIGKILL);
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (writers[index].pid > 0 && !writers[index].reaped)
+			for (;;) {
+				int status;
+				pid_t result = waitpid(writers[index].pid, &status,
+						       __WALL);
+
+				if (result < 0 && errno == EINTR)
+					continue;
+				if (result < 0 || WIFEXITED(status) ||
+				    WIFSIGNALED(status))
+					break;
+				if (WIFSTOPPED(status))
+					(void)ptrace(PTRACE_CONT,
+						     writers[index].pid, NULL,
+						     (void *)(uintptr_t)SIGKILL);
+			}
+		writers[index].traced = 0;
+		writers[index].reaped = 1;
+	}
+}
+
+static int parse_eight_digits(const unsigned char *digits,
+			      unsigned int *value)
+{
+	unsigned int result = 0;
+	unsigned int index;
+
+	for (index = 0; index < 8U; index++) {
+		if (digits[index] < '0' || digits[index] > '9')
+			return -1;
+		result = result * 10U + (unsigned int)(digits[index] - '0');
+	}
+	*value = result;
+	return 0;
+}
+
+static int verify_record_model(const unsigned char *observed,
+			       const unsigned char prefix[PREFIX_SIZE],
+			       unsigned int records_per_writer)
+{
+	unsigned char candidate[RECORD_SIZE];
+	unsigned char seen[WRITER_COUNT][RECORDS_PER_WRITER];
+	unsigned int next_local[WRITER_COUNT] = {};
+	unsigned int total = WRITER_COUNT * records_per_writer;
+	unsigned int slot;
+
+	if (records_per_writer > RECORDS_PER_WRITER)
+		return -1;
+
+	if (memcmp(observed, prefix, PREFIX_SIZE)) {
+		fprintf(stderr, "streaming prefix changed\n");
+		return -1;
+	}
+	memset(seen, 0, sizeof(seen));
+	for (slot = 0; slot < total; slot++) {
+		const unsigned char *record =
+			observed + PREFIX_SIZE + (size_t)slot * RECORD_SIZE;
+		unsigned int unique;
+		unsigned int writer_index;
+		unsigned int local;
+
+		if (record[0] != 'E' || record[1] < '0' ||
+		    record[1] >= '0' + WRITER_COUNT || record[2] != ':' ||
+		    record[11] != ':' || record[20] != ':' ||
+		    record[RECORD_SIZE - 1U] != '\n' ||
+		    parse_eight_digits(record + 3U, &unique) ||
+		    parse_eight_digits(record + 12U, &local)) {
+			fprintf(stderr, "malformed streaming record at slot %u\n",
+				slot);
+			return -1;
+		}
+		writer_index = (unsigned int)(record[1] - '0');
+		if (local >= records_per_writer ||
+		    unique != writer_index * RECORDS_PER_WRITER + local ||
+		    seen[writer_index][local] ||
+		    local != next_local[writer_index] ||
+		    make_record(candidate, writer_index, local) ||
+		    memcmp(record, candidate, RECORD_SIZE)) {
+			fprintf(stderr,
+				"streaming record model mismatch slot=%u writer=%u local=%u\n",
+				slot, writer_index, local);
+			return -1;
+		}
+		seen[writer_index][local] = 1;
+		next_local[writer_index]++;
+	}
+	for (slot = 0; slot < WRITER_COUNT; slot++) {
+		if (next_local[slot] != records_per_writer) {
+			fprintf(stderr, "writer %u record count mismatch\n", slot);
+			return -1;
+		}
+	}
+	return 0;
+}
+
+static int read_v1_map(int map_fd, unsigned char *observed,
+		       size_t expected_size, uint64_t expected_last_write)
+{
+	union v1_value_oracle value;
+	size_t offset;
+	uint32_t key;
+
+	key = 0;
+	if (ebpfos_map_lookup(map_fd, &key, &value)) {
+		perror("lookup streaming V1 metadata");
+		return -1;
+	}
+	if (value.meta.magic != V1_META_MAGIC ||
+	    value.meta.schema_hash != EBPFOS_FILE_SCHEMA_V1 ||
+	    !value.meta.generation || value.meta.phase != V1_PHASE_ACTIVE ||
+	    value.meta.logical_size != expected_size ||
+	    value.meta.import_target != expected_size ||
+	    value.meta.imported != expected_size ||
+	    value.meta.last_sequence != expected_last_write) {
+		fprintf(stderr, "streaming V1 metadata oracle mismatch\n");
+		return -1;
+	}
+	for (offset = 0; offset < expected_size; offset += V1_BLOCK_SIZE) {
+		size_t count = expected_size - offset;
+
+		if (count > V1_BLOCK_SIZE)
+			count = V1_BLOCK_SIZE;
+		key = 1U + (uint32_t)(offset / V1_BLOCK_SIZE);
+		if (ebpfos_map_lookup(map_fd, &key, &value)) {
+			perror("lookup streaming V1 data block");
+			return -1;
+		}
+		memcpy(observed + offset, value.bytes, count);
+	}
+	return 0;
+}
+
+static int read_v2_map(int map_fd, unsigned char *observed,
+		       size_t expected_size, uint64_t expected_last_write)
+{
+	union v2_value_oracle value;
+	uint64_t generation;
+	size_t offset;
+	uint32_t key = 0;
+
+	if (ebpfos_map_lookup(map_fd, &key, &value)) {
+		perror("lookup V2 metadata");
+		return -1;
+	}
+	generation = value.meta.generation;
+	if (value.meta.magic != V2_META_MAGIC ||
+	    value.meta.schema_hash != EBPFOS_FILE_SCHEMA_V2 || !generation ||
+	    value.meta.last_sequence != expected_last_write ||
+	    value.meta.phase != V2_PHASE_ACTIVE ||
+	    value.meta.logical_size != expected_size ||
+	    value.meta.import_target != expected_size ||
+	    value.meta.imported != expected_size) {
+		fprintf(stderr,
+			"V2 metadata mismatch size=%llu sequence=%llu generation=%llu\n",
+			(unsigned long long)value.meta.logical_size,
+			(unsigned long long)value.meta.last_sequence,
+			(unsigned long long)generation);
+		return -1;
+	}
+	for (offset = 0; offset < expected_size; offset += V2_EXTENT_SIZE) {
+		size_t used = expected_size - offset;
+
+		if (used > V2_EXTENT_SIZE)
+			used = V2_EXTENT_SIZE;
+		key = 1U + (uint32_t)(offset / V2_EXTENT_SIZE);
+		if (ebpfos_map_lookup(map_fd, &key, &value)) {
+			perror("lookup V2 data extent");
+			return -1;
+		}
+		if (value.extent.logical_offset != offset ||
+		    value.extent.used != used ||
+		    value.extent.kind != V2_EXTENT_DATA ||
+		    !value.extent.generation ||
+		    value.extent.generation > generation ||
+		    value.extent.checksum !=
+			digest_bytes(value.extent.bytes, used)) {
+			fprintf(stderr, "V2 raw extent mismatch key=%u\n", key);
+			return -1;
+		}
+		memcpy(observed + offset, value.extent.bytes, used);
+	}
+	return 0;
+}
+
+static int verify_v2_map(int map_fd, const unsigned char *expected,
+			 size_t expected_size, uint64_t expected_last_write)
+{
+	unsigned char *observed;
+	int failed = -1;
+
+	observed = malloc(expected_size ? expected_size : 1U);
+	if (!observed)
+		return -1;
+	if (read_v2_map(map_fd, observed, expected_size,
+			expected_last_write))
+		goto out;
+	if (memcmp(observed, expected, expected_size)) {
+		fprintf(stderr, "V2 raw map/application-history mismatch\n");
+		goto out;
+	}
+	failed = 0;
+out:
+	free(observed);
+	return failed;
+}
+
+static int read_v2_forensic(int map_fd,
+			    struct v2_forensic_oracle *forensic)
+{
+	union v2_value_oracle value;
+	uint32_t key = V2_FORENSIC_KEY;
+
+	if (ebpfos_map_lookup(map_fd, &key, &value)) {
+		perror("lookup V2 forensic element");
+		return -1;
+	}
+	*forensic = value.forensic;
+	return 0;
+}
+
+static int load_v2_provider(int faulting, uint64_t fault_ordinal,
+			    int *map_out, int *prog_out)
+{
+	const char *path = faulting ? fault_provider_path : v2_provider_path;
+	const char *section = faulting ? fault_provider_section :
+		v2_provider_section;
+	const char *symbol = faulting ? fault_provider_map_symbol :
+		v2_provider_map_symbol;
+	struct ebpfos_program_load_opts opts = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_PROVIDER,
+		.map_symbol = symbol,
+		.map_fd = -1,
+	};
+	union v2_value_oracle value = {};
+	uint32_t key = V2_FORENSIC_KEY;
+	int map_fd;
+	int prog_fd;
+
+	map_fd = ebpfos_create_array_map(EBPFOS_FILE_V2_KEY_SIZE,
+					 EBPFOS_FILE_V2_VALUE_SIZE,
+					 EBPFOS_FILE_V2_MAX_ENTRIES, 0);
+	if (map_fd < 0)
+		return -1;
+	if (faulting) {
+		value.forensic.config_magic = V2_FORENSIC_CONFIG_MAGIC;
+		value.forensic.config_version = V2_FORENSIC_CONFIG_VERSION;
+		value.forensic.fault_ordinal = fault_ordinal;
+		if (ebpfos_map_update(map_fd, &key, &value, BPF_ANY)) {
+			perror("initialize E3 forensic element");
+			close(map_fd);
+			return -1;
+		}
+	}
+	if (ebpfos_map_freeze(map_fd)) {
+		perror("freeze V2 provider map");
+		close(map_fd);
+		return -1;
+	}
+	opts.map_fd = map_fd;
+	prog_fd = ebpfos_load_program(path, section, &opts);
+	if (prog_fd < 0) {
+		close(map_fd);
+		return -1;
+	}
+	*map_out = map_fd;
+	*prog_out = prog_fd;
+	return 0;
+}
+
+static int recovery_status(int control, int file, uint64_t route_id,
+			   struct ebpfos_ioc_file_recovery_status *status)
+{
+	memset(status, 0, sizeof(*status));
+	status->file_fd = file;
+	status->expected_route_id = route_id;
+	return ioctl(control, EBPFOS_IOC_FILE_RECOVERY_STATUS, status);
+}
+
+static int stable_route_identity(const struct ebpfos_ioc_file_status *before,
+				 const struct ebpfos_ioc_file_status *after)
+{
+	return before->route_id == after->route_id &&
+	       before->file_cookie == after->file_cookie &&
+	       before->inode_number == after->inode_number &&
+	       before->device == after->device &&
+	       before->inode_mode == after->inode_mode &&
+	       before->inode_uid == after->inode_uid &&
+	       before->inode_gid == after->inode_gid &&
+	       before->file_flags == after->file_flags &&
+	       before->file_mode == after->file_mode &&
+	       before->file_cred_uid == after->file_cred_uid &&
+	       before->file_cred_gid == after->file_cred_gid;
+}
+
+int main(void)
+{
+	struct ebpfos_program_load_opts load_opts = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_PROVIDER,
+		.map_symbol = provider_map_symbol,
+		.map_fd = -1,
+	};
+	struct ebpfos_ioc_file_replace_begin begin = {
+		.file_fd = -1,
+		.prog_fd = -1,
+		.map_fd = -1,
+	};
+	struct ebpfos_ioc_file_replace_end end = { .file_fd = -1 };
+	struct ebpfos_ioc_file_replace_begin v2_begin = {
+		.file_fd = -1,
+		.prog_fd = -1,
+		.map_fd = -1,
+	};
+	struct ebpfos_ioc_file_replace_end v2_end = { .file_fd = -1 };
+	struct ebpfos_ioc_file_recovery_begin recovery_begin = {
+		.file_fd = -1,
+		.e3_prog_fd = -1,
+		.e3_map_fd = -1,
+		.e4_prog_fd = -1,
+		.e4_map_fd = -1,
+	};
+	struct ebpfos_ioc_file_recovery_end recovery_end = { .file_fd = -1 };
+	struct ebpfos_ioc_file_recovery_retire recovery_retire = {
+		.file_fd = -1,
+	};
+	struct ebpfos_ioc_file_recovery_status recovery;
+	struct ebpfos_ioc_file_recovery_status absent_recovery;
+	struct ebpfos_ioc_file_replace_status streaming;
+	struct ebpfos_ioc_file_replace_status catchup_before;
+	struct ebpfos_ioc_file_replace_status empty_catchup_before;
+	struct ebpfos_ioc_file_replace_status empty_catchup_after;
+	struct ebpfos_ioc_file_replace_status cutover_replace;
+	struct ebpfos_ioc_file_replace_status v2_replace;
+	struct ebpfos_ioc_file_enroll enroll = { .file_fd = -1 };
+	struct ebpfos_ioc_file_status before;
+	struct ebpfos_ioc_file_status cutover;
+	struct ebpfos_ioc_file_status v1_steady;
+	struct ebpfos_ioc_file_status e2_cutover;
+	struct ebpfos_ioc_file_status e2_base;
+	struct ebpfos_ioc_file_status e3_armed;
+	struct ebpfos_ioc_file_status after;
+	struct ebpfos_ioc_file_status after_read;
+	struct ebpfos_ioc_file_status retired_status;
+	struct v2_forensic_oracle forensic;
+	struct v2_forensic_oracle e4_forensic;
+	const struct v2_forensic_oracle zero_forensic = {};
+	struct writer writers[WRITER_COUNT];
+	const size_t expected_size =
+		PREFIX_SIZE + (size_t)TOTAL_RECORDS * RECORD_SIZE;
+	const uint64_t first_stage_writes =
+		(uint64_t)WRITER_COUNT * FIRST_PHASE_RECORDS;
+	const uint64_t v1_stage_writes =
+		(uint64_t)WRITER_COUNT * V1_STAGE_END;
+	const uint64_t e2_stage_writes =
+		(uint64_t)WRITER_COUNT * E2_STAGE_END;
+	const size_t v1_stage_size =
+		PREFIX_SIZE + (size_t)v1_stage_writes * RECORD_SIZE;
+	const size_t e2_stage_size =
+		PREFIX_SIZE + (size_t)e2_stage_writes * RECORD_SIZE;
+	size_t cutover_size = 0;
+	size_t e3_size = 0;
+	size_t fault_commit_offset = 0;
+	unsigned char *prefix = NULL;
+	unsigned char *observed = NULL;
+	unsigned char *e2_base_bytes = NULL;
+	unsigned char post_retire[RECORD_SIZE];
+	uint64_t retired_native_reads = 0;
+	uint64_t retired_native_writes = 0;
+	uint64_t retired_backing_size = 0;
+	uint64_t cutover_captured = 0;
+	uint64_t recovery_suffix = 0;
+	unsigned int catchup_calls = 0;
+	unsigned int idle_attempts = 0;
+	unsigned int attempt;
+	unsigned int index;
+	int control = -1;
+	int file = -1;
+	int map_fd = -1;
+	int prog_fd = -1;
+	int v2_map_fd = -1;
+	int v2_prog_fd = -1;
+	int e3_map_fd = -1;
+	int e3_prog_fd = -1;
+	int e4_map_fd = -1;
+	int e4_prog_fd = -1;
+	int transaction_active = 0;
+	int v2_transaction_active = 0;
+	int recovery_transaction_active = 0;
+	int feeders_finished = 0;
+	int workers_finished = 0;
+	int marker_observed = 0;
+	int failed = 1;
+
+	memset(writers, 0, sizeof(writers));
+	for (index = 0; index < WRITER_COUNT; index++) {
+		writers[index].file_fd = -1;
+		writers[index].input_fd = -1;
+		writers[index].feeder_release_fd = -1;
+		writers[index].feeder_witness_fd = -1;
+	}
+	if (signal(SIGPIPE, SIG_IGN) == SIG_ERR) {
+		perror("ignore SIGPIPE");
+		goto out;
+	}
+	prefix = malloc(PREFIX_SIZE);
+	observed = malloc(expected_size);
+	e2_base_bytes = malloc(e2_stage_size);
+	if (!prefix || !observed || !e2_base_bytes) {
+		perror("allocate streaming model");
+		goto out;
+	}
+	for (index = 0; index < PREFIX_SIZE; index++)
+		prefix[index] = (unsigned char)((index * 29U + 7U) & 0xffU);
+
+	file = open(test_path,
+		    O_CREAT | O_EXCL | O_RDWR | O_APPEND | O_CLOEXEC, 0600);
+	if (file < 0 || write(file, prefix, PREFIX_SIZE) != PREFIX_SIZE) {
+		perror("initialize streaming file");
+		goto out;
+	}
+	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
+	if (control < 0) {
+		perror("open /dev/ebpfos for streaming");
+		goto out;
+	}
+	enroll.file_fd = file;
+	if (ioctl(control, EBPFOS_IOC_FILE_ENROLL, &enroll) ||
+	    file_status(control, file, &before)) {
+		perror("enroll streaming file");
+		goto out;
+	}
+	if (!enroll.route_id || !enroll.provider_id || !enroll.file_cookie ||
+	    enroll.epoch || enroll.snapshot_size != PREFIX_SIZE ||
+	    enroll.snapshot_digest != digest_bytes(prefix, PREFIX_SIZE) ||
+	    before.provider_kind != EBPFOS_PROVIDER_NATIVE ||
+	    before.active_schema_hash != EBPFOS_FILE_SCHEMA_NATIVE ||
+	    before.write_calls || before.native_write_body_calls) {
+		fprintf(stderr, "streaming enrollment oracle mismatch\n");
+		goto out;
+	}
+
+	for (index = 0; index < WRITER_COUNT; index++) {
+		struct ebpfos_ioc_file_status first_cookie;
+		struct ebpfos_ioc_file_status second_cookie;
+		unsigned int other;
+
+		writers[index].file_fd =
+			open(test_path, O_WRONLY | O_APPEND | O_CLOEXEC);
+		if (writers[index].file_fd < 0 ||
+		    file_status(control, writers[index].file_fd, &first_cookie) ||
+		    file_status(control, writers[index].file_fd, &second_cookie)) {
+			perror("open/query independent streaming OFD");
+			goto out;
+		}
+		writers[index].cookie = first_cookie.file_cookie;
+		writers[index].initial_status = first_cookie;
+		if (!writers[index].cookie ||
+		    writers[index].cookie != second_cookie.file_cookie ||
+		    writers[index].cookie == enroll.file_cookie ||
+		    first_cookie.route_id != enroll.route_id ||
+		    !(first_cookie.file_flags & O_APPEND)) {
+			fprintf(stderr, "unstable streaming OFD cookie %u\n", index);
+			goto out;
+		}
+		for (other = 0; other < index; other++) {
+			if (writers[other].cookie == writers[index].cookie) {
+				fprintf(stderr, "aliased streaming OFD cookies\n");
+				goto out;
+			}
+		}
+	}
+
+	map_fd = ebpfos_create_array_map(EBPFOS_FILE_V1_KEY_SIZE,
+					 EBPFOS_FILE_V1_VALUE_SIZE,
+					 EBPFOS_FILE_V1_MAX_ENTRIES, 0);
+	if (map_fd < 0 || ebpfos_map_freeze(map_fd)) {
+		perror("create/freeze streaming V1 map");
+		goto out;
+	}
+	load_opts.map_fd = map_fd;
+	prog_fd = ebpfos_load_program(provider_path, provider_section,
+				      &load_opts);
+	if (prog_fd < 0)
+		goto out;
+
+	/* The stock utilities are already alive, holding four distinct OFDs. */
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (spawn_writer(&writers[index])) {
+			perror("spawn stock BusyBox dd writer");
+			goto out;
+		}
+	}
+	if (!all_writers_live(writers)) {
+		fprintf(stderr, "BusyBox writers did not remain live before BEGIN\n");
+		goto out;
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (spawn_feeder(writers, index)) {
+			perror("spawn concurrent BusyBox feeder");
+			goto out;
+		}
+	}
+	if (!all_feeders_live(writers)) {
+		fprintf(stderr, "feeders did not wait for BEGIN migration phase\n");
+		goto out;
+	}
+
+	begin.file_fd = file;
+	begin.prog_fd = prog_fd;
+	begin.map_fd = map_fd;
+	begin.expected_route_id = enroll.route_id;
+	begin.expected_epoch = enroll.epoch;
+	begin.expected_schema_hash = EBPFOS_FILE_SCHEMA_NATIVE;
+	begin.target_schema_hash = EBPFOS_FILE_SCHEMA_V1;
+	if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_BEGIN, &begin)) {
+		perror("begin streaming native-to-V1 replacement");
+		goto out;
+	}
+	transaction_active = 1;
+	end.file_fd = file;
+	end.txn_id = begin.txn_id;
+	end.expected_route_id = enroll.route_id;
+	end.expected_epoch = enroll.epoch;
+	end.expected_schema_hash = EBPFOS_FILE_SCHEMA_NATIVE;
+
+	/*
+	 * Four independent feeders now race through four long-lived BusyBox dd
+	 * processes.  Withhold CATCHUP until the physical ring is full and real
+	 * foreground writers are sleeping on kernel backpressure.
+	 */
+	if (collect_feeder_witnesses(writers)) {
+		perror("collect SNAPSHOTTING/IMPORTING feeder witnesses");
+		goto out;
+	}
+	for (attempt = 0; attempt < WAIT_ATTEMPTS; attempt++) {
+		if (replacement_status(control, file, enroll.route_id,
+				       &streaming)) {
+			perror("query initial streaming backpressure");
+			goto out;
+		}
+		if (streaming.ring_high_water == EBPFOS_FILE_DELTA_CAPACITY &&
+		    streaming.queued_deltas == EBPFOS_FILE_DELTA_CAPACITY &&
+		    streaming.backpressure_waits &&
+		    streaming.backpressure_waiters == WRITER_COUNT)
+			break;
+		if (!all_writers_live(writers) || !all_feeders_live(writers)) {
+			fprintf(stderr, "streaming producer exited before ring fill\n");
+			goto out;
+		}
+		usleep(100);
+	}
+	if (attempt == WAIT_ATTEMPTS ||
+	    streaming.captured_deltas != EBPFOS_FILE_DELTA_CAPACITY ||
+	    streaming.pending_deltas != EBPFOS_FILE_DELTA_CAPACITY ||
+	    streaming.captured_delta_bytes !=
+		EBPFOS_FILE_DELTA_CAPACITY * RECORD_SIZE ||
+	    streaming.pending_delta_bytes !=
+		EBPFOS_FILE_DELTA_CAPACITY * RECORD_SIZE ||
+	    !capture_phase_counts_valid(&streaming) ||
+	    streaming.inflight_batch_count || streaming.fatal_error) {
+		fprintf(stderr, "full-ring backpressure oracle mismatch\n");
+		goto out;
+	}
+
+	/* One nonempty bounded batch per call; producers refill concurrently. */
+	for (attempt = 0; attempt < WAIT_ATTEMPTS;) {
+		if (replacement_status(control, file, enroll.route_id,
+				       &streaming)) {
+			perror("query queued streaming work");
+			goto out;
+		}
+		if (!streaming.queued_deltas) {
+			if (streaming.migration_phase !=
+					EBPFOS_FILE_MIGRATION_CATCHING_UP ||
+			    !streaming.candidate_ready ||
+			    streaming.inflight_batch_count ||
+			    streaming.candidate_busy || streaming.fatal_error ||
+			    !all_writers_live(writers) ||
+			    !all_feeders_live(writers)) {
+				fprintf(stderr,
+					"invalid idle streaming catch-up state\n");
+				goto out;
+			}
+			if (++idle_attempts == WAIT_ATTEMPTS) {
+				fprintf(stderr,
+					"streaming producers made no progress\n");
+				goto out;
+			}
+			usleep(100);
+			continue;
+		}
+		idle_attempts = 0;
+		catchup_before = streaming;
+		if (catchup(control, &begin)) {
+			if (errno == EAGAIN)
+				fprintf(stderr,
+					"nonempty CATCHUP returned EAGAIN\n");
+			else
+				perror("streaming one-batch CATCHUP");
+			goto out;
+		}
+		sched_yield();
+		if (replacement_status(control, file, enroll.route_id,
+				       &streaming)) {
+			perror("query streaming catch-up frontier");
+			goto out;
+		}
+		if (verify_one_batch_catchup(&catchup_before, &streaming)) {
+			fprintf(stderr, "CATCHUP batch progress mismatch\n");
+			goto out;
+		}
+		catchup_calls++;
+		attempt++;
+		if (streaming.captured_deltas >= MIN_STREAMED_CAPTURE &&
+		    streaming.ring_wraps >= 3U)
+			break;
+		if (!all_writers_live(writers) || !all_feeders_live(writers)) {
+			fprintf(stderr, "streaming producer exited during catch-up\n");
+			goto out;
+		}
+	}
+	if (attempt == WAIT_ATTEMPTS) {
+		fprintf(stderr, "streaming ring never wrapped three times\n");
+		goto out;
+	}
+
+	/* Refill to a full ring so COMMIT observes waiters and a nonzero tail. */
+	for (attempt = 0; attempt < WAIT_ATTEMPTS; attempt++) {
+		if (replacement_status(control, file, enroll.route_id,
+				       &streaming)) {
+			perror("query streaming admission frontier");
+			goto out;
+		}
+		if (streaming.queued_deltas == EBPFOS_FILE_DELTA_CAPACITY &&
+		    streaming.pending_deltas == EBPFOS_FILE_DELTA_CAPACITY &&
+		    streaming.backpressure_waiters == WRITER_COUNT)
+			break;
+		if (!all_writers_live(writers) || !all_feeders_live(writers)) {
+			fprintf(stderr, "producer exited before commit admission\n");
+			goto out;
+		}
+		usleep(100);
+	}
+	if (attempt == WAIT_ATTEMPTS ||
+	    streaming.captured_deltas < MIN_STREAMED_CAPTURE ||
+	    streaming.captured_deltas >= TOTAL_RECORDS ||
+	    !capture_phase_counts_valid(&streaming) ||
+	    streaming.captured_deltas !=
+		streaming.verified_deltas + streaming.pending_deltas ||
+	    streaming.captured_delta_bytes !=
+		streaming.verified_delta_bytes + streaming.pending_delta_bytes ||
+	    streaming.dequeued_deltas != streaming.replayed_deltas ||
+	    streaming.replayed_deltas != streaming.verified_deltas ||
+	    streaming.dequeued_delta_bytes != streaming.replayed_delta_bytes ||
+	    streaming.replayed_delta_bytes != streaming.verified_delta_bytes ||
+	    streaming.ring_high_water != EBPFOS_FILE_DELTA_CAPACITY ||
+	    streaming.ring_wraps < 3U || !streaming.backpressure_waits ||
+	    streaming.backpressure_waiters != WRITER_COUNT ||
+	    !streaming.replay_batches ||
+	    streaming.inflight_batch_count || streaming.candidate_busy ||
+	    streaming.fatal_error ||
+	    streaming.queue_tail_visible !=
+		PREFIX_SIZE + streaming.captured_delta_bytes ||
+	    streaming.verified_visible !=
+		PREFIX_SIZE + streaming.verified_delta_bytes ||
+	    streaming.candidate_visible != streaming.verified_visible ||
+	    streaming.queue_last_write_sequence != streaming.captured_deltas ||
+	    streaming.verified_last_write_sequence !=
+		streaming.verified_deltas ||
+	    streaming.candidate_last_write_sequence !=
+		streaming.verified_last_write_sequence ||
+	    streaming.migration_phase != EBPFOS_FILE_MIGRATION_CATCHING_UP ||
+	    !streaming.candidate_ready || streaming.candidate_bytes_validated ||
+	    !all_writers_live(writers) || !all_feeders_live(writers)) {
+		fprintf(stderr, "concurrent streaming catch-up oracle mismatch\n");
+		goto out;
+	}
+
+	if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_COMMIT, &end)) {
+		perror("commit streaming native-to-V1 replacement");
+		goto out;
+	}
+	transaction_active = 0;
+	if (file_status(control, file, &cutover) ||
+	    replacement_status(control, file, enroll.route_id,
+			       &cutover_replace)) {
+		perror("query streaming cutover");
+		goto out;
+	}
+	cutover_captured = cutover_replace.captured_deltas;
+	cutover_size = (size_t)cutover_replace.freeze_visible;
+	if (cutover_captured < MIN_STREAMED_CAPTURE ||
+	    cutover_captured >= TOTAL_RECORDS ||
+	    !capture_phase_counts_valid(&cutover_replace) ||
+	    cutover_size !=
+		PREFIX_SIZE + (size_t)cutover_captured * RECORD_SIZE ||
+	    cutover.provider_id != begin.candidate_provider_id ||
+	    cutover.epoch != enroll.epoch + 1U ||
+	    cutover.active_schema_hash != EBPFOS_FILE_SCHEMA_V1 ||
+	    cutover.provider_kind != EBPFOS_PROVIDER_BPF ||
+	    !cutover.native_retired || cutover.visible_size < cutover_size ||
+	    cutover.visible_size > expected_size ||
+	    cutover.last_sequence < cutover_captured ||
+	    cutover.last_sequence > TOTAL_RECORDS ||
+	    cutover.native_backing_size != cutover_size ||
+	    cutover.native_write_body_calls != cutover_captured ||
+	    cutover_replace.migration_phase != EBPFOS_FILE_MIGRATION_IDLE ||
+	    cutover_replace.dequeued_deltas != cutover_captured ||
+	    cutover_replace.replayed_deltas != cutover_captured ||
+	    cutover_replace.verified_deltas != cutover_captured ||
+	    cutover_replace.captured_delta_bytes !=
+		cutover_captured * RECORD_SIZE ||
+	    cutover_replace.dequeued_delta_bytes !=
+		cutover_replace.captured_delta_bytes ||
+	    cutover_replace.replayed_delta_bytes !=
+		cutover_replace.captured_delta_bytes ||
+	    cutover_replace.verified_delta_bytes !=
+		cutover_replace.captured_delta_bytes ||
+	    cutover_replace.pending_deltas || cutover_replace.queued_deltas ||
+	    cutover_replace.inflight_batch_count ||
+	    cutover_replace.freeze_tail_deltas > EBPFOS_FILE_COMMIT_TAIL ||
+	    cutover_replace.quiesce_captured_deltas != cutover_captured ||
+	    cutover_replace.quiesce_pending_deltas !=
+		EBPFOS_FILE_DELTA_CAPACITY ||
+	    cutover_replace.quiesce_waiters != WRITER_COUNT ||
+	    cutover_replace.ring_high_water != EBPFOS_FILE_DELTA_CAPACITY ||
+	    cutover_replace.ring_wraps < 3U ||
+	    !cutover_replace.backpressure_waits ||
+	    cutover_replace.freeze_route_sequence != cutover_captured ||
+	    cutover_replace.freeze_visible != cutover_size ||
+	    !cutover_replace.candidate_bytes_validated ||
+	    cutover_replace.candidate_validated_bytes != cutover_size ||
+	    cutover_replace.fatal_error || !all_writers_live(writers) ||
+	    !all_feeders_live(writers)) {
+		fprintf(stderr, "bounded-freeze cutover oracle mismatch\n");
+		goto out;
+	}
+	retired_native_reads = cutover.native_read_body_calls;
+	retired_native_writes = cutover.native_write_body_calls;
+	retired_backing_size = cutover.native_backing_size;
+
+	/* Finish the native->V1 tranche, then keep every dd and OFD alive. */
+	if (collect_feeder_events(writers, FEEDER_EVENT_NATIVE_V1_DONE) ||
+	    wait_for_writes(control, file, first_stage_writes, &v1_steady)) {
+		perror("finish native-to-V1 feeder tranche");
+		goto out;
+	}
+	if (command_feeders(writers, FEEDER_COMMAND_V1) ||
+	    collect_feeder_events(writers, FEEDER_EVENT_V1_DONE) ||
+	    wait_for_writes(control, file, v1_stage_writes, &v1_steady)) {
+		perror("run V1 feeder tranche");
+		goto out;
+	}
+	if (!all_writers_live(writers) || !all_feeders_live(writers) ||
+	    v1_steady.visible_size != v1_stage_size ||
+	    v1_steady.last_sequence != v1_stage_writes ||
+	    v1_steady.provider_id != begin.candidate_provider_id ||
+	    v1_steady.epoch != cutover.epoch ||
+	    v1_steady.active_schema_hash != EBPFOS_FILE_SCHEMA_V1 ||
+	    v1_steady.provider_kind != EBPFOS_PROVIDER_BPF ||
+	    !v1_steady.native_retired ||
+	    v1_steady.native_backing_size != retired_backing_size ||
+	    v1_steady.native_read_body_calls != retired_native_reads ||
+	    v1_steady.native_write_body_calls != retired_native_writes ||
+	    !stable_route_identity(&before, &v1_steady)) {
+		fprintf(stderr, "V1 live-application checkpoint mismatch\n");
+		goto out;
+	}
+	if (read_v1_map(map_fd, observed, v1_stage_size,
+			v1_stage_writes) ||
+	    verify_record_model(observed, prefix, V1_STAGE_END)) {
+		fprintf(stderr, "V1 raw-map application history mismatch\n");
+		goto out;
+	}
+
+	/* Ordinary C->BPF V2 is E2; migrate to it while the same dd PIDs wait. */
+	if (load_v2_provider(0, 0, &v2_map_fd, &v2_prog_fd)) {
+		fprintf(stderr, "load faithful V2 provider failed\n");
+		goto out;
+	}
+	v2_begin.file_fd = file;
+	v2_begin.prog_fd = v2_prog_fd;
+	v2_begin.map_fd = v2_map_fd;
+	v2_begin.expected_route_id = enroll.route_id;
+	v2_begin.expected_epoch = v1_steady.epoch;
+	v2_begin.expected_schema_hash = EBPFOS_FILE_SCHEMA_V1;
+	v2_begin.target_schema_hash = EBPFOS_FILE_SCHEMA_V2;
+	if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_BEGIN, &v2_begin)) {
+		perror("begin live V1-to-V2 replacement");
+		goto out;
+	}
+	v2_transaction_active = 1;
+	v2_end.file_fd = file;
+	v2_end.txn_id = v2_begin.txn_id;
+	v2_end.expected_route_id = enroll.route_id;
+	v2_end.expected_epoch = v1_steady.epoch;
+	v2_end.expected_schema_hash = EBPFOS_FILE_SCHEMA_V1;
+	/*
+	 * The feeders are parked between tranches, so this is a deterministic
+	 * empty CATCHUP.  EAGAIN is the ABI witness that no batch completed; the
+	 * complete status image must remain unchanged.
+	 */
+	if (replacement_status(control, file, enroll.route_id,
+			       &empty_catchup_before) ||
+	    empty_catchup_before.migration_phase !=
+		EBPFOS_FILE_MIGRATION_CATCHING_UP ||
+	    !empty_catchup_before.candidate_ready ||
+	    empty_catchup_before.pending_deltas ||
+	    empty_catchup_before.queued_deltas ||
+	    empty_catchup_before.inflight_batch_count ||
+	    empty_catchup_before.candidate_busy ||
+	    empty_catchup_before.fatal_error) {
+		fprintf(stderr, "empty CATCHUP precondition mismatch\n");
+		goto out;
+	}
+	errno = 0;
+	if (!catchup(control, &v2_begin) || errno != EAGAIN) {
+		fprintf(stderr, "empty CATCHUP did not return EAGAIN errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (replacement_status(control, file, enroll.route_id,
+			       &empty_catchup_after) ||
+	    memcmp(&empty_catchup_before, &empty_catchup_after,
+		   sizeof(empty_catchup_before))) {
+		fprintf(stderr, "empty EAGAIN CATCHUP changed transaction state\n");
+		goto out;
+	}
+	if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_COMMIT, &v2_end)) {
+		perror("commit live V1-to-V2 replacement");
+		goto out;
+	}
+	v2_transaction_active = 0;
+	if (file_status(control, file, &e2_cutover) ||
+	    replacement_status(control, file, enroll.route_id, &v2_replace)) {
+		perror("query E2 cutover");
+		goto out;
+	}
+	if (!all_writers_live(writers) || !all_feeders_live(writers) ||
+	    v2_begin.snapshot_sequence != v1_stage_writes ||
+	    v2_begin.snapshot_size != v1_stage_size ||
+	    v2_begin.snapshot_digest != digest_bytes(observed, v1_stage_size) ||
+	    e2_cutover.provider_id != v2_begin.candidate_provider_id ||
+	    e2_cutover.epoch != v1_steady.epoch + 1U ||
+	    e2_cutover.active_schema_hash != EBPFOS_FILE_SCHEMA_V2 ||
+	    e2_cutover.active_prog_id != v2_begin.candidate_prog_id ||
+	    e2_cutover.active_map_id != v2_begin.candidate_map_id ||
+	    e2_cutover.visible_size != v1_stage_size ||
+	    e2_cutover.last_sequence != v1_stage_writes ||
+	    e2_cutover.provider_kind != EBPFOS_PROVIDER_BPF ||
+	    !e2_cutover.native_retired ||
+	    e2_cutover.native_backing_size != retired_backing_size ||
+	    e2_cutover.native_read_body_calls != retired_native_reads ||
+	    e2_cutover.native_write_body_calls != retired_native_writes ||
+	    !stable_route_identity(&before, &e2_cutover) ||
+	    v2_replace.active_provider_id != e2_cutover.provider_id ||
+	    v2_replace.active_epoch != e2_cutover.epoch ||
+	    v2_replace.active_schema_hash != EBPFOS_FILE_SCHEMA_V2 ||
+	    v2_replace.captured_deltas || v2_replace.pending_deltas ||
+	    v2_replace.queued_deltas || v2_replace.fatal_error ||
+	    !v2_replace.candidate_bytes_validated ||
+	    v2_replace.candidate_validated_bytes != v1_stage_size ||
+	    verify_v2_map(v2_map_fd, observed, v1_stage_size,
+			  v1_stage_writes)) {
+		fprintf(stderr, "V1-to-V2 refinement/cutover oracle mismatch\n");
+		goto out;
+	}
+	close(prog_fd);
+	prog_fd = -1;
+	close(map_fd);
+	map_fd = -1;
+
+	/* Establish a real E2 write history before freezing its canonical base. */
+	if (command_feeders(writers, FEEDER_COMMAND_E2) ||
+	    collect_feeder_events(writers, FEEDER_EVENT_E2_DONE) ||
+	    wait_for_writes(control, file, e2_stage_writes, &e2_base)) {
+		perror("run E2 feeder tranche");
+		goto out;
+	}
+	if (!all_writers_live(writers) || !all_feeders_live(writers) ||
+	    e2_base.visible_size != e2_stage_size ||
+	    e2_base.last_sequence != e2_stage_writes ||
+	    e2_base.provider_id != e2_cutover.provider_id ||
+	    e2_base.epoch != e2_cutover.epoch ||
+	    e2_base.active_schema_hash != EBPFOS_FILE_SCHEMA_V2 ||
+	    e2_base.native_backing_size != retired_backing_size ||
+	    e2_base.native_read_body_calls != retired_native_reads ||
+	    e2_base.native_write_body_calls != retired_native_writes ||
+	    !stable_route_identity(&before, &e2_base) ||
+	    read_v2_map(v2_map_fd, e2_base_bytes, e2_stage_size,
+			 e2_stage_writes) ||
+	    verify_record_model(e2_base_bytes, prefix, E2_STAGE_END)) {
+		fprintf(stderr, "E2 base/application-history oracle mismatch\n");
+		goto out;
+	}
+
+	/* E3 has one private poison marker; E4 is a distinct faithful instance. */
+	if (load_v2_provider(1, RECOVERY_FAULT_ORDINAL, &e3_map_fd,
+			     &e3_prog_fd) ||
+	    load_v2_provider(0, 0, &e4_map_fd, &e4_prog_fd) ||
+	    read_v2_forensic(e3_map_fd, &forensic) ||
+	    forensic.config_magic != V2_FORENSIC_CONFIG_MAGIC ||
+	    forensic.config_version != V2_FORENSIC_CONFIG_VERSION ||
+	    forensic.fault_ordinal != RECOVERY_FAULT_ORDINAL ||
+	    memcmp((const unsigned char *)&forensic + 3U * sizeof(uint64_t),
+		   (const unsigned char *)&zero_forensic +
+			3U * sizeof(uint64_t),
+		   sizeof(forensic) - 3U * sizeof(uint64_t)) ||
+	    read_v2_forensic(e4_map_fd, &e4_forensic) ||
+	    memcmp(&e4_forensic, &zero_forensic, sizeof(e4_forensic))) {
+		fprintf(stderr, "fresh E3/E4 private-map initialization mismatch\n");
+		goto out;
+	}
+
+	recovery_begin.file_fd = file;
+	recovery_begin.e3_prog_fd = e3_prog_fd;
+	recovery_begin.e3_map_fd = e3_map_fd;
+	recovery_begin.e4_prog_fd = e4_prog_fd;
+	recovery_begin.e4_map_fd = e4_map_fd;
+	recovery_begin.log_capacity = RECOVERY_LOG_CAPACITY;
+	recovery_begin.expected_fault_reason = V2_FAULT_REASON;
+	recovery_begin.expected_route_id = enroll.route_id;
+	recovery_begin.expected_provider_id = e2_base.provider_id;
+	recovery_begin.expected_epoch = e2_base.epoch;
+	recovery_begin.expected_schema_hash = EBPFOS_FILE_SCHEMA_V2;
+	recovery_begin.e3_schema_hash = EBPFOS_FILE_SCHEMA_V2;
+	recovery_begin.e4_schema_hash = EBPFOS_FILE_SCHEMA_V2;
+	if (ioctl(control, EBPFOS_IOC_FILE_RECOVERY_BEGIN, &recovery_begin)) {
+		perror("begin E2-to-E3/E4 recovery transaction");
+		goto out;
+	}
+	recovery_transaction_active = 1;
+	recovery_end.file_fd = file;
+	recovery_end.txn_id = recovery_begin.txn_id;
+	recovery_end.recovery_id = recovery_begin.recovery_id;
+	recovery_end.expected_route_id = enroll.route_id;
+	recovery_end.expected_provider_id = e2_base.provider_id;
+	recovery_end.expected_epoch = e2_base.epoch;
+	recovery_end.expected_schema_hash = EBPFOS_FILE_SCHEMA_V2;
+	if (ioctl(control, EBPFOS_IOC_FILE_RECOVERY_ARM, &recovery_end)) {
+		perror("arm E3 fault recovery");
+		goto out;
+	}
+	recovery_transaction_active = 0;
+	if (file_status(control, file, &e3_armed) ||
+	    recovery_status(control, file, enroll.route_id, &recovery)) {
+		perror("query armed E3 recovery");
+		goto out;
+	}
+	if (!all_writers_live(writers) || !all_feeders_live(writers) ||
+	    recovery_begin.snapshot_sequence != e2_stage_writes ||
+	    recovery_begin.snapshot_size != e2_stage_size ||
+	    recovery_begin.snapshot_digest !=
+		digest_bytes(e2_base_bytes, e2_stage_size) ||
+	    recovery_begin.e3_provider_id == e2_base.provider_id ||
+	    recovery_begin.e4_provider_id == e2_base.provider_id ||
+	    recovery_begin.e4_provider_id == recovery_begin.e3_provider_id ||
+	    recovery_begin.e3_prog_id == recovery_begin.e4_prog_id ||
+	    recovery_begin.e3_map_id == recovery_begin.e4_map_id ||
+	    recovery_begin.e3_prog_id == e2_base.active_prog_id ||
+	    recovery_begin.e3_map_id == e2_base.active_map_id ||
+	    recovery_begin.e4_prog_id == e2_base.active_prog_id ||
+	    recovery_begin.e4_map_id == e2_base.active_map_id ||
+	    recovery_begin.e3_epoch != e2_base.epoch + 1U ||
+	    recovery_begin.e4_epoch != e2_base.epoch + 2U ||
+	    recovery_end.base_sequence != e2_stage_writes ||
+	    recovery_end.base_size != e2_stage_size ||
+	    recovery_end.base_digest !=
+		digest_bytes(e2_base_bytes, e2_stage_size) ||
+	    e3_armed.provider_id != recovery_begin.e3_provider_id ||
+	    e3_armed.epoch != recovery_begin.e3_epoch ||
+	    e3_armed.active_schema_hash != EBPFOS_FILE_SCHEMA_V2 ||
+	    e3_armed.active_prog_id != recovery_begin.e3_prog_id ||
+	    e3_armed.active_map_id != recovery_begin.e3_map_id ||
+	    e3_armed.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !e3_armed.native_retired ||
+	    e3_armed.native_backing_size != retired_backing_size ||
+	    e3_armed.native_read_body_calls != retired_native_reads ||
+	    e3_armed.native_write_body_calls != retired_native_writes ||
+	    !stable_route_identity(&before, &e3_armed) ||
+	    recovery.active_provider_id != recovery_begin.e3_provider_id ||
+	    recovery.active_epoch != recovery_begin.e3_epoch ||
+	    recovery.active_schema_hash != EBPFOS_FILE_SCHEMA_V2 ||
+	    recovery.e2_provider_id != e2_base.provider_id ||
+	    recovery.e2_epoch != e2_base.epoch ||
+	    recovery.e3_provider_id != recovery_begin.e3_provider_id ||
+	    recovery.e3_epoch != recovery_begin.e3_epoch ||
+	    recovery.e4_provider_id != recovery_begin.e4_provider_id ||
+	    recovery.e4_epoch != recovery_begin.e4_epoch ||
+	    recovery.base_sequence != e2_stage_writes ||
+	    recovery.base_size != e2_stage_size ||
+	    recovery.base_digest != recovery_end.base_digest ||
+	    recovery.recovery_phase != EBPFOS_FILE_RECOVERY_ARMED_E3 ||
+	    recovery.admission_gate != EBPFOS_FILE_ADMISSION_E3_OPEN ||
+	    recovery.recovery_trigger !=
+		EBPFOS_FILE_RECOVERY_TRIGGER_NONE ||
+	    recovery.admitted_e3 || recovery.admitted_e4 ||
+	    recovery.committed_deltas ||
+	    recovery.frozen_deltas || recovery.replayed_deltas ||
+	    recovery.e3_write_attempts || recovery.faults_observed ||
+	    recovery.coalesced_faults || recovery.pending_retries ||
+	    recovery.retry_commits || recovery.retry_failures ||
+	    recovery.unretried_invocations || recovery.capacity_triggers ||
+	    recovery.fatal_error || recovery.e4_ready ||
+	    verify_v2_map(e3_map_fd, e2_base_bytes, e2_stage_size,
+			  e2_stage_writes) ||
+	    verify_v2_map(e4_map_fd, e2_base_bytes, e2_stage_size,
+			  e2_stage_writes)) {
+		fprintf(stderr, "armed E3/E4 base oracle mismatch\n");
+		goto out;
+	}
+	close(v2_prog_fd);
+	v2_prog_fd = -1;
+
+	/*
+	 * Barrier all four live dd inputs.  Ptrace holds writers one through three
+	 * at the entry edge of write(1, record, 96), before kernel admission.
+	 * Writer zero publishes E3's marker; only after userspace observes that map
+	 * word are the three syscall entries resumed.  Therefore a later acquire ID
+	 * is inside marker->fence, not an admission from before provider execution.
+	 */
+	if (command_feeders(writers, FEEDER_COMMAND_RECOVERY_PREPARE) ||
+	    collect_feeder_events(writers, FEEDER_EVENT_RECOVERY_READY) ||
+	    !all_writers_live(writers) || !all_feeders_live(writers)) {
+		perror("prepare synchronized E3 fault tranche");
+		goto out;
+	}
+	for (index = 1; index < WRITER_COUNT; index++) {
+		if (trace_interrupt_writer(&writers[index])) {
+			perror("ptrace contender BusyBox dd");
+			goto out;
+		}
+	}
+	for (index = 1; index < WRITER_COUNT; index++) {
+		if (command_one_feeder(&writers[index],
+				       FEEDER_COMMAND_RECOVERY_GO)) {
+			perror("prime contender BusyBox pipe");
+			goto out;
+		}
+	}
+	for (index = 1; index < WRITER_COUNT; index++) {
+		if (trace_to_append_entry(&writers[index])) {
+			perror("stage contender at write syscall entry");
+			goto out;
+		}
+	}
+	if (command_one_feeder(&writers[0], FEEDER_COMMAND_RECOVERY_GO)) {
+		perror("release E3 fault leader");
+		goto out;
+	}
+	for (attempt = 0; attempt < WAIT_ATTEMPTS; attempt++) {
+		if (read_v2_forensic(e3_map_fd, &forensic))
+			goto out;
+		if (forensic.runtime_magic == V2_FORENSIC_RUNTIME_MAGIC) {
+			marker_observed = 1;
+			break;
+		}
+		sched_yield();
+	}
+	if (!marker_observed) {
+		fprintf(stderr, "E3 forensic marker was not observable\n");
+		goto out;
+	}
+	for (index = 1; index < WRITER_COUNT; index++) {
+		if (detach_writer(&writers[index])) {
+			perror("release post-marker BusyBox syscall entry");
+			goto out;
+		}
+	}
+	if (collect_feeder_events(writers, FEEDER_EVENT_RECOVERY_DONE)) {
+		perror("finish synchronized E3 fault tranche");
+		goto out;
+	}
+	if (finish_feeders(writers)) {
+		fprintf(stderr, "one or more concurrent feeders failed\n");
+		goto out;
+	}
+	feeders_finished = 1;
+	if (finish_writers(writers)) {
+		fprintf(stderr, "one or more BusyBox dd writers failed\n");
+		goto out;
+	}
+	workers_finished = 1;
+	if (wait_for_writes(control, file, TOTAL_RECORDS, &after) ||
+	    recovery_status(control, file, enroll.route_id, &recovery) ||
+	    read_v2_forensic(e3_map_fd, &forensic)) {
+		perror("query completed E3-to-E4 workload");
+		goto out;
+	}
+
+	recovery_suffix = recovery.committed_deltas -
+		(RECOVERY_FAULT_ORDINAL - 1U);
+	if (recovery.base_size > SIZE_MAX - recovery.committed_delta_bytes) {
+		fprintf(stderr, "E3 size overflow\n");
+		goto out;
+	}
+	e3_size = (size_t)(recovery.base_size +
+			 recovery.committed_delta_bytes);
+	if (recovery.retry_sequence <= recovery.base_sequence ||
+	    recovery.retry_sequence - recovery.base_sequence - 1U >
+		(SIZE_MAX - recovery.base_size) / RECORD_SIZE) {
+		fprintf(stderr, "retry offset overflow\n");
+		goto out;
+	}
+	fault_commit_offset = (size_t)recovery.base_size +
+		(size_t)(recovery.retry_sequence - recovery.base_sequence - 1U) *
+			RECORD_SIZE;
+	if (!marker_observed ||
+	    recovery.recovery_id != recovery_begin.recovery_id ||
+	    recovery.active_provider_id != recovery_begin.e4_provider_id ||
+	    recovery.active_epoch != recovery_begin.e4_epoch ||
+	    recovery.active_schema_hash != EBPFOS_FILE_SCHEMA_V2 ||
+	    recovery.recovery_phase != EBPFOS_FILE_RECOVERY_PUBLISHED_E4 ||
+	    recovery.admission_gate != EBPFOS_FILE_ADMISSION_E4_OPEN ||
+	    recovery.recovery_trigger !=
+		EBPFOS_FILE_RECOVERY_TRIGGER_TYPED_FAULT ||
+	    recovery.admitted_e3 || recovery.admitted_e4 ||
+	    !recovery.e4_ready ||
+	    recovery.log_capacity != RECOVERY_LOG_CAPACITY ||
+	    recovery.fault_reason != V2_FAULT_REASON ||
+	    recovery.fatal_error || !recovery.fault_invocation_id ||
+	    recovery.fault_acquire_id != 1U ||
+	    recovery.fence_acquire_id <= recovery.fault_acquire_id ||
+	    recovery.fault_epoch != recovery_begin.e3_epoch ||
+	    recovery.fault_sequence !=
+		recovery.base_sequence + RECOVERY_FAULT_ORDINAL ||
+	    recovery.trigger_invocation_id != recovery.fault_invocation_id ||
+	    recovery.trigger_acquire_id != recovery.fault_acquire_id ||
+	    recovery.trigger_sequence != recovery.fault_sequence ||
+	    recovery.trigger_epoch != recovery.fault_epoch ||
+	    recovery.committed_deltas < RECOVERY_FAULT_ORDINAL ||
+	    recovery.committed_deltas > WRITER_COUNT - 1U ||
+	    recovery.committed_deltas > RECOVERY_LOG_CAPACITY ||
+	    recovery.fence_acquire_id - recovery.fault_acquire_id !=
+		recovery.committed_deltas ||
+	    !recovery_suffix ||
+	    recovery.committed_delta_bytes !=
+		recovery.committed_deltas * RECORD_SIZE ||
+	    recovery.frozen_deltas != recovery.committed_deltas ||
+	    recovery.replayed_deltas != recovery.committed_deltas ||
+	    recovery.backpressure_waits ||
+	    recovery.e3_write_attempts !=
+		recovery.committed_deltas + recovery.faults_observed ||
+	    recovery.faults_observed != 1U || recovery.coalesced_faults ||
+	    recovery.pending_retries || recovery.retry_commits != 1U ||
+	    recovery.retry_failures || recovery.unretried_invocations ||
+	    recovery.capacity_triggers ||
+	    recovery.retry_count != 1U ||
+	    recovery.retry_invocation_id != recovery.fault_invocation_id ||
+	    recovery.retry_acquire_id <= recovery.fence_acquire_id ||
+	    recovery.retry_epoch != recovery_begin.e4_epoch ||
+	    recovery.retry_sequence <=
+		recovery.base_sequence + recovery.committed_deltas ||
+	    recovery.retry_sequence > TOTAL_RECORDS ||
+	    recovery.retry_result != RECORD_SIZE ||
+	    fault_commit_offset + RECORD_SIZE > expected_size ||
+	    forensic.config_magic != V2_FORENSIC_CONFIG_MAGIC ||
+	    forensic.config_version != V2_FORENSIC_CONFIG_VERSION ||
+	    forensic.fault_ordinal != RECOVERY_FAULT_ORDINAL ||
+	    forensic.foreground_writes != RECOVERY_FAULT_ORDINAL ||
+	    forensic.runtime_generation != 1U ||
+	    forensic.runtime_magic != V2_FORENSIC_RUNTIME_MAGIC ||
+	    forensic.route_id != enroll.route_id ||
+	    forensic.epoch != recovery_begin.e3_epoch ||
+	    forensic.sequence != recovery.fault_sequence ||
+	    forensic.file_cookie != writers[0].cookie ||
+	    forensic.visible_size !=
+		recovery.base_size +
+			(RECOVERY_FAULT_ORDINAL - 1U) * RECORD_SIZE ||
+	    forensic.offset != forensic.visible_size ||
+	    forensic.count != RECORD_SIZE ||
+	    forensic.payload_size != RECORD_SIZE ||
+	    forensic.flags !=
+		(EBPFOS_FILE_F_APPEND | EBPFOS_FILE_F_FOREGROUND) ||
+	    forensic.payload_digest != digest_bytes(forensic.payload,
+						    RECORD_SIZE) ||
+	    memcmp(forensic.reserved, zero_forensic.reserved,
+		   sizeof(forensic.reserved)) ||
+	    after.visible_size != expected_size ||
+	    after.native_backing_size != retired_backing_size ||
+	    after.write_calls != TOTAL_RECORDS ||
+	    after.write_bytes != (uint64_t)TOTAL_RECORDS * RECORD_SIZE ||
+	    after.last_sequence != TOTAL_RECORDS ||
+	    after.native_read_body_calls != retired_native_reads ||
+	    after.native_write_body_calls != retired_native_writes ||
+	    after.provider_id != recovery_begin.e4_provider_id ||
+	    after.epoch != recovery_begin.e4_epoch ||
+	    after.provider_kind != EBPFOS_PROVIDER_BPF ||
+	    after.active_schema_hash != EBPFOS_FILE_SCHEMA_V2 ||
+	    after.active_prog_id != recovery_begin.e4_prog_id ||
+	    after.active_map_id != recovery_begin.e4_map_id ||
+	    after.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !after.native_retired || after.fault_count != 1U ||
+	    !stable_route_identity(&before, &after)) {
+		fprintf(stderr, "strong E3-to-E4 recovery oracle mismatch\n");
+		goto out;
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		struct ebpfos_ioc_file_status cookie_status;
+
+		if (file_status(control, writers[index].file_fd, &cookie_status) ||
+		    cookie_status.file_cookie != writers[index].cookie ||
+		    !stable_route_identity(&writers[index].initial_status,
+				   &cookie_status)) {
+			fprintf(stderr, "stable OFD/authority identity changed\n");
+			goto out;
+		}
+	}
+	if (pread(file, observed, expected_size, 0) != (ssize_t)expected_size) {
+		fprintf(stderr, "streaming POSIX read failed errno=%d\n", errno);
+		goto out;
+	}
+	if (verify_record_model(observed, prefix, RECORDS_PER_WRITER) ||
+	    verify_v2_map(v2_map_fd, e2_base_bytes, e2_stage_size,
+			  e2_stage_writes) ||
+	    verify_v2_map(e3_map_fd, observed, e3_size,
+			  recovery.base_sequence + recovery.committed_deltas) ||
+	    memcmp(forensic.payload, observed + fault_commit_offset,
+		   RECORD_SIZE) ||
+	    verify_v2_map(e4_map_fd, observed, expected_size, TOTAL_RECORDS) ||
+	    read_v2_forensic(e4_map_fd, &e4_forensic) ||
+	    memcmp(&e4_forensic, &zero_forensic, sizeof(e4_forensic))) {
+		fprintf(stderr, "raw E2/E3/E4 map history oracle mismatch\n");
+		goto out;
+	}
+	if (file_status(control, file, &after_read) ||
+	    after_read.visible_size != expected_size ||
+	    after_read.native_backing_size != retired_backing_size ||
+	    after_read.native_read_body_calls != retired_native_reads ||
+	    after_read.native_write_body_calls != retired_native_writes ||
+	    after_read.read_calls != 1U ||
+	    after_read.read_bytes != expected_size ||
+	    after_read.last_sequence != TOTAL_RECORDS + 1U ||
+	    after_read.fault_count != 1U ||
+	    after_read.provider_id != recovery_begin.e4_provider_id ||
+	    !after_read.native_retired ||
+	    !stable_route_identity(&before, &after_read)) {
+		fprintf(stderr, "retired-native E4 read oracle mismatch\n");
+		goto out;
+	}
+	recovery_retire.file_fd = file;
+	recovery_retire.recovery_id = recovery.recovery_id;
+	recovery_retire.expected_route_id = enroll.route_id;
+	recovery_retire.expected_provider_id = after_read.provider_id;
+	recovery_retire.expected_epoch = after_read.epoch;
+	recovery_retire.expected_schema_hash = EBPFOS_FILE_SCHEMA_V2;
+	if (ioctl(control, EBPFOS_IOC_FILE_RECOVERY_RETIRE,
+		  &recovery_retire)) {
+		perror("retire published recovery evidence");
+		goto out;
+	}
+	errno = 0;
+	if (recovery_status(control, file, enroll.route_id,
+			    &absent_recovery) != -1 ||
+	    errno != ENOENT ||
+	    pread(file, post_retire, sizeof(post_retire),
+		  fault_commit_offset) !=
+		(ssize_t)sizeof(post_retire) ||
+	    memcmp(post_retire, observed + fault_commit_offset,
+		   sizeof(post_retire)) ||
+	    file_status(control, file, &retired_status) ||
+	    retired_status.provider_id != after_read.provider_id ||
+	    retired_status.epoch != after_read.epoch ||
+	    retired_status.active_prog_id != after_read.active_prog_id ||
+	    retired_status.active_map_id != after_read.active_map_id ||
+	    retired_status.active_schema_hash != EBPFOS_FILE_SCHEMA_V2 ||
+	    retired_status.provider_kind != EBPFOS_PROVIDER_BPF ||
+	    retired_status.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !retired_status.native_retired ||
+	    retired_status.native_backing_size != retired_backing_size ||
+	    retired_status.native_read_body_calls != retired_native_reads ||
+	    retired_status.native_write_body_calls != retired_native_writes ||
+	    retired_status.read_calls != 2U ||
+	    retired_status.read_bytes != expected_size + RECORD_SIZE ||
+	    retired_status.last_sequence != TOTAL_RECORDS + 2U ||
+	    retired_status.write_calls != TOTAL_RECORDS ||
+	    retired_status.write_bytes !=
+		(uint64_t)TOTAL_RECORDS * RECORD_SIZE ||
+	    !stable_route_identity(&before, &retired_status)) {
+		fprintf(stderr, "recovery-retire/E4 continuity oracle mismatch\n");
+		goto out;
+	}
+
+	printf("EBPFOS_BUSYBOX_4OFD_PASS sha256=%s pids=%d,%d,%d,%d cookies=%llu,%llu,%llu,%llu begin_phases=%u,%u,%u,%u records=%u per_writer=%u bytes=%u enospc=0\n",
+	       EBPFOS_BUSYBOX_SHA256,
+	       (int)writers[0].pid, (int)writers[1].pid,
+	       (int)writers[2].pid, (int)writers[3].pid,
+	       (unsigned long long)writers[0].cookie,
+	       (unsigned long long)writers[1].cookie,
+	       (unsigned long long)writers[2].cookie,
+	       (unsigned long long)writers[3].cookie,
+	       writers[0].feeder_witness_phase,
+	       writers[1].feeder_witness_phase,
+	       writers[2].feeder_witness_phase,
+	       writers[3].feeder_witness_phase, TOTAL_RECORDS,
+	       RECORDS_PER_WRITER, TOTAL_RECORDS * RECORD_SIZE);
+	printf("EBPFOS_STREAMING_CATCHUP_PASS captured=%llu phase_capture=%llu,%llu,%llu replayed=%llu verified=%llu batches=%llu wraps=%llu high_water=%llu backpressure=%llu waiters=%llu calls=%u empty_eagain=1\n",
+	       (unsigned long long)cutover_replace.captured_deltas,
+	       (unsigned long long)
+		cutover_replace.snapshotting_captured_deltas,
+	       (unsigned long long)cutover_replace.importing_captured_deltas,
+	       (unsigned long long)cutover_replace.catching_up_captured_deltas,
+	       (unsigned long long)cutover_replace.replayed_deltas,
+	       (unsigned long long)cutover_replace.verified_deltas,
+	       (unsigned long long)cutover_replace.replay_batches,
+	       (unsigned long long)cutover_replace.ring_wraps,
+	       (unsigned long long)cutover_replace.ring_high_water,
+	       (unsigned long long)cutover_replace.backpressure_waits,
+	       (unsigned long long)cutover_replace.quiesce_waiters,
+	       catchup_calls);
+	printf("EBPFOS_STREAMING_BOUNDED_FREEZE_PASS tail=%llu limit=%u quiesce=%llu pending=%llu waiters=%llu active_at_commit=%llu\n",
+	       (unsigned long long)cutover_replace.freeze_tail_deltas,
+	       EBPFOS_FILE_COMMIT_TAIL,
+	       (unsigned long long)cutover_replace.quiesce_captured_deltas,
+	       (unsigned long long)cutover_replace.quiesce_pending_deltas,
+	       (unsigned long long)cutover_replace.quiesce_waiters,
+	       (unsigned long long)(TOTAL_RECORDS - cutover_captured));
+	printf("EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS provider=%llu epoch=%llu size=%zu digest=%016llx native_backing=%llu\n",
+	       (unsigned long long)after.provider_id,
+	       (unsigned long long)after.epoch, expected_size,
+	       (unsigned long long)digest_bytes(observed, expected_size),
+	       (unsigned long long)after.native_backing_size);
+	printf("EBPFOS_REAL_FILE_V1_TO_V2_PASS e2_provider=%llu epoch=%llu base_sequence=%llu base_size=%zu digest=%016llx pids_stable=4 ofds_stable=4\n",
+	       (unsigned long long)e2_base.provider_id,
+	       (unsigned long long)e2_base.epoch,
+	       (unsigned long long)e2_stage_writes, e2_stage_size,
+	       (unsigned long long)digest_bytes(e2_base_bytes, e2_stage_size));
+	printf("EBPFOS_RECOVERY_ADMISSION_PASS recovery=%llu e2=%llu e3=%llu e4=%llu epochs=%llu,%llu,%llu trigger=%u fault_invocation=%llu retry_invocation=%llu fault_acquire=%llu fence_acquire=%llu retry_acquire=%llu committed=%llu suffix=%llu frozen=%llu replayed=%llu e3_attempts=%llu faults=%llu coalesced=%llu retries=%llu/%llu pending=%llu capacity=%llu marker_observed=1 ptrace_entries=3 log_capacity=%u\n",
+	       (unsigned long long)recovery.recovery_id,
+	       (unsigned long long)recovery.e2_provider_id,
+	       (unsigned long long)recovery.e3_provider_id,
+	       (unsigned long long)recovery.e4_provider_id,
+	       (unsigned long long)recovery.e2_epoch,
+	       (unsigned long long)recovery.e3_epoch,
+	       (unsigned long long)recovery.e4_epoch,
+	       recovery.recovery_trigger,
+	       (unsigned long long)recovery.fault_invocation_id,
+	       (unsigned long long)recovery.retry_invocation_id,
+	       (unsigned long long)recovery.fault_acquire_id,
+	       (unsigned long long)recovery.fence_acquire_id,
+	       (unsigned long long)recovery.retry_acquire_id,
+	       (unsigned long long)recovery.committed_deltas,
+	       (unsigned long long)recovery_suffix,
+	       (unsigned long long)recovery.frozen_deltas,
+	       (unsigned long long)recovery.replayed_deltas,
+	       (unsigned long long)recovery.e3_write_attempts,
+	       (unsigned long long)recovery.faults_observed,
+	       (unsigned long long)recovery.coalesced_faults,
+	       (unsigned long long)recovery.retry_commits,
+	       (unsigned long long)recovery.retry_failures,
+	       (unsigned long long)recovery.pending_retries,
+	       (unsigned long long)recovery.capacity_triggers,
+	       recovery.log_capacity);
+	printf("EBPFOS_RECOVERY_FORENSIC_PASS marker=%016llx fault_reason=%08x ordinal=%llu sequence=%llu cookie=%llu offset=%llu payload_digest=%016llx fault_attempt_commits=0\n",
+	       (unsigned long long)forensic.runtime_magic, V2_FAULT_REASON,
+	       (unsigned long long)forensic.fault_ordinal,
+	       (unsigned long long)forensic.sequence,
+	       (unsigned long long)forensic.file_cookie,
+	       (unsigned long long)forensic.offset,
+	       (unsigned long long)forensic.payload_digest);
+	printf("EBPFOS_RECOVERY_E4_PASS provider=%llu epoch=%llu retry_count=%u retry_sequence=%llu retry_offset=%zu retry_result=%d e3_bytes=%zu final_bytes=%zu final_digest=%016llx native_retired=1 native_body_delta=0\n",
+	       (unsigned long long)after.provider_id,
+	       (unsigned long long)after.epoch, recovery.retry_count,
+	       (unsigned long long)recovery.retry_sequence,
+	       fault_commit_offset, recovery.retry_result, e3_size, expected_size,
+	       (unsigned long long)digest_bytes(observed, expected_size));
+	printf("EBPFOS_RECOVERY_RETIRE_PASS recovery=%llu provider=%llu epoch=%llu evidence=ENOENT post_retire_read=%u native_body_delta=0\n",
+	       (unsigned long long)recovery_retire.recovery_id,
+	       (unsigned long long)retired_status.provider_id,
+	       (unsigned long long)retired_status.epoch, RECORD_SIZE);
+	failed = 0;
+out:
+	if (!feeders_finished)
+		kill_feeders(writers);
+	if (!workers_finished)
+		kill_writers(writers);
+	if (recovery_transaction_active) {
+		if (ioctl(control, EBPFOS_IOC_FILE_RECOVERY_ABORT,
+			  &recovery_end) && errno != ENOENT)
+			perror("abort recovery transaction during cleanup");
+	}
+	if (v2_transaction_active) {
+		if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_ABORT, &v2_end) &&
+		    errno != ENOENT)
+			perror("abort V1-to-V2 transaction during cleanup");
+	}
+	if (transaction_active) {
+		if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_ABORT, &end) &&
+		    errno != ENOENT)
+			perror("abort streaming replacement during cleanup");
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		if (writers[index].file_fd >= 0)
+			close(writers[index].file_fd);
+	}
+	if (prog_fd >= 0)
+		close(prog_fd);
+	if (map_fd >= 0)
+		close(map_fd);
+	if (v2_prog_fd >= 0)
+		close(v2_prog_fd);
+	if (v2_map_fd >= 0)
+		close(v2_map_fd);
+	if (e3_prog_fd >= 0)
+		close(e3_prog_fd);
+	if (e3_map_fd >= 0)
+		close(e3_map_fd);
+	if (e4_prog_fd >= 0)
+		close(e4_prog_fd);
+	if (e4_map_fd >= 0)
+		close(e4_map_fd);
+	if (control >= 0)
+		close(control);
+	if (file >= 0)
+		close(file);
+	unlink(test_path);
+	free(observed);
+	free(e2_base_bytes);
+	free(prefix);
+	return failed;
+}

@@ -3,7 +3,7 @@
 Timestamp: 2026-08-15T13:20:02-07:00
 Phase: BOOTSTRAP
 Current gate: EXPERIMENT real-file provider-chain implementation
-Status: in progress
+Status: mechanism passed; clean-tree reproduction pending
 
 ## Recovery And Entry
 
@@ -90,3 +90,76 @@ The result keeps canonical eBPF as the implementation format, treats typed
 component/state/authority semantics as the architecture, and confines native
 instructions to verifier-visible, equivalence-bound scalar leaves. The raw
 `native_lab` blob path is explicitly excluded.
+
+## Stage-B Provider-Chain Result
+
+The final dirty-tree mechanism preflight completed in real KVM with four vCPUs
+at `results/stageb-recovery-kvm-fix13-logretry-20260816T001521Z`.  The runner
+recorded `state=completed`, exit code zero, empty stderr, and no kernel BUG,
+Oops, panic, or WARNING.  The exact artifacts were:
+
+- kernel image: `b6c3ddf66ccdc21271b0d6e445e4c66c945e6870d2b11ab48016b4c6fa571f8d`;
+- vmlinux: `6525ba2cb7206c62a9feba27e2be003979f04410909fe5bd5e7928edfc23d5ae`;
+- initramfs: `fb70d55ff3a63d315615217828ce122b761f147b93dab093c4242f033736a74b`;
+- faithful V2 ELF: `69de64e7c061e57efc9ad51ec9c5c22302cd377fdb1ed135416d576ba91863bc`;
+- faulting E3 ELF: `186282a1541a114344a5b40f6f79425e9bba004485d8ce6836a5080933e48624`;
+- V2 source: `8ec5a7a7c7d991b77367f0f828c6d1bcc681f248aa9115d896e8043f0c4bb0fd`;
+- streaming oracle: `0c89c5d1f1ead1a84d750db9d0b91e8778fcb04766fd21179a527cd9af1e6ff7`;
+- ELF loader: `0a1145e98ee3efb09867065e0a1cec89df75937c70f8e2ec4dbf8002d87be4d6`;
+- pinned BusyBox: `dbac288c29ba568459550a2da9e7ae0ded6b1fc728ee9fad3044c44e62d6ac14`.
+
+The same already-open tmpfs inode and four unmodified BusyBox `dd` processes
+with distinct stable open-file descriptions crossed native C, V1, faithful V2
+(E2), faulting V2 (E3), and a fresh faithful V2 recovery provider (E4).
+Provider IDs advanced `56 -> 57 -> 58` and epochs advanced `2 -> 3 -> 4`.
+The fault and retry retained invocation ID 8705; acquisition IDs ordered
+`1 < 2 < 161`; `fence_acquire - fault_acquire`, committed suffix, frozen
+suffix, and replayed suffix were all exactly one.  The E3 provider made two
+attempts: one committed pre-admitted write and one fault with no canonical
+commit.  Raw E2, E3, and E4 maps, the POSIX byte history, sequence counters,
+the forensic record, and the final digest all agreed.  E4 remained readable
+after explicit recovery-evidence retirement, while native tmpfs read/write
+body counters stayed frozen.
+
+The workload also retained the streaming stress from the previous result:
+16,384 writes, 5,120 captured/replayed/verified deltas, four ring wraps, a
+1,024-entry high-water mark, 57 backpressure events, and four waiters.  The
+oracle compares route, inode, device, file cookie, mode, ownership, flags, and
+file credentials across every epoch; the pass is not inferred only from the
+printed markers.
+
+The verifier repair history is preserved under `results/stageb-recovery-kvm-*`.
+The final V2 checksum uses sequential 32-byte blocks plus a bounded tail while
+preserving full-input FNV semantics.  The fault window uses one input-fed,
+nonzero variable division in each of 16,384 volatile iterations.  The target
+verifier accepted it after processing 910,726 instructions.  Its diagnostic
+log required 22,126,692 bytes, so the loader now retries only an `ENOSPC` load
+whose kernel-reported `log_true_size` strictly grows and remains at most 64
+MiB.  Every other condition fails closed.
+
+Two independent local reviewers plus separate Grok and Kimi CLI reviews
+returned PASS on the result and loader path.  Grok noted that the printed
+streaming marker omits the inode number even though the guest oracle compares
+it internally; this is a provenance-presentation limitation, not a missing
+runtime check.  The kernel implementation was committed and pushed to
+`eunomia-bpf/ebpfos-linux` as `4c43e97e7d74`.
+
+## Formal Gate
+
+TLC 2.19 completed the bounded epoch, streaming, and recovery models with no
+errors: 2,620, 2,025, and 26,052 distinct states respectively.  Coverage
+exercised every named recovery action and both race/full witnesses.  All 21
+deliberately broken epoch, streaming, and recovery mutants were rejected by
+their intended invariants.  These are bounded safety results, not a proof of
+liveness, crash durability, or C-to-model correspondence.
+
+## Evidence Boundary And Next Node
+
+This result establishes the load-bearing mechanism for one real Linux-owned,
+append-only tmpfs object.  It does not establish arbitrary POSIX metadata,
+multiple coupled subsystem replacement, crash persistence, constant pause
+time, or whole-OS Linux extinction.  The run deliberately recorded dirty
+source and kernel state, so it is a mechanism preflight rather than the final
+clean-tree paper result.  After the superproject commits are published, the
+same canonical KVM command must be rebuilt from the clean commits and rerun
+with a fresh run ID before this step closes.

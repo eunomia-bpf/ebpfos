@@ -19,9 +19,75 @@
 #error "bpf syscall number is unavailable"
 #endif
 
+#define EBPFOS_DEFAULT_VERIFIER_LOG_SIZE (1U << 20)
+#define EBPFOS_PROVIDER_VERIFIER_LOG_SIZE (16U << 20)
+#define EBPFOS_MAX_VERIFIER_LOG_SIZE (64U << 20)
+#define EBPFOS_VERIFIER_LOG_ALIGN 4096U
+
 static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
 {
 	return (int)syscall(__NR_bpf, command, attr, sizeof(*attr));
+}
+
+int ebpfos_create_array_map(uint32_t key_size, uint32_t value_size,
+			    uint32_t max_entries, uint32_t map_flags)
+{
+	union bpf_attr attr = {
+		.map_type = BPF_MAP_TYPE_ARRAY,
+		.key_size = key_size,
+		.value_size = value_size,
+		.max_entries = max_entries,
+		.map_flags = map_flags,
+	};
+
+	if (!key_size || !value_size || !max_entries) {
+		errno = EINVAL;
+		return -1;
+	}
+	return bpf_syscall(BPF_MAP_CREATE, &attr);
+}
+
+int ebpfos_map_freeze(int map_fd)
+{
+	union bpf_attr attr = { .map_fd = (uint32_t)map_fd };
+
+	if (map_fd < 0) {
+		errno = EINVAL;
+		return -1;
+	}
+	return bpf_syscall(BPF_MAP_FREEZE, &attr);
+}
+
+int ebpfos_map_lookup(int map_fd, const void *key, void *value)
+{
+	union bpf_attr attr = {
+		.map_fd = (uint32_t)map_fd,
+		.key = (uint64_t)(uintptr_t)key,
+		.value = (uint64_t)(uintptr_t)value,
+	};
+
+	if (map_fd < 0 || !key || !value) {
+		errno = EINVAL;
+		return -1;
+	}
+	return bpf_syscall(BPF_MAP_LOOKUP_ELEM, &attr);
+}
+
+int ebpfos_map_update(int map_fd, const void *key, const void *value,
+			      uint64_t flags)
+{
+	union bpf_attr attr = {
+		.map_fd = (uint32_t)map_fd,
+		.key = (uint64_t)(uintptr_t)key,
+		.value = (uint64_t)(uintptr_t)value,
+		.flags = flags,
+	};
+
+	if (map_fd < 0 || !key || !value) {
+		errno = EINVAL;
+		return -1;
+	}
+	return bpf_syscall(BPF_MAP_UPDATE_ELEM, &attr);
 }
 
 static void *map_file(const char *path, size_t *size_out)
@@ -45,13 +111,11 @@ static void *map_file(const char *path, size_t *size_out)
 	return data;
 }
 
-static const Elf64_Shdr *find_section(const void *data, size_t size,
-				      const char *wanted)
+static const Elf64_Shdr *elf_sections(const void *data, size_t size,
+				      const Elf64_Ehdr **header_out)
 {
 	const Elf64_Ehdr *header = data;
 	const Elf64_Shdr *sections;
-	const char *names;
-	unsigned int i;
 
 	if (size < sizeof(*header) ||
 	    memcmp(header->e_ident, ELFMAG, SELFMAG) ||
@@ -68,64 +132,245 @@ static const Elf64_Shdr *find_section(const void *data, size_t size,
 	    sections[header->e_shstrndx].sh_size >
 		size - sections[header->e_shstrndx].sh_offset)
 		return NULL;
+	*header_out = header;
+	return sections;
+}
+
+static const Elf64_Shdr *find_section(const void *data, size_t size,
+				      const char *wanted,
+				      unsigned int *index_out)
+{
+	const Elf64_Ehdr *header;
+	const Elf64_Shdr *sections = elf_sections(data, size, &header);
+	const char *names;
+	unsigned int i;
+
+	if (!sections)
+		return NULL;
 	names = (const char *)data + sections[header->e_shstrndx].sh_offset;
 
 	for (i = 0; i < header->e_shnum; i++) {
 		const char *name;
+		size_t remaining;
 
 		if (sections[i].sh_name >= sections[header->e_shstrndx].sh_size)
 			continue;
 		name = names + sections[i].sh_name;
-		if (strcmp(name, wanted))
+		remaining = sections[header->e_shstrndx].sh_size -
+			    sections[i].sh_name;
+		if (!memchr(name, '\0', remaining) || strcmp(name, wanted))
 			continue;
 		if (sections[i].sh_offset > size ||
 		    sections[i].sh_size > size - sections[i].sh_offset)
 			return NULL;
+		if (index_out)
+			*index_out = i;
 		return &sections[i];
 	}
 	return NULL;
 }
 
-int ebpfos_load_raw_program(const char *path, const char *section)
+static int patch_map_relocations(const void *data, size_t size,
+				 const Elf64_Ehdr *header,
+				 const Elf64_Shdr *sections,
+				 unsigned int program_index,
+				 struct bpf_insn *instructions,
+				 size_t instruction_count,
+				 const char *map_symbol, int map_fd)
+{
+	unsigned int i;
+	unsigned int patched = 0;
+
+	for (i = 0; i < header->e_shnum; i++) {
+		const Elf64_Shdr *relocations = &sections[i];
+		const Elf64_Shdr *symbols;
+		const Elf64_Shdr *strings;
+		const Elf64_Sym *symbol_table;
+		const char *string_table;
+		size_t relocation_count;
+		size_t symbol_count;
+		size_t j;
+
+		if (relocations->sh_info != program_index ||
+		    (relocations->sh_type != SHT_REL &&
+		     relocations->sh_type != SHT_RELA))
+			continue;
+		if (relocations->sh_type != SHT_REL)
+			return -1;
+		if (relocations->sh_link >= header->e_shnum ||
+		    relocations->sh_entsize != sizeof(Elf64_Rel) ||
+		    relocations->sh_offset > size ||
+		    relocations->sh_size > size - relocations->sh_offset ||
+		    relocations->sh_size % sizeof(Elf64_Rel))
+			return -1;
+		symbols = &sections[relocations->sh_link];
+		if (symbols->sh_type != SHT_SYMTAB ||
+		    symbols->sh_link >= header->e_shnum ||
+		    symbols->sh_entsize != sizeof(Elf64_Sym) ||
+		    symbols->sh_offset > size ||
+		    symbols->sh_size > size - symbols->sh_offset ||
+		    symbols->sh_size % sizeof(Elf64_Sym))
+			return -1;
+		strings = &sections[symbols->sh_link];
+		if (strings->sh_type != SHT_STRTAB || strings->sh_offset > size ||
+		    strings->sh_size > size - strings->sh_offset)
+			return -1;
+
+		symbol_table = (const Elf64_Sym *)((const char *)data +
+						     symbols->sh_offset);
+		string_table = (const char *)data + strings->sh_offset;
+		symbol_count = symbols->sh_size / sizeof(*symbol_table);
+		relocation_count = relocations->sh_size / sizeof(Elf64_Rel);
+		for (j = 0; j < relocation_count; j++) {
+			const Elf64_Rel *relocation =
+				(const Elf64_Rel *)((const char *)data +
+					relocations->sh_offset) + j;
+			unsigned int symbol_index = ELF64_R_SYM(relocation->r_info);
+			unsigned int type = ELF64_R_TYPE(relocation->r_info);
+			const char *name;
+			size_t name_remaining;
+			size_t instruction_index;
+
+			if (!map_symbol || map_fd < 0 || type != R_BPF_64_64 ||
+			    symbol_index >= symbol_count ||
+			    relocation->r_offset % sizeof(struct bpf_insn))
+				return -1;
+			if (ELF64_ST_TYPE(symbol_table[symbol_index].st_info) !=
+				STT_OBJECT ||
+			    symbol_table[symbol_index].st_shndx == SHN_UNDEF ||
+			    symbol_table[symbol_index].st_shndx >= header->e_shnum)
+				return -1;
+			if (symbol_table[symbol_index].st_name >= strings->sh_size)
+				return -1;
+			name = string_table + symbol_table[symbol_index].st_name;
+			name_remaining = strings->sh_size -
+					 symbol_table[symbol_index].st_name;
+			if (!memchr(name, '\0', name_remaining) ||
+			    strcmp(name, map_symbol))
+				return -1;
+			instruction_index = relocation->r_offset /
+					    sizeof(struct bpf_insn);
+			if (instruction_index + 1 >= instruction_count ||
+			    instructions[instruction_index].code !=
+				(BPF_LD | BPF_DW | BPF_IMM) ||
+			    instructions[instruction_index].src_reg != 0 ||
+			    instructions[instruction_index].off != 0 ||
+			    instructions[instruction_index + 1].code != 0 ||
+			    instructions[instruction_index + 1].dst_reg != 0 ||
+			    instructions[instruction_index + 1].src_reg != 0 ||
+			    instructions[instruction_index + 1].off != 0 ||
+			    instructions[instruction_index + 1].imm != 0)
+				return -1;
+			instructions[instruction_index].src_reg = BPF_PSEUDO_MAP_FD;
+			instructions[instruction_index].imm = map_fd;
+			instructions[instruction_index + 1].imm = 0;
+			patched++;
+		}
+	}
+	return map_symbol && !patched ? -1 : 0;
+}
+
+int ebpfos_load_program(const char *path, const char *section,
+			const struct ebpfos_program_load_opts *opts)
 {
 	static const char license[] = "GPL";
+	const Elf64_Ehdr *header;
+	const Elf64_Shdr *sections;
 	const Elf64_Shdr *program;
 	union bpf_attr attr = { 0 };
+	struct bpf_insn *instructions = NULL;
 	void *data = MAP_FAILED;
 	char *log = NULL;
+	size_t log_size;
 	size_t size = 0;
+	size_t instruction_count;
+	unsigned int program_index;
 	int fd = -1;
 
+	if (!opts) {
+		errno = EINVAL;
+		return -1;
+	}
 	data = map_file(path, &size);
 	if (data == MAP_FAILED) {
 		perror(path);
 		return -1;
 	}
-	program = find_section(data, size, section);
+	sections = elf_sections(data, size, &header);
+	program = find_section(data, size, section, &program_index);
 	if (!program || !program->sh_size ||
 	    program->sh_size % sizeof(struct bpf_insn)) {
 		errno = ENOEXEC;
 		fprintf(stderr, "%s: invalid or missing section %s\n", path, section);
 		goto out;
 	}
+	instruction_count = program->sh_size / sizeof(struct bpf_insn);
+	instructions = malloc(program->sh_size);
+	if (!instructions)
+		goto out;
+	memcpy(instructions, (const char *)data + program->sh_offset,
+	       program->sh_size);
+	if (!sections || patch_map_relocations(data, size, header, sections,
+					       program_index, instructions,
+					       instruction_count,
+					       opts->map_symbol,
+					       opts->map_fd)) {
+		errno = ENOEXEC;
+		fprintf(stderr, "%s: unsupported relocation in section %s\n",
+			path, section);
+		goto out;
+	}
 
-	log = calloc(1, 1U << 20);
+	log_size = opts->prog_flags & EBPFOS_BPF_F_PROVIDER ?
+		EBPFOS_PROVIDER_VERIFIER_LOG_SIZE :
+		EBPFOS_DEFAULT_VERIFIER_LOG_SIZE;
+	log = calloc(1, log_size);
 	if (!log)
 		goto out;
-	attr.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
-	attr.insn_cnt = (uint32_t)(program->sh_size / sizeof(struct bpf_insn));
-	attr.insns = (uint64_t)(uintptr_t)((const char *)data +
-					     program->sh_offset);
+	attr.prog_type = opts->prog_type;
+	attr.prog_flags = opts->prog_flags;
+	attr.insn_cnt = (uint32_t)instruction_count;
+	attr.insns = (uint64_t)(uintptr_t)instructions;
 	attr.license = (uint64_t)(uintptr_t)license;
 	attr.log_buf = (uint64_t)(uintptr_t)log;
-	attr.log_size = 1U << 20;
+	attr.log_size = (uint32_t)log_size;
 	attr.log_level = 1;
 	fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+	while (fd < 0 && errno == ENOSPC && attr.log_true_size > log_size &&
+	       attr.log_true_size <= EBPFOS_MAX_VERIFIER_LOG_SIZE) {
+		size_t next_size =
+			(attr.log_true_size + EBPFOS_VERIFIER_LOG_ALIGN - 1U) &
+			~(size_t)(EBPFOS_VERIFIER_LOG_ALIGN - 1U);
+		char *next_log = calloc(1, next_size);
+
+		if (!next_log)
+			break;
+		free(log);
+		log = next_log;
+		log_size = next_size;
+		attr.log_buf = (uint64_t)(uintptr_t)log;
+		attr.log_size = (uint32_t)log_size;
+		attr.log_true_size = 0;
+		fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+	}
 	if (fd < 0)
-		fprintf(stderr, "BPF_PROG_LOAD %s/%s: %s\n%s\n", path,
-			section, strerror(errno), log);
+		fprintf(stderr,
+			"BPF_PROG_LOAD %s/%s: %s (log=%zu true=%u)\n%s\n",
+			path, section, strerror(errno), log_size,
+			attr.log_true_size, log);
 out:
+	free(instructions);
 	free(log);
 	munmap(data, size);
 	return fd;
+}
+
+int ebpfos_load_raw_program(const char *path, const char *section)
+{
+	const struct ebpfos_program_load_opts opts = {
+		.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT,
+		.map_fd = -1,
+	};
+
+	return ebpfos_load_program(path, section, &opts);
 }

@@ -39,7 +39,7 @@ initramfs: bpf-components
 	@EBPFOS_BPF_DIR="$(BPF_OUT)" ./scripts/build-initramfs.sh "$(INITRAMFS)"
 
 kvm-test: initramfs
-	@RUN_ID="$(RUN_ID)" RESULTS="$(RESULTS)" \
+	@KERNEL_OUT="$(KERNEL_OUT)" RUN_ID="$(RUN_ID)" RESULTS="$(RESULTS)" \
 		./scripts/run-qemu.sh "$(KERNEL)" "$(INITRAMFS)" kvm
 
 formal-setup:

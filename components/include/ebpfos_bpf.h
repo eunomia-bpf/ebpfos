@@ -75,4 +75,42 @@ struct ebpfos_bpf_call_ctx {
 	__u64 reserved;
 };
 
+/* Mirrors the pinned kernel's already-open file-provider context. */
+#define EBPFOS_FILE_OP_READ 1U
+#define EBPFOS_FILE_OP_WRITE 2U
+#define EBPFOS_FILE_OP_DESCRIBE 3U
+#define EBPFOS_FILE_OP_EXPORT_CHUNK 4U
+#define EBPFOS_FILE_OP_IMPORT_BEGIN 5U
+#define EBPFOS_FILE_OP_IMPORT_CHUNK 6U
+#define EBPFOS_FILE_OP_IMPORT_END 7U
+
+#define EBPFOS_FILE_F_APPEND (1U << 0)
+#define EBPFOS_FILE_F_FOREGROUND (1U << 1)
+#define EBPFOS_FILE_F_SHADOW (1U << 2)
+#define EBPFOS_FILE_F_SOURCE_SNAPSHOT (1U << 3)
+
+#define EBPFOS_FILE_BPF_DATA_SIZE 1024U
+#define EBPFOS_FILE_BPF_CTX_SIZE 1152U
+
+struct ebpfos_file_bpf_ctx {
+	__u32 op;
+	__u32 flags;
+	__u64 route_id;
+	__u64 file_cookie;
+	__u64 epoch;
+	__u64 sequence;
+	__u64 offset;
+	__u64 count;
+	__u64 visible_size;
+	__s64 result;
+	__u64 result_offset;
+	__u64 result_visible_size;
+	__u64 data_size;
+	__u64 reserved[4];
+	__u8 data[EBPFOS_FILE_BPF_DATA_SIZE];
+};
+
+_Static_assert(sizeof(struct ebpfos_file_bpf_ctx) ==
+	       EBPFOS_FILE_BPF_CTX_SIZE, "file provider ABI drift");
+
 #endif

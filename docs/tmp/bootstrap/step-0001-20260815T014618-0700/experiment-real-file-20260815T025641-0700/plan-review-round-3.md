@@ -44,3 +44,21 @@ workload, and the following commands exist and pass CLI smoke checks:
 The formal model must also gain the planned state-mutating E3 fault extension.
 This approval is therefore authorization to implement the experiment, not
 evidence that the hypothesis has passed.
+
+## Post-review gate update
+
+The bounded formal-model item was implemented after this review in
+`formal/EpochReplace.tla`. The declared TLC configuration now covers the
+private E3 map mutation, a distinct later admission fence, acquisition in that
+race window, acquired-call drain, exact E3 delta order, poisoned-map discard,
+reconstruction of a distinct E4 from immutable E2 plus those deltas, and one
+retry issue. TLC completed the three-call, five-epoch instance with all 19
+invariants and `AbstractHistorySpec` passing (4,219 generated states; 2,620
+distinct; depth 20). An action-coverage run reached every new fault/recovery
+action, and three deliberately broken protocols were each rejected by their
+named mechanism invariant.
+
+This update does not change the review verdict or authorize preflight. The
+real-file route, providers, workload, and two runtime checkers remain missing,
+and no proof connects their future kernel C/KVM behavior to the bounded TLA+
+model.
