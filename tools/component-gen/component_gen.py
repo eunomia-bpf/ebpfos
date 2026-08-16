@@ -23,6 +23,7 @@ import sys
 import tempfile
 from typing import Any, Iterable, Mapping, Sequence
 
+import admission_wire
 import elf_audit
 
 
@@ -112,6 +113,34 @@ C_DEFINE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(?:=[A-Za-z0-9_]+)?$")
 C_SECTION_RE = re.compile(r"^[A-Za-z0-9_./+-]+$")
 SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 U64_RE = re.compile(r"^0x[0-9a-f]{16}$")
+
+PACKAGE_EFFECT_BITS = {
+    "map.lookup": 0,
+    "map.update": 1,
+    "object.read": 2,
+    "object.write": 3,
+    "state.read": 4,
+    "state.write": 5,
+}
+PACKAGE_CAPABILITY_BITS = {
+    "file.read": 0,
+    "file.append": 1,
+    "file.migrate": 2,
+}
+PACKAGE_USE_IDS = {
+    "production-v1": admission_wire.USE_PRODUCTION_V1,
+    "production-v2": admission_wire.USE_PRODUCTION_V2,
+    "recovery-e2": admission_wire.USE_RECOVERY_E2,
+    "recovery-e3-fault": admission_wire.USE_RECOVERY_E3_FAULT,
+    "recovery-e4": admission_wire.USE_RECOVERY_E4,
+}
+PACKAGE_INITIAL_MAP_HASHES = {
+    "production-v1": "sha256:661f7181a036c1076b491525eca3d006c9941939fa1db2eae873bce49a990a92",
+    "production-v2": "sha256:cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1",
+    "recovery-e2": "sha256:cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1",
+    "recovery-e3-fault": "sha256:4826c8ff2f14242f0068ec616b34f7825b47a7c51fff43f746349f128bbf37ef",
+    "recovery-e4": "sha256:cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1",
+}
 
 
 class ContractError(ValueError):
@@ -939,6 +968,15 @@ def _interface_view(contract: Mapping[str, Any]) -> dict[str, Any]:
         key: copy.deepcopy(contract[key])
         for key in ("component", "abi", "abstract_state", "resources", "methods", "migrations")
     }
+
+
+def kernel_abi_hash(contract: Mapping[str, Any]) -> str:
+    return content_hash(
+        {
+            "component_abi": copy.deepcopy(contract["abi"]),
+            "admission_wire_v1": admission_wire.abi_descriptor(),
+        }
+    )
 
 
 def _provider_contract_view(provider: Mapping[str, Any]) -> dict[str, Any]:
@@ -1971,6 +2009,853 @@ def _perform_admission(
     return policy_digest, audits, objects, snapshot_root
 
 
+def _package_mask(
+    names: Sequence[str], registry: Mapping[str, int], path: str
+) -> int:
+    result = 0
+    seen: set[str] = set()
+    for index, name in enumerate(names):
+        name = _identifier(name, f"{path}[{index}]")
+        if name in seen:
+            _fail(path, f"contains duplicate name {name!r}")
+        seen.add(name)
+        if name not in registry:
+            _fail(f"{path}[{index}]", "is absent from the fixed typed registry")
+        result |= 1 << registry[name]
+    return result
+
+
+def _runtime_artifact_provider(
+    artifact: Mapping[str, Any], compiler_policy: Mapping[str, Any]
+) -> Mapping[str, Any]:
+    provider_name = (
+        artifact["provider"]
+        if artifact["kind"] == "compiler-provider"
+        else artifact["base_provider"]
+    )
+    return next(
+        provider
+        for provider in compiler_policy["providers"]
+        if provider["name"] == provider_name
+    )
+
+
+def _runtime_descriptor_order(runtime_policy: Mapping[str, Any]) -> list[str]:
+    descriptors = {
+        descriptor["id"]: descriptor for descriptor in runtime_policy["descriptors"]
+    }
+    visiting: set[str] = set()
+    visited: set[str] = set()
+    order: list[str] = []
+
+    def visit(identifier: str) -> None:
+        if identifier in visited:
+            return
+        if identifier in visiting:
+            _fail("runtime_policy.descriptors", "predecessor graph contains a cycle")
+        visiting.add(identifier)
+        predecessor = descriptors[identifier]["predecessor"]
+        if predecessor["kind"] == "descriptor":
+            target = predecessor["descriptor"]
+            if target not in descriptors:
+                _fail(
+                    f"runtime_policy.descriptors.{identifier}.predecessor",
+                    f"references unknown descriptor {target!r}",
+                )
+            visit(target)
+        visiting.remove(identifier)
+        visited.add(identifier)
+        order.append(identifier)
+
+    for identifier in sorted(descriptors):
+        visit(identifier)
+    return order
+
+
+def _validate_admission_wire_source_binding(contract: Mapping[str, Any]) -> None:
+    groups = {
+        group["id"]: group for group in contract["source_checks"]["groups"]
+    }
+    if "linux-uapi" not in groups:
+        _fail("contract.source_checks", "missing admission wire linux-uapi binding")
+    group = groups["linux-uapi"]
+    constants = {item["name"]: item["value"] for item in group["constants"]}
+    expected_constants = {
+        "EBPFOS_UAPI_VERSION": 9,
+        "EBPFOS_POLICY_RECORD_V1_SIZE": admission_wire.POLICY_RECORD_SIZE,
+        "EBPFOS_RESOURCE_DESC_V1_SIZE": admission_wire.RESOURCE_DESC_SIZE,
+        "EBPFOS_COMPONENT_DESC_V1_SIZE": admission_wire.COMPONENT_DESC_SIZE,
+        "EBPFOS_ADMISSION_MAX_RESOURCES": admission_wire.MAX_RESOURCES,
+        "EBPFOS_ADMISSION_MAX_SIGNATURE": admission_wire.MAX_SIGNATURE_SIZE,
+        "EBPFOS_ADMISSION_FORMAT_VERSION": admission_wire.FORMAT_VERSION,
+        "EBPFOS_POLICY_F_ALLOW_NATIVE_BOOTSTRAP": admission_wire.POLICY_FLAG_ALLOW_NATIVE_BOOTSTRAP,
+        "EBPFOS_POLICY_F_TEST_ONLY": admission_wire.POLICY_FLAG_TEST_ONLY,
+        "EBPFOS_COMPONENT_F_TEST_ONLY": admission_wire.DESCRIPTOR_FLAG_TEST_ONLY,
+        "EBPFOS_RESOURCE_F_FROZEN_BEFORE_LOAD": admission_wire.RESOURCE_FLAG_FROZEN_BEFORE_LOAD,
+        "EBPFOS_RESOURCE_F_EXCLUSIVE_PROGRAM_OWNER": admission_wire.RESOURCE_FLAG_EXCLUSIVE_PROGRAM_OWNER,
+        "EBPFOS_RESOURCE_F_INITIAL_HASH_REQUIRED": admission_wire.RESOURCE_FLAG_INITIAL_HASH_REQUIRED,
+        "EBPFOS_CAP_FILE_READ": 1 << PACKAGE_CAPABILITY_BITS["file.read"],
+        "EBPFOS_CAP_FILE_APPEND": 1 << PACKAGE_CAPABILITY_BITS["file.append"],
+        "EBPFOS_CAP_FILE_MIGRATE": 1 << PACKAGE_CAPABILITY_BITS["file.migrate"],
+        "EBPFOS_EFFECT_MAP_LOOKUP": 1 << PACKAGE_EFFECT_BITS["map.lookup"],
+        "EBPFOS_EFFECT_MAP_UPDATE": 1 << PACKAGE_EFFECT_BITS["map.update"],
+        "EBPFOS_EFFECT_OBJECT_READ": 1 << PACKAGE_EFFECT_BITS["object.read"],
+        "EBPFOS_EFFECT_OBJECT_WRITE": 1 << PACKAGE_EFFECT_BITS["object.write"],
+        "EBPFOS_EFFECT_STATE_READ": 1 << PACKAGE_EFFECT_BITS["state.read"],
+        "EBPFOS_EFFECT_STATE_WRITE": 1 << PACKAGE_EFFECT_BITS["state.write"],
+        "EBPFOS_COMPONENT_DOMAIN_FILE": admission_wire.DOMAIN_FILE,
+        "EBPFOS_COMPONENT_USE_PROD_V1": admission_wire.USE_PRODUCTION_V1,
+        "EBPFOS_COMPONENT_USE_PROD_V2": admission_wire.USE_PRODUCTION_V2,
+        "EBPFOS_COMPONENT_USE_RECOVERY_E2": admission_wire.USE_RECOVERY_E2,
+        "EBPFOS_COMPONENT_USE_RECOVERY_E3_FAULT": admission_wire.USE_RECOVERY_E3_FAULT,
+        "EBPFOS_COMPONENT_USE_RECOVERY_E4": admission_wire.USE_RECOVERY_E4,
+        "EBPFOS_COMPONENT_CODE_BPF_ELF": admission_wire.CODE_FORMAT_BPF_ELF,
+        "EBPFOS_VERIFIER_PROFILE_FILE_PROVIDER": admission_wire.VERIFIER_PROFILE_FILE_PROVIDER,
+        "EBPFOS_RESOURCE_ARRAY_MAP": admission_wire.RESOURCE_KIND_ARRAY_MAP,
+    }
+    for name, expected in expected_constants.items():
+        if constants.get(name) != expected:
+            _fail(
+                f"contract.source_checks.linux-uapi.constants.{name}",
+                f"wire/Python drift: expected {expected}",
+            )
+    layouts = {layout["name"]: layout for layout in group["layouts"]}
+    for name, offsets, size in (
+        (
+            "ebpfos_policy_record_v1",
+            admission_wire.POLICY_OFFSETS,
+            admission_wire.POLICY_RECORD_SIZE,
+        ),
+        (
+            "ebpfos_resource_desc_v1",
+            admission_wire.RESOURCE_OFFSETS,
+            admission_wire.RESOURCE_DESC_SIZE,
+        ),
+        (
+            "ebpfos_component_desc_v1",
+            admission_wire.DESCRIPTOR_OFFSETS,
+            admission_wire.COMPONENT_DESC_SIZE,
+        ),
+    ):
+        if name not in layouts:
+            _fail(
+                f"contract.source_checks.linux-uapi.layouts.{name}",
+                "missing fixed wire layout",
+            )
+        layout = layouts[name]
+        actual_offsets = {field["name"]: field["offset"] for field in layout["fields"]}
+        if (
+            layout["kind"] != "struct"
+            or layout["size"] != size
+            or layout["align"] != 8
+            or actual_offsets != offsets
+        ):
+            _fail(
+                f"contract.source_checks.linux-uapi.layouts.{name}",
+                "wire/Python size, alignment, or offset drift",
+            )
+
+
+def validate_runtime_admission_policy(
+    runtime_policy: Mapping[str, Any],
+    expected_runtime_policy_hash: str,
+    contract: Mapping[str, Any],
+    compiler_policy: Mapping[str, Any],
+    expected_compiler_policy_hash: str,
+) -> str:
+    """Validate the separately pinned policy that becomes fixed wire records."""
+    root = _object(runtime_policy, "runtime_policy")
+    _keys(
+        root,
+        "runtime_policy",
+        {
+            "$schema",
+            "format_version",
+            "identity",
+            "compiler_policy",
+            "registries",
+            "ceilings",
+            "kernel_abi_sha256",
+            "native_bootstrap",
+            "policy_generations",
+            "artifacts",
+            "descriptors",
+        },
+    )
+    _safe_relative_path(
+        root["$schema"], "runtime_policy.$schema", (".json",)
+    )
+    if root["format_version"] != FORMAT_VERSION:
+        _fail("runtime_policy.format_version", f"must be {FORMAT_VERSION}")
+    actual_digest = content_hash(root)
+    expected_runtime_policy_hash = _validate_sha(
+        expected_runtime_policy_hash, "expected runtime policy hash"
+    )
+    if actual_digest != expected_runtime_policy_hash:
+        _fail(
+            "runtime_policy",
+            "external policy hash mismatch: "
+            f"expected {expected_runtime_policy_hash}, got {actual_digest}",
+        )
+
+    validate_contract(contract)
+    validate_policy(compiler_policy)
+    _validate_admission_wire_source_binding(contract)
+    if contract["component"] != {
+        "id": "0x46494c4500000001",
+        "name": "file-provider",
+        "version": 1,
+    }:
+        _fail("contract.component", "does not match the fixed file component v1")
+    if (
+        contract["abi"]["id"] != "0x46494c4541424901"
+        or contract["abi"]["version"] != 1
+        or contract["abi"]["context"]["name"] != "ebpfos_file_bpf_ctx"
+        or contract["abi"]["context"]["size"] != 1152
+    ):
+        _fail("contract.abi", "does not match the fixed file ABI v1")
+    expected_compiler_policy_hash = _validate_sha(
+        expected_compiler_policy_hash, "expected compiler policy hash"
+    )
+    if content_hash(compiler_policy) != expected_compiler_policy_hash:
+        _fail("compiler_policy", "external compiler-policy hash mismatch")
+
+    identity = _object(root["identity"], "runtime_policy.identity")
+    _keys(
+        identity,
+        "runtime_policy.identity",
+        {"id", "version", "profile", "realm_id", "root_bundle_id", "signer_class"},
+    )
+    _identifier(identity["id"], "runtime_policy.identity.id")
+    _integer(identity["version"], "runtime_policy.identity.version", 1)
+    profile = _string(identity["profile"], "runtime_policy.identity.profile")
+    if profile not in {"production", "fault-test"}:
+        _fail("runtime_policy.identity.profile", "must be production or fault-test")
+    if identity["signer_class"] != profile:
+        _fail(
+            "runtime_policy.identity.signer_class",
+            "must equal the isolated runtime profile",
+        )
+    _identifier(identity["root_bundle_id"], "runtime_policy.identity.root_bundle_id")
+    try:
+        realm_id = admission_wire.hex_bytes(
+            identity["realm_id"], 16, "runtime_policy.identity.realm_id"
+        )
+    except admission_wire.WireError as exc:
+        raise ContractError(str(exc)) from exc
+    if realm_id == b"\0" * 16:
+        _fail("runtime_policy.identity.realm_id", "must not be the zero realm")
+    if profile == "production":
+        if identity["id"] != "file-provider-runtime-production":
+            _fail("runtime_policy.identity.id", "production policy identity mismatch")
+        if identity["root_bundle_id"] != "file-provider-production-root-v1":
+            _fail(
+                "runtime_policy.identity.root_bundle_id",
+                "production root bundle identity mismatch",
+            )
+        if identity["realm_id"] != "11df03bf203375e4d74418d780c9764b":
+            _fail(
+                "runtime_policy.identity.realm_id",
+                "production realm identity mismatch",
+            )
+    else:
+        if identity["id"] != "file-provider-runtime-fault-test":
+            _fail("runtime_policy.identity.id", "fault-test policy identity mismatch")
+        if identity["root_bundle_id"] != "file-provider-fault-test-root-v1":
+            _fail(
+                "runtime_policy.identity.root_bundle_id",
+                "fault-test root bundle identity mismatch",
+            )
+        if identity["realm_id"] != "44306f2b7acc4442b4ea2e690c9e18d5":
+            _fail(
+                "runtime_policy.identity.realm_id",
+                "fault-test realm identity mismatch",
+            )
+
+    compiler_reference = _object(
+        root["compiler_policy"], "runtime_policy.compiler_policy"
+    )
+    _keys(
+        compiler_reference,
+        "runtime_policy.compiler_policy",
+        {"id", "sha256"},
+    )
+    if compiler_reference["id"] != compiler_policy["identity"]["id"]:
+        _fail("runtime_policy.compiler_policy.id", "compiler policy identity drift")
+    if compiler_reference["sha256"] != expected_compiler_policy_hash:
+        _fail(
+            "runtime_policy.compiler_policy.sha256",
+            "must equal the out-of-band compiler policy hash",
+        )
+
+    registries = _object(root["registries"], "runtime_policy.registries")
+    _keys(
+        registries,
+        "runtime_policy.registries",
+        {"domain", "verifier_profile", "capabilities", "effects"},
+    )
+    for name, expected in (
+        ("domain", {"id": 1, "name": "file", "bit": 1}),
+        (
+            "verifier_profile",
+            {"id": 1, "name": "file-provider", "bit": 1},
+        ),
+    ):
+        entry = _object(registries[name], f"runtime_policy.registries.{name}")
+        _keys(entry, f"runtime_policy.registries.{name}", {"id", "name", "bit"})
+        if entry != expected:
+            _fail(
+                f"runtime_policy.registries.{name}",
+                f"must equal the fixed v1 registry entry {expected}",
+            )
+
+    raw_effects = _array(registries["effects"], "runtime_policy.registries.effects")
+    effect_entries: dict[str, Mapping[str, Any]] = {}
+    effect_ids: set[int] = set()
+    effect_bits: set[int] = set()
+    for index, raw in enumerate(raw_effects):
+        path = f"runtime_policy.registries.effects[{index}]"
+        entry = _object(raw, path)
+        _keys(entry, path, {"id", "name", "bit"})
+        name = _identifier(entry["name"], f"{path}.name")
+        identifier = _integer(entry["id"], f"{path}.id", 1)
+        bit = _integer(entry["bit"], f"{path}.bit")
+        if bit > 63:
+            _fail(f"{path}.bit", "must be <= 63")
+        if name in effect_entries or identifier in effect_ids or bit in effect_bits:
+            _fail(path, "duplicates a typed effect name, id, or bit")
+        effect_entries[name] = entry
+        effect_ids.add(identifier)
+        effect_bits.add(bit)
+    expected_effects = set(PACKAGE_EFFECT_BITS)
+    if set(effect_entries) != expected_effects:
+        _fail(
+            "runtime_policy.registries.effects",
+            "must define the exact file-provider effect registry",
+        )
+    for expected_id, name in enumerate(PACKAGE_EFFECT_BITS, 1):
+        entry = effect_entries[name]
+        if entry["id"] != expected_id or entry["bit"] != PACKAGE_EFFECT_BITS[name]:
+            _fail(
+                f"runtime_policy.registries.effects.{name}",
+                "effect id/bit does not match the fixed registry",
+            )
+
+    raw_capabilities = _array(
+        registries["capabilities"], "runtime_policy.registries.capabilities"
+    )
+    capability_entries: dict[str, Mapping[str, Any]] = {}
+    capability_ids: set[int] = set()
+    capability_bits: set[int] = set()
+    trusted_capabilities = {
+        capability["name"]: capability
+        for capability in compiler_policy["authority"]["capabilities"]
+    }
+    for index, raw in enumerate(raw_capabilities):
+        path = f"runtime_policy.registries.capabilities[{index}]"
+        entry = _object(raw, path)
+        _keys(entry, path, {"id", "name", "bit", "effects"})
+        name = _identifier(entry["name"], f"{path}.name")
+        identifier = _integer(entry["id"], f"{path}.id", 1)
+        bit = _integer(entry["bit"], f"{path}.bit")
+        if bit > 63:
+            _fail(f"{path}.bit", "must be <= 63")
+        effects = _array(entry["effects"], f"{path}.effects")
+        _package_mask(effects, PACKAGE_EFFECT_BITS, f"{path}.effects")
+        if (
+            name in capability_entries
+            or identifier in capability_ids
+            or bit in capability_bits
+        ):
+            _fail(path, "duplicates a typed capability name, id, or bit")
+        capability_entries[name] = entry
+        capability_ids.add(identifier)
+        capability_bits.add(bit)
+    if set(capability_entries) != set(trusted_capabilities):
+        _fail(
+            "runtime_policy.registries.capabilities",
+            "must define the exact compiler-policy capability registry",
+        )
+    for name, trusted in trusted_capabilities.items():
+        entry = capability_entries[name]
+        if (
+            entry["id"] != trusted["id"]
+            or entry["bit"] != PACKAGE_CAPABILITY_BITS[name]
+            or set(entry["effects"]) != set(trusted["effects"])
+        ):
+            _fail(
+                f"runtime_policy.registries.capabilities.{name}",
+                "id, bit, or effect semantics drift from the trusted compiler policy",
+            )
+
+    ceilings = _object(root["ceilings"], "runtime_policy.ceilings")
+    _keys(
+        ceilings,
+        "runtime_policy.ceilings",
+        {
+            "domains",
+            "verifier_profiles",
+            "capabilities",
+            "effects",
+            "max_static_insns",
+            "max_verified_insns",
+            "max_stack_depth",
+            "max_context_size",
+            "max_resources",
+            "max_map_bytes",
+            "max_call_bytes",
+        },
+    )
+    if ceilings["domains"] != ["file"]:
+        _fail("runtime_policy.ceilings.domains", "must contain only file")
+    if ceilings["verifier_profiles"] != ["file-provider"]:
+        _fail(
+            "runtime_policy.ceilings.verifier_profiles",
+            "must contain only file-provider",
+        )
+    capability_ceiling = _package_mask(
+        _array(ceilings["capabilities"], "runtime_policy.ceilings.capabilities"),
+        PACKAGE_CAPABILITY_BITS,
+        "runtime_policy.ceilings.capabilities",
+    )
+    effect_ceiling = _package_mask(
+        _array(ceilings["effects"], "runtime_policy.ceilings.effects"),
+        PACKAGE_EFFECT_BITS,
+        "runtime_policy.ceilings.effects",
+    )
+    if set(ceilings["capabilities"]) != set(compiler_policy["authority"]["ceiling"]):
+        _fail(
+            "runtime_policy.ceilings.capabilities",
+            "must equal the externally delegated compiler-policy ceiling",
+        )
+    trusted_effect_ceiling = {
+        effect
+        for name in compiler_policy["authority"]["ceiling"]
+        for effect in trusted_capabilities[name]["effects"]
+    }
+    if set(ceilings["effects"]) != trusted_effect_ceiling:
+        _fail(
+            "runtime_policy.ceilings.effects",
+            "must equal the effects delegated by the typed capability ceiling",
+        )
+    for name, bits in (
+        ("max_static_insns", 32),
+        ("max_verified_insns", 32),
+        ("max_stack_depth", 32),
+        ("max_context_size", 32),
+        ("max_resources", 32),
+        ("max_map_bytes", 64),
+        ("max_call_bytes", 64),
+    ):
+        value = _integer(ceilings[name], f"runtime_policy.ceilings.{name}", 1)
+        if value >= 1 << bits:
+            _fail(f"runtime_policy.ceilings.{name}", f"must fit u{bits}")
+    if ceilings["max_resources"] != admission_wire.MAX_RESOURCES:
+        _fail("runtime_policy.ceilings.max_resources", "wire v1 requires exactly one")
+    if ceilings["max_context_size"] != contract["abi"]["context"]["size"]:
+        _fail(
+            "runtime_policy.ceilings.max_context_size",
+            "must equal the trusted ABI context size",
+        )
+
+    expected_kernel_abi = kernel_abi_hash(contract)
+    if root["kernel_abi_sha256"] != expected_kernel_abi:
+        _fail(
+            "runtime_policy.kernel_abi_sha256",
+            f"must equal the compiler-derived ABI hash {expected_kernel_abi}",
+        )
+    native = _object(root["native_bootstrap"], "runtime_policy.native_bootstrap")
+    _keys(
+        native,
+        "runtime_policy.native_bootstrap",
+        {
+            "enabled",
+            "contract_sha256",
+            "interface_sha256",
+            "schema_sha256",
+            "authority_sha256",
+        },
+    )
+    expected_native = {
+        "enabled": True,
+        "contract_sha256": content_hash(contract),
+        "interface_sha256": content_hash(_interface_view(contract)),
+        "schema_sha256": state_schema_hash(contract["abstract_state"]),
+        "authority_sha256": content_hash(contract["authority"]),
+    }
+    if native != expected_native:
+        _fail(
+            "runtime_policy.native_bootstrap",
+            "must equal the compiler-derived native bootstrap identity inputs",
+        )
+
+    generations = _array(
+        root["policy_generations"], "runtime_policy.policy_generations"
+    )
+    if not generations:
+        _fail("runtime_policy.policy_generations", "must not be empty")
+    generation_values: list[int] = []
+    for index, raw in enumerate(generations):
+        path = f"runtime_policy.policy_generations[{index}]"
+        item = _object(raw, path)
+        _keys(item, path, {"generation", "previous_generation"})
+        generation = _integer(item["generation"], f"{path}.generation", 1)
+        previous = _integer(item["previous_generation"], f"{path}.previous_generation")
+        if generation >= 1 << 64 or previous >= 1 << 64:
+            _fail(path, "generation values must fit u64")
+        expected_previous = generation_values[-1] if generation_values else 0
+        if previous != expected_previous:
+            _fail(
+                f"{path}.previous_generation",
+                f"must name the immediately preceding generation {expected_previous}",
+            )
+        if generation_values and generation <= generation_values[-1]:
+            _fail(f"{path}.generation", "must increase strictly")
+        generation_values.append(generation)
+
+    artifacts = _array(root["artifacts"], "runtime_policy.artifacts")
+    if not artifacts:
+        _fail("runtime_policy.artifacts", "must not be empty")
+    _unique(artifacts, "runtime_policy.artifacts", "id")
+    expected_artifact_inventory = (
+        {
+            "file-v1": ("compiler-provider", "file-v1"),
+            "file-v2": ("compiler-provider", "file-v2"),
+        }
+        if profile == "production"
+        else {
+            "recovery-e2": ("compiler-provider", "file-v2"),
+            "recovery-e3-fault": ("fault-test-provider", "file-v2"),
+            "recovery-e4": ("compiler-provider", "file-v2"),
+        }
+    )
+    artifact_by_id: dict[str, Mapping[str, Any]] = {}
+    compiler_provider_by_name = {
+        provider["name"]: provider for provider in compiler_policy["providers"]
+    }
+    for index, raw in enumerate(artifacts):
+        path = f"runtime_policy.artifacts[{index}]"
+        artifact = _object(raw, path)
+        kind = _string(artifact.get("kind"), f"{path}.kind")
+        if kind == "compiler-provider":
+            _keys(artifact, path, {"id", "kind", "provider"})
+            provider_name = _identifier(artifact["provider"], f"{path}.provider")
+            if provider_name not in compiler_provider_by_name:
+                _fail(f"{path}.provider", "is absent from the compiler policy")
+        elif kind == "fault-test-provider":
+            _keys(
+                artifact,
+                path,
+                {
+                    "id",
+                    "kind",
+                    "base_provider",
+                    "source",
+                    "source_sha256",
+                    "program_section",
+                    "program_symbol",
+                    "map_symbol",
+                    "dependencies",
+                    "expected_elf_sha256",
+                },
+            )
+            if profile != "fault-test":
+                _fail(path, "fault provider is forbidden outside the fault-test realm")
+            base_name = _identifier(
+                artifact["base_provider"], f"{path}.base_provider"
+            )
+            if base_name != "file-v2" or base_name not in compiler_provider_by_name:
+                _fail(f"{path}.base_provider", "fault artifact must derive from file-v2")
+            source = _safe_relative_path(
+                artifact["source"], f"{path}.source", (".c",)
+            )
+            if source != "components/file/file_v2_fault.bpf.c":
+                _fail(f"{path}.source", "must be the pinned E3 fault wrapper")
+            _validate_sha(artifact["source_sha256"], f"{path}.source_sha256")
+            _c_identifier(artifact["program_symbol"], f"{path}.program_symbol")
+            _c_identifier(artifact["map_symbol"], f"{path}.map_symbol")
+            if artifact["program_section"] != "syscall/ebpfos_file_v2_fault":
+                _fail(f"{path}.program_section", "fault program section mismatch")
+            if artifact["program_symbol"] != "ebpfos_file_v2_fault":
+                _fail(f"{path}.program_symbol", "fault program symbol mismatch")
+            if artifact["map_symbol"] != "ebpfos_file_v2_fault_state":
+                _fail(f"{path}.map_symbol", "fault map symbol mismatch")
+            dependencies = _array(artifact["dependencies"], f"{path}.dependencies")
+            base = compiler_provider_by_name[base_name]
+            expected_dependencies = set(base["dependencies"]) | {source}
+            actual_dependencies = {
+                _safe_relative_path(item, f"{path}.dependencies", (".c", ".h"))
+                for item in dependencies
+            }
+            if actual_dependencies != expected_dependencies or len(dependencies) != len(
+                actual_dependencies
+            ):
+                _fail(
+                    f"{path}.dependencies",
+                    "must equal the exact file-v2 plus fault-wrapper closure",
+                )
+            _validate_sha(
+                artifact["expected_elf_sha256"], f"{path}.expected_elf_sha256"
+            )
+        else:
+            _fail(f"{path}.kind", "must be compiler-provider or fault-test-provider")
+        identifier = _identifier(artifact["id"], f"{path}.id")
+        artifact_by_id[identifier] = artifact
+
+    actual_artifact_inventory = {
+        identifier: (
+            artifact["kind"],
+            artifact.get("provider", artifact.get("base_provider")),
+        )
+        for identifier, artifact in artifact_by_id.items()
+    }
+    if actual_artifact_inventory != expected_artifact_inventory:
+        _fail(
+            "runtime_policy.artifacts",
+            f"must equal the exact {profile} artifact inventory",
+        )
+
+    descriptors = _array(root["descriptors"], "runtime_policy.descriptors")
+    if not descriptors:
+        _fail("runtime_policy.descriptors", "must not be empty")
+    _unique(descriptors, "runtime_policy.descriptors", "id")
+    _unique(descriptors, "runtime_policy.descriptors", "transition_id")
+    descriptor_by_id: dict[str, Mapping[str, Any]] = {}
+    use_values: set[str] = set()
+    for index, raw in enumerate(descriptors):
+        path = f"runtime_policy.descriptors[{index}]"
+        descriptor = _object(raw, path)
+        _keys(
+            descriptor,
+            path,
+            {
+                "id",
+                "policy_generation",
+                "artifact",
+                "provider_type_id",
+                "transition_id",
+                "use",
+                "predecessor",
+                "capabilities",
+                "effects",
+                "map_init",
+            },
+        )
+        identifier = _identifier(descriptor["id"], f"{path}.id")
+        generation = _integer(
+            descriptor["policy_generation"], f"{path}.policy_generation", 1
+        )
+        if generation not in generation_values:
+            _fail(f"{path}.policy_generation", "does not name a policy record")
+        artifact_id = _identifier(descriptor["artifact"], f"{path}.artifact")
+        if artifact_id not in artifact_by_id:
+            _fail(f"{path}.artifact", "does not name an admitted artifact")
+        _integer(descriptor["provider_type_id"], f"{path}.provider_type_id", 1)
+        _integer(descriptor["transition_id"], f"{path}.transition_id", 1)
+        use = _string(descriptor["use"], f"{path}.use")
+        if use not in PACKAGE_USE_IDS:
+            _fail(f"{path}.use", "is not a fixed descriptor use")
+        if identifier != use:
+            _fail(f"{path}.id", "must equal the fixed descriptor use")
+        use_values.add(use)
+        predecessor = _object(descriptor["predecessor"], f"{path}.predecessor")
+        predecessor_kind = _string(
+            predecessor.get("kind"), f"{path}.predecessor.kind"
+        )
+        if predecessor_kind == "native-bootstrap":
+            _keys(predecessor, f"{path}.predecessor", {"kind"})
+        elif predecessor_kind == "descriptor":
+            _keys(predecessor, f"{path}.predecessor", {"kind", "descriptor"})
+            _identifier(
+                predecessor["descriptor"], f"{path}.predecessor.descriptor"
+            )
+        else:
+            _fail(f"{path}.predecessor.kind", "must be native-bootstrap or descriptor")
+        artifact = artifact_by_id[artifact_id]
+        provider = _runtime_artifact_provider(artifact, compiler_policy)
+        capabilities = _array(descriptor["capabilities"], f"{path}.capabilities")
+        capability_mask = _package_mask(
+            capabilities, PACKAGE_CAPABILITY_BITS, f"{path}.capabilities"
+        )
+        effects = _array(descriptor["effects"], f"{path}.effects")
+        effect_mask = _package_mask(effects, PACKAGE_EFFECT_BITS, f"{path}.effects")
+        if capability_mask & ~capability_ceiling or effect_mask & ~effect_ceiling:
+            _fail(path, "amplifies authority beyond the signed policy ceiling")
+        if set(capabilities) != set(provider["contract"]["capabilities"]):
+            _fail(f"{path}.capabilities", "must equal the trusted provider authority")
+        if set(effects) != set(provider["audit"]["derived_effects"]):
+            _fail(f"{path}.effects", "must equal the ELF-derived effect inventory")
+        budgets = provider["contract"]["budgets"]
+        map_spec = provider["contract"]["maps"][0]
+        canonical_map_bytes = admission_wire.array_canonical_bytes(
+            map_spec["value_size"], map_spec["max_entries"]
+        )
+        if (
+            provider["audit"]["max_static_instructions"]
+            > ceilings["max_static_insns"]
+            or budgets["max_instructions"] > ceilings["max_verified_insns"]
+            or budgets["max_stack_bytes"] > ceilings["max_stack_depth"]
+            or budgets["max_call_bytes"] > ceilings["max_call_bytes"]
+            or canonical_map_bytes > ceilings["max_map_bytes"]
+            or len(provider["contract"]["maps"]) > ceilings["max_resources"]
+        ):
+            _fail(path, "provider resource budget exceeds the typed policy ceiling")
+        map_init = _object(descriptor["map_init"], f"{path}.map_init")
+        _keys(map_init, f"{path}.map_init", {"format", "default_byte", "writes"})
+        if (
+            map_init["format"] != "array-value-slots-v1"
+            or map_init["default_byte"] != 0
+        ):
+            _fail(f"{path}.map_init", "must use the zero-default ARRAY v1 format")
+        writes = _array(map_init["writes"], f"{path}.map_init.writes")
+        for write_index, raw_write in enumerate(writes):
+            write_path = f"{path}.map_init.writes[{write_index}]"
+            write = _object(raw_write, write_path)
+            _keys(write, write_path, {"key", "offset", "data_hex"})
+            _integer(write["key"], f"{write_path}.key")
+            _integer(write["offset"], f"{write_path}.offset")
+            data_hex = _string(write["data_hex"], f"{write_path}.data_hex")
+            try:
+                data = bytes.fromhex(data_hex)
+            except ValueError as exc:
+                raise ContractError(f"{write_path}.data_hex: invalid hexadecimal") from exc
+            if not data or data_hex != data.hex():
+                _fail(f"{write_path}.data_hex", "must be non-empty lowercase byte hex")
+        descriptor_by_id[identifier] = descriptor
+
+    expected_uses = (
+        {"production-v1", "production-v2"}
+        if profile == "production"
+        else {"recovery-e2", "recovery-e3-fault", "recovery-e4"}
+    )
+    if use_values != expected_uses or len(descriptors) != len(expected_uses):
+        _fail(
+            "runtime_policy.descriptors",
+            f"{profile} inventory must contain exactly {sorted(expected_uses)}",
+        )
+    fault_artifacts = [
+        artifact
+        for artifact in artifacts
+        if artifact["kind"] == "fault-test-provider"
+    ]
+    if profile == "production" and fault_artifacts:
+        _fail("runtime_policy.artifacts", "production inventory contains a fault provider")
+    if profile == "fault-test" and len(fault_artifacts) != 1:
+        _fail("runtime_policy.artifacts", "fault-test inventory requires exactly one fault provider")
+
+    order = _runtime_descriptor_order(root)
+    for identifier in order:
+        descriptor = descriptor_by_id[identifier]
+        predecessor = descriptor["predecessor"]
+        if predecessor["kind"] == "descriptor":
+            previous = descriptor_by_id[predecessor["descriptor"]]
+            if previous["policy_generation"] > descriptor["policy_generation"]:
+                _fail(
+                    f"runtime_policy.descriptors.{identifier}.predecessor",
+                    "cannot name a future policy generation",
+                )
+
+    by_use = {descriptor["use"]: descriptor for descriptor in descriptors}
+    if profile == "production":
+        expected_bindings = {
+            "production-v1": ("file-v1", "compiler-provider", 1, 1, "file-v1"),
+            "production-v2": ("file-v2", "compiler-provider", 2, 2, "file-v2"),
+        }
+        if by_use["production-v1"]["predecessor"]["kind"] != "native-bootstrap":
+            _fail("runtime_policy.descriptors", "V1 must name native bootstrap")
+        if by_use["production-v2"]["predecessor"] != {
+            "kind": "descriptor",
+            "descriptor": by_use["production-v1"]["id"],
+        }:
+            _fail("runtime_policy.descriptors", "V2 must name the exact V1 descriptor")
+        if set(generation_values) != {1}:
+            _fail("runtime_policy.policy_generations", "production v1 requires genesis only")
+        if any(descriptor["map_init"]["writes"] for descriptor in descriptors):
+            _fail("runtime_policy.descriptors", "production V1/V2 maps must be all-zero")
+    else:
+        expected_bindings = {
+            "recovery-e2": (
+                "file-v2",
+                "compiler-provider",
+                2,
+                257,
+                "recovery-e2",
+            ),
+            "recovery-e3-fault": (
+                "file-v2",
+                "fault-test-provider",
+                3,
+                258,
+                "recovery-e3-fault",
+            ),
+            "recovery-e4": (
+                "file-v2",
+                "compiler-provider",
+                2,
+                259,
+                "recovery-e4",
+            ),
+        }
+        e2, e3, e4 = (
+            by_use["recovery-e2"],
+            by_use["recovery-e3-fault"],
+            by_use["recovery-e4"],
+        )
+        if e2["policy_generation"] != 1 or e2["predecessor"]["kind"] != "native-bootstrap":
+            _fail("runtime_policy.descriptors", "E2 must bootstrap under test generation 1")
+        if e3["policy_generation"] != 2 or e3["predecessor"] != {
+            "kind": "descriptor",
+            "descriptor": e2["id"],
+        }:
+            _fail("runtime_policy.descriptors", "E3 must bridge exact E2 into generation 2")
+        if e4["policy_generation"] != 2 or e4["predecessor"] != {
+            "kind": "descriptor",
+            "descriptor": e3["id"],
+        }:
+            _fail("runtime_policy.descriptors", "E4 must name exact E3 in generation 2")
+        e3_artifact = artifact_by_id[e3["artifact"]]
+        if e3_artifact["kind"] != "fault-test-provider":
+            _fail("runtime_policy.descriptors", "E3 must bind the isolated fault artifact")
+        expected_e3_write = {
+            "key": 32769,
+            "offset": 0,
+            "data_hex": "4246534f4346473301000000000000000100000000000000",
+        }
+        if e3["map_init"]["writes"] != [expected_e3_write]:
+            _fail(
+                "runtime_policy.descriptors.recovery-e3-fault.map_init",
+                "must contain the exact forensic magic/version/ordinal and zero remainder",
+            )
+        if e2["map_init"]["writes"] or e4["map_init"]["writes"]:
+            _fail("runtime_policy.descriptors", "E2 and E4 maps must be all-zero")
+        if generation_values != [1, 2]:
+            _fail("runtime_policy.policy_generations", "fault test requires generations 1 then 2")
+
+    for use, (
+        provider_name,
+        artifact_kind,
+        provider_type,
+        transition_id,
+        artifact_id,
+    ) in expected_bindings.items():
+        descriptor = by_use[use]
+        artifact = artifact_by_id[descriptor["artifact"]]
+        provider = _runtime_artifact_provider(artifact, compiler_policy)
+        if (
+            provider["name"] != provider_name
+            or artifact["kind"] != artifact_kind
+            or descriptor["artifact"] != artifact_id
+            or descriptor["provider_type_id"] != provider_type
+            or descriptor["transition_id"] != transition_id
+        ):
+            _fail(
+                f"runtime_policy.descriptors.{descriptor['id']}",
+                "artifact ID, provider kind/type, or transition ID does not match the fixed use",
+            )
+
+    return actual_digest
+
+
 def check_sources(
     contract: Mapping[str, Any],
     policy: Mapping[str, Any],
@@ -2080,6 +2965,800 @@ def generate_contract(
         raise
 
 
+def _write_binary(path: pathlib.Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with path.open("xb") as output:
+            output.write(data)
+    except FileExistsError as exc:
+        raise ContractError(f"package artifact already exists: {path}") from exc
+
+
+def _package_file_record(root: pathlib.Path, path: pathlib.Path) -> dict[str, Any]:
+    return {
+        "file": path.relative_to(root).as_posix(),
+        "sha256": elf_audit.sha256_file(path),
+        "size": path.stat().st_size,
+    }
+
+
+def _copy_fault_origin(
+    artifact: Mapping[str, Any],
+    source_root: pathlib.Path,
+    snapshot_root: pathlib.Path,
+) -> None:
+    source = _inside_root(
+        source_root,
+        artifact["source"],
+        f"runtime policy artifact {artifact['id']} source",
+    )
+    if not source.is_file():
+        _fail(f"runtime policy artifact {artifact['id']} source", "is missing")
+    try:
+        data = source.read_bytes()
+    except OSError as exc:
+        raise ContractError(f"cannot snapshot fault-test origin {source}: {exc}") from exc
+    actual_digest = "sha256:" + hashlib.sha256(data).hexdigest()
+    if actual_digest != artifact["source_sha256"]:
+        _fail(
+            f"runtime policy artifact {artifact['id']} source_sha256",
+            f"expected {artifact['source_sha256']}, got {actual_digest}",
+        )
+    destination = snapshot_root / artifact["source"]
+    if os.path.lexists(destination):
+        _fail(
+            f"runtime policy artifact {artifact['id']} source",
+            "overlaps an existing compiler-policy origin",
+        )
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    _write_binary(destination, data)
+    if elf_audit.sha256_file(destination) != artifact["source_sha256"]:
+        _fail(
+            f"runtime policy artifact {artifact['id']} source",
+            "private fault-test snapshot changed after materialization",
+        )
+
+
+def _build_runtime_artifacts(
+    runtime_policy: Mapping[str, Any],
+    contract: Mapping[str, Any],
+    compiler_policy: Mapping[str, Any],
+    source_root: pathlib.Path,
+    work_dir: pathlib.Path,
+    audits: Mapping[str, Mapping[str, Any]],
+    objects: Mapping[str, pathlib.Path],
+    snapshot_root: pathlib.Path,
+    *,
+    clang_override: str | None,
+    bpftool_override: str | None,
+) -> dict[str, dict[str, Any]]:
+    clang = elf_audit.resolve_pinned_tool(
+        compiler_policy["toolchain"]["clang"]["executable"],
+        compiler_policy["toolchain"]["clang"]["sha256"],
+        clang_override,
+    )
+    bpftool = elf_audit.resolve_pinned_tool(
+        compiler_policy["toolchain"]["bpftool"]["executable"],
+        compiler_policy["toolchain"]["bpftool"]["sha256"],
+        bpftool_override,
+    )
+    provider_by_name = {
+        provider["name"]: provider for provider in compiler_policy["providers"]
+    }
+    result: dict[str, dict[str, Any]] = {}
+    for artifact in sorted(runtime_policy["artifacts"], key=lambda item: item["id"]):
+        if artifact["kind"] == "compiler-provider":
+            name = artifact["provider"]
+            result[artifact["id"]] = {
+                "spec": copy.deepcopy(artifact),
+                "provider": provider_by_name[name],
+                "audit": copy.deepcopy(audits[name]),
+                "object_path": objects[name],
+            }
+            continue
+        _copy_fault_origin(artifact, source_root, snapshot_root)
+        base = provider_by_name[artifact["base_provider"]]
+        trusted = _audit_provider_policy(base)
+        trusted.update(
+            {
+                "id": 3,
+                "name": artifact["id"],
+                "source": artifact["source"],
+                "program": {
+                    "section": artifact["program_section"],
+                    "symbol": artifact["program_symbol"],
+                },
+            }
+        )
+        trusted["maps"][0]["symbol"] = artifact["map_symbol"]
+        object_path = elf_audit.build_bpf_object(
+            {**trusted, "dependencies": artifact["dependencies"]},
+            compiler_policy["toolchain"],
+            snapshot_root,
+            work_dir,
+            clang,
+        )
+        audit = elf_audit.audit_bpf_object(
+            object_path,
+            trusted,
+            contract["abi"]["context"],
+            bpftool,
+            snapshot_root,
+        )
+        if audit["elf_sha256"] != artifact["expected_elf_sha256"]:
+            _fail(
+                f"runtime policy artifact {artifact['id']} expected_elf_sha256",
+                "final fault-test ELF digest mismatch: "
+                f"expected {artifact['expected_elf_sha256']}, got {audit['elf_sha256']}",
+            )
+        result[artifact["id"]] = {
+            "spec": copy.deepcopy(artifact),
+            "provider": base,
+            "audit": audit,
+            "object_path": object_path,
+        }
+    return result
+
+
+def _build_policy_records(
+    runtime_policy: Mapping[str, Any], runtime_policy_digest: str
+) -> tuple[str, dict[int, dict[str, Any]]]:
+    identity = runtime_policy["identity"]
+    ceilings = runtime_policy["ceilings"]
+    realm_id = admission_wire.hex_bytes(identity["realm_id"], 16, "realm_id")
+    runtime_digest_bytes = admission_wire.digest_bytes(
+        runtime_policy_digest, "runtime_policy_sha256"
+    )
+    native = runtime_policy["native_bootstrap"]
+    native_digest = admission_wire.native_file_digest(
+        realm_id,
+        runtime_digest_bytes,
+        admission_wire.digest_bytes(
+            runtime_policy["kernel_abi_sha256"], "kernel_abi_sha256"
+        ),
+        admission_wire.digest_bytes(native["contract_sha256"], "native contract"),
+        admission_wire.digest_bytes(native["interface_sha256"], "native interface"),
+        admission_wire.digest_bytes(native["schema_sha256"], "native schema"),
+        admission_wire.digest_bytes(native["authority_sha256"], "native authority"),
+    )
+    capability_ceiling = _package_mask(
+        ceilings["capabilities"],
+        PACKAGE_CAPABILITY_BITS,
+        "runtime_policy.ceilings.capabilities",
+    )
+    effect_ceiling = _package_mask(
+        ceilings["effects"],
+        PACKAGE_EFFECT_BITS,
+        "runtime_policy.ceilings.effects",
+    )
+    flags = admission_wire.POLICY_FLAG_ALLOW_NATIVE_BOOTSTRAP
+    if identity["profile"] == "fault-test":
+        flags |= admission_wire.POLICY_FLAG_TEST_ONLY
+    previous_digest = b"\0" * 32
+    previous_digest_label: str | None = None
+    records: dict[int, dict[str, Any]] = {}
+    for generation in runtime_policy["policy_generations"]:
+        value = generation["generation"]
+        record = admission_wire.pack_policy_record(
+            {
+                "flags": flags,
+                "domain_mask": 1 << runtime_policy["registries"]["domain"]["bit"],
+                "realm_id": realm_id,
+                "generation": value,
+                "previous_record_digest": previous_digest,
+                "host_policy_sha256": runtime_digest_bytes,
+                "verifier_profile_mask": 1
+                << runtime_policy["registries"]["verifier_profile"]["bit"],
+                "capability_ceiling": capability_ceiling,
+                "effect_ceiling": effect_ceiling,
+                "max_static_insns": ceilings["max_static_insns"],
+                "max_verified_insns": ceilings["max_verified_insns"],
+                "max_stack_depth": ceilings["max_stack_depth"],
+                "max_context_size": ceilings["max_context_size"],
+                "max_resources": ceilings["max_resources"],
+                "max_map_bytes": ceilings["max_map_bytes"],
+                "max_call_bytes": ceilings["max_call_bytes"],
+                "kernel_abi_sha256": admission_wire.digest_bytes(
+                    runtime_policy["kernel_abi_sha256"], "kernel_abi_sha256"
+                ),
+                "native_bootstrap_sha256": admission_wire.digest_bytes(
+                    native_digest, "native_bootstrap_sha256"
+                ),
+            }
+        )
+        payload = admission_wire.policy_signing_payload(record)
+        record_digest = admission_wire.policy_record_digest(record)
+        records[value] = {
+            "bytes": record,
+            "payload": payload,
+            "record_digest": record_digest,
+            "previous_record_digest": previous_digest_label,
+        }
+        previous_digest = admission_wire.digest_bytes(
+            record_digest, "policy_record_digest"
+        )
+        previous_digest_label = record_digest
+    return native_digest, records
+
+
+def _materialize_package_objects(
+    stage: pathlib.Path, artifacts: Mapping[str, Mapping[str, Any]]
+) -> dict[str, dict[str, Any]]:
+    object_dir = stage / "objects"
+    object_dir.mkdir()
+    result: dict[str, dict[str, Any]] = {}
+    materialized: dict[str, pathlib.Path] = {}
+    for identifier, artifact in sorted(artifacts.items()):
+        audit = copy.deepcopy(artifact["audit"])
+        digest = audit["elf_sha256"]
+        filename = f"sha256-{digest[7:]}.bpf.o"
+        target = object_dir / filename
+        if digest not in materialized:
+            shutil.copyfile(artifact["object_path"], target)
+            if elf_audit.sha256_file(target) != digest:
+                _fail(f"runtime artifact {identifier}", "copied ELF digest changed")
+            materialized[digest] = target
+        result[identifier] = {
+            "id": identifier,
+            "kind": artifact["spec"]["kind"],
+            "provider": artifact["provider"]["name"],
+            "object": _package_file_record(stage, materialized[digest]),
+            "elf_audit": audit,
+        }
+    return result
+
+
+def _materialize_map_images(
+    stage: pathlib.Path,
+    runtime_policy: Mapping[str, Any],
+    artifacts: Mapping[str, Mapping[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    image_dir = stage / "maps"
+    image_dir.mkdir()
+    temporary_dir = stage / ".work" / "init-images"
+    temporary_dir.mkdir()
+    descriptor_images: dict[str, dict[str, Any]] = {}
+    unique_images: dict[str, dict[str, Any]] = {}
+    for descriptor in runtime_policy["descriptors"]:
+        artifact = artifacts[descriptor["artifact"]]
+        map_tuple = artifact["audit"]["maps"][0]
+        writes = [
+            {
+                "key": write["key"],
+                "offset": write["offset"],
+                "data": bytes.fromhex(write["data_hex"]),
+            }
+            for write in descriptor["map_init"]["writes"]
+        ]
+        temporary = temporary_dir / f"{descriptor['id']}.array.img"
+        try:
+            measured = admission_wire.write_array_image(
+                temporary,
+                map_tuple["value_size"],
+                map_tuple["max_entries"],
+                writes,
+            )
+        except admission_wire.WireError as exc:
+            raise ContractError(
+                f"runtime_policy.descriptors.{descriptor['id']}.map_init: {exc}"
+            ) from exc
+        expected_digest = PACKAGE_INITIAL_MAP_HASHES[descriptor["use"]]
+        if measured["sha256"] != expected_digest:
+            _fail(
+                f"runtime_policy.descriptors.{descriptor['id']}.map_init",
+                f"canonical image mismatch: expected {expected_digest}, got {measured['sha256']}",
+            )
+        target = image_dir / f"sha256-{measured['sha256'][7:]}.array.img"
+        if measured["sha256"] not in unique_images:
+            temporary.rename(target)
+            image_record = {
+                **_package_file_record(stage, target),
+                "format": "array-value-slots-v1",
+                "default_byte": 0,
+                "element_size": measured["element_size"],
+                "canonical_bytes": measured["canonical_bytes"],
+                "map_tuple": {
+                    key: map_tuple[key]
+                    for key in (
+                        "type_id",
+                        "key_size",
+                        "value_size",
+                        "max_entries",
+                    )
+                },
+            }
+            unique_images[measured["sha256"]] = image_record
+        else:
+            temporary.unlink()
+        descriptor_images[descriptor["id"]] = {
+            "image": copy.deepcopy(unique_images[measured["sha256"]]),
+            "init_spec": copy.deepcopy(descriptor["map_init"]),
+        }
+    return descriptor_images, [
+        unique_images[digest] for digest in sorted(unique_images)
+    ]
+
+
+def _build_component_descriptors(
+    stage: pathlib.Path,
+    runtime_policy: Mapping[str, Any],
+    runtime_policy_digest: str,
+    contract: Mapping[str, Any],
+    artifacts: Mapping[str, Mapping[str, Any]],
+    object_records: Mapping[str, Mapping[str, Any]],
+    descriptor_images: Mapping[str, Mapping[str, Any]],
+    policy_records: Mapping[int, Mapping[str, Any]],
+    native_digest: str,
+) -> list[dict[str, Any]]:
+    descriptor_dir = stage / "descriptors"
+    descriptor_dir.mkdir()
+    descriptors = {
+        descriptor["id"]: descriptor for descriptor in runtime_policy["descriptors"]
+    }
+    concrete_by_name = {
+        provider["name"]: provider for provider in contract["providers"]
+    }
+    result_by_id: dict[str, dict[str, Any]] = {}
+    realm_id = admission_wire.hex_bytes(
+        runtime_policy["identity"]["realm_id"], 16, "realm_id"
+    )
+    runtime_digest_bytes = admission_wire.digest_bytes(
+        runtime_policy_digest, "runtime_policy_sha256"
+    )
+    test_only = runtime_policy["identity"]["profile"] == "fault-test"
+    for identifier in _runtime_descriptor_order(runtime_policy):
+        spec = descriptors[identifier]
+        artifact = artifacts[spec["artifact"]]
+        provider_policy = artifact["provider"]
+        provider_contract = concrete_by_name[provider_policy["name"]]
+        audit = artifact["audit"]
+        map_tuple = audit["maps"][0]
+        image = descriptor_images[identifier]["image"]
+        generation = spec["policy_generation"]
+        policy_record = policy_records[generation]
+        predecessor = spec["predecessor"]
+        if predecessor["kind"] == "native-bootstrap":
+            predecessor_generation = generation
+            predecessor_policy_digest = policy_record["record_digest"]
+            predecessor_content_digest = native_digest
+        else:
+            previous = result_by_id[predecessor["descriptor"]]
+            predecessor_generation = previous["policy_generation"]
+            predecessor_policy_digest = previous["policy_record_digest"]
+            predecessor_content_digest = previous["content_digest"]
+        resource = {
+            "kind": admission_wire.RESOURCE_KIND_ARRAY_MAP,
+            "flags": (
+                admission_wire.RESOURCE_FLAG_FROZEN_BEFORE_LOAD
+                | admission_wire.RESOURCE_FLAG_EXCLUSIVE_PROGRAM_OWNER
+                | admission_wire.RESOURCE_FLAG_INITIAL_HASH_REQUIRED
+            ),
+            "map_type": map_tuple["type_id"],
+            "key_size": map_tuple["key_size"],
+            "value_size": map_tuple["value_size"],
+            "max_entries": map_tuple["max_entries"],
+            "map_flags": 0,
+            "map_extra": 0,
+            "logical_bytes": audit["logical_map_bytes"],
+            "canonical_bytes": image["canonical_bytes"],
+        }
+        fields = {
+            "flags": admission_wire.DESCRIPTOR_FLAG_TEST_ONLY if test_only else 0,
+            "domain": admission_wire.DOMAIN_FILE,
+            "use": PACKAGE_USE_IDS[spec["use"]],
+            "code_format": admission_wire.CODE_FORMAT_BPF_ELF,
+            "verifier_profile": admission_wire.VERIFIER_PROFILE_FILE_PROVIDER,
+            "realm_id": realm_id,
+            "policy_generation": generation,
+            "policy_record_digest": admission_wire.digest_bytes(
+                policy_record["record_digest"], "policy_record_digest"
+            ),
+            "host_policy_sha256": runtime_digest_bytes,
+            "component_id": _declared_integer(
+                contract["component"]["id"], "contract.component.id"
+            ).to_bytes(16, "little"),
+            "component_version": contract["component"]["version"],
+            "provider_type_id": spec["provider_type_id"],
+            "transition_id": spec["transition_id"],
+            "predecessor_policy_generation": predecessor_generation,
+            "predecessor_policy_digest": admission_wire.digest_bytes(
+                predecessor_policy_digest, "predecessor_policy_digest"
+            ),
+            "predecessor_content_digest": admission_wire.digest_bytes(
+                predecessor_content_digest, "predecessor_content_digest"
+            ),
+            "contract_sha256": admission_wire.digest_bytes(
+                content_hash(contract), "contract_sha256"
+            ),
+            "interface_sha256": admission_wire.digest_bytes(
+                content_hash(_interface_view(contract)), "interface_sha256"
+            ),
+            "authority_sha256": admission_wire.digest_bytes(
+                content_hash(contract["authority"]), "authority_sha256"
+            ),
+            "abstract_schema_sha256": admission_wire.digest_bytes(
+                state_schema_hash(contract["abstract_state"]),
+                "abstract_schema_sha256",
+            ),
+            "concrete_schema_sha256": admission_wire.digest_bytes(
+                provider_policy["contract"]["schema_hash"],
+                "concrete_schema_sha256",
+            ),
+            "attested_elf_sha256": admission_wire.digest_bytes(
+                audit["elf_sha256"], "attested_elf_sha256"
+            ),
+            "load_image_sha256": admission_wire.digest_bytes(
+                audit["load_image_sha256"], "load_image_sha256"
+            ),
+            "initial_map_sha256": admission_wire.digest_bytes(
+                image["sha256"], "initial_map_sha256"
+            ),
+            "abi_id": _declared_integer(contract["abi"]["id"], "contract.abi.id"),
+            "abi_version": contract["abi"]["version"],
+            "context_size": contract["abi"]["context"]["size"],
+            "runtime_schema_u64": _declared_integer(
+                provider_contract["concrete_state"]["runtime_schema_hash"],
+                "runtime schema u64",
+            ),
+            "capability_mask": _package_mask(
+                spec["capabilities"], PACKAGE_CAPABILITY_BITS, "capabilities"
+            ),
+            "effect_mask": _package_mask(
+                spec["effects"], PACKAGE_EFFECT_BITS, "effects"
+            ),
+            "prog_type": admission_wire.BPF_PROG_TYPE_SYSCALL,
+            "semantic_prog_flags": admission_wire.FILE_PROVIDER_SEMANTIC_FLAGS,
+            "exact_insn_count": audit["program"]["instructions"],
+            "max_verified_insns": runtime_policy["ceilings"]["max_verified_insns"],
+            "max_stack_depth": provider_policy["contract"]["budgets"][
+                "max_stack_bytes"
+            ],
+            "max_ctx_offset": contract["abi"]["context"]["size"],
+            "max_tail_calls": provider_policy["contract"]["budgets"][
+                "max_tail_calls"
+            ],
+            "max_call_bytes": provider_policy["contract"]["budgets"][
+                "max_call_bytes"
+            ],
+            "resource": resource,
+        }
+        try:
+            descriptor_bytes = admission_wire.pack_component_descriptor(fields)
+            signing_payload = admission_wire.admission_signing_payload(
+                descriptor_bytes
+            )
+            digest = admission_wire.content_digest(descriptor_bytes)
+        except admission_wire.WireError as exc:
+            raise ContractError(f"descriptor {identifier}: {exc}") from exc
+        descriptor_path = descriptor_dir / f"{identifier}.descriptor.bin"
+        payload_path = descriptor_dir / f"{identifier}.signing-payload.bin"
+        _write_binary(descriptor_path, descriptor_bytes)
+        _write_binary(payload_path, signing_payload)
+        result_by_id[identifier] = {
+            "id": identifier,
+            "use": spec["use"],
+            "use_id": PACKAGE_USE_IDS[spec["use"]],
+            "test_only": test_only,
+            "artifact": spec["artifact"],
+            "object": copy.deepcopy(object_records[spec["artifact"]]["object"]),
+            "policy_generation": generation,
+            "policy_record_digest": policy_record["record_digest"],
+            "predecessor": copy.deepcopy(predecessor),
+            "predecessor_policy_generation": predecessor_generation,
+            "predecessor_policy_digest": predecessor_policy_digest,
+            "predecessor_content_digest": predecessor_content_digest,
+            "provider_type_id": spec["provider_type_id"],
+            "transition_id": spec["transition_id"],
+            "capability_mask": fields["capability_mask"],
+            "effect_mask": fields["effect_mask"],
+            "attested_elf_sha256": audit["elf_sha256"],
+            "load_image_sha256": audit["load_image_sha256"],
+            "initial_map_sha256": image["sha256"],
+            "exact_insn_count": audit["program"]["instructions"],
+            "resource": resource,
+            "init_spec": copy.deepcopy(descriptor_images[identifier]["init_spec"]),
+            "map_image": copy.deepcopy(image),
+            "descriptor": _package_file_record(stage, descriptor_path),
+            "signing_payload": _package_file_record(stage, payload_path),
+            "content_digest": digest,
+        }
+    return [result_by_id[identifier] for identifier in _runtime_descriptor_order(runtime_policy)]
+
+
+def generate_runtime_package(
+    contract: Mapping[str, Any],
+    compiler_policy: Mapping[str, Any],
+    expected_compiler_policy_hash: str,
+    runtime_policy: Mapping[str, Any],
+    expected_runtime_policy_hash: str,
+    source_root: os.PathLike[str] | str,
+    output_dir: os.PathLike[str] | str,
+    *,
+    clang_override: str | None = None,
+    bpftool_override: str | None = None,
+) -> tuple[pathlib.Path, ...]:
+    runtime_policy_digest = validate_runtime_admission_policy(
+        runtime_policy,
+        expected_runtime_policy_hash,
+        contract,
+        compiler_policy,
+        expected_compiler_policy_hash,
+    )
+    destination = pathlib.Path(output_dir).absolute()
+    if os.path.lexists(destination):
+        raise ContractError(f"output directory already exists: {destination}")
+    parent = destination.parent
+    if not parent.is_dir():
+        raise ContractError(f"output parent must already exist: {parent}")
+    stage = pathlib.Path(tempfile.mkdtemp(prefix=f".{destination.name}.stage-", dir=parent))
+    try:
+        work_dir = stage / ".work"
+        compiler_policy_digest, audits, objects, snapshot_root = _perform_admission(
+            contract,
+            compiler_policy,
+            expected_compiler_policy_hash,
+            source_root,
+            work_dir,
+            clang_override=clang_override,
+            bpftool_override=bpftool_override,
+        )
+        runtime_artifacts = _build_runtime_artifacts(
+            runtime_policy,
+            contract,
+            compiler_policy,
+            pathlib.Path(source_root).resolve(),
+            work_dir,
+            audits,
+            objects,
+            snapshot_root,
+            clang_override=clang_override,
+            bpftool_override=bpftool_override,
+        )
+        object_records = _materialize_package_objects(stage, runtime_artifacts)
+        descriptor_images, image_records = _materialize_map_images(
+            stage, runtime_policy, runtime_artifacts
+        )
+        native_digest, policy_records = _build_policy_records(
+            runtime_policy, runtime_policy_digest
+        )
+        policy_dir = stage / "policies"
+        policy_dir.mkdir()
+        policy_manifest: list[dict[str, Any]] = []
+        signing_requests: list[dict[str, Any]] = []
+        for generation, bundle in sorted(policy_records.items()):
+            record_path = policy_dir / f"g{generation}.record.bin"
+            payload_path = policy_dir / f"g{generation}.signing-payload.bin"
+            _write_binary(record_path, bundle["bytes"])
+            _write_binary(payload_path, bundle["payload"])
+            record_entry = {
+                "generation": generation,
+                "previous_record_digest": bundle["previous_record_digest"],
+                "record_digest": bundle["record_digest"],
+                "record": _package_file_record(stage, record_path),
+                "signing_payload": _package_file_record(stage, payload_path),
+            }
+            policy_manifest.append(record_entry)
+            signing_requests.append(
+                {
+                    "kind": "policy-record",
+                    "id": f"policy-g{generation}",
+                    "signer_class": runtime_policy["identity"]["signer_class"],
+                    "root_bundle_id": runtime_policy["identity"]["root_bundle_id"],
+                    "signature_format": "pkcs7-detached-der",
+                    "payload": copy.deepcopy(record_entry["signing_payload"]),
+                    "detached_signature_file": f"signatures/policy-g{generation}.p7s",
+                    "max_signature_bytes": admission_wire.MAX_SIGNATURE_SIZE,
+                }
+            )
+
+        descriptor_records = _build_component_descriptors(
+            stage,
+            runtime_policy,
+            runtime_policy_digest,
+            contract,
+            runtime_artifacts,
+            object_records,
+            descriptor_images,
+            policy_records,
+            native_digest,
+        )
+        for descriptor in descriptor_records:
+            signing_requests.append(
+                {
+                    "kind": "component-descriptor",
+                    "id": descriptor["id"],
+                    "signer_class": runtime_policy["identity"]["signer_class"],
+                    "root_bundle_id": runtime_policy["identity"]["root_bundle_id"],
+                    "signature_format": "pkcs7-detached-der",
+                    "payload": copy.deepcopy(descriptor["signing_payload"]),
+                    "detached_signature_file": f"signatures/{descriptor['id']}.p7s",
+                    "max_signature_bytes": admission_wire.MAX_SIGNATURE_SIZE,
+                }
+            )
+
+        metadata_dir = stage / "metadata"
+        metadata_dir.mkdir()
+        contract_path = metadata_dir / "component-contract.json"
+        compiler_policy_path = metadata_dir / "compiler-policy.json"
+        runtime_policy_path = metadata_dir / "runtime-policy.json"
+        _write_json(contract_path, canonicalize_contract(contract))
+        _write_json(compiler_policy_path, canonicalize_contract(compiler_policy))
+        _write_json(runtime_policy_path, canonicalize_contract(runtime_policy))
+        wire_header = stage / "ebpfos-admission-v1.h"
+        wire_header.write_text(
+            admission_wire.render_c_header(), encoding="ascii", newline="\n"
+        )
+        signing_request_path = stage / "signing-request.json"
+        signing_request = {
+            "format_version": 1,
+            "artifact_kind": "external-signing-request",
+            "private_key_operations_permitted": False,
+            "profile": runtime_policy["identity"]["profile"],
+            "realm_id": runtime_policy["identity"]["realm_id"],
+            "requests": signing_requests,
+        }
+        _write_json(signing_request_path, signing_request)
+
+        trusted_files = []
+        for path in sorted(
+            (
+                list((stage / "objects").iterdir())
+                + list((stage / "maps").iterdir())
+                + list((stage / "policies").iterdir())
+                + list((stage / "descriptors").iterdir())
+                + list((stage / "metadata").iterdir())
+                + [wire_header]
+            ),
+            key=lambda item: os.fsencode(item.relative_to(stage).as_posix()),
+        ):
+            trusted_files.append(_package_file_record(stage, path))
+
+        identity = runtime_policy["identity"]
+        test_only = identity["profile"] == "fault-test"
+        manifest = {
+            "format_version": 1,
+            "artifact_kind": "kernel-admission-package-foundation",
+            "host_compiler_admission_complete": True,
+            "signing_complete": False,
+            "runtime_enrollment_complete": False,
+            "package_admissible": False,
+            "profile": identity["profile"],
+            "test_only": test_only,
+            "realm_id": identity["realm_id"],
+            "root_bundle_id": identity["root_bundle_id"],
+            "signer_class": identity["signer_class"],
+            "trust_anchors": {
+                "runtime_policy": {
+                    "id": identity["id"],
+                    "sha256": runtime_policy_digest,
+                    "source": _package_file_record(stage, runtime_policy_path),
+                },
+                "compiler_policy": {
+                    "id": compiler_policy["identity"]["id"],
+                    "sha256": compiler_policy_digest,
+                    "source": _package_file_record(stage, compiler_policy_path),
+                },
+                "contract_sha256": content_hash(contract),
+                "kernel_abi_sha256": runtime_policy["kernel_abi_sha256"],
+            },
+            "wire": {
+                "byte_order": "little-endian",
+                "policy_record_size": admission_wire.POLICY_RECORD_SIZE,
+                "component_descriptor_size": admission_wire.COMPONENT_DESC_SIZE,
+                "resource_descriptor_size": admission_wire.RESOURCE_DESC_SIZE,
+                "max_resources": admission_wire.MAX_RESOURCES,
+                "max_signature_bytes": admission_wire.MAX_SIGNATURE_SIZE,
+                "policy_magic_hex": admission_wire.POLICY_MAGIC.hex(),
+                "component_magic_hex": admission_wire.COMPONENT_MAGIC.hex(),
+            },
+            "typed_authority": copy.deepcopy(runtime_policy["registries"]),
+            "ceilings": copy.deepcopy(runtime_policy["ceilings"]),
+            "native_bootstrap_content_digest": native_digest,
+            "policies": policy_manifest,
+            "artifacts": [object_records[name] for name in sorted(object_records)],
+            "map_images": image_records,
+            "descriptors": descriptor_records,
+            "signatures": {
+                "status": "required-external",
+                "request_manifest": _package_file_record(stage, signing_request_path),
+                "requests": signing_requests,
+            },
+            "trusted_files": trusted_files,
+        }
+        manifest_path = stage / "package.manifest.json"
+        _write_json(manifest_path, manifest)
+        load_check = {
+            "format_version": 1,
+            "artifact_kind": "kernel-admission-load-check",
+            "profile": identity["profile"],
+            "test_only": test_only,
+            "realm_id": identity["realm_id"],
+            "package_manifest": _package_file_record(stage, manifest_path),
+            "signing_complete": False,
+            "runtime_enrollment_complete": False,
+            "package_admissible": False,
+            "fail_closed_reason": "detached signatures and kernel SEAL grants are absent",
+            "signer_assertions": [
+                "host runtime-policy SHA-256 and typed authority ceilings",
+                "contract, interface, authority, ABI, and full schema SHA-256 values",
+                "whole-ELF provenance SHA-256",
+                "predecessor transition and verifier/runtime budget ceilings",
+            ],
+            "kernel_recomputed": [
+                "policy record digest over eBPFOS-policy-v1\\0 plus exact 256 bytes",
+                "descriptor content digest over eBPFOS-content-v1\\0 plus exact 1024 bytes",
+                "full normalized BPF load-image SHA-256 with BPF_PSEUDO_MAP_FD and both immediates zero",
+                "exact program/map identity, tuple, frozen/exclusive lifecycle, and verifier profile",
+                "raw ARRAY initial-map SHA-256 over padded slots in ascending key order",
+                "capability/effect/resource subset of the active fixed policy record",
+            ],
+            "loader_sequence": [
+                "select exactly one production or fault-test package and trusted root bundle",
+                "verify all package hashes and detached policy/descriptor signatures",
+                "read each ELF once into a private immutable buffer",
+                "create the exact ARRAY map",
+                "stream every canonical map-image slot and reject short or extra bytes",
+                "freeze the exact map",
+                "load the exact object/program with its sole map relocation",
+                "seal the exact descriptor, program, and map into a one-shot admission grant",
+                "publish using only that grant",
+            ],
+            "production_test_separation": {
+                "profile": identity["profile"],
+                "signer_class": identity["signer_class"],
+                "root_bundle_id": identity["root_bundle_id"],
+                "fault_provider_present": any(
+                    artifact["kind"] == "fault-test-provider"
+                    for artifact in object_records.values()
+                ),
+                "cross_realm_artifacts_permitted": False,
+            },
+            "descriptors": [
+                {
+                    key: copy.deepcopy(descriptor[key])
+                    for key in (
+                        "id",
+                        "use",
+                        "policy_generation",
+                        "policy_record_digest",
+                        "predecessor_policy_generation",
+                        "predecessor_policy_digest",
+                        "predecessor_content_digest",
+                        "content_digest",
+                        "attested_elf_sha256",
+                        "load_image_sha256",
+                        "initial_map_sha256",
+                        "descriptor",
+                        "object",
+                        "map_image",
+                    )
+                }
+                for descriptor in descriptor_records
+            ],
+        }
+        load_check_path = stage / "package.load-check.json"
+        _write_json(load_check_path, load_check)
+        shutil.rmtree(work_dir)
+        output_relatives = sorted(
+            [
+                path.relative_to(stage)
+                for path in stage.rglob("*")
+                if path.is_file()
+            ],
+            key=lambda path: os.fsencode(path.as_posix()),
+        )
+        _publish_directory_no_replace(stage, destination)
+        return tuple(destination / path for path in output_relatives)
+    except (admission_wire.WireError, OSError) as exc:
+        shutil.rmtree(stage, ignore_errors=True)
+        if isinstance(exc, admission_wire.WireError):
+            raise ContractError(str(exc)) from exc
+        raise ContractError(f"package generation failed: {exc}") from exc
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
 def _parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -2102,6 +3781,14 @@ def _parse_args(argv: Sequence[str]) -> argparse.Namespace:
     generate_parser = subparsers.add_parser("generate", help="emit header and loader metadata")
     admission_arguments(generate_parser)
     generate_parser.add_argument("--output-dir", required=True)
+
+    package_parser = subparsers.add_parser(
+        "package", help="emit fixed Step-3 records, map images, and signing requests"
+    )
+    admission_arguments(package_parser)
+    package_parser.add_argument("--runtime-policy", required=True)
+    package_parser.add_argument("--expected-runtime-policy-hash", required=True)
+    package_parser.add_argument("--output-dir", required=True)
 
     check_parser = subparsers.add_parser("check-source", help="run complete source and ELF admission")
     admission_arguments(check_parser)
@@ -2142,6 +3829,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             for path in paths:
                 print(path)
+        elif args.command == "package":
+            policy = load_contract(args.policy)
+            runtime_policy = load_contract(args.runtime_policy)
+            paths = generate_runtime_package(
+                contract,
+                policy,
+                args.expected_policy_hash,
+                runtime_policy,
+                args.expected_runtime_policy_hash,
+                args.source_root,
+                args.output_dir,
+                clang_override=args.clang,
+                bpftool_override=args.bpftool,
+            )
+            for path in paths:
+                print(path)
         elif args.command == "check-source":
             policy = load_contract(args.policy)
             check_sources(
@@ -2154,7 +3857,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         else:  # pragma: no cover - argparse enforces this.
             raise AssertionError(args.command)
-    except (ContractError, elf_audit.ElfAuditError) as exc:
+    except (ContractError, admission_wire.WireError, elf_audit.ElfAuditError) as exc:
         print(f"component-gen: {exc}", file=sys.stderr)
         return 2
     return 0

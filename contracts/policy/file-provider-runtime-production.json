@@ -1,0 +1,87 @@
+{
+  "$schema": "contracts/schema/runtime-admission-policy.schema.json",
+  "format_version": 1,
+  "identity": {
+    "id": "file-provider-runtime-production",
+    "version": 1,
+    "profile": "production",
+    "realm_id": "11df03bf203375e4d74418d780c9764b",
+    "root_bundle_id": "file-provider-production-root-v1",
+    "signer_class": "production"
+  },
+  "compiler_policy": {
+    "id": "file-provider-production",
+    "sha256": "sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0"
+  },
+  "registries": {
+    "domain": {"id": 1, "name": "file", "bit": 1},
+    "verifier_profile": {"id": 1, "name": "file-provider", "bit": 1},
+    "capabilities": [
+      {"id": 1, "name": "file.read", "bit": 0, "effects": ["map.lookup", "object.read", "state.read"]},
+      {"id": 2, "name": "file.append", "bit": 1, "effects": ["map.lookup", "map.update", "object.write", "state.read", "state.write"]},
+      {"id": 3, "name": "file.migrate", "bit": 2, "effects": ["map.lookup", "map.update", "state.read", "state.write"]}
+    ],
+    "effects": [
+      {"id": 1, "name": "map.lookup", "bit": 0},
+      {"id": 2, "name": "map.update", "bit": 1},
+      {"id": 3, "name": "object.read", "bit": 2},
+      {"id": 4, "name": "object.write", "bit": 3},
+      {"id": 5, "name": "state.read", "bit": 4},
+      {"id": 6, "name": "state.write", "bit": 5}
+    ]
+  },
+  "ceilings": {
+    "domains": ["file"],
+    "verifier_profiles": ["file-provider"],
+    "capabilities": ["file.read", "file.append", "file.migrate"],
+    "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+    "max_static_insns": 4096,
+    "max_verified_insns": 1000000,
+    "max_stack_depth": 512,
+    "max_context_size": 1152,
+    "max_resources": 1,
+    "max_map_bytes": 34605120,
+    "max_call_bytes": 1024
+  },
+  "kernel_abi_sha256": "sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671",
+  "native_bootstrap": {
+    "enabled": true,
+    "contract_sha256": "sha256:0df62c2ed78798c9b40d12ddde992f608a2502c2d723198b8e20a46c5189a472",
+    "interface_sha256": "sha256:3d0babb8fb7351d8ceb433fac23fdc910fb866cbe38cb6e24065e3da4bf7b69a",
+    "schema_sha256": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999",
+    "authority_sha256": "sha256:156f5fea1b3ee5dba1fa08185b309a7f5e8307d84c1fae45068cc8df8d127393"
+  },
+  "policy_generations": [
+    {"generation": 1, "previous_generation": 0}
+  ],
+  "artifacts": [
+    {"id": "file-v1", "kind": "compiler-provider", "provider": "file-v1"},
+    {"id": "file-v2", "kind": "compiler-provider", "provider": "file-v2"}
+  ],
+  "descriptors": [
+    {
+      "id": "production-v1",
+      "policy_generation": 1,
+      "artifact": "file-v1",
+      "provider_type_id": 1,
+      "transition_id": 1,
+      "use": "production-v1",
+      "predecessor": {"kind": "native-bootstrap"},
+      "capabilities": ["file.read", "file.append", "file.migrate"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "map_init": {"format": "array-value-slots-v1", "default_byte": 0, "writes": []}
+    },
+    {
+      "id": "production-v2",
+      "policy_generation": 1,
+      "artifact": "file-v2",
+      "provider_type_id": 2,
+      "transition_id": 2,
+      "use": "production-v2",
+      "predecessor": {"kind": "descriptor", "descriptor": "production-v1"},
+      "capabilities": ["file.read", "file.append", "file.migrate"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "map_init": {"format": "array-value-slots-v1", "default_byte": 0, "writes": []}
+    }
+  ]
+}

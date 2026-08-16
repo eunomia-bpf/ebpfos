@@ -23,7 +23,7 @@ SPEC = ROOT / "contracts" / "file-provider.json"
 POLICY = ROOT / "contracts" / "policy" / "file-provider-admission.json"
 # This value models the operator/loader's out-of-band trust anchor.  Tests must
 # not silently derive it from a candidate policy.
-TRUSTED_POLICY_HASH = "sha256:e3b89623146b7ddc1468a31148d37c90d93b60aa470e8cd82f1959a06df30be9"
+TRUSTED_POLICY_HASH = "sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0"
 
 sys.path.insert(0, str(TOOL_DIR))
 module_spec = importlib.util.spec_from_file_location("ebpfos_component_gen", TOOL)
@@ -31,6 +31,24 @@ component_gen = importlib.util.module_from_spec(module_spec)
 assert module_spec.loader is not None
 module_spec.loader.exec_module(component_gen)
 import elf_audit  # noqa: E402  (loaded from TOOL_DIR above)
+import admission_wire  # noqa: E402
+
+
+RUNTIME_PRODUCTION_POLICY = (
+    ROOT / "contracts" / "policy" / "file-provider-runtime-production.json"
+)
+RUNTIME_FAULT_TEST_POLICY = (
+    ROOT / "contracts" / "policy" / "file-provider-runtime-fault-test.json"
+)
+RUNTIME_POLICY_SCHEMA = (
+    ROOT / "contracts" / "schema" / "runtime-admission-policy.schema.json"
+)
+TRUSTED_RUNTIME_PRODUCTION_HASH = (
+    "sha256:de9623876b692d4c5ba6675006785721eb36e7c9a6e6af5bb39d57fe5e2615b7"
+)
+TRUSTED_RUNTIME_FAULT_TEST_HASH = (
+    "sha256:26f7a267fdb672b65caab085bd2ae988a3962c7cc2abed8cfbd81f9d41057719"
+)
 
 
 class ComponentGeneratorTests(unittest.TestCase):
@@ -76,6 +94,8 @@ class ComponentGeneratorTests(unittest.TestCase):
                 ROOT / "contracts" / "schema" / "admission-policy.schema.json",
                 POLICY,
             ),
+            (RUNTIME_POLICY_SCHEMA, RUNTIME_PRODUCTION_POLICY),
+            (RUNTIME_POLICY_SCHEMA, RUNTIME_FAULT_TEST_POLICY),
         ]
         for schema_path, instance_path in pairs:
             with self.subTest(schema=schema_path.name):
@@ -701,6 +721,513 @@ class ComponentGeneratorTests(unittest.TestCase):
             path.write_text('{"format_version":1,"format_version":1}\n', encoding="utf-8")
             with self.assertRaisesRegex(component_gen.ContractError, "duplicate JSON key"):
                 component_gen.load_contract(path)
+
+
+class RuntimeAdmissionPackageTests(unittest.TestCase):
+    def setUp(self):
+        self.contract = component_gen.load_contract(SPEC)
+        self.compiler_policy = component_gen.load_contract(POLICY)
+        self.production = component_gen.load_contract(RUNTIME_PRODUCTION_POLICY)
+        self.fault_test = component_gen.load_contract(RUNTIME_FAULT_TEST_POLICY)
+
+    def validate_runtime(self, policy, digest):
+        return component_gen.validate_runtime_admission_policy(
+            policy,
+            digest,
+            self.contract,
+            self.compiler_policy,
+            TRUSTED_POLICY_HASH,
+        )
+
+    @staticmethod
+    def descriptor_fields():
+        digest = b"d" * 32
+        return {
+            "flags": 0,
+            "domain": admission_wire.DOMAIN_FILE,
+            "use": admission_wire.USE_PRODUCTION_V1,
+            "code_format": admission_wire.CODE_FORMAT_BPF_ELF,
+            "verifier_profile": admission_wire.VERIFIER_PROFILE_FILE_PROVIDER,
+            "realm_id": b"r" * 16,
+            "policy_generation": 1,
+            "policy_record_digest": digest,
+            "host_policy_sha256": digest,
+            "component_id": b"c" * 16,
+            "component_version": 1,
+            "provider_type_id": 1,
+            "transition_id": 1,
+            "predecessor_policy_generation": 1,
+            "predecessor_policy_digest": digest,
+            "predecessor_content_digest": digest,
+            "contract_sha256": digest,
+            "interface_sha256": digest,
+            "authority_sha256": digest,
+            "abstract_schema_sha256": digest,
+            "concrete_schema_sha256": digest,
+            "attested_elf_sha256": digest,
+            "load_image_sha256": digest,
+            "initial_map_sha256": digest,
+            "abi_id": 1,
+            "abi_version": 1,
+            "context_size": 1152,
+            "runtime_schema_u64": 1,
+            "capability_mask": 7,
+            "effect_mask": 63,
+            "prog_type": admission_wire.BPF_PROG_TYPE_SYSCALL,
+            "semantic_prog_flags": admission_wire.FILE_PROVIDER_SEMANTIC_FLAGS,
+            "exact_insn_count": 1,
+            "max_verified_insns": 1000000,
+            "max_stack_depth": 512,
+            "max_ctx_offset": 1152,
+            "max_tail_calls": 0,
+            "max_call_bytes": 1024,
+            "resource": {
+                "kind": admission_wire.RESOURCE_KIND_ARRAY_MAP,
+                "flags": 7,
+                "map_type": 2,
+                "key_size": 4,
+                "value_size": 256,
+                "max_entries": 2,
+                "map_flags": 0,
+                "map_extra": 0,
+                "logical_bytes": 520,
+                "canonical_bytes": 512,
+            },
+        }
+
+    def test_kernel_parity_load_image_digests_and_relocation_transform(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            work = pathlib.Path(temporary) / "work"
+            _, audits, objects, _ = component_gen._perform_admission(
+                self.contract,
+                self.compiler_policy,
+                TRUSTED_POLICY_HASH,
+                ROOT,
+                work,
+            )
+            expected = {
+                "file-v1": "sha256:33cd829c6aebfbc08f49e644e719ac7846288af47d2e0afb2b019ad980dcad8e",
+                "file-v2": "sha256:35519e526934c08088007184cd4f2e1566ec6c9bb3d0c4868faf35900de53837",
+            }
+            self.assertEqual(
+                {name: audit["load_image_sha256"] for name, audit in audits.items()},
+                expected,
+            )
+            provider = self.compiler_policy["providers"][0]
+            parsed = elf_audit.parse_elf(objects["file-v1"])
+            section = parsed["section_by_name"][provider["contract"]["program"]["section"]]
+            relocation = next(
+                item
+                for item in parsed["relocations"]
+                if item["target_index"] == section["index"]
+            )
+            image = elf_audit.normalized_load_image(
+                parsed, section, relocation["offset"]
+            )
+            first = struct.unpack_from("<BBhi", image, relocation["offset"])
+            second = struct.unpack_from("<BBhi", image, relocation["offset"] + 8)
+            self.assertEqual(first, (0x18, 0x11, 0, 0))
+            self.assertEqual(second, (0, 0, 0, 0))
+
+            mutant = dict(parsed)
+            data = bytearray(parsed["data"])
+            data[section["offset"] + relocation["offset"] + 1] = 0x21
+            mutant["data"] = bytes(data)
+            with self.assertRaisesRegex(
+                elf_audit.ElfAuditError, "canonical BPF ldimm64"
+            ):
+                elf_audit.normalized_load_image(
+                    mutant, section, relocation["offset"]
+                )
+
+    def test_fixed_little_endian_wire_sizes_offsets_domains_and_reserved_zero(self):
+        policy_fields = {
+            "flags": 3,
+            "domain_mask": 2,
+            "realm_id": b"r" * 16,
+            "generation": 0x0102030405060708,
+            "previous_record_digest": b"p" * 32,
+            "host_policy_sha256": b"h" * 32,
+            "verifier_profile_mask": 2,
+            "capability_ceiling": 7,
+            "effect_ceiling": 63,
+            "max_static_insns": 4096,
+            "max_verified_insns": 1000000,
+            "max_stack_depth": 512,
+            "max_context_size": 1152,
+            "max_resources": 1,
+            "max_map_bytes": 34736200,
+            "max_call_bytes": 1024,
+            "kernel_abi_sha256": b"k" * 32,
+            "native_bootstrap_sha256": b"n" * 32,
+        }
+        record = admission_wire.pack_policy_record(policy_fields)
+        descriptor = admission_wire.pack_component_descriptor(
+            self.descriptor_fields()
+        )
+        self.assertEqual(len(record), 256)
+        self.assertEqual(len(descriptor), 1024)
+        self.assertEqual(record[:8], b"EBPFPOL1")
+        self.assertEqual(descriptor[:8], b"EBPFDES1")
+        self.assertEqual(struct.unpack_from("<Q", record, 40)[0], 0x0102030405060708)
+        self.assertEqual(record[156:160], b"\0" * 4)
+        self.assertEqual(record[240:256], b"\0" * 16)
+        self.assertEqual(descriptor[672:], b"\0" * 352)
+        self.assertTrue(
+            admission_wire.policy_signing_payload(record).startswith(
+                b"eBPFOS-policy-v1\0"
+            )
+        )
+        self.assertTrue(
+            admission_wire.admission_signing_payload(descriptor).startswith(
+                b"eBPFOS-admission-v1\0"
+            )
+        )
+        self.assertNotEqual(
+            admission_wire.content_digest(descriptor),
+            admission_wire.sha256(
+                admission_wire.admission_signing_payload(descriptor)
+            ),
+        )
+        mutated = bytearray(descriptor)
+        mutated[672] = 1
+        with self.assertRaisesRegex(admission_wire.WireError, "reserved"):
+            admission_wire.validate_component_descriptor(mutated)
+
+    def test_generated_c_and_python_wire_offsets_are_identical(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            header = root / "ebpfos-admission-v1.h"
+            source = root / "parity.c"
+            output = root / "parity.o"
+            header.write_text(admission_wire.render_c_header(), encoding="ascii")
+            source.write_text(
+                '#include "ebpfos-admission-v1.h"\nint main(void) { return 0; }\n',
+                encoding="ascii",
+            )
+            result = subprocess.run(
+                [
+                    "cc",
+                    "-std=c11",
+                    "-Wall",
+                    "-Wextra",
+                    "-Werror",
+                    "-c",
+                    str(source),
+                    "-o",
+                    str(output),
+                ],
+                cwd=root,
+                text=True,
+                capture_output=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_canonical_array_images_match_kernel_hash_golden_values(self):
+        e3_config = bytes.fromhex(
+            "4246534f4346473301000000000000000100000000000000"
+        )
+        cases = [
+            ("v1", 256, 131073, [], 33554688, component_gen.PACKAGE_INITIAL_MAP_HASHES["production-v1"]),
+            ("v2", 1056, 32770, [], 34605120, component_gen.PACKAGE_INITIAL_MAP_HASHES["production-v2"]),
+            (
+                "e3",
+                1056,
+                32770,
+                [{"key": 32769, "offset": 0, "data": e3_config}],
+                34605120,
+                component_gen.PACKAGE_INITIAL_MAP_HASHES["recovery-e3-fault"],
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            for name, value_size, entries, writes, size, expected_hash in cases:
+                with self.subTest(name=name):
+                    path = root / f"{name}.img"
+                    result = admission_wire.write_array_image(
+                        path, value_size, entries, writes
+                    )
+                    self.assertEqual(result["canonical_bytes"], size)
+                    self.assertEqual(result["sha256"], expected_hash)
+                    self.assertEqual(path.stat().st_size, size)
+            with (root / "e3.img").open("rb") as image:
+                image.seek(32769 * 1056)
+                self.assertEqual(image.read(24), e3_config)
+                self.assertEqual(image.read(1056 - 24), b"\0" * (1056 - 24))
+
+            with self.assertRaisesRegex(admission_wire.WireError, "overlap"):
+                admission_wire.write_array_image(
+                    root / "overlap.img",
+                    8,
+                    1,
+                    [
+                        {"key": 0, "offset": 0, "data": b"aa"},
+                        {"key": 0, "offset": 1, "data": b"bb"},
+                    ],
+                )
+
+    def test_runtime_policy_external_pins_and_typed_semantics(self):
+        self.assertEqual(
+            component_gen.content_hash(self.production),
+            TRUSTED_RUNTIME_PRODUCTION_HASH,
+        )
+        self.assertEqual(
+            component_gen.content_hash(self.fault_test),
+            TRUSTED_RUNTIME_FAULT_TEST_HASH,
+        )
+        self.assertEqual(
+            self.validate_runtime(self.production, TRUSTED_RUNTIME_PRODUCTION_HASH),
+            TRUSTED_RUNTIME_PRODUCTION_HASH,
+        )
+        self.assertEqual(
+            self.validate_runtime(self.fault_test, TRUSTED_RUNTIME_FAULT_TEST_HASH),
+            TRUSTED_RUNTIME_FAULT_TEST_HASH,
+        )
+        with self.assertRaisesRegex(component_gen.ContractError, "external policy hash"):
+            self.validate_runtime(self.production, "sha256:" + "0" * 64)
+
+    def test_runtime_policy_rejects_semantic_authority_and_dag_mutants(self):
+        cases = []
+
+        capability = copy.deepcopy(self.production)
+        capability["registries"]["capabilities"][0]["effects"].append("map.update")
+        cases.append((capability, "effect semantics drift"))
+
+        effect_bit = copy.deepcopy(self.production)
+        effect_bit["registries"]["effects"][0]["bit"] = 6
+        cases.append((effect_bit, "effect id/bit"))
+
+        amplified = copy.deepcopy(self.production)
+        amplified["descriptors"][0]["effects"].append("dma")
+        cases.append((amplified, "fixed typed registry"))
+
+        cycle = copy.deepcopy(self.production)
+        cycle["descriptors"][0]["predecessor"] = {
+            "kind": "descriptor",
+            "descriptor": "production-v2",
+        }
+        cases.append((cycle, "cycle"))
+
+        future = copy.deepcopy(self.fault_test)
+        future["descriptors"][0]["policy_generation"] = 2
+        future["descriptors"][1]["policy_generation"] = 1
+        cases.append((future, "future policy generation"))
+
+        forensic = copy.deepcopy(self.fault_test)
+        forensic["descriptors"][1]["map_init"]["writes"][0]["data_hex"] = (
+            "00" * 24
+        )
+        cases.append((forensic, "exact forensic"))
+
+        production_fault = copy.deepcopy(self.production)
+        production_fault["artifacts"].append(
+            copy.deepcopy(self.fault_test["artifacts"][1])
+        )
+        cases.append((production_fault, "forbidden outside the fault-test realm"))
+
+        unused_artifact = copy.deepcopy(self.fault_test)
+        unused_artifact["artifacts"].append(
+            {"id": "unused-v1", "kind": "compiler-provider", "provider": "file-v1"}
+        )
+        cases.append((unused_artifact, "exact fault-test artifact inventory"))
+
+        swapped_artifacts = copy.deepcopy(self.fault_test)
+        swapped_artifacts["descriptors"][0]["artifact"] = "recovery-e4"
+        swapped_artifacts["descriptors"][2]["artifact"] = "recovery-e2"
+        cases.append((swapped_artifacts, "artifact ID.*fixed use"))
+
+        for mutant, message in cases:
+            with self.subTest(message=message), self.assertRaisesRegex(
+                component_gen.ContractError, message
+            ):
+                self.validate_runtime(mutant, component_gen.content_hash(mutant))
+
+    def test_package_generation_is_deterministic_separated_and_unsigned(self):
+        cases = [
+            (
+                "production",
+                self.production,
+                TRUSTED_RUNTIME_PRODUCTION_HASH,
+                2,
+                2,
+                False,
+            ),
+            (
+                "fault-test",
+                self.fault_test,
+                TRUSTED_RUNTIME_FAULT_TEST_HASH,
+                3,
+                2,
+                True,
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_path = pathlib.Path(temporary)
+            for label, runtime_policy, digest, descriptors, images, has_fault in cases:
+                with self.subTest(profile=label):
+                    first = temporary_path / f"{label}-first"
+                    second = temporary_path / f"{label}-second"
+                    component_gen.generate_runtime_package(
+                        self.contract,
+                        self.compiler_policy,
+                        TRUSTED_POLICY_HASH,
+                        runtime_policy,
+                        digest,
+                        ROOT,
+                        first,
+                    )
+                    component_gen.generate_runtime_package(
+                        self.contract,
+                        self.compiler_policy,
+                        TRUSTED_POLICY_HASH,
+                        runtime_policy,
+                        digest,
+                        ROOT,
+                        second,
+                    )
+                    first_files = sorted(
+                        path.relative_to(first)
+                        for path in first.rglob("*")
+                        if path.is_file()
+                    )
+                    second_files = sorted(
+                        path.relative_to(second)
+                        for path in second.rglob("*")
+                        if path.is_file()
+                    )
+                    self.assertEqual(first_files, second_files)
+                    for relative in first_files:
+                        self.assertEqual(
+                            elf_audit.sha256_file(first / relative),
+                            elf_audit.sha256_file(second / relative),
+                        )
+                    manifest = json.loads(
+                        (first / "package.manifest.json").read_text(encoding="utf-8")
+                    )
+                    load_check = json.loads(
+                        (first / "package.load-check.json").read_text(encoding="utf-8")
+                    )
+                    signing = json.loads(
+                        (first / "signing-request.json").read_text(encoding="utf-8")
+                    )
+                    self.assertEqual(len(manifest["descriptors"]), descriptors)
+                    self.assertEqual(len(manifest["map_images"]), images)
+                    self.assertEqual(manifest["test_only"], has_fault)
+                    self.assertFalse(manifest["signing_complete"])
+                    self.assertFalse(manifest["runtime_enrollment_complete"])
+                    self.assertFalse(manifest["package_admissible"])
+                    self.assertFalse(load_check["package_admissible"])
+                    self.assertEqual(
+                        load_check["production_test_separation"][
+                            "fault_provider_present"
+                        ],
+                        has_fault,
+                    )
+                    self.assertFalse(signing["private_key_operations_permitted"])
+                    self.assertEqual(
+                        len(signing["requests"]),
+                        len(manifest["policies"]) + descriptors,
+                    )
+                    forbidden = [
+                        path
+                        for path in first.rglob("*")
+                        if path.suffix in {".key", ".pem", ".p7s"}
+                    ]
+                    self.assertEqual(forbidden, [])
+                    previous_policy_digest = b"\0" * 32
+                    for policy in manifest["policies"]:
+                        record = first / policy["record"]["file"]
+                        payload = first / policy["signing_payload"]["file"]
+                        record_bytes = record.read_bytes()
+                        self.assertEqual(record.stat().st_size, 256)
+                        self.assertEqual(
+                            payload.read_bytes(),
+                            b"eBPFOS-policy-v1\0" + record_bytes,
+                        )
+                        self.assertEqual(
+                            admission_wire.policy_record_digest(record_bytes),
+                            policy["record_digest"],
+                        )
+                        self.assertEqual(record_bytes[48:80], previous_policy_digest)
+                        self.assertEqual(
+                            record_bytes[80:112],
+                            admission_wire.digest_bytes(digest),
+                        )
+                        previous_policy_digest = admission_wire.digest_bytes(
+                            policy["record_digest"]
+                        )
+                    for descriptor in manifest["descriptors"]:
+                        record = first / descriptor["descriptor"]["file"]
+                        payload = first / descriptor["signing_payload"]["file"]
+                        descriptor_bytes = record.read_bytes()
+                        self.assertEqual(record.stat().st_size, 1024)
+                        self.assertEqual(
+                            payload.read_bytes(),
+                            b"eBPFOS-admission-v1\0" + descriptor_bytes,
+                        )
+                        self.assertEqual(
+                            admission_wire.content_digest(descriptor_bytes),
+                            descriptor["content_digest"],
+                        )
+                        self.assertEqual(
+                            descriptor_bytes[432:464],
+                            admission_wire.digest_bytes(
+                                descriptor["load_image_sha256"]
+                            ),
+                        )
+                        self.assertEqual(
+                            descriptor_bytes[464:496],
+                            admission_wire.digest_bytes(
+                                descriptor["initial_map_sha256"]
+                            ),
+                        )
+                        self.assertEqual(
+                            descriptor["load_image_sha256"],
+                            next(
+                                artifact["elf_audit"]["load_image_sha256"]
+                                for artifact in manifest["artifacts"]
+                                if artifact["id"] == descriptor["artifact"]
+                            ),
+                        )
+
+    def test_package_failure_publishes_no_artifact(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            parent = pathlib.Path(temporary)
+            output = parent / "result"
+            with self.assertRaisesRegex(component_gen.ContractError, "external policy hash"):
+                component_gen.generate_runtime_package(
+                    self.contract,
+                    self.compiler_policy,
+                    TRUSTED_POLICY_HASH,
+                    self.production,
+                    "sha256:" + "0" * 64,
+                    ROOT,
+                    output,
+                )
+            self.assertFalse(os.path.lexists(output))
+            self.assertEqual(list(parent.glob(".result.stage-*")), [])
+
+    def test_fault_artifact_digest_failure_publishes_no_package(self):
+        mutant = copy.deepcopy(self.fault_test)
+        mutant["artifacts"][1]["expected_elf_sha256"] = "sha256:" + "0" * 64
+        mutant_digest = component_gen.content_hash(mutant)
+        with tempfile.TemporaryDirectory() as temporary:
+            parent = pathlib.Path(temporary)
+            output = parent / "result"
+            with self.assertRaisesRegex(
+                component_gen.ContractError, "fault-test ELF digest mismatch"
+            ):
+                component_gen.generate_runtime_package(
+                    self.contract,
+                    self.compiler_policy,
+                    TRUSTED_POLICY_HASH,
+                    mutant,
+                    mutant_digest,
+                    ROOT,
+                    output,
+                )
+            self.assertFalse(os.path.lexists(output))
+            self.assertEqual(list(parent.glob(".result.stage-*")), [])
 
 
 if __name__ == "__main__":

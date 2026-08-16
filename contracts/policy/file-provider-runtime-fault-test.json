@@ -1,0 +1,123 @@
+{
+  "$schema": "contracts/schema/runtime-admission-policy.schema.json",
+  "format_version": 1,
+  "identity": {
+    "id": "file-provider-runtime-fault-test",
+    "version": 1,
+    "profile": "fault-test",
+    "realm_id": "44306f2b7acc4442b4ea2e690c9e18d5",
+    "root_bundle_id": "file-provider-fault-test-root-v1",
+    "signer_class": "fault-test"
+  },
+  "compiler_policy": {
+    "id": "file-provider-production",
+    "sha256": "sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0"
+  },
+  "registries": {
+    "domain": {"id": 1, "name": "file", "bit": 1},
+    "verifier_profile": {"id": 1, "name": "file-provider", "bit": 1},
+    "capabilities": [
+      {"id": 1, "name": "file.read", "bit": 0, "effects": ["map.lookup", "object.read", "state.read"]},
+      {"id": 2, "name": "file.append", "bit": 1, "effects": ["map.lookup", "map.update", "object.write", "state.read", "state.write"]},
+      {"id": 3, "name": "file.migrate", "bit": 2, "effects": ["map.lookup", "map.update", "state.read", "state.write"]}
+    ],
+    "effects": [
+      {"id": 1, "name": "map.lookup", "bit": 0},
+      {"id": 2, "name": "map.update", "bit": 1},
+      {"id": 3, "name": "object.read", "bit": 2},
+      {"id": 4, "name": "object.write", "bit": 3},
+      {"id": 5, "name": "state.read", "bit": 4},
+      {"id": 6, "name": "state.write", "bit": 5}
+    ]
+  },
+  "ceilings": {
+    "domains": ["file"],
+    "verifier_profiles": ["file-provider"],
+    "capabilities": ["file.read", "file.append", "file.migrate"],
+    "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+    "max_static_insns": 4096,
+    "max_verified_insns": 1000000,
+    "max_stack_depth": 512,
+    "max_context_size": 1152,
+    "max_resources": 1,
+    "max_map_bytes": 34605120,
+    "max_call_bytes": 1024
+  },
+  "kernel_abi_sha256": "sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671",
+  "native_bootstrap": {
+    "enabled": true,
+    "contract_sha256": "sha256:0df62c2ed78798c9b40d12ddde992f608a2502c2d723198b8e20a46c5189a472",
+    "interface_sha256": "sha256:3d0babb8fb7351d8ceb433fac23fdc910fb866cbe38cb6e24065e3da4bf7b69a",
+    "schema_sha256": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999",
+    "authority_sha256": "sha256:156f5fea1b3ee5dba1fa08185b309a7f5e8307d84c1fae45068cc8df8d127393"
+  },
+  "policy_generations": [
+    {"generation": 1, "previous_generation": 0},
+    {"generation": 2, "previous_generation": 1}
+  ],
+  "artifacts": [
+    {"id": "recovery-e2", "kind": "compiler-provider", "provider": "file-v2"},
+    {
+      "id": "recovery-e3-fault",
+      "kind": "fault-test-provider",
+      "base_provider": "file-v2",
+      "source": "components/file/file_v2_fault.bpf.c",
+      "source_sha256": "sha256:f69fce6ae5e42ce736314c091924816a04339f4ae86d9d739445120f17df0bf0",
+      "program_section": "syscall/ebpfos_file_v2_fault",
+      "program_symbol": "ebpfos_file_v2_fault",
+      "map_symbol": "ebpfos_file_v2_fault_state",
+      "dependencies": [
+        "components/file/file_v2_fault.bpf.c",
+        "components/file/file_v2.bpf.c",
+        "components/file/file_v2.h",
+        "components/include/ebpfos_bpf.h"
+      ],
+      "expected_elf_sha256": "sha256:d35fb956deafac3fb2a9221f07a1681504ea1a6b9804a40fd0cb7f5e45381cad"
+    },
+    {"id": "recovery-e4", "kind": "compiler-provider", "provider": "file-v2"}
+  ],
+  "descriptors": [
+    {
+      "id": "recovery-e2",
+      "policy_generation": 1,
+      "artifact": "recovery-e2",
+      "provider_type_id": 2,
+      "transition_id": 257,
+      "use": "recovery-e2",
+      "predecessor": {"kind": "native-bootstrap"},
+      "capabilities": ["file.read", "file.append", "file.migrate"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "map_init": {"format": "array-value-slots-v1", "default_byte": 0, "writes": []}
+    },
+    {
+      "id": "recovery-e3-fault",
+      "policy_generation": 2,
+      "artifact": "recovery-e3-fault",
+      "provider_type_id": 3,
+      "transition_id": 258,
+      "use": "recovery-e3-fault",
+      "predecessor": {"kind": "descriptor", "descriptor": "recovery-e2"},
+      "capabilities": ["file.read", "file.append", "file.migrate"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "map_init": {
+        "format": "array-value-slots-v1",
+        "default_byte": 0,
+        "writes": [
+          {"key": 32769, "offset": 0, "data_hex": "4246534f4346473301000000000000000100000000000000"}
+        ]
+      }
+    },
+    {
+      "id": "recovery-e4",
+      "policy_generation": 2,
+      "artifact": "recovery-e4",
+      "provider_type_id": 2,
+      "transition_id": 259,
+      "use": "recovery-e4",
+      "predecessor": {"kind": "descriptor", "descriptor": "recovery-e3-fault"},
+      "capabilities": ["file.read", "file.append", "file.migrate"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "map_init": {"format": "array-value-slots-v1", "default_byte": 0, "writes": []}
+    }
+  ]
+}

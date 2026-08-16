@@ -58,13 +58,15 @@ This tool currently produces a **host admission package**, not completed kernel
 enrollment. The current runtime does not yet consume and enforce this package,
 so directly loading a hand-written ELF can bypass the host tool. The generated
 metadata therefore says `runtime_enrollment_complete: false`. The kernel
-enrollment path must independently canonicalize and hash the trusted policy,
-take `expected_elf_sha256` from that policy rather than trusting a package's
-self-reported digest, rehash the ELF, run the BPF verifier, enforce the remaining
-runtime budgets, and atomically bind component ID, contract hash, policy hash,
-ELF digest, and the loaded program identity. Until that path lands, the package
-is evidence for tests and the next loader stage, not a claim that arbitrary
-runtime loads are secured.
+enrollment path must verify the fixed policy and descriptor signatures against
+its dedicated trust root, recompute their domain-separated record/content
+digests, measure the normalized BPF load image and initial map inside the
+kernel, run the BPF verifier, enforce the remaining runtime budgets, and
+atomically bind those measurements to the exact program and map. Whole-ELF
+SHA-256 remains a signed host provenance assertion because the kernel never
+parses the ELF container. Until that path lands, the package is evidence for
+tests and the next loader stage, not a claim that arbitrary runtime loads are
+secured.
 
 The schema registry is checked as a bijection: one full schema SHA cannot name
 multiple runtime IDs, and one runtime ID cannot name different full schemas.
@@ -115,6 +117,146 @@ failure reported by the tool leaves no partial admission artifact. Existing
 paths, including symlinks, are never followed or overwritten. An uncatchable
 process or machine crash can leave a hidden `.stage-*` directory, but it never
 appears at the requested admission path and is not a valid package.
+
+## Step 3 fixed-record package foundation
+
+The original `generate` command remains the five-file host-admission boundary.
+The additional `package` command consumes that same mandatory real build and a
+second, independently pinned runtime policy. It emits the fixed records and
+canonical state images needed by kernel enrollment without performing any
+private-key operation:
+
+- [`file-provider-runtime-production.json`](../contracts/policy/file-provider-runtime-production.json)
+  contains only production V1/V2.
+- [`file-provider-runtime-fault-test.json`](../contracts/policy/file-provider-runtime-fault-test.json)
+  contains only the E2/E3/E4 recovery experiment under another realm/root.
+
+```text
+package.manifest.json
+package.load-check.json
+signing-request.json
+ebpfos-admission-v1.h
+metadata/{component-contract,compiler-policy,runtime-policy}.json
+objects/sha256-<whole-ELF>.bpf.o
+maps/sha256-<initial-state>.array.img
+policies/g<generation>.{record,signing-payload}.bin
+descriptors/<transition>.{descriptor,signing-payload}.bin
+```
+
+The policy record is exactly 256 bytes and the component descriptor exactly
+1024 bytes, with little-endian integers and zero reserved bytes. The generated
+C header asserts every field offset against the Python packer. Policy payloads
+are exactly `"eBPFOS-policy-v1\0" || record`; descriptor payloads are exactly
+`"eBPFOS-admission-v1\0" || descriptor`. The policy record digest hashes its
+signing payload. The deterministic predecessor identity instead hashes
+`"eBPFOS-content-v1\0" || descriptor`, so PKCS#7 encoding, file descriptors,
+and kernel-minted grant IDs cannot perturb the offline DAG. The 64-bit
+component ID is zero-extended into the 16-byte field in little-endian order.
+`kernel_abi_sha256` hashes one canonical view containing both the typed file
+call ABI and the complete fixed admission-wire sizes, offsets, magics, domain
+prefixes, flags, and enums. The Linux-UAPI source-check independently compiles
+all three wire layouts and their numeric constants from the hash-pinned v9
+header, so the Python packer, generated C view, and kernel UAPI cannot drift as
+three unrelated declarations.
+
+The signed numeric registries are fixed for this file profile. Domain and
+verifier-profile ID 1 occupy mask bit 1. Capability bits 0--2 are
+`file.read`, `file.append`, and `file.migrate`; effect bits 0--5 are
+`map.lookup`, `map.update`, `object.read`, `object.write`, `state.read`, and
+`state.write`. The runtime policy repeats each capability's effect semantics
+and component-gen requires exact equality with the externally pinned compiler
+policy. Descriptors must equal the ELF-derived effect inventory and be subsets
+of the fixed policy ceilings. The production DAG is native -> V1 -> V2. The
+fault-test DAG is native -> E2 under generation 1, then the exact signed bridge
+E2 -> E3 -> E4 under generation 2. Cycles, future predecessors, missing
+generations, duplicate transitions, or authority changes fail before output.
+
+The signed runtime packages use the exact table below, not nonzero/range
+placeholders.  The kernel hard-codes each use's profile, provider type,
+transition, runtime/full schema, component, ABI, capability, effect, and
+executable tuple.  It validates generation separately against the current
+signed policy and validates the predecessor's generation, policy digest, and
+content digest at claim and publication; generation is deliberately not an
+absolute per-use kernel constant, so a later signed production generation can
+bridge the same typed provider.  All five rows carry component ID
+`0x46494c4500000001` zero-extended to 16 bytes, component version 1, ABI ID
+`0x46494c4541424901`, ABI version 1, context and exclusive `max_ctx_offset`
+1152, capability mask `0x7`, and effect mask `0x3f`. The executable tuple is
+program type 31 with semantic flags `0x110`.
+
+| Wire use | Profile | Generation | Provider type | Transition | Runtime schema | Predecessor |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| 1, production V1 | production | 1 | 1 | 1 | `0xc63b53e891db458e` | native |
+| 2, production V2 | production | 1 | 2 | 2 | `0xeee4a07cb179aee4` | use 1 |
+| 3, recovery E2 | fault-test | 1 | 2 | `0x101` | `0xeee4a07cb179aee4` | native |
+| 4, recovery E3 | fault-test | 2 | 3 | `0x102` | `0xeee4a07cb179aee4` | use 3 |
+| 5, recovery E4 | fault-test | 2 | 2 | `0x103` | `0xeee4a07cb179aee4` | use 4 |
+
+Every fault-test row also carries the descriptor `TEST_ONLY` bit; no
+production row may carry it. E3 intentionally keeps V2's full concrete-state
+schema while using a distinct provider type and executable digest: its fault
+wrapper changes the test executable, not the state layout. The full V1 schema
+SHA-256 is `e20817b49ed142373257ef9b90e4141c292354237243a4a3737d41bbb5151474`;
+V2, E2, E3, and E4 use
+`4de66179de968df82e67828230135238eb0c0b72c3a80ea7fe726659a03cf41c`.
+
+Executable identity is not the whole-ELF provenance hash. Component-gen takes
+the exact audited program section and sole `R_BPF_64_64` map relocation,
+changes the first `ldimm64` register byte from `0x01` to `0x11`
+(`dst=r1, src=BPF_PSEUDO_MAP_FD`), and clears both 32-bit immediates. SHA-256 of
+all resulting instruction bytes is the kernel-parity load-image digest. The
+frozen V1 and V2 goldens are respectively
+`33cd829c6aebfbc08f49e644e719ac7846288af47d2e0afb2b019ad980dcad8e`
+and
+`35519e526934c08088007184cd4f2e1566ec6c9bb3d0c4868faf35900de53837`.
+
+Map initialization is also a generated artifact, not an unsigned loader
+convention. `array-value-slots-v1` means the raw padded ARRAY element slots in
+ascending key order, with an explicit zero default and bounded non-overlapping
+writes. Production V1 and V2 are all-zero. Test E2 and E4 share the all-zero V2
+image. E3 alone writes the three little-endian forensic configuration words
+(magic, version 1, foreground-write ordinal 1) at key 32769 and leaves every
+other byte zero. The full raw images are emitted, hash-addressed, and deduplicated.
+Their canonical digests are V1
+`661f7181a036c1076b491525eca3d006c9941939fa1db2eae873bce49a990a92`,
+zero V2
+`cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1`,
+and E3
+`4826c8ff2f14242f0068ec616b34f7825b47a7c51fff43f746349f128bbf37ef`.
+
+Production and fault-test runtime policies use different realm IDs, signer
+classes, root-bundle IDs, policy histories, package directories, and exact
+descriptor-use inventories. A production policy cannot mention the E3 source,
+artifact, use, or forensic initializer. E2/E4 use the exact component-gen V2
+object; E3 is compiled through the same pinned LLVM/BPF and ELF/BTF audit path
+from its separately hash-pinned wrapper. No `.key`, certificate, or `.p7s`
+file is generated. `signing-request.json` only names the exact payload and the
+future bounded detached-signature path for an external packaging stage.
+
+The loader-facing sequence is intentionally narrow: select exactly one realm
+package and trusted root; verify package hashes and detached signatures; read
+the named ELF once into a private immutable buffer; create the exact ARRAY;
+stream every byte of the named image; freeze the map; relocate and load the
+named program; then pass only the fixed descriptor, detached signature, exact
+program, and exact map to kernel SEAL. `max_ctx_offset` is the signed exclusive
+context bound (1152 for this ABI); the verifier must independently measure a
+subset. The manifests continue to state `signing_complete: false`,
+`package_admissible: false`, and `runtime_enrollment_complete: false` until an
+external signer and the kernel one-shot grant path complete those steps.
+
+Example (the two expected hashes are literal out-of-band pins, never derived
+from the candidate files inside a production invocation):
+
+```sh
+python3 tools/component-gen/component_gen.py package \
+  contracts/file-provider.json \
+  --policy contracts/policy/file-provider-admission.json \
+  --expected-policy-hash "$compiler_policy_pin" \
+  --runtime-policy contracts/policy/file-provider-runtime-production.json \
+  --expected-runtime-policy-hash "$runtime_policy_pin" \
+  --source-root "$repo" \
+  --output-dir "$new_private_package_dir"
+```
 
 ## Current real contract
 

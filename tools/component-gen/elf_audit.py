@@ -26,6 +26,7 @@ STB_GLOBAL = 1
 STT_OBJECT = 1
 STT_FUNC = 2
 BPF_CALL = 0x85
+BPF_PSEUDO_MAP_FD = 1
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_KFUNC_CALL = 2
 
@@ -204,6 +205,51 @@ def _slice(data: bytes, offset: int, size: int, context: str) -> bytes:
     if offset < 0 or size < 0 or offset > len(data) or size > len(data) - offset:
         _fail(f"out-of-range ELF data for {context}")
     return data[offset : offset + size]
+
+
+def normalized_load_image(
+    parsed: Mapping[str, Any], program: Mapping[str, Any], relocation_offset: int
+) -> bytes:
+    """Return the exact pre-resolution instruction image hashed by Linux.
+
+    The audited ELF contains a canonical ``ldimm64 r1, 0`` plus one
+    R_BPF_64_64 map relocation.  BPF_PROG_LOAD instead presents that pair as
+    ``src_reg=BPF_PSEUDO_MAP_FD`` with a userspace fd in the first immediate.
+    Linux's stable program identity preserves the pseudo source-register and
+    clears both fd-bearing immediates before hashing.  Keep this transform in
+    the ELF auditor so the digest is derived from the same section and sole
+    relocation that passed admission.
+    """
+    if relocation_offset % 8 or relocation_offset + 16 > program["size"]:
+        _fail("map relocation is not on a complete BPF ldimm64")
+    image = bytearray(
+        _slice(
+            parsed["data"],
+            program["offset"],
+            program["size"],
+            "program load image",
+        )
+    )
+    code, registers, branch_offset, immediate = struct.unpack_from(
+        "<BBhi", image, relocation_offset
+    )
+    second = struct.unpack_from("<BBhi", image, relocation_offset + 8)
+    if (code, registers, branch_offset, immediate) != (0x18, 0x01, 0, 0):
+        _fail("map relocation does not target canonical BPF ldimm64")
+    if second != (0, 0, 0, 0):
+        _fail("map relocation continuation is not canonical")
+    image[relocation_offset + 1] = (BPF_PSEUDO_MAP_FD << 4) | 1
+    struct.pack_into("<i", image, relocation_offset + 4, 0)
+    struct.pack_into("<i", image, relocation_offset + 12, 0)
+    return bytes(image)
+
+
+def load_image_sha256(
+    parsed: Mapping[str, Any], program: Mapping[str, Any], relocation_offset: int
+) -> str:
+    return "sha256:" + hashlib.sha256(
+        normalized_load_image(parsed, program, relocation_offset)
+    ).hexdigest()
 
 
 def parse_elf(path: os.PathLike[str] | str) -> dict[str, Any]:
@@ -644,6 +690,9 @@ def audit_bpf_object(
         _fail(f"{provider['name']}: instruction budget exceeded")
     return {
         "elf_sha256": sha256_file(object_path),
+        "load_image_sha256": load_image_sha256(
+            parsed, program, relocation_offset
+        ),
         "machine": "EM_BPF",
         "program": {
             "section": section_name,

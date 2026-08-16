@@ -6,15 +6,18 @@ temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-component-gen.XXXXXX")
 trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 
 export PYTHONDONTWRITEBYTECODE=1
-trusted_policy_hash='sha256:e3b89623146b7ddc1468a31148d37c90d93b60aa470e8cd82f1959a06df30be9'
+trusted_policy_hash='sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0'
 contract="$root/contracts/file-provider.json"
 policy="$root/contracts/policy/file-provider-admission.json"
 tool="$root/tools/component-gen/component_gen.py"
 
 python3 -m json.tool "$root/contracts/schema/component-contract.schema.json" >/dev/null
 python3 -m json.tool "$root/contracts/schema/admission-policy.schema.json" >/dev/null
+python3 -m json.tool "$root/contracts/schema/runtime-admission-policy.schema.json" >/dev/null
 python3 -m json.tool "$contract" >/dev/null
 python3 -m json.tool "$policy" >/dev/null
+python3 -m json.tool "$root/contracts/policy/file-provider-runtime-production.json" >/dev/null
+python3 -m json.tool "$root/contracts/policy/file-provider-runtime-fault-test.json" >/dev/null
 
 python3 "$tool" validate "$contract" \
     --policy "$policy" \
