@@ -3,7 +3,7 @@
 Timestamp: 2026-08-15T13:20:02-07:00
 Phase: BOOTSTRAP
 Current gate: EXPERIMENT real-file provider-chain implementation
-Status: mechanism passed; clean-tree reproduction pending
+Status: completed
 
 ## Recovery And Entry
 
@@ -170,8 +170,27 @@ policy/package enrollment remains future work.
 This result establishes the load-bearing mechanism for one real Linux-owned,
 append-only tmpfs object.  It does not establish arbitrary POSIX metadata,
 multiple coupled subsystem replacement, crash persistence, constant pause
-time, or whole-OS Linux extinction.  The run deliberately recorded dirty
-source and kernel state, so it is a mechanism preflight rather than the final
-clean-tree paper result.  After the superproject commits are published, the
-same canonical KVM command must be rebuilt from the clean commits and rerun
-with a fresh run ID before this step closes.
+time, or whole-OS Linux extinction.
+
+The required clean-tree reproduction completed at
+`results/stageb-clean-e3d0114-20260816T003504Z` after publishing the runtime
+and compiler commits.  The runner bound the run to superproject
+`e3d0114427e3797d53066331188f5212ea7835c4` and kernel
+`4c43e97e7d74d8ffd142ceba6ea9fd1f572a86af`, with both `dirty=false`.
+Its fresh artifacts were kernel image
+`36a285759e0c684b6217a9899188e59688cbd5ce49bb8e7a513a5df058eca206`,
+vmlinux `065c8d49ddff7a16b9993c954bb20b86b49cd78064d34efae2edc7d1a7557016`,
+and initramfs
+`3c80519fa1214f639d83ca3e533de3d8616e762c38da676c6511191aac161f7d`.
+The V2 and E3 ELF hashes remained byte-identical to the dirty-tree preflight.
+
+The clean run again completed all 16,384 BusyBox writes and all mandatory
+markers with empty stderr and no fatal kernel diagnostic.  A different real
+schedule admitted two E3 writes between marker publication and the admission
+fence: acquisition IDs ordered `1 < 3 < 161`, and committed, frozen, and
+replayed suffix lengths were all exactly two.  There were three E3 attempts
+(two commits plus one fault), one fault, no coalesced fault, and one successful
+same-invocation E4 retry.  This non-identical schedule strengthens the
+mechanism result without being represented as a repeated-trial performance
+matrix.  The next research node must expand from this single-object foundation
+to a coupled component graph and kernel-enforced package admission.
