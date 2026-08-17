@@ -20,7 +20,7 @@ services:
       com.agentsight.agent: codex
       com.agentsight.user: vscode
       com.agentsight.workspace: /workspaces/ebpfos
-      com.agentsight.codex-home: /home/vscode/.codex
+      com.agentsight.home: /home/vscode
     ports:
       - "127.0.0.1:${EBPFOS_AGENTSIGHT_PORT:-17395}:7395"
     volumes:
