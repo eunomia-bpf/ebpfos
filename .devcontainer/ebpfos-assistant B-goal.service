@@ -1,0 +1,20 @@
+[Unit]
+Description=eBPFOS persistent Codex research and implementation goal
+Documentation=https://github.com/eunomia-bpf/ebpfos
+After=network-online.target agentsight-bind.service
+Wants=network-online.target agentsight-bind.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/bash %h/workspace/ebpfos/.devcontainer/run-codex-goal.sh
+Restart=always
+RestartSec=30
+KillMode=control-group
+TimeoutStopSec=30
+UMask=0077
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=default.target
