@@ -38,15 +38,21 @@ foreground append, and a writer grant can never authorize a foreground read.
 
 1. Acquire and pin the writer edge before taking `op_lock`.
 2. Under `op_lock`, revalidate the graph, role identity, and equal frontiers.
-3. Execute the append once against the writer at sequence `f + 1`.
+3. Execute the append once against the writer at sequence `f + 1`.  The
+   writer's canonical commit is the append linearization point because the
+   provider map has no rollback operation.
 4. If the writer denies or faults before its canonical commit, return the
    error without changing the route or reader.
 5. If the writer commits, replay that exact sequence, cookie, offset, payload,
    and resulting size as a shadow migration operation through the reader
    binding.
-6. Validate the reader result, then atomically advance `fw`, `fr`, the route
-   frontier, visible size, counters, and userspace iterator.  Only this point
-   acknowledges the append.
+6. Advance `fw`, the route frontier, visible size, write counters, and the
+   userspace iterator exactly once.  A committed writer result is reported as
+   success even if the reader replay fails; returning an error would invite an
+   unsafe duplicate retry.
+7. If the reader result validates, advance `fr` to the same frontier and keep
+   the route open.  Otherwise close the route before releasing `op_lock` and
+   retain the exact writer-ahead frontier and pending delta for repair.
 
 The shadow replay is authorized by the reader descriptor's `file.migrate`
 capability, not by `file.append`; the graph still selects the writer for every
@@ -54,15 +60,15 @@ foreground append.
 
 ## Failure boundary
 
-A reader replay failure occurs after the private writer map may have committed
-but before the append is acknowledged.  This gate must fail closed: it records
-the writer-ahead frontier and exact pending delta, closes foreground
-acquisition, and never lets the stale reader serve data.  It must not silently
-fall back to E4 or replay the writer operation.
+A reader replay failure occurs after the private writer map has committed.
+This gate must fail closed: it records the writer-ahead frontier and exact
+pending delta, closes foreground acquisition, acknowledges that committed
+append exactly once, and never lets the stale reader serve data.  It must not
+silently fall back to E4 or replay the writer operation.
 
 The recovery sub-gate will rebuild the reader from the authoritative writer
 state, validate the complete image at `fw`, advance `fr`, and only then reopen
-the route and resolve the original append exactly once.  Until that recovery
+the route.  It never reruns the already acknowledged writer append.  Until that recovery
 path is proved, the happy-path dispatch commit may not claim reader-fault
 tolerance.
 
