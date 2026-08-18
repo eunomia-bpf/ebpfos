@@ -47,7 +47,7 @@ TRUSTED_RUNTIME_PRODUCTION_HASH = (
     "sha256:f441c65c5369df94ba5735ae6eadc51ad1cef57f612a6359ed69f147d0a40172"
 )
 TRUSTED_RUNTIME_FAULT_TEST_HASH = (
-    "sha256:b3494c4c2e31848703061db9fe6ba60faa3e89fdee3e70befd4c74e3efcfd8b2"
+    "sha256:015a8c953181f73cfe45164d71936dc7535d7f5e268eb4206775ba81f90f46ea"
 )
 
 
@@ -1036,6 +1036,34 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
         swapped_artifacts["descriptors"][2]["artifact"] = "recovery-e2"
         cases.append((swapped_artifacts, "artifact ID.*fixed use"))
 
+        reader_amplified = copy.deepcopy(self.fault_test)
+        next(
+            item
+            for item in reader_amplified["descriptors"]
+            if item["id"] == "split-reader"
+        )["capabilities"].append("file.append")
+        cases.append((reader_amplified, "fixed use authority"))
+
+        split_predecessor = copy.deepcopy(self.fault_test)
+        next(
+            item
+            for item in split_predecessor["descriptors"]
+            if item["id"] == "split-writer"
+        )["predecessor"]["descriptor"] = "recovery-e3-fault"
+        cases.append((split_predecessor, "split pair must share"))
+
+        split_transition = copy.deepcopy(self.fault_test)
+        next(
+            item
+            for item in split_transition["descriptors"]
+            if item["id"] == "split-writer"
+        )["transition_id"] += 1
+        cases.append((split_transition, "split pair must share"))
+
+        unrelated_duplicate = copy.deepcopy(self.fault_test)
+        unrelated_duplicate["descriptors"][0]["transition_id"] = 259
+        cases.append((unrelated_duplicate, "duplicated outside the split pair"))
+
         for mutant, message in cases:
             with self.subTest(message=message), self.assertRaisesRegex(
                 component_gen.ContractError, message
@@ -1056,7 +1084,7 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
                 "fault-test",
                 self.fault_test,
                 TRUSTED_RUNTIME_FAULT_TEST_HASH,
-                3,
+                5,
                 2,
                 True,
             ),

@@ -118,6 +118,30 @@
       "capabilities": ["file.read", "file.append", "file.migrate"],
       "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
       "map_init": {"format": "array-value-slots-v1", "default_byte": 0, "writes": []}
+    },
+    {
+      "id": "split-reader",
+      "policy_generation": 2,
+      "artifact": "recovery-e4",
+      "provider_type_id": 4,
+      "transition_id": 513,
+      "use": "split-reader",
+      "predecessor": {"kind": "descriptor", "descriptor": "recovery-e4"},
+      "capabilities": ["file.read", "file.migrate"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "map_init": {"format": "array-value-slots-v1", "default_byte": 0, "writes": []}
+    },
+    {
+      "id": "split-writer",
+      "policy_generation": 2,
+      "artifact": "recovery-e4",
+      "provider_type_id": 5,
+      "transition_id": 513,
+      "use": "split-writer",
+      "predecessor": {"kind": "descriptor", "descriptor": "recovery-e4"},
+      "capabilities": ["file.append", "file.migrate"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "map_init": {"format": "array-value-slots-v1", "default_byte": 0, "writes": []}
     }
   ]
 }

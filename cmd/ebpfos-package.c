@@ -32,6 +32,8 @@
 #define PACKAGE_SECTION_SIZE 128U
 #define PACKAGE_IO_SIZE 65536U
 #define BPF_MAP_TYPE_ARRAY_ID 2U
+#define PACKAGE_USE_SPLIT_READER 6U
+#define PACKAGE_USE_SPLIT_WRITER 7U
 
 static const unsigned char policy_domain[] = "eBPFOS-policy-v1";
 static const unsigned char admission_domain[] = "eBPFOS-admission-v1";
@@ -889,14 +891,19 @@ static int verify_inventory(struct ebpfos_package *package)
 	static const uint32_t production_uses[] = { 1, 2 };
 	static const char *const fault_ids[] = {
 		"recovery-e2", "recovery-e3-fault", "recovery-e4",
+		"split-reader", "split-writer",
 	};
 	static const char *const fault_artifacts[] = {
 		"recovery-e2", "recovery-e3-fault", "recovery-e4",
+		"recovery-e4", "recovery-e4",
 	};
-	static const uint32_t fault_uses[] = { 3, 4, 5 };
+	static const uint32_t fault_uses[] = {
+		3, 4, 5, PACKAGE_USE_SPLIT_READER, PACKAGE_USE_SPLIT_WRITER,
+	};
 	const char *const *ids;
 	const char *const *artifact_ids;
 	const uint32_t *uses;
+	size_t expected_artifact_count;
 	size_t expected_count;
 	size_t index;
 
@@ -904,7 +911,8 @@ static int verify_inventory(struct ebpfos_package *package)
 		ids = fault_ids;
 		artifact_ids = fault_artifacts;
 		uses = fault_uses;
-		expected_count = 3;
+		expected_count = 5;
+		expected_artifact_count = 3;
 		if (package->policy_count != 2 ||
 		    package->policies[0].generation != 1 ||
 		    package->policies[1].generation != 2)
@@ -914,12 +922,13 @@ static int verify_inventory(struct ebpfos_package *package)
 		artifact_ids = production_artifacts;
 		uses = production_uses;
 		expected_count = 2;
+		expected_artifact_count = 2;
 		if (package->policy_count != 1 ||
 		    package->policies[0].generation != 1)
 			return package_error("production policy inventory mismatch");
 	}
 	if (package->descriptor_count != expected_count ||
-	    package->artifact_count != expected_count ||
+	    package->artifact_count != expected_artifact_count ||
 	    package->signature_count != expected_count + package->policy_count)
 		return package_error("profile descriptor/signature inventory mismatch");
 	for (index = 0; index < expected_count; index++) {

@@ -58,7 +58,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "signer_class": "fault-test",
         "test_only": True,
         "runtime_policy_sha256": (
-            "sha256:b3494c4c2e31848703061db9fe6ba60faa3e89fdee3e70befd4c74e3efcfd8b2"
+            "sha256:015a8c953181f73cfe45164d71936dc7535d7f5e268eb4206775ba81f90f46ea"
         ),
         "requests": {
             "policy-g1": (
@@ -85,6 +85,16 @@ PROFILES: dict[str, dict[str, Any]] = {
                 "component-descriptor",
                 "descriptors/recovery-e4.signing-payload.bin",
                 "signatures/recovery-e4.p7s",
+            ),
+            "split-reader": (
+                "component-descriptor",
+                "descriptors/split-reader.signing-payload.bin",
+                "signatures/split-reader.p7s",
+            ),
+            "split-writer": (
+                "component-descriptor",
+                "descriptors/split-writer.signing-payload.bin",
+                "signatures/split-writer.p7s",
             ),
         },
     },

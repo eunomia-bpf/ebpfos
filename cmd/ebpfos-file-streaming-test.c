@@ -44,6 +44,9 @@
 #define EBPFOS_ADMISSION_ROOT "file-provider-fault-test-root-v1"
 #define EBPFOS_ADMISSION_KERNEL_ABI \
 	"sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671"
+#define EBPFOS_SPLIT_READER_USE 6U
+#define EBPFOS_SPLIT_WRITER_USE 7U
+#define EBPFOS_SPLIT_TRANSITION_ID 0x201ULL
 #else
 #define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
 #define EMPTY_CATCHUP_WITNESS 1U
@@ -1334,6 +1337,12 @@ int main(void)
 	struct ebpfos_admitted_component e4_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
+	struct ebpfos_admitted_component split_reader_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component split_writer_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
 	struct ebpfos_ioc_policy_status policy_g1;
 	struct ebpfos_ioc_policy_status policy_g2;
 	struct ebpfos_ioc_file_admission_status native_admission;
@@ -1344,6 +1353,8 @@ int main(void)
 	struct ebpfos_ioc_admission_info e2_info;
 	struct ebpfos_ioc_admission_info e3_info;
 	struct ebpfos_ioc_admission_info e4_info;
+	struct ebpfos_ioc_admission_info split_reader_info;
+	struct ebpfos_ioc_admission_info split_writer_info;
 #endif
 	struct ebpfos_ioc_file_recovery_retire recovery_retire = {
 		.file_fd = -1,
@@ -2082,11 +2093,57 @@ int main(void)
 					  "recovery-e3-fault", &e3_component) ||
 	    ebpfos_package_seal_component(admission_package, control,
 					  "recovery-e4", &e4_component) ||
+	    ebpfos_package_seal_component(admission_package, control,
+					  "split-reader", &split_reader_component) ||
+	    ebpfos_package_seal_component(admission_package, control,
+					  "split-writer", &split_writer_component) ||
 	    admitted_component_status(control, &e3_component,
 				      EBPFOS_ADMISSION_FRESH, 2, &e3_info) ||
 	    admitted_component_status(control, &e4_component,
-				      EBPFOS_ADMISSION_FRESH, 2, &e4_info)) {
-		perror("seal signed E3/E4 components");
+				      EBPFOS_ADMISSION_FRESH, 2, &e4_info) ||
+	    admitted_component_status(control, &split_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &split_reader_info) ||
+	    admitted_component_status(control, &split_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &split_writer_info)) {
+		perror("seal signed E3/E4 and split-pair components");
+		goto out;
+	}
+	if (le32toh(split_reader_info.descriptor.use) !=
+			EBPFOS_SPLIT_READER_USE ||
+	    le32toh(split_writer_info.descriptor.use) !=
+			EBPFOS_SPLIT_WRITER_USE ||
+	    le64toh(split_reader_info.descriptor.provider_type_id) != 4 ||
+	    le64toh(split_writer_info.descriptor.provider_type_id) != 5 ||
+	    le64toh(split_reader_info.descriptor.transition_id) !=
+			EBPFOS_SPLIT_TRANSITION_ID ||
+	    le64toh(split_writer_info.descriptor.transition_id) !=
+			EBPFOS_SPLIT_TRANSITION_ID ||
+	    le64toh(split_reader_info.descriptor.capability_mask) !=
+			(EBPFOS_CAP_FILE_READ | EBPFOS_CAP_FILE_MIGRATE) ||
+	    le64toh(split_writer_info.descriptor.capability_mask) !=
+			(EBPFOS_CAP_FILE_APPEND | EBPFOS_CAP_FILE_MIGRATE) ||
+	    le64toh(split_reader_info.descriptor.effect_mask) !=
+			EBPFOS_EFFECT_FILE_PROVIDER_ALL ||
+	    le64toh(split_writer_info.descriptor.effect_mask) !=
+			EBPFOS_EFFECT_FILE_PROVIDER_ALL ||
+	    le64toh(split_reader_info.descriptor.predecessor_policy_generation) !=
+			2 ||
+	    le64toh(split_writer_info.descriptor.predecessor_policy_generation) !=
+			2 ||
+	    memcmp(split_reader_info.descriptor.predecessor_policy_digest,
+		   e4_info.descriptor.policy_record_digest, 32) ||
+	    memcmp(split_writer_info.descriptor.predecessor_policy_digest,
+		   e4_info.descriptor.policy_record_digest, 32) ||
+	    memcmp(split_reader_info.descriptor.predecessor_content_digest,
+		   e4_component.content_digest, 32) ||
+	    memcmp(split_writer_info.descriptor.predecessor_content_digest,
+		   e4_component.content_digest, 32) ||
+	    split_reader_component.grant_id == split_writer_component.grant_id ||
+	    !memcmp(split_reader_component.content_digest,
+		    split_writer_component.content_digest, 32)) {
+		fprintf(stderr, "signed split-pair descriptor oracle mismatch\n");
 		goto out;
 	}
 	e3_map_fd = e3_component.map_fd;
@@ -2658,6 +2715,16 @@ int main(void)
 	       (unsigned long long)digest_bytes(observed, expected_size),
 	       (unsigned long long)after.native_backing_size);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
+	printf("EBPFOS_SPLIT_PAIR_SEAL_PASS reader_grant=%llu writer_grant=%llu transition=%llu capabilities=%llu,%llu predecessor=e4 states=%u,%u\n",
+	       (unsigned long long)split_reader_component.grant_id,
+	       (unsigned long long)split_writer_component.grant_id,
+	       (unsigned long long)EBPFOS_SPLIT_TRANSITION_ID,
+	       (unsigned long long)
+		le64toh(split_reader_info.descriptor.capability_mask),
+	       (unsigned long long)
+		le64toh(split_writer_info.descriptor.capability_mask),
+	       split_reader_info.admission_state,
+	       split_writer_info.admission_state);
 	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
 	       (unsigned long long)policy_g1.generation,
 	       (unsigned long long)policy_g2.generation,
@@ -2757,6 +2824,8 @@ out:
 	if (e4_map_fd >= 0)
 		close(e4_map_fd);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
+	ebpfos_admitted_component_close(&split_writer_component);
+	ebpfos_admitted_component_close(&split_reader_component);
 	ebpfos_admitted_component_close(&e4_component);
 	ebpfos_admitted_component_close(&e3_component);
 	ebpfos_admitted_component_close(&e2_component);

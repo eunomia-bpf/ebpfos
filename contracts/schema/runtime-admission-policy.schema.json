@@ -272,7 +272,17 @@
         "artifact": {"$ref": "#/$defs/identifier"},
         "provider_type_id": {"$ref": "#/$defs/u64positive"},
         "transition_id": {"$ref": "#/$defs/u64positive"},
-        "use": {"enum": ["production-v1", "production-v2", "recovery-e2", "recovery-e3-fault", "recovery-e4"]},
+        "use": {
+          "enum": [
+            "production-v1",
+            "production-v2",
+            "recovery-e2",
+            "recovery-e3-fault",
+            "recovery-e4",
+            "split-reader",
+            "split-writer"
+          ]
+        },
         "predecessor": {"$ref": "#/$defs/predecessor"},
         "capabilities": {"$ref": "#/$defs/nonemptyNames"},
         "effects": {"$ref": "#/$defs/nonemptyNames"},

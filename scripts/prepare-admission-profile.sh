@@ -20,7 +20,7 @@ case "$PROFILE" in
 		;;
 	fault-test)
 		RUNTIME_POLICY="$ROOT/contracts/policy/file-provider-runtime-fault-test.json"
-		RUNTIME_POLICY_SHA256=sha256:b3494c4c2e31848703061db9fe6ba60faa3e89fdee3e70befd4c74e3efcfd8b2
+		RUNTIME_POLICY_SHA256=sha256:015a8c953181f73cfe45164d71936dc7535d7f5e268eb4206775ba81f90f46ea
 		OTHER_PROFILE=production
 		;;
 	*)
