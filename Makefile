@@ -13,7 +13,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -41,6 +41,9 @@ initramfs: bpf-components
 kvm-test: initramfs
 	@KERNEL_OUT="$(KERNEL_OUT)" RUN_ID="$(RUN_ID)" RESULTS="$(RESULTS)" \
 		./scripts/run-qemu.sh "$(KERNEL)" "$(INITRAMFS)" kvm
+
+file-graph-check:
+	@./tests/file-graph/check.sh
 
 formal-setup:
 	@mkdir -p "$(dir $(TLA_TOOLS))"
