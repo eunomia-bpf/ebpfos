@@ -2713,10 +2713,6 @@ int main(void)
 	       (unsigned long long)recovery.retry_sequence,
 	       fault_commit_offset, recovery.retry_result, e3_size, expected_size,
 	       (unsigned long long)digest_bytes(observed, expected_size));
-	printf("EBPFOS_RECOVERY_RETIRE_PASS recovery=%llu provider=%llu epoch=%llu evidence=ENOENT post_retire_read=%u native_body_delta=0\n",
-	       (unsigned long long)recovery_retire.recovery_id,
-	       (unsigned long long)retired_status.provider_id,
-	       (unsigned long long)retired_status.epoch, RECORD_SIZE);
 	failed = 0;
 out:
 	if (!feeders_finished)
@@ -2774,5 +2770,10 @@ out:
 	free(observed);
 	free(e2_base_bytes);
 	free(prefix);
+	if (!failed)
+		printf("EBPFOS_RECOVERY_RETIRE_PASS recovery=%llu provider=%llu epoch=%llu evidence=ENOENT post_retire_read=%u native_body_delta=0\n",
+		       (unsigned long long)recovery_retire.recovery_id,
+		       (unsigned long long)retired_status.provider_id,
+		       (unsigned long long)retired_status.epoch, RECORD_SIZE);
 	return failed;
 }
