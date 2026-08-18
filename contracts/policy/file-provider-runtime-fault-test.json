@@ -11,7 +11,7 @@
   },
   "compiler_policy": {
     "id": "file-provider-production",
-    "sha256": "sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0"
+    "sha256": "sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984"
   },
   "registries": {
     "domain": {"id": 1, "name": "file", "bit": 1},
@@ -72,7 +72,7 @@
         "components/file/file_v2.h",
         "components/include/ebpfos_bpf.h"
       ],
-      "expected_elf_sha256": "sha256:d35fb956deafac3fb2a9221f07a1681504ea1a6b9804a40fd0cb7f5e45381cad"
+      "expected_elf_sha256": "sha256:b7372de0bcb9e291f304c038ee2a12cbaa0b957319aec62e5cf3e0a4497bfb21"
     },
     {"id": "recovery-e4", "kind": "compiler-provider", "provider": "file-v2"}
   ],

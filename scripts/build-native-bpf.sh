@@ -98,7 +98,7 @@ audit_fault_delay()
 {
 	fault_object=$1
 	fault_section=$2
-	fault_iterations=16384
+	fault_iterations=8192
 	fault_verifier_reserve=700000
 	fault_verifier_limit=1000000
 	fault_disasm=$("$LLVM_OBJDUMP" --no-show-raw-insn \
@@ -111,15 +111,15 @@ audit_fault_delay()
 		exit 2
 	}
 	fault_loop_branches=$(printf '%s\n' "$fault_disasm" |
-		awk '$0 ~ /!= 0x4000 goto -0x[0-9a-f]+/ { count++ } END { print count + 0 }')
+		awk '$0 ~ /!= 0x2000 goto -0x[0-9a-f]+/ { count++ } END { print count + 0 }')
 	test "$fault_loop_branches" -eq 1 || {
-		echo "$fault_object must retain one 16384-iteration delay back edge" >&2
+		echo "$fault_object must retain one 8192-iteration delay back edge" >&2
 		exit 2
 	}
 	fault_branch_pc=$(printf '%s\n' "$fault_disasm" |
-		awk '$0 ~ /!= 0x4000 goto -0x[0-9a-f]+/ { sub(":", "", $1); print $1 }')
+		awk '$0 ~ /!= 0x2000 goto -0x[0-9a-f]+/ { sub(":", "", $1); print $1 }')
 	fault_back_offset=$(printf '%s\n' "$fault_disasm" |
-		awk '$0 ~ /!= 0x4000 goto -0x[0-9a-f]+/ { sub("-", "", $7); print $7 }')
+		awk '$0 ~ /!= 0x2000 goto -0x[0-9a-f]+/ { sub("-", "", $7); print $7 }')
 	case "$fault_branch_pc:$fault_back_offset" in
 		*[!0-9:xa-f]*|:*|*:) echo "$fault_object has an unparseable delay back edge" >&2; exit 2 ;;
 	esac

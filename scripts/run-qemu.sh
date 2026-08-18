@@ -34,6 +34,43 @@ COMMAND_TEXT="$QEMU $* -nographic -no-reboot -smp $VCPUS -m 512M -kernel $IMAGE 
 if ! command -v "$QEMU" >/dev/null; then result_finish blocked 2 "qemu unavailable"; exit 2; fi
 if [ "$MODE" = kvm ] && { [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; }; then result_finish blocked 2 "KVM unavailable"; exit 2; fi
 if [ ! -f "$IMAGE" ]; then result_finish blocked 2 "kernel image not built"; exit 2; fi
+if [ ! -f "$INITRD" ]; then result_finish blocked 2 "initramfs not built"; exit 2; fi
+ADMISSION_STAMP="$KERNEL_OUT/.ebpfos-admission-profile"
+if [ ! -f "$ADMISSION_STAMP" ]; then result_finish blocked 2 "admission profile stamp absent"; exit 2; fi
+ADMISSION_PROFILE=$(sed -n 's/^profile=//p' "$ADMISSION_STAMP")
+case "$ADMISSION_PROFILE" in
+	production|fault-test) ;;
+	*) result_finish blocked 2 "invalid admission profile stamp"; exit 2 ;;
+esac
+sha256sum "$INITRD" >"$RESULT_DIR/initramfs.sha256"
+gzip -dc "$INITRD" | cpio -t 2>/dev/null >"$RESULT_DIR/initramfs-files.txt"
+if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	if [ ! -f "$INITRD.admission-inventory" ] ||
+	   [ ! -f "$INITRD.admission-inventory-ok" ]; then
+		result_finish failed 2 "signed initramfs inventory evidence absent"
+		exit 1
+	fi
+	cp "$INITRD.admission-inventory-ok" "$RESULT_DIR/admission-inventory-ok.txt"
+	sed 's#^\./##' "$RESULT_DIR/initramfs-files.txt" |
+		grep '^opt/admission' >"$RESULT_DIR/initramfs-admission-paths.txt"
+	cp "$INITRD.admission-inventory" "$RESULT_DIR/initramfs-admission-files.txt"
+	while IFS= read -r admission_file; do
+		if ! grep -Fqx "$admission_file" "$RESULT_DIR/initramfs-admission-paths.txt"; then
+			result_finish failed 2 "signed initramfs inventory mismatch"
+			exit 1
+		fi
+	done <"$RESULT_DIR/initramfs-admission-files.txt"
+	if grep -Evi '^opt/admission$|^opt/admission/(metadata|policies|descriptors|signatures|objects|maps)$|^opt/admission/(package\.manifest\.json|package\.load-check\.json|signing-request\.json|ebpfos-admission-v1\.h|(metadata|policies|descriptors|signatures|objects|maps)/[^/]+)$' \
+		"$RESULT_DIR/initramfs-admission-paths.txt" | grep -q .; then
+		result_finish failed 2 "unexpected signed initramfs package path"
+		exit 1
+	fi
+	if grep -Ei '(^|/)(private)(/|$)|private|root-key|\.pem$' \
+		"$RESULT_DIR/initramfs-files.txt" | grep -q .; then
+		result_finish failed 2 "private-key-shaped initramfs path"
+		exit 1
+	fi
+fi
 set +e
 timeout --kill-after="${TIMEOUT_KILL_AFTER_SECONDS}s" "${TIMEOUT_SECONDS}s" \
 	"$QEMU" "$@" -nographic -no-reboot -smp "$VCPUS" -m 512M \
@@ -69,21 +106,25 @@ if ! grep -q 'Hypervisor detected: KVM' "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "KVM marker absent"
 	exit 1
 fi
-if ! grep -q EBPFOS_STATEFUL_SLICE_PASS "$RESULT_DIR/stdout.log"; then
-	result_finish failed "$code" "stateful slice marker absent"
-	exit 1
-fi
-if ! grep -q EBPFOS_REAL_FILE_ROUTE_SMOKE_PASS "$RESULT_DIR/stdout.log"; then
-	result_finish failed "$code" "real file route smoke marker absent"
-	exit 1
+if [ "$ADMISSION_PROFILE" = production ]; then
+	if ! grep -q EBPFOS_STATEFUL_SLICE_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "stateful slice marker absent"
+		exit 1
+	fi
+	if ! grep -q EBPFOS_REAL_FILE_ROUTE_SMOKE_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "real file route smoke marker absent"
+		exit 1
+	fi
 fi
 if ! grep -q EBPFOS_PROVIDER_VERIFIER_KVM_PASS "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "provider verifier marker absent"
 	exit 1
 fi
-if ! grep -q EBPFOS_REAL_FILE_V1_REPLACE_PASS "$RESULT_DIR/stdout.log"; then
-	result_finish failed "$code" "real file V1 replacement marker absent"
-	exit 1
+if [ "$ADMISSION_PROFILE" = production ]; then
+	if ! grep -q EBPFOS_REAL_FILE_V1_REPLACE_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "real file V1 replacement marker absent"
+		exit 1
+	fi
 fi
 if ! grep -q EBPFOS_BUSYBOX_4OFD_PASS "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "stock BusyBox four-OFD marker absent"
@@ -101,9 +142,20 @@ if ! grep -q EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS "$RESULT_DIR/stdout.log"; t
 	result_finish failed "$code" "streaming file replacement marker absent"
 	exit 1
 fi
-if ! grep -q EBPFOS_REAL_FILE_V1_TO_V2_PASS "$RESULT_DIR/stdout.log"; then
-	result_finish failed "$code" "live V1-to-V2 marker absent"
-	exit 1
+if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	if ! grep -q EBPFOS_SIGNED_ADMISSION_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "signed admission marker absent"
+		exit 1
+	fi
+	if ! grep -q EBPFOS_SIGNED_PROFILE_ISOLATION_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "signed profile isolation marker absent"
+		exit 1
+	fi
+else
+	if ! grep -q EBPFOS_REAL_FILE_V1_TO_V2_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "live V1-to-V2 marker absent"
+		exit 1
+	fi
 fi
 if ! grep -q EBPFOS_RECOVERY_ADMISSION_PASS "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "recovery admission marker absent"
@@ -121,9 +173,11 @@ if ! grep -q EBPFOS_RECOVERY_RETIRE_PASS "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "recovery retirement marker absent"
 	exit 1
 fi
-if ! grep -q EBPFOS_FILE_REFINEMENT_GATE_PASS "$RESULT_DIR/stdout.log"; then
-	result_finish failed "$code" "file refinement gate marker absent"
-	exit 1
+if [ "$ADMISSION_PROFILE" = production ]; then
+	if ! grep -q EBPFOS_FILE_REFINEMENT_GATE_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "file refinement gate marker absent"
+		exit 1
+	fi
 fi
 if ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "aggregate pass marker absent"

@@ -5,6 +5,19 @@ ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 OUT=${1:-"$ROOT/.build/initramfs.cpio.gz"}
 STAGE="$ROOT/.build/initramfs-root"
 BPF_DIR=${EBPFOS_BPF_DIR:-"$ROOT/.build/bpf-native"}
+ADMISSION_PROFILE=${EBPFOS_ADMISSION_PROFILE:-}
+case "$ADMISSION_PROFILE" in
+	production|fault-test) ;;
+	*)
+		echo "EBPFOS_ADMISSION_PROFILE=production|fault-test is required" >&2
+		exit 2
+		;;
+esac
+ADMISSION_DIR="$ROOT/.build/admission/$ADMISSION_PROFILE"
+ADMISSION_PACKAGE="$ADMISSION_DIR/package"
+SIGNED_STREAMING_FLAGS=
+SIGNED_STREAMING_INCLUDES=
+SIGNED_STREAMING_SOURCES=
 BUSYBOX=${BUSYBOX:-}
 if [ -z "$BUSYBOX" ]; then
 	BUSYBOX=$(command -v busybox || true)
@@ -28,8 +41,33 @@ if [ "$BUSYBOX_SHA256" != "$BUSYBOX_EXPECTED_SHA256" ]; then
 	exit 2
 fi
 rm -rf "$STAGE"
+rm -f -- "$OUT.admission-inventory" "$OUT.admission-inventory-ok"
 mkdir -p "$STAGE/bin" "$STAGE/dev" "$STAGE/proc" "$STAGE/sys" "$STAGE/tmp" "$STAGE/opt/components" "$(dirname "$OUT")"
-${CC:-cc} -static -Os -s "$ROOT/initramfs/init.c" -o "$STAGE/init"
+if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	if [ ! -d "$ADMISSION_PACKAGE" ] || [ -L "$ADMISSION_PACKAGE" ]; then
+		echo "missing or unsafe fault-test admission package: $ADMISSION_PACKAGE" >&2
+		exit 2
+	fi
+	if find "$ADMISSION_PACKAGE" -type l -print -quit | grep -q .; then
+		echo "admission package must not contain symlinks" >&2
+		exit 2
+	fi
+	if find "$ADMISSION_PACKAGE" \( -type d -name private -o -type f \( -iname '*.pem' -o -iname '*private*' -o -iname '*root-key*' \) \) -print -quit | grep -q .; then
+		echo "private-key-shaped path refused in admission package" >&2
+		exit 2
+	fi
+	if grep -R -a -l -- 'PRIVATE KEY' "$ADMISSION_PACKAGE" 2>/dev/null | grep -q .; then
+		echo "private key material refused in admission package" >&2
+		exit 2
+	fi
+	mkdir -p "$STAGE/opt/admission"
+	cp -a "$ADMISSION_PACKAGE/." "$STAGE/opt/admission/"
+	SIGNED_STREAMING_FLAGS="-DEBPFOS_SIGNED_FAULT_TEST -D__EXPORTED_HEADERS__"
+	SIGNED_STREAMING_INCLUDES="-I$ROOT/kernel/include/uapi"
+	SIGNED_STREAMING_SOURCES="$ROOT/cmd/ebpfos-package.c $ROOT/cmd/ebpfos-json.c $ROOT/cmd/ebpfos-sha256.c"
+fi
+${CC:-cc} -static -Os -s $SIGNED_STREAMING_FLAGS \
+	"$ROOT/initramfs/init.c" -o "$STAGE/init"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" "$ROOT/cmd/ebpfosctl.c" -o "$STAGE/bin/ebpfosctl"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" \
 	"$ROOT/cmd/ebpfos-load.c" "$ROOT/cmd/ebpfos-elf.c" \
@@ -51,9 +89,11 @@ ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	"$ROOT/cmd/ebpfos-file-migration-test.c" "$ROOT/cmd/ebpfos-elf.c" \
 	-o "$STAGE/bin/ebpfos-file-migration-test"
 ${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
-	-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" \
+	-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L $SIGNED_STREAMING_FLAGS \
+	-I"$ROOT/kernel-module" $SIGNED_STREAMING_INCLUDES \
 	"-DEBPFOS_BUSYBOX_SHA256=\"$BUSYBOX_SHA256\"" \
 	"$ROOT/cmd/ebpfos-file-streaming-test.c" "$ROOT/cmd/ebpfos-elf.c" \
+	$SIGNED_STREAMING_SOURCES \
 	-o "$STAGE/bin/ebpfos-file-streaming-test"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-I"$ROOT/kernel-module" \
@@ -63,4 +103,10 @@ cp "$BUSYBOX" "$STAGE/bin/busybox"
 printf 'stock BusyBox: path=%s sha256=%s\n' "$BUSYBOX" "$BUSYBOX_SHA256"
 for name in syscall test_override filesystem test_deny_len6 scheduler memory block network security driver lifecycle cell_v1 cell_v2 cell_fault file_v1 file_v2 file_v2_fault file_lossy; do test -f "$BPF_DIR/$name.bpf.o" || { echo "missing native BPF object: $BPF_DIR/$name.bpf.o" >&2; exit 2; }; cp "$BPF_DIR/$name.bpf.o" "$STAGE/opt/components/"; done
 ( cd "$STAGE"; find . -print0 | sort -z | cpio --null -o --format=newc 2>/dev/null | gzip -9n ) > "$OUT"
+if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	( cd "$STAGE"; find opt/admission -type f -print | LC_ALL=C sort ) \
+		>"$OUT.admission-inventory"
+	printf 'profile=fault-test private_paths=0 private_key_markers=0\n' \
+		>"$OUT.admission-inventory-ok"
+fi
 printf '%s\n' "$OUT"

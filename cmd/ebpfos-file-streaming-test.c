@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: MIT
 #include "ebpfos-elf.h"
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+#include "ebpfos-package.h"
+#endif
 #include "ebpfos_uapi.h"
 
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+#include <endian.h>
+#endif
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
@@ -27,6 +33,20 @@
 #endif
 #ifndef __WALL
 #define __WALL 0x40000000
+#endif
+
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+#define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V2
+#define EMPTY_CATCHUP_WITNESS 0U
+#define EBPFOS_ADMISSION_PACKAGE_PATH "/opt/admission"
+#define EBPFOS_ADMISSION_PROFILE "fault-test"
+#define EBPFOS_ADMISSION_REALM "44306f2b7acc4442b4ea2e690c9e18d5"
+#define EBPFOS_ADMISSION_ROOT "file-provider-fault-test-root-v1"
+#define EBPFOS_ADMISSION_KERNEL_ABI \
+	"sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671"
+#else
+#define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
+#define EMPTY_CATCHUP_WITNESS 1U
 #endif
 
 #define PREFIX_SIZE (16U * 1024U * 1024U)
@@ -59,6 +79,7 @@
 #define RECOVERY_LOG_CAPACITY 16U
 
 static const char test_path[] = "/tmp/ebpfos-streaming-migration";
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 static const char provider_path[] = "/opt/components/file_v1.bpf.o";
 static const char provider_section[] = "syscall/ebpfos_file_v1";
 static const char provider_map_symbol[] = "ebpfos_file_v1_state";
@@ -71,6 +92,7 @@ static const char fault_provider_section[] =
 	"syscall/ebpfos_file_v2_fault";
 static const char fault_provider_map_symbol[] =
 	"ebpfos_file_v2_fault_state";
+#endif
 static const char busybox_path[] = "/bin/busybox";
 
 enum feeder_command {
@@ -266,6 +288,57 @@ static int file_status(int control, int file,
 	status->file_fd = file;
 	return ioctl(control, EBPFOS_IOC_FILE_STATUS, status);
 }
+
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+static int digest_nonzero(const unsigned char digest[32])
+{
+	size_t index;
+
+	for (index = 0; index < 32; index++)
+		if (digest[index])
+			return 1;
+	return 0;
+}
+
+static int policy_status(int control, struct ebpfos_ioc_policy_status *status)
+{
+	memset(status, 0, sizeof(*status));
+	return ioctl(control, EBPFOS_IOC_POLICY_STATUS, status);
+}
+
+static int file_admission_status(
+	int control, int file, uint64_t route_id,
+	struct ebpfos_ioc_file_admission_status *status)
+{
+	memset(status, 0, sizeof(*status));
+	status->file_fd = file;
+	status->expected_route_id = route_id;
+	return ioctl(control, EBPFOS_IOC_FILE_ADMISSION_STATUS, status);
+}
+
+static int admitted_component_status(
+	int control, const struct ebpfos_admitted_component *component,
+	uint32_t expected_state, uint64_t expected_generation,
+	struct ebpfos_ioc_admission_info *info)
+{
+	memset(info, 0, sizeof(*info));
+	info->admission_fd = component->admission_fd;
+	if (ioctl(control, EBPFOS_IOC_ADMISSION_INFO, info))
+		return -1;
+	if (info->admission_state != expected_state ||
+	    info->grant_id != component->grant_id ||
+	    info->prog_id != component->prog_id ||
+	    info->map_id != component->map_id ||
+	    le64toh(info->descriptor.policy_generation) != expected_generation ||
+	    memcmp(info->content_digest, component->content_digest, 32) ||
+	    memcmp(info->program_digest, component->program_digest, 32) ||
+	    memcmp(info->map_digest, component->map_digest, 32)) {
+		errno = EPROTO;
+		return -1;
+	}
+	return 0;
+}
+#endif
 
 static int replacement_status(
 	int control, int file, uint64_t route_id,
@@ -996,6 +1069,7 @@ static int verify_record_model(const unsigned char *observed,
 	return 0;
 }
 
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 static int read_v1_map(int map_fd, unsigned char *observed,
 		       size_t expected_size, uint64_t expected_last_write)
 {
@@ -1032,6 +1106,7 @@ static int read_v1_map(int map_fd, unsigned char *observed,
 	}
 	return 0;
 }
+#endif
 
 static int read_v2_map(int map_fd, unsigned char *observed,
 		       size_t expected_size, uint64_t expected_last_write)
@@ -1121,6 +1196,7 @@ static int read_v2_forensic(int map_fd,
 	return 0;
 }
 
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 static int load_v2_provider(int faulting, uint64_t fault_ordinal,
 			    int *map_out, int *prog_out)
 {
@@ -1170,6 +1246,7 @@ static int load_v2_provider(int faulting, uint64_t fault_ordinal,
 	*prog_out = prog_fd;
 	return 0;
 }
+#endif
 
 static int recovery_status(int control, int file, uint64_t route_id,
 			   struct ebpfos_ioc_file_recovery_status *status)
@@ -1198,24 +1275,28 @@ static int stable_route_identity(const struct ebpfos_ioc_file_status *before,
 
 int main(void)
 {
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	struct ebpfos_program_load_opts load_opts = {
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
 		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_PROVIDER,
 		.map_symbol = provider_map_symbol,
 		.map_fd = -1,
 	};
+#endif
 	struct ebpfos_ioc_file_replace_begin begin = {
 		.file_fd = -1,
 		.prog_fd = -1,
 		.map_fd = -1,
 	};
 	struct ebpfos_ioc_file_replace_end end = { .file_fd = -1 };
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	struct ebpfos_ioc_file_replace_begin v2_begin = {
 		.file_fd = -1,
 		.prog_fd = -1,
 		.map_fd = -1,
 	};
 	struct ebpfos_ioc_file_replace_end v2_end = { .file_fd = -1 };
+#endif
 	struct ebpfos_ioc_file_recovery_begin recovery_begin = {
 		.file_fd = -1,
 		.e3_prog_fd = -1,
@@ -1224,6 +1305,46 @@ int main(void)
 		.e4_map_fd = -1,
 	};
 	struct ebpfos_ioc_file_recovery_end recovery_end = { .file_fd = -1 };
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	struct ebpfos_ioc_file_replace_begin_v2 signed_begin = {
+		.file_fd = -1,
+		.admission_fd = -1,
+	};
+	struct ebpfos_ioc_file_recovery_begin_v2 signed_recovery_begin = {
+		.file_fd = -1,
+		.e3_admission_fd = -1,
+		.e4_admission_fd = -1,
+	};
+	struct ebpfos_ioc_file_recovery_arm_v2 signed_recovery_arm = {
+		.file_fd = -1,
+	};
+	struct ebpfos_package_expectation package_expectation = {
+		.profile = EBPFOS_ADMISSION_PROFILE,
+		.realm_id = EBPFOS_ADMISSION_REALM,
+		.root_bundle_id = EBPFOS_ADMISSION_ROOT,
+		.kernel_abi_sha256 = EBPFOS_ADMISSION_KERNEL_ABI,
+	};
+	struct ebpfos_package *admission_package = NULL;
+	struct ebpfos_admitted_component e2_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component e3_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component e4_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_ioc_policy_status policy_g1;
+	struct ebpfos_ioc_policy_status policy_g2;
+	struct ebpfos_ioc_file_admission_status native_admission;
+	struct ebpfos_ioc_file_admission_status e2_admission;
+	struct ebpfos_ioc_file_admission_status e2_after_g2;
+	struct ebpfos_ioc_file_admission_status e3_admission;
+	struct ebpfos_ioc_file_admission_status e4_admission;
+	struct ebpfos_ioc_admission_info e2_info;
+	struct ebpfos_ioc_admission_info e3_info;
+	struct ebpfos_ioc_admission_info e4_info;
+#endif
 	struct ebpfos_ioc_file_recovery_retire recovery_retire = {
 		.file_fd = -1,
 	};
@@ -1231,10 +1352,14 @@ int main(void)
 	struct ebpfos_ioc_file_recovery_status absent_recovery;
 	struct ebpfos_ioc_file_replace_status streaming;
 	struct ebpfos_ioc_file_replace_status catchup_before;
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	struct ebpfos_ioc_file_replace_status empty_catchup_before;
 	struct ebpfos_ioc_file_replace_status empty_catchup_after;
+#endif
 	struct ebpfos_ioc_file_replace_status cutover_replace;
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	struct ebpfos_ioc_file_replace_status v2_replace;
+#endif
 	struct ebpfos_ioc_file_enroll enroll = { .file_fd = -1 };
 	struct ebpfos_ioc_file_status before;
 	struct ebpfos_ioc_file_status cutover;
@@ -1272,6 +1397,7 @@ int main(void)
 	uint64_t retired_native_writes = 0;
 	uint64_t retired_backing_size = 0;
 	uint64_t cutover_captured = 0;
+	uint64_t e3_arm_acquire_id = 0;
 	uint64_t recovery_suffix = 0;
 	unsigned int catchup_calls = 0;
 	unsigned int idle_attempts = 0;
@@ -1288,7 +1414,9 @@ int main(void)
 	int e4_map_fd = -1;
 	int e4_prog_fd = -1;
 	int transaction_active = 0;
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	int v2_transaction_active = 0;
+#endif
 	int recovery_transaction_active = 0;
 	int feeders_finished = 0;
 	int workers_finished = 0;
@@ -1327,6 +1455,35 @@ int main(void)
 		perror("open /dev/ebpfos for streaming");
 		goto out;
 	}
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (policy_status(control, &policy_g1)) {
+		perror("query clean policy state");
+		goto out;
+	}
+	if (policy_g1.state != EBPFOS_POLICY_INACTIVE ||
+	    policy_g1.staged_grants || policy_g1.legacy_bindings) {
+		fprintf(stderr,
+			"unclean policy state before activation: state=%u staged=%llu legacy=%llu\n",
+			policy_g1.state,
+			(unsigned long long)policy_g1.staged_grants,
+			(unsigned long long)policy_g1.legacy_bindings);
+		goto out;
+	}
+	if (ebpfos_package_open(EBPFOS_ADMISSION_PACKAGE_PATH,
+				&package_expectation, &admission_package) ||
+	    ebpfos_package_verify(admission_package, 1) ||
+	    ebpfos_package_activate_policy(admission_package, control, 1) ||
+	    policy_status(control, &policy_g1)) {
+		perror("activate signed file policy generation 1");
+		goto out;
+	}
+	if (policy_g1.state != EBPFOS_POLICY_ACTIVE ||
+	    policy_g1.generation != 1 ||
+	    !digest_nonzero(policy_g1.policy_record_digest)) {
+		fprintf(stderr, "policy generation 1 status mismatch\n");
+		goto out;
+	}
+#endif
 	enroll.file_fd = file;
 	if (ioctl(control, EBPFOS_IOC_FILE_ENROLL, &enroll) ||
 	    file_status(control, file, &before)) {
@@ -1342,6 +1499,26 @@ int main(void)
 		fprintf(stderr, "streaming enrollment oracle mismatch\n");
 		goto out;
 	}
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (file_admission_status(control, file, enroll.route_id,
+				  &native_admission)) {
+		perror("query signed native admission");
+		goto out;
+	}
+	if (native_admission.route_id != enroll.route_id ||
+	    !native_admission.active_present ||
+	    native_admission.candidate_present ||
+	    native_admission.active.binding_kind !=
+		    EBPFOS_ADMITTED_BINDING_NATIVE ||
+	    native_admission.active.admission_state != EBPFOS_ADMISSION_NONE ||
+	    native_admission.active.policy_generation != 1 ||
+	    memcmp(native_admission.active.policy_record_digest,
+		   policy_g1.policy_record_digest, 32) ||
+	    !digest_nonzero(native_admission.active.content_digest)) {
+		fprintf(stderr, "signed native binding oracle mismatch\n");
+		goto out;
+	}
+#endif
 
 	for (index = 0; index < WRITER_COUNT; index++) {
 		struct ebpfos_ioc_file_status first_cookie;
@@ -1374,6 +1551,19 @@ int main(void)
 		}
 	}
 
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (ebpfos_package_seal_component(admission_package, control,
+					  "recovery-e2", &e2_component) ||
+	    admitted_component_status(control, &e2_component,
+				      EBPFOS_ADMISSION_FRESH, 1, &e2_info)) {
+		perror("seal signed E2 component");
+		goto out;
+	}
+	map_fd = e2_component.map_fd;
+	prog_fd = e2_component.prog_fd;
+	e2_component.map_fd = -1;
+	e2_component.prog_fd = -1;
+#else
 	map_fd = ebpfos_create_array_map(EBPFOS_FILE_V1_KEY_SIZE,
 					 EBPFOS_FILE_V1_VALUE_SIZE,
 					 EBPFOS_FILE_V1_MAX_ENTRIES, 0);
@@ -1386,6 +1576,7 @@ int main(void)
 				      &load_opts);
 	if (prog_fd < 0)
 		goto out;
+#endif
 
 	/* The stock utilities are already alive, holding four distinct OFDs. */
 	for (index = 0; index < WRITER_COUNT; index++) {
@@ -1415,11 +1606,31 @@ int main(void)
 	begin.expected_route_id = enroll.route_id;
 	begin.expected_epoch = enroll.epoch;
 	begin.expected_schema_hash = EBPFOS_FILE_SCHEMA_NATIVE;
-	begin.target_schema_hash = EBPFOS_FILE_SCHEMA_V1;
+	begin.target_schema_hash = FIRST_PROVIDER_SCHEMA;
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	signed_begin.file_fd = file;
+	signed_begin.admission_fd = e2_component.admission_fd;
+	signed_begin.expected_route_id = enroll.route_id;
+	signed_begin.expected_epoch = enroll.epoch;
+	memcpy(signed_begin.expected_active_content_digest,
+	       native_admission.active.content_digest, 32);
+	if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_BEGIN_V2, &signed_begin)) {
+		perror("begin signed streaming native-to-E2 replacement");
+		goto out;
+	}
+	begin.txn_id = signed_begin.txn_id;
+	begin.candidate_provider_id = signed_begin.candidate_provider_id;
+	begin.snapshot_sequence = signed_begin.snapshot_sequence;
+	begin.snapshot_size = signed_begin.snapshot_size;
+	begin.snapshot_digest = signed_begin.snapshot_digest;
+	begin.candidate_prog_id = signed_begin.candidate_prog_id;
+	begin.candidate_map_id = signed_begin.candidate_map_id;
+#else
 	if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_BEGIN, &begin)) {
 		perror("begin streaming native-to-V1 replacement");
 		goto out;
 	}
+#endif
 	transaction_active = 1;
 	end.file_fd = file;
 	end.txn_id = begin.txn_id;
@@ -1581,7 +1792,7 @@ int main(void)
 	}
 
 	if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_COMMIT, &end)) {
-		perror("commit streaming native-to-V1 replacement");
+		perror("commit streaming first-provider replacement");
 		goto out;
 	}
 	transaction_active = 0;
@@ -1600,7 +1811,7 @@ int main(void)
 		PREFIX_SIZE + (size_t)cutover_captured * RECORD_SIZE ||
 	    cutover.provider_id != begin.candidate_provider_id ||
 	    cutover.epoch != enroll.epoch + 1U ||
-	    cutover.active_schema_hash != EBPFOS_FILE_SCHEMA_V1 ||
+	    cutover.active_schema_hash != FIRST_PROVIDER_SCHEMA ||
 	    cutover.provider_kind != EBPFOS_PROVIDER_BPF ||
 	    !cutover.native_retired || cutover.visible_size < cutover_size ||
 	    cutover.visible_size > expected_size ||
@@ -1639,6 +1850,29 @@ int main(void)
 		fprintf(stderr, "bounded-freeze cutover oracle mismatch\n");
 		goto out;
 	}
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (admitted_component_status(control, &e2_component,
+				      EBPFOS_ADMISSION_CONSUMED, 1, &e2_info) ||
+	    file_admission_status(control, file, enroll.route_id,
+				  &e2_admission)) {
+		perror("query published signed E2 identity");
+		goto out;
+	}
+	if (!e2_admission.active_present || e2_admission.candidate_present ||
+	    e2_admission.active.binding_kind != EBPFOS_ADMITTED_BINDING_BPF ||
+	    e2_admission.active.admission_state != EBPFOS_ADMISSION_CONSUMED ||
+	    e2_admission.active.policy_generation != 1 ||
+	    e2_admission.active.grant_id != e2_component.grant_id ||
+	    e2_admission.active.prog_id != e2_component.prog_id ||
+	    e2_admission.active.map_id != e2_component.map_id ||
+	    memcmp(e2_admission.active.policy_record_digest,
+		   policy_g1.policy_record_digest, 32) ||
+	    memcmp(e2_admission.active.content_digest,
+		   e2_component.content_digest, 32)) {
+		fprintf(stderr, "published signed E2 identity mismatch\n");
+		goto out;
+	}
+#endif
 	retired_native_reads = cutover.native_read_body_calls;
 	retired_native_writes = cutover.native_write_body_calls;
 	retired_backing_size = cutover.native_backing_size;
@@ -1660,23 +1894,32 @@ int main(void)
 	    v1_steady.last_sequence != v1_stage_writes ||
 	    v1_steady.provider_id != begin.candidate_provider_id ||
 	    v1_steady.epoch != cutover.epoch ||
-	    v1_steady.active_schema_hash != EBPFOS_FILE_SCHEMA_V1 ||
+	    v1_steady.active_schema_hash != FIRST_PROVIDER_SCHEMA ||
 	    v1_steady.provider_kind != EBPFOS_PROVIDER_BPF ||
 	    !v1_steady.native_retired ||
 	    v1_steady.native_backing_size != retired_backing_size ||
 	    v1_steady.native_read_body_calls != retired_native_reads ||
 	    v1_steady.native_write_body_calls != retired_native_writes ||
 	    !stable_route_identity(&before, &v1_steady)) {
-		fprintf(stderr, "V1 live-application checkpoint mismatch\n");
+		fprintf(stderr, "first-provider live-application checkpoint mismatch\n");
 		goto out;
 	}
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (read_v2_map(map_fd, observed, v1_stage_size, v1_stage_writes) ||
+	    verify_record_model(observed, prefix, V1_STAGE_END)) {
+		fprintf(stderr, "signed E2 raw-map application history mismatch\n");
+		goto out;
+	}
+#else
 	if (read_v1_map(map_fd, observed, v1_stage_size,
 			v1_stage_writes) ||
 	    verify_record_model(observed, prefix, V1_STAGE_END)) {
 		fprintf(stderr, "V1 raw-map application history mismatch\n");
 		goto out;
 	}
+#endif
 
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	/* Ordinary C->BPF V2 is E2; migrate to it while the same dd PIDs wait. */
 	if (load_v2_provider(0, 0, &v2_map_fd, &v2_prog_fd)) {
 		fprintf(stderr, "load faithful V2 provider failed\n");
@@ -1773,6 +2016,13 @@ int main(void)
 	prog_fd = -1;
 	close(map_fd);
 	map_fd = -1;
+#else
+	e2_cutover = v1_steady;
+	v2_map_fd = map_fd;
+	v2_prog_fd = prog_fd;
+	map_fd = -1;
+	prog_fd = -1;
+#endif
 
 	/* Establish a real E2 write history before freezing its canonical base. */
 	if (command_feeders(writers, FEEDER_COMMAND_E2) ||
@@ -1798,11 +2048,64 @@ int main(void)
 		goto out;
 	}
 
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	/* Rotation drains g1 routes; recovery below is the admitted g2 handoff. */
+	if (ebpfos_package_activate_policy(admission_package, control, 2) ||
+	    policy_status(control, &policy_g2) ||
+	    file_admission_status(control, file, enroll.route_id,
+				  &e2_after_g2)) {
+		perror("activate signed file policy generation 2");
+		goto out;
+	}
+	if (policy_g2.state != EBPFOS_POLICY_ACTIVE ||
+	    policy_g2.generation != 2 ||
+	    !digest_nonzero(policy_g2.policy_record_digest) ||
+	    !e2_after_g2.active_present || e2_after_g2.candidate_present ||
+	    e2_after_g2.provider_id != e2_cutover.provider_id ||
+	    e2_after_g2.epoch != e2_cutover.epoch ||
+	    e2_after_g2.active.binding_kind != EBPFOS_ADMITTED_BINDING_BPF ||
+	    e2_after_g2.active.admission_state != EBPFOS_ADMISSION_CONSUMED ||
+	    e2_after_g2.active.policy_generation != 1 ||
+	    e2_after_g2.active.grant_id != e2_component.grant_id ||
+	    memcmp(e2_after_g2.active.policy_record_digest,
+		   policy_g1.policy_record_digest, 32) ||
+	    memcmp(e2_after_g2.active.content_digest,
+		   e2_component.content_digest, 32)) {
+		fprintf(stderr, "E2 identity changed across policy generation 2\n");
+		goto out;
+	}
+#endif
+
 	/* E3 has one private poison marker; E4 is a distinct faithful instance. */
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (ebpfos_package_seal_component(admission_package, control,
+					  "recovery-e3-fault", &e3_component) ||
+	    ebpfos_package_seal_component(admission_package, control,
+					  "recovery-e4", &e4_component) ||
+	    admitted_component_status(control, &e3_component,
+				      EBPFOS_ADMISSION_FRESH, 2, &e3_info) ||
+	    admitted_component_status(control, &e4_component,
+				      EBPFOS_ADMISSION_FRESH, 2, &e4_info)) {
+		perror("seal signed E3/E4 components");
+		goto out;
+	}
+	e3_map_fd = e3_component.map_fd;
+	e3_prog_fd = e3_component.prog_fd;
+	e4_map_fd = e4_component.map_fd;
+	e4_prog_fd = e4_component.prog_fd;
+	e3_component.map_fd = -1;
+	e3_component.prog_fd = -1;
+	e4_component.map_fd = -1;
+	e4_component.prog_fd = -1;
+#else
 	if (load_v2_provider(1, RECOVERY_FAULT_ORDINAL, &e3_map_fd,
 			     &e3_prog_fd) ||
-	    load_v2_provider(0, 0, &e4_map_fd, &e4_prog_fd) ||
-	    read_v2_forensic(e3_map_fd, &forensic) ||
+	    load_v2_provider(0, 0, &e4_map_fd, &e4_prog_fd)) {
+		fprintf(stderr, "load E3/E4 providers failed\n");
+		goto out;
+	}
+#endif
+	if (read_v2_forensic(e3_map_fd, &forensic) ||
 	    forensic.config_magic != V2_FORENSIC_CONFIG_MAGIC ||
 	    forensic.config_version != V2_FORENSIC_CONFIG_VERSION ||
 	    forensic.fault_ordinal != RECOVERY_FAULT_ORDINAL ||
@@ -1829,10 +2132,55 @@ int main(void)
 	recovery_begin.expected_schema_hash = EBPFOS_FILE_SCHEMA_V2;
 	recovery_begin.e3_schema_hash = EBPFOS_FILE_SCHEMA_V2;
 	recovery_begin.e4_schema_hash = EBPFOS_FILE_SCHEMA_V2;
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	signed_recovery_begin.file_fd = file;
+	signed_recovery_begin.e3_admission_fd = e3_component.admission_fd;
+	signed_recovery_begin.e4_admission_fd = e4_component.admission_fd;
+	signed_recovery_begin.log_capacity = RECOVERY_LOG_CAPACITY;
+	signed_recovery_begin.expected_fault_reason = V2_FAULT_REASON;
+	signed_recovery_begin.expected_route_id = enroll.route_id;
+	signed_recovery_begin.expected_provider_id = e2_base.provider_id;
+	signed_recovery_begin.expected_epoch = e2_base.epoch;
+	memcpy(signed_recovery_begin.expected_active_content_digest,
+	       e2_component.content_digest, 32);
+	signed_recovery_begin.expected_active_content_digest[0] ^= 0xffU;
+	errno = 0;
+	if (!ioctl(control, EBPFOS_IOC_FILE_RECOVERY_BEGIN_V2,
+		   &signed_recovery_begin) || errno != EXDEV ||
+	    admitted_component_status(control, &e3_component,
+				      EBPFOS_ADMISSION_FRESH, 2, &e3_info) ||
+	    admitted_component_status(control, &e4_component,
+				      EBPFOS_ADMISSION_FRESH, 2, &e4_info)) {
+		fprintf(stderr,
+			"wrong active-content recovery CAS oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	signed_recovery_begin.expected_active_content_digest[0] ^= 0xffU;
+	if (ioctl(control, EBPFOS_IOC_FILE_RECOVERY_BEGIN_V2,
+		  &signed_recovery_begin)) {
+		perror("begin signed E2-to-E3/E4 recovery transaction");
+		goto out;
+	}
+	recovery_begin.txn_id = signed_recovery_begin.txn_id;
+	recovery_begin.recovery_id = signed_recovery_begin.recovery_id;
+	recovery_begin.e3_provider_id = signed_recovery_begin.e3_provider_id;
+	recovery_begin.e3_epoch = signed_recovery_begin.e3_epoch;
+	recovery_begin.e4_provider_id = signed_recovery_begin.e4_provider_id;
+	recovery_begin.e4_epoch = signed_recovery_begin.e4_epoch;
+	recovery_begin.snapshot_sequence = signed_recovery_begin.snapshot_sequence;
+	recovery_begin.snapshot_size = signed_recovery_begin.snapshot_size;
+	recovery_begin.snapshot_digest = signed_recovery_begin.snapshot_digest;
+	recovery_begin.e3_prog_id = e3_component.prog_id;
+	recovery_begin.e3_map_id = e3_component.map_id;
+	recovery_begin.e4_prog_id = e4_component.prog_id;
+	recovery_begin.e4_map_id = e4_component.map_id;
+#else
 	if (ioctl(control, EBPFOS_IOC_FILE_RECOVERY_BEGIN, &recovery_begin)) {
 		perror("begin E2-to-E3/E4 recovery transaction");
 		goto out;
 	}
+#endif
 	recovery_transaction_active = 1;
 	recovery_end.file_fd = file;
 	recovery_end.txn_id = recovery_begin.txn_id;
@@ -1841,16 +2189,67 @@ int main(void)
 	recovery_end.expected_provider_id = e2_base.provider_id;
 	recovery_end.expected_epoch = e2_base.epoch;
 	recovery_end.expected_schema_hash = EBPFOS_FILE_SCHEMA_V2;
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	signed_recovery_arm.file_fd = file;
+	signed_recovery_arm.txn_id = signed_recovery_begin.txn_id;
+	signed_recovery_arm.recovery_id = signed_recovery_begin.recovery_id;
+	signed_recovery_arm.expected_route_id = enroll.route_id;
+	signed_recovery_arm.expected_provider_id = e2_base.provider_id;
+	signed_recovery_arm.expected_epoch = e2_base.epoch;
+	memcpy(signed_recovery_arm.expected_active_content_digest,
+	       e2_component.content_digest, 32);
+	memcpy(signed_recovery_arm.expected_e3_content_digest,
+	       e3_component.content_digest, 32);
+	memcpy(signed_recovery_arm.expected_e4_content_digest,
+	       e4_component.content_digest, 32);
+	if (ioctl(control, EBPFOS_IOC_FILE_RECOVERY_ARM_V2,
+		  &signed_recovery_arm)) {
+		perror("arm signed E3 fault recovery");
+		goto out;
+	}
+	recovery_end.base_sequence = signed_recovery_begin.snapshot_sequence;
+	recovery_end.base_size = signed_recovery_begin.snapshot_size;
+	recovery_end.base_digest = signed_recovery_begin.snapshot_digest;
+#else
 	if (ioctl(control, EBPFOS_IOC_FILE_RECOVERY_ARM, &recovery_end)) {
 		perror("arm E3 fault recovery");
 		goto out;
 	}
+#endif
 	recovery_transaction_active = 0;
 	if (file_status(control, file, &e3_armed) ||
 	    recovery_status(control, file, enroll.route_id, &recovery)) {
 		perror("query armed E3 recovery");
 		goto out;
 	}
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (file_admission_status(control, file, enroll.route_id,
+				  &e3_admission)) {
+		perror("query armed signed E3 identity");
+		goto out;
+	}
+	if (!e3_admission.active_present || !e3_admission.candidate_present ||
+	    e3_admission.active.policy_generation != 2 ||
+	    e3_admission.active.binding_kind != EBPFOS_ADMITTED_BINDING_BPF ||
+	    e3_admission.active.admission_state != EBPFOS_ADMISSION_CONSUMED ||
+	    e3_admission.active.grant_id != e3_component.grant_id ||
+	    memcmp(e3_admission.active.policy_record_digest,
+		   policy_g2.policy_record_digest, 32) ||
+	    memcmp(e3_admission.active.content_digest,
+		   e3_component.content_digest, 32) ||
+	    e3_admission.candidate.policy_generation != 2 ||
+	    e3_admission.candidate.binding_kind != EBPFOS_ADMITTED_BINDING_BPF ||
+	    e3_admission.candidate.admission_state !=
+		    EBPFOS_ADMISSION_STAGED_RECOVERY ||
+	    e3_admission.candidate.grant_id != e4_component.grant_id ||
+	    memcmp(e3_admission.candidate.policy_record_digest,
+		   policy_g2.policy_record_digest, 32) ||
+	    memcmp(e3_admission.candidate.content_digest,
+		   e4_component.content_digest, 32)) {
+		fprintf(stderr, "armed signed E3 identity mismatch\n");
+		goto out;
+	}
+#endif
 	if (!all_writers_live(writers) || !all_feeders_live(writers) ||
 	    recovery_begin.snapshot_sequence != e2_stage_writes ||
 	    recovery_begin.snapshot_size != e2_stage_size ||
@@ -1898,6 +2297,10 @@ int main(void)
 	    recovery.admission_gate != EBPFOS_FILE_ADMISSION_E3_OPEN ||
 	    recovery.recovery_trigger !=
 		EBPFOS_FILE_RECOVERY_TRIGGER_NONE ||
+	    recovery.next_acquire_id == UINT64_MAX ||
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	    !recovery.next_acquire_id ||
+#endif
 	    recovery.admitted_e3 || recovery.admitted_e4 ||
 	    recovery.committed_deltas ||
 	    recovery.frozen_deltas || recovery.replayed_deltas ||
@@ -1913,6 +2316,7 @@ int main(void)
 		fprintf(stderr, "armed E3/E4 base oracle mismatch\n");
 		goto out;
 	}
+	e3_arm_acquire_id = recovery.next_acquire_id;
 	close(v2_prog_fd);
 	v2_prog_fd = -1;
 
@@ -1991,6 +2395,35 @@ int main(void)
 		perror("query completed E3-to-E4 workload");
 		goto out;
 	}
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (admitted_component_status(control, &e2_component,
+				      EBPFOS_ADMISSION_CONSUMED, 1, &e2_info) ||
+	    admitted_component_status(control, &e3_component,
+				      EBPFOS_ADMISSION_CONSUMED, 2, &e3_info) ||
+	    admitted_component_status(control, &e4_component,
+				      EBPFOS_ADMISSION_CONSUMED, 2, &e4_info) ||
+	    file_admission_status(control, file, enroll.route_id,
+				  &e4_admission)) {
+		perror("query consumed signed recovery identities");
+		goto out;
+	}
+	if (!e4_admission.active_present || e4_admission.candidate_present ||
+	    e4_admission.provider_id != after.provider_id ||
+	    e4_admission.epoch != after.epoch ||
+	    e4_admission.active.binding_kind != EBPFOS_ADMITTED_BINDING_BPF ||
+	    e4_admission.active.admission_state != EBPFOS_ADMISSION_CONSUMED ||
+	    e4_admission.active.policy_generation != 2 ||
+	    e4_admission.active.grant_id != e4_component.grant_id ||
+	    e4_admission.active.prog_id != e4_component.prog_id ||
+	    e4_admission.active.map_id != e4_component.map_id ||
+	    memcmp(e4_admission.active.policy_record_digest,
+		   policy_g2.policy_record_digest, 32) ||
+	    memcmp(e4_admission.active.content_digest,
+		   e4_component.content_digest, 32)) {
+		fprintf(stderr, "published signed E4 identity mismatch\n");
+		goto out;
+	}
+#endif
 
 	recovery_suffix = recovery.committed_deltas -
 		(RECOVERY_FAULT_ORDINAL - 1U);
@@ -2023,7 +2456,7 @@ int main(void)
 	    recovery.log_capacity != RECOVERY_LOG_CAPACITY ||
 	    recovery.fault_reason != V2_FAULT_REASON ||
 	    recovery.fatal_error || !recovery.fault_invocation_id ||
-	    recovery.fault_acquire_id != 1U ||
+	    recovery.fault_acquire_id != e3_arm_acquire_id + 1U ||
 	    recovery.fence_acquire_id <= recovery.fault_acquire_id ||
 	    recovery.fault_epoch != recovery_begin.e3_epoch ||
 	    recovery.fault_sequence !=
@@ -2198,7 +2631,7 @@ int main(void)
 	       writers[2].feeder_witness_phase,
 	       writers[3].feeder_witness_phase, TOTAL_RECORDS,
 	       RECORDS_PER_WRITER, TOTAL_RECORDS * RECORD_SIZE);
-	printf("EBPFOS_STREAMING_CATCHUP_PASS captured=%llu phase_capture=%llu,%llu,%llu replayed=%llu verified=%llu batches=%llu wraps=%llu high_water=%llu backpressure=%llu waiters=%llu calls=%u empty_eagain=1\n",
+	printf("EBPFOS_STREAMING_CATCHUP_PASS captured=%llu phase_capture=%llu,%llu,%llu replayed=%llu verified=%llu batches=%llu wraps=%llu high_water=%llu backpressure=%llu waiters=%llu calls=%u empty_eagain=%u\n",
 	       (unsigned long long)cutover_replace.captured_deltas,
 	       (unsigned long long)
 		cutover_replace.snapshotting_captured_deltas,
@@ -2211,7 +2644,7 @@ int main(void)
 	       (unsigned long long)cutover_replace.ring_high_water,
 	       (unsigned long long)cutover_replace.backpressure_waits,
 	       (unsigned long long)cutover_replace.quiesce_waiters,
-	       catchup_calls);
+	       catchup_calls, EMPTY_CATCHUP_WITNESS);
 	printf("EBPFOS_STREAMING_BOUNDED_FREEZE_PASS tail=%llu limit=%u quiesce=%llu pending=%llu waiters=%llu active_at_commit=%llu\n",
 	       (unsigned long long)cutover_replace.freeze_tail_deltas,
 	       EBPFOS_FILE_COMMIT_TAIL,
@@ -2224,11 +2657,23 @@ int main(void)
 	       (unsigned long long)after.epoch, expected_size,
 	       (unsigned long long)digest_bytes(observed, expected_size),
 	       (unsigned long long)after.native_backing_size);
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
+	       (unsigned long long)policy_g1.generation,
+	       (unsigned long long)policy_g2.generation,
+	       (unsigned long long)native_admission.active.policy_generation,
+	       (unsigned long long)e2_component.grant_id,
+	       (unsigned long long)e3_component.grant_id,
+	       (unsigned long long)e4_component.grant_id,
+	       e2_info.admission_state, e3_info.admission_state,
+	       e4_info.admission_state);
+#else
 	printf("EBPFOS_REAL_FILE_V1_TO_V2_PASS e2_provider=%llu epoch=%llu base_sequence=%llu base_size=%zu digest=%016llx pids_stable=4 ofds_stable=4\n",
 	       (unsigned long long)e2_base.provider_id,
 	       (unsigned long long)e2_base.epoch,
 	       (unsigned long long)e2_stage_writes, e2_stage_size,
 	       (unsigned long long)digest_bytes(e2_base_bytes, e2_stage_size));
+#endif
 	printf("EBPFOS_RECOVERY_ADMISSION_PASS recovery=%llu e2=%llu e3=%llu e4=%llu epochs=%llu,%llu,%llu trigger=%u fault_invocation=%llu retry_invocation=%llu fault_acquire=%llu fence_acquire=%llu retry_acquire=%llu committed=%llu suffix=%llu frozen=%llu replayed=%llu e3_attempts=%llu faults=%llu coalesced=%llu retries=%llu/%llu pending=%llu capacity=%llu marker_observed=1 ptrace_entries=3 log_capacity=%u\n",
 	       (unsigned long long)recovery.recovery_id,
 	       (unsigned long long)recovery.e2_provider_id,
@@ -2283,11 +2728,13 @@ out:
 			  &recovery_end) && errno != ENOENT)
 			perror("abort recovery transaction during cleanup");
 	}
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	if (v2_transaction_active) {
 		if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_ABORT, &v2_end) &&
 		    errno != ENOENT)
 			perror("abort V1-to-V2 transaction during cleanup");
 	}
+#endif
 	if (transaction_active) {
 		if (ioctl(control, EBPFOS_IOC_FILE_REPLACE_ABORT, &end) &&
 		    errno != ENOENT)
@@ -2313,6 +2760,12 @@ out:
 		close(e4_prog_fd);
 	if (e4_map_fd >= 0)
 		close(e4_map_fd);
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	ebpfos_admitted_component_close(&e4_component);
+	ebpfos_admitted_component_close(&e3_component);
+	ebpfos_admitted_component_close(&e2_component);
+	ebpfos_package_close(admission_package);
+#endif
 	if (control >= 0)
 		close(control);
 	if (file >= 0)

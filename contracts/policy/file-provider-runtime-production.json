@@ -11,7 +11,7 @@
   },
   "compiler_policy": {
     "id": "file-provider-production",
-    "sha256": "sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0"
+    "sha256": "sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984"
   },
   "registries": {
     "domain": {"id": 1, "name": "file", "bit": 1},

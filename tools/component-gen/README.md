@@ -14,7 +14,7 @@ runtime security boundary.
 From the repository root, using the trust anchor pinned by this test fixture:
 
 ```sh
-policy_hash=sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0
+policy_hash=sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984
 python3 tools/component-gen/component_gen.py validate \
   contracts/file-provider.json \
   --policy contracts/policy/file-provider-admission.json \

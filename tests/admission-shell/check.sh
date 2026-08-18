@@ -31,6 +31,8 @@ expect_fail()
 
 sh -n "$ROOT/scripts/prepare-admission-profile.sh"
 sh -n "$ROOT/scripts/build-kernel-image.sh"
+sh -n "$ROOT/scripts/build-initramfs.sh"
+sh -n "$ROOT/scripts/run-qemu.sh"
 python3 - "$ROOT/scripts/admission-request-plan.py" <<'PY'
 import ast
 import pathlib
@@ -41,12 +43,16 @@ PY
 
 grep -Fq 'openssl cms -sign -binary -noattr -nosmimecap -md sha256' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing exact detached CMS command"
-grep -Fq 'sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0' \
+grep -Fq 'sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing compiler-policy pin"
-grep -Fq 'sha256:de9623876b692d4c5ba6675006785721eb36e7c9a6e6af5bb39d57fe5e2615b7' \
+grep -Fq 'sha256:f441c65c5369df94ba5735ae6eadc51ad1cef57f612a6359ed69f147d0a40172' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing production runtime pin"
-grep -Fq 'sha256:26f7a267fdb672b65caab085bd2ae988a3962c7cc2abed8cfbd81f9d41057719' \
+grep -Fq 'sha256:b3494c4c2e31848703061db9fe6ba60faa3e89fdee3e70befd4c74e3efcfd8b2' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing fault-test runtime pin"
+grep -Fq 'PRIVATE KEY' "$ROOT/scripts/build-initramfs.sh" ||
+	fail "initramfs builder does not reject private key content"
+grep -Fq 'EBPFOS_SIGNED_ADMISSION_PASS' "$ROOT/scripts/run-qemu.sh" ||
+	fail "QEMU checker does not require signed admission evidence"
 grep -qx 'CONFIG_USERFAULTFD=y' "$ROOT/configs/ebpfos-admission.config" || \
 	fail "admission config does not force USERFAULTFD"
 if grep -q '^CONFIG_EBPFOS_TRUSTED_KEYS=' "$ROOT/configs/ebpfos-admission.config"; then
@@ -140,11 +146,11 @@ manifest = {
     "test_only": False,
     "trust_anchors": {
         "compiler_policy": {
-            "sha256": "sha256:806ad08017e772ce745fcdd9d69ed81d8fffd47792718f58715c3deab2caa7c0"
+            "sha256": "sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984"
         },
         "kernel_abi_sha256": "sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671",
         "runtime_policy": {
-            "sha256": "sha256:de9623876b692d4c5ba6675006785721eb36e7c9a6e6af5bb39d57fe5e2615b7"
+            "sha256": "sha256:f441c65c5369df94ba5735ae6eadc51ad1cef57f612a6359ed69f147d0a40172"
         },
     },
     "trusted_files": [record(name) for name in sorted(files)],

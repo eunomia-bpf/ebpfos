@@ -44,6 +44,7 @@ static int run1(const char *path, const char *arg)
 	return runv(argv);
 }
 
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 static int install(const char *object, const char *section,
 		   const char *hook, const char *abi)
 {
@@ -155,6 +156,7 @@ static int native_bpf_replacement_test(void)
 		puts("EBPFOS_NATIVE_BPF_GRAPH_PASS");
 	return failures ? 1 : 0;
 }
+#endif
 
 int main(void)
 {
@@ -162,35 +164,56 @@ int main(void)
 	int verifier_result, migration_result, streaming_result;
 	int refinement_result;
 	char *const clear_syscall[] = { "/bin/ebpfosctl", "clear", "0", NULL };
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const stateful_test[] = { "/bin/ebpfos-stateful-test", NULL };
 	char *const file_test[] = { "/bin/ebpfos-file-smoke", NULL };
+#endif
 	char *const verifier_test[] = {
 		"/bin/ebpfos-provider-verifier-test", NULL
 	};
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const migration_test[] = {
 		"/bin/ebpfos-file-migration-test", NULL
 	};
+#endif
 	char *const streaming_test[] = {
 		"/bin/ebpfos-file-streaming-test", NULL
 	};
+#ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const refinement_test[] = {
 		"/bin/ebpfos-file-refinement-test", NULL
 	};
+#endif
 
 	mount_one("proc", "/proc", "proc");
 	mount_one("sysfs", "/sys", "sysfs");
 	mount_one("devtmpfs", "/dev", "devtmpfs");
 	mount_one("tmpfs", "/tmp", "tmpfs");
 	puts("EBPFOS_TEST_BEGIN");
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	/* Establish the signed policy before any legacy-capable smoke workload. */
+	streaming_result = runv(streaming_test);
+	status_result = run1("/bin/ebpfosctl", "status");
+	demo_result = 0;
+	stateful_result = 0;
+	native_result = 0;
+	verifier_result = runv(verifier_test);
+	file_result = 0;
+	migration_result = 0;
+	refinement_result = 0;
+	if (!streaming_result)
+		puts("EBPFOS_SIGNED_PROFILE_ISOLATION_PASS skipped_legacy_workloads=6");
+#else
 	status_result = run1("/bin/ebpfosctl", "status");
 	demo_result = run1("/bin/ebpfosctl", "demo");
 	stateful_result = runv(stateful_test);
 	native_result = native_bpf_replacement_test();
-	file_result = runv(file_test);
 	verifier_result = runv(verifier_test);
+	file_result = runv(file_test);
 	migration_result = runv(migration_test);
 	streaming_result = runv(streaming_test);
 	refinement_result = runv(refinement_test);
+#endif
 	if (!status_result && !demo_result && !stateful_result && !native_result &&
 	    !file_result && !verifier_result && !migration_result &&
 	    !streaming_result && !refinement_result)

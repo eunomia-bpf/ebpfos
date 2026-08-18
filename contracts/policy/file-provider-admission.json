@@ -50,7 +50,7 @@
     {
       "role": "provider-v2-source",
       "path": "components/file/file_v2.bpf.c",
-      "sha256": "sha256:8ec5a7a7c7d991b77367f0f828c6d1bcc681f248aa9115d896e8043f0c4bb0fd"
+      "sha256": "sha256:5ff2f64e4185342fcd63095d9f169f2269934f6c5cb24907f2120509df50fc5e"
     },
     {
       "role": "provider-v2-layout",
@@ -270,7 +270,7 @@
     },
     {
       "name": "file-v2",
-      "expected_elf_sha256": "sha256:8912e35cf545b4011044029db6a313814ce4bfce716b3a2356d52a05243b0f89",
+      "expected_elf_sha256": "sha256:589b659e2439686571d84d546b4da20dda88a114ad65d79bc4e696adc4e110fe",
       "contract": {
         "id": 2,
         "name": "file-v2",
