@@ -47,6 +47,45 @@
 #define EBPFOS_SPLIT_READER_USE 6U
 #define EBPFOS_SPLIT_WRITER_USE 7U
 #define EBPFOS_SPLIT_TRANSITION_ID 0x201ULL
+#define EBPFOS_SPLIT_GRAPH_SHAPE 2U
+
+/* Mirror of the kernel-private experiment ABI; deliberately not public UAPI. */
+struct ebpfos_ioc_file_split_publish_experimental {
+	int32_t file_fd;
+	int32_t reader_admission_fd;
+	int32_t writer_admission_fd;
+	uint32_t flags;
+	uint64_t expected_route_id;
+	uint64_t expected_provider_id;
+	uint64_t expected_epoch;
+	uint8_t expected_active_content_digest[32];
+	uint64_t route_id;
+	uint64_t implementation_provider_id;
+	uint64_t graph_epoch;
+	uint64_t publish_frontier;
+	uint64_t reader_provider_id;
+	uint64_t writer_provider_id;
+	uint64_t transition_id;
+	uint64_t reader_grant_id;
+	uint64_t writer_grant_id;
+	uint32_t graph_shape;
+	uint32_t reader_state;
+	uint32_t writer_state;
+	uint32_t reserved0;
+	uint32_t reader_prog_id;
+	uint32_t reader_map_id;
+	uint32_t writer_prog_id;
+	uint32_t writer_map_id;
+	uint8_t reader_content_digest[32];
+	uint8_t writer_content_digest[32];
+};
+
+#define EBPFOS_IOC_FILE_SPLIT_PUBLISH_EXPERIMENTAL \
+	_IOWR(EBPFOS_IOC_MAGIC, 0x38, \
+	      struct ebpfos_ioc_file_split_publish_experimental)
+
+_Static_assert(sizeof(struct ebpfos_ioc_file_split_publish_experimental) ==
+	       240, "experimental split publish ABI drift");
 #else
 #define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
 #define EMPTY_CATCHUP_WITNESS 1U
@@ -1355,6 +1394,14 @@ int main(void)
 	struct ebpfos_ioc_admission_info e4_info;
 	struct ebpfos_ioc_admission_info split_reader_info;
 	struct ebpfos_ioc_admission_info split_writer_info;
+	struct ebpfos_ioc_admission_info split_reader_consumed_info;
+	struct ebpfos_ioc_admission_info split_writer_consumed_info;
+	struct ebpfos_ioc_file_split_publish_experimental split_publish = {
+		.file_fd = -1,
+		.reader_admission_fd = -1,
+		.writer_admission_fd = -1,
+	};
+	struct ebpfos_ioc_file_status split_status;
 #endif
 	struct ebpfos_ioc_file_recovery_retire recovery_retire = {
 		.file_fd = -1,
@@ -1404,6 +1451,11 @@ int main(void)
 	unsigned char *observed = NULL;
 	unsigned char *e2_base_bytes = NULL;
 	unsigned char post_retire[RECORD_SIZE];
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	unsigned char split_record[RECORD_SIZE];
+	unsigned char split_tail[RECORD_SIZE];
+	size_t split_size = 0;
+#endif
 	uint64_t retired_native_reads = 0;
 	uint64_t retired_native_writes = 0;
 	uint64_t retired_backing_size = 0;
@@ -2675,6 +2727,124 @@ int main(void)
 		goto out;
 	}
 
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	split_publish.file_fd = file;
+	split_publish.reader_admission_fd =
+		split_reader_component.admission_fd;
+	split_publish.writer_admission_fd =
+		split_writer_component.admission_fd;
+	split_publish.expected_route_id = enroll.route_id;
+	split_publish.expected_provider_id = retired_status.provider_id;
+	split_publish.expected_epoch = retired_status.epoch;
+	memcpy(split_publish.expected_active_content_digest,
+	       e4_component.content_digest,
+	       sizeof(split_publish.expected_active_content_digest));
+	{
+		struct ebpfos_ioc_file_split_publish_experimental swapped =
+			split_publish;
+
+		swapped.reader_admission_fd =
+			split_writer_component.admission_fd;
+		swapped.writer_admission_fd =
+			split_reader_component.admission_fd;
+		errno = 0;
+		if (ioctl(control,
+			  EBPFOS_IOC_FILE_SPLIT_PUBLISH_EXPERIMENTAL,
+			  &swapped) != -1 || errno != EPROTOTYPE ||
+		    admitted_component_status(control,
+				      &split_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &split_reader_consumed_info) ||
+		    admitted_component_status(control,
+				      &split_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &split_writer_consumed_info)) {
+			fprintf(stderr,
+				"swapped split roles did not fail atomically\n");
+			goto out;
+		}
+	}
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_PUBLISH_EXPERIMENTAL,
+		  &split_publish)) {
+		perror("publish signed split authority views");
+		goto out;
+	}
+	if (split_publish.route_id != enroll.route_id ||
+	    split_publish.implementation_provider_id !=
+		    retired_status.provider_id ||
+	    split_publish.graph_epoch != retired_status.epoch ||
+	    split_publish.publish_frontier != retired_status.last_sequence ||
+	    !split_publish.reader_provider_id ||
+	    !split_publish.writer_provider_id ||
+	    split_publish.reader_provider_id ==
+		    split_publish.writer_provider_id ||
+	    split_publish.transition_id != EBPFOS_SPLIT_TRANSITION_ID ||
+	    split_publish.reader_grant_id != split_reader_component.grant_id ||
+	    split_publish.writer_grant_id != split_writer_component.grant_id ||
+	    split_publish.graph_shape != EBPFOS_SPLIT_GRAPH_SHAPE ||
+	    split_publish.reader_state != EBPFOS_ADMISSION_CONSUMED ||
+	    split_publish.writer_state != EBPFOS_ADMISSION_CONSUMED ||
+	    split_publish.reader_prog_id != split_reader_component.prog_id ||
+	    split_publish.reader_map_id != split_reader_component.map_id ||
+	    split_publish.writer_prog_id != split_writer_component.prog_id ||
+	    split_publish.writer_map_id != split_writer_component.map_id ||
+	    memcmp(split_publish.reader_content_digest,
+		   split_reader_component.content_digest, 32) ||
+	    memcmp(split_publish.writer_content_digest,
+		   split_writer_component.content_digest, 32) ||
+	    admitted_component_status(control, &split_reader_component,
+				      EBPFOS_ADMISSION_CONSUMED, 2,
+				      &split_reader_consumed_info) ||
+	    admitted_component_status(control, &split_writer_component,
+				      EBPFOS_ADMISSION_CONSUMED, 2,
+				      &split_writer_consumed_info)) {
+		fprintf(stderr, "atomic split publication oracle mismatch\n");
+		goto out;
+	}
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_PUBLISH_EXPERIMENTAL,
+		  &split_publish) != -1 || errno != EALREADY) {
+		fprintf(stderr, "consumed split pair was reusable errno=%d\n", errno);
+		goto out;
+	}
+	split_size = expected_size + RECORD_SIZE;
+	{
+		unsigned char *expanded = realloc(observed, split_size);
+
+		if (!expanded) {
+			perror("grow split authority-view oracle");
+			goto out;
+		}
+		observed = expanded;
+	}
+	if (make_record(split_record, 7U, TOTAL_RECORDS)) {
+		fprintf(stderr, "construct split authority-view record failed\n");
+		goto out;
+	}
+	memcpy(observed + expected_size, split_record, RECORD_SIZE);
+	if (write(file, split_record, RECORD_SIZE) != RECORD_SIZE ||
+	    pread(file, split_tail, RECORD_SIZE, expected_size) != RECORD_SIZE ||
+	    memcmp(split_tail, split_record, RECORD_SIZE) ||
+	    verify_v2_map(e4_map_fd, observed, split_size,
+			  retired_status.last_sequence + 1U) ||
+	    file_status(control, file, &split_status) ||
+	    split_status.provider_id != retired_status.provider_id ||
+	    split_status.epoch != retired_status.epoch ||
+	    split_status.active_prog_id != retired_status.active_prog_id ||
+	    split_status.active_map_id != retired_status.active_map_id ||
+	    split_status.visible_size != split_size ||
+	    split_status.last_sequence != retired_status.last_sequence + 2U ||
+	    split_status.write_calls != retired_status.write_calls + 1U ||
+	    split_status.write_bytes != retired_status.write_bytes + RECORD_SIZE ||
+	    split_status.read_calls != retired_status.read_calls + 1U ||
+	    split_status.read_bytes != retired_status.read_bytes + RECORD_SIZE ||
+	    !stable_route_identity(&retired_status, &split_status)) {
+		fprintf(stderr,
+			"split authority views did not share live E4 state\n");
+		goto out;
+	}
+#endif
+
 	printf("EBPFOS_BUSYBOX_4OFD_PASS sha256=%s pids=%d,%d,%d,%d cookies=%llu,%llu,%llu,%llu begin_phases=%u,%u,%u,%u records=%u per_writer=%u bytes=%u enospc=0\n",
 	       EBPFOS_BUSYBOX_SHA256,
 	       (int)writers[0].pid, (int)writers[1].pid,
@@ -2725,6 +2895,16 @@ int main(void)
 		le64toh(split_writer_info.descriptor.capability_mask),
 	       split_reader_info.admission_state,
 	       split_writer_info.admission_state);
+	printf("EBPFOS_SPLIT_PAIR_PUBLISH_PASS implementation=%llu reader=%llu writer=%llu grants=%llu,%llu epoch=%llu frontier=%llu shared_prog=%u shared_map=%u bytes=%zu swapped=EPROTOTYPE reuse=EALREADY\n",
+	       (unsigned long long)split_publish.implementation_provider_id,
+	       (unsigned long long)split_publish.reader_provider_id,
+	       (unsigned long long)split_publish.writer_provider_id,
+	       (unsigned long long)split_publish.reader_grant_id,
+	       (unsigned long long)split_publish.writer_grant_id,
+	       (unsigned long long)split_publish.graph_epoch,
+	       (unsigned long long)split_publish.publish_frontier,
+	       split_status.active_prog_id, split_status.active_map_id,
+	       split_size);
 	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
 	       (unsigned long long)policy_g1.generation,
 	       (unsigned long long)policy_g2.generation,
