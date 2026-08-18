@@ -18,14 +18,15 @@ this gate.
 
 ## State invariant
 
-Let `f` be the route frontier, `fw` the writer frontier, and `fr` the reader
-frontier.  Whenever the split route is open to foreground acquisition:
+Let `s` be the route's total call sequence, `fw` the writer state frontier,
+and `fr` the reader state frontier.  A read advances `s` but does not mutate a
+provider map.  Whenever the split route is open to foreground acquisition:
 
 ```text
 graph = Split
 route.state = Active
 route.gate = BPF_OPEN
-f = fw = fr
+publish_frontier <= fw = fr <= s
 alpha(writer, fw) = alpha(reader, fr)
 ```
 
@@ -38,7 +39,7 @@ foreground append, and a writer grant can never authorize a foreground read.
 
 1. Acquire and pin the writer edge before taking `op_lock`.
 2. Under `op_lock`, revalidate the graph, role identity, and equal frontiers.
-3. Execute the append once against the writer at sequence `f + 1`.  The
+3. Execute the append once against the writer at sequence `s + 1`.  The
    writer's canonical commit is the append linearization point because the
    provider map has no rollback operation.
 4. If the writer denies or faults before its canonical commit, return the
@@ -76,8 +77,10 @@ tolerance.
 
 After split publication, append a new payload and prove:
 
-- the writer and reader private maps both advance to the new sequence and
-  contain the complete expected file;
+- two append/read rounds both succeed, including the second append after a
+  read-only gap in the route sequence;
+- the writer and reader private maps both advance to the second append
+  sequence and contain the complete expected file;
 - the retained E4 map remains at the publication frontier and does not contain
   the append;
 - a foreground read returns the new payload through the reader program;
