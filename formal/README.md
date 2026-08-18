@@ -417,3 +417,96 @@ eBPF execution, compiler output, or KVM traces to these TLA+ actions.  It also
 models no kernel crash, provider-process crash, power loss, persistence, or
 post-crash recovery.  Passing this model must not be reported as any of those
 stronger results.
+
+## Atomic reader/writer provider split
+
+`ProviderSplit.tla` is the formal gate for changing graph topology rather than
+only replacing one implementation behind one route.  It starts with one live
+provider carrying `read + append` authority and publishes a role-separated
+reader/writer pair under one graph epoch.  The stable object identity and
+application-visible append history do not change across that graph rewrite.
+
+The writer is authoritative.  Its commit is the abstract append linearization
+point and atomically records one ordered delta, closes the read gate, and keeps
+the write syscall pending.  The reader privately applies that delta exactly
+once.  Only equal reader/writer frontiers and equal images reopen reads and
+return the append.  If the reader faults after writer commit, recovery resets
+only the reader to the publication image and replays the retained suffix; the
+writer is never invoked again.  The predecessor remains usable only by calls
+captured before publication and can be retired only after those calls drain.
+
+The abstract refinement map exposes only the append history and read results.
+Candidate copying, predecessor delta replay, pair publication, graph epochs,
+reader catch-up, recovery, and retirement must project to stuttering steps.
+`AbstractTraceSpec` permits a unique append or a read of exactly the current
+history, while the concrete invariants additionally enforce:
+
+- atomic pair publication and one epoch for both routes;
+- one signed pair naming the same predecessor object;
+- authority conservation plus exact read-only/append-only roles;
+- exact candidate catch-up, writer delta retention, and reader replay;
+- a closed read gate and pending syscall whenever the reader lags; and
+- no writer replay during reader recovery or predecessor use after retirement.
+
+Run the canonical, coverage, reachability, and premise-removal gates directly:
+
+```sh
+./formal/check-provider-split.sh .build/tools/tla2tools.jar all
+```
+
+TLC 2.19 exhaustively checked the canonical two-write, one-old-call, two-epoch
+bounds on 2026-08-18.  It checked the abstract trace property and all sixteen
+invariants without an error:
+
+```text
+Model checking completed. No error has been found.
+1530 states generated, 960 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 12.
+```
+
+Action coverage exercised every canonical transition.  Selected successor
+counts were:
+
+```text
+<CombinedAppend ...>: 48:76
+<ReplaySplitDelta ...>: 40:90
+<AcquireOld ...>: 29:68
+<CompleteOld ...>: 29:216
+<PublishPair ...>: 81:114
+<WriterCommit ...>: 84:140
+<ReaderApply ...>: 84:140
+<FaultReader ...>: 110:140
+<RecoverReaderOne ...>: 48:80
+<ReadObserve ...>: 143:197
+<RetireOld ...>: 252:252
+```
+
+Two false-invariant reachability gates reject vacuous safety.  TLC found one
+trace that publishes the pair, catches up a post-split write, and retires the
+predecessor after 387 generated / 273 distinct states.  It independently found
+a trace with writer commit, reader fault, reader-only rebuild, exact catch-up,
+and zero writer replays after 310 generated / 221 distinct states.
+
+Ten executable mutants each remove one declared premise and must fail its
+named semantic invariant rather than parsing, typing, or an unrelated check:
+
+```text
+ProviderSplitMutantPartialPublish      -> AtomicPairPublication
+ProviderSplitMutantOpenReadLag         -> OpenReadCoherence
+ProviderSplitMutantLostDelta           -> DeltaExact
+ProviderSplitMutantDuplicateReplay     -> ReaderReplayExactlyOnce
+ProviderSplitMutantReaderAppend        -> RoleSeparation
+ProviderSplitMutantWriterRead          -> RoleSeparation
+ProviderSplitMutantMixedEpoch          -> SingleEpochRouting
+ProviderSplitMutantWrongPredecessor    -> SignedPairPredecessor
+ProviderSplitMutantWriterReplay        -> NoWriterReplayDuringReaderRecovery
+ProviderSplitMutantRetireBeforeDrain   -> RetirementAfterDrain
+```
+
+This result is bounded safety, not a runtime result or liveness proof.  It has
+no fairness condition and does not establish that copy, drain, catch-up,
+recovery, or retirement eventually completes.  It also does not prove
+correspondence from the kernel implementation, eBPF programs, locks, memory
+ordering, signatures, or KVM traces to these actions.  Runtime UAPI work and
+the real fault-injected KVM cell remain gated on implementing and testing that
+correspondence.

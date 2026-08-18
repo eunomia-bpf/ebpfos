@@ -15,6 +15,9 @@ RECOVERY_CHECK="$ROOT/check-recovery.sh"
 ADMISSION_SPEC="$ROOT/Admission.tla"
 ADMISSION_CFG="$ROOT/Admission.cfg"
 ADMISSION_CHECK="$ROOT/check-admission.sh"
+SPLIT_SPEC="$ROOT/ProviderSplit.tla"
+SPLIT_CFG="$ROOT/ProviderSplit.cfg"
+SPLIT_CHECK="$ROOT/check-provider-split.sh"
 
 test -s "$SPEC"
 test -s "$CFG"
@@ -28,6 +31,9 @@ test -x "$RECOVERY_CHECK"
 test -s "$ADMISSION_SPEC"
 test -s "$ADMISSION_CFG"
 test -x "$ADMISSION_CHECK"
+test -s "$SPLIT_SPEC"
+test -s "$SPLIT_CFG"
+test -x "$SPLIT_CHECK"
 grep -q '^Init ==' "$SPEC"
 grep -q '^Next ==' "$SPEC"
 grep -q '^Spec ==' "$SPEC"
@@ -265,6 +271,55 @@ for witness in AdmissionOrdinaryWitness AdmissionRecoveryWitness \
                AdmissionFdWitness; do
     test -s "$ROOT/$witness.cfg"
 done
+
+grep -q '^Init ==' "$SPLIT_SPEC"
+grep -q '^Next ==' "$SPLIT_SPEC"
+grep -q '^Spec ==' "$SPLIT_SPEC"
+grep -q '^SPECIFICATION Spec$' "$SPLIT_CFG"
+grep -q '^AbstractTraceSpec ==' "$SPLIT_SPEC"
+grep -q '^PROPERTY AbstractTraceSpec$' "$SPLIT_CFG"
+
+awk '/^INVARIANT / { print $2 }' "$SPLIT_CFG" |
+while IFS= read -r invariant; do
+    grep -q "^${invariant} ==" "$SPLIT_SPEC" || {
+        echo "missing provider-split invariant definition: $invariant" >&2
+        exit 1
+    }
+done
+
+for action in CombinedAppend PrepareSplit ReplaySplitDelta AcquireOld \
+              CompleteOld PublishPair WriterCommit ReaderApply FaultReader \
+              RecoverReaderOne ReadObserve RetireOld; do
+    grep -q "^${action}" "$SPLIT_SPEC" || {
+        echo "missing provider-split action: $action" >&2
+        exit 1
+    }
+done
+
+grep -Fq 'readGateOpen =>' "$SPLIT_SPEC"
+grep -Fq 'readerImage = Prefix(appHistory, readerFrontier)' "$SPLIT_SPEC"
+grep -Fq '(readerRights \cup writerRights) \subseteq {"read", "append"}' "$SPLIT_SPEC"
+grep -Fq 'writerReplayCount = 0' "$SPLIT_SPEC"
+grep -Fq 'oldInflight = {}' "$SPLIT_SPEC"
+if grep -Eq '(^|[^A-Za-z0-9_])(WF_|SF_)' "$SPLIT_SPEC"; then
+    echo "fairness operator found in provider-split safety-only model" >&2
+    exit 1
+fi
+
+for mutant in ProviderSplitMutantPartialPublish \
+              ProviderSplitMutantOpenReadLag \
+              ProviderSplitMutantLostDelta \
+              ProviderSplitMutantDuplicateReplay \
+              ProviderSplitMutantReaderAppend \
+              ProviderSplitMutantWriterRead \
+              ProviderSplitMutantMixedEpoch \
+              ProviderSplitMutantWrongPredecessor \
+              ProviderSplitMutantWriterReplay \
+              ProviderSplitMutantRetireBeforeDrain; do
+    test -s "$ROOT/$mutant.cfg"
+done
+test -s "$ROOT/ProviderSplitSuccessWitness.cfg"
+test -s "$ROOT/ProviderSplitRecoveryWitness.cfg"
 
 echo "STATIC_CHECK_PASS files, configured invariants, and required actions present"
 echo "STATIC_CHECK_LIMITATION no TLA+ parsing or state-space exploration performed"

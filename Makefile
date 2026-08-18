@@ -59,6 +59,7 @@ formal-check:
 		-config EpochReplace.cfg EpochReplace.tla
 	@./formal/check-streaming.sh "$(TLA_TOOLS)" check
 	@./formal/check-recovery.sh "$(TLA_TOOLS)" check
+	@./formal/check-provider-split.sh "$(TLA_TOOLS)" check
 
 formal-coverage:
 	@./formal/static-check.sh
@@ -73,6 +74,8 @@ formal-coverage:
 	@./formal/check-streaming.sh "$(TLA_TOOLS)" witness
 	@./formal/check-recovery.sh "$(TLA_TOOLS)" coverage
 	@./formal/check-recovery.sh "$(TLA_TOOLS)" witness
+	@./formal/check-provider-split.sh "$(TLA_TOOLS)" coverage
+	@./formal/check-provider-split.sh "$(TLA_TOOLS)" witness
 
 formal-mutants:
 	@test -f "$(TLA_TOOLS)" || { \
@@ -80,3 +83,4 @@ formal-mutants:
 		exit 2; \
 	}
 	@./formal/check-mutants.sh "$(TLA_TOOLS)"
+	@./formal/check-provider-split.sh "$(TLA_TOOLS)" mutants
