@@ -48,6 +48,7 @@
 #define EBPFOS_SPLIT_WRITER_USE 7U
 #define EBPFOS_SPLIT_TRANSITION_ID 0x201ULL
 #define EBPFOS_SPLIT_GRAPH_SHAPE 2U
+#define EBPFOS_BPF_ID_RETIRE_ATTEMPTS 5000U
 
 /* Mirror of the kernel-private experiment ABI; deliberately not public UAPI. */
 struct ebpfos_ioc_file_split_publish_experimental {
@@ -87,6 +88,7 @@ struct ebpfos_ioc_file_split_publish_experimental {
 #define EBPFOS_FILE_SPLIT_CONTROL_STATUS 0U
 #define EBPFOS_FILE_SPLIT_CONTROL_ARM_REPLAY_FAULT 1U
 #define EBPFOS_FILE_SPLIT_CONTROL_REPAIR_READER 2U
+#define EBPFOS_FILE_SPLIT_CONTROL_RETIRE_LINEAGE 3U
 #define EBPFOS_FILE_SPLIT_CONTROL_F_CORRUPT_IMPORT (1U << 0)
 
 struct ebpfos_ioc_file_split_control_experimental {
@@ -110,10 +112,17 @@ struct ebpfos_ioc_file_split_control_experimental {
 	uint64_t pending_digest;
 	uint64_t visible_size;
 	uint64_t repaired_bytes;
+	uint64_t lineage_provider_id;
+	uint64_t lineage_acquires;
+	uint64_t lineage_acquires_at_retire;
 	uint32_t route_state;
 	uint32_t admission_gate;
 	uint32_t repair_pending;
 	uint32_t replay_fault_armed;
+	uint32_t lineage_prog_id;
+	uint32_t lineage_map_id;
+	uint32_t lineage_retired;
+	uint32_t reserved1;
 };
 
 #define EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL \
@@ -123,7 +132,7 @@ struct ebpfos_ioc_file_split_control_experimental {
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_publish_experimental) ==
 	       240, "experimental split publish ABI drift");
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_control_experimental) ==
-	       160, "experimental split control ABI drift");
+	       200, "experimental split control ABI drift");
 #else
 #define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
 #define EMPTY_CATCHUP_WITNESS 1U
@@ -299,6 +308,42 @@ static uint64_t digest_bytes(const unsigned char *bytes, size_t size)
 		digest = (digest ^ bytes[index]) * 0x100000001b3ULL;
 	return digest;
 }
+
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+static int bpf_fd_by_id(enum bpf_cmd command, uint32_t id)
+{
+	union bpf_attr attr = {};
+
+	if (command == BPF_PROG_GET_FD_BY_ID)
+		attr.prog_id = id;
+	else if (command == BPF_MAP_GET_FD_BY_ID)
+		attr.map_id = id;
+	else {
+		errno = EINVAL;
+		return -1;
+	}
+	return syscall(__NR_bpf, command, &attr, sizeof(attr));
+}
+
+static int wait_bpf_id_retired(enum bpf_cmd command, uint32_t id)
+{
+	unsigned int attempt;
+
+	for (attempt = 0; attempt < EBPFOS_BPF_ID_RETIRE_ATTEMPTS; attempt++) {
+		int fd;
+
+		errno = 0;
+		fd = bpf_fd_by_id(command, id);
+		if (fd < 0)
+			return errno == ENOENT ? 0 : -1;
+		if (close(fd))
+			return -1;
+		usleep(1000);
+	}
+	errno = ETIMEDOUT;
+	return -1;
+}
+#endif
 
 static int make_record(unsigned char record[RECORD_SIZE], unsigned int writer,
 		       unsigned int local)
@@ -1445,10 +1490,20 @@ int main(void)
 	struct ebpfos_ioc_file_split_control_experimental split_writer_ahead;
 	struct ebpfos_ioc_file_split_control_experimental split_failed_repair;
 	struct ebpfos_ioc_file_split_control_experimental split_repaired;
+	struct ebpfos_ioc_file_split_control_experimental split_stale_retire;
+	struct ebpfos_ioc_file_split_control_experimental split_pre_retire;
+	struct ebpfos_ioc_file_split_control_experimental split_retired;
+	struct ebpfos_ioc_file_split_control_experimental split_post_arm;
+	struct ebpfos_ioc_file_split_control_experimental split_post_ahead;
+	struct ebpfos_ioc_file_split_control_experimental split_post_repaired;
 	struct ebpfos_ioc_file_status split_status;
 	struct ebpfos_ioc_file_status split_fenced_status;
 	struct ebpfos_ioc_file_status split_failed_status;
 	struct ebpfos_ioc_file_status split_repaired_status;
+	struct ebpfos_ioc_file_status split_retired_status;
+	struct ebpfos_ioc_file_status split_post_status;
+	struct ebpfos_ioc_file_status split_post_fenced_status;
+	struct ebpfos_ioc_file_status split_post_repaired_status;
 	struct v2_forensic_oracle split_reader_forensic;
 	struct v2_forensic_oracle split_writer_forensic;
 #endif
@@ -1505,9 +1560,15 @@ int main(void)
 	unsigned char split_tail[RECORD_SIZE];
 	unsigned char repair_record[RECORD_SIZE];
 	unsigned char repair_tail[RECORD_SIZE];
+	unsigned char post_retire_record[RECORD_SIZE];
+	unsigned char post_retire_tail[RECORD_SIZE];
+	unsigned char post_retire_repair_record[RECORD_SIZE];
 	unsigned char *corrupt_reader = NULL;
 	size_t split_size = 0;
 	size_t repair_size = 0;
+	size_t post_retire_size = 0;
+	size_t post_retire_repair_size = 0;
+	uint64_t lineage_acquires_at_retire = 0;
 #endif
 	uint64_t retired_native_reads = 0;
 	uint64_t retired_native_writes = 0;
@@ -3144,6 +3205,343 @@ int main(void)
 			errno);
 		goto out;
 	}
+
+	split_stale_retire = split_repaired;
+	split_stale_retire.operation =
+		EBPFOS_FILE_SPLIT_CONTROL_RETIRE_LINEAGE;
+	split_stale_retire.flags = 0;
+	split_stale_retire.expected_reader_frontier =
+		retired_status.last_sequence + 4U;
+	split_stale_retire.expected_writer_frontier =
+		retired_status.last_sequence + 5U;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_stale_retire) != -1 || errno != ESTALE) {
+		fprintf(stderr, "stale split lineage retirement succeeded errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	memset(&split_pre_retire, 0, sizeof(split_pre_retire));
+	split_pre_retire.file_fd = file;
+	split_pre_retire.operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS;
+	split_pre_retire.expected_route_id = enroll.route_id;
+	split_pre_retire.expected_graph_epoch = split_publish.graph_epoch;
+	split_pre_retire.expected_reader_frontier =
+		retired_status.last_sequence + 5U;
+	split_pre_retire.expected_writer_frontier =
+		retired_status.last_sequence + 5U;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_pre_retire) ||
+	    split_pre_retire.route_id != enroll.route_id ||
+	    split_pre_retire.graph_epoch != split_publish.graph_epoch ||
+	    split_pre_retire.reader_frontier !=
+		    retired_status.last_sequence + 5U ||
+	    split_pre_retire.writer_frontier !=
+		    retired_status.last_sequence + 5U ||
+	    split_pre_retire.pending_sequence ||
+	    split_pre_retire.repair_pending ||
+	    split_pre_retire.replay_fault_armed ||
+	    split_pre_retire.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_pre_retire.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    split_pre_retire.lineage_provider_id != retired_status.provider_id ||
+	    split_pre_retire.lineage_prog_id != e4_component.prog_id ||
+	    split_pre_retire.lineage_map_id != e4_component.map_id ||
+	    !split_pre_retire.lineage_acquires ||
+	    split_pre_retire.lineage_acquires_at_retire ||
+	    split_pre_retire.lineage_retired) {
+		fprintf(stderr, "pre-retirement split lineage oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	split_retired = split_pre_retire;
+	split_retired.operation = EBPFOS_FILE_SPLIT_CONTROL_RETIRE_LINEAGE;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_retired) ||
+	    split_retired.route_id != enroll.route_id ||
+	    split_retired.graph_epoch != split_publish.graph_epoch ||
+	    split_retired.reader_frontier !=
+		    retired_status.last_sequence + 5U ||
+	    split_retired.writer_frontier !=
+		    retired_status.last_sequence + 5U ||
+	    split_retired.pending_sequence || split_retired.repair_pending ||
+	    split_retired.replay_fault_armed ||
+	    split_retired.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_retired.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    split_retired.lineage_provider_id != retired_status.provider_id ||
+	    split_retired.lineage_prog_id != e4_component.prog_id ||
+	    split_retired.lineage_map_id != e4_component.map_id ||
+	    split_retired.lineage_acquires !=
+		    split_pre_retire.lineage_acquires ||
+	    split_retired.lineage_acquires_at_retire !=
+		    split_pre_retire.lineage_acquires ||
+	    !split_retired.lineage_retired) {
+		fprintf(stderr, "split lineage retirement oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	lineage_acquires_at_retire =
+		split_retired.lineage_acquires_at_retire;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_retired) != -1 || errno != EALREADY) {
+		fprintf(stderr, "split lineage retirement was reusable errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	memset(&split_pre_retire, 0, sizeof(split_pre_retire));
+	split_pre_retire.file_fd = file;
+	split_pre_retire.operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS;
+	split_pre_retire.expected_route_id = enroll.route_id;
+	split_pre_retire.expected_graph_epoch = split_publish.graph_epoch;
+	split_pre_retire.expected_reader_frontier =
+		retired_status.last_sequence + 5U;
+	split_pre_retire.expected_writer_frontier =
+		retired_status.last_sequence + 5U;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_pre_retire) ||
+	    !split_pre_retire.lineage_retired ||
+	    split_pre_retire.lineage_acquires != lineage_acquires_at_retire ||
+	    split_pre_retire.lineage_acquires_at_retire !=
+		    lineage_acquires_at_retire ||
+	    file_status(control, file, &split_retired_status) ||
+	    split_retired_status.active_prog_id ||
+	    split_retired_status.active_map_id ||
+	    split_retired_status.provider_id != retired_status.provider_id ||
+	    split_retired_status.epoch != retired_status.epoch ||
+	    split_retired_status.visible_size != repair_size ||
+	    split_retired_status.last_sequence !=
+		    retired_status.last_sequence + 6U ||
+	    split_retired_status.write_calls != split_repaired_status.write_calls ||
+	    split_retired_status.read_calls != split_repaired_status.read_calls ||
+	    split_retired_status.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !stable_route_identity(&split_repaired_status,
+				   &split_retired_status)) {
+		fprintf(stderr, "retired split lineage remained live errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	if (close(e4_prog_fd)) {
+		perror("close retired E4 program fd");
+		goto out;
+	}
+	e4_prog_fd = -1;
+	if (close(e4_map_fd)) {
+		perror("close retired E4 map fd");
+		goto out;
+	}
+	e4_map_fd = -1;
+	if (close(e4_component.admission_fd)) {
+		perror("close retired E4 admission fd");
+		goto out;
+	}
+	e4_component.admission_fd = -1;
+	if (wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				   e4_component.prog_id)) {
+		fprintf(stderr, "retired E4 program remained addressable errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID, e4_component.map_id)) {
+		fprintf(stderr, "retired E4 map remained addressable errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	post_retire_size = repair_size + RECORD_SIZE;
+	{
+		unsigned char *expanded = realloc(observed, post_retire_size);
+
+		if (!expanded) {
+			perror("grow post-retirement split oracle");
+			goto out;
+		}
+		observed = expanded;
+	}
+	if (make_record(post_retire_record, 8U, TOTAL_RECORDS + 3U)) {
+		fprintf(stderr, "construct post-retirement split record failed\n");
+		goto out;
+	}
+	memcpy(observed + repair_size, post_retire_record, RECORD_SIZE);
+	if (write(file, post_retire_record, RECORD_SIZE) != RECORD_SIZE ||
+	    pread(file, post_retire_tail, RECORD_SIZE, repair_size) != RECORD_SIZE ||
+	    memcmp(post_retire_tail, post_retire_record, RECORD_SIZE) ||
+	    verify_v2_map(split_writer_component.map_fd, observed,
+			  post_retire_size, retired_status.last_sequence + 7U) ||
+	    verify_v2_map(split_reader_component.map_fd, observed,
+			  post_retire_size, retired_status.last_sequence + 7U) ||
+	    file_status(control, file, &split_post_status) ||
+	    split_post_status.active_prog_id || split_post_status.active_map_id ||
+	    split_post_status.visible_size != post_retire_size ||
+	    split_post_status.last_sequence != retired_status.last_sequence + 8U ||
+	    split_post_status.write_calls != split_retired_status.write_calls + 1U ||
+	    split_post_status.read_calls != split_retired_status.read_calls + 1U ||
+	    !stable_route_identity(&split_retired_status, &split_post_status)) {
+		fprintf(stderr, "post-retirement split dispatch oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	memset(&split_post_arm, 0, sizeof(split_post_arm));
+	split_post_arm.file_fd = file;
+	split_post_arm.operation = EBPFOS_FILE_SPLIT_CONTROL_ARM_REPLAY_FAULT;
+	split_post_arm.expected_route_id = enroll.route_id;
+	split_post_arm.expected_graph_epoch = split_publish.graph_epoch;
+	split_post_arm.expected_reader_frontier =
+		retired_status.last_sequence + 7U;
+	split_post_arm.expected_writer_frontier =
+		retired_status.last_sequence + 7U;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_post_arm) ||
+	    !split_post_arm.lineage_retired ||
+	    split_post_arm.lineage_acquires != lineage_acquires_at_retire ||
+	    split_post_arm.lineage_acquires_at_retire !=
+		    lineage_acquires_at_retire ||
+	    !split_post_arm.replay_fault_armed) {
+		fprintf(stderr, "post-retirement replay fault arm failed errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	post_retire_repair_size = post_retire_size + RECORD_SIZE;
+	{
+		unsigned char *expanded =
+			realloc(observed, post_retire_repair_size);
+
+		if (!expanded) {
+			perror("grow post-retirement repair oracle");
+			goto out;
+		}
+		observed = expanded;
+	}
+	if (make_record(post_retire_repair_record, 9U,
+			TOTAL_RECORDS + 4U)) {
+		fprintf(stderr, "construct post-retirement repair record failed\n");
+		goto out;
+	}
+	memcpy(observed + post_retire_size, post_retire_repair_record,
+	       RECORD_SIZE);
+	if (write(file, post_retire_repair_record, RECORD_SIZE) != RECORD_SIZE) {
+		fprintf(stderr, "post-retirement writer was not exact-once errno=%d\n",
+			errno);
+		goto out;
+	}
+	errno = 0;
+	if (pread(file, post_retire_tail, RECORD_SIZE, post_retire_size) != -1 ||
+	    errno != EIO) {
+		fprintf(stderr, "post-retirement reader fault did not fence errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	memset(&split_post_ahead, 0, sizeof(split_post_ahead));
+	split_post_ahead.file_fd = file;
+	split_post_ahead.operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS;
+	split_post_ahead.expected_route_id = enroll.route_id;
+	split_post_ahead.expected_graph_epoch = split_publish.graph_epoch;
+	split_post_ahead.expected_reader_frontier =
+		retired_status.last_sequence + 7U;
+	split_post_ahead.expected_writer_frontier =
+		retired_status.last_sequence + 9U;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_post_ahead) ||
+	    !split_post_ahead.lineage_retired ||
+	    split_post_ahead.lineage_acquires != lineage_acquires_at_retire ||
+	    split_post_ahead.lineage_acquires_at_retire !=
+		    lineage_acquires_at_retire ||
+	    split_post_ahead.pending_sequence !=
+		    retired_status.last_sequence + 9U ||
+	    split_post_ahead.pending_visible_before != post_retire_size ||
+	    split_post_ahead.pending_visible_after != post_retire_repair_size ||
+	    split_post_ahead.pending_size != RECORD_SIZE ||
+	    split_post_ahead.pending_digest !=
+		    digest_bytes(post_retire_repair_record, RECORD_SIZE) ||
+	    split_post_ahead.route_state != EBPFOS_FILE_ROUTE_FENCED ||
+	    split_post_ahead.admission_gate != EBPFOS_FILE_ADMISSION_FAILED ||
+	    !split_post_ahead.repair_pending ||
+	    file_status(control, file, &split_post_fenced_status) ||
+	    split_post_fenced_status.active_prog_id ||
+	    split_post_fenced_status.active_map_id ||
+	    split_post_fenced_status.visible_size != post_retire_repair_size ||
+	    split_post_fenced_status.last_sequence !=
+		    retired_status.last_sequence + 9U ||
+	    split_post_fenced_status.write_calls !=
+		    split_post_status.write_calls + 1U ||
+	    split_post_fenced_status.read_calls != split_post_status.read_calls ||
+	    split_post_fenced_status.route_state != EBPFOS_FILE_ROUTE_FENCED) {
+		fprintf(stderr, "post-retirement writer-ahead oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	split_post_repaired = split_post_ahead;
+	split_post_repaired.operation = EBPFOS_FILE_SPLIT_CONTROL_REPAIR_READER;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_post_repaired) ||
+	    split_post_repaired.reader_frontier !=
+		    retired_status.last_sequence + 9U ||
+	    split_post_repaired.writer_frontier !=
+		    retired_status.last_sequence + 9U ||
+	    split_post_repaired.repaired_bytes != post_retire_repair_size ||
+	    split_post_repaired.pending_sequence ||
+	    split_post_repaired.repair_pending ||
+	    !split_post_repaired.lineage_retired ||
+	    split_post_repaired.lineage_acquires != lineage_acquires_at_retire ||
+	    split_post_repaired.lineage_acquires_at_retire !=
+		    lineage_acquires_at_retire ||
+	    pread(file, post_retire_tail, RECORD_SIZE, post_retire_size) !=
+		    RECORD_SIZE ||
+	    memcmp(post_retire_tail, post_retire_repair_record, RECORD_SIZE) ||
+	    verify_v2_map(split_writer_component.map_fd, observed,
+			  post_retire_repair_size,
+			  retired_status.last_sequence + 9U) ||
+	    verify_v2_map(split_reader_component.map_fd, observed,
+			  post_retire_repair_size,
+			  retired_status.last_sequence + 9U) ||
+	    file_status(control, file, &split_post_repaired_status) ||
+	    split_post_repaired_status.active_prog_id ||
+	    split_post_repaired_status.active_map_id ||
+	    split_post_repaired_status.visible_size != post_retire_repair_size ||
+	    split_post_repaired_status.last_sequence !=
+		    retired_status.last_sequence + 10U ||
+	    split_post_repaired_status.write_calls !=
+		    split_retired_status.write_calls + 2U ||
+	    split_post_repaired_status.read_calls !=
+		    split_retired_status.read_calls + 2U ||
+	    split_post_repaired_status.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !stable_route_identity(&split_retired_status,
+				   &split_post_repaired_status)) {
+		fprintf(stderr, "post-retirement reader repair oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	{
+		int lookup_fd;
+
+		errno = 0;
+		lookup_fd = bpf_fd_by_id(BPF_PROG_GET_FD_BY_ID,
+					     e4_component.prog_id);
+		if (lookup_fd >= 0 || errno != ENOENT) {
+			if (lookup_fd >= 0)
+				close(lookup_fd);
+			fprintf(stderr, "retired E4 program resurrected errno=%d\n",
+				errno);
+			goto out;
+		}
+		errno = 0;
+		lookup_fd = bpf_fd_by_id(BPF_MAP_GET_FD_BY_ID,
+					     e4_component.map_id);
+		if (lookup_fd >= 0 || errno != ENOENT) {
+			if (lookup_fd >= 0)
+				close(lookup_fd);
+			fprintf(stderr, "retired E4 map resurrected errno=%d\n",
+				errno);
+			goto out;
+		}
+	}
 #endif
 
 	printf("EBPFOS_BUSYBOX_4OFD_PASS sha256=%s pids=%d,%d,%d,%d cookies=%llu,%llu,%llu,%llu begin_phases=%u,%u,%u,%u records=%u per_writer=%u bytes=%u enospc=0\n",
@@ -3230,6 +3628,14 @@ int main(void)
 	       split_repaired_status.active_map_id,
 	       split_publish.reader_prog_id, split_publish.reader_map_id,
 	       split_publish.writer_prog_id, split_publish.writer_map_id);
+	printf("EBPFOS_SPLIT_LINEAGE_RETIRE_PASS retire_frontier=%llu lineage_acquires=%llu frozen=%llu lineage_prog=%u lineage_map=%u destroyed=ENOENT post_retire_frontier=%llu repaired_frontier=%llu bytes=%zu exactly_once=1 post_retire_lineage_delta=0\n",
+	       (unsigned long long)(retired_status.last_sequence + 5U),
+	       (unsigned long long)split_retired.lineage_acquires,
+	       (unsigned long long)lineage_acquires_at_retire,
+	       split_retired.lineage_prog_id, split_retired.lineage_map_id,
+	       (unsigned long long)(retired_status.last_sequence + 7U),
+	       (unsigned long long)split_post_repaired.reader_frontier,
+	       post_retire_repair_size);
 	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
 	       (unsigned long long)policy_g1.generation,
 	       (unsigned long long)policy_g2.generation,
