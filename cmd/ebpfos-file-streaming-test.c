@@ -2826,7 +2826,7 @@ int main(void)
 		fprintf(stderr, "consumed split pair was reusable errno=%d\n", errno);
 		goto out;
 	}
-	split_size = expected_size + RECORD_SIZE;
+	split_size = expected_size + 2U * RECORD_SIZE;
 	{
 		unsigned char *expanded = realloc(observed, split_size);
 
@@ -2843,23 +2843,41 @@ int main(void)
 	memcpy(observed + expected_size, split_record, RECORD_SIZE);
 	if (write(file, split_record, RECORD_SIZE) != RECORD_SIZE ||
 	    pread(file, split_tail, RECORD_SIZE, expected_size) != RECORD_SIZE ||
+	    memcmp(split_tail, split_record, RECORD_SIZE)) {
+		fprintf(stderr, "first independent split round failed\n");
+		goto out;
+	}
+	if (make_record(split_record, 8U, TOTAL_RECORDS + 1U)) {
+		fprintf(stderr, "construct second split record failed\n");
+		goto out;
+	}
+	memcpy(observed + expected_size + RECORD_SIZE, split_record, RECORD_SIZE);
+	if (write(file, split_record, RECORD_SIZE) != RECORD_SIZE ||
+	    pread(file, split_tail, RECORD_SIZE,
+		  expected_size + RECORD_SIZE) != RECORD_SIZE ||
 	    memcmp(split_tail, split_record, RECORD_SIZE) ||
-	    verify_v2_map(e4_map_fd, observed, split_size,
-			  retired_status.last_sequence + 1U) ||
+	    verify_v2_map(split_writer_component.map_fd, observed, split_size,
+			  retired_status.last_sequence + 3U) ||
+	    verify_v2_map(split_reader_component.map_fd, observed, split_size,
+			  retired_status.last_sequence + 3U) ||
+	    verify_v2_map(e4_map_fd, observed, expected_size,
+			  TOTAL_RECORDS) ||
 	    file_status(control, file, &split_status) ||
 	    split_status.provider_id != retired_status.provider_id ||
 	    split_status.epoch != retired_status.epoch ||
 	    split_status.active_prog_id != retired_status.active_prog_id ||
 	    split_status.active_map_id != retired_status.active_map_id ||
 	    split_status.visible_size != split_size ||
-	    split_status.last_sequence != retired_status.last_sequence + 2U ||
-	    split_status.write_calls != retired_status.write_calls + 1U ||
-	    split_status.write_bytes != retired_status.write_bytes + RECORD_SIZE ||
-	    split_status.read_calls != retired_status.read_calls + 1U ||
-	    split_status.read_bytes != retired_status.read_bytes + RECORD_SIZE ||
+	    split_status.last_sequence != retired_status.last_sequence + 4U ||
+	    split_status.write_calls != retired_status.write_calls + 2U ||
+	    split_status.write_bytes !=
+		    retired_status.write_bytes + 2U * RECORD_SIZE ||
+	    split_status.read_calls != retired_status.read_calls + 2U ||
+	    split_status.read_bytes !=
+		    retired_status.read_bytes + 2U * RECORD_SIZE ||
 	    !stable_route_identity(&retired_status, &split_status)) {
 		fprintf(stderr,
-			"split authority views did not share live E4 state\n");
+			"independent split dispatch/replay oracle mismatch\n");
 		goto out;
 	}
 #endif
@@ -2914,7 +2932,7 @@ int main(void)
 		le64toh(split_writer_info.descriptor.capability_mask),
 	       split_reader_info.admission_state,
 	       split_writer_info.admission_state);
-	printf("EBPFOS_SPLIT_PAIR_PUBLISH_PASS implementation=%llu reader=%llu writer=%llu grants=%llu,%llu epoch=%llu frontier=%llu shared_prog=%u shared_map=%u bytes=%zu swapped=EPROTOTYPE reuse=EALREADY\n",
+	printf("EBPFOS_SPLIT_PAIR_PUBLISH_PASS implementation=%llu reader=%llu writer=%llu grants=%llu,%llu epoch=%llu frontier=%llu lineage_prog=%u lineage_map=%u bytes=%zu swapped=EPROTOTYPE reuse=EALREADY\n",
 	       (unsigned long long)split_publish.implementation_provider_id,
 	       (unsigned long long)split_publish.reader_provider_id,
 	       (unsigned long long)split_publish.writer_provider_id,
@@ -2927,6 +2945,13 @@ int main(void)
 	printf("EBPFOS_SPLIT_STATE_IMPORT_PASS frontier=%llu bytes=%zu reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u exact=1\n",
 	       (unsigned long long)split_publish.publish_frontier,
 	       expected_size, split_publish.reader_prog_id,
+	       split_publish.reader_map_id, split_publish.writer_prog_id,
+	       split_publish.writer_map_id);
+	printf("EBPFOS_SPLIT_DISPATCH_PASS publish_frontier=%llu synchronized_frontier=%llu bytes=%zu lineage_prog=%u lineage_map=%u reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u e4_unchanged=1\n",
+	       (unsigned long long)split_publish.publish_frontier,
+	       (unsigned long long)(retired_status.last_sequence + 3U),
+	       split_size, split_status.active_prog_id,
+	       split_status.active_map_id, split_publish.reader_prog_id,
 	       split_publish.reader_map_id, split_publish.writer_prog_id,
 	       split_publish.writer_map_id);
 	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
