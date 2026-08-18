@@ -84,8 +84,46 @@ struct ebpfos_ioc_file_split_publish_experimental {
 	_IOWR(EBPFOS_IOC_MAGIC, 0x38, \
 	      struct ebpfos_ioc_file_split_publish_experimental)
 
+#define EBPFOS_FILE_SPLIT_CONTROL_STATUS 0U
+#define EBPFOS_FILE_SPLIT_CONTROL_ARM_REPLAY_FAULT 1U
+#define EBPFOS_FILE_SPLIT_CONTROL_REPAIR_READER 2U
+#define EBPFOS_FILE_SPLIT_CONTROL_F_CORRUPT_IMPORT (1U << 0)
+
+struct ebpfos_ioc_file_split_control_experimental {
+	int32_t file_fd;
+	uint32_t operation;
+	uint32_t flags;
+	uint32_t reserved0;
+	uint64_t expected_route_id;
+	uint64_t expected_graph_epoch;
+	uint64_t expected_reader_frontier;
+	uint64_t expected_writer_frontier;
+	uint64_t route_id;
+	uint64_t graph_epoch;
+	uint64_t reader_frontier;
+	uint64_t writer_frontier;
+	uint64_t pending_sequence;
+	uint64_t pending_file_cookie;
+	uint64_t pending_visible_before;
+	uint64_t pending_visible_after;
+	uint64_t pending_size;
+	uint64_t pending_digest;
+	uint64_t visible_size;
+	uint64_t repaired_bytes;
+	uint32_t route_state;
+	uint32_t admission_gate;
+	uint32_t repair_pending;
+	uint32_t replay_fault_armed;
+};
+
+#define EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL \
+	_IOWR(EBPFOS_IOC_MAGIC, 0x39, \
+	      struct ebpfos_ioc_file_split_control_experimental)
+
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_publish_experimental) ==
 	       240, "experimental split publish ABI drift");
+_Static_assert(sizeof(struct ebpfos_ioc_file_split_control_experimental) ==
+	       160, "experimental split control ABI drift");
 #else
 #define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
 #define EMPTY_CATCHUP_WITNESS 1U
@@ -1401,7 +1439,16 @@ int main(void)
 		.reader_admission_fd = -1,
 		.writer_admission_fd = -1,
 	};
+	struct ebpfos_ioc_file_split_control_experimental split_arm = {
+		.file_fd = -1,
+	};
+	struct ebpfos_ioc_file_split_control_experimental split_writer_ahead;
+	struct ebpfos_ioc_file_split_control_experimental split_failed_repair;
+	struct ebpfos_ioc_file_split_control_experimental split_repaired;
 	struct ebpfos_ioc_file_status split_status;
+	struct ebpfos_ioc_file_status split_fenced_status;
+	struct ebpfos_ioc_file_status split_failed_status;
+	struct ebpfos_ioc_file_status split_repaired_status;
 	struct v2_forensic_oracle split_reader_forensic;
 	struct v2_forensic_oracle split_writer_forensic;
 #endif
@@ -1456,7 +1503,11 @@ int main(void)
 #ifdef EBPFOS_SIGNED_FAULT_TEST
 	unsigned char split_record[RECORD_SIZE];
 	unsigned char split_tail[RECORD_SIZE];
+	unsigned char repair_record[RECORD_SIZE];
+	unsigned char repair_tail[RECORD_SIZE];
+	unsigned char *corrupt_reader = NULL;
 	size_t split_size = 0;
+	size_t repair_size = 0;
 #endif
 	uint64_t retired_native_reads = 0;
 	uint64_t retired_native_writes = 0;
@@ -2880,6 +2931,219 @@ int main(void)
 			"independent split dispatch/replay oracle mismatch\n");
 		goto out;
 	}
+
+	split_arm.file_fd = file;
+	split_arm.operation = EBPFOS_FILE_SPLIT_CONTROL_ARM_REPLAY_FAULT;
+	split_arm.expected_route_id = enroll.route_id;
+	split_arm.expected_graph_epoch = split_publish.graph_epoch;
+	split_arm.expected_reader_frontier =
+		retired_status.last_sequence + 3U;
+	split_arm.expected_writer_frontier =
+		retired_status.last_sequence + 3U;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_arm) ||
+	    split_arm.route_id != enroll.route_id ||
+	    split_arm.graph_epoch != split_publish.graph_epoch ||
+	    split_arm.reader_frontier != retired_status.last_sequence + 3U ||
+	    split_arm.writer_frontier != retired_status.last_sequence + 3U ||
+	    split_arm.pending_sequence || split_arm.pending_size ||
+	    split_arm.visible_size != split_size || split_arm.repaired_bytes ||
+	    split_arm.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_arm.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    split_arm.repair_pending || !split_arm.replay_fault_armed) {
+		fprintf(stderr, "arm split replay fault oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	repair_size = split_size + RECORD_SIZE;
+	{
+		unsigned char *expanded = realloc(observed, repair_size);
+
+		if (!expanded) {
+			perror("grow split repair oracle");
+			goto out;
+		}
+		observed = expanded;
+	}
+	if (make_record(repair_record, 9U, TOTAL_RECORDS + 2U)) {
+		fprintf(stderr, "construct split repair record failed\n");
+		goto out;
+	}
+	memcpy(observed + split_size, repair_record, RECORD_SIZE);
+	if (write(file, repair_record, RECORD_SIZE) != RECORD_SIZE) {
+		fprintf(stderr,
+			"writer commit was not acknowledged exactly once errno=%d\n",
+			errno);
+		goto out;
+	}
+	errno = 0;
+	if (pread(file, repair_tail, RECORD_SIZE, split_size) != -1 ||
+	    errno != EIO) {
+		fprintf(stderr, "fenced split reader remained observable errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	memset(&split_writer_ahead, 0, sizeof(split_writer_ahead));
+	split_writer_ahead.file_fd = file;
+	split_writer_ahead.operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS;
+	split_writer_ahead.expected_route_id = enroll.route_id;
+	split_writer_ahead.expected_graph_epoch = split_publish.graph_epoch;
+	split_writer_ahead.expected_reader_frontier =
+		retired_status.last_sequence + 3U;
+	split_writer_ahead.expected_writer_frontier =
+		retired_status.last_sequence + 5U;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_writer_ahead) ||
+	    split_writer_ahead.route_id != enroll.route_id ||
+	    split_writer_ahead.graph_epoch != split_publish.graph_epoch ||
+	    split_writer_ahead.reader_frontier !=
+		    retired_status.last_sequence + 3U ||
+	    split_writer_ahead.writer_frontier !=
+		    retired_status.last_sequence + 5U ||
+	    split_writer_ahead.pending_sequence !=
+		    retired_status.last_sequence + 5U ||
+	    split_writer_ahead.pending_file_cookie != split_status.file_cookie ||
+	    split_writer_ahead.pending_visible_before != split_size ||
+	    split_writer_ahead.pending_visible_after != repair_size ||
+	    split_writer_ahead.pending_size != RECORD_SIZE ||
+	    split_writer_ahead.pending_digest !=
+		    digest_bytes(repair_record, RECORD_SIZE) ||
+	    split_writer_ahead.visible_size != repair_size ||
+	    split_writer_ahead.repaired_bytes ||
+	    split_writer_ahead.route_state != EBPFOS_FILE_ROUTE_FENCED ||
+	    split_writer_ahead.admission_gate != EBPFOS_FILE_ADMISSION_FAILED ||
+	    !split_writer_ahead.repair_pending ||
+	    split_writer_ahead.replay_fault_armed ||
+	    file_status(control, file, &split_fenced_status) ||
+	    split_fenced_status.visible_size != repair_size ||
+	    split_fenced_status.last_sequence !=
+		    retired_status.last_sequence + 5U ||
+	    split_fenced_status.write_calls != split_status.write_calls + 1U ||
+	    split_fenced_status.write_bytes !=
+		    split_status.write_bytes + RECORD_SIZE ||
+	    split_fenced_status.read_calls != split_status.read_calls ||
+	    split_fenced_status.read_bytes != split_status.read_bytes ||
+	    split_fenced_status.fault_count != split_status.fault_count + 1U ||
+	    split_fenced_status.route_state != EBPFOS_FILE_ROUTE_FENCED ||
+	    !stable_route_identity(&split_status, &split_fenced_status) ||
+	    verify_v2_map(split_writer_component.map_fd, observed, repair_size,
+			  retired_status.last_sequence + 5U) ||
+	    verify_v2_map(split_reader_component.map_fd, observed, split_size,
+			  retired_status.last_sequence + 3U) ||
+	    verify_v2_map(e4_map_fd, observed, expected_size, TOTAL_RECORDS)) {
+		fprintf(stderr, "writer-ahead split oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	split_failed_repair = split_writer_ahead;
+	split_failed_repair.operation =
+		EBPFOS_FILE_SPLIT_CONTROL_REPAIR_READER;
+	split_failed_repair.flags =
+		EBPFOS_FILE_SPLIT_CONTROL_F_CORRUPT_IMPORT;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_failed_repair) != -1 || errno != EREMOTEIO) {
+		fprintf(stderr,
+			"corrupt split repair did not fail validation errno=%d\n",
+			errno);
+		goto out;
+	}
+	memset(&split_failed_repair, 0, sizeof(split_failed_repair));
+	split_failed_repair.file_fd = file;
+	split_failed_repair.operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS;
+	split_failed_repair.expected_route_id = enroll.route_id;
+	split_failed_repair.expected_graph_epoch = split_publish.graph_epoch;
+	split_failed_repair.expected_reader_frontier =
+		retired_status.last_sequence + 3U;
+	split_failed_repair.expected_writer_frontier =
+		retired_status.last_sequence + 5U;
+	corrupt_reader = malloc(repair_size);
+	if (!corrupt_reader) {
+		perror("allocate corrupt reader oracle");
+		goto out;
+	}
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_failed_repair) ||
+	    split_failed_repair.reader_frontier !=
+		    split_writer_ahead.reader_frontier ||
+	    split_failed_repair.writer_frontier !=
+		    split_writer_ahead.writer_frontier ||
+	    split_failed_repair.pending_sequence !=
+		    split_writer_ahead.pending_sequence ||
+	    split_failed_repair.pending_file_cookie !=
+		    split_writer_ahead.pending_file_cookie ||
+	    split_failed_repair.pending_visible_before !=
+		    split_writer_ahead.pending_visible_before ||
+	    split_failed_repair.pending_visible_after !=
+		    split_writer_ahead.pending_visible_after ||
+	    split_failed_repair.pending_size != split_writer_ahead.pending_size ||
+	    split_failed_repair.pending_digest !=
+		    split_writer_ahead.pending_digest ||
+	    split_failed_repair.route_state != EBPFOS_FILE_ROUTE_FENCED ||
+	    split_failed_repair.admission_gate !=
+		    EBPFOS_FILE_ADMISSION_FAILED ||
+	    !split_failed_repair.repair_pending ||
+	    file_status(control, file, &split_failed_status) ||
+	    split_failed_status.last_sequence != split_fenced_status.last_sequence ||
+	    split_failed_status.visible_size != split_fenced_status.visible_size ||
+	    split_failed_status.write_calls != split_fenced_status.write_calls ||
+	    split_failed_status.read_calls != split_fenced_status.read_calls ||
+	    split_failed_status.fault_count != split_fenced_status.fault_count ||
+	    split_failed_status.route_state != EBPFOS_FILE_ROUTE_FENCED ||
+	    read_v2_map(split_reader_component.map_fd, corrupt_reader,
+			repair_size, retired_status.last_sequence + 5U) ||
+	    corrupt_reader[0] != (unsigned char)(observed[0] ^ 1U) ||
+	    memcmp(corrupt_reader + 1, observed + 1, repair_size - 1U) ||
+	    verify_v2_map(split_writer_component.map_fd, observed, repair_size,
+			  retired_status.last_sequence + 5U)) {
+		fprintf(stderr,
+			"failed split repair did not remain closed errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	split_repaired = split_writer_ahead;
+	split_repaired.operation = EBPFOS_FILE_SPLIT_CONTROL_REPAIR_READER;
+	split_repaired.flags = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_repaired) ||
+	    split_repaired.reader_frontier !=
+		    retired_status.last_sequence + 5U ||
+	    split_repaired.writer_frontier !=
+		    retired_status.last_sequence + 5U ||
+	    split_repaired.pending_sequence || split_repaired.pending_size ||
+	    split_repaired.pending_digest ||
+	    split_repaired.visible_size != repair_size ||
+	    split_repaired.repaired_bytes != repair_size ||
+	    split_repaired.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_repaired.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    split_repaired.repair_pending || split_repaired.replay_fault_armed ||
+	    pread(file, repair_tail, RECORD_SIZE, split_size) != RECORD_SIZE ||
+	    memcmp(repair_tail, repair_record, RECORD_SIZE) ||
+	    file_status(control, file, &split_repaired_status) ||
+	    split_repaired_status.visible_size != repair_size ||
+	    split_repaired_status.last_sequence !=
+		    retired_status.last_sequence + 6U ||
+	    split_repaired_status.write_calls != split_status.write_calls + 1U ||
+	    split_repaired_status.write_bytes !=
+		    split_status.write_bytes + RECORD_SIZE ||
+	    split_repaired_status.read_calls != split_status.read_calls + 1U ||
+	    split_repaired_status.read_bytes !=
+		    split_status.read_bytes + RECORD_SIZE ||
+	    split_repaired_status.fault_count != split_status.fault_count + 1U ||
+	    split_repaired_status.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !stable_route_identity(&split_status, &split_repaired_status) ||
+	    verify_v2_map(split_writer_component.map_fd, observed, repair_size,
+			  retired_status.last_sequence + 5U) ||
+	    verify_v2_map(split_reader_component.map_fd, observed, repair_size,
+			  retired_status.last_sequence + 5U) ||
+	    verify_v2_map(e4_map_fd, observed, expected_size, TOTAL_RECORDS)) {
+		fprintf(stderr, "successful split reader repair oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
 #endif
 
 	printf("EBPFOS_BUSYBOX_4OFD_PASS sha256=%s pids=%d,%d,%d,%d cookies=%llu,%llu,%llu,%llu begin_phases=%u,%u,%u,%u records=%u per_writer=%u bytes=%u enospc=0\n",
@@ -2954,6 +3218,18 @@ int main(void)
 	       split_status.active_map_id, split_publish.reader_prog_id,
 	       split_publish.reader_map_id, split_publish.writer_prog_id,
 	       split_publish.writer_map_id);
+	printf("EBPFOS_SPLIT_REPAIR_PASS pre_fault_frontier=%llu writer_ahead_frontier=%llu repaired_frontier=%llu bytes=%zu pending_sequence=%llu pending_size=%u pending_digest=%016llx lineage_prog=%u lineage_map=%u reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u validation=EREMOTEIO exactly_once=1 e4_unchanged=1\n",
+	       (unsigned long long)(retired_status.last_sequence + 3U),
+	       (unsigned long long)(retired_status.last_sequence + 5U),
+	       (unsigned long long)split_repaired.reader_frontier,
+	       repair_size,
+	       (unsigned long long)split_writer_ahead.pending_sequence,
+	       RECORD_SIZE,
+	       (unsigned long long)split_writer_ahead.pending_digest,
+	       split_repaired_status.active_prog_id,
+	       split_repaired_status.active_map_id,
+	       split_publish.reader_prog_id, split_publish.reader_map_id,
+	       split_publish.writer_prog_id, split_publish.writer_map_id);
 	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
 	       (unsigned long long)policy_g1.generation,
 	       (unsigned long long)policy_g2.generation,
@@ -3059,6 +3335,7 @@ out:
 	ebpfos_admitted_component_close(&e3_component);
 	ebpfos_admitted_component_close(&e2_component);
 	ebpfos_package_close(admission_package);
+	free(corrupt_reader);
 #endif
 	if (control >= 0)
 		close(control);
