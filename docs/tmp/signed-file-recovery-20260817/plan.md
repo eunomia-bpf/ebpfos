@@ -138,7 +138,10 @@
 ## Execution
 
 - Authoritative command or workflow: `EBPFOS_ADMISSION_PROFILE=fault-test
-  RUN_ID=<id> make kvm-test` in the Will dev container.
+  RUN_ID=<id> make KERNEL_OUT=.build/kernel-x86_64-fault-signed-20260817g
+  kvm-test` in the Will dev container. The matched production control uses
+  `EBPFOS_ADMISSION_PROFILE=production` and
+  `KERNEL_OUT=.build/kernel-x86_64-production-signed-final-20260817`.
 - Executable authority sequence and assertions:
   1. activate policy g1 and assert policy status generation/digest;
   2. enroll the file and assert a generation-1 signed-native binding with the
@@ -198,3 +201,14 @@
 - Known deviations: this cell begins with the fault profile's signed V2 E2
   descriptor, so V1 schema evolution remains evidenced by the legacy ablation;
   the next experiment must not conflate that with a signed V1 chain.
+
+## Outcome
+
+The supporting cell passed. One preflight, three canonical fault-profile boots,
+one clean-tree fault-profile boot, and the matched clean-tree production control
+completed on Will. The integrated wrong-active-content-digest control returned
+`EXDEV`; E2, E3, and E4 admission grants were `CONSUMED`; the public-package
+inventory contained no private paths or private-key markers; and the production
+Native -> V1 -> V2 -> E3 -> E4 path remained compatible. See
+`result-review.md` for immutable identities, artifact hashes, failures found
+during preflight, and the bounded interpretation.

@@ -66,3 +66,27 @@ vCPUs and operations must complete during state copy. A nucleus-independent
 ptrace history and host checker reconstruct final bytes and reject any lost or
 duplicated syscall, epoch ambiguity, authority growth, identity change,
 uncovered tmpfs escape, or post-cutover entry into the retired tmpfs bodies.
+
+### Signed authority on the live recovery path
+
+The 2026-08-17 supporting cell replaced the claim-bearing raw-prog/map-FD
+control path with a signed Native -> E2 -> faulting E3 -> fresh E4 chain. On
+Will, one preflight and three canonical KVM boots passed, followed by a clean
+fault-profile boot and a clean matched production control at parent commit
+`9337b5fa4906a54699ce79835422e7e6db097201` and kernel commit
+`96ac9a5280c4469fe9102e2622fd809239208ad1`.
+
+The signed run consumed all three admission grants, rejected a request whose
+only invalid field was the active-content digest with `EXDEV`, preserved the
+same application and open FDs, matched the independent syscall/byte oracle,
+retired the old provider, and embedded no private path or private-key marker in
+the initramfs package. The production control retained the existing signed
+package loader, V1-to-V2 schema evolution, recovery, refinement, and aggregate
+pass gates. Detailed run IDs, hashes, failure analysis, and interpretation are
+recorded in
+`docs/tmp/signed-file-recovery-20260817/result-review.md`.
+
+This is positive authority-correspondence evidence for RQ1 and clears the
+read/write-provider split dependency. RQ1 remains open because the local
+theorem and split/merge composition evidence are not yet complete; the signed
+path also begins at V2 and does not itself establish signed V1 evolution.
