@@ -1402,6 +1402,8 @@ int main(void)
 		.writer_admission_fd = -1,
 	};
 	struct ebpfos_ioc_file_status split_status;
+	struct v2_forensic_oracle split_reader_forensic;
+	struct v2_forensic_oracle split_writer_forensic;
 #endif
 	struct ebpfos_ioc_file_recovery_retire recovery_retire = {
 		.file_fd = -1,
@@ -2788,6 +2790,8 @@ int main(void)
 	    split_publish.reader_map_id != split_reader_component.map_id ||
 	    split_publish.writer_prog_id != split_writer_component.prog_id ||
 	    split_publish.writer_map_id != split_writer_component.map_id ||
+	    split_publish.reader_prog_id == split_publish.writer_prog_id ||
+	    split_publish.reader_map_id == split_publish.writer_map_id ||
 	    memcmp(split_publish.reader_content_digest,
 		   split_reader_component.content_digest, 32) ||
 	    memcmp(split_publish.writer_content_digest,
@@ -2799,6 +2803,21 @@ int main(void)
 				      EBPFOS_ADMISSION_CONSUMED, 2,
 				      &split_writer_consumed_info)) {
 		fprintf(stderr, "atomic split publication oracle mismatch\n");
+		goto out;
+	}
+	if (verify_v2_map(split_reader_component.map_fd, observed, expected_size,
+			  retired_status.last_sequence) ||
+	    verify_v2_map(split_writer_component.map_fd, observed, expected_size,
+			  retired_status.last_sequence) ||
+	    read_v2_forensic(split_reader_component.map_fd,
+			     &split_reader_forensic) ||
+	    read_v2_forensic(split_writer_component.map_fd,
+			     &split_writer_forensic) ||
+	    memcmp(&split_reader_forensic, &zero_forensic,
+		   sizeof(split_reader_forensic)) ||
+	    memcmp(&split_writer_forensic, &zero_forensic,
+		   sizeof(split_writer_forensic))) {
+		fprintf(stderr, "split role state import oracle mismatch\n");
 		goto out;
 	}
 	errno = 0;
@@ -2905,6 +2924,11 @@ int main(void)
 	       (unsigned long long)split_publish.publish_frontier,
 	       split_status.active_prog_id, split_status.active_map_id,
 	       split_size);
+	printf("EBPFOS_SPLIT_STATE_IMPORT_PASS frontier=%llu bytes=%zu reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u exact=1\n",
+	       (unsigned long long)split_publish.publish_frontier,
+	       expected_size, split_publish.reader_prog_id,
+	       split_publish.reader_map_id, split_publish.writer_prog_id,
+	       split_publish.writer_map_id);
 	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
 	       (unsigned long long)policy_g1.generation,
 	       (unsigned long long)policy_g2.generation,

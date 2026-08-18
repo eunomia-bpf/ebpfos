@@ -155,6 +155,10 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		result_finish failed "$code" "signed split-pair publish marker absent"
 		exit 1
 	fi
+	if ! grep -q EBPFOS_SPLIT_STATE_IMPORT_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "split state import marker absent"
+		exit 1
+	fi
 	if ! grep -q EBPFOS_SIGNED_PROFILE_ISOLATION_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "signed profile isolation marker absent"
 		exit 1
