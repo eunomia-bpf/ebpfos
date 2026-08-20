@@ -45,9 +45,14 @@ Every turn must make concrete progress:
 5. commit validated work in small human-readable commits and push the current
    branch; leave a precise next step for the following turn.
 
-The current reproduced blocker is `E3 forensic marker was not observable` on
-both lab and will, with guest TSC/watchdog instability. Resolve or sharply
-isolate that path before claiming the existing replacement experiment passes.
+The historical blocker `E3 forensic marker was not observable` reproduced on
+both lab and Will with guest TSC/watchdog instability.  It was isolated to the
+legacy recovery admission identity check and fixed by kernel commit
+`96ac9a5280c4469fe9102e2622fd809239208ad1`: a legacy BPF route has a program
+identity even when it has no signed binding.  Clean run
+`goal-e3-final-20260817T184959Z` and later signed/split canonical runs observe
+the marker and complete recovery despite the independent TSC warning.  Treat
+any recurrence or missing marker as a hard failure; do not regress this gate.
 Do not claim whole-OS replacement from compilation, attachment, hook coverage,
 or partial guest markers. Measure application continuity, abstract-state
 correctness, authority preservation, rollback, and remaining calls into retired

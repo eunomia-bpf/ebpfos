@@ -423,8 +423,11 @@ stronger results.
 `ProviderSplit.tla` is the formal gate for changing graph topology rather than
 only replacing one implementation behind one route.  It starts with one live
 provider carrying `read + append` authority and publishes a role-separated
-reader/writer pair under one graph epoch.  The stable object identity and
-application-visible append history do not change across that graph rewrite.
+reader/writer pair under one graph epoch.  After the combined predecessor is
+retired, it can also cold-seal both roles into a dormant checkpoint and restore
+the same abstract object into fresh role instances at the next graph epoch.
+The stable object identity and application-visible append history do not
+change across either graph rewrite.
 
 The writer is authoritative.  Its commit is the abstract append linearization
 point and atomically records one ordered delta, closes the read gate, and keeps
@@ -435,9 +438,19 @@ only the reader to the publication image and replays the retained suffix; the
 writer is never invoked again.  The predecessor remains usable only by calls
 captured before publication and can be retired only after those calls drain.
 
+Cold seal closes role admission, drains every acquired role token, requires
+equal reader/writer images at one frontier, and detaches both executable role
+instances.  No provider is live and no operation can acquire the route while
+it is checkpointed.  Invalid or mixed restore records leave that closed state
+unchanged.  A valid restore consumes the checkpoint once, preserves the
+retired-predecessor witness, imports the checkpoint image into both fresh
+roles, validates them, and atomically publishes graph epoch three.  Subsequent
+append and reader-repair actions use the ordinary split protocol.
+
 The abstract refinement map exposes only the append history and read results.
 Candidate copying, predecessor delta replay, pair publication, graph epochs,
-reader catch-up, recovery, and retirement must project to stuttering steps.
+reader catch-up, recovery, retirement, cold seal, rejected restore, and valid
+restore must project to stuttering steps.
 `AbstractTraceSpec` permits a unique append or a read of exactly the current
 history, while the concrete invariants additionally enforce:
 
@@ -446,7 +459,10 @@ history, while the concrete invariants additionally enforce:
 - authority conservation plus exact read-only/append-only roles;
 - exact candidate catch-up, writer delta retention, and reader replay;
 - a closed read gate and pending syscall whenever the reader lags; and
-- no writer replay during reader recovery or predecessor use after retirement.
+- no writer replay during reader recovery or predecessor use after retirement;
+- drained, provider-free, fail-closed checkpoint dormancy;
+- exact abstract-state preservation into fresh role instances; and
+- one-shot, validated restore without predecessor resurrection.
 
 Run the canonical, coverage, reachability, and premise-removal gates directly:
 
@@ -454,14 +470,14 @@ Run the canonical, coverage, reachability, and premise-removal gates directly:
 ./formal/check-provider-split.sh .build/tools/tla2tools.jar all
 ```
 
-TLC 2.19 exhaustively checked the canonical two-write, one-old-call, two-epoch
-bounds on 2026-08-18.  It checked the abstract trace property and all sixteen
+TLC 2.19 exhaustively checked the canonical two-write, one-call, three-epoch
+bounds on 2026-08-20.  It checked the abstract trace property and all 23
 invariants without an error:
 
 ```text
 Model checking completed. No error has been found.
-1530 states generated, 960 distinct states found, 0 states left on queue.
-The depth of the complete state graph search is 12.
+5983 states generated, 2796 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 15.
 ```
 
 Action coverage exercised every canonical transition.  Selected successor
@@ -471,23 +487,30 @@ counts were:
 <CombinedAppend ...>: 48:76
 <ReplaySplitDelta ...>: 40:90
 <AcquireOld ...>: 29:68
-<CompleteOld ...>: 29:216
+<CompleteOld ...>: 29:364
 <PublishPair ...>: 81:114
-<WriterCommit ...>: 84:140
-<ReaderApply ...>: 84:140
-<FaultReader ...>: 110:140
-<RecoverReaderOne ...>: 48:80
-<ReadObserve ...>: 143:197
-<RetireOld ...>: 252:252
+<WriterCommit ...>: 152:416
+<ReaderApply ...>: 140:416
+<FaultReader ...>: 308:416
+<RecoverReaderOne ...>: 80:224
+<ReadObserve ...>: 175:464
+<RetireOld ...>: 252:504
+<AcquireRole ...>: 938:938
+<CompleteRole ...>: 0:1092
+<SealCheckpoint ...>: 196:196
+<RejectInvalidRestore ...>: 196:196
+<RestorePairImage ...>: 120:392
 ```
 
-Two false-invariant reachability gates reject vacuous safety.  TLC found one
-trace that publishes the pair, catches up a post-split write, and retires the
-predecessor after 387 generated / 273 distinct states.  It independently found
-a trace with writer commit, reader fault, reader-only rebuild, exact catch-up,
-and zero writer replays after 310 generated / 221 distinct states.
+Four false-invariant reachability gates reject vacuous safety.  TLC found the
+original successful split/retirement and reader-only recovery traces after
+475/322 and 356/249 generated/distinct states.  It found a cold seal, complete
+role destruction, fresh pair restore, and post-restore append/catch-up after
+1,682/985 states.  It independently reached rejection of an invalid record
+with the route closed, no provider live, and state unchanged after 396/271
+states.
 
-Ten executable mutants each remove one declared premise and must fail its
+Twenty executable mutants each remove one declared premise and must fail its
 named semantic invariant rather than parsing, typing, or an unrelated check:
 
 ```text
@@ -501,12 +524,24 @@ ProviderSplitMutantMixedEpoch          -> SingleEpochRouting
 ProviderSplitMutantWrongPredecessor    -> SignedPairPredecessor
 ProviderSplitMutantWriterReplay        -> NoWriterReplayDuringReaderRecovery
 ProviderSplitMutantRetireBeforeDrain   -> RetirementAfterDrain
+ProviderSplitMutantCheckpointBeforeDrain -> CheckpointClosesCalls
+ProviderSplitMutantSealUnequal         -> CorruptOrMixedRestoreIsAtomic
+ProviderSplitMutantReopenCheckpoint    -> CheckpointClosesCalls
+ProviderSplitMutantCheckpointRoleLive  -> NoProviderLiveWhileCheckpointed
+ProviderSplitMutantRestoreOneRole      -> RestoreUsesFreshRoleInstances
+ProviderSplitMutantReuseCheckpoint     -> CheckpointOneShot
+ProviderSplitMutantResurrectE4         -> NoE4Resurrection
+ProviderSplitMutantPublishUnvalidatedRestore -> CorruptOrMixedRestoreIsAtomic
+ProviderSplitMutantAcceptCorruptRestore -> CorruptOrMixedRestoreIsAtomic
+ProviderSplitMutantReuseRoleInstances  -> RestoreUsesFreshRoleInstances
 ```
 
 This result is bounded safety, not a runtime result or liveness proof.  It has
 no fairness condition and does not establish that copy, drain, catch-up,
 recovery, or retirement eventually completes.  It also does not prove
-correspondence from the kernel implementation, eBPF programs, locks, memory
-ordering, signatures, or KVM traces to these actions.  Runtime UAPI work and
-the real fault-injected KVM cell remain gated on implementing and testing that
-correspondence.
+correspondence from the kernel implementation, SHA-256 record format, eBPF
+programs, locks, memory ordering, signatures, or KVM traces to these actions.
+It models a component-graph stop/start within one live boot, not host-reboot
+durability or external monotonic rollback protection.  The kernel-private
+seal/restore ABI and real fault-injected KVM cell remain gated on implementing
+and testing that correspondence.
