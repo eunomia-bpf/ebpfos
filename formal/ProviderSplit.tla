@@ -11,7 +11,10 @@ EXTENDS Naturals, Sequences, FiniteSets
  *                                                                         *
  * This is a finite protocol/refinement model with no fairness.  It does not *
  * prove the C implementation, kernel memory ordering, signatures, hashing, *
- * the BPF verifier, liveness, or crash durability.                          *
+ * the BPF verifier, liveness, or host-reboot durability.  After predecessor *
+ * retirement it also models a bounded cold component-graph checkpoint: both *
+ * role instances are drained and detached, calls fail closed, and a fresh   *
+ * signed pair restores the same abstract object at a new graph epoch.        *
  *************************************************************************)
 
 CONSTANTS
@@ -26,7 +29,12 @@ CONSTANTS
 Mutations ==
     {"none", "partial_publish", "open_read_lag", "lost_delta",
      "duplicate_replay", "reader_append", "writer_read", "mixed_epoch",
-     "wrong_predecessor", "writer_replay_recovery", "retire_before_drain"}
+     "wrong_predecessor", "writer_replay_recovery", "retire_before_drain",
+     "checkpoint_before_drain", "seal_unequal", "reopen_checkpointed",
+     "checkpoint_one_role_live", "restore_one_role", "reuse_checkpoint",
+     "resurrect_predecessor",
+     "publish_unvalidated_restore", "accept_corrupt_restore",
+     "reuse_role_instances"}
 
 ASSUME Writes # {}
 ASSUME IsFiniteSet(Writes)
@@ -35,14 +43,16 @@ ASSUME IsFiniteSet(OldCalls)
 ASSUME ObjectId # NoObject
 ASSUME ObjectId # WrongObject
 ASSUME NoObject # WrongObject
-ASSUME MaxEpoch >= 2
+ASSUME MaxEpoch >= 3
 ASSUME Mutation \in Mutations
 
 Providers == {"combined", "reader", "writer", "none"}
-Phases == {"combined", "prepared", "published", "recovering"}
+Phases == {"combined", "prepared", "published", "recovering", "checkpointed"}
 WriteStates == {"ready", "returned", "writer_committed"}
 Roles == {"none", "read_replica", "append_authority"}
+RoleNames == {"reader", "writer"}
 Rights == {"read", "append", "admin"}
+CheckpointIds == {"none", "checkpoint1"}
 
 Prefix(s, n) == IF n = 0 THEN <<>> ELSE SubSeq(s, 1, n)
 SuffixAfter(s, n) == IF n = Len(s) THEN <<>> ELSE SubSeq(s, n + 1, Len(s))
@@ -86,8 +96,38 @@ VARIABLES
     oldUseAtRetire,
     readerFaultSeen,
     writerReplayCount,
+    checkpointed,
+    checkpointId,
+    checkpointImage,
+    checkpointReaderImage,
+    checkpointFrontier,
+    checkpointEpoch,
+    restoreGeneration,
+    checkpointConsumed,
+    splitAdmissionOpen,
+    roleInflight,
+    roleLive,
+    roleInstance,
+    restoreValidated,
+    invalidRestoreRejected,
     lastRead,
     readCount
+
+coldVars ==
+    << checkpointed, checkpointId, checkpointImage, checkpointReaderImage,
+       checkpointFrontier, checkpointEpoch, restoreGeneration,
+       checkpointConsumed, splitAdmissionOpen, roleInflight, roleLive,
+       roleInstance, restoreValidated, invalidRestoreRejected >>
+
+legacyVars ==
+    << phase, graphEpoch, readEpoch, writeEpoch, readRoute, writeRoute,
+       pairPublished, pairSigned, predecessorValid, readerObject,
+       writerObject, readerRole, writerRole, readerRights, writerRights,
+       combinedImage, readerImage, writerImage, splitBase, splitDelta,
+       splitReplay, appHistory, postDelta, publishFrontier, writerFrontier,
+       readerFrontier, readGateOpen, writeState, oldAdmissionOpen,
+       oldInflight, oldRetired, oldUseCount, oldUseAtRetire,
+       readerFaultSeen, writerReplayCount, lastRead, readCount >>
 
 vars ==
     << phase, graphEpoch, readEpoch, writeEpoch, readRoute, writeRoute,
@@ -97,7 +137,11 @@ vars ==
        splitReplay, appHistory, postDelta, publishFrontier, writerFrontier,
        readerFrontier, readGateOpen, writeState, oldAdmissionOpen,
        oldInflight, oldRetired, oldUseCount, oldUseAtRetire,
-       readerFaultSeen, writerReplayCount, lastRead, readCount >>
+       readerFaultSeen, writerReplayCount, checkpointed, checkpointId,
+       checkpointImage, checkpointReaderImage, checkpointFrontier,
+       checkpointEpoch, restoreGeneration, checkpointConsumed,
+       splitAdmissionOpen, roleInflight, roleLive, roleInstance,
+       restoreValidated, invalidRestoreRejected, lastRead, readCount >>
 
 abstractVars == <<appHistory, lastRead, readCount>>
 
@@ -137,6 +181,20 @@ Init ==
     /\ oldUseAtRetire = 0
     /\ readerFaultSeen = FALSE
     /\ writerReplayCount = 0
+    /\ checkpointed = FALSE
+    /\ checkpointId = "none"
+    /\ checkpointImage = <<>>
+    /\ checkpointReaderImage = <<>>
+    /\ checkpointFrontier = 0
+    /\ checkpointEpoch = 0
+    /\ restoreGeneration = 0
+    /\ checkpointConsumed = FALSE
+    /\ splitAdmissionOpen = FALSE
+    /\ roleInflight = {}
+    /\ roleLive = {}
+    /\ roleInstance = [r \in RoleNames |-> 0]
+    /\ restoreValidated = FALSE
+    /\ invalidRestoreRejected = FALSE
     /\ lastRead = <<>>
     /\ readCount = 0
 
@@ -164,6 +222,7 @@ CombinedAppend(w) ==
            oldAdmissionOpen, oldInflight, oldRetired, oldUseCount,
            oldUseAtRetire, readerFaultSeen, writerReplayCount, lastRead,
            readCount >>
+    /\ UNCHANGED coldVars
 
 PrepareSplit ==
     /\ phase = "combined"
@@ -185,6 +244,8 @@ PrepareSplit ==
     /\ splitBase' = combinedImage
     /\ splitDelta' = <<>>
     /\ splitReplay' = 0
+    /\ roleLive' = RoleNames
+    /\ roleInstance' = [r \in RoleNames |-> 1]
     /\ UNCHANGED
         << graphEpoch, readEpoch, writeEpoch, readRoute, writeRoute,
            pairPublished, combinedImage, appHistory, postDelta,
@@ -192,6 +253,11 @@ PrepareSplit ==
            writeState, oldAdmissionOpen, oldInflight, oldRetired,
            oldUseCount, oldUseAtRetire, readerFaultSeen, writerReplayCount,
            lastRead, readCount >>
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
+           restoreGeneration, checkpointConsumed, splitAdmissionOpen,
+           roleInflight, restoreValidated, invalidRestoreRejected >>
 
 ReplaySplitDelta ==
     /\ phase = "prepared"
@@ -208,6 +274,7 @@ ReplaySplitDelta ==
            writeState, oldAdmissionOpen, oldInflight, oldRetired,
            oldUseCount, oldUseAtRetire, readerFaultSeen, writerReplayCount,
            lastRead, readCount >>
+    /\ UNCHANGED coldVars
 
 AcquireOld(c) ==
     /\ c \in OldCalls
@@ -225,6 +292,7 @@ AcquireOld(c) ==
            writerFrontier, readerFrontier, readGateOpen, writeState,
            oldAdmissionOpen, oldRetired, oldUseCount, oldUseAtRetire,
            readerFaultSeen, writerReplayCount, lastRead, readCount >>
+    /\ UNCHANGED coldVars
 
 CompleteOld(c) ==
     /\ c \in oldInflight
@@ -240,6 +308,7 @@ CompleteOld(c) ==
            writerFrontier, readerFrontier, readGateOpen, writeState,
            oldAdmissionOpen, oldRetired, oldUseAtRetire, readerFaultSeen,
            writerReplayCount, lastRead, readCount >>
+    /\ UNCHANGED coldVars
 
 (***************************************************************************
  * One transition publishes both role bindings and their common graph      *
@@ -266,6 +335,7 @@ PublishPair ==
     /\ postDelta' = <<>>
     /\ readGateOpen' = TRUE
     /\ oldAdmissionOpen' = FALSE
+    /\ splitAdmissionOpen' = TRUE
     /\ UNCHANGED
         << pairSigned, readerObject, writerObject, readerRole, writerRole,
            readerRights, writerRights, combinedImage, readerImage,
@@ -273,6 +343,11 @@ PublishPair ==
            writeState, oldInflight, oldRetired, oldUseCount,
            oldUseAtRetire, readerFaultSeen, writerReplayCount, lastRead,
            readCount >>
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
+           restoreGeneration, checkpointConsumed, roleInflight, roleLive,
+           roleInstance, restoreValidated, invalidRestoreRejected >>
 
 (***************************************************************************
  * The writer commit is the abstract append.  The read gate closes in the  *
@@ -283,6 +358,8 @@ WriterCommit(w) ==
     /\ w \in Writes
     /\ phase = "published"
     /\ pairPublished
+    /\ splitAdmissionOpen
+    /\ "writer" \in roleLive
     /\ writeRoute = "writer"
     /\ writeState[w] = "ready"
     /\ \A x \in Writes : writeState[x] # "writer_committed"
@@ -301,10 +378,12 @@ WriterCommit(w) ==
            publishFrontier, readerFrontier, oldAdmissionOpen, oldInflight,
            oldRetired, oldUseCount, oldUseAtRetire, readerFaultSeen,
            writerReplayCount, lastRead, readCount >>
+    /\ UNCHANGED coldVars
 
 ReaderApply(w) ==
     /\ w \in Writes
     /\ phase = "published"
+    /\ "reader" \in roleLive
     /\ writeState[w] = "writer_committed"
     /\ readerFrontier < writerFrontier
     /\ readerFrontier - publishFrontier < Len(postDelta)
@@ -324,6 +403,7 @@ ReaderApply(w) ==
            oldAdmissionOpen, oldInflight, oldRetired, oldUseCount,
            oldUseAtRetire, readerFaultSeen, writerReplayCount, lastRead,
            readCount >>
+    /\ UNCHANGED coldVars
 
 (***************************************************************************
  * A fault after writer commit discards only the reader replica.  Recovery  *
@@ -332,6 +412,7 @@ ReaderApply(w) ==
 FaultReader(w) ==
     /\ w \in Writes
     /\ phase = "published"
+    /\ roleLive = RoleNames
     /\ writeState[w] = "writer_committed"
     /\ readerFrontier < writerFrontier
     /\ phase' = "recovering"
@@ -353,10 +434,12 @@ FaultReader(w) ==
            postDelta, publishFrontier, writerFrontier, writeState,
            oldAdmissionOpen, oldInflight, oldRetired, oldUseCount,
            oldUseAtRetire, lastRead, readCount >>
+    /\ UNCHANGED coldVars
 
 RecoverReaderOne(w) ==
     /\ w \in Writes
     /\ phase = "recovering"
+    /\ roleLive = RoleNames
     /\ writeState[w] = "writer_committed"
     /\ readerFrontier < writerFrontier
     /\ readerFrontier - publishFrontier < Len(postDelta)
@@ -379,10 +462,12 @@ RecoverReaderOne(w) ==
            oldAdmissionOpen, oldInflight, oldRetired, oldUseCount,
            oldUseAtRetire, readerFaultSeen, writerReplayCount, lastRead,
            readCount >>
+    /\ UNCHANGED coldVars
 
 ReadObserve ==
     /\ phase \in {"combined", "prepared", "published"}
     /\ readGateOpen
+    /\ (pairPublished => /\ splitAdmissionOpen /\ "reader" \in roleLive)
     /\ readCount = 0
     /\ lastRead' = IF pairPublished THEN readerImage ELSE combinedImage
     /\ readCount' = readCount + 1
@@ -395,6 +480,7 @@ ReadObserve ==
            writerFrontier, readerFrontier, readGateOpen, writeState,
            oldAdmissionOpen, oldInflight, oldRetired, oldUseCount,
            oldUseAtRetire, readerFaultSeen, writerReplayCount >>
+    /\ UNCHANGED coldVars
 
 RetireOld ==
     /\ phase = "published"
@@ -414,6 +500,175 @@ RetireOld ==
            writerFrontier, readerFrontier, readGateOpen, writeState,
            oldAdmissionOpen, oldInflight, oldUseCount, readerFaultSeen,
            writerReplayCount, lastRead, readCount >>
+    /\ UNCHANGED coldVars
+
+(***************************************************************************
+ * Calls through the split graph acquire a role-generation token before     *
+ * execution.  Checkpoint seal closes admission and drains these tokens      *
+ * before either role instance can be detached.                              *
+ *************************************************************************)
+AcquireRole(c) ==
+    /\ c \in OldCalls
+    /\ phase = "published"
+    /\ pairPublished
+    /\ splitAdmissionOpen
+    /\ roleLive = RoleNames
+    /\ c \notin roleInflight
+    /\ roleInflight' = roleInflight \cup {c}
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
+           restoreGeneration, checkpointConsumed, splitAdmissionOpen,
+           roleLive, roleInstance, restoreValidated,
+           invalidRestoreRejected >>
+
+CompleteRole(c) ==
+    /\ c \in roleInflight
+    /\ roleInflight' = roleInflight \ {c}
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
+           restoreGeneration, checkpointConsumed, splitAdmissionOpen,
+           roleLive, roleInstance, restoreValidated,
+           invalidRestoreRejected >>
+
+(***************************************************************************
+ * Seal is the cold-stop linearization point.  The canonical branch accepts *
+ * only synchronized roles with no acquired call, copies their common image,*
+ * closes operation admission, and detaches both executable instances.       *
+ *************************************************************************)
+SealCheckpoint ==
+    /\ phase = "published"
+    /\ pairPublished
+    /\ oldRetired
+    /\ checkpointId = "none"
+    /\ restoreGeneration = 0
+    /\ roleLive = RoleNames
+    /\ IF Mutation = "seal_unequal"
+          THEN /\ readerFrontier < writerFrontier
+               /\ readerImage # writerImage
+          ELSE /\ readerFrontier = writerFrontier
+               /\ readerImage = writerImage
+    /\ IF Mutation = "checkpoint_before_drain"
+          THEN roleInflight # {}
+          ELSE roleInflight = {}
+    /\ phase' = "checkpointed"
+    /\ readRoute' = "none"
+    /\ writeRoute' = "none"
+    /\ pairPublished' = FALSE
+    /\ readGateOpen' = FALSE
+    /\ checkpointed' = TRUE
+    /\ checkpointId' = "checkpoint1"
+    /\ checkpointImage' = writerImage
+    /\ checkpointReaderImage' = readerImage
+    /\ checkpointFrontier' = writerFrontier
+    /\ checkpointEpoch' = graphEpoch
+    /\ checkpointConsumed' = FALSE
+    /\ splitAdmissionOpen' = (Mutation = "reopen_checkpointed")
+    /\ roleLive' =
+        IF Mutation = "checkpoint_one_role_live" THEN {"writer"} ELSE {}
+    /\ restoreValidated' = FALSE
+    /\ invalidRestoreRejected' = FALSE
+    /\ UNCHANGED
+        << graphEpoch, readEpoch, writeEpoch, pairSigned, predecessorValid,
+           readerObject, writerObject, readerRole, writerRole, readerRights,
+           writerRights, combinedImage, readerImage, writerImage, splitBase,
+           splitDelta, splitReplay, appHistory, postDelta, publishFrontier,
+           writerFrontier, readerFrontier, writeState, oldAdmissionOpen,
+           oldInflight, oldRetired, oldUseCount, oldUseAtRetire,
+           readerFaultSeen, writerReplayCount, restoreGeneration,
+           roleInflight, roleInstance, lastRead, readCount >>
+
+(***************************************************************************
+ * An invalid or mixed record is observable as a rejected restore attempt,  *
+ * but changes no route, executable provider, or abstract object state.      *
+ *************************************************************************)
+RejectInvalidRestore ==
+    /\ phase = "checkpointed"
+    /\ checkpointed
+    /\ ~checkpointConsumed
+    /\ ~invalidRestoreRejected
+    /\ invalidRestoreRejected' = TRUE
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
+           restoreGeneration, checkpointConsumed, splitAdmissionOpen,
+           roleInflight, roleLive, roleInstance, restoreValidated >>
+
+RestorePairImage(restoredImage, validated, liveRoles, instances,
+                 predecessorStillRetired) ==
+    /\ phase = "checkpointed"
+    /\ checkpointed
+    /\ checkpointId = "checkpoint1"
+    /\ ~checkpointConsumed
+    /\ restoreGeneration = 0
+    /\ checkpointEpoch = graphEpoch
+    /\ graphEpoch + 1 <= MaxEpoch
+    /\ phase' = "published"
+    /\ graphEpoch' = graphEpoch + 1
+    /\ readEpoch' = graphEpoch + 1
+    /\ writeEpoch' = graphEpoch + 1
+    /\ readRoute' = "reader"
+    /\ writeRoute' = "writer"
+    /\ pairPublished' = TRUE
+    /\ readerImage' = restoredImage
+    /\ writerImage' = restoredImage
+    /\ splitBase' = checkpointImage
+    /\ splitDelta' = <<>>
+    /\ splitReplay' = 0
+    /\ postDelta' = <<>>
+    /\ publishFrontier' = checkpointFrontier
+    /\ writerFrontier' = checkpointFrontier
+    /\ readerFrontier' = checkpointFrontier
+    /\ readGateOpen' = TRUE
+    /\ oldRetired' = predecessorStillRetired
+    /\ checkpointed' = FALSE
+    /\ restoreGeneration' = 1
+    /\ checkpointConsumed' = TRUE
+    /\ splitAdmissionOpen' = TRUE
+    /\ roleInflight' = {}
+    /\ roleLive' = liveRoles
+    /\ roleInstance' = instances
+    /\ restoreValidated' = validated
+    /\ invalidRestoreRejected' = FALSE
+    /\ UNCHANGED
+        << pairSigned, predecessorValid, readerObject, writerObject,
+           readerRole, writerRole, readerRights, writerRights, combinedImage,
+           appHistory, writeState, oldAdmissionOpen, oldInflight,
+           oldUseCount, oldUseAtRetire, readerFaultSeen, writerReplayCount,
+           checkpointId, checkpointImage, checkpointReaderImage,
+           checkpointFrontier, checkpointEpoch, lastRead, readCount >>
+
+RestorePair ==
+    RestorePairImage(
+        checkpointImage,
+        Mutation # "publish_unvalidated_restore",
+        IF Mutation = "restore_one_role" THEN {"reader"} ELSE RoleNames,
+        IF Mutation = "reuse_role_instances"
+          THEN roleInstance ELSE [r \in RoleNames |-> 2],
+        Mutation # "resurrect_predecessor")
+
+AcceptCorruptRestoreMutant ==
+    /\ Mutation = "accept_corrupt_restore"
+    /\ Len(checkpointImage) > 0
+    /\ RestorePairImage(
+        Prefix(checkpointImage, Len(checkpointImage) - 1),
+        FALSE, RoleNames, [r \in RoleNames |-> 2], TRUE)
+
+ReuseCheckpointMutant ==
+    /\ Mutation = "reuse_checkpoint"
+    /\ checkpointConsumed
+    /\ phase = "published"
+    /\ checkpointed' = TRUE
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointId, checkpointImage, checkpointReaderImage,
+           checkpointFrontier, checkpointEpoch, restoreGeneration,
+           checkpointConsumed, splitAdmissionOpen, roleInflight, roleLive,
+           roleInstance, restoreValidated, invalidRestoreRejected >>
 
 Next ==
     \/ \E w \in Writes : CombinedAppend(w)
@@ -428,6 +683,13 @@ Next ==
     \/ \E w \in Writes : RecoverReaderOne(w)
     \/ ReadObserve
     \/ RetireOld
+    \/ \E c \in OldCalls : AcquireRole(c)
+    \/ \E c \in OldCalls : CompleteRole(c)
+    \/ SealCheckpoint
+    \/ RejectInvalidRestore
+    \/ RestorePair
+    \/ AcceptCorruptRestoreMutant
+    \/ ReuseCheckpointMutant
 
 Spec == Init /\ [][Next]_vars
 
@@ -497,6 +759,20 @@ TypeOK ==
     /\ oldUseAtRetire \in 0..Cardinality(OldCalls)
     /\ readerFaultSeen \in BOOLEAN
     /\ writerReplayCount \in 0..1
+    /\ checkpointed \in BOOLEAN
+    /\ checkpointId \in CheckpointIds
+    /\ checkpointImage \in Seq(Writes)
+    /\ checkpointReaderImage \in Seq(Writes)
+    /\ checkpointFrontier \in 0..Cardinality(Writes)
+    /\ checkpointEpoch \in 0..MaxEpoch
+    /\ restoreGeneration \in 0..1
+    /\ checkpointConsumed \in BOOLEAN
+    /\ splitAdmissionOpen \in BOOLEAN
+    /\ roleInflight \subseteq OldCalls
+    /\ roleLive \subseteq RoleNames
+    /\ roleInstance \in [RoleNames -> 0..2]
+    /\ restoreValidated \in BOOLEAN
+    /\ invalidRestoreRejected \in BOOLEAN
     /\ lastRead \in Seq(Writes)
     /\ readCount \in 0..1
 
@@ -511,14 +787,19 @@ AtomicPairPublication ==
           /\ readRoute = "reader"
           /\ writeRoute = "writer"
           /\ ~oldAdmissionOpen
+    /\ checkpointed <=> phase = "checkpointed"
 
 SingleEpochRouting ==
     /\ phase \in {"combined", "prepared"} =>
           /\ graphEpoch = 1
           /\ readEpoch = 1
           /\ writeEpoch = 1
-    /\ pairPublished =>
+    /\ checkpointed =>
           /\ graphEpoch = 2
+          /\ readEpoch = graphEpoch
+          /\ writeEpoch = graphEpoch
+    /\ pairPublished =>
+          /\ graphEpoch = restoreGeneration + 2
           /\ readEpoch = graphEpoch
           /\ writeEpoch = graphEpoch
 
@@ -584,12 +865,70 @@ NoWriterReplayDuringReaderRecovery == writerReplayCount = 0
 
 RetirementAfterDrain ==
     oldRetired =>
-      /\ pairPublished
+      /\ (pairPublished \/ checkpointed)
       /\ oldInflight = {}
       /\ ~oldAdmissionOpen
 
 NoRetiredProviderUse ==
     oldRetired => oldUseCount = oldUseAtRetire
+
+(***************************************************************************
+ * Cold checkpoint/restore obligations.  A checkpoint is a fail-closed      *
+ * ghost of the stable object, never an executable fallback.  Restore is a  *
+ * stuttering graph rewrite over the abstract history and uses role instance *
+ * generation two at graph epoch three.                                     *
+ *************************************************************************)
+CheckpointClosesCalls ==
+    checkpointed =>
+      /\ ~pairPublished
+      /\ ~splitAdmissionOpen
+      /\ ~readGateOpen
+      /\ roleInflight = {}
+
+NoProviderLiveWhileCheckpointed ==
+    checkpointed =>
+      /\ roleLive = {}
+      /\ readRoute = "none"
+      /\ writeRoute = "none"
+
+NoE4Resurrection ==
+    checkpointId # "none" =>
+      /\ oldRetired
+      /\ ~oldAdmissionOpen
+
+RestorePreservesAbstractState ==
+    restoreGeneration = 1 =>
+      /\ pairPublished
+      /\ checkpointConsumed
+      /\ checkpointFrontier = Len(checkpointImage)
+      /\ publishFrontier = checkpointFrontier
+      /\ splitBase = checkpointImage
+      /\ checkpointImage = Prefix(appHistory, checkpointFrontier)
+      /\ writerImage = appHistory
+      /\ readerImage = Prefix(appHistory, readerFrontier)
+
+RestoreUsesFreshRoleInstances ==
+    restoreGeneration = 1 =>
+      /\ roleLive = RoleNames
+      /\ roleInstance = [r \in RoleNames |-> 2]
+
+CheckpointOneShot ==
+    checkpointConsumed =>
+      /\ checkpointId = "checkpoint1"
+      /\ restoreGeneration = 1
+      /\ ~checkpointed
+
+CorruptOrMixedRestoreIsAtomic ==
+    /\ checkpointId # "none" =>
+          /\ checkpointFrontier = Len(checkpointImage)
+          /\ checkpointReaderImage = checkpointImage
+          /\ checkpointEpoch = 2
+    /\ invalidRestoreRejected =>
+          /\ checkpointed
+          /\ ~pairPublished
+          /\ roleLive = {}
+          /\ checkpointImage = appHistory
+    /\ restoreGeneration = 1 => restoreValidated
 
 (***************************************************************************
  * Deliberately false invariants used as positive reachability witnesses.   *
@@ -613,5 +952,28 @@ NoReaderRecoveryWitness ==
       /\ readerImage = writerImage
       /\ readGateOpen
       /\ writerReplayCount = 0)
+
+NoCheckpointRestoreWitness ==
+    ~(/\ phase = "published"
+      /\ pairPublished
+      /\ oldRetired
+      /\ checkpointConsumed
+      /\ restoreGeneration = 1
+      /\ graphEpoch = 3
+      /\ roleLive = RoleNames
+      /\ roleInstance = [r \in RoleNames |-> 2]
+      /\ checkpointFrontier >= 1
+      /\ Len(postDelta) >= 1
+      /\ readerFrontier = writerFrontier
+      /\ readerImage = writerImage
+      /\ readGateOpen)
+
+NoRejectedRestoreWitness ==
+    ~(/\ phase = "checkpointed"
+      /\ checkpointed
+      /\ invalidRestoreRejected
+      /\ ~splitAdmissionOpen
+      /\ roleLive = {}
+      /\ checkpointImage = appHistory)
 
 =============================================================================

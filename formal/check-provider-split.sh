@@ -42,7 +42,9 @@ run_coverage()
 
     for action in CombinedAppend PrepareSplit ReplaySplitDelta AcquireOld \
                   CompleteOld PublishPair WriterCommit ReaderApply \
-                  FaultReader RecoverReaderOne ReadObserve RetireOld; do
+                  FaultReader RecoverReaderOne ReadObserve RetireOld \
+                  AcquireRole CompleteRole SealCheckpoint \
+                  RejectInvalidRestore RestorePairImage; do
         grep -E "^<${action} .*: [0-9]+:[1-9][0-9]*$" "$log" >/dev/null || {
             echo "provider-split action was not exercised: $action" >&2
             exit 1
@@ -90,6 +92,14 @@ run_witness()
         NoReaderRecoveryWitness \
         "writer_committed=1 reader_faulted=1 reader_rebuilt=1 writer_replays=0" \
         "$tmpdir_split"
+    require_false_witness ProviderSplitCheckpointWitness \
+        NoCheckpointRestoreWitness \
+        "checkpoint_sealed=1 old_roles_detached=1 fresh_pair_restored=1 post_restore_append=1" \
+        "$tmpdir_split"
+    require_false_witness ProviderSplitRejectedRestoreWitness \
+        NoRejectedRestoreWitness \
+        "invalid_record_rejected=1 route_closed=1 providers_live=0 state_unchanged=1" \
+        "$tmpdir_split"
 
     rm -rf -- "$tmpdir_split"
     trap - EXIT HUP INT TERM
@@ -132,8 +142,18 @@ run_mutants()
     run_mutant ProviderSplitMutantWrongPredecessor SignedPairPredecessor "$tmpdir_split"
     run_mutant ProviderSplitMutantWriterReplay NoWriterReplayDuringReaderRecovery "$tmpdir_split"
     run_mutant ProviderSplitMutantRetireBeforeDrain RetirementAfterDrain "$tmpdir_split"
+    run_mutant ProviderSplitMutantCheckpointBeforeDrain CheckpointClosesCalls "$tmpdir_split"
+    run_mutant ProviderSplitMutantSealUnequal CorruptOrMixedRestoreIsAtomic "$tmpdir_split"
+    run_mutant ProviderSplitMutantReopenCheckpoint CheckpointClosesCalls "$tmpdir_split"
+    run_mutant ProviderSplitMutantCheckpointRoleLive NoProviderLiveWhileCheckpointed "$tmpdir_split"
+    run_mutant ProviderSplitMutantRestoreOneRole RestoreUsesFreshRoleInstances "$tmpdir_split"
+    run_mutant ProviderSplitMutantReuseCheckpoint CheckpointOneShot "$tmpdir_split"
+    run_mutant ProviderSplitMutantResurrectE4 NoE4Resurrection "$tmpdir_split"
+    run_mutant ProviderSplitMutantPublishUnvalidatedRestore CorruptOrMixedRestoreIsAtomic "$tmpdir_split"
+    run_mutant ProviderSplitMutantAcceptCorruptRestore CorruptOrMixedRestoreIsAtomic "$tmpdir_split"
+    run_mutant ProviderSplitMutantReuseRoleInstances RestoreUsesFreshRoleInstances "$tmpdir_split"
 
-    echo "PROVIDER_SPLIT_MUTANTS_PASS all ten removed premises were rejected"
+    echo "PROVIDER_SPLIT_MUTANTS_PASS all twenty removed premises were rejected"
     rm -rf -- "$tmpdir_split"
     trap - EXIT HUP INT TERM
 }

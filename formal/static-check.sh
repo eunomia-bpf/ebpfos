@@ -289,7 +289,8 @@ done
 
 for action in CombinedAppend PrepareSplit ReplaySplitDelta AcquireOld \
               CompleteOld PublishPair WriterCommit ReaderApply FaultReader \
-              RecoverReaderOne ReadObserve RetireOld; do
+              RecoverReaderOne ReadObserve RetireOld AcquireRole CompleteRole \
+              SealCheckpoint RejectInvalidRestore RestorePair; do
     grep -q "^${action}" "$SPLIT_SPEC" || {
         echo "missing provider-split action: $action" >&2
         exit 1
@@ -301,6 +302,10 @@ grep -Fq 'readerImage = Prefix(appHistory, readerFrontier)' "$SPLIT_SPEC"
 grep -Fq '(readerRights \cup writerRights) \subseteq {"read", "append"}' "$SPLIT_SPEC"
 grep -Fq 'writerReplayCount = 0' "$SPLIT_SPEC"
 grep -Fq 'oldInflight = {}' "$SPLIT_SPEC"
+grep -Fq 'checkpointImage = Prefix(appHistory, checkpointFrontier)' "$SPLIT_SPEC"
+grep -Fq 'roleInstance = [r \in RoleNames |-> 2]' "$SPLIT_SPEC"
+grep -Fq 'checkpointConsumed =>' "$SPLIT_SPEC"
+grep -Fq 'invalidRestoreRejected =>' "$SPLIT_SPEC"
 if grep -Eq '(^|[^A-Za-z0-9_])(WF_|SF_)' "$SPLIT_SPEC"; then
     echo "fairness operator found in provider-split safety-only model" >&2
     exit 1
@@ -315,11 +320,23 @@ for mutant in ProviderSplitMutantPartialPublish \
               ProviderSplitMutantMixedEpoch \
               ProviderSplitMutantWrongPredecessor \
               ProviderSplitMutantWriterReplay \
-              ProviderSplitMutantRetireBeforeDrain; do
+              ProviderSplitMutantRetireBeforeDrain \
+              ProviderSplitMutantCheckpointBeforeDrain \
+              ProviderSplitMutantSealUnequal \
+              ProviderSplitMutantReopenCheckpoint \
+              ProviderSplitMutantCheckpointRoleLive \
+              ProviderSplitMutantRestoreOneRole \
+              ProviderSplitMutantReuseCheckpoint \
+              ProviderSplitMutantResurrectE4 \
+              ProviderSplitMutantPublishUnvalidatedRestore \
+              ProviderSplitMutantAcceptCorruptRestore \
+              ProviderSplitMutantReuseRoleInstances; do
     test -s "$ROOT/$mutant.cfg"
 done
 test -s "$ROOT/ProviderSplitSuccessWitness.cfg"
 test -s "$ROOT/ProviderSplitRecoveryWitness.cfg"
+test -s "$ROOT/ProviderSplitCheckpointWitness.cfg"
+test -s "$ROOT/ProviderSplitRejectedRestoreWitness.cfg"
 
 echo "STATIC_CHECK_PASS files, configured invariants, and required actions present"
 echo "STATIC_CHECK_LIMITATION no TLA+ parsing or state-space exploration performed"
