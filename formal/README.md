@@ -1,5 +1,94 @@
 # Bounded epoch-replacement safety model
 
+## Shared typed component-graph publication core
+
+`ComponentGraphPublish.tla` factors the publication protocol out of the file
+reader/writer experiment.  `Roles` is a finite, nonempty parameter rather than
+a pair of scalar route variables; the canonical and coverage configuration
+instantiates reader, writer, and policy roles.  A graph is a total map from
+each slot role to a binding record containing an independently checked role
+type, contract type, imports, exports, concrete instance, and authority set.
+The stable object identity and application abstract state are separate from
+those replaceable bindings.
+
+The smallest transaction is `Stage -> BeginPublication ->
+RefreshAndRecheck -> CommitPublication`.  Calls acquired before `Begin` retain
+the old binding and epoch and must complete while the gate is `draining`.
+`RefreshAndRecheck` runs only after that set is empty and fixes the final
+source Alpha state, operation count, source graph/epoch, sealed adapter, exact
+target identities for every role, and per-role authority comparison.  The
+unique linearization point is `CommitPublication`: one transition changes the
+complete role-to-binding map and every role epoch, consumes every role grant,
+increments the graph epoch once, preserves the abstract state, and reopens the
+gate.  There is no modeled reply-copy step after it.
+
+The alternative `RollbackPublication` is enabled at any point after the gate
+closes and before commit, including before refresh.  It burns all grants,
+preserves the source graph and epoch, and reopens the gate.  Old calls acquired
+before engagement may still complete and advance abstract state and operation
+counters, so the shared core deliberately does not freeze those file-specific
+observations.  Candidate identities remain live until the separate
+`CloseFailedCandidateIds` action;
+similarly, replaced identities remain live until quiescence and explicit
+`CloseRetiredOldIds`.  The checked invariants are general over the configured
+role set:
+
+- `TypedBindings` requires each binding's role type, contract type, imports,
+  and exports to match its graph slot; a dedicated mutant installs a
+  self-consistent but wrong target interface and is rejected;
+- `AuthorityDoesNotAmplify` and `AuthorityUnionDoesNotGrow` are the pointwise
+  and graph-wide capability-lattice conditions relative to delegated
+  authority plus an explicit grant;
+- `OperationEpochsAreWhole`, `NoMixedRoleEpoch`, and
+  `AtomicAllRolePublication` prohibit split-epoch and partial-role commits;
+- `ConcreteRefinesAbstract` requires every active role's Alpha image to equal
+  the stable object's application-visible state;
+- `PublicationRechecksExact` and `GateClosedBeforeCommit` constrain the
+  pre-linearization drain and final comparison;
+- `GrantLifecycleCoupled`, `ClaimedGrantsTerminate`,
+  `EpochStrictlyMonotonic`, `RollbackIsExact`, and
+  `CandidateLifetimeIsExplicit` define failure and user-FD ownership; and
+- `RetirementAfterQuiescence` forbids destroying old identities with an
+  acquired call.
+
+Run its positive, action-coverage, two reachability-witness, and nine
+premise-removal gates with:
+
+```sh
+./formal/check-component-graph-publish.sh \
+  .build/tools/tla2tools.jar all
+```
+
+TLC 2.19 exhaustively checked the three-role canonical bounds on 2026-08-21:
+
+```text
+Model checking completed. No error has been found.
+728 states generated, 445 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 10.
+```
+
+Action coverage exercised every transition.  The commit witness reaches a new
+epoch call after all-role publication and old-ID close.  The early-rollback
+witness burns before refresh, reopens the old graph, explicitly closes the
+failed target IDs, and then completes an already acquired old call, proving
+that rollback does not freeze the abstract object counter.  TLC reached those
+witnesses after 234/155 and 131/89 generated/distinct states.  All nine
+mutants failed for their named invariants; these include partial role
+visibility, mixed epochs, authority-union growth, wrong
+role/contract/interface binding, commit without recheck, premature reopen,
+retirement before drain, partial grant consumption, and rollback graph
+mutation.
+
+Every formal runner supplies TLC an owner-specific temporary metadir and traps
+its cleanup, so model checking cannot leave a persistent `formal/states`
+directory in the worktree.
+
+This remains a finite safety model.  It does not prove progress, the C locking
+correspondence, hash/signature correctness, external side-effect rollback, or
+composition across multiple objects or subsystems.  `ProviderSplit.tla`
+continues to model the file-specific Alpha conversion and reader/writer state
+protocol layered on this transaction core.
+
 The kernel-enforced component-admission model and its standalone TLC gates are
 documented in [`AdmissionREADME.md`](AdmissionREADME.md).
 

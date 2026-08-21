@@ -22,7 +22,7 @@ run_tlc()
 {
     cfg=$1
     shift
-    (cd "$ROOT" && java -XX:+UseParallelGC -jar "$TLA_TOOLS" \
+    (cd "$ROOT" && "$ROOT/run-tlc.sh" "$TLA_TOOLS" \
         "$@" -config "$cfg.cfg" StreamingCatchup.tla)
 }
 

@@ -27,7 +27,7 @@ run_mutant()
     invariant=$2
     log="$TMPDIR_MUTANTS/$cfg.log"
 
-    if (cd "$ROOT" && java -XX:+UseParallelGC -jar "$TLA_TOOLS" \
+    if (cd "$ROOT" && "$ROOT/run-tlc.sh" "$TLA_TOOLS" \
             -config "$cfg.cfg" EpochReplace.tla) >"$log" 2>&1; then
         echo "mutant unexpectedly passed: $cfg" >&2
         sed -n '1,240p' "$log" >&2
@@ -54,7 +54,7 @@ run_streaming_mutant()
     invariant=$2
     log="$TMPDIR_MUTANTS/$cfg.log"
 
-    if (cd "$ROOT" && java -XX:+UseParallelGC -jar "$TLA_TOOLS" \
+    if (cd "$ROOT" && "$ROOT/run-tlc.sh" "$TLA_TOOLS" \
             -config "$cfg.cfg" StreamingCatchup.tla) >"$log" 2>&1; then
         echo "mutant unexpectedly passed: $cfg" >&2
         sed -n '1,240p' "$log" >&2

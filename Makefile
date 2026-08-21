@@ -57,12 +57,12 @@ formal-check:
 		echo "missing .build/tools/tla2tools.jar; run make formal-setup" >&2; \
 		exit 2; \
 	}
-	@cd formal && java -XX:+UseParallelGC \
-		-jar "$(TLA_TOOLS)" \
+	@cd formal && ./run-tlc.sh "$(TLA_TOOLS)" \
 		-config EpochReplace.cfg EpochReplace.tla
 	@./formal/check-streaming.sh "$(TLA_TOOLS)" check
 	@./formal/check-recovery.sh "$(TLA_TOOLS)" check
 	@./formal/check-provider-split.sh "$(TLA_TOOLS)" check
+	@./formal/check-component-graph-publish.sh "$(TLA_TOOLS)" check
 
 formal-coverage:
 	@./formal/static-check.sh
@@ -70,8 +70,7 @@ formal-coverage:
 		echo "missing .build/tools/tla2tools.jar; run make formal-setup" >&2; \
 		exit 2; \
 	}
-	@cd formal && java -XX:+UseParallelGC \
-		-jar "$(TLA_TOOLS)" -coverage 1 \
+	@cd formal && ./run-tlc.sh "$(TLA_TOOLS)" -coverage 1 \
 		-config EpochReplace.cfg EpochReplace.tla
 	@./formal/check-streaming.sh "$(TLA_TOOLS)" coverage
 	@./formal/check-streaming.sh "$(TLA_TOOLS)" witness
@@ -79,6 +78,8 @@ formal-coverage:
 	@./formal/check-recovery.sh "$(TLA_TOOLS)" witness
 	@./formal/check-provider-split.sh "$(TLA_TOOLS)" coverage
 	@./formal/check-provider-split.sh "$(TLA_TOOLS)" witness
+	@./formal/check-component-graph-publish.sh "$(TLA_TOOLS)" coverage
+	@./formal/check-component-graph-publish.sh "$(TLA_TOOLS)" witness
 
 formal-mutants:
 	@test -f "$(TLA_TOOLS)" || { \
@@ -87,3 +88,4 @@ formal-mutants:
 	}
 	@./formal/check-mutants.sh "$(TLA_TOOLS)"
 	@./formal/check-provider-split.sh "$(TLA_TOOLS)" mutants
+	@./formal/check-component-graph-publish.sh "$(TLA_TOOLS)" mutants
