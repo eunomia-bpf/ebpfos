@@ -5600,16 +5600,20 @@ int main(void)
 		perror("emit atomic streaming replacement marker");
 		goto out;
 	}
-	printf("EBPFOS_STATE_ADAPTER_SEAL_PASS content=%s source_schema=%016llx target_schema=%016llx program=%s wrong_digest=EBADMSG wrong_schema=EPROTO authority=EACCES maps_mutated=0 source_states=%u,%u adapter_state=%u\n",
-	       state_adapter_content_sha256,
-	       (unsigned long long)
-		le64toh(state_adapter_info.record.source_runtime_schema_u64),
-	       (unsigned long long)
-		le64toh(state_adapter_info.record.target_runtime_schema_u64),
-	       state_adapter_program_sha256,
-	       split_reader_info.admission_state,
-	       split_writer_info.admission_state,
-	       state_adapter_info.adapter_state);
+	if (emit_atomic_marker(
+		"EBPFOS_STATE_ADAPTER_SEAL_PASS content=%s source_schema=%016llx target_schema=%016llx program=%s wrong_digest=EBADMSG wrong_schema=EPROTO authority=EACCES maps_mutated=0 source_states=%u,%u adapter_state=%u\n",
+		state_adapter_content_sha256,
+		(unsigned long long)
+		 le64toh(state_adapter_info.record.source_runtime_schema_u64),
+		(unsigned long long)
+		 le64toh(state_adapter_info.record.target_runtime_schema_u64),
+		state_adapter_program_sha256,
+		split_reader_info.admission_state,
+		split_writer_info.admission_state,
+		state_adapter_info.adapter_state)) {
+		perror("emit atomic state-adapter seal marker");
+		goto out;
+	}
 	printf("EBPFOS_STATE_ADAPTER_TARGET_PASS target_schema=%016llx transition=%llu reader_grant=%llu writer_grant=%llu reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u layout=%ux%u swapped=EPROTOTYPE maps_mutated=0 states=%u,%u authority=%llu,%llu\n",
 	       (unsigned long long)EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA,
 	       (unsigned long long)EBPFOS_STATE_ADAPTER_SPLIT_TRANSITION_ID,
