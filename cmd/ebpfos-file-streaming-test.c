@@ -54,6 +54,8 @@
 #define EBPFOS_FILE_CHECKPOINT_FORMAT_V1 1U
 #define EBPFOS_FILE_CHECKPOINT_SEAL 1U
 #define EBPFOS_FILE_CHECKPOINT_RESTORE 2U
+#define EBPFOS_FILE_CHECKPOINT_F_FAIL_AFTER_READER_IMPORT (1U << 0)
+#define EBPFOS_FILE_CHECKPOINT_F_FAIL_AFTER_REPLY_COPYOUT (1U << 1)
 
 /* Mirror of the kernel-private experiment ABI; deliberately not public UAPI. */
 struct ebpfos_ioc_file_split_publish_experimental {
@@ -1540,6 +1542,151 @@ static int stable_route_identity(const struct ebpfos_ioc_file_status *before,
 	       before->file_cred_gid == after->file_cred_gid;
 }
 
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+static void checkpoint_restore_request(
+	struct ebpfos_ioc_file_checkpoint_experimental *restore,
+	const struct ebpfos_ioc_file_checkpoint_experimental *checkpoint,
+	const struct ebpfos_admitted_component *reader,
+	const struct ebpfos_admitted_component *writer, uint32_t flags)
+{
+	*restore = *checkpoint;
+	restore->operation = EBPFOS_FILE_CHECKPOINT_RESTORE;
+	restore->flags = flags;
+	restore->reader_admission_fd = reader->admission_fd;
+	restore->writer_admission_fd = writer->admission_fd;
+	restore->reader_provider_id = 0;
+	restore->writer_provider_id = 0;
+	restore->reader_prog_id = 0;
+	restore->reader_map_id = 0;
+	restore->writer_prog_id = 0;
+	restore->writer_map_id = 0;
+	restore->route_state = 0;
+	restore->admission_gate = 0;
+	restore->checkpointed = 0;
+	restore->reserved1 = 0;
+	restore->graph_epoch = 0;
+	restore->restore_generation = 0;
+}
+
+static int checkpoint_dormant_fds(
+	const char *stage, int control, int file,
+	const struct writer writers[WRITER_COUNT],
+	const struct ebpfos_ioc_file_status *expected,
+	const unsigned char record[RECORD_SIZE],
+	struct ebpfos_ioc_file_status *observed)
+{
+	unsigned char scratch[RECORD_SIZE];
+	unsigned int index;
+
+	errno = 0;
+	if (pread(file, scratch, sizeof(scratch), 0) != -1 ||
+	    errno != ESHUTDOWN) {
+		fprintf(stderr, "%s parent read did not remain closed errno=%d\n",
+			stage, errno);
+		return -1;
+	}
+	errno = 0;
+	if (write(file, record, RECORD_SIZE) != -1 || errno != ESHUTDOWN) {
+		fprintf(stderr, "%s parent append did not remain closed errno=%d\n",
+			stage, errno);
+		return -1;
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		errno = 0;
+		if (write(writers[index].file_fd, record, RECORD_SIZE) != -1 ||
+		    errno != ESHUTDOWN) {
+			fprintf(stderr,
+				"%s writer %u did not remain closed errno=%d\n",
+				stage, index, errno);
+			return -1;
+		}
+	}
+	if (file_status(control, file, observed) ||
+	    observed->provider_id != expected->provider_id ||
+	    observed->epoch != expected->epoch ||
+	    observed->visible_size != expected->visible_size ||
+	    observed->native_backing_size != expected->native_backing_size ||
+	    observed->snapshot_size != expected->snapshot_size ||
+	    observed->snapshot_digest != expected->snapshot_digest ||
+	    observed->last_sequence != expected->last_sequence ||
+	    observed->read_calls != expected->read_calls ||
+	    observed->write_calls != expected->write_calls ||
+	    observed->read_bytes != expected->read_bytes ||
+	    observed->write_bytes != expected->write_bytes ||
+	    observed->native_read_body_calls !=
+		    expected->native_read_body_calls ||
+	    observed->native_write_body_calls !=
+		    expected->native_write_body_calls ||
+	    observed->route_state != expected->route_state ||
+	    observed->provider_kind != expected->provider_kind ||
+	    observed->active_schema_hash != expected->active_schema_hash ||
+	    observed->fault_count != expected->fault_count ||
+	    observed->active_prog_id || observed->active_map_id ||
+	    observed->migration_txn_id != expected->migration_txn_id ||
+	    observed->candidate_provider_id != expected->candidate_provider_id ||
+	    observed->migration_phase != expected->migration_phase ||
+	    observed->candidate_ready != expected->candidate_ready ||
+	    observed->native_retired != expected->native_retired ||
+	    !stable_route_identity(expected, observed)) {
+		fprintf(stderr, "%s dormant abstract-state oracle mismatch errno=%d\n",
+			stage, errno);
+		fprintf(stderr,
+			"DORMANT_STATUS provider=%llu/%llu epoch=%llu/%llu "
+			"visible=%llu/%llu backing=%llu/%llu snapshot=%llu/%llu "
+			"snapshot_digest=%016llx/%016llx sequence=%llu/%llu "
+			"calls=%llu,%llu/%llu,%llu bytes=%llu,%llu/%llu,%llu "
+			"native=%llu,%llu/%llu,%llu state=%u/%u kind=%u/%u "
+			"schema=%016llx/%016llx fault=%llu/%llu active=%u,%u/%u,%u "
+			"migration=%llu,%llu,%u,%u/%llu,%llu,%u,%u "
+			"retired=%u/%u identity=%d\n",
+			(unsigned long long)observed->provider_id,
+			(unsigned long long)expected->provider_id,
+			(unsigned long long)observed->epoch,
+			(unsigned long long)expected->epoch,
+			(unsigned long long)observed->visible_size,
+			(unsigned long long)expected->visible_size,
+			(unsigned long long)observed->native_backing_size,
+			(unsigned long long)expected->native_backing_size,
+			(unsigned long long)observed->snapshot_size,
+			(unsigned long long)expected->snapshot_size,
+			(unsigned long long)observed->snapshot_digest,
+			(unsigned long long)expected->snapshot_digest,
+			(unsigned long long)observed->last_sequence,
+			(unsigned long long)expected->last_sequence,
+			(unsigned long long)observed->read_calls,
+			(unsigned long long)observed->write_calls,
+			(unsigned long long)expected->read_calls,
+			(unsigned long long)expected->write_calls,
+			(unsigned long long)observed->read_bytes,
+			(unsigned long long)observed->write_bytes,
+			(unsigned long long)expected->read_bytes,
+			(unsigned long long)expected->write_bytes,
+			(unsigned long long)observed->native_read_body_calls,
+			(unsigned long long)observed->native_write_body_calls,
+			(unsigned long long)expected->native_read_body_calls,
+			(unsigned long long)expected->native_write_body_calls,
+			observed->route_state, expected->route_state,
+			observed->provider_kind, expected->provider_kind,
+			(unsigned long long)observed->active_schema_hash,
+			(unsigned long long)expected->active_schema_hash,
+			(unsigned long long)observed->fault_count,
+			(unsigned long long)expected->fault_count,
+			observed->active_prog_id, observed->active_map_id,
+			expected->active_prog_id, expected->active_map_id,
+			(unsigned long long)observed->migration_txn_id,
+			(unsigned long long)observed->candidate_provider_id,
+			observed->migration_phase, observed->candidate_ready,
+			(unsigned long long)expected->migration_txn_id,
+			(unsigned long long)expected->candidate_provider_id,
+			expected->migration_phase, expected->candidate_ready,
+			observed->native_retired, expected->native_retired,
+			stable_route_identity(expected, observed));
+		return -1;
+	}
+	return 0;
+}
+#endif
+
 int main(void)
 {
 #ifndef EBPFOS_SIGNED_FAULT_TEST
@@ -1613,6 +1760,18 @@ int main(void)
 	struct ebpfos_admitted_component restore_writer_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
+	struct ebpfos_admitted_component import_fail_reader_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component import_fail_writer_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component copyout_fail_reader_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component copyout_fail_writer_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
 	struct ebpfos_ioc_policy_status policy_g1;
 	struct ebpfos_ioc_policy_status policy_g2;
 	struct ebpfos_ioc_file_admission_status native_admission;
@@ -1670,6 +1829,10 @@ int main(void)
 	struct ebpfos_ioc_file_status split_checkpoint_status;
 	struct ebpfos_ioc_file_status split_checkpoint_failed_io_status;
 	struct ebpfos_ioc_file_status split_restore_rejected_status;
+	struct ebpfos_ioc_file_status split_import_fail_status;
+	struct ebpfos_ioc_file_status split_import_cleanup_status;
+	struct ebpfos_ioc_file_status split_copyout_fail_status;
+	struct ebpfos_ioc_file_status split_copyout_cleanup_status;
 	struct ebpfos_ioc_file_status split_restored_status;
 	struct ebpfos_ioc_file_status split_restore_post_status;
 	struct ebpfos_ioc_file_status split_restore_fenced_status;
@@ -3933,50 +4096,36 @@ int main(void)
 
 	if (ebpfos_package_seal_component(admission_package, control,
 					  "split-reader",
-					  &restore_reader_component) ||
+					  &import_fail_reader_component) ||
 	    ebpfos_package_seal_component(admission_package, control,
 					  "split-writer",
-					  &restore_writer_component) ||
-	    admitted_component_status(control, &restore_reader_component,
+					  &import_fail_writer_component) ||
+	    admitted_component_status(control, &import_fail_reader_component,
 				      EBPFOS_ADMISSION_FRESH, 2,
 				      &restore_reader_info) ||
-	    admitted_component_status(control, &restore_writer_component,
+	    admitted_component_status(control, &import_fail_writer_component,
 				      EBPFOS_ADMISSION_FRESH, 2,
 				      &restore_writer_info) ||
-	    restore_reader_component.grant_id ==
+	    import_fail_reader_component.grant_id ==
 		    split_reader_component.grant_id ||
-	    restore_writer_component.grant_id ==
+	    import_fail_writer_component.grant_id ==
 		    split_writer_component.grant_id ||
-	    restore_reader_component.prog_id == checkpoint_reader_prog_id ||
-	    restore_reader_component.map_id == checkpoint_reader_map_id ||
-	    restore_writer_component.prog_id == checkpoint_writer_prog_id ||
-	    restore_writer_component.map_id == checkpoint_writer_map_id ||
-	    memcmp(restore_reader_component.content_digest,
+	    import_fail_reader_component.prog_id == checkpoint_reader_prog_id ||
+	    import_fail_reader_component.map_id == checkpoint_reader_map_id ||
+	    import_fail_writer_component.prog_id == checkpoint_writer_prog_id ||
+	    import_fail_writer_component.map_id == checkpoint_writer_map_id ||
+	    memcmp(import_fail_reader_component.content_digest,
 		   split_checkpoint.manifest.reader_content_digest, 32) ||
-	    memcmp(restore_writer_component.content_digest,
+	    memcmp(import_fail_writer_component.content_digest,
 		   split_checkpoint.manifest.writer_content_digest, 32)) {
 		fprintf(stderr, "fresh restore role identity mismatch errno=%d\n",
 			errno);
 		goto out;
 	}
 
-	split_restore = split_checkpoint;
-	split_restore.operation = EBPFOS_FILE_CHECKPOINT_RESTORE;
-	split_restore.reader_admission_fd =
-		restore_reader_component.admission_fd;
-	split_restore.writer_admission_fd =
-		restore_writer_component.admission_fd;
-	split_restore.reader_provider_id = 0;
-	split_restore.writer_provider_id = 0;
-	split_restore.reader_prog_id = 0;
-	split_restore.reader_map_id = 0;
-	split_restore.writer_prog_id = 0;
-	split_restore.writer_map_id = 0;
-	split_restore.route_state = 0;
-	split_restore.admission_gate = 0;
-	split_restore.checkpointed = 0;
-	split_restore.graph_epoch = 0;
-	split_restore.restore_generation = 0;
+	checkpoint_restore_request(&split_restore, &split_checkpoint,
+				   &import_fail_reader_component,
+				   &import_fail_writer_component, 0);
 
 	split_bad_restore = split_restore;
 	split_bad_restore.image_capacity = post_retire_repair_size - 1U;
@@ -4030,9 +4179,9 @@ int main(void)
 
 	split_bad_restore = split_restore;
 	split_bad_restore.reader_admission_fd =
-		restore_writer_component.admission_fd;
+		import_fail_writer_component.admission_fd;
 	split_bad_restore.writer_admission_fd =
-		restore_reader_component.admission_fd;
+		import_fail_reader_component.admission_fd;
 	errno = 0;
 	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
 		  &split_bad_restore) != -1 || errno != EPROTOTYPE) {
@@ -4059,10 +4208,10 @@ int main(void)
 	    split_restore_rejected_status.active_map_id ||
 	    !stable_route_identity(&split_checkpoint_status,
 				   &split_restore_rejected_status) ||
-	    admitted_component_status(control, &restore_reader_component,
+	    admitted_component_status(control, &import_fail_reader_component,
 				      EBPFOS_ADMISSION_FRESH, 2,
 				      &restore_reader_info) ||
-	    admitted_component_status(control, &restore_writer_component,
+	    admitted_component_status(control, &import_fail_writer_component,
 				      EBPFOS_ADMISSION_FRESH, 2,
 				      &restore_writer_info)) {
 		fprintf(stderr,
@@ -4070,6 +4219,205 @@ int main(void)
 			errno);
 		goto out;
 	}
+
+	{
+		union v2_value_oracle reader_before;
+		union v2_value_oracle reader_after;
+		union v2_value_oracle writer_before;
+		union v2_value_oracle writer_after;
+		uint32_t meta_key = 0;
+
+		if (ebpfos_map_lookup(import_fail_reader_component.map_fd,
+				      &meta_key, &reader_before) ||
+		    ebpfos_map_lookup(import_fail_writer_component.map_fd,
+				      &meta_key, &writer_before)) {
+			perror("snapshot pre-import restore maps");
+			goto out;
+		}
+		checkpoint_restore_request(
+			&split_restore, &split_checkpoint,
+			&import_fail_reader_component,
+			&import_fail_writer_component,
+			EBPFOS_FILE_CHECKPOINT_F_FAIL_AFTER_READER_IMPORT);
+		errno = 0;
+		if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+			  &split_restore) != -1 || errno != ECANCELED ||
+		    admitted_component_status(control,
+					&import_fail_reader_component,
+					EBPFOS_ADMISSION_BURNED, 2,
+					&restore_reader_info) ||
+		    admitted_component_status(control,
+					&import_fail_writer_component,
+					EBPFOS_ADMISSION_BURNED, 2,
+					&restore_writer_info) ||
+		    ebpfos_map_lookup(import_fail_reader_component.map_fd,
+				      &meta_key, &reader_after) ||
+		    ebpfos_map_lookup(import_fail_writer_component.map_fd,
+				      &meta_key, &writer_after) ||
+		    !memcmp(&reader_before, &reader_after,
+			    sizeof(reader_before)) ||
+		    memcmp(&writer_before, &writer_after,
+			   sizeof(writer_before)) ||
+		    verify_v2_map(import_fail_reader_component.map_fd,
+				  checkpoint_image, post_retire_repair_size,
+				  le64toh(split_checkpoint.manifest.frontier)) ||
+		    checkpoint_dormant_fds(
+			    "post-reader-import rollback", control, file, writers,
+			    &split_restore_rejected_status, post_retire_record,
+			    &split_import_fail_status)) {
+			fprintf(stderr,
+				"reader-import restore rollback oracle failed errno=%d\n",
+				errno);
+			goto out;
+		}
+	}
+	if (close_component_fds_keep_identity(&import_fail_reader_component) ||
+	    close_component_fds_keep_identity(&import_fail_writer_component) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 import_fail_reader_component.prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 import_fail_reader_component.map_id) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 import_fail_writer_component.prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 import_fail_writer_component.map_id) ||
+	    checkpoint_dormant_fds(
+		    "post-reader-import object cleanup", control, file, writers,
+		    &split_import_fail_status, post_retire_record,
+		    &split_import_cleanup_status)) {
+		fprintf(stderr,
+			"reader-import restore objects survived cleanup errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	if (ebpfos_package_seal_component(admission_package, control,
+					  "split-reader",
+					  &copyout_fail_reader_component) ||
+	    ebpfos_package_seal_component(admission_package, control,
+					  "split-writer",
+					  &copyout_fail_writer_component) ||
+	    admitted_component_status(control, &copyout_fail_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &restore_reader_info) ||
+	    admitted_component_status(control, &copyout_fail_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &restore_writer_info) ||
+	    copyout_fail_reader_component.grant_id ==
+		    import_fail_reader_component.grant_id ||
+	    copyout_fail_writer_component.grant_id ==
+		    import_fail_writer_component.grant_id ||
+	    copyout_fail_reader_component.prog_id ==
+		    import_fail_reader_component.prog_id ||
+	    copyout_fail_reader_component.map_id ==
+		    import_fail_reader_component.map_id ||
+	    copyout_fail_writer_component.prog_id ==
+		    import_fail_writer_component.prog_id ||
+	    copyout_fail_writer_component.map_id ==
+		    import_fail_writer_component.map_id ||
+	    memcmp(copyout_fail_reader_component.content_digest,
+		   split_checkpoint.manifest.reader_content_digest, 32) ||
+	    memcmp(copyout_fail_writer_component.content_digest,
+		   split_checkpoint.manifest.writer_content_digest, 32)) {
+		fprintf(stderr, "copyout-fail restore role identity mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	checkpoint_restore_request(
+		&split_restore, &split_checkpoint, &copyout_fail_reader_component,
+		&copyout_fail_writer_component,
+		EBPFOS_FILE_CHECKPOINT_F_FAIL_AFTER_REPLY_COPYOUT);
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_restore) != -1 || errno != ECANCELED ||
+	    !split_restore.reader_provider_id ||
+	    !split_restore.writer_provider_id ||
+	    split_restore.reader_provider_id == split_restore.writer_provider_id ||
+	    split_restore.reader_prog_id != copyout_fail_reader_component.prog_id ||
+	    split_restore.reader_map_id != copyout_fail_reader_component.map_id ||
+	    split_restore.writer_prog_id != copyout_fail_writer_component.prog_id ||
+	    split_restore.writer_map_id != copyout_fail_writer_component.map_id ||
+	    split_restore.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_restore.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    split_restore.checkpointed ||
+	    split_restore.graph_epoch != split_checkpoint.graph_epoch + 1U ||
+	    split_restore.restore_generation != 1U ||
+	    admitted_component_status(control, &copyout_fail_reader_component,
+				      EBPFOS_ADMISSION_BURNED, 2,
+				      &restore_reader_info) ||
+	    admitted_component_status(control, &copyout_fail_writer_component,
+				      EBPFOS_ADMISSION_BURNED, 2,
+				      &restore_writer_info) ||
+	    verify_v2_map(copyout_fail_reader_component.map_fd, checkpoint_image,
+			  post_retire_repair_size,
+			  le64toh(split_checkpoint.manifest.frontier)) ||
+	    verify_v2_map(copyout_fail_writer_component.map_fd, checkpoint_image,
+			  post_retire_repair_size,
+			  le64toh(split_checkpoint.manifest.frontier)) ||
+	    checkpoint_dormant_fds(
+		    "post-reply-copyout rollback", control, file, writers,
+		    &split_import_cleanup_status, post_retire_record,
+		    &split_copyout_fail_status)) {
+		fprintf(stderr,
+			"reply-copyout restore rollback oracle failed errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (close_component_fds_keep_identity(&copyout_fail_reader_component) ||
+	    close_component_fds_keep_identity(&copyout_fail_writer_component) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 copyout_fail_reader_component.prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 copyout_fail_reader_component.map_id) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 copyout_fail_writer_component.prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 copyout_fail_writer_component.map_id) ||
+	    checkpoint_dormant_fds(
+		    "post-reply-copyout object cleanup", control, file, writers,
+		    &split_copyout_fail_status, post_retire_record,
+		    &split_copyout_cleanup_status)) {
+		fprintf(stderr,
+			"reply-copyout restore objects survived cleanup errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	if (ebpfos_package_seal_component(admission_package, control,
+					  "split-reader",
+					  &restore_reader_component) ||
+	    ebpfos_package_seal_component(admission_package, control,
+					  "split-writer",
+					  &restore_writer_component) ||
+	    admitted_component_status(control, &restore_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &restore_reader_info) ||
+	    admitted_component_status(control, &restore_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &restore_writer_info) ||
+	    restore_reader_component.grant_id ==
+		    copyout_fail_reader_component.grant_id ||
+	    restore_writer_component.grant_id ==
+		    copyout_fail_writer_component.grant_id ||
+	    restore_reader_component.prog_id ==
+		    copyout_fail_reader_component.prog_id ||
+	    restore_reader_component.map_id ==
+		    copyout_fail_reader_component.map_id ||
+	    restore_writer_component.prog_id ==
+		    copyout_fail_writer_component.prog_id ||
+	    restore_writer_component.map_id ==
+		    copyout_fail_writer_component.map_id ||
+	    memcmp(restore_reader_component.content_digest,
+		   split_checkpoint.manifest.reader_content_digest, 32) ||
+	    memcmp(restore_writer_component.content_digest,
+		   split_checkpoint.manifest.writer_content_digest, 32)) {
+		fprintf(stderr, "final restore role identity mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	checkpoint_restore_request(&split_restore, &split_checkpoint,
+				   &restore_reader_component,
+				   &restore_writer_component, 0);
 
 	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
 		  &split_restore) ||
@@ -4439,7 +4787,10 @@ int main(void)
 	       post_retire_repair_size, checkpoint_image_sha256,
 	       checkpoint_reader_prog_id, checkpoint_reader_map_id,
 	       checkpoint_writer_prog_id, checkpoint_writer_map_id);
-	printf("EBPFOS_SPLIT_CHECKPOINT_RESTORE_PASS checkpoint=%llu source_epoch=%llu restored_epoch=%llu restore_generation=%llu frontier=%llu bytes=%zu image_sha256=%s old_roles_destroyed=ENOENT reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u invalid_attempts=5 full_read_exact=1 exact_once_repair=1 post_restore_lineage_delta=0 native_delta=0 e4_remains=ENOENT authority_preserved=1\n",
+	printf("EBPFOS_SPLIT_RESTORE_ROLLBACK_PASS checkpoint=%llu after_reader_import=ECANCELED after_reply_copyout=ECANCELED burned_pairs=2 reader_imported=1 writer_untouched=1 reply_prepared=1 open_fds_closed=5 failed_ids_destroyed=8 checkpoint_reused=1 abstract_state_exact=1 native_delta=0 authority_preserved=1\n",
+	       (unsigned long long)
+		le64toh(split_restore.manifest.checkpoint_id));
+	printf("EBPFOS_SPLIT_CHECKPOINT_RESTORE_PASS checkpoint=%llu source_epoch=%llu restored_epoch=%llu restore_generation=%llu frontier=%llu bytes=%zu image_sha256=%s old_roles_destroyed=ENOENT reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u invalid_attempts=5 post_claim_failpoints=2 full_read_exact=1 exact_once_repair=1 post_restore_lineage_delta=0 native_delta=0 e4_remains=ENOENT authority_preserved=1\n",
 	       (unsigned long long)
 		le64toh(split_restore.manifest.checkpoint_id),
 	       (unsigned long long)
@@ -4549,6 +4900,10 @@ out:
 	if (e4_map_fd >= 0)
 		close(e4_map_fd);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
+	ebpfos_admitted_component_close(&copyout_fail_writer_component);
+	ebpfos_admitted_component_close(&copyout_fail_reader_component);
+	ebpfos_admitted_component_close(&import_fail_writer_component);
+	ebpfos_admitted_component_close(&import_fail_reader_component);
 	ebpfos_admitted_component_close(&restore_writer_component);
 	ebpfos_admitted_component_close(&restore_reader_component);
 	ebpfos_admitted_component_close(&split_writer_component);
