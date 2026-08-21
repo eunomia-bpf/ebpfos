@@ -17,7 +17,7 @@
 #error "bpf syscall number is unavailable"
 #endif
 
-#define EBPFOS_IOC_MAGIC 0xeb
+#define EBPFOS_IOC_MAGIC 0xe7
 #define EBPFOS_KOPERATION_ABI_VERSION 1U
 #define EBPFOS_KOPERATION_PAGE_TABLE_READ_CR3_ROOT 1U
 #define EBPFOS_KOPERATION_STATUS_COMPLETE 2U
