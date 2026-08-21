@@ -179,7 +179,7 @@ def inventory(directory: pathlib.Path, vmlinux: pathlib.Path) -> tuple[dict[str,
     manifest_path = directory / "whole-image.manifest.json"
     manifest = load(manifest_path, "whole-image manifest")
     if (manifest.get("artifact_kind") != "ebpfos-whole-image-inventory"
-            or manifest.get("format_version") != 1
+            or manifest.get("format_version") not in {1, 2}
             or manifest.get("classification_complete") is not True
             or manifest.get("execution_proof_complete") is not False):
         fail("whole-image inventory has an invalid stage boundary")

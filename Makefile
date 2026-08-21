@@ -9,6 +9,7 @@ BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
 WHOLE_IMAGE_OUT ?= $(ROOT)/.build/whole-image
 WHOLE_IMAGE_OBJTOOL ?= $(KERNEL_OUT)/tools/objtool/objtool
+WHOLE_IMAGE_INITRAMFS ?= $(INITRAMFS)
 WHOLE_IMAGE_PAGE_OUT ?= $(ROOT)/.build/whole-image-pages
 WHOLE_IMAGE_PAGE_SEMANTICS ?= $(ROOT)/tools/component-gen/x86-ebpf-semantics.json
 WHOLE_IMAGE_OBJDUMP ?= /usr/bin/objdump
@@ -75,6 +76,8 @@ whole-image-coverage:
 	@KERNEL_OUT="$(KERNEL_OUT)" BPF_OUT="$(BPF_OUT)" \
 		WHOLE_IMAGE_OUT="$(WHOLE_IMAGE_OUT)" \
 		WHOLE_IMAGE_OBJTOOL="$(WHOLE_IMAGE_OBJTOOL)" \
+		WHOLE_IMAGE_OBJDUMP="$(WHOLE_IMAGE_OBJDUMP)" \
+		WHOLE_IMAGE_INITRAMFS="$(WHOLE_IMAGE_INITRAMFS)" \
 		./tests/whole-image/check.sh
 
 whole-image-koperation-proof:

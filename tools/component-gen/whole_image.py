@@ -29,7 +29,7 @@ from collections import Counter, defaultdict
 from typing import Any, Iterable, Iterator, Mapping, Sequence
 
 
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 EM_X86_64 = 62
 EM_BPF = 247
 ET_REL = 1
@@ -47,6 +47,9 @@ STB_GLOBAL = 1
 STB_WEAK = 2
 STT_OBJECT = 1
 STT_FUNC = 2
+STT_SECTION = 3
+SHN_UNDEF = 0
+SHN_ABS = 0xFFF1
 
 BTF_KIND_INT = 1
 BTF_KIND_PTR = 2
@@ -163,9 +166,40 @@ def sha256_file(path: pathlib.Path) -> str:
     return "sha256:" + digest.hexdigest()
 
 
+def sha256_section(image: "ElfImage", section: Mapping[str, Any]) -> str:
+    digest = hashlib.sha256()
+    remaining = section["size"]
+    offset = section["offset"]
+    zeroes = b"\0" * (1024 * 1024)
+    while remaining:
+        size = min(remaining, len(zeroes))
+        if section["type"] == SHT_NOBITS:
+            digest.update(zeroes[:size])
+        else:
+            digest.update(image.slice(offset, size, section["name"]))
+            offset += size
+        remaining -= size
+    return "sha256:" + digest.hexdigest()
+
+
 def stable_id(*parts: object) -> str:
     wire = "\0".join(str(part) for part in parts).encode("utf-8")
     return "sha256:" + hashlib.sha256(wire).hexdigest()
+
+
+def section_set_summary(kind: str, descriptors: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    plural = kind + "s"
+    return {
+        plural: len(descriptors),
+        "bytes": sum(value["size"] for value in descriptors),
+        "writable_" + plural: sum(value["writable"] for value in descriptors),
+        "writable_bytes": sum(
+            value["size"] for value in descriptors if value["writable"]
+        ),
+        kind + "_set_sha256": sha256_bytes(
+            canonical_bytes({plural: list(descriptors)})
+        ),
+    }
 
 
 def controlled_environment() -> dict[str, str]:
@@ -320,6 +354,20 @@ class ElfImage:
                 symbol_index = info >> 32
                 if symbol_index >= len(symbols):
                     fail(f"bad relocation symbol in {section['name']} of {self.image_id}")
+                symbol = symbols[symbol_index]
+                addend = (
+                    struct.unpack_from("<q", self.data, section["offset"] + offset + 16)[0]
+                    if section["type"] == SHT_RELA
+                    else None
+                )
+                if symbol["section_index"] == SHN_UNDEF:
+                    symbol_section = "SHN_UNDEF"
+                elif symbol["section_index"] == SHN_ABS:
+                    symbol_section = "SHN_ABS"
+                elif symbol["section_index"] < len(self.sections):
+                    symbol_section = self.sections[symbol["section_index"]]["name"]
+                else:
+                    symbol_section = f"SHN_{symbol['section_index']}"
                 self.relocations.append(
                     {
                         "index": index,
@@ -327,7 +375,15 @@ class ElfImage:
                         "target_section": self.sections[section["info"]]["name"],
                         "offset": relocation_offset,
                         "type": info & 0xFFFFFFFF,
-                        "symbol": symbols[symbol_index]["name"],
+                        "addend": addend,
+                        "addend_kind": "explicit" if addend is not None else "implicit",
+                        "symbol": symbol["name"],
+                        "symbol_table": section["link"],
+                        "symbol_index": symbol_index,
+                        "symbol_bind": symbol["bind"],
+                        "symbol_type": symbol["type"],
+                        "symbol_section_index": symbol["section_index"],
+                        "symbol_section": symbol_section,
                     }
                 )
 
@@ -352,6 +408,18 @@ class ElfImage:
             and section["flags"] & SHF_ALLOC
             and section["flags"] & SHF_EXECINSTR
             and not section["flags"] & SHF_WRITE
+        ]
+
+    def state_sections(self) -> list[dict[str, Any]]:
+        return [
+            section
+            for section in self.sections
+            if section["size"]
+            and section["flags"] & SHF_ALLOC
+            and (
+                section["flags"] & SHF_WRITE
+                or not section["flags"] & SHF_EXECINSTR
+            )
         ]
 
 
@@ -485,12 +553,15 @@ class JsonLinesWriter:
 
 def classification(machine: int, entity_kind: str, effects: Iterable[str]) -> dict[str, Any]:
     if entity_kind == "state":
+        state_capabilities = {"image.state"}
+        if "code.execute" in effects:
+            state_capabilities.add("image.execute")
         return {
             "kind": "canonical-bpf",
             "lowering": "component-state-arena",
             "proof_status": "migration-required",
             "effects": sorted(set(effects)),
-            "capabilities": ["image.state"],
+            "capabilities": sorted(state_capabilities),
         }
     if machine == EM_BPF:
         return {
@@ -523,6 +594,13 @@ def capabilities(effects: Iterable[str]) -> list[str]:
     if "instruction.raw" in effect_set:
         result.add("instruction.decode")
     return sorted(result)
+
+
+def state_effects(writable: bool, executable_state: bool = False) -> list[str]:
+    effects = ["state.read", "state.write"] if writable else ["state.read"]
+    if executable_state:
+        effects.append("code.execute")
+    return effects
 
 
 def instruction_effects(mnemonic: str, operands: str) -> set[str]:
@@ -626,8 +704,11 @@ def native_boundaries(image: ElfImage, objdump: pathlib.Path) -> dict[str, set[i
 
 
 def group_entities(
-    image: ElfImage, btf: Sequence[Mapping[str, Any]], source_sha256: str
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, list[int]]]:
+    image: ElfImage,
+    btf: Sequence[Mapping[str, Any]],
+    source_sha256: str,
+    state_regions: Mapping[int, str],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[tuple[int, int], str]]:
     btf_by_name: dict[str, list[int]] = defaultdict(list)
     btf_global: set[str] = set()
     for record in btf:
@@ -658,7 +739,11 @@ def group_entities(
             section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE
         ):
             continue
-        if kind == "state" and section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE:
+        if (
+            kind == "state"
+            and section["flags"] & SHF_EXECINSTR
+            and not section["flags"] & SHF_WRITE
+        ):
             continue
         aliases = sorted({symbol["name"] for symbol in symbols})
         entity_id = stable_id(image.image_id, kind, section["name"], address, size)
@@ -667,7 +752,10 @@ def group_entities(
             roots.append("external-code" if kind == "function" else "external-state")
         if kind == "function" and any(name in btf_global for name in aliases):
             roots.append("btf-global-code")
-        effects = ["code.execute"] if kind == "function" else ["state.read", "state.write"]
+        effects = ["code.execute"] if kind == "function" else state_effects(
+            bool(section["flags"] & SHF_WRITE),
+            bool(section["flags"] & SHF_EXECINSTR),
+        )
         raw = image.bytes_at(section, address, size) if size else b""
         entity = {
             "id": entity_id,
@@ -685,10 +773,356 @@ def group_entities(
             "root_kinds": sorted(set(roots)),
             "classification": classification(image.machine, kind, effects),
         }
+        if kind == "state":
+            region_id = state_regions.get(section_index)
+            if region_id is None:
+                fail(
+                    f"state symbol lacks an allocatable section owner in "
+                    f"{image.image_id}:{section['name']}"
+                )
+            entity["state_region_id"] = region_id
         entities.append(entity)
         for symbol in symbols:
             symbol_links[(symbol["table"], symbol["index"])] = entity_id
     return entities, allocated_symbols, symbol_links
+
+
+def state_region_id(image: ElfImage, section: Mapping[str, Any]) -> str:
+    return stable_id(
+        image.image_id,
+        "state-region",
+        section["index"],
+        section["name"],
+        section["address"],
+        section["size"],
+    )
+
+
+def section_descriptor(image: ElfImage, section: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "section": section["name"],
+        "section_index": section["index"],
+        "address": section["address"],
+        "size": section["size"],
+        "sha256": sha256_section(image, section),
+    }
+
+
+def state_region_ids(image: ElfImage) -> dict[int, str]:
+    return {
+        section["index"]: state_region_id(image, section)
+        for section in image.state_sections()
+    }
+
+
+def state_region_entities(
+    image: ElfImage, source_sha256: str
+) -> tuple[list[dict[str, Any]], dict[int, str], dict[str, Any]]:
+    entities = []
+    section_ids = state_region_ids(image)
+    descriptors = []
+    for section in image.state_sections():
+        writable = bool(section["flags"] & SHF_WRITE)
+        executable_state = bool(section["flags"] & SHF_EXECINSTR)
+        entity_id = state_region_id(image, section)
+        descriptor = {
+            "id": entity_id,
+            **section_descriptor(image, section),
+            "storage": "zero-fill" if section["type"] == SHT_NOBITS else "file-bytes",
+            "executable": executable_state,
+            "writable": writable,
+        }
+        descriptors.append(descriptor)
+        entities.append(
+            {
+                **descriptor,
+                "image": image.image_id,
+                "source_sha256": source_sha256,
+                "kind": "state",
+                "origin": "allocatable-state-section",
+                "root_kinds": [],
+                "classification": classification(
+                    image.machine, "state", state_effects(writable, executable_state)
+                ),
+            }
+        )
+    return entities, section_ids, section_set_summary("region", descriptors)
+
+
+def dual_use_executable_views(
+    image: ElfImage,
+    state_regions: Mapping[int, str],
+    source_sha256: str,
+) -> tuple[list[dict[str, Any]], dict[int, str], dict[str, Any]]:
+    views = []
+    view_ids = {}
+    descriptors = []
+    for section in image.sections:
+        if (
+            not section["size"]
+            or not section["flags"] & SHF_ALLOC
+            or not section["flags"] & SHF_EXECINSTR
+        ):
+            continue
+        writable = bool(section["flags"] & SHF_WRITE)
+        descriptor = section_descriptor(image, section)
+        view_id = None
+        if writable:
+            region_id = state_regions.get(section["index"])
+            if region_id is None:
+                fail(
+                    f"writable executable section lacks a state owner in "
+                    f"{image.image_id}:{section['name']}"
+                )
+            view_id = stable_id(
+                image.image_id,
+                "dual-use-executable-view",
+                section["index"],
+                section["name"],
+                section["address"],
+                section["size"],
+            )
+            view_ids[section["index"]] = view_id
+            views.append(
+                {
+                    "id": view_id,
+                    "image": image.image_id,
+                    "source_sha256": source_sha256,
+                    "kind": "basic-block",
+                    "origin": "dual-use-writable-executable-section",
+                    **descriptor,
+                    "instructions": 0,
+                    "function_id": None,
+                    "state_region_id": region_id,
+                    "root_kinds": [],
+                    "classification": classification(
+                        image.machine,
+                        "basic-block",
+                        ["code.execute", "instruction.raw", "memory.access"],
+                    ),
+                }
+            )
+        descriptors.append(
+            {
+                **descriptor,
+                "writable": writable,
+                "coverage": (
+                    "dual-use-raw-obligation" if writable else "decoded-basic-blocks"
+                ),
+                "view_id": view_id,
+            }
+        )
+    return views, view_ids, section_set_summary("section", descriptors)
+
+
+def symbol_entity_id(
+    image: ElfImage, symbol: Mapping[str, Any], state_regions: Mapping[int, str]
+) -> str | None:
+    section_index = symbol["section_index"]
+    if section_index >= len(image.sections):
+        return None
+    section = image.sections[section_index]
+    if not section["flags"] & SHF_ALLOC:
+        return None
+    if symbol["type"] == STT_FUNC:
+        if not section["flags"] & SHF_EXECINSTR or section["flags"] & SHF_WRITE:
+            return None
+        return stable_id(
+            image.image_id,
+            "function",
+            section["name"],
+            symbol["address"],
+            symbol["size"],
+        )
+    if symbol["type"] == STT_OBJECT:
+        if section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE:
+            return None
+        return stable_id(
+            image.image_id,
+            "state",
+            section["name"],
+            symbol["address"],
+            symbol["size"],
+        )
+    if symbol["type"] == STT_SECTION and not section["flags"] & SHF_EXECINSTR:
+        return state_regions.get(section_index)
+    return None
+
+
+def global_symbol_definitions(
+    inputs: Sequence[tuple[str, pathlib.Path]],
+) -> dict[str, list[dict[str, Any]]]:
+    definitions: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for image_id, path in inputs:
+        with ElfImage(path, image_id) as image:
+            state_regions = state_region_ids(image)
+            for symbol in image.symbols:
+                if (
+                    not symbol["name"]
+                    or symbol["bind"] not in {STB_GLOBAL, STB_WEAK}
+                    or symbol["section_index"] == SHN_UNDEF
+                ):
+                    continue
+                entity_id = symbol_entity_id(image, symbol, state_regions)
+                if entity_id is None:
+                    continue
+                value = {
+                    "entity_id": entity_id,
+                    "image": image_id,
+                    "bind": symbol["bind"],
+                }
+                if value not in definitions[symbol["name"]]:
+                    definitions[symbol["name"]].append(value)
+    return definitions
+
+
+def bind_relocations(
+    image: ElfImage,
+    intervals: Mapping[str, tuple[list[int], list[Mapping[str, Any]]]],
+    symbol_links: Mapping[tuple[int, int], str],
+    state_regions: Mapping[int, str],
+    dual_use_views: Mapping[int, str],
+    global_definitions: Mapping[str, Sequence[Mapping[str, Any]]],
+    source_sha256: str,
+) -> list[dict[str, Any]]:
+    records = []
+    for relocation in image.relocations:
+        target_section = image.section_by_name[relocation["target_section"]]
+        runtime = bool(target_section["flags"] & SHF_ALLOC)
+        source_entity_id = None
+        source_executable_entity_id = None
+        source_binding = "non-runtime-metadata"
+        target_entity_id = None
+        target_image = None
+        provenance = "non-runtime-metadata"
+        if runtime:
+            if image.elf_type != ET_REL:
+                fail(
+                    f"allocatable relocation address semantics are only modelled for "
+                    f"ET_REL: {image.image_id}:{relocation['table']}"
+                    f"[{relocation['index']}]"
+                )
+            if (
+                target_section["flags"] & SHF_EXECINSTR
+                and not target_section["flags"] & SHF_WRITE
+            ):
+                source_address = target_section["address"] + relocation["offset"]
+                source_entity_id = find_owner(
+                    intervals,
+                    target_section["name"],
+                    source_address,
+                    source_address + 1,
+                )
+                source_executable_entity_id = source_entity_id
+                source_binding = "function-owner"
+            else:
+                source_entity_id = state_regions.get(target_section["index"])
+                if target_section["flags"] & SHF_EXECINSTR:
+                    source_executable_entity_id = dual_use_views.get(
+                        target_section["index"]
+                    )
+                    source_binding = "dual-use-raw-obligation"
+                else:
+                    source_binding = "state-owner"
+            if source_entity_id is None:
+                fail(
+                    f"runtime relocation lacks a classified source owner: "
+                    f"{image.image_id}:{relocation['table']}[{relocation['index']}]"
+                )
+            if (
+                source_binding == "dual-use-raw-obligation"
+                and source_executable_entity_id is None
+            ):
+                fail(
+                    f"runtime relocation in writable executable state lacks its "
+                    f"executable obligation: {image.image_id}:"
+                    f"{relocation['table']}[{relocation['index']}]"
+                )
+
+            symbol_key = (relocation["symbol_table"], relocation["symbol_index"])
+            target_entity_id = symbol_links.get(symbol_key)
+            if target_entity_id is not None:
+                target_image = image.image_id
+                provenance = "local-entity"
+            elif relocation["symbol_section_index"] == SHN_UNDEF:
+                candidates = list(global_definitions.get(relocation["symbol"], []))
+                strong = [value for value in candidates if value["bind"] == STB_GLOBAL]
+                selected = strong if strong else candidates
+                unique = {
+                    (value["entity_id"], value["image"]): value for value in selected
+                }
+                if len(unique) != 1:
+                    fail(
+                        f"runtime relocation has unresolved or ambiguous external target "
+                        f"{relocation['symbol']!r} in {image.image_id}: "
+                        f"{len(unique)} candidates"
+                    )
+                target = next(iter(unique.values()))
+                target_entity_id = target["entity_id"]
+                target_image = target["image"]
+                provenance = "cross-image-global"
+            elif relocation["symbol_section_index"] < len(image.sections):
+                if relocation["symbol_type"] != STT_SECTION:
+                    fail(
+                        f"defined relocation fallback requires an STT_SECTION target: "
+                        f"{image.image_id}:{relocation['table']}"
+                        f"[{relocation['index']}] type={relocation['symbol_type']}"
+                    )
+                symbol_section = image.sections[relocation["symbol_section_index"]]
+                if relocation["addend_kind"] == "implicit":
+                    fail(
+                        f"runtime REL section target has an unmodelled implicit addend: "
+                        f"{image.image_id}:{relocation['table']}[{relocation['index']}]"
+                    )
+                if (
+                    not symbol_section["flags"] & SHF_EXECINSTR
+                    or symbol_section["flags"] & SHF_WRITE
+                ):
+                    target_entity_id = state_regions.get(symbol_section["index"])
+                else:
+                    target_address = symbol_section["address"] + relocation["addend"]
+                    target_entity_id = find_owner(
+                        intervals,
+                        symbol_section["name"],
+                        target_address,
+                        target_address + 1,
+                    )
+                target_image = image.image_id if target_entity_id is not None else None
+                provenance = "local-section"
+            elif relocation["symbol_section_index"] == SHN_ABS:
+                fail(
+                    f"runtime relocation to absolute symbol is not represented by an "
+                    f"owned state entity: {image.image_id}:{relocation['table']}"
+                    f"[{relocation['index']}] symbol={relocation['symbol']!r}"
+                )
+            if target_entity_id is None or target_image is None:
+                weak = " weak-to-zero" if relocation["symbol_bind"] == STB_WEAK else ""
+                fail(
+                    f"runtime relocation lacks a classified{weak} target owner: "
+                    f"{image.image_id}:{relocation['table']}[{relocation['index']}] "
+                    f"symbol={relocation['symbol']!r}"
+                )
+        records.append(
+            {
+                "id": stable_id(
+                    image.image_id,
+                    "relocation",
+                    relocation["table"],
+                    relocation["index"],
+                ),
+                "image": image.image_id,
+                "source_sha256": source_sha256,
+                **relocation,
+                "runtime": runtime,
+                "source_entity_id": source_entity_id,
+                "source_executable_entity_id": source_executable_entity_id,
+                "source_binding": source_binding,
+                "target_entity_id": target_entity_id,
+                "target_image": target_image,
+                "provenance": provenance,
+            }
+        )
+    return records
 
 
 def function_intervals(entities: Sequence[Mapping[str, Any]]) -> dict[str, tuple[list[int], list[Mapping[str, Any]]]]:
@@ -1101,6 +1535,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         inputs = image_inputs(vmlinux, modules_dir, bpf_dir, initramfs, input_stage)
         if len({image_id for image_id, _path in inputs}) != len(inputs):
             fail("duplicate image identity")
+        global_definitions = global_symbol_definitions(inputs)
         stage = pathlib.Path(tempfile.mkdtemp(prefix=".whole-image.", dir=output.parent))
         writers = {
             name: JsonLinesWriter(stage / name)
@@ -1121,13 +1556,31 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     writers["btf.ndjson"].write(
                         {"image": image_id, "source_sha256": source_sha256, **record}
                     )
-                grouped, allocated_symbols, symbol_links = group_entities(
-                    image, btf, source_sha256
+                state_entities, state_regions, state_summary = state_region_entities(
+                    image, source_sha256
                 )
-                for entity in grouped:
+                dual_use_views, dual_use_view_ids, executable_summary = (
+                    dual_use_executable_views(
+                        image, state_regions, source_sha256
+                    )
+                )
+                grouped, allocated_symbols, symbol_links = group_entities(
+                    image, btf, source_sha256, state_regions
+                )
+                for entity in [*state_entities, *grouped, *dual_use_views]:
                     writers["entities.ndjson"].write(entity)
                     counts[entity["classification"]["kind"]] += 1
                     counts[entity["kind"]] += 1
+                    if entity.get("origin") == "allocatable-state-section":
+                        counts["state-regions"] += 1
+                        counts["state-bytes"] += entity["size"]
+                        if entity["writable"]:
+                            counts["writable-state-regions"] += 1
+                            counts["writable-state-bytes"] += entity["size"]
+                    elif entity.get("origin") == "dual-use-writable-executable-section":
+                        counts["dual-use-executable-views"] += 1
+                        counts["dual-use-executable-bytes"] += entity["size"]
+                        counts["raw-byte-block"] += 1
                     if entity["root_kinds"]:
                         root_id = stable_id("root", entity["id"])
                         write_root(
@@ -1146,7 +1599,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     if section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE:
                         symbol_class = classification(image.machine, "function", ["code.execute"])
                     else:
-                        symbol_class = classification(image.machine, "state", ["state.read", "state.write"])
+                        symbol_class = classification(
+                            image.machine,
+                            "state",
+                            state_effects(
+                                bool(section["flags"] & SHF_WRITE),
+                                bool(section["flags"] & SHF_EXECINSTR),
+                            ),
+                        )
                     writers["symbols.ndjson"].write(
                         {
                             "id": stable_id(image_id, "symbol", symbol["table"], symbol["index"]),
@@ -1162,11 +1622,20 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                             "classification": symbol_class["kind"],
                         }
                     )
-                for relocation in image.relocations:
-                    writers["relocations.ndjson"].write(
-                        {"image": image_id, "source_sha256": source_sha256, **relocation}
-                    )
                 intervals = function_intervals(grouped)
+                relocations = bind_relocations(
+                    image,
+                    intervals,
+                    symbol_links,
+                    state_regions,
+                    dual_use_view_ids,
+                    global_definitions,
+                    source_sha256,
+                )
+                for relocation in relocations:
+                    writers["relocations.ndjson"].write(relocation)
+                    if relocation["runtime"]:
+                        counts["runtime-relocations"] += 1
                 if image.machine == EM_X86_64:
                     boundaries = native_boundaries(image, objdump)
                     code_summary = emit_native_blocks(
@@ -1222,9 +1691,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         "sections": len(image.sections),
                         "alloc_symbols": len(allocated_symbols),
                         "relocations": len(image.relocations),
+                        "runtime_relocations": sum(
+                            relocation["runtime"] for relocation in relocations
+                        ),
                         "btf": btf_summary,
                         "orc": orc,
                         "code": code_summary,
+                        "executable": executable_summary,
+                        "state": state_summary,
                     }
                 )
         artifact_records = {}
@@ -1237,7 +1711,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         manifest = {
             "format_version": FORMAT_VERSION,
             "artifact_kind": "ebpfos-whole-image-inventory",
+            "coverage_schema": "alloc-state-relocation-dual-use-v2",
             "classification_complete": True,
+            "state_byte_coverage_complete": True,
+            "runtime_relocation_entity_binding_complete": True,
             "execution_proof_complete": False,
             "terminal_zero_donor_certificate": False,
             "inputs": input_records,
@@ -1253,6 +1730,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 if initramfs is not None
                 else None
             ),
+            "module_inputs": {
+                "requested": modules_dir is not None,
+                "objects": sum(record["id"].startswith("module/") for record in input_records),
+                "set_sha256": sha256_bytes(
+                    canonical_bytes(
+                        {
+                            record["id"]: record["sha256"]
+                            for record in input_records
+                            if record["id"].startswith("module/")
+                        }
+                    )
+                ),
+            },
             "tools": {
                 "objdump": {"file": objdump.name, "sha256": sha256_file(objdump)},
                 "objtool": (
@@ -1270,13 +1760,26 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "basic_blocks": counts["basic-block"],
                 "raw_byte_blocks": counts["raw-byte-block"],
                 "state": counts["state"],
+                "state_regions": counts["state-regions"],
+                "state_bytes": counts["state-bytes"],
+                "writable_state_regions": counts["writable-state-regions"],
+                "writable_state_bytes": counts["writable-state-bytes"],
+                "executable_bytes": sum(
+                    record["executable"]["bytes"] for record in input_records
+                ),
+                "writable_executable_bytes": counts["dual-use-executable-bytes"],
+                "writable_executable_views": counts["dual-use-executable-views"],
                 "symbols": artifact_records["symbols.ndjson"]["records"],
                 "btf_records": artifact_records["btf.ndjson"]["records"],
                 "relocations": artifact_records["relocations.ndjson"]["records"],
+                "runtime_relocations": counts["runtime-relocations"],
                 "roots": counts["roots"],
             },
             "boundary": {
                 "classification": "complete for the exact enumerated ELF inputs",
+                "state": "every allocatable storage byte has one section owner; symbol entities are typed views",
+                "dual_use": "writable executable storage also has a distinct raw KOperation proof obligation",
+                "relocations": "every allocatable relocation has entity owners; WAX sources remain raw control-flow obligations",
                 "koperation": "proof obligations only; no native x86 is admitted",
                 "canonical_bpf": "verifier/migration obligations remain",
                 "runtime": "no root cutover, donor retirement, or execution claim",
@@ -1320,14 +1823,21 @@ def lines(path: pathlib.Path) -> Iterator[dict[str, Any]]:
 
 
 def verify(args: argparse.Namespace) -> dict[str, Any]:
-    if not args.vmlinux and (args.modules_dir or args.bpf_dir or args.initramfs):
-        fail("modules/BPF/initramfs verification requires the matching vmlinux")
+    if not args.vmlinux or not (args.bpf_dir or args.initramfs):
+        fail("format-v2 verification requires exact vmlinux and BPF/initramfs inputs")
     directory = pathlib.Path(args.manifest_dir).resolve()
     manifest_path = directory / "whole-image.manifest.json"
     manifest = load_json(manifest_path)
     if manifest_path.read_bytes() != canonical_bytes(manifest):
         fail("whole-image manifest is not canonical")
-    if manifest.get("format_version") != FORMAT_VERSION or manifest.get("artifact_kind") != "ebpfos-whole-image-inventory":
+    if (
+        manifest.get("format_version") != FORMAT_VERSION
+        or manifest.get("artifact_kind") != "ebpfos-whole-image-inventory"
+        or manifest.get("coverage_schema")
+        != "alloc-state-relocation-dual-use-v2"
+        or manifest.get("state_byte_coverage_complete") is not True
+        or manifest.get("runtime_relocation_entity_binding_complete") is not True
+    ):
         fail("wrong whole-image manifest format")
     expected_files = {
         "whole-image.manifest.json",
@@ -1354,6 +1864,23 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     inputs = manifest.get("inputs")
     if not isinstance(inputs, list) or not inputs:
         fail("whole-image manifest has no input images")
+
+    def valid_section_summary(value: object, kind: str) -> bool:
+        plural = kind + "s"
+        keys = {plural, "bytes", "writable_" + plural, "writable_bytes",
+                kind + "_set_sha256"}
+        return (
+            isinstance(value, dict)
+            and set(value) == keys
+            and all(
+                isinstance(value[key], int) and value[key] >= 0
+                for key in (plural, "bytes", "writable_" + plural, "writable_bytes")
+            )
+            and bool(re.fullmatch(
+                r"sha256:[0-9a-f]{64}", str(value[kind + "_set_sha256"])
+            ))
+        )
+
     input_records: dict[str, dict[str, Any]] = {}
     expected_entry_roots = set()
     for record in inputs:
@@ -1364,6 +1891,8 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(record.get("sha256")))
             or record.get("machine") not in {"x86_64", "EM_BPF"}
             or record["id"] in input_records
+            or not valid_section_summary(record.get("state"), "region")
+            or not valid_section_summary(record.get("executable"), "section")
         ):
             fail("invalid or duplicate whole-image input identity")
         input_records[record["id"]] = record
@@ -1373,6 +1902,21 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             expected_entry_roots.add(record["entry_root"])
     if manifest.get("entry_roots") != sorted(expected_entry_roots):
         fail("manifest entry-root index differs from input identities")
+    module_inputs = manifest.get("module_inputs")
+    module_set = {
+        image_id: record["sha256"]
+        for image_id, record in input_records.items()
+        if image_id.startswith("module/")
+    }
+    expected_module_inputs = {
+        "requested": bool(module_inputs.get("requested"))
+        if isinstance(module_inputs, dict)
+        else False,
+        "objects": len(module_set),
+        "set_sha256": sha256_bytes(canonical_bytes(module_set)),
+    }
+    if not isinstance(module_inputs, dict) or module_inputs != expected_module_inputs:
+        fail("module input closure is malformed or differs from input identities")
 
     def image_source(value: Mapping[str, Any], what: str) -> dict[str, Any]:
         image_id = value.get("image")
@@ -1403,8 +1947,24 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             fail(f"incomplete or unknown classification for {what}")
         return value
 
+    relocation_entity_references = set()
+    for relocation in lines(directory / "relocations.ndjson"):
+        for key in (
+            "source_entity_id",
+            "source_executable_entity_id",
+            "target_entity_id",
+        ):
+            entity_id = relocation.get(key)
+            if entity_id is not None:
+                relocation_entity_references.add(entity_id)
+
     entity_ids = set()
     entity_bindings: dict[str, dict[str, Any]] = {}
+    relocation_entities: dict[str, str] = {}
+    state_regions: dict[str, tuple[str, str]] = {}
+    state_region_records: dict[str, dict[str, Any]] = {}
+    dual_use_views: dict[str, dict[str, Any]] = {}
+    state_region_descriptors: dict[str, list[dict[str, Any]]] = defaultdict(list)
     expected_roots: dict[str, dict[str, Any]] = {}
     classification_counts = Counter()
     entity_kind_counts = Counter()
@@ -1436,12 +1996,74 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             or entity["address"] < 0
             or not isinstance(entity["size"], int)
             or entity["size"] < 0
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(entity.get("sha256")))
             or not isinstance(entity["root_kinds"], list)
             or entity["root_kinds"] != sorted(set(entity["root_kinds"]))
             or not all(isinstance(item, str) and item for item in entity["root_kinds"])
         ):
             fail(f"unknown entity classification for {entity['id']}")
         entity_bindings[entity["id"]] = entity_binding
+        if entity["id"] in relocation_entity_references:
+            relocation_entities[entity["id"]] = entity["image"]
+        if entity.get("origin") == "allocatable-state-section":
+            region_required = {"section_index", "storage", "executable", "writable"}
+            if (
+                not region_required <= set(entity)
+                or entity["kind"] != "state"
+                or entity["size"] <= 0
+                or not isinstance(entity["section_index"], int)
+                or entity["storage"] not in {"file-bytes", "zero-fill"}
+                or not isinstance(entity["executable"], bool)
+                or not isinstance(entity["writable"], bool)
+                or entity["root_kinds"]
+            ):
+                fail(f"invalid allocatable state-region entity {entity['id']}")
+            section_identity = (entity["image"], entity["section"])
+            if section_identity in state_regions.values():
+                fail(f"duplicate allocatable state section {section_identity}")
+            state_regions[entity["id"]] = section_identity
+            state_region_records[entity["id"]] = entity
+            state_region_descriptors[entity["image"]].append(
+                {
+                    key: entity[key]
+                    for key in (
+                        "id",
+                        "section",
+                        "section_index",
+                        "address",
+                        "size",
+                        "sha256",
+                        "storage",
+                        "executable",
+                        "writable",
+                    )
+                }
+            )
+        elif entity.get("origin") == "dual-use-writable-executable-section":
+            region_id = entity.get("state_region_id")
+            if (
+                entity["kind"] != "basic-block"
+                or entity["size"] <= 0
+                or not isinstance(entity.get("section_index"), int)
+                or entity.get("instructions") != 0
+                or entity.get("function_id") is not None
+                or entity["root_kinds"]
+                or region_id not in state_regions
+                or not state_region_records[region_id]["writable"]
+                or not state_region_records[region_id]["executable"]
+                or entity["sha256"] != state_region_records[region_id]["sha256"]
+                or state_regions[region_id]
+                != (entity["image"], entity["section"])
+            ):
+                fail(f"invalid writable executable view {entity['id']}")
+            dual_use_views[entity["id"]] = entity
+        elif entity["kind"] == "state":
+            region_id = entity.get("state_region_id")
+            if (
+                region_id not in state_regions
+                or state_regions[region_id] != (entity["image"], entity["section"])
+            ):
+                fail(f"state view {entity['id']} lacks its exact section owner")
         classification_counts[entity_binding["kind"]] += 1
         entity_kind_counts[entity["kind"]] += 1
         if entity["root_kinds"]:
@@ -1457,6 +2079,13 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             }
     if len(entity_ids) != manifest["artifacts"]["entities.ndjson"]["records"]:
         fail("entity record count mismatch")
+    for image_id, record in input_records.items():
+        descriptors = sorted(
+            state_region_descriptors[image_id], key=lambda value: value["section_index"]
+        )
+        measured_state = section_set_summary("region", descriptors)
+        if measured_state != record["state"]:
+            fail(f"allocatable state-byte closure differs for {image_id}")
     for image_id, record in input_records.items():
         root_id = record.get("entry_root")
         if root_id is None:
@@ -1582,41 +2211,82 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
 
     relocation_ids = set()
     relocation_records = 0
+    runtime_relocations = 0
     for relocation in lines(directory / "relocations.ndjson"):
         required = {
             "image",
             "source_sha256",
             "index",
             "table",
-            "target_section",
-            "offset",
-            "type",
-            "symbol",
+            "runtime",
+            "source_entity_id",
+            "source_executable_entity_id",
+            "source_binding",
+            "target_entity_id",
+            "target_image",
+            "provenance",
         }
-        if set(relocation) != required:
-            fail("relocation record has incomplete schema")
+        if not required <= set(relocation):
+            fail("relocation record lacks an entity binding")
         image_source(relocation, f"relocation {relocation.get('index')}")
         identity = (relocation["image"], relocation["table"], relocation["index"])
-        if (
-            not isinstance(relocation["index"], int)
-            or relocation["index"] < 0
-            or identity in relocation_ids
-            or not isinstance(relocation["table"], str)
-            or not relocation["table"]
-            or not isinstance(relocation["target_section"], str)
-            or not relocation["target_section"]
-            or not isinstance(relocation["symbol"], str)
-            or not isinstance(relocation["offset"], int)
-            or relocation["offset"] < 0
-            or not isinstance(relocation["type"], int)
-            or relocation["type"] < 0
-        ):
+        if identity in relocation_ids or not isinstance(relocation["runtime"], bool):
             fail(f"invalid or duplicate relocation record {identity}")
+        if relocation["runtime"]:
+            if input_records[relocation["image"]].get("elf_type") != ET_REL:
+                fail(f"runtime relocation has unmodelled ELF address semantics {identity}")
+            source = relocation_entities.get(relocation["source_entity_id"])
+            executable_source = relocation_entities.get(
+                relocation["source_executable_entity_id"]
+            )
+            target = relocation_entities.get(relocation["target_entity_id"])
+            if (
+                relocation["provenance"]
+                not in {"local-entity", "local-section", "cross-image-global"}
+                or source is None
+                or source != relocation["image"]
+                or target is None
+                or target != relocation["target_image"]
+                or relocation["target_image"] not in input_records
+            ):
+                fail(f"runtime relocation has an unbound entity owner {identity}")
+            if relocation["source_binding"] == "function-owner":
+                if (
+                    relocation["source_executable_entity_id"]
+                    != relocation["source_entity_id"]
+                    or executable_source is None
+                ):
+                    fail(f"executable relocation lacks its function owner {identity}")
+            elif relocation["source_binding"] == "state-owner":
+                if relocation["source_executable_entity_id"] is not None:
+                    fail(f"state relocation claims an executable owner {identity}")
+            elif relocation["source_binding"] == "dual-use-raw-obligation":
+                view = dual_use_views.get(relocation["source_executable_entity_id"])
+                if (
+                    executable_source is None
+                    or view is None
+                    or view["image"] != relocation["image"]
+                    or view["state_region_id"] != relocation["source_entity_id"]
+                ):
+                    fail(f"WAX relocation lacks its dual-use obligation {identity}")
+            else:
+                fail(f"runtime relocation has unknown source semantics {identity}")
+            runtime_relocations += 1
+        elif (
+            relocation["provenance"] != "non-runtime-metadata"
+            or relocation["source_binding"] != "non-runtime-metadata"
+            or relocation["source_entity_id"] is not None
+            or relocation["source_executable_entity_id"] is not None
+            or relocation["target_entity_id"] is not None
+            or relocation["target_image"] is not None
+        ):
+            fail(f"non-runtime relocation carries a runtime binding {identity}")
         relocation_ids.add(identity)
         relocation_records += 1
     if (
         relocation_records != manifest["artifacts"]["relocations.ndjson"]["records"]
         or relocation_records != manifest["counts"].get("relocations")
+        or runtime_relocations != manifest["counts"].get("runtime_relocations")
     ):
         fail("relocation record count mismatch")
 
@@ -1661,6 +2331,22 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         "functions": entity_kind_counts["function"],
         "basic_blocks": entity_kind_counts["basic-block"],
         "state": entity_kind_counts["state"],
+        "state_regions": sum(record["state"]["regions"] for record in input_records.values()),
+        "state_bytes": sum(record["state"]["bytes"] for record in input_records.values()),
+        "writable_state_regions": sum(
+            record["state"]["writable_regions"] for record in input_records.values()
+        ),
+        "writable_state_bytes": sum(
+            record["state"]["writable_bytes"] for record in input_records.values()
+        ),
+        "executable_bytes": sum(
+            record["executable"]["bytes"] for record in input_records.values()
+        ),
+        "writable_executable_bytes": sum(
+            value["size"] for value in dual_use_views.values()
+        ),
+        "writable_executable_views": len(dual_use_views),
+        "runtime_relocations": runtime_relocations,
         "roots": len(root_ids),
     }
     for key, value in measured.items():
@@ -1668,7 +2354,12 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             fail(f"manifest count mismatch for {key}: expected {value}, got {counts.get(key)}")
     if not all(measured[key] for key in ("total", "functions", "basic_blocks", "state", "roots")):
         fail("empty whole-image inventory class")
-    if not manifest.get("classification_complete") or counts.get("unknown") != 0:
+    if (
+        not manifest.get("classification_complete")
+        or not manifest.get("state_byte_coverage_complete")
+        or not manifest.get("runtime_relocation_entity_binding_complete")
+        or counts.get("unknown") != 0
+    ):
         fail("whole-image classification is incomplete")
     if manifest.get("execution_proof_complete") or manifest.get("terminal_zero_donor_certificate"):
         fail("inventory stage cannot claim execution or zero-donor completion")
@@ -1690,6 +2381,18 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             recorded = {record["id"]: record["sha256"] for record in manifest["inputs"]}
             if identities != recorded:
                 fail("manifest inputs differ from the current vmlinux/modules/BPF objects")
+            current_module_set = {
+                image_id: identities[image_id]
+                for image_id in identities
+                if image_id.startswith("module/")
+            }
+            exact_module_inputs = {
+                "requested": args.modules_dir is not None,
+                "objects": len(current_module_set),
+                "set_sha256": sha256_bytes(canonical_bytes(current_module_set)),
+            }
+            if module_inputs != exact_module_inputs:
+                fail("manifest module closure differs from the exact modules input")
             archive = manifest.get("runtime_archive")
             if initramfs is not None:
                 if (
@@ -1703,6 +2406,69 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
                     fail("manifest runtime archive differs from the exact initramfs")
             elif archive is not None:
                 fail("manifest requires exact initramfs provenance")
+
+            definitions = global_symbol_definitions(current)
+            relocation_digest = hashlib.sha256()
+            relocation_count = 0
+            exact_runtime_relocations = 0
+            exact_state_region_records = {}
+            exact_dual_use_views = {}
+            for image_id, path in current:
+                with ElfImage(path, image_id) as image:
+                    source_sha256 = identities[image_id]
+                    btf, _btf_summary = btf_records(image)
+                    exact_state_entities, exact_state_regions, exact_state = (
+                        state_region_entities(image, source_sha256)
+                    )
+                    exact_state_region_records.update(
+                        {entity["id"]: entity for entity in exact_state_entities}
+                    )
+                    if exact_state != input_records[image_id]["state"]:
+                        fail(
+                            f"manifest state-byte closure differs from exact ELF "
+                            f"{image_id}"
+                        )
+                    exact_views, exact_view_ids, exact_executable = (
+                        dual_use_executable_views(
+                            image, exact_state_regions, source_sha256
+                        )
+                    )
+                    if exact_executable != input_records[image_id]["executable"]:
+                        fail(
+                            f"manifest executable-byte closure differs from exact ELF "
+                            f"{image_id}"
+                        )
+                    exact_dual_use_views.update(
+                        {view["id"]: view for view in exact_views}
+                    )
+                    grouped, _symbols, symbol_links = group_entities(
+                        image, btf, source_sha256, exact_state_regions
+                    )
+                    relocations = bind_relocations(
+                        image,
+                        function_intervals(grouped),
+                        symbol_links,
+                        exact_state_regions,
+                        exact_view_ids,
+                        definitions,
+                        source_sha256,
+                    )
+                    for relocation in relocations:
+                        relocation_digest.update(canonical_bytes(relocation))
+                        relocation_count += 1
+                        exact_runtime_relocations += relocation["runtime"]
+            relocation_artifact = manifest["artifacts"]["relocations.ndjson"]
+            if (
+                "sha256:" + relocation_digest.hexdigest()
+                != relocation_artifact["sha256"]
+                or relocation_count != relocation_artifact["records"]
+                or exact_runtime_relocations != counts["runtime_relocations"]
+                    ):
+                fail("runtime relocation bindings differ from exact ELF inputs")
+            if exact_dual_use_views != dual_use_views:
+                fail("writable executable views differ from exact ELF inputs")
+            if exact_state_region_records != state_region_records:
+                fail("allocatable state-region entities differ from exact ELF inputs")
         finally:
             shutil.rmtree(input_stage, ignore_errors=True)
     return manifest

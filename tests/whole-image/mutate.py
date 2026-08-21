@@ -62,7 +62,14 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "mode",
-        choices=("delete-classification", "delete-root", "wrong-symbol-entity"),
+        choices=(
+            "delete-classification",
+            "delete-root",
+            "wrong-symbol-entity",
+            "wrong-state-region",
+            "wrong-wax-executable-view",
+            "wrong-relocation-owner",
+        ),
     )
     parser.add_argument("directory")
     args = parser.parse_args()
@@ -96,6 +103,47 @@ def main() -> int:
             raise SystemExit("symbol mutant did not alter exactly one entity reference")
         manifest["artifacts"]["symbols.ndjson"] = artifact(
             directory / "symbols.ndjson"
+        )
+    elif args.mode in {"wrong-state-region", "wrong-wax-executable-view"}:
+        origins = {
+            "wrong-state-region": "allocatable-state-section",
+            "wrong-wax-executable-view": "dual-use-writable-executable-section",
+        }
+        changed = rewrite(
+            directory / "entities.ndjson",
+            lambda value, first: (
+                ({**value, "sha256": "sha256:" + "0" * 64}, True)
+                if first and value.get("origin") == origins[args.mode]
+                else (value, False)
+            ),
+        )
+        if changed != 1:
+            raise SystemExit(f"{args.mode} did not alter exactly one entity")
+        manifest["artifacts"]["entities.ndjson"] = artifact(
+            directory / "entities.ndjson"
+        )
+    elif args.mode == "wrong-relocation-owner":
+        changed = rewrite(
+            directory / "relocations.ndjson",
+            lambda value, first: (
+                (
+                    {
+                        **value,
+                        "target_entity_id": value["source_entity_id"],
+                        "target_image": value["image"],
+                    },
+                    True,
+                )
+                if first
+                and value.get("runtime")
+                and value.get("source_entity_id") != value.get("target_entity_id")
+                else (value, False)
+            ),
+        )
+        if changed != 1:
+            raise SystemExit("relocation mutant did not alter exactly one owner")
+        manifest["artifacts"]["relocations.ndjson"] = artifact(
+            directory / "relocations.ndjson"
         )
     else:
         roots_path = directory / "roots.ndjson"
