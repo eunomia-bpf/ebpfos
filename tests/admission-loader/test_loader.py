@@ -25,7 +25,7 @@ FAULT_TEST = (
     "44306f2b7acc4442b4ea2e690c9e18d5",
     "file-provider-fault-test-root-v1",
 )
-KERNEL_ABI = "sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671"
+KERNEL_ABI = "sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b"
 
 
 def run(loader: pathlib.Path, package: pathlib.Path, identity: tuple[str, str, str],

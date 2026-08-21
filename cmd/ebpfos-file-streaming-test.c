@@ -44,7 +44,7 @@
 #define EBPFOS_ADMISSION_REALM "44306f2b7acc4442b4ea2e690c9e18d5"
 #define EBPFOS_ADMISSION_ROOT "file-provider-fault-test-root-v1"
 #define EBPFOS_ADMISSION_KERNEL_ABI \
-	"sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671"
+	"sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b"
 #define EBPFOS_SPLIT_READER_USE 6U
 #define EBPFOS_SPLIT_WRITER_USE 7U
 #define EBPFOS_SPLIT_TRANSITION_ID 0x201ULL
@@ -505,6 +505,23 @@ static int digest_nonzero(const unsigned char digest[32])
 	for (index = 0; index < 32; index++)
 		if (digest[index])
 			return 1;
+	return 0;
+}
+
+static int v2_map_image_sha256(int map_fd, unsigned char digest[32])
+{
+	struct ebpfos_sha256 context;
+	union v2_value_oracle value;
+	uint32_t key;
+
+	ebpfos_sha256_init(&context);
+	for (key = 0; key < EBPFOS_FILE_V2_MAX_ENTRIES; key++) {
+		if (ebpfos_map_lookup(map_fd, &key, &value))
+			return -1;
+		ebpfos_sha256_update(&context, &key, sizeof(key));
+		ebpfos_sha256_update(&context, &value, sizeof(value));
+	}
+	ebpfos_sha256_final(&context, digest);
 	return 0;
 }
 
@@ -1739,6 +1756,10 @@ int main(void)
 		.kernel_abi_sha256 = EBPFOS_ADMISSION_KERNEL_ABI,
 	};
 	struct ebpfos_package *admission_package = NULL;
+	struct ebpfos_prepared_state_adapter *prepared_state_adapter = NULL;
+	struct ebpfos_admitted_state_adapter state_adapter = {
+		.adapter_fd = -1,
+	};
 	struct ebpfos_admitted_component e2_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
@@ -1786,6 +1807,10 @@ int main(void)
 	struct ebpfos_ioc_admission_info split_writer_info;
 	struct ebpfos_ioc_admission_info split_reader_consumed_info;
 	struct ebpfos_ioc_admission_info split_writer_consumed_info;
+	struct ebpfos_ioc_state_adapter_seal state_adapter_request;
+	struct ebpfos_ioc_state_adapter_info state_adapter_info = {
+		.adapter_fd = -1,
+	};
 	struct ebpfos_ioc_admission_info restore_reader_info;
 	struct ebpfos_ioc_admission_info restore_writer_info;
 	struct ebpfos_ioc_file_split_publish_experimental split_publish = {
@@ -1902,6 +1927,10 @@ int main(void)
 	unsigned char restore_repair_record[RECORD_SIZE];
 	unsigned char restore_tail[RECORD_SIZE];
 	char checkpoint_image_sha256[65];
+	char state_adapter_content_sha256[65];
+	char state_adapter_program_sha256[65];
+	unsigned char split_map_sha256_before[2][EBPFOS_SHA256_SIZE];
+	unsigned char split_map_sha256_after[2][EBPFOS_SHA256_SIZE];
 	size_t split_size = 0;
 	size_t repair_size = 0;
 	size_t post_retire_size = 0;
@@ -2660,6 +2689,97 @@ int main(void)
 		fprintf(stderr, "signed split-pair descriptor oracle mismatch\n");
 		goto out;
 	}
+	if (v2_map_image_sha256(split_reader_component.map_fd,
+				split_map_sha256_before[0]) ||
+	    v2_map_image_sha256(split_writer_component.map_fd,
+				 split_map_sha256_before[1]) ||
+	    ebpfos_package_prepare_state_adapter(
+		admission_package, "split-v1-to-v2",
+		split_reader_component.admission_fd,
+		split_writer_component.admission_fd,
+		&prepared_state_adapter) ||
+	    ebpfos_prepared_state_adapter_build_seal(
+		prepared_state_adapter, &state_adapter_request)) {
+		perror("prepare signed split state adapter");
+		goto out;
+	}
+	digest_hex(state_adapter_request.record.program_sha256,
+		   state_adapter_program_sha256);
+	state_adapter_request.record.program_sha256[0] ^= 1U;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_STATE_ADAPTER_SEAL,
+		  &state_adapter_request) != -1 || errno != EBADMSG ||
+	    state_adapter_request.adapter_fd != -1) {
+		fprintf(stderr,
+			"state adapter program-digest mutant was not rejected atomically errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (ebpfos_prepared_state_adapter_build_seal(
+		prepared_state_adapter, &state_adapter_request)) {
+		perror("rebuild split state adapter after digest mutant");
+		goto out;
+	}
+	state_adapter_request.record.target_runtime_schema_u64 =
+		htole64(EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA ^ 1ULL);
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_STATE_ADAPTER_SEAL,
+		  &state_adapter_request) != -1 || errno != EPROTO ||
+	    state_adapter_request.adapter_fd != -1) {
+		fprintf(stderr,
+			"state adapter schema mutant was not rejected atomically errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (ebpfos_prepared_state_adapter_build_seal(
+		prepared_state_adapter, &state_adapter_request)) {
+		perror("rebuild split state adapter after schema mutant");
+		goto out;
+	}
+	state_adapter_request.record.target_reader.capability_mask = htole64(
+		EBPFOS_CAP_FILE_READ | EBPFOS_CAP_FILE_APPEND |
+		EBPFOS_CAP_FILE_MIGRATE);
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_STATE_ADAPTER_SEAL,
+		  &state_adapter_request) != -1 || errno != EACCES ||
+	    state_adapter_request.adapter_fd != -1) {
+		fprintf(stderr,
+			"state adapter authority mutant was not rejected atomically errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (ebpfos_package_seal_prepared_state_adapter(
+		prepared_state_adapter, control, &state_adapter)) {
+		perror("seal signed split state adapter");
+		goto out;
+	}
+	ebpfos_prepared_state_adapter_close(prepared_state_adapter);
+	prepared_state_adapter = NULL;
+	state_adapter_info.adapter_fd = state_adapter.adapter_fd;
+	if (ioctl(control, EBPFOS_IOC_STATE_ADAPTER_INFO,
+		  &state_adapter_info) ||
+	    state_adapter_info.adapter_state != EBPFOS_STATE_ADAPTER_SEALED ||
+	    memcmp(state_adapter_info.content_digest,
+		   state_adapter.content_digest, 32) ||
+	    v2_map_image_sha256(split_reader_component.map_fd,
+				 split_map_sha256_after[0]) ||
+	    v2_map_image_sha256(split_writer_component.map_fd,
+				 split_map_sha256_after[1]) ||
+	    memcmp(split_map_sha256_before, split_map_sha256_after,
+		   sizeof(split_map_sha256_before)) ||
+	    admitted_component_status(control, &split_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &split_reader_consumed_info) ||
+	    admitted_component_status(control, &split_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &split_writer_consumed_info)) {
+		fprintf(stderr,
+			"sealed state adapter or pre-publication atomicity oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	digest_hex(state_adapter.content_digest,
+		   state_adapter_content_sha256);
 	e3_map_fd = e3_component.map_fd;
 	e3_prog_fd = e3_component.prog_fd;
 	e4_map_fd = e4_component.map_fd;
@@ -4722,6 +4842,16 @@ int main(void)
 	       (unsigned long long)digest_bytes(observed, expected_size),
 	       (unsigned long long)after.native_backing_size);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
+	printf("EBPFOS_STATE_ADAPTER_SEAL_PASS content=%s source_schema=%016llx target_schema=%016llx program=%s wrong_digest=EBADMSG wrong_schema=EPROTO authority=EACCES maps_mutated=0 source_states=%u,%u adapter_state=%u\n",
+	       state_adapter_content_sha256,
+	       (unsigned long long)
+		le64toh(state_adapter_info.record.source_runtime_schema_u64),
+	       (unsigned long long)
+		le64toh(state_adapter_info.record.target_runtime_schema_u64),
+	       state_adapter_program_sha256,
+	       split_reader_info.admission_state,
+	       split_writer_info.admission_state,
+	       state_adapter_info.adapter_state);
 	printf("EBPFOS_SPLIT_PAIR_SEAL_PASS reader_grant=%llu writer_grant=%llu transition=%llu capabilities=%llu,%llu predecessor=e4 states=%u,%u\n",
 	       (unsigned long long)split_reader_component.grant_id,
 	       (unsigned long long)split_writer_component.grant_id,
@@ -4900,6 +5030,8 @@ out:
 	if (e4_map_fd >= 0)
 		close(e4_map_fd);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
+	ebpfos_prepared_state_adapter_close(prepared_state_adapter);
+	ebpfos_admitted_state_adapter_close(&state_adapter);
 	ebpfos_admitted_component_close(&copyout_fail_writer_component);
 	ebpfos_admitted_component_close(&copyout_fail_reader_component);
 	ebpfos_admitted_component_close(&import_fail_writer_component);

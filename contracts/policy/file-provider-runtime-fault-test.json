@@ -11,7 +11,7 @@
   },
   "compiler_policy": {
     "id": "file-provider-production",
-    "sha256": "sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984"
+    "sha256": "sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e"
   },
   "registries": {
     "domain": {"id": 1, "name": "file", "bit": 1},
@@ -43,10 +43,10 @@
     "max_map_bytes": 34605120,
     "max_call_bytes": 1024
   },
-  "kernel_abi_sha256": "sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671",
+  "kernel_abi_sha256": "sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
   "native_bootstrap": {
     "enabled": true,
-    "contract_sha256": "sha256:0df62c2ed78798c9b40d12ddde992f608a2502c2d723198b8e20a46c5189a472",
+    "contract_sha256": "sha256:6152bc812979b8305ac32822b25c95ae477637025ec74c29f8c2ee175b2ab119",
     "interface_sha256": "sha256:3d0babb8fb7351d8ceb433fac23fdc910fb866cbe38cb6e24065e3da4bf7b69a",
     "schema_sha256": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999",
     "authority_sha256": "sha256:156f5fea1b3ee5dba1fa08185b309a7f5e8307d84c1fae45068cc8df8d127393"
@@ -162,7 +162,7 @@
             "transition_id": 514,
             "runtime_schema_hash": "0x303244deb5c78866",
             "capability_mask": 5,
-            "role_digest": "sha256:09de78360830cf23e9bb15cc92e099525491c32cf31cdc56930f05a591c90ba6"
+            "role_digest": "sha256:ae6272cd63191d423f9d9073dc1ff0b5815cc7356fbeaf1b3370e09d63ac991a"
           },
           {
             "role": "writer",
@@ -170,7 +170,7 @@
             "transition_id": 514,
             "runtime_schema_hash": "0x303244deb5c78866",
             "capability_mask": 6,
-            "role_digest": "sha256:41ae4f7438086357e9db559d3b893d0f62a777212bbe6d104249aaa7f65cde5f"
+            "role_digest": "sha256:90afba0da8ab33d5c02b86c6954f81e69ee55284dcaf8c1631d5e6363e3a6cb7"
           }
         ]
       },
@@ -190,7 +190,7 @@
           }
         ]
       },
-      "program_sha256": "sha256:93ce95eb6007cdeeac29787251f068a639ca1989190c56de8096f61a8aba45d2"
+      "program_sha256": "sha256:3021745cac2771fb6243b3fea14964cb876a5bb4c5610b7f72a9842057ad537d"
     }
   ]
 }

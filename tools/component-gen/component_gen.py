@@ -146,10 +146,10 @@ PACKAGE_INITIAL_MAP_HASHES = {
     "split-writer": "sha256:cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1",
 }
 
-STATE_ADAPTER_PROGRAM_DOMAIN = b"eBPFOS-adapter-program-v1\0"
-STATE_ADAPTER_TARGET_ROLE_DOMAIN = b"eBPFOS-adapter-target-role-v1\0"
-STATE_ADAPTER_CONTENT_DOMAIN = b"eBPFOS-state-adapter-content-v1\0"
-STATE_ADAPTER_SIGNING_DOMAIN = b"eBPFOS-state-adapter-v1\0"
+STATE_ADAPTER_PROGRAM_DOMAIN = admission_wire.STATE_ADAPTER_PROGRAM_DOMAIN
+STATE_ADAPTER_TARGET_ROLE_DOMAIN = admission_wire.STATE_ADAPTER_ROLE_DOMAIN
+STATE_ADAPTER_CONTENT_DOMAIN = admission_wire.STATE_ADAPTER_CONTENT_DOMAIN
+STATE_ADAPTER_SIGNING_DOMAIN = admission_wire.STATE_ADAPTER_SIGNING_DOMAIN
 SPLIT_ADAPTER_ID = "split-v1-to-v2"
 SPLIT_ADAPTER_SOURCE_SCHEMA = "0xeee4a07cb179aee4"
 SPLIT_ADAPTER_TARGET_SCHEMA = "0x303244deb5c78866"
@@ -222,13 +222,35 @@ def _domain_content_hash(domain: bytes, value: Mapping[str, Any]) -> str:
 
 
 def state_adapter_program_hash(program: Mapping[str, Any]) -> str:
-    return _domain_content_hash(STATE_ADAPTER_PROGRAM_DOMAIN, program)
+    operation = program["operations"][0]
+    wire = admission_wire.pack_state_adapter_program(
+        {
+            "format": admission_wire.STATE_ADAPTER_PROGRAM_BOUNDED_COPY_V1,
+            "operation_count": 1,
+            "max_input_bytes": program["max_input_bytes"],
+            "max_output_bytes": program["max_output_bytes"],
+            "operation": admission_wire.STATE_ADAPTER_OP_COPY_INPUT,
+            "source_offset": operation["source_offset"],
+            "target_offset": operation["target_offset"],
+            "max_length": operation["max_length"],
+        }
+    )
+    return admission_wire.state_adapter_program_digest(wire)
 
 
 def state_adapter_target_role_hash(role: Mapping[str, Any]) -> str:
-    descriptor = {key: copy.deepcopy(value) for key, value in role.items()
-                  if key != "role_digest"}
-    return _domain_content_hash(STATE_ADAPTER_TARGET_ROLE_DOMAIN, descriptor)
+    wire = admission_wire.pack_state_adapter_role(
+        {
+            "role": admission_wire.STATE_ADAPTER_ROLE_READER
+            if role["role"] == "reader"
+            else admission_wire.STATE_ADAPTER_ROLE_WRITER,
+            "provider_type_id": role["provider_type_id"],
+            "transition_id": role["transition_id"],
+            "runtime_schema_u64": int(role["runtime_schema_hash"], 16),
+            "capability_mask": role["capability_mask"],
+        }
+    )
+    return admission_wire.state_adapter_role_digest(wire)
 
 
 def _state_descriptor(state: Mapping[str, Any]) -> dict[str, Any]:
@@ -2109,7 +2131,7 @@ def _validate_admission_wire_source_binding(contract: Mapping[str, Any]) -> None
     group = groups["linux-uapi"]
     constants = {item["name"]: item["value"] for item in group["constants"]}
     expected_constants = {
-        "EBPFOS_UAPI_VERSION": 9,
+        "EBPFOS_UAPI_VERSION": 10,
         "EBPFOS_POLICY_RECORD_V1_SIZE": admission_wire.POLICY_RECORD_SIZE,
         "EBPFOS_RESOURCE_DESC_V1_SIZE": admission_wire.RESOURCE_DESC_SIZE,
         "EBPFOS_COMPONENT_DESC_V1_SIZE": admission_wire.COMPONENT_DESC_SIZE,
@@ -3790,38 +3812,112 @@ def _materialize_state_adapters(
                 f"runtime_policy.state_adapters.{identifier}.target.roles",
                 "target role digests must differ from the sealed source roles",
             )
-        record = {
-            "format_version": 1,
-            "artifact_kind": "bounded-state-adapter",
-            "id": identifier,
-            "version": adapter["version"],
-            "runtime_policy_sha256": runtime_policy_digest,
-            "source": {
-                "runtime_schema_hash": source["runtime_schema_hash"],
-                "reader_descriptor": reader["id"],
-                "reader_content_digest": reader["content_digest"],
-                "writer_descriptor": writer["id"],
-                "writer_content_digest": writer["content_digest"],
-            },
-            "target": target,
-            "authority": {
+        if (
+            reader["policy_generation"] != writer["policy_generation"]
+            or reader["policy_record_digest"] != writer["policy_record_digest"]
+        ):
+            _fail(
+                f"runtime_policy.state_adapters.{identifier}.source",
+                "source roles must share one signed policy identity",
+            )
+        role_by_name = {role["role"]: role for role in target["roles"]}
+        target_reader = admission_wire.pack_state_adapter_role(
+            {
+                "role": admission_wire.STATE_ADAPTER_ROLE_READER,
+                "provider_type_id": role_by_name["reader"]["provider_type_id"],
+                "transition_id": role_by_name["reader"]["transition_id"],
+                "runtime_schema_u64": int(
+                    role_by_name["reader"]["runtime_schema_hash"], 16
+                ),
+                "capability_mask": role_by_name["reader"]["capability_mask"],
+            }
+        )
+        target_writer = admission_wire.pack_state_adapter_role(
+            {
+                "role": admission_wire.STATE_ADAPTER_ROLE_WRITER,
+                "provider_type_id": role_by_name["writer"]["provider_type_id"],
+                "transition_id": role_by_name["writer"]["transition_id"],
+                "runtime_schema_u64": int(
+                    role_by_name["writer"]["runtime_schema_hash"], 16
+                ),
+                "capability_mask": role_by_name["writer"]["capability_mask"],
+            }
+        )
+        if (
+            admission_wire.state_adapter_role_digest(target_reader)
+            != role_by_name["reader"]["role_digest"]
+            or admission_wire.state_adapter_role_digest(target_writer)
+            != role_by_name["writer"]["role_digest"]
+        ):
+            _fail(
+                f"runtime_policy.state_adapters.{identifier}.target.roles",
+                "target role wire digest changed after validation",
+            )
+        operation = adapter["program"]["operations"][0]
+        program = admission_wire.pack_state_adapter_program(
+            {
+                "format": admission_wire.STATE_ADAPTER_PROGRAM_BOUNDED_COPY_V1,
+                "operation_count": 1,
+                "max_input_bytes": adapter["program"]["max_input_bytes"],
+                "max_output_bytes": adapter["program"]["max_output_bytes"],
+                "operation": admission_wire.STATE_ADAPTER_OP_COPY_INPUT,
+                "source_offset": operation["source_offset"],
+                "target_offset": operation["target_offset"],
+                "max_length": operation["max_length"],
+            }
+        )
+        if admission_wire.state_adapter_program_digest(program) != adapter[
+            "program_sha256"
+        ]:
+            _fail(
+                f"runtime_policy.state_adapters.{identifier}.program_sha256",
+                "program wire digest changed after validation",
+            )
+        record_bytes = admission_wire.pack_state_adapter_record(
+            {
+                "flags": admission_wire.STATE_ADAPTER_FLAG_TEST_ONLY,
+                "domain": admission_wire.DOMAIN_FILE,
+                "adapter_kind": admission_wire.STATE_ADAPTER_KIND_BOUNDED_COPY,
+                "realm_id": admission_wire.hex_bytes(
+                    runtime_policy["identity"]["realm_id"], 16, "realm_id"
+                ),
+                "policy_generation": reader["policy_generation"],
+                "policy_record_digest": admission_wire.digest_bytes(
+                    reader["policy_record_digest"], "policy_record_digest"
+                ),
+                "host_policy_sha256": admission_wire.digest_bytes(
+                    runtime_policy_digest, "runtime_policy_sha256"
+                ),
+                "adapter_id": identifier.encode("ascii").ljust(16, b"\0"),
+                "adapter_version": adapter["version"],
+                "source_runtime_schema_u64": int(
+                    source["runtime_schema_hash"], 16
+                ),
+                "source_reader_content_digest": admission_wire.digest_bytes(
+                    reader["content_digest"], "reader_content_digest"
+                ),
+                "source_writer_content_digest": admission_wire.digest_bytes(
+                    writer["content_digest"], "writer_content_digest"
+                ),
+                "target_runtime_schema_u64": int(
+                    target["runtime_schema_hash"], 16
+                ),
+                "target_reader": target_reader,
+                "target_writer": target_writer,
                 "capability_mask": adapter["capability_mask"],
                 "effect_mask": adapter["effect_mask"],
-            },
-            "program": copy.deepcopy(adapter["program"]),
-            "program_sha256": adapter["program_sha256"],
-            "refinement": {
-                "rule": "copy-input-preserves-visible-bytes",
-                "source_alpha": "visible-bytes-v1",
-                "target_alpha": "visible-bytes-v1",
-            },
-        }
-        record_bytes = canonical_bytes(record)
-        content_digest = "sha256:" + hashlib.sha256(
-            STATE_ADAPTER_CONTENT_DOMAIN + record_bytes
-        ).hexdigest()
-        signing_payload = STATE_ADAPTER_SIGNING_DOMAIN + record_bytes
-        record_path = adapter_dir / f"{identifier}.record.json"
+                "program": program,
+                "program_sha256": admission_wire.digest_bytes(
+                    adapter["program_sha256"], "program_sha256"
+                ),
+                "refinement_rule": admission_wire.STATE_ADAPTER_REFINES_VISIBLE_BYTES,
+                "source_abstraction": admission_wire.STATE_ADAPTER_ALPHA_VISIBLE_BYTES_V1,
+                "target_abstraction": admission_wire.STATE_ADAPTER_ALPHA_VISIBLE_BYTES_V1,
+            }
+        )
+        content_digest = admission_wire.state_adapter_content_digest(record_bytes)
+        signing_payload = admission_wire.state_adapter_signing_payload(record_bytes)
+        record_path = adapter_dir / f"{identifier}.record.bin"
         payload_path = adapter_dir / f"{identifier}.signing-payload.bin"
         _write_binary(record_path, record_bytes)
         _write_binary(payload_path, signing_payload)
@@ -3830,9 +3926,18 @@ def _materialize_state_adapters(
                 "id": identifier,
                 "content_digest": content_digest,
                 "program_sha256": adapter["program_sha256"],
-                "source": copy.deepcopy(record["source"]),
+                "source": {
+                    "runtime_schema_hash": source["runtime_schema_hash"],
+                    "reader_descriptor": reader["id"],
+                    "reader_content_digest": reader["content_digest"],
+                    "writer_descriptor": writer["id"],
+                    "writer_content_digest": writer["content_digest"],
+                },
                 "target": target,
-                "authority": copy.deepcopy(record["authority"]),
+                "authority": {
+                    "capability_mask": adapter["capability_mask"],
+                    "effect_mask": adapter["effect_mask"],
+                },
                 "record": _package_file_record(stage, record_path),
                 "signing_payload": _package_file_record(stage, payload_path),
             }
@@ -4016,6 +4121,21 @@ def generate_runtime_package(
 
         identity = runtime_policy["identity"]
         test_only = identity["profile"] == "fault-test"
+        state_adapter_manifest = [
+            {
+                "id": adapter["id"],
+                "source_reader_descriptor": adapter["source"][
+                    "reader_descriptor"
+                ],
+                "source_writer_descriptor": adapter["source"][
+                    "writer_descriptor"
+                ],
+                "content_digest": adapter["content_digest"],
+                "record": copy.deepcopy(adapter["record"]),
+                "signing_payload": copy.deepcopy(adapter["signing_payload"]),
+            }
+            for adapter in state_adapter_records
+        ]
         manifest = {
             "format_version": 1,
             "artifact_kind": "kernel-admission-package-foundation",
@@ -4047,10 +4167,14 @@ def generate_runtime_package(
                 "policy_record_size": admission_wire.POLICY_RECORD_SIZE,
                 "component_descriptor_size": admission_wire.COMPONENT_DESC_SIZE,
                 "resource_descriptor_size": admission_wire.RESOURCE_DESC_SIZE,
+                "state_adapter_role_size": admission_wire.STATE_ADAPTER_ROLE_SIZE,
+                "state_adapter_program_size": admission_wire.STATE_ADAPTER_PROGRAM_SIZE,
+                "state_adapter_record_size": admission_wire.STATE_ADAPTER_RECORD_SIZE,
                 "max_resources": admission_wire.MAX_RESOURCES,
                 "max_signature_bytes": admission_wire.MAX_SIGNATURE_SIZE,
                 "policy_magic_hex": admission_wire.POLICY_MAGIC.hex(),
                 "component_magic_hex": admission_wire.COMPONENT_MAGIC.hex(),
+                "state_adapter_magic_hex": admission_wire.STATE_ADAPTER_MAGIC.hex(),
             },
             "typed_authority": copy.deepcopy(runtime_policy["registries"]),
             "ceilings": copy.deepcopy(runtime_policy["ceilings"]),
@@ -4059,6 +4183,7 @@ def generate_runtime_package(
             "artifacts": [object_records[name] for name in sorted(object_records)],
             "map_images": image_records,
             "descriptors": descriptor_records,
+            "state_adapters": state_adapter_manifest,
             "signatures": {
                 "status": "required-external",
                 "request_manifest": _package_file_record(stage, signing_request_path),

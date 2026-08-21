@@ -32,7 +32,7 @@
   },
   "contract_constraints": {
     "interface_hash": "sha256:3d0babb8fb7351d8ceb433fac23fdc910fb866cbe38cb6e24065e3da4bf7b69a",
-    "source_checks_hash": "sha256:f01391503ae06b27d5189f90fd34ffbc34f2446ab59ef1772fe95e4509e613f2",
+    "source_checks_hash": "sha256:aa15a2256adfbe4fae3c9edd73d320d3eca6ae1a2a7e96c22208938d8243874f",
     "authority_hash": "sha256:156f5fea1b3ee5dba1fa08185b309a7f5e8307d84c1fae45068cc8df8d127393",
     "abstract_schema_hash": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999"
   },
@@ -65,7 +65,7 @@
     {
       "role": "linux-uapi",
       "path": "kernel/include/uapi/linux/ebpfos.h",
-      "sha256": "sha256:857b5942a319ed8173277dc17af61a910962173628004c3084c6e2c2adbbdec1"
+      "sha256": "sha256:b7511e2e53baa0d8a96d53b1c4b327c048650cd114a154757ffe127b9feead44"
     },
     {
       "role": "linux-uapi-ioctl",

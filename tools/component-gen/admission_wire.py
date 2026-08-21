@@ -18,26 +18,42 @@ from typing import Any, Mapping, Sequence
 POLICY_RECORD_SIZE = 256
 RESOURCE_DESC_SIZE = 96
 COMPONENT_DESC_SIZE = 1024
+STATE_ADAPTER_ROLE_SIZE = 96
+STATE_ADAPTER_PROGRAM_SIZE = 56
+STATE_ADAPTER_RECORD_SIZE = 640
 MAX_RESOURCES = 1
 MAX_SIGNATURE_SIZE = 16384
 
 POLICY_MAGIC = b"EBPFPOL1"
 COMPONENT_MAGIC = b"EBPFDES1"
+STATE_ADAPTER_MAGIC = b"EBPFADP1"
 FORMAT_VERSION = 1
 
 POLICY_SIGNING_DOMAIN = b"eBPFOS-policy-v1\0"
 ADMISSION_SIGNING_DOMAIN = b"eBPFOS-admission-v1\0"
 CONTENT_DIGEST_DOMAIN = b"eBPFOS-content-v1\0"
 NATIVE_FILE_DIGEST_DOMAIN = b"eBPFOS-native-file-v1\0"
+STATE_ADAPTER_SIGNING_DOMAIN = b"eBPFOS-state-adapter-v1\0"
+STATE_ADAPTER_CONTENT_DOMAIN = b"eBPFOS-state-adapter-content-v1\0"
+STATE_ADAPTER_PROGRAM_DOMAIN = b"eBPFOS-adapter-program-v1\0"
+STATE_ADAPTER_ROLE_DOMAIN = b"eBPFOS-adapter-target-role-v1\0"
 
 POLICY_FLAG_ALLOW_NATIVE_BOOTSTRAP = 1 << 0
 POLICY_FLAG_TEST_ONLY = 1 << 1
 DESCRIPTOR_FLAG_TEST_ONLY = 1 << 0
+STATE_ADAPTER_FLAG_TEST_ONLY = 1 << 0
 
 DOMAIN_FILE = 1
 CODE_FORMAT_BPF_ELF = 1
 VERIFIER_PROFILE_FILE_PROVIDER = 1
 RESOURCE_KIND_ARRAY_MAP = 1
+STATE_ADAPTER_KIND_BOUNDED_COPY = 1
+STATE_ADAPTER_ROLE_READER = 1
+STATE_ADAPTER_ROLE_WRITER = 2
+STATE_ADAPTER_PROGRAM_BOUNDED_COPY_V1 = 1
+STATE_ADAPTER_OP_COPY_INPUT = 1
+STATE_ADAPTER_REFINES_VISIBLE_BYTES = 1
+STATE_ADAPTER_ALPHA_VISIBLE_BYTES_V1 = 1
 
 USE_PRODUCTION_V1 = 1
 USE_PRODUCTION_V2 = 2
@@ -148,6 +164,61 @@ DESCRIPTOR_OFFSETS = {
     "reserved": 672,
 }
 
+STATE_ADAPTER_ROLE_OFFSETS = {
+    "role": 0,
+    "reserved0": 4,
+    "provider_type_id": 8,
+    "transition_id": 16,
+    "runtime_schema_u64": 24,
+    "capability_mask": 32,
+    "role_digest": 40,
+    "reserved": 72,
+}
+
+STATE_ADAPTER_PROGRAM_OFFSETS = {
+    "format": 0,
+    "operation_count": 4,
+    "max_input_bytes": 8,
+    "max_output_bytes": 16,
+    "operation": 24,
+    "reserved0": 28,
+    "source_offset": 32,
+    "target_offset": 40,
+    "max_length": 48,
+}
+
+STATE_ADAPTER_OFFSETS = {
+    "magic": 0,
+    "format_version": 8,
+    "header_size": 10,
+    "total_size": 12,
+    "flags": 16,
+    "domain": 20,
+    "adapter_kind": 24,
+    "reserved0": 28,
+    "realm_id": 32,
+    "policy_generation": 48,
+    "policy_record_digest": 56,
+    "host_policy_sha256": 88,
+    "adapter_id": 120,
+    "adapter_version": 136,
+    "source_runtime_schema_u64": 144,
+    "source_reader_content_digest": 152,
+    "source_writer_content_digest": 184,
+    "target_runtime_schema_u64": 216,
+    "target_reader": 224,
+    "target_writer": 320,
+    "capability_mask": 416,
+    "effect_mask": 424,
+    "program": 432,
+    "program_sha256": 488,
+    "refinement_rule": 520,
+    "source_abstraction": 524,
+    "target_abstraction": 528,
+    "reserved1": 532,
+    "reserved": 536,
+}
+
 
 class WireError(ValueError):
     """A fail-closed fixed-record or canonical-image error."""
@@ -210,28 +281,40 @@ def abi_descriptor() -> dict[str, Any]:
             "policy_record": POLICY_RECORD_SIZE,
             "resource_descriptor": RESOURCE_DESC_SIZE,
             "component_descriptor": COMPONENT_DESC_SIZE,
+            "state_adapter_role": STATE_ADAPTER_ROLE_SIZE,
+            "state_adapter_program": STATE_ADAPTER_PROGRAM_SIZE,
+            "state_adapter_record": STATE_ADAPTER_RECORD_SIZE,
             "max_resources": MAX_RESOURCES,
             "max_signature": MAX_SIGNATURE_SIZE,
         },
         "magic_hex": {
             "policy": POLICY_MAGIC.hex(),
             "component": COMPONENT_MAGIC.hex(),
+            "state_adapter": STATE_ADAPTER_MAGIC.hex(),
         },
         "domains_hex": {
             "policy_signing": POLICY_SIGNING_DOMAIN.hex(),
             "admission_signing": ADMISSION_SIGNING_DOMAIN.hex(),
             "content_digest": CONTENT_DIGEST_DOMAIN.hex(),
             "native_file_digest": NATIVE_FILE_DIGEST_DOMAIN.hex(),
+            "state_adapter_signing": STATE_ADAPTER_SIGNING_DOMAIN.hex(),
+            "state_adapter_content": STATE_ADAPTER_CONTENT_DOMAIN.hex(),
+            "state_adapter_program": STATE_ADAPTER_PROGRAM_DOMAIN.hex(),
+            "state_adapter_role": STATE_ADAPTER_ROLE_DOMAIN.hex(),
         },
         "offsets": {
             "policy": dict(POLICY_OFFSETS),
             "resource": dict(RESOURCE_OFFSETS),
             "component": dict(DESCRIPTOR_OFFSETS),
+            "state_adapter_role": dict(STATE_ADAPTER_ROLE_OFFSETS),
+            "state_adapter_program": dict(STATE_ADAPTER_PROGRAM_OFFSETS),
+            "state_adapter": dict(STATE_ADAPTER_OFFSETS),
         },
         "flags": {
             "policy_allow_native_bootstrap": POLICY_FLAG_ALLOW_NATIVE_BOOTSTRAP,
             "policy_test_only": POLICY_FLAG_TEST_ONLY,
             "component_test_only": DESCRIPTOR_FLAG_TEST_ONLY,
+            "state_adapter_test_only": STATE_ADAPTER_FLAG_TEST_ONLY,
             "resource_frozen_before_load": RESOURCE_FLAG_FROZEN_BEFORE_LOAD,
             "resource_exclusive_program_owner": RESOURCE_FLAG_EXCLUSIVE_PROGRAM_OWNER,
             "resource_initial_hash_required": RESOURCE_FLAG_INITIAL_HASH_REQUIRED,
@@ -248,6 +331,13 @@ def abi_descriptor() -> dict[str, Any]:
             "use_recovery_e4": USE_RECOVERY_E4,
             "bpf_prog_type_syscall": BPF_PROG_TYPE_SYSCALL,
             "file_provider_semantic_flags": FILE_PROVIDER_SEMANTIC_FLAGS,
+            "state_adapter_kind_bounded_copy": STATE_ADAPTER_KIND_BOUNDED_COPY,
+            "state_adapter_role_reader": STATE_ADAPTER_ROLE_READER,
+            "state_adapter_role_writer": STATE_ADAPTER_ROLE_WRITER,
+            "state_adapter_program_bounded_copy_v1": STATE_ADAPTER_PROGRAM_BOUNDED_COPY_V1,
+            "state_adapter_op_copy_input": STATE_ADAPTER_OP_COPY_INPUT,
+            "state_adapter_refines_visible_bytes": STATE_ADAPTER_REFINES_VISIBLE_BYTES,
+            "state_adapter_alpha_visible_bytes_v1": STATE_ADAPTER_ALPHA_VISIBLE_BYTES_V1,
         },
     }
 
@@ -477,6 +567,139 @@ def pack_component_descriptor(fields: Mapping[str, Any]) -> bytes:
     return bytes(result)
 
 
+STATE_ADAPTER_ROLE_INPUT_FIELDS = (
+    "role",
+    "provider_type_id",
+    "transition_id",
+    "runtime_schema_u64",
+    "capability_mask",
+)
+
+
+def pack_state_adapter_role(fields: Mapping[str, Any]) -> bytes:
+    _require_exact_keys(fields, STATE_ADAPTER_ROLE_INPUT_FIELDS, "state adapter role")
+    result = bytearray(STATE_ADAPTER_ROLE_SIZE)
+    _pack_u32(result, STATE_ADAPTER_ROLE_OFFSETS["role"], fields["role"], "role")
+    for name in (
+        "provider_type_id",
+        "transition_id",
+        "runtime_schema_u64",
+        "capability_mask",
+    ):
+        _pack_u64(result, STATE_ADAPTER_ROLE_OFFSETS[name], fields[name], name)
+    digest = hashlib.sha256(STATE_ADAPTER_ROLE_DOMAIN + result).digest()
+    result[40:72] = digest
+    validate_state_adapter_role(result)
+    return bytes(result)
+
+
+STATE_ADAPTER_PROGRAM_INPUT_FIELDS = (
+    "format",
+    "operation_count",
+    "max_input_bytes",
+    "max_output_bytes",
+    "operation",
+    "source_offset",
+    "target_offset",
+    "max_length",
+)
+
+
+def pack_state_adapter_program(fields: Mapping[str, Any]) -> bytes:
+    _require_exact_keys(
+        fields, STATE_ADAPTER_PROGRAM_INPUT_FIELDS, "state adapter program"
+    )
+    result = bytearray(STATE_ADAPTER_PROGRAM_SIZE)
+    for name in ("format", "operation_count", "operation"):
+        _pack_u32(result, STATE_ADAPTER_PROGRAM_OFFSETS[name], fields[name], name)
+    for name in (
+        "max_input_bytes",
+        "max_output_bytes",
+        "source_offset",
+        "target_offset",
+        "max_length",
+    ):
+        _pack_u64(result, STATE_ADAPTER_PROGRAM_OFFSETS[name], fields[name], name)
+    validate_state_adapter_program(result)
+    return bytes(result)
+
+
+STATE_ADAPTER_RECORD_INPUT_FIELDS = (
+    "flags",
+    "domain",
+    "adapter_kind",
+    "realm_id",
+    "policy_generation",
+    "policy_record_digest",
+    "host_policy_sha256",
+    "adapter_id",
+    "adapter_version",
+    "source_runtime_schema_u64",
+    "source_reader_content_digest",
+    "source_writer_content_digest",
+    "target_runtime_schema_u64",
+    "target_reader",
+    "target_writer",
+    "capability_mask",
+    "effect_mask",
+    "program",
+    "program_sha256",
+    "refinement_rule",
+    "source_abstraction",
+    "target_abstraction",
+)
+
+
+def pack_state_adapter_record(fields: Mapping[str, Any]) -> bytes:
+    _require_exact_keys(
+        fields, STATE_ADAPTER_RECORD_INPUT_FIELDS, "state adapter record"
+    )
+    result = bytearray(STATE_ADAPTER_RECORD_SIZE)
+    result[0:8] = STATE_ADAPTER_MAGIC
+    _pack_u16(result, 8, FORMAT_VERSION, "format_version")
+    _pack_u16(result, 10, STATE_ADAPTER_RECORD_SIZE, "header_size")
+    _pack_u32(result, 12, STATE_ADAPTER_RECORD_SIZE, "total_size")
+    for name in ("flags", "domain", "adapter_kind"):
+        _pack_u32(result, STATE_ADAPTER_OFFSETS[name], fields[name], name)
+    result[32:48] = _fixed_bytes(fields["realm_id"], 16, "realm_id")
+    for name in (
+        "policy_generation",
+        "adapter_version",
+        "source_runtime_schema_u64",
+        "target_runtime_schema_u64",
+        "capability_mask",
+        "effect_mask",
+    ):
+        _pack_u64(result, STATE_ADAPTER_OFFSETS[name], fields[name], name)
+    for name in (
+        "policy_record_digest",
+        "host_policy_sha256",
+        "source_reader_content_digest",
+        "source_writer_content_digest",
+        "program_sha256",
+    ):
+        offset = STATE_ADAPTER_OFFSETS[name]
+        result[offset : offset + 32] = _fixed_bytes(fields[name], 32, name)
+    result[120:136] = _fixed_bytes(fields["adapter_id"], 16, "adapter_id")
+    result[224:320] = _fixed_bytes(
+        fields["target_reader"], STATE_ADAPTER_ROLE_SIZE, "target_reader"
+    )
+    result[320:416] = _fixed_bytes(
+        fields["target_writer"], STATE_ADAPTER_ROLE_SIZE, "target_writer"
+    )
+    result[432:488] = _fixed_bytes(
+        fields["program"], STATE_ADAPTER_PROGRAM_SIZE, "program"
+    )
+    for name in (
+        "refinement_rule",
+        "source_abstraction",
+        "target_abstraction",
+    ):
+        _pack_u32(result, STATE_ADAPTER_OFFSETS[name], fields[name], name)
+    validate_state_adapter_record(result)
+    return bytes(result)
+
+
 def policy_signing_payload(record: bytes) -> bytes:
     validate_policy_record(record)
     return POLICY_SIGNING_DOMAIN + bytes(record)
@@ -494,6 +717,28 @@ def admission_signing_payload(descriptor: bytes) -> bytes:
 def content_digest(descriptor: bytes) -> str:
     validate_component_descriptor(descriptor)
     return sha256(CONTENT_DIGEST_DOMAIN + bytes(descriptor))
+
+
+def state_adapter_program_digest(program: bytes) -> str:
+    validate_state_adapter_program(program)
+    return sha256(STATE_ADAPTER_PROGRAM_DOMAIN + bytes(program))
+
+
+def state_adapter_role_digest(role: bytes) -> str:
+    validate_state_adapter_role(role)
+    canonical = bytearray(role)
+    canonical[40:72] = bytes(32)
+    return sha256(STATE_ADAPTER_ROLE_DOMAIN + canonical)
+
+
+def state_adapter_signing_payload(record: bytes) -> bytes:
+    validate_state_adapter_record(record)
+    return STATE_ADAPTER_SIGNING_DOMAIN + bytes(record)
+
+
+def state_adapter_content_digest(record: bytes) -> str:
+    validate_state_adapter_record(record)
+    return sha256(STATE_ADAPTER_CONTENT_DOMAIN + bytes(record))
 
 
 def native_file_digest(
@@ -563,6 +808,56 @@ def validate_component_descriptor(descriptor: bytes | bytearray) -> None:
         _fail("component descriptor v1 requires exactly one resource")
     validate_resource_desc(data[576:672])
     _reserved_zero(data, 672, 352, "component descriptor")
+
+
+def validate_state_adapter_role(role: bytes | bytearray) -> None:
+    data = bytes(role)
+    if len(data) != STATE_ADAPTER_ROLE_SIZE:
+        _fail(f"state adapter role must be exactly {STATE_ADAPTER_ROLE_SIZE} bytes")
+    _reserved_zero(data, 4, 4, "state adapter role")
+    _reserved_zero(data, 72, 24, "state adapter role")
+    canonical = bytearray(data)
+    declared = bytes(canonical[40:72])
+    canonical[40:72] = bytes(32)
+    expected = hashlib.sha256(STATE_ADAPTER_ROLE_DOMAIN + canonical).digest()
+    if declared != expected:
+        _fail("state adapter role digest mismatch")
+
+
+def validate_state_adapter_program(program: bytes | bytearray) -> None:
+    data = bytes(program)
+    if len(data) != STATE_ADAPTER_PROGRAM_SIZE:
+        _fail(
+            f"state adapter program must be exactly {STATE_ADAPTER_PROGRAM_SIZE} bytes"
+        )
+    _reserved_zero(data, 28, 4, "state adapter program")
+
+
+def validate_state_adapter_record(record: bytes | bytearray) -> None:
+    data = bytes(record)
+    if len(data) != STATE_ADAPTER_RECORD_SIZE:
+        _fail(
+            f"state adapter record must be exactly {STATE_ADAPTER_RECORD_SIZE} bytes"
+        )
+    if data[:8] != STATE_ADAPTER_MAGIC:
+        _fail("state adapter record magic mismatch")
+    if struct.unpack_from("<HHI", data, 8) != (
+        FORMAT_VERSION,
+        STATE_ADAPTER_RECORD_SIZE,
+        STATE_ADAPTER_RECORD_SIZE,
+    ):
+        _fail("state adapter record version/size mismatch")
+    _reserved_zero(data, 28, 4, "state adapter record")
+    validate_state_adapter_role(data[224:320])
+    validate_state_adapter_role(data[320:416])
+    validate_state_adapter_program(data[432:488])
+    expected_program = hashlib.sha256(
+        STATE_ADAPTER_PROGRAM_DOMAIN + data[432:488]
+    ).digest()
+    if data[488:520] != expected_program:
+        _fail("state adapter program digest mismatch")
+    _reserved_zero(data, 532, 4, "state adapter record")
+    _reserved_zero(data, 536, 104, "state adapter record")
 
 
 def array_element_size(value_size: int) -> int:
@@ -654,6 +949,9 @@ def render_c_header() -> str:
         "#define EBPFOS_POLICY_RECORD_V1_SIZE 256U",
         "#define EBPFOS_RESOURCE_DESC_V1_SIZE 96U",
         "#define EBPFOS_COMPONENT_DESC_V1_SIZE 1024U",
+        "#define EBPFOS_STATE_ADAPTER_ROLE_V1_SIZE 96U",
+        "#define EBPFOS_STATE_ADAPTER_PROGRAM_V1_SIZE 56U",
+        "#define EBPFOS_STATE_ADAPTER_RECORD_V1_SIZE 640U",
         "#define EBPFOS_ADMISSION_MAX_RESOURCES 1U",
         "#define EBPFOS_ADMISSION_MAX_SIGNATURE 16384U",
         "struct ebpfos_policy_record_v1 {",
@@ -698,11 +996,55 @@ def render_c_header() -> str:
         "  uint32_t resource_count; uint64_t max_call_bytes;",
         "  struct ebpfos_resource_desc_v1 resource; uint8_t reserved[352];",
         "};",
+        "struct ebpfos_state_adapter_role_v1 {",
+        "  uint32_t role; uint32_t reserved0; uint64_t provider_type_id;",
+        "  uint64_t transition_id; uint64_t runtime_schema_u64;",
+        "  uint64_t capability_mask; uint8_t role_digest[32];",
+        "  uint8_t reserved[24];",
+        "};",
+        "struct ebpfos_state_adapter_program_v1 {",
+        "  uint32_t format; uint32_t operation_count; uint64_t max_input_bytes;",
+        "  uint64_t max_output_bytes; uint32_t operation; uint32_t reserved0;",
+        "  uint64_t source_offset; uint64_t target_offset; uint64_t max_length;",
+        "};",
+        "struct ebpfos_state_adapter_record_v1 {",
+        "  uint8_t magic[8]; uint16_t format_version; uint16_t header_size;",
+        "  uint32_t total_size; uint32_t flags; uint32_t domain;",
+        "  uint32_t adapter_kind; uint32_t reserved0; uint8_t realm_id[16];",
+        "  uint64_t policy_generation; uint8_t policy_record_digest[32];",
+        "  uint8_t host_policy_sha256[32]; uint8_t adapter_id[16];",
+        "  uint64_t adapter_version; uint64_t source_runtime_schema_u64;",
+        "  uint8_t source_reader_content_digest[32];",
+        "  uint8_t source_writer_content_digest[32];",
+        "  uint64_t target_runtime_schema_u64;",
+        "  struct ebpfos_state_adapter_role_v1 target_reader;",
+        "  struct ebpfos_state_adapter_role_v1 target_writer;",
+        "  uint64_t capability_mask; uint64_t effect_mask;",
+        "  struct ebpfos_state_adapter_program_v1 program;",
+        "  uint8_t program_sha256[32]; uint32_t refinement_rule;",
+        "  uint32_t source_abstraction; uint32_t target_abstraction;",
+        "  uint32_t reserved1; uint8_t reserved[104];",
+        "};",
     ]
     for name, offsets, size in (
         ("ebpfos_policy_record_v1", POLICY_OFFSETS, POLICY_RECORD_SIZE),
         ("ebpfos_resource_desc_v1", RESOURCE_OFFSETS, RESOURCE_DESC_SIZE),
         ("ebpfos_component_desc_v1", DESCRIPTOR_OFFSETS, COMPONENT_DESC_SIZE),
+        (
+            "ebpfos_state_adapter_role_v1",
+            STATE_ADAPTER_ROLE_OFFSETS,
+            STATE_ADAPTER_ROLE_SIZE,
+        ),
+        (
+            "ebpfos_state_adapter_program_v1",
+            STATE_ADAPTER_PROGRAM_OFFSETS,
+            STATE_ADAPTER_PROGRAM_SIZE,
+        ),
+        (
+            "ebpfos_state_adapter_record_v1",
+            STATE_ADAPTER_OFFSETS,
+            STATE_ADAPTER_RECORD_SIZE,
+        ),
     ):
         lines.append(
             f'_Static_assert(sizeof(struct {name}) == {size}U, "{name} size drift");'

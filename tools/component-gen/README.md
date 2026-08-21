@@ -13,13 +13,15 @@ runtime security boundary.
 
 For the fault-test runtime policy, `package` also emits a deterministic
 `split-v1-to-v2` state-adapter record and domain-separated detached-signature
-request. The record is compiler/package evidence only; the kernel checkpoint
-ABI does not consume it yet.
+request. The package loader can now turn that fixed record into a
+kernel-verified immutable adapter FD bound to the active policy and exact fresh
+source grants. Adapter execution and checkpoint-restore publication remain a
+separate step.
 
 From the repository root, using the trust anchor pinned by this test fixture:
 
 ```sh
-policy_hash=sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984
+policy_hash=sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e
 python3 tools/component-gen/component_gen.py validate \
   contracts/file-provider.json \
   --policy contracts/policy/file-provider-admission.json \

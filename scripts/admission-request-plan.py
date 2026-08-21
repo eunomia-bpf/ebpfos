@@ -16,10 +16,10 @@ from typing import Any
 
 
 COMPILER_POLICY_SHA256 = (
-    "sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984"
+    "sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e"
 )
 KERNEL_ABI_SHA256 = (
-    "sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671"
+    "sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b"
 )
 MAX_SIGNATURE_BYTES = 16384
 STATE_ADAPTER_CONTENT_DOMAIN = b"eBPFOS-state-adapter-content-v1\0"
@@ -34,7 +34,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "signer_class": "production",
         "test_only": False,
         "runtime_policy_sha256": (
-            "sha256:f441c65c5369df94ba5735ae6eadc51ad1cef57f612a6359ed69f147d0a40172"
+            "sha256:a352637f0bf86f8f498f7b699245b30f450540f278afd4bfa4b51d3b7eaaf407"
         ),
         "requests": {
             "policy-g1": (
@@ -60,7 +60,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "signer_class": "fault-test",
         "test_only": True,
         "runtime_policy_sha256": (
-            "sha256:f34cb1a2ed97ea7b2432d0ddf5ba8cc8ccbe0fcd72a67e234edca97d166448f1"
+            "sha256:f269da85ec025d15aae34572182de2c00810d1248e4f4fa6141578951fac2c69"
         ),
         "requests": {
             "policy-g1": (
@@ -324,11 +324,15 @@ def validate(profile: str, package_arg: str) -> list[tuple[str, str, str, int]]:
         if expected_kind == "state-adapter":
             record_name, record_path = validate_file_record(package, item.get("record"))
             require(
-                record_name == "adapters/split-v1-to-v2.record.json",
+                record_name == "adapters/split-v1-to-v2.record.bin",
                 "state-adapter record path mismatch",
             )
             require(record_name in trusted_names, "untrusted state-adapter record")
             record_bytes = record_path.read_bytes()
+            require(
+                len(record_bytes) == 640 and record_bytes[:8] == b"EBPFADP1",
+                "state-adapter fixed record mismatch",
+            )
             expected_content = "sha256:" + hashlib.sha256(
                 STATE_ADAPTER_CONTENT_DOMAIN + record_bytes
             ).hexdigest()

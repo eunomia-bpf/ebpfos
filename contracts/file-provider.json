@@ -457,7 +457,7 @@
         "include_dirs": ["kernel/arch/x86/include/uapi", "kernel/include/uapi"],
         "headers": ["linux/ebpfos.h"],
         "constants": [
-          {"name": "EBPFOS_UAPI_VERSION", "value": 9},
+          {"name": "EBPFOS_UAPI_VERSION", "value": 10},
           {"name": "EBPFOS_FILE_OP_READ", "value": 1},
           {"name": "EBPFOS_FILE_OP_WRITE", "value": 2},
           {"name": "EBPFOS_FILE_OP_DESCRIBE", "value": 3},
@@ -482,12 +482,16 @@
           {"name": "EBPFOS_POLICY_RECORD_V1_SIZE", "value": 256},
           {"name": "EBPFOS_RESOURCE_DESC_V1_SIZE", "value": 96},
           {"name": "EBPFOS_COMPONENT_DESC_V1_SIZE", "value": 1024},
+          {"name": "EBPFOS_STATE_ADAPTER_ROLE_V1_SIZE", "value": 96},
+          {"name": "EBPFOS_STATE_ADAPTER_PROGRAM_V1_SIZE", "value": 56},
+          {"name": "EBPFOS_STATE_ADAPTER_RECORD_V1_SIZE", "value": 640},
           {"name": "EBPFOS_ADMISSION_MAX_RESOURCES", "value": 1},
           {"name": "EBPFOS_ADMISSION_MAX_SIGNATURE", "value": 16384},
           {"name": "EBPFOS_ADMISSION_FORMAT_VERSION", "value": 1},
           {"name": "EBPFOS_POLICY_F_ALLOW_NATIVE_BOOTSTRAP", "value": 1},
           {"name": "EBPFOS_POLICY_F_TEST_ONLY", "value": 2},
           {"name": "EBPFOS_COMPONENT_F_TEST_ONLY", "value": 1},
+          {"name": "EBPFOS_STATE_ADAPTER_F_TEST_ONLY", "value": 1},
           {"name": "EBPFOS_RESOURCE_F_FROZEN_BEFORE_LOAD", "value": 1},
           {"name": "EBPFOS_RESOURCE_F_EXCLUSIVE_PROGRAM_OWNER", "value": 2},
           {"name": "EBPFOS_RESOURCE_F_INITIAL_HASH_REQUIRED", "value": 4},
@@ -508,7 +512,19 @@
           {"name": "EBPFOS_COMPONENT_USE_RECOVERY_E4", "value": 5},
           {"name": "EBPFOS_COMPONENT_CODE_BPF_ELF", "value": 1},
           {"name": "EBPFOS_VERIFIER_PROFILE_FILE_PROVIDER", "value": 1},
-          {"name": "EBPFOS_RESOURCE_ARRAY_MAP", "value": 1}
+          {"name": "EBPFOS_RESOURCE_ARRAY_MAP", "value": 1},
+          {"name": "EBPFOS_STATE_ADAPTER_BOUNDED_COPY", "value": 1},
+          {"name": "EBPFOS_STATE_ADAPTER_ROLE_READER", "value": 1},
+          {"name": "EBPFOS_STATE_ADAPTER_ROLE_WRITER", "value": 2},
+          {"name": "EBPFOS_STATE_ADAPTER_PROGRAM_BOUNDED_COPY_V1", "value": 1},
+          {"name": "EBPFOS_STATE_ADAPTER_OP_COPY_INPUT", "value": 1},
+          {"name": "EBPFOS_STATE_ADAPTER_REFINES_VISIBLE_BYTES", "value": 1},
+          {"name": "EBPFOS_STATE_ADAPTER_ALPHA_VISIBLE_BYTES_V1", "value": 1},
+          {"name": "EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA", "value": "0x303244deb5c78866"},
+          {"name": "EBPFOS_STATE_ADAPTER_SPLIT_TRANSITION_ID", "value": 514},
+          {"name": "EBPFOS_STATE_ADAPTER_SPLIT_READER_PROVIDER_TYPE", "value": 6},
+          {"name": "EBPFOS_STATE_ADAPTER_SPLIT_WRITER_PROVIDER_TYPE", "value": 7},
+          {"name": "EBPFOS_STATE_ADAPTER_SPLIT_MAX_BYTES", "value": 33554432}
         ],
         "layouts": [
           {
@@ -638,6 +654,76 @@
               {"name": "max_call_bytes", "offset": 568},
               {"name": "resource", "offset": 576},
               {"name": "reserved", "offset": 672}
+            ]
+          },
+          {
+            "kind": "struct",
+            "name": "ebpfos_state_adapter_role_v1",
+            "size": 96,
+            "align": 8,
+            "fields": [
+              {"name": "role", "offset": 0},
+              {"name": "reserved0", "offset": 4},
+              {"name": "provider_type_id", "offset": 8},
+              {"name": "transition_id", "offset": 16},
+              {"name": "runtime_schema_u64", "offset": 24},
+              {"name": "capability_mask", "offset": 32},
+              {"name": "role_digest", "offset": 40},
+              {"name": "reserved", "offset": 72}
+            ]
+          },
+          {
+            "kind": "struct",
+            "name": "ebpfos_state_adapter_program_v1",
+            "size": 56,
+            "align": 8,
+            "fields": [
+              {"name": "format", "offset": 0},
+              {"name": "operation_count", "offset": 4},
+              {"name": "max_input_bytes", "offset": 8},
+              {"name": "max_output_bytes", "offset": 16},
+              {"name": "operation", "offset": 24},
+              {"name": "reserved0", "offset": 28},
+              {"name": "source_offset", "offset": 32},
+              {"name": "target_offset", "offset": 40},
+              {"name": "max_length", "offset": 48}
+            ]
+          },
+          {
+            "kind": "struct",
+            "name": "ebpfos_state_adapter_record_v1",
+            "size": 640,
+            "align": 8,
+            "fields": [
+              {"name": "magic", "offset": 0},
+              {"name": "format_version", "offset": 8},
+              {"name": "header_size", "offset": 10},
+              {"name": "total_size", "offset": 12},
+              {"name": "flags", "offset": 16},
+              {"name": "domain", "offset": 20},
+              {"name": "adapter_kind", "offset": 24},
+              {"name": "reserved0", "offset": 28},
+              {"name": "realm_id", "offset": 32},
+              {"name": "policy_generation", "offset": 48},
+              {"name": "policy_record_digest", "offset": 56},
+              {"name": "host_policy_sha256", "offset": 88},
+              {"name": "adapter_id", "offset": 120},
+              {"name": "adapter_version", "offset": 136},
+              {"name": "source_runtime_schema_u64", "offset": 144},
+              {"name": "source_reader_content_digest", "offset": 152},
+              {"name": "source_writer_content_digest", "offset": 184},
+              {"name": "target_runtime_schema_u64", "offset": 216},
+              {"name": "target_reader", "offset": 224},
+              {"name": "target_writer", "offset": 320},
+              {"name": "capability_mask", "offset": 416},
+              {"name": "effect_mask", "offset": 424},
+              {"name": "program", "offset": 432},
+              {"name": "program_sha256", "offset": 488},
+              {"name": "refinement_rule", "offset": 520},
+              {"name": "source_abstraction", "offset": 524},
+              {"name": "target_abstraction", "offset": 528},
+              {"name": "reserved1", "offset": 532},
+              {"name": "reserved", "offset": 536}
             ]
           }
         ]

@@ -26,6 +26,7 @@
 #define PACKAGE_MAX_POLICIES 8U
 #define PACKAGE_MAX_ARTIFACTS 8U
 #define PACKAGE_MAX_DESCRIPTORS 8U
+#define PACKAGE_MAX_STATE_ADAPTERS 1U
 #define PACKAGE_MAX_SIGNATURES 16U
 #define PACKAGE_PATH_SIZE 256U
 #define PACKAGE_NAME_SIZE 96U
@@ -38,6 +39,14 @@
 static const unsigned char policy_domain[] = "eBPFOS-policy-v1";
 static const unsigned char admission_domain[] = "eBPFOS-admission-v1";
 static const unsigned char content_domain[] = "eBPFOS-content-v1";
+static const unsigned char state_adapter_domain[] =
+	"eBPFOS-state-adapter-v1";
+static const unsigned char state_adapter_content_domain[] =
+	"eBPFOS-state-adapter-content-v1";
+static const unsigned char state_adapter_program_domain[] =
+	"eBPFOS-adapter-program-v1";
+static const unsigned char state_adapter_role_domain[] =
+	"eBPFOS-adapter-target-role-v1";
 
 struct file_record {
 	char file[PACKAGE_PATH_SIZE];
@@ -88,6 +97,15 @@ struct descriptor_entry {
 	uint32_t max_entries;
 };
 
+struct state_adapter_entry {
+	char id[PACKAGE_NAME_SIZE];
+	char source_reader_descriptor[PACKAGE_NAME_SIZE];
+	char source_writer_descriptor[PACKAGE_NAME_SIZE];
+	struct file_record record;
+	struct file_record payload;
+	unsigned char content_digest[EBPFOS_SHA256_SIZE];
+};
+
 struct signature_entry {
 	char kind[PACKAGE_NAME_SIZE];
 	char id[PACKAGE_NAME_SIZE];
@@ -112,6 +130,7 @@ struct ebpfos_package {
 	char root_bundle[PACKAGE_NAME_SIZE];
 	char signer_class[PACKAGE_NAME_SIZE];
 	unsigned char kernel_abi_digest[EBPFOS_SHA256_SIZE];
+	unsigned char runtime_policy_digest[EBPFOS_SHA256_SIZE];
 	int test_only;
 	struct file_record request_manifest;
 	struct file_record files[PACKAGE_MAX_FILES];
@@ -122,6 +141,8 @@ struct ebpfos_package {
 	size_t artifact_count;
 	struct descriptor_entry descriptors[PACKAGE_MAX_DESCRIPTORS];
 	size_t descriptor_count;
+	struct state_adapter_entry state_adapters[PACKAGE_MAX_STATE_ADAPTERS];
+	size_t state_adapter_count;
 	struct signature_entry signatures[PACKAGE_MAX_SIGNATURES];
 	size_t signature_count;
 };
@@ -135,18 +156,38 @@ struct ebpfos_prepared_component {
 	struct file_snapshot signature;
 };
 
+struct ebpfos_prepared_state_adapter {
+	int source_reader_admission_fd;
+	int source_writer_admission_fd;
+	struct state_adapter_entry entry;
+	struct ebpfos_state_adapter_record_v1 record;
+	struct file_snapshot signature;
+};
+
 _Static_assert(sizeof(struct ebpfos_policy_record_v1) ==
 	       EBPFOS_POLICY_RECORD_V1_SIZE, "policy UAPI size drift");
 _Static_assert(sizeof(struct ebpfos_resource_desc_v1) ==
 	       EBPFOS_RESOURCE_DESC_V1_SIZE, "resource UAPI size drift");
 _Static_assert(sizeof(struct ebpfos_component_desc_v1) ==
 	       EBPFOS_COMPONENT_DESC_V1_SIZE, "descriptor UAPI size drift");
+_Static_assert(sizeof(struct ebpfos_state_adapter_role_v1) ==
+	       EBPFOS_STATE_ADAPTER_ROLE_V1_SIZE, "adapter role UAPI size drift");
+_Static_assert(sizeof(struct ebpfos_state_adapter_program_v1) ==
+	       EBPFOS_STATE_ADAPTER_PROGRAM_V1_SIZE,
+	       "adapter program UAPI size drift");
+_Static_assert(sizeof(struct ebpfos_state_adapter_record_v1) ==
+	       EBPFOS_STATE_ADAPTER_RECORD_V1_SIZE,
+	       "adapter record UAPI size drift");
 _Static_assert(sizeof(struct ebpfos_ioc_policy_activate) == 272,
 	       "policy activate UAPI size drift");
 _Static_assert(sizeof(struct ebpfos_ioc_admission_seal) == 1168,
 	       "admission seal UAPI size drift");
 _Static_assert(sizeof(struct ebpfos_ioc_admission_info) == 1152,
 	       "admission info UAPI size drift");
+_Static_assert(sizeof(struct ebpfos_ioc_state_adapter_seal) == 768,
+	       "state adapter seal UAPI size drift");
+_Static_assert(sizeof(struct ebpfos_ioc_state_adapter_info) == 688,
+	       "state adapter info UAPI size drift");
 
 static int package_error(const char *format, ...)
 {
@@ -774,6 +815,61 @@ static int parse_descriptors(struct ebpfos_package *package, int array)
 	return 0;
 }
 
+static int parse_state_adapters(struct ebpfos_package *package, int array)
+{
+	static const char *const keys[] = {
+		"content_digest", "id", "record", "signing_payload",
+		"source_reader_descriptor", "source_writer_descriptor",
+	};
+	const struct ebpfos_json *json = &package->json;
+	size_t count = ebpfos_json_array_size(json, array);
+	size_t index;
+
+	if (count > PACKAGE_MAX_STATE_ADAPTERS)
+		return package_error("invalid state adapter count");
+	for (index = 0; index < count; index++) {
+		struct state_adapter_entry *entry = &package->state_adapters[index];
+		int item = ebpfos_json_array_get(json, array, index);
+		int record = required_token(json, item, "record");
+		int payload = required_token(json, item, "signing_payload");
+
+		if (exact_object_keys(json, item, keys,
+				      sizeof(keys) / sizeof(keys[0]),
+				      "state adapter") ||
+		    required_string(json, item, "id", entry->id,
+				    sizeof(entry->id)) ||
+		    required_string(json, item, "source_reader_descriptor",
+				    entry->source_reader_descriptor,
+				    sizeof(entry->source_reader_descriptor)) ||
+		    required_string(json, item, "source_writer_descriptor",
+				    entry->source_writer_descriptor,
+				    sizeof(entry->source_writer_descriptor)) ||
+		    required_digest(json, item, "content_digest",
+				    entry->content_digest) ||
+		    parse_file_record(json, record, &entry->record, 1) ||
+		    parse_file_record(json, payload, &entry->payload, 1) ||
+		    !valid_identifier(entry->id) ||
+		    !valid_identifier(entry->source_reader_descriptor) ||
+		    !valid_identifier(entry->source_writer_descriptor) ||
+		    require_trusted_record(package, &entry->record) ||
+		    require_trusted_record(package, &entry->payload))
+			return -1;
+	}
+	package->state_adapter_count = count;
+	return 0;
+}
+
+static const struct state_adapter_entry *find_state_adapter(
+	const struct ebpfos_package *package, const char *id)
+{
+	size_t index;
+
+	for (index = 0; index < package->state_adapter_count; index++)
+		if (!strcmp(package->state_adapters[index].id, id))
+			return &package->state_adapters[index];
+	return NULL;
+}
+
 static int parse_signatures(struct ebpfos_package *package, int object)
 {
 	static const char *const keys[] = {
@@ -913,6 +1009,8 @@ static int verify_inventory(struct ebpfos_package *package)
 		uses = fault_uses;
 		expected_count = 5;
 		expected_artifact_count = 3;
+		if (package->state_adapter_count != 1)
+			return package_error("fault-test state adapter inventory mismatch");
 		if (package->policy_count != 2 ||
 		    package->policies[0].generation != 1 ||
 		    package->policies[1].generation != 2)
@@ -923,6 +1021,8 @@ static int verify_inventory(struct ebpfos_package *package)
 		uses = production_uses;
 		expected_count = 2;
 		expected_artifact_count = 2;
+		if (package->state_adapter_count)
+			return package_error("production state adapter inventory mismatch");
 		if (package->policy_count != 1 ||
 		    package->policies[0].generation != 1)
 			return package_error("production policy inventory mismatch");
@@ -977,13 +1077,21 @@ static int verify_inventory(struct ebpfos_package *package)
 			return package_error("policy signature payload mismatch");
 	}
 	if (package->test_only) {
+		const struct state_adapter_entry *entry =
+			find_state_adapter(package, "split-v1-to-v2");
 		const struct signature_entry *adapter =
 			find_signature(package, "state-adapter",
 				       "split-v1-to-v2", NULL);
 
-		if (!adapter ||
+		if (!entry || !adapter ||
+		    strcmp(entry->source_reader_descriptor, "split-reader") ||
+		    strcmp(entry->source_writer_descriptor, "split-writer") ||
+		    strcmp(entry->record.file,
+			   "adapters/split-v1-to-v2.record.bin") ||
+		    entry->record.size != EBPFOS_STATE_ADAPTER_RECORD_V1_SIZE ||
 		    strcmp(adapter->payload.file,
 			   "adapters/split-v1-to-v2.signing-payload.bin") ||
+		    !file_records_equal(&adapter->payload, &entry->payload) ||
 		    require_trusted_record(package, &adapter->payload))
 			return package_error("state-adapter signature payload mismatch");
 	}
@@ -998,16 +1106,20 @@ static int expect_manifest_identity(
 		"byte_order", "component_descriptor_size", "component_magic_hex",
 		"max_resources", "max_signature_bytes", "policy_magic_hex",
 		"policy_record_size", "resource_descriptor_size",
+		"state_adapter_magic_hex", "state_adapter_program_size",
+		"state_adapter_record_size", "state_adapter_role_size",
 	};
 	const struct ebpfos_json *json = &package->json;
 	char kind[PACKAGE_NAME_SIZE];
 	char abi[EBPFOS_PACKAGE_SHA256_TEXT_SIZE + 1U];
+	char runtime_sha[EBPFOS_PACKAGE_SHA256_TEXT_SIZE + 1U];
 	uint64_t version = 0;
 	int host_complete = 0;
 	int signing_complete = 0;
 	int enrollment_complete = 0;
 	int admissible = 0;
 	int trust = required_token(json, 0, "trust_anchors");
+	int runtime = required_token(json, trust, "runtime_policy");
 	int wire = required_token(json, 0, "wire");
 	uint64_t value = 0;
 
@@ -1036,12 +1148,15 @@ static int expect_manifest_identity(
 			    sizeof(package->signer_class)) ||
 	    required_string(json, trust, "kernel_abi_sha256", abi,
 			    sizeof(abi)) ||
+	    required_string(json, runtime, "sha256", runtime_sha,
+			    sizeof(runtime_sha)) ||
 	    strcmp(package->profile, expected->profile) ||
 	    strcmp(package->realm_hex, expected->realm_id) ||
 	    strcmp(package->root_bundle, expected->root_bundle_id) ||
 	    strcmp(abi, expected->kernel_abi_sha256) ||
 	    parse_hex(package->realm_hex, 16, package->realm) ||
 	    parse_digest_text(abi, package->kernel_abi_digest) ||
+	    parse_digest_text(runtime_sha, package->runtime_policy_digest) ||
 	    !valid_identifier(package->root_bundle) ||
 	    strcmp(package->signer_class, package->profile) ||
 	    (strcmp(package->profile, "production") &&
@@ -1058,6 +1173,12 @@ static int expect_manifest_identity(
 	    value != EBPFOS_COMPONENT_DESC_V1_SIZE ||
 	    required_u64(json, wire, "resource_descriptor_size", &value) ||
 	    value != EBPFOS_RESOURCE_DESC_V1_SIZE ||
+	    required_u64(json, wire, "state_adapter_role_size", &value) ||
+	    value != EBPFOS_STATE_ADAPTER_ROLE_V1_SIZE ||
+	    required_u64(json, wire, "state_adapter_program_size", &value) ||
+	    value != EBPFOS_STATE_ADAPTER_PROGRAM_V1_SIZE ||
+	    required_u64(json, wire, "state_adapter_record_size", &value) ||
+	    value != EBPFOS_STATE_ADAPTER_RECORD_V1_SIZE ||
 	    required_u64(json, wire, "max_resources", &value) ||
 	    value != EBPFOS_ADMISSION_MAX_RESOURCES ||
 	    required_u64(json, wire, "max_signature_bytes", &value) ||
@@ -1065,7 +1186,9 @@ static int expect_manifest_identity(
 	    required_string(json, wire, "policy_magic_hex", kind, sizeof(kind)) ||
 	    strcmp(kind, "45425046504f4c31") ||
 	    required_string(json, wire, "component_magic_hex", kind,
-			    sizeof(kind)) || strcmp(kind, "4542504644455331"))
+			    sizeof(kind)) || strcmp(kind, "4542504644455331") ||
+	    required_string(json, wire, "state_adapter_magic_hex", kind,
+			    sizeof(kind)) || strcmp(kind, "4542504641445031"))
 		return package_error("manifest wire ABI mismatch");
 	return 0;
 }
@@ -1080,23 +1203,26 @@ static int parse_manifest(struct ebpfos_package *package,
 		"package_admissible", "policies", "profile", "realm_id",
 		"root_bundle_id", "runtime_enrollment_complete", "signatures",
 		"signer_class", "signing_complete", "test_only", "trust_anchors",
-		"trusted_files", "typed_authority", "wire",
+		"trusted_files", "typed_authority", "wire", "state_adapters",
 	};
 	const struct ebpfos_json *json = &package->json;
 	int trusted = required_token(json, 0, "trusted_files");
 	int policies = required_token(json, 0, "policies");
 	int artifacts = required_token(json, 0, "artifacts");
 	int descriptors = required_token(json, 0, "descriptors");
+	int state_adapters = required_token(json, 0, "state_adapters");
 	int signatures = required_token(json, 0, "signatures");
 
 	if (exact_object_keys(json, 0, top_keys,
 			      sizeof(top_keys) / sizeof(top_keys[0]), "manifest") ||
 	    trusted < 0 || policies < 0 || artifacts < 0 || descriptors < 0 ||
-	    signatures < 0 || expect_manifest_identity(package, expected) ||
+	    signatures < 0 || state_adapters < 0 ||
+	    expect_manifest_identity(package, expected) ||
 	    parse_trusted_files(package, trusted) ||
 	    parse_policies(package, policies) ||
 	    parse_artifacts(package, artifacts) ||
 	    parse_descriptors(package, descriptors) ||
+	    parse_state_adapters(package, state_adapters) ||
 	    parse_signatures(package, signatures) || verify_inventory(package))
 		return -1;
 	return 0;
@@ -1503,6 +1629,139 @@ static int validate_descriptor_bytes(
 	return 0;
 }
 
+static int bytes_all_zero(const void *data, size_t size)
+{
+	const unsigned char *bytes = data;
+	size_t index;
+
+	for (index = 0; index < size; index++)
+		if (bytes[index])
+			return 0;
+	return 1;
+}
+
+static int validate_state_adapter_role(
+	const struct ebpfos_state_adapter_role_v1 *role, uint32_t expected_role,
+	uint64_t expected_provider, uint64_t expected_capability,
+	uint64_t target_schema)
+{
+	struct ebpfos_state_adapter_role_v1 canonical = *role;
+	unsigned char digest[EBPFOS_SHA256_SIZE];
+
+	if (le32toh(role->role) != expected_role || le32toh(role->reserved0) ||
+	    le64toh(role->provider_type_id) != expected_provider ||
+	    le64toh(role->transition_id) !=
+		EBPFOS_STATE_ADAPTER_SPLIT_TRANSITION_ID ||
+	    le64toh(role->runtime_schema_u64) != target_schema ||
+	    le64toh(role->capability_mask) != expected_capability ||
+	    !bytes_all_zero(role->reserved, sizeof(role->reserved)))
+		return -1;
+	memset(canonical.role_digest, 0, sizeof(canonical.role_digest));
+	hash_domain_record(state_adapter_role_domain,
+			   sizeof(state_adapter_role_domain), &canonical,
+			   sizeof(canonical), digest);
+	return memcmp(digest, role->role_digest, sizeof(digest)) ? -1 : 0;
+}
+
+static int validate_state_adapter_bytes(
+	const struct ebpfos_package *package,
+	const struct state_adapter_entry *entry,
+	const struct file_snapshot *snapshot)
+{
+	static const unsigned char adapter_id[16] = "split-v1-to-v2";
+	const struct ebpfos_state_adapter_record_v1 *wire =
+		(const void *)snapshot->data;
+	const struct descriptor_entry *reader = find_descriptor(
+		package, entry->source_reader_descriptor);
+	const struct descriptor_entry *writer = find_descriptor(
+		package, entry->source_writer_descriptor);
+	const struct policy_entry *policy;
+	unsigned char digest[EBPFOS_SHA256_SIZE];
+	uint64_t target_schema;
+
+	if (snapshot->size != sizeof(*wire) || !reader || !writer ||
+	    memcmp(wire->magic, EBPFOS_STATE_ADAPTER_RECORD_V1_MAGIC, 8) ||
+	    le16toh(wire->format_version) != EBPFOS_ADMISSION_FORMAT_VERSION ||
+	    le16toh(wire->header_size) != sizeof(*wire) ||
+	    le32toh(wire->total_size) != sizeof(*wire) ||
+	    le32toh(wire->flags) != EBPFOS_STATE_ADAPTER_F_TEST_ONLY ||
+	    !package->test_only ||
+	    le32toh(wire->domain) != EBPFOS_COMPONENT_DOMAIN_FILE ||
+	    le32toh(wire->adapter_kind) !=
+		EBPFOS_STATE_ADAPTER_BOUNDED_COPY ||
+	    le32toh(wire->reserved0) ||
+	    memcmp(wire->realm_id, package->realm, sizeof(package->realm)) ||
+	    memcmp(wire->host_policy_sha256, package->runtime_policy_digest, 32) ||
+	    memcmp(wire->adapter_id, adapter_id, sizeof(adapter_id)) ||
+	    le64toh(wire->adapter_version) != 1 ||
+	    le64toh(wire->source_runtime_schema_u64) != EBPFOS_FILE_SCHEMA_V2 ||
+	    memcmp(wire->source_reader_content_digest,
+		   reader->content_digest, 32) ||
+	    memcmp(wire->source_writer_content_digest,
+		   writer->content_digest, 32) ||
+	    reader->use != PACKAGE_USE_SPLIT_READER ||
+	    writer->use != PACKAGE_USE_SPLIT_WRITER ||
+	    reader->policy_generation != writer->policy_generation ||
+	    le64toh(wire->policy_generation) != reader->policy_generation ||
+	    memcmp(wire->policy_record_digest,
+		   reader->policy_record_digest, 32) ||
+	    memcmp(wire->policy_record_digest,
+		   writer->policy_record_digest, 32))
+		return package_error("state adapter fixed identity mismatch: %s",
+				     entry->id);
+	policy = find_policy(package, le64toh(wire->policy_generation));
+	if (!policy || memcmp(policy->record_digest,
+			      wire->policy_record_digest, 32))
+		return package_error("state adapter policy identity mismatch");
+	target_schema = le64toh(wire->target_runtime_schema_u64);
+	if (target_schema != EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA ||
+	    validate_state_adapter_role(
+		&wire->target_reader, EBPFOS_STATE_ADAPTER_ROLE_READER,
+		EBPFOS_STATE_ADAPTER_SPLIT_READER_PROVIDER_TYPE,
+		EBPFOS_CAP_FILE_READ | EBPFOS_CAP_FILE_MIGRATE, target_schema) ||
+	    validate_state_adapter_role(
+		&wire->target_writer, EBPFOS_STATE_ADAPTER_ROLE_WRITER,
+		EBPFOS_STATE_ADAPTER_SPLIT_WRITER_PROVIDER_TYPE,
+		EBPFOS_CAP_FILE_APPEND | EBPFOS_CAP_FILE_MIGRATE, target_schema) ||
+	    le64toh(wire->capability_mask) != EBPFOS_CAP_FILE_MIGRATE ||
+	    le64toh(wire->effect_mask) != EBPFOS_STATE_ADAPTER_MIGRATE_EFFECTS)
+		return package_error("state adapter target or authority mismatch");
+	if (le32toh(wire->program.format) !=
+		EBPFOS_STATE_ADAPTER_PROGRAM_BOUNDED_COPY_V1 ||
+	    le32toh(wire->program.operation_count) != 1 ||
+	    le64toh(wire->program.max_input_bytes) !=
+		EBPFOS_STATE_ADAPTER_SPLIT_MAX_BYTES ||
+	    le64toh(wire->program.max_output_bytes) !=
+		EBPFOS_STATE_ADAPTER_SPLIT_MAX_BYTES ||
+	    le32toh(wire->program.operation) !=
+		EBPFOS_STATE_ADAPTER_OP_COPY_INPUT ||
+	    le32toh(wire->program.reserved0) ||
+	    le64toh(wire->program.source_offset) ||
+	    le64toh(wire->program.target_offset) ||
+	    le64toh(wire->program.max_length) !=
+		EBPFOS_STATE_ADAPTER_SPLIT_MAX_BYTES)
+		return package_error("state adapter bounded program mismatch");
+	hash_domain_record(state_adapter_program_domain,
+			   sizeof(state_adapter_program_domain), &wire->program,
+			   sizeof(wire->program), digest);
+	if (memcmp(digest, wire->program_sha256, sizeof(digest)) ||
+	    le32toh(wire->refinement_rule) !=
+		EBPFOS_STATE_ADAPTER_REFINES_VISIBLE_BYTES ||
+	    le32toh(wire->source_abstraction) !=
+		EBPFOS_STATE_ADAPTER_ALPHA_VISIBLE_BYTES_V1 ||
+	    le32toh(wire->target_abstraction) !=
+		EBPFOS_STATE_ADAPTER_ALPHA_VISIBLE_BYTES_V1 ||
+	    le32toh(wire->reserved1) ||
+	    !bytes_all_zero(wire->reserved, sizeof(wire->reserved)))
+		return package_error("state adapter program/refinement mismatch");
+	hash_domain_record(state_adapter_content_domain,
+			   sizeof(state_adapter_content_domain), wire,
+			   sizeof(*wire), digest);
+	if (memcmp(digest, entry->content_digest, sizeof(digest)))
+		return package_error("state adapter content digest mismatch");
+	return 0;
+}
+
 static int initialize_map(const struct ebpfos_package *package,
 			  const struct descriptor_entry *entry, int map_fd)
 {
@@ -1793,4 +2052,186 @@ void ebpfos_admitted_component_close(struct ebpfos_admitted_component *component
 	component->admission_fd = -1;
 	component->prog_fd = -1;
 	component->map_fd = -1;
+}
+
+int ebpfos_package_prepare_state_adapter(
+	struct ebpfos_package *package, const char *adapter_id,
+	int source_reader_admission_fd, int source_writer_admission_fd,
+	struct ebpfos_prepared_state_adapter **prepared_out)
+{
+	struct ebpfos_prepared_state_adapter *prepared = NULL;
+	struct file_snapshot record = { 0 };
+	struct file_snapshot payload = { 0 };
+	struct file_snapshot signature = { 0 };
+	const struct state_adapter_entry *entry;
+	const struct signature_entry *signature_entry;
+	const char *excluded[2];
+	size_t signature_index;
+	int result = -1;
+
+	if (!package || !adapter_id || !prepared_out ||
+	    source_reader_admission_fd < 0 || source_writer_admission_fd < 0)
+		return package_error("invalid state adapter preparation arguments");
+	*prepared_out = NULL;
+	entry = find_state_adapter(package, adapter_id);
+	signature_entry = find_signature(package, "state-adapter", adapter_id,
+					 &signature_index);
+	if (!entry || !signature_entry)
+		return package_error("unknown or unsigned state adapter: %s",
+				     adapter_id);
+	excluded[0] = entry->record.file;
+	excluded[1] = entry->payload.file;
+	if (verify_trusted_except(package, excluded, 2) ||
+	    verify_signatures_except(package, signature_index) ||
+	    snapshot_record(package, &entry->record,
+			    sizeof(struct ebpfos_state_adapter_record_v1), &record) ||
+	    snapshot_record(package, &entry->payload,
+			    sizeof(state_adapter_domain) +
+			    sizeof(struct ebpfos_state_adapter_record_v1), &payload) ||
+	    snapshot_signature(package, signature_entry, &signature) ||
+	    exact_payload(&payload, state_adapter_domain,
+			  sizeof(state_adapter_domain), &record) ||
+	    validate_state_adapter_bytes(package, entry, &record))
+		goto out;
+	prepared = calloc(1, sizeof(*prepared));
+	if (!prepared)
+		goto out;
+	prepared->source_reader_admission_fd = -1;
+	prepared->source_writer_admission_fd = -1;
+	prepared->source_reader_admission_fd =
+		fcntl(source_reader_admission_fd, F_DUPFD_CLOEXEC, 3);
+	prepared->source_writer_admission_fd =
+		fcntl(source_writer_admission_fd, F_DUPFD_CLOEXEC, 3);
+	if (prepared->source_reader_admission_fd < 0 ||
+	    prepared->source_writer_admission_fd < 0)
+		goto out;
+	prepared->entry = *entry;
+	memcpy(&prepared->record, record.data, sizeof(prepared->record));
+	prepared->signature = signature;
+	memset(&signature, 0, sizeof(signature));
+	*prepared_out = prepared;
+	prepared = NULL;
+	result = 0;
+out:
+	ebpfos_prepared_state_adapter_close(prepared);
+	free_snapshot(&signature);
+	free_snapshot(&payload);
+	free_snapshot(&record);
+	return result;
+}
+
+int ebpfos_prepared_state_adapter_build_seal(
+	const struct ebpfos_prepared_state_adapter *prepared,
+	struct ebpfos_ioc_state_adapter_seal *request)
+{
+	if (!prepared || !request ||
+	    prepared->source_reader_admission_fd < 0 ||
+	    prepared->source_writer_admission_fd < 0 ||
+	    !prepared->signature.data || !prepared->signature.size) {
+		errno = EINVAL;
+		return -1;
+	}
+	memset(request, 0, sizeof(*request));
+	request->source_reader_admission_fd =
+		prepared->source_reader_admission_fd;
+	request->source_writer_admission_fd =
+		prepared->source_writer_admission_fd;
+	request->signature_size = (uint32_t)prepared->signature.size;
+	request->signature = (uintptr_t)prepared->signature.data;
+	request->record = prepared->record;
+	request->adapter_fd = -1;
+	return 0;
+}
+
+static int ebpfos_package_accept_state_adapter(
+	const struct ebpfos_prepared_state_adapter *prepared, int control_fd,
+	struct ebpfos_ioc_state_adapter_seal *request,
+	struct ebpfos_admitted_state_adapter *adapter)
+{
+	struct ebpfos_ioc_state_adapter_info info = { .adapter_fd = -1 };
+
+	if (!prepared || control_fd < 0 || !request || !adapter) {
+		errno = EINVAL;
+		return -1;
+	}
+	memset(adapter, 0, sizeof(*adapter));
+	adapter->adapter_fd = -1;
+	if (request->source_reader_admission_fd !=
+		prepared->source_reader_admission_fd ||
+	    request->source_writer_admission_fd !=
+		prepared->source_writer_admission_fd ||
+	    request->flags ||
+	    request->signature_size != prepared->signature.size ||
+	    request->signature != (uintptr_t)prepared->signature.data ||
+	    memcmp(&request->record, &prepared->record,
+		   sizeof(request->record)) ||
+	    request->adapter_fd < 0 ||
+	    request->adapter_state != EBPFOS_STATE_ADAPTER_SEALED ||
+	    memcmp(request->content_digest, prepared->entry.content_digest, 32) ||
+	    memcmp(request->target_reader_role_digest,
+		   prepared->record.target_reader.role_digest, 32) ||
+	    memcmp(request->target_writer_role_digest,
+		   prepared->record.target_writer.role_digest, 32))
+		goto mismatch;
+	info.adapter_fd = request->adapter_fd;
+	if (ioctl(control_fd, EBPFOS_IOC_STATE_ADAPTER_INFO, &info) ||
+	    info.adapter_state != EBPFOS_STATE_ADAPTER_SEALED ||
+	    memcmp(info.content_digest, request->content_digest, 32) ||
+	    memcmp(&info.record, &request->record, sizeof(info.record)))
+		goto mismatch;
+	adapter->adapter_fd = request->adapter_fd;
+	memcpy(adapter->content_digest, request->content_digest, 32);
+	memcpy(adapter->target_reader_role_digest,
+	       request->target_reader_role_digest, 32);
+	memcpy(adapter->target_writer_role_digest,
+	       request->target_writer_role_digest, 32);
+	request->adapter_fd = -1;
+	return 0;
+
+mismatch:
+	if (request->adapter_fd >= 0) {
+		close(request->adapter_fd);
+		request->adapter_fd = -1;
+	}
+	return package_error("kernel state adapter identity mismatch");
+}
+
+int ebpfos_package_seal_prepared_state_adapter(
+	struct ebpfos_prepared_state_adapter *prepared, int control_fd,
+	struct ebpfos_admitted_state_adapter *adapter)
+{
+	struct ebpfos_ioc_state_adapter_seal request;
+
+	if (ebpfos_prepared_state_adapter_build_seal(prepared, &request))
+		return -1;
+	if (ioctl(control_fd, EBPFOS_IOC_STATE_ADAPTER_SEAL, &request)) {
+		perror("eBPFOS state adapter seal");
+		return -1;
+	}
+	return ebpfos_package_accept_state_adapter(prepared, control_fd,
+						   &request, adapter);
+}
+
+void ebpfos_prepared_state_adapter_close(
+	struct ebpfos_prepared_state_adapter *prepared)
+{
+	if (!prepared)
+		return;
+	if (prepared->source_reader_admission_fd >= 0)
+		close(prepared->source_reader_admission_fd);
+	if (prepared->source_writer_admission_fd >= 0)
+		close(prepared->source_writer_admission_fd);
+	free_snapshot(&prepared->signature);
+	free(prepared);
+}
+
+void ebpfos_admitted_state_adapter_close(
+	struct ebpfos_admitted_state_adapter *adapter)
+{
+	if (!adapter)
+		return;
+	if (adapter->adapter_fd >= 0)
+		close(adapter->adapter_fd);
+	memset(adapter, 0, sizeof(*adapter));
+	adapter->adapter_fd = -1;
 }

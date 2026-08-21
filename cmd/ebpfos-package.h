@@ -10,7 +10,9 @@
 
 struct ebpfos_package;
 struct ebpfos_prepared_component;
+struct ebpfos_prepared_state_adapter;
 struct ebpfos_ioc_admission_seal;
+struct ebpfos_ioc_state_adapter_seal;
 
 struct ebpfos_package_expectation {
 	const char *profile;
@@ -29,6 +31,13 @@ struct ebpfos_admitted_component {
 	unsigned char content_digest[32];
 	unsigned char program_digest[32];
 	unsigned char map_digest[32];
+};
+
+struct ebpfos_admitted_state_adapter {
+	int adapter_fd;
+	unsigned char content_digest[32];
+	unsigned char target_reader_role_digest[32];
+	unsigned char target_writer_role_digest[32];
 };
 
 int ebpfos_package_open(const char *directory,
@@ -72,5 +81,20 @@ int ebpfos_package_seal_component(struct ebpfos_package *package,
 				  int control_fd, const char *descriptor_id,
 				  struct ebpfos_admitted_component *component);
 void ebpfos_admitted_component_close(struct ebpfos_admitted_component *component);
+
+int ebpfos_package_prepare_state_adapter(
+	struct ebpfos_package *package, const char *adapter_id,
+	int source_reader_admission_fd, int source_writer_admission_fd,
+	struct ebpfos_prepared_state_adapter **prepared_out);
+int ebpfos_prepared_state_adapter_build_seal(
+	const struct ebpfos_prepared_state_adapter *prepared,
+	struct ebpfos_ioc_state_adapter_seal *request);
+int ebpfos_package_seal_prepared_state_adapter(
+	struct ebpfos_prepared_state_adapter *prepared, int control_fd,
+	struct ebpfos_admitted_state_adapter *adapter);
+void ebpfos_prepared_state_adapter_close(
+	struct ebpfos_prepared_state_adapter *prepared);
+void ebpfos_admitted_state_adapter_close(
+	struct ebpfos_admitted_state_adapter *adapter);
 
 #endif

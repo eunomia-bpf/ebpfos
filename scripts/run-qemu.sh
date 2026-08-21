@@ -147,6 +147,10 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		result_finish failed "$code" "signed admission marker absent"
 		exit 1
 	fi
+	if ! grep -q EBPFOS_STATE_ADAPTER_SEAL_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "signed state-adapter seal marker absent"
+		exit 1
+	fi
 	if ! grep -q EBPFOS_SPLIT_PAIR_SEAL_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "signed split-pair seal marker absent"
 		exit 1

@@ -141,7 +141,7 @@ objects/sha256-<whole-ELF>.bpf.o
 maps/sha256-<initial-state>.array.img
 policies/g<generation>.{record,signing-payload}.bin
 descriptors/<transition>.{descriptor,signing-payload}.bin
-adapters/split-v1-to-v2.{record.json,signing-payload.bin}  # fault-test only
+adapters/split-v1-to-v2.{record,signing-payload}.bin  # fault-test only
 ```
 
 The policy record is exactly 256 bytes and the component descriptor exactly
@@ -156,9 +156,9 @@ component ID is zero-extended into the 16-byte field in little-endian order.
 `kernel_abi_sha256` hashes one canonical view containing both the typed file
 call ABI and the complete fixed admission-wire sizes, offsets, magics, domain
 prefixes, flags, and enums. The Linux-UAPI source-check independently compiles
-all three wire layouts and their numeric constants from the hash-pinned v9
+all fixed wire layouts and their numeric constants from the hash-pinned v10
 header, so the Python packer, generated C view, and kernel UAPI cannot drift as
-three unrelated declarations.
+unrelated declarations.
 
 The signed numeric registries are fixed for this file profile. Domain and
 verifier-profile ID 1 occupy mask bit 1. Capability bits 0--2 are
@@ -185,11 +185,21 @@ use separate SHA-256 domains.  A bad program digest, wrong target schema, or
 authority-amplifying target mask is rejected during policy validation, before
 the compiler can materialize a map image or publish an output directory.
 
-This is a signed package input for the next checkpoint-restore ABI, not an
-executable adapter or kernel trust result.  The current loader requires the
-adapter request in the frozen fault-test inventory, and the packaging stage
-creates and offline-verifies its detached CMS signature, but the kernel does
-not yet parse, verify, execute, or linearize this record.
+The record is exactly 640 bytes and its signing payload is exactly
+`"eBPFOS-state-adapter-v1\0" || record`.  The package loader snapshots both,
+duplicates the exact fresh source admission FDs, and asks the kernel to verify
+the detached CMS signature, active policy identity, source role/schema/content
+identities, target role digests, bounded program digest, and exact migrate
+authority.  Successful sealing returns an immutable adapter FD; `INFO` reports
+its signed record, content identity, and whether its policy generation is
+still active.  The KVM gate rejects wrong program-digest, target-schema, and
+target-capability mutants before either source map or admission state changes.
+
+Sealing is deliberately not execution.  No route or epoch changes, and this
+slice does not yet allocate target maps, run the bounded-copy program, or feed
+the adapter FD into checkpoint restore.  The next obligation is a reversible
+private conversion whose eventual graph publication is the sole
+linearization point.
 
 The signed runtime packages use the exact table below, not nonzero/range
 placeholders.  The kernel hard-codes each use's profile, provider type,

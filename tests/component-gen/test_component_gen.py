@@ -24,7 +24,7 @@ SPEC = ROOT / "contracts" / "file-provider.json"
 POLICY = ROOT / "contracts" / "policy" / "file-provider-admission.json"
 # This value models the operator/loader's out-of-band trust anchor.  Tests must
 # not silently derive it from a candidate policy.
-TRUSTED_POLICY_HASH = "sha256:3f047e7e85cc06472131e554b46f02d43051add13212b3c66a316ece122b2984"
+TRUSTED_POLICY_HASH = "sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e"
 
 sys.path.insert(0, str(TOOL_DIR))
 module_spec = importlib.util.spec_from_file_location("ebpfos_component_gen", TOOL)
@@ -45,10 +45,10 @@ RUNTIME_POLICY_SCHEMA = (
     ROOT / "contracts" / "schema" / "runtime-admission-policy.schema.json"
 )
 TRUSTED_RUNTIME_PRODUCTION_HASH = (
-    "sha256:f441c65c5369df94ba5735ae6eadc51ad1cef57f612a6359ed69f147d0a40172"
+    "sha256:a352637f0bf86f8f498f7b699245b30f450540f278afd4bfa4b51d3b7eaaf407"
 )
 TRUSTED_RUNTIME_FAULT_TEST_HASH = (
-    "sha256:f34cb1a2ed97ea7b2432d0ddf5ba8cc8ccbe0fcd72a67e234edca97d166448f1"
+    "sha256:f269da85ec025d15aae34572182de2c00810d1248e4f4fa6141578951fac2c69"
 )
 
 
@@ -1229,29 +1229,40 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
                         adapter_record_path = first / adapter_request["record"]["file"]
                         adapter_payload_path = first / adapter_request["payload"]["file"]
                         adapter_bytes = adapter_record_path.read_bytes()
-                        adapter = json.loads(adapter_bytes)
-                        self.assertEqual(adapter["id"], "split-v1-to-v2")
-                        self.assertEqual(adapter["authority"]["capability_mask"], 4)
-                        self.assertEqual(adapter["source"]["runtime_schema_hash"], "0xeee4a07cb179aee4")
-                        self.assertEqual(adapter["target"]["runtime_schema_hash"], "0x303244deb5c78866")
+                        admission_wire.validate_state_adapter_record(adapter_bytes)
+                        self.assertEqual(
+                            len(adapter_bytes), admission_wire.STATE_ADAPTER_RECORD_SIZE
+                        )
+                        self.assertEqual(adapter_bytes[:8], b"EBPFADP1")
+                        self.assertEqual(adapter_bytes[120:136], b"split-v1-to-v2\0\0")
+                        self.assertEqual(
+                            int.from_bytes(adapter_bytes[144:152], "little"),
+                            0xEEE4A07CB179AEE4,
+                        )
+                        self.assertEqual(
+                            int.from_bytes(adapter_bytes[216:224], "little"),
+                            0x303244DEB5C78866,
+                        )
+                        self.assertEqual(
+                            int.from_bytes(adapter_bytes[416:424], "little"), 4
+                        )
+                        manifest_adapter = manifest["state_adapters"][0]
+                        self.assertEqual(manifest_adapter["id"], "split-v1-to-v2")
                         self.assertNotEqual(
-                            adapter["source"]["reader_content_digest"],
-                            adapter["target"]["roles"][0]["role_digest"],
+                            adapter_bytes[152:184],
+                            adapter_bytes[264:296],
                         )
                         self.assertNotEqual(
-                            adapter["source"]["writer_content_digest"],
-                            adapter["target"]["roles"][1]["role_digest"],
+                            adapter_bytes[184:216],
+                            adapter_bytes[360:392],
                         )
                         self.assertEqual(
                             adapter_payload_path.read_bytes(),
-                            component_gen.STATE_ADAPTER_SIGNING_DOMAIN + adapter_bytes,
+                            admission_wire.state_adapter_signing_payload(adapter_bytes),
                         )
                         self.assertEqual(
                             adapter_request["content_digest"],
-                            "sha256:"
-                            + hashlib.sha256(
-                                component_gen.STATE_ADAPTER_CONTENT_DOMAIN + adapter_bytes
-                            ).hexdigest(),
+                            admission_wire.state_adapter_content_digest(adapter_bytes),
                         )
 
     def test_adapter_mutants_fail_before_map_image_materialization(self):
