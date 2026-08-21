@@ -146,6 +146,16 @@ PACKAGE_INITIAL_MAP_HASHES = {
     "split-writer": "sha256:cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1",
 }
 
+STATE_ADAPTER_PROGRAM_DOMAIN = b"eBPFOS-adapter-program-v1\0"
+STATE_ADAPTER_TARGET_ROLE_DOMAIN = b"eBPFOS-adapter-target-role-v1\0"
+STATE_ADAPTER_CONTENT_DOMAIN = b"eBPFOS-state-adapter-content-v1\0"
+STATE_ADAPTER_SIGNING_DOMAIN = b"eBPFOS-state-adapter-v1\0"
+SPLIT_ADAPTER_ID = "split-v1-to-v2"
+SPLIT_ADAPTER_SOURCE_SCHEMA = "0xeee4a07cb179aee4"
+SPLIT_ADAPTER_TARGET_SCHEMA = "0x303244deb5c78866"
+SPLIT_ADAPTER_MAX_BYTES = 33_554_432
+SPLIT_ADAPTER_TRANSITION_ID = 514
+
 
 class ContractError(ValueError):
     """A deterministic, user-facing contract validation failure."""
@@ -205,6 +215,20 @@ def canonical_bytes(contract: Mapping[str, Any]) -> bytes:
 
 def content_hash(contract: Mapping[str, Any]) -> str:
     return "sha256:" + hashlib.sha256(canonical_bytes(contract)).hexdigest()
+
+
+def _domain_content_hash(domain: bytes, value: Mapping[str, Any]) -> str:
+    return "sha256:" + hashlib.sha256(domain + canonical_bytes(value)).hexdigest()
+
+
+def state_adapter_program_hash(program: Mapping[str, Any]) -> str:
+    return _domain_content_hash(STATE_ADAPTER_PROGRAM_DOMAIN, program)
+
+
+def state_adapter_target_role_hash(role: Mapping[str, Any]) -> str:
+    descriptor = {key: copy.deepcopy(value) for key, value in role.items()
+                  if key != "role_digest"}
+    return _domain_content_hash(STATE_ADAPTER_TARGET_ROLE_DOMAIN, descriptor)
 
 
 def _state_descriptor(state: Mapping[str, Any]) -> dict[str, Any]:
@@ -2160,6 +2184,215 @@ def _validate_admission_wire_source_binding(contract: Mapping[str, Any]) -> None
             )
 
 
+def _validate_state_adapters(
+    runtime_policy: Mapping[str, Any],
+    profile: str,
+    descriptor_by_id: Mapping[str, Mapping[str, Any]],
+    compiler_policy: Mapping[str, Any],
+) -> None:
+    raw_adapters = _array(
+        runtime_policy.get("state_adapters", []),
+        "runtime_policy.state_adapters",
+    )
+    if profile == "production":
+        if raw_adapters:
+            _fail(
+                "runtime_policy.state_adapters",
+                "production policy does not admit the test split adapter",
+            )
+        return
+    if len(raw_adapters) != 1:
+        _fail(
+            "runtime_policy.state_adapters",
+            "fault-test policy requires exactly one split-v1-to-v2 adapter",
+        )
+
+    path = "runtime_policy.state_adapters[0]"
+    adapter = _object(raw_adapters[0], path)
+    _keys(
+        adapter,
+        path,
+        {
+            "id",
+            "version",
+            "source",
+            "target",
+            "capability_mask",
+            "effect_mask",
+            "program",
+            "program_sha256",
+        },
+    )
+    if _identifier(adapter["id"], f"{path}.id") != SPLIT_ADAPTER_ID:
+        _fail(f"{path}.id", f"must be {SPLIT_ADAPTER_ID!r}")
+    if _integer(adapter["version"], f"{path}.version", 1) != 1:
+        _fail(f"{path}.version", "must be 1")
+
+    migrate_mask = 1 << PACKAGE_CAPABILITY_BITS["file.migrate"]
+    migrate_effects = next(
+        capability["effects"]
+        for capability in compiler_policy["authority"]["capabilities"]
+        if capability["name"] == "file.migrate"
+    )
+    expected_effect_mask = _package_mask(
+        migrate_effects,
+        PACKAGE_EFFECT_BITS,
+        f"{path}.effect_mask trusted file.migrate effects",
+    )
+    if adapter["capability_mask"] != migrate_mask:
+        _fail(
+            f"{path}.capability_mask",
+            "adapter authority must be exactly file.migrate",
+        )
+    if adapter["effect_mask"] != expected_effect_mask:
+        _fail(
+            f"{path}.effect_mask",
+            "must equal the effects delegated by file.migrate",
+        )
+
+    source = _object(adapter["source"], f"{path}.source")
+    _keys(
+        source,
+        f"{path}.source",
+        {"reader_descriptor", "writer_descriptor", "runtime_schema_hash"},
+    )
+    if source != {
+        "reader_descriptor": "split-reader",
+        "writer_descriptor": "split-writer",
+        "runtime_schema_hash": SPLIT_ADAPTER_SOURCE_SCHEMA,
+    }:
+        _fail(
+            f"{path}.source",
+            "must bind the exact sealed split pair and source runtime schema",
+        )
+    for role in ("reader", "writer"):
+        identifier = source[f"{role}_descriptor"]
+        if identifier not in descriptor_by_id:
+            _fail(f"{path}.source.{role}_descriptor", "does not name a descriptor")
+        descriptor = descriptor_by_id[identifier]
+        artifact = next(
+            item
+            for item in runtime_policy["artifacts"]
+            if item["id"] == descriptor["artifact"]
+        )
+        provider = _runtime_artifact_provider(artifact, compiler_policy)
+        if provider["contract"]["runtime_schema_hash"] != source["runtime_schema_hash"]:
+            _fail(
+                f"{path}.source.runtime_schema_hash",
+                "does not match both sealed role implementations",
+            )
+
+    target = _object(adapter["target"], f"{path}.target")
+    _keys(target, f"{path}.target", {"runtime_schema_hash", "roles"})
+    target_schema = _string(
+        target["runtime_schema_hash"], f"{path}.target.runtime_schema_hash"
+    )
+    if target_schema != SPLIT_ADAPTER_TARGET_SCHEMA:
+        _fail(
+            f"{path}.target.runtime_schema_hash",
+            f"must equal the pinned split-v2 runtime schema {SPLIT_ADAPTER_TARGET_SCHEMA}",
+        )
+    if target_schema == source["runtime_schema_hash"]:
+        _fail(f"{path}.target.runtime_schema_hash", "must differ from the source schema")
+    roles = _array(target["roles"], f"{path}.target.roles")
+    if len(roles) != 2:
+        _fail(f"{path}.target.roles", "must contain exactly reader and writer")
+    _unique(roles, f"{path}.target.roles", "role")
+    role_by_name: dict[str, Mapping[str, Any]] = {}
+    for index, raw_role in enumerate(roles):
+        role_path = f"{path}.target.roles[{index}]"
+        role = _object(raw_role, role_path)
+        _keys(
+            role,
+            role_path,
+            {
+                "role",
+                "provider_type_id",
+                "transition_id",
+                "runtime_schema_hash",
+                "capability_mask",
+                "role_digest",
+            },
+        )
+        role_name = _string(role["role"], f"{role_path}.role")
+        if role_name not in {"reader", "writer"}:
+            _fail(f"{role_path}.role", "must be reader or writer")
+        role_by_name[role_name] = role
+        expected_type = 6 if role_name == "reader" else 7
+        expected_mask = migrate_mask | 1 << PACKAGE_CAPABILITY_BITS[
+            "file.read" if role_name == "reader" else "file.append"
+        ]
+        if role["provider_type_id"] != expected_type:
+            _fail(
+                f"{role_path}.provider_type_id",
+                f"must be the fresh split-v2 {role_name} type {expected_type}",
+            )
+        if role["transition_id"] != SPLIT_ADAPTER_TRANSITION_ID:
+            _fail(
+                f"{role_path}.transition_id",
+                f"must be the split-v2 pair transition {SPLIT_ADAPTER_TRANSITION_ID}",
+            )
+        if role["runtime_schema_hash"] != target_schema:
+            _fail(
+                f"{role_path}.runtime_schema_hash",
+                "must equal the adapter target runtime schema",
+            )
+        if role["capability_mask"] != expected_mask:
+            _fail(
+                f"{role_path}.capability_mask",
+                f"target {role_name} capability mask is not exact",
+            )
+        declared_digest = _validate_sha(
+            role["role_digest"], f"{role_path}.role_digest"
+        )
+        expected_digest = state_adapter_target_role_hash(role)
+        if declared_digest != expected_digest:
+            _fail(
+                f"{role_path}.role_digest",
+                f"target role/hash drift: declared {declared_digest}, computed {expected_digest}",
+            )
+    if set(role_by_name) != {"reader", "writer"}:
+        _fail(f"{path}.target.roles", "must contain exactly reader and writer")
+    if role_by_name["reader"]["role_digest"] == role_by_name["writer"]["role_digest"]:
+        _fail(f"{path}.target.roles", "reader and writer role digests must differ")
+
+    program = _object(adapter["program"], f"{path}.program")
+    _keys(
+        program,
+        f"{path}.program",
+        {"format", "max_input_bytes", "max_output_bytes", "operations"},
+    )
+    expected_program = {
+        "format": "bounded-copy-v1",
+        "max_input_bytes": SPLIT_ADAPTER_MAX_BYTES,
+        "max_output_bytes": SPLIT_ADAPTER_MAX_BYTES,
+        "operations": [
+            {
+                "id": 1,
+                "op": "copy-input",
+                "source_offset": 0,
+                "target_offset": 0,
+                "max_length": SPLIT_ADAPTER_MAX_BYTES,
+            }
+        ],
+    }
+    if program != expected_program:
+        _fail(
+            f"{path}.program",
+            "must be the one-operation bounded identity conversion",
+        )
+    declared_program_hash = _validate_sha(
+        adapter["program_sha256"], f"{path}.program_sha256"
+    )
+    expected_program_hash = state_adapter_program_hash(program)
+    if declared_program_hash != expected_program_hash:
+        _fail(
+            f"{path}.program_sha256",
+            "adapter program digest mismatch: "
+            f"declared {declared_program_hash}, computed {expected_program_hash}",
+        )
+
+
 def validate_runtime_admission_policy(
     runtime_policy: Mapping[str, Any],
     expected_runtime_policy_hash: str,
@@ -2185,6 +2418,7 @@ def validate_runtime_admission_policy(
             "artifacts",
             "descriptors",
         },
+        {"state_adapters"},
     )
     _safe_relative_path(
         root["$schema"], "runtime_policy.$schema", (".json",)
@@ -2912,6 +3146,8 @@ def validate_runtime_admission_policy(
                 "artifact ID, provider kind/type, or transition ID does not match the fixed use",
             )
 
+    _validate_state_adapters(root, profile, descriptor_by_id, compiler_policy)
+
     return actual_digest
 
 
@@ -3524,6 +3760,86 @@ def _build_component_descriptors(
     return [result_by_id[identifier] for identifier in _runtime_descriptor_order(runtime_policy)]
 
 
+def _materialize_state_adapters(
+    stage: pathlib.Path,
+    runtime_policy: Mapping[str, Any],
+    runtime_policy_digest: str,
+    descriptor_records: Sequence[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    adapters = runtime_policy.get("state_adapters", [])
+    if not adapters:
+        return []
+    adapter_dir = stage / "adapters"
+    adapter_dir.mkdir()
+    descriptor_by_id = {
+        descriptor["id"]: descriptor for descriptor in descriptor_records
+    }
+    result: list[dict[str, Any]] = []
+    for adapter in adapters:
+        identifier = adapter["id"]
+        source = adapter["source"]
+        reader = descriptor_by_id[source["reader_descriptor"]]
+        writer = descriptor_by_id[source["writer_descriptor"]]
+        target = copy.deepcopy(adapter["target"])
+        source_digests = {reader["content_digest"], writer["content_digest"]}
+        target_digests = {
+            role["role_digest"] for role in target["roles"]
+        }
+        if source_digests & target_digests:
+            _fail(
+                f"runtime_policy.state_adapters.{identifier}.target.roles",
+                "target role digests must differ from the sealed source roles",
+            )
+        record = {
+            "format_version": 1,
+            "artifact_kind": "bounded-state-adapter",
+            "id": identifier,
+            "version": adapter["version"],
+            "runtime_policy_sha256": runtime_policy_digest,
+            "source": {
+                "runtime_schema_hash": source["runtime_schema_hash"],
+                "reader_descriptor": reader["id"],
+                "reader_content_digest": reader["content_digest"],
+                "writer_descriptor": writer["id"],
+                "writer_content_digest": writer["content_digest"],
+            },
+            "target": target,
+            "authority": {
+                "capability_mask": adapter["capability_mask"],
+                "effect_mask": adapter["effect_mask"],
+            },
+            "program": copy.deepcopy(adapter["program"]),
+            "program_sha256": adapter["program_sha256"],
+            "refinement": {
+                "rule": "copy-input-preserves-visible-bytes",
+                "source_alpha": "visible-bytes-v1",
+                "target_alpha": "visible-bytes-v1",
+            },
+        }
+        record_bytes = canonical_bytes(record)
+        content_digest = "sha256:" + hashlib.sha256(
+            STATE_ADAPTER_CONTENT_DOMAIN + record_bytes
+        ).hexdigest()
+        signing_payload = STATE_ADAPTER_SIGNING_DOMAIN + record_bytes
+        record_path = adapter_dir / f"{identifier}.record.json"
+        payload_path = adapter_dir / f"{identifier}.signing-payload.bin"
+        _write_binary(record_path, record_bytes)
+        _write_binary(payload_path, signing_payload)
+        result.append(
+            {
+                "id": identifier,
+                "content_digest": content_digest,
+                "program_sha256": adapter["program_sha256"],
+                "source": copy.deepcopy(record["source"]),
+                "target": target,
+                "authority": copy.deepcopy(record["authority"]),
+                "record": _package_file_record(stage, record_path),
+                "signing_payload": _package_file_record(stage, payload_path),
+            }
+        )
+    return result
+
+
 def generate_runtime_package(
     contract: Mapping[str, Any],
     compiler_policy: Mapping[str, Any],
@@ -3634,6 +3950,27 @@ def generate_runtime_package(
                     "max_signature_bytes": admission_wire.MAX_SIGNATURE_SIZE,
                 }
             )
+        state_adapter_records = _materialize_state_adapters(
+            stage,
+            runtime_policy,
+            runtime_policy_digest,
+            descriptor_records,
+        )
+        for adapter in state_adapter_records:
+            signing_requests.append(
+                {
+                    "kind": "state-adapter",
+                    "id": adapter["id"],
+                    "signer_class": runtime_policy["identity"]["signer_class"],
+                    "root_bundle_id": runtime_policy["identity"]["root_bundle_id"],
+                    "signature_format": "pkcs7-detached-der",
+                    "payload": copy.deepcopy(adapter["signing_payload"]),
+                    "record": copy.deepcopy(adapter["record"]),
+                    "content_digest": adapter["content_digest"],
+                    "max_signature_bytes": admission_wire.MAX_SIGNATURE_SIZE,
+                    "detached_signature_file": f"signatures/{adapter['id']}.p7s",
+                }
+            )
 
         metadata_dir = stage / "metadata"
         metadata_dir.mkdir()
@@ -3659,13 +3996,18 @@ def generate_runtime_package(
         _write_json(signing_request_path, signing_request)
 
         trusted_files = []
+        trusted_directories = [
+            stage / "objects",
+            stage / "maps",
+            stage / "policies",
+            stage / "descriptors",
+            stage / "metadata",
+        ]
+        if state_adapter_records:
+            trusted_directories.append(stage / "adapters")
         for path in sorted(
             (
-                list((stage / "objects").iterdir())
-                + list((stage / "maps").iterdir())
-                + list((stage / "policies").iterdir())
-                + list((stage / "descriptors").iterdir())
-                + list((stage / "metadata").iterdir())
+                [path for directory in trusted_directories for path in directory.iterdir()]
                 + [wire_header]
             ),
             key=lambda item: os.fsencode(item.relative_to(stage).as_posix()),
@@ -3742,6 +4084,7 @@ def generate_runtime_package(
                 "contract, interface, authority, ABI, and full schema SHA-256 values",
                 "whole-ELF provenance SHA-256",
                 "predecessor transition and verifier/runtime budget ceilings",
+                "state-adapter source identities, target role digests, schema transition, and exact migrate authority",
             ],
             "kernel_recomputed": [
                 "policy record digest over eBPFOS-policy-v1\\0 plus exact 256 bytes",
@@ -3772,6 +4115,7 @@ def generate_runtime_package(
                 ),
                 "cross_realm_artifacts_permitted": False,
             },
+            "state_adapters": state_adapter_records,
             "descriptors": [
                 {
                     key: copy.deepcopy(descriptor[key])

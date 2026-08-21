@@ -929,7 +929,8 @@ static int verify_inventory(struct ebpfos_package *package)
 	}
 	if (package->descriptor_count != expected_count ||
 	    package->artifact_count != expected_artifact_count ||
-	    package->signature_count != expected_count + package->policy_count)
+	    package->signature_count != expected_count + package->policy_count +
+					 (package->test_only ? 1U : 0U))
 		return package_error("profile descriptor/signature inventory mismatch");
 	for (index = 0; index < expected_count; index++) {
 		const struct descriptor_entry *descriptor =
@@ -974,6 +975,17 @@ static int verify_inventory(struct ebpfos_package *package)
 		if (!signature || !file_records_equal(&signature->payload,
 							&package->policies[index].payload))
 			return package_error("policy signature payload mismatch");
+	}
+	if (package->test_only) {
+		const struct signature_entry *adapter =
+			find_signature(package, "state-adapter",
+				       "split-v1-to-v2", NULL);
+
+		if (!adapter ||
+		    strcmp(adapter->payload.file,
+			   "adapters/split-v1-to-v2.signing-payload.bin") ||
+		    require_trusted_record(package, &adapter->payload))
+			return package_error("state-adapter signature payload mismatch");
 	}
 	return 0;
 }

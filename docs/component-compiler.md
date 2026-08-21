@@ -141,6 +141,7 @@ objects/sha256-<whole-ELF>.bpf.o
 maps/sha256-<initial-state>.array.img
 policies/g<generation>.{record,signing-payload}.bin
 descriptors/<transition>.{descriptor,signing-payload}.bin
+adapters/split-v1-to-v2.{record.json,signing-payload.bin}  # fault-test only
 ```
 
 The policy record is exactly 256 bytes and the component descriptor exactly
@@ -170,6 +171,25 @@ of the fixed policy ceilings. The production DAG is native -> V1 -> V2. The
 fault-test DAG is native -> E2 under generation 1, then the exact signed bridge
 E2 -> E3 -> E4 under generation 2. Cycles, future predecessors, missing
 generations, duplicate transitions, or authority changes fail before output.
+
+The fault-test package also carries one `split-v1-to-v2` state-adapter record.
+It resolves the exact signed `split-reader` and `split-writer` descriptor
+content digests after those records are built, binds source runtime schema
+`0xeee4a07cb179aee4` to distinct target schema `0x303244deb5c78866`, and binds
+fresh reader/writer role digests for transition 514.  The adapter itself has
+only capability bit 2 (`file.migrate`) and the exact effect mask implied by
+that capability.  Its one-operation `bounded-copy-v1` program copies at most
+33,554,432 visible bytes without changing their abstraction; the program,
+target-role records, complete adapter record, and detached-signature payload
+use separate SHA-256 domains.  A bad program digest, wrong target schema, or
+authority-amplifying target mask is rejected during policy validation, before
+the compiler can materialize a map image or publish an output directory.
+
+This is a signed package input for the next checkpoint-restore ABI, not an
+executable adapter or kernel trust result.  The current loader requires the
+adapter request in the frozen fault-test inventory, and the packaging stage
+creates and offline-verifies its detached CMS signature, but the kernel does
+not yet parse, verify, execute, or linearize this record.
 
 The signed runtime packages use the exact table below, not nonzero/range
 placeholders.  The kernel hard-codes each use's profile, provider type,

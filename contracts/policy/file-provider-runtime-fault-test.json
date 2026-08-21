@@ -143,5 +143,54 @@
       "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
       "map_init": {"format": "array-value-slots-v1", "default_byte": 0, "writes": []}
     }
+  ],
+  "state_adapters": [
+    {
+      "id": "split-v1-to-v2",
+      "version": 1,
+      "source": {
+        "reader_descriptor": "split-reader",
+        "writer_descriptor": "split-writer",
+        "runtime_schema_hash": "0xeee4a07cb179aee4"
+      },
+      "target": {
+        "runtime_schema_hash": "0x303244deb5c78866",
+        "roles": [
+          {
+            "role": "reader",
+            "provider_type_id": 6,
+            "transition_id": 514,
+            "runtime_schema_hash": "0x303244deb5c78866",
+            "capability_mask": 5,
+            "role_digest": "sha256:09de78360830cf23e9bb15cc92e099525491c32cf31cdc56930f05a591c90ba6"
+          },
+          {
+            "role": "writer",
+            "provider_type_id": 7,
+            "transition_id": 514,
+            "runtime_schema_hash": "0x303244deb5c78866",
+            "capability_mask": 6,
+            "role_digest": "sha256:41ae4f7438086357e9db559d3b893d0f62a777212bbe6d104249aaa7f65cde5f"
+          }
+        ]
+      },
+      "capability_mask": 4,
+      "effect_mask": 51,
+      "program": {
+        "format": "bounded-copy-v1",
+        "max_input_bytes": 33554432,
+        "max_output_bytes": 33554432,
+        "operations": [
+          {
+            "id": 1,
+            "op": "copy-input",
+            "source_offset": 0,
+            "target_offset": 0,
+            "max_length": 33554432
+          }
+        ]
+      },
+      "program_sha256": "sha256:93ce95eb6007cdeeac29787251f068a639ca1989190c56de8096f61a8aba45d2"
+    }
   ]
 }

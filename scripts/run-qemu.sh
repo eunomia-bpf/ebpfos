@@ -60,7 +60,7 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 			exit 1
 		fi
 	done <"$RESULT_DIR/initramfs-admission-files.txt"
-	if grep -Evi '^opt/admission$|^opt/admission/(metadata|policies|descriptors|signatures|objects|maps)$|^opt/admission/(package\.manifest\.json|package\.load-check\.json|signing-request\.json|ebpfos-admission-v1\.h|(metadata|policies|descriptors|signatures|objects|maps)/[^/]+)$' \
+	if grep -Evi '^opt/admission$|^opt/admission/(metadata|policies|descriptors|signatures|objects|maps|adapters)$|^opt/admission/(package\.manifest\.json|package\.load-check\.json|signing-request\.json|ebpfos-admission-v1\.h|(metadata|policies|descriptors|signatures|objects|maps|adapters)/[^/]+)$' \
 		"$RESULT_DIR/initramfs-admission-paths.txt" | grep -q .; then
 		result_finish failed 2 "unexpected signed initramfs package path"
 		exit 1

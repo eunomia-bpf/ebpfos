@@ -22,6 +22,8 @@ KERNEL_ABI_SHA256 = (
     "sha256:ab32e5298ec66a7816215086f2b012e858d9307d8b2dce92ac1e80bd724f8671"
 )
 MAX_SIGNATURE_BYTES = 16384
+STATE_ADAPTER_CONTENT_DOMAIN = b"eBPFOS-state-adapter-content-v1\0"
+STATE_ADAPTER_SIGNING_DOMAIN = b"eBPFOS-state-adapter-v1\0"
 SAFE_NAME = re.compile(r"[A-Za-z0-9._/-]+\Z")
 SHA256 = re.compile(r"sha256:[0-9a-f]{64}\Z")
 
@@ -58,7 +60,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "signer_class": "fault-test",
         "test_only": True,
         "runtime_policy_sha256": (
-            "sha256:015a8c953181f73cfe45164d71936dc7535d7f5e268eb4206775ba81f90f46ea"
+            "sha256:f34cb1a2ed97ea7b2432d0ddf5ba8cc8ccbe0fcd72a67e234edca97d166448f1"
         ),
         "requests": {
             "policy-g1": (
@@ -95,6 +97,11 @@ PROFILES: dict[str, dict[str, Any]] = {
                 "component-descriptor",
                 "descriptors/split-writer.signing-payload.bin",
                 "signatures/split-writer.p7s",
+            ),
+            "split-v1-to-v2": (
+                "state-adapter",
+                "adapters/split-v1-to-v2.signing-payload.bin",
+                "signatures/split-v1-to-v2.p7s",
             ),
         },
     },
@@ -311,8 +318,28 @@ def validate(profile: str, package_arg: str) -> list[tuple[str, str, str, int]]:
         require(item.get("signer_class") == expected["signer_class"], f"signer mismatch for {request_id}")
         require(item.get("signature_format") == "pkcs7-detached-der", f"format mismatch for {request_id}")
         require(item.get("max_signature_bytes") == MAX_SIGNATURE_BYTES, f"signature limit mismatch for {request_id}")
-        payload_name, _ = validate_file_record(package, item.get("payload"))
+        payload_name, payload_path = validate_file_record(package, item.get("payload"))
         require(payload_name == expected_payload, f"payload path mismatch for {request_id}")
+        require(payload_name in trusted_names, f"untrusted signing payload for {request_id}")
+        if expected_kind == "state-adapter":
+            record_name, record_path = validate_file_record(package, item.get("record"))
+            require(
+                record_name == "adapters/split-v1-to-v2.record.json",
+                "state-adapter record path mismatch",
+            )
+            require(record_name in trusted_names, "untrusted state-adapter record")
+            record_bytes = record_path.read_bytes()
+            expected_content = "sha256:" + hashlib.sha256(
+                STATE_ADAPTER_CONTENT_DOMAIN + record_bytes
+            ).hexdigest()
+            require(
+                item.get("content_digest") == expected_content,
+                "state-adapter content digest mismatch",
+            )
+            require(
+                payload_path.read_bytes() == STATE_ADAPTER_SIGNING_DOMAIN + record_bytes,
+                "state-adapter signing domain or record binding mismatch",
+            )
         signature_name = absent_regular_output(package, item.get("detached_signature_file")).as_posix()
         require(signature_name == expected_signature, f"signature path mismatch for {request_id}")
         require(payload_name not in seen_payloads, f"duplicate signing payload: {payload_name}")

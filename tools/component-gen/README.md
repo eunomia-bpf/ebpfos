@@ -11,6 +11,11 @@ The result is a host admission package. It deliberately records
 verify, and bind the admitted ELF/program identity before this becomes a
 runtime security boundary.
 
+For the fault-test runtime policy, `package` also emits a deterministic
+`split-v1-to-v2` state-adapter record and domain-separated detached-signature
+request. The record is compiler/package evidence only; the kernel checkpoint
+ABI does not consume it yet.
+
 From the repository root, using the trust anchor pinned by this test fixture:
 
 ```sh

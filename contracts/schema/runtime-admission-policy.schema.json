@@ -133,6 +133,11 @@
       "type": "array",
       "minItems": 1,
       "items": {"$ref": "#/$defs/descriptor"}
+    },
+    "state_adapters": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {"$ref": "#/$defs/stateAdapter"}
     }
   },
   "$defs": {
@@ -287,6 +292,98 @@
         "capabilities": {"$ref": "#/$defs/nonemptyNames"},
         "effects": {"$ref": "#/$defs/nonemptyNames"},
         "map_init": {"$ref": "#/$defs/mapInit"}
+      }
+    },
+    "stateAdapterRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "provider_type_id",
+        "transition_id",
+        "runtime_schema_hash",
+        "capability_mask",
+        "role_digest"
+      ],
+      "properties": {
+        "role": {"enum": ["reader", "writer"]},
+        "provider_type_id": {"$ref": "#/$defs/u64positive"},
+        "transition_id": {"$ref": "#/$defs/u64positive"},
+        "runtime_schema_hash": {"type": "string", "pattern": "^0x[0-9a-f]{16}$"},
+        "capability_mask": {"$ref": "#/$defs/u64positive"},
+        "role_digest": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "stateAdapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "source",
+        "target",
+        "capability_mask",
+        "effect_mask",
+        "program",
+        "program_sha256"
+      ],
+      "properties": {
+        "id": {"const": "split-v1-to-v2"},
+        "version": {"const": 1},
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reader_descriptor", "writer_descriptor", "runtime_schema_hash"],
+          "properties": {
+            "reader_descriptor": {"$ref": "#/$defs/identifier"},
+            "writer_descriptor": {"$ref": "#/$defs/identifier"},
+            "runtime_schema_hash": {"type": "string", "pattern": "^0x[0-9a-f]{16}$"}
+          }
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["runtime_schema_hash", "roles"],
+          "properties": {
+            "runtime_schema_hash": {"type": "string", "pattern": "^0x[0-9a-f]{16}$"},
+            "roles": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {"$ref": "#/$defs/stateAdapterRole"}
+            }
+          }
+        },
+        "capability_mask": {"$ref": "#/$defs/u64positive"},
+        "effect_mask": {"$ref": "#/$defs/u64positive"},
+        "program": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["format", "max_input_bytes", "max_output_bytes", "operations"],
+          "properties": {
+            "format": {"const": "bounded-copy-v1"},
+            "max_input_bytes": {"$ref": "#/$defs/u64positive"},
+            "max_output_bytes": {"$ref": "#/$defs/u64positive"},
+            "operations": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "op", "source_offset", "target_offset", "max_length"],
+                "properties": {
+                  "id": {"type": "integer", "const": 1},
+                  "op": {"const": "copy-input"},
+                  "source_offset": {"type": "integer", "const": 0},
+                  "target_offset": {"type": "integer", "const": 0},
+                  "max_length": {"$ref": "#/$defs/u64positive"}
+                }
+              }
+            }
+          }
+        },
+        "program_sha256": {"$ref": "#/$defs/sha256"}
       }
     }
   }

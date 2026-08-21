@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import copy
+import hashlib
 import importlib.util
 import json
 import os
@@ -47,7 +48,7 @@ TRUSTED_RUNTIME_PRODUCTION_HASH = (
     "sha256:f441c65c5369df94ba5735ae6eadc51ad1cef57f612a6359ed69f147d0a40172"
 )
 TRUSTED_RUNTIME_FAULT_TEST_HASH = (
-    "sha256:015a8c953181f73cfe45164d71936dc7535d7f5e268eb4206775ba81f90f46ea"
+    "sha256:f34cb1a2ed97ea7b2432d0ddf5ba8cc8ccbe0fcd72a67e234edca97d166448f1"
 )
 
 
@@ -1154,7 +1155,9 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
                     self.assertFalse(signing["private_key_operations_permitted"])
                     self.assertEqual(
                         len(signing["requests"]),
-                        len(manifest["policies"]) + descriptors,
+                        len(manifest["policies"])
+                        + descriptors
+                        + len(runtime_policy.get("state_adapters", [])),
                     )
                     forbidden = [
                         path
@@ -1217,6 +1220,77 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
                                 if artifact["id"] == descriptor["artifact"]
                             ),
                         )
+                    if has_fault:
+                        adapter_request = next(
+                            item
+                            for item in signing["requests"]
+                            if item["kind"] == "state-adapter"
+                        )
+                        adapter_record_path = first / adapter_request["record"]["file"]
+                        adapter_payload_path = first / adapter_request["payload"]["file"]
+                        adapter_bytes = adapter_record_path.read_bytes()
+                        adapter = json.loads(adapter_bytes)
+                        self.assertEqual(adapter["id"], "split-v1-to-v2")
+                        self.assertEqual(adapter["authority"]["capability_mask"], 4)
+                        self.assertEqual(adapter["source"]["runtime_schema_hash"], "0xeee4a07cb179aee4")
+                        self.assertEqual(adapter["target"]["runtime_schema_hash"], "0x303244deb5c78866")
+                        self.assertNotEqual(
+                            adapter["source"]["reader_content_digest"],
+                            adapter["target"]["roles"][0]["role_digest"],
+                        )
+                        self.assertNotEqual(
+                            adapter["source"]["writer_content_digest"],
+                            adapter["target"]["roles"][1]["role_digest"],
+                        )
+                        self.assertEqual(
+                            adapter_payload_path.read_bytes(),
+                            component_gen.STATE_ADAPTER_SIGNING_DOMAIN + adapter_bytes,
+                        )
+                        self.assertEqual(
+                            adapter_request["content_digest"],
+                            "sha256:"
+                            + hashlib.sha256(
+                                component_gen.STATE_ADAPTER_CONTENT_DOMAIN + adapter_bytes
+                            ).hexdigest(),
+                        )
+
+    def test_adapter_mutants_fail_before_map_image_materialization(self):
+        cases = []
+        bad_digest = copy.deepcopy(self.fault_test)
+        bad_digest["state_adapters"][0]["program_sha256"] = "sha256:" + "0" * 64
+        cases.append((bad_digest, "adapter program digest mismatch"))
+
+        wrong_schema = copy.deepcopy(self.fault_test)
+        wrong_schema["state_adapters"][0]["target"]["runtime_schema_hash"] = (
+            "0x1111111111111111"
+        )
+        cases.append((wrong_schema, "pinned split-v2 runtime schema"))
+
+        amplified_target = copy.deepcopy(self.fault_test)
+        amplified_target["state_adapters"][0]["target"]["roles"][0][
+            "capability_mask"
+        ] = 7
+        cases.append((amplified_target, "target reader capability mask is not exact"))
+
+        for index, (mutant, message) in enumerate(cases):
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as temporary:
+                output = pathlib.Path(temporary) / f"mutant-{index}"
+                with mock.patch.object(
+                    component_gen, "_materialize_map_images"
+                ) as materialize_maps, self.assertRaisesRegex(
+                    component_gen.ContractError, message
+                ):
+                    component_gen.generate_runtime_package(
+                        self.contract,
+                        self.compiler_policy,
+                        TRUSTED_POLICY_HASH,
+                        mutant,
+                        component_gen.content_hash(mutant),
+                        ROOT,
+                        output,
+                    )
+                materialize_maps.assert_not_called()
+                self.assertFalse(os.path.lexists(output))
 
     def test_package_failure_publishes_no_artifact(self):
         with tempfile.TemporaryDirectory() as temporary:
