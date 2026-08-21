@@ -48,6 +48,7 @@ bpf-components: kernel-image bpftool
 
 initramfs: bpf-components libbpf
 	@EBPFOS_BPF_DIR="$(BPF_OUT)" EBPFOS_LIBBPF="$(LIBBPF_OUT)/libbpf.a" \
+		EBPFOS_VMLINUX="$(KERNEL_OUT)/vmlinux" EBPFOS_BPFTOOL="$(BPFTOOL)" \
 		./scripts/build-initramfs.sh "$(INITRAMFS)"
 
 kvm-test: initramfs

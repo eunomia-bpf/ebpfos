@@ -17,6 +17,9 @@ esac
 ADMISSION_DIR="$ROOT/.build/admission/$ADMISSION_PROFILE"
 ADMISSION_PACKAGE="$ADMISSION_DIR/package"
 KOPERATION_OUT="$ROOT/.build/koperation-userspace"
+VMLINUX=${EBPFOS_VMLINUX:-}
+BPFTOOL=${EBPFOS_BPFTOOL:-"$ROOT/kernel/tools/bpf/bpftool/bpftool"}
+KOP_DONOR_FLAGS=
 BULK_PROOF_HEADER=${EBPFOS_BULK_PROOF_HEADER:-}
 BULK_PROOF_FLAGS=
 SIGNED_STREAMING_FLAGS=
@@ -55,6 +58,25 @@ python3 "$ROOT/kernel/scripts/ebpfos-koperation-gen.py" \
 	--assembly "$KOPERATION_OUT/kernel-generated.S" \
 	--certificate "$KOPERATION_OUT/certificate.json" \
 	--userspace-header "$KOPERATION_OUT/koperation-commitments.h"
+if [ -n "$VMLINUX" ] && [ -f "$(dirname "$VMLINUX")/.config" ] &&
+   grep -q '^CONFIG_EBPFOS_KUNIT_TEST=y$' "$(dirname "$VMLINUX")/.config"; then
+	test -s "$VMLINUX"
+	test -x "$BPFTOOL"
+	KOP_DONOR_IDS=$(
+		"$BPFTOOL" btf dump file "$VMLINUX" format raw |
+		sed -n "s/^\[\([0-9][0-9]*\)\] FUNC 'bpf_ebpfos_kop_test_rol64'.*/\1/p"
+	)
+	if [ "$(printf '%s\n' "$KOP_DONOR_IDS" | sed '/^$/d' | wc -l)" -ne 1 ]; then
+		echo "cannot resolve unique test KOperation BTF id" >&2
+		exit 2
+	fi
+	printf '%s\n' \
+		'#ifndef EBPFOS_KOP_DONOR_TEST_GENERATED_H' \
+		'#define EBPFOS_KOP_DONOR_TEST_GENERATED_H' \
+		"#define EBPFOS_KOP_DONOR_ROL64_BTF_ID ${KOP_DONOR_IDS}U" \
+		'#endif' >"$KOPERATION_OUT/koperation-donor-test.generated.h"
+	KOP_DONOR_FLAGS=-DEBPFOS_KOP_DONOR_TEST
+fi
 if [ -n "$BULK_PROOF_HEADER" ]; then
 	case "$BULK_PROOF_HEADER" in /*) ;; *) BULK_PROOF_HEADER="$ROOT/$BULK_PROOF_HEADER" ;; esac
 	if [ ! -f "$BULK_PROOF_HEADER" ] || [ -L "$BULK_PROOF_HEADER" ]; then
@@ -104,9 +126,10 @@ ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-I"$ROOT/kernel-module" \
 	"$ROOT/cmd/ebpfos-provider-verifier-test.c" \
 	-o "$STAGE/bin/ebpfos-provider-verifier-test"
-${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
+${CC:-cc} -static -Os -s -Wall -Wextra -Werror $KOP_DONOR_FLAGS \
 	-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-I"$ROOT/cmd" -I"$KOPERATION_OUT" \
+	-I"$ROOT/kernel/tools/include/uapi" -I"$ROOT/kernel/tools/include" \
 	"$ROOT/cmd/ebpfos-koperation-test.c" "$ROOT/cmd/ebpfos-sha256.c" \
 	-o "$STAGE/bin/ebpfos-koperation-test"
 test -f "$BPF_DIR/mvp-root-transaction.bpf.o" || {

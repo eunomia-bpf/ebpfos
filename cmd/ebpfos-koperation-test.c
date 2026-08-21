@@ -16,6 +16,11 @@
 #include <unistd.h>
 
 #include "koperation-commitments.h"
+#ifdef EBPFOS_KOP_DONOR_TEST
+#ifndef EBPFOS_KOP_DONOR_ROL64_BTF_ID
+#include "koperation-donor-test.generated.h"
+#endif
+#endif
 
 #ifndef __NR_bpf
 #error "bpf syscall number is unavailable"
@@ -184,6 +189,101 @@ static int run_proof(int fd, __u32 expected)
 	}
 	return 0;
 }
+
+#ifdef EBPFOS_KOP_DONOR_TEST
+#define EBPFOS_KOP_DONOR_FORM_IMMEDIATE 2U
+
+static int fail(const char *phase);
+
+static struct bpf_insn kop_sidecar(__u64 payload)
+{
+	return INSN(BPF_ALU64 | BPF_MOV | BPF_K, payload & 0xf,
+		    BPF_PSEUDO_KOP_SIDECAR, (payload >> 4) & 0xffff,
+		    payload >> 20);
+}
+
+static __u64 kop_rotate_payload(__u8 dst, __u8 src, __u8 shift)
+{
+	return EBPFOS_KOP_DONOR_FORM_IMMEDIATE | ((__u64)dst << 4) |
+	       ((__u64)src << 8) | ((__u64)shift << 12);
+}
+
+static int load_kop_program(__u64 payload, __u8 call_type)
+{
+	struct bpf_insn insns[] = {
+		INSN(BPF_ALU64 | BPF_MOV | BPF_K, BPF_REG_0, 0, 0, 1),
+		INSN(BPF_ALU64 | BPF_MOV | BPF_K, BPF_REG_6, 0, 0, 0),
+		INSN(BPF_ALU64 | BPF_MOV | BPF_K, BPF_REG_7, 0, 0, 0),
+		kop_sidecar(payload),
+		INSN(BPF_JMP | BPF_CALL, 0, call_type, 0,
+		     EBPFOS_KOP_DONOR_ROL64_BTF_ID),
+		INSN(BPF_JMP | BPF_EXIT, 0, 0, 0, 0),
+	};
+
+	return load_proof(insns, sizeof(insns) / sizeof(insns[0]));
+}
+
+static int load_kop_as_kfunc(void)
+{
+	struct bpf_insn insns[] = {
+		INSN(BPF_ALU64 | BPF_MOV | BPF_K, BPF_REG_0, 0, 0, 1),
+		INSN(BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KFUNC_CALL, 0,
+		     EBPFOS_KOP_DONOR_ROL64_BTF_ID),
+		INSN(BPF_JMP | BPF_EXIT, 0, 0, 0, 0),
+	};
+
+	return load_proof(insns, sizeof(insns) / sizeof(insns[0]));
+}
+
+static int run_donor_kop_test(void)
+{
+	struct bpf_prog_info info = {};
+	__u32 info_size = sizeof(info);
+	union bpf_attr attr = {};
+	int fd;
+
+	fd = load_kop_program(kop_rotate_payload(BPF_REG_0, BPF_REG_0, 8),
+			      BPF_PSEUDO_KOP_CALL);
+	if (fd < 0)
+		return fail("donor-load-success");
+	attr.info.bpf_fd = fd;
+	attr.info.info_len = info_size;
+	attr.info.info = (__u64)(uintptr_t)&info;
+	if (bpf_syscall(BPF_OBJ_GET_INFO_BY_FD, &attr) || !info.id ||
+	    !info.jited_prog_len || run_proof(fd, 256)) {
+		close(fd);
+		return fail("donor-native-equivalence");
+	}
+	close(fd);
+
+	errno = 0;
+	fd = load_kop_program(kop_rotate_payload(BPF_REG_0, BPF_REG_0, 0),
+			      BPF_PSEUDO_KOP_CALL);
+	if (fd >= 0) {
+		close(fd);
+		errno = EPROTO;
+		return fail("donor-malformed-payload");
+	}
+	errno = 0;
+	fd = load_kop_program(kop_rotate_payload(BPF_REG_1, BPF_REG_0, 8),
+			      BPF_PSEUDO_KOP_CALL);
+	if (fd >= 0) {
+		close(fd);
+		errno = EPROTO;
+		return fail("donor-native-shape");
+	}
+	errno = 0;
+	fd = load_kop_as_kfunc();
+	if (fd >= 0) {
+		close(fd);
+		errno = EPROTO;
+		return fail("donor-kfunc-bypass");
+	}
+	printf("EBPFOS_KOP_DONOR_RUNTIME_PASS btf_id=%u prog_id=%u verifier=ADMITTED jit_native=EXECUTED retval=256 malformed_payload=REJECT native_shape=REJECT kfunc_bypass=REJECT roles_closed=0 mvp_component=NOT_CLAIMED\n",
+	       EBPFOS_KOP_DONOR_ROL64_BTF_ID, info.id);
+	return 0;
+}
+#endif
 
 static int prepare(int control, __u32 operation_id,
 		   struct ebpfos_koperation_prepare *request)
@@ -386,6 +486,11 @@ int main(void)
 	const struct ebpfos_koperation_commitment *reload_binding;
 	__u8 expected_proof_sha256[32];
 	int control, proof_fd;
+
+#ifdef EBPFOS_KOP_DONOR_TEST
+	if (run_donor_kop_test())
+		return 1;
+#endif
 
 	control = open("/dev/ebpfos", O_RDONLY | O_CLOEXEC);
 	if (control < 0)

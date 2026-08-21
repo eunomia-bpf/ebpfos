@@ -47,9 +47,14 @@ if [ ! -f "$INITRD" ]; then result_finish blocked 2 "initramfs not built"; exit 
 ADMISSION_STAMP="$KERNEL_OUT/.ebpfos-admission-profile"
 if [ ! -f "$ADMISSION_STAMP" ]; then result_finish blocked 2 "admission profile stamp absent"; exit 2; fi
 ADMISSION_PROFILE=$(sed -n 's/^profile=//p' "$ADMISSION_STAMP")
+TEST_KERNEL=$(sed -n 's/^test_kernel=//p' "$ADMISSION_STAMP")
 case "$ADMISSION_PROFILE" in
 	production|fault-test) ;;
 	*) result_finish blocked 2 "invalid admission profile stamp"; exit 2 ;;
+esac
+case "$TEST_KERNEL" in
+	0|1) ;;
+	*) result_finish blocked 2 "invalid test-kernel admission stamp"; exit 2 ;;
 esac
 sha256sum "$INITRD" >"$RESULT_DIR/initramfs.sha256"
 gzip -dc "$INITRD" | cpio -t 2>/dev/null >"$RESULT_DIR/initramfs-files.txt"
@@ -233,6 +238,17 @@ if [ "$EXPECT_BULK_PROOF" = 1 ]; then
 	fi
 fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	if [ "$TEST_KERNEL" = 1 ]; then
+		if ! grep -Eq 'EBPFOS_KOP_DONOR_RUNTIME_PASS btf_id=[1-9][0-9]* prog_id=[1-9][0-9]* verifier=ADMITTED jit_native=EXECUTED retval=256 malformed_payload=REJECT native_shape=REJECT kfunc_bypass=REJECT roles_closed=0 mvp_component=NOT_CLAIMED' "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "donor-derived KOperation runtime marker absent"
+			exit 1
+		fi
+		if ! grep -q '# Subtest: ebpfos-kop-donor' "$RESULT_DIR/stdout.log" ||
+		   ! grep -Eq 'ok [0-9]+ ebpfos-kop-donor[[:space:]]*$' "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "donor-derived KOperation KUnit suite absent"
+			exit 1
+		fi
+	fi
 	if ! grep -q 'EBPFOS_EXECUTOR_ROOT_REJECT_PASS case=unsealed-program' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q 'EBPFOS_EXECUTOR_ROOT_REJECT_PASS case=wrong-map-identity' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "executor-root publisher identity rejection marker absent"
