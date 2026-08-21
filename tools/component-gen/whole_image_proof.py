@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind an exact KOperation entity to raw whole-image runtime evidence."""
+"""Aggregate exact KOperation entities and raw whole-image runtime evidence."""
 
 from __future__ import annotations
 
@@ -26,7 +26,19 @@ OPERATION_KEYS = {
     "equivalence_sha256", "equivalence_status", "execution_proof_complete",
     "generator_proof_status", "id", "name", "native_body_size",
     "native_bytes_sha256", "native_source", "proof_template_sha256",
-    "return_abi", "semantic_sha256", "verifier_admission",
+    "return_abi", "semantic_sha256", "verifier_admission", "native_trace",
+}
+EQUIVALENCE_KEYS = {
+    "effect_commitment_u32", "effects_sha256", "native_ir_sha256",
+    "native_trace_sha256", "postcondition_sha256", "precondition_sha256",
+    "proof_ir_sha256", "result",
+}
+TRACE_KEYS = {
+    "architecture_observations", "effects", "events", "postcondition",
+    "precondition", "terminal_value",
+}
+CONTRACT_KEYS = {
+    "artifact_kind", "format_version", "negative_evidence", "proofs", "runs",
 }
 
 
@@ -66,6 +78,86 @@ def commit_value(value: object, what: str) -> str:
     if not isinstance(value, str) or not COMMIT.fullmatch(value):
         fail(f"{what} is not a full Git commit")
     return value
+
+
+def strings(value: object, what: str, empty: bool = False) -> list[str]:
+    if (
+        not isinstance(value, list)
+        or (not empty and not value)
+        or value != sorted(set(value))
+        or not all(isinstance(item, str) and item for item in value)
+    ):
+        fail(f"{what} is not a sorted unique string set")
+    return value
+
+
+def json_tree(value: object, what: str) -> None:
+    """Reject values outside the deterministic integer/string JSON IR domain."""
+    if value is None or isinstance(value, (bool, int, str)):
+        return
+    if isinstance(value, list):
+        for item in value:
+            json_tree(item, what)
+        return
+    if isinstance(value, dict) and all(isinstance(key, str) and key for key in value):
+        for item in value.values():
+            json_tree(item, what)
+        return
+    fail(f"{what} is outside the canonical trace value domain")
+
+
+def trace_value(operation: Mapping[str, Any]) -> dict[str, Any]:
+    """Validate the version-1 generic trace envelope, not semantic opcodes."""
+    name = operation["name"]
+    trace = exact_keys(operation.get("native_trace"), TRACE_KEYS,
+                       f"operation {name} native trace")
+    effects = strings(trace["effects"], f"operation {name} trace effects")
+    strings(trace["architecture_observations"],
+            f"operation {name} architecture observations", empty=True)
+    if effects != operation["effects"]:
+        fail(f"operation {name} trace effects differ from its contract")
+    for key in ("precondition", "postcondition"):
+        if not isinstance(trace[key], dict) or not trace[key]:
+            fail(f"operation {name} has an invalid trace {key}")
+        json_tree(trace[key], f"operation {name} trace {key}")
+    events = trace["events"]
+    if not isinstance(events, list) or not events:
+        fail(f"operation {name} trace has no events")
+    terminals = 0
+    for index, event in enumerate(events):
+        if (not isinstance(event, dict) or not event
+                or not isinstance(event.get("op"), str) or not event["op"]):
+            fail(f"operation {name} has a malformed trace event")
+        json_tree(event, f"operation {name} trace event")
+        if event["op"] == "return":
+            if index != len(events) - 1 or "value" not in event:
+                fail(f"operation {name} has an invalid trace terminator")
+            terminals += 1
+    if terminals != 1 or trace["terminal_value"] != events[-1]["value"]:
+        fail(f"operation {name} trace terminal value is not exact")
+    json_tree(trace["terminal_value"], f"operation {name} terminal value")
+    obligation = exact_keys(operation["equivalence_obligation"], EQUIVALENCE_KEYS,
+                            f"operation {name} equivalence obligation")
+    if (not isinstance(obligation["effect_commitment_u32"], int)
+            or not 0 <= obligation["effect_commitment_u32"] <= 0xFFFFFFFF
+            or not isinstance(obligation["result"], str) or not obligation["result"]):
+        fail(f"operation {name} has an invalid equivalence obligation")
+    for key in EQUIVALENCE_KEYS - {"effect_commitment_u32", "result"}:
+        hash_value(obligation[key], f"operation {name} {key}")
+    bindings = {
+        "effects_sha256": effects,
+        "native_trace_sha256": trace,
+        "precondition_sha256": trace["precondition"],
+        "postcondition_sha256": trace["postcondition"],
+    }
+    for key, value in bindings.items():
+        digest = hashlib.sha256(whole_image.canonical_bytes(value)).hexdigest()
+        if obligation[key] != digest:
+            fail(f"operation {name} {key} does not bind its trace")
+    if operation["equivalence_sha256"] != hashlib.sha256(
+            whole_image.canonical_bytes(obligation)).hexdigest():
+        fail(f"operation {name} equivalence hash does not bind its obligation")
+    return trace
 
 
 def marker(lines: Sequence[str], prefix: str) -> dict[str, str]:
@@ -211,11 +303,8 @@ def generator_operations(path: pathlib.Path) -> tuple[str, list[dict[str, Any]]]
                     "proof_template_sha256", "semantic_sha256"):
             hash_value(operation[key], f"operation {name} {key}")
         for key in ("capabilities", "effects"):
-            values = operation[key]
-            if (not isinstance(values, list) or not values
-                    or values != sorted(set(values))
-                    or not all(isinstance(value, str) and value for value in values)):
-                fail(f"operation {name} has invalid {key}")
+            strings(operation[key], f"operation {name} {key}")
+        trace_value(operation)
         ids.add(op_id)
         names.add(name)
     if operations != sorted(operations, key=lambda item: item["id"]):
@@ -223,97 +312,199 @@ def generator_operations(path: pathlib.Path) -> tuple[str, list[dict[str, Any]]]
     return whole_image.sha256_file(path), operations
 
 
-def operation_entity(
-    directory: pathlib.Path, operation: Mapping[str, Any], args: argparse.Namespace
-) -> tuple[dict[str, Any], dict[str, Any]]:
-    symbol_name = "ebpfos_koperation_native_" + "".join(
-        character if character.isalnum() else "_" for character in operation["name"]
-    )
+def operation_entities(
+    directory: pathlib.Path, operations: Sequence[Mapping[str, Any]],
+    args: argparse.Namespace,
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+    """Resolve every generated target in one entities.ndjson streaming pass."""
     vmlinux = pathlib.Path(args.vmlinux).resolve()
     extracted = pathlib.Path(args.extracted_vmlinux).resolve()
-    with whole_image.ElfImage(vmlinux, "vmlinux") as full:
-        symbols = [symbol for symbol in full.symbols
-                   if symbol["name"] == symbol_name
-                   and symbol["type"] == whole_image.STT_FUNC
-                   and symbol["section_index"] < len(full.sections)]
-        if len(symbols) != 1:
-            fail(f"generated symbol {symbol_name!r} is not unique")
-        symbol = symbols[0]
-        section = full.sections[symbol["section_index"]]
-        if not section["flags"] & whole_image.SHF_EXECINSTR or section["flags"] & whole_image.SHF_WRITE:
-            fail("generated symbol is not immutable executable text")
-        raw = full.bytes_at(section, symbol["address"], symbol["size"])
-        full_build_id = build_id(full)
-        aliases = sorted({candidate["name"] for candidate in full.symbols
-                          if candidate["type"] == whole_image.STT_FUNC
-                          and candidate["section_index"] == symbol["section_index"]
-                          and candidate["address"] == symbol["address"]
-                          and candidate["size"] == symbol["size"]})
-    with whole_image.ElfImage(extracted, "bzImage-vmlinux") as image:
-        containing = [section for section in image.executable_sections()
-                      if section["address"] <= symbol["address"]
-                      and symbol["address"] + symbol["size"]
-                      <= section["address"] + section["size"]]
-        if len(containing) != 1:
-            fail("generated symbol address is absent from extracted bzImage vmlinux")
-        extracted_raw = image.bytes_at(containing[0], symbol["address"], symbol["size"])
-        extracted_build_id = build_id(image)
-    if full_build_id != extracted_build_id or raw != extracted_raw:
-        fail("full and bzImage vmlinux generated function images differ")
-    body_size = operation["native_body_size"]
-    if (body_size > len(raw)
-            or hashlib.sha256(raw[:body_size]).hexdigest()
-            != operation["native_bytes_sha256"]):
-        fail("vmlinux semantic bytes differ from generated native IR")
-
     source_sha = whole_image.sha256_file(vmlinux)
-    entity_id = whole_image.stable_id(
-        "vmlinux", "function", section["name"], symbol["address"], symbol["size"]
-    )
-    expected = {
-        "id": entity_id, "image": "vmlinux", "source_sha256": source_sha,
-        "kind": "function", "section": section["name"],
-        "address": symbol["address"], "size": symbol["size"],
-        "sha256": whole_image.sha256_bytes(raw), "aliases": aliases,
-        "root_kinds": ["external-code"],
-        "classification": whole_image.classification(
-            whole_image.EM_X86_64, "function", ["code.execute"]),
-    }
-    entity = next((item for item in whole_image.lines(directory / "entities.ndjson")
-                   if item.get("id") == entity_id), None)
-    if entity is None or any(entity.get(key) != value for key, value in expected.items()):
-        fail("exact generated entity is absent or differs from vmlinux")
-    if entity["classification"]["proof_status"] != "equivalence-proof-required":
-        fail("generated entity is not an outstanding KOperation obligation")
+    targets: dict[str, tuple[Mapping[str, Any], dict[str, Any], bytes]] = {}
+    with (whole_image.ElfImage(vmlinux, "vmlinux") as full,
+          whole_image.ElfImage(extracted, "bzImage-vmlinux") as image):
+        full_build_id = build_id(full)
+        extracted_build_id = build_id(image)
+        if full_build_id != extracted_build_id:
+            fail("full and bzImage vmlinux GNU build ids differ")
+        symbols: dict[str, list[dict[str, Any]]] = {}
+        aliases: dict[tuple[int, int, int], list[str]] = {}
+        for symbol in full.symbols:
+            if (symbol["type"] != whole_image.STT_FUNC
+                    or symbol["section_index"] >= len(full.sections)):
+                continue
+            symbols.setdefault(symbol["name"], []).append(symbol)
+            key = (symbol["section_index"], symbol["address"], symbol["size"])
+            aliases.setdefault(key, []).append(symbol["name"])
+        extracted_sections = image.executable_sections()
+        for operation in operations:
+            symbol_name = "ebpfos_koperation_native_" + "".join(
+                character if character.isalnum() else "_"
+                for character in operation["name"]
+            )
+            matches = symbols.get(symbol_name, [])
+            if len(matches) != 1:
+                fail(f"generated symbol {symbol_name!r} is not unique")
+            symbol = matches[0]
+            section = full.sections[symbol["section_index"]]
+            if (not section["flags"] & whole_image.SHF_EXECINSTR
+                    or section["flags"] & whole_image.SHF_WRITE):
+                fail("generated symbol is not immutable executable text")
+            raw = full.bytes_at(section, symbol["address"], symbol["size"])
+            containing = [candidate for candidate in extracted_sections
+                          if candidate["address"] <= symbol["address"]
+                          and symbol["address"] + symbol["size"]
+                          <= candidate["address"] + candidate["size"]]
+            if len(containing) != 1:
+                fail("generated symbol address is absent from extracted bzImage vmlinux")
+            extracted_raw = image.bytes_at(
+                containing[0], symbol["address"], symbol["size"])
+            if raw != extracted_raw:
+                fail("full and bzImage vmlinux generated function images differ")
+            body_size = operation["native_body_size"]
+            if (body_size > len(raw)
+                    or hashlib.sha256(raw[:body_size]).hexdigest()
+                    != operation["native_bytes_sha256"]):
+                fail("vmlinux semantic bytes differ from generated native IR")
+            entity_id = whole_image.stable_id(
+                "vmlinux", "function", section["name"], symbol["address"], symbol["size"]
+            )
+            if entity_id in targets:
+                fail("multiple operations resolve to one whole-image entity")
+            key = (symbol["section_index"], symbol["address"], symbol["size"])
+            expected = {
+                "id": entity_id, "image": "vmlinux", "source_sha256": source_sha,
+                "kind": "function", "section": section["name"],
+                "address": symbol["address"], "size": symbol["size"],
+                "sha256": whole_image.sha256_bytes(raw),
+                "aliases": sorted(set(aliases[key])),
+                "root_kinds": ["external-code"],
+                "classification": whole_image.classification(
+                    whole_image.EM_X86_64, "function", ["code.execute"]),
+            }
+            targets[entity_id] = (operation, expected, extracted_raw)
+
     manifest = load(directory / "whole-image.manifest.json", "whole-image manifest")
-    return ({
-        "entity_id": entity_id,
-        "entity_sha256": expected["sha256"],
-        "source_image": "vmlinux",
-        "source_sha256": source_sha,
-        "symbol": symbol_name,
-        "section": expected["section"],
-        "address": expected["address"],
-        "size": expected["size"],
-        "classification": "koperation",
-        "inventory_proof_status": "equivalence-proof-required",
-        "proof_status": "proved",
-        "native_body_offset": 0,
-        "native_body_size": body_size,
-        "native_body_sha256": operation["native_bytes_sha256"],
-        "entities_artifact_sha256": manifest["artifacts"]["entities.ndjson"]["sha256"],
-    }, {
+    artifact = manifest["artifacts"]["entities.ndjson"]
+    path = directory / "entities.ndjson"
+    if (path.stat().st_size != artifact["bytes"]
+            or whole_image.sha256_file(path) != artifact["sha256"]):
+        fail("entities artifact differs from its inventory identity")
+    found: dict[str, dict[str, Any]] = {}
+    found_ids: set[str] = set()
+    records = 0
+    for item in whole_image.lines(path):
+        records += 1
+        entity_id = item.get("id")
+        if entity_id not in targets:
+            continue
+        if entity_id in found_ids:
+            fail("duplicate target entity in whole-image inventory")
+        operation, expected, extracted_raw = targets[entity_id]
+        if any(item.get(key) != value for key, value in expected.items()):
+            fail("exact generated entity is absent or differs from vmlinux")
+        if item["classification"]["proof_status"] != "equivalence-proof-required":
+            fail("generated entity is not an outstanding KOperation obligation")
+        found[operation["name"]] = {
+            "entity_id": entity_id, "entity_sha256": expected["sha256"],
+            "source_image": "vmlinux", "source_sha256": source_sha,
+            "symbol": "ebpfos_koperation_native_" + "".join(
+                character if character.isalnum() else "_"
+                for character in operation["name"]),
+            "section": expected["section"], "address": expected["address"],
+            "size": expected["size"], "classification": "koperation",
+            "inventory_proof_status": "equivalence-proof-required",
+            "proof_status": "proved", "native_body_offset": 0,
+            "native_body_size": operation["native_body_size"],
+            "native_body_sha256": operation["native_bytes_sha256"],
+            "full_entity_sha256": expected["sha256"],
+            "extracted_entity_sha256": whole_image.sha256_bytes(extracted_raw),
+            "entities_artifact_sha256": artifact["sha256"],
+        }
+        found_ids.add(entity_id)
+    if records != artifact["records"] or len(found) != len(targets):
+        fail("target entity set is missing, duplicated, or incompletely scanned")
+    return found, {
         "gnu_build_id": full_build_id,
         "extracted_vmlinux_sha256": whole_image.sha256_file(extracted),
-        "full_entity_sha256": expected["sha256"],
-        "extracted_entity_sha256": whole_image.sha256_bytes(extracted_raw),
-    })
+    }
+
+
+def contract_value(
+    path: pathlib.Path, operations: Mapping[str, Mapping[str, Any]],
+) -> tuple[str, dict[str, Any]]:
+    contract = exact_keys(load(path, "runtime evidence contract"), CONTRACT_KEYS,
+                          "runtime evidence contract")
+    if (contract["artifact_kind"] != "ebpfos-koperation-runtime-evidence-contract"
+            or contract["format_version"] != 1
+            or not isinstance(contract["runs"], list)
+            or not isinstance(contract["proofs"], list)
+            or not isinstance(contract["negative_evidence"], list)):
+        fail("runtime evidence contract has an invalid format")
+    runs: set[str] = set()
+    run_ids: set[str] = set()
+    for run in contract["runs"]:
+        exact_keys(run, {"id", "kind", "run_id"}, "runtime evidence run")
+        if (not isinstance(run["id"], str) or not run["id"] or run["id"] in runs
+                or not isinstance(run["run_id"], str) or not run["run_id"]
+                or run["run_id"] in run_ids
+                or run["kind"] not in {"clean", "coherent-negative"}):
+            fail("runtime evidence contract has an invalid or duplicate run")
+        runs.add(run["id"])
+        run_ids.add(run["run_id"])
+    if not runs or contract["runs"] != sorted(contract["runs"], key=lambda item: item["id"]):
+        fail("runtime evidence runs are empty or unsorted")
+    proofs: set[str] = set()
+    for proof in contract["proofs"]:
+        exact_keys(proof, {"fields", "marker", "operation", "run"},
+                   "runtime operation proof")
+        name = proof["operation"]
+        if (name not in operations or name in proofs or proof["run"] not in runs
+                or not isinstance(proof["marker"], str) or not proof["marker"]
+                or not isinstance(proof["fields"], dict) or not proof["fields"]
+                or not all(isinstance(key, str) and key
+                           and isinstance(value, str) and value
+                           for key, value in proof["fields"].items())):
+            fail("runtime operation proof is missing, duplicate, or malformed")
+        proofs.add(name)
+    if (not proofs or contract["proofs"] != sorted(
+            contract["proofs"], key=lambda item: operations[item["operation"]]["id"])):
+        fail("runtime operation proofs are empty or unsorted")
+    negatives: set[tuple[str, str]] = set()
+    referenced_runs = {proof["run"] for proof in contract["proofs"]}
+    for evidence in contract["negative_evidence"]:
+        exact_keys(evidence, {"clean_run", "fields", "kind", "marker", "operation", "run"},
+                   "runtime negative evidence")
+        identity = (evidence["operation"], evidence["run"])
+        if (evidence["operation"] not in proofs or identity in negatives
+                or evidence["run"] not in runs or evidence["clean_run"] not in runs
+                or evidence["kind"] != "pre-native-commitment-rejection"
+                or not isinstance(evidence["marker"], str) or not evidence["marker"]
+                or not isinstance(evidence["fields"], dict)
+                or not all(isinstance(key, str) and key
+                           and isinstance(value, str) and value
+                           for key, value in evidence["fields"].items())):
+            fail("runtime negative evidence is missing, duplicate, or malformed")
+        required = {
+            "clean_manifest": "1", "prepare_native_mismatch": "1",
+            "invalid_proof_fd": "1", "drift_reject_delta": "1",
+            "kernel_commitment": "REJECT", "proof_lookup": "NOT_REACHED",
+            "proof_runtime": "0", "drift_attempt_delta": "0",
+            "drift_commit_delta": "0", "transaction": "BURNED",
+        }
+        if any(evidence["fields"].get(key) != value for key, value in required.items()):
+            fail("coherent negative evidence does not fail before native execution")
+        negatives.add(identity)
+        referenced_runs.update({evidence["run"], evidence["clean_run"]})
+    if referenced_runs != runs:
+        fail("runtime evidence contract has missing or unreferenced runs")
+    return whole_image.sha256_file(path), contract
 
 
 def run_evidence(
-    directory: pathlib.Path, operation: Mapping[str, Any],
-    parent: str, kernel_commit: str, run_id: str,
-) -> dict[str, Any]:
+    results: pathlib.Path, run: Mapping[str, str], parent: str, kernel_commit: str,
+) -> tuple[dict[str, Any], list[str]]:
+    directory = results / run["run_id"]
     paths = {name: directory / name for name in
              ("status.json", "source.json", "kernel.json", "artifacts.json",
               "command.txt", "stdout.log")}
@@ -327,7 +518,7 @@ def run_evidence(
                            {"initramfs_sha256", "kernel_image_sha256"}, "image identity")
     if status != {"exit_code": 0, "reason": "", "state": "completed"}:
         fail("KVM run did not complete cleanly")
-    if source != {"repository": "ebpfos", "run_id": run_id,
+    if source != {"repository": "ebpfos", "run_id": run["run_id"],
                   "commit": parent, "dirty": False}:
         fail("KVM parent identity is stale or dirty")
     if (kernel.get("commit") != kernel_commit or kernel.get("dirty") is not False
@@ -344,55 +535,60 @@ def run_evidence(
                  paths["stdout.log"].read_text(encoding="utf-8").splitlines()]
     except (OSError, UnicodeError, ValueError) as error:
         raise ProofError(f"cannot read KVM command/stdout: {error}") from error
-    smp = command.index("-smp") if "-smp" in command else -1
-    if ("-enable-kvm" not in command or smp < 0 or smp + 1 >= len(command)
-            or command[smp + 1] != "4"
+    def option(name: str) -> str:
+        positions = [index for index, value in enumerate(command) if value == name]
+        if len(positions) != 1 or positions[0] + 1 >= len(command):
+            fail(f"run command lacks one unique {name} option")
+        return command[positions[0] + 1]
+
+    kernel_image = option("-kernel")
+    initramfs = option("-initrd")
+    append = option("-append")
+    drift = append.split().count("ebpfos.koperation_expect_coherent_drift=1")
+    try:
+        command_kernel_sha = whole_image.sha256_file(pathlib.Path(kernel_image))
+        command_initramfs_sha = whole_image.sha256_file(pathlib.Path(initramfs))
+    except OSError as error:
+        raise ProofError(f"cannot hash run command artifact: {error}") from error
+    if (command.count("-enable-kvm") != 1 or option("-cpu") != "host"
+            or option("-smp") != "4"
+            or (run["kind"] == "clean" and drift != 0)
+            or (run["kind"] == "coherent-negative" and drift != 1)
+            or command_kernel_sha.removeprefix("sha256:") != artifacts["kernel_image_sha256"]
+            or command_initramfs_sha.removeprefix("sha256:") != artifacts["initramfs_sha256"]
             or not any("Hypervisor detected: KVM" in line for line in lines)
             or not any("smp: Brought up 1 node, 4 CPUs" in line for line in lines)
             or not any(line.startswith("EBPFOS_RECOVERY_FORENSIC_PASS ") for line in lines)
             or lines.count("EBPFOS_TEST_PASS") != 1):
         fail("run lacks the real-KVM, 4-vCPU, E3, or terminal oracle")
-    fixed_markers = {
-        "EBPFOS_KOPERATION_FORGED_SHADOW_PASS": {
-            "native_attempts": "0", "transaction": "BURNED", "verifier": "ADMITTED"},
-        "EBPFOS_KOPERATION_FORGED_PROOF_PASS": {
-            "exact_expansion": "REJECT", "native_attempts": "0", "same_shape": "1",
-            "transaction": "BURNED", "verifier": "ADMITTED", "wrong_state": "1"},
-        "EBPFOS_KOPERATION_EXECUTION_PASS": {
-            "attempts": "1", "commits": "1", "native_shadow64": "EXACT",
-            "proof_exact64": "BOUND", "rejects": "2", "return_abi": "kernel-rethunk",
-            "simulator_low32": "EXACT", "transaction": "3", "verifier": "ADMITTED"},
-    }
-    for prefix, expected in fixed_markers.items():
-        if marker(lines, prefix) != expected:
-            fail(f"{prefix} differs from its exact contract")
-    passed = marker(lines, "EBPFOS_KOPERATION_PASS")
-    proof_sha = hash_value(passed.pop("proof_sha256", None), "runtime proof SHA")
-    shadow = passed.pop("shadow", "")
-    expected = {
-        "attempts": "1", "commits": "1",
-        "equivalence_sha256": operation["equivalence_sha256"],
-        "native": "EXECUTED", "native_sha256": operation["native_bytes_sha256"],
-        "native_shadow64": "EXACT", "operation": operation["name"],
-        "proof_exact64": "BOUND", "rejects": "2", "return_abi": "kernel-rethunk",
-        "semantic_sha256": operation["semantic_sha256"], "simulator": "EXECUTED",
-        "simulator_low32": "EXACT", "transaction": "3", "verifier": "ADMITTED",
-    }
-    if passed != expected or not re.fullmatch(r"[0-9a-f]{16}", shadow) or int(shadow, 16) & 0xFFF:
-        fail("KOperation success marker differs from generated/trusted state")
-    return {
-        "run_id": run_id, "parent_commit": parent, "kernel_commit": kernel_commit,
+    return ({
+        "id": run["id"], "kind": run["kind"], "run_id": run["run_id"],
+        "parent_commit": parent, "kernel_commit": kernel_commit,
         "kernel_release": kernel["release"], "real_kvm": True, "vcpus": 4,
         "status": "completed", "dirty": False,
         "kernel_image_sha256": artifacts["kernel_image_sha256"],
         "initramfs_sha256": artifacts["initramfs_sha256"],
-        "trusted_shadow": shadow, "proof_program_sha256": proof_sha,
-        "verifier_admission": "admitted", "simulator_low32": "exact",
-        "proof_exact64": "bound-by-exact-ldimm64-identity",
-        "native_shadow64": "exact", "native_attempts": 1, "commits": 1,
-        "burned_rejections": 2,
         "raw_sha256": {name: whole_image.sha256_file(path) for name, path in paths.items()},
+    }, lines)
+
+
+def marker_evidence(
+    spec: Mapping[str, Any], operation: Mapping[str, Any], lines: Sequence[str],
+) -> dict[str, Any]:
+    fields = marker(lines, spec["marker"])
+    if fields != spec["fields"]:
+        fail(f"{spec['marker']} differs from its declared evidence contract")
+    required = {
+        "operation": operation["name"],
+        "semantic_sha256": operation["semantic_sha256"],
+        "native_sha256": operation["native_bytes_sha256"],
+        "equivalence_sha256": operation["equivalence_sha256"],
+        "verifier": "ADMITTED",
     }
+    if any(fields.get(key) != value for key, value in required.items()):
+        fail("runtime proof marker differs from the generated operation")
+    hash_value(fields.get("proof_sha256"), "runtime proof SHA")
+    return {"marker": spec["marker"], "fields": fields, "run": spec["run"]}
 
 
 def build_certificate(args: argparse.Namespace) -> dict[str, Any]:
@@ -401,43 +597,81 @@ def build_certificate(args: argparse.Namespace) -> dict[str, Any]:
     manifest_dir = pathlib.Path(args.manifest_dir).resolve()
     inventory = inventory_identity(manifest_dir, args)
     generator_sha, operations = generator_operations(pathlib.Path(args.generator_certificate))
-    selected = [operation for operation in operations if operation["name"] == args.operation]
-    if len(selected) != 1:
-        fail(f"generated operation {args.operation!r} is not unique")
-    operation = selected[0]
-    entity, image_provenance = operation_entity(manifest_dir, operation, args)
-    inventory["input_provenance"].update(image_provenance)
-    evidence = run_evidence(pathlib.Path(args.run_dir), operation, parent, kernel,
-                            args.expected_run_id)
+    by_name = {operation["name"]: operation for operation in operations}
+    contract_sha, contract = contract_value(pathlib.Path(args.evidence_contract), by_name)
+    selected = [by_name[proof["operation"]] for proof in contract["proofs"]]
+    results = pathlib.Path(args.results_dir).resolve()
+    run_specs = {run["id"]: run for run in contract["runs"]}
+    run_records: dict[str, dict[str, Any]] = {}
+    run_lines: dict[str, list[str]] = {}
+    for run in contract["runs"]:
+        record, lines = run_evidence(results, run, parent, kernel)
+        run_records[run["id"]] = record
+        run_lines[run["id"]] = lines
     provenance = inventory["input_provenance"]
-    if (provenance["bzimage_sha256"].removeprefix("sha256:")
-            != evidence["kernel_image_sha256"]
-            or provenance["initramfs_sha256"].removeprefix("sha256:")
-            != evidence["initramfs_sha256"]):
-        fail("inventory artifacts differ from exact KVM run images")
+    clean_runs = [record for record in run_records.values() if record["kind"] == "clean"]
+    if not clean_runs:
+        fail("runtime evidence contract has no clean run")
+    for record in clean_runs:
+        if (provenance["bzimage_sha256"].removeprefix("sha256:")
+                != record["kernel_image_sha256"]
+                or provenance["initramfs_sha256"].removeprefix("sha256:")
+                != record["initramfs_sha256"]):
+            fail("inventory artifacts differ from exact clean KVM run images")
+    proof_runtime = []
+    for spec, operation in zip(contract["proofs"], selected, strict=True):
+        if run_specs[spec["run"]]["kind"] != "clean":
+            fail("a proved operation must reference a clean run")
+        proof_runtime.append(marker_evidence(spec, operation, run_lines[spec["run"]]))
+    negatives = []
+    for spec in contract["negative_evidence"]:
+        run = run_records[spec["run"]]
+        clean = run_records[spec["clean_run"]]
+        if (run["kind"] != "coherent-negative" or clean["kind"] != "clean"
+                or run["initramfs_sha256"] != clean["initramfs_sha256"]
+                or run["kernel_image_sha256"] == clean["kernel_image_sha256"]):
+            fail("coherent negative does not use the clean initramfs and drifted kernel")
+        fields = marker(run_lines[spec["run"]], spec["marker"])
+        if fields != spec["fields"]:
+            fail("coherent negative marker differs from its declared contract")
+        negatives.append({
+            "operation": spec["operation"], "kind": spec["kind"],
+            "run": spec["run"], "clean_run": spec["clean_run"],
+            "marker": spec["marker"], "fields": fields,
+        })
+    entities, image_provenance = operation_entities(manifest_dir, selected, args)
+    inventory["input_provenance"].update(image_provenance)
     total = inventory["counts"]["koperation"]
-    proof = {
-        "architecture": operation["architecture"],
-        "capabilities": operation["capabilities"], "effects": operation["effects"],
-        "equivalence_sha256": operation["equivalence_sha256"], "id": operation["id"],
-        "name": operation["name"], "native_body_size": operation["native_body_size"],
-        "native_bytes_sha256": operation["native_bytes_sha256"],
-        "native_source": operation["native_source"], "proof_status": "proved",
-        "proof_template_sha256": operation["proof_template_sha256"],
-        "return_abi": operation["return_abi"],
-        "semantic_sha256": operation["semantic_sha256"],
-        "entity": entity, "evidence": evidence,
-    }
+    proofs = []
+    for operation, runtime in zip(selected, proof_runtime, strict=True):
+        proofs.append({
+            "architecture": operation["architecture"],
+            "capabilities": operation["capabilities"], "effects": operation["effects"],
+            "equivalence_obligation": operation["equivalence_obligation"],
+            "equivalence_sha256": operation["equivalence_sha256"], "id": operation["id"],
+            "name": operation["name"], "native_body_size": operation["native_body_size"],
+            "native_bytes_sha256": operation["native_bytes_sha256"],
+            "native_source": operation["native_source"], "native_trace": operation["native_trace"],
+            "proof_status": "proved",
+            "proof_template_sha256": operation["proof_template_sha256"],
+            "return_abi": operation["return_abi"],
+            "semantic_sha256": operation["semantic_sha256"],
+            "entity": entities[operation["name"]], "runtime": runtime,
+        })
+    proved = len(proofs)
     return {
         "artifact_kind": "ebpfos-whole-image-koperation-certificate",
         "format_version": FORMAT_VERSION, "inventory": inventory,
-        "generator_certificate_sha256": generator_sha, "operation_proofs": [proof],
-        "counts": {"proved_operations": 1, "whole_image_koperation_entities": total,
-                   "whole_image_entity_proofs_proved": 1,
-                   "whole_image_entity_proofs_required": total - 1},
+        "generator_certificate_sha256": generator_sha,
+        "evidence_contract_sha256": contract_sha,
+        "runs": [run_records[run["id"]] for run in contract["runs"]],
+        "operation_proofs": proofs, "negative_evidence": negatives,
+        "counts": {"proved_operations": proved, "whole_image_koperation_entities": total,
+                   "whole_image_entity_proofs_proved": proved,
+                   "whole_image_entity_proofs_required": total - proved},
         "execution_proof_complete": False, "terminal_zero_donor_certificate": False,
         "boundary": {
-            "proved": "one exact generated vmlinux entity and operation on one clean real-KVM run",
+            "proved": "the listed exact generated vmlinux entities on their clean real-KVM runs",
             "unproved": "all other whole-image entity/basic-block obligations, root takeover, and donor retirement",
         },
     }
@@ -460,10 +694,18 @@ def verify_certificate(args: argparse.Namespace) -> dict[str, Any]:
     return actual
 
 
+def reject_certificates(args: argparse.Namespace) -> dict[str, Any]:
+    expected = build_certificate(args)
+    for name in args.certificate:
+        if load(pathlib.Path(name).resolve(), "mutant KOperation certificate") == expected:
+            fail(f"mutant certificate unexpectedly matches exact evidence: {name}")
+    return expected
+
+
 def evidence_arguments(parser: argparse.ArgumentParser) -> None:
-    for name in ("manifest-dir", "generator-certificate", "run-dir", "vmlinux",
-                 "bzimage", "extracted-vmlinux", "initramfs", "operation",
-                 "expected-parent", "expected-kernel", "expected-run-id"):
+    for name in ("manifest-dir", "generator-certificate", "evidence-contract",
+                 "results-dir", "vmlinux", "bzimage", "extracted-vmlinux",
+                 "initramfs", "expected-parent", "expected-kernel"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--modules-dir")
 
@@ -473,25 +715,33 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     commands = parser.add_subparsers(dest="command", required=True)
     bind = commands.add_parser("bind")
     verify = commands.add_parser("verify")
+    reject = commands.add_parser("reject")
     evidence_arguments(bind)
     evidence_arguments(verify)
+    evidence_arguments(reject)
     bind.add_argument("--output", required=True)
     verify.add_argument("--certificate", required=True)
+    reject.add_argument("--certificate", required=True, action="append")
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     try:
-        value = write_certificate(args) if args.command == "bind" else verify_certificate(args)
+        if args.command == "bind":
+            value = write_certificate(args)
+        elif args.command == "verify":
+            value = verify_certificate(args)
+        else:
+            value = reject_certificates(args)
     except (ProofError, whole_image.WholeImageError) as error:
         print(f"whole-image-proof: {error}", file=sys.stderr)
         return 2
-    proof = value["operation_proofs"][0]
     print("WHOLE_IMAGE_KOPERATION_PROOF "
-          f"operation={proof['name']} status=proved entity={proof['entity']['entity_id']} "
-          f"parent={proof['evidence']['parent_commit']} kernel={proof['evidence']['kernel_commit']} "
-          f"run={proof['evidence']['run_id']} global_execution_proof_complete=0")
+          f"operations={value['counts']['proved_operations']} "
+          f"entities={value['counts']['whole_image_entity_proofs_proved']} "
+          f"required={value['counts']['whole_image_entity_proofs_required']} "
+          f"runs={len(value['runs'])} global_execution_proof_complete=0")
     return 0
 
 
