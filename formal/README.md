@@ -536,12 +536,20 @@ ProviderSplitMutantAcceptCorruptRestore -> CorruptOrMixedRestoreIsAtomic
 ProviderSplitMutantReuseRoleInstances  -> RestoreUsesFreshRoleInstances
 ```
 
-This result is bounded safety, not a runtime result or liveness proof.  It has
-no fairness condition and does not establish that copy, drain, catch-up,
-recovery, or retirement eventually completes.  It also does not prove
-correspondence from the kernel implementation, SHA-256 record format, eBPF
-programs, locks, memory ordering, signatures, or KVM traces to these actions.
-It models a component-graph stop/start within one live boot, not host-reboot
-durability or external monotonic rollback protection.  The kernel-private
-seal/restore ABI and real fault-injected KVM cell remain gated on implementing
-and testing that correspondence.
+This result is bounded safety, not a liveness proof.  It has no fairness
+condition and does not establish that copy, drain, catch-up, recovery, or
+retirement eventually completes.  The runtime `SEAL` correspondence is now
+implemented and covered by the clean KVM run
+`split-checkpoint-seal-committed-20260821a`: the admission fence drains acquired
+role calls, a full writer export and reader validation produce the canonical
+image, SHA-256 binds the record, image-then-manifest copyout precedes atomic role
+detachment, and checkpointed calls return `ESHUTDOWN`.  A faulted copyout rolls
+back to the live graph, while successful seal permits all old role BPF IDs to
+disappear without E4 resurrection.
+
+That runtime result does not prove the kernel's C memory ordering, SHA-256
+implementation, BPF verifier, or signatures correct.  The model describes a
+component-graph stop/start within one live boot, not host-reboot durability or
+external monotonic rollback protection.  `RESTORE`, invalid-record rejection,
+fresh-pair publication, and post-restore dispatch/repair remain model-only until
+their kernel-private ABI and real fault-injected KVM correspondence pass.
