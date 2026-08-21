@@ -159,6 +159,7 @@ make -C "$KERNEL" O="$OUT" x86_64_defconfig
 make -C "$KERNEL" O="$OUT" olddefconfig
 for option in \
 	CONFIG_EBPFOS=y \
+	CONFIG_EBPFOS_KOPERATION=y \
 	CONFIG_BPF_SYSCALL=y \
 	CONFIG_TMPFS=y \
 	CONFIG_DEVTMPFS=y \

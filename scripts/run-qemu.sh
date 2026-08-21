@@ -145,6 +145,18 @@ if ! grep -q EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS "$RESULT_DIR/stdout.log"; t
 	result_finish failed "$code" "streaming file replacement marker absent"
 	exit 1
 fi
+if ! grep -q 'EBPFOS_KOPERATION_PASS operation=page-table.read-cr3-root .* verifier=ADMITTED simulator=EXECUTED simulator_low32=EXACT proof_exact64=BOUND native=EXECUTED native_shadow64=EXACT .* return_abi=kernel-rethunk' "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "KOperation verifier/native differential marker absent"
+	exit 1
+fi
+if ! grep -q 'EBPFOS_KOPERATION_FORGED_SHADOW_PASS verifier=ADMITTED native_attempts=0 transaction=BURNED' "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "KOperation forged-shadow rollback marker absent"
+	exit 1
+fi
+if ! grep -q 'EBPFOS_KOPERATION_FORGED_PROOF_PASS verifier=ADMITTED same_shape=1 wrong_state=1 exact_expansion=REJECT native_attempts=0 transaction=BURNED' "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "KOperation forged-proof rollback marker absent"
+	exit 1
+fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if ! grep -q EBPFOS_SIGNED_ADMISSION_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "signed admission marker absent"

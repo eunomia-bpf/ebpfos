@@ -161,7 +161,7 @@ static int native_bpf_replacement_test(void)
 int main(void)
 {
 	int status_result, demo_result, stateful_result, native_result, file_result;
-	int verifier_result, migration_result, streaming_result;
+	int verifier_result, koperation_result, migration_result, streaming_result;
 	int refinement_result;
 	char *const clear_syscall[] = { "/bin/ebpfosctl", "clear", "0", NULL };
 #ifndef EBPFOS_SIGNED_FAULT_TEST
@@ -170,6 +170,9 @@ int main(void)
 #endif
 	char *const verifier_test[] = {
 		"/bin/ebpfos-provider-verifier-test", NULL
+	};
+	char *const koperation_test[] = {
+		"/bin/ebpfos-koperation-test", NULL
 	};
 #ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const migration_test[] = {
@@ -198,6 +201,7 @@ int main(void)
 	stateful_result = 0;
 	native_result = 0;
 	verifier_result = runv(verifier_test);
+	koperation_result = runv(koperation_test);
 	file_result = 0;
 	migration_result = 0;
 	refinement_result = 0;
@@ -209,29 +213,30 @@ int main(void)
 	stateful_result = runv(stateful_test);
 	native_result = native_bpf_replacement_test();
 	verifier_result = runv(verifier_test);
+	koperation_result = runv(koperation_test);
 	file_result = runv(file_test);
 	migration_result = runv(migration_test);
 	streaming_result = runv(streaming_test);
 	refinement_result = runv(refinement_test);
 #endif
 	if (!status_result && !demo_result && !stateful_result && !native_result &&
-	    !file_result && !verifier_result && !migration_result &&
+	    !file_result && !verifier_result && !koperation_result && !migration_result &&
 	    !streaming_result && !refinement_result)
 		puts("EBPFOS_TEST_PASS");
 	else
 		printf("EBPFOS_TEST_FAIL status=%d demo=%d stateful=%d native=%d "
-		       "file=%d verifier=%d migration=%d streaming=%d "
+		       "file=%d verifier=%d koperation=%d migration=%d streaming=%d "
 		       "refinement=%d\n",
 		       status_result,
 		       demo_result,
 		       stateful_result, native_result, file_result,
-		       verifier_result, migration_result, streaming_result,
+		       verifier_result, koperation_result, migration_result, streaming_result,
 		       refinement_result);
 	(void)runv(clear_syscall);
 	fflush(NULL);
 	sync();
 	reboot(LINUX_REBOOT_CMD_POWER_OFF);
 	return status_result || demo_result || stateful_result || native_result ||
-	       file_result || verifier_result || migration_result ||
+	       file_result || verifier_result || koperation_result || migration_result ||
 	       streaming_result || refinement_result;
 }

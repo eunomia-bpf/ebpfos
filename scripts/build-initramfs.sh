@@ -84,6 +84,11 @@ ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-I"$ROOT/kernel-module" \
 	"$ROOT/cmd/ebpfos-provider-verifier-test.c" \
 	-o "$STAGE/bin/ebpfos-provider-verifier-test"
+${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
+	-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
+	-I"$ROOT/cmd" \
+	"$ROOT/cmd/ebpfos-koperation-test.c" "$ROOT/cmd/ebpfos-sha256.c" \
+	-o "$STAGE/bin/ebpfos-koperation-test"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-I"$ROOT/kernel-module" \
 	"$ROOT/cmd/ebpfos-file-migration-test.c" "$ROOT/cmd/ebpfos-elf.c" \
