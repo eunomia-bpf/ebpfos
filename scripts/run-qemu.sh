@@ -162,6 +162,18 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		result_finish failed "$code" "split private-conversion marker absent"
 		exit 1
 	fi
+	if ! grep -q EBPFOS_SPLIT_PRIVATE_READER_PARTIAL_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "split reader-partial engagement marker absent"
+		exit 1
+	fi
+	if ! grep -q EBPFOS_SPLIT_PRIVATE_WRITER_PARTIAL_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "split writer-partial engagement marker absent"
+		exit 1
+	fi
+	if ! grep -q EBPFOS_SPLIT_PRIVATE_COPYOUT_ROLLBACK_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "split conversion copyout-rollback marker absent"
+		exit 1
+	fi
 	if ! grep -q EBPFOS_SPLIT_PAIR_SEAL_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "signed split-pair seal marker absent"
 		exit 1

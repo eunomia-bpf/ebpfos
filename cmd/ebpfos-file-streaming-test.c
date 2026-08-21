@@ -20,6 +20,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/mman.h>
 #include <sys/ptrace.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -67,6 +68,7 @@
 #define EBPFOS_FILE_SPLIT_CONVERT_F_FAIL_AFTER_WRITER_CHUNK (1U << 1)
 #define EBPFOS_SPLIT_V2_EXTENT_SIZE 2048U
 #define EBPFOS_SPLIT_V2_META_MAGIC 0x3253505346504245ULL
+#define EBPFOS_SPLIT_V2_PHASE_IMPORTING 1U
 #define EBPFOS_SPLIT_V2_PHASE_ACTIVE 2U
 #define EBPFOS_SPLIT_V2_EXTENT_DATA 1U
 
@@ -517,6 +519,8 @@ _Static_assert(E2_STAGE_END < RECORDS_PER_WRITER,
 	       "the recovery stage must contain foreground writes");
 _Static_assert(RECORD_SIZE <= EBPFOS_FILE_BPF_DATA_SIZE,
 	       "one append must fit the provider context");
+_Static_assert(EBPFOS_FILE_BPF_DATA_SIZE == 1024U,
+	       "private-conversion witness requires one exact 1-KiB chunk");
 
 static uint64_t digest_bytes(const unsigned char *bytes, size_t size)
 {
@@ -1732,6 +1736,100 @@ out:
 	free(observed);
 	return failed;
 }
+
+static int bytes_all_zero(const unsigned char *bytes, size_t size)
+{
+	size_t index;
+
+	for (index = 0; index < size; index++)
+		if (bytes[index])
+			return 0;
+	return 1;
+}
+
+static int verify_split_v2_virgin_map(int map_fd)
+{
+	union split_v2_value_oracle value;
+	uint32_t key;
+
+	for (key = 0; key < EBPFOS_SPLIT_V2_MAP_ENTRIES; key++) {
+		if (ebpfos_map_lookup(map_fd, &key, &value)) {
+			perror("lookup split-v2 virgin raw value");
+			return -1;
+		}
+		if (!bytes_all_zero(value.bytes, sizeof(value.bytes))) {
+			fprintf(stderr,
+				"split-v2 target was not virgin at key=%u\n", key);
+			return -1;
+		}
+	}
+	return 0;
+}
+
+static int verify_split_v2_first_chunk(int map_fd,
+				       const unsigned char *expected,
+				       size_t expected_size,
+				       uint64_t expected_frontier)
+{
+	union split_v2_value_oracle value;
+	struct split_v2_meta_oracle meta;
+	uint32_t key = 0;
+
+	if (expected_size < EBPFOS_FILE_BPF_DATA_SIZE) {
+		errno = EINVAL;
+		return -1;
+	}
+	if (ebpfos_map_lookup(map_fd, &key, &value)) {
+		perror("lookup split-v2 partial metadata");
+		return -1;
+	}
+	meta = value.meta;
+	if (meta.magic != EBPFOS_SPLIT_V2_META_MAGIC ||
+	    meta.schema_hash != EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA ||
+	    meta.generation != 2U ||
+	    meta.last_sequence != expected_frontier ||
+	    meta.phase != EBPFOS_SPLIT_V2_PHASE_IMPORTING ||
+	    meta.logical_size || meta.import_target != expected_size ||
+	    meta.imported != EBPFOS_FILE_BPF_DATA_SIZE) {
+		fprintf(stderr,
+			"split-v2 partial metadata mismatch phase=%llu imported=%llu generation=%llu\n",
+			(unsigned long long)meta.phase,
+			(unsigned long long)meta.imported,
+			(unsigned long long)meta.generation);
+		return -1;
+	}
+	key = 1U;
+	if (ebpfos_map_lookup(map_fd, &key, &value)) {
+		perror("lookup split-v2 partial first extent");
+		return -1;
+	}
+	if (value.extent.logical_offset ||
+	    value.extent.checksum !=
+		digest_bytes(expected, EBPFOS_FILE_BPF_DATA_SIZE) ||
+	    value.extent.generation != meta.generation ||
+	    value.extent.used != EBPFOS_FILE_BPF_DATA_SIZE ||
+	    value.extent.kind != EBPFOS_SPLIT_V2_EXTENT_DATA ||
+	    memcmp(value.extent.bytes, expected, EBPFOS_FILE_BPF_DATA_SIZE) ||
+	    !bytes_all_zero(value.extent.bytes + EBPFOS_FILE_BPF_DATA_SIZE,
+			    EBPFOS_SPLIT_V2_EXTENT_SIZE -
+				EBPFOS_FILE_BPF_DATA_SIZE)) {
+		fprintf(stderr, "split-v2 partial first extent mismatch\n");
+		return -1;
+	}
+	for (key = 2U; key < EBPFOS_SPLIT_V2_MAP_ENTRIES; key++) {
+		if (ebpfos_map_lookup(map_fd, &key, &value)) {
+			perror("lookup split-v2 untouched raw value");
+			return -1;
+		}
+		if (!bytes_all_zero(value.bytes, sizeof(value.bytes))) {
+			fprintf(stderr,
+				"split-v2 partial target mutated extra key=%u\n",
+				key);
+			return -1;
+		}
+	}
+	return 0;
+}
 #endif
 
 static int read_v2_forensic(int map_fd,
@@ -1844,6 +1942,37 @@ static void private_conversion_request(
 	request->expected_graph_epoch = graph_epoch;
 	request->expected_frontier = frontier;
 	request->expected_visible_size = visible_size;
+}
+
+static int private_conversion_gate_reopened(int control, int file,
+					    uint64_t route_id,
+					    uint64_t graph_epoch,
+					    uint64_t frontier,
+					    uint64_t visible_size)
+{
+	struct ebpfos_ioc_file_split_control_experimental status = {
+		.file_fd = file,
+		.operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS,
+		.expected_route_id = route_id,
+		.expected_graph_epoch = graph_epoch,
+		.expected_reader_frontier = frontier,
+		.expected_writer_frontier = frontier,
+	};
+
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &status))
+		return -1;
+	if (status.route_id != route_id || status.graph_epoch != graph_epoch ||
+	    status.reader_frontier != frontier ||
+	    status.writer_frontier != frontier ||
+	    status.visible_size != visible_size || status.pending_sequence ||
+	    status.pending_size || status.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    status.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    status.repair_pending || status.replay_fault_armed) {
+		errno = EUCLEAN;
+		return -1;
+	}
+	return 0;
 }
 
 static void checkpoint_restore_request(
@@ -2079,6 +2208,12 @@ int main(void)
 	struct ebpfos_admitted_component converted_target_writer_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
+	struct ebpfos_admitted_component convert_copyout_reader_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component convert_copyout_writer_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
 	struct ebpfos_admitted_component restore_reader_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
@@ -2121,6 +2256,8 @@ int main(void)
 	struct ebpfos_ioc_admission_info convert_writer_fail_writer_info;
 	struct ebpfos_ioc_admission_info converted_reader_info;
 	struct ebpfos_ioc_admission_info converted_writer_info;
+	struct ebpfos_ioc_admission_info convert_copyout_reader_info;
+	struct ebpfos_ioc_admission_info convert_copyout_writer_info;
 	struct ebpfos_ioc_state_adapter_seal state_adapter_request;
 	struct ebpfos_ioc_state_adapter_info state_adapter_info = {
 		.adapter_fd = -1,
@@ -2157,6 +2294,8 @@ int main(void)
 			.reader_admission_fd = -1,
 			.writer_admission_fd = -1,
 		};
+	struct ebpfos_ioc_file_split_private_convert_experimental
+		*convert_copyout_request = MAP_FAILED;
 	struct ebpfos_ioc_admission_info restore_reader_info;
 	struct ebpfos_ioc_admission_info restore_writer_info;
 	struct ebpfos_ioc_file_split_publish_experimental split_publish = {
@@ -2199,6 +2338,7 @@ int main(void)
 	struct ebpfos_ioc_file_status split_convert_before_status;
 	struct ebpfos_ioc_file_status split_convert_reader_fail_status;
 	struct ebpfos_ioc_file_status split_convert_writer_fail_status;
+	struct ebpfos_ioc_file_status split_convert_copyout_fail_status;
 	struct ebpfos_ioc_file_status split_converted_status;
 	struct ebpfos_ioc_file_status split_checkpoint_rollback_status;
 	struct ebpfos_ioc_file_status split_checkpoint_status;
@@ -2286,6 +2426,12 @@ int main(void)
 	unsigned char target_map_sha256_after[2][EBPFOS_SHA256_SIZE];
 	unsigned char convert_source_sha256_before[2][EBPFOS_SHA256_SIZE];
 	unsigned char convert_source_sha256_after[2][EBPFOS_SHA256_SIZE];
+	unsigned char convert_reader_target_sha256_before[2][EBPFOS_SHA256_SIZE];
+	unsigned char convert_reader_target_sha256_after[2][EBPFOS_SHA256_SIZE];
+	unsigned char convert_writer_target_sha256_before[2][EBPFOS_SHA256_SIZE];
+	unsigned char convert_writer_target_sha256_after[2][EBPFOS_SHA256_SIZE];
+	unsigned char convert_copyout_target_sha256_before[2][EBPFOS_SHA256_SIZE];
+	unsigned char convert_copyout_target_sha256_after[2][EBPFOS_SHA256_SIZE];
 	unsigned char converted_target_sha256[2][EBPFOS_SHA256_SIZE];
 	unsigned char expected_alpha_sha256[EBPFOS_SHA256_SIZE];
 	size_t split_size = 0;
@@ -2303,6 +2449,7 @@ int main(void)
 	uint32_t restore_reader_map_id = 0;
 	uint32_t restore_writer_prog_id = 0;
 	uint32_t restore_writer_map_id = 0;
+	size_t convert_copyout_request_size = 0;
 #endif
 	uint64_t retired_native_reads = 0;
 	uint64_t retired_native_writes = 0;
@@ -4530,6 +4677,19 @@ int main(void)
 		perror("capture source before private conversion failpoints");
 		goto out;
 	}
+	if (map_image_sha256(target_reader_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_reader_target_sha256_before[0]) ||
+	    map_image_sha256(target_writer_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_reader_target_sha256_before[1]) ||
+	    verify_split_v2_virgin_map(target_reader_component.map_fd) ||
+	    verify_split_v2_virgin_map(target_writer_component.map_fd)) {
+		fprintf(stderr, "reader-partial targets were not virgin\n");
+		goto out;
+	}
 	private_conversion_request(
 		&convert_reader_fail, file, state_adapter.adapter_fd,
 		&target_reader_component, &target_writer_component,
@@ -4538,8 +4698,35 @@ int main(void)
 		EBPFOS_FILE_SPLIT_CONVERT_F_FAIL_AFTER_READER_CHUNK);
 	errno = 0;
 	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_PRIVATE_CONVERT_EXPERIMENTAL,
-		  &convert_reader_fail) != -1 || errno != ECANCELED ||
-	    admitted_component_status(control, &target_reader_component,
+		  &convert_reader_fail) != -1 || errno != ECANCELED) {
+		fprintf(stderr,
+			"reader-partial private conversion did not fail errno=%d\n",
+			errno);
+		goto out;
+	}
+	/* Inspect concrete target mutation before observing or closing grants. */
+	if (map_image_sha256(target_reader_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_reader_target_sha256_after[0]) ||
+	    map_image_sha256(target_writer_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_reader_target_sha256_after[1]) ||
+	    !memcmp(convert_reader_target_sha256_before[0],
+		    convert_reader_target_sha256_after[0], EBPFOS_SHA256_SIZE) ||
+	    memcmp(convert_reader_target_sha256_before[1],
+		   convert_reader_target_sha256_after[1], EBPFOS_SHA256_SIZE) ||
+	    verify_split_v2_first_chunk(target_reader_component.map_fd, observed,
+					post_retire_repair_size,
+					split_post_repaired.reader_frontier) ||
+	    verify_split_v2_virgin_map(target_writer_component.map_fd)) {
+		fprintf(stderr,
+			"reader-partial target engagement oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (admitted_component_status(control, &target_reader_component,
 				      EBPFOS_ADMISSION_BURNED, 2,
 				      &convert_reader_fail_reader_info) ||
 	    admitted_component_status(control, &target_writer_component,
@@ -4572,10 +4759,158 @@ int main(void)
 		    EBPFOS_FILE_ROUTE_ACTIVE ||
 	    !stable_route_identity(&split_convert_before_status,
 				   &split_convert_reader_fail_status) ||
+	    private_conversion_gate_reopened(
+		control, file, enroll.route_id, split_publish.graph_epoch,
+		split_post_repaired.reader_frontier, post_retire_repair_size) ||
 	    close_component_pair_and_wait_ids(&target_reader_component,
 				      &target_writer_component)) {
 		fprintf(stderr,
 			"reader-partial private conversion did not roll back exactly errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	if (ebpfos_package_seal_component(
+		admission_package, control, "split-v2-reader",
+		&convert_copyout_reader_component) ||
+	    ebpfos_package_seal_component(
+		admission_package, control, "split-v2-writer",
+		&convert_copyout_writer_component) ||
+	    admitted_component_status(control, &convert_copyout_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &convert_copyout_reader_info) ||
+	    admitted_component_status(control, &convert_copyout_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &convert_copyout_writer_info) ||
+	    map_image_sha256(convert_copyout_reader_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_copyout_target_sha256_before[0]) ||
+	    map_image_sha256(convert_copyout_writer_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_copyout_target_sha256_before[1]) ||
+	    verify_split_v2_virgin_map(convert_copyout_reader_component.map_fd) ||
+	    verify_split_v2_virgin_map(convert_copyout_writer_component.map_fd)) {
+		perror("prepare private-conversion copyout rollback");
+		goto out;
+	}
+	image_sha256(observed, post_retire_repair_size,
+		     expected_alpha_sha256);
+	{
+		long page_size = sysconf(_SC_PAGESIZE);
+		int ioctl_errno;
+		int ioctl_result;
+
+		if (page_size <= 0 ||
+		    (size_t)page_size < sizeof(*convert_copyout_request)) {
+			errno = EOVERFLOW;
+			perror("obtain conversion copyout request page");
+			goto out;
+		}
+		convert_copyout_request_size = (size_t)page_size;
+		convert_copyout_request = mmap(
+			NULL, convert_copyout_request_size, PROT_READ | PROT_WRITE,
+			MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+		if (convert_copyout_request == MAP_FAILED) {
+			perror("map conversion copyout request");
+			goto out;
+		}
+		private_conversion_request(
+			convert_copyout_request, file, state_adapter.adapter_fd,
+			&convert_copyout_reader_component,
+			&convert_copyout_writer_component, enroll.route_id,
+			split_publish.graph_epoch,
+			split_post_repaired.reader_frontier,
+			post_retire_repair_size, 0);
+		if (mprotect(convert_copyout_request,
+			     convert_copyout_request_size, PROT_READ)) {
+			perror("protect conversion copyout request read-only");
+			goto out;
+		}
+		errno = 0;
+		ioctl_result = ioctl(
+			control, EBPFOS_IOC_FILE_SPLIT_PRIVATE_CONVERT_EXPERIMENTAL,
+			convert_copyout_request);
+		ioctl_errno = errno;
+		if (munmap(convert_copyout_request,
+			   convert_copyout_request_size)) {
+			perror("unmap conversion copyout request");
+			goto out;
+		}
+		convert_copyout_request = MAP_FAILED;
+		convert_copyout_request_size = 0;
+		if (ioctl_result != -1 || ioctl_errno != EFAULT) {
+			fprintf(stderr,
+				"read-only conversion request did not fail copyout errno=%d\n",
+				ioctl_errno);
+			goto out;
+		}
+	}
+	/* Copyout failed only after both concrete target conversions completed. */
+	if (map_image_sha256(convert_copyout_reader_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_copyout_target_sha256_after[0]) ||
+	    map_image_sha256(convert_copyout_writer_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_copyout_target_sha256_after[1]) ||
+	    !memcmp(convert_copyout_target_sha256_before[0],
+		    convert_copyout_target_sha256_after[0], EBPFOS_SHA256_SIZE) ||
+	    !memcmp(convert_copyout_target_sha256_before[1],
+		    convert_copyout_target_sha256_after[1], EBPFOS_SHA256_SIZE) ||
+	    verify_split_v2_map(convert_copyout_reader_component.map_fd, observed,
+				post_retire_repair_size,
+				split_post_repaired.reader_frontier) ||
+	    verify_split_v2_map(convert_copyout_writer_component.map_fd, observed,
+				post_retire_repair_size,
+				split_post_repaired.reader_frontier)) {
+		fprintf(stderr,
+			"copyout-failed conversion engagement oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (admitted_component_status(control, &convert_copyout_reader_component,
+				      EBPFOS_ADMISSION_BURNED, 2,
+				      &convert_copyout_reader_info) ||
+	    admitted_component_status(control, &convert_copyout_writer_component,
+				      EBPFOS_ADMISSION_BURNED, 2,
+				      &convert_copyout_writer_info) ||
+	    v2_map_image_sha256(split_reader_component.map_fd,
+				convert_source_sha256_after[0]) ||
+	    v2_map_image_sha256(split_writer_component.map_fd,
+				convert_source_sha256_after[1]) ||
+	    memcmp(convert_source_sha256_before, convert_source_sha256_after,
+		   sizeof(convert_source_sha256_before)) ||
+	    file_status(control, file, &split_convert_copyout_fail_status) ||
+	    split_convert_copyout_fail_status.route_id !=
+		    split_convert_before_status.route_id ||
+	    split_convert_copyout_fail_status.provider_id !=
+		    split_convert_before_status.provider_id ||
+	    split_convert_copyout_fail_status.epoch !=
+		    split_convert_before_status.epoch ||
+	    split_convert_copyout_fail_status.active_schema_hash !=
+		    split_convert_before_status.active_schema_hash ||
+	    split_convert_copyout_fail_status.visible_size !=
+		    split_convert_before_status.visible_size ||
+	    split_convert_copyout_fail_status.last_sequence !=
+		    split_convert_before_status.last_sequence ||
+	    split_convert_copyout_fail_status.read_calls !=
+		    split_convert_before_status.read_calls ||
+	    split_convert_copyout_fail_status.write_calls !=
+		    split_convert_before_status.write_calls ||
+	    split_convert_copyout_fail_status.route_state !=
+		    EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !stable_route_identity(&split_convert_before_status,
+				   &split_convert_copyout_fail_status) ||
+	    private_conversion_gate_reopened(
+		control, file, enroll.route_id, split_publish.graph_epoch,
+		split_post_repaired.reader_frontier, post_retire_repair_size) ||
+	    close_component_pair_and_wait_ids(&convert_copyout_reader_component,
+				      &convert_copyout_writer_component)) {
+		fprintf(stderr,
+			"copyout-failed private conversion did not roll back exactly errno=%d\n",
 			errno);
 		goto out;
 	}
@@ -4595,6 +4930,21 @@ int main(void)
 		perror("prepare writer-partial private conversion");
 		goto out;
 	}
+	if (map_image_sha256(writer_fail_target_reader_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_writer_target_sha256_before[0]) ||
+	    map_image_sha256(writer_fail_target_writer_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_writer_target_sha256_before[1]) ||
+	    verify_split_v2_virgin_map(
+		writer_fail_target_reader_component.map_fd) ||
+	    verify_split_v2_virgin_map(
+		writer_fail_target_writer_component.map_fd)) {
+		fprintf(stderr, "writer-partial targets were not virgin\n");
+		goto out;
+	}
 	private_conversion_request(
 		&convert_writer_fail, file, state_adapter.adapter_fd,
 		&writer_fail_target_reader_component,
@@ -4604,8 +4954,37 @@ int main(void)
 		EBPFOS_FILE_SPLIT_CONVERT_F_FAIL_AFTER_WRITER_CHUNK);
 	errno = 0;
 	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_PRIVATE_CONVERT_EXPERIMENTAL,
-		  &convert_writer_fail) != -1 || errno != ECANCELED ||
-	    admitted_component_status(control,
+		  &convert_writer_fail) != -1 || errno != ECANCELED) {
+		fprintf(stderr,
+			"writer-partial private conversion did not fail errno=%d\n",
+			errno);
+		goto out;
+	}
+	/* Reader conversion completed; writer stopped after its first chunk. */
+	if (map_image_sha256(writer_fail_target_reader_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_writer_target_sha256_after[0]) ||
+	    map_image_sha256(writer_fail_target_writer_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     convert_writer_target_sha256_after[1]) ||
+	    !memcmp(convert_writer_target_sha256_before[0],
+		    convert_writer_target_sha256_after[0], EBPFOS_SHA256_SIZE) ||
+	    !memcmp(convert_writer_target_sha256_before[1],
+		    convert_writer_target_sha256_after[1], EBPFOS_SHA256_SIZE) ||
+	    verify_split_v2_map(writer_fail_target_reader_component.map_fd,
+				observed, post_retire_repair_size,
+				split_post_repaired.reader_frontier) ||
+	    verify_split_v2_first_chunk(writer_fail_target_writer_component.map_fd,
+					observed, post_retire_repair_size,
+					split_post_repaired.reader_frontier)) {
+		fprintf(stderr,
+			"writer-partial target engagement oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (admitted_component_status(control,
 		&writer_fail_target_reader_component, EBPFOS_ADMISSION_BURNED, 2,
 		&convert_writer_fail_reader_info) ||
 	    admitted_component_status(control,
@@ -4624,6 +5003,8 @@ int main(void)
 		    split_convert_before_status.provider_id ||
 	    split_convert_writer_fail_status.epoch !=
 		    split_convert_before_status.epoch ||
+	    split_convert_writer_fail_status.active_schema_hash !=
+		    split_convert_before_status.active_schema_hash ||
 	    split_convert_writer_fail_status.visible_size !=
 		    split_convert_before_status.visible_size ||
 	    split_convert_writer_fail_status.last_sequence !=
@@ -4636,6 +5017,9 @@ int main(void)
 		    EBPFOS_FILE_ROUTE_ACTIVE ||
 	    !stable_route_identity(&split_convert_before_status,
 				   &split_convert_writer_fail_status) ||
+	    private_conversion_gate_reopened(
+		control, file, enroll.route_id, split_publish.graph_epoch,
+		split_post_repaired.reader_frontier, post_retire_repair_size) ||
 	    close_component_pair_and_wait_ids(
 		&writer_fail_target_reader_component,
 		&writer_fail_target_writer_component)) {
@@ -4660,8 +5044,6 @@ int main(void)
 		perror("prepare successful private conversion");
 		goto out;
 	}
-	image_sha256(observed, post_retire_repair_size,
-		     expected_alpha_sha256);
 	private_conversion_request(
 		&private_conversion, file, state_adapter.adapter_fd,
 		&converted_target_reader_component,
@@ -4755,6 +5137,9 @@ int main(void)
 	    split_converted_status.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
 	    !stable_route_identity(&split_convert_before_status,
 				   &split_converted_status) ||
+	    private_conversion_gate_reopened(
+		control, file, enroll.route_id, split_publish.graph_epoch,
+		split_post_repaired.reader_frontier, post_retire_repair_size) ||
 	    close_component_pair_and_wait_ids(&converted_target_reader_component,
 				      &converted_target_writer_component)) {
 		fprintf(stderr,
@@ -5628,7 +6013,29 @@ int main(void)
 	       (unsigned long long)
 		le64toh(target_writer_info.descriptor.capability_mask));
 	if (emit_atomic_marker(
-		"EBPFOS_SPLIT_PRIVATE_CONVERT_PASS source_schema=%016llx target_schema=%016llx extents=1024->2048 bytes=%llu frontier=%llu alpha_sha256=%s reader_partial=ECANCELED writer_partial=ECANCELED burned_pairs=2 failed_ids_destroyed=8 staged_states=%u,%u staged_ids_destroyed=4 source_maps_mutated=0 graph_epoch=%llu target_epoch=%llu graph_mutated=0 published=0 adapter_state=%u\n",
+		"EBPFOS_SPLIT_PRIVATE_READER_PARTIAL_PASS reader_phase=IMPORTING reader_imported=1024 reader_extent_changed=1 writer_virgin=1 grants=BURNED,BURNED source_maps_mutated=0 graph_epoch=%llu graph_mutated=0 gate=BPF_OPEN reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u user_closed_fds=1 ids_destroyed=4\n",
+		(unsigned long long)private_conversion.graph_epoch,
+		target_reader_component.prog_id, target_reader_component.map_id,
+		target_writer_component.prog_id, target_writer_component.map_id) ||
+	    emit_atomic_marker(
+		"EBPFOS_SPLIT_PRIVATE_WRITER_PARTIAL_PASS reader_alpha_exact=1 writer_phase=IMPORTING writer_imported=1024 writer_extent_changed=1 grants=BURNED,BURNED source_maps_mutated=0 graph_epoch=%llu graph_mutated=0 gate=BPF_OPEN reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u user_closed_fds=1 ids_destroyed=4\n",
+		(unsigned long long)private_conversion.graph_epoch,
+		writer_fail_target_reader_component.prog_id,
+		writer_fail_target_reader_component.map_id,
+		writer_fail_target_writer_component.prog_id,
+		writer_fail_target_writer_component.map_id) ||
+	    emit_atomic_marker(
+		"EBPFOS_SPLIT_PRIVATE_COPYOUT_ROLLBACK_PASS request=PROT_READ result=EFAULT targets_alpha_exact=1 grants=BURNED,BURNED source_maps_mutated=0 graph_epoch=%llu graph_mutated=0 gate=BPF_OPEN reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u user_closed_fds=1 ids_destroyed=4\n",
+		(unsigned long long)private_conversion.graph_epoch,
+		convert_copyout_reader_component.prog_id,
+		convert_copyout_reader_component.map_id,
+		convert_copyout_writer_component.prog_id,
+		convert_copyout_writer_component.map_id)) {
+		perror("emit atomic private-conversion rollback markers");
+		goto out;
+	}
+	if (emit_atomic_marker(
+		"EBPFOS_SPLIT_PRIVATE_CONVERT_PASS source_schema=%016llx target_schema=%016llx extents=1024->2048 bytes=%llu frontier=%llu alpha_sha256=%s partial_witnesses=2 copyout=EFAULT burned_pairs=3 failed_ids_destroyed=12 staged_states=%u,%u staged_ids_destroyed=4 source_maps_mutated=0 graph_epoch=%llu target_epoch=%llu graph_mutated=0 published=0 adapter_state=%u\n",
 		(unsigned long long)private_conversion.source_schema,
 		(unsigned long long)private_conversion.target_schema,
 		(unsigned long long)private_conversion.alpha_size,
@@ -5836,6 +6243,8 @@ out:
 	if (e4_map_fd >= 0)
 		close(e4_map_fd);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (convert_copyout_request != MAP_FAILED)
+		munmap(convert_copyout_request, convert_copyout_request_size);
 	ebpfos_prepared_state_adapter_close(prepared_state_adapter);
 	ebpfos_admitted_state_adapter_close(&state_adapter);
 	ebpfos_admitted_component_close(&copyout_fail_writer_component);
@@ -5846,6 +6255,8 @@ out:
 	ebpfos_admitted_component_close(&restore_reader_component);
 	ebpfos_admitted_component_close(&converted_target_writer_component);
 	ebpfos_admitted_component_close(&converted_target_reader_component);
+	ebpfos_admitted_component_close(&convert_copyout_writer_component);
+	ebpfos_admitted_component_close(&convert_copyout_reader_component);
 	ebpfos_admitted_component_close(&writer_fail_target_writer_component);
 	ebpfos_admitted_component_close(&writer_fail_target_reader_component);
 	ebpfos_admitted_component_close(&target_writer_component);
