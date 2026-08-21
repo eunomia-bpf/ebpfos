@@ -538,18 +538,28 @@ ProviderSplitMutantReuseRoleInstances  -> RestoreUsesFreshRoleInstances
 
 This result is bounded safety, not a liveness proof.  It has no fairness
 condition and does not establish that copy, drain, catch-up, recovery, or
-retirement eventually completes.  The runtime `SEAL` correspondence is now
-implemented and covered by the clean KVM run
-`split-checkpoint-seal-committed-20260821a`: the admission fence drains acquired
-role calls, a full writer export and reader validation produce the canonical
-image, SHA-256 binds the record, image-then-manifest copyout precedes atomic role
-detachment, and checkpointed calls return `ESHUTDOWN`.  A faulted copyout rolls
-back to the live graph, while successful seal permits all old role BPF IDs to
-disappear without E4 resurrection.
+retirement eventually completes.  The runtime `SEAL` and `RESTORE`
+correspondence is covered by clean KVM runs
+`split-checkpoint-seal-committed-20260821a` and
+`split-checkpoint-restore-committed-20260821a`.  The admission fence drains
+acquired role calls; a full writer export and reader validation produce the
+canonical image; SHA-256 binds the record; and image-then-manifest copyout
+precedes atomic role detachment.  Checkpointed calls return `ESHUTDOWN` and all
+old role IDs disappear without E4 resurrection.
 
-That runtime result does not prove the kernel's C memory ordering, SHA-256
+Restore verifies the complete record before map import, atomically claims a
+fresh signed pair against the retained lineage and exact role identities,
+imports and fully validates both maps, copies the reply before publication,
+then consumes both grants and reopens the complete graph at the next epoch.
+The guest rejected five invalid/mixed inputs without changing dormant state,
+consumed the valid checkpoint once, read the complete restored image, appended,
+and recovered an injected writer-ahead fault without either E4 or native-body
+calls.  The decisive marker and exact revisions are recorded in
+`docs/tmp/provider-split-20260818/split-checkpoint-restore-result.md`.
+
+These runtime results do not prove the kernel's C memory ordering, SHA-256
 implementation, BPF verifier, or signatures correct.  The model describes a
 component-graph stop/start within one live boot, not host-reboot durability or
-external monotonic rollback protection.  `RESTORE`, invalid-record rejection,
-fresh-pair publication, and post-restore dispatch/repair remain model-only until
-their kernel-private ABI and real fault-injected KVM correspondence pass.
+external monotonic rollback protection.  Post-claim failure cleanup is not yet
+fault-injected in KVM, and restore requires the same role content digests rather
+than a signed implementation/schema upgrade.
