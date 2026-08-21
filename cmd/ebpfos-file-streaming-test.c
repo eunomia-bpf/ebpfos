@@ -6942,16 +6942,20 @@ int main(void)
 	       (unsigned long long)after.native_backing_size);
 #endif
 #ifdef EBPFOS_SIGNED_FAULT_TEST
-	printf("EBPFOS_SPLIT_PAIR_SEAL_PASS reader_grant=%llu writer_grant=%llu transition=%llu capabilities=%llu,%llu predecessor=e4 states=%u,%u\n",
-	       (unsigned long long)split_reader_component.grant_id,
-	       (unsigned long long)split_writer_component.grant_id,
-	       (unsigned long long)EBPFOS_SPLIT_TRANSITION_ID,
-	       (unsigned long long)
-		le64toh(split_reader_info.descriptor.capability_mask),
-	       (unsigned long long)
-		le64toh(split_writer_info.descriptor.capability_mask),
-	       split_reader_info.admission_state,
-	       split_writer_info.admission_state);
+	if (emit_atomic_marker(
+		"EBPFOS_SPLIT_PAIR_SEAL_PASS reader_grant=%llu writer_grant=%llu transition=%llu capabilities=%llu,%llu predecessor=e4 states=%u,%u\n",
+		(unsigned long long)split_reader_component.grant_id,
+		(unsigned long long)split_writer_component.grant_id,
+		(unsigned long long)EBPFOS_SPLIT_TRANSITION_ID,
+		(unsigned long long)
+		 le64toh(split_reader_info.descriptor.capability_mask),
+		(unsigned long long)
+		 le64toh(split_writer_info.descriptor.capability_mask),
+		split_reader_info.admission_state,
+		split_writer_info.admission_state)) {
+		perror("emit atomic split-pair seal marker");
+		goto out;
+	}
 	printf("EBPFOS_SPLIT_PAIR_PUBLISH_PASS implementation=%llu reader=%llu writer=%llu grants=%llu,%llu epoch=%llu frontier=%llu lineage_prog=%u lineage_map=%u bytes=%zu swapped=EPROTOTYPE reuse=EALREADY\n",
 	       (unsigned long long)split_publish.implementation_provider_id,
 	       (unsigned long long)split_publish.reader_provider_id,
