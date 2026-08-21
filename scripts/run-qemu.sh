@@ -19,10 +19,12 @@ VCPUS=${VCPUS:-4}
 MEMORY_MB=${MEMORY_MB:-768}
 TIMEOUT_SECONDS=${TIMEOUT_SECONDS:-300}
 TIMEOUT_KILL_AFTER_SECONDS=${TIMEOUT_KILL_AFTER_SECONDS:-10}
+EXPECT_BULK_PROOF=${EBPFOS_EXPECT_BULK_PROOF:-0}
 KERNEL_APPEND="console=ttyS0 panic=-1 init=/init"
 if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
 	KERNEL_APPEND="$KERNEL_APPEND ebpfos.koperation_expect_coherent_drift=1"
 fi
+case "$EXPECT_BULK_PROOF" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_BULK_PROOF" >&2; exit 2 ;; esac
 case "$VCPUS" in *[!0-9]*|'') echo "invalid VCPUS: $VCPUS" >&2; exit 2 ;; esac
 [ "$VCPUS" -ge 4 ] || { echo "VCPUS must be at least 4 for the recovery admission oracle" >&2; exit 2; }
 case "$MEMORY_MB" in *[!0-9]*|'') echo "invalid MEMORY_MB: $MEMORY_MB" >&2; exit 2 ;; esac
@@ -181,6 +183,32 @@ else
 	fi
 	if ! grep -q 'EBPFOS_KOPERATION_CR3_RELOAD_PASS operation=page-table.reload-cr3-root transaction=.* attempts=2 commits=2 rejects=5 verifier=ADMITTED simulator_low32=EXACT proof_exact64=BOUND effect_commitment=EXACT native_before_after64=EXACT effect=CURRENT_HARDWARE_CR3_CONTEXT_NON_GLOBAL_INVALIDATE tlb_oracle=ARCHITECTURAL_NOT_STALE_TRANSLATION linux_flush_tlb_local=NOT_CLAIMED pti_companion_asid=NOT_MODELED cr4_pcide=[01] cr4_pge=[01] cr3_noflush=0 cpu_before=\([0-9][0-9]*\) cpu_after=\1 preempt=DISABLED single_execution_point=mov-to-cr3 return_abi=kernel-rethunk' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "KOperation CR3-reload execution marker absent"
+		exit 1
+	fi
+fi
+if [ "$EXPECT_BULK_PROOF" = 1 ]; then
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_PROGRAM stable_id=sha256:[0-9a-f]{64} bpf_id=[1-9][0-9]* advance=[1-9][0-9]* proof_sha256=sha256:[0-9a-f]{64} verifier_log_sha256=sha256:[0-9a-f]{64} simulator_state_transition=EXACT preconditions=ENFORCED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "bulk verifier program evidence absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_STALE_PASS load_delta=0 expected_program_set=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "bulk stale-program rejection absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_PASS programs=[1-9][0-9]* admitted=[1-9][0-9]* encodings=[1-9][0-9]* native_executed=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* retired=[1-9][0-9]* program_set=sha256:[0-9a-f]{64} encoding_set=sha256:[0-9a-f]{64} page_claim=NOT_MADE' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "bulk verifier/native batch summary absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr16=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=ISA_TABLE_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "bulk native state oracle absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_CLOSURE_PASS semantic=sha256:[0-9a-f]{64} fragments=sha256:[0-9a-f]{64} pages=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "bulk semantic/fragment closure absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_SOURCE_PASS inventory=sha256:[0-9a-f]{64} source=sha256:[0-9a-f]{64} relocations=sha256:[0-9a-f]{64} obligation_closure=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "bulk source/relocation closure absent"
 		exit 1
 	fi
 fi

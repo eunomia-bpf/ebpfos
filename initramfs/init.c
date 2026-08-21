@@ -162,7 +162,7 @@ int main(void)
 {
 	int status_result, demo_result, stateful_result, native_result, file_result;
 	int verifier_result, koperation_result, migration_result, streaming_result;
-	int refinement_result;
+	int refinement_result, bulk_proof_result;
 	char *const clear_syscall[] = { "/bin/ebpfosctl", "clear", "0", NULL };
 #ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const stateful_test[] = { "/bin/ebpfos-stateful-test", NULL };
@@ -174,6 +174,11 @@ int main(void)
 	char *const koperation_test[] = {
 		"/bin/ebpfos-koperation-test", NULL
 	};
+#ifdef EBPFOS_BULK_PROOF_TEST
+	char *const bulk_proof_test[] = {
+		"/bin/ebpfos-bulk-proof-test", NULL
+	};
+#endif
 #ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const migration_test[] = {
 		"/bin/ebpfos-file-migration-test", NULL
@@ -219,24 +224,29 @@ int main(void)
 	streaming_result = runv(streaming_test);
 	refinement_result = runv(refinement_test);
 #endif
+#ifdef EBPFOS_BULK_PROOF_TEST
+	bulk_proof_result = runv(bulk_proof_test);
+#else
+	bulk_proof_result = 0;
+#endif
 	if (!status_result && !demo_result && !stateful_result && !native_result &&
 	    !file_result && !verifier_result && !koperation_result && !migration_result &&
-	    !streaming_result && !refinement_result)
+	    !streaming_result && !refinement_result && !bulk_proof_result)
 		puts("EBPFOS_TEST_PASS");
 	else
 		printf("EBPFOS_TEST_FAIL status=%d demo=%d stateful=%d native=%d "
 		       "file=%d verifier=%d koperation=%d migration=%d streaming=%d "
-		       "refinement=%d\n",
+		       "refinement=%d bulk_proof=%d\n",
 		       status_result,
 		       demo_result,
 		       stateful_result, native_result, file_result,
 		       verifier_result, koperation_result, migration_result, streaming_result,
-		       refinement_result);
+		       refinement_result, bulk_proof_result);
 	(void)runv(clear_syscall);
 	fflush(NULL);
 	sync();
 	reboot(LINUX_REBOOT_CMD_POWER_OFF);
 	return status_result || demo_result || stateful_result || native_result ||
 	       file_result || verifier_result || koperation_result || migration_result ||
-	       streaming_result || refinement_result;
+	       streaming_result || refinement_result || bulk_proof_result;
 }

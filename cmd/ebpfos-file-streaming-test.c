@@ -6757,7 +6757,8 @@ int main(void)
 		perror("emit atomic state-adapter seal marker");
 		goto out;
 	}
-	printf("EBPFOS_STATE_ADAPTER_TARGET_PASS target_schema=%016llx transition=%llu reader_grant=%llu writer_grant=%llu reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u layout=%ux%u swapped=EPROTOTYPE maps_mutated=0 states=%u,%u authority=%llu,%llu\n",
+	if (emit_atomic_marker(
+		"EBPFOS_STATE_ADAPTER_TARGET_PASS target_schema=%016llx transition=%llu reader_grant=%llu writer_grant=%llu reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u layout=%ux%u swapped=EPROTOTYPE maps_mutated=0 states=%u,%u authority=%llu,%llu\n",
 	       (unsigned long long)EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA,
 	       (unsigned long long)EBPFOS_STATE_ADAPTER_SPLIT_TRANSITION_ID,
 	       (unsigned long long)target_pair.reader_grant_id,
@@ -6769,7 +6770,10 @@ int main(void)
 	       (unsigned long long)
 		le64toh(target_reader_info.descriptor.capability_mask),
 	       (unsigned long long)
-		le64toh(target_writer_info.descriptor.capability_mask));
+		le64toh(target_writer_info.descriptor.capability_mask))) {
+		perror("emit atomic state-adapter target marker");
+		goto out;
+	}
 	if (emit_atomic_marker(
 		"EBPFOS_SPLIT_PRIVATE_READER_PARTIAL_PASS reader_phase=IMPORTING reader_imported=1024 reader_extent_changed=1 writer_virgin=1 grants=BURNED,BURNED source_maps_mutated=0 graph_epoch=%llu graph_mutated=0 gate=BPF_OPEN reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u user_closed_fds=1 ids_destroyed=4\n",
 		(unsigned long long)private_conversion.graph_epoch,

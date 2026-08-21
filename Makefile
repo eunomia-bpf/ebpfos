@@ -8,6 +8,9 @@ INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 WHOLE_IMAGE_OUT ?= $(ROOT)/.build/whole-image
 WHOLE_IMAGE_OBJTOOL ?= $(KERNEL_OUT)/tools/objtool/objtool
+WHOLE_IMAGE_PAGE_OUT ?= $(ROOT)/.build/whole-image-pages
+WHOLE_IMAGE_PAGE_SEMANTICS ?= $(ROOT)/tools/component-gen/x86-ebpf-semantics.json
+WHOLE_IMAGE_OBJDUMP ?= /usr/bin/objdump
 TLA_TOOLS := $(ROOT)/.build/tools/tla2tools.jar
 TLA_TOOLS_URL := https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
 TLA_TOOLS_SHA256 := 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
@@ -15,7 +18,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check koperation-check whole-image-coverage whole-image-koperation-proof formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check koperation-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -74,6 +77,28 @@ whole-image-koperation-proof:
 		KOPERATION_LEGACY_CERTIFICATE="$(KOPERATION_LEGACY_CERTIFICATE)" \
 		KOPERATION_LEGACY_MANIFEST_DIR="$(KOPERATION_LEGACY_MANIFEST_DIR)" \
 		./tests/whole-image/check-koperation-proof.sh
+
+whole-image-page-batch:
+	@WHOLE_IMAGE_OUT="$(WHOLE_IMAGE_OUT)" \
+		WHOLE_IMAGE_PAGE_OUT="$(WHOLE_IMAGE_PAGE_OUT)" \
+		WHOLE_IMAGE_PAGE_SEMANTICS="$(WHOLE_IMAGE_PAGE_SEMANTICS)" \
+		WHOLE_IMAGE_VMLINUX="$(KERNEL_OUT)/vmlinux" \
+		WHOLE_IMAGE_OBJDUMP="$(WHOLE_IMAGE_OBJDUMP)" \
+		./tests/whole-image/check-page-batch.sh
+
+whole-image-page-runtime-proof:
+	@WHOLE_IMAGE_OUT="$(WHOLE_IMAGE_OUT)" \
+		WHOLE_IMAGE_PAGE_OUT="$(WHOLE_IMAGE_PAGE_OUT)" \
+		WHOLE_IMAGE_PAGE_SEMANTICS="$(WHOLE_IMAGE_PAGE_SEMANTICS)" \
+		WHOLE_IMAGE_VMLINUX="$(KERNEL_OUT)/vmlinux" \
+		WHOLE_IMAGE_OBJDUMP="$(WHOLE_IMAGE_OBJDUMP)" \
+		WHOLE_IMAGE_PAGE_RESULT="$(WHOLE_IMAGE_PAGE_RESULT)" \
+		WHOLE_IMAGE_PAGE_BZIMAGE="$(WHOLE_IMAGE_PAGE_BZIMAGE)" \
+		WHOLE_IMAGE_PAGE_INITRAMFS="$(WHOLE_IMAGE_PAGE_INITRAMFS)" \
+		WHOLE_IMAGE_PAGE_EXPECTED_PARENT="$(WHOLE_IMAGE_PAGE_EXPECTED_PARENT)" \
+		WHOLE_IMAGE_PAGE_EXPECTED_KERNEL="$(WHOLE_IMAGE_PAGE_EXPECTED_KERNEL)" \
+		WHOLE_IMAGE_PAGE_CERTIFICATE="$(WHOLE_IMAGE_PAGE_CERTIFICATE)" \
+		./tests/whole-image/check-page-runtime-proof.sh
 
 formal-setup:
 	@mkdir -p "$(dir $(TLA_TOOLS))"

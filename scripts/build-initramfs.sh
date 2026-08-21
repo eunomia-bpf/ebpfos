@@ -16,6 +16,8 @@ esac
 ADMISSION_DIR="$ROOT/.build/admission/$ADMISSION_PROFILE"
 ADMISSION_PACKAGE="$ADMISSION_DIR/package"
 KOPERATION_OUT="$ROOT/.build/koperation-userspace"
+BULK_PROOF_HEADER=${EBPFOS_BULK_PROOF_HEADER:-}
+BULK_PROOF_FLAGS=
 SIGNED_STREAMING_FLAGS=
 SIGNED_STREAMING_INCLUDES=
 SIGNED_STREAMING_SOURCES=
@@ -51,6 +53,14 @@ python3 "$ROOT/kernel/scripts/ebpfos-koperation-gen.py" \
 	--assembly "$KOPERATION_OUT/kernel-generated.S" \
 	--certificate "$KOPERATION_OUT/certificate.json" \
 	--userspace-header "$KOPERATION_OUT/koperation-commitments.h"
+if [ -n "$BULK_PROOF_HEADER" ]; then
+	case "$BULK_PROOF_HEADER" in /*) ;; *) BULK_PROOF_HEADER="$ROOT/$BULK_PROOF_HEADER" ;; esac
+	if [ ! -f "$BULK_PROOF_HEADER" ] || [ -L "$BULK_PROOF_HEADER" ]; then
+		echo "missing or unsafe generated bulk proof header: $BULK_PROOF_HEADER" >&2
+		exit 2
+	fi
+	BULK_PROOF_FLAGS=-DEBPFOS_BULK_PROOF_TEST
+fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if [ ! -d "$ADMISSION_PACKAGE" ] || [ -L "$ADMISSION_PACKAGE" ]; then
 		echo "missing or unsafe fault-test admission package: $ADMISSION_PACKAGE" >&2
@@ -74,7 +84,7 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	SIGNED_STREAMING_INCLUDES="-I$ROOT/kernel/include/uapi"
 	SIGNED_STREAMING_SOURCES="$ROOT/cmd/ebpfos-package.c $ROOT/cmd/ebpfos-json.c $ROOT/cmd/ebpfos-sha256.c"
 fi
-${CC:-cc} -static -Os -s $SIGNED_STREAMING_FLAGS \
+${CC:-cc} -static -Os -s $SIGNED_STREAMING_FLAGS $BULK_PROOF_FLAGS \
 	"$ROOT/initramfs/init.c" -o "$STAGE/init"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" "$ROOT/cmd/ebpfosctl.c" -o "$STAGE/bin/ebpfosctl"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" \
@@ -97,6 +107,13 @@ ${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
 	-I"$ROOT/cmd" -I"$KOPERATION_OUT" \
 	"$ROOT/cmd/ebpfos-koperation-test.c" "$ROOT/cmd/ebpfos-sha256.c" \
 	-o "$STAGE/bin/ebpfos-koperation-test"
+if [ -n "$BULK_PROOF_HEADER" ]; then
+	${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
+		-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
+		-I"$ROOT/cmd" -I"$(dirname "$BULK_PROOF_HEADER")" \
+		"$ROOT/cmd/ebpfos-bulk-proof-test.c" "$ROOT/cmd/ebpfos-sha256.c" \
+		-o "$STAGE/bin/ebpfos-bulk-proof-test"
+fi
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-I"$ROOT/kernel-module" \
 	"$ROOT/cmd/ebpfos-file-migration-test.c" "$ROOT/cmd/ebpfos-elf.c" \
