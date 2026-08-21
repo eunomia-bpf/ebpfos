@@ -424,10 +424,10 @@ stronger results.
 only replacing one implementation behind one route.  It starts with one live
 provider carrying `read + append` authority and publishes a role-separated
 reader/writer pair under one graph epoch.  After the combined predecessor is
-retired, it can also cold-seal both roles into a dormant checkpoint and restore
-the same abstract object into fresh role instances at the next graph epoch.
-The stable object identity and application-visible append history do not
-change across either graph rewrite.
+retired, it can cold-seal both roles into a dormant v1 checkpoint and use one
+signed, digest-bound adapter to restore the same abstract object into fresh v2
+role instances at the next graph epoch.  The stable object identity and
+application-visible append history do not change across either graph rewrite.
 
 The writer is authoritative.  Its commit is the abstract append linearization
 point and atomically records one ordered delta, closes the read gate, and keeps
@@ -442,10 +442,14 @@ Cold seal closes role admission, drains every acquired role token, requires
 equal reader/writer images at one frontier, and detaches both executable role
 instances.  No provider is live and no operation can acquire the route while
 it is checkpointed.  Invalid or mixed restore records leave that closed state
-unchanged.  A valid restore consumes the checkpoint once, preserves the
-retired-predecessor witness, imports the checkpoint image into both fresh
-roles, validates them, and atomically publishes graph epoch three.  Subsequent
-append and reader-repair actions use the ordinary split protocol.
+unchanged.  Wrong adapter digests, missing adapter signatures, wrong target
+schemas, and authority-amplifying targets are independently rejected before
+either fresh map is mutated.  A valid `RestoreTransition` binds the v1 and v2
+component digests plus the adapter identity and digest, requires
+`AlphaV1(checkpoint) = AlphaV2(MuV1ToV2(checkpoint))`, consumes the checkpoint
+once, preserves the retired-predecessor witness, and atomically publishes both
+fresh roles at graph epoch three.  Subsequent append and reader-repair actions
+use the ordinary split protocol.
 
 The abstract refinement map exposes only the append history and read results.
 Candidate copying, predecessor delta replay, pair publication, graph epochs,
@@ -461,8 +465,10 @@ history, while the concrete invariants additionally enforce:
 - a closed read gate and pending syscall whenever the reader lags; and
 - no writer replay during reader recovery or predecessor use after retirement;
 - drained, provider-free, fail-closed checkpoint dormancy;
-- exact abstract-state preservation into fresh role instances; and
-- one-shot, validated restore without predecessor resurrection.
+- exact abstract-state preservation into fresh role instances;
+- one-shot, validated restore without predecessor resurrection; and
+- a signed, digest-changing schema adapter that cannot amplify authority and
+  whose invalid inputs leave both target maps pristine.
 
 Run the canonical, coverage, reachability, and premise-removal gates directly:
 
@@ -471,13 +477,13 @@ Run the canonical, coverage, reachability, and premise-removal gates directly:
 ```
 
 TLC 2.19 exhaustively checked the canonical two-write, one-call, three-epoch
-bounds on 2026-08-20.  It checked the abstract trace property and all 23
+bounds on 2026-08-21.  It checked the abstract trace property and all 28
 invariants without an error:
 
 ```text
 Model checking completed. No error has been found.
-5983 states generated, 2796 distinct states found, 0 states left on queue.
-The depth of the complete state graph search is 15.
+66531 states generated, 30500 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 20.
 ```
 
 Action coverage exercised every canonical transition.  Selected successor
@@ -489,28 +495,28 @@ counts were:
 <AcquireOld ...>: 29:68
 <CompleteOld ...>: 29:364
 <PublishPair ...>: 81:114
-<WriterCommit ...>: 152:416
-<ReaderApply ...>: 140:416
-<FaultReader ...>: 308:416
-<RecoverReaderOne ...>: 80:224
-<ReadObserve ...>: 175:464
+<WriterCommit ...>: 2260:4632
+<ReaderApply ...>: 1876:4632
+<FaultReader ...>: 3036:4632
+<RecoverReaderOne ...>: 1072:2208
 <RetireOld ...>: 252:504
-<AcquireRole ...>: 938:938
-<CompleteRole ...>: 0:1092
 <SealCheckpoint ...>: 196:196
-<RejectInvalidRestore ...>: 196:196
-<RestorePairImage ...>: 120:392
+<RejectInvalidRestore ...>: 196:3136
+<RejectTransitionInput ...>: 5880:12544
+<RestoreTransition ...>: 3840:6272
 ```
 
-Four false-invariant reachability gates reject vacuous safety.  TLC found the
+Five false-invariant reachability gates reject vacuous safety.  TLC found the
 original successful split/retirement and reader-only recovery traces after
-475/322 and 356/249 generated/distinct states.  It found a cold seal, complete
+479/326 and 356/249 generated/distinct states.  It found a cold seal, complete
 role destruction, fresh pair restore, and post-restore append/catch-up after
-1,682/985 states.  It independently reached rejection of an invalid record
+2,017/1,216 states.  It independently reached rejection of an invalid record
 with the route closed, no provider live, and state unchanged after 396/271
-states.
+states.  The fifth witness accumulated rejection of a bad adapter digest, an
+unsigned adapter, a wrong target schema, and an authority-amplifying target
+with neither target map mutated after 3,069/1,793 states.
 
-Twenty executable mutants each remove one declared premise and must fail its
+Twenty-four executable mutants each remove one declared premise and must fail its
 named semantic invariant rather than parsing, typing, or an unrelated check:
 
 ```text
@@ -534,6 +540,10 @@ ProviderSplitMutantResurrectE4         -> NoE4Resurrection
 ProviderSplitMutantPublishUnvalidatedRestore -> CorruptOrMixedRestoreIsAtomic
 ProviderSplitMutantAcceptCorruptRestore -> CorruptOrMixedRestoreIsAtomic
 ProviderSplitMutantReuseRoleInstances  -> RestoreUsesFreshRoleInstances
+ProviderSplitMutantWrongAdapterDigest  -> AdapterBindingExact
+ProviderSplitMutantUnsignedAdapter     -> AdapterBindingExact
+ProviderSplitMutantWrongTargetSchema   -> RestoreAdapterRefines
+ProviderSplitMutantRestoreAuthorityAmplification -> RestoreAuthorityConserved
 ```
 
 This result is bounded safety, not a liveness proof.  It has no fairness
@@ -560,6 +570,8 @@ calls.  The decisive marker and exact revisions are recorded in
 These runtime results do not prove the kernel's C memory ordering, SHA-256
 implementation, BPF verifier, or signatures correct.  The model describes a
 component-graph stop/start within one live boot, not host-reboot durability or
-external monotonic rollback protection.  Post-claim failure cleanup is not yet
-fault-injected in KVM, and restore requires the same role content digests rather
-than a signed implementation/schema upgrade.
+external monotonic rollback protection.  KVM now covers post-claim cleanup and
+checkpoint reuse in `split-restore-rollback-committed-20260821a`, but the
+runtime restore still requires the original role content digests.  The signed
+v1-to-v2 adapter transition is therefore a bounded model obligation, not yet an
+implementation/schema-upgrade claim.

@@ -34,7 +34,8 @@ Mutations ==
      "checkpoint_one_role_live", "restore_one_role", "reuse_checkpoint",
      "resurrect_predecessor",
      "publish_unvalidated_restore", "accept_corrupt_restore",
-     "reuse_role_instances"}
+     "reuse_role_instances", "wrong_adapter_digest", "unsigned_adapter",
+     "wrong_target_schema", "restore_authority_amplification"}
 
 ASSUME Writes # {}
 ASSUME IsFiniteSet(Writes)
@@ -53,6 +54,23 @@ Roles == {"none", "read_replica", "append_authority"}
 RoleNames == {"reader", "writer"}
 Rights == {"read", "append", "admin"}
 CheckpointIds == {"none", "checkpoint1"}
+Schemas == {"none", "split_v1", "split_v2", "wrong_schema"}
+ComponentDigests ==
+    {"none", "reader_v1", "writer_v1", "reader_v2", "writer_v2"}
+AdapterIds == {"none", "split_v1_to_v2"}
+AdapterDigests == {"none", "adapter_v1_to_v2", "wrong_adapter"}
+TransitionRejectReasons ==
+    {"record", "adapter_digest", "adapter_signature", "target_schema",
+     "authority"}
+
+EmptyConcrete == [schema |-> "none", payload |-> <<>>]
+EncodeV1(image) == [schema |-> "split_v1", payload |-> image]
+MuV1ToV2(concrete) ==
+    [schema |-> "split_v2", payload |-> concrete.payload]
+AlphaV1(concrete) ==
+    IF concrete.schema = "split_v1" THEN concrete.payload ELSE <<>>
+AlphaV2(concrete) ==
+    IF concrete.schema = "split_v2" THEN concrete.payload ELSE <<>>
 
 Prefix(s, n) == IF n = 0 THEN <<>> ELSE SubSeq(s, 1, n)
 SuffixAfter(s, n) == IF n = Len(s) THEN <<>> ELSE SubSeq(s, n + 1, Len(s))
@@ -100,10 +118,23 @@ VARIABLES
     checkpointId,
     checkpointImage,
     checkpointReaderImage,
+    checkpointConcrete,
     checkpointFrontier,
     checkpointEpoch,
+    checkpointReaderDigest,
+    checkpointWriterDigest,
     restoreGeneration,
     checkpointConsumed,
+    restoreConcrete,
+    restoredReaderDigest,
+    restoredWriterDigest,
+    adapterId,
+    adapterDigest,
+    adapterSigned,
+    adapterSourceSchema,
+    adapterTargetSchema,
+    restoreMapsMutated,
+    transitionRejects,
     splitAdmissionOpen,
     roleInflight,
     roleLive,
@@ -115,9 +146,14 @@ VARIABLES
 
 coldVars ==
     << checkpointed, checkpointId, checkpointImage, checkpointReaderImage,
-       checkpointFrontier, checkpointEpoch, restoreGeneration,
-       checkpointConsumed, splitAdmissionOpen, roleInflight, roleLive,
-       roleInstance, restoreValidated, invalidRestoreRejected >>
+       checkpointConcrete, checkpointFrontier, checkpointEpoch,
+       checkpointReaderDigest, checkpointWriterDigest, restoreGeneration,
+       checkpointConsumed, restoreConcrete, restoredReaderDigest,
+       restoredWriterDigest, adapterId, adapterDigest, adapterSigned,
+       adapterSourceSchema, adapterTargetSchema, restoreMapsMutated,
+       transitionRejects, splitAdmissionOpen, roleInflight, roleLive,
+       roleInstance,
+       restoreValidated, invalidRestoreRejected >>
 
 legacyVars ==
     << phase, graphEpoch, readEpoch, writeEpoch, readRoute, writeRoute,
@@ -138,10 +174,15 @@ vars ==
        readerFrontier, readGateOpen, writeState, oldAdmissionOpen,
        oldInflight, oldRetired, oldUseCount, oldUseAtRetire,
        readerFaultSeen, writerReplayCount, checkpointed, checkpointId,
-       checkpointImage, checkpointReaderImage, checkpointFrontier,
-       checkpointEpoch, restoreGeneration, checkpointConsumed,
+       checkpointImage, checkpointReaderImage, checkpointConcrete,
+       checkpointFrontier, checkpointEpoch, checkpointReaderDigest,
+       checkpointWriterDigest, restoreGeneration, checkpointConsumed,
+       restoreConcrete, restoredReaderDigest, restoredWriterDigest,
+       adapterId, adapterDigest, adapterSigned, adapterSourceSchema,
+       adapterTargetSchema, restoreMapsMutated, transitionRejects,
        splitAdmissionOpen, roleInflight, roleLive, roleInstance,
-       restoreValidated, invalidRestoreRejected, lastRead, readCount >>
+       restoreValidated,
+       invalidRestoreRejected, lastRead, readCount >>
 
 abstractVars == <<appHistory, lastRead, readCount>>
 
@@ -185,10 +226,23 @@ Init ==
     /\ checkpointId = "none"
     /\ checkpointImage = <<>>
     /\ checkpointReaderImage = <<>>
+    /\ checkpointConcrete = EmptyConcrete
     /\ checkpointFrontier = 0
     /\ checkpointEpoch = 0
+    /\ checkpointReaderDigest = "none"
+    /\ checkpointWriterDigest = "none"
     /\ restoreGeneration = 0
     /\ checkpointConsumed = FALSE
+    /\ restoreConcrete = EmptyConcrete
+    /\ restoredReaderDigest = "none"
+    /\ restoredWriterDigest = "none"
+    /\ adapterId = "none"
+    /\ adapterDigest = "none"
+    /\ adapterSigned = FALSE
+    /\ adapterSourceSchema = "none"
+    /\ adapterTargetSchema = "none"
+    /\ restoreMapsMutated = {}
+    /\ transitionRejects = {}
     /\ splitAdmissionOpen = FALSE
     /\ roleInflight = {}
     /\ roleLive = {}
@@ -255,8 +309,13 @@ PrepareSplit ==
            lastRead, readCount >>
     /\ UNCHANGED
         << checkpointed, checkpointId, checkpointImage,
-           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
-           restoreGeneration, checkpointConsumed, splitAdmissionOpen,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema,
+           restoreMapsMutated, transitionRejects, splitAdmissionOpen,
            roleInflight, restoreValidated, invalidRestoreRejected >>
 
 ReplaySplitDelta ==
@@ -345,8 +404,13 @@ PublishPair ==
            readCount >>
     /\ UNCHANGED
         << checkpointed, checkpointId, checkpointImage,
-           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
-           restoreGeneration, checkpointConsumed, roleInflight, roleLive,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema,
+           restoreMapsMutated, transitionRejects, roleInflight, roleLive,
            roleInstance, restoreValidated, invalidRestoreRejected >>
 
 (***************************************************************************
@@ -518,10 +582,14 @@ AcquireRole(c) ==
     /\ UNCHANGED legacyVars
     /\ UNCHANGED
         << checkpointed, checkpointId, checkpointImage,
-           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
-           restoreGeneration, checkpointConsumed, splitAdmissionOpen,
-           roleLive, roleInstance, restoreValidated,
-           invalidRestoreRejected >>
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema,
+           restoreMapsMutated, transitionRejects, splitAdmissionOpen,
+           roleLive, roleInstance, restoreValidated, invalidRestoreRejected >>
 
 CompleteRole(c) ==
     /\ c \in roleInflight
@@ -529,10 +597,14 @@ CompleteRole(c) ==
     /\ UNCHANGED legacyVars
     /\ UNCHANGED
         << checkpointed, checkpointId, checkpointImage,
-           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
-           restoreGeneration, checkpointConsumed, splitAdmissionOpen,
-           roleLive, roleInstance, restoreValidated,
-           invalidRestoreRejected >>
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema,
+           restoreMapsMutated, transitionRejects, splitAdmissionOpen,
+           roleLive, roleInstance, restoreValidated, invalidRestoreRejected >>
 
 (***************************************************************************
  * Seal is the cold-stop linearization point.  The canonical branch accepts *
@@ -563,9 +635,22 @@ SealCheckpoint ==
     /\ checkpointId' = "checkpoint1"
     /\ checkpointImage' = writerImage
     /\ checkpointReaderImage' = readerImage
+    /\ checkpointConcrete' = EncodeV1(writerImage)
     /\ checkpointFrontier' = writerFrontier
     /\ checkpointEpoch' = graphEpoch
+    /\ checkpointReaderDigest' = "reader_v1"
+    /\ checkpointWriterDigest' = "writer_v1"
     /\ checkpointConsumed' = FALSE
+    /\ restoreConcrete' = EmptyConcrete
+    /\ restoredReaderDigest' = "none"
+    /\ restoredWriterDigest' = "none"
+    /\ adapterId' = "none"
+    /\ adapterDigest' = "none"
+    /\ adapterSigned' = FALSE
+    /\ adapterSourceSchema' = "none"
+    /\ adapterTargetSchema' = "none"
+    /\ restoreMapsMutated' = {}
+    /\ transitionRejects' = {}
     /\ splitAdmissionOpen' = (Mutation = "reopen_checkpointed")
     /\ roleLive' =
         IF Mutation = "checkpoint_one_role_live" THEN {"writer"} ELSE {}
@@ -591,15 +676,50 @@ RejectInvalidRestore ==
     /\ ~checkpointConsumed
     /\ ~invalidRestoreRejected
     /\ invalidRestoreRejected' = TRUE
+    /\ transitionRejects' = transitionRejects \cup {"record"}
     /\ UNCHANGED legacyVars
     /\ UNCHANGED
         << checkpointed, checkpointId, checkpointImage,
-           checkpointReaderImage, checkpointFrontier, checkpointEpoch,
-           restoreGeneration, checkpointConsumed, splitAdmissionOpen,
-           roleInflight, roleLive, roleInstance, restoreValidated >>
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema,
+           restoreMapsMutated, splitAdmissionOpen, roleInflight, roleLive,
+           roleInstance, restoreValidated >>
+
+(***************************************************************************
+ * Invalid transition packages are rejected while both fresh target maps   *
+ * are still pristine.  These actions make all four correspondence checks   *
+ * independently reachable without changing the abstract object or route.   *
+ *************************************************************************)
+RejectTransitionInput(reason) ==
+    /\ reason \in {"adapter_digest", "adapter_signature", "target_schema",
+                    "authority"}
+    /\ phase = "checkpointed"
+    /\ checkpointed
+    /\ ~checkpointConsumed
+    /\ reason \notin transitionRejects
+    /\ restoreMapsMutated = {}
+    /\ transitionRejects' = transitionRejects \cup {reason}
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema,
+           restoreMapsMutated, splitAdmissionOpen, roleInflight, roleLive,
+           roleInstance, restoreValidated, invalidRestoreRejected >>
 
 RestorePairImage(restoredImage, validated, liveRoles, instances,
-                 predecessorStillRetired) ==
+                 predecessorStillRetired, concreteImage, readerDigest,
+                 writerDigest, selectedAdapterId, selectedAdapterDigest,
+                 selectedAdapterSigned, sourceSchema, targetSchema,
+                 restoredReaderRights, restoredWriterRights) ==
     /\ phase = "checkpointed"
     /\ checkpointed
     /\ checkpointId = "checkpoint1"
@@ -614,6 +734,8 @@ RestorePairImage(restoredImage, validated, liveRoles, instances,
     /\ readRoute' = "reader"
     /\ writeRoute' = "writer"
     /\ pairPublished' = TRUE
+    /\ readerRights' = restoredReaderRights
+    /\ writerRights' = restoredWriterRights
     /\ readerImage' = restoredImage
     /\ writerImage' = restoredImage
     /\ splitBase' = checkpointImage
@@ -628,6 +750,15 @@ RestorePairImage(restoredImage, validated, liveRoles, instances,
     /\ checkpointed' = FALSE
     /\ restoreGeneration' = 1
     /\ checkpointConsumed' = TRUE
+    /\ restoreConcrete' = concreteImage
+    /\ restoredReaderDigest' = readerDigest
+    /\ restoredWriterDigest' = writerDigest
+    /\ adapterId' = selectedAdapterId
+    /\ adapterDigest' = selectedAdapterDigest
+    /\ adapterSigned' = selectedAdapterSigned
+    /\ adapterSourceSchema' = sourceSchema
+    /\ adapterTargetSchema' = targetSchema
+    /\ restoreMapsMutated' = RoleNames
     /\ splitAdmissionOpen' = TRUE
     /\ roleInflight' = {}
     /\ roleLive' = liveRoles
@@ -636,27 +767,62 @@ RestorePairImage(restoredImage, validated, liveRoles, instances,
     /\ invalidRestoreRejected' = FALSE
     /\ UNCHANGED
         << pairSigned, predecessorValid, readerObject, writerObject,
-           readerRole, writerRole, readerRights, writerRights, combinedImage,
+           readerRole, writerRole, combinedImage,
            appHistory, writeState, oldAdmissionOpen, oldInflight,
            oldUseCount, oldUseAtRetire, readerFaultSeen, writerReplayCount,
            checkpointId, checkpointImage, checkpointReaderImage,
-           checkpointFrontier, checkpointEpoch, lastRead, readCount >>
+           checkpointConcrete, checkpointFrontier, checkpointEpoch,
+           checkpointReaderDigest, checkpointWriterDigest, transitionRejects,
+           lastRead, readCount >>
 
-RestorePair ==
-    RestorePairImage(
-        checkpointImage,
+RestoreTargetConcrete ==
+    IF Mutation = "wrong_target_schema"
+      THEN [schema |-> "wrong_schema", payload |-> checkpointImage]
+      ELSE MuV1ToV2(checkpointConcrete)
+
+RestoreAdapterDigest ==
+    IF Mutation = "wrong_adapter_digest"
+      THEN "wrong_adapter" ELSE "adapter_v1_to_v2"
+
+RestoreAdapterSigned == Mutation # "unsigned_adapter"
+
+RestoreReaderRights ==
+    IF Mutation = "restore_authority_amplification"
+      THEN {"read", "admin"} ELSE {"read"}
+
+RestoreTransition ==
+    /\ \/ RestoreAdapterDigest = "adapter_v1_to_v2"
+       \/ Mutation = "wrong_adapter_digest"
+    /\ \/ RestoreAdapterSigned
+       \/ Mutation = "unsigned_adapter"
+    /\ \/ /\ RestoreTargetConcrete = MuV1ToV2(checkpointConcrete)
+           /\ AlphaV1(checkpointConcrete) = AlphaV2(RestoreTargetConcrete)
+       \/ Mutation = "wrong_target_schema"
+    /\ \/ RestoreReaderRights \cup {"append"} \subseteq {"read", "append"}
+       \/ Mutation = "restore_authority_amplification"
+    /\ RestorePairImage(
+        AlphaV2(RestoreTargetConcrete),
         Mutation # "publish_unvalidated_restore",
         IF Mutation = "restore_one_role" THEN {"reader"} ELSE RoleNames,
         IF Mutation = "reuse_role_instances"
           THEN roleInstance ELSE [r \in RoleNames |-> 2],
-        Mutation # "resurrect_predecessor")
+        Mutation # "resurrect_predecessor",
+        RestoreTargetConcrete, "reader_v2", "writer_v2",
+        "split_v1_to_v2", RestoreAdapterDigest, RestoreAdapterSigned,
+        checkpointConcrete.schema, RestoreTargetConcrete.schema,
+        RestoreReaderRights, {"append"})
 
 AcceptCorruptRestoreMutant ==
     /\ Mutation = "accept_corrupt_restore"
     /\ Len(checkpointImage) > 0
     /\ RestorePairImage(
         Prefix(checkpointImage, Len(checkpointImage) - 1),
-        FALSE, RoleNames, [r \in RoleNames |-> 2], TRUE)
+        FALSE, RoleNames, [r \in RoleNames |-> 2], TRUE,
+        [schema |-> "split_v2",
+         payload |-> Prefix(checkpointImage, Len(checkpointImage) - 1)],
+        "reader_v2", "writer_v2", "split_v1_to_v2",
+        "adapter_v1_to_v2", TRUE, "split_v1", "split_v2", {"read"},
+        {"append"})
 
 ReuseCheckpointMutant ==
     /\ Mutation = "reuse_checkpoint"
@@ -666,9 +832,15 @@ ReuseCheckpointMutant ==
     /\ UNCHANGED legacyVars
     /\ UNCHANGED
         << checkpointId, checkpointImage, checkpointReaderImage,
-           checkpointFrontier, checkpointEpoch, restoreGeneration,
-           checkpointConsumed, splitAdmissionOpen, roleInflight, roleLive,
-           roleInstance, restoreValidated, invalidRestoreRejected >>
+           checkpointConcrete, checkpointFrontier, checkpointEpoch,
+           checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema,
+           restoreMapsMutated, transitionRejects, splitAdmissionOpen,
+           roleInflight, roleLive, roleInstance, restoreValidated,
+           invalidRestoreRejected >>
 
 Next ==
     \/ \E w \in Writes : CombinedAppend(w)
@@ -687,7 +859,10 @@ Next ==
     \/ \E c \in OldCalls : CompleteRole(c)
     \/ SealCheckpoint
     \/ RejectInvalidRestore
-    \/ RestorePair
+    \/ \E reason \in {"adapter_digest", "adapter_signature",
+                       "target_schema", "authority"} :
+          RejectTransitionInput(reason)
+    \/ RestoreTransition
     \/ AcceptCorruptRestoreMutant
     \/ ReuseCheckpointMutant
 
@@ -763,10 +938,23 @@ TypeOK ==
     /\ checkpointId \in CheckpointIds
     /\ checkpointImage \in Seq(Writes)
     /\ checkpointReaderImage \in Seq(Writes)
+    /\ checkpointConcrete \in [schema : Schemas, payload : Seq(Writes)]
     /\ checkpointFrontier \in 0..Cardinality(Writes)
     /\ checkpointEpoch \in 0..MaxEpoch
+    /\ checkpointReaderDigest \in ComponentDigests
+    /\ checkpointWriterDigest \in ComponentDigests
     /\ restoreGeneration \in 0..1
     /\ checkpointConsumed \in BOOLEAN
+    /\ restoreConcrete \in [schema : Schemas, payload : Seq(Writes)]
+    /\ restoredReaderDigest \in ComponentDigests
+    /\ restoredWriterDigest \in ComponentDigests
+    /\ adapterId \in AdapterIds
+    /\ adapterDigest \in AdapterDigests
+    /\ adapterSigned \in BOOLEAN
+    /\ adapterSourceSchema \in Schemas
+    /\ adapterTargetSchema \in Schemas
+    /\ restoreMapsMutated \subseteq RoleNames
+    /\ transitionRejects \subseteq TransitionRejectReasons
     /\ splitAdmissionOpen \in BOOLEAN
     /\ roleInflight \subseteq OldCalls
     /\ roleLive \subseteq RoleNames
@@ -922,6 +1110,7 @@ CorruptOrMixedRestoreIsAtomic ==
     /\ checkpointId # "none" =>
           /\ checkpointFrontier = Len(checkpointImage)
           /\ checkpointReaderImage = checkpointImage
+          /\ checkpointConcrete = EncodeV1(checkpointImage)
           /\ checkpointEpoch = 2
     /\ invalidRestoreRejected =>
           /\ checkpointed
@@ -929,6 +1118,51 @@ CorruptOrMixedRestoreIsAtomic ==
           /\ roleLive = {}
           /\ checkpointImage = appHistory
     /\ restoreGeneration = 1 => restoreValidated
+
+(***************************************************************************
+ * A schema transition binds one signed adapter and two new component       *
+ * digests to the checkpoint's concrete v1 encoding.  Mu changes that       *
+ * encoding to v2 while the two abstraction functions expose the identical  *
+ * stable object state.  The transition is a concrete graph rewrite but an   *
+ * AbstractTraceSpec stutter; publication remains its only visible step.     *
+ *************************************************************************)
+CheckpointEncodingExact ==
+    checkpointId # "none" =>
+      /\ checkpointConcrete = EncodeV1(checkpointImage)
+      /\ checkpointReaderDigest = "reader_v1"
+      /\ checkpointWriterDigest = "writer_v1"
+
+AdapterBindingExact ==
+    restoreGeneration = 1 =>
+      /\ adapterId = "split_v1_to_v2"
+      /\ adapterDigest = "adapter_v1_to_v2"
+      /\ adapterSigned
+      /\ adapterSourceSchema = checkpointConcrete.schema
+      /\ adapterSourceSchema = "split_v1"
+      /\ adapterTargetSchema = restoreConcrete.schema
+      /\ adapterTargetSchema = "split_v2"
+      /\ restoredReaderDigest = "reader_v2"
+      /\ restoredWriterDigest = "writer_v2"
+      /\ restoredReaderDigest # checkpointReaderDigest
+      /\ restoredWriterDigest # checkpointWriterDigest
+
+RestoreAdapterRefines ==
+    restoreGeneration = 1 =>
+      /\ restoreConcrete = MuV1ToV2(checkpointConcrete)
+      /\ AlphaV1(checkpointConcrete) = AlphaV2(restoreConcrete)
+      /\ splitBase = AlphaV2(restoreConcrete)
+
+RestoreAuthorityConserved ==
+    restoreGeneration = 1 =>
+      /\ readerRights = {"read"}
+      /\ writerRights = {"append"}
+      /\ (readerRights \cup writerRights) \subseteq {"read", "append"}
+
+InvalidTransitionBeforeMapMutation ==
+    /\ ~checkpointConsumed => restoreMapsMutated = {}
+    /\ checkpointConsumed => restoreMapsMutated = RoleNames
+    /\ transitionRejects \subseteq TransitionRejectReasons
+    /\ checkpointed => restoreMapsMutated = {}
 
 (***************************************************************************
  * Deliberately false invariants used as positive reachability witnesses.   *
@@ -960,6 +1194,14 @@ NoCheckpointRestoreWitness ==
       /\ checkpointConsumed
       /\ restoreGeneration = 1
       /\ graphEpoch = 3
+      /\ adapterId = "split_v1_to_v2"
+      /\ adapterDigest = "adapter_v1_to_v2"
+      /\ adapterSigned
+      /\ adapterSourceSchema = "split_v1"
+      /\ adapterTargetSchema = "split_v2"
+      /\ restoredReaderDigest = "reader_v2"
+      /\ restoredWriterDigest = "writer_v2"
+      /\ AlphaV1(checkpointConcrete) = AlphaV2(restoreConcrete)
       /\ roleLive = RoleNames
       /\ roleInstance = [r \in RoleNames |-> 2]
       /\ checkpointFrontier >= 1
@@ -974,6 +1216,16 @@ NoRejectedRestoreWitness ==
       /\ invalidRestoreRejected
       /\ ~splitAdmissionOpen
       /\ roleLive = {}
+      /\ checkpointImage = appHistory)
+
+NoTransitionRejectWitness ==
+    ~(/\ phase = "checkpointed"
+      /\ checkpointed
+      /\ {"adapter_digest", "adapter_signature", "target_schema",
+           "authority"}
+            \subseteq transitionRejects
+      /\ restoreMapsMutated = {}
+      /\ ~checkpointConsumed
       /\ checkpointImage = appHistory)
 
 =============================================================================

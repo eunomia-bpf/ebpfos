@@ -44,7 +44,8 @@ run_coverage()
                   CompleteOld PublishPair WriterCommit ReaderApply \
                   FaultReader RecoverReaderOne ReadObserve RetireOld \
                   AcquireRole CompleteRole SealCheckpoint \
-                  RejectInvalidRestore RestorePairImage; do
+                  RejectInvalidRestore RejectTransitionInput \
+                  RestoreTransition; do
         grep -E "^<${action} .*: [0-9]+:[1-9][0-9]*$" "$log" >/dev/null || {
             echo "provider-split action was not exercised: $action" >&2
             exit 1
@@ -100,6 +101,10 @@ run_witness()
         NoRejectedRestoreWitness \
         "invalid_record_rejected=1 route_closed=1 providers_live=0 state_unchanged=1" \
         "$tmpdir_split"
+    require_false_witness ProviderSplitTransitionRejectWitness \
+        NoTransitionRejectWitness \
+        "bad_adapter_digest_rejected=1 unsigned_adapter_rejected=1 wrong_schema_rejected=1 authority_amplification_rejected=1 target_maps_mutated=0" \
+        "$tmpdir_split"
 
     rm -rf -- "$tmpdir_split"
     trap - EXIT HUP INT TERM
@@ -152,8 +157,12 @@ run_mutants()
     run_mutant ProviderSplitMutantPublishUnvalidatedRestore CorruptOrMixedRestoreIsAtomic "$tmpdir_split"
     run_mutant ProviderSplitMutantAcceptCorruptRestore CorruptOrMixedRestoreIsAtomic "$tmpdir_split"
     run_mutant ProviderSplitMutantReuseRoleInstances RestoreUsesFreshRoleInstances "$tmpdir_split"
+    run_mutant ProviderSplitMutantWrongAdapterDigest AdapterBindingExact "$tmpdir_split"
+    run_mutant ProviderSplitMutantUnsignedAdapter AdapterBindingExact "$tmpdir_split"
+    run_mutant ProviderSplitMutantWrongTargetSchema RestoreAdapterRefines "$tmpdir_split"
+    run_mutant ProviderSplitMutantRestoreAuthorityAmplification RestoreAuthorityConserved "$tmpdir_split"
 
-    echo "PROVIDER_SPLIT_MUTANTS_PASS all twenty removed premises were rejected"
+    echo "PROVIDER_SPLIT_MUTANTS_PASS all twenty-four removed premises were rejected"
     rm -rf -- "$tmpdir_split"
     trap - EXIT HUP INT TERM
 }

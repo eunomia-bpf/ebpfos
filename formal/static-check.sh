@@ -290,7 +290,8 @@ done
 for action in CombinedAppend PrepareSplit ReplaySplitDelta AcquireOld \
               CompleteOld PublishPair WriterCommit ReaderApply FaultReader \
               RecoverReaderOne ReadObserve RetireOld AcquireRole CompleteRole \
-              SealCheckpoint RejectInvalidRestore RestorePair; do
+              SealCheckpoint RejectInvalidRestore RejectTransitionInput \
+              RestoreTransition; do
     grep -q "^${action}" "$SPLIT_SPEC" || {
         echo "missing provider-split action: $action" >&2
         exit 1
@@ -306,6 +307,10 @@ grep -Fq 'checkpointImage = Prefix(appHistory, checkpointFrontier)' "$SPLIT_SPEC
 grep -Fq 'roleInstance = [r \in RoleNames |-> 2]' "$SPLIT_SPEC"
 grep -Fq 'checkpointConsumed =>' "$SPLIT_SPEC"
 grep -Fq 'invalidRestoreRejected =>' "$SPLIT_SPEC"
+grep -Fq 'AlphaV1(checkpointConcrete) = AlphaV2(restoreConcrete)' "$SPLIT_SPEC"
+grep -Fq 'adapterDigest = "adapter_v1_to_v2"' "$SPLIT_SPEC"
+grep -Fq 'adapterSigned' "$SPLIT_SPEC"
+grep -Fq 'restoreMapsMutated = {}' "$SPLIT_SPEC"
 if grep -Eq '(^|[^A-Za-z0-9_])(WF_|SF_)' "$SPLIT_SPEC"; then
     echo "fairness operator found in provider-split safety-only model" >&2
     exit 1
@@ -330,13 +335,18 @@ for mutant in ProviderSplitMutantPartialPublish \
               ProviderSplitMutantResurrectE4 \
               ProviderSplitMutantPublishUnvalidatedRestore \
               ProviderSplitMutantAcceptCorruptRestore \
-              ProviderSplitMutantReuseRoleInstances; do
+              ProviderSplitMutantReuseRoleInstances \
+              ProviderSplitMutantWrongAdapterDigest \
+              ProviderSplitMutantUnsignedAdapter \
+              ProviderSplitMutantWrongTargetSchema \
+              ProviderSplitMutantRestoreAuthorityAmplification; do
     test -s "$ROOT/$mutant.cfg"
 done
 test -s "$ROOT/ProviderSplitSuccessWitness.cfg"
 test -s "$ROOT/ProviderSplitRecoveryWitness.cfg"
 test -s "$ROOT/ProviderSplitCheckpointWitness.cfg"
 test -s "$ROOT/ProviderSplitRejectedRestoreWitness.cfg"
+test -s "$ROOT/ProviderSplitTransitionRejectWitness.cfg"
 
 echo "STATIC_CHECK_PASS files, configured invariants, and required actions present"
 echo "STATIC_CHECK_LIMITATION no TLA+ parsing or state-space exploration performed"
