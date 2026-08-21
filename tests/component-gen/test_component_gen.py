@@ -6,6 +6,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import shutil
 import struct
 import subprocess
@@ -739,6 +740,40 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
             self.compiler_policy,
             TRUSTED_POLICY_HASH,
         )
+
+    def test_kernel_policy_identity_constants_match_runtime_contract(self):
+        source = (ROOT / "kernel" / "kernel" / "ebpfos" / "admission.c").read_text(
+            encoding="utf-8"
+        )
+
+        def kernel_digest(name):
+            match = re.search(
+                rf"static const u8 {name}\[SHA256_DIGEST_SIZE\] = \{{(.*?)\}};",
+                source,
+                re.DOTALL,
+            )
+            self.assertIsNotNone(match, name)
+            value = bytes(
+                int(byte, 16)
+                for byte in re.findall(r"0x([0-9a-fA-F]{2})", match.group(1))
+            )
+            self.assertEqual(len(value), 32, name)
+            return value
+
+        native = self.fault_test["native_bootstrap"]
+        expected = {
+            "ebpfos_kernel_abi_sha256": self.fault_test["kernel_abi_sha256"],
+            "ebpfos_native_contract_sha256": native["contract_sha256"],
+            "ebpfos_native_interface_sha256": native["interface_sha256"],
+            "ebpfos_native_schema_sha256": native["schema_sha256"],
+            "ebpfos_native_authority_sha256": native["authority_sha256"],
+        }
+        for name, digest in expected.items():
+            self.assertEqual(
+                kernel_digest(name),
+                admission_wire.digest_bytes(digest, name),
+                name,
+            )
 
     @staticmethod
     def descriptor_fields():
