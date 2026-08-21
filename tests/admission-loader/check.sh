@@ -7,9 +7,9 @@ temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-admission-loader.XXXXXX")
 trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 
 uapi_sha256=b7511e2e53baa0d8a96d53b1c4b327c048650cd114a154757ffe127b9feead44
-compiler_policy=sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e
-production_policy=sha256:a352637f0bf86f8f498f7b699245b30f450540f278afd4bfa4b51d3b7eaaf407
-fault_policy=sha256:f269da85ec025d15aae34572182de2c00810d1248e4f4fa6141578951fac2c69
+compiler_policy=sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb
+production_policy=sha256:05528b7df3706a6ecc4c2168c01cbad8d5353e9c46ab3e482763df0b225f278a
+fault_policy=sha256:1ca7380e3f5de4cbdbf24142995b982dd0c756967ebcd9a09898a954aafd6dbc
 
 printf '%s  %s\n' "$uapi_sha256" "$root/kernel/include/uapi/linux/ebpfos.h" |
 	sha256sum -c -

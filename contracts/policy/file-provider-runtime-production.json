@@ -11,7 +11,7 @@
   },
   "compiler_policy": {
     "id": "file-provider-production",
-    "sha256": "sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e"
+    "sha256": "sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb"
   },
   "registries": {
     "domain": {"id": 1, "name": "file", "bit": 1},
@@ -46,8 +46,8 @@
   "kernel_abi_sha256": "sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
   "native_bootstrap": {
     "enabled": true,
-    "contract_sha256": "sha256:6152bc812979b8305ac32822b25c95ae477637025ec74c29f8c2ee175b2ab119",
-    "interface_sha256": "sha256:3d0babb8fb7351d8ceb433fac23fdc910fb866cbe38cb6e24065e3da4bf7b69a",
+    "contract_sha256": "sha256:5a11aa22140658dbe92245e11e53d648f93be0d2ad22be1900f2cfd056804fe2",
+    "interface_sha256": "sha256:423e5d1552d1b3a3823185481e746e8968fa3c386728f2e6bcdbccc0b2901bde",
     "schema_sha256": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999",
     "authority_sha256": "sha256:156f5fea1b3ee5dba1fa08185b309a7f5e8307d84c1fae45068cc8df8d127393"
   },

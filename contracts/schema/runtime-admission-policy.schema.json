@@ -285,7 +285,9 @@
             "recovery-e3-fault",
             "recovery-e4",
             "split-reader",
-            "split-writer"
+            "split-writer",
+            "split-v2-reader",
+            "split-v2-writer"
           ]
         },
         "predecessor": {"$ref": "#/$defs/predecessor"},

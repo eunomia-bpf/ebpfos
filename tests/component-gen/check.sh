@@ -6,7 +6,7 @@ temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-component-gen.XXXXXX")
 trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 
 export PYTHONDONTWRITEBYTECODE=1
-trusted_policy_hash='sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e'
+trusted_policy_hash='sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb'
 contract="$root/contracts/file-provider.json"
 policy="$root/contracts/policy/file-provider-admission.json"
 tool="$root/tools/component-gen/component_gen.py"
@@ -37,6 +37,7 @@ python3 "$tool" generate "$contract" \
 for artifact in \
     file-provider.file-v1.bpf.o \
     file-provider.file-v2.bpf.o \
+    file-provider.file-split-v2.bpf.o \
     file-provider.contract.h \
     file-provider.manifest.json \
     file-provider.load-check.json

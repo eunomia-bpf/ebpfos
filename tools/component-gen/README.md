@@ -21,7 +21,7 @@ separate step.
 From the repository root, using the trust anchor pinned by this test fixture:
 
 ```sh
-policy_hash=sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e
+policy_hash=sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb
 python3 tools/component-gen/component_gen.py validate \
   contracts/file-provider.json \
   --policy contracts/policy/file-provider-admission.json \

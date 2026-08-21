@@ -312,6 +312,68 @@
         "max_tail_calls": 0
       },
       "assembly_leaves": []
+    },
+    {
+      "id": 3,
+      "name": "file-split-v2",
+      "language": "c",
+      "source": "components/file/file_split_v2.bpf.c",
+      "program": {
+        "section": "syscall/ebpfos_file_split_v2",
+        "symbol": "ebpfos_file_split_v2"
+      },
+      "concrete_state": {
+        "id": "file.concrete.split.v2",
+        "version": 3,
+        "schema_hash": "sha256:3b11d4fcb82555f1d156c3870812adba3b8d4b690a8688a99ab143cc50032cb1",
+        "runtime_schema_hash": "0x303244deb5c78866",
+        "fields": [
+          {"id": 1, "name": "metadata_value", "type": {"kind": "bytes", "max_length": 2080}},
+          {"id": 2, "name": "data_extents", "type": {"kind": "bytes", "max_length": 33554432}},
+          {"id": 3, "name": "extent_size", "type": {"kind": "u32"}},
+          {"id": 4, "name": "reserved_value", "type": {"kind": "bytes", "max_length": 2080}}
+        ],
+        "invariants": [
+          "map key zero contains the 2080-byte split-v2 metadata value",
+          "keys 1 through 16384 contain checksummed 2048-byte extents",
+          "key 16385 is reserved and remains zero",
+          "active metadata logical_size equals import_target and imported"
+        ]
+      },
+      "runtime_schema_symbols": {
+        "components": "EBPFOS_FILE_SPLIT_V2_SCHEMA_HASH",
+        "linux-uapi": "EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA"
+      },
+      "maps": [
+        {
+          "id": 1,
+          "name": "state",
+          "symbol": "ebpfos_file_split_v2_state",
+          "type": "array",
+          "key_size": 4,
+          "value_size": 2080,
+          "max_entries": 16386,
+          "flags": ["user-frozen-before-attach"],
+          "source_tuple": {
+            "group": "components",
+            "key_size": "EBPFOS_FILE_SPLIT_V2_KEY_SIZE",
+            "value_size": "EBPFOS_FILE_SPLIT_V2_VALUE_SIZE",
+            "max_entries": "EBPFOS_FILE_SPLIT_V2_MAP_ENTRIES"
+          }
+        }
+      ],
+      "capabilities": ["file.append", "file.migrate", "file.read"],
+      "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+      "budgets": {
+        "max_stack_bytes": 512,
+        "max_instructions": 1000000,
+        "max_maps": 1,
+        "max_map_bytes": 34148424,
+        "max_call_bytes": 1024,
+        "max_loop_iterations": 1024,
+        "max_tail_calls": 0
+      },
+      "assembly_leaves": []
     }
   ],
   "migrations": [
@@ -333,6 +395,23 @@
       "capabilities": ["file.migrate"],
       "max_deltas": 1024,
       "max_batch": 64
+    },
+    {
+      "id": 2,
+      "from": "file-v2",
+      "to": "file-split-v2",
+      "operations": [
+        "drain_old",
+        "export_state",
+        "import_state",
+        "publish_epoch",
+        "replay_delta",
+        "rollback",
+        "validate_refinement"
+      ],
+      "capabilities": ["file.migrate"],
+      "max_deltas": 1,
+      "max_batch": 1
     }
   ],
   "source_checks": {
@@ -340,7 +419,7 @@
       {
         "id": "components",
         "include_dirs": ["components/file", "components/include"],
-        "headers": ["ebpfos_bpf.h", "file_v1.h", "file_v2.h"],
+        "headers": ["ebpfos_bpf.h", "file_split_v2.h", "file_v1.h", "file_v2.h"],
         "constants": [
           {"name": "EBPFOS_FILE_OP_READ", "value": 1},
           {"name": "EBPFOS_FILE_OP_WRITE", "value": 2},
@@ -364,7 +443,14 @@
           {"name": "EBPFOS_FILE_V2_VALUE_SIZE", "value": 1056},
           {"name": "EBPFOS_FILE_V2_MAP_ENTRIES", "value": 32770},
           {"name": "EBPFOS_FILE_V2_FORENSIC_KEY", "value": 32769},
-          {"name": "EBPFOS_FILE_V2_MAX_BYTES", "value": 33554432}
+          {"name": "EBPFOS_FILE_V2_MAX_BYTES", "value": 33554432},
+          {"name": "EBPFOS_FILE_SPLIT_V2_SCHEMA_HASH", "value": "0x303244deb5c78866"},
+          {"name": "EBPFOS_FILE_SPLIT_V2_KEY_SIZE", "value": 4},
+          {"name": "EBPFOS_FILE_SPLIT_V2_EXTENT_SIZE", "value": 2048},
+          {"name": "EBPFOS_FILE_SPLIT_V2_VALUE_SIZE", "value": 2080},
+          {"name": "EBPFOS_FILE_SPLIT_V2_MAP_ENTRIES", "value": 16386},
+          {"name": "EBPFOS_FILE_SPLIT_V2_FORENSIC_KEY", "value": 16385},
+          {"name": "EBPFOS_FILE_SPLIT_V2_MAX_BYTES", "value": 33554432}
         ],
         "layouts": [
           {"kind": "type", "name": "__u32", "size": 4, "align": 4, "fields": []},
@@ -449,7 +535,39 @@
               {"name": "reserved", "offset": 216}
             ]
           },
-          {"kind": "union", "name": "ebpfos_file_v2_value", "size": 1056, "align": 8, "fields": []}
+          {"kind": "union", "name": "ebpfos_file_v2_value", "size": 1056, "align": 8, "fields": []},
+          {
+            "kind": "struct",
+            "name": "ebpfos_file_split_v2_meta",
+            "size": 2080,
+            "align": 8,
+            "fields": [
+              {"name": "magic", "offset": 0},
+              {"name": "schema_hash", "offset": 8},
+              {"name": "generation", "offset": 16},
+              {"name": "last_sequence", "offset": 24},
+              {"name": "phase", "offset": 32},
+              {"name": "logical_size", "offset": 40},
+              {"name": "import_target", "offset": 48},
+              {"name": "imported", "offset": 56},
+              {"name": "reserved", "offset": 64}
+            ]
+          },
+          {
+            "kind": "struct",
+            "name": "ebpfos_file_split_v2_extent",
+            "size": 2080,
+            "align": 8,
+            "fields": [
+              {"name": "logical_offset", "offset": 0},
+              {"name": "checksum", "offset": 8},
+              {"name": "generation", "offset": 16},
+              {"name": "used", "offset": 24},
+              {"name": "kind", "offset": 28},
+              {"name": "bytes", "offset": 32}
+            ]
+          },
+          {"kind": "union", "name": "ebpfos_file_split_v2_value", "size": 2080, "align": 8, "fields": []}
         ]
       },
       {

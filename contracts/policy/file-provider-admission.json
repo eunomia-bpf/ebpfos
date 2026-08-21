@@ -31,8 +31,8 @@
     "include_dirs": ["components/include"]
   },
   "contract_constraints": {
-    "interface_hash": "sha256:3d0babb8fb7351d8ceb433fac23fdc910fb866cbe38cb6e24065e3da4bf7b69a",
-    "source_checks_hash": "sha256:aa15a2256adfbe4fae3c9edd73d320d3eca6ae1a2a7e96c22208938d8243874f",
+    "interface_hash": "sha256:423e5d1552d1b3a3823185481e746e8968fa3c386728f2e6bcdbccc0b2901bde",
+    "source_checks_hash": "sha256:bd9a30208d1fece14dbbe4345a3801f9641f1a45493c0051228f8865182ad2bc",
     "authority_hash": "sha256:156f5fea1b3ee5dba1fa08185b309a7f5e8307d84c1fae45068cc8df8d127393",
     "abstract_schema_hash": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999"
   },
@@ -50,12 +50,22 @@
     {
       "role": "provider-v2-source",
       "path": "components/file/file_v2.bpf.c",
-      "sha256": "sha256:5ff2f64e4185342fcd63095d9f169f2269934f6c5cb24907f2120509df50fc5e"
+      "sha256": "sha256:b89a8a83c93f03da317d826b7d123e72a1209f92d61947cd51bf5b5533af2dec"
     },
     {
       "role": "provider-v2-layout",
       "path": "components/file/file_v2.h",
-      "sha256": "sha256:6ae08e25ca18d8924fb628d513a567884b28d609e6546088ca2fb1a7a90ba48e"
+      "sha256": "sha256:c1b15dc95de6805e8e565b85695fc83b485e8ae31895ae1dde84b5e07af1b0b7"
+    },
+    {
+      "role": "provider-split-v2-source",
+      "path": "components/file/file_split_v2.bpf.c",
+      "sha256": "sha256:fc9527211de0e839e504f9b304cdcf14931e656dd650c79f6cfc2253b47254ce"
+    },
+    {
+      "role": "provider-split-v2-layout",
+      "path": "components/file/file_split_v2.h",
+      "sha256": "sha256:ffc82e6774e963ae31d89265df6cb13c9a3c43a95ab8fea902093b53f09b6d2d"
     },
     {
       "role": "component-abi",
@@ -130,6 +140,7 @@
   ],
   "source_check_origins": {
     "components": [
+      "components/file/file_split_v2.h",
       "components/file/file_v1.h",
       "components/file/file_v2.h",
       "components/include/ebpfos_bpf.h"
@@ -141,6 +152,7 @@
       "nostdinc": true,
       "defines": [],
       "dependencies": [
+        "components/file/file_split_v2.h",
         "components/file/file_v1.h",
         "components/file/file_v2.h",
         "components/include/ebpfos_bpf.h"
@@ -270,7 +282,7 @@
     },
     {
       "name": "file-v2",
-      "expected_elf_sha256": "sha256:589b659e2439686571d84d546b4da20dda88a114ad65d79bc4e696adc4e110fe",
+      "expected_elf_sha256": "sha256:33840e8c4a72b3fa490cd61a55e2040eab18417b1cad31a763b81cf45fda883d",
       "contract": {
         "id": 2,
         "name": "file-v2",
@@ -319,6 +331,75 @@
       "dependencies": [
         "components/file/file_v2.bpf.c",
         "components/file/file_v2.h",
+        "components/include/ebpfos_bpf.h"
+      ],
+      "audit": {
+        "map_type_ids": [2],
+        "allowed_helpers": [
+          {
+            "id": 1,
+            "name": "map-lookup-elem",
+            "count": 1,
+            "effects": ["map.lookup", "map.update", "state.read", "state.write"]
+          }
+        ],
+        "context_effects": ["object.read", "object.write"],
+        "derived_effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+        "max_static_instructions": 4096
+      }
+    },
+    {
+      "name": "file-split-v2",
+      "expected_elf_sha256": "sha256:b95ad29170964a618d21b58939840aef8ae0ba1f5767f1daf72ac378c1d34f8a",
+      "contract": {
+        "id": 3,
+        "name": "file-split-v2",
+        "language": "c",
+        "source": "components/file/file_split_v2.bpf.c",
+        "program": {
+          "section": "syscall/ebpfos_file_split_v2",
+          "symbol": "ebpfos_file_split_v2"
+        },
+        "schema_hash": "sha256:3b11d4fcb82555f1d156c3870812adba3b8d4b690a8688a99ab143cc50032cb1",
+        "runtime_schema_hash": "0x303244deb5c78866",
+        "runtime_schema_symbols": {
+          "components": "EBPFOS_FILE_SPLIT_V2_SCHEMA_HASH",
+          "linux-uapi": "EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA"
+        },
+        "maps": [
+          {
+            "id": 1,
+            "name": "state",
+            "symbol": "ebpfos_file_split_v2_state",
+            "type": "array",
+            "key_size": 4,
+            "value_size": 2080,
+            "max_entries": 16386,
+            "flags": ["user-frozen-before-attach"],
+            "source_tuple": {
+              "group": "components",
+              "key_size": "EBPFOS_FILE_SPLIT_V2_KEY_SIZE",
+              "value_size": "EBPFOS_FILE_SPLIT_V2_VALUE_SIZE",
+              "max_entries": "EBPFOS_FILE_SPLIT_V2_MAP_ENTRIES"
+            }
+          }
+        ],
+        "capabilities": ["file.append", "file.migrate", "file.read"],
+        "effects": ["map.lookup", "map.update", "object.read", "object.write", "state.read", "state.write"],
+        "budgets": {
+          "max_stack_bytes": 512,
+          "max_instructions": 1000000,
+          "max_maps": 1,
+          "max_map_bytes": 34148424,
+          "max_call_bytes": 1024,
+          "max_loop_iterations": 1024,
+          "max_tail_calls": 0
+        }
+      },
+      "dependencies": [
+        "components/file/file_split_v2.bpf.c",
+        "components/file/file_split_v2.h",
+        "components/file/file_v2.bpf.c",
         "components/include/ebpfos_bpf.h"
       ],
       "audit": {

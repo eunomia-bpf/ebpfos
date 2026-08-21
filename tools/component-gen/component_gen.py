@@ -135,6 +135,8 @@ PACKAGE_USE_IDS = {
     "recovery-e4": admission_wire.USE_RECOVERY_E4,
     "split-reader": admission_wire.USE_SPLIT_READER,
     "split-writer": admission_wire.USE_SPLIT_WRITER,
+    "split-v2-reader": admission_wire.USE_SPLIT_V2_READER,
+    "split-v2-writer": admission_wire.USE_SPLIT_V2_WRITER,
 }
 PACKAGE_INITIAL_MAP_HASHES = {
     "production-v1": "sha256:661f7181a036c1076b491525eca3d006c9941939fa1db2eae873bce49a990a92",
@@ -144,6 +146,8 @@ PACKAGE_INITIAL_MAP_HASHES = {
     "recovery-e4": "sha256:cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1",
     "split-reader": "sha256:cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1",
     "split-writer": "sha256:cb92f7c7ab39eea8b98311f2e5c4424fa107989f00b2ff600b908bede0f4b9e1",
+    "split-v2-reader": "sha256:2b1a52ffce745ea4130c730e5c5bf0bbb0900c372ca1357c3d47a4f7f08ab73d",
+    "split-v2-writer": "sha256:2b1a52ffce745ea4130c730e5c5bf0bbb0900c372ca1357c3d47a4f7f08ab73d",
 }
 
 STATE_ADAPTER_PROGRAM_DOMAIN = admission_wire.STATE_ADAPTER_PROGRAM_DOMAIN
@@ -2787,6 +2791,7 @@ def validate_runtime_admission_policy(
             "recovery-e2": ("compiler-provider", "file-v2"),
             "recovery-e3-fault": ("fault-test-provider", "file-v2"),
             "recovery-e4": ("compiler-provider", "file-v2"),
+            "split-v2": ("compiler-provider", "file-split-v2"),
         }
     )
     artifact_by_id: dict[str, Mapping[str, Any]] = {}
@@ -2945,9 +2950,9 @@ def validate_runtime_admission_policy(
         if capability_mask & ~capability_ceiling or effect_mask & ~effect_ceiling:
             _fail(path, "amplifies authority beyond the signed policy ceiling")
         expected_capabilities = set(provider["contract"]["capabilities"])
-        if use == "split-reader":
+        if use in {"split-reader", "split-v2-reader"}:
             expected_capabilities = {"file.read", "file.migrate"}
-        elif use == "split-writer":
+        elif use in {"split-writer", "split-v2-writer"}:
             expected_capabilities = {"file.append", "file.migrate"}
         if set(capabilities) != expected_capabilities:
             _fail(f"{path}.capabilities", "does not match the fixed use authority")
@@ -2992,7 +2997,10 @@ def validate_runtime_admission_policy(
         descriptor_by_id[identifier] = descriptor
 
     for transition_id, users in transition_users.items():
-        if len(users) > 1 and users != {"split-reader", "split-writer"}:
+        if len(users) > 1 and users not in (
+            {"split-reader", "split-writer"},
+            {"split-v2-reader", "split-v2-writer"},
+        ):
             _fail(
                 "runtime_policy.descriptors",
                 f"transition {transition_id} is duplicated outside the split pair",
@@ -3007,6 +3015,8 @@ def validate_runtime_admission_policy(
             "recovery-e4",
             "split-reader",
             "split-writer",
+            "split-v2-reader",
+            "split-v2-writer",
         }
     )
     if use_values != expected_uses or len(descriptors) != len(expected_uses):
@@ -3090,13 +3100,29 @@ def validate_runtime_admission_policy(
                 513,
                 "recovery-e4",
             ),
+            "split-v2-reader": (
+                "file-split-v2",
+                "compiler-provider",
+                6,
+                SPLIT_ADAPTER_TRANSITION_ID,
+                "split-v2",
+            ),
+            "split-v2-writer": (
+                "file-split-v2",
+                "compiler-provider",
+                7,
+                SPLIT_ADAPTER_TRANSITION_ID,
+                "split-v2",
+            ),
         }
-        e2, e3, e4, reader, writer = (
+        e2, e3, e4, reader, writer, target_reader, target_writer = (
             by_use["recovery-e2"],
             by_use["recovery-e3-fault"],
             by_use["recovery-e4"],
             by_use["split-reader"],
             by_use["split-writer"],
+            by_use["split-v2-reader"],
+            by_use["split-v2-writer"],
         )
         if e2["policy_generation"] != 1 or e2["predecessor"]["kind"] != "native-bootstrap":
             _fail("runtime_policy.descriptors", "E2 must bootstrap under test generation 1")
@@ -3122,6 +3148,19 @@ def validate_runtime_admission_policy(
                 "runtime_policy.descriptors",
                 "split pair must share the exact E4 predecessor, generation, and transition",
             )
+        if (
+            target_reader["policy_generation"] != 2
+            or target_writer["policy_generation"] != 2
+            or target_reader["predecessor"]
+            != {"kind": "descriptor", "descriptor": reader["id"]}
+            or target_writer["predecessor"]
+            != {"kind": "descriptor", "descriptor": writer["id"]}
+            or target_reader["transition_id"] != target_writer["transition_id"]
+        ):
+            _fail(
+                "runtime_policy.descriptors",
+                "split-v2 pair must name its exact source roles, generation, and transition",
+            )
         e3_artifact = artifact_by_id[e3["artifact"]]
         if e3_artifact["kind"] != "fault-test-provider":
             _fail("runtime_policy.descriptors", "E3 must bind the isolated fault artifact")
@@ -3137,7 +3176,9 @@ def validate_runtime_admission_policy(
             )
         if any(
             descriptor["map_init"]["writes"]
-            for descriptor in (e2, e4, reader, writer)
+            for descriptor in (
+                e2, e4, reader, writer, target_reader, target_writer
+            )
         ):
             _fail(
                 "runtime_policy.descriptors",

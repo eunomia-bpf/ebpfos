@@ -35,6 +35,10 @@
 #define BPF_MAP_TYPE_ARRAY_ID 2U
 #define PACKAGE_USE_SPLIT_READER 6U
 #define PACKAGE_USE_SPLIT_WRITER 7U
+#define PACKAGE_USE_SPLIT_V2_READER 8U
+#define PACKAGE_USE_SPLIT_V2_WRITER 9U
+#define PACKAGE_SPLIT_V2_VALUE_SIZE 2080U
+#define PACKAGE_SPLIT_V2_MAX_ENTRIES 16386U
 
 static const unsigned char policy_domain[] = "eBPFOS-policy-v1";
 static const unsigned char admission_domain[] = "eBPFOS-admission-v1";
@@ -987,14 +991,16 @@ static int verify_inventory(struct ebpfos_package *package)
 	static const uint32_t production_uses[] = { 1, 2 };
 	static const char *const fault_ids[] = {
 		"recovery-e2", "recovery-e3-fault", "recovery-e4",
-		"split-reader", "split-writer",
+		"split-reader", "split-writer", "split-v2-reader",
+		"split-v2-writer",
 	};
 	static const char *const fault_artifacts[] = {
 		"recovery-e2", "recovery-e3-fault", "recovery-e4",
-		"recovery-e4", "recovery-e4",
+		"recovery-e4", "recovery-e4", "split-v2", "split-v2",
 	};
 	static const uint32_t fault_uses[] = {
 		3, 4, 5, PACKAGE_USE_SPLIT_READER, PACKAGE_USE_SPLIT_WRITER,
+		PACKAGE_USE_SPLIT_V2_READER, PACKAGE_USE_SPLIT_V2_WRITER,
 	};
 	const char *const *ids;
 	const char *const *artifact_ids;
@@ -1007,8 +1013,8 @@ static int verify_inventory(struct ebpfos_package *package)
 		ids = fault_ids;
 		artifact_ids = fault_artifacts;
 		uses = fault_uses;
-		expected_count = 5;
-		expected_artifact_count = 3;
+		expected_count = 7;
+		expected_artifact_count = 4;
 		if (package->state_adapter_count != 1)
 			return package_error("fault-test state adapter inventory mismatch");
 		if (package->policy_count != 2 ||
@@ -1053,10 +1059,18 @@ static int verify_inventory(struct ebpfos_package *package)
 		      descriptor->value_size != EBPFOS_FILE_V1_VALUE_SIZE ||
 		      descriptor->max_entries != EBPFOS_FILE_V1_MAX_ENTRIES)) ||
 		    (descriptor->use != 1 &&
+		     descriptor->use != PACKAGE_USE_SPLIT_V2_READER &&
+		     descriptor->use != PACKAGE_USE_SPLIT_V2_WRITER &&
 		     (descriptor->map_type != BPF_MAP_TYPE_ARRAY_ID ||
 		      descriptor->key_size != EBPFOS_FILE_V2_KEY_SIZE ||
 		      descriptor->value_size != EBPFOS_FILE_V2_VALUE_SIZE ||
-		      descriptor->max_entries != EBPFOS_FILE_V2_MAX_ENTRIES)))
+		      descriptor->max_entries != EBPFOS_FILE_V2_MAX_ENTRIES)) ||
+		    ((descriptor->use == PACKAGE_USE_SPLIT_V2_READER ||
+		      descriptor->use == PACKAGE_USE_SPLIT_V2_WRITER) &&
+		     (descriptor->map_type != BPF_MAP_TYPE_ARRAY_ID ||
+		      descriptor->key_size != sizeof(uint32_t) ||
+		      descriptor->value_size != PACKAGE_SPLIT_V2_VALUE_SIZE ||
+		      descriptor->max_entries != PACKAGE_SPLIT_V2_MAX_ENTRIES)))
 			return package_error("descriptor map/profile inventory mismatch");
 		signature = find_signature(package, "component-descriptor",
 					   ids[index], NULL);

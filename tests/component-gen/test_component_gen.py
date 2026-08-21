@@ -25,7 +25,7 @@ SPEC = ROOT / "contracts" / "file-provider.json"
 POLICY = ROOT / "contracts" / "policy" / "file-provider-admission.json"
 # This value models the operator/loader's out-of-band trust anchor.  Tests must
 # not silently derive it from a candidate policy.
-TRUSTED_POLICY_HASH = "sha256:94faa665dc6bc8218c5b5afcd56238f1d2bda833f6180c37a419c93c9d93cd2e"
+TRUSTED_POLICY_HASH = "sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb"
 
 sys.path.insert(0, str(TOOL_DIR))
 module_spec = importlib.util.spec_from_file_location("ebpfos_component_gen", TOOL)
@@ -46,10 +46,10 @@ RUNTIME_POLICY_SCHEMA = (
     ROOT / "contracts" / "schema" / "runtime-admission-policy.schema.json"
 )
 TRUSTED_RUNTIME_PRODUCTION_HASH = (
-    "sha256:a352637f0bf86f8f498f7b699245b30f450540f278afd4bfa4b51d3b7eaaf407"
+    "sha256:05528b7df3706a6ecc4c2168c01cbad8d5353e9c46ab3e482763df0b225f278a"
 )
 TRUSTED_RUNTIME_FAULT_TEST_HASH = (
-    "sha256:f269da85ec025d15aae34572182de2c00810d1248e4f4fa6141578951fac2c69"
+    "sha256:1ca7380e3f5de4cbdbf24142995b982dd0c756967ebcd9a09898a954aafd6dbc"
 )
 
 
@@ -156,7 +156,7 @@ class ComponentGeneratorTests(unittest.TestCase):
             first_files = sorted(path.name for path in first.iterdir())
             second_files = sorted(path.name for path in second.iterdir())
             self.assertEqual(first_files, second_files)
-            self.assertEqual(len(first_files), 5)
+            self.assertEqual(len(first_files), 6)
             for filename in first_files:
                 self.assertEqual(
                     (first / filename).read_bytes(), (second / filename).read_bytes()
@@ -844,6 +844,7 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
             expected = {
                 "file-v1": "sha256:33cd829c6aebfbc08f49e644e719ac7846288af47d2e0afb2b019ad980dcad8e",
                 "file-v2": "sha256:35519e526934c08088007184cd4f2e1566ec6c9bb3d0c4868faf35900de53837",
+                "file-split-v2": "sha256:ec66eacf91c52f4572cd264866dacd38d9b2826c27de06967df7dad2a5d2fc0b",
             }
             self.assertEqual(
                 {name: audit["load_image_sha256"] for name, audit in audits.items()},
@@ -966,6 +967,7 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
         cases = [
             ("v1", 256, 131073, [], 33554688, component_gen.PACKAGE_INITIAL_MAP_HASHES["production-v1"]),
             ("v2", 1056, 32770, [], 34605120, component_gen.PACKAGE_INITIAL_MAP_HASHES["production-v2"]),
+            ("split-v2", 2080, 16386, [], 34082880, component_gen.PACKAGE_INITIAL_MAP_HASHES["split-v2-reader"]),
             (
                 "e3",
                 1056,
@@ -1093,7 +1095,7 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
             item
             for item in split_transition["descriptors"]
             if item["id"] == "split-writer"
-        )["transition_id"] += 1
+        )["transition_id"] += 2
         cases.append((split_transition, "split pair must share"))
 
         unrelated_duplicate = copy.deepcopy(self.fault_test)
@@ -1120,8 +1122,8 @@ class RuntimeAdmissionPackageTests(unittest.TestCase):
                 "fault-test",
                 self.fault_test,
                 TRUSTED_RUNTIME_FAULT_TEST_HASH,
-                5,
-                2,
+                7,
+                3,
                 True,
             ),
         ]

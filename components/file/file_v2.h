@@ -18,6 +18,8 @@
 #define EBPFOS_FILE_V2_FORENSIC_KEY (EBPFOS_FILE_V2_DATA_EXTENTS + 1U)
 #define EBPFOS_FILE_V2_MAP_ENTRIES (EBPFOS_FILE_V2_FORENSIC_KEY + 1U)
 #define EBPFOS_FILE_V2_VALUE_SIZE 1056U
+#define EBPFOS_FILE_V2_META_RESERVED_WORDS 124U
+#define EBPFOS_FILE_V2_META_CLEAR_WORDS 124U
 #define EBPFOS_FILE_V2_MAX_BYTES \
 	((__u64)EBPFOS_FILE_V2_DATA_EXTENTS * EBPFOS_FILE_V2_EXTENT_SIZE)
 #define EBPFOS_FILE_V2_MAX_IO_EXTENTS \
@@ -59,7 +61,7 @@ struct ebpfos_file_v2_meta {
 	__u64 logical_size;
 	__u64 import_target;
 	__u64 imported;
-	__u64 reserved[124];
+	__u64 reserved[EBPFOS_FILE_V2_META_RESERVED_WORDS];
 };
 
 struct ebpfos_file_v2_extent {

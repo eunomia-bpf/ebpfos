@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#ifdef EBPFOS_FILE_SPLIT_V2_PROVIDER
+#include "file_split_v2.h"
+#else
 #include "file_v2.h"
+#endif
 
 #define BPF_MAP_TYPE_ARRAY 2U
 
@@ -27,6 +31,11 @@
 #define EBPFOS_FILE_V2_SECTION "syscall/ebpfos_file_v2_fault"
 #define EBPFOS_FILE_V2_LOOKUP_VALUES \
 	(EBPFOS_FILE_V2_MAX_IO_EXTENTS + 1U)
+#elif defined(EBPFOS_FILE_SPLIT_V2_PROVIDER)
+#define EBPFOS_FILE_V2_MAP ebpfos_file_split_v2_state
+#define EBPFOS_FILE_V2_PROGRAM ebpfos_file_split_v2
+#define EBPFOS_FILE_V2_SECTION "syscall/ebpfos_file_split_v2"
+#define EBPFOS_FILE_V2_LOOKUP_VALUES EBPFOS_FILE_V2_MAX_IO_EXTENTS
 #else
 #define EBPFOS_FILE_V2_MAP ebpfos_file_v2_state
 #define EBPFOS_FILE_V2_PROGRAM ebpfos_file_v2
@@ -674,7 +683,7 @@ int EBPFOS_FILE_V2_PROGRAM(struct ebpfos_file_bpf_ctx *ctx)
 		meta_value->meta.import_target = plan.result_size;
 		meta_value->meta.imported = 0;
 #pragma clang loop unroll(disable)
-		for (i = 0; i < 124; i++)
+		for (i = 0; i < EBPFOS_FILE_V2_META_CLEAR_WORDS; i++)
 			meta_value->meta.reserved[i] = 0;
 		file_v2_set_result(ctx, 0, 0, plan.result_size, 0);
 		return EBPFOS_CALL_OK(0);
