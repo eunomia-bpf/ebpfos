@@ -15,7 +15,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check koperation-check whole-image-coverage formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check koperation-check whole-image-coverage whole-image-koperation-proof formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -57,6 +57,21 @@ whole-image-coverage:
 		WHOLE_IMAGE_OUT="$(WHOLE_IMAGE_OUT)" \
 		WHOLE_IMAGE_OBJTOOL="$(WHOLE_IMAGE_OBJTOOL)" \
 		./tests/whole-image/check.sh
+
+whole-image-koperation-proof:
+	@WHOLE_IMAGE_OUT="$(WHOLE_IMAGE_OUT)" \
+		KOPERATION_GENERATOR_CERTIFICATE="$(KOPERATION_GENERATOR_CERTIFICATE)" \
+		KOPERATION_RUN="$(KOPERATION_RUN)" \
+		KOPERATION_VMLINUX="$(KOPERATION_VMLINUX)" \
+		KOPERATION_MODULES_DIR="$(KOPERATION_MODULES_DIR)" \
+		KOPERATION_BZIMAGE="$(KOPERATION_BZIMAGE)" \
+		KOPERATION_INITRAMFS="$(KOPERATION_INITRAMFS)" \
+		KOPERATION_EXPECTED_PARENT="$(KOPERATION_EXPECTED_PARENT)" \
+		KOPERATION_EXPECTED_KERNEL="$(KOPERATION_EXPECTED_KERNEL)" \
+		KOPERATION_EXPECTED_RUN_ID="$(KOPERATION_EXPECTED_RUN_ID)" \
+		KOPERATION_PROOF_CERTIFICATE="$(KOPERATION_PROOF_CERTIFICATE)" \
+		KOPERATION_STALE_MANIFEST_DIR="$(KOPERATION_STALE_MANIFEST_DIR)" \
+		./tests/whole-image/check-koperation-proof.sh
 
 formal-setup:
 	@mkdir -p "$(dir $(TLA_TOOLS))"

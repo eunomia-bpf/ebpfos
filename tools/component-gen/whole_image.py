@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import gzip
 import hashlib
 import json
 import mmap
@@ -983,13 +984,77 @@ def orc_metadata(image: ElfImage, objtool: pathlib.Path | None) -> dict[str, Any
     }
 
 
-def image_inputs(vmlinux: pathlib.Path, modules_dir: pathlib.Path | None, bpf_dir: pathlib.Path | None) -> list[tuple[str, pathlib.Path]]:
+def initramfs_bpf_blobs(path: pathlib.Path) -> list[tuple[str, bytes]]:
+    try:
+        archive = gzip.open(path, "rb").read()
+    except (OSError, EOFError) as exc:
+        raise WholeImageError(f"cannot read initramfs {path}: {exc}") from exc
+    offset = 0
+    blobs: dict[str, bytes] = {}
+    trailer = False
+    while offset < len(archive):
+        if len(archive) - offset < 110:
+            if any(archive[offset:]):
+                fail("truncated initramfs cpio header")
+            break
+        header = archive[offset : offset + 110]
+        if header[:6] not in {b"070701", b"070702"}:
+            if any(archive[offset:]):
+                fail("initramfs is not a newc archive")
+            break
+        try:
+            fields = [
+                int(header[6 + index * 8 : 14 + index * 8], 16)
+                for index in range(13)
+            ]
+        except ValueError as exc:
+            raise WholeImageError("malformed initramfs cpio header") from exc
+        data_size = fields[6]
+        name_size = fields[11]
+        offset += 110
+        if name_size <= 0 or name_size > len(archive) - offset:
+            fail("invalid initramfs cpio name size")
+        raw_name = archive[offset : offset + name_size]
+        if raw_name[-1:] != b"\0":
+            fail("unterminated initramfs cpio name")
+        try:
+            name = raw_name[:-1].decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise WholeImageError("non-UTF-8 initramfs cpio name") from exc
+        if name.startswith("/") or ".." in pathlib.PurePosixPath(name).parts:
+            fail(f"unsafe initramfs cpio path {name!r}")
+        offset = (offset + name_size + 3) & ~3
+        if data_size > len(archive) - offset:
+            fail("truncated initramfs cpio data")
+        data = archive[offset : offset + data_size]
+        offset = (offset + data_size + 3) & ~3
+        if name == "TRAILER!!!":
+            trailer = True
+            break
+        if name.endswith(".bpf.o"):
+            if not name or name in blobs:
+                fail(f"duplicate initramfs BPF ELF {name!r}")
+            blobs[name] = data
+    if not trailer or not blobs:
+        fail("initramfs lacks a cpio trailer or BPF ELF members")
+    return sorted(blobs.items(), key=lambda item: os.fsencode(item[0]))
+
+
+def image_inputs(
+    vmlinux: pathlib.Path,
+    modules_dir: pathlib.Path | None,
+    bpf_dir: pathlib.Path | None,
+    initramfs: pathlib.Path | None = None,
+    input_stage: pathlib.Path | None = None,
+) -> list[tuple[str, pathlib.Path]]:
     result = [("vmlinux", vmlinux)]
     if modules_dir is not None:
         if not modules_dir.is_dir():
             fail(f"modules directory does not exist: {modules_dir}")
         for module in sorted(modules_dir.rglob("*.ko"), key=lambda path: os.fsencode(path.relative_to(modules_dir))):
             result.append(("module/" + module.relative_to(modules_dir).as_posix(), module))
+    if bpf_dir is not None and initramfs is not None:
+        fail("BPF directory and initramfs inputs are mutually exclusive")
     if bpf_dir is not None:
         if not bpf_dir.is_dir():
             fail(f"BPF directory does not exist: {bpf_dir}")
@@ -1001,6 +1066,13 @@ def image_inputs(vmlinux: pathlib.Path, modules_dir: pathlib.Path | None, bpf_di
             fail(f"BPF directory contains no canonical ELF inputs: {bpf_dir}")
         for bpf_object in bpf_objects:
             result.append(("bpf/" + bpf_object.relative_to(bpf_dir).as_posix(), bpf_object))
+    if initramfs is not None:
+        if input_stage is None:
+            fail("initramfs inventory requires an owner temporary directory")
+        for index, (member, data) in enumerate(initramfs_bpf_blobs(initramfs)):
+            materialized = input_stage / f"{index:08d}.bpf.o"
+            materialized.write_bytes(data)
+            result.append(("initramfs/" + member, materialized))
     return result
 
 
@@ -1012,6 +1084,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     vmlinux = pathlib.Path(args.vmlinux).resolve()
     modules_dir = pathlib.Path(args.modules_dir).resolve() if args.modules_dir else None
     bpf_dir = pathlib.Path(args.bpf_dir).resolve() if args.bpf_dir else None
+    initramfs = pathlib.Path(args.initramfs).resolve() if args.initramfs else None
     output = pathlib.Path(args.output).resolve()
     objdump = executable(pathlib.Path(args.objdump), "objdump")
     objtool = executable(pathlib.Path(args.objtool), "objtool") if args.objtool else None
@@ -1019,18 +1092,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail(f"output already exists: {output}")
     if not output.parent.is_dir():
         fail(f"output parent does not exist: {output.parent}")
-    inputs = image_inputs(vmlinux, modules_dir, bpf_dir)
-    if len({image_id for image_id, _path in inputs}) != len(inputs):
-        fail("duplicate image identity")
-    stage = pathlib.Path(tempfile.mkdtemp(prefix=".whole-image.", dir=output.parent))
-    writers = {
-        name: JsonLinesWriter(stage / name)
-        for name in ("entities.ndjson", "symbols.ndjson", "btf.ndjson", "relocations.ndjson", "roots.ndjson", "portal-roots.ndjson")
-    }
-    counts: Counter[str] = Counter()
-    input_records = []
-    entry_roots = []
+    input_stage = pathlib.Path(
+        tempfile.mkdtemp(prefix=".whole-image-inputs.", dir=output.parent)
+    )
+    stage: pathlib.Path | None = None
+    writers: dict[str, JsonLinesWriter] = {}
     try:
+        inputs = image_inputs(vmlinux, modules_dir, bpf_dir, initramfs, input_stage)
+        if len({image_id for image_id, _path in inputs}) != len(inputs):
+            fail("duplicate image identity")
+        stage = pathlib.Path(tempfile.mkdtemp(prefix=".whole-image.", dir=output.parent))
+        writers = {
+            name: JsonLinesWriter(stage / name)
+            for name in ("entities.ndjson", "symbols.ndjson", "btf.ndjson", "relocations.ndjson", "roots.ndjson", "portal-roots.ndjson")
+        }
+        counts: Counter[str] = Counter()
+        input_records = []
+        entry_roots = []
         for image_id, path in inputs:
             with ElfImage(path, image_id) as image:
                 source_sha256 = sha256_file(path)
@@ -1130,7 +1208,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 input_records.append(
                     {
                         "id": image_id,
-                        "file": path.name,
+                        "file": (
+                            image_id.removeprefix("initramfs/")
+                            if image_id.startswith("initramfs/")
+                            else path.name
+                        ),
                         "sha256": source_sha256,
                         "bytes": path.stat().st_size,
                         "elf_type": image.elf_type,
@@ -1159,6 +1241,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "execution_proof_complete": False,
             "terminal_zero_donor_certificate": False,
             "inputs": input_records,
+            "runtime_archive": (
+                {
+                    "file": initramfs.name,
+                    "sha256": sha256_file(initramfs),
+                    "bpf_elf_members": sum(
+                        record["id"].startswith("initramfs/")
+                        for record in input_records
+                    ),
+                }
+                if initramfs is not None
+                else None
+            ),
             "tools": {
                 "objdump": {"file": objdump.name, "sha256": sha256_file(objdump)},
                 "objtool": (
@@ -1191,11 +1285,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (stage / "whole-image.manifest.json").write_bytes(canonical_bytes(manifest))
         stage.rename(output)
         return manifest
-    except Exception:
+    except BaseException:
         for writer in writers.values():
             writer.file.close()
-        shutil.rmtree(stage, ignore_errors=True)
+        if stage is not None:
+            shutil.rmtree(stage, ignore_errors=True)
         raise
+    finally:
+        shutil.rmtree(input_stage, ignore_errors=True)
 
 
 def load_json(path: pathlib.Path) -> dict[str, Any]:
@@ -1223,6 +1320,8 @@ def lines(path: pathlib.Path) -> Iterator[dict[str, Any]]:
 
 
 def verify(args: argparse.Namespace) -> dict[str, Any]:
+    if not args.vmlinux and (args.modules_dir or args.bpf_dir or args.initramfs):
+        fail("modules/BPF/initramfs verification requires the matching vmlinux")
     directory = pathlib.Path(args.manifest_dir).resolve()
     manifest_path = directory / "whole-image.manifest.json"
     manifest = load_json(manifest_path)
@@ -1575,15 +1674,37 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         fail("inventory stage cannot claim execution or zero-donor completion")
 
     if args.vmlinux:
-        current = image_inputs(
-            pathlib.Path(args.vmlinux).resolve(),
-            pathlib.Path(args.modules_dir).resolve() if args.modules_dir else None,
-            pathlib.Path(args.bpf_dir).resolve() if args.bpf_dir else None,
+        input_stage = pathlib.Path(
+            tempfile.mkdtemp(prefix="ebpfos-whole-image-verify.")
         )
-        identities = {image_id: sha256_file(path) for image_id, path in current}
-        recorded = {record["id"]: record["sha256"] for record in manifest["inputs"]}
-        if identities != recorded:
-            fail("manifest inputs differ from the current vmlinux/modules/BPF objects")
+        try:
+            initramfs = pathlib.Path(args.initramfs).resolve() if args.initramfs else None
+            current = image_inputs(
+                pathlib.Path(args.vmlinux).resolve(),
+                pathlib.Path(args.modules_dir).resolve() if args.modules_dir else None,
+                pathlib.Path(args.bpf_dir).resolve() if args.bpf_dir else None,
+                initramfs,
+                input_stage,
+            )
+            identities = {image_id: sha256_file(path) for image_id, path in current}
+            recorded = {record["id"]: record["sha256"] for record in manifest["inputs"]}
+            if identities != recorded:
+                fail("manifest inputs differ from the current vmlinux/modules/BPF objects")
+            archive = manifest.get("runtime_archive")
+            if initramfs is not None:
+                if (
+                    not isinstance(archive, dict)
+                    or set(archive) != {"bpf_elf_members", "file", "sha256"}
+                    or archive["file"] != initramfs.name
+                    or archive["sha256"] != sha256_file(initramfs)
+                    or archive["bpf_elf_members"]
+                    != sum(image_id.startswith("initramfs/") for image_id in identities)
+                ):
+                    fail("manifest runtime archive differs from the exact initramfs")
+            elif archive is not None:
+                fail("manifest requires exact initramfs provenance")
+        finally:
+            shutil.rmtree(input_stage, ignore_errors=True)
     return manifest
 
 
@@ -1593,7 +1714,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     inventory = subparsers.add_parser("inventory", help="generate a whole-image manifest")
     inventory.add_argument("--vmlinux", required=True)
     inventory.add_argument("--modules-dir")
-    inventory.add_argument("--bpf-dir", required=True)
+    inventory_bpf = inventory.add_mutually_exclusive_group(required=True)
+    inventory_bpf.add_argument("--bpf-dir")
+    inventory_bpf.add_argument("--initramfs")
     inventory.add_argument("--objdump", default="/usr/bin/objdump")
     inventory.add_argument("--objtool", required=True)
     inventory.add_argument("--output", required=True)
@@ -1601,7 +1724,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     check.add_argument("--manifest-dir", required=True)
     check.add_argument("--vmlinux")
     check.add_argument("--modules-dir")
-    check.add_argument("--bpf-dir")
+    check_bpf = check.add_mutually_exclusive_group()
+    check_bpf.add_argument("--bpf-dir")
+    check_bpf.add_argument("--initramfs")
     return parser.parse_args(argv)
 
 
