@@ -13,7 +13,7 @@ fault_policy=sha256:1ca7380e3f5de4cbdbf24142995b982dd0c756967ebcd9a09898a954aafd
 
 printf '%s  %s\n' "$uapi_sha256" "$root/kernel/include/uapi/linux/ebpfos.h" |
 	sha256sum -c -
-make -s -C "$root/kernel" ARCH=x86 headers_install \
+make -s -C "$root/kernel" O="$temporary/kernel-build" ARCH=x86 headers_install \
 	INSTALL_HDR_PATH="$temporary/headers"
 
 export PYTHONDONTWRITEBYTECODE=1
