@@ -142,13 +142,37 @@ static int test_state(int fd, const struct semantic_state *input,
 	return 0;
 }
 
-static int run_program(int fd, uint32_t advance)
+static int apply_state_effects(struct semantic_state *state,
+			       const struct ebpfos_bulk_effect *effects,
+			       size_t count)
+{
+	size_t index;
+
+	for (index = 0; index < count; index++) {
+		const struct ebpfos_bulk_effect *effect = &effects[index];
+		uint64_t value;
+
+		if (effect->kind != EBPFOS_BULK_EFFECT_GPR_COPY ||
+		    effect->destination >= 16 || effect->source >= 16 ||
+		    (effect->width != 32 && effect->width != 64)) {
+			errno = EPROTONOSUPPORT;
+			return -1;
+		}
+		value = state->gpr[effect->source];
+		if (effect->width == 32)
+			value = (uint32_t)value;
+		state->gpr[effect->destination] = value;
+	}
+	return 0;
+}
+
+static int run_program(int fd, const struct ebpfos_bulk_program *program)
 {
 	struct semantic_state input = { 0 };
 	struct semantic_state expected;
 	unsigned int index;
 
-	input.rip = 0xffffffff81000000ULL + ((uint64_t)advance << 12);
+	input.rip = 0xffffffff81000000ULL + ((uint64_t)program->advance << 12);
 	input.rflags = 0x202ULL;
 	for (index = 0; index < 16; index++)
 		input.gpr[index] = 0x1020304050607080ULL ^ ((uint64_t)index << 32);
@@ -157,10 +181,12 @@ static int run_program(int fd, uint32_t advance)
 		input.control_sha256[index] = (uint8_t)(0x5aU ^ index);
 	}
 	expected = input;
-	expected.rip += advance;
+	expected.rip += program->advance;
+	if (apply_state_effects(&expected, program->effects, program->effect_count))
+		return -1;
 	if (test_state(fd, &input, &expected, XDP_PASS))
 		return -1;
-	input.rip = UINT64_MAX - advance + 1;
+	input.rip = UINT64_MAX - program->advance + 1;
 	expected = input;
 	if (test_state(fd, &input, &expected, XDP_ABORTED))
 		return -1;
@@ -186,16 +212,64 @@ static int retired(uint32_t id)
 	return errno == ENOENT;
 }
 
+static uint64_t get_gpr(const struct user_regs_struct *regs, unsigned int index)
+{
+	switch (index) {
+	case 0: return regs->rax;
+	case 1: return regs->rcx;
+	case 2: return regs->rdx;
+	case 3: return regs->rbx;
+	case 4: return regs->rsp;
+	case 5: return regs->rbp;
+	case 6: return regs->rsi;
+	case 7: return regs->rdi;
+	case 8: return regs->r8;
+	case 9: return regs->r9;
+	case 10: return regs->r10;
+	case 11: return regs->r11;
+	case 12: return regs->r12;
+	case 13: return regs->r13;
+	case 14: return regs->r14;
+	case 15: return regs->r15;
+	default: return 0;
+	}
+}
+
+static int set_gpr(struct user_regs_struct *regs, unsigned int index,
+		   uint64_t value)
+{
+	switch (index) {
+	case 0: regs->rax = value; break;
+	case 1: regs->rcx = value; break;
+	case 2: regs->rdx = value; break;
+	case 3: regs->rbx = value; break;
+	case 4: regs->rsp = value; break;
+	case 5: regs->rbp = value; break;
+	case 6: regs->rsi = value; break;
+	case 7: regs->rdi = value; break;
+	case 8: regs->r8 = value; break;
+	case 9: regs->r9 = value; break;
+	case 10: regs->r10 = value; break;
+	case 11: regs->r11 = value; break;
+	case 12: regs->r12 = value; break;
+	case 13: regs->r13 = value; break;
+	case 14: regs->r14 = value; break;
+	case 15: regs->r15 = value; break;
+	default:
+		errno = EINVAL;
+		return -1;
+	}
+	return 0;
+}
+
 static int execute_native(const struct ebpfos_bulk_encoding *encoding)
 {
-	struct user_regs_struct before, after;
+	struct user_regs_struct before, after, expected;
 	uint8_t *code, *guard;
 	long page_size = sysconf(_SC_PAGESIZE);
 	int status;
 	pid_t child;
 	const uint64_t rflags_ptrace_mask = (1ULL << 8) | (1ULL << 16);
-
-#define SAME_GPR(_name) (before._name == after._name)
 
 	if (!matches(encoding->bytes, encoding->size, encoding->sha256)) {
 		errno = EKEYREJECTED;
@@ -259,14 +333,31 @@ static int execute_native(const struct ebpfos_bulk_encoding *encoding)
 	    WSTOPSIG(status) != SIGTRAP ||
 	    ptrace(PTRACE_GETREGS, child, NULL, &after))
 		goto kill;
-	if (!SAME_GPR(rax) || !SAME_GPR(rbx) || !SAME_GPR(rcx) ||
-	    !SAME_GPR(rdx) || !SAME_GPR(rsi) || !SAME_GPR(rdi) ||
-	    !SAME_GPR(rbp) || !SAME_GPR(rsp) || !SAME_GPR(r8) ||
-	    !SAME_GPR(r9) || !SAME_GPR(r10) || !SAME_GPR(r11) ||
-	    !SAME_GPR(r12) || !SAME_GPR(r13) || !SAME_GPR(r14) ||
-	    !SAME_GPR(r15) ||
+	expected = before;
+	for (size_t index = 0; index < encoding->effect_count; index++) {
+		const struct ebpfos_bulk_effect *effect = &encoding->effects[index];
+		uint64_t value;
+
+		if (effect->kind != EBPFOS_BULK_EFFECT_GPR_COPY ||
+		    effect->destination >= 16 || effect->source >= 16 ||
+		    (effect->width != 32 && effect->width != 64))
+			goto kill;
+		value = get_gpr(&expected, effect->source);
+		if (effect->width == 32)
+			value = (uint32_t)value;
+		if (set_gpr(&expected, effect->destination, value))
+			goto kill;
+	}
+	expected.rip += encoding->size;
+	for (size_t index = 0; index < 16; index++) {
+		if (get_gpr(&after, index) != get_gpr(&expected, index)) {
+			errno = EPROTO;
+			goto kill;
+		}
+	}
+	if (
 	    ((before.eflags ^ after.eflags) & ~rflags_ptrace_mask) ||
-	    after.rip != before.rip + encoding->size ||
+	    after.rip != expected.rip ||
 	    memcmp(code, guard, (size_t)page_size)) {
 		errno = EPROTO;
 		goto kill;
@@ -285,7 +376,6 @@ error:
 	free(guard);
 	munmap(code, (size_t)page_size);
 	return -1;
-#undef SAME_GPR
 }
 
 static int fail(const char *phase)
@@ -315,7 +405,7 @@ int main(void)
 			return fail("program-binding");
 		fd = load_program(program, log_sha);
 		if (fd < 0 || program_id(fd, &ids[index]) ||
-		    run_program(fd, program->advance))
+		    run_program(fd, program))
 			return fail("verifier-or-differential");
 		printf("EBPFOS_BULK_PROOF_PROGRAM stable_id=%s bpf_id=%u advance=%u proof_sha256=%s verifier_log_sha256=sha256:%s simulator_state_transition=EXACT preconditions=ENFORCED\n",
 		       program->id, ids[index], program->advance,
@@ -362,7 +452,7 @@ int main(void)
 	       (size_t)EBPFOS_BULK_PROGRAM_COUNT,
 	       EBPFOS_BULK_PROGRAM_SET_SHA256,
 	       EBPFOS_BULK_ENCODING_SET_SHA256);
-	printf("EBPFOS_BULK_PROOF_NATIVE_PASS gpr16=%zu rflags=%zu rip_fallthrough=%zu memory_guard=%zu control_effect=ISA_TABLE_NONE rflags_ptrace_mask=TF,RF\n",
+	printf("EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=%zu rflags=%zu rip_fallthrough=%zu memory_guard=%zu control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF\n",
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,

@@ -224,7 +224,7 @@ if [ "$EXPECT_BULK_PROOF" = 1 ]; then
 		result_finish failed "$code" "bulk verifier/native batch summary absent"
 		exit 1
 	fi
-	if ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr16=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=ISA_TABLE_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log"; then
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "bulk native state oracle absent"
 		exit 1
 	fi

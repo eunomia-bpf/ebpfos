@@ -51,11 +51,19 @@ def strings(value: object, what: str, empty: bool = False) -> list[str]:
     return value
 
 
-def semantics(path: pathlib.Path) -> tuple[dict[str, Any], list[tuple[bytes, dict[str, Any]]]]:
+def records_equal(path: pathlib.Path, expected: Sequence[Mapping[str, Any]]) -> bool:
+    records = iter(whole_image.lines(path))
+    for value in expected:
+        if next(records, None) != value:
+            return False
+    return next(records, None) is None
+
+
+def semantics(path: pathlib.Path) -> dict[str, Any]:
     value = load(path, "x86 semantic engine")
     if (set(value) != {"artifact_kind", "families", "format_version", "semantic_engine"}
             or value["artifact_kind"] != "ebpfos-x86-ebpf-semantic-engine"
-            or value["format_version"] != 1
+            or value["format_version"] != 2
             or not isinstance(value["semantic_engine"], dict)
             or set(value["semantic_engine"]) !=
             {"id", "proof_input", "state", "state_layout", "transition"}):
@@ -83,96 +91,228 @@ def semantics(path: pathlib.Path) -> tuple[dict[str, Any], list[tuple[bytes, dic
     families = value["families"]
     if not isinstance(families, list) or not families:
         fail("x86 semantic engine has no families")
-    encodings: list[tuple[bytes, dict[str, Any]]] = []
     ids = set()
     raw_encodings = set()
     for family in families:
         if (not isinstance(family, dict)
-                or set(family) != {"capabilities", "effects", "encodings", "id",
-                                   "preconditions", "proof_template", "state_transition"}
+                or set(family) != {"capabilities", "decoder", "effects", "id",
+                                   "preconditions", "transition"}
                 or not isinstance(family["id"], str) or not family["id"]
-                or family["id"] in ids
-                or family["proof_template"] != "xdp-state-rip-add-u64"
-                or family["state_transition"] !=
-                "rip+=encoding-size;registers,flags,memory,control=preserve"):
-            fail("x86 semantic family is malformed or unsupported by the generic engine")
+                or family["id"] in ids):
+            fail("x86 semantic family is malformed")
         strings(family["effects"], "semantic family effects")
         strings(family["capabilities"], "semantic family capabilities")
         strings(family["preconditions"], "semantic family preconditions")
-        if not isinstance(family["encodings"], list) or not family["encodings"]:
-            fail("x86 semantic family has no encodings")
-        for encoded in family["encodings"]:
-            if (not isinstance(encoded, str) or len(encoded) % 2
-                    or not encoded or encoded.lower() != encoded):
-                fail("x86 semantic encoding is not canonical hexadecimal")
-            try:
-                raw = bytes.fromhex(encoded)
-            except ValueError as error:
-                raise PageError("x86 semantic encoding is invalid") from error
-            if raw in raw_encodings:
-                fail("x86 semantic encoding is duplicated")
-            raw_encodings.add(raw)
-            encodings.append((raw, family))
+        transition = family["transition"]
+        if (not isinstance(transition, dict)
+                or set(transition) != {"operations", "rip"}
+                or transition["rip"] != "advance"
+                or not isinstance(transition["operations"], list)):
+            fail("x86 semantic transition is malformed")
+        decoder = family["decoder"]
+        if not isinstance(decoder, dict):
+            fail("x86 semantic decoder is malformed")
+        if decoder.get("kind") == "exact":
+            if (set(decoder) != {"encodings", "kind"}
+                    or transition["operations"]):
+                fail("exact semantic decoder is malformed")
+            encodings = decoder["encodings"]
+            if not isinstance(encodings, list) or not encodings:
+                fail("exact semantic decoder has no encodings")
+            for encoded in encodings:
+                if (not isinstance(encoded, str) or len(encoded) % 2
+                        or not encoded or encoded.lower() != encoded):
+                    fail("x86 semantic encoding is not canonical hexadecimal")
+                try:
+                    raw = bytes.fromhex(encoded)
+                except ValueError as error:
+                    raise PageError("x86 semantic encoding is invalid") from error
+                if raw in raw_encodings:
+                    fail("x86 semantic encoding is duplicated")
+                raw_encodings.add(raw)
+        elif decoder.get("kind") == "rex-modrm-register":
+            if (set(decoder) != {"kind", "opcodes", "operand_width"}
+                    or transition["operations"] != [{
+                        "destination": "decoded", "op": "gpr.copy",
+                        "source": "decoded", "width": "decoded",
+                    }]
+                    or decoder["operand_width"] != {"default": 32, "rex_w": 64}
+                    or not isinstance(decoder["opcodes"], list)
+                    or not decoder["opcodes"]):
+                fail("register ModRM semantic decoder is malformed")
+            opcode_values = set()
+            for opcode in decoder["opcodes"]:
+                if (not isinstance(opcode, dict)
+                        or set(opcode) != {"destination", "opcode", "source"}
+                        or opcode["destination"] not in {"modrm.reg", "modrm.rm"}
+                        or opcode["source"] not in {"modrm.reg", "modrm.rm"}
+                        or opcode["destination"] == opcode["source"]
+                        or not isinstance(opcode["opcode"], str)
+                        or len(opcode["opcode"]) != 2
+                        or opcode["opcode"].lower() != opcode["opcode"]):
+                    fail("register ModRM opcode descriptor is malformed")
+                try:
+                    opcode_value = int(opcode["opcode"], 16)
+                except ValueError as error:
+                    raise PageError("register ModRM opcode is invalid") from error
+                if opcode_value in opcode_values:
+                    fail("register ModRM opcode is duplicated")
+                opcode_values.add(opcode_value)
+        else:
+            fail("x86 semantic decoder kind is unsupported")
         ids.add(family["id"])
-    encodings.sort(key=lambda item: (-len(item[0]), item[0]))
-    return value, encodings
+    return value
+
+
+def decode_instruction(raw: bytes, families: Sequence[Mapping[str, Any]]) \
+        -> tuple[Mapping[str, Any], dict[str, Any]] | None:
+    matches = []
+    for family in families:
+        decoder = family["decoder"]
+        transition = {"operations": [], "rip_advance": len(raw)}
+        if decoder["kind"] == "exact":
+            if raw.hex() in decoder["encodings"]:
+                matches.append((family, transition))
+            continue
+        cursor = 0
+        rex = 0
+        if raw and 0x40 <= raw[0] <= 0x4F:
+            rex = raw[0]
+            cursor = 1
+        if len(raw) != cursor + 2 or raw[cursor + 1] & 0xC0 != 0xC0:
+            continue
+        opcode = next((item for item in decoder["opcodes"]
+                       if int(item["opcode"], 16) == raw[cursor]), None)
+        if opcode is None:
+            continue
+        modrm = raw[cursor + 1]
+        fields = {
+            "modrm.reg": ((modrm >> 3) & 7) | ((rex >> 2) & 1) << 3,
+            "modrm.rm": (modrm & 7) | (rex & 1) << 3,
+        }
+        transition["operations"].append({
+            "destination": fields[opcode["destination"]],
+            "op": "gpr.copy",
+            "source": fields[opcode["source"]],
+            "width": decoder["operand_width"]["rex_w"]
+            if rex & 8 else decoder["operand_width"]["default"],
+        })
+        matches.append((family, transition))
+    if len(matches) > 1:
+        fail(f"x86 encoding has multiple semantic decoders: {raw.hex()}")
+    return matches[0] if matches else None
 
 
 def lift(decoded: Sequence[tuple[bytes, str, str]],
-         encodings: Sequence[tuple[bytes, Mapping[str, Any]]]) -> list[dict[str, Any]] | None:
+         families: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     offset = 0
     result = []
     for raw, mnemonic, operands in decoded:
-        match = next(((encoding, family) for encoding, family in encodings
-                      if raw == encoding), None)
-        if match is None:
-            return None
-        encoding, family = match
-        result.append({"encoding_sha256": whole_image.sha256_bytes(encoding),
-                       "family": family["id"], "mnemonic": mnemonic,
-                       "offset": offset, "operands": operands, "size": len(encoding)})
-        offset += len(encoding)
+        match = decode_instruction(raw, families)
+        if match is not None:
+            family, transition = match
+            result.append({"family": family["id"], "mnemonic": mnemonic,
+                           "native": raw.hex(), "offset": offset,
+                           "operands": operands, "size": len(raw),
+                           "transition": transition})
+        offset += len(raw)
     return result
 
 
-def proof_program(advance: int, engine: Mapping[str, Any],
+def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
                   semantic_sha256: str) -> dict[str, Any]:
-    if not 0 < advance <= 0x7FFFFFFF:
+    advance = transition.get("rip_advance")
+    if not isinstance(advance, int) or not 0 < advance <= 0x7FFFFFFF:
         fail("proof-program PC advance is out of range")
     state_size = engine.get("state_size")
     if not isinstance(state_size, int) or state_size <= 0:
         fail("proof-program semantic state size is invalid")
-    # The verifier sees this complete state transition.  Only RIP is changed;
-    # the rest of the fixed-size packet is preserved byte-for-byte.
-    insns = [
-        {"code": 0xB7, "dst_reg": 0, "src_reg": 0, "off": 0, "imm": 0},
-        {"code": 0x61, "dst_reg": 2, "src_reg": 1, "off": 0, "imm": 0},
-        {"code": 0x61, "dst_reg": 3, "src_reg": 1, "off": 4, "imm": 0},
-        {"code": 0xBF, "dst_reg": 4, "src_reg": 2, "off": 0, "imm": 0},
-        {"code": 0x07, "dst_reg": 4, "src_reg": 0, "off": 0, "imm": state_size},
-        {"code": 0x2D, "dst_reg": 4, "src_reg": 3, "off": 10, "imm": 0},
-        {"code": 0x79, "dst_reg": 5, "src_reg": 2, "off": 0, "imm": 0},
-        {"code": 0xBF, "dst_reg": 6, "src_reg": 5, "off": 0, "imm": 0},
-        {"code": 0x07, "dst_reg": 6, "src_reg": 0, "off": 0, "imm": advance},
-        {"code": 0xAD, "dst_reg": 6, "src_reg": 5, "off": 6, "imm": 0},
-        {"code": 0xBF, "dst_reg": 7, "src_reg": 6, "off": 0, "imm": 0},
-        {"code": 0x77, "dst_reg": 7, "src_reg": 0, "off": 0, "imm": 47},
-        {"code": 0x15, "dst_reg": 7, "src_reg": 0, "off": 1, "imm": 0},
-        {"code": 0x55, "dst_reg": 7, "src_reg": 0, "off": 2, "imm": 0x1FFFF},
-        {"code": 0x7B, "dst_reg": 2, "src_reg": 6, "off": 0, "imm": 0},
-        {"code": 0xB7, "dst_reg": 0, "src_reg": 0, "off": 0, "imm": 2},
-        {"code": 0x95, "dst_reg": 0, "src_reg": 0, "off": 0, "imm": 0},
-    ]
+    operations = transition.get("operations")
+    if not isinstance(operations, list):
+        fail("proof-program transition operations are malformed")
+    for operation in operations:
+        if (not isinstance(operation, dict)
+                or set(operation) != {"destination", "op", "source", "width"}
+                or operation["op"] != "gpr.copy"
+                or not isinstance(operation["destination"], int)
+                or not 0 <= operation["destination"] < 16
+                or not isinstance(operation["source"], int)
+                or not 0 <= operation["source"] < 16
+                or operation["width"] not in {32, 64}):
+            fail("proof-program transition operation is unsupported")
+
+    insns: list[dict[str, int | str]] = []
+
+    def emit(code: int, dst: int = 0, src: int = 0, off: int = 0,
+             imm: int = 0) -> None:
+        insns.append({"code": code, "dst_reg": dst, "src_reg": src,
+                      "off": off, "imm": imm})
+
+    labels: dict[str, int] = {}
+    jumps: list[tuple[int, str]] = []
+
+    def jump(code: int, dst: int, src: int, label: str, imm: int = 0) -> None:
+        jumps.append((len(insns), label))
+        emit(code, dst, src, 0, imm)
+
+    emit(0xB7, 0, imm=0)                 # fail action
+    emit(0x61, 2, 1, 0)                 # data
+    emit(0x61, 3, 1, 4)                 # data_end
+    emit(0xBF, 4, 2)                    # bounds cursor
+    emit(0x07, 4, imm=state_size)
+    jump(0x2D, 4, 3, "exit")           # if cursor > data_end
+    emit(0x79, 5, 2, 0)                 # old RIP
+    emit(0xBF, 6, 5)
+    emit(0x07, 6, imm=advance)
+    jump(0xAD, 6, 5, "exit")           # unsigned overflow
+    emit(0xBF, 7, 6)
+    emit(0x77, 7, imm=47)
+    jump(0x15, 7, 0, "apply", 0)       # lower canonical half
+    jump(0x55, 7, 0, "exit", 0x1FFFF)  # upper canonical half
+    labels["apply"] = len(insns)
+    for operation in operations:
+        source = 16 + operation["source"] * 8
+        destination = 16 + operation["destination"] * 8
+        emit(0x79, 5, 2, source)
+        if operation["width"] == 32:
+            emit(0xBC, 5, 5)            # ALU32 MOV zero-extends
+        emit(0x7B, 2, 5, destination)
+    emit(0x7B, 2, 6, 0)                 # commit RIP after checks/effects
+    emit(0xB7, 0, imm=2)                # XDP_PASS
+    labels["exit"] = len(insns)
+    emit(0x95)
+    for index, label in jumps:
+        if label not in labels:
+            fail("proof-program lowering has an unresolved label")
+        insns[index]["off"] = labels[label] - index - 1
     raw = b"".join(struct.pack("<BBhi", item["code"],
                                item["dst_reg"] | item["src_reg"] << 4,
                                item["off"], item["imm"]) for item in insns)
-    identity = whole_image.stable_id("x86-ebpf-program-v2", semantic_sha256, raw.hex())
+    identity = whole_image.stable_id("x86-ebpf-program-v3", semantic_sha256,
+                                     whole_image.canonical_bytes(transition).hex(),
+                                     raw.hex())
     return {"advance": advance, "id": identity, "insns": insns,
             "insns_sha256": whole_image.sha256_bytes(raw), "insns_size": len(raw),
             "program_type": "xdp", "semantic_engine": engine["id"],
             "semantic_artifact_sha256": semantic_sha256,
-            "state_size": state_size,
+            "state_size": state_size, "transition": transition,
             "verifier_admission": "required"}
+
+
+def semantic_instance(raw: bytes, family: Mapping[str, Any],
+                      transition: Mapping[str, Any], engine: Mapping[str, Any],
+                      semantic_sha256: str) -> dict[str, Any]:
+    program = proof_program(transition, engine, semantic_sha256)
+    identity = whole_image.stable_id("x86-semantic-instance-v1", semantic_sha256,
+                                     family["id"], raw.hex(),
+                                     whole_image.canonical_bytes(transition).hex())
+    return {
+        "capabilities": family["capabilities"], "effects": family["effects"],
+        "family": family["id"], "id": identity, "native": raw.hex(),
+        "native_sha256": whole_image.sha256_bytes(raw), "program_id": program["id"],
+        "semantic_artifact_sha256": semantic_sha256, "size": len(raw),
+        "transition": transition,
+    }
 
 
 def inventory(directory: pathlib.Path, vmlinux: pathlib.Path) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -206,9 +346,9 @@ def inventory(directory: pathlib.Path, vmlinux: pathlib.Path) -> tuple[dict[str,
 def validate_batch(pages: Sequence[Mapping[str, Any]],
                    fragments: Sequence[Mapping[str, Any]],
                    programs: Sequence[Mapping[str, Any]],
+                   instances: Sequence[Mapping[str, Any]],
                    semantic_value: Mapping[str, Any],
                    semantic_sha256: str,
-                   decoded_encodings: Sequence[tuple[bytes, Mapping[str, Any]]],
                    vmlinux: pathlib.Path | None = None,
                    relocation_sha256: str | None = None,
                    relocation_pages: Mapping[int, set[str]] | None = None) -> None:
@@ -216,7 +356,7 @@ def validate_batch(pages: Sequence[Mapping[str, Any]],
     for program in programs:
         if (set(program) != {"advance", "id", "insns", "insns_sha256", "insns_size",
                             "program_type", "semantic_artifact_sha256", "semantic_engine",
-                            "state_size", "verifier_admission"}
+                            "state_size", "transition", "verifier_admission"}
                 or program["id"] in program_by_id
                 or program["semantic_artifact_sha256"] != semantic_sha256
                 or program["semantic_engine"] != semantic_value["semantic_engine"]["id"]
@@ -225,11 +365,35 @@ def validate_batch(pages: Sequence[Mapping[str, Any]],
                 or program["state_size"] != semantic_value["semantic_engine"]["state_size"]
                 or not isinstance(program["advance"], int) or program["advance"] <= 0):
             fail("proof-program record is malformed, duplicate, or stale")
-        expected = proof_program(program["advance"],
+        expected = proof_program(program["transition"],
                                  semantic_value["semantic_engine"], semantic_sha256)
         if program != expected:
             fail("proof-program differs from the canonical semantic lowering")
         program_by_id[program["id"]] = program
+    family_by_id = {family["id"]: family for family in semantic_value["families"]}
+    instance_by_id = {}
+    for instance in instances:
+        if (not isinstance(instance, dict)
+                or set(instance) != {"capabilities", "effects", "family", "id", "native",
+                                    "native_sha256", "program_id",
+                                    "semantic_artifact_sha256", "size", "transition"}
+                or instance.get("id") in instance_by_id
+                or instance.get("semantic_artifact_sha256") != semantic_sha256
+                or not isinstance(instance.get("native"), str)):
+            fail("semantic instance record is malformed, duplicate, or stale")
+        try:
+            raw = bytes.fromhex(instance["native"])
+        except ValueError as error:
+            raise PageError("semantic instance native encoding is invalid") from error
+        match = decode_instruction(raw, semantic_value["families"])
+        family = family_by_id.get(instance["family"])
+        if match is None or family is None or match[0]["id"] != family["id"]:
+            fail("semantic instance has no exact declarative decoder")
+        expected = semantic_instance(raw, family, match[1],
+                                     semantic_value["semantic_engine"], semantic_sha256)
+        if instance != expected or instance["program_id"] not in program_by_id:
+            fail("semantic instance differs from its canonical lowering")
+        instance_by_id[instance["id"]] = instance
     page_by_id = {}
     for page in pages:
         if (not isinstance(page.get("address"), int) or page["address"] % PAGE_SIZE
@@ -256,17 +420,16 @@ def validate_batch(pages: Sequence[Mapping[str, Any]],
                 or not 0 <= page["lifted_bytes"] <= total):
             fail("page executable extent count differs from its byte total")
         page_by_id[page["id"]] = page
-    encodings = {}
-    families = {family["id"]: family for family in semantic_value["families"]}
-    for raw, family in decoded_encodings:
-        encodings[whole_image.sha256_bytes(raw)] = (raw, family)
     page_fragments: dict[str, list[Mapping[str, Any]]] = {
         identity: [] for identity in page_by_id
     }
     page_programs: dict[str, set[str]] = {identity: set() for identity in page_by_id}
     image = whole_image.ElfImage(vmlinux, "vmlinux") if vmlinux else None
-    sections = {section["name"]: section for section in image.executable_sections()} \
-        if image else {}
+    sections = {
+        section["name"]: section for section in image.sections
+        if section["flags"] & whole_image.SHF_ALLOC
+        and section["flags"] & whole_image.SHF_EXECINSTR
+    } if image else {}
     source_sha256 = whole_image.sha256_file(vmlinux) if vmlinux else None
     try:
         if image:
@@ -325,42 +488,52 @@ def validate_batch(pages: Sequence[Mapping[str, Any]],
         fragment_ids = set()
         for fragment in fragments:
             order = (fragment.get("native_address"), fragment.get("id"))
-            program = program_by_id.get(fragment.get("program_id"))
+            steps = fragment.get("semantic_steps")
+            if not isinstance(steps, list) or not steps:
+                fail("fragment semantic step list is empty or malformed")
             if (not isinstance(order[0], int) or order <= previous
                     or not isinstance(order[1], str) or order[1] in fragment_ids
                     or order[1] != whole_image.stable_id(
-                        "x86-ebpf-fragment-v2", fragment.get("basic_block_id"),
-                        fragment.get("program_id"), semantic_sha256)
+                        "x86-ebpf-fragment-v4", fragment.get("basic_block_id"),
+                        fragment.get("native_address"), fragment.get("native_size"),
+                        whole_image.canonical_bytes(steps).hex(),
+                        semantic_sha256)
                     or fragment.get("semantic_artifact_sha256") != semantic_sha256
                     or fragment.get("semantic_engine") != semantic_value["semantic_engine"]["id"]
                     or fragment.get("verifier_admission") != "required"
-                    or fragment.get("equivalence_status") != "verifier-runtime-required"
-                    or program is None
-                    or fragment.get("proof_program_sha256") != program["insns_sha256"]
-                    or fragment.get("native_size") != program["advance"]):
+                    or fragment.get("equivalence_status") != "verifier-runtime-required"):
                 fail("fragment ordering, identity, semantics, or program binding is invalid")
             step_cursor = 0
             expected_preconditions = set()
             expected_effects = set()
             expected_capabilities = set()
-            for step in fragment.get("semantic_steps", []):
-                match = encodings.get(step.get("encoding_sha256"))
+            fragment_programs = set()
+            native_steps = bytearray()
+            for step in steps:
+                instance = instance_by_id.get(step.get("instance_id")) \
+                    if isinstance(step, dict) else None
+                program = program_by_id.get(instance["program_id"]) if instance else None
                 if (not isinstance(step, dict)
-                        or set(step) != {"encoding_sha256", "family", "mnemonic",
-                                        "offset", "operands", "size"}
-                        or match is None or step["offset"] != step_cursor
-                        or step["family"] != match[1]["id"]
-                        or step["size"] != len(match[0])):
-                    fail("fragment semantic steps have a gap, overlap, or stale encoding")
-                step_cursor += step["size"]
-                expected_preconditions.update(match[1]["preconditions"])
-                expected_effects.update(match[1]["effects"])
-                expected_capabilities.update(match[1]["capabilities"])
-            if (step_cursor != fragment["native_size"]
-                    or fragment.get("semantic_preconditions") != sorted(expected_preconditions)
+                        or set(step) != {"instance_id", "offset"}
+                        or step["offset"] != step_cursor
+                        or instance is None or program is None
+                        or instance["size"] != program["advance"]):
+                    fail("fragment semantic steps have a gap or stale instance")
+                family = family_by_id[instance["family"]]
+                step_cursor += instance["size"]
+                native_steps.extend(bytes.fromhex(instance["native"]))
+                fragment_programs.add(program["id"])
+                expected_preconditions.update(family["preconditions"])
+                expected_effects.update(instance["effects"])
+                expected_capabilities.update(instance["capabilities"])
+            if (step_cursor != fragment.get("native_size")
+                    or fragment.get("semantic_preconditions") !=
+                    sorted(expected_preconditions)
                     or fragment.get("effects") != sorted(expected_effects)
-                    or fragment.get("capabilities") != sorted(expected_capabilities)):
-                fail("fragment semantic steps do not cover the exact native range")
+                    or fragment.get("capabilities") != sorted(expected_capabilities)
+                    or whole_image.sha256_bytes(bytes(native_steps)) !=
+                    fragment.get("native_bytes_sha256")):
+                fail("fragment semantic steps do not cover its exact native range")
             extent_cursor = fragment["native_address"]
             page_ids = []
             for extent in fragment.get("page_extents", []):
@@ -375,7 +548,7 @@ def validate_batch(pages: Sequence[Mapping[str, Any]],
                 extent_cursor += extent["size"]
                 page_ids.append(page["id"])
                 page_fragments[page["id"]].append(extent)
-                page_programs[page["id"]].add(program["id"])
+                page_programs[page["id"]].update(fragment_programs)
             if (extent_cursor != fragment["native_address"] + fragment["native_size"]
                     or page_ids != fragment.get("page_ids")):
                 fail("fragment page extents do not cover its exact native range")
@@ -384,6 +557,7 @@ def validate_batch(pages: Sequence[Mapping[str, Any]],
                 raw = image.bytes_at(section, fragment["native_address"],
                                      fragment["native_size"]) if section else b""
                 if (whole_image.sha256_bytes(raw) != fragment.get("native_bytes_sha256")
+                        or raw != bytes(native_steps)
                         or fragment.get("source_sha256") != source_sha256):
                     fail("fragment native bytes differ from exact vmlinux")
                 offset = 0
@@ -412,11 +586,12 @@ def validate_batch(pages: Sequence[Mapping[str, Any]],
 
 
 def collect(args: argparse.Namespace) -> tuple[
-        dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        dict[str, Any], list[dict[str, Any]], list[dict[str, Any]],
+        list[dict[str, Any]], list[dict[str, Any]]]:
     directory = pathlib.Path(args.manifest_dir).resolve()
     vmlinux = pathlib.Path(args.vmlinux).resolve()
     semantics_path = pathlib.Path(args.semantics).resolve()
-    semantic_value, encodings = semantics(semantics_path)
+    semantic_value = semantics(semantics_path)
     semantic_sha256 = whole_image.sha256_file(semantics_path)
     engine = semantic_value["semantic_engine"]
     family_by_id = {family["id"]: family for family in semantic_value["families"]}
@@ -428,16 +603,24 @@ def collect(args: argparse.Namespace) -> tuple[
         fail("objdump decoder differs from exact inventory provenance")
     pages: dict[int, dict[str, Any]] = {}
     programs: dict[str, dict[str, Any]] = {}
+    instances: dict[str, dict[str, Any]] = {}
     fragments: list[dict[str, Any]] = []
     relocations = [record for record in whole_image.lines(directory / "relocations.ndjson")
                    if record.get("image") == "vmlinux"]
     if len(relocations) != source.get("relocations"):
         fail("vmlinux relocation records differ from inventory input")
     with whole_image.ElfImage(vmlinux, "vmlinux") as image:
-        sections = {section["name"]: section for section in image.executable_sections()}
+        sections = {
+            section["name"]: section for section in image.sections
+            if section["flags"] & whole_image.SHF_ALLOC
+            and section["flags"] & whole_image.SHF_EXECINSTR
+        }
+        decoded_sections = {
+            section["name"]: section for section in image.executable_sections()
+        }
         cursors = {name: section["address"] for name, section in sections.items()}
         decoded_iter = (value for kind, value in whole_image.run_objdump(image, objdump)
-                        if kind == "instruction" and value[0] in sections)
+                        if kind == "instruction" and value[0] in decoded_sections)
         relocation_pages: dict[int, set[str]] = {}
         for relocation in relocations:
             section = sections.get(relocation.get("target_section"))
@@ -462,6 +645,9 @@ def collect(args: argparse.Namespace) -> tuple[
                         "origin", "root_kinds", "section", "sha256", "size", "source_sha256"}
             classification = entity.get("classification")
             section = sections.get(entity.get("section"))
+            decoded_origin = entity.get("origin") == "objdump-decoded"
+            dual_use_origin = entity.get("origin") == \
+                "dual-use-writable-executable-section"
             if (not required <= set(entity) or section is None
                     or entity["source_sha256"] != source["sha256"]
                     or not isinstance(classification, dict)
@@ -471,8 +657,13 @@ def collect(args: argparse.Namespace) -> tuple[
                     or not isinstance(entity["id"], str)
                     or not isinstance(entity["address"], int)
                     or not isinstance(entity["size"], int) or entity["size"] <= 0
-                    or not isinstance(entity["instructions"], int) or entity["instructions"] <= 0
-                    or entity["origin"] != "objdump-decoded"
+                    or not isinstance(entity["instructions"], int)
+                    or (decoded_origin and entity["instructions"] <= 0)
+                    or (dual_use_origin and
+                        (entity["instructions"] != 0
+                         or not section["flags"] & whole_image.SHF_WRITE
+                         or not isinstance(entity.get("state_region_id"), str)))
+                    or not (decoded_origin or dual_use_origin)
                     or entity["address"] != cursors[entity["section"]]
                     or entity["address"] + entity["size"] > section["address"] + section["size"]):
                 fail("x86 basic-block stream has a gap, overlap, or invalid binding")
@@ -483,23 +674,24 @@ def collect(args: argparse.Namespace) -> tuple[
             if whole_image.sha256_bytes(raw) != entity["sha256"]:
                 fail("basic-block bytes differ from exact vmlinux")
             decoded = []
-            decoded_bytes = 0
-            while decoded_bytes < entity["size"]:
-                try:
-                    decoded_section, decoded_address, instruction, mnemonic, operands = \
-                        next(decoded_iter)
-                except StopIteration as error:
-                    raise PageError(
-                        "objdump instruction stream ended inside a basic block") from error
-                if (decoded_section != entity["section"]
-                        or decoded_address != entity["address"] + decoded_bytes
-                        or decoded_bytes + len(instruction) > entity["size"]
-                        or raw[decoded_bytes:decoded_bytes + len(instruction)] != instruction):
-                    fail("objdump instruction stream differs from exact basic-block bytes")
-                decoded.append((instruction, mnemonic, operands))
-                decoded_bytes += len(instruction)
-            if len(decoded) != entity["instructions"]:
-                fail("objdump instruction count differs from exact basic-block record")
+            if decoded_origin:
+                decoded_bytes = 0
+                while decoded_bytes < entity["size"]:
+                    try:
+                        decoded_section, decoded_address, instruction, mnemonic, operands = \
+                            next(decoded_iter)
+                    except StopIteration as error:
+                        raise PageError(
+                            "objdump instruction stream ended inside a basic block") from error
+                    if (decoded_section != entity["section"]
+                            or decoded_address != entity["address"] + decoded_bytes
+                            or decoded_bytes + len(instruction) > entity["size"]
+                            or raw[decoded_bytes:decoded_bytes + len(instruction)] != instruction):
+                        fail("objdump instruction stream differs from exact basic-block bytes")
+                    decoded.append((instruction, mnemonic, operands))
+                    decoded_bytes += len(instruction)
+                if len(decoded) != entity["instructions"]:
+                    fail("objdump instruction count differs from exact basic-block record")
             cursors[entity["section"]] += entity["size"]
             blocks += 1
             instructions += entity["instructions"]
@@ -515,7 +707,7 @@ def collect(args: argparse.Namespace) -> tuple[
                     "extents": 0, "instructions": 0, "executable_bytes": 0,
                     "effects": set(), "capabilities": set(), "roots": set(),
                     "membership": hashlib.sha256(), "last_block": None, "sections": set(),
-                    "lifted_blocks": 0, "lifted_bytes": 0, "programs": set(),
+                    "lifted_fragments": 0, "lifted_bytes": 0, "programs": set(),
                     "relocations": relocation_pages.get(base, set()),
                 })
                 if address < page["last_end"]:
@@ -537,60 +729,85 @@ def collect(args: argparse.Namespace) -> tuple[
                 page["last_end"] = address + size
                 page["executable_bytes"] += size
                 offset += size
-            lifted = lift(decoded, encodings)
-            if lifted is not None:
-                if (entity["address"] > 0xFFFFFFFFFFFFFFFF - entity["size"]
-                        or not canonical_x86_64(entity["address"])
-                        or not canonical_x86_64(entity["address"] + entity["size"])):
+            runs: list[list[dict[str, Any]]] = []
+            for step in lift(decoded, semantic_value["families"]):
+                if (not runs
+                        or step["offset"] !=
+                        runs[-1][-1]["offset"] + runs[-1][-1]["size"]):
+                    runs.append([])
+                runs[-1].append(step)
+            for run in runs:
+                run_offset = run[0]["offset"]
+                run_size = run[-1]["offset"] + run[-1]["size"] - run_offset
+                native = raw[run_offset:run_offset + run_size]
+                address = entity["address"] + run_offset
+                if (address > 0xFFFFFFFFFFFFFFFF - len(native)
+                        or not canonical_x86_64(address)
+                        or not canonical_x86_64(address + len(native))):
                     fail("lifted fragment violates its canonical RIP preconditions")
-                semantic_families = [family_by_id[step["family"]] for step in lifted]
-                semantic_effects = sorted({effect for family in semantic_families
-                                           for effect in family["effects"]})
-                semantic_capabilities = sorted({capability for family in semantic_families
-                                                for capability in family["capabilities"]})
-                preconditions = sorted({condition for family in semantic_families
-                                        for condition in family["preconditions"]})
-                program = proof_program(entity["size"], engine, semantic_sha256)
-                programs.setdefault(program["id"], program)
+                semantic_steps = []
+                semantic_effects = set()
+                semantic_capabilities = set()
+                semantic_preconditions = set()
+                program_ids = set()
+                for step in run:
+                    step_native = bytes.fromhex(step["native"])
+                    family = family_by_id[step["family"]]
+                    instance = semantic_instance(
+                        step_native, family, step["transition"], engine, semantic_sha256)
+                    program = proof_program(step["transition"], engine, semantic_sha256)
+                    instances.setdefault(instance["id"], instance)
+                    programs.setdefault(program["id"], program)
+                    program_ids.add(program["id"])
+                    semantic_effects.update(instance["effects"])
+                    semantic_capabilities.update(instance["capabilities"])
+                    semantic_preconditions.update(family["preconditions"])
+                    semantic_steps.append({
+                        "instance_id": instance["id"],
+                        "offset": step["offset"] - run_offset,
+                    })
                 page_ids = []
                 page_extents = []
-                remaining = entity["size"]
-                address = entity["address"]
+                remaining = len(native)
+                extent_address = address
                 while remaining:
-                    base = address & ~(PAGE_SIZE - 1)
+                    base = extent_address & ~(PAGE_SIZE - 1)
                     page = pages[base]
-                    size = min(base + PAGE_SIZE - address, remaining)
-                    page["lifted_blocks"] += 1
+                    size = min(base + PAGE_SIZE - extent_address, remaining)
+                    page["lifted_fragments"] += 1
                     page["lifted_bytes"] += size
-                    page["programs"].add(program["id"])
+                    page["programs"].update(program_ids)
                     page_id = whole_image.stable_id(
                         "koperation-page-v2", "vmlinux", page["address"], PAGE_SIZE)
                     page_ids.append(page_id)
-                    native_offset = address - entity["address"]
+                    native_offset = extent_address - address
                     page_extents.append({
-                        "address": address, "page_id": page_id, "size": size,
+                        "address": extent_address, "page_id": page_id, "size": size,
                         "native_bytes_sha256": whole_image.sha256_bytes(
-                            raw[native_offset:native_offset + size]),
+                            native[native_offset:native_offset + size]),
                     })
-                    address += size
+                    extent_address += size
                     remaining -= size
                 fragments.append({
-                    "basic_block_id": entity["id"], "capabilities": semantic_capabilities,
-                    "decoder": {"kind": "objdump+exact-encoding-table",
+                    "basic_block_id": entity["id"],
+                    "capabilities": sorted(semantic_capabilities),
+                    "decoder": {"kind": "objdump+declarative-x86-v2",
                                 "objdump_sha256": tool["sha256"],
                                 "version": engine["id"]},
-                    "effects": semantic_effects,
+                    "effects": sorted(semantic_effects),
                     "equivalence_status": "verifier-runtime-required",
-                    "id": whole_image.stable_id("x86-ebpf-fragment-v2", entity["id"],
-                                                 program["id"], semantic_sha256),
-                    "native_address": entity["address"],
-                    "native_bytes_sha256": entity["sha256"],
-                    "native_size": entity["size"], "page_extents": page_extents,
+                    "id": whole_image.stable_id(
+                        "x86-ebpf-fragment-v4", entity["id"], address, len(native),
+                        whole_image.canonical_bytes(semantic_steps).hex(),
+                        semantic_sha256),
+                    "native_address": address,
+                    "native_bytes_sha256": whole_image.sha256_bytes(native),
+                    "native_size": len(native), "page_extents": page_extents,
                     "page_ids": page_ids,
-                    "program_id": program["id"], "proof_program_sha256": program["insns_sha256"],
-                    "semantic_engine": engine["id"], "semantic_preconditions": preconditions,
+                    "semantic_engine": engine["id"],
+                    "semantic_preconditions": sorted(semantic_preconditions),
                     "semantic_artifact_sha256": semantic_sha256,
-                    "semantic_steps": lifted,
+                    "semantic_steps": semantic_steps,
                     "section": entity["section"], "source_sha256": source["sha256"],
                     "verifier_admission": "required",
                 })
@@ -633,7 +850,7 @@ def collect(args: argparse.Namespace) -> tuple[
                 "id": whole_image.stable_id("koperation-page-v2", "vmlinux",
                                              page["address"], PAGE_SIZE),
                 "image": "vmlinux", "instructions": page["instructions"],
-                "lifted_basic_blocks": page["lifted_blocks"],
+                "lifted_fragments": page["lifted_fragments"],
                 "lifted_bytes": page["lifted_bytes"],
                 "executable_bytes": executable_bytes,
                 "executable_bytes_sha256": "sha256:" + native_digest.hexdigest(),
@@ -655,39 +872,50 @@ def collect(args: argparse.Namespace) -> tuple[
                 },
             })
         executable = sum(section["size"] for section in sections.values())
-        if not records or covered != executable or executable != source["code"]["executable_bytes"]:
+        measured_executable = source.get("executable", {}).get(
+            "bytes", source["code"]["executable_bytes"])
+        if not records or covered != executable or executable != measured_executable:
             fail("page batching does not close the exact executable-byte set")
     program_records = sorted(programs.values(), key=lambda item: item["id"])
+    instance_records = sorted(instances.values(), key=lambda item: item["id"])
     fragments.sort(key=lambda item: (item["native_address"], item["id"]))
-    validate_batch(records, fragments, program_records, semantic_value,
-                   semantic_sha256, encodings, vmlinux,
+    validate_batch(records, fragments, program_records, instance_records,
+                   semantic_value, semantic_sha256, vmlinux,
                    manifest["artifacts"]["relocations.ndjson"]["sha256"],
                    relocation_pages)
     streams = {
         "page-obligations.ndjson": records,
         "fragment-proofs.ndjson": fragments,
         "proof-programs.ndjson": program_records,
+        "semantic-instances.ndjson": instance_records,
     }
     artifacts = {}
     for name, values in streams.items():
-        wire = b"".join(whole_image.canonical_bytes(record) for record in values)
-        artifacts[name] = {"bytes": len(wire), "file": name, "records": len(values),
-                           "sha256": whole_image.sha256_bytes(wire)}
-    pages_touched = sum(record["lifted_basic_blocks"] > 0 for record in records)
+        digest = hashlib.sha256()
+        size = 0
+        for record in values:
+            wire = whole_image.canonical_bytes(record)
+            digest.update(wire)
+            size += len(wire)
+        artifacts[name] = {
+            "bytes": size, "file": name, "records": len(values),
+            "sha256": "sha256:" + digest.hexdigest(),
+        }
+    pages_touched = sum(record["lifted_fragments"] > 0 for record in records)
     lifted_bytes = sum(record["native_size"] for record in fragments)
     result = {
         "artifact_kind": "ebpfos-whole-image-page-obligations",
         "counts": {"basic_blocks": blocks, "executable_bytes": covered,
-                   "instructions": instructions, "lifted_basic_blocks": len(fragments),
+                   "instructions": instructions, "lifted_fragments": len(fragments),
                    "lifted_bytes": lifted_bytes, "lifted_pages_touched": pages_touched,
                    "pages": len(records), "proof_programs": len(program_records),
+                   "semantic_instances": len(instance_records),
                    "page_bytes_proved": 0, "page_bytes_required": covered,
                    "page_proofs_proved": 0, "page_proofs_required": len(records),
-                   "unproved_basic_blocks": blocks - len(fragments),
                    "unproved_bytes": covered - lifted_bytes},
         "artifacts": artifacts,
         "entities_sha256": manifest["artifacts"]["entities.ndjson"]["sha256"],
-        "execution_proof_complete": False, "format_version": 1,
+        "execution_proof_complete": False, "format_version": 2,
         "inventory_manifest_sha256": whole_image.sha256_file(
             directory / "whole-image.manifest.json"),
         "native_fallback_policy": "forbidden", "page_size": PAGE_SIZE,
@@ -697,33 +925,27 @@ def collect(args: argparse.Namespace) -> tuple[
         "semantic_engine_sha256": semantic_sha256,
         "source": {"id": "vmlinux", "sha256": source["sha256"]},
     }
-    return result, records, fragments, program_records
+    return result, records, fragments, program_records, instance_records
 
 
 def header_bytes(programs: Sequence[Mapping[str, Any]],
+                 instances: Sequence[Mapping[str, Any]],
                  semantic_value: Mapping[str, Any],
                  manifest: Mapping[str, Any]) -> bytes:
     state_size = semantic_value["semantic_engine"]["state_size"]
     semantic_sha256 = manifest["semantic_engine_sha256"]
-    encodings = []
-    for family in semantic_value["families"]:
-        for encoded in family["encodings"]:
-            raw = bytes.fromhex(encoded)
-            encodings.append({
-                "bytes": raw, "family": family["id"],
-                "id": whole_image.stable_id("x86-native-semantic-v2",
-                                             semantic_sha256, family["id"], raw.hex()),
-                "sha256": whole_image.sha256_bytes(raw),
-            })
-    encodings.sort(key=lambda item: (item["family"], item["bytes"]))
+    encodings = [{**item, "bytes": bytes.fromhex(item["native"])}
+                 for item in instances]
     program_set = whole_image.sha256_bytes(whole_image.canonical_bytes({
         "semantic_artifact_sha256": semantic_sha256,
-        "programs": [{"id": item["id"], "sha256": item["insns_sha256"]}
+        "programs": [{"id": item["id"], "sha256": item["insns_sha256"],
+                      "transition": item["transition"]}
                      for item in programs],
     }))
     encoding_set = whole_image.sha256_bytes(whole_image.canonical_bytes({
         "semantic_artifact_sha256": semantic_sha256,
-        "encodings": [{"id": item["id"], "sha256": item["sha256"]}
+        "encodings": [{"id": item["id"], "sha256": item["native_sha256"],
+                       "transition": item["transition"]}
                       for item in encodings],
     }))
     output = [
@@ -743,11 +965,37 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
         f'#define EBPFOS_BULK_OBLIGATION_CLOSURE_SHA256 "{manifest["obligation_closure_sha256"]}"',
         f'#define EBPFOS_BULK_PROGRAM_SET_SHA256 "{program_set}"',
         f'#define EBPFOS_BULK_ENCODING_SET_SHA256 "{encoding_set}"',
+        "#define EBPFOS_BULK_EFFECT_GPR_COPY 1u",
+        "struct ebpfos_bulk_effect { uint8_t kind, destination, source, width; };",
         "struct ebpfos_bulk_program { const char *id; const char *sha256; "
-        "uint32_t advance; const struct bpf_insn *insns; size_t count; };",
+        "uint32_t advance; const struct bpf_insn *insns; size_t count; "
+        "const struct ebpfos_bulk_effect *effects; size_t effect_count; };",
         "struct ebpfos_bulk_encoding { const char *id; const char *family; "
-        "const char *sha256; const uint8_t *bytes; size_t size; };",
+        "const char *sha256; const uint8_t *bytes; size_t size; "
+        "const struct ebpfos_bulk_effect *effects; size_t effect_count; };",
     ]
+    transitions: dict[bytes, int] = {}
+
+    def effects(transition: Mapping[str, Any]) -> tuple[str, int]:
+        operations = transition["operations"]
+        if not operations:
+            return "NULL", 0
+        key = whole_image.canonical_bytes(operations)
+        index = transitions.get(key)
+        if index is None:
+            index = len(transitions)
+            transitions[key] = index
+            output.append(
+                f"static const struct ebpfos_bulk_effect ebpfos_bulk_effects_{index}[] = {{")
+            for operation in operations:
+                output.append("\t{ EBPFOS_BULK_EFFECT_GPR_COPY, %du, %du, %du }," %
+                              (operation["destination"], operation["source"],
+                               operation["width"]))
+            output.append("};")
+        return f"ebpfos_bulk_effects_{index}", len(operations)
+
+    for item in [*programs, *encodings]:
+        effects(item["transition"])
     for index, program in enumerate(programs):
         output.append(f"static const struct bpf_insn ebpfos_bulk_insns_{index}[] = {{")
         for insn in program["insns"]:
@@ -761,17 +1009,20 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
         output.append(f"static const uint8_t ebpfos_bulk_native_{index}[] = {{ {values} }};")
     output.append("static const struct ebpfos_bulk_program ebpfos_bulk_programs[] = {")
     for index, program in enumerate(programs):
+        effect_name, effect_count = effects(program["transition"])
         output.append("\t{ \"%s\", \"%s\", %du, ebpfos_bulk_insns_%d, "
-                      "sizeof(ebpfos_bulk_insns_%d) / sizeof(ebpfos_bulk_insns_%d[0]) }," %
+                      "sizeof(ebpfos_bulk_insns_%d) / sizeof(ebpfos_bulk_insns_%d[0]), "
+                      "%s, %du }," %
                       (program["id"], program["insns_sha256"], program["advance"],
-                       index, index, index))
+                       index, index, index, effect_name, effect_count))
     output.append("};")
     output.append("static const struct ebpfos_bulk_encoding ebpfos_bulk_encodings[] = {")
     for index, encoding in enumerate(encodings):
+        effect_name, effect_count = effects(encoding["transition"])
         output.append("\t{ \"%s\", \"%s\", \"%s\", ebpfos_bulk_native_%d, "
-                      "sizeof(ebpfos_bulk_native_%d) }," %
-                      (encoding["id"], encoding["family"], encoding["sha256"],
-                       index, index))
+                      "sizeof(ebpfos_bulk_native_%d), %s, %du }," %
+                      (encoding["id"], encoding["family"], encoding["native_sha256"],
+                       index, index, effect_name, effect_count))
     output.extend([
         "};",
         "#define EBPFOS_BULK_PROGRAM_COUNT "
@@ -788,17 +1039,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     output = pathlib.Path(args.output).resolve()
     if output.exists() or not output.parent.is_dir():
         fail("page-obligation output exists or has no parent")
-    manifest, records, fragments, programs = collect(args)
+    manifest, records, fragments, programs, instances = collect(args)
     manifest["obligation_closure_sha256"] = whole_image.sha256_bytes(
         whole_image.canonical_bytes(manifest))
-    semantic_value, _encodings = semantics(pathlib.Path(args.semantics).resolve())
-    header = header_bytes(programs, semantic_value, manifest)
+    semantic_value = semantics(pathlib.Path(args.semantics).resolve())
+    header = header_bytes(programs, instances, semantic_value, manifest)
     manifest["generated_header_sha256"] = whole_image.sha256_bytes(header)
     stage = pathlib.Path(tempfile.mkdtemp(prefix=".whole-image-pages.", dir=output.parent))
     try:
         for name, values in (("page-obligations.ndjson", records),
                              ("fragment-proofs.ndjson", fragments),
-                             ("proof-programs.ndjson", programs)):
+                             ("proof-programs.ndjson", programs),
+                             ("semantic-instances.ndjson", instances)):
             with (stage / name).open("wb") as stream:
                 for record in values:
                     stream.write(whole_image.canonical_bytes(record))
@@ -813,11 +1065,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def verify(args: argparse.Namespace) -> dict[str, Any]:
-    expected, records, fragments, programs = collect(args)
+    expected, records, fragments, programs, instances = collect(args)
     expected["obligation_closure_sha256"] = whole_image.sha256_bytes(
         whole_image.canonical_bytes(expected))
-    semantic_value, _encodings = semantics(pathlib.Path(args.semantics).resolve())
-    header = header_bytes(programs, semantic_value, expected)
+    semantic_value = semantics(pathlib.Path(args.semantics).resolve())
+    header = header_bytes(programs, instances, semantic_value, expected)
     expected["generated_header_sha256"] = whole_image.sha256_bytes(header)
     directory = pathlib.Path(args.output).resolve()
     actual = load(directory / "page-obligations.manifest.json", "page manifest")
@@ -825,12 +1077,13 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         fail("page manifest differs from exact whole-image obligations")
     for name, values in (("page-obligations.ndjson", records),
                          ("fragment-proofs.ndjson", fragments),
-                         ("proof-programs.ndjson", programs)):
+                         ("proof-programs.ndjson", programs),
+                         ("semantic-instances.ndjson", instances)):
         stream = directory / name
         artifact = actual["artifacts"][name]
         if (stream.stat().st_size != artifact["bytes"]
                 or whole_image.sha256_file(stream) != artifact["sha256"]
-                or list(whole_image.lines(stream)) != values):
+                or not records_equal(stream, values)):
             fail(f"{name} differs from exact whole-image obligations")
     if (directory / "proof-batch.h").read_bytes() != header:
         fail("generated proof header differs from exact program batch")

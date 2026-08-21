@@ -163,7 +163,8 @@ def run_evidence(args: argparse.Namespace, macros: Mapping[str, str],
             or summary["encoding_set"] != macros["EBPFOS_BULK_ENCODING_SET_SHA256"]
             or summary["page_claim"] != "NOT_MADE"):
         fail("bulk batch summary or stale-program rollback is not exact")
-    if (native != {"control_effect": "ISA_TABLE_NONE", "gpr16": str(encodings),
+    if (native != {"control_effect": "DECLARED_NONE",
+                   "gpr_state_exact": str(encodings),
                    "memory_guard": str(encodings), "rflags": str(encodings),
                    "rflags_ptrace_mask": "TF,RF", "rip_fallthrough": str(encodings)}):
         fail("native encoding state oracle does not cover the exact encoding set")
@@ -199,15 +200,16 @@ def build(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict[str, Any]
     batch = pathlib.Path(args.batch).resolve()
     manifest = load(batch / "page-obligations.manifest.json", "page manifest")
     programs = list(whole_image.lines(batch / "proof-programs.ndjson"))
+    instances = list(whole_image.lines(batch / "semantic-instances.ndjson"))
     semantic_path = pathlib.Path(args.semantics).resolve()
-    semantic, encodings = whole_image_pages.semantics(semantic_path)
+    semantic = whole_image_pages.semantics(semantic_path)
     semantic_sha = whole_image.sha256_file(semantic_path)
     if (manifest.get("generated_header_sha256") !=
             whole_image.sha256_file(batch / "proof-batch.h")
             or manifest.get("semantic_engine_sha256") != semantic_sha):
         fail("page batch header or semantics differs from its manifest")
     for name in ("page-obligations.ndjson", "fragment-proofs.ndjson",
-                 "proof-programs.ndjson"):
+                 "proof-programs.ndjson", "semantic-instances.ndjson"):
         artifact = manifest.get("artifacts", {}).get(name)
         path = batch / name
         if (not isinstance(artifact, dict) or path.stat().st_size != artifact.get("bytes")
@@ -220,12 +222,15 @@ def build(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict[str, Any]
     exact_args = types.SimpleNamespace(
         manifest_dir=args.inventory, vmlinux=args.vmlinux,
         semantics=args.semantics, objdump=args.objdump)
-    expected, pages, fragments, exact_programs = whole_image_pages.collect(exact_args)
+    expected, pages, fragments, exact_programs, exact_instances = \
+        whole_image_pages.collect(exact_args)
     expected["obligation_closure_sha256"] = whole_image.sha256_bytes(
         whole_image.canonical_bytes(expected))
-    expected_header = whole_image_pages.header_bytes(exact_programs, semantic, expected)
+    expected_header = whole_image_pages.header_bytes(
+        exact_programs, exact_instances, semantic, expected)
     expected["generated_header_sha256"] = whole_image.sha256_bytes(expected_header)
     if manifest != expected or programs != exact_programs or \
+            instances != exact_instances or \
             (batch / "proof-batch.h").read_bytes() != expected_header:
         fail("page batch does not recompute from exact decoded vmlinux fragments")
     macros = header_macros(batch / "proof-batch.h")
@@ -233,8 +238,7 @@ def build(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict[str, Any]
     if macros != exact_macros:
         fail("generated header does not bind the supplied inventory/image closure")
     programs = exact_programs
-    run = run_evidence(args, macros, programs,
-                       sum(len(family["encodings"]) for family in semantic["families"]))
+    run = run_evidence(args, macros, programs, len(exact_instances))
     statuses = []
     proved_pages = 0
     proved_page_bytes = 0
@@ -258,8 +262,8 @@ def build(args: argparse.Namespace) -> tuple[dict[str, Any], list[dict[str, Any]
     certificate = {
         "artifact_kind": "ebpfos-whole-image-page-proof-certificate",
         "boundary": {
-            "proved": "exact NOP fragments backed by admitted canonical eBPF state transitions and KVM native state oracles",
-            "unproved": "every runtime executable page has at least one unsupported fragment; all non-NOP semantics, root takeover, donor retirement, and the all-eBPF MVP",
+            "proved": "exact NOP and register-to-register MOV fragments backed by admitted canonical eBPF state transitions and KVM native state oracles",
+            "unproved": "every incomplete executable page and every unsupported instruction semantic; root takeover, donor retirement, and the all-eBPF MVP",
         },
         "counts": {
             "fragment_bytes_proved": fragment_bytes,
