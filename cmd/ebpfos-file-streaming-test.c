@@ -48,7 +48,13 @@
 	"sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b"
 #define EBPFOS_SPLIT_READER_USE 6U
 #define EBPFOS_SPLIT_WRITER_USE 7U
+#define EBPFOS_SPLIT_V2_READER_USE 8U
+#define EBPFOS_SPLIT_V2_WRITER_USE 9U
 #define EBPFOS_SPLIT_TRANSITION_ID 0x201ULL
+#define EBPFOS_SPLIT_V2_READER_PROVIDER_TYPE 6ULL
+#define EBPFOS_SPLIT_V2_WRITER_PROVIDER_TYPE 7ULL
+#define EBPFOS_SPLIT_V2_VALUE_SIZE 2080U
+#define EBPFOS_SPLIT_V2_MAP_ENTRIES 16386U
 #define EBPFOS_SPLIT_GRAPH_SHAPE 2U
 #define EBPFOS_BPF_ID_RETIRE_ATTEMPTS 5000U
 #define EBPFOS_FILE_CHECKPOINT_MAGIC "EBPFSCP1"
@@ -228,6 +234,28 @@ struct ebpfos_ioc_file_checkpoint_experimental {
 	_IOWR(EBPFOS_IOC_MAGIC, 0x3a, \
 	      struct ebpfos_ioc_file_checkpoint_experimental)
 
+struct ebpfos_ioc_state_adapter_target_pair_experimental {
+	int32_t adapter_fd;
+	int32_t reader_admission_fd;
+	int32_t writer_admission_fd;
+	uint32_t flags;
+	uint32_t reader_state;
+	uint32_t writer_state;
+	uint64_t reader_grant_id;
+	uint64_t writer_grant_id;
+	uint32_t reader_prog_id;
+	uint32_t reader_map_id;
+	uint32_t writer_prog_id;
+	uint32_t writer_map_id;
+	uint8_t adapter_content_digest[32];
+	uint8_t reader_content_digest[32];
+	uint8_t writer_content_digest[32];
+};
+
+#define EBPFOS_IOC_STATE_ADAPTER_TARGET_PAIR_EXPERIMENTAL \
+	_IOWR(EBPFOS_IOC_MAGIC, 0x3d, \
+	      struct ebpfos_ioc_state_adapter_target_pair_experimental)
+
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_publish_experimental) ==
 	       240, "experimental split publish ABI drift");
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_control_experimental) ==
@@ -236,6 +264,9 @@ _Static_assert(sizeof(struct ebpfos_file_checkpoint_manifest_v1_experimental) ==
 	       300, "experimental checkpoint manifest ABI drift");
 _Static_assert(sizeof(struct ebpfos_ioc_file_checkpoint_experimental) == 448,
 	       "experimental checkpoint ioctl ABI drift");
+_Static_assert(
+	sizeof(struct ebpfos_ioc_state_adapter_target_pair_experimental) == 152,
+	"experimental state-adapter target-pair ioctl ABI drift");
 #else
 #define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
 #define EMPTY_CATCHUP_WITNESS 1U
@@ -543,21 +574,38 @@ static int digest_nonzero(const unsigned char digest[32])
 	return 0;
 }
 
-static int v2_map_image_sha256(int map_fd, unsigned char digest[32])
+static int map_image_sha256(int map_fd, uint32_t max_entries,
+			    size_t value_size, unsigned char digest[32])
 {
 	struct ebpfos_sha256 context;
-	union v2_value_oracle value;
+	unsigned char *value;
 	uint32_t key;
+	int saved_errno;
+
+	value = calloc(1, value_size);
+	if (!value)
+		return -1;
 
 	ebpfos_sha256_init(&context);
-	for (key = 0; key < EBPFOS_FILE_V2_MAX_ENTRIES; key++) {
-		if (ebpfos_map_lookup(map_fd, &key, &value))
+	for (key = 0; key < max_entries; key++) {
+		if (ebpfos_map_lookup(map_fd, &key, value)) {
+			saved_errno = errno;
+			free(value);
+			errno = saved_errno;
 			return -1;
+		}
 		ebpfos_sha256_update(&context, &key, sizeof(key));
-		ebpfos_sha256_update(&context, &value, sizeof(value));
+		ebpfos_sha256_update(&context, value, value_size);
 	}
 	ebpfos_sha256_final(&context, digest);
+	free(value);
 	return 0;
+}
+
+static int v2_map_image_sha256(int map_fd, unsigned char digest[32])
+{
+	return map_image_sha256(map_fd, EBPFOS_FILE_V2_MAX_ENTRIES,
+				EBPFOS_FILE_V2_VALUE_SIZE, digest);
 }
 
 static int checkpoint_record_valid(
@@ -1810,6 +1858,12 @@ int main(void)
 	struct ebpfos_admitted_component split_writer_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
+	struct ebpfos_admitted_component target_reader_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component target_writer_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
 	struct ebpfos_admitted_component restore_reader_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
@@ -1842,10 +1896,25 @@ int main(void)
 	struct ebpfos_ioc_admission_info split_writer_info;
 	struct ebpfos_ioc_admission_info split_reader_consumed_info;
 	struct ebpfos_ioc_admission_info split_writer_consumed_info;
+	struct ebpfos_ioc_admission_info target_reader_info;
+	struct ebpfos_ioc_admission_info target_writer_info;
+	struct ebpfos_ioc_admission_info target_reader_after_info;
+	struct ebpfos_ioc_admission_info target_writer_after_info;
 	struct ebpfos_ioc_state_adapter_seal state_adapter_request;
 	struct ebpfos_ioc_state_adapter_info state_adapter_info = {
 		.adapter_fd = -1,
 	};
+	struct ebpfos_ioc_state_adapter_target_pair_experimental target_pair = {
+		.adapter_fd = -1,
+		.reader_admission_fd = -1,
+		.writer_admission_fd = -1,
+	};
+	struct ebpfos_ioc_state_adapter_target_pair_experimental
+		target_pair_swapped = {
+			.adapter_fd = -1,
+			.reader_admission_fd = -1,
+			.writer_admission_fd = -1,
+		};
 	struct ebpfos_ioc_admission_info restore_reader_info;
 	struct ebpfos_ioc_admission_info restore_writer_info;
 	struct ebpfos_ioc_file_split_publish_experimental split_publish = {
@@ -1966,6 +2035,8 @@ int main(void)
 	char state_adapter_program_sha256[65];
 	unsigned char split_map_sha256_before[2][EBPFOS_SHA256_SIZE];
 	unsigned char split_map_sha256_after[2][EBPFOS_SHA256_SIZE];
+	unsigned char target_map_sha256_before[2][EBPFOS_SHA256_SIZE];
+	unsigned char target_map_sha256_after[2][EBPFOS_SHA256_SIZE];
 	size_t split_size = 0;
 	size_t repair_size = 0;
 	size_t post_retire_size = 0;
@@ -2815,6 +2886,160 @@ int main(void)
 	}
 	digest_hex(state_adapter.content_digest,
 		   state_adapter_content_sha256);
+	if (ebpfos_package_seal_component(admission_package, control,
+					  "split-v2-reader",
+					  &target_reader_component) ||
+	    ebpfos_package_seal_component(admission_package, control,
+					  "split-v2-writer",
+					  &target_writer_component) ||
+	    admitted_component_status(control, &target_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &target_reader_info) ||
+	    admitted_component_status(control, &target_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &target_writer_info)) {
+		perror("seal signed split-v2 target pair");
+		goto out;
+	}
+	if (le32toh(target_reader_info.descriptor.use) !=
+			EBPFOS_SPLIT_V2_READER_USE ||
+	    le32toh(target_writer_info.descriptor.use) !=
+			EBPFOS_SPLIT_V2_WRITER_USE ||
+	    le64toh(target_reader_info.descriptor.provider_type_id) !=
+			EBPFOS_SPLIT_V2_READER_PROVIDER_TYPE ||
+	    le64toh(target_writer_info.descriptor.provider_type_id) !=
+			EBPFOS_SPLIT_V2_WRITER_PROVIDER_TYPE ||
+	    le64toh(target_reader_info.descriptor.transition_id) !=
+			EBPFOS_STATE_ADAPTER_SPLIT_TRANSITION_ID ||
+	    le64toh(target_writer_info.descriptor.transition_id) !=
+			EBPFOS_STATE_ADAPTER_SPLIT_TRANSITION_ID ||
+	    le64toh(target_reader_info.descriptor.runtime_schema_u64) !=
+			EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA ||
+	    le64toh(target_writer_info.descriptor.runtime_schema_u64) !=
+			EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA ||
+	    le64toh(target_reader_info.descriptor.capability_mask) !=
+			(EBPFOS_CAP_FILE_READ | EBPFOS_CAP_FILE_MIGRATE) ||
+	    le64toh(target_writer_info.descriptor.capability_mask) !=
+			(EBPFOS_CAP_FILE_APPEND | EBPFOS_CAP_FILE_MIGRATE) ||
+	    le32toh(target_reader_info.descriptor.resource.key_size) !=
+			(uint32_t)sizeof(uint32_t) ||
+	    le32toh(target_writer_info.descriptor.resource.key_size) !=
+			(uint32_t)sizeof(uint32_t) ||
+	    le32toh(target_reader_info.descriptor.resource.value_size) !=
+			EBPFOS_SPLIT_V2_VALUE_SIZE ||
+	    le32toh(target_writer_info.descriptor.resource.value_size) !=
+			EBPFOS_SPLIT_V2_VALUE_SIZE ||
+	    le32toh(target_reader_info.descriptor.resource.max_entries) !=
+			EBPFOS_SPLIT_V2_MAP_ENTRIES ||
+	    le32toh(target_writer_info.descriptor.resource.max_entries) !=
+			EBPFOS_SPLIT_V2_MAP_ENTRIES ||
+	    le64toh(target_reader_info.descriptor.predecessor_policy_generation) !=
+			2 ||
+	    le64toh(target_writer_info.descriptor.predecessor_policy_generation) !=
+			2 ||
+	    memcmp(target_reader_info.descriptor.predecessor_policy_digest,
+		   split_reader_info.descriptor.policy_record_digest, 32) ||
+	    memcmp(target_writer_info.descriptor.predecessor_policy_digest,
+		   split_writer_info.descriptor.policy_record_digest, 32) ||
+	    memcmp(target_reader_info.descriptor.predecessor_content_digest,
+		   split_reader_component.content_digest, 32) ||
+	    memcmp(target_writer_info.descriptor.predecessor_content_digest,
+		   split_writer_component.content_digest, 32) ||
+	    target_reader_info.descriptor.provider_type_id !=
+			state_adapter_info.record.target_reader.provider_type_id ||
+	    target_writer_info.descriptor.provider_type_id !=
+			state_adapter_info.record.target_writer.provider_type_id ||
+	    target_reader_info.descriptor.transition_id !=
+			state_adapter_info.record.target_reader.transition_id ||
+	    target_writer_info.descriptor.transition_id !=
+			state_adapter_info.record.target_writer.transition_id ||
+	    target_reader_info.descriptor.runtime_schema_u64 !=
+			state_adapter_info.record.target_reader.runtime_schema_u64 ||
+	    target_writer_info.descriptor.runtime_schema_u64 !=
+			state_adapter_info.record.target_writer.runtime_schema_u64 ||
+	    target_reader_info.descriptor.capability_mask !=
+			state_adapter_info.record.target_reader.capability_mask ||
+	    target_writer_info.descriptor.capability_mask !=
+			state_adapter_info.record.target_writer.capability_mask ||
+	    target_reader_component.grant_id == target_writer_component.grant_id ||
+	    target_reader_component.prog_id == target_writer_component.prog_id ||
+	    target_reader_component.map_id == target_writer_component.map_id ||
+	    !memcmp(target_reader_component.content_digest,
+		    target_writer_component.content_digest, 32)) {
+		fprintf(stderr,
+			"signed split-v2 target descriptor oracle mismatch\n");
+		goto out;
+	}
+	if (map_image_sha256(target_reader_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     target_map_sha256_before[0]) ||
+	    map_image_sha256(target_writer_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     target_map_sha256_before[1])) {
+		perror("hash split-v2 target maps before correspondence check");
+		goto out;
+	}
+	target_pair_swapped.adapter_fd = state_adapter.adapter_fd;
+	target_pair_swapped.reader_admission_fd =
+		target_writer_component.admission_fd;
+	target_pair_swapped.writer_admission_fd =
+		target_reader_component.admission_fd;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_STATE_ADAPTER_TARGET_PAIR_EXPERIMENTAL,
+		  &target_pair_swapped) != -1 || errno != EPROTOTYPE) {
+		fprintf(stderr,
+			"swapped split-v2 adapter targets were not rejected errno=%d\n",
+			errno);
+		goto out;
+	}
+	target_pair.adapter_fd = state_adapter.adapter_fd;
+	target_pair.reader_admission_fd = target_reader_component.admission_fd;
+	target_pair.writer_admission_fd = target_writer_component.admission_fd;
+	if (ioctl(control, EBPFOS_IOC_STATE_ADAPTER_TARGET_PAIR_EXPERIMENTAL,
+		  &target_pair) ||
+	    map_image_sha256(target_reader_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     target_map_sha256_after[0]) ||
+	    map_image_sha256(target_writer_component.map_fd,
+			     EBPFOS_SPLIT_V2_MAP_ENTRIES,
+			     EBPFOS_SPLIT_V2_VALUE_SIZE,
+			     target_map_sha256_after[1]) ||
+	    v2_map_image_sha256(split_reader_component.map_fd,
+				split_map_sha256_after[0]) ||
+	    v2_map_image_sha256(split_writer_component.map_fd,
+				split_map_sha256_after[1]) ||
+	    admitted_component_status(control, &target_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &target_reader_after_info) ||
+	    admitted_component_status(control, &target_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &target_writer_after_info) ||
+	    memcmp(target_map_sha256_before, target_map_sha256_after,
+		   sizeof(target_map_sha256_before)) ||
+	    memcmp(split_map_sha256_before, split_map_sha256_after,
+		   sizeof(split_map_sha256_before)) ||
+	    target_pair.reader_state != EBPFOS_ADMISSION_FRESH ||
+	    target_pair.writer_state != EBPFOS_ADMISSION_FRESH ||
+	    target_pair.reader_grant_id != target_reader_component.grant_id ||
+	    target_pair.writer_grant_id != target_writer_component.grant_id ||
+	    target_pair.reader_prog_id != target_reader_component.prog_id ||
+	    target_pair.reader_map_id != target_reader_component.map_id ||
+	    target_pair.writer_prog_id != target_writer_component.prog_id ||
+	    target_pair.writer_map_id != target_writer_component.map_id ||
+	    memcmp(target_pair.adapter_content_digest,
+		   state_adapter.content_digest, 32) ||
+	    memcmp(target_pair.reader_content_digest,
+		   target_reader_component.content_digest, 32) ||
+	    memcmp(target_pair.writer_content_digest,
+		   target_writer_component.content_digest, 32)) {
+		fprintf(stderr,
+			"split-v2 adapter target correspondence or atomicity oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
 	e3_map_fd = e3_component.map_fd;
 	e3_prog_fd = e3_component.prog_fd;
 	e4_map_fd = e4_component.map_fd;
@@ -4887,6 +5112,19 @@ int main(void)
 	       split_reader_info.admission_state,
 	       split_writer_info.admission_state,
 	       state_adapter_info.adapter_state);
+	printf("EBPFOS_STATE_ADAPTER_TARGET_PASS target_schema=%016llx transition=%llu reader_grant=%llu writer_grant=%llu reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u layout=%ux%u swapped=EPROTOTYPE maps_mutated=0 states=%u,%u authority=%llu,%llu\n",
+	       (unsigned long long)EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA,
+	       (unsigned long long)EBPFOS_STATE_ADAPTER_SPLIT_TRANSITION_ID,
+	       (unsigned long long)target_pair.reader_grant_id,
+	       (unsigned long long)target_pair.writer_grant_id,
+	       target_pair.reader_prog_id, target_pair.reader_map_id,
+	       target_pair.writer_prog_id, target_pair.writer_map_id,
+	       EBPFOS_SPLIT_V2_VALUE_SIZE, EBPFOS_SPLIT_V2_MAP_ENTRIES,
+	       target_pair.reader_state, target_pair.writer_state,
+	       (unsigned long long)
+		le64toh(target_reader_info.descriptor.capability_mask),
+	       (unsigned long long)
+		le64toh(target_writer_info.descriptor.capability_mask));
 	printf("EBPFOS_SPLIT_PAIR_SEAL_PASS reader_grant=%llu writer_grant=%llu transition=%llu capabilities=%llu,%llu predecessor=e4 states=%u,%u\n",
 	       (unsigned long long)split_reader_component.grant_id,
 	       (unsigned long long)split_writer_component.grant_id,
@@ -5082,6 +5320,8 @@ out:
 	ebpfos_admitted_component_close(&import_fail_reader_component);
 	ebpfos_admitted_component_close(&restore_writer_component);
 	ebpfos_admitted_component_close(&restore_reader_component);
+	ebpfos_admitted_component_close(&target_writer_component);
+	ebpfos_admitted_component_close(&target_reader_component);
 	ebpfos_admitted_component_close(&split_writer_component);
 	ebpfos_admitted_component_close(&split_reader_component);
 	ebpfos_admitted_component_close(&e4_component);

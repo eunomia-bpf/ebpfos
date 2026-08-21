@@ -16,10 +16,13 @@ esac
 IMAGE="$KERNEL_OUT/arch/x86/boot/bzImage"
 QEMU=${QEMU:-qemu-system-x86_64}
 VCPUS=${VCPUS:-4}
+MEMORY_MB=${MEMORY_MB:-768}
 TIMEOUT_SECONDS=${TIMEOUT_SECONDS:-300}
 TIMEOUT_KILL_AFTER_SECONDS=${TIMEOUT_KILL_AFTER_SECONDS:-10}
 case "$VCPUS" in *[!0-9]*|'') echo "invalid VCPUS: $VCPUS" >&2; exit 2 ;; esac
 [ "$VCPUS" -ge 4 ] || { echo "VCPUS must be at least 4 for the recovery admission oracle" >&2; exit 2; }
+case "$MEMORY_MB" in *[!0-9]*|'') echo "invalid MEMORY_MB: $MEMORY_MB" >&2; exit 2 ;; esac
+[ "$MEMORY_MB" -ge 768 ] || { echo "MEMORY_MB must be at least 768 for concurrent source and target provider state" >&2; exit 2; }
 case "$TIMEOUT_SECONDS" in *[!0-9]*|'') echo "invalid TIMEOUT_SECONDS: $TIMEOUT_SECONDS" >&2; exit 2 ;; esac
 [ "$TIMEOUT_SECONDS" -gt 0 ] || { echo "TIMEOUT_SECONDS must be positive" >&2; exit 2; }
 case "$TIMEOUT_KILL_AFTER_SECONDS" in *[!0-9]*|'') echo "invalid TIMEOUT_KILL_AFTER_SECONDS: $TIMEOUT_KILL_AFTER_SECONDS" >&2; exit 2 ;; esac
@@ -29,7 +32,7 @@ case "$MODE" in
 	tcg) set -- -accel tcg ;;
 	*) echo "unsupported QEMU mode: $MODE" >&2; exit 2 ;;
 esac
-COMMAND_TEXT="$QEMU $* -nographic -no-reboot -smp $VCPUS -m 512M -kernel $IMAGE -initrd $INITRD -append 'console=ttyS0 panic=-1 init=/init'"
+COMMAND_TEXT="$QEMU $* -nographic -no-reboot -smp $VCPUS -m ${MEMORY_MB}M -kernel $IMAGE -initrd $INITRD -append 'console=ttyS0 panic=-1 init=/init'"
 . "$ROOT/scripts/result-lib.sh"; result_begin
 if ! command -v "$QEMU" >/dev/null; then result_finish blocked 2 "qemu unavailable"; exit 2; fi
 if [ "$MODE" = kvm ] && { [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; }; then result_finish blocked 2 "KVM unavailable"; exit 2; fi
@@ -73,7 +76,7 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 fi
 set +e
 timeout --kill-after="${TIMEOUT_KILL_AFTER_SECONDS}s" "${TIMEOUT_SECONDS}s" \
-	"$QEMU" "$@" -nographic -no-reboot -smp "$VCPUS" -m 512M \
+	"$QEMU" "$@" -nographic -no-reboot -smp "$VCPUS" -m "${MEMORY_MB}M" \
 	-kernel "$IMAGE" -initrd "$INITRD" \
 	-append 'console=ttyS0 panic=-1 init=/init' </dev/null \
 	>"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
@@ -149,6 +152,10 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	fi
 	if ! grep -q EBPFOS_STATE_ADAPTER_SEAL_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "signed state-adapter seal marker absent"
+		exit 1
+	fi
+	if ! grep -q EBPFOS_STATE_ADAPTER_TARGET_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "signed state-adapter target marker absent"
 		exit 1
 	fi
 	if ! grep -q EBPFOS_SPLIT_PAIR_SEAL_PASS "$RESULT_DIR/stdout.log"; then

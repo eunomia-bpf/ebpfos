@@ -311,7 +311,7 @@ int main(void)
 	program = simple_program(wrong);
 	failures += expect_load_failure(
 		"wrong-tuple", &program, PROVIDER_FLAGS, EINVAL,
-		"does not match the V1 or V2 tuple", log) != 0;
+		"does not match the V1, V2, or split-v2 tuple", log) != 0;
 
 	program = simple_program(unfrozen);
 	failures += expect_load_failure(
