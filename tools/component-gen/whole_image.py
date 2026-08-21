@@ -1,0 +1,1626 @@
+#!/usr/bin/env python3
+"""Inventory a complete kernel image into fail-closed component obligations.
+
+This is the first whole-image compiler stage, not an execution certificate.
+It accounts for every allocatable symbol, executable byte, BTF function/state
+record, relocation, ORC row, and externally reachable ELF/BTF root.  Native
+x86 code becomes a KOperation/kprog proof obligation; existing EM_BPF code is
+recorded as canonical BPF awaiting verifier admission.  No native instruction
+is thereby approved for successor execution.
+"""
+
+from __future__ import annotations
+
+import argparse
+import bisect
+import hashlib
+import json
+import mmap
+import os
+import pathlib
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from typing import Any, Iterable, Iterator, Mapping, Sequence
+
+
+FORMAT_VERSION = 1
+EM_X86_64 = 62
+EM_BPF = 247
+ET_REL = 1
+ET_EXEC = 2
+ET_DYN = 3
+SHT_SYMTAB = 2
+SHT_RELA = 4
+SHT_NOBITS = 8
+SHT_REL = 9
+SHT_DYNSYM = 11
+SHF_WRITE = 0x1
+SHF_ALLOC = 0x2
+SHF_EXECINSTR = 0x4
+STB_GLOBAL = 1
+STB_WEAK = 2
+STT_OBJECT = 1
+STT_FUNC = 2
+
+BTF_KIND_INT = 1
+BTF_KIND_PTR = 2
+BTF_KIND_ARRAY = 3
+BTF_KIND_STRUCT = 4
+BTF_KIND_UNION = 5
+BTF_KIND_ENUM = 6
+BTF_KIND_FWD = 7
+BTF_KIND_TYPEDEF = 8
+BTF_KIND_VOLATILE = 9
+BTF_KIND_CONST = 10
+BTF_KIND_RESTRICT = 11
+BTF_KIND_FUNC = 12
+BTF_KIND_FUNC_PROTO = 13
+BTF_KIND_VAR = 14
+BTF_KIND_DATASEC = 15
+BTF_KIND_FLOAT = 16
+BTF_KIND_DECL_TAG = 17
+BTF_KIND_TYPE_TAG = 18
+BTF_KIND_ENUM64 = 19
+
+BTF_KIND_NAMES = {
+    BTF_KIND_FUNC: "FUNC",
+    BTF_KIND_VAR: "VAR",
+    BTF_KIND_DATASEC: "DATASEC",
+}
+
+CONTROL_TERMINATORS = {
+    "ret",
+    "retq",
+    "lret",
+    "iret",
+    "iretq",
+    "sysret",
+    "sysretq",
+    "sysexit",
+    "ud2",
+    "hlt",
+    "int",
+    "int3",
+}
+PRIVILEGED_MNEMONICS = {
+    "cli",
+    "clts",
+    "hlt",
+    "in",
+    "ins",
+    "insb",
+    "insl",
+    "insw",
+    "invlpg",
+    "invpcid",
+    "iret",
+    "iretq",
+    "lgdt",
+    "lidt",
+    "lldt",
+    "lmsw",
+    "ltr",
+    "movdir64b",
+    "out",
+    "outs",
+    "outsb",
+    "outsl",
+    "outsw",
+    "rdmsr",
+    "rsm",
+    "stgi",
+    "sti",
+    "swapgs",
+    "sysret",
+    "sysretq",
+    "vmcall",
+    "vmfunc",
+    "vmlaunch",
+    "vmload",
+    "vmmcall",
+    "vmresume",
+    "vmrun",
+    "vmsave",
+    "vmwrite",
+    "wbinvd",
+    "wrmsr",
+}
+
+SECTION_RE = re.compile(r"^Disassembly of section (.+):$")
+LABEL_RE = re.compile(r"^\s*([0-9a-fA-F]+)\s+<[^>]+>:$")
+HEX_TARGET_RE = re.compile(r"(?:^|[,\s])(?:0x)?([0-9a-fA-F]{6,16})(?:\s*<|\s*$)")
+
+
+class WholeImageError(ValueError):
+    """A deterministic whole-image inventory or verification failure."""
+
+
+def fail(message: str) -> None:
+    raise WholeImageError(message)
+
+
+def canonical_bytes(value: Mapping[str, Any]) -> bytes:
+    return (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode(
+        "ascii"
+    )
+
+
+def sha256_bytes(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: pathlib.Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return "sha256:" + digest.hexdigest()
+
+
+def stable_id(*parts: object) -> str:
+    wire = "\0".join(str(part) for part in parts).encode("utf-8")
+    return "sha256:" + hashlib.sha256(wire).hexdigest()
+
+
+def controlled_environment() -> dict[str, str]:
+    return {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "SOURCE_DATE_EPOCH": "0",
+        "TZ": "UTC",
+    }
+
+
+def executable(path: pathlib.Path, description: str) -> pathlib.Path:
+    resolved = path.resolve()
+    if not resolved.is_file() or not os.access(resolved, os.X_OK):
+        fail(f"{description} is not executable: {resolved}")
+    return resolved
+
+
+class ElfImage:
+    """Minimal strict ELF64 reader for linked kernels, modules, and BPF ELF."""
+
+    def __init__(self, path: pathlib.Path, image_id: str):
+        self.path = path.resolve()
+        self.image_id = image_id
+        if not self.path.is_file() or self.path.is_symlink():
+            fail(f"input image must be a regular non-symlink file: {self.path}")
+        self.file = self.path.open("rb")
+        self.data = mmap.mmap(self.file.fileno(), 0, access=mmap.ACCESS_READ)
+        self.sections: list[dict[str, Any]] = []
+        self.section_by_name: dict[str, dict[str, Any]] = {}
+        self.symbols: list[dict[str, Any]] = []
+        self.relocations: list[dict[str, Any]] = []
+        self._parse()
+
+    def close(self) -> None:
+        self.data.close()
+        self.file.close()
+
+    def __enter__(self) -> "ElfImage":
+        return self
+
+    def __exit__(self, *_args: object) -> None:
+        self.close()
+
+    def slice(self, offset: int, size: int, what: str) -> bytes:
+        if offset < 0 or size < 0 or offset > len(self.data) or size > len(self.data) - offset:
+            fail(f"out-of-range {what} in {self.image_id}")
+        return self.data[offset : offset + size]
+
+    @staticmethod
+    def _string(table: bytes, offset: int, what: str) -> str:
+        if offset < 0 or offset >= len(table):
+            fail(f"invalid string offset for {what}")
+        end = table.find(b"\0", offset)
+        if end < 0:
+            fail(f"unterminated string for {what}")
+        try:
+            return table[offset:end].decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise WholeImageError(f"non-UTF-8 string for {what}") from exc
+
+    def _parse(self) -> None:
+        if len(self.data) < 64 or self.data[:4] != b"\x7fELF":
+            fail(f"not an ELF file: {self.path}")
+        if self.data[4] != 2 or self.data[5] != 1:
+            fail(f"only little-endian ELF64 is supported: {self.path}")
+        header = struct.unpack_from("<16sHHIQQQIHHHHHH", self.data, 0)
+        self.elf_type = header[1]
+        self.machine = header[2]
+        self.entry = header[4]
+        section_offset = header[6]
+        section_entry_size = header[11]
+        section_count = header[12]
+        shstr_index = header[13]
+        if self.elf_type not in {ET_REL, ET_EXEC, ET_DYN}:
+            fail(f"unsupported ELF type {self.elf_type} in {self.image_id}")
+        if self.machine not in {EM_X86_64, EM_BPF}:
+            fail(f"unsupported ELF machine {self.machine} in {self.image_id}")
+        if section_entry_size != 64 or not section_count or shstr_index >= section_count:
+            fail(f"invalid ELF section table in {self.image_id}")
+        raw_sections = []
+        for index in range(section_count):
+            offset = section_offset + index * section_entry_size
+            self.slice(offset, 64, f"section header {index}")
+            raw_sections.append(struct.unpack_from("<IIQQQQIIQQ", self.data, offset))
+        shstr = raw_sections[shstr_index]
+        names = self.slice(shstr[4], shstr[5], "section-name table")
+        for index, raw in enumerate(raw_sections):
+            name = self._string(names, raw[0], f"section {index}")
+            section = {
+                "index": index,
+                "name": name,
+                "type": raw[1],
+                "flags": raw[2],
+                "address": raw[3],
+                "offset": raw[4],
+                "size": raw[5],
+                "link": raw[6],
+                "info": raw[7],
+                "align": raw[8],
+                "entry_size": raw[9],
+            }
+            if section["type"] != SHT_NOBITS:
+                self.slice(section["offset"], section["size"], f"section {name!r}")
+            if name:
+                if name in self.section_by_name:
+                    fail(f"duplicate ELF section {name!r} in {self.image_id}")
+                self.section_by_name[name] = section
+            self.sections.append(section)
+
+        symbols_by_table: dict[int, list[dict[str, Any]]] = {}
+        for section in self.sections:
+            if section["type"] not in {SHT_SYMTAB, SHT_DYNSYM}:
+                continue
+            if section["entry_size"] != 24 or section["size"] % 24:
+                fail(f"invalid symbol table {section['name']} in {self.image_id}")
+            if section["link"] >= len(self.sections):
+                fail(f"invalid symbol strings for {section['name']} in {self.image_id}")
+            strings_section = self.sections[section["link"]]
+            strings = self.slice(strings_section["offset"], strings_section["size"], "symbol strings")
+            table = []
+            for index, offset in enumerate(range(0, section["size"], 24)):
+                raw = struct.unpack_from("<IBBHQQ", self.data, section["offset"] + offset)
+                symbol = {
+                    "table": section["index"],
+                    "index": index,
+                    "name": self._string(strings, raw[0], "symbol"),
+                    "bind": raw[1] >> 4,
+                    "type": raw[1] & 0xF,
+                    "section_index": raw[3],
+                    "address": raw[4],
+                    "size": raw[5],
+                }
+                table.append(symbol)
+                self.symbols.append(symbol)
+            symbols_by_table[section["index"]] = table
+
+        for section in self.sections:
+            if section["type"] not in {SHT_REL, SHT_RELA}:
+                continue
+            entry_size = 16 if section["type"] == SHT_REL else 24
+            if section["entry_size"] != entry_size or section["size"] % entry_size:
+                fail(f"invalid relocation table {section['name']} in {self.image_id}")
+            if section["link"] not in symbols_by_table or section["info"] >= len(self.sections):
+                fail(f"unbound relocation table {section['name']} in {self.image_id}")
+            symbols = symbols_by_table[section["link"]]
+            for index, offset in enumerate(range(0, section["size"], entry_size)):
+                relocation_offset, info = struct.unpack_from(
+                    "<QQ", self.data, section["offset"] + offset
+                )
+                symbol_index = info >> 32
+                if symbol_index >= len(symbols):
+                    fail(f"bad relocation symbol in {section['name']} of {self.image_id}")
+                self.relocations.append(
+                    {
+                        "index": index,
+                        "table": section["name"],
+                        "target_section": self.sections[section["info"]]["name"],
+                        "offset": relocation_offset,
+                        "type": info & 0xFFFFFFFF,
+                        "symbol": symbols[symbol_index]["name"],
+                    }
+                )
+
+    def section_bytes(self, section: Mapping[str, Any]) -> bytes:
+        if section["type"] == SHT_NOBITS:
+            return b"\0" * section["size"]
+        return self.slice(section["offset"], section["size"], section["name"])
+
+    def bytes_at(self, section: Mapping[str, Any], address: int, size: int) -> bytes:
+        relative = address - section["address"]
+        if relative < 0 or size > section["size"] - relative:
+            fail(f"address outside section {section['name']} in {self.image_id}")
+        if section["type"] == SHT_NOBITS:
+            return b"\0" * size
+        return self.slice(section["offset"] + relative, size, section["name"])
+
+    def executable_sections(self) -> list[dict[str, Any]]:
+        return [
+            section
+            for section in self.sections
+            if section["size"]
+            and section["flags"] & SHF_ALLOC
+            and section["flags"] & SHF_EXECINSTR
+            and not section["flags"] & SHF_WRITE
+        ]
+
+
+def btf_records(image: ElfImage) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    section = image.section_by_name.get(".BTF")
+    if section is None or not section["size"]:
+        return [], {"present": False, "records": 0}
+    data = image.section_bytes(section)
+    if len(data) < 24:
+        fail(f"truncated BTF in {image.image_id}")
+    magic, version, flags, header_len, type_off, type_len, str_off, str_len = struct.unpack_from(
+        "<HBBIIIII", data, 0
+    )
+    if magic != 0xEB9F or version != 1 or flags != 0 or header_len < 24:
+        fail(f"unsupported BTF header in {image.image_id}")
+    type_start = header_len + type_off
+    type_end = type_start + type_len
+    str_start = header_len + str_off
+    str_end = str_start + str_len
+    if type_end > len(data) or str_end > len(data) or type_end > str_start:
+        fail(f"invalid BTF ranges in {image.image_id}")
+    strings = data[str_start:str_end]
+
+    def string(offset: int) -> str:
+        return ElfImage._string(strings, offset, f"BTF string in {image.image_id}")
+
+    records: list[dict[str, Any]] = []
+    offset = type_start
+    type_id = 1
+    kind_counts: Counter[str] = Counter()
+    while offset < type_end:
+        if type_end - offset < 12:
+            fail(f"truncated BTF type in {image.image_id}")
+        name_off, info, size_type = struct.unpack_from("<III", data, offset)
+        offset += 12
+        vlen = info & 0xFFFF
+        kind = (info >> 24) & 0x1F
+        kind_flag = bool(info >> 31)
+        extra = 0
+        if kind == BTF_KIND_INT:
+            extra = 4
+        elif kind == BTF_KIND_ARRAY:
+            extra = 12
+        elif kind in {BTF_KIND_STRUCT, BTF_KIND_UNION}:
+            extra = 12 * vlen
+        elif kind == BTF_KIND_ENUM:
+            extra = 8 * vlen
+        elif kind == BTF_KIND_FUNC_PROTO:
+            extra = 8 * vlen
+        elif kind == BTF_KIND_VAR:
+            extra = 4
+        elif kind == BTF_KIND_DATASEC:
+            extra = 12 * vlen
+        elif kind == BTF_KIND_DECL_TAG:
+            extra = 4
+        elif kind == BTF_KIND_ENUM64:
+            extra = 12 * vlen
+        elif kind not in {
+            BTF_KIND_PTR,
+            BTF_KIND_FWD,
+            BTF_KIND_TYPEDEF,
+            BTF_KIND_VOLATILE,
+            BTF_KIND_CONST,
+            BTF_KIND_RESTRICT,
+            BTF_KIND_FUNC,
+            BTF_KIND_FLOAT,
+            BTF_KIND_TYPE_TAG,
+        }:
+            fail(f"unknown BTF kind {kind} in {image.image_id}")
+        if offset + extra > type_end:
+            fail(f"truncated BTF kind {kind} in {image.image_id}")
+        name = string(name_off)
+        if kind in BTF_KIND_NAMES:
+            record = {
+                "id": type_id,
+                "kind": BTF_KIND_NAMES[kind],
+                "name": name,
+                "type_id": size_type,
+                "vlen": vlen,
+                "kind_flag": kind_flag,
+            }
+            if kind == BTF_KIND_VAR:
+                record["linkage"] = struct.unpack_from("<I", data, offset)[0]
+            elif kind == BTF_KIND_DATASEC:
+                entries = []
+                for entry_offset in range(offset, offset + extra, 12):
+                    entry_type, entry_position, entry_size = struct.unpack_from(
+                        "<III", data, entry_offset
+                    )
+                    entries.append(
+                        {"type_id": entry_type, "offset": entry_position, "size": entry_size}
+                    )
+                record["entries"] = entries
+            records.append(record)
+        kind_counts[str(kind)] += 1
+        offset += extra
+        type_id += 1
+    if offset != type_end:
+        fail(f"BTF type boundary mismatch in {image.image_id}")
+    return records, {
+        "present": True,
+        "sha256": sha256_bytes(data),
+        "records": type_id - 1,
+        "selected_records": len(records),
+        "kind_counts": dict(sorted(kind_counts.items())),
+    }
+
+
+class JsonLinesWriter:
+    def __init__(self, path: pathlib.Path):
+        self.path = path
+        self.file = path.open("wb")
+        self.digest = hashlib.sha256()
+        self.count = 0
+
+    def write(self, value: Mapping[str, Any]) -> None:
+        wire = canonical_bytes(value)
+        self.file.write(wire)
+        self.digest.update(wire)
+        self.count += 1
+
+    def close(self) -> dict[str, Any]:
+        self.file.close()
+        return {
+            "file": self.path.name,
+            "sha256": "sha256:" + self.digest.hexdigest(),
+            "records": self.count,
+            "bytes": self.path.stat().st_size,
+        }
+
+
+def classification(machine: int, entity_kind: str, effects: Iterable[str]) -> dict[str, Any]:
+    if entity_kind == "state":
+        return {
+            "kind": "canonical-bpf",
+            "lowering": "component-state-arena",
+            "proof_status": "migration-required",
+            "effects": sorted(set(effects)),
+            "capabilities": ["image.state"],
+        }
+    if machine == EM_BPF:
+        return {
+            "kind": "canonical-bpf",
+            "lowering": "existing-em-bpf",
+            "proof_status": "verifier-admission-required",
+            "effects": sorted(set(effects)),
+            "capabilities": capabilities(effects),
+        }
+    return {
+        "kind": "koperation",
+        "lowering": "x86-instruction-lifter",
+        "proof_status": "equivalence-proof-required",
+        "effects": sorted(set(effects)),
+        "capabilities": capabilities(effects),
+    }
+
+
+def capabilities(effects: Iterable[str]) -> list[str]:
+    effect_set = set(effects)
+    result = {"image.execute"}
+    if "memory.access" in effect_set:
+        result.add("memory.access")
+    if "control.transfer" in effect_set:
+        result.add("control.transfer")
+    if "atomic" in effect_set:
+        result.add("atomic")
+    if "arch.privileged" in effect_set:
+        result.add("arch.privileged")
+    if "instruction.raw" in effect_set:
+        result.add("instruction.decode")
+    return sorted(result)
+
+
+def instruction_effects(mnemonic: str, operands: str) -> set[str]:
+    base = mnemonic.removeprefix("lock ").lower()
+    result = {"code.execute"}
+    if "(" in operands or ")" in operands or "[" in operands or "]" in operands:
+        result.add("memory.access")
+    if base.startswith("j") or base.startswith("call") or base in CONTROL_TERMINATORS:
+        result.add("control.transfer")
+    if mnemonic.startswith("lock") or base.startswith("cmpxchg") or base.startswith("xchg"):
+        result.add("atomic")
+    if base in PRIVILEGED_MNEMONICS or base.startswith(("invept", "invvpid", "vmread")):
+        result.add("arch.privileged")
+    if base in {".byte", "(bad)"}:
+        result.add("instruction.raw")
+    return result
+
+
+def parse_objdump_instruction(line: str) -> tuple[int, bytes, str, str] | None:
+    if ":" not in line:
+        return None
+    address_text, tail = line.split(":", 1)
+    try:
+        address = int(address_text.strip(), 16)
+    except ValueError:
+        return None
+    fields = [field.strip() for field in tail.split("\t") if field.strip()]
+    if len(fields) < 2 or not re.fullmatch(r"(?:[0-9a-fA-F]{2}\s*)+", fields[0]):
+        return None
+    raw = bytes.fromhex(fields[0])
+    operation = fields[1].split(None, 1)
+    mnemonic = operation[0]
+    operands = operation[1] if len(operation) == 2 else ""
+    return address, raw, mnemonic, operands
+
+
+def run_objdump(image: ElfImage, objdump: pathlib.Path) -> Iterator[tuple[str, Any]]:
+    command = [str(objdump), "-d", "-w", "--insn-width=16", str(image.path)]
+    process = subprocess.Popen(
+        command,
+        env=controlled_environment(),
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    assert process.stdout is not None
+    current_section = ""
+    for line in process.stdout:
+        stripped = line.rstrip("\n")
+        section_match = SECTION_RE.match(stripped)
+        if section_match:
+            current_section = section_match.group(1)
+            yield "section", current_section
+            continue
+        label_match = LABEL_RE.match(stripped)
+        if label_match and current_section:
+            yield "label", (current_section, int(label_match.group(1), 16))
+            continue
+        parsed = parse_objdump_instruction(stripped)
+        if parsed is not None and current_section:
+            yield "instruction", (current_section, *parsed)
+    stderr = process.stderr.read() if process.stderr is not None else ""
+    returncode = process.wait()
+    if returncode:
+        fail(f"objdump failed for {image.image_id}: {stderr.strip()}")
+
+
+def native_boundaries(image: ElfImage, objdump: pathlib.Path) -> dict[str, set[int]]:
+    executable = {section["name"]: section for section in image.executable_sections()}
+    boundaries: dict[str, set[int]] = {
+        name: {section["address"]} for name, section in executable.items()
+    }
+    for symbol in image.symbols:
+        if symbol["type"] != STT_FUNC or symbol["section_index"] >= len(image.sections):
+            continue
+        section = image.sections[symbol["section_index"]]
+        if section["name"] in executable:
+            boundaries[section["name"]].add(symbol["address"])
+    pending: dict[str, bool] = defaultdict(bool)
+    for kind, value in run_objdump(image, objdump):
+        if kind != "instruction":
+            continue
+        section_name, address, raw, mnemonic, operands = value
+        section = executable.get(section_name)
+        if section is None:
+            continue
+        if pending[section_name]:
+            boundaries[section_name].add(address)
+            pending[section_name] = False
+        base = mnemonic.lower()
+        if base.startswith("j") or base in CONTROL_TERMINATORS:
+            pending[section_name] = True
+            target = HEX_TARGET_RE.search(operands)
+            if target:
+                target_address = int(target.group(1), 16)
+                if section["address"] <= target_address < section["address"] + section["size"]:
+                    boundaries[section_name].add(target_address)
+        if not raw:
+            fail(f"zero-length instruction at {address:x} in {image.image_id}")
+    return boundaries
+
+
+def group_entities(
+    image: ElfImage, btf: Sequence[Mapping[str, Any]], source_sha256: str
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, list[int]]]:
+    btf_by_name: dict[str, list[int]] = defaultdict(list)
+    btf_global: set[str] = set()
+    for record in btf:
+        if record["kind"] in {"FUNC", "VAR"} and record["name"]:
+            btf_by_name[record["name"]].append(record["id"])
+        if record["kind"] == "FUNC" and record["vlen"] in {1, 2}:
+            btf_global.add(record["name"])
+
+    allocated_symbols = []
+    grouped: dict[tuple[str, int, int, int], list[dict[str, Any]]] = defaultdict(list)
+    for symbol in image.symbols:
+        if not symbol["name"] or symbol["section_index"] >= len(image.sections):
+            continue
+        section = image.sections[symbol["section_index"]]
+        if not section["flags"] & SHF_ALLOC:
+            continue
+        allocated_symbols.append(symbol)
+        if symbol["type"] in {STT_FUNC, STT_OBJECT}:
+            grouped[("function" if symbol["type"] == STT_FUNC else "state", section["index"], symbol["address"], symbol["size"])].append(symbol)
+
+    entities = []
+    symbol_links: dict[tuple[int, int], str] = {}
+    for (kind, section_index, address, size), symbols in sorted(
+        grouped.items(), key=lambda item: (item[0][1], item[0][2], item[0][0], item[0][3])
+    ):
+        section = image.sections[section_index]
+        if kind == "function" and not (
+            section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE
+        ):
+            continue
+        if kind == "state" and section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE:
+            continue
+        aliases = sorted({symbol["name"] for symbol in symbols})
+        entity_id = stable_id(image.image_id, kind, section["name"], address, size)
+        roots = []
+        if any(symbol["bind"] in {STB_GLOBAL, STB_WEAK} for symbol in symbols):
+            roots.append("external-code" if kind == "function" else "external-state")
+        if kind == "function" and any(name in btf_global for name in aliases):
+            roots.append("btf-global-code")
+        effects = ["code.execute"] if kind == "function" else ["state.read", "state.write"]
+        raw = image.bytes_at(section, address, size) if size else b""
+        entity = {
+            "id": entity_id,
+            "image": image.image_id,
+            "source_sha256": source_sha256,
+            "kind": kind,
+            "section": section["name"],
+            "address": address,
+            "size": size,
+            "sha256": sha256_bytes(raw),
+            "aliases": aliases,
+            "btf_ids": sorted(
+                {btf_id for alias in aliases for btf_id in btf_by_name.get(alias, [])}
+            ),
+            "root_kinds": sorted(set(roots)),
+            "classification": classification(image.machine, kind, effects),
+        }
+        entities.append(entity)
+        for symbol in symbols:
+            symbol_links[(symbol["table"], symbol["index"])] = entity_id
+    return entities, allocated_symbols, symbol_links
+
+
+def function_intervals(entities: Sequence[Mapping[str, Any]]) -> dict[str, tuple[list[int], list[Mapping[str, Any]]]]:
+    by_section: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    for entity in entities:
+        if entity["kind"] == "function" and entity["size"]:
+            by_section[entity["section"]].append(entity)
+    result = {}
+    for section, values in by_section.items():
+        ordered = sorted(values, key=lambda value: (value["address"], value["size"], value["id"]))
+        result[section] = ([value["address"] for value in ordered], ordered)
+    return result
+
+
+def find_owner(
+    intervals: Mapping[str, tuple[list[int], list[Mapping[str, Any]]]],
+    section: str,
+    start: int,
+    end: int,
+) -> str | None:
+    if section not in intervals:
+        return None
+    starts, entities = intervals[section]
+    index = bisect.bisect_right(starts, start)
+    candidates = []
+    for candidate in entities[max(0, index - 32) : index]:
+        if candidate["address"] <= start and end <= candidate["address"] + candidate["size"]:
+            candidates.append(candidate)
+    if not candidates:
+        return None
+    return min(candidates, key=lambda value: (value["size"], value["id"]))["id"]
+
+
+def write_root(
+    roots: JsonLinesWriter,
+    portals: JsonLinesWriter,
+    root_id: str,
+    image_id: str,
+    source_sha256: str,
+    entity_id: str | None,
+    kinds: Sequence[str],
+    binding: Mapping[str, Any],
+    address: int | None = None,
+) -> None:
+    record: dict[str, Any] = {
+        "id": root_id,
+        "image": image_id,
+        "source_sha256": source_sha256,
+        "entity_id": entity_id,
+        "kinds": sorted(set(kinds)),
+        "classification": binding["kind"],
+        "capabilities": binding["capabilities"],
+        "effects": binding["effects"],
+    }
+    if address is not None:
+        record["address"] = address
+    roots.write(record)
+    portals.write(
+        {
+            "root_id": root_id,
+            "entity_id": entity_id,
+            "dispatch": "generated-manifest",
+            "classification": binding["kind"],
+            "capabilities": binding["capabilities"],
+            "effects": binding["effects"],
+        }
+    )
+
+
+def emit_native_blocks(
+    image: ElfImage,
+    objdump: pathlib.Path,
+    boundaries: Mapping[str, set[int]],
+    intervals: Mapping[str, tuple[list[int], list[Mapping[str, Any]]]],
+    entities: JsonLinesWriter,
+    counts: Counter[str],
+    source_sha256: str,
+) -> dict[str, int]:
+    executable = {section["name"]: section for section in image.executable_sections()}
+    current: dict[str, Any] | None = None
+    cursors = {name: section["address"] for name, section in executable.items()}
+    decoded = Counter()
+
+    def emit_gap(section: Mapping[str, Any], start: int, end: int) -> None:
+        if end <= start:
+            return
+        raw = image.bytes_at(section, start, end - start)
+        value = {
+            "id": stable_id(image.image_id, "executable-gap", section["name"], start, end),
+            "image": image.image_id,
+            "source_sha256": source_sha256,
+            "kind": "basic-block",
+            "origin": "undecoded-executable-bytes",
+            "section": section["name"],
+            "address": start,
+            "size": end - start,
+            "sha256": sha256_bytes(raw),
+            "instructions": 0,
+            "function_id": find_owner(intervals, section["name"], start, end),
+            "root_kinds": [],
+            "classification": classification(
+                image.machine, "basic-block", ["code.execute", "instruction.raw"]
+            ),
+        }
+        entities.write(value)
+        counts[value["classification"]["kind"]] += 1
+        counts["basic-block"] += 1
+        counts["raw-byte-block"] += 1
+
+    def flush() -> None:
+        nonlocal current
+        if current is None:
+            return
+        section = executable[current["section"]]
+        value = {
+            "id": stable_id(
+                image.image_id,
+                "basic-block",
+                current["section"],
+                current["address"],
+                current["end"],
+            ),
+            "image": image.image_id,
+            "source_sha256": source_sha256,
+            "kind": "basic-block",
+            "origin": "objdump-decoded",
+            "section": current["section"],
+            "address": current["address"],
+            "size": current["end"] - current["address"],
+            "sha256": "sha256:" + current["digest"].hexdigest(),
+            "instructions": current["instructions"],
+            "function_id": find_owner(
+                intervals, current["section"], current["address"], current["end"]
+            ),
+            "root_kinds": [],
+            "classification": classification(
+                image.machine, "basic-block", current["effects"]
+            ),
+        }
+        entities.write(value)
+        counts[value["classification"]["kind"]] += 1
+        counts["basic-block"] += 1
+        current = None
+
+    for kind, value in run_objdump(image, objdump):
+        if kind != "instruction":
+            continue
+        section_name, address, raw, mnemonic, operands = value
+        section = executable.get(section_name)
+        if section is None:
+            continue
+        if current is not None and current["section"] != section_name:
+            flush()
+        cursor = cursors[section_name]
+        if address < cursor:
+            fail(f"overlapping disassembly at {address:x} in {image.image_id}:{section_name}")
+        if address > cursor:
+            flush()
+            emit_gap(section, cursor, address)
+        actual = image.bytes_at(section, address, len(raw))
+        if actual != raw:
+            fail(f"objdump bytes differ from ELF at {address:x} in {image.image_id}")
+        if current is not None and address in boundaries[section_name] and address != current["address"]:
+            flush()
+        if current is None:
+            current = {
+                "section": section_name,
+                "address": address,
+                "end": address,
+                "digest": hashlib.sha256(),
+                "instructions": 0,
+                "effects": set(),
+            }
+        current["digest"].update(raw)
+        current["instructions"] += 1
+        current["effects"].update(instruction_effects(mnemonic, operands))
+        current["end"] = address + len(raw)
+        cursors[section_name] = current["end"]
+        decoded[section_name] += len(raw)
+    flush()
+    for section_name, section in executable.items():
+        emit_gap(section, cursors[section_name], section["address"] + section["size"])
+    return {
+        "executable_bytes": sum(section["size"] for section in executable.values()),
+        "decoded_bytes": sum(decoded.values()),
+        "raw_bytes": sum(section["size"] for section in executable.values())
+        - sum(decoded.values()),
+    }
+
+
+def emit_bpf_blocks(
+    image: ElfImage,
+    intervals: Mapping[str, tuple[list[int], list[Mapping[str, Any]]]],
+    entities: JsonLinesWriter,
+    counts: Counter[str],
+    source_sha256: str,
+) -> dict[str, int]:
+    total_bytes = 0
+    instructions = 0
+    for section in image.executable_sections():
+        raw = image.section_bytes(section)
+        if len(raw) % 8:
+            fail(f"BPF executable section is not instruction-aligned: {image.image_id}:{section['name']}")
+        starts = {0}
+        slot = 0
+        while slot < len(raw) // 8:
+            code, _registers, offset, _immediate = struct.unpack_from("<BBhi", raw, slot * 8)
+            width = 2 if code == 0x18 else 1
+            if slot + width > len(raw) // 8:
+                fail(f"truncated BPF ldimm64 in {image.image_id}:{section['name']}")
+            op_class = code & 0x07
+            op = code & 0xF0
+            if op_class in {0x05, 0x06}:
+                if op not in {0x80, 0x90}:
+                    target = slot + 1 + offset
+                    if 0 <= target < len(raw) // 8:
+                        starts.add(target)
+                if slot + width < len(raw) // 8:
+                    starts.add(slot + width)
+            slot += width
+            instructions += 1
+        ordered = sorted(starts)
+        ordered.append(len(raw) // 8)
+        for start, end in zip(ordered, ordered[1:]):
+            if end <= start:
+                continue
+            block = raw[start * 8 : end * 8]
+            address = section["address"] + start * 8
+            limit = section["address"] + end * 8
+            value = {
+                "id": stable_id(image.image_id, "basic-block", section["name"], address, limit),
+                "image": image.image_id,
+                "source_sha256": source_sha256,
+                "kind": "basic-block",
+                "origin": "bpf-bytecode-decoded",
+                "section": section["name"],
+                "address": address,
+                "size": len(block),
+                "sha256": sha256_bytes(block),
+                "instructions": end - start,
+                "function_id": find_owner(intervals, section["name"], address, limit),
+                "root_kinds": [],
+                "classification": classification(
+                    image.machine, "basic-block", ["code.execute", "bpf.execute"]
+                ),
+            }
+            entities.write(value)
+            counts["canonical-bpf"] += 1
+            counts["basic-block"] += 1
+        total_bytes += len(raw)
+    return {"executable_bytes": total_bytes, "decoded_bytes": total_bytes, "raw_bytes": 0}
+
+
+def orc_metadata(image: ElfImage, objtool: pathlib.Path | None) -> dict[str, Any]:
+    ip = image.section_by_name.get(".orc_unwind_ip")
+    unwind = image.section_by_name.get(".orc_unwind")
+    if ip is None and unwind is None:
+        return {"present": False, "records": 0}
+    if ip is None or unwind is None or ip["size"] % 4 or not ip["size"]:
+        fail(f"incomplete ORC metadata in {image.image_id}")
+    records = ip["size"] // 4
+    if unwind["size"] % records:
+        fail(f"ORC row width mismatch in {image.image_id}")
+    if objtool is None:
+        fail(f"objtool is required for ORC-bearing image {image.image_id}")
+    command = [str(objtool), "--dump=orc", str(image.path)]
+    process = subprocess.Popen(
+        command,
+        env=controlled_environment(),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    assert process.stdout is not None
+    digest = hashlib.sha256()
+    lines = 0
+    for line in process.stdout:
+        digest.update(line)
+        if line.strip():
+            lines += 1
+    stderr = process.stderr.read() if process.stderr is not None else b""
+    returncode = process.wait()
+    if returncode:
+        fail(f"objtool ORC dump failed for {image.image_id}: {stderr.decode(errors='replace').strip()}")
+    if lines != records:
+        fail(f"objtool ORC count mismatch for {image.image_id}: section={records}, dump={lines}")
+    return {
+        "present": True,
+        "records": records,
+        "row_bytes": unwind["size"] // records,
+        "ip_sha256": sha256_bytes(image.section_bytes(ip)),
+        "unwind_sha256": sha256_bytes(image.section_bytes(unwind)),
+        "objtool_dump_sha256": "sha256:" + digest.hexdigest(),
+    }
+
+
+def image_inputs(vmlinux: pathlib.Path, modules_dir: pathlib.Path | None, bpf_dir: pathlib.Path | None) -> list[tuple[str, pathlib.Path]]:
+    result = [("vmlinux", vmlinux)]
+    if modules_dir is not None:
+        if not modules_dir.is_dir():
+            fail(f"modules directory does not exist: {modules_dir}")
+        for module in sorted(modules_dir.rglob("*.ko"), key=lambda path: os.fsencode(path.relative_to(modules_dir))):
+            result.append(("module/" + module.relative_to(modules_dir).as_posix(), module))
+    if bpf_dir is not None:
+        if not bpf_dir.is_dir():
+            fail(f"BPF directory does not exist: {bpf_dir}")
+        bpf_objects = sorted(
+            bpf_dir.rglob("*.bpf.o"),
+            key=lambda path: os.fsencode(path.relative_to(bpf_dir)),
+        )
+        if not bpf_objects:
+            fail(f"BPF directory contains no canonical ELF inputs: {bpf_dir}")
+        for bpf_object in bpf_objects:
+            result.append(("bpf/" + bpf_object.relative_to(bpf_dir).as_posix(), bpf_object))
+    return result
+
+
+def artifact_record(path: pathlib.Path, records: int) -> dict[str, Any]:
+    return {"file": path.name, "sha256": sha256_file(path), "records": records, "bytes": path.stat().st_size}
+
+
+def generate(args: argparse.Namespace) -> dict[str, Any]:
+    vmlinux = pathlib.Path(args.vmlinux).resolve()
+    modules_dir = pathlib.Path(args.modules_dir).resolve() if args.modules_dir else None
+    bpf_dir = pathlib.Path(args.bpf_dir).resolve() if args.bpf_dir else None
+    output = pathlib.Path(args.output).resolve()
+    objdump = executable(pathlib.Path(args.objdump), "objdump")
+    objtool = executable(pathlib.Path(args.objtool), "objtool") if args.objtool else None
+    if output.exists():
+        fail(f"output already exists: {output}")
+    if not output.parent.is_dir():
+        fail(f"output parent does not exist: {output.parent}")
+    inputs = image_inputs(vmlinux, modules_dir, bpf_dir)
+    if len({image_id for image_id, _path in inputs}) != len(inputs):
+        fail("duplicate image identity")
+    stage = pathlib.Path(tempfile.mkdtemp(prefix=".whole-image.", dir=output.parent))
+    writers = {
+        name: JsonLinesWriter(stage / name)
+        for name in ("entities.ndjson", "symbols.ndjson", "btf.ndjson", "relocations.ndjson", "roots.ndjson", "portal-roots.ndjson")
+    }
+    counts: Counter[str] = Counter()
+    input_records = []
+    entry_roots = []
+    try:
+        for image_id, path in inputs:
+            with ElfImage(path, image_id) as image:
+                source_sha256 = sha256_file(path)
+                if image_id == "vmlinux" and image.machine != EM_X86_64:
+                    fail("vmlinux must be an x86_64 ELF image")
+                btf, btf_summary = btf_records(image)
+                if image_id == "vmlinux" and not btf_summary["present"]:
+                    fail("vmlinux lacks BTF; whole-image enumeration would be incomplete")
+                for record in btf:
+                    writers["btf.ndjson"].write(
+                        {"image": image_id, "source_sha256": source_sha256, **record}
+                    )
+                grouped, allocated_symbols, symbol_links = group_entities(
+                    image, btf, source_sha256
+                )
+                for entity in grouped:
+                    writers["entities.ndjson"].write(entity)
+                    counts[entity["classification"]["kind"]] += 1
+                    counts[entity["kind"]] += 1
+                    if entity["root_kinds"]:
+                        root_id = stable_id("root", entity["id"])
+                        write_root(
+                            writers["roots.ndjson"],
+                            writers["portal-roots.ndjson"],
+                            root_id,
+                            image_id,
+                            source_sha256,
+                            entity["id"],
+                            entity["root_kinds"],
+                            entity["classification"],
+                        )
+                        counts["roots"] += 1
+                for symbol in allocated_symbols:
+                    section = image.sections[symbol["section_index"]]
+                    if section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE:
+                        symbol_class = classification(image.machine, "function", ["code.execute"])
+                    else:
+                        symbol_class = classification(image.machine, "state", ["state.read", "state.write"])
+                    writers["symbols.ndjson"].write(
+                        {
+                            "id": stable_id(image_id, "symbol", symbol["table"], symbol["index"]),
+                            "image": image_id,
+                            "source_sha256": source_sha256,
+                            "name": symbol["name"],
+                            "bind": symbol["bind"],
+                            "type": symbol["type"],
+                            "section": section["name"],
+                            "address": symbol["address"],
+                            "size": symbol["size"],
+                            "entity_id": symbol_links.get((symbol["table"], symbol["index"])),
+                            "classification": symbol_class["kind"],
+                        }
+                    )
+                for relocation in image.relocations:
+                    writers["relocations.ndjson"].write(
+                        {"image": image_id, "source_sha256": source_sha256, **relocation}
+                    )
+                intervals = function_intervals(grouped)
+                if image.machine == EM_X86_64:
+                    boundaries = native_boundaries(image, objdump)
+                    code_summary = emit_native_blocks(
+                        image,
+                        objdump,
+                        boundaries,
+                        intervals,
+                        writers["entities.ndjson"],
+                        counts,
+                        source_sha256,
+                    )
+                else:
+                    code_summary = emit_bpf_blocks(
+                        image,
+                        intervals,
+                        writers["entities.ndjson"],
+                        counts,
+                        source_sha256,
+                    )
+                orc = orc_metadata(image, objtool if image.machine == EM_X86_64 else None)
+                entry_record = None
+                if image.entry:
+                    binding = classification(image.machine, "function", ["code.execute", "control.transfer"])
+                    root_id = stable_id("root", image_id, "elf-entry", image.entry)
+                    write_root(
+                        writers["roots.ndjson"],
+                        writers["portal-roots.ndjson"],
+                        root_id,
+                        image_id,
+                        source_sha256,
+                        None,
+                        ["elf-entry"],
+                        binding,
+                        image.entry,
+                    )
+                    entry_record = root_id
+                    entry_roots.append(root_id)
+                    counts["roots"] += 1
+                input_records.append(
+                    {
+                        "id": image_id,
+                        "file": path.name,
+                        "sha256": source_sha256,
+                        "bytes": path.stat().st_size,
+                        "elf_type": image.elf_type,
+                        "machine": "x86_64" if image.machine == EM_X86_64 else "EM_BPF",
+                        "entry": image.entry,
+                        "entry_root": entry_record,
+                        "sections": len(image.sections),
+                        "alloc_symbols": len(allocated_symbols),
+                        "relocations": len(image.relocations),
+                        "btf": btf_summary,
+                        "orc": orc,
+                        "code": code_summary,
+                    }
+                )
+        artifact_records = {}
+        for name, writer in writers.items():
+            artifact_records[name] = writer.close()
+        writers.clear()
+        total = counts["canonical-bpf"] + counts["koperation"]
+        if not input_records or not counts["function"] or not counts["basic-block"] or not counts["state"] or not counts["roots"]:
+            fail("whole-image input produced an empty function/basic-block/state/root class")
+        manifest = {
+            "format_version": FORMAT_VERSION,
+            "artifact_kind": "ebpfos-whole-image-inventory",
+            "classification_complete": True,
+            "execution_proof_complete": False,
+            "terminal_zero_donor_certificate": False,
+            "inputs": input_records,
+            "tools": {
+                "objdump": {"file": objdump.name, "sha256": sha256_file(objdump)},
+                "objtool": (
+                    {"file": objtool.name, "sha256": sha256_file(objtool)} if objtool else None
+                ),
+            },
+            "artifacts": artifact_records,
+            "entry_roots": sorted(entry_roots),
+            "counts": {
+                "total": total,
+                "canonical_bpf": counts["canonical-bpf"],
+                "koperation": counts["koperation"],
+                "unknown": 0,
+                "functions": counts["function"],
+                "basic_blocks": counts["basic-block"],
+                "raw_byte_blocks": counts["raw-byte-block"],
+                "state": counts["state"],
+                "symbols": artifact_records["symbols.ndjson"]["records"],
+                "btf_records": artifact_records["btf.ndjson"]["records"],
+                "relocations": artifact_records["relocations.ndjson"]["records"],
+                "roots": counts["roots"],
+            },
+            "boundary": {
+                "classification": "complete for the exact enumerated ELF inputs",
+                "koperation": "proof obligations only; no native x86 is admitted",
+                "canonical_bpf": "verifier/migration obligations remain",
+                "runtime": "no root cutover, donor retirement, or execution claim",
+            },
+        }
+        (stage / "whole-image.manifest.json").write_bytes(canonical_bytes(manifest))
+        stage.rename(output)
+        return manifest
+    except Exception:
+        for writer in writers.values():
+            writer.file.close()
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def load_json(path: pathlib.Path) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_text(encoding="ascii"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise WholeImageError(f"cannot read {path}: {exc}") from exc
+    if not isinstance(value, dict):
+        fail(f"JSON root is not an object: {path}")
+    return value
+
+
+def lines(path: pathlib.Path) -> Iterator[dict[str, Any]]:
+    try:
+        with path.open("r", encoding="ascii") as source:
+            for number, line in enumerate(source, 1):
+                value = json.loads(line)
+                if not isinstance(value, dict):
+                    fail(f"non-object at {path.name}:{number}")
+                if canonical_bytes(value).decode("ascii") != line:
+                    fail(f"non-canonical record at {path.name}:{number}")
+                yield value
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise WholeImageError(f"cannot read {path}: {exc}") from exc
+
+
+def verify(args: argparse.Namespace) -> dict[str, Any]:
+    directory = pathlib.Path(args.manifest_dir).resolve()
+    manifest_path = directory / "whole-image.manifest.json"
+    manifest = load_json(manifest_path)
+    if manifest_path.read_bytes() != canonical_bytes(manifest):
+        fail("whole-image manifest is not canonical")
+    if manifest.get("format_version") != FORMAT_VERSION or manifest.get("artifact_kind") != "ebpfos-whole-image-inventory":
+        fail("wrong whole-image manifest format")
+    expected_files = {
+        "whole-image.manifest.json",
+        "entities.ndjson",
+        "symbols.ndjson",
+        "btf.ndjson",
+        "relocations.ndjson",
+        "roots.ndjson",
+        "portal-roots.ndjson",
+    }
+    actual_files = {path.name for path in directory.iterdir() if path.is_file()}
+    if actual_files != expected_files:
+        fail(f"whole-image artifact inventory mismatch: {sorted(actual_files ^ expected_files)}")
+    expected_artifacts = expected_files - {"whole-image.manifest.json"}
+    if not isinstance(manifest.get("artifacts"), dict) or set(manifest["artifacts"]) != expected_artifacts:
+        fail("whole-image manifest does not bind the exact six stream artifacts")
+    for name, record in manifest["artifacts"].items():
+        path = directory / name
+        if set(record) != {"file", "sha256", "records", "bytes"} or record["file"] != name:
+            fail(f"invalid artifact record for {name}")
+        if sha256_file(path) != record["sha256"] or path.stat().st_size != record["bytes"]:
+            fail(f"artifact identity mismatch for {name}")
+
+    inputs = manifest.get("inputs")
+    if not isinstance(inputs, list) or not inputs:
+        fail("whole-image manifest has no input images")
+    input_records: dict[str, dict[str, Any]] = {}
+    expected_entry_roots = set()
+    for record in inputs:
+        if (
+            not isinstance(record, dict)
+            or not isinstance(record.get("id"), str)
+            or not record["id"]
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(record.get("sha256")))
+            or record.get("machine") not in {"x86_64", "EM_BPF"}
+            or record["id"] in input_records
+        ):
+            fail("invalid or duplicate whole-image input identity")
+        input_records[record["id"]] = record
+        if record.get("entry_root") is not None:
+            if not re.fullmatch(r"sha256:[0-9a-f]{64}", str(record["entry_root"])):
+                fail(f"invalid entry-root identity for {record['id']}")
+            expected_entry_roots.add(record["entry_root"])
+    if manifest.get("entry_roots") != sorted(expected_entry_roots):
+        fail("manifest entry-root index differs from input identities")
+
+    def image_source(value: Mapping[str, Any], what: str) -> dict[str, Any]:
+        image_id = value.get("image")
+        if image_id not in input_records:
+            fail(f"{what} references unknown image {image_id!r}")
+        image = input_records[image_id]
+        if value.get("source_sha256") != image["sha256"]:
+            fail(f"{what} source identity differs from input {image_id}")
+        return image
+
+    def valid_strings(value: object) -> bool:
+        return (
+            isinstance(value, list)
+            and bool(value)
+            and value == sorted(set(value))
+            and all(isinstance(item, str) and item for item in value)
+        )
+
+    def binding(value: object, what: str) -> dict[str, Any]:
+        if (
+            not isinstance(value, dict)
+            or value.get("kind") not in {"canonical-bpf", "koperation"}
+            or not isinstance(value.get("proof_status"), str)
+            or not value["proof_status"]
+            or not valid_strings(value.get("effects"))
+            or not valid_strings(value.get("capabilities"))
+        ):
+            fail(f"incomplete or unknown classification for {what}")
+        return value
+
+    entity_ids = set()
+    entity_bindings: dict[str, dict[str, Any]] = {}
+    expected_roots: dict[str, dict[str, Any]] = {}
+    classification_counts = Counter()
+    entity_kind_counts = Counter()
+    for entity in lines(directory / "entities.ndjson"):
+        required = {
+            "id",
+            "image",
+            "source_sha256",
+            "kind",
+            "section",
+            "address",
+            "size",
+            "root_kinds",
+            "classification",
+        }
+        if not required <= set(entity):
+            fail(f"entity lacks classification or identity: {entity.get('id', '<missing>')}")
+        if entity["id"] in entity_ids:
+            fail(f"duplicate entity id {entity['id']}")
+        entity_ids.add(entity["id"])
+        image_source(entity, f"entity {entity['id']}")
+        entity_binding = binding(entity["classification"], f"entity {entity['id']}")
+        if (
+            not re.fullmatch(r"sha256:[0-9a-f]{64}", str(entity["id"]))
+            or entity["kind"] not in {"function", "basic-block", "state"}
+            or not isinstance(entity["section"], str)
+            or not entity["section"]
+            or not isinstance(entity["address"], int)
+            or entity["address"] < 0
+            or not isinstance(entity["size"], int)
+            or entity["size"] < 0
+            or not isinstance(entity["root_kinds"], list)
+            or entity["root_kinds"] != sorted(set(entity["root_kinds"]))
+            or not all(isinstance(item, str) and item for item in entity["root_kinds"])
+        ):
+            fail(f"unknown entity classification for {entity['id']}")
+        entity_bindings[entity["id"]] = entity_binding
+        classification_counts[entity_binding["kind"]] += 1
+        entity_kind_counts[entity["kind"]] += 1
+        if entity["root_kinds"]:
+            root_id = stable_id("root", entity["id"])
+            expected_roots[root_id] = {
+                "entity_id": entity["id"],
+                "image": entity["image"],
+                "source_sha256": entity["source_sha256"],
+                "kinds": entity["root_kinds"],
+                "classification": entity_binding["kind"],
+                "effects": entity_binding["effects"],
+                "capabilities": entity_binding["capabilities"],
+            }
+    if len(entity_ids) != manifest["artifacts"]["entities.ndjson"]["records"]:
+        fail("entity record count mismatch")
+    for image_id, record in input_records.items():
+        root_id = record.get("entry_root")
+        if root_id is None:
+            continue
+        entry_binding = classification(
+            EM_X86_64 if record["machine"] == "x86_64" else EM_BPF,
+            "function",
+            ["code.execute", "control.transfer"],
+        )
+        expected_roots[root_id] = {
+            "entity_id": None,
+            "image": image_id,
+            "source_sha256": record["sha256"],
+            "kinds": ["elf-entry"],
+            "classification": entry_binding["kind"],
+            "effects": entry_binding["effects"],
+            "capabilities": entry_binding["capabilities"],
+        }
+
+    symbol_ids = set()
+    symbol_records = 0
+    for symbol in lines(directory / "symbols.ndjson"):
+        required = {
+            "id",
+            "image",
+            "source_sha256",
+            "name",
+            "bind",
+            "type",
+            "section",
+            "address",
+            "size",
+            "entity_id",
+            "classification",
+        }
+        if set(symbol) != required:
+            fail(f"symbol record has incomplete schema: {symbol.get('id', '<missing>')}")
+        image_source(symbol, f"symbol {symbol['id']}")
+        if (
+            not re.fullmatch(r"sha256:[0-9a-f]{64}", str(symbol["id"]))
+            or symbol["id"] in symbol_ids
+            or not isinstance(symbol["name"], str)
+            or not symbol["name"]
+            or not isinstance(symbol["section"], str)
+            or not symbol["section"]
+            or not isinstance(symbol["bind"], int)
+            or symbol["bind"] < 0
+            or not isinstance(symbol["type"], int)
+            or symbol["type"] < 0
+            or not isinstance(symbol["address"], int)
+            or symbol["address"] < 0
+            or not isinstance(symbol["size"], int)
+            or symbol["size"] < 0
+            or symbol["classification"] not in {"canonical-bpf", "koperation"}
+        ):
+            fail(f"invalid or duplicate symbol record {symbol['id']}")
+        symbol_ids.add(symbol["id"])
+        entity_id = symbol["entity_id"]
+        if entity_id is not None:
+            if entity_id not in entity_ids:
+                fail(f"symbol {symbol['id']} references unknown entity {entity_id}")
+            if entity_bindings[entity_id]["kind"] != symbol["classification"]:
+                fail(f"symbol/entity classification mismatch for {symbol['id']}")
+        symbol_records += 1
+    if (
+        symbol_records != manifest["artifacts"]["symbols.ndjson"]["records"]
+        or symbol_records != manifest["counts"].get("symbols")
+    ):
+        fail("symbol record count mismatch")
+
+    btf_ids = set()
+    btf_records_measured = 0
+    for record in lines(directory / "btf.ndjson"):
+        required = {
+            "image",
+            "source_sha256",
+            "id",
+            "kind",
+            "name",
+            "type_id",
+            "vlen",
+            "kind_flag",
+        }
+        if not required <= set(record):
+            fail("BTF record has incomplete schema")
+        image_source(record, f"BTF record {record.get('id')}")
+        identity = (record["image"], record["id"])
+        if (
+            not isinstance(record["id"], int)
+            or record["id"] <= 0
+            or identity in btf_ids
+            or record["kind"] not in {"FUNC", "VAR", "DATASEC"}
+            or not isinstance(record["name"], str)
+            or not record["name"]
+            or not isinstance(record["type_id"], int)
+            or record["type_id"] < 0
+            or not isinstance(record["vlen"], int)
+            or record["vlen"] < 0
+            or not isinstance(record["kind_flag"], bool)
+        ):
+            fail(f"invalid or duplicate BTF record {identity}")
+        btf_ids.add(identity)
+        if record["kind"] == "VAR":
+            if not isinstance(record.get("linkage"), int) or record["linkage"] < 0:
+                fail(f"invalid BTF VAR linkage for {identity}")
+        if record["kind"] == "DATASEC":
+            entries = record.get("entries")
+            if not isinstance(entries, list) or len(entries) != record["vlen"]:
+                fail(f"invalid BTF DATASEC entries for {identity}")
+            for entry in entries:
+                if (
+                    not isinstance(entry, dict)
+                    or set(entry) != {"type_id", "offset", "size"}
+                    or any(not isinstance(entry[name], int) or entry[name] < 0 for name in entry)
+                ):
+                    fail(f"invalid BTF DATASEC entry for {identity}")
+        btf_records_measured += 1
+    if (
+        btf_records_measured != manifest["artifacts"]["btf.ndjson"]["records"]
+        or btf_records_measured != manifest["counts"].get("btf_records")
+    ):
+        fail("BTF record count mismatch")
+
+    relocation_ids = set()
+    relocation_records = 0
+    for relocation in lines(directory / "relocations.ndjson"):
+        required = {
+            "image",
+            "source_sha256",
+            "index",
+            "table",
+            "target_section",
+            "offset",
+            "type",
+            "symbol",
+        }
+        if set(relocation) != required:
+            fail("relocation record has incomplete schema")
+        image_source(relocation, f"relocation {relocation.get('index')}")
+        identity = (relocation["image"], relocation["table"], relocation["index"])
+        if (
+            not isinstance(relocation["index"], int)
+            or relocation["index"] < 0
+            or identity in relocation_ids
+            or not isinstance(relocation["table"], str)
+            or not relocation["table"]
+            or not isinstance(relocation["target_section"], str)
+            or not relocation["target_section"]
+            or not isinstance(relocation["symbol"], str)
+            or not isinstance(relocation["offset"], int)
+            or relocation["offset"] < 0
+            or not isinstance(relocation["type"], int)
+            or relocation["type"] < 0
+        ):
+            fail(f"invalid or duplicate relocation record {identity}")
+        relocation_ids.add(identity)
+        relocation_records += 1
+    if (
+        relocation_records != manifest["artifacts"]["relocations.ndjson"]["records"]
+        or relocation_records != manifest["counts"].get("relocations")
+    ):
+        fail("relocation record count mismatch")
+
+    root_ids = set()
+    root_bindings = {}
+    for root in lines(directory / "roots.ndjson"):
+        image_source(root, f"root {root.get('id')}")
+        if root.get("id") in root_ids:
+            fail(f"duplicate root id {root.get('id')}")
+        root_ids.add(root.get("id"))
+        root_bindings[root.get("id")] = root
+    if root_ids != set(expected_roots):
+        fail("generated root set differs from classified entity/ELF roots")
+    for root_id, expected in expected_roots.items():
+        root = root_bindings[root_id]
+        if any(root.get(name) != expected[name] for name in expected):
+            fail(f"root type/classification mismatch for {root_id}")
+
+    portal_ids = set()
+    for portal in lines(directory / "portal-roots.ndjson"):
+        root_id = portal.get("root_id")
+        if root_id in portal_ids or root_id not in root_ids:
+            fail(f"duplicate or unknown generated portal root {root_id}")
+        if portal.get("dispatch") != "generated-manifest":
+            fail(f"non-generated portal binding for {root_id}")
+        root = root_bindings[root_id]
+        if any(
+            portal.get(name) != root.get(name)
+            for name in ("entity_id", "classification", "effects", "capabilities")
+        ):
+            fail(f"portal/root binding mismatch for {root_id}")
+        portal_ids.add(root_id)
+    if portal_ids != root_ids:
+        fail("generated portal bindings do not exactly cover roots")
+
+    counts = manifest["counts"]
+    measured = {
+        "total": sum(classification_counts.values()),
+        "canonical_bpf": classification_counts["canonical-bpf"],
+        "koperation": classification_counts["koperation"],
+        "unknown": 0,
+        "functions": entity_kind_counts["function"],
+        "basic_blocks": entity_kind_counts["basic-block"],
+        "state": entity_kind_counts["state"],
+        "roots": len(root_ids),
+    }
+    for key, value in measured.items():
+        if counts.get(key) != value:
+            fail(f"manifest count mismatch for {key}: expected {value}, got {counts.get(key)}")
+    if not all(measured[key] for key in ("total", "functions", "basic_blocks", "state", "roots")):
+        fail("empty whole-image inventory class")
+    if not manifest.get("classification_complete") or counts.get("unknown") != 0:
+        fail("whole-image classification is incomplete")
+    if manifest.get("execution_proof_complete") or manifest.get("terminal_zero_donor_certificate"):
+        fail("inventory stage cannot claim execution or zero-donor completion")
+
+    if args.vmlinux:
+        current = image_inputs(
+            pathlib.Path(args.vmlinux).resolve(),
+            pathlib.Path(args.modules_dir).resolve() if args.modules_dir else None,
+            pathlib.Path(args.bpf_dir).resolve() if args.bpf_dir else None,
+        )
+        identities = {image_id: sha256_file(path) for image_id, path in current}
+        recorded = {record["id"]: record["sha256"] for record in manifest["inputs"]}
+        if identities != recorded:
+            fail("manifest inputs differ from the current vmlinux/modules/BPF objects")
+    return manifest
+
+
+def parse_args(argv: Sequence[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    inventory = subparsers.add_parser("inventory", help="generate a whole-image manifest")
+    inventory.add_argument("--vmlinux", required=True)
+    inventory.add_argument("--modules-dir")
+    inventory.add_argument("--bpf-dir", required=True)
+    inventory.add_argument("--objdump", default="/usr/bin/objdump")
+    inventory.add_argument("--objtool", required=True)
+    inventory.add_argument("--output", required=True)
+    check = subparsers.add_parser("verify", help="verify a generated manifest fail-closed")
+    check.add_argument("--manifest-dir", required=True)
+    check.add_argument("--vmlinux")
+    check.add_argument("--modules-dir")
+    check.add_argument("--bpf-dir")
+    return parser.parse_args(argv)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    try:
+        manifest = generate(args) if args.command == "inventory" else verify(args)
+    except WholeImageError as exc:
+        print(f"whole-image: {exc}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print(
+        "WHOLE_IMAGE_COVERAGE "
+        f"total={counts['total']} bpf={counts['canonical_bpf']} "
+        f"koperation={counts['koperation']} unknown={counts['unknown']} "
+        f"roots={counts['roots']} proofs_complete=0"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

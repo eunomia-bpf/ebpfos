@@ -6,6 +6,8 @@ KERNEL_OUT := $(ROOT)/.build/kernel-x86_64
 BPF_OUT := $(ROOT)/.build/bpf-native
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
+WHOLE_IMAGE_OUT ?= $(ROOT)/.build/whole-image
+WHOLE_IMAGE_OBJTOOL ?= $(KERNEL_OUT)/tools/objtool/objtool
 TLA_TOOLS := $(ROOT)/.build/tools/tla2tools.jar
 TLA_TOOLS_URL := https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
 TLA_TOOLS_SHA256 := 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
@@ -13,7 +15,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check whole-image-coverage formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -44,6 +46,12 @@ kvm-test: initramfs
 
 file-graph-check:
 	@./tests/file-graph/check.sh
+
+whole-image-coverage:
+	@KERNEL_OUT="$(KERNEL_OUT)" BPF_OUT="$(BPF_OUT)" \
+		WHOLE_IMAGE_OUT="$(WHOLE_IMAGE_OUT)" \
+		WHOLE_IMAGE_OBJTOOL="$(WHOLE_IMAGE_OBJTOOL)" \
+		./tests/whole-image/check.sh
 
 formal-setup:
 	@mkdir -p "$(dir $(TLA_TOOLS))"
