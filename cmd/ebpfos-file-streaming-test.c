@@ -26,6 +26,7 @@
 #include <sys/syscall.h>
 #include <sys/user.h>
 #include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
 
 #ifndef BPF_F_SLEEPABLE
@@ -66,6 +67,7 @@
 #define EBPFOS_FILE_CHECKPOINT_F_FAIL_AFTER_REPLY_COPYOUT (1U << 1)
 #define EBPFOS_FILE_SPLIT_CONVERT_F_FAIL_AFTER_READER_CHUNK (1U << 0)
 #define EBPFOS_FILE_SPLIT_CONVERT_F_FAIL_AFTER_WRITER_CHUNK (1U << 1)
+#define EBPFOS_FILE_SPLIT_HOT_PUBLISH_F_FAIL_BEFORE_COMMIT (1U << 0)
 #define EBPFOS_SPLIT_V2_EXTENT_SIZE 2048U
 #define EBPFOS_SPLIT_V2_META_MAGIC 0x3253505346504245ULL
 #define EBPFOS_SPLIT_V2_PHASE_IMPORTING 1U
@@ -179,6 +181,24 @@ struct ebpfos_ioc_file_split_control_experimental {
 	uint32_t lineage_map_id;
 	uint32_t lineage_retired;
 	uint32_t reserved1;
+	uint64_t reader_provider_id;
+	uint64_t writer_provider_id;
+	uint64_t read_calls;
+	uint64_t write_calls;
+	uint64_t read_bytes;
+	uint64_t write_bytes;
+	uint64_t reader_dispatches;
+	uint64_t writer_dispatches;
+	uint64_t retired_reader_dispatches;
+	uint64_t retired_writer_dispatches;
+	uint64_t hot_publications;
+	uint64_t publish_frontier;
+	uint32_t reader_prog_id;
+	uint32_t reader_map_id;
+	uint32_t writer_prog_id;
+	uint32_t writer_map_id;
+	uint32_t acquired_calls;
+	uint32_t last_publish_drained_calls;
 };
 
 #define EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL \
@@ -306,10 +326,43 @@ struct ebpfos_ioc_file_split_private_convert_experimental {
 	_IOWR(EBPFOS_IOC_MAGIC, 0x3e, \
 	      struct ebpfos_ioc_file_split_private_convert_experimental)
 
+struct ebpfos_ioc_file_split_hot_publish_experimental {
+	int32_t file_fd;
+	int32_t adapter_fd;
+	int32_t reader_admission_fd;
+	int32_t writer_admission_fd;
+	uint32_t flags;
+	uint32_t reserved0;
+	uint64_t expected_route_id;
+	uint64_t expected_graph_epoch;
+	uint64_t minimum_frontier;
+	uint64_t minimum_visible_size;
+	uint64_t expected_target_epoch;
+	uint32_t expected_source_reader_prog_id;
+	uint32_t expected_source_reader_map_id;
+	uint32_t expected_source_writer_prog_id;
+	uint32_t expected_source_writer_map_id;
+	uint64_t expected_reader_grant_id;
+	uint64_t expected_writer_grant_id;
+	uint32_t expected_reader_prog_id;
+	uint32_t expected_reader_map_id;
+	uint32_t expected_writer_prog_id;
+	uint32_t expected_writer_map_id;
+	uint8_t expected_adapter_content_digest[32];
+	uint8_t expected_source_reader_content_digest[32];
+	uint8_t expected_source_writer_content_digest[32];
+	uint8_t expected_reader_content_digest[32];
+	uint8_t expected_writer_content_digest[32];
+};
+
+#define EBPFOS_IOC_FILE_SPLIT_HOT_PUBLISH_EXPERIMENTAL \
+	_IOW(EBPFOS_IOC_MAGIC, 0x3f, \
+	     struct ebpfos_ioc_file_split_hot_publish_experimental)
+
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_publish_experimental) ==
 	       240, "experimental split publish ABI drift");
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_control_experimental) ==
-	       200, "experimental split control ABI drift");
+	       320, "experimental split control ABI drift");
 _Static_assert(sizeof(struct ebpfos_file_checkpoint_manifest_v1_experimental) ==
 	       300, "experimental checkpoint manifest ABI drift");
 _Static_assert(sizeof(struct ebpfos_ioc_file_checkpoint_experimental) == 448,
@@ -320,6 +373,9 @@ _Static_assert(
 _Static_assert(
 	sizeof(struct ebpfos_ioc_file_split_private_convert_experimental) == 256,
 	"experimental private-conversion ioctl ABI drift");
+_Static_assert(
+	sizeof(struct ebpfos_ioc_file_split_hot_publish_experimental) == 272,
+	"experimental hot-publication ioctl ABI drift");
 #else
 #define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
 #define EMPTY_CATCHUP_WITNESS 1U
@@ -327,6 +383,8 @@ _Static_assert(
 
 #define PREFIX_SIZE (16U * 1024U * 1024U)
 #define RECORD_SIZE 96U
+#define HOT_IO_OPS 1024U
+#define HOT_IO_PRE_OPS 8U
 #define WRITER_COUNT 4U
 #define RECORDS_PER_WRITER 4096U
 #define TOTAL_RECORDS (WRITER_COUNT * RECORDS_PER_WRITER)
@@ -662,6 +720,106 @@ static int read_all(int fd, void *buffer, size_t size)
 	}
 	return 0;
 }
+
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+enum hot_worker_kind {
+	HOT_WORKER_APPEND = 1,
+	HOT_WORKER_READ = 2,
+};
+
+struct hot_worker_progress {
+	uint32_t kind;
+	int32_t error;
+};
+
+struct hot_worker_report {
+	uint32_t kind;
+	uint32_t completed;
+	uint64_t bytes;
+	uint64_t first_start_ns;
+	uint64_t last_end_ns;
+	uint64_t max_latency_ns;
+	int32_t error;
+	uint32_t reserved0;
+};
+
+static uint64_t monotonic_ns(void)
+{
+	struct timespec now;
+
+	if (clock_gettime(CLOCK_MONOTONIC, &now))
+		return 0;
+	return (uint64_t)now.tv_sec * 1000000000ULL + (uint64_t)now.tv_nsec;
+}
+
+static void run_hot_worker(enum hot_worker_kind kind, int file, int start_fd,
+			   int progress_fd, int report_fd,
+			   const unsigned char expected_prefix[RECORD_SIZE],
+			   unsigned int append_ordinal)
+{
+	struct hot_worker_report report = { .kind = kind };
+	struct hot_worker_progress progress = { .kind = kind };
+	unsigned char bytes[RECORD_SIZE];
+	unsigned char token;
+	unsigned int index;
+	int progress_sent = 0;
+
+	if (read_all(start_fd, &token, sizeof(token))) {
+		report.error = errno ? errno : EIO;
+		goto out;
+	}
+	for (index = 0; index < HOT_IO_OPS; index++) {
+		uint64_t start = monotonic_ns();
+		uint64_t end;
+		ssize_t result;
+
+		if (!start) {
+			report.error = EIO;
+			break;
+		}
+		if (!report.first_start_ns)
+			report.first_start_ns = start;
+		if (kind == HOT_WORKER_APPEND) {
+			if (make_record(bytes, 7U, append_ordinal + index)) {
+				report.error = EUCLEAN;
+				break;
+			}
+			result = write(file, bytes, sizeof(bytes));
+		} else {
+			result = pread(file, bytes, sizeof(bytes), 0);
+		}
+		end = monotonic_ns();
+		if (!end || end < start) {
+			report.error = EIO;
+			break;
+		}
+		if (result != (ssize_t)sizeof(bytes) ||
+		    (kind == HOT_WORKER_READ &&
+		     memcmp(bytes, expected_prefix, sizeof(bytes)))) {
+			report.error = result < 0 && errno ? errno : EUCLEAN;
+			break;
+		}
+		report.completed++;
+		report.bytes += sizeof(bytes);
+		report.last_end_ns = end;
+		if (end - start > report.max_latency_ns)
+			report.max_latency_ns = end - start;
+		if (!progress_sent && report.completed == HOT_IO_PRE_OPS) {
+			if (write_all(progress_fd, &progress, sizeof(progress))) {
+				report.error = errno ? errno : EIO;
+				break;
+			}
+			progress_sent = 1;
+		}
+	}
+out:
+	if (!progress_sent) {
+		progress.error = report.error ? report.error : EIO;
+		(void)write_all(progress_fd, &progress, sizeof(progress));
+	}
+	(void)write_all(report_fd, &report, sizeof(report));
+}
+#endif
 
 static int file_status(int control, int file,
 		       struct ebpfos_ioc_file_status *status)
@@ -1975,6 +2133,71 @@ static int private_conversion_gate_reopened(int control, int file,
 	return 0;
 }
 
+static void split_hot_publish_request(
+	struct ebpfos_ioc_file_split_hot_publish_experimental *request,
+	int file, int adapter_fd,
+	const struct ebpfos_admitted_component *source_reader,
+	const struct ebpfos_admitted_component *source_writer,
+	const struct ebpfos_admitted_component *target_reader,
+	const struct ebpfos_admitted_component *target_writer,
+	const struct ebpfos_admitted_state_adapter *adapter, uint64_t route_id,
+	uint64_t graph_epoch, uint64_t minimum_frontier,
+	uint64_t minimum_visible_size, uint32_t flags)
+{
+	memset(request, 0, sizeof(*request));
+	request->file_fd = file;
+	request->adapter_fd = adapter_fd;
+	request->reader_admission_fd = target_reader->admission_fd;
+	request->writer_admission_fd = target_writer->admission_fd;
+	request->flags = flags;
+	request->expected_route_id = route_id;
+	request->expected_graph_epoch = graph_epoch;
+	request->minimum_frontier = minimum_frontier;
+	request->minimum_visible_size = minimum_visible_size;
+	request->expected_target_epoch = graph_epoch + 1U;
+	request->expected_source_reader_prog_id = source_reader->prog_id;
+	request->expected_source_reader_map_id = source_reader->map_id;
+	request->expected_source_writer_prog_id = source_writer->prog_id;
+	request->expected_source_writer_map_id = source_writer->map_id;
+	request->expected_reader_grant_id = target_reader->grant_id;
+	request->expected_writer_grant_id = target_writer->grant_id;
+	request->expected_reader_prog_id = target_reader->prog_id;
+	request->expected_reader_map_id = target_reader->map_id;
+	request->expected_writer_prog_id = target_writer->prog_id;
+	request->expected_writer_map_id = target_writer->map_id;
+	memcpy(request->expected_adapter_content_digest,
+	       adapter->content_digest,
+	       sizeof(request->expected_adapter_content_digest));
+	memcpy(request->expected_source_reader_content_digest,
+	       source_reader->content_digest,
+	       sizeof(request->expected_source_reader_content_digest));
+	memcpy(request->expected_source_writer_content_digest,
+	       source_writer->content_digest,
+	       sizeof(request->expected_source_writer_content_digest));
+	memcpy(request->expected_reader_content_digest,
+	       target_reader->content_digest,
+	       sizeof(request->expected_reader_content_digest));
+	memcpy(request->expected_writer_content_digest,
+	       target_writer->content_digest,
+	       sizeof(request->expected_writer_content_digest));
+}
+
+static int split_control_status(
+	int control, int file, uint64_t route_id, uint64_t graph_epoch,
+	uint64_t frontier,
+	struct ebpfos_ioc_file_split_control_experimental *status)
+{
+	memset(status, 0, sizeof(*status));
+	status->file_fd = file;
+	status->operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS;
+	status->expected_route_id = route_id;
+	status->expected_graph_epoch = graph_epoch;
+	status->expected_reader_frontier = frontier;
+	status->expected_writer_frontier = frontier;
+	return ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		     status);
+}
+
 static void checkpoint_restore_request(
 	struct ebpfos_ioc_file_checkpoint_experimental *restore,
 	const struct ebpfos_ioc_file_checkpoint_experimental *checkpoint,
@@ -2208,6 +2431,12 @@ int main(void)
 	struct ebpfos_admitted_component converted_target_writer_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
+	struct ebpfos_admitted_component hot_fail_reader_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component hot_fail_writer_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
 	struct ebpfos_admitted_component convert_copyout_reader_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
@@ -2256,6 +2485,8 @@ int main(void)
 	struct ebpfos_ioc_admission_info convert_writer_fail_writer_info;
 	struct ebpfos_ioc_admission_info converted_reader_info;
 	struct ebpfos_ioc_admission_info converted_writer_info;
+	struct ebpfos_ioc_admission_info hot_fail_reader_info;
+	struct ebpfos_ioc_admission_info hot_fail_writer_info;
 	struct ebpfos_ioc_admission_info convert_copyout_reader_info;
 	struct ebpfos_ioc_admission_info convert_copyout_writer_info;
 	struct ebpfos_ioc_state_adapter_seal state_adapter_request;
@@ -2295,6 +2526,25 @@ int main(void)
 			.writer_admission_fd = -1,
 		};
 	struct ebpfos_ioc_file_split_private_convert_experimental
+		hot_fail_conversion = {
+			.file_fd = -1,
+			.adapter_fd = -1,
+			.reader_admission_fd = -1,
+			.writer_admission_fd = -1,
+		};
+	struct ebpfos_ioc_file_split_hot_publish_experimental hot_fail_publish = {
+		.file_fd = -1,
+		.adapter_fd = -1,
+		.reader_admission_fd = -1,
+		.writer_admission_fd = -1,
+	};
+	struct ebpfos_ioc_file_split_hot_publish_experimental hot_publish = {
+		.file_fd = -1,
+		.adapter_fd = -1,
+		.reader_admission_fd = -1,
+		.writer_admission_fd = -1,
+	};
+	struct ebpfos_ioc_file_split_private_convert_experimental
 		*convert_copyout_request = MAP_FAILED;
 	struct ebpfos_ioc_admission_info restore_reader_info;
 	struct ebpfos_ioc_admission_info restore_writer_info;
@@ -2315,6 +2565,11 @@ int main(void)
 	struct ebpfos_ioc_file_split_control_experimental split_post_arm;
 	struct ebpfos_ioc_file_split_control_experimental split_post_ahead;
 	struct ebpfos_ioc_file_split_control_experimental split_post_repaired;
+	struct ebpfos_ioc_file_split_control_experimental hot_fail_split_before;
+	struct ebpfos_ioc_file_split_control_experimental hot_fail_split_after;
+	struct ebpfos_ioc_file_split_control_experimental hot_split_before;
+	struct ebpfos_ioc_file_split_control_experimental hot_split_after;
+	struct ebpfos_ioc_file_split_control_experimental hot_split_later;
 	struct ebpfos_ioc_file_checkpoint_experimental split_checkpoint = {
 		.file_fd = -1,
 		.reader_admission_fd = -1,
@@ -2352,6 +2607,11 @@ int main(void)
 	struct ebpfos_ioc_file_status split_restore_post_status;
 	struct ebpfos_ioc_file_status split_restore_fenced_status;
 	struct ebpfos_ioc_file_status split_restore_repaired_status;
+	struct ebpfos_ioc_file_status hot_fail_before_status;
+	struct ebpfos_ioc_file_status hot_fail_after_status;
+	struct ebpfos_ioc_file_status hot_before_status;
+	struct ebpfos_ioc_file_status hot_after_status;
+	struct ebpfos_ioc_file_status hot_later_status;
 	struct v2_forensic_oracle split_reader_forensic;
 	struct v2_forensic_oracle split_writer_forensic;
 #endif
@@ -2433,13 +2693,23 @@ int main(void)
 	unsigned char convert_copyout_target_sha256_before[2][EBPFOS_SHA256_SIZE];
 	unsigned char convert_copyout_target_sha256_after[2][EBPFOS_SHA256_SIZE];
 	unsigned char converted_target_sha256[2][EBPFOS_SHA256_SIZE];
+	unsigned char hot_fail_source_sha256_before[2][EBPFOS_SHA256_SIZE];
+	unsigned char hot_fail_source_sha256_after[2][EBPFOS_SHA256_SIZE];
 	unsigned char expected_alpha_sha256[EBPFOS_SHA256_SIZE];
+	unsigned char hot_settle_record[RECORD_SIZE];
+	unsigned char hot_later_record[RECORD_SIZE];
+	unsigned char hot_read_scratch[RECORD_SIZE];
+	struct hot_worker_progress hot_progress[2];
+	struct hot_worker_report hot_reports[2];
 	size_t split_size = 0;
 	size_t repair_size = 0;
 	size_t post_retire_size = 0;
 	size_t post_retire_repair_size = 0;
 	size_t restore_size = 0;
 	size_t restore_repair_size = 0;
+	size_t hot_worker_size = 0;
+	size_t hot_settle_size = 0;
+	size_t hot_later_size = 0;
 	uint64_t lineage_acquires_at_retire = 0;
 	uint32_t checkpoint_reader_prog_id = 0;
 	uint32_t checkpoint_reader_map_id = 0;
@@ -2450,6 +2720,19 @@ int main(void)
 	uint32_t restore_writer_prog_id = 0;
 	uint32_t restore_writer_map_id = 0;
 	size_t convert_copyout_request_size = 0;
+	uint64_t hot_publish_start_ns = 0;
+	uint64_t hot_publish_end_ns = 0;
+	uint64_t hot_old_write_delta = 0;
+	uint32_t hot_old_reader_prog_id = 0;
+	uint32_t hot_old_reader_map_id = 0;
+	uint32_t hot_old_writer_prog_id = 0;
+	uint32_t hot_old_writer_map_id = 0;
+	pid_t hot_append_pid = -1;
+	pid_t hot_read_pid = -1;
+	int hot_start_pipe[2] = { -1, -1 };
+	int hot_progress_pipe[2] = { -1, -1 };
+	int hot_report_pipe[2] = { -1, -1 };
+	int hot_workers_finished = 0;
 #endif
 	uint64_t retired_native_reads = 0;
 	uint64_t retired_native_writes = 0;
@@ -5139,9 +5422,7 @@ int main(void)
 				   &split_converted_status) ||
 	    private_conversion_gate_reopened(
 		control, file, enroll.route_id, split_publish.graph_epoch,
-		split_post_repaired.reader_frontier, post_retire_repair_size) ||
-	    close_component_pair_and_wait_ids(&converted_target_reader_component,
-				      &converted_target_writer_component)) {
+		split_post_repaired.reader_frontier, post_retire_repair_size)) {
 		fprintf(stderr,
 			"successful private conversion Alpha or isolation oracle mismatch errno=%d\n",
 			errno);
@@ -5937,6 +6218,483 @@ int main(void)
 			errno);
 		goto out;
 	}
+
+	/* A fully verified failure cell burns authority without publishing. */
+	if (ebpfos_package_seal_component(admission_package, control,
+					  "split-v2-reader",
+					  &hot_fail_reader_component) ||
+	    ebpfos_package_seal_component(admission_package, control,
+					  "split-v2-writer",
+					  &hot_fail_writer_component) ||
+	    admitted_component_status(control, &hot_fail_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &hot_fail_reader_info) ||
+	    admitted_component_status(control, &hot_fail_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &hot_fail_writer_info) ||
+	    file_status(control, file, &hot_fail_before_status) ||
+	    split_control_status(control, file, enroll.route_id,
+				 split_restore.graph_epoch,
+				 split_post_repaired.reader_frontier,
+				 &hot_fail_split_before) ||
+	    v2_map_image_sha256(restore_reader_component.map_fd,
+				hot_fail_source_sha256_before[0]) ||
+	    v2_map_image_sha256(restore_writer_component.map_fd,
+				hot_fail_source_sha256_before[1])) {
+		perror("prepare split hot-publication failure cell");
+		goto out;
+	}
+	image_sha256(observed, restore_repair_size, expected_alpha_sha256);
+	private_conversion_request(
+		&hot_fail_conversion, file, state_adapter.adapter_fd,
+		&hot_fail_reader_component, &hot_fail_writer_component,
+		enroll.route_id, split_restore.graph_epoch,
+		split_post_repaired.reader_frontier, restore_repair_size, 0);
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_PRIVATE_CONVERT_EXPERIMENTAL,
+		  &hot_fail_conversion) ||
+	    hot_fail_conversion.reader_state != EBPFOS_ADMISSION_STAGED ||
+	    hot_fail_conversion.writer_state != EBPFOS_ADMISSION_STAGED ||
+	    hot_fail_conversion.graph_epoch != split_restore.graph_epoch ||
+	    hot_fail_conversion.target_epoch != split_restore.graph_epoch + 1U ||
+	    hot_fail_conversion.frontier != split_post_repaired.reader_frontier ||
+	    hot_fail_conversion.visible_size != restore_repair_size ||
+	    hot_fail_conversion.source_reader_prog_id !=
+		    restore_reader_component.prog_id ||
+	    hot_fail_conversion.source_reader_map_id !=
+		    restore_reader_component.map_id ||
+	    hot_fail_conversion.source_writer_prog_id !=
+		    restore_writer_component.prog_id ||
+	    hot_fail_conversion.source_writer_map_id !=
+		    restore_writer_component.map_id ||
+	    hot_fail_conversion.reader_prog_id != hot_fail_reader_component.prog_id ||
+	    hot_fail_conversion.reader_map_id != hot_fail_reader_component.map_id ||
+	    hot_fail_conversion.writer_prog_id != hot_fail_writer_component.prog_id ||
+	    hot_fail_conversion.writer_map_id != hot_fail_writer_component.map_id ||
+	    memcmp(hot_fail_conversion.alpha_sha256, expected_alpha_sha256,
+		   sizeof(expected_alpha_sha256))) {
+		fprintf(stderr, "stage hot-publication failure pair mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	split_hot_publish_request(
+		&hot_fail_publish, file, state_adapter.adapter_fd,
+		&restore_reader_component, &restore_writer_component,
+		&hot_fail_reader_component, &hot_fail_writer_component,
+		&state_adapter, enroll.route_id, split_restore.graph_epoch,
+		split_post_repaired.reader_frontier, restore_repair_size,
+		EBPFOS_FILE_SPLIT_HOT_PUBLISH_F_FAIL_BEFORE_COMMIT);
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_HOT_PUBLISH_EXPERIMENTAL,
+		  &hot_fail_publish) != -1 || errno != ECANCELED ||
+	    admitted_component_status(control, &hot_fail_reader_component,
+				      EBPFOS_ADMISSION_BURNED, 2,
+				      &hot_fail_reader_info) ||
+	    admitted_component_status(control, &hot_fail_writer_component,
+				      EBPFOS_ADMISSION_BURNED, 2,
+				      &hot_fail_writer_info) ||
+	    verify_split_v2_map(hot_fail_reader_component.map_fd, observed,
+				restore_repair_size,
+				split_post_repaired.reader_frontier) ||
+	    verify_split_v2_map(hot_fail_writer_component.map_fd, observed,
+				restore_repair_size,
+				split_post_repaired.reader_frontier) ||
+	    v2_map_image_sha256(restore_reader_component.map_fd,
+				hot_fail_source_sha256_after[0]) ||
+	    v2_map_image_sha256(restore_writer_component.map_fd,
+				hot_fail_source_sha256_after[1]) ||
+	    memcmp(hot_fail_source_sha256_before,
+		   hot_fail_source_sha256_after,
+		   sizeof(hot_fail_source_sha256_before)) ||
+	    file_status(control, file, &hot_fail_after_status) ||
+	    split_control_status(control, file, enroll.route_id,
+				 split_restore.graph_epoch,
+				 split_post_repaired.reader_frontier,
+				 &hot_fail_split_after) ||
+	    hot_fail_after_status.epoch != hot_fail_before_status.epoch ||
+	    hot_fail_after_status.visible_size !=
+		    hot_fail_before_status.visible_size ||
+	    hot_fail_after_status.last_sequence !=
+		    hot_fail_before_status.last_sequence ||
+	    hot_fail_after_status.read_calls != hot_fail_before_status.read_calls ||
+	    hot_fail_after_status.write_calls != hot_fail_before_status.write_calls ||
+	    hot_fail_after_status.read_bytes != hot_fail_before_status.read_bytes ||
+	    hot_fail_after_status.write_bytes != hot_fail_before_status.write_bytes ||
+	    hot_fail_after_status.native_read_body_calls !=
+		    hot_fail_before_status.native_read_body_calls ||
+	    hot_fail_after_status.native_write_body_calls !=
+		    hot_fail_before_status.native_write_body_calls ||
+	    !stable_route_identity(&hot_fail_before_status,
+				   &hot_fail_after_status) ||
+	    hot_fail_split_after.graph_epoch != hot_fail_split_before.graph_epoch ||
+	    hot_fail_split_after.reader_frontier !=
+		    hot_fail_split_before.reader_frontier ||
+	    hot_fail_split_after.writer_frontier !=
+		    hot_fail_split_before.writer_frontier ||
+	    hot_fail_split_after.reader_provider_id !=
+		    hot_fail_split_before.reader_provider_id ||
+	    hot_fail_split_after.writer_provider_id !=
+		    hot_fail_split_before.writer_provider_id ||
+	    hot_fail_split_after.reader_prog_id !=
+		    hot_fail_split_before.reader_prog_id ||
+	    hot_fail_split_after.reader_map_id !=
+		    hot_fail_split_before.reader_map_id ||
+	    hot_fail_split_after.writer_prog_id !=
+		    hot_fail_split_before.writer_prog_id ||
+	    hot_fail_split_after.writer_map_id !=
+		    hot_fail_split_before.writer_map_id ||
+	    hot_fail_split_after.read_calls != hot_fail_split_before.read_calls ||
+	    hot_fail_split_after.write_calls != hot_fail_split_before.write_calls ||
+	    hot_fail_split_after.read_bytes != hot_fail_split_before.read_bytes ||
+	    hot_fail_split_after.write_bytes != hot_fail_split_before.write_bytes ||
+	    hot_fail_split_after.reader_dispatches !=
+		    hot_fail_split_before.reader_dispatches ||
+	    hot_fail_split_after.writer_dispatches !=
+		    hot_fail_split_before.writer_dispatches ||
+	    hot_fail_split_after.retired_reader_dispatches !=
+		    hot_fail_split_before.retired_reader_dispatches ||
+	    hot_fail_split_after.retired_writer_dispatches !=
+		    hot_fail_split_before.retired_writer_dispatches ||
+	    hot_fail_split_after.hot_publications !=
+		    hot_fail_split_before.hot_publications ||
+	    hot_fail_split_after.publish_frontier !=
+		    hot_fail_split_before.publish_frontier ||
+	    hot_fail_split_after.last_publish_drained_calls !=
+		    hot_fail_split_before.last_publish_drained_calls ||
+	    hot_fail_split_after.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    hot_fail_split_after.acquired_calls ||
+	    close_component_pair_and_wait_ids(&hot_fail_reader_component,
+					  &hot_fail_writer_component)) {
+		fprintf(stderr,
+			"hot-publication failure rollback oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	/* Plain syscall workers continue running while the staged pair commits. */
+	if (file_status(control, file, &hot_before_status) ||
+	    split_control_status(control, file, enroll.route_id,
+				 split_restore.graph_epoch,
+				 split_post_repaired.reader_frontier,
+				 &hot_split_before) ||
+	    pipe(hot_start_pipe) || pipe(hot_progress_pipe) ||
+	    pipe(hot_report_pipe)) {
+		perror("prepare concurrent hot-publication workers");
+		goto out;
+	}
+	hot_old_reader_prog_id = restore_reader_component.prog_id;
+	hot_old_reader_map_id = restore_reader_component.map_id;
+	hot_old_writer_prog_id = restore_writer_component.prog_id;
+	hot_old_writer_map_id = restore_writer_component.map_id;
+	hot_append_pid = fork();
+	if (hot_append_pid < 0) {
+		perror("fork hot append worker");
+		goto out;
+	}
+	if (!hot_append_pid) {
+		close(hot_start_pipe[1]);
+		close(hot_progress_pipe[0]);
+		close(hot_report_pipe[0]);
+		run_hot_worker(HOT_WORKER_APPEND, file, hot_start_pipe[0],
+			       hot_progress_pipe[1], hot_report_pipe[1], observed,
+			       TOTAL_RECORDS + 1000U);
+		_exit(0);
+	}
+	hot_read_pid = fork();
+	if (hot_read_pid < 0) {
+		perror("fork hot read worker");
+		goto out;
+	}
+	if (!hot_read_pid) {
+		close(hot_start_pipe[1]);
+		close(hot_progress_pipe[0]);
+		close(hot_report_pipe[0]);
+		run_hot_worker(HOT_WORKER_READ, file, hot_start_pipe[0],
+			       hot_progress_pipe[1], hot_report_pipe[1], observed, 0);
+		_exit(0);
+	}
+	close(hot_start_pipe[0]);
+	hot_start_pipe[0] = -1;
+	close(hot_progress_pipe[1]);
+	hot_progress_pipe[1] = -1;
+	close(hot_report_pipe[1]);
+	hot_report_pipe[1] = -1;
+	{
+		const unsigned char starts[2] = { 1, 1 };
+
+		if (write_all(hot_start_pipe[1], starts, sizeof(starts)) ||
+		    close(hot_start_pipe[1])) {
+			perror("release hot-publication workers");
+			goto out;
+		}
+		hot_start_pipe[1] = -1;
+	}
+	if (read_all(hot_progress_pipe[0], &hot_progress[0],
+		     sizeof(hot_progress[0])) ||
+	    read_all(hot_progress_pipe[0], &hot_progress[1],
+		     sizeof(hot_progress[1])) ||
+	    hot_progress[0].error || hot_progress[1].error ||
+	    hot_progress[0].kind == hot_progress[1].kind) {
+		fprintf(stderr, "hot workers did not engage independently errno=%d\n",
+			errno);
+		goto out;
+	}
+	split_hot_publish_request(
+		&hot_publish, file, state_adapter.adapter_fd,
+		&restore_reader_component, &restore_writer_component,
+		&converted_target_reader_component,
+		&converted_target_writer_component, &state_adapter,
+		enroll.route_id, split_restore.graph_epoch,
+		split_post_repaired.reader_frontier, restore_repair_size, 0);
+	hot_publish_start_ns = monotonic_ns();
+	if (!hot_publish_start_ns ||
+	    ioctl(control, EBPFOS_IOC_FILE_SPLIT_HOT_PUBLISH_EXPERIMENTAL,
+		  &hot_publish)) {
+		perror("commit concurrent split hot publication");
+		goto out;
+	}
+	hot_publish_end_ns = monotonic_ns();
+	if (!hot_publish_end_ns || hot_publish_end_ns < hot_publish_start_ns) {
+		errno = EIO;
+		goto out;
+	}
+	{
+		int append_status;
+		int read_status;
+
+		if (waitpid(hot_append_pid, &append_status, 0) != hot_append_pid ||
+		    waitpid(hot_read_pid, &read_status, 0) != hot_read_pid ||
+		    !WIFEXITED(append_status) || WEXITSTATUS(append_status) ||
+		    !WIFEXITED(read_status) || WEXITSTATUS(read_status) ||
+		    read_all(hot_report_pipe[0], &hot_reports[0],
+			     sizeof(hot_reports[0])) ||
+		    read_all(hot_report_pipe[0], &hot_reports[1],
+			     sizeof(hot_reports[1]))) {
+			fprintf(stderr, "hot worker completion failed errno=%d\n", errno);
+			goto out;
+		}
+		hot_append_pid = -1;
+		hot_read_pid = -1;
+		hot_workers_finished = 1;
+	}
+	if (hot_reports[0].kind == HOT_WORKER_READ) {
+		struct hot_worker_report swap = hot_reports[0];
+
+		hot_reports[0] = hot_reports[1];
+		hot_reports[1] = swap;
+	}
+	if (hot_reports[0].kind != HOT_WORKER_APPEND ||
+	    hot_reports[1].kind != HOT_WORKER_READ ||
+	    hot_reports[0].error || hot_reports[1].error ||
+	    hot_reports[0].completed != HOT_IO_OPS ||
+	    hot_reports[1].completed != HOT_IO_OPS ||
+	    hot_reports[0].bytes != (uint64_t)HOT_IO_OPS * RECORD_SIZE ||
+	    hot_reports[1].bytes != (uint64_t)HOT_IO_OPS * RECORD_SIZE ||
+	    hot_reports[0].first_start_ns >= hot_publish_start_ns ||
+	    hot_reports[1].first_start_ns >= hot_publish_start_ns ||
+	    hot_reports[0].last_end_ns <= hot_publish_end_ns ||
+	    hot_reports[1].last_end_ns <= hot_publish_end_ns) {
+		fprintf(stderr, "hot worker continuity interval mismatch\n");
+		goto out;
+	}
+
+	hot_worker_size = restore_repair_size + (size_t)HOT_IO_OPS * RECORD_SIZE;
+	{
+		unsigned char *expanded = realloc(observed, hot_worker_size);
+
+		if (!expanded) {
+			perror("grow hot worker byte oracle");
+			goto out;
+		}
+		observed = expanded;
+	}
+	for (index = 0; index < HOT_IO_OPS; index++) {
+		unsigned char record[RECORD_SIZE];
+
+		if (make_record(record, 7U, TOTAL_RECORDS + 1000U + index)) {
+			errno = EUCLEAN;
+			goto out;
+		}
+		memcpy(observed + restore_repair_size +
+		       (size_t)index * RECORD_SIZE, record, RECORD_SIZE);
+	}
+	hot_settle_size = hot_worker_size + RECORD_SIZE;
+	{
+		unsigned char *expanded = realloc(observed, hot_settle_size);
+
+		if (!expanded) {
+			errno = ENOMEM;
+			goto out;
+		}
+		observed = expanded;
+		if (make_record(hot_settle_record, 7U,
+				TOTAL_RECORDS + 1000U + HOT_IO_OPS)) {
+			errno = EUCLEAN;
+			goto out;
+		}
+	}
+	memcpy(observed + hot_worker_size, hot_settle_record, RECORD_SIZE);
+	if (write(file, hot_settle_record, RECORD_SIZE) != RECORD_SIZE ||
+	    file_status(control, file, &hot_after_status) ||
+	    split_control_status(control, file, enroll.route_id,
+				 split_restore.graph_epoch + 1U,
+				 hot_after_status.last_sequence,
+				 &hot_split_after)) {
+		fprintf(stderr, "query committed hot graph failed errno=%d\n", errno);
+		goto out;
+	}
+	if (hot_split_after.retired_writer_dispatches <
+		    hot_split_before.writer_dispatches) {
+		errno = EUCLEAN;
+		goto out;
+	}
+	hot_old_write_delta = hot_split_after.retired_writer_dispatches -
+		hot_split_before.writer_dispatches;
+	if (hot_after_status.epoch != split_restore.graph_epoch + 1U ||
+	    hot_after_status.active_schema_hash !=
+		    EBPFOS_STATE_ADAPTER_SPLIT_V2_SCHEMA ||
+	    hot_after_status.visible_size != hot_settle_size ||
+	    hot_after_status.last_sequence !=
+		    hot_before_status.last_sequence + 2U * HOT_IO_OPS + 1U ||
+	    hot_after_status.read_calls !=
+		    hot_before_status.read_calls + HOT_IO_OPS ||
+	    hot_after_status.write_calls !=
+		    hot_before_status.write_calls + HOT_IO_OPS + 1U ||
+	    hot_after_status.read_bytes !=
+		    hot_before_status.read_bytes +
+		    (uint64_t)HOT_IO_OPS * RECORD_SIZE ||
+	    hot_after_status.write_bytes !=
+		    hot_before_status.write_bytes +
+		    (uint64_t)(HOT_IO_OPS + 1U) * RECORD_SIZE ||
+	    hot_after_status.native_read_body_calls !=
+		    hot_before_status.native_read_body_calls ||
+	    hot_after_status.native_write_body_calls !=
+		    hot_before_status.native_write_body_calls ||
+	    !stable_route_identity(&hot_before_status, &hot_after_status) ||
+	    hot_split_after.graph_epoch != split_restore.graph_epoch + 1U ||
+	    hot_split_after.reader_frontier != hot_after_status.last_sequence ||
+	    hot_split_after.writer_frontier != hot_after_status.last_sequence ||
+	    hot_split_after.visible_size != hot_settle_size ||
+	    hot_split_after.reader_provider_id ==
+		    hot_split_before.reader_provider_id ||
+	    hot_split_after.writer_provider_id ==
+		    hot_split_before.writer_provider_id ||
+	    hot_split_after.reader_provider_id ==
+		    hot_split_after.writer_provider_id ||
+	    hot_split_after.reader_prog_id != converted_target_reader_component.prog_id ||
+	    hot_split_after.reader_map_id != converted_target_reader_component.map_id ||
+	    hot_split_after.writer_prog_id != converted_target_writer_component.prog_id ||
+	    hot_split_after.writer_map_id != converted_target_writer_component.map_id ||
+	    hot_split_after.hot_publications !=
+		    hot_split_before.hot_publications + 1U ||
+	    hot_split_after.publish_frontier <= hot_split_before.writer_frontier ||
+	    hot_split_after.publish_frontier > hot_split_after.writer_frontier ||
+	    hot_old_write_delta < HOT_IO_PRE_OPS ||
+	    hot_old_write_delta > HOT_IO_OPS ||
+	    hot_split_after.retired_reader_dispatches <
+		    hot_split_before.reader_dispatches + 2U * HOT_IO_PRE_OPS ||
+	    !hot_split_after.reader_dispatches ||
+	    !hot_split_after.writer_dispatches || hot_split_after.acquired_calls ||
+	    hot_split_after.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    admitted_component_status(control, &converted_target_reader_component,
+				      EBPFOS_ADMISSION_CONSUMED, 2,
+				      &converted_reader_info) ||
+	    admitted_component_status(control, &converted_target_writer_component,
+				      EBPFOS_ADMISSION_CONSUMED, 2,
+				      &converted_writer_info) ||
+	    verify_v2_map(restore_reader_component.map_fd, observed,
+			  restore_repair_size +
+				(size_t)hot_old_write_delta * RECORD_SIZE,
+			  hot_split_after.publish_frontier) ||
+	    verify_v2_map(restore_writer_component.map_fd, observed,
+			  restore_repair_size +
+				(size_t)hot_old_write_delta * RECORD_SIZE,
+			  hot_split_after.publish_frontier) ||
+	    verify_split_v2_map(converted_target_reader_component.map_fd,
+				observed, hot_settle_size,
+				hot_split_after.reader_frontier) ||
+	    verify_split_v2_map(converted_target_writer_component.map_fd,
+				observed, hot_settle_size,
+				hot_split_after.writer_frontier)) {
+		fprintf(stderr, "atomic hot-publication oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	/* User close is the point at which the quiescent old role IDs retire. */
+	if (close_component_pair_and_wait_ids(&restore_reader_component,
+				      &restore_writer_component)) {
+		fprintf(stderr, "retired split-v1 role IDs remained live errno=%d\n",
+			errno);
+		goto out;
+	}
+	hot_later_size = hot_settle_size + RECORD_SIZE;
+	{
+		unsigned char *expanded = realloc(observed, hot_later_size);
+
+		if (!expanded) {
+			errno = ENOMEM;
+			goto out;
+		}
+		observed = expanded;
+		if (make_record(hot_later_record, 7U,
+				TOTAL_RECORDS + 1001U + HOT_IO_OPS)) {
+			errno = EUCLEAN;
+			goto out;
+		}
+	}
+	memcpy(observed + hot_settle_size, hot_later_record, RECORD_SIZE);
+	if (pread(file, hot_read_scratch, RECORD_SIZE, 0) != RECORD_SIZE ||
+	    memcmp(hot_read_scratch, observed, RECORD_SIZE) ||
+	    write(file, hot_later_record, RECORD_SIZE) != RECORD_SIZE ||
+	    file_status(control, file, &hot_later_status) ||
+	    split_control_status(control, file, enroll.route_id,
+				 split_restore.graph_epoch + 1U,
+				 hot_later_status.last_sequence,
+				 &hot_split_later) ||
+	    hot_later_status.visible_size != hot_later_size ||
+	    hot_later_status.last_sequence != hot_after_status.last_sequence + 2U ||
+	    hot_later_status.read_calls != hot_after_status.read_calls + 1U ||
+	    hot_later_status.write_calls != hot_after_status.write_calls + 1U ||
+	    hot_later_status.read_bytes != hot_after_status.read_bytes + RECORD_SIZE ||
+	    hot_later_status.write_bytes !=
+		    hot_after_status.write_bytes + RECORD_SIZE ||
+	    hot_later_status.native_read_body_calls !=
+		    hot_after_status.native_read_body_calls ||
+	    hot_later_status.native_write_body_calls !=
+		    hot_after_status.native_write_body_calls ||
+	    hot_split_later.retired_reader_dispatches !=
+		    hot_split_after.retired_reader_dispatches ||
+	    hot_split_later.retired_writer_dispatches !=
+		    hot_split_after.retired_writer_dispatches ||
+	    hot_split_later.reader_dispatches !=
+		    hot_split_after.reader_dispatches + 2U ||
+	    hot_split_later.writer_dispatches !=
+		    hot_split_after.writer_dispatches + 1U ||
+	    hot_split_later.reader_prog_id !=
+		    converted_target_reader_component.prog_id ||
+	    hot_split_later.reader_map_id !=
+		    converted_target_reader_component.map_id ||
+	    hot_split_later.writer_prog_id !=
+		    converted_target_writer_component.prog_id ||
+	    hot_split_later.writer_map_id !=
+		    converted_target_writer_component.map_id ||
+	    hot_split_later.acquired_calls ||
+	    verify_split_v2_map(converted_target_reader_component.map_fd,
+				observed, hot_later_size,
+				hot_split_later.reader_frontier) ||
+	    verify_split_v2_map(converted_target_writer_component.map_fd,
+				observed, hot_later_size,
+				hot_split_later.writer_frontier) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				hot_old_reader_prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID, hot_old_reader_map_id) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				hot_old_writer_prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID, hot_old_writer_map_id)) {
+		fprintf(stderr, "post-publication retired-role oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
 	digest_hex(split_checkpoint.manifest.image_sha256,
 		   checkpoint_image_sha256);
 #endif
@@ -6035,7 +6793,7 @@ int main(void)
 		goto out;
 	}
 	if (emit_atomic_marker(
-		"EBPFOS_SPLIT_PRIVATE_CONVERT_PASS source_schema=%016llx target_schema=%016llx extents=1024->2048 bytes=%llu frontier=%llu alpha_sha256=%s partial_witnesses=2 copyout=EFAULT burned_pairs=3 failed_ids_destroyed=12 staged_states=%u,%u staged_ids_destroyed=4 source_maps_mutated=0 graph_epoch=%llu target_epoch=%llu graph_mutated=0 published=0 adapter_state=%u\n",
+		"EBPFOS_SPLIT_PRIVATE_CONVERT_PASS source_schema=%016llx target_schema=%016llx extents=1024->2048 bytes=%llu frontier=%llu alpha_sha256=%s partial_witnesses=2 copyout=EFAULT burned_pairs=3 failed_ids_destroyed=12 staged_states=%u,%u staged_ids_retained=4 source_maps_mutated=0 graph_epoch=%llu target_epoch=%llu graph_mutated=0 published=0 adapter_state=%u\n",
 		(unsigned long long)private_conversion.source_schema,
 		(unsigned long long)private_conversion.target_schema,
 		(unsigned long long)private_conversion.alpha_size,
@@ -6046,6 +6804,36 @@ int main(void)
 		(unsigned long long)private_conversion.target_epoch,
 		private_conversion.adapter_state)) {
 		perror("emit atomic split private-conversion marker");
+		goto out;
+	}
+	if (emit_atomic_marker(
+		"EBPFOS_SPLIT_HOT_PRECOMMIT_ROLLBACK_PASS result=ECANCELED grants=BURNED,BURNED alpha_exact=1 source_maps_mutated=0 graph_epoch=%llu graph_mutated=0 counters_mutated=0 gate=BPF_OPEN reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u user_closed_fds=1 ids_destroyed=4\n",
+		(unsigned long long)hot_fail_split_after.graph_epoch,
+		hot_fail_reader_component.prog_id,
+		hot_fail_reader_component.map_id,
+		hot_fail_writer_component.prog_id,
+		hot_fail_writer_component.map_id) ||
+	    emit_atomic_marker(
+		"EBPFOS_SPLIT_HOT_PUBLISH_PASS source_epoch=%llu target_epoch=%llu publish_frontier=%llu final_frontier=%llu bytes=%zu grants=CONSUMED,CONSUMED reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u drained=%u pair_swap=atomic mixed_roles=0\n",
+		(unsigned long long)split_restore.graph_epoch,
+		(unsigned long long)hot_split_later.graph_epoch,
+		(unsigned long long)hot_split_later.publish_frontier,
+		(unsigned long long)hot_split_later.writer_frontier,
+		hot_later_size, hot_split_later.reader_prog_id,
+		hot_split_later.reader_map_id, hot_split_later.writer_prog_id,
+		hot_split_later.writer_map_id,
+		hot_split_later.last_publish_drained_calls) ||
+	    emit_atomic_marker(
+		"EBPFOS_SPLIT_HOT_CONTINUITY_PASS append_ops=%u read_ops=%u exact_bytes=1 exact_accounting=1 append_span=1 read_span=1 publish_ns=%llu append_max_ns=%llu read_max_ns=%llu old_dispatch=%llu,%llu new_dispatch=%llu,%llu old_ids=ENOENT zero_later_old_calls=1 native_delta=0\n",
+		HOT_IO_OPS, HOT_IO_OPS,
+		(unsigned long long)(hot_publish_end_ns - hot_publish_start_ns),
+		(unsigned long long)hot_reports[0].max_latency_ns,
+		(unsigned long long)hot_reports[1].max_latency_ns,
+		(unsigned long long)hot_split_later.retired_reader_dispatches,
+		(unsigned long long)hot_split_later.retired_writer_dispatches,
+		(unsigned long long)hot_split_later.reader_dispatches,
+		(unsigned long long)hot_split_later.writer_dispatches)) {
+		perror("emit atomic split hot-publication markers");
 		goto out;
 	}
 #else
@@ -6201,6 +6989,30 @@ int main(void)
 	       (unsigned long long)digest_bytes(observed, expected_size));
 	failed = 0;
 out:
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (!hot_workers_finished) {
+		if (hot_append_pid > 0)
+			kill(hot_append_pid, SIGKILL);
+		if (hot_read_pid > 0)
+			kill(hot_read_pid, SIGKILL);
+		if (hot_append_pid > 0)
+			(void)waitpid(hot_append_pid, NULL, 0);
+		if (hot_read_pid > 0)
+			(void)waitpid(hot_read_pid, NULL, 0);
+	}
+	if (hot_start_pipe[0] >= 0)
+		close(hot_start_pipe[0]);
+	if (hot_start_pipe[1] >= 0)
+		close(hot_start_pipe[1]);
+	if (hot_progress_pipe[0] >= 0)
+		close(hot_progress_pipe[0]);
+	if (hot_progress_pipe[1] >= 0)
+		close(hot_progress_pipe[1]);
+	if (hot_report_pipe[0] >= 0)
+		close(hot_report_pipe[0]);
+	if (hot_report_pipe[1] >= 0)
+		close(hot_report_pipe[1]);
+#endif
 	if (!feeders_finished)
 		kill_feeders(writers);
 	if (!workers_finished)
@@ -6253,6 +7065,8 @@ out:
 	ebpfos_admitted_component_close(&import_fail_reader_component);
 	ebpfos_admitted_component_close(&restore_writer_component);
 	ebpfos_admitted_component_close(&restore_reader_component);
+	ebpfos_admitted_component_close(&hot_fail_writer_component);
+	ebpfos_admitted_component_close(&hot_fail_reader_component);
 	ebpfos_admitted_component_close(&converted_target_writer_component);
 	ebpfos_admitted_component_close(&converted_target_reader_component);
 	ebpfos_admitted_component_close(&convert_copyout_writer_component);

@@ -174,6 +174,18 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		result_finish failed "$code" "split conversion copyout-rollback marker absent"
 		exit 1
 	fi
+	if ! grep -q 'EBPFOS_SPLIT_HOT_PRECOMMIT_ROLLBACK_PASS result=ECANCELED grants=BURNED,BURNED alpha_exact=1' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "split hot precommit-rollback marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_SPLIT_HOT_PUBLISH_PASS .*grants=CONSUMED,CONSUMED .*pair_swap=atomic mixed_roles=0' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "split hot atomic-publication marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_SPLIT_HOT_CONTINUITY_PASS append_ops=1024 read_ops=1024 exact_bytes=1 exact_accounting=1 append_span=1 read_span=1 .*old_ids=ENOENT zero_later_old_calls=1 native_delta=0' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "split hot concurrent-continuity marker absent"
+		exit 1
+	fi
 	if ! grep -q EBPFOS_SPLIT_PAIR_SEAL_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "signed split-pair seal marker absent"
 		exit 1
