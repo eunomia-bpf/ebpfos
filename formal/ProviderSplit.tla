@@ -62,6 +62,8 @@ AdapterDigests == {"none", "adapter_v1_to_v2", "wrong_adapter"}
 TransitionRejectReasons ==
     {"record", "adapter_digest", "adapter_signature", "target_schema",
      "authority"}
+ConversionStages == {"idle", "verified", "published"}
+ConversionGrantStates == {"fresh", "staged", "consumed"}
 
 EmptyConcrete == [schema |-> "none", payload |-> <<>>]
 EncodeV1(image) == [schema |-> "split_v1", payload |-> image]
@@ -135,6 +137,15 @@ VARIABLES
     adapterTargetSchema,
     restoreMapsMutated,
     transitionRejects,
+    conversionStage,
+    conversionGrantState,
+    conversionFailures,
+    conversionBurnedPairs,
+    conversionSourceConcrete,
+    conversionReaderConcrete,
+    conversionWriterConcrete,
+    conversionEpoch,
+    conversionAlphaVerified,
     splitAdmissionOpen,
     roleInflight,
     roleLive,
@@ -144,6 +155,12 @@ VARIABLES
     lastRead,
     readCount
 
+conversionVars ==
+    << conversionStage, conversionGrantState, conversionFailures,
+       conversionBurnedPairs, conversionSourceConcrete,
+       conversionReaderConcrete, conversionWriterConcrete, conversionEpoch,
+       conversionAlphaVerified >>
+
 coldVars ==
     << checkpointed, checkpointId, checkpointImage, checkpointReaderImage,
        checkpointConcrete, checkpointFrontier, checkpointEpoch,
@@ -151,7 +168,10 @@ coldVars ==
        checkpointConsumed, restoreConcrete, restoredReaderDigest,
        restoredWriterDigest, adapterId, adapterDigest, adapterSigned,
        adapterSourceSchema, adapterTargetSchema, restoreMapsMutated,
-       transitionRejects, splitAdmissionOpen, roleInflight, roleLive,
+       transitionRejects, conversionStage, conversionGrantState,
+       conversionFailures, conversionBurnedPairs, conversionSourceConcrete,
+       conversionReaderConcrete, conversionWriterConcrete, conversionEpoch,
+       conversionAlphaVerified, splitAdmissionOpen, roleInflight, roleLive,
        roleInstance,
        restoreValidated, invalidRestoreRejected >>
 
@@ -180,7 +200,10 @@ vars ==
        restoreConcrete, restoredReaderDigest, restoredWriterDigest,
        adapterId, adapterDigest, adapterSigned, adapterSourceSchema,
        adapterTargetSchema, restoreMapsMutated, transitionRejects,
-       splitAdmissionOpen, roleInflight, roleLive, roleInstance,
+       conversionStage, conversionGrantState, conversionFailures,
+       conversionBurnedPairs, conversionSourceConcrete,
+       conversionReaderConcrete, conversionWriterConcrete, conversionEpoch,
+       conversionAlphaVerified, splitAdmissionOpen, roleInflight, roleLive, roleInstance,
        restoreValidated,
        invalidRestoreRejected, lastRead, readCount >>
 
@@ -243,6 +266,15 @@ Init ==
     /\ adapterTargetSchema = "none"
     /\ restoreMapsMutated = {}
     /\ transitionRejects = {}
+    /\ conversionStage = "idle"
+    /\ conversionGrantState = "fresh"
+    /\ conversionFailures = {}
+    /\ conversionBurnedPairs = 0
+    /\ conversionSourceConcrete = EmptyConcrete
+    /\ conversionReaderConcrete = EmptyConcrete
+    /\ conversionWriterConcrete = EmptyConcrete
+    /\ conversionEpoch = 0
+    /\ conversionAlphaVerified = FALSE
     /\ splitAdmissionOpen = FALSE
     /\ roleInflight = {}
     /\ roleLive = {}
@@ -317,6 +349,7 @@ PrepareSplit ==
            adapterTargetSchema,
            restoreMapsMutated, transitionRejects, splitAdmissionOpen,
            roleInflight, restoreValidated, invalidRestoreRejected >>
+    /\ UNCHANGED conversionVars
 
 ReplaySplitDelta ==
     /\ phase = "prepared"
@@ -412,6 +445,7 @@ PublishPair ==
            adapterTargetSchema,
            restoreMapsMutated, transitionRejects, roleInflight, roleLive,
            roleInstance, restoreValidated, invalidRestoreRejected >>
+    /\ UNCHANGED conversionVars
 
 (***************************************************************************
  * The writer commit is the abstract append.  The read gate closes in the  *
@@ -590,6 +624,7 @@ AcquireRole(c) ==
            adapterTargetSchema,
            restoreMapsMutated, transitionRejects, splitAdmissionOpen,
            roleLive, roleInstance, restoreValidated, invalidRestoreRejected >>
+    /\ UNCHANGED conversionVars
 
 CompleteRole(c) ==
     /\ c \in roleInflight
@@ -605,6 +640,7 @@ CompleteRole(c) ==
            adapterTargetSchema,
            restoreMapsMutated, transitionRejects, splitAdmissionOpen,
            roleLive, roleInstance, restoreValidated, invalidRestoreRejected >>
+    /\ UNCHANGED conversionVars
 
 (***************************************************************************
  * Seal is the cold-stop linearization point.  The canonical branch accepts *
@@ -651,6 +687,15 @@ SealCheckpoint ==
     /\ adapterTargetSchema' = "none"
     /\ restoreMapsMutated' = {}
     /\ transitionRejects' = {}
+    /\ conversionStage' = "idle"
+    /\ conversionGrantState' = "fresh"
+    /\ conversionFailures' = {}
+    /\ conversionBurnedPairs' = 0
+    /\ conversionSourceConcrete' = EmptyConcrete
+    /\ conversionReaderConcrete' = EmptyConcrete
+    /\ conversionWriterConcrete' = EmptyConcrete
+    /\ conversionEpoch' = 0
+    /\ conversionAlphaVerified' = FALSE
     /\ splitAdmissionOpen' = (Mutation = "reopen_checkpointed")
     /\ roleLive' =
         IF Mutation = "checkpoint_one_role_live" THEN {"writer"} ELSE {}
@@ -688,6 +733,7 @@ RejectInvalidRestore ==
            adapterTargetSchema,
            restoreMapsMutated, splitAdmissionOpen, roleInflight, roleLive,
            roleInstance, restoreValidated >>
+    /\ UNCHANGED conversionVars
 
 (***************************************************************************
  * Invalid transition packages are rejected while both fresh target maps   *
@@ -713,6 +759,84 @@ RejectTransitionInput(reason) ==
            adapterDigest, adapterSigned, adapterSourceSchema,
            adapterTargetSchema,
            restoreMapsMutated, splitAdmissionOpen, roleInflight, roleLive,
+           roleInstance, restoreValidated, invalidRestoreRejected >>
+    /\ UNCHANGED conversionVars
+
+RestoreTargetConcrete ==
+    IF Mutation = "wrong_target_schema"
+      THEN [schema |-> "wrong_schema", payload |-> checkpointImage]
+      ELSE MuV1ToV2(checkpointConcrete)
+
+RestoreAdapterDigest ==
+    IF Mutation = "wrong_adapter_digest"
+      THEN "wrong_adapter" ELSE "adapter_v1_to_v2"
+
+RestoreAdapterSigned == Mutation # "unsigned_adapter"
+
+(***************************************************************************
+ * Private adapter execution is a graph stutter.  Each failpoint represents *
+ * a real partial target import followed by destruction of that target pair; *
+ * the abstract post-state keeps only the burned-pair witness.  Fresh target *
+ * instances are then available for a later attempt.                         *
+ *************************************************************************)
+RollbackPartialConversion(role) ==
+    /\ role \in RoleNames
+    /\ phase = "checkpointed"
+    /\ checkpointed
+    /\ ~checkpointConsumed
+    /\ Len(checkpointImage) > 0
+    /\ conversionStage = "idle"
+    /\ conversionGrantState = "fresh"
+    /\ role \notin conversionFailures
+    /\ restoreMapsMutated = {}
+    /\ conversionFailures' = conversionFailures \cup {role}
+    /\ conversionBurnedPairs' = conversionBurnedPairs + 1
+    /\ conversionSourceConcrete' = checkpointConcrete
+    /\ conversionEpoch' = graphEpoch
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema, restoreMapsMutated, transitionRejects,
+           conversionStage, conversionGrantState, conversionReaderConcrete,
+           conversionWriterConcrete, conversionAlphaVerified,
+           splitAdmissionOpen, roleInflight, roleLive, roleInstance,
+           restoreValidated, invalidRestoreRejected >>
+
+ExecutePrivateConversion ==
+    /\ phase = "checkpointed"
+    /\ checkpointed
+    /\ ~checkpointConsumed
+    /\ conversionStage = "idle"
+    /\ conversionGrantState = "fresh"
+    /\ restoreMapsMutated = {}
+    /\ \/ RestoreAdapterDigest = "adapter_v1_to_v2"
+       \/ Mutation = "wrong_adapter_digest"
+    /\ \/ RestoreAdapterSigned
+       \/ Mutation = "unsigned_adapter"
+    /\ conversionStage' = "verified"
+    /\ conversionGrantState' = "staged"
+    /\ conversionSourceConcrete' = checkpointConcrete
+    /\ conversionReaderConcrete' = RestoreTargetConcrete
+    /\ conversionWriterConcrete' = RestoreTargetConcrete
+    /\ conversionEpoch' = graphEpoch
+    /\ conversionAlphaVerified' =
+        (AlphaV1(checkpointConcrete) = AlphaV2(RestoreTargetConcrete))
+    /\ restoreMapsMutated' = RoleNames
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema, transitionRejects, conversionFailures,
+           conversionBurnedPairs, splitAdmissionOpen, roleInflight, roleLive,
            roleInstance, restoreValidated, invalidRestoreRejected >>
 
 RestorePairImage(restoredImage, validated, liveRoles, instances,
@@ -759,6 +883,8 @@ RestorePairImage(restoredImage, validated, liveRoles, instances,
     /\ adapterSourceSchema' = sourceSchema
     /\ adapterTargetSchema' = targetSchema
     /\ restoreMapsMutated' = RoleNames
+    /\ conversionStage' = "published"
+    /\ conversionGrantState' = "consumed"
     /\ splitAdmissionOpen' = TRUE
     /\ roleInflight' = {}
     /\ roleLive' = liveRoles
@@ -773,24 +899,22 @@ RestorePairImage(restoredImage, validated, liveRoles, instances,
            checkpointId, checkpointImage, checkpointReaderImage,
            checkpointConcrete, checkpointFrontier, checkpointEpoch,
            checkpointReaderDigest, checkpointWriterDigest, transitionRejects,
+           conversionFailures, conversionBurnedPairs,
+           conversionSourceConcrete, conversionReaderConcrete,
+           conversionWriterConcrete, conversionEpoch,
+           conversionAlphaVerified,
            lastRead, readCount >>
-
-RestoreTargetConcrete ==
-    IF Mutation = "wrong_target_schema"
-      THEN [schema |-> "wrong_schema", payload |-> checkpointImage]
-      ELSE MuV1ToV2(checkpointConcrete)
-
-RestoreAdapterDigest ==
-    IF Mutation = "wrong_adapter_digest"
-      THEN "wrong_adapter" ELSE "adapter_v1_to_v2"
-
-RestoreAdapterSigned == Mutation # "unsigned_adapter"
 
 RestoreReaderRights ==
     IF Mutation = "restore_authority_amplification"
       THEN {"read", "admin"} ELSE {"read"}
 
 RestoreTransition ==
+    /\ \/ /\ conversionStage = "verified"
+           /\ conversionGrantState = "staged"
+           /\ \/ conversionAlphaVerified
+              \/ Mutation = "wrong_target_schema"
+       \/ Mutation = "publish_unvalidated_restore"
     /\ \/ RestoreAdapterDigest = "adapter_v1_to_v2"
        \/ Mutation = "wrong_adapter_digest"
     /\ \/ RestoreAdapterSigned
@@ -841,6 +965,7 @@ ReuseCheckpointMutant ==
            restoreMapsMutated, transitionRejects, splitAdmissionOpen,
            roleInflight, roleLive, roleInstance, restoreValidated,
            invalidRestoreRejected >>
+    /\ UNCHANGED conversionVars
 
 Next ==
     \/ \E w \in Writes : CombinedAppend(w)
@@ -862,6 +987,8 @@ Next ==
     \/ \E reason \in {"adapter_digest", "adapter_signature",
                        "target_schema", "authority"} :
           RejectTransitionInput(reason)
+    \/ \E role \in RoleNames : RollbackPartialConversion(role)
+    \/ ExecutePrivateConversion
     \/ RestoreTransition
     \/ AcceptCorruptRestoreMutant
     \/ ReuseCheckpointMutant
@@ -955,6 +1082,15 @@ TypeOK ==
     /\ adapterTargetSchema \in Schemas
     /\ restoreMapsMutated \subseteq RoleNames
     /\ transitionRejects \subseteq TransitionRejectReasons
+    /\ conversionStage \in ConversionStages
+    /\ conversionGrantState \in ConversionGrantStates
+    /\ conversionFailures \subseteq RoleNames
+    /\ conversionBurnedPairs \in 0..Cardinality(RoleNames)
+    /\ conversionSourceConcrete \in [schema : Schemas, payload : Seq(Writes)]
+    /\ conversionReaderConcrete \in [schema : Schemas, payload : Seq(Writes)]
+    /\ conversionWriterConcrete \in [schema : Schemas, payload : Seq(Writes)]
+    /\ conversionEpoch \in 0..MaxEpoch
+    /\ conversionAlphaVerified \in BOOLEAN
     /\ splitAdmissionOpen \in BOOLEAN
     /\ roleInflight \subseteq OldCalls
     /\ roleLive \subseteq RoleNames
@@ -1158,11 +1294,47 @@ RestoreAuthorityConserved ==
       /\ writerRights = {"append"}
       /\ (readerRights \cup writerRights) \subseteq {"read", "append"}
 
+PrivateConversionRollbackExact ==
+    /\ conversionBurnedPairs = Cardinality(conversionFailures)
+    /\ conversionStage = "idle" =>
+          /\ conversionGrantState = "fresh"
+          /\ conversionReaderConcrete = EmptyConcrete
+          /\ conversionWriterConcrete = EmptyConcrete
+          /\ ~conversionAlphaVerified
+          /\ restoreMapsMutated = {}
+
+PrivateConversionBeforePublication ==
+    /\ conversionStage = "verified" =>
+          /\ checkpointed
+          /\ ~pairPublished
+          /\ ~checkpointConsumed
+          /\ restoreGeneration = 0
+          /\ conversionGrantState = "staged"
+          /\ conversionEpoch = checkpointEpoch
+          /\ graphEpoch = conversionEpoch
+    /\ conversionStage = "published" =>
+          /\ pairPublished
+          /\ checkpointConsumed
+          /\ conversionGrantState = "consumed"
+          /\ graphEpoch = conversionEpoch + 1
+
+PrivateConversionRefines ==
+    conversionStage \in {"verified", "published"} =>
+      /\ conversionSourceConcrete = checkpointConcrete
+      /\ conversionReaderConcrete = MuV1ToV2(conversionSourceConcrete)
+      /\ conversionWriterConcrete = conversionReaderConcrete
+      /\ AlphaV1(conversionSourceConcrete) =
+          AlphaV2(conversionReaderConcrete)
+      /\ conversionAlphaVerified
+      /\ restoreMapsMutated = RoleNames
+
 InvalidTransitionBeforeMapMutation ==
-    /\ ~checkpointConsumed => restoreMapsMutated = {}
-    /\ checkpointConsumed => restoreMapsMutated = RoleNames
+    /\ conversionStage = "idle" => restoreMapsMutated = {}
+    /\ conversionStage \in {"verified", "published"} =>
+          restoreMapsMutated = RoleNames
     /\ transitionRejects \subseteq TransitionRejectReasons
-    /\ checkpointed => restoreMapsMutated = {}
+    /\ checkpointed /\ conversionStage = "idle" =>
+          restoreMapsMutated = {}
 
 (***************************************************************************
  * Deliberately false invariants used as positive reachability witnesses.   *
@@ -1186,6 +1358,20 @@ NoReaderRecoveryWitness ==
       /\ readerImage = writerImage
       /\ readGateOpen
       /\ writerReplayCount = 0)
+
+NoPrivateConversionWitness ==
+    ~(/\ conversionStage = "verified"
+      /\ conversionFailures = RoleNames
+      /\ conversionBurnedPairs = 2
+      /\ conversionGrantState = "staged"
+      /\ checkpointed
+      /\ ~pairPublished
+      /\ graphEpoch = checkpointEpoch
+      /\ graphEpoch = conversionEpoch
+      /\ AlphaV1(conversionSourceConcrete) =
+          AlphaV2(conversionReaderConcrete)
+      /\ conversionReaderConcrete = conversionWriterConcrete
+      /\ restoreMapsMutated = RoleNames)
 
 NoCheckpointRestoreWitness ==
     ~(/\ phase = "published"

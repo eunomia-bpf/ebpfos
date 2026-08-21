@@ -45,6 +45,7 @@ run_coverage()
                   FaultReader RecoverReaderOne ReadObserve RetireOld \
                   AcquireRole CompleteRole SealCheckpoint \
                   RejectInvalidRestore RejectTransitionInput \
+                  RollbackPartialConversion ExecutePrivateConversion \
                   RestoreTransition; do
         grep -E "^<${action} .*: [0-9]+:[1-9][0-9]*$" "$log" >/dev/null || {
             echo "provider-split action was not exercised: $action" >&2
@@ -92,6 +93,10 @@ run_witness()
     require_false_witness ProviderSplitRecoveryWitness \
         NoReaderRecoveryWitness \
         "writer_committed=1 reader_faulted=1 reader_rebuilt=1 writer_replays=0" \
+        "$tmpdir_split"
+    require_false_witness ProviderSplitConversionWitness \
+        NoPrivateConversionWitness \
+        "reader_partial_rollback=1 writer_partial_rollback=1 burned_pairs=2 alpha_exact=1 graph_epoch_unchanged=1 grants_staged=1" \
         "$tmpdir_split"
     require_false_witness ProviderSplitCheckpointWitness \
         NoCheckpointRestoreWitness \

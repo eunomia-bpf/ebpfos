@@ -291,6 +291,7 @@ for action in CombinedAppend PrepareSplit ReplaySplitDelta AcquireOld \
               CompleteOld PublishPair WriterCommit ReaderApply FaultReader \
               RecoverReaderOne ReadObserve RetireOld AcquireRole CompleteRole \
               SealCheckpoint RejectInvalidRestore RejectTransitionInput \
+              RollbackPartialConversion ExecutePrivateConversion \
               RestoreTransition; do
     grep -q "^${action}" "$SPLIT_SPEC" || {
         echo "missing provider-split action: $action" >&2
@@ -311,6 +312,9 @@ grep -Fq 'AlphaV1(checkpointConcrete) = AlphaV2(restoreConcrete)' "$SPLIT_SPEC"
 grep -Fq 'adapterDigest = "adapter_v1_to_v2"' "$SPLIT_SPEC"
 grep -Fq 'adapterSigned' "$SPLIT_SPEC"
 grep -Fq 'restoreMapsMutated = {}' "$SPLIT_SPEC"
+grep -Fq 'conversionGrantState = "staged"' "$SPLIT_SPEC"
+grep -Fq 'graphEpoch = conversionEpoch' "$SPLIT_SPEC"
+grep -Fq 'conversionReaderConcrete = conversionWriterConcrete' "$SPLIT_SPEC"
 if grep -Eq '(^|[^A-Za-z0-9_])(WF_|SF_)' "$SPLIT_SPEC"; then
     echo "fairness operator found in provider-split safety-only model" >&2
     exit 1
@@ -344,6 +348,7 @@ for mutant in ProviderSplitMutantPartialPublish \
 done
 test -s "$ROOT/ProviderSplitSuccessWitness.cfg"
 test -s "$ROOT/ProviderSplitRecoveryWitness.cfg"
+test -s "$ROOT/ProviderSplitConversionWitness.cfg"
 test -s "$ROOT/ProviderSplitCheckpointWitness.cfg"
 test -s "$ROOT/ProviderSplitRejectedRestoreWitness.cfg"
 test -s "$ROOT/ProviderSplitTransitionRejectWitness.cfg"

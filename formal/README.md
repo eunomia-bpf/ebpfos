@@ -444,12 +444,15 @@ instances.  No provider is live and no operation can acquire the route while
 it is checkpointed.  Invalid or mixed restore records leave that closed state
 unchanged.  Wrong adapter digests, missing adapter signatures, wrong target
 schemas, and authority-amplifying targets are independently rejected before
-either fresh map is mutated.  A valid `RestoreTransition` binds the v1 and v2
-component digests plus the adapter identity and digest, requires
-`AlphaV1(checkpoint) = AlphaV2(MuV1ToV2(checkpoint))`, consumes the checkpoint
-once, preserves the retired-predecessor witness, and atomically publishes both
-fresh roles at graph epoch three.  Subsequent append and reader-repair actions
-use the ordinary split protocol.
+either fresh map is mutated.  Private adapter execution is separate from
+publication.  A reader- or writer-partial conversion destroys and burns that
+target pair while leaving the source, checkpoint, graph, and epoch unchanged.
+A successful private conversion leaves both grants staged, checks
+`AlphaV1(source) = AlphaV2(MuV1ToV2(source))`, and still leaves the checkpoint,
+graph, and epoch unchanged.  Only a later valid `RestoreTransition` consumes
+the staged grants and checkpoint, preserves the retired-predecessor witness,
+and atomically publishes both fresh roles at graph epoch three.  Subsequent
+append and reader-repair actions use the ordinary split protocol.
 
 The abstract refinement map exposes only the append history and read results.
 Candidate copying, predecessor delta replay, pair publication, graph epochs,
@@ -468,7 +471,11 @@ history, while the concrete invariants additionally enforce:
 - exact abstract-state preservation into fresh role instances;
 - one-shot, validated restore without predecessor resurrection; and
 - a signed, digest-changing schema adapter that cannot amplify authority and
-  whose invalid inputs leave both target maps pristine.
+  whose invalid inputs leave both target maps pristine;
+- exact cleanup after either partial role conversion, including burned target
+  pairs with no graph mutation; and
+- exact Alpha equivalence while converted grants remain staged before any
+  publication or epoch advance.
 
 Run the canonical, coverage, reachability, and premise-removal gates directly:
 
@@ -477,13 +484,13 @@ Run the canonical, coverage, reachability, and premise-removal gates directly:
 ```
 
 TLC 2.19 exhaustively checked the canonical two-write, one-call, three-epoch
-bounds on 2026-08-21.  It checked the abstract trace property and all 28
+bounds on 2026-08-21.  It checked the abstract trace property and all 31
 invariants without an error:
 
 ```text
 Model checking completed. No error has been found.
-66531 states generated, 30500 distinct states found, 0 states left on queue.
-The depth of the complete state graph search is 20.
+271011 states generated, 119716 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 23.
 ```
 
 Action coverage exercised every canonical transition.  Selected successor
@@ -501,20 +508,26 @@ counts were:
 <RecoverReaderOne ...>: 1072:2208
 <RetireOld ...>: 252:504
 <SealCheckpoint ...>: 196:196
-<RejectInvalidRestore ...>: 196:3136
-<RejectTransitionInput ...>: 5880:12544
-<RestoreTransition ...>: 3840:6272
+<RejectInvalidRestore ...>: 196:24704
+<RejectTransitionInput ...>: 5880:49408
+<RollbackPartialConversion ...>: 18432:24576
+<ExecutePrivateConversion ...>: 24704:24704
+<RestoreTransition ...>: 14976:24704
 ```
 
-Five false-invariant reachability gates reject vacuous safety.  TLC found the
+Six false-invariant reachability gates reject vacuous safety.  TLC found the
 original successful split/retirement and reader-only recovery traces after
-479/326 and 356/249 generated/distinct states.  It found a cold seal, complete
-role destruction, fresh pair restore, and post-restore append/catch-up after
-2,017/1,216 states.  It independently reached rejection of an invalid record
-with the route closed, no provider live, and state unchanged after 396/271
-states.  The fifth witness accumulated rejection of a bad adapter digest, an
-unsigned adapter, a wrong target schema, and an authority-amplifying target
-with neither target map mutated after 3,069/1,793 states.
+479/326 and 356/249 generated/distinct states.  The private-conversion witness
+burned one pair after a partial reader conversion and another after a partial
+writer conversion, then reached exact Alpha equivalence on a staged third pair
+without changing graph epoch after 2,202/1,313 states.  It found a cold seal,
+complete role destruction, fresh pair restore, and post-restore
+append/catch-up after 4,618/2,614 states.  It independently reached rejection
+of an invalid record with the route closed, no provider live, and state
+unchanged after 396/271 states.  The final witness accumulated rejection of a
+bad adapter digest, an unsigned adapter, a wrong target schema, and an
+authority-amplifying target with neither target map mutated after 3,479/2,014
+states.
 
 Twenty-four executable mutants each remove one declared premise and must fail its
 named semantic invariant rather than parsing, typing, or an unrelated check:
