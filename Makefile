@@ -18,7 +18,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check koperation-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check koperation-check mvp-closure-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -54,6 +54,9 @@ koperation-check:
 	@python3 kernel/scripts/ebpfos-koperation-gen-test.py \
 		--generator kernel/scripts/ebpfos-koperation-gen.py \
 		--spec kernel/kernel/ebpfos/koperation-operations.json
+
+mvp-closure-check:
+	@./tests/mvp-closure/check.sh
 
 whole-image-coverage:
 	@KERNEL_OUT="$(KERNEL_OUT)" BPF_OUT="$(BPF_OUT)" \

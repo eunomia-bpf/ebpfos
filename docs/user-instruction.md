@@ -87,3 +87,9 @@ MVP 必须是可启动、可安装和运行、可热替换、可回滚的实际 
 MVP runtime 必须实际接管并运行 scheduler/timer/context、syscall/process/IPC、MM/VM/page tables、VFS/file/filesystem、net/TCP、block、security、driver/HAL/bus、IRQ/APIC、DMA/IOMMU/device queues、module/resource/RCU、verifier/JIT/control plane；每类至少有真实运行路径，不能只有 manifest 条目。必须自动生成并切换 CPU PC/SP、IDT、syscall MSR、CR3/TLB、APIC/IRQ、IOMMU/device queue 和 dispatch/callback roots；切换后 donor Linux text/data 无引用并 unmap/poison/reclaim。
 
 MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unknown=0`、`native_fallback=0`、`donor_refs=0`；未修改应用跨多组件热替换继续运行；真实 KVM fault/rollback/recovery；提供可安装镜像和恢复路径。四天关键路径从 coverage 直接进入 KOperation proof/native backend、generated root takeover 和 zero-donor runtime，直到这些 MVP oracle 全绿。
+
+---
+
+所有 post-handoff OS component 的 source、identity 和 contract 都必须是 canonical eBPF。KOperation/kprog 不是与 canonical eBPF 并列的 component 类型；它只能是一对一从所属 canonical eBPF component 的 verifier-visible semantics 导出并绑定的 JIT/direct-execution cache。该 cache 没有独立 owner、持久状态、authority 或 fallback 身份，不能被计作一个 component，也不能替代缺失的 eBPF implementation。
+
+当前 scheduler、memory、syscall、driver、filesystem、network、block、security 等只返回 CONTINUE/FALLBACK 或让 Linux 完成实际操作的 BPF 程序必须明确记为 donor-dependent policy shim，component ownership 计数为零。MVP closure 只能由真实接管 object state、entry/root、device queue/IRQ/DMA 和结果语义的 canonical eBPF implementation 关闭；已知未完成必须写成 required-unimplemented 或 donor-dependent，不能写 UNKNOWN，也不能伪装成完成。
