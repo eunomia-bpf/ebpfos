@@ -1246,6 +1246,48 @@ static int trace_to_append_entry(struct writer *writer)
 #endif
 }
 
+static int set_recovery_affinity(pid_t pid, unsigned int cpu)
+{
+	cpu_set_t affinity;
+	cpu_set_t observed;
+
+	CPU_ZERO(&affinity);
+	CPU_SET(cpu, &affinity);
+	if (sched_setaffinity(pid, sizeof(affinity), &affinity) ||
+	    sched_getaffinity(pid, sizeof(observed), &observed))
+		return -1;
+	if (CPU_COUNT(&observed) != 1 || !CPU_ISSET(cpu, &observed)) {
+		errno = EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
+static int configure_recovery_writer(struct writer *writer,
+				     unsigned int cpu, int contender)
+{
+	struct sched_param parameters = {
+		.sched_priority = contender ? 1 : 0,
+	};
+	struct sched_param observed_parameters;
+	int expected_policy = contender ? SCHED_FIFO : SCHED_OTHER;
+	int observed_policy;
+
+	if (set_recovery_affinity(writer->pid, cpu) ||
+	    sched_setscheduler(writer->pid, expected_policy, &parameters) ||
+	    sched_getparam(writer->pid, &observed_parameters))
+		return -1;
+	observed_policy = sched_getscheduler(writer->pid);
+	if (observed_policy < 0)
+		return -1;
+	if (observed_policy != expected_policy ||
+	    observed_parameters.sched_priority != parameters.sched_priority) {
+		errno = EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
 static int detach_writer(struct writer *writer)
 {
 	if (!writer->traced)
@@ -2740,6 +2782,7 @@ int main(void)
 	uint64_t cutover_captured = 0;
 	uint64_t e3_arm_acquire_id = 0;
 	uint64_t recovery_suffix = 0;
+	cpu_set_t recovery_controller_affinity;
 	unsigned int catchup_calls = 0;
 	unsigned int idle_attempts = 0;
 	unsigned int attempt;
@@ -2762,6 +2805,7 @@ int main(void)
 	int feeders_finished = 0;
 	int workers_finished = 0;
 	int marker_observed = 0;
+	int recovery_controller_pinned = 0;
 	int failed = 1;
 
 	memset(writers, 0, sizeof(writers));
@@ -3955,9 +3999,12 @@ int main(void)
 	/*
 	 * Barrier all four live dd inputs.  Ptrace holds writers one through three
 	 * at the entry edge of write(1, record, 96), before kernel admission.
-	 * Writer zero publishes E3's marker; only after userspace observes that map
-	 * word are the three syscall entries resumed.  Therefore a later acquire ID
-	 * is inside marker->fence, not an admission from before provider execution.
+	 * The controller and fault leader have private vCPUs; two contender vCPUs
+	 * use the minimum FIFO priority.  Writer zero publishes E3's marker; only
+	 * after userspace observes that map word are the three syscall entries
+	 * resumed.  Therefore a later acquire ID is inside marker->fence, not an
+	 * admission from before provider execution, and host scheduling cannot
+	 * silently reduce the drain to zero.
 	 */
 	if (command_feeders(writers, FEEDER_COMMAND_RECOVERY_PREPARE) ||
 	    collect_feeder_events(writers, FEEDER_EVENT_RECOVERY_READY) ||
@@ -3981,6 +4028,26 @@ int main(void)
 	for (index = 1; index < WRITER_COUNT; index++) {
 		if (trace_to_append_entry(&writers[index])) {
 			perror("stage contender at write syscall entry");
+			goto out;
+		}
+	}
+	if (sched_getaffinity(0, sizeof(recovery_controller_affinity),
+			      &recovery_controller_affinity)) {
+		perror("isolate E3 recovery controller by vCPU");
+		goto out;
+	}
+	recovery_controller_pinned = 1;
+	if (set_recovery_affinity(0, WRITER_COUNT - 1U)) {
+		perror("isolate E3 recovery controller by vCPU");
+		goto out;
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		unsigned int writer_cpu = index < WRITER_COUNT - 1U ?
+			index : WRITER_COUNT - 2U;
+
+		if (configure_recovery_writer(&writers[index], writer_cpu,
+					      index != 0)) {
+			perror("isolate E3 recovery writers by vCPU");
 			goto out;
 		}
 	}
@@ -4021,6 +4088,12 @@ int main(void)
 		goto out;
 	}
 	workers_finished = 1;
+	if (sched_setaffinity(0, sizeof(recovery_controller_affinity),
+			      &recovery_controller_affinity)) {
+		perror("restore recovery controller affinity");
+		goto out;
+	}
+	recovery_controller_pinned = 0;
 	if (wait_for_writes(control, file, TOTAL_RECORDS, &after) ||
 	    recovery_status(control, file, enroll.route_id, &recovery) ||
 	    read_v2_forensic(e3_map_fd, &forensic)) {
@@ -4161,6 +4234,27 @@ int main(void)
 	    after.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
 	    !after.native_retired || after.fault_count != 1U ||
 	    !stable_route_identity(&before, &after)) {
+		fprintf(stderr,
+			"E3/E4 recovery mismatch acquire=%llu/%llu/%llu/%llu committed=%llu frozen=%llu replayed=%llu attempts=%llu faults=%llu retry=%llu/%llu result=%d marker=%d forensic=%llx after=%llu/%zu sequence=%llu/%u native=%llu/%llu\n",
+			(unsigned long long)e3_arm_acquire_id,
+			(unsigned long long)recovery.fault_acquire_id,
+			(unsigned long long)recovery.fence_acquire_id,
+			(unsigned long long)recovery.retry_acquire_id,
+			(unsigned long long)recovery.committed_deltas,
+			(unsigned long long)recovery.frozen_deltas,
+			(unsigned long long)recovery.replayed_deltas,
+			(unsigned long long)recovery.e3_write_attempts,
+			(unsigned long long)recovery.faults_observed,
+			(unsigned long long)recovery.retry_commits,
+			(unsigned long long)recovery.retry_failures,
+			recovery.retry_result, marker_observed,
+			(unsigned long long)forensic.runtime_magic,
+			(unsigned long long)after.visible_size,
+			expected_size,
+			(unsigned long long)after.last_sequence,
+			TOTAL_RECORDS,
+			(unsigned long long)after.native_read_body_calls,
+			(unsigned long long)after.native_write_body_calls);
 		fprintf(stderr, "strong E3-to-E4 recovery oracle mismatch\n");
 		goto out;
 	}
@@ -6952,7 +7046,7 @@ int main(void)
 	       (unsigned long long)e2_stage_writes, e2_stage_size,
 	       (unsigned long long)digest_bytes(e2_base_bytes, e2_stage_size));
 #endif
-	printf("EBPFOS_RECOVERY_ADMISSION_PASS recovery=%llu e2=%llu e3=%llu e4=%llu epochs=%llu,%llu,%llu trigger=%u fault_invocation=%llu retry_invocation=%llu fault_acquire=%llu fence_acquire=%llu retry_acquire=%llu committed=%llu suffix=%llu frozen=%llu replayed=%llu e3_attempts=%llu faults=%llu coalesced=%llu retries=%llu/%llu pending=%llu capacity=%llu marker_observed=1 ptrace_entries=3 log_capacity=%u\n",
+	printf("EBPFOS_RECOVERY_ADMISSION_PASS recovery=%llu e2=%llu e3=%llu e4=%llu epochs=%llu,%llu,%llu trigger=%u fault_invocation=%llu retry_invocation=%llu fault_acquire=%llu fence_acquire=%llu retry_acquire=%llu committed=%llu suffix=%llu frozen=%llu replayed=%llu e3_attempts=%llu faults=%llu coalesced=%llu retries=%llu/%llu pending=%llu capacity=%llu marker_observed=1 ptrace_entries=3 controller_cpu=3 writer_cpus=0,1,2,2 contender_policy=SCHED_FIFO:1 log_capacity=%u\n",
 	       (unsigned long long)recovery.recovery_id,
 	       (unsigned long long)recovery.e2_provider_id,
 	       (unsigned long long)recovery.e3_provider_id,
@@ -6993,6 +7087,9 @@ int main(void)
 	       (unsigned long long)digest_bytes(observed, expected_size));
 	failed = 0;
 out:
+	if (recovery_controller_pinned)
+		(void)sched_setaffinity(0, sizeof(recovery_controller_affinity),
+					&recovery_controller_affinity);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
 	if (!hot_workers_finished) {
 		if (hot_append_pid > 0)
