@@ -59,3 +59,15 @@ eBPF 是必要的吗, 目前来看?
 ---
 
 grok 可以用啊
+
+---
+
+禁止为每个子系统手工插 hook，禁止用 hook 数量代替 ownership takeover。driver 和硬件抽象也必须被接管。除不可避免的启动/根执行器之外，运行中的 OS 实现只能是真 eBPF，或能证明语义等价的 KOperation/kprog eBPF 模拟代码；不能把 native C/assembly fallback 留作永久 OS 实现。
+
+KOperation 和 kprog 在这里本质上指同一条路径：用 vanilla eBPF proof/simulation sequence 表达并通过 verifier 验证某个 x86 操作的语义，验证后由 JIT/native emit 直接执行对应的原生 x86 指令。原生 x86 只能是由已验证语义生成/选择的执行产物，不能成为第二套单独维护的 native OS source。准确名称是 KOperation（kernel operation），不是 Kubernetes Kops；统一使用 KOperation/kprog。
+
+Linux 只作为 bootloader/donor：自动把 Linux C/asm componentize/compile 成 canonical eBPF components + KOperation/kprog operations，切换 CPU/interrupt/context/MMU/IOMMU/device ownership roots 后 unmap/reclaim donor Linux，再把兼容组件逐步热替换成从零实现。portal/entry/root 必须从 component manifest/BTF/typed contracts 生成，不得为每个子系统新增手工 hook。
+
+四天内在单一 x86_64 QEMU/KVM + virtio 参考平台上完成可证伪的端到端 whole-OS closure，不声称覆盖所有真实硬件。完成证书必须证明：successor 启动后 donor Linux text/data 不再被任何 CPU PC/SP、IDT/syscall MSR、CR3/page-table、APIC/IRQ、IOMMU/device queue root 引用并可 unmap/poison/reclaim；scheduler/timer、memory/VM、syscall/VFS/file、network、block、driver/HAL、IRQ、DMA/IOMMU、verifier/JIT/resource/RCU/control-plane 的每个运行角色都由 canonical eBPF component 或 KOperation/kprog native emit 拥有，没有永久 native C fallback；至少一个未修改用户应用跨一次多角色热替换继续运行且失败注入可回滚；raw KVM evidence、negative gates、exact image/source SHA、commit/push 全部闭环。
+
+优先扩大真正可替换的 OS 面积，不把周期耗在非必要 paper/research 文书。主控每 2 小时检查一次；每个周期必须有显著、可核验的代码、测试/KVM 证据和 commit+push 进步，否则视为跑偏并转向最短实现路径。当前 native component graph/admission/file 只能作为 donor transition scaffolding；后续新增逻辑优先落到 canonical BPF、component-gen 或 KOperation/kprog obligation，不再扩散 native C surface。
