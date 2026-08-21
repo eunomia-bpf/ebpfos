@@ -5,6 +5,7 @@ ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 OUT=${1:-"$ROOT/.build/initramfs.cpio.gz"}
 STAGE="$ROOT/.build/initramfs-root"
 BPF_DIR=${EBPFOS_BPF_DIR:-"$ROOT/.build/bpf-native"}
+LIBBPF=${EBPFOS_LIBBPF:-}
 ADMISSION_PROFILE=${EBPFOS_ADMISSION_PROFILE:-}
 case "$ADMISSION_PROFILE" in
 	production|fault-test) ;;
@@ -45,7 +46,8 @@ if [ "$BUSYBOX_SHA256" != "$BUSYBOX_EXPECTED_SHA256" ]; then
 fi
 rm -rf "$STAGE"
 rm -f -- "$OUT.admission-inventory" "$OUT.admission-inventory-ok"
-mkdir -p "$STAGE/bin" "$STAGE/dev" "$STAGE/proc" "$STAGE/sys" "$STAGE/tmp" "$STAGE/opt/components" "$(dirname "$OUT")"
+mkdir -p "$STAGE/bin" "$STAGE/dev" "$STAGE/proc" "$STAGE/sys" "$STAGE/tmp" \
+	"$STAGE/opt/components" "$STAGE/opt/components/mvp-root" "$(dirname "$OUT")"
 mkdir -p "$KOPERATION_OUT"
 python3 "$ROOT/kernel/scripts/ebpfos-koperation-gen.py" \
 	--spec "$ROOT/kernel/kernel/ebpfos/koperation-operations.json" \
@@ -107,6 +109,27 @@ ${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
 	-I"$ROOT/cmd" -I"$KOPERATION_OUT" \
 	"$ROOT/cmd/ebpfos-koperation-test.c" "$ROOT/cmd/ebpfos-sha256.c" \
 	-o "$STAGE/bin/ebpfos-koperation-test"
+test -f "$BPF_DIR/mvp-root-transaction.bpf.o" || {
+	echo "missing generated MVP root BPF object" >&2
+	exit 2
+}
+test -f "$BPF_DIR/mvp-root-unlocked-mutant.bpf.o" || {
+	echo "missing generated MVP root negative image" >&2
+	exit 2
+}
+test -f "$BPF_DIR/mvp-root-package/mvp-root.generated.h" || {
+	echo "missing generated MVP root package" >&2
+	exit 2
+}
+if test -z "$LIBBPF" || test ! -f "$LIBBPF"; then
+	echo "EBPFOS_LIBBPF must name the static libbpf archive" >&2
+	exit 2
+fi
+${CC:-cc} -static -Os -s -pthread -Wall -Wextra -Werror \
+	-I"$BPF_DIR/mvp-root-package" -I"$ROOT/kernel/tools/lib" \
+	-I"$ROOT/kernel/tools/include" -I"$ROOT/kernel/tools/include/uapi" \
+	"$ROOT/cmd/ebpfos-mvp-root-test.c" "$LIBBPF" \
+	-lelf -lz -lzstd -ldl -o "$STAGE/bin/ebpfos-mvp-root-test"
 if [ -n "$BULK_PROOF_HEADER" ]; then
 	${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
 		-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
@@ -131,7 +154,8 @@ ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-o "$STAGE/bin/ebpfos-file-refinement-test"
 cp "$BUSYBOX" "$STAGE/bin/busybox"
 printf 'stock BusyBox: path=%s sha256=%s\n' "$BUSYBOX" "$BUSYBOX_SHA256"
-for name in syscall test_override filesystem test_deny_len6 scheduler memory block network security driver lifecycle cell_v1 cell_v2 cell_fault file_v1 file_v2 file_v2_fault file_split_v2 file_lossy; do test -f "$BPF_DIR/$name.bpf.o" || { echo "missing native BPF object: $BPF_DIR/$name.bpf.o" >&2; exit 2; }; cp "$BPF_DIR/$name.bpf.o" "$STAGE/opt/components/"; done
+for name in syscall test_override filesystem test_deny_len6 scheduler memory block network security driver lifecycle cell_v1 cell_v2 cell_fault file_v1 file_v2 file_v2_fault file_split_v2 file_lossy mvp-root-transaction mvp-root-unlocked-mutant; do test -f "$BPF_DIR/$name.bpf.o" || { echo "missing native BPF object: $BPF_DIR/$name.bpf.o" >&2; exit 2; }; cp "$BPF_DIR/$name.bpf.o" "$STAGE/opt/components/"; done
+cp "$BPF_DIR/mvp-root-package/"* "$STAGE/opt/components/mvp-root/"
 ( cd "$STAGE"; find . -print0 | sort -z | cpio --null -o --format=newc 2>/dev/null | gzip -9n ) > "$OUT"
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	( cd "$STAGE"; find opt/admission -type f -print | LC_ALL=C sort ) \

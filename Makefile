@@ -6,6 +6,7 @@ KERNEL_OUT := $(ROOT)/.build/kernel-x86_64
 BPF_OUT := $(ROOT)/.build/bpf-native
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
+LIBBPF_OUT := $(ROOT)/.build/libbpf
 WHOLE_IMAGE_OUT ?= $(ROOT)/.build/whole-image
 WHOLE_IMAGE_OBJTOOL ?= $(KERNEL_OUT)/tools/objtool/objtool
 WHOLE_IMAGE_PAGE_OUT ?= $(ROOT)/.build/whole-image-pages
@@ -18,7 +19,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool bpf-components initramfs kvm-test file-graph-check koperation-check mvp-closure-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test file-graph-check koperation-check mvp-closure-check mvp-root-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -36,12 +37,17 @@ kernel-image: check-submodule
 bpftool: check-submodule
 	@$(MAKE) -C "$(KERNEL)/tools/bpf/bpftool" -j"$(JOBS)"
 
+libbpf: check-submodule
+	@mkdir -p "$(LIBBPF_OUT)"
+	@$(MAKE) -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
+
 bpf-components: kernel-image bpftool
 	@BPFTOOL="$(BPFTOOL)" VMLINUX="$(KERNEL_OUT)/vmlinux" \
 		./scripts/build-native-bpf.sh "$(KERNEL)" "$(BPF_OUT)"
 
-initramfs: bpf-components
-	@EBPFOS_BPF_DIR="$(BPF_OUT)" ./scripts/build-initramfs.sh "$(INITRAMFS)"
+initramfs: bpf-components libbpf
+	@EBPFOS_BPF_DIR="$(BPF_OUT)" EBPFOS_LIBBPF="$(LIBBPF_OUT)/libbpf.a" \
+		./scripts/build-initramfs.sh "$(INITRAMFS)"
 
 kvm-test: initramfs
 	@KERNEL_OUT="$(KERNEL_OUT)" RUN_ID="$(RUN_ID)" RESULTS="$(RESULTS)" \
@@ -57,6 +63,9 @@ koperation-check:
 
 mvp-closure-check:
 	@./tests/mvp-closure/check.sh
+
+mvp-root-check:
+	@./tests/mvp-root/check.sh
 
 whole-image-coverage:
 	@KERNEL_OUT="$(KERNEL_OUT)" BPF_OUT="$(BPF_OUT)" \

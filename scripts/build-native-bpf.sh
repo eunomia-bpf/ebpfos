@@ -9,6 +9,7 @@ BPFTOOL=${BPFTOOL:-bpftool}
 LLVM_READELF=${LLVM_READELF:-llvm-readelf}
 LLVM_OBJDUMP=${LLVM_OBJDUMP:-llvm-objdump}
 VMLINUX=${VMLINUX:-"$ROOT/.build/kernel-x86_64/vmlinux"}
+MVP_ROOT_PACKAGE="$OUT/mvp-root-package"
 command -v "$CLANG" >/dev/null || { echo "missing $CLANG" >&2; exit 2; }
 command -v "$LLVM_READELF" >/dev/null || { echo "missing $LLVM_READELF" >&2; exit 2; }
 command -v "$LLVM_OBJDUMP" >/dev/null || { echo "missing $LLVM_OBJDUMP" >&2; exit 2; }
@@ -28,6 +29,25 @@ done
 	-I"$ROOT/components/include" -Wall -Wextra -Werror \
 	-c "$ROOT/components/file/file_v1.bpf.c" \
 	-o "$OUT/file_lossy.bpf.o"
+
+rm -rf "$MVP_ROOT_PACKAGE"
+python3 "$ROOT/tools/component-gen/typed_root_gen.py" generate \
+	--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
+	--output "$MVP_ROOT_PACKAGE"
+python3 "$ROOT/tools/component-gen/typed_root_gen.py" verify \
+	--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
+	--output "$MVP_ROOT_PACKAGE"
+"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+	-I"$ROOT/components/include" -I"$MVP_ROOT_PACKAGE" \
+	-Wall -Wextra -Werror \
+	-c "$ROOT/components/mvp/root/root_transaction.bpf.c" \
+	-o "$OUT/mvp-root-transaction.bpf.o"
+"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+	-DEBPFOS_MVP_ROOT_UNSAFE_MUTANT=1 \
+	-I"$ROOT/components/include" -I"$MVP_ROOT_PACKAGE" \
+	-Wall -Wextra -Werror \
+	-c "$ROOT/components/mvp/root/root_transaction.bpf.c" \
+	-o "$OUT/mvp-root-unlocked-mutant.bpf.o"
 
 audit_file_provider()
 {

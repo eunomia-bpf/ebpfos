@@ -163,6 +163,26 @@ if ! grep -q 'EBPFOS_KOPERATION_FORGED_PROOF_PASS verifier=ADMITTED same_shape=1
 	result_finish failed "$code" "KOperation forged-proof rollback marker absent"
 	exit 1
 fi
+if ! grep -q 'EBPFOS_MVP_ROOT_AUTHORITY_PASS request_ceiling=REJECT active_staged_union=ENFORCED test_staged_grant=1 admission_binding=NOT_IMPLEMENTED grant=BURNED active_epoch=40' "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "MVP root authority-amplification rejection absent"
+	exit 1
+fi
+if ! grep -q 'EBPFOS_MVP_ROOT_WRITER_SERIALIZATION_PASS races=64 participants=2 success_per_epoch=1 reject_per_epoch=1 last_epoch=164 primitive=bpf-spin-lock epoch_compare=LOCKED' "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "MVP root concurrent writer serialization marker absent"
+	exit 1
+fi
+if ! grep -Eq 'EBPFOS_MVP_ROOT_READER_ATOMIC_PASS readers=4 pre=[1-9][0-9]* post=[1-9][0-9]* engaged=[1-9][0-9]* mixed=0 lock=bpf-spin-lock' "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "MVP root locked reader atomicity marker absent"
+	exit 1
+fi
+if ! grep -Eq 'EBPFOS_MVP_ROOT_MIXED_MUTANT_PASS readers=4 mixed=[1-9][0-9]* unsafe_image=REJECTED_AS_PUBLICATION' "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "MVP root mixed-state mutant engagement absent"
+	exit 1
+fi
+if ! grep -Eq 'EBPFOS_MVP_ROOT_REGISTRY_PASS writer_bpf_id=[1-9][0-9]* reader_bpf_id=[1-9][0-9]* map_bpf_id=[1-9][0-9]* ids_retired=3 role_artifacts_admitted=0 role_upgrade=0 hardware_root_claim=NOT_MADE roles_closed=0' "$RESULT_DIR/stdout.log"; then
+	result_finish failed "$code" "MVP root registry-only boundary marker absent"
+	exit 1
+fi
 if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
 	if ! grep -q 'EBPFOS_KOPERATION_COHERENT_DRIFT_PASS clean_manifest=1 prepare_native_mismatch=1 invalid_proof_fd=1 kernel_commitment=REJECT proof_lookup=NOT_REACHED proof_runtime=0 drift_attempt_delta=0 drift_commit_delta=0 drift_reject_delta=1 transaction=BURNED' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "KOperation coherent-drift rejection marker absent"
