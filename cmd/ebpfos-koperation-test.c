@@ -11,6 +11,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/syscall.h>
+#include <termios.h>
 #include <unistd.h>
 
 #ifndef __NR_bpf
@@ -294,6 +295,13 @@ int main(void)
 		errno = EPROTO;
 		return fail("success-equivalence");
 	}
+	printf("EBPFOS_KOPERATION_EXECUTION_PASS transaction=%llu attempts=%llu commits=%llu rejects=%llu verifier=ADMITTED simulator_low32=EXACT proof_exact64=BOUND native_shadow64=EXACT return_abi=kernel-rethunk\n",
+	       (unsigned long long)observed.transaction_id,
+	       (unsigned long long)observed.attempts,
+	       (unsigned long long)observed.commits,
+	       (unsigned long long)observed.rejects);
+	fflush(stdout);
+	(void)tcdrain(STDOUT_FILENO);
 	printf("EBPFOS_KOPERATION_PASS operation=page-table.read-cr3-root transaction=%llu shadow=%016llx proof_sha256=",
 	       (unsigned long long)observed.transaction_id,
 	       (unsigned long long)observed.staged_shadow);
@@ -308,6 +316,8 @@ int main(void)
 	       (unsigned long long)observed.attempts,
 	       (unsigned long long)observed.commits,
 	       (unsigned long long)observed.rejects);
+	fflush(stdout);
+	(void)tcdrain(STDOUT_FILENO);
 	close(control);
 	return 0;
 }
