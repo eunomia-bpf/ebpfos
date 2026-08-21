@@ -53,6 +53,7 @@
 #define EBPFOS_FILE_CHECKPOINT_MAGIC "EBPFSCP1"
 #define EBPFOS_FILE_CHECKPOINT_FORMAT_V1 1U
 #define EBPFOS_FILE_CHECKPOINT_SEAL 1U
+#define EBPFOS_FILE_CHECKPOINT_RESTORE 2U
 
 /* Mirror of the kernel-private experiment ABI; deliberately not public UAPI. */
 struct ebpfos_ioc_file_split_publish_experimental {
@@ -182,6 +183,8 @@ struct ebpfos_ioc_file_checkpoint_experimental {
 	uint32_t admission_gate;
 	uint32_t checkpointed;
 	uint32_t reserved1;
+	uint64_t graph_epoch;
+	uint64_t restore_generation;
 };
 
 #define EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL \
@@ -194,7 +197,7 @@ _Static_assert(sizeof(struct ebpfos_ioc_file_split_control_experimental) ==
 	       200, "experimental split control ABI drift");
 _Static_assert(sizeof(struct ebpfos_file_checkpoint_manifest_v1_experimental) ==
 	       300, "experimental checkpoint manifest ABI drift");
-_Static_assert(sizeof(struct ebpfos_ioc_file_checkpoint_experimental) == 432,
+_Static_assert(sizeof(struct ebpfos_ioc_file_checkpoint_experimental) == 448,
 	       "experimental checkpoint ioctl ABI drift");
 #else
 #define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
@@ -530,6 +533,26 @@ static int checkpoint_record_valid(
 	ebpfos_sha256_final(&context, record_digest);
 	return !memcmp(record_digest, manifest->record_sha256,
 		       sizeof(record_digest));
+}
+
+static void checkpoint_record_rehash(
+	struct ebpfos_file_checkpoint_manifest_v1_experimental *manifest,
+	const unsigned char *image, size_t image_size)
+{
+	static const unsigned char domain[] =
+		"eBPFOS-split-checkpoint-v1";
+	struct ebpfos_sha256 context;
+
+	ebpfos_sha256_init(&context);
+	ebpfos_sha256_update(&context, image, image_size);
+	ebpfos_sha256_final(&context, manifest->image_sha256);
+	memset(manifest->record_sha256, 0,
+	       sizeof(manifest->record_sha256));
+	ebpfos_sha256_init(&context);
+	ebpfos_sha256_update(&context, domain, sizeof(domain) - 1U);
+	ebpfos_sha256_update(&context, manifest, sizeof(*manifest));
+	ebpfos_sha256_update(&context, image, image_size);
+	ebpfos_sha256_final(&context, manifest->record_sha256);
 }
 
 static void digest_hex(const unsigned char digest[32], char output[65])
@@ -1584,6 +1607,12 @@ int main(void)
 	struct ebpfos_admitted_component split_writer_component = {
 		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
 	};
+	struct ebpfos_admitted_component restore_reader_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
+	struct ebpfos_admitted_component restore_writer_component = {
+		.admission_fd = -1, .prog_fd = -1, .map_fd = -1,
+	};
 	struct ebpfos_ioc_policy_status policy_g1;
 	struct ebpfos_ioc_policy_status policy_g2;
 	struct ebpfos_ioc_file_admission_status native_admission;
@@ -1598,6 +1627,8 @@ int main(void)
 	struct ebpfos_ioc_admission_info split_writer_info;
 	struct ebpfos_ioc_admission_info split_reader_consumed_info;
 	struct ebpfos_ioc_admission_info split_writer_consumed_info;
+	struct ebpfos_ioc_admission_info restore_reader_info;
+	struct ebpfos_ioc_admission_info restore_writer_info;
 	struct ebpfos_ioc_file_split_publish_experimental split_publish = {
 		.file_fd = -1,
 		.reader_admission_fd = -1,
@@ -1625,6 +1656,8 @@ int main(void)
 		.reader_admission_fd = -1,
 		.writer_admission_fd = -1,
 	};
+	struct ebpfos_ioc_file_checkpoint_experimental split_restore;
+	struct ebpfos_ioc_file_checkpoint_experimental split_bad_restore;
 	struct ebpfos_ioc_file_status split_status;
 	struct ebpfos_ioc_file_status split_fenced_status;
 	struct ebpfos_ioc_file_status split_failed_status;
@@ -1636,6 +1669,11 @@ int main(void)
 	struct ebpfos_ioc_file_status split_checkpoint_rollback_status;
 	struct ebpfos_ioc_file_status split_checkpoint_status;
 	struct ebpfos_ioc_file_status split_checkpoint_failed_io_status;
+	struct ebpfos_ioc_file_status split_restore_rejected_status;
+	struct ebpfos_ioc_file_status split_restored_status;
+	struct ebpfos_ioc_file_status split_restore_post_status;
+	struct ebpfos_ioc_file_status split_restore_fenced_status;
+	struct ebpfos_ioc_file_status split_restore_repaired_status;
 	struct v2_forensic_oracle split_reader_forensic;
 	struct v2_forensic_oracle split_writer_forensic;
 #endif
@@ -1697,16 +1735,25 @@ int main(void)
 	unsigned char post_retire_repair_record[RECORD_SIZE];
 	unsigned char *corrupt_reader = NULL;
 	unsigned char *checkpoint_image = NULL;
+	unsigned char restore_record[RECORD_SIZE];
+	unsigned char restore_repair_record[RECORD_SIZE];
+	unsigned char restore_tail[RECORD_SIZE];
 	char checkpoint_image_sha256[65];
 	size_t split_size = 0;
 	size_t repair_size = 0;
 	size_t post_retire_size = 0;
 	size_t post_retire_repair_size = 0;
+	size_t restore_size = 0;
+	size_t restore_repair_size = 0;
 	uint64_t lineage_acquires_at_retire = 0;
 	uint32_t checkpoint_reader_prog_id = 0;
 	uint32_t checkpoint_reader_map_id = 0;
 	uint32_t checkpoint_writer_prog_id = 0;
 	uint32_t checkpoint_writer_map_id = 0;
+	uint32_t restore_reader_prog_id = 0;
+	uint32_t restore_reader_map_id = 0;
+	uint32_t restore_writer_prog_id = 0;
+	uint32_t restore_writer_map_id = 0;
 #endif
 	uint64_t retired_native_reads = 0;
 	uint64_t retired_native_writes = 0;
@@ -3780,6 +3827,8 @@ int main(void)
 	    split_checkpoint.admission_gate !=
 		    EBPFOS_FILE_ADMISSION_DRAINING ||
 	    !split_checkpoint.checkpointed ||
+	    split_checkpoint.graph_epoch != split_publish.graph_epoch ||
+	    split_checkpoint.restore_generation ||
 	    memcmp(checkpoint_image, observed, post_retire_repair_size) ||
 	    !checkpoint_record_valid(&split_checkpoint.manifest,
 				     checkpoint_image,
@@ -3878,6 +3927,406 @@ int main(void)
 	    errno != ESHUTDOWN) {
 		fprintf(stderr,
 			"destroyed split route fell back after checkpoint errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	if (ebpfos_package_seal_component(admission_package, control,
+					  "split-reader",
+					  &restore_reader_component) ||
+	    ebpfos_package_seal_component(admission_package, control,
+					  "split-writer",
+					  &restore_writer_component) ||
+	    admitted_component_status(control, &restore_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &restore_reader_info) ||
+	    admitted_component_status(control, &restore_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &restore_writer_info) ||
+	    restore_reader_component.grant_id ==
+		    split_reader_component.grant_id ||
+	    restore_writer_component.grant_id ==
+		    split_writer_component.grant_id ||
+	    restore_reader_component.prog_id == checkpoint_reader_prog_id ||
+	    restore_reader_component.map_id == checkpoint_reader_map_id ||
+	    restore_writer_component.prog_id == checkpoint_writer_prog_id ||
+	    restore_writer_component.map_id == checkpoint_writer_map_id ||
+	    memcmp(restore_reader_component.content_digest,
+		   split_checkpoint.manifest.reader_content_digest, 32) ||
+	    memcmp(restore_writer_component.content_digest,
+		   split_checkpoint.manifest.writer_content_digest, 32)) {
+		fprintf(stderr, "fresh restore role identity mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	split_restore = split_checkpoint;
+	split_restore.operation = EBPFOS_FILE_CHECKPOINT_RESTORE;
+	split_restore.reader_admission_fd =
+		restore_reader_component.admission_fd;
+	split_restore.writer_admission_fd =
+		restore_writer_component.admission_fd;
+	split_restore.reader_provider_id = 0;
+	split_restore.writer_provider_id = 0;
+	split_restore.reader_prog_id = 0;
+	split_restore.reader_map_id = 0;
+	split_restore.writer_prog_id = 0;
+	split_restore.writer_map_id = 0;
+	split_restore.route_state = 0;
+	split_restore.admission_gate = 0;
+	split_restore.checkpointed = 0;
+	split_restore.graph_epoch = 0;
+	split_restore.restore_generation = 0;
+
+	split_bad_restore = split_restore;
+	split_bad_restore.image_capacity = post_retire_repair_size - 1U;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_bad_restore) != -1 || errno != ENOSPC) {
+		fprintf(stderr, "truncated restore was not rejected errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	checkpoint_image[0] ^= 1U;
+	split_bad_restore = split_restore;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_bad_restore) != -1 || errno != EBADMSG) {
+		checkpoint_image[0] ^= 1U;
+		fprintf(stderr, "corrupt restore was not rejected errno=%d\n",
+			errno);
+		goto out;
+	}
+	checkpoint_image[0] ^= 1U;
+
+	split_bad_restore = split_restore;
+	checkpoint_image[0] ^= 1U;
+	checkpoint_record_rehash(&split_bad_restore.manifest, checkpoint_image,
+				 post_retire_repair_size);
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_bad_restore) != -1 || errno != ESTALE) {
+		checkpoint_image[0] ^= 1U;
+		fprintf(stderr,
+			"self-consistent mixed restore was not rejected errno=%d\n",
+			errno);
+		goto out;
+	}
+	checkpoint_image[0] ^= 1U;
+
+	split_bad_restore = split_restore;
+	split_bad_restore.manifest.checkpoint_id = htole64(
+		le64toh(split_bad_restore.manifest.checkpoint_id) + 1U);
+	checkpoint_record_rehash(&split_bad_restore.manifest, checkpoint_image,
+				 post_retire_repair_size);
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_bad_restore) != -1 || errno != ESTALE) {
+		fprintf(stderr, "stale restore ID was not rejected errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	split_bad_restore = split_restore;
+	split_bad_restore.reader_admission_fd =
+		restore_writer_component.admission_fd;
+	split_bad_restore.writer_admission_fd =
+		restore_reader_component.admission_fd;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_bad_restore) != -1 || errno != EPROTOTYPE) {
+		fprintf(stderr, "swapped restore roles were not rejected errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	errno = 0;
+	if (pread(file, post_retire_tail, RECORD_SIZE, 0) != -1 ||
+	    errno != ESHUTDOWN ||
+	    file_status(control, file, &split_restore_rejected_status) ||
+	    split_restore_rejected_status.visible_size !=
+		    split_checkpoint_status.visible_size ||
+	    split_restore_rejected_status.last_sequence !=
+		    split_checkpoint_status.last_sequence ||
+	    split_restore_rejected_status.read_calls !=
+		    split_checkpoint_status.read_calls ||
+	    split_restore_rejected_status.write_calls !=
+		    split_checkpoint_status.write_calls ||
+	    split_restore_rejected_status.route_state !=
+		    EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_restore_rejected_status.active_prog_id ||
+	    split_restore_rejected_status.active_map_id ||
+	    !stable_route_identity(&split_checkpoint_status,
+				   &split_restore_rejected_status) ||
+	    admitted_component_status(control, &restore_reader_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &restore_reader_info) ||
+	    admitted_component_status(control, &restore_writer_component,
+				      EBPFOS_ADMISSION_FRESH, 2,
+				      &restore_writer_info)) {
+		fprintf(stderr,
+			"rejected restores changed dormant state or grants errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_restore) ||
+	    split_restore.reader_provider_id ==
+		    split_checkpoint.reader_provider_id ||
+	    split_restore.writer_provider_id ==
+		    split_checkpoint.writer_provider_id ||
+	    split_restore.reader_provider_id == split_restore.writer_provider_id ||
+	    split_restore.reader_prog_id != restore_reader_component.prog_id ||
+	    split_restore.reader_map_id != restore_reader_component.map_id ||
+	    split_restore.writer_prog_id != restore_writer_component.prog_id ||
+	    split_restore.writer_map_id != restore_writer_component.map_id ||
+	    split_restore.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_restore.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    split_restore.checkpointed ||
+	    split_restore.graph_epoch != split_publish.graph_epoch + 1U ||
+	    split_restore.restore_generation != 1U ||
+	    admitted_component_status(control, &restore_reader_component,
+				      EBPFOS_ADMISSION_CONSUMED, 2,
+				      &restore_reader_info) ||
+	    admitted_component_status(control, &restore_writer_component,
+				      EBPFOS_ADMISSION_CONSUMED, 2,
+				      &restore_writer_info) ||
+	    verify_v2_map(restore_reader_component.map_fd, checkpoint_image,
+			  post_retire_repair_size,
+			  le64toh(split_restore.manifest.frontier)) ||
+	    verify_v2_map(restore_writer_component.map_fd, checkpoint_image,
+			  post_retire_repair_size,
+			  le64toh(split_restore.manifest.frontier)) ||
+	    file_status(control, file, &split_restored_status) ||
+	    split_restored_status.provider_id != retired_status.provider_id ||
+	    split_restored_status.epoch != split_restore.graph_epoch ||
+	    split_restored_status.visible_size != post_retire_repair_size ||
+	    split_restored_status.last_sequence !=
+		    le64toh(split_restore.manifest.last_sequence) ||
+	    split_restored_status.read_calls !=
+		    split_checkpoint_status.read_calls ||
+	    split_restored_status.write_calls !=
+		    split_checkpoint_status.write_calls ||
+	    split_restored_status.active_prog_id ||
+	    split_restored_status.active_map_id ||
+	    split_restored_status.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !stable_route_identity(&split_checkpoint_status,
+				   &split_restored_status)) {
+		fprintf(stderr, "split checkpoint restore oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	restore_reader_prog_id = split_restore.reader_prog_id;
+	restore_reader_map_id = split_restore.reader_map_id;
+	restore_writer_prog_id = split_restore.writer_prog_id;
+	restore_writer_map_id = split_restore.writer_map_id;
+
+	split_bad_restore = split_restore;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_bad_restore) != -1 || errno != ESTALE) {
+		fprintf(stderr, "consumed checkpoint was reusable errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	memset(&split_post_arm, 0, sizeof(split_post_arm));
+	split_post_arm.file_fd = file;
+	split_post_arm.operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS;
+	split_post_arm.expected_route_id = enroll.route_id;
+	split_post_arm.expected_graph_epoch = split_restore.graph_epoch;
+	split_post_arm.expected_reader_frontier =
+		le64toh(split_restore.manifest.frontier);
+	split_post_arm.expected_writer_frontier =
+		le64toh(split_restore.manifest.frontier);
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_post_arm) ||
+	    !split_post_arm.lineage_retired ||
+	    split_post_arm.lineage_acquires != lineage_acquires_at_retire ||
+	    split_post_arm.lineage_acquires_at_retire !=
+		    lineage_acquires_at_retire ||
+	    split_post_arm.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_post_arm.admission_gate != EBPFOS_FILE_ADMISSION_BPF_OPEN ||
+	    split_post_arm.repair_pending || split_post_arm.replay_fault_armed) {
+		fprintf(stderr, "restored split graph status mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	if (pread(file, observed, post_retire_repair_size, 0) !=
+		    (ssize_t)post_retire_repair_size ||
+	    memcmp(observed, checkpoint_image, post_retire_repair_size)) {
+		fprintf(stderr, "restored full-file read mismatch errno=%d\n", errno);
+		goto out;
+	}
+	restore_size = post_retire_repair_size + RECORD_SIZE;
+	{
+		unsigned char *expanded = realloc(observed, restore_size);
+
+		if (!expanded) {
+			perror("grow restored split oracle");
+			goto out;
+		}
+		observed = expanded;
+	}
+	if (make_record(restore_record, 0U, TOTAL_RECORDS + 5U)) {
+		fprintf(stderr, "construct restored split record failed\n");
+		goto out;
+	}
+	memcpy(observed + post_retire_repair_size, restore_record, RECORD_SIZE);
+	if (write(file, restore_record, RECORD_SIZE) != RECORD_SIZE ||
+	    verify_v2_map(restore_writer_component.map_fd, observed, restore_size,
+			  split_restored_status.last_sequence + 2U) ||
+	    verify_v2_map(restore_reader_component.map_fd, observed, restore_size,
+			  split_restored_status.last_sequence + 2U) ||
+	    file_status(control, file, &split_restore_post_status) ||
+	    split_restore_post_status.visible_size != restore_size ||
+	    split_restore_post_status.last_sequence !=
+		    split_restored_status.last_sequence + 2U ||
+	    split_restore_post_status.read_calls !=
+		    split_restored_status.read_calls + 1U ||
+	    split_restore_post_status.write_calls !=
+		    split_restored_status.write_calls + 1U ||
+	    split_restore_post_status.native_read_body_calls !=
+		    split_restored_status.native_read_body_calls ||
+	    split_restore_post_status.native_write_body_calls !=
+		    split_restored_status.native_write_body_calls ||
+	    !stable_route_identity(&split_restored_status,
+				   &split_restore_post_status)) {
+		fprintf(stderr, "post-restore dispatch mismatch errno=%d\n", errno);
+		goto out;
+	}
+
+	memset(&split_post_arm, 0, sizeof(split_post_arm));
+	split_post_arm.file_fd = file;
+	split_post_arm.operation = EBPFOS_FILE_SPLIT_CONTROL_ARM_REPLAY_FAULT;
+	split_post_arm.expected_route_id = enroll.route_id;
+	split_post_arm.expected_graph_epoch = split_restore.graph_epoch;
+	split_post_arm.expected_reader_frontier =
+		split_restored_status.last_sequence + 2U;
+	split_post_arm.expected_writer_frontier =
+		split_restored_status.last_sequence + 2U;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_post_arm) || !split_post_arm.replay_fault_armed ||
+	    !split_post_arm.lineage_retired ||
+	    split_post_arm.lineage_acquires != lineage_acquires_at_retire) {
+		fprintf(stderr, "post-restore replay fault arm failed errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	restore_repair_size = restore_size + RECORD_SIZE;
+	{
+		unsigned char *expanded = realloc(observed, restore_repair_size);
+
+		if (!expanded) {
+			perror("grow restored repair oracle");
+			goto out;
+		}
+		observed = expanded;
+	}
+	if (make_record(restore_repair_record, 1U, TOTAL_RECORDS + 6U)) {
+		fprintf(stderr, "construct restored repair record failed\n");
+		goto out;
+	}
+	memcpy(observed + restore_size, restore_repair_record, RECORD_SIZE);
+	if (write(file, restore_repair_record, RECORD_SIZE) != RECORD_SIZE) {
+		fprintf(stderr, "restored writer was not exact-once errno=%d\n",
+			errno);
+		goto out;
+	}
+	errno = 0;
+	if (pread(file, restore_tail, RECORD_SIZE, restore_size) != -1 ||
+	    errno != EIO) {
+		fprintf(stderr, "restored reader fault did not fence errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	memset(&split_post_ahead, 0, sizeof(split_post_ahead));
+	split_post_ahead.file_fd = file;
+	split_post_ahead.operation = EBPFOS_FILE_SPLIT_CONTROL_STATUS;
+	split_post_ahead.expected_route_id = enroll.route_id;
+	split_post_ahead.expected_graph_epoch = split_restore.graph_epoch;
+	split_post_ahead.expected_reader_frontier =
+		split_restored_status.last_sequence + 2U;
+	split_post_ahead.expected_writer_frontier =
+		split_restored_status.last_sequence + 3U;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_post_ahead) ||
+	    split_post_ahead.pending_sequence !=
+		    split_restored_status.last_sequence + 3U ||
+	    split_post_ahead.pending_visible_before != restore_size ||
+	    split_post_ahead.pending_visible_after != restore_repair_size ||
+	    split_post_ahead.pending_size != RECORD_SIZE ||
+	    split_post_ahead.pending_digest !=
+		    digest_bytes(restore_repair_record, RECORD_SIZE) ||
+	    split_post_ahead.route_state != EBPFOS_FILE_ROUTE_FENCED ||
+	    split_post_ahead.admission_gate != EBPFOS_FILE_ADMISSION_FAILED ||
+	    !split_post_ahead.repair_pending ||
+	    !split_post_ahead.lineage_retired ||
+	    split_post_ahead.lineage_acquires != lineage_acquires_at_retire ||
+	    file_status(control, file, &split_restore_fenced_status) ||
+	    split_restore_fenced_status.visible_size != restore_repair_size ||
+	    split_restore_fenced_status.last_sequence !=
+		    split_restored_status.last_sequence + 3U ||
+	    split_restore_fenced_status.write_calls !=
+		    split_restored_status.write_calls + 2U ||
+	    split_restore_fenced_status.read_calls !=
+		    split_restored_status.read_calls + 1U) {
+		fprintf(stderr, "restored writer-ahead oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	split_post_repaired = split_post_ahead;
+	split_post_repaired.operation = EBPFOS_FILE_SPLIT_CONTROL_REPAIR_READER;
+	if (ioctl(control, EBPFOS_IOC_FILE_SPLIT_CONTROL_EXPERIMENTAL,
+		  &split_post_repaired) ||
+	    split_post_repaired.reader_frontier !=
+		    split_restored_status.last_sequence + 3U ||
+	    split_post_repaired.writer_frontier !=
+		    split_restored_status.last_sequence + 3U ||
+	    split_post_repaired.repaired_bytes != restore_repair_size ||
+	    split_post_repaired.pending_sequence ||
+	    split_post_repaired.repair_pending ||
+	    !split_post_repaired.lineage_retired ||
+	    split_post_repaired.lineage_acquires != lineage_acquires_at_retire ||
+	    pread(file, restore_tail, RECORD_SIZE, restore_size) != RECORD_SIZE ||
+	    memcmp(restore_tail, restore_repair_record, RECORD_SIZE) ||
+	    verify_v2_map(restore_writer_component.map_fd, observed,
+			  restore_repair_size,
+			  split_restored_status.last_sequence + 3U) ||
+	    verify_v2_map(restore_reader_component.map_fd, observed,
+			  restore_repair_size,
+			  split_restored_status.last_sequence + 3U) ||
+	    file_status(control, file, &split_restore_repaired_status) ||
+	    split_restore_repaired_status.visible_size != restore_repair_size ||
+	    split_restore_repaired_status.last_sequence !=
+		    split_restored_status.last_sequence + 4U ||
+	    split_restore_repaired_status.write_calls !=
+		    split_restored_status.write_calls + 2U ||
+	    split_restore_repaired_status.read_calls !=
+		    split_restored_status.read_calls + 2U ||
+	    split_restore_repaired_status.native_read_body_calls !=
+		    split_restored_status.native_read_body_calls ||
+	    split_restore_repaired_status.native_write_body_calls !=
+		    split_restored_status.native_write_body_calls ||
+	    !stable_route_identity(&split_restored_status,
+				   &split_restore_repaired_status) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 checkpoint_reader_prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 checkpoint_reader_map_id) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 checkpoint_writer_prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 checkpoint_writer_map_id) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID, e4_component.prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID, e4_component.map_id)) {
+		fprintf(stderr, "post-restore repair oracle mismatch errno=%d\n",
 			errno);
 		goto out;
 	}
@@ -3990,6 +4439,17 @@ int main(void)
 	       post_retire_repair_size, checkpoint_image_sha256,
 	       checkpoint_reader_prog_id, checkpoint_reader_map_id,
 	       checkpoint_writer_prog_id, checkpoint_writer_map_id);
+	printf("EBPFOS_SPLIT_CHECKPOINT_RESTORE_PASS checkpoint=%llu source_epoch=%llu restored_epoch=%llu restore_generation=%llu frontier=%llu bytes=%zu image_sha256=%s old_roles_destroyed=ENOENT reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u invalid_attempts=5 full_read_exact=1 exact_once_repair=1 post_restore_lineage_delta=0 native_delta=0 e4_remains=ENOENT authority_preserved=1\n",
+	       (unsigned long long)
+		le64toh(split_restore.manifest.checkpoint_id),
+	       (unsigned long long)
+		le64toh(split_restore.manifest.source_graph_epoch),
+	       (unsigned long long)split_restore.graph_epoch,
+	       (unsigned long long)split_restore.restore_generation,
+	       (unsigned long long)split_post_repaired.reader_frontier,
+	       restore_repair_size, checkpoint_image_sha256,
+	       restore_reader_prog_id, restore_reader_map_id,
+	       restore_writer_prog_id, restore_writer_map_id);
 	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
 	       (unsigned long long)policy_g1.generation,
 	       (unsigned long long)policy_g2.generation,
@@ -4089,6 +4549,8 @@ out:
 	if (e4_map_fd >= 0)
 		close(e4_map_fd);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
+	ebpfos_admitted_component_close(&restore_writer_component);
+	ebpfos_admitted_component_close(&restore_reader_component);
 	ebpfos_admitted_component_close(&split_writer_component);
 	ebpfos_admitted_component_close(&split_reader_component);
 	ebpfos_admitted_component_close(&e4_component);
