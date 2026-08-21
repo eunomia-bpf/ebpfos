@@ -15,6 +15,7 @@ case "$ADMISSION_PROFILE" in
 esac
 ADMISSION_DIR="$ROOT/.build/admission/$ADMISSION_PROFILE"
 ADMISSION_PACKAGE="$ADMISSION_DIR/package"
+KOPERATION_OUT="$ROOT/.build/koperation-userspace"
 SIGNED_STREAMING_FLAGS=
 SIGNED_STREAMING_INCLUDES=
 SIGNED_STREAMING_SOURCES=
@@ -43,6 +44,13 @@ fi
 rm -rf "$STAGE"
 rm -f -- "$OUT.admission-inventory" "$OUT.admission-inventory-ok"
 mkdir -p "$STAGE/bin" "$STAGE/dev" "$STAGE/proc" "$STAGE/sys" "$STAGE/tmp" "$STAGE/opt/components" "$(dirname "$OUT")"
+mkdir -p "$KOPERATION_OUT"
+python3 "$ROOT/kernel/scripts/ebpfos-koperation-gen.py" \
+	--spec "$ROOT/kernel/kernel/ebpfos/koperation-operations.json" \
+	--header "$KOPERATION_OUT/kernel-generated.h" \
+	--assembly "$KOPERATION_OUT/kernel-generated.S" \
+	--certificate "$KOPERATION_OUT/certificate.json" \
+	--userspace-header "$KOPERATION_OUT/koperation-commitments.h"
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if [ ! -d "$ADMISSION_PACKAGE" ] || [ -L "$ADMISSION_PACKAGE" ]; then
 		echo "missing or unsafe fault-test admission package: $ADMISSION_PACKAGE" >&2
@@ -86,7 +94,7 @@ ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-o "$STAGE/bin/ebpfos-provider-verifier-test"
 ${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
 	-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
-	-I"$ROOT/cmd" \
+	-I"$ROOT/cmd" -I"$KOPERATION_OUT" \
 	"$ROOT/cmd/ebpfos-koperation-test.c" "$ROOT/cmd/ebpfos-sha256.c" \
 	-o "$STAGE/bin/ebpfos-koperation-test"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \

@@ -19,6 +19,10 @@ VCPUS=${VCPUS:-4}
 MEMORY_MB=${MEMORY_MB:-768}
 TIMEOUT_SECONDS=${TIMEOUT_SECONDS:-300}
 TIMEOUT_KILL_AFTER_SECONDS=${TIMEOUT_KILL_AFTER_SECONDS:-10}
+KERNEL_APPEND="console=ttyS0 panic=-1 init=/init"
+if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
+	KERNEL_APPEND="$KERNEL_APPEND ebpfos.koperation_expect_coherent_drift=1"
+fi
 case "$VCPUS" in *[!0-9]*|'') echo "invalid VCPUS: $VCPUS" >&2; exit 2 ;; esac
 [ "$VCPUS" -ge 4 ] || { echo "VCPUS must be at least 4 for the recovery admission oracle" >&2; exit 2; }
 case "$MEMORY_MB" in *[!0-9]*|'') echo "invalid MEMORY_MB: $MEMORY_MB" >&2; exit 2 ;; esac
@@ -32,7 +36,7 @@ case "$MODE" in
 	tcg) set -- -accel tcg ;;
 	*) echo "unsupported QEMU mode: $MODE" >&2; exit 2 ;;
 esac
-COMMAND_TEXT="$QEMU $* -nographic -no-reboot -smp $VCPUS -m ${MEMORY_MB}M -kernel $IMAGE -initrd $INITRD -append 'console=ttyS0 panic=-1 init=/init'"
+COMMAND_TEXT="$QEMU $* -nographic -no-reboot -smp $VCPUS -m ${MEMORY_MB}M -kernel $IMAGE -initrd $INITRD -append '$KERNEL_APPEND'"
 . "$ROOT/scripts/result-lib.sh"; result_begin
 if ! command -v "$QEMU" >/dev/null; then result_finish blocked 2 "qemu unavailable"; exit 2; fi
 if [ "$MODE" = kvm ] && { [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; }; then result_finish blocked 2 "KVM unavailable"; exit 2; fi
@@ -78,7 +82,7 @@ set +e
 timeout --kill-after="${TIMEOUT_KILL_AFTER_SECONDS}s" "${TIMEOUT_SECONDS}s" \
 	"$QEMU" "$@" -nographic -no-reboot -smp "$VCPUS" -m "${MEMORY_MB}M" \
 	-kernel "$IMAGE" -initrd "$INITRD" \
-	-append 'console=ttyS0 panic=-1 init=/init' </dev/null \
+	-append "$KERNEL_APPEND" </dev/null \
 	>"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
 code=$?
 set -e
@@ -156,6 +160,29 @@ fi
 if ! grep -q 'EBPFOS_KOPERATION_FORGED_PROOF_PASS verifier=ADMITTED same_shape=1 wrong_state=1 exact_expansion=REJECT native_attempts=0 transaction=BURNED' "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "KOperation forged-proof rollback marker absent"
 	exit 1
+fi
+if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
+	if ! grep -q 'EBPFOS_KOPERATION_COHERENT_DRIFT_PASS clean_manifest=1 prepare_native_mismatch=1 invalid_proof_fd=1 kernel_commitment=REJECT proof_lookup=NOT_REACHED proof_runtime=0 drift_attempt_delta=0 drift_commit_delta=0 drift_reject_delta=1 transaction=BURNED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "KOperation coherent-drift rejection marker absent"
+		exit 1
+	fi
+else
+	if ! grep -q 'EBPFOS_KOPERATION_CR3_RELOAD_FORGED_OPERAND_PASS verifier=ADMITTED native_attempts=0 transaction=BURNED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "KOperation CR3-reload forged-operand rollback marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_KOPERATION_CR3_RELOAD_FORGED_PROOF_PASS verifier=ADMITTED wrong_state=1 exact_expansion=REJECT native_attempts=0 transaction=BURNED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "KOperation CR3-reload forged-proof rollback marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_KOPERATION_CR3_RELOAD_REQUEST_COMMITMENT_PASS verifier=ADMITTED request_local=1 native_hash=REJECT native_attempts=0 transaction=BURNED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "KOperation CR3-reload request-commitment rollback marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_KOPERATION_CR3_RELOAD_PASS operation=page-table.reload-cr3-root transaction=.* attempts=2 commits=2 rejects=5 verifier=ADMITTED simulator_low32=EXACT proof_exact64=BOUND effect_commitment=EXACT native_before_after64=EXACT effect=CURRENT_HARDWARE_CR3_CONTEXT_NON_GLOBAL_INVALIDATE tlb_oracle=ARCHITECTURAL_NOT_STALE_TRANSLATION linux_flush_tlb_local=NOT_CLAIMED pti_companion_asid=NOT_MODELED cr4_pcide=[01] cr4_pge=[01] cr3_noflush=0 cpu_before=\([0-9][0-9]*\) cpu_after=\1 preempt=DISABLED single_execution_point=mov-to-cr3 return_abi=kernel-rethunk' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "KOperation CR3-reload execution marker absent"
+		exit 1
+	fi
 fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if ! grep -q EBPFOS_SIGNED_ADMISSION_PASS "$RESULT_DIR/stdout.log"; then
