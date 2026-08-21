@@ -14,6 +14,7 @@
 #include <linux/bpf.h>
 #include <sched.h>
 #include <signal.h>
+#include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -56,6 +57,40 @@
 #define EBPFOS_FILE_CHECKPOINT_RESTORE 2U
 #define EBPFOS_FILE_CHECKPOINT_F_FAIL_AFTER_READER_IMPORT (1U << 0)
 #define EBPFOS_FILE_CHECKPOINT_F_FAIL_AFTER_REPLY_COPYOUT (1U << 1)
+
+static int emit_atomic_marker(const char *format, ...)
+	__attribute__((format(printf, 1, 2)));
+
+static int emit_atomic_marker(const char *format, ...)
+{
+	char record[512];
+	va_list arguments;
+	ssize_t written;
+	int length;
+	int fd;
+
+	va_start(arguments, format);
+	length = vsnprintf(record, sizeof(record), format, arguments);
+	va_end(arguments);
+	if (length < 0 || (size_t)length >= sizeof(record)) {
+		errno = EOVERFLOW;
+		return -1;
+	}
+	fd = open("/dev/kmsg", O_WRONLY | O_CLOEXEC);
+	if (fd < 0)
+		return -1;
+	written = write(fd, record, (size_t)length);
+	if (written != length) {
+		int saved_errno = written < 0 ? errno : EIO;
+
+		close(fd);
+		errno = saved_errno;
+		return -1;
+	}
+	if (close(fd))
+		return -1;
+	return 0;
+}
 
 /* Mirror of the kernel-private experiment ABI; deliberately not public UAPI. */
 struct ebpfos_ioc_file_split_publish_experimental {
@@ -4884,18 +4919,27 @@ int main(void)
 	       split_status.active_map_id, split_publish.reader_prog_id,
 	       split_publish.reader_map_id, split_publish.writer_prog_id,
 	       split_publish.writer_map_id);
-	printf("EBPFOS_SPLIT_REPAIR_PASS pre_fault_frontier=%llu writer_ahead_frontier=%llu repaired_frontier=%llu bytes=%zu pending_sequence=%llu pending_size=%u pending_digest=%016llx lineage_prog=%u lineage_map=%u reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u validation=EREMOTEIO exactly_once=1 e4_unchanged=1\n",
-	       (unsigned long long)(retired_status.last_sequence + 3U),
-	       (unsigned long long)(retired_status.last_sequence + 5U),
-	       (unsigned long long)split_repaired.reader_frontier,
-	       repair_size,
-	       (unsigned long long)split_writer_ahead.pending_sequence,
-	       RECORD_SIZE,
-	       (unsigned long long)split_writer_ahead.pending_digest,
-	       split_repaired_status.active_prog_id,
-	       split_repaired_status.active_map_id,
-	       split_publish.reader_prog_id, split_publish.reader_map_id,
-	       split_publish.writer_prog_id, split_publish.writer_map_id);
+	if (emit_atomic_marker("EBPFOS_SPLIT_REPAIR_PASS pre_fault_frontier=%llu writer_ahead_frontier=%llu repaired_frontier=%llu bytes=%zu pending_sequence=%llu pending_size=%u pending_digest=%016llx lineage_prog=%u lineage_map=%u reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u validation=EREMOTEIO exactly_once=1 e4_unchanged=1\n",
+			       (unsigned long long)
+				       (retired_status.last_sequence + 3U),
+			       (unsigned long long)
+				       (retired_status.last_sequence + 5U),
+			       (unsigned long long)split_repaired.reader_frontier,
+			       repair_size,
+			       (unsigned long long)
+				       split_writer_ahead.pending_sequence,
+			       RECORD_SIZE,
+			       (unsigned long long)
+				       split_writer_ahead.pending_digest,
+			       split_repaired_status.active_prog_id,
+			       split_repaired_status.active_map_id,
+			       split_publish.reader_prog_id,
+			       split_publish.reader_map_id,
+			       split_publish.writer_prog_id,
+			       split_publish.writer_map_id)) {
+		perror("emit atomic split repair marker");
+		goto out;
+	}
 	printf("EBPFOS_SPLIT_LINEAGE_RETIRE_PASS retire_frontier=%llu lineage_acquires=%llu frozen=%llu lineage_prog=%u lineage_map=%u destroyed=ENOENT post_retire_frontier=%llu repaired_frontier=%llu bytes=%zu exactly_once=1 post_retire_lineage_delta=0\n",
 	       (unsigned long long)(retired_status.last_sequence + 5U),
 	       (unsigned long long)split_retired.lineage_acquires,
