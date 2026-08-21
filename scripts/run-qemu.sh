@@ -239,6 +239,10 @@ if [ "$EXPECT_BULK_PROOF" = 1 ]; then
 fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if [ "$TEST_KERNEL" = 1 ]; then
+		if ! grep -q 'EBPFOS_KOP_PROOF_CFG_PASS forward_escape=errno:22,log:proof-region-0-to-2,emitter-delta:0 backward_escape=errno:22,log:proof-region-0-to-minus-1,emitter-delta:0 jump_to_call=errno:22,log:pair-single-entry-3-to-5,emitter-delta:0 interpreter_fallback=REJECT' "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "KOperation proof-CFG rejection marker absent"
+			exit 1
+		fi
 		if ! grep -Eq 'EBPFOS_KOP_DONOR_RUNTIME_PASS btf_id=[1-9][0-9]* prog_id=[1-9][0-9]* verifier=ADMITTED jit_native=EXECUTED retval=256 malformed_payload=REJECT native_shape=REJECT kfunc_bypass=REJECT roles_closed=0 mvp_component=NOT_CLAIMED' "$RESULT_DIR/stdout.log"; then
 			result_finish failed "$code" "donor-derived KOperation runtime marker absent"
 			exit 1

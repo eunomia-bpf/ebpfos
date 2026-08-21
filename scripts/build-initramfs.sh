@@ -62,18 +62,24 @@ if [ -n "$VMLINUX" ] && [ -f "$(dirname "$VMLINUX")/.config" ] &&
    grep -q '^CONFIG_EBPFOS_KUNIT_TEST=y$' "$(dirname "$VMLINUX")/.config"; then
 	test -s "$VMLINUX"
 	test -x "$BPFTOOL"
-	KOP_DONOR_IDS=$(
-		"$BPFTOOL" btf dump file "$VMLINUX" format raw |
-		sed -n "s/^\[\([0-9][0-9]*\)\] FUNC 'bpf_ebpfos_kop_test_rol64'.*/\1/p"
-	)
+	KOP_DONOR_BTF=$("$BPFTOOL" btf dump file "$VMLINUX" format raw)
+	KOP_DONOR_IDS=$(printf '%s\n' "$KOP_DONOR_BTF" |
+		sed -n "s/^\[\([0-9][0-9]*\)\] FUNC 'bpf_ebpfos_kop_test_rol64'.*/\1/p")
+	KOP_DONOR_COUNTER_IDS=$(printf '%s\n' "$KOP_DONOR_BTF" |
+		sed -n "s/^\[\([0-9][0-9]*\)\] FUNC 'bpf_ebpfos_kop_test_emit_attempts'.*/\1/p")
 	if [ "$(printf '%s\n' "$KOP_DONOR_IDS" | sed '/^$/d' | wc -l)" -ne 1 ]; then
 		echo "cannot resolve unique test KOperation BTF id" >&2
+		exit 2
+	fi
+	if [ "$(printf '%s\n' "$KOP_DONOR_COUNTER_IDS" | sed '/^$/d' | wc -l)" -ne 1 ]; then
+		echo "cannot resolve unique test KOperation counter BTF id" >&2
 		exit 2
 	fi
 	printf '%s\n' \
 		'#ifndef EBPFOS_KOP_DONOR_TEST_GENERATED_H' \
 		'#define EBPFOS_KOP_DONOR_TEST_GENERATED_H' \
 		"#define EBPFOS_KOP_DONOR_ROL64_BTF_ID ${KOP_DONOR_IDS}U" \
+		"#define EBPFOS_KOP_DONOR_EMIT_ATTEMPTS_BTF_ID ${KOP_DONOR_COUNTER_IDS}U" \
 		'#endif' >"$KOPERATION_OUT/koperation-donor-test.generated.h"
 	KOP_DONOR_FLAGS=-DEBPFOS_KOP_DONOR_TEST
 fi

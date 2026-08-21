@@ -17,7 +17,8 @@
 
 #include "koperation-commitments.h"
 #ifdef EBPFOS_KOP_DONOR_TEST
-#ifndef EBPFOS_KOP_DONOR_ROL64_BTF_ID
+#if !defined(EBPFOS_KOP_DONOR_ROL64_BTF_ID) || \
+	!defined(EBPFOS_KOP_DONOR_EMIT_ATTEMPTS_BTF_ID)
 #include "koperation-donor-test.generated.h"
 #endif
 #endif
@@ -36,6 +37,9 @@
 #define EBPFOS_KOPERATION_ARCH_CR4_PGE (1ULL << 1)
 #define EBPFOS_KOPERATION_ARCH_CR3_NOFLUSH (1ULL << 2)
 #define LOG_SIZE (128U * 1024U)
+
+static char verifier_log[LOG_SIZE];
+static int verifier_errno;
 
 struct ebpfos_koperation_prepare {
 	__u32 version;
@@ -149,27 +153,29 @@ static struct bpf_insn *make_proof(
 static int load_proof(const struct bpf_insn *insns, size_t count)
 {
 	static const char license[] = "GPL";
-	static char log[LOG_SIZE];
 	union bpf_attr attr = {
 		.prog_type = BPF_PROG_TYPE_SOCKET_FILTER,
 		.insn_cnt = (__u32)count,
 		.insns = (__u64)(uintptr_t)insns,
 		.license = (__u64)(uintptr_t)license,
-		.log_buf = (__u64)(uintptr_t)log,
-		.log_size = sizeof(log),
+		.log_buf = (__u64)(uintptr_t)verifier_log,
+		.log_size = sizeof(verifier_log),
 		.log_level = 1,
 	};
 	int fd;
 
-	memset(log, 0, sizeof(log));
+	memset(verifier_log, 0, sizeof(verifier_log));
 	fd = bpf_syscall(BPF_PROG_LOAD, &attr);
-	if (fd < 0)
+	verifier_errno = fd < 0 ? errno : 0;
+	if (fd < 0) {
 		fprintf(stderr, "KOperation proof verifier rejected errno=%d log=%s\n",
-			errno, log);
+			verifier_errno, verifier_log);
+		errno = verifier_errno;
+	}
 	return fd;
 }
 
-static int run_proof(int fd, __u32 expected)
+static int run_proof_retval(int fd, __u32 *retval)
 {
 	unsigned char input[64] = { 0 };
 	unsigned char output[64] = { 0 };
@@ -183,7 +189,17 @@ static int run_proof(int fd, __u32 expected)
 	attr.test.repeat = 1;
 	if (bpf_syscall(BPF_PROG_TEST_RUN, &attr))
 		return -1;
-	if (attr.test.retval != expected) {
+	*retval = attr.test.retval;
+	return 0;
+}
+
+static int run_proof(int fd, __u32 expected)
+{
+	__u32 retval;
+
+	if (run_proof_retval(fd, &retval))
+		return -1;
+	if (retval != expected) {
 		errno = EPROTO;
 		return -1;
 	}
@@ -235,6 +251,98 @@ static int load_kop_as_kfunc(void)
 	return load_proof(insns, sizeof(insns) / sizeof(insns[0]));
 }
 
+static int load_kop_emit_counter(void)
+{
+	struct bpf_insn insns[] = {
+		INSN(BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KFUNC_CALL, 0,
+		      EBPFOS_KOP_DONOR_EMIT_ATTEMPTS_BTF_ID),
+		INSN(BPF_JMP | BPF_EXIT, 0, 0, 0, 0),
+	};
+
+	return load_proof(insns, sizeof(insns) / sizeof(insns[0]));
+}
+
+static int read_kop_emit_counter(int fd, __u32 *value)
+{
+	return run_proof_retval(fd, value);
+}
+
+enum kop_cfg_mutant {
+	KOP_CFG_FORWARD_ESCAPE,
+	KOP_CFG_BACKWARD_ESCAPE,
+	KOP_CFG_JUMP_TO_CALL,
+};
+
+static int load_kop_cfg_mutant(enum kop_cfg_mutant mutant)
+{
+	struct bpf_insn jump_to_call[] = {
+		INSN(BPF_ALU64 | BPF_MOV | BPF_K, BPF_REG_0, 0, 0, 1),
+		INSN(BPF_ALU64 | BPF_MOV | BPF_K, BPF_REG_6, 0, 0, 0),
+		INSN(BPF_ALU64 | BPF_MOV | BPF_K, BPF_REG_7, 0, 0, 0),
+		INSN(BPF_JMP | BPF_JEQ | BPF_K, BPF_REG_0, 0, 1, 0),
+		kop_sidecar(kop_rotate_payload(BPF_REG_0, BPF_REG_0, 8)),
+		INSN(BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KOP_CALL, 0,
+		      EBPFOS_KOP_DONOR_ROL64_BTF_ID),
+		INSN(BPF_JMP | BPF_EXIT, 0, 0, 0, 0),
+	};
+
+	if (mutant == KOP_CFG_FORWARD_ESCAPE)
+		return load_kop_program(3, BPF_PSEUDO_KOP_CALL);
+	if (mutant == KOP_CFG_BACKWARD_ESCAPE)
+		return load_kop_program(4, BPF_PSEUDO_KOP_CALL);
+	return load_proof(jump_to_call,
+			  sizeof(jump_to_call) / sizeof(jump_to_call[0]));
+}
+
+static int run_kop_cfg_rejection_test(void)
+{
+	static const struct {
+		enum kop_cfg_mutant mutant;
+		const char *phase;
+		const char *log;
+	} cases[] = {
+		{ KOP_CFG_FORWARD_ESCAPE, "cfg-forward-escape",
+		  "kop proof jump leaves its region from 0 to 2" },
+		{ KOP_CFG_BACKWARD_ESCAPE, "cfg-backward-escape",
+		  "kop proof jump leaves its region from 0 to -1" },
+		{ KOP_CFG_JUMP_TO_CALL, "cfg-jump-to-call",
+		  "jump from insn 3 bypasses KOperation sidecar at insn 4" },
+	};
+	size_t index;
+	int counter_fd;
+
+	counter_fd = load_kop_emit_counter();
+	if (counter_fd < 0)
+		return fail("cfg-counter-load");
+	for (index = 0; index < sizeof(cases) / sizeof(cases[0]); index++) {
+		__u32 before, after;
+		int fd;
+
+		if (read_kop_emit_counter(counter_fd, &before)) {
+			close(counter_fd);
+			return fail("cfg-counter-before");
+		}
+		errno = 0;
+		fd = load_kop_cfg_mutant(cases[index].mutant);
+		if (fd >= 0) {
+			close(fd);
+			close(counter_fd);
+			errno = EPROTO;
+			return fail(cases[index].phase);
+		}
+		if (verifier_errno != EINVAL ||
+		    !strstr(verifier_log, cases[index].log) ||
+		    read_kop_emit_counter(counter_fd, &after) || after != before) {
+			close(counter_fd);
+			errno = EPROTO;
+			return fail(cases[index].phase);
+		}
+	}
+	close(counter_fd);
+	puts("EBPFOS_KOP_PROOF_CFG_PASS forward_escape=errno:22,log:proof-region-0-to-2,emitter-delta:0 backward_escape=errno:22,log:proof-region-0-to-minus-1,emitter-delta:0 jump_to_call=errno:22,log:pair-single-entry-3-to-5,emitter-delta:0 interpreter_fallback=REJECT");
+	return 0;
+}
+
 static int run_donor_kop_test(void)
 {
 	struct bpf_prog_info info = {};
@@ -279,6 +387,8 @@ static int run_donor_kop_test(void)
 		errno = EPROTO;
 		return fail("donor-kfunc-bypass");
 	}
+	if (run_kop_cfg_rejection_test())
+		return 1;
 	printf("EBPFOS_KOP_DONOR_RUNTIME_PASS btf_id=%u prog_id=%u verifier=ADMITTED jit_native=EXECUTED retval=256 malformed_payload=REJECT native_shape=REJECT kfunc_bypass=REJECT roles_closed=0 mvp_component=NOT_CLAIMED\n",
 	       EBPFOS_KOP_DONOR_ROL64_BTF_ID, info.id);
 	return 0;
