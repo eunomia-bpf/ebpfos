@@ -454,6 +454,19 @@ the staged grants and checkpoint, preserves the retired-predecessor witness,
 and atomically publishes both fresh roles at graph epoch three.  Subsequent
 append and reader-repair actions use the ordinary split protocol.
 
+The hot-rotation branch starts instead from a live split-v1 graph and an
+already verified, staged split-v2 pair.  Calls may advance the source after
+that private conversion.  Publication therefore closes admission, drains
+every acquired role call, refreshes both target images from the resulting
+source frontier, and immediately rechecks the source graph and epoch, sealed
+adapter, target identities, exact per-role authority, and both Alpha images.
+The reversible pre-publication failure cell burns both grants and reopens the
+unchanged graph; candidate identities remain live until the user closes their
+file descriptors.  The sole success linearization point is
+`CommitHotPublication`: one transition consumes both grants, changes both role
+instances and their common graph epoch, records the publication frontier, and
+reopens admission.  There is no fallible reply-copy action after that point.
+
 The abstract refinement map exposes only the append history and read results.
 Candidate copying, predecessor delta replay, pair publication, graph epochs,
 reader catch-up, recovery, retirement, cold seal, rejected restore, and valid
@@ -475,7 +488,13 @@ history, while the concrete invariants additionally enforce:
 - exact cleanup after either partial role conversion, including burned target
   pairs with no graph mutation; and
 - exact Alpha equivalence while converted grants remain staged before any
-  publication or epoch advance.
+  publication or epoch advance;
+- a closed, drained hot-publication transaction with an exact final source,
+  adapter, target-identity, role-authority, and Alpha recheck;
+- reversible pre-publication rollback with unchanged graph and epoch, burned
+  grants, and candidate-ID retirement only after explicit user close; and
+- one indivisible hot commit for both role bindings, their epoch, frontier,
+  grant consumption, and gate reopen, followed by new-role-only dispatch.
 
 Run the canonical, coverage, reachability, and premise-removal gates directly:
 
@@ -484,13 +503,13 @@ Run the canonical, coverage, reachability, and premise-removal gates directly:
 ```
 
 TLC 2.19 exhaustively checked the canonical two-write, one-call, three-epoch
-bounds on 2026-08-21.  It checked the abstract trace property and all 31
+bounds on 2026-08-21.  It checked the abstract trace property and all 37
 invariants without an error:
 
 ```text
 Model checking completed. No error has been found.
-271011 states generated, 119716 distinct states found, 0 states left on queue.
-The depth of the complete state graph search is 23.
+528204 states generated, 227232 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 26.
 ```
 
 Action coverage exercised every canonical transition.  Selected successor
@@ -513,23 +532,34 @@ counts were:
 <RollbackPartialConversion ...>: 18432:24576
 <ExecutePrivateConversion ...>: 24704:24704
 <RestoreTransition ...>: 14976:24704
+<StageHotConversion ...>: 1176:1632
+<BeginHotPublication ...>: 2568:2568
+<RefreshHotPublication ...>: 1392:2784
+<RollbackHotPublication ...>: 696:1392
+<RetireHotFailedIds ...>: 1452:1452
+<CommitHotPublication ...>: 960:1392
+<CloseHotRetiredRoleFds ...>: 4320:4320
 ```
 
-Six false-invariant reachability gates reject vacuous safety.  TLC found the
+Seven false-invariant reachability gates reject vacuous safety.  TLC found the
 original successful split/retirement and reader-only recovery traces after
-479/326 and 356/249 generated/distinct states.  The private-conversion witness
+495/345 and 359/256 generated/distinct states.  The private-conversion witness
 burned one pair after a partial reader conversion and another after a partial
 writer conversion, then reached exact Alpha equivalence on a staged third pair
-without changing graph epoch after 2,202/1,313 states.  It found a cold seal,
-complete role destruction, fresh pair restore, and post-restore
-append/catch-up after 4,618/2,614 states.  It independently reached rejection
-of an invalid record with the route closed, no provider live, and state
-unchanged after 396/271 states.  The final witness accumulated rejection of a
+without changing graph epoch after 2,616/1,628 states.  The hot-publication
+witness first rolled back a fully refreshed pair, retired its failed candidate
+identities, then staged again, admitted a source delta before draining, and
+reached one atomic pair commit with consumed grants, old-role retirement, and
+new-role dispatch after 472,291/208,986 states.  It found a cold seal, complete
+role destruction, fresh pair restore, and post-restore append/catch-up after
+5,767/3,422 states.  It independently reached rejection of an invalid record
+with the route closed, no provider live, and state unchanged after 401/284
+states.  The final witness accumulated rejection of a
 bad adapter digest, an unsigned adapter, a wrong target schema, and an
-authority-amplifying target with neither target map mutated after 3,479/2,014
+authority-amplifying target with neither target map mutated after 4,321/2,619
 states.
 
-Twenty-four executable mutants each remove one declared premise and must fail its
+Twenty-nine executable mutants each remove one declared premise and must fail its
 named semantic invariant rather than parsing, typing, or an unrelated check:
 
 ```text
@@ -557,6 +587,11 @@ ProviderSplitMutantWrongAdapterDigest  -> AdapterBindingExact
 ProviderSplitMutantUnsignedAdapter     -> AdapterBindingExact
 ProviderSplitMutantWrongTargetSchema   -> RestoreAdapterRefines
 ProviderSplitMutantRestoreAuthorityAmplification -> RestoreAuthorityConserved
+ProviderSplitMutantHotPartialPublish   -> HotAtomicPairPublication
+ProviderSplitMutantHotPublishWithoutRecheck -> HotPublicationRechecksExact
+ProviderSplitMutantHotReopenBeforeCommit -> HotGateClosedBeforeCommit
+ProviderSplitMutantHotRetireBeforeDrain -> HotRetirementAfterDrain
+ProviderSplitMutantHotAuthorityAmplification -> RoleSeparation
 ```
 
 This result is bounded safety, not a liveness proof.  It has no fairness
@@ -585,6 +620,10 @@ implementation, BPF verifier, or signatures correct.  The model describes a
 component-graph stop/start within one live boot, not host-reboot durability or
 external monotonic rollback protection.  KVM now covers post-claim cleanup and
 checkpoint reuse in `split-restore-rollback-committed-20260821a`, but the
-runtime restore still requires the original role content digests.  The signed
-v1-to-v2 adapter transition is therefore a bounded model obligation, not yet an
-implementation/schema-upgrade claim.
+runtime restore still requires the original role content digests.  The clean
+`split-private-convert-engagement-final-20260821a` run separately supports the
+bounded RQ1 mechanism correspondence for signed v1-to-v2 private conversion,
+Alpha equivalence, failure engagement, and cleanup.  Hot publication remains
+a formal obligation here until a separate clean KVM run demonstrates the
+transaction under concurrent application I/O; this model alone establishes no
+runtime publication, continuity, role extinction, or RQ3 result.

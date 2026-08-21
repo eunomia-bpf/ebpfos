@@ -35,7 +35,10 @@ Mutations ==
      "resurrect_predecessor",
      "publish_unvalidated_restore", "accept_corrupt_restore",
      "reuse_role_instances", "wrong_adapter_digest", "unsigned_adapter",
-     "wrong_target_schema", "restore_authority_amplification"}
+     "wrong_target_schema", "restore_authority_amplification",
+     "hot_partial_publish", "hot_publish_without_recheck",
+     "hot_reopen_before_commit", "hot_retire_before_drain",
+     "hot_authority_amplification"}
 
 ASSUME Writes # {}
 ASSUME IsFiniteSet(Writes)
@@ -64,6 +67,7 @@ TransitionRejectReasons ==
      "authority"}
 ConversionStages == {"idle", "verified", "published"}
 ConversionGrantStates == {"fresh", "staged", "consumed"}
+HotPublishStages == {"idle", "draining", "committed"}
 
 EmptyConcrete == [schema |-> "none", payload |-> <<>>]
 EncodeV1(image) == [schema |-> "split_v1", payload |-> image]
@@ -146,6 +150,20 @@ VARIABLES
     conversionWriterConcrete,
     conversionEpoch,
     conversionAlphaVerified,
+    hotPublishStage,
+    hotRollbackSeen,
+    hotFailedIdsLive,
+    hotStageFrontier,
+    hotPublishFrontier,
+    hotSourceEpoch,
+    hotSourceRechecked,
+    hotAdapterExact,
+    hotTargetIdentityExact,
+    hotAuthorityExact,
+    hotOldDispatches,
+    hotOldDispatchesAtRetire,
+    hotNewDispatches,
+    hotOldIdsLive,
     splitAdmissionOpen,
     roleInflight,
     roleLive,
@@ -161,6 +179,13 @@ conversionVars ==
        conversionReaderConcrete, conversionWriterConcrete, conversionEpoch,
        conversionAlphaVerified >>
 
+hotVars ==
+    << hotPublishStage, hotRollbackSeen, hotFailedIdsLive,
+       hotStageFrontier, hotPublishFrontier, hotSourceEpoch,
+       hotSourceRechecked, hotAdapterExact, hotTargetIdentityExact,
+       hotAuthorityExact, hotOldDispatches, hotOldDispatchesAtRetire,
+       hotNewDispatches, hotOldIdsLive >>
+
 coldVars ==
     << checkpointed, checkpointId, checkpointImage, checkpointReaderImage,
        checkpointConcrete, checkpointFrontier, checkpointEpoch,
@@ -171,7 +196,12 @@ coldVars ==
        transitionRejects, conversionStage, conversionGrantState,
        conversionFailures, conversionBurnedPairs, conversionSourceConcrete,
        conversionReaderConcrete, conversionWriterConcrete, conversionEpoch,
-       conversionAlphaVerified, splitAdmissionOpen, roleInflight, roleLive,
+       conversionAlphaVerified, hotPublishStage, hotRollbackSeen,
+       hotFailedIdsLive, hotStageFrontier, hotPublishFrontier,
+       hotSourceEpoch, hotSourceRechecked, hotAdapterExact,
+       hotTargetIdentityExact, hotAuthorityExact, hotOldDispatches,
+       hotOldDispatchesAtRetire, hotNewDispatches, hotOldIdsLive,
+       splitAdmissionOpen, roleInflight, roleLive,
        roleInstance,
        restoreValidated, invalidRestoreRejected >>
 
@@ -203,7 +233,12 @@ vars ==
        conversionStage, conversionGrantState, conversionFailures,
        conversionBurnedPairs, conversionSourceConcrete,
        conversionReaderConcrete, conversionWriterConcrete, conversionEpoch,
-       conversionAlphaVerified, splitAdmissionOpen, roleInflight, roleLive, roleInstance,
+       conversionAlphaVerified, hotPublishStage, hotRollbackSeen,
+       hotFailedIdsLive, hotStageFrontier, hotPublishFrontier,
+       hotSourceEpoch, hotSourceRechecked, hotAdapterExact,
+       hotTargetIdentityExact, hotAuthorityExact, hotOldDispatches,
+       hotOldDispatchesAtRetire, hotNewDispatches, hotOldIdsLive,
+       splitAdmissionOpen, roleInflight, roleLive, roleInstance,
        restoreValidated,
        invalidRestoreRejected, lastRead, readCount >>
 
@@ -275,6 +310,20 @@ Init ==
     /\ conversionWriterConcrete = EmptyConcrete
     /\ conversionEpoch = 0
     /\ conversionAlphaVerified = FALSE
+    /\ hotPublishStage = "idle"
+    /\ hotRollbackSeen = FALSE
+    /\ hotFailedIdsLive = FALSE
+    /\ hotStageFrontier = 0
+    /\ hotPublishFrontier = 0
+    /\ hotSourceEpoch = 0
+    /\ hotSourceRechecked = FALSE
+    /\ hotAdapterExact = FALSE
+    /\ hotTargetIdentityExact = FALSE
+    /\ hotAuthorityExact = FALSE
+    /\ hotOldDispatches = {}
+    /\ hotOldDispatchesAtRetire = {}
+    /\ hotNewDispatches = {}
+    /\ hotOldIdsLive = FALSE
     /\ splitAdmissionOpen = FALSE
     /\ roleInflight = {}
     /\ roleLive = {}
@@ -350,6 +399,7 @@ PrepareSplit ==
            restoreMapsMutated, transitionRejects, splitAdmissionOpen,
            roleInflight, restoreValidated, invalidRestoreRejected >>
     /\ UNCHANGED conversionVars
+    /\ UNCHANGED hotVars
 
 ReplaySplitDelta ==
     /\ phase = "prepared"
@@ -446,6 +496,7 @@ PublishPair ==
            restoreMapsMutated, transitionRejects, roleInflight, roleLive,
            roleInstance, restoreValidated, invalidRestoreRejected >>
     /\ UNCHANGED conversionVars
+    /\ UNCHANGED hotVars
 
 (***************************************************************************
  * The writer commit is the abstract append.  The read gate closes in the  *
@@ -613,6 +664,12 @@ AcquireRole(c) ==
     /\ roleLive = RoleNames
     /\ c \notin roleInflight
     /\ roleInflight' = roleInflight \cup {c}
+    /\ hotOldDispatches' =
+        IF hotPublishStage = "committed"
+          THEN hotOldDispatches ELSE hotOldDispatches \cup {c}
+    /\ hotNewDispatches' =
+        IF hotPublishStage = "committed"
+          THEN hotNewDispatches \cup {c} ELSE hotNewDispatches
     /\ UNCHANGED legacyVars
     /\ UNCHANGED
         << checkpointed, checkpointId, checkpointImage,
@@ -623,7 +680,11 @@ AcquireRole(c) ==
            adapterDigest, adapterSigned, adapterSourceSchema,
            adapterTargetSchema,
            restoreMapsMutated, transitionRejects, splitAdmissionOpen,
-           roleLive, roleInstance, restoreValidated, invalidRestoreRejected >>
+           roleLive, roleInstance, restoreValidated, invalidRestoreRejected,
+           hotPublishStage, hotRollbackSeen, hotFailedIdsLive,
+           hotStageFrontier, hotPublishFrontier, hotSourceEpoch,
+           hotSourceRechecked, hotAdapterExact, hotTargetIdentityExact,
+           hotAuthorityExact, hotOldDispatchesAtRetire, hotOldIdsLive >>
     /\ UNCHANGED conversionVars
 
 CompleteRole(c) ==
@@ -641,6 +702,7 @@ CompleteRole(c) ==
            restoreMapsMutated, transitionRejects, splitAdmissionOpen,
            roleLive, roleInstance, restoreValidated, invalidRestoreRejected >>
     /\ UNCHANGED conversionVars
+    /\ UNCHANGED hotVars
 
 (***************************************************************************
  * Seal is the cold-stop linearization point.  The canonical branch accepts *
@@ -653,6 +715,9 @@ SealCheckpoint ==
     /\ oldRetired
     /\ checkpointId = "none"
     /\ restoreGeneration = 0
+    /\ hotPublishStage = "idle"
+    /\ ~hotRollbackSeen
+    /\ ~hotOldIdsLive
     /\ roleLive = RoleNames
     /\ IF Mutation = "seal_unequal"
           THEN /\ readerFrontier < writerFrontier
@@ -710,6 +775,7 @@ SealCheckpoint ==
            oldInflight, oldRetired, oldUseCount, oldUseAtRetire,
            readerFaultSeen, writerReplayCount, restoreGeneration,
            roleInflight, roleInstance, lastRead, readCount >>
+    /\ UNCHANGED hotVars
 
 (***************************************************************************
  * An invalid or mixed record is observable as a rejected restore attempt,  *
@@ -734,6 +800,7 @@ RejectInvalidRestore ==
            restoreMapsMutated, splitAdmissionOpen, roleInflight, roleLive,
            roleInstance, restoreValidated >>
     /\ UNCHANGED conversionVars
+    /\ UNCHANGED hotVars
 
 (***************************************************************************
  * Invalid transition packages are rejected while both fresh target maps   *
@@ -761,6 +828,7 @@ RejectTransitionInput(reason) ==
            restoreMapsMutated, splitAdmissionOpen, roleInflight, roleLive,
            roleInstance, restoreValidated, invalidRestoreRejected >>
     /\ UNCHANGED conversionVars
+    /\ UNCHANGED hotVars
 
 RestoreTargetConcrete ==
     IF Mutation = "wrong_target_schema"
@@ -806,6 +874,7 @@ RollbackPartialConversion(role) ==
            conversionWriterConcrete, conversionAlphaVerified,
            splitAdmissionOpen, roleInflight, roleLive, roleInstance,
            restoreValidated, invalidRestoreRejected >>
+    /\ UNCHANGED hotVars
 
 ExecutePrivateConversion ==
     /\ phase = "checkpointed"
@@ -838,6 +907,304 @@ ExecutePrivateConversion ==
            adapterTargetSchema, transitionRejects, conversionFailures,
            conversionBurnedPairs, splitAdmissionOpen, roleInflight, roleLive,
            roleInstance, restoreValidated, invalidRestoreRejected >>
+    /\ UNCHANGED hotVars
+
+(***************************************************************************
+ * Hot rotation starts from an already published split-v1 graph.  Private  *
+ * conversion stages a fresh split-v2 pair without changing that graph.     *
+ * Application calls may advance the source after this action; the commit   *
+ * transaction must therefore close admission, drain acquired calls, and    *
+ * refresh both target images from the final source frontier.                *
+ *************************************************************************)
+StageHotConversion ==
+    /\ phase = "published"
+    /\ pairPublished
+    /\ restoreGeneration = 0
+    /\ oldRetired
+    /\ splitAdmissionOpen
+    /\ roleLive = RoleNames
+    /\ roleInstance = [r \in RoleNames |-> 1]
+    /\ readerFrontier = writerFrontier
+    /\ readerImage = writerImage
+    /\ hotPublishStage = "idle"
+    /\ ~hotFailedIdsLive
+    /\ conversionStage = "idle"
+    /\ conversionGrantState = "fresh"
+    /\ graphEpoch + 1 <= MaxEpoch
+    /\ adapterId' = "split_v1_to_v2"
+    /\ adapterDigest' = "adapter_v1_to_v2"
+    /\ adapterSigned' = TRUE
+    /\ adapterSourceSchema' = "split_v1"
+    /\ adapterTargetSchema' = "split_v2"
+    /\ conversionStage' = "verified"
+    /\ conversionGrantState' = "staged"
+    /\ conversionSourceConcrete' = EncodeV1(writerImage)
+    /\ conversionReaderConcrete' = MuV1ToV2(EncodeV1(writerImage))
+    /\ conversionWriterConcrete' = MuV1ToV2(EncodeV1(writerImage))
+    /\ conversionEpoch' = graphEpoch
+    /\ conversionAlphaVerified' = TRUE
+    /\ restoreMapsMutated' = RoleNames
+    /\ hotStageFrontier' = Len(appHistory)
+    /\ hotPublishFrontier' = 0
+    /\ hotSourceEpoch' = graphEpoch
+    /\ hotSourceRechecked' = FALSE
+    /\ hotAdapterExact' = FALSE
+    /\ hotTargetIdentityExact' = FALSE
+    /\ hotAuthorityExact' = FALSE
+    /\ hotOldIdsLive' = TRUE
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest,
+           restoredWriterDigest, transitionRejects, conversionFailures,
+           conversionBurnedPairs, splitAdmissionOpen, roleInflight, roleLive,
+           roleInstance, restoreValidated, invalidRestoreRejected,
+           hotPublishStage, hotRollbackSeen, hotFailedIdsLive,
+           hotOldDispatches, hotOldDispatchesAtRetire, hotNewDispatches >>
+
+BeginHotPublication ==
+    /\ phase = "published"
+    /\ pairPublished
+    /\ conversionStage = "verified"
+    /\ conversionGrantState = "staged"
+    /\ hotPublishStage = "idle"
+    /\ splitAdmissionOpen
+    /\ roleLive = RoleNames
+    /\ graphEpoch = conversionEpoch
+    /\ hotPublishStage' = "draining"
+    /\ hotSourceEpoch' = graphEpoch
+    /\ splitAdmissionOpen' = (Mutation = "hot_reopen_before_commit")
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED conversionVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema, restoreMapsMutated, transitionRejects,
+           roleInflight, roleLive, roleInstance, restoreValidated,
+           invalidRestoreRejected, hotRollbackSeen, hotFailedIdsLive,
+           hotStageFrontier, hotPublishFrontier, hotSourceRechecked,
+           hotAdapterExact, hotTargetIdentityExact, hotAuthorityExact,
+           hotOldDispatches, hotOldDispatchesAtRetire, hotNewDispatches,
+           hotOldIdsLive >>
+
+RefreshHotPublication ==
+    /\ phase = "published"
+    /\ pairPublished
+    /\ hotPublishStage = "draining"
+    /\ conversionStage = "verified"
+    /\ conversionGrantState = "staged"
+    /\ ~splitAdmissionOpen
+    /\ IF Mutation = "hot_retire_before_drain"
+          THEN TRUE ELSE roleInflight = {}
+    /\ graphEpoch = hotSourceEpoch
+    /\ readerFrontier = writerFrontier
+    /\ readerImage = writerImage
+    /\ conversionSourceConcrete' = EncodeV1(writerImage)
+    /\ conversionReaderConcrete' = MuV1ToV2(EncodeV1(writerImage))
+    /\ conversionWriterConcrete' = MuV1ToV2(EncodeV1(writerImage))
+    /\ conversionEpoch' = graphEpoch
+    /\ conversionAlphaVerified' = TRUE
+    /\ hotPublishFrontier' = Len(appHistory)
+    /\ hotSourceRechecked' = TRUE
+    /\ hotAdapterExact' = TRUE
+    /\ hotTargetIdentityExact' = TRUE
+    /\ hotAuthorityExact' = TRUE
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema, restoreMapsMutated, transitionRejects,
+           conversionStage, conversionGrantState, conversionFailures,
+           conversionBurnedPairs, splitAdmissionOpen, roleInflight, roleLive,
+           roleInstance, restoreValidated, invalidRestoreRejected,
+           hotPublishStage, hotRollbackSeen, hotFailedIdsLive,
+           hotStageFrontier, hotSourceEpoch, hotOldDispatches,
+           hotOldDispatchesAtRetire, hotNewDispatches, hotOldIdsLive >>
+
+(***************************************************************************
+ * This is the reversible pre-publication failure cell.  It burns the staged *
+ * pair and reopens the unchanged graph.  Candidate IDs remain live until a  *
+ * separate user-close action retires them.                                  *
+ *************************************************************************)
+RollbackHotPublication ==
+    /\ hotPublishStage = "draining"
+    /\ hotSourceRechecked
+    /\ hotAdapterExact
+    /\ hotTargetIdentityExact
+    /\ hotAuthorityExact
+    /\ roleInflight = {}
+    /\ ~splitAdmissionOpen
+    /\ conversionGrantState = "staged"
+    /\ hotPublishStage' = "idle"
+    /\ hotRollbackSeen' = TRUE
+    /\ hotFailedIdsLive' = TRUE
+    /\ splitAdmissionOpen' = TRUE
+    /\ conversionStage' = "idle"
+    /\ conversionGrantState' = "fresh"
+    /\ conversionSourceConcrete' = EmptyConcrete
+    /\ conversionReaderConcrete' = EmptyConcrete
+    /\ conversionWriterConcrete' = EmptyConcrete
+    /\ conversionEpoch' = 0
+    /\ conversionAlphaVerified' = FALSE
+    /\ restoreMapsMutated' = {}
+    /\ hotPublishFrontier' = 0
+    /\ hotSourceEpoch' = 0
+    /\ hotSourceRechecked' = FALSE
+    /\ hotAdapterExact' = FALSE
+    /\ hotTargetIdentityExact' = FALSE
+    /\ hotAuthorityExact' = FALSE
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema, transitionRejects, conversionFailures,
+           conversionBurnedPairs, roleInflight, roleLive, roleInstance,
+           restoreValidated, invalidRestoreRejected, hotStageFrontier,
+           hotOldDispatches, hotOldDispatchesAtRetire, hotNewDispatches,
+           hotOldIdsLive >>
+
+RetireHotFailedIds ==
+    /\ hotRollbackSeen
+    /\ hotFailedIdsLive
+    /\ hotPublishStage = "idle"
+    /\ conversionStage = "idle"
+    /\ conversionGrantState = "fresh"
+    /\ hotFailedIdsLive' = FALSE
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED conversionVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema, restoreMapsMutated, transitionRejects,
+           splitAdmissionOpen, roleInflight, roleLive, roleInstance,
+           restoreValidated, invalidRestoreRejected, hotPublishStage,
+           hotRollbackSeen, hotStageFrontier, hotPublishFrontier,
+           hotSourceEpoch, hotSourceRechecked, hotAdapterExact,
+           hotTargetIdentityExact, hotAuthorityExact, hotOldDispatches,
+           hotOldDispatchesAtRetire, hotNewDispatches, hotOldIdsLive >>
+
+(***************************************************************************
+ * Unique hot-publication linearization point.  Both role instances, their   *
+ * common epoch, the graph frontier, and both grants change in this one       *
+ * transition.  There is no reply-copy action after it.                       *
+ *************************************************************************)
+CommitHotPublication ==
+    /\ phase = "published"
+    /\ pairPublished
+    /\ hotPublishStage = "draining"
+    /\ conversionStage = "verified"
+    /\ conversionGrantState = "staged"
+    /\ graphEpoch = hotSourceEpoch
+    /\ graphEpoch + 1 <= MaxEpoch
+    /\ roleLive = RoleNames
+    /\ IF Mutation = "hot_retire_before_drain"
+          THEN roleInflight # {} ELSE roleInflight = {}
+    /\ IF Mutation = "hot_reopen_before_commit"
+          THEN splitAdmissionOpen ELSE ~splitAdmissionOpen
+    /\ IF Mutation = "hot_publish_without_recheck"
+          THEN TRUE
+          ELSE /\ hotSourceRechecked
+               /\ hotAdapterExact
+               /\ hotTargetIdentityExact
+               /\ hotAuthorityExact
+               /\ hotPublishFrontier = Len(appHistory)
+               /\ conversionSourceConcrete = EncodeV1(writerImage)
+               /\ conversionReaderConcrete = MuV1ToV2(conversionSourceConcrete)
+               /\ conversionWriterConcrete = conversionReaderConcrete
+               /\ AlphaV1(conversionSourceConcrete) =
+                    AlphaV2(conversionReaderConcrete)
+    /\ graphEpoch' = graphEpoch + 1
+    /\ readEpoch' = graphEpoch + 1
+    /\ writeEpoch' = graphEpoch + 1
+    /\ roleInstance' =
+        IF Mutation = "hot_partial_publish"
+          THEN [roleInstance EXCEPT !["reader"] = @ + 1]
+          ELSE [r \in RoleNames |-> roleInstance[r] + 1]
+    /\ readerRights' =
+        IF Mutation = "hot_authority_amplification"
+          THEN {"read", "admin"} ELSE readerRights
+    /\ conversionStage' = "published"
+    /\ conversionGrantState' = "consumed"
+    /\ splitBase' = appHistory
+    /\ splitDelta' = <<>>
+    /\ splitReplay' = 0
+    /\ postDelta' = <<>>
+    /\ publishFrontier' = Len(appHistory)
+    /\ writerFrontier' = Len(appHistory)
+    /\ readerFrontier' = Len(appHistory)
+    /\ readerImage' = appHistory
+    /\ writerImage' = appHistory
+    /\ readGateOpen' = TRUE
+    /\ splitAdmissionOpen' = TRUE
+    /\ hotPublishStage' = "committed"
+    /\ hotPublishFrontier' = Len(appHistory)
+    /\ hotOldDispatchesAtRetire' =
+        IF roleInflight = {} THEN hotOldDispatches ELSE {}
+    /\ hotOldIdsLive' = TRUE
+    /\ UNCHANGED
+        << phase, readRoute, writeRoute, pairPublished, pairSigned,
+           predecessorValid, readerObject, writerObject, readerRole,
+           writerRole, writerRights, combinedImage, appHistory, writeState,
+           oldAdmissionOpen, oldInflight, oldRetired, oldUseCount,
+           oldUseAtRetire, readerFaultSeen, writerReplayCount, lastRead,
+           readCount >>
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema, restoreMapsMutated, transitionRejects,
+           conversionFailures, conversionBurnedPairs,
+           conversionSourceConcrete, conversionReaderConcrete,
+           conversionWriterConcrete, conversionEpoch,
+           conversionAlphaVerified, roleInflight, roleLive,
+           restoreValidated, invalidRestoreRejected, hotRollbackSeen,
+           hotFailedIdsLive, hotStageFrontier, hotSourceEpoch,
+           hotSourceRechecked, hotAdapterExact, hotTargetIdentityExact,
+           hotAuthorityExact, hotOldDispatches, hotNewDispatches >>
+
+CloseHotRetiredRoleFds ==
+    /\ hotPublishStage = "committed"
+    /\ hotOldIdsLive
+    /\ roleInflight = {}
+    /\ hotOldIdsLive' = FALSE
+    /\ UNCHANGED legacyVars
+    /\ UNCHANGED conversionVars
+    /\ UNCHANGED
+        << checkpointed, checkpointId, checkpointImage,
+           checkpointReaderImage, checkpointConcrete, checkpointFrontier,
+           checkpointEpoch, checkpointReaderDigest, checkpointWriterDigest,
+           restoreGeneration, checkpointConsumed, restoreConcrete,
+           restoredReaderDigest, restoredWriterDigest, adapterId,
+           adapterDigest, adapterSigned, adapterSourceSchema,
+           adapterTargetSchema, restoreMapsMutated, transitionRejects,
+           splitAdmissionOpen, roleInflight, roleLive, roleInstance,
+           restoreValidated, invalidRestoreRejected, hotPublishStage,
+           hotRollbackSeen, hotFailedIdsLive, hotStageFrontier,
+           hotPublishFrontier, hotSourceEpoch, hotSourceRechecked,
+           hotAdapterExact, hotTargetIdentityExact, hotAuthorityExact,
+           hotOldDispatches, hotOldDispatchesAtRetire, hotNewDispatches >>
 
 RestorePairImage(restoredImage, validated, liveRoles, instances,
                  predecessorStillRetired, concreteImage, readerDigest,
@@ -904,6 +1271,7 @@ RestorePairImage(restoredImage, validated, liveRoles, instances,
            conversionWriterConcrete, conversionEpoch,
            conversionAlphaVerified,
            lastRead, readCount >>
+    /\ UNCHANGED hotVars
 
 RestoreReaderRights ==
     IF Mutation = "restore_authority_amplification"
@@ -966,6 +1334,7 @@ ReuseCheckpointMutant ==
            roleInflight, roleLive, roleInstance, restoreValidated,
            invalidRestoreRejected >>
     /\ UNCHANGED conversionVars
+    /\ UNCHANGED hotVars
 
 Next ==
     \/ \E w \in Writes : CombinedAppend(w)
@@ -989,6 +1358,13 @@ Next ==
           RejectTransitionInput(reason)
     \/ \E role \in RoleNames : RollbackPartialConversion(role)
     \/ ExecutePrivateConversion
+    \/ StageHotConversion
+    \/ BeginHotPublication
+    \/ RefreshHotPublication
+    \/ RollbackHotPublication
+    \/ RetireHotFailedIds
+    \/ CommitHotPublication
+    \/ CloseHotRetiredRoleFds
     \/ RestoreTransition
     \/ AcceptCorruptRestoreMutant
     \/ ReuseCheckpointMutant
@@ -1094,7 +1470,21 @@ TypeOK ==
     /\ splitAdmissionOpen \in BOOLEAN
     /\ roleInflight \subseteq OldCalls
     /\ roleLive \subseteq RoleNames
-    /\ roleInstance \in [RoleNames -> 0..2]
+    /\ roleInstance \in [RoleNames -> 0..3]
+    /\ hotPublishStage \in HotPublishStages
+    /\ hotRollbackSeen \in BOOLEAN
+    /\ hotFailedIdsLive \in BOOLEAN
+    /\ hotStageFrontier \in 0..Cardinality(Writes)
+    /\ hotPublishFrontier \in 0..Cardinality(Writes)
+    /\ hotSourceEpoch \in 0..MaxEpoch
+    /\ hotSourceRechecked \in BOOLEAN
+    /\ hotAdapterExact \in BOOLEAN
+    /\ hotTargetIdentityExact \in BOOLEAN
+    /\ hotAuthorityExact \in BOOLEAN
+    /\ hotOldDispatches \subseteq OldCalls
+    /\ hotOldDispatchesAtRetire \subseteq OldCalls
+    /\ hotNewDispatches \subseteq OldCalls
+    /\ hotOldIdsLive \in BOOLEAN
     /\ restoreValidated \in BOOLEAN
     /\ invalidRestoreRejected \in BOOLEAN
     /\ lastRead \in Seq(Writes)
@@ -1123,7 +1513,8 @@ SingleEpochRouting ==
           /\ readEpoch = graphEpoch
           /\ writeEpoch = graphEpoch
     /\ pairPublished =>
-          /\ graphEpoch = restoreGeneration + 2
+          /\ graphEpoch = restoreGeneration + 2 +
+                (IF hotPublishStage = "committed" THEN 1 ELSE 0)
           /\ readEpoch = graphEpoch
           /\ writeEpoch = graphEpoch
 
@@ -1305,28 +1696,84 @@ PrivateConversionRollbackExact ==
 
 PrivateConversionBeforePublication ==
     /\ conversionStage = "verified" =>
-          /\ checkpointed
-          /\ ~pairPublished
-          /\ ~checkpointConsumed
-          /\ restoreGeneration = 0
           /\ conversionGrantState = "staged"
-          /\ conversionEpoch = checkpointEpoch
           /\ graphEpoch = conversionEpoch
+          /\ \/ /\ checkpointed
+                 /\ ~pairPublished
+                 /\ ~checkpointConsumed
+                 /\ restoreGeneration = 0
+                 /\ conversionEpoch = checkpointEpoch
+             \/ /\ phase \in {"published", "recovering"}
+                 /\ pairPublished
+                 /\ hotPublishStage \in {"idle", "draining"}
     /\ conversionStage = "published" =>
           /\ pairPublished
-          /\ checkpointConsumed
           /\ conversionGrantState = "consumed"
           /\ graphEpoch = conversionEpoch + 1
+          /\ \/ checkpointConsumed
+             \/ hotPublishStage = "committed"
 
 PrivateConversionRefines ==
     conversionStage \in {"verified", "published"} =>
-      /\ conversionSourceConcrete = checkpointConcrete
       /\ conversionReaderConcrete = MuV1ToV2(conversionSourceConcrete)
       /\ conversionWriterConcrete = conversionReaderConcrete
       /\ AlphaV1(conversionSourceConcrete) =
           AlphaV2(conversionReaderConcrete)
       /\ conversionAlphaVerified
       /\ restoreMapsMutated = RoleNames
+
+(***************************************************************************
+ * Hot publication obligations.  Draining is a closed, reversible state.   *
+ * The commit action is the only state that advances the graph epoch and     *
+ * consumes grants; it installs both fresh role instances together.          *
+ *************************************************************************)
+HotGateClosedBeforeCommit ==
+    hotPublishStage = "draining" => ~splitAdmissionOpen
+
+HotRollbackExact ==
+    hotRollbackSeen /\ hotPublishStage = "idle" /\
+    conversionStage = "idle" =>
+      /\ pairPublished
+      /\ graphEpoch = 2
+      /\ readEpoch = 2
+      /\ writeEpoch = 2
+      /\ roleInstance = [r \in RoleNames |-> 1]
+      /\ splitAdmissionOpen
+      /\ conversionStage = "idle"
+      /\ conversionGrantState = "fresh"
+      /\ restoreMapsMutated = {}
+
+HotAtomicPairPublication ==
+    hotPublishStage = "committed" =>
+      /\ graphEpoch = 3
+      /\ readEpoch = graphEpoch
+      /\ writeEpoch = graphEpoch
+      /\ roleInstance = [r \in RoleNames |-> 2]
+      /\ conversionGrantState = "consumed"
+      /\ splitAdmissionOpen
+
+HotPublicationRechecksExact ==
+    hotPublishStage = "committed" =>
+      /\ hotSourceRechecked
+      /\ hotAdapterExact
+      /\ hotTargetIdentityExact
+      /\ hotAuthorityExact
+      /\ hotPublishFrontier <= Len(appHistory)
+      /\ graphEpoch = hotSourceEpoch + 1
+      /\ conversionSourceConcrete =
+           EncodeV1(Prefix(writerImage, hotPublishFrontier))
+      /\ conversionReaderConcrete = MuV1ToV2(conversionSourceConcrete)
+      /\ conversionWriterConcrete = conversionReaderConcrete
+      /\ AlphaV1(conversionSourceConcrete) =
+           AlphaV2(conversionReaderConcrete)
+
+HotRetirementAfterDrain ==
+    hotPublishStage = "committed" =>
+      hotOldDispatchesAtRetire = hotOldDispatches
+
+NoHotRetiredRoleUse ==
+    hotPublishStage = "committed" =>
+      hotOldDispatches = hotOldDispatchesAtRetire
 
 InvalidTransitionBeforeMapMutation ==
     /\ conversionStage = "idle" => restoreMapsMutated = {}
@@ -1372,6 +1819,24 @@ NoPrivateConversionWitness ==
           AlphaV2(conversionReaderConcrete)
       /\ conversionReaderConcrete = conversionWriterConcrete
       /\ restoreMapsMutated = RoleNames)
+
+NoHotPublicationWitness ==
+    ~(/\ hotPublishStage = "committed"
+      /\ hotRollbackSeen
+      /\ ~hotFailedIdsLive
+      /\ ~hotOldIdsLive
+      /\ conversionGrantState = "consumed"
+      /\ graphEpoch = 3
+      /\ hotPublishFrontier > hotStageFrontier
+      /\ hotOldDispatches # {}
+      /\ hotNewDispatches # {}
+      /\ hotOldDispatchesAtRetire = hotOldDispatches
+      /\ conversionReaderConcrete = conversionWriterConcrete
+      /\ AlphaV1(conversionSourceConcrete) =
+           AlphaV2(conversionReaderConcrete)
+      /\ readerImage = writerImage
+      /\ readerImage = appHistory
+      /\ splitAdmissionOpen)
 
 NoCheckpointRestoreWitness ==
     ~(/\ phase = "published"

@@ -46,6 +46,10 @@ run_coverage()
                   AcquireRole CompleteRole SealCheckpoint \
                   RejectInvalidRestore RejectTransitionInput \
                   RollbackPartialConversion ExecutePrivateConversion \
+                  StageHotConversion BeginHotPublication \
+                  RefreshHotPublication RollbackHotPublication \
+                  RetireHotFailedIds CommitHotPublication \
+                  CloseHotRetiredRoleFds \
                   RestoreTransition; do
         grep -E "^<${action} .*: [0-9]+:[1-9][0-9]*$" "$log" >/dev/null || {
             echo "provider-split action was not exercised: $action" >&2
@@ -97,6 +101,10 @@ run_witness()
     require_false_witness ProviderSplitConversionWitness \
         NoPrivateConversionWitness \
         "reader_partial_rollback=1 writer_partial_rollback=1 burned_pairs=2 alpha_exact=1 graph_epoch_unchanged=1 grants_staged=1" \
+        "$tmpdir_split"
+    require_false_witness ProviderSplitHotPublicationWitness \
+        NoHotPublicationWitness \
+        "precommit_rollback=1 failed_ids_retired=1 concurrent_delta=1 pair_consumed=1 atomic_epoch=1 old_roles_retired=1 new_dispatch=1" \
         "$tmpdir_split"
     require_false_witness ProviderSplitCheckpointWitness \
         NoCheckpointRestoreWitness \
@@ -166,8 +174,13 @@ run_mutants()
     run_mutant ProviderSplitMutantUnsignedAdapter AdapterBindingExact "$tmpdir_split"
     run_mutant ProviderSplitMutantWrongTargetSchema RestoreAdapterRefines "$tmpdir_split"
     run_mutant ProviderSplitMutantRestoreAuthorityAmplification RestoreAuthorityConserved "$tmpdir_split"
+    run_mutant ProviderSplitMutantHotPartialPublish HotAtomicPairPublication "$tmpdir_split"
+    run_mutant ProviderSplitMutantHotPublishWithoutRecheck HotPublicationRechecksExact "$tmpdir_split"
+    run_mutant ProviderSplitMutantHotReopenBeforeCommit HotGateClosedBeforeCommit "$tmpdir_split"
+    run_mutant ProviderSplitMutantHotRetireBeforeDrain HotRetirementAfterDrain "$tmpdir_split"
+    run_mutant ProviderSplitMutantHotAuthorityAmplification RoleSeparation "$tmpdir_split"
 
-    echo "PROVIDER_SPLIT_MUTANTS_PASS all twenty-four removed premises were rejected"
+    echo "PROVIDER_SPLIT_MUTANTS_PASS all twenty-nine removed premises were rejected"
     rm -rf -- "$tmpdir_split"
     trap - EXIT HUP INT TERM
 }
