@@ -19,7 +19,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test file-graph-check koperation-check mvp-closure-check mvp-root-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test executor-root-check file-graph-check koperation-check mvp-closure-check mvp-root-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -52,6 +52,10 @@ initramfs: bpf-components libbpf
 kvm-test: initramfs
 	@KERNEL_OUT="$(KERNEL_OUT)" RUN_ID="$(RUN_ID)" RESULTS="$(RESULTS)" \
 		./scripts/run-qemu.sh "$(KERNEL)" "$(INITRAMFS)" kvm
+
+executor-root-check: bpftool
+	@EXECUTOR_ROOT_VMLINUX="$(KERNEL_OUT)/vmlinux" BPFTOOL="$(BPFTOOL)" \
+		./tests/executor-root/check.sh
 
 file-graph-check:
 	@./tests/file-graph/check.sh

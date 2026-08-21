@@ -20,6 +20,12 @@ REQUIRED_ROLES = {
     "rng.core", "scheduler.policy", "security.policy", "syscall.abi", "task.process",
     "timer.clock", "update.rollback-recovery", "verifier.jit-executor", "vfs.namespace",
 }
+ALLOWED_SUBSTRATE = {
+    "bpf.execute-admitted-program",
+    "component.root-epoch-publish",
+    "cpu.entry-return",
+    "koperation.kprog-generic-execute",
+}
 STATUS = {
     "required-unimplemented", "donor-dependent-policy-shim",
     "donor-dependent-transition-slice", "closed-canonical-ebpf",
@@ -97,8 +103,12 @@ def validate(path: pathlib.Path) -> dict[str, int]:
     substrate = object_keys(matrix["substrate"],
                             {"allowed_primitives", "forbidden_roles", "identity"},
                             "substrate")
-    strings(substrate["allowed_primitives"], "substrate.allowed_primitives")
-    strings(substrate["forbidden_roles"], "substrate.forbidden_roles")
+    if set(strings(substrate["allowed_primitives"],
+                   "substrate.allowed_primitives")) != ALLOWED_SUBSTRATE:
+        fail("substrate must expose only generic BPF/root/KOperation execution")
+    if set(strings(substrate["forbidden_roles"],
+                   "substrate.forbidden_roles")) != REQUIRED_ROLES:
+        fail("every MVP OS role must be forbidden in the native substrate")
     if substrate["identity"] != "generated-minimal-root-executor-v1":
         fail("substrate identity is not the closed generated executor")
     roles = matrix["roles"]

@@ -2444,7 +2444,7 @@ def validate_runtime_admission_policy(
             "artifacts",
             "descriptors",
         },
-        {"state_adapters"},
+        {"executor_root_substrate", "state_adapters"},
     )
     _safe_relative_path(
         root["$schema"], "runtime_policy.$schema", (".json",)
@@ -2752,6 +2752,32 @@ def validate_runtime_admission_policy(
             "runtime_policy.native_bootstrap",
             "must equal the compiler-derived native bootstrap identity inputs",
         )
+
+    executor_root = root.get("executor_root_substrate")
+    if executor_root is not None:
+        executor_root = _object(
+            executor_root, "runtime_policy.executor_root_substrate"
+        )
+        _keys(
+            executor_root,
+            "runtime_policy.executor_root_substrate",
+            {
+                "domain_bit",
+                "verifier_profile_bit",
+                "publish_capability_bit",
+                "publish_effect_bit",
+            },
+        )
+        if profile != "fault-test" or executor_root != {
+            "domain_bit": 2,
+            "verifier_profile_bit": 2,
+            "publish_capability_bit": 63,
+            "publish_effect_bit": 63,
+        }:
+            _fail(
+                "runtime_policy.executor_root_substrate",
+                "must equal the fixed test-only generic root executor registry",
+            )
 
     generations = _array(
         root["policy_generations"], "runtime_policy.policy_generations"
@@ -3489,6 +3515,16 @@ def _build_policy_records(
         PACKAGE_EFFECT_BITS,
         "runtime_policy.ceilings.effects",
     )
+    domain_mask = 1 << runtime_policy["registries"]["domain"]["bit"]
+    verifier_profile_mask = (
+        1 << runtime_policy["registries"]["verifier_profile"]["bit"]
+    )
+    executor_root = runtime_policy.get("executor_root_substrate")
+    if executor_root is not None:
+        domain_mask |= 1 << executor_root["domain_bit"]
+        verifier_profile_mask |= 1 << executor_root["verifier_profile_bit"]
+        capability_ceiling |= 1 << executor_root["publish_capability_bit"]
+        effect_ceiling |= 1 << executor_root["publish_effect_bit"]
     flags = admission_wire.POLICY_FLAG_ALLOW_NATIVE_BOOTSTRAP
     if identity["profile"] == "fault-test":
         flags |= admission_wire.POLICY_FLAG_TEST_ONLY
@@ -3500,13 +3536,12 @@ def _build_policy_records(
         record = admission_wire.pack_policy_record(
             {
                 "flags": flags,
-                "domain_mask": 1 << runtime_policy["registries"]["domain"]["bit"],
+                "domain_mask": domain_mask,
                 "realm_id": realm_id,
                 "generation": value,
                 "previous_record_digest": previous_digest,
                 "host_policy_sha256": runtime_digest_bytes,
-                "verifier_profile_mask": 1
-                << runtime_policy["registries"]["verifier_profile"]["bit"],
+                "verifier_profile_mask": verifier_profile_mask,
                 "capability_ceiling": capability_ceiling,
                 "effect_ceiling": effect_ceiling,
                 "max_static_insns": ceilings["max_static_insns"],

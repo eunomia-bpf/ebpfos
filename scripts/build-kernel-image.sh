@@ -12,6 +12,7 @@ if [ "${EBPFOS_ADMISSION_PROFILE+x}" != x ] || [ -z "$EBPFOS_ADMISSION_PROFILE" 
 	exit 2
 fi
 ADMISSION_PROFILE=$EBPFOS_ADMISSION_PROFILE
+TEST_KERNEL=${EBPFOS_TEST_KERNEL:-0}
 case "$ADMISSION_PROFILE" in
 	production|fault-test) ;;
 	*)
@@ -19,6 +20,17 @@ case "$ADMISSION_PROFILE" in
 		exit 2
 		;;
 esac
+case "$TEST_KERNEL" in
+	0|1) ;;
+	*)
+		echo "EBPFOS_TEST_KERNEL must be 0 or 1" >&2
+		exit 2
+		;;
+esac
+if [ "$TEST_KERNEL" -eq 1 ] && [ "$ADMISSION_PROFILE" != fault-test ]; then
+	echo "EBPFOS_TEST_KERNEL=1 requires the fault-test admission profile" >&2
+	exit 2
+fi
 
 OUT=${KERNEL_OUT:-"$ROOT/.build/kernel-x86_64-$ADMISSION_PROFILE"}
 case "$OUT" in
@@ -137,8 +149,8 @@ mkdir -p "$OUT"
 STAMP_EXPECTED="$OUT/.ebpfos-admission-profile.expected.$$"
 CERTIFICATE_SHA256=$(sha256sum "$ADMISSION_CERT_DER" | awk '{print $1}')
 PROVENANCE_SHA256=$(sha256sum "$ADMISSION_PROVENANCE" | awk '{print $1}')
-printf 'profile=%s\ncertificate=%s\ncertificate_sha256=%s\nprovenance_sha256=%s\n' \
-	"$ADMISSION_PROFILE" "$ADMISSION_CERT" "$CERTIFICATE_SHA256" "$PROVENANCE_SHA256" \
+printf 'profile=%s\ntest_kernel=%s\ncertificate=%s\ncertificate_sha256=%s\nprovenance_sha256=%s\n' \
+	"$ADMISSION_PROFILE" "$TEST_KERNEL" "$ADMISSION_CERT" "$CERTIFICATE_SHA256" "$PROVENANCE_SHA256" \
 	>"$STAMP_EXPECTED"
 if [ -e "$STAMP" ] || [ -L "$STAMP" ]; then
 	if [ ! -f "$STAMP" ] || [ -L "$STAMP" ] || ! cmp -s "$STAMP_EXPECTED" "$STAMP"; then
@@ -156,6 +168,13 @@ make -C "$KERNEL" O="$OUT" x86_64_defconfig
 	"$OUT/.config" "$ROOT/configs/ebpfos.config" "$ROOT/configs/ebpfos-admission.config"
 "$KERNEL/scripts/config" --file "$OUT/.config" \
 	--set-str EBPFOS_TRUSTED_KEYS "$ADMISSION_CERT"
+if [ "$TEST_KERNEL" -eq 1 ]; then
+	"$KERNEL/scripts/config" --file "$OUT/.config" \
+		--enable KUNIT \
+		--enable KUNIT_DEFAULT_ENABLED \
+		--enable EBPFOS_KUNIT_TEST \
+		--enable PROVE_LOCKING
+fi
 make -C "$KERNEL" O="$OUT" olddefconfig
 for option in \
 	CONFIG_EBPFOS=y \
@@ -169,6 +188,18 @@ for option in \
 		exit 2
 	}
 done
+if [ "$TEST_KERNEL" -eq 1 ]; then
+	for option in \
+		CONFIG_KUNIT=y \
+		CONFIG_EBPFOS_KUNIT_TEST=y \
+		CONFIG_PROVE_LOCKING=y \
+		CONFIG_LOCKDEP=y; do
+		grep -qx "$option" "$OUT/.config" || {
+			echo "required test-kernel option missing after merge: $option" >&2
+			exit 2
+		}
+	done
+fi
 grep -Fqx "CONFIG_EBPFOS_TRUSTED_KEYS=\"$ADMISSION_CERT\"" "$OUT/.config" || {
 	echo "kernel config does not contain the exact admission root" >&2
 	exit 2

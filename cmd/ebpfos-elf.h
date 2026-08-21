@@ -7,18 +7,27 @@
 
 /* Mirrors the pinned kernel fork without depending on the host's bpf.h. */
 #define EBPFOS_BPF_F_PROVIDER (1U << 8)
+#define EBPFOS_BPF_F_META (1U << 9)
+
+struct ebpfos_kfunc_relocation {
+	const char *symbol;
+	uint32_t btf_id;
+};
 
 struct ebpfos_program_load_opts {
 	uint32_t prog_type;
 	uint32_t prog_flags;
 	const char *map_symbol;
 	int map_fd;
+	const struct ebpfos_kfunc_relocation *kfuncs;
+	size_t kfunc_count;
 };
 
 /*
  * Load one ELF program section.  The deliberately narrow relocation path
- * accepts either no relocations or references to exactly one caller-created
- * map symbol, patched to map_fd.
+ * accepts references to at most one caller-created map and a finite exact set
+ * of caller-resolved vmlinux kfunc identities. Every program relocation must
+ * be one of those declared identities.
  */
 int ebpfos_load_program(const char *path, const char *section,
 			const struct ebpfos_program_load_opts *opts);

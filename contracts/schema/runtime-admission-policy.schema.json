@@ -106,6 +106,22 @@
         "authority_sha256": {"$ref": "#/$defs/sha256"}
       }
     },
+    "executor_root_substrate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain_bit",
+        "verifier_profile_bit",
+        "publish_capability_bit",
+        "publish_effect_bit"
+      ],
+      "properties": {
+        "domain_bit": {"type": "integer", "const": 2},
+        "verifier_profile_bit": {"type": "integer", "const": 2},
+        "publish_capability_bit": {"type": "integer", "const": 63},
+        "publish_effect_bit": {"type": "integer", "const": 63}
+      }
+    },
     "policy_generations": {
       "type": "array",
       "minItems": 1,

@@ -1511,6 +1511,14 @@ static int validate_policy_bytes(const struct ebpfos_package *package,
 	unsigned char digest[EBPFOS_SHA256_SIZE];
 	uint32_t expected_flags = EBPFOS_POLICY_F_ALLOW_NATIVE_BOOTSTRAP |
 		(package->test_only ? EBPFOS_POLICY_F_TEST_ONLY : 0U);
+	uint32_t expected_domains = EBPFOS_COMPONENT_DOMAIN_FILE_MASK |
+		(package->test_only ? (1U << 2) : 0U);
+	uint64_t expected_profiles = EBPFOS_VERIFIER_PROFILE_FILE_PROVIDER_MASK |
+		(package->test_only ? (1ULL << 2) : 0ULL);
+	uint64_t expected_capabilities = EBPFOS_CAP_FILE_ALL |
+		(package->test_only ? (1ULL << 63) : 0ULL);
+	uint64_t expected_effects = EBPFOS_EFFECT_FILE_PROVIDER_ALL |
+		(package->test_only ? (1ULL << 63) : 0ULL);
 
 	if (record->size != sizeof(*wire) ||
 	    memcmp(wire->magic, EBPFOS_POLICY_RECORD_V1_MAGIC, 8) ||
@@ -1518,9 +1526,12 @@ static int validate_policy_bytes(const struct ebpfos_package *package,
 	    le16toh(wire->header_size) != sizeof(*wire) ||
 	    le32toh(wire->total_size) != sizeof(*wire) ||
 	    le32toh(wire->flags) != expected_flags ||
-	    le32toh(wire->domain_mask) != EBPFOS_COMPONENT_DOMAIN_FILE_MASK ||
+	    le32toh(wire->domain_mask) != expected_domains ||
 	    memcmp(wire->realm_id, package->realm, sizeof(package->realm)) ||
 	    le64toh(wire->generation) != entry->generation ||
+	    le64toh(wire->verifier_profile_mask) != expected_profiles ||
+	    le64toh(wire->capability_ceiling) != expected_capabilities ||
+	    le64toh(wire->effect_ceiling) != expected_effects ||
 	    memcmp(wire->kernel_abi_sha256, package->kernel_abi_digest, 32))
 		return package_error("policy fixed record does not match package pins");
 	hash_domain_record(policy_domain, sizeof(policy_domain), record->data,

@@ -233,6 +233,33 @@ if [ "$EXPECT_BULK_PROOF" = 1 ]; then
 	fi
 fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	if ! grep -q 'EBPFOS_EXECUTOR_ROOT_REJECT_PASS case=unsealed-program' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_EXECUTOR_ROOT_REJECT_PASS case=wrong-map-identity' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "executor-root publisher identity rejection marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_EXECUTOR_ROOT_SOURCE_PASS epoch=1 roles=2 admission=SIGNED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "signed executor-root source marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_EXECUTOR_ROOT_REJECT_PASS case=partial-relabel-stale grants=FRESH' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_EXECUTOR_ROOT_REJECT_PASS case=authority-amplification' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "executor-root rejection marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_EXECUTOR_ROOT_ROLLBACK_PASS grants=BURNED epoch=1 ids=RETIRED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "executor-root rollback marker absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_EXECUTOR_ROOT_ATOMIC_PASS epoch=1->2 roles=2 pre=[1-9][0-9]* post=[1-9][0-9]* mixed=0 errors=0 linearization=RCU_BUNDLE_POINTER' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "executor-root concurrent atomic marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_EXECUTOR_ROOT_LIFETIME_PASS old=RETIRED active=HELD_BY_ROOT' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_EXECUTOR_ROOT_BOUNDARY roles_closed=0 hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE admission=SIGNED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "executor-root lifetime/boundary marker absent"
+		exit 1
+	fi
 	if ! grep -q EBPFOS_SIGNED_ADMISSION_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "signed admission marker absent"
 		exit 1

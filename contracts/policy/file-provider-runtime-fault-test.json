@@ -51,6 +51,12 @@
     "schema_sha256": "sha256:45b3b82f7b334773a10e065f82aa4b88e03caf4c0207de65963d6ce9e1e98999",
     "authority_sha256": "sha256:156f5fea1b3ee5dba1fa08185b309a7f5e8307d84c1fae45068cc8df8d127393"
   },
+  "executor_root_substrate": {
+    "domain_bit": 2,
+    "verifier_profile_bit": 2,
+    "publish_capability_bit": 63,
+    "publish_effect_bit": 63
+  },
   "policy_generations": [
     {"generation": 1, "previous_generation": 0},
     {"generation": 2, "previous_generation": 1}

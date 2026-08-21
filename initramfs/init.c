@@ -163,6 +163,7 @@ int main(void)
 	int status_result, demo_result, stateful_result, native_result, file_result;
 	int verifier_result, koperation_result, migration_result, streaming_result;
 	int refinement_result, bulk_proof_result, mvp_root_result;
+	int executor_root_result;
 	char *const clear_syscall[] = { "/bin/ebpfosctl", "clear", "0", NULL };
 #ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const stateful_test[] = { "/bin/ebpfos-stateful-test", NULL };
@@ -177,6 +178,11 @@ int main(void)
 	char *const mvp_root_test[] = {
 		"/bin/ebpfos-mvp-root-test", NULL
 	};
+#ifdef EBPFOS_SIGNED_FAULT_TEST
+	char *const executor_root_test[] = {
+		"/bin/ebpfos-executor-root-test", NULL
+	};
+#endif
 #ifdef EBPFOS_BULK_PROOF_TEST
 	char *const bulk_proof_test[] = {
 		"/bin/ebpfos-bulk-proof-test", NULL
@@ -204,6 +210,7 @@ int main(void)
 #ifdef EBPFOS_SIGNED_FAULT_TEST
 	/* Establish the signed policy before any legacy-capable smoke workload. */
 	streaming_result = runv(streaming_test);
+	executor_root_result = runv(executor_root_test);
 	status_result = run1("/bin/ebpfosctl", "status");
 	demo_result = 0;
 	stateful_result = 0;
@@ -226,6 +233,7 @@ int main(void)
 	migration_result = runv(migration_test);
 	streaming_result = runv(streaming_test);
 	refinement_result = runv(refinement_test);
+	executor_root_result = 0;
 #endif
 #ifdef EBPFOS_BULK_PROOF_TEST
 	bulk_proof_result = runv(bulk_proof_test);
@@ -236,17 +244,18 @@ int main(void)
 	if (!status_result && !demo_result && !stateful_result && !native_result &&
 	    !file_result && !verifier_result && !koperation_result && !migration_result &&
 	    !streaming_result && !refinement_result && !bulk_proof_result &&
-	    !mvp_root_result)
+	    !mvp_root_result && !executor_root_result)
 		puts("EBPFOS_TEST_PASS");
 	else
 		printf("EBPFOS_TEST_FAIL status=%d demo=%d stateful=%d native=%d "
 		       "file=%d verifier=%d koperation=%d migration=%d streaming=%d "
-		       "refinement=%d bulk_proof=%d mvp_root=%d\n",
+		       "refinement=%d bulk_proof=%d mvp_root=%d executor_root=%d\n",
 		       status_result,
 		       demo_result,
 		       stateful_result, native_result, file_result,
 		       verifier_result, koperation_result, migration_result, streaming_result,
-		       refinement_result, bulk_proof_result, mvp_root_result);
+		       refinement_result, bulk_proof_result, mvp_root_result,
+		       executor_root_result);
 	(void)runv(clear_syscall);
 	fflush(NULL);
 	sync();
@@ -254,5 +263,5 @@ int main(void)
 	return status_result || demo_result || stateful_result || native_result ||
 	       file_result || verifier_result || koperation_result || migration_result ||
 	       streaming_result || refinement_result || bulk_proof_result ||
-	       mvp_root_result;
+	       mvp_root_result || executor_root_result;
 }

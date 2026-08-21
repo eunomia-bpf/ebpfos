@@ -130,6 +130,35 @@ ${CC:-cc} -static -Os -s -pthread -Wall -Wextra -Werror \
 	-I"$ROOT/kernel/tools/include" -I"$ROOT/kernel/tools/include/uapi" \
 	"$ROOT/cmd/ebpfos-mvp-root-test.c" "$LIBBPF" \
 	-lelf -lz -lzstd -ldl -o "$STAGE/bin/ebpfos-mvp-root-test"
+if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	EXECUTOR_ROOT_PACKAGE="$BPF_DIR/executor-root-package"
+	if [ ! -f "$EXECUTOR_ROOT_PACKAGE/executor-root.bpf.o" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/executor-root.generated.h" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/source.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/target.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/amplification.p7s" ]; then
+		echo "missing signed executor-root bundle" >&2
+		exit 2
+	fi
+	if find "$EXECUTOR_ROOT_PACKAGE" -type l -print -quit | grep -q . ||
+	   grep -R -a -l -- 'PRIVATE KEY' "$EXECUTOR_ROOT_PACKAGE" 2>/dev/null |
+		grep -q .; then
+		echo "unsafe executor-root bundle" >&2
+		exit 2
+	fi
+	${CC:-cc} -static -Os -s -pthread -Wall -Wextra -Werror \
+		-D__EXPORTED_HEADERS__ -I"$ROOT/cmd" \
+		-I"$EXECUTOR_ROOT_PACKAGE" -I"$ROOT/kernel/include/uapi" \
+		-I"$ROOT/kernel/tools/lib" -I"$ROOT/kernel/tools/include" \
+		-I"$ROOT/kernel/tools/include/uapi" \
+		"$ROOT/cmd/ebpfos-executor-root-test.c" \
+		"$ROOT/cmd/ebpfos-elf.c" "$ROOT/cmd/ebpfos-package.c" \
+		"$ROOT/cmd/ebpfos-json.c" "$ROOT/cmd/ebpfos-sha256.c" \
+		"$LIBBPF" -lelf -lz -lzstd -ldl \
+		-o "$STAGE/bin/ebpfos-executor-root-test"
+	mkdir -p "$STAGE/opt/executor-root"
+	cp -a "$EXECUTOR_ROOT_PACKAGE/." "$STAGE/opt/executor-root/"
+fi
 if [ -n "$BULK_PROOF_HEADER" ]; then
 	${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
 		-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \

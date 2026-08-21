@@ -21,6 +21,9 @@
 #ifndef R_BPF_64_64
 #define R_BPF_64_64 1
 #endif
+#ifndef R_BPF_64_32
+#define R_BPF_64_32 10
+#endif
 
 #define EBPFOS_DEFAULT_VERIFIER_LOG_SIZE (1U << 20)
 #define EBPFOS_PROVIDER_VERIFIER_LOG_SIZE (16U << 20)
@@ -202,16 +205,17 @@ static const Elf64_Shdr *find_section(const void *data, size_t size,
 	return NULL;
 }
 
-static int patch_map_relocations(const void *data, size_t size,
-				 const Elf64_Ehdr *header,
-				 const Elf64_Shdr *sections,
-				 unsigned int program_index,
-				 struct bpf_insn *instructions,
-				 size_t instruction_count,
-				 const char *map_symbol, int map_fd)
+static int patch_relocations(const void *data, size_t size,
+			     const Elf64_Ehdr *header,
+			     const Elf64_Shdr *sections,
+			     unsigned int program_index,
+			     struct bpf_insn *instructions,
+			     size_t instruction_count,
+			     const struct ebpfos_program_load_opts *opts)
 {
 	unsigned int i;
-	unsigned int patched = 0;
+	unsigned int map_patched = 0;
+	unsigned int kfunc_patched = 0;
 
 	for (i = 0; i < header->e_shnum; i++) {
 		const Elf64_Shdr *relocations = &sections[i];
@@ -262,27 +266,27 @@ static int patch_map_relocations(const void *data, size_t size,
 			const char *name;
 			size_t name_remaining;
 			size_t instruction_index;
+			size_t kfunc_index;
 
-			if (!map_symbol || map_fd < 0 || type != R_BPF_64_64 ||
-			    symbol_index >= symbol_count ||
+			if (symbol_index >= symbol_count ||
 			    relocation->r_offset % sizeof(struct bpf_insn))
-				return -1;
-			if (ELF64_ST_TYPE(symbol_table[symbol_index].st_info) !=
-				STT_OBJECT ||
-			    symbol_table[symbol_index].st_shndx == SHN_UNDEF ||
-			    symbol_table[symbol_index].st_shndx >= header->e_shnum)
 				return -1;
 			if (symbol_table[symbol_index].st_name >= strings->sh_size)
 				return -1;
 			name = string_table + symbol_table[symbol_index].st_name;
 			name_remaining = strings->sh_size -
 					 symbol_table[symbol_index].st_name;
-			if (!memchr(name, '\0', name_remaining) ||
-			    strcmp(name, map_symbol))
+			if (!memchr(name, '\0', name_remaining))
 				return -1;
 			instruction_index = relocation->r_offset /
 					    sizeof(struct bpf_insn);
-			if (instruction_index + 1 >= instruction_count ||
+			if (type == R_BPF_64_64 && opts->map_symbol &&
+			    opts->map_fd >= 0 && !strcmp(name, opts->map_symbol)) {
+				if (ELF64_ST_TYPE(symbol_table[symbol_index].st_info) !=
+					STT_OBJECT ||
+				    symbol_table[symbol_index].st_shndx == SHN_UNDEF ||
+				    symbol_table[symbol_index].st_shndx >= header->e_shnum ||
+				    instruction_index + 1 >= instruction_count ||
 			    instructions[instruction_index].code !=
 				(BPF_LD | BPF_DW | BPF_IMM) ||
 			    instructions[instruction_index].src_reg != 0 ||
@@ -292,14 +296,44 @@ static int patch_map_relocations(const void *data, size_t size,
 			    instructions[instruction_index + 1].src_reg != 0 ||
 			    instructions[instruction_index + 1].off != 0 ||
 			    instructions[instruction_index + 1].imm != 0)
+					return -1;
+				instructions[instruction_index].src_reg = BPF_PSEUDO_MAP_FD;
+				instructions[instruction_index].imm = opts->map_fd;
+				instructions[instruction_index + 1].imm = 0;
+				map_patched++;
+			} else if (type == R_BPF_64_32 && opts->kfuncs &&
+				   opts->kfunc_count) {
+				for (kfunc_index = 0; kfunc_index < opts->kfunc_count;
+				     kfunc_index++)
+					if (opts->kfuncs[kfunc_index].symbol &&
+					    opts->kfuncs[kfunc_index].btf_id &&
+					    !strcmp(name,
+						    opts->kfuncs[kfunc_index].symbol))
+						break;
+				if (kfunc_index == opts->kfunc_count)
+					return -1;
+				if (symbol_table[symbol_index].st_shndx != SHN_UNDEF ||
+				    instruction_index >= instruction_count ||
+				    instructions[instruction_index].code !=
+					(BPF_JMP | BPF_CALL) ||
+				    instructions[instruction_index].src_reg !=
+					BPF_PSEUDO_CALL ||
+				    instructions[instruction_index].off ||
+				    instructions[instruction_index].imm != -1)
+					return -1;
+				instructions[instruction_index].src_reg =
+					BPF_PSEUDO_KFUNC_CALL;
+				instructions[instruction_index].imm =
+					opts->kfuncs[kfunc_index].btf_id;
+				kfunc_patched++;
+			} else {
 				return -1;
-			instructions[instruction_index].src_reg = BPF_PSEUDO_MAP_FD;
-			instructions[instruction_index].imm = map_fd;
-			instructions[instruction_index + 1].imm = 0;
-			patched++;
+			}
 		}
 	}
-	return map_symbol && !patched ? -1 : 0;
+	return (opts->map_symbol ? map_patched != 1 : map_patched) ||
+	       (opts->kfunc_count ? kfunc_patched != opts->kfunc_count :
+				     kfunc_patched) ? -1 : 0;
 }
 
 int ebpfos_load_program_snapshot(const void *data, size_t size,
@@ -337,18 +371,17 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 		goto out;
 	memcpy(instructions, (const char *)data + program->sh_offset,
 	       program->sh_size);
-	if (!sections || patch_map_relocations(data, size, header, sections,
+	if (!sections || patch_relocations(data, size, header, sections,
 					       program_index, instructions,
-					       instruction_count,
-					       opts->map_symbol,
-					       opts->map_fd)) {
+					       instruction_count, opts)) {
 		errno = ENOEXEC;
 		fprintf(stderr, "%s: unsupported relocation in section %s\n",
 			source, section);
 		goto out;
 	}
 
-	log_size = opts->prog_flags & EBPFOS_BPF_F_PROVIDER ?
+	log_size = opts->prog_flags &
+		(EBPFOS_BPF_F_PROVIDER | EBPFOS_BPF_F_META) ?
 		EBPFOS_PROVIDER_VERIFIER_LOG_SIZE :
 		EBPFOS_DEFAULT_VERIFIER_LOG_SIZE;
 	log = calloc(1, log_size);

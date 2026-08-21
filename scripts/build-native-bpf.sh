@@ -10,6 +10,9 @@ LLVM_READELF=${LLVM_READELF:-llvm-readelf}
 LLVM_OBJDUMP=${LLVM_OBJDUMP:-llvm-objdump}
 VMLINUX=${VMLINUX:-"$ROOT/.build/kernel-x86_64/vmlinux"}
 MVP_ROOT_PACKAGE="$OUT/mvp-root-package"
+EXECUTOR_ROOT_PACKAGE="$OUT/executor-root-package"
+EXECUTOR_ROOT_WORK="$OUT/executor-root-work"
+ADMISSION_PROFILE=${EBPFOS_ADMISSION_PROFILE:-}
 command -v "$CLANG" >/dev/null || { echo "missing $CLANG" >&2; exit 2; }
 command -v "$LLVM_READELF" >/dev/null || { echo "missing $LLVM_READELF" >&2; exit 2; }
 command -v "$LLVM_OBJDUMP" >/dev/null || { echo "missing $LLVM_OBJDUMP" >&2; exit 2; }
@@ -48,6 +51,38 @@ python3 "$ROOT/tools/component-gen/typed_root_gen.py" verify \
 	-Wall -Wextra -Werror \
 	-c "$ROOT/components/mvp/root/root_transaction.bpf.c" \
 	-o "$OUT/mvp-root-unlocked-mutant.bpf.o"
+
+if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	rm -rf "$EXECUTOR_ROOT_PACKAGE" "$EXECUTOR_ROOT_WORK"
+	mkdir -p "$EXECUTOR_ROOT_WORK"
+	python3 "$ROOT/tools/component-gen/executor_root_gen.py" header \
+		--contract "$ROOT/contracts/platform/executor-root-regression.json" \
+		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
+		--output "$EXECUTOR_ROOT_WORK/executor-root.generated.h"
+	"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+		-I"$ROOT/components/include" -I"$EXECUTOR_ROOT_WORK" \
+		-Wall -Wextra -Werror \
+		-c "$ROOT/components/mvp/root/executor_root.bpf.c" \
+		-o "$EXECUTOR_ROOT_WORK/executor-root.bpf.o"
+	python3 "$ROOT/tools/component-gen/executor_root_gen.py" bundle \
+		--contract "$ROOT/contracts/platform/executor-root-regression.json" \
+		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
+		--package "$ROOT/.build/admission/fault-test/package" \
+		--object "$EXECUTOR_ROOT_WORK/executor-root.bpf.o" \
+		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
+		--runtime-policy-sha256 sha256:40f6ac8b59bd88041a6cb945cfd2fccf47c33c14462bc14793be00e9e3f7a494 \
+		--output "$EXECUTOR_ROOT_PACKAGE"
+	"$ROOT/scripts/sign-executor-root-bundle.sh" \
+		"$ROOT/.build/admission/fault-test" "$EXECUTOR_ROOT_PACKAGE"
+	python3 "$ROOT/tools/component-gen/executor_root_gen.py" verify \
+		--contract "$ROOT/contracts/platform/executor-root-regression.json" \
+		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
+		--package "$ROOT/.build/admission/fault-test/package" \
+		--object "$EXECUTOR_ROOT_WORK/executor-root.bpf.o" \
+		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
+		--runtime-policy-sha256 sha256:40f6ac8b59bd88041a6cb945cfd2fccf47c33c14462bc14793be00e9e3f7a494 \
+		--output "$EXECUTOR_ROOT_PACKAGE"
+fi
 
 audit_file_provider()
 {
