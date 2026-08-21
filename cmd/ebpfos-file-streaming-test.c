@@ -5096,12 +5096,16 @@ int main(void)
 	       (unsigned long long)cutover_replace.quiesce_pending_deltas,
 	       (unsigned long long)cutover_replace.quiesce_waiters,
 	       (unsigned long long)(TOTAL_RECORDS - cutover_captured));
-	printf("EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS provider=%llu epoch=%llu size=%zu digest=%016llx native_backing=%llu\n",
-	       (unsigned long long)after.provider_id,
-	       (unsigned long long)after.epoch, expected_size,
-	       (unsigned long long)digest_bytes(observed, expected_size),
-	       (unsigned long long)after.native_backing_size);
 #ifdef EBPFOS_SIGNED_FAULT_TEST
+	if (emit_atomic_marker(
+		"EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS provider=%llu epoch=%llu size=%zu digest=%016llx native_backing=%llu\n",
+		(unsigned long long)after.provider_id,
+		(unsigned long long)after.epoch, expected_size,
+		(unsigned long long)digest_bytes(observed, expected_size),
+		(unsigned long long)after.native_backing_size)) {
+		perror("emit atomic streaming replacement marker");
+		goto out;
+	}
 	printf("EBPFOS_STATE_ADAPTER_SEAL_PASS content=%s source_schema=%016llx target_schema=%016llx program=%s wrong_digest=EBADMSG wrong_schema=EPROTO authority=EACCES maps_mutated=0 source_states=%u,%u adapter_state=%u\n",
 	       state_adapter_content_sha256,
 	       (unsigned long long)
@@ -5125,6 +5129,14 @@ int main(void)
 		le64toh(target_reader_info.descriptor.capability_mask),
 	       (unsigned long long)
 		le64toh(target_writer_info.descriptor.capability_mask));
+#else
+	printf("EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS provider=%llu epoch=%llu size=%zu digest=%016llx native_backing=%llu\n",
+	       (unsigned long long)after.provider_id,
+	       (unsigned long long)after.epoch, expected_size,
+	       (unsigned long long)digest_bytes(observed, expected_size),
+	       (unsigned long long)after.native_backing_size);
+#endif
+#ifdef EBPFOS_SIGNED_FAULT_TEST
 	printf("EBPFOS_SPLIT_PAIR_SEAL_PASS reader_grant=%llu writer_grant=%llu transition=%llu capabilities=%llu,%llu predecessor=e4 states=%u,%u\n",
 	       (unsigned long long)split_reader_component.grant_id,
 	       (unsigned long long)split_writer_component.grant_id,
