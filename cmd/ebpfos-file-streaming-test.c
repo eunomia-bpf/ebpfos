@@ -2,6 +2,7 @@
 #include "ebpfos-elf.h"
 #ifdef EBPFOS_SIGNED_FAULT_TEST
 #include "ebpfos-package.h"
+#include "ebpfos-sha256.h"
 #endif
 #include "ebpfos_uapi.h"
 
@@ -49,6 +50,9 @@
 #define EBPFOS_SPLIT_TRANSITION_ID 0x201ULL
 #define EBPFOS_SPLIT_GRAPH_SHAPE 2U
 #define EBPFOS_BPF_ID_RETIRE_ATTEMPTS 5000U
+#define EBPFOS_FILE_CHECKPOINT_MAGIC "EBPFSCP1"
+#define EBPFOS_FILE_CHECKPOINT_FORMAT_V1 1U
+#define EBPFOS_FILE_CHECKPOINT_SEAL 1U
 
 /* Mirror of the kernel-private experiment ABI; deliberately not public UAPI. */
 struct ebpfos_ioc_file_split_publish_experimental {
@@ -129,10 +133,69 @@ struct ebpfos_ioc_file_split_control_experimental {
 	_IOWR(EBPFOS_IOC_MAGIC, 0x39, \
 	      struct ebpfos_ioc_file_split_control_experimental)
 
+struct ebpfos_file_checkpoint_manifest_v1_experimental {
+	uint8_t magic[8];
+	uint16_t format_version;
+	uint16_t manifest_size;
+	uint64_t checkpoint_id;
+	uint64_t route_id;
+	uint64_t source_graph_epoch;
+	uint64_t restore_generation;
+	uint64_t provider_lineage_id;
+	uint64_t schema_hash;
+	uint64_t transition_id;
+	uint64_t frontier;
+	uint64_t visible_size;
+	uint64_t last_sequence;
+	uint64_t lineage_acquires_at_retire;
+	uint64_t lineage_policy_generation;
+	uint8_t lineage_policy_digest[32];
+	uint8_t lineage_content_digest[32];
+	uint8_t reader_content_digest[32];
+	uint8_t writer_content_digest[32];
+	uint8_t image_sha256[32];
+	uint8_t record_sha256[32];
+} __attribute__((packed));
+
+struct ebpfos_ioc_file_checkpoint_experimental {
+	int32_t file_fd;
+	int32_t reader_admission_fd;
+	int32_t writer_admission_fd;
+	uint32_t operation;
+	uint32_t flags;
+	uint32_t reserved0;
+	uint64_t expected_route_id;
+	uint64_t expected_graph_epoch;
+	uint64_t expected_frontier;
+	uint64_t expected_visible_size;
+	uint64_t expected_lineage_acquires_at_retire;
+	uint64_t image;
+	uint64_t image_capacity;
+	struct ebpfos_file_checkpoint_manifest_v1_experimental manifest;
+	uint64_t reader_provider_id;
+	uint64_t writer_provider_id;
+	uint32_t reader_prog_id;
+	uint32_t reader_map_id;
+	uint32_t writer_prog_id;
+	uint32_t writer_map_id;
+	uint32_t route_state;
+	uint32_t admission_gate;
+	uint32_t checkpointed;
+	uint32_t reserved1;
+};
+
+#define EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL \
+	_IOWR(EBPFOS_IOC_MAGIC, 0x3a, \
+	      struct ebpfos_ioc_file_checkpoint_experimental)
+
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_publish_experimental) ==
 	       240, "experimental split publish ABI drift");
 _Static_assert(sizeof(struct ebpfos_ioc_file_split_control_experimental) ==
 	       200, "experimental split control ABI drift");
+_Static_assert(sizeof(struct ebpfos_file_checkpoint_manifest_v1_experimental) ==
+	       300, "experimental checkpoint manifest ABI drift");
+_Static_assert(sizeof(struct ebpfos_ioc_file_checkpoint_experimental) == 432,
+	       "experimental checkpoint ioctl ABI drift");
 #else
 #define FIRST_PROVIDER_SCHEMA EBPFOS_FILE_SCHEMA_V1
 #define EMPTY_CATCHUP_WITNESS 1U
@@ -343,6 +406,21 @@ static int wait_bpf_id_retired(enum bpf_cmd command, uint32_t id)
 	errno = ETIMEDOUT;
 	return -1;
 }
+
+static int close_component_fds_keep_identity(
+	struct ebpfos_admitted_component *component)
+{
+	if (component->admission_fd >= 0 && close(component->admission_fd))
+		return -1;
+	component->admission_fd = -1;
+	if (component->prog_fd >= 0 && close(component->prog_fd))
+		return -1;
+	component->prog_fd = -1;
+	if (component->map_fd >= 0 && close(component->map_fd))
+		return -1;
+	component->map_fd = -1;
+	return 0;
+}
 #endif
 
 static int make_record(unsigned char record[RECORD_SIZE], unsigned int writer,
@@ -423,6 +501,47 @@ static int digest_nonzero(const unsigned char digest[32])
 		if (digest[index])
 			return 1;
 	return 0;
+}
+
+static int checkpoint_record_valid(
+	const struct ebpfos_file_checkpoint_manifest_v1_experimental *manifest,
+	const unsigned char *image, size_t image_size)
+{
+	static const unsigned char domain[] =
+		"eBPFOS-split-checkpoint-v1";
+	struct ebpfos_file_checkpoint_manifest_v1_experimental canonical =
+		*manifest;
+	struct ebpfos_sha256 context;
+	unsigned char image_digest[EBPFOS_SHA256_SIZE];
+	unsigned char record_digest[EBPFOS_SHA256_SIZE];
+
+	ebpfos_sha256_init(&context);
+	ebpfos_sha256_update(&context, image, image_size);
+	ebpfos_sha256_final(&context, image_digest);
+	if (memcmp(image_digest, manifest->image_sha256,
+		   sizeof(image_digest)))
+		return 0;
+	memset(canonical.record_sha256, 0,
+	       sizeof(canonical.record_sha256));
+	ebpfos_sha256_init(&context);
+	ebpfos_sha256_update(&context, domain, sizeof(domain) - 1U);
+	ebpfos_sha256_update(&context, &canonical, sizeof(canonical));
+	ebpfos_sha256_update(&context, image, image_size);
+	ebpfos_sha256_final(&context, record_digest);
+	return !memcmp(record_digest, manifest->record_sha256,
+		       sizeof(record_digest));
+}
+
+static void digest_hex(const unsigned char digest[32], char output[65])
+{
+	static const char digits[] = "0123456789abcdef";
+	size_t index;
+
+	for (index = 0; index < 32; index++) {
+		output[index * 2U] = digits[digest[index] >> 4];
+		output[index * 2U + 1U] = digits[digest[index] & 0xfU];
+	}
+	output[64] = '\0';
 }
 
 static int policy_status(int control, struct ebpfos_ioc_policy_status *status)
@@ -1496,6 +1615,16 @@ int main(void)
 	struct ebpfos_ioc_file_split_control_experimental split_post_arm;
 	struct ebpfos_ioc_file_split_control_experimental split_post_ahead;
 	struct ebpfos_ioc_file_split_control_experimental split_post_repaired;
+	struct ebpfos_ioc_file_checkpoint_experimental split_checkpoint = {
+		.file_fd = -1,
+		.reader_admission_fd = -1,
+		.writer_admission_fd = -1,
+	};
+	struct ebpfos_ioc_file_checkpoint_experimental split_failed_checkpoint = {
+		.file_fd = -1,
+		.reader_admission_fd = -1,
+		.writer_admission_fd = -1,
+	};
 	struct ebpfos_ioc_file_status split_status;
 	struct ebpfos_ioc_file_status split_fenced_status;
 	struct ebpfos_ioc_file_status split_failed_status;
@@ -1504,6 +1633,9 @@ int main(void)
 	struct ebpfos_ioc_file_status split_post_status;
 	struct ebpfos_ioc_file_status split_post_fenced_status;
 	struct ebpfos_ioc_file_status split_post_repaired_status;
+	struct ebpfos_ioc_file_status split_checkpoint_rollback_status;
+	struct ebpfos_ioc_file_status split_checkpoint_status;
+	struct ebpfos_ioc_file_status split_checkpoint_failed_io_status;
 	struct v2_forensic_oracle split_reader_forensic;
 	struct v2_forensic_oracle split_writer_forensic;
 #endif
@@ -1564,11 +1696,17 @@ int main(void)
 	unsigned char post_retire_tail[RECORD_SIZE];
 	unsigned char post_retire_repair_record[RECORD_SIZE];
 	unsigned char *corrupt_reader = NULL;
+	unsigned char *checkpoint_image = NULL;
+	char checkpoint_image_sha256[65];
 	size_t split_size = 0;
 	size_t repair_size = 0;
 	size_t post_retire_size = 0;
 	size_t post_retire_repair_size = 0;
 	uint64_t lineage_acquires_at_retire = 0;
+	uint32_t checkpoint_reader_prog_id = 0;
+	uint32_t checkpoint_reader_map_id = 0;
+	uint32_t checkpoint_writer_prog_id = 0;
+	uint32_t checkpoint_writer_map_id = 0;
 #endif
 	uint64_t retired_native_reads = 0;
 	uint64_t retired_native_writes = 0;
@@ -3542,6 +3680,209 @@ int main(void)
 			goto out;
 		}
 	}
+
+	split_failed_checkpoint.file_fd = file;
+	split_failed_checkpoint.operation = EBPFOS_FILE_CHECKPOINT_SEAL;
+	split_failed_checkpoint.expected_route_id = enroll.route_id;
+	split_failed_checkpoint.expected_graph_epoch = split_publish.graph_epoch;
+	split_failed_checkpoint.expected_frontier =
+		split_post_repaired.reader_frontier;
+	split_failed_checkpoint.expected_visible_size = post_retire_repair_size;
+	split_failed_checkpoint.expected_lineage_acquires_at_retire =
+		lineage_acquires_at_retire;
+	split_failed_checkpoint.image = 1;
+	split_failed_checkpoint.image_capacity = post_retire_repair_size;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_failed_checkpoint) != -1 || errno != EFAULT ||
+	    pread(file, post_retire_tail, RECORD_SIZE, post_retire_size) !=
+		    RECORD_SIZE ||
+	    memcmp(post_retire_tail, post_retire_repair_record, RECORD_SIZE) ||
+	    file_status(control, file, &split_checkpoint_rollback_status) ||
+	    split_checkpoint_rollback_status.visible_size !=
+		    post_retire_repair_size ||
+	    split_checkpoint_rollback_status.last_sequence !=
+		    split_post_repaired_status.last_sequence + 1U ||
+	    split_checkpoint_rollback_status.read_calls !=
+		    split_post_repaired_status.read_calls + 1U ||
+	    split_checkpoint_rollback_status.write_calls !=
+		    split_post_repaired_status.write_calls ||
+	    split_checkpoint_rollback_status.route_state !=
+		    EBPFOS_FILE_ROUTE_ACTIVE ||
+	    !stable_route_identity(&split_post_repaired_status,
+				   &split_checkpoint_rollback_status)) {
+		fprintf(stderr, "failed checkpoint copyout did not roll back errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	checkpoint_image = malloc(post_retire_repair_size);
+	if (!checkpoint_image) {
+		perror("allocate split checkpoint image");
+		goto out;
+	}
+	split_checkpoint.file_fd = file;
+	split_checkpoint.operation = EBPFOS_FILE_CHECKPOINT_SEAL;
+	split_checkpoint.expected_route_id = enroll.route_id;
+	split_checkpoint.expected_graph_epoch = split_publish.graph_epoch;
+	split_checkpoint.expected_frontier = split_post_repaired.reader_frontier;
+	split_checkpoint.expected_visible_size = post_retire_repair_size;
+	split_checkpoint.expected_lineage_acquires_at_retire =
+		lineage_acquires_at_retire;
+	split_checkpoint.image = (uintptr_t)checkpoint_image;
+	split_checkpoint.image_capacity = post_retire_repair_size;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_checkpoint) ||
+	    memcmp(split_checkpoint.manifest.magic,
+		   EBPFOS_FILE_CHECKPOINT_MAGIC, 8) ||
+	    le16toh(split_checkpoint.manifest.format_version) !=
+		    EBPFOS_FILE_CHECKPOINT_FORMAT_V1 ||
+	    le16toh(split_checkpoint.manifest.manifest_size) !=
+		    sizeof(split_checkpoint.manifest) ||
+	    !le64toh(split_checkpoint.manifest.checkpoint_id) ||
+	    le64toh(split_checkpoint.manifest.route_id) != enroll.route_id ||
+	    le64toh(split_checkpoint.manifest.source_graph_epoch) !=
+		    split_publish.graph_epoch ||
+	    le64toh(split_checkpoint.manifest.restore_generation) ||
+	    le64toh(split_checkpoint.manifest.provider_lineage_id) !=
+		    retired_status.provider_id ||
+	    le64toh(split_checkpoint.manifest.schema_hash) !=
+		    split_post_repaired_status.active_schema_hash ||
+	    le64toh(split_checkpoint.manifest.transition_id) !=
+		    EBPFOS_SPLIT_TRANSITION_ID ||
+	    le64toh(split_checkpoint.manifest.frontier) !=
+		    split_post_repaired.reader_frontier ||
+	    le64toh(split_checkpoint.manifest.visible_size) !=
+		    post_retire_repair_size ||
+	    le64toh(split_checkpoint.manifest.last_sequence) !=
+		    split_checkpoint_rollback_status.last_sequence ||
+	    le64toh(split_checkpoint.manifest.lineage_acquires_at_retire) !=
+		    lineage_acquires_at_retire ||
+	    le64toh(split_checkpoint.manifest.lineage_policy_generation) !=
+		    le64toh(e4_info.descriptor.policy_generation) ||
+	    memcmp(split_checkpoint.manifest.lineage_policy_digest,
+		   e4_info.descriptor.policy_record_digest, 32) ||
+	    memcmp(split_checkpoint.manifest.lineage_content_digest,
+		   e4_component.content_digest, 32) ||
+	    memcmp(split_checkpoint.manifest.reader_content_digest,
+		   split_reader_component.content_digest, 32) ||
+	    memcmp(split_checkpoint.manifest.writer_content_digest,
+		   split_writer_component.content_digest, 32) ||
+	    split_checkpoint.reader_provider_id !=
+		    split_publish.reader_provider_id ||
+	    split_checkpoint.writer_provider_id !=
+		    split_publish.writer_provider_id ||
+	    split_checkpoint.reader_prog_id != split_publish.reader_prog_id ||
+	    split_checkpoint.reader_map_id != split_publish.reader_map_id ||
+	    split_checkpoint.writer_prog_id != split_publish.writer_prog_id ||
+	    split_checkpoint.writer_map_id != split_publish.writer_map_id ||
+	    split_checkpoint.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_checkpoint.admission_gate !=
+		    EBPFOS_FILE_ADMISSION_DRAINING ||
+	    !split_checkpoint.checkpointed ||
+	    memcmp(checkpoint_image, observed, post_retire_repair_size) ||
+	    !checkpoint_record_valid(&split_checkpoint.manifest,
+				     checkpoint_image,
+				     post_retire_repair_size)) {
+		fprintf(stderr, "split checkpoint seal oracle mismatch errno=%d\n",
+			errno);
+		goto out;
+	}
+	checkpoint_reader_prog_id = split_checkpoint.reader_prog_id;
+	checkpoint_reader_map_id = split_checkpoint.reader_map_id;
+	checkpoint_writer_prog_id = split_checkpoint.writer_prog_id;
+	checkpoint_writer_map_id = split_checkpoint.writer_map_id;
+
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_FILE_CHECKPOINT_EXPERIMENTAL,
+		  &split_checkpoint) != -1 || errno != EALREADY) {
+		fprintf(stderr, "split checkpoint seal was reusable errno=%d\n",
+			errno);
+		goto out;
+	}
+	if (file_status(control, file, &split_checkpoint_status) ||
+	    split_checkpoint_status.visible_size != post_retire_repair_size ||
+	    split_checkpoint_status.last_sequence !=
+		    split_checkpoint_rollback_status.last_sequence ||
+	    split_checkpoint_status.read_calls !=
+		    split_checkpoint_rollback_status.read_calls ||
+	    split_checkpoint_status.write_calls !=
+		    split_checkpoint_rollback_status.write_calls ||
+	    split_checkpoint_status.route_state != EBPFOS_FILE_ROUTE_ACTIVE ||
+	    split_checkpoint_status.active_prog_id ||
+	    split_checkpoint_status.active_map_id ||
+	    !stable_route_identity(&split_checkpoint_rollback_status,
+				   &split_checkpoint_status)) {
+		fprintf(stderr, "dormant split route state changed errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	errno = 0;
+	if (pread(file, post_retire_tail, RECORD_SIZE, 0) != -1 ||
+	    errno != ESHUTDOWN) {
+		fprintf(stderr, "checkpointed split reader did not close errno=%d\n",
+			errno);
+		goto out;
+	}
+	for (index = 0; index < WRITER_COUNT; index++) {
+		errno = 0;
+		if (write(writers[index].file_fd, post_retire_record,
+			  RECORD_SIZE) != -1 || errno != ESHUTDOWN) {
+			fprintf(stderr,
+				"checkpointed split writer %u did not close errno=%d\n",
+				index, errno);
+			goto out;
+		}
+	}
+	if (file_status(control, file, &split_checkpoint_failed_io_status) ||
+	    split_checkpoint_failed_io_status.visible_size !=
+		    split_checkpoint_status.visible_size ||
+	    split_checkpoint_failed_io_status.last_sequence !=
+		    split_checkpoint_status.last_sequence ||
+	    split_checkpoint_failed_io_status.read_calls !=
+		    split_checkpoint_status.read_calls ||
+	    split_checkpoint_failed_io_status.write_calls !=
+		    split_checkpoint_status.write_calls ||
+	    !stable_route_identity(&split_checkpoint_status,
+				   &split_checkpoint_failed_io_status)) {
+		fprintf(stderr, "failed-closed calls changed abstract state errno=%d\n",
+			errno);
+		goto out;
+	}
+
+	if (close_component_fds_keep_identity(&split_reader_component) ||
+	    close_component_fds_keep_identity(&split_writer_component)) {
+		perror("close checkpointed split component descriptors");
+		goto out;
+	}
+	if (wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 checkpoint_reader_prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 checkpoint_reader_map_id) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 checkpoint_writer_prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 checkpoint_writer_map_id) ||
+	    wait_bpf_id_retired(BPF_PROG_GET_FD_BY_ID,
+				 e4_component.prog_id) ||
+	    wait_bpf_id_retired(BPF_MAP_GET_FD_BY_ID,
+				 e4_component.map_id)) {
+		fprintf(stderr,
+			"checkpointed split role remained addressable errno=%d\n",
+			errno);
+		goto out;
+	}
+	errno = 0;
+	if (pread(file, post_retire_tail, RECORD_SIZE, 0) != -1 ||
+	    errno != ESHUTDOWN) {
+		fprintf(stderr,
+			"destroyed split route fell back after checkpoint errno=%d\n",
+			errno);
+		goto out;
+	}
+	digest_hex(split_checkpoint.manifest.image_sha256,
+		   checkpoint_image_sha256);
 #endif
 
 	printf("EBPFOS_BUSYBOX_4OFD_PASS sha256=%s pids=%d,%d,%d,%d cookies=%llu,%llu,%llu,%llu begin_phases=%u,%u,%u,%u records=%u per_writer=%u bytes=%u enospc=0\n",
@@ -3636,6 +3977,19 @@ int main(void)
 	       (unsigned long long)(retired_status.last_sequence + 7U),
 	       (unsigned long long)split_post_repaired.reader_frontier,
 	       post_retire_repair_size);
+	printf("EBPFOS_SPLIT_CHECKPOINT_SEAL_PASS checkpoint=%llu source_epoch=%llu restore_generation=%llu frontier=%llu last_sequence=%llu bytes=%zu image_sha256=%s reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u roles_destroyed=ENOENT e4_remains=ENOENT open_fds_closed=5 copyout_rollback=1 abstract_state_exact=1 authority_preserved=1\n",
+	       (unsigned long long)
+		le64toh(split_checkpoint.manifest.checkpoint_id),
+	       (unsigned long long)
+		le64toh(split_checkpoint.manifest.source_graph_epoch),
+	       (unsigned long long)
+		le64toh(split_checkpoint.manifest.restore_generation),
+	       (unsigned long long)le64toh(split_checkpoint.manifest.frontier),
+	       (unsigned long long)
+		le64toh(split_checkpoint.manifest.last_sequence),
+	       post_retire_repair_size, checkpoint_image_sha256,
+	       checkpoint_reader_prog_id, checkpoint_reader_map_id,
+	       checkpoint_writer_prog_id, checkpoint_writer_map_id);
 	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
 	       (unsigned long long)policy_g1.generation,
 	       (unsigned long long)policy_g2.generation,
@@ -3742,6 +4096,7 @@ out:
 	ebpfos_admitted_component_close(&e2_component);
 	ebpfos_package_close(admission_package);
 	free(corrupt_reader);
+	free(checkpoint_image);
 #endif
 	if (control >= 0)
 		close(control);
