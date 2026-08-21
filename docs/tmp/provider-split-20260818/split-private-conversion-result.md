@@ -81,13 +81,13 @@ Four fresh target pairs exercise the lifecycle:
    metadata at `phase=IMPORTING`, `imported=1024`, generation 2, the exact
    changed first extent, and all later keys zero; the complete writer map is
    still virgin;
-2. after a complete reader conversion and the first writer import chunk,
+2. an `mmap` request page is populated and changed to `PROT_READ`, so
+   `copy_from_user` succeeds, both target conversions reach exact Alpha, and
+   the final `copy_to_user` returns `EFAULT`;
+3. after a complete reader conversion and the first writer import chunk,
    `ECANCELED` returns with exact reader Alpha and raw writer metadata at
    `phase=IMPORTING`, `imported=1024`, the exact changed first extent, and all
-   later writer keys zero;
-3. an `mmap` request page is populated and changed to `PROT_READ`, so
-   `copy_from_user` succeeds, both target conversions reach exact Alpha, and
-   the final `copy_to_user` returns `EFAULT`; and
+   later writer keys zero; and
 4. full reader and writer conversion leaves both grants `STAGED` while their
    equivalence is inspected.
 
@@ -188,7 +188,14 @@ and raw stdout SHA-256 is
 `c855bcbb8cf58cbf39db007ab481b17e60cbd3f706b4c74c1c793300a7f9a91e`;
 stderr is empty.
 
-The complete atomic engagement and conversion records are:
+The atomic end-of-test log summaries are:
+
+These four records are emitted together only after every conversion and cleanup
+check has completed.  Their display order below (reader partial, writer partial,
+copyout rollback, final success) is not execution order; the lifecycle above is
+the actual order.  In particular, each failure summary's `graph_epoch` field is
+filled from the later final-success reply.  The records summarize already
+completed assertions and are not an event timeline.
 
 ```text
 EBPFOS_SPLIT_PRIVATE_READER_PARTIAL_PASS reader_phase=IMPORTING reader_imported=1024 reader_extent_changed=1 writer_virgin=1 grants=BURNED,BURNED source_maps_mutated=0 graph_epoch=3 graph_mutated=0 gate=BPF_OPEN reader_prog=6 reader_map=6 writer_prog=7 writer_map=7 user_closed_fds=1 ids_destroyed=4
