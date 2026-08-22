@@ -23,9 +23,16 @@ else
 fi
 printf 'int x;' | "$CLANG" -target bpf -x c -c -o /dev/null - 2>/dev/null || { echo "$CLANG does not include the BPF backend" >&2; exit 2; }
 mkdir -p "$OUT"
-for source in components/syscall/syscall.bpf.c components/syscall/test_override.bpf.c components/filesystem/filesystem.bpf.c components/filesystem/test_deny_len6.bpf.c components/memory/memory.bpf.c components/block/block.bpf.c components/driver/driver.bpf.c components/driver/lifecycle.bpf.c components/network/network.bpf.c components/scheduler/scheduler.bpf.c components/security/security.bpf.c components/object/cell_v1.bpf.c components/object/cell_v2.bpf.c components/object/cell_fault.bpf.c components/file/file_v1.bpf.c components/file/file_v2.bpf.c components/file/file_v2_fault.bpf.c components/file/file_split_v2.bpf.c components/mvp/root/executor_portal_test_provider.bpf.c; do
+for source in components/syscall/syscall.bpf.c components/syscall/test_override.bpf.c components/filesystem/filesystem.bpf.c components/filesystem/test_deny_len6.bpf.c components/memory/memory.bpf.c components/block/block.bpf.c components/driver/driver.bpf.c components/driver/lifecycle.bpf.c components/network/network.bpf.c components/scheduler/scheduler.bpf.c components/security/security.bpf.c components/object/cell_v1.bpf.c components/object/cell_v2.bpf.c components/object/cell_fault.bpf.c components/file/file_v1.bpf.c components/file/file_v2.bpf.c components/file/file_v2_fault.bpf.c components/file/file_split_v2.bpf.c; do
 	name=$(basename "$source" .bpf.c)
 	"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 -I"$ROOT/components/include" -Wall -Wextra -Werror -c "$ROOT/$source" -o "$OUT/$name.bpf.o"
+done
+for variant in 1 2; do
+	"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+		-DEBPFOS_EXECUTOR_PORTAL_PROVIDER_VARIANT="$variant" \
+		-I"$ROOT/components/include" -Wall -Wextra -Werror \
+		-c "$ROOT/components/mvp/root/executor_portal_test_provider.bpf.c" \
+		-o "$OUT/executor_portal_test_provider_v$variant.bpf.o"
 done
 "$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 	-DEBPFOS_FILE_V1_TEST_LOSSY_EXPORT=1 \
@@ -69,7 +76,8 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
 		--package "$ROOT/.build/admission/fault-test/package" \
 		--object "$EXECUTOR_ROOT_WORK/executor-root.bpf.o" \
-		--portal-provider-object "$OUT/executor_portal_test_provider.bpf.o" \
+		--portal-provider-v1-object "$OUT/executor_portal_test_provider_v1.bpf.o" \
+		--portal-provider-v2-object "$OUT/executor_portal_test_provider_v2.bpf.o" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
 		--runtime-policy-sha256 sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f \
 		--output "$EXECUTOR_ROOT_PACKAGE"
@@ -80,7 +88,8 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
 		--package "$ROOT/.build/admission/fault-test/package" \
 		--object "$EXECUTOR_ROOT_WORK/executor-root.bpf.o" \
-		--portal-provider-object "$OUT/executor_portal_test_provider.bpf.o" \
+		--portal-provider-v1-object "$OUT/executor_portal_test_provider_v1.bpf.o" \
+		--portal-provider-v2-object "$OUT/executor_portal_test_provider_v2.bpf.o" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
 		--runtime-policy-sha256 sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f \
 		--output "$EXECUTOR_ROOT_PACKAGE"
@@ -241,11 +250,18 @@ audit_file_provider "$OUT/file_v2_fault.bpf.o" syscall/ebpfos_file_v2_fault ebpf
 audit_file_provider "$OUT/file_split_v2.bpf.o" syscall/ebpfos_file_split_v2 ebpfos_file_split_v2_state
 audit_bounded_delay "$OUT/file_v2_fault.bpf.o" \
 	syscall/ebpfos_file_v2_fault 1 8192 700000
-audit_file_provider "$OUT/executor_portal_test_provider.bpf.o" \
-	syscall/ebpfos_executor_portal_test_provider \
-	ebpfos_executor_portal_test_state
-audit_bounded_delay "$OUT/executor_portal_test_provider.bpf.o" \
-	syscall/ebpfos_executor_portal_test_provider 0 40960 50000
+for variant in 1 2; do
+	audit_file_provider "$OUT/executor_portal_test_provider_v$variant.bpf.o" \
+		syscall/ebpfos_executor_portal_test_provider \
+		ebpfos_executor_portal_test_state
+	audit_bounded_delay "$OUT/executor_portal_test_provider_v$variant.bpf.o" \
+		syscall/ebpfos_executor_portal_test_provider 0 40960 50000
+done
+if cmp -s "$OUT/executor_portal_test_provider_v1.bpf.o" \
+	"$OUT/executor_portal_test_provider_v2.bpf.o"; then
+	echo "portal provider implementations must be distinct BPF ELFs" >&2
+	exit 2
+fi
 audit_file_provider "$OUT/file_lossy.bpf.o" syscall/ebpfos_file_lossy ebpfos_file_lossy_state
 if cmp -s "$OUT/file_v1.bpf.o" "$OUT/file_lossy.bpf.o"; then
 	echo "$OUT/file_lossy.bpf.o must differ from the faithful V1 provider" >&2

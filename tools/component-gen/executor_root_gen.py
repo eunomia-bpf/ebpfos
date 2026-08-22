@@ -249,8 +249,6 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
     provider = program.get("portal_provider")
     if provider:
         lines.extend((
-            '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_OBJECT "%s"' %
-            provider["object"],
             '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_SECTION "%s"' %
             provider["section"],
             '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_MAP "%s"' %
@@ -264,6 +262,16 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
             '#define EBPFOS_EXECUTOR_PORTAL_HOLD_ITERATIONS %dU' %
             provider["bounded_hold_iterations"],
         ))
+        for phase, suffix in (("portal-v1", "V1"), ("portal-v2", "V2")):
+            image = provider["images"][phase]
+            lines.extend((
+                '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_%s_OBJECT "%s"' %
+                (suffix, image["object"]),
+                '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_%s_ELF_SHA256 "%s"' %
+                (suffix, image["object_sha256"]),
+                '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_%s_LOAD_IMAGE_SHA256 "%s"' %
+                (suffix, image["load_image_sha256"]),
+            ))
     return (base[:-7] + "\n".join(lines) + "\n#endif\n").encode("ascii")
 
 
@@ -396,7 +404,7 @@ def audit_program(obj: pathlib.Path, section_name: str, map_symbol: str,
             "kfunc_btf_ids": kfuncs, "load_image_sha256": digest(image)}
 
 
-def audit_portal_provider(command: argparse.Namespace,
+def audit_portal_provider(command: argparse.Namespace, obj: pathlib.Path,
                           baseline: dict[str, Any]) -> dict[str, Any]:
     provider = {
         "name": "executor-portal-bounded-test-provider",
@@ -413,7 +421,7 @@ def audit_portal_provider(command: argparse.Namespace,
         "max_static_instructions": baseline["policy_static_instruction_limit"],
     }
     return elf_audit.audit_bpf_object(
-        command.portal_provider_object, provider, baseline["btf_context"],
+        obj, provider, baseline["btf_context"],
         command.bpftool, pathlib.Path("/"),
     )
 
@@ -691,10 +699,19 @@ def bundle(command: argparse.Namespace) -> None:
     if source_artifact is None:
         fail("portal provider source artifact is absent")
     baseline_audit = source_artifact["elf_audit"]
-    provider_audit = audit_portal_provider(command, baseline_audit)
-    if (provider_audit["maps"][0]["value_size"] != 1056 or
-            provider_audit["maps"][0]["max_entries"] != 32770):
-        fail("portal test provider has an incompatible typed state arena")
+    provider_audits = {
+        "portal-v1": audit_portal_provider(
+            command, command.portal_provider_v1_object, baseline_audit),
+        "portal-v2": audit_portal_provider(
+            command, command.portal_provider_v2_object, baseline_audit),
+    }
+    for phase, audit in provider_audits.items():
+        if (audit["maps"][0]["value_size"] != 1056 or
+                audit["maps"][0]["max_entries"] != 32770):
+            fail(f"{phase} provider has an incompatible typed state arena")
+    if (provider_audits["portal-v1"]["load_image_sha256"] ==
+            provider_audits["portal-v2"]["load_image_sha256"]):
+        fail("portal provider load images must be distinct")
     portal_maps: dict[str, tuple[bytes, bytes, str]] = {
         phase: portal_provider_map(variant)
         for phase, variant in (("portal-v1", 1), ("portal-v2", 2))
@@ -710,13 +727,23 @@ def bundle(command: argparse.Namespace) -> None:
                            else role_sets["portal-v1"][index])
             descriptor = provider_successor_descriptor(
                 base_raw, predecessor, portal_map_digest, version,
-                provider_audit,
+                provider_audits[phase],
             )
             name = f"{phase}-{spec['id']}"
             portal_descriptors[name] = descriptor
             role = descriptor_role_bytes(descriptor)
             role["role_type"] = parse_u64(spec["role_type"], spec["id"])
             role_sets[phase].append(role)
+    compatibility_fields = {
+        "role_type", "provider_type_id", "schema", "authority", "effects",
+        "call_abi_id", "context_size", "contract_digest", "prototype_digest",
+        "policy_generation", "policy_digest", "host_policy_digest",
+    }
+    for index in range(len(value["roles"])):
+        if any(role_sets["portal-v1"][index][field] !=
+               role_sets["portal-v2"][index][field]
+               for field in compatibility_fields):
+            fail("portal provider versions violate typed replacement compatibility")
     generations = {role["policy_generation"] for roles in role_sets.values() for role in roles}
     policy_digests = {role["policy_digest"] for roles in role_sets.values() for role in roles}
     if len(generations) != 1 or len(policy_digests) != 1:
@@ -730,24 +757,33 @@ def bundle(command: argparse.Namespace) -> None:
     if runtime_policy_digest != command.runtime_policy_sha256:
         fail("runtime policy digest differs from the pinned root input")
     host_digest = bytes.fromhex(runtime_policy_digest[7:])
+    v1_audit = provider_audits["portal-v1"]
     portal_provider = {
-        "object": "portal-provider.bpf.o",
-        "section": provider_audit["program"]["section"],
-        "map_symbol": provider_audit["maps"][0]["symbol"],
-        "value_size": provider_audit["maps"][0]["value_size"],
-        "max_entries": provider_audit["maps"][0]["max_entries"],
-        "object_sha256": provider_audit["elf_sha256"],
-        "load_image_sha256": provider_audit["load_image_sha256"],
+        "section": v1_audit["program"]["section"],
+        "map_symbol": v1_audit["maps"][0]["symbol"],
+        "value_size": v1_audit["maps"][0]["value_size"],
+        "max_entries": v1_audit["maps"][0]["max_entries"],
         "bounded_hold_iterations": 40960,
         "test_only_workload": True,
+        "images": {
+            phase: {
+                "implementation": ("forward-index-copy" if phase == "portal-v1"
+                                   else "reverse-index-copy"),
+                "object": f"portal-provider-{phase[-2:]}.bpf.o",
+                "object_sha256": audit["elf_sha256"],
+                "load_image_sha256": audit["load_image_sha256"],
+                "instructions": audit["program"]["instructions"],
+            }
+            for phase, audit in provider_audits.items()
+        },
         "maps": {
             phase: {
                 "prefix_file": f"maps/{phase}-provider.prefix.bin",
                 "stored_entries": 2,
                 "implicit_zero_entries": 32768,
                 "logical_canonical_bytes":
-                    provider_audit["maps"][0]["value_size"] *
-                    provider_audit["maps"][0]["max_entries"],
+                    v1_audit["maps"][0]["value_size"] *
+                    v1_audit["maps"][0]["max_entries"],
                 "map_sha256": "sha256:" + map_digest.hex(),
                 "read_data_sha256": data_digest,
             }
@@ -757,6 +793,12 @@ def bundle(command: argparse.Namespace) -> None:
     if (portal_provider["maps"]["portal-v1"]["read_data_sha256"] !=
             portal_provider["maps"]["portal-v2"]["read_data_sha256"]):
         fail("portal provider logical READ state must be preserved")
+    if any(audit["program"]["section"] != portal_provider["section"] or
+           audit["maps"][0]["symbol"] != portal_provider["map_symbol"] or
+           audit["maps"][0]["value_size"] != portal_provider["value_size"] or
+           audit["maps"][0]["max_entries"] != portal_provider["max_entries"]
+           for audit in provider_audits.values()):
+        fail("portal provider implementations differ in their typed ABI")
     kfunc_ids = {name: btf_id(command.bpftool, command.vmlinux, name) for name in (
         "bpf_ebpfos_executor_root_publish", "bpf_ebpfos_executor_root_read",
         "bpf_ebpfos_executor_root_call",
@@ -782,8 +824,10 @@ def bundle(command: argparse.Namespace) -> None:
         (stage / "maps").mkdir()
         (stage / "signatures").mkdir()
         shutil.copyfile(command.object, stage / "executor-root.bpf.o")
-        shutil.copyfile(command.portal_provider_object,
-                        stage / "portal-provider.bpf.o")
+        shutil.copyfile(command.portal_provider_v1_object,
+                        stage / "portal-provider-v1.bpf.o")
+        shutil.copyfile(command.portal_provider_v2_object,
+                        stage / "portal-provider-v2.bpf.o")
         (stage / "executor-root.generated.h").write_bytes(
             runtime_header(value, {"kfunc_btf_ids": kfunc_ids,
                                    "portal_provider": portal_provider})
@@ -876,9 +920,10 @@ def bundle(command: argparse.Namespace) -> None:
                     "caller_program": caller_program,
                     "import_callers": caller_records,
                     "portal_provider": portal_provider,
-                    "portal_provider_object": file_record(
-                        stage, stage / "portal-provider.bpf.o"
-                    ),
+                    "portal_provider_objects": {
+                        phase: file_record(stage, stage / image["object"])
+                        for phase, image in portal_provider["images"].items()
+                    },
                     "object": file_record(stage, stage / "executor-root.bpf.o"),
                     "generated_header": file_record(
                         stage, stage / "executor-root.generated.h"
@@ -932,7 +977,10 @@ def verify(command: argparse.Namespace) -> None:
                 fail(f"invalid detached signature envelope: {name}")
         manifest = load(command.output / "manifest.json")
         checked_file(command.output, manifest["object"])
-        checked_file(command.output, manifest["portal_provider_object"])
+        if set(manifest["portal_provider_objects"]) != {"portal-v1", "portal-v2"}:
+            fail("portal provider object set is incomplete")
+        for record in manifest["portal_provider_objects"].values():
+            checked_file(command.output, record)
         checked_file(command.output, manifest["generated_header"])
         for descriptor in manifest["descriptors"]:
             checked_file(command.output, descriptor["descriptor"])
@@ -959,7 +1007,9 @@ def main() -> int:
         build.add_argument("--matrix", type=pathlib.Path, required=True)
         build.add_argument("--package", type=pathlib.Path, required=True)
         build.add_argument("--object", type=pathlib.Path, required=True)
-        build.add_argument("--portal-provider-object", type=pathlib.Path,
+        build.add_argument("--portal-provider-v1-object", type=pathlib.Path,
+                           required=True)
+        build.add_argument("--portal-provider-v2-object", type=pathlib.Path,
                            required=True)
         build.add_argument("--vmlinux", type=pathlib.Path, required=True)
         build.add_argument("--bpftool", type=pathlib.Path, required=True)

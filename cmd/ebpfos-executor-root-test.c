@@ -511,6 +511,7 @@ static int portal_provider_load(int control, const char *phase,
 	struct ebpfos_component_desc_v1 descriptor;
 	struct ebpfos_ioc_admission_seal request = { .admission_fd = -1 };
 	char descriptor_path[256], object_path[256], signature_path[256];
+	const char *provider_object;
 	unsigned char *map_values = NULL;
 	void *signature = NULL, *wire = NULL;
 	size_t signature_size = 0, size = 0;
@@ -519,6 +520,14 @@ static int portal_provider_load(int control, const char *phase,
 
 	memset(component, 0, sizeof(*component));
 	component->admission_fd = component->prog_fd = component->map_fd = -1;
+	if (!strcmp(phase, "portal-v1"))
+		provider_object = EBPFOS_EXECUTOR_PORTAL_PROVIDER_V1_OBJECT;
+	else if (!strcmp(phase, "portal-v2"))
+		provider_object = EBPFOS_EXECUTOR_PORTAL_PROVIDER_V2_OBJECT;
+	else {
+		errno = EINVAL;
+		return -1;
+	}
 	if (snprintf(descriptor_path, sizeof(descriptor_path),
 		     ROOT_PATH "/descriptors/%s-%s.descriptor.bin",
 		     phase, role_id) >= (int)sizeof(descriptor_path) ||
@@ -526,7 +535,7 @@ static int portal_provider_load(int control, const char *phase,
 		     ROOT_PATH "/signatures/%s-%s.p7s", phase, role_id) >=
 		     (int)sizeof(signature_path) ||
 	    snprintf(object_path, sizeof(object_path), ROOT_PATH "/%s",
-		     EBPFOS_EXECUTOR_PORTAL_PROVIDER_OBJECT) >=
+		     provider_object) >=
 		     (int)sizeof(object_path)) {
 		errno = ENAMETOOLONG;
 		return -1;
@@ -1483,7 +1492,7 @@ int main(void)
 		return portal_failure("final-counter-invariants", EPROTO,
 				      &portal_readers, old_active_final,
 				      old_entries_final);
-	printf("EBPFOS_EXECUTOR_PORTAL_ATOMIC_PASS epoch=2->3 old_prog_id=%u new_prog_id=%u pre=%u post=%u old_active_before=%u old_active_after=%u old_active_current_after=%u retired_epoch=%llu old_entries_before=%llu old_entries_at_publication=%llu old_entries_after=%llu old_active_final=%u old_entries_drained=%llu old_entries_final=%llu old_entry_delta=0 old_reentry=0 old_after_publish=%u old_map_rehashes=%llu target_map_rehashes_before=%llu target_map_rehashes_after=%llu diagnostic_only=1 mixed=%u errors=%u typed_payload_sha256=%s identity=INSTANCE_REPLACEMENT load_image=SAME provider_workload=CANONICAL_BPF_BOUNDED hold_iterations=%u topology=publisher-cpu0,workers-cpu1-3 affinity=PINNED cpus=4 evidence=POST_PUBLICATION_RETIREMENT_FENCE_AND_MONOTONIC_ENTRY_COUNTERS\n",
+	printf("EBPFOS_EXECUTOR_PORTAL_ATOMIC_PASS epoch=2->3 old_prog_id=%u new_prog_id=%u pre=%u post=%u old_active_before=%u old_active_after=%u old_active_current_after=%u retired_epoch=%llu old_entries_before=%llu old_entries_at_publication=%llu old_entries_after=%llu old_active_final=%u old_entries_drained=%llu old_entries_final=%llu old_entry_delta=0 old_reentry=0 old_after_publish=%u old_map_rehashes=%llu target_map_rehashes_before=%llu target_map_rehashes_after=%llu diagnostic_only=1 mixed=%u errors=%u typed_payload_sha256=%s identity=CODE_REPLACEMENT load_image=DIFFERENT old_load_image_sha256=%s new_load_image_sha256=%s state_equivalence=ALPHA_READ_EXACT provider_workload=CANONICAL_BPF_BOUNDED hold_iterations=%u topology=publisher-cpu0,workers-cpu1-3 affinity=PINNED cpus=4 evidence=POST_PUBLICATION_RETIREMENT_FENCE_AND_MONOTONIC_ENTRY_COUNTERS\n",
 	       target[0].prog_id, portal_target[0].prog_id,
 	       atomic_load(&portal_readers.pre), atomic_load(&portal_readers.post),
 	       old_active_before, old_active_after, old_active_current_after,
@@ -1499,6 +1508,8 @@ int main(void)
 	       (unsigned long long)target_map_rehashes_after,
 	       atomic_load(&portal_readers.mixed), atomic_load(&portal_readers.errors),
 	       EBPFOS_EXECUTOR_PORTAL_READ_DATA_SHA256,
+	       EBPFOS_EXECUTOR_PORTAL_PROVIDER_V1_LOAD_IMAGE_SHA256,
+	       EBPFOS_EXECUTOR_PORTAL_PROVIDER_V2_LOAD_IMAGE_SHA256,
 	       EBPFOS_EXECUTOR_PORTAL_HOLD_ITERATIONS);
 	{
 		uint32_t old_ids[4] = { target[0].prog_id, target[0].map_id,

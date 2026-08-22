@@ -6,6 +6,13 @@
 #define __type(_name, _value) typeof(_value) *_name
 #define __always_inline inline __attribute__((always_inline))
 #define EBPFOS_EXECUTOR_PORTAL_HOLD_ITERATIONS 40960U
+#ifndef EBPFOS_EXECUTOR_PORTAL_PROVIDER_VARIANT
+#error "the portal provider implementation variant must be selected"
+#endif
+#if EBPFOS_EXECUTOR_PORTAL_PROVIDER_VARIANT != 1 && \
+	EBPFOS_EXECUTOR_PORTAL_PROVIDER_VARIANT != 2
+#error "unsupported portal provider implementation variant"
+#endif
 
 struct {
 	__uint(type, BPF_MAP_TYPE_ARRAY);
@@ -72,8 +79,15 @@ int ebpfos_executor_portal_test_provider(struct ebpfos_file_bpf_ctx *ctx)
 	if (portal_hold(ctx, extent))
 		return EBPFOS_CALL_FAULT(5);
 #pragma clang loop unroll(disable)
-	for (step = 0; step < EBPFOS_FILE_BPF_DATA_SIZE; step++)
+	for (step = 0; step < EBPFOS_FILE_BPF_DATA_SIZE; step++) {
+#if EBPFOS_EXECUTOR_PORTAL_PROVIDER_VARIANT == 1
 		ctx->data[step] = extent->extent.bytes[step];
+#else
+		__u32 reverse = EBPFOS_FILE_BPF_DATA_SIZE - 1U - step;
+
+		ctx->data[reverse] = extent->extent.bytes[reverse];
+#endif
+	}
 	ctx->result = EBPFOS_FILE_BPF_DATA_SIZE;
 	ctx->result_offset = EBPFOS_FILE_BPF_DATA_SIZE;
 	ctx->result_visible_size = EBPFOS_FILE_BPF_DATA_SIZE;
