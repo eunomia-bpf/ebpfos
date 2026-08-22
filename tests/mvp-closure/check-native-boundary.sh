@@ -30,12 +30,15 @@ if [ "$binding_sites" != "$expected_sites" ]; then
 	exit 1
 fi
 
-# The only executor-root kfuncs are generic publish/read. The current CR3
-# KOperation implementation remains experimental operation-specific debt; it
-# is hashed here for provenance, not certified as the final generic substrate.
+# The executor-root surface is limited to generic bundle publish/read and a
+# sleepable synchronous call portal.  The portal is not an IRQ/atomic executor.
+# The current CR3 KOperation implementation remains experimental
+# operation-specific debt; it is hashed here for provenance, not certified as
+# the final generic substrate.
 kfuncs=$(rg -o '^__bpf_kfunc int bpf_ebpfos_[a-z0-9_]+' \
 	"$root/kernel/kernel/ebpfos" --glob '*.c' | sed 's/.*://' | LC_ALL=C sort)
-expected_kfuncs=$(printf '%s\n%s\n' \
+expected_kfuncs=$(printf '%s\n%s\n%s\n' \
+	'__bpf_kfunc int bpf_ebpfos_executor_root_call' \
 	'__bpf_kfunc int bpf_ebpfos_executor_root_publish' \
 	'__bpf_kfunc int bpf_ebpfos_executor_root_read' | LC_ALL=C sort)
 if [ "$kfuncs" != "$expected_kfuncs" ]; then
@@ -47,5 +50,5 @@ fi
 executor_sha=$(sha256sum "$executor" | cut -d ' ' -f 1)
 koperation_spec_sha=$(sha256sum \
 	"$root/kernel/kernel/ebpfos/koperation-operations.json" | cut -d ' ' -f 1)
-printf 'MVP_NATIVE_BOUNDARY_PASS root_kfuncs=2 binding_native_calls=0 role_specific_calls=0 koperation_status=OPERATION_SPECIFIC_DEBT executor_sha256=sha256:%s koperation_spec_sha256=sha256:%s\n' \
+printf 'MVP_NATIVE_BOUNDARY_PASS root_kfuncs=3 sleepable_portal=1 atomic_portal=0 binding_native_calls=0 role_specific_calls=0 koperation_status=OPERATION_SPECIFIC_DEBT executor_sha256=sha256:%s koperation_spec_sha256=sha256:%s\n' \
 	"$executor_sha" "$koperation_spec_sha"

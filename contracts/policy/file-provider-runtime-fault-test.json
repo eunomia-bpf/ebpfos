@@ -38,10 +38,10 @@
     "max_static_insns": 4096,
     "max_verified_insns": 1000000,
     "max_stack_depth": 512,
-    "max_context_size": 1152,
+    "max_context_size": 1216,
     "max_resources": 1,
     "max_map_bytes": 34605120,
-    "max_call_bytes": 1024
+    "max_call_bytes": 1216
   },
   "kernel_abi_sha256": "sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
   "native_bootstrap": {

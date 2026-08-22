@@ -23,7 +23,7 @@ else
 fi
 printf 'int x;' | "$CLANG" -target bpf -x c -c -o /dev/null - 2>/dev/null || { echo "$CLANG does not include the BPF backend" >&2; exit 2; }
 mkdir -p "$OUT"
-for source in components/syscall/syscall.bpf.c components/syscall/test_override.bpf.c components/filesystem/filesystem.bpf.c components/filesystem/test_deny_len6.bpf.c components/memory/memory.bpf.c components/block/block.bpf.c components/driver/driver.bpf.c components/driver/lifecycle.bpf.c components/network/network.bpf.c components/scheduler/scheduler.bpf.c components/security/security.bpf.c components/object/cell_v1.bpf.c components/object/cell_v2.bpf.c components/object/cell_fault.bpf.c components/file/file_v1.bpf.c components/file/file_v2.bpf.c components/file/file_v2_fault.bpf.c components/file/file_split_v2.bpf.c; do
+for source in components/syscall/syscall.bpf.c components/syscall/test_override.bpf.c components/filesystem/filesystem.bpf.c components/filesystem/test_deny_len6.bpf.c components/memory/memory.bpf.c components/block/block.bpf.c components/driver/driver.bpf.c components/driver/lifecycle.bpf.c components/network/network.bpf.c components/scheduler/scheduler.bpf.c components/security/security.bpf.c components/object/cell_v1.bpf.c components/object/cell_v2.bpf.c components/object/cell_fault.bpf.c components/file/file_v1.bpf.c components/file/file_v2.bpf.c components/file/file_v2_fault.bpf.c components/file/file_split_v2.bpf.c components/mvp/root/executor_portal_test_provider.bpf.c; do
 	name=$(basename "$source" .bpf.c)
 	"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 -I"$ROOT/components/include" -Wall -Wextra -Werror -c "$ROOT/$source" -o "$OUT/$name.bpf.o"
 done
@@ -69,8 +69,9 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
 		--package "$ROOT/.build/admission/fault-test/package" \
 		--object "$EXECUTOR_ROOT_WORK/executor-root.bpf.o" \
+		--portal-provider-object "$OUT/executor_portal_test_provider.bpf.o" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
-		--runtime-policy-sha256 sha256:40f6ac8b59bd88041a6cb945cfd2fccf47c33c14462bc14793be00e9e3f7a494 \
+		--runtime-policy-sha256 sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f \
 		--output "$EXECUTOR_ROOT_PACKAGE"
 	"$ROOT/scripts/sign-executor-root-bundle.sh" \
 		"$ROOT/.build/admission/fault-test" "$EXECUTOR_ROOT_PACKAGE"
@@ -79,8 +80,9 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
 		--package "$ROOT/.build/admission/fault-test/package" \
 		--object "$EXECUTOR_ROOT_WORK/executor-root.bpf.o" \
+		--portal-provider-object "$OUT/executor_portal_test_provider.bpf.o" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
-		--runtime-policy-sha256 sha256:40f6ac8b59bd88041a6cb945cfd2fccf47c33c14462bc14793be00e9e3f7a494 \
+		--runtime-policy-sha256 sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f \
 		--output "$EXECUTOR_ROOT_PACKAGE"
 fi
 
@@ -149,32 +151,45 @@ fi
 printf '%s\n' "audited $provider_object: target=bpf section=$provider_section instructions=$provider_insns relocations=$provider_relocs helper_calls=$provider_lookups"
 }
 
-audit_fault_delay()
+audit_bounded_delay()
 {
 	fault_object=$1
 	fault_section=$2
-	fault_iterations=8192
-	fault_verifier_reserve=700000
+	expected_markers=$3
+	fault_iterations=$4
+	fault_verifier_reserve=$5
 	fault_verifier_limit=1000000
+	fault_bound=$(printf '0x%x' "$fault_iterations")
 	fault_disasm=$("$LLVM_OBJDUMP" --no-show-raw-insn \
 		--section="$fault_section" -d "$fault_object")
 
 	fault_markers=$(printf '%s\n' "$fault_disasm" |
 		awk '/xchg_64\(.* \+ 0x68,/ { count++ } END { print count + 0 }')
-	test "$fault_markers" -eq 1 || {
-		echo "$fault_object must publish exactly one aligned forensic marker" >&2
+	test "$fault_markers" -eq "$expected_markers" || {
+		echo "$fault_object has the wrong aligned forensic marker count" >&2
 		exit 2
 	}
 	fault_loop_branches=$(printf '%s\n' "$fault_disasm" |
-		awk '$0 ~ /!= 0x2000 goto -0x[0-9a-f]+/ { count++ } END { print count + 0 }')
+		awk -v bound="$fault_bound" '
+			index($0, "!= " bound " goto -0x") { count++ }
+			END { print count + 0 }
+		')
 	test "$fault_loop_branches" -eq 1 || {
-		echo "$fault_object must retain one 8192-iteration delay back edge" >&2
+		echo "$fault_object must retain one $fault_iterations-iteration delay back edge" >&2
 		exit 2
 	}
 	fault_branch_pc=$(printf '%s\n' "$fault_disasm" |
-		awk '$0 ~ /!= 0x2000 goto -0x[0-9a-f]+/ { sub(":", "", $1); print $1 }')
+		awk -v bound="$fault_bound" '
+			index($0, "!= " bound " goto -0x") {
+				sub(":", "", $1); print $1
+			}
+		')
 	fault_back_offset=$(printf '%s\n' "$fault_disasm" |
-		awk '$0 ~ /!= 0x2000 goto -0x[0-9a-f]+/ { sub("-", "", $7); print $7 }')
+		awk -v bound="$fault_bound" '
+			index($0, "!= " bound " goto -0x") {
+				sub("-", "", $7); print $7
+			}
+		')
 	case "$fault_branch_pc:$fault_back_offset" in
 		*[!0-9:xa-f]*|:*|*:) echo "$fault_object has an unparseable delay back edge" >&2; exit 2 ;;
 	esac
@@ -224,7 +239,13 @@ audit_file_provider "$OUT/file_v1.bpf.o" syscall/ebpfos_file_v1 ebpfos_file_v1_s
 audit_file_provider "$OUT/file_v2.bpf.o" syscall/ebpfos_file_v2 ebpfos_file_v2_state
 audit_file_provider "$OUT/file_v2_fault.bpf.o" syscall/ebpfos_file_v2_fault ebpfos_file_v2_fault_state
 audit_file_provider "$OUT/file_split_v2.bpf.o" syscall/ebpfos_file_split_v2 ebpfos_file_split_v2_state
-audit_fault_delay "$OUT/file_v2_fault.bpf.o" syscall/ebpfos_file_v2_fault
+audit_bounded_delay "$OUT/file_v2_fault.bpf.o" \
+	syscall/ebpfos_file_v2_fault 1 8192 700000
+audit_file_provider "$OUT/executor_portal_test_provider.bpf.o" \
+	syscall/ebpfos_executor_portal_test_provider \
+	ebpfos_executor_portal_test_state
+audit_bounded_delay "$OUT/executor_portal_test_provider.bpf.o" \
+	syscall/ebpfos_executor_portal_test_provider 0 40960 50000
 audit_file_provider "$OUT/file_lossy.bpf.o" syscall/ebpfos_file_lossy ebpfos_file_lossy_state
 if cmp -s "$OUT/file_v1.bpf.o" "$OUT/file_lossy.bpf.o"; then
 	echo "$OUT/file_lossy.bpf.o must differ from the faithful V1 provider" >&2

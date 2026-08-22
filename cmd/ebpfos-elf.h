@@ -23,11 +23,15 @@ struct ebpfos_program_load_opts {
 	size_t kfunc_count;
 };
 
+/* Compute the one bounded verifier-log retry allocation. */
+int ebpfos_verifier_log_retry_size(uint32_t true_size, size_t current_size,
+				    size_t *retry_size);
+
 /*
  * Load one ELF program section.  The deliberately narrow relocation path
- * accepts references to at most one caller-created map and a finite exact set
- * of caller-resolved vmlinux kfunc identities. Every program relocation must
- * be one of those declared identities.
+ * accepts references to one caller-created map identity and a finite exact set
+ * of caller-resolved vmlinux kfunc identities. A program may reference that
+ * same map more than once; every relocation must name one declared identity.
  */
 int ebpfos_load_program(const char *path, const char *section,
 			const struct ebpfos_program_load_opts *opts);

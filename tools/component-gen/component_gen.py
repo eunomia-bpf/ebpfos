@@ -2716,10 +2716,10 @@ def validate_runtime_admission_policy(
             _fail(f"runtime_policy.ceilings.{name}", f"must fit u{bits}")
     if ceilings["max_resources"] != admission_wire.MAX_RESOURCES:
         _fail("runtime_policy.ceilings.max_resources", "wire v1 requires exactly one")
-    if ceilings["max_context_size"] != contract["abi"]["context"]["size"]:
+    if ceilings["max_context_size"] < contract["abi"]["context"]["size"]:
         _fail(
             "runtime_policy.ceilings.max_context_size",
-            "must equal the trusted ABI context size",
+            "must cover the trusted ABI context size",
         )
 
     expected_kernel_abi = kernel_abi_hash(contract)

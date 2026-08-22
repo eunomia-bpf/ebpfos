@@ -393,6 +393,20 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		result_finish failed "$code" "signed executor-root source marker absent"
 		exit 1
 	fi
+	if ! grep -q 'EBPFOS_EXECUTOR_PORTAL_AUTH_PASS caller=SEALED import_cache=IMMUTABLE_COPY external_update=EPERM bpf_map_mutation=VERIFIER_DENIED caller_read=DENIED caller_publish=DENIED provider_recursion=VERIFIER_REJECTED missing_role=ENOENT stale_epoch=ESTALE' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_EXECUTOR_PORTAL_TYPE_PASS abi=REJECT context=REJECT schema=REJECT contract=REJECT typed_output=NOT_YET_PROVEN status=SEPARATE' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_EXECUTOR_PORTAL_LOAD_REJECT_PASS helper_mutation_errno=EACCES repeated_map_relocations=ACCEPTED direct_store_errno=EACCES atomic_store_errno=EACCES unknown_map_errno=ENOEXEC provider_recursion_errno=EACCES verifier_log=REQUIRED' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_EXECUTOR_PORTAL_TYPED_PASS epoch=2 prog_id=[1-9][0-9]* result=1024 visible_size=1024 payload_sha256=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_EXECUTOR_PORTAL_METHOD_PASS sealed_method=READ requested_op=WRITE errno=EACCES engagement=0 map_digest=UNCHANGED valid_read=PASS' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_EXECUTOR_PORTAL_ROLLBACK_PASS epoch=2 provider=v1 grants=BURNED candidate_ids=RETIRED typed_read=UNCHANGED' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_EXECUTOR_PORTAL_ATOMIC_PASS epoch=2->3 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* pre=[1-9][0-9]* post=[1-9][0-9]* old_active_before=[1-9][0-9]* old_active_after=[1-9][0-9]* old_active_current_after=[0-9]+ retired_epoch=3 old_entries_before=[1-9][0-9]* old_entries_at_publication=[1-9][0-9]* old_entries_after=[1-9][0-9]* old_active_final=0 old_entries_drained=[1-9][0-9]* old_entries_final=[1-9][0-9]* old_entry_delta=0 old_reentry=0 old_after_publish=[0-9]+ old_map_rehashes=0 target_map_rehashes_before=0 target_map_rehashes_after=0 diagnostic_only=1 mixed=0 errors=0 typed_payload_sha256=sha256:[0-9a-f]{64} identity=INSTANCE_REPLACEMENT load_image=SAME provider_workload=CANONICAL_BPF_BOUNDED hold_iterations=40960 topology=publisher-cpu0,workers-cpu1-3 affinity=PINNED cpus=4 evidence=POST_PUBLICATION_RETIREMENT_FENCE_AND_MONOTONIC_ENTRY_COUNTERS' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_EXECUTOR_PORTAL_LIFETIME_PASS old_active=DRAINED old_reentry=0 old_instance=RETIRED after_callers=STOPPED active_instance=HELD_BY_ROOT' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'eBPFOS meta-component manifests are immutable after admission' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'eBPFOS meta-component manifest map values are verifier read-only' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'eBPFOS provider programs cannot call kernel functions' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "executor-root synchronous portal marker absent"
+		exit 1
+	fi
 	if ! grep -q 'EBPFOS_EXECUTOR_ROOT_REJECT_PASS case=partial-relabel-stale grants=FRESH' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q 'EBPFOS_EXECUTOR_ROOT_REJECT_PASS case=authority-amplification' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "executor-root rejection marker absent"
@@ -407,7 +421,7 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		exit 1
 	fi
 	if ! grep -q 'EBPFOS_EXECUTOR_ROOT_LIFETIME_PASS old=RETIRED active=HELD_BY_ROOT' "$RESULT_DIR/stdout.log" ||
-	   ! grep -q 'EBPFOS_EXECUTOR_ROOT_BOUNDARY roles_closed=0 hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE admission=SIGNED' "$RESULT_DIR/stdout.log"; then
+	   ! grep -q 'EBPFOS_EXECUTOR_ROOT_BOUNDARY roles_closed=0 hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE admission=SIGNED portal_context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "executor-root lifetime/boundary marker absent"
 		exit 1
 	fi

@@ -22,11 +22,23 @@ import elf_audit
 MAX_ROLES = 64
 MANIFEST_ROLE_SIZE = 96
 MANIFEST_SIZE = 6200
+IMPORT_MAX = 64
+IMPORT_ENTRY_SIZE = 160
+IMPORT_MANIFEST_SIZE = 10304
+IMPORT_CALL_HEADER_SIZE = 56
+FILE_CONTEXT_SIZE = 1152
+IMPORT_TEST_CONTEXT_SIZE = 8 + IMPORT_CALL_HEADER_SIZE + FILE_CONTEXT_SIZE
 ABI_ID = 0x4558524F4F540001
 MANIFEST_SCHEMA = 0x4558524D414E0001
 PUBLISHER_TYPE = 0x4558525055420001
+IMPORT_ABI_ID = 0x4558494D504F0001
+IMPORT_SCHEMA = 0x4558494D414E0001
+IMPORT_CALL_ABI_ID = 0x4542504646494C45
+IMPORT_CALLER_TYPE = 0x4558494D50430001
+IMPORT_METHOD_READ = 0x52454144
 DOMAIN = 2
 USE = 10
+CALLER_USE = 11
 PROFILE = 2
 PUBLISH_BIT = 1 << 63
 META_FLAGS = admission_wire.BPF_F_SLEEPABLE | (1 << 9)
@@ -138,9 +150,18 @@ def generated_header(value: dict[str, Any]) -> bytes:
 #define EBPFOS_EXECUTOR_ROOT_REQUEST_SIZE %dU
 #define EBPFOS_EXECUTOR_ROOT_SNAPSHOT_SIZE %dU
 #define EBPFOS_EXECUTOR_ROOT_CONTEXT_SIZE %dU
+#define EBPFOS_EXECUTOR_ROOT_OBJECT_ID %sULL
 #define EBPFOS_EXECUTOR_ROOT_ACTION_PUBLISH 1U
 #define EBPFOS_EXECUTOR_ROOT_ACTION_READ 2U
 #define EBPFOS_EXECUTOR_ROOT_F_TEST_FAIL_AFTER_STAGE 1U
+#define EBPFOS_EXECUTOR_IMPORT_MANIFEST_VERSION 1U
+#define EBPFOS_EXECUTOR_IMPORT_MANIFEST_SIZE 10304U
+#define EBPFOS_EXECUTOR_IMPORT_ACTION_CALL 1U
+#define EBPFOS_EXECUTOR_IMPORT_ACTION_READ 2U
+#define EBPFOS_EXECUTOR_IMPORT_ACTION_PUBLISH 3U
+#define EBPFOS_EXECUTOR_IMPORT_ACTION_MUTATE_CALL 4U
+#define EBPFOS_EXECUTOR_CALL_F_EXPECT_EPOCH 1U
+#define EBPFOS_EXECUTOR_PORTAL_METHOD_READ 0x52454144U
 struct ebpfos_executor_root_manifest_role {
 \t__u64 role_type; __u64 provider_type_id; __u64 schema; __u64 authority;
 \t__u8 content_digest[32]; __u8 contract_digest[32];
@@ -167,13 +188,42 @@ struct ebpfos_executor_root_snapshot {
 \t__u32 publisher_prog_id; __u32 role_count; __u8 publisher_digest[32];
 \tstruct ebpfos_executor_root_role_snapshot roles[%d];
 };
+struct ebpfos_executor_import {
+\t__u64 object_id; __u64 role_type; __u64 provider_type_id; __u64 runtime_schema;
+\t__u64 authority_ceiling; __u64 effect_ceiling; __u64 call_abi_id;
+\t__u32 context_size; __u32 flags; __u32 method_id;
+\t__u32 discriminator_offset; __u32 discriminator_size; __u32 reserved;
+\t__u64 discriminator_value; __u64 discriminator_mask;
+\t__u8 contract_digest[32];
+\t__u8 prototype_digest[32];
+};
+struct ebpfos_executor_import_manifest {
+\t__u32 version; __u32 import_count; __u32 flags; __u32 reserved;
+\t__u64 authority_ceiling; __u64 effect_ceiling; __u8 provenance_digest[32];
+\tstruct ebpfos_executor_import imports[64];
+};
+struct ebpfos_executor_portal_call {
+\t__u32 version; __u32 flags; __u64 object_id; __u64 role_type;
+\t__u64 expected_epoch; __u64 observed_epoch; __u32 provider_prog_id;
+\t__u32 provider_status; __u32 context_size; __u32 method_id;
+\tstruct ebpfos_file_bpf_ctx context;
+};
+struct ebpfos_executor_import_test_ctx {
+\t__u32 action; __u32 reserved;
+\tunion {
+\t\tstruct ebpfos_executor_portal_call portal;
+\t\tstruct ebpfos_executor_root_snapshot snapshot;
+\t\tstruct ebpfos_executor_root_request request;
+\t};
+};
 struct ebpfos_executor_root_call {
 \t__u32 action; __u32 reserved;
 \tstruct ebpfos_executor_root_request request;
 \tstruct ebpfos_executor_root_snapshot snapshot;
 };
 #endif
-""" % (count, request_size, snapshot_size, context_size, count, count)).encode("ascii")
+""" % (count, request_size, snapshot_size, context_size, value["object_id"],
+       count, count)).encode("ascii")
 
 
 def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
@@ -181,16 +231,39 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
     if not base.endswith("#endif\n"):
         fail("generated header terminator drift")
     lines = [
-        f"#define EBPFOS_EXECUTOR_ROOT_OBJECT_ID {value['object_id']}ULL",
         "#define EBPFOS_EXECUTOR_ROOT_PUBLISH_KFUNC_BTF_ID %dU" %
         program["kfunc_btf_ids"]["bpf_ebpfos_executor_root_publish"],
         "#define EBPFOS_EXECUTOR_ROOT_READ_KFUNC_BTF_ID %dU" %
         program["kfunc_btf_ids"]["bpf_ebpfos_executor_root_read"],
+        "#define EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID %dU" %
+        program["kfunc_btf_ids"]["bpf_ebpfos_executor_root_call"],
     ]
     for index, role in enumerate(value["roles"]):
         lines.append(
             f"#define EBPFOS_EXECUTOR_ROOT_ROLE_{index} {role['role_type']}ULL"
         )
+        lines.append(
+            '#define EBPFOS_EXECUTOR_PORTAL_ROLE_%d_ID "%s"' %
+            (index, role["id"])
+        )
+    provider = program.get("portal_provider")
+    if provider:
+        lines.extend((
+            '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_OBJECT "%s"' %
+            provider["object"],
+            '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_SECTION "%s"' %
+            provider["section"],
+            '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_MAP "%s"' %
+            provider["map_symbol"],
+            '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_VALUE_SIZE %dU' %
+            provider["value_size"],
+            '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_MAX_ENTRIES %dU' %
+            provider["max_entries"],
+            '#define EBPFOS_EXECUTOR_PORTAL_READ_DATA_SHA256 "%s"' %
+            provider["maps"]["portal-v1"]["read_data_sha256"],
+            '#define EBPFOS_EXECUTOR_PORTAL_HOLD_ITERATIONS %dU' %
+            provider["bounded_hold_iterations"],
+        ))
     return (base[:-7] + "\n".join(lines) + "\n#endif\n").encode("ascii")
 
 
@@ -223,12 +296,61 @@ def descriptor_role(package: pathlib.Path, record: dict[str, Any]) -> dict[str, 
         "provider_type_id": u64("provider_type_id"),
         "schema": u64("runtime_schema_u64"),
         "authority": u64("capability_mask"),
+        "effects": u64("effect_mask"),
+        "call_abi_id": u64("abi_id"),
+        "context_size": struct.unpack_from(
+            "<I", raw, admission_wire.DESCRIPTOR_OFFSETS["context_size"]
+        )[0],
         "content_digest": bytes.fromhex(declared[7:]),
         "contract_digest": raw[admission_wire.DESCRIPTOR_OFFSETS["contract_sha256"]:
                                admission_wire.DESCRIPTOR_OFFSETS["contract_sha256"] + 32],
+        "prototype_digest": raw[
+            admission_wire.DESCRIPTOR_OFFSETS["interface_sha256"]:
+            admission_wire.DESCRIPTOR_OFFSETS["interface_sha256"] + 32
+        ],
         "policy_generation": u64("policy_generation"),
         "policy_digest": raw[admission_wire.DESCRIPTOR_OFFSETS["policy_record_digest"]:
                              admission_wire.DESCRIPTOR_OFFSETS["policy_record_digest"] + 32],
+        "host_policy_digest": raw[
+            admission_wire.DESCRIPTOR_OFFSETS["host_policy_sha256"]:
+            admission_wire.DESCRIPTOR_OFFSETS["host_policy_sha256"] + 32
+        ],
+    }
+
+
+def descriptor_role_bytes(raw: bytes) -> dict[str, Any]:
+    admission_wire.validate_component_descriptor(raw)
+    def u64(name: str) -> int:
+        return struct.unpack_from("<Q", raw, admission_wire.DESCRIPTOR_OFFSETS[name])[0]
+    return {
+        "provider_type_id": u64("provider_type_id"),
+        "schema": u64("runtime_schema_u64"),
+        "authority": u64("capability_mask"),
+        "effects": u64("effect_mask"),
+        "call_abi_id": u64("abi_id"),
+        "context_size": struct.unpack_from(
+            "<I", raw, admission_wire.DESCRIPTOR_OFFSETS["context_size"]
+        )[0],
+        "content_digest": bytes.fromhex(
+            admission_wire.content_digest(raw)[7:]
+        ),
+        "contract_digest": raw[
+            admission_wire.DESCRIPTOR_OFFSETS["contract_sha256"]:
+            admission_wire.DESCRIPTOR_OFFSETS["contract_sha256"] + 32
+        ],
+        "prototype_digest": raw[
+            admission_wire.DESCRIPTOR_OFFSETS["interface_sha256"]:
+            admission_wire.DESCRIPTOR_OFFSETS["interface_sha256"] + 32
+        ],
+        "policy_generation": u64("policy_generation"),
+        "policy_digest": raw[
+            admission_wire.DESCRIPTOR_OFFSETS["policy_record_digest"]:
+            admission_wire.DESCRIPTOR_OFFSETS["policy_record_digest"] + 32
+        ],
+        "host_policy_digest": raw[
+            admission_wire.DESCRIPTOR_OFFSETS["host_policy_sha256"]:
+            admission_wire.DESCRIPTOR_OFFSETS["host_policy_sha256"] + 32
+        ],
     }
 
 
@@ -274,6 +396,28 @@ def audit_program(obj: pathlib.Path, section_name: str, map_symbol: str,
             "kfunc_btf_ids": kfuncs, "load_image_sha256": digest(image)}
 
 
+def audit_portal_provider(command: argparse.Namespace,
+                          baseline: dict[str, Any]) -> dict[str, Any]:
+    provider = {
+        "name": "executor-portal-bounded-test-provider",
+        "program": {
+            "section": "syscall/ebpfos_executor_portal_test_provider",
+            "symbol": "ebpfos_executor_portal_test_provider",
+        },
+        "maps": [{
+            **baseline["maps"][0],
+            "symbol": "ebpfos_executor_portal_test_state",
+        }],
+        "allowed_helpers": baseline["helpers"],
+        "derived_effects": baseline["derived_effects"],
+        "max_static_instructions": baseline["policy_static_instruction_limit"],
+    }
+    return elf_audit.audit_bpf_object(
+        command.portal_provider_object, provider, baseline["btf_context"],
+        command.bpftool, pathlib.Path("/"),
+    )
+
+
 def manifest_bytes(value: dict[str, Any], roles: list[dict[str, Any]]) -> bytes:
     result = bytearray(MANIFEST_SIZE)
     authority = 0
@@ -288,6 +432,68 @@ def manifest_bytes(value: dict[str, Any], roles: list[dict[str, Any]]) -> bytes:
     struct.pack_into("<Q", result, 16, authority)
     result[-32:] = bytes.fromhex(value["platform_sha256"][7:])
     return bytes(result)
+
+
+def portal_provider_map(variant: int) -> tuple[bytes, bytes, str]:
+    value_size = 1056
+    max_entries = 32770
+    visible = 1024
+    if variant not in (1, 2):
+        fail("portal provider variant is unsupported")
+    data = bytes(index & 0xff for index in range(visible))
+    checksum = 0xcbf29ce484222325
+    for byte in data:
+        checksum = ((checksum ^ byte) * 0x100000001b3) & ((1 << 64) - 1)
+    metadata = bytearray(value_size)
+    struct.pack_into(
+        "<QQQQQQQQ", metadata, 0, 0x32564F5346504245,
+        0xEEE4A07CB179AEE4, variant, variant, 2,
+        visible, visible, visible,
+    )
+    extent = bytearray(value_size)
+    struct.pack_into("<QQQII", extent, 0, 0, checksum, 1, visible, 1)
+    extent[32:32 + visible] = data
+    image_hash = hashlib.sha256()
+    image_hash.update(metadata)
+    image_hash.update(extent)
+    zero = bytes(value_size)
+    for _ in range(max_entries - 2):
+        image_hash.update(zero)
+    return bytes(metadata + extent), image_hash.digest(), digest(data)
+
+
+def provider_successor_descriptor(base: bytes, predecessor: dict[str, Any],
+                                  map_digest: bytes, version: int,
+                                  program: dict[str, Any]) -> bytes:
+    descriptor = bytearray(base)
+    struct.pack_into("<Q", descriptor,
+                     admission_wire.DESCRIPTOR_OFFSETS["component_version"],
+                     version)
+    struct.pack_into(
+        "<Q", descriptor,
+        admission_wire.DESCRIPTOR_OFFSETS["predecessor_policy_generation"],
+        predecessor["policy_generation"],
+    )
+    offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_policy_digest"]
+    descriptor[offset:offset + 32] = predecessor["policy_digest"]
+    offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
+    descriptor[offset:offset + 32] = predecessor["content_digest"]
+    offset = admission_wire.DESCRIPTOR_OFFSETS["initial_map_sha256"]
+    descriptor[offset:offset + 32] = map_digest
+    offset = admission_wire.DESCRIPTOR_OFFSETS["attested_elf_sha256"]
+    descriptor[offset:offset + 32] = bytes.fromhex(program["elf_sha256"][7:])
+    offset = admission_wire.DESCRIPTOR_OFFSETS["load_image_sha256"]
+    descriptor[offset:offset + 32] = bytes.fromhex(
+        program["load_image_sha256"][7:]
+    )
+    struct.pack_into(
+        "<I", descriptor,
+        admission_wire.DESCRIPTOR_OFFSETS["exact_insn_count"],
+        program["program"]["instructions"],
+    )
+    result = bytes(descriptor)
+    admission_wire.validate_component_descriptor(result)
+    return result
 
 
 def make_descriptor(host_digest: bytes, program: dict[str, Any],
@@ -327,10 +533,138 @@ def make_descriptor(host_digest: bytes, program: dict[str, Any],
     return admission_wire.pack_component_descriptor(fields)
 
 
+def import_manifest_bytes(value: dict[str, Any], role: dict[str, Any],
+                          mutation: str | None = None) -> bytes:
+    entry = dict(role)
+    if mutation == "abi":
+        entry["call_abi_id"] ^= 1
+    elif mutation == "context":
+        entry["context_size"] -= 8
+    elif mutation == "schema":
+        entry["schema"] ^= 1
+    elif mutation == "contract":
+        entry["contract_digest"] = bytes([entry["contract_digest"][0] ^ 1]) + \
+            entry["contract_digest"][1:]
+    elif mutation is not None:
+        fail(f"unknown import-manifest mutation: {mutation}")
+    result = bytearray(IMPORT_MANIFEST_SIZE)
+    provenance = hashlib.sha256(
+        b"eBPFOS-executor-import-manifest-v1\0" +
+        bytes.fromhex(value["platform_sha256"][7:])
+    ).digest()
+    struct.pack_into("<IIIIQQ", result, 0, 1, 1, 0, 0,
+                     entry["authority"], entry["effects"])
+    result[32:64] = provenance
+    struct.pack_into(
+        "<QQQQQQQII", result, 64, value["object_id_u64"],
+        entry["role_type"], entry["provider_type_id"], entry["schema"],
+        entry["authority"], entry["effects"], entry["call_abi_id"],
+        entry["context_size"], 0,
+    )
+    struct.pack_into("<IIIIQQ", result, 128, IMPORT_METHOD_READ, 0, 4, 0,
+                     1, 0xffffffff)
+    result[160:192] = entry["contract_digest"]
+    result[192:224] = entry["prototype_digest"]
+    return bytes(result)
+
+
+def make_caller_descriptor(host_digest: bytes, program: dict[str, Any],
+                           map_bytes: bytes, predecessor: dict[str, Any],
+                           context_size: int, contract_wire: bytes) -> bytes:
+    map_digest = hashlib.sha256(map_bytes).digest()
+    contract_digest = hashlib.sha256(
+        b"eBPFOS-executor-import-contract-v1\0" + contract_wire
+    ).digest()
+    resource = {
+        "kind": admission_wire.RESOURCE_KIND_ARRAY_MAP, "flags": MAP_FLAGS,
+        "map_type": 2, "key_size": 4, "value_size": IMPORT_MANIFEST_SIZE,
+        "max_entries": 1, "map_flags": 0, "map_extra": 0,
+        "logical_bytes": 4 + IMPORT_MANIFEST_SIZE,
+        "canonical_bytes": IMPORT_MANIFEST_SIZE,
+    }
+    fields = {
+        "flags": admission_wire.DESCRIPTOR_FLAG_TEST_ONLY, "domain": DOMAIN,
+        "use": CALLER_USE, "code_format": admission_wire.CODE_FORMAT_BPF_ELF,
+        "verifier_profile": PROFILE,
+        "realm_id": bytes.fromhex("44306f2b7acc4442b4ea2e690c9e18d5"),
+        "policy_generation": predecessor["policy_generation"],
+        "policy_record_digest": predecessor["policy_digest"],
+        "host_policy_sha256": host_digest,
+        "component_id": hashlib.sha256(
+            b"eBPFOS-executor-import-caller-v1\0" + contract_wire
+        ).digest()[:16],
+        "component_version": 1, "provider_type_id": IMPORT_CALLER_TYPE,
+        "transition_id": 1,
+        "predecessor_policy_generation": predecessor["policy_generation"],
+        "predecessor_policy_digest": predecessor["policy_digest"],
+        "predecessor_content_digest": predecessor["content_digest"],
+        "contract_sha256": contract_digest,
+        "interface_sha256": hashlib.sha256(
+            b"executor-import-test-context-v1"
+        ).digest(),
+        "authority_sha256": hashlib.sha256(
+            b"executor-import-authority-v1"
+        ).digest(),
+        "abstract_schema_sha256": hashlib.sha256(
+            b"executor-import-abstract-v1"
+        ).digest(),
+        "concrete_schema_sha256": hashlib.sha256(
+            b"executor-import-manifest-v1"
+        ).digest(),
+        "attested_elf_sha256": bytes.fromhex(program["elf_sha256"][7:]),
+        "load_image_sha256": bytes.fromhex(program["load_image_sha256"][7:]),
+        "initial_map_sha256": map_digest, "abi_id": IMPORT_ABI_ID,
+        "abi_version": 1, "context_size": context_size,
+        "runtime_schema_u64": IMPORT_SCHEMA,
+        "capability_mask": predecessor["authority"],
+        "effect_mask": predecessor["effects"],
+        "prog_type": admission_wire.BPF_PROG_TYPE_SYSCALL,
+        "semantic_prog_flags": META_FLAGS,
+        "exact_insn_count": program["instructions"],
+        "max_verified_insns": 1_000_000, "max_stack_depth": 512,
+        "max_ctx_offset": context_size, "max_tail_calls": 0,
+        "max_call_bytes": context_size, "resource": resource,
+    }
+    return admission_wire.pack_component_descriptor(fields)
+
+
+def require_policy_covers_descriptor(package: pathlib.Path,
+                                      policy: dict[str, Any],
+                                      descriptor: bytes) -> None:
+    record = checked_file(package, policy["record"])
+    admission_wire.validate_policy_record(record)
+    policy_u32 = lambda name: struct.unpack_from(
+        "<I", record, admission_wire.POLICY_OFFSETS[name]
+    )[0]
+    policy_u64 = lambda name: struct.unpack_from(
+        "<Q", record, admission_wire.POLICY_OFFSETS[name]
+    )[0]
+    descriptor_u32 = lambda name: struct.unpack_from(
+        "<I", descriptor, admission_wire.DESCRIPTOR_OFFSETS[name]
+    )[0]
+    descriptor_u64 = lambda name: struct.unpack_from(
+        "<Q", descriptor, admission_wire.DESCRIPTOR_OFFSETS[name]
+    )[0]
+    checks = (
+        (descriptor_u32("context_size"), policy_u32("max_context_size"),
+         "context_size"),
+        (descriptor_u32("max_verified_insns"),
+         policy_u32("max_verified_insns"), "max_verified_insns"),
+        (descriptor_u32("max_stack_depth"), policy_u32("max_stack_depth"),
+         "max_stack_depth"),
+        (descriptor_u64("max_call_bytes"), policy_u64("max_call_bytes"),
+         "max_call_bytes"),
+    )
+    for requested, ceiling, label in checks:
+        if requested > ceiling:
+            fail(f"caller descriptor {label} {requested} exceeds active policy {ceiling}")
+
+
 def bundle(command: argparse.Namespace) -> None:
     value = contract(command.contract, command.matrix)
     if command.output.exists() or not command.output.parent.is_dir():
         fail("bundle output exists or has no parent")
+    package_manifest = load(command.package / "package.manifest.json")
     descriptors, policies = descriptor_index(command.package)
     role_sets: dict[str, list[dict[str, Any]]] = {"source": [], "target": []}
     for spec in value["roles"]:
@@ -351,6 +685,38 @@ def bundle(command: argparse.Namespace) -> None:
         )
         role["role_type"] = parse_u64(spec["role_type"], spec["id"])
         role_sets["amplification"].append(role)
+    source_record = descriptors[value["roles"][0]["source_descriptor"]]
+    source_artifact = next((item for item in package_manifest["artifacts"]
+                            if item["id"] == source_record["artifact"]), None)
+    if source_artifact is None:
+        fail("portal provider source artifact is absent")
+    baseline_audit = source_artifact["elf_audit"]
+    provider_audit = audit_portal_provider(command, baseline_audit)
+    if (provider_audit["maps"][0]["value_size"] != 1056 or
+            provider_audit["maps"][0]["max_entries"] != 32770):
+        fail("portal test provider has an incompatible typed state arena")
+    portal_maps: dict[str, tuple[bytes, bytes, str]] = {
+        phase: portal_provider_map(variant)
+        for phase, variant in (("portal-v1", 1), ("portal-v2", 2))
+    }
+    portal_descriptors: dict[str, bytes] = {}
+    for phase, version in (("portal-v1", 2), ("portal-v2", 3)):
+        _, portal_map_digest, _ = portal_maps[phase]
+        role_sets[phase] = []
+        for index, spec in enumerate(value["roles"]):
+            base_record = descriptors[spec["source_descriptor"]]
+            base_raw = checked_file(command.package, base_record["descriptor"])
+            predecessor = (role_sets["source"][index] if phase == "portal-v1"
+                           else role_sets["portal-v1"][index])
+            descriptor = provider_successor_descriptor(
+                base_raw, predecessor, portal_map_digest, version,
+                provider_audit,
+            )
+            name = f"{phase}-{spec['id']}"
+            portal_descriptors[name] = descriptor
+            role = descriptor_role_bytes(descriptor)
+            role["role_type"] = parse_u64(spec["role_type"], spec["id"])
+            role_sets[phase].append(role)
     generations = {role["policy_generation"] for roles in role_sets.values() for role in roles}
     policy_digests = {role["policy_digest"] for roles in role_sets.values() for role in roles}
     if len(generations) != 1 or len(policy_digests) != 1:
@@ -364,11 +730,49 @@ def bundle(command: argparse.Namespace) -> None:
     if runtime_policy_digest != command.runtime_policy_sha256:
         fail("runtime policy digest differs from the pinned root input")
     host_digest = bytes.fromhex(runtime_policy_digest[7:])
-    kfuncs = {name: btf_id(command.bpftool, command.vmlinux, name) for name in (
-        "bpf_ebpfos_executor_root_publish", "bpf_ebpfos_executor_root_read"
+    portal_provider = {
+        "object": "portal-provider.bpf.o",
+        "section": provider_audit["program"]["section"],
+        "map_symbol": provider_audit["maps"][0]["symbol"],
+        "value_size": provider_audit["maps"][0]["value_size"],
+        "max_entries": provider_audit["maps"][0]["max_entries"],
+        "object_sha256": provider_audit["elf_sha256"],
+        "load_image_sha256": provider_audit["load_image_sha256"],
+        "bounded_hold_iterations": 40960,
+        "test_only_workload": True,
+        "maps": {
+            phase: {
+                "prefix_file": f"maps/{phase}-provider.prefix.bin",
+                "stored_entries": 2,
+                "implicit_zero_entries": 32768,
+                "logical_canonical_bytes":
+                    provider_audit["maps"][0]["value_size"] *
+                    provider_audit["maps"][0]["max_entries"],
+                "map_sha256": "sha256:" + map_digest.hex(),
+                "read_data_sha256": data_digest,
+            }
+            for phase, (_, map_digest, data_digest) in portal_maps.items()
+        },
+    }
+    if (portal_provider["maps"]["portal-v1"]["read_data_sha256"] !=
+            portal_provider["maps"]["portal-v2"]["read_data_sha256"]):
+        fail("portal provider logical READ state must be preserved")
+    kfunc_ids = {name: btf_id(command.bpftool, command.vmlinux, name) for name in (
+        "bpf_ebpfos_executor_root_publish", "bpf_ebpfos_executor_root_read",
+        "bpf_ebpfos_executor_root_call",
     )}
-    program = audit_program(command.object, "syscall/ebpfos_executor_root_publish",
-                            "ebpfos_executor_root_manifest", kfuncs)
+    publisher_program = audit_program(
+        command.object, "syscall/ebpfos_executor_root_publish",
+        "ebpfos_executor_root_manifest",
+        {name: kfunc_ids[name] for name in (
+            "bpf_ebpfos_executor_root_publish",
+            "bpf_ebpfos_executor_root_read",
+        )},
+    )
+    caller_program = audit_program(
+        command.object, "syscall/ebpfos_executor_import_call",
+        "ebpfos_executor_import_manifest", kfunc_ids,
+    )
     request_size = 40 + 16 * len(value["roles"])
     snapshot_size = 72 + 104 * len(value["roles"])
     context_size = 8 + request_size + snapshot_size
@@ -378,16 +782,22 @@ def bundle(command: argparse.Namespace) -> None:
         (stage / "maps").mkdir()
         (stage / "signatures").mkdir()
         shutil.copyfile(command.object, stage / "executor-root.bpf.o")
+        shutil.copyfile(command.portal_provider_object,
+                        stage / "portal-provider.bpf.o")
         (stage / "executor-root.generated.h").write_bytes(
-            runtime_header(value, program)
+            runtime_header(value, {"kfunc_btf_ids": kfunc_ids,
+                                   "portal_provider": portal_provider})
         )
+        for phase, (prefix, _, _) in portal_maps.items():
+            (stage / "maps" / f"{phase}-provider.prefix.bin").write_bytes(prefix)
         records = []
         requests = []
-        for phase in ("source", "target", "amplification"):
+        for phase in ("source", "target", "amplification", "portal-v1",
+                      "portal-v2"):
             image = manifest_bytes(value, role_sets[phase])
             image_path = stage / "maps" / f"{phase}.manifest.bin"
             image_path.write_bytes(image)
-            descriptor = make_descriptor(host_digest, program, image,
+            descriptor = make_descriptor(host_digest, publisher_program, image,
                                          role_sets[phase][0], context_size,
                                          command.contract.read_bytes())
             descriptor_path = stage / "descriptors" / f"{phase}.descriptor.bin"
@@ -400,11 +810,75 @@ def bundle(command: argparse.Namespace) -> None:
                             "signing_payload": file_record(stage, payload_path)})
             requests.append({"id": phase, "payload": payload_path.relative_to(stage).as_posix(),
                              "signature": f"signatures/{phase}.p7s", "max_signature_bytes": 16384})
+        for name, descriptor in portal_descriptors.items():
+            descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
+            payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
+            descriptor_path.write_bytes(descriptor)
+            payload_path.write_bytes(
+                admission_wire.admission_signing_payload(descriptor)
+            )
+            records.append({
+                "id": name,
+                "content_digest": admission_wire.content_digest(descriptor),
+                "descriptor": file_record(stage, descriptor_path),
+                "map_prefix": file_record(
+                    stage, stage / "maps" / f"{name.rsplit('-', 1)[0]}-provider.prefix.bin"
+                ),
+                "signing_payload": file_record(stage, payload_path),
+            })
+            requests.append({
+                "id": name,
+                "payload": payload_path.relative_to(stage).as_posix(),
+                "signature": f"signatures/{name}.p7s",
+                "max_signature_bytes": 16384,
+            })
+        caller_records = []
+        import_role = role_sets["portal-v1"][0]
+        for phase, mutation in (("caller", None), ("caller-wrong-abi", "abi"),
+                                ("caller-wrong-context", "context"),
+                                ("caller-wrong-schema", "schema"),
+                                ("caller-wrong-contract", "contract")):
+            image = import_manifest_bytes(value, import_role, mutation)
+            image_path = stage / "maps" / f"{phase}.manifest.bin"
+            image_path.write_bytes(image)
+            descriptor = make_caller_descriptor(
+                host_digest, caller_program, image, import_role,
+                IMPORT_TEST_CONTEXT_SIZE, command.contract.read_bytes(),
+            )
+            require_policy_covers_descriptor(command.package, policy, descriptor)
+            descriptor_path = stage / "descriptors" / f"{phase}.descriptor.bin"
+            payload_path = stage / "descriptors" / f"{phase}.signing-payload.bin"
+            descriptor_path.write_bytes(descriptor)
+            payload_path.write_bytes(
+                admission_wire.admission_signing_payload(descriptor)
+            )
+            record = {
+                "id": phase,
+                "content_digest": admission_wire.content_digest(descriptor),
+                "descriptor": file_record(stage, descriptor_path),
+                "map_image": file_record(stage, image_path),
+                "signing_payload": file_record(stage, payload_path),
+            }
+            records.append(record)
+            caller_records.append(phase)
+            requests.append({
+                "id": phase,
+                "payload": payload_path.relative_to(stage).as_posix(),
+                "signature": f"signatures/{phase}.p7s",
+                "max_signature_bytes": 16384,
+            })
         manifest = {"artifact_kind": "ebpfos-signed-executor-root-bundle", "format_version": 1,
                     "scope": value["scope"], "status": value["status"],
                     "contract_sha256": digest(command.contract.read_bytes()),
                     "platform_sha256": value["platform_sha256"], "object_id": value["object_id"],
-                    "role_count": len(value["roles"]), "program": program,
+                    "role_count": len(value["roles"]),
+                    "program": publisher_program,
+                    "caller_program": caller_program,
+                    "import_callers": caller_records,
+                    "portal_provider": portal_provider,
+                    "portal_provider_object": file_record(
+                        stage, stage / "portal-provider.bpf.o"
+                    ),
                     "object": file_record(stage, stage / "executor-root.bpf.o"),
                     "generated_header": file_record(
                         stage, stage / "executor-root.generated.h"
@@ -438,8 +912,10 @@ def verify(command: argparse.Namespace) -> None:
             path.relative_to(command.output).as_posix(): path
             for path in command.output.rglob("*") if path.is_file()
         }
-        signatures = {"signatures/source.p7s", "signatures/target.p7s",
-                      "signatures/amplification.p7s"}
+        manifest = load(expected / "manifest.json")
+        signatures = {
+            item["signature"] for item in manifest["signing_requests"]
+        }
         if set(actual_files) - set(expected_files) - signatures:
             fail("executor-root bundle has unexpected files")
         if set(expected_files) - set(actual_files):
@@ -456,10 +932,14 @@ def verify(command: argparse.Namespace) -> None:
                 fail(f"invalid detached signature envelope: {name}")
         manifest = load(command.output / "manifest.json")
         checked_file(command.output, manifest["object"])
+        checked_file(command.output, manifest["portal_provider_object"])
         checked_file(command.output, manifest["generated_header"])
         for descriptor in manifest["descriptors"]:
             checked_file(command.output, descriptor["descriptor"])
-            checked_file(command.output, descriptor["map_image"])
+            map_keys = set(descriptor) & {"map_image", "map_prefix"}
+            if len(map_keys) != 1:
+                fail("descriptor must bind one exact map image or prefix")
+            checked_file(command.output, descriptor[map_keys.pop()])
             checked_file(command.output, descriptor["signing_payload"])
     finally:
         shutil.rmtree(temporary, ignore_errors=True)
@@ -479,6 +959,8 @@ def main() -> int:
         build.add_argument("--matrix", type=pathlib.Path, required=True)
         build.add_argument("--package", type=pathlib.Path, required=True)
         build.add_argument("--object", type=pathlib.Path, required=True)
+        build.add_argument("--portal-provider-object", type=pathlib.Path,
+                           required=True)
         build.add_argument("--vmlinux", type=pathlib.Path, required=True)
         build.add_argument("--bpftool", type=pathlib.Path, required=True)
         build.add_argument("--runtime-policy-sha256", required=True)

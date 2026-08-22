@@ -7,6 +7,7 @@
 #include <linux/ebpfos.h>
 #include <linux/unistd.h>
 #include <pthread.h>
+#include <sched.h>
 #include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -20,6 +21,7 @@
 
 #include "ebpfos-elf.h"
 #include "ebpfos-package.h"
+#include "ebpfos-sha256.h"
 #include "executor-root.generated.h"
 
 #define CONTROL_PATH "/dev/ebpfos"
@@ -27,7 +29,9 @@
 #define ROOT_PATH "/opt/executor-root"
 #define RETIRE_ATTEMPTS 5000U
 #define READER_THREADS 4U
+#define PORTAL_READER_THREADS 3U
 #define READER_MIN 128U
+#define PORTAL_PROVIDER_STATUS_FAULT_EIO ((2U << 28) | 5U)
 
 struct meta_image {
 	int admission_fd;
@@ -49,6 +53,27 @@ struct reader_state {
 	atomic_uint stop;
 };
 
+struct portal_reader_state {
+	const struct meta_image *caller;
+	uint32_t old_prog_id;
+	uint32_t new_prog_id;
+	atomic_uint pre;
+	atomic_uint post;
+	atomic_uint old_after_publish;
+	atomic_uint mixed;
+	atomic_uint errors;
+	atomic_uint started;
+	atomic_uint affinity_ready;
+	atomic_int affinity_error;
+	atomic_uint published;
+	atomic_uint stop;
+};
+
+struct portal_reader_arg {
+	struct portal_reader_state *state;
+	unsigned int cpu;
+};
+
 _Static_assert(sizeof(struct ebpfos_executor_root_manifest) == 6200,
 	       "executor-root manifest ABI drift");
 _Static_assert(sizeof(struct ebpfos_executor_root_request) ==
@@ -57,6 +82,15 @@ _Static_assert(sizeof(struct ebpfos_executor_root_snapshot) ==
 	       EBPFOS_EXECUTOR_ROOT_SNAPSHOT_SIZE, "root snapshot ABI drift");
 _Static_assert(sizeof(struct ebpfos_executor_root_call) ==
 	       EBPFOS_EXECUTOR_ROOT_CONTEXT_SIZE, "root call ABI drift");
+_Static_assert(sizeof(struct ebpfos_executor_import_manifest) ==
+	       EBPFOS_EXECUTOR_IMPORT_MANIFEST_SIZE, "import manifest ABI drift");
+_Static_assert(sizeof(struct ebpfos_executor_portal_call) ==
+	       56 + EBPFOS_FILE_BPF_CTX_SIZE, "portal call ABI drift");
+_Static_assert(sizeof(struct ebpfos_executor_import_test_ctx) ==
+	       8 + sizeof(struct ebpfos_executor_portal_call),
+	       "import test context ABI drift");
+_Static_assert(sizeof(struct ebpfos_ioc_admission_runtime_info) == 96,
+	       "admission runtime info ABI drift");
 
 static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
 {
@@ -136,6 +170,30 @@ static int id_alive(uint32_t id, int program)
 	return 1;
 }
 
+static int provider_map_digest(int map_fd, unsigned char digest[32])
+{
+	struct ebpfos_sha256 hash;
+	unsigned char *value;
+	uint32_t key;
+	int error = -1;
+
+	value = malloc(EBPFOS_EXECUTOR_PORTAL_PROVIDER_VALUE_SIZE);
+	if (!value)
+		return -1;
+	ebpfos_sha256_init(&hash);
+	for (key = 0; key < EBPFOS_EXECUTOR_PORTAL_PROVIDER_MAX_ENTRIES; key++) {
+		if (ebpfos_map_lookup(map_fd, &key, value))
+			goto out;
+		ebpfos_sha256_update(&hash, value,
+				     EBPFOS_EXECUTOR_PORTAL_PROVIDER_VALUE_SIZE);
+	}
+	ebpfos_sha256_final(&hash, digest);
+	error = 0;
+out:
+	free(value);
+	return error;
+}
+
 static int run_meta(const struct meta_image *meta,
 		    const struct ebpfos_executor_root_call *input,
 		    struct ebpfos_executor_root_call *output, int expected)
@@ -169,22 +227,192 @@ static int unsealed_rejected(const struct meta_image *meta)
 	return bpf_syscall(BPF_PROG_TEST_RUN, &attr) < 0 && errno == EPERM ? 0 : -1;
 }
 
+static int run_import(const struct meta_image *meta,
+		      const struct ebpfos_executor_import_test_ctx *input,
+		      struct ebpfos_executor_import_test_ctx *output, int expected)
+{
+	union bpf_attr attr = {};
+
+	*output = *input;
+	attr.test.prog_fd = (uint32_t)meta->prog_fd;
+	attr.test.ctx_in = (uint64_t)(uintptr_t)output;
+	attr.test.ctx_size_in = sizeof(*output);
+	if (bpf_syscall(BPF_PROG_TEST_RUN, &attr))
+		return -1;
+	if ((int32_t)attr.test.retval != expected) {
+		errno = EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
+static void import_call(struct ebpfos_executor_import_test_ctx *call,
+			uint32_t action, uint64_t role_type, uint64_t epoch)
+{
+	memset(call, 0, sizeof(*call));
+	call->action = action;
+	call->portal.version = EBPFOS_EXECUTOR_IMPORT_MANIFEST_VERSION;
+	call->portal.flags = EBPFOS_EXECUTOR_CALL_F_EXPECT_EPOCH;
+	call->portal.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.role_type = role_type;
+	call->portal.expected_epoch = epoch;
+	call->portal.context_size = sizeof(call->portal.context);
+	call->portal.method_id = EBPFOS_EXECUTOR_PORTAL_METHOD_READ;
+	call->portal.context.op = EBPFOS_FILE_OP_READ;
+	call->portal.context.count = EBPFOS_FILE_BPF_DATA_SIZE;
+}
+
+static void import_read(struct ebpfos_executor_import_test_ctx *call,
+			uint64_t epoch)
+{
+	import_call(call, EBPFOS_EXECUTOR_IMPORT_ACTION_CALL,
+		    EBPFOS_EXECUTOR_ROOT_ROLE_0, epoch);
+	call->portal.context.op = EBPFOS_FILE_OP_READ;
+	call->portal.context.count = EBPFOS_FILE_BPF_DATA_SIZE;
+	if (!epoch) {
+		call->portal.flags = 0;
+		call->portal.expected_epoch = 0;
+	}
+}
+
+static int exact_portal_read(
+	const struct ebpfos_executor_import_test_ctx *output)
+{
+	unsigned int index;
+
+	if (output->portal.provider_status ||
+	    output->portal.context.result != EBPFOS_FILE_BPF_DATA_SIZE ||
+	    output->portal.context.result_offset != EBPFOS_FILE_BPF_DATA_SIZE ||
+	    output->portal.context.result_visible_size !=
+		EBPFOS_FILE_BPF_DATA_SIZE ||
+	    output->portal.context.data_size != EBPFOS_FILE_BPF_DATA_SIZE)
+		return -1;
+	for (index = 0; index < EBPFOS_FILE_BPF_DATA_SIZE; index++)
+		if (output->portal.context.data[index] != (unsigned char)index)
+			return -1;
+	return 0;
+}
+
+static void *portal_reader_worker(void *opaque)
+{
+	struct portal_reader_arg *arg = opaque;
+	struct portal_reader_state *state = arg->state;
+	cpu_set_t affinity;
+	int error;
+
+	CPU_ZERO(&affinity);
+	CPU_SET(arg->cpu, &affinity);
+	error = pthread_setaffinity_np(pthread_self(), sizeof(affinity),
+				       &affinity);
+	if (error || sched_getcpu() != (int)arg->cpu) {
+		atomic_store(&state->affinity_error, error ? error : EPROTO);
+		return NULL;
+	}
+	atomic_fetch_add(&state->affinity_ready, 1);
+
+	while (!atomic_load_explicit(&state->stop, memory_order_relaxed)) {
+		struct ebpfos_executor_import_test_ctx input, output;
+		unsigned int published;
+
+		import_read(&input, 0);
+		atomic_fetch_add(&state->started, 1);
+		if (run_import(state->caller, &input, &output, 0) ||
+		    exact_portal_read(&output)) {
+			atomic_fetch_add(&state->errors, 1);
+			continue;
+		}
+		published = atomic_load_explicit(&state->published,
+						memory_order_acquire);
+		if (output.portal.observed_epoch == 2 &&
+		    output.portal.provider_prog_id == state->old_prog_id) {
+			atomic_fetch_add(&state->pre, 1);
+			if (published)
+				atomic_fetch_add(&state->old_after_publish, 1);
+		} else if (output.portal.observed_epoch == 3 &&
+			   output.portal.provider_prog_id == state->new_prog_id) {
+			atomic_fetch_add(&state->post, 1);
+		} else {
+			atomic_fetch_add(&state->mixed, 1);
+		}
+	}
+	return NULL;
+}
+
+static int portal_pin_publisher(void)
+{
+	cpu_set_t affinity;
+	long online = sysconf(_SC_NPROCESSORS_ONLN);
+	int error;
+
+	if (online != 4) {
+		errno = EPROTO;
+		return -1;
+	}
+	CPU_ZERO(&affinity);
+	CPU_SET(0, &affinity);
+	error = pthread_setaffinity_np(pthread_self(), sizeof(affinity),
+				       &affinity);
+	if (error || sched_getcpu() != 0) {
+		errno = error ? error : EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
+static int wait_portal_affinity(struct portal_reader_state *state)
+{
+	unsigned int attempt;
+
+	for (attempt = 0; attempt < RETIRE_ATTEMPTS; attempt++) {
+		int error = atomic_load(&state->affinity_error);
+
+		if (error) {
+			errno = error;
+			return -1;
+		}
+		if (atomic_load(&state->affinity_ready) == PORTAL_READER_THREADS)
+			return 0;
+		usleep(1000);
+	}
+	errno = ETIMEDOUT;
+	return -1;
+}
+
 static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 		     struct ebpfos_component_desc_v1 *descriptor,
 		     void **signature, size_t *signature_size)
 {
-	static const struct ebpfos_kfunc_relocation kfuncs[] = {
+	static const struct ebpfos_kfunc_relocation publisher_kfuncs[] = {
 		{ "bpf_ebpfos_executor_root_publish",
 		  EBPFOS_EXECUTOR_ROOT_PUBLISH_KFUNC_BTF_ID },
 		{ "bpf_ebpfos_executor_root_read",
 		  EBPFOS_EXECUTOR_ROOT_READ_KFUNC_BTF_ID },
 	};
+	static const struct ebpfos_kfunc_relocation caller_kfuncs[] = {
+		{ "bpf_ebpfos_executor_root_publish",
+		  EBPFOS_EXECUTOR_ROOT_PUBLISH_KFUNC_BTF_ID },
+		{ "bpf_ebpfos_executor_root_read",
+		  EBPFOS_EXECUTOR_ROOT_READ_KFUNC_BTF_ID },
+		{ "bpf_ebpfos_executor_root_call",
+		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID },
+	};
+	int caller = !strncmp(phase, "caller", 6);
+	const char *map_symbol = caller ? "ebpfos_executor_import_manifest" :
+				       "ebpfos_executor_root_manifest";
+	const char *section = caller ? "syscall/ebpfos_executor_import_call" :
+				    "syscall/ebpfos_executor_root_publish";
+	uint32_t value_size = caller ? sizeof(struct ebpfos_executor_import_manifest) :
+				       sizeof(struct ebpfos_executor_root_manifest);
+	const struct ebpfos_kfunc_relocation *kfuncs = caller ? caller_kfuncs :
+							 publisher_kfuncs;
+	size_t kfunc_count = caller ? sizeof(caller_kfuncs) / sizeof(caller_kfuncs[0]) :
+				       sizeof(publisher_kfuncs) / sizeof(publisher_kfuncs[0]);
 	struct ebpfos_program_load_opts load = {
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
 		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_META,
-		.map_symbol = "ebpfos_executor_root_manifest",
+		.map_symbol = map_symbol,
 		.kfuncs = kfuncs,
-		.kfunc_count = sizeof(kfuncs) / sizeof(kfuncs[0]),
+		.kfunc_count = kfunc_count,
 	};
 	char path[256];
 	void *image = NULL;
@@ -211,14 +439,13 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 	if (snprintf(path, sizeof(path), ROOT_PATH "/maps/%s.manifest.bin", phase) >=
 		    (int)sizeof(path))
 		return -1;
-	image = read_file(path, sizeof(struct ebpfos_executor_root_manifest),
-			  sizeof(struct ebpfos_executor_root_manifest), &size);
+	image = read_file(path, value_size, value_size, &size);
 	if (!image)
 		return -1;
 	if (mutate_map)
-		((unsigned char *)image)[sizeof(struct ebpfos_executor_root_manifest) - 1] ^= 1;
+		((unsigned char *)image)[value_size - 1] ^= 1;
 	meta->map_fd = ebpfos_create_array_map(sizeof(key),
-					       sizeof(struct ebpfos_executor_root_manifest), 1, 0);
+					       value_size, 1, 0);
 	if (meta->map_fd < 0 || ebpfos_map_update(meta->map_fd, &key, image, BPF_ANY) ||
 	    ebpfos_map_freeze(meta->map_fd)) {
 		free(image);
@@ -227,7 +454,7 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 	free(image);
 	load.map_fd = meta->map_fd;
 	meta->prog_fd = ebpfos_load_program(ROOT_PATH "/executor-root.bpf.o",
-		"syscall/ebpfos_executor_root_publish", &load);
+		section, &load);
 	return meta->prog_fd < 0 || fd_id(meta->prog_fd, 1, &meta->prog_id) ||
 	       fd_id(meta->map_fd, 0, &meta->map_id) ? -1 : 0;
 }
@@ -271,6 +498,231 @@ static void meta_close(struct meta_image *meta)
 	meta->admission_fd = meta->prog_fd = meta->map_fd = -1;
 }
 
+static int portal_provider_load(int control, const char *phase,
+				const char *role_id,
+				struct ebpfos_admitted_component *component)
+{
+	struct ebpfos_program_load_opts load = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_PROVIDER,
+		.map_symbol = EBPFOS_EXECUTOR_PORTAL_PROVIDER_MAP,
+		.map_fd = -1,
+	};
+	struct ebpfos_component_desc_v1 descriptor;
+	struct ebpfos_ioc_admission_seal request = { .admission_fd = -1 };
+	char descriptor_path[256], object_path[256], signature_path[256];
+	unsigned char *map_values = NULL;
+	void *signature = NULL, *wire = NULL;
+	size_t signature_size = 0, size = 0;
+	uint32_t key;
+	int error = -1;
+
+	memset(component, 0, sizeof(*component));
+	component->admission_fd = component->prog_fd = component->map_fd = -1;
+	if (snprintf(descriptor_path, sizeof(descriptor_path),
+		     ROOT_PATH "/descriptors/%s-%s.descriptor.bin",
+		     phase, role_id) >= (int)sizeof(descriptor_path) ||
+	    snprintf(signature_path, sizeof(signature_path),
+		     ROOT_PATH "/signatures/%s-%s.p7s", phase, role_id) >=
+		     (int)sizeof(signature_path) ||
+	    snprintf(object_path, sizeof(object_path), ROOT_PATH "/%s",
+		     EBPFOS_EXECUTOR_PORTAL_PROVIDER_OBJECT) >=
+		     (int)sizeof(object_path)) {
+		errno = ENAMETOOLONG;
+		return -1;
+	}
+	wire = read_file(descriptor_path, sizeof(descriptor), sizeof(descriptor),
+			 &size);
+	if (!wire)
+		goto out;
+	memcpy(&descriptor, wire, sizeof(descriptor));
+	free(wire);
+	wire = NULL;
+	signature = read_file(signature_path, 0, EBPFOS_ADMISSION_MAX_SIGNATURE,
+			      &signature_size);
+	if (!signature)
+		goto out;
+	if (snprintf(descriptor_path, sizeof(descriptor_path),
+		     ROOT_PATH "/maps/%s-provider.prefix.bin", phase) >=
+		     (int)sizeof(descriptor_path)) {
+		errno = ENAMETOOLONG;
+		goto out;
+	}
+	map_values = read_file(descriptor_path,
+			       2U * EBPFOS_EXECUTOR_PORTAL_PROVIDER_VALUE_SIZE,
+			       2U * EBPFOS_EXECUTOR_PORTAL_PROVIDER_VALUE_SIZE,
+			       &size);
+	if (!map_values)
+		goto out;
+	component->map_fd = ebpfos_create_array_map(
+		sizeof(key), EBPFOS_EXECUTOR_PORTAL_PROVIDER_VALUE_SIZE,
+		EBPFOS_EXECUTOR_PORTAL_PROVIDER_MAX_ENTRIES, 0);
+	if (component->map_fd < 0)
+		goto out;
+	for (key = 0; key < 2; key++)
+		if (ebpfos_map_update(
+			    component->map_fd, &key,
+			    map_values + key *
+				    EBPFOS_EXECUTOR_PORTAL_PROVIDER_VALUE_SIZE,
+			    BPF_ANY))
+			goto out;
+	if (ebpfos_map_freeze(component->map_fd))
+		goto out;
+	load.map_fd = component->map_fd;
+	component->prog_fd = ebpfos_load_program(
+		object_path, EBPFOS_EXECUTOR_PORTAL_PROVIDER_SECTION, &load);
+	if (component->prog_fd < 0 ||
+	    fd_id(component->prog_fd, 1, &component->prog_id) ||
+	    fd_id(component->map_fd, 0, &component->map_id))
+		goto out;
+	request.prog_fd = component->prog_fd;
+	request.map_fd = component->map_fd;
+	request.signature_size = (uint32_t)signature_size;
+	request.signature = (uintptr_t)signature;
+	request.descriptor = descriptor;
+	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &request) ||
+	    request.admission_fd < 0 ||
+	    request.admission_state != EBPFOS_ADMISSION_FRESH ||
+	    request.prog_id != component->prog_id ||
+	    request.map_id != component->map_id || !request.grant_id)
+		goto out;
+	component->admission_fd = request.admission_fd;
+	component->grant_id = request.grant_id;
+	memcpy(component->content_digest, request.content_digest, 32);
+	memcpy(component->program_digest, request.program_digest, 32);
+	memcpy(component->map_digest, request.map_digest, 32);
+	error = 0;
+out:
+	if (error) {
+		if (request.admission_fd >= 0)
+			close(request.admission_fd);
+		ebpfos_admitted_component_close(component);
+	}
+	free(map_values);
+	free(signature);
+	free(wire);
+	return error;
+}
+
+static int portal_provider_pair(int control, const char *phase,
+				struct ebpfos_admitted_component roles[2])
+{
+	if (portal_provider_load(control, phase,
+				 EBPFOS_EXECUTOR_PORTAL_ROLE_0_ID, &roles[0]))
+		return -1;
+	if (portal_provider_load(control, phase,
+				 EBPFOS_EXECUTOR_PORTAL_ROLE_1_ID, &roles[1])) {
+		ebpfos_admitted_component_close(&roles[0]);
+		return -1;
+	}
+	return 0;
+}
+
+static int clone_import_manifest_map(const struct meta_image *caller)
+{
+	struct ebpfos_executor_import_manifest manifest;
+	uint32_t key = 0;
+	int map_fd;
+
+	if (ebpfos_map_lookup(caller->map_fd, &key, &manifest))
+		return -1;
+	map_fd = ebpfos_create_array_map(sizeof(key), sizeof(manifest), 1, 0);
+	if (map_fd < 0)
+		return -1;
+	if (ebpfos_map_update(map_fd, &key, &manifest, BPF_ANY) ||
+	    ebpfos_map_freeze(map_fd)) {
+		close(map_fd);
+		return -1;
+	}
+	return map_fd;
+}
+
+static int forbidden_programs_rejected(const struct meta_image *caller)
+{
+	static const struct ebpfos_kfunc_relocation call_kfunc[] = {
+		{ "bpf_ebpfos_executor_root_call",
+		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID },
+	};
+	struct ebpfos_program_load_opts meta_opts = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_META,
+		.map_symbol = "ebpfos_executor_import_manifest",
+		.map_fd = -1,
+	};
+	struct ebpfos_program_load_opts provider_opts = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_PROVIDER,
+		.map_fd = -1,
+		.kfuncs = call_kfunc,
+		.kfunc_count = 1,
+	};
+	int fd = -1, manifest_fd = -1;
+
+	manifest_fd = clone_import_manifest_map(caller);
+	if (manifest_fd < 0)
+		return -1;
+	meta_opts.map_fd = manifest_fd;
+	errno = 0;
+	fd = ebpfos_load_program(ROOT_PATH "/executor-root.bpf.o",
+		"syscall/ebpfos_executor_import_mutating_helper", &meta_opts);
+	if (fd >= 0 || errno != EACCES) {
+		errno = EPROTO;
+		goto out;
+	}
+	close(manifest_fd);
+	manifest_fd = clone_import_manifest_map(caller);
+	if (manifest_fd < 0)
+		return -1;
+	meta_opts.map_fd = manifest_fd;
+	errno = 0;
+	fd = ebpfos_load_program(ROOT_PATH "/executor-root.bpf.o",
+		"syscall/ebpfos_executor_import_direct_store", &meta_opts);
+	if (fd >= 0 || errno != EACCES) {
+		errno = EPROTO;
+		goto out;
+	}
+	close(manifest_fd);
+	manifest_fd = clone_import_manifest_map(caller);
+	if (manifest_fd < 0)
+		return -1;
+	meta_opts.map_fd = manifest_fd;
+	errno = 0;
+	fd = ebpfos_load_program(ROOT_PATH "/executor-root.bpf.o",
+		"syscall/ebpfos_executor_import_atomic_store", &meta_opts);
+	if (fd >= 0 || errno != EACCES) {
+		errno = EPROTO;
+		goto out;
+	}
+	close(manifest_fd);
+	manifest_fd = clone_import_manifest_map(caller);
+	if (manifest_fd < 0)
+		return -1;
+	meta_opts.map_fd = manifest_fd;
+	errno = 0;
+	fd = ebpfos_load_program(ROOT_PATH "/executor-root.bpf.o",
+		"syscall/ebpfos_executor_import_unknown_map", &meta_opts);
+	if (fd >= 0 || errno != ENOEXEC) {
+		errno = EPROTO;
+		goto out;
+	}
+	close(manifest_fd);
+	manifest_fd = -1;
+	errno = 0;
+	fd = ebpfos_load_program(ROOT_PATH "/executor-root.bpf.o",
+		"syscall/ebpfos_executor_provider_forbidden", &provider_opts);
+	if (fd >= 0 || errno != EACCES) {
+		errno = EPROTO;
+		goto out;
+	}
+	return 0;
+out:
+	if (fd >= 0)
+		close(fd);
+	if (manifest_fd >= 0)
+		close(manifest_fd);
+	return -1;
+}
+
 static int admission_state(int control,
 			   const struct ebpfos_admitted_component *component,
 			   uint32_t expected)
@@ -288,6 +740,137 @@ static int admission_state(int control,
 		return -1;
 	}
 	return 0;
+}
+
+static int admission_runtime(int control,
+			     const struct ebpfos_admitted_component *component,
+			     uint32_t *active, uint64_t *entries,
+			     uint64_t *retired_epoch,
+			     uint64_t *entries_at_publication,
+			     uint32_t *active_at_publication,
+			     uint64_t *map_rehashes)
+{
+	struct ebpfos_ioc_admission_runtime_info info = {
+		.admission_fd = component->admission_fd,
+		.version = EBPFOS_ADMISSION_RUNTIME_INFO_VERSION,
+	};
+
+	if (!active || !entries || !retired_epoch || !entries_at_publication ||
+	    !active_at_publication ||
+	    ioctl(control, EBPFOS_IOC_ADMISSION_RUNTIME_INFO, &info))
+		return -1;
+	if (info.version != EBPFOS_ADMISSION_RUNTIME_INFO_VERSION || info.flags ||
+	    info.prog_id != component->prog_id || info.map_id != component->map_id ||
+	    memcmp(info.content_digest, component->content_digest, 32)) {
+		errno = EPROTO;
+		return -1;
+	}
+	*active = info.active_invocations;
+	*entries = info.invocation_entries;
+	*retired_epoch = info.retired_epoch;
+	*entries_at_publication = info.entries_at_publication;
+	*active_at_publication = info.active_at_publication;
+	if (map_rehashes)
+		*map_rehashes = info.map_rehashes;
+	return 0;
+}
+
+static int admission_map_rehashes(
+	int control, const struct ebpfos_admitted_component *component,
+	uint64_t *map_rehashes)
+{
+	uint64_t entries, retired_epoch, entries_at_publication;
+	uint32_t active, active_at_publication;
+
+	return admission_runtime(control, component, &active, &entries,
+				 &retired_epoch, &entries_at_publication,
+				 &active_at_publication, map_rehashes);
+}
+
+static int wait_active_nonzero(int control,
+			       const struct ebpfos_admitted_component *component,
+			       uint32_t *observed, uint64_t *entries)
+{
+	unsigned int attempt;
+	uint64_t retired_epoch;
+	uint64_t entries_at_publication;
+	uint32_t active_at_publication;
+
+	for (attempt = 0; attempt < RETIRE_ATTEMPTS; attempt++) {
+		if (admission_runtime(control, component, observed, entries,
+				      &retired_epoch, &entries_at_publication,
+				      &active_at_publication, NULL))
+			return -1;
+		if (*observed)
+			return 0;
+	}
+	errno = ETIMEDOUT;
+	return -1;
+}
+
+static int wait_old_drained(int control,
+			    const struct ebpfos_admitted_component *old,
+			    uint64_t *drained_entries)
+{
+	unsigned int attempt;
+	uint32_t active;
+	uint64_t retired_epoch;
+	uint64_t entries_at_publication;
+	uint32_t active_at_publication;
+
+	for (attempt = 0; attempt < RETIRE_ATTEMPTS; attempt++) {
+		if (admission_runtime(control, old, &active, drained_entries,
+				      &retired_epoch, &entries_at_publication,
+				      &active_at_publication, NULL))
+			return -1;
+		if (!active)
+			return 0;
+		usleep(1000);
+	}
+	errno = ETIMEDOUT;
+	return -1;
+}
+
+static int portal_failure(const char *stage, int error,
+			  const struct portal_reader_state *state,
+			  uint32_t active, uint64_t entries)
+{
+	fprintf(stderr,
+		"EBPFOS_EXECUTOR_PORTAL_DIAG_FAIL stage=%s error=%d pre=%u post=%u mixed=%u errors=%u active=%u entries=%llu\n",
+		stage, error, state ? atomic_load(&state->pre) : 0,
+		state ? atomic_load(&state->post) : 0,
+		state ? atomic_load(&state->mixed) : 0,
+		state ? atomic_load(&state->errors) : 0, active,
+		(unsigned long long)entries);
+	return 1;
+}
+
+static int portal_counter_failure(
+	const struct portal_reader_state *state, uint32_t active,
+	uint64_t entries, uint64_t retired_epoch,
+	uint32_t active_at_publication, uint64_t entries_at_publication)
+{
+	fprintf(stderr,
+		"EBPFOS_EXECUTOR_PORTAL_DIAG_FAIL stage=old-active-after-publication error=%d pre=%u post=%u mixed=%u errors=%u active=%u entries=%llu retired_epoch=%llu active_at_publication=%u entries_at_publication=%llu\n",
+		EPROTO, atomic_load(&state->pre), atomic_load(&state->post),
+		atomic_load(&state->mixed), atomic_load(&state->errors), active,
+		(unsigned long long)entries,
+		(unsigned long long)retired_epoch, active_at_publication,
+		(unsigned long long)entries_at_publication);
+	return 1;
+}
+
+static int wait_count_delta(atomic_uint *count, unsigned int baseline)
+{
+	unsigned int attempt;
+
+	for (attempt = 0; attempt < RETIRE_ATTEMPTS; attempt++) {
+		if (atomic_load(count) >= baseline + READER_MIN)
+			return 0;
+		usleep(1000);
+	}
+	errno = ETIMEDOUT;
+	return -1;
 }
 
 static int role_snapshot(int control, uint64_t role_type,
@@ -436,26 +1019,59 @@ int main(void)
 			"sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
 	};
 	struct ebpfos_admitted_component source[2], target[2], failed[2], mutant[2];
+	struct ebpfos_admitted_component portal_failed[2], portal_target[2];
 	struct ebpfos_executor_root_snapshot source_expected, target_expected, observed;
+	struct ebpfos_executor_root_snapshot portal_target_expected;
 	struct ebpfos_component_desc_v1 source_desc, target_desc, amplification_desc;
+	struct ebpfos_component_desc_v1 caller_desc, wrong_abi_desc;
+	struct ebpfos_component_desc_v1 wrong_context_desc, wrong_schema_desc;
+	struct ebpfos_component_desc_v1 wrong_contract_desc;
 	struct meta_image source_meta, target_meta, amplification_meta, wrong_map;
+	struct meta_image portal_v1_meta, portal_v2_meta;
+	struct meta_image caller_meta, wrong_abi_meta, wrong_context_meta;
+	struct meta_image wrong_schema_meta, wrong_contract_meta;
 	struct ebpfos_executor_root_call input, output;
+	struct ebpfos_executor_import_test_ctx import_input, import_output;
 	struct ebpfos_package *package = NULL;
 	struct reader_state readers = {};
+	struct portal_reader_state portal_readers = {};
 	pthread_t threads[READER_THREADS];
+	struct portal_reader_arg portal_args[PORTAL_READER_THREADS];
 	void *source_sig = NULL, *target_sig = NULL, *amplification_sig = NULL;
-	void *wrong_sig = NULL;
+	void *wrong_sig = NULL, *caller_sig = NULL, *wrong_abi_sig = NULL;
+	void *wrong_context_sig = NULL, *wrong_schema_sig = NULL;
+	void *wrong_contract_sig = NULL;
+	void *portal_v1_sig = NULL, *portal_v2_sig = NULL;
 	size_t source_sig_size = 0, target_sig_size = 0, amplification_sig_size = 0;
 	size_t wrong_sig_size = 0;
+	size_t caller_sig_size = 0, wrong_abi_sig_size = 0;
+	size_t wrong_context_sig_size = 0, wrong_schema_sig_size = 0;
+	size_t wrong_contract_sig_size = 0;
+	size_t portal_v1_sig_size = 0, portal_v2_sig_size = 0;
 	unsigned int index;
+	uint32_t old_active_before = 0, old_active_current_after = 0;
+	uint32_t old_active_after = 0;
+	uint32_t old_active_final = 0;
+	uint64_t old_entries_before = 0, old_entries_after = 0;
+	uint64_t old_entries_at_publication = 0;
+	uint64_t old_entries_drained = 0, old_entries_final = 0;
+	uint64_t old_retired_epoch = 0, final_retired_epoch = 0;
+	uint64_t final_entries_at_publication = 0;
+	uint64_t old_map_rehashes = 0, final_old_map_rehashes = 0;
+	uint64_t target_map_rehashes_before = 0, target_map_rehashes_after = 0;
+	uint32_t final_active_at_publication = 0;
+	unsigned int post_drain_baseline;
 	int atomic_failures = 0;
 	int control = -1;
 	int failures = 0;
+	int thread_error;
 
 	memset(source, 0, sizeof(source));
 	memset(target, 0, sizeof(target));
 	memset(failed, 0, sizeof(failed));
 	memset(mutant, 0, sizeof(mutant));
+	memset(portal_failed, 0, sizeof(portal_failed));
+	memset(portal_target, 0, sizeof(portal_target));
 	control = open(CONTROL_PATH, O_RDWR | O_CLOEXEC);
 	if (control < 0 || ebpfos_package_open(PACKAGE_PATH, &expectation, &package) ||
 	    ebpfos_package_verify(package, 1)) {
@@ -502,6 +1118,88 @@ int main(void)
 		return 1;
 	}
 	puts("EBPFOS_EXECUTOR_ROOT_SOURCE_PASS epoch=1 roles=2 admission=SIGNED");
+
+	if (meta_load("caller", 0, &caller_meta, &caller_desc, &caller_sig,
+		      &caller_sig_size) ||
+	    meta_seal(control, &caller_meta, &caller_desc, caller_sig,
+		      caller_sig_size)) {
+		perror("executor-root import caller admission");
+		return 1;
+	}
+	free(caller_sig);
+	caller_sig = NULL;
+	errno = 0;
+	if (ebpfos_map_update(caller_meta.map_fd, &(uint32_t){0},
+			      &(struct ebpfos_executor_import_manifest){}, BPF_ANY) == 0 ||
+	    errno != EPERM) {
+		fprintf(stderr, "external frozen import-map update was not denied\n");
+		return 1;
+	}
+	import_call(&import_input, EBPFOS_EXECUTOR_IMPORT_ACTION_CALL,
+		    EBPFOS_EXECUTOR_ROOT_ROLE_0, 1);
+	if (run_import(&caller_meta, &import_input, &import_output, 0) ||
+	    import_output.portal.observed_epoch != 1 ||
+	    import_output.portal.provider_prog_id != source[0].prog_id ||
+	    import_output.portal.provider_status != PORTAL_PROVIDER_STATUS_FAULT_EIO) {
+		perror("executor-root synchronous import call");
+		return 1;
+	}
+	import_call(&import_input, EBPFOS_EXECUTOR_IMPORT_ACTION_READ,
+		    EBPFOS_EXECUTOR_ROOT_ROLE_0, 1);
+	if (run_import(&caller_meta, &import_input, &import_output, -EACCES))
+		return 1;
+	import_call(&import_input, EBPFOS_EXECUTOR_IMPORT_ACTION_PUBLISH,
+		    EBPFOS_EXECUTOR_ROOT_ROLE_0, 1);
+	if (run_import(&caller_meta, &import_input, &import_output, -EACCES))
+		return 1;
+	import_call(&import_input, EBPFOS_EXECUTOR_IMPORT_ACTION_CALL,
+		    EBPFOS_EXECUTOR_ROOT_ROLE_0 ^ 0x100, 1);
+	if (run_import(&caller_meta, &import_input, &import_output, -ENOENT))
+		return 1;
+	import_call(&import_input, EBPFOS_EXECUTOR_IMPORT_ACTION_CALL,
+		    EBPFOS_EXECUTOR_ROOT_ROLE_0, 2);
+	if (run_import(&caller_meta, &import_input, &import_output, -ESTALE))
+		return 1;
+	if (forbidden_programs_rejected(&caller_meta))
+		return 1;
+	puts("EBPFOS_EXECUTOR_PORTAL_LOAD_REJECT_PASS helper_mutation_errno=EACCES repeated_map_relocations=ACCEPTED direct_store_errno=EACCES atomic_store_errno=EACCES unknown_map_errno=ENOEXEC provider_recursion_errno=EACCES verifier_log=REQUIRED");
+	puts("EBPFOS_EXECUTOR_PORTAL_AUTH_PASS caller=SEALED import_cache=IMMUTABLE_COPY external_update=EPERM bpf_map_mutation=VERIFIER_DENIED caller_read=DENIED caller_publish=DENIED provider_recursion=VERIFIER_REJECTED missing_role=ENOENT stale_epoch=ESTALE");
+
+	if (meta_load("caller-wrong-abi", 0, &wrong_abi_meta, &wrong_abi_desc,
+		      &wrong_abi_sig, &wrong_abi_sig_size) ||
+	    meta_seal(control, &wrong_abi_meta, &wrong_abi_desc, wrong_abi_sig,
+		      wrong_abi_sig_size) ||
+	    meta_load("caller-wrong-context", 0, &wrong_context_meta,
+		      &wrong_context_desc, &wrong_context_sig,
+		      &wrong_context_sig_size) ||
+	    meta_seal(control, &wrong_context_meta, &wrong_context_desc,
+		      wrong_context_sig, wrong_context_sig_size) ||
+	    meta_load("caller-wrong-schema", 0, &wrong_schema_meta,
+		      &wrong_schema_desc, &wrong_schema_sig,
+		      &wrong_schema_sig_size) ||
+	    meta_seal(control, &wrong_schema_meta, &wrong_schema_desc,
+		      wrong_schema_sig, wrong_schema_sig_size) ||
+	    meta_load("caller-wrong-contract", 0, &wrong_contract_meta,
+		      &wrong_contract_desc, &wrong_contract_sig,
+		      &wrong_contract_sig_size) ||
+	    meta_seal(control, &wrong_contract_meta, &wrong_contract_desc,
+		      wrong_contract_sig, wrong_contract_sig_size))
+		return 1;
+	free(wrong_abi_sig);
+	free(wrong_context_sig);
+	free(wrong_schema_sig);
+	free(wrong_contract_sig);
+	import_call(&import_input, EBPFOS_EXECUTOR_IMPORT_ACTION_CALL,
+		    EBPFOS_EXECUTOR_ROOT_ROLE_0, 1);
+	if (run_import(&wrong_abi_meta, &import_input, &import_output, -EPROTOTYPE) ||
+	    run_import(&wrong_context_meta, &import_input, &import_output,
+		       -EPROTOTYPE) ||
+	    run_import(&wrong_schema_meta, &import_input, &import_output,
+		       -EPROTOTYPE) ||
+	    run_import(&wrong_contract_meta, &import_input, &import_output,
+		       -EPROTOTYPE))
+		return 1;
+	puts("EBPFOS_EXECUTOR_PORTAL_TYPE_PASS abi=REJECT context=REJECT schema=REJECT contract=REJECT typed_output=NOT_YET_PROVEN status=SEPARATE");
 
 	/* Partial bundle, relabel, and stale inputs are rejected before engagement. */
 	if (seal_pair(package, control, "split-reader", "split-writer", mutant))
@@ -572,11 +1270,19 @@ int main(void)
 			return 1;
 	}
 	puts("EBPFOS_EXECUTOR_ROOT_ROLLBACK_PASS grants=BURNED epoch=1 ids=RETIRED");
+	meta_close(&target_meta);
 
-	if (seal_pair(package, control, "split-v2-reader", "split-v2-writer", target) ||
-	    expected_snapshot(control, 2, &target_meta, target, &target_expected))
+	if (meta_load("portal-v1", 0, &portal_v1_meta, &target_desc,
+		      &portal_v1_sig, &portal_v1_sig_size) ||
+	    meta_seal(control, &portal_v1_meta, &target_desc, portal_v1_sig,
+		      portal_v1_sig_size) ||
+	    portal_provider_pair(control, "portal-v1", target) ||
+	    expected_snapshot(control, 2, &portal_v1_meta, target,
+			      &target_expected))
 		return 1;
-	readers.meta = &target_meta;
+	free(portal_v1_sig);
+	portal_v1_sig = NULL;
+	readers.meta = &portal_v1_meta;
 	readers.source = &source_expected;
 	readers.target = &target_expected;
 	for (index = 0; index < READER_THREADS; index++)
@@ -585,7 +1291,7 @@ int main(void)
 	if (wait_count(&readers.pre))
 		return 1;
 	publish_call(&input, 1, 2, target, 0);
-	if (run_meta(&target_meta, &input, &output, 0) ||
+	if (run_meta(&portal_v1_meta, &input, &output, 0) ||
 	    memcmp(&output.snapshot, &target_expected, sizeof(target_expected)) ||
 	    wait_count(&readers.post))
 		atomic_failures++;
@@ -605,6 +1311,208 @@ int main(void)
 	}
 
 	{
+		unsigned char before[32], after[32];
+
+		import_read(&import_input, 2);
+		if (run_import(&caller_meta, &import_input, &import_output, 0) ||
+		    import_output.portal.observed_epoch != 2 ||
+		    import_output.portal.provider_prog_id != target[0].prog_id ||
+		    exact_portal_read(&import_output))
+			return 1;
+		printf("EBPFOS_EXECUTOR_PORTAL_TYPED_PASS epoch=2 prog_id=%u result=1024 visible_size=1024 payload_sha256=%s\n",
+		       target[0].prog_id, EBPFOS_EXECUTOR_PORTAL_READ_DATA_SHA256);
+		if (provider_map_digest(target[0].map_fd, before))
+			return 1;
+		import_call(&import_input, EBPFOS_EXECUTOR_IMPORT_ACTION_CALL,
+			    EBPFOS_EXECUTOR_ROOT_ROLE_0, 2);
+		import_input.portal.context.op = EBPFOS_FILE_OP_WRITE;
+		import_input.portal.context.flags = EBPFOS_FILE_F_APPEND;
+		import_input.portal.context.sequence = 3;
+		import_input.portal.context.offset = EBPFOS_FILE_BPF_DATA_SIZE;
+		import_input.portal.context.count = 1;
+		import_input.portal.context.visible_size =
+			EBPFOS_FILE_BPF_DATA_SIZE;
+		import_input.portal.context.data_size = 1;
+		import_input.portal.context.data[0] = 0xa5;
+		if (run_import(&caller_meta, &import_input, &import_output, -EACCES) ||
+		    import_output.portal.observed_epoch ||
+		    import_output.portal.provider_prog_id ||
+		    import_output.portal.provider_status ||
+		    provider_map_digest(target[0].map_fd, after) ||
+		    memcmp(before, after, sizeof(before)))
+			return 1;
+		import_read(&import_input, 2);
+		if (run_import(&caller_meta, &import_input, &import_output, 0) ||
+		    exact_portal_read(&import_output))
+			return 1;
+		puts("EBPFOS_EXECUTOR_PORTAL_METHOD_PASS sealed_method=READ requested_op=WRITE errno=EACCES engagement=0 map_digest=UNCHANGED valid_read=PASS");
+	}
+
+	if (meta_load("portal-v2", 0, &portal_v2_meta, &target_desc,
+		      &portal_v2_sig, &portal_v2_sig_size) ||
+	    meta_seal(control, &portal_v2_meta, &target_desc, portal_v2_sig,
+		      portal_v2_sig_size) ||
+	    portal_provider_pair(control, "portal-v2", portal_failed))
+		return 1;
+	free(portal_v2_sig);
+	portal_v2_sig = NULL;
+	publish_call(&input, 2, 3, portal_failed,
+		     EBPFOS_EXECUTOR_ROOT_F_TEST_FAIL_AFTER_STAGE);
+	if (run_meta(&portal_v2_meta, &input, &output, -ECANCELED) ||
+	    admission_state(control, &portal_failed[0], EBPFOS_ADMISSION_BURNED) ||
+	    admission_state(control, &portal_failed[1], EBPFOS_ADMISSION_BURNED) ||
+	    read_snapshot(&portal_v2_meta, &observed) ||
+	    memcmp(&observed, &target_expected, sizeof(observed)))
+		return 1;
+	import_read(&import_input, 2);
+	if (run_import(&caller_meta, &import_input, &import_output, 0) ||
+	    import_output.portal.provider_prog_id != target[0].prog_id ||
+	    exact_portal_read(&import_output))
+		return 1;
+	{
+		uint32_t ids[4] = {
+			portal_failed[0].prog_id, portal_failed[0].map_id,
+			portal_failed[1].prog_id, portal_failed[1].map_id,
+		};
+
+		ebpfos_admitted_component_close(&portal_failed[0]);
+		ebpfos_admitted_component_close(&portal_failed[1]);
+		if (wait_retired(ids[0], 1) || wait_retired(ids[1], 0) ||
+		    wait_retired(ids[2], 1) || wait_retired(ids[3], 0))
+			return 1;
+	}
+	puts("EBPFOS_EXECUTOR_PORTAL_ROLLBACK_PASS epoch=2 provider=v1 grants=BURNED candidate_ids=RETIRED typed_read=UNCHANGED");
+
+	if (portal_provider_pair(control, "portal-v2", portal_target))
+		return portal_failure("pair-load", errno, NULL, 0, 0);
+	if (expected_snapshot(control, 3, &portal_v2_meta, portal_target,
+			      &portal_target_expected))
+		return portal_failure("pair-snapshot", errno, NULL, 0, 0);
+	portal_readers.caller = &caller_meta;
+	portal_readers.old_prog_id = target[0].prog_id;
+	portal_readers.new_prog_id = portal_target[0].prog_id;
+	if (portal_pin_publisher())
+		return portal_failure("publisher-affinity", errno,
+				      &portal_readers, 0, 0);
+	for (index = 0; index < PORTAL_READER_THREADS; index++) {
+		portal_args[index].state = &portal_readers;
+		portal_args[index].cpu = index + 1;
+		if ((thread_error = pthread_create(
+			     &threads[index], NULL, portal_reader_worker,
+			     &portal_args[index])))
+			return portal_failure("thread-create", thread_error,
+					      &portal_readers, 0, 0);
+	}
+	if (wait_portal_affinity(&portal_readers))
+		return portal_failure("worker-affinity", errno,
+				      &portal_readers, 0, 0);
+	if (wait_count(&portal_readers.pre))
+		return portal_failure("pre-count", errno, &portal_readers, 0, 0);
+	if (wait_active_nonzero(control, &target[0], &old_active_before,
+				&old_entries_before))
+		return portal_failure("wait-active-nonzero", errno,
+				      &portal_readers, old_active_before,
+				      old_entries_before);
+	if (admission_map_rehashes(control, &portal_target[0],
+				   &target_map_rehashes_before) ||
+	    target_map_rehashes_before)
+		return portal_failure("target-rehash-before", EPROTO,
+				      &portal_readers, old_active_before,
+				      old_entries_before);
+	publish_call(&input, 2, 3, portal_target, 0);
+	if (run_meta(&portal_v2_meta, &input, &output, 0))
+		return portal_failure("publish", errno, &portal_readers,
+				      old_active_before, old_entries_before);
+	if (memcmp(&output.snapshot, &portal_target_expected,
+		   sizeof(portal_target_expected)))
+		return portal_failure("publish-snapshot", EPROTO, &portal_readers,
+				      old_active_before, old_entries_before);
+	if (admission_runtime(control, &target[0], &old_active_current_after,
+			      &old_entries_after, &old_retired_epoch,
+			      &old_entries_at_publication,
+			      &old_active_after, &old_map_rehashes))
+		return portal_failure("old-publication-counter-read", errno,
+				      &portal_readers, old_active_current_after,
+				      old_entries_after);
+	if (old_retired_epoch != 3 || !old_active_after ||
+	    old_entries_at_publication != old_entries_after || old_map_rehashes ||
+	    admission_map_rehashes(control, &portal_target[0],
+				   &target_map_rehashes_after) ||
+	    target_map_rehashes_after)
+		return portal_counter_failure(
+			&portal_readers, old_active_current_after, old_entries_after,
+			old_retired_epoch, old_active_after,
+			old_entries_at_publication);
+	atomic_store_explicit(&portal_readers.published, 1, memory_order_release);
+	if (wait_count(&portal_readers.post))
+		return portal_failure("post-count", errno, &portal_readers,
+				      old_active_current_after, old_entries_after);
+	if (wait_old_drained(control, &target[0], &old_entries_drained))
+		return portal_failure("drain", errno, &portal_readers,
+				      old_active_current_after, old_entries_after);
+	post_drain_baseline = atomic_load(&portal_readers.post);
+	if (wait_count_delta(&portal_readers.post, post_drain_baseline))
+		return portal_failure("post-new-call-count", errno,
+				      &portal_readers, 0, old_entries_drained);
+	atomic_store(&portal_readers.stop, 1);
+	for (index = 0; index < PORTAL_READER_THREADS; index++)
+		if ((thread_error = pthread_join(threads[index], NULL)))
+			return portal_failure("thread-join", thread_error,
+					      &portal_readers, 0,
+					      old_entries_drained);
+	if (admission_runtime(control, &target[0], &old_active_final,
+			      &old_entries_final, &final_retired_epoch,
+			      &final_entries_at_publication,
+			      &final_active_at_publication,
+			      &final_old_map_rehashes))
+		return portal_failure("final-counter-read", errno,
+				      &portal_readers, old_active_final,
+				      old_entries_final);
+	if (atomic_load(&portal_readers.mixed) ||
+	    atomic_load(&portal_readers.errors) ||
+	    old_active_final ||
+	    old_entries_final != old_entries_drained ||
+	    final_retired_epoch != old_retired_epoch ||
+	    final_entries_at_publication != old_entries_at_publication ||
+	    final_active_at_publication != old_active_after ||
+	    final_old_map_rehashes != old_map_rehashes ||
+	    admission_state(control, &portal_target[0],
+			    EBPFOS_ADMISSION_CONSUMED) ||
+	    admission_state(control, &portal_target[1],
+			    EBPFOS_ADMISSION_CONSUMED))
+		return portal_failure("final-counter-invariants", EPROTO,
+				      &portal_readers, old_active_final,
+				      old_entries_final);
+	printf("EBPFOS_EXECUTOR_PORTAL_ATOMIC_PASS epoch=2->3 old_prog_id=%u new_prog_id=%u pre=%u post=%u old_active_before=%u old_active_after=%u old_active_current_after=%u retired_epoch=%llu old_entries_before=%llu old_entries_at_publication=%llu old_entries_after=%llu old_active_final=%u old_entries_drained=%llu old_entries_final=%llu old_entry_delta=0 old_reentry=0 old_after_publish=%u old_map_rehashes=%llu target_map_rehashes_before=%llu target_map_rehashes_after=%llu diagnostic_only=1 mixed=%u errors=%u typed_payload_sha256=%s identity=INSTANCE_REPLACEMENT load_image=SAME provider_workload=CANONICAL_BPF_BOUNDED hold_iterations=%u topology=publisher-cpu0,workers-cpu1-3 affinity=PINNED cpus=4 evidence=POST_PUBLICATION_RETIREMENT_FENCE_AND_MONOTONIC_ENTRY_COUNTERS\n",
+	       target[0].prog_id, portal_target[0].prog_id,
+	       atomic_load(&portal_readers.pre), atomic_load(&portal_readers.post),
+	       old_active_before, old_active_after, old_active_current_after,
+	       (unsigned long long)old_retired_epoch,
+	       (unsigned long long)old_entries_before,
+	       (unsigned long long)old_entries_at_publication,
+	       (unsigned long long)old_entries_after, old_active_final,
+	       (unsigned long long)old_entries_drained,
+	       (unsigned long long)old_entries_final,
+	       atomic_load(&portal_readers.old_after_publish),
+	       (unsigned long long)old_map_rehashes,
+	       (unsigned long long)target_map_rehashes_before,
+	       (unsigned long long)target_map_rehashes_after,
+	       atomic_load(&portal_readers.mixed), atomic_load(&portal_readers.errors),
+	       EBPFOS_EXECUTOR_PORTAL_READ_DATA_SHA256,
+	       EBPFOS_EXECUTOR_PORTAL_HOLD_ITERATIONS);
+	{
+		uint32_t old_ids[4] = { target[0].prog_id, target[0].map_id,
+					 target[1].prog_id, target[1].map_id };
+
+		if (close_component_keep_ids(&target[0]) ||
+		    close_component_keep_ids(&target[1]) ||
+		    wait_retired(old_ids[0], 1) || wait_retired(old_ids[1], 0) ||
+		    wait_retired(old_ids[2], 1) || wait_retired(old_ids[3], 0))
+			return 1;
+	}
+	puts("EBPFOS_EXECUTOR_PORTAL_LIFETIME_PASS old_active=DRAINED old_reentry=0 old_instance=RETIRED after_callers=STOPPED active_instance=HELD_BY_ROOT");
+
+	{
 		uint32_t source_ids[4] = { source[0].prog_id, source[0].map_id,
 					   source[1].prog_id, source[1].map_id };
 		if (close_component_keep_ids(&source[0]) ||
@@ -613,17 +1521,25 @@ int main(void)
 		    wait_retired(source_ids[2], 1) || wait_retired(source_ids[3], 0))
 			failures++;
 	}
-	if (close_component_keep_ids(&target[0]) ||
-	    close_component_keep_ids(&target[1]) ||
-	    !id_alive(target[0].prog_id, 1) || !id_alive(target[0].map_id, 0) ||
-	    !id_alive(target[1].prog_id, 1) || !id_alive(target[1].map_id, 0))
+	if (close_component_keep_ids(&portal_target[0]) ||
+	    close_component_keep_ids(&portal_target[1]) ||
+	    !id_alive(portal_target[0].prog_id, 1) ||
+	    !id_alive(portal_target[0].map_id, 0) ||
+	    !id_alive(portal_target[1].prog_id, 1) ||
+	    !id_alive(portal_target[1].map_id, 0))
 		failures++;
 	if (!failures)
 		puts("EBPFOS_EXECUTOR_ROOT_LIFETIME_PASS old=RETIRED active=HELD_BY_ROOT");
-	puts("EBPFOS_EXECUTOR_ROOT_BOUNDARY roles_closed=0 hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE admission=SIGNED");
+	puts("EBPFOS_EXECUTOR_ROOT_BOUNDARY roles_closed=0 hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE admission=SIGNED portal_context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE");
 
+	meta_close(&wrong_abi_meta);
+	meta_close(&wrong_context_meta);
+	meta_close(&wrong_schema_meta);
+	meta_close(&wrong_contract_meta);
+	meta_close(&caller_meta);
 	meta_close(&source_meta);
-	meta_close(&target_meta);
+	meta_close(&portal_v1_meta);
+	meta_close(&portal_v2_meta);
 	ebpfos_package_close(package);
 	close(control);
 	return failures ? 1 : 0;

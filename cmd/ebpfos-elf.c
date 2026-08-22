@@ -6,6 +6,7 @@
 #include <fcntl.h>
 #include <linux/bpf.h>
 #include <linux/unistd.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,8 +28,34 @@
 
 #define EBPFOS_DEFAULT_VERIFIER_LOG_SIZE (1U << 20)
 #define EBPFOS_PROVIDER_VERIFIER_LOG_SIZE (16U << 20)
-#define EBPFOS_MAX_VERIFIER_LOG_SIZE (64U << 20)
+#define EBPFOS_MAX_VERIFIER_LOG_SIZE (128U << 20)
 #define EBPFOS_VERIFIER_LOG_ALIGN 4096U
+
+int ebpfos_verifier_log_retry_size(uint32_t true_size, size_t current_size,
+				    size_t *retry_size)
+{
+	uint64_t rounded;
+
+	if (!retry_size) {
+		errno = EINVAL;
+		return -1;
+	}
+	*retry_size = 0;
+	if (current_size > EBPFOS_MAX_VERIFIER_LOG_SIZE ||
+	    true_size <= current_size) {
+		errno = EINVAL;
+		return -1;
+	}
+	rounded = ((uint64_t)true_size + EBPFOS_VERIFIER_LOG_ALIGN - 1U) &
+		  ~(uint64_t)(EBPFOS_VERIFIER_LOG_ALIGN - 1U);
+	if (rounded < true_size || rounded > EBPFOS_MAX_VERIFIER_LOG_SIZE ||
+	    rounded > UINT32_MAX) {
+		errno = E2BIG;
+		return -1;
+	}
+	*retry_size = (size_t)rounded;
+	return 0;
+}
 
 static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
 {
@@ -331,7 +358,7 @@ static int patch_relocations(const void *data, size_t size,
 			}
 		}
 	}
-	return (opts->map_symbol ? map_patched != 1 : map_patched) ||
+	return (opts->map_symbol ? !map_patched : map_patched) ||
 	       (opts->kfunc_count ? kfunc_patched != opts->kfunc_count :
 				     kfunc_patched) ? -1 : 0;
 }
@@ -350,7 +377,9 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	size_t log_size;
 	size_t instruction_count;
 	unsigned int program_index;
+	bool log_truncated = false;
 	int fd = -1;
+	int load_errno = 0;
 
 	if (!data || !size || !source || !section || !opts) {
 		errno = EINVAL;
@@ -396,31 +425,45 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	attr.log_size = (uint32_t)log_size;
 	attr.log_level = 1;
 	fd = bpf_syscall(BPF_PROG_LOAD, &attr);
-	while (fd < 0 && errno == ENOSPC && attr.log_true_size > log_size &&
-	       attr.log_true_size <= EBPFOS_MAX_VERIFIER_LOG_SIZE) {
-		size_t next_size =
-			(attr.log_true_size + EBPFOS_VERIFIER_LOG_ALIGN - 1U) &
-			~(size_t)(EBPFOS_VERIFIER_LOG_ALIGN - 1U);
-		char *next_log = calloc(1, next_size);
+	load_errno = errno;
+	if (fd < 0 && load_errno == ENOSPC) {
+		size_t next_size;
 
-		if (!next_log)
-			break;
-		free(log);
-		log = next_log;
-		log_size = next_size;
-		attr.log_buf = (uint64_t)(uintptr_t)log;
-		attr.log_size = (uint32_t)log_size;
-		attr.log_true_size = 0;
-		fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+		if (!ebpfos_verifier_log_retry_size(attr.log_true_size, log_size,
+						    &next_size)) {
+			char *next_log = calloc(1, next_size);
+
+			if (!next_log) {
+				load_errno = errno;
+			} else {
+				free(log);
+				log = next_log;
+				log_size = next_size;
+				attr.log_buf = (uint64_t)(uintptr_t)log;
+				attr.log_size = (uint32_t)log_size;
+				attr.log_true_size = 0;
+				fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+				load_errno = errno;
+			}
+		} else {
+			/* Preserve the kernel's truncation errno, not helper errno. */
+			load_errno = ENOSPC;
+		}
 	}
-	if (fd < 0)
+	if (fd < 0) {
+		log_truncated = load_errno == ENOSPC;
 		fprintf(stderr,
-			"BPF_PROG_LOAD %s/%s: %s (log=%zu true=%u)\n%s\n",
-			source, section, strerror(errno), log_size,
-			attr.log_true_size, log);
+			"BPF_PROG_LOAD %s/%s: %s (log=%zu true=%u verifier_log=%s)\n%s\n",
+			source, section, strerror(load_errno), log_size,
+			attr.log_true_size,
+			log_truncated ? "TRUNCATED" : "COMPLETE", log);
+		errno = load_errno;
+	}
 out:
 	free(instructions);
 	free(log);
+	if (fd < 0 && load_errno)
+		errno = load_errno;
 	return fd;
 }
 

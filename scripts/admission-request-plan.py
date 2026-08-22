@@ -60,7 +60,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "signer_class": "fault-test",
         "test_only": True,
         "runtime_policy_sha256": (
-            "sha256:40f6ac8b59bd88041a6cb945cfd2fccf47c33c14462bc14793be00e9e3f7a494"
+            "sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f"
         ),
         "requests": {
             "policy-g1": (

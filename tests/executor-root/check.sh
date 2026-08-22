@@ -6,7 +6,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 vmlinux=${EXECUTOR_ROOT_VMLINUX:?EXECUTOR_ROOT_VMLINUX is required}
 bpftool=${BPFTOOL:-"$root/kernel/tools/bpf/bpftool/bpftool"}
 package=${EXECUTOR_ROOT_ADMISSION_PACKAGE:-"$root/.build/admission/fault-test/package"}
-runtime_sha=sha256:40f6ac8b59bd88041a6cb945cfd2fccf47c33c14462bc14793be00e9e3f7a494
+runtime_sha=sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f
 contract="$root/contracts/platform/executor-root-regression.json"
 matrix="$root/contracts/platform/x86_64-kvm-virtio.mvp.json"
 temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-executor-root.XXXXXX")
@@ -20,18 +20,26 @@ clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 	-I"$root/components/include" -I"$temporary" -Wall -Wextra -Werror \
 	-c "$root/components/mvp/root/executor_root.bpf.c" \
 	-o "$temporary/executor-root.bpf.o"
+clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+	-I"$root/components/include" -Wall -Wextra -Werror \
+	-c "$root/components/mvp/root/executor_portal_test_provider.bpf.c" \
+	-o "$temporary/executor-portal-test-provider.bpf.o"
 llvm-readelf -r "$temporary/executor-root.bpf.o" |
 	grep -q 'bpf_ebpfos_executor_root_publish'
 llvm-readelf -r "$temporary/executor-root.bpf.o" |
 	grep -q 'bpf_ebpfos_executor_root_read'
+llvm-readelf -r "$temporary/executor-root.bpf.o" |
+	grep -q 'bpf_ebpfos_executor_root_call'
 python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
 	--contract "$contract" --matrix "$matrix" --package "$package" \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
+	--portal-provider-object "$temporary/executor-portal-test-provider.bpf.o" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/bundle"
 python3 "$root/tools/component-gen/executor_root_gen.py" verify \
 	--contract "$contract" --matrix "$matrix" --package "$package" \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
+	--portal-provider-object "$temporary/executor-portal-test-provider.bpf.o" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/bundle"
 
@@ -40,6 +48,7 @@ printf '\001' >>"$temporary/stale-bundle/maps/target.manifest.bin"
 if python3 "$root/tools/component-gen/executor_root_gen.py" verify \
 	--contract "$contract" --matrix "$matrix" --package "$package" \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
+	--portal-provider-object "$temporary/executor-portal-test-provider.bpf.o" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/stale-bundle"; then
 	echo "stale executor-root map mutant passed" >&2
@@ -67,5 +76,9 @@ cc -fsyntax-only -O2 -Wall -Wextra -Werror -std=gnu11 \
 	"$root/cmd/ebpfos-executor-root-test.c" "$root/cmd/ebpfos-elf.c" \
 	"$root/cmd/ebpfos-package.c" "$root/cmd/ebpfos-json.c" \
 	"$root/cmd/ebpfos-sha256.c"
+cc -O2 -Wall -Wextra -Werror -std=gnu11 -I"$root/cmd" \
+	"$root/tests/executor-root/test-verifier-log.c" \
+	"$root/cmd/ebpfos-elf.c" -o "$temporary/test-verifier-log"
+"$temporary/test-verifier-log"
 "$root/tests/mvp-closure/check-native-boundary.sh"
-printf 'EXECUTOR_ROOT_FOCUSED_PASS roles=2 signed_bundle=RUNTIME_REQUIRED relabel=REJECT stale_map=REJECT hardware_root_claim=NOT_MADE roles_closed=0\n'
+printf 'EXECUTOR_ROOT_FOCUSED_PASS roles=2 import_manifest=CACHED caller_policy_bound=1216 signed_bundle=RUNTIME_REQUIRED relabel=REJECT stale_map=REJECT hardware_root_claim=NOT_MADE roles_closed=0\n'

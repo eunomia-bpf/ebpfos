@@ -202,7 +202,18 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/executor-root.generated.h" ] ||
 	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/source.p7s" ] ||
 	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/target.p7s" ] ||
-	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/amplification.p7s" ]; then
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/amplification.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/caller.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/caller-wrong-abi.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/caller-wrong-context.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/caller-wrong-schema.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/caller-wrong-contract.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v1.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v2.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v1-file.reader.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v1-file.writer.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v2-file.reader.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v2-file.writer.p7s" ]; then
 		echo "missing signed executor-root bundle" >&2
 		exit 2
 	fi

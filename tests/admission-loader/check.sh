@@ -9,7 +9,7 @@ trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 uapi_sha256=b7511e2e53baa0d8a96d53b1c4b327c048650cd114a154757ffe127b9feead44
 compiler_policy=sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb
 production_policy=sha256:05528b7df3706a6ecc4c2168c01cbad8d5353e9c46ab3e482763df0b225f278a
-fault_policy=sha256:40f6ac8b59bd88041a6cb945cfd2fccf47c33c14462bc14793be00e9e3f7a494
+fault_policy=sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f
 
 printf '%s  %s\n' "$uapi_sha256" "$root/kernel/include/uapi/linux/ebpfos.h" |
 	sha256sum -c -

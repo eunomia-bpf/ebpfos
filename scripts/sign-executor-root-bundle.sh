@@ -41,7 +41,7 @@ python3 - "$BUNDLE/manifest.json" >"$PLAN" <<'PY'
 import json, pathlib, re, sys
 manifest = json.loads(pathlib.Path(sys.argv[1]).read_bytes())
 requests = manifest.get("signing_requests")
-if not isinstance(requests, list) or len(requests) != 3:
+if not isinstance(requests, list) or not requests:
     raise SystemExit("invalid executor-root signing request set")
 seen = set()
 safe = re.compile(r"[A-Za-z0-9._/-]+\Z")
@@ -59,6 +59,7 @@ for item in requests:
 PY
 
 TAB=$(printf '\t')
+SIGNED_COUNT=$(wc -l <"$PLAN")
 while IFS="$TAB" read -r REQUEST_ID PAYLOAD_REL SIGNATURE_REL MAXIMUM; do
 	PAYLOAD="$BUNDLE/$PAYLOAD_REL"
 	SIGNATURE="$BUNDLE/$SIGNATURE_REL"
@@ -92,4 +93,5 @@ if grep -R -a -l -- 'PRIVATE KEY' "$BUNDLE" 2>/dev/null | grep -q .; then
 fi
 rm -f -- "$PLAN"
 PLAN=
-printf 'EXECUTOR_ROOT_SIGNED descriptors=3 private_material=0\n'
+printf 'EXECUTOR_ROOT_SIGNED descriptors=%s private_material=0\n' \
+	"$SIGNED_COUNT"
