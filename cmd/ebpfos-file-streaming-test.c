@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "ebpfos-elf.h"
+#include "ebpfos-marker.h"
 #ifdef EBPFOS_SIGNED_FAULT_TEST
 #include "ebpfos-package.h"
 #include "ebpfos-sha256.h"
@@ -95,9 +96,9 @@ static int emit_atomic_marker(const char *format, ...)
 	fd = open("/dev/kmsg", O_WRONLY | O_CLOEXEC);
 	if (fd < 0)
 		return -1;
-	written = write(fd, record, (size_t)length);
-	if (written != length) {
-		int saved_errno = written < 0 ? errno : EIO;
+	written = ebpfos_write_atomic_record(fd, record, (size_t)length);
+	if (written) {
+		int saved_errno = errno;
 
 		close(fd);
 		errno = saved_errno;
@@ -107,6 +108,14 @@ static int emit_atomic_marker(const char *format, ...)
 		return -1;
 	return 0;
 }
+
+#define EMIT_REQUIRED_MARKER(...)                                         \
+	do {                                                               \
+		if (emit_atomic_marker(__VA_ARGS__)) {                       \
+			perror("emit atomic test marker");                    \
+			goto out;                                             \
+		}                                                          \
+	} while (0)
 
 /* Mirror of the kernel-private experiment ABI; deliberately not public UAPI. */
 struct ebpfos_ioc_file_split_publish_experimental {
@@ -6793,7 +6802,7 @@ int main(void)
 		   checkpoint_image_sha256);
 #endif
 
-	printf("EBPFOS_BUSYBOX_4OFD_PASS sha256=%s pids=%d,%d,%d,%d cookies=%llu,%llu,%llu,%llu begin_phases=%u,%u,%u,%u records=%u per_writer=%u bytes=%u enospc=0\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_BUSYBOX_4OFD_PASS sha256=%s pids=%d,%d,%d,%d cookies=%llu,%llu,%llu,%llu begin_phases=%u,%u,%u,%u records=%u per_writer=%u bytes=%u enospc=0\n",
 	       EBPFOS_BUSYBOX_SHA256,
 	       (int)writers[0].pid, (int)writers[1].pid,
 	       (int)writers[2].pid, (int)writers[3].pid,
@@ -6806,7 +6815,7 @@ int main(void)
 	       writers[2].feeder_witness_phase,
 	       writers[3].feeder_witness_phase, TOTAL_RECORDS,
 	       RECORDS_PER_WRITER, TOTAL_RECORDS * RECORD_SIZE);
-	printf("EBPFOS_STREAMING_CATCHUP_PASS captured=%llu phase_capture=%llu,%llu,%llu replayed=%llu verified=%llu batches=%llu wraps=%llu high_water=%llu backpressure=%llu waiters=%llu calls=%u empty_eagain=%u\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_STREAMING_CATCHUP_PASS captured=%llu phase_capture=%llu,%llu,%llu replayed=%llu verified=%llu batches=%llu wraps=%llu high_water=%llu backpressure=%llu waiters=%llu calls=%u empty_eagain=%u\n",
 	       (unsigned long long)cutover_replace.captured_deltas,
 	       (unsigned long long)
 		cutover_replace.snapshotting_captured_deltas,
@@ -6820,7 +6829,7 @@ int main(void)
 	       (unsigned long long)cutover_replace.backpressure_waits,
 	       (unsigned long long)cutover_replace.quiesce_waiters,
 	       catchup_calls, EMPTY_CATCHUP_WITNESS);
-	printf("EBPFOS_STREAMING_BOUNDED_FREEZE_PASS tail=%llu limit=%u quiesce=%llu pending=%llu waiters=%llu active_at_commit=%llu\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_STREAMING_BOUNDED_FREEZE_PASS tail=%llu limit=%u quiesce=%llu pending=%llu waiters=%llu active_at_commit=%llu\n",
 	       (unsigned long long)cutover_replace.freeze_tail_deltas,
 	       EBPFOS_FILE_COMMIT_TAIL,
 	       (unsigned long long)cutover_replace.quiesce_captured_deltas,
@@ -6935,7 +6944,7 @@ int main(void)
 		goto out;
 	}
 #else
-	printf("EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS provider=%llu epoch=%llu size=%zu digest=%016llx native_backing=%llu\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_REAL_FILE_STREAMING_REPLACE_PASS provider=%llu epoch=%llu size=%zu digest=%016llx native_backing=%llu\n",
 	       (unsigned long long)after.provider_id,
 	       (unsigned long long)after.epoch, expected_size,
 	       (unsigned long long)digest_bytes(observed, expected_size),
@@ -6956,7 +6965,7 @@ int main(void)
 		perror("emit atomic split-pair seal marker");
 		goto out;
 	}
-	printf("EBPFOS_SPLIT_PAIR_PUBLISH_PASS implementation=%llu reader=%llu writer=%llu grants=%llu,%llu epoch=%llu frontier=%llu lineage_prog=%u lineage_map=%u bytes=%zu swapped=EPROTOTYPE reuse=EALREADY\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_SPLIT_PAIR_PUBLISH_PASS implementation=%llu reader=%llu writer=%llu grants=%llu,%llu epoch=%llu frontier=%llu lineage_prog=%u lineage_map=%u bytes=%zu swapped=EPROTOTYPE reuse=EALREADY\n",
 	       (unsigned long long)split_publish.implementation_provider_id,
 	       (unsigned long long)split_publish.reader_provider_id,
 	       (unsigned long long)split_publish.writer_provider_id,
@@ -6966,12 +6975,12 @@ int main(void)
 	       (unsigned long long)split_publish.publish_frontier,
 	       split_status.active_prog_id, split_status.active_map_id,
 	       split_size);
-	printf("EBPFOS_SPLIT_STATE_IMPORT_PASS frontier=%llu bytes=%zu reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u exact=1\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_SPLIT_STATE_IMPORT_PASS frontier=%llu bytes=%zu reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u exact=1\n",
 	       (unsigned long long)split_publish.publish_frontier,
 	       expected_size, split_publish.reader_prog_id,
 	       split_publish.reader_map_id, split_publish.writer_prog_id,
 	       split_publish.writer_map_id);
-	printf("EBPFOS_SPLIT_DISPATCH_PASS publish_frontier=%llu synchronized_frontier=%llu bytes=%zu lineage_prog=%u lineage_map=%u reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u e4_unchanged=1\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_SPLIT_DISPATCH_PASS publish_frontier=%llu synchronized_frontier=%llu bytes=%zu lineage_prog=%u lineage_map=%u reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u e4_unchanged=1\n",
 	       (unsigned long long)split_publish.publish_frontier,
 	       (unsigned long long)(retired_status.last_sequence + 3U),
 	       split_size, split_status.active_prog_id,
@@ -6999,7 +7008,7 @@ int main(void)
 		perror("emit atomic split repair marker");
 		goto out;
 	}
-	printf("EBPFOS_SPLIT_LINEAGE_RETIRE_PASS retire_frontier=%llu lineage_acquires=%llu frozen=%llu lineage_prog=%u lineage_map=%u destroyed=ENOENT post_retire_frontier=%llu repaired_frontier=%llu bytes=%zu exactly_once=1 post_retire_lineage_delta=0\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_SPLIT_LINEAGE_RETIRE_PASS retire_frontier=%llu lineage_acquires=%llu frozen=%llu lineage_prog=%u lineage_map=%u destroyed=ENOENT post_retire_frontier=%llu repaired_frontier=%llu bytes=%zu exactly_once=1 post_retire_lineage_delta=0\n",
 	       (unsigned long long)(retired_status.last_sequence + 5U),
 	       (unsigned long long)split_retired.lineage_acquires,
 	       (unsigned long long)lineage_acquires_at_retire,
@@ -7007,7 +7016,7 @@ int main(void)
 	       (unsigned long long)(retired_status.last_sequence + 7U),
 	       (unsigned long long)split_post_repaired.reader_frontier,
 	       post_retire_repair_size);
-	printf("EBPFOS_SPLIT_CHECKPOINT_SEAL_PASS checkpoint=%llu source_epoch=%llu restore_generation=%llu frontier=%llu last_sequence=%llu bytes=%zu image_sha256=%s reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u roles_destroyed=ENOENT e4_remains=ENOENT open_fds_closed=5 copyout_rollback=1 abstract_state_exact=1 authority_preserved=1\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_SPLIT_CHECKPOINT_SEAL_PASS checkpoint=%llu source_epoch=%llu restore_generation=%llu frontier=%llu last_sequence=%llu bytes=%zu image_sha256=%s reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u roles_destroyed=ENOENT e4_remains=ENOENT open_fds_closed=5 copyout_rollback=1 abstract_state_exact=1 authority_preserved=1\n",
 	       (unsigned long long)
 		le64toh(split_checkpoint.manifest.checkpoint_id),
 	       (unsigned long long)
@@ -7020,10 +7029,10 @@ int main(void)
 	       post_retire_repair_size, checkpoint_image_sha256,
 	       checkpoint_reader_prog_id, checkpoint_reader_map_id,
 	       checkpoint_writer_prog_id, checkpoint_writer_map_id);
-	printf("EBPFOS_SPLIT_RESTORE_ROLLBACK_PASS checkpoint=%llu after_reader_import=ECANCELED after_reply_copyout=ECANCELED burned_pairs=2 reader_imported=1 writer_untouched=1 reply_prepared=1 open_fds_closed=5 failed_ids_destroyed=8 checkpoint_reused=1 abstract_state_exact=1 native_delta=0 authority_preserved=1\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_SPLIT_RESTORE_ROLLBACK_PASS checkpoint=%llu after_reader_import=ECANCELED after_reply_copyout=ECANCELED burned_pairs=2 reader_imported=1 writer_untouched=1 reply_prepared=1 open_fds_closed=5 failed_ids_destroyed=8 checkpoint_reused=1 abstract_state_exact=1 native_delta=0 authority_preserved=1\n",
 	       (unsigned long long)
 		le64toh(split_restore.manifest.checkpoint_id));
-	printf("EBPFOS_SPLIT_CHECKPOINT_RESTORE_PASS checkpoint=%llu source_epoch=%llu restored_epoch=%llu restore_generation=%llu frontier=%llu bytes=%zu image_sha256=%s old_roles_destroyed=ENOENT reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u invalid_attempts=5 post_claim_failpoints=2 full_read_exact=1 exact_once_repair=1 post_restore_lineage_delta=0 native_delta=0 e4_remains=ENOENT authority_preserved=1\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_SPLIT_CHECKPOINT_RESTORE_PASS checkpoint=%llu source_epoch=%llu restored_epoch=%llu restore_generation=%llu frontier=%llu bytes=%zu image_sha256=%s old_roles_destroyed=ENOENT reader_prog=%u reader_map=%u writer_prog=%u writer_map=%u invalid_attempts=5 post_claim_failpoints=2 full_read_exact=1 exact_once_repair=1 post_restore_lineage_delta=0 native_delta=0 e4_remains=ENOENT authority_preserved=1\n",
 	       (unsigned long long)
 		le64toh(split_restore.manifest.checkpoint_id),
 	       (unsigned long long)
@@ -7034,7 +7043,7 @@ int main(void)
 	       restore_repair_size, checkpoint_image_sha256,
 	       restore_reader_prog_id, restore_reader_map_id,
 	       restore_writer_prog_id, restore_writer_map_id);
-	printf("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_SIGNED_ADMISSION_PASS policies=%llu,%llu native_generation=%llu e2_grant=%llu e3_grant=%llu e4_grant=%llu states=%u,%u,%u wrong_active_digest=EXDEV signed_v1=0\n",
 	       (unsigned long long)policy_g1.generation,
 	       (unsigned long long)policy_g2.generation,
 	       (unsigned long long)native_admission.active.policy_generation,
@@ -7044,13 +7053,13 @@ int main(void)
 	       e2_info.admission_state, e3_info.admission_state,
 	       e4_info.admission_state);
 #else
-	printf("EBPFOS_REAL_FILE_V1_TO_V2_PASS e2_provider=%llu epoch=%llu base_sequence=%llu base_size=%zu digest=%016llx pids_stable=4 ofds_stable=4\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_REAL_FILE_V1_TO_V2_PASS e2_provider=%llu epoch=%llu base_sequence=%llu base_size=%zu digest=%016llx pids_stable=4 ofds_stable=4\n",
 	       (unsigned long long)e2_base.provider_id,
 	       (unsigned long long)e2_base.epoch,
 	       (unsigned long long)e2_stage_writes, e2_stage_size,
 	       (unsigned long long)digest_bytes(e2_base_bytes, e2_stage_size));
 #endif
-	printf("EBPFOS_RECOVERY_ADMISSION_PASS recovery=%llu e2=%llu e3=%llu e4=%llu epochs=%llu,%llu,%llu trigger=%u fault_invocation=%llu retry_invocation=%llu fault_acquire=%llu fence_acquire=%llu retry_acquire=%llu committed=%llu suffix=%llu frozen=%llu replayed=%llu e3_attempts=%llu faults=%llu coalesced=%llu retries=%llu/%llu pending=%llu capacity=%llu marker_observed=1 ptrace_entries=3 controller_cpu=3 writer_cpus=0,1,2,2 contender_policy=SCHED_FIFO:1 log_capacity=%u\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_RECOVERY_ADMISSION_PASS recovery=%llu e2=%llu e3=%llu e4=%llu epochs=%llu,%llu,%llu trigger=%u fault_invocation=%llu retry_invocation=%llu fault_acquire=%llu fence_acquire=%llu retry_acquire=%llu committed=%llu suffix=%llu frozen=%llu replayed=%llu e3_attempts=%llu faults=%llu coalesced=%llu retries=%llu/%llu pending=%llu capacity=%llu marker_observed=1 ptrace_entries=3 controller_cpu=3 writer_cpus=0,1,2,2 contender_policy=SCHED_FIFO:1 log_capacity=%u\n",
 	       (unsigned long long)recovery.recovery_id,
 	       (unsigned long long)recovery.e2_provider_id,
 	       (unsigned long long)recovery.e3_provider_id,
@@ -7076,14 +7085,14 @@ int main(void)
 	       (unsigned long long)recovery.pending_retries,
 	       (unsigned long long)recovery.capacity_triggers,
 	       recovery.log_capacity);
-	printf("EBPFOS_RECOVERY_FORENSIC_PASS marker=%016llx fault_reason=%08x ordinal=%llu sequence=%llu cookie=%llu offset=%llu payload_digest=%016llx fault_attempt_commits=0\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_RECOVERY_FORENSIC_PASS marker=%016llx fault_reason=%08x ordinal=%llu sequence=%llu cookie=%llu offset=%llu payload_digest=%016llx fault_attempt_commits=0\n",
 	       (unsigned long long)forensic.runtime_magic, V2_FAULT_REASON,
 	       (unsigned long long)forensic.fault_ordinal,
 	       (unsigned long long)forensic.sequence,
 	       (unsigned long long)forensic.file_cookie,
 	       (unsigned long long)forensic.offset,
 	       (unsigned long long)forensic.payload_digest);
-	printf("EBPFOS_RECOVERY_E4_PASS provider=%llu epoch=%llu retry_count=%u retry_sequence=%llu retry_offset=%zu retry_result=%d e3_bytes=%zu final_bytes=%zu final_digest=%016llx native_retired=1 native_body_delta=0\n",
+	EMIT_REQUIRED_MARKER("EBPFOS_RECOVERY_E4_PASS provider=%llu epoch=%llu retry_count=%u retry_sequence=%llu retry_offset=%zu retry_result=%d e3_bytes=%zu final_bytes=%zu final_digest=%016llx native_retired=1 native_body_delta=0\n",
 	       (unsigned long long)after.provider_id,
 	       (unsigned long long)after.epoch, recovery.retry_count,
 	       (unsigned long long)recovery.retry_sequence,
@@ -7197,10 +7206,13 @@ out:
 	free(observed);
 	free(e2_base_bytes);
 	free(prefix);
-	if (!failed)
-		printf("EBPFOS_RECOVERY_RETIRE_PASS recovery=%llu provider=%llu epoch=%llu evidence=ENOENT post_retire_read=%u native_body_delta=0\n",
+	if (!failed && emit_atomic_marker(
+		       "EBPFOS_RECOVERY_RETIRE_PASS recovery=%llu provider=%llu epoch=%llu evidence=ENOENT post_retire_read=%u native_body_delta=0\n",
 		       (unsigned long long)recovery_retire.recovery_id,
 		       (unsigned long long)retired_status.provider_id,
-		       (unsigned long long)retired_status.epoch, RECORD_SIZE);
+		       (unsigned long long)retired_status.epoch, RECORD_SIZE)) {
+		perror("emit atomic recovery retirement marker");
+		failed = 1;
+	}
 	return failed;
 }
