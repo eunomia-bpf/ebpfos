@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <linux/bpf.h>
 #include <signal.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -30,6 +31,7 @@ struct semantic_state {
 	uint64_t gpr[16];
 	uint8_t memory_sha256[32];
 	uint8_t control_sha256[32];
+	uint64_t operand_u64;
 };
 
 _Static_assert(sizeof(struct semantic_state) == EBPFOS_BULK_STATE_SIZE,
@@ -74,6 +76,65 @@ static int matches(const void *data, size_t size, const char *expected)
 	sha256(data, size, digest);
 	hex(digest, actual);
 	return !strcmp(actual, expected + 7);
+}
+
+static void hash_u32(struct ebpfos_sha256 *hash, uint32_t value)
+{
+	uint8_t wire[4] = { value, value >> 8, value >> 16, value >> 24 };
+
+	ebpfos_sha256_update(hash, wire, sizeof(wire));
+}
+
+static void hash_u64(struct ebpfos_sha256 *hash, uint64_t value)
+{
+	uint8_t wire[8];
+	unsigned int index;
+
+	for (index = 0; index < sizeof(wire); index++)
+		wire[index] = value >> (index * 8);
+	ebpfos_sha256_update(hash, wire, sizeof(wire));
+}
+
+static int binding_matches(const struct ebpfos_bulk_encoding *encoding)
+{
+	static const char domain[] = "ebpfos-x86-instance-binding-v1";
+	const struct ebpfos_bulk_program *program;
+	struct ebpfos_sha256 hash;
+	uint8_t digest[32];
+	char actual[65];
+	size_t index;
+
+	if (encoding->program_index >= EBPFOS_BULK_PROGRAM_COUNT)
+		return 0;
+	program = &ebpfos_bulk_programs[encoding->program_index];
+	ebpfos_sha256_init(&hash);
+	ebpfos_sha256_update(&hash, domain, sizeof(domain) - 1);
+	ebpfos_sha256_update(&hash, EBPFOS_BULK_SEMANTIC_SHA256,
+			     strlen(EBPFOS_BULK_SEMANTIC_SHA256));
+	ebpfos_sha256_update(&hash, program->id, strlen(program->id));
+	ebpfos_sha256_update(&hash, encoding->family, strlen(encoding->family) + 1);
+	hash_u32(&hash, program->advance);
+	hash_u32(&hash, (uint32_t)encoding->size);
+	ebpfos_sha256_update(&hash, encoding->bytes, encoding->size);
+	hash_u32(&hash, (uint32_t)encoding->effect_count);
+	for (index = 0; index < encoding->effect_count; index++) {
+		const struct ebpfos_bulk_effect *effect = &encoding->effects[index];
+		uint8_t fields[8] = {
+			effect->kind, effect->destination, effect->source, effect->width,
+			effect->encoded_width, effect->extension, 0, 0,
+		};
+
+		if (effect->reserved)
+			return 0;
+		ebpfos_sha256_update(&hash, fields, sizeof(fields));
+		hash_u64(&hash, effect->value);
+	}
+	ebpfos_sha256_final(&hash, digest);
+	hex(digest, actual);
+	return encoding->binding_sha256 &&
+	       !strncmp(encoding->binding_sha256, "sha256:", 7) &&
+	       strlen(encoding->binding_sha256) == 71 &&
+	       !strcmp(actual, encoding->binding_sha256 + 7);
 }
 
 static int load_program(const struct ebpfos_bulk_program *program,
@@ -152,21 +213,57 @@ static int apply_state_effects(struct semantic_state *state,
 		const struct ebpfos_bulk_effect *effect = &effects[index];
 		uint64_t value;
 
-		if (effect->kind != EBPFOS_BULK_EFFECT_GPR_COPY ||
-		    effect->destination >= 16 || effect->source >= 16 ||
-		    (effect->width != 32 && effect->width != 64)) {
+		if (effect->destination >= 16 ||
+		    (effect->width != 32 && effect->width != 64) || effect->reserved) {
 			errno = EPROTONOSUPPORT;
 			return -1;
 		}
-		value = state->gpr[effect->source];
-		if (effect->width == 32)
-			value = (uint32_t)value;
+		if (effect->kind == EBPFOS_BULK_EFFECT_GPR_COPY) {
+			if (effect->source >= 16 || effect->encoded_width ||
+			    effect->extension || effect->value) {
+				errno = EPROTONOSUPPORT;
+				return -1;
+			}
+			value = state->gpr[effect->source];
+			if (effect->width == 32)
+				value = (uint32_t)value;
+		} else if (effect->kind == EBPFOS_BULK_EFFECT_GPR_IMMEDIATE) {
+			if (effect->source ||
+			    (effect->encoded_width == 32 && effect->value >> 32)) {
+				errno = EPROTONOSUPPORT;
+				return -1;
+			}
+			switch (effect->extension) {
+			case EBPFOS_BULK_EXTENSION_ZERO:
+				if (effect->encoded_width != 32 || effect->width != 32)
+					goto unsupported;
+				value = (uint32_t)effect->value;
+				break;
+			case EBPFOS_BULK_EXTENSION_SIGN:
+				if (effect->encoded_width != 32 || effect->width != 64)
+					goto unsupported;
+				value = (uint64_t)(int64_t)(int32_t)effect->value;
+				break;
+			case EBPFOS_BULK_EXTENSION_IDENTITY:
+				if (effect->encoded_width != 64 || effect->width != 64)
+					goto unsupported;
+				value = effect->value;
+				break;
+			default:
+				goto unsupported;
+			}
+		} else {
+unsupported:
+			errno = EPROTONOSUPPORT;
+			return -1;
+		}
 		state->gpr[effect->destination] = value;
 	}
 	return 0;
 }
 
-static int run_program(int fd, const struct ebpfos_bulk_program *program)
+static int run_program(int fd, const struct ebpfos_bulk_program *program,
+		       const struct ebpfos_bulk_encoding *encoding)
 {
 	struct semantic_state input = { 0 };
 	struct semantic_state expected;
@@ -180,9 +277,19 @@ static int run_program(int fd, const struct ebpfos_bulk_program *program)
 		input.memory_sha256[index] = (uint8_t)(0xa5U ^ index);
 		input.control_sha256[index] = (uint8_t)(0x5aU ^ index);
 	}
+	for (index = 0; index < encoding->effect_count; index++) {
+		if (encoding->effects[index].kind == EBPFOS_BULK_EFFECT_GPR_IMMEDIATE) {
+			if (input.operand_u64 &&
+			    input.operand_u64 != encoding->effects[index].value) {
+				errno = EPROTONOSUPPORT;
+				return -1;
+			}
+			input.operand_u64 = encoding->effects[index].value;
+		}
+	}
 	expected = input;
 	expected.rip += program->advance;
-	if (apply_state_effects(&expected, program->effects, program->effect_count))
+	if (apply_state_effects(&expected, encoding->effects, encoding->effect_count))
 		return -1;
 	if (test_state(fd, &input, &expected, XDP_PASS))
 		return -1;
@@ -262,54 +369,104 @@ static int set_gpr(struct user_regs_struct *regs, unsigned int index,
 	return 0;
 }
 
-static int execute_native(const struct ebpfos_bulk_encoding *encoding)
+struct native_runner {
+	uint8_t *code;
+	uint8_t *guard;
+	size_t page_size;
+	pid_t child;
+	uint64_t initial_rsp;
+};
+
+static int native_runner_stop(struct native_runner *runner);
+
+static int native_runner_start(struct native_runner *runner)
 {
-	struct user_regs_struct before, after, expected;
-	uint8_t *code, *guard;
 	long page_size = sysconf(_SC_PAGESIZE);
 	int status;
-	pid_t child;
+
+	memset(runner, 0, sizeof(*runner));
+	runner->child = -1;
+	if (page_size <= 0)
+		return -1;
+	runner->page_size = (size_t)page_size;
+	runner->code = mmap(NULL, runner->page_size, PROT_READ | PROT_WRITE,
+			    MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+	if (runner->code == MAP_FAILED) {
+		runner->code = NULL;
+		return -1;
+	}
+	runner->guard = malloc(runner->page_size);
+	if (!runner->guard || mprotect(runner->code, runner->page_size,
+				       PROT_READ | PROT_EXEC))
+		goto error;
+	runner->child = fork();
+	if (runner->child < 0)
+		goto error;
+	if (!runner->child) {
+		if (ptrace(PTRACE_TRACEME, 0, NULL, NULL))
+			_exit(111);
+		raise(SIGSTOP);
+		_exit(112);
+	}
+	if (waitpid(runner->child, &status, 0) != runner->child ||
+	    !WIFSTOPPED(status))
+		goto error;
+	{
+		struct user_regs_struct registers;
+
+		if (ptrace(PTRACE_GETREGS, runner->child, NULL, &registers))
+			goto error;
+		runner->initial_rsp = registers.rsp;
+	}
+	return 0;
+
+error:
+	(void)native_runner_stop(runner);
+	return -1;
+}
+
+static int native_runner_stop(struct native_runner *runner)
+{
+	int result = 0;
+	int status;
+
+	if (runner->child > 0 &&
+	    (ptrace(PTRACE_KILL, runner->child, NULL, NULL) ||
+	     waitpid(runner->child, &status, 0) != runner->child))
+		result = -1;
+	free(runner->guard);
+	if (runner->code && munmap(runner->code, runner->page_size))
+		result = -1;
+	memset(runner, 0, sizeof(*runner));
+	return result;
+}
+
+static int execute_native(struct native_runner *runner,
+			  const struct ebpfos_bulk_encoding *encoding)
+{
+	struct user_regs_struct before, after, expected;
+	int status;
 	const uint64_t rflags_ptrace_mask = (1ULL << 8) | (1ULL << 16);
 
 	if (!matches(encoding->bytes, encoding->size, encoding->sha256)) {
 		errno = EKEYREJECTED;
 		return -1;
 	}
-	if (page_size <= 0 || encoding->size + 1 >= (size_t)page_size) {
+	if (encoding->size + 1 >= runner->page_size) {
 		errno = E2BIG;
 		return -1;
 	}
-	code = mmap(NULL, (size_t)page_size, PROT_READ | PROT_WRITE,
-		    MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-	if (code == MAP_FAILED)
+	if (mprotect(runner->code, runner->page_size, PROT_READ | PROT_WRITE))
 		return -1;
-	memset(code, 0xa5, (size_t)page_size);
-	memcpy(code, encoding->bytes, encoding->size);
-	code[encoding->size] = 0xcc;
-	guard = malloc((size_t)page_size);
-	if (!guard) {
-		munmap(code, (size_t)page_size);
+	memset(runner->code, 0xa5, runner->page_size);
+	memcpy(runner->code, encoding->bytes, encoding->size);
+	runner->code[encoding->size] = 0xcc;
+	memcpy(runner->guard, runner->code, runner->page_size);
+	if (mprotect(runner->code, runner->page_size, PROT_READ | PROT_EXEC))
 		return -1;
-	}
-	memcpy(guard, code, (size_t)page_size);
-	if (mprotect(code, (size_t)page_size, PROT_READ | PROT_EXEC)) {
-		free(guard);
-		munmap(code, (size_t)page_size);
+	if (ptrace(PTRACE_GETREGS, runner->child, NULL, &before))
 		return -1;
-	}
-	child = fork();
-	if (child < 0)
-		goto error;
-	if (!child) {
-		if (ptrace(PTRACE_TRACEME, 0, NULL, NULL))
-			_exit(111);
-		raise(SIGSTOP);
-		_exit(112);
-	}
-	if (waitpid(child, &status, 0) != child || !WIFSTOPPED(status) ||
-	    ptrace(PTRACE_GETREGS, child, NULL, &before))
-		goto kill;
-	before.rip = (uint64_t)(uintptr_t)code;
+	before.rip = (uint64_t)(uintptr_t)runner->code;
 	before.rax = 0x0102030405060708ULL;
 	before.rbx = 0x1112131415161718ULL;
 	before.rcx = 0x2122232425262728ULL;
@@ -325,57 +482,93 @@ static int execute_native(const struct ebpfos_bulk_encoding *encoding)
 	before.r13 = 0xc1c2c3c4c5c6c7c8ULL;
 	before.r14 = 0xd1d2d3d4d5d6d7d8ULL;
 	before.r15 = 0xe1e2e3e4e5e6e7e8ULL;
+	before.rsp = runner->initial_rsp;
 	before.orig_rax = (uint64_t)-1;
-	if (ptrace(PTRACE_SETREGS, child, NULL, &before) ||
-	    ptrace(PTRACE_GETREGS, child, NULL, &before) ||
-	    ptrace(PTRACE_SINGLESTEP, child, NULL, NULL) ||
-	    waitpid(child, &status, 0) != child || !WIFSTOPPED(status) ||
+	if (ptrace(PTRACE_SETREGS, runner->child, NULL, &before) ||
+	    ptrace(PTRACE_GETREGS, runner->child, NULL, &before) ||
+	    ptrace(PTRACE_SINGLESTEP, runner->child, NULL, NULL) ||
+	    waitpid(runner->child, &status, 0) != runner->child || !WIFSTOPPED(status) ||
 	    WSTOPSIG(status) != SIGTRAP ||
-	    ptrace(PTRACE_GETREGS, child, NULL, &after))
-		goto kill;
+	    ptrace(PTRACE_GETREGS, runner->child, NULL, &after))
+		return -1;
 	expected = before;
 	for (size_t index = 0; index < encoding->effect_count; index++) {
 		const struct ebpfos_bulk_effect *effect = &encoding->effects[index];
 		uint64_t value;
 
-		if (effect->kind != EBPFOS_BULK_EFFECT_GPR_COPY ||
-		    effect->destination >= 16 || effect->source >= 16 ||
-		    (effect->width != 32 && effect->width != 64))
-			goto kill;
-		value = get_gpr(&expected, effect->source);
-		if (effect->width == 32)
-			value = (uint32_t)value;
+		struct semantic_state semantic = { 0 };
+
+		if (effect->source < 16)
+			semantic.gpr[effect->source] = get_gpr(&expected, effect->source);
+		if (apply_state_effects(&semantic, effect, 1))
+			return -1;
+		value = semantic.gpr[effect->destination];
 		if (set_gpr(&expected, effect->destination, value))
-			goto kill;
+			return -1;
 	}
 	expected.rip += encoding->size;
 	for (size_t index = 0; index < 16; index++) {
 		if (get_gpr(&after, index) != get_gpr(&expected, index)) {
 			errno = EPROTO;
-			goto kill;
+			return -1;
 		}
 	}
 	if (
 	    ((before.eflags ^ after.eflags) & ~rflags_ptrace_mask) ||
 	    after.rip != expected.rip ||
-	    memcmp(code, guard, (size_t)page_size)) {
+	    before.cs != after.cs || before.ss != after.ss ||
+	    before.ds != after.ds || before.es != after.es ||
+	    before.fs != after.fs || before.gs != after.gs ||
+	    before.fs_base != after.fs_base || before.gs_base != after.gs_base ||
+	    before.orig_rax != after.orig_rax ||
+	    memcmp(runner->code, runner->guard, runner->page_size)) {
 		errno = EPROTO;
-		goto kill;
-	}
-	if (ptrace(PTRACE_KILL, child, NULL, NULL) || waitpid(child, &status, 0) != child)
-		goto error;
-	free(guard);
-	if (munmap(code, (size_t)page_size))
 		return -1;
+	}
 	return 0;
+}
 
-kill:
-	(void)ptrace(PTRACE_KILL, child, NULL, NULL);
-	(void)waitpid(child, &status, 0);
-error:
-	free(guard);
-	munmap(code, (size_t)page_size);
-	return -1;
+static void native_sha256(const uint8_t *bytes, size_t size, char output[72])
+{
+	uint8_t digest[32];
+
+	sha256(bytes, size, digest);
+	memcpy(output, "sha256:", 7);
+	hex(digest, output + 7);
+}
+
+static int native_runner_reuse_test(struct native_runner *runner)
+{
+	static const uint8_t rsp_zero[] = { 0x48, 0xc7, 0xc4, 0, 0, 0, 0 };
+	static const uint8_t noncanonical[] = {
+		0x48, 0xb8, 0, 0, 0, 0, 0, 0x80, 0, 0,
+	};
+	static const uint8_t next[] = { 0x90 };
+	static const struct ebpfos_bulk_effect rsp_effect = {
+		EBPFOS_BULK_EFFECT_GPR_IMMEDIATE, 4, 0, 64, 32,
+		EBPFOS_BULK_EXTENSION_SIGN, 0, UINT64_C(0),
+	};
+	static const struct ebpfos_bulk_effect noncanonical_effect = {
+		EBPFOS_BULK_EFFECT_GPR_IMMEDIATE, 0, 0, 64, 64,
+		EBPFOS_BULK_EXTENSION_IDENTITY, 0, UINT64_C(0x0000800000000000),
+	};
+	struct ebpfos_bulk_encoding tests[3] = {
+		{ .bytes = rsp_zero, .size = sizeof(rsp_zero),
+		  .effects = &rsp_effect, .effect_count = 1 },
+		{ .bytes = noncanonical, .size = sizeof(noncanonical),
+		  .effects = &noncanonical_effect, .effect_count = 1 },
+		{ .bytes = next, .size = sizeof(next) },
+	};
+	char hashes[3][72];
+	size_t index;
+
+	for (index = 0; index < 3; index++) {
+		native_sha256(tests[index].bytes, tests[index].size, hashes[index]);
+		tests[index].sha256 = hashes[index];
+		if (execute_native(runner, &tests[index]))
+			return -1;
+	}
+	return 0;
 }
 
 static int fail(const char *phase)
@@ -386,15 +579,34 @@ static int fail(const char *phase)
 
 int main(void)
 {
+	struct native_runner runner;
+	bool *immediate_programs;
 	uint32_t *ids;
 	unsigned int stale_before;
-	size_t index;
+	size_t immediate_encodings = 0, immediate_program_count = 0;
+	size_t index, encoding_index;
 
 	if (!EBPFOS_BULK_PROGRAM_COUNT || !EBPFOS_BULK_ENCODING_COUNT)
 		return fail("empty-batch");
 	ids = calloc(EBPFOS_BULK_PROGRAM_COUNT, sizeof(*ids));
-	if (!ids)
+	immediate_programs = calloc(EBPFOS_BULK_PROGRAM_COUNT,
+				    sizeof(*immediate_programs));
+	if (!ids || !immediate_programs)
 		return fail("ids");
+	for (index = 0; index < EBPFOS_BULK_ENCODING_COUNT; index++) {
+		if (!matches(ebpfos_bulk_encodings[index].bytes,
+			     ebpfos_bulk_encodings[index].size,
+			     ebpfos_bulk_encodings[index].sha256) ||
+		    !binding_matches(&ebpfos_bulk_encodings[index]))
+			return fail("instance-binding");
+		if (!strcmp(ebpfos_bulk_encodings[index].family,
+			    "x86.mov-immediate-gpr")) {
+			immediate_encodings++;
+			immediate_programs[ebpfos_bulk_encodings[index].program_index] = true;
+		}
+	}
+	for (index = 0; index < EBPFOS_BULK_PROGRAM_COUNT; index++)
+		immediate_program_count += immediate_programs[index];
 	for (index = 0; index < EBPFOS_BULK_PROGRAM_COUNT; index++) {
 		const struct ebpfos_bulk_program *program = &ebpfos_bulk_programs[index];
 		char log_sha[65];
@@ -404,9 +616,17 @@ int main(void)
 			     program->sha256))
 			return fail("program-binding");
 		fd = load_program(program, log_sha);
-		if (fd < 0 || program_id(fd, &ids[index]) ||
-		    run_program(fd, program))
+		if (fd < 0 || program_id(fd, &ids[index]))
 			return fail("verifier-or-differential");
+		for (encoding_index = 0; encoding_index < EBPFOS_BULK_ENCODING_COUNT;
+		     encoding_index++) {
+			const struct ebpfos_bulk_encoding *encoding =
+				&ebpfos_bulk_encodings[encoding_index];
+
+			if (encoding->program_index == index &&
+			    run_program(fd, program, encoding))
+				return fail("verifier-or-differential");
+		}
 		printf("EBPFOS_BULK_PROOF_PROGRAM stable_id=%s bpf_id=%u advance=%u proof_sha256=%s verifier_log_sha256=sha256:%s simulator_state_transition=EXACT preconditions=ENFORCED\n",
 		       program->id, ids[index], program->advance,
 		       program->sha256, log_sha);
@@ -414,12 +634,23 @@ int main(void)
 		if (!retired(ids[index]))
 			return fail("program-id-retirement");
 	}
+	if (native_runner_start(&runner))
+		return fail("native-runner-start");
+	if (native_runner_reuse_test(&runner)) {
+		(void)native_runner_stop(&runner);
+		return fail("native-runner-reuse");
+	}
+	printf("EBPFOS_BULK_NATIVE_RUNNER_REUSE_PASS sequence=rsp-zero,noncanonical-u64,next-instruction child=fixed\n");
 	for (index = 0; index < EBPFOS_BULK_ENCODING_COUNT; index++) {
 		const struct ebpfos_bulk_encoding *encoding = &ebpfos_bulk_encodings[index];
 
-		if (execute_native(encoding))
+		if (execute_native(&runner, encoding)) {
+			(void)native_runner_stop(&runner);
 			return fail("native-equivalence");
+		}
 	}
+	if (native_runner_stop(&runner))
+		return fail("native-runner-stop");
 	stale_before = load_attempts;
 	{
 		struct bpf_insn *stale;
@@ -448,11 +679,14 @@ int main(void)
 	       (size_t)EBPFOS_BULK_PROGRAM_COUNT,
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
-	       (size_t)EBPFOS_BULK_PROGRAM_COUNT,
+	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
 	       (size_t)EBPFOS_BULK_PROGRAM_COUNT,
 	       EBPFOS_BULK_PROGRAM_SET_SHA256,
 	       EBPFOS_BULK_ENCODING_SET_SHA256);
-	printf("EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=%zu rflags=%zu rip_fallthrough=%zu memory_guard=%zu control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF\n",
+	printf("EBPFOS_BULK_IMMEDIATE_FAMILY_PASS family=x86.mov-immediate-gpr programs=%zu encodings=%zu simulator_state_exact=%zu native_executed=%zu\n",
+	       immediate_program_count, immediate_encodings,
+	       immediate_encodings, immediate_encodings);
+	printf("EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=%zu rflags=%zu rip_fallthrough=%zu memory_guard=%zu control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF control_state=SEGMENTS_BASES_ORIG_RAX_PRESERVED\n",
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
@@ -469,5 +703,6 @@ int main(void)
 	fflush(stdout);
 	(void)tcdrain(STDOUT_FILENO);
 	free(ids);
+	free(immediate_programs);
 	return 0;
 }

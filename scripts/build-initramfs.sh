@@ -7,10 +7,18 @@ STAGE="$ROOT/.build/initramfs-root"
 BPF_DIR=${EBPFOS_BPF_DIR:-"$ROOT/.build/bpf-native"}
 LIBBPF=${EBPFOS_LIBBPF:-}
 ADMISSION_PROFILE=${EBPFOS_ADMISSION_PROFILE:-}
+TEST_SCOPE=${EBPFOS_TEST_SCOPE:-full}
 case "$ADMISSION_PROFILE" in
 	production|fault-test) ;;
 	*)
 		echo "EBPFOS_ADMISSION_PROFILE=production|fault-test is required" >&2
+		exit 2
+		;;
+esac
+case "$TEST_SCOPE" in
+	full|bulk-proof-kunit) ;;
+	*)
+		echo "EBPFOS_TEST_SCOPE must be full or bulk-proof-kunit" >&2
 		exit 2
 		;;
 esac
@@ -90,6 +98,13 @@ if [ -n "$BULK_PROOF_HEADER" ]; then
 		exit 2
 	fi
 	BULK_PROOF_FLAGS=-DEBPFOS_BULK_PROOF_TEST
+fi
+if [ "$TEST_SCOPE" = bulk-proof-kunit ]; then
+	if [ -z "$BULK_PROOF_HEADER" ]; then
+		echo "bulk-proof-kunit scope requires EBPFOS_BULK_PROOF_HEADER" >&2
+		exit 2
+	fi
+	BULK_PROOF_FLAGS="$BULK_PROOF_FLAGS -DEBPFOS_BULK_PROOF_FOCUSED"
 fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if [ ! -d "$ADMISSION_PACKAGE" ] || [ -L "$ADMISSION_PACKAGE" ]; then

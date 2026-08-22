@@ -20,11 +20,17 @@ MEMORY_MB=${MEMORY_MB:-768}
 TIMEOUT_SECONDS=${TIMEOUT_SECONDS:-300}
 TIMEOUT_KILL_AFTER_SECONDS=${TIMEOUT_KILL_AFTER_SECONDS:-10}
 EXPECT_BULK_PROOF=${EBPFOS_EXPECT_BULK_PROOF:-0}
+TEST_SCOPE=${EBPFOS_TEST_SCOPE:-full}
 KERNEL_APPEND="console=ttyS0 panic=-1 init=/init"
 if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
 	KERNEL_APPEND="$KERNEL_APPEND ebpfos.koperation_expect_coherent_drift=1"
 fi
 case "$EXPECT_BULK_PROOF" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_BULK_PROOF" >&2; exit 2 ;; esac
+case "$TEST_SCOPE" in full|bulk-proof-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
+if [ "$TEST_SCOPE" = bulk-proof-kunit ] && [ "$EXPECT_BULK_PROOF" != 1 ]; then
+	echo "bulk-proof-kunit scope requires EBPFOS_EXPECT_BULK_PROOF=1" >&2
+	exit 2
+fi
 case "$VCPUS" in *[!0-9]*|'') echo "invalid VCPUS: $VCPUS" >&2; exit 2 ;; esac
 [ "$VCPUS" -ge 4 ] || { echo "VCPUS must be at least 4 for the recovery admission oracle" >&2; exit 2; }
 case "$MEMORY_MB" in *[!0-9]*|'') echo "invalid MEMORY_MB: $MEMORY_MB" >&2; exit 2 ;; esac
@@ -40,6 +46,7 @@ case "$MODE" in
 esac
 COMMAND_TEXT="$QEMU $* -nographic -no-reboot -smp $VCPUS -m ${MEMORY_MB}M -kernel $IMAGE -initrd $INITRD -append '$KERNEL_APPEND'"
 . "$ROOT/scripts/result-lib.sh"; result_begin
+printf 'scope=%s default_full_suite=UNCHANGED\n' "$TEST_SCOPE" >"$RESULT_DIR/scope.txt"
 if ! command -v "$QEMU" >/dev/null; then result_finish blocked 2 "qemu unavailable"; exit 2; fi
 if [ "$MODE" = kvm ] && { [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; }; then result_finish blocked 2 "KVM unavailable"; exit 2; fi
 if [ ! -f "$IMAGE" ]; then result_finish blocked 2 "kernel image not built"; exit 2; fi
@@ -119,6 +126,50 @@ fi
 if ! grep -q 'Hypervisor detected: KVM' "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "KVM marker absent"
 	exit 1
+fi
+if [ "$TEST_SCOPE" = bulk-proof-kunit ]; then
+	if ! grep -q 'EBPFOS_FOCUSED_SCOPE_PASS scope=bulk-proof-kunit skipped=full-suite default_full_suite=UNCHANGED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused bulk scope marker absent"
+		exit 1
+	fi
+	for suite in ebpfos-admission ebpfos-executor-root ebpfos-kop-donor; do
+		if ! grep -q "# Subtest: $suite" "$RESULT_DIR/stdout.log" ||
+		   ! grep -Eq "ok [0-9]+ ${suite}[[:space:]]*$" "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "focused KUnit suite absent: $suite"
+			exit 1
+		fi
+	done
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_PROGRAM stable_id=sha256:[0-9a-f]{64} bpf_id=[1-9][0-9]* advance=[1-9][0-9]* proof_sha256=sha256:[0-9a-f]{64} verifier_log_sha256=sha256:[0-9a-f]{64} simulator_state_transition=EXACT preconditions=ENFORCED' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_PROOF_STALE_PASS load_delta=0 expected_program_set=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_BULK_NATIVE_RUNNER_REUSE_PASS sequence=rsp-zero,noncanonical-u64,next-instruction child=fixed' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_PROOF_PASS programs=[1-9][0-9]* admitted=[1-9][0-9]* encodings=[1-9][0-9]* native_executed=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* retired=[1-9][0-9]* program_set=sha256:[0-9a-f]{64} encoding_set=sha256:[0-9a-f]{64} page_claim=NOT_MADE' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_BULK_IMMEDIATE_FAMILY_PASS family=x86.mov-immediate-gpr programs=45 encodings=65557 simulator_state_exact=65557 native_executed=65557' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_PROOF_CLOSURE_PASS semantic=sha256:[0-9a-f]{64} fragments=sha256:[0-9a-f]{64} pages=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_PROOF_SOURCE_PASS inventory=sha256:[0-9a-f]{64} source=sha256:[0-9a-f]{64} relocations=sha256:[0-9a-f]{64} obligation_closure=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused bulk evidence marker absent"
+		exit 1
+	fi
+	if ! awk '
+		$1 == "EBPFOS_BULK_PROOF_PASS" {
+			for (i = 2; i <= NF; i++) {
+				split($i, pair, "=")
+				value[pair[1]] = pair[2]
+			}
+			matched = value["encodings"] == value["native_executed"] &&
+				  value["encodings"] == value["simulator_state_exact"]
+		}
+		END { exit matched ? 0 : 1 }
+	' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused bulk simulator/native counts differ"
+		exit 1
+	fi
+	if ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused aggregate pass marker absent"
+		exit 1
+	fi
+	result_finish completed "$code"
+	exit 0
 fi
 if [ "$ADMISSION_PROFILE" = production ]; then
 	if ! grep -q EBPFOS_STATEFUL_SLICE_PASS "$RESULT_DIR/stdout.log"; then
@@ -220,8 +271,30 @@ if [ "$EXPECT_BULK_PROOF" = 1 ]; then
 		result_finish failed "$code" "bulk stale-program rejection absent"
 		exit 1
 	fi
+	if ! grep -q 'EBPFOS_BULK_NATIVE_RUNNER_REUSE_PASS sequence=rsp-zero,noncanonical-u64,next-instruction child=fixed' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "bulk persistent native-runner evidence absent"
+		exit 1
+	fi
 	if ! grep -Eq 'EBPFOS_BULK_PROOF_PASS programs=[1-9][0-9]* admitted=[1-9][0-9]* encodings=[1-9][0-9]* native_executed=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* retired=[1-9][0-9]* program_set=sha256:[0-9a-f]{64} encoding_set=sha256:[0-9a-f]{64} page_claim=NOT_MADE' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "bulk verifier/native batch summary absent"
+		exit 1
+	fi
+	if ! awk '
+		$1 == "EBPFOS_BULK_PROOF_PASS" {
+			for (i = 2; i <= NF; i++) {
+				split($i, pair, "=")
+				value[pair[1]] = pair[2]
+			}
+			matched = value["encodings"] == value["native_executed"] &&
+				  value["encodings"] == value["simulator_state_exact"]
+		}
+		END { exit matched ? 0 : 1 }
+	' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "bulk simulator/native/encoding counts differ"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_BULK_IMMEDIATE_FAMILY_PASS family=x86.mov-immediate-gpr programs=45 encodings=65557 simulator_state_exact=65557 native_executed=65557' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "exact MOV-immediate family counts absent"
 		exit 1
 	fi
 	if ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log"; then

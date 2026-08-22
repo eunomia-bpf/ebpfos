@@ -42,6 +42,41 @@ def page(address: int, lifted: int, program_id: str) -> dict:
     }
 
 
+def fragment_subset(fragment, pages, program_by_id, instance_by_id):
+    subset_instances = sorted({
+        instance_by_id[step["instance_id"]]["id"]:
+        instance_by_id[step["instance_id"]]
+        for step in fragment["semantic_steps"]
+    }.values(), key=lambda item: item["id"])
+    subset_programs = sorted({
+        program_by_id[instance["program_id"]]["id"]:
+        program_by_id[instance["program_id"]]
+        for instance in subset_instances
+    }.values(), key=lambda item: item["id"])
+    subset_pages = [copy.deepcopy(next(
+        page for page in pages if page["id"] == identity))
+        for identity in fragment["page_ids"]]
+    for record in subset_pages:
+        record["lifted_bytes"] = sum(
+            extent["size"] for extent in fragment["page_extents"]
+            if extent["page_id"] == record["id"])
+        record["program_ids"] = [program["id"] for program in subset_programs]
+    return subset_pages, subset_programs, subset_instances
+
+
+def replace_instance(fragment, old_id, replacement):
+    result = copy.deepcopy(fragment)
+    for step in result["semantic_steps"]:
+        if step["instance_id"] == old_id:
+            step["instance_id"] = replacement["id"]
+    result["id"] = whole_image.stable_id(
+        "x86-ebpf-fragment-v4", result["basic_block_id"],
+        result["native_address"], result["native_size"],
+        whole_image.canonical_bytes(result["semantic_steps"]).hex(),
+        result["semantic_artifact_sha256"])
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--batch", required=True)
@@ -68,27 +103,148 @@ def main() -> int:
                     if any(instance_by_id[step["instance_id"]]["family"] ==
                            "x86.mov-gpr" for step in fragment["semantic_steps"]))
     selected_index = fragments.index(selected)
-    selected_instances = sorted({
-        instance_by_id[step["instance_id"]]["id"]:
-        instance_by_id[step["instance_id"]]
-        for step in selected["semantic_steps"]
-    }.values(), key=lambda item: item["id"])
-    selected_programs = sorted({
-        program_by_id[instance["program_id"]]["id"]:
-        program_by_id[instance["program_id"]]
-        for instance in selected_instances
-    }.values(), key=lambda item: item["id"])
+    exact_pages, selected_programs, selected_instances = fragment_subset(
+        selected, pages, program_by_id, instance_by_id)
     page_tool.validate_batch(pages, fragments, programs, instances, semantic,
                              semantic_sha, pathlib.Path(args.vmlinux))
-    exact_pages = [copy.deepcopy(next(page for page in pages if page["id"] == identity))
-                   for identity in selected["page_ids"]]
-    for exact_page in exact_pages:
-        exact_page["lifted_bytes"] = sum(
-            extent["size"] for extent in selected["page_extents"]
-            if extent["page_id"] == exact_page["id"])
-        exact_page["program_ids"] = [program["id"] for program in selected_programs]
     page_tool.validate_batch(exact_pages, [selected], selected_programs,
                              selected_instances, semantic, semantic_sha)
+
+    immediate_instances = [item for item in instances
+                           if item["family"] == "x86.mov-immediate-gpr"]
+    immediate_program_ids = {item["program_id"] for item in immediate_instances}
+    if (not immediate_instances
+            or len(immediate_instances) < 10 * len(immediate_program_ids)):
+        raise SystemExit("staged-immediate proof programs were not substantially deduplicated")
+    immediate_fragment = next(fragment for fragment in fragments if any(
+        instance_by_id[step["instance_id"]]["family"] == "x86.mov-immediate-gpr"
+        and instance_by_id[step["instance_id"]]["transition"]["operations"][0]
+        ["encoded_width"] == 32
+        and instance_by_id[step["instance_id"]]["transition"]["operations"][0]
+        ["extension"] == "zero"
+        for step in fragment["semantic_steps"]))
+    immediate_pages, immediate_programs, immediate_subset = fragment_subset(
+        immediate_fragment, pages, program_by_id, instance_by_id)
+    immediate = next(item for item in immediate_subset
+                     if item["family"] == "x86.mov-immediate-gpr"
+                     and item["transition"]["operations"][0]["encoded_width"] == 32
+                     and item["transition"]["operations"][0]["extension"] == "zero")
+    page_tool.validate_batch(immediate_pages, [immediate_fragment], immediate_programs,
+                             immediate_subset, semantic, semantic_sha)
+
+    duplicate = copy.deepcopy(next(item for item in semantic["families"]
+                                   if item["id"] == "x86.mov-immediate-gpr"))
+    duplicate["id"] = "x86.mov-immediate-ambiguous-mutant"
+    try:
+        page_tool.decode_instruction(bytes.fromhex(immediate["native"]),
+                                     [*semantic["families"], duplicate])
+    except page_tool.PageError:
+        print("WHOLE_IMAGE_PAGE_MUTANT_PASS mutant=decoder-ambiguity")
+    else:
+        raise SystemExit("ambiguous immediate decoder unexpectedly passed")
+
+    def mutated_instance(label, change):
+        mutant = copy.deepcopy(immediate)
+        old_id = mutant["id"]
+        change(mutant)
+        mutant_fragment = replace_instance(immediate_fragment, old_id, mutant)
+        mutant_instances = [mutant if item["id"] == old_id else item
+                            for item in immediate_subset]
+        if mutant["id"] != old_id:
+            mutant_instances = [item for item in mutant_instances if item["id"] != old_id]
+            if mutant not in mutant_instances:
+                mutant_instances.append(mutant)
+            mutant_instances.sort(key=lambda item: item["id"])
+        mutant_programs = {item["id"]: item for item in immediate_programs}
+        for item in mutant_instances:
+            mutant_programs.setdefault(item["program_id"], program_by_id[item["program_id"]])
+        program_values = sorted(mutant_programs.values(), key=lambda item: item["id"])
+        mutant_pages = copy.deepcopy(immediate_pages)
+        for record in mutant_pages:
+            record["program_ids"] = sorted({
+                item["program_id"] for item in mutant_instances
+            })
+        expect_reject(mutant_pages, [mutant_fragment], program_values,
+                      mutant_instances, semantic, semantic_sha, label)
+
+    mutated_instance("binding-drift", lambda item: item.update(
+        binding_sha256="sha256:" + "b" * 64))
+
+    def operand_drift(item):
+        operation = item["transition"]["operations"][0]
+        operation["encoded_value"] ^= 1
+        raw = bytes.fromhex(item["native"])
+        item["id"] = whole_image.stable_id(
+            "x86-semantic-instance-v1", semantic_sha, item["family"], raw.hex(),
+            whole_image.canonical_bytes(item["transition"]).hex())
+        item["binding_sha256"] = page_tool.instance_binding(
+            item["family"], raw, item["transition"], item["program_id"], semantic_sha)
+
+    mutated_instance("operand-without-raw", operand_drift)
+
+    def raw_drift(item):
+        raw = bytearray.fromhex(item["native"])
+        raw[-1] ^= 1
+        item["native"] = raw.hex()
+        item["native_sha256"] = whole_image.sha256_bytes(bytes(raw))
+        item["id"] = whole_image.stable_id(
+            "x86-semantic-instance-v1", semantic_sha, item["family"], item["native"],
+            whole_image.canonical_bytes(item["transition"]).hex())
+        item["binding_sha256"] = page_tool.instance_binding(
+            item["family"], bytes(raw), item["transition"], item["program_id"], semantic_sha)
+
+    mutated_instance("raw-without-operand", raw_drift)
+
+    def width_drift(item):
+        operation = item["transition"]["operations"][0]
+        operation.update(extension="sign", width=64, encoded_width=32)
+        program = page_tool.proof_program(item["transition"],
+                                          semantic["semantic_engine"], semantic_sha)
+        program_by_id[program["id"]] = program
+        item["program_id"] = program["id"]
+        raw = bytes.fromhex(item["native"])
+        item["id"] = whole_image.stable_id(
+            "x86-semantic-instance-v1", semantic_sha, item["family"], raw.hex(),
+            whole_image.canonical_bytes(item["transition"]).hex())
+        item["binding_sha256"] = page_tool.instance_binding(
+            item["family"], raw, item["transition"], item["program_id"], semantic_sha)
+
+    mutated_instance("extension-width-drift", width_drift)
+
+    immediate_program = program_by_id[immediate["program_id"]]
+    alternate = next(item for item in programs
+                     if item["id"] != immediate["program_id"]
+                     and item["advance"] == immediate_program["advance"])
+    program_by_id[alternate["id"]] = alternate
+
+    def program_drift(item):
+        item["program_id"] = alternate["id"]
+        item["binding_sha256"] = page_tool.instance_binding(
+            item["family"], bytes.fromhex(item["native"]), item["transition"],
+            item["program_id"], semantic_sha)
+
+    mutated_instance("proof-program-id-drift", program_drift)
+
+    noncanonical_immediate = copy.deepcopy(immediate_program)
+    operand_load = next(insn for insn in noncanonical_immediate["insns"]
+                        if insn["code"] == 0x79 and insn["off"] == 208)
+    operand_load["off"] -= 8
+    raw = b"".join(struct.pack(
+        "<BBhi", insn["code"], insn["dst_reg"] | insn["src_reg"] << 4,
+        insn["off"], insn["imm"]) for insn in noncanonical_immediate["insns"])
+    noncanonical_immediate["insns_sha256"] = whole_image.sha256_bytes(raw)
+    immediate_mutant_programs = [
+        noncanonical_immediate if item["id"] == immediate_program["id"] else item
+        for item in immediate_programs
+    ]
+    if (noncanonical_immediate["id"] != immediate_program["id"]
+            or immediate["program_id"] not in {
+                item["id"] for item in immediate_mutant_programs
+            }):
+        raise SystemExit("immediate canonical-lowering mutant broke references")
+    expect_reject(immediate_pages, [immediate_fragment], immediate_mutant_programs,
+                  immediate_subset, semantic, semantic_sha,
+                  "immediate-canonical-lowering")
 
     drift = copy.deepcopy(selected)
     drift["native_bytes_sha256"] = "sha256:" + "f" * 64
@@ -169,7 +325,12 @@ def main() -> int:
                   semantic_sha, "missing-page", pathlib.Path(args.vmlinux))
     print("WHOLE_IMAGE_PAGE_MUTANTS_PASS mutants=gap,overlap,cross-page-loss,"
           "missing-page,stale-program,noncanonical-program,stale-semantic,"
-          "stale-fragment,stale-instance,native-drift")
+          "stale-fragment,stale-instance,native-drift,decoder-ambiguity,"
+          "binding-drift,operand-without-raw,raw-without-operand,"
+          "extension-width-drift,proof-program-id-drift,"
+          "immediate-canonical-lowering "
+          f"immediate_instances={len(immediate_instances)} "
+          f"immediate_programs={len(immediate_program_ids)}")
     return 0
 
 

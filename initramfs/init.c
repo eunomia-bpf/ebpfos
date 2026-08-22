@@ -207,6 +207,21 @@ int main(void)
 	mount_one("devtmpfs", "/dev", "devtmpfs");
 	mount_one("tmpfs", "/tmp", "tmpfs");
 	puts("EBPFOS_TEST_BEGIN");
+#ifdef EBPFOS_BULK_PROOF_FOCUSED
+	bulk_proof_result = runv(bulk_proof_test);
+	if (!bulk_proof_result) {
+		puts("EBPFOS_FOCUSED_SCOPE_PASS scope=bulk-proof-kunit "
+		     "skipped=full-suite default_full_suite=UNCHANGED");
+		puts("EBPFOS_TEST_PASS");
+	} else {
+		printf("EBPFOS_TEST_FAIL scope=bulk-proof-kunit bulk_proof=%d\n",
+		       bulk_proof_result);
+	}
+	fflush(NULL);
+	sync();
+	reboot(LINUX_REBOOT_CMD_POWER_OFF);
+	return bulk_proof_result;
+#endif
 #ifdef EBPFOS_SIGNED_FAULT_TEST
 	/* Establish the signed policy before any legacy-capable smoke workload. */
 	streaming_result = runv(streaming_test);

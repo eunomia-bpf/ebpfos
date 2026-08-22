@@ -9,6 +9,7 @@ vmlinux=${WHOLE_IMAGE_VMLINUX:?WHOLE_IMAGE_VMLINUX is required}
 objdump=${WHOLE_IMAGE_OBJDUMP:?WHOLE_IMAGE_OBJDUMP is required}
 tool="$root/tools/component-gen/whole_image_pages.py"
 mutator="$root/tests/whole-image/page-proof-mutants.py"
+mov_immediate_test="$root/tests/whole-image/mov-immediate-test.py"
 temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-page-batch.XXXXXX")
 trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 
@@ -16,7 +17,9 @@ test -s "$inventory/whole-image.manifest.json"
 test -s "$vmlinux"
 test -s "$semantics"
 test -x "$objdump"
-PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile "$tool" "$mutator"
+PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile \
+	"$tool" "$mutator" "$mov_immediate_test"
+python3 "$mov_immediate_test" --semantics "$semantics" --tool "$tool"
 
 if test ! -d "$output"; then
 	python3 "$tool" generate \

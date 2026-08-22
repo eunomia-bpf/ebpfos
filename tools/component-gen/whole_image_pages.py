@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 import struct
 import sys
@@ -17,6 +18,9 @@ import whole_image
 
 
 PAGE_SIZE = 4096
+EFFECT_GPR_COPY = 1
+EFFECT_GPR_IMMEDIATE = 2
+EXTENSIONS = {"identity": 1, "sign": 2, "zero": 3}
 
 
 class PageError(ValueError):
@@ -61,13 +65,51 @@ def records_equal(path: pathlib.Path, expected: Sequence[Mapping[str, Any]]) -> 
 
 def semantics(path: pathlib.Path) -> dict[str, Any]:
     value = load(path, "x86 semantic engine")
-    if (set(value) != {"artifact_kind", "families", "format_version", "semantic_engine"}
+    if (set(value) != {"artifact_kind", "donor_manifest", "families",
+                      "format_version", "semantic_engine"}
             or value["artifact_kind"] != "ebpfos-x86-ebpf-semantic-engine"
-            or value["format_version"] != 2
+            or value["format_version"] != 3
             or not isinstance(value["semantic_engine"], dict)
             or set(value["semantic_engine"]) !=
             {"id", "proof_input", "state", "state_layout", "transition"}):
         fail("x86 semantic engine envelope is invalid")
+    donor = value["donor_manifest"]
+    donor_path = path.parent / "koperation-donor.json"
+    if (not isinstance(donor, dict)
+            or set(donor) != {"file", "sha256"}
+            or donor["file"] != "koperation-donor.json"
+            or not isinstance(donor["sha256"], str)
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", donor["sha256"])
+            or not donor_path.is_file()
+            or whole_image.sha256_file(donor_path) != donor["sha256"]):
+        fail("x86 semantic donor provenance is missing or stale")
+    donor_value = load(donor_path, "KOperation donor manifest")
+    if (not isinstance(donor_value, dict)
+            or set(donor_value) != {"adaptations", "commit", "excluded", "license",
+                                    "source"}
+            or donor_value["source"] !=
+            "https://github.com/eunomia-bpf/bpf-benchmark"
+            or donor_value["license"] != "GPL-2.0"
+            or not isinstance(donor_value["commit"], str)
+            or not re.fullmatch(r"[0-9a-f]{40}", donor_value["commit"])
+            or not isinstance(donor_value["adaptations"], list)
+            or not donor_value["adaptations"]
+            or not all(isinstance(item, dict)
+                       and set(item) == {"local", "source", "status", "summary"}
+                       and all(isinstance(item[key], str) and item[key]
+                               for key in item)
+                       for item in donor_value["adaptations"])
+            or not isinstance(donor_value["excluded"], list)
+            or not donor_value["excluded"]
+            or not all(isinstance(item, dict)
+                       and set(item) == {"path", "reason"}
+                       and all(isinstance(item[key], str) and item[key]
+                               for key in item)
+                       for item in donor_value["excluded"])
+            or not any(item["path"].endswith("native_lab.c")
+                       and "verifier bypass" in item["reason"]
+                       for item in donor_value["excluded"])):
+        fail("KOperation donor manifest violates the provenance policy")
     engine = value["semantic_engine"]
     if (not all(isinstance(engine[key], str) and engine[key]
                 for key in ("id", "proof_input", "state", "transition"))
@@ -158,6 +200,53 @@ def semantics(path: pathlib.Path) -> dict[str, Any]:
                 if opcode_value in opcode_values:
                     fail("register ModRM opcode is duplicated")
                 opcode_values.add(opcode_value)
+        elif decoder.get("kind") == "immediate-register":
+            if (set(decoder) != {"forms", "kind", "operand_width", "prefixes"}
+                    or decoder["operand_width"] != {"default": 32, "rex_w": 64}
+                    or decoder["prefixes"] != {
+                        "legacy": "reject", "rex": "optional-single",
+                    }
+                    or transition["operations"] != [{
+                        "destination": "decoded",
+                        "encoded_value": "proof-input.operand-u64",
+                        "encoded_width": "decoded", "extension": "decoded",
+                        "op": "gpr.immediate", "width": "decoded",
+                    }]
+                    or not isinstance(decoder["forms"], list)
+                    or not decoder["forms"]):
+                fail("immediate-register semantic decoder is malformed")
+            kinds = set()
+            for form in decoder["forms"]:
+                if not isinstance(form, dict) or form.get("kind") in kinds:
+                    fail("immediate-register form is malformed or duplicated")
+                kind = form["kind"]
+                common = {"extension", "immediate_bytes", "kind"}
+                if (form.get("immediate_bytes") not in (
+                        {"default": 4, "rex_w": 8},
+                        {"default": 4, "rex_w": 4})
+                        or form.get("extension") not in (
+                            {"default": "zero", "rex_w": "identity"},
+                            {"default": "zero", "rex_w": "sign"})):
+                    fail("immediate-register width/extension descriptor is invalid")
+                if kind == "opcode-register":
+                    if (set(form) != common | {"opcode_base"}
+                            or form["opcode_base"] != "b8"
+                            or form["immediate_bytes"] != {"default": 4, "rex_w": 8}
+                            or form["extension"] != {
+                                "default": "zero", "rex_w": "identity",
+                            }):
+                        fail("opcode-register immediate form is invalid")
+                elif kind == "modrm-group-register":
+                    if (set(form) != common | {"group", "opcode"}
+                            or form["opcode"] != "c7" or form["group"] != 0
+                            or form["immediate_bytes"] != {"default": 4, "rex_w": 4}
+                            or form["extension"] != {
+                                "default": "zero", "rex_w": "sign",
+                            }):
+                        fail("ModRM-group immediate form is invalid")
+                else:
+                    fail("immediate-register form kind is unsupported")
+                kinds.add(kind)
         else:
             fail("x86 semantic decoder kind is unsupported")
         ids.add(family["id"])
@@ -179,6 +268,34 @@ def decode_instruction(raw: bytes, families: Sequence[Mapping[str, Any]]) \
         if raw and 0x40 <= raw[0] <= 0x4F:
             rex = raw[0]
             cursor = 1
+        if decoder["kind"] == "immediate-register":
+            mode = "rex_w" if rex & 8 else "default"
+            for form in decoder["forms"]:
+                immediate_bytes = form["immediate_bytes"][mode]
+                opcode_end = cursor + 1
+                if form["kind"] == "opcode-register":
+                    if (len(raw) != opcode_end + immediate_bytes
+                            or raw[cursor] & 0xF8 != int(form["opcode_base"], 16)):
+                        continue
+                    destination = (raw[cursor] & 7) | ((rex & 1) << 3)
+                else:
+                    opcode_end += 1
+                    if (len(raw) != opcode_end + immediate_bytes
+                            or raw[cursor] != int(form["opcode"], 16)
+                            or raw[cursor + 1] & 0xC0 != 0xC0
+                            or (raw[cursor + 1] >> 3) & 7 != form["group"]):
+                        continue
+                    destination = (raw[cursor + 1] & 7) | ((rex & 1) << 3)
+                transition["operations"].append({
+                    "destination": destination,
+                    "encoded_value": int.from_bytes(raw[opcode_end:], "little"),
+                    "encoded_width": immediate_bytes * 8,
+                    "extension": form["extension"][mode],
+                    "op": "gpr.immediate",
+                    "width": decoder["operand_width"][mode],
+                })
+                matches.append((family, transition))
+            continue
         if len(raw) != cursor + 2 or raw[cursor + 1] & 0xC0 != 0xC0:
             continue
         opcode = next((item for item in decoder["opcodes"]
@@ -219,27 +336,66 @@ def lift(decoded: Sequence[tuple[bytes, str, str]],
     return result
 
 
-def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
-                  semantic_sha256: str) -> dict[str, Any]:
+def proof_transition(transition: Mapping[str, Any]) -> dict[str, Any]:
     advance = transition.get("rip_advance")
+    operations = transition.get("operations")
     if not isinstance(advance, int) or not 0 < advance <= 0x7FFFFFFF:
         fail("proof-program PC advance is out of range")
+    if not isinstance(operations, list):
+        fail("proof-program transition operations are malformed")
+    normalized = {"operations": [], "rip_advance": advance}
+    for operation in operations:
+        if not isinstance(operation, dict):
+            fail("proof-program transition operation is unsupported")
+        if operation.get("op") == "gpr.copy":
+            if (set(operation) != {"destination", "op", "source", "width"}
+                    or not isinstance(operation["destination"], int)
+                    or not 0 <= operation["destination"] < 16
+                    or not isinstance(operation["source"], int)
+                    or not 0 <= operation["source"] < 16
+                    or operation["width"] not in {32, 64}):
+                fail("proof-program GPR-copy operation is malformed")
+            normalized["operations"].append(dict(operation))
+            continue
+        if operation.get("op") == "gpr.immediate":
+            if (set(operation) != {"destination", "encoded_value", "encoded_width",
+                                   "extension", "op", "width"}
+                    or not isinstance(operation["destination"], int)
+                    or not 0 <= operation["destination"] < 16
+                    or operation["width"] not in {32, 64}
+                    or operation["encoded_width"] not in {32, 64}
+                    or operation["extension"] not in {"identity", "sign", "zero"}
+                    or not (isinstance(operation["encoded_value"], int)
+                            and 0 <= operation["encoded_value"] <
+                            1 << operation["encoded_width"]
+                            or operation["encoded_value"] == "proof-input.operand-u64")
+                    or (operation["extension"], operation["encoded_width"],
+                        operation["width"]) not in {
+                            ("zero", 32, 32), ("sign", 32, 64),
+                            ("identity", 64, 64),
+                        }):
+                fail("proof-program GPR-immediate operation is malformed")
+            value = dict(operation)
+            value["encoded_value"] = "proof-input.operand-u64"
+            normalized["operations"].append(value)
+            continue
+        fail("proof-program transition operation is unsupported")
+    return normalized
+
+
+def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
+                  semantic_sha256: str) -> dict[str, Any]:
+    normalized = proof_transition(transition)
+    advance = normalized["rip_advance"]
     state_size = engine.get("state_size")
     if not isinstance(state_size, int) or state_size <= 0:
         fail("proof-program semantic state size is invalid")
-    operations = transition.get("operations")
-    if not isinstance(operations, list):
-        fail("proof-program transition operations are malformed")
-    for operation in operations:
-        if (not isinstance(operation, dict)
-                or set(operation) != {"destination", "op", "source", "width"}
-                or operation["op"] != "gpr.copy"
-                or not isinstance(operation["destination"], int)
-                or not 0 <= operation["destination"] < 16
-                or not isinstance(operation["source"], int)
-                or not 0 <= operation["source"] < 16
-                or operation["width"] not in {32, 64}):
-            fail("proof-program transition operation is unsupported")
+    operations = normalized["operations"]
+    operand = next((field["offset"] for field in engine.get("state_layout", [])
+                    if field.get("name") == "operand_u64"), None)
+    if any(item["op"] == "gpr.immediate" for item in operations) \
+            and not isinstance(operand, int):
+        fail("proof-program semantic state lacks its immediate operand")
 
     insns: list[dict[str, int | str]] = []
 
@@ -271,11 +427,18 @@ def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
     jump(0x55, 7, 0, "exit", 0x1FFFF)  # upper canonical half
     labels["apply"] = len(insns)
     for operation in operations:
-        source = 16 + operation["source"] * 8
         destination = 16 + operation["destination"] * 8
-        emit(0x79, 5, 2, source)
-        if operation["width"] == 32:
-            emit(0xBC, 5, 5)            # ALU32 MOV zero-extends
+        if operation["op"] == "gpr.copy":
+            emit(0x79, 5, 2, 16 + operation["source"] * 8)
+            if operation["width"] == 32:
+                emit(0xBC, 5, 5)        # ALU32 MOV zero-extends
+        else:
+            emit(0x79, 5, 2, operand)   # exact encoded immediate input
+            if operation["extension"] == "zero":
+                emit(0xBC, 5, 5)
+            elif operation["extension"] == "sign":
+                emit(0x67, 5, imm=32)   # LSH64/ARSH64 sign extension
+                emit(0xC7, 5, imm=32)
         emit(0x7B, 2, 5, destination)
     emit(0x7B, 2, 6, 0)                 # commit RIP after checks/effects
     emit(0xB7, 0, imm=2)                # XDP_PASS
@@ -289,14 +452,40 @@ def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
                                item["dst_reg"] | item["src_reg"] << 4,
                                item["off"], item["imm"]) for item in insns)
     identity = whole_image.stable_id("x86-ebpf-program-v3", semantic_sha256,
-                                     whole_image.canonical_bytes(transition).hex(),
+                                     whole_image.canonical_bytes(normalized).hex(),
                                      raw.hex())
     return {"advance": advance, "id": identity, "insns": insns,
             "insns_sha256": whole_image.sha256_bytes(raw), "insns_size": len(raw),
             "program_type": "xdp", "semantic_engine": engine["id"],
             "semantic_artifact_sha256": semantic_sha256,
-            "state_size": state_size, "transition": transition,
+            "state_size": state_size, "transition": normalized,
             "verifier_admission": "required"}
+
+
+def effect_wire(operation: Mapping[str, Any]) -> bytes:
+    if operation["op"] == "gpr.copy":
+        return struct.pack("<BBBBBBHQ", EFFECT_GPR_COPY,
+                           operation["destination"], operation["source"],
+                           operation["width"], 0, 0, 0, 0)
+    return struct.pack("<BBBBBBHQ", EFFECT_GPR_IMMEDIATE,
+                       operation["destination"], 0, operation["width"],
+                       operation["encoded_width"], EXTENSIONS[operation["extension"]],
+                       0, operation["encoded_value"])
+
+
+def instance_binding(family: str, raw: bytes, transition: Mapping[str, Any],
+                     program_id: str, semantic_sha256: str) -> str:
+    operations = transition["operations"]
+    wire = bytearray(b"ebpfos-x86-instance-binding-v1")
+    wire.extend(semantic_sha256.encode("ascii"))
+    wire.extend(program_id.encode("ascii"))
+    wire.extend(family.encode("ascii") + b"\0")
+    wire.extend(struct.pack("<II", transition["rip_advance"], len(raw)))
+    wire.extend(raw)
+    wire.extend(struct.pack("<I", len(operations)))
+    for operation in operations:
+        wire.extend(effect_wire(operation))
+    return whole_image.sha256_bytes(bytes(wire))
 
 
 def semantic_instance(raw: bytes, family: Mapping[str, Any],
@@ -307,6 +496,8 @@ def semantic_instance(raw: bytes, family: Mapping[str, Any],
                                      family["id"], raw.hex(),
                                      whole_image.canonical_bytes(transition).hex())
     return {
+        "binding_sha256": instance_binding(family["id"], raw, transition,
+                                            program["id"], semantic_sha256),
         "capabilities": family["capabilities"], "effects": family["effects"],
         "family": family["id"], "id": identity, "native": raw.hex(),
         "native_sha256": whole_image.sha256_bytes(raw), "program_id": program["id"],
@@ -374,8 +565,8 @@ def validate_batch(pages: Sequence[Mapping[str, Any]],
     instance_by_id = {}
     for instance in instances:
         if (not isinstance(instance, dict)
-                or set(instance) != {"capabilities", "effects", "family", "id", "native",
-                                    "native_sha256", "program_id",
+                or set(instance) != {"binding_sha256", "capabilities", "effects",
+                                    "family", "id", "native", "native_sha256", "program_id",
                                     "semantic_artifact_sha256", "size", "transition"}
                 or instance.get("id") in instance_by_id
                 or instance.get("semantic_artifact_sha256") != semantic_sha256
@@ -944,7 +1135,9 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
     }))
     encoding_set = whole_image.sha256_bytes(whole_image.canonical_bytes({
         "semantic_artifact_sha256": semantic_sha256,
-        "encodings": [{"id": item["id"], "sha256": item["native_sha256"],
+        "encodings": [{"binding_sha256": item["binding_sha256"],
+                       "id": item["id"], "program_id": item["program_id"],
+                       "sha256": item["native_sha256"],
                        "transition": item["transition"]}
                       for item in encodings],
     }))
@@ -966,13 +1159,18 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
         f'#define EBPFOS_BULK_PROGRAM_SET_SHA256 "{program_set}"',
         f'#define EBPFOS_BULK_ENCODING_SET_SHA256 "{encoding_set}"',
         "#define EBPFOS_BULK_EFFECT_GPR_COPY 1u",
-        "struct ebpfos_bulk_effect { uint8_t kind, destination, source, width; };",
+        "#define EBPFOS_BULK_EFFECT_GPR_IMMEDIATE 2u",
+        "#define EBPFOS_BULK_EXTENSION_IDENTITY 1u",
+        "#define EBPFOS_BULK_EXTENSION_SIGN 2u",
+        "#define EBPFOS_BULK_EXTENSION_ZERO 3u",
+        "struct ebpfos_bulk_effect { uint8_t kind, destination, source, width; "
+        "uint8_t encoded_width, extension; uint16_t reserved; uint64_t value; };",
         "struct ebpfos_bulk_program { const char *id; const char *sha256; "
-        "uint32_t advance; const struct bpf_insn *insns; size_t count; "
-        "const struct ebpfos_bulk_effect *effects; size_t effect_count; };",
+        "uint32_t advance; const struct bpf_insn *insns; size_t count; };",
         "struct ebpfos_bulk_encoding { const char *id; const char *family; "
-        "const char *sha256; const uint8_t *bytes; size_t size; "
-        "const struct ebpfos_bulk_effect *effects; size_t effect_count; };",
+        "const char *sha256; const char *binding_sha256; const uint8_t *bytes; "
+        "size_t size; size_t program_index; const struct ebpfos_bulk_effect *effects; "
+        "size_t effect_count; };",
     ]
     transitions: dict[bytes, int] = {}
 
@@ -988,13 +1186,22 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
             output.append(
                 f"static const struct ebpfos_bulk_effect ebpfos_bulk_effects_{index}[] = {{")
             for operation in operations:
-                output.append("\t{ EBPFOS_BULK_EFFECT_GPR_COPY, %du, %du, %du }," %
-                              (operation["destination"], operation["source"],
-                               operation["width"]))
+                if operation["op"] == "gpr.copy":
+                    output.append("\t{ EBPFOS_BULK_EFFECT_GPR_COPY, %du, %du, %du, "
+                                  "0u, 0u, 0u, UINT64_C(0) }," %
+                                  (operation["destination"], operation["source"],
+                                   operation["width"]))
+                else:
+                    output.append("\t{ EBPFOS_BULK_EFFECT_GPR_IMMEDIATE, %du, 0u, %du, "
+                                  "%du, EBPFOS_BULK_EXTENSION_%s, 0u, UINT64_C(%u) }," %
+                                  (operation["destination"], operation["width"],
+                                   operation["encoded_width"],
+                                   operation["extension"].upper(),
+                                   operation["encoded_value"]))
             output.append("};")
         return f"ebpfos_bulk_effects_{index}", len(operations)
 
-    for item in [*programs, *encodings]:
+    for item in encodings:
         effects(item["transition"])
     for index, program in enumerate(programs):
         output.append(f"static const struct bpf_insn ebpfos_bulk_insns_{index}[] = {{")
@@ -1009,20 +1216,20 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
         output.append(f"static const uint8_t ebpfos_bulk_native_{index}[] = {{ {values} }};")
     output.append("static const struct ebpfos_bulk_program ebpfos_bulk_programs[] = {")
     for index, program in enumerate(programs):
-        effect_name, effect_count = effects(program["transition"])
         output.append("\t{ \"%s\", \"%s\", %du, ebpfos_bulk_insns_%d, "
-                      "sizeof(ebpfos_bulk_insns_%d) / sizeof(ebpfos_bulk_insns_%d[0]), "
-                      "%s, %du }," %
+                      "sizeof(ebpfos_bulk_insns_%d) / sizeof(ebpfos_bulk_insns_%d[0]) }," %
                       (program["id"], program["insns_sha256"], program["advance"],
-                       index, index, index, effect_name, effect_count))
+                       index, index, index))
     output.append("};")
     output.append("static const struct ebpfos_bulk_encoding ebpfos_bulk_encodings[] = {")
+    program_indexes = {item["id"]: index for index, item in enumerate(programs)}
     for index, encoding in enumerate(encodings):
         effect_name, effect_count = effects(encoding["transition"])
-        output.append("\t{ \"%s\", \"%s\", \"%s\", ebpfos_bulk_native_%d, "
-                      "sizeof(ebpfos_bulk_native_%d), %s, %du }," %
+        output.append("\t{ \"%s\", \"%s\", \"%s\", \"%s\", ebpfos_bulk_native_%d, "
+                      "sizeof(ebpfos_bulk_native_%d), %du, %s, %du }," %
                       (encoding["id"], encoding["family"], encoding["native_sha256"],
-                       index, index, effect_name, effect_count))
+                       encoding["binding_sha256"], index, index,
+                       program_indexes[encoding["program_id"]], effect_name, effect_count))
     output.extend([
         "};",
         "#define EBPFOS_BULK_PROGRAM_COUNT "
