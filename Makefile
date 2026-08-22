@@ -20,7 +20,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test executor-root-check file-graph-check koperation-check koperation-donor-check mvp-closure-check mvp-root-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test executor-root-check file-graph-check koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -75,6 +75,12 @@ mvp-closure-check:
 
 mvp-root-check:
 	@./tests/mvp-root/check.sh
+
+source-component-check:
+	@SOURCE_COMPONENT_KERNEL_OUT="$(KERNEL_OUT)" \
+		SOURCE_COMPONENT_INVENTORY="$(WHOLE_IMAGE_OUT)/entities.ndjson" \
+		SOURCE_COMPONENT_OUT="$(BPF_OUT)/source-components/linux-lib-bcd" \
+		BPFTOOL="$(BPFTOOL)" ./tests/source-component/check.sh
 
 whole-image-coverage:
 	@KERNEL_OUT="$(KERNEL_OUT)" BPF_OUT="$(BPF_OUT)" \

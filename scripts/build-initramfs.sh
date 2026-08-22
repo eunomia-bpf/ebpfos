@@ -16,9 +16,9 @@ case "$ADMISSION_PROFILE" in
 		;;
 esac
 case "$TEST_SCOPE" in
-	full|bulk-proof-kunit) ;;
+	full|bulk-proof-kunit|source-component-kunit) ;;
 	*)
-		echo "EBPFOS_TEST_SCOPE must be full or bulk-proof-kunit" >&2
+		echo "EBPFOS_TEST_SCOPE must be full, bulk-proof-kunit, or source-component-kunit" >&2
 		exit 2
 		;;
 esac
@@ -30,6 +30,8 @@ BPFTOOL=${EBPFOS_BPFTOOL:-"$ROOT/kernel/tools/bpf/bpftool/bpftool"}
 KOP_DONOR_FLAGS=
 BULK_PROOF_HEADER=${EBPFOS_BULK_PROOF_HEADER:-}
 BULK_PROOF_FLAGS=
+SOURCE_COMPONENT_PACKAGE=${EBPFOS_SOURCE_COMPONENT_PACKAGE:-}
+SOURCE_COMPONENT_FLAGS=
 SIGNED_STREAMING_FLAGS=
 SIGNED_STREAMING_INCLUDES=
 SIGNED_STREAMING_SOURCES=
@@ -106,6 +108,25 @@ if [ "$TEST_SCOPE" = bulk-proof-kunit ]; then
 	fi
 	BULK_PROOF_FLAGS="$BULK_PROOF_FLAGS -DEBPFOS_BULK_PROOF_FOCUSED"
 fi
+if [ "$TEST_SCOPE" = source-component-kunit ]; then
+	case "$SOURCE_COMPONENT_PACKAGE" in
+		/*) ;;
+		*) SOURCE_COMPONENT_PACKAGE="$ROOT/$SOURCE_COMPONENT_PACKAGE" ;;
+	esac
+	if [ ! -d "$SOURCE_COMPONENT_PACKAGE" ] || [ -L "$SOURCE_COMPONENT_PACKAGE" ] ||
+	   [ ! -f "$SOURCE_COMPONENT_PACKAGE/source-component.bpf.o" ] ||
+	   [ ! -f "$SOURCE_COMPONENT_PACKAGE/source-component.generated.h" ] ||
+	   [ ! -f "$SOURCE_COMPONENT_PACKAGE/source-component.manifest.json" ] ||
+	   [ ! -f "$SOURCE_COMPONENT_PACKAGE/contract.json" ]; then
+		echo "source-component-kunit scope requires an exact generated package" >&2
+		exit 2
+	fi
+	if find "$SOURCE_COMPONENT_PACKAGE" -type l -print -quit | grep -q .; then
+		echo "source component package must not contain symlinks" >&2
+		exit 2
+	fi
+	SOURCE_COMPONENT_FLAGS=-DEBPFOS_SOURCE_COMPONENT_FOCUSED
+fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if [ ! -d "$ADMISSION_PACKAGE" ] || [ -L "$ADMISSION_PACKAGE" ]; then
 		echo "missing or unsafe fault-test admission package: $ADMISSION_PACKAGE" >&2
@@ -130,6 +151,7 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	SIGNED_STREAMING_SOURCES="$ROOT/cmd/ebpfos-package.c $ROOT/cmd/ebpfos-json.c $ROOT/cmd/ebpfos-sha256.c"
 fi
 ${CC:-cc} -static -Os -s $SIGNED_STREAMING_FLAGS $BULK_PROOF_FLAGS \
+	$SOURCE_COMPONENT_FLAGS \
 	"$ROOT/initramfs/init.c" -o "$STAGE/init"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" "$ROOT/cmd/ebpfosctl.c" -o "$STAGE/bin/ebpfosctl"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" \
@@ -209,6 +231,19 @@ if [ -n "$BULK_PROOF_HEADER" ]; then
 		-I"$ROOT/cmd" -I"$(dirname "$BULK_PROOF_HEADER")" \
 		"$ROOT/cmd/ebpfos-bulk-proof-test.c" "$ROOT/cmd/ebpfos-sha256.c" \
 		-o "$STAGE/bin/ebpfos-bulk-proof-test"
+fi
+if [ "$TEST_SCOPE" = source-component-kunit ]; then
+	${CC:-cc} -static -Os -s -Wall -Wextra -Werror \
+		-D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
+		-I"$ROOT/cmd" -I"$SOURCE_COMPONENT_PACKAGE" \
+		-I"$ROOT/kernel/tools/lib" -I"$ROOT/kernel/tools/include" \
+		-I"$ROOT/kernel/tools/include/uapi" \
+		"$ROOT/cmd/ebpfos-source-component-test.c" \
+		"$ROOT/cmd/ebpfos-sha256.c" "$LIBBPF" \
+		-lelf -lz -lzstd -ldl -o "$STAGE/bin/ebpfos-source-component-test"
+	mkdir -p "$STAGE/opt/source-components/linux-lib-bcd"
+	cp -a "$SOURCE_COMPONENT_PACKAGE/." \
+		"$STAGE/opt/source-components/linux-lib-bcd/"
 fi
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-I"$ROOT/kernel-module" \
