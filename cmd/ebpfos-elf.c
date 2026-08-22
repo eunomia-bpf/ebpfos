@@ -25,6 +25,12 @@
 #ifndef R_BPF_64_32
 #define R_BPF_64_32 10
 #endif
+#ifndef BPF_PSEUDO_KOP_CALL
+#define BPF_PSEUDO_KOP_CALL 4
+#endif
+#ifndef BPF_PSEUDO_KOP_SIDECAR
+#define BPF_PSEUDO_KOP_SIDECAR 3
+#endif
 
 #define EBPFOS_DEFAULT_VERIFIER_LOG_SIZE (1U << 20)
 #define EBPFOS_PROVIDER_VERIFIER_LOG_SIZE (16U << 20)
@@ -339,6 +345,11 @@ static int patch_relocations(const void *data, size_t size,
 						break;
 				if (kfunc_index == opts->kfunc_count)
 					return -1;
+				if (opts->kfuncs[kfunc_index].call_type !=
+						EBPFOS_BPF_RELOC_KFUNC &&
+				    opts->kfuncs[kfunc_index].call_type !=
+						EBPFOS_BPF_RELOC_KOP)
+					return -1;
 				if (symbol_table[symbol_index].st_shndx != SHN_UNDEF ||
 				    instruction_index >= instruction_count ||
 				    instructions[instruction_index].code !=
@@ -348,8 +359,20 @@ static int patch_relocations(const void *data, size_t size,
 				    instructions[instruction_index].off ||
 				    instructions[instruction_index].imm != -1)
 					return -1;
-				instructions[instruction_index].src_reg =
-					BPF_PSEUDO_KFUNC_CALL;
+				if (opts->kfuncs[kfunc_index].call_type ==
+				    EBPFOS_BPF_RELOC_KOP) {
+					if (!instruction_index ||
+					    instructions[instruction_index - 1].code !=
+						(BPF_ALU64 | BPF_MOV | BPF_K) ||
+					    instructions[instruction_index - 1].src_reg !=
+						BPF_PSEUDO_KOP_SIDECAR)
+						return -1;
+					instructions[instruction_index].src_reg =
+						BPF_PSEUDO_KOP_CALL;
+				} else {
+					instructions[instruction_index].src_reg =
+						BPF_PSEUDO_KFUNC_CALL;
+				}
 				instructions[instruction_index].imm =
 					opts->kfuncs[kfunc_index].btf_id;
 				kfunc_patched++;

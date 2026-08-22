@@ -26,7 +26,7 @@ if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
 	KERNEL_APPEND="$KERNEL_APPEND ebpfos.koperation_expect_coherent_drift=1"
 fi
 case "$EXPECT_BULK_PROOF" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_BULK_PROOF" >&2; exit 2 ;; esac
-case "$TEST_SCOPE" in full|bulk-proof-kunit|component-call-kunit|source-component-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
+case "$TEST_SCOPE" in full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|source-component-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
 if [ "$TEST_SCOPE" = bulk-proof-kunit ] && [ "$EXPECT_BULK_PROOF" != 1 ]; then
 	echo "bulk-proof-kunit scope requires EBPFOS_EXPECT_BULK_PROOF=1" >&2
 	exit 2
@@ -232,6 +232,30 @@ if [ "$TEST_SCOPE" = component-call-kunit ]; then
 	if ! grep -Eq 'EBPFOS_COMPONENT_CALL_PROFILE_PASS verifier=ADMITTED portal=SYNCHRONOUS frame=304 resources=EMPTY map_id=0 direct_test_run=EPERM nonempty_resource=EINVAL epoch=1->2 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* typed_results=EXACT method_mismatch=ENOENT discriminator_mismatch=EACCES input_write=VERIFIER_EACCES map_reference=VERIFIER_EACCES rollback=BURNED candidate_ids=RETIRED old_ids=RETIRED instance_replacement=SAME_IMAGES native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "focused component-call evidence marker absent"
+		exit 1
+	fi
+	result_finish completed "$code"
+	exit 0
+fi
+if [ "$TEST_SCOPE" = hardware-root-kunit ]; then
+	if ! grep -q 'EBPFOS_HARDWARE_ROOT_DOMAIN_PASS executor_root_meta_kfuncs=ALLOWED koperation_unflagged=ENOENT koperation_provider=ENOENT koperation_meta=ENOENT component_non_koperation=EACCES' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "hardware-root kfunc-domain marker absent"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_FOCUSED_SCOPE_PASS scope=hardware-root-kunit skipped=full-suite default_full_suite=UNCHANGED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused hardware-root scope marker absent"
+		exit 1
+	fi
+	for suite in ebpfos-admission ebpfos-executor-root ebpfos-kop-donor; do
+		if ! grep -q "# Subtest: $suite" "$RESULT_DIR/stdout.log" ||
+		   ! grep -Eq "ok [0-9]+ ${suite}[[:space:]]*$" "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "focused KUnit suite absent: $suite"
+			exit 1
+		fi
+	done
+	if ! grep -Eq 'EBPFOS_HARDWARE_ROOT_TRANSACTION_PASS table=DECLARATIVE transaction=EXECUTOR_ROOT_RCU_BUNDLE verifier=ADMITTED semantic_sha256=[0-9a-f]{64} semantic_set_sha256=[0-9a-f]{64} load_image_sha256=sha256:[0-9a-f]{64} capability=0x8 effect=0x40 epoch=1->2 privileged_effect=CR3_SAME_ROOT_WRITE jit_cr3_reads=2 jit_cr3_writes=1 jited_bytes=[1-9][0-9]* root_before_after=EXACT wrong_root=ESTALE_PRE_WRITE rollback=BURNED candidate_id=[1-9][0-9]* candidate_retired=1 old_id=[1-9][0-9]* old_retired=1 instance_replacement=SAME_IMAGE native_fallback=0 execution_proof_complete=false roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY irq=REQUIRED_UNIMPLEMENTED dma=REQUIRED_UNIMPLEMENTED device=REQUIRED_UNIMPLEMENTED' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused hardware-root evidence marker absent"
 		exit 1
 	fi
 	result_finish completed "$code"

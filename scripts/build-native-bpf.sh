@@ -8,6 +8,7 @@ CLANG=${CLANG:-clang}
 BPFTOOL=${BPFTOOL:-bpftool}
 LLVM_READELF=${LLVM_READELF:-llvm-readelf}
 LLVM_OBJDUMP=${LLVM_OBJDUMP:-llvm-objdump}
+LLVM_MC=${LLVM_MC:-llvm-mc}
 VMLINUX=${VMLINUX:-"$ROOT/.build/kernel-x86_64/vmlinux"}
 MVP_ROOT_PACKAGE="$OUT/mvp-root-package"
 EXECUTOR_ROOT_PACKAGE="$OUT/executor-root-package"
@@ -16,6 +17,7 @@ ADMISSION_PROFILE=${EBPFOS_ADMISSION_PROFILE:-}
 command -v "$CLANG" >/dev/null || { echo "missing $CLANG" >&2; exit 2; }
 command -v "$LLVM_READELF" >/dev/null || { echo "missing $LLVM_READELF" >&2; exit 2; }
 command -v "$LLVM_OBJDUMP" >/dev/null || { echo "missing $LLVM_OBJDUMP" >&2; exit 2; }
+command -v "$LLVM_MC" >/dev/null || { echo "missing $LLVM_MC" >&2; exit 2; }
 if [ "${BPFTOOL#/}" != "$BPFTOOL" ]; then
 	test -x "$BPFTOOL" || { echo "missing executable $BPFTOOL" >&2; exit 2; }
 else
@@ -76,6 +78,13 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		-Wall -Wextra -Werror \
 		-c "$ROOT/components/mvp/root/executor_root.bpf.c" \
 		-o "$EXECUTOR_ROOT_WORK/executor-root.bpf.o"
+	python3 "$ROOT/tools/component-gen/hardware_root_gen.py" \
+		--table "$ROOT/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
+		--koperation-spec "$KERNEL/kernel/ebpfos/koperation-operations.json" \
+		--output "$EXECUTOR_ROOT_WORK/hardware-root.bpf.s"
+	"$LLVM_MC" -triple=bpfel -filetype=obj \
+		-o "$EXECUTOR_ROOT_WORK/hardware-root.bpf.o" \
+		"$EXECUTOR_ROOT_WORK/hardware-root.bpf.s"
 	python3 "$ROOT/tools/component-gen/executor_root_gen.py" bundle \
 		--contract "$ROOT/contracts/platform/executor-root-regression.json" \
 		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
@@ -85,8 +94,11 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--portal-provider-v2-object "$OUT/executor_portal_test_provider_v2.bpf.o" \
 		--component-provider-object "$OUT/component_call_test_provider_v1.bpf.o" \
 		--component-provider-object "$OUT/component_call_test_provider_v2.bpf.o" \
+		--hardware-provider-object "$EXECUTOR_ROOT_WORK/hardware-root.bpf.o" \
+		--hardware-roots "$ROOT/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
+		--koperation-spec "$KERNEL/kernel/ebpfos/koperation-operations.json" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
-		--runtime-policy-sha256 sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac \
+		--runtime-policy-sha256 sha256:6e40103f2ba4f69da793252446a97925f3b930a7a00249a68fa6b7cab83799d3 \
 		--output "$EXECUTOR_ROOT_PACKAGE"
 	"$ROOT/scripts/sign-executor-root-bundle.sh" \
 		"$ROOT/.build/admission/fault-test" "$EXECUTOR_ROOT_PACKAGE"
@@ -99,8 +111,11 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--portal-provider-v2-object "$OUT/executor_portal_test_provider_v2.bpf.o" \
 		--component-provider-object "$OUT/component_call_test_provider_v1.bpf.o" \
 		--component-provider-object "$OUT/component_call_test_provider_v2.bpf.o" \
+		--hardware-provider-object "$EXECUTOR_ROOT_WORK/hardware-root.bpf.o" \
+		--hardware-roots "$ROOT/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
+		--koperation-spec "$KERNEL/kernel/ebpfos/koperation-operations.json" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
-		--runtime-policy-sha256 sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac \
+		--runtime-policy-sha256 sha256:6e40103f2ba4f69da793252446a97925f3b930a7a00249a68fa6b7cab83799d3 \
 		--output "$EXECUTOR_ROOT_PACKAGE"
 fi
 

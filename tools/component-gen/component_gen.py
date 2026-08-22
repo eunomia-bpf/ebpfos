@@ -2444,7 +2444,8 @@ def validate_runtime_admission_policy(
             "artifacts",
             "descriptors",
         },
-        {"component_call_substrate", "executor_root_substrate", "state_adapters"},
+        {"component_call_substrate", "executor_root_substrate",
+         "koperation_substrate", "state_adapters"},
     )
     _safe_relative_path(
         root["$schema"], "runtime_policy.$schema", (".json",)
@@ -2798,6 +2799,26 @@ def validate_runtime_admission_policy(
             _fail(
                 "runtime_policy.component_call_substrate",
                 "must equal the fixed stateless sleepable component-call profile",
+            )
+
+    koperation = root.get("koperation_substrate")
+    if koperation is not None:
+        koperation = _object(koperation, "runtime_policy.koperation_substrate")
+        _keys(
+            koperation,
+            "runtime_policy.koperation_substrate",
+            {"capability_bit", "effect_bit", "canonical_source",
+             "native_fallback"},
+        )
+        if profile != "fault-test" or koperation != {
+            "capability_bit": 3,
+            "effect_bit": 6,
+            "canonical_source": "verified-ebpf-semantics",
+            "native_fallback": False,
+        }:
+            _fail(
+                "runtime_policy.koperation_substrate",
+                "must equal the test-only verified eBPF KOperation registry",
             )
 
     generations = _array(
@@ -3550,6 +3571,10 @@ def _build_policy_records(
     if component_call is not None:
         domain_mask |= 1 << component_call["domain_bit"]
         verifier_profile_mask |= 1 << component_call["verifier_profile_bit"]
+    koperation = runtime_policy.get("koperation_substrate")
+    if koperation is not None:
+        capability_ceiling |= 1 << koperation["capability_bit"]
+        effect_ceiling |= 1 << koperation["effect_bit"]
     flags = admission_wire.POLICY_FLAG_ALLOW_NATIVE_BOOTSTRAP
     if identity["profile"] == "fault-test":
         flags |= admission_wire.POLICY_FLAG_TEST_ONLY

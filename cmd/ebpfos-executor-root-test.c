@@ -34,6 +34,42 @@
 #define PORTAL_READER_THREADS 3U
 #define READER_MIN 128U
 #define PORTAL_PROVIDER_STATUS_FAULT_EIO ((2U << 28) | 5U)
+#define EBPFOS_HARDWARE_ROOT_KOP_VERSION 1U
+#define EBPFOS_HARDWARE_ROOT_KOP_RELOAD_CR3 2U
+
+struct ebpfos_hardware_root_kop_prepare {
+	uint32_t version;
+	uint32_t operation_id;
+	uint32_t flags;
+	uint32_t reserved0;
+	uint64_t transaction_id;
+	uint64_t staged_shadow;
+	uint8_t semantic_sha256[32];
+	uint8_t proof_template_sha256[32];
+	uint8_t native_sha256[32];
+	uint8_t equivalence_sha256[32];
+	uint64_t attempts;
+	uint64_t commits;
+	uint64_t rejects;
+};
+
+struct ebpfos_hardware_root_kop_execute {
+	uint32_t version;
+	uint32_t operation_id;
+	int32_t proof_prog_fd;
+	uint32_t flags;
+	uint64_t transaction_id;
+	uint64_t expected_shadow;
+	uint8_t expected_semantic_sha256[32];
+	uint8_t expected_proof_template_sha256[32];
+	uint8_t expected_native_sha256[32];
+	uint8_t expected_equivalence_sha256[32];
+};
+
+#define EBPFOS_IOC_HARDWARE_ROOT_KOP_PREPARE \
+	_IOWR(EBPFOS_IOC_MAGIC, 0x40, struct ebpfos_hardware_root_kop_prepare)
+#define EBPFOS_IOC_HARDWARE_ROOT_KOP_EXECUTE \
+	_IOW(EBPFOS_IOC_MAGIC, 0x41, struct ebpfos_hardware_root_kop_execute)
 
 struct meta_image {
 	int admission_fd;
@@ -99,6 +135,36 @@ static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
 	return (int)syscall(__NR_bpf, command, attr, sizeof(*attr));
 }
 
+static int hardware_root_expected_cr3(int control, uint64_t *expected)
+{
+	struct ebpfos_hardware_root_kop_prepare prepare = {
+		.version = EBPFOS_HARDWARE_ROOT_KOP_VERSION,
+		.operation_id = EBPFOS_HARDWARE_ROOT_KOP_RELOAD_CR3,
+	};
+	struct ebpfos_hardware_root_kop_execute burn = {
+		.version = EBPFOS_HARDWARE_ROOT_KOP_VERSION,
+		.operation_id = EBPFOS_HARDWARE_ROOT_KOP_RELOAD_CR3,
+		.proof_prog_fd = -1,
+	};
+
+	if (ioctl(control, EBPFOS_IOC_HARDWARE_ROOT_KOP_PREPARE, &prepare))
+		return -1;
+	burn.transaction_id = prepare.transaction_id;
+	burn.expected_shadow = prepare.staged_shadow;
+	memcpy(burn.expected_semantic_sha256, prepare.semantic_sha256, 32);
+	memcpy(burn.expected_proof_template_sha256,
+	       prepare.proof_template_sha256, 32);
+	memcpy(burn.expected_native_sha256, prepare.native_sha256, 32);
+	memcpy(burn.expected_equivalence_sha256,
+	       prepare.equivalence_sha256, 32);
+	errno = 0;
+	if (!ioctl(control, EBPFOS_IOC_HARDWARE_ROOT_KOP_EXECUTE, &burn) ||
+	    errno != EBADF)
+		return -1;
+	*expected = prepare.staged_shadow;
+	return 0;
+}
+
 static void *read_file(const char *path, size_t expected, size_t maximum,
 		       size_t *size_out)
 {
@@ -144,6 +210,60 @@ static int fd_id(int fd, int program, uint32_t *id)
 		return -1;
 	*id = program ? prog.id : map.id;
 	return *id ? 0 : -1;
+}
+
+static int hardware_root_jit_audit(int fd, uint32_t *jited_size)
+{
+	static const unsigned char write_cr3[] = { 0x41, 0x0f, 0x22, 0xdb };
+	static const unsigned char read_cr3[] = { 0x0f, 0x20, 0xd8 };
+	struct bpf_prog_info info = {};
+	unsigned char *image = NULL;
+	uint32_t size = sizeof(info);
+	uint32_t writes = 0, reads = 0;
+	int error = -1;
+	int result;
+
+	result = bpf_obj_get_info_by_fd(fd, &info, &size);
+	if (result || !info.jited_prog_len ||
+	    info.jited_prog_len > 1024 * 1024) {
+		fprintf(stderr,
+			"hardware-root JIT audit: stage=size ioctl=%d errno=%d size=%u jited=%u\n",
+			result, errno, size, info.jited_prog_len);
+		errno = EPROTO;
+		return -1;
+	}
+	image = calloc(1, info.jited_prog_len);
+	if (!image)
+		return -1;
+	*jited_size = info.jited_prog_len;
+	info = (struct bpf_prog_info) {
+		.jited_prog_len = *jited_size,
+		.jited_prog_insns = (uint64_t)(uintptr_t)image,
+	};
+	size = sizeof(info);
+	result = bpf_obj_get_info_by_fd(fd, &info, &size);
+	if (result) {
+		fprintf(stderr,
+			"hardware-root JIT audit: stage=image ioctl=%d errno=%d size=%u jited=%u buffer=%p\n",
+			result, errno, size, info.jited_prog_len, image);
+		goto out;
+	}
+	for (uint32_t offset = 0; offset + sizeof(read_cr3) <= *jited_size;
+	     offset++)
+		if (!memcmp(image + offset, read_cr3, sizeof(read_cr3)))
+			reads++;
+	for (uint32_t offset = 0; offset + sizeof(write_cr3) <= *jited_size;
+	     offset++)
+		if (!memcmp(image + offset, write_cr3, sizeof(write_cr3)))
+			writes++;
+	if (reads != 2 || writes != 1) {
+		errno = EPROTO;
+		goto out;
+	}
+	error = 0;
+out:
+	free(image);
+	return error;
 }
 
 static int wait_retired(uint32_t id, int program)
@@ -523,23 +643,30 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 {
 	static const struct ebpfos_kfunc_relocation publisher_kfuncs[] = {
 		{ "bpf_ebpfos_executor_root_publish",
-		  EBPFOS_EXECUTOR_ROOT_PUBLISH_KFUNC_BTF_ID },
+		  EBPFOS_EXECUTOR_ROOT_PUBLISH_KFUNC_BTF_ID,
+		  EBPFOS_BPF_RELOC_KFUNC },
 		{ "bpf_ebpfos_executor_root_read",
-		  EBPFOS_EXECUTOR_ROOT_READ_KFUNC_BTF_ID },
+		  EBPFOS_EXECUTOR_ROOT_READ_KFUNC_BTF_ID,
+		  EBPFOS_BPF_RELOC_KFUNC },
 	};
 	static const struct ebpfos_kfunc_relocation caller_kfuncs[] = {
 		{ "bpf_ebpfos_executor_root_publish",
-		  EBPFOS_EXECUTOR_ROOT_PUBLISH_KFUNC_BTF_ID },
+		  EBPFOS_EXECUTOR_ROOT_PUBLISH_KFUNC_BTF_ID,
+		  EBPFOS_BPF_RELOC_KFUNC },
 		{ "bpf_ebpfos_executor_root_read",
-		  EBPFOS_EXECUTOR_ROOT_READ_KFUNC_BTF_ID },
+		  EBPFOS_EXECUTOR_ROOT_READ_KFUNC_BTF_ID,
+		  EBPFOS_BPF_RELOC_KFUNC },
 		{ "bpf_ebpfos_executor_root_call",
-		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID },
+		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID,
+		  EBPFOS_BPF_RELOC_KFUNC },
 	};
 	static const struct ebpfos_kfunc_relocation component_caller_kfuncs[] = {
 		{ "bpf_ebpfos_executor_root_call",
-		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID },
+		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID,
+		  EBPFOS_BPF_RELOC_KFUNC },
 	};
-	int component_caller = !strcmp(phase, "component-caller");
+	int component_caller = !strcmp(phase, "component-caller") ||
+		!strcmp(phase, "hardware-root-caller");
 	int caller = !strncmp(phase, "caller", 6) || component_caller;
 	const char *map_symbol = caller ? "ebpfos_executor_import_manifest" :
 				       "ebpfos_executor_root_manifest";
@@ -802,7 +929,8 @@ static int forbidden_programs_rejected(const struct meta_image *caller)
 {
 	static const struct ebpfos_kfunc_relocation call_kfunc[] = {
 		{ "bpf_ebpfos_executor_root_call",
-		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID },
+		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID,
+		  EBPFOS_BPF_RELOC_KFUNC },
 	};
 	struct ebpfos_program_load_opts meta_opts = {
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
@@ -1274,6 +1402,182 @@ static int component_provider_pair(
 	return 0;
 }
 
+static int hardware_root_provider_load(
+	int control, int successor,
+	struct ebpfos_admitted_component *component)
+{
+	static const struct ebpfos_kfunc_relocation kprog[] = {
+		{ "bpf_ebpfos_kprog_control_register",
+		  EBPFOS_HARDWARE_ROOT_KOP_BTF_ID, EBPFOS_BPF_RELOC_KOP },
+	};
+	struct ebpfos_program_load_opts load = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+		.map_fd = -1,
+		.kfuncs = kprog,
+		.kfunc_count = 1,
+	};
+	struct ebpfos_component_desc_v1 descriptor;
+	struct ebpfos_ioc_admission_seal request = {
+		.map_fd = -1,
+		.admission_fd = -1,
+	};
+	char path[256];
+	void *wire = NULL, *signature = NULL;
+	size_t size = 0, signature_size = 0;
+	const char *load_stage = "descriptor-read";
+	int seal_error;
+	int seal_result;
+	int error = -1;
+
+	memset(component, 0, sizeof(*component));
+	component->admission_fd = component->prog_fd = component->map_fd = -1;
+	if (snprintf(path, sizeof(path),
+		     ROOT_PATH "/descriptors/hardware-root-%sprovider.descriptor.bin",
+		     successor ? "successor-" : "") >= (int)sizeof(path))
+		goto out;
+	wire = read_file(path, sizeof(descriptor), sizeof(descriptor), &size);
+	if (!wire)
+		goto out;
+	memcpy(&descriptor, wire, sizeof(descriptor));
+	free(wire);
+	wire = NULL;
+	load_stage = "signature-read";
+	if (snprintf(path, sizeof(path),
+		     ROOT_PATH "/signatures/hardware-root-%sprovider.p7s",
+		     successor ? "successor-" : "") >= (int)sizeof(path))
+		goto out;
+	signature = read_file(path, 0, EBPFOS_ADMISSION_MAX_SIGNATURE,
+			      &signature_size);
+	if (!signature)
+		goto out;
+	load_stage = "program-load";
+	component->prog_fd = ebpfos_load_program(
+		ROOT_PATH "/" EBPFOS_HARDWARE_ROOT_PROVIDER_OBJECT,
+		EBPFOS_HARDWARE_ROOT_PROVIDER_SECTION, &load);
+	if (component->prog_fd < 0)
+		goto out;
+	load_stage = "program-id";
+	if (fd_id(component->prog_fd, 1, &component->prog_id))
+		goto out;
+	load_stage = "admission-seal";
+	request.prog_fd = component->prog_fd;
+	request.signature_size = (uint32_t)signature_size;
+	request.signature = (uintptr_t)signature;
+	request.descriptor = descriptor;
+	seal_result = ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &request);
+	seal_error = errno;
+	if (seal_result ||
+	    request.admission_fd < 0 ||
+	    request.admission_state != EBPFOS_ADMISSION_FRESH ||
+	    request.prog_id != component->prog_id || request.map_id ||
+	    !request.grant_id) {
+		fprintf(stderr,
+			"hardware-root provider seal: ioctl=%d errno=%d admission_fd=%d state=%u prog=%u/%u map=%u grant=%llu\n",
+			seal_result, seal_error, request.admission_fd,
+			request.admission_state, request.prog_id,
+			component->prog_id, request.map_id,
+			(unsigned long long)request.grant_id);
+		errno = seal_result ? seal_error : EPROTO;
+		goto out;
+	}
+	component->admission_fd = request.admission_fd;
+	component->grant_id = request.grant_id;
+	memcpy(component->content_digest, request.content_digest, 32);
+	memcpy(component->program_digest, request.program_digest, 32);
+	memcpy(component->map_digest, request.map_digest, 32);
+	error = 0;
+out:
+	if (error) {
+		fprintf(stderr, "hardware-root provider load: stage=%s errno=%d\n",
+			load_stage, errno);
+		if (request.admission_fd >= 0)
+			close(request.admission_fd);
+		ebpfos_admitted_component_close(component);
+	}
+	free(signature);
+	free(wire);
+	return error;
+}
+
+static int hardware_root_domain_rejections(const struct meta_image *caller)
+{
+	static const struct ebpfos_kfunc_relocation kprog[] = {
+		{ "bpf_ebpfos_kprog_control_register",
+		  EBPFOS_HARDWARE_ROOT_KOP_BTF_ID, EBPFOS_BPF_RELOC_KOP },
+	};
+	static const struct ebpfos_kfunc_relocation root_call[] = {
+		{ "bpf_ebpfos_executor_root_call",
+		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID,
+		  EBPFOS_BPF_RELOC_KFUNC },
+	};
+	static const uint32_t forbidden_flags[] = {
+		BPF_F_SLEEPABLE,
+		BPF_F_SLEEPABLE | EBPFOS_BPF_F_PROVIDER,
+		BPF_F_SLEEPABLE | EBPFOS_BPF_F_META,
+	};
+	struct ebpfos_program_load_opts load = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.map_fd = -1,
+		.kfuncs = kprog,
+		.kfunc_count = 1,
+	};
+	int map_fd = -1;
+	int fd;
+	size_t index;
+
+	for (index = 0; index < sizeof(forbidden_flags) /
+					   sizeof(forbidden_flags[0]); index++) {
+		load.prog_flags = forbidden_flags[index];
+		errno = 0;
+		fd = ebpfos_load_program(
+			ROOT_PATH "/" EBPFOS_HARDWARE_ROOT_PROVIDER_OBJECT,
+			EBPFOS_HARDWARE_ROOT_PROVIDER_SECTION, &load);
+		if (fd >= 0) {
+			close(fd);
+			errno = EPROTO;
+			return -1;
+		}
+		if (errno != ENOENT)
+			return -1;
+	}
+
+	map_fd = clone_import_manifest_map(caller);
+	if (map_fd < 0)
+		return -1;
+	load.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT;
+	load.map_symbol = "ebpfos_executor_import_manifest";
+	load.map_fd = map_fd;
+	load.kfuncs = root_call;
+	load.kfunc_count = 1;
+	errno = 0;
+	fd = ebpfos_load_program(ROOT_PATH "/executor-root.bpf.o",
+		"syscall/ebpfos_component_import_call", &load);
+	close(map_fd);
+	if (fd >= 0) {
+		close(fd);
+		errno = EPROTO;
+		return -1;
+	}
+	return errno == EACCES ? 0 : -1;
+}
+
+static void hardware_root_publish_call(
+	struct ebpfos_executor_root_call *call, uint64_t expected, uint64_t target,
+	const struct ebpfos_admitted_component *role, uint32_t flags)
+{
+	memset(call, 0, sizeof(*call));
+	call->action = EBPFOS_EXECUTOR_ROOT_ACTION_PUBLISH;
+	call->request.version = EBPFOS_EXECUTOR_ROOT_ABI_VERSION;
+	call->request.flags = flags;
+	call->request.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->request.expected_epoch = expected;
+	call->request.target_epoch = target;
+	call->request.role_count = 1;
+	call->request.roles[0].admission_fd = role->admission_fd;
+	call->request.roles[0].role_type = EBPFOS_HARDWARE_ROOT_ROLE;
+}
+
 static void component_publish_call(
 	struct ebpfos_executor_root_call *call, uint64_t expected, uint64_t target,
 	const struct ebpfos_admitted_component roles[2], uint32_t flags)
@@ -1325,6 +1629,42 @@ static void component_import_call(
 	memcpy(call->portal.context.input, &first, sizeof(first));
 	memcpy(call->portal.context.input + sizeof(first), &second,
 	       sizeof(second));
+}
+
+static void hardware_root_import_call(
+	struct ebpfos_component_import_test_ctx *call, uint64_t epoch,
+	uint64_t expected_root)
+{
+	memset(call, 0, sizeof(*call));
+	call->action = EBPFOS_EXECUTOR_IMPORT_ACTION_CALL;
+	call->portal.version = EBPFOS_EXECUTOR_IMPORT_MANIFEST_VERSION;
+	call->portal.flags = EBPFOS_EXECUTOR_CALL_F_EXPECT_EPOCH;
+	call->portal.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.role_type = EBPFOS_HARDWARE_ROOT_ROLE;
+	call->portal.expected_epoch = epoch;
+	call->portal.context_size = sizeof(call->portal.context);
+	call->portal.method_id = EBPFOS_HARDWARE_ROOT_METHOD;
+	call->portal.context.version = EBPFOS_COMPONENT_CALL_ABI_VERSION;
+	call->portal.context.method_id = EBPFOS_HARDWARE_ROOT_METHOD;
+	call->portal.context.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.context.epoch = epoch;
+	call->portal.context.input_size = sizeof(expected_root);
+	call->portal.context.output_capacity = sizeof(expected_root);
+	memcpy(call->portal.context.input, &expected_root, sizeof(expected_root));
+}
+
+static int hardware_root_output_exact(
+	const struct ebpfos_component_import_test_ctx *output,
+	uint64_t expected_root, uint64_t epoch, uint32_t prog_id)
+{
+	uint64_t actual = 0;
+
+	memcpy(&actual, output->portal.context.output, sizeof(actual));
+	return output->portal.observed_epoch != epoch ||
+	       output->portal.provider_prog_id != prog_id ||
+	       output->portal.provider_status || output->portal.context.status ||
+	       output->portal.context.output_size != sizeof(actual) ||
+	       actual != expected_root;
 }
 
 static int component_output_exact(
@@ -1561,6 +1901,176 @@ out:
 	return result;
 }
 
+static int hardware_root_focused(void)
+{
+	static const struct ebpfos_package_expectation expectation = {
+		.profile = "fault-test",
+		.realm_id = "44306f2b7acc4442b4ea2e690c9e18d5",
+		.root_bundle_id = "file-provider-fault-test-root-v1",
+		.kernel_abi_sha256 =
+			"sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
+	};
+	struct ebpfos_admitted_component source, target, failed;
+	struct ebpfos_executor_root_call publish_in, publish_out;
+	struct ebpfos_component_import_test_ctx call_in, call_out;
+	struct ebpfos_component_desc_v1 publisher_desc;
+	struct ebpfos_component_desc_v1 successor_publisher_desc, caller_desc;
+	struct meta_image publisher, successor_publisher, caller;
+	struct ebpfos_package *package = NULL;
+	void *publisher_sig = NULL, *successor_publisher_sig = NULL;
+	void *caller_sig = NULL;
+	size_t publisher_sig_size = 0, successor_publisher_sig_size = 0;
+	size_t caller_sig_size = 0;
+	uint64_t expected_root = 0;
+	uint32_t source_id = 0, failed_id = 0, jited_size = 0;
+	const char *stage = "initialize";
+	int control = -1, result = 1;
+
+	memset(&source, 0, sizeof(source));
+	memset(&target, 0, sizeof(target));
+	memset(&failed, 0, sizeof(failed));
+	source.admission_fd = source.prog_fd = source.map_fd = -1;
+	target.admission_fd = target.prog_fd = target.map_fd = -1;
+	failed.admission_fd = failed.prog_fd = failed.map_fd = -1;
+	memset(&publisher, 0, sizeof(publisher));
+	memset(&successor_publisher, 0, sizeof(successor_publisher));
+	memset(&caller, 0, sizeof(caller));
+	publisher.admission_fd = publisher.prog_fd = publisher.map_fd = -1;
+	successor_publisher.admission_fd = successor_publisher.prog_fd =
+		successor_publisher.map_fd = -1;
+	caller.admission_fd = caller.prog_fd = caller.map_fd = -1;
+
+	stage = "open-control";
+	control = open(CONTROL_PATH, O_RDWR | O_CLOEXEC);
+	if (control < 0)
+		goto out;
+	stage = "package-open";
+	if (ebpfos_package_open(PACKAGE_PATH, &expectation, &package) ||
+	    ebpfos_package_verify(package, 1) ||
+	    ebpfos_package_activate_policy(package, control, 1) ||
+	    ebpfos_package_activate_policy(package, control, 2))
+		goto out;
+	stage = "publisher-load-seal";
+	if (meta_load("hardware-root-publisher", 0, &publisher,
+		      &publisher_desc, &publisher_sig, &publisher_sig_size) ||
+	    meta_seal(control, &publisher, &publisher_desc, publisher_sig,
+		      publisher_sig_size))
+		goto out;
+	stage = "successor-publisher-load-seal";
+	if (meta_load("hardware-root-successor-publisher", 0,
+		      &successor_publisher, &successor_publisher_desc,
+		      &successor_publisher_sig,
+		      &successor_publisher_sig_size) ||
+	    meta_seal(control, &successor_publisher,
+		      &successor_publisher_desc, successor_publisher_sig,
+		      successor_publisher_sig_size))
+		goto out;
+	stage = "caller-load-seal";
+	if (meta_load("hardware-root-caller", 0, &caller, &caller_desc,
+		      &caller_sig, &caller_sig_size) ||
+	    meta_seal(control, &caller, &caller_desc, caller_sig,
+		      caller_sig_size))
+		goto out;
+	stage = "kprog-domain-negatives";
+	if (hardware_root_domain_rejections(&caller))
+		goto out;
+	puts("EBPFOS_HARDWARE_ROOT_DOMAIN_PASS executor_root_meta_kfuncs=ALLOWED koperation_unflagged=ENOENT koperation_provider=ENOENT koperation_meta=ENOENT component_non_koperation=EACCES");
+	stage = "source-load-seal";
+	if (hardware_root_provider_load(control, 0, &source) ||
+	    hardware_root_jit_audit(source.prog_fd, &jited_size))
+		goto out;
+	source_id = source.prog_id;
+	stage = "publish-epoch-1";
+	hardware_root_publish_call(&publish_in, 0, 1, &source, 0);
+	if (run_meta(&publisher, &publish_in, &publish_out, 0))
+		goto out;
+	stage = "trusted-root-oracle";
+	if (hardware_root_expected_cr3(control, &expected_root) || !expected_root)
+		goto out;
+	stage = "privileged-call-epoch-1";
+	hardware_root_import_call(&call_in, 1, expected_root);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    hardware_root_output_exact(&call_out, expected_root, 1,
+				       source.prog_id))
+		goto out;
+	stage = "wrong-root-prewrite";
+	hardware_root_import_call(&call_in, 1, expected_root ^ 0x1000);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    call_out.portal.observed_epoch != 1 ||
+	    call_out.portal.provider_prog_id != source.prog_id ||
+	    call_out.portal.provider_status ||
+	    call_out.portal.context.status != -ESTALE ||
+	    call_out.portal.context.output_size)
+		goto out;
+	stage = "rollback-candidate-load";
+	if (hardware_root_provider_load(control, 1, &failed))
+		goto out;
+	failed_id = failed.prog_id;
+	hardware_root_publish_call(
+		&publish_in, 1, 2, &failed,
+		EBPFOS_EXECUTOR_ROOT_F_TEST_FAIL_AFTER_STAGE);
+	stage = "rollback-publish";
+	if (run_meta(&successor_publisher, &publish_in, &publish_out,
+		     -ECANCELED) ||
+	    admission_state(control, &failed, EBPFOS_ADMISSION_BURNED))
+		goto out;
+	ebpfos_admitted_component_close(&failed);
+	if (wait_retired(failed_id, 1))
+		goto out;
+	stage = "rollback-old-call";
+	hardware_root_import_call(&call_in, 1, expected_root);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    hardware_root_output_exact(&call_out, expected_root, 1,
+				       source.prog_id))
+		goto out;
+	stage = "target-load-seal";
+	if (hardware_root_provider_load(control, 1, &target))
+		goto out;
+	stage = "publish-epoch-2";
+	hardware_root_publish_call(&publish_in, 1, 2, &target, 0);
+	if (run_meta(&successor_publisher, &publish_in, &publish_out, 0))
+		goto out;
+	stage = "privileged-call-epoch-2";
+	hardware_root_import_call(&call_in, 2, expected_root);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    hardware_root_output_exact(&call_out, expected_root, 2,
+				       target.prog_id))
+		goto out;
+	ebpfos_admitted_component_close(&source);
+	if (wait_retired(source_id, 1))
+		goto out;
+	stage = "emit-pass-marker";
+	if (emit_atomic_marker(
+		"EBPFOS_HARDWARE_ROOT_TRANSACTION_PASS table=DECLARATIVE transaction=EXECUTOR_ROOT_RCU_BUNDLE verifier=ADMITTED semantic_sha256=%s semantic_set_sha256=%s load_image_sha256=%s capability=0x%llx effect=0x%llx epoch=1->2 privileged_effect=CR3_SAME_ROOT_WRITE jit_cr3_reads=2 jit_cr3_writes=1 jited_bytes=%u root_before_after=EXACT wrong_root=ESTALE_PRE_WRITE rollback=BURNED candidate_id=%u candidate_retired=1 old_id=%u old_retired=1 instance_replacement=SAME_IMAGE native_fallback=0 execution_proof_complete=false roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY irq=REQUIRED_UNIMPLEMENTED dma=REQUIRED_UNIMPLEMENTED device=REQUIRED_UNIMPLEMENTED\n",
+		EBPFOS_HARDWARE_ROOT_SEMANTIC_SHA256,
+		EBPFOS_HARDWARE_ROOT_SEMANTIC_SET_SHA256,
+		EBPFOS_HARDWARE_ROOT_LOAD_IMAGE_SHA256,
+		(unsigned long long)EBPFOS_HARDWARE_ROOT_CAPABILITY,
+		(unsigned long long)EBPFOS_HARDWARE_ROOT_EFFECT, jited_size,
+		failed_id, source_id))
+		goto out;
+	result = 0;
+out:
+	free(publisher_sig);
+	free(successor_publisher_sig);
+	free(caller_sig);
+	meta_close(&caller);
+	meta_close(&successor_publisher);
+	meta_close(&publisher);
+	ebpfos_admitted_component_close(&source);
+	ebpfos_admitted_component_close(&target);
+	ebpfos_admitted_component_close(&failed);
+	ebpfos_package_close(package);
+	if (control >= 0)
+		close(control);
+	if (result) {
+		fprintf(stderr, "EBPFOS_HARDWARE_ROOT_FAIL stage=%s errno=%d\n",
+			stage, errno);
+		perror("hardware-root focused gate");
+	}
+	return result;
+}
+
 int main(int argc, char **argv)
 {
 	static const struct ebpfos_package_expectation expectation = {
@@ -1630,6 +2140,8 @@ int main(int argc, char **argv)
 
 	if (argc == 2 && !strcmp(argv[1], "--component-call-focused"))
 		return component_call_focused();
+	if (argc == 2 && !strcmp(argv[1], "--hardware-root-focused"))
+		return hardware_root_focused();
 	if (argc != 1) {
 		errno = EINVAL;
 		return 1;

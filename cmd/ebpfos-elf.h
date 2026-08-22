@@ -13,7 +13,12 @@
 struct ebpfos_kfunc_relocation {
 	const char *symbol;
 	uint32_t btf_id;
+	/* Zero keeps the ordinary kfunc ABI; KOperation is explicit. */
+	uint32_t call_type;
 };
+
+#define EBPFOS_BPF_RELOC_KFUNC 0U
+#define EBPFOS_BPF_RELOC_KOP 1U
 
 struct ebpfos_program_load_opts {
 	uint32_t prog_type;

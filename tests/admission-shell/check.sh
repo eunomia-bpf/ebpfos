@@ -47,7 +47,7 @@ grep -Fq 'sha256:0f964748093403ba524d85df100032ec503036804930994a161b7acfd150ec2
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing compiler-policy pin"
 grep -Fq 'sha256:b4721fb33796ca60ff946729ab8f1fa224c5b1137071402f21343df3be8fa8a4' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing production runtime pin"
-grep -Fq 'sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac' \
+grep -Fq 'sha256:6e40103f2ba4f69da793252446a97925f3b930a7a00249a68fa6b7cab83799d3' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing fault-test runtime pin"
 grep -Fq 'PRIVATE KEY' "$ROOT/scripts/build-initramfs.sh" ||
 	fail "initramfs builder does not reject private key content"

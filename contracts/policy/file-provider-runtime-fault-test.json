@@ -63,6 +63,12 @@
     "context": "sleepable",
     "state_resources": "explicit-empty-set"
   },
+  "koperation_substrate": {
+    "capability_bit": 3,
+    "effect_bit": 6,
+    "canonical_source": "verified-ebpf-semantics",
+    "native_fallback": false
+  },
   "policy_generations": [
     {"generation": 1, "previous_generation": 0},
     {"generation": 2, "previous_generation": 1}
