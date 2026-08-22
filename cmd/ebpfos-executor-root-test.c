@@ -20,6 +20,7 @@
 #include <bpf/bpf.h>
 
 #include "ebpfos-elf.h"
+#include "ebpfos-marker.h"
 #include "ebpfos-package.h"
 #include "ebpfos-sha256.h"
 #include "executor-root.generated.h"
@@ -170,6 +171,114 @@ static int id_alive(uint32_t id, int program)
 	return 1;
 }
 
+static int digest_matches(const unsigned char digest[32], const char *text)
+{
+	static const char digits[] = "0123456789abcdef";
+	unsigned int index;
+
+	if (!text || strncmp(text, "sha256:", 7) || strlen(text) != 71)
+		return 0;
+	for (index = 0; index < 32; index++)
+		if (text[7 + index * 2] != digits[digest[index] >> 4] ||
+		    text[8 + index * 2] != digits[digest[index] & 15])
+			return 0;
+	return 1;
+}
+
+static int emit_rotation_marker(uint32_t provider_prog_id)
+{
+	char record[512];
+	int fd, length, error = -1;
+
+	length = snprintf(record, sizeof(record),
+		"EBPFOS_EXECUTOR_PORTAL_POLICY_ROTATION_PASS generation=2->3 stale_previous=ESTALE old_caller=EPERM_PRE_RUN old_caller_engagement=0 new_caller_old_provider=ESTALE epoch=3->4 provider_prog_id=%u typed_payload_sha256=%s alpha_read=EXACT old_ids=RETIRED\n",
+		provider_prog_id, EBPFOS_EXECUTOR_PORTAL_READ_DATA_SHA256);
+	if (length < 0 || (size_t)length >= sizeof(record)) {
+		errno = EOVERFLOW;
+		return -1;
+	}
+	fd = open("/dev/kmsg", O_WRONLY | O_CLOEXEC);
+	if (fd < 0)
+		return -1;
+	if (!ebpfos_write_atomic_record(fd, record, (size_t)length))
+		error = 0;
+	{
+		int saved = errno;
+
+		if (close(fd) && !error)
+			return -1;
+		errno = saved;
+	}
+	return error;
+}
+
+static int rotation_failure(const char *stage)
+{
+	int error = errno ? errno : EIO;
+
+	fprintf(stderr,
+		"EBPFOS_EXECUTOR_PORTAL_ROTATION_DIAG_FAIL stage=%s errno=%d (%s)\n",
+		stage, error, strerror(error));
+	return 1;
+}
+
+static int activate_rotation_policy(int control, const char *id, int expected)
+{
+	static const char domain[] = "eBPFOS-policy-v1";
+	struct ebpfos_ioc_policy_activate request = {};
+	struct ebpfos_ioc_policy_status status = {};
+	struct ebpfos_sha256 hash;
+	unsigned char digest[32];
+	char path[256];
+	void *record = NULL, *signature = NULL;
+	size_t record_size = 0, signature_size = 0;
+	int error = -1;
+
+	if (snprintf(path, sizeof(path), ROOT_PATH "/policies/%s.record.bin",
+		     id) >= (int)sizeof(path))
+		return -1;
+	record = read_file(path, sizeof(request.record), sizeof(request.record),
+			   &record_size);
+	if (!record || snprintf(path, sizeof(path),
+			       ROOT_PATH "/signatures/policy-%s.p7s", id) >=
+			       (int)sizeof(path))
+		goto out;
+	signature = read_file(path, 0, EBPFOS_ADMISSION_MAX_SIGNATURE,
+			      &signature_size);
+	if (!signature)
+		goto out;
+	memcpy(&request.record, record, sizeof(request.record));
+	request.signature = (uintptr_t)signature;
+	request.signature_size = (uint32_t)signature_size;
+	errno = 0;
+	if (ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &request)) {
+		if (expected && errno == expected)
+			error = 0;
+		goto out;
+	}
+	if (expected) {
+		errno = EPROTO;
+		goto out;
+	}
+	ebpfos_sha256_init(&hash);
+	ebpfos_sha256_update(&hash, domain, sizeof(domain));
+	ebpfos_sha256_update(&hash, record, record_size);
+	ebpfos_sha256_final(&hash, digest);
+	if (ioctl(control, EBPFOS_IOC_POLICY_STATUS, &status) ||
+	    status.state != EBPFOS_POLICY_ACTIVE ||
+	    status.generation != EBPFOS_EXECUTOR_ROTATION_POLICY_GENERATION ||
+	    memcmp(status.policy_record_digest, digest, sizeof(digest)) ||
+	    !digest_matches(digest, EBPFOS_EXECUTOR_ROTATION_POLICY_DIGEST)) {
+		errno = EPROTO;
+		goto out;
+	}
+	error = 0;
+out:
+	free(signature);
+	free(record);
+	return error;
+}
+
 static int provider_map_digest(int map_fd, unsigned char digest[32])
 {
 	struct ebpfos_sha256 hash;
@@ -244,6 +353,21 @@ static int run_import(const struct meta_image *meta,
 		return -1;
 	}
 	return 0;
+}
+
+static int run_import_denied_before_run(
+	const struct meta_image *meta,
+	const struct ebpfos_executor_import_test_ctx *input, int expected_errno)
+{
+	struct ebpfos_executor_import_test_ctx output = *input;
+	union bpf_attr attr = {};
+
+	attr.test.prog_fd = (uint32_t)meta->prog_fd;
+	attr.test.ctx_in = (uint64_t)(uintptr_t)&output;
+	attr.test.ctx_size_in = sizeof(output);
+	errno = 0;
+	return bpf_syscall(BPF_PROG_TEST_RUN, &attr) < 0 &&
+	       errno == expected_errno ? 0 : -1;
 }
 
 static void import_call(struct ebpfos_executor_import_test_ctx *call,
@@ -524,6 +648,8 @@ static int portal_provider_load(int control, const char *phase,
 		provider_object = EBPFOS_EXECUTOR_PORTAL_PROVIDER_V1_OBJECT;
 	else if (!strcmp(phase, "portal-v2"))
 		provider_object = EBPFOS_EXECUTOR_PORTAL_PROVIDER_V2_OBJECT;
+	else if (!strcmp(phase, "rotation"))
+		provider_object = EBPFOS_EXECUTOR_ROTATION_PROVIDER_OBJECT;
 	else {
 		errno = EINVAL;
 		return -1;
@@ -1029,14 +1155,18 @@ int main(void)
 	};
 	struct ebpfos_admitted_component source[2], target[2], failed[2], mutant[2];
 	struct ebpfos_admitted_component portal_failed[2], portal_target[2];
+	struct ebpfos_admitted_component rotation_target[2];
 	struct ebpfos_executor_root_snapshot source_expected, target_expected, observed;
 	struct ebpfos_executor_root_snapshot portal_target_expected;
+	struct ebpfos_executor_root_snapshot rotation_expected;
 	struct ebpfos_component_desc_v1 source_desc, target_desc, amplification_desc;
 	struct ebpfos_component_desc_v1 caller_desc, wrong_abi_desc;
 	struct ebpfos_component_desc_v1 wrong_context_desc, wrong_schema_desc;
-	struct ebpfos_component_desc_v1 wrong_contract_desc;
+	struct ebpfos_component_desc_v1 wrong_contract_desc, rotation_desc;
+	struct ebpfos_component_desc_v1 rotation_caller_desc;
 	struct meta_image source_meta, target_meta, amplification_meta, wrong_map;
 	struct meta_image portal_v1_meta, portal_v2_meta;
+	struct meta_image rotation_meta, rotation_caller_meta;
 	struct meta_image caller_meta, wrong_abi_meta, wrong_context_meta;
 	struct meta_image wrong_schema_meta, wrong_contract_meta;
 	struct ebpfos_executor_root_call input, output;
@@ -1051,12 +1181,14 @@ int main(void)
 	void *wrong_context_sig = NULL, *wrong_schema_sig = NULL;
 	void *wrong_contract_sig = NULL;
 	void *portal_v1_sig = NULL, *portal_v2_sig = NULL;
+	void *rotation_sig = NULL, *rotation_caller_sig = NULL;
 	size_t source_sig_size = 0, target_sig_size = 0, amplification_sig_size = 0;
 	size_t wrong_sig_size = 0;
 	size_t caller_sig_size = 0, wrong_abi_sig_size = 0;
 	size_t wrong_context_sig_size = 0, wrong_schema_sig_size = 0;
 	size_t wrong_contract_sig_size = 0;
 	size_t portal_v1_sig_size = 0, portal_v2_sig_size = 0;
+	size_t rotation_sig_size = 0, rotation_caller_sig_size = 0;
 	unsigned int index;
 	uint32_t old_active_before = 0, old_active_current_after = 0;
 	uint32_t old_active_after = 0;
@@ -1064,6 +1196,10 @@ int main(void)
 	uint64_t old_entries_before = 0, old_entries_after = 0;
 	uint64_t old_entries_at_publication = 0;
 	uint64_t old_entries_drained = 0, old_entries_final = 0;
+	uint64_t rotation_old_entries_before = 0, rotation_old_entries_after = 0;
+	uint64_t rotation_ignored_epoch, rotation_ignored_entries_at_publication;
+	uint32_t rotation_old_active_before = 0, rotation_old_active_after = 0;
+	uint32_t rotation_ignored_active_at_publication;
 	uint64_t old_retired_epoch = 0, final_retired_epoch = 0;
 	uint64_t final_entries_at_publication = 0;
 	uint64_t old_map_rehashes = 0, final_old_map_rehashes = 0;
@@ -1081,6 +1217,7 @@ int main(void)
 	memset(mutant, 0, sizeof(mutant));
 	memset(portal_failed, 0, sizeof(portal_failed));
 	memset(portal_target, 0, sizeof(portal_target));
+	memset(rotation_target, 0, sizeof(rotation_target));
 	control = open(CONTROL_PATH, O_RDWR | O_CLOEXEC);
 	if (control < 0 || ebpfos_package_open(PACKAGE_PATH, &expectation, &package) ||
 	    ebpfos_package_verify(package, 1)) {
@@ -1523,6 +1660,84 @@ int main(void)
 	}
 	puts("EBPFOS_EXECUTOR_PORTAL_LIFETIME_PASS old_active=DRAINED old_reentry=0 old_instance=RETIRED after_callers=STOPPED active_instance=HELD_BY_ROOT");
 
+	if (activate_rotation_policy(control, "g3-stale", ESTALE))
+		return rotation_failure("activate-stale-policy");
+	if (activate_rotation_policy(control, "g3", 0))
+		return rotation_failure("activate-policy");
+	import_read(&import_input, 3);
+	if (admission_runtime(control, &portal_target[0],
+			      &rotation_old_active_before,
+			      &rotation_old_entries_before,
+			      &rotation_ignored_epoch,
+			      &rotation_ignored_entries_at_publication,
+			      &rotation_ignored_active_at_publication, NULL) ||
+	    rotation_old_active_before ||
+	    run_import_denied_before_run(&caller_meta, &import_input, EPERM) ||
+	    admission_runtime(control, &portal_target[0],
+			      &rotation_old_active_after,
+			      &rotation_old_entries_after,
+			      &rotation_ignored_epoch,
+			      &rotation_ignored_entries_at_publication,
+			      &rotation_ignored_active_at_publication, NULL) ||
+	    rotation_old_active_after ||
+	    rotation_old_entries_after != rotation_old_entries_before)
+		return rotation_failure("old-caller-reject");
+	if (meta_load("caller-rotation", 0, &rotation_caller_meta,
+		      &rotation_caller_desc, &rotation_caller_sig,
+		      &rotation_caller_sig_size))
+		return rotation_failure("load-new-caller");
+	if (meta_seal(control, &rotation_caller_meta, &rotation_caller_desc,
+		      rotation_caller_sig, rotation_caller_sig_size))
+		return rotation_failure("seal-new-caller");
+	free(rotation_caller_sig);
+	rotation_caller_sig = NULL;
+	import_read(&import_input, 3);
+	if (run_import(&rotation_caller_meta, &import_input, &import_output,
+		       -ESTALE))
+		return rotation_failure("new-caller-old-provider-reject");
+	if (meta_load("rotation", 0, &rotation_meta, &rotation_desc,
+		      &rotation_sig, &rotation_sig_size))
+		return rotation_failure("load-new-publisher");
+	if (meta_seal(control, &rotation_meta, &rotation_desc, rotation_sig,
+		      rotation_sig_size))
+		return rotation_failure("seal-new-publisher");
+	if (portal_provider_pair(control, "rotation", rotation_target))
+		return rotation_failure("seal-new-providers");
+	if (expected_snapshot(control, 4, &rotation_meta, rotation_target,
+			      &rotation_expected))
+		return rotation_failure("build-new-snapshot");
+	free(rotation_sig);
+	rotation_sig = NULL;
+	publish_call(&input, 3, 4, rotation_target, 0);
+	if (run_meta(&rotation_meta, &input, &output, 0) ||
+	    memcmp(&output.snapshot, &rotation_expected,
+		   sizeof(rotation_expected)) ||
+	    admission_state(control, &rotation_target[0],
+			    EBPFOS_ADMISSION_CONSUMED) ||
+	    admission_state(control, &rotation_target[1],
+			    EBPFOS_ADMISSION_CONSUMED))
+		return rotation_failure("publish-new-policy-bundle");
+	import_read(&import_input, 4);
+	if (run_import(&rotation_caller_meta, &import_input, &import_output, 0) ||
+	    import_output.portal.observed_epoch != 4 ||
+	    import_output.portal.provider_prog_id != rotation_target[0].prog_id ||
+	    exact_portal_read(&import_output))
+		return rotation_failure("new-policy-typed-read");
+	{
+		uint32_t old_ids[4] = {
+			portal_target[0].prog_id, portal_target[0].map_id,
+			portal_target[1].prog_id, portal_target[1].map_id,
+		};
+
+		if (close_component_keep_ids(&portal_target[0]) ||
+		    close_component_keep_ids(&portal_target[1]) ||
+		    wait_retired(old_ids[0], 1) || wait_retired(old_ids[1], 0) ||
+		    wait_retired(old_ids[2], 1) || wait_retired(old_ids[3], 0))
+			return rotation_failure("retire-old-policy-provider");
+	}
+	if (emit_rotation_marker(rotation_target[0].prog_id))
+		return rotation_failure("emit-pass-marker");
+
 	{
 		uint32_t source_ids[4] = { source[0].prog_id, source[0].map_id,
 					   source[1].prog_id, source[1].map_id };
@@ -1532,12 +1747,12 @@ int main(void)
 		    wait_retired(source_ids[2], 1) || wait_retired(source_ids[3], 0))
 			failures++;
 	}
-	if (close_component_keep_ids(&portal_target[0]) ||
-	    close_component_keep_ids(&portal_target[1]) ||
-	    !id_alive(portal_target[0].prog_id, 1) ||
-	    !id_alive(portal_target[0].map_id, 0) ||
-	    !id_alive(portal_target[1].prog_id, 1) ||
-	    !id_alive(portal_target[1].map_id, 0))
+	if (close_component_keep_ids(&rotation_target[0]) ||
+	    close_component_keep_ids(&rotation_target[1]) ||
+	    !id_alive(rotation_target[0].prog_id, 1) ||
+	    !id_alive(rotation_target[0].map_id, 0) ||
+	    !id_alive(rotation_target[1].prog_id, 1) ||
+	    !id_alive(rotation_target[1].map_id, 0))
 		failures++;
 	if (!failures)
 		puts("EBPFOS_EXECUTOR_ROOT_LIFETIME_PASS old=RETIRED active=HELD_BY_ROOT");
@@ -1551,6 +1766,8 @@ int main(void)
 	meta_close(&source_meta);
 	meta_close(&portal_v1_meta);
 	meta_close(&portal_v2_meta);
+	meta_close(&rotation_caller_meta);
+	meta_close(&rotation_meta);
 	ebpfos_package_close(package);
 	close(control);
 	return failures ? 1 : 0;

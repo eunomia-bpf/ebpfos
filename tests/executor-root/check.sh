@@ -67,6 +67,19 @@ if python3 "$root/tools/component-gen/executor_root_gen.py" verify \
 	exit 1
 fi
 
+cp -a "$temporary/bundle" "$temporary/stale-policy-bundle"
+printf '\001' >>"$temporary/stale-policy-bundle/policies/g3.record.bin"
+if python3 "$root/tools/component-gen/executor_root_gen.py" verify \
+	--contract "$contract" --matrix "$matrix" --package "$package" \
+	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
+	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
+	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
+	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
+	--output "$temporary/stale-policy-bundle"; then
+	echo "stale executor-root rotation policy mutant passed" >&2
+	exit 1
+fi
+
 if python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
 	--contract "$contract" --matrix "$matrix" --package "$package" \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
@@ -104,4 +117,4 @@ cc -O2 -Wall -Wextra -Werror -std=gnu11 -I"$root/cmd" \
 	"$root/cmd/ebpfos-elf.c" -o "$temporary/test-verifier-log"
 "$temporary/test-verifier-log"
 "$root/tests/mvp-closure/check-native-boundary.sh"
-printf 'EXECUTOR_ROOT_FOCUSED_PASS roles=2 import_manifest=CACHED caller_policy_bound=1216 provider_images=DISTINCT same_image=REJECT signed_bundle=RUNTIME_REQUIRED relabel=REJECT stale_map=REJECT hardware_root_claim=NOT_MADE roles_closed=0\n'
+printf 'EXECUTOR_ROOT_FOCUSED_PASS roles=2 import_manifest=CACHED caller_policy_bound=1216 provider_images=DISTINCT same_image=REJECT policy_rotation=2-to-3 stale_previous=REJECT signed_bundle=RUNTIME_REQUIRED relabel=REJECT stale_map=REJECT hardware_root_claim=NOT_MADE roles_closed=0\n'

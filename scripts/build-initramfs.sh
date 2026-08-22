@@ -213,7 +213,13 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v1-file.reader.p7s" ] ||
 	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v1-file.writer.p7s" ] ||
 	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v2-file.reader.p7s" ] ||
-	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v2-file.writer.p7s" ]; then
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/portal-v2-file.writer.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/policy-g3.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/policy-g3-stale.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/rotation.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/rotation-file.reader.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/rotation-file.writer.p7s" ] ||
+	   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/caller-rotation.p7s" ]; then
 		echo "missing signed executor-root bundle" >&2
 		exit 2
 	fi

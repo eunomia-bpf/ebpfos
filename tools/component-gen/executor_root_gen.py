@@ -272,6 +272,16 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
                 '#define EBPFOS_EXECUTOR_PORTAL_PROVIDER_%s_LOAD_IMAGE_SHA256 "%s"' %
                 (suffix, image["load_image_sha256"]),
             ))
+    rotation = program.get("rotation_policy")
+    if rotation:
+        lines.extend((
+            '#define EBPFOS_EXECUTOR_ROTATION_POLICY_GENERATION %dULL' %
+            rotation["generation"],
+            '#define EBPFOS_EXECUTOR_ROTATION_POLICY_DIGEST "%s"' %
+            rotation["record_digest"],
+            '#define EBPFOS_EXECUTOR_ROTATION_PROVIDER_OBJECT "%s"' %
+            provider["images"]["rotation"]["object"],
+        ))
     return (base[:-7] + "\n".join(lines) + "\n#endif\n").encode("ascii")
 
 
@@ -290,6 +300,25 @@ def descriptor_index(package: pathlib.Path) -> tuple[dict[str, Any], dict[str, A
     if len(descriptors) != len(manifest["descriptors"]):
         fail("duplicate package descriptor")
     return descriptors, policies
+
+
+def successor_policy(package: pathlib.Path, predecessor: dict[str, Any],
+                     stale_previous: bool = False) -> tuple[bytes, bytes, str]:
+    record = bytearray(checked_file(package, predecessor["record"]))
+    generation = predecessor["generation"] + 1
+    if predecessor["generation"] != 2:
+        fail("executor-root rotation requires the exact generation-2 predecessor")
+    previous = bytearray.fromhex(predecessor["record_digest"][7:])
+    if stale_previous:
+        previous[0] ^= 1
+    struct.pack_into("<Q", record, admission_wire.POLICY_OFFSETS["generation"],
+                     generation)
+    offset = admission_wire.POLICY_OFFSETS["previous_record_digest"]
+    record[offset:offset + 32] = previous
+    admission_wire.validate_policy_record(record)
+    wire = bytes(record)
+    payload = admission_wire.policy_signing_payload(wire)
+    return wire, payload, digest(payload)
 
 
 def descriptor_role(package: pathlib.Path, record: dict[str, Any]) -> dict[str, Any]:
@@ -472,7 +501,9 @@ def portal_provider_map(variant: int) -> tuple[bytes, bytes, str]:
 
 def provider_successor_descriptor(base: bytes, predecessor: dict[str, Any],
                                   map_digest: bytes, version: int,
-                                  program: dict[str, Any]) -> bytes:
+                                  program: dict[str, Any],
+                                  policy_generation: int | None = None,
+                                  policy_digest: bytes | None = None) -> bytes:
     descriptor = bytearray(base)
     struct.pack_into("<Q", descriptor,
                      admission_wire.DESCRIPTOR_OFFSETS["component_version"],
@@ -486,6 +517,16 @@ def provider_successor_descriptor(base: bytes, predecessor: dict[str, Any],
     descriptor[offset:offset + 32] = predecessor["policy_digest"]
     offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
     descriptor[offset:offset + 32] = predecessor["content_digest"]
+    if (policy_generation is None) != (policy_digest is None):
+        fail("provider successor policy identity is partial")
+    if policy_generation is not None:
+        struct.pack_into(
+            "<Q", descriptor,
+            admission_wire.DESCRIPTOR_OFFSETS["policy_generation"],
+            policy_generation,
+        )
+        offset = admission_wire.DESCRIPTOR_OFFSETS["policy_record_digest"]
+        descriptor[offset:offset + 32] = policy_digest
     offset = admission_wire.DESCRIPTOR_OFFSETS["initial_map_sha256"]
     descriptor[offset:offset + 32] = map_digest
     offset = admission_wire.DESCRIPTOR_OFFSETS["attested_elf_sha256"]
@@ -506,19 +547,24 @@ def provider_successor_descriptor(base: bytes, predecessor: dict[str, Any],
 
 def make_descriptor(host_digest: bytes, program: dict[str, Any],
                     map_bytes: bytes, predecessor: dict[str, Any], request_size: int,
-                    contract_wire: bytes) -> bytes:
+                    contract_wire: bytes, *, policy_generation: int | None = None,
+                    policy_digest: bytes | None = None) -> bytes:
     map_digest = hashlib.sha256(map_bytes).digest()
     identity = hashlib.sha256(contract_wire).digest()
     resource = {"kind": admission_wire.RESOURCE_KIND_ARRAY_MAP, "flags": MAP_FLAGS,
                 "map_type": 2, "key_size": 4, "value_size": MANIFEST_SIZE,
                 "max_entries": 1, "map_flags": 0, "map_extra": 0,
                 "logical_bytes": 4 + MANIFEST_SIZE, "canonical_bytes": MANIFEST_SIZE}
+    if (policy_generation is None) != (policy_digest is None):
+        fail("publisher policy identity is partial")
     fields = {
         "flags": admission_wire.DESCRIPTOR_FLAG_TEST_ONLY, "domain": DOMAIN,
         "use": USE, "code_format": admission_wire.CODE_FORMAT_BPF_ELF,
         "verifier_profile": PROFILE, "realm_id": bytes.fromhex("44306f2b7acc4442b4ea2e690c9e18d5"),
-        "policy_generation": predecessor["policy_generation"],
-        "policy_record_digest": predecessor["policy_digest"],
+        "policy_generation": (predecessor["policy_generation"]
+                              if policy_generation is None else policy_generation),
+        "policy_record_digest": (predecessor["policy_digest"]
+                                 if policy_digest is None else policy_digest),
         "host_policy_sha256": host_digest, "component_id": COMPONENT_ID,
         "component_version": 1, "provider_type_id": PUBLISHER_TYPE, "transition_id": 1,
         "predecessor_policy_generation": predecessor["policy_generation"],
@@ -578,7 +624,9 @@ def import_manifest_bytes(value: dict[str, Any], role: dict[str, Any],
 
 def make_caller_descriptor(host_digest: bytes, program: dict[str, Any],
                            map_bytes: bytes, predecessor: dict[str, Any],
-                           context_size: int, contract_wire: bytes) -> bytes:
+                           context_size: int, contract_wire: bytes, *,
+                           policy_generation: int | None = None,
+                           policy_digest: bytes | None = None) -> bytes:
     map_digest = hashlib.sha256(map_bytes).digest()
     contract_digest = hashlib.sha256(
         b"eBPFOS-executor-import-contract-v1\0" + contract_wire
@@ -590,13 +638,17 @@ def make_caller_descriptor(host_digest: bytes, program: dict[str, Any],
         "logical_bytes": 4 + IMPORT_MANIFEST_SIZE,
         "canonical_bytes": IMPORT_MANIFEST_SIZE,
     }
+    if (policy_generation is None) != (policy_digest is None):
+        fail("caller policy identity is partial")
     fields = {
         "flags": admission_wire.DESCRIPTOR_FLAG_TEST_ONLY, "domain": DOMAIN,
         "use": CALLER_USE, "code_format": admission_wire.CODE_FORMAT_BPF_ELF,
         "verifier_profile": PROFILE,
         "realm_id": bytes.fromhex("44306f2b7acc4442b4ea2e690c9e18d5"),
-        "policy_generation": predecessor["policy_generation"],
-        "policy_record_digest": predecessor["policy_digest"],
+        "policy_generation": (predecessor["policy_generation"]
+                              if policy_generation is None else policy_generation),
+        "policy_record_digest": (predecessor["policy_digest"]
+                                 if policy_digest is None else policy_digest),
         "host_policy_sha256": host_digest,
         "component_id": hashlib.sha256(
             b"eBPFOS-executor-import-caller-v1\0" + contract_wire
@@ -752,6 +804,41 @@ def bundle(command: argparse.Namespace) -> None:
     policy = policies.get(generation)
     if policy is None or bytes.fromhex(policy["record_digest"][7:]) != policy_digests.pop():
         fail("root role policy is absent from package")
+    rotation_record, rotation_payload, rotation_digest = successor_policy(
+        command.package, policy
+    )
+    stale_rotation_record, stale_rotation_payload, _ = successor_policy(
+        command.package, policy, stale_previous=True
+    )
+    rotation_generation = generation + 1
+    rotation_policy_digest = bytes.fromhex(rotation_digest[7:])
+    portal_maps["rotation"] = portal_maps["portal-v2"]
+    role_sets["rotation"] = []
+    for index, spec in enumerate(value["roles"]):
+        name = f"rotation-{spec['id']}"
+        descriptor = provider_successor_descriptor(
+            portal_descriptors[f"portal-v2-{spec['id']}"],
+            role_sets["portal-v2"][index], portal_maps["rotation"][1], 4,
+            provider_audits["portal-v2"], rotation_generation,
+            rotation_policy_digest,
+        )
+        portal_descriptors[name] = descriptor
+        role = descriptor_role_bytes(descriptor)
+        role["role_type"] = parse_u64(spec["role_type"], spec["id"])
+        role_sets["rotation"].append(role)
+    replacement_fields = compatibility_fields - {
+        "policy_generation", "policy_digest"
+    }
+    for index in range(len(value["roles"])):
+        if any(role_sets["portal-v2"][index][field] !=
+               role_sets["rotation"][index][field]
+               for field in replacement_fields):
+            fail("policy rotation changed the typed provider contract")
+        if (role_sets["rotation"][index]["policy_generation"] !=
+                rotation_generation or
+                role_sets["rotation"][index]["policy_digest"] !=
+                rotation_policy_digest):
+            fail("rotated provider is not bound to the successor policy")
     metadata = load(command.package / "metadata/runtime-policy.json")
     runtime_policy_digest = digest(canonical(metadata))
     if runtime_policy_digest != command.runtime_policy_sha256:
@@ -790,6 +877,11 @@ def bundle(command: argparse.Namespace) -> None:
             for phase, (_, map_digest, data_digest) in portal_maps.items()
         },
     }
+    portal_provider["images"]["rotation"] = {
+        **portal_provider["images"]["portal-v2"],
+        "object": portal_provider["images"]["portal-v2"]["object"],
+        "policy_generation": rotation_generation,
+    }
     if (portal_provider["maps"]["portal-v1"]["read_data_sha256"] !=
             portal_provider["maps"]["portal-v2"]["read_data_sha256"]):
         fail("portal provider logical READ state must be preserved")
@@ -822,6 +914,7 @@ def bundle(command: argparse.Namespace) -> None:
     try:
         (stage / "descriptors").mkdir()
         (stage / "maps").mkdir()
+        (stage / "policies").mkdir()
         (stage / "signatures").mkdir()
         shutil.copyfile(command.object, stage / "executor-root.bpf.o")
         shutil.copyfile(command.portal_provider_v1_object,
@@ -830,20 +923,50 @@ def bundle(command: argparse.Namespace) -> None:
                         stage / "portal-provider-v2.bpf.o")
         (stage / "executor-root.generated.h").write_bytes(
             runtime_header(value, {"kfunc_btf_ids": kfunc_ids,
-                                   "portal_provider": portal_provider})
+                                   "portal_provider": portal_provider,
+                                   "rotation_policy": {
+                                       "generation": rotation_generation,
+                                       "record_digest": rotation_digest,
+                                   }})
         )
         for phase, (prefix, _, _) in portal_maps.items():
             (stage / "maps" / f"{phase}-provider.prefix.bin").write_bytes(prefix)
+        rotation_record_path = stage / "policies/g3.record.bin"
+        rotation_payload_path = stage / "policies/g3.signing-payload.bin"
+        stale_rotation_record_path = stage / "policies/g3-stale.record.bin"
+        stale_rotation_payload_path = stage / "policies/g3-stale.signing-payload.bin"
+        rotation_record_path.write_bytes(rotation_record)
+        rotation_payload_path.write_bytes(rotation_payload)
+        stale_rotation_record_path.write_bytes(stale_rotation_record)
+        stale_rotation_payload_path.write_bytes(stale_rotation_payload)
         records = []
-        requests = []
+        requests = [{
+            "id": "policy-g3",
+            "payload": "policies/g3.signing-payload.bin",
+            "signature": "signatures/policy-g3.p7s",
+            "max_signature_bytes": 16384,
+        }, {
+            "id": "policy-g3-stale",
+            "payload": "policies/g3-stale.signing-payload.bin",
+            "signature": "signatures/policy-g3-stale.p7s",
+            "max_signature_bytes": 16384,
+        }]
         for phase in ("source", "target", "amplification", "portal-v1",
-                      "portal-v2"):
+                      "portal-v2", "rotation"):
             image = manifest_bytes(value, role_sets[phase])
             image_path = stage / "maps" / f"{phase}.manifest.bin"
             image_path.write_bytes(image)
             descriptor = make_descriptor(host_digest, publisher_program, image,
                                          role_sets[phase][0], context_size,
-                                         command.contract.read_bytes())
+                                         command.contract.read_bytes(),
+                                         policy_generation=(
+                                             rotation_generation
+                                             if phase == "rotation" else None
+                                         ),
+                                         policy_digest=(
+                                             rotation_policy_digest
+                                             if phase == "rotation" else None
+                                         ))
             descriptor_path = stage / "descriptors" / f"{phase}.descriptor.bin"
             payload_path = stage / "descriptors" / f"{phase}.signing-payload.bin"
             descriptor_path.write_bytes(descriptor)
@@ -881,13 +1004,20 @@ def bundle(command: argparse.Namespace) -> None:
         for phase, mutation in (("caller", None), ("caller-wrong-abi", "abi"),
                                 ("caller-wrong-context", "context"),
                                 ("caller-wrong-schema", "schema"),
-                                ("caller-wrong-contract", "contract")):
-            image = import_manifest_bytes(value, import_role, mutation)
+                                ("caller-wrong-contract", "contract"),
+                                ("caller-rotation", None)):
+            selected_role = (role_sets["rotation"][0]
+                             if phase == "caller-rotation" else import_role)
+            image = import_manifest_bytes(value, selected_role, mutation)
             image_path = stage / "maps" / f"{phase}.manifest.bin"
             image_path.write_bytes(image)
             descriptor = make_caller_descriptor(
-                host_digest, caller_program, image, import_role,
+                host_digest, caller_program, image, selected_role,
                 IMPORT_TEST_CONTEXT_SIZE, command.contract.read_bytes(),
+                policy_generation=(rotation_generation
+                                   if phase == "caller-rotation" else None),
+                policy_digest=(rotation_policy_digest
+                               if phase == "caller-rotation" else None),
             )
             require_policy_covers_descriptor(command.package, policy, descriptor)
             descriptor_path = stage / "descriptors" / f"{phase}.descriptor.bin"
@@ -911,6 +1041,17 @@ def bundle(command: argparse.Namespace) -> None:
                 "signature": f"signatures/{phase}.p7s",
                 "max_signature_bytes": 16384,
             })
+        rotation_policy = {
+            "generation": rotation_generation,
+            "previous_record_digest": policy["record_digest"],
+            "record_digest": rotation_digest,
+            "record": file_record(stage, rotation_record_path),
+            "signing_payload": file_record(stage, rotation_payload_path),
+            "stale_previous_mutant": {
+                "record": file_record(stage, stale_rotation_record_path),
+                "signing_payload": file_record(stage, stale_rotation_payload_path),
+            },
+        }
         manifest = {"artifact_kind": "ebpfos-signed-executor-root-bundle", "format_version": 1,
                     "scope": value["scope"], "status": value["status"],
                     "contract_sha256": digest(command.contract.read_bytes()),
@@ -921,13 +1062,16 @@ def bundle(command: argparse.Namespace) -> None:
                     "import_callers": caller_records,
                     "portal_provider": portal_provider,
                     "portal_provider_objects": {
-                        phase: file_record(stage, stage / image["object"])
-                        for phase, image in portal_provider["images"].items()
+                        phase: file_record(
+                            stage, stage / portal_provider["images"][phase]["object"]
+                        )
+                        for phase in ("portal-v1", "portal-v2")
                     },
                     "object": file_record(stage, stage / "executor-root.bpf.o"),
                     "generated_header": file_record(
                         stage, stage / "executor-root.generated.h"
                     ),
+                    "rotation_policy": rotation_policy,
                     "descriptors": records, "signing_requests": requests,
                     "negative_evidence": {
                         "amplification": "signed-role-authority-swap"
@@ -982,6 +1126,16 @@ def verify(command: argparse.Namespace) -> None:
         for record in manifest["portal_provider_objects"].values():
             checked_file(command.output, record)
         checked_file(command.output, manifest["generated_header"])
+        rotation = manifest["rotation_policy"]
+        if (rotation["generation"] != 3 or
+                not SHA256.fullmatch(rotation["record_digest"])):
+            fail("rotation policy identity is invalid")
+        checked_file(command.output, rotation["record"])
+        checked_file(command.output, rotation["signing_payload"])
+        checked_file(command.output,
+                     rotation["stale_previous_mutant"]["record"])
+        checked_file(command.output,
+                     rotation["stale_previous_mutant"]["signing_payload"])
         for descriptor in manifest["descriptors"]:
             checked_file(command.output, descriptor["descriptor"])
             map_keys = set(descriptor) & {"map_image", "map_prefix"}
