@@ -123,7 +123,7 @@ bulk_family_counts_match()
 				invalid = 1
 			families++
 		}
-		END { exit !invalid && families >= 4 ? 0 : 1 }
+		END { exit !invalid && families >= 6 ? 0 : 1 }
 	' "$RESULT_DIR/stdout.log"
 }
 fatal_reason=
@@ -169,9 +169,12 @@ if [ "$TEST_SCOPE" = bulk-proof-kunit ]; then
 	   ! grep -q 'EBPFOS_BULK_NATIVE_RUNNER_REUSE_PASS sequence=rsp-zero,noncanonical-u64,next-instruction child=fixed' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_PROOF_PASS programs=[1-9][0-9]* admitted=[1-9][0-9]* encodings=[1-9][0-9]* native_executed=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* retired=[1-9][0-9]* program_set=sha256:[0-9a-f]{64} encoding_set=sha256:[0-9a-f]{64} page_claim=NOT_MADE' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_EA_FORGED_PASS programs=[1-9][0-9]* cases=[1-9][0-9]* rip_base_nibble=XDP_ABORTED no_index_shape=XDP_ABORTED reserved_high=XDP_ABORTED' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_MEMORY_PORTAL_PASS encodings=[1-9][0-9]* loads=[1-9][0-9]* stores=[1-9][0-9]* programs=[1-9][0-9]* arena_bytes=64 offsets=1,3,7 bytewise=YES missing_capability=XDP_ABORTED bounds=XDP_ABORTED noncanonical_base=XDP_ABORTED noncanonical_end=XDP_ABORTED writes_before_reject=0 external_memory_sha256=PRESERVED' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q 'EBPFOS_BULK_FAMILY_PASS family=x86.mov-immediate-gpr programs=45 encodings=65557 simulator_state_exact=65557 native_executed=65557' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_FAMILY_PASS family=x86.lea-gpr programs=[1-9][0-9]* encodings=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* native_executed=[1-9][0-9]*' "$RESULT_DIR/stdout.log" ||
-	   ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_FAMILY_PASS family=x86.mov-memory-load-gpr programs=[1-9][0-9]* encodings=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* native_executed=[1-9][0-9]*' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_FAMILY_PASS family=x86.mov-memory-store-gpr programs=[1-9][0-9]* encodings=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* native_executed=[1-9][0-9]*' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* arena_state_exact=[1-9][0-9]* external_memory=PRESERVED control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_PROOF_CLOSURE_PASS semantic=sha256:[0-9a-f]{64} fragments=sha256:[0-9a-f]{64} pages=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_PROOF_SOURCE_PASS inventory=sha256:[0-9a-f]{64} source=sha256:[0-9a-f]{64} relocations=sha256:[0-9a-f]{64} obligation_closure=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "focused bulk evidence marker absent"
@@ -316,11 +319,21 @@ if [ "$EXPECT_BULK_PROOF" = 1 ]; then
 		result_finish failed "$code" "LEA family counts absent"
 		exit 1
 	fi
+	for family in x86.mov-memory-load-gpr x86.mov-memory-store-gpr; do
+		if ! grep -Eq "EBPFOS_BULK_FAMILY_PASS family=$family programs=[1-9][0-9]* encodings=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* native_executed=[1-9][0-9]*" "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "MOV memory family counts absent: $family"
+			exit 1
+		fi
+	done
 	if ! grep -Eq 'EBPFOS_BULK_EA_FORGED_PASS programs=[1-9][0-9]* cases=[1-9][0-9]* rip_base_nibble=XDP_ABORTED no_index_shape=XDP_ABORTED reserved_high=XDP_ABORTED' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "LEA forged-state rejection marker absent"
 		exit 1
 	fi
-	if ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log"; then
+	if ! grep -Eq 'EBPFOS_BULK_MEMORY_PORTAL_PASS encodings=[1-9][0-9]* loads=[1-9][0-9]* stores=[1-9][0-9]* programs=[1-9][0-9]* arena_bytes=64 offsets=1,3,7 bytewise=YES missing_capability=XDP_ABORTED bounds=XDP_ABORTED noncanonical_base=XDP_ABORTED noncanonical_end=XDP_ABORTED writes_before_reject=0 external_memory_sha256=PRESERVED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "MOV memory portal oracle absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* arena_state_exact=[1-9][0-9]* external_memory=PRESERVED control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "bulk native state oracle absent"
 		exit 1
 	fi

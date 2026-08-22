@@ -337,6 +337,106 @@ def main() -> int:
     expect_reject(lea_pages, [lea_fragment], lea_mutant_programs,
                   lea_instances, semantic, semantic_sha, "lea-canonical-lowering")
 
+    memory_fragment = next(fragment for fragment in fragments if any(
+        instance_by_id[step["instance_id"]]["family"].startswith(
+            "x86.mov-memory-")
+        and instance_by_id[step["instance_id"]]["transition"]["operations"][0]
+        ["displacement"] != 0
+        for step in fragment["semantic_steps"]))
+    memory_pages, memory_programs, memory_instances = fragment_subset(
+        memory_fragment, pages, program_by_id, instance_by_id)
+    memory = next(item for item in memory_instances
+                  if item["family"].startswith("x86.mov-memory-")
+                  and item["transition"]["operations"][0]["displacement"] != 0)
+    memory_family = next(item for item in semantic["families"]
+                         if item["id"] == memory["family"])
+    duplicate_memory = copy.deepcopy(memory_family)
+    duplicate_memory["id"] = "x86.mov-memory-ambiguous-mutant"
+    try:
+        page_tool.decode_instruction(bytes.fromhex(memory["native"]),
+                                     [*semantic["families"], duplicate_memory])
+    except page_tool.PageError:
+        print("WHOLE_IMAGE_PAGE_MUTANT_PASS mutant=memory-decoder-ambiguity")
+    else:
+        raise SystemExit("ambiguous MOV memory decoder unexpectedly passed")
+
+    def mutate_memory(label, change):
+        mutated_instance(label, memory, memory_fragment, memory_pages,
+                         memory_programs, memory_instances, change)
+
+    def memory_rebind(item):
+        raw = bytes.fromhex(item["native"])
+        item["id"] = whole_image.stable_id(
+            "x86-semantic-instance-v1", semantic_sha, item["family"], raw.hex(),
+            whole_image.canonical_bytes(item["transition"]).hex())
+        item["binding_sha256"] = page_tool.instance_binding(
+            item["family"], raw, item["transition"], item["program_id"],
+            semantic_sha)
+
+    def memory_displacement_drift(item):
+        item["transition"]["operations"][0]["displacement"] ^= 1
+        memory_rebind(item)
+
+    mutate_memory("memory-displacement-without-raw", memory_displacement_drift)
+
+    def memory_width_drift(item):
+        operation = item["transition"]["operations"][0]
+        operation["width"] = 32 if operation["width"] == 64 else 64
+        memory_rebind(item)
+
+    mutate_memory("memory-width-without-raw", memory_width_drift)
+
+    def memory_direction_drift(item):
+        operation = item["transition"]["operations"][0]
+        operation["direction"] = "store" if operation["direction"] == "load" \
+            else "load"
+        memory_rebind(item)
+
+    mutate_memory("memory-direction-without-raw", memory_direction_drift)
+
+    def memory_raw_drift(item):
+        raw = bytearray.fromhex(item["native"])
+        raw[-1] ^= 1
+        item["native"] = raw.hex()
+        item["native_sha256"] = whole_image.sha256_bytes(bytes(raw))
+        memory_rebind(item)
+
+    mutate_memory("memory-raw-without-semantics", memory_raw_drift)
+    memory_program = program_by_id[memory["program_id"]]
+    memory_alternate = next(item for item in programs
+                            if item["id"] != memory_program["id"]
+                            and item["advance"] == memory_program["advance"])
+
+    def memory_program_drift(item):
+        item["program_id"] = memory_alternate["id"]
+        memory_rebind(item)
+
+    mutate_memory("memory-proof-program-id-drift", memory_program_drift)
+    noncanonical_memory = copy.deepcopy(memory_program)
+    portal_capability_offset = next(
+        field["offset"] for field in semantic["semantic_engine"]["state_layout"]
+        if field["name"] == "memory_portal_capabilities_u32")
+    portal_load = next(insn for insn in noncanonical_memory["insns"]
+                       if insn["code"] == 0x61
+                       and insn["off"] == portal_capability_offset)
+    portal_load["off"] -= 4
+    raw = b"".join(struct.pack(
+        "<BBhi", insn["code"], insn["dst_reg"] | insn["src_reg"] << 4,
+        insn["off"], insn["imm"]) for insn in noncanonical_memory["insns"])
+    noncanonical_memory["insns_sha256"] = whole_image.sha256_bytes(raw)
+    memory_mutant_programs = [
+        noncanonical_memory if item["id"] == memory_program["id"] else item
+        for item in memory_programs
+    ]
+    if (noncanonical_memory["id"] != memory_program["id"]
+            or memory["program_id"] not in {
+                item["id"] for item in memory_mutant_programs
+            }):
+        raise SystemExit("MOV memory canonical-lowering mutant broke references")
+    expect_reject(memory_pages, [memory_fragment], memory_mutant_programs,
+                  memory_instances, semantic, semantic_sha,
+                  "memory-canonical-lowering")
+
     drift = copy.deepcopy(selected)
     drift["native_bytes_sha256"] = "sha256:" + "f" * 64
     drift_fragments = list(fragments)
@@ -422,7 +522,10 @@ def main() -> int:
           "immediate-canonical-lowering,lea-decoder-ambiguity,"
           "lea-displacement-without-raw,lea-shape-without-raw,"
           "lea-raw-without-semantics,lea-proof-program-id-drift,"
-          "lea-canonical-lowering "
+          "lea-canonical-lowering,memory-decoder-ambiguity,"
+          "memory-displacement-without-raw,memory-width-without-raw,"
+          "memory-direction-without-raw,memory-raw-without-semantics,"
+          "memory-proof-program-id-drift,memory-canonical-lowering "
           f"immediate_instances={len(immediate_instances)} "
           f"immediate_programs={len(immediate_program_ids)}")
     return 0

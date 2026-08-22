@@ -164,8 +164,9 @@ def main() -> int:
         bytes.fromhex("488d05000000"),         # truncated disp32
         bytes.fromhex("488b00"),               # non-LEA opcode
     )
-    assert all(page_tool.decode_instruction(item, semantic["families"]) is None
-               for item in rejected)
+    assert all((match := page_tool.decode_instruction(
+        item, semantic["families"])) is None or match[0] != family
+        for item in rejected)
     excluded = page_tool.excluded_instruction(rejected[0], semantic["families"])
     assert excluded is not None and excluded == (family, "address-size-override")
     assert page_tool.excluded_instruction(bytes.fromhex("c9"), semantic["families"]) is None

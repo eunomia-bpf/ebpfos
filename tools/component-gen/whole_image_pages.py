@@ -21,6 +21,8 @@ PAGE_SIZE = 4096
 EFFECT_GPR_COPY = 1
 EFFECT_GPR_IMMEDIATE = 2
 EFFECT_GPR_EFFECTIVE_ADDRESS = 3
+EFFECT_MEMORY_LOAD_GPR = 4
+EFFECT_MEMORY_STORE_GPR = 5
 EXTENSIONS = {"identity": 1, "sign": 2, "zero": 3}
 
 
@@ -69,7 +71,7 @@ def semantics(path: pathlib.Path) -> dict[str, Any]:
     if (set(value) != {"artifact_kind", "donor_manifest", "families",
                       "format_version", "semantic_engine"}
             or value["artifact_kind"] != "ebpfos-x86-ebpf-semantic-engine"
-            or value["format_version"] != 4
+            or value["format_version"] != 5
             or not isinstance(value["semantic_engine"], dict)
             or set(value["semantic_engine"]) !=
             {"id", "proof_input", "state", "state_layout", "transition"}):
@@ -276,10 +278,110 @@ def semantics(path: pathlib.Path) -> dict[str, Any]:
                         "width": "decoded",
                     }]):
                 fail("LEA register semantic decoder is malformed")
+        elif decoder.get("kind") == "memory-register":
+            operation = transition["operations"]
+            direction = operation[0].get("direction") if len(operation) == 1 \
+                and isinstance(operation[0], dict) else None
+            expected_opcode = "8b" if direction == "load" else "89"
+            directional_forms = {"8a": "operand-width-8-unmodeled",
+                                 "a0-a1": "moffs-address-form-unmodeled"} \
+                if direction == "load" else {
+                    "88": "operand-width-8-unmodeled",
+                    "a2-a3": "moffs-address-form-unmodeled",
+                    "c6-c7-memory": "immediate-store-unmodeled",
+                }
+            expected_excluded = {
+                "64": "fs-segment-base-unmodeled",
+                "65": "gs-segment-base-unmodeled",
+                "66": "operand-width-16-unmodeled",
+                "67": "address-size-override",
+                "sib-absolute": "absolute-address-native-sandbox-unmodeled",
+                **directional_forms,
+            }
+            if (set(decoder) != {"address_width", "displacement", "excluded_forms",
+                                 "kind", "opcodes", "operand_width", "prefixes",
+                                 "scale_log2"}
+                    or decoder["address_width"] != 64
+                    or decoder["operand_width"] != {"default": 32, "rex_w": 64}
+                    or decoder["prefixes"] != {
+                        "legacy": "reject", "rex": "optional-single",
+                    }
+                    or decoder["scale_log2"] != [0, 1, 2, 3]
+                    or decoder["displacement"] != {
+                        "mod0": "none-or-special-disp32",
+                        "mod1": "sign-extended-disp8",
+                        "mod2": "sign-extended-disp32",
+                    }
+                    or direction not in {"load", "store"}
+                    or decoder["opcodes"] != [
+                        {"direction": direction, "opcode": expected_opcode},
+                    ]
+                    or decoder["excluded_forms"] != expected_excluded
+                    or operation != [{
+                        "base": "decoded", "direction": direction,
+                        "displacement": "proof-input.operand-u64",
+                        "has_base": "decoded", "has_index": "decoded",
+                        "index": "decoded", "op": "memory.gpr",
+                        "register": "decoded", "rip_relative": "decoded",
+                        "scale_log2": "decoded", "width": "decoded",
+                    }]):
+                fail("memory-register semantic decoder is malformed")
         else:
             fail("x86 semantic decoder kind is unsupported")
         ids.add(family["id"])
     return value
+
+
+def decode_memory_address(raw: bytes, cursor: int, rex: int) \
+        -> tuple[dict[str, Any], int] | None:
+    """Decode one 64-bit ModRM/SIB address starting at its ModRM byte."""
+    if cursor >= len(raw):
+        return None
+    modrm = raw[cursor]
+    mod = modrm >> 6
+    rm = modrm & 7
+    if mod == 3:
+        return None
+    cursor += 1
+    base = index = scale_log2 = 0
+    has_base = True
+    has_index = rip_relative = absolute = False
+    special_disp32 = False
+    if rm == 4:
+        if cursor == len(raw):
+            return None
+        sib = raw[cursor]
+        cursor += 1
+        scale_log2 = sib >> 6
+        index_code = (sib >> 3) & 7
+        if index_code != 4 or rex & 2:
+            index = index_code | (((rex >> 1) & 1) << 3)
+            has_index = True
+        else:
+            scale_log2 = 0
+        base_code = sib & 7
+        if mod == 0 and base_code == 5:
+            has_base = False
+            absolute = not has_index
+            special_disp32 = True
+        else:
+            base = base_code | ((rex & 1) << 3)
+    elif mod == 0 and rm == 5:
+        has_base = False
+        rip_relative = True
+        special_disp32 = True
+    else:
+        base = rm | ((rex & 1) << 3)
+    displacement_size = 1 if mod == 1 else 4 if mod == 2 or special_disp32 else 0
+    if len(raw) < cursor + displacement_size:
+        return None
+    displacement = int.from_bytes(raw[cursor:cursor + displacement_size],
+                                  "little", signed=True) if displacement_size else 0
+    return ({
+        "absolute": absolute, "base": base, "displacement": displacement,
+        "has_base": has_base, "has_index": has_index, "index": index,
+        "rip_relative": rip_relative, "scale_log2": scale_log2,
+    }, cursor + displacement_size)
 
 
 def decode_instruction(raw: bytes, families: Sequence[Mapping[str, Any]]) \
@@ -325,64 +427,35 @@ def decode_instruction(raw: bytes, families: Sequence[Mapping[str, Any]]) \
                 })
                 matches.append((family, transition))
             continue
-        if decoder["kind"] == "lea-register":
-            if len(raw) < cursor + 2 or raw[cursor] != int(decoder["opcode"], 16):
+        if decoder["kind"] in {"lea-register", "memory-register"}:
+            if len(raw) < cursor + 2:
                 continue
-            modrm = raw[cursor + 1]
-            mod = modrm >> 6
-            rm = modrm & 7
-            if mod == 3:
+            if (decoder["kind"] == "lea-register"
+                    and raw[cursor] != int(decoder["opcode"], 16)):
                 continue
-            cursor += 2
-            base = 0
-            index = 0
-            has_base = True
-            has_index = False
-            rip_relative = False
-            scale_log2 = 0
-            special_disp32 = False
-            if rm == 4:
-                if cursor == len(raw):
+            opcode = raw[cursor]
+            if decoder["kind"] == "memory-register":
+                descriptor = next((item for item in decoder["opcodes"]
+                                   if int(item["opcode"], 16) == opcode), None)
+                if descriptor is None:
                     continue
-                sib = raw[cursor]
-                cursor += 1
-                scale_log2 = sib >> 6
-                index_code = (sib >> 3) & 7
-                if index_code != 4 or rex & 2:
-                    index = index_code | (((rex >> 1) & 1) << 3)
-                    has_index = True
-                else:
-                    scale_log2 = 0
-                base_code = sib & 7
-                if mod == 0 and base_code == 5:
-                    has_base = False
-                    special_disp32 = True
-                else:
-                    base = base_code | ((rex & 1) << 3)
-            elif mod == 0 and rm == 5:
-                has_base = False
-                rip_relative = True
-                special_disp32 = True
-            else:
-                base = rm | ((rex & 1) << 3)
-            displacement_size = 1 if mod == 1 else 4 if mod == 2 or special_disp32 else 0
-            if len(raw) != cursor + displacement_size:
+            modrm = raw[cursor + 1]
+            address = decode_memory_address(raw, cursor + 1, rex)
+            if address is None or address[1] != len(raw):
                 continue
-            displacement = int.from_bytes(raw[cursor:], "little", signed=True) \
-                if displacement_size else 0
-            transition["operations"].append({
-                "base": base,
-                "destination": ((modrm >> 3) & 7) | (((rex >> 2) & 1) << 3),
-                "displacement": displacement,
-                "has_base": has_base,
-                "has_index": has_index,
-                "index": index,
-                "op": "gpr.effective-address",
-                "rip_relative": rip_relative,
-                "scale_log2": scale_log2,
-                "width": decoder["operand_width"]["rex_w"]
-                if rex & 8 else decoder["operand_width"]["default"],
-            })
+            fields, _ = address
+            if decoder["kind"] == "memory-register" and fields.pop("absolute"):
+                continue
+            register = ((modrm >> 3) & 7) | (((rex >> 2) & 1) << 3)
+            fields["width"] = decoder["operand_width"]["rex_w"] \
+                if rex & 8 else decoder["operand_width"]["default"]
+            if decoder["kind"] == "lea-register":
+                fields.pop("absolute")
+                fields.update(destination=register, op="gpr.effective-address")
+            else:
+                fields.update(direction=descriptor["direction"], op="memory.gpr",
+                              register=register)
+            transition["operations"].append(fields)
             matches.append((family, transition))
             continue
         if len(raw) != cursor + 2 or raw[cursor + 1] & 0xC0 != 0xC0:
@@ -413,11 +486,60 @@ def excluded_instruction(raw: bytes, families: Sequence[Mapping[str, Any]]) \
         -> tuple[Mapping[str, Any], str] | None:
     matches = []
     for family in families:
-        prefixes = family["decoder"].get("excluded_prefixes", {})
+        decoder = family["decoder"]
+        prefixes = decoder.get("excluded_prefixes", {})
         for encoded, reason in prefixes.items():
             prefix = bytes.fromhex(encoded)
             if raw.startswith(prefix) and decode_instruction(raw[len(prefix):], [family]):
                 matches.append((family, reason))
+        if decoder.get("kind") != "memory-register" or not raw:
+            continue
+        forms = decoder["excluded_forms"]
+        cursor = 0
+        legacy = []
+        while cursor < len(raw) and raw[cursor] in {
+                0x26, 0x2E, 0x36, 0x3E, 0x64, 0x65, 0x66, 0x67, 0xF0, 0xF2, 0xF3}:
+            legacy.append(raw[cursor])
+            cursor += 1
+        rex_cursor = cursor
+        if cursor < len(raw) and 0x40 <= raw[cursor] <= 0x4F:
+            cursor += 1
+        direction = decoder["opcodes"][0]["direction"]
+        opcode = raw[cursor] if cursor < len(raw) else -1
+        expected = int(decoder["opcodes"][0]["opcode"], 16)
+        narrow = 0x8A if direction == "load" else 0x88
+        if legacy and opcode in {expected, narrow}:
+            reason = next((forms[f"{prefix:02x}"] for prefix in (0x65, 0x64, 0x66, 0x67)
+                           if prefix in legacy and f"{prefix:02x}" in forms), None)
+            if reason is not None:
+                matches.append((family, reason))
+            elif opcode == narrow:
+                matches.append((family, forms[f"{opcode:02x}"]))
+            continue
+        if legacy:
+            continue
+        rex = raw[rex_cursor] if cursor > rex_cursor else 0
+        if opcode == narrow:
+            address = decode_memory_address(raw, cursor + 1, rex)
+            if address is not None and address[1] == len(raw):
+                matches.append((family, forms[f"{opcode:02x}"]))
+            continue
+        if ((direction == "load" and opcode in {0xA0, 0xA1})
+                or (direction == "store" and opcode in {0xA2, 0xA3})):
+            key = "a0-a1" if direction == "load" else "a2-a3"
+            matches.append((family, forms[key]))
+            continue
+        if direction == "store" and opcode in {0xC6, 0xC7} \
+                and cursor + 1 < len(raw) and (raw[cursor + 1] >> 3) & 7 == 0:
+            address = decode_memory_address(raw, cursor + 1, rex)
+            immediate = 1 if opcode == 0xC6 else 4
+            if address is not None and address[1] + immediate == len(raw):
+                matches.append((family, forms["c6-c7-memory"]))
+            continue
+        if opcode == expected:
+            address = decode_memory_address(raw, cursor + 1, rex)
+            if address is not None and address[1] == len(raw) and address[0]["absolute"]:
+                matches.append((family, forms["sib-absolute"]))
     if len(matches) > 1:
         fail(f"x86 encoding has multiple excluded semantic families: {raw.hex()}")
     return matches[0] if matches else None
@@ -437,6 +559,47 @@ def lift(decoded: Sequence[tuple[bytes, str, str]],
                            "transition": transition})
         offset += len(raw)
     return result
+
+
+def proof_address_operation(operation: Mapping[str, Any]) -> dict[str, Any]:
+    kind = operation.get("op")
+    if kind not in {"gpr.effective-address", "memory.gpr"}:
+        fail("proof-program address operation is unsupported")
+    if (set(operation) == {"descriptor", "displacement", "op"}
+            and operation["descriptor"] == "proof-input.operand-shape-u64"
+            and operation["displacement"] == "proof-input.operand-u64"):
+        return dict(operation)
+    common = {"base", "displacement", "has_base", "has_index", "index", "op",
+              "rip_relative", "scale_log2", "width"}
+    specific = {"destination"} if kind == "gpr.effective-address" \
+        else {"direction", "register"}
+    base = operation.get("base")
+    index = operation.get("index")
+    displacement = operation.get("displacement")
+    has_base = operation.get("has_base")
+    has_index = operation.get("has_index")
+    rip_relative = operation.get("rip_relative")
+    register = operation.get("destination" if kind == "gpr.effective-address"
+                             else "register")
+    if (set(operation) != common | specific
+            or not isinstance(register, int) or not 0 <= register < 16
+            or kind == "memory.gpr" and operation.get("direction") not in
+            {"load", "store"}
+            or not isinstance(has_base, bool) or not isinstance(has_index, bool)
+            or not isinstance(rip_relative, bool)
+            or not isinstance(base, int) or not 0 <= base < 16
+            or not isinstance(index, int) or not 0 <= index < 16
+            or not has_base and base != 0 or not has_index and index != 0
+            or operation.get("scale_log2") not in {0, 1, 2, 3}
+            or not has_index and operation["scale_log2"] != 0
+            or rip_relative and (has_base or has_index)
+            or operation.get("width") not in {32, 64}
+            or not (isinstance(displacement, int)
+                    and -(1 << 31) <= displacement < 1 << 31
+                    or displacement == "proof-input.operand-u64")):
+        fail(f"proof-program {kind} operation is malformed")
+    return {"descriptor": "proof-input.operand-shape-u64",
+            "displacement": "proof-input.operand-u64", "op": kind}
 
 
 def proof_transition(transition: Mapping[str, Any]) -> dict[str, Any]:
@@ -482,43 +645,8 @@ def proof_transition(transition: Mapping[str, Any]) -> dict[str, Any]:
             value["encoded_value"] = "proof-input.operand-u64"
             normalized["operations"].append(value)
             continue
-        if operation.get("op") == "gpr.effective-address":
-            if (set(operation) == {"descriptor", "displacement", "op"}
-                    and operation["descriptor"] == "proof-input.operand-shape-u64"
-                    and operation["displacement"] == "proof-input.operand-u64"):
-                normalized["operations"].append(dict(operation))
-                continue
-            base = operation.get("base")
-            index = operation.get("index")
-            displacement = operation.get("displacement")
-            has_base = operation.get("has_base")
-            has_index = operation.get("has_index")
-            rip_relative = operation.get("rip_relative")
-            if (set(operation) != {"base", "destination", "displacement", "has_base",
-                                   "has_index", "index", "op", "rip_relative",
-                                   "scale_log2", "width"}
-                    or not isinstance(operation["destination"], int)
-                    or not 0 <= operation["destination"] < 16
-                    or not isinstance(has_base, bool)
-                    or not isinstance(has_index, bool)
-                    or not isinstance(rip_relative, bool)
-                    or not isinstance(base, int) or not 0 <= base < 16
-                    or not isinstance(index, int) or not 0 <= index < 16
-                    or not has_base and base != 0
-                    or not has_index and index != 0
-                    or operation["scale_log2"] not in {0, 1, 2, 3}
-                    or not has_index and operation["scale_log2"] != 0
-                    or rip_relative and (has_base or has_index)
-                    or operation["width"] not in {32, 64}
-                    or not (isinstance(displacement, int)
-                            and -(1 << 31) <= displacement < 1 << 31
-                            or displacement == "proof-input.operand-u64")):
-                fail("proof-program effective-address operation is malformed")
-            normalized["operations"].append({
-                "descriptor": "proof-input.operand-shape-u64",
-                "displacement": "proof-input.operand-u64",
-                "op": "gpr.effective-address",
-            })
+        if operation.get("op") in {"gpr.effective-address", "memory.gpr"}:
+            normalized["operations"].append(proof_address_operation(operation))
             continue
         fail("proof-program transition operation is unsupported")
     return normalized
@@ -536,13 +664,22 @@ def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
                     if field.get("name") == "operand_u64"), None)
     operand_shape = next((field["offset"] for field in engine.get("state_layout", [])
                          if field.get("name") == "operand_shape_u64"), None)
-    if any(item["op"] in {"gpr.immediate", "gpr.effective-address"}
+    if any(item["op"] in {"gpr.immediate", "gpr.effective-address", "memory.gpr"}
            for item in operations) \
             and not isinstance(operand, int):
         fail("proof-program semantic state lacks its staged operand")
-    if any(item["op"] == "gpr.effective-address" for item in operations) \
+    if any(item["op"] in {"gpr.effective-address", "memory.gpr"}
+           for item in operations) \
             and not isinstance(operand_shape, int):
         fail("proof-program semantic state lacks its staged shape")
+    layout = {field.get("name"): field.get("offset")
+              for field in engine.get("state_layout", [])}
+    if any(item["op"] == "memory.gpr" for item in operations):
+        required = {"external_memory_sha256", "memory_portal_base_u64",
+                    "memory_portal_size_u32",
+                    "memory_portal_capabilities_u32", "memory_arena"}
+        if not required <= layout.keys():
+            fail("proof-program semantic state lacks its memory portal")
 
     insns: list[dict[str, int | str]] = []
 
@@ -596,7 +733,7 @@ def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
             elif operation["extension"] == "sign":
                 emit(0x67, 5, imm=32)   # LSH64/ARSH64 sign extension
                 emit(0xC7, 5, imm=32)
-        else:
+        elif operation["op"] == "gpr.effective-address":
             prefix = f"ea{operation_index}"
             emit(0x79, 9, 2, operand_shape)
             emit(0xBF, 8, 9)
@@ -649,6 +786,148 @@ def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
             gpr_pointer()
             emit(0x7B, 8, 5, 0)
             continue
+        else:
+            prefix = f"mem{operation_index}"
+            emit(0x79, 9, 2, operand_shape)
+            emit(0xBF, 8, 9)
+            emit(0x77, 8, imm=19)
+            jump(0x55, 8, 0, "exit", 0)  # descriptor reserved bits
+            jump(0x45, 9, 0, f"{prefix}_rip", 1 << 16)
+            jump(0x45, 9, 0, f"{prefix}_base", 1 << 14)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0xF0)
+            jump(0x55, 7, 0, "exit", 0)
+            emit(0xB7, 5, imm=0)
+            jump(0x05, 0, 0, f"{prefix}_after_base")
+            labels[f"{prefix}_base"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x77, 7, imm=4)
+            emit(0x57, 7, imm=0xF)
+            gpr_pointer()
+            emit(0x79, 5, 8, 0)
+            jump(0x05, 0, 0, f"{prefix}_after_base")
+            labels[f"{prefix}_rip"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0xF0 | (1 << 14) | (1 << 15))
+            jump(0x55, 7, 0, "exit", 0)
+            emit(0xBF, 5, 6)
+            labels[f"{prefix}_after_base"] = len(insns)
+            jump(0x45, 9, 0, f"{prefix}_index", 1 << 15)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0x3F00)
+            jump(0x55, 7, 0, "exit", 0)
+            jump(0x05, 0, 0, f"{prefix}_after_index")
+            labels[f"{prefix}_index"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x77, 7, imm=8)
+            emit(0x57, 7, imm=0xF)
+            gpr_pointer()
+            emit(0x79, 7, 8, 0)
+            emit(0xBF, 8, 9)
+            emit(0x77, 8, imm=12)
+            emit(0x57, 8, imm=3)
+            emit(0x6F, 7, 8)
+            emit(0x0F, 5, 7)
+            labels[f"{prefix}_after_index"] = len(insns)
+            emit(0x79, 8, 2, operand)
+            emit(0x0F, 5, 8)
+            # Reject non-canonical raw virtual addresses before portal access.
+            emit(0xBF, 7, 5)
+            emit(0x77, 7, imm=47)
+            jump(0x15, 7, 0, f"{prefix}_canonical", 0)
+            jump(0x55, 7, 0, "exit", 0x1FFFF)
+            labels[f"{prefix}_canonical"] = len(insns)
+            # The portal base and last valid byte must both be canonical, and
+            # [base, base + size) must not wrap.
+            emit(0x79, 7, 2, layout["memory_portal_base_u64"])
+            emit(0xBF, 4, 7)
+            emit(0x77, 4, imm=47)
+            jump(0x15, 4, 0, f"{prefix}_base_canonical", 0)
+            jump(0x55, 4, 0, "exit", 0x1FFFF)
+            labels[f"{prefix}_base_canonical"] = len(insns)
+            emit(0x61, 8, 2, layout["memory_portal_size_u32"])
+            jump(0x15, 8, 0, "exit", 0)
+            jump(0x25, 8, 0, "exit", 64)
+            emit(0xBF, 4, 7)
+            emit(0x0F, 4, 8)
+            jump(0xAD, 4, 7, "exit")
+            emit(0x17, 4, imm=1)
+            emit(0xBF, 8, 4)
+            emit(0x77, 8, imm=47)
+            jump(0x15, 8, 0, f"{prefix}_end_canonical", 0)
+            jump(0x55, 8, 0, "exit", 0x1FFFF)
+            labels[f"{prefix}_end_canonical"] = len(insns)
+            jump(0xAD, 5, 7, "exit")
+            emit(0x1F, 5, 7)
+            # r4 is the access width in bytes; offset+width is checked without wrap.
+            emit(0xB7, 4, imm=4)
+            jump(0x45, 9, 0, f"{prefix}_width8", 1 << 17)
+            jump(0x25, 5, 0, "exit", 60)
+            jump(0x05, 0, 0, f"{prefix}_width_ready")
+            labels[f"{prefix}_width8"] = len(insns)
+            emit(0xB7, 4, imm=8)
+            jump(0x25, 5, 0, "exit", 56)
+            labels[f"{prefix}_width_ready"] = len(insns)
+            emit(0x61, 8, 2, layout["memory_portal_size_u32"])
+            jump(0xAD, 8, 4, "exit")
+            emit(0x1F, 8, 4)
+            jump(0x2D, 5, 8, "exit")
+            emit(0x61, 7, 2, layout["memory_portal_capabilities_u32"])
+            jump(0x45, 9, 0, f"{prefix}_store_cap", 1 << 18)
+            emit(0x57, 7, imm=1)
+            jump(0x55, 7, 0, "exit", 1)
+            jump(0x05, 0, 0, f"{prefix}_cap_ready")
+            labels[f"{prefix}_store_cap"] = len(insns)
+            emit(0x57, 7, imm=2)
+            jump(0x55, 7, 0, "exit", 2)
+            labels[f"{prefix}_cap_ready"] = len(insns)
+            emit(0xBF, 8, 2)
+            emit(0x07, 8, imm=layout["memory_arena"])
+            emit(0x0F, 8, 5)
+            emit(0xBF, 7, 8)
+            emit(0x0F, 7, 4)
+            jump(0x2D, 7, 3, "exit")
+            emit(0xBF, 4, 8)            # preserve checked arena pointer
+            jump(0x45, 9, 0, f"{prefix}_store", 1 << 18)
+            emit(0xB7, 5, imm=0)
+            for byte in range(4):
+                emit(0x71, 7, 4, byte)
+                if byte:
+                    emit(0x67, 7, imm=byte * 8)
+                emit(0x4F, 5, 7)
+            jump(0x45, 9, 0, f"{prefix}_load64", 1 << 17)
+            jump(0x05, 0, 0, f"{prefix}_load_commit")
+            labels[f"{prefix}_load64"] = len(insns)
+            for byte in range(4, 8):
+                emit(0x71, 7, 4, byte)
+                emit(0x67, 7, imm=byte * 8)
+                emit(0x4F, 5, 7)
+            labels[f"{prefix}_load_commit"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0xF)
+            gpr_pointer()
+            emit(0x7B, 8, 5, 0)
+            jump(0x05, 0, 0, f"{prefix}_done")
+            labels[f"{prefix}_store"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0xF)
+            gpr_pointer()
+            emit(0x79, 5, 8, 0)
+            jump(0x45, 9, 0, f"{prefix}_store64", 1 << 17)
+            for byte in range(4):
+                emit(0xBF, 7, 5)
+                if byte:
+                    emit(0x77, 7, imm=byte * 8)
+                emit(0x73, 4, 7, byte)
+            jump(0x05, 0, 0, f"{prefix}_done")
+            labels[f"{prefix}_store64"] = len(insns)
+            for byte in range(8):
+                emit(0xBF, 7, 5)
+                if byte:
+                    emit(0x77, 7, imm=byte * 8)
+                emit(0x73, 4, 7, byte)
+            labels[f"{prefix}_done"] = len(insns)
+            continue
         emit(0x7B, 2, 5, destination)
     emit(0x7B, 2, 6, 0)                 # commit RIP after checks/effects
     emit(0xB7, 0, imm=2)                # XDP_PASS
@@ -684,9 +963,16 @@ def effect_wire(operation: Mapping[str, Any]) -> bytes:
                            0, operation["encoded_value"])
     flags = int(operation["has_base"]) | int(operation["has_index"]) << 1 | \
         int(operation["rip_relative"]) << 2
-    return struct.pack("<BBBBBBHQ", EFFECT_GPR_EFFECTIVE_ADDRESS,
-                       operation["destination"], operation["base"], operation["width"],
-                       operation["index"], operation["scale_log2"], flags,
+    if operation["op"] == "gpr.effective-address":
+        kind = EFFECT_GPR_EFFECTIVE_ADDRESS
+        register = operation["destination"]
+    else:
+        kind = EFFECT_MEMORY_LOAD_GPR if operation["direction"] == "load" \
+            else EFFECT_MEMORY_STORE_GPR
+        register = operation["register"]
+    return struct.pack("<BBBBBBHQ", kind, register, operation["base"],
+                       operation["width"], operation["index"],
+                       operation["scale_log2"], flags,
                        operation["displacement"] & 0xFFFFFFFFFFFFFFFF)
 
 
@@ -1019,7 +1305,9 @@ def collect(args: argparse.Namespace) -> tuple[
                 reason: {"bytes": 0, "instructions": 0}
                 for reason in sorted({"dual-use-writable-executable-state",
                                       *family["decoder"].get(
-                                          "excluded_prefixes", {}).values()})
+                                          "excluded_prefixes", {}).values(),
+                                      *family["decoder"].get(
+                                          "excluded_forms", {}).values()})
             },
             "family": family["id"],
             "lifted": {"bytes": 0, "instructions": 0},
@@ -1424,6 +1712,11 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
         "#define EBPFOS_BULK_EFFECT_GPR_COPY 1u",
         "#define EBPFOS_BULK_EFFECT_GPR_IMMEDIATE 2u",
         "#define EBPFOS_BULK_EFFECT_GPR_EFFECTIVE_ADDRESS 3u",
+        "#define EBPFOS_BULK_EFFECT_MEMORY_LOAD_GPR 4u",
+        "#define EBPFOS_BULK_EFFECT_MEMORY_STORE_GPR 5u",
+        "#define EBPFOS_BULK_MEMORY_CAP_READ 1u",
+        "#define EBPFOS_BULK_MEMORY_CAP_WRITE 2u",
+        "#define EBPFOS_BULK_MEMORY_ARENA_SIZE 64u",
         "#define EBPFOS_BULK_EA_HAS_BASE 1u",
         "#define EBPFOS_BULK_EA_HAS_INDEX 2u",
         "#define EBPFOS_BULK_EA_RIP_RELATIVE 4u",
@@ -1470,10 +1763,16 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
                     flags = int(operation["has_base"]) | \
                         int(operation["has_index"]) << 1 | \
                         int(operation["rip_relative"]) << 2
+                    kind = "GPR_EFFECTIVE_ADDRESS"
+                    register = operation.get("destination")
+                    if operation["op"] == "memory.gpr":
+                        kind = "MEMORY_LOAD_GPR" if operation["direction"] == "load" \
+                            else "MEMORY_STORE_GPR"
+                        register = operation["register"]
                     output.append(
-                        "\t{ EBPFOS_BULK_EFFECT_GPR_EFFECTIVE_ADDRESS, %du, %du, %du, "
+                        f"\t{{ EBPFOS_BULK_EFFECT_{kind}, %du, %du, %du, "
                         "%du, %du, %du, UINT64_C(%u) }," %
-                        (operation["destination"], operation["base"], operation["width"],
+                        (register, operation["base"], operation["width"],
                          operation["index"], operation["scale_log2"], flags,
                          operation["displacement"] & 0xFFFFFFFFFFFFFFFF))
             output.append("};")
