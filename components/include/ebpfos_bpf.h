@@ -113,4 +113,26 @@ struct ebpfos_file_bpf_ctx {
 _Static_assert(sizeof(struct ebpfos_file_bpf_ctx) ==
 	       EBPFOS_FILE_BPF_CTX_SIZE, "file provider ABI drift");
 
+/* Generic, stateless, sleepable component-call frame v1. */
+#define EBPFOS_COMPONENT_CALL_ABI_VERSION 1U
+#define EBPFOS_COMPONENT_CALL_INPUT_SIZE 128U
+#define EBPFOS_COMPONENT_CALL_OUTPUT_SIZE 128U
+
+struct ebpfos_component_call_frame {
+	__u32 version;
+	__u32 flags;
+	__u64 method_id;
+	__u64 object_id;
+	__u64 epoch;
+	__u32 input_size;
+	__u32 output_capacity;
+	__u8 input[EBPFOS_COMPONENT_CALL_INPUT_SIZE];
+	__s32 status;
+	__u32 output_size;
+	__u8 output[EBPFOS_COMPONENT_CALL_OUTPUT_SIZE];
+};
+
+_Static_assert(sizeof(struct ebpfos_component_call_frame) == 304,
+	       "component call ABI drift");
+
 #endif

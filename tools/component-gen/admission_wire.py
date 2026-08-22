@@ -44,8 +44,10 @@ DESCRIPTOR_FLAG_TEST_ONLY = 1 << 0
 STATE_ADAPTER_FLAG_TEST_ONLY = 1 << 0
 
 DOMAIN_FILE = 1
+DOMAIN_COMPONENT = 3
 CODE_FORMAT_BPF_ELF = 1
 VERIFIER_PROFILE_FILE_PROVIDER = 1
+VERIFIER_PROFILE_COMPONENT_CALL = 3
 RESOURCE_KIND_ARRAY_MAP = 1
 STATE_ADAPTER_KIND_BOUNDED_COPY = 1
 STATE_ADAPTER_ROLE_READER = 1
@@ -68,7 +70,9 @@ USE_SPLIT_V2_WRITER = 9
 BPF_PROG_TYPE_SYSCALL = 31
 BPF_F_SLEEPABLE = 1 << 4
 EBPFOS_BPF_F_PROVIDER = 1 << 8
+EBPFOS_BPF_F_COMPONENT = 1 << 10
 FILE_PROVIDER_SEMANTIC_FLAGS = BPF_F_SLEEPABLE | EBPFOS_BPF_F_PROVIDER
+COMPONENT_CALL_SEMANTIC_FLAGS = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT
 
 RESOURCE_FLAG_FROZEN_BEFORE_LOAD = 1 << 0
 RESOURCE_FLAG_EXCLUSIVE_PROGRAM_OWNER = 1 << 1
@@ -569,6 +573,22 @@ def pack_component_descriptor(fields: Mapping[str, Any]) -> bytes:
     return bytes(result)
 
 
+def pack_stateless_component_descriptor(fields: Mapping[str, Any]) -> bytes:
+    """Pack the v1 descriptor's explicit empty resource set.
+
+    The fixed record already carries a resource count and one maximum-sized
+    slot.  A stateless component binds count zero and the canonical all-zero
+    slot; no fake map identity is introduced.
+    """
+    _require_exact_keys(fields, DESCRIPTOR_INPUT_FIELDS, "component descriptor")
+    empty = dict(fields)
+    empty["resource"] = {name: 0 for name in RESOURCE_INPUT_FIELDS}
+    result = bytearray(pack_component_descriptor(empty))
+    _pack_u32(result, DESCRIPTOR_OFFSETS["resource_count"], 0, "resource_count")
+    validate_component_descriptor(result)
+    return bytes(result)
+
+
 STATE_ADAPTER_ROLE_INPUT_FIELDS = (
     "role",
     "provider_type_id",
@@ -806,9 +826,14 @@ def validate_component_descriptor(descriptor: bytes | bytearray) -> None:
     ):
         _fail("component descriptor version/size mismatch")
     _reserved_zero(data, 36, 4, "component descriptor")
-    if struct.unpack_from("<I", data, 564)[0] != 1:
-        _fail("component descriptor v1 requires exactly one resource")
-    validate_resource_desc(data[576:672])
+    resource_count = struct.unpack_from("<I", data, 564)[0]
+    if resource_count == 0:
+        if any(data[576:672]):
+            _fail("stateless component descriptor resource slot must be zero")
+    elif resource_count == 1:
+        validate_resource_desc(data[576:672])
+    else:
+        _fail("component descriptor v1 exceeds its one-resource bound")
     _reserved_zero(data, 672, 352, "component descriptor")
 
 

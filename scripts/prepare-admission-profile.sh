@@ -5,7 +5,7 @@ set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 PROFILE=${1:-}
 BASE="$ROOT/.build/admission"
-COMPILER_POLICY_SHA256=sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb
+COMPILER_POLICY_SHA256=sha256:0f964748093403ba524d85df100032ec503036804930994a161b7acfd150ec26
 CERT_DAYS=${EBPFOS_ADMISSION_CERT_DAYS:-7}
 
 if [ "$#" -ne 1 ]; then
@@ -15,12 +15,12 @@ fi
 case "$PROFILE" in
 	production)
 		RUNTIME_POLICY="$ROOT/contracts/policy/file-provider-runtime-production.json"
-		RUNTIME_POLICY_SHA256=sha256:05528b7df3706a6ecc4c2168c01cbad8d5353e9c46ab3e482763df0b225f278a
+		RUNTIME_POLICY_SHA256=sha256:b4721fb33796ca60ff946729ab8f1fa224c5b1137071402f21343df3be8fa8a4
 		OTHER_PROFILE=fault-test
 		;;
 	fault-test)
 		RUNTIME_POLICY="$ROOT/contracts/policy/file-provider-runtime-fault-test.json"
-	RUNTIME_POLICY_SHA256=sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f
+		RUNTIME_POLICY_SHA256=sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac
 		OTHER_PROFILE=production
 		;;
 	*)

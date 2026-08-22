@@ -170,6 +170,11 @@ int main(void)
 		"/bin/ebpfos-source-component-test", NULL
 	};
 #endif
+#ifdef EBPFOS_COMPONENT_CALL_FOCUSED
+	char *const component_call_test[] = {
+		"/bin/ebpfos-executor-root-test", "--component-call-focused", NULL
+	};
+#endif
 	char *const clear_syscall[] = { "/bin/ebpfosctl", "clear", "0", NULL };
 #ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const stateful_test[] = { "/bin/ebpfos-stateful-test", NULL };
@@ -213,6 +218,21 @@ int main(void)
 	mount_one("devtmpfs", "/dev", "devtmpfs");
 	mount_one("tmpfs", "/tmp", "tmpfs");
 	puts("EBPFOS_TEST_BEGIN");
+#ifdef EBPFOS_COMPONENT_CALL_FOCUSED
+	executor_root_result = runv(component_call_test);
+	if (!executor_root_result) {
+		puts("EBPFOS_FOCUSED_SCOPE_PASS scope=component-call-kunit "
+		     "skipped=full-suite default_full_suite=UNCHANGED");
+		puts("EBPFOS_TEST_PASS");
+	} else {
+		printf("EBPFOS_TEST_FAIL scope=component-call-kunit component_call=%d\n",
+		       executor_root_result);
+	}
+	fflush(NULL);
+	sync();
+	reboot(LINUX_REBOOT_CMD_POWER_OFF);
+	return executor_root_result;
+#endif
 #ifdef EBPFOS_SOURCE_COMPONENT_FOCUSED
 	source_component_result = runv(source_component_test);
 	if (!source_component_result) {

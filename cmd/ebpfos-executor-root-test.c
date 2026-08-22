@@ -8,6 +8,7 @@
 #include <linux/unistd.h>
 #include <pthread.h>
 #include <sched.h>
+#include <stdarg.h>
 #include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -185,14 +186,18 @@ static int digest_matches(const unsigned char digest[32], const char *text)
 	return 1;
 }
 
-static int emit_rotation_marker(uint32_t provider_prog_id)
+static int emit_atomic_marker(const char *format, ...)
+	__attribute__((format(printf, 1, 2)));
+
+static int emit_atomic_marker(const char *format, ...)
 {
-	char record[512];
+	char record[1024];
+	va_list arguments;
 	int fd, length, error = -1;
 
-	length = snprintf(record, sizeof(record),
-		"EBPFOS_EXECUTOR_PORTAL_POLICY_ROTATION_PASS generation=2->3 stale_previous=ESTALE old_caller=EPERM_PRE_RUN old_caller_engagement=0 new_caller_old_provider=ESTALE epoch=3->4 provider_prog_id=%u typed_payload_sha256=%s alpha_read=EXACT old_ids=RETIRED\n",
-		provider_prog_id, EBPFOS_EXECUTOR_PORTAL_READ_DATA_SHA256);
+	va_start(arguments, format);
+	length = vsnprintf(record, sizeof(record), format, arguments);
+	va_end(arguments);
 	if (length < 0 || (size_t)length >= sizeof(record)) {
 		errno = EOVERFLOW;
 		return -1;
@@ -210,6 +215,13 @@ static int emit_rotation_marker(uint32_t provider_prog_id)
 		errno = saved;
 	}
 	return error;
+}
+
+static int emit_rotation_marker(uint32_t provider_prog_id)
+{
+	return emit_atomic_marker(
+		"EBPFOS_EXECUTOR_PORTAL_POLICY_ROTATION_PASS generation=2->3 stale_previous=ESTALE old_caller=EPERM_PRE_RUN old_caller_engagement=0 new_caller_old_provider=ESTALE epoch=3->4 provider_prog_id=%u typed_payload_sha256=%s alpha_read=EXACT old_ids=RETIRED\n",
+		provider_prog_id, EBPFOS_EXECUTOR_PORTAL_READ_DATA_SHA256);
 }
 
 static int rotation_failure(const char *stage)
@@ -316,6 +328,9 @@ static int run_meta(const struct meta_image *meta,
 	if (bpf_syscall(BPF_PROG_TEST_RUN, &attr))
 		return -1;
 	if ((int32_t)attr.test.retval != expected) {
+		fprintf(stderr,
+			"EBPFOS_EXECUTOR_ROOT_CALL_MISMATCH expected=%d actual=%d\n",
+			expected, (int32_t)attr.test.retval);
 		errno = EPROTO;
 		return -1;
 	}
@@ -520,17 +535,28 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 		{ "bpf_ebpfos_executor_root_call",
 		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID },
 	};
-	int caller = !strncmp(phase, "caller", 6);
+	static const struct ebpfos_kfunc_relocation component_caller_kfuncs[] = {
+		{ "bpf_ebpfos_executor_root_call",
+		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID },
+	};
+	int component_caller = !strcmp(phase, "component-caller");
+	int caller = !strncmp(phase, "caller", 6) || component_caller;
 	const char *map_symbol = caller ? "ebpfos_executor_import_manifest" :
 				       "ebpfos_executor_root_manifest";
-	const char *section = caller ? "syscall/ebpfos_executor_import_call" :
-				    "syscall/ebpfos_executor_root_publish";
+	const char *section = component_caller ?
+		"syscall/ebpfos_component_import_call" :
+		(caller ? "syscall/ebpfos_executor_import_call" :
+			  "syscall/ebpfos_executor_root_publish");
 	uint32_t value_size = caller ? sizeof(struct ebpfos_executor_import_manifest) :
 				       sizeof(struct ebpfos_executor_root_manifest);
-	const struct ebpfos_kfunc_relocation *kfuncs = caller ? caller_kfuncs :
-							 publisher_kfuncs;
-	size_t kfunc_count = caller ? sizeof(caller_kfuncs) / sizeof(caller_kfuncs[0]) :
-				       sizeof(publisher_kfuncs) / sizeof(publisher_kfuncs[0]);
+	const struct ebpfos_kfunc_relocation *kfuncs = component_caller ?
+		component_caller_kfuncs : (caller ? caller_kfuncs :
+		publisher_kfuncs);
+	size_t kfunc_count = component_caller ?
+		sizeof(component_caller_kfuncs) /
+		sizeof(component_caller_kfuncs[0]) :
+		(caller ? sizeof(caller_kfuncs) / sizeof(caller_kfuncs[0]) :
+		 sizeof(publisher_kfuncs) / sizeof(publisher_kfuncs[0]));
 	struct ebpfos_program_load_opts load = {
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
 		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_META,
@@ -1144,7 +1170,398 @@ static int seal_pair(struct ebpfos_package *package, int control,
 	       ebpfos_package_seal_component(package, control, second, &roles[1]) ? -1 : 0;
 }
 
-int main(void)
+static int component_provider_load(
+	int control, unsigned int variant, int successor,
+	struct ebpfos_admitted_component *component)
+{
+	union bpf_attr test_attr = {};
+	struct ebpfos_program_load_opts load = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+		.map_fd = -1,
+	};
+	struct ebpfos_component_desc_v1 descriptor;
+	struct ebpfos_ioc_admission_seal request = {
+		.map_fd = -1,
+		.admission_fd = -1,
+	};
+	char path[256];
+	const char *object;
+	void *wire = NULL, *signature = NULL;
+	size_t size = 0, signature_size = 0;
+	int error = -1;
+
+	memset(component, 0, sizeof(*component));
+	component->admission_fd = component->prog_fd = component->map_fd = -1;
+	if (variant == 1)
+		object = EBPFOS_COMPONENT_CALL_PROVIDER_V1_OBJECT;
+	else if (variant == 2)
+		object = EBPFOS_COMPONENT_CALL_PROVIDER_V2_OBJECT;
+	else {
+		errno = EINVAL;
+		return -1;
+	}
+	if (snprintf(path, sizeof(path), ROOT_PATH "/descriptors/component-%s-v%u.descriptor.bin",
+		     successor ? "successor" : "provider", variant) >=
+		    (int)sizeof(path))
+		goto out;
+	wire = read_file(path, sizeof(descriptor), sizeof(descriptor), &size);
+	if (!wire)
+		goto out;
+	memcpy(&descriptor, wire, sizeof(descriptor));
+	free(wire);
+	wire = NULL;
+	if (snprintf(path, sizeof(path), ROOT_PATH "/signatures/component-%s-v%u.p7s",
+		     successor ? "successor" : "provider", variant) >=
+		    (int)sizeof(path))
+		goto out;
+	signature = read_file(path, 0, EBPFOS_ADMISSION_MAX_SIGNATURE,
+			      &signature_size);
+	if (!signature || snprintf(path, sizeof(path), ROOT_PATH "/%s", object) >=
+			 (int)sizeof(path))
+		goto out;
+	component->prog_fd = ebpfos_load_program(
+		path, EBPFOS_COMPONENT_CALL_PROVIDER_SECTION, &load);
+	if (component->prog_fd < 0 ||
+	    fd_id(component->prog_fd, 1, &component->prog_id))
+		goto out;
+	request.prog_fd = component->prog_fd;
+	request.signature_size = (uint32_t)signature_size;
+	request.signature = (uintptr_t)signature;
+	request.descriptor = descriptor;
+	test_attr.test.prog_fd = (uint32_t)component->prog_fd;
+	errno = 0;
+	if (!bpf_syscall(BPF_PROG_TEST_RUN, &test_attr) || errno != EPERM)
+		goto out;
+	request.map_fd = 0;
+	errno = 0;
+	if (!ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &request) ||
+	    errno != EINVAL)
+		goto out;
+	request.map_fd = -1;
+	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &request) ||
+	    request.admission_fd < 0 ||
+	    request.admission_state != EBPFOS_ADMISSION_FRESH ||
+	    request.prog_id != component->prog_id || request.map_id ||
+	    !request.grant_id)
+		goto out;
+	component->admission_fd = request.admission_fd;
+	component->grant_id = request.grant_id;
+	memcpy(component->content_digest, request.content_digest, 32);
+	memcpy(component->program_digest, request.program_digest, 32);
+	memcpy(component->map_digest, request.map_digest, 32);
+	error = 0;
+out:
+	if (error) {
+		if (request.admission_fd >= 0)
+			close(request.admission_fd);
+		ebpfos_admitted_component_close(component);
+	}
+	free(signature);
+	free(wire);
+	return error;
+}
+
+static int component_provider_pair(
+	int control, int successor, struct ebpfos_admitted_component roles[2])
+{
+	if (component_provider_load(control, 1, successor, &roles[0]))
+		return -1;
+	if (component_provider_load(control, 2, successor, &roles[1])) {
+		ebpfos_admitted_component_close(&roles[0]);
+		return -1;
+	}
+	return 0;
+}
+
+static void component_publish_call(
+	struct ebpfos_executor_root_call *call, uint64_t expected, uint64_t target,
+	const struct ebpfos_admitted_component roles[2], uint32_t flags)
+{
+	publish_call(call, expected, target, roles, flags);
+	call->request.roles[0].role_type = EBPFOS_COMPONENT_CALL_ROLE_0;
+	call->request.roles[1].role_type = EBPFOS_COMPONENT_CALL_ROLE_1;
+}
+
+static int run_component_import(
+	const struct meta_image *caller,
+	const struct ebpfos_component_import_test_ctx *input,
+	struct ebpfos_component_import_test_ctx *output, int expected)
+{
+	union bpf_attr attr = {};
+
+	*output = *input;
+	attr.test.prog_fd = (uint32_t)caller->prog_fd;
+	attr.test.ctx_in = (uint64_t)(uintptr_t)output;
+	attr.test.ctx_size_in = sizeof(*output);
+	if (bpf_syscall(BPF_PROG_TEST_RUN, &attr))
+		return -1;
+	if ((int32_t)attr.test.retval != expected) {
+		errno = EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
+static void component_import_call(
+	struct ebpfos_component_import_test_ctx *call, uint64_t epoch,
+	uint64_t first, uint64_t second)
+{
+	memset(call, 0, sizeof(*call));
+	call->action = EBPFOS_EXECUTOR_IMPORT_ACTION_CALL;
+	call->portal.version = EBPFOS_EXECUTOR_IMPORT_MANIFEST_VERSION;
+	call->portal.flags = EBPFOS_EXECUTOR_CALL_F_EXPECT_EPOCH;
+	call->portal.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.role_type = EBPFOS_COMPONENT_CALL_ROLE_0;
+	call->portal.expected_epoch = epoch;
+	call->portal.context_size = sizeof(call->portal.context);
+	call->portal.method_id = EBPFOS_COMPONENT_CALL_TEST_METHOD;
+	call->portal.context.version = EBPFOS_COMPONENT_CALL_ABI_VERSION;
+	call->portal.context.method_id = EBPFOS_COMPONENT_CALL_TEST_METHOD;
+	call->portal.context.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.context.epoch = epoch;
+	call->portal.context.input_size = 16;
+	call->portal.context.output_capacity = 8;
+	memcpy(call->portal.context.input, &first, sizeof(first));
+	memcpy(call->portal.context.input + sizeof(first), &second,
+	       sizeof(second));
+}
+
+static int component_output_exact(
+	const struct ebpfos_component_import_test_ctx *output, uint64_t expected,
+	uint64_t epoch, uint32_t prog_id)
+{
+	uint64_t actual = 0;
+
+	memcpy(&actual, output->portal.context.output, sizeof(actual));
+	return output->portal.observed_epoch != epoch ||
+	       output->portal.provider_prog_id != prog_id ||
+	       output->portal.provider_status || output->portal.context.status ||
+	       output->portal.context.output_size != sizeof(actual) ||
+	       actual != expected ? -1 : 0;
+}
+
+static int component_call_load_negatives(void)
+{
+	struct ebpfos_program_load_opts input_write = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+		.map_fd = -1,
+	};
+	struct ebpfos_program_load_opts map_use = input_write;
+	char path[256];
+	uint32_t key = 0;
+	uint64_t value = 0;
+	int fd = -1, map_fd = -1;
+
+	if (snprintf(path, sizeof(path), ROOT_PATH "/%s",
+		     EBPFOS_COMPONENT_CALL_PROVIDER_V1_OBJECT) >= (int)sizeof(path))
+		return -1;
+	errno = 0;
+	fd = ebpfos_load_program(path,
+		"syscall/ebpfos_component_call_input_write", &input_write);
+	if (fd >= 0 || errno != EACCES)
+		goto error;
+	map_fd = ebpfos_create_array_map(sizeof(key), sizeof(value), 1, 0);
+	if (map_fd < 0 || ebpfos_map_update(map_fd, &key, &value, BPF_ANY) ||
+	    ebpfos_map_freeze(map_fd))
+		goto error;
+	map_use.map_symbol = "ebpfos_component_forbidden_map";
+	map_use.map_fd = map_fd;
+	errno = 0;
+	fd = ebpfos_load_program(path, "syscall/ebpfos_component_call_map",
+				 &map_use);
+	if (fd >= 0 || errno != EACCES)
+		goto error;
+	close(map_fd);
+	return 0;
+error:
+	if (fd >= 0)
+		close(fd);
+	if (map_fd >= 0)
+		close(map_fd);
+	errno = EPROTO;
+	return -1;
+}
+
+static int component_call_focused(void)
+{
+	static const struct ebpfos_package_expectation expectation = {
+		.profile = "fault-test",
+		.realm_id = "44306f2b7acc4442b4ea2e690c9e18d5",
+		.root_bundle_id = "file-provider-fault-test-root-v1",
+		.kernel_abi_sha256 =
+			"sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
+	};
+	struct ebpfos_admitted_component source[2], target[2], failed[2];
+	struct ebpfos_executor_root_call publish_in, publish_out;
+	struct ebpfos_component_import_test_ctx call_in, call_out;
+	struct ebpfos_component_desc_v1 publisher_desc, successor_publisher_desc;
+	struct ebpfos_component_desc_v1 caller_desc;
+	struct meta_image publisher, successor_publisher, caller;
+	struct ebpfos_package *package = NULL;
+	void *publisher_sig = NULL, *successor_publisher_sig = NULL;
+	void *caller_sig = NULL;
+	size_t publisher_sig_size = 0, successor_publisher_sig_size = 0;
+	size_t caller_sig_size = 0;
+	uint32_t old_ids[2], failed_ids[2];
+	const char *stage = "initialize";
+	int control = -1, result = 1;
+
+	memset(source, 0, sizeof(source));
+	memset(target, 0, sizeof(target));
+	memset(failed, 0, sizeof(failed));
+	for (unsigned int index = 0; index < 2; index++) {
+		source[index].admission_fd = source[index].prog_fd =
+			source[index].map_fd = -1;
+		target[index].admission_fd = target[index].prog_fd =
+			target[index].map_fd = -1;
+		failed[index].admission_fd = failed[index].prog_fd =
+			failed[index].map_fd = -1;
+	}
+	memset(&publisher, 0, sizeof(publisher));
+	memset(&successor_publisher, 0, sizeof(successor_publisher));
+	memset(&caller, 0, sizeof(caller));
+	publisher.admission_fd = publisher.prog_fd = publisher.map_fd = -1;
+	successor_publisher.admission_fd = successor_publisher.prog_fd =
+		successor_publisher.map_fd = -1;
+	caller.admission_fd = caller.prog_fd = caller.map_fd = -1;
+	stage = "open-control";
+	control = open(CONTROL_PATH, O_RDWR | O_CLOEXEC);
+	if (control < 0)
+		goto out;
+	stage = "package-open";
+	if (ebpfos_package_open(PACKAGE_PATH, &expectation, &package))
+		goto out;
+	stage = "package-verify";
+	if (ebpfos_package_verify(package, 1))
+		goto out;
+	stage = "policy-generation-1";
+	if (ebpfos_package_activate_policy(package, control, 1))
+		goto out;
+	stage = "policy-generation-2";
+	if (ebpfos_package_activate_policy(package, control, 2))
+		goto out;
+	stage = "publisher-load";
+	if (meta_load("component-publisher", 0, &publisher, &publisher_desc,
+		      &publisher_sig, &publisher_sig_size))
+		goto out;
+	stage = "publisher-seal";
+	if (meta_seal(control, &publisher, &publisher_desc, publisher_sig,
+		      publisher_sig_size))
+		goto out;
+	stage = "successor-publisher-load";
+	if (meta_load("component-successor-publisher", 0,
+		      &successor_publisher, &successor_publisher_desc,
+		      &successor_publisher_sig, &successor_publisher_sig_size))
+		goto out;
+	stage = "successor-publisher-seal";
+	if (meta_seal(control, &successor_publisher,
+		      &successor_publisher_desc, successor_publisher_sig,
+		      successor_publisher_sig_size))
+		goto out;
+	stage = "caller-load";
+	if (meta_load("component-caller", 0, &caller, &caller_desc,
+		      &caller_sig, &caller_sig_size))
+		goto out;
+	stage = "caller-seal";
+	if (meta_seal(control, &caller, &caller_desc, caller_sig,
+		      caller_sig_size))
+		goto out;
+	stage = "verifier-negatives";
+	if (component_call_load_negatives())
+		goto out;
+	stage = "source-pair";
+	if (component_provider_pair(control, 0, source))
+		goto out;
+	stage = "publish-epoch-1";
+	component_publish_call(&publish_in, 0, 1, source, 0);
+	if (run_meta(&publisher, &publish_in, &publish_out, 0))
+		goto out;
+	stage = "typed-call-epoch-1";
+	component_import_call(&call_in, 1, 0x100000000ULL, 0x2345ULL);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    component_output_exact(&call_out, 0x100002345ULL, 1,
+			   source[0].prog_id))
+		goto out;
+	stage = "method-mismatch";
+	call_in.portal.method_id ^= 1;
+	if (run_component_import(&caller, &call_in, &call_out, -ENOENT))
+		goto out;
+	stage = "discriminator-mismatch";
+	call_in.portal.method_id ^= 1;
+	call_in.portal.context.method_id ^= 1;
+	if (run_component_import(&caller, &call_in, &call_out, -EACCES))
+		goto out;
+	stage = "rollback-pair";
+	if (component_provider_pair(control, 1, failed))
+		goto out;
+	failed_ids[0] = failed[0].prog_id;
+	failed_ids[1] = failed[1].prog_id;
+	component_publish_call(&publish_in, 1, 2, failed,
+		EBPFOS_EXECUTOR_ROOT_F_TEST_FAIL_AFTER_STAGE);
+	stage = "rollback-publish";
+	if (run_meta(&successor_publisher, &publish_in, &publish_out,
+		     -ECANCELED) ||
+	    admission_state(control, &failed[0], EBPFOS_ADMISSION_BURNED) ||
+	    admission_state(control, &failed[1], EBPFOS_ADMISSION_BURNED))
+		goto out;
+	ebpfos_admitted_component_close(&failed[0]);
+	ebpfos_admitted_component_close(&failed[1]);
+	if (wait_retired(failed_ids[0], 1) || wait_retired(failed_ids[1], 1))
+		goto out;
+	stage = "rollback-old-call";
+	component_import_call(&call_in, 1, 7, 9);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    component_output_exact(&call_out, 16, 1, source[0].prog_id) ||
+	    component_provider_pair(control, 1, target))
+		goto out;
+	stage = "publish-epoch-2";
+	old_ids[0] = source[0].prog_id;
+	old_ids[1] = source[1].prog_id;
+	component_publish_call(&publish_in, 1, 2, target, 0);
+	if (run_meta(&successor_publisher, &publish_in, &publish_out, 0))
+		goto out;
+	stage = "typed-call-epoch-2";
+	component_import_call(&call_in, 2, 11, 31);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    component_output_exact(&call_out, 42, 2, target[0].prog_id))
+		goto out;
+	ebpfos_admitted_component_close(&source[0]);
+	ebpfos_admitted_component_close(&source[1]);
+	if (wait_retired(old_ids[0], 1) || wait_retired(old_ids[1], 1))
+		goto out;
+	stage = "emit-pass-marker";
+	if (emit_atomic_marker(
+		"EBPFOS_COMPONENT_CALL_PROFILE_PASS verifier=ADMITTED portal=SYNCHRONOUS frame=304 resources=EMPTY map_id=0 direct_test_run=EPERM nonempty_resource=EINVAL epoch=1->2 old_prog_id=%u new_prog_id=%u typed_results=EXACT method_mismatch=ENOENT discriminator_mismatch=EACCES input_write=VERIFIER_EACCES map_reference=VERIFIER_EACCES rollback=BURNED candidate_ids=RETIRED old_ids=RETIRED instance_replacement=SAME_IMAGES native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE\n",
+		old_ids[0], target[0].prog_id))
+		goto out;
+	result = 0;
+out:
+	free(publisher_sig);
+	free(successor_publisher_sig);
+	free(caller_sig);
+	meta_close(&caller);
+	meta_close(&successor_publisher);
+	meta_close(&publisher);
+	ebpfos_admitted_component_close(&source[0]);
+	ebpfos_admitted_component_close(&source[1]);
+	ebpfos_admitted_component_close(&target[0]);
+	ebpfos_admitted_component_close(&target[1]);
+	ebpfos_admitted_component_close(&failed[0]);
+	ebpfos_admitted_component_close(&failed[1]);
+	ebpfos_package_close(package);
+	if (control >= 0)
+		close(control);
+	if (result)
+		fprintf(stderr, "EBPFOS_COMPONENT_CALL_FAIL stage=%s errno=%d\n",
+			stage, errno);
+	if (result)
+		perror("component-call focused gate");
+	return result;
+}
+
+int main(int argc, char **argv)
 {
 	static const struct ebpfos_package_expectation expectation = {
 		.profile = "fault-test",
@@ -1210,6 +1627,13 @@ int main(void)
 	int control = -1;
 	int failures = 0;
 	int thread_error;
+
+	if (argc == 2 && !strcmp(argv[1], "--component-call-focused"))
+		return component_call_focused();
+	if (argc != 1) {
+		errno = EINVAL;
+		return 1;
+	}
 
 	memset(source, 0, sizeof(source));
 	memset(target, 0, sizeof(target));

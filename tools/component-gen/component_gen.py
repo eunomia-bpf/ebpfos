@@ -2444,7 +2444,7 @@ def validate_runtime_admission_policy(
             "artifacts",
             "descriptors",
         },
-        {"executor_root_substrate", "state_adapters"},
+        {"component_call_substrate", "executor_root_substrate", "state_adapters"},
     )
     _safe_relative_path(
         root["$schema"], "runtime_policy.$schema", (".json",)
@@ -2777,6 +2777,27 @@ def validate_runtime_admission_policy(
             _fail(
                 "runtime_policy.executor_root_substrate",
                 "must equal the fixed test-only generic root executor registry",
+            )
+
+    component_call = root.get("component_call_substrate")
+    if component_call is not None:
+        component_call = _object(
+            component_call, "runtime_policy.component_call_substrate"
+        )
+        _keys(
+            component_call,
+            "runtime_policy.component_call_substrate",
+            {"domain_bit", "verifier_profile_bit", "context", "state_resources"},
+        )
+        if profile != "fault-test" or component_call != {
+            "domain_bit": 3,
+            "verifier_profile_bit": 3,
+            "context": "sleepable",
+            "state_resources": "explicit-empty-set",
+        }:
+            _fail(
+                "runtime_policy.component_call_substrate",
+                "must equal the fixed stateless sleepable component-call profile",
             )
 
     generations = _array(
@@ -3525,6 +3546,10 @@ def _build_policy_records(
         verifier_profile_mask |= 1 << executor_root["verifier_profile_bit"]
         capability_ceiling |= 1 << executor_root["publish_capability_bit"]
         effect_ceiling |= 1 << executor_root["publish_effect_bit"]
+    component_call = runtime_policy.get("component_call_substrate")
+    if component_call is not None:
+        domain_mask |= 1 << component_call["domain_bit"]
+        verifier_profile_mask |= 1 << component_call["verifier_profile_bit"]
     flags = admission_wire.POLICY_FLAG_ALLOW_NATIVE_BOOTSTRAP
     if identity["profile"] == "fault-test":
         flags |= admission_wire.POLICY_FLAG_TEST_ONLY

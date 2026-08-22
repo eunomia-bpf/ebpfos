@@ -25,7 +25,7 @@ SPEC = ROOT / "contracts" / "file-provider.json"
 POLICY = ROOT / "contracts" / "policy" / "file-provider-admission.json"
 # This value models the operator/loader's out-of-band trust anchor.  Tests must
 # not silently derive it from a candidate policy.
-TRUSTED_POLICY_HASH = "sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb"
+TRUSTED_POLICY_HASH = "sha256:0f964748093403ba524d85df100032ec503036804930994a161b7acfd150ec26"
 
 sys.path.insert(0, str(TOOL_DIR))
 module_spec = importlib.util.spec_from_file_location("ebpfos_component_gen", TOOL)
@@ -46,10 +46,10 @@ RUNTIME_POLICY_SCHEMA = (
     ROOT / "contracts" / "schema" / "runtime-admission-policy.schema.json"
 )
 TRUSTED_RUNTIME_PRODUCTION_HASH = (
-    "sha256:05528b7df3706a6ecc4c2168c01cbad8d5353e9c46ab3e482763df0b225f278a"
+    "sha256:b4721fb33796ca60ff946729ab8f1fa224c5b1137071402f21343df3be8fa8a4"
 )
 TRUSTED_RUNTIME_FAULT_TEST_HASH = (
-    "sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f"
+    "sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac"
 )
 
 

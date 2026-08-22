@@ -16,9 +16,9 @@ case "$ADMISSION_PROFILE" in
 		;;
 esac
 case "$TEST_SCOPE" in
-	full|bulk-proof-kunit|source-component-kunit) ;;
+	full|bulk-proof-kunit|component-call-kunit|source-component-kunit) ;;
 	*)
-		echo "EBPFOS_TEST_SCOPE must be full, bulk-proof-kunit, or source-component-kunit" >&2
+		echo "EBPFOS_TEST_SCOPE must be full, bulk-proof-kunit, component-call-kunit, or source-component-kunit" >&2
 		exit 2
 		;;
 esac
@@ -32,6 +32,7 @@ BULK_PROOF_HEADER=${EBPFOS_BULK_PROOF_HEADER:-}
 BULK_PROOF_FLAGS=
 SOURCE_COMPONENT_PACKAGE=${EBPFOS_SOURCE_COMPONENT_PACKAGE:-}
 SOURCE_COMPONENT_FLAGS=
+FOCUSED_INIT_FLAGS=
 SIGNED_STREAMING_FLAGS=
 SIGNED_STREAMING_INCLUDES=
 SIGNED_STREAMING_SOURCES=
@@ -127,6 +128,9 @@ if [ "$TEST_SCOPE" = source-component-kunit ]; then
 	fi
 	SOURCE_COMPONENT_FLAGS=-DEBPFOS_SOURCE_COMPONENT_FOCUSED
 fi
+if [ "$TEST_SCOPE" = component-call-kunit ]; then
+	FOCUSED_INIT_FLAGS=-DEBPFOS_COMPONENT_CALL_FOCUSED
+fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if [ ! -d "$ADMISSION_PACKAGE" ] || [ -L "$ADMISSION_PACKAGE" ]; then
 		echo "missing or unsafe fault-test admission package: $ADMISSION_PACKAGE" >&2
@@ -151,7 +155,7 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	SIGNED_STREAMING_SOURCES="$ROOT/cmd/ebpfos-package.c $ROOT/cmd/ebpfos-json.c $ROOT/cmd/ebpfos-sha256.c"
 fi
 ${CC:-cc} -static -Os -s $SIGNED_STREAMING_FLAGS $BULK_PROOF_FLAGS \
-	$SOURCE_COMPONENT_FLAGS \
+	$SOURCE_COMPONENT_FLAGS $FOCUSED_INIT_FLAGS \
 	"$ROOT/initramfs/init.c" -o "$STAGE/init"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" "$ROOT/cmd/ebpfosctl.c" -o "$STAGE/bin/ebpfosctl"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" \
@@ -223,6 +227,30 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		echo "missing signed executor-root bundle" >&2
 		exit 2
 	fi
+	for component_file in \
+		component-provider-v1.bpf.o component-provider-v2.bpf.o \
+		descriptors/component-provider-v1.descriptor.bin \
+		descriptors/component-provider-v2.descriptor.bin \
+		descriptors/component-successor-v1.descriptor.bin \
+		descriptors/component-successor-v2.descriptor.bin \
+		descriptors/component-publisher.descriptor.bin \
+		descriptors/component-successor-publisher.descriptor.bin \
+		descriptors/component-caller.descriptor.bin \
+		signatures/component-provider-v1.p7s \
+		signatures/component-provider-v2.p7s \
+		signatures/component-successor-v1.p7s \
+		signatures/component-successor-v2.p7s \
+		signatures/component-publisher.p7s \
+		signatures/component-successor-publisher.p7s \
+		signatures/component-caller.p7s \
+		maps/component-publisher.manifest.bin \
+		maps/component-successor-publisher.manifest.bin \
+		maps/component-caller.manifest.bin; do
+		if [ ! -f "$EXECUTOR_ROOT_PACKAGE/$component_file" ]; then
+			echo "missing signed component-call artifact: $component_file" >&2
+			exit 2
+		fi
+	done
 	if find "$EXECUTOR_ROOT_PACKAGE" -type l -print -quit | grep -q . ||
 	   grep -R -a -l -- 'PRIVATE KEY' "$EXECUTOR_ROOT_PACKAGE" 2>/dev/null |
 		grep -q .; then

@@ -79,6 +79,22 @@ int ebpfos_executor_import_call(struct ebpfos_executor_import_test_ctx *test)
 		&test->portal, sizeof(test->portal));
 }
 
+SEC("syscall/ebpfos_component_import_call")
+int ebpfos_component_import_call(struct ebpfos_component_import_test_ctx *test)
+{
+	struct ebpfos_executor_import_manifest *manifest;
+	__u32 key = 0;
+
+	manifest = bpf_map_lookup_elem(&ebpfos_executor_import_manifest, &key);
+	if (!manifest ||
+	    manifest->version != EBPFOS_EXECUTOR_IMPORT_MANIFEST_VERSION)
+		return -71;
+	if (test->action != EBPFOS_EXECUTOR_IMPORT_ACTION_CALL)
+		return -22;
+	return bpf_ebpfos_executor_root_call(&test->portal,
+					     sizeof(test->portal));
+}
+
 /*
  * These sections are negative load images.  They are never admitted: one
  * attempts manifest mutation through a helper, and one attempts to turn a

@@ -6,7 +6,8 @@ temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-component-gen.XXXXXX")
 trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 
 export PYTHONDONTWRITEBYTECODE=1
-trusted_policy_hash='sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb'
+export PYTHONPYCACHEPREFIX="$temporary/pycache"
+trusted_policy_hash='sha256:0f964748093403ba524d85df100032ec503036804930994a161b7acfd150ec26'
 contract="$root/contracts/file-provider.json"
 policy="$root/contracts/policy/file-provider-admission.json"
 tool="$root/tools/component-gen/component_gen.py"

@@ -11,7 +11,7 @@
   },
   "compiler_policy": {
     "id": "file-provider-production",
-    "sha256": "sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb"
+    "sha256": "sha256:0f964748093403ba524d85df100032ec503036804930994a161b7acfd150ec26"
   },
   "registries": {
     "domain": {"id": 1, "name": "file", "bit": 1},
@@ -57,6 +57,12 @@
     "publish_capability_bit": 63,
     "publish_effect_bit": 63
   },
+  "component_call_substrate": {
+    "domain_bit": 3,
+    "verifier_profile_bit": 3,
+    "context": "sleepable",
+    "state_resources": "explicit-empty-set"
+  },
   "policy_generations": [
     {"generation": 1, "previous_generation": 0},
     {"generation": 2, "previous_generation": 1}
@@ -78,7 +84,7 @@
         "components/file/file_v2.h",
         "components/include/ebpfos_bpf.h"
       ],
-      "expected_elf_sha256": "sha256:b4914e6362cf684cb9782b6a0553bc5c77d8ca8fbceb78de9e2573685ca25b06"
+      "expected_elf_sha256": "sha256:809490223273feaa305fae625714b8950b29838e1591167b06edba6b98b4dff9"
     },
     {"id": "recovery-e4", "kind": "compiler-provider", "provider": "file-v2"},
     {"id": "split-v2", "kind": "compiler-provider", "provider": "file-split-v2"}

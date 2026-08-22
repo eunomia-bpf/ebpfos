@@ -16,4 +16,9 @@ if grep -Eq 'printf\("EBPFOS_' \
 	echo "critical streaming marker still uses non-record stdio" >&2
 	exit 1
 fi
+if grep -Eq 'printf\("EBPFOS_COMPONENT_CALL_PROFILE_PASS' \
+	"$ROOT/cmd/ebpfos-executor-root-test.c"; then
+	echo "critical component-call marker still uses non-record stdio" >&2
+	exit 1
+fi
 echo "EBPFOS_MARKER_SOURCE_PASS critical_records=ATOMIC"

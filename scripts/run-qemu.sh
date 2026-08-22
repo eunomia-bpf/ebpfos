@@ -26,7 +26,7 @@ if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
 	KERNEL_APPEND="$KERNEL_APPEND ebpfos.koperation_expect_coherent_drift=1"
 fi
 case "$EXPECT_BULK_PROOF" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_BULK_PROOF" >&2; exit 2 ;; esac
-case "$TEST_SCOPE" in full|bulk-proof-kunit|source-component-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
+case "$TEST_SCOPE" in full|bulk-proof-kunit|component-call-kunit|source-component-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
 if [ "$TEST_SCOPE" = bulk-proof-kunit ] && [ "$EXPECT_BULK_PROOF" != 1 ]; then
 	echo "bulk-proof-kunit scope requires EBPFOS_EXPECT_BULK_PROOF=1" >&2
 	exit 2
@@ -212,6 +212,26 @@ if [ "$TEST_SCOPE" = source-component-kunit ]; then
 	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_RETIRE_PASS bpf_id=[1-9][0-9]* state=ENOENT' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "focused source-component evidence marker absent"
+		exit 1
+	fi
+	result_finish completed "$code"
+	exit 0
+fi
+if [ "$TEST_SCOPE" = component-call-kunit ]; then
+	if ! grep -q 'EBPFOS_FOCUSED_SCOPE_PASS scope=component-call-kunit skipped=full-suite default_full_suite=UNCHANGED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused component-call scope marker absent"
+		exit 1
+	fi
+	for suite in ebpfos-admission ebpfos-executor-root ebpfos-kop-donor; do
+		if ! grep -q "# Subtest: $suite" "$RESULT_DIR/stdout.log" ||
+		   ! grep -Eq "ok [0-9]+ ${suite}[[:space:]]*$" "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "focused KUnit suite absent: $suite"
+			exit 1
+		fi
+	done
+	if ! grep -Eq 'EBPFOS_COMPONENT_CALL_PROFILE_PASS verifier=ADMITTED portal=SYNCHRONOUS frame=304 resources=EMPTY map_id=0 direct_test_run=EPERM nonempty_resource=EINVAL epoch=1->2 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* typed_results=EXACT method_mismatch=ENOENT discriminator_mismatch=EACCES input_write=VERIFIER_EACCES map_reference=VERIFIER_EACCES rollback=BURNED candidate_ids=RETIRED old_ids=RETIRED instance_replacement=SAME_IMAGES native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused component-call evidence marker absent"
 		exit 1
 	fi
 	result_finish completed "$code"

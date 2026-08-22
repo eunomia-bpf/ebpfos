@@ -70,12 +70,12 @@
     {
       "role": "component-abi",
       "path": "components/include/ebpfos_bpf.h",
-      "sha256": "sha256:504cea46ade1bfdc0ef1d28210a9f15d5c64dfb1bff04be0cee6a533253b113a"
+      "sha256": "sha256:bc23f702eb1fd789aeda42170d01e5f7020202b1e5f1997a55ea6128b9d6fe59"
     },
     {
       "role": "linux-uapi",
       "path": "kernel/include/uapi/linux/ebpfos.h",
-      "sha256": "sha256:b7511e2e53baa0d8a96d53b1c4b327c048650cd114a154757ffe127b9feead44"
+      "sha256": "sha256:d9cf4e4393a707d2ef091d9634c5f071450c5448edef80d91d436672995247ba"
     },
     {
       "role": "linux-uapi-ioctl",
@@ -214,7 +214,7 @@
   "providers": [
     {
       "name": "file-v1",
-      "expected_elf_sha256": "sha256:62be096f1fd1f2fe6ba7c03994264481ef1e7af9c776550c22b0fd79ba24c159",
+      "expected_elf_sha256": "sha256:865ff314c821786eae1676b97a619a9134236cd17e6d5851aef78c5709e6b52f",
       "contract": {
         "id": 1,
         "name": "file-v1",
@@ -282,7 +282,7 @@
     },
     {
       "name": "file-v2",
-      "expected_elf_sha256": "sha256:33840e8c4a72b3fa490cd61a55e2040eab18417b1cad31a763b81cf45fda883d",
+      "expected_elf_sha256": "sha256:21b76e7c1ee5df4bec9116a49ba692cec53f14bdf4538c2508d787e2911dbfff",
       "contract": {
         "id": 2,
         "name": "file-v2",
@@ -350,7 +350,7 @@
     },
     {
       "name": "file-split-v2",
-      "expected_elf_sha256": "sha256:b95ad29170964a618d21b58939840aef8ae0ba1f5767f1daf72ac378c1d34f8a",
+      "expected_elf_sha256": "sha256:dd3286d8b5ff089b3dbcc009d868d6da92d297acd9031ec2392320b14b13faa1",
       "contract": {
         "id": 3,
         "name": "file-split-v2",

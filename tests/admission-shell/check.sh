@@ -43,11 +43,11 @@ PY
 
 grep -Fq 'openssl cms -sign -binary -noattr -nosmimecap -md sha256' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing exact detached CMS command"
-grep -Fq 'sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb' \
+grep -Fq 'sha256:0f964748093403ba524d85df100032ec503036804930994a161b7acfd150ec26' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing compiler-policy pin"
-grep -Fq 'sha256:05528b7df3706a6ecc4c2168c01cbad8d5353e9c46ab3e482763df0b225f278a' \
+grep -Fq 'sha256:b4721fb33796ca60ff946729ab8f1fa224c5b1137071402f21343df3be8fa8a4' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing production runtime pin"
-grep -Fq 'sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f' \
+grep -Fq 'sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac' \
 	"$ROOT/scripts/prepare-admission-profile.sh" || fail "missing fault-test runtime pin"
 grep -Fq 'PRIVATE KEY' "$ROOT/scripts/build-initramfs.sh" ||
 	fail "initramfs builder does not reject private key content"
@@ -146,11 +146,11 @@ manifest = {
     "test_only": False,
     "trust_anchors": {
         "compiler_policy": {
-            "sha256": "sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb"
+            "sha256": "sha256:0f964748093403ba524d85df100032ec503036804930994a161b7acfd150ec26"
         },
         "kernel_abi_sha256": "sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
         "runtime_policy": {
-            "sha256": "sha256:05528b7df3706a6ecc4c2168c01cbad8d5353e9c46ab3e482763df0b225f278a"
+            "sha256": "sha256:b4721fb33796ca60ff946729ab8f1fa224c5b1137071402f21343df3be8fa8a4"
         },
     },
     "trusted_files": [record(name) for name in sorted(files)],

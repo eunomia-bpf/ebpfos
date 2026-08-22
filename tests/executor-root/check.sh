@@ -6,7 +6,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 vmlinux=${EXECUTOR_ROOT_VMLINUX:?EXECUTOR_ROOT_VMLINUX is required}
 bpftool=${BPFTOOL:-"$root/kernel/tools/bpf/bpftool/bpftool"}
 package=${EXECUTOR_ROOT_ADMISSION_PACKAGE:-"$root/.build/admission/fault-test/package"}
-runtime_sha=sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f
+runtime_sha=sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac
 contract="$root/contracts/platform/executor-root-regression.json"
 matrix="$root/contracts/platform/x86_64-kvm-virtio.mvp.json"
 temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-executor-root.XXXXXX")
@@ -27,6 +27,11 @@ for variant in 1 2; do
 		-I"$root/components/include" -Wall -Wextra -Werror \
 		-c "$root/components/mvp/root/executor_portal_test_provider.bpf.c" \
 		-o "$temporary/executor-portal-test-provider-v$variant.bpf.o"
+	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+		-DEBPFOS_COMPONENT_CALL_TEST_VARIANT="$variant" \
+		-I"$root/components/include" -Wall -Wextra -Werror \
+		-c "$root/components/mvp/root/component_call_test_provider.bpf.c" \
+		-o "$temporary/component-call-test-provider-v$variant.bpf.o"
 done
 if cmp -s "$temporary/executor-portal-test-provider-v1.bpf.o" \
 	"$temporary/executor-portal-test-provider-v2.bpf.o"; then
@@ -44,6 +49,8 @@ python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
 	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
 	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/bundle"
 python3 "$root/tools/component-gen/executor_root_gen.py" verify \
@@ -51,8 +58,46 @@ python3 "$root/tools/component-gen/executor_root_gen.py" verify \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
 	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
 	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/bundle"
+
+python3 - "$root" "$temporary/bundle" <<'PY'
+import pathlib
+import struct
+import sys
+
+root = pathlib.Path(sys.argv[1])
+bundle = pathlib.Path(sys.argv[2])
+sys.path.insert(0, str(root / "tools/component-gen"))
+import admission_wire
+
+stable = ("provider_type_id", "runtime_schema_u64", "capability_mask",
+          "effect_mask", "abi_id", "context_size", "contract_sha256",
+          "interface_sha256")
+for variant in (1, 2):
+    source = (bundle / f"descriptors/component-provider-v{variant}.descriptor.bin").read_bytes()
+    target = (bundle / f"descriptors/component-successor-v{variant}.descriptor.bin").read_bytes()
+    predecessor = bytes.fromhex(admission_wire.content_digest(source)[7:])
+    offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
+    if target[offset:offset + 32] != predecessor:
+        raise SystemExit("component successor predecessor identity mismatch")
+    for name in stable:
+        offset = admission_wire.DESCRIPTOR_OFFSETS[name]
+        size = 32 if name.endswith("sha256") else (4 if name == "context_size" else 8)
+        if source[offset:offset + size] != target[offset:offset + size]:
+            raise SystemExit(f"component successor contract drift: {name}")
+    version_offset = admission_wire.DESCRIPTOR_OFFSETS["component_version"]
+    if struct.unpack_from("<Q", target, version_offset)[0] != \
+            struct.unpack_from("<Q", source, version_offset)[0] + 1:
+        raise SystemExit("component successor version is not monotonic")
+for name in ("component-publisher", "component-successor-publisher"):
+    manifest = (bundle / f"maps/{name}.manifest.bin").read_bytes()
+    if struct.unpack_from("<Q", manifest, 16)[0] != 0:
+        raise SystemExit("bottom-authority component manifest amplified rights")
+print("EXECUTOR_COMPONENT_SUCCESSOR_PASS predecessor=EXACT contract=STABLE authority=BOTTOM")
+PY
 
 cp -a "$temporary/bundle" "$temporary/stale-bundle"
 printf '\001' >>"$temporary/stale-bundle/maps/target.manifest.bin"
@@ -61,6 +106,8 @@ if python3 "$root/tools/component-gen/executor_root_gen.py" verify \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
 	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
 	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/stale-bundle"; then
 	echo "stale executor-root map mutant passed" >&2
@@ -74,6 +121,8 @@ if python3 "$root/tools/component-gen/executor_root_gen.py" verify \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
 	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
 	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/stale-policy-bundle"; then
 	echo "stale executor-root rotation policy mutant passed" >&2
@@ -85,6 +134,8 @@ if python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
 	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
 	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
+	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/same-image-bundle"; then
 	echo "same provider load-image mutant passed" >&2

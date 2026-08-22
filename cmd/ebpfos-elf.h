@@ -8,6 +8,7 @@
 /* Mirrors the pinned kernel fork without depending on the host's bpf.h. */
 #define EBPFOS_BPF_F_PROVIDER (1U << 8)
 #define EBPFOS_BPF_F_META (1U << 9)
+#define EBPFOS_BPF_F_COMPONENT (1U << 10)
 
 struct ebpfos_kfunc_relocation {
 	const char *symbol;

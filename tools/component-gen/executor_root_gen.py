@@ -27,7 +27,9 @@ IMPORT_ENTRY_SIZE = 160
 IMPORT_MANIFEST_SIZE = 10304
 IMPORT_CALL_HEADER_SIZE = 56
 FILE_CONTEXT_SIZE = 1152
+COMPONENT_CONTEXT_SIZE = 304
 IMPORT_TEST_CONTEXT_SIZE = 8 + IMPORT_CALL_HEADER_SIZE + FILE_CONTEXT_SIZE
+COMPONENT_IMPORT_TEST_CONTEXT_SIZE = 8 + IMPORT_CALL_HEADER_SIZE + COMPONENT_CONTEXT_SIZE
 ABI_ID = 0x4558524F4F540001
 MANIFEST_SCHEMA = 0x4558524D414E0001
 PUBLISHER_TYPE = 0x4558525055420001
@@ -43,6 +45,14 @@ PROFILE = 2
 PUBLISH_BIT = 1 << 63
 META_FLAGS = admission_wire.BPF_F_SLEEPABLE | (1 << 9)
 COMPONENT_ID = bytes.fromhex("01000000544f4f520000000000000000")
+COMPONENT_CALL_ABI_ID = 0x454243414C4C0001
+COMPONENT_CALL_SCHEMA = 0x4542435354410001
+COMPONENT_CALL_USE = 12
+COMPONENT_CALL_DOMAIN = 3
+COMPONENT_CALL_PROFILE = 3
+COMPONENT_CALL_FLAGS = admission_wire.COMPONENT_CALL_SEMANTIC_FLAGS
+COMPONENT_CALL_METHOD = 0x5343414C
+COMPONENT_CALL_ROLES = (0x434F4D5000000001, 0x434F4D5000000002)
 MAP_FLAGS = (
     admission_wire.RESOURCE_FLAG_FROZEN_BEFORE_LOAD
     | admission_wire.RESOURCE_FLAG_EXCLUSIVE_PROGRAM_OWNER
@@ -162,6 +172,21 @@ def generated_header(value: dict[str, Any]) -> bytes:
 #define EBPFOS_EXECUTOR_IMPORT_ACTION_MUTATE_CALL 4U
 #define EBPFOS_EXECUTOR_CALL_F_EXPECT_EPOCH 1U
 #define EBPFOS_EXECUTOR_PORTAL_METHOD_READ 0x52454144U
+#define EBPFOS_COMPONENT_CALL_TEST_METHOD 0x5343414cULL
+#ifndef EBPFOS_COMPONENT_CALL_ABI_VERSION
+#define EBPFOS_COMPONENT_CALL_ABI_VERSION 1U
+#define EBPFOS_COMPONENT_CALL_INPUT_SIZE 128U
+#define EBPFOS_COMPONENT_CALL_OUTPUT_SIZE 128U
+#endif
+#ifndef EBPFOS_BPF_H
+struct ebpfos_component_call_frame {
+	__u32 version; __u32 flags; __u64 method_id; __u64 object_id; __u64 epoch;
+	__u32 input_size; __u32 output_capacity;
+	__u8 input[EBPFOS_COMPONENT_CALL_INPUT_SIZE];
+	__s32 status; __u32 output_size;
+	__u8 output[EBPFOS_COMPONENT_CALL_OUTPUT_SIZE];
+};
+#endif
 struct ebpfos_executor_root_manifest_role {
 \t__u64 role_type; __u64 provider_type_id; __u64 schema; __u64 authority;
 \t__u8 content_digest[32]; __u8 contract_digest[32];
@@ -207,6 +232,16 @@ struct ebpfos_executor_portal_call {
 \t__u64 expected_epoch; __u64 observed_epoch; __u32 provider_prog_id;
 \t__u32 provider_status; __u32 context_size; __u32 method_id;
 \tstruct ebpfos_file_bpf_ctx context;
+};
+struct ebpfos_component_executor_portal_call {
+	__u32 version; __u32 flags; __u64 object_id; __u64 role_type;
+	__u64 expected_epoch; __u64 observed_epoch; __u32 provider_prog_id;
+	__u32 provider_status; __u32 context_size; __u32 method_id;
+	struct ebpfos_component_call_frame context;
+};
+struct ebpfos_component_import_test_ctx {
+	__u32 action; __u32 reserved;
+	struct ebpfos_component_executor_portal_call portal;
 };
 struct ebpfos_executor_import_test_ctx {
 \t__u32 action; __u32 reserved;
@@ -281,6 +316,20 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
             rotation["record_digest"],
             '#define EBPFOS_EXECUTOR_ROTATION_PROVIDER_OBJECT "%s"' %
             provider["images"]["rotation"]["object"],
+        ))
+    component = program.get("component_call")
+    if component:
+        lines.extend((
+            '#define EBPFOS_COMPONENT_CALL_PROVIDER_V1_OBJECT "%s"' %
+            component["providers"][0]["object"],
+            '#define EBPFOS_COMPONENT_CALL_PROVIDER_V2_OBJECT "%s"' %
+            component["providers"][1]["object"],
+            '#define EBPFOS_COMPONENT_CALL_PROVIDER_SECTION "%s"' %
+            component["section"],
+            '#define EBPFOS_COMPONENT_CALL_ROLE_0 0x%016xULL' %
+            COMPONENT_CALL_ROLES[0],
+            '#define EBPFOS_COMPONENT_CALL_ROLE_1 0x%016xULL' %
+            COMPONENT_CALL_ROLES[1],
         ))
     return (base[:-7] + "\n".join(lines) + "\n#endif\n").encode("ascii")
 
@@ -431,6 +480,20 @@ def audit_program(obj: pathlib.Path, section_name: str, map_symbol: str,
         fail("executor-root program relocation set is incomplete")
     return {"elf_sha256": digest(obj.read_bytes()), "instructions": len(image) // 8,
             "kfunc_btf_ids": kfuncs, "load_image_sha256": digest(image)}
+
+
+def audit_mapless_program(obj: pathlib.Path, section_name: str) -> dict[str, Any]:
+    parsed = elf_audit.parse_elf(obj)
+    section = parsed["section_by_name"].get(section_name)
+    if not section or not section["size"] or section["size"] % 8:
+        fail("missing mapless component BPF program section")
+    relocations = [item for item in parsed["relocations"]
+                   if item["target_index"] == section["index"]]
+    if relocations:
+        fail("mapless component program carries an unresolved relocation")
+    image = parsed["data"][section["offset"]:section["offset"] + section["size"]]
+    return {"elf_sha256": digest(obj.read_bytes()), "instructions": len(image) // 8,
+            "load_image_sha256": digest(image)}
 
 
 def audit_portal_provider(command: argparse.Namespace, obj: pathlib.Path,
@@ -588,7 +651,12 @@ def make_descriptor(host_digest: bytes, program: dict[str, Any],
 
 
 def import_manifest_bytes(value: dict[str, Any], role: dict[str, Any],
-                          mutation: str | None = None) -> bytes:
+                          mutation: str | None = None, *,
+                          method_id: int = IMPORT_METHOD_READ,
+                          discriminator_offset: int = 0,
+                          discriminator_size: int = 4,
+                          discriminator_value: int = 1,
+                          discriminator_mask: int = 0xffffffff) -> bytes:
     entry = dict(role)
     if mutation == "abi":
         entry["call_abi_id"] ^= 1
@@ -615,8 +683,9 @@ def import_manifest_bytes(value: dict[str, Any], role: dict[str, Any],
         entry["authority"], entry["effects"], entry["call_abi_id"],
         entry["context_size"], 0,
     )
-    struct.pack_into("<IIIIQQ", result, 128, IMPORT_METHOD_READ, 0, 4, 0,
-                     1, 0xffffffff)
+    struct.pack_into("<IIIIQQ", result, 128, method_id, discriminator_offset,
+                     discriminator_size, 0, discriminator_value,
+                     discriminator_mask)
     result[160:192] = entry["contract_digest"]
     result[192:224] = entry["prototype_digest"]
     return bytes(result)
@@ -686,6 +755,93 @@ def make_caller_descriptor(host_digest: bytes, program: dict[str, Any],
         "max_call_bytes": context_size, "resource": resource,
     }
     return admission_wire.pack_component_descriptor(fields)
+
+
+def make_component_call_descriptor(host_digest: bytes, program: dict[str, Any],
+                                   predecessor: dict[str, Any], variant: int,
+                                   contract_wire: bytes) -> bytes:
+    if variant not in (1, 2):
+        fail("component provider variant is outside the generated role set")
+    contract_digest = hashlib.sha256(
+        b"eBPFOS-component-call-contract-v1\0" + bytes([variant]) + contract_wire
+    ).digest()
+    interface_digest = hashlib.sha256(
+        b"eBPFOS-component-call-frame-v1\0"
+    ).digest()
+    fields = {
+        "flags": admission_wire.DESCRIPTOR_FLAG_TEST_ONLY,
+        "domain": COMPONENT_CALL_DOMAIN,
+        "use": COMPONENT_CALL_USE,
+        "code_format": admission_wire.CODE_FORMAT_BPF_ELF,
+        "verifier_profile": COMPONENT_CALL_PROFILE,
+        "realm_id": bytes.fromhex("44306f2b7acc4442b4ea2e690c9e18d5"),
+        "policy_generation": predecessor["policy_generation"],
+        "policy_record_digest": predecessor["policy_digest"],
+        "host_policy_sha256": host_digest,
+        "component_id": hashlib.sha256(
+            b"eBPFOS-component-call-provider-v1\0" + bytes([variant])
+        ).digest()[:16],
+        "component_version": 1,
+        "provider_type_id": 0x434F4D50524F0000 + variant,
+        "transition_id": 0x434F4D5054520000 + variant,
+        "predecessor_policy_generation": predecessor["policy_generation"],
+        "predecessor_policy_digest": predecessor["policy_digest"],
+        "predecessor_content_digest": predecessor["content_digest"],
+        "contract_sha256": contract_digest,
+        "interface_sha256": interface_digest,
+        "authority_sha256": hashlib.sha256(b"eBPFOS-bottom-authority-v1\0").digest(),
+        "abstract_schema_sha256": hashlib.sha256(
+            b"eBPFOS-component-call-abstract-v1\0" + bytes([variant])
+        ).digest(),
+        "concrete_schema_sha256": hashlib.sha256(
+            b"eBPFOS-component-call-frame-v1\0"
+        ).digest(),
+        "attested_elf_sha256": bytes.fromhex(program["elf_sha256"][7:]),
+        "load_image_sha256": bytes.fromhex(program["load_image_sha256"][7:]),
+        "initial_map_sha256": hashlib.sha256(b"").digest(),
+        "abi_id": COMPONENT_CALL_ABI_ID,
+        "abi_version": 1,
+        "context_size": COMPONENT_CONTEXT_SIZE,
+        "runtime_schema_u64": COMPONENT_CALL_SCHEMA,
+        "capability_mask": 0,
+        "effect_mask": 0,
+        "prog_type": admission_wire.BPF_PROG_TYPE_SYSCALL,
+        "semantic_prog_flags": COMPONENT_CALL_FLAGS,
+        "exact_insn_count": program["instructions"],
+        "max_verified_insns": 1_000_000,
+        "max_stack_depth": 512,
+        "max_ctx_offset": COMPONENT_CONTEXT_SIZE,
+        "max_tail_calls": 0,
+        "max_call_bytes": COMPONENT_CONTEXT_SIZE,
+        "resource": {name: 0 for name in admission_wire.RESOURCE_INPUT_FIELDS},
+    }
+    return admission_wire.pack_stateless_component_descriptor(fields)
+
+
+def component_call_successor_descriptor(base: bytes) -> bytes:
+    descriptor = bytearray(base)
+    predecessor = descriptor_role_bytes(base)
+    version = struct.unpack_from(
+        "<Q", base, admission_wire.DESCRIPTOR_OFFSETS["component_version"]
+    )[0]
+    if version == (1 << 64) - 1:
+        fail("component provider version cannot advance")
+    struct.pack_into(
+        "<Q", descriptor,
+        admission_wire.DESCRIPTOR_OFFSETS["component_version"], version + 1,
+    )
+    struct.pack_into(
+        "<Q", descriptor,
+        admission_wire.DESCRIPTOR_OFFSETS["predecessor_policy_generation"],
+        predecessor["policy_generation"],
+    )
+    offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_policy_digest"]
+    descriptor[offset:offset + 32] = predecessor["policy_digest"]
+    offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
+    descriptor[offset:offset + 32] = predecessor["content_digest"]
+    wire = bytes(descriptor)
+    admission_wire.validate_component_descriptor(wire)
+    return wire
 
 
 def require_policy_covers_descriptor(package: pathlib.Path,
@@ -910,6 +1066,70 @@ def bundle(command: argparse.Namespace) -> None:
     request_size = 40 + 16 * len(value["roles"])
     snapshot_size = 72 + 104 * len(value["roles"])
     context_size = 8 + request_size + snapshot_size
+    component_caller_program = audit_program(
+        command.object, "syscall/ebpfos_component_import_call",
+        "ebpfos_executor_import_manifest", {
+            "bpf_ebpfos_executor_root_call":
+                kfunc_ids["bpf_ebpfos_executor_root_call"],
+        },
+    )
+    component_programs = [
+        audit_mapless_program(obj, "syscall/ebpfos_component_call_test_provider")
+        for obj in command.component_provider_objects
+    ]
+    if len(component_programs) != 2:
+        fail("component call profile requires two generated role providers")
+    component_descriptors = [
+        make_component_call_descriptor(
+            host_digest, program, role_sets["source"][index], index + 1,
+            command.contract.read_bytes(),
+        )
+        for index, program in enumerate(component_programs)
+    ]
+    component_successor_descriptors = [
+        component_call_successor_descriptor(descriptor)
+        for descriptor in component_descriptors
+    ]
+    role_sets["component"] = []
+    for index, descriptor in enumerate(component_descriptors):
+        require_policy_covers_descriptor(command.package, policy, descriptor)
+        role = descriptor_role_bytes(descriptor)
+        role["role_type"] = COMPONENT_CALL_ROLES[index]
+        role_sets["component"].append(role)
+    role_sets["component-successor"] = []
+    for index, descriptor in enumerate(component_successor_descriptors):
+        require_policy_covers_descriptor(command.package, policy, descriptor)
+        role = descriptor_role_bytes(descriptor)
+        role["role_type"] = COMPONENT_CALL_ROLES[index]
+        role_sets["component-successor"].append(role)
+    component_manifest = manifest_bytes(value, role_sets["component"])
+    component_successor_manifest = manifest_bytes(
+        value, role_sets["component-successor"]
+    )
+    component_publisher_descriptor = make_descriptor(
+        host_digest, publisher_program, component_manifest,
+        role_sets["component"][0], context_size,
+        command.contract.read_bytes(),
+    )
+    component_successor_publisher_descriptor = make_descriptor(
+        host_digest, publisher_program, component_successor_manifest,
+        role_sets["component-successor"][0], context_size,
+        command.contract.read_bytes(),
+    )
+    component_import_manifest = import_manifest_bytes(
+        value, role_sets["component"][0], method_id=COMPONENT_CALL_METHOD,
+        discriminator_offset=8, discriminator_size=8,
+        discriminator_value=COMPONENT_CALL_METHOD,
+        discriminator_mask=(1 << 64) - 1,
+    )
+    component_caller_descriptor = make_caller_descriptor(
+        host_digest, component_caller_program, component_import_manifest,
+        role_sets["component"][0], COMPONENT_IMPORT_TEST_CONTEXT_SIZE,
+        command.contract.read_bytes(),
+    )
+    require_policy_covers_descriptor(
+        command.package, policy, component_caller_descriptor
+    )
     stage = pathlib.Path(tempfile.mkdtemp(prefix=".executor-root.", dir=command.output.parent))
     try:
         (stage / "descriptors").mkdir()
@@ -921,9 +1141,18 @@ def bundle(command: argparse.Namespace) -> None:
                         stage / "portal-provider-v1.bpf.o")
         shutil.copyfile(command.portal_provider_v2_object,
                         stage / "portal-provider-v2.bpf.o")
+        for index, obj in enumerate(command.component_provider_objects, 1):
+            shutil.copyfile(obj, stage / f"component-provider-v{index}.bpf.o")
         (stage / "executor-root.generated.h").write_bytes(
             runtime_header(value, {"kfunc_btf_ids": kfunc_ids,
                                    "portal_provider": portal_provider,
+                                   "component_call": {
+                                       "section": "syscall/ebpfos_component_call_test_provider",
+                                       "providers": [
+                                           {"object": f"component-provider-v{index}.bpf.o"}
+                                           for index in (1, 2)
+                                       ],
+                                   },
                                    "rotation_policy": {
                                        "generation": rotation_generation,
                                        "record_digest": rotation_digest,
@@ -977,6 +1206,61 @@ def bundle(command: argparse.Namespace) -> None:
                             "signing_payload": file_record(stage, payload_path)})
             requests.append({"id": phase, "payload": payload_path.relative_to(stage).as_posix(),
                              "signature": f"signatures/{phase}.p7s", "max_signature_bytes": 16384})
+        for generation, descriptors in (
+            ("component-provider", component_descriptors),
+            ("component-successor", component_successor_descriptors),
+        ):
+            for index, descriptor in enumerate(descriptors, 1):
+                name = f"{generation}-v{index}"
+                descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
+                payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
+                descriptor_path.write_bytes(descriptor)
+                payload_path.write_bytes(
+                    admission_wire.admission_signing_payload(descriptor)
+                )
+                records.append({
+                    "id": name,
+                    "content_digest": admission_wire.content_digest(descriptor),
+                    "descriptor": file_record(stage, descriptor_path),
+                    "resources": [],
+                    "signing_payload": file_record(stage, payload_path),
+                })
+                requests.append({
+                    "id": name,
+                    "payload": payload_path.relative_to(stage).as_posix(),
+                    "signature": f"signatures/{name}.p7s",
+                    "max_signature_bytes": 16384,
+                })
+        for name, descriptor, image in (
+            ("component-publisher", component_publisher_descriptor,
+             component_manifest),
+            ("component-successor-publisher",
+             component_successor_publisher_descriptor,
+             component_successor_manifest),
+            ("component-caller", component_caller_descriptor,
+             component_import_manifest),
+        ):
+            image_path = stage / "maps" / f"{name}.manifest.bin"
+            descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
+            payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
+            image_path.write_bytes(image)
+            descriptor_path.write_bytes(descriptor)
+            payload_path.write_bytes(
+                admission_wire.admission_signing_payload(descriptor)
+            )
+            records.append({
+                "id": name,
+                "content_digest": admission_wire.content_digest(descriptor),
+                "descriptor": file_record(stage, descriptor_path),
+                "map_image": file_record(stage, image_path),
+                "signing_payload": file_record(stage, payload_path),
+            })
+            requests.append({
+                "id": name,
+                "payload": payload_path.relative_to(stage).as_posix(),
+                "signature": f"signatures/{name}.p7s",
+                "max_signature_bytes": 16384,
+            })
         for name, descriptor in portal_descriptors.items():
             descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
             payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
@@ -1059,6 +1343,29 @@ def bundle(command: argparse.Namespace) -> None:
                     "role_count": len(value["roles"]),
                     "program": publisher_program,
                     "caller_program": caller_program,
+                    "component_call": {
+                        "context": "sleepable",
+                        "state_resources": "explicit-empty-set",
+                        "providers": [
+                            {"object": file_record(
+                                stage, stage / f"component-provider-v{index}.bpf.o"
+                             ), "program": component_programs[index - 1]}
+                            for index in (1, 2)
+                        ],
+                        "caller_program": component_caller_program,
+                        "roles": [
+                            {"role_type": f"0x{COMPONENT_CALL_ROLES[index]:016x}",
+                             "content_digest": "sha256:" +
+                                role_sets["component"][index]["content_digest"].hex()}
+                            for index in range(2)
+                        ],
+                        "successor_roles": [
+                            {"role_type": f"0x{COMPONENT_CALL_ROLES[index]:016x}",
+                             "content_digest": "sha256:" +
+                                role_sets["component-successor"][index]["content_digest"].hex()}
+                            for index in range(2)
+                        ],
+                    },
                     "import_callers": caller_records,
                     "portal_provider": portal_provider,
                     "portal_provider_objects": {
@@ -1139,9 +1446,13 @@ def verify(command: argparse.Namespace) -> None:
         for descriptor in manifest["descriptors"]:
             checked_file(command.output, descriptor["descriptor"])
             map_keys = set(descriptor) & {"map_image", "map_prefix"}
-            if len(map_keys) != 1:
-                fail("descriptor must bind one exact map image or prefix")
-            checked_file(command.output, descriptor[map_keys.pop()])
+            if "resources" in descriptor:
+                if map_keys or descriptor["resources"] != []:
+                    fail("stateless descriptor resource closure is invalid")
+            elif len(map_keys) == 1:
+                checked_file(command.output, descriptor[map_keys.pop()])
+            else:
+                fail("descriptor resource closure is incomplete")
             checked_file(command.output, descriptor["signing_payload"])
     finally:
         shutil.rmtree(temporary, ignore_errors=True)
@@ -1165,6 +1476,8 @@ def main() -> int:
                            required=True)
         build.add_argument("--portal-provider-v2-object", type=pathlib.Path,
                            required=True)
+        build.add_argument("--component-provider-object", dest="component_provider_objects",
+                           type=pathlib.Path, action="append", required=True)
         build.add_argument("--vmlinux", type=pathlib.Path, required=True)
         build.add_argument("--bpftool", type=pathlib.Path, required=True)
         build.add_argument("--runtime-policy-sha256", required=True)

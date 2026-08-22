@@ -33,6 +33,11 @@ for variant in 1 2; do
 		-I"$ROOT/components/include" -Wall -Wextra -Werror \
 		-c "$ROOT/components/mvp/root/executor_portal_test_provider.bpf.c" \
 		-o "$OUT/executor_portal_test_provider_v$variant.bpf.o"
+	"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+		-DEBPFOS_COMPONENT_CALL_TEST_VARIANT="$variant" \
+		-I"$ROOT/components/include" -Wall -Wextra -Werror \
+		-c "$ROOT/components/mvp/root/component_call_test_provider.bpf.c" \
+		-o "$OUT/component_call_test_provider_v$variant.bpf.o"
 done
 "$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 	-DEBPFOS_FILE_V1_TEST_LOSSY_EXPORT=1 \
@@ -78,8 +83,10 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--object "$EXECUTOR_ROOT_WORK/executor-root.bpf.o" \
 		--portal-provider-v1-object "$OUT/executor_portal_test_provider_v1.bpf.o" \
 		--portal-provider-v2-object "$OUT/executor_portal_test_provider_v2.bpf.o" \
+		--component-provider-object "$OUT/component_call_test_provider_v1.bpf.o" \
+		--component-provider-object "$OUT/component_call_test_provider_v2.bpf.o" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
-		--runtime-policy-sha256 sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f \
+		--runtime-policy-sha256 sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac \
 		--output "$EXECUTOR_ROOT_PACKAGE"
 	"$ROOT/scripts/sign-executor-root-bundle.sh" \
 		"$ROOT/.build/admission/fault-test" "$EXECUTOR_ROOT_PACKAGE"
@@ -90,8 +97,10 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--object "$EXECUTOR_ROOT_WORK/executor-root.bpf.o" \
 		--portal-provider-v1-object "$OUT/executor_portal_test_provider_v1.bpf.o" \
 		--portal-provider-v2-object "$OUT/executor_portal_test_provider_v2.bpf.o" \
+		--component-provider-object "$OUT/component_call_test_provider_v1.bpf.o" \
+		--component-provider-object "$OUT/component_call_test_provider_v2.bpf.o" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
-		--runtime-policy-sha256 sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f \
+		--runtime-policy-sha256 sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac \
 		--output "$EXECUTOR_ROOT_PACKAGE"
 fi
 

@@ -6,10 +6,10 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-admission-loader.XXXXXX")
 trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 
-uapi_sha256=b7511e2e53baa0d8a96d53b1c4b327c048650cd114a154757ffe127b9feead44
-compiler_policy=sha256:ff90f2d1a696813feba062600d9c833ecb7d6508bab7718aef0a0ec255bb45fb
-production_policy=sha256:05528b7df3706a6ecc4c2168c01cbad8d5353e9c46ab3e482763df0b225f278a
-fault_policy=sha256:85c3f13340f152551fc7ad10eee7c2f3393e35bddfb39606a25798ee8e96633f
+uapi_sha256=d9cf4e4393a707d2ef091d9634c5f071450c5448edef80d91d436672995247ba
+compiler_policy=sha256:0f964748093403ba524d85df100032ec503036804930994a161b7acfd150ec26
+production_policy=sha256:b4721fb33796ca60ff946729ab8f1fa224c5b1137071402f21343df3be8fa8a4
+fault_policy=sha256:a597817ac01850e04bebdf0002ff2d7a4a566c84b6a4e5a6cc6e8f60403076ac
 
 printf '%s  %s\n' "$uapi_sha256" "$root/kernel/include/uapi/linux/ebpfos.h" |
 	sha256sum -c -
