@@ -796,6 +796,18 @@ def collect(args: argparse.Namespace) -> tuple[
     programs: dict[str, dict[str, Any]] = {}
     instances: dict[str, dict[str, Any]] = {}
     fragments: list[dict[str, Any]] = []
+    family_coverage = {
+        family["id"]: {
+            "excluded": {
+                "dual-use-writable-executable-state": {
+                    "bytes": 0, "instructions": 0,
+                },
+            },
+            "family": family["id"],
+            "lifted": {"bytes": 0, "instructions": 0},
+        }
+        for family in semantic_value["families"]
+    }
     relocations = [record for record in whole_image.lines(directory / "relocations.ndjson")
                    if record.get("image") == "vmlinux"]
     if len(relocations) != source.get("relocations"):
@@ -809,9 +821,28 @@ def collect(args: argparse.Namespace) -> tuple[
         decoded_sections = {
             section["name"]: section for section in image.executable_sections()
         }
+        dual_use_sections = {
+            name for name, section in sections.items()
+            if section["flags"] & whole_image.SHF_WRITE
+        }
         cursors = {name: section["address"] for name, section in sections.items()}
-        decoded_iter = (value for kind, value in whole_image.run_objdump(image, objdump)
-                        if kind == "instruction" and value[0] in decoded_sections)
+
+        def decoded_stream():
+            for kind, value in whole_image.run_objdump(image, objdump):
+                if kind != "instruction":
+                    continue
+                if value[0] in decoded_sections:
+                    yield value
+                    continue
+                if value[0] in dual_use_sections:
+                    match = decode_instruction(value[2], semantic_value["families"])
+                    if match is not None:
+                        excluded = family_coverage[match[0]["id"]]["excluded"][
+                            "dual-use-writable-executable-state"]
+                        excluded["bytes"] += len(value[2])
+                        excluded["instructions"] += 1
+
+        decoded_iter = decoded_stream()
         relocation_pages: dict[int, set[str]] = {}
         for relocation in relocations:
             section = sections.get(relocation.get("target_section"))
@@ -922,6 +953,9 @@ def collect(args: argparse.Namespace) -> tuple[
                 offset += size
             runs: list[list[dict[str, Any]]] = []
             for step in lift(decoded, semantic_value["families"]):
+                lifted = family_coverage[step["family"]]["lifted"]
+                lifted["bytes"] += step["size"]
+                lifted["instructions"] += 1
                 if (not runs
                         or step["offset"] !=
                         runs[-1][-1]["offset"] + runs[-1][-1]["size"]):
@@ -1094,6 +1128,8 @@ def collect(args: argparse.Namespace) -> tuple[
         }
     pages_touched = sum(record["lifted_fragments"] > 0 for record in records)
     lifted_bytes = sum(record["native_size"] for record in fragments)
+    if sum(item["lifted"]["bytes"] for item in family_coverage.values()) != lifted_bytes:
+        fail("semantic-family lifted-byte accounting differs from fragment coverage")
     result = {
         "artifact_kind": "ebpfos-whole-image-page-obligations",
         "counts": {"basic_blocks": blocks, "executable_bytes": covered,
@@ -1106,7 +1142,9 @@ def collect(args: argparse.Namespace) -> tuple[
                    "unproved_bytes": covered - lifted_bytes},
         "artifacts": artifacts,
         "entities_sha256": manifest["artifacts"]["entities.ndjson"]["sha256"],
-        "execution_proof_complete": False, "format_version": 2,
+        "execution_proof_complete": False,
+        "family_coverage": [family_coverage[key] for key in sorted(family_coverage)],
+        "format_version": 3,
         "inventory_manifest_sha256": whole_image.sha256_file(
             directory / "whole-image.manifest.json"),
         "native_fallback_policy": "forbidden", "page_size": PAGE_SIZE,
@@ -1320,6 +1358,14 @@ def main(argv: Sequence[str] | None = None) -> int:
           f"pages={counts['pages']} blocks={counts['basic_blocks']} "
           f"bytes={counts['executable_bytes']} proved=0 "
           f"required={counts['page_proofs_required']} execution_proof_complete=0")
+    for family in value["family_coverage"]:
+        excluded = family["excluded"]["dual-use-writable-executable-state"]
+        lifted = family["lifted"]
+        print("WHOLE_IMAGE_FAMILY_COVERAGE "
+              f"family={family['family']} lifted_instructions={lifted['instructions']} "
+              f"lifted_bytes={lifted['bytes']} "
+              f"dual_use_wax_instructions={excluded['instructions']} "
+              f"dual_use_wax_bytes={excluded['bytes']}")
     return 0
 
 
