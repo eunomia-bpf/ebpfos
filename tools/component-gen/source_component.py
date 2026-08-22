@@ -246,6 +246,7 @@ def parse_saved_command(path: pathlib.Path, source: pathlib.Path,
         "-fno-allow-store-data-races",
         "-mindirect-", "-mfunction-return=", "-mno-", "-mpreferred-",
         "-mskip-", "-march=", "-mtune=", "-mcmodel=", "-mstack-",
+        "-mrecord-mcount", "-mfentry", "-pg",
         "-W", "-g", "-Wp,-MMD,",
     )
     index = 1
