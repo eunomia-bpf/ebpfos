@@ -101,6 +101,31 @@ timeout --kill-after="${TIMEOUT_KILL_AFTER_SECONDS}s" "${TIMEOUT_SECONDS}s" \
 code=$?
 set -e
 cat "$RESULT_DIR/stdout.log"
+bulk_counts_match()
+{
+	awk '
+		$1 == "EBPFOS_BULK_PROOF_PASS" {
+			for (i = 2; i <= NF; i++) { split($i, pair, "="); value[pair[1]] = pair[2] }
+			matched = value["encodings"] == value["native_executed"] &&
+				  value["encodings"] == value["simulator_state_exact"]
+		}
+		END { exit matched ? 0 : 1 }
+	' "$RESULT_DIR/stdout.log"
+}
+bulk_family_counts_match()
+{
+	awk '
+		$1 == "EBPFOS_BULK_FAMILY_PASS" {
+			delete value
+			for (i = 2; i <= NF; i++) { split($i, pair, "="); value[pair[1]] = pair[2] }
+			if (value["encodings"] != value["native_executed"] ||
+			    value["encodings"] != value["simulator_state_exact"])
+				invalid = 1
+			families++
+		}
+		END { exit !invalid && families >= 4 ? 0 : 1 }
+	' "$RESULT_DIR/stdout.log"
+}
 fatal_reason=
 if grep -Eq '^(\[[[:space:]]*[0-9]+\.[0-9]+[[:space:]]*\][[:space:]]*)?(BUG:|kernel BUG at )' "$RESULT_DIR/stdout.log"; then
 	fatal_reason="kernel BUG"
@@ -143,25 +168,21 @@ if [ "$TEST_SCOPE" = bulk-proof-kunit ]; then
 	   ! grep -Eq 'EBPFOS_BULK_PROOF_STALE_PASS load_delta=0 expected_program_set=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q 'EBPFOS_BULK_NATIVE_RUNNER_REUSE_PASS sequence=rsp-zero,noncanonical-u64,next-instruction child=fixed' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_PROOF_PASS programs=[1-9][0-9]* admitted=[1-9][0-9]* encodings=[1-9][0-9]* native_executed=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* retired=[1-9][0-9]* program_set=sha256:[0-9a-f]{64} encoding_set=sha256:[0-9a-f]{64} page_claim=NOT_MADE' "$RESULT_DIR/stdout.log" ||
-	   ! grep -q 'EBPFOS_BULK_IMMEDIATE_FAMILY_PASS family=x86.mov-immediate-gpr programs=45 encodings=65557 simulator_state_exact=65557 native_executed=65557' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_EA_FORGED_PASS programs=[1-9][0-9]* cases=[1-9][0-9]* rip_base_nibble=XDP_ABORTED no_index_shape=XDP_ABORTED reserved_high=XDP_ABORTED' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_BULK_FAMILY_PASS family=x86.mov-immediate-gpr programs=45 encodings=65557 simulator_state_exact=65557 native_executed=65557' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_BULK_FAMILY_PASS family=x86.lea-gpr programs=[1-9][0-9]* encodings=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* native_executed=[1-9][0-9]*' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_PROOF_CLOSURE_PASS semantic=sha256:[0-9a-f]{64} fragments=sha256:[0-9a-f]{64} pages=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_BULK_PROOF_SOURCE_PASS inventory=sha256:[0-9a-f]{64} source=sha256:[0-9a-f]{64} relocations=sha256:[0-9a-f]{64} obligation_closure=sha256:[0-9a-f]{64}' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "focused bulk evidence marker absent"
 		exit 1
 	fi
-	if ! awk '
-		$1 == "EBPFOS_BULK_PROOF_PASS" {
-			for (i = 2; i <= NF; i++) {
-				split($i, pair, "=")
-				value[pair[1]] = pair[2]
-			}
-			matched = value["encodings"] == value["native_executed"] &&
-				  value["encodings"] == value["simulator_state_exact"]
-		}
-		END { exit matched ? 0 : 1 }
-	' "$RESULT_DIR/stdout.log"; then
+	if ! bulk_counts_match; then
 		result_finish failed "$code" "focused bulk simulator/native counts differ"
+		exit 1
+	fi
+	if ! bulk_family_counts_match; then
+		result_finish failed "$code" "focused family simulator/native counts differ"
 		exit 1
 	fi
 	if ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
@@ -279,22 +300,24 @@ if [ "$EXPECT_BULK_PROOF" = 1 ]; then
 		result_finish failed "$code" "bulk verifier/native batch summary absent"
 		exit 1
 	fi
-	if ! awk '
-		$1 == "EBPFOS_BULK_PROOF_PASS" {
-			for (i = 2; i <= NF; i++) {
-				split($i, pair, "=")
-				value[pair[1]] = pair[2]
-			}
-			matched = value["encodings"] == value["native_executed"] &&
-				  value["encodings"] == value["simulator_state_exact"]
-		}
-		END { exit matched ? 0 : 1 }
-	' "$RESULT_DIR/stdout.log"; then
+	if ! bulk_counts_match; then
 		result_finish failed "$code" "bulk simulator/native/encoding counts differ"
 		exit 1
 	fi
-	if ! grep -q 'EBPFOS_BULK_IMMEDIATE_FAMILY_PASS family=x86.mov-immediate-gpr programs=45 encodings=65557 simulator_state_exact=65557 native_executed=65557' "$RESULT_DIR/stdout.log"; then
+	if ! bulk_family_counts_match; then
+		result_finish failed "$code" "family simulator/native counts differ"
+		exit 1
+	fi
+	if ! grep -q 'EBPFOS_BULK_FAMILY_PASS family=x86.mov-immediate-gpr programs=45 encodings=65557 simulator_state_exact=65557 native_executed=65557' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "exact MOV-immediate family counts absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_BULK_FAMILY_PASS family=x86.lea-gpr programs=[1-9][0-9]* encodings=[1-9][0-9]* simulator_state_exact=[1-9][0-9]* native_executed=[1-9][0-9]*' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "LEA family counts absent"
+		exit 1
+	fi
+	if ! grep -Eq 'EBPFOS_BULK_EA_FORGED_PASS programs=[1-9][0-9]* cases=[1-9][0-9]* rip_base_nibble=XDP_ABORTED no_index_shape=XDP_ABORTED reserved_high=XDP_ABORTED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "LEA forged-state rejection marker absent"
 		exit 1
 	fi
 	if ! grep -Eq 'EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=[1-9][0-9]* rflags=[1-9][0-9]* rip_fallthrough=[1-9][0-9]* memory_guard=[1-9][0-9]* control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF' "$RESULT_DIR/stdout.log"; then

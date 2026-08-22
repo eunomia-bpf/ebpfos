@@ -20,6 +20,7 @@ import whole_image
 PAGE_SIZE = 4096
 EFFECT_GPR_COPY = 1
 EFFECT_GPR_IMMEDIATE = 2
+EFFECT_GPR_EFFECTIVE_ADDRESS = 3
 EXTENSIONS = {"identity": 1, "sign": 2, "zero": 3}
 
 
@@ -68,7 +69,7 @@ def semantics(path: pathlib.Path) -> dict[str, Any]:
     if (set(value) != {"artifact_kind", "donor_manifest", "families",
                       "format_version", "semantic_engine"}
             or value["artifact_kind"] != "ebpfos-x86-ebpf-semantic-engine"
-            or value["format_version"] != 3
+            or value["format_version"] != 4
             or not isinstance(value["semantic_engine"], dict)
             or set(value["semantic_engine"]) !=
             {"id", "proof_input", "state", "state_layout", "transition"}):
@@ -247,6 +248,34 @@ def semantics(path: pathlib.Path) -> dict[str, Any]:
                 else:
                     fail("immediate-register form kind is unsupported")
                 kinds.add(kind)
+        elif decoder.get("kind") == "lea-register":
+            if (set(decoder) != {"address_width", "displacement",
+                                 "excluded_prefixes", "kind", "opcode",
+                                 "operand_width", "prefixes", "scale_log2"}
+                    or decoder["address_width"] != 64
+                    or decoder["opcode"] != "8d"
+                    or decoder["operand_width"] != {"default": 32, "rex_w": 64}
+                    or decoder["prefixes"] != {
+                        "legacy": "reject", "rex": "optional-single",
+                    }
+                    or decoder["scale_log2"] != [0, 1, 2, 3]
+                    or decoder["displacement"] != {
+                        "mod0": "none-or-special-disp32",
+                        "mod1": "sign-extended-disp8",
+                        "mod2": "sign-extended-disp32",
+                    }
+                    or decoder["excluded_prefixes"] != {
+                        "67": "address-size-override",
+                    }
+                    or transition["operations"] != [{
+                        "base": "decoded", "destination": "decoded",
+                        "displacement": "proof-input.operand-u64",
+                        "has_base": "decoded", "has_index": "decoded",
+                        "index": "decoded", "op": "gpr.effective-address",
+                        "rip_relative": "decoded", "scale_log2": "decoded",
+                        "width": "decoded",
+                    }]):
+                fail("LEA register semantic decoder is malformed")
         else:
             fail("x86 semantic decoder kind is unsupported")
         ids.add(family["id"])
@@ -296,6 +325,66 @@ def decode_instruction(raw: bytes, families: Sequence[Mapping[str, Any]]) \
                 })
                 matches.append((family, transition))
             continue
+        if decoder["kind"] == "lea-register":
+            if len(raw) < cursor + 2 or raw[cursor] != int(decoder["opcode"], 16):
+                continue
+            modrm = raw[cursor + 1]
+            mod = modrm >> 6
+            rm = modrm & 7
+            if mod == 3:
+                continue
+            cursor += 2
+            base = 0
+            index = 0
+            has_base = True
+            has_index = False
+            rip_relative = False
+            scale_log2 = 0
+            special_disp32 = False
+            if rm == 4:
+                if cursor == len(raw):
+                    continue
+                sib = raw[cursor]
+                cursor += 1
+                scale_log2 = sib >> 6
+                index_code = (sib >> 3) & 7
+                if index_code != 4 or rex & 2:
+                    index = index_code | (((rex >> 1) & 1) << 3)
+                    has_index = True
+                else:
+                    scale_log2 = 0
+                base_code = sib & 7
+                if mod == 0 and base_code == 5:
+                    has_base = False
+                    special_disp32 = True
+                else:
+                    base = base_code | ((rex & 1) << 3)
+            elif mod == 0 and rm == 5:
+                has_base = False
+                rip_relative = True
+                special_disp32 = True
+            else:
+                base = rm | ((rex & 1) << 3)
+            displacement_size = 1 if mod == 1 else 4 if mod == 2 or special_disp32 else 0
+            if len(raw) != cursor + displacement_size:
+                continue
+            displacement = int.from_bytes(raw[cursor:], "little", signed=True) \
+                if displacement_size else 0
+            transition["operations"].append({
+                "base": base,
+                "destination": ((modrm >> 3) & 7) | (((rex >> 2) & 1) << 3),
+                "displacement": displacement,
+                "has_base": has_base,
+                "has_index": has_index,
+                "index": index,
+                "op": "gpr.effective-address",
+                "rip_relative": rip_relative,
+                "scale_log2": scale_log2,
+                "width": decoder["operand_width"]["rex_w"]
+                if rex & 8 else decoder["operand_width"]["default"],
+            })
+            matches.append((family, transition))
+            continue
         if len(raw) != cursor + 2 or raw[cursor + 1] & 0xC0 != 0xC0:
             continue
         opcode = next((item for item in decoder["opcodes"]
@@ -317,6 +406,20 @@ def decode_instruction(raw: bytes, families: Sequence[Mapping[str, Any]]) \
         matches.append((family, transition))
     if len(matches) > 1:
         fail(f"x86 encoding has multiple semantic decoders: {raw.hex()}")
+    return matches[0] if matches else None
+
+
+def excluded_instruction(raw: bytes, families: Sequence[Mapping[str, Any]]) \
+        -> tuple[Mapping[str, Any], str] | None:
+    matches = []
+    for family in families:
+        prefixes = family["decoder"].get("excluded_prefixes", {})
+        for encoded, reason in prefixes.items():
+            prefix = bytes.fromhex(encoded)
+            if raw.startswith(prefix) and decode_instruction(raw[len(prefix):], [family]):
+                matches.append((family, reason))
+    if len(matches) > 1:
+        fail(f"x86 encoding has multiple excluded semantic families: {raw.hex()}")
     return matches[0] if matches else None
 
 
@@ -379,6 +482,44 @@ def proof_transition(transition: Mapping[str, Any]) -> dict[str, Any]:
             value["encoded_value"] = "proof-input.operand-u64"
             normalized["operations"].append(value)
             continue
+        if operation.get("op") == "gpr.effective-address":
+            if (set(operation) == {"descriptor", "displacement", "op"}
+                    and operation["descriptor"] == "proof-input.operand-shape-u64"
+                    and operation["displacement"] == "proof-input.operand-u64"):
+                normalized["operations"].append(dict(operation))
+                continue
+            base = operation.get("base")
+            index = operation.get("index")
+            displacement = operation.get("displacement")
+            has_base = operation.get("has_base")
+            has_index = operation.get("has_index")
+            rip_relative = operation.get("rip_relative")
+            if (set(operation) != {"base", "destination", "displacement", "has_base",
+                                   "has_index", "index", "op", "rip_relative",
+                                   "scale_log2", "width"}
+                    or not isinstance(operation["destination"], int)
+                    or not 0 <= operation["destination"] < 16
+                    or not isinstance(has_base, bool)
+                    or not isinstance(has_index, bool)
+                    or not isinstance(rip_relative, bool)
+                    or not isinstance(base, int) or not 0 <= base < 16
+                    or not isinstance(index, int) or not 0 <= index < 16
+                    or not has_base and base != 0
+                    or not has_index and index != 0
+                    or operation["scale_log2"] not in {0, 1, 2, 3}
+                    or not has_index and operation["scale_log2"] != 0
+                    or rip_relative and (has_base or has_index)
+                    or operation["width"] not in {32, 64}
+                    or not (isinstance(displacement, int)
+                            and -(1 << 31) <= displacement < 1 << 31
+                            or displacement == "proof-input.operand-u64")):
+                fail("proof-program effective-address operation is malformed")
+            normalized["operations"].append({
+                "descriptor": "proof-input.operand-shape-u64",
+                "displacement": "proof-input.operand-u64",
+                "op": "gpr.effective-address",
+            })
+            continue
         fail("proof-program transition operation is unsupported")
     return normalized
 
@@ -393,9 +534,15 @@ def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
     operations = normalized["operations"]
     operand = next((field["offset"] for field in engine.get("state_layout", [])
                     if field.get("name") == "operand_u64"), None)
-    if any(item["op"] == "gpr.immediate" for item in operations) \
+    operand_shape = next((field["offset"] for field in engine.get("state_layout", [])
+                         if field.get("name") == "operand_shape_u64"), None)
+    if any(item["op"] in {"gpr.immediate", "gpr.effective-address"}
+           for item in operations) \
             and not isinstance(operand, int):
-        fail("proof-program semantic state lacks its immediate operand")
+        fail("proof-program semantic state lacks its staged operand")
+    if any(item["op"] == "gpr.effective-address" for item in operations) \
+            and not isinstance(operand_shape, int):
+        fail("proof-program semantic state lacks its staged shape")
 
     insns: list[dict[str, int | str]] = []
 
@@ -410,6 +557,16 @@ def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
     def jump(code: int, dst: int, src: int, label: str, imm: int = 0) -> None:
         jumps.append((len(insns), label))
         emit(code, dst, src, 0, imm)
+
+    def gpr_pointer() -> None:
+        """Turn the masked GPR number in r7 into a verifier-bounded r8."""
+        emit(0x67, 7, imm=3)
+        emit(0x07, 7, imm=16)
+        emit(0xBF, 8, 2)
+        emit(0x0F, 8, 7)
+        emit(0xBF, 7, 8)
+        emit(0x07, 7, imm=8)
+        jump(0x2D, 7, 3, "exit")
 
     emit(0xB7, 0, imm=0)                 # fail action
     emit(0x61, 2, 1, 0)                 # data
@@ -426,19 +583,72 @@ def proof_program(transition: Mapping[str, Any], engine: Mapping[str, Any],
     jump(0x15, 7, 0, "apply", 0)       # lower canonical half
     jump(0x55, 7, 0, "exit", 0x1FFFF)  # upper canonical half
     labels["apply"] = len(insns)
-    for operation in operations:
-        destination = 16 + operation["destination"] * 8
+    for operation_index, operation in enumerate(operations):
+        destination = 16 + operation.get("destination", 0) * 8
         if operation["op"] == "gpr.copy":
             emit(0x79, 5, 2, 16 + operation["source"] * 8)
             if operation["width"] == 32:
                 emit(0xBC, 5, 5)        # ALU32 MOV zero-extends
-        else:
+        elif operation["op"] == "gpr.immediate":
             emit(0x79, 5, 2, operand)   # exact encoded immediate input
             if operation["extension"] == "zero":
                 emit(0xBC, 5, 5)
             elif operation["extension"] == "sign":
                 emit(0x67, 5, imm=32)   # LSH64/ARSH64 sign extension
                 emit(0xC7, 5, imm=32)
+        else:
+            prefix = f"ea{operation_index}"
+            emit(0x79, 9, 2, operand_shape)
+            emit(0xBF, 8, 9)
+            emit(0x77, 8, imm=18)
+            jump(0x55, 8, 0, "exit", 0)  # descriptor reserved bits
+            jump(0x45, 9, 0, f"{prefix}_rip", 1 << 16)
+            jump(0x45, 9, 0, f"{prefix}_base", 1 << 14)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0xF0)
+            jump(0x55, 7, 0, "exit", 0)
+            emit(0xB7, 5, imm=0)
+            jump(0x05, 0, 0, f"{prefix}_after_base")
+            labels[f"{prefix}_base"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x77, 7, imm=4)
+            emit(0x57, 7, imm=0xF)
+            gpr_pointer()
+            emit(0x79, 5, 8, 0)
+            jump(0x05, 0, 0, f"{prefix}_after_base")
+            labels[f"{prefix}_rip"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0xF0 | (1 << 14) | (1 << 15))
+            jump(0x55, 7, 0, "exit", 0)
+            emit(0xBF, 5, 6)            # RIP-relative base is next RIP
+            labels[f"{prefix}_after_base"] = len(insns)
+            jump(0x45, 9, 0, f"{prefix}_index", 1 << 15)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0x3F00)
+            jump(0x55, 7, 0, "exit", 0)
+            jump(0x05, 0, 0, f"{prefix}_after_index")
+            labels[f"{prefix}_index"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x77, 7, imm=8)
+            emit(0x57, 7, imm=0xF)
+            gpr_pointer()
+            emit(0x79, 7, 8, 0)
+            emit(0xBF, 8, 9)
+            emit(0x77, 8, imm=12)
+            emit(0x57, 8, imm=3)
+            emit(0x6F, 7, 8)
+            emit(0x0F, 5, 7)
+            labels[f"{prefix}_after_index"] = len(insns)
+            emit(0x79, 8, 2, operand)
+            emit(0x0F, 5, 8)            # sign-extended displacement as staged u64
+            jump(0x45, 9, 0, f"{prefix}_width64", 1 << 17)
+            emit(0xBC, 5, 5)            # LEA r32 zero-extends
+            labels[f"{prefix}_width64"] = len(insns)
+            emit(0xBF, 7, 9)
+            emit(0x57, 7, imm=0xF)
+            gpr_pointer()
+            emit(0x7B, 8, 5, 0)
+            continue
         emit(0x7B, 2, 5, destination)
     emit(0x7B, 2, 6, 0)                 # commit RIP after checks/effects
     emit(0xB7, 0, imm=2)                # XDP_PASS
@@ -467,10 +677,17 @@ def effect_wire(operation: Mapping[str, Any]) -> bytes:
         return struct.pack("<BBBBBBHQ", EFFECT_GPR_COPY,
                            operation["destination"], operation["source"],
                            operation["width"], 0, 0, 0, 0)
-    return struct.pack("<BBBBBBHQ", EFFECT_GPR_IMMEDIATE,
-                       operation["destination"], 0, operation["width"],
-                       operation["encoded_width"], EXTENSIONS[operation["extension"]],
-                       0, operation["encoded_value"])
+    if operation["op"] == "gpr.immediate":
+        return struct.pack("<BBBBBBHQ", EFFECT_GPR_IMMEDIATE,
+                           operation["destination"], 0, operation["width"],
+                           operation["encoded_width"], EXTENSIONS[operation["extension"]],
+                           0, operation["encoded_value"])
+    flags = int(operation["has_base"]) | int(operation["has_index"]) << 1 | \
+        int(operation["rip_relative"]) << 2
+    return struct.pack("<BBBBBBHQ", EFFECT_GPR_EFFECTIVE_ADDRESS,
+                       operation["destination"], operation["base"], operation["width"],
+                       operation["index"], operation["scale_log2"], flags,
+                       operation["displacement"] & 0xFFFFFFFFFFFFFFFF)
 
 
 def instance_binding(family: str, raw: bytes, transition: Mapping[str, Any],
@@ -799,9 +1016,10 @@ def collect(args: argparse.Namespace) -> tuple[
     family_coverage = {
         family["id"]: {
             "excluded": {
-                "dual-use-writable-executable-state": {
-                    "bytes": 0, "instructions": 0,
-                },
+                reason: {"bytes": 0, "instructions": 0}
+                for reason in sorted({"dual-use-writable-executable-state",
+                                      *family["decoder"].get(
+                                          "excluded_prefixes", {}).values()})
             },
             "family": family["id"],
             "lifted": {"bytes": 0, "instructions": 0},
@@ -832,6 +1050,13 @@ def collect(args: argparse.Namespace) -> tuple[
                 if kind != "instruction":
                     continue
                 if value[0] in decoded_sections:
+                    excluded_match = excluded_instruction(
+                        value[2], semantic_value["families"])
+                    if excluded_match is not None:
+                        excluded = family_coverage[excluded_match[0]["id"]]["excluded"][
+                            excluded_match[1]]
+                        excluded["bytes"] += len(value[2])
+                        excluded["instructions"] += 1
                     yield value
                     continue
                 if value[0] in dual_use_sections:
@@ -1198,6 +1423,10 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
         f'#define EBPFOS_BULK_ENCODING_SET_SHA256 "{encoding_set}"',
         "#define EBPFOS_BULK_EFFECT_GPR_COPY 1u",
         "#define EBPFOS_BULK_EFFECT_GPR_IMMEDIATE 2u",
+        "#define EBPFOS_BULK_EFFECT_GPR_EFFECTIVE_ADDRESS 3u",
+        "#define EBPFOS_BULK_EA_HAS_BASE 1u",
+        "#define EBPFOS_BULK_EA_HAS_INDEX 2u",
+        "#define EBPFOS_BULK_EA_RIP_RELATIVE 4u",
         "#define EBPFOS_BULK_EXTENSION_IDENTITY 1u",
         "#define EBPFOS_BULK_EXTENSION_SIGN 2u",
         "#define EBPFOS_BULK_EXTENSION_ZERO 3u",
@@ -1209,6 +1438,7 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
         "const char *sha256; const char *binding_sha256; const uint8_t *bytes; "
         "size_t size; size_t program_index; const struct ebpfos_bulk_effect *effects; "
         "size_t effect_count; };",
+        "struct ebpfos_bulk_family { const char *name; size_t programs, encodings; };",
     ]
     transitions: dict[bytes, int] = {}
 
@@ -1229,13 +1459,23 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
                                   "0u, 0u, 0u, UINT64_C(0) }," %
                                   (operation["destination"], operation["source"],
                                    operation["width"]))
-                else:
+                elif operation["op"] == "gpr.immediate":
                     output.append("\t{ EBPFOS_BULK_EFFECT_GPR_IMMEDIATE, %du, 0u, %du, "
                                   "%du, EBPFOS_BULK_EXTENSION_%s, 0u, UINT64_C(%u) }," %
                                   (operation["destination"], operation["width"],
                                    operation["encoded_width"],
                                    operation["extension"].upper(),
                                    operation["encoded_value"]))
+                else:
+                    flags = int(operation["has_base"]) | \
+                        int(operation["has_index"]) << 1 | \
+                        int(operation["rip_relative"]) << 2
+                    output.append(
+                        "\t{ EBPFOS_BULK_EFFECT_GPR_EFFECTIVE_ADDRESS, %du, %du, %du, "
+                        "%du, %du, %du, UINT64_C(%u) }," %
+                        (operation["destination"], operation["base"], operation["width"],
+                         operation["index"], operation["scale_log2"], flags,
+                         operation["displacement"] & 0xFFFFFFFFFFFFFFFF))
             output.append("};")
         return f"ebpfos_bulk_effects_{index}", len(operations)
 
@@ -1270,10 +1510,21 @@ def header_bytes(programs: Sequence[Mapping[str, Any]],
                        program_indexes[encoding["program_id"]], effect_name, effect_count))
     output.extend([
         "};",
+        "static const struct ebpfos_bulk_family ebpfos_bulk_families[] = {",
+    ])
+    for family in sorted({item["family"] for item in encodings}):
+        family_encodings = [item for item in encodings if item["family"] == family]
+        family_programs = {item["program_id"] for item in family_encodings}
+        output.append(f'\t{{ "{family}", {len(family_programs)}u, '
+                      f'{len(family_encodings)}u }},')
+    output.extend([
+        "};",
         "#define EBPFOS_BULK_PROGRAM_COUNT "
         "(sizeof(ebpfos_bulk_programs) / sizeof(ebpfos_bulk_programs[0]))",
         "#define EBPFOS_BULK_ENCODING_COUNT "
         "(sizeof(ebpfos_bulk_encodings) / sizeof(ebpfos_bulk_encodings[0]))",
+        "#define EBPFOS_BULK_FAMILY_COUNT "
+        "(sizeof(ebpfos_bulk_families) / sizeof(ebpfos_bulk_families[0]))",
         "#endif",
         "",
     ])
@@ -1359,13 +1610,14 @@ def main(argv: Sequence[str] | None = None) -> int:
           f"bytes={counts['executable_bytes']} proved=0 "
           f"required={counts['page_proofs_required']} execution_proof_complete=0")
     for family in value["family_coverage"]:
-        excluded = family["excluded"]["dual-use-writable-executable-state"]
         lifted = family["lifted"]
+        excluded = ",".join(
+            f"{reason}:{counts['instructions']}/{counts['bytes']}"
+            for reason, counts in family["excluded"].items())
         print("WHOLE_IMAGE_FAMILY_COVERAGE "
               f"family={family['family']} lifted_instructions={lifted['instructions']} "
               f"lifted_bytes={lifted['bytes']} "
-              f"dual_use_wax_instructions={excluded['instructions']} "
-              f"dual_use_wax_bytes={excluded['bytes']}")
+              f"excluded={excluded}")
     return 0
 
 

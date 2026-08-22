@@ -32,6 +32,7 @@ struct semantic_state {
 	uint8_t memory_sha256[32];
 	uint8_t control_sha256[32];
 	uint64_t operand_u64;
+	uint64_t operand_shape_u64;
 };
 
 _Static_assert(sizeof(struct semantic_state) == EBPFOS_BULK_STATE_SIZE,
@@ -121,11 +122,10 @@ static int binding_matches(const struct ebpfos_bulk_encoding *encoding)
 		const struct ebpfos_bulk_effect *effect = &encoding->effects[index];
 		uint8_t fields[8] = {
 			effect->kind, effect->destination, effect->source, effect->width,
-			effect->encoded_width, effect->extension, 0, 0,
+			effect->encoded_width, effect->extension,
+			effect->reserved, effect->reserved >> 8,
 		};
 
-		if (effect->reserved)
-			return 0;
 		ebpfos_sha256_update(&hash, fields, sizeof(fields));
 		hash_u64(&hash, effect->value);
 	}
@@ -214,13 +214,13 @@ static int apply_state_effects(struct semantic_state *state,
 		uint64_t value;
 
 		if (effect->destination >= 16 ||
-		    (effect->width != 32 && effect->width != 64) || effect->reserved) {
+		    (effect->width != 32 && effect->width != 64)) {
 			errno = EPROTONOSUPPORT;
 			return -1;
 		}
 		if (effect->kind == EBPFOS_BULK_EFFECT_GPR_COPY) {
 			if (effect->source >= 16 || effect->encoded_width ||
-			    effect->extension || effect->value) {
+			    effect->extension || effect->reserved || effect->value) {
 				errno = EPROTONOSUPPORT;
 				return -1;
 			}
@@ -228,7 +228,7 @@ static int apply_state_effects(struct semantic_state *state,
 			if (effect->width == 32)
 				value = (uint32_t)value;
 		} else if (effect->kind == EBPFOS_BULK_EFFECT_GPR_IMMEDIATE) {
-			if (effect->source ||
+			if (effect->source || effect->reserved ||
 			    (effect->encoded_width == 32 && effect->value >> 32)) {
 				errno = EPROTONOSUPPORT;
 				return -1;
@@ -252,6 +252,30 @@ static int apply_state_effects(struct semantic_state *state,
 			default:
 				goto unsupported;
 			}
+		} else if (effect->kind == EBPFOS_BULK_EFFECT_GPR_EFFECTIVE_ADDRESS) {
+			unsigned int flags = effect->reserved;
+
+			if (flags & ~(EBPFOS_BULK_EA_HAS_BASE |
+				      EBPFOS_BULK_EA_HAS_INDEX |
+				      EBPFOS_BULK_EA_RIP_RELATIVE) ||
+			    effect->source >= 16 || effect->encoded_width >= 16 ||
+			    effect->extension > 3 ||
+			    (!(flags & EBPFOS_BULK_EA_HAS_BASE) && effect->source) ||
+			    (!(flags & EBPFOS_BULK_EA_HAS_INDEX) &&
+			     (effect->encoded_width || effect->extension)) ||
+			    ((flags & EBPFOS_BULK_EA_RIP_RELATIVE) &&
+			     (flags & (EBPFOS_BULK_EA_HAS_BASE |
+				       EBPFOS_BULK_EA_HAS_INDEX))))
+				goto unsupported;
+			value = effect->value;
+			if (flags & EBPFOS_BULK_EA_RIP_RELATIVE)
+				value += state->rip;
+			else if (flags & EBPFOS_BULK_EA_HAS_BASE)
+				value += state->gpr[effect->source];
+			if (flags & EBPFOS_BULK_EA_HAS_INDEX)
+				value += state->gpr[effect->encoded_width] << effect->extension;
+			if (effect->width == 32)
+				value = (uint32_t)value;
 		} else {
 unsupported:
 			errno = EPROTONOSUPPORT;
@@ -262,11 +286,24 @@ unsupported:
 	return 0;
 }
 
+static uint64_t effective_address_shape(const struct ebpfos_bulk_effect *effect)
+{
+	return effect->destination | (uint64_t)effect->source << 4 |
+	       (uint64_t)effect->encoded_width << 8 |
+	       (uint64_t)effect->extension << 12 |
+	       (uint64_t)!!(effect->reserved & EBPFOS_BULK_EA_HAS_BASE) << 14 |
+	       (uint64_t)!!(effect->reserved & EBPFOS_BULK_EA_HAS_INDEX) << 15 |
+	       (uint64_t)!!(effect->reserved & EBPFOS_BULK_EA_RIP_RELATIVE) << 16 |
+	       (uint64_t)(effect->width == 64) << 17;
+}
+
 static int run_program(int fd, const struct ebpfos_bulk_program *program,
-		       const struct ebpfos_bulk_encoding *encoding)
+		       const struct ebpfos_bulk_encoding *encoding,
+		       bool test_effective_address_rejections)
 {
 	struct semantic_state input = { 0 };
 	struct semantic_state expected;
+	bool effective_address = false;
 	unsigned int index;
 
 	input.rip = 0xffffffff81000000ULL + ((uint64_t)program->advance << 12);
@@ -278,13 +315,26 @@ static int run_program(int fd, const struct ebpfos_bulk_program *program,
 		input.control_sha256[index] = (uint8_t)(0x5aU ^ index);
 	}
 	for (index = 0; index < encoding->effect_count; index++) {
-		if (encoding->effects[index].kind == EBPFOS_BULK_EFFECT_GPR_IMMEDIATE) {
+		if (encoding->effects[index].kind == EBPFOS_BULK_EFFECT_GPR_IMMEDIATE ||
+		    encoding->effects[index].kind ==
+		    EBPFOS_BULK_EFFECT_GPR_EFFECTIVE_ADDRESS) {
 			if (input.operand_u64 &&
 			    input.operand_u64 != encoding->effects[index].value) {
 				errno = EPROTONOSUPPORT;
 				return -1;
 			}
 			input.operand_u64 = encoding->effects[index].value;
+		}
+		if (encoding->effects[index].kind ==
+		    EBPFOS_BULK_EFFECT_GPR_EFFECTIVE_ADDRESS) {
+			uint64_t shape = effective_address_shape(&encoding->effects[index]);
+
+			if (input.operand_shape_u64 && input.operand_shape_u64 != shape) {
+				errno = EPROTONOSUPPORT;
+				return -1;
+			}
+			input.operand_shape_u64 = shape;
+			effective_address = true;
 		}
 	}
 	expected = input;
@@ -293,6 +343,27 @@ static int run_program(int fd, const struct ebpfos_bulk_program *program,
 		return -1;
 	if (test_state(fd, &input, &expected, XDP_PASS))
 		return -1;
+	if (effective_address && test_effective_address_rejections) {
+		struct semantic_state forged = input;
+
+		/* RIP relative cannot carry a base register nibble. */
+		forged.operand_shape_u64 =
+			(input.operand_shape_u64 & (UINT64_C(0xf) | UINT64_C(1) << 17)) |
+			(UINT64_C(1) << 16) | (UINT64_C(1) << 4);
+		if (test_state(fd, &forged, &forged, XDP_ABORTED))
+			return -1;
+		/* An absent index cannot carry an index register or scale. */
+		forged.operand_shape_u64 =
+			(input.operand_shape_u64 & (UINT64_C(0xf) | UINT64_C(1) << 17)) |
+			(UINT64_C(1) << 8) | (UINT64_C(1) << 12);
+		if (test_state(fd, &forged, &forged, XDP_ABORTED))
+			return -1;
+		/* No descriptor bit at or above bit 18 is assigned. */
+		forged = input;
+		forged.operand_shape_u64 |= UINT64_C(1) << 63;
+		if (test_state(fd, &forged, &forged, XDP_ABORTED))
+			return -1;
+	}
 	input.rip = UINT64_MAX - program->advance + 1;
 	expected = input;
 	if (test_state(fd, &input, &expected, XDP_ABORTED))
@@ -495,11 +566,12 @@ static int execute_native(struct native_runner *runner,
 	for (size_t index = 0; index < encoding->effect_count; index++) {
 		const struct ebpfos_bulk_effect *effect = &encoding->effects[index];
 		uint64_t value;
-
 		struct semantic_state semantic = { 0 };
+		size_t gpr;
 
-		if (effect->source < 16)
-			semantic.gpr[effect->source] = get_gpr(&expected, effect->source);
+		semantic.rip = expected.rip + encoding->size;
+		for (gpr = 0; gpr < 16; gpr++)
+			semantic.gpr[gpr] = get_gpr(&expected, gpr);
 		if (apply_state_effects(&semantic, effect, 1))
 			return -1;
 		value = semantic.gpr[effect->destination];
@@ -580,18 +652,14 @@ static int fail(const char *phase)
 int main(void)
 {
 	struct native_runner runner;
-	bool *immediate_programs;
 	uint32_t *ids;
 	unsigned int stale_before;
-	size_t immediate_encodings = 0, immediate_program_count = 0;
-	size_t index, encoding_index;
+	size_t ea_rejection_programs = 0, index, encoding_index;
 
 	if (!EBPFOS_BULK_PROGRAM_COUNT || !EBPFOS_BULK_ENCODING_COUNT)
 		return fail("empty-batch");
 	ids = calloc(EBPFOS_BULK_PROGRAM_COUNT, sizeof(*ids));
-	immediate_programs = calloc(EBPFOS_BULK_PROGRAM_COUNT,
-				    sizeof(*immediate_programs));
-	if (!ids || !immediate_programs)
+	if (!ids)
 		return fail("ids");
 	for (index = 0; index < EBPFOS_BULK_ENCODING_COUNT; index++) {
 		if (!matches(ebpfos_bulk_encodings[index].bytes,
@@ -599,16 +667,10 @@ int main(void)
 			     ebpfos_bulk_encodings[index].sha256) ||
 		    !binding_matches(&ebpfos_bulk_encodings[index]))
 			return fail("instance-binding");
-		if (!strcmp(ebpfos_bulk_encodings[index].family,
-			    "x86.mov-immediate-gpr")) {
-			immediate_encodings++;
-			immediate_programs[ebpfos_bulk_encodings[index].program_index] = true;
-		}
 	}
-	for (index = 0; index < EBPFOS_BULK_PROGRAM_COUNT; index++)
-		immediate_program_count += immediate_programs[index];
 	for (index = 0; index < EBPFOS_BULK_PROGRAM_COUNT; index++) {
 		const struct ebpfos_bulk_program *program = &ebpfos_bulk_programs[index];
+		bool effective_address_rejections_tested = false;
 		char log_sha[65];
 		int fd;
 
@@ -623,10 +685,22 @@ int main(void)
 			const struct ebpfos_bulk_encoding *encoding =
 				&ebpfos_bulk_encodings[encoding_index];
 
-			if (encoding->program_index == index &&
-			    run_program(fd, program, encoding))
-				return fail("verifier-or-differential");
+			if (encoding->program_index == index) {
+				bool effective_address = false;
+
+				for (size_t effect = 0; effect < encoding->effect_count;
+				     effect++)
+					effective_address |= encoding->effects[effect].kind ==
+						EBPFOS_BULK_EFFECT_GPR_EFFECTIVE_ADDRESS;
+				if (run_program(fd, program, encoding,
+						effective_address &&
+						!effective_address_rejections_tested))
+					return fail("verifier-or-differential");
+				effective_address_rejections_tested |= effective_address;
+			}
 		}
+		if (effective_address_rejections_tested)
+			ea_rejection_programs++;
 		printf("EBPFOS_BULK_PROOF_PROGRAM stable_id=%s bpf_id=%u advance=%u proof_sha256=%s verifier_log_sha256=sha256:%s simulator_state_transition=EXACT preconditions=ENFORCED\n",
 		       program->id, ids[index], program->advance,
 		       program->sha256, log_sha);
@@ -674,6 +748,8 @@ int main(void)
 	}
 	printf("EBPFOS_BULK_PROOF_STALE_PASS load_delta=0 expected_program_set=%s\n",
 	       EBPFOS_BULK_PROGRAM_SET_SHA256);
+	printf("EBPFOS_BULK_EA_FORGED_PASS programs=%zu cases=%zu rip_base_nibble=XDP_ABORTED no_index_shape=XDP_ABORTED reserved_high=XDP_ABORTED\n",
+	       ea_rejection_programs, ea_rejection_programs * 3);
 	printf("EBPFOS_BULK_PROOF_PASS programs=%zu admitted=%zu encodings=%zu native_executed=%zu simulator_state_exact=%zu retired=%zu program_set=%s encoding_set=%s page_claim=NOT_MADE\n",
 	       (size_t)EBPFOS_BULK_PROGRAM_COUNT,
 	       (size_t)EBPFOS_BULK_PROGRAM_COUNT,
@@ -683,9 +759,13 @@ int main(void)
 	       (size_t)EBPFOS_BULK_PROGRAM_COUNT,
 	       EBPFOS_BULK_PROGRAM_SET_SHA256,
 	       EBPFOS_BULK_ENCODING_SET_SHA256);
-	printf("EBPFOS_BULK_IMMEDIATE_FAMILY_PASS family=x86.mov-immediate-gpr programs=%zu encodings=%zu simulator_state_exact=%zu native_executed=%zu\n",
-	       immediate_program_count, immediate_encodings,
-	       immediate_encodings, immediate_encodings);
+	for (index = 0; index < EBPFOS_BULK_FAMILY_COUNT; index++)
+		printf("EBPFOS_BULK_FAMILY_PASS family=%s programs=%zu encodings=%zu simulator_state_exact=%zu native_executed=%zu\n",
+		       ebpfos_bulk_families[index].name,
+		       ebpfos_bulk_families[index].programs,
+		       ebpfos_bulk_families[index].encodings,
+		       ebpfos_bulk_families[index].encodings,
+		       ebpfos_bulk_families[index].encodings);
 	printf("EBPFOS_BULK_PROOF_NATIVE_PASS gpr_state_exact=%zu rflags=%zu rip_fallthrough=%zu memory_guard=%zu control_effect=DECLARED_NONE rflags_ptrace_mask=TF,RF control_state=SEGMENTS_BASES_ORIG_RAX_PRESERVED\n",
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
 	       (size_t)EBPFOS_BULK_ENCODING_COUNT,
@@ -703,6 +783,5 @@ int main(void)
 	fflush(stdout);
 	(void)tcdrain(STDOUT_FILENO);
 	free(ids);
-	free(immediate_programs);
 	return 0;
 }
