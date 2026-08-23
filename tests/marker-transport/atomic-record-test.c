@@ -22,42 +22,58 @@ ssize_t __wrap_write(int fd, const void *buffer, size_t size)
 	return syscall(SYS_write, fd, buffer, size);
 }
 
-int main(void)
+static int check_marker(const char *marker)
 {
-	static const char marker[] =
-		"EBPFOS_SPLIT_PAIR_PUBLISH_PASS implementation=5 "
-		"reader=7 writer=8 epoch=3\n";
-	char expected[sizeof(noise) + sizeof(marker)];
-	char observed[sizeof(expected)] = {};
+	char expected[512];
+	char observed[512] = {};
+	size_t marker_size = strlen(marker);
 	size_t offset = 0;
+	unsigned int writes_before = wrapped_writes;
 	int pipe_fd[2];
 
 	if (pipe(pipe_fd))
 		return 1;
-	if (ebpfos_write_atomic_record(pipe_fd[1], marker,
-				       sizeof(marker) - 1))
+	if (sizeof(noise) - 1 + marker_size > sizeof(expected))
 		return 2;
-	if (close(pipe_fd[1]))
+	if (ebpfos_write_atomic_record(pipe_fd[1], marker, marker_size))
 		return 3;
+	if (close(pipe_fd[1]))
+		return 4;
 	while (offset < sizeof(observed)) {
 		ssize_t size = syscall(SYS_read, pipe_fd[0], observed + offset,
 				       sizeof(observed) - offset);
 
 		if (size < 0)
-			return 4;
+			return 5;
 		if (!size)
 			break;
 		offset += (size_t)size;
 	}
 	if (close(pipe_fd[0]))
-		return 5;
-	memcpy(expected, noise, sizeof(noise) - 1);
-	memcpy(expected + sizeof(noise) - 1, marker, sizeof(marker) - 1);
-	if (wrapped_writes != 1 ||
-	    offset != sizeof(noise) + sizeof(marker) - 2 ||
-	    memcmp(observed, expected, offset))
 		return 6;
-	puts("EBPFOS_MARKER_TRANSPORT_PASS writes=1 injected_records=1 "
-	     "marker=INTACT");
+	memcpy(expected, noise, sizeof(noise) - 1);
+	memcpy(expected + sizeof(noise) - 1, marker, marker_size);
+	if (wrapped_writes != writes_before + 1 ||
+	    offset != sizeof(noise) - 1 + marker_size ||
+	    memcmp(observed, expected, offset))
+		return 7;
+	return 0;
+}
+
+int main(void)
+{
+	static const char split_marker[] =
+		"EBPFOS_SPLIT_PAIR_PUBLISH_PASS implementation=5 "
+		"reader=7 writer=8 epoch=3\n";
+	static const char executor_boundary[] =
+		"EBPFOS_EXECUTOR_ROOT_BOUNDARY roles_closed=0 "
+		"hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE "
+		"admission=SIGNED portal_context=SLEEPABLE_ONLY "
+		"atomic_irq_coverage=NOT_MADE\n";
+
+	if (check_marker(split_marker) || check_marker(executor_boundary))
+		return 1;
+	printf("EBPFOS_MARKER_TRANSPORT_PASS writes=%u injected_records=%u "
+	       "markers=INTACT\n", wrapped_writes, wrapped_writes);
 	return 0;
 }

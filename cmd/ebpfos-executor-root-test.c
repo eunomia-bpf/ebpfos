@@ -2770,9 +2770,11 @@ int main(int argc, char **argv)
 	    !id_alive(rotation_target[1].prog_id, 1) ||
 	    !id_alive(rotation_target[1].map_id, 0))
 		failures++;
-	if (!failures)
-		puts("EBPFOS_EXECUTOR_ROOT_LIFETIME_PASS old=RETIRED active=HELD_BY_ROOT");
-	puts("EBPFOS_EXECUTOR_ROOT_BOUNDARY roles_closed=0 hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE admission=SIGNED portal_context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE");
+	if (!failures &&
+	    emit_atomic_marker("EBPFOS_EXECUTOR_ROOT_LIFETIME_PASS old=RETIRED active=HELD_BY_ROOT\n"))
+		failures++;
+	if (emit_atomic_marker("EBPFOS_EXECUTOR_ROOT_BOUNDARY roles_closed=0 hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE admission=SIGNED portal_context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE\n"))
+		failures++;
 
 	meta_close(&wrong_abi_meta);
 	meta_close(&wrong_context_meta);

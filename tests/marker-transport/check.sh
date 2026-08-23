@@ -21,4 +21,9 @@ if grep -Eq 'printf\("EBPFOS_COMPONENT_CALL_PROFILE_PASS' \
 	echo "critical component-call marker still uses non-record stdio" >&2
 	exit 1
 fi
+if grep -Eq '(puts|printf)\("EBPFOS_EXECUTOR_ROOT_(LIFETIME|BOUNDARY)' \
+	"$ROOT/cmd/ebpfos-executor-root-test.c"; then
+	echo "critical executor-root lifetime/boundary marker still uses stdio" >&2
+	exit 1
+fi
 echo "EBPFOS_MARKER_SOURCE_PASS critical_records=ATOMIC"
