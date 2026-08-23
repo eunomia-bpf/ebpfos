@@ -251,13 +251,9 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		maps/component-caller.manifest.bin \
 		hardware-root-component.bpf.o hardware-roots.json \
 		koperation-operations.json \
-		descriptors/hardware-root-provider.descriptor.bin \
-		descriptors/hardware-root-successor-provider.descriptor.bin \
 		descriptors/hardware-root-publisher.descriptor.bin \
 		descriptors/hardware-root-successor-publisher.descriptor.bin \
 		descriptors/hardware-root-caller.descriptor.bin \
-		signatures/hardware-root-provider.p7s \
-		signatures/hardware-root-successor-provider.p7s \
 		signatures/hardware-root-publisher.p7s \
 		signatures/hardware-root-successor-publisher.p7s \
 		signatures/hardware-root-caller.p7s \
@@ -269,6 +265,24 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 			exit 2
 		fi
 	done
+	hardware_descriptors=0
+	for descriptor in "$EXECUTOR_ROOT_PACKAGE"/descriptors/hardware-root-provider-*.descriptor.bin; do
+		[ -f "$descriptor" ] || continue
+		name=$(basename "$descriptor" .descriptor.bin)
+		if [ ! -f "$EXECUTOR_ROOT_PACKAGE/descriptors/$name.signing-payload.bin" ] ||
+		   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/$name.p7s" ] ||
+		   [ ! -f "$EXECUTOR_ROOT_PACKAGE/descriptors/hardware-root-successor-provider-${name##*-}.descriptor.bin" ] ||
+		   [ ! -f "$EXECUTOR_ROOT_PACKAGE/descriptors/hardware-root-successor-provider-${name##*-}.signing-payload.bin" ] ||
+		   [ ! -f "$EXECUTOR_ROOT_PACKAGE/signatures/hardware-root-successor-provider-${name##*-}.p7s" ]; then
+			echo "incomplete signed hardware role: $name" >&2
+			exit 2
+		fi
+		hardware_descriptors=$((hardware_descriptors + 1))
+	done
+	[ "$hardware_descriptors" -gt 0 ] || {
+		echo "signed hardware role set is empty" >&2
+		exit 2
+	}
 	if find "$EXECUTOR_ROOT_PACKAGE" -type l -print -quit | grep -q . ||
 	   grep -R -a -l -- 'PRIVATE KEY' "$EXECUTOR_ROOT_PACKAGE" 2>/dev/null |
 		grep -q .; then

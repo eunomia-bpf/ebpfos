@@ -37,6 +37,26 @@ python3 "$root/tools/component-gen/hardware_root_gen.py" \
 	--table "$root/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
 	--koperation-spec "$root/kernel/kernel/ebpfos/koperation-operations.json" \
 	--output "$temporary/hardware-root.bpf.s"
+python3 - "$root" "$temporary/hardware-root.bpf.s" <<'PY'
+import json
+import pathlib
+import sys
+
+root = pathlib.Path(sys.argv[1])
+assembly = pathlib.Path(sys.argv[2]).read_text()
+table = json.loads((root / "contracts/platform/x86_64-kvm-virtio.hardware-roots.json").read_bytes())
+roles = [item for item in table["roles"]
+         if item["status"] == "transaction-mechanism-executable"]
+for index, role in enumerate(roles):
+    source = role["operation"]["input_register"]
+    context = next(register for register in (6, 7, 9) if register != source)
+    section = assembly.split(f"ebpfos_hardware_root_component_{index}:\n", 1)[1]
+    if f"\tr{context} = r1\n\tr{source} = *(u64 *)(r{context} + 40)\n" not in section:
+        raise SystemExit("hardware-root context/input register allocation drift")
+    if f"\t*(u64 *)(r{context} + 176) = r8\n" not in section:
+        raise SystemExit("hardware-root context register was not preserved")
+print("HARDWARE_ROOT_REGISTER_ALLOCATION_PASS roles=%u" % len(roles))
+PY
 llvm-mc -triple=bpfel -filetype=obj \
 	-o "$temporary/hardware-root.bpf.o" "$temporary/hardware-root.bpf.s"
 if cmp -s "$temporary/executor-portal-test-provider-v1.bpf.o" \
@@ -104,17 +124,24 @@ for variant in (1, 2):
     if struct.unpack_from("<Q", target, version_offset)[0] != \
             struct.unpack_from("<Q", source, version_offset)[0] + 1:
         raise SystemExit("component successor version is not monotonic")
-source = (bundle / "descriptors/hardware-root-provider.descriptor.bin").read_bytes()
-target = (bundle / "descriptors/hardware-root-successor-provider.descriptor.bin").read_bytes()
-predecessor = bytes.fromhex(admission_wire.content_digest(source)[7:])
-offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
-if target[offset:offset + 32] != predecessor:
-    raise SystemExit("hardware-root successor predecessor identity mismatch")
-for name in stable:
-    offset = admission_wire.DESCRIPTOR_OFFSETS[name]
-    size = 32 if name.endswith("sha256") else (4 if name == "context_size" else 8)
-    if source[offset:offset + size] != target[offset:offset + size]:
-        raise SystemExit(f"hardware-root successor contract drift: {name}")
+hardware = sorted((bundle / "descriptors").glob(
+    "hardware-root-provider-*.descriptor.bin"))
+if len(hardware) != 2:
+    raise SystemExit("hardware-root generated role cardinality mismatch")
+for source_path in hardware:
+    index = source_path.stem.removeprefix("hardware-root-provider-").removesuffix(".descriptor")
+    target_path = bundle / "descriptors" / f"hardware-root-successor-provider-{index}.descriptor.bin"
+    source = source_path.read_bytes()
+    target = target_path.read_bytes()
+    predecessor = bytes.fromhex(admission_wire.content_digest(source)[7:])
+    offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
+    if target[offset:offset + 32] != predecessor:
+        raise SystemExit("hardware-root successor predecessor identity mismatch")
+    for name in stable:
+        offset = admission_wire.DESCRIPTOR_OFFSETS[name]
+        size = 32 if name.endswith("sha256") else (4 if name == "context_size" else 8)
+        if source[offset:offset + size] != target[offset:offset + size]:
+            raise SystemExit(f"hardware-root successor contract drift: {name}")
 for name in ("component-publisher", "component-successor-publisher"):
     manifest = (bundle / f"maps/{name}.manifest.bin").read_bytes()
     if struct.unpack_from("<Q", manifest, 16)[0] != 0:

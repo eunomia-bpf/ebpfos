@@ -337,25 +337,45 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
         lines.extend((
             '#define EBPFOS_HARDWARE_ROOT_PROVIDER_OBJECT "%s"' %
             hardware["object"],
-            '#define EBPFOS_HARDWARE_ROOT_PROVIDER_SECTION "%s"' %
-            hardware["section"],
             '#define EBPFOS_HARDWARE_ROOT_KOP_BTF_ID %uU' %
             hardware["kfunc_btf_id"],
-            '#define EBPFOS_HARDWARE_ROOT_ROLE 0x%016xULL' %
-            hardware["role_type"],
-            '#define EBPFOS_HARDWARE_ROOT_METHOD 0x%08xULL' %
-            hardware["method_id"],
-            '#define EBPFOS_HARDWARE_ROOT_CAPABILITY 0x%016xULL' %
-            hardware["capability_mask"],
-            '#define EBPFOS_HARDWARE_ROOT_EFFECT 0x%016xULL' %
-            hardware["effect_mask"],
-            '#define EBPFOS_HARDWARE_ROOT_SEMANTIC_SHA256 "%s"' %
-            hardware["semantic_sha256"].hex(),
-            '#define EBPFOS_HARDWARE_ROOT_SEMANTIC_SET_SHA256 "%s"' %
-            hardware["semantic_set_sha256"].hex(),
-            '#define EBPFOS_HARDWARE_ROOT_LOAD_IMAGE_SHA256 "%s"' %
-            hardware["load_image_sha256"],
+            '#define EBPFOS_HARDWARE_ROOT_ROLE_COUNT %uU' %
+            len(hardware["roles"]),
+            'struct ebpfos_hardware_root_runtime_role {',
+            '\tconst char *section;',
+            '\tconst char *semantic_sha256;',
+            '\tconst char *semantic_set_sha256;',
+            '\tconst char *load_image_sha256;',
+            '\t__u64 role_type;',
+            '\t__u64 method_id;',
+            '\t__u64 capability_mask;',
+            '\t__u64 effect_mask;',
+            '\t__u32 expected_cr3_reads;',
+            '\t__u32 expected_cr3_writes;',
+            '};',
+            'static const struct ebpfos_hardware_root_runtime_role',
+            'ebpfos_hardware_root_runtime_roles[] = {',
         ))
+        for role in hardware["roles"]:
+            lines.extend((
+                '\t{',
+                '\t\t.section = "%s",' % role["section"],
+                '\t\t.semantic_sha256 = "%s",' %
+                role["semantic_sha256"].hex(),
+                '\t\t.semantic_set_sha256 = "%s",' %
+                role["semantic_set_sha256"].hex(),
+                '\t\t.load_image_sha256 = "%s",' %
+                role["load_image_sha256"],
+                '\t\t.role_type = 0x%016xULL,' % role["role_type"],
+                '\t\t.method_id = 0x%08xULL,' % role["method_id"],
+                '\t\t.capability_mask = 0x%016xULL,' %
+                role["capability_mask"],
+                '\t\t.effect_mask = 0x%016xULL,' % role["effect_mask"],
+                '\t\t.expected_cr3_reads = %uU,' % role["expected_cr3_reads"],
+                '\t\t.expected_cr3_writes = %uU,' % role["expected_cr3_writes"],
+                '\t},',
+            ))
+        lines.extend(('};',))
     return (base[:-7] + "\n".join(lines) + "\n#endif\n").encode("ascii")
 
 
@@ -562,11 +582,14 @@ def audit_kprog_component(obj: pathlib.Path, section_name: str,
 
 def hardware_component_descriptor(host_digest: bytes, program: dict[str, Any],
                                   predecessor: dict[str, Any],
-                                  hardware: dict[str, Any],
+                                  role: dict[str, Any],
                                   contract_wire: bytes) -> bytes:
-    role = hardware["executable_role"]
     capability = int(role["capability_mask"], 16)
     effect = int(role["effect_mask"], 16)
+    role_contract = {
+        name: value for name, value in role.items()
+        if name not in {"index", "semantic_operation", "semantic_sha256"}
+    }
     result = bytearray(make_component_call_descriptor(
         host_digest, program, predecessor, 1, contract_wire,
     ))
@@ -576,7 +599,7 @@ def hardware_component_descriptor(host_digest: bytes, program: dict[str, Any],
 
     component_id = hashlib.sha256(
         b"eBPFOS-hardware-root-component-v1\0" +
-        hardware["semantic_sha256"]
+        role["semantic_sha256"]
     ).digest()[:16]
     result[admission_wire.DESCRIPTOR_OFFSETS["component_id"]:
            admission_wire.DESCRIPTOR_OFFSETS["component_id"] + 16] = component_id
@@ -587,13 +610,13 @@ def hardware_component_descriptor(host_digest: bytes, program: dict[str, Any],
     put_u64("effect_mask", effect)
     bindings = {
         "contract_sha256": hashlib.sha256(
-            b"eBPFOS-hardware-root-contract-v1\0" + canonical(role)
+            b"eBPFOS-hardware-root-contract-v1\0" + canonical(role_contract)
         ).digest(),
         "interface_sha256": hashlib.sha256(
             b"eBPFOS-component-call-frame-v1\0"
         ).digest(),
         "authority_sha256": hardware_root_gen.semantic_set_sha256(
-            hardware, capability, effect
+            role, capability, effect
         ),
         "abstract_schema_sha256": hashlib.sha256(
             b"eBPFOS-hardware-root-abstract-v1\0" + role["id"].encode()
@@ -771,7 +794,33 @@ def import_manifest_bytes(value: dict[str, Any], role: dict[str, Any],
                           discriminator_size: int = 4,
                           discriminator_value: int = 1,
                           discriminator_mask: int = 0xffffffff) -> bytes:
-    entry = dict(role)
+    return import_manifest_set_bytes(value, [{
+        "role": role,
+        "method_id": method_id,
+        "discriminator_offset": discriminator_offset,
+        "discriminator_size": discriminator_size,
+        "discriminator_value": discriminator_value,
+        "discriminator_mask": discriminator_mask,
+    }], mutation)
+
+
+def import_manifest_set_bytes(value: dict[str, Any],
+                              bindings: list[dict[str, Any]],
+                              mutation: str | None = None) -> bytes:
+    if not bindings or len(bindings) > IMPORT_MAX:
+        fail("import manifest has invalid cardinality")
+    entries = []
+    for binding in bindings:
+        exact_keys(binding, {"role", "method_id", "discriminator_offset",
+                             "discriminator_size", "discriminator_value",
+                             "discriminator_mask"}, "import binding")
+        entry = dict(binding["role"])
+        entry.update({name: binding[name] for name in binding if name != "role"})
+        entries.append(entry)
+    entries.sort(key=lambda item: (item["role_type"], item["method_id"]))
+    if len({(item["role_type"], item["method_id"]) for item in entries}) != len(entries):
+        fail("import manifest has duplicate role/method binding")
+    entry = entries[0]
     if mutation == "abi":
         entry["call_abi_id"] ^= 1
     elif mutation == "context":
@@ -788,20 +837,28 @@ def import_manifest_bytes(value: dict[str, Any], role: dict[str, Any],
         b"eBPFOS-executor-import-manifest-v1\0" +
         bytes.fromhex(value["platform_sha256"][7:])
     ).digest()
-    struct.pack_into("<IIIIQQ", result, 0, 1, 1, 0, 0,
-                     entry["authority"], entry["effects"])
+    authority = 0
+    effects = 0
+    for item in entries:
+        authority |= item["authority"]
+        effects |= item["effects"]
+    struct.pack_into("<IIIIQQ", result, 0, 1, len(entries), 0, 0,
+                     authority, effects)
     result[32:64] = provenance
-    struct.pack_into(
-        "<QQQQQQQII", result, 64, value["object_id_u64"],
-        entry["role_type"], entry["provider_type_id"], entry["schema"],
-        entry["authority"], entry["effects"], entry["call_abi_id"],
-        entry["context_size"], 0,
-    )
-    struct.pack_into("<IIIIQQ", result, 128, method_id, discriminator_offset,
-                     discriminator_size, 0, discriminator_value,
-                     discriminator_mask)
-    result[160:192] = entry["contract_digest"]
-    result[192:224] = entry["prototype_digest"]
+    for index, item in enumerate(entries):
+        offset = 64 + index * IMPORT_ENTRY_SIZE
+        struct.pack_into(
+            "<QQQQQQQII", result, offset, value["object_id_u64"],
+            item["role_type"], item["provider_type_id"], item["schema"],
+            item["authority"], item["effects"], item["call_abi_id"],
+            item["context_size"], 0,
+        )
+        struct.pack_into(
+            "<IIIIQQ", result, offset + 64, item["method_id"],
+            item["discriminator_offset"], item["discriminator_size"], 0,
+            item["discriminator_value"], item["discriminator_mask"])
+        result[offset + 96:offset + 128] = item["contract_digest"]
+        result[offset + 128:offset + 160] = item["prototype_digest"]
     return bytes(result)
 
 
@@ -1205,53 +1262,67 @@ def bundle(command: argparse.Namespace) -> None:
         command.hardware_roots, command.koperation_spec
     )
     hardware_symbol = "bpf_ebpfos_kprog_control_register"
-    hardware_program = audit_kprog_component(
-        command.hardware_provider_object,
-        "syscall/ebpfos_hardware_root_component", hardware_symbol,
-        kfunc_ids[hardware_symbol], hardware_root_gen.payload(hardware),
-        hardware_root_gen.proof_bytes(hardware),
-    )
-    hardware_descriptor = hardware_component_descriptor(
-        host_digest, hardware_program, role_sets["source"][0], hardware,
-        command.contract.read_bytes(),
-    )
-    hardware_successor_descriptor = mapless_successor_descriptor(
-        hardware_descriptor
-    )
-    require_policy_covers_descriptor(command.package, policy,
-                                      hardware_descriptor)
-    require_policy_covers_descriptor(command.package, policy,
-                                      hardware_successor_descriptor)
-    hardware_role = descriptor_role_bytes(hardware_descriptor)
-    hardware_role["role_type"] = int(
-        hardware["executable_role"]["role_type"], 16
-    )
-    hardware_successor_role = descriptor_role_bytes(
-        hardware_successor_descriptor
-    )
-    hardware_successor_role["role_type"] = hardware_role["role_type"]
-    hardware_manifest = manifest_bytes(value, [hardware_role])
-    hardware_successor_manifest = manifest_bytes(
-        value, [hardware_successor_role]
-    )
+    hardware_programs = [
+        audit_kprog_component(
+            command.hardware_provider_object, role["program_section"],
+            hardware_symbol, kfunc_ids[hardware_symbol],
+            hardware_root_gen.payload(role),
+            hardware_root_gen.proof_bytes(role),
+        )
+        for role in hardware["executable_roles"]
+    ]
+    hardware_descriptors = [
+        hardware_component_descriptor(
+            host_digest, program,
+            role_sets["source"][index % len(role_sets["source"])], role,
+            command.contract.read_bytes(),
+        )
+        for index, (role, program) in enumerate(
+            zip(hardware["executable_roles"], hardware_programs, strict=True)
+        )
+    ]
+    hardware_successor_descriptors = [
+        mapless_successor_descriptor(descriptor)
+        for descriptor in hardware_descriptors
+    ]
+    for descriptor in hardware_descriptors + hardware_successor_descriptors:
+        require_policy_covers_descriptor(command.package, policy, descriptor)
+    hardware_roles = []
+    hardware_successor_roles = []
+    for definition, descriptor, successor in zip(
+            hardware["executable_roles"], hardware_descriptors,
+            hardware_successor_descriptors, strict=True):
+        role = descriptor_role_bytes(descriptor)
+        role["role_type"] = int(definition["role_type"], 16)
+        hardware_roles.append(role)
+        successor_role = descriptor_role_bytes(successor)
+        successor_role["role_type"] = role["role_type"]
+        hardware_successor_roles.append(successor_role)
+    hardware_manifest = manifest_bytes(value, hardware_roles)
+    hardware_successor_manifest = manifest_bytes(value, hardware_successor_roles)
     hardware_publisher_descriptor = make_descriptor(
-        host_digest, publisher_program, hardware_manifest, hardware_role,
+        host_digest, publisher_program, hardware_manifest, hardware_roles[0],
         context_size, command.contract.read_bytes(),
     )
     hardware_successor_publisher_descriptor = make_descriptor(
         host_digest, publisher_program, hardware_successor_manifest,
-        hardware_successor_role, context_size, command.contract.read_bytes(),
+        hardware_successor_roles[0], context_size, command.contract.read_bytes(),
     )
-    hardware_method = int(hardware["executable_role"]["method_id"], 16)
-    hardware_import_manifest = import_manifest_bytes(
-        value, hardware_role, method_id=hardware_method,
-        discriminator_offset=8, discriminator_size=8,
-        discriminator_value=hardware_method,
-        discriminator_mask=(1 << 64) - 1,
+    hardware_import_manifest = import_manifest_set_bytes(
+        value, [{
+            "role": role,
+            "method_id": int(definition["method_id"], 16),
+            "discriminator_offset": 8,
+            "discriminator_size": 8,
+            "discriminator_value": int(definition["method_id"], 16),
+            "discriminator_mask": (1 << 64) - 1,
+        } for definition, role in zip(
+            hardware["executable_roles"], hardware_roles, strict=True
+        )],
     )
     hardware_caller_descriptor = make_caller_descriptor(
         host_digest, component_caller_program, hardware_import_manifest,
-        hardware_role, COMPONENT_IMPORT_TEST_CONTEXT_SIZE,
+        hardware_roles[0], COMPONENT_IMPORT_TEST_CONTEXT_SIZE,
         command.contract.read_bytes(),
     )
     require_policy_covers_descriptor(command.package, policy,
@@ -1337,21 +1408,30 @@ def bundle(command: argparse.Namespace) -> None:
                                    },
                                    "hardware_root": {
                                        "object": "hardware-root-component.bpf.o",
-                                       "section": "syscall/ebpfos_hardware_root_component",
                                        "kfunc_btf_id": kfunc_ids[hardware_symbol],
-                                       "role_type": hardware_role["role_type"],
-                                       "method_id": hardware_method,
-                                       "capability_mask": hardware_role["authority"],
-                                       "effect_mask": hardware_role["effects"],
-                                       "semantic_sha256": hardware["semantic_sha256"],
-                                       "semantic_set_sha256":
-                                           hardware_root_gen.semantic_set_sha256(
-                                               hardware,
-                                               hardware_role["authority"],
-                                               hardware_role["effects"],
+                                       "roles": [{
+                                           "section": definition["program_section"],
+                                           "role_type": role["role_type"],
+                                           "method_id": int(definition["method_id"], 16),
+                                           "capability_mask": role["authority"],
+                                           "effect_mask": role["effects"],
+                                           "semantic_sha256": definition["semantic_sha256"],
+                                           "semantic_set_sha256":
+                                               hardware_root_gen.semantic_set_sha256(
+                                                   definition, role["authority"],
+                                                   role["effects"],
+                                               ),
+                                           "load_image_sha256": program["load_image_sha256"],
+                                           "expected_cr3_reads": (
+                                               2 if definition["operation"]["action"] == "reload" else 1
                                            ),
-                                       "load_image_sha256":
-                                           hardware_program["load_image_sha256"],
+                                           "expected_cr3_writes": (
+                                               1 if definition["operation"]["action"] == "reload" else 0
+                                           ),
+                                       } for definition, role, program in zip(
+                                           hardware["executable_roles"], hardware_roles,
+                                           hardware_programs, strict=True
+                                       )],
                                    },
                                    "rotation_policy": {
                                        "generation": rotation_generation,
@@ -1431,32 +1511,34 @@ def bundle(command: argparse.Namespace) -> None:
                     "signature": f"signatures/{name}.p7s",
                     "max_signature_bytes": 16384,
                 })
-        for name, descriptor in (
-            ("hardware-root-provider", hardware_descriptor),
-            ("hardware-root-successor-provider",
-             hardware_successor_descriptor),
-        ):
-            descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
-            payload_path = (
-                stage / "descriptors" / f"{name}.signing-payload.bin"
-            )
-            descriptor_path.write_bytes(descriptor)
-            payload_path.write_bytes(
-                admission_wire.admission_signing_payload(descriptor)
-            )
-            records.append({
-                "id": name,
-                "content_digest": admission_wire.content_digest(descriptor),
-                "descriptor": file_record(stage, descriptor_path),
-                "resources": [],
-                "signing_payload": file_record(stage, payload_path),
-            })
-            requests.append({
-                "id": name,
-                "payload": payload_path.relative_to(stage).as_posix(),
-                "signature": f"signatures/{name}.p7s",
-                "max_signature_bytes": 16384,
-            })
+        for index, (descriptor, successor) in enumerate(zip(
+                hardware_descriptors, hardware_successor_descriptors,
+                strict=True)):
+            for name, wire in (
+                (f"hardware-root-provider-{index}", descriptor),
+                (f"hardware-root-successor-provider-{index}", successor),
+            ):
+                descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
+                payload_path = (
+                    stage / "descriptors" / f"{name}.signing-payload.bin"
+                )
+                descriptor_path.write_bytes(wire)
+                payload_path.write_bytes(
+                    admission_wire.admission_signing_payload(wire)
+                )
+                records.append({
+                    "id": name,
+                    "content_digest": admission_wire.content_digest(wire),
+                    "descriptor": file_record(stage, descriptor_path),
+                    "resources": [],
+                    "signing_payload": file_record(stage, payload_path),
+                })
+                requests.append({
+                    "id": name,
+                    "payload": payload_path.relative_to(stage).as_posix(),
+                    "signature": f"signatures/{name}.p7s",
+                    "max_signature_bytes": 16384,
+                })
         for name, descriptor, image in (
             ("component-publisher", component_publisher_descriptor,
              component_manifest),
@@ -1607,25 +1689,30 @@ def bundle(command: argparse.Namespace) -> None:
                         "koperation_spec": file_record(
                             stage, stage / "koperation-operations.json"
                         ),
-                        "provider": {
-                            "object": file_record(
-                                stage, stage / "hardware-root-component.bpf.o"
-                            ),
-                            "program": hardware_program,
-                            "role_type": f"0x{hardware_role['role_type']:016x}",
+                        "provider_object": file_record(
+                            stage, stage / "hardware-root-component.bpf.o"
+                        ),
+                        "providers": [{
+                            "program": program,
+                            "role_type": f"0x{role['role_type']:016x}",
                             "capability_mask":
-                                f"0x{hardware_role['authority']:016x}",
-                            "effect_mask": f"0x{hardware_role['effects']:016x}",
+                                f"0x{role['authority']:016x}",
+                            "effect_mask": f"0x{role['effects']:016x}",
                             "semantic_sha256": "sha256:" +
-                                hardware["semantic_sha256"].hex(),
+                                definition["semantic_sha256"].hex(),
                             "semantic_set_sha256": "sha256:" +
                                 hardware_root_gen.semantic_set_sha256(
-                                    hardware, hardware_role["authority"],
-                                    hardware_role["effects"],
+                                    definition, role["authority"],
+                                    role["effects"],
                                 ).hex(),
-                        },
-                        "successor_content_digest": "sha256:" +
-                            hardware_successor_role["content_digest"].hex(),
+                        } for definition, role, program in zip(
+                            hardware["executable_roles"], hardware_roles,
+                            hardware_programs, strict=True
+                        )],
+                        "successor_content_digests": [
+                            "sha256:" + role["content_digest"].hex()
+                            for role in hardware_successor_roles
+                        ],
                         "unimplemented_roles": [
                             role["id"] for role in hardware["roles"]
                             if role["status"] == "required-unimplemented"
