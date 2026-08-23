@@ -114,7 +114,7 @@ def definition(path: pathlib.Path, operation_path: pathlib.Path) -> dict[str, An
                 len(writes) != expected_writes or
                 any(item.get("register") != declared["control_register"]
                     for item in reads + writes) or
-                declared["control_register"] != "cr3" or
+                declared["control_register"] not in {"cr3", "cr4"} or
                 declared["input_register"] not in range(6, 10) or
                 declared["output_register"] != 0):
             raise HardwareRootError("hardware operation is outside the generated backend")
@@ -157,7 +157,7 @@ def semantic_set_sha256(role: dict[str, Any], capability: int, effect: int) -> b
 
 def payload(role: dict[str, Any]) -> int:
     operation = role["operation"]
-    registers = {"cr3": 3}
+    registers = {"cr3": 3, "cr4": 4}
     actions = {"reload": 1, "observe": 2}
     return (1 | operation["input_register"] << 4 |
             operation["output_register"] << 8 |

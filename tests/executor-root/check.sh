@@ -17,6 +17,8 @@ python3 -m py_compile "$root/tools/component-gen/executor_root_gen.py"
 python3 "$root/tools/component-gen/executor_root_gen.py" header \
 	--contract "$contract" --matrix "$matrix" \
 	--output "$temporary/executor-root.generated.h"
+grep -q '^#define EBPFOS_EXECUTOR_ROOT_ROLE_CAPACITY 8U$' \
+	"$temporary/executor-root.generated.h"
 clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 	-I"$root/components/include" -I"$temporary" -Wall -Wextra -Werror \
 	-c "$root/components/mvp/root/executor_root.bpf.c" \
@@ -126,7 +128,12 @@ for variant in (1, 2):
         raise SystemExit("component successor version is not monotonic")
 hardware = sorted((bundle / "descriptors").glob(
     "hardware-root-provider-*.descriptor.bin"))
-if len(hardware) != 2:
+table = __import__("json").loads(
+    (root / "contracts/platform/x86_64-kvm-virtio.hardware-roots.json").read_bytes())
+expected_hardware = sum(
+    role["status"] == "transaction-mechanism-executable"
+    for role in table["roles"])
+if len(hardware) != expected_hardware:
     raise SystemExit("hardware-root generated role cardinality mismatch")
 for source_path in hardware:
     index = source_path.stem.removeprefix("hardware-root-provider-").removesuffix(".descriptor")
@@ -227,4 +234,4 @@ cc -O2 -Wall -Wextra -Werror -std=gnu11 -I"$root/cmd" \
 	"$root/cmd/ebpfos-elf.c" -o "$temporary/test-verifier-log"
 "$temporary/test-verifier-log"
 "$root/tests/mvp-closure/check-native-boundary.sh"
-printf 'EXECUTOR_ROOT_FOCUSED_PASS roles=2 import_manifest=CACHED caller_policy_bound=1216 provider_images=DISTINCT same_image=REJECT policy_rotation=2-to-3 stale_previous=REJECT signed_bundle=RUNTIME_REQUIRED relabel=REJECT stale_map=REJECT hardware_root_claim=NOT_MADE roles_closed=0\n'
+printf 'EXECUTOR_ROOT_FOCUSED_PASS roles=3 import_manifest=CACHED caller_policy_bound=1216 provider_images=DISTINCT same_image=REJECT policy_rotation=2-to-3 stale_previous=REJECT signed_bundle=RUNTIME_REQUIRED relabel=REJECT stale_map=REJECT hardware_root_claim=NOT_MADE roles_closed=0\n'
