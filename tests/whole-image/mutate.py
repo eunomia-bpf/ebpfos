@@ -105,6 +105,7 @@ def main() -> int:
             "ordinary-x86-koperation",
             "lost-classification-provenance",
             "forged-source-binding",
+            "forged-koperation-binding",
         ),
     )
     parser.add_argument("directory")
@@ -190,9 +191,21 @@ def main() -> int:
         "ordinary-x86-koperation",
         "lost-classification-provenance",
         "forged-source-binding",
+        "forged-koperation-binding",
     }:
         def mutate_classification(value: dict, first: bool) -> tuple[dict, bool]:
             classification = value.get("classification")
+            if (
+                args.mode == "forged-koperation-binding"
+                and first
+                and isinstance(classification, dict)
+                and classification.get("classification_source")
+                == "explicit-koperation-certificate-v1"
+            ):
+                classification["provenance"]["equivalence_sha256"] = (
+                    "sha256:" + "0" * 64
+                )
+                return rebind_classification(value), True
             if (
                 not first
                 or value.get("kind") != "basic-block"

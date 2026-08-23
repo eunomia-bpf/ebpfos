@@ -1654,7 +1654,10 @@ def source_component_bindings(
     bindings: dict[str, dict[str, Any]] = {}
     inputs = []
     for value in packages:
-        package = pathlib.Path(value).resolve()
+        supplied = pathlib.Path(value)
+        if supplied.is_symlink():
+            fail(f"source-component package may not be a symlink: {supplied}")
+        package = supplied.resolve()
         manifest_path = (
             package / "source-component.manifest.json" if package.is_dir() else package
         )
@@ -1810,6 +1813,178 @@ def source_component_bindings(
     return bindings, sorted(inputs, key=lambda item: item["manifest_sha256"])
 
 
+def koperation_bindings(args: argparse.Namespace) -> tuple[
+    dict[str, dict[str, Any]], list[dict[str, Any]]
+]:
+    names = (
+        "koperation_generator",
+        "koperation_spec",
+        "koperation_certificate",
+        "koperation_assembly",
+    )
+    supplied = [getattr(args, name, None) for name in names]
+    if not any(supplied):
+        return {}, []
+    if not all(supplied):
+        fail("explicit KOperation binding requires generator, spec, certificate, and assembly")
+    paths = {}
+    for name, value in zip(names, supplied):
+        supplied_path = pathlib.Path(value)
+        path = supplied_path.resolve()
+        if supplied_path.is_symlink() or not path.is_file():
+            fail(f"KOperation {name} must be a regular non-symlink file: {path}")
+        paths[name] = path
+
+    temporary = pathlib.Path(tempfile.mkdtemp(prefix="ebpfos-koperation-replay."))
+    try:
+        command = [
+            sys.executable,
+            str(paths["koperation_generator"]),
+            "--spec", str(paths["koperation_spec"]),
+            "--header", str(temporary / "generated.h"),
+            "--assembly", str(temporary / "generated.S"),
+            "--certificate", str(temporary / "certificate.json"),
+            "--userspace-header", str(temporary / "commitments.h"),
+        ]
+        process = subprocess.run(
+            command,
+            env=controlled_environment(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if process.returncode:
+            fail(f"KOperation generator replay failed: {process.stderr.strip()}")
+        for name, generated in (
+            ("koperation_certificate", temporary / "certificate.json"),
+            ("koperation_assembly", temporary / "generated.S"),
+        ):
+            if generated.read_bytes() != paths[name].read_bytes():
+                fail(f"KOperation {name} differs from exact declarative replay")
+    finally:
+        shutil.rmtree(temporary, ignore_errors=True)
+
+    certificate = load_json(paths["koperation_certificate"])
+    operations = certificate.get("operations")
+    if (
+        certificate.get("format_version") != 1
+        or certificate.get("architecture") != "x86_64"
+        or certificate.get("execution_proof_complete") is not False
+        or certificate.get("native_fallbacks") != 0
+        or not isinstance(operations, list)
+        or not operations
+    ):
+        fail("KOperation certificate envelope is incompatible")
+
+    bodies: dict[str, bytes] = {}
+    current: str | None = None
+    body = bytearray()
+    for line in paths["koperation_assembly"].read_text(encoding="ascii").splitlines():
+        start = re.fullmatch(r"SYM_FUNC_START\(([A-Za-z0-9_]+)\)", line)
+        if start:
+            if current is not None:
+                fail("nested KOperation generated function")
+            current = start.group(1)
+            body = bytearray()
+            continue
+        if current is None:
+            continue
+        if line == f".L{current}_body_end:":
+            if current in bodies or not body:
+                fail(f"duplicate or empty KOperation native body {current}")
+            bodies[current] = bytes(body)
+            current = None
+            continue
+        byte_line = re.fullmatch(r"\s*\.byte\s+(.+)", line)
+        if byte_line:
+            try:
+                body.extend(int(item.strip(), 0) for item in byte_line.group(1).split(","))
+            except ValueError as exc:
+                raise WholeImageError("invalid generated KOperation byte sequence") from exc
+    if current is not None:
+        fail(f"unterminated KOperation native body {current}")
+
+    bindings: dict[str, dict[str, Any]] = {}
+    operation_inputs = []
+    ids = set()
+    operation_names = set()
+    for operation in operations:
+        if not isinstance(operation, dict):
+            fail("KOperation certificate contains a non-object operation")
+        operation_id = operation.get("id")
+        name = operation.get("name")
+        symbol_name = "ebpfos_koperation_native_" + "".join(
+            character if character.isalnum() else "_" for character in str(name)
+        )
+        native = bodies.get(symbol_name)
+        equivalence = operation.get("equivalence_obligation")
+        if (
+            not isinstance(operation_id, int)
+            or operation_id <= 0
+            or operation_id in ids
+            or not isinstance(name, str)
+            or not name
+            or name in operation_names
+            or not isinstance(native, bytes)
+            or operation.get("native_body_size") != len(native)
+            or operation.get("native_bytes_sha256")
+            != hashlib.sha256(native).hexdigest()
+            or not isinstance(equivalence, dict)
+            or operation.get("equivalence_sha256")
+            != hashlib.sha256(canonical_bytes(equivalence)).hexdigest()
+            or operation.get("native_source") != "generated-from-native-ir"
+            or operation.get("generator_proof_status") != "bound-unproved"
+            or operation.get("verifier_admission") != "runtime-required"
+            or operation.get("execution_proof_complete") is not False
+            or any(
+                not re.fullmatch(r"[0-9a-f]{64}", str(operation.get(field)))
+                for field in (
+                    "semantic_sha256",
+                    "proof_template_sha256",
+                    "native_bytes_sha256",
+                    "equivalence_sha256",
+                )
+            )
+            or not isinstance(operation.get("effects"), list)
+            or not all(isinstance(item, str) and item for item in operation["effects"])
+            or operation["effects"] != sorted(set(operation["effects"]))
+            or not isinstance(operation.get("capabilities"), list)
+            or not all(
+                isinstance(item, str) and item for item in operation["capabilities"]
+            )
+            or operation["capabilities"] != sorted(set(operation["capabilities"]))
+        ):
+            fail(f"KOperation certificate operation is malformed: {name!r}")
+        ids.add(operation_id)
+        operation_names.add(name)
+        provenance = {
+            "operation_id": operation_id,
+            "operation_name": name,
+            "native_symbol": symbol_name,
+            "semantic_sha256": "sha256:" + operation["semantic_sha256"],
+            "proof_template_sha256": "sha256:" + operation["proof_template_sha256"],
+            "native_bytes_sha256": "sha256:" + operation["native_bytes_sha256"],
+            "equivalence_sha256": "sha256:" + operation["equivalence_sha256"],
+            "native_body_size": len(native),
+        }
+        bindings[symbol_name] = {
+            "provenance": provenance,
+            "native": native,
+            "effects": operation["effects"],
+            "capabilities": operation["capabilities"],
+        }
+        operation_inputs.append(provenance)
+    if set(bodies) != set(bindings):
+        fail("generated KOperation native functions differ from certificate operations")
+    return bindings, [{
+        "generator_sha256": sha256_file(paths["koperation_generator"]),
+        "spec_sha256": sha256_file(paths["koperation_spec"]),
+        "certificate_sha256": sha256_file(paths["koperation_certificate"]),
+        "assembly_sha256": sha256_file(paths["koperation_assembly"]),
+        "operations": sorted(operation_inputs, key=lambda item: item["operation_id"]),
+    }]
+
+
 def apply_source_binding(
     entity: dict[str, Any], source: Mapping[str, Any]
 ) -> None:
@@ -1834,6 +2009,45 @@ def apply_source_binding(
         },
         entity,
     )
+
+
+def bind_koperation_classification(
+    entity: dict[str, Any], binding: Mapping[str, Any]
+) -> None:
+    provenance = binding["provenance"]
+    entity["classification"] = bind_classification(
+        {
+            "kind": "koperation",
+            "lowering": "declarative-koperation-derived-cache",
+            "proof_status": "runtime-equivalence-and-verifier-admission-required",
+            "classification_source": "explicit-koperation-certificate-v1",
+            "effects": binding["effects"],
+            "capabilities": binding["capabilities"],
+            "provenance": provenance,
+        },
+        entity,
+    )
+
+
+def apply_koperation_binding(
+    entity: dict[str, Any], binding: Mapping[str, Any], image: ElfImage
+) -> None:
+    provenance = binding["provenance"]
+    if (
+        image.image_id != "vmlinux"
+        or entity["image"] != "vmlinux"
+        or entity["kind"] != "function"
+        or provenance["native_symbol"] not in entity.get("aliases", [])
+        or entity["size"] < provenance["native_body_size"]
+    ):
+        fail(f"KOperation binding differs from exact entity {entity['id']}")
+    section = image.section_by_name.get(entity["section"])
+    if section is None:
+        fail(f"KOperation entity has no executable section {entity['id']}")
+    native = image.bytes_at(section, entity["address"], provenance["native_body_size"])
+    if native != binding["native"]:
+        fail(f"KOperation native bytes differ from exact entity {entity['id']}")
+    bind_koperation_classification(entity, binding)
 
 
 def generate(args: argparse.Namespace) -> dict[str, Any]:
@@ -1862,6 +2076,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             args.source_component, vmlinux_sha256
         )
         consumed_source_bindings: set[str] = set()
+        kop_bindings, kop_inputs = koperation_bindings(args)
+        kop_symbol_set = set(kop_bindings)
+        consumed_kop_bindings: set[str] = set()
         global_definitions = global_symbol_definitions(inputs)
         stage = pathlib.Path(tempfile.mkdtemp(prefix=".whole-image.", dir=output.parent))
         writers = {
@@ -1896,9 +2113,20 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 )
                 for entity in [*state_entities, *grouped, *dual_use_views]:
                     source_binding = source_bindings.get(entity["id"])
+                    kop_symbols = sorted(
+                        set(entity.get("aliases", [])) & kop_symbol_set
+                    )
+                    if source_binding is not None and kop_symbols:
+                        fail(f"entity has both source and KOperation bindings {entity['id']}")
+                    if len(kop_symbols) > 1:
+                        fail(f"entity has multiple KOperation bindings {entity['id']}")
                     if source_binding is not None:
                         apply_source_binding(entity, source_binding)
                         consumed_source_bindings.add(entity["id"])
+                    elif kop_symbols:
+                        symbol_name = kop_symbols[0]
+                        apply_koperation_binding(entity, kop_bindings[symbol_name], image)
+                        consumed_kop_bindings.add(symbol_name)
                     writers["entities.ndjson"].write(entity)
                     counts[entity["classification"]["kind"]] += 1
                     counts[entity["kind"]] += 1
@@ -2065,6 +2293,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "source-component bindings do not resolve exact whole-image entities: "
                 f"{missing_source_bindings}"
             )
+        missing_kop_bindings = sorted(set(kop_bindings) - consumed_kop_bindings)
+        if missing_kop_bindings:
+            fail(
+                "KOperation bindings do not resolve exact whole-image entities: "
+                f"{missing_kop_bindings}"
+            )
         artifact_records = {}
         for name, writer in writers.items():
             artifact_records[name] = writer.close()
@@ -2096,7 +2330,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "runtime_generated_roots_only": False,
             "classification_inputs": {
                 "source_components": source_inputs,
-                "explicit_koperations": [],
+                "explicit_koperations": kop_inputs,
             },
             "inputs": input_records,
             "runtime_archive": (
@@ -2164,7 +2398,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "state": "every allocatable storage byte has one section owner; symbol entities are typed views",
                 "dual_use": "writable executable storage also has a distinct binary-only unresolved executable view",
                 "relocations": "every allocatable relocation has entity owners; WAX control flow remains unresolved",
-                "koperation": "only explicit exact operation/equivalence bindings may select KOperation; none are supplied in this stage",
+                "koperation": "only exact generator/spec/certificate/assembly replay bindings may select KOperation; proof and admission remain explicit obligations",
                 "canonical_bpf": "EM_BPF or exact source/LLVM bindings only; verifier/migration obligations remain",
                 "roots": "ELF/BTF/symbol records are conservative inventory candidates, not runtime or hardware roots",
                 "runtime": "no root cutover, donor retirement, or execution claim",
@@ -2254,9 +2488,11 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     source_bindings, source_inputs = source_component_bindings(
         args.source_component, sha256_file(pathlib.Path(args.vmlinux).resolve())
     )
+    kop_bindings, kop_inputs = koperation_bindings(args)
+    kop_symbol_set = set(kop_bindings)
     expected_classification_inputs = {
         "source_components": source_inputs,
-        "explicit_koperations": [],
+        "explicit_koperations": kop_inputs,
     }
     if manifest.get("classification_inputs") != expected_classification_inputs:
         fail("classification inputs differ from exact source/KOperation bindings")
@@ -2392,6 +2628,8 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     expected_roots: dict[str, dict[str, Any]] = {}
     classification_counts = Counter()
     entity_kind_counts = Counter()
+    consumed_kop_bindings: set[str] = set()
+    exact_kop_entities: dict[str, dict[str, Any]] = {}
     for entity in lines(directory / "entities.ndjson"):
         required = {
             "id",
@@ -2430,11 +2668,24 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             fail(f"unknown entity classification for {entity['id']}")
         entity_bindings[entity["id"]] = entity_binding
         source_binding = source_bindings.get(entity["id"])
+        kop_symbols = sorted(set(entity.get("aliases", [])) & kop_symbol_set)
+        if source_binding is not None and kop_symbols:
+            fail(f"entity has both source and KOperation bindings {entity['id']}")
+        if len(kop_symbols) > 1:
+            fail(f"entity has multiple KOperation bindings {entity['id']}")
         if source_binding is not None:
             expected_entity = dict(entity)
             apply_source_binding(expected_entity, source_binding)
             if expected_entity["classification"] != entity_binding:
                 fail(f"source-component classification mismatch for {entity['id']}")
+        elif kop_symbols:
+            symbol_name = kop_symbols[0]
+            expected_entity = dict(entity)
+            bind_koperation_classification(expected_entity, kop_bindings[symbol_name])
+            if expected_entity["classification"] != entity_binding:
+                fail(f"KOperation classification mismatch for {entity['id']}")
+            consumed_kop_bindings.add(symbol_name)
+            exact_kop_entities[symbol_name] = entity
         elif input_records[entity["image"]]["machine"] == "x86_64":
             expected_kind = (
                 "binary-only-unresolved"
@@ -2546,6 +2797,8 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         fail("entity record count mismatch")
     if not set(source_bindings) <= entity_ids:
         fail("source-component bindings are absent from the entity inventory")
+    if consumed_kop_bindings != kop_symbol_set:
+        fail("KOperation bindings are absent from the entity inventory")
     for image_id, record in input_records.items():
         descriptors = sorted(
             state_region_descriptors[image_id], key=lambda value: value["section_index"]
@@ -2968,6 +3221,19 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
                     grouped, _symbols, symbol_links = group_entities(
                         image, btf, source_sha256, exact_state_regions
                     )
+                    for entity in grouped:
+                        symbols = sorted(set(entity.get("aliases", [])) & kop_symbol_set)
+                        if not symbols:
+                            continue
+                        if len(symbols) != 1:
+                            fail(f"exact entity has multiple KOperation bindings {entity['id']}")
+                        symbol_name = symbols[0]
+                        apply_koperation_binding(entity, kop_bindings[symbol_name], image)
+                        if exact_kop_entities.get(symbol_name) != entity:
+                            fail(
+                                f"KOperation entity differs from exact ELF input "
+                                f"{symbol_name}"
+                            )
                     relocations = bind_relocations(
                         image,
                         function_intervals(grouped),
@@ -3010,6 +3276,10 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     inventory.add_argument("--objdump", default="/usr/bin/objdump")
     inventory.add_argument("--objtool", required=True)
     inventory.add_argument("--source-component", action="append", default=[])
+    inventory.add_argument("--koperation-generator")
+    inventory.add_argument("--koperation-spec")
+    inventory.add_argument("--koperation-certificate")
+    inventory.add_argument("--koperation-assembly")
     inventory.add_argument("--output", required=True)
     check = subparsers.add_parser("verify", help="verify a generated manifest fail-closed")
     check.add_argument("--manifest-dir", required=True)
@@ -3019,6 +3289,10 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     check_bpf.add_argument("--bpf-dir")
     check_bpf.add_argument("--initramfs")
     check.add_argument("--source-component", action="append", default=[])
+    check.add_argument("--koperation-generator")
+    check.add_argument("--koperation-spec")
+    check.add_argument("--koperation-certificate")
+    check.add_argument("--koperation-assembly")
     return parser.parse_args(argv)
 
 

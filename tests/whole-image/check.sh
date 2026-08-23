@@ -8,6 +8,10 @@ objtool=${WHOLE_IMAGE_OBJTOOL:?WHOLE_IMAGE_OBJTOOL is required}
 objdump=${WHOLE_IMAGE_OBJDUMP:?WHOLE_IMAGE_OBJDUMP is required}
 initramfs=${WHOLE_IMAGE_INITRAMFS:?WHOLE_IMAGE_INITRAMFS is required}
 source_component=${WHOLE_IMAGE_SOURCE_COMPONENT:-}
+kop_generator=${WHOLE_IMAGE_KOP_GENERATOR:-}
+kop_spec=${WHOLE_IMAGE_KOP_SPEC:-}
+kop_certificate=${WHOLE_IMAGE_KOP_CERTIFICATE:-}
+kop_assembly=${WHOLE_IMAGE_KOP_ASSEMBLY:-}
 tool="$root/tools/component-gen/whole_image.py"
 mutator="$root/tests/whole-image/mutate.py"
 temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-whole-image.XXXXXX")
@@ -28,6 +32,13 @@ verify()
     if test -n "$source_component"; then
         set -- "$@" --source-component "$source_component"
     fi
+    if test -n "$kop_generator"; then
+        set -- "$@" \
+            --koperation-generator "$kop_generator" \
+            --koperation-spec "$kop_spec" \
+            --koperation-certificate "$kop_certificate" \
+            --koperation-assembly "$kop_assembly"
+    fi
     "$@"
 }
 
@@ -42,15 +53,23 @@ if test ! -d "$output"; then
     if test -n "$source_component"; then
         set -- "$@" --source-component "$source_component"
     fi
+    if test -n "$kop_generator"; then
+        set -- "$@" \
+            --koperation-generator "$kop_generator" \
+            --koperation-spec "$kop_spec" \
+            --koperation-certificate "$kop_certificate" \
+            --koperation-assembly "$kop_assembly"
+    fi
     "$@"
 fi
 
 verify "$output"
 
-for mutant in delete-classification delete-root wrong-symbol-entity \
-    wrong-state-region wrong-wax-executable-view wrong-relocation-owner \
-    ordinary-x86-koperation lost-classification-provenance \
-    forged-source-binding; do
+mutants='delete-classification delete-root wrong-symbol-entity wrong-state-region wrong-wax-executable-view wrong-relocation-owner ordinary-x86-koperation lost-classification-provenance forged-source-binding'
+if test -n "$kop_generator"; then
+    mutants="$mutants forged-koperation-binding"
+fi
+for mutant in $mutants; do
     cp -a --reflink=auto "$output" "$temporary/$mutant"
     python3 "$mutator" "$mutant" "$temporary/$mutant"
     if verify "$temporary/$mutant"; then
@@ -72,6 +91,18 @@ if test -n "$source_component"; then
     source_binding_result=missing-source-binding
 fi
 
-printf '%s source_binding=%s\n' \
+kop_binding_result=not-provided
+if test -n "$kop_generator"; then
+    saved_generator=$kop_generator
+    kop_generator=
+    if verify "$output"; then
+        echo 'missing-koperation-binding mutant unexpectedly passed' >&2
+        exit 1
+    fi
+    kop_generator=$saved_generator
+    kop_binding_result=missing-and-forged-koperation-binding
+fi
+
+printf '%s source_binding=%s koperation_binding=%s\n' \
     'WHOLE_IMAGE_MUTANTS_PASS delete-classification delete-root wrong-symbol-entity wrong-state-region wrong-wax-executable-view wrong-relocation-owner ordinary-x86-koperation lost-classification-provenance forged-source-binding' \
-    "$source_binding_result"
+    "$source_binding_result" "$kop_binding_result"
