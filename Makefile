@@ -13,6 +13,7 @@ WHOLE_IMAGE_INITRAMFS ?= $(INITRAMFS)
 WHOLE_IMAGE_PAGE_OUT ?= $(ROOT)/.build/whole-image-pages
 WHOLE_IMAGE_PAGE_SEMANTICS ?= $(ROOT)/tools/component-gen/x86-ebpf-semantics.json
 WHOLE_IMAGE_OBJDUMP ?= /usr/bin/objdump
+WHOLE_IMAGE_ROOT_PLAN ?= $(ROOT)/.build/whole-image-root-plan.json
 TLA_TOOLS := $(ROOT)/.build/tools/tla2tools.jar
 TLA_TOOLS_URL := https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
 TLA_TOOLS_SHA256 := 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
@@ -20,7 +21,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test executor-root-check file-graph-check koperation-check koperation-donor-check marker-transport-check mvp-closure-check mvp-root-check source-component-check whole-image-coverage whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test executor-root-check file-graph-check koperation-check koperation-donor-check marker-transport-check mvp-closure-check mvp-root-check source-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -92,6 +93,11 @@ whole-image-coverage:
 		WHOLE_IMAGE_OBJDUMP="$(WHOLE_IMAGE_OBJDUMP)" \
 		WHOLE_IMAGE_INITRAMFS="$(WHOLE_IMAGE_INITRAMFS)" \
 		./tests/whole-image/check.sh
+
+whole-image-root-plan:
+	@WHOLE_IMAGE_OUT="$(WHOLE_IMAGE_OUT)" \
+		WHOLE_IMAGE_ROOT_PLAN="$(WHOLE_IMAGE_ROOT_PLAN)" \
+		./tests/whole-image/check-root-plan.sh
 
 whole-image-koperation-proof:
 	@WHOLE_IMAGE_OUT="$(WHOLE_IMAGE_OUT)" \
