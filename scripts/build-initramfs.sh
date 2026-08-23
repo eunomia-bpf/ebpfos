@@ -162,9 +162,6 @@ ${CC:-cc} -static -Os -s $SIGNED_STREAMING_FLAGS $BULK_PROOF_FLAGS \
 	"$ROOT/initramfs/init.c" -o "$STAGE/init"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" "$ROOT/cmd/ebpfosctl.c" -o "$STAGE/bin/ebpfosctl"
 ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" \
-	"$ROOT/cmd/ebpfos-load.c" "$ROOT/cmd/ebpfos-elf.c" \
-	-o "$STAGE/bin/ebpfos-load"
-${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -I"$ROOT/kernel-module" \
 	"$ROOT/cmd/ebpfos-stateful-test.c" "$ROOT/cmd/ebpfos-elf.c" \
 	-o "$STAGE/bin/ebpfos-stateful-test"
 ${CC:-cc} -static -Os -s "$ROOT/cmd/posix-cell-workload.c" \
@@ -339,7 +336,7 @@ ${CC:-cc} -static -Os -s -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L \
 	-o "$STAGE/bin/ebpfos-file-refinement-test"
 cp "$BUSYBOX" "$STAGE/bin/busybox"
 printf 'stock BusyBox: path=%s sha256=%s\n' "$BUSYBOX" "$BUSYBOX_SHA256"
-for name in syscall test_override filesystem test_deny_len6 scheduler memory block network security driver lifecycle cell_v1 cell_v2 cell_fault file_v1 file_v2 file_v2_fault file_split_v2 file_lossy mvp-root-transaction mvp-root-unlocked-mutant; do test -f "$BPF_DIR/$name.bpf.o" || { echo "missing native BPF object: $BPF_DIR/$name.bpf.o" >&2; exit 2; }; cp "$BPF_DIR/$name.bpf.o" "$STAGE/opt/components/"; done
+for name in cell_v1 cell_v2 cell_fault file_v1 file_v2 file_v2_fault file_split_v2 file_lossy mvp-root-transaction mvp-root-unlocked-mutant; do test -f "$BPF_DIR/$name.bpf.o" || { echo "missing native BPF object: $BPF_DIR/$name.bpf.o" >&2; exit 2; }; cp "$BPF_DIR/$name.bpf.o" "$STAGE/opt/components/"; done
 cp "$BPF_DIR/mvp-root-package/"* "$STAGE/opt/components/mvp-root/"
 ( cd "$STAGE"; find . -print0 | sort -z | cpio --null -o --format=newc 2>/dev/null | gzip -9n ) > "$OUT"
 if [ "$ADMISSION_PROFILE" = fault-test ]; then

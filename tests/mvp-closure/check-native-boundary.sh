@@ -5,7 +5,51 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 executor="$root/kernel/kernel/ebpfos/executor_root.c"
 header="$root/kernel/include/linux/ebpfos.h"
+expected_transitions="$root/tests/mvp-closure/manual-transition-paths.expected"
 forbidden='(^|[^[:alnum:]_])(getrandom|rng|virtio|pci|mmio|dma|iommu|irq|apic)([^[:alnum:]_]|$)'
+
+# Retired raw-hook graph and per-subsystem callsites must never return.  This
+# scan is deliberately limited to eBPFOS additions rather than upstream Linux
+# tracing/LSM infrastructure.
+legacy_hook_pattern='ebpfos_component_run_hook|ebpfos_run_hook|ebpfos_hook_enabled|CONFIG_EBPFOS_(SYSCALL|VFS|MM|BLOCK|NET|DRIVER)_HOOK|linux/ebpfos_ops\.h'
+if rg -n "$legacy_hook_pattern" "$root/kernel" \
+	--glob '*.[ch]' --glob Kconfig --glob Makefile; then
+	echo "retired eBPFOS per-subsystem hook returned" >&2
+	exit 1
+fi
+for retired in \
+	"$root/kernel/kernel/ebpfos/ops.c" \
+	"$root/kernel/kernel/ebpfos/dispatch.c" \
+	"$root/kernel/include/linux/ebpfos_ops.h"; do
+	if [ -e "$retired" ]; then
+		echo "retired native hook registry still exists: $retired" >&2
+		exit 1
+	fi
+done
+
+# Truthful incomplete inventory: these are the remaining native FILE/object
+# transition adapters.  They are not generated roots and are not counted as
+# closed MVP roles.  A new file or a silently removed witness fails until this
+# exact inventory is reviewed and updated with the implementing change.
+transition_pattern='ebpfos_file_(read_iter|write_iter)|ebpfos_inode_(route_init|route_destroy|reject_managed|visible_size)|EBPFOS_FILE_(BPF_CTX|PROVIDER|SCHEMA)|EBPFOS_PROVIDER_NATIVE|case EBPFOS_IOC_FILE_|ebpfos_file_graph|ebpfos_file_route'
+actual_transitions=$(rg -l "$transition_pattern" \
+	"$root/kernel/include" "$root/kernel/kernel" "$root/kernel/fs" \
+	"$root/kernel/mm" --glob '*.[ch]' |
+	sed "s#^$root/##" | LC_ALL=C sort)
+expected_transition_list=$(LC_ALL=C sort "$expected_transitions")
+if [ "$actual_transitions" != "$expected_transition_list" ]; then
+	printf '%s\n' "$actual_transitions" >&2
+	echo "manual transition-path inventory changed without review" >&2
+	exit 1
+fi
+
+# Host-only LSM/sched_ext probes may remain source oracles, but production
+# initramfs assembly must not install the retired hook loader or policy shims.
+if rg -n 'ebpfos-load|for name in .*\b(syscall|filesystem|scheduler|memory|block|network|security|driver|lifecycle)\b' \
+	"$root/scripts/build-initramfs.sh" "$root/initramfs/init.c"; then
+	echo "manual role hook escaped into the production initramfs" >&2
+	exit 1
+fi
 
 # The root executor owns only sealed identity, authority, epoch, references,
 # and RCU lifetime. Device/syscall policy belongs in canonical BPF.
@@ -50,5 +94,8 @@ fi
 executor_sha=$(sha256sum "$executor" | cut -d ' ' -f 1)
 koperation_spec_sha=$(sha256sum \
 	"$root/kernel/kernel/ebpfos/koperation-operations.json" | cut -d ' ' -f 1)
+manual_path_files=$(printf '%s\n' "$actual_transitions" | wc -l)
 printf 'MVP_NATIVE_BOUNDARY_PASS root_kfuncs=3 sleepable_portal=1 atomic_portal=0 binding_native_calls=0 role_specific_calls=0 koperation_status=OPERATION_SPECIFIC_DEBT executor_sha256=sha256:%s koperation_spec_sha256=sha256:%s\n' \
 	"$executor_sha" "$koperation_spec_sha"
+printf 'MVP_MANUAL_INGRESS_INVENTORY legacy_hotpath_hooks=0 legacy_raw_hook_graph=absent residual_manual_path_files=%s manual_hooks=%s manual_hook_unit=production_file generated_roots_only=false test_oracle_only=2\n' \
+	"$manual_path_files" "$manual_path_files"
