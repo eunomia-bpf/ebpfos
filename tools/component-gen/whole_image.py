@@ -45,6 +45,7 @@ SHF_ALLOC = 0x2
 SHF_EXECINSTR = 0x4
 STB_GLOBAL = 1
 STB_WEAK = 2
+STT_NOTYPE = 0
 STT_OBJECT = 1
 STT_FUNC = 2
 STT_SECTION = 3
@@ -703,6 +704,71 @@ def native_boundaries(image: ElfImage, objdump: pathlib.Path) -> dict[str, set[i
     return boundaries
 
 
+def executable_symbol_sizes(image: ElfImage) -> dict[tuple[int, int], int]:
+    """Return exact extents for ELF function symbols and global asm entries.
+
+    Generated BPF assembly uses global STT_NOTYPE entry symbols.  A zero-sized
+    entry owns bytes up to the next function-like entry or the section end;
+    local branch labels do not split that component entry.
+    """
+    by_section: dict[int, list[Mapping[str, Any]]] = defaultdict(list)
+    for symbol in image.symbols:
+        if (not symbol["name"] or
+                symbol["section_index"] >= len(image.sections)):
+            continue
+        section = image.sections[symbol["section_index"]]
+        if (not section["flags"] & SHF_ALLOC or
+                not section["flags"] & SHF_EXECINSTR or
+                section["flags"] & SHF_WRITE):
+            continue
+        if (not symbol["size"] and
+                symbol["address"] == section["address"] + section["size"]):
+            # Linker boundary symbols such as _einittext name the first byte
+            # outside the section; they are not executable entries.
+            continue
+        if (symbol["type"] == STT_FUNC or
+                (image.machine == EM_BPF and symbol["type"] == STT_NOTYPE and
+                 symbol["bind"] in {STB_GLOBAL, STB_WEAK})):
+            by_section[section["index"]].append(symbol)
+
+    result: dict[tuple[int, int], int] = {}
+    for section_index, symbols in by_section.items():
+        section = image.sections[section_index]
+        aliases_by_address: dict[int, list[Mapping[str, Any]]] = defaultdict(list)
+        for symbol in symbols:
+            aliases_by_address[symbol["address"]].append(symbol)
+        addresses = sorted(aliases_by_address)
+        section_end = section["address"] + section["size"]
+        for address, aliases in aliases_by_address.items():
+            if address < section["address"] or address >= section_end:
+                fail(
+                    f"executable symbol lies outside its section in "
+                    f"{image.image_id}:{section['name']}:{aliases[0]['name']}"
+                )
+            explicit_sizes = {symbol["size"] for symbol in aliases if symbol["size"]}
+            if len(explicit_sizes) > 1:
+                fail(
+                    f"same-address executable aliases disagree on their extent in "
+                    f"{image.image_id}:{section['name']}:{address:x}"
+                )
+            if explicit_sizes:
+                size = next(iter(explicit_sizes))
+            else:
+                size = next(
+                    (candidate - address for candidate in addresses
+                     if candidate > address),
+                    section_end - address,
+                )
+            if size <= 0 or size > section_end - address:
+                fail(
+                    f"executable symbol extent escapes its section in "
+                    f"{image.image_id}:{section['name']}:{aliases[0]['name']}"
+                )
+            for symbol in aliases:
+                result[(symbol["table"], symbol["index"])] = size
+    return result
+
+
 def group_entities(
     image: ElfImage,
     btf: Sequence[Mapping[str, Any]],
@@ -718,6 +784,7 @@ def group_entities(
             btf_global.add(record["name"])
 
     allocated_symbols = []
+    executable_sizes = executable_symbol_sizes(image)
     grouped: dict[tuple[str, int, int, int], list[dict[str, Any]]] = defaultdict(list)
     for symbol in image.symbols:
         if not symbol["name"] or symbol["section_index"] >= len(image.sections):
@@ -726,8 +793,13 @@ def group_entities(
         if not section["flags"] & SHF_ALLOC:
             continue
         allocated_symbols.append(symbol)
-        if symbol["type"] in {STT_FUNC, STT_OBJECT}:
-            grouped[("function" if symbol["type"] == STT_FUNC else "state", section["index"], symbol["address"], symbol["size"])].append(symbol)
+        symbol_key = (symbol["table"], symbol["index"])
+        if symbol_key in executable_sizes:
+            grouped[("function", section["index"], symbol["address"],
+                     executable_sizes[symbol_key])].append(symbol)
+        elif symbol["type"] == STT_OBJECT:
+            grouped[("state", section["index"], symbol["address"],
+                     symbol["size"])].append(symbol)
 
     entities = []
     symbol_links: dict[tuple[int, int], str] = {}
@@ -916,7 +988,8 @@ def dual_use_executable_views(
 
 
 def symbol_entity_id(
-    image: ElfImage, symbol: Mapping[str, Any], state_regions: Mapping[int, str]
+    image: ElfImage, symbol: Mapping[str, Any], state_regions: Mapping[int, str],
+    executable_sizes: Mapping[tuple[int, int], int],
 ) -> str | None:
     section_index = symbol["section_index"]
     if section_index >= len(image.sections):
@@ -924,7 +997,8 @@ def symbol_entity_id(
     section = image.sections[section_index]
     if not section["flags"] & SHF_ALLOC:
         return None
-    if symbol["type"] == STT_FUNC:
+    symbol_key = (symbol["table"], symbol["index"])
+    if symbol_key in executable_sizes:
         if not section["flags"] & SHF_EXECINSTR or section["flags"] & SHF_WRITE:
             return None
         return stable_id(
@@ -932,7 +1006,7 @@ def symbol_entity_id(
             "function",
             section["name"],
             symbol["address"],
-            symbol["size"],
+            executable_sizes[symbol_key],
         )
     if symbol["type"] == STT_OBJECT:
         if section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE:
@@ -956,6 +1030,7 @@ def global_symbol_definitions(
     for image_id, path in inputs:
         with ElfImage(path, image_id) as image:
             state_regions = state_region_ids(image)
+            executable_sizes = executable_symbol_sizes(image)
             for symbol in image.symbols:
                 if (
                     not symbol["name"]
@@ -963,7 +1038,9 @@ def global_symbol_definitions(
                     or symbol["section_index"] == SHN_UNDEF
                 ):
                     continue
-                entity_id = symbol_entity_id(image, symbol, state_regions)
+                entity_id = symbol_entity_id(
+                    image, symbol, state_regions, executable_sizes
+                )
                 if entity_id is None:
                     continue
                 value = {
