@@ -11,6 +11,7 @@
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 
+#include "ebpfos-elf.h"
 #include "source-component.generated.h"
 
 #define SOURCE_OBJECT "/opt/source-components/linux-lib-bcd/source-component.bpf.o"
@@ -147,12 +148,17 @@ int main(void)
 		.kernel_log_level = 1,
 	);
 	struct bpf_object *object = NULL;
-	struct bpf_program *program;
+	struct bpf_program *program, *provider_program;
+	struct ebpfos_program_load_opts provider_load = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+		.map_fd = -1,
+	};
 	struct source_request input = {}, output;
 	char object_sha[72], log_sha[72];
-	uint32_t id = 0;
+	uint32_t id = 0, provider_id = 0;
 	unsigned int index;
-	int fd = -1;
+	int fd = -1, provider_fd = -1;
 	int result = 1;
 
 	if (hash_file(SOURCE_OBJECT, object_sha) ||
@@ -167,7 +173,11 @@ int main(void)
 		goto out;
 	}
 	program = bpf_object__find_program_by_name(object, "ebpfos_source_dispatch");
-	if (!program || bpf_program__set_type(program, BPF_PROG_TYPE_XDP) ||
+	provider_program = bpf_object__find_program_by_name(
+		object, EBPFOS_SOURCE_COMPONENT_CALL_SYMBOL);
+	if (!program || !provider_program ||
+	    bpf_program__set_autoload(provider_program, false) ||
+	    bpf_program__set_type(program, BPF_PROG_TYPE_XDP) ||
 	    bpf_object__load(object)) {
 		fprintf(stderr, "source component verifier rejected errno=%d log=%s\n",
 			errno, verifier_log);
@@ -186,6 +196,25 @@ int main(void)
 			errno);
 		goto out;
 	}
+	provider_fd = ebpfos_load_program(SOURCE_OBJECT,
+		EBPFOS_SOURCE_COMPONENT_CALL_SECTION, &provider_load);
+	if (provider_fd < 0 || program_id(provider_fd, &provider_id))
+		goto out;
+	{
+		LIBBPF_OPTS(bpf_test_run_opts, options);
+
+		errno = 0;
+		if (!bpf_prog_test_run_opts(provider_fd, &options) || errno != EPERM) {
+			fprintf(stderr, "unpublished source provider test_run was not denied errno=%d\n",
+				errno);
+			goto out;
+		}
+	}
+	printf("EBPFOS_SOURCE_COMPONENT_PROVIDER_PASS verifier=ADMITTED bpf_id=%u "
+	       "section=%s interface=%s direct_test_run=EPERM publication=NOT_PUBLISHED "
+	       "xdp=VERIFIER_ADAPTER native_fallback=0\n",
+	       provider_id, EBPFOS_SOURCE_COMPONENT_CALL_SECTION,
+	       EBPFOS_SOURCE_COMPONENT_CALL_INTERFACE_SHA256);
 
 	for (index = 0; index < EBPFOS_SOURCE_COMPONENT_VECTORS; index++) {
 		const struct ebpfos_source_test_vector *vector =
@@ -229,13 +258,16 @@ int main(void)
 	result = 0;
 
 out:
+	if (provider_fd >= 0)
+		close(provider_fd);
 	bpf_object__close(object);
-	if (!result && wait_retired(id)) {
-		fprintf(stderr, "source component BPF id did not retire: %u errno=%d\n",
-			id, errno);
+	if (!result && (wait_retired(id) || wait_retired(provider_id))) {
+		fprintf(stderr, "source component BPF ids did not retire: xdp=%u provider=%u errno=%d\n",
+			id, provider_id, errno);
 		result = 1;
 	} else if (!result) {
-		printf("EBPFOS_SOURCE_COMPONENT_RETIRE_PASS bpf_id=%u state=ENOENT\n", id);
+		printf("EBPFOS_SOURCE_COMPONENT_RETIRE_PASS xdp_bpf_id=%u provider_bpf_id=%u "
+		       "state=ENOENT\n", id, provider_id);
 	}
 	return result;
 }

@@ -229,8 +229,9 @@ if [ "$TEST_SCOPE" = source-component-kunit ]; then
 		fi
 	done
 	if ! grep -q 'EBPFOS_SOURCE_COMPONENT_VERIFIER_PASS verifier=ADMITTED' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_PROVIDER_PASS verifier=ADMITTED bpf_id=[1-9][0-9]* section=syscall/ebpfos_source_component_call interface=sha256:[0-9a-f]{64} direct_test_run=EPERM publication=NOT_PUBLISHED xdp=VERIFIER_ADAPTER native_fallback=0' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_RUNTIME_PASS vectors=[1-9][0-9]* exact=[1-9][0-9]* unknown_slot=XDP_ABORTED source=sha256:[0-9a-f]{64} ir=sha256:[0-9a-f]{64} object=sha256:[0-9a-f]{64} contract=sha256:[0-9a-f]{64} vmlinux=sha256:[0-9a-f]{64} inventory=sha256:[0-9a-f]{64} imports=0 xdp=VERIFIER_ADAPTER hot_replacement_claim=NOT_MADE roles_closed=0 whole_kernel_claim=NOT_MADE native_fallback=0' "$RESULT_DIR/stdout.log" ||
-	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_RETIRE_PASS bpf_id=[1-9][0-9]* state=ENOENT' "$RESULT_DIR/stdout.log" ||
+	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_RETIRE_PASS xdp_bpf_id=[1-9][0-9]* provider_bpf_id=[1-9][0-9]* state=ENOENT' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "focused source-component evidence marker absent"
 		exit 1

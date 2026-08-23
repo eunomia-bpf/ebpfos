@@ -30,6 +30,8 @@ import elf_audit
 FORMAT_VERSION = 1
 PROGRAM_SECTION = "xdp/ebpfos_source_component"
 PROGRAM_SYMBOL = "ebpfos_source_dispatch"
+CALL_PROGRAM_SECTION = "syscall/ebpfos_source_component_call"
+CALL_PROGRAM_SYMBOL = "ebpfos_source_component_call"
 SCALAR_TYPES = {"i8": "unsigned char", "i16": "unsigned short",
                 "i32": "unsigned int", "i64": "unsigned long long"}
 LLVM_DEFINE_RE = re.compile(
@@ -39,6 +41,9 @@ LLVM_DEFINE_RE = re.compile(
 LLVM_GLOBAL_RE = re.compile(r"^@(?P<name>[A-Za-z_.$][\w.$]*)\s*=\s*(?P<body>.+)$")
 LLVM_CALL_RE = re.compile(r"\b(?:call|invoke)\b.*?@(?P<name>[A-Za-z_.$][\w.$]*)\s*\(")
 LLVM_TYPE_RE = re.compile(r"(?<![\w.])(i(?:8|16|32|64))(?![\w.])")
+LLVM_DEFINE_ATTRIBUTE_RE = re.compile(
+    r"^define\s+.*?@(?P<name>[A-Za-z_.$][\w.$]*)\(.*\).*?#(?P<group>\d+)(?:\s|$)"
+)
 SHA_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 
 
@@ -387,31 +392,140 @@ def dispatch_slot(component: str, function: Mapping[str, Any]) -> int:
     return value or 1
 
 
+def call_interface(component: str, exports: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    methods = [
+        {
+            "method_id": item["dispatch_slot"],
+            "signature": {
+                "return": item["return_type"],
+                "arguments": item["argument_types"],
+            },
+            "input_bytes": len(item["argument_types"]) * 8,
+            "output_bytes": 8,
+        }
+        for item in exports
+    ]
+    methods.sort(key=lambda item: item["method_id"])
+    schema = {
+        "abi": "ebpfos-component-call-frame-v1",
+        "context_size": 304,
+        "argument_encoding": "little-endian-u64-slots",
+        "result_encoding": "little-endian-u64",
+        "methods": methods,
+    }
+    interface_sha256 = sha256_bytes(canonical(schema))
+    component_digest = hashlib.sha256(
+        b"ebpfos-source-component-id-v1\0" + component.encode("utf-8") +
+        b"\0" + interface_sha256.encode("ascii")
+    ).digest()
+    return {
+        **schema,
+        "interface_sha256": interface_sha256,
+        "provider_type_id": int.from_bytes(component_digest[:8], "little") or 1,
+        "runtime_schema_u64": int.from_bytes(component_digest[8:16], "little") or 1,
+    }
+
+
+def inline_export_ir(ir: str, exports: Sequence[Mapping[str, Any]]) -> str:
+    """Make source exports inlineable into generated verifier entry programs.
+
+    This is a signature-driven LLVM lowering rule, not a function allowlist.
+    The final ELF audit fails closed if LLVM leaves any local call or other
+    relocation in the component-call entry section.
+    """
+    targets = {item["name"] for item in exports}
+    groups: dict[str, str] = {}
+    for line in ir.splitlines():
+        match = LLVM_DEFINE_ATTRIBUTE_RE.match(line)
+        if match and match.group("name") in targets:
+            if match.group("name") in groups:
+                fail(f"duplicate linked LLVM export {match.group('name')}")
+            groups[match.group("name")] = match.group("group")
+    missing = sorted(targets - set(groups))
+    if missing:
+        fail("linked LLVM module lacks export definition(s): " + ",".join(missing))
+    target_groups = set(groups.values())
+    seen: set[str] = set()
+    output = []
+    for line in ir.splitlines(keepends=True):
+        match = re.match(r"^attributes #(\d+) = \{(?P<body>.*)\}\s*$", line.rstrip("\n"))
+        if not match or match.group(1) not in target_groups:
+            output.append(line)
+            continue
+        body = match.group("body")
+        if re.search(r"(?:^|\s)(?:optnone|noinline)(?:\s|$)", body):
+            fail("source export carries an incompatible LLVM noinline/optnone attribute")
+        if not re.search(r"(?:^|\s)alwaysinline(?:\s|$)", body):
+            body = " alwaysinline" + body
+        output.append(f"attributes #{match.group(1)} = {{{body}}}\n")
+        seen.add(match.group(1))
+    if seen != target_groups:
+        fail("linked LLVM export attribute group is absent")
+    return "".join(output)
+
+
 def wrapper_source(component: str, exports: Sequence[Mapping[str, Any]]) -> str:
     declarations = []
-    cases = []
+    xdp_cases = []
+    call_cases = []
     for function in exports:
         args = ", ".join(SCALAR_TYPES[item] for item in function["argument_types"])
         declarations.append(
-            f"extern {SCALAR_TYPES[function['return_type']]} {function['name']}({args});"
+            f"extern __attribute__((always_inline)) "
+            f"{SCALAR_TYPES[function['return_type']]} {function['name']}({args});"
         )
         call_args = ", ".join(
             f"({SCALAR_TYPES[value]})request->args[{index}]"
             for index, value in enumerate(function["argument_types"])
         )
-        cases.extend((
+        xdp_cases.extend((
             f"\tcase {function['dispatch_slot']}ULL:",
             f"\t\trequest->result = (unsigned long long){function['name']}({call_args});",
             "\t\trequest->status = 0;",
             "\t\treturn 2;",
         ))
+        staged = [
+            f"\t\tunsigned long long arg{index};"
+            for index in range(len(function["argument_types"]))
+        ]
+        staged.extend(
+            f"\t\t__builtin_memcpy(&arg{index}, frame->input + {index * 8}, 8);"
+            for index in range(len(function["argument_types"]))
+        )
+        typed_args = ", ".join(
+            f"({SCALAR_TYPES[value]})arg{index}"
+            for index, value in enumerate(function["argument_types"])
+        )
+        call_cases.extend((
+            f"\tcase {function['dispatch_slot']}ULL: {{",
+            *staged,
+            f"\t\tif (frame->input_size != {len(function['argument_types']) * 8}U ||",
+            "\t\t    frame->output_capacity < 8U)",
+            "\t\t\treturn EBPFOS_SOURCE_CALL_FAULT;",
+            f"\t\tresult = (unsigned long long){function['name']}({typed_args});",
+            "\t\tframe->status = 0;",
+            "\t\tframe->output_size = 8U;",
+            "\t\t__builtin_memcpy(frame->output, &result, 8);",
+            "\t\treturn 0;",
+            "\t}",
+        ))
     return "\n".join((
         "/* Deterministically generated; source functions are not transcribed here. */",
         "#define SEC(name) __attribute__((section(name), used))",
+        "#define EBPFOS_SOURCE_CALL_ABI_VERSION 1U",
+        "#define EBPFOS_SOURCE_CALL_INPUT_SIZE 128U",
+        "#define EBPFOS_SOURCE_CALL_OUTPUT_SIZE 128U",
+        "#define EBPFOS_SOURCE_CALL_FAULT ((int)(2U << 28 | 22U))",
         "struct xdp_md { unsigned int data; unsigned int data_end; unsigned int data_meta;",
         "                unsigned int ingress_ifindex; unsigned int rx_queue_index; unsigned int egress_ifindex; };",
         "struct ebpfos_source_request { unsigned long long dispatch_slot;",
         "        unsigned long long args[6]; unsigned long long result; unsigned long long status; };",
+        "struct ebpfos_source_call_frame { unsigned int version; unsigned int flags;",
+        "        unsigned long long method_id; unsigned long long object_id;",
+        "        unsigned long long epoch; unsigned int input_size; unsigned int output_capacity;",
+        "        unsigned char input[EBPFOS_SOURCE_CALL_INPUT_SIZE]; int status;",
+        "        unsigned int output_size; unsigned char output[EBPFOS_SOURCE_CALL_OUTPUT_SIZE]; };",
+        "_Static_assert(sizeof(struct ebpfos_source_call_frame) == 304, \"component call ABI drift\");",
         *declarations,
         f'SEC("{PROGRAM_SECTION}")',
         f"int {PROGRAM_SYMBOL}(struct xdp_md *context)",
@@ -422,8 +536,17 @@ def wrapper_source(component: str, exports: Sequence[Mapping[str, Any]]) -> str:
         "\tif ((void *)(request + 1) > data_end)",
         "\t\treturn 0;",
         "\tswitch (request->dispatch_slot) {",
-        *cases,
+        *xdp_cases,
         "\tdefault:", "\t\treturn 0;", "\t}", "}",
+        f'SEC("{CALL_PROGRAM_SECTION}")',
+        f"int {CALL_PROGRAM_SYMBOL}(struct ebpfos_source_call_frame *frame)",
+        "{",
+        "\tunsigned long long result;",
+        "\tif (frame->version != EBPFOS_SOURCE_CALL_ABI_VERSION || frame->flags)",
+        "\t\treturn EBPFOS_SOURCE_CALL_FAULT;",
+        "\tswitch (frame->method_id) {",
+        *call_cases,
+        "\tdefault:", "\t\treturn EBPFOS_SOURCE_CALL_FAULT;", "\t}", "}",
         'char LICENSE[] SEC("license") = "GPL";', "",
     ))
 
@@ -518,6 +641,8 @@ def inventory_bindings(path: pathlib.Path, functions: Sequence[Mapping[str, Any]
 
 def write_header(path: pathlib.Path, manifest: Mapping[str, Any],
                  vectors: Sequence[Mapping[str, Any]]) -> None:
+    contract = strict_object(path.parent / "contract.json")
+    call = contract["dispatch"]["component_call"]
     rows = []
     for vector in vectors:
         args = list(vector["args"]) + [0] * (6 - len(vector["args"]))
@@ -539,6 +664,11 @@ def write_header(path: pathlib.Path, manifest: Mapping[str, Any],
         f'#define EBPFOS_SOURCE_COMPONENT_INVENTORY_SHA256 "{manifest["inputs"]["whole_image_manifest_sha256"]}"',
         f"#define EBPFOS_SOURCE_COMPONENT_EXPORTS {manifest['counts']['exports']}U",
         f"#define EBPFOS_SOURCE_COMPONENT_IMPORTS {manifest['counts']['imports']}U",
+        f'#define EBPFOS_SOURCE_COMPONENT_CALL_SECTION "{call["section"]}"',
+        f'#define EBPFOS_SOURCE_COMPONENT_CALL_SYMBOL "{CALL_PROGRAM_SYMBOL}"',
+        f'#define EBPFOS_SOURCE_COMPONENT_CALL_INTERFACE_SHA256 "{call["interface_sha256"]}"',
+        f"#define EBPFOS_SOURCE_COMPONENT_CALL_PROVIDER_TYPE 0x{call['provider_type_id']:016x}ULL",
+        f"#define EBPFOS_SOURCE_COMPONENT_CALL_RUNTIME_SCHEMA 0x{call['runtime_schema_u64']:016x}ULL",
         f"#define EBPFOS_SOURCE_COMPONENT_VECTORS {len(vectors)}U",
         "struct ebpfos_source_test_vector { unsigned long long dispatch_slot;",
         "        unsigned long long args[6]; unsigned long long expected; };",
@@ -580,7 +710,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
     try:
         source_ir = stage / "source.ll"
         depfile = stage / "source.d"
-        common = [str(clang), "-target", "bpf", "-O2", "-g", "-fno-inline-functions",
+        common = [str(clang), "-target", "bpf", "-O2", "-g",
                   *flags, "-ffile-prefix-map=" + str(root) + "=/ebpfos",
                   "-ffile-prefix-map=" + str(stage) + "=/ebpfos-source-stage"]
         run([*common, "-S", "-emit-llvm", "-MMD", "-MF", str(depfile),
@@ -646,6 +776,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         slots = [item["dispatch_slot"] for item in exports]
         if len(slots) != len(set(slots)):
             fail("stable dispatch slot collision")
+        interface = call_interface(spec["component_id"], exports)
         vectors = []
         export_by_name = {item["name"]: item for item in exports}
         for vector in spec["runtime_vectors"]:
@@ -658,7 +789,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         wrapper_ir = stage / "wrapper.ll"
         wrapper_abi_flags = [flag for flag in flags
                              if flag in {"-fshort-wchar", "-funsigned-char"}]
-        run([str(clang), "-target", "bpf", "-O2", "-g", "-fno-inline-functions",
+        run([str(clang), "-target", "bpf", "-O2", "-g",
              *wrapper_abi_flags,
              "-fdebug-compilation-dir=/ebpfos-source-stage",
              "-S", "-emit-llvm", wrapper.name, "-o", wrapper_ir.name],
@@ -666,22 +797,36 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         linked_ir = stage / "linked.ll"
         run([str(llvm_link), "-S", str(source_ir), str(wrapper_ir), "-o", str(linked_ir)],
             stage, "source/dispatch LLVM link")
+        provider_ir = stage / "provider.ll"
+        provider_ir.write_text(
+            inline_export_ir(linked_ir.read_text(encoding="utf-8"), exports),
+            encoding="utf-8",
+        )
         object_path = stage / "source-component.bpf.o"
-        run([str(clang), "-target", "bpf", "-O2", "-g", "-fno-inline-functions",
-             "-c", str(linked_ir), "-o", str(object_path)], stage, "canonical BPF ELF build")
+        run([str(clang), "-target", "bpf", "-O2", "-g",
+             "-c", str(provider_ir), "-o", str(object_path)], stage,
+            "canonical BPF ELF build")
         parsed = elf_audit.parse_elf(object_path)
         source_sha = sha256_file(source)
         wrapper_ir_sha = sha256_file(wrapper_ir)
         linked_ir_sha = sha256_file(linked_ir)
+        provider_ir_sha = sha256_file(provider_ir)
         object_sha = sha256_file(object_path)
         source_object = {"source_sha256": source_sha, "object_sha256": object_sha}
         section_by_name = parsed["section_by_name"]
-        if PROGRAM_SECTION not in section_by_name or not section_by_name[PROGRAM_SECTION]["size"]:
-            fail("generated BPF ELF lacks dispatch program section")
+        for name in (PROGRAM_SECTION, CALL_PROGRAM_SECTION):
+            if name not in section_by_name or not section_by_name[name]["size"]:
+                fail(f"generated BPF ELF lacks program section {name}")
+        call_section = section_by_name[CALL_PROGRAM_SECTION]
+        call_relocations = [item for item in parsed["relocations"]
+                            if item["target_index"] == call_section["index"]]
+        if call_relocations:
+            fail("generated component-call provider retains a subprogram or resource relocation: " +
+                 ",".join(sorted(item["symbol"] for item in call_relocations)))
         alloc_sections = {item["index"] for item in parsed["sections"]
                           if item["flags"] & elf_audit.SHF_ALLOC and item["size"]}
         live_symbols = []
-        expected_names = defined | {PROGRAM_SYMBOL, "LICENSE"}
+        expected_names = defined | {PROGRAM_SYMBOL, CALL_PROGRAM_SYMBOL, "LICENSE"}
         for symbol in parsed["symbols"]:
             if (symbol["section_index"] in alloc_sections and symbol["name"] and
                     symbol["type"] in {elf_audit.STT_FUNC, elf_audit.STT_OBJECT}):
@@ -735,7 +880,9 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             "component_id": spec["component_id"], "implementation": "canonical-bpf",
             "exports": [{"name": item["name"], "signature": {
                 "return": item["return_type"], "arguments": item["argument_types"]},
-                "dispatch_slot": item["dispatch_slot"], "contract": "scalar-call-v1"}
+                "dispatch_slot": item["dispatch_slot"], "contract": "scalar-call-v1",
+                "call_frame": next(method for method in interface["methods"]
+                                   if method["method_id"] == item["dispatch_slot"])}
                 for item in exports],
             "imports": [{**imports[name], "classification": "generated-import"}
                         for name in external_calls if name in imports],
@@ -746,10 +893,21 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             "effects": ["compute.pure"] if not globals_ and not external_calls and not assembly
                        else sorted({effect for item in imports.values() for effect in item["effects"]}),
             "authority": {"native_fallback": "forbidden", "koperation": "binding-required"},
-            "dispatch": {"kind": "generated-stable-slot-table", "program": PROGRAM_SYMBOL,
-                         "section": PROGRAM_SECTION,
-                         "verifier_adapter": "xdp-test-run-only",
-                         "runtime_model": "generated-root-import-portal-required"},
+            "dispatch": {
+                "kind": "generated-stable-slot-table",
+                "verifier_adapter": {"program": PROGRAM_SYMBOL,
+                                     "section": PROGRAM_SECTION,
+                                     "scope": "xdp-test-run-only"},
+                "component_call": {
+                    "program": CALL_PROGRAM_SYMBOL,
+                    "section": CALL_PROGRAM_SECTION,
+                    **interface,
+                    "subprogram_strategy": "optimizer-inline-or-fail-closed",
+                    "provider_ir_sha256": provider_ir_sha,
+                    "publication": "executor-root-generated-binding-required",
+                },
+                "runtime_model": "generated-root-import-portal-required",
+            },
         }
         (stage / "contract.json").write_bytes(canonical(contract))
         effect_by_call = {(item["caller"], item["callee"], item["ir_sha256"]): item
@@ -785,7 +943,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         for name, data in records.items():
             (stage / name).write_bytes(data)
         artifacts = {}
-        for name in ("source.ll", "wrapper.c", "wrapper.ll", "linked.ll",
+        for name in ("source.ll", "wrapper.c", "wrapper.ll", "linked.ll", "provider.ll",
                      "source-component.bpf.o", "contract.json", "entities.ndjson",
                      "relocations.ndjson", "classifications.ndjson"):
             artifacts[name] = {"sha256": sha256_file(stage / name),

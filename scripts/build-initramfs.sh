@@ -316,7 +316,7 @@ if [ "$TEST_SCOPE" = source-component-kunit ]; then
 		-I"$ROOT/kernel/tools/lib" -I"$ROOT/kernel/tools/include" \
 		-I"$ROOT/kernel/tools/include/uapi" \
 		"$ROOT/cmd/ebpfos-source-component-test.c" \
-		"$ROOT/cmd/ebpfos-sha256.c" "$LIBBPF" \
+		"$ROOT/cmd/ebpfos-sha256.c" "$ROOT/cmd/ebpfos-elf.c" "$LIBBPF" \
 		-lelf -lz -lzstd -ldl -o "$STAGE/bin/ebpfos-source-component-test"
 	mkdir -p "$STAGE/opt/source-components/linux-lib-bcd"
 	cp -a "$SOURCE_COMPONENT_PACKAGE/." \

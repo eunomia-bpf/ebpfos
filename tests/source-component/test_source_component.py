@@ -243,7 +243,7 @@ def main() -> int:
     assert manifest["component_id"] == "linux.lib.bcd"
     assert manifest["counts"] == {
         "calls": 0, "exports": 2, "functions": 2, "globals": 0,
-        "imports": 0, "koperation_obligations": 0, "relocations": 2,
+        "imports": 0, "koperation_obligations": 0, "relocations": 0,
         "unknown": 0,
     }
     assert manifest["coverage"] == {
@@ -258,8 +258,28 @@ def main() -> int:
     assert contract["imports"] == [] and contract["state_schema"] == []
     assert contract["effects"] == ["compute.pure"]
     assert len({item["dispatch_slot"] for item in contract["exports"]}) == 2
-    assert all(item["native_classification"] == "source-recompile-required"
-               and item["native_proof_status"] == "source-component-binding-required"
+    call = contract["dispatch"]["component_call"]
+    assert call["abi"] == "ebpfos-component-call-frame-v1"
+    assert call["context_size"] == 304
+    assert call["section"] == "syscall/ebpfos_source_component_call"
+    assert call["subprogram_strategy"] == "optimizer-inline-or-fail-closed"
+    assert call["publication"] == "executor-root-generated-binding-required"
+    assert call["methods"] == sorted(call["methods"], key=lambda item: item["method_id"])
+    assert {item["method_id"] for item in call["methods"]} == {
+        item["dispatch_slot"] for item in contract["exports"]
+    }
+    assert all(item["input_bytes"] == 8 and item["output_bytes"] == 8
+               for item in call["methods"])
+    assert all(item["call_frame"]["method_id"] == item["dispatch_slot"]
+               for item in contract["exports"])
+    interface = {key: call[key] for key in (
+        "abi", "context_size", "argument_encoding", "result_encoding", "methods"
+    )}
+    assert call["interface_sha256"] == "sha256:" + hashlib.sha256(
+        canonical(interface).encode("ascii")
+    ).hexdigest()
+    assert all(item["native_classification"] == "canonical-bpf"
+               and item["native_proof_status"] == "verifier-admission-required"
                for item in manifest["whole_image_reconciliation"].values())
     classifications = [json.loads(line) for line in
                        (package / "classifications.ndjson").read_text().splitlines()]
@@ -283,6 +303,9 @@ def main() -> int:
              clang, llvm_link, bpftool, "global/state requires typed arena")
     negative(root, tool, fixtures / "pointer.c", inventory, effects, donor,
              clang, llvm_link, bpftool, "unsupported non-scalar LLVM type")
+    negative(root, tool, fixtures / "recursive.c", inventory, effects, donor,
+             clang, llvm_link, bpftool,
+             "source export carries an incompatible LLVM noinline")
     negative(root, tool, fixtures / "unresolved.c", inventory, effects, donor,
              clang, llvm_link, bpftool, "regular non-symlink", symlink_source=True)
 
@@ -321,9 +344,10 @@ def main() -> int:
         assert "artifact mismatch" in output
 
     print("SOURCE_COMPONENT_FOCUSED_PASS real_tu=kernel/lib/bcd.c functions=2 "
-          "exports=2 imports=0 relocations=2 unknown=0 unresolved=REJECTED "
+          "exports=2 imports=0 relocations=0 unknown=0 unresolved=REJECTED "
           "inline_asm=KOPERATION_REQUIRED unsupported_effect=KOPERATION_REQUIRED "
           "unmatched_effect=REJECTED global=REJECTED pointer=REJECTED "
+          "recursive_subprogram=REJECTED typed_provider=GENERATED_MAPLESS "
           "bound_unlowered=REJECTED path_escape=REJECTED symlink=REJECTED "
           "input_mutants=6 inventory_vmlinux_mismatch=REJECTED reproducibility=BYTE_EXACT "
           "classification_mutant=REJECTED native_fallback=0 whole_kernel_claim=NOT_MADE")
