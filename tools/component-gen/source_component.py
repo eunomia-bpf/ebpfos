@@ -445,7 +445,7 @@ def inventory_identity(path: pathlib.Path, vmlinux: pathlib.Path) -> dict[str, s
     actual_vmlinux = sha256_file(vmlinux)
     actual_entities = sha256_file(path)
     if (manifest.get("artifact_kind") != "ebpfos-whole-image-inventory"
-            or manifest.get("format_version") != 2
+            or manifest.get("format_version") != 3
             or not isinstance(artifact, dict)
             or artifact.get("file") != "entities.ndjson"
             or artifact.get("sha256") != actual_entities
@@ -477,7 +477,20 @@ def inventory_bindings(path: pathlib.Path, functions: Sequence[Mapping[str, Any]
                         fail(f"duplicate whole-image entity for {name}")
                     classification = value.get("classification")
                     if (not isinstance(classification, dict)
-                            or classification.get("kind") not in {"canonical-bpf", "koperation"}
+                            or classification.get("kind") not in {
+                                "canonical-bpf",
+                                "koperation",
+                                "source-recompile-required",
+                                "binary-only-unresolved",
+                            }
+                            or not isinstance(classification.get("lowering"), str)
+                            or not isinstance(
+                                classification.get("classification_source"), str
+                            )
+                            or not re.fullmatch(
+                                r"sha256:[0-9a-f]{64}",
+                                str(classification.get("binding_sha256")),
+                            )
                             or not isinstance(classification.get("proof_status"), str)
                             or not SHA_RE.fullmatch(str(value.get("id")))
                             or not SHA_RE.fullmatch(str(value.get("sha256")))

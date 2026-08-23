@@ -118,13 +118,19 @@ def synthetic_mutations(tool: pathlib.Path, clang: pathlib.Path,
         def write_inventory(source_sha: str, entity_sha: str = "sha256:" + "2" * 64) -> None:
             inventory.write_text(canonical({
                 "address": 4096, "aliases": ["source_fixture"],
-                "classification": {"kind": "koperation", "proof_status": "required"},
+                "classification": {
+                    "kind": "source-recompile-required",
+                    "lowering": "source-llvm-first",
+                    "proof_status": "source-component-binding-required",
+                    "classification_source": "exact-x86-elf-inventory",
+                    "binding_sha256": "sha256:" + "4" * 64,
+                },
                 "id": "sha256:" + "1" * 64, "sha256": entity_sha,
                 "size": 16, "source_sha256": source_sha,
             }), encoding="ascii")
             data = inventory.read_bytes()
             inventory_manifest.write_text(canonical({
-                "artifact_kind": "ebpfos-whole-image-inventory", "format_version": 2,
+                "artifact_kind": "ebpfos-whole-image-inventory", "format_version": 3,
                 "artifacts": {"entities.ndjson": {
                     "bytes": len(data), "file": "entities.ndjson", "records": 1,
                     "sha256": "sha256:" + hashlib.sha256(data).hexdigest(),
@@ -252,8 +258,8 @@ def main() -> int:
     assert contract["imports"] == [] and contract["state_schema"] == []
     assert contract["effects"] == ["compute.pure"]
     assert len({item["dispatch_slot"] for item in contract["exports"]}) == 2
-    assert all(item["native_classification"] == "koperation"
-               and item["native_proof_status"] == "equivalence-proof-required"
+    assert all(item["native_classification"] == "source-recompile-required"
+               and item["native_proof_status"] == "source-component-binding-required"
                for item in manifest["whole_image_reconciliation"].values())
     classifications = [json.loads(line) for line in
                        (package / "classifications.ndjson").read_text().splitlines()]

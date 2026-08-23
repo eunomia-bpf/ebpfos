@@ -3,10 +3,11 @@
 
 This is the first whole-image compiler stage, not an execution certificate.
 It accounts for every allocatable symbol, executable byte, BTF function/state
-record, relocation, ORC row, and externally reachable ELF/BTF root.  Native
-x86 code becomes a KOperation/kprog proof obligation; existing EM_BPF code is
-recorded as canonical BPF awaiting verifier admission.  No native instruction
-is thereby approved for successor execution.
+record, relocation, ORC row, and externally reachable ELF/BTF root candidate.
+Native x86 code remains source-recompile or binary-only unresolved until an
+exact source/LLVM or explicit KOperation binding upgrades it.  Existing EM_BPF
+code is recorded as canonical BPF awaiting verifier admission.  No native
+instruction is thereby approved for successor execution.
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ from collections import Counter, defaultdict
 from typing import Any, Iterable, Iterator, Mapping, Sequence
 
 
-FORMAT_VERSION = 2
+FORMAT_VERSION = 3
 EM_X86_64 = 62
 EM_BPF = 247
 ET_REL = 1
@@ -552,33 +553,89 @@ class JsonLinesWriter:
         }
 
 
-def classification(machine: int, entity_kind: str, effects: Iterable[str]) -> dict[str, Any]:
+def classification(
+    machine: int,
+    entity_kind: str,
+    effects: Iterable[str],
+    *,
+    binary_only: bool = False,
+) -> dict[str, Any]:
+    effect_set = sorted(set(effects))
     if entity_kind == "state":
-        state_capabilities = {"image.state"}
-        if "code.execute" in effects:
-            state_capabilities.add("image.execute")
-        return {
-            "kind": "canonical-bpf",
-            "lowering": "component-state-arena",
-            "proof_status": "migration-required",
-            "effects": sorted(set(effects)),
-            "capabilities": sorted(state_capabilities),
-        }
+        capability_set = {"image.state"}
+        if "code.execute" in effect_set:
+            capability_set.add("image.execute")
+    else:
+        capability_set = set(capabilities(effect_set))
     if machine == EM_BPF:
         return {
             "kind": "canonical-bpf",
-            "lowering": "existing-em-bpf",
-            "proof_status": "verifier-admission-required",
-            "effects": sorted(set(effects)),
-            "capabilities": capabilities(effects),
+            "lowering": (
+                "component-state-arena" if entity_kind == "state"
+                else "existing-em-bpf"
+            ),
+            "proof_status": (
+                "migration-required" if entity_kind == "state"
+                else "verifier-admission-required"
+            ),
+            "classification_source": "exact-em-bpf-elf",
+            "effects": effect_set,
+            "capabilities": sorted(capability_set),
+            "provenance": {"elf_machine": "EM_BPF", "source_binding": "embedded"},
         }
     return {
-        "kind": "koperation",
-        "lowering": "x86-instruction-lifter",
-        "proof_status": "equivalence-proof-required",
-        "effects": sorted(set(effects)),
-        "capabilities": capabilities(effects),
+        "kind": "binary-only-unresolved" if binary_only else "source-recompile-required",
+        "lowering": "binary-inventory-audit" if binary_only else "source-llvm-first",
+        "proof_status": (
+            "explicit-koperation-binding-required" if binary_only
+            else "source-component-binding-required"
+        ),
+        "classification_source": "exact-x86-elf-inventory",
+        "effects": effect_set,
+        "capabilities": sorted(capability_set),
+        "provenance": {"elf_machine": "x86_64", "source_binding": "absent"},
     }
+
+
+def bind_classification(
+    value: Mapping[str, Any], subject: Mapping[str, Any]
+) -> dict[str, Any]:
+    core = {
+        key: value[key]
+        for key in (
+            "kind",
+            "lowering",
+            "proof_status",
+            "classification_source",
+            "effects",
+            "capabilities",
+            "provenance",
+        )
+    }
+    identity = {
+        key: subject.get(key)
+        for key in (
+            "id",
+            "image",
+            "source_sha256",
+            "kind",
+            "section",
+            "address",
+            "size",
+            "sha256",
+        )
+    }
+    return {
+        **core,
+        "binding_sha256": sha256_bytes(
+            canonical_bytes({"classification": core, "subject": identity})
+        ),
+    }
+
+
+def bind_entity_classification(entity: dict[str, Any]) -> dict[str, Any]:
+    entity["classification"] = bind_classification(entity["classification"], entity)
+    return entity
 
 
 def capabilities(effects: Iterable[str]) -> list[str]:
@@ -853,7 +910,7 @@ def group_entities(
                     f"{image.image_id}:{section['name']}"
                 )
             entity["state_region_id"] = region_id
-        entities.append(entity)
+        entities.append(bind_entity_classification(entity))
         for symbol in symbols:
             symbol_links[(symbol["table"], symbol["index"])] = entity_id
     return entities, allocated_symbols, symbol_links
@@ -905,19 +962,17 @@ def state_region_entities(
             "writable": writable,
         }
         descriptors.append(descriptor)
-        entities.append(
-            {
-                **descriptor,
-                "image": image.image_id,
-                "source_sha256": source_sha256,
-                "kind": "state",
-                "origin": "allocatable-state-section",
-                "root_kinds": [],
-                "classification": classification(
-                    image.machine, "state", state_effects(writable, executable_state)
-                ),
-            }
-        )
+        entities.append(bind_entity_classification({
+            **descriptor,
+            "image": image.image_id,
+            "source_sha256": source_sha256,
+            "kind": "state",
+            "origin": "allocatable-state-section",
+            "root_kinds": [],
+            "classification": classification(
+                image.machine, "state", state_effects(writable, executable_state)
+            ),
+        }))
     return entities, section_ids, section_set_summary("region", descriptors)
 
 
@@ -955,25 +1010,24 @@ def dual_use_executable_views(
                 section["size"],
             )
             view_ids[section["index"]] = view_id
-            views.append(
-                {
-                    "id": view_id,
-                    "image": image.image_id,
-                    "source_sha256": source_sha256,
-                    "kind": "basic-block",
-                    "origin": "dual-use-writable-executable-section",
-                    **descriptor,
-                    "instructions": 0,
-                    "function_id": None,
-                    "state_region_id": region_id,
-                    "root_kinds": [],
-                    "classification": classification(
-                        image.machine,
-                        "basic-block",
-                        ["code.execute", "instruction.raw", "memory.access"],
-                    ),
-                }
-            )
+            views.append(bind_entity_classification({
+                "id": view_id,
+                "image": image.image_id,
+                "source_sha256": source_sha256,
+                "kind": "basic-block",
+                "origin": "dual-use-writable-executable-section",
+                **descriptor,
+                "instructions": 0,
+                "function_id": None,
+                "state_region_id": region_id,
+                "root_kinds": [],
+                "classification": classification(
+                    image.machine,
+                    "basic-block",
+                    ["code.execute", "instruction.raw", "memory.access"],
+                    binary_only=True,
+                ),
+            }))
         descriptors.append(
             {
                 **descriptor,
@@ -1250,9 +1304,9 @@ def write_root(
         "source_sha256": source_sha256,
         "entity_id": entity_id,
         "kinds": sorted(set(kinds)),
-        "classification": binding["kind"],
-        "capabilities": binding["capabilities"],
-        "effects": binding["effects"],
+        "candidate_kind": "inventory-root-candidate",
+        "classification": dict(binding),
+        "publication_eligible": False,
     }
     if address is not None:
         record["address"] = address
@@ -1261,10 +1315,9 @@ def write_root(
         {
             "root_id": root_id,
             "entity_id": entity_id,
-            "dispatch": "generated-manifest",
-            "classification": binding["kind"],
-            "capabilities": binding["capabilities"],
-            "effects": binding["effects"],
+            "dispatch": "inventory-candidate",
+            "classification": dict(binding),
+            "publication_eligible": False,
         }
     )
 
@@ -1301,9 +1354,11 @@ def emit_native_blocks(
             "function_id": find_owner(intervals, section["name"], start, end),
             "root_kinds": [],
             "classification": classification(
-                image.machine, "basic-block", ["code.execute", "instruction.raw"]
+                image.machine, "basic-block", ["code.execute", "instruction.raw"],
+                binary_only=True,
             ),
         }
+        bind_entity_classification(value)
         entities.write(value)
         counts[value["classification"]["kind"]] += 1
         counts["basic-block"] += 1
@@ -1339,6 +1394,7 @@ def emit_native_blocks(
                 image.machine, "basic-block", current["effects"]
             ),
         }
+        bind_entity_classification(value)
         entities.write(value)
         counts[value["classification"]["kind"]] += 1
         counts["basic-block"] += 1
@@ -1446,6 +1502,7 @@ def emit_bpf_blocks(
                     image.machine, "basic-block", ["code.execute", "bpf.execute"]
                 ),
             }
+            bind_entity_classification(value)
             entities.write(value)
             counts["canonical-bpf"] += 1
             counts["basic-block"] += 1
@@ -1591,6 +1648,194 @@ def artifact_record(path: pathlib.Path, records: int) -> dict[str, Any]:
     return {"file": path.name, "sha256": sha256_file(path), "records": records, "bytes": path.stat().st_size}
 
 
+def source_component_bindings(
+    packages: Sequence[str], vmlinux_sha256: str
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    bindings: dict[str, dict[str, Any]] = {}
+    inputs = []
+    for value in packages:
+        package = pathlib.Path(value).resolve()
+        manifest_path = (
+            package / "source-component.manifest.json" if package.is_dir() else package
+        )
+        package = manifest_path.parent
+        if not manifest_path.is_file() or manifest_path.is_symlink():
+            fail(f"source-component manifest must be a regular file: {manifest_path}")
+        manifest = load_json(manifest_path)
+        if manifest_path.read_bytes() != canonical_bytes(manifest):
+            fail(f"source-component manifest is not canonical: {manifest_path}")
+        artifacts = manifest.get("artifacts")
+        required_artifacts = {
+            "source.ll",
+            "linked.ll",
+            "source-component.bpf.o",
+            "contract.json",
+            "classifications.ndjson",
+        }
+        component_inputs = manifest.get("inputs")
+        if (
+            manifest.get("artifact_kind") != "ebpfos-source-component-package"
+            or manifest.get("format_version") != 1
+            or not isinstance(manifest.get("component_id"), str)
+            or not manifest["component_id"]
+            or not isinstance(artifacts, dict)
+            or not required_artifacts <= set(artifacts)
+            or not isinstance(component_inputs, dict)
+            or component_inputs.get("kernel_vmlinux_sha256") != vmlinux_sha256
+        ):
+            fail(f"source-component package identity is incompatible: {manifest_path}")
+        for name, record in artifacts.items():
+            if not isinstance(name, str) or pathlib.PurePath(name).name != name:
+                fail(f"source-component artifact name escapes its package: {name!r}")
+            path = package / name
+            if (
+                not isinstance(record, dict)
+                or set(record) != {"sha256", "bytes"}
+                or not path.is_file()
+                or path.is_symlink()
+                or record["sha256"] != sha256_file(path)
+                or record["bytes"] != path.stat().st_size
+            ):
+                fail(f"source-component artifact identity mismatch: {path}")
+
+        contract_path = package / "contract.json"
+        contract = load_json(contract_path)
+        exports = contract.get("exports")
+        if (
+            contract_path.read_bytes() != canonical_bytes(contract)
+            or contract.get("artifact_kind") != "ebpfos-generated-component-contract"
+            or contract.get("component_id") != manifest["component_id"]
+            or contract.get("implementation") != "canonical-bpf"
+            or not isinstance(exports, list)
+            or not isinstance(contract.get("capabilities"), list)
+            or not isinstance(contract.get("effects"), list)
+        ):
+            fail(f"source-component contract is malformed: {contract_path}")
+        export_names = {
+            item.get("name") for item in exports if isinstance(item, dict)
+        }
+        if None in export_names or len(export_names) != len(exports):
+            fail(f"source-component exports are malformed or duplicate: {contract_path}")
+
+        functions: dict[str, dict[str, Any]] = {}
+        classifications_path = package / "classifications.ndjson"
+        try:
+            with classifications_path.open("r", encoding="ascii") as source:
+                for number, line in enumerate(source, 1):
+                    record = json.loads(line)
+                    if (
+                        not isinstance(record, dict)
+                        or canonical_bytes(record).decode("ascii") != line
+                    ):
+                        fail(
+                            f"non-canonical source classification at "
+                            f"{classifications_path}:{number}"
+                        )
+                    if record.get("kind") != "function":
+                        continue
+                    name = record.get("name")
+                    if (
+                        not isinstance(name, str)
+                        or not name
+                        or name in functions
+                        or record.get("classification") != "canonical-bpf"
+                        or record.get("source_sha256")
+                        != component_inputs.get("source_sha256")
+                        or record.get("object_sha256")
+                        != artifacts["source-component.bpf.o"]["sha256"]
+                        or not re.fullmatch(
+                            r"sha256:[0-9a-f]{64}", str(record.get("ir_sha256"))
+                        )
+                    ):
+                        fail(f"invalid source function classification for {name!r}")
+                    functions[name] = record
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise WholeImageError(
+                f"cannot read source classifications {classifications_path}: {exc}"
+            ) from exc
+
+        reconciliation = manifest.get("whole_image_reconciliation")
+        if not isinstance(reconciliation, dict) or not reconciliation:
+            fail(f"source-component package has no whole-image reconciliation")
+        package_sha256 = sha256_file(manifest_path)
+        entity_ids = []
+        for name, native in sorted(reconciliation.items()):
+            function = functions.get(name)
+            if (
+                name not in export_names
+                or function is None
+                or not isinstance(native, dict)
+                or not re.fullmatch(
+                    r"sha256:[0-9a-f]{64}", str(native.get("entity_id"))
+                )
+                or not re.fullmatch(
+                    r"sha256:[0-9a-f]{64}", str(native.get("entity_sha256"))
+                )
+                or native.get("source_image_sha256") != vmlinux_sha256
+                or not isinstance(native.get("address"), int)
+                or not isinstance(native.get("size"), int)
+                or native["size"] <= 0
+            ):
+                fail(f"invalid source/native reconciliation for {name!r}")
+            entity_id = native["entity_id"]
+            if entity_id in bindings:
+                fail(f"multiple source components bind whole-image entity {entity_id}")
+            provenance = {
+                "component_id": manifest["component_id"],
+                "manifest_sha256": package_sha256,
+                "source_sha256": component_inputs["source_sha256"],
+                "source_ir_sha256": artifacts["source.ll"]["sha256"],
+                "linked_ir_sha256": artifacts["linked.ll"]["sha256"],
+                "function_ir_sha256": function["ir_sha256"],
+                "bpf_object_sha256": artifacts["source-component.bpf.o"]["sha256"],
+                "contract_sha256": artifacts["contract.json"]["sha256"],
+                "native_entity_sha256": native["entity_sha256"],
+                "native_address": native["address"],
+                "native_size": native["size"],
+            }
+            bindings[entity_id] = {
+                "name": name,
+                "provenance": provenance,
+                "capabilities": sorted(set(contract["capabilities"])),
+                "effects": sorted(set(contract["effects"])),
+            }
+            entity_ids.append(entity_id)
+        inputs.append(
+            {
+                "component_id": manifest["component_id"],
+                "manifest_sha256": package_sha256,
+                "entity_ids": sorted(entity_ids),
+            }
+        )
+    return bindings, sorted(inputs, key=lambda item: item["manifest_sha256"])
+
+
+def apply_source_binding(
+    entity: dict[str, Any], source: Mapping[str, Any]
+) -> None:
+    provenance = source["provenance"]
+    if (
+        entity["image"] != "vmlinux"
+        or entity["kind"] != "function"
+        or entity["sha256"] != provenance["native_entity_sha256"]
+        or entity["address"] != provenance["native_address"]
+        or entity["size"] != provenance["native_size"]
+    ):
+        fail(f"source-component binding differs from exact entity {entity['id']}")
+    entity["classification"] = bind_classification(
+        {
+            "kind": "canonical-bpf",
+            "lowering": "source-llvm-to-canonical-bpf",
+            "proof_status": "verifier-admission-required",
+            "classification_source": "source-component-package-v1",
+            "effects": source["effects"],
+            "capabilities": source["capabilities"],
+            "provenance": provenance,
+        },
+        entity,
+    )
+
+
 def generate(args: argparse.Namespace) -> dict[str, Any]:
     vmlinux = pathlib.Path(args.vmlinux).resolve()
     modules_dir = pathlib.Path(args.modules_dir).resolve() if args.modules_dir else None
@@ -1612,6 +1857,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         inputs = image_inputs(vmlinux, modules_dir, bpf_dir, initramfs, input_stage)
         if len({image_id for image_id, _path in inputs}) != len(inputs):
             fail("duplicate image identity")
+        vmlinux_sha256 = sha256_file(vmlinux)
+        source_bindings, source_inputs = source_component_bindings(
+            args.source_component, vmlinux_sha256
+        )
+        consumed_source_bindings: set[str] = set()
         global_definitions = global_symbol_definitions(inputs)
         stage = pathlib.Path(tempfile.mkdtemp(prefix=".whole-image.", dir=output.parent))
         writers = {
@@ -1645,6 +1895,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     image, btf, source_sha256, state_regions
                 )
                 for entity in [*state_entities, *grouped, *dual_use_views]:
+                    source_binding = source_bindings.get(entity["id"])
+                    if source_binding is not None:
+                        apply_source_binding(entity, source_binding)
+                        consumed_source_bindings.add(entity["id"])
                     writers["entities.ndjson"].write(entity)
                     counts[entity["classification"]["kind"]] += 1
                     counts[entity["kind"]] += 1
@@ -1671,9 +1925,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                             entity["classification"],
                         )
                         counts["roots"] += 1
+                entity_classifications = {
+                    entity["id"]: entity["classification"]
+                    for entity in [*state_entities, *grouped, *dual_use_views]
+                }
                 for symbol in allocated_symbols:
                     section = image.sections[symbol["section_index"]]
-                    if section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE:
+                    entity_id = symbol_links.get((symbol["table"], symbol["index"]))
+                    if entity_id in entity_classifications:
+                        symbol_class = entity_classifications[entity_id]
+                    elif section["flags"] & SHF_EXECINSTR and not section["flags"] & SHF_WRITE:
                         symbol_class = classification(image.machine, "function", ["code.execute"])
                     else:
                         symbol_class = classification(
@@ -1695,7 +1956,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                             "section": section["name"],
                             "address": symbol["address"],
                             "size": symbol["size"],
-                            "entity_id": symbol_links.get((symbol["table"], symbol["index"])),
+                            "entity_id": entity_id,
                             "classification": symbol_class["kind"],
                         }
                     )
@@ -1735,8 +1996,26 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 orc = orc_metadata(image, objtool if image.machine == EM_X86_64 else None)
                 entry_record = None
                 if image.entry:
-                    binding = classification(image.machine, "function", ["code.execute", "control.transfer"])
                     root_id = stable_id("root", image_id, "elf-entry", image.entry)
+                    root_subject = {
+                        "id": root_id,
+                        "image": image_id,
+                        "source_sha256": source_sha256,
+                        "kind": "entry-root-candidate",
+                        "section": None,
+                        "address": image.entry,
+                        "size": None,
+                        "sha256": None,
+                    }
+                    binding = bind_classification(
+                        classification(
+                            image.machine,
+                            "function",
+                            ["code.execute", "control.transfer"],
+                            binary_only=image.machine == EM_X86_64,
+                        ),
+                        root_subject,
+                    )
                     write_root(
                         writers["roots.ndjson"],
                         writers["portal-roots.ndjson"],
@@ -1764,7 +2043,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         "elf_type": image.elf_type,
                         "machine": "x86_64" if image.machine == EM_X86_64 else "EM_BPF",
                         "entry": image.entry,
-                        "entry_root": entry_record,
+                        "entry_root_candidate": entry_record,
                         "sections": len(image.sections),
                         "alloc_symbols": len(allocated_symbols),
                         "relocations": len(image.relocations),
@@ -1778,22 +2057,47 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         "state": state_summary,
                     }
                 )
+        missing_source_bindings = sorted(
+            set(source_bindings) - consumed_source_bindings
+        )
+        if missing_source_bindings:
+            fail(
+                "source-component bindings do not resolve exact whole-image entities: "
+                f"{missing_source_bindings}"
+            )
         artifact_records = {}
         for name, writer in writers.items():
             artifact_records[name] = writer.close()
         writers.clear()
-        total = counts["canonical-bpf"] + counts["koperation"]
+        total = sum(
+            counts[name]
+            for name in (
+                "canonical-bpf",
+                "koperation",
+                "source-recompile-required",
+                "binary-only-unresolved",
+            )
+        )
         if not input_records or not counts["function"] or not counts["basic-block"] or not counts["state"] or not counts["roots"]:
             fail("whole-image input produced an empty function/basic-block/state/root class")
         manifest = {
             "format_version": FORMAT_VERSION,
             "artifact_kind": "ebpfos-whole-image-inventory",
-            "coverage_schema": "alloc-state-relocation-dual-use-v2",
-            "classification_complete": True,
+            "coverage_schema": "source-first-provenance-v3",
+            "classification_complete": not (
+                counts["source-recompile-required"]
+                or counts["binary-only-unresolved"]
+            ),
             "state_byte_coverage_complete": True,
             "runtime_relocation_entity_binding_complete": True,
             "execution_proof_complete": False,
             "terminal_zero_donor_certificate": False,
+            "publication_ready": False,
+            "runtime_generated_roots_only": False,
+            "classification_inputs": {
+                "source_components": source_inputs,
+                "explicit_koperations": [],
+            },
             "inputs": input_records,
             "runtime_archive": (
                 {
@@ -1827,11 +2131,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 ),
             },
             "artifacts": artifact_records,
-            "entry_roots": sorted(entry_roots),
+            "entry_root_candidates": sorted(entry_roots),
             "counts": {
                 "total": total,
                 "canonical_bpf": counts["canonical-bpf"],
-                "koperation": counts["koperation"],
+                "koperation_explicit": counts["koperation"],
+                "source_unresolved": counts["source-recompile-required"],
+                "binary_only_unresolved": counts["binary-only-unresolved"],
+                "required_unproved": total,
                 "unknown": 0,
                 "functions": counts["function"],
                 "basic_blocks": counts["basic-block"],
@@ -1850,15 +2157,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "btf_records": artifact_records["btf.ndjson"]["records"],
                 "relocations": artifact_records["relocations.ndjson"]["records"],
                 "runtime_relocations": counts["runtime-relocations"],
-                "roots": counts["roots"],
+                "inventory_root_candidates": counts["roots"],
             },
             "boundary": {
-                "classification": "complete for the exact enumerated ELF inputs",
+                "classification": "unresolved native candidates cannot publish without exact source or explicit KOperation bindings",
                 "state": "every allocatable storage byte has one section owner; symbol entities are typed views",
-                "dual_use": "writable executable storage also has a distinct raw KOperation proof obligation",
-                "relocations": "every allocatable relocation has entity owners; WAX sources remain raw control-flow obligations",
-                "koperation": "proof obligations only; no native x86 is admitted",
-                "canonical_bpf": "verifier/migration obligations remain",
+                "dual_use": "writable executable storage also has a distinct binary-only unresolved executable view",
+                "relocations": "every allocatable relocation has entity owners; WAX control flow remains unresolved",
+                "koperation": "only explicit exact operation/equivalence bindings may select KOperation; none are supplied in this stage",
+                "canonical_bpf": "EM_BPF or exact source/LLVM bindings only; verifier/migration obligations remain",
+                "roots": "ELF/BTF/symbol records are conservative inventory candidates, not runtime or hardware roots",
                 "runtime": "no root cutover, donor retirement, or execution claim",
             },
         }
@@ -1901,7 +2209,7 @@ def lines(path: pathlib.Path) -> Iterator[dict[str, Any]]:
 
 def verify(args: argparse.Namespace) -> dict[str, Any]:
     if not args.vmlinux or not (args.bpf_dir or args.initramfs):
-        fail("format-v2 verification requires exact vmlinux and BPF/initramfs inputs")
+        fail("format-v3 verification requires exact vmlinux and BPF/initramfs inputs")
     directory = pathlib.Path(args.manifest_dir).resolve()
     manifest_path = directory / "whole-image.manifest.json"
     manifest = load_json(manifest_path)
@@ -1911,9 +2219,11 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         manifest.get("format_version") != FORMAT_VERSION
         or manifest.get("artifact_kind") != "ebpfos-whole-image-inventory"
         or manifest.get("coverage_schema")
-        != "alloc-state-relocation-dual-use-v2"
+        != "source-first-provenance-v3"
         or manifest.get("state_byte_coverage_complete") is not True
         or manifest.get("runtime_relocation_entity_binding_complete") is not True
+        or manifest.get("publication_ready") is not False
+        or manifest.get("runtime_generated_roots_only") is not False
     ):
         fail("wrong whole-image manifest format")
     expected_files = {
@@ -1941,6 +2251,15 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     inputs = manifest.get("inputs")
     if not isinstance(inputs, list) or not inputs:
         fail("whole-image manifest has no input images")
+    source_bindings, source_inputs = source_component_bindings(
+        args.source_component, sha256_file(pathlib.Path(args.vmlinux).resolve())
+    )
+    expected_classification_inputs = {
+        "source_components": source_inputs,
+        "explicit_koperations": [],
+    }
+    if manifest.get("classification_inputs") != expected_classification_inputs:
+        fail("classification inputs differ from exact source/KOperation bindings")
 
     def valid_section_summary(value: object, kind: str) -> bool:
         plural = kind + "s"
@@ -1973,11 +2292,13 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         ):
             fail("invalid or duplicate whole-image input identity")
         input_records[record["id"]] = record
-        if record.get("entry_root") is not None:
-            if not re.fullmatch(r"sha256:[0-9a-f]{64}", str(record["entry_root"])):
+        if record.get("entry_root_candidate") is not None:
+            if not re.fullmatch(
+                r"sha256:[0-9a-f]{64}", str(record["entry_root_candidate"])
+            ):
                 fail(f"invalid entry-root identity for {record['id']}")
-            expected_entry_roots.add(record["entry_root"])
-    if manifest.get("entry_roots") != sorted(expected_entry_roots):
+            expected_entry_roots.add(record["entry_root_candidate"])
+    if manifest.get("entry_root_candidates") != sorted(expected_entry_roots):
         fail("manifest entry-root index differs from input identities")
     module_inputs = manifest.get("module_inputs")
     module_set = {
@@ -2007,21 +2328,47 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     def valid_strings(value: object) -> bool:
         return (
             isinstance(value, list)
-            and bool(value)
             and value == sorted(set(value))
             and all(isinstance(item, str) and item for item in value)
         )
 
-    def binding(value: object, what: str) -> dict[str, Any]:
+    def binding(
+        value: object, what: str, subject: Mapping[str, Any]
+    ) -> dict[str, Any]:
+        required = {
+            "kind",
+            "lowering",
+            "proof_status",
+            "classification_source",
+            "effects",
+            "capabilities",
+            "provenance",
+            "binding_sha256",
+        }
         if (
             not isinstance(value, dict)
-            or value.get("kind") not in {"canonical-bpf", "koperation"}
+            or set(value) != required
+            or value.get("kind") not in {
+                "canonical-bpf",
+                "koperation",
+                "source-recompile-required",
+                "binary-only-unresolved",
+            }
+            or not isinstance(value.get("lowering"), str)
+            or not value["lowering"]
             or not isinstance(value.get("proof_status"), str)
             or not value["proof_status"]
+            or not isinstance(value.get("classification_source"), str)
+            or not value["classification_source"]
             or not valid_strings(value.get("effects"))
             or not valid_strings(value.get("capabilities"))
+            or not isinstance(value.get("provenance"), dict)
+            or not value["provenance"]
         ):
             fail(f"incomplete or unknown classification for {what}")
+        expected = bind_classification(value, subject)
+        if expected != value:
+            fail(f"classification provenance binding mismatch for {what}")
         return value
 
     relocation_entity_references = set()
@@ -2063,7 +2410,9 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             fail(f"duplicate entity id {entity['id']}")
         entity_ids.add(entity["id"])
         image_source(entity, f"entity {entity['id']}")
-        entity_binding = binding(entity["classification"], f"entity {entity['id']}")
+        entity_binding = binding(
+            entity["classification"], f"entity {entity['id']}", entity
+        )
         if (
             not re.fullmatch(r"sha256:[0-9a-f]{64}", str(entity["id"]))
             or entity["kind"] not in {"function", "basic-block", "state"}
@@ -2080,6 +2429,45 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         ):
             fail(f"unknown entity classification for {entity['id']}")
         entity_bindings[entity["id"]] = entity_binding
+        source_binding = source_bindings.get(entity["id"])
+        if source_binding is not None:
+            expected_entity = dict(entity)
+            apply_source_binding(expected_entity, source_binding)
+            if expected_entity["classification"] != entity_binding:
+                fail(f"source-component classification mismatch for {entity['id']}")
+        elif input_records[entity["image"]]["machine"] == "x86_64":
+            expected_kind = (
+                "binary-only-unresolved"
+                if entity.get("origin") in {
+                    "dual-use-writable-executable-section",
+                    "undecoded-executable-bytes",
+                }
+                else "source-recompile-required"
+            )
+            if (
+                entity_binding["kind"] != expected_kind
+                or entity_binding["classification_source"]
+                != "exact-x86-elf-inventory"
+                or entity_binding["lowering"]
+                != (
+                    "binary-inventory-audit"
+                    if expected_kind == "binary-only-unresolved"
+                    else "source-llvm-first"
+                )
+                or entity_binding["provenance"]
+                != {"elf_machine": "x86_64", "source_binding": "absent"}
+            ):
+                fail(
+                    f"native entity lacks an exact source or explicit KOperation "
+                    f"binding {entity['id']}"
+                )
+        elif (
+            entity_binding["kind"] != "canonical-bpf"
+            or entity_binding["classification_source"] != "exact-em-bpf-elf"
+            or entity_binding["provenance"]
+            != {"elf_machine": "EM_BPF", "source_binding": "embedded"}
+        ):
+            fail(f"EM_BPF entity has a forged classification {entity['id']}")
         if entity["id"] in relocation_entity_references:
             relocation_entities[entity["id"]] = entity["image"]
         if entity.get("origin") == "allocatable-state-section":
@@ -2150,12 +2538,14 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
                 "image": entity["image"],
                 "source_sha256": entity["source_sha256"],
                 "kinds": entity["root_kinds"],
-                "classification": entity_binding["kind"],
-                "effects": entity_binding["effects"],
-                "capabilities": entity_binding["capabilities"],
+                "candidate_kind": "inventory-root-candidate",
+                "classification": entity_binding,
+                "publication_eligible": False,
             }
     if len(entity_ids) != manifest["artifacts"]["entities.ndjson"]["records"]:
         fail("entity record count mismatch")
+    if not set(source_bindings) <= entity_ids:
+        fail("source-component bindings are absent from the entity inventory")
     for image_id, record in input_records.items():
         descriptors = sorted(
             state_region_descriptors[image_id], key=lambda value: value["section_index"]
@@ -2164,22 +2554,34 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         if measured_state != record["state"]:
             fail(f"allocatable state-byte closure differs for {image_id}")
     for image_id, record in input_records.items():
-        root_id = record.get("entry_root")
+        root_id = record.get("entry_root_candidate")
         if root_id is None:
             continue
         entry_binding = classification(
             EM_X86_64 if record["machine"] == "x86_64" else EM_BPF,
             "function",
             ["code.execute", "control.transfer"],
+            binary_only=record["machine"] == "x86_64",
         )
+        entry_subject = {
+            "id": root_id,
+            "image": image_id,
+            "source_sha256": record["sha256"],
+            "kind": "entry-root-candidate",
+            "section": None,
+            "address": record["entry"],
+            "size": None,
+            "sha256": None,
+        }
+        entry_binding = bind_classification(entry_binding, entry_subject)
         expected_roots[root_id] = {
             "entity_id": None,
             "image": image_id,
             "source_sha256": record["sha256"],
             "kinds": ["elf-entry"],
-            "classification": entry_binding["kind"],
-            "effects": entry_binding["effects"],
-            "capabilities": entry_binding["capabilities"],
+            "candidate_kind": "inventory-root-candidate",
+            "classification": entry_binding,
+            "publication_eligible": False,
         }
 
     symbol_ids = set()
@@ -2216,7 +2618,12 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
             or symbol["address"] < 0
             or not isinstance(symbol["size"], int)
             or symbol["size"] < 0
-            or symbol["classification"] not in {"canonical-bpf", "koperation"}
+            or symbol["classification"] not in {
+                "canonical-bpf",
+                "koperation",
+                "source-recompile-required",
+                "binary-only-unresolved",
+            }
         ):
             fail(f"invalid or duplicate symbol record {symbol['id']}")
         symbol_ids.add(symbol["id"])
@@ -2371,7 +2778,21 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     root_bindings = {}
     for root in lines(directory / "roots.ndjson"):
         image_source(root, f"root {root.get('id')}")
-        if root.get("id") in root_ids:
+        required = {
+            "id",
+            "image",
+            "source_sha256",
+            "entity_id",
+            "kinds",
+            "candidate_kind",
+            "classification",
+            "publication_eligible",
+        }
+        if (
+            frozenset(root)
+            not in {frozenset(required), frozenset(required | {"address"})}
+            or root.get("id") in root_ids
+        ):
             fail(f"duplicate root id {root.get('id')}")
         root_ids.add(root.get("id"))
         root_bindings[root.get("id")] = root
@@ -2385,14 +2806,25 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     portal_ids = set()
     for portal in lines(directory / "portal-roots.ndjson"):
         root_id = portal.get("root_id")
-        if root_id in portal_ids or root_id not in root_ids:
+        if (
+            set(portal)
+            != {
+                "root_id",
+                "entity_id",
+                "dispatch",
+                "classification",
+                "publication_eligible",
+            }
+            or root_id in portal_ids
+            or root_id not in root_ids
+        ):
             fail(f"duplicate or unknown generated portal root {root_id}")
-        if portal.get("dispatch") != "generated-manifest":
+        if portal.get("dispatch") != "inventory-candidate":
             fail(f"non-generated portal binding for {root_id}")
         root = root_bindings[root_id]
         if any(
             portal.get(name) != root.get(name)
-            for name in ("entity_id", "classification", "effects", "capabilities")
+            for name in ("entity_id", "classification", "publication_eligible")
         ):
             fail(f"portal/root binding mismatch for {root_id}")
         portal_ids.add(root_id)
@@ -2403,7 +2835,10 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     measured = {
         "total": sum(classification_counts.values()),
         "canonical_bpf": classification_counts["canonical-bpf"],
-        "koperation": classification_counts["koperation"],
+        "koperation_explicit": classification_counts["koperation"],
+        "source_unresolved": classification_counts["source-recompile-required"],
+        "binary_only_unresolved": classification_counts["binary-only-unresolved"],
+        "required_unproved": sum(classification_counts.values()),
         "unknown": 0,
         "functions": entity_kind_counts["function"],
         "basic_blocks": entity_kind_counts["basic-block"],
@@ -2424,20 +2859,32 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         ),
         "writable_executable_views": len(dual_use_views),
         "runtime_relocations": runtime_relocations,
-        "roots": len(root_ids),
+        "inventory_root_candidates": len(root_ids),
     }
     for key, value in measured.items():
         if counts.get(key) != value:
             fail(f"manifest count mismatch for {key}: expected {value}, got {counts.get(key)}")
-    if not all(measured[key] for key in ("total", "functions", "basic_blocks", "state", "roots")):
+    if not all(
+        measured[key]
+        for key in (
+            "total",
+            "functions",
+            "basic_blocks",
+            "state",
+            "inventory_root_candidates",
+        )
+    ):
         fail("empty whole-image inventory class")
+    expected_complete = not (
+        measured["source_unresolved"] or measured["binary_only_unresolved"]
+    )
     if (
-        not manifest.get("classification_complete")
+        manifest.get("classification_complete") is not expected_complete
         or not manifest.get("state_byte_coverage_complete")
         or not manifest.get("runtime_relocation_entity_binding_complete")
         or counts.get("unknown") != 0
     ):
-        fail("whole-image classification is incomplete")
+        fail("whole-image classification boundary is inconsistent")
     if manifest.get("execution_proof_complete") or manifest.get("terminal_zero_donor_certificate"):
         fail("inventory stage cannot claim execution or zero-donor completion")
 
@@ -2562,6 +3009,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     inventory_bpf.add_argument("--initramfs")
     inventory.add_argument("--objdump", default="/usr/bin/objdump")
     inventory.add_argument("--objtool", required=True)
+    inventory.add_argument("--source-component", action="append", default=[])
     inventory.add_argument("--output", required=True)
     check = subparsers.add_parser("verify", help="verify a generated manifest fail-closed")
     check.add_argument("--manifest-dir", required=True)
@@ -2570,6 +3018,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     check_bpf = check.add_mutually_exclusive_group()
     check_bpf.add_argument("--bpf-dir")
     check_bpf.add_argument("--initramfs")
+    check.add_argument("--source-component", action="append", default=[])
     return parser.parse_args(argv)
 
 
@@ -2584,8 +3033,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(
         "WHOLE_IMAGE_COVERAGE "
         f"total={counts['total']} bpf={counts['canonical_bpf']} "
-        f"koperation={counts['koperation']} unknown={counts['unknown']} "
-        f"roots={counts['roots']} proofs_complete=0"
+        f"koperation_explicit={counts['koperation_explicit']} "
+        f"source_unresolved={counts['source_unresolved']} "
+        f"binary_only_unresolved={counts['binary_only_unresolved']} "
+        f"unknown={counts['unknown']} "
+        f"root_candidates={counts['inventory_root_candidates']} "
+        "publication_ready=0 proofs_complete=0"
     )
     return 0
 
