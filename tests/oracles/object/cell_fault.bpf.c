@@ -4,9 +4,8 @@
 #define CELL_V2_TAG 0x5632000000000000ULL
 
 /*
- * Valid during shadow replay, then faults on a foreground mutation.  The
- * nucleus must treat the failed attempt as an invisible stutter and forward-
- * roll back to the prior implementation in a fresh epoch.
+ * Test oracle: valid during shadow replay, then faults on a foreground
+ * mutation so rollback remains observable without a production hook.
  */
 SEC("raw_tp/ebpfos_cell_fault")
 int cell_fault(struct ebpfos_bpf_call_ctx *ctx)

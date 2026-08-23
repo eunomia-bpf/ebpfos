@@ -10,7 +10,7 @@ trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 
 python3 -m json.tool "$matrix" >/dev/null
 python3 "$tool" "$matrix" |
-	grep -Fx 'MVP_COMPONENT_CLOSURE closed=0 donor_dependent=10 required=34 unimplemented=24 unknown=0 closure_complete=0'
+	grep -Fx 'MVP_COMPONENT_CLOSURE closed=0 donor_dependent=1 required=34 unimplemented=33 unknown=0 closure_complete=0'
 "$root/tests/mvp-closure/check-native-boundary.sh"
 python3 "$mutator" --matrix "$matrix" --output "$temporary"
 for mutant in "$temporary"/*.json; do

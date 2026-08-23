@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "ebpfos_bpf.h"
 
-/* CELL V1 stores a 28-bit value plus its complement. */
+/* Test oracle: CELL V1 stores a 28-bit value plus its complement. */
 SEC("raw_tp/ebpfos_cell_v1")
 int cell_v1(struct ebpfos_bpf_call_ctx *ctx)
 {

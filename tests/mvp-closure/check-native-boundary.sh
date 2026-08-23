@@ -11,8 +11,9 @@ forbidden='(^|[^[:alnum:]_])(getrandom|rng|virtio|pci|mmio|dma|iommu|irq|apic)([
 # Retired raw-hook graph and per-subsystem callsites must never return.  This
 # scan is deliberately limited to eBPFOS additions rather than upstream Linux
 # tracing/LSM infrastructure.
-legacy_hook_pattern='ebpfos_component_run_hook|ebpfos_run_hook|ebpfos_hook_enabled|CONFIG_EBPFOS_(SYSCALL|VFS|MM|BLOCK|NET|DRIVER)_HOOK|linux/ebpfos_ops\.h'
-if rg -n "$legacy_hook_pattern" "$root/kernel" \
+legacy_hook_pattern='ebpfos_component_run_hook|ebpfos_run_hook|ebpfos_hook_enabled|CONFIG_EBPFOS_(SYSCALL|VFS|MM|BLOCK|NET|DRIVER)_HOOK|linux/ebpfos_ops\.h|EBPFOS_(MAX_ARGS|MAX_STATE_SLOTS|STATE_F_MIGRATED)|EBPFOS_HOOK_|EBPFOS_ABI_(SYSCALL|VFS|SCHED|MM|BLOCK|NET|SECURITY|DRIVER)|EBPFOS_(VERDICT|ACTION)|ebpfos_ioc_(set_hook|set_state|commit|status|run)|EBPFOS_IOC_(BEGIN|SET_HOOK|COMMIT|ABORT|STATUS|RUN|SET_STATE)|ebpfos_action_|hook_count'
+if rg -n "$legacy_hook_pattern" "$root/kernel" "$root/cmd" \
+	"$root/components/include" "$root/kernel-module" \
 	--glob '*.[ch]' --glob Kconfig --glob Makefile; then
 	echo "retired eBPFOS per-subsystem hook returned" >&2
 	exit 1
@@ -43,8 +44,48 @@ if [ "$actual_transitions" != "$expected_transition_list" ]; then
 	exit 1
 fi
 
-# Host-only LSM/sched_ext probes may remain source oracles, but production
-# initramfs assembly must not install the retired hook loader or policy shims.
+# Retired parent-side raw hooks, struct_ops, LSM, and sched_ext shims are dead
+# source as well as absent from the initramfs.  Test-only object-model programs
+# live under tests/oracles and are outside this production source inventory.
+parent_manual_pattern='SEC\("raw_tp/ebpfos_|\.struct_ops\.link|SEC\("lsm/|sched_ext'
+if rg -n "$parent_manual_pattern" "$root/components" \
+	"$root/scripts/build-native-bpf.sh"; then
+	echo "retired parent-side manual hook source returned" >&2
+	exit 1
+fi
+for retired in \
+	components/syscall/syscall.bpf.c \
+	components/syscall/test_override.bpf.c \
+	components/filesystem/filesystem.bpf.c \
+	components/filesystem/test_deny_len6.bpf.c \
+	components/memory/memory.bpf.c \
+	components/block/block.bpf.c \
+	components/network/network.bpf.c \
+	components/driver/driver.bpf.c \
+	components/driver/lifecycle.bpf.c \
+	components/security/security.bpf.c \
+	components/security/lsm.bpf.c \
+	components/scheduler/scheduler.bpf.c \
+	components/scheduler/sched_ext.bpf.c \
+	components/subsystems/subsystems.bpf.c \
+	components/subsystems/test_subsystems.bpf.c \
+	components/tcp/tcp.bpf.c; do
+	if [ -e "$root/$retired" ]; then
+		echo "retired parent-side manual hook source still exists: $retired" >&2
+		exit 1
+	fi
+done
+oracle_sites=$(rg -l 'SEC\("raw_tp/ebpfos_' "$root/tests/oracles" \
+	--glob '*.bpf.c' | sed "s#^$root/##" | LC_ALL=C sort)
+expected_oracle_sites=$(printf '%s\n%s\n%s\n' \
+	tests/oracles/object/cell_fault.bpf.c \
+	tests/oracles/object/cell_v1.bpf.c \
+	tests/oracles/object/cell_v2.bpf.c | LC_ALL=C sort)
+if [ "$oracle_sites" != "$expected_oracle_sites" ]; then
+	printf '%s\n' "$oracle_sites" >&2
+	echo "test-only raw tracepoint inventory changed without review" >&2
+	exit 1
+fi
 if rg -n 'ebpfos-load|for name in .*\b(syscall|filesystem|scheduler|memory|block|network|security|driver|lifecycle)\b' \
 	"$root/scripts/build-initramfs.sh" "$root/initramfs/init.c"; then
 	echo "manual role hook escaped into the production initramfs" >&2
@@ -95,7 +136,8 @@ executor_sha=$(sha256sum "$executor" | cut -d ' ' -f 1)
 koperation_spec_sha=$(sha256sum \
 	"$root/kernel/kernel/ebpfos/koperation-operations.json" | cut -d ' ' -f 1)
 manual_path_files=$(printf '%s\n' "$actual_transitions" | wc -l)
+test_oracle_raw_tracepoints=$(printf '%s\n' "$oracle_sites" | wc -l)
 printf 'MVP_NATIVE_BOUNDARY_PASS root_kfuncs=3 sleepable_portal=1 atomic_portal=0 binding_native_calls=0 role_specific_calls=0 koperation_status=OPERATION_SPECIFIC_DEBT executor_sha256=sha256:%s koperation_spec_sha256=sha256:%s\n' \
 	"$executor_sha" "$koperation_spec_sha"
-printf 'MVP_MANUAL_INGRESS_INVENTORY legacy_hotpath_hooks=0 legacy_raw_hook_graph=absent residual_manual_path_files=%s manual_hooks=%s manual_hook_unit=production_file generated_roots_only=false test_oracle_only=2\n' \
-	"$manual_path_files" "$manual_path_files"
+printf 'MVP_MANUAL_INGRESS_INVENTORY legacy_hotpath_hooks=0 legacy_raw_hook_graph=absent manual_transition_files=%s manual_paths=NONZERO generated_roots_only=false test_oracle_raw_tracepoints=%s\n' \
+	"$manual_path_files" "$test_oracle_raw_tracepoints"

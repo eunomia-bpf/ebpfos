@@ -3,7 +3,7 @@
 
 #define CELL_V2_TAG 0x5632000000000000ULL
 
-/* CELL V2 deliberately uses split limbs and a tag, not V1's complement. */
+/* Test oracle: V2 uses split limbs and a tag, not V1's complement. */
 SEC("raw_tp/ebpfos_cell_v2")
 int cell_v2(struct ebpfos_bpf_call_ctx *ctx)
 {
