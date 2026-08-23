@@ -53,7 +53,17 @@ COMPONENT_CALL_DOMAIN = 3
 COMPONENT_CALL_PROFILE = 3
 COMPONENT_CALL_FLAGS = admission_wire.COMPONENT_CALL_SEMANTIC_FLAGS
 COMPONENT_CALL_METHOD = 0x5343414C
-COMPONENT_CALL_ROLES = (0x434F4D5000000001, 0x434F4D5000000002)
+COMPONENT_CALL_ROLES = (
+    0x434F4D5000000001,
+    0x434F4D5000000002,
+    0x4D4D55524F4F5401,
+)
+MMU_ROOT_STATE_METHOD = 0x4D4D5552
+MMU_ROOT_STATE_PROVIDER_TYPE = 0x4D4D5550524F5601
+MMU_ROOT_STATE_SCHEMA = 0x4D4D555354415401
+MMU_ROOT_STATE_VALUE_SIZE = 104
+MMU_ROOT_STATE_CAPABILITY = 1 << 4
+MMU_ROOT_STATE_EFFECTS = (1 << 0) | (1 << 4)
 MAP_FLAGS = (
     admission_wire.RESOURCE_FLAG_FROZEN_BEFORE_LOAD
     | admission_wire.RESOURCE_FLAG_EXCLUSIVE_PROGRAM_OWNER
@@ -337,6 +347,24 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
             COMPONENT_CALL_ROLES[0],
             '#define EBPFOS_COMPONENT_CALL_ROLE_1 0x%016xULL' %
             COMPONENT_CALL_ROLES[1],
+            '#define EBPFOS_COMPONENT_CALL_ROLE_2 0x%016xULL' %
+            COMPONENT_CALL_ROLES[2],
+            '#define EBPFOS_MMU_ROOT_STATE_PROVIDER_OBJECT "%s"' %
+            component["root_state"]["object"],
+            '#define EBPFOS_MMU_ROOT_STATE_PROVIDER_SECTION "%s"' %
+            component["root_state"]["section"],
+            '#define EBPFOS_MMU_ROOT_STATE_MAP_SYMBOL "%s"' %
+            component["root_state"]["map_symbol"],
+            '#define EBPFOS_MMU_ROOT_STATE_METHOD 0x%08xULL' %
+            MMU_ROOT_STATE_METHOD,
+            '#define EBPFOS_MMU_ROOT_STATE_VALUE_SIZE %uU' %
+            MMU_ROOT_STATE_VALUE_SIZE,
+            '#define EBPFOS_MMU_ROOT_STATE_SOURCE_ID 0x%016xULL' %
+            component["root_state"]["source_id"],
+            '#define EBPFOS_MMU_ROOT_STATE_TARGET_ID 0x%016xULL' %
+            component["root_state"]["target_id"],
+            '#define EBPFOS_MMU_ROOT_STATE_ALPHA_SHA256 "%s"' %
+            component["root_state"]["alpha_sha256"],
         ))
     hardware = program.get("hardware_root")
     if hardware:
@@ -549,6 +577,35 @@ def audit_mapless_program(obj: pathlib.Path, section_name: str) -> dict[str, Any
     image = parsed["data"][section["offset"]:section["offset"] + section["size"]]
     return {"elf_sha256": digest(obj.read_bytes()), "instructions": len(image) // 8,
             "load_image_sha256": digest(image)}
+
+
+def audit_stateful_program(obj: pathlib.Path, section_name: str,
+                           map_symbol: str) -> dict[str, Any]:
+    parsed = elf_audit.parse_elf(obj)
+    section = parsed["section_by_name"].get(section_name)
+    if not section or not section["size"] or section["size"] % 8:
+        fail("missing stateful component BPF program section")
+    image = bytearray(parsed["data"][section["offset"]:
+                                     section["offset"] + section["size"]])
+    relocations = [item for item in parsed["relocations"]
+                   if item["target_index"] == section["index"]]
+    if len(relocations) != 1:
+        fail("stateful component must have one exact map relocation")
+    relocation = relocations[0]
+    offset = relocation["offset"]
+    if (relocation["type"] != 1 or relocation["symbol"] != map_symbol or
+            offset % 8 or offset + 16 > len(image)):
+        fail("stateful component map relocation identity mismatch")
+    image[offset + 1] = (1 << 4) | (image[offset + 1] & 0xf)
+    struct.pack_into("<i", image, offset + 4, 0)
+    struct.pack_into("<i", image, offset + 12, 0)
+    return {
+        "elf_sha256": digest(obj.read_bytes()),
+        "instructions": len(image) // 8,
+        "load_image_sha256": digest(image),
+        "section": section_name,
+        "map_symbol": map_symbol,
+    }
 
 
 def audit_kprog_component(obj: pathlib.Path, section_name: str,
@@ -878,6 +935,7 @@ def make_caller_descriptor(host_digest: bytes, program: dict[str, Any],
                            policy_generation: int | None = None,
                            policy_digest: bytes | None = None) -> bytes:
     map_digest = hashlib.sha256(map_bytes).digest()
+    import_authority, import_effects = struct.unpack_from("<QQ", map_bytes, 16)
     contract_digest = hashlib.sha256(
         b"eBPFOS-executor-import-contract-v1\0" + contract_wire
     ).digest()
@@ -926,8 +984,8 @@ def make_caller_descriptor(host_digest: bytes, program: dict[str, Any],
         "initial_map_sha256": map_digest, "abi_id": IMPORT_ABI_ID,
         "abi_version": 1, "context_size": context_size,
         "runtime_schema_u64": IMPORT_SCHEMA,
-        "capability_mask": predecessor["authority"],
-        "effect_mask": predecessor["effects"],
+        "capability_mask": import_authority,
+        "effect_mask": import_effects,
         "prog_type": admission_wire.BPF_PROG_TYPE_SYSCALL,
         "semantic_prog_flags": META_FLAGS,
         "exact_insn_count": program["instructions"],
@@ -997,6 +1055,102 @@ def make_component_call_descriptor(host_digest: bytes, program: dict[str, Any],
         "resource": {name: 0 for name in admission_wire.RESOURCE_INPUT_FIELDS},
     }
     return admission_wire.pack_stateless_component_descriptor(fields)
+
+
+def mmu_root_state_image(platform_digest: str, root_state_id: int,
+                         generation: int) -> tuple[bytes, bytes, bytes]:
+    if not root_state_id or not generation:
+        fail("MMU root-state identity and generation must be nonzero")
+    platform = bytes.fromhex(platform_digest[7:])
+    mapping_set = hashlib.sha256(
+        b"eBPFOS-mmu-root-state-test-mappings-v1\0" + platform
+    ).digest()
+    alpha = hashlib.sha256(
+        b"eBPFOS-mmu-root-state-alpha-v1\0" +
+        struct.pack("<QQ", 4, 12) + mapping_set
+    ).digest()
+    image = struct.pack(
+        "<IIQQQQ32s32s", 1, 0, root_state_id, generation, 4, 12,
+        mapping_set, alpha,
+    )
+    if len(image) != MMU_ROOT_STATE_VALUE_SIZE:
+        fail("MMU root-state wire size drift")
+    return image, mapping_set, alpha
+
+
+def make_mmu_root_state_descriptor(
+        host_digest: bytes, program: dict[str, Any],
+        predecessor: dict[str, Any], version: int, map_image: bytes,
+        contract_wire: bytes) -> bytes:
+    map_digest = hashlib.sha256(map_image).digest()
+    component_id = hashlib.sha256(
+        b"eBPFOS-mmu-root-state-component-v1\0"
+    ).digest()[:16]
+    resource = {
+        "kind": admission_wire.RESOURCE_KIND_ARRAY_MAP,
+        "flags": MAP_FLAGS,
+        "map_type": 2,
+        "key_size": 4,
+        "value_size": MMU_ROOT_STATE_VALUE_SIZE,
+        "max_entries": 1,
+        "map_flags": 1 << 7,
+        "map_extra": 0,
+        "logical_bytes": 4 + MMU_ROOT_STATE_VALUE_SIZE,
+        "canonical_bytes": MMU_ROOT_STATE_VALUE_SIZE,
+    }
+    fields = {
+        "flags": admission_wire.DESCRIPTOR_FLAG_TEST_ONLY,
+        "domain": COMPONENT_CALL_DOMAIN,
+        "use": COMPONENT_CALL_USE,
+        "code_format": admission_wire.CODE_FORMAT_BPF_ELF,
+        "verifier_profile": COMPONENT_CALL_PROFILE,
+        "realm_id": bytes.fromhex("44306f2b7acc4442b4ea2e690c9e18d5"),
+        "policy_generation": predecessor["policy_generation"],
+        "policy_record_digest": predecessor["policy_digest"],
+        "host_policy_sha256": host_digest,
+        "component_id": component_id,
+        "component_version": version,
+        "provider_type_id": MMU_ROOT_STATE_PROVIDER_TYPE,
+        "transition_id": int.from_bytes(component_id[:8], "little") or 1,
+        "predecessor_policy_generation": predecessor["policy_generation"],
+        "predecessor_policy_digest": predecessor["policy_digest"],
+        "predecessor_content_digest": predecessor["content_digest"],
+        "contract_sha256": hashlib.sha256(
+            b"eBPFOS-mmu-root-state-contract-v1\0" + contract_wire
+        ).digest(),
+        "interface_sha256": hashlib.sha256(
+            b"eBPFOS-component-call-frame-v1\0"
+        ).digest(),
+        "authority_sha256": hashlib.sha256(
+            b"eBPFOS-mmu-root-state-read-authority-v1\0"
+        ).digest(),
+        "abstract_schema_sha256": hashlib.sha256(
+            b"eBPFOS-mmu-root-state-alpha-v1\0"
+        ).digest(),
+        "concrete_schema_sha256": hashlib.sha256(
+            b"eBPFOS-mmu-root-state-wire-v1\0" +
+            struct.pack("<I", MMU_ROOT_STATE_VALUE_SIZE)
+        ).digest(),
+        "attested_elf_sha256": bytes.fromhex(program["elf_sha256"][7:]),
+        "load_image_sha256": bytes.fromhex(program["load_image_sha256"][7:]),
+        "initial_map_sha256": map_digest,
+        "abi_id": COMPONENT_CALL_ABI_ID,
+        "abi_version": 1,
+        "context_size": COMPONENT_CONTEXT_SIZE,
+        "runtime_schema_u64": MMU_ROOT_STATE_SCHEMA,
+        "capability_mask": MMU_ROOT_STATE_CAPABILITY,
+        "effect_mask": MMU_ROOT_STATE_EFFECTS,
+        "prog_type": admission_wire.BPF_PROG_TYPE_SYSCALL,
+        "semantic_prog_flags": COMPONENT_CALL_FLAGS,
+        "exact_insn_count": program["instructions"],
+        "max_verified_insns": 1_000_000,
+        "max_stack_depth": 512,
+        "max_ctx_offset": COMPONENT_CONTEXT_SIZE,
+        "max_tail_calls": 0,
+        "max_call_bytes": COMPONENT_CONTEXT_SIZE,
+        "resource": resource,
+    }
+    return admission_wire.pack_component_descriptor(fields)
 
 
 def mapless_successor_descriptor(base: bytes) -> bytes:
@@ -1267,6 +1421,11 @@ def bundle(command: argparse.Namespace) -> None:
     ]
     if len(component_programs) != 2:
         fail("component call profile requires two generated role providers")
+    root_state_program = audit_stateful_program(
+        command.root_state_provider_object,
+        "syscall/ebpfos_mmu_root_state",
+        "ebpfos_mmu_root_state_arena",
+    )
 
     hardware = hardware_root_gen.definition(
         command.hardware_roots, command.koperation_spec
@@ -1337,6 +1496,14 @@ def bundle(command: argparse.Namespace) -> None:
     )
     require_policy_covers_descriptor(command.package, policy,
                                       hardware_caller_descriptor)
+    root_state_source_id = 0x535243524F4F5401
+    root_state_target_id = 0x544754524F4F5402
+    root_state_source_image, root_state_mapping, root_state_alpha = \
+        mmu_root_state_image(value["platform_sha256"], root_state_source_id, 1)
+    root_state_target_image, target_mapping, target_alpha = \
+        mmu_root_state_image(value["platform_sha256"], root_state_target_id, 2)
+    if (root_state_mapping != target_mapping or root_state_alpha != target_alpha):
+        fail("MMU root-state successor does not refine the same Alpha")
     component_descriptors = [
         make_component_call_descriptor(
             host_digest, program, role_sets["source"][index], index + 1,
@@ -1344,10 +1511,21 @@ def bundle(command: argparse.Namespace) -> None:
         )
         for index, program in enumerate(component_programs)
     ]
+    root_state_source_descriptor = make_mmu_root_state_descriptor(
+        host_digest, root_state_program, role_sets["source"][0], 1,
+        root_state_source_image, command.contract.read_bytes(),
+    )
+    component_descriptors.append(root_state_source_descriptor)
     component_successor_descriptors = [
         mapless_successor_descriptor(descriptor)
-        for descriptor in component_descriptors
+        for descriptor in component_descriptors[:2]
     ]
+    root_state_predecessor = descriptor_role_bytes(root_state_source_descriptor)
+    root_state_target_descriptor = make_mmu_root_state_descriptor(
+        host_digest, root_state_program, root_state_predecessor, 2,
+        root_state_target_image, command.contract.read_bytes(),
+    )
+    component_successor_descriptors.append(root_state_target_descriptor)
     role_sets["component"] = []
     for index, descriptor in enumerate(component_descriptors):
         require_policy_covers_descriptor(command.package, policy, descriptor)
@@ -1374,12 +1552,21 @@ def bundle(command: argparse.Namespace) -> None:
         role_sets["component-successor"][0], context_size,
         command.contract.read_bytes(),
     )
-    component_import_manifest = import_manifest_bytes(
-        value, role_sets["component"][0], method_id=COMPONENT_CALL_METHOD,
-        discriminator_offset=8, discriminator_size=8,
-        discriminator_value=COMPONENT_CALL_METHOD,
-        discriminator_mask=(1 << 64) - 1,
-    )
+    component_import_manifest = import_manifest_set_bytes(value, [{
+        "role": role_sets["component"][0],
+        "method_id": COMPONENT_CALL_METHOD,
+        "discriminator_offset": 8,
+        "discriminator_size": 8,
+        "discriminator_value": COMPONENT_CALL_METHOD,
+        "discriminator_mask": (1 << 64) - 1,
+    }, {
+        "role": role_sets["component"][2],
+        "method_id": MMU_ROOT_STATE_METHOD,
+        "discriminator_offset": 8,
+        "discriminator_size": 8,
+        "discriminator_value": MMU_ROOT_STATE_METHOD,
+        "discriminator_mask": (1 << 64) - 1,
+    }])
     component_caller_descriptor = make_caller_descriptor(
         host_digest, component_caller_program, component_import_manifest,
         role_sets["component"][0], COMPONENT_IMPORT_TEST_CONTEXT_SIZE,
@@ -1404,6 +1591,8 @@ def bundle(command: argparse.Namespace) -> None:
         shutil.copyfile(command.hardware_roots, stage / "hardware-roots.json")
         shutil.copyfile(command.koperation_spec,
                         stage / "koperation-operations.json")
+        shutil.copyfile(command.root_state_provider_object,
+                        stage / "mmu-root-state.bpf.o")
         for index, obj in enumerate(command.component_provider_objects, 1):
             shutil.copyfile(obj, stage / f"component-provider-v{index}.bpf.o")
         (stage / "executor-root.generated.h").write_bytes(
@@ -1415,6 +1604,14 @@ def bundle(command: argparse.Namespace) -> None:
                                            {"object": f"component-provider-v{index}.bpf.o"}
                                            for index in (1, 2)
                                        ],
+                                       "root_state": {
+                                           "object": "mmu-root-state.bpf.o",
+                                           "section": root_state_program["section"],
+                                           "map_symbol": root_state_program["map_symbol"],
+                                           "source_id": root_state_source_id,
+                                           "target_id": root_state_target_id,
+                                           "alpha_sha256": root_state_alpha.hex(),
+                                       },
                                    },
                                    "hardware_root": {
                                        "object": "hardware-root-component.bpf.o",
@@ -1501,8 +1698,8 @@ def bundle(command: argparse.Namespace) -> None:
             requests.append({"id": phase, "payload": payload_path.relative_to(stage).as_posix(),
                              "signature": f"signatures/{phase}.p7s", "max_signature_bytes": 16384})
         for generation, descriptors in (
-            ("component-provider", component_descriptors),
-            ("component-successor", component_successor_descriptors),
+            ("component-provider", component_descriptors[:2]),
+            ("component-successor", component_successor_descriptors[:2]),
         ):
             for index, descriptor in enumerate(descriptors, 1):
                 name = f"{generation}-v{index}"
@@ -1525,6 +1722,33 @@ def bundle(command: argparse.Namespace) -> None:
                     "signature": f"signatures/{name}.p7s",
                     "max_signature_bytes": 16384,
                 })
+        for name, descriptor, image in (
+            ("mmu-root-state-source", root_state_source_descriptor,
+             root_state_source_image),
+            ("mmu-root-state-target", root_state_target_descriptor,
+             root_state_target_image),
+        ):
+            image_path = stage / "maps" / f"{name}.bin"
+            descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
+            payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
+            image_path.write_bytes(image)
+            descriptor_path.write_bytes(descriptor)
+            payload_path.write_bytes(
+                admission_wire.admission_signing_payload(descriptor)
+            )
+            records.append({
+                "id": name,
+                "content_digest": admission_wire.content_digest(descriptor),
+                "descriptor": file_record(stage, descriptor_path),
+                "resources": [file_record(stage, image_path)],
+                "signing_payload": file_record(stage, payload_path),
+            })
+            requests.append({
+                "id": name,
+                "payload": payload_path.relative_to(stage).as_posix(),
+                "signature": f"signatures/{name}.p7s",
+                "max_signature_bytes": 16384,
+            })
         for index, (descriptor, successor) in enumerate(zip(
                 hardware_descriptors, hardware_successor_descriptors,
                 strict=True)):
@@ -1674,25 +1898,44 @@ def bundle(command: argparse.Namespace) -> None:
                     "caller_program": caller_program,
                     "component_call": {
                         "context": "sleepable",
-                        "state_resources": "explicit-empty-set",
+                        "state_resources": "at-most-one-frozen-readonly-array",
                         "providers": [
                             {"object": file_record(
                                 stage, stage / f"component-provider-v{index}.bpf.o"
                              ), "program": component_programs[index - 1]}
                             for index in (1, 2)
                         ],
+                        "root_state_provider": {
+                            "object": file_record(
+                                stage, stage / "mmu-root-state.bpf.o"
+                            ),
+                            "program": root_state_program,
+                            "source_image": file_record(
+                                stage,
+                                stage / "maps/mmu-root-state-source.bin",
+                            ),
+                            "target_image": file_record(
+                                stage,
+                                stage / "maps/mmu-root-state-target.bin",
+                            ),
+                            "mapping_set_sha256": "sha256:" +
+                                root_state_mapping.hex(),
+                            "alpha_sha256": "sha256:" + root_state_alpha.hex(),
+                            "activation": "not-ready",
+                            "retirement": "not-claimed",
+                        },
                         "caller_program": component_caller_program,
                         "roles": [
                             {"role_type": f"0x{COMPONENT_CALL_ROLES[index]:016x}",
                              "content_digest": "sha256:" +
                                 role_sets["component"][index]["content_digest"].hex()}
-                            for index in range(2)
+                            for index in range(3)
                         ],
                         "successor_roles": [
                             {"role_type": f"0x{COMPONENT_CALL_ROLES[index]:016x}",
                              "content_digest": "sha256:" +
                                 role_sets["component-successor"][index]["content_digest"].hex()}
-                            for index in range(2)
+                            for index in range(3)
                         ],
                     },
                     "hardware_root": {
@@ -1798,6 +2041,14 @@ def verify(command: argparse.Namespace) -> None:
             fail("portal provider object set is incomplete")
         for record in manifest["portal_provider_objects"].values():
             checked_file(command.output, record)
+        root_state = manifest["component_call"]["root_state_provider"]
+        for name in ("object", "source_image", "target_image"):
+            checked_file(command.output, root_state[name])
+        if (root_state["activation"] != "not-ready" or
+                root_state["retirement"] != "not-claimed" or
+                not SHA256.fullmatch(root_state["mapping_set_sha256"]) or
+                not SHA256.fullmatch(root_state["alpha_sha256"])):
+            fail("MMU root-state boundary is invalid")
         checked_file(command.output, manifest["generated_header"])
         rotation = manifest["rotation_policy"]
         if (rotation["generation"] != 3 or
@@ -1813,8 +2064,11 @@ def verify(command: argparse.Namespace) -> None:
             checked_file(command.output, descriptor["descriptor"])
             map_keys = set(descriptor) & {"map_image", "map_prefix"}
             if "resources" in descriptor:
-                if map_keys or descriptor["resources"] != []:
-                    fail("stateless descriptor resource closure is invalid")
+                resources = descriptor["resources"]
+                if map_keys or not isinstance(resources, list) or len(resources) > 1:
+                    fail("component descriptor resource closure is invalid")
+                for resource in resources:
+                    checked_file(command.output, resource)
             elif len(map_keys) == 1:
                 checked_file(command.output, descriptor[map_keys.pop()])
             else:
@@ -1844,6 +2098,8 @@ def main() -> int:
                            required=True)
         build.add_argument("--component-provider-object", dest="component_provider_objects",
                            type=pathlib.Path, action="append", required=True)
+        build.add_argument("--root-state-provider-object", type=pathlib.Path,
+                           required=True)
         build.add_argument("--hardware-provider-object", type=pathlib.Path,
                            required=True)
         build.add_argument("--hardware-roots", type=pathlib.Path,

@@ -1518,7 +1518,8 @@ static int validate_policy_bytes(const struct ebpfos_package *package,
 		(package->test_only ? ((1ULL << 2) |
 		 EBPFOS_VERIFIER_PROFILE_COMPONENT_CALL_MASK) : 0ULL);
 	uint64_t expected_capabilities = EBPFOS_CAP_FILE_ALL |
-		(package->test_only ? ((1ULL << 3) | (1ULL << 63)) : 0ULL);
+		(package->test_only ? ((1ULL << 3) | (1ULL << 4) |
+		 (1ULL << 63)) : 0ULL);
 	uint64_t expected_effects = EBPFOS_EFFECT_FILE_PROVIDER_ALL |
 		(package->test_only ? ((1ULL << 6) | (1ULL << 63)) : 0ULL);
 

@@ -129,7 +129,8 @@
         "domain_bit",
         "verifier_profile_bit",
         "context",
-        "state_resources"
+        "state_resources",
+        "state_read_capability_bit"
       ],
       "properties": {
         "domain_bit": {
@@ -144,7 +145,11 @@
           "const": "sleepable"
         },
         "state_resources": {
-          "const": "explicit-empty-set"
+          "const": "at-most-one-frozen-readonly-array"
+        },
+        "state_read_capability_bit": {
+          "type": "integer",
+          "const": 4
         }
       }
     },

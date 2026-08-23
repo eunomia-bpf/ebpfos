@@ -42,6 +42,10 @@ for variant in 1 2; do
 		-o "$OUT/component_call_test_provider_v$variant.bpf.o"
 done
 "$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+	-I"$ROOT/components/include" -Wall -Wextra -Werror \
+	-c "$ROOT/components/mvp/root/mmu_root_state.bpf.c" \
+	-o "$OUT/mmu_root_state.bpf.o"
+"$CLANG" -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 	-DEBPFOS_FILE_V1_TEST_LOSSY_EXPORT=1 \
 	-I"$ROOT/components/include" -Wall -Wextra -Werror \
 	-c "$ROOT/components/file/file_v1.bpf.c" \
@@ -94,11 +98,12 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--portal-provider-v2-object "$OUT/executor_portal_test_provider_v2.bpf.o" \
 		--component-provider-object "$OUT/component_call_test_provider_v1.bpf.o" \
 		--component-provider-object "$OUT/component_call_test_provider_v2.bpf.o" \
+		--root-state-provider-object "$OUT/mmu_root_state.bpf.o" \
 		--hardware-provider-object "$EXECUTOR_ROOT_WORK/hardware-root.bpf.o" \
 		--hardware-roots "$ROOT/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
 		--koperation-spec "$KERNEL/kernel/ebpfos/koperation-operations.json" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
-		--runtime-policy-sha256 sha256:6e40103f2ba4f69da793252446a97925f3b930a7a00249a68fa6b7cab83799d3 \
+		--runtime-policy-sha256 sha256:8ad3dd1373afd1aa6cae19713e66b80c5bd77c1f65c5cd5f9c13b12016ab5df9 \
 		--output "$EXECUTOR_ROOT_PACKAGE"
 	"$ROOT/scripts/sign-executor-root-bundle.sh" \
 		"$ROOT/.build/admission/fault-test" "$EXECUTOR_ROOT_PACKAGE"
@@ -111,11 +116,12 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--portal-provider-v2-object "$OUT/executor_portal_test_provider_v2.bpf.o" \
 		--component-provider-object "$OUT/component_call_test_provider_v1.bpf.o" \
 		--component-provider-object "$OUT/component_call_test_provider_v2.bpf.o" \
+		--root-state-provider-object "$OUT/mmu_root_state.bpf.o" \
 		--hardware-provider-object "$EXECUTOR_ROOT_WORK/hardware-root.bpf.o" \
 		--hardware-roots "$ROOT/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
 		--koperation-spec "$KERNEL/kernel/ebpfos/koperation-operations.json" \
 		--vmlinux "$VMLINUX" --bpftool "$BPFTOOL" \
-		--runtime-policy-sha256 sha256:6e40103f2ba4f69da793252446a97925f3b930a7a00249a68fa6b7cab83799d3 \
+		--runtime-policy-sha256 sha256:8ad3dd1373afd1aa6cae19713e66b80c5bd77c1f65c5cd5f9c13b12016ab5df9 \
 		--output "$EXECUTOR_ROOT_PACKAGE"
 fi
 

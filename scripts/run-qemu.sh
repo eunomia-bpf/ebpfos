@@ -229,7 +229,7 @@ if [ "$TEST_SCOPE" = component-call-kunit ]; then
 			exit 1
 		fi
 	done
-	if ! grep -Eq 'EBPFOS_COMPONENT_CALL_PROFILE_PASS verifier=ADMITTED portal=SYNCHRONOUS frame=304 resources=EMPTY map_id=0 direct_test_run=EPERM nonempty_resource=EINVAL epoch=1->2 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* typed_results=EXACT method_mismatch=ENOENT discriminator_mismatch=EACCES input_write=VERIFIER_EACCES map_reference=VERIFIER_EACCES rollback=BURNED candidate_ids=RETIRED old_ids=RETIRED instance_replacement=SAME_IMAGES native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE' "$RESULT_DIR/stdout.log" ||
+	if ! grep -Eq 'EBPFOS_COMPONENT_CALL_PROFILE_PASS verifier=ADMITTED portal=SYNCHRONOUS frame=304 resources=STATELESS_OR_ONE_FROZEN_READONLY_ARRAY state_map=SEALED_HASH_BOUND direct_test_run=EPERM bad_map_flags=EINVAL unfrozen_map=EPERM state_write=VERIFIER_EACCES epoch=1->2 roles=3 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* root_state_old=0x[0-9a-f]+ root_state_new=0x[0-9a-f]+ alpha=[0-9a-f]{64} alpha_equivalent=EXACT application_memory=EXACT application_pre=[1-9][0-9]* application_post=[1-9][0-9]* application_operations=[1-9][0-9]* cr3_before=0x[0-9a-f]+ cr3_after=0x[0-9a-f]+ activation=NOT_READY retirement=NOT_CLAIMED method_mismatch=ENOENT discriminator_mismatch=EACCES input_write=VERIFIER_EACCES rollback=BURNED:3 candidate_ids=RETIRED:3 old_ids=RETIRED:3 instance_replacement=SAME_IMAGES native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "focused component-call evidence marker absent"
 		exit 1

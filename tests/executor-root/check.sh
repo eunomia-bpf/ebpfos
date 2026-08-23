@@ -6,7 +6,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 vmlinux=${EXECUTOR_ROOT_VMLINUX:?EXECUTOR_ROOT_VMLINUX is required}
 bpftool=${BPFTOOL:-"$root/kernel/tools/bpf/bpftool/bpftool"}
 package=${EXECUTOR_ROOT_ADMISSION_PACKAGE:-"$root/.build/admission/fault-test/package"}
-runtime_sha=sha256:6e40103f2ba4f69da793252446a97925f3b930a7a00249a68fa6b7cab83799d3
+runtime_sha=sha256:8ad3dd1373afd1aa6cae19713e66b80c5bd77c1f65c5cd5f9c13b12016ab5df9
 contract="$root/contracts/platform/executor-root-regression.json"
 matrix="$root/contracts/platform/x86_64-kvm-virtio.mvp.json"
 temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-executor-root.XXXXXX")
@@ -35,6 +35,10 @@ for variant in 1 2; do
 		-c "$root/components/mvp/root/component_call_test_provider.bpf.c" \
 		-o "$temporary/component-call-test-provider-v$variant.bpf.o"
 done
+clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+	-I"$root/components/include" -Wall -Wextra -Werror \
+	-c "$root/components/mvp/root/mmu_root_state.bpf.c" \
+	-o "$temporary/mmu-root-state.bpf.o"
 python3 "$root/tools/component-gen/hardware_root_gen.py" \
 	--table "$root/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
 	--koperation-spec "$root/kernel/kernel/ebpfos/koperation-operations.json" \
@@ -79,23 +83,31 @@ python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
 	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
 	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
 	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
+	--root-state-provider-object "$temporary/mmu-root-state.bpf.o" \
 	--hardware-provider-object "$temporary/hardware-root.bpf.o" \
 	--hardware-roots "$root/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
 	--koperation-spec "$root/kernel/kernel/ebpfos/koperation-operations.json" \
 	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
 	--output "$temporary/bundle"
-python3 "$root/tools/component-gen/executor_root_gen.py" verify \
-	--contract "$contract" --matrix "$matrix" --package "$package" \
-	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
-	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
-	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
-	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
-	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
-	--hardware-provider-object "$temporary/hardware-root.bpf.o" \
-	--hardware-roots "$root/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
-	--koperation-spec "$root/kernel/kernel/ebpfos/koperation-operations.json" \
-	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
-	--output "$temporary/bundle"
+
+verify_bundle()
+{
+	python3 "$root/tools/component-gen/executor_root_gen.py" verify \
+		--contract "$contract" --matrix "$matrix" --package "$package" \
+		--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
+		--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
+		--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
+		--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
+		--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
+		--root-state-provider-object "$temporary/mmu-root-state.bpf.o" \
+		--hardware-provider-object "$temporary/hardware-root.bpf.o" \
+		--hardware-roots "$root/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
+		--koperation-spec "$root/kernel/kernel/ebpfos/koperation-operations.json" \
+		--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
+		--output "$1"
+}
+
+verify_bundle "$temporary/bundle"
 
 python3 - "$root" "$temporary/bundle" <<'PY'
 import pathlib
@@ -151,43 +163,42 @@ for source_path in hardware:
             raise SystemExit(f"hardware-root successor contract drift: {name}")
 for name in ("component-publisher", "component-successor-publisher"):
     manifest = (bundle / f"maps/{name}.manifest.bin").read_bytes()
-    if struct.unpack_from("<Q", manifest, 16)[0] != 0:
-        raise SystemExit("bottom-authority component manifest amplified rights")
-print("EXECUTOR_COMPONENT_SUCCESSOR_PASS predecessor=EXACT contract=STABLE authority=BOTTOM hardware_root=EXACT")
+    if struct.unpack_from("<Q", manifest, 16)[0] != 1 << 4:
+        raise SystemExit("typed state-read component authority is not exact")
+source_state = (bundle / "descriptors/mmu-root-state-source.descriptor.bin").read_bytes()
+target_state = (bundle / "descriptors/mmu-root-state-target.descriptor.bin").read_bytes()
+offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
+if target_state[offset:offset + 32] != bytes.fromhex(
+        admission_wire.content_digest(source_state)[7:]):
+    raise SystemExit("MMU root-state successor did not bind its predecessor")
+print("EXECUTOR_COMPONENT_SUCCESSOR_PASS predecessor=EXACT contract=STABLE authority=STATE_READ_EXACT state_resource=FROZEN_READONLY_ARRAY hardware_root=EXACT")
 PY
 
 cp -a "$temporary/bundle" "$temporary/stale-bundle"
 printf '\001' >>"$temporary/stale-bundle/maps/target.manifest.bin"
-if python3 "$root/tools/component-gen/executor_root_gen.py" verify \
-	--contract "$contract" --matrix "$matrix" --package "$package" \
-	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
-	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
-	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
-	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
-	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
-	--hardware-provider-object "$temporary/hardware-root.bpf.o" \
-	--hardware-roots "$root/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
-	--koperation-spec "$root/kernel/kernel/ebpfos/koperation-operations.json" \
-	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
-	--output "$temporary/stale-bundle"; then
+if verify_bundle "$temporary/stale-bundle"; then
 	echo "stale executor-root map mutant passed" >&2
+	exit 1
+fi
+
+cp -a "$temporary/bundle" "$temporary/stale-root-state-bundle"
+python3 - "$temporary/stale-root-state-bundle/maps/mmu-root-state-target.bin" <<'PY'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+value = bytearray(path.read_bytes())
+value[-1] ^= 1
+path.write_bytes(value)
+PY
+if verify_bundle "$temporary/stale-root-state-bundle"; then
+	echo "stale MMU root-state image mutant passed" >&2
 	exit 1
 fi
 
 cp -a "$temporary/bundle" "$temporary/stale-policy-bundle"
 printf '\001' >>"$temporary/stale-policy-bundle/policies/g3.record.bin"
-if python3 "$root/tools/component-gen/executor_root_gen.py" verify \
-	--contract "$contract" --matrix "$matrix" --package "$package" \
-	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
-	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
-	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v2.bpf.o" \
-	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
-	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
-	--hardware-provider-object "$temporary/hardware-root.bpf.o" \
-	--hardware-roots "$root/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
-	--koperation-spec "$root/kernel/kernel/ebpfos/koperation-operations.json" \
-	--bpftool "$bpftool" --runtime-policy-sha256 "$runtime_sha" \
-	--output "$temporary/stale-policy-bundle"; then
+if verify_bundle "$temporary/stale-policy-bundle"; then
 	echo "stale executor-root rotation policy mutant passed" >&2
 	exit 1
 fi
@@ -199,6 +210,7 @@ if python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
 	--portal-provider-v2-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
 	--component-provider-object "$temporary/component-call-test-provider-v1.bpf.o" \
 	--component-provider-object "$temporary/component-call-test-provider-v2.bpf.o" \
+	--root-state-provider-object "$temporary/mmu-root-state.bpf.o" \
 	--hardware-provider-object "$temporary/hardware-root.bpf.o" \
 	--hardware-roots "$root/contracts/platform/x86_64-kvm-virtio.hardware-roots.json" \
 	--koperation-spec "$root/kernel/kernel/ebpfos/koperation-operations.json" \

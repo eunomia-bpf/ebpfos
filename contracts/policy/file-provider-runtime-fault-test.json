@@ -61,7 +61,8 @@
     "domain_bit": 3,
     "verifier_profile_bit": 3,
     "context": "sleepable",
-    "state_resources": "explicit-empty-set"
+    "state_resources": "at-most-one-frozen-readonly-array",
+    "state_read_capability_bit": 4
   },
   "koperation_substrate": {
     "capability_bit": 3,

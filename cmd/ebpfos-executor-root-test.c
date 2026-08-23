@@ -111,6 +111,31 @@ struct portal_reader_arg {
 	unsigned int cpu;
 };
 
+struct ebpfos_mmu_root_state {
+	uint32_t version;
+	uint32_t flags;
+	uint64_t root_state_id;
+	uint64_t generation;
+	uint64_t mapping_count;
+	uint64_t page_shift;
+	uint8_t mapping_set_sha256[32];
+	uint8_t alpha_sha256[32];
+};
+
+struct mmu_workload_state {
+	uint8_t *arena;
+	size_t arena_size;
+	atomic_ullong operations;
+	atomic_uint pre;
+	atomic_uint post;
+	atomic_uint errors;
+	atomic_uint published;
+	atomic_uint stop;
+};
+
+_Static_assert(sizeof(struct ebpfos_mmu_root_state) ==
+	       EBPFOS_MMU_ROOT_STATE_VALUE_SIZE, "MMU root-state ABI drift");
+
 _Static_assert(sizeof(struct ebpfos_executor_root_manifest) == 6200,
 	       "executor-root manifest ABI drift");
 _Static_assert(sizeof(struct ebpfos_executor_root_request) ==
@@ -1403,13 +1428,116 @@ out:
 	return error;
 }
 
+static int mmu_root_state_provider_load(
+	int control, int successor, struct ebpfos_admitted_component *component)
+{
+	union bpf_attr test_attr = {};
+	struct ebpfos_program_load_opts load = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+		.map_symbol = EBPFOS_MMU_ROOT_STATE_MAP_SYMBOL,
+		.map_fd = -1,
+	};
+	struct ebpfos_component_desc_v1 descriptor;
+	struct ebpfos_ioc_admission_seal request = {
+		.map_fd = -1,
+		.admission_fd = -1,
+	};
+	struct ebpfos_mmu_root_state state;
+	char path[256];
+	void *wire = NULL, *signature = NULL;
+	size_t size = 0, signature_size = 0;
+	uint32_t key = 0;
+	int error = -1;
+
+	memset(component, 0, sizeof(*component));
+	component->admission_fd = component->prog_fd = component->map_fd = -1;
+	if (snprintf(path, sizeof(path),
+		     ROOT_PATH "/descriptors/mmu-root-state-%s.descriptor.bin",
+		     successor ? "target" : "source") >= (int)sizeof(path))
+		goto out;
+	wire = read_file(path, sizeof(descriptor), sizeof(descriptor), &size);
+	if (!wire)
+		goto out;
+	memcpy(&descriptor, wire, sizeof(descriptor));
+	free(wire);
+	wire = NULL;
+	if (snprintf(path, sizeof(path),
+		     ROOT_PATH "/signatures/mmu-root-state-%s.p7s",
+		     successor ? "target" : "source") >= (int)sizeof(path))
+		goto out;
+	signature = read_file(path, 0, EBPFOS_ADMISSION_MAX_SIGNATURE,
+			      &signature_size);
+	if (!signature || snprintf(path, sizeof(path),
+		     ROOT_PATH "/maps/mmu-root-state-%s.bin",
+		     successor ? "target" : "source") >= (int)sizeof(path))
+		goto out;
+	wire = read_file(path, sizeof(state), sizeof(state), &size);
+	if (!wire)
+		goto out;
+	memcpy(&state, wire, sizeof(state));
+	free(wire);
+	wire = NULL;
+	component->map_fd = ebpfos_create_array_map(
+		sizeof(key), sizeof(state), 1, BPF_F_RDONLY_PROG);
+	if (component->map_fd < 0 ||
+	    ebpfos_map_update(component->map_fd, &key, &state, BPF_ANY) ||
+	    ebpfos_map_freeze(component->map_fd))
+		goto out;
+	load.map_fd = component->map_fd;
+	if (snprintf(path, sizeof(path), ROOT_PATH "/%s",
+		     EBPFOS_MMU_ROOT_STATE_PROVIDER_OBJECT) >= (int)sizeof(path))
+		goto out;
+	component->prog_fd = ebpfos_load_program(
+		path, EBPFOS_MMU_ROOT_STATE_PROVIDER_SECTION, &load);
+	if (component->prog_fd < 0 ||
+	    fd_id(component->prog_fd, 1, &component->prog_id) ||
+	    fd_id(component->map_fd, 0, &component->map_id))
+		goto out;
+	test_attr.test.prog_fd = (uint32_t)component->prog_fd;
+	errno = 0;
+	if (!bpf_syscall(BPF_PROG_TEST_RUN, &test_attr) || errno != EPERM)
+		goto out;
+	request.prog_fd = component->prog_fd;
+	request.map_fd = component->map_fd;
+	request.signature_size = (uint32_t)signature_size;
+	request.signature = (uintptr_t)signature;
+	request.descriptor = descriptor;
+	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &request) ||
+	    request.admission_fd < 0 ||
+	    request.admission_state != EBPFOS_ADMISSION_FRESH ||
+	    request.prog_id != component->prog_id ||
+	    request.map_id != component->map_id || !request.grant_id)
+		goto out;
+	component->admission_fd = request.admission_fd;
+	component->grant_id = request.grant_id;
+	memcpy(component->content_digest, request.content_digest, 32);
+	memcpy(component->program_digest, request.program_digest, 32);
+	memcpy(component->map_digest, request.map_digest, 32);
+	error = 0;
+out:
+	if (error) {
+		if (request.admission_fd >= 0)
+			close(request.admission_fd);
+		ebpfos_admitted_component_close(component);
+	}
+	free(signature);
+	free(wire);
+	return error;
+}
+
 static int component_provider_pair(
-	int control, int successor, struct ebpfos_admitted_component roles[2])
+	int control, int successor, struct ebpfos_admitted_component roles[3])
 {
 	if (component_provider_load(control, 1, successor, &roles[0]))
 		return -1;
 	if (component_provider_load(control, 2, successor, &roles[1])) {
 		ebpfos_admitted_component_close(&roles[0]);
+		return -1;
+	}
+	if (mmu_root_state_provider_load(control, successor, &roles[2])) {
+		ebpfos_admitted_component_close(&roles[0]);
+		ebpfos_admitted_component_close(&roles[1]);
 		return -1;
 	}
 	return 0;
@@ -1605,11 +1733,22 @@ static void hardware_root_publish_call(
 
 static void component_publish_call(
 	struct ebpfos_executor_root_call *call, uint64_t expected, uint64_t target,
-	const struct ebpfos_admitted_component roles[2], uint32_t flags)
+	const struct ebpfos_admitted_component roles[3], uint32_t flags)
 {
-	publish_call(call, expected, target, roles, flags);
+	memset(call, 0, sizeof(*call));
+	call->action = EBPFOS_EXECUTOR_ROOT_ACTION_PUBLISH;
+	call->request.version = EBPFOS_EXECUTOR_ROOT_ABI_VERSION;
+	call->request.flags = flags;
+	call->request.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->request.expected_epoch = expected;
+	call->request.target_epoch = target;
+	call->request.role_count = 3;
+	call->request.roles[0].admission_fd = roles[0].admission_fd;
 	call->request.roles[0].role_type = EBPFOS_COMPONENT_CALL_ROLE_0;
+	call->request.roles[1].admission_fd = roles[1].admission_fd;
 	call->request.roles[1].role_type = EBPFOS_COMPONENT_CALL_ROLE_1;
+	call->request.roles[2].admission_fd = roles[2].admission_fd;
+	call->request.roles[2].role_type = EBPFOS_COMPONENT_CALL_ROLE_2;
 }
 
 static int run_component_import(
@@ -1654,6 +1793,58 @@ static void component_import_call(
 	memcpy(call->portal.context.input, &first, sizeof(first));
 	memcpy(call->portal.context.input + sizeof(first), &second,
 	       sizeof(second));
+}
+
+static void mmu_root_state_import_call(
+	struct ebpfos_component_import_test_ctx *call, uint64_t epoch)
+{
+	memset(call, 0, sizeof(*call));
+	call->action = EBPFOS_EXECUTOR_IMPORT_ACTION_CALL;
+	call->portal.version = EBPFOS_EXECUTOR_IMPORT_MANIFEST_VERSION;
+	call->portal.flags = EBPFOS_EXECUTOR_CALL_F_EXPECT_EPOCH;
+	call->portal.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.role_type = EBPFOS_COMPONENT_CALL_ROLE_2;
+	call->portal.expected_epoch = epoch;
+	call->portal.context_size = sizeof(call->portal.context);
+	call->portal.method_id = EBPFOS_MMU_ROOT_STATE_METHOD;
+	call->portal.context.version = EBPFOS_COMPONENT_CALL_ABI_VERSION;
+	call->portal.context.method_id = EBPFOS_MMU_ROOT_STATE_METHOD;
+	call->portal.context.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.context.epoch = epoch;
+	call->portal.context.output_capacity = EBPFOS_MMU_ROOT_STATE_VALUE_SIZE;
+}
+
+static int mmu_root_state_expected(int successor,
+				   struct ebpfos_mmu_root_state *state)
+{
+	char path[256];
+	void *wire;
+	size_t size = 0;
+
+	if (!state || snprintf(path, sizeof(path),
+		ROOT_PATH "/maps/mmu-root-state-%s.bin",
+		successor ? "target" : "source") >= (int)sizeof(path)) {
+		errno = EINVAL;
+		return -1;
+	}
+	wire = read_file(path, sizeof(*state), sizeof(*state), &size);
+	if (!wire)
+		return -1;
+	memcpy(state, wire, sizeof(*state));
+	free(wire);
+	return 0;
+}
+
+static int mmu_root_state_output_exact(
+	const struct ebpfos_component_import_test_ctx *output,
+	const struct ebpfos_mmu_root_state *expected, uint64_t epoch,
+	uint32_t prog_id)
+{
+	return output->portal.observed_epoch != epoch ||
+	       output->portal.provider_prog_id != prog_id ||
+	       output->portal.provider_status || output->portal.context.status ||
+	       output->portal.context.output_size != sizeof(*expected) ||
+	       memcmp(output->portal.context.output, expected, sizeof(*expected));
 }
 
 static void hardware_root_import_call(
@@ -1709,6 +1900,73 @@ static int component_output_exact(
 	       actual != expected ? -1 : 0;
 }
 
+static uint8_t mmu_workload_byte(uint64_t sequence)
+{
+	return (uint8_t)((sequence * 1315423911ULL) ^
+			 (sequence >> 11) ^ 0xa5U);
+}
+
+static void *mmu_workload_worker(void *opaque)
+{
+	struct mmu_workload_state *state = opaque;
+	uint64_t sequence = 0;
+
+	while (!atomic_load_explicit(&state->stop, memory_order_acquire)) {
+		size_t offset = (size_t)(sequence % state->arena_size);
+		uint8_t value = mmu_workload_byte(sequence);
+
+		state->arena[offset] = value;
+		if (state->arena[offset] != value)
+			atomic_fetch_add(&state->errors, 1);
+		atomic_store_explicit(&state->operations, sequence + 1,
+				      memory_order_release);
+		if (atomic_load_explicit(&state->published,
+					memory_order_acquire))
+			atomic_fetch_add(&state->post, 1);
+		else
+			atomic_fetch_add(&state->pre, 1);
+		sequence++;
+	}
+	return NULL;
+}
+
+static int mmu_workload_wait(atomic_uint *counter)
+{
+	unsigned int attempt;
+
+	for (attempt = 0; attempt < RETIRE_ATTEMPTS; attempt++) {
+		if (atomic_load(counter) >= READER_MIN)
+			return 0;
+		usleep(1000);
+	}
+	errno = ETIMEDOUT;
+	return -1;
+}
+
+static int mmu_workload_exact(const struct mmu_workload_state *state)
+{
+	uint64_t operations = atomic_load_explicit(&state->operations,
+						 memory_order_acquire);
+	size_t offset;
+
+	if (!operations || atomic_load(&state->errors))
+		return -1;
+	for (offset = 0; offset < state->arena_size; offset++) {
+		uint8_t expected = 0;
+
+		if (operations > offset) {
+			uint64_t last = offset +
+				((operations - 1 - offset) / state->arena_size) *
+				state->arena_size;
+
+			expected = mmu_workload_byte(last);
+		}
+		if (state->arena[offset] != expected)
+			return -1;
+	}
+	return 0;
+}
+
 static int component_call_load_negatives(void)
 {
 	struct ebpfos_program_load_opts input_write = {
@@ -1717,6 +1975,8 @@ static int component_call_load_negatives(void)
 		.map_fd = -1,
 	};
 	struct ebpfos_program_load_opts map_use = input_write;
+	struct ebpfos_program_load_opts state_use = input_write;
+	struct ebpfos_mmu_root_state state = {};
 	char path[256];
 	uint32_t key = 0;
 	uint64_t value = 0;
@@ -1739,6 +1999,45 @@ static int component_call_load_negatives(void)
 	errno = 0;
 	fd = ebpfos_load_program(path, "syscall/ebpfos_component_call_map",
 				 &map_use);
+	if (fd >= 0 || errno != EINVAL)
+		goto error;
+	close(map_fd);
+	map_fd = -1;
+	if (snprintf(path, sizeof(path), ROOT_PATH "/%s",
+		     EBPFOS_MMU_ROOT_STATE_PROVIDER_OBJECT) >= (int)sizeof(path))
+		goto error;
+	state_use.map_symbol = EBPFOS_MMU_ROOT_STATE_MAP_SYMBOL;
+	map_fd = ebpfos_create_array_map(sizeof(key), sizeof(state), 1,
+					 BPF_F_RDONLY_PROG);
+	if (map_fd < 0 || ebpfos_map_update(map_fd, &key, &state, BPF_ANY))
+		goto error;
+	state_use.map_fd = map_fd;
+	errno = 0;
+	fd = ebpfos_load_program(path, EBPFOS_MMU_ROOT_STATE_PROVIDER_SECTION,
+				 &state_use);
+	if (fd >= 0 || errno != EPERM)
+		goto error;
+	close(map_fd);
+	map_fd = ebpfos_create_array_map(sizeof(key), sizeof(state), 1, 0);
+	if (map_fd < 0 || ebpfos_map_update(map_fd, &key, &state, BPF_ANY) ||
+	    ebpfos_map_freeze(map_fd))
+		goto error;
+	state_use.map_fd = map_fd;
+	errno = 0;
+	fd = ebpfos_load_program(path, EBPFOS_MMU_ROOT_STATE_PROVIDER_SECTION,
+				 &state_use);
+	if (fd >= 0 || errno != EINVAL)
+		goto error;
+	close(map_fd);
+	map_fd = ebpfos_create_array_map(sizeof(key), sizeof(state), 1,
+					 BPF_F_RDONLY_PROG);
+	if (map_fd < 0 || ebpfos_map_update(map_fd, &key, &state, BPF_ANY) ||
+	    ebpfos_map_freeze(map_fd))
+		goto error;
+	state_use.map_fd = map_fd;
+	errno = 0;
+	fd = ebpfos_load_program(path, "syscall/ebpfos_mmu_root_state_write",
+				 &state_use);
 	if (fd >= 0 || errno != EACCES)
 		goto error;
 	close(map_fd);
@@ -1761,9 +2060,11 @@ static int component_call_focused(void)
 		.kernel_abi_sha256 =
 			"sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
 	};
-	struct ebpfos_admitted_component source[2], target[2], failed[2];
+	struct ebpfos_admitted_component source[3], target[3], failed[3];
 	struct ebpfos_executor_root_call publish_in, publish_out;
 	struct ebpfos_component_import_test_ctx call_in, call_out;
+	struct ebpfos_mmu_root_state source_state, target_state;
+	struct mmu_workload_state workload = {};
 	struct ebpfos_component_desc_v1 publisher_desc, successor_publisher_desc;
 	struct ebpfos_component_desc_v1 caller_desc;
 	struct meta_image publisher, successor_publisher, caller;
@@ -1772,14 +2073,16 @@ static int component_call_focused(void)
 	void *caller_sig = NULL;
 	size_t publisher_sig_size = 0, successor_publisher_sig_size = 0;
 	size_t caller_sig_size = 0;
-	uint32_t old_ids[2], failed_ids[2];
+	uint32_t old_ids[3], failed_ids[3];
+	uint64_t cr3_before = 0, cr3_after = 0;
+	pthread_t workload_thread;
 	const char *stage = "initialize";
-	int control = -1, result = 1;
+	int control = -1, result = 1, workload_started = 0;
 
 	memset(source, 0, sizeof(source));
 	memset(target, 0, sizeof(target));
 	memset(failed, 0, sizeof(failed));
-	for (unsigned int index = 0; index < 2; index++) {
+	for (unsigned int index = 0; index < 3; index++) {
 		source[index].admission_fd = source[index].prog_fd =
 			source[index].map_fd = -1;
 		target[index].admission_fd = target[index].prog_fd =
@@ -1794,6 +2097,10 @@ static int component_call_focused(void)
 	successor_publisher.admission_fd = successor_publisher.prog_fd =
 		successor_publisher.map_fd = -1;
 	caller.admission_fd = caller.prog_fd = caller.map_fd = -1;
+	workload.arena_size = 4U * 4096U;
+	workload.arena = calloc(1, workload.arena_size);
+	if (!workload.arena)
+		goto out;
 	stage = "open-control";
 	control = open(CONTROL_PATH, O_RDWR | O_CLOEXEC);
 	if (control < 0)
@@ -1852,6 +2159,25 @@ static int component_call_focused(void)
 	    component_output_exact(&call_out, 0x100002345ULL, 1,
 			   source[0].prog_id))
 		goto out;
+	stage = "root-state-source";
+	if (mmu_root_state_expected(0, &source_state))
+		goto out;
+	mmu_root_state_import_call(&call_in, 1);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    mmu_root_state_output_exact(&call_out, &source_state, 1,
+					source[2].prog_id) ||
+	    source_state.root_state_id != EBPFOS_MMU_ROOT_STATE_SOURCE_ID ||
+	    hardware_root_expected_value(
+		control, &ebpfos_hardware_root_runtime_roles[1], &cr3_before) ||
+	    !cr3_before)
+		goto out;
+	stage = "memory-workload-start";
+	if (pthread_create(&workload_thread, NULL, mmu_workload_worker,
+			   &workload))
+		goto out;
+	workload_started = 1;
+	if (mmu_workload_wait(&workload.pre))
+		goto out;
 	stage = "method-mismatch";
 	call_in.portal.method_id ^= 1;
 	if (run_component_import(&caller, &call_in, &call_out, -ENOENT))
@@ -1864,60 +2190,105 @@ static int component_call_focused(void)
 	stage = "rollback-pair";
 	if (component_provider_pair(control, 1, failed))
 		goto out;
-	failed_ids[0] = failed[0].prog_id;
-	failed_ids[1] = failed[1].prog_id;
+	for (unsigned int index = 0; index < 3; index++)
+		failed_ids[index] = failed[index].prog_id;
 	component_publish_call(&publish_in, 1, 2, failed,
 		EBPFOS_EXECUTOR_ROOT_F_TEST_FAIL_AFTER_STAGE);
 	stage = "rollback-publish";
 	if (run_meta(&successor_publisher, &publish_in, &publish_out,
-		     -ECANCELED) ||
-	    admission_state(control, &failed[0], EBPFOS_ADMISSION_BURNED) ||
-	    admission_state(control, &failed[1], EBPFOS_ADMISSION_BURNED))
+		     -ECANCELED))
 		goto out;
-	ebpfos_admitted_component_close(&failed[0]);
-	ebpfos_admitted_component_close(&failed[1]);
-	if (wait_retired(failed_ids[0], 1) || wait_retired(failed_ids[1], 1))
-		goto out;
+	for (unsigned int index = 0; index < 3; index++) {
+		if (admission_state(control, &failed[index],
+				    EBPFOS_ADMISSION_BURNED))
+			goto out;
+		ebpfos_admitted_component_close(&failed[index]);
+		if (wait_retired(failed_ids[index], 1))
+			goto out;
+	}
 	stage = "rollback-old-call";
 	component_import_call(&call_in, 1, 7, 9);
 	if (run_component_import(&caller, &call_in, &call_out, 0) ||
-	    component_output_exact(&call_out, 16, 1, source[0].prog_id) ||
+	    component_output_exact(&call_out, 16, 1, source[0].prog_id))
+		goto out;
+	mmu_root_state_import_call(&call_in, 1);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    mmu_root_state_output_exact(&call_out, &source_state, 1,
+					source[2].prog_id) ||
 	    component_provider_pair(control, 1, target))
 		goto out;
 	stage = "publish-epoch-2";
-	old_ids[0] = source[0].prog_id;
-	old_ids[1] = source[1].prog_id;
+	for (unsigned int index = 0; index < 3; index++)
+		old_ids[index] = source[index].prog_id;
 	component_publish_call(&publish_in, 1, 2, target, 0);
 	if (run_meta(&successor_publisher, &publish_in, &publish_out, 0))
+		goto out;
+	atomic_store_explicit(&workload.published, 1, memory_order_release);
+	if (mmu_workload_wait(&workload.post))
 		goto out;
 	stage = "typed-call-epoch-2";
 	component_import_call(&call_in, 2, 11, 31);
 	if (run_component_import(&caller, &call_in, &call_out, 0) ||
 	    component_output_exact(&call_out, 42, 2, target[0].prog_id))
 		goto out;
-	ebpfos_admitted_component_close(&source[0]);
-	ebpfos_admitted_component_close(&source[1]);
-	if (wait_retired(old_ids[0], 1) || wait_retired(old_ids[1], 1))
+	stage = "root-state-target";
+	if (mmu_root_state_expected(1, &target_state))
 		goto out;
+	mmu_root_state_import_call(&call_in, 2);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    mmu_root_state_output_exact(&call_out, &target_state, 2,
+					target[2].prog_id) ||
+	    target_state.root_state_id != EBPFOS_MMU_ROOT_STATE_TARGET_ID ||
+	    target_state.root_state_id == source_state.root_state_id ||
+	    memcmp(target_state.mapping_set_sha256,
+		   source_state.mapping_set_sha256, 32) ||
+	    memcmp(target_state.alpha_sha256, source_state.alpha_sha256, 32) ||
+	    hardware_root_expected_value(
+		control, &ebpfos_hardware_root_runtime_roles[1], &cr3_after) ||
+	    cr3_after != cr3_before)
+		goto out;
+	stage = "memory-workload-stop";
+	atomic_store_explicit(&workload.stop, 1, memory_order_release);
+	if (pthread_join(workload_thread, NULL))
+		goto out;
+	workload_started = 0;
+	if (mmu_workload_exact(&workload))
+		goto out;
+	for (unsigned int index = 0; index < 3; index++) {
+		ebpfos_admitted_component_close(&source[index]);
+		if (wait_retired(old_ids[index], 1))
+			goto out;
+	}
 	stage = "emit-pass-marker";
 	if (emit_atomic_marker(
-		"EBPFOS_COMPONENT_CALL_PROFILE_PASS verifier=ADMITTED portal=SYNCHRONOUS frame=304 resources=EMPTY map_id=0 direct_test_run=EPERM nonempty_resource=EINVAL epoch=1->2 old_prog_id=%u new_prog_id=%u typed_results=EXACT method_mismatch=ENOENT discriminator_mismatch=EACCES input_write=VERIFIER_EACCES map_reference=VERIFIER_EACCES rollback=BURNED candidate_ids=RETIRED old_ids=RETIRED instance_replacement=SAME_IMAGES native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE\n",
-		old_ids[0], target[0].prog_id))
+		"EBPFOS_COMPONENT_CALL_PROFILE_PASS verifier=ADMITTED portal=SYNCHRONOUS frame=304 resources=STATELESS_OR_ONE_FROZEN_READONLY_ARRAY state_map=SEALED_HASH_BOUND direct_test_run=EPERM bad_map_flags=EINVAL unfrozen_map=EPERM state_write=VERIFIER_EACCES epoch=1->2 roles=3 old_prog_id=%u new_prog_id=%u root_state_old=0x%llx root_state_new=0x%llx alpha=%s alpha_equivalent=EXACT application_memory=EXACT application_pre=%u application_post=%u application_operations=%llu cr3_before=0x%llx cr3_after=0x%llx activation=NOT_READY retirement=NOT_CLAIMED method_mismatch=ENOENT discriminator_mismatch=EACCES input_write=VERIFIER_EACCES rollback=BURNED:3 candidate_ids=RETIRED:3 old_ids=RETIRED:3 instance_replacement=SAME_IMAGES native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE context=SLEEPABLE_ONLY atomic_irq_coverage=NOT_MADE\n",
+		old_ids[0], target[0].prog_id,
+		(unsigned long long)source_state.root_state_id,
+		(unsigned long long)target_state.root_state_id,
+		EBPFOS_MMU_ROOT_STATE_ALPHA_SHA256,
+		atomic_load(&workload.pre), atomic_load(&workload.post),
+		(unsigned long long)atomic_load(&workload.operations),
+		(unsigned long long)cr3_before,
+		(unsigned long long)cr3_after))
 		goto out;
 	result = 0;
 out:
+	if (workload_started) {
+		atomic_store_explicit(&workload.stop, 1, memory_order_release);
+		pthread_join(workload_thread, NULL);
+	}
 	free(publisher_sig);
 	free(successor_publisher_sig);
 	free(caller_sig);
 	meta_close(&caller);
 	meta_close(&successor_publisher);
 	meta_close(&publisher);
-	ebpfos_admitted_component_close(&source[0]);
-	ebpfos_admitted_component_close(&source[1]);
-	ebpfos_admitted_component_close(&target[0]);
-	ebpfos_admitted_component_close(&target[1]);
-	ebpfos_admitted_component_close(&failed[0]);
-	ebpfos_admitted_component_close(&failed[1]);
+	for (unsigned int index = 0; index < 3; index++) {
+		ebpfos_admitted_component_close(&source[index]);
+		ebpfos_admitted_component_close(&target[index]);
+		ebpfos_admitted_component_close(&failed[index]);
+	}
+	free(workload.arena);
 	ebpfos_package_close(package);
 	if (control >= 0)
 		close(control);

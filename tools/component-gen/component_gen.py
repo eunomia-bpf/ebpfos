@@ -2788,17 +2788,19 @@ def validate_runtime_admission_policy(
         _keys(
             component_call,
             "runtime_policy.component_call_substrate",
-            {"domain_bit", "verifier_profile_bit", "context", "state_resources"},
+            {"domain_bit", "verifier_profile_bit", "context", "state_resources",
+             "state_read_capability_bit"},
         )
         if profile != "fault-test" or component_call != {
             "domain_bit": 3,
             "verifier_profile_bit": 3,
             "context": "sleepable",
-            "state_resources": "explicit-empty-set",
+            "state_resources": "at-most-one-frozen-readonly-array",
+            "state_read_capability_bit": 4,
         }:
             _fail(
                 "runtime_policy.component_call_substrate",
-                "must equal the fixed stateless sleepable component-call profile",
+                "must equal the fixed bounded-state sleepable component-call profile",
             )
 
     koperation = root.get("koperation_substrate")
@@ -3571,6 +3573,7 @@ def _build_policy_records(
     if component_call is not None:
         domain_mask |= 1 << component_call["domain_bit"]
         verifier_profile_mask |= 1 << component_call["verifier_profile_bit"]
+        capability_ceiling |= 1 << component_call["state_read_capability_bit"]
     koperation = runtime_policy.get("koperation_substrate")
     if koperation is not None:
         capability_ceiling |= 1 << koperation["capability_bit"]
