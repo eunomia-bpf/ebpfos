@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "ebpfos-elf.h"
+#include "ebpfos-marker.h"
 #include "ebpfos_uapi.h"
 
 #include <errno.h>
@@ -548,14 +549,45 @@ int main(void)
 		goto out;
 	}
 
-	prog_v1 = ebpfos_load_raw_program("/opt/components/cell_v1.bpf.o",
-					  "raw_tp/ebpfos_cell_v1");
-	prog_v2 = ebpfos_load_raw_program("/opt/components/cell_v2.bpf.o",
-					  "raw_tp/ebpfos_cell_v2");
-	prog_fault = ebpfos_load_raw_program("/opt/components/cell_fault.bpf.o",
-					     "raw_tp/ebpfos_cell_fault");
+	prog_v1 = ebpfos_load_component_program("/opt/components/cell_v1.bpf.o",
+						"component/ebpfos_cell_v1");
+	prog_v2 = ebpfos_load_component_program("/opt/components/cell_v2.bpf.o",
+						"component/ebpfos_cell_v2");
+	prog_fault = ebpfos_load_component_program(
+		"/opt/components/cell_fault.bpf.o",
+		"component/ebpfos_cell_fault");
 	if (prog_v1 < 0 || prog_v2 < 0 || prog_fault < 0)
 		goto out;
+	{
+		char marker[512];
+		int marker_fd, marker_size;
+
+		marker_size = snprintf(
+			marker, sizeof(marker),
+			"EBPFOS_OBJECT_COMPONENT_LOAD_PASS "
+			"carrier=BPF_PROG_TYPE_RAW_TRACEPOINT attach=NONE "
+			"sections=component/ebpfos_cell_v1,component/ebpfos_cell_v2,"
+			"component/ebpfos_cell_fault fds=%d,%d,%d\n",
+			prog_v1, prog_v2, prog_fault);
+		if (marker_size < 0 || (size_t)marker_size >= sizeof(marker)) {
+			errno = EOVERFLOW;
+			perror("format component load marker");
+			goto out;
+		}
+		marker_fd = open("/dev/kmsg", O_WRONLY | O_CLOEXEC);
+		if (marker_fd < 0 ||
+		    ebpfos_write_atomic_record(marker_fd, marker,
+					       (size_t)marker_size)) {
+			perror("emit component load marker");
+			if (marker_fd >= 0)
+				close(marker_fd);
+			goto out;
+		}
+		if (close(marker_fd)) {
+			perror("close component load marker");
+			goto out;
+		}
+	}
 	if (object_status(admin, &native) ||
 	    permission_negative_tests(admin, app, prog_v1, &native))
 		goto out;

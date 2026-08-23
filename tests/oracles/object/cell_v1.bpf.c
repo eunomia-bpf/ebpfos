@@ -2,7 +2,7 @@
 #include "ebpfos_bpf.h"
 
 /* Test oracle: CELL V1 stores a 28-bit value plus its complement. */
-SEC("raw_tp/ebpfos_cell_v1")
+SEC("component/ebpfos_cell_v1")
 int cell_v1(struct ebpfos_bpf_call_ctx *ctx)
 {
 	__u64 value = ctx->state[0] & EBPFOS_CALL_RETURN_PAYLOAD_MASK;

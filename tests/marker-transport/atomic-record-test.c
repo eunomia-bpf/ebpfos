@@ -70,8 +70,14 @@ int main(void)
 		"hardware_root_claim=NOT_MADE syscall_or_device_policy=NATIVE_NONE "
 		"admission=SIGNED portal_context=SLEEPABLE_ONLY "
 		"atomic_irq_coverage=NOT_MADE\n";
+	static const char component_load[] =
+		"EBPFOS_OBJECT_COMPONENT_LOAD_PASS "
+		"carrier=BPF_PROG_TYPE_RAW_TRACEPOINT attach=NONE "
+		"sections=component/ebpfos_cell_v1,component/ebpfos_cell_v2,"
+		"component/ebpfos_cell_fault fds=6,7,8\n";
 
-	if (check_marker(split_marker) || check_marker(executor_boundary))
+	if (check_marker(split_marker) || check_marker(executor_boundary) ||
+	    check_marker(component_load))
 		return 1;
 	printf("EBPFOS_MARKER_TRANSPORT_PASS writes=%u injected_records=%u "
 	       "markers=INTACT\n", wrapped_writes, wrapped_writes);

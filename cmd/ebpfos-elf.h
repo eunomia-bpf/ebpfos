@@ -58,7 +58,10 @@ int ebpfos_map_lookup(int map_fd, const void *key, void *value);
 int ebpfos_map_update(int map_fd, const void *key, const void *value,
 			      uint64_t flags);
 
-/* Load one no-relocation ELF section as a RAW_TRACEPOINT-compatible program. */
-int ebpfos_load_raw_program(const char *path, const char *section);
+/*
+ * Load one component ELF section using RAW_TRACEPOINT solely as its verifier
+ * carrier.  The program is never attached to a Linux tracepoint.
+ */
+int ebpfos_load_component_program(const char *path, const char *section);
 
 #endif

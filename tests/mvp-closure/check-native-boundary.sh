@@ -44,16 +44,35 @@ if [ "$actual_transitions" != "$expected_transition_list" ]; then
 	exit 1
 fi
 
-# Retired parent-side raw hooks, struct_ops, LSM, and sched_ext shims are dead
-# source as well as absent from the initramfs.  Test-only object-model programs
-# live under tests/oracles and are outside this production source inventory.
-parent_manual_pattern='SEC\("raw_tp/ebpfos_|\.struct_ops\.link|SEC\("lsm/|sched_ext'
-if rg -n "$parent_manual_pattern" "$root/components" \
-	"$root/scripts/build-native-bpf.sh"; then
+# Retired parent-side raw hooks, direct attach tools, struct_ops, LSM, and
+# sched_ext shims are absent from production and test-oracle source alike.
+parent_manual_pattern='bpf_program__attach_lsm|bpf_map__attach_struct_ops|SEC\("raw_tp/ebpfos_|\.struct_ops\.link|SEC\("lsm/|sched_ext'
+if rg -n "$parent_manual_pattern" "$root/cmd" "$root/scripts" \
+	"$root/components" "$root/tests/oracles"; then
 	echo "retired parent-side manual hook source returned" >&2
 	exit 1
 fi
+for mutant in \
+	'bpf_program__attach_lsm(prog)' \
+	'bpf_map__attach_struct_ops(map)' \
+	'SEC("raw_tp/ebpfos_mutant")' \
+	'.struct_ops.link = &ops' \
+	'SEC("lsm/file_open")' \
+	'sched_ext'; do
+	if ! printf '%s\n' "$mutant" | rg -q "$parent_manual_pattern"; then
+		echo "manual-ingress mutant escaped the closure pattern: $mutant" >&2
+		exit 1
+	fi
+done
+if printf '%s\n' 'SEC("component/ebpfos_cell_v1")' |
+	rg -q "$parent_manual_pattern"; then
+	echo "generated component section is a false-positive manual ingress" >&2
+	exit 1
+fi
 for retired in \
+	cmd/ebpfos-native-test.c \
+	cmd/ebpfos-typed-test.c \
+	scripts/build-native-attach-test.sh \
 	components/syscall/syscall.bpf.c \
 	components/syscall/test_override.bpf.c \
 	components/filesystem/filesystem.bpf.c \
@@ -75,17 +94,6 @@ for retired in \
 		exit 1
 	fi
 done
-oracle_sites=$(rg -l 'SEC\("raw_tp/ebpfos_' "$root/tests/oracles" \
-	--glob '*.bpf.c' | sed "s#^$root/##" | LC_ALL=C sort)
-expected_oracle_sites=$(printf '%s\n%s\n%s\n' \
-	tests/oracles/object/cell_fault.bpf.c \
-	tests/oracles/object/cell_v1.bpf.c \
-	tests/oracles/object/cell_v2.bpf.c | LC_ALL=C sort)
-if [ "$oracle_sites" != "$expected_oracle_sites" ]; then
-	printf '%s\n' "$oracle_sites" >&2
-	echo "test-only raw tracepoint inventory changed without review" >&2
-	exit 1
-fi
 if rg -n 'ebpfos-load|for name in .*\b(syscall|filesystem|scheduler|memory|block|network|security|driver|lifecycle)\b' \
 	"$root/scripts/build-initramfs.sh" "$root/initramfs/init.c"; then
 	echo "manual role hook escaped into the production initramfs" >&2
@@ -136,8 +144,7 @@ executor_sha=$(sha256sum "$executor" | cut -d ' ' -f 1)
 koperation_spec_sha=$(sha256sum \
 	"$root/kernel/kernel/ebpfos/koperation-operations.json" | cut -d ' ' -f 1)
 manual_path_files=$(printf '%s\n' "$actual_transitions" | wc -l)
-test_oracle_raw_tracepoints=$(printf '%s\n' "$oracle_sites" | wc -l)
 printf 'MVP_NATIVE_BOUNDARY_PASS root_kfuncs=3 sleepable_portal=1 atomic_portal=0 binding_native_calls=0 role_specific_calls=0 koperation_status=OPERATION_SPECIFIC_DEBT executor_sha256=sha256:%s koperation_spec_sha256=sha256:%s\n' \
 	"$executor_sha" "$koperation_spec_sha"
-printf 'MVP_MANUAL_INGRESS_INVENTORY legacy_hotpath_hooks=0 legacy_raw_hook_graph=absent manual_transition_files=%s manual_paths=NONZERO generated_roots_only=false test_oracle_raw_tracepoints=%s\n' \
-	"$manual_path_files" "$test_oracle_raw_tracepoints"
+printf 'MVP_MANUAL_INGRESS_INVENTORY legacy_hotpath_hooks=0 legacy_raw_hook_graph=absent manual_transition_files=%s manual_paths=NONZERO generated_roots_only=false test_oracle_raw_tracepoints=0\n' \
+	"$manual_path_files"

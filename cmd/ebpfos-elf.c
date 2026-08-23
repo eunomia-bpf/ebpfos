@@ -511,7 +511,7 @@ int ebpfos_load_program(const char *path, const char *section,
 	return fd;
 }
 
-int ebpfos_load_raw_program(const char *path, const char *section)
+int ebpfos_load_component_program(const char *path, const char *section)
 {
 	const struct ebpfos_program_load_opts opts = {
 		.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT,

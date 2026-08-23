@@ -26,7 +26,7 @@ if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
 	KERNEL_APPEND="$KERNEL_APPEND ebpfos.koperation_expect_coherent_drift=1"
 fi
 case "$EXPECT_BULK_PROOF" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_BULK_PROOF" >&2; exit 2 ;; esac
-case "$TEST_SCOPE" in full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|source-component-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
+case "$TEST_SCOPE" in full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|object-state-kunit|source-component-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
 if [ "$TEST_SCOPE" = bulk-proof-kunit ] && [ "$EXPECT_BULK_PROOF" != 1 ]; then
 	echo "bulk-proof-kunit scope requires EBPFOS_EXPECT_BULK_PROOF=1" >&2
 	exit 2
@@ -151,6 +151,27 @@ fi
 if ! grep -q 'Hypervisor detected: KVM' "$RESULT_DIR/stdout.log"; then
 	result_finish failed "$code" "KVM marker absent"
 	exit 1
+fi
+if [ "$TEST_SCOPE" = object-state-kunit ]; then
+	for suite in ebpfos-admission ebpfos-executor-root ebpfos-kop-donor; do
+		if ! grep -q "# Subtest: $suite" "$RESULT_DIR/stdout.log" ||
+		   ! grep -Eq "ok [0-9]+ ${suite}[[:space:]]*$" "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "focused KUnit suite absent: $suite"
+			exit 1
+		fi
+	done
+	if ! grep -Eq 'EBPFOS_OBJECT_COMPONENT_LOAD_PASS carrier=BPF_PROG_TYPE_RAW_TRACEPOINT attach=NONE sections=component/ebpfos_cell_v1,component/ebpfos_cell_v2,component/ebpfos_cell_fault fds=[1-9][0-9]*,[1-9][0-9]*,[1-9][0-9]*' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_RETIRED_PROVIDER_ZERO_PASS' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_ROLLBACK_PASS' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_APP_CONTINUITY_PASS' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_STATEFUL_SLICE_PASS' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q 'EBPFOS_FOCUSED_SCOPE_PASS scope=object-state-kunit skipped=full-suite default_full_suite=UNCHANGED' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused object component evidence marker absent"
+		exit 1
+	fi
+	result_finish completed "$code"
+	exit 0
 fi
 if [ "$TEST_SCOPE" = bulk-proof-kunit ]; then
 	if ! grep -q 'EBPFOS_FOCUSED_SCOPE_PASS scope=bulk-proof-kunit skipped=full-suite default_full_suite=UNCHANGED' "$RESULT_DIR/stdout.log"; then

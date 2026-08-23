@@ -66,6 +66,11 @@ int main(void)
 		"/bin/ebpfos-executor-root-test", "--hardware-root-focused", NULL
 	};
 #endif
+#ifdef EBPFOS_OBJECT_STATE_FOCUSED
+	char *const object_state_test[] = {
+		"/bin/ebpfos-stateful-test", NULL
+	};
+#endif
 #ifndef EBPFOS_SIGNED_FAULT_TEST
 	char *const stateful_test[] = { "/bin/ebpfos-stateful-test", NULL };
 	char *const file_test[] = { "/bin/ebpfos-file-smoke", NULL };
@@ -108,6 +113,21 @@ int main(void)
 	mount_one("devtmpfs", "/dev", "devtmpfs");
 	mount_one("tmpfs", "/tmp", "tmpfs");
 	puts("EBPFOS_TEST_BEGIN");
+#ifdef EBPFOS_OBJECT_STATE_FOCUSED
+	stateful_result = runv(object_state_test);
+	if (!stateful_result) {
+		puts("EBPFOS_FOCUSED_SCOPE_PASS scope=object-state-kunit "
+		     "skipped=full-suite default_full_suite=UNCHANGED");
+		puts("EBPFOS_TEST_PASS");
+	} else {
+		printf("EBPFOS_TEST_FAIL scope=object-state-kunit stateful=%d\n",
+		       stateful_result);
+	}
+	fflush(NULL);
+	sync();
+	reboot(LINUX_REBOOT_CMD_POWER_OFF);
+	return stateful_result;
+#endif
 #ifdef EBPFOS_COMPONENT_CALL_FOCUSED
 	executor_root_result = runv(component_call_test);
 	if (!executor_root_result) {

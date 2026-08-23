@@ -7,7 +7,7 @@
  * Test oracle: valid during shadow replay, then faults on a foreground
  * mutation so rollback remains observable without a production hook.
  */
-SEC("raw_tp/ebpfos_cell_fault")
+SEC("component/ebpfos_cell_fault")
 int cell_fault(struct ebpfos_bpf_call_ctx *ctx)
 {
 	__u64 value;

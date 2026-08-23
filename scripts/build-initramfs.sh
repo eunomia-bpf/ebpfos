@@ -16,9 +16,9 @@ case "$ADMISSION_PROFILE" in
 		;;
 esac
 case "$TEST_SCOPE" in
-	full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|source-component-kunit) ;;
+	full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|object-state-kunit|source-component-kunit) ;;
 	*)
-		echo "EBPFOS_TEST_SCOPE must be full, bulk-proof-kunit, component-call-kunit, hardware-root-kunit, or source-component-kunit" >&2
+		echo "EBPFOS_TEST_SCOPE must be full, bulk-proof-kunit, component-call-kunit, hardware-root-kunit, object-state-kunit, or source-component-kunit" >&2
 		exit 2
 		;;
 esac
@@ -133,6 +133,9 @@ if [ "$TEST_SCOPE" = component-call-kunit ]; then
 fi
 if [ "$TEST_SCOPE" = hardware-root-kunit ]; then
 	FOCUSED_INIT_FLAGS=-DEBPFOS_HARDWARE_ROOT_FOCUSED
+fi
+if [ "$TEST_SCOPE" = object-state-kunit ]; then
+	FOCUSED_INIT_FLAGS=-DEBPFOS_OBJECT_STATE_FOCUSED
 fi
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	if [ ! -d "$ADMISSION_PACKAGE" ] || [ -L "$ADMISSION_PACKAGE" ]; then
