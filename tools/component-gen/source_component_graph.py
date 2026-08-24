@@ -243,7 +243,8 @@ def interface(component: str, function: Mapping[str, Any]) -> dict[str, Any]:
     return source_component.call_interface(component, [export])
 
 
-def provider_wrapper(function: Mapping[str, Any], method: int) -> str:
+def provider_wrapper(function: Mapping[str, Any], method: int,
+                     hold_iterations: int) -> str:
     args = ", ".join(source_component.SCALAR_TYPES[item]
                      for item in function["argument_types"])
     staged = [f"\t\tunsigned long long arg{index};"
@@ -254,6 +255,17 @@ def provider_wrapper(function: Mapping[str, Any], method: int) -> str:
         f"({source_component.SCALAR_TYPES[value]})arg{index}"
         for index, value in enumerate(function["argument_types"])
     )
+    hold = []
+    if hold_iterations:
+        hold = [
+            "\tvolatile unsigned long long hold = frame->method_id | frame->input_size | 1ULL;",
+            "\tunsigned int hold_index;",
+            "#pragma clang loop unroll(disable)",
+            f"\tfor (hold_index = 0; hold_index < {hold_iterations}U; hold_index++) {{",
+            "\t\tunsigned long long divisor = ((hold >> 1) & 255ULL) | 1ULL;",
+            "\t\thold = (hold / divisor) ^ ((unsigned long long)hold_index * 1099511628211ULL);",
+            "\t}",
+        ]
     return "\n".join((
         "/* Generated from an exact LLVM scalar closure. */",
         "#define SEC(name) __attribute__((section(name), used))",
@@ -271,6 +283,7 @@ def provider_wrapper(function: Mapping[str, Any], method: int) -> str:
         f"\tif (frame->input_size != {len(function['argument_types']) * 8}U || frame->output_capacity < 8U)",
         "\t\treturn (int)(2U << 28 | 22U);",
         *staged,
+        *hold,
         f"\tresult = (unsigned long long){function['name']}({typed});",
         "\tframe->status = 0; frame->output_size = 8U;",
         "\t__builtin_memcpy(frame->output, &result, 8);",
@@ -344,7 +357,8 @@ def program_record(path: pathlib.Path, section_name: str,
     if set(symbols) != allowed_relocations or len(symbols) != len(allowed_relocations):
         fail(f"generated program relocation closure differs: {sorted(symbols)}")
     image = parsed["data"][section["offset"]:section["offset"] + section["size"]]
-    return {"elf_sha256": sha256_file(path), "load_image_sha256": sha256_bytes(image),
+    identity = "unrelocated_image_sha256" if relocations else "load_image_sha256"
+    return {"elf_sha256": sha256_file(path), identity: sha256_bytes(image),
             "instructions": len(image) // 8, "section": section_name,
             "relocations": sorted(symbols)}
 
@@ -462,6 +476,10 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
     spec = source_component.strict_object(spec_path)
     validate_spec(spec)
     root_contract = source_component.strict_object(root_contract_path)
+    hold_iterations = args.test_hold_iterations
+    if (not isinstance(hold_iterations, int) or hold_iterations < 0 or
+            hold_iterations > 65536):
+        fail("source graph test hold iterations must be between 0 and 65536")
     if (root_contract_path.read_bytes() != canonical(root_contract) or
             root_contract.get("artifact_kind") != "ebpfos-executor-root-regression-contract" or
             root_contract.get("format_version") != 1):
@@ -523,7 +541,10 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
                             "provider_method_id": provider_method})
 
         wrapper = stage / "provider-wrapper.c"
-        wrapper.write_text(provider_wrapper(provider, provider_method), encoding="ascii")
+        wrapper.write_text(
+            provider_wrapper(provider, provider_method, hold_iterations),
+            encoding="ascii",
+        )
         wrapper_ir = stage / "provider-wrapper.ll"
         wrapper_abi_flags = [flag for flag in provider_flags
                              if flag in {"-fshort-wchar", "-funsigned-char"}]
@@ -643,7 +664,9 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             f"#define EBPFOS_SOURCE_GRAPH_ROLE_TYPE 0x{role_type:016x}ULL",
             f"#define EBPFOS_SOURCE_GRAPH_PROVIDER_METHOD {provider_method}U",
             f"#define EBPFOS_SOURCE_GRAPH_CALLER_METHOD {caller_method}U",
+            f"#define EBPFOS_SOURCE_GRAPH_INPUT_SIZE {len(caller['argument_types']) * 8}U",
             f"#define EBPFOS_SOURCE_GRAPH_VECTOR_COUNT {len(vectors)}U",
+            f"#define EBPFOS_SOURCE_GRAPH_TEST_HOLD_ITERATIONS {hold_iterations}U",
             f'#define EBPFOS_SOURCE_GRAPH_PROVIDER_INTERFACE "{provider_iface["interface_sha256"]}"',
             f'#define EBPFOS_SOURCE_GRAPH_PROVIDER_ELF "{provider_program["elf_sha256"]}"',
             f'#define EBPFOS_SOURCE_GRAPH_CALLER_ELF "{caller_program["elf_sha256"]}"',
@@ -704,6 +727,8 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
                          "x86_instruction_lifter": "audit-only-not-used",
                          "xdp": "not-used", "publication": "not-yet-executed",
                          "hot_replacement_claim": False, "roles_closed": 0,
+                         "test_oracle": {"kind": "canonical-bpf-bounded-pacing",
+                                         "iterations": hold_iterations},
                          "whole_tu_claim": False, "whole_kernel_claim": False},
         }
         (stage / "source-graph.manifest.json").write_bytes(canonical(manifest))
@@ -770,6 +795,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--llvm-extract", default="llvm-extract")
     parser.add_argument("--llvm-link", default="llvm-link")
     parser.add_argument("--bpftool", default="bpftool")
+    parser.add_argument("--test-hold-iterations", type=int, default=0)
     return parser.parse_args(argv)
 
 

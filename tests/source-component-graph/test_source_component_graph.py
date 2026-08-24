@@ -87,6 +87,7 @@ def main() -> int:
     parser.add_argument("--llvm-extract", required=True)
     parser.add_argument("--llvm-link", required=True)
     parser.add_argument("--bpftool", required=True)
+    parser.add_argument("--test-hold-iterations", type=int, required=True)
     args = parser.parse_args()
     root = pathlib.Path(args.root).resolve()
     tool = pathlib.Path(args.tool).resolve()
@@ -102,6 +103,14 @@ def main() -> int:
     }
     assert manifest["boundary"]["native_fallback"] == 0
     assert manifest["boundary"]["x86_instruction_lifter"] == "audit-only-not-used"
+    assert manifest["boundary"]["test_oracle"] == {
+        "iterations": args.test_hold_iterations,
+        "kind": "canonical-bpf-bounded-pacing",
+    }
+    wrapper = (package / "provider-wrapper.c").read_text()
+    assert ("#pragma clang loop unroll(disable)" in wrapper) == bool(
+        args.test_hold_iterations
+    )
     assert manifest["provider"]["program"]["relocations"] == []
     assert manifest["caller"]["program"]["relocations"] == [
         "bpf_ebpfos_executor_root_call", "ebpfos_executor_import_manifest"
@@ -119,6 +128,7 @@ def main() -> int:
             "--inventory", args.inventory, "--root-contract", args.root_contract,
             "--clang", args.clang, "--llvm-extract", args.llvm_extract,
             "--llvm-link", args.llvm_link, "--bpftool", args.bpftool]
+    base.extend(["--test-hold-iterations", str(args.test_hold_iterations)])
     original_spec = json.loads(pathlib.Path(args.spec).read_text())
     with tempfile.TemporaryDirectory(prefix="ebpfos-source-graph-mutants-") as directory:
         temporary = pathlib.Path(directory)

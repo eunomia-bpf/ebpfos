@@ -127,6 +127,11 @@ if [ "$TEST_SCOPE" = source-component-kunit ]; then
 		exit 2
 	fi
 	SOURCE_COMPONENT_FLAGS=-DEBPFOS_SOURCE_COMPONENT_FOCUSED
+	if [ -f "$BPF_DIR/executor-root-package/executor-root.generated.h" ] &&
+	   grep -q '^#define EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH 1$' \
+	   "$BPF_DIR/executor-root-package/executor-root.generated.h"; then
+		SOURCE_COMPONENT_FLAGS="$SOURCE_COMPONENT_FLAGS -DEBPFOS_SOURCE_GRAPH_FOCUSED"
+	fi
 fi
 if [ "$TEST_SCOPE" = component-call-kunit ]; then
 	FOCUSED_INIT_FLAGS=-DEBPFOS_COMPONENT_CALL_FOCUSED
@@ -287,6 +292,31 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 				exit 2
 			}
 		done
+		if grep -q '^#define EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH 1$' \
+		   "$EXECUTOR_ROOT_PACKAGE/executor-root.generated.h"; then
+			for source_file in \
+				source-graph-provider.bpf.o source-graph-caller.bpf.o \
+				source-graph.generated.h source-graph-provider.contract.json \
+				source-graph-caller.contract.json source-graph.package.json \
+				descriptors/source-graph-provider.descriptor.bin \
+				descriptors/source-graph-successor.descriptor.bin \
+				descriptors/source-graph-publisher.descriptor.bin \
+				descriptors/source-graph-successor-publisher.descriptor.bin \
+				descriptors/source-graph-caller.descriptor.bin \
+				signatures/source-graph-provider.p7s \
+				signatures/source-graph-successor.p7s \
+				signatures/source-graph-publisher.p7s \
+				signatures/source-graph-successor-publisher.p7s \
+				signatures/source-graph-caller.p7s \
+				maps/source-graph-publisher.manifest.bin \
+				maps/source-graph-successor-publisher.manifest.bin \
+				maps/source-graph-caller.manifest.bin; do
+				[ -f "$EXECUTOR_ROOT_PACKAGE/$source_file" ] || {
+					echo "missing source graph portal artifact: $source_file" >&2
+					exit 2
+				}
+			done
+		fi
 	fi
 	hardware_descriptors=0
 	for descriptor in "$EXECUTOR_ROOT_PACKAGE"/descriptors/hardware-root-provider-*.descriptor.bin; do

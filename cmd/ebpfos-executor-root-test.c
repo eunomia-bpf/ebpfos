@@ -28,6 +28,9 @@
 #ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
 #include "source-component.generated.h"
 #endif
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH
+#include "source-graph.generated.h"
+#endif
 
 #define CONTROL_PATH "/dev/ebpfos"
 #define PACKAGE_PATH "/opt/admission"
@@ -113,6 +116,27 @@ struct portal_reader_arg {
 	struct portal_reader_state *state;
 	unsigned int cpu;
 };
+
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH
+struct source_graph_reader_state {
+	const struct meta_image *caller;
+	const struct ebpfos_source_graph_vector *vector;
+	uint32_t old_prog_id;
+	uint32_t new_prog_id;
+	atomic_uint pre;
+	atomic_uint post;
+	atomic_uint mixed;
+	atomic_uint errors;
+	atomic_uint affinity_ready;
+	atomic_int affinity_error;
+	atomic_uint stop;
+};
+
+struct source_graph_reader_arg {
+	struct source_graph_reader_state *state;
+	unsigned int cpu;
+};
+#endif
 
 struct ebpfos_mmu_root_state {
 	uint32_t version;
@@ -593,19 +617,28 @@ static int exact_portal_read(
 	return 0;
 }
 
-static void *portal_reader_worker(void *opaque)
+static int pin_current_cpu(unsigned int cpu)
 {
-	struct portal_reader_arg *arg = opaque;
-	struct portal_reader_state *state = arg->state;
 	cpu_set_t affinity;
 	int error;
 
 	CPU_ZERO(&affinity);
-	CPU_SET(arg->cpu, &affinity);
-	error = pthread_setaffinity_np(pthread_self(), sizeof(affinity),
-				       &affinity);
-	if (error || sched_getcpu() != (int)arg->cpu) {
-		atomic_store(&state->affinity_error, error ? error : EPROTO);
+	CPU_SET(cpu, &affinity);
+	error = pthread_setaffinity_np(pthread_self(), sizeof(affinity), &affinity);
+	if (error || sched_getcpu() != (int)cpu) {
+		errno = error ? error : EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
+static void *portal_reader_worker(void *opaque)
+{
+	struct portal_reader_arg *arg = opaque;
+	struct portal_reader_state *state = arg->state;
+
+	if (pin_current_cpu(arg->cpu)) {
+		atomic_store(&state->affinity_error, errno);
 		return NULL;
 	}
 	atomic_fetch_add(&state->affinity_ready, 1);
@@ -640,23 +673,13 @@ static void *portal_reader_worker(void *opaque)
 
 static int portal_pin_publisher(void)
 {
-	cpu_set_t affinity;
 	long online = sysconf(_SC_NPROCESSORS_ONLN);
-	int error;
 
 	if (online != 4) {
 		errno = EPROTO;
 		return -1;
 	}
-	CPU_ZERO(&affinity);
-	CPU_SET(0, &affinity);
-	error = pthread_setaffinity_np(pthread_self(), sizeof(affinity),
-				       &affinity);
-	if (error || sched_getcpu() != 0) {
-		errno = error ? error : EPROTO;
-		return -1;
-	}
-	return 0;
+	return pin_current_cpu(0);
 }
 
 static int wait_portal_affinity(struct portal_reader_state *state)
@@ -706,9 +729,11 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 		  EBPFOS_EXECUTOR_ROOT_CALL_KFUNC_BTF_ID,
 		  EBPFOS_BPF_RELOC_KFUNC },
 	};
+	int source_graph_caller = !strcmp(phase, "source-graph-caller");
 	int component_caller = !strcmp(phase, "component-caller") ||
 		!strcmp(phase, "hardware-root-caller") ||
-		!strcmp(phase, "source-component-caller");
+		!strcmp(phase, "source-component-caller") ||
+		source_graph_caller;
 	int caller = !strncmp(phase, "caller", 6) || component_caller;
 	const char *map_symbol = caller ? "ebpfos_executor_import_manifest" :
 				       "ebpfos_executor_root_manifest";
@@ -716,6 +741,7 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 		"syscall/ebpfos_component_import_call" :
 		(caller ? "syscall/ebpfos_executor_import_call" :
 			  "syscall/ebpfos_executor_root_publish");
+	const char *object = ROOT_PATH "/executor-root.bpf.o";
 	uint32_t value_size = caller ? sizeof(struct ebpfos_executor_import_manifest) :
 				       sizeof(struct ebpfos_executor_root_manifest);
 	const struct ebpfos_kfunc_relocation *kfuncs = component_caller ?
@@ -737,6 +763,15 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 	void *image = NULL;
 	size_t size;
 	uint32_t key = 0;
+
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH
+	if (source_graph_caller) {
+		section = EBPFOS_SOURCE_GRAPH_CALLER_SECTION;
+		object = ROOT_PATH "/" EBPFOS_EXECUTOR_SOURCE_GRAPH_CALLER_OBJECT;
+	}
+#else
+	(void)source_graph_caller;
+#endif
 
 	memset(meta, 0, sizeof(*meta));
 	meta->admission_fd = meta->prog_fd = meta->map_fd = -1;
@@ -772,8 +807,7 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 	}
 	free(image);
 	load.map_fd = meta->map_fd;
-	meta->prog_fd = ebpfos_load_program(ROOT_PATH "/executor-root.bpf.o",
-		section, &load);
+	meta->prog_fd = ebpfos_load_program(object, section, &load);
 	return meta->prog_fd < 0 || fd_id(meta->prog_fd, 1, &meta->prog_id) ||
 	       fd_id(meta->map_fd, 0, &meta->map_id) ? -1 : 0;
 }
@@ -1463,6 +1497,18 @@ static int source_component_provider_load(
 }
 #endif
 
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH
+static int source_graph_provider_load(
+	int control, int successor, struct ebpfos_admitted_component *component)
+{
+	return mapless_component_load(
+		control,
+		successor ? "source-graph-successor" : "source-graph-provider",
+		EBPFOS_EXECUTOR_SOURCE_GRAPH_PROVIDER_OBJECT,
+		EBPFOS_SOURCE_GRAPH_PROVIDER_SECTION, component);
+}
+#endif
+
 static int mmu_root_state_provider_load(
 	int control, int successor, struct ebpfos_admitted_component *component)
 {
@@ -1804,6 +1850,24 @@ static void source_component_publish_call(
 }
 #endif
 
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH
+static void source_graph_publish_call(
+	struct ebpfos_executor_root_call *call, uint64_t expected, uint64_t target,
+	const struct ebpfos_admitted_component *provider, uint32_t flags)
+{
+	memset(call, 0, sizeof(*call));
+	call->action = EBPFOS_EXECUTOR_ROOT_ACTION_PUBLISH;
+	call->request.version = EBPFOS_EXECUTOR_ROOT_ABI_VERSION;
+	call->request.flags = flags;
+	call->request.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->request.expected_epoch = expected;
+	call->request.target_epoch = target;
+	call->request.role_count = 1;
+	call->request.roles[0].admission_fd = provider->admission_fd;
+	call->request.roles[0].role_type = EBPFOS_SOURCE_GRAPH_ROLE_TYPE;
+}
+#endif
+
 static int run_component_import(
 	const struct meta_image *caller,
 	const struct ebpfos_component_import_test_ctx *input,
@@ -1991,6 +2055,132 @@ static int source_component_output_exact(
 	       output->portal.provider_status || output->portal.context.status ||
 	       output->portal.context.output_size != sizeof(actual) ||
 	       actual != vector->expected ? -1 : 0;
+}
+#endif
+
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH
+static void source_graph_call_frame(
+	struct ebpfos_component_call_frame *frame,
+	const struct ebpfos_source_graph_vector *vector)
+{
+	memset(frame, 0, sizeof(*frame));
+	frame->version = EBPFOS_COMPONENT_CALL_ABI_VERSION;
+	frame->method_id = EBPFOS_SOURCE_GRAPH_CALLER_METHOD;
+	frame->object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	frame->input_size = EBPFOS_SOURCE_GRAPH_INPUT_SIZE;
+	frame->output_capacity = sizeof(vector->expected);
+	memcpy(frame->input, vector->args, frame->input_size);
+}
+
+static int source_graph_caller_observe(
+	const struct meta_image *caller,
+	const struct ebpfos_source_graph_vector *vector,
+	uint64_t *observed_epoch, uint32_t *observed_prog_id)
+{
+	struct ebpfos_component_call_frame frame;
+	union bpf_attr attr = {};
+	uint64_t actual = 0;
+
+	if (!observed_epoch || !observed_prog_id) {
+		errno = EINVAL;
+		return -1;
+	}
+	source_graph_call_frame(&frame, vector);
+	attr.test.prog_fd = (uint32_t)caller->prog_fd;
+	attr.test.ctx_in = (uint64_t)(uintptr_t)&frame;
+	attr.test.ctx_size_in = sizeof(frame);
+	if (bpf_syscall(BPF_PROG_TEST_RUN, &attr) || attr.test.retval)
+		return -1;
+	memcpy(&actual, frame.output, sizeof(actual));
+	memcpy(observed_epoch, frame.output + 8, sizeof(*observed_epoch));
+	memcpy(observed_prog_id, frame.output + 16, sizeof(*observed_prog_id));
+	if (frame.status || frame.output_size != sizeof(actual) ||
+	    actual != vector->expected) {
+		errno = EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
+static int run_source_graph_caller(
+	const struct meta_image *caller,
+	const struct ebpfos_source_graph_vector *vector,
+	uint64_t expected_epoch, uint32_t expected_prog_id)
+{
+	uint64_t observed_epoch = 0;
+	uint32_t observed_prog_id = 0;
+
+	if (source_graph_caller_observe(caller, vector, &observed_epoch,
+					&observed_prog_id))
+		return -1;
+	if (observed_epoch != expected_epoch ||
+	    observed_prog_id != expected_prog_id) {
+		errno = EPROTO;
+		return -1;
+	}
+	return 0;
+}
+
+static void *source_graph_reader_worker(void *opaque)
+{
+	struct source_graph_reader_arg *arg = opaque;
+	struct source_graph_reader_state *state = arg->state;
+
+	if (pin_current_cpu(arg->cpu)) {
+		atomic_store(&state->affinity_error, errno);
+		return NULL;
+	}
+	atomic_fetch_add(&state->affinity_ready, 1);
+	while (!atomic_load_explicit(&state->stop, memory_order_relaxed)) {
+		uint64_t epoch = 0;
+		uint32_t prog_id = 0;
+
+		if (source_graph_caller_observe(state->caller, state->vector,
+						&epoch, &prog_id)) {
+			atomic_fetch_add(&state->errors, 1);
+			continue;
+		}
+		if (epoch == 1 && prog_id == state->old_prog_id)
+			atomic_fetch_add(&state->pre, 1);
+		else if (epoch == 2 && prog_id == state->new_prog_id)
+			atomic_fetch_add(&state->post, 1);
+		else
+			atomic_fetch_add(&state->mixed, 1);
+	}
+	return NULL;
+}
+
+static int wait_source_graph_affinity(struct source_graph_reader_state *state)
+{
+	unsigned int attempt;
+
+	for (attempt = 0; attempt < RETIRE_ATTEMPTS; attempt++) {
+		int error = atomic_load(&state->affinity_error);
+
+		if (error) {
+			errno = error;
+			return -1;
+		}
+		if (atomic_load(&state->affinity_ready) == PORTAL_READER_THREADS)
+			return 0;
+		usleep(1000);
+	}
+	errno = ETIMEDOUT;
+	return -1;
+}
+
+static int source_graph_wrong_method(const struct meta_image *caller)
+{
+	struct ebpfos_component_call_frame frame;
+	union bpf_attr attr = {};
+
+	source_graph_call_frame(&frame, &ebpfos_source_graph_vectors[0]);
+	frame.method_id ^= 1;
+	attr.test.prog_fd = (uint32_t)caller->prog_fd;
+	attr.test.ctx_in = (uint64_t)(uintptr_t)&frame;
+	attr.test.ctx_size_in = sizeof(frame);
+	return !bpf_syscall(BPF_PROG_TEST_RUN, &attr) &&
+	       (int32_t)attr.test.retval == -EINVAL ? 0 : -1;
 }
 #endif
 
@@ -2782,6 +2972,253 @@ out:
 	return result;
 }
 
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH
+static int source_graph_portal_focused(void)
+{
+	static const struct ebpfos_package_expectation expectation = {
+		.profile = "fault-test",
+		.realm_id = "44306f2b7acc4442b4ea2e690c9e18d5",
+		.root_bundle_id = "file-provider-fault-test-root-v1",
+		.kernel_abi_sha256 =
+			"sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
+	};
+	struct ebpfos_admitted_component source = {}, target = {}, failed = {};
+	struct ebpfos_executor_root_call publish_in, publish_out;
+	struct ebpfos_component_desc_v1 publisher_desc, successor_publisher_desc;
+	struct ebpfos_component_desc_v1 caller_desc;
+	struct meta_image publisher = {}, successor_publisher = {}, caller = {};
+	struct source_graph_reader_state readers = {};
+	struct source_graph_reader_arg reader_args[PORTAL_READER_THREADS];
+	pthread_t reader_threads[PORTAL_READER_THREADS];
+	struct ebpfos_package *package = NULL;
+	void *publisher_sig = NULL, *successor_publisher_sig = NULL;
+	void *caller_sig = NULL;
+	size_t publisher_sig_size = 0, successor_publisher_sig_size = 0;
+	size_t caller_sig_size = 0;
+	uint32_t old_id = 0, failed_id = 0;
+	uint32_t old_active_before = 0, old_active_current_after = 0;
+	uint32_t old_active_at_publication = 0, old_active_final = 0;
+	uint32_t final_active_at_publication = 0;
+	uint64_t old_entries_before = 0, old_entries_after = 0;
+	uint64_t old_entries_at_publication = 0, old_entries_drained = 0;
+	uint64_t old_entries_final = 0, old_retired_epoch = 0;
+	uint64_t final_retired_epoch = 0, final_entries_at_publication = 0;
+	uint64_t old_map_rehashes = 0, target_map_rehashes_before = 0;
+	uint64_t target_map_rehashes_after = 0, final_old_map_rehashes = 0;
+	unsigned int index, threads_started = 0, post_drain_baseline = 0;
+	const char *stage = "initialize";
+	int control = -1, result = 1, thread_error;
+
+	source.admission_fd = source.prog_fd = source.map_fd = -1;
+	target.admission_fd = target.prog_fd = target.map_fd = -1;
+	failed.admission_fd = failed.prog_fd = failed.map_fd = -1;
+	publisher.admission_fd = publisher.prog_fd = publisher.map_fd = -1;
+	successor_publisher.admission_fd = successor_publisher.prog_fd =
+		successor_publisher.map_fd = -1;
+	caller.admission_fd = caller.prog_fd = caller.map_fd = -1;
+	stage = "open-control";
+	control = open(CONTROL_PATH, O_RDWR | O_CLOEXEC);
+	if (control < 0)
+		goto out;
+	stage = "package-open";
+	if (ebpfos_package_open(PACKAGE_PATH, &expectation, &package) ||
+	    ebpfos_package_verify(package, 1) ||
+	    ebpfos_package_activate_policy(package, control, 1) ||
+	    ebpfos_package_activate_policy(package, control, 2))
+		goto out;
+	stage = "meta-load";
+	if (meta_load("source-graph-publisher", 0, &publisher,
+		      &publisher_desc, &publisher_sig, &publisher_sig_size) ||
+	    meta_seal(control, &publisher, &publisher_desc, publisher_sig,
+		      publisher_sig_size) ||
+	    meta_load("source-graph-successor-publisher", 0,
+		      &successor_publisher, &successor_publisher_desc,
+		      &successor_publisher_sig, &successor_publisher_sig_size) ||
+	    meta_seal(control, &successor_publisher, &successor_publisher_desc,
+		      successor_publisher_sig, successor_publisher_sig_size) ||
+	    meta_load("source-graph-caller", 0, &caller, &caller_desc,
+		      &caller_sig, &caller_sig_size) ||
+	    meta_seal(control, &caller, &caller_desc, caller_sig,
+		      caller_sig_size))
+		goto out;
+	stage = "provider-load";
+	if (source_graph_provider_load(control, 0, &source))
+		goto out;
+	old_id = source.prog_id;
+	stage = "publish-epoch-1";
+	source_graph_publish_call(&publish_in, 0, 1, &source, 0);
+	if (run_meta(&publisher, &publish_in, &publish_out, 0))
+		goto out;
+	stage = "epoch-1-vectors";
+	for (index = 0; index < EBPFOS_SOURCE_GRAPH_VECTOR_COUNT; index++)
+		if (run_source_graph_caller(
+			    &caller, &ebpfos_source_graph_vectors[index], 1,
+			    source.prog_id))
+			goto out;
+	stage = "method-mismatch";
+	if (source_graph_wrong_method(&caller))
+		goto out;
+	stage = "rollback-load";
+	if (source_graph_provider_load(control, 1, &failed))
+		goto out;
+	failed_id = failed.prog_id;
+	source_graph_publish_call(&publish_in, 1, 2, &failed,
+		EBPFOS_EXECUTOR_ROOT_F_TEST_FAIL_AFTER_STAGE);
+	stage = "rollback-publish";
+	if (run_meta(&successor_publisher, &publish_in, &publish_out,
+		     -ECANCELED) ||
+	    admission_state(control, &failed, EBPFOS_ADMISSION_BURNED))
+		goto out;
+	ebpfos_admitted_component_close(&failed);
+	if (wait_retired(failed_id, 1))
+		goto out;
+	stage = "rollback-call";
+	if (run_source_graph_caller(
+		    &caller, &ebpfos_source_graph_vectors[0], 1, source.prog_id))
+		goto out;
+	stage = "successor-load";
+	if (source_graph_provider_load(control, 1, &target))
+		goto out;
+	readers.caller = &caller;
+	readers.vector = &ebpfos_source_graph_vectors[0];
+	readers.old_prog_id = source.prog_id;
+	readers.new_prog_id = target.prog_id;
+	stage = "publisher-affinity";
+	if (portal_pin_publisher())
+		goto out;
+	stage = "reader-create";
+	for (index = 0; index < PORTAL_READER_THREADS; index++) {
+		reader_args[index].state = &readers;
+		reader_args[index].cpu = index + 1;
+		thread_error = pthread_create(&reader_threads[index], NULL,
+					      source_graph_reader_worker,
+					      &reader_args[index]);
+		if (thread_error) {
+			errno = thread_error;
+			goto out;
+		}
+		threads_started++;
+	}
+	stage = "reader-affinity";
+	if (wait_source_graph_affinity(&readers))
+		goto out;
+	stage = "pre-call-count";
+	if (wait_count(&readers.pre))
+		goto out;
+	stage = "old-active";
+	if (wait_active_nonzero(control, &source, &old_active_before,
+				&old_entries_before))
+		goto out;
+	stage = "target-rehash-before";
+	if (admission_map_rehashes(control, &target,
+				   &target_map_rehashes_before) ||
+	    target_map_rehashes_before) {
+		errno = EPROTO;
+		goto out;
+	}
+	stage = "publish-epoch-2";
+	source_graph_publish_call(&publish_in, 1, 2, &target, 0);
+	if (run_meta(&successor_publisher, &publish_in, &publish_out, 0))
+		goto out;
+	stage = "publication-fence";
+	if (admission_runtime(control, &source, &old_active_current_after,
+			      &old_entries_after, &old_retired_epoch,
+			      &old_entries_at_publication,
+			      &old_active_at_publication, &old_map_rehashes) ||
+	    old_retired_epoch != 2 || !old_active_at_publication ||
+	    old_entries_after != old_entries_at_publication ||
+	    old_map_rehashes ||
+	    admission_map_rehashes(control, &target, &target_map_rehashes_after) ||
+	    target_map_rehashes_after) {
+		errno = EPROTO;
+		goto out;
+	}
+	stage = "post-call-count";
+	if (wait_count(&readers.post))
+		goto out;
+	stage = "old-drain";
+	if (wait_old_drained(control, &source, &old_entries_drained))
+		goto out;
+	post_drain_baseline = atomic_load(&readers.post);
+	stage = "post-drain-new-calls";
+	if (wait_count_delta(&readers.post, post_drain_baseline))
+		goto out;
+	atomic_store(&readers.stop, 1);
+	stage = "reader-join";
+	for (index = 0; index < threads_started; index++) {
+		thread_error = pthread_join(reader_threads[index], NULL);
+		if (thread_error) {
+			errno = thread_error;
+			goto out;
+		}
+	}
+	threads_started = 0;
+	stage = "final-counters";
+	if (admission_runtime(control, &source, &old_active_final,
+			      &old_entries_final, &final_retired_epoch,
+			      &final_entries_at_publication,
+			      &final_active_at_publication,
+			      &final_old_map_rehashes) ||
+	    atomic_load(&readers.mixed) || atomic_load(&readers.errors) ||
+	    !atomic_load(&readers.pre) || !atomic_load(&readers.post) ||
+	    old_active_final || old_entries_final != old_entries_drained ||
+	    old_entries_final != old_entries_at_publication ||
+	    final_retired_epoch != old_retired_epoch ||
+	    final_entries_at_publication != old_entries_at_publication ||
+	    final_active_at_publication != old_active_at_publication ||
+	    final_old_map_rehashes != old_map_rehashes) {
+		errno = EPROTO;
+		goto out;
+	}
+	stage = "epoch-2-vectors";
+	for (index = 0; index < EBPFOS_SOURCE_GRAPH_VECTOR_COUNT; index++)
+		if (run_source_graph_caller(
+			    &caller, &ebpfos_source_graph_vectors[index], 2,
+			    target.prog_id))
+			goto out;
+	ebpfos_admitted_component_close(&source);
+	stage = "old-retirement";
+	if (wait_retired(old_id, 1))
+		goto out;
+	stage = "emit-marker";
+	if (emit_atomic_marker(
+		"EBPFOS_SOURCE_GRAPH_PORTAL_PASS graph=%s tus=2 import=LLVM_DISCOVERED provider=canonical-bpf caller=canonical-bpf vectors_pre=%u vectors_post=%u epoch=1->2 old_prog_id=%u new_prog_id=%u provider_image=%s caller_image=%s alpha=EXACT rollback=BURNED:1 failed_id=RETIRED:1 old_id=RETIRED:1 method_mismatch=EINVAL instance_replacement=SAME_IMAGE concurrent_pre=%u concurrent_post=%u active_before=%u active_at_publication=%u entries_at_publication=%llu entries_final=%llu old_reentry=0 mixed=0 errors=0 hold_iterations=%u topology=publisher-cpu0,workers-cpu1-3 context=SLEEPABLE_ONLY native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE\n",
+		EBPFOS_SOURCE_GRAPH_ID, EBPFOS_SOURCE_GRAPH_VECTOR_COUNT,
+		EBPFOS_SOURCE_GRAPH_VECTOR_COUNT, old_id, target.prog_id,
+		EBPFOS_SOURCE_GRAPH_PROVIDER_LOAD_IMAGE_SHA256,
+		EBPFOS_SOURCE_GRAPH_CALLER_LOAD_IMAGE_SHA256,
+		atomic_load(&readers.pre), atomic_load(&readers.post),
+		old_active_before, old_active_at_publication,
+		(unsigned long long)old_entries_at_publication,
+		(unsigned long long)old_entries_final,
+		EBPFOS_SOURCE_GRAPH_TEST_HOLD_ITERATIONS))
+		goto out;
+	result = 0;
+out:
+	if (threads_started) {
+		atomic_store(&readers.stop, 1);
+		for (index = 0; index < threads_started; index++)
+			pthread_join(reader_threads[index], NULL);
+	}
+	free(publisher_sig);
+	free(successor_publisher_sig);
+	free(caller_sig);
+	meta_close(&caller);
+	meta_close(&successor_publisher);
+	meta_close(&publisher);
+	ebpfos_admitted_component_close(&source);
+	ebpfos_admitted_component_close(&target);
+	ebpfos_admitted_component_close(&failed);
+	ebpfos_package_close(package);
+	if (control >= 0)
+		close(control);
+	if (result)
+		fprintf(stderr, "EBPFOS_SOURCE_GRAPH_PORTAL_FAIL stage=%s errno=%d\n",
+			stage, errno);
+	return result;
+}
+#endif
+
 int main(int argc, char **argv)
 {
 	static const struct ebpfos_package_expectation expectation = {
@@ -2854,6 +3291,10 @@ int main(int argc, char **argv)
 #ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
 	if (argc == 2 && !strcmp(argv[1], "--source-component-focused"))
 		return source_component_portal_focused();
+#endif
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH
+	if (argc == 2 && !strcmp(argv[1], "--source-graph-focused"))
+		return source_graph_portal_focused();
 #endif
 	if (argc == 2 && !strcmp(argv[1], "--hardware-root-focused"))
 		return hardware_root_focused();

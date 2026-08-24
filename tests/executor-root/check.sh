@@ -7,6 +7,7 @@ vmlinux=${EXECUTOR_ROOT_VMLINUX:?EXECUTOR_ROOT_VMLINUX is required}
 bpftool=${BPFTOOL:-"$root/kernel/tools/bpf/bpftool/bpftool"}
 package=${EXECUTOR_ROOT_ADMISSION_PACKAGE:-"$root/.build/admission/fault-test/package"}
 source_component=${EXECUTOR_ROOT_SOURCE_COMPONENT_PACKAGE:-}
+source_graph=${EXECUTOR_ROOT_SOURCE_GRAPH_PACKAGE:-}
 runtime_sha=sha256:8ad3dd1373afd1aa6cae19713e66b80c5bd77c1f65c5cd5f9c13b12016ab5df9
 contract="$root/contracts/platform/executor-root-regression.json"
 matrix="$root/contracts/platform/x86_64-kvm-virtio.mvp.json"
@@ -18,18 +19,27 @@ executor_root_gen()
 {
 	action=$1
 	shift
+	set -- "$root/tools/component-gen/executor_root_gen.py" "$action" "$@"
 	if [ -n "$source_component" ]; then
-		python3 "$root/tools/component-gen/executor_root_gen.py" "$action" \
-			"$@" --source-component-package "$source_component"
-	else
-		python3 "$root/tools/component-gen/executor_root_gen.py" "$action" "$@"
+		set -- "$@" --source-component-package "$source_component"
 	fi
+	if [ -n "$source_graph" ]; then
+		set -- "$@" --source-graph-package "$source_graph"
+	fi
+	python3 "$@"
 }
 
 if [ -n "$source_component" ]; then
 	case "$source_component" in /*) ;; *) source_component="$root/$source_component" ;; esac
 	if [ ! -d "$source_component" ] || [ -L "$source_component" ]; then
 		echo "unsafe source component package" >&2
+		exit 2
+	fi
+fi
+if [ -n "$source_graph" ]; then
+	case "$source_graph" in /*) ;; *) source_graph="$root/$source_graph" ;; esac
+	if [ ! -d "$source_graph" ] || [ -L "$source_graph" ]; then
+		echo "unsafe source graph package" >&2
 		exit 2
 	fi
 fi

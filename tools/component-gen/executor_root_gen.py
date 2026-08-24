@@ -378,6 +378,25 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
             source["program"]["load_image_sha256"],
             '#define EBPFOS_SOURCE_COMPONENT_ADMISSION_PROFILE "test-only-wrapper"',
         ))
+    graph = program.get("source_graph")
+    if graph:
+        lines.extend((
+            '#define EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_GRAPH 1',
+            '#define EBPFOS_EXECUTOR_SOURCE_GRAPH_PROVIDER_OBJECT "%s"' %
+            graph["provider_object"],
+            '#define EBPFOS_SOURCE_GRAPH_PROVIDER_SECTION "%s"' %
+            graph["provider_section"],
+            '#define EBPFOS_EXECUTOR_SOURCE_GRAPH_CALLER_OBJECT "%s"' %
+            graph["caller_object"],
+            '#define EBPFOS_SOURCE_GRAPH_CALLER_SECTION "%s"' %
+            graph["caller_section"],
+            '#define EBPFOS_SOURCE_GRAPH_ROLE_TYPE 0x%016xULL' %
+            graph["role_type"],
+            '#define EBPFOS_SOURCE_GRAPH_PROVIDER_LOAD_IMAGE_SHA256 "%s"' %
+            graph["provider_program"]["load_image_sha256"],
+            '#define EBPFOS_SOURCE_GRAPH_CALLER_LOAD_IMAGE_SHA256 "%s"' %
+            graph["caller_program"]["load_image_sha256"],
+        ))
     hardware = program.get("hardware_root")
     if hardware:
         lines.extend((
@@ -716,6 +735,139 @@ def source_component_package(package: pathlib.Path,
     return {"manifest": manifest, "contract": contract_value, "call": call,
             "program": program, "role_type": role_type,
             "package": package, "object": object_path}
+
+
+def source_graph_package(package: pathlib.Path,
+                         vmlinux: pathlib.Path) -> dict[str, Any]:
+    """Validate one exact generated multi-TU provider/import package."""
+    if (not package.is_dir() or package.is_symlink() or
+            not vmlinux.is_file() or vmlinux.is_symlink()):
+        fail("source graph package and vmlinux must be regular inputs")
+    manifest_path = package / "source-graph.manifest.json"
+    manifest = load(manifest_path)
+    exact_keys(manifest, {"artifact_kind", "artifacts", "boundary", "caller",
+                          "counts", "edge", "format_version", "graph_id",
+                          "import", "inputs", "provider", "runtime_vectors",
+                          "whole_image_reconciliation"},
+               "source graph package manifest")
+    if (manifest_path.read_bytes() != canonical(manifest) or
+            manifest["artifact_kind"] != "ebpfos-source-component-graph-package" or
+            manifest["format_version"] != 1):
+        fail("source graph package identity mismatch")
+    artifacts = manifest["artifacts"]
+    if not isinstance(artifacts, dict) or not artifacts:
+        fail("source graph package artifact set is empty")
+    entries = list(package.iterdir())
+    if ({item.name for item in entries} != {"source-graph.manifest.json", *artifacts} or
+            any(not item.is_file() or item.is_symlink() for item in entries)):
+        fail("source graph package file closure mismatch")
+    artifact_bytes: dict[str, bytes] = {}
+    for name, record in artifacts.items():
+        if (not isinstance(name, str) or not name or "/" in name or
+                not isinstance(record, dict)):
+            fail("source graph artifact name is unsafe")
+        exact_keys(record, {"bytes", "sha256"}, f"source graph artifact {name}")
+        data = (package / name).read_bytes()
+        if (record["bytes"] != len(data) or record["sha256"] != digest(data)):
+            fail(f"source graph artifact mismatch: {name}")
+        artifact_bytes[name] = data
+    required = {"provider.bpf.o", "caller.bpf.o", "provider.contract.json",
+                "caller.contract.json", "source-graph.generated.h"}
+    if not required <= set(artifact_bytes):
+        fail("source graph runtime artifact closure is incomplete")
+    inputs = manifest["inputs"]
+    counts = manifest["counts"]
+    boundary = manifest["boundary"]
+    test_oracle = boundary.get("test_oracle") \
+        if isinstance(boundary, dict) else None
+    if (not isinstance(inputs, dict) or
+            inputs.get("kernel_vmlinux_sha256") != digest(vmlinux.read_bytes()) or
+            not isinstance(counts, dict) or counts != {
+                "translation_units": 2, "selected_functions": 2,
+                "canonical_bpf": 2, "generated_imports": 1,
+                "koperation": 0, "unknown": 0,
+                "remaining_tu_entities_closed": False,
+            } or not isinstance(boundary, dict) or
+            boundary.get("native_fallback") != 0 or
+            boundary.get("x86_instruction_lifter") != "audit-only-not-used" or
+            boundary.get("whole_tu_claim") is not False or
+            boundary.get("hot_replacement_claim") is not False or
+            not isinstance(test_oracle, dict) or
+            set(test_oracle) != {"iterations", "kind"} or
+            test_oracle.get("kind") != "canonical-bpf-bounded-pacing" or
+            not isinstance(test_oracle.get("iterations"), int) or
+            not 1 <= test_oracle["iterations"] <= 65536):
+        fail("source graph runtime boundary is invalid")
+    contracts = {
+        name: json.loads(artifact_bytes[f"{name}.contract.json"])
+        for name in ("provider", "caller")
+    }
+    for name, value in contracts.items():
+        if (artifact_bytes[f"{name}.contract.json"] != canonical(value) or
+                not isinstance(value, dict)):
+            fail(f"source graph {name} contract is not canonical")
+        exact_keys(value, {"artifact_kind", "authority", "capabilities",
+                           "component_id", "dispatch", "effects", "exports",
+                           "format_version", "implementation", "imports",
+                           "state_schema"}, f"source graph {name} contract")
+        call = value.get("dispatch", {}).get("component_call") \
+            if isinstance(value.get("dispatch"), dict) else None
+        if (value["artifact_kind"] != "ebpfos-generated-component-contract" or
+                value["format_version"] != 1 or
+                value["implementation"] != "canonical-bpf" or
+                value["state_schema"] or
+                value["capabilities"] != ["compute.scalar"] or
+                value["effects"] != ["compute.pure"] or
+                not isinstance(call, dict) or
+                call.get("abi") != "ebpfos-component-call-frame-v1" or
+                call.get("context_size") != COMPONENT_CONTEXT_SIZE or
+                not isinstance(call.get("methods"), list) or
+                len(call["methods"]) != 1):
+            fail(f"source graph {name} contract is outside the scalar profile")
+    provider_contract = contracts["provider"]
+    caller_contract = contracts["caller"]
+    provider_call = provider_contract["dispatch"]["component_call"]
+    caller_call = caller_contract["dispatch"]["component_call"]
+    binding = manifest["import"]
+    if (provider_contract["imports"] or len(caller_contract["imports"]) != 1 or
+            caller_contract["imports"][0] != binding or
+            binding.get("contract_sha256") != artifacts["provider.contract.json"]["sha256"] or
+            binding.get("interface_sha256") != provider_call.get("interface_sha256") or
+            binding.get("provider_type_id") != provider_call.get("provider_type_id") or
+            binding.get("runtime_schema_u64") != provider_call.get("runtime_schema_u64") or
+            binding.get("method_id") != provider_call["methods"][0].get("method_id") or
+            manifest["provider"].get("role_type") != binding.get("role_type")):
+        fail("source graph import/provider binding differs")
+    provider_object = package / "provider.bpf.o"
+    provider_program = audit_mapless_program(provider_object, provider_call["section"])
+    recorded_program = manifest["provider"].get("program")
+    if (not isinstance(recorded_program, dict) or
+            any(recorded_program.get(field) != provider_program[field]
+                for field in ("elf_sha256", "instructions", "load_image_sha256")) or
+            recorded_program.get("section") != provider_call["section"] or
+            recorded_program.get("relocations") != []):
+        fail("source graph provider program identity differs")
+    vectors = manifest["runtime_vectors"]
+    if (not isinstance(vectors, list) or not vectors or
+            any(not isinstance(item, dict) or set(item) != {
+                    "args", "caller_method_id", "expected", "provider_method_id"
+                } or item["caller_method_id"] !=
+                    caller_call["methods"][0]["method_id"] or
+                item["provider_method_id"] != provider_call["methods"][0]["method_id"]
+                for item in vectors)):
+        fail("source graph runtime vectors are malformed")
+    provider_source = {
+        "manifest": {"artifacts": {"contract.json":
+            artifacts["provider.contract.json"]}},
+        "contract": provider_contract, "call": provider_call,
+        "program": provider_program, "role_type": binding["role_type"],
+        "package": package, "object": provider_object,
+    }
+    return {"manifest": manifest, "package": package,
+            "provider": provider_source, "caller_contract": caller_contract,
+            "caller_call": caller_call, "caller_object": package / "caller.bpf.o",
+            "binding": binding, "vectors": vectors,
+            "test_hold_iterations": test_oracle["iterations"]}
 
 
 def audit_stateful_program(obj: pathlib.Path, section_name: str,
@@ -1545,6 +1697,9 @@ def bundle(command: argparse.Namespace) -> None:
     source_component = (source_component_package(
         command.source_component_package, command.vmlinux
     ) if command.source_component_package is not None else None)
+    source_graph = (source_graph_package(
+        command.source_graph_package, command.vmlinux
+    ) if command.source_graph_package is not None else None)
     v1_audit = provider_audits["portal-v1"]
     portal_provider = {
         "section": v1_audit["program"]["section"],
@@ -1597,6 +1752,35 @@ def bundle(command: argparse.Namespace) -> None:
         "bpf_ebpfos_executor_root_call",
         "bpf_ebpfos_kprog_control_register",
     )}
+    if source_graph is not None:
+        parsed_caller = elf_audit.parse_elf(source_graph["caller_object"])
+        caller_section = parsed_caller["section_by_name"].get(
+            source_graph["caller_call"]["section"]
+        )
+        if not caller_section:
+            fail("source graph caller section is absent")
+        raw_caller = parsed_caller["data"][
+            caller_section["offset"]:caller_section["offset"] + caller_section["size"]
+        ]
+        source_graph["caller_program"] = audit_program(
+            source_graph["caller_object"],
+            source_graph["caller_call"]["section"],
+            "ebpfos_executor_import_manifest", {
+                "bpf_ebpfos_executor_root_call":
+                    kfunc_ids["bpf_ebpfos_executor_root_call"],
+            },
+        )
+        recorded = source_graph["manifest"]["caller"].get("program")
+        if (not isinstance(recorded, dict) or
+                any(recorded.get(field) != source_graph["caller_program"][field]
+                    for field in ("elf_sha256", "instructions")) or
+                recorded.get("unrelocated_image_sha256") != digest(raw_caller) or
+                recorded.get("section") != source_graph["caller_call"]["section"] or
+                recorded.get("relocations") != [
+                    "bpf_ebpfos_executor_root_call",
+                    "ebpfos_executor_import_manifest",
+                ]):
+            fail("source graph caller program identity differs")
     publisher_program = audit_program(
         command.object, "syscall/ebpfos_executor_root_publish",
         "ebpfos_executor_root_manifest",
@@ -1837,6 +2021,52 @@ def bundle(command: argparse.Namespace) -> None:
             "role": source_role,
             "successor_role": source_successor_role,
         }
+    source_graph_bundle = None
+    if source_graph is not None:
+        graph_provider = source_graph["provider"]
+        graph_descriptor = make_source_component_descriptor(
+            host_digest, graph_provider, role_sets["source"][0]
+        )
+        graph_successor = mapless_successor_descriptor(graph_descriptor)
+        for descriptor in (graph_descriptor, graph_successor):
+            require_policy_covers_descriptor(command.package, policy, descriptor)
+        graph_role = descriptor_role_bytes(graph_descriptor)
+        graph_role["role_type"] = graph_provider["role_type"]
+        graph_successor_role = descriptor_role_bytes(graph_successor)
+        graph_successor_role["role_type"] = graph_provider["role_type"]
+        graph_manifest = manifest_bytes(value, [graph_role])
+        graph_successor_manifest = manifest_bytes(value, [graph_successor_role])
+        graph_publisher = make_descriptor(
+            host_digest, publisher_program, graph_manifest, graph_role,
+            context_size, command.contract.read_bytes(),
+        )
+        graph_successor_publisher = make_descriptor(
+            host_digest, publisher_program, graph_successor_manifest,
+            graph_successor_role, context_size, command.contract.read_bytes(),
+        )
+        method = source_graph["binding"]["method_id"]
+        graph_import_manifest = import_manifest_set_bytes(value, [{
+            "role": graph_role, "method_id": method,
+            "discriminator_offset": 8, "discriminator_size": 8,
+            "discriminator_value": method,
+            "discriminator_mask": (1 << 64) - 1,
+        }])
+        graph_caller = make_caller_descriptor(
+            host_digest, source_graph["caller_program"], graph_import_manifest,
+            graph_role, COMPONENT_CONTEXT_SIZE,
+            canonical(source_graph["caller_contract"]),
+        )
+        for descriptor in (graph_publisher, graph_successor_publisher,
+                           graph_caller):
+            require_policy_covers_descriptor(command.package, policy, descriptor)
+        source_graph_bundle = {
+            "provider": graph_descriptor, "successor": graph_successor,
+            "publisher": graph_publisher,
+            "successor_publisher": graph_successor_publisher,
+            "caller": graph_caller, "manifest": graph_manifest,
+            "successor_manifest": graph_successor_manifest,
+            "import_manifest": graph_import_manifest,
+        }
     stage = pathlib.Path(tempfile.mkdtemp(prefix=".executor-root.", dir=command.output.parent))
     try:
         (stage / "descriptors").mkdir()
@@ -1870,6 +2100,19 @@ def bundle(command: argparse.Namespace) -> None:
                 source_component["package"] / "source-component.manifest.json",
                 stage / "source-component.package.json",
             )
+        if source_graph is not None:
+            shutil.copyfile(source_graph["provider"]["object"],
+                            stage / "source-graph-provider.bpf.o")
+            shutil.copyfile(source_graph["caller_object"],
+                            stage / "source-graph-caller.bpf.o")
+            shutil.copyfile(source_graph["package"] / "source-graph.generated.h",
+                            stage / "source-graph.generated.h")
+            shutil.copyfile(source_graph["package"] / "provider.contract.json",
+                            stage / "source-graph-provider.contract.json")
+            shutil.copyfile(source_graph["package"] / "caller.contract.json",
+                            stage / "source-graph-caller.contract.json")
+            shutil.copyfile(source_graph["package"] / "source-graph.manifest.json",
+                            stage / "source-graph.package.json")
         (stage / "executor-root.generated.h").write_bytes(
             runtime_header(value, {"kfunc_btf_ids": kfunc_ids,
                                    "portal_provider": portal_provider,
@@ -1927,7 +2170,16 @@ def bundle(command: argparse.Namespace) -> None:
                                        "object": "source-component.bpf.o",
                                        "role_type": source_component["role_type"],
                                        "program": source_component["program"],
-                                   }} if source_component is not None else {})})
+                                   }} if source_component is not None else {}),
+                                   **({"source_graph": {
+                                       "provider_object": "source-graph-provider.bpf.o",
+                                       "provider_section": source_graph["provider"]["call"]["section"],
+                                       "caller_object": "source-graph-caller.bpf.o",
+                                       "caller_section": source_graph["caller_call"]["section"],
+                                       "role_type": source_graph["provider"]["role_type"],
+                                       "provider_program": source_graph["provider"]["program"],
+                                       "caller_program": source_graph["caller_program"],
+                                   }} if source_graph is not None else {})})
         )
         for phase, (prefix, _, _) in portal_maps.items():
             (stage / "maps" / f"{phase}-provider.prefix.bin").write_bytes(prefix)
@@ -2094,10 +2346,15 @@ def bundle(command: argparse.Namespace) -> None:
                 "signature": f"signatures/{name}.p7s",
                 "max_signature_bytes": 16384,
             })
-        if source_component_bundle is not None:
+        for prefix, optional_bundle in (
+            ("source-component", source_component_bundle),
+            ("source-graph", source_graph_bundle),
+        ):
+            if optional_bundle is None:
+                continue
             for name, descriptor in (
-                ("source-component-provider", source_component_bundle["provider"]),
-                ("source-component-successor", source_component_bundle["successor"]),
+                (f"{prefix}-provider", optional_bundle["provider"]),
+                (f"{prefix}-successor", optional_bundle["successor"]),
             ):
                 descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
                 payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
@@ -2119,13 +2376,13 @@ def bundle(command: argparse.Namespace) -> None:
                     "max_signature_bytes": 16384,
                 })
             for name, descriptor, image in (
-                ("source-component-publisher", source_component_bundle["publisher"],
-                 source_component_bundle["manifest"]),
-                ("source-component-successor-publisher",
-                 source_component_bundle["successor_publisher"],
-                 source_component_bundle["successor_manifest"]),
-                ("source-component-caller", source_component_bundle["caller"],
-                 source_component_bundle["import_manifest"]),
+                (f"{prefix}-publisher", optional_bundle["publisher"],
+                 optional_bundle["manifest"]),
+                (f"{prefix}-successor-publisher",
+                 optional_bundle["successor_publisher"],
+                 optional_bundle["successor_manifest"]),
+                (f"{prefix}-caller", optional_bundle["caller"],
+                 optional_bundle["import_manifest"]),
             ):
                 image_path = stage / "maps" / f"{name}.manifest.bin"
                 descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
@@ -2352,6 +2609,44 @@ def bundle(command: argparse.Namespace) -> None:
                 "code_hot_swap_claim": "not-made",
                 "roles_closed": 0,
             }
+        if source_graph_bundle is not None:
+            manifest["source_graph"] = {
+                "boundary": "generated-multi-tu-import-via-sleepable-root-portal",
+                "graph_id": source_graph["manifest"]["graph_id"],
+                "source_package_manifest_sha256": digest(
+                    (source_graph["package"] /
+                     "source-graph.manifest.json").read_bytes()
+                ),
+                "provider_object": file_record(
+                    stage, stage / "source-graph-provider.bpf.o"
+                ),
+                "caller_object": file_record(
+                    stage, stage / "source-graph-caller.bpf.o"
+                ),
+                "generated_header": file_record(
+                    stage, stage / "source-graph.generated.h"
+                ),
+                "provider_contract": file_record(
+                    stage, stage / "source-graph-provider.contract.json"
+                ),
+                "caller_contract": file_record(
+                    stage, stage / "source-graph-caller.contract.json"
+                ),
+                "package_manifest": file_record(
+                    stage, stage / "source-graph.package.json"
+                ),
+                "provider_program": source_graph["provider"]["program"],
+                "caller_program": source_graph["caller_program"],
+                "role_type": f"0x{source_graph['provider']['role_type']:016x}",
+                "provider_method": source_graph["binding"]["method_id"],
+                "caller_method": source_graph["caller_call"]["methods"][0]["method_id"],
+                "vectors": len(source_graph["vectors"]),
+                "instance_replacement": "same-load-image",
+                "test_oracle_hold_iterations":
+                    source_graph["test_hold_iterations"],
+                "concurrent_calls": "runtime-gate-required",
+                "roles_closed": 0,
+            }
         (stage / "manifest.json").write_bytes(canonical(manifest))
         stage.rename(command.output)
     except BaseException:
@@ -2422,6 +2717,26 @@ def verify(command: argparse.Namespace) -> None:
             for name in ("object", "generated_header", "contract",
                          "package_manifest"):
                 checked_file(command.output, source[name])
+        graph = manifest.get("source_graph")
+        if graph is not None:
+            if (command.source_graph_package is None or
+                    graph.get("boundary") !=
+                    "generated-multi-tu-import-via-sleepable-root-portal" or
+                    graph.get("instance_replacement") != "same-load-image" or
+                    graph.get("concurrent_calls") != "runtime-gate-required" or
+                    not isinstance(graph.get("test_oracle_hold_iterations"), int) or
+                    graph["test_oracle_hold_iterations"] < 1 or
+                    graph["test_oracle_hold_iterations"] > 65536 or
+                    graph.get("roles_closed") != 0 or
+                    not re.fullmatch(r"0x[0-9a-f]{16}",
+                                     graph.get("role_type", "")) or
+                    not isinstance(graph.get("vectors"), int) or
+                    graph["vectors"] <= 0):
+                fail("source graph runtime boundary is invalid")
+            for name in ("provider_object", "caller_object", "generated_header",
+                         "provider_contract", "caller_contract",
+                         "package_manifest"):
+                checked_file(command.output, graph[name])
         checked_file(command.output, manifest["generated_header"])
         rotation = manifest["rotation_policy"]
         if (rotation["generation"] != 3 or
@@ -2472,6 +2787,7 @@ def main() -> int:
         build.add_argument("--component-provider-object", dest="component_provider_objects",
                            type=pathlib.Path, action="append", required=True)
         build.add_argument("--source-component-package", type=pathlib.Path)
+        build.add_argument("--source-graph-package", type=pathlib.Path)
         build.add_argument("--root-state-provider-object", type=pathlib.Path,
                            required=True)
         build.add_argument("--hardware-provider-object", type=pathlib.Path,

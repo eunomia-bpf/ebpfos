@@ -15,18 +15,21 @@ MVP_ROOT_PACKAGE="$OUT/mvp-root-package"
 EXECUTOR_ROOT_PACKAGE="$OUT/executor-root-package"
 EXECUTOR_ROOT_WORK="$OUT/executor-root-work"
 SOURCE_COMPONENT_PACKAGE=${EBPFOS_SOURCE_COMPONENT_PACKAGE:-}
+SOURCE_GRAPH_PACKAGE=${EBPFOS_SOURCE_GRAPH_PACKAGE:-}
 ADMISSION_PROFILE=${EBPFOS_ADMISSION_PROFILE:-}
 
 executor_root_gen()
 {
 	action=$1
 	shift
+	set -- "$ROOT/tools/component-gen/executor_root_gen.py" "$action" "$@"
 	if [ -n "$SOURCE_COMPONENT_PACKAGE" ]; then
-		python3 "$ROOT/tools/component-gen/executor_root_gen.py" "$action" \
-			"$@" --source-component-package "$SOURCE_COMPONENT_PACKAGE"
-	else
-		python3 "$ROOT/tools/component-gen/executor_root_gen.py" "$action" "$@"
+		set -- "$@" --source-component-package "$SOURCE_COMPONENT_PACKAGE"
 	fi
+	if [ -n "$SOURCE_GRAPH_PACKAGE" ]; then
+		set -- "$@" --source-graph-package "$SOURCE_GRAPH_PACKAGE"
+	fi
+	python3 "$@"
 }
 command -v "$CLANG" >/dev/null || { echo "missing $CLANG" >&2; exit 2; }
 command -v "$LLVM_READELF" >/dev/null || { echo "missing $LLVM_READELF" >&2; exit 2; }
@@ -94,6 +97,18 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		   [ -L "$SOURCE_COMPONENT_PACKAGE" ] ||
 		   find "$SOURCE_COMPONENT_PACKAGE" -type l -print -quit | grep -q .; then
 			echo "unsafe source component package: $SOURCE_COMPONENT_PACKAGE" >&2
+			exit 2
+		fi
+	fi
+	if [ -n "$SOURCE_GRAPH_PACKAGE" ]; then
+		case "$SOURCE_GRAPH_PACKAGE" in
+			/*) ;;
+			*) SOURCE_GRAPH_PACKAGE="$ROOT/$SOURCE_GRAPH_PACKAGE" ;;
+		esac
+		if [ ! -d "$SOURCE_GRAPH_PACKAGE" ] ||
+		   [ -L "$SOURCE_GRAPH_PACKAGE" ] ||
+		   find "$SOURCE_GRAPH_PACKAGE" -type l -print -quit | grep -q .; then
+			echo "unsafe source graph package: $SOURCE_GRAPH_PACKAGE" >&2
 			exit 2
 		fi
 	fi

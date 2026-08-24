@@ -56,7 +56,11 @@ int main(void)
 		"/bin/ebpfos-source-component-test", NULL
 	};
 	char *const source_component_portal_test[] = {
+#ifdef EBPFOS_SOURCE_GRAPH_FOCUSED
+		"/bin/ebpfos-executor-root-test", "--source-graph-focused", NULL
+#else
 		"/bin/ebpfos-executor-root-test", "--source-component-focused", NULL
+#endif
 	};
 #endif
 #ifdef EBPFOS_COMPONENT_CALL_FOCUSED

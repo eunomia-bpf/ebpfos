@@ -20,12 +20,14 @@ MEMORY_MB=${MEMORY_MB:-768}
 TIMEOUT_SECONDS=${TIMEOUT_SECONDS:-300}
 TIMEOUT_KILL_AFTER_SECONDS=${TIMEOUT_KILL_AFTER_SECONDS:-10}
 EXPECT_BULK_PROOF=${EBPFOS_EXPECT_BULK_PROOF:-0}
+EXPECT_SOURCE_GRAPH=${EBPFOS_EXPECT_SOURCE_GRAPH:-0}
 TEST_SCOPE=${EBPFOS_TEST_SCOPE:-full}
 KERNEL_APPEND="console=ttyS0 panic=-1 init=/init"
 if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
 	KERNEL_APPEND="$KERNEL_APPEND ebpfos.koperation_expect_coherent_drift=1"
 fi
 case "$EXPECT_BULK_PROOF" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_BULK_PROOF" >&2; exit 2 ;; esac
+case "$EXPECT_SOURCE_GRAPH" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_SOURCE_GRAPH" >&2; exit 2 ;; esac
 case "$TEST_SCOPE" in full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|object-state-kunit|source-component-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
 if [ "$TEST_SCOPE" = bulk-proof-kunit ] && [ "$EXPECT_BULK_PROOF" != 1 ]; then
 	echo "bulk-proof-kunit scope requires EBPFOS_EXPECT_BULK_PROOF=1" >&2
@@ -232,9 +234,17 @@ if [ "$TEST_SCOPE" = source-component-kunit ]; then
 	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_PROVIDER_PASS verifier=ADMITTED bpf_id=[1-9][0-9]* section=syscall/ebpfos_source_component_call interface=sha256:[0-9a-f]{64} direct_test_run=EPERM publication=NOT_PUBLISHED xdp=VERIFIER_ADAPTER native_fallback=0' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_RUNTIME_PASS vectors=[1-9][0-9]* exact=[1-9][0-9]* unknown_slot=XDP_ABORTED source=sha256:[0-9a-f]{64} ir=sha256:[0-9a-f]{64} object=sha256:[0-9a-f]{64} contract=sha256:[0-9a-f]{64} vmlinux=sha256:[0-9a-f]{64} inventory=sha256:[0-9a-f]{64} imports=0 xdp=VERIFIER_ADAPTER hot_replacement_claim=NOT_MADE roles_closed=0 whole_kernel_claim=NOT_MADE native_fallback=0' "$RESULT_DIR/stdout.log" ||
 	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_RETIRE_PASS xdp_bpf_id=[1-9][0-9]* provider_bpf_id=[1-9][0-9]* state=ENOENT' "$RESULT_DIR/stdout.log" ||
-	   ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_PORTAL_PASS provider=canonical-bpf component=[^ ]+ methods=[1-9][0-9]* vectors_pre=[1-9][0-9]* vectors_post=[1-9][0-9]* epoch=1->2 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* interface=sha256:[0-9a-f]{64} object=sha256:[0-9a-f]{64} load_image=sha256:[0-9a-f]{64} alpha=EXACT rollback=BURNED:1 failed_id=RETIRED:1 old_id=RETIRED:1 method_mismatch=ENOENT direct_test_run=EPERM instance_replacement=SAME_IMAGE code_hot_swap_claim=NOT_MADE concurrent_calls=NOT_TESTED xdp=VERIFIER_ADAPTER_ONLY native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE' "$RESULT_DIR/stdout.log" ||
 	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "focused source-component evidence marker absent"
+		exit 1
+	fi
+	if [ "$EXPECT_SOURCE_GRAPH" = 1 ]; then
+		if ! grep -Eq 'EBPFOS_SOURCE_GRAPH_PORTAL_PASS graph=[^ ]+ tus=2 import=LLVM_DISCOVERED provider=canonical-bpf caller=canonical-bpf vectors_pre=[1-9][0-9]* vectors_post=[1-9][0-9]* epoch=1->2 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* provider_image=sha256:[0-9a-f]{64} caller_image=sha256:[0-9a-f]{64} alpha=EXACT rollback=BURNED:1 failed_id=RETIRED:1 old_id=RETIRED:1 method_mismatch=EINVAL instance_replacement=SAME_IMAGE concurrent_pre=[1-9][0-9]* concurrent_post=[1-9][0-9]* active_before=[1-9][0-9]* active_at_publication=[1-9][0-9]* entries_at_publication=[1-9][0-9]* entries_final=[1-9][0-9]* old_reentry=0 mixed=0 errors=0 hold_iterations=[1-9][0-9]* topology=publisher-cpu0,workers-cpu1-3 context=SLEEPABLE_ONLY native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE' "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "focused source-graph portal marker absent"
+			exit 1
+		fi
+	elif ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_PORTAL_PASS provider=canonical-bpf component=[^ ]+ methods=[1-9][0-9]* vectors_pre=[1-9][0-9]* vectors_post=[1-9][0-9]* epoch=1->2 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* interface=sha256:[0-9a-f]{64} object=sha256:[0-9a-f]{64} load_image=sha256:[0-9a-f]{64} alpha=EXACT rollback=BURNED:1 failed_id=RETIRED:1 old_id=RETIRED:1 method_mismatch=ENOENT direct_test_run=EPERM instance_replacement=SAME_IMAGE code_hot_swap_claim=NOT_MADE concurrent_calls=NOT_TESTED xdp=VERIFIER_ADAPTER_ONLY native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused source-component portal marker absent"
 		exit 1
 	fi
 	result_finish completed "$code"
