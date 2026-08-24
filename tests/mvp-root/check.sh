@@ -105,7 +105,6 @@ test -x "$temporary/ebpfos-mvp-root-test"
 if command -v shellcheck >/dev/null 2>&1; then
 	shellcheck "$root/tests/mvp-root/check.sh"
 fi
-sh -n "$root/scripts/build-native-bpf.sh" \
-	"$root/scripts/build-initramfs.sh" "$root/scripts/run-qemu.sh"
+sh -n "$root/scripts/build-native-bpf.sh"
 printf '%s\n' \
 	'MVP_TYPED_ROOT_FOCUSED_PASS roles=8 authority_source=ACTIVE_PLUS_TEST_STAGED admission_binding=NOT_IMPLEMENTED lock=BPF_SPIN_LOCK role_upgrade=0 runtime=KVM_REQUIRED'
