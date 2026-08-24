@@ -8,6 +8,7 @@ bpftool=${BPFTOOL:-"$root/kernel/tools/bpf/bpftool/bpftool"}
 package=${EXECUTOR_ROOT_ADMISSION_PACKAGE:-"$root/.build/admission/fault-test/package"}
 source_component=${EXECUTOR_ROOT_SOURCE_COMPONENT_PACKAGE:-}
 source_graph=${EXECUTOR_ROOT_SOURCE_GRAPH_PACKAGE:-}
+source_state=${EXECUTOR_ROOT_SOURCE_STATE_PACKAGE:-}
 runtime_sha=sha256:8ad3dd1373afd1aa6cae19713e66b80c5bd77c1f65c5cd5f9c13b12016ab5df9
 contract="$root/contracts/platform/executor-root-regression.json"
 matrix="$root/contracts/platform/x86_64-kvm-virtio.mvp.json"
@@ -26,6 +27,9 @@ executor_root_gen()
 	if [ -n "$source_graph" ]; then
 		set -- "$@" --source-graph-package "$source_graph"
 	fi
+	if [ -n "$source_state" ]; then
+		set -- "$@" --source-state-package "$source_state"
+	fi
 	python3 "$@"
 }
 
@@ -40,6 +44,13 @@ if [ -n "$source_graph" ]; then
 	case "$source_graph" in /*) ;; *) source_graph="$root/$source_graph" ;; esac
 	if [ ! -d "$source_graph" ] || [ -L "$source_graph" ]; then
 		echo "unsafe source graph package" >&2
+		exit 2
+	fi
+fi
+if [ -n "$source_state" ]; then
+	case "$source_state" in /*) ;; *) source_state="$root/$source_state" ;; esac
+	if [ ! -d "$source_state" ] || [ -L "$source_state" ]; then
+		echo "unsafe source state package" >&2
 		exit 2
 	fi
 fi
@@ -201,6 +212,24 @@ for name in ("component-publisher", "component-successor-publisher"):
     manifest = (bundle / f"maps/{name}.manifest.bin").read_bytes()
     if struct.unpack_from("<Q", manifest, 16)[0] != 1 << 4:
         raise SystemExit("typed state-read component authority is not exact")
+if (bundle / "source-state.package.json").exists():
+    source_provider = (bundle / "descriptors/source-state-provider.descriptor.bin").read_bytes()
+    source_successor = (bundle / "descriptors/source-state-successor.descriptor.bin").read_bytes()
+    source_image = (bundle / "maps/source-state-arena.bin").read_bytes()
+    if len(source_image) == 0:
+        raise SystemExit("source-state arena is empty")
+    predecessor = bytes.fromhex(admission_wire.content_digest(source_provider)[7:])
+    predecessor_offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
+    if source_successor[predecessor_offset:predecessor_offset + 32] != predecessor:
+        raise SystemExit("source-state successor predecessor identity mismatch")
+    initial_offset = admission_wire.DESCRIPTOR_OFFSETS["initial_map_sha256"]
+    expected_state = __import__("hashlib").sha256(source_image).digest()
+    for descriptor in (source_provider, source_successor):
+        if descriptor[initial_offset:initial_offset + 32] != expected_state:
+            raise SystemExit("source-state descriptor/arena Alpha mismatch")
+    resource_offset = admission_wire.DESCRIPTOR_OFFSETS["resource"]
+    if not any(source_provider[resource_offset:resource_offset + 64]):
+        raise SystemExit("source-state descriptor lacks a typed resource")
 source_state = (bundle / "descriptors/mmu-root-state-source.descriptor.bin").read_bytes()
 target_state = (bundle / "descriptors/mmu-root-state-target.descriptor.bin").read_bytes()
 offset = admission_wire.DESCRIPTOR_OFFSETS["predecessor_content_digest"]
@@ -230,6 +259,23 @@ PY
 if verify_bundle "$temporary/stale-root-state-bundle"; then
 	echo "stale MMU root-state image mutant passed" >&2
 	exit 1
+fi
+
+if [ -n "$source_state" ]; then
+	cp -a "$temporary/bundle" "$temporary/stale-source-state-bundle"
+	python3 - "$temporary/stale-source-state-bundle/maps/source-state-arena.bin" <<'PY'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+value = bytearray(path.read_bytes())
+value[len(value) // 2] ^= 1
+path.write_bytes(value)
+PY
+	if verify_bundle "$temporary/stale-source-state-bundle"; then
+		echo "stale source-state arena mutant passed" >&2
+		exit 1
+	fi
 fi
 
 cp -a "$temporary/bundle" "$temporary/stale-policy-bundle"

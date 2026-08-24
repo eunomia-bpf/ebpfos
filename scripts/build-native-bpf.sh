@@ -16,6 +16,7 @@ EXECUTOR_ROOT_PACKAGE="$OUT/executor-root-package"
 EXECUTOR_ROOT_WORK="$OUT/executor-root-work"
 SOURCE_COMPONENT_PACKAGE=${EBPFOS_SOURCE_COMPONENT_PACKAGE:-}
 SOURCE_GRAPH_PACKAGE=${EBPFOS_SOURCE_GRAPH_PACKAGE:-}
+SOURCE_STATE_PACKAGE=${EBPFOS_SOURCE_STATE_PACKAGE:-}
 ADMISSION_PROFILE=${EBPFOS_ADMISSION_PROFILE:-}
 
 executor_root_gen()
@@ -28,6 +29,9 @@ executor_root_gen()
 	fi
 	if [ -n "$SOURCE_GRAPH_PACKAGE" ]; then
 		set -- "$@" --source-graph-package "$SOURCE_GRAPH_PACKAGE"
+	fi
+	if [ -n "$SOURCE_STATE_PACKAGE" ]; then
+		set -- "$@" --source-state-package "$SOURCE_STATE_PACKAGE"
 	fi
 	python3 "$@"
 }
@@ -109,6 +113,18 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		   [ -L "$SOURCE_GRAPH_PACKAGE" ] ||
 		   find "$SOURCE_GRAPH_PACKAGE" -type l -print -quit | grep -q .; then
 			echo "unsafe source graph package: $SOURCE_GRAPH_PACKAGE" >&2
+			exit 2
+		fi
+	fi
+	if [ -n "$SOURCE_STATE_PACKAGE" ]; then
+		case "$SOURCE_STATE_PACKAGE" in
+			/*) ;;
+			*) SOURCE_STATE_PACKAGE="$ROOT/$SOURCE_STATE_PACKAGE" ;;
+		esac
+		if [ ! -d "$SOURCE_STATE_PACKAGE" ] ||
+		   [ -L "$SOURCE_STATE_PACKAGE" ] ||
+		   find "$SOURCE_STATE_PACKAGE" -type l -print -quit | grep -q .; then
+			echo "unsafe source state package: $SOURCE_STATE_PACKAGE" >&2
 			exit 2
 		fi
 	fi

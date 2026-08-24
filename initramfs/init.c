@@ -63,6 +63,11 @@ int main(void)
 #endif
 	};
 #endif
+#ifdef EBPFOS_SOURCE_STATE_FOCUSED
+	char *const source_state_test[] = {
+		"/bin/ebpfos-executor-root-test", "--source-state-focused", NULL
+	};
+#endif
 #ifdef EBPFOS_COMPONENT_CALL_FOCUSED
 	char *const component_call_test[] = {
 		"/bin/ebpfos-executor-root-test", "--component-call-focused", NULL
@@ -181,6 +186,21 @@ int main(void)
 	sync();
 	reboot(LINUX_REBOOT_CMD_POWER_OFF);
 	return source_component_result || executor_root_result;
+#endif
+#ifdef EBPFOS_SOURCE_STATE_FOCUSED
+	executor_root_result = runv(source_state_test);
+	if (!executor_root_result) {
+		puts("EBPFOS_FOCUSED_SCOPE_PASS scope=source-state-kunit "
+		     "skipped=full-suite default_full_suite=UNCHANGED");
+		puts("EBPFOS_TEST_PASS");
+	} else {
+		printf("EBPFOS_TEST_FAIL scope=source-state-kunit source_state=%d\n",
+		       executor_root_result);
+	}
+	fflush(NULL);
+	sync();
+	reboot(LINUX_REBOOT_CMD_POWER_OFF);
+	return executor_root_result;
 #endif
 #ifdef EBPFOS_BULK_PROOF_FOCUSED
 	bulk_proof_result = runv(bulk_proof_test);

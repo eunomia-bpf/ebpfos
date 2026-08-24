@@ -28,7 +28,7 @@ if [ "${KOPERATION_EXPECT_COHERENT_DRIFT:-0}" = 1 ]; then
 fi
 case "$EXPECT_BULK_PROOF" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_BULK_PROOF" >&2; exit 2 ;; esac
 case "$EXPECT_SOURCE_GRAPH" in 0|1) ;; *) echo "invalid EBPFOS_EXPECT_SOURCE_GRAPH" >&2; exit 2 ;; esac
-case "$TEST_SCOPE" in full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|object-state-kunit|source-component-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
+case "$TEST_SCOPE" in full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|object-state-kunit|source-component-kunit|source-state-kunit) ;; *) echo "invalid EBPFOS_TEST_SCOPE" >&2; exit 2 ;; esac
 if [ "$TEST_SCOPE" = bulk-proof-kunit ] && [ "$EXPECT_BULK_PROOF" != 1 ]; then
 	echo "bulk-proof-kunit scope requires EBPFOS_EXPECT_BULK_PROOF=1" >&2
 	exit 2
@@ -245,6 +245,26 @@ if [ "$TEST_SCOPE" = source-component-kunit ]; then
 		fi
 	elif ! grep -Eq 'EBPFOS_SOURCE_COMPONENT_PORTAL_PASS provider=canonical-bpf component=[^ ]+ methods=[1-9][0-9]* vectors_pre=[1-9][0-9]* vectors_post=[1-9][0-9]* epoch=1->2 old_prog_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* interface=sha256:[0-9a-f]{64} object=sha256:[0-9a-f]{64} load_image=sha256:[0-9a-f]{64} alpha=EXACT rollback=BURNED:1 failed_id=RETIRED:1 old_id=RETIRED:1 method_mismatch=ENOENT direct_test_run=EPERM instance_replacement=SAME_IMAGE code_hot_swap_claim=NOT_MADE concurrent_calls=NOT_TESTED xdp=VERIFIER_ADAPTER_ONLY native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE' "$RESULT_DIR/stdout.log"; then
 		result_finish failed "$code" "focused source-component portal marker absent"
+		exit 1
+	fi
+	result_finish completed "$code"
+	exit 0
+fi
+if [ "$TEST_SCOPE" = source-state-kunit ]; then
+	if ! grep -q 'EBPFOS_FOCUSED_SCOPE_PASS scope=source-state-kunit skipped=full-suite default_full_suite=UNCHANGED' "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused source-state scope marker absent"
+		exit 1
+	fi
+	for suite in ebpfos-admission ebpfos-executor-root ebpfos-kop-donor; do
+		if ! grep -q "# Subtest: $suite" "$RESULT_DIR/stdout.log" ||
+		   ! grep -Eq "ok [0-9]+ ${suite}[[:space:]]*$" "$RESULT_DIR/stdout.log"; then
+			result_finish failed "$code" "focused KUnit suite absent: $suite"
+			exit 1
+		fi
+	done
+	if ! grep -Eq 'EBPFOS_SOURCE_STATE_PORTAL_PASS component=[^ ]+ global=byte_rev_table source=LLVM_BOUND provider=canonical-bpf caller=canonical-bpf arena_bytes=[1-9][0-9]* vectors_pre=[1-9][0-9]* vectors_post=[1-9][0-9]* epoch=1->2 old_prog_id=[1-9][0-9]* old_map_id=[1-9][0-9]* new_prog_id=[1-9][0-9]* new_map_id=[1-9][0-9]* provider_image=sha256:[0-9a-f]{64} caller_image=sha256:[0-9a-f]{64} alpha=sha256:[0-9a-f]{64} rollback=BURNED:1 failed_prog_id=RETIRED:1 failed_map_id=RETIRED:1 old_prog_id_retired=1 old_map_id_retired=1 method_mismatch=EINVAL instance_replacement=SAME_IMAGE_AND_STATE concurrent_calls=NOT_TESTED context=SLEEPABLE_ONLY native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE' "$RESULT_DIR/stdout.log" ||
+	   ! grep -q EBPFOS_TEST_PASS "$RESULT_DIR/stdout.log"; then
+		result_finish failed "$code" "focused source-state portal marker absent"
 		exit 1
 	fi
 	result_finish completed "$code"

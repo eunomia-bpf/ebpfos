@@ -16,9 +16,9 @@ case "$ADMISSION_PROFILE" in
 		;;
 esac
 case "$TEST_SCOPE" in
-	full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|object-state-kunit|source-component-kunit) ;;
+	full|bulk-proof-kunit|component-call-kunit|hardware-root-kunit|object-state-kunit|source-component-kunit|source-state-kunit) ;;
 	*)
-		echo "EBPFOS_TEST_SCOPE must be full, bulk-proof-kunit, component-call-kunit, hardware-root-kunit, object-state-kunit, or source-component-kunit" >&2
+		echo "EBPFOS_TEST_SCOPE must name a supported focused or full scope" >&2
 		exit 2
 		;;
 esac
@@ -132,6 +132,15 @@ if [ "$TEST_SCOPE" = source-component-kunit ]; then
 	   "$BPF_DIR/executor-root-package/executor-root.generated.h"; then
 		SOURCE_COMPONENT_FLAGS="$SOURCE_COMPONENT_FLAGS -DEBPFOS_SOURCE_GRAPH_FOCUSED"
 	fi
+fi
+if [ "$TEST_SCOPE" = source-state-kunit ]; then
+	if [ ! -f "$BPF_DIR/executor-root-package/executor-root.generated.h" ] ||
+	   ! grep -q '^#define EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_STATE 1$' \
+	   "$BPF_DIR/executor-root-package/executor-root.generated.h"; then
+		echo "source-state-kunit scope requires an exact executor-root state bundle" >&2
+		exit 2
+	fi
+	SOURCE_COMPONENT_FLAGS=-DEBPFOS_SOURCE_STATE_FOCUSED
 fi
 if [ "$TEST_SCOPE" = component-call-kunit ]; then
 	FOCUSED_INIT_FLAGS=-DEBPFOS_COMPONENT_CALL_FOCUSED
@@ -317,6 +326,31 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 				}
 			done
 		fi
+	fi
+	if [ "$TEST_SCOPE" = source-state-kunit ]; then
+		for source_file in \
+			source-state-provider.bpf.o source-state-caller.bpf.o \
+			source-state.generated.h source-state-provider.contract.json \
+			source-state-caller.contract.json source-state.package.json \
+			descriptors/source-state-provider.descriptor.bin \
+			descriptors/source-state-successor.descriptor.bin \
+			descriptors/source-state-publisher.descriptor.bin \
+			descriptors/source-state-successor-publisher.descriptor.bin \
+			descriptors/source-state-caller.descriptor.bin \
+			signatures/source-state-provider.p7s \
+			signatures/source-state-successor.p7s \
+			signatures/source-state-publisher.p7s \
+			signatures/source-state-successor-publisher.p7s \
+			signatures/source-state-caller.p7s \
+			maps/source-state-arena.bin \
+			maps/source-state-publisher.manifest.bin \
+			maps/source-state-successor-publisher.manifest.bin \
+			maps/source-state-caller.manifest.bin; do
+			[ -f "$EXECUTOR_ROOT_PACKAGE/$source_file" ] || {
+				echo "missing source state portal artifact: $source_file" >&2
+				exit 2
+			}
+		done
 	fi
 	hardware_descriptors=0
 	for descriptor in "$EXECUTOR_ROOT_PACKAGE"/descriptors/hardware-root-provider-*.descriptor.bin; do
