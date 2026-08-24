@@ -44,7 +44,9 @@ def definition(path: pathlib.Path) -> dict:
         if not isinstance(method, dict) or not isinstance(method.get("id"), int) or \
                 method["id"] <= 0 or method["id"] in identities or \
                 method.get("operation") not in {"add-args-u64", "constant"} or \
-                method.get("action") not in {"none", "commit-staged", "rollback-root"}:
+                method.get("action") not in {"none", "commit-staged",
+                                             "install-irq-root",
+                                             "rollback-irq-root", "rollback-root"}:
             raise SyscallRootError("invalid or duplicate syscall method")
         expected = {"action", "id", "operation"}
         if method["operation"] == "constant":
@@ -53,6 +55,13 @@ def definition(path: pathlib.Path) -> dict:
                     not isinstance(method.get("target_epoch"), int) or \
                     method["target_epoch"] <= 0:
                 raise SyscallRootError("invalid constant syscall method")
+        if method["action"] == "install-irq-root":
+            expected |= {"installer_slot_id", "observer_slot_id"}
+            if any(not isinstance(method.get(field), str) or
+                   not re.fullmatch(r"0x[0-9a-f]{16}", method[field]) or
+                   not int(method[field], 16)
+                   for field in ("installer_slot_id", "observer_slot_id")):
+                raise SyscallRootError("invalid generated machine-root slots")
         if set(method) != expected:
             raise SyscallRootError("non-canonical syscall method fields")
         identities.add(method["id"])
@@ -76,9 +85,12 @@ def assembly(value: dict, profile: str) -> bytes:
         f"\tr8 = {value['interface']['unknown_result']}",
         "\tr9 = 0",
         "\tr7 = 0",
+        "\tr5 = 0",
+        "\tr4 = 0",
         "\tgoto finish",
     ))
-    actions = {"none": 0, "commit-staged": 1, "rollback-root": 2}
+    actions = {"none": 0, "commit-staged": 1, "rollback-root": 2,
+               "rollback-irq-root": 3, "install-irq-root": 4}
     for index, method in enumerate(value["methods"]):
         lines.append(f"method_{index}:")
         if method["operation"] == "add-args-u64":
@@ -88,19 +100,25 @@ def assembly(value: dict, profile: str) -> bytes:
             else:
                 lines.extend(("\tr8 = *(u64 *)(r6 + 48)",
                               "\tr7 = *(u64 *)(r6 + 40)", "\tr8 += r7"))
-            lines.extend(("\tr9 = 0", "\tr7 = 0"))
+            lines.extend(("\tr9 = 0", "\tr7 = 0", "\tr5 = 0", "\tr4 = 0"))
         else:
             lines.extend((f"\tr8 = {method['result']}",
                           f"\tr9 = {actions[method['action']]}",
-                          f"\tr7 = {method['target_epoch']}"))
+                          f"\tr7 = {method['target_epoch']}",
+                          "\tr5 = " + method.get(
+                              "observer_slot_id", "0x0000000000000000") + " ll",
+                          "\tr4 = " + method.get(
+                              "installer_slot_id", "0x0000000000000000") + " ll"))
         lines.append("\tgoto finish")
     lines.extend((
         "finish:",
         "\t*(u32 *)(r6 + 168) = 0",
-        "\t*(u32 *)(r6 + 172) = 24",
+        "\t*(u32 *)(r6 + 172) = 40",
         "\t*(u64 *)(r6 + 176) = r8",
         "\t*(u64 *)(r6 + 184) = r9",
         "\t*(u64 *)(r6 + 192) = r7",
+        "\t*(u64 *)(r6 + 200) = r5",
+        "\t*(u64 *)(r6 + 208) = r4",
         "\tr0 = 0",
         "\texit",
     ))

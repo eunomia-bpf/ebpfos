@@ -256,6 +256,16 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             "semantic_sha256": "sha256:" + role["semantic_sha256"].hex(),
             "expected_operand": f"0x{expected_operand:016x}",
         })
+    hardware_by_id = {role["id"]: role for role in hardware_roles}
+    irq_install_method = next(
+        (method for method in syscall["methods"]
+         if method["action"] == "install-irq-root"), None)
+    if (irq_install_method is None or
+            hardware_by_id.get("irq.idt-observer", {}).get("slot_id") !=
+            irq_install_method.get("observer_slot_id") or
+            hardware_by_id.get("irq.idt-installer", {}).get("slot_id") !=
+            irq_install_method.get("installer_slot_id")):
+        fail("generated syscall action is not bound to the IDTR root slots")
     record = {
         "artifact_kind": "ebpfos-target-runtime-image",
         "format_version": 1,
@@ -366,6 +376,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             "struct ebpfos_target_hardware_root_binding {",
             "    const char *id;",
             "    const char *section;",
+            "    const char *register_family;",
+            "    const char *register_selector;",
             "    unsigned long long slot_id;",
             "    unsigned long long expected_operand;",
             "    unsigned int action;",
@@ -385,6 +397,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                 "    {",
                 f'        .id = "{role["id"]}",',
                 f'        .section = "{role["program_section"]}",',
+                f'        .register_family = "{role["register_family"]}",',
+                f'        .register_selector = "{role["register_selector"]}",',
                 f'        .slot_id = {role["slot_id"]}ULL,',
                 f'        .expected_operand = {role["expected_operand"]}ULL,',
                 f'        .action = {actions[role["action"]]}U,',
@@ -404,6 +418,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             f"#define EBPFOS_TARGET_SYSCALL_PING_NR {action_methods['none']['id']}ULL",
             f"#define EBPFOS_TARGET_SYSCALL_COMMIT_NR {action_methods['commit-staged']['id']}ULL",
             f"#define EBPFOS_TARGET_SYSCALL_ROLLBACK_NR {action_methods['rollback-root']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_IRQ_INSTALL_NR {action_methods['install-irq-root']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_IRQ_ROLLBACK_NR {action_methods['rollback-irq-root']['id']}ULL",
             f'#define EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256 "{syscall_sha_a}"',
             f'#define EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256 "{syscall_sha_b}"',
             "static const unsigned char ebpfos_target_syscall_image_a_digest[32] = {",
