@@ -378,7 +378,8 @@ def graph_role(provider_component: str, provider_interface: Mapping[str, Any]) -
 def indexed_inventory_bindings(inventory: pathlib.Path,
                                functions: Sequence[Mapping[str, Any]],
                                vmlinux_sha256: str,
-                               symbol_types: frozenset[int] = frozenset({2})) \
+                               symbol_types: frozenset[int] = frozenset({2}),
+                               include_state_details: bool = False) \
         -> dict[str, Any]:
     """Resolve a finite source root set without reparsing the 2.9 GiB stream.
 
@@ -456,6 +457,9 @@ def indexed_inventory_bindings(inventory: pathlib.Path,
                 "native_proof_status": classification["proof_status"],
                 "address": value["address"], "size": value["size"],
             }
+            if include_state_details:
+                found[name]["aliases"] = sorted(value["aliases"])
+                found[name]["section"] = value.get("section")
     return found
 
 

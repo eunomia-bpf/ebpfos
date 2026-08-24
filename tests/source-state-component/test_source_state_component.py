@@ -131,7 +131,7 @@ def synthetic(root: pathlib.Path, tool: pathlib.Path, clang: pathlib.Path,
         source.write_bytes(bad_source)
         run(command(tool, "generate", root, kernel, kernel_out, spec, inventory,
                     base / "mutable", clang, bpftool),
-            "scalar-array state is not uniquely defined")
+            "integer state is not uniquely defined")
         source.write_bytes(originals[source])
 
         changed_entity = {**entity, "sha256": "sha256:" + "3" * 64}
@@ -146,11 +146,152 @@ def synthetic(root: pathlib.Path, tool: pathlib.Path, clang: pathlib.Path,
             "LLVM state bytes differ from exact whole-image entity")
 
 
+def mutable_real(package: pathlib.Path) -> None:
+    manifest = json.loads((package / "source-state.manifest.json").read_text())
+    contract = json.loads((package / "contract.json").read_text())
+    schema = manifest["state_schema"]
+    assert manifest["format_version"] == 3
+    assert manifest["profile"] == "mutable-discovered-v1"
+    assert manifest["component_id"] == "linux.lib.sys-info.mutable-state"
+    assert manifest["inputs"]["source"] == "lib/sys_info.c"
+    assert manifest["inputs"]["inventory_entity"]["aliases"] == ["kernel_si_mask"]
+    assert schema["global"] == "kernel_si_mask"
+    assert schema["type"] == {"element_bits": 64, "elements": 1,
+                              "kind": "integer-scalar", "signed": False}
+    assert schema["bytes"] == schema["alignment"] == 8
+    assert schema["mutability"] == "mutable"
+    assert schema["schema_version"] == 1
+    assert schema["map"]["flags"] == ["frozen-before-load", "mutable-program",
+                                       "exclusive-program-owner"]
+    assert schema["migration"] == {
+        "abstraction": "byte-exact-typed-array-v1",
+        "authority_rule": "target-subset-source-or-explicit-grant",
+        "compatibility": ["type", "size", "alignment", "version"],
+        "precommit_failure": "source-unchanged-target-burned",
+        "publication": "single-component-graph-epoch",
+        "rollback": "source-remains-reachable",
+    }
+    schema_without_hash = {key: value for key, value in schema.items()
+                           if key != "schema_sha256"}
+    assert schema["schema_sha256"] == "sha256:" + hashlib.sha256(
+        canonical(schema_without_hash).encode()).hexdigest()
+    assert contract["capabilities"] == ["state.read", "state.write"]
+    assert contract["effects"] == ["map.lookup", "state.read", "state.write"]
+    assert [item["operation"] for item in contract["exports"]] == ["read", "write"]
+    assert [item["operation"] for item in manifest["interface"]["methods"]] == [
+        "read", "write"]
+    assert manifest["import"]["capabilities"] == ["state.read"]
+    assert manifest["boundary"]["mutable_state"] == "typed-arena-lowered"
+    assert manifest["boundary"]["hot_replacement_claim"] is False
+    assert (package / "state-arena.bin").read_bytes() == bytes(8)
+
+
+def synthetic_mutable(root: pathlib.Path, tool: pathlib.Path, clang: pathlib.Path,
+                      bpftool: pathlib.Path) -> None:
+    with tempfile.TemporaryDirectory(prefix="ebpfos-source-mutable-negative-") as directory:
+        base = pathlib.Path(directory)
+        kernel, kernel_out = base / "kernel", base / "kernel-out"
+        kernel.mkdir(); kernel_out.mkdir()
+        source = kernel / "state.c"
+        source_text = "unsigned long arena_state = 0;\n"
+        source.write_text(source_text, encoding="ascii")
+        saved = kernel_out / ".state.o.cmd"
+        saved.write_text(
+            f"savedcmd_state.o := gcc -nostdinc -D__KERNEL__ -std=gnu11 -O2 -m64 "
+            f"-c -o state.o {source}\n\nsource_state.o := {source}\n", encoding="ascii")
+        vmlinux = kernel_out / "vmlinux"
+        vmlinux.write_bytes(b"synthetic mutable vmlinux\n")
+        vmlinux_sha = "sha256:" + hashlib.sha256(vmlinux.read_bytes()).hexdigest()
+        state_sha = "sha256:" + hashlib.sha256(bytes(8)).hexdigest()
+        entity_id = "sha256:" + "4" * 64
+        inventory, symbols = base / "entities.ndjson", base / "symbols.ndjson"
+        entity = {"address": 8192, "aliases": ["arena_state"],
+                  "classification": {"binding_sha256": "sha256:" + "5" * 64,
+                    "classification_source": "exact-x86-elf-inventory",
+                    "kind": "source-recompile-required", "lowering": "source-llvm-first",
+                    "proof_status": "source-component-binding-required"},
+                  "id": entity_id, "section": ".bss", "sha256": state_sha,
+                  "size": 8, "source_sha256": vmlinux_sha}
+        symbol = {"entity_id": entity_id, "name": "arena_state",
+                  "source_sha256": vmlinux_sha, "type": 1}
+        manifest = base / "whole-image.manifest.json"
+        manifest_value = {"artifact_kind": "ebpfos-whole-image-inventory",
+                          "format_version": 3, "artifacts": {},
+                          "inputs": [{"id": "vmlinux", "sha256": vmlinux_sha}]}
+
+        def write_inventory(value: dict[str, object]) -> None:
+            inventory.write_text(canonical(value), encoding="ascii")
+            symbols.write_text(canonical(symbol), encoding="ascii")
+            manifest_value["artifacts"] = {
+                path.name: {"bytes": path.stat().st_size, "file": path.name,
+                            "records": 1, "sha256": "sha256:" + hashlib.sha256(
+                                path.read_bytes()).hexdigest()}
+                for path in (inventory, symbols)
+            }
+            manifest.write_text(canonical(manifest_value), encoding="ascii")
+
+        write_inventory(entity)
+        spec = base / "spec.json"
+        spec_value = {
+            "artifact_kind": "ebpfos-source-state-component-input",
+            "component_id": "test.source.mutable", "format_version": 2,
+            "runtime_vectors": [{"expected": 0, "index": 0, "operation": "read"},
+                                {"expected": 9, "index": 0,
+                                 "operation": "write-read", "value": 9}],
+            "state_export": {"authority_ceiling": ["state.read", "state.write"],
+                "schema_version": 1, "selection": {"alignment": 8,
+                    "element_bits": 64, "elements": 1, "mutability": "mutable",
+                    "shape": "integer-scalar-or-array"}},
+            "translation_unit": {"command": ".state.o.cmd", "source": "state.c"},
+        }
+        spec.write_text(canonical(spec_value), encoding="ascii")
+        package = base / "package"
+        run(command(tool, "generate", root, kernel, kernel_out, spec, inventory,
+                    package, clang, bpftool))
+        run(command(tool, "verify", root, kernel, kernel_out, spec, inventory,
+                    package, clang, bpftool))
+
+        source.write_text("unsigned int arena_state = 0;\n", encoding="ascii")
+        run(command(tool, "generate", root, kernel, kernel_out, spec, inventory,
+                    base / "type-drift", clang, bpftool),
+            "integer state is not uniquely defined")
+        source.write_text(source_text + "unsigned long second_state = 0;\n",
+                          encoding="ascii")
+        run(command(tool, "generate", root, kernel, kernel_out, spec, inventory,
+                    base / "ambiguous", clang, bpftool),
+            "integer state is not uniquely defined")
+        source.write_text("unsigned long arena_state = 1;\n", encoding="ascii")
+        run(command(tool, "generate", root, kernel, kernel_out, spec, inventory,
+                    base / "initializer-drift", clang, bpftool),
+            "runtime vector differs from LLVM initializer")
+        source.write_text(source_text, encoding="ascii")
+
+        write_inventory({**entity, "size": 4})
+        run(command(tool, "generate", root, kernel, kernel_out, spec, inventory,
+                    base / "size-drift", clang, bpftool), "state size differs")
+        write_inventory({**entity, "aliases": ["arena_state", "alias_state"]})
+        run(command(tool, "generate", root, kernel, kernel_out, spec, inventory,
+                    base / "alias", clang, bpftool), "unmodelled alias")
+        write_inventory(entity)
+
+        for field, changed, expected in (
+            ("authority_ceiling", ["state.read"], "authority/schema profile"),
+            ("schema_version", 2, "authority/schema profile"),
+        ):
+            mutant = json.loads(json.dumps(spec_value))
+            mutant["state_export"][field] = changed
+            spec.write_text(canonical(mutant), encoding="ascii")
+            run(command(tool, "generate", root, kernel, kernel_out, spec, inventory,
+                        base / (field + "-drift"), clang, bpftool), expected)
+        spec.write_text(canonical(spec_value), encoding="ascii")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True)
     parser.add_argument("--tool", required=True)
     parser.add_argument("--package", required=True)
+    parser.add_argument("--mutable-package", required=True)
     parser.add_argument("--kernel-out", required=True)
     parser.add_argument("--inventory", required=True)
     parser.add_argument("--clang", required=True)
@@ -159,6 +300,7 @@ def main() -> int:
     root = pathlib.Path(args.root).resolve()
     tool = pathlib.Path(args.tool).resolve()
     package = pathlib.Path(args.package).resolve()
+    mutable_package = pathlib.Path(args.mutable_package).resolve()
     manifest = json.loads((package / "source-state.manifest.json").read_text())
     contract = json.loads((package / "contract.json").read_text())
     assert manifest["component_id"] == "linux.lib.bitrev.state"
@@ -223,11 +365,19 @@ def main() -> int:
                     pathlib.Path(args.clang), pathlib.Path(args.bpftool)),
             "recorded artifact mismatch: state-arena.bin")
     synthetic(root, tool, pathlib.Path(args.clang), pathlib.Path(args.bpftool))
+    mutable_real(mutable_package)
+    synthetic_mutable(root, tool, pathlib.Path(args.clang), pathlib.Path(args.bpftool))
     print("SOURCE_STATE_COMPONENT_FOCUSED_PASS real_tu=kernel/lib/bitrev.c "
           "global=byte_rev_table bytes=256 source_ir=BOUND whole_image_entity=BOUND "
           "canonical_bpf=1 frozen_readonly_arena=1 exact_vectors=4 mutable=REJECTED "
           "state_drift=REJECTED input_mutants=3 reproducibility=BYTE_EXACT "
           "native_fallback=0 whole_tu_claim=NOT_MADE hot_replacement_claim=NOT_MADE")
+    print("SOURCE_MUTABLE_STATE_COMPONENT_FOCUSED_PASS real_tu=kernel/lib/sys_info.c "
+          "selection=LLVM_TYPED_AUTO global=kernel_si_mask type=u64 size=8 alignment=8 "
+          "mutability=mutable schema_version=1 methods=read,write migration=OBLIGATION_BOUND "
+          "type_drift=REJECTED size_drift=REJECTED alias=REJECTED "
+          "authority_drift=REJECTED schema_drift=REJECTED ambiguity=REJECTED "
+          "native_fallback=0 hot_replacement_claim=NOT_MADE")
     return 0
 
 

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Lower an exact kernel source global into a typed read-only BPF arena.
+"""Lower exact kernel source globals into typed BPF state arenas.
 
 This source/LLVM-first path consumes a real Kbuild translation unit and saved
-command.  It derives a scalar-array schema and initializer from LLVM, binds the
+command.  It derives a scalar/array schema and initializer from LLVM, binds the
 bytes to the exact whole-image state entity, and generates one canonical BPF
 component-call provider.  It never copies a native address into the component.
 
-The first resource profile is deliberately narrow: one constant scalar array,
-one frozen BPF_F_RDONLY_PROG ARRAY value, and indexed reads.  Unsupported state
-shapes fail closed rather than becoming native or KOperation fallbacks.
+The resource profiles are deliberately bounded: a legacy explicit constant
+scalar array, or one mutable integer scalar/array discovered by typed
+constraints.  Unsupported and ambiguous state shapes fail closed rather than
+becoming native or KOperation fallbacks.
 """
 
 from __future__ import annotations
@@ -30,15 +31,28 @@ import source_component_graph
 
 INPUT_FORMAT_VERSION = 1
 FORMAT_VERSION = 2
+MUTABLE_INPUT_FORMAT_VERSION = 2
+MUTABLE_FORMAT_VERSION = 3
 PROGRAM_SECTION = "syscall/ebpfos_source_state_read"
 PROGRAM_SYMBOL = "ebpfos_source_state_read"
+MUTABLE_PROGRAM_SECTION = "syscall/ebpfos_source_state"
+MUTABLE_PROGRAM_SYMBOL = "ebpfos_source_state"
 MAP_SYMBOL = "ebpfos_source_state_arena"
 CALLER_SECTION = source_component_graph.CALLER_SECTION
 CALLER_SYMBOL = source_component_graph.CALLER_SYMBOL
 LLVM_ARRAY_RE = re.compile(
     r"^@(?P<name>[A-Za-z_.$][\w.$]*)\s*=\s*(?P<prefix>.*?)"
-    r"\bconstant\s+\[(?P<count>[1-9][0-9]*) x i(?P<bits>8|16|32|64)\]\s+"
-    r"(?P<initializer>zeroinitializer|c\".*\"|\[.*\])"
+    r"\b(?P<storage>constant|global)\s+"
+    r"\[(?P<count>[1-9][0-9]*) x i(?P<bits>8|16|32|64)\]\s+"
+    r"(?P<initializer>zeroinitializer|c\"[^\"]*\"|\[.*\])"
+    r"(?:,\s*section\s+\"[^\"]+\")?"
+    r"(?:,\s*align\s+(?P<align>[1-9][0-9]*))?(?:,\s*!.*)?$"
+)
+LLVM_SCALAR_RE = re.compile(
+    r"^@(?P<name>[A-Za-z_.$][\w.$]*)\s*=\s*(?P<prefix>.*?)"
+    r"\b(?P<storage>constant|global)\s+i(?P<bits>8|16|32|64)\s+"
+    r"(?P<initializer>zeroinitializer|-?[0-9]+|0x[0-9A-Fa-f]+)"
+    r"(?:,\s*section\s+\"[^\"]+\")?"
     r"(?:,\s*align\s+(?P<align>[1-9][0-9]*))?(?:,\s*!.*)?$"
 )
 StateError = source_component.SourceComponentError
@@ -56,12 +70,13 @@ def exact_keys(value: Mapping[str, Any], expected: set[str], what: str) -> None:
         fail(f"{what} has unknown or missing fields")
 
 
-def validate_spec(value: Mapping[str, Any]) -> None:
+def validate_spec(value: Mapping[str, Any]) -> str:
     exact_keys(value, {"artifact_kind", "component_id", "format_version",
                        "runtime_vectors", "state_export", "translation_unit"},
                "source state spec")
     if (value["artifact_kind"] != "ebpfos-source-state-component-input" or
-            value["format_version"] != INPUT_FORMAT_VERSION or
+            value["format_version"] not in
+                {INPUT_FORMAT_VERSION, MUTABLE_INPUT_FORMAT_VERSION} or
             not isinstance(value["component_id"], str) or
             not value["component_id"]):
         fail("source state spec envelope is invalid")
@@ -75,16 +90,58 @@ def validate_spec(value: Mapping[str, Any]) -> None:
                 or ".." in pathlib.Path(path).parts):
             fail(f"translation_unit.{name} must be a safe relative path")
     export = value["state_export"]
-    if (not isinstance(export, dict) or set(export) != {"global"} or
-            not isinstance(export["global"], str) or not export["global"]):
-        fail("state_export must select one nonempty global")
+    if not isinstance(export, dict):
+        fail("state_export must be an object")
+    if value["format_version"] == INPUT_FORMAT_VERSION:
+        if (set(export) != {"global"} or not isinstance(export["global"], str)
+                or not export["global"]):
+            fail("state_export must select one nonempty global")
+        profile = "readonly-explicit-v1"
+    else:
+        exact_keys(export, {"authority_ceiling", "schema_version", "selection"},
+                   "mutable state_export")
+        selection = export["selection"]
+        if not isinstance(selection, dict):
+            fail("mutable state selection must be an object")
+        exact_keys(selection, {"alignment", "element_bits", "elements",
+                               "mutability", "shape"},
+                   "mutable state selection")
+        if (selection["shape"] != "integer-scalar-or-array" or
+                selection["mutability"] != "mutable" or
+                selection["element_bits"] not in (8, 16, 32, 64) or
+                not isinstance(selection["elements"], int) or
+                not 1 <= selection["elements"] <= 65536 or
+                not isinstance(selection["alignment"], int) or
+                selection["alignment"] <= 0 or
+                selection["alignment"] & (selection["alignment"] - 1)):
+            fail("mutable state selection is invalid")
+        if (export["schema_version"] != 1 or
+                export["authority_ceiling"] != ["state.read", "state.write"]):
+            fail("mutable state authority/schema profile is invalid")
+        profile = "mutable-discovered-v1"
     vectors = value["runtime_vectors"]
-    if (not isinstance(vectors, list) or not vectors or
-            any(not isinstance(item, dict) or set(item) != {"expected", "index"}
-                or not isinstance(item["index"], int) or item["index"] < 0
-                or not isinstance(item["expected"], int) or item["expected"] < 0
-                for item in vectors)):
+    if not isinstance(vectors, list) or not vectors:
+        fail("source state runtime vectors must be nonempty")
+    if profile == "readonly-explicit-v1":
+        malformed = any(not isinstance(item, dict) or
+                        set(item) != {"expected", "index"} or
+                        not isinstance(item["index"], int) or item["index"] < 0 or
+                        not isinstance(item["expected"], int) or item["expected"] < 0
+                        for item in vectors)
+    else:
+        malformed = any(not isinstance(item, dict) or
+                        set(item) not in ({"expected", "index", "operation"},
+                                          {"expected", "index", "operation", "value"}) or
+                        item.get("operation") not in ("read", "write-read") or
+                        (item.get("operation") == "write-read") != ("value" in item) or
+                        not isinstance(item.get("index"), int) or item["index"] < 0 or
+                        not isinstance(item.get("expected"), int) or item["expected"] < 0 or
+                        ("value" in item and
+                         (not isinstance(item["value"], int) or item["value"] < 0))
+                        for item in vectors)
+    if malformed:
         fail("source state runtime vector is malformed")
+    return profile
 
 
 def regular_under(base: pathlib.Path, relative: str, what: str) -> pathlib.Path:
@@ -122,13 +179,15 @@ def llvm_string(value: str) -> bytes:
     return bytes(result)
 
 
-def scalar_array(line: str, wanted: str) -> dict[str, Any] | None:
-    match = LLVM_ARRAY_RE.match(line)
-    if not match or match.group("name") != wanted:
+def llvm_integer_state(line: str) -> dict[str, Any] | None:
+    scalar = LLVM_SCALAR_RE.match(line)
+    match = LLVM_ARRAY_RE.match(line) or scalar
+    if not match:
         return None
+    wanted = match.group("name")
     if " external " in f" {match.group('prefix')} ":
         fail(f"selected LLVM state is only a declaration: {wanted}")
-    count = int(match.group("count"))
+    count = int(match.groupdict().get("count") or 1)
     bits = int(match.group("bits"))
     width = bits // 8
     if count > 65536 or count * width > 65536:
@@ -136,6 +195,9 @@ def scalar_array(line: str, wanted: str) -> dict[str, Any] | None:
     initializer = match.group("initializer")
     if initializer == "zeroinitializer":
         image = bytes(count * width)
+    elif scalar is not None:
+        number = int(initializer, 0) & ((1 << bits) - 1)
+        image = number.to_bytes(width, "little")
     elif initializer.startswith('c"'):
         if bits != 8:
             fail("LLVM c-string initializer is only valid for i8 state")
@@ -161,33 +223,70 @@ def scalar_array(line: str, wanted: str) -> dict[str, Any] | None:
     return {
         "name": wanted, "element_bits": bits, "element_bytes": width,
         "elements": count, "bytes": len(image), "alignment": alignment,
+        "mutability": "readonly" if match.group("storage") == "constant" else "mutable",
+        "shape": "integer-scalar" if scalar is not None else "integer-array",
         "initializer_sha256": sha256_bytes(image), "image": image,
         "ir_sha256": sha256_bytes((line + "\n").encode("utf-8")),
     }
 
 
-def selected_state(ir: str, name: str) -> dict[str, Any]:
-    matches = [value for line in ir.splitlines()
-               if (value := scalar_array(line, name)) is not None]
+def selected_state(ir: str, export: Mapping[str, Any], profile: str) -> dict[str, Any]:
+    states = [value for line in ir.splitlines()
+              if (value := llvm_integer_state(line)) is not None]
+    if profile == "readonly-explicit-v1":
+        name = export["global"]
+        matches = [item for item in states if item["name"] == name and
+                   item["mutability"] == "readonly"]
+    else:
+        selection = export["selection"]
+        matches = [item for item in states
+                   if item["mutability"] == selection["mutability"] and
+                   item["element_bits"] == selection["element_bits"] and
+                   item["elements"] == selection["elements"] and
+                   item["alignment"] == selection["alignment"]]
+        name = "typed discovery"
     if len(matches) != 1:
-        fail(f"selected LLVM scalar-array state is not uniquely defined: {name}")
+        fail(f"selected LLVM integer state is not uniquely defined: {name}")
     return matches[0]
 
 
-def interface(component_id: str, state: Mapping[str, Any]) -> dict[str, Any]:
-    method = int.from_bytes(hashlib.sha256(
-        b"ebpfos-source-state-read-v1\0" + component_id.encode("utf-8") + b"\0" +
-        state["name"].encode("utf-8") + b"\0" +
-        struct.pack("<II", state["element_bits"], state["elements"])
+def method_id(component_id: str, state: Mapping[str, Any], operation: str) -> int:
+    return int.from_bytes(hashlib.sha256(
+        b"ebpfos-source-state-method-v1\0" + operation.encode("ascii") + b"\0" +
+        component_id.encode("utf-8") + b"\0" + state["name"].encode("utf-8") +
+        b"\0" + struct.pack("<II", state["element_bits"], state["elements"])
     ).digest()[:4], "little") or 1
+
+
+def interface(component_id: str, state: Mapping[str, Any]) -> dict[str, Any]:
+    if state["mutability"] == "readonly":
+        read = int.from_bytes(hashlib.sha256(
+            b"ebpfos-source-state-read-v1\0" + component_id.encode("utf-8") + b"\0" +
+            state["name"].encode("utf-8") + b"\0" +
+            struct.pack("<II", state["element_bits"], state["elements"])
+        ).digest()[:4], "little") or 1
+        methods = [{"input_bytes": 8, "method_id": read, "output_bytes": 8,
+                    "signature": {"arguments": ["u64-index"],
+                                  "return": f"u{state['element_bits']}"}}]
+        argument_encoding = "little-endian-u64-index"
+    else:
+        read = method_id(component_id, state, "read")
+        methods = [{"input_bytes": 8, "method_id": read, "operation": "read",
+                    "output_bytes": 8,
+                    "signature": {"arguments": ["u64-index"],
+                                  "return": f"u{state['element_bits']}"}}]
+        methods.append({"input_bytes": 16,
+                        "method_id": method_id(component_id, state, "write"),
+                        "operation": "write", "output_bytes": 8,
+                        "signature": {"arguments": ["u64-index",
+                                                      f"u{state['element_bits']}"],
+                                      "return": f"u{state['element_bits']}"}})
+        argument_encoding = "little-endian-u64-fields"
     schema = {
         "abi": "ebpfos-component-call-frame-v1",
-        "argument_encoding": "little-endian-u64-index",
+        "argument_encoding": argument_encoding,
         "context_size": 304,
-        "methods": [{"input_bytes": 8, "method_id": method,
-                     "output_bytes": 8,
-                     "signature": {"arguments": ["u64-index"],
-                                   "return": f"u{state['element_bits']}"}}],
+        "methods": methods,
         "result_encoding": "little-endian-zero-extended-u64",
     }
     digest = sha256_bytes(canonical(schema))
@@ -200,13 +299,40 @@ def interface(component_id: str, state: Mapping[str, Any]) -> dict[str, Any]:
             "runtime_schema_u64": int.from_bytes(identity[8:16], "little") or 1}
 
 
-def provider_source(state: Mapping[str, Any], method: int) -> str:
+def provider_source(state: Mapping[str, Any], methods: Sequence[Mapping[str, Any]],
+                    section: str, symbol: str) -> str:
     width = state["element_bytes"]
     load = "\n".join(
         f"\tvalue |= (unsigned long long)arena->bytes[offset + {index}U] << {index * 8}U;"
         for index in range(width)
     )
-    return f"""/* Generated from an exact LLVM constant scalar array. */
+    write = ""
+    method_guard = (f"frame->method_id != {methods[0]['method_id']}U" if len(methods) == 1
+                    else f"frame->method_id != {methods[0]['method_id']}U && "
+                         f"frame->method_id != {methods[1]['method_id']}U")
+    input_guard = f"frame->input_size != 8U"
+    if len(methods) == 2:
+        input_guard = (f"((frame->method_id == {methods[0]['method_id']}U && "
+                       "frame->input_size != 8U) || "
+                       f"(frame->method_id == {methods[1]['method_id']}U && "
+                       "frame->input_size != 16U))")
+        stores = "\n".join(
+            f"\tarena->bytes[offset + {index}U] = (u8)(value >> {index * 8}U);"
+            for index in range(width)
+        )
+        write = f"""
+ if (frame->method_id == {methods[1]['method_id']}U) {{
+  __builtin_memcpy(&value, frame->input + 8U, 8U);
+{stores}
+ }} else {{
+{load}
+ }}"""
+    else:
+        write = load
+    arena_qualifier = "" if state["mutability"] == "mutable" else "const "
+    provenance = ("an exact LLVM constant scalar array" if
+                  state["mutability"] == "readonly" else "exact typed LLVM mutable state")
+    return f"""/* Generated from {provenance}. */
 #define SEC(name) __attribute__((section(name), used))
 #define __uint(name, value) int (*name)[value]
 #define __type(name, value) typeof(value) *name
@@ -218,18 +344,18 @@ _Static_assert(sizeof(struct ebpfos_component_call_frame) == 304, "component fra
 struct {{ __uint(type, 2); __uint(max_entries, 1); __type(key, u32);
  __type(value, struct ebpfos_source_state_arena_value); }} {MAP_SYMBOL} SEC(".maps");
 static void *(*const map_lookup)(const void *, const void *) = (void *)1;
-SEC("{PROGRAM_SECTION}")
-int {PROGRAM_SYMBOL}(struct ebpfos_component_call_frame *frame)
+SEC("{section}")
+int {symbol}(struct ebpfos_component_call_frame *frame)
 {{
- const struct ebpfos_source_state_arena_value *arena; u64 index, value = 0, offset; u32 key = 0;
- if (frame->version != 1U || frame->flags || frame->method_id != {method}U ||
-     frame->input_size != 8U || frame->output_capacity < 8U) return -22;
+ {arena_qualifier}struct ebpfos_source_state_arena_value *arena; u64 index, value = 0, offset; u32 key = 0;
+ if (frame->version != 1U || frame->flags || {method_guard} ||
+     {input_guard} || frame->output_capacity < 8U) return -22;
  __builtin_memcpy(&index, frame->input, 8U);
  if (index >= {state['elements']}ULL) return -34;
  offset = index * {width}ULL;
  arena = map_lookup(&{MAP_SYMBOL}, &key);
  if (!arena) return -2;
-{load}
+{write}
  frame->status = 0; frame->output_size = 8U;
  __builtin_memcpy(frame->output, &value, 8U);
  return 0;
@@ -247,14 +373,18 @@ def caller_interface(component_id: str) -> tuple[dict[str, Any], dict[str, Any]]
 
 
 def audit_program(path: pathlib.Path, bpftool: pathlib.Path,
-                  root: pathlib.Path, state: Mapping[str, Any]) -> dict[str, Any]:
+                  root: pathlib.Path, state: Mapping[str, Any], section: str,
+                  symbol: str) -> dict[str, Any]:
+    effects = ["map.lookup", "state.read"]
+    if state["mutability"] == "mutable":
+        effects.append("state.write")
     provider = {
         "name": "generated-source-state-provider",
-        "program": {"section": PROGRAM_SECTION, "symbol": PROGRAM_SYMBOL},
+        "program": {"section": section, "symbol": symbol},
         "maps": [{"key_size": 4, "max_entries": 1, "symbol": MAP_SYMBOL,
                   "type_id": 2, "value_size": state["bytes"]}],
         "allowed_helpers": [{"count": 1, "id": 1}],
-        "derived_effects": ["map.lookup", "state.read"],
+        "derived_effects": effects,
         "max_static_instructions": 4096,
     }
     context = {"name": "ebpfos_component_call_frame", "size": 304,
@@ -278,7 +408,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
     spec_path = spec_path.resolve()
     inventory = inventory.resolve()
     spec = source_component.strict_object(spec_path)
-    validate_spec(spec)
+    profile = validate_spec(spec)
     source = regular_under(kernel, spec["translation_unit"]["source"], "source")
     command = regular_under(kernel_out, spec["translation_unit"]["command"],
                             "Kbuild command")
@@ -295,35 +425,48 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
              str(source), "-o", str(native_ir)], kernel_out,
             "exact source state LLVM build")
         state = selected_state(native_ir.read_text(encoding="utf-8"),
-                               spec["state_export"]["global"])
+                               spec["state_export"], profile)
         for vector in spec["runtime_vectors"]:
             if (vector["index"] >= state["elements"] or
-                    vector["expected"] >= 1 << state["element_bits"]):
+                    vector["expected"] >= 1 << state["element_bits"] or
+                    vector.get("value", 0) >= 1 << state["element_bits"]):
                 fail("source state runtime vector exceeds the derived schema")
             start = vector["index"] * state["element_bytes"]
             actual = int.from_bytes(state["image"][start:start + state["element_bytes"]],
                                     "little")
-            if actual != vector["expected"]:
+            expected = (vector["value"] if vector.get("operation") == "write-read"
+                        else actual)
+            if expected != vector["expected"]:
                 fail("source state runtime vector differs from LLVM initializer")
         identity = source_component.inventory_identity(inventory, vmlinux)
         binding = source_component_graph.indexed_inventory_bindings(
             inventory, [{"name": state["name"]}], identity["vmlinux_sha256"],
-            frozenset({1}),
+            frozenset({1}), profile == "mutable-discovered-v1",
         )[state["name"]]
+        if binding["size"] != state["bytes"]:
+            fail("source LLVM state size differs from exact whole-image entity")
         if binding["entity_sha256"] != state["initializer_sha256"]:
             fail("source LLVM state bytes differ from exact whole-image entity")
+        if profile == "mutable-discovered-v1" and binding["aliases"] != [state["name"]]:
+            fail("mutable source state has an unmodelled alias")
         call = interface(spec["component_id"], state)
         role_type = source_component_graph.graph_role(spec["component_id"], call)
         caller_id = spec["component_id"] + ".generated-reader"
         caller_function, caller_call = caller_interface(caller_id)
+        program_section = (MUTABLE_PROGRAM_SECTION if profile == "mutable-discovered-v1"
+                           else PROGRAM_SECTION)
+        program_symbol = (MUTABLE_PROGRAM_SYMBOL if profile == "mutable-discovered-v1"
+                          else PROGRAM_SYMBOL)
         generated = stage / "source-state.bpf.c"
-        generated.write_text(provider_source(state, call["methods"][0]["method_id"]),
+        generated.write_text(provider_source(state, call["methods"], program_section,
+                                               program_symbol),
                              encoding="ascii")
         object_path = stage / "source-state.bpf.o"
         run([str(clang), "-target", "bpf", "-O2", "-g",
              "-fdebug-compilation-dir=/ebpfos-source-stage", "-c", generated.name,
              "-o", object_path.name], stage, "canonical source state BPF build")
-        program = audit_program(object_path, bpftool, root, state)
+        program = audit_program(object_path, bpftool, root, state, program_section,
+                                program_symbol)
         generated_caller = stage / "caller.c"
         generated_caller.write_text(source_component_graph.caller_source(
             caller_function, caller_call["methods"][0]["method_id"],
@@ -340,29 +483,71 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         )
         arena = state.pop("image")
         (stage / "state-arena.bin").write_bytes(arena)
-        state_schema = {
-            "access": "read-indexed-scalar", "alignment": state["alignment"],
-            "element_bits": state["element_bits"], "elements": state["elements"],
-            "global": state["name"], "initializer_sha256": state["initializer_sha256"],
-            "map": {"flags": ["frozen-before-load", "readonly-program",
-                               "exclusive-program-owner"],
-                    "key_bytes": 4, "max_entries": 1, "symbol": MAP_SYMBOL,
-                    "type": "array", "value_bytes": state["bytes"]},
-            "schema_sha256": stable_id("source-state-schema-v1", state["name"],
-                                        state["element_bits"], state["elements"],
-                                        state["alignment"], state["initializer_sha256"]),
-        }
+        capabilities = ["state.read"]
+        effects = ["map.lookup", "state.read"]
+        lowering = "source-llvm-typed-readonly-arena-v1"
+        if profile == "readonly-explicit-v1":
+            state_schema = {
+                "access": "read-indexed-scalar", "alignment": state["alignment"],
+                "element_bits": state["element_bits"], "elements": state["elements"],
+                "global": state["name"],
+                "initializer_sha256": state["initializer_sha256"],
+                "map": {"flags": ["frozen-before-load", "readonly-program",
+                                   "exclusive-program-owner"],
+                        "key_bytes": 4, "max_entries": 1, "symbol": MAP_SYMBOL,
+                        "type": "array", "value_bytes": state["bytes"]},
+                "schema_sha256": stable_id("source-state-schema-v1", state["name"],
+                                            state["element_bits"], state["elements"],
+                                            state["alignment"],
+                                            state["initializer_sha256"]),
+            }
+        else:
+            capabilities.append("state.write")
+            effects.append("state.write")
+            lowering = "source-llvm-typed-mutable-arena-v1"
+            state_schema = {
+                "access": "read-write-indexed-scalar",
+                "alignment": state["alignment"], "aliases": binding["aliases"],
+                "byte_order": "little-endian", "bytes": state["bytes"],
+                "element_bits": state["element_bits"], "elements": state["elements"],
+                "global": state["name"],
+                "initializer_sha256": state["initializer_sha256"],
+                "migration": {"abstraction": "byte-exact-typed-array-v1",
+                              "authority_rule":
+                                  "target-subset-source-or-explicit-grant",
+                              "compatibility": ["type", "size", "alignment", "version"],
+                              "precommit_failure": "source-unchanged-target-burned",
+                              "publication": "single-component-graph-epoch",
+                              "rollback": "source-remains-reachable"},
+                "mutability": state["mutability"],
+                "map": {"flags": ["frozen-before-load", "mutable-program",
+                                   "exclusive-program-owner"],
+                        "key_bytes": 4, "max_entries": 1, "symbol": MAP_SYMBOL,
+                        "type": "array", "value_bytes": state["bytes"]},
+                "schema_version": spec["state_export"]["schema_version"],
+                "type": {"element_bits": state["element_bits"],
+                         "elements": state["elements"], "kind": state["shape"],
+                         "signed": False},
+            }
+            state_schema["schema_sha256"] = sha256_bytes(canonical(state_schema))
+        exports = [{"method_id": call["methods"][0]["method_id"],
+                    "name": state["name"],
+                    "signature": call["methods"][0]["signature"]}]
+        if profile == "mutable-discovered-v1":
+            exports = [{"method_id": method["method_id"],
+                        "name": f"{state['name']}.{method['operation']}",
+                        "operation": method["operation"],
+                        "signature": method["signature"]}
+                       for method in call["methods"]]
         contract = {
             "artifact_kind": "ebpfos-generated-component-contract",
             "authority": {"native_fallback": "forbidden"},
-            "capabilities": ["state.read"], "component_id": spec["component_id"],
-            "dispatch": {"component_call": {**call, "program": PROGRAM_SYMBOL,
-                                                "section": PROGRAM_SECTION},
+            "capabilities": capabilities, "component_id": spec["component_id"],
+            "dispatch": {"component_call": {**call, "program": program_symbol,
+                                                "section": program_section},
                          "kind": "generated-executor-root-provider"},
-            "effects": ["map.lookup", "state.read"], "exports": [{
-                "method_id": call["methods"][0]["method_id"],
-                "name": state["name"], "signature": call["methods"][0]["signature"],
-            }], "format_version": 1, "implementation": "canonical-bpf",
+            "effects": effects, "exports": exports,
+            "format_version": 1, "implementation": "canonical-bpf",
             "imports": [], "state_schema": [state_schema],
         }
         contract_bytes = canonical(contract)
@@ -399,30 +584,52 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             "classification": "canonical-bpf", "entity_id": binding["entity_id"],
             "entity_sha256": binding["entity_sha256"], "global": state["name"],
             "ir_sha256": state["ir_sha256"], "kind": "state",
-            "lowering": "source-llvm-typed-readonly-arena-v1",
+            "lowering": lowering,
             "source_image_sha256": binding["source_image_sha256"],
             "state_schema_sha256": state_schema["schema_sha256"],
         }]
         (stage / "classifications.ndjson").write_bytes(
             b"".join(canonical(item) for item in classifications)
         )
-        vector_rows = [
-            f"\t{{ .index = {item['index']}ULL, .expected = {item['expected']}ULL }},"
-            for item in spec["runtime_vectors"]
-        ]
+        if profile == "readonly-explicit-v1":
+            method_header: list[str] = []
+            vector_header = [
+                "struct ebpfos_source_state_vector { unsigned long long index, expected; };"
+            ]
+            vector_rows = [
+                f"\t{{ .index = {item['index']}ULL, .expected = {item['expected']}ULL }},"
+                for item in spec["runtime_vectors"]
+            ]
+        else:
+            method_header = [
+                f"#define EBPFOS_SOURCE_STATE_METHOD_COUNT {len(call['methods'])}U",
+                f"#define EBPFOS_SOURCE_STATE_WRITE_METHOD {call['methods'][1]['method_id']}U",
+            ]
+            vector_header = [
+                "#define EBPFOS_SOURCE_STATE_VECTOR_READ 1U",
+                "#define EBPFOS_SOURCE_STATE_VECTOR_WRITE_READ 2U",
+                "struct ebpfos_source_state_vector { unsigned long long index, value, expected; unsigned int operation; };",
+            ]
+            vector_rows = [
+                (f"\t{{ .index = {item['index']}ULL, .value = "
+                 f"{item.get('value', 0)}ULL, .expected = {item['expected']}ULL, "
+                 f".operation = {2 if item.get('operation') == 'write-read' else 1}U }} ,")
+                for item in spec["runtime_vectors"]
+            ]
         header = "\n".join((
             "/* Deterministically generated by source_state_component.py. */",
             "#ifndef EBPFOS_SOURCE_STATE_GENERATED_H",
             "#define EBPFOS_SOURCE_STATE_GENERATED_H",
             f'#define EBPFOS_SOURCE_STATE_COMPONENT_ID "{spec["component_id"]}"',
             f'#define EBPFOS_SOURCE_STATE_OBJECT "source-state.bpf.o"',
-            f'#define EBPFOS_SOURCE_STATE_SECTION "{PROGRAM_SECTION}"',
+            f'#define EBPFOS_SOURCE_STATE_SECTION "{program_section}"',
             f'#define EBPFOS_SOURCE_STATE_MAP_SYMBOL "{MAP_SYMBOL}"',
             f'#define EBPFOS_SOURCE_STATE_CALLER_OBJECT "caller.bpf.o"',
             f'#define EBPFOS_SOURCE_STATE_CALLER_SECTION "{CALLER_SECTION}"',
             f"#define EBPFOS_SOURCE_STATE_CALLER_METHOD {caller_call['methods'][0]['method_id']}U",
             f"#define EBPFOS_SOURCE_STATE_ROLE_TYPE 0x{role_type:016x}ULL",
             f"#define EBPFOS_SOURCE_STATE_METHOD {call['methods'][0]['method_id']}U",
+            *method_header,
             f"#define EBPFOS_SOURCE_STATE_VECTOR_COUNT {len(spec['runtime_vectors'])}U",
             f"#define EBPFOS_SOURCE_STATE_ELEMENTS {state['elements']}U",
             f"#define EBPFOS_SOURCE_STATE_ELEMENT_BITS {state['element_bits']}U",
@@ -432,7 +639,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             f'#define EBPFOS_SOURCE_STATE_ELF_SHA256 "{program["elf_sha256"]}"',
             f'#define EBPFOS_SOURCE_STATE_LOAD_IMAGE_SHA256 "{program["load_image_sha256"]}"',
             f'#define EBPFOS_SOURCE_STATE_CALLER_ELF_SHA256 "{caller_program["elf_sha256"]}"',
-            "struct ebpfos_source_state_vector { unsigned long long index, expected; };",
+            *vector_header,
             "static const struct ebpfos_source_state_vector ebpfos_source_state_vectors[] = {",
             *vector_rows, "};",
             "#endif", "",
@@ -448,7 +655,10 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         manifest = {
             "artifact_kind": "ebpfos-source-state-component-package",
             "artifacts": artifacts, "component_id": spec["component_id"],
-            "boundary": {"hot_replacement_claim": False, "mutable_state": "not-lowered",
+            "boundary": {"hot_replacement_claim": False,
+                         "mutable_state": ("typed-arena-lowered" if
+                                           profile == "mutable-discovered-v1"
+                                           else "not-lowered"),
                          "native_fallback": 0, "remaining_tu_entities_closed": False,
                          "roles_closed": 0, "whole_tu_claim": False,
                          "x86_instruction_lifter": "audit-only-not-used"},
@@ -456,7 +666,8 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
                        "interface": caller_call, "program": caller_program},
             "counts": {"canonical_bpf_programs": 2, "generated_imports": 1,
                        "selected_globals": 1, "state_arenas": 1, "unknown": 0},
-            "format_version": FORMAT_VERSION,
+            "format_version": (MUTABLE_FORMAT_VERSION if
+                               profile == "mutable-discovered-v1" else FORMAT_VERSION),
             "inputs": {"command": str(command.relative_to(kernel_out)),
                        "command_sha256": sha256_file(command),
                        "inventory_entity": binding,
@@ -470,6 +681,8 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             "program": program, "runtime_vectors": spec["runtime_vectors"],
             "role_type": role_type, "state_schema": state_schema,
         }
+        if profile == "mutable-discovered-v1":
+            manifest["profile"] = profile
         (stage / "source-state.manifest.json").write_bytes(canonical(manifest))
         if output.exists():
             fail(f"output already exists: {output}")
