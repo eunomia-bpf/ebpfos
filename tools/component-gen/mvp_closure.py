@@ -28,7 +28,7 @@ ALLOWED_SUBSTRATE = {
 }
 STATUS = {
     "required-unimplemented", "donor-dependent-policy-shim",
-    "donor-dependent-transition-slice", "closed-canonical-ebpf",
+    "closed-canonical-ebpf",
 }
 ROLE_KEYS = {
     "artifact", "capabilities", "class", "id", "owner", "rollback", "root",
