@@ -10,6 +10,9 @@ OUTPUT=${4:?runtime image output required}
 RUNNER=${5:?runtime runner output required}
 NUCLEUS_DIR="$KERNEL_OUT/kernel/ebpfos"
 LINEAGE="$KERNEL_OUT/ebpfos-target-config-lineage.json"
+HARDWARE_TABLE="$ROOT/contracts/platform/x86_64-kvm-virtio.hardware-roots.json"
+KOPERATION_SPEC="$ROOT/kernel/kernel/ebpfos/koperation-operations.json"
+KOPERATION_KFUNC=bpf_ebpfos_kprog_machine_register
 HEADER_STAGE=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-runtime-uapi.XXXXXX")
 trap 'rm -rf -- "$HEADER_STAGE"' EXIT HUP INT TERM
 
@@ -22,6 +25,22 @@ for object in koperation-generated.o koperation.o runtime_root.o; do
 	test -s "$NUCLEUS_DIR/$object"
 done
 test -s "$LINEAGE"
+test -s "$HARDWARE_TABLE"
+test -s "$KOPERATION_SPEC"
+python3 "$ROOT/tools/component-gen/hardware_root_gen.py" \
+	--table "$HARDWARE_TABLE" --koperation-spec "$KOPERATION_SPEC" \
+	--output "$HEADER_STAGE/hardware-root.s"
+llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/hardware-root.s" \
+	-o "$HEADER_STAGE/hardware-root.bpf.o"
+kfunc_btf_id=$(/usr/local/sbin/bpftool btf dump file "$KERNEL_OUT/vmlinux" \
+	format raw | awk -v name="$KOPERATION_KFUNC" \
+	'$2 == "FUNC" && $3 == "\047" name "\047" { value=$1; gsub(/[][]/, "", value); print value }')
+lstar_address=$(nm -n "$KERNEL_OUT/vmlinux" | awk \
+	'$3 == "entry_SYSCALL_64" { print "0x" $1 }')
+test -n "$kfunc_btf_id"
+test "$(printf '%s\n' "$kfunc_btf_id" | wc -l)" -eq 1
+test -n "$lstar_address"
+test "$(printf '%s\n' "$lstar_address" | wc -l)" -eq 1
 test ! -L "$OUTPUT"
 if [ -e "$OUTPUT" ]; then
 	find "$OUTPUT" -depth -mindepth 1 -delete
@@ -34,7 +53,12 @@ PYTHONPATH="$ROOT/tools/component-gen" python3 \
 	--nucleus-object "$NUCLEUS_DIR/koperation-generated.o" \
 	--nucleus-object "$NUCLEUS_DIR/koperation.o" \
 	--nucleus-object "$NUCLEUS_DIR/runtime_root.o" \
-	--config-lineage "$LINEAGE" --output "$OUTPUT"
+	--config-lineage "$LINEAGE" \
+	--hardware-root-object "$HEADER_STAGE/hardware-root.bpf.o" \
+	--hardware-root-table "$HARDWARE_TABLE" \
+	--koperation-spec "$KOPERATION_SPEC" \
+	--hardware-kfunc-btf-id "$kfunc_btf_id" \
+	--donor-lstar-address "$lstar_address" --output "$OUTPUT"
 mkdir -p "$HEADER_STAGE/linux"
 cp "$ROOT/kernel/include/uapi/linux/ebpfos_runtime.h" "$HEADER_STAGE/linux/"
 cc -O2 -static -Wall -Wextra -Werror \

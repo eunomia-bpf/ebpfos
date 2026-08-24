@@ -95,26 +95,32 @@ def definition(path: pathlib.Path, operation_path: pathlib.Path) -> dict[str, An
     sections: set[str] = set()
     for index, role in enumerate(executable):
         declared = role["operation"]
-        exact(declared, {"action", "control_register", "input_register",
-                         "output_register", "semantic"}, "hardware operation")
+        exact(declared, {"action", "input_register", "output_register",
+                         "register_family", "register_selector", "semantic"},
+              "hardware operation")
         operation = operation_by_name.get(declared["semantic"])
         if operation is None:
             raise HardwareRootError("hardware operation semantic is unbound")
         native = operation.get("native_ir")
+        family = declared["register_family"]
+        selector = declared["register_selector"]
+        read_op = f"read-{family}"
+        write_op = f"write-{family}"
         reads = [item for item in native if isinstance(item, dict) and
-                 item.get("op") == "read-control-register"] \
-            if isinstance(native, list) else []
+                 item.get("op") == read_op] if isinstance(native, list) else []
         writes = [item for item in native if isinstance(item, dict) and
-                  item.get("op") == "write-control-register"] \
-            if isinstance(native, list) else []
-        expected_reads = 2 if declared["action"] == "reload" else 1
-        expected_writes = 1 if declared["action"] == "reload" else 0
-        if (declared["action"] not in {"observe", "reload"} or
-                len(reads) != expected_reads or
-                len(writes) != expected_writes or
-                any(item.get("register") != declared["control_register"]
-                    for item in reads + writes) or
-                declared["control_register"] not in {"cr3", "cr4"} or
+                  item.get("op") == write_op] if isinstance(native, list) else []
+        action_shapes = {
+            "observe": (1, 0),
+            "reload": (2, 1),
+            "install": (1, 1),
+        }
+        if (family not in {"control-register", "model-specific-register"} or
+                declared["action"] not in action_shapes or
+                (len(reads), len(writes)) != action_shapes[declared["action"]] or
+                any(item.get("register") != selector for item in reads + writes) or
+                (family == "control-register" and selector not in {"cr3", "cr4"}) or
+                (family == "model-specific-register" and selector != "lstar") or
                 declared["input_register"] not in range(6, 10) or
                 declared["output_register"] != 0):
             raise HardwareRootError("hardware operation is outside the generated backend")
@@ -157,12 +163,14 @@ def semantic_set_sha256(role: dict[str, Any], capability: int, effect: int) -> b
 
 def payload(role: dict[str, Any]) -> int:
     operation = role["operation"]
-    registers = {"cr3": 3, "cr4": 4}
-    actions = {"reload": 1, "observe": 2}
-    return (1 | operation["input_register"] << 4 |
+    forms = {"control-register": 1, "model-specific-register": 2}
+    selectors = {"cr3": 3, "cr4": 4, "lstar": 1}
+    actions = {"reload": 1, "observe": 2, "install": 3}
+    return (forms[operation["register_family"]] |
+            operation["input_register"] << 4 |
             operation["output_register"] << 8 |
-            registers[operation["control_register"]] << 12 |
-            actions[operation["action"]] << 16)
+            selectors[operation["register_selector"]] << 12 |
+            actions[operation["action"]] << 20)
 
 
 def sidecar_bytes(value: int) -> bytes:
@@ -202,8 +210,8 @@ def assembly(value: dict[str, Any]) -> bytes:
             f"\tr{context_register} = r1",
             f"\tr{input_register} = *(u64 *)(r{context_register} + 40)",
             f"\t.byte {sidecar}",
-            "\tcall bpf_ebpfos_kprog_control_register",
-            f"\tif r0 s< 0 goto {failure}",
+            "\tcall bpf_ebpfos_kprog_machine_register",
+            f"\tif r0 != r{input_register} goto {failure}",
             "\tr8 = r0",
             f"\t*(u32 *)(r{context_register} + 168) = 0",
             f"\t*(u32 *)(r{context_register} + 172) = 8",
@@ -211,7 +219,7 @@ def assembly(value: dict[str, Any]) -> bytes:
             "\tr0 = 0",
             "\texit",
             f"{failure}:",
-            f"\t*(u32 *)(r{context_register} + 168) = r0",
+            f"\t*(u32 *)(r{context_register} + 168) = -116",
             f"\t*(u32 *)(r{context_register} + 172) = 0",
             "\tr0 = 0",
             "\texit",
