@@ -1,0 +1,8 @@
+#!/bin/busybox sh
+# shellcheck shell=dash
+# Native target-kernel boot diagnostic only; this is not an eBPFOS runtime.
+/bin/busybox mount -t proc proc /proc 2>/dev/null || true
+/bin/busybox mount -t sysfs sysfs /sys 2>/dev/null || true
+echo "EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED"
+/bin/busybox sync
+exec /bin/busybox poweroff -f

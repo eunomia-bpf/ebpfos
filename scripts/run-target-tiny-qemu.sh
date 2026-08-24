@@ -1,0 +1,63 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+OUT=${1:-"$ROOT/.build/kernel-x86_64-target-tiny"}
+INITRAMFS=${2:-"$ROOT/.build/target-tiny/initramfs.cpio.gz"}
+RESULT_DIR=${3:-"$ROOT/results/target-tiny-$(date -u +%Y%m%dT%H%M%SZ)"}
+VMLINUX="$OUT/vmlinux"
+BZIMAGE="$OUT/arch/x86/boot/bzImage"
+
+test -c /dev/kvm
+test -s "$VMLINUX"
+test -s "$BZIMAGE"
+test -s "$INITRAMFS"
+test ! -e "$RESULT_DIR"
+mkdir -p "$RESULT_DIR"
+
+parent_sha=$(git -C "$ROOT" rev-parse HEAD)
+kernel_sha=$(git -C "$ROOT/kernel" rev-parse HEAD)
+parent_dirty=false
+kernel_dirty=false
+test -z "$(git -C "$ROOT" status --porcelain --untracked-files=all)" || parent_dirty=true
+test -z "$(git -C "$ROOT/kernel" status --porcelain --untracked-files=all)" || kernel_dirty=true
+config_sha=$(sha256sum "$OUT/.config" | awk '{print $1}')
+vmlinux_sha=$(sha256sum "$VMLINUX" | awk '{print $1}')
+bzimage_sha=$(sha256sum "$BZIMAGE" | awk '{print $1}')
+initramfs_sha=$(sha256sum "$INITRAMFS" | awk '{print $1}')
+cat >"$RESULT_DIR/command.txt" <<EOF
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512M -kernel $BZIMAGE -initrd $INITRAMFS -append console=ttyS0\ earlyprintk=serial\ panic=-1 -nographic -no-reboot
+EOF
+cat >"$RESULT_DIR/identity.txt" <<EOF
+parent_sha=$parent_sha
+kernel_sha=$kernel_sha
+parent_dirty=$parent_dirty
+kernel_dirty=$kernel_dirty
+config_sha256=$config_sha
+vmlinux_sha256=$vmlinux_sha
+bzimage_sha256=$bzimage_sha
+initramfs_sha256=$initramfs_sha
+native_boot=DIAGNOSTIC_ONLY
+role_closure=NOT_CLAIMED
+handoff=NOT_PERFORMED
+EOF
+
+set +e
+timeout 120 qemu-system-x86_64 \
+	-enable-kvm -cpu host -smp 4 -m 512M \
+	-kernel "$BZIMAGE" -initrd "$INITRAMFS" \
+	-append 'console=ttyS0 earlyprintk=serial panic=-1' \
+	-nographic -no-reboot \
+	>"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
+code=$?
+set -e
+if [ "$code" -ne 0 ] ||
+	! grep -Fq 'EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED' "$RESULT_DIR/stdout.log" ||
+	grep -Eq 'WARNING:|BUG:|Oops:|not ok' "$RESULT_DIR/stdout.log"; then
+	printf 'status=failed exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
+	exit 1
+fi
+printf 'status=completed exit=0\n' >"$RESULT_DIR/status.txt"
+printf '%s\n' \
+	"EBPFOS_TARGET_TINY_KVM_PASS cpus=4 acceleration=KVM native_boot=DIAGNOSTIC_ONLY result=$RESULT_DIR"
