@@ -7,7 +7,10 @@ KERNEL=${1:-"$ROOT/kernel"}
 OUT=${2:-"$ROOT/.build/kernel-x86_64-target-tiny"}
 INITRAMFS=${3:-"$ROOT/.build/target-tiny/initramfs.cpio.gz"}
 JOBS=${JOBS:-$(nproc)}
-FRAGMENT="$ROOT/configs/ebpfos-target-tiny-x86_64.config"
+SEED_OUT=${TARGET_TINY_SEED_OUT:-"$OUT-seed"}
+SEED_FRAGMENT="$ROOT/configs/ebpfos-target-tiny-seed-x86_64.config"
+DIAGNOSTIC_FRAGMENT="$ROOT/configs/ebpfos-target-tiny-kvm-diagnostic-x86_64.config"
+LINEAGE_TOOL="$ROOT/tools/component-gen/target_tiny_lineage.py"
 BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
 export KBUILD_BUILD_TIMESTAMP="${KBUILD_BUILD_TIMESTAMP:-1970-01-01}"
 export KBUILD_BUILD_USER="${KBUILD_BUILD_USER:-ebpfos}"
@@ -19,13 +22,18 @@ trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
 
 case "$KERNEL" in /*) ;; *) KERNEL="$ROOT/$KERNEL" ;; esac
 case "$OUT" in /*) ;; *) OUT="$ROOT/$OUT" ;; esac
+case "$SEED_OUT" in /*) ;; *) SEED_OUT="$ROOT/$SEED_OUT" ;; esac
 case "$INITRAMFS" in /*) ;; *) INITRAMFS="$ROOT/$INITRAMFS" ;; esac
 
 test -f "$KERNEL/Makefile"
-test -f "$FRAGMENT"
+test -f "$SEED_FRAGMENT"
+test -f "$DIAGNOSTIC_FRAGMENT"
+test -f "$LINEAGE_TOOL"
 test -x "$BUSYBOX"
 test ! -L "$OUT"
-mkdir -p "$OUT" "$(dirname -- "$INITRAMFS")" "$STAGE/bin" "$STAGE/proc" "$STAGE/sys" "$STAGE/dev"
+test ! -L "$SEED_OUT"
+mkdir -p "$OUT" "$SEED_OUT" "$(dirname -- "$INITRAMFS")" \
+	"$STAGE/bin" "$STAGE/proc" "$STAGE/sys" "$STAGE/dev"
 if [ -n "${TARGET_TINY_SOURCE_OBJECT:-}" ] ||
 	[ -n "${TARGET_TINY_SOURCE_RUNNER:-}" ]; then
 	test -s "${TARGET_TINY_SOURCE_OBJECT:?}"
@@ -48,9 +56,44 @@ if [ -n "${TARGET_TINY_RUNTIME_IMAGE:-}" ] ||
 	cp "$TARGET_TINY_RUNTIME_RUNNER" "$STAGE/bin/ebpfos-target-root-test"
 fi
 
+make -C "$KERNEL" O="$SEED_OUT" ARCH=x86_64 tinyconfig
+cp "$SEED_OUT/.config" "$SEED_OUT/tinyconfig.baseline"
+"$KERNEL/scripts/kconfig/merge_config.sh" -m -O "$SEED_OUT" \
+	"$SEED_OUT/.config" "$SEED_FRAGMENT"
+make -C "$KERNEL" O="$SEED_OUT" ARCH=x86_64 olddefconfig
+cp "$SEED_OUT/.config" "$SEED_OUT/ebpfos-seed.config"
+
+for required in \
+	CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y CONFIG_DEBUG_INFO_BTF=y \
+	CONFIG_EBPFOS_RUNTIME_ROOT=y; do
+	grep -qx "$required" "$SEED_OUT/.config" || {
+		echo "target tiny seed config lost $required" >&2
+		exit 2
+	}
+done
+if grep -qx 'CONFIG_EBPFOS=y' "$SEED_OUT/.config" ||
+	grep -qx 'CONFIG_EBPFOS_KOPERATION=y' "$SEED_OUT/.config"; then
+	echo "target seed must exclude donor EBPFOS and legacy KOperation" >&2
+	exit 2
+fi
+make -C "$KERNEL" O="$SEED_OUT" ARCH=x86_64 -j"$JOBS" vmlinux
+
 make -C "$KERNEL" O="$OUT" ARCH=x86_64 tinyconfig
+cp "$OUT/.config" "$OUT/tinyconfig.baseline"
+cmp -s "$SEED_OUT/tinyconfig.baseline" "$OUT/tinyconfig.baseline" || {
+	echo "tinyconfig baseline is not reproducible across build directories" >&2
+	exit 2
+}
 "$KERNEL/scripts/kconfig/merge_config.sh" -m -O "$OUT" \
-	"$OUT/.config" "$FRAGMENT"
+	"$OUT/.config" "$SEED_FRAGMENT"
+make -C "$KERNEL" O="$OUT" ARCH=x86_64 olddefconfig
+cp "$OUT/.config" "$OUT/ebpfos-seed.config"
+cmp -s "$SEED_OUT/ebpfos-seed.config" "$OUT/ebpfos-seed.config" || {
+	echo "resolved seed config is not reproducible across build directories" >&2
+	exit 2
+}
+"$KERNEL/scripts/kconfig/merge_config.sh" -m -O "$OUT" \
+	"$OUT/.config" "$DIAGNOSTIC_FRAGMENT"
 make -C "$KERNEL" O="$OUT" ARCH=x86_64 olddefconfig
 
 for required in \
@@ -71,6 +114,19 @@ if grep -qx 'CONFIG_EBPFOS=y' "$OUT/.config" ||
 	exit 2
 fi
 
+python3 "$LINEAGE_TOOL" --root "$ROOT" --kernel "$KERNEL" \
+	--baseline "$SEED_OUT/tinyconfig.baseline" \
+	--seed-fragment "$SEED_FRAGMENT" \
+	--seed-config "$SEED_OUT/ebpfos-seed.config" \
+	--diagnostic-fragment "$DIAGNOSTIC_FRAGMENT" \
+	--diagnostic-config "$OUT/.config" \
+	--seed-vmlinux "$SEED_OUT/vmlinux" \
+	--runtime-object "$SEED_OUT/kernel/ebpfos/runtime_root.o" \
+	--output "$OUT/ebpfos-target-config-lineage.json"
+mkdir -p "$STAGE/opt/target"
+cp "$OUT/ebpfos-target-config-lineage.json" \
+	"$STAGE/opt/target/config-lineage.json"
+
 cp "$BUSYBOX" "$STAGE/bin/busybox"
 cp "$ROOT/target/tiny/init" "$STAGE/init"
 chmod 0755 "$STAGE/init" "$STAGE/bin/busybox"
@@ -82,4 +138,4 @@ find "$STAGE" -exec touch -h -d '@0' {} +
 
 make -C "$KERNEL" O="$OUT" ARCH=x86_64 -j"$JOBS" bzImage vmlinux
 printf '%s\n' \
-	"EBPFOS_TARGET_TINY_BUILD_PASS config=$(sha256sum "$OUT/.config" | awk '{print $1}') vmlinux=$(sha256sum "$OUT/vmlinux" | awk '{print $1}') bzImage=$(sha256sum "$OUT/arch/x86/boot/bzImage" | awk '{print $1}') initramfs=$(sha256sum "$INITRAMFS" | awk '{print $1}') native_boot=DIAGNOSTIC_ONLY"
+	"EBPFOS_TARGET_TINY_BUILD_PASS tinyconfig=$(sha256sum "$SEED_OUT/tinyconfig.baseline" | awk '{print $1}') seed_fragment=$(sha256sum "$SEED_FRAGMENT" | awk '{print $1}') seed_config=$(sha256sum "$SEED_OUT/ebpfos-seed.config" | awk '{print $1}') seed_vmlinux=$(sha256sum "$SEED_OUT/vmlinux" | awk '{print $1}') diagnostic_fragment=$(sha256sum "$DIAGNOSTIC_FRAGMENT" | awk '{print $1}') diagnostic_config=$(sha256sum "$OUT/.config" | awk '{print $1}') lineage=$(sha256sum "$OUT/ebpfos-target-config-lineage.json" | awk '{print $1}') vmlinux=$(sha256sum "$OUT/vmlinux" | awk '{print $1}') bzImage=$(sha256sum "$OUT/arch/x86/boot/bzImage" | awk '{print $1}') initramfs=$(sha256sum "$INITRAMFS" | awk '{print $1}') seed_objects=runtime_root.o koperation_executor=NOT_PRESENT native_boot=DIAGNOSTIC_ONLY"

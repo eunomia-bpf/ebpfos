@@ -8,13 +8,16 @@ INITRAMFS=${2:-"$ROOT/.build/target-tiny/initramfs.cpio.gz"}
 RESULT_DIR=${3:-"$ROOT/results/target-tiny-$(date -u +%Y%m%dT%H%M%SZ)"}
 VMLINUX="$OUT/vmlinux"
 BZIMAGE="$OUT/arch/x86/boot/bzImage"
+LINEAGE="$OUT/ebpfos-target-config-lineage.json"
 
 test -c /dev/kvm
 test -s "$VMLINUX"
 test -s "$BZIMAGE"
 test -s "$INITRAMFS"
+test -s "$LINEAGE"
 test ! -e "$RESULT_DIR"
 mkdir -p "$RESULT_DIR"
+cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
 
 parent_sha=$(git -C "$ROOT" rev-parse HEAD)
 kernel_sha=$(git -C "$ROOT/kernel" rev-parse HEAD)
@@ -26,6 +29,9 @@ config_sha=$(sha256sum "$OUT/.config" | awk '{print $1}')
 vmlinux_sha=$(sha256sum "$VMLINUX" | awk '{print $1}')
 bzimage_sha=$(sha256sum "$BZIMAGE" | awk '{print $1}')
 initramfs_sha=$(sha256sum "$INITRAMFS" | awk '{print $1}')
+tinyconfig_sha=$(sha256sum "$OUT/tinyconfig.baseline" | awk '{print $1}')
+seed_config_sha=$(sha256sum "$OUT/ebpfos-seed.config" | awk '{print $1}')
+lineage_sha=$(sha256sum "$LINEAGE" | awk '{print $1}')
 cat >"$RESULT_DIR/command.txt" <<EOF
 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512M -kernel $BZIMAGE -initrd $INITRAMFS -append console=ttyS0\ earlyprintk=serial\ panic=-1 -nographic -no-reboot
 EOF
@@ -38,6 +44,10 @@ config_sha256=$config_sha
 vmlinux_sha256=$vmlinux_sha
 bzimage_sha256=$bzimage_sha
 initramfs_sha256=$initramfs_sha
+tinyconfig_sha256=$tinyconfig_sha
+seed_config_sha256=$seed_config_sha
+config_lineage_sha256=$lineage_sha
+koperation_executor=NOT_PRESENT
 native_boot=DIAGNOSTIC_ONLY
 role_closure=NOT_CLAIMED
 handoff=NOT_PERFORMED

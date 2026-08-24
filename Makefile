@@ -5,6 +5,7 @@ KERNEL := $(ROOT)/kernel
 KERNEL_OUT := $(ROOT)/.build/kernel-x86_64
 BPF_OUT := $(ROOT)/.build/bpf-native
 TARGET_TINY_OUT ?= $(ROOT)/.build/kernel-x86_64-target-tiny
+TARGET_TINY_SEED_OUT ?= $(ROOT)/.build/kernel-x86_64-target-tiny-seed
 TARGET_TINY_INITRAMFS ?= $(ROOT)/.build/target-tiny/initramfs.cpio.gz
 TARGET_TINY_RESULT ?= $(ROOT)/results/target-tiny-$(shell date -u +%Y%m%dT%H%M%SZ)
 TARGET_TINY_COMPONENT_OUT ?= $(ROOT)/.build/target-tiny/components
@@ -52,7 +53,8 @@ bpf-components: check-submodule
 	@./scripts/build-native-bpf.sh "$(KERNEL)" "$(BPF_OUT)"
 
 target-tiny-image: check-submodule
-	@JOBS="$(JOBS)" ./scripts/build-target-tiny.sh "$(KERNEL)" \
+	@TARGET_TINY_SEED_OUT="$(TARGET_TINY_SEED_OUT)" JOBS="$(JOBS)" \
+		./scripts/build-target-tiny.sh "$(KERNEL)" \
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)"
 
 target-tiny-kvm: target-tiny-image
@@ -69,7 +71,8 @@ target-tiny-source-image: target-tiny-components
 		"$(TARGET_TINY_COMPONENT_OUT)/packages/linux.lib.bcd" \
 		"$(TARGET_TINY_SOURCE_RUNNER_OUT)"
 	@TARGET_TINY_SOURCE_OBJECT="$(TARGET_TINY_COMPONENT_OUT)/packages/linux.lib.bcd/source-component.bpf.o" \
-		TARGET_TINY_SOURCE_RUNNER="$(TARGET_TINY_SOURCE_RUNNER_OUT)" JOBS="$(JOBS)" \
+		TARGET_TINY_SOURCE_RUNNER="$(TARGET_TINY_SOURCE_RUNNER_OUT)" \
+		TARGET_TINY_SEED_OUT="$(TARGET_TINY_SEED_OUT)" JOBS="$(JOBS)" \
 		./scripts/build-target-tiny.sh "$(KERNEL)" \
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)"
 
@@ -89,7 +92,8 @@ target-tiny-runtime-image: target-tiny-components
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_RUNTIME_IMAGE_OUT)" \
 		"$(TARGET_TINY_RUNTIME_RUNNER_OUT)"
 	@TARGET_TINY_RUNTIME_IMAGE="$(TARGET_TINY_RUNTIME_IMAGE_OUT)" \
-		TARGET_TINY_RUNTIME_RUNNER="$(TARGET_TINY_RUNTIME_RUNNER_OUT)" JOBS="$(JOBS)" \
+		TARGET_TINY_RUNTIME_RUNNER="$(TARGET_TINY_RUNTIME_RUNNER_OUT)" \
+		TARGET_TINY_SEED_OUT="$(TARGET_TINY_SEED_OUT)" JOBS="$(JOBS)" \
 		./scripts/build-target-tiny.sh "$(KERNEL)" \
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)"
 
