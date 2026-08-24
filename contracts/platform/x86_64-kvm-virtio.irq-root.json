@@ -1,0 +1,1 @@
+{"artifact_kind":"ebpfos-generated-irq-root","component_id":"arch.irq.dispatch","format_version":1,"interface":{"context":"ebpfos-component-call-v1","section":"syscall/ebpfos_arch_irq"},"vectors":[{"gate_dpl":3,"id":128,"operation":"echo-vector-u64"}]}

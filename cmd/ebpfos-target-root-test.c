@@ -2,6 +2,7 @@
 #include "ebpfos-elf.h"
 #include "ebpfos-sha256.h"
 #include "hardware-root.generated.h"
+#include "irq-root.generated.h"
 #include "source-component.generated.h"
 #include "syscall-root.generated.h"
 #include "target-runtime.generated.h"
@@ -24,6 +25,8 @@
 #define SOURCE_OBJECT_B "/opt/target/runtime/source-component-b.bpf.o"
 #define SYSCALL_OBJECT_A "/opt/target/runtime/syscall-root-a.bpf.o"
 #define SYSCALL_OBJECT_B "/opt/target/runtime/syscall-root-b.bpf.o"
+#define IRQ_OBJECT_A "/opt/target/runtime/irq-root-a.bpf.o"
+#define IRQ_OBJECT_B "/opt/target/runtime/irq-root-b.bpf.o"
 #define HARDWARE_ROOT_OBJECT "/opt/target/runtime/hardware-root.bpf.o"
 #define ROOT_DEVICE "/dev/ebpfos-root"
 #define SYSCALL_VECTOR_COUNT 8U
@@ -178,21 +181,24 @@ static int submit_bundle(int root_fd, unsigned long command,
 			 uint64_t expected_epoch, uint64_t target_epoch,
 			 const struct provider *source,
 			 const struct provider *syscall_provider,
+			 const struct provider *irq_provider,
 			 const struct provider *hardware)
 {
 	struct ebpfos_runtime_root_publish publish = {
 		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
 		.expected_epoch = expected_epoch,
 		.target_epoch = target_epoch,
-		.slot_count = 2 + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
+		.slot_count = 3 + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
 	};
 	unsigned int index;
 
 	fill_slot(&publish.slots[0], EBPFOS_TARGET_RUNTIME_SLOT_ID, source);
 	fill_slot(&publish.slots[1], EBPFOS_TARGET_SYSCALL_ROOT_SLOT_ID,
 		  syscall_provider);
+	fill_slot(&publish.slots[2], EBPFOS_TARGET_IRQ_ROOT_SLOT_ID,
+		  irq_provider);
 	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
-		fill_slot(&publish.slots[index + 2],
+		fill_slot(&publish.slots[index + 3],
 			  ebpfos_target_hardware_roots[index].slot_id,
 			  &hardware[index]);
 	qsort(publish.slots, publish.slot_count, sizeof(publish.slots[0]),
@@ -249,6 +255,13 @@ static long raw_syscall3(uint64_t number, uint64_t first, uint64_t second)
 	__asm__ volatile("syscall" : "+a"(rax) : "D"(rdi), "S"(rsi) :
 			 "rcx", "r11", "memory");
 	return (long)rax;
+}
+
+static void trigger_generated_irq_vector(void)
+{
+	_Static_assert(EBPFOS_TARGET_IRQ_VECTOR == 128U,
+		       "the static application vector instruction drifted");
+	__asm__ volatile("int $0x80" : : : "memory", "cc");
 }
 
 static int wait_program_retired(uint32_t prog_id)
@@ -350,6 +363,7 @@ int main(void)
 {
 	struct provider source_a = { .fd = -1 }, source_b = { .fd = -1 };
 	struct provider syscall_a = { .fd = -1 }, syscall_b = { .fd = -1 };
+	struct provider irq_a = { .fd = -1 }, irq_b = { .fd = -1 };
 	struct provider hardware[EBPFOS_TARGET_HARDWARE_ROOT_COUNT];
 	struct ebpfos_runtime_root_snapshot snapshot = {};
 	struct ebpfos_runtime_syscall_root handoff = {
@@ -359,10 +373,13 @@ int main(void)
 	};
 	struct ebpfos_runtime_irq_root irq_handoff = {
 		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
-		.expected_epoch = 2,
+		.expected_epoch = 1,
+		.handler_slot_id = EBPFOS_TARGET_IRQ_ROOT_SLOT_ID,
+		.vector = EBPFOS_TARGET_IRQ_VECTOR,
+		.gate_dpl = EBPFOS_TARGET_IRQ_GATE_DPL,
 	};
 	char source_tag_a[17], source_tag_b[17], syscall_tag_a[17], syscall_tag_b[17];
-	char idt_table_sha[65];
+	char irq_tag_a[17], irq_tag_b[17], idt_table_sha[65], irq_entry_sha[65];
 	uint64_t observer_slot, installer_slot, idt_observer_slot, idt_installer_slot;
 	unsigned int index, pre_calls = 0, post_calls = 0;
 	int root_fd = -1;
@@ -373,6 +390,8 @@ int main(void)
 		    EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256) ||
 	    !strcmp(EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256,
 		    EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256) ||
+	    !strcmp(EBPFOS_TARGET_IRQ_IMAGE_A_SHA256,
+		    EBPFOS_TARGET_IRQ_IMAGE_B_SHA256) ||
 	    load_program(SOURCE_OBJECT_A, EBPFOS_TARGET_RUNTIME_CALL_SECTION,
 			 EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
 			 ebpfos_target_runtime_image_a_digest, BPF_F_SLEEPABLE,
@@ -388,7 +407,15 @@ int main(void)
 	    load_program(SYSCALL_OBJECT_B, EBPFOS_TARGET_SYSCALL_ROOT_SECTION,
 			 EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256,
 			 ebpfos_target_syscall_image_b_digest,
-			 EBPFOS_BPF_F_COMPONENT, &syscall_b)) {
+			 EBPFOS_BPF_F_COMPONENT, &syscall_b) ||
+	    load_program(IRQ_OBJECT_A, EBPFOS_TARGET_IRQ_ROOT_SECTION,
+			 EBPFOS_TARGET_IRQ_IMAGE_A_SHA256,
+			 ebpfos_target_irq_image_a_digest,
+			 EBPFOS_BPF_F_COMPONENT, &irq_a) ||
+	    load_program(IRQ_OBJECT_B, EBPFOS_TARGET_IRQ_ROOT_SECTION,
+			 EBPFOS_TARGET_IRQ_IMAGE_B_SHA256,
+			 ebpfos_target_irq_image_b_digest,
+			 EBPFOS_BPF_F_COMPONENT, &irq_b)) {
 		fprintf(stderr, "target component admission failed errno=%d\n", errno);
 		goto fail;
 	}
@@ -401,8 +428,10 @@ int main(void)
 		}
 	if (source_a.info.id == source_b.info.id ||
 	    syscall_a.info.id == syscall_b.info.id ||
+	    irq_a.info.id == irq_b.info.id ||
 	    !memcmp(source_a.info.tag, source_b.info.tag, BPF_TAG_SIZE) ||
 	    !memcmp(syscall_a.info.tag, syscall_b.info.tag, BPF_TAG_SIZE) ||
+	    !memcmp(irq_a.info.tag, irq_b.info.tag, BPF_TAG_SIZE) ||
 	    lstar_slots(&observer_slot, &installer_slot) ||
 	    idtr_slots(&idt_observer_slot, &idt_installer_slot)) {
 		fprintf(stderr, "target component identity or LSTAR slot mismatch\n");
@@ -415,7 +444,7 @@ int main(void)
 	root_fd = open(ROOT_DEVICE, O_RDWR | O_CLOEXEC);
 	if (root_fd < 0 ||
 	    submit_bundle(root_fd, EBPFOS_RUNTIME_ROOT_IOC_PUBLISH, 0, 1,
-			  &source_a, &syscall_a, hardware)) {
+			  &source_a, &syscall_a, &irq_a, hardware)) {
 		fprintf(stderr, "target epoch publish/stage failed errno=%d\n", errno);
 		goto fail;
 	}
@@ -424,7 +453,7 @@ int main(void)
 		goto fail;
 	}
 	if (submit_bundle(root_fd, EBPFOS_RUNTIME_ROOT_IOC_STAGE, 1, 2,
-			  &source_b, &syscall_b, hardware)) {
+			  &source_b, &syscall_b, &irq_b, hardware)) {
 		fprintf(stderr, "target epoch stage failed errno=%d\n", errno);
 		goto fail;
 	}
@@ -443,17 +472,19 @@ int main(void)
 			goto syscall_fail;
 		pre_calls++;
 	}
+	if (raw_syscall3(EBPFOS_TARGET_SYSCALL_IRQ_INSTALL_NR, 0, 0))
+		goto syscall_fail;
+	trigger_generated_irq_vector();
 	if (raw_syscall3(0x7fffffffU, 0, 0) != -ENOSYS ||
 	    raw_syscall3(EBPFOS_TARGET_SYSCALL_COMMIT_NR, 0, 0))
 		goto syscall_fail;
+	trigger_generated_irq_vector();
 	for (index = 0; index < SYSCALL_VECTOR_COUNT; index++) {
 		if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
 				 index + 11, index + 17) != (long)(index * 2 + 28))
 			goto syscall_fail;
 		post_calls++;
 	}
-	if (raw_syscall3(EBPFOS_TARGET_SYSCALL_IRQ_INSTALL_NR, 0, 0))
-		goto syscall_fail;
 	for (index = 0; index < IRQ_CONTINUITY_VECTOR_COUNT; index++) {
 		if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
 				 index + 31, index + 37) != (long)(index * 2 + 68))
@@ -466,6 +497,17 @@ int main(void)
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_IRQ_READ, &irq_handoff) ||
 	    irq_handoff.active || irq_handoff.expected_epoch != 2 ||
 	    irq_handoff.old_idtr == irq_handoff.target_idtr ||
+	    irq_handoff.dispatches != 2 || irq_handoff.dispatch_errors ||
+	    irq_handoff.first_dispatch_epoch != 1 ||
+	    irq_handoff.last_dispatch_epoch != 2 ||
+	    irq_handoff.first_dispatch_prog_id != irq_a.info.id ||
+	    irq_handoff.last_dispatch_prog_id != irq_b.info.id ||
+	    irq_handoff.handler_slot_id != EBPFOS_TARGET_IRQ_ROOT_SLOT_ID ||
+	    irq_handoff.vector != EBPFOS_TARGET_IRQ_VECTOR ||
+	    irq_handoff.gate_dpl != EBPFOS_TARGET_IRQ_GATE_DPL ||
+	    memcmp(irq_handoff.entry_descriptor_sha256,
+		   ebpfos_target_irq_entry_descriptor_digest,
+		   sizeof(irq_handoff.entry_descriptor_sha256)) ||
 	    irq_handoff.cpus_observed != 16 || irq_handoff.cpus_written != 8) {
 		fprintf(stderr,
 			"IDTR rollback/status failed errno=%d active=%u epoch=%llu "
@@ -495,8 +537,11 @@ int main(void)
 	source_a.fd = -1;
 	close(syscall_a.fd);
 	syscall_a.fd = -1;
+	close(irq_a.fd);
+	irq_a.fd = -1;
 	if (wait_program_retired(source_a.info.id) ||
 	    wait_program_retired(syscall_a.info.id) ||
+	    wait_program_retired(irq_a.info.id) ||
 	    run_vectors(root_fd, 2, source_b.info.id)) {
 		fprintf(stderr, "old epoch did not drain or epoch-2 vector failed\n");
 		goto fail;
@@ -504,11 +549,13 @@ int main(void)
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_READ, &snapshot) ||
 	    snapshot.version != EBPFOS_RUNTIME_ROOT_ABI_VERSION ||
 	    snapshot.epoch != 2 ||
-	    snapshot.slot_count != 2 + EBPFOS_TARGET_HARDWARE_ROOT_COUNT ||
+	    snapshot.slot_count != 3 + EBPFOS_TARGET_HARDWARE_ROOT_COUNT ||
 	    snapshot_program(&snapshot, EBPFOS_TARGET_RUNTIME_SLOT_ID,
 			     source_b.info.id) ||
 	    snapshot_program(&snapshot, EBPFOS_TARGET_SYSCALL_ROOT_SLOT_ID,
-			     syscall_b.info.id)) {
+			     syscall_b.info.id) ||
+	    snapshot_program(&snapshot, EBPFOS_TARGET_IRQ_ROOT_SLOT_ID,
+			     irq_b.info.id)) {
 		fprintf(stderr, "epoch-2 root snapshot mismatch errno=%d\n", errno);
 		goto fail;
 	}
@@ -516,18 +563,27 @@ int main(void)
 	tag_string(source_b.info.tag, source_tag_b);
 	tag_string(syscall_a.info.tag, syscall_tag_a);
 	tag_string(syscall_b.info.tag, syscall_tag_b);
+	tag_string(irq_a.info.tag, irq_tag_a);
+	tag_string(irq_b.info.tag, irq_tag_b);
 	digest_string(irq_handoff.target_table_sha256, idt_table_sha);
+	digest_string(irq_handoff.entry_descriptor_sha256, irq_entry_sha);
 	printf("EBPFOS_TARGET_SYSCALL_ROOT_PASS component=%s "
 	       "root_publication=PERFORMED replacement=DIFFERENT_CODE_IMAGE "
 	       "epoch=1->2 slots=%u pre_calls=%u post_calls=%u errors=0 mixed=0 "
 	       "unknown_syscall=EBPF_ENOSYS old_epoch_growth=0 "
 	       "source_image_a=%s source_image_b=%s source_tag_a=%s source_tag_b=%s "
 	       "syscall_image_a=%s syscall_image_b=%s syscall_tag_a=%s syscall_tag_b=%s "
+	       "irq_image_a=%s irq_image_b=%s irq_tag_a=%s irq_tag_b=%s "
 	       "source_prog_a=%u source_prog_b=%u syscall_prog_a=%u syscall_prog_b=%u "
-	       "old_prog_retired=2 verifier_admitted=%u jit_executed=%u "
+	       "irq_prog_a=%u irq_prog_b=%u old_prog_retired=3 "
+	       "verifier_admitted=%u jit_executed=%u "
 	       "all_cpu_lstar_reads=%u all_cpu_lstar_writes=%u old_lstar=0x%llx "
 	       "target_lstar=0x%llx idt_root_publication=PERFORMED "
 	       "old_idtr=0x%llx target_idtr=0x%llx idt_table_sha256=%s "
+	       "irq_entry_descriptor_sha256=%s irq_vector=%u irq_gate_dpl=%u "
+	       "irq_dispatches=%llu irq_dispatch_errors=%llu irq_epoch=1->2 "
+	       "generated_irq_vector_traversal=PERFORMED "
+	       "measured_vector_donor_entry_observations_after_handoff=0 "
 	       "all_cpu_idtr_reads=%u all_cpu_idtr_writes=%u "
 	       "hardware_root_bases_switched=2 hardware_roots_closed=1 "
 	       "donor_handoff=SYSCALL_ROOT_PERFORMED "
@@ -536,25 +592,32 @@ int main(void)
 	       "irq_role_closure=NOT_CLAIMED irq_handler_donor_refs=NONZERO "
 	       "donor_references=NONZERO roles_closed=0 "
 	       "remaining_roots=scheduler,irq-policy,mmu,device,dma "
-	       "application_continuity=FINITE_SYSCALL_WORKLOAD native_fallback=0\n",
+	       "application_continuity=FINITE_SYSCALL_AND_IRQ_WORKLOAD native_fallback=0\n",
 	       EBPFOS_TARGET_SYSCALL_ROOT_COMPONENT,
-	       2U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT, pre_calls, post_calls,
+	       3U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT, pre_calls, post_calls,
 	       EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
 	       EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256, source_tag_a, source_tag_b,
 	       EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256,
 	       EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256, syscall_tag_a, syscall_tag_b,
+	       EBPFOS_TARGET_IRQ_IMAGE_A_SHA256, EBPFOS_TARGET_IRQ_IMAGE_B_SHA256,
+	       irq_tag_a, irq_tag_b,
 	       source_a.info.id, source_b.info.id, syscall_a.info.id,
-	       syscall_b.info.id, 4U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
-	       4U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
+	       syscall_b.info.id, irq_a.info.id, irq_b.info.id,
+	       6U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
+	       6U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
 	       handoff.cpus_observed, handoff.cpus_written,
 	       (unsigned long long)handoff.old_lstar,
 	       (unsigned long long)handoff.target_lstar,
 	       (unsigned long long)irq_handoff.old_idtr,
 	       (unsigned long long)irq_handoff.target_idtr, idt_table_sha,
+	       irq_entry_sha, irq_handoff.vector, irq_handoff.gate_dpl,
+	       (unsigned long long)irq_handoff.dispatches,
+	       (unsigned long long)irq_handoff.dispatch_errors,
 	       irq_handoff.cpus_observed, irq_handoff.cpus_written);
 	close(root_fd);
 	close(source_b.fd);
 	close(syscall_b.fd);
+	close(irq_b.fd);
 	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
 		close(hardware[index].fd);
 	return 0;
@@ -573,6 +636,10 @@ fail:
 		close(syscall_a.fd);
 	if (syscall_b.fd >= 0)
 		close(syscall_b.fd);
+	if (irq_a.fd >= 0)
+		close(irq_a.fd);
+	if (irq_b.fd >= 0)
+		close(irq_b.fd);
 	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
 		if (hardware[index].fd >= 0)
 			close(hardware[index].fd);

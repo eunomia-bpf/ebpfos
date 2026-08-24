@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 import hardware_root_gen
+import irq_root_gen
 import syscall_root_gen
 
 
@@ -151,6 +152,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
           koperation_spec: pathlib.Path, hardware_kfunc_btf_id: int,
           donor_lstar_address: int, syscall_object_a: pathlib.Path,
           syscall_object_b: pathlib.Path, syscall_table: pathlib.Path,
+          irq_object_a: pathlib.Path, irq_object_b: pathlib.Path,
+          irq_table: pathlib.Path, irq_entry_descriptor_sha256: str,
           output: pathlib.Path) -> dict:
     if not nucleus_objects:
         fail("native nucleus object set is empty")
@@ -181,14 +184,22 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             seed_nucleus.get("koperation_executor") != "GENERATED_PRESENT"):
         fail("native nucleus objects do not match canonical diagnostic lineage")
     for path in (hardware_root_object, hardware_root_table, koperation_spec,
-                 syscall_object_a, syscall_object_b, syscall_table):
+                 syscall_object_a, syscall_object_b, syscall_table,
+                 irq_object_a, irq_object_b, irq_table):
         if not path.is_file() or path.is_symlink():
             fail(f"input must be a regular non-symlink file: {path}")
     if not hardware_kfunc_btf_id or not donor_lstar_address:
         fail("hardware-root kernel identities are absent")
+    try:
+        irq_entry_descriptor = bytes.fromhex(irq_entry_descriptor_sha256)
+    except ValueError:
+        fail("generated IRQ entry descriptor SHA-256 is invalid")
+    if len(irq_entry_descriptor) != 32:
+        fail("generated IRQ entry descriptor SHA-256 is invalid")
     hardware = hardware_root_gen.definition(hardware_root_table,
                                             koperation_spec)
     syscall = syscall_root_gen.definition(syscall_table)
+    irq = irq_root_gen.definition(irq_table)
     variant_a = source_package(package_a)
     variant_b = source_package(package_b)
     identity_inputs = ("source_sha256", "command_sha256", "config_sha256",
@@ -221,6 +232,14 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     syscall_sha_b = sha256(syscall_object_b)
     if syscall_sha_a == syscall_sha_b or syscall_slot_id == slot_id:
         fail("generated syscall component variants are not distinct")
+    irq_interface_sha = sha256(irq_table)
+    irq_slot_id = stable_u64("ebpfos-irq-root-slot-v1",
+                             irq["component_id"], irq_interface_sha)
+    irq_sha_a = sha256(irq_object_a)
+    irq_sha_b = sha256(irq_object_b)
+    if (irq_sha_a == irq_sha_b or
+            irq_slot_id in {slot_id, syscall_slot_id}):
+        fail("generated IRQ component variants are not distinct")
     variants = []
     for label, variant in (("A", variant_a), ("B", variant_b)):
         variants.append({
@@ -239,7 +258,7 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                                       role["runtime_schema"],
                                       role["semantic_sha256"].hex())
         if hardware_slot_id in hardware_slots or hardware_slot_id in {
-                slot_id, syscall_slot_id}:
+                slot_id, syscall_slot_id, irq_slot_id}:
             fail("generated machine-root slot identity collides")
         hardware_slots.add(hardware_slot_id)
         expected_operand = donor_lstar_address if (
@@ -260,12 +279,17 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     irq_install_method = next(
         (method for method in syscall["methods"]
          if method["action"] == "install-irq-root"), None)
-    if (irq_install_method is None or
+    if (len(irq["vectors"]) != 1 or irq_install_method is None or
             hardware_by_id.get("irq.idt-observer", {}).get("slot_id") !=
             irq_install_method.get("observer_slot_id") or
             hardware_by_id.get("irq.idt-installer", {}).get("slot_id") !=
-            irq_install_method.get("installer_slot_id")):
-        fail("generated syscall action is not bound to the IDTR root slots")
+            irq_install_method.get("installer_slot_id") or
+            irq_install_method.get("handler_slot_id") !=
+            f"0x{irq_slot_id:016x}" or
+            irq_install_method.get("vector") != irq["vectors"][0]["id"] or
+            irq_install_method.get("gate_dpl") !=
+            irq["vectors"][0]["gate_dpl"]):
+        fail("generated syscall action is not bound to the IRQ root")
     record = {
         "artifact_kind": "ebpfos-target-runtime-image",
         "format_version": 1,
@@ -283,6 +307,9 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                        "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"},
                       {"slot_id": f"0x{syscall_slot_id:016x}",
                        "component": syscall["component_id"],
+                       "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"},
+                      {"slot_id": f"0x{irq_slot_id:016x}",
+                       "component": irq["component_id"],
                        "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}] +
                       [{"slot_id": role["slot_id"], "component": role["id"],
                         "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}
@@ -301,6 +328,22 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                  "object": "syscall-root-b.bpf.o", "object_sha256": syscall_sha_b},
             ],
             "methods": syscall["methods"],
+            "publication": "same-immutable-rcu-slot-bundle",
+        },
+        "generated_irq_root": {
+            "component": irq["component_id"],
+            "slot_id": f"0x{irq_slot_id:016x}",
+            "section": irq["interface"]["section"],
+            "interface_sha256": irq_interface_sha,
+            "entry_descriptor_sha256":
+                "sha256:" + irq_entry_descriptor_sha256,
+            "vectors": irq["vectors"],
+            "variants": [
+                {"label": "A", "profile": "forward-v1",
+                 "object": "irq-root-a.bpf.o", "object_sha256": irq_sha_a},
+                {"label": "B", "profile": "reverse-v1",
+                 "object": "irq-root-b.bpf.o", "object_sha256": irq_sha_b},
+            ],
             "publication": "same-immutable-rcu-slot-bundle",
         },
         "generated_machine_roots": {
@@ -342,6 +385,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         shutil.copyfile(hardware_root_object, stage / "hardware-root.bpf.o")
         shutil.copyfile(syscall_object_a, stage / "syscall-root-a.bpf.o")
         shutil.copyfile(syscall_object_b, stage / "syscall-root-b.bpf.o")
+        shutil.copyfile(irq_object_a, stage / "irq-root-a.bpf.o")
+        shutil.copyfile(irq_object_b, stage / "irq-root-b.bpf.o")
         (stage / "runtime-root.json").write_bytes(canonical(record))
         header = "\n".join((
             "/* Deterministically generated by target_runtime_image.py. */",
@@ -433,6 +478,32 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         ))
         (stage / "syscall-root.generated.h").write_text(syscall_header,
                                                          encoding="ascii")
+        irq_vector = irq["vectors"][0]
+        irq_header = "\n".join((
+            "/* Deterministically generated IRQ-root bindings. */",
+            "#ifndef EBPFOS_TARGET_IRQ_ROOT_GENERATED_H",
+            "#define EBPFOS_TARGET_IRQ_ROOT_GENERATED_H",
+            f'#define EBPFOS_TARGET_IRQ_ROOT_COMPONENT "{irq["component_id"]}"',
+            f'#define EBPFOS_TARGET_IRQ_ROOT_SECTION "{irq["interface"]["section"]}"',
+            f"#define EBPFOS_TARGET_IRQ_ROOT_SLOT_ID 0x{irq_slot_id:016x}ULL",
+            f"#define EBPFOS_TARGET_IRQ_VECTOR {irq_vector['id']}U",
+            f"#define EBPFOS_TARGET_IRQ_GATE_DPL {irq_vector['gate_dpl']}U",
+            f'#define EBPFOS_TARGET_IRQ_IMAGE_A_SHA256 "{irq_sha_a}"',
+            f'#define EBPFOS_TARGET_IRQ_IMAGE_B_SHA256 "{irq_sha_b}"',
+            "static const unsigned char ebpfos_target_irq_image_a_digest[32] = {",
+            f"    {digest_initializer(irq_sha_a)}",
+            "};",
+            "static const unsigned char ebpfos_target_irq_image_b_digest[32] = {",
+            f"    {digest_initializer(irq_sha_b)}",
+            "};",
+            "static const unsigned char ebpfos_target_irq_entry_descriptor_digest[32] = {",
+            f"    {digest_initializer('sha256:' + irq_entry_descriptor_sha256)}",
+            "};",
+            "#endif",
+            "",
+        ))
+        (stage / "irq-root.generated.h").write_text(irq_header,
+                                                     encoding="ascii")
         if output.exists():
             fail(f"output already exists: {output}")
         stage.rename(output)
@@ -457,6 +528,10 @@ def main() -> int:
     parser.add_argument("--syscall-object-a", required=True)
     parser.add_argument("--syscall-object-b", required=True)
     parser.add_argument("--syscall-table", required=True)
+    parser.add_argument("--irq-object-a", required=True)
+    parser.add_argument("--irq-object-b", required=True)
+    parser.add_argument("--irq-table", required=True)
+    parser.add_argument("--irq-entry-descriptor-sha256", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
@@ -472,8 +547,13 @@ def main() -> int:
                        pathlib.Path(args.syscall_object_a).resolve(),
                        pathlib.Path(args.syscall_object_b).resolve(),
                        pathlib.Path(args.syscall_table).resolve(),
+                       pathlib.Path(args.irq_object_a).resolve(),
+                       pathlib.Path(args.irq_object_b).resolve(),
+                       pathlib.Path(args.irq_table).resolve(),
+                       args.irq_entry_descriptor_sha256,
                        pathlib.Path(args.output).resolve())
     except (ImageError, hardware_root_gen.HardwareRootError,
+            irq_root_gen.IrqRootError,
             syscall_root_gen.SyscallRootError) as error:
         print(f"target-runtime-image: {error}", file=sys.stderr)
         return 2

@@ -56,11 +56,16 @@ def definition(path: pathlib.Path) -> dict:
                     method["target_epoch"] <= 0:
                 raise SyscallRootError("invalid constant syscall method")
         if method["action"] == "install-irq-root":
-            expected |= {"installer_slot_id", "observer_slot_id"}
+            expected |= {"gate_dpl", "handler_slot_id", "installer_slot_id",
+                         "observer_slot_id", "vector"}
             if any(not isinstance(method.get(field), str) or
                    not re.fullmatch(r"0x[0-9a-f]{16}", method[field]) or
                    not int(method[field], 16)
-                   for field in ("installer_slot_id", "observer_slot_id")):
+                   for field in ("handler_slot_id", "installer_slot_id",
+                                 "observer_slot_id")) or \
+                    not isinstance(method.get("vector"), int) or \
+                    method["vector"] < 32 or method["vector"] > 255 or \
+                    method.get("gate_dpl") not in {0, 3}:
                 raise SyscallRootError("invalid generated machine-root slots")
         if set(method) != expected:
             raise SyscallRootError("non-canonical syscall method fields")
@@ -87,6 +92,9 @@ def assembly(value: dict, profile: str) -> bytes:
         "\tr7 = 0",
         "\tr5 = 0",
         "\tr4 = 0",
+        "\tr3 = 0",
+        "\tr2 = 0",
+        "\tr1 = 0",
         "\tgoto finish",
     ))
     actions = {"none": 0, "commit-staged": 1, "rollback-root": 2,
@@ -100,7 +108,8 @@ def assembly(value: dict, profile: str) -> bytes:
             else:
                 lines.extend(("\tr8 = *(u64 *)(r6 + 48)",
                               "\tr7 = *(u64 *)(r6 + 40)", "\tr8 += r7"))
-            lines.extend(("\tr9 = 0", "\tr7 = 0", "\tr5 = 0", "\tr4 = 0"))
+            lines.extend(("\tr9 = 0", "\tr7 = 0", "\tr5 = 0", "\tr4 = 0",
+                          "\tr3 = 0", "\tr2 = 0", "\tr1 = 0"))
         else:
             lines.extend((f"\tr8 = {method['result']}",
                           f"\tr9 = {actions[method['action']]}",
@@ -108,17 +117,24 @@ def assembly(value: dict, profile: str) -> bytes:
                           "\tr5 = " + method.get(
                               "observer_slot_id", "0x0000000000000000") + " ll",
                           "\tr4 = " + method.get(
-                              "installer_slot_id", "0x0000000000000000") + " ll"))
+                              "installer_slot_id", "0x0000000000000000") + " ll",
+                          "\tr3 = " + method.get(
+                              "handler_slot_id", "0x0000000000000000") + " ll",
+                          f"\tr2 = {method.get('vector', 0)}",
+                          f"\tr1 = {method.get('gate_dpl', 0)}"))
         lines.append("\tgoto finish")
     lines.extend((
         "finish:",
         "\t*(u32 *)(r6 + 168) = 0",
-        "\t*(u32 *)(r6 + 172) = 40",
+        "\t*(u32 *)(r6 + 172) = 64",
         "\t*(u64 *)(r6 + 176) = r8",
         "\t*(u64 *)(r6 + 184) = r9",
         "\t*(u64 *)(r6 + 192) = r7",
         "\t*(u64 *)(r6 + 200) = r5",
         "\t*(u64 *)(r6 + 208) = r4",
+        "\t*(u64 *)(r6 + 216) = r3",
+        "\t*(u64 *)(r6 + 224) = r2",
+        "\t*(u64 *)(r6 + 232) = r1",
         "\tr0 = 0",
         "\texit",
     ))
