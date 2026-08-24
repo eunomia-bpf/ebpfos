@@ -17,6 +17,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sched.h>
 #include <sys/ioctl.h>
 #include <sys/syscall.h>
 #include <unistd.h>
@@ -159,6 +160,38 @@ static int load_hardware_root(
 	return 0;
 }
 
+static int load_irq_root(const char *path, const char *expected_sha,
+			 const unsigned char *image_digest,
+			 struct provider *provider)
+{
+	const struct ebpfos_kfunc_relocation kfunc = {
+		.symbol = "bpf_ebpfos_kprog_machine_register",
+		.btf_id = EBPFOS_TARGET_HARDWARE_ROOT_KFUNC_BTF_ID,
+		.call_type = EBPFOS_BPF_RELOC_KOP,
+	};
+	const struct ebpfos_program_load_opts load = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = EBPFOS_BPF_F_COMPONENT,
+		.map_fd = -1,
+		.kfuncs = &kfunc,
+		.kfunc_count = 1,
+	};
+	char object_sha[72];
+
+	provider->image_digest = image_digest;
+	if (hash_file(path, object_sha) || strcmp(object_sha, expected_sha))
+		return -1;
+	provider->fd = ebpfos_load_program(path, EBPFOS_TARGET_IRQ_ROOT_SECTION,
+					  &load);
+	if (provider->fd < 0 || program_info(provider->fd, &provider->info)) {
+		if (provider->fd >= 0)
+			close(provider->fd);
+		provider->fd = -1;
+		return -1;
+	}
+	return 0;
+}
+
 static int compare_root_slot(const void *left, const void *right)
 {
 	const struct ebpfos_runtime_root_slot *a = left;
@@ -257,11 +290,25 @@ static long raw_syscall3(uint64_t number, uint64_t first, uint64_t second)
 	return (long)rax;
 }
 
-static void trigger_generated_irq_vector(void)
+static uint64_t read_tsc(void)
 {
-	_Static_assert(EBPFOS_TARGET_IRQ_VECTOR == 128U,
-		       "the static application vector instruction drifted");
-	__asm__ volatile("int $0x80" : : : "memory", "cc");
+	uint32_t low, high;
+
+	__asm__ volatile("rdtsc" : "=a"(low), "=d"(high));
+	return (uint64_t)high << 32 | low;
+}
+
+static void wait_tsc_cycles(uint64_t cycles)
+{
+	uint64_t start = read_tsc();
+
+	while (read_tsc() - start < cycles)
+		__asm__ volatile("pause" : : : "memory");
+}
+
+static void wait_for_timer_pulse(void)
+{
+	wait_tsc_cycles(1ULL << 30);
 }
 
 static int wait_program_retired(uint32_t prog_id)
@@ -275,7 +322,8 @@ static int wait_program_retired(uint32_t prog_id)
 		if (fd < 0)
 			return errno == ENOENT ? 0 : -1;
 		close(fd);
-		usleep(1000);
+		sched_yield();
+		wait_tsc_cycles(1ULL << 20);
 	}
 	return -1;
 }
@@ -336,6 +384,19 @@ static int idtr_slots(uint64_t *observer, uint64_t *installer)
 	return *observer && *installer ? 0 : -1;
 }
 
+static int named_hardware_slot(const char *id, uint64_t *slot)
+{
+	unsigned int index;
+
+	*slot = 0;
+	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
+		if (!strcmp(ebpfos_target_hardware_roots[index].id, id)) {
+			*slot = ebpfos_target_hardware_roots[index].slot_id;
+			break;
+		}
+	return *slot ? 0 : -1;
+}
+
 static void digest_string(const unsigned char digest[32], char output[65])
 {
 	static const char digits[] = "0123456789abcdef";
@@ -381,7 +442,11 @@ int main(void)
 	char source_tag_a[17], source_tag_b[17], syscall_tag_a[17], syscall_tag_b[17];
 	char irq_tag_a[17], irq_tag_b[17], idt_table_sha[65], irq_entry_sha[65];
 	uint64_t observer_slot, installer_slot, idt_observer_slot, idt_installer_slot;
+	uint64_t routing_observer_slot, routing_installer_slot;
+	uint64_t pulse_observer_slot, pulse_installer_slot;
 	unsigned int index, pre_calls = 0, post_calls = 0;
+	unsigned int syscall_stage = 0;
+	long syscall_error = 0;
 	int root_fd = -1;
 
 	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
@@ -408,14 +473,10 @@ int main(void)
 			 EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256,
 			 ebpfos_target_syscall_image_b_digest,
 			 EBPFOS_BPF_F_COMPONENT, &syscall_b) ||
-	    load_program(IRQ_OBJECT_A, EBPFOS_TARGET_IRQ_ROOT_SECTION,
-			 EBPFOS_TARGET_IRQ_IMAGE_A_SHA256,
-			 ebpfos_target_irq_image_a_digest,
-			 EBPFOS_BPF_F_COMPONENT, &irq_a) ||
-	    load_program(IRQ_OBJECT_B, EBPFOS_TARGET_IRQ_ROOT_SECTION,
-			 EBPFOS_TARGET_IRQ_IMAGE_B_SHA256,
-			 ebpfos_target_irq_image_b_digest,
-			 EBPFOS_BPF_F_COMPONENT, &irq_b)) {
+	    load_irq_root(IRQ_OBJECT_A, EBPFOS_TARGET_IRQ_IMAGE_A_SHA256,
+			  ebpfos_target_irq_image_a_digest, &irq_a) ||
+	    load_irq_root(IRQ_OBJECT_B, EBPFOS_TARGET_IRQ_IMAGE_B_SHA256,
+			  ebpfos_target_irq_image_b_digest, &irq_b)) {
 		fprintf(stderr, "target component admission failed errno=%d\n", errno);
 		goto fail;
 	}
@@ -433,7 +494,11 @@ int main(void)
 	    !memcmp(syscall_a.info.tag, syscall_b.info.tag, BPF_TAG_SIZE) ||
 	    !memcmp(irq_a.info.tag, irq_b.info.tag, BPF_TAG_SIZE) ||
 	    lstar_slots(&observer_slot, &installer_slot) ||
-	    idtr_slots(&idt_observer_slot, &idt_installer_slot)) {
+	    idtr_slots(&idt_observer_slot, &idt_installer_slot) ||
+	    named_hardware_slot("irq.apic-observer", &routing_observer_slot) ||
+	    named_hardware_slot("irq.apic", &routing_installer_slot) ||
+	    named_hardware_slot("timer.clock-observer", &pulse_observer_slot) ||
+	    named_hardware_slot("timer.clock", &pulse_installer_slot)) {
 		fprintf(stderr, "target component identity or LSTAR slot mismatch\n");
 		goto fail;
 	}
@@ -441,6 +506,10 @@ int main(void)
 	handoff.installer_slot_id = installer_slot;
 	irq_handoff.observer_slot_id = idt_observer_slot;
 	irq_handoff.installer_slot_id = idt_installer_slot;
+	irq_handoff.routing_observer_slot_id = routing_observer_slot;
+	irq_handoff.routing_installer_slot_id = routing_installer_slot;
+	irq_handoff.pulse_observer_slot_id = pulse_observer_slot;
+	irq_handoff.pulse_installer_slot_id = pulse_installer_slot;
 	root_fd = open(ROOT_DEVICE, O_RDWR | O_CLOEXEC);
 	if (root_fd < 0 ||
 	    submit_bundle(root_fd, EBPFOS_RUNTIME_ROOT_IOC_PUBLISH, 0, 1,
@@ -472,43 +541,64 @@ int main(void)
 			goto syscall_fail;
 		pre_calls++;
 	}
-	if (raw_syscall3(EBPFOS_TARGET_SYSCALL_IRQ_INSTALL_NR, 0, 0))
+	syscall_stage = 1;
+	syscall_error = raw_syscall3(EBPFOS_TARGET_SYSCALL_IRQ_INSTALL_NR, 0, 0);
+	if (syscall_error)
 		goto syscall_fail;
-	trigger_generated_irq_vector();
+	wait_for_timer_pulse();
+	syscall_stage = 2;
 	if (raw_syscall3(0x7fffffffU, 0, 0) != -ENOSYS ||
 	    raw_syscall3(EBPFOS_TARGET_SYSCALL_COMMIT_NR, 0, 0))
 		goto syscall_fail;
-	trigger_generated_irq_vector();
+	syscall_stage = 3;
+	syscall_error = raw_syscall3(EBPFOS_TARGET_SYSCALL_IRQ_REARM_NR, 0, 0);
+	if (syscall_error)
+		goto syscall_fail;
+	wait_for_timer_pulse();
+	syscall_stage = 4;
 	for (index = 0; index < SYSCALL_VECTOR_COUNT; index++) {
 		if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
 				 index + 11, index + 17) != (long)(index * 2 + 28))
 			goto syscall_fail;
 		post_calls++;
 	}
+	syscall_stage = 5;
 	for (index = 0; index < IRQ_CONTINUITY_VECTOR_COUNT; index++) {
 		if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
 				 index + 31, index + 37) != (long)(index * 2 + 68))
 			goto syscall_fail;
 		post_calls++;
 	}
+	syscall_stage = 6;
 	if (raw_syscall3(EBPFOS_TARGET_SYSCALL_IRQ_ROLLBACK_NR, 0, 0) ||
 	    raw_syscall3(EBPFOS_TARGET_SYSCALL_ROLLBACK_NR, 0, 0))
 		goto syscall_fail;
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_IRQ_READ, &irq_handoff) ||
 	    irq_handoff.active || irq_handoff.expected_epoch != 2 ||
 	    irq_handoff.old_idtr == irq_handoff.target_idtr ||
-	    irq_handoff.dispatches != 2 || irq_handoff.dispatch_errors ||
+	    irq_handoff.dispatches != 8 || irq_handoff.dispatch_errors ||
+	    irq_handoff.pulse_rearms != 1 ||
 	    irq_handoff.first_dispatch_epoch != 1 ||
 	    irq_handoff.last_dispatch_epoch != 2 ||
 	    irq_handoff.first_dispatch_prog_id != irq_a.info.id ||
 	    irq_handoff.last_dispatch_prog_id != irq_b.info.id ||
 	    irq_handoff.handler_slot_id != EBPFOS_TARGET_IRQ_ROOT_SLOT_ID ||
+	    irq_handoff.routing_observer_slot_id != routing_observer_slot ||
+	    irq_handoff.routing_installer_slot_id != routing_installer_slot ||
+	    irq_handoff.pulse_observer_slot_id != pulse_observer_slot ||
+	    irq_handoff.pulse_installer_slot_id != pulse_installer_slot ||
+	    irq_handoff.routing_old != EBPFOS_TARGET_IRQ_ROUTING_OLD ||
+	    irq_handoff.routing_target != EBPFOS_TARGET_IRQ_ROUTING_TARGET ||
+	    irq_handoff.pulse_resting != EBPFOS_TARGET_IRQ_PULSE_RESTING ||
+	    irq_handoff.pulse_armed != EBPFOS_TARGET_IRQ_PULSE_ARMED ||
 	    irq_handoff.vector != EBPFOS_TARGET_IRQ_VECTOR ||
 	    irq_handoff.gate_dpl != EBPFOS_TARGET_IRQ_GATE_DPL ||
 	    memcmp(irq_handoff.entry_descriptor_sha256,
 		   ebpfos_target_irq_entry_descriptor_digest,
 		   sizeof(irq_handoff.entry_descriptor_sha256)) ||
-	    irq_handoff.cpus_observed != 16 || irq_handoff.cpus_written != 8) {
+	    irq_handoff.cpus_observed != 16 || irq_handoff.cpus_written != 8 ||
+	    irq_handoff.machine_cpus_observed != 28 ||
+	    irq_handoff.machine_cpus_written != 24) {
 		fprintf(stderr,
 			"IDTR rollback/status failed errno=%d active=%u epoch=%llu "
 			"observed=%u written=%u\n", errno, irq_handoff.active,
@@ -519,7 +609,7 @@ int main(void)
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_SYSCALL_READ, &handoff) ||
 	    handoff.active || handoff.expected_epoch != 2 ||
 	    handoff.syscall_calls != 2 * SYSCALL_VECTOR_COUNT +
-		IRQ_CONTINUITY_VECTOR_COUNT + 5 ||
+		IRQ_CONTINUITY_VECTOR_COUNT + 6 ||
 	    handoff.unknown_syscalls != 1 || handoff.graph_commits != 1 ||
 	    handoff.cpus_observed != 16 || handoff.cpus_written != 8) {
 		fprintf(stderr,
@@ -539,12 +629,21 @@ int main(void)
 	syscall_a.fd = -1;
 	close(irq_a.fd);
 	irq_a.fd = -1;
-	if (wait_program_retired(source_a.info.id) ||
-	    wait_program_retired(syscall_a.info.id) ||
-	    wait_program_retired(irq_a.info.id) ||
-	    run_vectors(root_fd, 2, source_b.info.id)) {
-		fprintf(stderr, "old epoch did not drain or epoch-2 vector failed\n");
-		goto fail;
+	{
+		int source_retired = wait_program_retired(source_a.info.id);
+		int syscall_retired = wait_program_retired(syscall_a.info.id);
+		int irq_retired = wait_program_retired(irq_a.info.id);
+		int epoch2_vectors = run_vectors(root_fd, 2, source_b.info.id);
+
+		if (source_retired || syscall_retired || irq_retired ||
+		    epoch2_vectors) {
+			fprintf(stderr,
+				"old epoch drain/vector failed source=%d syscall=%d "
+				"irq=%d vectors=%d\n",
+				source_retired, syscall_retired, irq_retired,
+				epoch2_vectors);
+			goto fail;
+		}
 	}
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_READ, &snapshot) ||
 	    snapshot.version != EBPFOS_RUNTIME_ROOT_ABI_VERSION ||
@@ -581,18 +680,24 @@ int main(void)
 	       "target_lstar=0x%llx idt_root_publication=PERFORMED "
 	       "old_idtr=0x%llx target_idtr=0x%llx idt_table_sha256=%s "
 	       "irq_entry_descriptor_sha256=%s irq_vector=%u irq_gate_dpl=%u "
-	       "irq_dispatches=%llu irq_dispatch_errors=%llu irq_epoch=1->2 "
-	       "generated_irq_vector_traversal=PERFORMED "
+	       "irq_dispatches=%llu irq_dispatch_errors=%llu irq_pulse_rearms=%llu "
+	       "irq_epoch=1->2 generated_apic_timer_vector_traversal=PERFORMED "
 	       "measured_vector_donor_entry_observations_after_handoff=0 "
 	       "all_cpu_idtr_reads=%u all_cpu_idtr_writes=%u "
-	       "hardware_root_bases_switched=2 hardware_roots_closed=1 "
+	       "all_cpu_apic_reads=%u all_cpu_apic_writes=%u "
+	       "apic_timer_pulses=4+4 apic_eoi_koperation=PERFORMED "
+	       "donor_timer_resume_self_ipi=PERFORMED "
+	       "hardware_root_bases_switched=4 hardware_roots_closed=2 "
 	       "donor_handoff=SYSCALL_ROOT_PERFORMED "
 	       "syscall_root_ownership=PERFORMED syscall_role_closure=MINIMAL_CONTRACT "
 	       "donor_syscall_entry_observations_after_handoff=0 "
-	       "irq_role_closure=NOT_CLAIMED irq_handler_donor_refs=NONZERO "
+	       "timer_irq_apic_role_closure=MEASURED_MINIMAL_WORKLOAD "
+	       "irq_handler_donor_refs=ZERO_MEASURED_TIMER_VECTOR "
+	       "unmeasured_irq_vectors=LINUX_DONOR_ACTIVE "
 	       "donor_references=NONZERO roles_closed=0 "
-	       "remaining_roots=scheduler,irq-policy,mmu,device,dma "
-	       "application_continuity=FINITE_SYSCALL_AND_IRQ_WORKLOAD native_fallback=0\n",
+	       "remaining_roots=scheduler,mmu,device,dma "
+	       "application_continuity=FINITE_SYSCALL_AND_APIC_TIMER_WORKLOAD "
+	       "native_fallback=0\n",
 	       EBPFOS_TARGET_SYSCALL_ROOT_COMPONENT,
 	       3U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT, pre_calls, post_calls,
 	       EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
@@ -613,7 +718,10 @@ int main(void)
 	       irq_entry_sha, irq_handoff.vector, irq_handoff.gate_dpl,
 	       (unsigned long long)irq_handoff.dispatches,
 	       (unsigned long long)irq_handoff.dispatch_errors,
-	       irq_handoff.cpus_observed, irq_handoff.cpus_written);
+	       (unsigned long long)irq_handoff.pulse_rearms,
+	       irq_handoff.cpus_observed, irq_handoff.cpus_written,
+	       irq_handoff.machine_cpus_observed,
+	       irq_handoff.machine_cpus_written);
 	close(root_fd);
 	close(source_b.fd);
 	close(syscall_b.fd);
@@ -623,7 +731,43 @@ int main(void)
 	return 0;
 
 syscall_fail:
-	/* A failing syscall-root oracle deliberately leaves no Linux fallback. */
+	{
+		long irq_rollback = raw_syscall3(
+			EBPFOS_TARGET_SYSCALL_IRQ_ROLLBACK_NR, 0, 0);
+		long syscall_rollback = raw_syscall3(
+			EBPFOS_TARGET_SYSCALL_ROLLBACK_NR, 0, 0);
+		int status_error = -1;
+
+		if (!syscall_rollback) {
+			status_error = ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_IRQ_READ,
+					     &irq_handoff);
+			fprintf(stderr,
+				"syscall-root oracle failed stage=%u "
+				"error=%ld irq_rollback=%ld syscall_rollback=%ld "
+				"status_error=%d active=%u epoch=%llu dispatches=%llu "
+				"dispatch_errors=%llu rearm=%llu machine_reads=%u "
+				"machine_writes=%u pulse_observer=0x%llx/0x%llx "
+				"pulse_installer=0x%llx/0x%llx "
+				"pulse_resting=0x%llx/0x%llx "
+				"pulse_armed=0x%llx/0x%llx\n",
+				syscall_stage, syscall_error, irq_rollback,
+				syscall_rollback, status_error, irq_handoff.active,
+				(unsigned long long)irq_handoff.expected_epoch,
+				(unsigned long long)irq_handoff.dispatches,
+				(unsigned long long)irq_handoff.dispatch_errors,
+				(unsigned long long)irq_handoff.pulse_rearms,
+				irq_handoff.machine_cpus_observed,
+				irq_handoff.machine_cpus_written,
+				(unsigned long long)irq_handoff.pulse_observer_slot_id,
+				(unsigned long long)pulse_observer_slot,
+				(unsigned long long)irq_handoff.pulse_installer_slot_id,
+				(unsigned long long)pulse_installer_slot,
+				(unsigned long long)irq_handoff.pulse_resting,
+				(unsigned long long)EBPFOS_TARGET_IRQ_PULSE_RESTING,
+				(unsigned long long)irq_handoff.pulse_armed,
+				(unsigned long long)EBPFOS_TARGET_IRQ_PULSE_ARMED);
+		}
+	}
 	return 1;
 fail:
 	if (root_fd >= 0)

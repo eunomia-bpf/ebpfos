@@ -110,19 +110,22 @@ def definition(path: pathlib.Path, operation_path: pathlib.Path) -> dict[str, An
                  item.get("op") == read_op] if isinstance(native, list) else []
         writes = [item for item in native if isinstance(item, dict) and
                   item.get("op") == write_op] if isinstance(native, list) else []
-        action_shapes = {
-            "observe": (1, 0),
-            "reload": (2, 1),
-            "install": (1, 1),
-        }
+        action_shape_valid = (
+            declared["action"] == "observe" and
+            (len(reads), len(writes)) == (1, 0) or
+            declared["action"] == "reload" and
+            (len(reads), len(writes)) == (2, 1) or
+            declared["action"] == "install" and
+            len(writes) == 1 and len(reads) in {0, 1})
         if (family not in {"control-register", "descriptor-table-register",
                            "model-specific-register"} or
-                declared["action"] not in action_shapes or
-                (len(reads), len(writes)) != action_shapes[declared["action"]] or
+                not action_shape_valid or
                 any(item.get("register") != selector for item in reads + writes) or
                 (family == "control-register" and selector not in {"cr3", "cr4"}) or
                 (family == "descriptor-table-register" and selector != "idtr") or
-                (family == "model-specific-register" and selector != "lstar") or
+                (family == "model-specific-register" and selector not in {
+                    "lstar", "x2apic-lvtt", "x2apic-tmcct",
+                    "x2apic-tmict", "x2apic-icr-self"}) or
                 declared["input_register"] not in range(6, 10) or
                 declared["output_register"] != 0):
             raise HardwareRootError("hardware operation is outside the generated backend")
@@ -167,7 +170,10 @@ def payload(role: dict[str, Any]) -> int:
     operation = role["operation"]
     forms = {"control-register": 1, "model-specific-register": 2,
              "descriptor-table-register": 3}
-    selectors = {"cr3": 3, "cr4": 4, "lstar": 1, "idtr": 1}
+    selectors = {"cr3": 3, "cr4": 4, "lstar": 1, "idtr": 1,
+                 "x2apic-lvtt": 2, "x2apic-tmict": 3,
+                 "x2apic-tmcct": 4, "x2apic-icr-self": 5,
+                 "x2apic-eoi": 6}
     actions = {"reload": 1, "observe": 2, "install": 3}
     return (forms[operation["register_family"]] |
             operation["input_register"] << 4 |

@@ -199,7 +199,7 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     hardware = hardware_root_gen.definition(hardware_root_table,
                                             koperation_spec)
     syscall = syscall_root_gen.definition(syscall_table)
-    irq = irq_root_gen.definition(irq_table)
+    irq = irq_root_gen.definition(irq_table, koperation_spec)
     variant_a = source_package(package_a)
     variant_b = source_package(package_b)
     identity_inputs = ("source_sha256", "command_sha256", "config_sha256",
@@ -279,7 +279,14 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     irq_install_method = next(
         (method for method in syscall["methods"]
          if method["action"] == "install-irq-root"), None)
+    irq_rearm_method = next(
+        (method for method in syscall["methods"]
+         if method["action"] == "rearm-irq-root"), None)
+    irq_rollback_method = next(
+        (method for method in syscall["methods"]
+         if method["action"] == "rollback-irq-root"), None)
     if (len(irq["vectors"]) != 1 or irq_install_method is None or
+            irq_rearm_method is None or irq_rollback_method is None or
             hardware_by_id.get("irq.idt-observer", {}).get("slot_id") !=
             irq_install_method.get("observer_slot_id") or
             hardware_by_id.get("irq.idt-installer", {}).get("slot_id") !=
@@ -288,7 +295,22 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             f"0x{irq_slot_id:016x}" or
             irq_install_method.get("vector") != irq["vectors"][0]["id"] or
             irq_install_method.get("gate_dpl") !=
-            irq["vectors"][0]["gate_dpl"]):
+            irq["vectors"][0]["gate_dpl"] or
+            hardware_by_id.get("irq.apic-observer", {}).get("slot_id") !=
+            irq_install_method.get("routing_observer_slot_id") or
+            hardware_by_id.get("irq.apic", {}).get("slot_id") !=
+            irq_install_method.get("routing_installer_slot_id") or
+            hardware_by_id.get("timer.clock-observer", {}).get("slot_id") !=
+            irq_install_method.get("pulse_observer_slot_id") or
+            hardware_by_id.get("timer.clock", {}).get("slot_id") !=
+            irq_install_method.get("pulse_installer_slot_id") or
+            hardware_by_id.get("timer.resume", {}).get("slot_id") !=
+            irq_rollback_method.get("resume_installer_slot_id") or
+            irq_rollback_method.get("resume_operand") !=
+            irq_install_method.get("routing_old") or
+            any(irq_rearm_method.get(field) != irq_install_method.get(field)
+                for field in ("pulse_armed", "pulse_installer_slot_id",
+                              "pulse_observer_slot_id", "pulse_resting"))):
         fail("generated syscall action is not bound to the IRQ root")
     record = {
         "artifact_kind": "ebpfos-target-runtime-image",
@@ -465,6 +487,7 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             f"#define EBPFOS_TARGET_SYSCALL_ROLLBACK_NR {action_methods['rollback-root']['id']}ULL",
             f"#define EBPFOS_TARGET_SYSCALL_IRQ_INSTALL_NR {action_methods['install-irq-root']['id']}ULL",
             f"#define EBPFOS_TARGET_SYSCALL_IRQ_ROLLBACK_NR {action_methods['rollback-irq-root']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_IRQ_REARM_NR {action_methods['rearm-irq-root']['id']}ULL",
             f'#define EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256 "{syscall_sha_a}"',
             f'#define EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256 "{syscall_sha_b}"',
             "static const unsigned char ebpfos_target_syscall_image_a_digest[32] = {",
@@ -488,6 +511,10 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             f"#define EBPFOS_TARGET_IRQ_ROOT_SLOT_ID 0x{irq_slot_id:016x}ULL",
             f"#define EBPFOS_TARGET_IRQ_VECTOR {irq_vector['id']}U",
             f"#define EBPFOS_TARGET_IRQ_GATE_DPL {irq_vector['gate_dpl']}U",
+            f"#define EBPFOS_TARGET_IRQ_ROUTING_OLD {irq_install_method['routing_old']}ULL",
+            f"#define EBPFOS_TARGET_IRQ_ROUTING_TARGET {irq_install_method['routing_target']}ULL",
+            f"#define EBPFOS_TARGET_IRQ_PULSE_RESTING {irq_install_method['pulse_resting']}ULL",
+            f"#define EBPFOS_TARGET_IRQ_PULSE_ARMED {irq_install_method['pulse_armed']}ULL",
             f'#define EBPFOS_TARGET_IRQ_IMAGE_A_SHA256 "{irq_sha_a}"',
             f'#define EBPFOS_TARGET_IRQ_IMAGE_B_SHA256 "{irq_sha_b}"',
             "static const unsigned char ebpfos_target_irq_image_a_digest[32] = {",

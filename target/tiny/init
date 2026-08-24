@@ -22,5 +22,4 @@ if [ "${runtime_root_handoff:-0}" = 1 ]; then
 else
 	echo "EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED"
 fi
-/bin/busybox sync
 exec /bin/busybox poweroff -f

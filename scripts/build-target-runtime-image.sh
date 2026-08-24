@@ -47,10 +47,12 @@ llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/syscall-root-a.s" \
 llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/syscall-root-b.s" \
 	-o "$HEADER_STAGE/syscall-root-b.bpf.o"
 python3 "$ROOT/tools/component-gen/irq_root_gen.py" \
-	--table "$IRQ_TABLE" --profile forward-v1 \
+	--table "$IRQ_TABLE" --koperation-spec "$KOPERATION_SPEC" \
+	--profile forward-v1 \
 	--output "$HEADER_STAGE/irq-root-a.s"
 python3 "$ROOT/tools/component-gen/irq_root_gen.py" \
-	--table "$IRQ_TABLE" --profile reverse-v1 \
+	--table "$IRQ_TABLE" --koperation-spec "$KOPERATION_SPEC" \
+	--profile reverse-v1 \
 	--output "$HEADER_STAGE/irq-root-b.s"
 llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/irq-root-a.s" \
 	-o "$HEADER_STAGE/irq-root-a.bpf.o"

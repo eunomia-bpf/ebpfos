@@ -46,6 +46,7 @@ def definition(path: pathlib.Path) -> dict:
                 method.get("operation") not in {"add-args-u64", "constant"} or \
                 method.get("action") not in {"none", "commit-staged",
                                              "install-irq-root",
+                                             "rearm-irq-root",
                                              "rollback-irq-root", "rollback-root"}:
             raise SyscallRootError("invalid or duplicate syscall method")
         expected = {"action", "id", "operation"}
@@ -57,16 +58,52 @@ def definition(path: pathlib.Path) -> dict:
                 raise SyscallRootError("invalid constant syscall method")
         if method["action"] == "install-irq-root":
             expected |= {"gate_dpl", "handler_slot_id", "installer_slot_id",
-                         "observer_slot_id", "vector"}
+                         "observer_slot_id", "pulse_armed",
+                         "pulse_installer_slot_id", "pulse_observer_slot_id",
+                         "pulse_resting", "routing_installer_slot_id",
+                         "routing_observer_slot_id", "routing_old",
+                         "routing_target", "vector"}
             if any(not isinstance(method.get(field), str) or
                    not re.fullmatch(r"0x[0-9a-f]{16}", method[field]) or
                    not int(method[field], 16)
                    for field in ("handler_slot_id", "installer_slot_id",
-                                 "observer_slot_id")) or \
+                                 "observer_slot_id", "pulse_installer_slot_id",
+                                 "pulse_observer_slot_id",
+                                 "routing_installer_slot_id",
+                                 "routing_observer_slot_id")) or \
                     not isinstance(method.get("vector"), int) or \
                     method["vector"] < 32 or method["vector"] > 255 or \
-                    method.get("gate_dpl") not in {0, 3}:
+                    method.get("gate_dpl") not in {0, 3} or \
+                    any(not isinstance(method.get(field), int) or
+                        method[field] < 0 or method[field] > 0xffffffffffffffff
+                        for field in ("pulse_armed", "pulse_resting",
+                                      "routing_old", "routing_target")) or \
+                    method["pulse_armed"] == method["pulse_resting"] or \
+                    method["routing_old"] == method["routing_target"]:
                 raise SyscallRootError("invalid generated machine-root slots")
+        if method["action"] == "rearm-irq-root":
+            expected |= {"pulse_armed", "pulse_installer_slot_id",
+                         "pulse_observer_slot_id", "pulse_resting"}
+            if (any(not isinstance(method.get(field), str) or
+                    not re.fullmatch(r"0x[0-9a-f]{16}", method[field]) or
+                    not int(method[field], 16)
+                    for field in ("pulse_installer_slot_id",
+                                  "pulse_observer_slot_id")) or
+                    any(not isinstance(method.get(field), int) or
+                        method[field] < 0 or method[field] > 0xffffffffffffffff
+                        for field in ("pulse_armed", "pulse_resting")) or
+                    method["pulse_armed"] == method["pulse_resting"]):
+                raise SyscallRootError("invalid generated IRQ rearm action")
+        if method["action"] == "rollback-irq-root":
+            expected |= {"resume_installer_slot_id", "resume_operand"}
+            if (not isinstance(method.get("resume_installer_slot_id"), str) or
+                    not re.fullmatch(r"0x[0-9a-f]{16}",
+                                     method["resume_installer_slot_id"]) or
+                    not int(method["resume_installer_slot_id"], 16) or
+                    not isinstance(method.get("resume_operand"), int) or
+                    method["resume_operand"] < 0 or
+                    method["resume_operand"] > 0xffffffffffffffff):
+                raise SyscallRootError("invalid generated IRQ resume action")
         if set(method) != expected:
             raise SyscallRootError("non-canonical syscall method fields")
         identities.add(method["id"])
@@ -86,19 +123,49 @@ def assembly(value: dict, profile: str) -> bytes:
     ]
     for index, method in enumerate(value["methods"]):
         lines.append(f"\tif r7 == {method['id']} goto method_{index}")
-    lines.extend((
-        f"\tr8 = {value['interface']['unknown_result']}",
-        "\tr9 = 0",
-        "\tr7 = 0",
-        "\tr5 = 0",
-        "\tr4 = 0",
-        "\tr3 = 0",
-        "\tr2 = 0",
-        "\tr1 = 0",
-        "\tgoto finish",
-    ))
+
     actions = {"none": 0, "commit-staged": 1, "rollback-root": 2,
-               "rollback-irq-root": 3, "install-irq-root": 4}
+               "rollback-irq-root": 3, "install-irq-root": 4,
+               "rearm-irq-root": 5}
+
+    def immediate(item: object) -> str:
+        return f"{item} ll" if isinstance(item, str) else str(item)
+
+    def emit_words(result: int | None, method: dict | None) -> None:
+        if result is not None:
+            lines.extend((f"\tr7 = {result}", "\t*(u64 *)(r6 + 176) = r7"))
+        words: list[object] = [
+            actions[method["action"]] if method else 0,
+            method.get("target_epoch", 0) if method else 0,
+            method.get("observer_slot_id",
+                       method.get("resume_installer_slot_id", 0)) if method else 0,
+            method.get("installer_slot_id",
+                       method.get("resume_operand", 0)) if method else 0,
+            method.get("handler_slot_id", 0) if method else 0,
+            method.get("vector", 0) if method else 0,
+            method.get("gate_dpl", 0) if method else 0,
+            method.get("routing_observer_slot_id", 0) if method else 0,
+            method.get("routing_installer_slot_id", 0) if method else 0,
+            method.get("routing_old", 0) if method else 0,
+            method.get("routing_target", 0) if method else 0,
+            method.get("pulse_observer_slot_id", 0) if method else 0,
+            method.get("pulse_installer_slot_id", 0) if method else 0,
+            method.get("pulse_resting", 0) if method else 0,
+            method.get("pulse_armed", 0) if method else 0,
+        ]
+        for index, word in enumerate(words, 1):
+            lines.extend((f"\tr7 = {immediate(word)}",
+                          f"\t*(u64 *)(r6 + {176 + index * 8}) = r7"))
+        lines.extend((
+            "\tr7 = 0",
+            "\t*(u32 *)(r6 + 168) = r7",
+            "\tr7 = 128",
+            "\t*(u32 *)(r6 + 172) = r7",
+            "\tr0 = 0",
+            "\texit",
+        ))
+
+    emit_words(value["interface"]["unknown_result"], None)
     for index, method in enumerate(value["methods"]):
         lines.append(f"method_{index}:")
         if method["operation"] == "add-args-u64":
@@ -108,36 +175,10 @@ def assembly(value: dict, profile: str) -> bytes:
             else:
                 lines.extend(("\tr8 = *(u64 *)(r6 + 48)",
                               "\tr7 = *(u64 *)(r6 + 40)", "\tr8 += r7"))
-            lines.extend(("\tr9 = 0", "\tr7 = 0", "\tr5 = 0", "\tr4 = 0",
-                          "\tr3 = 0", "\tr2 = 0", "\tr1 = 0"))
+            lines.append("\t*(u64 *)(r6 + 176) = r8")
+            emit_words(None, method)
         else:
-            lines.extend((f"\tr8 = {method['result']}",
-                          f"\tr9 = {actions[method['action']]}",
-                          f"\tr7 = {method['target_epoch']}",
-                          "\tr5 = " + method.get(
-                              "observer_slot_id", "0x0000000000000000") + " ll",
-                          "\tr4 = " + method.get(
-                              "installer_slot_id", "0x0000000000000000") + " ll",
-                          "\tr3 = " + method.get(
-                              "handler_slot_id", "0x0000000000000000") + " ll",
-                          f"\tr2 = {method.get('vector', 0)}",
-                          f"\tr1 = {method.get('gate_dpl', 0)}"))
-        lines.append("\tgoto finish")
-    lines.extend((
-        "finish:",
-        "\t*(u32 *)(r6 + 168) = 0",
-        "\t*(u32 *)(r6 + 172) = 64",
-        "\t*(u64 *)(r6 + 176) = r8",
-        "\t*(u64 *)(r6 + 184) = r9",
-        "\t*(u64 *)(r6 + 192) = r7",
-        "\t*(u64 *)(r6 + 200) = r5",
-        "\t*(u64 *)(r6 + 208) = r4",
-        "\t*(u64 *)(r6 + 216) = r3",
-        "\t*(u64 *)(r6 + 224) = r2",
-        "\t*(u64 *)(r6 + 232) = r1",
-        "\tr0 = 0",
-        "\texit",
-    ))
+            emit_words(method["result"], method)
     return ("\n".join(lines) + "\n").encode("ascii")
 
 
