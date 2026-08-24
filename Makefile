@@ -9,6 +9,8 @@ TARGET_TINY_INITRAMFS ?= $(ROOT)/.build/target-tiny/initramfs.cpio.gz
 TARGET_TINY_RESULT ?= $(ROOT)/results/target-tiny-$(shell date -u +%Y%m%dT%H%M%SZ)
 TARGET_TINY_COMPONENT_OUT ?= $(ROOT)/.build/target-tiny/components
 TARGET_TINY_SOURCE_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-source-test
+TARGET_TINY_RUNTIME_IMAGE_OUT ?= $(ROOT)/.build/target-tiny/runtime-image
+TARGET_TINY_RUNTIME_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-root-test
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
@@ -23,7 +25,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -72,6 +74,21 @@ target-tiny-source-image: target-tiny-components
 
 target-tiny-source-kvm: target-tiny-source-image
 	@TARGET_TINY_EXPECT_SOURCE=1 ./scripts/run-target-tiny-qemu.sh \
+		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)" \
+		"$(TARGET_TINY_RESULT)"
+
+target-tiny-runtime-image: target-tiny-components
+	@./scripts/build-target-runtime-image.sh \
+		"$(TARGET_TINY_COMPONENT_OUT)/packages/linux.lib.bcd" \
+		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_RUNTIME_IMAGE_OUT)" \
+		"$(TARGET_TINY_RUNTIME_RUNNER_OUT)"
+	@TARGET_TINY_RUNTIME_IMAGE="$(TARGET_TINY_RUNTIME_IMAGE_OUT)" \
+		TARGET_TINY_RUNTIME_RUNNER="$(TARGET_TINY_RUNTIME_RUNNER_OUT)" JOBS="$(JOBS)" \
+		./scripts/build-target-tiny.sh "$(KERNEL)" \
+		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)"
+
+target-tiny-runtime-kvm: target-tiny-runtime-image
+	@TARGET_TINY_EXPECT_RUNTIME_ROOT=1 ./scripts/run-target-tiny-qemu.sh \
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)" \
 		"$(TARGET_TINY_RESULT)"
 

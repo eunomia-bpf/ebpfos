@@ -25,7 +25,7 @@ test -f "$KERNEL/Makefile"
 test -f "$FRAGMENT"
 test -x "$BUSYBOX"
 test ! -L "$OUT"
-mkdir -p "$OUT" "$(dirname -- "$INITRAMFS")" "$STAGE/bin" "$STAGE/proc" "$STAGE/sys"
+mkdir -p "$OUT" "$(dirname -- "$INITRAMFS")" "$STAGE/bin" "$STAGE/proc" "$STAGE/sys" "$STAGE/dev"
 if [ -n "${TARGET_TINY_SOURCE_OBJECT:-}" ] ||
 	[ -n "${TARGET_TINY_SOURCE_RUNNER:-}" ]; then
 	test -s "${TARGET_TINY_SOURCE_OBJECT:?}"
@@ -33,6 +33,17 @@ if [ -n "${TARGET_TINY_SOURCE_OBJECT:-}" ] ||
 	mkdir -p "$STAGE/opt/target"
 	cp "$TARGET_TINY_SOURCE_OBJECT" "$STAGE/opt/target/source-component.bpf.o"
 	cp "$TARGET_TINY_SOURCE_RUNNER" "$STAGE/bin/ebpfos-target-source-test"
+fi
+if [ -n "${TARGET_TINY_RUNTIME_IMAGE:-}" ] ||
+	[ -n "${TARGET_TINY_RUNTIME_RUNNER:-}" ]; then
+	test -d "${TARGET_TINY_RUNTIME_IMAGE:?}"
+	test -x "${TARGET_TINY_RUNTIME_RUNNER:?}"
+	mkdir -p "$STAGE/opt/target/runtime"
+	cp "$TARGET_TINY_RUNTIME_IMAGE/source-component.bpf.o" \
+		"$STAGE/opt/target/runtime/source-component.bpf.o"
+	cp "$TARGET_TINY_RUNTIME_IMAGE/runtime-root.json" \
+		"$STAGE/opt/target/runtime/runtime-root.json"
+	cp "$TARGET_TINY_RUNTIME_RUNNER" "$STAGE/bin/ebpfos-target-root-test"
 fi
 
 make -C "$KERNEL" O="$OUT" ARCH=x86_64 tinyconfig
@@ -43,6 +54,7 @@ make -C "$KERNEL" O="$OUT" ARCH=x86_64 olddefconfig
 for required in \
 	CONFIG_X86_64=y CONFIG_SMP=y CONFIG_KVM_GUEST=y \
 	CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y CONFIG_DEBUG_INFO_BTF=y \
+	CONFIG_EBPFOS_RUNTIME_ROOT=y \
 	CONFIG_BLK_DEV_INITRD=y CONFIG_BINFMT_SCRIPT=y \
 	CONFIG_SERIAL_8250_CONSOLE=y CONFIG_NET=y CONFIG_INET=y \
 	CONFIG_VIRTIO_PCI=y CONFIG_VIRTIO_CONSOLE=y; do
@@ -51,8 +63,9 @@ for required in \
 		exit 2
 	}
 done
-if grep -qx 'CONFIG_EBPFOS=y' "$OUT/.config"; then
-	echo "native eBPFOS substrate must not enter the target tiny closure" >&2
+if grep -qx 'CONFIG_EBPFOS=y' "$OUT/.config" ||
+	! grep -qx 'CONFIG_EBPFOS_RUNTIME_ROOT=y' "$OUT/.config"; then
+	echo "target must contain only the minimal runtime-root substrate" >&2
 	exit 2
 fi
 

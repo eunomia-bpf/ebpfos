@@ -42,6 +42,7 @@ native_boot=DIAGNOSTIC_ONLY
 role_closure=NOT_CLAIMED
 handoff=NOT_PERFORMED
 source_runtime_expected=${TARGET_TINY_EXPECT_SOURCE:-0}
+runtime_root_expected=${TARGET_TINY_EXPECT_RUNTIME_ROOT:-0}
 EOF
 
 set +e
@@ -57,6 +58,8 @@ if [ "$code" -ne 0 ] ||
 	! grep -Fq 'EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED' "$RESULT_DIR/stdout.log" ||
 	{ [ "${TARGET_TINY_EXPECT_SOURCE:-0}" = 1 ] &&
 	  ! grep -Fq 'EBPFOS_TARGET_SOURCE_RUNTIME_PASS' "$RESULT_DIR/stdout.log"; } ||
+	{ [ "${TARGET_TINY_EXPECT_RUNTIME_ROOT:-0}" = 1 ] &&
+	  ! grep -Fq 'EBPFOS_TARGET_RUNTIME_ROOT_PASS' "$RESULT_DIR/stdout.log"; } ||
 	grep -Eq 'WARNING:|BUG:|Oops:|not ok' "$RESULT_DIR/stdout.log"; then
 	printf 'status=failed exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
 	exit 1

@@ -3,6 +3,13 @@
 # Native target-kernel boot diagnostic only; this is not an eBPFOS runtime.
 /bin/busybox mount -t proc proc /proc 2>/dev/null || true
 /bin/busybox mount -t sysfs sysfs /sys 2>/dev/null || true
+/bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+if [ -x /bin/ebpfos-target-root-test ]; then
+	if ! /bin/ebpfos-target-root-test; then
+		echo "EBPFOS_TARGET_RUNTIME_ROOT_FAIL"
+		exec /bin/busybox poweroff -f
+	fi
+fi
 if [ -x /bin/ebpfos-target-source-test ]; then
 	if ! /bin/ebpfos-target-source-test; then
 		echo "EBPFOS_TARGET_SOURCE_RUNTIME_FAIL"
