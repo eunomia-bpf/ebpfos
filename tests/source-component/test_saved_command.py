@@ -18,10 +18,10 @@ SOURCE_COMPONENT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(SOURCE_COMPONENT)
 
 
-def command_text(source: pathlib.Path, extra: str) -> str:
+def command_text(source: pathlib.Path, extra: str, postprocess: str = "") -> str:
     return (
         "savedcmd_fixture.o := gcc -nostdinc -D__KERNEL__ -std=gnu11 "
-        f"-O2 -m64 {extra} -c -o fixture.o {source}\n\n"
+        f"-O2 -m64 {extra} -c -o fixture.o {source}{postprocess}\n\n"
         f"source_fixture.o := {source}\n"
     )
 
@@ -33,7 +33,9 @@ def main() -> int:
         command = kernel_out / ".fixture.o.cmd"
         source.write_text("unsigned int fixture(unsigned int v) { return v; }\n",
                           encoding="ascii")
-        saved = command_text(source, "-mrecord-mcount -mfentry -pg")
+        saved = command_text(
+            source, "-mrecord-mcount -mfentry -pg",
+            " ; ./tools/objtool/objtool --hacks=jump_label fixture.o")
         command.write_text(saved, encoding="ascii")
         flags, context = SOURCE_COMPONENT.parse_saved_command(command, source,
                                                                kernel_out)
@@ -43,6 +45,8 @@ def main() -> int:
         ignored = {item["flag"]: item["reason"] for item in context["ignored"]}
         assert all(ignored[flag] == "native-codegen-or-diagnostic"
                    for flag in ("-mrecord-mcount", "-mfentry", "-pg"))
+        assert len(context["postprocess"]) == 1
+        assert context["postprocess"][0]["tool"] == "objtool"
         assert context["saved_command_sha256"] == SOURCE_COMPONENT.sha256_bytes(
             saved.split(":=", 1)[1].splitlines()[0].strip().encode("utf-8"))
 
@@ -54,7 +58,7 @@ def main() -> int:
             assert "unclassified Kbuild compiler flag" in str(exc)
         else:
             raise AssertionError("unknown Kbuild instrumentation flag was accepted")
-    print("SOURCE_COMPONENT_SAVED_COMMAND_PASS instrumentation=3 "
+    print("SOURCE_COMPONENT_SAVED_COMMAND_PASS instrumentation=3 postprocess=objtool "
           "semantic_flags=PRESERVED unknown=REJECTED")
     return 0
 

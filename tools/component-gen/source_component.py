@@ -224,6 +224,22 @@ def parse_saved_command(path: pathlib.Path, source: pathlib.Path,
         arguments = shlex.split(saved[0], posix=True)
     except ValueError as exc:
         raise SourceComponentError("malformed saved Kbuild command") from exc
+    postprocess: list[dict[str, str]] = []
+    separators = [index for index, value in enumerate(arguments) if value == ";"]
+    if separators:
+        if len(separators) != 1:
+            fail("saved Kbuild command has multiple postprocess stages")
+        split = separators[0]
+        trailing = arguments[split + 1:]
+        if (len(trailing) < 2
+                or pathlib.Path(trailing[0]).name != "objtool"):
+            fail("unclassified Kbuild command postprocess stage")
+        postprocess.append({
+            "tool": "objtool",
+            "command_sha256": sha256_bytes(
+                "\0".join(trailing).encode("utf-8")),
+        })
+        arguments = arguments[:split]
     recorded_source = pathlib.Path(sources[0])
     if not recorded_source.is_absolute():
         recorded_source = kernel_out / recorded_source
@@ -246,14 +262,16 @@ def parse_saved_command(path: pathlib.Path, source: pathlib.Path,
     known_codegen_prefixes = (
         "-fno-PIE", "-fno-common", "-fcf-protection=", "-fno-jump-tables",
         "-falign-", "-fno-asynchronous-unwind-tables", "-fpatchable-function-entry=",
-        "-fstack-protector", "-ftrivial-auto-var-init=", "-fno-stack-clash-protection",
+        "-fstack-protector", "-fno-stack-protector", "-ftrivial-auto-var-init=",
+        "-fno-stack-clash-protection",
         "-fconserve-stack", "-fstrict-flex-arrays=", "-fno-stack-check",
-        "-fno-allow-store-data-races",
+        "-fno-allow-store-data-races", "-fomit-frame-pointer",
         "-mindirect-", "-mfunction-return=", "-mno-", "-mpreferred-",
         "-mskip-", "-march=", "-mtune=", "-mcmodel=", "-mstack-",
         "-mrecord-mcount", "-mfentry", "-pg",
         "-W", "-g", "-Wp,-MMD,",
     )
+    output_argument: pathlib.Path | None = None
     index = 1
     while index < len(arguments) - 1:
         current = arguments[index]
@@ -272,11 +290,12 @@ def parse_saved_command(path: pathlib.Path, source: pathlib.Path,
             translated.append({"from": current, "to": "-D__x86_64__"})
         elif current.startswith("-fmacro-prefix-map="):
             compile_flags.append(current)
-        elif current in {"-O2", "-c"}:
+        elif current == "-c" or re.fullmatch(r"-O(?:[0-3]|s|g|z)", current):
             ignored.append({"flag": current, "reason": "compiler-owned-output-mode"})
         elif current == "-o":
             if index + 1 >= len(arguments) - 1:
                 fail("truncated Kbuild -o")
+            output_argument = pathlib.Path(arguments[index + 1])
             ignored.append({"flag": current + " " + arguments[index + 1],
                             "reason": "compiler-owned-output-path"})
             index += 2
@@ -286,12 +305,23 @@ def parse_saved_command(path: pathlib.Path, source: pathlib.Path,
         else:
             fail(f"unclassified Kbuild compiler flag: {current}")
         index += 1
+    if postprocess:
+        postprocess_output = pathlib.Path(trailing[-1])
+        if output_argument is None:
+            fail("objtool postprocess lacks compiler output binding")
+        if not output_argument.is_absolute():
+            output_argument = kernel_out / output_argument
+        if not postprocess_output.is_absolute():
+            postprocess_output = kernel_out / postprocess_output
+        if postprocess_output.resolve() != output_argument.resolve():
+            fail("objtool postprocess object does not match compiler output")
     compile_flags.extend(("-D__DISABLE_EXPORTS", "-D__TARGET_ARCH_x86"))
     return compile_flags, {
         "saved_command_sha256": sha256_bytes(saved[0].encode("utf-8")),
         "compiler": arguments[0],
         "translated": translated,
         "ignored": ignored,
+        "postprocess": postprocess,
         "compile_flags": compile_flags,
     }
 
@@ -570,8 +600,18 @@ def inventory_identity(path: pathlib.Path, vmlinux: pathlib.Path) -> dict[str, s
         if isinstance(inputs, list) else []
     actual_vmlinux = sha256_file(vmlinux)
     actual_entities = sha256_file(path)
-    if (manifest.get("artifact_kind") != "ebpfos-whole-image-inventory"
-            or manifest.get("format_version") != 3
+    inventory_kind = manifest.get("artifact_kind")
+    valid_inventory = (
+        inventory_kind == "ebpfos-whole-image-inventory"
+        and manifest.get("format_version") == 3
+    ) or (
+        inventory_kind == "ebpfos-target-source-inventory"
+        and manifest.get("format_version") == 1
+        and manifest.get("scope") == "selected-exact-kbuild-translation-units"
+        and manifest.get("publication_ready") is False
+        and manifest.get("classification_complete") is False
+    )
+    if (not valid_inventory
             or not isinstance(artifact, dict)
             or artifact.get("file") != "entities.ndjson"
             or artifact.get("sha256") != actual_entities
@@ -581,7 +621,8 @@ def inventory_identity(path: pathlib.Path, vmlinux: pathlib.Path) -> dict[str, s
         fail("whole-image inventory and Kbuild vmlinux identity mismatch")
     return {"vmlinux_sha256": actual_vmlinux,
             "entities_sha256": actual_entities,
-            "manifest_sha256": sha256_file(manifest_path)}
+            "manifest_sha256": sha256_file(manifest_path),
+            "inventory_kind": inventory_kind}
 
 
 def inventory_bindings(path: pathlib.Path, functions: Sequence[Mapping[str, Any]],

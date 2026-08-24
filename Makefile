@@ -7,6 +7,7 @@ BPF_OUT := $(ROOT)/.build/bpf-native
 TARGET_TINY_OUT ?= $(ROOT)/.build/kernel-x86_64-target-tiny
 TARGET_TINY_INITRAMFS ?= $(ROOT)/.build/target-tiny/initramfs.cpio.gz
 TARGET_TINY_RESULT ?= $(ROOT)/results/target-tiny-$(shell date -u +%Y%m%dT%H%M%SZ)
+TARGET_TINY_COMPONENT_OUT ?= $(ROOT)/.build/target-tiny/components
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
@@ -21,7 +22,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -53,6 +54,11 @@ target-tiny-image: check-submodule
 target-tiny-kvm: target-tiny-image
 	@./scripts/run-target-tiny-qemu.sh "$(TARGET_TINY_OUT)" \
 		"$(TARGET_TINY_INITRAMFS)" "$(TARGET_TINY_RESULT)"
+
+target-tiny-components: check-submodule
+	@./scripts/build-target-tiny-components.sh "$(KERNEL)" \
+		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_COMPONENT_OUT)" \
+		"$(ROOT)/contracts/source-first/linux-lib-bcd.json"
 
 koperation-check:
 	@python3 kernel/scripts/ebpfos-koperation-gen-test.py \
