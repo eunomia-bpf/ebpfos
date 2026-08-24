@@ -39,8 +39,10 @@ if [ -n "${TARGET_TINY_RUNTIME_IMAGE:-}" ] ||
 	test -d "${TARGET_TINY_RUNTIME_IMAGE:?}"
 	test -x "${TARGET_TINY_RUNTIME_RUNNER:?}"
 	mkdir -p "$STAGE/opt/target/runtime"
-	cp "$TARGET_TINY_RUNTIME_IMAGE/source-component.bpf.o" \
-		"$STAGE/opt/target/runtime/source-component.bpf.o"
+	cp "$TARGET_TINY_RUNTIME_IMAGE/source-component-a.bpf.o" \
+		"$STAGE/opt/target/runtime/source-component-a.bpf.o"
+	cp "$TARGET_TINY_RUNTIME_IMAGE/source-component-b.bpf.o" \
+		"$STAGE/opt/target/runtime/source-component-b.bpf.o"
 	cp "$TARGET_TINY_RUNTIME_IMAGE/runtime-root.json" \
 		"$STAGE/opt/target/runtime/runtime-root.json"
 	cp "$TARGET_TINY_RUNTIME_RUNNER" "$STAGE/bin/ebpfos-target-root-test"

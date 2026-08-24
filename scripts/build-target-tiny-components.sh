@@ -23,6 +23,7 @@ INVENTORY_TOOL="$ROOT/tools/component-gen/target_source_inventory.py"
 COMPILER="$ROOT/tools/component-gen/source_component.py"
 EFFECTS="$ROOT/tools/component-gen/source-effect-registry.json"
 DONOR="$ROOT/tools/component-gen/koperation-donor.json"
+CODEGEN_PROFILE=${SOURCE_COMPONENT_CODEGEN_PROFILE:-portable-v1}
 STAGE=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-target-components.XXXXXX")
 trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
 
@@ -47,13 +48,13 @@ for spec in "$@"; do
 		--inventory "$STAGE/inventory/entities.ndjson" \
 		--effect-registry "$EFFECTS" --donor-manifest "$DONOR" \
 		--output "$package" --clang "$CLANG" --llvm-link "$LLVM_LINK" \
-		--bpftool "$BPFTOOL"
+		--bpftool "$BPFTOOL" --codegen-profile "$CODEGEN_PROFILE"
 	python3 "$COMPILER" verify --root "$ROOT" --kernel "$KERNEL" \
 		--kernel-out "$KERNEL_OUT" --spec "$spec" \
 		--inventory "$STAGE/inventory/entities.ndjson" \
 		--effect-registry "$EFFECTS" --donor-manifest "$DONOR" \
 		--output "$package" --clang "$CLANG" --llvm-link "$LLVM_LINK" \
-		--bpftool "$BPFTOOL"
+		--bpftool "$BPFTOOL" --codegen-profile "$CODEGEN_PROFILE"
 	components=$((components + 1))
 done
 
@@ -65,4 +66,4 @@ fi
 mkdir -p "$(dirname -- "$OUTPUT")"
 mv "$STAGE" "$OUTPUT"
 trap - EXIT HUP INT TERM
-printf '%s\n' "EBPFOS_TARGET_SOURCE_COMPONENTS_PASS components=$components unknown=0 native_fallback=0 whole_target_claim=NOT_MADE output=$OUTPUT"
+printf '%s\n' "EBPFOS_TARGET_SOURCE_COMPONENTS_PASS components=$components codegen_profile=$CODEGEN_PROFILE unknown=0 native_fallback=0 whole_target_claim=NOT_MADE output=$OUTPUT"

@@ -45,6 +45,20 @@ LLVM_DEFINE_ATTRIBUTE_RE = re.compile(
     r"^define\s+.*?@(?P<name>[A-Za-z_.$][\w.$]*)\(.*\).*?#(?P<group>\d+)(?:\s|$)"
 )
 SHA_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+CODEGEN_PROFILES = {
+    "portable-v1": {
+        "id": "portable-v1",
+        "target": "bpf",
+        "clang_flags": [],
+        "semantics": "canonical-bpf-v1",
+    },
+    "alu32-v3": {
+        "id": "alu32-v3",
+        "target": "bpf",
+        "clang_flags": ["-mcpu=v3"],
+        "semantics": "canonical-bpf-v1",
+    },
+}
 
 
 class SourceComponentError(ValueError):
@@ -749,12 +763,14 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
     clang = tool(args.clang)
     llvm_link = tool(args.llvm_link)
     bpftool = tool(args.bpftool)
+    codegen_profile = CODEGEN_PROFILES[args.codegen_profile]
+    codegen_flags = list(codegen_profile["clang_flags"])
     flags, command_context = parse_saved_command(command, source, kernel_out)
     stage = pathlib.Path(tempfile.mkdtemp(prefix=".source-component-", dir=output.parent))
     try:
         source_ir = stage / "source.ll"
         depfile = stage / "source.d"
-        common = [str(clang), "-target", "bpf", "-O2", "-g",
+        common = [str(clang), "-target", "bpf", "-O2", "-g", *codegen_flags,
                   *flags, "-ffile-prefix-map=" + str(root) + "=/ebpfos",
                   "-ffile-prefix-map=" + str(stage) + "=/ebpfos-source-stage"]
         run([*common, "-S", "-emit-llvm", "-MMD", "-MF", str(depfile),
@@ -833,7 +849,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         wrapper_ir = stage / "wrapper.ll"
         wrapper_abi_flags = [flag for flag in flags
                              if flag in {"-fshort-wchar", "-funsigned-char"}]
-        run([str(clang), "-target", "bpf", "-O2", "-g",
+        run([str(clang), "-target", "bpf", "-O2", "-g", *codegen_flags,
              *wrapper_abi_flags,
              "-fdebug-compilation-dir=/ebpfos-source-stage",
              "-S", "-emit-llvm", wrapper.name, "-o", wrapper_ir.name],
@@ -847,7 +863,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             encoding="utf-8",
         )
         object_path = stage / "source-component.bpf.o"
-        run([str(clang), "-target", "bpf", "-O2", "-g",
+        run([str(clang), "-target", "bpf", "-O2", "-g", *codegen_flags,
              "-c", str(provider_ir), "-o", str(object_path)], stage,
             "canonical BPF ELF build")
         parsed = elf_audit.parse_elf(object_path)
@@ -1007,6 +1023,10 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
                 "effect_registry_sha256": sha256_file(effect_path),
                 "koperation_donor_sha256": sha256_file(donor_path),
                 "koperation_donor_commit": donor["commit"],
+                "codegen_profile": {
+                    **codegen_profile,
+                    "binding_sha256": sha256_bytes(canonical(codegen_profile)),
+                },
                 "kernel_out": str(kernel_out.relative_to(root)),
                 "kernel_vmlinux_sha256": identity["vmlinux_sha256"],
                 "whole_image_entities_sha256": identity["entities_sha256"],
@@ -1085,6 +1105,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--clang", default="clang")
     parser.add_argument("--llvm-link", default="llvm-link")
     parser.add_argument("--bpftool", default="bpftool")
+    parser.add_argument("--codegen-profile", choices=tuple(CODEGEN_PROFILES),
+                        default="portable-v1")
     return parser.parse_args(argv)
 
 
@@ -1097,12 +1119,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     print("SOURCE_COMPONENT_%s_PASS component=%s functions=%d exports=%d imports=%d "
           "koperation_obligations=%d unknown=%d kernel_vmlinux=%s inventory=%s "
-          "native_fallback=0 whole_kernel_claim=NOT_MADE" %
+          "codegen_profile=%s native_fallback=0 whole_kernel_claim=NOT_MADE" %
           (args.command.upper(), result["component_id"], result["counts"]["functions"],
            result["counts"]["exports"], result["counts"]["imports"],
            result["counts"]["koperation_obligations"], result["counts"]["unknown"],
            result["inputs"]["kernel_vmlinux_sha256"],
-           result["inputs"]["whole_image_manifest_sha256"]))
+           result["inputs"]["whole_image_manifest_sha256"],
+           result["inputs"]["codegen_profile"]["id"]))
     return 0
 
 

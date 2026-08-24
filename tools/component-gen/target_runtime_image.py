@@ -33,6 +33,10 @@ def sha256(path: pathlib.Path) -> str:
     return "sha256:" + digest.hexdigest()
 
 
+def sha256_bytes(value: bytes) -> str:
+    return "sha256:" + hashlib.sha256(value).hexdigest()
+
+
 def load(path: pathlib.Path) -> dict:
     try:
         value = json.loads(path.read_bytes())
@@ -90,12 +94,11 @@ def elf_text_sizes(path: pathlib.Path) -> tuple[int, int]:
     return text_sizes[0], executable_size
 
 
-def build(package: pathlib.Path, runtime_object: pathlib.Path,
-          output: pathlib.Path) -> dict:
+def source_package(package: pathlib.Path) -> dict:
     manifest_path = package / "source-component.manifest.json"
     contract_path = package / "contract.json"
     component_object = package / "source-component.bpf.o"
-    for path in (manifest_path, contract_path, component_object, runtime_object):
+    for path in (manifest_path, contract_path, component_object):
         if not path.is_file() or path.is_symlink():
             fail(f"input must be a regular non-symlink file: {path}")
     manifest = load(manifest_path)
@@ -108,30 +111,84 @@ def build(package: pathlib.Path, runtime_object: pathlib.Path,
         fail("source component package identity mismatch")
     dispatch = contract.get("dispatch")
     call = dispatch.get("component_call") if isinstance(dispatch, dict) else None
+    profile = manifest.get("inputs", {}).get("codegen_profile") \
+        if isinstance(manifest.get("inputs"), dict) else None
+    if isinstance(profile, dict):
+        profile_identity = {key: profile.get(key) for key in
+                            ("id", "target", "clang_flags", "semantics")}
+    else:
+        profile_identity = None
     if (contract.get("implementation") != "canonical-bpf" or
             not isinstance(call, dict) or
             call.get("publication") != "executor-root-generated-binding-required" or
             not isinstance(call.get("section"), str) or not call["section"].startswith("syscall/") or
-            not isinstance(call.get("interface_sha256"), str)):
+            not isinstance(call.get("interface_sha256"), str) or
+            not isinstance(profile_identity, dict) or
+            not isinstance(profile_identity["id"], str) or not profile_identity["id"] or
+            profile_identity["target"] != "bpf" or
+            profile_identity["semantics"] != "canonical-bpf-v1" or
+            not isinstance(profile_identity["clang_flags"], list) or
+            not all(isinstance(flag, str) and flag for flag in
+                    profile_identity["clang_flags"]) or
+            profile.get("binding_sha256") != sha256_bytes(canonical(profile_identity))):
         fail("component does not expose a generated syscall call interface")
-    text_size, executable_size = elf_text_sizes(runtime_object)
     component_id = manifest.get("component_id")
     if not isinstance(component_id, str) or not component_id:
         fail("component identity is absent")
+    return {"package": package, "manifest": manifest, "contract": contract,
+            "call": call, "component_id": component_id,
+            "object": component_object, "object_sha256": sha256(component_object),
+            "profile": profile_identity,
+            "profile_sha256": profile["binding_sha256"]}
+
+
+def build(package_a: pathlib.Path, package_b: pathlib.Path,
+          runtime_object: pathlib.Path, output: pathlib.Path) -> dict:
+    if not runtime_object.is_file() or runtime_object.is_symlink():
+        fail(f"input must be a regular non-symlink file: {runtime_object}")
+    variant_a = source_package(package_a)
+    variant_b = source_package(package_b)
+    identity_inputs = ("source_sha256", "command_sha256", "config_sha256",
+                       "spec_sha256", "kernel_vmlinux_sha256")
+    if (variant_a["component_id"] != variant_b["component_id"] or
+            variant_a["call"]["interface_sha256"] !=
+            variant_b["call"]["interface_sha256"] or
+            variant_a["call"]["section"] != variant_b["call"]["section"] or
+            any(variant_a["manifest"]["inputs"].get(key) !=
+                variant_b["manifest"]["inputs"].get(key)
+                for key in identity_inputs) or
+            variant_a["contract"].get("exports") !=
+            variant_b["contract"].get("exports") or
+            variant_a["contract"].get("state_schema") !=
+            variant_b["contract"].get("state_schema")):
+        fail("codegen variants do not share one exact source/interface identity")
+    if (variant_a["profile_sha256"] == variant_b["profile_sha256"] or
+            variant_a["object_sha256"] == variant_b["object_sha256"]):
+        fail("codegen variants are not distinct canonical BPF images")
+    text_size, executable_size = elf_text_sizes(runtime_object)
+    component_id = variant_a["component_id"]
+    call = variant_a["call"]
     slot_id = stable_u64("ebpfos-target-runtime-slot-v1", component_id,
                          call["interface_sha256"])
-    component_sha = sha256(component_object)
     runtime_sha = sha256(runtime_object)
+    variants = []
+    for label, variant in (("A", variant_a), ("B", variant_b)):
+        variants.append({
+            "label": label,
+            "object": f"source-component-{label.lower()}.bpf.o",
+            "object_sha256": variant["object_sha256"],
+            "codegen_profile": variant["profile"],
+            "codegen_profile_sha256": variant["profile_sha256"],
+        })
     record = {
         "artifact_kind": "ebpfos-target-runtime-image",
         "format_version": 1,
         "component": {
             "id": component_id,
             "implementation": "canonical-bpf",
-            "object": "source-component.bpf.o",
-            "object_sha256": component_sha,
             "call_section": call["section"],
             "interface_sha256": call["interface_sha256"],
+            "variants": variants,
         },
         "root_table": {
             "format": "immutable-rcu-slot-bundle-v1",
@@ -139,6 +196,14 @@ def build(package: pathlib.Path, runtime_object: pathlib.Path,
                        "component": component_id,
                        "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}],
             "publication": "expected-epoch-rcu-pointer-swap",
+        },
+        "replacement": {
+            "slot_id": f"0x{slot_id:016x}",
+            "epoch_1": "A",
+            "epoch_2": "B",
+            "same_source_and_interface": True,
+            "semantic_basis": "same-source-same-interface-two-codegen-profiles",
+            "runtime_vectors_checked": 8,
         },
         "native_nucleus": {
             "objects": ["kernel/ebpfos/runtime_root.o"],
@@ -155,7 +220,8 @@ def build(package: pathlib.Path, runtime_object: pathlib.Path,
     }
     stage = pathlib.Path(tempfile.mkdtemp(prefix=".target-runtime-", dir=output.parent))
     try:
-        shutil.copyfile(component_object, stage / "source-component.bpf.o")
+        shutil.copyfile(variant_a["object"], stage / "source-component-a.bpf.o")
+        shutil.copyfile(variant_b["object"], stage / "source-component-b.bpf.o")
         (stage / "runtime-root.json").write_bytes(canonical(record))
         header = "\n".join((
             "/* Deterministically generated by target_runtime_image.py. */",
@@ -164,14 +230,20 @@ def build(package: pathlib.Path, runtime_object: pathlib.Path,
             f'#define EBPFOS_TARGET_RUNTIME_COMPONENT_ID "{component_id}"',
             f'#define EBPFOS_TARGET_RUNTIME_CALL_SECTION "{call["section"]}"',
             f"#define EBPFOS_TARGET_RUNTIME_SLOT_ID 0x{slot_id:016x}ULL",
-            f'#define EBPFOS_TARGET_RUNTIME_IMAGE_SHA256 "{component_sha}"',
+            f'#define EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256 "{variant_a["object_sha256"]}"',
+            f'#define EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256 "{variant_b["object_sha256"]}"',
+            f'#define EBPFOS_TARGET_RUNTIME_PROFILE_A "{variant_a["profile"]["id"]}"',
+            f'#define EBPFOS_TARGET_RUNTIME_PROFILE_B "{variant_b["profile"]["id"]}"',
             f'#define EBPFOS_TARGET_RUNTIME_INTERFACE_SHA256 "{call["interface_sha256"]}"',
             f'#define EBPFOS_TARGET_RUNTIME_NUCLEUS_OBJECT_SHA256 "{runtime_sha}"',
             f"#define EBPFOS_TARGET_RUNTIME_NUCLEUS_TEXT_BYTES {text_size}U",
             f"#define EBPFOS_TARGET_RUNTIME_NUCLEUS_BYTES {executable_size}U",
             "#define EBPFOS_TARGET_RUNTIME_NUCLEUS_OBJECTS 1U",
-            "static const unsigned char ebpfos_target_runtime_image_digest[32] = {",
-            f"    {digest_initializer(component_sha)}",
+            "static const unsigned char ebpfos_target_runtime_image_a_digest[32] = {",
+            f"    {digest_initializer(variant_a['object_sha256'])}",
+            "};",
+            "static const unsigned char ebpfos_target_runtime_image_b_digest[32] = {",
+            f"    {digest_initializer(variant_b['object_sha256'])}",
             "};",
             "#endif",
             "",
@@ -188,18 +260,20 @@ def build(package: pathlib.Path, runtime_object: pathlib.Path,
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--package", required=True)
+    parser.add_argument("--package-a", required=True)
+    parser.add_argument("--package-b", required=True)
     parser.add_argument("--runtime-object", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
-        record = build(pathlib.Path(args.package).resolve(),
+        record = build(pathlib.Path(args.package_a).resolve(),
+                       pathlib.Path(args.package_b).resolve(),
                        pathlib.Path(args.runtime_object).resolve(),
                        pathlib.Path(args.output).resolve())
     except ImageError as error:
         print(f"target-runtime-image: {error}", file=sys.stderr)
         return 2
-    print("EBPFOS_TARGET_RUNTIME_IMAGE_PASS slots=%d canonical_bpf=1 "
+    print("EBPFOS_TARGET_RUNTIME_IMAGE_PASS slots=%d variants=2 canonical_bpf=1 "
           "native_nucleus_objects=1 native_nucleus_bytes=%d "
           "image_digest_binding=loader-asserted" %
           (len(record["root_table"]["slots"]),

@@ -8,6 +8,7 @@ TARGET_TINY_OUT ?= $(ROOT)/.build/kernel-x86_64-target-tiny
 TARGET_TINY_INITRAMFS ?= $(ROOT)/.build/target-tiny/initramfs.cpio.gz
 TARGET_TINY_RESULT ?= $(ROOT)/results/target-tiny-$(shell date -u +%Y%m%dT%H%M%SZ)
 TARGET_TINY_COMPONENT_OUT ?= $(ROOT)/.build/target-tiny/components
+TARGET_TINY_COMPONENT_ALT_OUT ?= $(ROOT)/.build/target-tiny/components-alu32-v3
 TARGET_TINY_SOURCE_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-source-test
 TARGET_TINY_RUNTIME_IMAGE_OUT ?= $(ROOT)/.build/target-tiny/runtime-image
 TARGET_TINY_RUNTIME_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-root-test
@@ -78,8 +79,13 @@ target-tiny-source-kvm: target-tiny-source-image
 		"$(TARGET_TINY_RESULT)"
 
 target-tiny-runtime-image: target-tiny-components
+	@SOURCE_COMPONENT_CODEGEN_PROFILE=alu32-v3 \
+		./scripts/build-target-tiny-components.sh "$(KERNEL)" \
+		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_COMPONENT_ALT_OUT)" \
+		"$(ROOT)/contracts/source-first/linux-lib-bcd.json"
 	@./scripts/build-target-runtime-image.sh \
 		"$(TARGET_TINY_COMPONENT_OUT)/packages/linux.lib.bcd" \
+		"$(TARGET_TINY_COMPONENT_ALT_OUT)/packages/linux.lib.bcd" \
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_RUNTIME_IMAGE_OUT)" \
 		"$(TARGET_TINY_RUNTIME_RUNNER_OUT)"
 	@TARGET_TINY_RUNTIME_IMAGE="$(TARGET_TINY_RUNTIME_IMAGE_OUT)" \
