@@ -293,8 +293,12 @@ def provider_wrapper(function: Mapping[str, Any], method: int,
 
 
 def caller_source(caller: Mapping[str, Any], caller_method: int,
-                  provider_method: int, role_type: int, object_id: int) -> str:
+                  provider_method: int, role_type: int,
+                  object_id: int | None) -> str:
     input_bytes = len(caller["argument_types"]) * 8
+    object_expression = (f"0x{object_id:016x}ULL" if object_id is not None
+                         else "frame->object_id")
+    object_guard = "" if object_id is not None else " || !frame->object_id"
     return f"""/* Generated from a verified scalar tail-import edge. */
 #define SEC(name) __attribute__((section(name), used))
 #define __uint(name, value) int (*name)[value]
@@ -323,9 +327,9 @@ int {CALLER_SYMBOL}(struct frame *frame)
  struct portal call = {{}}; const struct import_manifest *manifest; u32 key = 0; int error;
  manifest = map_lookup(&{IMPORT_MAP}, &key);
  if (!manifest || manifest->version != 1U) return -71;
- if (frame->version != 1U || frame->flags || frame->method_id != {caller_method}U ||
+ if (frame->version != 1U || frame->flags || frame->method_id != {caller_method}U{object_guard} ||
      frame->input_size != {input_bytes}U || frame->output_capacity < 8U) return -22;
- call.version = 1U; call.object_id = 0x{object_id:016x}ULL;
+ call.version = 1U; call.object_id = {object_expression};
  call.role_type = 0x{role_type:016x}ULL; call.context_size = sizeof(call.context);
  call.method_id = {provider_method}U; call.context.version = 1U;
  call.context.method_id = {provider_method}U; call.context.object_id = call.object_id;

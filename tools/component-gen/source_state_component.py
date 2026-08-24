@@ -28,10 +28,13 @@ import source_component
 import source_component_graph
 
 
-FORMAT_VERSION = 1
+INPUT_FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 PROGRAM_SECTION = "syscall/ebpfos_source_state_read"
 PROGRAM_SYMBOL = "ebpfos_source_state_read"
 MAP_SYMBOL = "ebpfos_source_state_arena"
+CALLER_SECTION = source_component_graph.CALLER_SECTION
+CALLER_SYMBOL = source_component_graph.CALLER_SYMBOL
 LLVM_ARRAY_RE = re.compile(
     r"^@(?P<name>[A-Za-z_.$][\w.$]*)\s*=\s*(?P<prefix>.*?)"
     r"\bconstant\s+\[(?P<count>[1-9][0-9]*) x i(?P<bits>8|16|32|64)\]\s+"
@@ -58,7 +61,7 @@ def validate_spec(value: Mapping[str, Any]) -> None:
                        "runtime_vectors", "state_export", "translation_unit"},
                "source state spec")
     if (value["artifact_kind"] != "ebpfos-source-state-component-input" or
-            value["format_version"] != FORMAT_VERSION or
+            value["format_version"] != INPUT_FORMAT_VERSION or
             not isinstance(value["component_id"], str) or
             not value["component_id"]):
         fail("source state spec envelope is invalid")
@@ -235,6 +238,14 @@ char LICENSE[] SEC("license") = "GPL";
 """
 
 
+def caller_interface(component_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    function = {
+        "name": "read_index", "return_type": "i64", "argument_types": ["i64"],
+    }
+    function["dispatch_slot"] = source_component.dispatch_slot(component_id, function)
+    return function, source_component.call_interface(component_id, [function])
+
+
 def audit_program(path: pathlib.Path, bpftool: pathlib.Path,
                   root: pathlib.Path, state: Mapping[str, Any]) -> dict[str, Any]:
     provider = {
@@ -302,6 +313,9 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         if binding["entity_sha256"] != state["initializer_sha256"]:
             fail("source LLVM state bytes differ from exact whole-image entity")
         call = interface(spec["component_id"], state)
+        role_type = source_component_graph.graph_role(spec["component_id"], call)
+        caller_id = spec["component_id"] + ".generated-reader"
+        caller_function, caller_call = caller_interface(caller_id)
         generated = stage / "source-state.bpf.c"
         generated.write_text(provider_source(state, call["methods"][0]["method_id"]),
                              encoding="ascii")
@@ -310,6 +324,20 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
              "-fdebug-compilation-dir=/ebpfos-source-stage", "-c", generated.name,
              "-o", object_path.name], stage, "canonical source state BPF build")
         program = audit_program(object_path, bpftool, root, state)
+        generated_caller = stage / "caller.c"
+        generated_caller.write_text(source_component_graph.caller_source(
+            caller_function, caller_call["methods"][0]["method_id"],
+            call["methods"][0]["method_id"], role_type, None,
+        ), encoding="ascii")
+        caller_object = stage / "caller.bpf.o"
+        run([str(clang), "-target", "bpf", "-O2", "-g",
+             "-fdebug-compilation-dir=/ebpfos-source-stage", "-c",
+             generated_caller.name, "-o", caller_object.name], stage,
+            "generated source state portal caller build")
+        caller_program = source_component_graph.program_record(
+            caller_object, CALLER_SECTION,
+            {source_component_graph.IMPORT_MAP, source_component_graph.PORTAL_KFUNC},
+        )
         arena = state.pop("image")
         (stage / "state-arena.bin").write_bytes(arena)
         state_schema = {
@@ -337,7 +365,36 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             }], "format_version": 1, "implementation": "canonical-bpf",
             "imports": [], "state_schema": [state_schema],
         }
-        (stage / "contract.json").write_bytes(canonical(contract))
+        contract_bytes = canonical(contract)
+        (stage / "contract.json").write_bytes(contract_bytes)
+        import_binding = {
+            "capabilities": ["state.read"], "classification": "generated-import",
+            "contract_sha256": sha256_bytes(contract_bytes),
+            "effects": ["map.lookup", "state.read"],
+            "interface_sha256": call["interface_sha256"],
+            "method_id": call["methods"][0]["method_id"],
+            "provider_component_id": spec["component_id"],
+            "provider_type_id": call["provider_type_id"],
+            "role_type": role_type,
+            "runtime_schema_u64": call["runtime_schema_u64"],
+            "symbol": state["name"],
+        }
+        caller_contract = {
+            "artifact_kind": "ebpfos-generated-component-contract",
+            "authority": {"native_fallback": "forbidden"},
+            "capabilities": ["state.read"], "component_id": caller_id,
+            "dispatch": {"component_call": {**caller_call,
+                                                "program": CALLER_SYMBOL,
+                                                "section": CALLER_SECTION},
+                         "kind": "generated-synchronous-import-portal"},
+            "effects": ["map.lookup", "state.read"],
+            "exports": [{"method_id": caller_call["methods"][0]["method_id"],
+                           "name": caller_function["name"],
+                           "signature": caller_call["methods"][0]["signature"]}],
+            "format_version": 1, "implementation": "canonical-bpf",
+            "imports": [import_binding], "state_schema": [],
+        }
+        (stage / "caller.contract.json").write_bytes(canonical(caller_contract))
         classifications = [{
             "classification": "canonical-bpf", "entity_id": binding["entity_id"],
             "entity_sha256": binding["entity_sha256"], "global": state["name"],
@@ -357,6 +414,10 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             f'#define EBPFOS_SOURCE_STATE_OBJECT "source-state.bpf.o"',
             f'#define EBPFOS_SOURCE_STATE_SECTION "{PROGRAM_SECTION}"',
             f'#define EBPFOS_SOURCE_STATE_MAP_SYMBOL "{MAP_SYMBOL}"',
+            f'#define EBPFOS_SOURCE_STATE_CALLER_OBJECT "caller.bpf.o"',
+            f'#define EBPFOS_SOURCE_STATE_CALLER_SECTION "{CALLER_SECTION}"',
+            f"#define EBPFOS_SOURCE_STATE_CALLER_METHOD {caller_call['methods'][0]['method_id']}U",
+            f"#define EBPFOS_SOURCE_STATE_ROLE_TYPE 0x{role_type:016x}ULL",
             f"#define EBPFOS_SOURCE_STATE_METHOD {call['methods'][0]['method_id']}U",
             f"#define EBPFOS_SOURCE_STATE_ELEMENTS {state['elements']}U",
             f"#define EBPFOS_SOURCE_STATE_ELEMENT_BITS {state['element_bits']}U",
@@ -364,10 +425,12 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             f'#define EBPFOS_SOURCE_STATE_INTERFACE_SHA256 "{call["interface_sha256"]}"',
             f'#define EBPFOS_SOURCE_STATE_ELF_SHA256 "{program["elf_sha256"]}"',
             f'#define EBPFOS_SOURCE_STATE_LOAD_IMAGE_SHA256 "{program["load_image_sha256"]}"',
+            f'#define EBPFOS_SOURCE_STATE_CALLER_ELF_SHA256 "{caller_program["elf_sha256"]}"',
             "#endif", "",
         ))
         (stage / "source-state.generated.h").write_text(header, encoding="ascii")
-        artifact_names = ("classifications.ndjson", "contract.json", "source.native.ll",
+        artifact_names = ("caller.bpf.o", "caller.c", "caller.contract.json",
+                          "classifications.ndjson", "contract.json", "source.native.ll",
                           "source-state.bpf.c", "source-state.bpf.o", "state-arena.bin",
                           "source-state.generated.h")
         artifacts = {name: {"bytes": (stage / name).stat().st_size,
@@ -380,8 +443,10 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
                          "native_fallback": 0, "remaining_tu_entities_closed": False,
                          "roles_closed": 0, "whole_tu_claim": False,
                          "x86_instruction_lifter": "audit-only-not-used"},
-            "counts": {"canonical_bpf_programs": 1, "selected_globals": 1,
-                       "state_arenas": 1, "unknown": 0},
+            "caller": {"component_id": caller_id, "contract": caller_contract,
+                       "interface": caller_call, "program": caller_program},
+            "counts": {"canonical_bpf_programs": 2, "generated_imports": 1,
+                       "selected_globals": 1, "state_arenas": 1, "unknown": 0},
             "format_version": FORMAT_VERSION,
             "inputs": {"command": str(command.relative_to(kernel_out)),
                        "command_sha256": sha256_file(command),
@@ -392,9 +457,9 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
                        "spec_sha256": sha256_file(spec_path),
                        "whole_image_manifest_sha256":
                            identity["manifest_sha256"]},
-            "interface": call, "kbuild_context": context,
+            "import": import_binding, "interface": call, "kbuild_context": context,
             "program": program, "runtime_vectors": spec["runtime_vectors"],
-            "state_schema": state_schema,
+            "role_type": role_type, "state_schema": state_schema,
         }
         (stage / "source-state.manifest.json").write_bytes(canonical(manifest))
         if output.exists():

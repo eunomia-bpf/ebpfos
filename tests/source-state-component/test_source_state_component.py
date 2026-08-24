@@ -161,9 +161,9 @@ def main() -> int:
     manifest = json.loads((package / "source-state.manifest.json").read_text())
     contract = json.loads((package / "contract.json").read_text())
     assert manifest["component_id"] == "linux.lib.bitrev.state"
-    assert manifest["counts"] == {"canonical_bpf_programs": 1,
-                                   "selected_globals": 1, "state_arenas": 1,
-                                   "unknown": 0}
+    assert manifest["counts"] == {"canonical_bpf_programs": 2,
+                                   "generated_imports": 1, "selected_globals": 1,
+                                   "state_arenas": 1, "unknown": 0}
     assert manifest["state_schema"]["element_bits"] == 8
     assert manifest["state_schema"]["elements"] == 256
     assert manifest["state_schema"]["initializer_sha256"] == \
@@ -173,6 +173,15 @@ def main() -> int:
     assert contract["implementation"] == "canonical-bpf"
     assert contract["state_schema"] == [manifest["state_schema"]]
     assert contract["capabilities"] == ["state.read"]
+    caller = json.loads((package / "caller.contract.json").read_text())
+    assert caller["imports"] == [manifest["import"]]
+    assert caller["dispatch"]["component_call"] == manifest["caller"]["interface"] | {
+        "program": "ebpfos_source_graph_caller",
+        "section": "syscall/ebpfos_source_graph_caller",
+    }
+    assert manifest["role_type"] == manifest["import"]["role_type"]
+    assert manifest["caller"]["program"]["relocations"] == [
+        "bpf_ebpfos_executor_root_call", "ebpfos_executor_import_manifest"]
     assert manifest["boundary"]["x86_instruction_lifter"] == "audit-only-not-used"
     assert manifest["boundary"]["hot_replacement_claim"] is False
 
