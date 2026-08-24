@@ -526,7 +526,6 @@ def audit_bpf_object(
         ".debug_line",
         ".debug_line_str",
         ".debug_loclists",
-        ".debug_rnglists",
         ".debug_str",
         ".debug_str_offsets",
         ".llvm_addrsig",
@@ -546,11 +545,15 @@ def audit_bpf_object(
         section_name,
     }
     actual_sections = set(section_by_name)
-    if actual_sections != expected_sections:
+    # Clang omits an empty DWARF range-list section for a single straight-line
+    # entry.  Its presence is diagnostic metadata, not a loadable identity;
+    # every loadable/executable section remains exact below.
+    optional_sections = {".debug_rnglists"}
+    if actual_sections - optional_sections != expected_sections:
         _fail(
             f"{provider['name']}: final ELF section inventory mismatch: "
             f"missing={sorted(expected_sections - actual_sections)}, "
-            f"unexpected={sorted(actual_sections - expected_sections)}"
+            f"unexpected={sorted(actual_sections - expected_sections - optional_sections)}"
         )
     program = section_by_name[section_name]
     if not program["flags"] & SHF_EXECINSTR or program["size"] == 0 or program["size"] % 8:

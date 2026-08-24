@@ -21,7 +21,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test executor-root-check file-graph-check koperation-check koperation-donor-check marker-transport-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components initramfs kvm-test executor-root-check file-graph-check koperation-check koperation-donor-check marker-transport-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof formal-setup formal-check formal-coverage formal-mutants
 
 all: build
 
@@ -91,6 +91,12 @@ source-component-graph-check:
 		SOURCE_COMPONENT_GRAPH_INVENTORY="$(WHOLE_IMAGE_OUT)/entities.ndjson" \
 		SOURCE_COMPONENT_GRAPH_OUT="$(BPF_OUT)/source-graphs/linux-zstd-error" \
 		BPFTOOL="$(BPFTOOL)" ./tests/source-component-graph/check.sh
+
+source-state-component-check:
+	@SOURCE_STATE_KERNEL_OUT="$(KERNEL_OUT)" \
+		SOURCE_STATE_INVENTORY="$(WHOLE_IMAGE_OUT)/entities.ndjson" \
+		SOURCE_STATE_OUT="$(BPF_OUT)/source-state/linux-lib-bitrev" \
+		BPFTOOL="$(BPFTOOL)" ./tests/source-state-component/check.sh
 
 whole-image-coverage:
 	@KERNEL_OUT="$(KERNEL_OUT)" BPF_OUT="$(BPF_OUT)" \

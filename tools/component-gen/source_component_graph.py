@@ -373,7 +373,9 @@ def graph_role(provider_component: str, provider_interface: Mapping[str, Any]) -
 
 def indexed_inventory_bindings(inventory: pathlib.Path,
                                functions: Sequence[Mapping[str, Any]],
-                               vmlinux_sha256: str) -> dict[str, Any]:
+                               vmlinux_sha256: str,
+                               symbol_types: frozenset[int] = frozenset({2})) \
+        -> dict[str, Any]:
     """Resolve a finite source root set without reparsing the 2.9 GiB stream.
 
     The manifest hash authenticates the entity stream.  Its authenticated
@@ -404,7 +406,8 @@ def indexed_inventory_bindings(inventory: pathlib.Path,
                 continue
             entity_id = value.get("entity_id")
             if (name in symbol_ids or not isinstance(entity_id, str) or
-                    not SHA_RE.fullmatch(entity_id) or value.get("type") != 2 or
+                    not SHA_RE.fullmatch(entity_id) or
+                    value.get("type") not in symbol_types or
                     value.get("source_sha256") != vmlinux_sha256):
                 fail(f"source graph symbol index is ambiguous or malformed: {name}")
             symbol_ids[name] = entity_id
