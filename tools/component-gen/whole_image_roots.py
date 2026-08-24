@@ -144,7 +144,9 @@ def build(directory: pathlib.Path) -> dict[str, Any]:
         classification = root["classification"]
         source = classification["classification_source"]
         kind = classification["kind"]
-        if source == "source-component-package-v1" and kind == "canonical-bpf":
+        if source in {
+            "source-component-package-v1", "source-state-package-v2"
+        } and kind == "canonical-bpf":
             provenance = classification["provenance"]
             if (
                 (
@@ -155,7 +157,11 @@ def build(directory: pathlib.Path) -> dict[str, Any]:
                 not in source_bindings
             ):
                 fail(f"source root lacks an exact package input {root['id']}")
-            plan_kind = "source-llvm-canonical-bpf"
+            plan_kind = (
+                "source-llvm-canonical-bpf-state"
+                if source == "source-state-package-v2"
+                else "source-llvm-canonical-bpf"
+            )
             counts["canonical_bpf_planned"] += 1
         elif source == "explicit-koperation-certificate-v1" and kind == "koperation":
             if whole_image.canonical_bytes(classification["provenance"]) not in kop_bindings:

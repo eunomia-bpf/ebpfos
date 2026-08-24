@@ -8,6 +8,7 @@ objtool=${WHOLE_IMAGE_OBJTOOL:?WHOLE_IMAGE_OBJTOOL is required}
 objdump=${WHOLE_IMAGE_OBJDUMP:?WHOLE_IMAGE_OBJDUMP is required}
 initramfs=${WHOLE_IMAGE_INITRAMFS:?WHOLE_IMAGE_INITRAMFS is required}
 source_component=${WHOLE_IMAGE_SOURCE_COMPONENT:-}
+source_state_component=${WHOLE_IMAGE_SOURCE_STATE_COMPONENT:-}
 kop_generator=${WHOLE_IMAGE_KOP_GENERATOR:-}
 kop_spec=${WHOLE_IMAGE_KOP_SPEC:-}
 kop_certificate=${WHOLE_IMAGE_KOP_CERTIFICATE:-}
@@ -32,6 +33,9 @@ verify()
     if test -n "$source_component"; then
         set -- "$@" --source-component "$source_component"
     fi
+    if test -n "$source_state_component"; then
+        set -- "$@" --source-component "$source_state_component"
+    fi
     if test -n "$kop_generator"; then
         set -- "$@" \
             --koperation-generator "$kop_generator" \
@@ -52,6 +56,9 @@ if test ! -d "$output"; then
         --output "$output"
     if test -n "$source_component"; then
         set -- "$@" --source-component "$source_component"
+    fi
+    if test -n "$source_state_component"; then
+        set -- "$@" --source-component "$source_state_component"
     fi
     if test -n "$kop_generator"; then
         set -- "$@" \
@@ -91,6 +98,18 @@ if test -n "$source_component"; then
     source_binding_result=missing-source-binding
 fi
 
+source_state_binding_result=not-provided
+if test -n "$source_state_component"; then
+    saved_source_state=$source_state_component
+    source_state_component=
+    if verify "$output"; then
+        echo 'missing-source-state-binding mutant unexpectedly passed' >&2
+        exit 1
+    fi
+    source_state_component=$saved_source_state
+    source_state_binding_result=missing-source-state-binding
+fi
+
 kop_binding_result=not-provided
 if test -n "$kop_generator"; then
     saved_generator=$kop_generator
@@ -103,6 +122,6 @@ if test -n "$kop_generator"; then
     kop_binding_result=missing-and-forged-koperation-binding
 fi
 
-printf '%s source_binding=%s koperation_binding=%s\n' \
+printf '%s source_binding=%s source_state_binding=%s koperation_binding=%s\n' \
     'WHOLE_IMAGE_MUTANTS_PASS delete-classification delete-root wrong-symbol-entity wrong-state-region wrong-wax-executable-view wrong-relocation-owner ordinary-x86-koperation lost-classification-provenance forged-source-binding' \
-    "$source_binding_result" "$kop_binding_result"
+    "$source_binding_result" "$source_state_binding_result" "$kop_binding_result"

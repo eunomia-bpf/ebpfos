@@ -9,6 +9,7 @@ import json
 import pathlib
 import shutil
 import subprocess
+import sys
 import tempfile
 
 
@@ -184,6 +185,30 @@ def main() -> int:
         "bpf_ebpfos_executor_root_call", "ebpfos_executor_import_manifest"]
     assert manifest["boundary"]["x86_instruction_lifter"] == "audit-only-not-used"
     assert manifest["boundary"]["hot_replacement_claim"] is False
+    sys.path.insert(0, str(root / "tools/component-gen"))
+    import whole_image
+    vmlinux_sha = whole_image.sha256_file(pathlib.Path(args.kernel_out) / "vmlinux")
+    bindings, inputs = whole_image.source_component_bindings(
+        [str(package)], vmlinux_sha
+    )
+    entity_id = manifest["inputs"]["inventory_entity"]["entity_id"]
+    assert set(bindings) == {entity_id}
+    assert bindings[entity_id]["entity_kind"] == "state"
+    assert bindings[entity_id]["classification_source"] == "source-state-package-v2"
+    native = manifest["inputs"]["inventory_entity"]
+    entity = {"id": entity_id, "image": "vmlinux", "kind": "state",
+              "address": native["address"], "size": native["size"],
+              "sha256": native["entity_sha256"]}
+    whole_image.apply_source_binding(entity, bindings[entity_id])
+    assert entity["classification"]["kind"] == "canonical-bpf"
+    assert entity["classification"]["lowering"] == \
+        "source-llvm-typed-readonly-arena-v1"
+    assert entity["classification"]["classification_source"] == \
+        "source-state-package-v2"
+    assert inputs == [{"component_id": manifest["component_id"],
+                       "entity_ids": [entity_id],
+                       "manifest_sha256": whole_image.sha256_file(
+                           package / "source-state.manifest.json")}]
 
     with tempfile.TemporaryDirectory(prefix="ebpfos-source-state-mutant-") as directory:
         mutant = pathlib.Path(directory) / "package"
