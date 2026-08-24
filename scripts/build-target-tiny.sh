@@ -9,11 +9,11 @@ INITRAMFS=${3:-"$ROOT/.build/target-tiny/initramfs.cpio.gz"}
 JOBS=${JOBS:-$(nproc)}
 FRAGMENT="$ROOT/configs/ebpfos-target-tiny-x86_64.config"
 BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
-export KBUILD_BUILD_TIMESTAMP=${KBUILD_BUILD_TIMESTAMP:-1970-01-01}
-export KBUILD_BUILD_USER=${KBUILD_BUILD_USER:-ebpfos}
-export KBUILD_BUILD_HOST=${KBUILD_BUILD_HOST:-target-tiny}
-export KBUILD_BUILD_VERSION=${KBUILD_BUILD_VERSION:-1}
-export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-0}
+export KBUILD_BUILD_TIMESTAMP="${KBUILD_BUILD_TIMESTAMP:-1970-01-01}"
+export KBUILD_BUILD_USER="${KBUILD_BUILD_USER:-ebpfos}"
+export KBUILD_BUILD_HOST="${KBUILD_BUILD_HOST:-target-tiny}"
+export KBUILD_BUILD_VERSION="${KBUILD_BUILD_VERSION:-1}"
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
 STAGE=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-target-tiny.XXXXXX")
 trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
 
@@ -26,6 +26,14 @@ test -f "$FRAGMENT"
 test -x "$BUSYBOX"
 test ! -L "$OUT"
 mkdir -p "$OUT" "$(dirname -- "$INITRAMFS")" "$STAGE/bin" "$STAGE/proc" "$STAGE/sys"
+if [ -n "${TARGET_TINY_SOURCE_OBJECT:-}" ] ||
+	[ -n "${TARGET_TINY_SOURCE_RUNNER:-}" ]; then
+	test -s "${TARGET_TINY_SOURCE_OBJECT:?}"
+	test -x "${TARGET_TINY_SOURCE_RUNNER:?}"
+	mkdir -p "$STAGE/opt/target"
+	cp "$TARGET_TINY_SOURCE_OBJECT" "$STAGE/opt/target/source-component.bpf.o"
+	cp "$TARGET_TINY_SOURCE_RUNNER" "$STAGE/bin/ebpfos-target-source-test"
+fi
 
 make -C "$KERNEL" O="$OUT" ARCH=x86_64 tinyconfig
 "$KERNEL/scripts/kconfig/merge_config.sh" -m -O "$OUT" \
@@ -36,7 +44,7 @@ for required in \
 	CONFIG_X86_64=y CONFIG_SMP=y CONFIG_KVM_GUEST=y \
 	CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y CONFIG_DEBUG_INFO_BTF=y \
 	CONFIG_BLK_DEV_INITRD=y CONFIG_BINFMT_SCRIPT=y \
-	CONFIG_SERIAL_8250_CONSOLE=y \
+	CONFIG_SERIAL_8250_CONSOLE=y CONFIG_NET=y CONFIG_INET=y \
 	CONFIG_VIRTIO_PCI=y CONFIG_VIRTIO_CONSOLE=y; do
 	grep -qx "$required" "$OUT/.config" || {
 		echo "target tiny config lost $required" >&2

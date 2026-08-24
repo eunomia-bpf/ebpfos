@@ -8,6 +8,7 @@ TARGET_TINY_OUT ?= $(ROOT)/.build/kernel-x86_64-target-tiny
 TARGET_TINY_INITRAMFS ?= $(ROOT)/.build/target-tiny/initramfs.cpio.gz
 TARGET_TINY_RESULT ?= $(ROOT)/results/target-tiny-$(shell date -u +%Y%m%dT%H%M%SZ)
 TARGET_TINY_COMPONENT_OUT ?= $(ROOT)/.build/target-tiny/components
+TARGET_TINY_SOURCE_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-source-test
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
@@ -22,7 +23,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -55,10 +56,24 @@ target-tiny-kvm: target-tiny-image
 	@./scripts/run-target-tiny-qemu.sh "$(TARGET_TINY_OUT)" \
 		"$(TARGET_TINY_INITRAMFS)" "$(TARGET_TINY_RESULT)"
 
-target-tiny-components: check-submodule
+target-tiny-components: target-tiny-image
 	@./scripts/build-target-tiny-components.sh "$(KERNEL)" \
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_COMPONENT_OUT)" \
 		"$(ROOT)/contracts/source-first/linux-lib-bcd.json"
+
+target-tiny-source-image: target-tiny-components
+	@./scripts/build-target-source-runner.sh \
+		"$(TARGET_TINY_COMPONENT_OUT)/packages/linux.lib.bcd" \
+		"$(TARGET_TINY_SOURCE_RUNNER_OUT)"
+	@TARGET_TINY_SOURCE_OBJECT="$(TARGET_TINY_COMPONENT_OUT)/packages/linux.lib.bcd/source-component.bpf.o" \
+		TARGET_TINY_SOURCE_RUNNER="$(TARGET_TINY_SOURCE_RUNNER_OUT)" JOBS="$(JOBS)" \
+		./scripts/build-target-tiny.sh "$(KERNEL)" \
+		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)"
+
+target-tiny-source-kvm: target-tiny-source-image
+	@TARGET_TINY_EXPECT_SOURCE=1 ./scripts/run-target-tiny-qemu.sh \
+		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)" \
+		"$(TARGET_TINY_RESULT)"
 
 koperation-check:
 	@python3 kernel/scripts/ebpfos-koperation-gen-test.py \
