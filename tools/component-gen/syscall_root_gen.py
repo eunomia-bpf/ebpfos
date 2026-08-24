@@ -46,8 +46,11 @@ def definition(path: pathlib.Path) -> dict:
                 method.get("operation") not in {"add-args-u64", "constant"} or \
                 method.get("action") not in {"none", "commit-staged",
                                              "install-irq-root",
+                                             "install-process-root",
                                              "rearm-irq-root",
-                                             "rollback-irq-root", "rollback-root"}:
+                                             "rollback-irq-root",
+                                             "rollback-process-root",
+                                             "rollback-root"}:
             raise SyscallRootError("invalid or duplicate syscall method")
         expected = {"action", "id", "operation"}
         if method["operation"] == "constant":
@@ -104,6 +107,14 @@ def definition(path: pathlib.Path) -> dict:
                     method["resume_operand"] < 0 or
                     method["resume_operand"] > 0xffffffffffffffff):
                 raise SyscallRootError("invalid generated IRQ resume action")
+        if method["action"] in {"install-process-root",
+                                "rollback-process-root"}:
+            expected.add("process_slot_id")
+            if (not isinstance(method.get("process_slot_id"), str) or
+                    not re.fullmatch(r"0x[0-9a-f]{16}",
+                                     method["process_slot_id"]) or
+                    not int(method["process_slot_id"], 16)):
+                raise SyscallRootError("invalid generated process root slot")
         if set(method) != expected:
             raise SyscallRootError("non-canonical syscall method fields")
         identities.add(method["id"])
@@ -126,7 +137,8 @@ def assembly(value: dict, profile: str) -> bytes:
 
     actions = {"none": 0, "commit-staged": 1, "rollback-root": 2,
                "rollback-irq-root": 3, "install-irq-root": 4,
-               "rearm-irq-root": 5}
+               "rearm-irq-root": 5, "install-process-root": 6,
+               "rollback-process-root": 7}
 
     def immediate(item: object) -> str:
         return f"{item} ll" if isinstance(item, str) else str(item)
@@ -137,8 +149,10 @@ def assembly(value: dict, profile: str) -> bytes:
         words: list[object] = [
             actions[method["action"]] if method else 0,
             method.get("target_epoch", 0) if method else 0,
-            method.get("observer_slot_id",
-                       method.get("resume_installer_slot_id", 0)) if method else 0,
+            method.get("process_slot_id",
+                       method.get("observer_slot_id",
+                                  method.get("resume_installer_slot_id", 0)))
+            if method else 0,
             method.get("installer_slot_id",
                        method.get("resume_operand", 0)) if method else 0,
             method.get("handler_slot_id", 0) if method else 0,

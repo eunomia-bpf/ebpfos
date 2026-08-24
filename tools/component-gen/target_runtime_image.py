@@ -14,6 +14,7 @@ import tempfile
 
 import hardware_root_gen
 import irq_root_gen
+import process_root_gen
 import syscall_root_gen
 
 
@@ -154,6 +155,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
           syscall_object_b: pathlib.Path, syscall_table: pathlib.Path,
           irq_object_a: pathlib.Path, irq_object_b: pathlib.Path,
           irq_table: pathlib.Path, irq_entry_descriptor_sha256: str,
+          process_object_a: pathlib.Path, process_object_b: pathlib.Path,
+          process_table: pathlib.Path,
           output: pathlib.Path) -> dict:
     if not nucleus_objects:
         fail("native nucleus object set is empty")
@@ -185,7 +188,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         fail("native nucleus objects do not match canonical diagnostic lineage")
     for path in (hardware_root_object, hardware_root_table, koperation_spec,
                  syscall_object_a, syscall_object_b, syscall_table,
-                 irq_object_a, irq_object_b, irq_table):
+                 irq_object_a, irq_object_b, irq_table,
+                 process_object_a, process_object_b, process_table):
         if not path.is_file() or path.is_symlink():
             fail(f"input must be a regular non-symlink file: {path}")
     if not hardware_kfunc_btf_id or not donor_lstar_address:
@@ -200,6 +204,7 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                                             koperation_spec)
     syscall = syscall_root_gen.definition(syscall_table)
     irq = irq_root_gen.definition(irq_table, koperation_spec)
+    process = process_root_gen.definition(process_table)
     variant_a = source_package(package_a)
     variant_b = source_package(package_b)
     identity_inputs = ("source_sha256", "command_sha256", "config_sha256",
@@ -240,6 +245,15 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     if (irq_sha_a == irq_sha_b or
             irq_slot_id in {slot_id, syscall_slot_id}):
         fail("generated IRQ component variants are not distinct")
+    process_interface_sha = sha256(process_table)
+    process_slot_id = stable_u64("ebpfos-process-root-slot-v1",
+                                 process["component_id"],
+                                 process_interface_sha)
+    process_sha_a = sha256(process_object_a)
+    process_sha_b = sha256(process_object_b)
+    if (process_sha_a == process_sha_b or
+            process_slot_id in {slot_id, syscall_slot_id, irq_slot_id}):
+        fail("generated process component variants are not distinct")
     variants = []
     for label, variant in (("A", variant_a), ("B", variant_b)):
         variants.append({
@@ -258,7 +272,7 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                                       role["runtime_schema"],
                                       role["semantic_sha256"].hex())
         if hardware_slot_id in hardware_slots or hardware_slot_id in {
-                slot_id, syscall_slot_id, irq_slot_id}:
+                slot_id, syscall_slot_id, irq_slot_id, process_slot_id}:
             fail("generated machine-root slot identity collides")
         hardware_slots.add(hardware_slot_id)
         expected_operand = donor_lstar_address if (
@@ -285,6 +299,12 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     irq_rollback_method = next(
         (method for method in syscall["methods"]
          if method["action"] == "rollback-irq-root"), None)
+    process_install_method = next(
+        (method for method in syscall["methods"]
+         if method["action"] == "install-process-root"), None)
+    process_rollback_method = next(
+        (method for method in syscall["methods"]
+         if method["action"] == "rollback-process-root"), None)
     if (len(irq["vectors"]) != 1 or irq_install_method is None or
             irq_rearm_method is None or irq_rollback_method is None or
             hardware_by_id.get("irq.idt-observer", {}).get("slot_id") !=
@@ -312,6 +332,12 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                 for field in ("pulse_armed", "pulse_installer_slot_id",
                               "pulse_observer_slot_id", "pulse_resting"))):
         fail("generated syscall action is not bound to the IRQ root")
+    if (process_install_method is None or process_rollback_method is None or
+            process_install_method.get("process_slot_id") !=
+            f"0x{process_slot_id:016x}" or
+            process_rollback_method.get("process_slot_id") !=
+            f"0x{process_slot_id:016x}"):
+        fail("generated syscall action is not bound to the process root")
     record = {
         "artifact_kind": "ebpfos-target-runtime-image",
         "format_version": 1,
@@ -332,6 +358,9 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                        "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"},
                       {"slot_id": f"0x{irq_slot_id:016x}",
                        "component": irq["component_id"],
+                       "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"},
+                      {"slot_id": f"0x{process_slot_id:016x}",
+                       "component": process["component_id"],
                        "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}] +
                       [{"slot_id": role["slot_id"], "component": role["id"],
                         "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}
@@ -365,6 +394,23 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                  "object": "irq-root-a.bpf.o", "object_sha256": irq_sha_a},
                 {"label": "B", "profile": "reverse-v1",
                  "object": "irq-root-b.bpf.o", "object_sha256": irq_sha_b},
+            ],
+            "publication": "same-immutable-rcu-slot-bundle",
+        },
+        "generated_process_root": {
+            "component": process["component_id"],
+            "slot_id": f"0x{process_slot_id:016x}",
+            "section": process["interface"]["section"],
+            "interface_sha256": process_interface_sha,
+            "operations": process["operations"],
+            "decision": process["decision"],
+            "variants": [
+                {"label": "A", "profile": "forward-v1",
+                 "object": "process-root-a.bpf.o",
+                 "object_sha256": process_sha_a},
+                {"label": "B", "profile": "reverse-v1",
+                 "object": "process-root-b.bpf.o",
+                 "object_sha256": process_sha_b},
             ],
             "publication": "same-immutable-rcu-slot-bundle",
         },
@@ -409,6 +455,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         shutil.copyfile(syscall_object_b, stage / "syscall-root-b.bpf.o")
         shutil.copyfile(irq_object_a, stage / "irq-root-a.bpf.o")
         shutil.copyfile(irq_object_b, stage / "irq-root-b.bpf.o")
+        shutil.copyfile(process_object_a, stage / "process-root-a.bpf.o")
+        shutil.copyfile(process_object_b, stage / "process-root-b.bpf.o")
         (stage / "runtime-root.json").write_bytes(canonical(record))
         header = "\n".join((
             "/* Deterministically generated by target_runtime_image.py. */",
@@ -488,6 +536,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             f"#define EBPFOS_TARGET_SYSCALL_IRQ_INSTALL_NR {action_methods['install-irq-root']['id']}ULL",
             f"#define EBPFOS_TARGET_SYSCALL_IRQ_ROLLBACK_NR {action_methods['rollback-irq-root']['id']}ULL",
             f"#define EBPFOS_TARGET_SYSCALL_IRQ_REARM_NR {action_methods['rearm-irq-root']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_PROCESS_INSTALL_NR {action_methods['install-process-root']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_PROCESS_ROLLBACK_NR {action_methods['rollback-process-root']['id']}ULL",
             f'#define EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256 "{syscall_sha_a}"',
             f'#define EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256 "{syscall_sha_b}"',
             "static const unsigned char ebpfos_target_syscall_image_a_digest[32] = {",
@@ -531,6 +581,28 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         ))
         (stage / "irq-root.generated.h").write_text(irq_header,
                                                      encoding="ascii")
+        process_header = "\n".join((
+            "/* Deterministically generated process-root bindings. */",
+            "#ifndef EBPFOS_TARGET_PROCESS_ROOT_GENERATED_H",
+            "#define EBPFOS_TARGET_PROCESS_ROOT_GENERATED_H",
+            f'#define EBPFOS_TARGET_PROCESS_ROOT_COMPONENT "{process["component_id"]}"',
+            f'#define EBPFOS_TARGET_PROCESS_ROOT_SECTION "{process["interface"]["section"]}"',
+            f"#define EBPFOS_TARGET_PROCESS_ROOT_SLOT_ID 0x{process_slot_id:016x}ULL",
+            f"#define EBPFOS_TARGET_PROCESS_SYSCALL_RETURN {process['operations'][0]['id']}ULL",
+            f"#define EBPFOS_TARGET_PROCESS_IRQ_RETURN {process['operations'][1]['id']}ULL",
+            f'#define EBPFOS_TARGET_PROCESS_IMAGE_A_SHA256 "{process_sha_a}"',
+            f'#define EBPFOS_TARGET_PROCESS_IMAGE_B_SHA256 "{process_sha_b}"',
+            "static const unsigned char ebpfos_target_process_image_a_digest[32] = {",
+            f"    {digest_initializer(process_sha_a)}",
+            "};",
+            "static const unsigned char ebpfos_target_process_image_b_digest[32] = {",
+            f"    {digest_initializer(process_sha_b)}",
+            "};",
+            "#endif",
+            "",
+        ))
+        (stage / "process-root.generated.h").write_text(process_header,
+                                                         encoding="ascii")
         if output.exists():
             fail(f"output already exists: {output}")
         stage.rename(output)
@@ -559,6 +631,9 @@ def main() -> int:
     parser.add_argument("--irq-object-b", required=True)
     parser.add_argument("--irq-table", required=True)
     parser.add_argument("--irq-entry-descriptor-sha256", required=True)
+    parser.add_argument("--process-object-a", required=True)
+    parser.add_argument("--process-object-b", required=True)
+    parser.add_argument("--process-table", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
@@ -578,9 +653,13 @@ def main() -> int:
                        pathlib.Path(args.irq_object_b).resolve(),
                        pathlib.Path(args.irq_table).resolve(),
                        args.irq_entry_descriptor_sha256,
+                       pathlib.Path(args.process_object_a).resolve(),
+                       pathlib.Path(args.process_object_b).resolve(),
+                       pathlib.Path(args.process_table).resolve(),
                        pathlib.Path(args.output).resolve())
     except (ImageError, hardware_root_gen.HardwareRootError,
             irq_root_gen.IrqRootError,
+            process_root_gen.ProcessRootError,
             syscall_root_gen.SyscallRootError) as error:
         print(f"target-runtime-image: {error}", file=sys.stderr)
         return 2
