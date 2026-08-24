@@ -94,7 +94,7 @@ def native_nucleus(runtime_object: pathlib.Path,
     expected_objects = ["runtime_root.o"]
     if koperation_executor == "GENERATED_PRESENT":
         expected_objects = ["koperation-generated.o", "koperation.o",
-                            "runtime_root.o"]
+                            "runtime_root.o", "runtime_syscall_64.o"]
     object_names = [path.name for path in object_paths]
     if object_names != expected_objects:
         fail(f"native nucleus object set is not minimal: {object_names}")

@@ -12,6 +12,7 @@ NUCLEUS_DIR="$KERNEL_OUT/kernel/ebpfos"
 LINEAGE="$KERNEL_OUT/ebpfos-target-config-lineage.json"
 HARDWARE_TABLE="$ROOT/contracts/platform/x86_64-kvm-virtio.hardware-roots.json"
 KOPERATION_SPEC="$ROOT/kernel/kernel/ebpfos/koperation-operations.json"
+SYSCALL_TABLE="$ROOT/contracts/platform/x86_64-kvm-virtio.syscall-root.json"
 KOPERATION_KFUNC=bpf_ebpfos_kprog_machine_register
 HEADER_STAGE=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-runtime-uapi.XXXXXX")
 trap 'rm -rf -- "$HEADER_STAGE"' EXIT HUP INT TERM
@@ -21,17 +22,28 @@ case "$OUTPUT" in "$ROOT/.build/"*) ;; *)
 	exit 2
 	;;
 esac
-for object in koperation-generated.o koperation.o runtime_root.o; do
+for object in koperation-generated.o koperation.o runtime_root.o runtime_syscall_64.o; do
 	test -s "$NUCLEUS_DIR/$object"
 done
 test -s "$LINEAGE"
 test -s "$HARDWARE_TABLE"
 test -s "$KOPERATION_SPEC"
+test -s "$SYSCALL_TABLE"
 python3 "$ROOT/tools/component-gen/hardware_root_gen.py" \
 	--table "$HARDWARE_TABLE" --koperation-spec "$KOPERATION_SPEC" \
 	--output "$HEADER_STAGE/hardware-root.s"
 llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/hardware-root.s" \
 	-o "$HEADER_STAGE/hardware-root.bpf.o"
+python3 "$ROOT/tools/component-gen/syscall_root_gen.py" \
+	--table "$SYSCALL_TABLE" --profile forward-v1 \
+	--output "$HEADER_STAGE/syscall-root-a.s"
+python3 "$ROOT/tools/component-gen/syscall_root_gen.py" \
+	--table "$SYSCALL_TABLE" --profile reverse-v1 \
+	--output "$HEADER_STAGE/syscall-root-b.s"
+llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/syscall-root-a.s" \
+	-o "$HEADER_STAGE/syscall-root-a.bpf.o"
+llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/syscall-root-b.s" \
+	-o "$HEADER_STAGE/syscall-root-b.bpf.o"
 kfunc_btf_id=$(/usr/local/sbin/bpftool btf dump file "$KERNEL_OUT/vmlinux" \
 	format raw | awk -v name="$KOPERATION_KFUNC" \
 	'$2 == "FUNC" && $3 == "\047" name "\047" { value=$1; gsub(/[][]/, "", value); print value }')
@@ -53,11 +65,15 @@ PYTHONPATH="$ROOT/tools/component-gen" python3 \
 	--nucleus-object "$NUCLEUS_DIR/koperation-generated.o" \
 	--nucleus-object "$NUCLEUS_DIR/koperation.o" \
 	--nucleus-object "$NUCLEUS_DIR/runtime_root.o" \
+	--nucleus-object "$NUCLEUS_DIR/runtime_syscall_64.o" \
 	--config-lineage "$LINEAGE" \
 	--hardware-root-object "$HEADER_STAGE/hardware-root.bpf.o" \
 	--hardware-root-table "$HARDWARE_TABLE" \
 	--koperation-spec "$KOPERATION_SPEC" \
 	--hardware-kfunc-btf-id "$kfunc_btf_id" \
+	--syscall-object-a "$HEADER_STAGE/syscall-root-a.bpf.o" \
+	--syscall-object-b "$HEADER_STAGE/syscall-root-b.bpf.o" \
+	--syscall-table "$SYSCALL_TABLE" \
 	--donor-lstar-address "$lstar_address" --output "$OUTPUT"
 mkdir -p "$HEADER_STAGE/linux"
 cp "$ROOT/kernel/include/uapi/linux/ebpfos_runtime.h" "$HEADER_STAGE/linux/"

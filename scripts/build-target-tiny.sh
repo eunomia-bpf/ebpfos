@@ -53,6 +53,10 @@ if [ -n "${TARGET_TINY_RUNTIME_IMAGE:-}" ] ||
 		"$STAGE/opt/target/runtime/source-component-b.bpf.o"
 	cp "$TARGET_TINY_RUNTIME_IMAGE/hardware-root.bpf.o" \
 		"$STAGE/opt/target/runtime/hardware-root.bpf.o"
+	cp "$TARGET_TINY_RUNTIME_IMAGE/syscall-root-a.bpf.o" \
+		"$STAGE/opt/target/runtime/syscall-root-a.bpf.o"
+	cp "$TARGET_TINY_RUNTIME_IMAGE/syscall-root-b.bpf.o" \
+		"$STAGE/opt/target/runtime/syscall-root-b.bpf.o"
 	cp "$TARGET_TINY_RUNTIME_IMAGE/runtime-root.json" \
 		"$STAGE/opt/target/runtime/runtime-root.json"
 	cp "$TARGET_TINY_RUNTIME_RUNNER" "$STAGE/bin/ebpfos-target-root-test"

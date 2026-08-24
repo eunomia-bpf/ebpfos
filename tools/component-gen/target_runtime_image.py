@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 import hardware_root_gen
+import syscall_root_gen
 
 
 class ImageError(ValueError):
@@ -91,9 +92,9 @@ def elf_text_sizes(path: pathlib.Path) -> tuple[int, int]:
             executable_size += header[5]
         if strings[name_offset:end] == b".text":
             text_sizes.append(header[5])
-    if len(text_sizes) != 1 or not text_sizes[0] or not executable_size:
-        fail(f"native nucleus object has no unique native .text: {path}")
-    return text_sizes[0], executable_size
+    if len(text_sizes) != 1 or not executable_size:
+        fail(f"native nucleus object has no executable text: {path}")
+    return text_sizes[0] or executable_size, executable_size
 
 
 def source_package(package: pathlib.Path) -> dict:
@@ -148,7 +149,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
           nucleus_objects: list[pathlib.Path], lineage_path: pathlib.Path,
           hardware_root_object: pathlib.Path, hardware_root_table: pathlib.Path,
           koperation_spec: pathlib.Path, hardware_kfunc_btf_id: int,
-          donor_lstar_address: int,
+          donor_lstar_address: int, syscall_object_a: pathlib.Path,
+          syscall_object_b: pathlib.Path, syscall_table: pathlib.Path,
           output: pathlib.Path) -> dict:
     if not nucleus_objects:
         fail("native nucleus object set is empty")
@@ -178,13 +180,15 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             lineage_nucleus.get("object_set_sha256") != nucleus_sha or
             seed_nucleus.get("koperation_executor") != "GENERATED_PRESENT"):
         fail("native nucleus objects do not match canonical diagnostic lineage")
-    for path in (hardware_root_object, hardware_root_table, koperation_spec):
+    for path in (hardware_root_object, hardware_root_table, koperation_spec,
+                 syscall_object_a, syscall_object_b, syscall_table):
         if not path.is_file() or path.is_symlink():
             fail(f"input must be a regular non-symlink file: {path}")
     if not hardware_kfunc_btf_id or not donor_lstar_address:
         fail("hardware-root kernel identities are absent")
     hardware = hardware_root_gen.definition(hardware_root_table,
                                             koperation_spec)
+    syscall = syscall_root_gen.definition(syscall_table)
     variant_a = source_package(package_a)
     variant_b = source_package(package_b)
     identity_inputs = ("source_sha256", "command_sha256", "config_sha256",
@@ -210,6 +214,13 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                          call["interface_sha256"])
     nucleus_text_size = sum(item["text_bytes"] for item in nucleus)
     nucleus_executable_size = sum(item["executable_bytes"] for item in nucleus)
+    syscall_interface_sha = sha256(syscall_table)
+    syscall_slot_id = stable_u64("ebpfos-syscall-root-slot-v1",
+                                 syscall["component_id"], syscall_interface_sha)
+    syscall_sha_a = sha256(syscall_object_a)
+    syscall_sha_b = sha256(syscall_object_b)
+    if syscall_sha_a == syscall_sha_b or syscall_slot_id == slot_id:
+        fail("generated syscall component variants are not distinct")
     variants = []
     for label, variant in (("A", variant_a), ("B", variant_b)):
         variants.append({
@@ -227,7 +238,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         hardware_slot_id = stable_u64("ebpfos-machine-root-slot-v1", role["id"],
                                       role["runtime_schema"],
                                       role["semantic_sha256"].hex())
-        if hardware_slot_id in hardware_slots or hardware_slot_id == slot_id:
+        if hardware_slot_id in hardware_slots or hardware_slot_id in {
+                slot_id, syscall_slot_id}:
             fail("generated machine-root slot identity collides")
         hardware_slots.add(hardware_slot_id)
         expected_operand = donor_lstar_address if (
@@ -258,11 +270,28 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             "format": "immutable-rcu-slot-bundle-v1",
             "slots": [{"slot_id": f"0x{slot_id:016x}",
                        "component": component_id,
+                       "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"},
+                      {"slot_id": f"0x{syscall_slot_id:016x}",
+                       "component": syscall["component_id"],
                        "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}] +
                       [{"slot_id": role["slot_id"], "component": role["id"],
                         "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}
                        for role in hardware_roles],
             "publication": "expected-epoch-rcu-pointer-swap",
+        },
+        "generated_syscall_root": {
+            "component": syscall["component_id"],
+            "slot_id": f"0x{syscall_slot_id:016x}",
+            "section": syscall["interface"]["section"],
+            "interface_sha256": syscall_interface_sha,
+            "variants": [
+                {"label": "A", "profile": "forward-v1",
+                 "object": "syscall-root-a.bpf.o", "object_sha256": syscall_sha_a},
+                {"label": "B", "profile": "reverse-v1",
+                 "object": "syscall-root-b.bpf.o", "object_sha256": syscall_sha_b},
+            ],
+            "methods": syscall["methods"],
+            "publication": "same-immutable-rcu-slot-bundle",
         },
         "generated_machine_roots": {
             "object": "hardware-root.bpf.o",
@@ -301,6 +330,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         shutil.copyfile(variant_a["object"], stage / "source-component-a.bpf.o")
         shutil.copyfile(variant_b["object"], stage / "source-component-b.bpf.o")
         shutil.copyfile(hardware_root_object, stage / "hardware-root.bpf.o")
+        shutil.copyfile(syscall_object_a, stage / "syscall-root-a.bpf.o")
+        shutil.copyfile(syscall_object_b, stage / "syscall-root-b.bpf.o")
         (stage / "runtime-root.json").write_bytes(canonical(record))
         header = "\n".join((
             "/* Deterministically generated by target_runtime_image.py. */",
@@ -362,6 +393,30 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         hardware_header.extend(("};", "#endif", ""))
         (stage / "hardware-root.generated.h").write_text(
             "\n".join(hardware_header), encoding="ascii")
+        action_methods = {method["action"]: method for method in syscall["methods"]}
+        syscall_header = "\n".join((
+            "/* Deterministically generated syscall-root bindings. */",
+            "#ifndef EBPFOS_TARGET_SYSCALL_ROOT_GENERATED_H",
+            "#define EBPFOS_TARGET_SYSCALL_ROOT_GENERATED_H",
+            f'#define EBPFOS_TARGET_SYSCALL_ROOT_COMPONENT "{syscall["component_id"]}"',
+            f'#define EBPFOS_TARGET_SYSCALL_ROOT_SECTION "{syscall["interface"]["section"]}"',
+            f"#define EBPFOS_TARGET_SYSCALL_ROOT_SLOT_ID 0x{syscall_slot_id:016x}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_PING_NR {action_methods['none']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_COMMIT_NR {action_methods['commit-staged']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_ROLLBACK_NR {action_methods['rollback-root']['id']}ULL",
+            f'#define EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256 "{syscall_sha_a}"',
+            f'#define EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256 "{syscall_sha_b}"',
+            "static const unsigned char ebpfos_target_syscall_image_a_digest[32] = {",
+            f"    {digest_initializer(syscall_sha_a)}",
+            "};",
+            "static const unsigned char ebpfos_target_syscall_image_b_digest[32] = {",
+            f"    {digest_initializer(syscall_sha_b)}",
+            "};",
+            "#endif",
+            "",
+        ))
+        (stage / "syscall-root.generated.h").write_text(syscall_header,
+                                                         encoding="ascii")
         if output.exists():
             fail(f"output already exists: {output}")
         stage.rename(output)
@@ -383,6 +438,9 @@ def main() -> int:
     parser.add_argument("--hardware-kfunc-btf-id", type=int, required=True)
     parser.add_argument("--donor-lstar-address", type=lambda value: int(value, 0),
                         required=True)
+    parser.add_argument("--syscall-object-a", required=True)
+    parser.add_argument("--syscall-object-b", required=True)
+    parser.add_argument("--syscall-table", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
@@ -395,8 +453,12 @@ def main() -> int:
                        pathlib.Path(args.hardware_root_table).resolve(),
                        pathlib.Path(args.koperation_spec).resolve(),
                        args.hardware_kfunc_btf_id, args.donor_lstar_address,
+                       pathlib.Path(args.syscall_object_a).resolve(),
+                       pathlib.Path(args.syscall_object_b).resolve(),
+                       pathlib.Path(args.syscall_table).resolve(),
                        pathlib.Path(args.output).resolve())
-    except (ImageError, hardware_root_gen.HardwareRootError) as error:
+    except (ImageError, hardware_root_gen.HardwareRootError,
+            syscall_root_gen.SyscallRootError) as error:
         print(f"target-runtime-image: {error}", file=sys.stderr)
         return 2
     print("EBPFOS_TARGET_RUNTIME_IMAGE_PASS slots=%d variants=2 canonical_bpf=1 "

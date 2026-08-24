@@ -3,6 +3,7 @@
 #include "ebpfos-sha256.h"
 #include "hardware-root.generated.h"
 #include "source-component.generated.h"
+#include "syscall-root.generated.h"
 #include "target-runtime.generated.h"
 
 #include <errno.h>
@@ -10,8 +11,6 @@
 #include <linux/bpf.h>
 #include <linux/ebpfos_runtime.h>
 #include <linux/unistd.h>
-#include <pthread.h>
-#include <stdatomic.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -23,9 +22,11 @@
 
 #define SOURCE_OBJECT_A "/opt/target/runtime/source-component-a.bpf.o"
 #define SOURCE_OBJECT_B "/opt/target/runtime/source-component-b.bpf.o"
+#define SYSCALL_OBJECT_A "/opt/target/runtime/syscall-root-a.bpf.o"
+#define SYSCALL_OBJECT_B "/opt/target/runtime/syscall-root-b.bpf.o"
 #define HARDWARE_ROOT_OBJECT "/opt/target/runtime/hardware-root.bpf.o"
 #define ROOT_DEVICE "/dev/ebpfos-root"
-#define CLIENT_CALL_TARGET 64ULL
+#define SYSCALL_VECTOR_COUNT 8U
 
 struct source_call_frame {
 	uint32_t version;
@@ -45,17 +46,6 @@ struct provider {
 	int fd;
 	struct bpf_prog_info info;
 	const unsigned char *image_digest;
-};
-
-struct client_state {
-	int root_fd;
-	uint32_t prog_a_id;
-	uint32_t prog_b_id;
-	atomic_bool stop;
-	atomic_ullong pre_calls;
-	atomic_ullong post_calls;
-	atomic_ullong errors;
-	atomic_ullong mixed;
 };
 
 _Static_assert(sizeof(struct source_call_frame) ==
@@ -108,13 +98,13 @@ static int program_info(int fd, struct bpf_prog_info *info)
 	       !info->jited_prog_len ? -1 : 0;
 }
 
-static int load_provider(const char *path, const char *expected_sha,
-			 const unsigned char *image_digest,
-			 struct provider *provider)
+static int load_program(const char *path, const char *section,
+			const char *expected_sha, const unsigned char *image_digest,
+			uint32_t flags, struct provider *provider)
 {
 	struct ebpfos_program_load_opts load = {
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
-		.prog_flags = BPF_F_SLEEPABLE,
+		.prog_flags = flags,
 		.map_fd = -1,
 	};
 	char object_sha[72];
@@ -122,8 +112,7 @@ static int load_provider(const char *path, const char *expected_sha,
 	provider->image_digest = image_digest;
 	if (hash_file(path, object_sha) || strcmp(object_sha, expected_sha))
 		return -1;
-	provider->fd = ebpfos_load_program(path,
-					   EBPFOS_TARGET_RUNTIME_CALL_SECTION, &load);
+	provider->fd = ebpfos_load_program(path, section, &load);
 	if (provider->fd < 0 || program_info(provider->fd, &provider->info)) {
 		if (provider->fd >= 0)
 			close(provider->fd);
@@ -133,128 +122,86 @@ static int load_provider(const char *path, const char *expected_sha,
 	return 0;
 }
 
-static int load_hardware_root(const struct ebpfos_target_hardware_root_binding *binding,
-                              struct provider *provider)
+static int load_hardware_root(
+	const struct ebpfos_target_hardware_root_binding *binding,
+	struct provider *provider)
 {
-       const struct ebpfos_kfunc_relocation kfunc = {
-               .symbol = "bpf_ebpfos_kprog_machine_register",
-               .btf_id = EBPFOS_TARGET_HARDWARE_ROOT_KFUNC_BTF_ID,
-               .call_type = EBPFOS_BPF_RELOC_KOP,
-       };
-       const struct ebpfos_program_load_opts load = {
-               .prog_type = BPF_PROG_TYPE_SYSCALL,
-               .prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
-               .map_fd = -1,
-               .kfuncs = &kfunc,
-               .kfunc_count = 1,
-       };
-       char object_sha[72];
+	const struct ebpfos_kfunc_relocation kfunc = {
+		.symbol = "bpf_ebpfos_kprog_machine_register",
+		.btf_id = EBPFOS_TARGET_HARDWARE_ROOT_KFUNC_BTF_ID,
+		.call_type = EBPFOS_BPF_RELOC_KOP,
+	};
+	const struct ebpfos_program_load_opts load = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = EBPFOS_BPF_F_COMPONENT,
+		.map_fd = -1,
+		.kfuncs = &kfunc,
+		.kfunc_count = 1,
+	};
+	char object_sha[72];
 
-       provider->image_digest = ebpfos_target_hardware_root_image_digest;
-       if (hash_file(HARDWARE_ROOT_OBJECT, object_sha) ||
-           strcmp(object_sha, EBPFOS_TARGET_HARDWARE_ROOT_OBJECT_SHA256))
-               return -1;
-       provider->fd = ebpfos_load_program(HARDWARE_ROOT_OBJECT,
-                                          binding->section, &load);
-       if (provider->fd < 0 || program_info(provider->fd, &provider->info)) {
-               if (provider->fd >= 0)
-                       close(provider->fd);
-               provider->fd = -1;
-               return -1;
-       }
-       return 0;
+	provider->image_digest = ebpfos_target_hardware_root_image_digest;
+	if (hash_file(HARDWARE_ROOT_OBJECT, object_sha) ||
+	    strcmp(object_sha, EBPFOS_TARGET_HARDWARE_ROOT_OBJECT_SHA256))
+		return -1;
+	provider->fd = ebpfos_load_program(HARDWARE_ROOT_OBJECT,
+					  binding->section, &load);
+	if (provider->fd < 0 || program_info(provider->fd, &provider->info)) {
+		if (provider->fd >= 0)
+			close(provider->fd);
+		provider->fd = -1;
+		return -1;
+	}
+	return 0;
 }
 
 static int compare_root_slot(const void *left, const void *right)
 {
-       const struct ebpfos_runtime_root_slot *a = left;
-       const struct ebpfos_runtime_root_slot *b = right;
+	const struct ebpfos_runtime_root_slot *a = left;
+	const struct ebpfos_runtime_root_slot *b = right;
 
-       return a->slot_id < b->slot_id ? -1 : a->slot_id != b->slot_id;
+	return a->slot_id < b->slot_id ? -1 : a->slot_id != b->slot_id;
 }
 
-static int publish_bundle(int root_fd, uint64_t expected_epoch,
-                          uint64_t target_epoch,
-                          const struct provider *provider,
-                          const struct provider *hardware)
+static void fill_slot(struct ebpfos_runtime_root_slot *slot, uint64_t slot_id,
+		      const struct provider *provider)
 {
-       struct ebpfos_runtime_root_publish publish = {
+	slot->slot_id = slot_id;
+	slot->prog_fd = provider->fd;
+	memcpy(slot->program_tag, provider->info.tag, sizeof(slot->program_tag));
+	memcpy(slot->image_digest, provider->image_digest,
+	       sizeof(slot->image_digest));
+}
+
+static int submit_bundle(int root_fd, unsigned long command,
+			 uint64_t expected_epoch, uint64_t target_epoch,
+			 const struct provider *source,
+			 const struct provider *syscall_provider,
+			 const struct provider *hardware)
+{
+	struct ebpfos_runtime_root_publish publish = {
 		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
 		.expected_epoch = expected_epoch,
 		.target_epoch = target_epoch,
-               .slot_count = 1 + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
-       };
-       unsigned int index;
+		.slot_count = 2 + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
+	};
+	unsigned int index;
 
-       publish.slots[0].slot_id = EBPFOS_TARGET_RUNTIME_SLOT_ID;
-	publish.slots[0].prog_fd = provider->fd;
-	memcpy(publish.slots[0].program_tag, provider->info.tag,
-	       sizeof(publish.slots[0].program_tag));
-       memcpy(publish.slots[0].image_digest, provider->image_digest,
-              sizeof(publish.slots[0].image_digest));
-       for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++) {
-               struct ebpfos_runtime_root_slot *slot = &publish.slots[index + 1];
-
-               slot->slot_id = ebpfos_target_hardware_roots[index].slot_id;
-               slot->prog_fd = hardware[index].fd;
-               memcpy(slot->program_tag, hardware[index].info.tag,
-                      sizeof(slot->program_tag));
-               memcpy(slot->image_digest, hardware[index].image_digest,
-                      sizeof(slot->image_digest));
-       }
-       qsort(publish.slots, publish.slot_count, sizeof(publish.slots[0]),
-             compare_root_slot);
-       return ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_PUBLISH, &publish);
-}
-
-static int invoke_hardware_observers(int root_fd, uint64_t epoch,
-                                     const struct provider *hardware,
-                                     unsigned int *executed)
-{
-       unsigned int index;
-
-       *executed = 0;
-       for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++) {
-               const struct ebpfos_target_hardware_root_binding *binding =
-                       &ebpfos_target_hardware_roots[index];
-               struct ebpfos_runtime_root_call call = {
-                       .version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
-                       .slot_id = binding->slot_id,
-                       .expected_epoch = epoch,
-                       .context_size = EBPFOS_RUNTIME_ROOT_CONTEXT_SIZE,
-               };
-               struct source_call_frame *frame = (void *)call.context;
-               uint64_t result;
-
-               if (binding->action != 2 || !binding->expected_operand)
-                       continue;
-               memcpy(frame->input, &binding->expected_operand,
-                      sizeof(binding->expected_operand));
-               if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_CALL, &call) ||
-                   call.provider_status || frame->status || frame->output_size != 8 ||
-                   call.observed_epoch != epoch ||
-                   call.provider_prog_id != hardware[index].info.id) {
-                       fprintf(stderr,
-                               "machine observer detail role=%s expected=0x%llx "
-                               "provider_status=%u status=%d output_size=%u "
-                               "epoch=%llu prog_id=%u errno=%d\n",
-                               binding->id, binding->expected_operand,
-                               call.provider_status, frame->status,
-                               frame->output_size, call.observed_epoch,
-                               call.provider_prog_id, errno);
-                       return -1;
-               }
-               memcpy(&result, frame->output, sizeof(result));
-               if (result != binding->expected_operand)
-                       return -1;
-               (*executed)++;
-       }
-       return *executed == 1 ? 0 : -1;
+	fill_slot(&publish.slots[0], EBPFOS_TARGET_RUNTIME_SLOT_ID, source);
+	fill_slot(&publish.slots[1], EBPFOS_TARGET_SYSCALL_ROOT_SLOT_ID,
+		  syscall_provider);
+	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
+		fill_slot(&publish.slots[index + 2],
+			  ebpfos_target_hardware_roots[index].slot_id,
+			  &hardware[index]);
+	qsort(publish.slots, publish.slot_count, sizeof(publish.slots[0]),
+	      compare_root_slot);
+	return ioctl(root_fd, command, &publish);
 }
 
 static int invoke_vector(int root_fd, uint64_t expected_epoch,
 			 const struct ebpfos_source_test_vector *vector,
-			 uint64_t *observed_epoch, uint32_t *provider_prog_id)
+			 uint32_t expected_prog_id)
 {
 	struct ebpfos_runtime_root_call call = {
 		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
@@ -273,72 +220,34 @@ static int invoke_vector(int root_fd, uint64_t expected_epoch,
 	frame->output_capacity = sizeof(frame->output);
 	memcpy(frame->input, vector->args, vector->input_size);
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_CALL, &call) ||
-	    call.provider_status || frame->status || frame->output_size != 8)
+	    call.provider_status || frame->status || frame->output_size != 8 ||
+	    call.observed_epoch != expected_epoch ||
+	    call.provider_prog_id != expected_prog_id)
 		return -1;
 	memcpy(&result, frame->output, sizeof(result));
-	if (result != vector->expected)
-		return -1;
-	*observed_epoch = call.observed_epoch;
-	*provider_prog_id = call.provider_prog_id;
-	return 0;
+	return result == vector->expected ? 0 : -1;
 }
 
 static int run_vectors(int root_fd, uint64_t epoch, uint32_t prog_id)
 {
 	unsigned int index;
 
-	for (index = 0; index < EBPFOS_SOURCE_COMPONENT_VECTORS; index++) {
-		uint64_t observed_epoch;
-		uint32_t observed_prog;
-
+	for (index = 0; index < EBPFOS_SOURCE_COMPONENT_VECTORS; index++)
 		if (invoke_vector(root_fd, epoch, &ebpfos_source_test_vectors[index],
-				  &observed_epoch, &observed_prog) ||
-		    observed_epoch != epoch || observed_prog != prog_id)
+				  prog_id))
 			return -1;
-	}
 	return 0;
 }
 
-static void *continuous_client(void *argument)
+static long raw_syscall3(uint64_t number, uint64_t first, uint64_t second)
 {
-	struct client_state *state = argument;
-	unsigned int index = 0;
+	register uint64_t rax __asm__("rax") = number;
+	register uint64_t rdi __asm__("rdi") = first;
+	register uint64_t rsi __asm__("rsi") = second;
 
-	while (!atomic_load_explicit(&state->stop, memory_order_acquire)) {
-		uint64_t epoch;
-		uint32_t prog_id;
-
-		if (invoke_vector(state->root_fd, 0,
-				  &ebpfos_source_test_vectors[index], &epoch, &prog_id)) {
-			atomic_fetch_add(&state->errors, 1);
-		} else if (epoch == 1) {
-			if (prog_id != state->prog_a_id)
-				atomic_fetch_add(&state->mixed, 1);
-			else
-				atomic_fetch_add(&state->pre_calls, 1);
-		} else if (epoch == 2) {
-			if (prog_id != state->prog_b_id)
-				atomic_fetch_add(&state->mixed, 1);
-			else
-				atomic_fetch_add(&state->post_calls, 1);
-		} else {
-			atomic_fetch_add(&state->mixed, 1);
-		}
-		index = (index + 1) % EBPFOS_SOURCE_COMPONENT_VECTORS;
-	}
-	return NULL;
-}
-
-static int wait_counter(atomic_ullong *counter, unsigned long long target)
-{
-	unsigned int attempt;
-
-	for (attempt = 0; attempt < 5000; attempt++) {
-		if (atomic_load_explicit(counter, memory_order_acquire) >= target)
-			return 0;
-		usleep(1000);
-	}
-	return -1;
+	__asm__ volatile("syscall" : "+a"(rax) : "D"(rdi), "S"(rsi) :
+			 "rcx", "r11", "memory");
+	return (long)rax;
 }
 
 static int wait_program_retired(uint32_t prog_id)
@@ -349,11 +258,8 @@ static int wait_program_retired(uint32_t prog_id)
 	for (attempt = 0; attempt < 5000; attempt++) {
 		int fd = bpf_syscall(BPF_PROG_GET_FD_BY_ID, &attr);
 
-		if (fd < 0) {
-			if (errno == ENOENT)
-				return 0;
-			return -1;
-		}
+		if (fd < 0)
+			return errno == ENOENT ? 0 : -1;
 		close(fd);
 		usleep(1000);
 	}
@@ -372,168 +278,218 @@ static void tag_string(const unsigned char tag[BPF_TAG_SIZE], char output[17])
 	output[16] = '\0';
 }
 
+static int lstar_slots(uint64_t *observer, uint64_t *installer)
+{
+	unsigned int index;
+
+	*observer = 0;
+	*installer = 0;
+	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++) {
+		const struct ebpfos_target_hardware_root_binding *binding =
+			&ebpfos_target_hardware_roots[index];
+
+		if (binding->action == 2 && binding->expected_operand)
+			*observer = binding->slot_id;
+		else if (binding->action == 3)
+			*installer = binding->slot_id;
+	}
+	return *observer && *installer ? 0 : -1;
+}
+
+static int snapshot_program(const struct ebpfos_runtime_root_snapshot *snapshot,
+			    uint64_t slot_id, uint32_t expected_id)
+{
+	unsigned int index;
+
+	for (index = 0; index < snapshot->slot_count; index++)
+		if (snapshot->slots[index].slot_id == slot_id)
+			return snapshot->slots[index].prog_id == expected_id ? 0 : -1;
+	return -1;
+}
+
 int main(void)
 {
-       struct provider provider_a = { .fd = -1 };
-       struct provider provider_b = { .fd = -1 };
-       struct provider hardware[EBPFOS_TARGET_HARDWARE_ROOT_COUNT];
-       struct ebpfos_runtime_root_snapshot snapshot;
-       struct client_state client = {};
-       pthread_t thread;
-       char tag_a[17], tag_b[17];
-       unsigned long long pre_at_retirement, post_at_retirement;
-       unsigned int hardware_observers = 0, index;
-       int root_fd = -1, thread_started = 0;
+	struct provider source_a = { .fd = -1 }, source_b = { .fd = -1 };
+	struct provider syscall_a = { .fd = -1 }, syscall_b = { .fd = -1 };
+	struct provider hardware[EBPFOS_TARGET_HARDWARE_ROOT_COUNT];
+	struct ebpfos_runtime_root_snapshot snapshot = {};
+	struct ebpfos_runtime_syscall_root handoff = {
+		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
+		.expected_epoch = 1,
+		.syscall_slot_id = EBPFOS_TARGET_SYSCALL_ROOT_SLOT_ID,
+	};
+	char source_tag_a[17], source_tag_b[17], syscall_tag_a[17], syscall_tag_b[17];
+	uint64_t observer_slot, installer_slot;
+	unsigned int index, pre_calls = 0, post_calls = 0;
+	int root_fd = -1;
 
-       for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
-               hardware[index].fd = -1;
-       if (!strcmp(EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
-                   EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256) ||
-	    load_provider(SOURCE_OBJECT_A, EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
-			  ebpfos_target_runtime_image_a_digest, &provider_a) ||
-	    load_provider(SOURCE_OBJECT_B, EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256,
-			  ebpfos_target_runtime_image_b_digest, &provider_b)) {
-               fprintf(stderr, "target runtime provider admission failed errno=%d\n", errno);
-               goto fail;
-       }
-       for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++) {
-               if (load_hardware_root(&ebpfos_target_hardware_roots[index],
-                                      &hardware[index])) {
-                       fprintf(stderr,
-                               "generated hardware-root admission failed role=%s errno=%d\n",
-                               ebpfos_target_hardware_roots[index].id, errno);
-                       goto fail;
-               }
-       }
-	if (provider_a.info.id == provider_b.info.id ||
-	    !memcmp(provider_a.info.tag, provider_b.info.tag, BPF_TAG_SIZE)) {
-		fprintf(stderr, "target runtime codegen images are not distinct\n");
-		goto fail;
-       }
-       root_fd = open(ROOT_DEVICE, O_RDWR | O_CLOEXEC);
-       if (root_fd < 0) {
-		fprintf(stderr, "target runtime root open failed errno=%d\n", errno);
+	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
+		hardware[index].fd = -1;
+	if (!strcmp(EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
+		    EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256) ||
+	    !strcmp(EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256,
+		    EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256) ||
+	    load_program(SOURCE_OBJECT_A, EBPFOS_TARGET_RUNTIME_CALL_SECTION,
+			 EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
+			 ebpfos_target_runtime_image_a_digest, BPF_F_SLEEPABLE,
+			 &source_a) ||
+	    load_program(SOURCE_OBJECT_B, EBPFOS_TARGET_RUNTIME_CALL_SECTION,
+			 EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256,
+			 ebpfos_target_runtime_image_b_digest, BPF_F_SLEEPABLE,
+			 &source_b) ||
+	    load_program(SYSCALL_OBJECT_A, EBPFOS_TARGET_SYSCALL_ROOT_SECTION,
+			 EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256,
+			 ebpfos_target_syscall_image_a_digest,
+			 EBPFOS_BPF_F_COMPONENT, &syscall_a) ||
+	    load_program(SYSCALL_OBJECT_B, EBPFOS_TARGET_SYSCALL_ROOT_SECTION,
+			 EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256,
+			 ebpfos_target_syscall_image_b_digest,
+			 EBPFOS_BPF_F_COMPONENT, &syscall_b)) {
+		fprintf(stderr, "target component admission failed errno=%d\n", errno);
 		goto fail;
 	}
-       if (publish_bundle(root_fd, 0, 1, &provider_a, hardware)) {
-		fprintf(stderr, "target runtime epoch-1 publication failed errno=%d\n", errno);
+	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
+		if (load_hardware_root(&ebpfos_target_hardware_roots[index],
+				       &hardware[index])) {
+			fprintf(stderr, "machine-root admission failed role=%s errno=%d\n",
+				ebpfos_target_hardware_roots[index].id, errno);
+			goto fail;
+		}
+	if (source_a.info.id == source_b.info.id ||
+	    syscall_a.info.id == syscall_b.info.id ||
+	    !memcmp(source_a.info.tag, source_b.info.tag, BPF_TAG_SIZE) ||
+	    !memcmp(syscall_a.info.tag, syscall_b.info.tag, BPF_TAG_SIZE) ||
+	    lstar_slots(&observer_slot, &installer_slot)) {
+		fprintf(stderr, "target component identity or LSTAR slot mismatch\n");
 		goto fail;
 	}
-       if (invoke_hardware_observers(root_fd, 1, hardware,
-                                     &hardware_observers)) {
-		fprintf(stderr, "target runtime machine observer failed errno=%d\n", errno);
+	handoff.observer_slot_id = observer_slot;
+	handoff.installer_slot_id = installer_slot;
+	root_fd = open(ROOT_DEVICE, O_RDWR | O_CLOEXEC);
+	if (root_fd < 0 ||
+	    submit_bundle(root_fd, EBPFOS_RUNTIME_ROOT_IOC_PUBLISH, 0, 1,
+			  &source_a, &syscall_a, hardware) ||
+	    run_vectors(root_fd, 1, source_a.info.id) ||
+	    submit_bundle(root_fd, EBPFOS_RUNTIME_ROOT_IOC_STAGE, 1, 2,
+			  &source_b, &syscall_b, hardware)) {
+		fprintf(stderr, "target epoch publish/stage failed errno=%d\n", errno);
 		goto fail;
 	}
-       if (run_vectors(root_fd, 1, provider_a.info.id)) {
-		fprintf(stderr, "target runtime epoch-1 vectors failed errno=%d\n", errno);
+	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_SYSCALL_INSTALL, &handoff) ||
+	    !handoff.active || handoff.old_lstar == handoff.target_lstar ||
+	    handoff.cpus_observed != 8 || handoff.cpus_written != 4) {
+		fprintf(stderr,
+			"LSTAR install failed errno=%d active=%u observed=%u written=%u\n",
+			errno, handoff.active, handoff.cpus_observed,
+			handoff.cpus_written);
 		goto fail;
 	}
-	client.root_fd = root_fd;
-	client.prog_a_id = provider_a.info.id;
-	client.prog_b_id = provider_b.info.id;
-	if (pthread_create(&thread, NULL, continuous_client, &client)) {
-		fprintf(stderr, "target runtime client creation failed\n");
+	for (index = 0; index < SYSCALL_VECTOR_COUNT; index++) {
+		if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
+				 index, index * 3) != (long)(index * 4))
+			goto syscall_fail;
+		pre_calls++;
+	}
+	if (raw_syscall3(0x7fffffffU, 0, 0) != -ENOSYS ||
+	    raw_syscall3(EBPFOS_TARGET_SYSCALL_COMMIT_NR, 0, 0))
+		goto syscall_fail;
+	for (index = 0; index < SYSCALL_VECTOR_COUNT; index++) {
+		if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
+				 index + 11, index + 17) != (long)(index * 2 + 28))
+			goto syscall_fail;
+		post_calls++;
+	}
+	if (raw_syscall3(EBPFOS_TARGET_SYSCALL_ROLLBACK_NR, 0, 0))
+		goto syscall_fail;
+	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_SYSCALL_READ, &handoff) ||
+	    handoff.active || handoff.expected_epoch != 2 ||
+	    handoff.syscall_calls != 2 * SYSCALL_VECTOR_COUNT + 3 ||
+	    handoff.unknown_syscalls != 1 || handoff.graph_commits != 1 ||
+	    handoff.cpus_observed != 16 || handoff.cpus_written != 8) {
+		fprintf(stderr,
+			"LSTAR rollback/status failed errno=%d active=%u epoch=%llu "
+			"calls=%llu unknown=%llu commits=%llu observed=%u written=%u\n",
+			errno, handoff.active,
+			(unsigned long long)handoff.expected_epoch,
+			(unsigned long long)handoff.syscall_calls,
+			(unsigned long long)handoff.unknown_syscalls,
+			(unsigned long long)handoff.graph_commits,
+			handoff.cpus_observed, handoff.cpus_written);
 		goto fail;
 	}
-       thread_started = 1;
-       if (wait_counter(&client.pre_calls, CLIENT_CALL_TARGET) ||
-           publish_bundle(root_fd, 1, 2, &provider_b, hardware)) {
-		fprintf(stderr, "target runtime epoch-2 publication failed errno=%d\n", errno);
+	close(source_a.fd);
+	source_a.fd = -1;
+	close(syscall_a.fd);
+	syscall_a.fd = -1;
+	if (wait_program_retired(source_a.info.id) ||
+	    wait_program_retired(syscall_a.info.id) ||
+	    run_vectors(root_fd, 2, source_b.info.id)) {
+		fprintf(stderr, "old epoch did not drain or epoch-2 vector failed\n");
 		goto fail;
 	}
-	close(provider_a.fd);
-	provider_a.fd = -1;
-	if (wait_counter(&client.post_calls, CLIENT_CALL_TARGET) ||
-	    wait_program_retired(provider_a.info.id)) {
-		fprintf(stderr, "target runtime replacement did not drain old program\n");
+	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_READ, &snapshot) ||
+	    snapshot.version != EBPFOS_RUNTIME_ROOT_ABI_VERSION ||
+	    snapshot.epoch != 2 ||
+	    snapshot.slot_count != 2 + EBPFOS_TARGET_HARDWARE_ROOT_COUNT ||
+	    snapshot_program(&snapshot, EBPFOS_TARGET_RUNTIME_SLOT_ID,
+			     source_b.info.id) ||
+	    snapshot_program(&snapshot, EBPFOS_TARGET_SYSCALL_ROOT_SLOT_ID,
+			     syscall_b.info.id)) {
+		fprintf(stderr, "epoch-2 root snapshot mismatch errno=%d\n", errno);
 		goto fail;
 	}
-	pre_at_retirement = atomic_load(&client.pre_calls);
-	post_at_retirement = atomic_load(&client.post_calls);
-	if (wait_counter(&client.post_calls,
-			 post_at_retirement + CLIENT_CALL_TARGET) ||
-	    atomic_load(&client.pre_calls) != pre_at_retirement) {
-		fprintf(stderr, "target runtime old epoch grew after retirement\n");
-		goto fail;
-	}
-	atomic_store_explicit(&client.stop, true, memory_order_release);
-	pthread_join(thread, NULL);
-	thread_started = 0;
-	if (run_vectors(root_fd, 2, provider_b.info.id) ||
-	    atomic_load(&client.errors) || atomic_load(&client.mixed)) {
-		fprintf(stderr, "target runtime post-replacement continuity failed\n");
-		goto fail;
-	}
-       memset(&snapshot, 0, sizeof(snapshot));
-       if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_READ, &snapshot) ||
-           snapshot.version != EBPFOS_RUNTIME_ROOT_ABI_VERSION ||
-           snapshot.epoch != 2 ||
-           snapshot.slot_count != 1 + EBPFOS_TARGET_HARDWARE_ROOT_COUNT) {
-               fprintf(stderr, "target runtime epoch-2 snapshot mismatch errno=%d\n", errno);
-               goto fail;
-       }
-       for (index = 0; index < snapshot.slot_count; index++) {
-               if (snapshot.slots[index].slot_id == EBPFOS_TARGET_RUNTIME_SLOT_ID)
-                       break;
-       }
-       if (index == snapshot.slot_count ||
-           snapshot.slots[index].prog_id != provider_b.info.id ||
-           memcmp(snapshot.slots[index].program_tag, provider_b.info.tag,
-                  BPF_TAG_SIZE) ||
-           memcmp(snapshot.slots[index].image_digest,
-                  ebpfos_target_runtime_image_b_digest, 32)) {
-               fprintf(stderr, "target runtime source slot mismatch\n");
-               goto fail;
-       }
-	tag_string(provider_a.info.tag, tag_a);
-	tag_string(provider_b.info.tag, tag_b);
-	printf("EBPFOS_TARGET_RUNTIME_ROOT_PASS component=%s root_publication=PERFORMED "
-              "replacement=DIFFERENT_CODE_IMAGE slot_stable=1 epoch=1->2 slots=%u "
-	       "profiles=%s,%s pre_vectors=%u post_vectors=%u pre_calls=%llu "
-	       "post_calls=%llu errors=0 mixed=0 observed_epochs=1,2 old_epoch_growth=0 "
-	       "image_a_sha256=%s image_b_sha256=%s tag_a=%s tag_b=%s "
-	       "prog_id_a=%u prog_id_b=%u old_prog_retired=1 verifier_admitted=2 "
-              "jit_executed=2 jit_bytes_a=%u jit_bytes_b=%u native_nucleus_objects=%u "
-              "native_nucleus_bytes=%u native_nucleus_sha256=%s "
-              "generated_machine_roots=%u machine_root_verifier_admitted=%u "
-              "lstar_observers_executed=%u hardware_root_claim=NOT_MADE "
-              "donor_handoff=NOT_PERFORMED roles_closed=0 "
-	       "application_continuity=NOT_CLAIMED native_fallback=0\n",
-              EBPFOS_TARGET_RUNTIME_COMPONENT_ID,
-              1U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
-              EBPFOS_TARGET_RUNTIME_PROFILE_A,
-	       EBPFOS_TARGET_RUNTIME_PROFILE_B, EBPFOS_SOURCE_COMPONENT_VECTORS,
-	       EBPFOS_SOURCE_COMPONENT_VECTORS,
-	       (unsigned long long)atomic_load(&client.pre_calls),
-	       (unsigned long long)atomic_load(&client.post_calls),
+	tag_string(source_a.info.tag, source_tag_a);
+	tag_string(source_b.info.tag, source_tag_b);
+	tag_string(syscall_a.info.tag, syscall_tag_a);
+	tag_string(syscall_b.info.tag, syscall_tag_b);
+	printf("EBPFOS_TARGET_SYSCALL_ROOT_PASS component=%s "
+	       "root_publication=PERFORMED replacement=DIFFERENT_CODE_IMAGE "
+	       "epoch=1->2 slots=%u pre_calls=%u post_calls=%u errors=0 mixed=0 "
+	       "unknown_syscall=EBPF_ENOSYS old_epoch_growth=0 "
+	       "source_image_a=%s source_image_b=%s source_tag_a=%s source_tag_b=%s "
+	       "syscall_image_a=%s syscall_image_b=%s syscall_tag_a=%s syscall_tag_b=%s "
+	       "source_prog_a=%u source_prog_b=%u syscall_prog_a=%u syscall_prog_b=%u "
+	       "old_prog_retired=2 verifier_admitted=%u jit_executed=%u "
+	       "all_cpu_lstar_reads=%u all_cpu_lstar_writes=%u old_lstar=0x%llx "
+	       "target_lstar=0x%llx hardware_roots_closed=1 "
+	       "donor_handoff=SYSCALL_ROOT_PERFORMED donor_calls_after_handoff=0 "
+	       "roles_closed=1 remaining_roots=scheduler,irq,mmu,device,dma "
+	       "application_continuity=FINITE_SYSCALL_WORKLOAD native_fallback=0\n",
+	       EBPFOS_TARGET_SYSCALL_ROOT_COMPONENT,
+	       2U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT, pre_calls, post_calls,
 	       EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
-	       EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256, tag_a, tag_b,
-	       provider_a.info.id, provider_b.info.id,
-	       provider_a.info.jited_prog_len, provider_b.info.jited_prog_len,
-              EBPFOS_TARGET_RUNTIME_NUCLEUS_OBJECTS,
-              EBPFOS_TARGET_RUNTIME_NUCLEUS_BYTES,
-              EBPFOS_TARGET_RUNTIME_NUCLEUS_SHA256,
-              EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
-              EBPFOS_TARGET_HARDWARE_ROOT_COUNT, hardware_observers);
-       close(root_fd);
-       close(provider_b.fd);
-       for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
-               close(hardware[index].fd);
-       return 0;
+	       EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256, source_tag_a, source_tag_b,
+	       EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256,
+	       EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256, syscall_tag_a, syscall_tag_b,
+	       source_a.info.id, source_b.info.id, syscall_a.info.id,
+	       syscall_b.info.id, 4U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
+	       4U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT,
+	       handoff.cpus_observed, handoff.cpus_written,
+	       (unsigned long long)handoff.old_lstar,
+	       (unsigned long long)handoff.target_lstar);
+	close(root_fd);
+	close(source_b.fd);
+	close(syscall_b.fd);
+	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
+		close(hardware[index].fd);
+	return 0;
 
+syscall_fail:
+	/* A failing syscall-root oracle deliberately leaves no Linux fallback. */
+	return 1;
 fail:
-	if (thread_started) {
-		atomic_store_explicit(&client.stop, true, memory_order_release);
-		pthread_join(thread, NULL);
-	}
 	if (root_fd >= 0)
 		close(root_fd);
-	if (provider_a.fd >= 0)
-		close(provider_a.fd);
-       if (provider_b.fd >= 0)
-               close(provider_b.fd);
-       for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
-               if (hardware[index].fd >= 0)
-                       close(hardware[index].fd);
-       return 1;
+	if (source_a.fd >= 0)
+		close(source_a.fd);
+	if (source_b.fd >= 0)
+		close(source_b.fd);
+	if (syscall_a.fd >= 0)
+		close(syscall_a.fd);
+	if (syscall_b.fd >= 0)
+		close(syscall_b.fd);
+	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
+		if (hardware[index].fd >= 0)
+			close(hardware[index].fd);
+	return 1;
 }

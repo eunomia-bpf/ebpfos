@@ -9,6 +9,7 @@ if [ -x /bin/ebpfos-target-root-test ]; then
 		echo "EBPFOS_TARGET_RUNTIME_ROOT_FAIL"
 		exec /bin/busybox poweroff -f
 	fi
+	runtime_root_handoff=1
 fi
 if [ -x /bin/ebpfos-target-source-test ]; then
 	if ! /bin/ebpfos-target-source-test; then
@@ -16,6 +17,10 @@ if [ -x /bin/ebpfos-target-source-test ]; then
 		exec /bin/busybox poweroff -f
 	fi
 fi
-echo "EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED"
+if [ "${runtime_root_handoff:-0}" = 1 ]; then
+	echo "EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=SYSCALL_ONLY handoff=SYSCALL_ROOT_PERFORMED"
+else
+	echo "EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED"
+fi
 /bin/busybox sync
 exec /bin/busybox poweroff -f

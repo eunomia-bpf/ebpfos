@@ -34,6 +34,14 @@ seed_config_sha=$(sha256sum "$OUT/ebpfos-seed.config" | awk '{print $1}')
 lineage_sha=$(sha256sum "$LINEAGE" | awk '{print $1}')
 koperation_executor=$(sed -n 's/.*"koperation_executor":"\([^"]*\)".*/\1/p' "$LINEAGE")
 test "$koperation_executor" = GENERATED_PRESENT
+runtime_root_expected=${TARGET_TINY_EXPECT_RUNTIME_ROOT:-0}
+if [ "$runtime_root_expected" = 1 ]; then
+	role_closure=SYSCALL_ONLY
+	handoff=SYSCALL_ROOT_PERFORMED
+else
+	role_closure=NOT_CLAIMED
+	handoff=NOT_PERFORMED
+fi
 cat >"$RESULT_DIR/command.txt" <<EOF
 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512M -kernel $BZIMAGE -initrd $INITRAMFS -append console=ttyS0\ earlyprintk=serial\ panic=-1 -nographic -no-reboot
 EOF
@@ -51,10 +59,10 @@ seed_config_sha256=$seed_config_sha
 config_lineage_sha256=$lineage_sha
 koperation_executor=$koperation_executor
 native_boot=DIAGNOSTIC_ONLY
-role_closure=NOT_CLAIMED
-handoff=NOT_PERFORMED
+role_closure=$role_closure
+handoff=$handoff
 source_runtime_expected=${TARGET_TINY_EXPECT_SOURCE:-0}
-runtime_root_expected=${TARGET_TINY_EXPECT_RUNTIME_ROOT:-0}
+runtime_root_expected=$runtime_root_expected
 EOF
 
 set +e
@@ -67,11 +75,14 @@ timeout 120 qemu-system-x86_64 \
 code=$?
 set -e
 if [ "$code" -ne 0 ] ||
-	! grep -Fq 'EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED' "$RESULT_DIR/stdout.log" ||
+	{ [ "$runtime_root_expected" = 0 ] &&
+	  ! grep -Fq 'EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED' "$RESULT_DIR/stdout.log"; } ||
+	{ [ "$runtime_root_expected" = 1 ] &&
+	  ! grep -Fq 'EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=SYSCALL_ONLY handoff=SYSCALL_ROOT_PERFORMED' "$RESULT_DIR/stdout.log"; } ||
 	{ [ "${TARGET_TINY_EXPECT_SOURCE:-0}" = 1 ] &&
 	  ! grep -Fq 'EBPFOS_TARGET_SOURCE_RUNTIME_PASS' "$RESULT_DIR/stdout.log"; } ||
-	{ [ "${TARGET_TINY_EXPECT_RUNTIME_ROOT:-0}" = 1 ] &&
-	  ! grep -Fq 'EBPFOS_TARGET_RUNTIME_ROOT_PASS' "$RESULT_DIR/stdout.log"; } ||
+	{ [ "$runtime_root_expected" = 1 ] &&
+	  ! grep -Fq 'EBPFOS_TARGET_SYSCALL_ROOT_PASS' "$RESULT_DIR/stdout.log"; } ||
 	grep -Eq 'WARNING:|BUG:|Oops:|not ok' "$RESULT_DIR/stdout.log"; then
 	printf 'status=failed exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
 	exit 1
