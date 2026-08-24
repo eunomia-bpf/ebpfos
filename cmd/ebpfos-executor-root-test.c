@@ -25,6 +25,9 @@
 #include "ebpfos-package.h"
 #include "ebpfos-sha256.h"
 #include "executor-root.generated.h"
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
+#include "source-component.generated.h"
+#endif
 
 #define CONTROL_PATH "/dev/ebpfos"
 #define PACKAGE_PATH "/opt/admission"
@@ -704,7 +707,8 @@ static int meta_load(const char *phase, int mutate_map, struct meta_image *meta,
 		  EBPFOS_BPF_RELOC_KFUNC },
 	};
 	int component_caller = !strcmp(phase, "component-caller") ||
-		!strcmp(phase, "hardware-root-caller");
+		!strcmp(phase, "hardware-root-caller") ||
+		!strcmp(phase, "source-component-caller");
 	int caller = !strncmp(phase, "caller", 6) || component_caller;
 	const char *map_symbol = caller ? "ebpfos_executor_import_manifest" :
 				       "ebpfos_executor_root_manifest";
@@ -1336,9 +1340,9 @@ static int seal_pair(struct ebpfos_package *package, int control,
 	       ebpfos_package_seal_component(package, control, second, &roles[1]) ? -1 : 0;
 }
 
-static int component_provider_load(
-	int control, unsigned int variant, int successor,
-	struct ebpfos_admitted_component *component)
+static int mapless_component_load(
+	int control, const char *descriptor_name, const char *object,
+	const char *section, struct ebpfos_admitted_component *component)
 {
 	union bpf_attr test_attr = {};
 	struct ebpfos_program_load_opts load = {
@@ -1352,23 +1356,15 @@ static int component_provider_load(
 		.admission_fd = -1,
 	};
 	char path[256];
-	const char *object;
 	void *wire = NULL, *signature = NULL;
 	size_t size = 0, signature_size = 0;
 	int error = -1;
 
 	memset(component, 0, sizeof(*component));
 	component->admission_fd = component->prog_fd = component->map_fd = -1;
-	if (variant == 1)
-		object = EBPFOS_COMPONENT_CALL_PROVIDER_V1_OBJECT;
-	else if (variant == 2)
-		object = EBPFOS_COMPONENT_CALL_PROVIDER_V2_OBJECT;
-	else {
-		errno = EINVAL;
-		return -1;
-	}
-	if (snprintf(path, sizeof(path), ROOT_PATH "/descriptors/component-%s-v%u.descriptor.bin",
-		     successor ? "successor" : "provider", variant) >=
+	if (!descriptor_name || !object || !section ||
+	    snprintf(path, sizeof(path), ROOT_PATH "/descriptors/%s.descriptor.bin",
+		     descriptor_name) >=
 		    (int)sizeof(path))
 		goto out;
 	wire = read_file(path, sizeof(descriptor), sizeof(descriptor), &size);
@@ -1377,8 +1373,8 @@ static int component_provider_load(
 	memcpy(&descriptor, wire, sizeof(descriptor));
 	free(wire);
 	wire = NULL;
-	if (snprintf(path, sizeof(path), ROOT_PATH "/signatures/component-%s-v%u.p7s",
-		     successor ? "successor" : "provider", variant) >=
+	if (snprintf(path, sizeof(path), ROOT_PATH "/signatures/%s.p7s",
+		     descriptor_name) >=
 		    (int)sizeof(path))
 		goto out;
 	signature = read_file(path, 0, EBPFOS_ADMISSION_MAX_SIGNATURE,
@@ -1387,7 +1383,7 @@ static int component_provider_load(
 			 (int)sizeof(path))
 		goto out;
 	component->prog_fd = ebpfos_load_program(
-		path, EBPFOS_COMPONENT_CALL_PROVIDER_SECTION, &load);
+		path, section, &load);
 	if (component->prog_fd < 0 ||
 	    fd_id(component->prog_fd, 1, &component->prog_id))
 		goto out;
@@ -1427,6 +1423,45 @@ out:
 	free(wire);
 	return error;
 }
+
+static int component_provider_load(
+	int control, unsigned int variant, int successor,
+	struct ebpfos_admitted_component *component)
+{
+	char descriptor[64];
+	const char *object;
+
+	if (variant == 1)
+		object = EBPFOS_COMPONENT_CALL_PROVIDER_V1_OBJECT;
+	else if (variant == 2)
+		object = EBPFOS_COMPONENT_CALL_PROVIDER_V2_OBJECT;
+	else {
+		errno = EINVAL;
+		return -1;
+	}
+	if (snprintf(descriptor, sizeof(descriptor), "component-%s-v%u",
+		     successor ? "successor" : "provider", variant) >=
+	    (int)sizeof(descriptor)) {
+		errno = EOVERFLOW;
+		return -1;
+	}
+	return mapless_component_load(
+		control, descriptor, object,
+		EBPFOS_COMPONENT_CALL_PROVIDER_SECTION, component);
+}
+
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
+static int source_component_provider_load(
+	int control, int successor, struct ebpfos_admitted_component *component)
+{
+	return mapless_component_load(
+		control,
+		successor ? "source-component-successor" :
+			    "source-component-provider",
+		EBPFOS_SOURCE_COMPONENT_PROVIDER_OBJECT,
+		EBPFOS_SOURCE_COMPONENT_CALL_SECTION, component);
+}
+#endif
 
 static int mmu_root_state_provider_load(
 	int control, int successor, struct ebpfos_admitted_component *component)
@@ -1751,6 +1786,24 @@ static void component_publish_call(
 	call->request.roles[2].role_type = EBPFOS_COMPONENT_CALL_ROLE_2;
 }
 
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
+static void source_component_publish_call(
+	struct ebpfos_executor_root_call *call, uint64_t expected, uint64_t target,
+	const struct ebpfos_admitted_component *provider, uint32_t flags)
+{
+	memset(call, 0, sizeof(*call));
+	call->action = EBPFOS_EXECUTOR_ROOT_ACTION_PUBLISH;
+	call->request.version = EBPFOS_EXECUTOR_ROOT_ABI_VERSION;
+	call->request.flags = flags;
+	call->request.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->request.expected_epoch = expected;
+	call->request.target_epoch = target;
+	call->request.role_count = 1;
+	call->request.roles[0].admission_fd = provider->admission_fd;
+	call->request.roles[0].role_type = EBPFOS_SOURCE_COMPONENT_ROLE_TYPE;
+}
+#endif
+
 static int run_component_import(
 	const struct meta_image *caller,
 	const struct ebpfos_component_import_test_ctx *input,
@@ -1794,6 +1847,30 @@ static void component_import_call(
 	memcpy(call->portal.context.input + sizeof(first), &second,
 	       sizeof(second));
 }
+
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
+static void source_component_import_call(
+	struct ebpfos_component_import_test_ctx *call, uint64_t epoch,
+	const struct ebpfos_source_test_vector *vector)
+{
+	memset(call, 0, sizeof(*call));
+	call->action = EBPFOS_EXECUTOR_IMPORT_ACTION_CALL;
+	call->portal.version = EBPFOS_EXECUTOR_IMPORT_MANIFEST_VERSION;
+	call->portal.flags = EBPFOS_EXECUTOR_CALL_F_EXPECT_EPOCH;
+	call->portal.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.role_type = EBPFOS_SOURCE_COMPONENT_ROLE_TYPE;
+	call->portal.expected_epoch = epoch;
+	call->portal.context_size = sizeof(call->portal.context);
+	call->portal.method_id = vector->method_id;
+	call->portal.context.version = EBPFOS_COMPONENT_CALL_ABI_VERSION;
+	call->portal.context.method_id = vector->method_id;
+	call->portal.context.object_id = EBPFOS_EXECUTOR_ROOT_OBJECT_ID;
+	call->portal.context.epoch = epoch;
+	call->portal.context.input_size = vector->input_size;
+	call->portal.context.output_capacity = sizeof(vector->expected);
+	memcpy(call->portal.context.input, vector->args, vector->input_size);
+}
+#endif
 
 static void mmu_root_state_import_call(
 	struct ebpfos_component_import_test_ctx *call, uint64_t epoch)
@@ -1899,6 +1976,23 @@ static int component_output_exact(
 	       output->portal.context.output_size != sizeof(actual) ||
 	       actual != expected ? -1 : 0;
 }
+
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
+static int source_component_output_exact(
+	const struct ebpfos_component_import_test_ctx *output,
+	const struct ebpfos_source_test_vector *vector, uint64_t epoch,
+	uint32_t prog_id)
+{
+	uint64_t actual = 0;
+
+	memcpy(&actual, output->portal.context.output, sizeof(actual));
+	return output->portal.observed_epoch != epoch ||
+	       output->portal.provider_prog_id != prog_id ||
+	       output->portal.provider_status || output->portal.context.status ||
+	       output->portal.context.output_size != sizeof(actual) ||
+	       actual != vector->expected ? -1 : 0;
+}
+#endif
 
 static uint8_t mmu_workload_byte(uint64_t sequence)
 {
@@ -2300,6 +2394,161 @@ out:
 	return result;
 }
 
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
+static int source_component_portal_focused(void)
+{
+	static const struct ebpfos_package_expectation expectation = {
+		.profile = "fault-test",
+		.realm_id = "44306f2b7acc4442b4ea2e690c9e18d5",
+		.root_bundle_id = "file-provider-fault-test-root-v1",
+		.kernel_abi_sha256 =
+			"sha256:30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b",
+	};
+	struct ebpfos_admitted_component source = {}, target = {}, failed = {};
+	struct ebpfos_executor_root_call publish_in, publish_out;
+	struct ebpfos_component_import_test_ctx call_in, call_out;
+	struct ebpfos_component_desc_v1 publisher_desc, successor_publisher_desc;
+	struct ebpfos_component_desc_v1 caller_desc;
+	struct meta_image publisher = {}, successor_publisher = {}, caller = {};
+	struct ebpfos_package *package = NULL;
+	void *publisher_sig = NULL, *successor_publisher_sig = NULL;
+	void *caller_sig = NULL;
+	size_t publisher_sig_size = 0, successor_publisher_sig_size = 0;
+	size_t caller_sig_size = 0;
+	uint32_t old_id = 0, failed_id = 0;
+	unsigned int index;
+	const char *stage = "initialize";
+	int control = -1, result = 1;
+
+	source.admission_fd = source.prog_fd = source.map_fd = -1;
+	target.admission_fd = target.prog_fd = target.map_fd = -1;
+	failed.admission_fd = failed.prog_fd = failed.map_fd = -1;
+	publisher.admission_fd = publisher.prog_fd = publisher.map_fd = -1;
+	successor_publisher.admission_fd = successor_publisher.prog_fd =
+		successor_publisher.map_fd = -1;
+	caller.admission_fd = caller.prog_fd = caller.map_fd = -1;
+	stage = "open-control";
+	control = open(CONTROL_PATH, O_RDWR | O_CLOEXEC);
+	if (control < 0)
+		goto out;
+	stage = "package-open";
+	if (ebpfos_package_open(PACKAGE_PATH, &expectation, &package) ||
+	    ebpfos_package_verify(package, 1) ||
+	    ebpfos_package_activate_policy(package, control, 1) ||
+	    ebpfos_package_activate_policy(package, control, 2))
+		goto out;
+	stage = "meta-load";
+	if (meta_load("source-component-publisher", 0, &publisher,
+		      &publisher_desc, &publisher_sig, &publisher_sig_size) ||
+	    meta_seal(control, &publisher, &publisher_desc, publisher_sig,
+		      publisher_sig_size) ||
+	    meta_load("source-component-successor-publisher", 0,
+		      &successor_publisher, &successor_publisher_desc,
+		      &successor_publisher_sig, &successor_publisher_sig_size) ||
+	    meta_seal(control, &successor_publisher, &successor_publisher_desc,
+		      successor_publisher_sig, successor_publisher_sig_size) ||
+	    meta_load("source-component-caller", 0, &caller, &caller_desc,
+		      &caller_sig, &caller_sig_size) ||
+	    meta_seal(control, &caller, &caller_desc, caller_sig, caller_sig_size))
+		goto out;
+	stage = "source-load";
+	if (source_component_provider_load(control, 0, &source))
+		goto out;
+	old_id = source.prog_id;
+	stage = "publish-epoch-1";
+	source_component_publish_call(&publish_in, 0, 1, &source, 0);
+	if (run_meta(&publisher, &publish_in, &publish_out, 0))
+		goto out;
+	stage = "epoch-1-vectors";
+	for (index = 0; index < EBPFOS_SOURCE_COMPONENT_VECTORS; index++) {
+		source_component_import_call(
+			&call_in, 1, &ebpfos_source_test_vectors[index]);
+		if (run_component_import(&caller, &call_in, &call_out, 0) ||
+		    source_component_output_exact(
+			    &call_out, &ebpfos_source_test_vectors[index], 1,
+			    source.prog_id))
+			goto out;
+	}
+	stage = "method-mismatch";
+	source_component_import_call(&call_in, 1, &ebpfos_source_test_vectors[0]);
+	call_in.portal.method_id ^= 1;
+	call_in.portal.context.method_id = call_in.portal.method_id;
+	if (run_component_import(&caller, &call_in, &call_out, -ENOENT))
+		goto out;
+	stage = "rollback-load";
+	if (source_component_provider_load(control, 1, &failed))
+		goto out;
+	failed_id = failed.prog_id;
+	source_component_publish_call(
+		&publish_in, 1, 2, &failed,
+		EBPFOS_EXECUTOR_ROOT_F_TEST_FAIL_AFTER_STAGE);
+	stage = "rollback-publish";
+	if (run_meta(&successor_publisher, &publish_in, &publish_out,
+		     -ECANCELED) ||
+	    admission_state(control, &failed, EBPFOS_ADMISSION_BURNED))
+		goto out;
+	ebpfos_admitted_component_close(&failed);
+	if (wait_retired(failed_id, 1))
+		goto out;
+	stage = "rollback-call";
+	source_component_import_call(&call_in, 1, &ebpfos_source_test_vectors[0]);
+	if (run_component_import(&caller, &call_in, &call_out, 0) ||
+	    source_component_output_exact(&call_out,
+		&ebpfos_source_test_vectors[0], 1, source.prog_id))
+		goto out;
+	stage = "successor-load";
+	if (source_component_provider_load(control, 1, &target))
+		goto out;
+	stage = "publish-epoch-2";
+	source_component_publish_call(&publish_in, 1, 2, &target, 0);
+	if (run_meta(&successor_publisher, &publish_in, &publish_out, 0))
+		goto out;
+	stage = "epoch-2-vectors";
+	for (index = 0; index < EBPFOS_SOURCE_COMPONENT_VECTORS; index++) {
+		source_component_import_call(
+			&call_in, 2, &ebpfos_source_test_vectors[index]);
+		if (run_component_import(&caller, &call_in, &call_out, 0) ||
+		    source_component_output_exact(
+			    &call_out, &ebpfos_source_test_vectors[index], 2,
+			    target.prog_id))
+			goto out;
+	}
+	ebpfos_admitted_component_close(&source);
+	stage = "old-retirement";
+	if (wait_retired(old_id, 1))
+		goto out;
+	stage = "emit-marker";
+	if (emit_atomic_marker(
+		"EBPFOS_SOURCE_COMPONENT_PORTAL_PASS provider=canonical-bpf component=%s methods=%u vectors_pre=%u vectors_post=%u epoch=1->2 old_prog_id=%u new_prog_id=%u interface=%s object=%s load_image=%s alpha=EXACT rollback=BURNED:1 failed_id=RETIRED:1 old_id=RETIRED:1 method_mismatch=ENOENT direct_test_run=EPERM instance_replacement=SAME_IMAGE code_hot_swap_claim=NOT_MADE concurrent_calls=NOT_TESTED xdp=VERIFIER_ADAPTER_ONLY native_fallback=0 roles_closed=0 hardware_root_claim=NOT_MADE\n",
+		EBPFOS_SOURCE_COMPONENT_ID, EBPFOS_SOURCE_COMPONENT_EXPORTS,
+		EBPFOS_SOURCE_COMPONENT_VECTORS, EBPFOS_SOURCE_COMPONENT_VECTORS,
+		old_id, target.prog_id,
+		EBPFOS_SOURCE_COMPONENT_CALL_INTERFACE_SHA256,
+		EBPFOS_SOURCE_COMPONENT_OBJECT_SHA256,
+		EBPFOS_SOURCE_COMPONENT_LOAD_IMAGE_SHA256))
+		goto out;
+	result = 0;
+out:
+	free(publisher_sig);
+	free(successor_publisher_sig);
+	free(caller_sig);
+	meta_close(&caller);
+	meta_close(&successor_publisher);
+	meta_close(&publisher);
+	ebpfos_admitted_component_close(&source);
+	ebpfos_admitted_component_close(&target);
+	ebpfos_admitted_component_close(&failed);
+	ebpfos_package_close(package);
+	if (control >= 0)
+		close(control);
+	if (result)
+		fprintf(stderr,
+			"EBPFOS_SOURCE_COMPONENT_PORTAL_FAIL stage=%s errno=%d\n",
+			stage, errno);
+	return result;
+}
+#endif
+
 static int hardware_root_focused(void)
 {
 	static const struct ebpfos_package_expectation expectation = {
@@ -2602,6 +2851,10 @@ int main(int argc, char **argv)
 
 	if (argc == 2 && !strcmp(argv[1], "--component-call-focused"))
 		return component_call_focused();
+#ifdef EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT
+	if (argc == 2 && !strcmp(argv[1], "--source-component-focused"))
+		return source_component_portal_focused();
+#endif
 	if (argc == 2 && !strcmp(argv[1], "--hardware-root-focused"))
 		return hardware_root_focused();
 	if (argc != 1) {

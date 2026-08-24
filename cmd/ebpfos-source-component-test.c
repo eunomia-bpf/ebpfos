@@ -221,7 +221,7 @@ int main(void)
 			&ebpfos_source_test_vectors[index];
 
 		memset(&input, 0, sizeof(input));
-		input.dispatch_slot = vector->dispatch_slot;
+		input.dispatch_slot = vector->method_id;
 		memcpy(input.args, vector->args, sizeof(input.args));
 		input.result = UINT64_C(0x5a5a5a5a5a5a5a5a);
 		input.status = UINT64_MAX;

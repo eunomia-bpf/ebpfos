@@ -265,6 +265,29 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 			exit 2
 		fi
 	done
+	if [ "$TEST_SCOPE" = source-component-kunit ]; then
+		for source_file in \
+			source-component.bpf.o source-component.generated.h \
+			source-component.contract.json source-component.package.json \
+			descriptors/source-component-provider.descriptor.bin \
+			descriptors/source-component-successor.descriptor.bin \
+			descriptors/source-component-publisher.descriptor.bin \
+			descriptors/source-component-successor-publisher.descriptor.bin \
+			descriptors/source-component-caller.descriptor.bin \
+			signatures/source-component-provider.p7s \
+			signatures/source-component-successor.p7s \
+			signatures/source-component-publisher.p7s \
+			signatures/source-component-successor-publisher.p7s \
+			signatures/source-component-caller.p7s \
+			maps/source-component-publisher.manifest.bin \
+			maps/source-component-successor-publisher.manifest.bin \
+			maps/source-component-caller.manifest.bin; do
+			[ -f "$EXECUTOR_ROOT_PACKAGE/$source_file" ] || {
+				echo "missing source component portal artifact: $source_file" >&2
+				exit 2
+			}
+		done
+	fi
 	hardware_descriptors=0
 	for descriptor in "$EXECUTOR_ROOT_PACKAGE"/descriptors/hardware-root-provider-*.descriptor.bin; do
 		[ -f "$descriptor" ] || continue

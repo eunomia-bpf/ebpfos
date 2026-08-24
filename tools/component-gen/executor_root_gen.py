@@ -366,6 +366,18 @@ def runtime_header(value: dict[str, Any], program: dict[str, Any]) -> bytes:
             '#define EBPFOS_MMU_ROOT_STATE_ALPHA_SHA256 "%s"' %
             component["root_state"]["alpha_sha256"],
         ))
+    source = program.get("source_component")
+    if source:
+        lines.extend((
+            '#define EBPFOS_EXECUTOR_ROOT_HAS_SOURCE_COMPONENT 1',
+            '#define EBPFOS_SOURCE_COMPONENT_PROVIDER_OBJECT "%s"' %
+            source["object"],
+            '#define EBPFOS_SOURCE_COMPONENT_ROLE_TYPE 0x%016xULL' %
+            source["role_type"],
+            '#define EBPFOS_SOURCE_COMPONENT_LOAD_IMAGE_SHA256 "%s"' %
+            source["program"]["load_image_sha256"],
+            '#define EBPFOS_SOURCE_COMPONENT_ADMISSION_PROFILE "test-only-wrapper"',
+        ))
     hardware = program.get("hardware_root")
     if hardware:
         lines.extend((
@@ -577,6 +589,133 @@ def audit_mapless_program(obj: pathlib.Path, section_name: str) -> dict[str, Any
     image = parsed["data"][section["offset"]:section["offset"] + section["size"]]
     return {"elf_sha256": digest(obj.read_bytes()), "instructions": len(image) // 8,
             "load_image_sha256": digest(image)}
+
+
+def source_component_package(package: pathlib.Path,
+                             vmlinux: pathlib.Path) -> dict[str, Any]:
+    if (not package.is_dir() or package.is_symlink() or
+            not vmlinux.is_file() or vmlinux.is_symlink()):
+        fail("source component package and vmlinux must be regular inputs")
+    manifest_path = package / "source-component.manifest.json"
+    if not manifest_path.is_file() or manifest_path.is_symlink():
+        fail("source component package manifest is absent")
+    manifest = load(manifest_path)
+    exact_keys(manifest, {"artifact_kind", "artifacts", "component_id",
+                          "counts", "coverage", "format_version", "inputs",
+                          "kbuild_context", "tools", "whole_image_reconciliation"},
+               "source component manifest")
+    if (manifest_path.read_bytes() != canonical(manifest) or
+            manifest["artifact_kind"] != "ebpfos-source-component-package" or
+            manifest["format_version"] != 1):
+        fail("source component package identity mismatch")
+    artifacts = manifest["artifacts"]
+    if not isinstance(artifacts, dict) or not artifacts:
+        fail("source component artifact set is empty")
+    expected = {"source-component.manifest.json", *artifacts}
+    entries = list(package.iterdir())
+    actual = {path.name for path in entries}
+    if (actual != expected or
+            any(not path.is_file() or path.is_symlink() for path in entries)):
+        fail("source component package file closure mismatch")
+    artifact_bytes: dict[str, bytes] = {}
+    for name, record in artifacts.items():
+        if (not isinstance(name, str) or "/" in name or name in ("", ".", "..") or
+                not isinstance(record, dict)):
+            fail("source component artifact name is unsafe")
+        exact_keys(record, {"bytes", "sha256"}, f"source artifact {name}")
+        data = (package / name).read_bytes()
+        if (not isinstance(record["bytes"], int) or record["bytes"] != len(data) or
+                record["sha256"] != digest(data)):
+            fail(f"source component artifact mismatch: {name}")
+        artifact_bytes[name] = data
+    required = {"contract.json", "provider.ll", "source-component.bpf.o",
+                "source-component.generated.h"}
+    if not required <= set(artifact_bytes):
+        fail("source component runtime artifact closure is incomplete")
+    inputs = manifest["inputs"]
+    if (not isinstance(inputs, dict) or
+            inputs.get("kernel_vmlinux_sha256") != digest(vmlinux.read_bytes())):
+        fail("source component package/vmlinux identity mismatch")
+    counts = manifest["counts"]
+    coverage = manifest["coverage"]
+    if (not isinstance(counts, dict) or not isinstance(coverage, dict) or
+            counts.get("unknown") != 0 or counts.get("imports") != 0 or
+            counts.get("globals") != 0 or
+            coverage.get("classification_complete") is not True or
+            coverage.get("native_fallback") != 0):
+        fail("source component is not a closed mapless provider")
+    contract_value = json.loads(artifact_bytes["contract.json"])
+    if not isinstance(contract_value, dict):
+        fail("source component contract is not an object")
+    exact_keys(contract_value, {"artifact_kind", "authority", "capabilities",
+                                "component_id", "dispatch", "effects", "exports",
+                                "format_version", "implementation", "imports",
+                                "state_schema"}, "source component contract")
+    if (artifact_bytes["contract.json"] != canonical(contract_value) or
+            contract_value["artifact_kind"] != "ebpfos-generated-component-contract" or
+            contract_value["format_version"] != 1 or
+            contract_value["component_id"] != manifest["component_id"] or
+            contract_value["implementation"] != "canonical-bpf" or
+            contract_value["imports"] or contract_value["state_schema"] or
+            contract_value["capabilities"] != ["compute.scalar"] or
+            contract_value["effects"] != ["compute.pure"]):
+        fail("source component contract is not the supported bottom-lattice profile")
+    dispatch = contract_value["dispatch"]
+    call = dispatch.get("component_call") if isinstance(dispatch, dict) else None
+    if not isinstance(call, dict):
+        fail("source component call contract is absent")
+    required_call = {"abi", "argument_encoding", "context_size", "interface_sha256",
+                     "methods", "program", "provider_ir_sha256", "provider_type_id",
+                     "publication", "result_encoding", "runtime_schema_u64",
+                     "section", "subprogram_strategy"}
+    if set(call) != required_call:
+        fail("source component call contract fields differ")
+    methods = call["methods"]
+    if (call["abi"] != "ebpfos-component-call-frame-v1" or
+            call["context_size"] != COMPONENT_CONTEXT_SIZE or
+            call["argument_encoding"] != "little-endian-u64-slots" or
+            call["result_encoding"] != "little-endian-u64" or
+            call["publication"] != "executor-root-generated-binding-required" or
+            call["provider_ir_sha256"] != digest(artifact_bytes["provider.ll"]) or
+            not isinstance(call["provider_type_id"], int) or
+            not call["provider_type_id"] or
+            not isinstance(call["runtime_schema_u64"], int) or
+            not call["runtime_schema_u64"] or
+            not isinstance(methods, list) or not methods):
+        fail("source component call contract is invalid")
+    previous = 0
+    for index, method in enumerate(methods):
+        if not isinstance(method, dict):
+            fail("source component method is not an object")
+        exact_keys(method, {"input_bytes", "method_id", "output_bytes", "signature"},
+                   f"source component method {index}")
+        method_id = method["method_id"]
+        if (not isinstance(method_id, int) or method_id <= previous or
+                method_id > 0xffffffff or
+                not isinstance(method["input_bytes"], int) or
+                method["input_bytes"] < 0 or
+                method["input_bytes"] > 128 or
+                method["input_bytes"] % 8 or method["output_bytes"] != 8):
+            fail("source component methods are not canonical portal methods")
+        previous = method_id
+    interface = {name: call[name] for name in
+                 ("abi", "context_size", "argument_encoding",
+                  "result_encoding", "methods")}
+    if call["interface_sha256"] != digest(canonical(interface)):
+        fail("source component interface digest mismatch")
+    object_path = package / "source-component.bpf.o"
+    program = audit_mapless_program(object_path, call["section"])
+    if program["elf_sha256"] != artifacts["source-component.bpf.o"]["sha256"]:
+        fail("source component ELF identity mismatch")
+    role_seed = hashlib.sha256(
+        b"eBPFOS-source-component-role-v1\0" +
+        contract_value["component_id"].encode("utf-8") + b"\0" +
+        bytes.fromhex(call["interface_sha256"][7:])
+    ).digest()
+    role_type = int.from_bytes(role_seed[:8], "little") or 1
+    return {"manifest": manifest, "contract": contract_value, "call": call,
+            "program": program, "role_type": role_type,
+            "package": package, "object": object_path}
 
 
 def audit_stateful_program(obj: pathlib.Path, section_name: str,
@@ -1057,6 +1196,74 @@ def make_component_call_descriptor(host_digest: bytes, program: dict[str, Any],
     return admission_wire.pack_stateless_component_descriptor(fields)
 
 
+def make_source_component_descriptor(host_digest: bytes,
+                                     source: dict[str, Any],
+                                     predecessor: dict[str, Any]) -> bytes:
+    contract_value = source["contract"]
+    call = source["call"]
+    program = source["program"]
+    component_id = hashlib.sha256(
+        b"eBPFOS-source-component-id-v1\0" +
+        contract_value["component_id"].encode("utf-8")
+    ).digest()[:16]
+    transition = int.from_bytes(hashlib.sha256(
+        b"eBPFOS-source-component-transition-v1\0" + component_id
+    ).digest()[:8], "little") or 1
+    contract_digest = bytes.fromhex(
+        source["manifest"]["artifacts"]["contract.json"]["sha256"][7:]
+    )
+    interface_digest = bytes.fromhex(call["interface_sha256"][7:])
+    fields = {
+        "flags": admission_wire.DESCRIPTOR_FLAG_TEST_ONLY,
+        "domain": COMPONENT_CALL_DOMAIN,
+        "use": COMPONENT_CALL_USE,
+        "code_format": admission_wire.CODE_FORMAT_BPF_ELF,
+        "verifier_profile": COMPONENT_CALL_PROFILE,
+        "realm_id": bytes.fromhex("44306f2b7acc4442b4ea2e690c9e18d5"),
+        "policy_generation": predecessor["policy_generation"],
+        "policy_record_digest": predecessor["policy_digest"],
+        "host_policy_sha256": host_digest,
+        "component_id": component_id,
+        "component_version": 1,
+        "provider_type_id": call["provider_type_id"],
+        "transition_id": transition,
+        "predecessor_policy_generation": predecessor["policy_generation"],
+        "predecessor_policy_digest": predecessor["policy_digest"],
+        "predecessor_content_digest": predecessor["content_digest"],
+        "contract_sha256": contract_digest,
+        "interface_sha256": interface_digest,
+        "authority_sha256": hashlib.sha256(
+            b"eBPFOS-bottom-authority-v1\0"
+        ).digest(),
+        "abstract_schema_sha256": hashlib.sha256(
+            b"eBPFOS-source-component-state-v1\0" +
+            canonical(contract_value["state_schema"])
+        ).digest(),
+        "concrete_schema_sha256": hashlib.sha256(
+            b"eBPFOS-component-call-frame-v1\0" + interface_digest
+        ).digest(),
+        "attested_elf_sha256": bytes.fromhex(program["elf_sha256"][7:]),
+        "load_image_sha256": bytes.fromhex(program["load_image_sha256"][7:]),
+        "initial_map_sha256": hashlib.sha256(b"").digest(),
+        "abi_id": COMPONENT_CALL_ABI_ID,
+        "abi_version": 1,
+        "context_size": COMPONENT_CONTEXT_SIZE,
+        "runtime_schema_u64": call["runtime_schema_u64"],
+        "capability_mask": 0,
+        "effect_mask": 0,
+        "prog_type": admission_wire.BPF_PROG_TYPE_SYSCALL,
+        "semantic_prog_flags": COMPONENT_CALL_FLAGS,
+        "exact_insn_count": program["instructions"],
+        "max_verified_insns": 1_000_000,
+        "max_stack_depth": 512,
+        "max_ctx_offset": COMPONENT_CONTEXT_SIZE,
+        "max_tail_calls": 0,
+        "max_call_bytes": COMPONENT_CONTEXT_SIZE,
+        "resource": {name: 0 for name in admission_wire.RESOURCE_INPUT_FIELDS},
+    }
+    return admission_wire.pack_stateless_component_descriptor(fields)
+
+
 def mmu_root_state_image(platform_digest: str, root_state_id: int,
                          generation: int) -> tuple[bytes, bytes, bytes]:
     if not root_state_id or not generation:
@@ -1335,6 +1542,9 @@ def bundle(command: argparse.Namespace) -> None:
     if runtime_policy_digest != command.runtime_policy_sha256:
         fail("runtime policy digest differs from the pinned root input")
     host_digest = bytes.fromhex(runtime_policy_digest[7:])
+    source_component = (source_component_package(
+        command.source_component_package, command.vmlinux
+    ) if command.source_component_package is not None else None)
     v1_audit = provider_audits["portal-v1"]
     portal_provider = {
         "section": v1_audit["program"]["section"],
@@ -1575,6 +1785,58 @@ def bundle(command: argparse.Namespace) -> None:
     require_policy_covers_descriptor(
         command.package, policy, component_caller_descriptor
     )
+    source_component_bundle = None
+    if source_component is not None:
+        source_descriptor = make_source_component_descriptor(
+            host_digest, source_component, role_sets["source"][0]
+        )
+        source_successor = mapless_successor_descriptor(source_descriptor)
+        for descriptor in (source_descriptor, source_successor):
+            require_policy_covers_descriptor(command.package, policy, descriptor)
+        source_role = descriptor_role_bytes(source_descriptor)
+        source_role["role_type"] = source_component["role_type"]
+        source_successor_role = descriptor_role_bytes(source_successor)
+        source_successor_role["role_type"] = source_component["role_type"]
+        source_manifest = manifest_bytes(value, [source_role])
+        source_successor_manifest = manifest_bytes(value, [source_successor_role])
+        source_publisher = make_descriptor(
+            host_digest, publisher_program, source_manifest, source_role,
+            context_size, command.contract.read_bytes(),
+        )
+        source_successor_publisher = make_descriptor(
+            host_digest, publisher_program, source_successor_manifest,
+            source_successor_role, context_size, command.contract.read_bytes(),
+        )
+        source_import_manifest = import_manifest_set_bytes(
+            value, [{
+                "role": source_role,
+                "method_id": method["method_id"],
+                "discriminator_offset": 8,
+                "discriminator_size": 8,
+                "discriminator_value": method["method_id"],
+                "discriminator_mask": (1 << 64) - 1,
+            } for method in source_component["call"]["methods"]],
+        )
+        source_caller = make_caller_descriptor(
+            host_digest, component_caller_program, source_import_manifest,
+            source_role, COMPONENT_IMPORT_TEST_CONTEXT_SIZE,
+            canonical(source_component["contract"]),
+        )
+        for descriptor in (source_publisher, source_successor_publisher,
+                           source_caller):
+            require_policy_covers_descriptor(command.package, policy, descriptor)
+        source_component_bundle = {
+            "provider": source_descriptor,
+            "successor": source_successor,
+            "publisher": source_publisher,
+            "successor_publisher": source_successor_publisher,
+            "caller": source_caller,
+            "manifest": source_manifest,
+            "successor_manifest": source_successor_manifest,
+            "import_manifest": source_import_manifest,
+            "role": source_role,
+            "successor_role": source_successor_role,
+        }
     stage = pathlib.Path(tempfile.mkdtemp(prefix=".executor-root.", dir=command.output.parent))
     try:
         (stage / "descriptors").mkdir()
@@ -1595,6 +1857,19 @@ def bundle(command: argparse.Namespace) -> None:
                         stage / "mmu-root-state.bpf.o")
         for index, obj in enumerate(command.component_provider_objects, 1):
             shutil.copyfile(obj, stage / f"component-provider-v{index}.bpf.o")
+        if source_component is not None:
+            shutil.copyfile(source_component["object"],
+                            stage / "source-component.bpf.o")
+            shutil.copyfile(
+                source_component["package"] / "source-component.generated.h",
+                stage / "source-component.generated.h",
+            )
+            shutil.copyfile(source_component["package"] / "contract.json",
+                            stage / "source-component.contract.json")
+            shutil.copyfile(
+                source_component["package"] / "source-component.manifest.json",
+                stage / "source-component.package.json",
+            )
         (stage / "executor-root.generated.h").write_bytes(
             runtime_header(value, {"kfunc_btf_ids": kfunc_ids,
                                    "portal_provider": portal_provider,
@@ -1647,7 +1922,12 @@ def bundle(command: argparse.Namespace) -> None:
                                    "rotation_policy": {
                                        "generation": rotation_generation,
                                        "record_digest": rotation_digest,
-                                   }})
+                                   },
+                                   **({"source_component": {
+                                       "object": "source-component.bpf.o",
+                                       "role_type": source_component["role_type"],
+                                       "program": source_component["program"],
+                                   }} if source_component is not None else {})})
         )
         for phase, (prefix, _, _) in portal_maps.items():
             (stage / "maps" / f"{phase}-provider.prefix.bin").write_bytes(prefix)
@@ -1814,6 +2094,60 @@ def bundle(command: argparse.Namespace) -> None:
                 "signature": f"signatures/{name}.p7s",
                 "max_signature_bytes": 16384,
             })
+        if source_component_bundle is not None:
+            for name, descriptor in (
+                ("source-component-provider", source_component_bundle["provider"]),
+                ("source-component-successor", source_component_bundle["successor"]),
+            ):
+                descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
+                payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
+                descriptor_path.write_bytes(descriptor)
+                payload_path.write_bytes(
+                    admission_wire.admission_signing_payload(descriptor)
+                )
+                records.append({
+                    "id": name,
+                    "content_digest": admission_wire.content_digest(descriptor),
+                    "descriptor": file_record(stage, descriptor_path),
+                    "resources": [],
+                    "signing_payload": file_record(stage, payload_path),
+                })
+                requests.append({
+                    "id": name,
+                    "payload": payload_path.relative_to(stage).as_posix(),
+                    "signature": f"signatures/{name}.p7s",
+                    "max_signature_bytes": 16384,
+                })
+            for name, descriptor, image in (
+                ("source-component-publisher", source_component_bundle["publisher"],
+                 source_component_bundle["manifest"]),
+                ("source-component-successor-publisher",
+                 source_component_bundle["successor_publisher"],
+                 source_component_bundle["successor_manifest"]),
+                ("source-component-caller", source_component_bundle["caller"],
+                 source_component_bundle["import_manifest"]),
+            ):
+                image_path = stage / "maps" / f"{name}.manifest.bin"
+                descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
+                payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
+                image_path.write_bytes(image)
+                descriptor_path.write_bytes(descriptor)
+                payload_path.write_bytes(
+                    admission_wire.admission_signing_payload(descriptor)
+                )
+                records.append({
+                    "id": name,
+                    "content_digest": admission_wire.content_digest(descriptor),
+                    "descriptor": file_record(stage, descriptor_path),
+                    "map_image": file_record(stage, image_path),
+                    "signing_payload": file_record(stage, payload_path),
+                })
+                requests.append({
+                    "id": name,
+                    "payload": payload_path.relative_to(stage).as_posix(),
+                    "signature": f"signatures/{name}.p7s",
+                    "max_signature_bytes": 16384,
+                })
         for name, descriptor in portal_descriptors.items():
             descriptor_path = stage / "descriptors" / f"{name}.descriptor.bin"
             payload_path = stage / "descriptors" / f"{name}.signing-payload.bin"
@@ -1993,6 +2327,31 @@ def bundle(command: argparse.Namespace) -> None:
                         "amplification": "signed-role-authority-swap"
                     },
                     "runtime_claim": "generic-root-mechanism-only-no-platform-role-closure"}
+        if source_component_bundle is not None:
+            manifest["source_component"] = {
+                "boundary": "canonical-bpf-provider-via-test-meta-caller",
+                "component_id": source_component["contract"]["component_id"],
+                "source_package_manifest_sha256": digest(
+                    (source_component["package"] /
+                     "source-component.manifest.json").read_bytes()
+                ),
+                "object": file_record(stage, stage / "source-component.bpf.o"),
+                "generated_header": file_record(
+                    stage, stage / "source-component.generated.h"
+                ),
+                "contract": file_record(
+                    stage, stage / "source-component.contract.json"
+                ),
+                "package_manifest": file_record(
+                    stage, stage / "source-component.package.json"
+                ),
+                "program": source_component["program"],
+                "role_type": f"0x{source_component['role_type']:016x}",
+                "methods": source_component["call"]["methods"],
+                "instance_replacement": "same-load-image",
+                "code_hot_swap_claim": "not-made",
+                "roles_closed": 0,
+            }
         (stage / "manifest.json").write_bytes(canonical(manifest))
         stage.rename(command.output)
     except BaseException:
@@ -2049,6 +2408,20 @@ def verify(command: argparse.Namespace) -> None:
                 not SHA256.fullmatch(root_state["mapping_set_sha256"]) or
                 not SHA256.fullmatch(root_state["alpha_sha256"])):
             fail("MMU root-state boundary is invalid")
+        source = manifest.get("source_component")
+        if source is not None:
+            if (command.source_component_package is None or
+                    source.get("boundary") !=
+                    "canonical-bpf-provider-via-test-meta-caller" or
+                    source.get("instance_replacement") != "same-load-image" or
+                    source.get("code_hot_swap_claim") != "not-made" or
+                    source.get("roles_closed") != 0 or
+                    not re.fullmatch(r"0x[0-9a-f]{16}",
+                                     source.get("role_type", ""))):
+                fail("source component runtime boundary is invalid")
+            for name in ("object", "generated_header", "contract",
+                         "package_manifest"):
+                checked_file(command.output, source[name])
         checked_file(command.output, manifest["generated_header"])
         rotation = manifest["rotation_policy"]
         if (rotation["generation"] != 3 or
@@ -2098,6 +2471,7 @@ def main() -> int:
                            required=True)
         build.add_argument("--component-provider-object", dest="component_provider_objects",
                            type=pathlib.Path, action="append", required=True)
+        build.add_argument("--source-component-package", type=pathlib.Path)
         build.add_argument("--root-state-provider-object", type=pathlib.Path,
                            required=True)
         build.add_argument("--hardware-provider-object", type=pathlib.Path,

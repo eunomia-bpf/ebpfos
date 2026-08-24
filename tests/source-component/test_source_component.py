@@ -265,6 +265,7 @@ def main() -> int:
     assert call["subprogram_strategy"] == "optimizer-inline-or-fail-closed"
     assert call["publication"] == "executor-root-generated-binding-required"
     assert call["methods"] == sorted(call["methods"], key=lambda item: item["method_id"])
+    assert all(0 < item["method_id"] <= 0xffffffff for item in call["methods"])
     assert {item["method_id"] for item in call["methods"]} == {
         item["dispatch_slot"] for item in contract["exports"]
     }

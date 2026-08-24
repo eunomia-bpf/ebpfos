@@ -6,6 +6,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 vmlinux=${EXECUTOR_ROOT_VMLINUX:?EXECUTOR_ROOT_VMLINUX is required}
 bpftool=${BPFTOOL:-"$root/kernel/tools/bpf/bpftool/bpftool"}
 package=${EXECUTOR_ROOT_ADMISSION_PACKAGE:-"$root/.build/admission/fault-test/package"}
+source_component=${EXECUTOR_ROOT_SOURCE_COMPONENT_PACKAGE:-}
 runtime_sha=sha256:8ad3dd1373afd1aa6cae19713e66b80c5bd77c1f65c5cd5f9c13b12016ab5df9
 contract="$root/contracts/platform/executor-root-regression.json"
 matrix="$root/contracts/platform/x86_64-kvm-virtio.mvp.json"
@@ -13,7 +14,32 @@ temporary=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-executor-root.XXXXXX")
 trap 'rm -rf -- "$temporary"' EXIT HUP INT TERM
 export PYTHONPYCACHEPREFIX="$temporary/pycache"
 
-python3 -m py_compile "$root/tools/component-gen/executor_root_gen.py"
+executor_root_gen()
+{
+	action=$1
+	shift
+	if [ -n "$source_component" ]; then
+		python3 "$root/tools/component-gen/executor_root_gen.py" "$action" \
+			"$@" --source-component-package "$source_component"
+	else
+		python3 "$root/tools/component-gen/executor_root_gen.py" "$action" "$@"
+	fi
+}
+
+if [ -n "$source_component" ]; then
+	case "$source_component" in /*) ;; *) source_component="$root/$source_component" ;; esac
+	if [ ! -d "$source_component" ] || [ -L "$source_component" ]; then
+		echo "unsafe source component package" >&2
+		exit 2
+	fi
+fi
+
+python3 -m py_compile "$root/tools/component-gen/executor_root_gen.py" \
+	"$root/tests/executor-root/test_source_binding.py"
+if [ -n "$source_component" ]; then
+	python3 "$root/tests/executor-root/test_source_binding.py" \
+		--root "$root" --package "$source_component" --vmlinux "$vmlinux"
+fi
 python3 "$root/tools/component-gen/executor_root_gen.py" header \
 	--contract "$contract" --matrix "$matrix" \
 	--output "$temporary/executor-root.generated.h"
@@ -76,7 +102,7 @@ llvm-readelf -r "$temporary/executor-root.bpf.o" |
 	grep -q 'bpf_ebpfos_executor_root_read'
 llvm-readelf -r "$temporary/executor-root.bpf.o" |
 	grep -q 'bpf_ebpfos_executor_root_call'
-python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
+executor_root_gen bundle \
 	--contract "$contract" --matrix "$matrix" --package "$package" \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
 	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
@@ -92,7 +118,7 @@ python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
 
 verify_bundle()
 {
-	python3 "$root/tools/component-gen/executor_root_gen.py" verify \
+	executor_root_gen verify \
 		--contract "$contract" --matrix "$matrix" --package "$package" \
 		--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
 		--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \
@@ -203,7 +229,7 @@ if verify_bundle "$temporary/stale-policy-bundle"; then
 	exit 1
 fi
 
-if python3 "$root/tools/component-gen/executor_root_gen.py" bundle \
+if executor_root_gen bundle \
 	--contract "$contract" --matrix "$matrix" --package "$package" \
 	--object "$temporary/executor-root.bpf.o" --vmlinux "$vmlinux" \
 	--portal-provider-v1-object "$temporary/executor-portal-test-provider-v1.bpf.o" \

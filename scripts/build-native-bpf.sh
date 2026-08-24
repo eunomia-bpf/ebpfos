@@ -4,6 +4,7 @@ set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 KERNEL=${1:-"$ROOT/kernel"}
 OUT=${2:-"$ROOT/.build/bpf-native"}
+export PYTHONDONTWRITEBYTECODE=1
 CLANG=${CLANG:-clang}
 BPFTOOL=${BPFTOOL:-bpftool}
 LLVM_READELF=${LLVM_READELF:-llvm-readelf}
@@ -13,7 +14,20 @@ VMLINUX=${VMLINUX:-"$ROOT/.build/kernel-x86_64/vmlinux"}
 MVP_ROOT_PACKAGE="$OUT/mvp-root-package"
 EXECUTOR_ROOT_PACKAGE="$OUT/executor-root-package"
 EXECUTOR_ROOT_WORK="$OUT/executor-root-work"
+SOURCE_COMPONENT_PACKAGE=${EBPFOS_SOURCE_COMPONENT_PACKAGE:-}
 ADMISSION_PROFILE=${EBPFOS_ADMISSION_PROFILE:-}
+
+executor_root_gen()
+{
+	action=$1
+	shift
+	if [ -n "$SOURCE_COMPONENT_PACKAGE" ]; then
+		python3 "$ROOT/tools/component-gen/executor_root_gen.py" "$action" \
+			"$@" --source-component-package "$SOURCE_COMPONENT_PACKAGE"
+	else
+		python3 "$ROOT/tools/component-gen/executor_root_gen.py" "$action" "$@"
+	fi
+}
 command -v "$CLANG" >/dev/null || { echo "missing $CLANG" >&2; exit 2; }
 command -v "$LLVM_READELF" >/dev/null || { echo "missing $LLVM_READELF" >&2; exit 2; }
 command -v "$LLVM_OBJDUMP" >/dev/null || { echo "missing $LLVM_OBJDUMP" >&2; exit 2; }
@@ -71,6 +85,18 @@ python3 "$ROOT/tools/component-gen/typed_root_gen.py" verify \
 	-o "$OUT/mvp-root-unlocked-mutant.bpf.o"
 
 if [ "$ADMISSION_PROFILE" = fault-test ]; then
+	if [ -n "$SOURCE_COMPONENT_PACKAGE" ]; then
+		case "$SOURCE_COMPONENT_PACKAGE" in
+			/*) ;;
+			*) SOURCE_COMPONENT_PACKAGE="$ROOT/$SOURCE_COMPONENT_PACKAGE" ;;
+		esac
+		if [ ! -d "$SOURCE_COMPONENT_PACKAGE" ] ||
+		   [ -L "$SOURCE_COMPONENT_PACKAGE" ] ||
+		   find "$SOURCE_COMPONENT_PACKAGE" -type l -print -quit | grep -q .; then
+			echo "unsafe source component package: $SOURCE_COMPONENT_PACKAGE" >&2
+			exit 2
+		fi
+	fi
 	rm -rf "$EXECUTOR_ROOT_PACKAGE" "$EXECUTOR_ROOT_WORK"
 	mkdir -p "$EXECUTOR_ROOT_WORK"
 	python3 "$ROOT/tools/component-gen/executor_root_gen.py" header \
@@ -89,7 +115,7 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 	"$LLVM_MC" -triple=bpfel -filetype=obj \
 		-o "$EXECUTOR_ROOT_WORK/hardware-root.bpf.o" \
 		"$EXECUTOR_ROOT_WORK/hardware-root.bpf.s"
-	python3 "$ROOT/tools/component-gen/executor_root_gen.py" bundle \
+	executor_root_gen bundle \
 		--contract "$ROOT/contracts/platform/executor-root-regression.json" \
 		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
 		--package "$ROOT/.build/admission/fault-test/package" \
@@ -107,7 +133,7 @@ if [ "$ADMISSION_PROFILE" = fault-test ]; then
 		--output "$EXECUTOR_ROOT_PACKAGE"
 	"$ROOT/scripts/sign-executor-root-bundle.sh" \
 		"$ROOT/.build/admission/fault-test" "$EXECUTOR_ROOT_PACKAGE"
-	python3 "$ROOT/tools/component-gen/executor_root_gen.py" verify \
+	executor_root_gen verify \
 		--contract "$ROOT/contracts/platform/executor-root-regression.json" \
 		--matrix "$ROOT/contracts/platform/x86_64-kvm-virtio.mvp.json" \
 		--package "$ROOT/.build/admission/fault-test/package" \
