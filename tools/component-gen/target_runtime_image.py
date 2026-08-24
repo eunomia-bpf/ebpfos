@@ -61,18 +61,18 @@ def digest_initializer(value: str) -> str:
 def elf_text_sizes(path: pathlib.Path) -> tuple[int, int]:
     data = path.read_bytes()
     if (len(data) < 64 or data[:4] != b"\x7fELF" or data[4:6] != b"\x02\x01"):
-        fail("runtime root object is not ELF64 little-endian")
+        fail(f"native nucleus object is not ELF64 little-endian: {path}")
     e_type, e_machine = struct.unpack_from("<HH", data, 16)
     shoff = struct.unpack_from("<Q", data, 40)[0]
     shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 58)
     if (e_type != 1 or e_machine != 62 or shentsize != 64 or not shnum or
             shstrndx >= shnum or shoff + shnum * shentsize > len(data)):
-        fail("runtime root object ELF identity or section table is invalid")
+        fail(f"native nucleus object ELF identity or section table is invalid: {path}")
     string_header = struct.unpack_from("<IIQQQQIIQQ", data,
                                        shoff + shstrndx * shentsize)
     string_offset, string_size = string_header[4], string_header[5]
     if string_offset + string_size > len(data):
-        fail("runtime root object string table is out of bounds")
+        fail(f"native nucleus object string table is out of bounds: {path}")
     strings = data[string_offset:string_offset + string_size]
     text_sizes = []
     executable_size = 0
@@ -81,16 +81,16 @@ def elf_text_sizes(path: pathlib.Path) -> tuple[int, int]:
                                     shoff + index * shentsize)
         name_offset = header[0]
         if name_offset >= len(strings):
-            fail("runtime root object section name is out of bounds")
+            fail(f"native nucleus object section name is out of bounds: {path}")
         end = strings.find(b"\0", name_offset)
         if end < 0:
-            fail("runtime root object section name is unterminated")
+            fail(f"native nucleus object section name is unterminated: {path}")
         if header[2] & 4:
             executable_size += header[5]
         if strings[name_offset:end] == b".text":
             text_sizes.append(header[5])
     if len(text_sizes) != 1 or not text_sizes[0] or not executable_size:
-        fail("runtime root object has no unique native .text")
+        fail(f"native nucleus object has no unique native .text: {path}")
     return text_sizes[0], executable_size
 
 
@@ -143,9 +143,36 @@ def source_package(package: pathlib.Path) -> dict:
 
 
 def build(package_a: pathlib.Path, package_b: pathlib.Path,
-          runtime_object: pathlib.Path, output: pathlib.Path) -> dict:
-    if not runtime_object.is_file() or runtime_object.is_symlink():
-        fail(f"input must be a regular non-symlink file: {runtime_object}")
+          nucleus_objects: list[pathlib.Path], lineage_path: pathlib.Path,
+          output: pathlib.Path) -> dict:
+    if not nucleus_objects:
+        fail("native nucleus object set is empty")
+    nucleus = []
+    names = set()
+    for path in sorted(nucleus_objects, key=lambda item: item.name):
+        if not path.is_file() or path.is_symlink():
+            fail(f"input must be a regular non-symlink file: {path}")
+        if path.name in names:
+            fail(f"duplicate native nucleus object name: {path.name}")
+        names.add(path.name)
+        text_size, executable_size = elf_text_sizes(path)
+        nucleus.append({"object": f"kernel/ebpfos/{path.name}",
+                        "sha256": sha256(path),
+                        "text_bytes": text_size,
+                        "executable_bytes": executable_size})
+    lineage = load(lineage_path)
+    identity = [{"object": item["object"], "sha256": item["sha256"]}
+                for item in nucleus]
+    nucleus_sha = sha256_bytes(canonical(identity))
+    lineage_nucleus = lineage.get("diagnostic_native_nucleus")
+    seed_nucleus = lineage.get("seed_native_nucleus")
+    if (lineage.get("artifact_kind") != "ebpfos-target-tiny-config-lineage" or
+            not isinstance(lineage_nucleus, dict) or
+            not isinstance(seed_nucleus, dict) or
+            lineage_nucleus.get("objects") != identity or
+            lineage_nucleus.get("object_set_sha256") != nucleus_sha or
+            seed_nucleus.get("koperation_executor") != "GENERATED_PRESENT"):
+        fail("native nucleus objects do not match canonical diagnostic lineage")
     variant_a = source_package(package_a)
     variant_b = source_package(package_b)
     identity_inputs = ("source_sha256", "command_sha256", "config_sha256",
@@ -165,12 +192,12 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     if (variant_a["profile_sha256"] == variant_b["profile_sha256"] or
             variant_a["object_sha256"] == variant_b["object_sha256"]):
         fail("codegen variants are not distinct canonical BPF images")
-    text_size, executable_size = elf_text_sizes(runtime_object)
     component_id = variant_a["component_id"]
     call = variant_a["call"]
     slot_id = stable_u64("ebpfos-target-runtime-slot-v1", component_id,
                          call["interface_sha256"])
-    runtime_sha = sha256(runtime_object)
+    nucleus_text_size = sum(item["text_bytes"] for item in nucleus)
+    nucleus_executable_size = sum(item["executable_bytes"] for item in nucleus)
     variants = []
     for label, variant in (("A", variant_a), ("B", variant_b)):
         variants.append({
@@ -206,13 +233,14 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             "runtime_vectors_checked": 8,
         },
         "native_nucleus": {
-            "objects": ["kernel/ebpfos/runtime_root.o"],
-            "object_sha256": runtime_sha,
-            "text_bytes": text_size,
-            "executable_bytes": executable_size,
+            "objects": nucleus,
+            "object_set_sha256": nucleus_sha,
+            "config_lineage_sha256": sha256(lineage_path),
+            "text_bytes": nucleus_text_size,
+            "executable_bytes": nucleus_executable_size,
         },
         "boundary": {
-            "donor_handoff": "not-performed",
+            "donor_handoff": "NOT_PERFORMED",
             "image_digest_attestation": "loader-asserted-not-kernel-attested",
             "roles_closed": 0,
             "native_fallback": 0,
@@ -235,10 +263,10 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             f'#define EBPFOS_TARGET_RUNTIME_PROFILE_A "{variant_a["profile"]["id"]}"',
             f'#define EBPFOS_TARGET_RUNTIME_PROFILE_B "{variant_b["profile"]["id"]}"',
             f'#define EBPFOS_TARGET_RUNTIME_INTERFACE_SHA256 "{call["interface_sha256"]}"',
-            f'#define EBPFOS_TARGET_RUNTIME_NUCLEUS_OBJECT_SHA256 "{runtime_sha}"',
-            f"#define EBPFOS_TARGET_RUNTIME_NUCLEUS_TEXT_BYTES {text_size}U",
-            f"#define EBPFOS_TARGET_RUNTIME_NUCLEUS_BYTES {executable_size}U",
-            "#define EBPFOS_TARGET_RUNTIME_NUCLEUS_OBJECTS 1U",
+            f'#define EBPFOS_TARGET_RUNTIME_NUCLEUS_SHA256 "{nucleus_sha}"',
+            f"#define EBPFOS_TARGET_RUNTIME_NUCLEUS_TEXT_BYTES {nucleus_text_size}U",
+            f"#define EBPFOS_TARGET_RUNTIME_NUCLEUS_BYTES {nucleus_executable_size}U",
+            f"#define EBPFOS_TARGET_RUNTIME_NUCLEUS_OBJECTS {len(nucleus)}U",
             "static const unsigned char ebpfos_target_runtime_image_a_digest[32] = {",
             f"    {digest_initializer(variant_a['object_sha256'])}",
             "};",
@@ -262,21 +290,25 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--package-a", required=True)
     parser.add_argument("--package-b", required=True)
-    parser.add_argument("--runtime-object", required=True)
+    parser.add_argument("--nucleus-object", action="append", required=True)
+    parser.add_argument("--config-lineage", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
         record = build(pathlib.Path(args.package_a).resolve(),
                        pathlib.Path(args.package_b).resolve(),
-                       pathlib.Path(args.runtime_object).resolve(),
+                       [pathlib.Path(path).resolve()
+                        for path in args.nucleus_object],
+                       pathlib.Path(args.config_lineage).resolve(),
                        pathlib.Path(args.output).resolve())
     except ImageError as error:
         print(f"target-runtime-image: {error}", file=sys.stderr)
         return 2
     print("EBPFOS_TARGET_RUNTIME_IMAGE_PASS slots=%d variants=2 canonical_bpf=1 "
-          "native_nucleus_objects=1 native_nucleus_bytes=%d "
+          "native_nucleus_objects=%d native_nucleus_bytes=%d "
           "image_digest_binding=loader-asserted" %
           (len(record["root_table"]["slots"]),
+           len(record["native_nucleus"]["objects"]),
            record["native_nucleus"]["executable_bytes"]))
     return 0
 

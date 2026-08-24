@@ -29,6 +29,10 @@ def sha256(path: pathlib.Path) -> str:
     return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def sha256_bytes(value: bytes) -> str:
+    return "sha256:" + hashlib.sha256(value).hexdigest()
+
+
 def canonical(value: object) -> bytes:
     return (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
 
@@ -83,6 +87,23 @@ def relative(root: pathlib.Path, path: pathlib.Path) -> str:
         fail(f"input is outside repository root: {path}")
 
 
+def native_nucleus(runtime_object: pathlib.Path,
+                   koperation_executor: str) -> dict[str, object]:
+    object_paths = sorted((path for path in runtime_object.parent.glob("*.o")
+                           if path.is_file()), key=lambda path: path.name)
+    expected_objects = ["runtime_root.o"]
+    if koperation_executor == "GENERATED_PRESENT":
+        expected_objects = ["koperation-generated.o", "koperation.o",
+                            "runtime_root.o"]
+    object_names = [path.name for path in object_paths]
+    if object_names != expected_objects:
+        fail(f"native nucleus object set is not minimal: {object_names}")
+    objects = [{"object": f"kernel/ebpfos/{path.name}",
+                "sha256": sha256(path)} for path in object_paths]
+    return {"objects": objects,
+            "object_set_sha256": sha256_bytes(canonical(objects))}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True)
@@ -94,6 +115,7 @@ def main() -> int:
     parser.add_argument("--diagnostic-config", required=True)
     parser.add_argument("--seed-vmlinux", required=True)
     parser.add_argument("--runtime-object", required=True)
+    parser.add_argument("--diagnostic-runtime-object", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
@@ -102,7 +124,7 @@ def main() -> int:
         paths = {name: pathlib.Path(getattr(args, name)).resolve() for name in
                  ("baseline", "seed_fragment", "seed_config",
                   "diagnostic_fragment", "diagnostic_config", "seed_vmlinux",
-                  "runtime_object")}
+                  "runtime_object", "diagnostic_runtime_object")}
         for path in paths.values():
             if not path.is_file() or path.is_symlink():
                 fail(f"input must be a regular non-symlink file: {path}")
@@ -120,15 +142,20 @@ def main() -> int:
         for item in seed_declared:
             if diagnostic.get(item["symbol"], "n") != item["value"]:
                 fail(f"diagnostic transport changed seed symbol: {item['symbol']}")
-        object_dir = paths["runtime_object"].parent
-        objects = sorted(path.name for path in object_dir.glob("*.o") if path.is_file())
-        if objects != ["runtime_root.o"]:
-            fail(f"seed native nucleus object set is not minimal: {objects}")
         seed_koperation = seed.get("CONFIG_EBPFOS_KOPERATION", "n")
         diagnostic_koperation = diagnostic.get("CONFIG_EBPFOS_KOPERATION", "n")
-        if seed_koperation != "n" or diagnostic_koperation != "n":
-            fail("legacy KOperation executor entered the target config")
-        koperation_executor = "NOT_PRESENT"
+        if seed_koperation == "y":
+            koperation_executor = "GENERATED_PRESENT"
+        elif seed_koperation != "n":
+            fail("seed KOperation configuration is not boolean")
+        else:
+            koperation_executor = "NOT_PRESENT"
+        if diagnostic_koperation != seed_koperation:
+            fail("diagnostic transport changed the seed KOperation executor")
+        seed_nucleus = native_nucleus(paths["runtime_object"],
+                                      koperation_executor)
+        diagnostic_nucleus = native_nucleus(paths["diagnostic_runtime_object"],
+                                            koperation_executor)
         kernel_commit = subprocess.check_output(
             ["git", "-C", str(kernel), "rev-parse", "HEAD"], text=True).strip()
         if not re.fullmatch(r"[0-9a-f]{40}", kernel_commit):
@@ -158,7 +185,7 @@ def main() -> int:
                 },
             },
             "seed_native_nucleus": {
-                "objects": objects,
+                **seed_nucleus,
                 "vmlinux_sha256": sha256(paths["seed_vmlinux"]),
                 "runtime_root_object_sha256": sha256(paths["runtime_object"]),
                 "koperation_executor": koperation_executor,
@@ -167,6 +194,7 @@ def main() -> int:
                     "diagnostic_transport": diagnostic_koperation,
                 },
             },
+            "diagnostic_native_nucleus": diagnostic_nucleus,
             "boundary": {
                 "native_seed_boot": "NOT_REQUIRED",
                 "native_diagnostic_boot": "DIAGNOSTIC_ONLY",
@@ -178,10 +206,13 @@ def main() -> int:
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(canonical(record))
         print("EBPFOS_TARGET_TINY_LINEAGE_PASS tinyconfig=%s seed=%s diagnostic=%s "
-              "seed_objects=runtime_root.o koperation_executor=NOT_PRESENT" %
+              "seed_objects=%s koperation_executor=%s" %
               (record["baseline"]["config_sha256"],
                record["layers"]["seed"]["resolved_config_sha256"],
-               record["layers"]["diagnostic_transport"]["resolved_config_sha256"]))
+               record["layers"]["diagnostic_transport"]["resolved_config_sha256"],
+               ",".join(item["object"].rsplit("/", 1)[-1]
+                        for item in seed_nucleus["objects"]),
+               koperation_executor))
     except (LineageError, OSError, subprocess.CalledProcessError) as error:
         print(f"target-tiny-lineage: {error}", file=sys.stderr)
         return 2

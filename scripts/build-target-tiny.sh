@@ -65,15 +65,14 @@ cp "$SEED_OUT/.config" "$SEED_OUT/ebpfos-seed.config"
 
 for required in \
 	CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y CONFIG_DEBUG_INFO_BTF=y \
-	CONFIG_EBPFOS_RUNTIME_ROOT=y; do
+	CONFIG_EBPFOS_RUNTIME_ROOT=y CONFIG_EBPFOS_KOPERATION=y; do
 	grep -qx "$required" "$SEED_OUT/.config" || {
 		echo "target tiny seed config lost $required" >&2
 		exit 2
 	}
 done
-if grep -qx 'CONFIG_EBPFOS=y' "$SEED_OUT/.config" ||
-	grep -qx 'CONFIG_EBPFOS_KOPERATION=y' "$SEED_OUT/.config"; then
-	echo "target seed must exclude donor EBPFOS and legacy KOperation" >&2
+if grep -qx 'CONFIG_EBPFOS=y' "$SEED_OUT/.config"; then
+	echo "target seed must exclude donor EBPFOS control-plane objects" >&2
 	exit 2
 fi
 make -C "$KERNEL" O="$SEED_OUT" ARCH=x86_64 -j"$JOBS" vmlinux
@@ -99,7 +98,7 @@ make -C "$KERNEL" O="$OUT" ARCH=x86_64 olddefconfig
 for required in \
 	CONFIG_X86_64=y CONFIG_SMP=y CONFIG_KVM_GUEST=y \
 	CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y CONFIG_DEBUG_INFO_BTF=y \
-	CONFIG_EBPFOS_RUNTIME_ROOT=y \
+	CONFIG_EBPFOS_RUNTIME_ROOT=y CONFIG_EBPFOS_KOPERATION=y \
 	CONFIG_BLK_DEV_INITRD=y CONFIG_BINFMT_SCRIPT=y \
 	CONFIG_SERIAL_8250_CONSOLE=y CONFIG_NET=y CONFIG_INET=y \
 	CONFIG_VIRTIO_PCI=y CONFIG_VIRTIO_CONSOLE=y; do
@@ -108,11 +107,12 @@ for required in \
 		exit 2
 	}
 done
-if grep -qx 'CONFIG_EBPFOS=y' "$OUT/.config" ||
-	! grep -qx 'CONFIG_EBPFOS_RUNTIME_ROOT=y' "$OUT/.config"; then
-	echo "target must contain only the minimal runtime-root substrate" >&2
+if grep -qx 'CONFIG_EBPFOS=y' "$OUT/.config"; then
+	echo "target diagnostic must exclude donor EBPFOS control-plane objects" >&2
 	exit 2
 fi
+
+make -C "$KERNEL" O="$OUT" ARCH=x86_64 -j"$JOBS" vmlinux
 
 python3 "$LINEAGE_TOOL" --root "$ROOT" --kernel "$KERNEL" \
 	--baseline "$SEED_OUT/tinyconfig.baseline" \
@@ -122,10 +122,13 @@ python3 "$LINEAGE_TOOL" --root "$ROOT" --kernel "$KERNEL" \
 	--diagnostic-config "$OUT/.config" \
 	--seed-vmlinux "$SEED_OUT/vmlinux" \
 	--runtime-object "$SEED_OUT/kernel/ebpfos/runtime_root.o" \
+	--diagnostic-runtime-object "$OUT/kernel/ebpfos/runtime_root.o" \
 	--output "$OUT/ebpfos-target-config-lineage.json"
 mkdir -p "$STAGE/opt/target"
 cp "$OUT/ebpfos-target-config-lineage.json" \
 	"$STAGE/opt/target/config-lineage.json"
+seed_objects=$(python3 -c 'import json,sys; print(",".join(item["object"].rsplit("/", 1)[-1] for item in json.load(open(sys.argv[1]))["seed_native_nucleus"]["objects"]))' "$OUT/ebpfos-target-config-lineage.json")
+koperation_executor=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["seed_native_nucleus"]["koperation_executor"])' "$OUT/ebpfos-target-config-lineage.json")
 
 cp "$BUSYBOX" "$STAGE/bin/busybox"
 cp "$ROOT/target/tiny/init" "$STAGE/init"
@@ -136,6 +139,6 @@ find "$STAGE" -exec touch -h -d '@0' {} +
 	cpio --null -o --format=newc --quiet --owner=0:0 --reproducible | \
 	gzip -n -9 >"$INITRAMFS")
 
-make -C "$KERNEL" O="$OUT" ARCH=x86_64 -j"$JOBS" bzImage vmlinux
+make -C "$KERNEL" O="$OUT" ARCH=x86_64 -j"$JOBS" bzImage
 printf '%s\n' \
-	"EBPFOS_TARGET_TINY_BUILD_PASS tinyconfig=$(sha256sum "$SEED_OUT/tinyconfig.baseline" | awk '{print $1}') seed_fragment=$(sha256sum "$SEED_FRAGMENT" | awk '{print $1}') seed_config=$(sha256sum "$SEED_OUT/ebpfos-seed.config" | awk '{print $1}') seed_vmlinux=$(sha256sum "$SEED_OUT/vmlinux" | awk '{print $1}') diagnostic_fragment=$(sha256sum "$DIAGNOSTIC_FRAGMENT" | awk '{print $1}') diagnostic_config=$(sha256sum "$OUT/.config" | awk '{print $1}') lineage=$(sha256sum "$OUT/ebpfos-target-config-lineage.json" | awk '{print $1}') vmlinux=$(sha256sum "$OUT/vmlinux" | awk '{print $1}') bzImage=$(sha256sum "$OUT/arch/x86/boot/bzImage" | awk '{print $1}') initramfs=$(sha256sum "$INITRAMFS" | awk '{print $1}') seed_objects=runtime_root.o koperation_executor=NOT_PRESENT native_boot=DIAGNOSTIC_ONLY"
+	"EBPFOS_TARGET_TINY_BUILD_PASS tinyconfig=$(sha256sum "$SEED_OUT/tinyconfig.baseline" | awk '{print $1}') seed_fragment=$(sha256sum "$SEED_FRAGMENT" | awk '{print $1}') seed_config=$(sha256sum "$SEED_OUT/ebpfos-seed.config" | awk '{print $1}') seed_vmlinux=$(sha256sum "$SEED_OUT/vmlinux" | awk '{print $1}') diagnostic_fragment=$(sha256sum "$DIAGNOSTIC_FRAGMENT" | awk '{print $1}') diagnostic_config=$(sha256sum "$OUT/.config" | awk '{print $1}') lineage=$(sha256sum "$OUT/ebpfos-target-config-lineage.json" | awk '{print $1}') vmlinux=$(sha256sum "$OUT/vmlinux" | awk '{print $1}') bzImage=$(sha256sum "$OUT/arch/x86/boot/bzImage" | awk '{print $1}') initramfs=$(sha256sum "$INITRAMFS" | awk '{print $1}') seed_objects=$seed_objects koperation_executor=$koperation_executor native_boot=DIAGNOSTIC_ONLY"

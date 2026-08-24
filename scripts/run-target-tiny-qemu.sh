@@ -32,6 +32,8 @@ initramfs_sha=$(sha256sum "$INITRAMFS" | awk '{print $1}')
 tinyconfig_sha=$(sha256sum "$OUT/tinyconfig.baseline" | awk '{print $1}')
 seed_config_sha=$(sha256sum "$OUT/ebpfos-seed.config" | awk '{print $1}')
 lineage_sha=$(sha256sum "$LINEAGE" | awk '{print $1}')
+koperation_executor=$(sed -n 's/.*"koperation_executor":"\([^"]*\)".*/\1/p' "$LINEAGE")
+test "$koperation_executor" = GENERATED_PRESENT
 cat >"$RESULT_DIR/command.txt" <<EOF
 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512M -kernel $BZIMAGE -initrd $INITRAMFS -append console=ttyS0\ earlyprintk=serial\ panic=-1 -nographic -no-reboot
 EOF
@@ -47,7 +49,7 @@ initramfs_sha256=$initramfs_sha
 tinyconfig_sha256=$tinyconfig_sha
 seed_config_sha256=$seed_config_sha
 config_lineage_sha256=$lineage_sha
-koperation_executor=NOT_PRESENT
+koperation_executor=$koperation_executor
 native_boot=DIAGNOSTIC_ONLY
 role_closure=NOT_CLAIMED
 handoff=NOT_PERFORMED

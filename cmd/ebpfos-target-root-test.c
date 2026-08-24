@@ -372,7 +372,7 @@ int main(void)
 	       provider_a.info.jited_prog_len, provider_b.info.jited_prog_len,
 	       EBPFOS_TARGET_RUNTIME_NUCLEUS_OBJECTS,
 	       EBPFOS_TARGET_RUNTIME_NUCLEUS_BYTES,
-	       EBPFOS_TARGET_RUNTIME_NUCLEUS_OBJECT_SHA256);
+	       EBPFOS_TARGET_RUNTIME_NUCLEUS_SHA256);
 	close(root_fd);
 	close(provider_b.fd);
 	return 0;
