@@ -63,19 +63,19 @@ int main(void)
     resources[0] = (struct ebpfos_successor_resource){{
         0x1000, sizeof(code), code, 1, RIGHT_R | RIGHT_X, RESOURCE_BPF_CODE}};
     resources[1] = (struct ebpfos_successor_resource){{
-        0x4000, sizeof(stack), stack, 1, RIGHT_R | RIGHT_W, RESOURCE_STACK}};
-    resources[2] = (struct ebpfos_successor_resource){{
-        native, 1, (u8 *)(unsigned long)native, 1,
-        RIGHT_R | RIGHT_X, RESOURCE_NATIVE_CODE}};
-    resources[3] = (struct ebpfos_successor_resource){{
         0x3000, sizeof(x86_portal), x86_portal, 1,
         RIGHT_R | RIGHT_X, RESOURCE_NATIVE_CODE}};
-    resources[4] = (struct ebpfos_successor_resource){{
+    resources[2] = (struct ebpfos_successor_resource){{
+        0x4000, sizeof(stack), stack, 1, RIGHT_R | RIGHT_W, RESOURCE_STACK}};
+    resources[3] = (struct ebpfos_successor_resource){{
         0x5000, sizeof(jobs), (u8 *)(unsigned long)jobs, 1,
         RIGHT_R, RESOURCE_DATA}};
-    resources[5] = (struct ebpfos_successor_resource){{
+    resources[4] = (struct ebpfos_successor_resource){{
         0xd000, sizeof(percpu_value), (u8 *)(unsigned long)&percpu_value, 1,
         RIGHT_R | RIGHT_W, RESOURCE_DATA}};
+    resources[5] = (struct ebpfos_successor_resource){{
+        native, 1, (u8 *)(unsigned long)native, 1,
+        RIGHT_R | RIGHT_X, RESOURCE_NATIVE_CODE}};
     portals[0] = (struct ebpfos_successor_portal){{
         native, 0, 0, PORTAL_BPF_TO_NATIVE, PORTAL_ABI_DIRECT, 0}};
     portals[1] = (struct ebpfos_successor_portal){{
@@ -118,7 +118,7 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_cpu_bootstrap(&ctx, 0x1100, &invocation) ||
         invocation.value != 9) return 6;
-    resources[2].kind = RESOURCE_BPF_CODE;
+    resources[5].kind = RESOURCE_BPF_CODE;
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
         BAD_PORTAL) return 5;
@@ -145,6 +145,8 @@ def main() -> int:
     for opcode in profile - {0x00}:
         assert f"case 0x{opcode:02x}:" in source
     assert "successor_resource" in source
+    assert "while (low < high)" in source
+    assert "for (i = 0; i < ctx->resource_count; ++i)" not in source
     assert "RIGHT_R | RIGHT_X" in source
     assert "source == 15" in source
     assert "source != 1" in source

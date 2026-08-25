@@ -795,6 +795,12 @@ struct invocation {{ u64 arguments[5], value; }};
 struct segment {{ u64 address, offset, bytes; int protection; }};
 typedef int (*root_fn)(struct context *, u64, struct invocation *);
 
+static int compare_resource_start(const void *left, const void *right)
+{{
+    const struct resource *a = left, *b = right;
+    return a->start < b->start ? -1 : a->start > b->start;
+}}
+
 int main(int argc, char **argv)
 {{
     static const struct segment segments[] = {{
@@ -864,6 +870,8 @@ int main(int argc, char **argv)
         (u64)(uintptr_t)program, sizeof(program), program, 1, 5, 1}};
     resources[{authority_count + 1}] = (struct resource){{
         (u64)(uintptr_t)stack, sizeof(stack), stack, 1, 3, 4}};
+    qsort(resources, {authority_count + 2}, sizeof(resources[0]),
+          compare_resource_start);
     context.resources = resources;
     context.resource_count = {authority_count + 2};
     context.stack_start = (u64)(uintptr_t)stack;

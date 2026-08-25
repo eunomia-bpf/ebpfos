@@ -334,18 +334,29 @@ static u8 *resolve_with_index(struct ebpfos_successor_context *ctx,
                               u64 address, u64 bytes, u32 rights, u32 kind,
                               u64 *resource_index)
 {{
-    u64 i;
+    u64 low = 0;
+    u64 high = ctx->resource_count;
     if (!bytes || address + bytes < address)
         return (u8 *)0;
-    for (i = 0; i < ctx->resource_count; ++i) {{
-        struct ebpfos_successor_resource *r = &ctx->resources[i];
-        if (r->epoch != ctx->epoch || (r->rights & rights) != rights ||
-            (kind != RESOURCE_ANY && r->kind != kind) ||
-            address < r->virtual_start || bytes > r->bytes ||
-            address - r->virtual_start > r->bytes - bytes)
+    while (low < high) {{
+        u64 middle = low + (high - low) / 2;
+        struct ebpfos_successor_resource *r = &ctx->resources[middle];
+        u64 offset;
+        if (address < r->virtual_start) {{
+            high = middle;
             continue;
-        if (resource_index) *resource_index = i;
-        return r->host_start + (address - r->virtual_start);
+        }}
+        offset = address - r->virtual_start;
+        if (offset >= r->bytes) {{
+            low = middle + 1;
+            continue;
+        }}
+        if (bytes > r->bytes - offset || r->epoch != ctx->epoch ||
+            (r->rights & rights) != rights ||
+            (kind != RESOURCE_ANY && r->kind != kind))
+            return (u8 *)0;
+        if (resource_index) *resource_index = middle;
+        return r->host_start + offset;
     }}
     return (u8 *)0;
 }}
