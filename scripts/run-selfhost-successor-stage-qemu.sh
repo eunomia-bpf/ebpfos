@@ -45,9 +45,35 @@ if not isinstance(value, int) or value <= 0:
     raise SystemExit("invalid successor mapped_pages")
 print(value)
 ' "$RUNTIME_MANIFEST")
+percpu_instances=$(python3 -c '
+import json, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+value = manifest.get("counts", {}).get("percpu_instances")
+if value != 4 or not manifest.get("per_cpu_typed_arenas_instantiated"):
+    raise SystemExit("invalid successor per-CPU instance closure")
+print(value)
+' "$RUNTIME_MANIFEST")
+percpu_relocations=$(python3 -c '
+import json, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+value = manifest.get("counts", {}).get("percpu_bpf_relocations")
+if not isinstance(value, int) or value <= 0 or not manifest.get(
+        "per_cpu_bpf_addressing_verifier_visible"):
+    raise SystemExit("invalid successor per-CPU relocation closure")
+print(value)
+' "$RUNTIME_MANIFEST")
 mkdir -p "$RESULT_DIR"
 cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
 cp "$RUNTIME_MANIFEST" "$RESULT_DIR/runtime-image.manifest.json"
+for artifact in percpu-instances.ndjson machine-root-table.ndjson \
+	verifier-jobs.ndjson runtime-entry-points.json; do
+	test -s "$RUNTIME/$artifact"
+	cp "$RUNTIME/$artifact" "$RESULT_DIR/$artifact"
+done
+python3 "$SOURCE_ROOT/tests/target-source-closure/run_target_successor_runtime.py" \
+	"$RUNTIME" >"$RESULT_DIR/runtime-probe.log" 2>&1
+grep -F "percpu_instances=4 percpu_lddw=$percpu_relocations " \
+	"$RESULT_DIR/runtime-probe.log"
 set +e
 timeout 120 qemu-system-x86_64 \
 	-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
@@ -75,6 +101,8 @@ grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
 	printf 'kernel_source_commit=%s\n' "$kernel_source_commit"
 	printf 'qemu_exit=%s\n' "$status"
 	printf 'mapped_pages=%s\n' "$mapped_pages"
+	printf 'percpu_instances=%s\n' "$percpu_instances"
+	printf 'percpu_bpf_relocations=%s\n' "$percpu_relocations"
 	printf 'cpus=4\nphysical_stage=PASS\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"
