@@ -42,6 +42,8 @@ def main() -> int:
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
             manifest.get("per_cpu_canonical_component_probe_materialized")
             is not True or
+            manifest.get("component_probe_runs_successor_reverification")
+            is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -756,7 +758,7 @@ int main(int argc, char **argv)
           "allocator_pages=%d allocator_ownership=PASS "
           "publication_state=EMPTY_SUCCESSOR_OWNED "
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
-          "canonical_component_probe=GENERATED_BOUNDED_FUEL_1 "
+          "canonical_component_probe=GENERATED_REVERIFY_THEN_BOUNDED_FUEL_1 "
           "native_fallback=0" % (len(translated), pages))
     return 0
 

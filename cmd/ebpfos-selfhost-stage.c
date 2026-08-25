@@ -79,6 +79,8 @@ static int emit_success_marker(
 	const unsigned char image_digest[EBPFOS_SHA256_SIZE],
 	const unsigned char publication_digest[EBPFOS_SHA256_SIZE])
 {
+	static const char oracle[] =
+		"EBPFOS_SELFHOST_SUCCESSOR_STAGE_ORACLE_PASS\n";
 	char line[1024];
 	size_t length;
 	int written;
@@ -117,14 +119,19 @@ static int emit_success_marker(
 		"handoff_preflight=PASS successor_code_cpus=%u "
 		"successor_cr3_roundtrip=PASS successor_cr3_cpus=%u "
 		"successor_root_roundtrip=PASS successor_root_cpus=%u "
+		"successor_reverification=PASS successor_reverified_cpus=%u "
 		"successor_component_probe=PASS successor_component_cpus=%u "
 		"root_publication=NOT_PERFORMED execution_ready=0\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
-		preflight->root_register_cpus, preflight->component_cpus);
+		preflight->root_register_cpus, preflight->reverified_cpus,
+		preflight->component_cpus);
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
 	length += written;
-	return write(STDOUT_FILENO, line, length) == (ssize_t)length ? 0 : -1;
+	if (write(STDOUT_FILENO, line, length) != (ssize_t)length)
+		return -1;
+	return write(STDOUT_FILENO, oracle, sizeof(oracle) - 1) ==
+		       (ssize_t)(sizeof(oracle) - 1) ? 0 : -1;
 }
 
 static int validate_publication(const void *data, size_t bytes,
@@ -365,14 +372,17 @@ int main(void)
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.root_register_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
+	    preflight_request.reverified_cpus !=
+		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.component_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS) {
 		fprintf(stderr,
-			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u component_cpus=%u published=%u\n",
+			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u reverified_cpus=%u component_cpus=%u published=%u\n",
 			errno, preflight_request.preflighted,
 			preflight_request.observed_cpus,
 			preflight_request.cr3_switched_cpus,
 			preflight_request.root_register_cpus,
+			preflight_request.reverified_cpus,
 			preflight_request.component_cpus,
 			preflight_request.published);
 		return 7;

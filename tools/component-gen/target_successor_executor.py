@@ -635,29 +635,13 @@ int __ebpfos_successor_root_executor(struct ebpfos_successor_context *ctx,
                                      struct ebpfos_successor_invocation *out)
 {{ return run(ctx, entry, out, 0); }}
 
-__attribute__((section(".text.successor.executor"), used))
-int __ebpfos_successor_cpu_component_probe(u64 cpu)
-{{
-    struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
-    struct ebpfos_successor_context *ctx;
-    if (cpu >= 4) return BAD_ARGUMENT;
-    ctx = (struct ebpfos_successor_context *)(unsigned long)
-        __ebpfos_successor_cpu_contexts[cpu];
-    if (!ctx || ctx->active || ctx->depth) return BAD_ARGUMENT;
-    ctx->fuel = COMPONENT_PROBE_FUEL;
-    return run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0);
-}}
-
-__attribute__((section(".text.successor.executor"), used))
-int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
-                                    u64 entry,
-                                    struct ebpfos_successor_invocation *out)
+static int successor_reverify(struct ebpfos_successor_context *ctx)
 {{
     struct ebpfos_successor_verifier_job *jobs;
     struct ebpfos_successor_invocation verification = {{ {{0}}, 0 }};
     u64 index;
     int status;
-    if (!ctx || !out || !__ebpfos_successor_verifier_job_count)
+    if (!ctx || !__ebpfos_successor_verifier_job_count)
         return BAD_ARGUMENT;
     jobs = (struct ebpfos_successor_verifier_job *)resolve(
         ctx, __ebpfos_successor_verifier_jobs,
@@ -673,6 +657,34 @@ int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
                      &verification, 0);
         if (status || verification.value) return status ? status : BAD_EXEC;
     }}
+    return OK;
+}}
+
+__attribute__((section(".text.successor.executor"), used))
+int __ebpfos_successor_cpu_component_probe(u64 cpu)
+{{
+    struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
+    struct ebpfos_successor_context *ctx;
+    int status;
+    if (cpu >= 4) return BAD_ARGUMENT;
+    ctx = (struct ebpfos_successor_context *)(unsigned long)
+        __ebpfos_successor_cpu_contexts[cpu];
+    if (!ctx || ctx->active || ctx->depth) return BAD_ARGUMENT;
+    status = successor_reverify(ctx);
+    if (status) return status;
+    ctx->fuel = COMPONENT_PROBE_FUEL;
+    return run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0);
+}}
+
+__attribute__((section(".text.successor.executor"), used))
+int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
+                                    u64 entry,
+                                    struct ebpfos_successor_invocation *out)
+{{
+    int status;
+    if (!out) return BAD_ARGUMENT;
+    status = successor_reverify(ctx);
+    if (status) return status;
     ctx->fuel = MAX_EXECUTOR_STEPS;
     return run(ctx, entry, out, 0);
 }}

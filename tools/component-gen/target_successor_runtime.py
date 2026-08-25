@@ -2416,6 +2416,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "machine_root_values_materialized": True,
             "per_cpu_successor_reverification_materialized": True,
             "per_cpu_canonical_component_probe_materialized": True,
+            "component_probe_runs_successor_reverification": True,
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,

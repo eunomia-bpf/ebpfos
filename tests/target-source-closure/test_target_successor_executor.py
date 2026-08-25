@@ -161,6 +161,8 @@ def main() -> int:
     assert "__ebpfos_successor_cpu_bootstrap" in source
     assert "__ebpfos_successor_cpu_component_probe" in source
     assert "COMPONENT_PROBE_FUEL = 1" in source
+    assert "static int successor_reverify" in source
+    assert "status = successor_reverify(ctx);" in source
     assert "__ebpfos_successor_handoff_preflight" in source
     assert '"movq %rsp, %r10\\n"' in source
     assert '"movq %rsi, %cr3\\n"' in source

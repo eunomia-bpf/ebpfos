@@ -192,6 +192,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
             manifest.get("per_cpu_canonical_component_probe_materialized")
             is not True or
+            manifest.get("component_probe_runs_successor_reverification")
+            is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or

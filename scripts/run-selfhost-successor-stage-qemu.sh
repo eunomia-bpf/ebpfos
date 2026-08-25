@@ -142,7 +142,8 @@ status=$?
 set -e
 printf '%s\n' "$status" >"$RESULT_DIR/qemu.exit"
 test "$status" -eq 0
-grep -F 'EBPFOS_SELFHOST_SUCCESSOR_STAGE_PASS' "$RESULT_DIR/stdout.log"
+grep -F 'EBPFOS_SELFHOST_SUCCESSOR_STAGE_ORACLE_PASS' \
+	"$RESULT_DIR/stdout.log"
 grep -F "mapped_pages=$mapped_pages idt_vectors=256 cpus=4" \
 	"$RESULT_DIR/stdout.log"
 grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
@@ -156,6 +157,8 @@ grep -F 'handoff_preflight=PASS successor_code_cpus=4 ' \
 grep -F 'successor_cr3_roundtrip=PASS successor_cr3_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
 grep -F 'successor_root_roundtrip=PASS successor_root_cpus=4 ' \
+	"$RESULT_DIR/stdout.log"
+grep -F 'successor_reverification=PASS successor_reverified_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
 grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
@@ -179,6 +182,6 @@ grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 	printf 'cpu_descriptor_roots=%s\n' "$descriptor_roots"
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
 	printf 'handoff_bridge_roots=%s\n' "$handoff_bridge_roots"
-	printf 'cpus=4\nphysical_stage=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
+	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"
