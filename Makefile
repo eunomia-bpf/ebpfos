@@ -253,7 +253,7 @@ selfhost-successor-donor-contract: selfhost-successor-runtime
 selfhost-successor-donor-loader: selfhost-successor-donor-contract
 	@./scripts/build-selfhost-successor-donor-loader.sh \
 		"$(SELFHOST_SUCCESSOR_DONOR_CONTRACT)" \
-		"$(SELFHOST_SUCCESSOR_DONOR_LOADER)"
+		"$(SELFHOST_SUCCESSOR_DONOR_LOADER)" "$(KERNEL)"
 
 selfhost-successor-stage-image: selfhost-successor-donor-loader
 	@SELFHOST_SUCCESSOR_RUNTIME="$(SELFHOST_SUCCESSOR_RUNTIME)" \
