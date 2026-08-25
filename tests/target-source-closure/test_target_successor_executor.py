@@ -177,6 +177,12 @@ def main() -> int:
     assert "static int successor_reverify" in source
     assert "status = successor_reverify(ctx);" in source
     assert "__ebpfos_successor_handoff_preflight" in source
+    assert "__ebpfos_successor_handoff_publish" in source
+    assert "__ebpfos_successor_publication_cpu_flags" in source
+    assert '"call __ebpfos_successor_cpu_component_probe\\n"' in source
+    assert '"movq $2, (%rdx,%rdi,8)\\n"' in source
+    assert '"movq $1, (%rax,%rdi,8)\\n"' in source
+    assert '"jmpq *%r9\\n"' in source
     assert '"movq %rsp, %r10\\n"' in source
     assert '"movq %rsi, %cr3\\n"' in source
     assert '"movq %rdx, %rsp\\n"' in source

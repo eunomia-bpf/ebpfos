@@ -3,7 +3,11 @@
 /bin/busybox mount -t proc proc /proc 2>/dev/null || true
 /bin/busybox mount -t sysfs sysfs /sys 2>/dev/null || true
 /bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
-if ! /bin/ebpfos-selfhost-stage; then
+stage_argument=
+case " $(/bin/busybox cat /proc/cmdline) " in
+	*" ebpfos_successor_commit=1 "*) stage_argument=--commit ;;
+esac
+if ! /bin/ebpfos-selfhost-stage $stage_argument; then
 	echo "EBPFOS_SELFHOST_SUCCESSOR_STAGE_FAIL"
 	exec /bin/busybox poweroff -f
 fi

@@ -141,7 +141,10 @@ def publication_transaction(
     handoff = handoff_roots[0]
     records.append(record(ROOT_KIND_HANDOFF_BRIDGE, 0xffffffff, handoff, [
         handoff["target"], handoff["alias"], handoff["physical"],
-        handoff["bytes"], handoff["magic"],
+        handoff["bytes"], handoff["magic"], handoff["publish_target"],
+        handoff["publish_alias"], handoff["publish_physical"],
+        handoff["publish_bytes"], handoff["publication_cpu_flags"],
+        handoff["publication_cpu_flags_bytes"],
     ]))
     if (any(value["pc"] != entries["cpu_root_entry"] or
             value["lstar"] != entries["lstar"] or
@@ -160,6 +163,17 @@ def publication_transaction(
             handoff["bytes"] != entries["handoff_bytes"] or
             handoff["magic"] != entries["handoff_magic"] or
             handoff["code_sha256"] != entries["handoff_sha256"] or
+            handoff["publish_target"] != entries["handoff_publish"] or
+            handoff["publish_alias"] != entries["handoff_publish_alias"] or
+            handoff["publish_physical"] !=
+            entries["handoff_publish_physical"] or
+            handoff["publish_bytes"] != entries["handoff_publish_bytes"] or
+            handoff["publish_code_sha256"] !=
+            entries["handoff_publish_sha256"] or
+            handoff["publication_cpu_flags"] !=
+            entries["publication_cpu_flags"] or
+            handoff["publication_cpu_flags_bytes"] !=
+            entries["publication_cpu_flags_bytes"] or
             handoff["descriptor_identity"] !=
             entries["handoff_descriptor_identity"]):
         fail("publication transaction entries differ from the root table")
@@ -214,7 +228,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("successor_root_publication_state_instantiated")
             is not True or
             manifest.get("successor_handoff_bridge_semantic_bound") is not True or
+            manifest.get("successor_handoff_publish_semantic_bound") is not True or
             manifest.get("successor_handoff_alias_instantiated") is not True or
+            manifest.get("successor_publication_cpu_flags_instantiated")
+            is not True or
             manifest.get("successor_allocator_component_state_migration_required")
             is not True or
             manifest.get("publication_ready") is not False or
@@ -424,7 +441,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     header += (f"#define EBPFOS_SUCCESSOR_UART_PIO_TARGET "
                f"0x{uart_roots[0]['target']:016x}ULL\n")
     for name in ("handoff_preflight", "handoff_alias", "handoff_physical",
-                 "handoff_bytes", "handoff_magic"):
+                 "handoff_bytes", "handoff_magic", "handoff_publish",
+                 "handoff_publish_alias", "handoff_publish_physical",
+                 "handoff_publish_bytes", "publication_cpu_flags",
+                 "publication_cpu_flags_bytes"):
         header += (f"#define EBPFOS_SUCCESSOR_{name.upper()} "
                    f"0x{entries[name]:016x}ULL\n")
     header += f"#define EBPFOS_SUCCESSOR_MAPPED_PAGES {manifest['counts']['mapped_pages']}ULL\n"
@@ -488,6 +508,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
         header += c_digest_array(
             "ebpfos_successor_handoff_sha256",
             digest_bytes(entries["handoff_sha256"], "handoff code"))
+        header += c_digest_array(
+            "ebpfos_successor_handoff_publish_sha256",
+            digest_bytes(entries["handoff_publish_sha256"],
+                         "handoff publish code"))
         header += c_digest_array(
             "ebpfos_successor_handoff_descriptor_identity",
             digest_bytes(entries["handoff_descriptor_identity"],
@@ -562,6 +586,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "root_publication_transaction_successor_storage": True,
             "handoff_bridge_descriptor_bound": True,
             "handoff_bridge_preflight_required": True,
+            "handoff_bridge_publish_required": True,
             "component_probe_verified_koperation_required": True,
             "component_probe_successor_gs_required": True,
             "component_probe_dynamic_koperation_abi_required": True,

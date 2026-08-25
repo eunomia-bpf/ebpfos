@@ -260,9 +260,20 @@ static int validate_publication(const void *data, size_t bytes,
 			    record->operands[1] != EBPFOS_SUCCESSOR_HANDOFF_ALIAS ||
 			    record->operands[2] != EBPFOS_SUCCESSOR_HANDOFF_PHYSICAL ||
 			    record->operands[3] != EBPFOS_SUCCESSOR_HANDOFF_BYTES ||
-			    record->operands[4] != EBPFOS_SUCCESSOR_HANDOFF_MAGIC)
+			    record->operands[4] != EBPFOS_SUCCESSOR_HANDOFF_MAGIC ||
+			    record->operands[5] != EBPFOS_SUCCESSOR_HANDOFF_PUBLISH ||
+			    record->operands[6] !=
+				EBPFOS_SUCCESSOR_HANDOFF_PUBLISH_ALIAS ||
+			    record->operands[7] !=
+				EBPFOS_SUCCESSOR_HANDOFF_PUBLISH_PHYSICAL ||
+			    record->operands[8] !=
+				EBPFOS_SUCCESSOR_HANDOFF_PUBLISH_BYTES ||
+			    record->operands[9] !=
+				EBPFOS_SUCCESSOR_PUBLICATION_CPU_FLAGS ||
+			    record->operands[10] !=
+				EBPFOS_SUCCESSOR_PUBLICATION_CPU_FLAGS_BYTES)
 				return -1;
-			for (operand = 5; operand < 16; operand++)
+			for (operand = 11; operand < 16; operand++)
 				if (record->operands[operand])
 					return -1;
 			break;
@@ -274,8 +285,9 @@ static int validate_publication(const void *data, size_t bytes,
 	       handoff == 1 ? 0 : -1;
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+	int commit = argc == 2 && !strcmp(argv[1], "--commit");
 	struct ebpfos_runtime_successor_stage request = {
 		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
 		.image_bytes = EBPFOS_SUCCESSOR_IMAGE_BYTES,
@@ -291,6 +303,14 @@ int main(void)
 		.handoff_physical = EBPFOS_SUCCESSOR_HANDOFF_PHYSICAL,
 		.handoff_bytes = EBPFOS_SUCCESSOR_HANDOFF_BYTES,
 		.handoff_magic = EBPFOS_SUCCESSOR_HANDOFF_MAGIC,
+		.handoff_publish = EBPFOS_SUCCESSOR_HANDOFF_PUBLISH,
+		.handoff_publish_alias = EBPFOS_SUCCESSOR_HANDOFF_PUBLISH_ALIAS,
+		.handoff_publish_physical =
+			EBPFOS_SUCCESSOR_HANDOFF_PUBLISH_PHYSICAL,
+		.handoff_publish_bytes = EBPFOS_SUCCESSOR_HANDOFF_PUBLISH_BYTES,
+		.publication_cpu_flags = EBPFOS_SUCCESSOR_PUBLICATION_CPU_FLAGS,
+		.publication_cpu_flags_bytes =
+			EBPFOS_SUCCESSOR_PUBLICATION_CPU_FLAGS_BYTES,
 		.publication_state = EBPFOS_SUCCESSOR_PUBLICATION_STATE,
 		.publication_capacity = EBPFOS_SUCCESSOR_PUBLICATION_CAPACITY,
 		.mapped_pages = EBPFOS_SUCCESSOR_MAPPED_PAGES,
@@ -309,6 +329,12 @@ int main(void)
 		.expected_magic = EBPFOS_SUCCESSOR_HANDOFF_MAGIC,
 		.expected_cpus = EBPFOS_RUNTIME_SUCCESSOR_CPUS,
 	};
+	struct ebpfos_runtime_successor_commit commit_request = {
+		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
+		.expected_epoch = EBPFOS_SUCCESSOR_PUBLICATION_EPOCH,
+		.expected_magic = EBPFOS_SUCCESSOR_HANDOFF_MAGIC,
+		.expected_cpus = EBPFOS_RUNTIME_SUCCESSOR_CPUS,
+	};
 	unsigned char digest[EBPFOS_SHA256_SIZE];
 	unsigned char publication_digest[EBPFOS_SHA256_SIZE];
 	struct stat status;
@@ -316,6 +342,10 @@ int main(void)
 	int image_fd, publication_fd, root_fd;
 	unsigned int cpu;
 
+	if (argc > 2 || (argc == 2 && !commit)) {
+		fprintf(stderr, "usage: %s [--commit]\n", argv[0]);
+		return 9;
+	}
 	image_fd = open(EBPFOS_SUCCESSOR_IMAGE_PATH, O_RDONLY | O_CLOEXEC);
 	if (image_fd < 0 || fstat(image_fd, &status) ||
 	    status.st_size != (off_t)request.image_bytes) {
@@ -335,6 +365,9 @@ int main(void)
 	memcpy(request.handoff_descriptor_identity,
 	       ebpfos_successor_handoff_descriptor_identity,
 	       sizeof(request.handoff_descriptor_identity));
+	memcpy(request.handoff_publish_sha256,
+	       ebpfos_successor_handoff_publish_sha256,
+	       sizeof(request.handoff_publish_sha256));
 	publication_fd = open(EBPFOS_SUCCESSOR_PUBLICATION_PATH,
 			      O_RDONLY | O_CLOEXEC);
 	if (publication_fd < 0 || fstat(publication_fd, &status) ||
@@ -421,6 +454,25 @@ int main(void)
 		fprintf(stderr, "successor success marker write failed errno=%d\n",
 			errno);
 		return 8;
+	}
+	if (commit) {
+		static const char armed[] =
+			"EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_ARMED "
+			"root_publication=IN_PROGRESS donor_return=FORBIDDEN\n";
+
+		if (write(STDOUT_FILENO, armed, sizeof(armed) - 1) !=
+		    (ssize_t)(sizeof(armed) - 1))
+			return 10;
+		memcpy(commit_request.transaction_sha256, publication_digest,
+		       sizeof(publication_digest));
+		if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_SUCCESSOR_COMMIT,
+			  &commit_request)) {
+			fprintf(stderr, "successor publication commit failed errno=%d\n",
+				errno);
+			return 11;
+		}
+		fprintf(stderr, "successor publication commit returned unexpectedly\n");
+		return 12;
 	}
 	return 0;
 }

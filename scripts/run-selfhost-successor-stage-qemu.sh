@@ -98,7 +98,7 @@ handoff_bridge_roots=$(python3 -c '
 import json, sys
 manifest = json.load(open(sys.argv[1], encoding="utf-8"))
 value = manifest.get("counts", {}).get("handoff_bridge_roots")
-if value != 1 or manifest.get("counts", {}).get("handoff_alias_mappings") != 1 or not manifest.get(
+if value != 1 or manifest.get("counts", {}).get("handoff_alias_mappings") != 2 or not manifest.get(
         "successor_handoff_bridge_semantic_bound") or not manifest.get(
         "successor_handoff_alias_instantiated"):
     raise SystemExit("invalid successor generated handoff bridge")
@@ -227,15 +227,45 @@ grep -F "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION component_
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "component_probe_store=$component_probe_store component_probe_store_resource=$component_probe_store_identity component_probe_store_bytes=$component_probe_store_bytes " \
 	"$RESULT_DIR/runtime-probe.log"
-set +e
-timeout 120 qemu-system-x86_64 \
-	-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
-	-serial stdio -monitor none -kernel "$BZIMAGE" -initrd "$INITRAMFS" \
-	-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=16M@32M' \
-	-no-reboot >"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
-status=$?
-set -e
+publication_commit=${SELFHOST_SUCCESSOR_COMMIT:-0}
+if test "$publication_commit" = 1; then
+	qmp_socket="$RESULT_DIR/qmp.sock"
+	set +e
+	qemu-system-x86_64 \
+		-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
+		-serial "file:$RESULT_DIR/stdout.log" -monitor none \
+		-qmp "unix:$qmp_socket,server=on,wait=off" \
+		-kernel "$BZIMAGE" -initrd "$INITRAMFS" \
+		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=16M@32M ebpfos_successor_commit=1' \
+		-no-reboot >"$RESULT_DIR/qemu.stdout.log" \
+		2>"$RESULT_DIR/stderr.log" &
+	qemu_pid=$!
+	python3 "$SOURCE_ROOT/scripts/run-selfhost-successor-publication-monitor.py" \
+		--qmp "$qmp_socket" --serial "$RESULT_DIR/stdout.log" \
+		--entry-points "$RUNTIME/runtime-entry-points.json" \
+		--output "$RESULT_DIR" >"$RESULT_DIR/publication-monitor.log" 2>&1
+	monitor_status=$?
+	printf '%s\n' "$monitor_status" >"$RESULT_DIR/publication-monitor.exit"
+	if test "$monitor_status" -ne 0; then
+		kill "$qemu_pid" 2>/dev/null || true
+	fi
+	wait "$qemu_pid"
+	status=$?
+	set -e
+else
+	set +e
+	timeout 120 qemu-system-x86_64 \
+		-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
+		-serial stdio -monitor none -kernel "$BZIMAGE" -initrd "$INITRAMFS" \
+		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=16M@32M' \
+		-no-reboot >"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
+	status=$?
+	set -e
+fi
 printf '%s\n' "$status" >"$RESULT_DIR/qemu.exit"
+if test "$publication_commit" = 1; then
+	test "$monitor_status" -eq 0
+fi
 test "$status" -eq 0
 grep -F 'EBPFOS_SELFHOST_SUCCESSOR_STAGE_ORACLE_PASS' \
 	"$RESULT_DIR/stdout.log"
@@ -263,6 +293,13 @@ grep -F 'successor_idle_entry=PASS successor_idle_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
 grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
+if test "$publication_commit" = 1; then
+	grep -F 'EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_ARMED ' \
+		"$RESULT_DIR/stdout.log"
+	grep -F 'EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_KVM_PASS ' \
+		"$RESULT_DIR/publication-monitor.log"
+	test -s "$RESULT_DIR/publication-oracle.json"
+fi
 {
 	printf 'kernel_sha256=%s\n' "$(sha256sum "$BZIMAGE" | awk '{print $1}')"
 	printf 'initramfs_sha256=%s\n' "$(sha256sum "$INITRAMFS" | awk '{print $1}')"
@@ -283,7 +320,12 @@ grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 	printf 'cpu_descriptor_roots=%s\n' "$descriptor_roots"
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
 	printf 'handoff_bridge_roots=%s\n' "$handoff_bridge_roots"
-	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
+	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\n'
+	if test "$publication_commit" = 1; then
+		printf 'root_publication=FOUR_CPU_SUCCESSOR_OWNED\ncanonical_post_publication_execution=PASS\npublication_samples=3\ndonor_entry_observations=0\nnative_fallback=0\nexecution_ready=0\n'
+	else
+		printf 'root_publication=NOT_PERFORMED\nexecution_ready=0\n'
+	fi
 	printf 'successor_koperation_probe=PASS\nsuccessor_koperation_cpus=4\ncomponent_probe_fuel=%s\ncomponent_probe_portal=%s\ncomponent_probe_portal_abi=%s\ncomponent_probe_descriptor=%s\ncomponent_probe_idle_portal=%s\ncomponent_probe_idle_portal_abi=%s\ncomponent_probe_idle_descriptor=%s\n' \
 		"$component_probe_fuel" "$component_probe_portal" \
 		"$component_probe_portal_abi" \
@@ -295,4 +337,8 @@ grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 		"$component_probe_store_identity" "$component_probe_store_bytes"
 	printf 'successor_idle_entry=PASS\nsuccessor_idle_cpus=4\n'
 } >"$RESULT_DIR/evidence.env"
-printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"
+if test "$publication_commit" = 1; then
+	printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_STAGE_KVM_PASS result=$RESULT_DIR"
+else
+	printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"
+fi

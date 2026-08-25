@@ -639,6 +639,8 @@ __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_store_bytes;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_store_or_mask;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_publication_cpu_flags[4];
 
 __asm__(
 ".pushsection .text.successor.root,\\042ax\\042,@progbits\\n"
@@ -683,6 +685,7 @@ __asm__(
 "__ebpfos_successor_cpu_root_entry:\\n"
 "cld\\n"
 "subq $64, %rsp\\n"
+"movq %rdi, 16(%rsp)\\n"
 "movq %rsp, %rdi\\n"
 "call context_for_stack\\n"
 "testq %rax, %rax\\n"
@@ -701,16 +704,16 @@ __asm__(
 "shrq $32, %r8\\n"
 "movl %r8d, %edx\\n"
 "wrmsr\\n"
-"xorq %rax, %rax\\n"
-"movq %rax, 16(%rsp)\\n"
-"movq %rax, 24(%rsp)\\n"
-"movq %rax, 32(%rsp)\\n"
-"movq %rax, 40(%rsp)\\n"
-"movq %rax, 48(%rsp)\\n"
-"movq %rax, 56(%rsp)\\n"
-"movq __ebpfos_successor_cpu_entry_target(%rip), %rsi\\n"
-"leaq 16(%rsp), %rdx\\n"
-"call __ebpfos_successor_cpu_bootstrap\\n"
+"movq 16(%rsp), %rdi\\n"
+"call __ebpfos_successor_cpu_component_probe\\n"
+"movq 16(%rsp), %rdi\\n"
+"leaq __ebpfos_successor_publication_cpu_flags(%rip), %rdx\\n"
+"cmpl $-8, %eax\\n"
+"jne 8f\\n"
+"movq $2, (%rdx,%rdi,8)\\n"
+"jmp 7f\\n"
+"8: movq $-1, (%rdx,%rdi,8)\\n"
+"7:\\n"
 "addq $64, %rsp\\n"
 "9: hlt\\n"
 "jmp 9b\\n"
@@ -791,6 +794,27 @@ __asm__(
 "movq %r9, %rax\\n"
 "retq\\n"
 ".size __ebpfos_successor_handoff_preflight, .-__ebpfos_successor_handoff_preflight\\n"
+".balign 16\\n"
+".globl __ebpfos_successor_handoff_publish\\n"
+".type __ebpfos_successor_handoff_publish,@function\\n"
+"__ebpfos_successor_handoff_publish:\\n"
+"cli\\n"
+"movq %rsi, %cr3\\n"
+"movq %rdx, %rsp\\n"
+"subq $32, %rsp\\n"
+"movw $4095, 0(%rsp)\\n"
+"movq %rcx, 2(%rsp)\\n"
+"lidtq 0(%rsp)\\n"
+"addq $32, %rsp\\n"
+"movl $0xc0000082, %ecx\\n"
+"movl %r8d, %eax\\n"
+"shrq $32, %r8\\n"
+"movl %r8d, %edx\\n"
+"wrmsr\\n"
+"leaq __ebpfos_successor_publication_cpu_flags(%rip), %rax\\n"
+"movq $1, (%rax,%rdi,8)\\n"
+"jmpq *%r9\\n"
+".size __ebpfos_successor_handoff_publish, .-__ebpfos_successor_handoff_publish\\n"
 ".popsection\\n");
 
 __attribute__((section(".text.successor.executor"), used))
@@ -1091,6 +1115,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "__ebpfos_successor_cpu_bootstrap",
             "__ebpfos_successor_cpu_component_probe",
             "__ebpfos_successor_handoff_preflight",
+            "__ebpfos_successor_handoff_publish",
         }
         actual_symbols = {alias for value in semantic_unit["functions"]
                           for alias in value["aliases"]}

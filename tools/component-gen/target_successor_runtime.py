@@ -43,6 +43,8 @@ PUBLICATION_STATE_BYTES = PAGE_BYTES
 HANDOFF_DIRECT_MAP_BASE = 0xFFFF888000000000
 HANDOFF_PREFLIGHT_MAGIC = 0x45425046484F4631
 HANDOFF_PREFLIGHT_SYMBOL = "__ebpfos_successor_handoff_preflight"
+HANDOFF_PUBLISH_SYMBOL = "__ebpfos_successor_handoff_publish"
+PUBLICATION_CPU_FLAGS_SYMBOL = "__ebpfos_successor_publication_cpu_flags"
 COMPONENT_PROBE_SYMBOL = "__ebpfos_successor_cpu_component_probe"
 
 
@@ -1269,26 +1271,64 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         executor_dir, executor, "executor-semantic-unit.json")
     executor_semantic = target_source_closure.load_canonical(
         executor_semantic_path)
-    handoff_functions = [
+    handoff_preflight_functions = [
         value for value in executor_semantic.get("functions", [])
         if HANDOFF_PREFLIGHT_SYMBOL in value.get("aliases", [])]
+    handoff_publish_functions = [
+        value for value in executor_semantic.get("functions", [])
+        if HANDOFF_PUBLISH_SYMBOL in value.get("aliases", [])]
     handoff_offset = executor_names.get(HANDOFF_PREFLIGHT_SYMBOL)
-    if (len(handoff_functions) != 1 or handoff_offset is None or
-            handoff_functions[0].get("native_fallback") != 0 or
-            handoff_functions[0].get("owner") != "generated-assembly-component" or
-            not isinstance(handoff_functions[0].get("size"), int) or
-            handoff_functions[0]["size"] < 1 or
+    handoff_publish_offset = executor_names.get(HANDOFF_PUBLISH_SYMBOL)
+    executor_publication_cpu_flags = executor_names.get(
+        PUBLICATION_CPU_FLAGS_SYMBOL)
+    if (len(handoff_preflight_functions) != 1 or
+            len(handoff_publish_functions) != 1 or handoff_offset is None or
+            handoff_publish_offset is None or
+            executor_publication_cpu_flags is None or
+            any(value.get("native_fallback") != 0 or
+                value.get("owner") != "generated-assembly-component" or
+                not isinstance(value.get("size"), int) or value["size"] < 1
+                for value in (handoff_preflight_functions[0],
+                              handoff_publish_functions[0])) or
             handoff_offset // PAGE_BYTES !=
-            (handoff_offset + handoff_functions[0]["size"] - 1) // PAGE_BYTES):
+            (handoff_offset + handoff_preflight_functions[0]["size"] - 1) //
+            PAGE_BYTES or handoff_publish_offset // PAGE_BYTES !=
+            (handoff_publish_offset + handoff_publish_functions[0]["size"] -
+             1) // PAGE_BYTES or handoff_offset // PAGE_BYTES !=
+            handoff_publish_offset // PAGE_BYTES):
         fail("successor handoff bridge semantic identity is incomplete")
-    handoff_bytes = handoff_functions[0]["size"]
+    handoff_bytes = handoff_preflight_functions[0]["size"]
+    handoff_publish_bytes = handoff_publish_functions[0]["size"]
     handoff_physical = physical_base + handoff_offset
+    handoff_publish_physical = physical_base + handoff_publish_offset
     handoff_alias = HANDOFF_DIRECT_MAP_BASE + handoff_physical
-    handoff_aliases = [{
-        "virtual_address": handoff_alias & -PAGE_BYTES,
-        "physical_address": handoff_physical & -PAGE_BYTES,
-        "permissions": "rx", "owners": ["successor-handoff-bridge-alias"],
-    }]
+    handoff_publish_alias = HANDOFF_DIRECT_MAP_BASE + handoff_publish_physical
+    publication_cpu_flags_physical = (physical_base +
+                                      executor_publication_cpu_flags)
+    publication_cpu_flags_alias = (HANDOFF_DIRECT_MAP_BASE +
+                                   publication_cpu_flags_physical)
+    if ((publication_cpu_flags_physical & -PAGE_BYTES) ==
+            (handoff_physical & -PAGE_BYTES)):
+        fail("successor publication flags must have a distinct handoff alias")
+    handoff_descriptor_identity = source_component.stable_id(
+        "tinyconfig-successor-handoff-bridge-v2",
+        handoff_preflight_functions[0]["id"],
+        handoff_publish_functions[0]["id"], handoff_offset,
+        handoff_publish_offset)
+    handoff_aliases = [
+        {
+            "virtual_address": handoff_alias & -PAGE_BYTES,
+            "physical_address": handoff_physical & -PAGE_BYTES,
+            "permissions": "rx",
+            "owners": ["successor-handoff-bridge-alias"],
+        },
+        {
+            "virtual_address": publication_cpu_flags_alias & -PAGE_BYTES,
+            "physical_address": publication_cpu_flags_physical & -PAGE_BYTES,
+            "permissions": "rw",
+            "owners": ["successor-publication-flags-alias"],
+        },
+    ]
 
     stack_bytes = (executor["inputs"]["stack_frame_bytes"] *
                    executor["inputs"]["max_call_depth"])
@@ -2139,6 +2179,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_component_probe_store_resource is None or
             executor_component_probe_store_bytes is None or
             executor_component_probe_store_or_mask is None or
+            executor_publication_cpu_flags is None or
             cpu_entry_component is None):
         fail("successor executor root pointer symbols are absent")
     write_unsigned(
@@ -2198,6 +2239,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, executor_component_probe_store_or_mask,
         component_probe["store_or_mask"], 8,
         "successor generated component probe store transform")
+    publication_cpu_flags_bytes = args.cpu_count * 8
+    if any(buffer[executor_publication_cpu_flags:
+                  executor_publication_cpu_flags +
+                  publication_cpu_flags_bytes]):
+        fail("successor publication CPU flags are not initially empty")
+    publication_cpu_flags = virtual_base + executor_publication_cpu_flags
     for cpu in range(args.cpu_count):
         write_unsigned(
             buffer, executor_cpu_contexts + cpu * 8,
@@ -2356,6 +2403,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     }
     handoff_sha256 = source_component.sha256_bytes(
         bytes(buffer[handoff_offset:handoff_offset + handoff_bytes]))
+    handoff_publish_sha256 = source_component.sha256_bytes(bytes(
+        buffer[handoff_publish_offset:
+               handoff_publish_offset + handoff_publish_bytes]))
     if physical_base + len(buffer) >= 1 << 52:
         fail("successor physical image exceeds x86_64 physical address bounds")
     if len(buffer) > args.physical_reservation_bytes:
@@ -2430,7 +2480,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "handoff_bytes": handoff_bytes,
             "handoff_magic": HANDOFF_PREFLIGHT_MAGIC,
             "handoff_sha256": handoff_sha256,
-            "handoff_descriptor_identity": handoff_functions[0]["id"],
+            "handoff_publish": virtual_base + handoff_publish_offset,
+            "handoff_publish_alias": handoff_publish_alias,
+            "handoff_publish_physical": handoff_publish_physical,
+            "handoff_publish_bytes": handoff_publish_bytes,
+            "handoff_publish_sha256": handoff_publish_sha256,
+            "handoff_descriptor_identity": handoff_descriptor_identity,
+            "publication_cpu_flags": publication_cpu_flags,
+            "publication_cpu_flags_alias": publication_cpu_flags_alias,
+            "publication_cpu_flags_physical":
+                publication_cpu_flags_physical,
+            "publication_cpu_flags_bytes": publication_cpu_flags_bytes,
             "executor_context_pointer": virtual_base +
                 executor_context_pointer,
             "ud_fallback_pointer": virtual_base +
@@ -2455,6 +2515,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 executor_component_probe_store_bytes,
             "component_probe_store_or_mask_pointer": virtual_base +
                 executor_component_probe_store_or_mask,
+            "publication_cpu_flags_pointer": publication_cpu_flags,
             "cpu_context_table": virtual_base + executor_cpu_contexts,
             "cpu_stack_low_table": virtual_base + executor_cpu_stack_lows,
             "cpu_stack_high_table": virtual_base + executor_cpu_stack_highs,
@@ -2635,7 +2696,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "tinyconfig-successor-handoff-bridge-v1",
                 entry_points["handoff_preflight"], handoff_alias,
                 handoff_physical, handoff_bytes, HANDOFF_PREFLIGHT_MAGIC,
-                handoff_sha256, handoff_functions[0]["id"]),
+                handoff_sha256, entry_points["handoff_publish"],
+                handoff_publish_alias, handoff_publish_physical,
+                handoff_publish_bytes, handoff_publish_sha256,
+                publication_cpu_flags, handoff_descriptor_identity),
             "kind": "handoff-bridge",
             "target": entry_points["handoff_preflight"],
             "alias": handoff_alias,
@@ -2643,7 +2707,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "bytes": handoff_bytes,
             "magic": HANDOFF_PREFLIGHT_MAGIC,
             "code_sha256": handoff_sha256,
-            "descriptor_identity": handoff_functions[0]["id"],
+            "publish_target": entry_points["handoff_publish"],
+            "publish_alias": handoff_publish_alias,
+            "publish_physical": handoff_publish_physical,
+            "publish_bytes": handoff_publish_bytes,
+            "publish_code_sha256": handoff_publish_sha256,
+            "publication_cpu_flags": publication_cpu_flags,
+            "publication_cpu_flags_alias": publication_cpu_flags_alias,
+            "publication_cpu_flags_physical":
+                publication_cpu_flags_physical,
+            "publication_cpu_flags_bytes": publication_cpu_flags_bytes,
+            "descriptor_identity": handoff_descriptor_identity,
             "implementation": "generated-verified-koperation-bridge",
             "published": False, "donor_resource": False,
             "native_fallback": 0,
@@ -2749,6 +2823,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "mapped_pages": len(page_mappings),
                 "handoff_alias_mappings": len(handoff_aliases),
                 "handoff_bridge_roots": 1,
+                "publication_cpu_flags": args.cpu_count,
                 "page_table_pages": page_table_pages,
                 "machine_roots": len(machine_roots),
                 "verifier_jobs": len(verifier_jobs),
@@ -2787,7 +2862,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "successor_free_page_arena_instantiated": True,
             "successor_root_publication_state_instantiated": True,
             "successor_handoff_bridge_semantic_bound": True,
+            "successor_handoff_publish_semantic_bound": True,
             "successor_handoff_alias_instantiated": True,
+            "successor_publication_cpu_flags_instantiated": True,
             "successor_allocator_component_state_migration_required": True,
             "root_publication_required": True,
             "machine_handoff_required": True,

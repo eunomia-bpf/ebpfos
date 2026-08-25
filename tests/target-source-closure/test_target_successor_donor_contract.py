@@ -49,6 +49,13 @@ class DonorContractTest(unittest.TestCase):
             "handoff_bytes": 14,
             "handoff_magic": 0x45425046484f4631,
             "handoff_sha256": identity(51),
+            "handoff_publish": 0x29020,
+            "handoff_publish_alias": 0xffff888002029020,
+            "handoff_publish_physical": 0x2029020,
+            "handoff_publish_bytes": 32,
+            "handoff_publish_sha256": identity(53),
+            "publication_cpu_flags": 0x2a000,
+            "publication_cpu_flags_bytes": 32,
             "handoff_descriptor_identity": identity(52),
         }
         roots: list[dict[str, object]] = []
@@ -101,6 +108,14 @@ class DonorContractTest(unittest.TestCase):
             "bytes": entries["handoff_bytes"],
             "magic": entries["handoff_magic"],
             "code_sha256": entries["handoff_sha256"],
+            "publish_target": entries["handoff_publish"],
+            "publish_alias": entries["handoff_publish_alias"],
+            "publish_physical": entries["handoff_publish_physical"],
+            "publish_bytes": entries["handoff_publish_bytes"],
+            "publish_code_sha256": entries["handoff_publish_sha256"],
+            "publication_cpu_flags": entries["publication_cpu_flags"],
+            "publication_cpu_flags_bytes":
+                entries["publication_cpu_flags_bytes"],
         }])
         return roots, entries
 
@@ -162,7 +177,9 @@ class DonorContractTest(unittest.TestCase):
             "successor_free_page_arena_instantiated": True,
             "successor_root_publication_state_instantiated": True,
             "successor_handoff_bridge_semantic_bound": True,
+            "successor_handoff_publish_semantic_bound": True,
             "successor_handoff_alias_instantiated": True,
+            "successor_publication_cpu_flags_instantiated": True,
             "successor_allocator_component_state_migration_required": True,
             "publication_ready": True,
             "execution_ready": False,
@@ -201,7 +218,9 @@ class DonorContractTest(unittest.TestCase):
             "successor_free_page_arena_instantiated": True,
             "successor_root_publication_state_instantiated": True,
             "successor_handoff_bridge_semantic_bound": True,
+            "successor_handoff_publish_semantic_bound": True,
             "successor_handoff_alias_instantiated": True,
+            "successor_publication_cpu_flags_instantiated": True,
             "successor_allocator_component_state_migration_required": True,
             "publication_ready": False,
             "execution_ready": False,

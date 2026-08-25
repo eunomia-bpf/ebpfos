@@ -256,19 +256,30 @@ def main() -> int:
     handoff_target_page = handoff_target & ~4095
     handoff_alias_page = handoff_alias & ~4095
     handoff_physical_page = handoff_physical & ~4095
+    publication_flags = authoritative_entries["publication_cpu_flags"]
+    publication_flags_alias = authoritative_entries[
+        "publication_cpu_flags_alias"]
+    publication_flags_physical = authoritative_entries[
+        "publication_cpu_flags_physical"]
+    publication_flags_alias_page = publication_flags_alias & ~4095
+    publication_flags_physical_page = publication_flags_physical & ~4095
     handoff_primary_mappings = [
         value for value in mappings
         if value["virtual_address"] == handoff_target_page]
     handoff_alias_mappings = [
         value for value in mappings
         if value["virtual_address"] == handoff_alias_page]
+    publication_flags_alias_mappings = [
+        value for value in mappings
+        if value["virtual_address"] == publication_flags_alias_page]
     handoff_offset = handoff_target - base
     if (manifest["counts"].get("mapped_pages") != len(mappings) or
-            manifest["counts"].get("handoff_alias_mappings") != 1 or
+            manifest["counts"].get("handoff_alias_mappings") != 2 or
             manifest["counts"].get("handoff_bridge_roots") != 1 or
             manifest["counts"].get("machine_roots") != 8 or
             len(handoff_primary_mappings) != 1 or
             len(handoff_alias_mappings) != 1 or
+            len(publication_flags_alias_mappings) != 1 or
             handoff_alias != 0xffff888000000000 + handoff_physical or
             handoff_target != base + handoff_physical - physical_base or
             handoff_target & 4095 != handoff_alias & 4095 or
@@ -279,8 +290,16 @@ def main() -> int:
             handoff_physical_page or
             handoff_alias_mappings[0]["physical_address"] !=
             handoff_physical_page or
+            publication_flags != base + publication_flags_physical -
+            physical_base or
+            publication_flags_alias != 0xffff888000000000 +
+            publication_flags_physical or
+            authoritative_entries["publication_cpu_flags_bytes"] != 32 or
+            publication_flags_alias_mappings[0]["physical_address"] !=
+            publication_flags_physical_page or
             handoff_primary_mappings[0]["permissions"] != "rx" or
             handoff_alias_mappings[0]["permissions"] != "rx" or
+            publication_flags_alias_mappings[0]["permissions"] != "rw" or
             source_component.sha256_bytes(authoritative[
                 handoff_offset:handoff_offset + handoff_bytes]) !=
             authoritative_entries["handoff_sha256"]):
