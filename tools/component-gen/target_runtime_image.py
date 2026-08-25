@@ -336,8 +336,14 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             process_install_method.get("process_slot_id") !=
             f"0x{process_slot_id:016x}" or
             process_rollback_method.get("process_slot_id") !=
-            f"0x{process_slot_id:016x}"):
-        fail("generated syscall action is not bound to the process root")
+            f"0x{process_slot_id:016x}" or
+            any(method.get("mmu_observer_slot_id") !=
+                hardware_by_id.get("memory.vm-observer", {}).get("slot_id") or
+                method.get("mmu_reloader_slot_id") !=
+                hardware_by_id.get("memory.vm", {}).get("slot_id")
+                for method in (process_install_method,
+                               process_rollback_method))):
+        fail("generated syscall action is not bound to the process/MMU roots")
     record = {
         "artifact_kind": "ebpfos-target-runtime-image",
         "format_version": 1,

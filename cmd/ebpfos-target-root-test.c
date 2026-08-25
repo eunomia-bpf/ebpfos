@@ -404,6 +404,17 @@ static int named_hardware_slot(const char *id, uint64_t *slot)
 	return *slot ? 0 : -1;
 }
 
+static uint32_t named_hardware_prog_id(const char *id,
+				       const struct provider *hardware)
+{
+	unsigned int index;
+
+	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
+		if (!strcmp(ebpfos_target_hardware_roots[index].id, id))
+			return hardware[index].info.id;
+	return 0;
+}
+
 static void digest_string(const unsigned char digest[32], char output[65])
 {
 	static const char digits[] = "0123456789abcdef";
@@ -456,6 +467,8 @@ int main(void)
 	uint64_t observer_slot, installer_slot, idt_observer_slot, idt_installer_slot;
 	uint64_t routing_observer_slot, routing_installer_slot;
 	uint64_t pulse_observer_slot, pulse_installer_slot;
+	uint64_t mmu_observer_slot, mmu_reloader_slot;
+	uint32_t mmu_observer_prog_id, mmu_reloader_prog_id;
 	unsigned int index, pre_calls = 0, post_calls = 0;
 	unsigned int syscall_stage = 0;
 	long syscall_error = 0;
@@ -522,7 +535,13 @@ int main(void)
 	    named_hardware_slot("irq.apic-observer", &routing_observer_slot) ||
 	    named_hardware_slot("irq.apic", &routing_installer_slot) ||
 	    named_hardware_slot("timer.clock-observer", &pulse_observer_slot) ||
-	    named_hardware_slot("timer.clock", &pulse_installer_slot)) {
+	    named_hardware_slot("timer.clock", &pulse_installer_slot) ||
+	    named_hardware_slot("memory.vm-observer", &mmu_observer_slot) ||
+	    named_hardware_slot("memory.vm", &mmu_reloader_slot) ||
+	    !(mmu_observer_prog_id = named_hardware_prog_id(
+		"memory.vm-observer", hardware)) ||
+	    !(mmu_reloader_prog_id = named_hardware_prog_id(
+		"memory.vm", hardware))) {
 		fprintf(stderr, "target component identity or LSTAR slot mismatch\n");
 		goto fail;
 	}
@@ -658,14 +677,25 @@ int main(void)
 		  &process_handoff) || process_handoff.active ||
 	    process_handoff.expected_epoch != 2 ||
 	    process_handoff.process_slot_id != EBPFOS_TARGET_PROCESS_ROOT_SLOT_ID ||
+	    process_handoff.mmu_observer_slot_id != mmu_observer_slot ||
+	    process_handoff.mmu_reloader_slot_id != mmu_reloader_slot ||
 	    !process_handoff.task_object_id ||
 	    !process_handoff.task_start_boottime || !process_handoff.mm_object_id ||
+	    !process_handoff.address_space_object_id ||
+	    !process_handoff.mmu_root_physical ||
 	    !process_handoff.task_pid ||
 	    process_handoff.task_pid != process_handoff.task_tgid ||
 	    process_handoff.returns != process_handoff.syscall_returns +
 		process_handoff.irq_returns ||
 	    process_handoff.syscall_returns != 2 * PROCESS_VECTOR_COUNT + 3 ||
 	    !process_handoff.irq_returns || process_handoff.return_errors ||
+	    process_handoff.mmu_observations != process_handoff.returns ||
+	    process_handoff.mmu_reloads != process_handoff.returns ||
+	    process_handoff.mmu_errors || process_handoff.mmu_first_epoch != 1 ||
+	    process_handoff.mmu_last_epoch != 2 ||
+	    process_handoff.mmu_observer_prog_id != mmu_observer_prog_id ||
+	    process_handoff.mmu_reloader_prog_id != mmu_reloader_prog_id ||
+	    process_handoff.mmu_native_fallbacks ||
 	    process_handoff.first_return_epoch != 1 ||
 	    process_handoff.last_return_epoch != 2 ||
 	    process_handoff.first_return_prog_id != process_a.info.id ||
@@ -673,13 +703,17 @@ int main(void)
 	    process_handoff.native_fallbacks || process_handoff.state_mutations) {
 		fprintf(stderr,
 			"process-root rollback/status failed errno=%d active=%u "
-			"epoch=%llu returns=%llu syscall=%llu irq=%llu errors=%llu\n",
+			"epoch=%llu returns=%llu syscall=%llu irq=%llu errors=%llu "
+			"mmu_observe=%llu mmu_reload=%llu mmu_errors=%llu\n",
 			errno, process_handoff.active,
 			(unsigned long long)process_handoff.expected_epoch,
 			(unsigned long long)process_handoff.returns,
 			(unsigned long long)process_handoff.syscall_returns,
 			(unsigned long long)process_handoff.irq_returns,
-			(unsigned long long)process_handoff.return_errors);
+			(unsigned long long)process_handoff.return_errors,
+			(unsigned long long)process_handoff.mmu_observations,
+			(unsigned long long)process_handoff.mmu_reloads,
+			(unsigned long long)process_handoff.mmu_errors);
 		goto fail;
 	}
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_SYSCALL_READ, &handoff) ||
@@ -773,7 +807,7 @@ int main(void)
 	       "all_cpu_apic_reads=%u all_cpu_apic_writes=%u "
 	       "apic_timer_pulses=4+4 apic_eoi_koperation=PERFORMED "
 	       "donor_timer_resume_self_ipi=PERFORMED "
-	       "hardware_root_bases_switched=4 hardware_roots_closed=2 "
+	       "hardware_root_bases_switched=4 hardware_roots_closed=3 "
 	       "donor_handoff=SYSCALL_ROOT_PERFORMED "
 	       "syscall_root_ownership=PERFORMED syscall_role_closure=MINIMAL_CONTRACT "
 	       "donor_syscall_entry_observations_after_handoff=0 "
@@ -785,12 +819,20 @@ int main(void)
 	       "scheduler_process_role_closure=MEASURED_SINGLE_RUNNABLE_TASK "
 	       "scheduler_donor_entry_observations_after_handoff=0 "
 	       "process_rollback_abstract_state=EXACT_UNCHANGED "
+	       "mmu_root_publication=PERFORMED mmu_epoch=1->2 "
+	       "mmu_address_space_object=0x%llx mmu_root_physical=0x%llx "
+	       "mmu_observations=%llu mmu_reloads=%llu mmu_errors=%llu "
+	       "mmu_observer_prog=%u mmu_reloader_prog=%u "
+	       "mmu_koperation=VERIFIER_PROVEN mmu_native_fallbacks=%llu "
+	       "mmu_address_space_role_closure=MEASURED_STABLE_SINGLE_MM "
+	       "mmu_donor_entry_observations_after_handoff=0 "
+	       "mmu_rollback_abstract_state=EXACT_UNCHANGED "
 	       "timer_irq_apic_role_closure=MEASURED_MINIMAL_WORKLOAD "
 	       "irq_handler_donor_refs=ZERO_MEASURED_TIMER_VECTOR "
 	       "unmeasured_irq_vectors=LINUX_DONOR_ACTIVE "
 	       "donor_references=NONZERO roles_closed=0 "
-	       "remaining_roots=mmu,device,dma "
-	       "application_continuity=FINITE_PROCESS_SYSCALL_AND_APIC_TIMER_WORKLOAD "
+	       "remaining_roots=device,dma "
+	       "application_continuity=FINITE_PROCESS_MMU_SYSCALL_AND_APIC_TIMER_WORKLOAD "
 	       "native_fallback=0\n",
 	       EBPFOS_TARGET_SYSCALL_ROOT_COMPONENT,
 	       4U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT, pre_calls, post_calls,
@@ -827,7 +869,15 @@ int main(void)
 	       (unsigned long long)process_handoff.mm_object_id,
 	       process_handoff.task_pid, process_handoff.task_tgid,
 	       (unsigned long long)process_handoff.native_fallbacks,
-	       (unsigned long long)process_handoff.state_mutations);
+	       (unsigned long long)process_handoff.state_mutations,
+	       (unsigned long long)process_handoff.address_space_object_id,
+	       (unsigned long long)process_handoff.mmu_root_physical,
+	       (unsigned long long)process_handoff.mmu_observations,
+	       (unsigned long long)process_handoff.mmu_reloads,
+	       (unsigned long long)process_handoff.mmu_errors,
+	       process_handoff.mmu_observer_prog_id,
+	       process_handoff.mmu_reloader_prog_id,
+	       (unsigned long long)process_handoff.mmu_native_fallbacks);
 	close(root_fd);
 	close(source_b.fd);
 	close(syscall_b.fd);

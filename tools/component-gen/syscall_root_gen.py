@@ -109,12 +109,17 @@ def definition(path: pathlib.Path) -> dict:
                 raise SyscallRootError("invalid generated IRQ resume action")
         if method["action"] in {"install-process-root",
                                 "rollback-process-root"}:
-            expected.add("process_slot_id")
-            if (not isinstance(method.get("process_slot_id"), str) or
-                    not re.fullmatch(r"0x[0-9a-f]{16}",
-                                     method["process_slot_id"]) or
-                    not int(method["process_slot_id"], 16)):
-                raise SyscallRootError("invalid generated process root slot")
+            expected.update({"mmu_observer_slot_id", "mmu_reloader_slot_id",
+                             "process_slot_id"})
+            process_slots = [method.get(field) for field in
+                             ("process_slot_id", "mmu_observer_slot_id",
+                              "mmu_reloader_slot_id")]
+            if (any(not isinstance(slot, str) or
+                    not re.fullmatch(r"0x[0-9a-f]{16}", slot) or
+                    not int(slot, 16) for slot in process_slots) or
+                    len(set(process_slots)) != len(process_slots)):
+                raise SyscallRootError(
+                    "invalid generated process/MMU root slots")
         if set(method) != expected:
             raise SyscallRootError("non-canonical syscall method fields")
         identities.add(method["id"])
@@ -153,9 +158,12 @@ def assembly(value: dict, profile: str) -> bytes:
                        method.get("observer_slot_id",
                                   method.get("resume_installer_slot_id", 0)))
             if method else 0,
-            method.get("installer_slot_id",
-                       method.get("resume_operand", 0)) if method else 0,
-            method.get("handler_slot_id", 0) if method else 0,
+            method.get("mmu_observer_slot_id",
+                       method.get("installer_slot_id",
+                                  method.get("resume_operand", 0)))
+            if method else 0,
+            method.get("mmu_reloader_slot_id",
+                       method.get("handler_slot_id", 0)) if method else 0,
             method.get("vector", 0) if method else 0,
             method.get("gate_dpl", 0) if method else 0,
             method.get("routing_observer_slot_id", 0) if method else 0,
