@@ -57,6 +57,69 @@ static int nonzero_identity(const unsigned char identity[EBPFOS_SHA256_SIZE])
 	return 0;
 }
 
+static int append_sha256(char *line, size_t capacity, size_t *length,
+			 const unsigned char digest[EBPFOS_SHA256_SIZE])
+{
+	unsigned int index;
+	int written;
+
+	for (index = 0; index < EBPFOS_SHA256_SIZE; index++) {
+		written = snprintf(line + *length, capacity - *length, "%02x",
+				   digest[index]);
+		if (written != 2 || *length + (size_t)written >= capacity)
+			return -1;
+		*length += written;
+	}
+	return 0;
+}
+
+static int emit_success_marker(
+	const struct ebpfos_runtime_successor_stage *request,
+	const unsigned char image_digest[EBPFOS_SHA256_SIZE],
+	const unsigned char publication_digest[EBPFOS_SHA256_SIZE])
+{
+	char line[1024];
+	size_t length;
+	int written;
+
+	written = snprintf(
+		line, sizeof(line),
+		"EBPFOS_SELFHOST_SUCCESSOR_STAGE_PASS bytes=%llu physical=%016llx "
+		"cr3=%016llx idtr=%016llx lstar=%016llx cpu_root=%016llx "
+		"mapped_pages=%llu idt_vectors=%u cpus=%u digest=sha256:",
+		(unsigned long long)request->image_bytes,
+		(unsigned long long)request->physical_base,
+		(unsigned long long)request->cr3,
+		(unsigned long long)request->idtr,
+		(unsigned long long)request->lstar,
+		(unsigned long long)request->cpu_root,
+		(unsigned long long)request->mapped_pages,
+		request->idt_vectors, request->cpus);
+	if (written < 0 || (size_t)written >= sizeof(line))
+		return -1;
+	length = written;
+	if (append_sha256(line, sizeof(line), &length, image_digest))
+		return -1;
+	written = snprintf(
+		line + length, sizeof(line) - length,
+		" publication_transaction=AUTHENTICATED publication_roots=%u "
+		"publication_digest=sha256:",
+		EBPFOS_SUCCESSOR_PUBLICATION_ROOTS);
+	if (written < 0 || length + (size_t)written >= sizeof(line))
+		return -1;
+	length += written;
+	if (append_sha256(line, sizeof(line), &length, publication_digest))
+		return -1;
+	written = snprintf(
+		line + length, sizeof(line) - length,
+		" publication_admission=PASS successor_owned_state=1 "
+		"root_publication=NOT_PERFORMED execution_ready=0\n");
+	if (written < 0 || length + (size_t)written >= sizeof(line))
+		return -1;
+	length += written;
+	return write(STDOUT_FILENO, line, length) == (ssize_t)length ? 0 : -1;
+}
+
 static int validate_publication(const void *data, size_t bytes,
 				const unsigned char image_digest[EBPFOS_SHA256_SIZE])
 {
@@ -248,25 +311,10 @@ int main(void)
 			publication_request.published);
 		return 6;
 	}
-	printf("EBPFOS_SELFHOST_SUCCESSOR_STAGE_PASS bytes=%llu physical=%016llx "
-	       "cr3=%016llx idtr=%016llx lstar=%016llx cpu_root=%016llx "
-	       "mapped_pages=%llu idt_vectors=%u cpus=%u digest=sha256:",
-	       (unsigned long long)request.image_bytes,
-	       (unsigned long long)request.physical_base,
-	       (unsigned long long)request.cr3,
-	       (unsigned long long)request.idtr,
-	       (unsigned long long)request.lstar,
-	       (unsigned long long)request.cpu_root,
-	       (unsigned long long)request.mapped_pages,
-	       request.idt_vectors, request.cpus);
-	for (cpu = 0; cpu < sizeof(digest); cpu++)
-		printf("%02x", digest[cpu]);
-	printf(" publication_transaction=AUTHENTICATED publication_roots=%u "
-	       "publication_digest=sha256:",
-	       EBPFOS_SUCCESSOR_PUBLICATION_ROOTS);
-	for (cpu = 0; cpu < sizeof(publication_digest); cpu++)
-		printf("%02x", publication_digest[cpu]);
-	puts(" publication_admission=PASS successor_owned_state=1 "
-	     "root_publication=NOT_PERFORMED execution_ready=0");
+	if (emit_success_marker(&request, digest, publication_digest)) {
+		fprintf(stderr, "successor success marker write failed errno=%d\n",
+			errno);
+		return 7;
+	}
 	return 0;
 }
