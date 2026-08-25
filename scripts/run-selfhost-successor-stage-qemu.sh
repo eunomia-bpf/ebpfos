@@ -46,6 +46,8 @@ if not isinstance(value, int) or value <= 0:
 print(value)
 ' "$RUNTIME_MANIFEST")
 mkdir -p "$RESULT_DIR"
+cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
+cp "$RUNTIME_MANIFEST" "$RESULT_DIR/runtime-image.manifest.json"
 set +e
 timeout 120 qemu-system-x86_64 \
 	-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
