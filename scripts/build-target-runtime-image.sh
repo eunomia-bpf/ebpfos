@@ -15,6 +15,7 @@ KOPERATION_SPEC="$ROOT/kernel/kernel/ebpfos/koperation-operations.json"
 SYSCALL_TABLE="$ROOT/contracts/platform/x86_64-kvm-virtio.syscall-root.json"
 IRQ_TABLE="$ROOT/contracts/platform/x86_64-kvm-virtio.irq-root.json"
 PROCESS_TABLE="$ROOT/contracts/platform/x86_64-kvm-virtio.process-root.json"
+DEVICE_TABLE="$ROOT/contracts/platform/x86_64-kvm-virtio.device-root.json"
 KOPERATION_KFUNC=bpf_ebpfos_kprog_machine_register
 HEADER_STAGE=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-runtime-uapi.XXXXXX")
 trap 'rm -rf -- "$HEADER_STAGE"' EXIT HUP INT TERM
@@ -33,6 +34,7 @@ test -s "$KOPERATION_SPEC"
 test -s "$SYSCALL_TABLE"
 test -s "$IRQ_TABLE"
 test -s "$PROCESS_TABLE"
+test -s "$DEVICE_TABLE"
 python3 "$ROOT/tools/component-gen/hardware_root_gen.py" \
 	--table "$HARDWARE_TABLE" --koperation-spec "$KOPERATION_SPEC" \
 	--output "$HEADER_STAGE/hardware-root.s"
@@ -70,6 +72,18 @@ llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/process-root-a.s" \
 	-o "$HEADER_STAGE/process-root-a.bpf.o"
 llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/process-root-b.s" \
 	-o "$HEADER_STAGE/process-root-b.bpf.o"
+python3 "$ROOT/tools/component-gen/device_root_gen.py" \
+	--table "$DEVICE_TABLE" --koperation-spec "$KOPERATION_SPEC" \
+	--profile forward-v1 \
+	--output "$HEADER_STAGE/device-root-a.s"
+python3 "$ROOT/tools/component-gen/device_root_gen.py" \
+	--table "$DEVICE_TABLE" --koperation-spec "$KOPERATION_SPEC" \
+	--profile reverse-v1 \
+	--output "$HEADER_STAGE/device-root-b.s"
+llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/device-root-a.s" \
+	-o "$HEADER_STAGE/device-root-a.bpf.o"
+llvm-mc-18 -triple=bpfel -filetype=obj "$HEADER_STAGE/device-root-b.s" \
+	-o "$HEADER_STAGE/device-root-b.bpf.o"
 kfunc_btf_id=$(/usr/local/sbin/bpftool btf dump file "$KERNEL_OUT/vmlinux" \
 	format raw | awk -v name="$KOPERATION_KFUNC" \
 	'$2 == "FUNC" && $3 == "\047" name "\047" { value=$1; gsub(/[][]/, "", value); print value }')
@@ -112,6 +126,9 @@ PYTHONPATH="$ROOT/tools/component-gen" python3 \
 	--process-object-a "$HEADER_STAGE/process-root-a.bpf.o" \
 	--process-object-b "$HEADER_STAGE/process-root-b.bpf.o" \
 	--process-table "$PROCESS_TABLE" \
+	--device-object-a "$HEADER_STAGE/device-root-a.bpf.o" \
+	--device-object-b "$HEADER_STAGE/device-root-b.bpf.o" \
+	--device-table "$DEVICE_TABLE" \
 	--donor-lstar-address "$lstar_address" --output "$OUTPUT"
 mkdir -p "$HEADER_STAGE/linux"
 cp "$ROOT/kernel/include/uapi/linux/ebpfos_runtime.h" "$HEADER_STAGE/linux/"

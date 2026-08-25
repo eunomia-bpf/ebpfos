@@ -45,10 +45,13 @@ def definition(path: pathlib.Path) -> dict:
                 method["id"] <= 0 or method["id"] in identities or \
                 method.get("operation") not in {"add-args-u64", "constant"} or \
                 method.get("action") not in {"none", "commit-staged",
+                                             "emit-device-byte",
+                                             "install-device-root",
                                              "install-irq-root",
                                              "install-process-root",
                                              "rearm-irq-root",
                                              "rollback-irq-root",
+                                             "rollback-device-root",
                                              "rollback-process-root",
                                              "rollback-root"}:
             raise SyscallRootError("invalid or duplicate syscall method")
@@ -120,6 +123,14 @@ def definition(path: pathlib.Path) -> dict:
                     len(set(process_slots)) != len(process_slots)):
                 raise SyscallRootError(
                     "invalid generated process/MMU root slots")
+        if method["action"] in {"emit-device-byte", "install-device-root",
+                                "rollback-device-root"}:
+            expected.add("device_slot_id")
+            if (not isinstance(method.get("device_slot_id"), str) or
+                    not re.fullmatch(r"0x[0-9a-f]{16}",
+                                     method["device_slot_id"]) or
+                    not int(method["device_slot_id"], 16)):
+                raise SyscallRootError("invalid generated device root slot")
         if set(method) != expected:
             raise SyscallRootError("non-canonical syscall method fields")
         identities.add(method["id"])
@@ -143,7 +154,8 @@ def assembly(value: dict, profile: str) -> bytes:
     actions = {"none": 0, "commit-staged": 1, "rollback-root": 2,
                "rollback-irq-root": 3, "install-irq-root": 4,
                "rearm-irq-root": 5, "install-process-root": 6,
-               "rollback-process-root": 7}
+               "rollback-process-root": 7, "install-device-root": 8,
+               "emit-device-byte": 9, "rollback-device-root": 10}
 
     def immediate(item: object) -> str:
         return f"{item} ll" if isinstance(item, str) else str(item)
@@ -154,9 +166,10 @@ def assembly(value: dict, profile: str) -> bytes:
         words: list[object] = [
             actions[method["action"]] if method else 0,
             method.get("target_epoch", 0) if method else 0,
-            method.get("process_slot_id",
+            method.get("device_slot_id",
+                       method.get("process_slot_id",
                        method.get("observer_slot_id",
-                                  method.get("resume_installer_slot_id", 0)))
+                                  method.get("resume_installer_slot_id", 0))))
             if method else 0,
             method.get("mmu_observer_slot_id",
                        method.get("installer_slot_id",

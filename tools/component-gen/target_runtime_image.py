@@ -12,6 +12,7 @@ import struct
 import sys
 import tempfile
 
+import device_root_gen
 import hardware_root_gen
 import irq_root_gen
 import process_root_gen
@@ -157,6 +158,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
           irq_table: pathlib.Path, irq_entry_descriptor_sha256: str,
           process_object_a: pathlib.Path, process_object_b: pathlib.Path,
           process_table: pathlib.Path,
+          device_object_a: pathlib.Path, device_object_b: pathlib.Path,
+          device_table: pathlib.Path,
           output: pathlib.Path) -> dict:
     if not nucleus_objects:
         fail("native nucleus object set is empty")
@@ -189,7 +192,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     for path in (hardware_root_object, hardware_root_table, koperation_spec,
                  syscall_object_a, syscall_object_b, syscall_table,
                  irq_object_a, irq_object_b, irq_table,
-                 process_object_a, process_object_b, process_table):
+                 process_object_a, process_object_b, process_table,
+                 device_object_a, device_object_b, device_table):
         if not path.is_file() or path.is_symlink():
             fail(f"input must be a regular non-symlink file: {path}")
     if not hardware_kfunc_btf_id or not donor_lstar_address:
@@ -205,6 +209,7 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     syscall = syscall_root_gen.definition(syscall_table)
     irq = irq_root_gen.definition(irq_table, koperation_spec)
     process = process_root_gen.definition(process_table)
+    device = device_root_gen.definition(device_table, koperation_spec)
     variant_a = source_package(package_a)
     variant_b = source_package(package_b)
     identity_inputs = ("source_sha256", "command_sha256", "config_sha256",
@@ -254,6 +259,16 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     if (process_sha_a == process_sha_b or
             process_slot_id in {slot_id, syscall_slot_id, irq_slot_id}):
         fail("generated process component variants are not distinct")
+    device_interface_sha = sha256(device_table)
+    device_slot_id = stable_u64("ebpfos-device-root-slot-v1",
+                                device["component_id"],
+                                device_interface_sha)
+    device_sha_a = sha256(device_object_a)
+    device_sha_b = sha256(device_object_b)
+    if (device_sha_a == device_sha_b or
+            device_slot_id in {slot_id, syscall_slot_id, irq_slot_id,
+                               process_slot_id}):
+        fail("generated device component variants are not distinct")
     variants = []
     for label, variant in (("A", variant_a), ("B", variant_b)):
         variants.append({
@@ -272,7 +287,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                                       role["runtime_schema"],
                                       role["semantic_sha256"].hex())
         if hardware_slot_id in hardware_slots or hardware_slot_id in {
-                slot_id, syscall_slot_id, irq_slot_id, process_slot_id}:
+                slot_id, syscall_slot_id, irq_slot_id, process_slot_id,
+                device_slot_id}:
             fail("generated machine-root slot identity collides")
         hardware_slots.add(hardware_slot_id)
         expected_operand = donor_lstar_address if (
@@ -305,6 +321,11 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
     process_rollback_method = next(
         (method for method in syscall["methods"]
          if method["action"] == "rollback-process-root"), None)
+    device_methods = [
+        method for method in syscall["methods"]
+        if method["action"] in {"emit-device-byte", "install-device-root",
+                                "rollback-device-root"}
+    ]
     if (len(irq["vectors"]) != 1 or irq_install_method is None or
             irq_rearm_method is None or irq_rollback_method is None or
             hardware_by_id.get("irq.idt-observer", {}).get("slot_id") !=
@@ -344,6 +365,15 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                 for method in (process_install_method,
                                process_rollback_method))):
         fail("generated syscall action is not bound to the process/MMU roots")
+    if (len(device_methods) != 4 or
+            {method["action"] for method in device_methods} != {
+                "emit-device-byte", "install-device-root",
+                "rollback-device-root"} or
+            any(method.get("device_slot_id") !=
+                f"0x{device_slot_id:016x}" for method in device_methods) or
+            sorted(method["target_epoch"] for method in device_methods
+                   if method["action"] == "emit-device-byte") != [1, 2]):
+        fail("generated syscall action is not bound to the device root")
     record = {
         "artifact_kind": "ebpfos-target-runtime-image",
         "format_version": 1,
@@ -367,6 +397,9 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
                        "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"},
                       {"slot_id": f"0x{process_slot_id:016x}",
                        "component": process["component_id"],
+                       "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"},
+                      {"slot_id": f"0x{device_slot_id:016x}",
+                       "component": device["component_id"],
                        "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}] +
                       [{"slot_id": role["slot_id"], "component": role["id"],
                         "image_identity": "loader-asserted-sha256+kernel-checked-bpf-tag"}
@@ -420,6 +453,23 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             ],
             "publication": "same-immutable-rcu-slot-bundle",
         },
+        "generated_device_root": {
+            "component": device["component_id"],
+            "slot_id": f"0x{device_slot_id:016x}",
+            "section": device["interface"]["section"],
+            "interface_sha256": device_interface_sha,
+            "device": device["device"],
+            "operation": device["operation"],
+            "variants": [
+                {"label": "A", "profile": "forward-v1",
+                 "object": "device-root-a.bpf.o",
+                 "object_sha256": device_sha_a},
+                {"label": "B", "profile": "reverse-v1",
+                 "object": "device-root-b.bpf.o",
+                 "object_sha256": device_sha_b},
+            ],
+            "publication": "same-immutable-rcu-slot-bundle",
+        },
         "generated_machine_roots": {
             "object": "hardware-root.bpf.o",
             "object_sha256": hardware_object_sha,
@@ -463,6 +513,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         shutil.copyfile(irq_object_b, stage / "irq-root-b.bpf.o")
         shutil.copyfile(process_object_a, stage / "process-root-a.bpf.o")
         shutil.copyfile(process_object_b, stage / "process-root-b.bpf.o")
+        shutil.copyfile(device_object_a, stage / "device-root-a.bpf.o")
+        shutil.copyfile(device_object_b, stage / "device-root-b.bpf.o")
         (stage / "runtime-root.json").write_bytes(canonical(record))
         header = "\n".join((
             "/* Deterministically generated by target_runtime_image.py. */",
@@ -529,6 +581,10 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         (stage / "hardware-root.generated.h").write_text(
             "\n".join(hardware_header), encoding="ascii")
         action_methods = {method["action"]: method for method in syscall["methods"]}
+        device_emit_methods = sorted(
+            (method for method in syscall["methods"]
+             if method["action"] == "emit-device-byte"),
+            key=lambda method: method["target_epoch"])
         syscall_header = "\n".join((
             "/* Deterministically generated syscall-root bindings. */",
             "#ifndef EBPFOS_TARGET_SYSCALL_ROOT_GENERATED_H",
@@ -544,6 +600,10 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             f"#define EBPFOS_TARGET_SYSCALL_IRQ_REARM_NR {action_methods['rearm-irq-root']['id']}ULL",
             f"#define EBPFOS_TARGET_SYSCALL_PROCESS_INSTALL_NR {action_methods['install-process-root']['id']}ULL",
             f"#define EBPFOS_TARGET_SYSCALL_PROCESS_ROLLBACK_NR {action_methods['rollback-process-root']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_DEVICE_INSTALL_NR {action_methods['install-device-root']['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_DEVICE_EMIT_A_NR {device_emit_methods[0]['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_DEVICE_EMIT_B_NR {device_emit_methods[1]['id']}ULL",
+            f"#define EBPFOS_TARGET_SYSCALL_DEVICE_ROLLBACK_NR {action_methods['rollback-device-root']['id']}ULL",
             f'#define EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256 "{syscall_sha_a}"',
             f'#define EBPFOS_TARGET_SYSCALL_IMAGE_B_SHA256 "{syscall_sha_b}"',
             "static const unsigned char ebpfos_target_syscall_image_a_digest[32] = {",
@@ -609,6 +669,28 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         ))
         (stage / "process-root.generated.h").write_text(process_header,
                                                          encoding="ascii")
+        device_header = "\n".join((
+            "/* Deterministically generated device-root bindings. */",
+            "#ifndef EBPFOS_TARGET_DEVICE_ROOT_GENERATED_H",
+            "#define EBPFOS_TARGET_DEVICE_ROOT_GENERATED_H",
+            f'#define EBPFOS_TARGET_DEVICE_ROOT_COMPONENT "{device["component_id"]}"',
+            f'#define EBPFOS_TARGET_DEVICE_ROOT_SECTION "{device["interface"]["section"]}"',
+            f"#define EBPFOS_TARGET_DEVICE_ROOT_SLOT_ID 0x{device_slot_id:016x}ULL",
+            f"#define EBPFOS_TARGET_DEVICE_ROOT_METHOD {device['operation']['id']}ULL",
+            f"#define EBPFOS_TARGET_DEVICE_ROOT_IO_PORT {device['device']['io_port']}U",
+            f'#define EBPFOS_TARGET_DEVICE_IMAGE_A_SHA256 "{device_sha_a}"',
+            f'#define EBPFOS_TARGET_DEVICE_IMAGE_B_SHA256 "{device_sha_b}"',
+            "static const unsigned char ebpfos_target_device_image_a_digest[32] = {",
+            f"    {digest_initializer(device_sha_a)}",
+            "};",
+            "static const unsigned char ebpfos_target_device_image_b_digest[32] = {",
+            f"    {digest_initializer(device_sha_b)}",
+            "};",
+            "#endif",
+            "",
+        ))
+        (stage / "device-root.generated.h").write_text(device_header,
+                                                        encoding="ascii")
         if output.exists():
             fail(f"output already exists: {output}")
         stage.rename(output)
@@ -640,6 +722,9 @@ def main() -> int:
     parser.add_argument("--process-object-a", required=True)
     parser.add_argument("--process-object-b", required=True)
     parser.add_argument("--process-table", required=True)
+    parser.add_argument("--device-object-a", required=True)
+    parser.add_argument("--device-object-b", required=True)
+    parser.add_argument("--device-table", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
@@ -662,8 +747,12 @@ def main() -> int:
                        pathlib.Path(args.process_object_a).resolve(),
                        pathlib.Path(args.process_object_b).resolve(),
                        pathlib.Path(args.process_table).resolve(),
+                       pathlib.Path(args.device_object_a).resolve(),
+                       pathlib.Path(args.device_object_b).resolve(),
+                       pathlib.Path(args.device_table).resolve(),
                        pathlib.Path(args.output).resolve())
-    except (ImageError, hardware_root_gen.HardwareRootError,
+    except (ImageError, device_root_gen.DeviceRootError,
+            hardware_root_gen.HardwareRootError,
             irq_root_gen.IrqRootError,
             process_root_gen.ProcessRootError,
             syscall_root_gen.SyscallRootError) as error:
