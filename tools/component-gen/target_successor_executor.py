@@ -167,6 +167,7 @@ enum {{ OK = 0, FINISHED = 1, BAD_ARGUMENT = -1, BAD_EXEC = -2,
 enum {{ PORTAL_BPF_TO_NATIVE = 1, PORTAL_NATIVE_TO_BPF = 2 }};
 enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
         MAX_EXECUTOR_STEPS = {max_steps},
+        COMPONENT_PROBE_FUEL = 1,
         PERCPU_LDDW_SRC = {target_successor_verifier.PERCPU_LDDW_SRC_REG} }};
 
 struct ebpfos_successor_resource {{
@@ -568,12 +569,16 @@ __asm__(
 "movq %cr3, %r11\\n"
 "movq %rsi, %cr3\\n"
 "movq %rdx, %rsp\\n"
-"subq $80, %rsp\\n"
+"subq $128, %rsp\\n"
 "sidtq 0(%rsp)\\n"
 "movw $4095, 16(%rsp)\\n"
 "movq %rcx, 18(%rsp)\\n"
 "movq %r8, 32(%rsp)\\n"
 "movq %rdx, 40(%rsp)\\n"
+"movq %r10, 56(%rsp)\\n"
+"movq %r11, 64(%rsp)\\n"
+"movq %r9, 72(%rsp)\\n"
+"movq %rdi, 80(%rsp)\\n"
 "movl $0xc0000082, %ecx\\n"
 "rdmsr\\n"
 "movl %eax, 48(%rsp)\\n"
@@ -587,11 +592,11 @@ __asm__(
 "movq %cr3, %rax\\n"
 "cmpq %rsi, %rax\\n"
 "jne 1f\\n"
-"sidtq 56(%rsp)\\n"
-"cmpw $4095, 56(%rsp)\\n"
+"sidtq 88(%rsp)\\n"
+"cmpw $4095, 88(%rsp)\\n"
 "jne 1f\\n"
 "movq 18(%rsp), %r9\\n"
-"cmpq %r9, 58(%rsp)\\n"
+"cmpq %r9, 90(%rsp)\\n"
 "jne 1f\\n"
 "rdmsr\\n"
 "shlq $32, %rdx\\n"
@@ -599,10 +604,15 @@ __asm__(
 "cmpq 32(%rsp), %rax\\n"
 "jne 1f\\n"
 "leaq 80(%rsp), %rax\\n"
+"addq $48, %rax\\n"
 "cmpq 40(%rsp), %rax\\n"
 "jne 1f\\n"
+"movq 80(%rsp), %rdi\\n"
+"callq *72(%rsp)\\n"
+"cmpl $-8, %eax\\n"
+"jne 1f\\n"
 "movabsq $0x45425046484f4631, %r9\\n"
-"xorq %rdi, %r9\\n"
+"xorq 80(%rsp), %r9\\n"
 "jmp 2f\\n"
 "1: xorq %r9, %r9\\n"
 "2: movl 48(%rsp), %eax\\n"
@@ -610,6 +620,8 @@ __asm__(
 "movl $0xc0000082, %ecx\\n"
 "wrmsr\\n"
 "lidtq 0(%rsp)\\n"
+"movq 64(%rsp), %r11\\n"
+"movq 56(%rsp), %r10\\n"
 "movq %r11, %cr3\\n"
 "movq %r10, %rsp\\n"
 "movq %r9, %rax\\n"
@@ -622,6 +634,19 @@ int __ebpfos_successor_root_executor(struct ebpfos_successor_context *ctx,
                                      u64 entry,
                                      struct ebpfos_successor_invocation *out)
 {{ return run(ctx, entry, out, 0); }}
+
+__attribute__((section(".text.successor.executor"), used))
+int __ebpfos_successor_cpu_component_probe(u64 cpu)
+{{
+    struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
+    struct ebpfos_successor_context *ctx;
+    if (cpu >= 4) return BAD_ARGUMENT;
+    ctx = (struct ebpfos_successor_context *)(unsigned long)
+        __ebpfos_successor_cpu_contexts[cpu];
+    if (!ctx || ctx->active || ctx->depth) return BAD_ARGUMENT;
+    ctx->fuel = COMPONENT_PROBE_FUEL;
+    return run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0);
+}}
 
 __attribute__((section(".text.successor.executor"), used))
 int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
@@ -809,6 +834,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "__ebpfos_successor_ud_root_entry",
             "__ebpfos_successor_cpu_root_entry",
             "__ebpfos_successor_cpu_bootstrap",
+            "__ebpfos_successor_cpu_component_probe",
             "__ebpfos_successor_handoff_preflight",
         }
         actual_symbols = {alias for value in semantic_unit["functions"]

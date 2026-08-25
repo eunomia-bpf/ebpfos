@@ -43,6 +43,7 @@ PUBLICATION_STATE_BYTES = PAGE_BYTES
 HANDOFF_DIRECT_MAP_BASE = 0xFFFF888000000000
 HANDOFF_PREFLIGHT_MAGIC = 0x45425046484F4631
 HANDOFF_PREFLIGHT_SYMBOL = "__ebpfos_successor_handoff_preflight"
+COMPONENT_PROBE_SYMBOL = "__ebpfos_successor_cpu_component_probe"
 
 
 class RuntimeError(ValueError):
@@ -2121,6 +2122,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "__ebpfos_successor_ud_root_entry"],
             "cpu_root_entry": virtual_base + executor_names[
                 "__ebpfos_successor_cpu_root_entry"],
+            "component_probe": virtual_base + executor_names[
+                COMPONENT_PROBE_SYMBOL],
             "handoff_preflight": virtual_base + handoff_offset,
             "handoff_alias": handoff_alias,
             "handoff_physical": handoff_physical,
@@ -2196,6 +2199,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     entry_points["lstar"], entry_points["idt"],
                     entry_points["cr3"], percpu_instance_addresses[cpu],
                     percpu_deltas[cpu],
+                    entry_points["component_probe"],
                     percpu_instances[cpu]["gdt_address"],
                     percpu_instances[cpu]["tss_address"],
                     gdt_limit, tss_selector, descriptor_lineage["id"],
@@ -2222,6 +2226,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "tss_ist": percpu_instances[cpu]["tss_ist"],
                 "descriptor_lineage_id": descriptor_lineage["id"],
                 "component_target": entry_points["cpu_entry_component"],
+                "component_probe": entry_points["component_probe"],
                 "component_identity": cpu_entry_component["id"],
                 "implementation": "generated-policy-free-root-executor-to-canonical-bpf",
                 "published": False, "donor_resource": False,
@@ -2372,6 +2377,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "percpu_internal_pointer_fixups":
                     len(internal_percpu_fixups) * (args.cpu_count - 1),
                 "cpu_descriptor_roots": len(percpu_instances),
+                "component_probe_roots": len(percpu_instances),
                 "boot_task_roots": 1,
                 "boot_mm_roots": 1,
                 "active_ist_roots": len(active_ist),
@@ -2409,6 +2415,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "per_cpu_current_task_bound_to_successor_state": True,
             "machine_root_values_materialized": True,
             "per_cpu_successor_reverification_materialized": True,
+            "per_cpu_canonical_component_probe_materialized": True,
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
@@ -2471,7 +2478,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     counts = manifest["counts"]
     print("TARGET_SUCCESSOR_RUNTIME_INCOMPLETE bytes=%d segments=%d "
           "relocations=%d portals=%d resources=%d idt_vectors=%d "
-          "mapped_pages=%d page_table_pages=%d unknown=0 native_fallback=0 "
+          "mapped_pages=%d page_table_pages=%d component_probe_roots=4 "
+          "unknown=0 native_fallback=0 "
           "root_publication_required=1 execution_ready=0" % (
               counts["bytes"], counts["segments"],
               counts["applied_relocations"], counts["portals"],

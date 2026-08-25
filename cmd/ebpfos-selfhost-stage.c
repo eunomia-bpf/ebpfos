@@ -117,9 +117,10 @@ static int emit_success_marker(
 		"handoff_preflight=PASS successor_code_cpus=%u "
 		"successor_cr3_roundtrip=PASS successor_cr3_cpus=%u "
 		"successor_root_roundtrip=PASS successor_root_cpus=%u "
+		"successor_component_probe=PASS successor_component_cpus=%u "
 		"root_publication=NOT_PERFORMED execution_ready=0\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
-		preflight->root_register_cpus);
+		preflight->root_register_cpus, preflight->component_cpus);
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
 	length += written;
@@ -189,7 +190,7 @@ static int validate_publication(const void *data, size_t bytes,
 				ebpfos_successor_percpu_tss[record->cpu] ||
 			    record->operands[14] != EBPFOS_SUCCESSOR_TSS_SELECTOR ||
 			    record->operands[15] !=
-				ebpfos_successor_cpu_stacks[record->cpu])
+				EBPFOS_SUCCESSOR_COMPONENT_PROBE)
 				return -1;
 			cpu_mask |= 1U << record->cpu;
 			break;
@@ -258,6 +259,7 @@ int main(void)
 		.lstar = EBPFOS_SUCCESSOR_LSTAR,
 		.cpu_root = EBPFOS_SUCCESSOR_CPU_ROOT_ENTRY,
 		.handoff_preflight = EBPFOS_SUCCESSOR_HANDOFF_PREFLIGHT,
+		.component_probe = EBPFOS_SUCCESSOR_COMPONENT_PROBE,
 		.handoff_alias = EBPFOS_SUCCESSOR_HANDOFF_ALIAS,
 		.handoff_physical = EBPFOS_SUCCESSOR_HANDOFF_PHYSICAL,
 		.handoff_bytes = EBPFOS_SUCCESSOR_HANDOFF_BYTES,
@@ -362,13 +364,16 @@ int main(void)
 	    preflight_request.cr3_switched_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.root_register_cpus !=
+		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
+	    preflight_request.component_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS) {
 		fprintf(stderr,
-			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u published=%u\n",
+			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u component_cpus=%u published=%u\n",
 			errno, preflight_request.preflighted,
 			preflight_request.observed_cpus,
 			preflight_request.cr3_switched_cpus,
 			preflight_request.root_register_cpus,
+			preflight_request.component_cpus,
 			preflight_request.published);
 		return 7;
 	}

@@ -40,6 +40,8 @@ def main() -> int:
             manifest.get("per_cpu_current_task_bound_to_successor_state") is not True or
             manifest.get("machine_root_values_materialized") is not True or
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
+            manifest.get("per_cpu_canonical_component_probe_materialized")
+            is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -260,6 +262,8 @@ def main() -> int:
                 value["lstar"] != authoritative_entries["lstar"] or
                 value["idtr_address"] != authoritative_entries["idt"] or
                 value["cr3"] != authoritative_entries["cr3"] or
+                value["component_probe"] !=
+                authoritative_entries["component_probe"] or
                 value["executor_context"] !=
                 authoritative_entries["executor_contexts"][value["cpu"]] or
                 value["executor_stack"] !=
@@ -279,7 +283,8 @@ def main() -> int:
         raise ValueError("successor four-CPU root values differ")
     if (len(set(authoritative_entries["executor_contexts"])) != 4 or
             len(set(authoritative_entries["executor_stacks"])) != 4 or
-            len(set(authoritative_entries["percpu_instances"])) != 4):
+            len(set(authoritative_entries["percpu_instances"])) != 4 or
+            manifest["counts"].get("component_probe_roots") != 4):
         raise ValueError("successor executor state is shared across CPUs")
 
     percpu_instances.sort(key=lambda value: value["cpu"])
@@ -751,6 +756,7 @@ int main(int argc, char **argv)
           "allocator_pages=%d allocator_ownership=PASS "
           "publication_state=EMPTY_SUCCESSOR_OWNED "
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
+          "canonical_component_probe=GENERATED_BOUNDED_FUEL_1 "
           "native_fallback=0" % (len(translated), pages))
     return 0
 

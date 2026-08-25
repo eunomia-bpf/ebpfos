@@ -40,6 +40,7 @@ class DonorContractTest(unittest.TestCase):
         entries = {
             "cpu_root_entry": 0x1000, "lstar": 0x2000,
             "idt": 0x3000, "cr3": 0x4000,
+            "component_probe": 0x4500,
             "boot_task": 0x5000, "boot_mm": 0x6000,
             "boot_stack": 0x7000, "boot_mm_pgd": 0x8000,
             "handoff_preflight": 0x29008,
@@ -68,6 +69,7 @@ class DonorContractTest(unittest.TestCase):
                 "gs_base": cpu * 0x1000, "gdt_address": 0x1a000,
                 "gdt_limit": 127, "tss_address": 0x1b000 + cpu * 0x1000,
                 "tss_selector": 64, "tss_sp0": 0x1f000 + cpu * 0x1000,
+                "component_probe": entries["component_probe"],
             })
         roots.extend([{
             "kind": "boot-task-single-mm", "id": identity(20),
@@ -145,6 +147,7 @@ class DonorContractTest(unittest.TestCase):
             "compiled_boot_mm_bound_to_successor_cr3": True,
             "per_cpu_current_task_bound_to_successor_state": True,
             "per_cpu_successor_reverification_materialized": True,
+            "per_cpu_canonical_component_probe_materialized": True,
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
@@ -177,6 +180,7 @@ class DonorContractTest(unittest.TestCase):
             "compiled_boot_mm_bound_to_successor_cr3": True,
             "per_cpu_current_task_bound_to_successor_state": True,
             "per_cpu_successor_reverification_materialized": True,
+            "per_cpu_canonical_component_probe_materialized": True,
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,

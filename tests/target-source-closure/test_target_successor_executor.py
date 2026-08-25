@@ -159,14 +159,20 @@ def main() -> int:
     assert "__ebpfos_successor_native_portal_trap" in source
     assert "__ebpfos_successor_cpu_root_entry" in source
     assert "__ebpfos_successor_cpu_bootstrap" in source
+    assert "__ebpfos_successor_cpu_component_probe" in source
+    assert "COMPONENT_PROBE_FUEL = 1" in source
     assert "__ebpfos_successor_handoff_preflight" in source
     assert '"movq %rsp, %r10\\n"' in source
     assert '"movq %rsi, %cr3\\n"' in source
     assert '"movq %rdx, %rsp\\n"' in source
+    assert '"subq $128, %rsp\\n"' in source
     assert '"sidtq 0(%rsp)\\n"' in source
+    assert '"sidtq 88(%rsp)\\n"' in source
     assert '"lidtq 16(%rsp)\\n"' in source
     assert '"movl $0xc0000082, %ecx\\n"' in source
     assert '"wrmsr\\n"' in source
+    assert '"callq *72(%rsp)\\n"' in source
+    assert '"cmpl $-8, %eax\\n"' in source
     assert '"movq %r11, %cr3\\n"' in source
     assert '"movq %r10, %rsp\\n"' in source
     assert "0x45425046484f4631" in source

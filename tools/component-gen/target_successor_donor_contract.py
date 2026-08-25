@@ -120,7 +120,8 @@ def publication_transaction(
             value["executor_context"], value["executor_stack"],
             value["component_target"], value["percpu_instance"],
             value["gs_base"], value["gdt_address"], value["gdt_limit"],
-            value["tss_address"], value["tss_selector"], value["tss_sp0"],
+            value["tss_address"], value["tss_selector"],
+            value["component_probe"],
         ]))
     boot = boot_roots[0]
     current_tasks = boot.get("current_task_addresses")
@@ -145,6 +146,8 @@ def publication_transaction(
             value["lstar"] != entries["lstar"] or
             value["idtr_address"] != entries["idt"] or
             value["cr3"] != entries["cr3"] for value in cpu_roots) or
+            any(value["component_probe"] != entries["component_probe"]
+                for value in cpu_roots) or
             boot["task_address"] != entries["boot_task"] or
             boot["mm_address"] != entries["boot_mm"] or
             boot["stack_address"] != entries["boot_stack"] or
@@ -187,6 +190,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("compiled_boot_mm_bound_to_successor_cr3") is not True or
             manifest.get("per_cpu_current_task_bound_to_successor_state") is not True or
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
+            manifest.get("per_cpu_canonical_component_probe_materialized")
+            is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -228,6 +233,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                                   entries["gdt_limit"] or
                                   value.get("tss_selector") !=
                                   entries["tss_selector"] or
+                                  value.get("component_probe") !=
+                                  entries["component_probe"] or
                                   value.get("descriptor_lineage_id") !=
                                   entries["cpu_descriptor_lineage"]
                                   for value in cpu_roots)):
@@ -285,6 +292,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                  "tss_selector", "boot_task", "boot_mm", "boot_stack",
                  "boot_mm_pgd", "cpu_entry_component"):
         header += f"#define EBPFOS_SUCCESSOR_{name.upper()} 0x{entries[name]:016x}ULL\n"
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE "
+               f"0x{entries['component_probe']:016x}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_APIC_TIMER_TARGET "
                f"0x{apic_roots[0]['target']:016x}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_UART_PIO_TARGET "
@@ -377,6 +386,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "cpus": 4, "percpu_instances": 4, "idt_vectors": 256,
                 "cpu_descriptor_roots":
                     manifest["counts"]["cpu_descriptor_roots"],
+                "component_probe_roots":
+                    manifest["counts"]["component_probe_roots"],
                 "boot_task_roots": manifest["counts"]["boot_task_roots"],
                 "boot_mm_roots": manifest["counts"]["boot_mm_roots"],
                 "publication_roots": transaction_counts["roots"],
@@ -439,7 +450,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     print("TARGET_SUCCESSOR_DONOR_CONTRACT_INCOMPLETE bytes=%d mapped_pages=%d "
           "cpus=4 idt_vectors=256 physical_staging_required=1 "
-          "root_publication_required=1 execution_ready=0" % (
+          "component_probe_roots=4 root_publication_required=1 "
+          "execution_ready=0" % (
               result["counts"]["image_bytes"],
               result["counts"]["mapped_pages"]))
     return 0
