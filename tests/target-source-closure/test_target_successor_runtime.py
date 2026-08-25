@@ -60,6 +60,24 @@ def main() -> int:
         page_segments, base, 0x2000000, 12288, 4 * 4096, {})
     assert len(tables) == 4 * 4096 and len(mappings) == 7
     assert cr3 == 0x2000000 + 12288
+    percpu = RUNTIME.percpu_template_layout([
+        {"id": "a", "load_section_id": "sa", "origin": "canonical-bpf",
+         "section": ".data..percpu", "virtual_offset": 0x2000,
+         "bytes": 24, "alignment": 1, "permissions": "rw",
+         "donor_resource": False},
+        {"id": "b", "load_section_id": "sb", "origin": "canonical-bpf",
+         "section": ".data..percpu..hot", "virtual_offset": 0x2040,
+         "bytes": 8, "alignment": 1, "permissions": "rw",
+         "donor_resource": False},
+        {"id": "c", "load_section_id": "sc", "origin": "canonical-bpf",
+         "section": ".data", "virtual_offset": 0x3000,
+         "bytes": 8, "alignment": 1, "permissions": "rw",
+         "donor_resource": False},
+    ])
+    assert percpu["virtual_offset"] == 0x2000
+    assert percpu["bytes"] == 0x48
+    assert percpu["alignment"] == 1
+    assert percpu["section_ids"] == {"sa", "sb"}
 
     def table_value(physical: int, index: int) -> int:
         offset = physical - cr3 + index * 8

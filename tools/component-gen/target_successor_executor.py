@@ -86,7 +86,7 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
         0x07: "r[dst] += (u64)(s64)imm; pc += 8;",
         0x0F: "r[dst] += r[src]; pc += 8;",
         0x15: "pc = r[dst] == (u64)(s64)imm ? branch(pc, off) : pc + 8;",
-        0x18: "if (fetch(ctx, pc + 8, next)) return BAD_EXEC; r[dst] = (u32)imm | ((u64)get32(next + 4) << 32); pc += 16;",
+        0x18: "if (fetch(ctx, pc + 8, next)) return BAD_EXEC; value = (u32)imm | ((u64)get32(next + 4) << 32); if (src == PERCPU_LDDW_SRC) { if (percpu_lddw(ctx, value, &value)) FAIL(BAD_MEMORY); } else if (src != 0) FAIL(BAD_OPCODE); r[dst] = value; pc += 16;",
         0x1D: "pc = r[dst] == r[src] ? branch(pc, off) : pc + 8;",
         0x1F: "r[dst] -= r[src]; pc += 8;",
         0x25: "pc = r[dst] > (u64)(s64)imm ? branch(pc, off) : pc + 8;",
@@ -165,7 +165,8 @@ enum {{ OK = 0, FINISHED = 1, BAD_ARGUMENT = -1, BAD_EXEC = -2,
         BAD_PORTAL = -6, BAD_DIVIDE = -7, OUT_OF_FUEL = -8 }};
 enum {{ PORTAL_BPF_TO_NATIVE = 1, PORTAL_NATIVE_TO_BPF = 2 }};
 enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
-        MAX_EXECUTOR_STEPS = {max_steps} }};
+        MAX_EXECUTOR_STEPS = {max_steps},
+        PERCPU_LDDW_SRC = {target_successor_verifier.PERCPU_LDDW_SRC_REG} }};
 
 struct ebpfos_successor_resource {{
     u64 virtual_start;
@@ -204,6 +205,10 @@ struct ebpfos_successor_context {{
     u64 fuel;
     u32 depth;
     u32 active;
+    u64 percpu_template_start;
+    u64 percpu_instance_start;
+    u64 percpu_bytes;
+    u64 percpu_delta;
     struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
 }};
 
@@ -221,6 +226,8 @@ struct ebpfos_successor_verifier_job {{
     u32 max_call_depth;
     u32 reserved;
     u64 runtime_authority_profile;
+    u64 percpu_template_start;
+    u64 percpu_bytes;
 }};
 
 static u16 get16(const u8 *p) {{ return (u16)p[0] | (u16)p[1] << 8; }}
@@ -258,6 +265,20 @@ static u8 *resolve(struct ebpfos_successor_context *ctx, u64 address,
         return r->host_start + (address - r->virtual_start);
     }}
     return (u8 *)0;
+}}
+
+static int percpu_lddw(struct ebpfos_successor_context *ctx, u64 template,
+                       u64 *instance)
+{{
+    u64 offset;
+    if (!ctx->percpu_bytes || template < ctx->percpu_template_start)
+        return BAD_MEMORY;
+    offset = template - ctx->percpu_template_start;
+    if (offset >= ctx->percpu_bytes ||
+        ctx->percpu_instance_start + offset < ctx->percpu_instance_start)
+        return BAD_MEMORY;
+    *instance = ctx->percpu_instance_start + offset;
+    return OK;
 }}
 
 static int fetch(struct ebpfos_successor_context *ctx, u64 pc, u8 out[8])
@@ -495,6 +516,17 @@ __asm__(
 "__ebpfos_successor_cpu_root_entry:\\n"
 "cld\\n"
 "subq $48, %rsp\\n"
+"movq %rsp, %rdi\\n"
+"call context_for_stack\\n"
+"testq %rax, %rax\\n"
+"jz 9f\\n"
+"movq %rax, %rdi\\n"
+"movq 104(%rdi), %r8\\n"
+"movl $0xc0000101, %ecx\\n"
+"movl %r8d, %eax\\n"
+"shrq $32, %r8\\n"
+"movl %r8d, %edx\\n"
+"wrmsr\\n"
 "xorq %rax, %rax\\n"
 "movq %rax, 0(%rsp)\\n"
 "movq %rax, 8(%rsp)\\n"
@@ -506,8 +538,8 @@ __asm__(
 "movq %rsp, %rdx\\n"
 "call __ebpfos_successor_cpu_bootstrap\\n"
 "addq $48, %rsp\\n"
-"1: hlt\\n"
-"jmp 1b\\n"
+"9: hlt\\n"
+"jmp 9b\\n"
 ".size __ebpfos_successor_cpu_root_entry, .-__ebpfos_successor_cpu_root_entry\\n"
 ".popsection\\n");
 
@@ -546,6 +578,7 @@ int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
     return run(ctx, entry, out, 0);
 }}
 
+__attribute__((section(".text.successor.executor"), used, noinline))
 static struct ebpfos_successor_context *context_for_stack(u64 address)
 {{
     u32 cpu;

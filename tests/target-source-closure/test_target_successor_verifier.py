@@ -22,6 +22,9 @@ def main() -> int:
     assert "runtime_authority_profile" in source
     assert "program->max_steps > 100000" in source
     assert f"source == {15}" in source
+    assert f"source == {VERIFIER.PERCPU_LDDW_SRC_REG}" in source
+    assert "program->percpu_template_start" in source
+    assert "address - program->percpu_template_start" in source
     assert VERIFIER.RUNTIME_AUTHORITY_PROFILE.startswith("sha256:")
     try:
         VERIFIER.verifier_source(2048, {0x95, 0xFF}, 16, 100000)

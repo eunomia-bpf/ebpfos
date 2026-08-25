@@ -23,6 +23,7 @@ import whole_image
 
 
 FORMAT_VERSION = 1
+PERCPU_LDDW_SRC_REG = 14
 SUPPORTED_OPCODES = {
     0x00, 0x05, 0x07, 0x0F, 0x15, 0x18, 0x1D, 0x1F, 0x25, 0x27,
     0x2D, 0x2F, 0x37, 0x3D, 0x3F, 0x47, 0x4F, 0x55, 0x57, 0x5D,
@@ -44,6 +45,7 @@ RUNTIME_AUTHORITY_PROFILE = source_component.stable_id(
     "every-memory-access-current-epoch-resource-checked",
     "every-indirect-target-current-epoch-executable-resource-checked",
     "bpf-and-native-execute-resources-disjoint",
+    "percpu-lddw-is-bounded-template-to-current-cpu-translation",
     "loops-successor-fuel-bounded", "calls-successor-frame-array-bounded")
 
 
@@ -96,6 +98,8 @@ struct verifier_program {{
     u32 max_call_depth;
     u32 reserved;
     u64 runtime_authority_profile;
+    u64 percpu_template_start;
+    u64 percpu_bytes;
 }};
 
 static u32 get32(const u8 *p)
@@ -128,7 +132,8 @@ int __ebpfos_successor_verify_instruction(struct verifier_input *input)
                input->branch_offset == 0 ? 0 : -2;
     if (instruction_class > 7 || destination > 10 ||
         (source > 10 && !(code == 0x85 && source ==
-                          {target_successor_portals.SUCCESSOR_PORTAL_SRC_REG})))
+                          {target_successor_portals.SUCCESSOR_PORTAL_SRC_REG}) &&
+         !(code == 0x18 && source == {PERCPU_LDDW_SRC_REG})))
         return -3;
     if (code == 0x18)
         return offset + 16 <= input->program_bytes ? 1 : -4;
@@ -173,7 +178,8 @@ int __ebpfos_successor_verify_program(struct verifier_program *program)
         s64 target;
         if (!opcode_admitted(code) || destination > 10 ||
             (source > 10 && !(code == 0x85 && source ==
-                              {target_successor_portals.SUCCESSOR_PORTAL_SRC_REG})))
+                              {target_successor_portals.SUCCESSOR_PORTAL_SRC_REG}) &&
+             !(code == 0x18 && source == {PERCPU_LDDW_SRC_REG})))
             return -21;
         if ((code == 0x18 || code == 0x07 || code == 0x0f ||
              code == 0x1f || code == 0x27 || code == 0x2f ||
@@ -188,9 +194,21 @@ int __ebpfos_successor_verify_program(struct verifier_program *program)
             destination == 10)
             return -22;
         if (code == 0x18) {{
+            u64 address;
             if (offset + 16 > program->program_bytes ||
                 instruction[8] || instruction[9] || get16(instruction + 10))
                 return -23;
+            address = (u64)(u32)immediate |
+                      (u64)get32(instruction + 12) << 32;
+            if (source == {PERCPU_LDDW_SRC_REG}) {{
+                if (!program->percpu_bytes ||
+                    address < program->percpu_template_start ||
+                    address - program->percpu_template_start >=
+                        program->percpu_bytes)
+                    return -30;
+            }} else if (source != 0) {{
+                return -31;
+            }}
             offset += 8;
             continue;
         }}

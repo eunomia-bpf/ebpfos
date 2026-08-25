@@ -52,6 +52,41 @@ def align_up(value: int, alignment: int) -> int:
     return (value + alignment - 1) & -alignment
 
 
+def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
+        -> dict[str, Any]:
+    """Derive the Linux per-CPU unit from the compiled section closure."""
+    values = sorted(
+        (value for value in layout
+         if value["section"].startswith(".data..percpu")),
+        key=lambda value: value["virtual_offset"])
+    if not values:
+        fail("compiled successor has no per-CPU data closure")
+    if any(value["origin"] != "canonical-bpf" or
+           value["permissions"] != "rw" or
+           value.get("donor_resource") is not False for value in values):
+        fail("compiled per-CPU section is not successor canonical state")
+    start = values[0]["virtual_offset"]
+    end = max(value["virtual_offset"] + value["bytes"] for value in values)
+    for previous, current in zip(values, values[1:]):
+        if previous["virtual_offset"] + previous["bytes"] > \
+                current["virtual_offset"]:
+            fail("compiled per-CPU sections overlap")
+    interlopers = [
+        value for value in layout
+        if not value["section"].startswith(".data..percpu") and
+        value["virtual_offset"] < end and
+        start < value["virtual_offset"] + value["bytes"]]
+    if interlopers:
+        fail("compiled per-CPU unit is not a closed runtime interval")
+    return {
+        "virtual_offset": start, "bytes": end - start,
+        "alignment": max(value["alignment"] for value in values),
+        "section_ids": {value["load_section_id"] for value in values},
+        "fragment_ids": [value["id"] for value in values],
+        "sections": len(values),
+    }
+
+
 def authenticated_manifest(directory: pathlib.Path, name: str, kind: str) \
         -> tuple[dict[str, Any], str]:
     path = directory / name
@@ -556,8 +591,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("runtime inputs are not one authenticated closure chain")
 
     layout = records(image_dir, image, "runtime-section-layout.ndjson")
+    percpu_template = percpu_template_layout(layout)
     bpf_relocations = records(image_dir, image, "load-relocations.ndjson")
     bpf_symbols = records(image_dir, image, "load-symbols.ndjson")
+    bpf_symbol_record_by_id = {value["id"]: value for value in bpf_symbols}
+    if len(bpf_symbol_record_by_id) != len(bpf_symbols):
+        fail("successor BPF symbol identity is duplicated")
     koperation_relocations = records(
         image_dir, image, "koperation-load-relocations.ndjson")
     koperation_symbols = records(
@@ -728,10 +767,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         return found
 
     relocation_certificates = []
+    percpu_bpf_relocations = 0
     for value in bpf_relocations:
         place = section_place(value)
         portal = portal_by_relocation.get(value["id"])
+        provider_record = bpf_symbol_record_by_id.get(value["provider_id"])
+        percpu_provider = (provider_record is not None and
+                           provider_record["section_id"] in
+                           percpu_template["section_ids"])
         if portal is not None:
+            if percpu_provider:
+                fail("per-CPU state relocation was classified as a portal")
             if portal["direction"] != "bpf-to-native" or \
                     value["type"] not in {1, 2, 10}:
                 fail("BPF relocation has a mismatched cross-ISA portal")
@@ -739,7 +785,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             resolution = "generated-bpf-to-native-portal"
         else:
             target = provider_address(value)
-            resolution = "successor-provider"
+            resolution = ("successor-percpu-template-address"
+                          if percpu_provider else "successor-provider")
         addend = value["addend"]
         if value["type"] == 10:
             delta = target + addend - (virtual_base + place + 8)
@@ -751,6 +798,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             if buffer[place] != 0x18 or place + 16 > len(buffer):
                 fail("BPF LDDW relocation is not on a complete instruction pair")
             applied = target + addend
+            if percpu_provider:
+                template_address = virtual_base + \
+                    percpu_template["virtual_offset"]
+                if (buffer[place + 1] >> 4 or
+                        applied < template_address or
+                        applied - template_address >= percpu_template["bytes"]):
+                    fail("BPF per-CPU LDDW is outside its generated template")
+                buffer[place + 1] = ((
+                    target_successor_verifier.PERCPU_LDDW_SRC_REG << 4) |
+                    (buffer[place + 1] & 15))
+                percpu_bpf_relocations += 1
+                resolution = "successor-percpu-lddw-translation"
             write_unsigned(buffer, place + 4, applied, 4, "BPF LDDW low")
             write_unsigned(buffer, place + 12, applied >> 32, 4, "BPF LDDW high")
         elif value["type"] == 2:
@@ -765,8 +824,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "id": value["id"], "isa": "bpf", "place": virtual_base + place,
             "target": target, "applied_value": applied,
             "type": value["relocation"], "resolution": resolution,
+            "percpu_translation": bool(
+                value["type"] == 1 and percpu_provider),
             "native_fallback": 0,
         })
+    expected_percpu_bpf_relocations = sum(
+        value["type"] == 1 and
+        bpf_symbol_record_by_id.get(value["provider_id"], {}).get(
+            "section_id") in percpu_template["section_ids"]
+        for value in bpf_relocations)
+    if (not percpu_bpf_relocations or
+            percpu_bpf_relocations != expected_percpu_bpf_relocations):
+        fail("BPF per-CPU relocation translation closure differs")
 
     def native_target(value: Mapping[str, Any]) -> tuple[int, str]:
         portal = portal_by_relocation.get(value["id"])
@@ -829,6 +898,135 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "target": target, "applied_value": applied,
             "type": f"R_X86_64_{value['type']}",
             "resolution": "executor-internal", "native_fallback": 0,
+        })
+
+    template_offset = percpu_template["virtual_offset"]
+    template_bytes = percpu_template["bytes"]
+    template_address = virtual_base + template_offset
+    template_raw = bytes(buffer[template_offset:template_offset + template_bytes])
+    if len(template_raw) != template_bytes:
+        fail("compiled per-CPU template escapes the successor image")
+    percpu_instance_offsets = [template_offset]
+    percpu_congruence = template_offset % percpu_template["alignment"]
+    for cpu in range(1, args.cpu_count):
+        segment_offset = append_segment(
+            buffer, segments, f"successor-percpu:{cpu}",
+            b"\0" * percpu_congruence + template_raw, "rw",
+            "successor-typed-percpu-arena",
+            alignment=percpu_template["alignment"])
+        percpu_instance_offsets.append(segment_offset + percpu_congruence)
+    percpu_instance_addresses = [
+        virtual_base + value for value in percpu_instance_offsets]
+    percpu_deltas = [value - template_address
+                      for value in percpu_instance_addresses]
+
+    internal_percpu_fixups = []
+    for value in bpf_relocations:
+        if value["target_section_id"] not in percpu_template["section_ids"]:
+            continue
+        provider = bpf_symbol_record_by_id.get(value["provider_id"])
+        if provider is None or \
+                provider["section_id"] not in percpu_template["section_ids"]:
+            continue
+        if value["type"] != 2:
+            fail("per-CPU template contains a non-ABS64 internal pointer")
+        place = section_place(value)
+        if place < template_offset or place + 8 > template_offset + template_bytes:
+            fail("per-CPU internal pointer escapes its generated unit")
+        internal_percpu_fixups.append(place - template_offset)
+    for instance_offset, delta in zip(
+            percpu_instance_offsets[1:], percpu_deltas[1:]):
+        for relative in internal_percpu_fixups:
+            value = int.from_bytes(
+                buffer[instance_offset + relative:instance_offset + relative + 8],
+                "little")
+            write_unsigned(
+                buffer, instance_offset + relative, value + delta, 8,
+                "successor per-CPU internal pointer")
+
+    def runtime_symbol(name: str, bytes_count: int | None = None) \
+            -> Mapping[str, Any]:
+        value = runtime_symbol_by_name.get(name)
+        if value is None or (bytes_count is not None and
+                             value["bytes"] != bytes_count):
+            fail(f"compiled per-CPU ABI symbol is absent or malformed: {name}")
+        return value
+
+    def percpu_relative(name: str, bytes_count: int | None = None) -> int:
+        value = runtime_symbol(name, bytes_count)
+        relative = value["virtual_address"] - template_address
+        if relative < 0 or value["bytes"] > template_bytes - relative:
+            fail(f"compiled per-CPU ABI symbol escapes its unit: {name}")
+        return relative
+
+    per_cpu_offset_symbol = runtime_symbol("__per_cpu_offset")
+    if per_cpu_offset_symbol["bytes"] != args.cpu_count * 8:
+        fail("compiled __per_cpu_offset cardinality differs from CPU roots")
+    pcpu_base_symbol = runtime_symbol("pcpu_base_addr", 8)
+    write_unsigned(
+        buffer, pcpu_base_symbol["virtual_offset"], template_address, 8,
+        "successor pcpu_base_addr")
+    for cpu, delta in enumerate(percpu_deltas):
+        write_unsigned(
+            buffer, per_cpu_offset_symbol["virtual_offset"] + cpu * 8,
+            delta, 8, "successor __per_cpu_offset")
+
+    this_cpu_off_relative = percpu_relative("this_cpu_off", 8)
+    cpu_number_relative = percpu_relative("cpu_number", 4)
+    cpu_stack_top_relative = percpu_relative("cpu_current_top_of_stack", 8)
+    hardirq_stack_ptr_relative = percpu_relative("hardirq_stack_ptr", 8)
+    irq_stack_relative = percpu_relative("irq_stack_backing_store")
+    irq_stack_bytes = runtime_symbol("irq_stack_backing_store")["bytes"]
+    gdt_relative = percpu_relative("gdt_page", PAGE_BYTES)
+    tss_relative = percpu_relative("cpu_tss_rw")
+    current_task_relative = percpu_relative("current_task", 8)
+    percpu_layout_values = [
+        value for value in layout
+        if value["load_section_id"] in percpu_template["section_ids"]]
+    percpu_instances = []
+    for cpu, (instance_offset, instance_address, delta) in enumerate(zip(
+            percpu_instance_offsets, percpu_instance_addresses,
+            percpu_deltas)):
+        cpu_stack_top = (virtual_base + cpu_stacks_offset +
+                         (cpu + 1) * args.cpu_stack_bytes)
+        if any((instance_offset + value["virtual_offset"] - template_offset) %
+               value["alignment"] for value in percpu_layout_values):
+            fail("successor per-CPU instance lost compiled section alignment")
+        write_unsigned(
+            buffer, instance_offset + this_cpu_off_relative, delta, 8,
+            "successor this_cpu_off")
+        write_unsigned(
+            buffer, instance_offset + cpu_number_relative, cpu, 4,
+            "successor cpu_number")
+        write_unsigned(
+            buffer, instance_offset + cpu_stack_top_relative, cpu_stack_top, 8,
+            "successor cpu_current_top_of_stack")
+        write_unsigned(
+            buffer, instance_offset + hardirq_stack_ptr_relative,
+            instance_address + irq_stack_relative + irq_stack_bytes, 8,
+            "successor hardirq_stack_ptr")
+        percpu_instances.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-percpu-instance-v1", cpu,
+                instance_address, template_bytes, delta,
+                *percpu_template["fragment_ids"]),
+            "cpu": cpu, "virtual_offset": instance_offset,
+            "virtual_address": instance_address, "bytes": template_bytes,
+            "template_virtual_address": template_address,
+            "percpu_delta": delta, "gs_base": delta,
+            "cpu_number_address": instance_address + cpu_number_relative,
+            "current_task_address": instance_address + current_task_relative,
+            "cpu_stack_top_address": instance_address + cpu_stack_top_relative,
+            "cpu_stack_top": cpu_stack_top,
+            "hardirq_stack_pointer_address":
+                instance_address + hardirq_stack_ptr_relative,
+            "hardirq_stack_top":
+                instance_address + irq_stack_relative + irq_stack_bytes,
+            "gdt_address": instance_address + gdt_relative,
+            "tss_address": instance_address + tss_relative,
+            "internal_pointer_fixups": len(internal_percpu_fixups),
+            "owner": "successor-typed-percpu-arena",
+            "donor_resource": False, "native_fallback": 0,
         })
 
     vector_roots, idt_lineage = instantiate_compiled_idt(
@@ -923,20 +1121,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "max_call_depth": executor["inputs"]["max_call_depth"],
             "runtime_authority_profile":
                 target_successor_verifier.RUNTIME_AUTHORITY_PROFILE,
+            "percpu_template_start": template_address,
+            "percpu_bytes": template_bytes,
             "donor_resource": False, "native_fallback": 0,
         }
         verifier_jobs.append(job)
         binary_verifier_jobs.extend(struct.pack(
-            "<QQQQQIIQ", job["program"], job["program_bytes"],
+            "<QQQQQIIQQQ", job["program"], job["program_bytes"],
             job["portal_count"], job["stack_bytes"], job["max_steps"],
-            job["max_call_depth"], 0, authority_tag))
+            job["max_call_depth"], 0, authority_tag,
+            template_address, template_bytes))
     if len(verifier_jobs) != verifier["counts"]["executable_sections"]:
         fail("successor verifier job table differs from verified sections")
     verifier_job_offset = append_segment(
         buffer, segments, "successor-verifier-jobs",
         bytes(binary_verifier_jobs), "r", "successor-verifier-state")
 
-    context_bytes = 80 + executor["inputs"]["max_call_depth"] * 48
+    context_bytes = 112 + executor["inputs"]["max_call_depth"] * 48
     context_offset = append_segment(
         buffer, segments, "successor-executor-context",
         b"\0" * (args.cpu_count * context_bytes), "rw",
@@ -1081,13 +1282,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         context_address = virtual_base + context_offset + cpu * context_bytes
         stack_address = virtual_base + executor_stack_offset + cpu * stack_bytes
         context_header = struct.pack(
-            "<QQQQQQQQQII",
+            "<QQQQQQQQQIIQQQQ",
             virtual_base + resource_table_offset,
             virtual_base + portal_table_offset,
             resource_count, len(portal_table), 1, authority_tag,
             stack_address, stack_bytes,
-            executor["inputs"]["max_steps"], 0, 0)
-        if len(context_header) != 80:
+            executor["inputs"]["max_steps"], 0, 0,
+            template_address, percpu_instance_addresses[cpu],
+            template_bytes, percpu_deltas[cpu])
+        if len(context_header) != 112:
             fail("successor executor context ABI size changed")
         destination = context_offset + cpu * context_bytes
         buffer[destination:destination + len(context_header)] = context_header
@@ -1196,6 +1399,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         runtime_symbols.sort(key=lambda value: (value["name"], value["id"]))
         (stage / "runtime-symbols.ndjson").write_bytes(b"".join(
             source_component.canonical(value) for value in runtime_symbols))
+        (stage / "percpu-instances.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in percpu_instances))
         (stage / "vector-root-table.ndjson").write_bytes(b"".join(
             source_component.canonical(value) for value in vector_roots))
         (stage / "compiled-idt-lineage.json").write_bytes(
@@ -1251,6 +1456,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "executor_stack": virtual_base + executor_stack_offset,
             "executor_contexts": executor_contexts,
             "executor_stacks": executor_stacks,
+            "percpu_template": template_address,
+            "percpu_bytes": template_bytes,
+            "percpu_instances": percpu_instance_addresses,
+            "percpu_deltas": percpu_deltas,
             "cpu_stack_tops": [
                 virtual_base + cpu_stacks_offset +
                 (index + 1) * args.cpu_stack_bytes
@@ -1261,10 +1470,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         for cpu, stack_top in enumerate(entry_points["cpu_stack_tops"]):
             machine_roots.append({
                 "id": source_component.stable_id(
-                    "tinyconfig-successor-cpu-root-v1", cpu,
+                    "tinyconfig-successor-cpu-root-v2", cpu,
                     entry_points["cpu_root_entry"], stack_top,
                     entry_points["lstar"], entry_points["idt"],
-                    entry_points["cr3"], cpu_entry_component["id"]),
+                    entry_points["cr3"], percpu_instance_addresses[cpu],
+                    percpu_deltas[cpu],
+                    percpu_instances[cpu]["gdt_address"],
+                    percpu_instances[cpu]["tss_address"],
+                    cpu_entry_component["id"]),
                 "kind": "cpu-context", "cpu": cpu,
                 "pc": entry_points["cpu_root_entry"], "sp": stack_top,
                 "lstar": entry_points["lstar"],
@@ -1273,6 +1486,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cr3": entry_points["cr3"],
                 "executor_context": executor_contexts[cpu],
                 "executor_stack": executor_stacks[cpu],
+                "percpu_instance": percpu_instance_addresses[cpu],
+                "percpu_bytes": template_bytes,
+                "gs_base": percpu_deltas[cpu],
+                "gdt_address": percpu_instances[cpu]["gdt_address"],
+                "tss_address": percpu_instances[cpu]["tss_address"],
                 "component_target": entry_points["cpu_entry_component"],
                 "component_identity": cpu_entry_component["id"],
                 "implementation": "generated-policy-free-root-executor-to-canonical-bpf",
@@ -1316,6 +1534,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 ("runtime-segments.ndjson", len(segments)),
                 ("runtime-resources.ndjson", len(authority_resources)),
                 ("runtime-symbols.ndjson", len(runtime_symbols)),
+                ("percpu-instances.ndjson", len(percpu_instances)),
                 ("vector-root-table.ndjson", len(vector_roots)),
                 ("compiled-idt-lineage.json", None),
                 ("page-mappings.ndjson", len(page_mappings)),
@@ -1354,6 +1573,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "executor_probe_virtual_base": probe_base,
                 "cpu_count": args.cpu_count,
                 "cpu_stack_bytes": args.cpu_stack_bytes,
+                "executor_max_steps": executor["inputs"]["max_steps"],
             },
             "counts": {
                 "segments": len(segments),
@@ -1366,6 +1586,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "portals": len(portal_table),
                 "resources": resource_count,
                 "runtime_symbols": len(runtime_symbols),
+                "percpu_sections": percpu_template["sections"],
+                "percpu_instances": len(percpu_instances),
+                "percpu_bpf_relocations": percpu_bpf_relocations,
+                "percpu_internal_pointer_fixups":
+                    len(internal_percpu_fixups) * (args.cpu_count - 1),
                 "cpu_stacks": args.cpu_count,
                 "executor_contexts": len(executor_contexts),
                 "executor_stacks": len(executor_stacks),
@@ -1391,6 +1616,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "successor_cr3_materialized": True,
             "machine_root_values_materialized": True,
             "per_cpu_successor_reverification_materialized": True,
+            "per_cpu_typed_arenas_instantiated": True,
+            "per_cpu_bpf_addressing_verifier_visible": True,
+            "per_cpu_gs_roots_materialized": True,
             "root_publication_required": True,
             "machine_handoff_required": True,
             "publication_ready": False,

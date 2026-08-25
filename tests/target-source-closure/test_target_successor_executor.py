@@ -17,7 +17,7 @@ import target_successor_verifier as VERIFIER  # noqa: E402
 
 
 def executable_harness() -> None:
-    opcodes = {0x79, 0x7B, 0x85, 0x95, 0xB7}
+    opcodes = {0x00, 0x18, 0x79, 0x7B, 0x85, 0x95, 0xB7}
     source = EXECUTOR.interpreter_source(opcodes, 2048, 16, 100000)
     tag = int(VERIFIER.RUNTIME_AUTHORITY_PROFILE.removeprefix("sha256:")[:16], 16)
     harness = source + f"""
@@ -41,13 +41,18 @@ int main(void)
         [0x208] = 0x95,
         [0x210] = 0xb7, [0x214] = 42,
         [0x218] = 0x95,
+        [0x220] = 0x18, [0x221] = 0xe1,
+        [0x224] = 0x00, [0x225] = 0x60,
+        [0x230] = 0x79, [0x231] = 0x10,
+        [0x238] = 0x95,
         [0x300] = 0xb7,
         [0x308] = 0x95,
     }};
     static u8 stack[2048 * 16];
     static u8 x86_portal[7] = {{0x0f, 0x0b, 1, 0, 0, 0, 0xc3}};
+    static u64 percpu_value = 77;
     struct ebpfos_successor_verifier_job jobs[1] = {{0}};
-    struct ebpfos_successor_resource resources[5];
+    struct ebpfos_successor_resource resources[6];
     struct ebpfos_successor_portal portals[2];
     struct ebpfos_successor_context ctx = {{0}};
     struct ebpfos_successor_invocation invocation = {{
@@ -67,14 +72,20 @@ int main(void)
     resources[4] = (struct ebpfos_successor_resource){{
         0x5000, sizeof(jobs), (u8 *)(unsigned long)jobs, 1,
         RIGHT_R, RESOURCE_DATA}};
+    resources[5] = (struct ebpfos_successor_resource){{
+        0xd000, sizeof(percpu_value), (u8 *)(unsigned long)&percpu_value, 1,
+        RIGHT_R | RIGHT_W, RESOURCE_DATA}};
     portals[0] = (struct ebpfos_successor_portal){{
         native, 0, 0, PORTAL_BPF_TO_NATIVE}};
     portals[1] = (struct ebpfos_successor_portal){{
         0x1100, 0, 1, PORTAL_NATIVE_TO_BPF}};
     ctx.resources = resources; ctx.portals = portals;
-    ctx.resource_count = 5; ctx.portal_count = 2; ctx.epoch = 1;
+    ctx.resource_count = 6; ctx.portal_count = 2; ctx.epoch = 1;
     ctx.runtime_authority_profile = 0x{tag:016x}ULL;
     ctx.stack_virtual_start = 0x4000; ctx.stack_bytes = sizeof(stack);
+    ctx.percpu_template_start = 0x6000;
+    ctx.percpu_instance_start = 0xd000; ctx.percpu_bytes = 8;
+    ctx.percpu_delta = 0x7000;
     ctx.fuel = 1000;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) ||
         invocation.value != 12) return 1;
@@ -84,6 +95,15 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1200, &invocation) ||
         invocation.value != 42) return 3;
+    ctx.fuel = 1000; invocation.value = 0;
+    {{ int status = __ebpfos_successor_root_executor(
+           &ctx, 0x1220, &invocation);
+    if (status) return 80 + status; }}
+    if (invocation.value != 77) return 7;
+    ctx.percpu_bytes = 0; ctx.fuel = 1000; invocation.value = 0;
+    if (__ebpfos_successor_root_executor(&ctx, 0x1220, &invocation) !=
+        BAD_MEMORY) return 8;
+    ctx.percpu_bytes = 8;
     ctx.fuel = 1000; frame.rip = 0x3000;
     if (__ebpfos_successor_native_portal_trap(&ctx, &frame) ||
         frame.rax != 9 || frame.rip != 0x3006) return 4;
@@ -127,6 +147,10 @@ def main() -> int:
     assert "RIGHT_R | RIGHT_X" in source
     assert "source == 15" in source
     assert "source != 1" in source
+    assert f"PERCPU_LDDW_SRC = {VERIFIER.PERCPU_LDDW_SRC_REG}" in source
+    assert "percpu_lddw(ctx, value, &value)" in source
+    assert "call context_for_stack" in source
+    assert "wrmsr" in source
     assert "MAX_EXECUTOR_STEPS = 100000" in source
     assert "__ebpfos_successor_root_executor" in source
     assert "__ebpfos_successor_native_portal_trap" in source

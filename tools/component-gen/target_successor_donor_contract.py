@@ -37,6 +37,9 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("all_idt_vectors_owned") is not True or
             manifest.get("successor_page_tables_instantiated") is not True or
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
+            manifest.get("per_cpu_typed_arenas_instantiated") is not True or
+            manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
+            manifest.get("per_cpu_gs_roots_materialized") is not True or
             manifest.get("publication_ready") is not False or
             manifest.get("execution_ready") is not False):
         fail("successor runtime is not a complete pre-publication staging input")
@@ -56,7 +59,11 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
         key=lambda value: value["cpu"])
     if (len(cpu_roots) != 4 or [value["cpu"] for value in cpu_roots] !=
             list(range(4)) or any(value.get("published") is not False or
-                                  value.get("native_fallback") != 0
+                                  value.get("native_fallback") != 0 or
+                                  value.get("percpu_instance") !=
+                                  entries["percpu_instances"][value["cpu"]] or
+                                  value.get("gs_base") !=
+                                  entries["percpu_deltas"][value["cpu"]]
                                   for value in cpu_roots)):
         fail("successor donor contract lacks four unpublished CPU roots")
     runtime_image = runtime / "successor-runtime.bin"
@@ -80,6 +87,18 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     header += c_u64_array(
         "ebpfos_successor_cpu_contexts",
         [value["executor_context"] for value in cpu_roots])
+    header += c_u64_array(
+        "ebpfos_successor_percpu_instances",
+        [value["percpu_instance"] for value in cpu_roots])
+    header += c_u64_array(
+        "ebpfos_successor_percpu_gs_bases",
+        [value["gs_base"] for value in cpu_roots])
+    header += c_u64_array(
+        "ebpfos_successor_percpu_gdt",
+        [value["gdt_address"] for value in cpu_roots])
+    header += c_u64_array(
+        "ebpfos_successor_percpu_tss",
+        [value["tss_address"] for value in cpu_roots])
     header += "static const unsigned char ebpfos_successor_image_sha256[32] = { "
     header += ", ".join(f"0x{value:02x}" for value in digest_bytes)
     header += " };\n#endif\n"
@@ -101,7 +120,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "counts": {
                 "image_bytes": runtime_image.stat().st_size,
                 "mapped_pages": manifest["counts"]["mapped_pages"],
-                "cpus": 4, "idt_vectors": 256,
+                "cpus": 4, "percpu_instances": 4, "idt_vectors": 256,
                 "unknown": 0, "native_fallback": 0,
             },
             "artifacts": {
@@ -112,6 +131,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 },
             },
             "physical_staging_required": True,
+            "per_cpu_state_staging_required": True,
             "root_publication_required": True,
             "publication_ready": False,
             "execution_ready": False,

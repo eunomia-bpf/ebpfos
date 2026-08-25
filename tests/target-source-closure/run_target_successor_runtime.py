@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "tools/component-gen"))
 import source_component  # noqa: E402
 import target_component_graph  # noqa: E402
 import target_source_closure  # noqa: E402
+import target_successor_verifier  # noqa: E402
 
 
 def main() -> int:
@@ -35,12 +36,17 @@ def main() -> int:
             manifest.get("successor_page_tables_instantiated") is not True or
             manifest.get("successor_cr3_materialized") is not True or
             manifest.get("machine_root_values_materialized") is not True or
-            manifest.get("per_cpu_successor_reverification_materialized") is not True):
+            manifest.get("per_cpu_successor_reverification_materialized") is not True or
+            manifest.get("per_cpu_typed_arenas_instantiated") is not True or
+            manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
+            manifest.get("per_cpu_gs_roots_materialized") is not True):
         raise ValueError("runtime probe input is incomplete")
     for name in ("successor-runtime.bin", "runtime-resources.ndjson",
                  "runtime-entry-points.json", "vector-root-table.ndjson",
                  "compiled-idt-lineage.json", "page-mappings.ndjson",
-                 "machine-root-table.ndjson", "verifier-jobs.ndjson"):
+                 "machine-root-table.ndjson", "verifier-jobs.ndjson",
+                 "percpu-instances.ndjson", "runtime-symbols.ndjson",
+                 "applied-relocations.ndjson"):
         path = directory / name
         if manifest["artifacts"][name]["sha256"] != \
                 source_component.sha256_file(path):
@@ -65,6 +71,16 @@ def main() -> int:
     verifier_jobs = target_component_graph.load_records(
         verifier_jobs_path,
         manifest["artifacts"][verifier_jobs_path.name]["records"])
+    percpu_path = directory / "percpu-instances.ndjson"
+    percpu_instances = target_component_graph.load_records(
+        percpu_path, manifest["artifacts"][percpu_path.name]["records"])
+    symbols_path = directory / "runtime-symbols.ndjson"
+    runtime_symbols = target_component_graph.load_records(
+        symbols_path, manifest["artifacts"][symbols_path.name]["records"])
+    relocations_path = directory / "applied-relocations.ndjson"
+    applied_relocations = target_component_graph.load_records(
+        relocations_path,
+        manifest["artifacts"][relocations_path.name]["records"])
     base = manifest["inputs"]["virtual_base"]
     idt_offset = authoritative_entries["idt"] - base
     if len(vector_roots) != 256 or idt_offset < 0 or \
@@ -147,12 +163,74 @@ def main() -> int:
                 authoritative_entries["executor_contexts"][value["cpu"]] or
                 value["executor_stack"] !=
                 authoritative_entries["executor_stacks"][value["cpu"]] or
+                value["percpu_instance"] !=
+                authoritative_entries["percpu_instances"][value["cpu"]] or
+                value["percpu_bytes"] != authoritative_entries["percpu_bytes"] or
+                value["gs_base"] !=
+                authoritative_entries["percpu_deltas"][value["cpu"]] or
                 value["published"] is not False or
                 value["native_fallback"] != 0 for value in cpu_roots)):
         raise ValueError("successor four-CPU root values differ")
     if (len(set(authoritative_entries["executor_contexts"])) != 4 or
-            len(set(authoritative_entries["executor_stacks"])) != 4):
+            len(set(authoritative_entries["executor_stacks"])) != 4 or
+            len(set(authoritative_entries["percpu_instances"])) != 4):
         raise ValueError("successor executor state is shared across CPUs")
+
+    percpu_instances.sort(key=lambda value: value["cpu"])
+    if (len(percpu_instances) != 4 or
+            [value["cpu"] for value in percpu_instances] != list(range(4)) or
+            [value["virtual_address"] for value in percpu_instances] !=
+            authoritative_entries["percpu_instances"] or
+            [value["percpu_delta"] for value in percpu_instances] !=
+            authoritative_entries["percpu_deltas"] or
+            any(value["bytes"] != authoritative_entries["percpu_bytes"] or
+                value["template_virtual_address"] !=
+                authoritative_entries["percpu_template"] or
+                value["gdt_address"] & 4095 or value["tss_address"] & 4095 or
+                value["donor_resource"] is not False or
+                value["native_fallback"] != 0 for value in percpu_instances)):
+        raise ValueError("successor generated per-CPU typed arenas differ")
+    def symbol_offset(name: str) -> int:
+        values = [value for value in runtime_symbols if value["name"] == name]
+        offsets = {value["virtual_offset"] for value in values}
+        if len(offsets) != 1:
+            raise ValueError(f"successor runtime symbol is ambiguous: {name}")
+        return values[0]["virtual_offset"]
+
+    per_cpu_offset = symbol_offset("__per_cpu_offset")
+    pcpu_base = symbol_offset("pcpu_base_addr")
+    if (list(struct.unpack_from("<QQQQ", authoritative, per_cpu_offset)) !=
+            authoritative_entries["percpu_deltas"] or
+            struct.unpack_from("<Q", authoritative, pcpu_base)[0] !=
+            authoritative_entries["percpu_template"]):
+        raise ValueError("successor Linux per-CPU offset table differs")
+    for value in percpu_instances:
+        number_offset = value["cpu_number_address"] - base
+        top_offset = value["cpu_stack_top_address"] - base
+        irq_offset = value["hardirq_stack_pointer_address"] - base
+        if (struct.unpack_from("<I", authoritative, number_offset)[0] !=
+                value["cpu"] or
+                struct.unpack_from("<Q", authoritative, top_offset)[0] !=
+                value["cpu_stack_top"] or
+                struct.unpack_from("<Q", authoritative, irq_offset)[0] !=
+                value["hardirq_stack_top"]):
+            raise ValueError("successor per-CPU generated state differs")
+    translated = [value for value in applied_relocations
+                  if value.get("percpu_translation") is True]
+    if (len(translated) != manifest["counts"]["percpu_bpf_relocations"] or
+            not translated):
+        raise ValueError("successor per-CPU relocation certificate count differs")
+    for value in translated:
+        offset = value["place"] - base
+        immediate = (struct.unpack_from("<I", authoritative, offset + 4)[0] |
+                     struct.unpack_from("<I", authoritative, offset + 12)[0] << 32)
+        if (authoritative[offset] != 0x18 or
+                authoritative[offset + 1] >> 4 !=
+                target_successor_verifier.PERCPU_LDDW_SRC_REG or
+                immediate < authoritative_entries["percpu_template"] or
+                immediate - authoritative_entries["percpu_template"] >=
+                authoritative_entries["percpu_bytes"]):
+            raise ValueError("successor verifier-visible per-CPU LDDW differs")
     for name, expected in (
             ("cpu_context_table", authoritative_entries["executor_contexts"]),
             ("cpu_stack_low_table", [
@@ -168,7 +246,11 @@ def main() -> int:
         raise ValueError("successor machine-root kinds differ")
     if (len(verifier_jobs) != 10 or
             any(value["native_fallback"] != 0 or
-                value["program_bytes"] % 8 for value in verifier_jobs)):
+                value["program_bytes"] % 8 or
+                value["percpu_template_start"] !=
+                authoritative_entries["percpu_template"] or
+                value["percpu_bytes"] != authoritative_entries["percpu_bytes"]
+                for value in verifier_jobs)):
         raise ValueError("successor verifier job closure differs")
     for job in verifier_jobs:
         executable = [resource for resource in resources
@@ -231,7 +313,10 @@ struct context {{
     struct resource *resources; struct portal *portals;
     u64 resource_count, portal_count, epoch, authority, stack_start,
         stack_bytes, fuel;
-    u32 depth, active; struct call_frame calls[16];
+    u32 depth, active;
+    u64 percpu_template_start, percpu_instance_start, percpu_bytes,
+        percpu_delta;
+    struct call_frame calls[16];
 }};
 struct invocation {{ u64 arguments[5], value; }};
 struct segment {{ u64 address, offset, bytes; int protection; }};
@@ -281,6 +366,13 @@ int main(int argc, char **argv)
     context.authority = 0x{tag:016x}ULL;
     context.stack_start = (u64)(uintptr_t)stack;
     context.stack_bytes = sizeof(stack); context.fuel = 1000;
+    context.percpu_template_start =
+        0x{authoritative_entries['percpu_template']:x}ULL;
+    context.percpu_instance_start =
+        0x{authoritative_entries['percpu_instances'][0]:x}ULL;
+    context.percpu_bytes = 0x{authoritative_entries['percpu_bytes']:x}ULL;
+    context.percpu_delta =
+        0x{authoritative_entries['percpu_deltas'][0]:x}ULL;
     if (((root_fn)(uintptr_t)0x{entries['root_executor']:x}ULL)(
             &context, (u64)(uintptr_t)program, &invocation) ||
         invocation.value != 9) return 80;
@@ -302,7 +394,8 @@ int main(int argc, char **argv)
     context.resources = resources;
     context.resource_count = {authority_count + 2};
     context.stack_start = (u64)(uintptr_t)stack;
-    context.stack_bytes = sizeof(stack); context.fuel = 100000000;
+    context.stack_bytes = sizeof(stack);
+    context.fuel = {manifest['inputs']['executor_max_steps']}ULL;
     context.depth = 0; context.active = 0; invocation.value = 0;
     *(u64 *)(uintptr_t)0x{entries['verifier_entry_pointer']:x}ULL =
         0x{authoritative_entries['verifier_component']:x}ULL;
@@ -340,8 +433,9 @@ int main(int argc, char **argv)
           "compiled_idt_vectors=256 descriptor_identity=PASS "
           "cr3_page_walk=PASS immutable_idt=PASS bpf_stack_memory=PASS "
           "cpu_roots=4 apic_uart_roots=PASS isa_authority_negative=PASS "
+          "percpu_instances=4 percpu_lddw=%d percpu_gs_roots=PASS "
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
-          "native_fallback=0")
+          "native_fallback=0" % len(translated))
     return 0
 
 
