@@ -14,8 +14,10 @@ import argparse
 import collections
 import json
 import pathlib
+import re
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 from typing import Any, Mapping, Sequence
@@ -113,6 +115,120 @@ def allocator_metadata(virtual_start: int, physical_start: int,
         "epoch": 1, "owner": "successor-page-allocator",
         "donor_resource": False, "native_fallback": 0,
     }
+
+
+def parse_dwarf_struct(output: str, name: str) -> dict[str, Any]:
+    """Read one config-specific C layout from llvm-dwarfdump output."""
+    layouts = []
+    for block in re.split(
+            r"(?=^0x[0-9a-fA-F]+:\s+DW_TAG_structure_type\s*$)",
+            output, flags=re.MULTILINE):
+        if (not re.match(
+                r"^0x[0-9a-fA-F]+:\s+DW_TAG_structure_type\s*$",
+                block, flags=re.MULTILINE) or not re.search(
+                rf'DW_AT_name\s+\("{re.escape(name)}"\)', block)):
+            continue
+        size_match = re.search(
+            r"DW_AT_byte_size\s+\((0x[0-9a-fA-F]+|[0-9]+)\)", block)
+        if size_match is None:
+            fail(f"compiled DWARF structure has no size: {name}")
+        members = {}
+        member_order = []
+        for member in re.split(
+                r"(?=^0x[0-9a-fA-F]+:\s+DW_TAG_member\s*$)",
+                block, flags=re.MULTILINE)[1:]:
+            member_name = re.search(r'DW_AT_name\s+\("([^"]+)"\)', member)
+            location = re.search(
+                r"DW_AT_data_member_location\s+"
+                r"\((0x[0-9a-fA-F]+|[0-9]+)\)", member)
+            if member_name is None or location is None:
+                fail(f"compiled DWARF member is incomplete: {name}")
+            type_match = re.search(r'DW_AT_type\s+\([^\n]*"([^"]+)"\)', member)
+            array_match = (re.search(r"\[([0-9]+)\]$", type_match.group(1))
+                           if type_match is not None else None)
+            value = {
+                "offset": int(location.group(1), 0),
+                "array_count": (int(array_match.group(1))
+                                if array_match is not None else None),
+            }
+            if member_name.group(1) in members:
+                fail(f"compiled DWARF member is duplicated: {name}")
+            members[member_name.group(1)] = value
+            member_order.append(member_name.group(1))
+        layouts.append({
+            "name": name, "bytes": int(size_match.group(1), 0),
+            "members": members, "member_order": member_order,
+        })
+    if not layouts:
+        fail(f"compiled DWARF structure is absent: {name}")
+    canonical = {json.dumps(value, sort_keys=True) for value in layouts}
+    if len(canonical) != 1:
+        fail(f"compiled DWARF structure layouts disagree: {name}")
+    return layouts[0]
+
+
+def dwarf_struct(vmlinux: pathlib.Path, dwarfdump: pathlib.Path,
+                 name: str) -> dict[str, Any]:
+    result = subprocess.run([
+        str(dwarfdump), "--name=" + name, "--show-children",
+        "--recurse-depth=1", str(vmlinux),
+    ], check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+       text=True, timeout=120)
+    if result.returncode:
+        fail(f"failed to read compiled DWARF structure: {name}")
+    return parse_dwarf_struct(result.stdout, name)
+
+
+def descriptor_portal(portals: Sequence[Mapping[str, Any]],
+                      template: str) -> Mapping[str, Any]:
+    values = [
+        value for value in portals
+        if (value.get("semantic_descriptor") or {}).get("template") == template]
+    if (len(values) != 1 or
+            values[0].get("provider_kind") != "verified-koperation-leaf" or
+            values[0].get("verifier_admission") != "required" or
+            values[0].get("native_fallback") != 0):
+        fail(f"compiled descriptor KOperation is absent or ambiguous: {template}")
+    descriptor = values[0]["semantic_descriptor"]
+    if (descriptor.get("descriptor_identity") not in
+            values[0].get("descriptor_identities", [])):
+        fail(f"compiled descriptor KOperation identity differs: {template}")
+    return values[0]
+
+
+def compiled_gdt_limit(buffer: bytes | bytearray,
+                       symbol: Mapping[str, Any]) -> tuple[int, str]:
+    """Extract common_startup_64's authenticated immediate GDTR limit."""
+    start = symbol["virtual_offset"]
+    raw = bytes(buffer[start:start + symbol["bytes"]])
+    lgdt = []
+    cursor = 0
+    while True:
+        cursor = raw.find(b"\x0f\x01\x14\x24", cursor)
+        if cursor < 0:
+            break
+        lgdt.append(cursor)
+        cursor += 1
+    if len(lgdt) != 1:
+        fail("compiled common_startup_64 lgdt identity is ambiguous")
+    candidates = [
+        (index, int.from_bytes(raw[index + 4:index + 6], "little"))
+        for index in range(max(0, lgdt[0] - 64), lgdt[0])
+        if raw[index:index + 4] == b"\x66\xc7\x04\x24"]
+    if len(candidates) != 1 or candidates[0][0] >= lgdt[0]:
+        fail("compiled common_startup_64 GDTR limit is absent")
+    sequence = raw[candidates[0][0]:lgdt[0] + 4]
+    return candidates[0][1], source_component.sha256_bytes(sequence)
+
+
+def encode_tss_descriptor(address: int, limit: int) -> bytes:
+    if (address < 0 or address >= 1 << 64 or limit < 0 or
+            limit >= 1 << 20):
+        fail("compiled successor TSS descriptor geometry is invalid")
+    return struct.pack(
+        "<HHBBBBII", limit & 0xffff, address & 0xffff,
+        (address >> 16) & 0xff, 0x89, (limit >> 16) & 0x0f,
+        (address >> 24) & 0xff, (address >> 32) & 0xffffffff, 0)
 
 
 def authenticated_manifest(directory: pathlib.Path, name: str, kind: str) \
@@ -642,6 +758,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     portal_table = records(portal_dir, portals, "portal-table.ndjson")
     native_direct = records(
         portal_dir, portals, "native-direct-relocations.ndjson")
+    vmlinux = kernel_out / "vmlinux"
+    dwarfdump = pathlib.Path(args.dwarfdump).resolve()
+    if not vmlinux.is_file() or not dwarfdump.is_file():
+        fail("compiled successor DWARF inputs are absent")
+    x86_tss_layout = dwarf_struct(vmlinux, dwarfdump, "x86_hw_tss")
+    exception_stack_layout = dwarf_struct(
+        vmlinux, dwarfdump, "exception_stacks")
+    ltr_portal = descriptor_portal(portal_table, "ltr ${0:w}")
+    lgdt_portal = descriptor_portal(portal_table, "lgdt $0")
+    ltr_arguments = ltr_portal["semantic_descriptor"].get("arguments", [])
+    if (len(ltr_arguments) != 1 or
+            ltr_arguments[0].get("value_kind") != "constant"):
+        fail("compiled TSS selector is not a constant KOperation argument")
+    try:
+        tss_selector = int(ltr_arguments[0]["value"], 0)
+    except (KeyError, TypeError, ValueError):
+        fail("compiled TSS selector value is malformed")
 
     base_end = max(value["virtual_offset"] + value["bytes"] for value in layout)
     buffer = bytearray(base_end)
@@ -932,6 +1065,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "resolution": "executor-internal", "native_fallback": 0,
         })
 
+    vector_roots, idt_lineage = instantiate_compiled_idt(
+        kernel_out, buffer, virtual_base, runtime_symbol_by_name,
+        virtual_base + executor_names["__ebpfos_successor_ud_root_entry"])
+
     template_offset = percpu_template["virtual_offset"]
     template_bytes = percpu_template["bytes"]
     template_address = virtual_base + template_offset
@@ -1011,7 +1148,88 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     irq_stack_bytes = runtime_symbol("irq_stack_backing_store")["bytes"]
     gdt_relative = percpu_relative("gdt_page", PAGE_BYTES)
     tss_relative = percpu_relative("cpu_tss_rw")
+    exception_stack_relative = percpu_relative("exception_stacks")
     current_task_relative = percpu_relative("current_task", 8)
+    common_startup = runtime_symbol("common_startup_64")
+    if common_startup["implementation"] != "generated-assembly-semantic":
+        fail("compiled common_startup_64 is not semantic assembly")
+    common_startup_extent = dict(common_startup)
+    if not common_startup_extent["bytes"]:
+        common_section = layout_by_id.get(common_startup["section_id"])
+        if common_section is None:
+            fail("compiled common_startup_64 section is absent")
+        common_startup_extent["bytes"] = (
+            common_section["virtual_offset"] + common_section["bytes"] -
+            common_startup["virtual_offset"])
+    gdt_limit, gdt_limit_sequence_sha = compiled_gdt_limit(
+        buffer, common_startup_extent)
+    gdt_bytes = runtime_symbol("gdt_page", PAGE_BYTES)["bytes"]
+    tss_bytes = runtime_symbol("cpu_tss_rw")["bytes"]
+    exception_stack_bytes = runtime_symbol("exception_stacks")["bytes"]
+    if (tss_selector & 7 or tss_selector + 16 > gdt_limit + 1 or
+            gdt_limit + 1 > gdt_bytes or
+            x86_tss_layout["bytes"] > tss_bytes or
+            exception_stack_layout["bytes"] != exception_stack_bytes):
+        fail("compiled CPU descriptor geometry differs from successor state")
+    required_tss_members = {"sp0", "ist", "io_bitmap_base"}
+    if not required_tss_members.issubset(x86_tss_layout["members"]):
+        fail("compiled x86_hw_tss DWARF members are incomplete")
+    sp0_offset = x86_tss_layout["members"]["sp0"]["offset"]
+    ist_offset = x86_tss_layout["members"]["ist"]["offset"]
+    ist_count = x86_tss_layout["members"]["ist"]["array_count"]
+    io_bitmap_offset = x86_tss_layout["members"]["io_bitmap_base"]["offset"]
+    if (ist_count is None or ist_count < 1 or
+            sp0_offset + 8 > x86_tss_layout["bytes"] or
+            ist_offset + ist_count * 8 > x86_tss_layout["bytes"] or
+            io_bitmap_offset + 2 > x86_tss_layout["bytes"]):
+        fail("compiled x86_hw_tss DWARF bounds are invalid")
+    tss_template_offset = template_offset + tss_relative
+    tss_limit = int.from_bytes(
+        buffer[tss_template_offset + io_bitmap_offset:
+               tss_template_offset + io_bitmap_offset + 2], "little") - 1
+    if tss_limit < x86_tss_layout["bytes"] - 1:
+        fail("compiled TSS limit excludes the hardware TSS")
+    stack_members = [
+        name for name in exception_stack_layout["member_order"]
+        if name.endswith("_stack") and
+        exception_stack_layout["members"][name]["array_count"]]
+    active_ist = sorted({value["bits"] & 7 for value in vector_roots
+                         if value["bits"] & 7})
+    if (not active_ist or active_ist[-1] > ist_count or
+            active_ist[-1] > len(stack_members)):
+        fail("compiled IDT IST roots exceed compiled exception stacks")
+    ist_stack_tops = {}
+    for ist in active_ist:
+        member = exception_stack_layout["members"][stack_members[ist - 1]]
+        top = member["offset"] + member["array_count"]
+        if top > exception_stack_bytes:
+            fail("compiled exception stack escapes its per-CPU state")
+        ist_stack_tops[ist] = top
+    descriptor_lineage = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-cpu-descriptor-lineage-v1",
+            source_component.sha256_file(vmlinux),
+            source_component.sha256_file(dwarfdump),
+            common_startup["id"], gdt_limit_sequence_sha,
+            lgdt_portal["semantic_descriptor"]["descriptor_identity"],
+            ltr_portal["semantic_descriptor"]["descriptor_identity"],
+            tss_selector, gdt_limit, tss_limit,
+            x86_tss_layout, exception_stack_layout, active_ist),
+        "vmlinux_sha256": source_component.sha256_file(vmlinux),
+        "dwarfdump_sha256": source_component.sha256_file(dwarfdump),
+        "common_startup_identity": common_startup["id"],
+        "common_startup_gdtr_sequence_sha256": gdt_limit_sequence_sha,
+        "lgdt_koperation_identity":
+            lgdt_portal["semantic_descriptor"]["descriptor_identity"],
+        "ltr_koperation_identity":
+            ltr_portal["semantic_descriptor"]["descriptor_identity"],
+        "gdt_limit": gdt_limit, "tss_selector": tss_selector,
+        "tss_limit": tss_limit, "x86_hw_tss": x86_tss_layout,
+        "exception_stacks": exception_stack_layout,
+        "active_ist_indices": active_ist,
+        "source": "compiled-tinyconfig-elf-dwarf-koperation-semantics",
+        "donor_resource": False, "native_fallback": 0,
+    }
     percpu_layout_values = [
         value for value in layout
         if value["load_section_id"] in percpu_template["section_ids"]]
@@ -1037,6 +1255,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             buffer, instance_offset + hardirq_stack_ptr_relative,
             instance_address + irq_stack_relative + irq_stack_bytes, 8,
             "successor hardirq_stack_ptr")
+        write_unsigned(
+            buffer, instance_offset + tss_relative + sp0_offset,
+            cpu_stack_top, 8, "successor TSS ring-zero stack")
+        for ist, top in ist_stack_tops.items():
+            write_unsigned(
+                buffer, instance_offset + tss_relative + ist_offset +
+                (ist - 1) * 8,
+                instance_address + exception_stack_relative + top, 8,
+                "successor TSS IST stack")
+        descriptor = encode_tss_descriptor(
+            instance_address + tss_relative, tss_limit)
+        descriptor_offset = instance_offset + gdt_relative + tss_selector
+        if buffer[descriptor_offset:descriptor_offset + 16] != b"\0" * 16:
+            fail("compiled static GDT TSS slot is not available")
+        buffer[descriptor_offset:descriptor_offset + 16] = descriptor
         percpu_instances.append({
             "id": source_component.stable_id(
                 "tinyconfig-successor-percpu-instance-v1", cpu,
@@ -1055,15 +1288,20 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "hardirq_stack_top":
                 instance_address + irq_stack_relative + irq_stack_bytes,
             "gdt_address": instance_address + gdt_relative,
+            "gdt_limit": gdt_limit,
             "tss_address": instance_address + tss_relative,
+            "tss_selector": tss_selector,
+            "tss_limit": tss_limit,
+            "tss_descriptor_sha256": source_component.sha256_bytes(descriptor),
+            "tss_sp0": cpu_stack_top,
+            "tss_ist": {
+                str(ist): instance_address + exception_stack_relative + top
+                for ist, top in ist_stack_tops.items()},
+            "descriptor_lineage_id": descriptor_lineage["id"],
             "internal_pointer_fixups": len(internal_percpu_fixups),
             "owner": "successor-typed-percpu-arena",
             "donor_resource": False, "native_fallback": 0,
         })
-
-    vector_roots, idt_lineage = instantiate_compiled_idt(
-        kernel_out, buffer, virtual_base, runtime_symbol_by_name,
-        virtual_base + executor_names["__ebpfos_successor_ud_root_entry"])
 
     # A separate low-address relocation of the exact same executor object is
     # emitted only so a host process can execute the generated mechanism.  It
@@ -1169,7 +1407,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-verifier-jobs",
         bytes(binary_verifier_jobs), "r", "successor-verifier-state")
 
-    context_bytes = 112 + executor["inputs"]["max_call_depth"] * 48
+    context_bytes = 144 + executor["inputs"]["max_call_depth"] * 48
     context_offset = append_segment(
         buffer, segments, "successor-executor-context",
         b"\0" * (args.cpu_count * context_bytes), "rw",
@@ -1333,15 +1571,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         context_address = virtual_base + context_offset + cpu * context_bytes
         stack_address = virtual_base + executor_stack_offset + cpu * stack_bytes
         context_header = struct.pack(
-            "<QQQQQQQQQIIQQQQ",
+            "<QQQQQQQQQIIQQQQQQQQ",
             virtual_base + resource_table_offset,
             virtual_base + portal_table_offset,
             resource_count, len(portal_table), 1, authority_tag,
             stack_address, stack_bytes,
             executor["inputs"]["max_steps"], 0, 0,
             template_address, percpu_instance_addresses[cpu],
-            template_bytes, percpu_deltas[cpu])
-        if len(context_header) != 112:
+            template_bytes, percpu_deltas[cpu],
+            percpu_instances[cpu]["gdt_address"],
+            percpu_instances[cpu]["tss_address"], gdt_limit, tss_selector)
+        if len(context_header) != 144:
             fail("successor executor context ABI size changed")
         destination = context_offset + cpu * context_bytes
         buffer[destination:destination + len(context_header)] = context_header
@@ -1460,6 +1700,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             source_component.canonical(value) for value in vector_roots))
         (stage / "compiled-idt-lineage.json").write_bytes(
             source_component.canonical(idt_lineage))
+        (stage / "cpu-descriptor-lineage.json").write_bytes(
+            source_component.canonical(descriptor_lineage))
         (stage / "page-mappings.ndjson").write_bytes(b"".join(
             source_component.canonical(value) for value in page_mappings))
         (stage / "verifier-jobs.ndjson").write_bytes(b"".join(
@@ -1515,6 +1757,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "percpu_bytes": template_bytes,
             "percpu_instances": percpu_instance_addresses,
             "percpu_deltas": percpu_deltas,
+            "gdt_limit": gdt_limit,
+            "tss_selector": tss_selector,
+            "cpu_descriptor_lineage": descriptor_lineage["id"],
             "allocator_metadata": virtual_base + allocator_metadata_offset,
             "free_page_arena": virtual_base + allocator_arena_offset,
             "free_page_arena_physical": physical_base + allocator_arena_offset,
@@ -1529,13 +1774,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         for cpu, stack_top in enumerate(entry_points["cpu_stack_tops"]):
             machine_roots.append({
                 "id": source_component.stable_id(
-                    "tinyconfig-successor-cpu-root-v2", cpu,
+                    "tinyconfig-successor-cpu-root-v3", cpu,
                     entry_points["cpu_root_entry"], stack_top,
                     entry_points["lstar"], entry_points["idt"],
                     entry_points["cr3"], percpu_instance_addresses[cpu],
                     percpu_deltas[cpu],
                     percpu_instances[cpu]["gdt_address"],
                     percpu_instances[cpu]["tss_address"],
+                    gdt_limit, tss_selector, descriptor_lineage["id"],
                     cpu_entry_component["id"]),
                 "kind": "cpu-context", "cpu": cpu,
                 "pc": entry_points["cpu_root_entry"], "sp": stack_top,
@@ -1549,7 +1795,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "percpu_bytes": template_bytes,
                 "gs_base": percpu_deltas[cpu],
                 "gdt_address": percpu_instances[cpu]["gdt_address"],
+                "gdt_limit": gdt_limit,
                 "tss_address": percpu_instances[cpu]["tss_address"],
+                "tss_selector": tss_selector,
+                "tss_limit": tss_limit,
+                "tss_descriptor_sha256":
+                    percpu_instances[cpu]["tss_descriptor_sha256"],
+                "tss_sp0": percpu_instances[cpu]["tss_sp0"],
+                "tss_ist": percpu_instances[cpu]["tss_ist"],
+                "descriptor_lineage_id": descriptor_lineage["id"],
                 "component_target": entry_points["cpu_entry_component"],
                 "component_identity": cpu_entry_component["id"],
                 "implementation": "generated-policy-free-root-executor-to-canonical-bpf",
@@ -1597,6 +1851,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 ("allocator-state.json", None),
                 ("vector-root-table.ndjson", len(vector_roots)),
                 ("compiled-idt-lineage.json", None),
+                ("cpu-descriptor-lineage.json", None),
                 ("page-mappings.ndjson", len(page_mappings)),
                 ("verifier-jobs.ndjson", len(verifier_jobs)),
                 ("applied-relocations.ndjson", len(relocation_certificates)),
@@ -1626,6 +1881,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "verifier_manifest_sha256": verifier_sha,
                 "executor_manifest_sha256": executor_sha,
                 "compiled_idt_lineage": idt_lineage,
+                "cpu_descriptor_lineage": descriptor_lineage,
                 "virtual_base": virtual_base,
                 "physical_base": physical_base,
                 "runtime_authority_profile":
@@ -1654,6 +1910,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "percpu_bpf_relocations": percpu_bpf_relocations,
                 "percpu_internal_pointer_fixups":
                     len(internal_percpu_fixups) * (args.cpu_count - 1),
+                "cpu_descriptor_roots": len(percpu_instances),
+                "active_ist_roots": len(active_ist),
                 "allocator_pages": allocator_state["pages"],
                 "allocator_free_pages": allocator_state["free_pages"],
                 "cpu_stacks": args.cpu_count,
@@ -1684,6 +1942,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
+            "per_cpu_gdt_tss_roots_materialized": True,
+            "per_cpu_descriptor_koperations_semantic_bound": True,
             "successor_free_page_arena_instantiated": True,
             "successor_allocator_component_state_migration_required": True,
             "root_publication_required": True,
@@ -1714,6 +1974,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--executor", required=True)
     parser.add_argument("--kernel-out", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
     parser.add_argument("--virtual-base", default="0xffffffff90000000")
     parser.add_argument("--physical-base", default="0x02000000")
     parser.add_argument("--cpu-count", type=int, default=4)

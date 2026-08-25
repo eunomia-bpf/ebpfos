@@ -210,6 +210,10 @@ struct ebpfos_successor_context {{
     u64 percpu_instance_start;
     u64 percpu_bytes;
     u64 percpu_delta;
+    u64 gdt_address;
+    u64 tss_address;
+    u64 gdt_limit;
+    u64 tss_selector;
     struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
 }};
 
@@ -516,12 +520,19 @@ __asm__(
 ".type __ebpfos_successor_cpu_root_entry,@function\\n"
 "__ebpfos_successor_cpu_root_entry:\\n"
 "cld\\n"
-"subq $48, %rsp\\n"
+"subq $64, %rsp\\n"
 "movq %rsp, %rdi\\n"
 "call context_for_stack\\n"
 "testq %rax, %rax\\n"
 "jz 9f\\n"
 "movq %rax, %rdi\\n"
+"movq 128(%rdi), %r9\\n"
+"movw %r9w, 0(%rsp)\\n"
+"movq 112(%rdi), %r8\\n"
+"movq %r8, 2(%rsp)\\n"
+"lgdtq 0(%rsp)\\n"
+"movq 136(%rdi), %rax\\n"
+"ltr %ax\\n"
 "movq 104(%rdi), %r8\\n"
 "movl $0xc0000101, %ecx\\n"
 "movl %r8d, %eax\\n"
@@ -529,16 +540,16 @@ __asm__(
 "movl %r8d, %edx\\n"
 "wrmsr\\n"
 "xorq %rax, %rax\\n"
-"movq %rax, 0(%rsp)\\n"
-"movq %rax, 8(%rsp)\\n"
 "movq %rax, 16(%rsp)\\n"
 "movq %rax, 24(%rsp)\\n"
 "movq %rax, 32(%rsp)\\n"
 "movq %rax, 40(%rsp)\\n"
+"movq %rax, 48(%rsp)\\n"
+"movq %rax, 56(%rsp)\\n"
 "movq __ebpfos_successor_cpu_entry_target(%rip), %rsi\\n"
-"movq %rsp, %rdx\\n"
+"leaq 16(%rsp), %rdx\\n"
 "call __ebpfos_successor_cpu_bootstrap\\n"
-"addq $48, %rsp\\n"
+"addq $64, %rsp\\n"
 "9: hlt\\n"
 "jmp 9b\\n"
 ".size __ebpfos_successor_cpu_root_entry, .-__ebpfos_successor_cpu_root_entry\\n"

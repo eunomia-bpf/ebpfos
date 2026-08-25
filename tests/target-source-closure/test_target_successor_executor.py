@@ -151,6 +151,8 @@ def main() -> int:
     assert "percpu_lddw(ctx, value, &value)" in source
     assert "call context_for_stack" in source
     assert "wrmsr" in source
+    assert "lgdtq 0(%rsp)" in source
+    assert "ltr %ax" in source
     assert "MAX_EXECUTOR_STEPS = 100000" in source
     assert "__ebpfos_successor_root_executor" in source
     assert "__ebpfos_successor_native_portal_trap" in source

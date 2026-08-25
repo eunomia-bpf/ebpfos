@@ -85,6 +85,35 @@ def main() -> int:
     assert allocator_state["pages"] == 8
     assert allocator_state["free_pages"] == 8
     assert allocator[allocator_state["bitmap_offset"]] == 0xff
+    dwarf = RUNTIME.parse_dwarf_struct('''
+0x00000001: DW_TAG_structure_type
+              DW_AT_name ("x86_hw_tss")
+              DW_AT_byte_size (0x68)
+0x00000002:   DW_TAG_member
+                DW_AT_name ("sp0")
+                DW_AT_type (0x3 "u64")
+                DW_AT_data_member_location (0x04)
+0x00000003:   DW_TAG_member
+                DW_AT_name ("ist")
+                DW_AT_type (0x4 "u64[7]")
+                DW_AT_data_member_location (0x24)
+0x00000004:   DW_TAG_member
+                DW_AT_name ("io_bitmap_base")
+                DW_AT_type (0x5 "u16")
+                DW_AT_data_member_location (0x66)
+''', "x86_hw_tss")
+    assert dwarf["bytes"] == 104
+    assert dwarf["members"]["ist"] == {"offset": 36, "array_count": 7}
+    descriptor = RUNTIME.encode_tss_descriptor(0xffffffff90123000, 103)
+    assert len(descriptor) == 16
+    assert descriptor[5] == 0x89
+    assert int.from_bytes(descriptor[8:12], "little") == 0xffffffff
+    startup = bytearray(96)
+    startup[12:18] = b"\x66\xc7\x04\x24\x7f\x00"
+    startup[44:48] = b"\x0f\x01\x14\x24"
+    limit, sequence_identity = RUNTIME.compiled_gdt_limit(
+        startup, {"virtual_offset": 0, "bytes": len(startup)})
+    assert limit == 127 and sequence_identity.startswith("sha256:")
 
     def table_value(physical: int, index: int) -> int:
         offset = physical - cr3 + index * 8

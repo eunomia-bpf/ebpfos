@@ -40,6 +40,9 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
+            manifest.get("per_cpu_gdt_tss_roots_materialized") is not True or
+            manifest.get("per_cpu_descriptor_koperations_semantic_bound")
+            is not True or
             manifest.get("successor_free_page_arena_instantiated") is not True or
             manifest.get("successor_allocator_component_state_migration_required")
             is not True or
@@ -66,7 +69,13 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                                   value.get("percpu_instance") !=
                                   entries["percpu_instances"][value["cpu"]] or
                                   value.get("gs_base") !=
-                                  entries["percpu_deltas"][value["cpu"]]
+                                  entries["percpu_deltas"][value["cpu"]] or
+                                  value.get("gdt_limit") !=
+                                  entries["gdt_limit"] or
+                                  value.get("tss_selector") !=
+                                  entries["tss_selector"] or
+                                  value.get("descriptor_lineage_id") !=
+                                  entries["cpu_descriptor_lineage"]
                                   for value in cpu_roots)):
         fail("successor donor contract lacks four unpublished CPU roots")
     runtime_image = runtime / "successor-runtime.bin"
@@ -82,7 +91,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     header += f"#define EBPFOS_SUCCESSOR_IMAGE_BYTES {runtime_image.stat().st_size}ULL\n"
     for name in ("physical_load_base", "virtual_base", "cr3", "idt", "lstar",
                  "cpu_root_entry", "allocator_metadata", "free_page_arena",
-                 "free_page_arena_physical", "free_page_bytes"):
+                 "free_page_arena_physical", "free_page_bytes", "gdt_limit",
+                 "tss_selector"):
         header += f"#define EBPFOS_SUCCESSOR_{name.upper()} 0x{entries[name]:016x}ULL\n"
     header += f"#define EBPFOS_SUCCESSOR_MAPPED_PAGES {manifest['counts']['mapped_pages']}ULL\n"
     header += c_u64_array(
@@ -125,6 +135,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "image_bytes": runtime_image.stat().st_size,
                 "mapped_pages": manifest["counts"]["mapped_pages"],
                 "cpus": 4, "percpu_instances": 4, "idt_vectors": 256,
+                "cpu_descriptor_roots":
+                    manifest["counts"]["cpu_descriptor_roots"],
                 "allocator_pages": manifest["counts"]["allocator_pages"],
                 "unknown": 0, "native_fallback": 0,
             },
@@ -137,6 +149,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             },
             "physical_staging_required": True,
             "per_cpu_state_staging_required": True,
+            "cpu_descriptor_state_staging_required": True,
             "allocator_state_migration_required": True,
             "root_publication_required": True,
             "publication_ready": False,

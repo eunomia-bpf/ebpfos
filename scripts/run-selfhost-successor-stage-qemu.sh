@@ -71,17 +71,29 @@ if not isinstance(value, int) or value <= 0 or not manifest.get(
     raise SystemExit("invalid successor free-page arena")
 print(value)
 ' "$RUNTIME_MANIFEST")
+descriptor_roots=$(python3 -c '
+import json, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+value = manifest.get("counts", {}).get("cpu_descriptor_roots")
+if value != 4 or not manifest.get("per_cpu_gdt_tss_roots_materialized") or not manifest.get(
+        "per_cpu_descriptor_koperations_semantic_bound"):
+    raise SystemExit("invalid successor CPU descriptor roots")
+print(value)
+' "$RUNTIME_MANIFEST")
 mkdir -p "$RESULT_DIR"
 cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
 cp "$RUNTIME_MANIFEST" "$RESULT_DIR/runtime-image.manifest.json"
 for artifact in percpu-instances.ndjson machine-root-table.ndjson \
-	verifier-jobs.ndjson runtime-entry-points.json allocator-state.json; do
+	verifier-jobs.ndjson runtime-entry-points.json allocator-state.json \
+	cpu-descriptor-lineage.json; do
 	test -s "$RUNTIME/$artifact"
 	cp "$RUNTIME/$artifact" "$RESULT_DIR/$artifact"
 done
 python3 "$SOURCE_ROOT/tests/target-source-closure/run_target_successor_runtime.py" \
 	"$RUNTIME" >"$RESULT_DIR/runtime-probe.log" 2>&1
 grep -F "percpu_instances=4 percpu_lddw=$percpu_relocations " \
+	"$RESULT_DIR/runtime-probe.log"
+grep -F "cpu_descriptor_roots=$descriptor_roots gdt_tss_koperation_identity=PASS " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "allocator_pages=$allocator_pages allocator_ownership=PASS " \
 	"$RESULT_DIR/runtime-probe.log"
@@ -115,6 +127,7 @@ grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
 	printf 'percpu_instances=%s\n' "$percpu_instances"
 	printf 'percpu_bpf_relocations=%s\n' "$percpu_relocations"
 	printf 'allocator_pages=%s\n' "$allocator_pages"
+	printf 'cpu_descriptor_roots=%s\n' "$descriptor_roots"
 	printf 'cpus=4\nphysical_stage=PASS\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"

@@ -40,6 +40,9 @@ def main() -> int:
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
+            manifest.get("per_cpu_gdt_tss_roots_materialized") is not True or
+            manifest.get("per_cpu_descriptor_koperations_semantic_bound")
+            is not True or
             manifest.get("successor_free_page_arena_instantiated") is not True or
             manifest.get("successor_allocator_component_state_migration_required")
             is not True):
@@ -47,6 +50,7 @@ def main() -> int:
     for name in ("successor-runtime.bin", "runtime-resources.ndjson",
                  "runtime-entry-points.json", "vector-root-table.ndjson",
                  "compiled-idt-lineage.json", "page-mappings.ndjson",
+                 "cpu-descriptor-lineage.json",
                  "machine-root-table.ndjson", "verifier-jobs.ndjson",
                  "percpu-instances.ndjson", "runtime-symbols.ndjson",
                  "applied-relocations.ndjson", "allocator-state.json"):
@@ -86,6 +90,8 @@ def main() -> int:
         manifest["artifacts"][relocations_path.name]["records"])
     allocator_state = target_source_closure.load_canonical(
         directory / "allocator-state.json")
+    descriptor_lineage = target_source_closure.load_canonical(
+        directory / "cpu-descriptor-lineage.json")
     base = manifest["inputs"]["virtual_base"]
     idt_offset = authoritative_entries["idt"] - base
     if len(vector_roots) != 256 or idt_offset < 0 or \
@@ -200,6 +206,11 @@ def main() -> int:
                 value["percpu_bytes"] != authoritative_entries["percpu_bytes"] or
                 value["gs_base"] !=
                 authoritative_entries["percpu_deltas"][value["cpu"]] or
+                value["gdt_limit"] != authoritative_entries["gdt_limit"] or
+                value["tss_selector"] !=
+                authoritative_entries["tss_selector"] or
+                value["descriptor_lineage_id"] !=
+                authoritative_entries["cpu_descriptor_lineage"] or
                 value["published"] is not False or
                 value["native_fallback"] != 0 for value in cpu_roots)):
         raise ValueError("successor four-CPU root values differ")
@@ -219,6 +230,10 @@ def main() -> int:
                 value["template_virtual_address"] !=
                 authoritative_entries["percpu_template"] or
                 value["gdt_address"] & 4095 or value["tss_address"] & 4095 or
+                value["gdt_limit"] != authoritative_entries["gdt_limit"] or
+                value["tss_selector"] !=
+                authoritative_entries["tss_selector"] or
+                value["descriptor_lineage_id"] != descriptor_lineage["id"] or
                 value["donor_resource"] is not False or
                 value["native_fallback"] != 0 for value in percpu_instances)):
         raise ValueError("successor generated per-CPU typed arenas differ")
@@ -247,6 +262,56 @@ def main() -> int:
                 struct.unpack_from("<Q", authoritative, irq_offset)[0] !=
                 value["hardirq_stack_top"]):
             raise ValueError("successor per-CPU generated state differs")
+        selector = value["tss_selector"]
+        descriptor_offset = value["gdt_address"] - base + selector
+        descriptor = authoritative[descriptor_offset:descriptor_offset + 16]
+        if (len(descriptor) != 16 or
+                source_component.sha256_bytes(descriptor) !=
+                value["tss_descriptor_sha256"] or descriptor[5] != 0x89):
+            raise ValueError("successor generated TSS descriptor identity differs")
+        limit = int.from_bytes(descriptor[0:2], "little") | \
+            (descriptor[6] & 0x0f) << 16
+        descriptor_base = (int.from_bytes(descriptor[2:4], "little") |
+                           descriptor[4] << 16 | descriptor[7] << 24 |
+                           int.from_bytes(descriptor[8:12], "little") << 32)
+        tss_members = descriptor_lineage["x86_hw_tss"]["members"]
+        tss_offset = value["tss_address"] - base
+        if (descriptor_base != value["tss_address"] or
+                limit != value["tss_limit"] or
+                struct.unpack_from(
+                    "<Q", authoritative,
+                    tss_offset + tss_members["sp0"]["offset"])[0] !=
+                value["tss_sp0"]):
+            raise ValueError("successor generated TSS state differs")
+        for ist, top in value["tss_ist"].items():
+            actual = struct.unpack_from(
+                "<Q", authoritative,
+                tss_offset + tss_members["ist"]["offset"] +
+                (int(ist) - 1) * 8)[0]
+            if actual != top:
+                raise ValueError("successor generated TSS IST root differs")
+        context_offset = value["cpu"]
+        context_address = authoritative_entries["executor_contexts"][context_offset]
+        context_values = struct.unpack_from(
+            "<QQQQ", authoritative, context_address - base + 112)
+        if context_values != (
+                value["gdt_address"], value["tss_address"],
+                value["gdt_limit"], value["tss_selector"]):
+            raise ValueError("successor descriptor root context differs")
+    active_ist = sorted({value["bits"] & 7 for value in vector_roots
+                         if value["bits"] & 7})
+    if (descriptor_lineage.get("source") !=
+            "compiled-tinyconfig-elf-dwarf-koperation-semantics" or
+            descriptor_lineage.get("native_fallback") != 0 or
+            descriptor_lineage.get("donor_resource") is not False or
+            descriptor_lineage.get("active_ist_indices") != active_ist or
+            descriptor_lineage.get("gdt_limit") !=
+            authoritative_entries["gdt_limit"] or
+            descriptor_lineage.get("tss_selector") !=
+            authoritative_entries["tss_selector"] or
+            descriptor_lineage.get("lgdt_koperation_identity") ==
+            descriptor_lineage.get("ltr_koperation_identity")):
+        raise ValueError("successor compiled CPU descriptor lineage differs")
     translated = [value for value in applied_relocations
                   if value.get("percpu_translation") is True]
     if (len(translated) != manifest["counts"]["percpu_bpf_relocations"] or
@@ -348,6 +413,7 @@ struct context {{
     u32 depth, active;
     u64 percpu_template_start, percpu_instance_start, percpu_bytes,
         percpu_delta;
+    u64 gdt_address, tss_address, gdt_limit, tss_selector;
     struct call_frame calls[16];
 }};
 struct invocation {{ u64 arguments[5], value; }};
@@ -466,6 +532,7 @@ int main(int argc, char **argv)
           "cr3_page_walk=PASS immutable_idt=PASS bpf_stack_memory=PASS "
           "cpu_roots=4 apic_uart_roots=PASS isa_authority_negative=PASS "
           "percpu_instances=4 percpu_lddw=%d percpu_gs_roots=PASS "
+          "cpu_descriptor_roots=4 gdt_tss_koperation_identity=PASS "
           "allocator_pages=%d allocator_ownership=PASS "
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
           "native_fallback=0" % (len(translated), pages))
