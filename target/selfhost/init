@@ -8,4 +8,5 @@ if ! /bin/ebpfos-selfhost-stage; then
 	exec /bin/busybox poweroff -f
 fi
 echo "EBPFOS_SELFHOST_DONOR_DIAGNOSTIC physical_stage=PASS root_publication=NOT_PERFORMED execution_ready=0"
+/bin/busybox sleep 1
 exec /bin/busybox poweroff -f
