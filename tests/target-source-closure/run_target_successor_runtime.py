@@ -39,14 +39,17 @@ def main() -> int:
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
-            manifest.get("per_cpu_gs_roots_materialized") is not True):
+            manifest.get("per_cpu_gs_roots_materialized") is not True or
+            manifest.get("successor_free_page_arena_instantiated") is not True or
+            manifest.get("successor_allocator_component_state_migration_required")
+            is not True):
         raise ValueError("runtime probe input is incomplete")
     for name in ("successor-runtime.bin", "runtime-resources.ndjson",
                  "runtime-entry-points.json", "vector-root-table.ndjson",
                  "compiled-idt-lineage.json", "page-mappings.ndjson",
                  "machine-root-table.ndjson", "verifier-jobs.ndjson",
                  "percpu-instances.ndjson", "runtime-symbols.ndjson",
-                 "applied-relocations.ndjson"):
+                 "applied-relocations.ndjson", "allocator-state.json"):
         path = directory / name
         if manifest["artifacts"][name]["sha256"] != \
                 source_component.sha256_file(path):
@@ -81,6 +84,8 @@ def main() -> int:
     applied_relocations = target_component_graph.load_records(
         relocations_path,
         manifest["artifacts"][relocations_path.name]["records"])
+    allocator_state = target_source_closure.load_canonical(
+        directory / "allocator-state.json")
     base = manifest["inputs"]["virtual_base"]
     idt_offset = authoritative_entries["idt"] - base
     if len(vector_roots) != 256 or idt_offset < 0 or \
@@ -152,6 +157,33 @@ def main() -> int:
     if (len(idt_resources) != 1 or len(page_table_resources) != 1 or
             len(idt_mappings) != 1):
         raise ValueError("successor IDT/page-table typed ownership differs")
+    allocator_metadata_resources = [
+        value for value in resources
+        if value["kind"] == 8 and value["virtual_address"] ==
+        authoritative_entries["allocator_metadata"] and value["bytes"] == 4096]
+    allocator_page_resources = [
+        value for value in resources
+        if value["kind"] == 9 and value["virtual_address"] ==
+        authoritative_entries["free_page_arena"] and value["bytes"] ==
+        authoritative_entries["free_page_bytes"]]
+    metadata_offset = authoritative_entries["allocator_metadata"] - base
+    metadata = authoritative[metadata_offset:metadata_offset + 4096]
+    (magic, version, page_bytes, epoch, arena_virtual, arena_physical,
+     pages, bitmap_bytes, reserved) = struct.unpack_from(
+         "<8sIIQQQQII", metadata)
+    bitmap_offset = struct.calcsize("<8sIIQQQQII")
+    bitmap = metadata[bitmap_offset:bitmap_offset + bitmap_bytes]
+    if (len(allocator_metadata_resources) != 1 or
+            len(allocator_page_resources) != 1 or
+            magic != b"EBPFOSPA" or version != 1 or page_bytes != 4096 or
+            epoch != 1 or reserved or
+            arena_virtual != authoritative_entries["free_page_arena"] or
+            arena_physical != authoritative_entries["free_page_arena_physical"] or
+            pages != manifest["counts"]["allocator_pages"] or
+            pages != manifest["counts"]["allocator_free_pages"] or
+            allocator_state["free_pages"] != pages or
+            sum(value.bit_count() for value in bitmap) != pages):
+        raise ValueError("successor typed free-page allocator arena differs")
     cpu_roots = [value for value in roots if value["kind"] == "cpu-context"]
     if (len(cpu_roots) != 4 or {value["cpu"] for value in cpu_roots} !=
             {0, 1, 2, 3} or
@@ -434,8 +466,9 @@ int main(int argc, char **argv)
           "cr3_page_walk=PASS immutable_idt=PASS bpf_stack_memory=PASS "
           "cpu_roots=4 apic_uart_roots=PASS isa_authority_negative=PASS "
           "percpu_instances=4 percpu_lddw=%d percpu_gs_roots=PASS "
+          "allocator_pages=%d allocator_ownership=PASS "
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
-          "native_fallback=0" % len(translated))
+          "native_fallback=0" % (len(translated), pages))
     return 0
 
 

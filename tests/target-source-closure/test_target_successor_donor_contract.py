@@ -44,6 +44,8 @@ class DonorContractTest(unittest.TestCase):
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
+            "successor_free_page_arena_instantiated": True,
+            "successor_allocator_component_state_migration_required": True,
             "publication_ready": True,
             "execution_ready": False,
             "artifacts": {},
@@ -66,6 +68,8 @@ class DonorContractTest(unittest.TestCase):
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
+            "successor_free_page_arena_instantiated": True,
+            "successor_allocator_component_state_migration_required": True,
             "publication_ready": False,
             "execution_ready": False,
             "artifacts": {

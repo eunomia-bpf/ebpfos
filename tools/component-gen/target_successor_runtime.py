@@ -36,6 +36,7 @@ PORTAL_DIRECTIONS = {"bpf-to-native": 1, "native-to-bpf": 2}
 IDT_ENTRIES = 256
 IDT_GATE_BYTES = 16
 IDT_DATA_BYTES = 24
+ALLOCATOR_MAGIC = b"EBPFOSPA"
 
 
 class RuntimeError(ValueError):
@@ -84,6 +85,33 @@ def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
         "section_ids": {value["load_section_id"] for value in values},
         "fragment_ids": [value["id"] for value in values],
         "sections": len(values),
+    }
+
+
+def allocator_metadata(virtual_start: int, physical_start: int,
+                       bytes_count: int) -> tuple[bytes, dict[str, Any]]:
+    if (virtual_start & (PAGE_BYTES - 1) or
+            physical_start & (PAGE_BYTES - 1) or
+            bytes_count < PAGE_BYTES or bytes_count & (PAGE_BYTES - 1)):
+        fail("successor free-page arena geometry is invalid")
+    pages = bytes_count // PAGE_BYTES
+    bitmap_bytes = (pages + 7) // 8
+    header = struct.pack(
+        "<8sIIQQQQII", ALLOCATOR_MAGIC, 1, PAGE_BYTES, 1,
+        virtual_start, physical_start, pages, bitmap_bytes, 0)
+    if len(header) + bitmap_bytes > PAGE_BYTES:
+        fail("successor allocator bitmap exceeds its metadata page")
+    bitmap = bytearray(b"\xff" * bitmap_bytes)
+    if pages & 7:
+        bitmap[-1] &= (1 << (pages & 7)) - 1
+    raw = header + bytes(bitmap) + b"\0" * (PAGE_BYTES - len(header) - bitmap_bytes)
+    return raw, {
+        "format_version": 1, "page_bytes": PAGE_BYTES,
+        "virtual_address": virtual_start, "physical_address": physical_start,
+        "bytes": bytes_count, "pages": pages, "free_pages": pages,
+        "bitmap_offset": len(header), "bitmap_bytes": bitmap_bytes,
+        "epoch": 1, "owner": "successor-page-allocator",
+        "donor_resource": False, "native_fallback": 0,
     }
 
 
@@ -568,7 +596,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             virtual_base & (PAGE_BYTES - 1) or virtual_base >= 1 << 64 or
             physical_base < 0x100000 or physical_base & ((1 << 21) - 1) or
             args.cpu_count != 4 or args.cpu_stack_bytes < 16384 or
-            args.cpu_stack_bytes & (PAGE_BYTES - 1)):
+            args.cpu_stack_bytes & (PAGE_BYTES - 1) or
+            args.free_page_bytes < PAGE_BYTES or
+            args.free_page_bytes & (PAGE_BYTES - 1) or
+            args.physical_reservation_bytes < args.free_page_bytes or
+            args.physical_reservation_bytes & (PAGE_BYTES - 1)):
         fail("runtime output/base boundary is invalid")
     image, image_sha = authenticated_manifest(
         image_dir, "successor-load-image.manifest.json",
@@ -1142,6 +1174,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-executor-context",
         b"\0" * (args.cpu_count * context_bytes), "rw",
         "successor-executor-state")
+    allocator_metadata_offset = align_up(len(buffer), PAGE_BYTES)
+    allocator_arena_offset = allocator_metadata_offset + PAGE_BYTES
+    allocator_raw, allocator_state = allocator_metadata(
+        virtual_base + allocator_arena_offset,
+        physical_base + allocator_arena_offset, args.free_page_bytes)
+    actual_allocator_metadata_offset = append_segment(
+        buffer, segments, "successor-allocator-metadata", allocator_raw, "rw",
+        "successor-page-allocator-state")
+    actual_allocator_arena_offset = append_segment(
+        buffer, segments, "successor-free-page-arena",
+        b"\0" * args.free_page_bytes, "rw",
+        "successor-free-page-arena")
+    if (actual_allocator_metadata_offset != allocator_metadata_offset or
+            actual_allocator_arena_offset != allocator_arena_offset):
+        fail("successor allocator arena layout changed during materialization")
 
     idt_offset = idt_lineage["idt_virtual_address"] - virtual_base
     if idt_offset & (PAGE_BYTES - 1):
@@ -1254,6 +1301,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             kind = 6
         elif name == "successor-page-tables":
             kind = 7
+        elif name == "successor-allocator-metadata":
+            kind = 8
+        elif name == "successor-free-page-arena":
+            kind = 9
         else:
             kind = 3
         add_resource(
@@ -1370,6 +1421,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         page_table_raw
     if physical_base + len(buffer) >= 1 << 52:
         fail("successor physical image exceeds x86_64 physical address bounds")
+    if len(buffer) > args.physical_reservation_bytes:
+        fail("successor runtime exceeds its donor physical reservation")
 
     for value in segments:
         start = value["virtual_offset"]
@@ -1401,6 +1454,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             source_component.canonical(value) for value in runtime_symbols))
         (stage / "percpu-instances.ndjson").write_bytes(b"".join(
             source_component.canonical(value) for value in percpu_instances))
+        (stage / "allocator-state.json").write_bytes(
+            source_component.canonical(allocator_state))
         (stage / "vector-root-table.ndjson").write_bytes(b"".join(
             source_component.canonical(value) for value in vector_roots))
         (stage / "compiled-idt-lineage.json").write_bytes(
@@ -1460,6 +1515,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "percpu_bytes": template_bytes,
             "percpu_instances": percpu_instance_addresses,
             "percpu_deltas": percpu_deltas,
+            "allocator_metadata": virtual_base + allocator_metadata_offset,
+            "free_page_arena": virtual_base + allocator_arena_offset,
+            "free_page_arena_physical": physical_base + allocator_arena_offset,
+            "free_page_bytes": args.free_page_bytes,
             "cpu_stack_tops": [
                 virtual_base + cpu_stacks_offset +
                 (index + 1) * args.cpu_stack_bytes
@@ -1535,6 +1594,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 ("runtime-resources.ndjson", len(authority_resources)),
                 ("runtime-symbols.ndjson", len(runtime_symbols)),
                 ("percpu-instances.ndjson", len(percpu_instances)),
+                ("allocator-state.json", None),
                 ("vector-root-table.ndjson", len(vector_roots)),
                 ("compiled-idt-lineage.json", None),
                 ("page-mappings.ndjson", len(page_mappings)),
@@ -1574,6 +1634,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cpu_count": args.cpu_count,
                 "cpu_stack_bytes": args.cpu_stack_bytes,
                 "executor_max_steps": executor["inputs"]["max_steps"],
+                "free_page_bytes": args.free_page_bytes,
+                "physical_reservation_bytes":
+                    args.physical_reservation_bytes,
             },
             "counts": {
                 "segments": len(segments),
@@ -1591,6 +1654,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "percpu_bpf_relocations": percpu_bpf_relocations,
                 "percpu_internal_pointer_fixups":
                     len(internal_percpu_fixups) * (args.cpu_count - 1),
+                "allocator_pages": allocator_state["pages"],
+                "allocator_free_pages": allocator_state["free_pages"],
                 "cpu_stacks": args.cpu_count,
                 "executor_contexts": len(executor_contexts),
                 "executor_stacks": len(executor_stacks),
@@ -1619,6 +1684,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
+            "successor_free_page_arena_instantiated": True,
+            "successor_allocator_component_state_migration_required": True,
             "root_publication_required": True,
             "machine_handoff_required": True,
             "publication_ready": False,
@@ -1626,6 +1693,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "boundary": {
                 "relocations": "all closure and executor relocations are materialized at successor addresses",
                 "publication": "CPU roots and page tables are not yet switched",
+                "allocator": "typed free pages are successor-owned; compiled Linux allocator dynamic state migration remains required",
                 "native_fallback": "forbidden",
             },
         }
@@ -1650,6 +1718,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--physical-base", default="0x02000000")
     parser.add_argument("--cpu-count", type=int, default=4)
     parser.add_argument("--cpu-stack-bytes", type=int, default=65536)
+    parser.add_argument("--free-page-bytes", type=int, default=4 * 1024 * 1024)
+    parser.add_argument("--physical-reservation-bytes", type=int,
+                        default=16 * 1024 * 1024)
     return parser.parse_args(argv)
 
 

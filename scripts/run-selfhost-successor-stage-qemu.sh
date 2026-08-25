@@ -62,17 +62,28 @@ if not isinstance(value, int) or value <= 0 or not manifest.get(
     raise SystemExit("invalid successor per-CPU relocation closure")
 print(value)
 ' "$RUNTIME_MANIFEST")
+allocator_pages=$(python3 -c '
+import json, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+value = manifest.get("counts", {}).get("allocator_pages")
+if not isinstance(value, int) or value <= 0 or not manifest.get(
+        "successor_free_page_arena_instantiated"):
+    raise SystemExit("invalid successor free-page arena")
+print(value)
+' "$RUNTIME_MANIFEST")
 mkdir -p "$RESULT_DIR"
 cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
 cp "$RUNTIME_MANIFEST" "$RESULT_DIR/runtime-image.manifest.json"
 for artifact in percpu-instances.ndjson machine-root-table.ndjson \
-	verifier-jobs.ndjson runtime-entry-points.json; do
+	verifier-jobs.ndjson runtime-entry-points.json allocator-state.json; do
 	test -s "$RUNTIME/$artifact"
 	cp "$RUNTIME/$artifact" "$RESULT_DIR/$artifact"
 done
 python3 "$SOURCE_ROOT/tests/target-source-closure/run_target_successor_runtime.py" \
 	"$RUNTIME" >"$RESULT_DIR/runtime-probe.log" 2>&1
 grep -F "percpu_instances=4 percpu_lddw=$percpu_relocations " \
+	"$RESULT_DIR/runtime-probe.log"
+grep -F "allocator_pages=$allocator_pages allocator_ownership=PASS " \
 	"$RESULT_DIR/runtime-probe.log"
 set +e
 timeout 120 qemu-system-x86_64 \
@@ -103,6 +114,7 @@ grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
 	printf 'mapped_pages=%s\n' "$mapped_pages"
 	printf 'percpu_instances=%s\n' "$percpu_instances"
 	printf 'percpu_bpf_relocations=%s\n' "$percpu_relocations"
+	printf 'allocator_pages=%s\n' "$allocator_pages"
 	printf 'cpus=4\nphysical_stage=PASS\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"

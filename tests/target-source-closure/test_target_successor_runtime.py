@@ -78,6 +78,13 @@ def main() -> int:
     assert percpu["bytes"] == 0x48
     assert percpu["alignment"] == 1
     assert percpu["section_ids"] == {"sa", "sb"}
+    allocator, allocator_state = RUNTIME.allocator_metadata(
+        base + 0x8000, 0x2800000, 8 * 4096)
+    assert len(allocator) == 4096
+    assert allocator[:8] == RUNTIME.ALLOCATOR_MAGIC
+    assert allocator_state["pages"] == 8
+    assert allocator_state["free_pages"] == 8
+    assert allocator[allocator_state["bitmap_offset"]] == 0xff
 
     def table_value(physical: int, index: int) -> int:
         offset = physical - cr3 + index * 8
