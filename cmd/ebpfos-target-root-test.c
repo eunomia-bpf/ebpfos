@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+#define _GNU_SOURCE
 #include "ebpfos-elf.h"
 #include "ebpfos-sha256.h"
 #include "device-root.generated.h"
@@ -21,7 +22,9 @@
 #include <string.h>
 #include <sched.h>
 #include <sys/ioctl.h>
+#include <sys/mman.h>
 #include <sys/syscall.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #define SOURCE_OBJECT_A "/opt/target/runtime/source-component-a.bpf.o"
@@ -39,6 +42,21 @@
 #define SYSCALL_VECTOR_COUNT 8U
 #define IRQ_CONTINUITY_VECTOR_COUNT 8U
 #define PROCESS_VECTOR_COUNT 4U
+#define PROCESS_WORKER_COUNT 3U
+#define PROCESS_WORKER_VECTOR_COUNT 2U
+
+#define PROCESS_WORKER_PHASE_IDLE 0U
+#define PROCESS_WORKER_PHASE_A 1U
+#define PROCESS_WORKER_PHASE_B 2U
+#define PROCESS_WORKER_PHASE_STOP 3U
+
+struct process_worker_control {
+	uint32_t phase;
+	uint32_t ready;
+	uint32_t completed_a;
+	uint32_t completed_b;
+	uint32_t errors;
+};
 
 struct source_call_frame {
 	uint32_t version;
@@ -356,6 +374,148 @@ static void wait_for_timer_pulse(void)
 	wait_tsc_cycles(1ULL << 30);
 }
 
+static int wait_atomic_count(uint32_t *value, uint32_t expected)
+{
+	uint64_t start = read_tsc();
+
+	while (__atomic_load_n(value, __ATOMIC_ACQUIRE) != expected) {
+		if (read_tsc() - start > (1ULL << 35))
+			return -1;
+		__asm__ volatile("pause" : : : "memory");
+	}
+	return 0;
+}
+
+static int pin_process_worker(unsigned int cpu)
+{
+	cpu_set_t set;
+
+	CPU_ZERO(&set);
+	CPU_SET(cpu, &set);
+	return sched_setaffinity(0, sizeof(set), &set);
+}
+
+static void run_process_worker(struct process_worker_control *control,
+			       unsigned int worker)
+{
+	uint32_t last_phase = PROCESS_WORKER_PHASE_IDLE;
+
+	if (pin_process_worker(worker + 1))
+		__atomic_fetch_add(&control->errors, 1, __ATOMIC_RELAXED);
+	__atomic_fetch_add(&control->ready, 1, __ATOMIC_RELEASE);
+	for (;;) {
+		uint32_t phase = __atomic_load_n(&control->phase,
+						 __ATOMIC_ACQUIRE);
+		unsigned int index;
+
+		if (phase == PROCESS_WORKER_PHASE_STOP)
+			_exit(__atomic_load_n(&control->errors,
+					      __ATOMIC_RELAXED) ? 1 : 0);
+		if (phase == last_phase || phase == PROCESS_WORKER_PHASE_IDLE) {
+			__asm__ volatile("pause" : : : "memory");
+			continue;
+		}
+		if (phase != PROCESS_WORKER_PHASE_A &&
+		    phase != PROCESS_WORKER_PHASE_B) {
+			__atomic_fetch_add(&control->errors, 1,
+					   __ATOMIC_RELAXED);
+			last_phase = phase;
+			continue;
+		}
+		for (index = 0; index < PROCESS_WORKER_VECTOR_COUNT; index++) {
+			uint64_t first = 1000 + phase * 100 + worker * 10 + index;
+			uint64_t second = 2000 + phase * 100 + worker * 10 + index;
+
+			if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
+					 first, second) != (long)(first + second))
+				__atomic_fetch_add(&control->errors, 1,
+						   __ATOMIC_RELAXED);
+		}
+		last_phase = phase;
+		if (phase == PROCESS_WORKER_PHASE_A)
+			__atomic_fetch_add(&control->completed_a, 1,
+					   __ATOMIC_RELEASE);
+		else
+			__atomic_fetch_add(&control->completed_b, 1,
+					   __ATOMIC_RELEASE);
+	}
+}
+
+static int start_process_workers(struct process_worker_control **control_out,
+				 pid_t workers[PROCESS_WORKER_COUNT])
+{
+	struct process_worker_control *control;
+	unsigned int index;
+
+	control = mmap(NULL, sizeof(*control), PROT_READ | PROT_WRITE,
+		       MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+	if (control == MAP_FAILED)
+		return -1;
+	memset(control, 0, sizeof(*control));
+	*control_out = control;
+	if (pin_process_worker(0))
+		goto fail;
+	for (index = 0; index < PROCESS_WORKER_COUNT; index++) {
+		workers[index] = fork();
+		if (!workers[index])
+			run_process_worker(control, index);
+		if (workers[index] < 0)
+			goto fail;
+	}
+	if (wait_atomic_count(&control->ready, PROCESS_WORKER_COUNT) ||
+	    __atomic_load_n(&control->errors, __ATOMIC_ACQUIRE))
+		goto fail;
+	return 0;
+
+fail:
+	__atomic_store_n(&control->phase, PROCESS_WORKER_PHASE_STOP,
+			 __ATOMIC_RELEASE);
+	for (index = 0; index < PROCESS_WORKER_COUNT; index++)
+		if (workers[index] > 0)
+			waitpid(workers[index], NULL, 0);
+	munmap(control, sizeof(*control));
+	*control_out = NULL;
+	return -1;
+}
+
+static int run_process_workers(struct process_worker_control *control,
+			       uint32_t phase)
+{
+	uint32_t *completed = phase == PROCESS_WORKER_PHASE_A ?
+		&control->completed_a : &control->completed_b;
+
+	__atomic_store_n(&control->phase, phase, __ATOMIC_RELEASE);
+	return wait_atomic_count(completed, PROCESS_WORKER_COUNT) ||
+	       __atomic_load_n(&control->errors, __ATOMIC_ACQUIRE) ? -1 : 0;
+}
+
+static int stop_process_workers(struct process_worker_control **control_ptr,
+				pid_t workers[PROCESS_WORKER_COUNT])
+{
+	struct process_worker_control *control = *control_ptr;
+	unsigned int index;
+	int error = 0;
+
+	if (!control)
+		return 0;
+	__atomic_store_n(&control->phase, PROCESS_WORKER_PHASE_STOP,
+			 __ATOMIC_RELEASE);
+	for (index = 0; index < PROCESS_WORKER_COUNT; index++) {
+		int status;
+
+		if (workers[index] <= 0)
+			continue;
+		if (waitpid(workers[index], &status, 0) != workers[index] ||
+		    !WIFEXITED(status) || WEXITSTATUS(status))
+			error = -1;
+		workers[index] = -1;
+	}
+	if (munmap(control, sizeof(*control)))
+		error = -1;
+	*control_ptr = NULL;
+	return error;
+}
+
 static int wait_program_retired(uint32_t prog_id)
 {
 	union bpf_attr attr = { .prog_id = prog_id };
@@ -515,11 +675,17 @@ int main(void)
 	uint32_t mmu_observer_prog_id, mmu_reloader_prog_id;
 	unsigned int index, pre_calls = 0, post_calls = 0;
 	unsigned int syscall_stage = 0;
+	struct process_worker_control *worker_control = NULL;
+	pid_t workers[PROCESS_WORKER_COUNT] = { -1, -1, -1 };
 	long syscall_error = 0;
 	int root_fd = -1;
 
 	for (index = 0; index < EBPFOS_TARGET_HARDWARE_ROOT_COUNT; index++)
 		hardware[index].fd = -1;
+	if (start_process_workers(&worker_control, workers)) {
+		fprintf(stderr, "multi-task worker startup failed errno=%d\n", errno);
+		goto fail;
+	}
 	if (!strcmp(EBPFOS_TARGET_RUNTIME_IMAGE_A_SHA256,
 		    EBPFOS_TARGET_RUNTIME_IMAGE_B_SHA256) ||
 	    !strcmp(EBPFOS_TARGET_SYSCALL_IMAGE_A_SHA256,
@@ -659,6 +825,9 @@ int main(void)
 	    raw_syscall3(EBPFOS_TARGET_SYSCALL_DEVICE_EMIT_A_NR, '\n', 0))
 		goto syscall_fail;
 	wait_for_timer_pulse();
+	if (run_process_workers(worker_control, PROCESS_WORKER_PHASE_A))
+		goto syscall_fail;
+	pre_calls += PROCESS_WORKER_COUNT * PROCESS_WORKER_VECTOR_COUNT;
 	for (index = 0; index < PROCESS_VECTOR_COUNT; index++) {
 		if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
 				 index + 101, index + 107) != (long)(index * 2 + 208))
@@ -670,6 +839,9 @@ int main(void)
 	syscall_stage = 4;
 	if (raw_syscall3(EBPFOS_TARGET_SYSCALL_COMMIT_NR, 0, 0))
 		goto syscall_fail;
+	if (run_process_workers(worker_control, PROCESS_WORKER_PHASE_B))
+		goto syscall_fail;
+	post_calls += PROCESS_WORKER_COUNT * PROCESS_WORKER_VECTOR_COUNT;
 	for (index = 0; index < PROCESS_VECTOR_COUNT; index++) {
 		if (raw_syscall3(EBPFOS_TARGET_SYSCALL_PING_NR,
 				 index + 131, index + 137) != (long)(index * 2 + 268))
@@ -711,6 +883,10 @@ int main(void)
 	if (raw_syscall3(EBPFOS_TARGET_SYSCALL_IRQ_ROLLBACK_NR, 0, 0) ||
 	    raw_syscall3(EBPFOS_TARGET_SYSCALL_ROLLBACK_NR, 0, 0))
 		goto syscall_fail;
+	if (stop_process_workers(&worker_control, workers)) {
+		fprintf(stderr, "multi-task worker shutdown failed\n");
+		goto fail;
+	}
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_IRQ_READ, &irq_handoff) ||
 	    irq_handoff.active || irq_handoff.expected_epoch != 2 ||
 	    irq_handoff.old_idtr == irq_handoff.target_idtr ||
@@ -790,8 +966,19 @@ int main(void)
 	    process_handoff.task_pid != process_handoff.task_tgid ||
 	    process_handoff.returns != process_handoff.syscall_returns +
 		process_handoff.irq_returns ||
-	    process_handoff.syscall_returns != 2 * PROCESS_VECTOR_COUNT + 9 ||
-	    !process_handoff.irq_returns || process_handoff.return_errors ||
+	    process_handoff.syscall_returns != 2 * PROCESS_VECTOR_COUNT + 9 +
+		2 * PROCESS_WORKER_COUNT * PROCESS_WORKER_VECTOR_COUNT ||
+	    process_handoff.irq_returns != PROCESS_WORKER_COUNT + 1 ||
+	    process_handoff.return_errors ||
+	    process_handoff.task_count != PROCESS_WORKER_COUNT + 1 ||
+	    process_handoff.mm_count != PROCESS_WORKER_COUNT + 1 ||
+	    process_handoff.max_tasks != EBPFOS_RUNTIME_PROCESS_MAX_TASKS ||
+	    process_handoff.task_enrollments != PROCESS_WORKER_COUNT + 1 ||
+	    process_handoff.cpu_mask != 0xf ||
+	    process_handoff.cpus_observed != PROCESS_WORKER_COUNT + 1 ||
+	    !process_handoff.task_set_digest ||
+	    !process_handoff.address_space_set_digest ||
+	    !process_handoff.mmu_root_set_digest ||
 	    process_handoff.mmu_observations != process_handoff.returns ||
 	    process_handoff.mmu_reloads != process_handoff.returns ||
 	    process_handoff.mmu_errors || process_handoff.mmu_first_epoch != 1 ||
@@ -807,6 +994,7 @@ int main(void)
 		fprintf(stderr,
 			"process-root rollback/status failed errno=%d active=%u "
 			"epoch=%llu returns=%llu syscall=%llu irq=%llu errors=%llu "
+			"tasks=%u mms=%u cpus=%u cpu_mask=0x%llx enrollments=%llu "
 			"mmu_observe=%llu mmu_reload=%llu mmu_errors=%llu\n",
 			errno, process_handoff.active,
 			(unsigned long long)process_handoff.expected_epoch,
@@ -814,6 +1002,10 @@ int main(void)
 			(unsigned long long)process_handoff.syscall_returns,
 			(unsigned long long)process_handoff.irq_returns,
 			(unsigned long long)process_handoff.return_errors,
+			process_handoff.task_count, process_handoff.mm_count,
+			process_handoff.cpus_observed,
+			(unsigned long long)process_handoff.cpu_mask,
+			(unsigned long long)process_handoff.task_enrollments,
 			(unsigned long long)process_handoff.mmu_observations,
 			(unsigned long long)process_handoff.mmu_reloads,
 			(unsigned long long)process_handoff.mmu_errors);
@@ -822,7 +1014,8 @@ int main(void)
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_SYSCALL_READ, &handoff) ||
 	    handoff.active || handoff.expected_epoch != 2 ||
 	    handoff.syscall_calls != 2 * SYSCALL_VECTOR_COUNT +
-		IRQ_CONTINUITY_VECTOR_COUNT + 2 * PROCESS_VECTOR_COUNT + 14 ||
+		IRQ_CONTINUITY_VECTOR_COUNT + 2 * PROCESS_VECTOR_COUNT + 14 +
+		2 * PROCESS_WORKER_COUNT * PROCESS_WORKER_VECTOR_COUNT ||
 	    handoff.unknown_syscalls != 1 || handoff.graph_commits != 1 ||
 	    handoff.cpus_observed != 16 || handoff.cpus_written != 8) {
 		fprintf(stderr,
@@ -932,16 +1125,22 @@ int main(void)
 	       "process_return_errors=%llu process_task_object=0x%llx "
 	       "process_mm_object=0x%llx process_pid=%u process_tgid=%u "
 	       "process_native_fallbacks=%llu process_state_mutations=%llu "
-	       "scheduler_process_role_closure=MEASURED_SINGLE_RUNNABLE_TASK "
-	       "scheduler_donor_entry_observations_after_handoff=0 "
+	       "process_task_count=%u process_mm_count=%u process_cpus_observed=%u "
+	       "process_cpu_mask=0x%llx process_task_enrollments=%llu "
+	       "process_task_set_digest=0x%llx "
+	       "process_address_space_set_digest=0x%llx "
+	       "process_mmu_root_set_digest=0x%llx "
+	       "process_task_authority=CANONICAL_BPF_OWNER_PROCESS_TREE "
+	       "scheduler_process_role_closure=OPEN_NATIVE_SCHEDULER_MULTI_TASK_PROCESS_ROOT_MEASURED "
+	       "scheduler_donor_entry_observations_after_handoff=NONZERO_UNCLOSED_NATIVE_SCHEDULER "
 	       "process_rollback_abstract_state=EXACT_UNCHANGED "
 	       "mmu_root_publication=PERFORMED mmu_epoch=1->2 "
 	       "mmu_address_space_object=0x%llx mmu_root_physical=0x%llx "
 	       "mmu_observations=%llu mmu_reloads=%llu mmu_errors=%llu "
 	       "mmu_observer_prog=%u mmu_reloader_prog=%u "
 	       "mmu_koperation=VERIFIER_PROVEN mmu_native_fallbacks=%llu "
-	       "mmu_address_space_role_closure=MEASURED_STABLE_SINGLE_MM "
-	       "mmu_donor_entry_observations_after_handoff=0 "
+	       "mmu_address_space_role_closure=OPEN_NATIVE_VM_FOUR_MM_ROOTS_MEASURED "
+	       "mmu_donor_entry_observations_after_handoff=NONZERO_UNCLOSED_VM_CONTEXT_SWITCH "
 	       "mmu_rollback_abstract_state=EXACT_UNCHANGED "
 	       "device_root_publication=PERFORMED device_epoch=1->2 "
 	       "device_writes=%llu device_write_errors=%llu device_io_port=0x%x "
@@ -957,8 +1156,8 @@ int main(void)
 	       "minimal_roots_exercised=syscall,timer-irq-apic,scheduler-process,mmu-address-space,console-device "
 	       "zero_donor_entry_observations=MEASURED_TIMER_AND_PORTAL_VECTORS_ONLY "
 	       "donor_references=NONZERO_UNCLOSED_ROLES roles_closed=0 "
-	       "remaining_roots=multitask-scheduler-process,full-vm,vfs-filesystem,block-network-security-ipc,iommu-dma,virtio-driver-hal,recovery-verifier-jit-control "
-	       "application_continuity=FINITE_PROCESS_MMU_SYSCALL_APIC_TIMER_AND_UART_PIO_WORKLOAD "
+	       "remaining_roots=scheduler,full-vm,vfs-filesystem,block-network-security-ipc,iommu-dma,virtio-driver-hal,recovery-verifier-jit-control "
+	       "application_continuity=FINITE_FOUR_PROCESS_FOUR_MM_SYSCALL_APIC_TIMER_AND_UART_PIO_WORKLOAD "
 	       "native_fallback=0\n",
 	       EBPFOS_TARGET_SYSCALL_ROOT_COMPONENT,
 	       5U + EBPFOS_TARGET_HARDWARE_ROOT_COUNT, pre_calls, post_calls,
@@ -1006,6 +1205,13 @@ int main(void)
 	       process_handoff.task_pid, process_handoff.task_tgid,
 	       (unsigned long long)process_handoff.native_fallbacks,
 	       (unsigned long long)process_handoff.state_mutations,
+	       process_handoff.task_count, process_handoff.mm_count,
+	       process_handoff.cpus_observed,
+	       (unsigned long long)process_handoff.cpu_mask,
+	       (unsigned long long)process_handoff.task_enrollments,
+	       (unsigned long long)process_handoff.task_set_digest,
+	       (unsigned long long)process_handoff.address_space_set_digest,
+	       (unsigned long long)process_handoff.mmu_root_set_digest,
 	       (unsigned long long)process_handoff.address_space_object_id,
 	       (unsigned long long)process_handoff.mmu_root_physical,
 	       (unsigned long long)process_handoff.mmu_observations,
@@ -1043,6 +1249,9 @@ syscall_fail:
 		int status_error = -1;
 
 		if (!syscall_rollback) {
+			int worker_error =
+				stop_process_workers(&worker_control, workers);
+
 			status_error = ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_IRQ_READ,
 					     &irq_handoff);
 			fprintf(stderr,
@@ -1055,7 +1264,7 @@ syscall_fail:
 				"machine_writes=%u pulse_observer=0x%llx/0x%llx "
 				"pulse_installer=0x%llx/0x%llx "
 				"pulse_resting=0x%llx/0x%llx "
-				"pulse_armed=0x%llx/0x%llx\n",
+				"pulse_armed=0x%llx/0x%llx worker_stop=%d\n",
 				syscall_stage, syscall_error, device_rollback,
 				process_rollback, irq_rollback,
 				syscall_rollback, status_error, irq_handoff.active,
@@ -1072,11 +1281,13 @@ syscall_fail:
 				(unsigned long long)irq_handoff.pulse_resting,
 				(unsigned long long)EBPFOS_TARGET_IRQ_PULSE_RESTING,
 				(unsigned long long)irq_handoff.pulse_armed,
-				(unsigned long long)EBPFOS_TARGET_IRQ_PULSE_ARMED);
+				(unsigned long long)EBPFOS_TARGET_IRQ_PULSE_ARMED,
+				worker_error);
 		}
 	}
 	return 1;
 fail:
+	stop_process_workers(&worker_control, workers);
 	if (root_fd >= 0)
 		close(root_fd);
 	if (source_a.fd >= 0)

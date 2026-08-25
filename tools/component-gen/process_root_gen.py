@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the minimal current-task process execution component."""
+"""Generate the bounded process-tree execution component."""
 
 from __future__ import annotations
 
@@ -40,12 +40,14 @@ def definition(path: pathlib.Path) -> dict:
         raise ProcessRootError("invalid process root interface")
     if value["decision"] != {
             "action": "continue-current",
+            "max_tasks": 4,
             "requires": ["stable-task-object", "stable-mm-object",
-                         "single-threaded-process", "zero-return-work"]}:
-        raise ProcessRootError("process decision is not the minimal policy")
+                         "stable-mmu-root", "owner-process-tree-authority",
+                         "bounded-task-set", "zero-return-work"]}:
+        raise ProcessRootError("process decision is not the bounded policy")
     if value["operations"] != [
-            {"id": 1, "name": "syscall-return-current-task"},
-            {"id": 2, "name": "irq-return-current-task"}]:
+            {"id": 1, "name": "syscall-return-authorized-task"},
+            {"id": 2, "name": "irq-return-authorized-task"}]:
         raise ProcessRootError("process operations are not canonical")
     return value
 
@@ -64,7 +66,7 @@ def assembly(value: dict, profile: str) -> bytes:
         "\tif r7 != 2 goto fault",
         "operation_ok:",
         "\tr7 = *(u32 *)(r6 + 32)",
-        "\tif r7 != 48 goto fault",
+        "\tif r7 != 112 goto fault",
         "\tr7 = *(u32 *)(r6 + 36)",
         "\tif r7 < 16 goto fault",
     ]
@@ -74,12 +76,31 @@ def assembly(value: dict, profile: str) -> bytes:
         ("\tr8 = *(u64 *)(r6 + 48)", "\tif r8 == 0 goto fault"),
         ("\tr8 = *(u64 *)(r6 + 56)", "\tif r8 == 0 goto fault"),
         ("\tr8 = *(u64 *)(r6 + 64)", "\tif r8 == 0 goto fault",
-         "\tr9 = *(u64 *)(r6 + 72)", "\tif r8 != r9 goto fault"),
+         "\tr9 = *(u64 *)(r6 + 72)", "\tif r9 == 0 goto fault"),
         ("\tr8 = *(u64 *)(r6 + 80)", "\tif r8 != 0 goto fault"),
+        ("\tr8 = *(u64 *)(r6 + 88)", "\tif r8 == 0 goto fault"),
+        ("\tr8 = *(u64 *)(r6 + 96)", "\tif r8 == 0 goto fault"),
+        ("\tr8 = *(u64 *)(r6 + 104)", "\tif r8 == 0 goto fault"),
+        ("\tr8 = *(u64 *)(r6 + 144)", "\tif r8 != 4 goto fault",
+         "\tr9 = *(u64 *)(r6 + 136)", "\tif r9 > r8 goto fault"),
     ]
     for check in checks if profile == "forward-v1" else reversed(checks):
         lines.extend(check)
     lines.extend((
+        "\tr7 = *(u64 *)(r6 + 40)",
+        "\tr8 = *(u64 *)(r6 + 104)",
+        "\tif r7 == r8 goto authority_ok",
+        "\tr9 = *(u64 *)(r6 + 112)",
+        "\tif r9 == r8 goto authority_ok",
+        "\tr9 = *(u64 *)(r6 + 120)",
+        "\tif r9 != r8 goto fault",
+        "authority_ok:",
+        "\tr9 = *(u64 *)(r6 + 128)",
+        "\tif r9 != 0 goto capacity_ok",
+        "\tr9 = *(u64 *)(r6 + 136)",
+        "\tr7 = *(u64 *)(r6 + 144)",
+        "\tif r9 >= r7 goto fault",
+        "capacity_ok:",
         "\tr7 = *(u64 *)(r6 + 16)",
         "\tr8 = 1",
         "\t*(u64 *)(r6 + 176) = r8",
