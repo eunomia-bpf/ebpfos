@@ -63,9 +63,19 @@ def align_up(value: int, alignment: int) -> int:
 def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
                            entry: Mapping[str, Any], portal_offset: int,
                            portal_bytes: int,
-                           portals: Sequence[Mapping[str, Any]]) \
+                           portals: Sequence[Mapping[str, Any]],
+                           runtime_symbols: Mapping[str, Mapping[str, Any]]) \
         -> dict[str, Any]:
-    """Trace the relocated BPF prefix to its first successor-state store."""
+    """Trace the relocated BPF prefix through its first idle KOperation."""
+    idle_components = []
+    for name in ("arch_cpu_idle_prepare", "cpuhp_online_idle"):
+        component = runtime_symbols.get(name)
+        if (component is None or component.get("name") != name or
+                component.get("implementation") != "canonical-bpf" or
+                component.get("symbol_type") != 2 or
+                component.get("donor_resource") is not False):
+            fail("successor compiled idle component lineage is absent")
+        idle_components.append(component)
     pc = entry["virtual_address"] - virtual_base
     portal_by_offset = {
         value["portal_offset"]: value for value in portals
@@ -75,10 +85,14 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
     visited = set()
     calls = []
     selected_portal = None
+    idle_portal = None
+    idle_calls = []
     state_load = None
     state_or_mask = None
+    state_store = None
     for fuel in range(1, 65):
-        visit = (pc, tuple(calls), selected_portal is not None)
+        visit = (pc, tuple(calls), selected_portal is not None,
+                 state_store is not None)
         if visit in visited:
             fail("canonical CPU entry probe prefix loops before a portal")
         visited.add(visit)
@@ -99,8 +113,23 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             pc += 16
         elif code == 0x85 and source == 1:
             step["transition"] = "canonical-bpf-call"
+            target = virtual_base + pc + 8 + immediate * 8
+            if state_store is not None and not calls:
+                if len(idle_calls) >= len(idle_components):
+                    fail("canonical CPU entry has an extra top-level idle call")
+                component = idle_components[len(idle_calls)]
+                if target != component["virtual_address"]:
+                    fail("canonical CPU entry idle call target differs")
+                step["target_symbol"] = component["name"]
+                step["target_identity"] = component["id"]
+                idle_calls.append({
+                    "name": component["name"],
+                    "identity": component["id"],
+                    "virtual_address": component["virtual_address"],
+                    "call_step": fuel,
+                })
             calls.append(pc + 8)
-            pc = pc + 8 + immediate * 8
+            pc = target - virtual_base
         elif code == 0x85 and source == 15:
             relative = pc - portal_offset
             portal = portal_by_offset.get(relative)
@@ -122,9 +151,7 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             step["portal_index"] = immediate
             step["descriptor_identity"] = descriptor
             step["portal_abi"] = portal_abi
-            if selected_portal is not None:
-                fail("canonical CPU entry reaches two portals before state")
-            selected_portal = {
+            portal_lineage = {
                 "portal_index": immediate,
                 "portal_identity": portal["id"],
                 "descriptor_identity": descriptor,
@@ -133,7 +160,40 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
                 "provider_kind": portal["provider_kind"],
                 "portal_step": fuel,
             }
+            if selected_portal is None:
+                selected_portal = portal_lineage
+            elif state_store is None or idle_portal is not None:
+                fail("canonical CPU entry portal ordering is ambiguous")
+            else:
+                idle_portal = portal_lineage
             pc += 8
+            if idle_portal is not None:
+                if len(idle_calls) != len(idle_components):
+                    fail("canonical CPU entry idle component lineage is incomplete")
+                steps.append(step)
+                return {
+                    **selected_portal,
+                    "idle_portal_index": idle_portal["portal_index"],
+                    "idle_portal_identity": idle_portal["portal_identity"],
+                    "idle_descriptor_identity":
+                        idle_portal["descriptor_identity"],
+                    "idle_descriptor_identity_low":
+                        idle_portal["descriptor_identity_low"],
+                    "idle_portal_abi": idle_portal["portal_abi"],
+                    "idle_provider_kind": idle_portal["provider_kind"],
+                    "idle_portal_step": idle_portal["portal_step"],
+                    "idle_component_lineage": idle_calls,
+                    "portal_count": 2,
+                    "source_symbol": entry["name"],
+                    "component_identity": entry["id"],
+                    "component_entry": entry["virtual_address"],
+                    "fuel": fuel,
+                    **state_store,
+                    "steps": steps,
+                    "owner": "generated-successor-root-executor",
+                    "donor_resource": False,
+                    "native_fallback": 0,
+                }
         elif code == 0x95:
             if not calls:
                 fail("canonical CPU entry returns before successor state")
@@ -178,23 +238,14 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             step["transition"] = "successor-state-store"
             step["state_offset"] = store_offset
             step["state_bytes"] = store_bytes
-            steps.append(step)
-            return {
-                **selected_portal,
-                "source_symbol": entry["name"],
-                "component_identity": entry["id"],
-                "component_entry": entry["virtual_address"],
-                "fuel": fuel,
+            state_store = {
                 "store_step": fuel,
                 "store_offset": store_offset,
                 "store_bytes": store_bytes,
                 "store_or_mask": state_or_mask,
                 "load_step": state_load["step"],
-                "steps": steps,
-                "owner": "generated-successor-root-executor",
-                "donor_resource": False,
-                "native_fallback": 0,
             }
+            pc += 8
         elif code == 0x05:
             step["transition"] = "unconditional-branch"
             pc = pc + 8 + struct.unpack_from("<h", buffer, pc + 2)[0] * 8
@@ -204,7 +255,7 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             step["transition"] = "linear"
             pc += 8
         steps.append(step)
-    fail("canonical CPU entry first successor-state store exceeds probe bound")
+    fail("canonical CPU entry idle KOperation exceeds probe bound")
 
 
 def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
@@ -1409,7 +1460,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("successor canonical CPU entry component is absent")
     component_probe = component_probe_prefix(
         buffer, virtual_base, cpu_entry_component, bpf_portal_offset,
-        len(bpf_portal_raw), portal_table)
+        len(bpf_portal_raw), portal_table, runtime_symbol_by_name)
 
     def native_target(value: Mapping[str, Any]) -> tuple[int, str]:
         portal = portal_by_relocation.get(value["id"])
@@ -2059,6 +2110,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_component_probe_portal")
     executor_component_probe_descriptor = executor_names.get(
         "__ebpfos_successor_component_probe_descriptor_identity_low")
+    executor_component_probe_idle_portal = executor_names.get(
+        "__ebpfos_successor_component_probe_idle_portal")
+    executor_component_probe_idle_descriptor = executor_names.get(
+        "__ebpfos_successor_component_probe_idle_descriptor_identity_low")
     executor_component_probe_store_address = executor_names.get(
         "__ebpfos_successor_component_probe_store_address")
     executor_component_probe_store_resource = executor_names.get(
@@ -2078,6 +2133,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_component_probe_fuel is None or
             executor_component_probe_portal is None or
             executor_component_probe_descriptor is None or
+            executor_component_probe_idle_portal is None or
+            executor_component_probe_idle_descriptor is None or
             executor_component_probe_store_address is None or
             executor_component_probe_store_resource is None or
             executor_component_probe_store_bytes is None or
@@ -2117,6 +2174,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, executor_component_probe_descriptor,
         component_probe["descriptor_identity_low"], 8,
         "successor generated component probe descriptor identity")
+    write_unsigned(
+        buffer, executor_component_probe_idle_portal,
+        component_probe["idle_portal_index"], 8,
+        "successor generated component idle portal")
+    write_unsigned(
+        buffer, executor_component_probe_idle_descriptor,
+        component_probe["idle_descriptor_identity_low"], 8,
+        "successor generated component idle descriptor identity")
     write_unsigned(
         buffer, executor_component_probe_store_address,
         component_probe["store_address"], 8,
@@ -2378,6 +2443,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 executor_component_probe_portal,
             "component_probe_descriptor_pointer": virtual_base +
                 executor_component_probe_descriptor,
+            "component_probe_idle_portal_pointer": virtual_base +
+                executor_component_probe_idle_portal,
+            "component_probe_idle_descriptor_pointer": virtual_base +
+                executor_component_probe_idle_descriptor,
             "component_probe_store_address_pointer": virtual_base +
                 executor_component_probe_store_address,
             "component_probe_store_resource_pointer": virtual_base +
@@ -2487,6 +2556,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     component_probe["portal_abi"],
                 "component_probe_descriptor_identity":
                     component_probe["descriptor_identity"],
+                "component_probe_idle_portal_index":
+                    component_probe["idle_portal_index"],
+                "component_probe_idle_portal_abi":
+                    component_probe["idle_portal_abi"],
+                "component_probe_idle_descriptor_identity":
+                    component_probe["idle_descriptor_identity"],
                 "component_probe_store_address":
                     component_probe["store_address"],
                 "component_probe_store_resource_index":
@@ -2495,6 +2570,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     component_probe["store_resource_identity"],
                 "component_probe_store_bytes":
                     component_probe["store_bytes"],
+                "component_probe_idle_portals": 1,
                 "dynamic_gs_load64_portals": portal_abis.count(
                     target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64),
                 "unbound_dynamic_immediate_portals": portal_abis.count(
@@ -2658,6 +2734,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "component_probe_fuel": component_probe["fuel"],
                 "component_probe_store_bytes":
                     component_probe["store_bytes"],
+                "component_probe_idle_portals": 1,
                 "boot_task_roots": 1,
                 "boot_mm_roots": 1,
                 "active_ist_roots": len(active_ist),
@@ -2701,6 +2778,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "component_probe_runs_generated_verified_koperation": True,
             "component_probe_switches_successor_gs": True,
             "component_probe_runs_successor_state_store": True,
+            "component_probe_enters_compiled_cpu_idle": True,
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
@@ -2766,6 +2844,7 @@ def main(argv: Sequence[str] | None = None) -> int:
           "mapped_pages=%d page_table_pages=%d component_probe_roots=4 "
           "component_probe_fuel=%d component_probe_portal=%d "
           "component_probe_portal_abi=%d "
+          "component_probe_idle_portal=%d component_probe_idle_portal_abi=%d "
           "component_probe_store=%x component_probe_store_bytes=%d "
           "unknown=0 native_fallback=0 "
           "root_publication_required=1 execution_ready=0" % (
@@ -2776,6 +2855,10 @@ def main(argv: Sequence[str] | None = None) -> int:
               counts["component_probe_fuel"],
               manifest["inputs"]["component_probe_lineage"]["portal_index"],
               manifest["inputs"]["component_probe_lineage"]["portal_abi"],
+              manifest["inputs"]["component_probe_lineage"][
+                  "idle_portal_index"],
+              manifest["inputs"]["component_probe_lineage"][
+                  "idle_portal_abi"],
               manifest["inputs"]["component_probe_lineage"]["store_address"],
               counts["component_probe_store_bytes"]))
     return 0

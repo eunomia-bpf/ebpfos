@@ -85,21 +85,26 @@ def portal_abi(portal: Mapping[str, Any]) -> int:
         constraints)
     if len(consuming) != len(arguments):
         fail("portal semantic descriptor constraint arity differs")
+    if (descriptor.get("abi") == "direct" and
+            descriptor.get("signature") == "i64(ptr)" and
+            ((descriptor.get("template") == "movq %gs:${1:a}, $0" and
+              constraints == "=r,i,~{dirflag},~{fpsr},~{flags}" and
+              arguments == [{
+                "llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+                "value_kind": "dynamic",
+              }]) or
+             (descriptor.get("template") == "movq %gs:$1, $0" and
+              constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
+              arguments == [{
+                "llvm_prefix": "ptr elementtype(i64)", "type": "ptr",
+                "value": "dynamic", "value_kind": "dynamic",
+              }]))):
+        return PORTAL_ABI_DYNAMIC_GS_LOAD64
     dynamic_immediate = any(
-        isinstance(argument, dict) and
         argument.get("value_kind") == "dynamic" and constraint == "i"
         for argument, constraint in zip(arguments, consuming))
     if not dynamic_immediate:
         return PORTAL_ABI_DIRECT
-    if (descriptor.get("abi") == "direct" and
-            descriptor.get("signature") == "i64(ptr)" and
-            descriptor.get("template") == "movq %gs:${1:a}, $0" and
-            constraints == "=r,i,~{dirflag},~{fpsr},~{flags}" and
-            arguments == [{
-                "llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
-                "value_kind": "dynamic",
-            }]):
-        return PORTAL_ABI_DYNAMIC_GS_LOAD64
     return PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE
 
 
@@ -612,6 +617,10 @@ u64 __ebpfos_successor_component_probe_portal;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_descriptor_identity_low;
 __attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_component_probe_idle_portal;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_component_probe_idle_descriptor_identity_low;
+__attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_store_address;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_store_resource_index;
@@ -834,6 +843,9 @@ int __ebpfos_successor_cpu_component_probe(u64 cpu)
     if (!__ebpfos_successor_component_probe_fuel ||
         __ebpfos_successor_component_probe_fuel > MAX_EXECUTOR_STEPS ||
         __ebpfos_successor_component_probe_portal >= ctx->portal_count ||
+        __ebpfos_successor_component_probe_idle_portal >= ctx->portal_count ||
+        __ebpfos_successor_component_probe_idle_portal ==
+            __ebpfos_successor_component_probe_portal ||
         !__ebpfos_successor_component_probe_store_address ||
         __ebpfos_successor_component_probe_store_resource_index >=
             ctx->resource_count ||
@@ -869,11 +881,11 @@ int __ebpfos_successor_cpu_component_probe(u64 cpu)
     if (status != OUT_OF_FUEL) return status;
     if (ctx->executed_steps != __ebpfos_successor_component_probe_fuel)
         return -20;
-    if (ctx->portal_invocations != 1) return -21;
-    if (ctx->last_portal != __ebpfos_successor_component_probe_portal)
+    if (ctx->portal_invocations != 2) return -21;
+    if (ctx->last_portal != __ebpfos_successor_component_probe_idle_portal)
         return -22;
     if (ctx->last_portal_identity_low !=
-        __ebpfos_successor_component_probe_descriptor_identity_low)
+        __ebpfos_successor_component_probe_idle_descriptor_identity_low)
         return -23;
     if (ctx->data_loads != 1 || ctx->data_stores != 1) return -24;
     if (ctx->last_load_address !=

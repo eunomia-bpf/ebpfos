@@ -164,7 +164,8 @@ def main() -> int:
     assert "__ebpfos_successor_cpu_component_probe" in source
     assert "__ebpfos_successor_component_probe_fuel" in source
     assert "__ebpfos_successor_component_probe_portal" in source
-    assert "ctx->portal_invocations != 1" in source
+    assert "__ebpfos_successor_component_probe_idle_portal" in source
+    assert "ctx->portal_invocations != 2" in source
     assert "ctx->data_loads != 1 || ctx->data_stores != 1" in source
     assert "__ebpfos_successor_component_probe_store_address" in source
     assert "__ebpfos_successor_component_probe_store_resource_index" in source
@@ -202,7 +203,26 @@ def main() -> int:
     }
     assert EXECUTOR.portal_abi(portal) == \
         EXECUTOR.PORTAL_ABI_DYNAMIC_GS_LOAD64
-    portal["semantic_descriptor"]["template"] = "leaq ${1:c}(%rip), $0"
+    portal["semantic_descriptor"] = {
+        "abi": "direct", "signature": "i64(ptr)",
+        "template": "movq %gs:$1, $0",
+        "constraints": "=r,*m,~{dirflag},~{fpsr},~{flags}",
+        "arguments": [{
+            "llvm_prefix": "ptr elementtype(i64)", "type": "ptr",
+            "value": "dynamic", "value_kind": "dynamic",
+        }],
+    }
+    assert EXECUTOR.portal_abi(portal) == \
+        EXECUTOR.PORTAL_ABI_DYNAMIC_GS_LOAD64
+    portal["semantic_descriptor"] = {
+        "abi": "direct", "signature": "i64(ptr)",
+        "template": "leaq ${1:c}(%rip), $0",
+        "constraints": "=r,i,~{dirflag},~{fpsr},~{flags}",
+        "arguments": [{
+            "llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+            "value_kind": "dynamic",
+        }],
+    }
     assert EXECUTOR.portal_abi(portal) == \
         EXECUTOR.PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE
     assert EXECUTOR.portal_abi({

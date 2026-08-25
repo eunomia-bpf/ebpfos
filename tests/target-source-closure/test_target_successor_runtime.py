@@ -140,21 +140,30 @@ def main() -> int:
     limit, sequence_identity = RUNTIME.compiled_gdt_limit(
         startup, {"virtual_offset": 0, "bytes": len(startup)})
     assert limit == 127 and sequence_identity.startswith("sha256:")
-    prefix = bytearray(80)
+    prefix = bytearray(160)
     prefix[0:8] = bytes((0xbf, 0x16, 0, 0, 0, 0, 0, 0))
     prefix[8:24] = bytes((0x18, 0xe1, 0, 0, 0, 0, 0, 0,
                           0, 0, 0, 0, 0, 0, 0, 0))
-    prefix[24:32] = bytes((0x85, 0x10, 0, 0, 4, 0, 0, 0))
+    prefix[24:32] = bytes((0x85, 0x10, 0, 0, 8, 0, 0, 0))
     prefix[32:40] = bytes((0x61, 0x01, 44, 0, 0, 0, 0, 0))
     prefix[40:48] = bytes((0x47, 0x01, 0, 0, 2, 0, 0, 0))
     prefix[48:56] = bytes((0x63, 0x10, 44, 0, 0, 0, 0, 0))
-    prefix[64:72] = bytes((0x85, 0xf0, 0, 0, 7, 0, 0, 0))
-    prefix[72:80] = bytes((0x95, 0, 0, 0, 0, 0, 0, 0))
+    prefix[56:64] = bytes((0x85, 0x10, 0, 0, 6, 0, 0, 0))
+    prefix[64:72] = bytes((0xbf, 0x61, 0, 0, 0, 0, 0, 0))
+    prefix[72:80] = bytes((0x85, 0x10, 0, 0, 6, 0, 0, 0))
+    prefix[96:104] = bytes((0x85, 0xf0, 0, 0, 7, 0, 0, 0))
+    prefix[104:112] = bytes((0x95, 0, 0, 0, 0, 0, 0, 0))
+    prefix[112:120] = bytes((0x95, 0, 0, 0, 0, 0, 0, 0))
+    prefix[128:136] = bytes((0xbf, 0x16, 0, 0, 0, 0, 0, 0))
+    prefix[136:152] = bytes((0x18, 0xe1, 0, 0, 0, 0, 0, 0,
+                             0, 0, 0, 0, 0, 0, 0, 0))
+    prefix[152:160] = bytes((0x85, 0xf0, 0, 0, 9, 0, 0, 0))
     identity = "sha256:" + "12" * 32
+    idle_identity = "sha256:" + "34" * 32
     probe = RUNTIME.component_probe_prefix(
         prefix, base,
         {"id": "component", "name": "cpu_startup_entry",
-         "virtual_address": base}, 64, 16, [{
+         "virtual_address": base}, 96, 64, [{
              "id": "portal", "index": 7, "portal_offset": 0,
              "direction": "bpf-to-native",
              "provider_kind": "verified-koperation-leaf",
@@ -168,17 +177,53 @@ def main() -> int:
                  }],
              },
              "descriptor_identities": [identity], "native_fallback": 0,
-         }])
-    assert probe["fuel"] == 8 and probe["portal_index"] == 7
+         }, {
+             "id": "idle-portal", "index": 9, "portal_offset": 56,
+             "direction": "bpf-to-native",
+             "provider_kind": "verified-koperation-leaf",
+             "semantic_descriptor": {
+                 "abi": "direct", "signature": "i64(ptr)",
+                 "template": "movq %gs:$1, $0",
+                 "constraints": "=r,*m,~{dirflag},~{fpsr},~{flags}",
+                 "arguments": [{
+                     "llvm_prefix": "ptr elementtype(i64)", "type": "ptr",
+                     "value": "dynamic", "value_kind": "dynamic",
+                 }],
+             },
+             "descriptor_identities": [idle_identity], "native_fallback": 0,
+         }], {
+             "arch_cpu_idle_prepare": {
+                 "id": "prepare", "name": "arch_cpu_idle_prepare",
+                 "virtual_address": base + 112, "implementation": "canonical-bpf",
+                 "symbol_type": 2, "donor_resource": False,
+             },
+             "cpuhp_online_idle": {
+                 "id": "online", "name": "cpuhp_online_idle",
+                 "virtual_address": base + 128, "implementation": "canonical-bpf",
+                 "symbol_type": 2, "donor_resource": False,
+             },
+         })
+    assert probe["fuel"] == 15 and probe["portal_index"] == 7
     assert probe["descriptor_identity"] == identity
+    assert probe["idle_portal_index"] == 9
+    assert probe["idle_descriptor_identity"] == idle_identity
+    assert [(value["name"], value["identity"], value["call_step"])
+            for value in probe["idle_component_lineage"]] == [
+                ("arch_cpu_idle_prepare", "prepare", 9),
+                ("cpuhp_online_idle", "online", 12),
+            ]
     assert probe["portal_abi"] == EXECUTOR.PORTAL_ABI_DYNAMIC_GS_LOAD64
+    assert probe["idle_portal_abi"] == \
+        EXECUTOR.PORTAL_ABI_DYNAMIC_GS_LOAD64
     assert probe["store_offset"] == 44 and probe["store_bytes"] == 4
     assert probe["store_or_mask"] == 2
     assert [value["transition"] for value in probe["steps"]] == [
         "linear", "lddw-continuation", "canonical-bpf-call",
         "verified-koperation-portal", "canonical-bpf-return",
         "successor-state-load", "successor-state-or-immediate",
-        "successor-state-store"]
+        "successor-state-store", "canonical-bpf-call",
+        "canonical-bpf-return", "linear", "canonical-bpf-call", "linear",
+        "lddw-continuation", "verified-koperation-portal"]
 
     def table_value(physical: int, index: int) -> int:
         offset = physical - cr3 + index * 8

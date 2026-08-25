@@ -123,9 +123,12 @@ static int emit_success_marker(
 		"successor_koperation_probe=PASS successor_koperation_cpus=%u "
 		"component_probe_fuel=%llu component_probe_portal=%llu "
 		"component_probe_portal_abi=%llu "
+		"component_probe_idle_portal=%llu "
+		"component_probe_idle_portal_abi=%llu "
 		"successor_state_store=PASS successor_state_cpus=%u "
 		"component_probe_store=%016llx component_probe_store_resource=%llu "
 		"component_probe_store_bytes=%llu "
+		"successor_idle_entry=PASS successor_idle_cpus=%u "
 		"successor_component_probe=PASS successor_component_cpus=%u "
 		"root_publication=NOT_PERFORMED execution_ready=0\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
@@ -134,10 +137,13 @@ static int emit_success_marker(
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_FUEL,
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL,
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL_ABI,
+		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_IDLE_PORTAL,
+		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_IDLE_PORTAL_ABI,
 		preflight->state_store_cpus,
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_ADDRESS,
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_RESOURCE,
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_BYTES,
+		preflight->idle_entry_cpus,
 		preflight->component_cpus);
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
@@ -392,10 +398,12 @@ int main(void)
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.state_store_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
+	    preflight_request.idle_entry_cpus !=
+		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.component_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS) {
 		fprintf(stderr,
-			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u reverified_cpus=%u koperation_cpus=%u state_store_cpus=%u component_cpus=%u published=%u\n",
+			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u reverified_cpus=%u koperation_cpus=%u state_store_cpus=%u idle_entry_cpus=%u component_cpus=%u published=%u\n",
 			errno, preflight_request.preflighted,
 			preflight_request.observed_cpus,
 			preflight_request.cr3_switched_cpus,
@@ -403,6 +411,7 @@ int main(void)
 			preflight_request.reverified_cpus,
 			preflight_request.koperation_cpus,
 			preflight_request.state_store_cpus,
+			preflight_request.idle_entry_cpus,
 			preflight_request.component_cpus,
 			preflight_request.published);
 		return 7;

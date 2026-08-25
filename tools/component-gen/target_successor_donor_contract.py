@@ -202,6 +202,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             is not True or
             manifest.get("component_probe_runs_successor_state_store")
             is not True or
+            manifest.get("component_probe_enters_compiled_cpu_idle")
+            is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -229,11 +231,23 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     roots = target_component_graph.load_records(
         runtime / "machine-root-table.ndjson",
         manifest["artifacts"]["machine-root-table.ndjson"]["records"])
+    runtime_symbols = target_component_graph.load_records(
+        runtime / "runtime-symbols.ndjson",
+        manifest["artifacts"]["runtime-symbols.ndjson"]["records"])
+    runtime_symbol_by_name = {
+        value["name"]: value for value in runtime_symbols if value.get("name")
+    }
     cpu_roots = sorted(
         (value for value in roots if value.get("kind") == "cpu-context"),
         key=lambda value: value["cpu"])
     component_probe = target_source_closure.load_canonical(
         runtime / "component-probe-lineage.json")
+    idle_lineage = component_probe.get("idle_component_lineage")
+    expected_idle_names = ["arch_cpu_idle_prepare", "cpuhp_online_idle"]
+    idle_call_steps = [
+        value for value in component_probe.get("steps", [])
+        if value.get("target_symbol") in expected_idle_names
+    ]
     if (component_probe != manifest.get("inputs", {}).get(
             "component_probe_lineage") or
             component_probe.get("source_symbol") != "cpu_startup_entry" or
@@ -241,7 +255,12 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "verified-koperation-leaf" or
             component_probe.get("fuel", 0) < 2 or
             component_probe.get("portal_index", -1) < 0 or
-            component_probe.get("store_step") != component_probe.get("fuel") or
+            component_probe.get("store_step", 0) >=
+            component_probe.get("fuel", 0) or
+            component_probe.get("portal_count") != 2 or
+            component_probe.get("idle_portal_index", -1) < 0 or
+            component_probe.get("idle_portal_abi") !=
+            target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64 or
             component_probe.get("store_bytes") not in {1, 2, 4, 8} or
             component_probe.get("store_or_mask", 0) <= 0 or
             component_probe.get("store_address", 0) <= 0 or
@@ -253,9 +272,23 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                            str) or
             not component_probe.get("steps") or
             component_probe["steps"][-1].get("transition") !=
-            "successor-state-store" or
+            "verified-koperation-portal" or
             sum(value.get("transition") == "verified-koperation-portal"
-                for value in component_probe["steps"]) != 1 or
+                for value in component_probe["steps"]) != 2 or
+            not isinstance(idle_lineage, list) or
+            [value.get("name") for value in idle_lineage] !=
+            expected_idle_names or len(idle_call_steps) != 2 or
+            any(runtime_symbol_by_name.get(name, {}).get("id") !=
+                idle_lineage[index].get("identity") or
+                runtime_symbol_by_name.get(name, {}).get("virtual_address") !=
+                idle_lineage[index].get("virtual_address") or
+                runtime_symbol_by_name.get(name, {}).get("implementation") !=
+                "canonical-bpf" or
+                idle_call_steps[index].get("target_identity") !=
+                idle_lineage[index].get("identity") or
+                idle_call_steps[index].get("step") !=
+                idle_lineage[index].get("call_step")
+                for index, name in enumerate(expected_idle_names)) or
             component_probe.get("donor_resource") is not False or
             component_probe.get("native_fallback") != 0):
         fail("successor donor contract lacks generated component probe lineage")
@@ -283,6 +316,15 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                                   value.get(
                                       "component_probe_descriptor_identity") !=
                                   component_probe["descriptor_identity"] or
+                                  value.get(
+                                      "component_probe_idle_portal_index") !=
+                                  component_probe["idle_portal_index"] or
+                                  value.get(
+                                      "component_probe_idle_portal_abi") !=
+                                  component_probe["idle_portal_abi"] or
+                                  value.get(
+                                      "component_probe_idle_descriptor_identity") !=
+                                  component_probe["idle_descriptor_identity"] or
                                   value.get("component_probe_store_address") !=
                                   component_probe["store_address"] or
                                   value.get(
@@ -365,6 +407,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                f"{component_probe['portal_index']}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL_ABI "
                f"{component_probe['portal_abi']}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_IDLE_PORTAL "
+               f"{component_probe['idle_portal_index']}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_IDLE_PORTAL_ABI "
+               f"{component_probe['idle_portal_abi']}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_ADDRESS "
                f"0x{component_probe['store_address']:016x}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_RESOURCE "
@@ -463,6 +509,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                     component_probe["descriptor_identity"],
                 "component_probe_portal_abi":
                     component_probe["portal_abi"],
+                "component_probe_idle_descriptor_identity":
+                    component_probe["idle_descriptor_identity"],
                 "component_probe_store_resource_identity":
                     component_probe["store_resource_identity"],
             },
@@ -477,6 +525,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "component_probe_fuel": component_probe["fuel"],
                 "component_probe_portal_abi":
                     component_probe["portal_abi"],
+                "component_probe_idle_portals": 1,
                 "component_probe_store_bytes":
                     component_probe["store_bytes"],
                 "boot_task_roots": manifest["counts"]["boot_task_roots"],
@@ -517,6 +566,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "component_probe_successor_gs_required": True,
             "component_probe_dynamic_koperation_abi_required": True,
             "component_probe_successor_state_store_required": True,
+            "component_probe_compiled_cpu_idle_required": True,
             "publication_ready": False,
             "execution_ready": False,
         }

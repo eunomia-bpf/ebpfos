@@ -136,6 +136,31 @@ if not isinstance(value, str) or not value.startswith("sha256:") or len(value) !
     raise SystemExit("invalid generated component probe descriptor")
 print(value)
 ' "$RUNTIME_MANIFEST")
+component_probe_idle_portal=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get("idle_portal_index")
+if not isinstance(value, int) or value < 0:
+    raise SystemExit("invalid generated component idle portal")
+print(value)
+' "$RUNTIME_MANIFEST")
+component_probe_idle_portal_abi=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get("idle_portal_abi")
+if value != 1:
+    raise SystemExit("generated component idle portal ABI is not executable")
+print(value)
+' "$RUNTIME_MANIFEST")
+component_probe_idle_descriptor=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get(
+        "idle_descriptor_identity")
+if not isinstance(value, str) or not value.startswith("sha256:") or len(value) != 71:
+    raise SystemExit("invalid generated component idle descriptor")
+print(value)
+' "$RUNTIME_MANIFEST")
 component_probe_store=$(python3 -c '
 import json, sys
 value = json.load(open(sys.argv[1], encoding="utf-8")).get(
@@ -198,7 +223,7 @@ grep -F "publication_state=EMPTY_SUCCESSOR_OWNED " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "handoff_bridge=GENERATED_RX_ALIAS root_publication=NOT_PERFORMED " \
 	"$RESULT_DIR/runtime-probe.log"
-grep -F "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_portal_abi=$component_probe_portal_abi " \
+grep -F "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_portal_abi=$component_probe_portal_abi component_probe_idle_portal=$component_probe_idle_portal component_probe_idle_portal_abi=$component_probe_idle_portal_abi " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "component_probe_store=$component_probe_store component_probe_store_resource=$component_probe_store_identity component_probe_store_bytes=$component_probe_store_bytes " \
 	"$RESULT_DIR/runtime-probe.log"
@@ -230,9 +255,11 @@ grep -F 'successor_root_roundtrip=PASS successor_root_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
 grep -F 'successor_reverification=PASS successor_reverified_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
-grep -F "successor_koperation_probe=PASS successor_koperation_cpus=4 component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_portal_abi=$component_probe_portal_abi " \
+grep -F "successor_koperation_probe=PASS successor_koperation_cpus=4 component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_portal_abi=$component_probe_portal_abi component_probe_idle_portal=$component_probe_idle_portal component_probe_idle_portal_abi=$component_probe_idle_portal_abi " \
 	"$RESULT_DIR/stdout.log"
 grep -F "successor_state_store=PASS successor_state_cpus=4 component_probe_store=$component_probe_store component_probe_store_resource=$component_probe_store_resource component_probe_store_bytes=$component_probe_store_bytes " \
+	"$RESULT_DIR/stdout.log"
+grep -F 'successor_idle_entry=PASS successor_idle_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
 grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
@@ -257,12 +284,15 @@ grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
 	printf 'handoff_bridge_roots=%s\n' "$handoff_bridge_roots"
 	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
-	printf 'successor_koperation_probe=PASS\nsuccessor_koperation_cpus=4\ncomponent_probe_fuel=%s\ncomponent_probe_portal=%s\ncomponent_probe_portal_abi=%s\ncomponent_probe_descriptor=%s\n' \
+	printf 'successor_koperation_probe=PASS\nsuccessor_koperation_cpus=4\ncomponent_probe_fuel=%s\ncomponent_probe_portal=%s\ncomponent_probe_portal_abi=%s\ncomponent_probe_descriptor=%s\ncomponent_probe_idle_portal=%s\ncomponent_probe_idle_portal_abi=%s\ncomponent_probe_idle_descriptor=%s\n' \
 		"$component_probe_fuel" "$component_probe_portal" \
 		"$component_probe_portal_abi" \
-		"$component_probe_descriptor"
+		"$component_probe_descriptor" "$component_probe_idle_portal" \
+		"$component_probe_idle_portal_abi" \
+		"$component_probe_idle_descriptor"
 	printf 'successor_state_store=PASS\nsuccessor_state_cpus=4\ncomponent_probe_store=%s\ncomponent_probe_store_resource=%s\ncomponent_probe_store_identity=%s\ncomponent_probe_store_bytes=%s\n' \
 		"$component_probe_store" "$component_probe_store_resource" \
 		"$component_probe_store_identity" "$component_probe_store_bytes"
+	printf 'successor_idle_entry=PASS\nsuccessor_idle_cpus=4\n'
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"

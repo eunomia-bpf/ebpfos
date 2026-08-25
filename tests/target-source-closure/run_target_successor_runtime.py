@@ -52,6 +52,8 @@ def main() -> int:
             is not True or
             manifest.get("component_probe_runs_successor_state_store")
             is not True or
+            manifest.get("component_probe_enters_compiled_cpu_idle")
+            is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -119,6 +121,15 @@ def main() -> int:
         directory / "boot-task-mm-state.json")
     component_probe = target_source_closure.load_canonical(
         directory / "component-probe-lineage.json")
+    runtime_symbol_by_name = {
+        value["name"]: value for value in runtime_symbols if value.get("name")
+    }
+    idle_lineage = component_probe.get("idle_component_lineage")
+    expected_idle_names = ["arch_cpu_idle_prepare", "cpuhp_online_idle"]
+    idle_call_steps = [
+        value for value in component_probe.get("steps", [])
+        if value.get("target_symbol") in expected_idle_names
+    ]
     base = manifest["inputs"]["virtual_base"]
     if (component_probe != manifest["inputs"].get("component_probe_lineage") or
             component_probe.get("source_symbol") != "cpu_startup_entry" or
@@ -128,7 +139,12 @@ def main() -> int:
             component_probe.get("portal_index", -1) < 0 or
             component_probe.get("portal_abi") !=
             target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64 or
-            component_probe.get("store_step") != component_probe.get("fuel") or
+            component_probe.get("portal_count") != 2 or
+            component_probe.get("idle_portal_index", -1) < 0 or
+            component_probe.get("idle_portal_abi") !=
+            target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64 or
+            component_probe.get("store_step", 0) >=
+            component_probe.get("fuel", 0) or
             component_probe.get("store_bytes") not in {1, 2, 4, 8} or
             component_probe.get("store_or_mask", 0) <= 0 or
             component_probe.get("store_address", 0) <= 0 or
@@ -139,9 +155,23 @@ def main() -> int:
             len(component_probe.get("steps", [])) !=
             component_probe.get("fuel") or
             component_probe["steps"][-1].get("transition") !=
-            "successor-state-store" or
+            "verified-koperation-portal" or
             sum(value.get("transition") == "verified-koperation-portal"
-                for value in component_probe["steps"]) != 1):
+                for value in component_probe["steps"]) != 2 or
+            not isinstance(idle_lineage, list) or
+            [value.get("name") for value in idle_lineage] !=
+            expected_idle_names or len(idle_call_steps) != 2 or
+            any(runtime_symbol_by_name.get(name, {}).get("id") !=
+                idle_lineage[index].get("identity") or
+                runtime_symbol_by_name.get(name, {}).get("virtual_address") !=
+                idle_lineage[index].get("virtual_address") or
+                runtime_symbol_by_name.get(name, {}).get("implementation") !=
+                "canonical-bpf" or
+                idle_call_steps[index].get("target_identity") !=
+                idle_lineage[index].get("identity") or
+                idle_call_steps[index].get("step") !=
+                idle_lineage[index].get("call_step")
+                for index, name in enumerate(expected_idle_names))):
         raise ValueError("successor generated component KOperation probe differs")
     store_resource_index = component_probe["store_resource_index"]
     if (store_resource_index >= len(resources) or
@@ -328,6 +358,12 @@ def main() -> int:
                 component_probe["portal_abi"] or
                 value.get("component_probe_descriptor_identity") !=
                 component_probe["descriptor_identity"] or
+                value.get("component_probe_idle_portal_index") !=
+                component_probe["idle_portal_index"] or
+                value.get("component_probe_idle_portal_abi") !=
+                component_probe["idle_portal_abi"] or
+                value.get("component_probe_idle_descriptor_identity") !=
+                component_probe["idle_descriptor_identity"] or
                 value.get("component_probe_store_address") !=
                 component_probe["store_address"] or
                 value.get("component_probe_store_resource_index") !=
@@ -663,6 +699,10 @@ def main() -> int:
              component_probe["portal_index"]),
             ("component_probe_descriptor_pointer",
              component_probe["descriptor_identity_low"]),
+            ("component_probe_idle_portal_pointer",
+             component_probe["idle_portal_index"]),
+            ("component_probe_idle_descriptor_pointer",
+             component_probe["idle_descriptor_identity_low"]),
             ("component_probe_store_address_pointer",
              component_probe["store_address"]),
             ("component_probe_store_resource_pointer",
@@ -683,6 +723,17 @@ def main() -> int:
             portal_value[4] != component_probe["portal_abi"] or
             portal_value[5] != 0):
         raise ValueError("successor component probe portal ABI differs")
+    idle_portal_offset = (authoritative_entries["portal_table"] - base +
+                          component_probe["idle_portal_index"] * 32)
+    idle_portal_value = struct.unpack_from(
+        "<QQIIII", authoritative, idle_portal_offset)
+    if (idle_portal_value[1] !=
+            component_probe["idle_descriptor_identity_low"] or
+            idle_portal_value[2] != component_probe["idle_portal_index"] or
+            idle_portal_value[3] != 1 or
+            idle_portal_value[4] != component_probe["idle_portal_abi"] or
+            idle_portal_value[5] != 0):
+        raise ValueError("successor component idle portal ABI differs")
     runtime_path = directory / "successor-executor-probe.bin"
     runtime_artifact = manifest["artifacts"][runtime_path.name]
     if runtime_artifact["sha256"] != source_component.sha256_file(runtime_path):
@@ -865,12 +916,15 @@ int main(int argc, char **argv)
           "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION "
           "component_probe_fuel=%d component_probe_portal=%d "
           "component_probe_portal_abi=%d "
+          "component_probe_idle_portal=%d component_probe_idle_portal_abi=%d "
           "component_probe_descriptor=%s component_probe_store=%x "
           "component_probe_store_resource=%s component_probe_store_bytes=%d "
           "native_fallback=0" % (
               len(translated), pages, component_probe["fuel"],
               component_probe["portal_index"],
               component_probe["portal_abi"],
+              component_probe["idle_portal_index"],
+              component_probe["idle_portal_abi"],
               component_probe["descriptor_identity"],
               component_probe["store_address"],
               component_probe["store_resource_identity"],
