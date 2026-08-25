@@ -194,6 +194,9 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             is not True or
             manifest.get("component_probe_runs_successor_reverification")
             is not True or
+            manifest.get("component_probe_runs_generated_verified_koperation")
+            is not True or
+            manifest.get("component_probe_switches_successor_gs") is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -224,6 +227,18 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     cpu_roots = sorted(
         (value for value in roots if value.get("kind") == "cpu-context"),
         key=lambda value: value["cpu"])
+    component_probe = target_source_closure.load_canonical(
+        runtime / "component-probe-lineage.json")
+    if (component_probe != manifest.get("inputs", {}).get(
+            "component_probe_lineage") or
+            component_probe.get("source_symbol") != "cpu_startup_entry" or
+            component_probe.get("provider_kind") !=
+            "verified-koperation-leaf" or
+            component_probe.get("fuel", 0) < 2 or
+            component_probe.get("portal_index", -1) < 0 or
+            component_probe.get("donor_resource") is not False or
+            component_probe.get("native_fallback") != 0):
+        fail("successor donor contract lacks generated component probe lineage")
     if (len(cpu_roots) != 4 or [value["cpu"] for value in cpu_roots] !=
             list(range(4)) or any(value.get("published") is not False or
                                   value.get("native_fallback") != 0 or
@@ -237,6 +252,15 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                                   entries["tss_selector"] or
                                   value.get("component_probe") !=
                                   entries["component_probe"] or
+                                  value.get("component_probe_lineage_id") !=
+                                  component_probe["id"] or
+                                  value.get("component_probe_fuel") !=
+                                  component_probe["fuel"] or
+                                  value.get("component_probe_portal_index") !=
+                                  component_probe["portal_index"] or
+                                  value.get(
+                                      "component_probe_descriptor_identity") !=
+                                  component_probe["descriptor_identity"] or
                                   value.get("descriptor_lineage_id") !=
                                   entries["cpu_descriptor_lineage"]
                                   for value in cpu_roots)):
@@ -296,6 +320,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
         header += f"#define EBPFOS_SUCCESSOR_{name.upper()} 0x{entries[name]:016x}ULL\n"
     header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE "
                f"0x{entries['component_probe']:016x}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_FUEL "
+               f"{component_probe['fuel']}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL "
+               f"{component_probe['portal_index']}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_APIC_TIMER_TARGET "
                f"0x{apic_roots[0]['target']:016x}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_UART_PIO_TARGET "
@@ -381,6 +409,9 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "runtime_manifest_sha256":
                     source_component.sha256_file(manifest_path),
                 "runtime_image_sha256": image_digest,
+                "component_probe_lineage_id": component_probe["id"],
+                "component_probe_descriptor_identity":
+                    component_probe["descriptor_identity"],
             },
             "counts": {
                 "image_bytes": runtime_image.stat().st_size,
@@ -390,6 +421,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                     manifest["counts"]["cpu_descriptor_roots"],
                 "component_probe_roots":
                     manifest["counts"]["component_probe_roots"],
+                "component_probe_fuel": component_probe["fuel"],
                 "boot_task_roots": manifest["counts"]["boot_task_roots"],
                 "boot_mm_roots": manifest["counts"]["boot_mm_roots"],
                 "publication_roots": transaction_counts["roots"],
@@ -424,6 +456,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "root_publication_transaction_successor_storage": True,
             "handoff_bridge_descriptor_bound": True,
             "handoff_bridge_preflight_required": True,
+            "component_probe_verified_koperation_required": True,
+            "component_probe_successor_gs_required": True,
             "publication_ready": False,
             "execution_ready": False,
         }

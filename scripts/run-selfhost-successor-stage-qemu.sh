@@ -104,6 +104,30 @@ if value != 1 or manifest.get("counts", {}).get("handoff_alias_mappings") != 1 o
     raise SystemExit("invalid successor generated handoff bridge")
 print(value)
 ' "$RUNTIME_MANIFEST")
+component_probe_fuel=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get("fuel")
+if not isinstance(value, int) or value < 2:
+    raise SystemExit("invalid generated component probe fuel")
+print(value)
+' "$RUNTIME_MANIFEST")
+component_probe_portal=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get("portal_index")
+if not isinstance(value, int) or value < 0:
+    raise SystemExit("invalid generated component probe portal")
+print(value)
+' "$RUNTIME_MANIFEST")
+component_probe_descriptor=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get("descriptor_identity")
+if not isinstance(value, str) or not value.startswith("sha256:") or len(value) != 71:
+    raise SystemExit("invalid generated component probe descriptor")
+print(value)
+' "$RUNTIME_MANIFEST")
 mkdir -p "$RESULT_DIR"
 cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
 cp "$RUNTIME_MANIFEST" "$RESULT_DIR/runtime-image.manifest.json"
@@ -114,7 +138,7 @@ cp "$CONTRACT/root-publication-transaction.bin" \
 for artifact in percpu-instances.ndjson machine-root-table.ndjson \
 	verifier-jobs.ndjson runtime-entry-points.json allocator-state.json \
 	cpu-descriptor-lineage.json process-layout-lineage.json \
-	boot-task-mm-state.json; do
+	boot-task-mm-state.json component-probe-lineage.json; do
 	test -s "$RUNTIME/$artifact"
 	cp "$RUNTIME/$artifact" "$RESULT_DIR/$artifact"
 done
@@ -131,6 +155,8 @@ grep -F "allocator_pages=$allocator_pages allocator_ownership=PASS " \
 grep -F "publication_state=EMPTY_SUCCESSOR_OWNED " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "handoff_bridge=GENERATED_RX_ALIAS root_publication=NOT_PERFORMED " \
+	"$RESULT_DIR/runtime-probe.log"
+grep -F "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal " \
 	"$RESULT_DIR/runtime-probe.log"
 set +e
 timeout 120 qemu-system-x86_64 \
@@ -160,6 +186,8 @@ grep -F 'successor_root_roundtrip=PASS successor_root_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
 grep -F 'successor_reverification=PASS successor_reverified_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
+grep -F "successor_koperation_probe=PASS successor_koperation_cpus=4 component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal " \
+	"$RESULT_DIR/stdout.log"
 grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
 {
@@ -183,5 +211,8 @@ grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
 	printf 'handoff_bridge_roots=%s\n' "$handoff_bridge_roots"
 	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
+	printf 'successor_koperation_probe=PASS\nsuccessor_koperation_cpus=4\ncomponent_probe_fuel=%s\ncomponent_probe_portal=%s\ncomponent_probe_descriptor=%s\n' \
+		"$component_probe_fuel" "$component_probe_portal" \
+		"$component_probe_descriptor"
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"

@@ -44,6 +44,9 @@ def main() -> int:
             is not True or
             manifest.get("component_probe_runs_successor_reverification")
             is not True or
+            manifest.get("component_probe_runs_generated_verified_koperation")
+            is not True or
+            manifest.get("component_probe_switches_successor_gs") is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -63,6 +66,7 @@ def main() -> int:
                  "compiled-idt-lineage.json", "page-mappings.ndjson",
                  "cpu-descriptor-lineage.json",
                  "process-layout-lineage.json", "boot-task-mm-state.json",
+                 "component-probe-lineage.json",
                  "machine-root-table.ndjson", "verifier-jobs.ndjson",
                  "percpu-instances.ndjson", "runtime-symbols.ndjson",
                  "applied-relocations.ndjson", "allocator-state.json"):
@@ -108,7 +112,22 @@ def main() -> int:
         directory / "process-layout-lineage.json")
     boot_state = target_source_closure.load_canonical(
         directory / "boot-task-mm-state.json")
+    component_probe = target_source_closure.load_canonical(
+        directory / "component-probe-lineage.json")
     base = manifest["inputs"]["virtual_base"]
+    if (component_probe != manifest["inputs"].get("component_probe_lineage") or
+            component_probe.get("source_symbol") != "cpu_startup_entry" or
+            component_probe.get("provider_kind") !=
+            "verified-koperation-leaf" or
+            component_probe.get("fuel", 0) < 2 or
+            component_probe.get("portal_index", -1) < 0 or
+            component_probe.get("donor_resource") is not False or
+            component_probe.get("native_fallback") != 0 or
+            len(component_probe.get("steps", [])) !=
+            component_probe.get("fuel") or
+            component_probe["steps"][-1].get("transition") !=
+            "verified-koperation-portal"):
+        raise ValueError("successor generated component KOperation probe differs")
     idt_offset = authoritative_entries["idt"] - base
     if len(vector_roots) != 256 or idt_offset < 0 or \
             4096 > len(authoritative) - idt_offset:
@@ -266,6 +285,13 @@ def main() -> int:
                 value["cr3"] != authoritative_entries["cr3"] or
                 value["component_probe"] !=
                 authoritative_entries["component_probe"] or
+                value.get("component_probe_lineage_id") !=
+                component_probe["id"] or
+                value.get("component_probe_fuel") != component_probe["fuel"] or
+                value.get("component_probe_portal_index") !=
+                component_probe["portal_index"] or
+                value.get("component_probe_descriptor_identity") !=
+                component_probe["descriptor_identity"] or
                 value["executor_context"] !=
                 authoritative_entries["executor_contexts"][value["cpu"]] or
                 value["executor_stack"] !=
@@ -585,6 +611,15 @@ def main() -> int:
         offset = authoritative_entries[pointer_name] - base
         if struct.unpack_from("<Q", authoritative, offset)[0] != expected:
             raise ValueError("successor verifier bootstrap pointer differs")
+    for pointer_name, expected in (
+            ("component_probe_fuel_pointer", component_probe["fuel"]),
+            ("component_probe_portal_pointer",
+             component_probe["portal_index"]),
+            ("component_probe_descriptor_pointer",
+             component_probe["descriptor_identity_low"])):
+        offset = authoritative_entries[pointer_name] - base
+        if struct.unpack_from("<Q", authoritative, offset)[0] != expected:
+            raise ValueError("successor component probe parameter differs")
     runtime_path = directory / "successor-executor-probe.bin"
     runtime_artifact = manifest["artifacts"][runtime_path.name]
     if runtime_artifact["sha256"] != source_component.sha256_file(runtime_path):
@@ -634,6 +669,8 @@ struct context {{
     u64 percpu_template_start, percpu_instance_start, percpu_bytes,
         percpu_delta;
     u64 gdt_address, tss_address, gdt_limit, tss_selector;
+    u64 executed_steps, portal_invocations, last_portal,
+        last_portal_identity_low;
     struct call_frame calls[16];
 }};
 struct invocation {{ u64 arguments[5], value; }};
@@ -758,8 +795,12 @@ int main(int argc, char **argv)
           "allocator_pages=%d allocator_ownership=PASS "
           "publication_state=EMPTY_SUCCESSOR_OWNED "
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
-          "canonical_component_probe=GENERATED_REVERIFY_THEN_BOUNDED_FUEL_1 "
-          "native_fallback=0" % (len(translated), pages))
+          "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION "
+          "component_probe_fuel=%d component_probe_portal=%d "
+          "component_probe_descriptor=%s native_fallback=0" % (
+              len(translated), pages, component_probe["fuel"],
+              component_probe["portal_index"],
+              component_probe["descriptor_identity"]))
     return 0
 
 

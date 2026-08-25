@@ -120,10 +120,15 @@ static int emit_success_marker(
 		"successor_cr3_roundtrip=PASS successor_cr3_cpus=%u "
 		"successor_root_roundtrip=PASS successor_root_cpus=%u "
 		"successor_reverification=PASS successor_reverified_cpus=%u "
+		"successor_koperation_probe=PASS successor_koperation_cpus=%u "
+		"component_probe_fuel=%llu component_probe_portal=%llu "
 		"successor_component_probe=PASS successor_component_cpus=%u "
 		"root_publication=NOT_PERFORMED execution_ready=0\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
 		preflight->root_register_cpus, preflight->reverified_cpus,
+		preflight->koperation_cpus,
+		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_FUEL,
+		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL,
 		preflight->component_cpus);
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
@@ -374,15 +379,18 @@ int main(void)
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.reverified_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
+	    preflight_request.koperation_cpus !=
+		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.component_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS) {
 		fprintf(stderr,
-			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u reverified_cpus=%u component_cpus=%u published=%u\n",
+			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u reverified_cpus=%u koperation_cpus=%u component_cpus=%u published=%u\n",
 			errno, preflight_request.preflighted,
 			preflight_request.observed_cpus,
 			preflight_request.cr3_switched_cpus,
 			preflight_request.root_register_cpus,
 			preflight_request.reverified_cpus,
+			preflight_request.koperation_cpus,
 			preflight_request.component_cpus,
 			preflight_request.published);
 		return 7;

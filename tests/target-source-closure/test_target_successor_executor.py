@@ -160,7 +160,11 @@ def main() -> int:
     assert "__ebpfos_successor_cpu_root_entry" in source
     assert "__ebpfos_successor_cpu_bootstrap" in source
     assert "__ebpfos_successor_cpu_component_probe" in source
-    assert "COMPONENT_PROBE_FUEL = 1" in source
+    assert "__ebpfos_successor_component_probe_fuel" in source
+    assert "__ebpfos_successor_component_probe_portal" in source
+    assert "ctx->portal_invocations != 1" in source
+    assert "write_gs_base(ctx->percpu_delta);" in source
+    assert "write_gs_base(donor_gs);" in source
     assert "static int successor_reverify" in source
     assert "status = successor_reverify(ctx);" in source
     assert "__ebpfos_successor_handoff_preflight" in source

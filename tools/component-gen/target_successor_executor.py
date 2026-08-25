@@ -167,7 +167,6 @@ enum {{ OK = 0, FINISHED = 1, BAD_ARGUMENT = -1, BAD_EXEC = -2,
 enum {{ PORTAL_BPF_TO_NATIVE = 1, PORTAL_NATIVE_TO_BPF = 2 }};
 enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
         MAX_EXECUTOR_STEPS = {max_steps},
-        COMPONENT_PROBE_FUEL = 1,
         PERCPU_LDDW_SRC = {target_successor_verifier.PERCPU_LDDW_SRC_REG} }};
 
 struct ebpfos_successor_resource {{
@@ -215,6 +214,10 @@ struct ebpfos_successor_context {{
     u64 tss_address;
     u64 gdt_limit;
     u64 tss_selector;
+    u64 executed_steps;
+    u64 portal_invocations;
+    u64 last_portal;
+    u64 last_portal_identity_low;
     struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
 }};
 
@@ -391,6 +394,9 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
         native_executable(ctx, portal->target)) return BAD_PORTAL;
     invoke = (native_portal_fn)(unsigned long)portal->target;
     r[0] = invoke(r[1], r[2], r[3], r[4], r[5]);
+    ++ctx->portal_invocations;
+    ctx->last_portal = index;
+    ctx->last_portal_identity_low = portal->descriptor_identity_low;
     return OK;
 }}
 
@@ -446,6 +452,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
         if (dst > 10 || src > 15 || (dst == 10 && writes_register(code))) {{
             status = BAD_OPCODE; goto done;
         }}
+        ++ctx->executed_steps;
 #define FAIL(error) do {{ status = (error); goto done; }} while (0)
         switch (code) {{
 {emitted}
@@ -478,6 +485,12 @@ __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_verifier_jobs;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_verifier_job_count;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_component_probe_fuel;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_component_probe_portal;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_component_probe_descriptor_identity_low;
 
 __asm__(
 ".pushsection .text.successor.root,\\042ax\\042,@progbits\\n"
@@ -660,11 +673,26 @@ static int successor_reverify(struct ebpfos_successor_context *ctx)
     return OK;
 }}
 
+static u64 read_gs_base(void)
+{{
+    u32 low, high;
+    __asm__ volatile("rdmsr" : "=a"(low), "=d"(high) : "c"(0xc0000101U));
+    return (u64)low | (u64)high << 32;
+}}
+
+static void write_gs_base(u64 value)
+{{
+    u32 low = (u32)value, high = (u32)(value >> 32);
+    __asm__ volatile("wrmsr" : : "c"(0xc0000101U), "a"(low), "d"(high)
+                     : "memory");
+}}
+
 __attribute__((section(".text.successor.executor"), used))
 int __ebpfos_successor_cpu_component_probe(u64 cpu)
 {{
     struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
     struct ebpfos_successor_context *ctx;
+    u64 donor_gs;
     int status;
     if (cpu >= 4) return BAD_ARGUMENT;
     ctx = (struct ebpfos_successor_context *)(unsigned long)
@@ -672,8 +700,27 @@ int __ebpfos_successor_cpu_component_probe(u64 cpu)
     if (!ctx || ctx->active || ctx->depth) return BAD_ARGUMENT;
     status = successor_reverify(ctx);
     if (status) return status;
-    ctx->fuel = COMPONENT_PROBE_FUEL;
-    return run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0);
+    if (!__ebpfos_successor_component_probe_fuel ||
+        __ebpfos_successor_component_probe_fuel > MAX_EXECUTOR_STEPS ||
+        __ebpfos_successor_component_probe_portal >= ctx->portal_count)
+        return BAD_ARGUMENT;
+    ctx->executed_steps = 0;
+    ctx->portal_invocations = 0;
+    ctx->last_portal = (u64)-1;
+    ctx->last_portal_identity_low = 0;
+    donor_gs = read_gs_base();
+    write_gs_base(ctx->percpu_delta);
+    ctx->fuel = __ebpfos_successor_component_probe_fuel;
+    status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0);
+    write_gs_base(donor_gs);
+    if (status != OUT_OF_FUEL ||
+        ctx->executed_steps != __ebpfos_successor_component_probe_fuel ||
+        ctx->portal_invocations != 1 ||
+        ctx->last_portal != __ebpfos_successor_component_probe_portal ||
+        ctx->last_portal_identity_low !=
+            __ebpfos_successor_component_probe_descriptor_identity_low)
+        return BAD_EXEC;
+    return OUT_OF_FUEL;
 }}
 
 __attribute__((section(".text.successor.executor"), used))

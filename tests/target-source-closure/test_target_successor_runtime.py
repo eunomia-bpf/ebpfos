@@ -139,6 +139,27 @@ def main() -> int:
     limit, sequence_identity = RUNTIME.compiled_gdt_limit(
         startup, {"virtual_offset": 0, "bytes": len(startup)})
     assert limit == 127 and sequence_identity.startswith("sha256:")
+    prefix = bytearray(80)
+    prefix[0:8] = bytes((0xbf, 0x16, 0, 0, 0, 0, 0, 0))
+    prefix[8:24] = bytes((0x18, 0xe1, 0, 0, 0, 0, 0, 0,
+                          0, 0, 0, 0, 0, 0, 0, 0))
+    prefix[24:32] = bytes((0x85, 0x10, 0, 0, 4, 0, 0, 0))
+    prefix[64:72] = bytes((0x85, 0xf0, 0, 0, 7, 0, 0, 0))
+    identity = "sha256:" + "12" * 32
+    probe = RUNTIME.component_probe_prefix(
+        prefix, base,
+        {"id": "component", "name": "cpu_startup_entry",
+         "virtual_address": base}, 64, 16, [{
+             "id": "portal", "index": 7, "portal_offset": 0,
+             "direction": "bpf-to-native",
+             "provider_kind": "verified-koperation-leaf",
+             "descriptor_identities": [identity], "native_fallback": 0,
+         }])
+    assert probe["fuel"] == 4 and probe["portal_index"] == 7
+    assert probe["descriptor_identity"] == identity
+    assert [value["transition"] for value in probe["steps"]] == [
+        "linear", "lddw-continuation", "canonical-bpf-call",
+        "verified-koperation-portal"]
 
     def table_value(physical: int, index: int) -> int:
         offset = physical - cr3 + index * 8
@@ -185,6 +206,7 @@ def main() -> int:
         raise AssertionError("overflowing PC32 relocation was admitted")
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
           "compiled_idt_primitives=PASS dwarf_nested_layout=PASS "
+          "generated_component_koperation_probe=PASS "
           "cr3_page_tables=PASS "
           "wx_resources=PASS native_fallback=0")
     return 0
