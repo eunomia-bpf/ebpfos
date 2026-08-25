@@ -36,9 +36,9 @@ koperation_executor=$(sed -n 's/.*"koperation_executor":"\([^"]*\)".*/\1/p' "$LI
 test "$koperation_executor" = GENERATED_PRESENT
 runtime_root_expected=${TARGET_TINY_EXPECT_RUNTIME_ROOT:-0}
 if [ "$runtime_root_expected" = 1 ]; then
-	role_closure=MEASURED_MINIMAL_POC
-	handoff=FULL_MEASURED_ROOT_SET_PERFORMED
-	donor_references=ZERO_MEASURED_WORKLOAD
+	role_closure=PRODUCT_MVP_OPEN
+	handoff=MINIMAL_ROOT_SET_PLUS_IRQ_PORTAL_PERFORMED
+	donor_references=NONZERO_UNCLOSED_ROLES
 else
 	role_closure=NOT_CLAIMED
 	handoff=NOT_PERFORMED
@@ -81,14 +81,14 @@ if [ "$code" -ne 0 ] ||
 	{ [ "$runtime_root_expected" = 0 ] &&
 	  ! grep -Fq 'EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED' "$RESULT_DIR/stdout.log"; } ||
 	{ [ "$runtime_root_expected" = 1 ] &&
-	  ! grep -Fq "role_closure=$role_closure roles_closed=1 handoff=$handoff" \
+	  ! grep -Fq "role_closure=$role_closure roles_closed=0 handoff=$handoff" \
 	    "$RESULT_DIR/stdout.log"; } ||
 	{ [ "${TARGET_TINY_EXPECT_SOURCE:-0}" = 1 ] &&
 	  ! grep -Fq 'EBPFOS_TARGET_SOURCE_RUNTIME_PASS' "$RESULT_DIR/stdout.log"; } ||
 	{ [ "$runtime_root_expected" = 1 ] &&
 	  ! grep -Fq 'EBPFOS_TARGET_SYSCALL_ROOT_PASS' "$RESULT_DIR/stdout.log"; } ||
 	{ [ "$runtime_root_expected" = 1 ] &&
-	  ! grep -Fq 'donor_references=ZERO_MEASURED_WORKLOAD roles_closed=1 remaining_roots=none' \
+	  ! grep -Fq 'donor_references=NONZERO_UNCLOSED_ROLES roles_closed=0 remaining_roots=' \
 	    "$RESULT_DIR/stdout.log"; } ||
 	{ [ "$runtime_root_expected" = 1 ] &&
 	  ! tr -d '\r' <"$RESULT_DIR/stdout.log" | grep -qx 'A'; } ||

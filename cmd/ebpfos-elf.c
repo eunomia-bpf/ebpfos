@@ -249,6 +249,13 @@ static int patch_relocations(const void *data, size_t size,
 	unsigned int i;
 	unsigned int map_patched = 0;
 	unsigned int kfunc_patched = 0;
+	uint64_t kfunc_seen = 0;
+	uint64_t kfunc_required;
+
+	if (opts->kfunc_count > 64)
+		return -1;
+	kfunc_required = opts->kfunc_count == 64 ? UINT64_MAX :
+		((1ULL << opts->kfunc_count) - 1);
 
 	for (i = 0; i < header->e_shnum; i++) {
 		const Elf64_Shdr *relocations = &sections[i];
@@ -376,13 +383,15 @@ static int patch_relocations(const void *data, size_t size,
 				instructions[instruction_index].imm =
 					opts->kfuncs[kfunc_index].btf_id;
 				kfunc_patched++;
+				kfunc_seen |= 1ULL << kfunc_index;
 			} else {
 				return -1;
 			}
 		}
 	}
 	return (opts->map_symbol ? !map_patched : map_patched) ||
-	       (opts->kfunc_count ? kfunc_patched != opts->kfunc_count :
+	       (opts->kfunc_count ? !kfunc_patched ||
+				      kfunc_seen != kfunc_required :
 				     kfunc_patched) ? -1 : 0;
 }
 

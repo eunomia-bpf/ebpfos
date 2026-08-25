@@ -125,7 +125,8 @@ def definition(path: pathlib.Path, operation_path: pathlib.Path) -> dict[str, An
                 (family == "descriptor-table-register" and selector != "idtr") or
                 (family == "model-specific-register" and selector not in {
                     "lstar", "x2apic-lvtt", "x2apic-tmcct",
-                    "x2apic-tmict", "x2apic-icr-self"}) or
+                    "x2apic-tmict", "x2apic-icr-self",
+                    "x2apic-icr-allbutself"}) or
                 declared["input_register"] not in range(6, 10) or
                 declared["output_register"] != 0):
             raise HardwareRootError("hardware operation is outside the generated backend")
@@ -173,7 +174,7 @@ def payload(role: dict[str, Any]) -> int:
     selectors = {"cr3": 3, "cr4": 4, "lstar": 1, "idtr": 1,
                  "x2apic-lvtt": 2, "x2apic-tmict": 3,
                  "x2apic-tmcct": 4, "x2apic-icr-self": 5,
-                 "x2apic-eoi": 6}
+                 "x2apic-eoi": 6, "x2apic-icr-allbutself": 7}
     actions = {"reload": 1, "observe": 2, "install": 3}
     return (forms[operation["register_family"]] |
             operation["input_register"] << 4 |

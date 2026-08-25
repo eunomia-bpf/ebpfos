@@ -326,7 +326,9 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         if method["action"] in {"emit-device-byte", "install-device-root",
                                 "rollback-device-root"}
     ]
-    if (len(irq["vectors"]) != 1 or irq_install_method is None or
+    irq_domain = irq["vector_domain"]
+    irq_probe_ids = {probe["id"] for probe in irq["probe_vectors"]}
+    if (irq_install_method is None or
             irq_rearm_method is None or irq_rollback_method is None or
             hardware_by_id.get("irq.idt-observer", {}).get("slot_id") !=
             irq_install_method.get("observer_slot_id") or
@@ -334,9 +336,9 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             irq_install_method.get("installer_slot_id") or
             irq_install_method.get("handler_slot_id") !=
             f"0x{irq_slot_id:016x}" or
-            irq_install_method.get("vector") != irq["vectors"][0]["id"] or
-            irq_install_method.get("gate_dpl") !=
-            irq["vectors"][0]["gate_dpl"] or
+            irq_install_method.get("vector") not in irq_probe_ids or
+            hardware_by_id.get("irq.portal-broadcast", {}).get("slot_id") !=
+            irq_install_method.get("portal_broadcast_slot_id") or
             hardware_by_id.get("irq.apic-observer", {}).get("slot_id") !=
             irq_install_method.get("routing_observer_slot_id") or
             hardware_by_id.get("irq.apic", {}).get("slot_id") !=
@@ -427,7 +429,8 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             "interface_sha256": irq_interface_sha,
             "entry_descriptor_sha256":
                 "sha256:" + irq_entry_descriptor_sha256,
-            "vectors": irq["vectors"],
+            "probe_vectors": irq["probe_vectors"],
+            "vector_domain": irq_domain,
             "variants": [
                 {"label": "A", "profile": "forward-v1",
                  "object": "irq-root-a.bpf.o", "object_sha256": irq_sha_a},
@@ -617,7 +620,7 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
         ))
         (stage / "syscall-root.generated.h").write_text(syscall_header,
                                                          encoding="ascii")
-        irq_vector = irq["vectors"][0]
+        irq_vector = irq_install_method["vector"]
         irq_header = "\n".join((
             "/* Deterministically generated IRQ-root bindings. */",
             "#ifndef EBPFOS_TARGET_IRQ_ROOT_GENERATED_H",
@@ -625,8 +628,13 @@ def build(package_a: pathlib.Path, package_b: pathlib.Path,
             f'#define EBPFOS_TARGET_IRQ_ROOT_COMPONENT "{irq["component_id"]}"',
             f'#define EBPFOS_TARGET_IRQ_ROOT_SECTION "{irq["interface"]["section"]}"',
             f"#define EBPFOS_TARGET_IRQ_ROOT_SLOT_ID 0x{irq_slot_id:016x}ULL",
-            f"#define EBPFOS_TARGET_IRQ_VECTOR {irq_vector['id']}U",
-            f"#define EBPFOS_TARGET_IRQ_GATE_DPL {irq_vector['gate_dpl']}U",
+            f"#define EBPFOS_TARGET_IRQ_VECTOR {irq_vector}U",
+            f"#define EBPFOS_TARGET_IRQ_GATE_DPL {irq_domain['gate_dpl']}U",
+            f"#define EBPFOS_TARGET_IRQ_PORTAL_VECTOR {irq['portal']['vector']}U",
+            f"#define EBPFOS_TARGET_IRQ_PORTAL_BROADCAST_OPERAND {irq['portal']['broadcast_operand']}ULL",
+            f"#define EBPFOS_TARGET_IRQ_VECTOR_FIRST {irq_domain['first']}U",
+            f"#define EBPFOS_TARGET_IRQ_VECTOR_LAST {irq_domain['last']}U",
+            f"#define EBPFOS_TARGET_IRQ_VECTOR_COUNT {irq_domain['last'] - irq_domain['first'] + 1}U",
             f"#define EBPFOS_TARGET_IRQ_ROUTING_OLD {irq_install_method['routing_old']}ULL",
             f"#define EBPFOS_TARGET_IRQ_ROUTING_TARGET {irq_install_method['routing_target']}ULL",
             f"#define EBPFOS_TARGET_IRQ_PULSE_RESTING {irq_install_method['pulse_resting']}ULL",

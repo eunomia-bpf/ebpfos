@@ -18,7 +18,7 @@ if [ -x /bin/ebpfos-target-source-test ]; then
 	fi
 fi
 if [ "${runtime_root_handoff:-0}" = 1 ]; then
-	echo "EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=MEASURED_MINIMAL_POC roles_closed=1 handoff=FULL_MEASURED_ROOT_SET_PERFORMED"
+	echo "EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=PRODUCT_MVP_OPEN roles_closed=0 handoff=MINIMAL_ROOT_SET_PLUS_IRQ_PORTAL_PERFORMED"
 else
 	echo "EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED"
 fi

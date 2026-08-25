@@ -63,8 +63,9 @@ def definition(path: pathlib.Path) -> dict:
                     method["target_epoch"] <= 0:
                 raise SyscallRootError("invalid constant syscall method")
         if method["action"] == "install-irq-root":
-            expected |= {"gate_dpl", "handler_slot_id", "installer_slot_id",
-                         "observer_slot_id", "pulse_armed",
+            expected |= {"handler_slot_id", "installer_slot_id",
+                         "observer_slot_id", "portal_broadcast_slot_id",
+                         "pulse_armed",
                          "pulse_installer_slot_id", "pulse_observer_slot_id",
                          "pulse_resting", "routing_installer_slot_id",
                          "routing_observer_slot_id", "routing_old",
@@ -75,11 +76,11 @@ def definition(path: pathlib.Path) -> dict:
                    for field in ("handler_slot_id", "installer_slot_id",
                                  "observer_slot_id", "pulse_installer_slot_id",
                                  "pulse_observer_slot_id",
+                                 "portal_broadcast_slot_id",
                                  "routing_installer_slot_id",
                                  "routing_observer_slot_id")) or \
                     not isinstance(method.get("vector"), int) or \
                     method["vector"] < 32 or method["vector"] > 255 or \
-                    method.get("gate_dpl") not in {0, 3} or \
                     any(not isinstance(method.get(field), int) or
                         method[field] < 0 or method[field] > 0xffffffffffffffff
                         for field in ("pulse_armed", "pulse_resting",
@@ -178,7 +179,7 @@ def assembly(value: dict, profile: str) -> bytes:
             method.get("mmu_reloader_slot_id",
                        method.get("handler_slot_id", 0)) if method else 0,
             method.get("vector", 0) if method else 0,
-            method.get("gate_dpl", 0) if method else 0,
+            method.get("portal_broadcast_slot_id", 0) if method else 0,
             method.get("routing_observer_slot_id", 0) if method else 0,
             method.get("routing_installer_slot_id", 0) if method else 0,
             method.get("routing_old", 0) if method else 0,

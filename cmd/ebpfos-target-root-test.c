@@ -508,6 +508,7 @@ int main(void)
 	char process_tag_a[17], process_tag_b[17];
 	char device_tag_a[17], device_tag_b[17];
 	uint64_t observer_slot, installer_slot, idt_observer_slot, idt_installer_slot;
+	uint64_t portal_broadcast_slot;
 	uint64_t routing_observer_slot, routing_installer_slot;
 	uint64_t pulse_observer_slot, pulse_installer_slot;
 	uint64_t mmu_observer_slot, mmu_reloader_slot;
@@ -587,6 +588,8 @@ int main(void)
 	    named_hardware_slot("irq.apic", &routing_installer_slot) ||
 	    named_hardware_slot("timer.clock-observer", &pulse_observer_slot) ||
 	    named_hardware_slot("timer.clock", &pulse_installer_slot) ||
+	    named_hardware_slot("irq.portal-broadcast",
+				&portal_broadcast_slot) ||
 	    named_hardware_slot("memory.vm-observer", &mmu_observer_slot) ||
 	    named_hardware_slot("memory.vm", &mmu_reloader_slot) ||
 	    !(mmu_observer_prog_id = named_hardware_prog_id(
@@ -604,6 +607,7 @@ int main(void)
 	irq_handoff.routing_installer_slot_id = routing_installer_slot;
 	irq_handoff.pulse_observer_slot_id = pulse_observer_slot;
 	irq_handoff.pulse_installer_slot_id = pulse_installer_slot;
+	irq_handoff.portal_broadcast_slot_id = portal_broadcast_slot;
 	root_fd = open(ROOT_DEVICE, O_RDWR | O_CLOEXEC);
 	if (root_fd < 0 ||
 	    submit_bundle(root_fd, EBPFOS_RUNTIME_ROOT_IOC_PUBLISH, 0, 1,
@@ -717,6 +721,7 @@ int main(void)
 	    irq_handoff.first_dispatch_prog_id != irq_a.info.id ||
 	    irq_handoff.last_dispatch_prog_id != irq_b.info.id ||
 	    irq_handoff.handler_slot_id != EBPFOS_TARGET_IRQ_ROOT_SLOT_ID ||
+	    irq_handoff.portal_broadcast_slot_id != portal_broadcast_slot ||
 	    irq_handoff.routing_observer_slot_id != routing_observer_slot ||
 	    irq_handoff.routing_installer_slot_id != routing_installer_slot ||
 	    irq_handoff.pulse_observer_slot_id != pulse_observer_slot ||
@@ -727,10 +732,18 @@ int main(void)
 	    irq_handoff.pulse_armed != EBPFOS_TARGET_IRQ_PULSE_ARMED ||
 	    irq_handoff.vector != EBPFOS_TARGET_IRQ_VECTOR ||
 	    irq_handoff.gate_dpl != EBPFOS_TARGET_IRQ_GATE_DPL ||
+	    irq_handoff.first_vector != EBPFOS_TARGET_IRQ_VECTOR_FIRST ||
+	    irq_handoff.last_vector != EBPFOS_TARGET_IRQ_VECTOR_LAST ||
+	    irq_handoff.vector_count != EBPFOS_TARGET_IRQ_VECTOR_COUNT ||
+	    irq_handoff.donor_external_gates ||
+	    irq_handoff.portal_vector != EBPFOS_TARGET_IRQ_PORTAL_VECTOR ||
+	    irq_handoff.portal_broadcasts != 3 ||
+	    irq_handoff.portal_dispatches != 9 ||
+	    irq_handoff.portal_generation != 3 || irq_handoff.portal_errors ||
 	    memcmp(irq_handoff.entry_descriptor_sha256,
 		   ebpfos_target_irq_entry_descriptor_digest,
 		   sizeof(irq_handoff.entry_descriptor_sha256)) ||
-	    irq_handoff.cpus_observed != 16 || irq_handoff.cpus_written != 8 ||
+	    irq_handoff.cpus_observed != 4 || irq_handoff.cpus_written != 8 ||
 	    irq_handoff.machine_cpus_observed != 28 ||
 	    irq_handoff.machine_cpus_written != 24) {
 		fprintf(stderr,
@@ -898,14 +911,19 @@ int main(void)
 	       "target_lstar=0x%llx idt_root_publication=PERFORMED "
 	       "old_idtr=0x%llx target_idtr=0x%llx idt_table_sha256=%s "
 	       "irq_entry_descriptor_sha256=%s irq_vector=%u irq_gate_dpl=%u "
+	       "irq_vector_domain=%u-%u irq_generated_gates=%u "
+	       "irq_donor_external_gates=%u "
 	       "irq_dispatches=%llu irq_dispatch_errors=%llu irq_pulse_rearms=%llu "
+	       "irq_portal_vector=%u irq_portal_broadcasts=%llu "
+	       "irq_portal_dispatches=%llu irq_portal_generation=%llu "
+	       "irq_portal_errors=%u irq_control_portal=GENERATED_VERIFIER_BOUND "
 	       "irq_epoch=1->2 generated_apic_timer_vector_traversal=PERFORMED "
 	       "measured_vector_donor_entry_observations_after_handoff=0 "
 	       "all_cpu_idtr_reads=%u all_cpu_idtr_writes=%u "
 	       "all_cpu_apic_reads=%u all_cpu_apic_writes=%u "
 	       "apic_timer_pulses=4+4 apic_eoi_koperation=PERFORMED "
 	       "donor_timer_resume_self_ipi=PERFORMED "
-	       "hardware_root_bases_switched=4 hardware_roots_closed=3 "
+	       "hardware_root_bases_switched=4 hardware_roots_closed=0 "
 	       "donor_handoff=SYSCALL_ROOT_PERFORMED "
 	       "syscall_root_ownership=PERFORMED syscall_role_closure=MINIMAL_CONTRACT "
 	       "donor_syscall_entry_observations_after_handoff=0 "
@@ -932,13 +950,14 @@ int main(void)
 	       "device_donor_entry_observations_after_handoff=0 "
 	       "device_rollback_abstract_state=EXACT_APPEND_ONLY_PREFIX_PRESERVED "
 	       "dma_requirement=NOT_REQUIRED_SELECTED_PIO_WORKLOAD dma_operations=%llu "
-	       "timer_irq_apic_role_closure=MEASURED_MINIMAL_WORKLOAD "
-	       "irq_handler_donor_refs=ZERO_MEASURED_TIMER_VECTOR "
-	       "unmeasured_irq_vectors=LINUX_DONOR_ACTIVE_OUTSIDE_MEASURED_WORKLOAD "
-	       "all_required_roots=syscall,timer-irq-apic,scheduler-process,mmu-address-space,console-device "
-	       "zero_donor_entry_observations=MEASURED_HANDOFF_WINDOW "
-	       "donor_references=ZERO_MEASURED_WORKLOAD roles_closed=1 "
-	       "remaining_roots=none "
+	       "timer_irq_apic_role_closure=OPEN_GENERATED_GATE_AND_PORTAL_SUBSTRATE "
+	       "irq_handler_donor_refs=NONZERO_UNCLOSED_VECTOR_SEMANTICS "
+	       "external_irq_gate_ownership=GENERATED_CANONICAL_BPF_ROOT "
+	       "unmeasured_irq_vector_traversals=NONZERO_DOMAIN "
+	       "minimal_roots_exercised=syscall,timer-irq-apic,scheduler-process,mmu-address-space,console-device "
+	       "zero_donor_entry_observations=MEASURED_TIMER_AND_PORTAL_VECTORS_ONLY "
+	       "donor_references=NONZERO_UNCLOSED_ROLES roles_closed=0 "
+	       "remaining_roots=multitask-scheduler-process,full-vm,vfs-filesystem,block-network-security-ipc,iommu-dma,virtio-driver-hal,recovery-verifier-jit-control "
 	       "application_continuity=FINITE_PROCESS_MMU_SYSCALL_APIC_TIMER_AND_UART_PIO_WORKLOAD "
 	       "native_fallback=0\n",
 	       EBPFOS_TARGET_SYSCALL_ROOT_COMPONENT,
@@ -965,9 +984,16 @@ int main(void)
 	       (unsigned long long)irq_handoff.old_idtr,
 	       (unsigned long long)irq_handoff.target_idtr, idt_table_sha,
 	       irq_entry_sha, irq_handoff.vector, irq_handoff.gate_dpl,
+	       irq_handoff.first_vector, irq_handoff.last_vector,
+	       irq_handoff.vector_count, irq_handoff.donor_external_gates,
 	       (unsigned long long)irq_handoff.dispatches,
 	       (unsigned long long)irq_handoff.dispatch_errors,
 	       (unsigned long long)irq_handoff.pulse_rearms,
+	       irq_handoff.portal_vector,
+	       (unsigned long long)irq_handoff.portal_broadcasts,
+	       (unsigned long long)irq_handoff.portal_dispatches,
+	       (unsigned long long)irq_handoff.portal_generation,
+	       irq_handoff.portal_errors,
 	       irq_handoff.cpus_observed, irq_handoff.cpus_written,
 	       irq_handoff.machine_cpus_observed,
 	       irq_handoff.machine_cpus_written,
