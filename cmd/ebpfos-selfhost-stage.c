@@ -75,6 +75,7 @@ static int append_sha256(char *line, size_t capacity, size_t *length,
 
 static int emit_success_marker(
 	const struct ebpfos_runtime_successor_stage *request,
+	const struct ebpfos_runtime_successor_preflight *preflight,
 	const unsigned char image_digest[EBPFOS_SHA256_SIZE],
 	const unsigned char publication_digest[EBPFOS_SHA256_SIZE])
 {
@@ -113,7 +114,9 @@ static int emit_success_marker(
 	written = snprintf(
 		line + length, sizeof(line) - length,
 		" publication_admission=PASS successor_owned_state=1 "
-		"root_publication=NOT_PERFORMED execution_ready=0\n");
+		"handoff_preflight=PASS successor_code_cpus=%u "
+		"root_publication=NOT_PERFORMED execution_ready=0\n",
+		preflight->observed_cpus);
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
 	length += written;
@@ -125,7 +128,8 @@ static int validate_publication(const void *data, size_t bytes,
 {
 	const struct ebpfos_runtime_successor_transaction_header *header = data;
 	const struct ebpfos_runtime_successor_transaction_record *records;
-	unsigned int apic = 0, boot = 0, cpu_mask = 0, index, uart = 0;
+	unsigned int apic = 0, boot = 0, cpu_mask = 0, handoff = 0, index;
+	unsigned int operand, uart = 0;
 
 	if (bytes != EBPFOS_SUCCESSOR_PUBLICATION_BYTES ||
 	    bytes < sizeof(*header) || memcmp(header->magic, "EBPFOSRT", 8) ||
@@ -213,11 +217,30 @@ static int validate_publication(const void *data, size_t bytes,
 			    record->operands[0] != EBPFOS_SUCCESSOR_UART_PIO_TARGET)
 				return -1;
 			break;
+		case EBPFOS_RUNTIME_SUCCESSOR_ROOT_KIND_HANDOFF_BRIDGE:
+			if (record->cpu != UINT32_MAX || handoff++ ||
+			    nonzero_identity(record->component_identity) ||
+			    !nonzero_identity(record->descriptor_identity) ||
+			    memcmp(record->descriptor_identity,
+				   ebpfos_successor_handoff_descriptor_identity,
+				   EBPFOS_SHA256_SIZE) ||
+			    nonzero_identity(record->state_identity) ||
+			    record->operands[0] != EBPFOS_SUCCESSOR_HANDOFF_PREFLIGHT ||
+			    record->operands[1] != EBPFOS_SUCCESSOR_HANDOFF_ALIAS ||
+			    record->operands[2] != EBPFOS_SUCCESSOR_HANDOFF_PHYSICAL ||
+			    record->operands[3] != EBPFOS_SUCCESSOR_HANDOFF_BYTES ||
+			    record->operands[4] != EBPFOS_SUCCESSOR_HANDOFF_MAGIC)
+				return -1;
+			for (operand = 5; operand < 16; operand++)
+				if (record->operands[operand])
+					return -1;
+			break;
 		default:
 			return -1;
 		}
 	}
-	return cpu_mask == 0xf && boot == 1 && apic == 1 && uart == 1 ? 0 : -1;
+	return cpu_mask == 0xf && boot == 1 && apic == 1 && uart == 1 &&
+	       handoff == 1 ? 0 : -1;
 }
 
 int main(void)
@@ -231,6 +254,11 @@ int main(void)
 		.idtr = EBPFOS_SUCCESSOR_IDT,
 		.lstar = EBPFOS_SUCCESSOR_LSTAR,
 		.cpu_root = EBPFOS_SUCCESSOR_CPU_ROOT_ENTRY,
+		.handoff_preflight = EBPFOS_SUCCESSOR_HANDOFF_PREFLIGHT,
+		.handoff_alias = EBPFOS_SUCCESSOR_HANDOFF_ALIAS,
+		.handoff_physical = EBPFOS_SUCCESSOR_HANDOFF_PHYSICAL,
+		.handoff_bytes = EBPFOS_SUCCESSOR_HANDOFF_BYTES,
+		.handoff_magic = EBPFOS_SUCCESSOR_HANDOFF_MAGIC,
 		.publication_state = EBPFOS_SUCCESSOR_PUBLICATION_STATE,
 		.publication_capacity = EBPFOS_SUCCESSOR_PUBLICATION_CAPACITY,
 		.mapped_pages = EBPFOS_SUCCESSOR_MAPPED_PAGES,
@@ -242,6 +270,12 @@ int main(void)
 		.transaction_bytes = EBPFOS_SUCCESSOR_PUBLICATION_BYTES,
 		.expected_epoch = EBPFOS_SUCCESSOR_PUBLICATION_EPOCH,
 		.root_count = EBPFOS_SUCCESSOR_PUBLICATION_ROOTS,
+	};
+	struct ebpfos_runtime_successor_preflight preflight_request = {
+		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
+		.expected_epoch = EBPFOS_SUCCESSOR_PUBLICATION_EPOCH,
+		.expected_magic = EBPFOS_SUCCESSOR_HANDOFF_MAGIC,
+		.expected_cpus = EBPFOS_RUNTIME_SUCCESSOR_CPUS,
 	};
 	unsigned char digest[EBPFOS_SHA256_SIZE];
 	unsigned char publication_digest[EBPFOS_SHA256_SIZE];
@@ -264,6 +298,11 @@ int main(void)
 	}
 	request.user_address = (uint64_t)(uintptr_t)image;
 	memcpy(request.image_sha256, digest, sizeof(digest));
+	memcpy(request.handoff_sha256, ebpfos_successor_handoff_sha256,
+	       sizeof(request.handoff_sha256));
+	memcpy(request.handoff_descriptor_identity,
+	       ebpfos_successor_handoff_descriptor_identity,
+	       sizeof(request.handoff_descriptor_identity));
 	publication_fd = open(EBPFOS_SUCCESSOR_PUBLICATION_PATH,
 			      O_RDONLY | O_CLOEXEC);
 	if (publication_fd < 0 || fstat(publication_fd, &status) ||
@@ -311,10 +350,24 @@ int main(void)
 			publication_request.published);
 		return 6;
 	}
-	if (emit_success_marker(&request, digest, publication_digest)) {
+	memcpy(preflight_request.transaction_sha256, publication_digest,
+	       sizeof(publication_digest));
+	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_SUCCESSOR_PREFLIGHT,
+		  &preflight_request) || !preflight_request.preflighted ||
+	    preflight_request.published ||
+	    preflight_request.observed_cpus != EBPFOS_RUNTIME_SUCCESSOR_CPUS) {
+		fprintf(stderr,
+			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u published=%u\n",
+			errno, preflight_request.preflighted,
+			preflight_request.observed_cpus,
+			preflight_request.published);
+		return 7;
+	}
+	if (emit_success_marker(&request, &preflight_request, digest,
+				publication_digest)) {
 		fprintf(stderr, "successor success marker write failed errno=%d\n",
 			errno);
-		return 7;
+		return 8;
 	}
 	return 0;
 }

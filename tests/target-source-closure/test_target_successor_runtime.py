@@ -153,6 +153,29 @@ def main() -> int:
     assert pte & mask == 0x2000000 and not pte & (1 << 63)
     stack_pte = table_value(pde & mask, ((base + 4096) >> 12) & 0x1ff)
     assert stack_pte & 2 and stack_pte & (1 << 63)
+    alias = 0xffff888002000000
+    alias_pages = [{
+        "virtual_address": alias,
+        "physical_address": 0x2000000,
+        "permissions": "rx",
+        "owners": ["successor-handoff-bridge-alias"],
+    }]
+    alias_table_pages = RUNTIME.page_table_page_count(
+        page_segments, base, {}, alias_pages)
+    alias_tables, alias_mappings, alias_cr3 = RUNTIME.instantiate_page_tables(
+        page_segments, base, 0x2000000, 12288,
+        alias_table_pages * 4096, {}, alias_pages)
+    assert len(alias_mappings) == 8
+
+    def alias_table_value(physical: int, index: int) -> int:
+        offset = physical - alias_cr3 + index * 8
+        return struct.unpack_from("<Q", alias_tables, offset)[0]
+
+    pml4e = alias_table_value(alias_cr3, (alias >> 39) & 0x1ff)
+    pdpte = alias_table_value(pml4e & mask, (alias >> 30) & 0x1ff)
+    pde = alias_table_value(pdpte & mask, (alias >> 21) & 0x1ff)
+    pte = alias_table_value(pde & mask, (alias >> 12) & 0x1ff)
+    assert pte & mask == 0x2000000 and not pte & 2 and not pte & (1 << 63)
     try:
         RUNTIME.x86_apply(
             image, 0, base + (1 << 40), 2, 0, base, "overflow")

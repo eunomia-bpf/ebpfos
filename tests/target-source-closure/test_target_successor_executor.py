@@ -158,6 +158,8 @@ def main() -> int:
     assert "__ebpfos_successor_native_portal_trap" in source
     assert "__ebpfos_successor_cpu_root_entry" in source
     assert "__ebpfos_successor_cpu_bootstrap" in source
+    assert "__ebpfos_successor_handoff_preflight" in source
+    assert "0x45425046484f4631" in source
     try:
         EXECUTOR.interpreter_source({0x95, 0xFF}, 32768, 16, 100000)
     except EXECUTOR.ExecutorError:

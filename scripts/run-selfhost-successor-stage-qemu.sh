@@ -94,6 +94,16 @@ if value != 1 or manifest.get("counts", {}).get("boot_task_roots") != 1 or not m
     raise SystemExit("invalid successor compiled boot task/MM root")
 print(value)
 ' "$RUNTIME_MANIFEST")
+handoff_bridge_roots=$(python3 -c '
+import json, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+value = manifest.get("counts", {}).get("handoff_bridge_roots")
+if value != 1 or manifest.get("counts", {}).get("handoff_alias_mappings") != 1 or not manifest.get(
+        "successor_handoff_bridge_semantic_bound") or not manifest.get(
+        "successor_handoff_alias_instantiated"):
+    raise SystemExit("invalid successor generated handoff bridge")
+print(value)
+' "$RUNTIME_MANIFEST")
 mkdir -p "$RESULT_DIR"
 cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
 cp "$RUNTIME_MANIFEST" "$RESULT_DIR/runtime-image.manifest.json"
@@ -120,11 +130,13 @@ grep -F "allocator_pages=$allocator_pages allocator_ownership=PASS " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "publication_state=EMPTY_SUCCESSOR_OWNED " \
 	"$RESULT_DIR/runtime-probe.log"
+grep -F "handoff_bridge=GENERATED_RX_ALIAS root_publication=NOT_PERFORMED " \
+	"$RESULT_DIR/runtime-probe.log"
 set +e
 timeout 120 qemu-system-x86_64 \
 	-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
 	-serial stdio -monitor none -kernel "$BZIMAGE" -initrd "$INITRAMFS" \
-	-append 'console=ttyS0 earlyprintk=serial panic=-1 memmap=16M$32M' \
+	-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=16M@32M' \
 	-no-reboot >"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
 status=$?
 set -e
@@ -135,9 +147,11 @@ grep -F "mapped_pages=$mapped_pages idt_vectors=256 cpus=4" \
 	"$RESULT_DIR/stdout.log"
 grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
 	"$RESULT_DIR/stdout.log"
-grep -F 'publication_transaction=AUTHENTICATED publication_roots=7 ' \
+grep -F 'publication_transaction=AUTHENTICATED publication_roots=8 ' \
 	"$RESULT_DIR/stdout.log"
 grep -F 'publication_admission=PASS successor_owned_state=1 ' \
+	"$RESULT_DIR/stdout.log"
+grep -F 'handoff_preflight=PASS successor_code_cpus=4 ' \
 	"$RESULT_DIR/stdout.log"
 {
 	printf 'kernel_sha256=%s\n' "$(sha256sum "$BZIMAGE" | awk '{print $1}')"
@@ -158,6 +172,7 @@ grep -F 'publication_admission=PASS successor_owned_state=1 ' \
 	printf 'allocator_pages=%s\n' "$allocator_pages"
 	printf 'cpu_descriptor_roots=%s\n' "$descriptor_roots"
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
-	printf 'cpus=4\nphysical_stage=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=7\npublication_admission=PASS\nsuccessor_owned_state=1\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
+	printf 'handoff_bridge_roots=%s\n' "$handoff_bridge_roots"
+	printf 'cpus=4\nphysical_stage=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"

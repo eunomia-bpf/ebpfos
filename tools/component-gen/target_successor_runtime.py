@@ -40,6 +40,9 @@ IDT_GATE_BYTES = 16
 IDT_DATA_BYTES = 24
 ALLOCATOR_MAGIC = b"EBPFOSPA"
 PUBLICATION_STATE_BYTES = PAGE_BYTES
+HANDOFF_DIRECT_MAP_BASE = 0xFFFF888000000000
+HANDOFF_PREFLIGHT_MAGIC = 0x45425046484F4631
+HANDOFF_PREFLIGHT_SYMBOL = "__ebpfos_successor_handoff_preflight"
 
 
 class RuntimeError(ValueError):
@@ -696,12 +699,14 @@ def mapped_pages(segments: Sequence[Mapping[str, Any]], virtual_base: int,
 
 def page_table_page_count(segments: Sequence[Mapping[str, Any]],
                           virtual_base: int,
-                          permission_overrides: Mapping[int, str]) -> int:
-    pages = mapped_pages(segments, virtual_base, permission_overrides)
+                          permission_overrides: Mapping[int, str],
+                          aliases: Sequence[Mapping[str, Any]] = ()) -> int:
+    pages = page_mappings(
+        segments, virtual_base, 0, permission_overrides, aliases)
     pml4 = set()
     pdpt = set()
     pd = set()
-    for value in pages.values():
+    for value in pages:
         address = value["virtual_address"]
         indices = ((address >> 39) & 0x1ff, (address >> 30) & 0x1ff,
                    (address >> 21) & 0x1ff)
@@ -711,17 +716,50 @@ def page_table_page_count(segments: Sequence[Mapping[str, Any]],
     return 1 + len(pml4) + len(pdpt) + len(pd)
 
 
+def page_mappings(
+        segments: Sequence[Mapping[str, Any]], virtual_base: int,
+        physical_base: int, permission_overrides: Mapping[int, str],
+        aliases: Sequence[Mapping[str, Any]] = ()) -> list[dict[str, Any]]:
+    primary = mapped_pages(segments, virtual_base, permission_overrides)
+    pages = [{
+        **value,
+        "physical_address": physical_base + offset,
+    } for offset, value in primary.items()]
+    occupied = {value["virtual_address"] for value in pages}
+    for alias in aliases:
+        address = alias.get("virtual_address")
+        physical = alias.get("physical_address")
+        permissions = alias.get("permissions")
+        owners = alias.get("owners")
+        if (not isinstance(address, int) or address & (PAGE_BYTES - 1) or
+                not isinstance(physical, int) or physical & (PAGE_BYTES - 1) or
+                permissions not in PERMISSION_RIGHTS or
+                not isinstance(owners, list) or not owners or
+                any(not isinstance(value, str) or not value for value in owners) or
+                address in occupied):
+            fail("successor alias page mapping is invalid")
+        occupied.add(address)
+        pages.append({
+            "virtual_address": address, "virtual_offset": None,
+            "physical_address": physical, "permissions": permissions,
+            "owners": owners,
+        })
+    return pages
+
+
 def instantiate_page_tables(
         segments: Sequence[Mapping[str, Any]], virtual_base: int,
         physical_base: int, page_table_offset: int, page_table_bytes: int,
-        permission_overrides: Mapping[int, str]) \
+        permission_overrides: Mapping[int, str],
+        aliases: Sequence[Mapping[str, Any]] = ()) \
         -> tuple[bytes, list[dict[str, Any]], int]:
-    pages = mapped_pages(segments, virtual_base, permission_overrides)
+    pages = page_mappings(
+        segments, virtual_base, physical_base, permission_overrides, aliases)
     triples = sorted({
         ((value["virtual_address"] >> 39) & 0x1ff,
          (value["virtual_address"] >> 30) & 0x1ff,
          (value["virtual_address"] >> 21) & 0x1ff)
-        for value in pages.values()
+        for value in pages
     })
     pairs = sorted({value[:2] for value in triples})
     singles = sorted({value[0] for value in pairs})
@@ -756,7 +794,7 @@ def instantiate_page_tables(
                     physical_base + table_offsets[
                         ("pt", pml4_index, pdpt_index, pd_index)] | 3)
     mappings = []
-    for offset, value in sorted(pages.items()):
+    for value in sorted(pages, key=lambda item: item["virtual_address"]):
         address = value["virtual_address"]
         key = ("pt", (address >> 39) & 0x1ff,
                (address >> 30) & 0x1ff, (address >> 21) & 0x1ff)
@@ -765,7 +803,7 @@ def instantiate_page_tables(
         flags = 1 | (2 if "w" in permissions else 0)
         if "x" not in permissions:
             flags |= 1 << 63
-        physical = physical_base + offset
+        physical = value["physical_address"]
         table_entry(key, index, physical | flags)
         mappings.append({
             "id": source_component.stable_id(
@@ -1027,6 +1065,30 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         executor_dir, executor, "successor-executor.o")
     executor_layout, executor_symbols, executor_names, executor_relocations = \
         pack_extra_x86(executor_object, buffer, segments)
+    executor_semantic_path = artifact(
+        executor_dir, executor, "executor-semantic-unit.json")
+    executor_semantic = target_source_closure.load_canonical(
+        executor_semantic_path)
+    handoff_functions = [
+        value for value in executor_semantic.get("functions", [])
+        if HANDOFF_PREFLIGHT_SYMBOL in value.get("aliases", [])]
+    handoff_offset = executor_names.get(HANDOFF_PREFLIGHT_SYMBOL)
+    if (len(handoff_functions) != 1 or handoff_offset is None or
+            handoff_functions[0].get("native_fallback") != 0 or
+            handoff_functions[0].get("owner") != "generated-assembly-component" or
+            not isinstance(handoff_functions[0].get("size"), int) or
+            handoff_functions[0]["size"] < 1 or
+            handoff_offset // PAGE_BYTES !=
+            (handoff_offset + handoff_functions[0]["size"] - 1) // PAGE_BYTES):
+        fail("successor handoff bridge semantic identity is incomplete")
+    handoff_bytes = handoff_functions[0]["size"]
+    handoff_physical = physical_base + handoff_offset
+    handoff_alias = HANDOFF_DIRECT_MAP_BASE + handoff_physical
+    handoff_aliases = [{
+        "virtual_address": handoff_alias & -PAGE_BYTES,
+        "physical_address": handoff_physical & -PAGE_BYTES,
+        "permissions": "rx", "owners": ["successor-handoff-bridge-alias"],
+    }]
 
     stack_bytes = (executor["inputs"]["stack_frame_bytes"] *
                    executor["inputs"]["max_call_depth"])
@@ -1658,7 +1720,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "permissions": "r",
         }]
         required_pages = page_table_page_count(
-            planned_segments, virtual_base, permission_overrides)
+            planned_segments, virtual_base, permission_overrides,
+            handoff_aliases)
         if required_pages == page_table_pages:
             break
         page_table_pages = required_pages
@@ -1853,7 +1916,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
 
     page_table_raw, page_mappings, successor_cr3 = instantiate_page_tables(
         segments, virtual_base, physical_base, page_table_offset,
-        page_table_pages * PAGE_BYTES, permission_overrides)
+        page_table_pages * PAGE_BYTES, permission_overrides, handoff_aliases)
     buffer[page_table_offset:page_table_offset + len(page_table_raw)] = \
         page_table_raw
 
@@ -1992,6 +2055,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "donor_resource": False, "native_fallback": 0,
         "published": False,
     }
+    handoff_sha256 = source_component.sha256_bytes(
+        bytes(buffer[handoff_offset:handoff_offset + handoff_bytes]))
     if physical_base + len(buffer) >= 1 << 52:
         fail("successor physical image exceeds x86_64 physical address bounds")
     if len(buffer) > args.physical_reservation_bytes:
@@ -2056,6 +2121,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "__ebpfos_successor_ud_root_entry"],
             "cpu_root_entry": virtual_base + executor_names[
                 "__ebpfos_successor_cpu_root_entry"],
+            "handoff_preflight": virtual_base + handoff_offset,
+            "handoff_alias": handoff_alias,
+            "handoff_physical": handoff_physical,
+            "handoff_bytes": handoff_bytes,
+            "handoff_magic": HANDOFF_PREFLIGHT_MAGIC,
+            "handoff_sha256": handoff_sha256,
+            "handoff_descriptor_identity": handoff_functions[0]["id"],
             "executor_context_pointer": virtual_base +
                 executor_context_pointer,
             "ud_fallback_pointer": virtual_base +
@@ -2202,6 +2274,24 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "published": False, "donor_resource": False,
                 "native_fallback": 0,
             })
+        machine_roots.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-handoff-bridge-v1",
+                entry_points["handoff_preflight"], handoff_alias,
+                handoff_physical, handoff_bytes, HANDOFF_PREFLIGHT_MAGIC,
+                handoff_sha256, handoff_functions[0]["id"]),
+            "kind": "handoff-bridge",
+            "target": entry_points["handoff_preflight"],
+            "alias": handoff_alias,
+            "physical": handoff_physical,
+            "bytes": handoff_bytes,
+            "magic": HANDOFF_PREFLIGHT_MAGIC,
+            "code_sha256": handoff_sha256,
+            "descriptor_identity": handoff_functions[0]["id"],
+            "implementation": "generated-verified-koperation-bridge",
+            "published": False, "donor_resource": False,
+            "native_fallback": 0,
+        })
         (stage / "runtime-entry-points.json").write_bytes(
             source_component.canonical(entry_points))
         (stage / "machine-root-table.ndjson").write_bytes(b"".join(
@@ -2294,6 +2384,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "executor_stacks": len(executor_stacks),
                 "idt_vectors": len(vector_roots),
                 "mapped_pages": len(page_mappings),
+                "handoff_alias_mappings": len(handoff_aliases),
+                "handoff_bridge_roots": 1,
                 "page_table_pages": page_table_pages,
                 "machine_roots": len(machine_roots),
                 "verifier_jobs": len(verifier_jobs),
@@ -2324,6 +2416,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "per_cpu_descriptor_koperations_semantic_bound": True,
             "successor_free_page_arena_instantiated": True,
             "successor_root_publication_state_instantiated": True,
+            "successor_handoff_bridge_semantic_bound": True,
+            "successor_handoff_alias_instantiated": True,
             "successor_allocator_component_state_migration_required": True,
             "root_publication_required": True,
             "machine_handoff_required": True,

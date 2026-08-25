@@ -555,6 +555,21 @@ __asm__(
 ".size __ebpfos_successor_cpu_root_entry, .-__ebpfos_successor_cpu_root_entry\\n"
 ".popsection\\n");
 
+/* This one-page bridge is emitted from the same authenticated semantic unit as
+ * the universal executor.  The donor may execute its direct-map alias before
+ * handoff; the successor maps the same physical page at the same alias. */
+__asm__(
+".pushsection .text.successor.handoff,\\042ax\\042,@progbits\\n"
+".balign 16\\n"
+".globl __ebpfos_successor_handoff_preflight\\n"
+".type __ebpfos_successor_handoff_preflight,@function\\n"
+"__ebpfos_successor_handoff_preflight:\\n"
+"movabsq $0x45425046484f4631, %rax\\n"
+"xorq %rdi, %rax\\n"
+"retq\\n"
+".size __ebpfos_successor_handoff_preflight, .-__ebpfos_successor_handoff_preflight\\n"
+".popsection\\n");
+
 __attribute__((section(".text.successor.executor"), used))
 int __ebpfos_successor_root_executor(struct ebpfos_successor_context *ctx,
                                      u64 entry,
@@ -747,6 +762,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "__ebpfos_successor_ud_root_entry",
             "__ebpfos_successor_cpu_root_entry",
             "__ebpfos_successor_cpu_bootstrap",
+            "__ebpfos_successor_handoff_preflight",
         }
         actual_symbols = {alias for value in semantic_unit["functions"]
                           for alias in value["aliases"]}

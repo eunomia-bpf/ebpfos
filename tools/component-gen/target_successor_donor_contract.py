@@ -31,6 +31,7 @@ ROOT_KIND_CPU = 1
 ROOT_KIND_BOOT_TASK_MM = 2
 ROOT_KIND_APIC_TIMER = 3
 ROOT_KIND_UART_PIO = 4
+ROOT_KIND_HANDOFF_BRIDGE = 5
 
 
 def fail(message: str) -> None:
@@ -74,10 +75,12 @@ def publication_transaction(
                   if value.get("kind") == "apic-timer-vector"]
     uart_roots = [value for value in roots
                   if value.get("kind") == "uart-pio-component"]
-    if (len(roots) != 7 or len(cpu_roots) != 4 or
+    handoff_roots = [value for value in roots
+                     if value.get("kind") == "handoff-bridge"]
+    if (len(roots) != 8 or len(cpu_roots) != 4 or
             [value.get("cpu") for value in cpu_roots] != list(range(4)) or
             len(boot_roots) != 1 or len(apic_roots) != 1 or
-            len(uart_roots) != 1):
+            len(uart_roots) != 1 or len(handoff_roots) != 1):
         fail("publication transaction does not cover the complete root table")
     if len({value.get("id") for value in roots}) != len(roots):
         fail("publication transaction root identity is duplicated")
@@ -98,11 +101,15 @@ def publication_transaction(
                                      for item in operands):
             fail("publication transaction operand is invalid")
         padded = [*operands, *([0] * (16 - len(operands)))]
+        descriptor_name = ("descriptor_lineage_id"
+                           if kind == ROOT_KIND_CPU else
+                           "descriptor_identity"
+                           if kind == ROOT_KIND_HANDOFF_BRIDGE else
+                           "layout_lineage_id")
         return PUBLICATION_RECORD.pack(
             kind, cpu, PUBLICATION_RECORD_FLAGS,
             identity(value, "id"), identity(value, "component_identity"),
-            identity(value, "descriptor_lineage_id") if kind == ROOT_KIND_CPU
-            else identity(value, "layout_lineage_id"),
+            identity(value, descriptor_name),
             identity(value, "state_identity"), *padded)
 
     records = []
@@ -129,6 +136,11 @@ def publication_transaction(
     records.append(record(ROOT_KIND_UART_PIO, 0xffffffff, uart_roots[0], [
         uart_roots[0]["target"],
     ]))
+    handoff = handoff_roots[0]
+    records.append(record(ROOT_KIND_HANDOFF_BRIDGE, 0xffffffff, handoff, [
+        handoff["target"], handoff["alias"], handoff["physical"],
+        handoff["bytes"], handoff["magic"],
+    ]))
     if (any(value["pc"] != entries["cpu_root_entry"] or
             value["lstar"] != entries["lstar"] or
             value["idtr_address"] != entries["idt"] or
@@ -137,7 +149,15 @@ def publication_transaction(
             boot["mm_address"] != entries["boot_mm"] or
             boot["stack_address"] != entries["boot_stack"] or
             boot["pgd"] != entries["boot_mm_pgd"] or
-            boot["cr3"] != entries["cr3"]):
+            boot["cr3"] != entries["cr3"] or
+            handoff["target"] != entries["handoff_preflight"] or
+            handoff["alias"] != entries["handoff_alias"] or
+            handoff["physical"] != entries["handoff_physical"] or
+            handoff["bytes"] != entries["handoff_bytes"] or
+            handoff["magic"] != entries["handoff_magic"] or
+            handoff["code_sha256"] != entries["handoff_sha256"] or
+            handoff["descriptor_identity"] !=
+            entries["handoff_descriptor_identity"]):
         fail("publication transaction entries differ from the root table")
     header = PUBLICATION_HEADER.pack(
         PUBLICATION_MAGIC, PUBLICATION_VERSION, PUBLICATION_HEADER.size,
@@ -151,6 +171,7 @@ def publication_transaction(
         "boot_task_mm_roots": len(boot_roots),
         "apic_timer_roots": len(apic_roots),
         "uart_pio_roots": len(uart_roots),
+        "handoff_bridge_roots": len(handoff_roots),
     }
 
 
@@ -175,6 +196,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("successor_free_page_arena_instantiated") is not True or
             manifest.get("successor_root_publication_state_instantiated")
             is not True or
+            manifest.get("successor_handoff_bridge_semantic_bound") is not True or
+            manifest.get("successor_handoff_alias_instantiated") is not True or
             manifest.get("successor_allocator_component_state_migration_required")
             is not True or
             manifest.get("publication_ready") is not False or
@@ -217,6 +240,11 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                   if value.get("kind") == "apic-timer-vector"]
     uart_roots = [value for value in roots
                   if value.get("kind") == "uart-pio-component"]
+    handoff_roots = [value for value in roots
+                     if value.get("kind") == "handoff-bridge"]
+    if len(handoff_roots) != 1:
+        fail("successor donor contract lacks generated handoff bridge")
+    handoff = handoff_roots[0]
     if (len(boot_roots) != 1 or
             boot_roots[0].get("state_identity") != boot_state.get("id") or
             boot_roots[0].get("task_address") != entries.get("boot_task") or
@@ -261,6 +289,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                f"0x{apic_roots[0]['target']:016x}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_UART_PIO_TARGET "
                f"0x{uart_roots[0]['target']:016x}ULL\n")
+    for name in ("handoff_preflight", "handoff_alias", "handoff_physical",
+                 "handoff_bytes", "handoff_magic"):
+        header += (f"#define EBPFOS_SUCCESSOR_{name.upper()} "
+                   f"0x{entries[name]:016x}ULL\n")
     header += f"#define EBPFOS_SUCCESSOR_MAPPED_PAGES {manifest['counts']['mapped_pages']}ULL\n"
     header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_BYTES {len(transaction)}ULL\n"
     header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_HEADER_BYTES {PUBLICATION_HEADER.size}U\n"
@@ -319,6 +351,13 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "ebpfos_successor_boot_state_sha256",
             bytes.fromhex(source_component.sha256_file(
                 boot_state_path).removeprefix("sha256:")))
+        header += c_digest_array(
+            "ebpfos_successor_handoff_sha256",
+            digest_bytes(entries["handoff_sha256"], "handoff code"))
+        header += c_digest_array(
+            "ebpfos_successor_handoff_descriptor_identity",
+            digest_bytes(entries["handoff_descriptor_identity"],
+                         "handoff descriptor"))
         header += "#endif\n"
         header_path = stage / "successor-donor-contract.h"
         header_path.write_text(header, encoding="ascii")
@@ -341,6 +380,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "boot_task_roots": manifest["counts"]["boot_task_roots"],
                 "boot_mm_roots": manifest["counts"]["boot_mm_roots"],
                 "publication_roots": transaction_counts["roots"],
+                "handoff_bridge_roots":
+                    transaction_counts["handoff_bridge_roots"],
                 "publication_state_pages":
                     manifest["counts"]["publication_state_pages"],
                 "allocator_pages": manifest["counts"]["allocator_pages"],
@@ -368,6 +409,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "root_publication_transaction_atomic": True,
             "root_publication_transaction_policy_selectors": 0,
             "root_publication_transaction_successor_storage": True,
+            "handoff_bridge_descriptor_bound": True,
+            "handoff_bridge_preflight_required": True,
             "publication_ready": False,
             "execution_ready": False,
         }

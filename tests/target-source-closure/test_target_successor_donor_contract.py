@@ -42,6 +42,13 @@ class DonorContractTest(unittest.TestCase):
             "idt": 0x3000, "cr3": 0x4000,
             "boot_task": 0x5000, "boot_mm": 0x6000,
             "boot_stack": 0x7000, "boot_mm_pgd": 0x8000,
+            "handoff_preflight": 0x29008,
+            "handoff_alias": 0xffff888002029008,
+            "handoff_physical": 0x2029008,
+            "handoff_bytes": 14,
+            "handoff_magic": 0x45425046484f4631,
+            "handoff_sha256": identity(51),
+            "handoff_descriptor_identity": identity(52),
         }
         roots: list[dict[str, object]] = []
         for cpu in range(4):
@@ -81,6 +88,17 @@ class DonorContractTest(unittest.TestCase):
             "component_identity": identity(41), "published": False,
             "donor_resource": False, "native_fallback": 0,
             "target": 0x28000,
+        }, {
+            "kind": "handoff-bridge", "id": identity(50),
+            "descriptor_identity": entries["handoff_descriptor_identity"],
+            "published": False, "donor_resource": False,
+            "native_fallback": 0,
+            "target": entries["handoff_preflight"],
+            "alias": entries["handoff_alias"],
+            "physical": entries["handoff_physical"],
+            "bytes": entries["handoff_bytes"],
+            "magic": entries["handoff_magic"],
+            "code_sha256": entries["handoff_sha256"],
         }])
         return roots, entries
 
@@ -92,18 +110,19 @@ class DonorContractTest(unittest.TestCase):
         header = MODULE.PUBLICATION_HEADER.unpack_from(raw)
         self.assertEqual(header[:7], (
             b"EBPFOSRT", 1, MODULE.PUBLICATION_HEADER.size,
-            MODULE.PUBLICATION_RECORD.size, 7, 1, 0x1f))
+            MODULE.PUBLICATION_RECORD.size, 8, 1, 0x1f))
         kinds = [MODULE.PUBLICATION_RECORD.unpack_from(
             raw, MODULE.PUBLICATION_HEADER.size +
             index * MODULE.PUBLICATION_RECORD.size)[0]
-                 for index in range(7)]
-        self.assertEqual(kinds, [1, 1, 1, 1, 2, 3, 4])
+                 for index in range(8)]
+        self.assertEqual(kinds, [1, 1, 1, 1, 2, 3, 4, 5])
         self.assertEqual(counts, {
-            "roots": 7, "cpu_roots": 4, "boot_task_mm_roots": 1,
+            "roots": 8, "cpu_roots": 4, "boot_task_mm_roots": 1,
             "apic_timer_roots": 1, "uart_pio_roots": 1,
+            "handoff_bridge_roots": 1,
         })
         self.assertEqual(len(raw), MODULE.PUBLICATION_HEADER.size +
-                         7 * MODULE.PUBLICATION_RECORD.size)
+                         8 * MODULE.PUBLICATION_RECORD.size)
 
     def test_rejects_partial_root_transaction(self) -> None:
         roots, entries = self.publication_fixture()
@@ -133,6 +152,8 @@ class DonorContractTest(unittest.TestCase):
             "per_cpu_descriptor_koperations_semantic_bound": True,
             "successor_free_page_arena_instantiated": True,
             "successor_root_publication_state_instantiated": True,
+            "successor_handoff_bridge_semantic_bound": True,
+            "successor_handoff_alias_instantiated": True,
             "successor_allocator_component_state_migration_required": True,
             "publication_ready": True,
             "execution_ready": False,
@@ -163,6 +184,8 @@ class DonorContractTest(unittest.TestCase):
             "per_cpu_descriptor_koperations_semantic_bound": True,
             "successor_free_page_arena_instantiated": True,
             "successor_root_publication_state_instantiated": True,
+            "successor_handoff_bridge_semantic_bound": True,
+            "successor_handoff_alias_instantiated": True,
             "successor_allocator_component_state_migration_required": True,
             "publication_ready": False,
             "execution_ready": False,

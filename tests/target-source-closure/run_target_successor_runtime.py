@@ -49,6 +49,8 @@ def main() -> int:
             manifest.get("successor_free_page_arena_instantiated") is not True or
             manifest.get("successor_root_publication_state_instantiated")
             is not True or
+            manifest.get("successor_handoff_bridge_semantic_bound") is not True or
+            manifest.get("successor_handoff_alias_instantiated") is not True or
             manifest.get("successor_allocator_component_state_migration_required")
             is not True):
         raise ValueError("runtime probe input is incomplete")
@@ -160,6 +162,42 @@ def main() -> int:
                 bool(pte & 2) != expected_write or
                 bool(pte & (1 << 63)) != expected_nx or pte & 4):
             raise ValueError("successor page-table walk differs from W^X mapping")
+    handoff_target = authoritative_entries["handoff_preflight"]
+    handoff_alias = authoritative_entries["handoff_alias"]
+    handoff_physical = authoritative_entries["handoff_physical"]
+    handoff_bytes = authoritative_entries["handoff_bytes"]
+    handoff_target_page = handoff_target & ~4095
+    handoff_alias_page = handoff_alias & ~4095
+    handoff_physical_page = handoff_physical & ~4095
+    handoff_primary_mappings = [
+        value for value in mappings
+        if value["virtual_address"] == handoff_target_page]
+    handoff_alias_mappings = [
+        value for value in mappings
+        if value["virtual_address"] == handoff_alias_page]
+    handoff_offset = handoff_target - base
+    if (manifest["counts"].get("mapped_pages") != len(mappings) or
+            manifest["counts"].get("handoff_alias_mappings") != 1 or
+            manifest["counts"].get("handoff_bridge_roots") != 1 or
+            manifest["counts"].get("machine_roots") != 8 or
+            len(handoff_primary_mappings) != 1 or
+            len(handoff_alias_mappings) != 1 or
+            handoff_alias != 0xffff888000000000 + handoff_physical or
+            handoff_target != base + handoff_physical - physical_base or
+            handoff_target & 4095 != handoff_alias & 4095 or
+            handoff_target & 4095 != handoff_physical & 4095 or
+            handoff_bytes < 1 or handoff_bytes >
+            4096 - (handoff_target & 4095) or
+            handoff_primary_mappings[0]["physical_address"] !=
+            handoff_physical_page or
+            handoff_alias_mappings[0]["physical_address"] !=
+            handoff_physical_page or
+            handoff_primary_mappings[0]["permissions"] != "rx" or
+            handoff_alias_mappings[0]["permissions"] != "rx" or
+            source_component.sha256_bytes(authoritative[
+                handoff_offset:handoff_offset + handoff_bytes]) !=
+            authoritative_entries["handoff_sha256"]):
+        raise ValueError("successor generated handoff alias differs")
     idt_resources = [value for value in resources
                      if value["virtual_address"] == authoritative_entries["idt"] and
                      value["bytes"] == 4096 and value["permissions"] == "r"]
@@ -495,8 +533,27 @@ def main() -> int:
             raise ValueError("successor generated per-CPU root table differs")
     if ({value["kind"] for value in roots} !=
             {"cpu-context", "boot-task-single-mm", "apic-timer-vector",
-             "uart-pio-component"}):
+             "uart-pio-component", "handoff-bridge"}):
         raise ValueError("successor machine-root kinds differ")
+    handoff_roots = [value for value in roots
+                     if value["kind"] == "handoff-bridge"]
+    if (len(roots) != 8 or len(handoff_roots) != 1 or
+            handoff_roots[0].get("target") != handoff_target or
+            handoff_roots[0].get("alias") != handoff_alias or
+            handoff_roots[0].get("physical") != handoff_physical or
+            handoff_roots[0].get("bytes") != handoff_bytes or
+            handoff_roots[0].get("magic") !=
+            authoritative_entries["handoff_magic"] or
+            handoff_roots[0].get("code_sha256") !=
+            authoritative_entries["handoff_sha256"] or
+            handoff_roots[0].get("descriptor_identity") !=
+            authoritative_entries["handoff_descriptor_identity"] or
+            handoff_roots[0].get("implementation") !=
+            "generated-verified-koperation-bridge" or
+            handoff_roots[0].get("published") is not False or
+            handoff_roots[0].get("donor_resource") is not False or
+            handoff_roots[0].get("native_fallback") != 0):
+        raise ValueError("successor generated handoff root differs")
     if (len(verifier_jobs) != 10 or
             any(value["native_fallback"] != 0 or
                 value["program_bytes"] % 8 or
@@ -687,6 +744,7 @@ int main(int argc, char **argv)
           "compiled_idt_vectors=256 descriptor_identity=PASS "
           "cr3_page_walk=PASS immutable_idt=PASS bpf_stack_memory=PASS "
           "cpu_roots=4 apic_uart_roots=PASS isa_authority_negative=PASS "
+          "handoff_bridge=GENERATED_RX_ALIAS root_publication=NOT_PERFORMED "
           "percpu_instances=4 percpu_lddw=%d percpu_gs_roots=PASS "
           "cpu_descriptor_roots=4 gdt_tss_koperation_identity=PASS "
           "boot_task_mm_root=PASS current_task_cpus=4 "
