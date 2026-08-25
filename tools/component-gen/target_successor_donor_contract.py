@@ -173,6 +173,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("per_cpu_descriptor_koperations_semantic_bound")
             is not True or
             manifest.get("successor_free_page_arena_instantiated") is not True or
+            manifest.get("successor_root_publication_state_instantiated")
+            is not True or
             manifest.get("successor_allocator_component_state_migration_required")
             is not True or
             manifest.get("publication_ready") is not False or
@@ -265,6 +267,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_RECORD_BYTES {PUBLICATION_RECORD.size}U\n"
     header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_ROOTS {transaction_counts['roots']}U\n"
     header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_EPOCH {PUBLICATION_EPOCH}ULL\n"
+    header += (f"#define EBPFOS_SUCCESSOR_PUBLICATION_STATE "
+               f"0x{entries['publication_state']:016x}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_PUBLICATION_CAPACITY "
+               f"{entries['publication_capacity']}ULL\n")
     header += c_u64_array(
         "ebpfos_successor_cpu_stacks",
         [value["sp"] for value in cpu_roots])
@@ -335,6 +341,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "boot_task_roots": manifest["counts"]["boot_task_roots"],
                 "boot_mm_roots": manifest["counts"]["boot_mm_roots"],
                 "publication_roots": transaction_counts["roots"],
+                "publication_state_pages":
+                    manifest["counts"]["publication_state_pages"],
                 "allocator_pages": manifest["counts"]["allocator_pages"],
                 "unknown": 0, "native_fallback": 0,
             },
@@ -359,6 +367,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "root_publication_transaction_materialized": True,
             "root_publication_transaction_atomic": True,
             "root_publication_transaction_policy_selectors": 0,
+            "root_publication_transaction_successor_storage": True,
             "publication_ready": False,
             "execution_ready": False,
         }

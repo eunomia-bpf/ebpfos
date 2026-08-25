@@ -47,6 +47,8 @@ def main() -> int:
             manifest.get("per_cpu_descriptor_koperations_semantic_bound")
             is not True or
             manifest.get("successor_free_page_arena_instantiated") is not True or
+            manifest.get("successor_root_publication_state_instantiated")
+            is not True or
             manifest.get("successor_allocator_component_state_migration_required")
             is not True):
         raise ValueError("runtime probe input is incomplete")
@@ -198,6 +200,21 @@ def main() -> int:
             allocator_state["free_pages"] != pages or
             sum(value.bit_count() for value in bitmap) != pages):
         raise ValueError("successor typed free-page allocator arena differs")
+    publication_resources = [
+        value for value in resources
+        if value["kind"] == 10 and value["rights"] == 3 and
+        value["virtual_address"] == authoritative_entries["publication_state"] and
+        value["bytes"] == authoritative_entries["publication_capacity"] and
+        value["donor_resource"] is False]
+    publication_offset = authoritative_entries["publication_state"] - base
+    publication_state = authoritative[
+        publication_offset:publication_offset +
+        authoritative_entries["publication_capacity"]]
+    if (len(publication_resources) != 1 or
+            manifest["counts"]["publication_state_pages"] != 1 or
+            authoritative_entries["publication_capacity"] != 4096 or
+            len(publication_state) != 4096 or any(publication_state)):
+        raise ValueError("successor root publication state differs")
     cpu_roots = [value for value in roots if value["kind"] == "cpu-context"]
     if (len(cpu_roots) != 4 or {value["cpu"] for value in cpu_roots} !=
             {0, 1, 2, 3} or
@@ -674,6 +691,7 @@ int main(int argc, char **argv)
           "cpu_descriptor_roots=4 gdt_tss_koperation_identity=PASS "
           "boot_task_mm_root=PASS current_task_cpus=4 "
           "allocator_pages=%d allocator_ownership=PASS "
+          "publication_state=EMPTY_SUCCESSOR_OWNED "
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
           "native_fallback=0" % (len(translated), pages))
     return 0

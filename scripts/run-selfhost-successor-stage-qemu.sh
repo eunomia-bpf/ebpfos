@@ -118,6 +118,8 @@ grep -F "boot_task_mm_root=PASS current_task_cpus=4 " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "allocator_pages=$allocator_pages allocator_ownership=PASS " \
 	"$RESULT_DIR/runtime-probe.log"
+grep -F "publication_state=EMPTY_SUCCESSOR_OWNED " \
+	"$RESULT_DIR/runtime-probe.log"
 set +e
 timeout 120 qemu-system-x86_64 \
 	-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
@@ -134,6 +136,8 @@ grep -F "mapped_pages=$mapped_pages idt_vectors=256 cpus=4" \
 grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
 	"$RESULT_DIR/stdout.log"
 grep -F 'publication_transaction=AUTHENTICATED publication_roots=7 ' \
+	"$RESULT_DIR/stdout.log"
+grep -F 'publication_admission=PASS successor_owned_state=1 ' \
 	"$RESULT_DIR/stdout.log"
 {
 	printf 'kernel_sha256=%s\n' "$(sha256sum "$BZIMAGE" | awk '{print $1}')"
@@ -154,6 +158,6 @@ grep -F 'publication_transaction=AUTHENTICATED publication_roots=7 ' \
 	printf 'allocator_pages=%s\n' "$allocator_pages"
 	printf 'cpu_descriptor_roots=%s\n' "$descriptor_roots"
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
-	printf 'cpus=4\nphysical_stage=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=7\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
+	printf 'cpus=4\nphysical_stage=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=7\npublication_admission=PASS\nsuccessor_owned_state=1\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"

@@ -39,6 +39,7 @@ IDT_ENTRIES = 256
 IDT_GATE_BYTES = 16
 IDT_DATA_BYTES = 24
 ALLOCATOR_MAGIC = b"EBPFOSPA"
+PUBLICATION_STATE_BYTES = PAGE_BYTES
 
 
 class RuntimeError(ValueError):
@@ -1614,6 +1615,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-free-page-arena",
         b"\0" * args.free_page_bytes, "rw",
         "successor-free-page-arena")
+    publication_state_offset = append_segment(
+        buffer, segments, "successor-root-publication-state",
+        b"\0" * PUBLICATION_STATE_BYTES, "rw",
+        "successor-root-graph-state")
     if (actual_allocator_metadata_offset != allocator_metadata_offset or
             actual_allocator_arena_offset != allocator_arena_offset):
         fail("successor allocator arena layout changed during materialization")
@@ -1733,6 +1738,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             kind = 8
         elif name == "successor-free-page-arena":
             kind = 9
+        elif name == "successor-root-publication-state":
+            kind = 10
         else:
             kind = 3
         add_resource(
@@ -2094,6 +2101,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "free_page_arena": virtual_base + allocator_arena_offset,
             "free_page_arena_physical": physical_base + allocator_arena_offset,
             "free_page_bytes": args.free_page_bytes,
+            "publication_state": virtual_base + publication_state_offset,
+            "publication_capacity": PUBLICATION_STATE_BYTES,
             "boot_task": boot_state["task"]["address"],
             "boot_mm": boot_state["mm"]["address"],
             "boot_stack": boot_state["stack"]["address"],
@@ -2278,6 +2287,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "active_ist_roots": len(active_ist),
                 "allocator_pages": allocator_state["pages"],
                 "allocator_free_pages": allocator_state["free_pages"],
+                "publication_state_pages":
+                    PUBLICATION_STATE_BYTES // PAGE_BYTES,
                 "cpu_stacks": args.cpu_count,
                 "executor_contexts": len(executor_contexts),
                 "executor_stacks": len(executor_stacks),
@@ -2312,6 +2323,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "per_cpu_gdt_tss_roots_materialized": True,
             "per_cpu_descriptor_koperations_semantic_bound": True,
             "successor_free_page_arena_instantiated": True,
+            "successor_root_publication_state_instantiated": True,
             "successor_allocator_component_state_migration_required": True,
             "root_publication_required": True,
             "machine_handoff_required": True,
