@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "tools/component-gen"))
 
 import target_successor_executor as EXECUTOR  # noqa: E402
 import target_successor_verifier as VERIFIER  # noqa: E402
+import target_koperation_closure as KOPERATIONS  # noqa: E402
 
 
 def executable_harness() -> None:
@@ -159,11 +160,35 @@ def main() -> int:
     assert "__ebpfos_successor_cpu_root_entry" in source
     assert "__ebpfos_successor_cpu_bootstrap" in source
     assert "__ebpfos_successor_handoff_preflight" in source
-    assert '"movq %cr3, %r8\\n"' in source
+    assert '"movq %rsp, %r10\\n"' in source
     assert '"movq %rsi, %cr3\\n"' in source
-    assert '"movq %cr3, %r9\\n"' in source
-    assert '"movq %r8, %cr3\\n"' in source
+    assert '"movq %rdx, %rsp\\n"' in source
+    assert '"sidtq 0(%rsp)\\n"' in source
+    assert '"lidtq 16(%rsp)\\n"' in source
+    assert '"movl $0xc0000082, %ecx\\n"' in source
+    assert '"wrmsr\\n"' in source
+    assert '"movq %r11, %cr3\\n"' in source
+    assert '"movq %r10, %rsp\\n"' in source
     assert "0x45425046484f4631" in source
+    lidt = KOPERATIONS.decode_system_instruction(
+        bytes.fromhex("0f015c2410"), "lidt")
+    sidt = KOPERATIONS.decode_system_instruction(
+        bytes.fromhex("0f014c2438"), "sidt")
+    assert lidt is not None and lidt["operations"] == [{
+        "op": "system.load-idtr", "source": {
+            "address": {"base": 4, "displacement": 16,
+                        "has_base": True, "has_index": False, "index": 0,
+                        "rip_relative": False, "scale_log2": 0,
+                        "segment": "flat"},
+            "kind": "memory", "width": 80}}]
+    assert sidt is not None and sidt["operations"] == [{
+        "destination": {
+            "address": {"base": 4, "displacement": 56,
+                        "has_base": True, "has_index": False, "index": 0,
+                        "rip_relative": False, "scale_log2": 0,
+                        "segment": "flat"},
+            "kind": "memory", "width": 80},
+        "op": "system.store-idtr"}]
     try:
         EXECUTOR.interpreter_source({0x95, 0xFF}, 32768, 16, 100000)
     except EXECUTOR.ExecutorError:

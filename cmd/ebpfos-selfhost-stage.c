@@ -116,8 +116,10 @@ static int emit_success_marker(
 		" publication_admission=PASS successor_owned_state=1 "
 		"handoff_preflight=PASS successor_code_cpus=%u "
 		"successor_cr3_roundtrip=PASS successor_cr3_cpus=%u "
+		"successor_root_roundtrip=PASS successor_root_cpus=%u "
 		"root_publication=NOT_PERFORMED execution_ready=0\n",
-		preflight->observed_cpus, preflight->cr3_switched_cpus);
+		preflight->observed_cpus, preflight->cr3_switched_cpus,
+		preflight->root_register_cpus);
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
 	length += written;
@@ -358,12 +360,15 @@ int main(void)
 	    preflight_request.published ||
 	    preflight_request.observed_cpus != EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.cr3_switched_cpus !=
+		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
+	    preflight_request.root_register_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS) {
 		fprintf(stderr,
-			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u published=%u\n",
+			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u published=%u\n",
 			errno, preflight_request.preflighted,
 			preflight_request.observed_cpus,
 			preflight_request.cr3_switched_cpus,
+			preflight_request.root_register_cpus,
 			preflight_request.published);
 		return 7;
 	}

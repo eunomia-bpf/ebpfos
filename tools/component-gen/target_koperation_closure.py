@@ -193,8 +193,9 @@ def target_semantics(path: pathlib.Path, base: Mapping[str, Any]) \
             if (set(decoder) != {"kind", "operation"} or
                     decoder["operation"] not in {
                         "control-register", "far-return", "gs-base",
-                        "gs-memory", "halt", "lgdt", "lsl", "mfence",
-                        "segment-register", "sysret", "ud1", "verw",
+                        "gs-memory", "halt", "lgdt", "lidt", "lsl",
+                        "mfence", "segment-register", "sidt", "sysret",
+                        "ud1", "verw",
                     }):
                 fail("target system decoder is malformed")
         elif kind == "vector-profile":
@@ -925,6 +926,22 @@ def decode_system_instruction(raw: bytes, requested: str) -> dict[str, Any] | No
         address["segment"] = "flat"
         return transition("load-gdtr", source={"address": address,
                                                "kind": "memory", "width": 80})
+
+    if requested in {"lidt", "sidt"} and not repeat and \
+            raw[:2] == b"\x0f\x01" and len(raw) >= 3:
+        expected_group = 3 if requested == "lidt" else 1
+        if (raw[2] >> 3) & 7 != expected_group:
+            return None
+        decoded = whole_image_pages.decode_memory_address(raw, 2, 0)
+        if decoded is None or decoded[1] != len(raw):
+            return None
+        address = decoded[0]
+        if address.pop("absolute"):
+            return None
+        address["segment"] = "flat"
+        memory = {"address": address, "kind": "memory", "width": 80}
+        return transition("load-idtr", source=memory) if requested == "lidt" \
+            else transition("store-idtr", destination=memory)
 
     if requested in {"lsl", "verw"} and not repeat and \
             cursor + 2 < len(raw) and raw[cursor] == 0x0F:
