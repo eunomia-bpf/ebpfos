@@ -1,0 +1,11 @@
+#!/bin/busybox sh
+# shellcheck shell=dash
+/bin/busybox mount -t proc proc /proc 2>/dev/null || true
+/bin/busybox mount -t sysfs sysfs /sys 2>/dev/null || true
+/bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+if ! /bin/ebpfos-selfhost-stage; then
+	echo "EBPFOS_SELFHOST_SUCCESSOR_STAGE_FAIL"
+	exec /bin/busybox poweroff -f
+fi
+echo "EBPFOS_SELFHOST_DONOR_DIAGNOSTIC physical_stage=PASS root_publication=NOT_PERFORMED execution_ready=0"
+exec /bin/busybox poweroff -f

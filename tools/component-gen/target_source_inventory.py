@@ -14,7 +14,9 @@ import argparse
 import json
 import pathlib
 import re
+import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 from typing import Any, Sequence
@@ -25,6 +27,7 @@ import whole_image
 
 FORMAT_VERSION = 1
 SAVED_OBJECT_RE = re.compile(r"^savedcmd_(?P<object>[^ ]+)\s*:=", re.MULTILINE)
+SOURCE_RE = re.compile(r"^source_[^ ]+\s*:=\s*(?P<source>[^\n]+)$", re.MULTILINE)
 
 
 class TargetSourceError(ValueError):
@@ -60,6 +63,167 @@ def object_from_command(command: pathlib.Path, kernel_out: pathlib.Path) -> path
     if len(matches) != 1:
         fail(f"Kbuild command must name exactly one output object: {command}")
     return within(kernel_out / matches[0], kernel_out, "Kbuild object")
+
+
+def source_from_command(command: pathlib.Path, kernel: pathlib.Path,
+                        kernel_out: pathlib.Path,
+                        seen: set[pathlib.Path] | None = None) \
+        -> tuple[pathlib.Path, str, pathlib.Path, list[pathlib.Path]]:
+    if seen is None:
+        seen = set()
+    if command in seen:
+        fail(f"cyclic Kbuild object derivation: {command}")
+    seen.add(command)
+    try:
+        text = command.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise TargetSourceError(f"cannot read Kbuild command {command}: {exc}") from exc
+    matches = SOURCE_RE.findall(text)
+    if len(matches) == 1:
+        raw = pathlib.Path(matches[0].strip())
+        candidates = [raw] if raw.is_absolute() else [kernel_out / raw, kernel / raw]
+        for candidate in candidates:
+            resolved = candidate.resolve()
+            if not resolved.is_file() or candidate.is_symlink():
+                continue
+            for root, owner in ((kernel, "kernel-source"),
+                                (kernel_out, "generated-kbuild-source")):
+                try:
+                    resolved.relative_to(root)
+                except ValueError:
+                    continue
+                return resolved, owner, command, [command]
+        fail(f"Kbuild source escapes the source/build roots or is absent: {raw}")
+    if matches:
+        fail(f"Kbuild command names multiple sources: {command}")
+    saved = [line.split(":=", 1)[1].strip() for line in text.splitlines()
+             if line.startswith("savedcmd_") and ":=" in line]
+    if len(saved) != 1:
+        fail(f"derived Kbuild command lacks one saved command: {command}")
+    try:
+        arguments = shlex.split(saved[0])
+    except ValueError as exc:
+        raise TargetSourceError(f"malformed derived Kbuild command: {command}") from exc
+    output = object_from_command(command, kernel_out)
+    inputs = []
+    for argument in arguments:
+        raw = pathlib.Path(argument)
+        if raw.suffix != ".o":
+            continue
+        candidate = raw if raw.is_absolute() else kernel_out / raw
+        resolved = candidate.resolve()
+        if resolved != output and resolved.is_file():
+            inputs.append(resolved)
+    inputs = sorted(set(inputs))
+    if len(inputs) != 1:
+        fail(f"derived Kbuild object does not have one object input: {command}")
+    child = inputs[0]
+    child_command = child.parent / ("." + child.name + ".cmd")
+    child_command = within(child_command, kernel_out, "derived Kbuild input command")
+    source, owner, compile_command, chain = source_from_command(
+        child_command, kernel, kernel_out, seen)
+    return source, owner, compile_command, [command, *chain]
+
+
+def archive_members(kernel_out: pathlib.Path, ar: str) -> list[pathlib.Path]:
+    archive = regular(kernel_out / "vmlinux.a", "Kbuild vmlinux archive")
+    try:
+        result = subprocess.run([ar, "t", str(archive)], check=True, text=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        detail = exc.stderr.strip() if isinstance(exc, subprocess.CalledProcessError) else str(exc)
+        raise TargetSourceError(f"cannot enumerate Kbuild vmlinux archive: {detail}") from exc
+    members = []
+    seen = set()
+    for line in result.stdout.splitlines():
+        raw = pathlib.Path(line)
+        if not line:
+            fail("empty vmlinux archive member")
+        if raw.is_absolute():
+            try:
+                member = raw.resolve().relative_to(kernel_out)
+            except ValueError:
+                fail(f"vmlinux archive member escapes Kbuild output: {line!r}")
+        else:
+            member = raw
+        if (".." in member.parts or member.suffix != ".o"):
+            fail(f"unsafe or unsupported vmlinux archive member: {line!r}")
+        value = member.as_posix()
+        if value in seen:
+            fail(f"duplicate vmlinux archive member: {value}")
+        seen.add(value)
+        regular(kernel_out / member, "linked Kbuild object")
+        members.append(member)
+    if not members:
+        fail("Kbuild vmlinux archive is empty")
+    return members
+
+
+def linked_unit(member: pathlib.Path, kernel: pathlib.Path,
+                kernel_out: pathlib.Path) -> dict[str, Any]:
+    command = member.parent / ("." + member.name + ".cmd")
+    command_path = within(kernel_out / command, kernel_out, "Kbuild command")
+    object_path = within(kernel_out / member, kernel_out, "Kbuild object")
+    source, source_owner, compile_command, command_chain = source_from_command(
+        command_path, kernel, kernel_out)
+    suffix = source.suffix.lower()
+    if suffix == ".c":
+        lowering = "source-llvm-required"
+        language = "c"
+    elif suffix in {".s", ".S"} or source.suffix == ".S":
+        lowering = "verified-koperation-required"
+        language = "assembly"
+    else:
+        fail(f"linked Kbuild source has unsupported language: {source}")
+    # Clang may emit multiple same-named input sections with different flags
+    # into one relocatable Kbuild object (for example writable and read-only
+    # .init.data).  Symbol ownership is unambiguous by section index, and this
+    # inventory never resolves relocations by section name.
+    with whole_image.ElfImage(
+            object_path, member.as_posix(),
+            allow_duplicate_section_names=True) as image:
+        functions = sorted(
+            ({"bind": symbol["bind"], "name": symbol["name"],
+              "section": image.sections[symbol["section_index"]]["name"],
+              "size": symbol["size"]}
+             for symbol in image.symbols
+             if symbol["type"] == whole_image.STT_FUNC and symbol["size"] and
+             symbol["section_index"] < len(image.sections) and symbol["name"]),
+            key=lambda item: (item["name"], item["section"], item["size"]),
+        )
+        states = sorted(
+            ({"bind": symbol["bind"], "name": symbol["name"],
+              "section": image.sections[symbol["section_index"]]["name"],
+              "size": symbol["size"]}
+             for symbol in image.symbols
+             if symbol["type"] == whole_image.STT_OBJECT and symbol["size"] and
+             symbol["section_index"] < len(image.sections) and symbol["name"]),
+            key=lambda item: (item["name"], item["section"], item["size"]),
+        )
+        relocations = len(image.relocations)
+    source_root = kernel if source_owner == "kernel-source" else kernel_out
+    return {
+        "id": whole_image.stable_id("target-kbuild-unit-v1", member.as_posix(),
+                                    whole_image.sha256_file(object_path)),
+        "member": member.as_posix(),
+        "command": compile_command.relative_to(kernel_out).as_posix(),
+        "command_sha256": whole_image.sha256_file(compile_command),
+        "derivation_commands": [
+            {"file": item.relative_to(kernel_out).as_posix(),
+             "sha256": whole_image.sha256_file(item)}
+            for item in command_chain
+        ],
+        "source": source.relative_to(source_root).as_posix(),
+        "source_owner": source_owner,
+        "source_sha256": whole_image.sha256_file(source),
+        "object_sha256": whole_image.sha256_file(object_path),
+        "language": language,
+        "lowering": lowering,
+        "functions": functions,
+        "states": states,
+        "relocations": relocations,
+        "publication_ready": False,
+    }
 
 
 def function_symbols(image: whole_image.ElfImage) -> dict[str, dict[str, Any]]:
@@ -191,26 +355,112 @@ def generate(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         raise
 
 
+def generate_all(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
+    kernel = pathlib.Path(args.kernel).resolve()
+    kernel_out = pathlib.Path(args.kernel_out).resolve()
+    vmlinux_path = regular(kernel_out / "vmlinux", "target vmlinux")
+    config_path = regular(kernel_out / ".config", "resolved Kbuild config")
+    archive_path = regular(kernel_out / "vmlinux.a", "Kbuild vmlinux archive")
+    stage = pathlib.Path(tempfile.mkdtemp(prefix=".target-source-all-",
+                                          dir=output.parent))
+    try:
+        units = [linked_unit(member, kernel, kernel_out)
+                 for member in archive_members(kernel_out, args.ar)]
+        units.sort(key=lambda item: item["member"])
+        unit_bytes = b"".join(whole_image.canonical_bytes(item) for item in units)
+        (stage / "translation-units.ndjson").write_bytes(unit_bytes)
+        counts = {
+            "translation_units": len(units),
+            "c_translation_units": sum(item["language"] == "c" for item in units),
+            "assembly_translation_units": sum(
+                item["language"] == "assembly" for item in units),
+            "functions": sum(len(item["functions"]) for item in units),
+            "state_symbols": sum(len(item["states"]) for item in units),
+            "relocations": sum(item["relocations"] for item in units),
+            "canonical_bpf": 0,
+            "koperation": 0,
+            "unknown": 0,
+        }
+        if (counts["c_translation_units"] +
+                counts["assembly_translation_units"] != len(units) or
+                not counts["c_translation_units"] or
+                not counts["assembly_translation_units"] or
+                not counts["functions"]):
+            fail("complete Kbuild source closure has an empty classification")
+        manifest = {
+            "artifact_kind": "ebpfos-target-source-inventory",
+            "format_version": FORMAT_VERSION,
+            "scope": "complete-linked-kbuild-vmlinux-archive",
+            "publication_ready": False,
+            "classification_complete": False,
+            "inputs": [
+                {"id": "config", "file": ".config",
+                 "sha256": whole_image.sha256_file(config_path)},
+                {"id": "vmlinux", "file": "vmlinux",
+                 "sha256": whole_image.sha256_file(vmlinux_path)},
+                {"id": "vmlinux-archive", "file": "vmlinux.a",
+                 "sha256": whole_image.sha256_file(archive_path)},
+            ],
+            "counts": counts,
+            "artifacts": {"translation-units.ndjson": {
+                "file": "translation-units.ndjson",
+                "sha256": whole_image.sha256_bytes(unit_bytes),
+                "bytes": len(unit_bytes),
+                "records": len(units),
+            }},
+            "boundary": {
+                "ordinary_c": "source-llvm-required",
+                "assembly": "verified-koperation-required",
+                "runtime": "no component publication or successor execution claim",
+                "native_fallback": 0,
+            },
+        }
+        (stage / "whole-image.manifest.json").write_bytes(
+            whole_image.canonical_bytes(manifest))
+        if output.exists():
+            fail(f"output already exists: {output}")
+        stage.rename(output)
+        return manifest
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
 def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kernel", required=True)
     parser.add_argument("--kernel-out", required=True)
     parser.add_argument("--output", required=True)
-    parser.add_argument("--spec", nargs="+", required=True)
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--spec", nargs="+")
+    selection.add_argument("--all-kbuild", action="store_true")
+    parser.add_argument("--ar", default="ar")
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     try:
-        manifest = generate(args, pathlib.Path(args.output).resolve())
+        manifest = (generate_all(args, pathlib.Path(args.output).resolve())
+                    if args.all_kbuild else
+                    generate(args, pathlib.Path(args.output).resolve()))
     except (TargetSourceError, source_component.SourceComponentError,
             whole_image.WholeImageError) as exc:
         print(f"target-source-inventory: {exc}", file=sys.stderr)
         return 2
-    print("TARGET_SOURCE_INVENTORY_PASS components=%d entities=%d "
-          "publication_ready=false whole_target_claim=NOT_MADE" %
-          (manifest["counts"]["components"], manifest["counts"]["entities"]))
+    if args.all_kbuild:
+        counts = manifest["counts"]
+        print("TARGET_SOURCE_INVENTORY_PASS scope=complete-linked-kbuild "
+              "translation_units=%d c=%d assembly=%d functions=%d states=%d "
+              "relocations=%d canonical_bpf=0 koperation=0 unknown=0 "
+              "publication_ready=false" %
+              (counts["translation_units"], counts["c_translation_units"],
+               counts["assembly_translation_units"], counts["functions"],
+               counts["state_symbols"], counts["relocations"]))
+    else:
+        print("TARGET_SOURCE_INVENTORY_PASS components=%d entities=%d "
+              "publication_ready=false whole_target_claim=NOT_MADE" %
+              (manifest["counts"]["components"], manifest["counts"]["entities"]))
     return 0
 
 

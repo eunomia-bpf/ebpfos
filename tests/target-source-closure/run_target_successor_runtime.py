@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""Map a relocated runtime image and execute its real successor executor."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import struct
+import subprocess
+import sys
+import tempfile
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/component-gen"))
+
+import source_component  # noqa: E402
+import target_component_graph  # noqa: E402
+import target_source_closure  # noqa: E402
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("runtime")
+    args = parser.parse_args()
+    directory = pathlib.Path(args.runtime).resolve()
+    manifest_path = directory / "runtime-image.manifest.json"
+    manifest = target_source_closure.load_canonical(manifest_path)
+    if (manifest.get("artifact_kind") != "ebpfos-target-successor-runtime-image" or
+            manifest.get("all_relocations_applied") is not True or
+            manifest.get("wx_exclusive") is not True or
+            manifest.get("compiled_tinyconfig_idt_instantiated") is not True or
+            manifest.get("all_idt_vectors_owned") is not True or
+            manifest.get("successor_page_tables_instantiated") is not True or
+            manifest.get("successor_cr3_materialized") is not True or
+            manifest.get("machine_root_values_materialized") is not True or
+            manifest.get("per_cpu_successor_reverification_materialized") is not True):
+        raise ValueError("runtime probe input is incomplete")
+    for name in ("successor-runtime.bin", "runtime-resources.ndjson",
+                 "runtime-entry-points.json", "vector-root-table.ndjson",
+                 "compiled-idt-lineage.json", "page-mappings.ndjson",
+                 "machine-root-table.ndjson", "verifier-jobs.ndjson"):
+        path = directory / name
+        if manifest["artifacts"][name]["sha256"] != \
+                source_component.sha256_file(path):
+            raise ValueError(f"runtime artifact identity differs: {name}")
+    authoritative = (directory / "successor-runtime.bin").read_bytes()
+    authoritative_entries = target_source_closure.load_canonical(
+        directory / "runtime-entry-points.json")
+    vector_roots_path = directory / "vector-root-table.ndjson"
+    vector_roots = target_component_graph.load_records(
+        vector_roots_path,
+        manifest["artifacts"][vector_roots_path.name]["records"])
+    resources_path = directory / "runtime-resources.ndjson"
+    resources = target_component_graph.load_records(
+        resources_path, manifest["artifacts"][resources_path.name]["records"])
+    mappings_path = directory / "page-mappings.ndjson"
+    mappings = target_component_graph.load_records(
+        mappings_path, manifest["artifacts"][mappings_path.name]["records"])
+    roots_path = directory / "machine-root-table.ndjson"
+    roots = target_component_graph.load_records(
+        roots_path, manifest["artifacts"][roots_path.name]["records"])
+    verifier_jobs_path = directory / "verifier-jobs.ndjson"
+    verifier_jobs = target_component_graph.load_records(
+        verifier_jobs_path,
+        manifest["artifacts"][verifier_jobs_path.name]["records"])
+    base = manifest["inputs"]["virtual_base"]
+    idt_offset = authoritative_entries["idt"] - base
+    if len(vector_roots) != 256 or idt_offset < 0 or \
+            4096 > len(authoritative) - idt_offset:
+        raise ValueError("compiled IDT extent differs")
+    descriptor_ids = set()
+    for index, value in enumerate(vector_roots):
+        if (value.get("vector") != index or value.get("native_fallback") != 0 or
+                value.get("donor_resource") is not False or
+                value.get("descriptor_id") in descriptor_ids):
+            raise ValueError("compiled IDT vector identity differs")
+        descriptor_ids.add(value["descriptor_id"])
+        low, segment, bits, middle, high, reserved = struct.unpack_from(
+            "<HHHHII", authoritative, idt_offset + index * 16)
+        target = low | middle << 16 | high << 32
+        if (target != value["target"] or segment != value["segment"] or
+                bits != value["bits"] or reserved):
+            raise ValueError("compiled IDT descriptor bytes differ")
+        executable = [resource for resource in resources
+                      if resource["kind"] == 2 and resource["rights"] == 5 and
+                      resource["virtual_address"] <= target <
+                      resource["virtual_address"] + resource["bytes"]]
+        if len(executable) != 1:
+            raise ValueError("compiled IDT target lacks exact KOperation authority")
+    invalid_op = vector_roots[6]
+    fallback_offset = authoritative_entries["ud_fallback_pointer"] - base
+    fallback = struct.unpack_from("<Q", authoritative, fallback_offset)[0]
+    if (invalid_op.get("canonical_target_name") != "asm_exc_invalid_op" or
+            invalid_op.get("canonical_target") != fallback):
+        raise ValueError("invalid-op portal fallback identity differs")
+    physical_base = authoritative_entries["physical_load_base"]
+    page_table_offset = authoritative_entries["page_tables"] - base
+    if authoritative_entries["cr3"] != physical_base + page_table_offset:
+        raise ValueError("successor CR3 does not identify its page-table arena")
+    physical_mask = 0x000ffffffffff000
+
+    def physical_u64(physical: int, index: int) -> int:
+        offset = physical - physical_base + index * 8
+        if offset < 0 or 8 > len(authoritative) - offset:
+            raise ValueError("successor page-table link escapes physical image")
+        return struct.unpack_from("<Q", authoritative, offset)[0]
+
+    for mapping in mappings:
+        address = mapping["virtual_address"]
+        pml4e = physical_u64(authoritative_entries["cr3"],
+                             (address >> 39) & 0x1ff)
+        pdpte = physical_u64(pml4e & physical_mask,
+                            (address >> 30) & 0x1ff)
+        pde = physical_u64(pdpte & physical_mask,
+                          (address >> 21) & 0x1ff)
+        pte = physical_u64(pde & physical_mask, (address >> 12) & 0x1ff)
+        expected_write = "w" in mapping["permissions"]
+        expected_nx = "x" not in mapping["permissions"]
+        if (not pml4e & 1 or not pdpte & 1 or not pde & 1 or not pte & 1 or
+                pte & physical_mask != mapping["physical_address"] or
+                bool(pte & 2) != expected_write or
+                bool(pte & (1 << 63)) != expected_nx or pte & 4):
+            raise ValueError("successor page-table walk differs from W^X mapping")
+    idt_resources = [value for value in resources
+                     if value["virtual_address"] == authoritative_entries["idt"] and
+                     value["bytes"] == 4096 and value["permissions"] == "r"]
+    page_table_resources = [value for value in resources
+                            if value["kind"] == 7 and
+                            value["virtual_address"] ==
+                            authoritative_entries["page_tables"]]
+    idt_mappings = [value for value in mappings
+                    if value["virtual_address"] == authoritative_entries["idt"] and
+                    value["permissions"] == "r"]
+    if (len(idt_resources) != 1 or len(page_table_resources) != 1 or
+            len(idt_mappings) != 1):
+        raise ValueError("successor IDT/page-table typed ownership differs")
+    cpu_roots = [value for value in roots if value["kind"] == "cpu-context"]
+    if (len(cpu_roots) != 4 or {value["cpu"] for value in cpu_roots} !=
+            {0, 1, 2, 3} or
+            any(value["pc"] != authoritative_entries["cpu_root_entry"] or
+                value["lstar"] != authoritative_entries["lstar"] or
+                value["idtr_address"] != authoritative_entries["idt"] or
+                value["cr3"] != authoritative_entries["cr3"] or
+                value["executor_context"] !=
+                authoritative_entries["executor_contexts"][value["cpu"]] or
+                value["executor_stack"] !=
+                authoritative_entries["executor_stacks"][value["cpu"]] or
+                value["published"] is not False or
+                value["native_fallback"] != 0 for value in cpu_roots)):
+        raise ValueError("successor four-CPU root values differ")
+    if (len(set(authoritative_entries["executor_contexts"])) != 4 or
+            len(set(authoritative_entries["executor_stacks"])) != 4):
+        raise ValueError("successor executor state is shared across CPUs")
+    for name, expected in (
+            ("cpu_context_table", authoritative_entries["executor_contexts"]),
+            ("cpu_stack_low_table", [
+                value["sp"] - manifest["inputs"]["cpu_stack_bytes"]
+                                     for value in cpu_roots]),
+            ("cpu_stack_high_table", [value["sp"] for value in cpu_roots])):
+        offset = authoritative_entries[name] - base
+        actual = list(struct.unpack_from("<QQQQ", authoritative, offset))
+        if actual != expected:
+            raise ValueError("successor generated per-CPU root table differs")
+    if ({value["kind"] for value in roots} !=
+            {"cpu-context", "apic-timer-vector", "uart-pio-component"}):
+        raise ValueError("successor machine-root kinds differ")
+    if (len(verifier_jobs) != 10 or
+            any(value["native_fallback"] != 0 or
+                value["program_bytes"] % 8 for value in verifier_jobs)):
+        raise ValueError("successor verifier job closure differs")
+    for job in verifier_jobs:
+        executable = [resource for resource in resources
+                      if resource["kind"] == 1 and resource["rights"] == 5 and
+                      resource["virtual_address"] <= job["program"] and
+                      job["program_bytes"] <= resource["bytes"] -
+                      (job["program"] - resource["virtual_address"])]
+        if len(executable) != 1:
+            raise ValueError("successor verifier job lacks canonical BPF authority")
+    for pointer_name, expected in (
+            ("verifier_entry_pointer",
+             authoritative_entries["verifier_component"]),
+            ("verifier_jobs_pointer", authoritative_entries["verifier_jobs"]),
+            ("verifier_job_count_pointer", len(verifier_jobs))):
+        offset = authoritative_entries[pointer_name] - base
+        if struct.unpack_from("<Q", authoritative, offset)[0] != expected:
+            raise ValueError("successor verifier bootstrap pointer differs")
+    runtime_path = directory / "successor-executor-probe.bin"
+    runtime_artifact = manifest["artifacts"][runtime_path.name]
+    if runtime_artifact["sha256"] != source_component.sha256_file(runtime_path):
+        raise ValueError("runtime executor probe identity differs")
+    segments_path = directory / "executor-probe-segments.ndjson"
+    segments = target_component_graph.load_records(
+        segments_path, manifest["artifacts"][segments_path.name]["records"])
+    entries = target_source_closure.load_canonical(
+        directory / "executor-probe-entry-points.json")
+    tag = int(manifest["inputs"]["runtime_authority_profile"].removeprefix(
+        "sha256:")[:16], 16)
+    rows = ",\n".join(
+        "        {0x%xULL, 0x%xULL, 0x%xULL, %d}" % (
+            value["virtual_address"], value["virtual_offset"], value["bytes"],
+            {"r": 1, "rw": 3, "rx": 5}[value["permissions"]])
+        for value in segments)
+    authority_rows = "\n".join(
+        "    resources[%d] = (struct resource){0x%xULL, 0x%xULL, "
+        "authority_image + 0x%xULL, 1, %d, %d};" % (
+            index, value["virtual_address"], value["bytes"],
+            value["virtual_offset"], value["rights"], value["kind"])
+        for index, value in enumerate(resources))
+    authority_count = len(resources)
+    source = f"""\
+#include <errno.h>
+#include <fcntl.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#ifndef MAP_FIXED_NOREPLACE
+#define MAP_FIXED_NOREPLACE 0x100000
+#endif
+typedef uint8_t u8; typedef uint32_t u32; typedef uint64_t u64;
+struct resource {{ u64 start, bytes; u8 *host; u64 epoch; u32 rights, kind; }};
+struct portal {{ u64 target, tag; u32 index, direction; }};
+struct call_frame {{ u64 return_pc, r6, r7, r8, r9, r10; }};
+struct context {{
+    struct resource *resources; struct portal *portals;
+    u64 resource_count, portal_count, epoch, authority, stack_start,
+        stack_bytes, fuel;
+    u32 depth, active; struct call_frame calls[16];
+}};
+struct invocation {{ u64 arguments[5], value; }};
+struct segment {{ u64 address, offset, bytes; int protection; }};
+typedef int (*root_fn)(struct context *, u64, struct invocation *);
+
+int main(int argc, char **argv)
+{{
+    static const struct segment segments[] = {{
+{rows}
+    }};
+    static u8 program[] = {{
+        0xb7,0x01,0,0,9,0,0,0,
+        0x7b,0x1a,0xf8,0xff,0,0,0,0,
+        0x79,0xa0,0xf8,0xff,0,0,0,0,
+        0x95,0,0,0,0,0,0,0}};
+    static u8 stack[2048 * 16];
+    struct resource resources[{authority_count + 2}];
+    struct portal portals[1] = {{{{0}}}};
+    struct context context = {{0}}; struct invocation invocation = {{0}};
+    struct stat status, authority_status;
+    u8 *image, *authority_image; int fd, authority_fd, bootstrap_status; size_t i;
+    if (argc != 3 || (fd = open(argv[1], O_RDONLY)) < 0 || fstat(fd, &status))
+        return 10;
+    image = malloc((size_t)status.st_size);
+    if (!image || read(fd, image, (size_t)status.st_size) != status.st_size)
+        return 11;
+    close(fd);
+    for (i = 0; i < sizeof(segments) / sizeof(segments[0]); ++i) {{
+        const struct segment *s = &segments[i];
+        u64 start = s->address & ~4095ULL;
+        u64 end = (s->address + s->bytes + 4095) & ~4095ULL;
+        void *mapped = mmap((void *)(uintptr_t)start, end - start,
+                            PROT_READ | PROT_WRITE,
+                            MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE,
+                            -1, 0);
+        if (mapped == MAP_FAILED) return 20 + (int)i;
+        memcpy((void *)(uintptr_t)s->address, image + s->offset, s->bytes);
+        if (mprotect((void *)(uintptr_t)start, end - start, s->protection))
+            return 40 + (int)i;
+    }}
+    resources[0] = (struct resource){{
+        (u64)(uintptr_t)program, sizeof(program), program, 1, 5, 1}};
+    resources[1] = (struct resource){{
+        (u64)(uintptr_t)stack, sizeof(stack), stack, 1, 3, 4}};
+    context.resources = resources; context.portals = portals;
+    context.resource_count = 2; context.portal_count = 0; context.epoch = 1;
+    context.authority = 0x{tag:016x}ULL;
+    context.stack_start = (u64)(uintptr_t)stack;
+    context.stack_bytes = sizeof(stack); context.fuel = 1000;
+    if (((root_fn)(uintptr_t)0x{entries['root_executor']:x}ULL)(
+            &context, (u64)(uintptr_t)program, &invocation) ||
+        invocation.value != 9) return 80;
+    resources[0].kind = 2; context.fuel = 1000; invocation.value = 0;
+    if (((root_fn)(uintptr_t)0x{entries['root_executor']:x}ULL)(
+            &context, (u64)(uintptr_t)program, &invocation) != -2) return 81;
+    authority_fd = open(argv[2], O_RDONLY);
+    if (authority_fd < 0 || fstat(authority_fd, &authority_status)) return 82;
+    authority_image = malloc((size_t)authority_status.st_size);
+    if (!authority_image ||
+        read(authority_fd, authority_image, (size_t)authority_status.st_size) !=
+            authority_status.st_size) return 83;
+    close(authority_fd);
+{authority_rows}
+    resources[{authority_count}] = (struct resource){{
+        (u64)(uintptr_t)program, sizeof(program), program, 1, 5, 1}};
+    resources[{authority_count + 1}] = (struct resource){{
+        (u64)(uintptr_t)stack, sizeof(stack), stack, 1, 3, 4}};
+    context.resources = resources;
+    context.resource_count = {authority_count + 2};
+    context.stack_start = (u64)(uintptr_t)stack;
+    context.stack_bytes = sizeof(stack); context.fuel = 100000000;
+    context.depth = 0; context.active = 0; invocation.value = 0;
+    *(u64 *)(uintptr_t)0x{entries['verifier_entry_pointer']:x}ULL =
+        0x{authoritative_entries['verifier_component']:x}ULL;
+    *(u64 *)(uintptr_t)0x{entries['verifier_jobs_pointer']:x}ULL =
+        0x{authoritative_entries['verifier_jobs']:x}ULL;
+    *(u64 *)(uintptr_t)0x{entries['verifier_job_count_pointer']:x}ULL =
+        {len(verifier_jobs)};
+    bootstrap_status = ((root_fn)(uintptr_t)0x{entries['cpu_bootstrap']:x}ULL)(
+        &context, (u64)(uintptr_t)program, &invocation);
+    if (bootstrap_status || invocation.value != 9) {{
+        dprintf(2, "bootstrap status=%d value=%llu fuel=%llu depth=%u active=%u\\n",
+                bootstrap_status, (unsigned long long)invocation.value,
+                (unsigned long long)context.fuel, context.depth, context.active);
+        return 84;
+    }}
+    return 0;
+}}
+"""
+    with tempfile.TemporaryDirectory(prefix="ebpfos-runtime-probe-") as temporary:
+        temporary_path = pathlib.Path(temporary)
+        source_path = temporary_path / "runtime-probe.c"
+        binary_path = temporary_path / "runtime-probe"
+        source_path.write_text(source, encoding="ascii")
+        build = subprocess.run(
+            ["/usr/bin/clang", "-O2", str(source_path), "-o", str(binary_path)],
+            text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if build.returncode:
+            raise RuntimeError(build.stderr)
+        run = subprocess.run(
+            [str(binary_path), str(runtime_path),
+             str(directory / "successor-runtime.bin")], check=False)
+        if run.returncode:
+            raise RuntimeError(f"relocated runtime probe exited {run.returncode}")
+    print("TARGET_SUCCESSOR_RUNTIME_EXECUTION_PASS relocated_executor=PASS "
+          "compiled_idt_vectors=256 descriptor_identity=PASS "
+          "cr3_page_walk=PASS immutable_idt=PASS bpf_stack_memory=PASS "
+          "cpu_roots=4 apic_uart_roots=PASS isa_authority_negative=PASS "
+          "successor_reverification_jobs=10 successor_reverification_execution=PASS "
+          "native_fallback=0")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

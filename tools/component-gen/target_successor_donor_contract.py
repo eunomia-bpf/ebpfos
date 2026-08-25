@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Generate the fail-closed donor staging ABI contract for one runtime image."""
+
+from __future__ import annotations
+
+import argparse
+import pathlib
+import shutil
+import sys
+import tempfile
+from typing import Any, Sequence
+
+import source_component
+import target_component_graph
+import target_source_closure
+
+
+class ContractError(ValueError):
+    pass
+
+
+def fail(message: str) -> None:
+    raise ContractError(message)
+
+
+def c_u64_array(name: str, values: Sequence[int]) -> str:
+    body = ", ".join(f"0x{value:016x}ULL" for value in values)
+    return f"static const uint64_t {name}[4] = {{ {body} }};\n"
+
+
+def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
+    manifest_path = runtime / "runtime-image.manifest.json"
+    manifest = target_source_closure.load_canonical(manifest_path)
+    if (manifest.get("artifact_kind") != "ebpfos-target-successor-runtime-image" or
+            manifest.get("counts", {}).get("unknown") != 0 or
+            manifest.get("counts", {}).get("native_fallback") != 0 or
+            manifest.get("all_idt_vectors_owned") is not True or
+            manifest.get("successor_page_tables_instantiated") is not True or
+            manifest.get("per_cpu_successor_reverification_materialized") is not True or
+            manifest.get("publication_ready") is not False or
+            manifest.get("execution_ready") is not False):
+        fail("successor runtime is not a complete pre-publication staging input")
+    for name, descriptor in manifest.get("artifacts", {}).items():
+        path = runtime / name
+        if (not path.is_file() or descriptor.get("file") != name or
+                descriptor.get("bytes") != path.stat().st_size or
+                descriptor.get("sha256") != source_component.sha256_file(path)):
+            fail(f"successor runtime artifact identity differs: {name}")
+    entries = target_source_closure.load_canonical(
+        runtime / "runtime-entry-points.json")
+    roots = target_component_graph.load_records(
+        runtime / "machine-root-table.ndjson",
+        manifest["artifacts"]["machine-root-table.ndjson"]["records"])
+    cpu_roots = sorted(
+        (value for value in roots if value.get("kind") == "cpu-context"),
+        key=lambda value: value["cpu"])
+    if (len(cpu_roots) != 4 or [value["cpu"] for value in cpu_roots] !=
+            list(range(4)) or any(value.get("published") is not False or
+                                  value.get("native_fallback") != 0
+                                  for value in cpu_roots)):
+        fail("successor donor contract lacks four unpublished CPU roots")
+    runtime_image = runtime / "successor-runtime.bin"
+    image_digest = source_component.sha256_file(runtime_image)
+    digest_bytes = bytes.fromhex(image_digest.removeprefix("sha256:"))
+    header = """\
+/* Generated from one authenticated self-host successor runtime image. */
+#ifndef EBPFOS_SUCCESSOR_DONOR_CONTRACT_H
+#define EBPFOS_SUCCESSOR_DONOR_CONTRACT_H
+#include <stdint.h>
+#define EBPFOS_SUCCESSOR_IMAGE_PATH "/opt/ebpfos/successor-runtime.bin"
+"""
+    header += f"#define EBPFOS_SUCCESSOR_IMAGE_BYTES {runtime_image.stat().st_size}ULL\n"
+    for name in ("physical_load_base", "virtual_base", "cr3", "idt", "lstar",
+                 "cpu_root_entry"):
+        header += f"#define EBPFOS_SUCCESSOR_{name.upper()} 0x{entries[name]:016x}ULL\n"
+    header += f"#define EBPFOS_SUCCESSOR_MAPPED_PAGES {manifest['counts']['mapped_pages']}ULL\n"
+    header += c_u64_array(
+        "ebpfos_successor_cpu_stacks",
+        [value["sp"] for value in cpu_roots])
+    header += c_u64_array(
+        "ebpfos_successor_cpu_contexts",
+        [value["executor_context"] for value in cpu_roots])
+    header += "static const unsigned char ebpfos_successor_image_sha256[32] = { "
+    header += ", ".join(f"0x{value:02x}" for value in digest_bytes)
+    header += " };\n#endif\n"
+    stage = pathlib.Path(tempfile.mkdtemp(
+        prefix=".target-successor-donor-contract-", dir=output.parent))
+    try:
+        header_path = stage / "successor-donor-contract.h"
+        header_path.write_text(header, encoding="ascii")
+        result = {
+            "artifact_kind": "ebpfos-target-successor-donor-contract",
+            "format_version": 1,
+            "inputs": {
+                "generator_sha256": source_component.sha256_file(
+                    pathlib.Path(__file__).resolve()),
+                "runtime_manifest_sha256":
+                    source_component.sha256_file(manifest_path),
+                "runtime_image_sha256": image_digest,
+            },
+            "counts": {
+                "image_bytes": runtime_image.stat().st_size,
+                "mapped_pages": manifest["counts"]["mapped_pages"],
+                "cpus": 4, "idt_vectors": 256,
+                "unknown": 0, "native_fallback": 0,
+            },
+            "artifacts": {
+                header_path.name: {
+                    "file": header_path.name,
+                    "bytes": header_path.stat().st_size,
+                    "sha256": source_component.sha256_file(header_path),
+                },
+            },
+            "physical_staging_required": True,
+            "root_publication_required": True,
+            "publication_ready": False,
+            "execution_ready": False,
+        }
+        (stage / "donor-contract.manifest.json").write_bytes(
+            source_component.canonical(result))
+        stage.rename(output)
+        return result
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runtime", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    runtime = pathlib.Path(args.runtime).resolve()
+    output = pathlib.Path(args.output).resolve()
+    try:
+        if not output.parent.is_dir() or output.exists():
+            fail("donor contract output boundary is invalid")
+        result = generate(runtime, output)
+    except (ContractError, OSError, ValueError, KeyError) as error:
+        print(f"target-successor-donor-contract: {error}", file=sys.stderr)
+        return 2
+    print("TARGET_SUCCESSOR_DONOR_CONTRACT_INCOMPLETE bytes=%d mapped_pages=%d "
+          "cpus=4 idt_vectors=256 physical_staging_required=1 "
+          "root_publication_required=1 execution_ready=0" % (
+              result["counts"]["image_bytes"],
+              result["counts"]["mapped_pages"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

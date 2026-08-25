@@ -224,7 +224,8 @@ def executable(path: pathlib.Path, description: str) -> pathlib.Path:
 class ElfImage:
     """Minimal strict ELF64 reader for linked kernels, modules, and BPF ELF."""
 
-    def __init__(self, path: pathlib.Path, image_id: str):
+    def __init__(self, path: pathlib.Path, image_id: str,
+                 *, allow_duplicate_section_names: bool = False):
         self.path = path.resolve()
         self.image_id = image_id
         if not self.path.is_file() or self.path.is_symlink():
@@ -235,6 +236,7 @@ class ElfImage:
         self.section_by_name: dict[str, dict[str, Any]] = {}
         self.symbols: list[dict[str, Any]] = []
         self.relocations: list[dict[str, Any]] = []
+        self.allow_duplicate_section_names = allow_duplicate_section_names
         self._parse()
 
     def close(self) -> None:
@@ -309,8 +311,10 @@ class ElfImage:
                 self.slice(section["offset"], section["size"], f"section {name!r}")
             if name:
                 if name in self.section_by_name:
-                    fail(f"duplicate ELF section {name!r} in {self.image_id}")
-                self.section_by_name[name] = section
+                    if not self.allow_duplicate_section_names:
+                        fail(f"duplicate ELF section {name!r} in {self.image_id}")
+                else:
+                    self.section_by_name[name] = section
             self.sections.append(section)
 
         symbols_by_table: dict[int, list[dict[str, Any]]] = {}

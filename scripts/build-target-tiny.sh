@@ -73,6 +73,16 @@ if [ -n "${TARGET_TINY_RUNTIME_IMAGE:-}" ] ||
 		"$STAGE/opt/target/runtime/runtime-root.json"
 	cp "$TARGET_TINY_RUNTIME_RUNNER" "$STAGE/bin/ebpfos-target-root-test"
 fi
+if [ -n "${SELFHOST_SUCCESSOR_RUNTIME:-}" ] ||
+	[ -n "${SELFHOST_SUCCESSOR_DONOR_LOADER:-}" ]; then
+	test -d "${SELFHOST_SUCCESSOR_RUNTIME:?}"
+	test -x "${SELFHOST_SUCCESSOR_DONOR_LOADER:?}"
+	mkdir -p "$STAGE/opt/ebpfos"
+	cp "$SELFHOST_SUCCESSOR_RUNTIME/successor-runtime.bin" \
+		"$STAGE/opt/ebpfos/successor-runtime.bin"
+	cp "$SELFHOST_SUCCESSOR_DONOR_LOADER" \
+		"$STAGE/bin/ebpfos-selfhost-stage"
+fi
 
 make -C "$KERNEL" O="$SEED_OUT" ARCH=x86_64 tinyconfig
 cp "$SEED_OUT/.config" "$SEED_OUT/tinyconfig.baseline"
@@ -149,7 +159,11 @@ seed_objects=$(python3 -c 'import json,sys; print(",".join(item["object"].rsplit
 koperation_executor=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["seed_native_nucleus"]["koperation_executor"])' "$OUT/ebpfos-target-config-lineage.json")
 
 cp "$BUSYBOX" "$STAGE/bin/busybox"
-cp "$ROOT/target/tiny/init" "$STAGE/init"
+if [ -n "${SELFHOST_SUCCESSOR_RUNTIME:-}" ]; then
+	cp "$ROOT/target/selfhost/init" "$STAGE/init"
+else
+	cp "$ROOT/target/tiny/init" "$STAGE/init"
+fi
 chmod 0755 "$STAGE/init" "$STAGE/bin/busybox"
 ln -s busybox "$STAGE/bin/sh"
 find "$STAGE" -exec touch -h -d '@0' {} +

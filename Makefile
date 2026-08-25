@@ -13,6 +13,27 @@ TARGET_TINY_COMPONENT_ALT_OUT ?= $(ROOT)/.build/target-tiny/components-alu32-v3
 TARGET_TINY_SOURCE_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-source-test
 TARGET_TINY_RUNTIME_IMAGE_OUT ?= $(ROOT)/.build/target-tiny/runtime-image
 TARGET_TINY_RUNTIME_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-root-test
+SELFHOST_SUCCESSOR_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-successor
+SELFHOST_SUCCESSOR_INVENTORY ?= $(ROOT)/.build/selfhost-successor-kbuild-closure
+SELFHOST_SUCCESSOR_CLOSURE ?= $(ROOT)/.build/selfhost-successor-llvm-closure
+SELFHOST_SUCCESSOR_KOPERATION_CLOSURE ?= $(ROOT)/.build/selfhost-successor-koperation-closure
+SELFHOST_SUCCESSOR_COMPONENT_GRAPH ?= $(ROOT)/.build/selfhost-successor-component-graph
+SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS ?= $(ROOT)/.build/selfhost-successor-canonical-providers
+SELFHOST_SUCCESSOR_LOAD_IMAGE ?= $(ROOT)/.build/selfhost-successor-load-image
+SELFHOST_SUCCESSOR_PORTALS ?= $(ROOT)/.build/selfhost-successor-portals
+SELFHOST_SUCCESSOR_VERIFIER ?= $(ROOT)/.build/selfhost-successor-verifier
+SELFHOST_SUCCESSOR_EXECUTOR ?= $(ROOT)/.build/selfhost-successor-executor
+SELFHOST_SUCCESSOR_RUNTIME ?= $(ROOT)/.build/selfhost-successor-runtime
+SELFHOST_SUCCESSOR_DONOR_CONTRACT ?= $(ROOT)/.build/selfhost-successor-donor-contract
+SELFHOST_SUCCESSOR_DONOR_LOADER ?= $(ROOT)/.build/selfhost-successor-donor-loader
+SELFHOST_DONOR_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-donor
+SELFHOST_DONOR_SEED_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-donor-seed
+SELFHOST_DONOR_INITRAMFS ?= $(ROOT)/.build/selfhost-donor/initramfs.cpio.gz
+SELFHOST_STAGE_RESULT ?= $(ROOT)/results/selfhost-successor-stage-$(shell date -u +%Y%m%dT%H%M%SZ)
+SELFHOST_SUCCESSOR_STACK_ARENA_BYTES ?= 32768
+SELFHOST_SUCCESSOR_BPF_FRAME_BYTES ?= 2048
+SELFHOST_SUCCESSOR_MAX_CALL_DEPTH ?= 16
+SELFHOST_SUCCESSOR_MAX_STEPS ?= 100000000
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
@@ -21,13 +42,23 @@ WHOLE_IMAGE_OBJTOOL ?= $(KERNEL_OUT)/tools/objtool/objtool
 WHOLE_IMAGE_INITRAMFS ?= $(INITRAMFS)
 WHOLE_IMAGE_PAGE_OUT ?= $(ROOT)/.build/whole-image-pages
 WHOLE_IMAGE_PAGE_SEMANTICS ?= $(ROOT)/tools/component-gen/x86-ebpf-semantics.json
+SELFHOST_SUCCESSOR_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-semantic-extension.json
+SELFHOST_SUCCESSOR_CONTROL_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-control-semantic-extension.json
+SELFHOST_SUCCESSOR_ALU_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-alu-semantic-extension.json
+SELFHOST_SUCCESSOR_ALU_EXTRA_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-alu-extra-semantic-extension.json
+SELFHOST_SUCCESSOR_SCALAR_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-scalar-semantic-extension.json
+SELFHOST_SUCCESSOR_INDIRECT_CONTROL_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-indirect-control-semantic-extension.json
+SELFHOST_SUCCESSOR_SYSTEM_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-system-semantic-extension.json
+SELFHOST_SUCCESSOR_VECTOR_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-vector-semantic-extension.json
+SELFHOST_SUCCESSOR_INLINE_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-inline-semantic-extension.json
+SELFHOST_SUCCESSOR_EXECUTOR_SEMANTIC_EXTENSION ?= $(ROOT)/tools/component-gen/target-x86-executor-semantic-extension.json
 WHOLE_IMAGE_OBJDUMP ?= /usr/bin/objdump
 WHOLE_IMAGE_ROOT_PLAN ?= $(ROOT)/.build/whole-image-root-plan.json
 JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -103,6 +134,148 @@ target-tiny-runtime-kvm: target-tiny-runtime-image
 		"$(TARGET_TINY_RESULT)"
 
 kvm-test: target-tiny-runtime-kvm
+
+selfhost-successor-kbuild: check-submodule
+	@JOBS="$(JOBS)" ./scripts/build-selfhost-successor-closure.sh \
+		"$(KERNEL)" "$(SELFHOST_SUCCESSOR_OUT)"
+
+selfhost-successor-inventory: selfhost-successor-kbuild
+	@python3 tools/component-gen/target_source_inventory.py \
+		--kernel "$(KERNEL)" --kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--output "$(SELFHOST_SUCCESSOR_INVENTORY)" --all-kbuild
+
+selfhost-successor-closure: selfhost-successor-inventory
+	@python3 tools/component-gen/target_source_closure.py --root "$(ROOT)" \
+		--kernel "$(KERNEL)" --kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--inventory "$(SELFHOST_SUCCESSOR_INVENTORY)" \
+		--output "$(SELFHOST_SUCCESSOR_CLOSURE)" --clang /usr/bin/clang \
+		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
+		--jobs "$(JOBS)"
+
+selfhost-successor-koperation-closure: selfhost-successor-closure
+	@python3 tools/component-gen/target_koperation_closure.py \
+		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--inventory "$(SELFHOST_SUCCESSOR_INVENTORY)" \
+		--source-closure "$(SELFHOST_SUCCESSOR_CLOSURE)" \
+		--semantics "$(WHOLE_IMAGE_PAGE_SEMANTICS)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_CONTROL_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_ALU_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_ALU_EXTRA_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_SCALAR_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_INDIRECT_CONTROL_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_SYSTEM_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_VECTOR_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_INLINE_SEMANTIC_EXTENSION)" \
+		--clang-x86 /usr/bin/clang \
+		--objdump "$(WHOLE_IMAGE_OBJDUMP)" \
+		--output "$(SELFHOST_SUCCESSOR_KOPERATION_CLOSURE)"
+
+selfhost-successor-component-graph: selfhost-successor-koperation-closure
+	@python3 tools/component-gen/target_component_graph.py \
+		--source-closure "$(SELFHOST_SUCCESSOR_CLOSURE)" \
+		--koperation-closure "$(SELFHOST_SUCCESSOR_KOPERATION_CLOSURE)" \
+		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
+		--output "$(SELFHOST_SUCCESSOR_COMPONENT_GRAPH)"
+
+selfhost-successor-canonical-providers: selfhost-successor-component-graph
+	@python3 tools/component-gen/target_component_providers.py \
+		--component-graph "$(SELFHOST_SUCCESSOR_COMPONENT_GRAPH)" \
+		--source-closure "$(SELFHOST_SUCCESSOR_CLOSURE)" \
+		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
+		--output "$(SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS)"
+
+selfhost-successor-load-image: selfhost-successor-canonical-providers
+	@python3 tools/component-gen/target_successor_image.py \
+		--component-graph "$(SELFHOST_SUCCESSOR_COMPONENT_GRAPH)" \
+		--canonical-providers "$(SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS)" \
+		--koperation-closure "$(SELFHOST_SUCCESSOR_KOPERATION_CLOSURE)" \
+		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
+		--output "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)"
+
+selfhost-successor-portals: selfhost-successor-load-image
+	@python3 tools/component-gen/target_successor_portals.py \
+		--component-graph "$(SELFHOST_SUCCESSOR_COMPONENT_GRAPH)" \
+		--successor-image "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)" \
+		--output "$(SELFHOST_SUCCESSOR_PORTALS)"
+
+selfhost-successor-verifier: selfhost-successor-portals
+	@python3 tools/component-gen/target_successor_verifier.py \
+		--successor-image "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)" \
+		--portals "$(SELFHOST_SUCCESSOR_PORTALS)" \
+		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_BPF_FRAME_BYTES)" \
+		--max-call-depth "$(SELFHOST_SUCCESSOR_MAX_CALL_DEPTH)" \
+		--max-steps "$(SELFHOST_SUCCESSOR_MAX_STEPS)" \
+		--output "$(SELFHOST_SUCCESSOR_VERIFIER)"
+
+selfhost-successor-executor: selfhost-successor-verifier
+	@python3 tools/component-gen/target_successor_executor.py \
+		--successor-image "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)" \
+		--portals "$(SELFHOST_SUCCESSOR_PORTALS)" \
+		--verifier "$(SELFHOST_SUCCESSOR_VERIFIER)" \
+		--semantics "$(WHOLE_IMAGE_PAGE_SEMANTICS)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_CONTROL_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_ALU_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_ALU_EXTRA_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_SCALAR_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_INDIRECT_CONTROL_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_SYSTEM_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_VECTOR_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_EXECUTOR_SEMANTIC_EXTENSION)" \
+		--semantic-extension "$(SELFHOST_SUCCESSOR_INLINE_SEMANTIC_EXTENSION)" \
+		--clang-x86 /usr/bin/clang --objdump "$(WHOLE_IMAGE_OBJDUMP)" \
+		--successor-stack-frame-bytes "$(SELFHOST_SUCCESSOR_BPF_FRAME_BYTES)" \
+		--max-call-depth "$(SELFHOST_SUCCESSOR_MAX_CALL_DEPTH)" \
+		--max-steps "$(SELFHOST_SUCCESSOR_MAX_STEPS)" \
+		--output "$(SELFHOST_SUCCESSOR_EXECUTOR)"
+
+selfhost-successor-runtime: selfhost-successor-executor
+	@python3 tools/component-gen/target_successor_runtime.py \
+		--successor-image "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)" \
+		--portals "$(SELFHOST_SUCCESSOR_PORTALS)" \
+		--verifier "$(SELFHOST_SUCCESSOR_VERIFIER)" \
+		--executor "$(SELFHOST_SUCCESSOR_EXECUTOR)" \
+		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--output "$(SELFHOST_SUCCESSOR_RUNTIME)"
+
+selfhost-successor-runtime-probe: selfhost-successor-runtime
+	@python3 tests/target-source-closure/run_target_successor_runtime.py \
+		"$(SELFHOST_SUCCESSOR_RUNTIME)"
+
+selfhost-successor-donor-contract: selfhost-successor-runtime
+	@python3 tools/component-gen/target_successor_donor_contract.py \
+		--runtime "$(SELFHOST_SUCCESSOR_RUNTIME)" \
+		--output "$(SELFHOST_SUCCESSOR_DONOR_CONTRACT)"
+
+selfhost-successor-donor-loader: selfhost-successor-donor-contract
+	@./scripts/build-selfhost-successor-donor-loader.sh \
+		"$(SELFHOST_SUCCESSOR_DONOR_CONTRACT)" \
+		"$(SELFHOST_SUCCESSOR_DONOR_LOADER)"
+
+selfhost-successor-stage-image: selfhost-successor-donor-loader
+	@SELFHOST_SUCCESSOR_RUNTIME="$(SELFHOST_SUCCESSOR_RUNTIME)" \
+		SELFHOST_SUCCESSOR_DONOR_LOADER="$(SELFHOST_SUCCESSOR_DONOR_LOADER)" \
+		TARGET_TINY_SEED_OUT="$(SELFHOST_DONOR_SEED_OUT)" JOBS="$(JOBS)" \
+		./scripts/build-target-tiny.sh "$(KERNEL)" \
+		"$(SELFHOST_DONOR_OUT)" "$(SELFHOST_DONOR_INITRAMFS)"
+
+selfhost-successor-stage-kvm: selfhost-successor-stage-image
+	@./scripts/run-selfhost-successor-stage-qemu.sh \
+		"$(SELFHOST_DONOR_OUT)" "$(SELFHOST_DONOR_INITRAMFS)" \
+		"$(SELFHOST_STAGE_RESULT)" "$(SELFHOST_SUCCESSOR_RUNTIME)"
+
+selfhost-successor-closure-check:
+	@python3 tests/target-source-closure/test_target_source_closure.py
+	@python3 tests/target-source-closure/test_target_component_providers.py
+	@python3 tests/target-source-closure/test_target_koperation_providers.py
+	@python3 tests/target-source-closure/test_target_successor_portals.py
+	@python3 tests/target-source-closure/test_target_successor_verifier.py
+	@python3 tests/target-source-closure/test_target_successor_executor.py
+	@python3 tests/target-source-closure/test_target_successor_runtime.py
+	@python3 tests/target-source-closure/test_target_successor_donor_contract.py
 
 koperation-check:
 	@python3 kernel/scripts/ebpfos-koperation-gen-test.py \

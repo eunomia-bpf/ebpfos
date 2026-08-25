@@ -1,0 +1,1220 @@
+#!/usr/bin/env python3
+"""Link the tinyconfig graph and canonical providers into a load-image closure.
+
+The result contains exact successor-owned code/constant/state arena bytes,
+symbol identities and every relocation.  Undefined edges are restricted to
+the already classified KOperation, assembly-semantic, state and linker
+providers.  This stage deliberately does not claim successor verification,
+relocation application, root publication or execution.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+from typing import Any, Mapping, Sequence
+
+import elf_audit
+import source_component
+import target_component_graph
+import target_component_providers
+import target_koperation_closure
+import target_source_closure
+import whole_image
+
+
+FORMAT_VERSION = 1
+RELOCATION_NAMES = {1: "R_BPF_64_64", 2: "R_BPF_64_ABS64",
+                    3: "R_BPF_64_ABS32", 4: "R_BPF_64_NODYLD32",
+                    10: "R_BPF_64_32"}
+PROVIDER_RELOCATIONS = {
+    "verified-koperation-leaf": {10},
+    "generated-assembly-semantic-component": {1, 2, 3, 4, 10},
+    "successor-owned-assembly-state": {1, 2, 3, 4},
+    "generated-successor-linker-symbol": {1, 2, 3, 4},
+    "generated-kbuild-symbol-alias": {10},
+}
+ARENAS = {
+    "successor-code": {"permissions": "rx"},
+    "successor-constant": {"permissions": "r"},
+    "successor-state": {"permissions": "rw"},
+}
+KOPERATION_ARENAS = {
+    "successor-koperation-code": {"permissions": "rx"},
+    "successor-koperation-constant": {"permissions": "r"},
+    "successor-koperation-state": {"permissions": "rw"},
+}
+ASSEMBLY_ARENAS = {
+    "successor-assembly-code": {"permissions": "rx"},
+    "successor-assembly-constant": {"permissions": "r"},
+    "successor-assembly-state": {"permissions": "rw"},
+}
+X86_RELOCATION_NAMES = {
+    1: "R_X86_64_64", 2: "R_X86_64_PC32", 4: "R_X86_64_PLT32",
+    10: "R_X86_64_32", 11: "R_X86_64_32S",
+}
+
+
+class ImageError(ValueError):
+    pass
+
+
+def fail(message: str) -> None:
+    raise ImageError(message)
+
+
+def run(command: Sequence[str], cwd: pathlib.Path, what: str) -> None:
+    try:
+        result = subprocess.run(
+            list(command), cwd=cwd, env=elf_audit.controlled_environment(),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    except OSError as error:
+        fail(f"{what} failed: {error}")
+    if result.returncode:
+        detail = (result.stderr or result.stdout).strip()
+        fail(f"{what} failed: {detail[:8192]}")
+
+
+def authenticated_provider_closure(directory: pathlib.Path,
+                                   graph_manifest_sha256: str) \
+        -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    manifest_path = directory / "canonical-provider-closure.manifest.json"
+    manifest = target_source_closure.load_canonical(manifest_path)
+    counts = manifest.get("counts", {})
+    artifacts = manifest.get("artifacts", {})
+    if (manifest.get("artifact_kind") !=
+            "ebpfos-target-canonical-provider-closure" or
+            manifest.get("format_version") != FORMAT_VERSION or
+            manifest.get("canonical_provider_instantiation_complete") is not True or
+            manifest.get("canonical_provider_llvm_verified") is not True or
+            manifest.get("canonical_provider_bpf_codegen_complete") is not True or
+            counts.get("unknown") != 0 or counts.get("native_fallback") != 0 or
+            manifest.get("inputs", {}).get(
+                "component_graph_manifest_sha256") != graph_manifest_sha256):
+        fail("canonical provider closure is not bound to the component graph")
+    for name in ("canonical-providers.ll", "canonical-providers.bpf.o",
+                 "canonical-provider-instances.ndjson"):
+        path = directory / name
+        artifact = artifacts.get(name)
+        if (not isinstance(artifact, dict) or artifact.get("file") != name or
+                artifact.get("sha256") != source_component.sha256_file(path) or
+                artifact.get("bytes") != path.stat().st_size):
+            fail(f"canonical provider artifact identity differs: {name}")
+    records = target_component_graph.load_records(
+        directory / "canonical-provider-instances.ndjson",
+        artifacts["canonical-provider-instances.ndjson"]["records"])
+    if len(records) != counts["canonical_providers"]:
+        fail("canonical provider instance cardinality differs")
+    return manifest, records
+
+
+def align_up(value: int, alignment: int) -> int:
+    if alignment < 1 or alignment & (alignment - 1):
+        fail("ELF load section has a non-power-of-two alignment")
+    return (value + alignment - 1) & -alignment
+
+
+def arena_for(section: Mapping[str, Any]) -> str:
+    writable = bool(section["flags"] & whole_image.SHF_WRITE)
+    executable = bool(section["flags"] & whole_image.SHF_EXECINSTR)
+    if writable and executable:
+        fail(f"successor section is writable and executable: {section['name']}")
+    if executable:
+        return "successor-code"
+    if writable:
+        return "successor-state"
+    return "successor-constant"
+
+
+def pack_arenas(parsed: Mapping[str, Any], stage: pathlib.Path) \
+        -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    buffers = {name: bytearray() for name in ARENAS}
+    records = []
+    for section in parsed["sections"]:
+        if not section["size"] or not section["flags"] & elf_audit.SHF_ALLOC:
+            continue
+        arena = arena_for(section)
+        alignment = max(1, section["align"])
+        offset = align_up(len(buffers[arena]), alignment)
+        buffers[arena].extend(b"\0" * (offset - len(buffers[arena])))
+        if section["type"] == whole_image.SHT_NOBITS:
+            data = b"\0" * section["size"]
+        else:
+            start = section["offset"]
+            data = parsed["data"][start:start + section["size"]]
+            if len(data) != section["size"]:
+                fail(f"successor section bytes are truncated: {section['name']}")
+        buffers[arena].extend(data)
+        records.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-load-section-v1", section["index"],
+                section["name"], section["type"], section["flags"],
+                section["size"], alignment, arena, offset,
+                source_component.sha256_bytes(data)),
+            "section_index": section["index"], "section": section["name"],
+            "section_type": section["type"], "flags": section["flags"],
+            "bytes": section["size"], "alignment": alignment,
+            "arena": arena, "arena_offset": offset,
+            "sha256": source_component.sha256_bytes(data),
+            "owner": "successor-typed-arena", "donor_resource": False,
+        })
+    summaries = {}
+    for name, specification in ARENAS.items():
+        path = stage / (name + ".bin")
+        path.write_bytes(buffers[name])
+        summaries[name] = {
+            "file": path.name, "bytes": len(buffers[name]),
+            "sha256": source_component.sha256_file(path),
+            "permissions": specification["permissions"],
+            "owner": "successor-typed-arena", "donor_resource": False,
+            "sections": sum(value["arena"] == name for value in records),
+        }
+    return records, summaries
+
+
+def pack_koperation_arenas(parsed: Mapping[str, Any], stage: pathlib.Path) \
+        -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    buffers = {name: bytearray() for name in KOPERATION_ARENAS}
+    records = []
+    for section in parsed["sections"]:
+        if not section["size"] or not section["flags"] & elf_audit.SHF_ALLOC:
+            continue
+        base = arena_for(section).removeprefix("successor-")
+        arena = "successor-koperation-" + base
+        alignment = max(1, section["align"])
+        offset = align_up(len(buffers[arena]), alignment)
+        buffers[arena].extend(b"\0" * (offset - len(buffers[arena])))
+        if section["type"] == whole_image.SHT_NOBITS:
+            data = b"\0" * section["size"]
+        else:
+            start = section["offset"]
+            data = parsed["data"][start:start + section["size"]]
+            if len(data) != section["size"]:
+                fail(f"KOperation section bytes are truncated: {section['name']}")
+        buffers[arena].extend(data)
+        records.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-koperation-section-v1", section["index"],
+                section["name"], section["type"], section["flags"],
+                section["size"], alignment, arena, offset,
+                source_component.sha256_bytes(data)),
+            "section_index": section["index"], "section": section["name"],
+            "section_type": section["type"], "flags": section["flags"],
+            "bytes": section["size"], "alignment": alignment,
+            "arena": arena, "arena_offset": offset,
+            "sha256": source_component.sha256_bytes(data),
+            "owner": "successor-koperation-typed-arena",
+            "donor_resource": False,
+        })
+    summaries = {}
+    for name, specification in KOPERATION_ARENAS.items():
+        path = stage / (name + ".bin")
+        path.write_bytes(buffers[name])
+        summaries[name] = {
+            "file": path.name, "bytes": len(buffers[name]),
+            "sha256": source_component.sha256_file(path),
+            "permissions": specification["permissions"],
+            "owner": "successor-koperation-typed-arena",
+            "donor_resource": False,
+            "sections": sum(value["arena"] == name for value in records),
+        }
+    return records, summaries
+
+
+def pack_assembly_arenas(parsed: Mapping[str, Any], stage: pathlib.Path) \
+        -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    buffers = {name: bytearray() for name in ASSEMBLY_ARENAS}
+    records = []
+    for section in parsed["sections"]:
+        if not section["size"] or not section["flags"] & elf_audit.SHF_ALLOC:
+            continue
+        base = arena_for(section).removeprefix("successor-")
+        arena = "successor-assembly-" + base
+        alignment = max(1, section["align"])
+        offset = align_up(len(buffers[arena]), alignment)
+        buffers[arena].extend(b"\0" * (offset - len(buffers[arena])))
+        if section["type"] == whole_image.SHT_NOBITS:
+            data = b"\0" * section["size"]
+        else:
+            start = section["offset"]
+            data = parsed["data"][start:start + section["size"]]
+            if len(data) != section["size"]:
+                fail(f"assembly section bytes are truncated: {section['name']}")
+        buffers[arena].extend(data)
+        records.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-assembly-section-v1", section["index"],
+                section["name"], section["type"], section["flags"],
+                section["size"], alignment, arena, offset,
+                source_component.sha256_bytes(data)),
+            "section_index": section["index"], "section": section["name"],
+            "section_type": section["type"], "flags": section["flags"],
+            "bytes": section["size"], "alignment": alignment,
+            "arena": arena, "arena_offset": offset,
+            "sha256": source_component.sha256_bytes(data),
+            "owner": "successor-assembly-typed-arena", "donor_resource": False,
+        })
+    summaries = {}
+    for name, specification in ASSEMBLY_ARENAS.items():
+        path = stage / (name + ".bin")
+        path.write_bytes(buffers[name])
+        summaries[name] = {
+            "file": path.name, "bytes": len(buffers[name]),
+            "sha256": source_component.sha256_file(path),
+            "permissions": specification["permissions"],
+            "owner": "successor-assembly-typed-arena", "donor_resource": False,
+            "sections": sum(value["arena"] == name for value in records),
+        }
+    return records, summaries
+
+
+def load_symbols(parsed: Mapping[str, Any],
+                 load_sections: Mapping[int, Mapping[str, Any]]) \
+        -> tuple[list[dict[str, Any]], dict[tuple[int, int], dict[str, Any]]]:
+    records = []
+    by_index = {}
+    for symbol in parsed["symbols"]:
+        section = load_sections.get(symbol["section_index"])
+        if section is None:
+            continue
+        if symbol["value"] > section["bytes"] or \
+                symbol["size"] > section["bytes"] - symbol["value"]:
+            fail(f"successor symbol escapes its load section: {symbol['name']}")
+        key = (symbol["symbol_table_index"], symbol["index"])
+        if key in by_index:
+            fail("successor symbol table identity is duplicated")
+        record = {
+            "id": source_component.stable_id(
+                "tinyconfig-successor-load-symbol-v1", *key, symbol["name"],
+                symbol["bind"], symbol["type"], symbol["section_index"],
+                symbol["value"], symbol["size"]),
+            "symbol_table_index": key[0], "symbol_index": key[1],
+            "name": symbol["name"], "bind": symbol["bind"],
+            "symbol_type": symbol["type"],
+            "section_index": symbol["section_index"],
+            "section": section["section"], "section_id": section["id"],
+            "section_offset": symbol["value"],
+            "arena": section["arena"],
+            "arena_offset": section["arena_offset"] + symbol["value"],
+            "bytes": symbol["size"], "owner": "successor-load-image",
+            "donor_resource": False,
+        }
+        records.append(record)
+        by_index[key] = record
+    records.sort(key=lambda value: (value["symbol_table_index"],
+                                    value["symbol_index"]))
+    return records, by_index
+
+
+def validate_relocation_site(parsed: Mapping[str, Any],
+                             relocation: Mapping[str, Any]) -> None:
+    section = parsed["sections"][relocation["target_index"]]
+    offset = relocation["offset"]
+    width = 4 if relocation["type"] in {3, 4} else 8
+    if offset < 0 or offset + width > section["size"]:
+        fail("successor relocation site escapes its section")
+    start = section["offset"] + offset
+    instruction = parsed["data"][start:start + 16]
+    if relocation["type"] == 10 and (len(instruction) < 8 or
+                                      instruction[0] != elf_audit.BPF_CALL):
+        fail("R_BPF_64_32 does not target a BPF call instruction")
+    if relocation["type"] == 1 and (len(instruction) < 16 or
+                                     instruction[0] != 0x18):
+        fail("R_BPF_64_64 does not target a BPF ldimm64 instruction")
+
+
+def load_relocations(parsed: Mapping[str, Any],
+                     load_sections: Mapping[int, Mapping[str, Any]],
+                     symbols: Mapping[tuple[int, int], Mapping[str, Any]],
+                     remaining: Mapping[str, Mapping[str, Any]]) \
+        -> list[dict[str, Any]]:
+    records = []
+    for relocation in parsed["relocations"]:
+        target = load_sections.get(relocation["target_index"])
+        if target is None:
+            continue
+        if relocation["type"] not in RELOCATION_NAMES:
+            fail(f"successor load image has an unsupported relocation: "
+                 f"{relocation['type']}")
+        validate_relocation_site(parsed, relocation)
+        key = (relocation["symbol_table_index"], relocation["symbol_index"])
+        if relocation["symbol_section_index"] == whole_image.SHN_UNDEF:
+            provider = remaining.get(relocation["symbol"])
+            if provider is None:
+                fail(f"successor relocation has an unknown provider: "
+                     f"{relocation['symbol']}")
+            allowed = PROVIDER_RELOCATIONS.get(provider["provider_kind"])
+            if allowed is None or relocation["type"] not in allowed:
+                fail(f"successor provider relocation type disagrees: "
+                     f"{relocation['symbol']}")
+            provider_id = provider["id"]
+            provenance = "classified-successor-provider"
+        else:
+            symbol = symbols.get(key)
+            if symbol is None:
+                fail("successor internal relocation symbol is absent")
+            provider_id = symbol["id"]
+            provenance = "successor-load-symbol"
+        records.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-load-relocation-v1",
+                relocation["target_index"], relocation["offset"],
+                relocation["type"], relocation["addend"], *key, provider_id),
+            "target_section_index": relocation["target_index"],
+            "target_section": relocation["target"],
+            "target_section_id": target["id"],
+            "target_arena": target["arena"],
+            "target_arena_offset": target["arena_offset"] + relocation["offset"],
+            "offset": relocation["offset"], "type": relocation["type"],
+            "relocation": RELOCATION_NAMES[relocation["type"]],
+            "addend": relocation["addend"],
+            "symbol_table_index": key[0], "symbol_index": key[1],
+            "symbol": relocation["symbol"], "provider_id": provider_id,
+            "provenance": provenance, "application": "required",
+            "native_fallback": 0,
+        })
+    records.sort(key=lambda value: (value["target_section_index"],
+                                    value["offset"], value["type"],
+                                    value["symbol_table_index"],
+                                    value["symbol_index"], value["id"]))
+    return records
+
+
+def authenticated_koperation_object(
+        directory: pathlib.Path, graph_manifest: Mapping[str, Any],
+        graph_providers: Sequence[Mapping[str, Any]]) \
+        -> tuple[dict[str, Any], pathlib.Path, set[str], list[dict[str, Any]]]:
+    manifest_path = directory / "closure.manifest.json"
+    manifest = target_source_closure.load_canonical(manifest_path)
+    counts = manifest.get("counts", {})
+    if (manifest.get("artifact_kind") != "ebpfos-target-koperation-closure" or
+            manifest.get("format_version") != FORMAT_VERSION or
+            manifest.get("semantic_closure_complete") is not True or
+            counts.get("unresolved_semantics") != 0 or
+            counts.get("unknown") != 0 or counts.get("native_fallback") != 0 or
+            graph_manifest.get("inputs", {}).get(
+                "koperation_closure_manifest_sha256") !=
+            source_component.sha256_file(manifest_path)):
+        fail("generated KOperation closure is not bound to the component graph")
+    artifact = manifest.get("artifacts", {}).get("koperation-units.ndjson")
+    units_path = directory / "koperation-units.ndjson"
+    if (not isinstance(artifact, dict) or
+            artifact.get("file") != units_path.name or
+            artifact.get("sha256") != source_component.sha256_file(units_path) or
+            artifact.get("bytes") != units_path.stat().st_size):
+        fail("generated KOperation unit artifact identity differs")
+    records = target_component_graph.load_records(
+        units_path, artifact.get("records"))
+    generated = [record for record in records
+                 if record.get("origin_kind") ==
+                 "generated-inline-koperation-providers"]
+    if len(generated) != 1:
+        fail("generated KOperation object unit is absent")
+    unit = generated[0]
+    value = unit.get("generated_object")
+    if not isinstance(value, dict):
+        fail("generated KOperation object identity is absent")
+    object_path = target_koperation_closure.regular_within(
+        directory / value["file"], directory, "generated KOperation object")
+    if (source_component.sha256_file(object_path) != value.get("sha256") or
+            object_path.stat().st_size != value.get("bytes")):
+        fail("generated KOperation object identity differs")
+    expected = {provider["symbol"] for provider in graph_providers
+                if provider["provider_kind"] == "verified-koperation-leaf"}
+    descriptors = unit.get("generated_koperation_descriptors")
+    actual = ({value.get("symbol") for value in descriptors}
+              if isinstance(descriptors, list) else set())
+    if actual != expected or len(expected) != counts.get(
+            "generated_koperation_descriptors"):
+        fail("generated KOperation provider set differs from component graph")
+    return manifest, object_path, expected, records
+
+
+def parse_x86_object(path: pathlib.Path) -> dict[str, Any]:
+    with whole_image.ElfImage(path, "successor-koperation-object") as image:
+        if image.machine != whole_image.EM_X86_64 or \
+                image.elf_type != whole_image.ET_REL:
+            fail("generated KOperation object is not relocatable x86_64")
+        sections = [dict(value) for value in image.sections]
+        section_indices = {value["name"]: value["index"] for value in sections
+                           if value["name"]}
+        if len(section_indices) != len([value for value in sections if value["name"]]):
+            fail("generated KOperation object has duplicate section names")
+        symbols = [{
+            **value,
+            "symbol_table_index": value["table"],
+            "value": value["address"],
+        } for value in image.symbols]
+        relocations = []
+        for value in image.relocations:
+            target_index = section_indices.get(value["target_section"])
+            if target_index is None:
+                fail("generated KOperation relocation target is absent")
+            relocations.append({
+                **value,
+                "target": value["target_section"],
+                "target_index": target_index,
+                "symbol_table_index": value["symbol_table"],
+            })
+    return {"data": path.read_bytes(), "sections": sections,
+            "symbols": symbols, "relocations": relocations}
+
+
+def semantic_assembly_objects(
+        records: Sequence[Mapping[str, Any]], koperation_dir: pathlib.Path,
+        kernel_out: pathlib.Path) -> list[tuple[dict[str, Any], pathlib.Path]]:
+    result = []
+    for record in records:
+        origin = record.get("origin_kind")
+        if origin == "generated-inline-koperation-providers":
+            continue
+        if origin == "kbuild-assembly-translation-unit":
+            path = target_koperation_closure.regular_within(
+                kernel_out / record["member"], kernel_out,
+                "Kbuild semantic assembly object")
+        elif origin == "llvm-module-assembly":
+            generated = record.get("generated_object")
+            if not isinstance(generated, dict):
+                fail("module-asm semantic object identity is absent")
+            path = target_koperation_closure.regular_within(
+                koperation_dir / generated["file"], koperation_dir,
+                "module-asm semantic object")
+            if (source_component.sha256_file(path) != generated.get("sha256") or
+                    path.stat().st_size != generated.get("bytes")):
+                fail("module-asm semantic object identity differs")
+        else:
+            continue
+        if (record.get("classification") != "koperation-semantic-closure" or
+                record.get("counts", {}).get("unresolved_semantics") != 0 or
+                source_component.sha256_file(path) != record.get("object_sha256")):
+            fail(f"semantic assembly object is incomplete: {record.get('member')}")
+        result.append(({
+            "id": record["id"], "member": record["member"],
+            "origin_kind": origin, "object_sha256": record["object_sha256"],
+            "bytes": path.stat().st_size,
+        }, path))
+    result.sort(key=lambda value: (value[0]["origin_kind"], value[0]["member"],
+                                   value[0]["id"]))
+    if not result:
+        fail("semantic assembly object set is empty")
+    return result
+
+
+def symbol_name_index(symbols: Sequence[Mapping[str, Any]]) \
+        -> dict[str, Mapping[str, Any]]:
+    grouped: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for symbol in symbols:
+        if symbol["name"] and symbol["symbol_type"] in {
+                whole_image.STT_FUNC, whole_image.STT_OBJECT}:
+            grouped[symbol["name"]].append(symbol)
+    result = {}
+    for name, values in grouped.items():
+        external = [value for value in values if value["bind"] in {
+            whole_image.STB_GLOBAL, whole_image.STB_WEAK}]
+        selected = external if external else values
+        identities = {value["id"] for value in selected}
+        if len(identities) == 1:
+            result[name] = selected[0]
+    return result
+
+
+def load_koperation_relocations(
+        parsed: Mapping[str, Any],
+        load_sections: Mapping[int, Mapping[str, Any]],
+        symbols: Mapping[tuple[int, int], Mapping[str, Any]],
+        bpf_symbols: Mapping[str, Mapping[str, Any]],
+        graph_providers: Mapping[str, Mapping[str, Any]],
+        closure_providers: Mapping[str, Mapping[str, Any]]) \
+        -> list[dict[str, Any]]:
+    records = []
+    for relocation in parsed["relocations"]:
+        target = load_sections.get(relocation["target_index"])
+        if target is None:
+            continue
+        if relocation["type"] not in X86_RELOCATION_NAMES:
+            fail(f"KOperation image has an unsupported x86 relocation: "
+                 f"{relocation['type']}")
+        width = 8 if relocation["type"] == 1 else 4
+        if (relocation["offset"] < 0 or
+                relocation["offset"] + width > target["bytes"]):
+            fail("KOperation relocation site escapes its section")
+        key = (relocation["symbol_table_index"], relocation["symbol_index"])
+        application = "successor-x86-relocation"
+        if relocation["symbol_section_index"] == whole_image.SHN_UNDEF:
+            provider = bpf_symbols.get(relocation["symbol"])
+            pi_alias = False
+            if provider is None and relocation["symbol"].startswith("__pi_"):
+                provider = bpf_symbols.get(
+                    relocation["symbol"].removeprefix("__pi_"))
+                pi_alias = provider is not None
+            if provider is not None:
+                provider_id = provider["id"]
+                provenance = ("generated-kbuild-pi-canonical-bpf-portal"
+                              if pi_alias else
+                              "generated-cross-isa-canonical-bpf-portal")
+                application = "generated-cross-isa-portal"
+            else:
+                classified = graph_providers.get(relocation["symbol"])
+                if classified is None:
+                    classified = closure_providers.get(relocation["symbol"])
+                if classified is None:
+                    fail(f"KOperation relocation has an unknown provider: "
+                         f"{relocation['symbol']}")
+                provider_id = classified["id"]
+                provenance = "classified-successor-provider-portal"
+                application = "generated-cross-isa-portal"
+        else:
+            provider = symbols.get(key)
+            if provider is None:
+                fail("KOperation internal relocation symbol is absent")
+            provider_id = provider["id"]
+            provenance = "successor-koperation-load-symbol"
+        records.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-koperation-relocation-v1",
+                relocation["target_index"], relocation["offset"],
+                relocation["type"], relocation["addend"], *key, provider_id),
+            "target_section_index": relocation["target_index"],
+            "target_section": relocation["target"],
+            "target_section_id": target["id"],
+            "target_arena": target["arena"],
+            "target_arena_offset": target["arena_offset"] + relocation["offset"],
+            "offset": relocation["offset"], "type": relocation["type"],
+            "relocation": X86_RELOCATION_NAMES[relocation["type"]],
+            "addend": relocation["addend"],
+            "symbol_table_index": key[0], "symbol_index": key[1],
+            "symbol": relocation["symbol"], "provider_id": provider_id,
+            "provenance": provenance, "application": application,
+            "native_fallback": 0,
+        })
+    records.sort(key=lambda value: (value["target_section_index"],
+                                    value["offset"], value["type"],
+                                    value["symbol_table_index"],
+                                    value["symbol_index"], value["id"]))
+    return records
+
+
+def runtime_section_sort_key(value: Mapping[str, Any]) \
+        -> tuple[int, int, str, str]:
+    flags = value["flags"]
+    bucket = (0 if flags & whole_image.SHF_EXECINSTR else
+              2 if flags & whole_image.SHF_WRITE else 1)
+    name = value["section"]
+    initcall_order = {
+        ".initcallearly.init": 0, ".initcall0.init": 1,
+        ".initcall1.init": 2, ".initcall2.init": 3,
+        ".initcall3.init": 4, ".initcall4.init": 5,
+        ".initcall5.init": 6, ".initcallrootfs.init": 7,
+        ".initcall6.init": 8, ".initcall7.init": 9,
+        ".con_initcall.init": 10,
+    }
+    if name in initcall_order:
+        semantic = 500 + initcall_order[name]
+    elif name == "__ex_table":
+        semantic = 300
+    elif name == ".altinstructions":
+        semantic = 310
+    elif name == ".smp_locks":
+        semantic = 320
+    elif name.startswith("runtime_"):
+        semantic = 330
+    elif name.startswith(".init"):
+        semantic = 400
+    else:
+        semantic = 100
+    return bucket, semantic, name, value["id"]
+
+
+def runtime_section_layout(
+        groups: Sequence[tuple[str, Sequence[Mapping[str, Any]]]],
+        stack_bytes: int, stage: pathlib.Path) \
+        -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    values = []
+    for origin, sections in groups:
+        values.extend({**section, "origin": origin} for section in sections)
+    values.sort(key=runtime_section_sort_key)
+    records = []
+    cursor = 0
+    previous_permissions = None
+    for section in values:
+        permissions = ("rx" if section["flags"] & whole_image.SHF_EXECINSTR else
+                       "rw" if section["flags"] & whole_image.SHF_WRITE else "r")
+        if previous_permissions is not None and permissions != previous_permissions:
+            cursor = align_up(
+                cursor, 2 * 1024 * 1024
+                if previous_permissions == "r" and permissions == "rw" else 4096)
+        cursor = align_up(cursor, section["alignment"])
+        records.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-runtime-section-layout-v1",
+                section["id"], section["origin"], cursor, permissions),
+            "load_section_id": section["id"], "origin": section["origin"],
+            "section": section["section"], "bytes": section["bytes"],
+            "alignment": section["alignment"], "permissions": permissions,
+            "source_arena": section["arena"],
+            "source_arena_offset": section["arena_offset"],
+            "virtual_offset": cursor, "owner": "successor-runtime-layout",
+            "donor_resource": False,
+        })
+        cursor += section["bytes"]
+        previous_permissions = permissions
+    cursor = align_up(cursor, 4096)
+    stack_path = stage / "successor-init-stack.bin"
+    stack_path.write_bytes(b"\0" * stack_bytes)
+    stack = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-init-stack-v1", cursor, stack_bytes,
+            source_component.sha256_file(stack_path)),
+        "load_section_id": "generated-successor-init-stack",
+        "origin": "generated-successor-resource", "section": ".init.stack",
+        "bytes": stack_bytes, "alignment": 4096, "permissions": "rw",
+        "source_arena": "successor-init-stack", "source_arena_offset": 0,
+        "virtual_offset": cursor, "owner": "successor-runtime-layout",
+        "donor_resource": False,
+    }
+    records.append(stack)
+    cursor += stack_bytes
+    summary = {
+        "bytes": cursor, "base": "successor-loader-selected",
+        "page_alignment": 4096, "writable_executable": False,
+        "init_stack": {
+            "file": stack_path.name, "bytes": stack_bytes,
+            "sha256": source_component.sha256_file(stack_path),
+            "permissions": "rw", "owner": "successor-runtime-layout",
+            "donor_resource": False,
+        },
+    }
+    return records, summary
+
+
+def linker_provider_instances(
+        providers: Sequence[Mapping[str, Any]],
+        layout: Sequence[Mapping[str, Any]],
+        symbol_groups: Sequence[Sequence[Mapping[str, Any]]]) \
+        -> list[dict[str, Any]]:
+    by_section: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    layout_by_id = {}
+    for value in layout:
+        by_section[value["section"]].append(value)
+        layout_by_id[value["load_section_id"]] = value
+    symbols = symbol_name_index(
+        [value for group in symbol_groups for value in group])
+
+    def region(values: Sequence[Mapping[str, Any]], anchor: str) \
+            -> tuple[int, list[str]]:
+        if not values:
+            fail("successor linker region has no load fragments")
+        start = min(value["virtual_offset"] for value in values)
+        end = max(value["virtual_offset"] + value["bytes"] for value in values)
+        return (start if anchor == "start" else end,
+                sorted(value["id"] for value in values))
+
+    def named_sections(names: Sequence[str]) -> list[Mapping[str, Any]]:
+        return [value for name in names for value in by_section.get(name, [])]
+
+    initcall_names = [
+        ".initcallearly.init", ".initcall0.init", ".initcall1.init",
+        ".initcall2.init", ".initcall3.init", ".initcall4.init",
+        ".initcall5.init", ".initcallrootfs.init", ".initcall6.init",
+        ".initcall7.init",
+    ]
+    exact_regions: dict[str, tuple[list[Mapping[str, Any]], str]] = {
+        "__alt_instructions": (named_sections([".altinstructions"]), "start"),
+        "__alt_instructions_end": (named_sections([".altinstructions"]), "end"),
+        "__apicdrivers": (named_sections([".apicdrivers"]), "start"),
+        "__apicdrivers_end": (named_sections([".apicdrivers"]), "end"),
+        "__brk_base": (named_sections([".bss..brk"]), "start"),
+        "__brk_limit": (named_sections([".bss..brk"]), "end"),
+        "__con_initcall_start": (named_sections([".con_initcall.init"]), "start"),
+        "__con_initcall_end": (named_sections([".con_initcall.init"]), "end"),
+        "__cpuidle_text_start": (named_sections([".cpuidle.text"]), "start"),
+        "__cpuidle_text_end": (named_sections([".cpuidle.text"]), "end"),
+        "__earlycon_table_end": (named_sections(["__earlycon_table"]), "end"),
+        "__lock_text_start": (named_sections([".spinlock.text"]), "start"),
+        "__lock_text_end": (named_sections([".spinlock.text"]), "end"),
+        "__per_cpu_start": ([value for value in layout
+                              if value["section"].startswith(".data..percpu")],
+                             "start"),
+        "__per_cpu_end": ([value for value in layout
+                            if value["section"].startswith(".data..percpu")],
+                           "end"),
+        "__sched_class_highest": ([value for value in layout
+                                    if "sched_class" in value["section"]], "start"),
+        "__sched_class_lowest": ([value for value in layout
+                                   if "sched_class" in value["section"]], "end"),
+        "__sched_text_start": (named_sections([".sched.text"]), "start"),
+        "__sched_text_end": (named_sections([".sched.text"]), "end"),
+        "__setup_start": (named_sections([".init.setup"]), "start"),
+        "__setup_end": (named_sections([".init.setup"]), "end"),
+        "__smp_locks": (named_sections([".smp_locks"]), "start"),
+        "__smp_locks_end": (named_sections([".smp_locks"]), "end"),
+        "__start___ex_table": (named_sections(["__ex_table"]), "start"),
+        "__stop___ex_table": (named_sections(["__ex_table"]), "end"),
+        "__start___param": (named_sections(["__param"]), "start"),
+        "__stop___param": (named_sections(["__param"]), "end"),
+        "__x86_cpu_dev_start": (named_sections([".x86_cpu_dev.init"]), "start"),
+        "__x86_cpu_dev_end": (named_sections([".x86_cpu_dev.init"]), "end"),
+    }
+    for level in range(8):
+        exact_regions[f"__initcall{level}_start"] = (
+            named_sections([f".initcall{level}.init"]), "start")
+    exact_regions["__initcall_start"] = (named_sections(initcall_names), "start")
+    exact_regions["__initcall_end"] = (named_sections(initcall_names), "end")
+    code = [value for value in layout if value["permissions"] == "rx"]
+    constant = [value for value in layout if value["permissions"] == "r"]
+    state = [value for value in layout if value["permissions"] == "rw"]
+    bss = [value for value in state if value["section"].startswith(".bss") and
+           value["section"] != ".bss..brk"]
+    init = [value for value in layout
+            if ".init" in value["section"] or "initcall" in value["section"]]
+    init_text = named_sections([".init.text"])
+    initialized_state = [value for value in state
+                         if not value["section"].startswith(".bss") and
+                         not value["section"].startswith(".init") and
+                         not value["section"].startswith(".data..percpu") and
+                         value["section"] != ".init.stack"]
+    broad = {
+        "_text": (code, "start"), "_stext": (code, "start"),
+        "_etext": (code, "end"), "__start_rodata": (constant, "start"),
+        "__end_rodata": (constant, "end"),
+        "__end_rodata_hpage_align": (constant, "end"),
+        "__bss_start": (bss, "start"), "__bss_stop": (bss, "end"),
+        "__end_of_kernel_reserve": (bss, "end"),
+        "__init_begin": (init, "start"), "__init_end": (init, "end"),
+        "__initramfs_start": (named_sections([".init.ramfs"]), "start"),
+        "_sinittext": (init_text, "start"), "_einittext": (init_text, "end"),
+        "_sdata": (initialized_state, "start"),
+        "_edata": (initialized_state, "end"), "_end": (state, "end"),
+        "real_mode_blob_end": (named_sections([".init.data"]), "end"),
+    }
+    exact_regions.update(broad)
+    records = []
+    for provider in providers:
+        symbol = provider["symbol"]
+        resolution: dict[str, Any]
+        direct_name = (symbol.removeprefix("__pi_")
+                       if symbol.startswith("__pi_") else
+                       "jiffies_64" if symbol == "jiffies" else symbol)
+        direct = symbols.get(direct_name)
+        if direct is not None:
+            section = layout_by_id.get(direct["section_id"])
+            if section is None:
+                fail(f"linker symbol target lacks runtime layout: {symbol}")
+            resolution = {
+                "kind": "successor-load-symbol-alias",
+                "target_symbol_id": direct["id"],
+                "target_symbol": direct_name,
+                "virtual_offset": section["virtual_offset"] +
+                direct["section_offset"],
+            }
+        elif symbol in {"init_stack", "__top_init_kernel_stack"}:
+            stack = by_section[".init.stack"]
+            offset, fragments = region(
+                stack, "start" if symbol == "init_stack" else "end")
+            resolution = {"kind": "successor-typed-resource-boundary",
+                          "virtual_offset": offset, "fragment_ids": fragments}
+        elif symbol == "__initramfs_size":
+            values = named_sections([".init.ramfs"])
+            resolution = {"kind": "successor-computed-constant",
+                          "value": sum(value["bytes"] for value in values),
+                          "fragment_ids": sorted(value["id"] for value in values)}
+        elif symbol in {"__start_static_call_sites", "__stop_static_call_sites"}:
+            offset, fragments = region(constant, "end")
+            resolution = {"kind": "generated-empty-component-site-table",
+                          "virtual_offset": offset, "fragment_ids": fragments}
+        else:
+            selected = exact_regions.get(symbol)
+            if selected is None and symbol.startswith(("__start_runtime_",
+                                                        "__stop_runtime_")):
+                anchor = "start" if symbol.startswith("__start_") else "end"
+                name = symbol.removeprefix("__start_").removeprefix("__stop_")
+                selected = (named_sections([name]), anchor)
+            if selected is None:
+                fail(f"successor linker symbol has no generated rule: {symbol}")
+            offset, fragments = region(*selected)
+            if symbol == "__end_rodata_hpage_align":
+                offset = align_up(offset, 2 * 1024 * 1024)
+            resolution = {"kind": "successor-section-boundary",
+                          "virtual_offset": offset, "fragment_ids": fragments}
+        records.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-linker-instance-v1", provider["id"],
+                source_component.canonical(resolution).decode("ascii")),
+            "provider_id": provider["id"], "symbol": symbol,
+            "provider_kind": provider["provider_kind"],
+            "resolution": resolution, "owner": "successor-runtime-layout",
+            "donor_resource": False, "native_fallback": 0,
+        })
+    records.sort(key=lambda value: value["symbol"])
+    return records
+
+
+def generate(args: argparse.Namespace) -> dict[str, Any]:
+    graph_dir = pathlib.Path(args.component_graph).resolve()
+    providers_dir = pathlib.Path(args.canonical_providers).resolve()
+    koperation_dir = pathlib.Path(args.koperation_closure).resolve()
+    kernel_out = pathlib.Path(args.kernel_out).resolve()
+    output = pathlib.Path(args.output).resolve()
+    if not output.parent.is_dir() or output.exists():
+        fail("successor load-image output boundary is invalid")
+    llvm_link = source_component.tool(args.llvm_link)
+    opt = source_component.tool(args.opt)
+    clang = source_component.tool(args.clang)
+    ld_x86 = source_component.tool(args.ld_x86)
+    graph_manifest, graph_providers = target_component_providers.authenticated_graph(
+        graph_dir)
+    graph_manifest_sha = source_component.sha256_file(
+        graph_dir / "component-graph.manifest.json")
+    provider_manifest, provider_instances = authenticated_provider_closure(
+        providers_dir, graph_manifest_sha)
+    canonical = {value["symbol"]: value for value in graph_providers
+                 if value["provider_kind"] ==
+                 target_component_providers.CANONICAL_KIND}
+    remaining = {value["symbol"]: value for value in graph_providers
+                 if value["provider_kind"] !=
+                 target_component_providers.CANONICAL_KIND}
+    graph_provider_by_symbol = {value["symbol"]: value
+                                for value in graph_providers}
+    (koperation_manifest, koperation_object, koperation_symbols,
+     koperation_records) = \
+        authenticated_koperation_object(
+            koperation_dir, graph_manifest, graph_providers)
+    assembly_candidates = target_component_graph.assembly_candidates(
+        koperation_records)
+    closure_providers = {
+        symbol: target_component_graph.select_assembly_provider(symbol, candidates)
+        for symbol, candidates in assembly_candidates.items()
+    }
+    assembly_inputs = semantic_assembly_objects(
+        koperation_records, koperation_dir, kernel_out)
+    if ({value["symbol"] for value in provider_instances} != set(canonical) or
+            len(remaining) != provider_manifest["counts"]["remaining_providers"]):
+        fail("canonical/remaining provider partition differs")
+    stage = pathlib.Path(tempfile.mkdtemp(prefix=".target-successor-image-",
+                                          dir=output.parent))
+    try:
+        assembly_object = stage / "successor.assembly.x86_64.o"
+        run([str(ld_x86), "-r", "-m", "elf_x86_64", "-o",
+             str(assembly_object), *(str(path) for _, path in assembly_inputs)],
+            stage, "successor semantic assembly link")
+        assembly_parsed = parse_x86_object(assembly_object)
+        linked_ir = stage / "successor.resolved.ll"
+        run([str(llvm_link), "-S", str(graph_dir / "successor.whole.ll"),
+             str(providers_dir / "canonical-providers.ll"), "-o", str(linked_ir)],
+            stage, "successor provider LLVM link")
+        run([str(opt), "-passes=verify", "-disable-output", str(linked_ir)],
+            stage, "successor resolved LLVM verification")
+        bpf = stage / "successor.resolved.bpf.o"
+        run([str(clang), "-target", "bpf", "-O2", "-g", "-Xclang",
+             "-disable-llvm-passes", "-c", "-mllvm",
+             f"-bpf-stack-size={args.successor_stack_arena_bytes}",
+             str(linked_ir), "-o", str(bpf)], stage,
+            "successor resolved BPF code generation")
+        parsed = elf_audit.parse_elf(bpf, allow_duplicate_section_names=True)
+        undefined = sorted({value["name"] for value in parsed["symbols"]
+                            if value["section_index"] == whole_image.SHN_UNDEF and
+                            value["name"]})
+        if set(undefined) != set(remaining):
+            fail("resolved successor undefined-provider closure differs: missing=" +
+                 ",".join(sorted(set(remaining) - set(undefined))[:10]) +
+                 " extra=" +
+                 ",".join(sorted(set(undefined) - set(remaining))[:10]))
+        defined_functions = {
+            value["name"] for value in parsed["symbols"]
+            if value["type"] == whole_image.STT_FUNC and value["name"] and
+            value["section_index"] != whole_image.SHN_UNDEF
+        }
+        if not set(canonical).issubset(defined_functions):
+            fail("resolved successor lacks canonical provider functions")
+        load_records, arena_summaries = pack_arenas(parsed, stage)
+        load_by_index = {value["section_index"]: value for value in load_records}
+        symbols, symbols_by_index = load_symbols(parsed, load_by_index)
+        relocations = load_relocations(
+            parsed, load_by_index, symbols_by_index, remaining)
+        koperation_object_copy = stage / "successor.koperations.x86_64.o"
+        shutil.copyfile(koperation_object, koperation_object_copy)
+        koperation_parsed = parse_x86_object(koperation_object_copy)
+        koperation_load_records, koperation_arena_summaries = \
+            pack_koperation_arenas(koperation_parsed, stage)
+        koperation_load_by_index = {
+            value["section_index"]: value for value in koperation_load_records}
+        koperation_load_symbols, koperation_symbols_by_index = load_symbols(
+            koperation_parsed, koperation_load_by_index)
+        koperation_defined = {
+            value["name"] for value in koperation_load_symbols
+            if value["symbol_type"] == whole_image.STT_FUNC and value["name"]}
+        if not koperation_symbols.issubset(koperation_defined):
+            fail("KOperation load image lacks generated provider functions")
+        koperation_relocations = load_koperation_relocations(
+            koperation_parsed, koperation_load_by_index,
+            koperation_symbols_by_index, symbol_name_index(symbols),
+            graph_provider_by_symbol, closure_providers)
+        assembly_load_records, assembly_arena_summaries = pack_assembly_arenas(
+            assembly_parsed, stage)
+        assembly_load_by_index = {
+            value["section_index"]: value for value in assembly_load_records}
+        assembly_load_symbols, assembly_symbols_by_index = load_symbols(
+            assembly_parsed, assembly_load_by_index)
+        assembly_defined = {value["name"] for value in assembly_load_symbols
+                            if value["name"]}
+        required_assembly = {
+            value["symbol"] for value in graph_providers
+            if value["provider_kind"] in {
+                "generated-assembly-semantic-component",
+                "successor-owned-assembly-state",
+            }}
+        if not required_assembly.issubset(assembly_defined):
+            fail("assembly load image lacks classified code/state providers")
+        assembly_relocations = load_koperation_relocations(
+            assembly_parsed, assembly_load_by_index, assembly_symbols_by_index,
+            symbol_name_index(symbols), graph_provider_by_symbol,
+            closure_providers)
+        runtime_layout, runtime_layout_summary = runtime_section_layout(
+            (("canonical-bpf", load_records),
+             ("verified-koperation", koperation_load_records),
+             ("semantic-assembly", assembly_load_records)),
+            args.successor_stack_arena_bytes, stage)
+        linker_providers = [
+            remaining[name] for name in sorted(remaining)
+            if remaining[name]["provider_kind"] in {
+                "generated-kbuild-symbol-alias",
+                "generated-successor-linker-symbol",
+            }]
+        linker_instances = linker_provider_instances(
+            linker_providers, runtime_layout,
+            (symbols, koperation_load_symbols, assembly_load_symbols))
+        (stage / "load-sections.ndjson").write_bytes(
+            b"".join(source_component.canonical(value) for value in load_records))
+        (stage / "load-symbols.ndjson").write_bytes(
+            b"".join(source_component.canonical(value) for value in symbols))
+        (stage / "load-relocations.ndjson").write_bytes(
+            b"".join(source_component.canonical(value) for value in relocations))
+        (stage / "koperation-load-sections.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in koperation_load_records))
+        (stage / "koperation-load-symbols.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in koperation_load_symbols))
+        (stage / "koperation-load-relocations.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in koperation_relocations))
+        (stage / "assembly-load-sections.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in assembly_load_records))
+        (stage / "assembly-load-symbols.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in assembly_load_symbols))
+        (stage / "assembly-load-relocations.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in assembly_relocations))
+        (stage / "assembly-object-inputs.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value, _ in assembly_inputs))
+        (stage / "runtime-section-layout.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in runtime_layout))
+        (stage / "linker-provider-instances.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in linker_instances))
+        remaining_records = [
+            remaining[name] for name in sorted(remaining)
+            if remaining[name]["provider_kind"] not in {
+                "verified-koperation-leaf",
+                "generated-assembly-semantic-component",
+                "successor-owned-assembly-state",
+                "generated-kbuild-symbol-alias",
+                "generated-successor-linker-symbol",
+            }]
+        (stage / "remaining-providers.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in remaining_records))
+        artifacts = {}
+        artifact_names = [
+            "successor.resolved.ll", "successor.resolved.bpf.o",
+            "successor.koperations.x86_64.o",
+            "successor.assembly.x86_64.o",
+            "load-sections.ndjson", "load-symbols.ndjson",
+            "load-relocations.ndjson", "remaining-providers.ndjson",
+            *(name + ".bin" for name in ARENAS),
+            "koperation-load-sections.ndjson",
+            "koperation-load-symbols.ndjson",
+            "koperation-load-relocations.ndjson",
+            *(name + ".bin" for name in KOPERATION_ARENAS),
+            "assembly-load-sections.ndjson", "assembly-load-symbols.ndjson",
+            "assembly-load-relocations.ndjson", "assembly-object-inputs.ndjson",
+            *(name + ".bin" for name in ASSEMBLY_ARENAS),
+            "runtime-section-layout.ndjson",
+            "linker-provider-instances.ndjson", "successor-init-stack.bin",
+        ]
+        for name in artifact_names:
+            path = stage / name
+            artifacts[name] = {"file": name, "bytes": path.stat().st_size,
+                               "sha256": source_component.sha256_file(path)}
+        for name, count in (("load-sections.ndjson", len(load_records)),
+                            ("load-symbols.ndjson", len(symbols)),
+                            ("load-relocations.ndjson", len(relocations)),
+                            ("remaining-providers.ndjson", len(remaining_records)),
+                            ("koperation-load-sections.ndjson",
+                             len(koperation_load_records)),
+                            ("koperation-load-symbols.ndjson",
+                             len(koperation_load_symbols)),
+                            ("koperation-load-relocations.ndjson",
+                             len(koperation_relocations)),
+                            ("assembly-load-sections.ndjson",
+                             len(assembly_load_records)),
+                            ("assembly-load-symbols.ndjson",
+                             len(assembly_load_symbols)),
+                            ("assembly-load-relocations.ndjson",
+                             len(assembly_relocations)),
+                            ("assembly-object-inputs.ndjson",
+                             len(assembly_inputs)),
+                            ("runtime-section-layout.ndjson",
+                             len(runtime_layout)),
+                            ("linker-provider-instances.ndjson",
+                             len(linker_instances))):
+            artifacts[name]["records"] = count
+        relocation_counts = collections.Counter(
+            value["relocation"] for value in relocations)
+        provider_counts = collections.Counter(
+            value["provider_kind"] for value in remaining_records)
+        manifest = {
+            "artifact_kind": "ebpfos-target-successor-load-image",
+            "format_version": FORMAT_VERSION,
+            "inputs": {
+                "generator_sha256": source_component.sha256_file(
+                    pathlib.Path(__file__).resolve()),
+                "elf_audit_sha256": source_component.sha256_file(
+                    pathlib.Path(elf_audit.__file__).resolve()),
+                "source_component_sha256": source_component.sha256_file(
+                    pathlib.Path(source_component.__file__).resolve()),
+                "target_component_graph_sha256": source_component.sha256_file(
+                    pathlib.Path(target_component_graph.__file__).resolve()),
+                "target_component_providers_sha256": source_component.sha256_file(
+                    pathlib.Path(target_component_providers.__file__).resolve()),
+                "component_graph_manifest_sha256": graph_manifest_sha,
+                "canonical_provider_manifest_sha256": source_component.sha256_file(
+                    providers_dir / "canonical-provider-closure.manifest.json"),
+                "koperation_closure_manifest_sha256": source_component.sha256_file(
+                    koperation_dir / "closure.manifest.json"),
+                "koperation_object_sha256": source_component.sha256_file(
+                    koperation_object),
+                "semantic_assembly_linker_sha256": source_component.sha256_file(
+                    ld_x86),
+                "semantic_assembly_object_sha256": source_component.sha256_file(
+                    assembly_object),
+                "llvm_link_sha256": source_component.sha256_file(llvm_link),
+                "opt_sha256": source_component.sha256_file(opt),
+                "clang_sha256": source_component.sha256_file(clang),
+                "successor_stack_arena_bytes": args.successor_stack_arena_bytes,
+            },
+            "counts": {
+                "canonical_provider_functions": len(canonical),
+                "instantiated_koperation_providers": len(koperation_symbols),
+                "instantiated_assembly_providers": len(required_assembly),
+                "instantiated_linker_providers": len(linker_instances),
+                "semantic_assembly_input_objects": len(assembly_inputs),
+                "remaining_providers": len(remaining_records),
+                "remaining_provider_kinds": dict(sorted(provider_counts.items())),
+                "load_sections": len(load_records), "load_symbols": len(symbols),
+                "load_relocations": len(relocations),
+                "load_relocation_kinds": dict(sorted(relocation_counts.items())),
+                "koperation_load_sections": len(koperation_load_records),
+                "koperation_load_symbols": len(koperation_load_symbols),
+                "koperation_load_relocations": len(koperation_relocations),
+                "assembly_load_sections": len(assembly_load_records),
+                "assembly_load_symbols": len(assembly_load_symbols),
+                "assembly_load_relocations": len(assembly_relocations),
+                "runtime_layout_sections": len(runtime_layout),
+                "unknown": 0, "native_fallback": 0,
+            },
+            "arenas": {**arena_summaries, **koperation_arena_summaries,
+                       **assembly_arena_summaries},
+            "runtime_layout": runtime_layout_summary,
+            "artifacts": artifacts,
+            "llvm_link_complete": True,
+            "llvm_verification_complete": True,
+            "bpf_codegen_complete": True,
+            "load_image_pack_complete": True,
+            "symbol_identity_complete": True,
+            "relocation_plan_complete": True,
+            "koperation_instantiation_complete": True,
+            "koperation_symbol_identity_complete": True,
+            "koperation_relocation_plan_complete": True,
+            "assembly_instantiation_complete": True,
+            "assembly_symbol_identity_complete": True,
+            "assembly_relocation_plan_complete": True,
+            "runtime_section_layout_complete": True,
+            "linker_provider_instantiation_complete": True,
+            "loader_ready": False,
+            "publication_ready": False,
+            "execution_ready": False,
+            "boundary": {
+                "remaining_provider_instantiation": "complete",
+                "linker_application": "loader-selected base and relocation application required",
+                "koperation_portals": "generated cross-ISA portals and relocation application required",
+                "relocation_application": "successor-owned loader required",
+                "verification": "successor verifier required",
+                "root_publication": "generated root table required",
+                "native_fallback": "forbidden",
+            },
+        }
+        (stage / "successor-load-image.manifest.json").write_bytes(
+            source_component.canonical(manifest))
+        stage.rename(output)
+        return manifest
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def parse_args(argv: Sequence[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--component-graph", required=True)
+    parser.add_argument("--canonical-providers", required=True)
+    parser.add_argument("--koperation-closure", required=True)
+    parser.add_argument("--kernel-out", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--llvm-link", default="/usr/bin/llvm-link-18")
+    parser.add_argument("--opt", default="/usr/bin/opt-18")
+    parser.add_argument("--clang", default="/usr/bin/clang")
+    parser.add_argument("--ld-x86", default="/usr/bin/ld")
+    parser.add_argument("--successor-stack-arena-bytes", type=int, required=True)
+    return parser.parse_args(argv)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    try:
+        args = parse_args(sys.argv[1:] if argv is None else argv)
+        if (args.successor_stack_arena_bytes < 512 or
+                args.successor_stack_arena_bytes > 32768 or
+                args.successor_stack_arena_bytes &
+                (args.successor_stack_arena_bytes - 1)):
+            fail("successor stack arena size is invalid")
+        manifest = generate(args)
+    except (ImageError, target_component_graph.ComponentGraphError,
+            target_component_providers.ProviderError,
+            target_koperation_closure.KOperationClosureError,
+            target_source_closure.ClosureError,
+            source_component.SourceComponentError, elf_audit.ElfAuditError,
+            whole_image.WholeImageError,
+            OSError, UnicodeError, json.JSONDecodeError) as error:
+        print(f"target-successor-image: {error}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print("TARGET_SUCCESSOR_IMAGE_PASS canonical=%d remaining=%d sections=%d "
+          "symbols=%d relocations=%d unknown=0 native_fallback=0 "
+          "loader_ready=0 publication_ready=0 execution_ready=0" % (
+              counts["canonical_provider_functions"],
+              counts["remaining_providers"], counts["load_sections"],
+              counts["load_symbols"], counts["load_relocations"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

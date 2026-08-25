@@ -272,9 +272,12 @@ def parse_saved_command(path: pathlib.Path, source: pathlib.Path,
         "-nostdinc", "-fshort-wchar", "-funsigned-char", "-fms-extensions",
         "-fno-strict-aliasing", "-fno-strict-overflow",
         "-fno-delete-null-pointer-checks", "-fno-builtin-wcslen",
+        "-ffreestanding",
     }
     known_codegen_prefixes = (
         "-fno-PIE", "-fno-common", "-fcf-protection=", "-fno-jump-tables",
+        "-fPIC", "-fno-function-sections", "-fno-data-sections",
+        "-fno-omit-frame-pointer", "-fintegrated-as",
         "-falign-", "-fno-asynchronous-unwind-tables", "-fpatchable-function-entry=",
         "-fstack-protector", "-fno-stack-protector", "-ftrivial-auto-var-init=",
         "-fno-stack-clash-protection",
@@ -283,6 +286,7 @@ def parse_saved_command(path: pathlib.Path, source: pathlib.Path,
         "-mindirect-", "-mfunction-return=", "-mno-", "-mpreferred-",
         "-mskip-", "-march=", "-mtune=", "-mcmodel=", "-mstack-",
         "-mrecord-mcount", "-mfentry", "-pg",
+        "--target=",
         "-W", "-g", "-Wp,-MMD,",
     )
     output_argument: pathlib.Path | None = None

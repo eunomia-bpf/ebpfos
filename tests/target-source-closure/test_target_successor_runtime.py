@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Check exact successor runtime relocation primitives."""
+
+from __future__ import annotations
+
+import pathlib
+import struct
+import sys
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/component-gen"))
+
+import target_successor_runtime as RUNTIME  # noqa: E402
+
+
+def main() -> int:
+    base = 0xFFFFFFFF90000000
+    image = bytearray(32)
+    value = RUNTIME.x86_apply(
+        image, 4, base + 20, 2, -4, base, "test PC32")
+    assert value == 12
+    assert int.from_bytes(image[4:8], "little", signed=True) == 12
+    value = RUNTIME.x86_apply(
+        image, 8, base + 24, 1, 0, base, "test ABS64")
+    assert value == base + 24
+    assert int.from_bytes(image[8:16], "little") == base + 24
+    segments = []
+    packed = bytearray()
+    offset = RUNTIME.append_segment(
+        packed, segments, "rx-test", b"\x0f\x0b", "rx", "test")
+    assert offset == 0 and segments[0]["rights"] == 5
+    gate = RUNTIME.encode_idt_gate(base + 0x123456, 0x10, 0x8e00)
+    low, segment, bits, middle, high, reserved = struct.unpack(
+        "<HHHHII", gate)
+    assert (low | middle << 16 | high << 32) == base + 0x123456
+    assert (segment, bits, reserved) == (0x10, 0x8e00, 0)
+    irq_stubs = b"".join(
+        bytes((0x6a, vector, 0xe9, 0, 0, 0, 0, 0xcc))
+        for vector in range(0x20, 0x28))
+    assert RUNTIME.decode_vector_stubs(
+        irq_stubs, "test-irq-stubs", early=False) == (0x20, 8, 8)
+    early_stubs = b"".join(
+        bytes((0x6a, 0, 0x6a, vector, 0xe9, 0, 0, 0, 0))
+        for vector in range(4))
+    assert RUNTIME.decode_vector_stubs(
+        early_stubs, "test-early-stubs", early=True) == (0, 4, 9)
+    page_segments = [
+        {"name": "code", "virtual_offset": 0, "bytes": 4096,
+         "permissions": "rx"},
+        {"name": "stack", "virtual_offset": 4096, "bytes": 4096,
+         "permissions": "rw"},
+        {"name": "idt", "virtual_offset": 8192, "bytes": 4096,
+         "permissions": "r"},
+        {"name": "page-tables", "virtual_offset": 12288,
+         "bytes": 4 * 4096, "permissions": "rw"},
+    ]
+    assert RUNTIME.page_table_page_count(page_segments, base, {}) == 4
+    tables, mappings, cr3 = RUNTIME.instantiate_page_tables(
+        page_segments, base, 0x2000000, 12288, 4 * 4096, {})
+    assert len(tables) == 4 * 4096 and len(mappings) == 7
+    assert cr3 == 0x2000000 + 12288
+
+    def table_value(physical: int, index: int) -> int:
+        offset = physical - cr3 + index * 8
+        return struct.unpack_from("<Q", tables, offset)[0]
+
+    address = base
+    mask = 0x000ffffffffff000
+    pml4e = table_value(cr3, (address >> 39) & 0x1ff)
+    pdpte = table_value(pml4e & mask, (address >> 30) & 0x1ff)
+    pde = table_value(pdpte & mask, (address >> 21) & 0x1ff)
+    pte = table_value(pde & mask, (address >> 12) & 0x1ff)
+    assert pte & mask == 0x2000000 and not pte & (1 << 63)
+    stack_pte = table_value(pde & mask, ((base + 4096) >> 12) & 0x1ff)
+    assert stack_pte & 2 and stack_pte & (1 << 63)
+    try:
+        RUNTIME.x86_apply(
+            image, 0, base + (1 << 40), 2, 0, base, "overflow")
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("overflowing PC32 relocation was admitted")
+    print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
+          "compiled_idt_primitives=PASS cr3_page_tables=PASS "
+          "wx_resources=PASS native_fallback=0")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

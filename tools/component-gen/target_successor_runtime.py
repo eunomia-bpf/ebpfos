@@ -1,0 +1,1450 @@
+#!/usr/bin/env python3
+"""Apply every successor relocation into a W^X runtime image.
+
+This stage consumes only authenticated closure artifacts.  It packs the
+canonical BPF image, verified KOperations, generated assembly, cross-ISA
+portals, the successor verifier, and the policy-free executor at successor
+virtual addresses, then applies every supported relocation fail-closed.
+Root publication and machine handoff deliberately remain later stages.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import shutil
+import struct
+import sys
+import tempfile
+from typing import Any, Mapping, Sequence
+
+import elf_audit
+import source_component
+import target_component_graph
+import target_source_closure
+import target_successor_executor
+import target_successor_verifier
+import whole_image
+
+
+FORMAT_VERSION = 1
+PAGE_BYTES = 4096
+PERMISSION_RIGHTS = {"r": 1, "rw": 3, "rx": 5}
+PORTAL_DIRECTIONS = {"bpf-to-native": 1, "native-to-bpf": 2}
+IDT_ENTRIES = 256
+IDT_GATE_BYTES = 16
+IDT_DATA_BYTES = 24
+
+
+class RuntimeError(ValueError):
+    pass
+
+
+def fail(message: str) -> None:
+    raise RuntimeError(message)
+
+
+def align_up(value: int, alignment: int) -> int:
+    if alignment < 1 or alignment & (alignment - 1):
+        fail("runtime alignment is not a power of two")
+    return (value + alignment - 1) & -alignment
+
+
+def authenticated_manifest(directory: pathlib.Path, name: str, kind: str) \
+        -> tuple[dict[str, Any], str]:
+    path = directory / name
+    value = target_source_closure.load_canonical(path)
+    if (value.get("artifact_kind") != kind or
+            value.get("format_version") != FORMAT_VERSION or
+            value.get("counts", {}).get("unknown") != 0 or
+            value.get("counts", {}).get("native_fallback") != 0):
+        fail(f"runtime input manifest is incomplete: {name}")
+    return value, source_component.sha256_file(path)
+
+
+def artifact(directory: pathlib.Path, manifest: Mapping[str, Any], name: str,
+             *, records: bool = False) -> pathlib.Path:
+    value = manifest.get("artifacts", {}).get(name)
+    path = directory / name
+    if (not isinstance(value, dict) or value.get("file") != name or
+            value.get("sha256") != source_component.sha256_file(path) or
+            value.get("bytes") != path.stat().st_size or
+            (records and not isinstance(value.get("records"), int))):
+        fail(f"runtime input artifact identity differs: {name}")
+    return path
+
+
+def records(directory: pathlib.Path, manifest: Mapping[str, Any],
+            name: str) -> list[dict[str, Any]]:
+    path = artifact(directory, manifest, name, records=True)
+    return target_component_graph.load_records(
+        path, manifest["artifacts"][name]["records"])
+
+
+def write_unsigned(buffer: bytearray, offset: int, value: int,
+                   bytes_count: int, what: str) -> None:
+    if offset < 0 or bytes_count > len(buffer) - offset:
+        fail(f"{what} relocation target escapes the runtime image")
+    mask = (1 << (bytes_count * 8)) - 1
+    buffer[offset:offset + bytes_count] = (value & mask).to_bytes(
+        bytes_count, "little")
+
+
+def write_signed(buffer: bytearray, offset: int, value: int,
+                 bytes_count: int, what: str) -> None:
+    low = -(1 << (bytes_count * 8 - 1))
+    high = (1 << (bytes_count * 8 - 1)) - 1
+    if not low <= value <= high:
+        fail(f"{what} relocation overflows signed {bytes_count * 8}-bit field")
+    if offset < 0 or bytes_count > len(buffer) - offset:
+        fail(f"{what} relocation target escapes the runtime image")
+    buffer[offset:offset + bytes_count] = value.to_bytes(
+        bytes_count, "little", signed=True)
+
+
+def append_segment(buffer: bytearray, segments: list[dict[str, Any]],
+                   name: str, data: bytes, permissions: str,
+                   owner: str, alignment: int = PAGE_BYTES) -> int:
+    if permissions not in PERMISSION_RIGHTS or not data:
+        fail("runtime segment permissions/data are invalid")
+    offset = align_up(len(buffer), alignment)
+    buffer.extend(b"\0" * (offset - len(buffer)))
+    buffer.extend(data)
+    segments.append({
+        "id": source_component.stable_id(
+            "tinyconfig-successor-runtime-segment-v1", name, offset, len(data),
+            permissions, owner, source_component.sha256_bytes(data)),
+        "name": name, "virtual_offset": offset, "bytes": len(data),
+        "permissions": permissions, "rights": PERMISSION_RIGHTS[permissions],
+        "owner": owner, "donor_resource": False,
+        "sha256_before_relocation": source_component.sha256_bytes(data),
+    })
+    return offset
+
+
+def encode_idt_gate(target: int, segment: int, bits: int) -> bytes:
+    if (not 0 <= target < 1 << 64 or not 0 <= segment < 1 << 16 or
+            not 0 <= bits < 1 << 16 or not bits & 0x8000 or
+            ((bits >> 8) & 0x1f) not in {0x0e, 0x0f}):
+        fail("compiled IDT gate fields are invalid")
+    return struct.pack(
+        "<HHHHII", target & 0xffff, segment, bits,
+        (target >> 16) & 0xffff, (target >> 32) & 0xffffffff, 0)
+
+
+def decode_vector_stubs(raw: bytes, name: str, *, early: bool) \
+        -> tuple[int, int, int]:
+    """Derive vector range and alignment from the converted stub bytes."""
+    prefix_bytes = 5 if early else 3
+    candidates = []
+    for width in range(prefix_bytes + 4, min(64, len(raw)) + 1):
+        if len(raw) % width:
+            continue
+        count = len(raw) // width
+        if count < 2 or count > IDT_ENTRIES:
+            continue
+        first = raw[3] if early else raw[1]
+        valid = True
+        for index in range(count):
+            offset = index * width
+            if early:
+                no_error_code = raw[offset:offset + 3] == b"\x6a\x00\x6a"
+                vector_offset = offset + 3 if no_error_code else offset + 1
+                branch_offset = vector_offset + 1
+                valid = (raw[offset] == 0x6a and
+                         raw[vector_offset] == (first + index) & 0xff and
+                         raw[branch_offset] in {0xe9, 0xeb})
+            else:
+                valid = (raw[offset] == 0x6a and
+                         raw[offset + 1] == (first + index) & 0xff and
+                         raw[offset + 2] == 0xe9)
+            if not valid:
+                break
+        if valid:
+            candidates.append((first, count, width))
+    if len(candidates) != 1:
+        fail(f"{name} does not have one generated vector-stub geometry")
+    return candidates[0]
+
+
+def instantiate_compiled_idt(
+        kernel_out: pathlib.Path, buffer: bytearray, virtual_base: int,
+        runtime_symbol_by_name: Mapping[str, Mapping[str, Any]],
+        ud_root_address: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Materialize the final tinyconfig IDT from compiled Kbuild artifacts."""
+    idt_object = kernel_out / "arch/x86/kernel/idt.o"
+    vmlinux = kernel_out / "vmlinux"
+    config = kernel_out / ".config"
+    for path in (idt_object, vmlinux, config):
+        if not path.is_file() or path.is_symlink():
+            fail(f"compiled IDT lineage input is absent: {path}")
+
+    def runtime_symbol(name: str) -> Mapping[str, Any]:
+        value = runtime_symbol_by_name.get(name)
+        if value is None or value.get("donor_resource") is not False:
+            fail(f"compiled IDT target is absent from successor runtime: {name}")
+        return value
+
+    def runtime_bytes(value: Mapping[str, Any]) -> bytes:
+        offset, size = value["virtual_offset"], value["bytes"]
+        if offset < 0 or size < 1 or size > len(buffer) - offset:
+            fail("compiled IDT target escapes successor runtime")
+        return bytes(buffer[offset:offset + size])
+
+    generic_tables = []
+    for name, early in (("early_idt_handler_array", True),
+                        ("irq_entries_start", False),
+                        ("spurious_entries_start", False)):
+        value = runtime_symbol(name)
+        first, count, width = decode_vector_stubs(
+            runtime_bytes(value), name, early=early)
+        generic_tables.append({
+            "name": name, "first": first, "count": count, "width": width,
+            "symbol": value,
+        })
+    early_table, irq_table, spurious_table = generic_tables
+    if (early_table["first"] != 0 or
+            irq_table["first"] != early_table["count"] or
+            spurious_table["first"] != irq_table["first"] + irq_table["count"] or
+            spurious_table["first"] + spurious_table["count"] != IDT_ENTRIES):
+        fail("compiled vector-stub tables do not cover one dense IDT")
+
+    vectors: list[dict[str, Any] | None] = [None] * IDT_ENTRIES
+
+    def install(vector: int, target: int, segment: int, bits: int,
+                target_name: str, provenance: str,
+                implementation: str) -> None:
+        if not 0 <= vector < IDT_ENTRIES:
+            fail("compiled IDT vector is outside architectural bounds")
+        vectors[vector] = {
+            "vector": vector, "target": target, "target_name": target_name,
+            "segment": segment, "bits": bits, "provenance": provenance,
+            "implementation": implementation, "native_fallback": 0,
+            "donor_resource": False,
+        }
+
+    for table in generic_tables:
+        symbol = table["symbol"]
+        for index in range(table["count"]):
+            vector = table["first"] + index
+            install(
+                vector, symbol["virtual_address"] + index * table["width"],
+                0x10, 0x8e00, table["name"],
+                "compiled-generated-vector-stub",
+                symbol["implementation"])
+
+    array_names = ("early_idts", "def_idts", "early_pf_idts", "apic_idts")
+    with whole_image.ElfImage(
+            idt_object, "successor-compiled-idt", allow_duplicate_section_names=True) \
+            as image:
+        if image.elf_type != whole_image.ET_REL or \
+                image.machine != whole_image.EM_X86_64:
+            fail("compiled IDT source is not relocatable x86_64")
+        symbols = {value["name"]: value for value in image.symbols
+                   if value["name"] in array_names}
+        if set(symbols) != set(array_names):
+            fail("compiled IDT initializer arrays are incomplete")
+        relocations = {}
+        for value in image.relocations:
+            key = (value["target_section"], value["offset"])
+            if key in relocations:
+                fail("compiled IDT initializer relocation is ambiguous")
+            relocations[key] = value
+        for array_name in array_names:
+            symbol = symbols[array_name]
+            if symbol["size"] < IDT_DATA_BYTES or \
+                    symbol["size"] % IDT_DATA_BYTES or \
+                    symbol["section_index"] >= len(image.sections):
+                fail(f"compiled IDT initializer shape is invalid: {array_name}")
+            section = image.sections[symbol["section_index"]]
+            raw = image.section_bytes(section)
+            for index in range(symbol["size"] // IDT_DATA_BYTES):
+                offset = symbol["address"] + index * IDT_DATA_BYTES
+                if offset < 0 or IDT_DATA_BYTES > len(raw) - offset:
+                    fail("compiled IDT initializer escapes its section")
+                vector, segment = struct.unpack_from("<II", raw, offset)
+                bits = struct.unpack_from("<H", raw, offset + 8)[0]
+                relocation = relocations.get((section["name"], offset + 16))
+                if (relocation is None or relocation["type"] != 1 or
+                        relocation["addend"] != 0 or not relocation["symbol"]):
+                    fail("compiled IDT initializer lacks exact handler relocation")
+                target_symbol = runtime_symbol(relocation["symbol"])
+                install(
+                    vector, target_symbol["virtual_address"], segment, bits,
+                    relocation["symbol"], "compiled-" + array_name,
+                    target_symbol["implementation"])
+
+    if any(value is None for value in vectors):
+        fail("compiled IDT instantiation left an unowned vector")
+    completed = [value for value in vectors if value is not None]
+    invalid_op = completed[6]
+    if invalid_op["target_name"] != "asm_exc_invalid_op":
+        fail("compiled invalid-op descriptor identity differs")
+    invalid_op["canonical_target"] = invalid_op["target"]
+    invalid_op["canonical_target_name"] = invalid_op["target_name"]
+    invalid_op["target"] = ud_root_address
+    invalid_op["target_name"] = "__ebpfos_successor_ud_root_entry"
+    invalid_op["implementation"] = "verified-policy-free-successor-executor"
+    invalid_op["provenance"] = "generated-native-to-bpf-portal-root"
+
+    idt = bytearray()
+    for value in completed:
+        value["descriptor_id"] = source_component.stable_id(
+            "tinyconfig-successor-idt-descriptor-v1", value["vector"],
+            value["target"], value["target_name"], value["segment"],
+            value["bits"], value["provenance"], value["implementation"])
+        idt.extend(encode_idt_gate(
+            value["target"], value["segment"], value["bits"]))
+    if len(idt) != IDT_ENTRIES * IDT_GATE_BYTES:
+        fail("compiled IDT byte size differs")
+    idt_symbol = runtime_symbol("idt_table")
+    if idt_symbol["bytes"] != len(idt):
+        fail("successor canonical idt_table size differs")
+    start = idt_symbol["virtual_offset"]
+    buffer[start:start + len(idt)] = idt
+    lineage = {
+        "config_sha256": source_component.sha256_file(config),
+        "vmlinux_sha256": source_component.sha256_file(vmlinux),
+        "idt_object_sha256": source_component.sha256_file(idt_object),
+        "idt_virtual_address": idt_symbol["virtual_address"],
+        "idt_bytes": len(idt),
+        "vector_count": len(completed),
+        "generic_stub_tables": [{
+            "name": value["name"], "first": value["first"],
+            "count": value["count"], "width": value["width"],
+            "symbol_id": value["symbol"]["id"],
+        } for value in generic_tables],
+        "initializer_arrays": list(array_names),
+        "ud_canonical_target": invalid_op["canonical_target"],
+    }
+    return completed, lineage
+
+
+def mapped_pages(segments: Sequence[Mapping[str, Any]], virtual_base: int,
+                 permission_overrides: Mapping[int, str]) \
+        -> dict[int, dict[str, Any]]:
+    pages: dict[int, dict[str, Any]] = {}
+    for segment in segments:
+        start = segment["virtual_offset"]
+        if start & (PAGE_BYTES - 1):
+            fail("successor mapped segment is not page aligned")
+        end = align_up(start + segment["bytes"], PAGE_BYTES)
+        for offset in range(start, end, PAGE_BYTES):
+            permissions = permission_overrides.get(offset,
+                                                   segment["permissions"])
+            previous = pages.setdefault(offset, {
+                "virtual_address": virtual_base + offset,
+                "virtual_offset": offset,
+                "permissions": permissions,
+                "owners": [],
+            })
+            if previous["permissions"] != permissions:
+                fail("successor page has conflicting W^X permissions")
+            previous["owners"].append(segment["name"])
+    return pages
+
+
+def page_table_page_count(segments: Sequence[Mapping[str, Any]],
+                          virtual_base: int,
+                          permission_overrides: Mapping[int, str]) -> int:
+    pages = mapped_pages(segments, virtual_base, permission_overrides)
+    pml4 = set()
+    pdpt = set()
+    pd = set()
+    for value in pages.values():
+        address = value["virtual_address"]
+        indices = ((address >> 39) & 0x1ff, (address >> 30) & 0x1ff,
+                   (address >> 21) & 0x1ff)
+        pml4.add(indices[0])
+        pdpt.add(indices[:2])
+        pd.add(indices)
+    return 1 + len(pml4) + len(pdpt) + len(pd)
+
+
+def instantiate_page_tables(
+        segments: Sequence[Mapping[str, Any]], virtual_base: int,
+        physical_base: int, page_table_offset: int, page_table_bytes: int,
+        permission_overrides: Mapping[int, str]) \
+        -> tuple[bytes, list[dict[str, Any]], int]:
+    pages = mapped_pages(segments, virtual_base, permission_overrides)
+    triples = sorted({
+        ((value["virtual_address"] >> 39) & 0x1ff,
+         (value["virtual_address"] >> 30) & 0x1ff,
+         (value["virtual_address"] >> 21) & 0x1ff)
+        for value in pages.values()
+    })
+    pairs = sorted({value[:2] for value in triples})
+    singles = sorted({value[0] for value in pairs})
+    keys: list[tuple[Any, ...]] = [("pml4",)]
+    keys.extend(("pdpt", value) for value in singles)
+    keys.extend(("pd", *value) for value in pairs)
+    keys.extend(("pt", *value) for value in triples)
+    if len(keys) * PAGE_BYTES != page_table_bytes:
+        fail("successor page-table arena geometry differs")
+    table_offsets = {
+        key: page_table_offset + index * PAGE_BYTES
+        for index, key in enumerate(keys)
+    }
+    raw = bytearray(page_table_bytes)
+
+    def table_entry(key: tuple[Any, ...], index: int, value: int) -> None:
+        if not 0 <= index < 512:
+            fail("successor page-table index is invalid")
+        struct.pack_into("<Q", raw,
+                         table_offsets[key] - page_table_offset + index * 8,
+                         value)
+
+    for pml4_index in singles:
+        table_entry(("pml4",), pml4_index,
+                    physical_base + table_offsets[("pdpt", pml4_index)] | 3)
+    for pml4_index, pdpt_index in pairs:
+        table_entry(("pdpt", pml4_index), pdpt_index,
+                    physical_base +
+                    table_offsets[("pd", pml4_index, pdpt_index)] | 3)
+    for pml4_index, pdpt_index, pd_index in triples:
+        table_entry(("pd", pml4_index, pdpt_index), pd_index,
+                    physical_base + table_offsets[
+                        ("pt", pml4_index, pdpt_index, pd_index)] | 3)
+    mappings = []
+    for offset, value in sorted(pages.items()):
+        address = value["virtual_address"]
+        key = ("pt", (address >> 39) & 0x1ff,
+               (address >> 30) & 0x1ff, (address >> 21) & 0x1ff)
+        index = (address >> 12) & 0x1ff
+        permissions = value["permissions"]
+        flags = 1 | (2 if "w" in permissions else 0)
+        if "x" not in permissions:
+            flags |= 1 << 63
+        physical = physical_base + offset
+        table_entry(key, index, physical | flags)
+        mappings.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-page-mapping-v1", address, physical,
+                permissions, *value["owners"]),
+            "virtual_address": address, "physical_address": physical,
+            "bytes": PAGE_BYTES, "permissions": permissions,
+            "pte_flags": flags, "owners": value["owners"],
+            "epoch": 1, "donor_resource": False,
+        })
+    cr3 = physical_base + page_table_offset
+    if cr3 & (PAGE_BYTES - 1):
+        fail("successor CR3 is not page aligned")
+    return bytes(raw), mappings, cr3
+
+
+def pack_extra_bpf(path: pathlib.Path, buffer: bytearray,
+                   segments: list[dict[str, Any]]) \
+        -> tuple[dict[int, int], dict[str, int], dict[str, Any]]:
+    parsed = elf_audit.parse_elf(path, allow_duplicate_section_names=True)
+    layouts: dict[int, int] = {}
+    for section in parsed["sections"]:
+        if not section["size"] or not section["flags"] & elf_audit.SHF_ALLOC:
+            continue
+        writable = bool(section["flags"] & whole_image.SHF_WRITE)
+        executable = bool(section["flags"] & whole_image.SHF_EXECINSTR)
+        if writable and executable:
+            fail("successor verifier BPF section is W+X")
+        permissions = "rx" if executable else "rw" if writable else "r"
+        raw = parsed["data"][section["offset"]:section["offset"] + section["size"]]
+        layouts[section["index"]] = append_segment(
+            buffer, segments, "successor-verifier:" + section["name"], raw,
+            permissions, "canonical-successor-verifier")
+    if parsed["relocations"]:
+        fail("successor verifier has unresolved relocations")
+    symbols = {}
+    for value in parsed["symbols"]:
+        base = layouts.get(value["section_index"])
+        if base is not None and value["name"]:
+            if value["name"] in symbols:
+                fail("successor verifier symbol name is ambiguous")
+            symbols[value["name"]] = base + value["value"]
+    return layouts, symbols, parsed
+
+
+def pack_extra_x86(path: pathlib.Path, buffer: bytearray,
+                   segments: list[dict[str, Any]]) \
+        -> tuple[dict[int, int], dict[tuple[int, int], int],
+                 dict[str, int], list[dict[str, Any]]]:
+    with whole_image.ElfImage(
+            path, "successor-executor", allow_duplicate_section_names=True) as image:
+        if image.elf_type != whole_image.ET_REL or image.machine != whole_image.EM_X86_64:
+            fail("successor executor is not relocatable x86_64")
+        layouts: dict[int, int] = {}
+        names: dict[str, int] = {}
+        for section in image.sections:
+            if not section["size"] or not section["flags"] & whole_image.SHF_ALLOC:
+                continue
+            writable = bool(section["flags"] & whole_image.SHF_WRITE)
+            executable = bool(section["flags"] & whole_image.SHF_EXECINSTR)
+            if writable and executable:
+                fail("successor executor section is W+X")
+            permissions = "rx" if executable else "rw" if writable else "r"
+            layouts[section["index"]] = append_segment(
+                buffer, segments, "successor-executor:" + section["name"],
+                image.section_bytes(section), permissions,
+                "verified-policy-free-successor-executor")
+        symbols: dict[tuple[int, int], int] = {}
+        for value in image.symbols:
+            section_base = layouts.get(value["section_index"])
+            if section_base is None:
+                continue
+            address = section_base + value["address"]
+            symbols[(value["table"], value["index"])] = address
+            if value["name"]:
+                previous = names.setdefault(value["name"], address)
+                if previous != address:
+                    fail("successor executor symbol name is ambiguous")
+        relocations = [dict(value) for value in image.relocations]
+    return layouts, symbols, names, relocations
+
+
+def x86_apply(buffer: bytearray, place: int, target: int, relocation_type: int,
+              addend: int, virtual_base: int, what: str) -> int:
+    value = target + addend
+    if relocation_type == 1:  # R_X86_64_64
+        write_unsigned(buffer, place, value, 8, what)
+    elif relocation_type in {2, 4}:  # PC32 / PLT32
+        value -= virtual_base + place
+        write_signed(buffer, place, value, 4, what)
+    elif relocation_type == 10:  # R_X86_64_32
+        if not 0 <= value <= 0xFFFFFFFF:
+            fail(f"{what} relocation overflows unsigned 32-bit field")
+        write_unsigned(buffer, place, value, 4, what)
+    elif relocation_type == 11:  # R_X86_64_32S
+        signed = value if value < 1 << 63 else value - (1 << 64)
+        write_signed(buffer, place, signed, 4, what)
+    else:
+        fail(f"{what} has unsupported x86 relocation type {relocation_type}")
+    return value
+
+
+def generate(args: argparse.Namespace) -> dict[str, Any]:
+    image_dir = pathlib.Path(args.successor_image).resolve()
+    portal_dir = pathlib.Path(args.portals).resolve()
+    verifier_dir = pathlib.Path(args.verifier).resolve()
+    executor_dir = pathlib.Path(args.executor).resolve()
+    kernel_out = pathlib.Path(args.kernel_out).resolve()
+    output = pathlib.Path(args.output).resolve()
+    virtual_base = int(args.virtual_base, 0)
+    physical_base = int(args.physical_base, 0)
+    if (not output.parent.is_dir() or output.exists() or
+            virtual_base & (PAGE_BYTES - 1) or virtual_base >= 1 << 64 or
+            physical_base < 0x100000 or physical_base & ((1 << 21) - 1) or
+            args.cpu_count != 4 or args.cpu_stack_bytes < 16384 or
+            args.cpu_stack_bytes & (PAGE_BYTES - 1)):
+        fail("runtime output/base boundary is invalid")
+    image, image_sha = authenticated_manifest(
+        image_dir, "successor-load-image.manifest.json",
+        "ebpfos-target-successor-load-image")
+    portals, portal_sha = authenticated_manifest(
+        portal_dir, "portal-closure.manifest.json",
+        "ebpfos-target-successor-portal-closure")
+    verifier, verifier_sha = authenticated_manifest(
+        verifier_dir, "verifier-closure.manifest.json",
+        "ebpfos-target-successor-verifier-closure")
+    executor, executor_sha = authenticated_manifest(
+        executor_dir, "executor-closure.manifest.json",
+        "ebpfos-target-successor-executor-closure")
+    if (portals.get("inputs", {}).get("successor_image_manifest_sha256") !=
+            image_sha or
+            verifier.get("inputs", {}).get("portal_manifest_sha256") != portal_sha or
+            executor.get("inputs", {}).get("verifier_manifest_sha256") != verifier_sha or
+            executor.get("successor_memory_authority_enforced") is not True or
+            executor.get("native_instruction_semantic_closure_complete") is not True):
+        fail("runtime inputs are not one authenticated closure chain")
+
+    layout = records(image_dir, image, "runtime-section-layout.ndjson")
+    bpf_relocations = records(image_dir, image, "load-relocations.ndjson")
+    bpf_symbols = records(image_dir, image, "load-symbols.ndjson")
+    koperation_relocations = records(
+        image_dir, image, "koperation-load-relocations.ndjson")
+    koperation_symbols = records(
+        image_dir, image, "koperation-load-symbols.ndjson")
+    assembly_relocations = records(
+        image_dir, image, "assembly-load-relocations.ndjson")
+    assembly_symbols = records(
+        image_dir, image, "assembly-load-symbols.ndjson")
+    linker_instances = records(
+        image_dir, image, "linker-provider-instances.ndjson")
+    portal_table = records(portal_dir, portals, "portal-table.ndjson")
+    native_direct = records(
+        portal_dir, portals, "native-direct-relocations.ndjson")
+
+    base_end = max(value["virtual_offset"] + value["bytes"] for value in layout)
+    buffer = bytearray(base_end)
+    occupied: list[tuple[int, int, str]] = []
+    for value in layout:
+        arena_name = value["source_arena"] + ".bin"
+        arena_path = artifact(image_dir, image, arena_name)
+        raw_arena = arena_path.read_bytes()
+        source = value["source_arena_offset"]
+        raw = raw_arena[source:source + value["bytes"]]
+        if len(raw) != value["bytes"]:
+            fail("runtime layout fragment escapes its authenticated arena")
+        start, end = value["virtual_offset"], value["virtual_offset"] + len(raw)
+        if any(start < previous_end and previous_start < end
+               for previous_start, previous_end, _ in occupied):
+            fail("runtime layout fragments overlap")
+        buffer[start:end] = raw
+        occupied.append((start, end, value["id"]))
+
+    boundaries = []
+    last_permission = None
+    for value in sorted(layout, key=lambda item: item["virtual_offset"]):
+        if value["permissions"] != last_permission:
+            boundaries.append(value["virtual_offset"])
+            last_permission = value["permissions"]
+    boundaries.append(base_end)
+    if len(boundaries) != 4:
+        fail("base runtime image is not the expected RX/R/RW W^X layout")
+    base_segments = []
+    for index, permissions in enumerate(("rx", "r", "rw")):
+        start, end = boundaries[index], boundaries[index + 1]
+        base_segments.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-base-runtime-segment-v1", permissions,
+                start, end, source_component.sha256_bytes(buffer[start:end])),
+            "name": "successor-base-" + permissions,
+            "virtual_offset": start, "bytes": end - start,
+            "permissions": permissions, "rights": PERMISSION_RIGHTS[permissions],
+            "owner": "successor-runtime-layout", "donor_resource": False,
+            "sha256_before_relocation": source_component.sha256_bytes(
+                buffer[start:end]),
+        })
+    segments = base_segments
+
+    bpf_portal_path = artifact(portal_dir, portals, "bpf-portals.bin")
+    x86_portal_path = artifact(portal_dir, portals, "x86-portals.bin")
+    bpf_portal_offset = append_segment(
+        buffer, segments, "successor-bpf-portals", bpf_portal_path.read_bytes(),
+        "rx", "generated-policy-free-portals")
+    x86_portal_offset = append_segment(
+        buffer, segments, "successor-x86-portals", x86_portal_path.read_bytes(),
+        "rx", "generated-policy-free-portals")
+
+    verifier_object = artifact(
+        verifier_dir, verifier, "successor-verifier.bpf.o")
+    _, verifier_symbols, _ = pack_extra_bpf(
+        verifier_object, buffer, segments)
+    executor_object = artifact(
+        executor_dir, executor, "successor-executor.o")
+    executor_layout, executor_symbols, executor_names, executor_relocations = \
+        pack_extra_x86(executor_object, buffer, segments)
+
+    stack_bytes = (executor["inputs"]["stack_frame_bytes"] *
+                   executor["inputs"]["max_call_depth"])
+    executor_stack_offset = append_segment(
+        buffer, segments, "successor-executor-bpf-stack",
+        b"\0" * (args.cpu_count * stack_bytes), "rw",
+        "successor-typed-executor-stack")
+    cpu_stacks_offset = append_segment(
+        buffer, segments, "successor-cpu-stacks",
+        b"\0" * (args.cpu_count * args.cpu_stack_bytes), "rw",
+        "successor-typed-cpu-stacks")
+
+    layout_by_id = {value["load_section_id"]: value for value in layout}
+    if len(layout_by_id) != len(layout):
+        fail("runtime layout has duplicate section identities")
+    symbol_by_id = {}
+    symbol_by_name = {}
+    runtime_symbols = []
+    runtime_symbol_by_name = {}
+    for values, implementation in (
+            (bpf_symbols, "canonical-bpf"),
+            (koperation_symbols, "verified-koperation"),
+            (assembly_symbols, "generated-assembly-semantic")):
+        for value in values:
+            section = layout_by_id.get(value["section_id"])
+            if section is None:
+                fail("successor symbol lacks a runtime section")
+            address = (virtual_base + section["virtual_offset"] +
+                       value["section_offset"])
+            if value["id"] in symbol_by_id:
+                fail("successor symbol identity is duplicated")
+            symbol_by_id[value["id"]] = address
+            if value["name"]:
+                previous = symbol_by_name.setdefault(value["name"], address)
+                if previous != address:
+                    fail("successor symbol name is ambiguous")
+                runtime_symbols.append({
+                    "id": value["id"], "name": value["name"],
+                    "virtual_address": address,
+                    "virtual_offset": address - virtual_base,
+                    "bytes": value["bytes"],
+                    "symbol_type": value["symbol_type"],
+                    "implementation": implementation,
+                    "section": value["section"],
+                    "section_id": value["section_id"],
+                    "donor_resource": False,
+                })
+                previous_record = runtime_symbol_by_name.setdefault(
+                    value["name"], runtime_symbols[-1])
+                if previous_record["virtual_address"] != address:
+                    fail("successor runtime symbol record is ambiguous")
+    linker_by_provider = {}
+    linker_by_id = {}
+    for value in linker_instances:
+        resolution = value["resolution"]
+        if "virtual_offset" in resolution:
+            address = virtual_base + resolution["virtual_offset"]
+        elif resolution.get("kind") == "successor-computed-constant" and \
+                isinstance(resolution.get("value"), int):
+            address = resolution["value"]
+        else:
+            fail("successor linker instance has no concrete runtime value")
+        linker_by_provider[value["provider_id"]] = address
+        linker_by_id[value["id"]] = address
+
+    portal_by_relocation = {}
+    portals_by_index = {}
+    for value in portal_table:
+        if value["index"] in portals_by_index:
+            fail("successor portal index is duplicated")
+        portals_by_index[value["index"]] = value
+        for relocation_id in value["relocation_ids"]:
+            if relocation_id in portal_by_relocation:
+                fail("successor relocation belongs to multiple portals")
+            portal_by_relocation[relocation_id] = value
+    direct_by_relocation = {value["id"]: value for value in native_direct}
+    if len(direct_by_relocation) != len(native_direct):
+        fail("native direct relocation identity is duplicated")
+
+    def section_place(value: Mapping[str, Any]) -> int:
+        section = layout_by_id.get(value["target_section_id"])
+        if section is None or value["offset"] > section["bytes"]:
+            fail("relocation target section is absent or out of bounds")
+        return section["virtual_offset"] + value["offset"]
+
+    def provider_address(value: Mapping[str, Any]) -> int:
+        found = symbol_by_id.get(value["provider_id"])
+        if found is None:
+            found = linker_by_provider.get(value["provider_id"])
+        if found is None:
+            found = symbol_by_name.get(value["symbol"])
+        if found is None:
+            fail(f"successor provider has no runtime address: {value['symbol']}")
+        return found
+
+    relocation_certificates = []
+    for value in bpf_relocations:
+        place = section_place(value)
+        portal = portal_by_relocation.get(value["id"])
+        if portal is not None:
+            if portal["direction"] != "bpf-to-native" or \
+                    value["type"] not in {1, 2, 10}:
+                fail("BPF relocation has a mismatched cross-ISA portal")
+            target = virtual_base + bpf_portal_offset + portal["portal_offset"]
+            resolution = "generated-bpf-to-native-portal"
+        else:
+            target = provider_address(value)
+            resolution = "successor-provider"
+        addend = value["addend"]
+        if value["type"] == 10:
+            delta = target + addend - (virtual_base + place + 8)
+            if delta & 7:
+                fail("BPF call relocation target is not instruction aligned")
+            write_signed(buffer, place + 4, delta // 8, 4, "BPF call")
+            applied = delta // 8
+        elif value["type"] == 1:
+            if buffer[place] != 0x18 or place + 16 > len(buffer):
+                fail("BPF LDDW relocation is not on a complete instruction pair")
+            applied = target + addend
+            write_unsigned(buffer, place + 4, applied, 4, "BPF LDDW low")
+            write_unsigned(buffer, place + 12, applied >> 32, 4, "BPF LDDW high")
+        elif value["type"] == 2:
+            applied = target + addend
+            write_unsigned(buffer, place, applied, 8, "BPF ABS64")
+        elif value["type"] == 3:
+            applied = target + addend
+            write_unsigned(buffer, place, applied, 4, "BPF ABS32")
+        else:
+            fail("runtime image has an unsupported BPF relocation")
+        relocation_certificates.append({
+            "id": value["id"], "isa": "bpf", "place": virtual_base + place,
+            "target": target, "applied_value": applied,
+            "type": value["relocation"], "resolution": resolution,
+            "native_fallback": 0,
+        })
+
+    def native_target(value: Mapping[str, Any]) -> tuple[int, str]:
+        portal = portal_by_relocation.get(value["id"])
+        if portal is not None:
+            if portal["direction"] != "native-to-bpf":
+                fail("native relocation has a mismatched cross-ISA portal")
+            return (virtual_base + x86_portal_offset + portal["portal_offset"],
+                    "generated-native-to-bpf-portal")
+        direct = direct_by_relocation.get(value["id"])
+        if direct is not None:
+            if "target_virtual_offset" in direct:
+                return (virtual_base + direct["target_virtual_offset"],
+                        direct["resolution"])
+            linked = linker_by_id.get(direct.get("linker_instance_id"))
+            if linked is None:
+                fail("native direct linker instance is absent")
+            return linked, direct["resolution"]
+        return provider_address(value), "successor-provider"
+
+    for value in [*koperation_relocations, *assembly_relocations]:
+        place = section_place(value)
+        target, resolution = native_target(value)
+        applied = x86_apply(
+            buffer, place, target, value["type"], value["addend"],
+            virtual_base, "successor native " + value["id"])
+        relocation_certificates.append({
+            "id": value["id"], "isa": "x86_64",
+            "place": virtual_base + place, "target": target,
+            "applied_value": applied, "type": value["relocation"],
+            "resolution": resolution, "native_fallback": 0,
+        })
+
+    executor_section_by_name = {}
+    with whole_image.ElfImage(
+            executor_object, "successor-executor-relocations",
+            allow_duplicate_section_names=True) as executor_image:
+        for section in executor_image.sections:
+            if section["index"] in executor_layout:
+                if section["name"] in executor_section_by_name:
+                    fail("executor relocation section name is ambiguous")
+                executor_section_by_name[section["name"]] = section["index"]
+    for index, value in enumerate(executor_relocations):
+        target_index = value["symbol_section_index"]
+        target_relative = executor_symbols.get(
+            (value["symbol_table"], value["symbol_index"]))
+        target_section_index = executor_section_by_name.get(value["target_section"])
+        if target_relative is None or target_section_index is None:
+            fail("executor relocation has an undefined symbol/section")
+        place = executor_layout[target_section_index] + value["offset"]
+        target = virtual_base + target_relative
+        applied = x86_apply(
+            buffer, place, target, value["type"], value["addend"] or 0,
+            virtual_base, "successor executor")
+        relocation_certificates.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-executor-relocation-v1", index,
+                value["target_section"], value["offset"], value["type"],
+                value["symbol"], value["addend"]),
+            "isa": "x86_64", "place": virtual_base + place,
+            "target": target, "applied_value": applied,
+            "type": f"R_X86_64_{value['type']}",
+            "resolution": "executor-internal", "native_fallback": 0,
+        })
+
+    vector_roots, idt_lineage = instantiate_compiled_idt(
+        kernel_out, buffer, virtual_base, runtime_symbol_by_name,
+        virtual_base + executor_names["__ebpfos_successor_ud_root_entry"])
+
+    # A separate low-address relocation of the exact same executor object is
+    # emitted only so a host process can execute the generated mechanism.  It
+    # is not referenced by the authoritative high-half successor image.
+    probe_base = 0x40000000
+    probe_buffer = bytearray()
+    probe_segments: list[dict[str, Any]] = []
+    probe_layout, probe_symbols, probe_names, probe_relocations = pack_extra_x86(
+        executor_object, probe_buffer, probe_segments)
+    probe_section_by_name = {}
+    with whole_image.ElfImage(
+            executor_object, "successor-executor-probe-relocations",
+            allow_duplicate_section_names=True) as probe_image:
+        for section in probe_image.sections:
+            if section["index"] in probe_layout:
+                if section["name"] in probe_section_by_name:
+                    fail("executor probe relocation section name is ambiguous")
+                probe_section_by_name[section["name"]] = section["index"]
+    for value in probe_relocations:
+        target_relative = probe_symbols.get(
+            (value["symbol_table"], value["symbol_index"]))
+        target_section_index = probe_section_by_name.get(value["target_section"])
+        if target_relative is None or target_section_index is None:
+            fail("executor probe relocation has an undefined symbol/section")
+        place = probe_layout[target_section_index] + value["offset"]
+        x86_apply(
+            probe_buffer, place, probe_base + target_relative, value["type"],
+            value["addend"] or 0, probe_base, "successor executor probe")
+    for value in probe_segments:
+        start = value["virtual_offset"]
+        end = start + value["bytes"]
+        value["virtual_address"] = probe_base + start
+        value["sha256"] = source_component.sha256_bytes(
+            probe_buffer[start:end])
+    probe_entry_points = {
+        "root_executor": probe_base + probe_names[
+            "__ebpfos_successor_root_executor"],
+        "native_portal_trap": probe_base + probe_names[
+            "__ebpfos_successor_native_portal_trap"],
+        "cpu_bootstrap": probe_base + probe_names[
+            "__ebpfos_successor_cpu_bootstrap"],
+        "verifier_entry_pointer": probe_base + probe_names[
+            "__ebpfos_successor_verifier_entry"],
+        "verifier_jobs_pointer": probe_base + probe_names[
+            "__ebpfos_successor_verifier_jobs"],
+        "verifier_job_count_pointer": probe_base + probe_names[
+            "__ebpfos_successor_verifier_job_count"],
+    }
+
+    binary_portals = bytearray()
+    for index in range(len(portals_by_index)):
+        value = portals_by_index.get(index)
+        if value is None:
+            fail("successor portal table index is not dense")
+        target = virtual_base + value["target_virtual_offset"]
+        identities = value["descriptor_identities"]
+        tag = int(identities[0].removeprefix("sha256:")[:16], 16)
+        binary_portals.extend(struct.pack(
+            "<QQII", target, tag, index, PORTAL_DIRECTIONS[value["direction"]]))
+    portal_table_offset = append_segment(
+        buffer, segments, "successor-portal-table", bytes(binary_portals), "r",
+        "successor-root-graph")
+
+    authority_tag = int(
+        target_successor_verifier.RUNTIME_AUTHORITY_PROFILE.removeprefix(
+            "sha256:")[:16], 16)
+    verifier_jobs = []
+    binary_verifier_jobs = bytearray()
+    for value in layout:
+        if value["origin"] != "canonical-bpf" or value["permissions"] != "rx":
+            continue
+        job = {
+            "id": source_component.stable_id(
+                "tinyconfig-successor-verifier-job-v1",
+                value["load_section_id"], value["virtual_offset"],
+                value["bytes"], len(portal_table),
+                executor["inputs"]["stack_frame_bytes"],
+                executor["inputs"]["max_call_depth"],
+                executor["inputs"]["max_steps"], authority_tag),
+            "section_id": value["load_section_id"],
+            "section": value["section"],
+            "program": virtual_base + value["virtual_offset"],
+            "program_bytes": value["bytes"],
+            "portal_count": len(portal_table),
+            "stack_bytes": executor["inputs"]["stack_frame_bytes"],
+            "max_steps": executor["inputs"]["max_steps"],
+            "max_call_depth": executor["inputs"]["max_call_depth"],
+            "runtime_authority_profile":
+                target_successor_verifier.RUNTIME_AUTHORITY_PROFILE,
+            "donor_resource": False, "native_fallback": 0,
+        }
+        verifier_jobs.append(job)
+        binary_verifier_jobs.extend(struct.pack(
+            "<QQQQQIIQ", job["program"], job["program_bytes"],
+            job["portal_count"], job["stack_bytes"], job["max_steps"],
+            job["max_call_depth"], 0, authority_tag))
+    if len(verifier_jobs) != verifier["counts"]["executable_sections"]:
+        fail("successor verifier job table differs from verified sections")
+    verifier_job_offset = append_segment(
+        buffer, segments, "successor-verifier-jobs",
+        bytes(binary_verifier_jobs), "r", "successor-verifier-state")
+
+    context_bytes = 80 + executor["inputs"]["max_call_depth"] * 48
+    context_offset = append_segment(
+        buffer, segments, "successor-executor-context",
+        b"\0" * (args.cpu_count * context_bytes), "rw",
+        "successor-executor-state")
+
+    idt_offset = idt_lineage["idt_virtual_address"] - virtual_base
+    if idt_offset & (PAGE_BYTES - 1):
+        fail("compiled successor IDT is not page aligned")
+    permission_overrides = {idt_offset: "r"}
+    layout_resource_count = 0
+    for value in layout:
+        start = value["virtual_offset"]
+        end = start + value["bytes"]
+        if start <= idt_offset and idt_offset + PAGE_BYTES <= end:
+            layout_resource_count += (int(start < idt_offset) + 1 +
+                                      int(idt_offset + PAGE_BYTES < end))
+        else:
+            layout_resource_count += 1
+    nonbase_segment_count = sum(
+        not value["name"].startswith("successor-base-") for value in segments)
+    planned_resource_count = (layout_resource_count + nonbase_segment_count +
+                              2)  # page-table arena and resource table
+    resource_table_bytes = planned_resource_count * 40
+    page_table_pages = 1
+    for _ in range(16):
+        page_table_offset = align_up(len(buffer), PAGE_BYTES)
+        resource_table_offset = align_up(
+            page_table_offset + page_table_pages * PAGE_BYTES, PAGE_BYTES)
+        planned_segments = [*segments, {
+            "name": "successor-page-tables",
+            "virtual_offset": page_table_offset,
+            "bytes": page_table_pages * PAGE_BYTES,
+            "permissions": "rw",
+        }, {
+            "name": "successor-resource-table",
+            "virtual_offset": resource_table_offset,
+            "bytes": resource_table_bytes,
+            "permissions": "r",
+        }]
+        required_pages = page_table_page_count(
+            planned_segments, virtual_base, permission_overrides)
+        if required_pages == page_table_pages:
+            break
+        page_table_pages = required_pages
+    else:
+        fail("successor page-table arena geometry did not converge")
+    actual_page_table_offset = append_segment(
+        buffer, segments, "successor-page-tables",
+        b"\0" * (page_table_pages * PAGE_BYTES), "rw",
+        "successor-page-table-allocator")
+    actual_resource_table_offset = append_segment(
+        buffer, segments, "successor-resource-table",
+        b"\0" * resource_table_bytes, "r",
+        "successor-resource-authority")
+    if (actual_page_table_offset != page_table_offset or
+            actual_resource_table_offset != resource_table_offset):
+        fail("successor physical layout changed after page-table planning")
+    authority_resources = []
+
+    def add_resource(name: str, offset: int, bytes_count: int,
+                     permissions: str, kind: int, owner: str) -> None:
+        authority_resources.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-authority-resource-v1", name, offset,
+                bytes_count, permissions, kind, owner),
+            "name": name, "virtual_offset": offset,
+            "virtual_address": virtual_base + offset, "bytes": bytes_count,
+            "permissions": permissions, "rights": PERMISSION_RIGHTS[permissions],
+            "kind": kind, "epoch": 1, "owner": owner,
+            "donor_resource": False,
+        })
+
+    for value in layout:
+        if value["permissions"] == "rx":
+            kind = 1 if value["origin"] == "canonical-bpf" else 2
+        elif value["section"] == ".init.stack":
+            kind = 4
+        else:
+            kind = 3
+        start = value["virtual_offset"]
+        end = start + value["bytes"]
+        pieces = [(start, value["bytes"], value["permissions"], "")]
+        if start <= idt_offset and idt_offset + PAGE_BYTES <= end:
+            pieces = []
+            if start < idt_offset:
+                pieces.append((start, idt_offset - start,
+                               value["permissions"], ":before-idt"))
+            pieces.append((idt_offset, PAGE_BYTES, "r", ":immutable-idt"))
+            if idt_offset + PAGE_BYTES < end:
+                pieces.append((idt_offset + PAGE_BYTES,
+                               end - idt_offset - PAGE_BYTES,
+                               value["permissions"], ":after-idt"))
+        for piece_offset, piece_bytes, permissions, suffix in pieces:
+            add_resource(
+                "base:" + value["id"] + suffix, piece_offset, piece_bytes,
+                permissions, kind, value["owner"])
+    for value in segments:
+        name = value["name"]
+        if name.startswith("successor-base-"):
+            continue
+        if (name == "successor-bpf-portals" or
+                (name.startswith("successor-verifier:") and
+                 value["permissions"] == "rx")):
+            kind = 1
+        elif (name == "successor-x86-portals" or
+              (name.startswith("successor-executor:") and
+               value["permissions"] == "rx")):
+            kind = 2
+        elif name in {"successor-executor-bpf-stack", "successor-cpu-stacks"}:
+            kind = 4
+        elif name == "successor-portal-table":
+            kind = 5
+        elif name == "successor-executor-context":
+            kind = 6
+        elif name == "successor-page-tables":
+            kind = 7
+        else:
+            kind = 3
+        add_resource(
+            name, value["virtual_offset"], value["bytes"],
+            value["permissions"], kind, value["owner"])
+    resource_count = len(authority_resources)
+    if resource_count != planned_resource_count:
+        fail("successor resource table cardinality is unstable")
+    authority_resources.sort(key=lambda value: value["virtual_offset"])
+    for previous, current in zip(authority_resources, authority_resources[1:]):
+        if previous["virtual_offset"] + previous["bytes"] > \
+                current["virtual_offset"]:
+            fail("successor authority resources overlap")
+    binary_resources = bytearray()
+    for value in authority_resources:
+        address = virtual_base + value["virtual_offset"]
+        binary_resources.extend(struct.pack(
+            "<QQQQII", address, value["bytes"], address, 1,
+            value["rights"], value["kind"]))
+    buffer[resource_table_offset:resource_table_offset + resource_table_bytes] = \
+        binary_resources
+
+    executor_contexts = []
+    executor_stacks = []
+    for cpu in range(args.cpu_count):
+        context_address = virtual_base + context_offset + cpu * context_bytes
+        stack_address = virtual_base + executor_stack_offset + cpu * stack_bytes
+        context_header = struct.pack(
+            "<QQQQQQQQQII",
+            virtual_base + resource_table_offset,
+            virtual_base + portal_table_offset,
+            resource_count, len(portal_table), 1, authority_tag,
+            stack_address, stack_bytes,
+            executor["inputs"]["max_steps"], 0, 0)
+        if len(context_header) != 80:
+            fail("successor executor context ABI size changed")
+        destination = context_offset + cpu * context_bytes
+        buffer[destination:destination + len(context_header)] = context_header
+        executor_contexts.append(context_address)
+        executor_stacks.append(stack_address)
+    executor_context_pointer = executor_names.get(
+        "__ebpfos_successor_context_pointer")
+    executor_ud_fallback_pointer = executor_names.get(
+        "__ebpfos_successor_ud_fallback_pointer")
+    executor_cpu_entry_target = executor_names.get(
+        "__ebpfos_successor_cpu_entry_target")
+    executor_cpu_contexts = executor_names.get(
+        "__ebpfos_successor_cpu_contexts")
+    executor_cpu_stack_lows = executor_names.get(
+        "__ebpfos_successor_cpu_stack_lows")
+    executor_cpu_stack_highs = executor_names.get(
+        "__ebpfos_successor_cpu_stack_highs")
+    executor_verifier_entry = executor_names.get(
+        "__ebpfos_successor_verifier_entry")
+    executor_verifier_jobs = executor_names.get(
+        "__ebpfos_successor_verifier_jobs")
+    executor_verifier_job_count = executor_names.get(
+        "__ebpfos_successor_verifier_job_count")
+    cpu_entry_component = runtime_symbol_by_name.get("cpu_startup_entry")
+    if (executor_context_pointer is None or
+            executor_ud_fallback_pointer is None or
+            executor_cpu_entry_target is None or executor_cpu_contexts is None or
+            executor_cpu_stack_lows is None or
+            executor_cpu_stack_highs is None or
+            executor_verifier_entry is None or
+            executor_verifier_jobs is None or
+            executor_verifier_job_count is None or
+            cpu_entry_component is None or
+            cpu_entry_component["implementation"] != "canonical-bpf"):
+        fail("successor executor root pointer symbols are absent")
+    write_unsigned(
+        buffer, executor_context_pointer, executor_contexts[0], 8,
+        "successor executor context pointer")
+    write_unsigned(
+        buffer, executor_ud_fallback_pointer,
+        vector_roots[6]["canonical_target"], 8,
+        "successor invalid-op canonical fallback pointer")
+    write_unsigned(
+        buffer, executor_cpu_entry_target,
+        cpu_entry_component["virtual_address"], 8,
+        "successor canonical CPU entry target pointer")
+    write_unsigned(
+        buffer, executor_verifier_entry,
+        virtual_base + verifier_symbols["__ebpfos_successor_verify_program"],
+        8, "successor verifier component entry pointer")
+    write_unsigned(
+        buffer, executor_verifier_jobs,
+        virtual_base + verifier_job_offset, 8,
+        "successor verifier job table pointer")
+    write_unsigned(
+        buffer, executor_verifier_job_count, len(verifier_jobs), 8,
+        "successor verifier job count")
+    for cpu in range(args.cpu_count):
+        write_unsigned(
+            buffer, executor_cpu_contexts + cpu * 8,
+            executor_contexts[cpu], 8,
+            "successor per-CPU executor context pointer")
+        write_unsigned(
+            buffer, executor_cpu_stack_lows + cpu * 8,
+            virtual_base + cpu_stacks_offset + cpu * args.cpu_stack_bytes, 8,
+            "successor per-CPU hardware stack low")
+        write_unsigned(
+            buffer, executor_cpu_stack_highs + cpu * 8,
+            virtual_base + cpu_stacks_offset +
+            (cpu + 1) * args.cpu_stack_bytes, 8,
+            "successor per-CPU hardware stack high")
+
+    page_table_raw, page_mappings, successor_cr3 = instantiate_page_tables(
+        segments, virtual_base, physical_base, page_table_offset,
+        page_table_pages * PAGE_BYTES, permission_overrides)
+    buffer[page_table_offset:page_table_offset + len(page_table_raw)] = \
+        page_table_raw
+    if physical_base + len(buffer) >= 1 << 52:
+        fail("successor physical image exceeds x86_64 physical address bounds")
+
+    for value in segments:
+        start = value["virtual_offset"]
+        end = start + value["bytes"]
+        value["virtual_address"] = virtual_base + start
+        value["sha256"] = source_component.sha256_bytes(buffer[start:end])
+    segments.sort(key=lambda item: item["virtual_offset"])
+    for previous, current in zip(segments, segments[1:]):
+        if previous["virtual_offset"] + previous["bytes"] > current["virtual_offset"]:
+            fail("successor runtime segments overlap")
+
+    stage = pathlib.Path(tempfile.mkdtemp(
+        prefix=".target-successor-runtime-", dir=output.parent))
+    try:
+        runtime_path = stage / "successor-runtime.bin"
+        runtime_path.write_bytes(buffer)
+        (stage / "successor-executor-probe.bin").write_bytes(probe_buffer)
+        (stage / "executor-probe-segments.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in probe_segments))
+        (stage / "executor-probe-entry-points.json").write_bytes(
+            source_component.canonical(probe_entry_points))
+        (stage / "runtime-segments.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in segments))
+        (stage / "runtime-resources.ndjson").write_bytes(b"".join(
+            source_component.canonical(value)
+            for value in authority_resources))
+        runtime_symbols.sort(key=lambda value: (value["name"], value["id"]))
+        (stage / "runtime-symbols.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in runtime_symbols))
+        (stage / "vector-root-table.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in vector_roots))
+        (stage / "compiled-idt-lineage.json").write_bytes(
+            source_component.canonical(idt_lineage))
+        (stage / "page-mappings.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in page_mappings))
+        (stage / "verifier-jobs.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in verifier_jobs))
+        relocation_certificates.sort(key=lambda value: value["id"])
+        (stage / "applied-relocations.ndjson").write_bytes(b"".join(
+            source_component.canonical(value)
+            for value in relocation_certificates))
+        entry_points = {
+            "root_executor": virtual_base + executor_names[
+                "__ebpfos_successor_root_executor"],
+            "native_portal_trap": virtual_base + executor_names[
+                "__ebpfos_successor_native_portal_trap"],
+            "ud_root_entry": virtual_base + executor_names[
+                "__ebpfos_successor_ud_root_entry"],
+            "cpu_root_entry": virtual_base + executor_names[
+                "__ebpfos_successor_cpu_root_entry"],
+            "executor_context_pointer": virtual_base +
+                executor_context_pointer,
+            "ud_fallback_pointer": virtual_base +
+                executor_ud_fallback_pointer,
+            "cpu_entry_target_pointer": virtual_base +
+                executor_cpu_entry_target,
+            "cpu_context_table": virtual_base + executor_cpu_contexts,
+            "cpu_stack_low_table": virtual_base + executor_cpu_stack_lows,
+            "cpu_stack_high_table": virtual_base + executor_cpu_stack_highs,
+            "cpu_entry_component": cpu_entry_component["virtual_address"],
+            "verifier_jobs": virtual_base + verifier_job_offset,
+            "verifier_job_count": len(verifier_jobs),
+            "verifier_component": virtual_base + verifier_symbols[
+                "__ebpfos_successor_verify_program"],
+            "verifier_entry_pointer": virtual_base + executor_verifier_entry,
+            "verifier_jobs_pointer": virtual_base + executor_verifier_jobs,
+            "verifier_job_count_pointer": virtual_base +
+                executor_verifier_job_count,
+            "idt": idt_lineage["idt_virtual_address"],
+            "lstar": symbol_by_name["entry_SYSCALL_64"],
+            "cr3": successor_cr3,
+            "physical_load_base": physical_base,
+            "virtual_base": virtual_base,
+            "page_tables": virtual_base + page_table_offset,
+            "successor_verifier_program": virtual_base + verifier_symbols[
+                "__ebpfos_successor_verify_program"],
+            "successor_verifier_instruction": virtual_base + verifier_symbols[
+                "__ebpfos_successor_verify_instruction"],
+            "resource_table": virtual_base + resource_table_offset,
+            "portal_table": virtual_base + portal_table_offset,
+            "executor_context": virtual_base + context_offset,
+            "executor_stack": virtual_base + executor_stack_offset,
+            "executor_contexts": executor_contexts,
+            "executor_stacks": executor_stacks,
+            "cpu_stack_tops": [
+                virtual_base + cpu_stacks_offset +
+                (index + 1) * args.cpu_stack_bytes
+                for index in range(args.cpu_count)
+            ],
+        }
+        machine_roots = []
+        for cpu, stack_top in enumerate(entry_points["cpu_stack_tops"]):
+            machine_roots.append({
+                "id": source_component.stable_id(
+                    "tinyconfig-successor-cpu-root-v1", cpu,
+                    entry_points["cpu_root_entry"], stack_top,
+                    entry_points["lstar"], entry_points["idt"],
+                    entry_points["cr3"], cpu_entry_component["id"]),
+                "kind": "cpu-context", "cpu": cpu,
+                "pc": entry_points["cpu_root_entry"], "sp": stack_top,
+                "lstar": entry_points["lstar"],
+                "idtr_address": entry_points["idt"],
+                "idtr_limit": IDT_ENTRIES * IDT_GATE_BYTES - 1,
+                "cr3": entry_points["cr3"],
+                "executor_context": executor_contexts[cpu],
+                "executor_stack": executor_stacks[cpu],
+                "component_target": entry_points["cpu_entry_component"],
+                "component_identity": cpu_entry_component["id"],
+                "implementation": "generated-policy-free-root-executor-to-canonical-bpf",
+                "published": False, "donor_resource": False,
+                "native_fallback": 0,
+                "successor_reverification_jobs": len(verifier_jobs),
+            })
+        timer_roots = [value for value in vector_roots
+                       if value["target_name"] ==
+                       "asm_sysvec_apic_timer_interrupt"]
+        uart_component = runtime_symbol_by_name.get("serial8250_console_write")
+        if len(timer_roots) != 1 or uart_component is None or \
+                uart_component["implementation"] != "canonical-bpf":
+            fail("successor APIC/UART compiled roots are absent")
+        for kind, target, identity, implementation in (
+                ("apic-timer-vector", timer_roots[0]["target"],
+                 timer_roots[0]["descriptor_id"],
+                 timer_roots[0]["implementation"]),
+                ("uart-pio-component", uart_component["virtual_address"],
+                 uart_component["id"], uart_component["implementation"])):
+            machine_roots.append({
+                "id": source_component.stable_id(
+                    "tinyconfig-successor-machine-root-v1", kind, target,
+                    identity, implementation),
+                "kind": kind, "target": target,
+                "component_identity": identity,
+                "implementation": implementation,
+                "published": False, "donor_resource": False,
+                "native_fallback": 0,
+            })
+        (stage / "runtime-entry-points.json").write_bytes(
+            source_component.canonical(entry_points))
+        (stage / "machine-root-table.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in machine_roots))
+        artifacts = {}
+        for name, count in (
+                (runtime_path.name, None),
+                ("successor-executor-probe.bin", None),
+                ("executor-probe-segments.ndjson", len(probe_segments)),
+                ("executor-probe-entry-points.json", None),
+                ("runtime-segments.ndjson", len(segments)),
+                ("runtime-resources.ndjson", len(authority_resources)),
+                ("runtime-symbols.ndjson", len(runtime_symbols)),
+                ("vector-root-table.ndjson", len(vector_roots)),
+                ("compiled-idt-lineage.json", None),
+                ("page-mappings.ndjson", len(page_mappings)),
+                ("verifier-jobs.ndjson", len(verifier_jobs)),
+                ("applied-relocations.ndjson", len(relocation_certificates)),
+                ("runtime-entry-points.json", None),
+                ("machine-root-table.ndjson", len(machine_roots))):
+            path = stage / name
+            artifacts[name] = {
+                "file": name, "bytes": path.stat().st_size,
+                "sha256": source_component.sha256_file(path),
+            }
+            if count is not None:
+                artifacts[name]["records"] = count
+        expected_relocations = (len(bpf_relocations) +
+                                len(koperation_relocations) +
+                                len(assembly_relocations) +
+                                len(executor_relocations))
+        if len(relocation_certificates) != expected_relocations:
+            fail("successor applied relocation cardinality differs")
+        manifest = {
+            "artifact_kind": "ebpfos-target-successor-runtime-image",
+            "format_version": FORMAT_VERSION,
+            "inputs": {
+                "generator_sha256": source_component.sha256_file(
+                    pathlib.Path(__file__).resolve()),
+                "successor_image_manifest_sha256": image_sha,
+                "portal_manifest_sha256": portal_sha,
+                "verifier_manifest_sha256": verifier_sha,
+                "executor_manifest_sha256": executor_sha,
+                "compiled_idt_lineage": idt_lineage,
+                "virtual_base": virtual_base,
+                "physical_base": physical_base,
+                "runtime_authority_profile":
+                    target_successor_verifier.RUNTIME_AUTHORITY_PROFILE,
+                "executor_probe_virtual_base": probe_base,
+                "cpu_count": args.cpu_count,
+                "cpu_stack_bytes": args.cpu_stack_bytes,
+            },
+            "counts": {
+                "segments": len(segments),
+                "bytes": len(buffer),
+                "bpf_relocations": len(bpf_relocations),
+                "native_relocations": (len(koperation_relocations) +
+                                       len(assembly_relocations)),
+                "executor_relocations": len(executor_relocations),
+                "applied_relocations": len(relocation_certificates),
+                "portals": len(portal_table),
+                "resources": resource_count,
+                "runtime_symbols": len(runtime_symbols),
+                "cpu_stacks": args.cpu_count,
+                "executor_contexts": len(executor_contexts),
+                "executor_stacks": len(executor_stacks),
+                "idt_vectors": len(vector_roots),
+                "mapped_pages": len(page_mappings),
+                "page_table_pages": page_table_pages,
+                "machine_roots": len(machine_roots),
+                "verifier_jobs": len(verifier_jobs),
+                "unknown": 0, "native_fallback": 0,
+            },
+            "entry_points": entry_points,
+            "artifacts": artifacts,
+            "all_relocations_applied": True,
+            "wx_exclusive": True,
+            "successor_verifier_packed": True,
+            "policy_free_executor_packed": True,
+            "relocated_executor_host_probe_packed": True,
+            "successor_resource_table_instantiated": True,
+            "successor_portal_table_instantiated": True,
+            "compiled_tinyconfig_idt_instantiated": True,
+            "all_idt_vectors_owned": True,
+            "successor_page_tables_instantiated": True,
+            "successor_cr3_materialized": True,
+            "machine_root_values_materialized": True,
+            "per_cpu_successor_reverification_materialized": True,
+            "root_publication_required": True,
+            "machine_handoff_required": True,
+            "publication_ready": False,
+            "execution_ready": False,
+            "boundary": {
+                "relocations": "all closure and executor relocations are materialized at successor addresses",
+                "publication": "CPU roots and page tables are not yet switched",
+                "native_fallback": "forbidden",
+            },
+        }
+        (stage / "runtime-image.manifest.json").write_bytes(
+            source_component.canonical(manifest))
+        stage.rename(output)
+        return manifest
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def parse_args(argv: Sequence[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--successor-image", required=True)
+    parser.add_argument("--portals", required=True)
+    parser.add_argument("--verifier", required=True)
+    parser.add_argument("--executor", required=True)
+    parser.add_argument("--kernel-out", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--virtual-base", default="0xffffffff90000000")
+    parser.add_argument("--physical-base", default="0x02000000")
+    parser.add_argument("--cpu-count", type=int, default=4)
+    parser.add_argument("--cpu-stack-bytes", type=int, default=65536)
+    return parser.parse_args(argv)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    try:
+        manifest = generate(parse_args(sys.argv[1:] if argv is None else argv))
+    except (RuntimeError, target_source_closure.ClosureError,
+            target_component_graph.ComponentGraphError,
+            whole_image.WholeImageError, elf_audit.ElfAuditError,
+            OSError, UnicodeError, json.JSONDecodeError, KeyError) as error:
+        print(f"target-successor-runtime: {error}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print("TARGET_SUCCESSOR_RUNTIME_INCOMPLETE bytes=%d segments=%d "
+          "relocations=%d portals=%d resources=%d idt_vectors=%d "
+          "mapped_pages=%d page_table_pages=%d unknown=0 native_fallback=0 "
+          "root_publication_required=1 execution_ready=0" % (
+              counts["bytes"], counts["segments"],
+              counts["applied_relocations"], counts["portals"],
+              counts["resources"], counts["idt_vectors"],
+              counts["mapped_pages"], counts["page_table_pages"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

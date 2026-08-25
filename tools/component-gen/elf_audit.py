@@ -252,7 +252,9 @@ def load_image_sha256(
     ).hexdigest()
 
 
-def parse_elf(path: os.PathLike[str] | str) -> dict[str, Any]:
+def parse_elf(
+    path: os.PathLike[str] | str, *, allow_duplicate_section_names: bool = False
+) -> dict[str, Any]:
     data = pathlib.Path(path).read_bytes()
     if len(data) < 64 or data[:4] != b"\x7fELF" or data[4] != 2 or data[5] != 1:
         _fail("object must be a little-endian ELF64 file")
@@ -288,9 +290,9 @@ def parse_elf(path: os.PathLike[str] | str) -> dict[str, Any]:
             "entry_size": raw[9],
         }
         _slice(data, section["offset"], section["size"], f"section {name!r}")
-        if name and name in section_by_name:
+        if name and name in section_by_name and not allow_duplicate_section_names:
             _fail(f"duplicate ELF section name: {name}")
-        if name:
+        if name and name not in section_by_name:
             section_by_name[name] = section
         sections.append(section)
 
@@ -308,6 +310,7 @@ def parse_elf(path: os.PathLike[str] | str) -> dict[str, Any]:
             raw = struct.unpack_from("<IBBHQQ", data, section["offset"] + offset)
             symbol = {
                 "index": len(table_symbols),
+                "symbol_table_index": section["index"],
                 "name": _c_string(strings, raw[0], "symbol"),
                 "bind": raw[1] >> 4,
                 "type": raw[1] & 0xF,
@@ -334,13 +337,25 @@ def parse_elf(path: os.PathLike[str] | str) -> dict[str, Any]:
             symbol_index = r_info >> 32
             if symbol_index >= len(symbol_table):
                 _fail(f"invalid relocation symbol in {section['name']}")
+            symbol = symbol_table[symbol_index]
+            addend = (struct.unpack_from(
+                "<q", data, section["offset"] + offset + 16)[0]
+                if section["type"] == SHT_RELA else 0)
             relocations.append(
                 {
                     "target_index": section["info"],
                     "target": sections[section["info"]]["name"],
                     "offset": r_offset,
                     "type": r_info & 0xFFFFFFFF,
-                    "symbol": symbol_table[symbol_index]["name"],
+                    "addend": addend,
+                    "symbol_table_index": section["link"],
+                    "symbol_index": symbol_index,
+                    "symbol": symbol["name"],
+                    "symbol_bind": symbol["bind"],
+                    "symbol_type": symbol["type"],
+                    "symbol_section_index": symbol["section_index"],
+                    "symbol_value": symbol["value"],
+                    "symbol_size": symbol["size"],
                 }
             )
     return {

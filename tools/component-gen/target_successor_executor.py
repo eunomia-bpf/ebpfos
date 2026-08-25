@@ -1,0 +1,834 @@
+#!/usr/bin/env python3
+"""Generate and semantically close the policy-free successor BPF executor.
+
+The executor is a bootstrap mechanism, not an OS implementation.  Its opcode
+surface is generated from the authenticated tinyconfig BPF image.  All memory,
+indirect-control and native-portal operations are checked against successor
+owned resource/portal tables at run time; policy remains in canonical BPF.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import shutil
+import sys
+import tempfile
+from typing import Any, Mapping, Sequence
+
+import source_component
+import target_component_graph
+import target_koperation_closure
+import target_source_closure
+import target_successor_verifier
+import whole_image
+import whole_image_pages
+
+
+FORMAT_VERSION = 1
+RIGHT_READ = 1
+RIGHT_WRITE = 2
+RIGHT_EXECUTE = 4
+
+
+class ExecutorError(ValueError):
+    pass
+
+
+def fail(message: str) -> None:
+    raise ExecutorError(message)
+
+
+def authenticated_input(directory: pathlib.Path, name: str, kind: str) \
+        -> tuple[dict[str, Any], str]:
+    path = directory / name
+    manifest = target_source_closure.load_canonical(path)
+    if (manifest.get("artifact_kind") != kind or
+            manifest.get("format_version") != FORMAT_VERSION or
+            manifest.get("counts", {}).get("unknown") != 0 or
+            manifest.get("counts", {}).get("native_fallback") != 0):
+        fail(f"authenticated input is incomplete: {name}")
+    return manifest, source_component.sha256_file(path)
+
+
+def observed_opcodes(profile: Mapping[str, Any]) -> set[int]:
+    values = profile.get("opcodes")
+    if not isinstance(values, dict) or not values:
+        fail("verifier opcode profile is absent")
+    result: set[int] = set()
+    for key, count in values.items():
+        if (not isinstance(key, str) or not key.startswith("0x") or
+                not isinstance(count, int) or count <= 0):
+            fail("verifier opcode profile is malformed")
+        try:
+            opcode = int(key, 16)
+        except ValueError:
+            fail("verifier opcode profile contains a malformed opcode")
+        if not 0 <= opcode <= 255 or opcode in result:
+            fail("verifier opcode profile contains a duplicate opcode")
+        result.add(opcode)
+    return result
+
+
+def interpreter_source(opcodes: set[int], stack_bytes: int,
+                       max_call_depth: int, max_steps: int) -> str:
+    if stack_bytes < 512 or stack_bytes & 7:
+        fail("successor executor stack frame size is invalid")
+    if not 1 <= max_call_depth <= 64 or max_steps < 1:
+        fail("successor executor bounds are invalid")
+    authority_tag = int(
+        target_successor_verifier.RUNTIME_AUTHORITY_PROFILE.removeprefix(
+            "sha256:")[:16], 16)
+
+    cases = {
+        0x05: "pc = branch(pc, off);",
+        0x07: "r[dst] += (u64)(s64)imm; pc += 8;",
+        0x0F: "r[dst] += r[src]; pc += 8;",
+        0x15: "pc = r[dst] == (u64)(s64)imm ? branch(pc, off) : pc + 8;",
+        0x18: "if (fetch(ctx, pc + 8, next)) return BAD_EXEC; r[dst] = (u32)imm | ((u64)get32(next + 4) << 32); pc += 16;",
+        0x1D: "pc = r[dst] == r[src] ? branch(pc, off) : pc + 8;",
+        0x1F: "r[dst] -= r[src]; pc += 8;",
+        0x25: "pc = r[dst] > (u64)(s64)imm ? branch(pc, off) : pc + 8;",
+        0x27: "r[dst] *= (u64)(s64)imm; pc += 8;",
+        0x2D: "pc = r[dst] > r[src] ? branch(pc, off) : pc + 8;",
+        0x2F: "r[dst] *= r[src]; pc += 8;",
+        0x37: "value = (u64)(s64)imm; if (!value) return BAD_DIVIDE; r[dst] /= value; pc += 8;",
+        0x3D: "pc = r[dst] >= r[src] ? branch(pc, off) : pc + 8;",
+        0x3F: "if (!r[src]) return BAD_DIVIDE; r[dst] /= r[src]; pc += 8;",
+        0x47: "r[dst] |= (u64)(s64)imm; pc += 8;",
+        0x4F: "r[dst] |= r[src]; pc += 8;",
+        0x55: "pc = r[dst] != (u64)(s64)imm ? branch(pc, off) : pc + 8;",
+        0x57: "r[dst] &= (u64)(s64)imm; pc += 8;",
+        0x5D: "pc = r[dst] != r[src] ? branch(pc, off) : pc + 8;",
+        0x5F: "r[dst] &= r[src]; pc += 8;",
+        0x61: "if (load(ctx, r[src], off, &value, 4)) return BAD_MEMORY; r[dst] = (u32)value; pc += 8;",
+        0x63: "value = (u32)r[src]; if (store(ctx, r[dst], off, value, 4)) return BAD_MEMORY; pc += 8;",
+        0x65: "pc = (s64)r[dst] > (s64)imm ? branch(pc, off) : pc + 8;",
+        0x67: "r[dst] <<= (u32)imm & 63; pc += 8;",
+        0x69: "if (load(ctx, r[src], off, &value, 2)) return BAD_MEMORY; r[dst] = (u16)value; pc += 8;",
+        0x6B: "value = (u16)r[src]; if (store(ctx, r[dst], off, value, 2)) return BAD_MEMORY; pc += 8;",
+        0x6D: "pc = (s64)r[dst] > (s64)r[src] ? branch(pc, off) : pc + 8;",
+        0x6F: "r[dst] <<= r[src] & 63; pc += 8;",
+        0x71: "if (load(ctx, r[src], off, &value, 1)) return BAD_MEMORY; r[dst] = (u8)value; pc += 8;",
+        0x73: "value = (u8)r[src]; if (store(ctx, r[dst], off, value, 1)) return BAD_MEMORY; pc += 8;",
+        0x77: "r[dst] >>= (u32)imm & 63; pc += 8;",
+        0x79: "if (load(ctx, r[src], off, &value, 8)) return BAD_MEMORY; r[dst] = value; pc += 8;",
+        0x7B: "if (store(ctx, r[dst], off, r[src], 8)) return BAD_MEMORY; pc += 8;",
+        0x7D: "pc = (s64)r[dst] >= (s64)r[src] ? branch(pc, off) : pc + 8;",
+        0x7F: "r[dst] >>= r[src] & 63; pc += 8;",
+        0x85: "status = call_instruction(ctx, r, &pc, src, imm); if (status) goto done;",
+        0x87: "r[dst] = (u64)-(s64)r[dst]; pc += 8;",
+        0x8D: "if (imm < 0 || imm > 9) FAIL(BAD_CALL); status = enter(ctx, r, &pc, r[(u32)imm]); if (status) goto done;",
+        0x95: "status = leave(ctx, r, &pc, base_depth); if (status == FINISHED) { out->value = r[0]; status = OK; goto done; } if (status) goto done;",
+        0x97: "value = (u64)(s64)imm; if (!value) return BAD_DIVIDE; r[dst] %= value; pc += 8;",
+        0x9F: "if (!r[src]) return BAD_DIVIDE; r[dst] %= r[src]; pc += 8;",
+        0xA7: "r[dst] ^= (u64)(s64)imm; pc += 8;",
+        0xAF: "r[dst] ^= r[src]; pc += 8;",
+        0xB7: "r[dst] = (u64)(s64)imm; pc += 8;",
+        0xBF: "r[dst] = r[src]; pc += 8;",
+        0xC7: "r[dst] = (u64)((s64)r[dst] >> ((u32)imm & 63)); pc += 8;",
+        0xCF: "r[dst] = (u64)((s64)r[dst] >> (r[src] & 63)); pc += 8;",
+        0xDC: "if (imm == 16) r[dst] = swap16((u16)r[dst]); else if (imm == 32) r[dst] = swap32((u32)r[dst]); else if (imm == 64) r[dst] = swap64(r[dst]); else return BAD_OPCODE; pc += 8;",
+    }
+    unsupported = opcodes - set(cases) - {0x00}
+    if unsupported:
+        fail("successor executor lacks observed opcode semantics: " +
+             ",".join(f"0x{value:02x}" for value in sorted(unsupported)))
+    if 0x00 in opcodes and 0x18 not in opcodes:
+        fail("BPF continuation opcode exists without LDDW")
+    for opcode, body in tuple(cases.items()):
+        for error in ("BAD_EXEC", "BAD_MEMORY", "BAD_OPCODE", "BAD_CALL",
+                      "BAD_PORTAL", "BAD_DIVIDE"):
+            body = body.replace(f"return {error};", f"FAIL({error});")
+        cases[opcode] = body
+    emitted = "\n".join(
+        f"        case 0x{opcode:02x}: {cases[opcode]} break;"
+        for opcode in sorted(opcodes - {0x00}))
+    register_write_opcodes = opcodes & target_successor_verifier.REGISTER_WRITES
+    write_cases = "\n".join(
+        f"    case 0x{opcode:02x}:" for opcode in sorted(register_write_opcodes))
+    return f"""\
+/* Generated from the authenticated tinyconfig canonical-BPF opcode profile. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned long long u64;
+typedef long long s64;
+
+enum {{ RIGHT_R = {RIGHT_READ}, RIGHT_W = {RIGHT_WRITE}, RIGHT_X = {RIGHT_EXECUTE} }};
+enum {{ RESOURCE_ANY = 0, RESOURCE_BPF_CODE = 1, RESOURCE_NATIVE_CODE = 2,
+        RESOURCE_DATA = 3, RESOURCE_STACK = 4, RESOURCE_PORTAL_TABLE = 5,
+        RESOURCE_CONTEXT = 6 }};
+enum {{ OK = 0, FINISHED = 1, BAD_ARGUMENT = -1, BAD_EXEC = -2,
+        BAD_MEMORY = -3, BAD_OPCODE = -4, BAD_CALL = -5,
+        BAD_PORTAL = -6, BAD_DIVIDE = -7, OUT_OF_FUEL = -8 }};
+enum {{ PORTAL_BPF_TO_NATIVE = 1, PORTAL_NATIVE_TO_BPF = 2 }};
+enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
+        MAX_EXECUTOR_STEPS = {max_steps} }};
+
+struct ebpfos_successor_resource {{
+    u64 virtual_start;
+    u64 bytes;
+    u8 *host_start;
+    u64 epoch;
+    u32 rights;
+    u32 kind;
+}};
+
+struct ebpfos_successor_portal {{
+    u64 target;
+    u64 descriptor_identity_low;
+    u32 index;
+    u32 direction;
+}};
+
+struct ebpfos_successor_call_frame {{
+    u64 return_pc;
+    u64 r6;
+    u64 r7;
+    u64 r8;
+    u64 r9;
+    u64 r10;
+}};
+
+struct ebpfos_successor_context {{
+    struct ebpfos_successor_resource *resources;
+    struct ebpfos_successor_portal *portals;
+    u64 resource_count;
+    u64 portal_count;
+    u64 epoch;
+    u64 runtime_authority_profile;
+    u64 stack_virtual_start;
+    u64 stack_bytes;
+    u64 fuel;
+    u32 depth;
+    u32 active;
+    struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
+}};
+
+struct ebpfos_successor_invocation {{ u64 arguments[5]; u64 value; }};
+struct ebpfos_successor_native_frame {{
+    u64 rax, rdi, rsi, rdx, rcx, r8, r9, rip;
+}};
+
+struct ebpfos_successor_verifier_job {{
+    u64 program;
+    u64 program_bytes;
+    u64 portal_count;
+    u64 stack_bytes;
+    u64 max_steps;
+    u32 max_call_depth;
+    u32 reserved;
+    u64 runtime_authority_profile;
+}};
+
+static u16 get16(const u8 *p) {{ return (u16)p[0] | (u16)p[1] << 8; }}
+static u32 get32(const u8 *p) {{
+    return (u32)p[0] | (u32)p[1] << 8 | (u32)p[2] << 16 | (u32)p[3] << 24;
+}}
+static u64 branch(u64 pc, short off) {{ return pc + 8 + (s64)off * 8; }}
+static u16 swap16(u16 x) {{ return (u16)((x << 8) | (x >> 8)); }}
+static u32 swap32(u32 x) {{ return __builtin_bswap32(x); }}
+static u64 swap64(u64 x) {{ return __builtin_bswap64(x); }}
+
+static int writes_register(u8 code)
+{{
+    switch (code) {{
+{write_cases}
+        return 1;
+    default:
+        return 0;
+    }}
+}}
+
+static u8 *resolve(struct ebpfos_successor_context *ctx, u64 address,
+                   u64 bytes, u32 rights, u32 kind)
+{{
+    u64 i;
+    if (!bytes || address + bytes < address)
+        return (u8 *)0;
+    for (i = 0; i < ctx->resource_count; ++i) {{
+        struct ebpfos_successor_resource *r = &ctx->resources[i];
+        if (r->epoch != ctx->epoch || (r->rights & rights) != rights ||
+            (kind != RESOURCE_ANY && r->kind != kind) ||
+            address < r->virtual_start || bytes > r->bytes ||
+            address - r->virtual_start > r->bytes - bytes)
+            continue;
+        return r->host_start + (address - r->virtual_start);
+    }}
+    return (u8 *)0;
+}}
+
+static int fetch(struct ebpfos_successor_context *ctx, u64 pc, u8 out[8])
+{{
+    u8 *source = resolve(
+        ctx, pc, 8, RIGHT_R | RIGHT_X, RESOURCE_BPF_CODE);
+    u32 i;
+    if (!source || (pc & 7)) return BAD_EXEC;
+    for (i = 0; i != 8; ++i) out[i] = source[i];
+    return OK;
+}}
+
+static int load(struct ebpfos_successor_context *ctx, u64 base, short offset,
+                u64 *value, u32 bytes)
+{{
+    u64 address = base + (s64)offset;
+    u8 *source;
+    u32 i;
+    if (((s64)offset < 0 && address > base) ||
+        ((s64)offset >= 0 && address < base)) return BAD_MEMORY;
+    source = resolve(ctx, address, bytes, RIGHT_R, RESOURCE_ANY);
+    if (!source) return BAD_MEMORY;
+    *value = 0;
+    for (i = 0; i != bytes; ++i) *value |= (u64)source[i] << (8 * i);
+    return OK;
+}}
+
+static int store(struct ebpfos_successor_context *ctx, u64 base, short offset,
+                 u64 value, u32 bytes)
+{{
+    u64 address = base + (s64)offset;
+    u8 *destination;
+    u32 i;
+    if (((s64)offset < 0 && address > base) ||
+        ((s64)offset >= 0 && address < base)) return BAD_MEMORY;
+    destination = resolve(ctx, address, bytes, RIGHT_W, RESOURCE_ANY);
+    if (!destination) return BAD_MEMORY;
+    for (i = 0; i != bytes; ++i) destination[i] = (u8)(value >> (8 * i));
+    return OK;
+}}
+
+static int bpf_executable(struct ebpfos_successor_context *ctx, u64 target)
+{{ return resolve(ctx, target, 8, RIGHT_R | RIGHT_X,
+                  RESOURCE_BPF_CODE) ? OK : BAD_EXEC; }}
+
+static int native_executable(struct ebpfos_successor_context *ctx, u64 target)
+{{ return resolve(ctx, target, 1, RIGHT_R | RIGHT_X,
+                  RESOURCE_NATIVE_CODE) ? OK : BAD_EXEC; }}
+
+static int clear_stack_frame(struct ebpfos_successor_context *ctx, u32 frame)
+{{
+    u8 *destination = resolve(
+        ctx, ctx->stack_virtual_start + (u64)frame * STACK_FRAME_BYTES,
+        STACK_FRAME_BYTES, RIGHT_R | RIGHT_W, RESOURCE_STACK);
+    u32 i;
+    if (!destination) return BAD_MEMORY;
+    for (i = 0; i != STACK_FRAME_BYTES; ++i) destination[i] = 0;
+    return OK;
+}}
+
+static int enter(struct ebpfos_successor_context *ctx, u64 r[11], u64 *pc,
+                 u64 target)
+{{
+    struct ebpfos_successor_call_frame *frame;
+    if (ctx->depth >= MAX_CALL_DEPTH || bpf_executable(ctx, target) ||
+        (u64)(ctx->depth + 2) * STACK_FRAME_BYTES > ctx->stack_bytes)
+        return BAD_CALL;
+    if (clear_stack_frame(ctx, ctx->depth + 1)) return BAD_MEMORY;
+    frame = &ctx->calls[ctx->depth];
+    frame->return_pc = *pc + 8;
+    frame->r6 = r[6]; frame->r7 = r[7]; frame->r8 = r[8];
+    frame->r9 = r[9]; frame->r10 = r[10];
+    ++ctx->depth;
+    r[10] = ctx->stack_virtual_start +
+            (u64)(ctx->depth + 1) * STACK_FRAME_BYTES;
+    *pc = target;
+    return OK;
+}}
+
+static int leave(struct ebpfos_successor_context *ctx, u64 r[11], u64 *pc,
+                 u32 base_depth)
+{{
+    struct ebpfos_successor_call_frame *frame;
+    u32 i;
+    if (ctx->depth == base_depth) return FINISHED;
+    frame = &ctx->calls[--ctx->depth];
+    *pc = frame->return_pc;
+    r[6] = frame->r6; r[7] = frame->r7; r[8] = frame->r8;
+    r[9] = frame->r9; r[10] = frame->r10;
+    for (i = 1; i <= 5; ++i) r[i] = 0;
+    return OK;
+}}
+
+typedef u64 (*native_portal_fn)(u64, u64, u64, u64, u64);
+
+static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
+                         u32 index)
+{{
+    struct ebpfos_successor_portal *portal;
+    native_portal_fn invoke;
+    if (index >= ctx->portal_count) return BAD_PORTAL;
+    portal = &ctx->portals[index];
+    if (portal->index != index || portal->direction != PORTAL_BPF_TO_NATIVE ||
+        native_executable(ctx, portal->target)) return BAD_PORTAL;
+    invoke = (native_portal_fn)(unsigned long)portal->target;
+    r[0] = invoke(r[1], r[2], r[3], r[4], r[5]);
+    return OK;
+}}
+
+static int call_instruction(struct ebpfos_successor_context *ctx, u64 r[11],
+                            u64 *pc, u8 source, int immediate)
+{{
+    int status;
+    if (source == 15) {{
+        if (immediate < 0) return BAD_PORTAL;
+        status = invoke_portal(ctx, r, (u32)immediate);
+        if (!status) *pc += 8;
+        return status;
+    }}
+    if (source != 1) return BAD_CALL;
+    return enter(ctx, r, pc, *pc + 8 + (s64)immediate * 8);
+}}
+
+static int run(struct ebpfos_successor_context *ctx, u64 entry,
+               struct ebpfos_successor_invocation *out, u32 nested)
+{{
+    u64 r[11] = {{0}};
+    u64 pc = entry, value = 0;
+    u8 instruction[8], next[8];
+    u32 i, base_depth, saved_depth;
+    int status;
+    if (!ctx || !out || (!nested && ctx->active) ||
+        ctx->active >= MAX_CALL_DEPTH || !ctx->resources || !ctx->portals ||
+        ctx->runtime_authority_profile != 0x{authority_tag:016x}ULL ||
+        !ctx->fuel || ctx->fuel > MAX_EXECUTOR_STEPS ||
+        (u64)(ctx->depth + 1 + (nested != 0)) * STACK_FRAME_BYTES >
+            ctx->stack_bytes ||
+        !resolve(ctx, ctx->stack_virtual_start, ctx->stack_bytes,
+                 RIGHT_R | RIGHT_W, RESOURCE_STACK)) return BAD_ARGUMENT;
+    saved_depth = ctx->depth;
+    if (nested) ++ctx->depth;
+    base_depth = ctx->depth;
+    if (clear_stack_frame(ctx, base_depth)) {{
+        ctx->depth = saved_depth;
+        return BAD_MEMORY;
+    }}
+    ++ctx->active;
+    for (i = 0; i != 5; ++i) r[i + 1] = out->arguments[i];
+    r[10] = ctx->stack_virtual_start +
+            (u64)(base_depth + 1) * STACK_FRAME_BYTES;
+    while (ctx->fuel--) {{
+        u8 code, registers, dst, src;
+        short off;
+        int imm;
+        if (fetch(ctx, pc, instruction)) {{ status = BAD_EXEC; goto done; }}
+        code = instruction[0]; registers = instruction[1];
+        dst = registers & 15; src = registers >> 4;
+        off = (short)get16(instruction + 2); imm = (int)get32(instruction + 4);
+        if (dst > 10 || src > 15 || (dst == 10 && writes_register(code))) {{
+            status = BAD_OPCODE; goto done;
+        }}
+#define FAIL(error) do {{ status = (error); goto done; }} while (0)
+        switch (code) {{
+{emitted}
+        default: status = BAD_OPCODE; goto done;
+        }}
+#undef FAIL
+    }}
+    status = OUT_OF_FUEL;
+done:
+    ctx->depth = saved_depth;
+    --ctx->active;
+    return status;
+}}
+
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_context_pointer;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_ud_fallback_pointer;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_entry_target;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_contexts[4];
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_stack_lows[4];
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_stack_highs[4];
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_verifier_entry;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_verifier_jobs;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_verifier_job_count;
+
+__asm__(
+".pushsection .text.successor.root,\\042ax\\042,@progbits\\n"
+".balign 16\\n"
+".globl __ebpfos_successor_ud_root_entry\\n"
+".type __ebpfos_successor_ud_root_entry,@function\\n"
+"__ebpfos_successor_ud_root_entry:\\n"
+"cld\\n"
+"pushq %r9\\n"
+"pushq %r8\\n"
+"pushq %rcx\\n"
+"pushq %rdx\\n"
+"pushq %rsi\\n"
+"pushq %rdi\\n"
+"pushq %rax\\n"
+"xorq %rdi, %rdi\\n"
+"movq %rsp, %rsi\\n"
+"call __ebpfos_successor_native_portal_trap\\n"
+"testl %eax, %eax\\n"
+"jne 1f\\n"
+"popq %rax\\n"
+"popq %rdi\\n"
+"popq %rsi\\n"
+"popq %rdx\\n"
+"popq %rcx\\n"
+"popq %r8\\n"
+"popq %r9\\n"
+"iretq\\n"
+"1:\\n"
+"popq %rax\\n"
+"popq %rdi\\n"
+"popq %rsi\\n"
+"popq %rdx\\n"
+"popq %rcx\\n"
+"popq %r8\\n"
+"popq %r9\\n"
+"jmpq *__ebpfos_successor_ud_fallback_pointer(%rip)\\n"
+".size __ebpfos_successor_ud_root_entry, .-__ebpfos_successor_ud_root_entry\\n"
+".balign 16\\n"
+".globl __ebpfos_successor_cpu_root_entry\\n"
+".type __ebpfos_successor_cpu_root_entry,@function\\n"
+"__ebpfos_successor_cpu_root_entry:\\n"
+"cld\\n"
+"subq $48, %rsp\\n"
+"xorq %rax, %rax\\n"
+"movq %rax, 0(%rsp)\\n"
+"movq %rax, 8(%rsp)\\n"
+"movq %rax, 16(%rsp)\\n"
+"movq %rax, 24(%rsp)\\n"
+"movq %rax, 32(%rsp)\\n"
+"movq %rax, 40(%rsp)\\n"
+"movq __ebpfos_successor_cpu_entry_target(%rip), %rsi\\n"
+"movq %rsp, %rdx\\n"
+"call __ebpfos_successor_cpu_bootstrap\\n"
+"addq $48, %rsp\\n"
+"1: hlt\\n"
+"jmp 1b\\n"
+".size __ebpfos_successor_cpu_root_entry, .-__ebpfos_successor_cpu_root_entry\\n"
+".popsection\\n");
+
+__attribute__((section(".text.successor.executor"), used))
+int __ebpfos_successor_root_executor(struct ebpfos_successor_context *ctx,
+                                     u64 entry,
+                                     struct ebpfos_successor_invocation *out)
+{{ return run(ctx, entry, out, 0); }}
+
+__attribute__((section(".text.successor.executor"), used))
+int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
+                                    u64 entry,
+                                    struct ebpfos_successor_invocation *out)
+{{
+    struct ebpfos_successor_verifier_job *jobs;
+    struct ebpfos_successor_invocation verification = {{ {{0}}, 0 }};
+    u64 index;
+    int status;
+    if (!ctx || !out || !__ebpfos_successor_verifier_job_count)
+        return BAD_ARGUMENT;
+    jobs = (struct ebpfos_successor_verifier_job *)resolve(
+        ctx, __ebpfos_successor_verifier_jobs,
+        __ebpfos_successor_verifier_job_count * sizeof(*jobs),
+        RIGHT_R, RESOURCE_DATA);
+    if (!jobs) return BAD_MEMORY;
+    for (index = 0; index < __ebpfos_successor_verifier_job_count; ++index) {{
+        ctx->fuel = MAX_EXECUTOR_STEPS;
+        verification.arguments[0] =
+            __ebpfos_successor_verifier_jobs + index * sizeof(*jobs);
+        verification.value = 0;
+        status = run(ctx, __ebpfos_successor_verifier_entry,
+                     &verification, 0);
+        if (status || verification.value) return status ? status : BAD_EXEC;
+    }}
+    ctx->fuel = MAX_EXECUTOR_STEPS;
+    return run(ctx, entry, out, 0);
+}}
+
+static struct ebpfos_successor_context *context_for_stack(u64 address)
+{{
+    u32 cpu;
+    for (cpu = 0; cpu < 4; ++cpu)
+        if (address >= __ebpfos_successor_cpu_stack_lows[cpu] &&
+            address < __ebpfos_successor_cpu_stack_highs[cpu])
+            return (struct ebpfos_successor_context *)(unsigned long)
+                __ebpfos_successor_cpu_contexts[cpu];
+    return (struct ebpfos_successor_context *)0;
+}}
+
+__attribute__((section(".text.successor.executor"), used))
+int __ebpfos_successor_native_portal_trap(
+        struct ebpfos_successor_context *ctx,
+        struct ebpfos_successor_native_frame *frame)
+{{
+    struct ebpfos_successor_invocation invocation;
+    struct ebpfos_successor_portal *portal;
+    u8 *encoding;
+    u32 index;
+    int status;
+    if (!frame) return BAD_ARGUMENT;
+    if (!ctx) ctx = context_for_stack((u64)(unsigned long)frame);
+    if (!ctx) return BAD_ARGUMENT;
+    encoding = resolve(ctx, frame->rip, 6, RIGHT_R | RIGHT_X,
+                       RESOURCE_NATIVE_CODE);
+    if (!encoding || encoding[0] != 0x0f || encoding[1] != 0x0b)
+        return BAD_PORTAL;
+    index = get32(encoding + 2);
+    if (index >= ctx->portal_count) return BAD_PORTAL;
+    portal = &ctx->portals[index];
+    if (portal->index != index || portal->direction != PORTAL_NATIVE_TO_BPF)
+        return BAD_PORTAL;
+    invocation.arguments[0] = frame->rdi;
+    invocation.arguments[1] = frame->rsi;
+    invocation.arguments[2] = frame->rdx;
+    invocation.arguments[3] = frame->rcx;
+    invocation.arguments[4] = frame->r8;
+    invocation.value = 0;
+    status = run(ctx, portal->target, &invocation, 1);
+    if (status) return status;
+    frame->rax = invocation.value;
+    frame->rip += 6;
+    return OK;
+}}
+"""
+
+
+def semantic_families(semantics_path: pathlib.Path,
+                      extension_paths: Sequence[pathlib.Path]) \
+        -> tuple[list[dict[str, Any]], set[str]]:
+    base = whole_image_pages.semantics(semantics_path)
+    extension: list[dict[str, Any]] = []
+    target_ids: set[str] = set()
+    for path in extension_paths:
+        values, identities = target_koperation_closure.target_semantics(
+            path, {"families": [*base["families"], *extension]})
+        extension.extend(values)
+        target_ids.update(identities)
+    return [*base["families"], *extension], target_ids
+
+
+def generate(args: argparse.Namespace) -> dict[str, Any]:
+    image_dir = pathlib.Path(args.successor_image).resolve()
+    portal_dir = pathlib.Path(args.portals).resolve()
+    verifier_dir = pathlib.Path(args.verifier).resolve()
+    output = pathlib.Path(args.output).resolve()
+    semantics_path = pathlib.Path(args.semantics).resolve()
+    extension_paths = [pathlib.Path(value).resolve()
+                       for value in args.semantic_extension]
+    objdump = pathlib.Path(args.objdump).resolve()
+    clang = source_component.tool(args.clang_x86)
+    if not output.parent.is_dir() or output.exists():
+        fail("executor output boundary is invalid")
+    image, image_sha = authenticated_input(
+        image_dir, "successor-load-image.manifest.json",
+        "ebpfos-target-successor-load-image")
+    portals, portal_sha = authenticated_input(
+        portal_dir, "portal-closure.manifest.json",
+        "ebpfos-target-successor-portal-closure")
+    verifier, verifier_sha = authenticated_input(
+        verifier_dir, "verifier-closure.manifest.json",
+        "ebpfos-target-successor-verifier-closure")
+    if (portals.get("inputs", {}).get("successor_image_manifest_sha256") !=
+            image_sha or
+            verifier.get("inputs", {}).get("successor_image_manifest_sha256") !=
+            image_sha or
+            verifier.get("inputs", {}).get("portal_manifest_sha256") != portal_sha):
+        fail("executor inputs do not share one authenticated successor image")
+    if (verifier.get("successor_reverification_ready") is not True or
+            verifier.get("whole_image_fixed_profile_dataflow_verification_complete")
+            is not True or
+            verifier.get("runtime_authority_profile") !=
+            target_successor_verifier.RUNTIME_AUTHORITY_PROFILE):
+        fail("successor verifier has not closed the executor authority profile")
+    profile_path = verifier_dir / "verifier-profile.json"
+    artifact = verifier.get("artifacts", {}).get(profile_path.name)
+    if (not isinstance(artifact, dict) or
+            artifact.get("sha256") != source_component.sha256_file(profile_path) or
+            artifact.get("bytes") != profile_path.stat().st_size):
+        fail("executor verifier profile identity differs")
+    profile = target_source_closure.load_canonical(profile_path)
+    opcodes = observed_opcodes(profile)
+    stack_low = profile.get("stack_low_watermark")
+    if (not isinstance(stack_low, int) or stack_low >= 0 or
+            -stack_low > args.successor_stack_frame_bytes):
+        fail("executor stack frame does not cover the verified BPF stack profile")
+    source_text = interpreter_source(
+        opcodes, args.successor_stack_frame_bytes,
+        args.max_call_depth, args.max_steps)
+    families, target_ids = semantic_families(semantics_path, extension_paths)
+    stage = pathlib.Path(tempfile.mkdtemp(
+        prefix=".target-successor-executor-", dir=output.parent))
+    try:
+        source = stage / "successor-executor.c"
+        object_path = stage / "successor-executor.o"
+        source.write_text(source_text, encoding="ascii")
+        ok, detail = target_source_closure.invoke([
+            str(clang), "-target", "x86_64-linux-gnu", "-O2",
+            "-ffreestanding", "-fno-builtin", "-fno-stack-protector",
+            "-fno-pic", "-mno-red-zone", "-fno-asynchronous-unwind-tables",
+            "-fno-unwind-tables", "-fno-vectorize", "-fno-slp-vectorize",
+            "-mno-sse", "-mno-sse2", "-mno-mmx",
+            "-c", str(source), "-o", str(object_path),
+        ], stage)
+        if not ok:
+            fail(f"successor executor native emission failed: {detail[:4096]}")
+        unit = {
+            "id": source_component.stable_id(
+                "tinyconfig-successor-root-executor-v1",
+                source_component.sha256_bytes(source_text.encode("ascii")),
+                *(f"{value:02x}" for value in sorted(opcodes))),
+            "member": "generated/successor-executor.o",
+            "source": "generated/successor-executor.c",
+            "source_sha256": source_component.sha256_file(source),
+            "object_sha256": source_component.sha256_file(object_path),
+            "origin_kind": "generated-policy-free-successor-root-executor",
+            "inventory_audit": False,
+        }
+        semantic_unit, instructions = \
+            target_koperation_closure.compile_semantic_object(
+                unit, object_path, objdump, families, target_ids)
+        unresolved = [value for value in instructions
+                      if value["proof_status"] != "semantic-binding-complete"]
+        if unresolved:
+            detail = ", ".join(
+                f"{value['encoding']}:{value['mnemonic']}:"
+                f"{value['unresolved_reason']}"
+                for value in unresolved[:24])
+            fail(f"successor executor x86 semantic closure is incomplete: {detail}")
+        expected_symbols = {
+            "__ebpfos_successor_root_executor",
+            "__ebpfos_successor_native_portal_trap",
+            "__ebpfos_successor_ud_root_entry",
+            "__ebpfos_successor_cpu_root_entry",
+            "__ebpfos_successor_cpu_bootstrap",
+        }
+        actual_symbols = {alias for value in semantic_unit["functions"]
+                          for alias in value["aliases"]}
+        if not expected_symbols <= actual_symbols:
+            fail("successor executor object lacks its universal entry symbols")
+        (stage / "executor-instructions.ndjson").write_bytes(b"".join(
+            source_component.canonical(value) for value in instructions))
+        (stage / "executor-semantic-unit.json").write_bytes(
+            source_component.canonical(semantic_unit))
+        executor_profile = {
+            "observed_opcodes": [f"0x{value:02x}" for value in sorted(opcodes)],
+            "handled_opcodes": [f"0x{value:02x}" for value in sorted(opcodes)],
+            "memory_authority": "successor-epoch-resource-table-runtime-check",
+            "runtime_authority_profile":
+                target_successor_verifier.RUNTIME_AUTHORITY_PROFILE,
+            "loop_bound": "successor-owned-fuel",
+            "call_bound": "successor-owned-fixed-call-frame-array",
+            "indirect_control": "successor-executable-resource-check",
+            "native_portals": "authenticated-index-and-executable-resource-check",
+            "root_entries": sorted(expected_symbols),
+            "policy_surface": 0,
+            "donor_resource": False,
+        }
+        (stage / "executor-profile.json").write_bytes(
+            source_component.canonical(executor_profile))
+        artifacts = {}
+        for name, records in (
+                (source.name, None), (object_path.name, None),
+                ("executor-instructions.ndjson", len(instructions)),
+                ("executor-semantic-unit.json", None),
+                ("executor-profile.json", None)):
+            path = stage / name
+            artifacts[name] = {
+                "file": name, "bytes": path.stat().st_size,
+                "sha256": source_component.sha256_file(path),
+            }
+            if records is not None:
+                artifacts[name]["records"] = records
+        manifest = {
+            "artifact_kind": "ebpfos-target-successor-executor-closure",
+            "format_version": FORMAT_VERSION,
+            "inputs": {
+                "generator_sha256": source_component.sha256_file(
+                    pathlib.Path(__file__).resolve()),
+                "successor_image_manifest_sha256": image_sha,
+                "portal_manifest_sha256": portal_sha,
+                "verifier_manifest_sha256": verifier_sha,
+                "semantics_sha256": source_component.sha256_file(semantics_path),
+                "semantic_extensions": [
+                    {"file": path.name,
+                     "sha256": source_component.sha256_file(path)}
+                    for path in extension_paths],
+                "clang_x86_sha256": source_component.sha256_file(clang),
+                "objdump_sha256": source_component.sha256_file(objdump),
+                "stack_frame_bytes": args.successor_stack_frame_bytes,
+                "verified_stack_low_watermark": stack_low,
+                "max_call_depth": args.max_call_depth,
+                "max_steps": args.max_steps,
+            },
+            "counts": {
+                "observed_opcodes": len(opcodes),
+                "handled_opcodes": len(opcodes),
+                "x86_instructions": len(instructions),
+                "x86_semantic_bindings": len(instructions),
+                "unresolved_semantics": 0,
+                "policy_roots": 0,
+                "universal_root_entries": len(expected_symbols),
+                "unknown": 0, "native_fallback": 0,
+            },
+            "artifacts": artifacts,
+            "opcode_profile_complete": True,
+            "successor_memory_authority_enforced": True,
+            "successor_loop_and_call_bounds_enforced": True,
+            "policy_free_universal_executor_complete": True,
+            "native_instruction_semantic_closure_complete": True,
+            "relocation_application_required": True,
+            "root_publication_required": True,
+            "publication_ready": False,
+            "execution_ready": False,
+            "boundary": {
+                "executor": "mechanism only; all OS policy remains canonical BPF",
+                "resources": "only current-epoch successor resource table entries are reachable",
+                "native_fallback": "forbidden",
+            },
+        }
+        (stage / "executor-closure.manifest.json").write_bytes(
+            source_component.canonical(manifest))
+        stage.rename(output)
+        return manifest
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def parse_args(argv: Sequence[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--successor-image", required=True)
+    parser.add_argument("--portals", required=True)
+    parser.add_argument("--verifier", required=True)
+    parser.add_argument("--semantics", required=True)
+    parser.add_argument("--semantic-extension", required=True, action="append")
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--clang-x86", default="/usr/bin/clang")
+    parser.add_argument("--objdump", default="/usr/bin/objdump")
+    parser.add_argument("--successor-stack-frame-bytes", type=int, required=True)
+    parser.add_argument("--max-call-depth", type=int, default=16)
+    parser.add_argument("--max-steps", type=int, default=100000000)
+    return parser.parse_args(argv)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    try:
+        manifest = generate(parse_args(sys.argv[1:] if argv is None else argv))
+    except (ExecutorError, target_source_closure.ClosureError,
+            target_koperation_closure.KOperationClosureError,
+            whole_image.WholeImageError, whole_image_pages.PageError,
+            OSError, UnicodeError, json.JSONDecodeError) as error:
+        print(f"target-successor-executor: {error}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print("TARGET_SUCCESSOR_EXECUTOR_INCOMPLETE opcodes=%d x86=%d "
+          "semantic_bindings=%d policy_roots=0 unknown=0 native_fallback=0 "
+          "relocation_application_required=1 execution_ready=0" % (
+              counts["observed_opcodes"], counts["x86_instructions"],
+              counts["x86_semantic_bindings"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
