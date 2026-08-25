@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/component-gen"))
 
 import target_successor_runtime as RUNTIME  # noqa: E402
+import target_successor_executor as EXECUTOR  # noqa: E402
 
 
 def main() -> int:
@@ -144,7 +145,11 @@ def main() -> int:
     prefix[8:24] = bytes((0x18, 0xe1, 0, 0, 0, 0, 0, 0,
                           0, 0, 0, 0, 0, 0, 0, 0))
     prefix[24:32] = bytes((0x85, 0x10, 0, 0, 4, 0, 0, 0))
+    prefix[32:40] = bytes((0x61, 0x01, 44, 0, 0, 0, 0, 0))
+    prefix[40:48] = bytes((0x47, 0x01, 0, 0, 2, 0, 0, 0))
+    prefix[48:56] = bytes((0x63, 0x10, 44, 0, 0, 0, 0, 0))
     prefix[64:72] = bytes((0x85, 0xf0, 0, 0, 7, 0, 0, 0))
+    prefix[72:80] = bytes((0x95, 0, 0, 0, 0, 0, 0, 0))
     identity = "sha256:" + "12" * 32
     probe = RUNTIME.component_probe_prefix(
         prefix, base,
@@ -153,13 +158,27 @@ def main() -> int:
              "id": "portal", "index": 7, "portal_offset": 0,
              "direction": "bpf-to-native",
              "provider_kind": "verified-koperation-leaf",
+             "semantic_descriptor": {
+                 "abi": "direct", "signature": "i64(ptr)",
+                 "template": "movq %gs:${1:a}, $0",
+                 "constraints": "=r,i,~{dirflag},~{fpsr},~{flags}",
+                 "arguments": [{
+                     "llvm_prefix": "ptr", "type": "ptr",
+                     "value": "dynamic", "value_kind": "dynamic",
+                 }],
+             },
              "descriptor_identities": [identity], "native_fallback": 0,
          }])
-    assert probe["fuel"] == 4 and probe["portal_index"] == 7
+    assert probe["fuel"] == 8 and probe["portal_index"] == 7
     assert probe["descriptor_identity"] == identity
+    assert probe["portal_abi"] == EXECUTOR.PORTAL_ABI_DYNAMIC_GS_LOAD64
+    assert probe["store_offset"] == 44 and probe["store_bytes"] == 4
+    assert probe["store_or_mask"] == 2
     assert [value["transition"] for value in probe["steps"]] == [
         "linear", "lddw-continuation", "canonical-bpf-call",
-        "verified-koperation-portal"]
+        "verified-koperation-portal", "canonical-bpf-return",
+        "successor-state-load", "successor-state-or-immediate",
+        "successor-state-store"]
 
     def table_value(physical: int, index: int) -> int:
         offset = physical - cr3 + index * 8

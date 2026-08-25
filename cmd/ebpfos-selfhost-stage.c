@@ -81,7 +81,7 @@ static int emit_success_marker(
 {
 	static const char oracle[] =
 		"EBPFOS_SELFHOST_SUCCESSOR_STAGE_ORACLE_PASS\n";
-	char line[1024];
+	char line[2048];
 	size_t length;
 	int written;
 
@@ -122,6 +122,10 @@ static int emit_success_marker(
 		"successor_reverification=PASS successor_reverified_cpus=%u "
 		"successor_koperation_probe=PASS successor_koperation_cpus=%u "
 		"component_probe_fuel=%llu component_probe_portal=%llu "
+		"component_probe_portal_abi=%llu "
+		"successor_state_store=PASS successor_state_cpus=%u "
+		"component_probe_store=%016llx component_probe_store_resource=%llu "
+		"component_probe_store_bytes=%llu "
 		"successor_component_probe=PASS successor_component_cpus=%u "
 		"root_publication=NOT_PERFORMED execution_ready=0\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
@@ -129,6 +133,11 @@ static int emit_success_marker(
 		preflight->koperation_cpus,
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_FUEL,
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL,
+		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL_ABI,
+		preflight->state_store_cpus,
+		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_ADDRESS,
+		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_RESOURCE,
+		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_BYTES,
 		preflight->component_cpus);
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
@@ -381,16 +390,19 @@ int main(void)
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.koperation_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
+	    preflight_request.state_store_cpus !=
+		EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
 	    preflight_request.component_cpus !=
 		EBPFOS_RUNTIME_SUCCESSOR_CPUS) {
 		fprintf(stderr,
-			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u reverified_cpus=%u koperation_cpus=%u component_cpus=%u published=%u\n",
+			"successor handoff preflight failed errno=%d preflighted=%u cpus=%u cr3_cpus=%u root_cpus=%u reverified_cpus=%u koperation_cpus=%u state_store_cpus=%u component_cpus=%u published=%u\n",
 			errno, preflight_request.preflighted,
 			preflight_request.observed_cpus,
 			preflight_request.cr3_switched_cpus,
 			preflight_request.root_register_cpus,
 			preflight_request.reverified_cpus,
 			preflight_request.koperation_cpus,
+			preflight_request.state_store_cpus,
 			preflight_request.component_cpus,
 			preflight_request.published);
 		return 7;

@@ -65,7 +65,7 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
                            portal_bytes: int,
                            portals: Sequence[Mapping[str, Any]]) \
         -> dict[str, Any]:
-    """Trace the deterministic relocated BPF prefix through its first portal."""
+    """Trace the relocated BPF prefix to its first successor-state store."""
     pc = entry["virtual_address"] - virtual_base
     portal_by_offset = {
         value["portal_offset"]: value for value in portals
@@ -73,10 +73,15 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
     }
     steps = []
     visited = set()
+    calls = []
+    selected_portal = None
+    state_load = None
+    state_or_mask = None
     for fuel in range(1, 65):
-        if pc in visited:
+        visit = (pc, tuple(calls), selected_portal is not None)
+        if visit in visited:
             fail("canonical CPU entry probe prefix loops before a portal")
-        visited.add(pc)
+        visited.add(visit)
         if pc < 0 or pc & 7 or 8 > len(buffer) - pc:
             fail("canonical CPU entry probe prefix escapes BPF code")
         code = buffer[pc]
@@ -94,6 +99,7 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             pc += 16
         elif code == 0x85 and source == 1:
             step["transition"] = "canonical-bpf-call"
+            calls.append(pc + 8)
             pc = pc + 8 + immediate * 8
         elif code == 0x85 and source == 15:
             relative = pc - portal_offset
@@ -108,23 +114,82 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
                 fail("canonical CPU entry first portal is not one verified KOperation")
             descriptor = identities[0]
             descriptor_low = int(descriptor.removeprefix("sha256:")[:16], 16)
+            portal_abi = target_successor_executor.portal_abi(portal)
+            if portal_abi != \
+                    target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64:
+                fail("canonical CPU entry KOperation portal ABI is not executable")
             step["transition"] = "verified-koperation-portal"
             step["portal_index"] = immediate
             step["descriptor_identity"] = descriptor
-            steps.append(step)
-            return {
-                "id": source_component.stable_id(
-                    "tinyconfig-successor-component-koperation-probe-v1",
-                    entry["id"], portal["id"], fuel, descriptor, steps),
-                "source_symbol": entry["name"],
-                "component_identity": entry["id"],
-                "component_entry": entry["virtual_address"],
-                "fuel": fuel,
+            step["portal_abi"] = portal_abi
+            if selected_portal is not None:
+                fail("canonical CPU entry reaches two portals before state")
+            selected_portal = {
                 "portal_index": immediate,
                 "portal_identity": portal["id"],
                 "descriptor_identity": descriptor,
                 "descriptor_identity_low": descriptor_low,
+                "portal_abi": portal_abi,
                 "provider_kind": portal["provider_kind"],
+                "portal_step": fuel,
+            }
+            pc += 8
+        elif code == 0x95:
+            if not calls:
+                fail("canonical CPU entry returns before successor state")
+            step["transition"] = "canonical-bpf-return"
+            pc = calls.pop()
+        elif code in {0x61, 0x69, 0x71, 0x79}:
+            if selected_portal is None or state_load is not None:
+                fail("canonical CPU entry state-load shape is ambiguous")
+            load_bytes = {0x61: 4, 0x69: 2, 0x71: 1, 0x79: 8}[code]
+            if source != 0:
+                fail("canonical CPU entry state load is not portal-derived")
+            state_load = {
+                "base_register": source, "value_register": registers & 15,
+                "offset": struct.unpack_from("<h", buffer, pc + 2)[0],
+                "bytes": load_bytes, "step": fuel,
+            }
+            step["transition"] = "successor-state-load"
+            step["state_offset"] = state_load["offset"]
+            step["state_bytes"] = load_bytes
+            pc += 8
+        elif code == 0x47:
+            destination = registers & 15
+            if (state_load is None or destination !=
+                    state_load["value_register"] or state_or_mask is not None or
+                    immediate <= 0):
+                fail("canonical CPU entry state transform is not one OR mask")
+            state_or_mask = immediate
+            step["transition"] = "successor-state-or-immediate"
+            step["state_or_mask"] = immediate
+            pc += 8
+        elif code in {0x63, 0x6b, 0x73, 0x7b}:
+            store_bytes = {0x63: 4, 0x6b: 2, 0x73: 1, 0x7b: 8}[code]
+            destination = registers & 15
+            store_offset = struct.unpack_from("<h", buffer, pc + 2)[0]
+            if (selected_portal is None or state_load is None or
+                    state_or_mask is None or
+                    destination != state_load["base_register"] or
+                    source != state_load["value_register"] or
+                    store_offset != state_load["offset"] or
+                    store_bytes != state_load["bytes"] or calls):
+                fail("canonical CPU entry first store is not portal-derived state")
+            step["transition"] = "successor-state-store"
+            step["state_offset"] = store_offset
+            step["state_bytes"] = store_bytes
+            steps.append(step)
+            return {
+                **selected_portal,
+                "source_symbol": entry["name"],
+                "component_identity": entry["id"],
+                "component_entry": entry["virtual_address"],
+                "fuel": fuel,
+                "store_step": fuel,
+                "store_offset": store_offset,
+                "store_bytes": store_bytes,
+                "store_or_mask": state_or_mask,
+                "load_step": state_load["step"],
                 "steps": steps,
                 "owner": "generated-successor-root-executor",
                 "donor_resource": False,
@@ -133,15 +198,13 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
         elif code == 0x05:
             step["transition"] = "unconditional-branch"
             pc = pc + 8 + struct.unpack_from("<h", buffer, pc + 2)[0] * 8
-        elif code == 0x95:
-            fail("canonical CPU entry returns before a verified KOperation")
         elif code & 0x07 in {0x05, 0x06}:
             fail("canonical CPU entry probe needs a data-dependent branch")
         else:
             step["transition"] = "linear"
             pc += 8
         steps.append(step)
-    fail("canonical CPU entry first verified KOperation exceeds probe bound")
+    fail("canonical CPU entry first successor-state store exceeds probe bound")
 
 
 def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
@@ -1698,6 +1761,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     }
 
     binary_portals = bytearray()
+    portal_abis = []
     for index in range(len(portals_by_index)):
         value = portals_by_index.get(index)
         if value is None:
@@ -1705,8 +1769,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         target = virtual_base + value["target_virtual_offset"]
         identities = value["descriptor_identities"]
         tag = int(identities[0].removeprefix("sha256:")[:16], 16)
+        abi = target_successor_executor.portal_abi(value)
+        portal_abis.append(abi)
         binary_portals.extend(struct.pack(
-            "<QQII", target, tag, index, PORTAL_DIRECTIONS[value["direction"]]))
+            "<QQIIII", target, tag, index,
+            PORTAL_DIRECTIONS[value["direction"]], abi, 0))
     portal_table_offset = append_segment(
         buffer, segments, "successor-portal-table", bytes(binary_portals), "r",
         "successor-root-graph")
@@ -1753,7 +1820,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-verifier-jobs",
         bytes(binary_verifier_jobs), "r", "successor-verifier-state")
 
-    context_bytes = 176 + executor["inputs"]["max_call_depth"] * 48
+    context_bytes = 256 + executor["inputs"]["max_call_depth"] * 48
     context_offset = append_segment(
         buffer, segments, "successor-executor-context",
         b"\0" * (args.cpu_count * context_bytes), "rw",
@@ -1909,6 +1976,33 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         if previous["virtual_offset"] + previous["bytes"] > \
                 current["virtual_offset"]:
             fail("successor authority resources overlap")
+    probe_state_symbol = runtime_symbol_by_name.get("init_task")
+    if (probe_state_symbol is None or
+            probe_state_symbol.get("implementation") != "canonical-bpf"):
+        fail("successor component probe state symbol is absent")
+    probe_store_address = (probe_state_symbol["virtual_address"] +
+                           component_probe["store_offset"])
+    probe_store_resources = [
+        (index, value) for index, value in enumerate(authority_resources)
+        if (value["rights"] & PERMISSION_RIGHTS["rw"] ==
+            PERMISSION_RIGHTS["rw"] and value["kind"] == 3 and
+            value["virtual_address"] <= probe_store_address and
+            component_probe["store_bytes"] <= value["bytes"] -
+            (probe_store_address - value["virtual_address"]))]
+    if len(probe_store_resources) != 1:
+        fail("successor component probe store authority is not unique")
+    probe_store_resource_index, probe_store_resource = \
+        probe_store_resources[0]
+    component_probe.update({
+        "store_address": probe_store_address,
+        "store_resource_index": probe_store_resource_index,
+        "store_resource_identity": probe_store_resource["id"],
+        "store_resource_kind": probe_store_resource["kind"],
+        "store_resource_owner": probe_store_resource["owner"],
+    })
+    component_probe["id"] = source_component.stable_id(
+        "tinyconfig-successor-component-state-probe-v2",
+        cpu_entry_component["id"], component_probe)
     binary_resources = bytearray()
     for value in authority_resources:
         address = virtual_base + value["virtual_offset"]
@@ -1924,7 +2018,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         context_address = virtual_base + context_offset + cpu * context_bytes
         stack_address = virtual_base + executor_stack_offset + cpu * stack_bytes
         context_header = struct.pack(
-            "<9Q2I12Q",
+            "<9Q2I22Q",
             virtual_base + resource_table_offset,
             virtual_base + portal_table_offset,
             resource_count, len(portal_table), 1, authority_tag,
@@ -1934,8 +2028,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             template_bytes, percpu_deltas[cpu],
             percpu_instances[cpu]["gdt_address"],
             percpu_instances[cpu]["tss_address"], gdt_limit, tss_selector,
-            0, 0, 0, 0)
-        if len(context_header) != 176:
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        if len(context_header) != 256:
             fail("successor executor context ABI size changed")
         destination = context_offset + cpu * context_bytes
         buffer[destination:destination + len(context_header)] = context_header
@@ -1965,6 +2059,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_component_probe_portal")
     executor_component_probe_descriptor = executor_names.get(
         "__ebpfos_successor_component_probe_descriptor_identity_low")
+    executor_component_probe_store_address = executor_names.get(
+        "__ebpfos_successor_component_probe_store_address")
+    executor_component_probe_store_resource = executor_names.get(
+        "__ebpfos_successor_component_probe_store_resource_index")
+    executor_component_probe_store_bytes = executor_names.get(
+        "__ebpfos_successor_component_probe_store_bytes")
+    executor_component_probe_store_or_mask = executor_names.get(
+        "__ebpfos_successor_component_probe_store_or_mask")
     if (executor_context_pointer is None or
             executor_ud_fallback_pointer is None or
             executor_cpu_entry_target is None or executor_cpu_contexts is None or
@@ -1976,6 +2078,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_component_probe_fuel is None or
             executor_component_probe_portal is None or
             executor_component_probe_descriptor is None or
+            executor_component_probe_store_address is None or
+            executor_component_probe_store_resource is None or
+            executor_component_probe_store_bytes is None or
+            executor_component_probe_store_or_mask is None or
             cpu_entry_component is None):
         fail("successor executor root pointer symbols are absent")
     write_unsigned(
@@ -2011,6 +2117,22 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, executor_component_probe_descriptor,
         component_probe["descriptor_identity_low"], 8,
         "successor generated component probe descriptor identity")
+    write_unsigned(
+        buffer, executor_component_probe_store_address,
+        component_probe["store_address"], 8,
+        "successor generated component probe store address")
+    write_unsigned(
+        buffer, executor_component_probe_store_resource,
+        component_probe["store_resource_index"], 8,
+        "successor generated component probe store resource")
+    write_unsigned(
+        buffer, executor_component_probe_store_bytes,
+        component_probe["store_bytes"], 8,
+        "successor generated component probe store width")
+    write_unsigned(
+        buffer, executor_component_probe_store_or_mask,
+        component_probe["store_or_mask"], 8,
+        "successor generated component probe store transform")
     for cpu in range(args.cpu_count):
         write_unsigned(
             buffer, executor_cpu_contexts + cpu * 8,
@@ -2256,6 +2378,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 executor_component_probe_portal,
             "component_probe_descriptor_pointer": virtual_base +
                 executor_component_probe_descriptor,
+            "component_probe_store_address_pointer": virtual_base +
+                executor_component_probe_store_address,
+            "component_probe_store_resource_pointer": virtual_base +
+                executor_component_probe_store_resource,
+            "component_probe_store_bytes_pointer": virtual_base +
+                executor_component_probe_store_bytes,
+            "component_probe_store_or_mask_pointer": virtual_base +
+                executor_component_probe_store_or_mask,
             "cpu_context_table": virtual_base + executor_cpu_contexts,
             "cpu_stack_low_table": virtual_base + executor_cpu_stack_lows,
             "cpu_stack_high_table": virtual_base + executor_cpu_stack_highs,
@@ -2313,13 +2443,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         for cpu, stack_top in enumerate(entry_points["cpu_stack_tops"]):
             machine_roots.append({
                 "id": source_component.stable_id(
-                    "tinyconfig-successor-cpu-root-v4", cpu,
+                    "tinyconfig-successor-cpu-root-v5", cpu,
                     entry_points["cpu_root_entry"], stack_top,
                     entry_points["lstar"], entry_points["idt"],
                     entry_points["cr3"], percpu_instance_addresses[cpu],
                     percpu_deltas[cpu],
                     entry_points["component_probe"],
                     component_probe["id"],
+                    component_probe["store_address"],
+                    component_probe["store_resource_identity"],
                     percpu_instances[cpu]["gdt_address"],
                     percpu_instances[cpu]["tss_address"],
                     gdt_limit, tss_selector, descriptor_lineage["id"],
@@ -2351,8 +2483,25 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "component_probe_fuel": component_probe["fuel"],
                 "component_probe_portal_index":
                     component_probe["portal_index"],
+                "component_probe_portal_abi":
+                    component_probe["portal_abi"],
                 "component_probe_descriptor_identity":
                     component_probe["descriptor_identity"],
+                "component_probe_store_address":
+                    component_probe["store_address"],
+                "component_probe_store_resource_index":
+                    component_probe["store_resource_index"],
+                "component_probe_store_resource_identity":
+                    component_probe["store_resource_identity"],
+                "component_probe_store_bytes":
+                    component_probe["store_bytes"],
+                "dynamic_gs_load64_portals": portal_abis.count(
+                    target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64),
+                "unbound_dynamic_immediate_portals": portal_abis.count(
+                    target_successor_executor.
+                    PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE),
+                "component_probe_store_or_mask":
+                    component_probe["store_or_mask"],
                 "component_identity": cpu_entry_component["id"],
                 "implementation": "generated-policy-free-root-executor-to-canonical-bpf",
                 "published": False, "donor_resource": False,
@@ -2507,6 +2656,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cpu_descriptor_roots": len(percpu_instances),
                 "component_probe_roots": len(percpu_instances),
                 "component_probe_fuel": component_probe["fuel"],
+                "component_probe_store_bytes":
+                    component_probe["store_bytes"],
                 "boot_task_roots": 1,
                 "boot_mm_roots": 1,
                 "active_ist_roots": len(active_ist),
@@ -2545,9 +2696,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "machine_root_values_materialized": True,
             "per_cpu_successor_reverification_materialized": True,
             "per_cpu_canonical_component_probe_materialized": True,
+            "component_probe_uses_dynamic_koperation_abi": True,
             "component_probe_runs_successor_reverification": True,
             "component_probe_runs_generated_verified_koperation": True,
             "component_probe_switches_successor_gs": True,
+            "component_probe_runs_successor_state_store": True,
             "per_cpu_typed_arenas_instantiated": True,
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
@@ -2612,6 +2765,8 @@ def main(argv: Sequence[str] | None = None) -> int:
           "relocations=%d portals=%d resources=%d idt_vectors=%d "
           "mapped_pages=%d page_table_pages=%d component_probe_roots=4 "
           "component_probe_fuel=%d component_probe_portal=%d "
+          "component_probe_portal_abi=%d "
+          "component_probe_store=%x component_probe_store_bytes=%d "
           "unknown=0 native_fallback=0 "
           "root_publication_required=1 execution_ready=0" % (
               counts["bytes"], counts["segments"],
@@ -2619,7 +2774,10 @@ def main(argv: Sequence[str] | None = None) -> int:
               counts["resources"], counts["idt_vectors"],
               counts["mapped_pages"], counts["page_table_pages"],
               counts["component_probe_fuel"],
-              manifest["inputs"]["component_probe_lineage"]["portal_index"]))
+              manifest["inputs"]["component_probe_lineage"]["portal_index"],
+              manifest["inputs"]["component_probe_lineage"]["portal_abi"],
+              manifest["inputs"]["component_probe_lineage"]["store_address"],
+              counts["component_probe_store_bytes"]))
     return 0
 
 

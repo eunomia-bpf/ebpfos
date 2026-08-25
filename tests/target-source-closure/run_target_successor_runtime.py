@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "tools/component-gen"))
 import source_component  # noqa: E402
 import target_component_graph  # noqa: E402
 import target_source_closure  # noqa: E402
+import target_successor_executor  # noqa: E402
 import target_successor_verifier  # noqa: E402
 
 
@@ -47,6 +48,10 @@ def main() -> int:
             manifest.get("component_probe_runs_generated_verified_koperation")
             is not True or
             manifest.get("component_probe_switches_successor_gs") is not True or
+            manifest.get("component_probe_uses_dynamic_koperation_abi")
+            is not True or
+            manifest.get("component_probe_runs_successor_state_store")
+            is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -121,13 +126,42 @@ def main() -> int:
             "verified-koperation-leaf" or
             component_probe.get("fuel", 0) < 2 or
             component_probe.get("portal_index", -1) < 0 or
+            component_probe.get("portal_abi") !=
+            target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64 or
+            component_probe.get("store_step") != component_probe.get("fuel") or
+            component_probe.get("store_bytes") not in {1, 2, 4, 8} or
+            component_probe.get("store_or_mask", 0) <= 0 or
+            component_probe.get("store_address", 0) <= 0 or
+            component_probe.get("store_resource_index", -1) < 0 or
+            component_probe.get("store_resource_kind") != 3 or
             component_probe.get("donor_resource") is not False or
             component_probe.get("native_fallback") != 0 or
             len(component_probe.get("steps", [])) !=
             component_probe.get("fuel") or
             component_probe["steps"][-1].get("transition") !=
-            "verified-koperation-portal"):
+            "successor-state-store" or
+            sum(value.get("transition") == "verified-koperation-portal"
+                for value in component_probe["steps"]) != 1):
         raise ValueError("successor generated component KOperation probe differs")
+    store_resource_index = component_probe["store_resource_index"]
+    if (store_resource_index >= len(resources) or
+            resources[store_resource_index]["id"] !=
+            component_probe.get("store_resource_identity") or
+            resources[store_resource_index]["kind"] != 3 or
+            resources[store_resource_index]["rights"] != 3 or
+            resources[store_resource_index]["donor_resource"] is not False or
+            resources[store_resource_index]["virtual_address"] >
+            component_probe["store_address"] or
+            component_probe["store_bytes"] >
+            resources[store_resource_index]["bytes"] -
+            (component_probe["store_address"] -
+             resources[store_resource_index]["virtual_address"]) or
+            component_probe["store_address"] !=
+            boot_state["task"]["address"] +
+            component_probe["store_offset"] or
+            component_probe["store_resource_identity"] !=
+            boot_state["task"]["resource_identity"]):
+        raise ValueError("successor component state-store authority differs")
     idt_offset = authoritative_entries["idt"] - base
     if len(vector_roots) != 256 or idt_offset < 0 or \
             4096 > len(authoritative) - idt_offset:
@@ -290,8 +324,20 @@ def main() -> int:
                 value.get("component_probe_fuel") != component_probe["fuel"] or
                 value.get("component_probe_portal_index") !=
                 component_probe["portal_index"] or
+                value.get("component_probe_portal_abi") !=
+                component_probe["portal_abi"] or
                 value.get("component_probe_descriptor_identity") !=
                 component_probe["descriptor_identity"] or
+                value.get("component_probe_store_address") !=
+                component_probe["store_address"] or
+                value.get("component_probe_store_resource_index") !=
+                component_probe["store_resource_index"] or
+                value.get("component_probe_store_resource_identity") !=
+                component_probe["store_resource_identity"] or
+                value.get("component_probe_store_bytes") !=
+                component_probe["store_bytes"] or
+                value.get("component_probe_store_or_mask") !=
+                component_probe["store_or_mask"] or
                 value["executor_context"] !=
                 authoritative_entries["executor_contexts"][value["cpu"]] or
                 value["executor_stack"] !=
@@ -616,10 +662,27 @@ def main() -> int:
             ("component_probe_portal_pointer",
              component_probe["portal_index"]),
             ("component_probe_descriptor_pointer",
-             component_probe["descriptor_identity_low"])):
+             component_probe["descriptor_identity_low"]),
+            ("component_probe_store_address_pointer",
+             component_probe["store_address"]),
+            ("component_probe_store_resource_pointer",
+             component_probe["store_resource_index"]),
+            ("component_probe_store_bytes_pointer",
+             component_probe["store_bytes"]),
+            ("component_probe_store_or_mask_pointer",
+             component_probe["store_or_mask"])):
         offset = authoritative_entries[pointer_name] - base
         if struct.unpack_from("<Q", authoritative, offset)[0] != expected:
             raise ValueError("successor component probe parameter differs")
+    portal_offset = (authoritative_entries["portal_table"] - base +
+                     component_probe["portal_index"] * 32)
+    portal_value = struct.unpack_from("<QQIIII", authoritative, portal_offset)
+    if (portal_value[1] != component_probe["descriptor_identity_low"] or
+            portal_value[2] != component_probe["portal_index"] or
+            portal_value[3] != 1 or
+            portal_value[4] != component_probe["portal_abi"] or
+            portal_value[5] != 0):
+        raise ValueError("successor component probe portal ABI differs")
     runtime_path = directory / "successor-executor-probe.bin"
     runtime_artifact = manifest["artifacts"][runtime_path.name]
     if runtime_artifact["sha256"] != source_component.sha256_file(runtime_path):
@@ -659,7 +722,7 @@ def main() -> int:
 #endif
 typedef uint8_t u8; typedef uint32_t u32; typedef uint64_t u64;
 struct resource {{ u64 start, bytes; u8 *host; u64 epoch; u32 rights, kind; }};
-struct portal {{ u64 target, tag; u32 index, direction; }};
+struct portal {{ u64 target, tag; u32 index, direction, abi, reserved; }};
 struct call_frame {{ u64 return_pc, r6, r7, r8, r9, r10; }};
 struct context {{
     struct resource *resources; struct portal *portals;
@@ -671,6 +734,10 @@ struct context {{
     u64 gdt_address, tss_address, gdt_limit, tss_selector;
     u64 executed_steps, portal_invocations, last_portal,
         last_portal_identity_low;
+    u64 data_loads, data_stores, last_load_address,
+        last_load_resource_index, last_load_bytes, last_store_address,
+        last_store_resource_index, last_store_before, last_store_after,
+        last_store_bytes;
     struct call_frame calls[16];
 }};
 struct invocation {{ u64 arguments[5], value; }};
@@ -797,10 +864,17 @@ int main(int argc, char **argv)
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
           "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION "
           "component_probe_fuel=%d component_probe_portal=%d "
-          "component_probe_descriptor=%s native_fallback=0" % (
+          "component_probe_portal_abi=%d "
+          "component_probe_descriptor=%s component_probe_store=%x "
+          "component_probe_store_resource=%s component_probe_store_bytes=%d "
+          "native_fallback=0" % (
               len(translated), pages, component_probe["fuel"],
               component_probe["portal_index"],
-              component_probe["descriptor_identity"]))
+              component_probe["portal_abi"],
+              component_probe["descriptor_identity"],
+              component_probe["store_address"],
+              component_probe["store_resource_identity"],
+              component_probe["store_bytes"]))
     return 0
 
 

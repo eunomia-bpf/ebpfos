@@ -14,6 +14,7 @@ from typing import Any, Sequence
 import source_component
 import target_component_graph
 import target_source_closure
+import target_successor_executor
 
 
 class ContractError(ValueError):
@@ -197,6 +198,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("component_probe_runs_generated_verified_koperation")
             is not True or
             manifest.get("component_probe_switches_successor_gs") is not True or
+            manifest.get("component_probe_uses_dynamic_koperation_abi")
+            is not True or
+            manifest.get("component_probe_runs_successor_state_store")
+            is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
@@ -236,6 +241,21 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "verified-koperation-leaf" or
             component_probe.get("fuel", 0) < 2 or
             component_probe.get("portal_index", -1) < 0 or
+            component_probe.get("store_step") != component_probe.get("fuel") or
+            component_probe.get("store_bytes") not in {1, 2, 4, 8} or
+            component_probe.get("store_or_mask", 0) <= 0 or
+            component_probe.get("store_address", 0) <= 0 or
+            component_probe.get("store_resource_index", -1) < 0 or
+            component_probe.get("portal_abi") !=
+            target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64 or
+            component_probe.get("store_resource_kind") != 3 or
+            not isinstance(component_probe.get("store_resource_identity"),
+                           str) or
+            not component_probe.get("steps") or
+            component_probe["steps"][-1].get("transition") !=
+            "successor-state-store" or
+            sum(value.get("transition") == "verified-koperation-portal"
+                for value in component_probe["steps"]) != 1 or
             component_probe.get("donor_resource") is not False or
             component_probe.get("native_fallback") != 0):
         fail("successor donor contract lacks generated component probe lineage")
@@ -258,9 +278,23 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                                   component_probe["fuel"] or
                                   value.get("component_probe_portal_index") !=
                                   component_probe["portal_index"] or
+                                  value.get("component_probe_portal_abi") !=
+                                  component_probe["portal_abi"] or
                                   value.get(
                                       "component_probe_descriptor_identity") !=
                                   component_probe["descriptor_identity"] or
+                                  value.get("component_probe_store_address") !=
+                                  component_probe["store_address"] or
+                                  value.get(
+                                      "component_probe_store_resource_index") !=
+                                  component_probe["store_resource_index"] or
+                                  value.get(
+                                      "component_probe_store_resource_identity") !=
+                                  component_probe["store_resource_identity"] or
+                                  value.get("component_probe_store_bytes") !=
+                                  component_probe["store_bytes"] or
+                                  value.get("component_probe_store_or_mask") !=
+                                  component_probe["store_or_mask"] or
                                   value.get("descriptor_lineage_id") !=
                                   entries["cpu_descriptor_lineage"]
                                   for value in cpu_roots)):
@@ -290,7 +324,12 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             boot_roots[0].get("native_fallback") != 0 or
             boot_state.get("published") is not False or
             boot_state.get("donor_resource") is not False or
-            boot_state.get("native_fallback") != 0):
+            boot_state.get("native_fallback") != 0 or
+            component_probe["store_address"] !=
+            boot_state["task"]["address"] +
+            component_probe["store_offset"] or
+            component_probe["store_resource_identity"] !=
+            boot_state["task"]["resource_identity"]):
         fail("successor donor contract lacks compiled boot task/MM state")
     runtime_image = runtime / "successor-runtime.bin"
     image_digest = source_component.sha256_file(runtime_image)
@@ -324,6 +363,16 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                f"{component_probe['fuel']}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL "
                f"{component_probe['portal_index']}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_PORTAL_ABI "
+               f"{component_probe['portal_abi']}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_ADDRESS "
+               f"0x{component_probe['store_address']:016x}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_RESOURCE "
+               f"{component_probe['store_resource_index']}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_BYTES "
+               f"{component_probe['store_bytes']}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_OR_MASK "
+               f"0x{component_probe['store_or_mask']:x}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_APIC_TIMER_TARGET "
                f"0x{apic_roots[0]['target']:016x}ULL\n")
     header += (f"#define EBPFOS_SUCCESSOR_UART_PIO_TARGET "
@@ -412,6 +461,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "component_probe_lineage_id": component_probe["id"],
                 "component_probe_descriptor_identity":
                     component_probe["descriptor_identity"],
+                "component_probe_portal_abi":
+                    component_probe["portal_abi"],
+                "component_probe_store_resource_identity":
+                    component_probe["store_resource_identity"],
             },
             "counts": {
                 "image_bytes": runtime_image.stat().st_size,
@@ -422,6 +475,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "component_probe_roots":
                     manifest["counts"]["component_probe_roots"],
                 "component_probe_fuel": component_probe["fuel"],
+                "component_probe_portal_abi":
+                    component_probe["portal_abi"],
+                "component_probe_store_bytes":
+                    component_probe["store_bytes"],
                 "boot_task_roots": manifest["counts"]["boot_task_roots"],
                 "boot_mm_roots": manifest["counts"]["boot_mm_roots"],
                 "publication_roots": transaction_counts["roots"],
@@ -458,6 +515,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "handoff_bridge_preflight_required": True,
             "component_probe_verified_koperation_required": True,
             "component_probe_successor_gs_required": True,
+            "component_probe_dynamic_koperation_abi_required": True,
+            "component_probe_successor_state_store_required": True,
             "publication_ready": False,
             "execution_ready": False,
         }

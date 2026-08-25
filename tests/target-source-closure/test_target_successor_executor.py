@@ -77,9 +77,9 @@ int main(void)
         0xd000, sizeof(percpu_value), (u8 *)(unsigned long)&percpu_value, 1,
         RIGHT_R | RIGHT_W, RESOURCE_DATA}};
     portals[0] = (struct ebpfos_successor_portal){{
-        native, 0, 0, PORTAL_BPF_TO_NATIVE}};
+        native, 0, 0, PORTAL_BPF_TO_NATIVE, PORTAL_ABI_DIRECT, 0}};
     portals[1] = (struct ebpfos_successor_portal){{
-        0x1100, 0, 1, PORTAL_NATIVE_TO_BPF}};
+        0x1100, 0, 1, PORTAL_NATIVE_TO_BPF, PORTAL_ABI_DIRECT, 0}};
     ctx.resources = resources; ctx.portals = portals;
     ctx.resource_count = 6; ctx.portal_count = 2; ctx.epoch = 1;
     ctx.runtime_authority_profile = 0x{tag:016x}ULL;
@@ -148,6 +148,8 @@ def main() -> int:
     assert "RIGHT_R | RIGHT_X" in source
     assert "source == 15" in source
     assert "source != 1" in source
+    assert "successor_koperation_dynamic_gs_load64" in source
+    assert "PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE" in source
     assert f"PERCPU_LDDW_SRC = {VERIFIER.PERCPU_LDDW_SRC_REG}" in source
     assert "percpu_lddw(ctx, value, &value)" in source
     assert "call context_for_stack" in source
@@ -163,6 +165,10 @@ def main() -> int:
     assert "__ebpfos_successor_component_probe_fuel" in source
     assert "__ebpfos_successor_component_probe_portal" in source
     assert "ctx->portal_invocations != 1" in source
+    assert "ctx->data_loads != 1 || ctx->data_stores != 1" in source
+    assert "__ebpfos_successor_component_probe_store_address" in source
+    assert "__ebpfos_successor_component_probe_store_resource_index" in source
+    assert "ctx->last_store_after != (ctx->last_store_before |" in source
     assert "write_gs_base(ctx->percpu_delta);" in source
     assert "write_gs_base(donor_gs);" in source
     assert "static int successor_reverify" in source
@@ -182,6 +188,29 @@ def main() -> int:
     assert '"movq %r11, %cr3\\n"' in source
     assert '"movq %r10, %rsp\\n"' in source
     assert "0x45425046484f4631" in source
+    portal = {
+        "direction": "bpf-to-native",
+        "semantic_descriptor": {
+            "abi": "direct", "signature": "i64(ptr)",
+            "template": "movq %gs:${1:a}, $0",
+            "constraints": "=r,i,~{dirflag},~{fpsr},~{flags}",
+            "arguments": [{
+                "llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+                "value_kind": "dynamic",
+            }],
+        },
+    }
+    assert EXECUTOR.portal_abi(portal) == \
+        EXECUTOR.PORTAL_ABI_DYNAMIC_GS_LOAD64
+    portal["semantic_descriptor"]["template"] = "leaq ${1:c}(%rip), $0"
+    assert EXECUTOR.portal_abi(portal) == \
+        EXECUTOR.PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE
+    assert EXECUTOR.portal_abi({
+        "direction": "bpf-to-native", "semantic_descriptor": {
+            "abi": "direct", "operation": "read", "register": "rsp",
+            "value_type": "i64",
+        },
+    }) == EXECUTOR.PORTAL_ABI_DIRECT
     lidt = KOPERATIONS.decode_system_instruction(
         bytes.fromhex("0f015c2410"), "lidt")
     sidt = KOPERATIONS.decode_system_instruction(
