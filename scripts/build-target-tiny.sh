@@ -74,12 +74,17 @@ if [ -n "${TARGET_TINY_RUNTIME_IMAGE:-}" ] ||
 	cp "$TARGET_TINY_RUNTIME_RUNNER" "$STAGE/bin/ebpfos-target-root-test"
 fi
 if [ -n "${SELFHOST_SUCCESSOR_RUNTIME:-}" ] ||
-	[ -n "${SELFHOST_SUCCESSOR_DONOR_LOADER:-}" ]; then
+	[ -n "${SELFHOST_SUCCESSOR_DONOR_LOADER:-}" ] ||
+	[ -n "${SELFHOST_SUCCESSOR_DONOR_CONTRACT:-}" ]; then
 	test -d "${SELFHOST_SUCCESSOR_RUNTIME:?}"
+	test -d "${SELFHOST_SUCCESSOR_DONOR_CONTRACT:?}"
 	test -x "${SELFHOST_SUCCESSOR_DONOR_LOADER:?}"
+	test -s "$SELFHOST_SUCCESSOR_DONOR_CONTRACT/root-publication-transaction.bin"
 	mkdir -p "$STAGE/opt/ebpfos"
 	cp "$SELFHOST_SUCCESSOR_RUNTIME/successor-runtime.bin" \
 		"$STAGE/opt/ebpfos/successor-runtime.bin"
+	cp "$SELFHOST_SUCCESSOR_DONOR_CONTRACT/root-publication-transaction.bin" \
+		"$STAGE/opt/ebpfos/root-publication-transaction.bin"
 	cp "$SELFHOST_SUCCESSOR_DONOR_LOADER" \
 		"$STAGE/bin/ebpfos-selfhost-stage"
 fi

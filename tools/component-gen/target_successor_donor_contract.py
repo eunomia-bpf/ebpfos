@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import pathlib
 import shutil
+import struct
 import sys
 import tempfile
 from typing import Any, Sequence
@@ -19,6 +20,19 @@ class ContractError(ValueError):
     pass
 
 
+PUBLICATION_MAGIC = b"EBPFOSRT"
+PUBLICATION_VERSION = 1
+PUBLICATION_EPOCH = 1
+PUBLICATION_HEADER = struct.Struct("<8sIIIIQQ32s32s32s32s")
+PUBLICATION_RECORD = struct.Struct("<IIQ32s32s32s32s16Q")
+PUBLICATION_FLAGS = 0x1f
+PUBLICATION_RECORD_FLAGS = 0x0f
+ROOT_KIND_CPU = 1
+ROOT_KIND_BOOT_TASK_MM = 2
+ROOT_KIND_APIC_TIMER = 3
+ROOT_KIND_UART_PIO = 4
+
+
 def fail(message: str) -> None:
     raise ContractError(message)
 
@@ -26,6 +40,118 @@ def fail(message: str) -> None:
 def c_u64_array(name: str, values: Sequence[int]) -> str:
     body = ", ".join(f"0x{value:016x}ULL" for value in values)
     return f"static const uint64_t {name}[4] = {{ {body} }};\n"
+
+
+def digest_bytes(value: str, field: str) -> bytes:
+    if not isinstance(value, str) or not value.startswith("sha256:"):
+        fail(f"publication transaction {field} identity is malformed")
+    try:
+        raw = bytes.fromhex(value.removeprefix("sha256:"))
+    except ValueError:
+        fail(f"publication transaction {field} identity is malformed")
+    if len(raw) != 32:
+        fail(f"publication transaction {field} identity is malformed")
+    return raw
+
+
+def c_digest_array(name: str, value: bytes) -> str:
+    body = ", ".join(f"0x{byte:02x}" for byte in value)
+    return f"static const unsigned char {name}[32] = {{ {body} }};\n"
+
+
+def publication_transaction(
+        roots: Sequence[dict[str, Any]], entries: dict[str, Any],
+        image_digest: str, root_table_digest: str,
+        entry_points_digest: str, boot_state_digest: str) \
+        -> tuple[bytes, dict[str, int]]:
+    """Encode one all-root transaction without policy-specific selectors."""
+    cpu_roots = sorted(
+        (value for value in roots if value.get("kind") == "cpu-context"),
+        key=lambda value: value.get("cpu", -1))
+    boot_roots = [value for value in roots
+                  if value.get("kind") == "boot-task-single-mm"]
+    apic_roots = [value for value in roots
+                  if value.get("kind") == "apic-timer-vector"]
+    uart_roots = [value for value in roots
+                  if value.get("kind") == "uart-pio-component"]
+    if (len(roots) != 7 or len(cpu_roots) != 4 or
+            [value.get("cpu") for value in cpu_roots] != list(range(4)) or
+            len(boot_roots) != 1 or len(apic_roots) != 1 or
+            len(uart_roots) != 1):
+        fail("publication transaction does not cover the complete root table")
+    if len({value.get("id") for value in roots}) != len(roots):
+        fail("publication transaction root identity is duplicated")
+    if any(value.get("published") is not False or
+           value.get("donor_resource") is not False or
+           value.get("native_fallback") != 0 for value in roots):
+        fail("publication transaction root precondition differs")
+
+    zero_digest = bytes(32)
+
+    def identity(value: dict[str, Any], name: str) -> bytes:
+        raw = value.get(name)
+        return zero_digest if raw is None else digest_bytes(raw, name)
+
+    def record(kind: int, cpu: int, value: dict[str, Any],
+               operands: Sequence[int]) -> bytes:
+        if len(operands) > 16 or any(not isinstance(item, int) or item < 0
+                                     for item in operands):
+            fail("publication transaction operand is invalid")
+        padded = [*operands, *([0] * (16 - len(operands)))]
+        return PUBLICATION_RECORD.pack(
+            kind, cpu, PUBLICATION_RECORD_FLAGS,
+            identity(value, "id"), identity(value, "component_identity"),
+            identity(value, "descriptor_lineage_id") if kind == ROOT_KIND_CPU
+            else identity(value, "layout_lineage_id"),
+            identity(value, "state_identity"), *padded)
+
+    records = []
+    for value in cpu_roots:
+        records.append(record(ROOT_KIND_CPU, value["cpu"], value, [
+            value["pc"], value["sp"], value["lstar"],
+            value["idtr_address"], value["idtr_limit"], value["cr3"],
+            value["executor_context"], value["executor_stack"],
+            value["component_target"], value["percpu_instance"],
+            value["gs_base"], value["gdt_address"], value["gdt_limit"],
+            value["tss_address"], value["tss_selector"], value["tss_sp0"],
+        ]))
+    boot = boot_roots[0]
+    current_tasks = boot.get("current_task_addresses")
+    if not isinstance(current_tasks, list) or len(current_tasks) != 4:
+        fail("publication transaction lacks per-CPU current task roots")
+    records.append(record(ROOT_KIND_BOOT_TASK_MM, 0xffffffff, boot, [
+        boot["task_address"], boot["mm_address"], boot["stack_address"],
+        boot["pgd"], boot["cr3"], *current_tasks,
+    ]))
+    records.append(record(ROOT_KIND_APIC_TIMER, 0xffffffff, apic_roots[0], [
+        apic_roots[0]["target"],
+    ]))
+    records.append(record(ROOT_KIND_UART_PIO, 0xffffffff, uart_roots[0], [
+        uart_roots[0]["target"],
+    ]))
+    if (any(value["pc"] != entries["cpu_root_entry"] or
+            value["lstar"] != entries["lstar"] or
+            value["idtr_address"] != entries["idt"] or
+            value["cr3"] != entries["cr3"] for value in cpu_roots) or
+            boot["task_address"] != entries["boot_task"] or
+            boot["mm_address"] != entries["boot_mm"] or
+            boot["stack_address"] != entries["boot_stack"] or
+            boot["pgd"] != entries["boot_mm_pgd"] or
+            boot["cr3"] != entries["cr3"]):
+        fail("publication transaction entries differ from the root table")
+    header = PUBLICATION_HEADER.pack(
+        PUBLICATION_MAGIC, PUBLICATION_VERSION, PUBLICATION_HEADER.size,
+        PUBLICATION_RECORD.size, len(records), PUBLICATION_EPOCH,
+        PUBLICATION_FLAGS, digest_bytes(image_digest, "runtime image"),
+        digest_bytes(root_table_digest, "root table"),
+        digest_bytes(entry_points_digest, "entry points"),
+        digest_bytes(boot_state_digest, "boot state"))
+    return header + b"".join(records), {
+        "roots": len(records), "cpu_roots": len(cpu_roots),
+        "boot_task_mm_roots": len(boot_roots),
+        "apic_timer_roots": len(apic_roots),
+        "uart_pio_roots": len(uart_roots),
+    }
 
 
 def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
@@ -85,6 +211,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
         runtime / "boot-task-mm-state.json")
     boot_roots = [value for value in roots
                   if value.get("kind") == "boot-task-single-mm"]
+    apic_roots = [value for value in roots
+                  if value.get("kind") == "apic-timer-vector"]
+    uart_roots = [value for value in roots
+                  if value.get("kind") == "uart-pio-component"]
     if (len(boot_roots) != 1 or
             boot_roots[0].get("state_identity") != boot_state.get("id") or
             boot_roots[0].get("task_address") != entries.get("boot_task") or
@@ -101,28 +231,49 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
         fail("successor donor contract lacks compiled boot task/MM state")
     runtime_image = runtime / "successor-runtime.bin"
     image_digest = source_component.sha256_file(runtime_image)
-    digest_bytes = bytes.fromhex(image_digest.removeprefix("sha256:"))
+    image_digest_bytes = bytes.fromhex(image_digest.removeprefix("sha256:"))
+    root_table_path = runtime / "machine-root-table.ndjson"
+    entry_points_path = runtime / "runtime-entry-points.json"
+    boot_state_path = runtime / "boot-task-mm-state.json"
+    transaction, transaction_counts = publication_transaction(
+        roots, entries, image_digest,
+        source_component.sha256_file(root_table_path),
+        source_component.sha256_file(entry_points_path),
+        source_component.sha256_file(boot_state_path))
     header = """\
 /* Generated from one authenticated self-host successor runtime image. */
 #ifndef EBPFOS_SUCCESSOR_DONOR_CONTRACT_H
 #define EBPFOS_SUCCESSOR_DONOR_CONTRACT_H
 #include <stdint.h>
 #define EBPFOS_SUCCESSOR_IMAGE_PATH "/opt/ebpfos/successor-runtime.bin"
+#define EBPFOS_SUCCESSOR_PUBLICATION_PATH "/opt/ebpfos/root-publication-transaction.bin"
 """
     header += f"#define EBPFOS_SUCCESSOR_IMAGE_BYTES {runtime_image.stat().st_size}ULL\n"
     for name in ("physical_load_base", "virtual_base", "cr3", "idt", "lstar",
                  "cpu_root_entry", "allocator_metadata", "free_page_arena",
                  "free_page_arena_physical", "free_page_bytes", "gdt_limit",
                  "tss_selector", "boot_task", "boot_mm", "boot_stack",
-                 "boot_mm_pgd"):
+                 "boot_mm_pgd", "cpu_entry_component"):
         header += f"#define EBPFOS_SUCCESSOR_{name.upper()} 0x{entries[name]:016x}ULL\n"
+    header += (f"#define EBPFOS_SUCCESSOR_APIC_TIMER_TARGET "
+               f"0x{apic_roots[0]['target']:016x}ULL\n")
+    header += (f"#define EBPFOS_SUCCESSOR_UART_PIO_TARGET "
+               f"0x{uart_roots[0]['target']:016x}ULL\n")
     header += f"#define EBPFOS_SUCCESSOR_MAPPED_PAGES {manifest['counts']['mapped_pages']}ULL\n"
+    header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_BYTES {len(transaction)}ULL\n"
+    header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_HEADER_BYTES {PUBLICATION_HEADER.size}U\n"
+    header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_RECORD_BYTES {PUBLICATION_RECORD.size}U\n"
+    header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_ROOTS {transaction_counts['roots']}U\n"
+    header += f"#define EBPFOS_SUCCESSOR_PUBLICATION_EPOCH {PUBLICATION_EPOCH}ULL\n"
     header += c_u64_array(
         "ebpfos_successor_cpu_stacks",
         [value["sp"] for value in cpu_roots])
     header += c_u64_array(
         "ebpfos_successor_cpu_contexts",
         [value["executor_context"] for value in cpu_roots])
+    header += c_u64_array(
+        "ebpfos_successor_executor_stacks",
+        [value["executor_stack"] for value in cpu_roots])
     header += c_u64_array(
         "ebpfos_successor_percpu_instances",
         [value["percpu_instance"] for value in cpu_roots])
@@ -135,12 +286,34 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     header += c_u64_array(
         "ebpfos_successor_percpu_tss",
         [value["tss_address"] for value in cpu_roots])
+    header += c_u64_array(
+        "ebpfos_successor_current_task_roots",
+        boot_roots[0]["current_task_addresses"])
     header += "static const unsigned char ebpfos_successor_image_sha256[32] = { "
-    header += ", ".join(f"0x{value:02x}" for value in digest_bytes)
-    header += " };\n#endif\n"
+    header += ", ".join(f"0x{value:02x}" for value in image_digest_bytes)
+    header += " };\n"
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-successor-donor-contract-", dir=output.parent))
     try:
+        transaction_path = stage / "root-publication-transaction.bin"
+        transaction_path.write_bytes(transaction)
+        header += c_digest_array(
+            "ebpfos_successor_publication_sha256",
+            bytes.fromhex(source_component.sha256_file(
+                transaction_path).removeprefix("sha256:")))
+        header += c_digest_array(
+            "ebpfos_successor_root_table_sha256",
+            bytes.fromhex(source_component.sha256_file(
+                root_table_path).removeprefix("sha256:")))
+        header += c_digest_array(
+            "ebpfos_successor_entry_points_sha256",
+            bytes.fromhex(source_component.sha256_file(
+                entry_points_path).removeprefix("sha256:")))
+        header += c_digest_array(
+            "ebpfos_successor_boot_state_sha256",
+            bytes.fromhex(source_component.sha256_file(
+                boot_state_path).removeprefix("sha256:")))
+        header += "#endif\n"
         header_path = stage / "successor-donor-contract.h"
         header_path.write_text(header, encoding="ascii")
         result = {
@@ -161,6 +334,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                     manifest["counts"]["cpu_descriptor_roots"],
                 "boot_task_roots": manifest["counts"]["boot_task_roots"],
                 "boot_mm_roots": manifest["counts"]["boot_mm_roots"],
+                "publication_roots": transaction_counts["roots"],
                 "allocator_pages": manifest["counts"]["allocator_pages"],
                 "unknown": 0, "native_fallback": 0,
             },
@@ -170,6 +344,11 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                     "bytes": header_path.stat().st_size,
                     "sha256": source_component.sha256_file(header_path),
                 },
+                transaction_path.name: {
+                    "file": transaction_path.name,
+                    "bytes": transaction_path.stat().st_size,
+                    "sha256": source_component.sha256_file(transaction_path),
+                },
             },
             "physical_staging_required": True,
             "per_cpu_state_staging_required": True,
@@ -177,6 +356,9 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "boot_task_mm_state_staging_required": True,
             "allocator_state_migration_required": True,
             "root_publication_required": True,
+            "root_publication_transaction_materialized": True,
+            "root_publication_transaction_atomic": True,
+            "root_publication_transaction_policy_selectors": 0,
             "publication_ready": False,
             "execution_ready": False,
         }

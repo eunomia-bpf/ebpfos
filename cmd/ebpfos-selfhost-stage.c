@@ -15,6 +15,44 @@
 #include <unistd.h>
 
 #define ROOT_DEVICE "/dev/ebpfos-root"
+#define PUBLICATION_FLAGS 0x1fULL
+#define PUBLICATION_RECORD_FLAGS 0x0fULL
+#define ROOT_KIND_CPU 1U
+#define ROOT_KIND_BOOT_TASK_MM 2U
+#define ROOT_KIND_APIC_TIMER 3U
+#define ROOT_KIND_UART_PIO 4U
+
+struct __attribute__((packed)) publication_header {
+	unsigned char magic[8];
+	uint32_t version;
+	uint32_t header_bytes;
+	uint32_t record_bytes;
+	uint32_t record_count;
+	uint64_t expected_epoch;
+	uint64_t flags;
+	unsigned char image_sha256[EBPFOS_SHA256_SIZE];
+	unsigned char root_table_sha256[EBPFOS_SHA256_SIZE];
+	unsigned char entry_points_sha256[EBPFOS_SHA256_SIZE];
+	unsigned char boot_state_sha256[EBPFOS_SHA256_SIZE];
+};
+
+struct __attribute__((packed)) publication_record {
+	uint32_t kind;
+	uint32_t cpu;
+	uint64_t flags;
+	unsigned char root_identity[EBPFOS_SHA256_SIZE];
+	unsigned char component_identity[EBPFOS_SHA256_SIZE];
+	unsigned char descriptor_identity[EBPFOS_SHA256_SIZE];
+	unsigned char state_identity[EBPFOS_SHA256_SIZE];
+	uint64_t operands[16];
+};
+
+_Static_assert(sizeof(struct publication_header) ==
+	       EBPFOS_SUCCESSOR_PUBLICATION_HEADER_BYTES,
+	       "publication header ABI differs");
+_Static_assert(sizeof(struct publication_record) ==
+	       EBPFOS_SUCCESSOR_PUBLICATION_RECORD_BYTES,
+	       "publication record ABI differs");
 
 static int digest_image(const void *image, size_t bytes,
 			unsigned char digest[EBPFOS_SHA256_SIZE])
@@ -26,6 +64,126 @@ static int digest_image(const void *image, size_t bytes,
 	ebpfos_sha256_final(&sha, digest);
 	return memcmp(digest, ebpfos_successor_image_sha256,
 		      sizeof(ebpfos_successor_image_sha256)) ? -1 : 0;
+}
+
+static int digest_publication(const void *data, size_t bytes,
+			      unsigned char digest[EBPFOS_SHA256_SIZE])
+{
+	struct ebpfos_sha256 sha;
+
+	ebpfos_sha256_init(&sha);
+	ebpfos_sha256_update(&sha, data, bytes);
+	ebpfos_sha256_final(&sha, digest);
+	return memcmp(digest, ebpfos_successor_publication_sha256,
+		      sizeof(ebpfos_successor_publication_sha256)) ? -1 : 0;
+}
+
+static int nonzero_identity(const unsigned char identity[EBPFOS_SHA256_SIZE])
+{
+	unsigned int index;
+
+	for (index = 0; index < EBPFOS_SHA256_SIZE; index++)
+		if (identity[index])
+			return 1;
+	return 0;
+}
+
+static int validate_publication(const void *data, size_t bytes,
+				const unsigned char image_digest[EBPFOS_SHA256_SIZE])
+{
+	const struct publication_header *header = data;
+	const struct publication_record *records;
+	unsigned int apic = 0, boot = 0, cpu_mask = 0, index, uart = 0;
+
+	if (bytes != EBPFOS_SUCCESSOR_PUBLICATION_BYTES ||
+	    bytes < sizeof(*header) || memcmp(header->magic, "EBPFOSRT", 8) ||
+	    header->version != 1 || header->header_bytes != sizeof(*header) ||
+	    header->record_bytes != sizeof(*records) ||
+	    header->record_count != EBPFOS_SUCCESSOR_PUBLICATION_ROOTS ||
+	    header->expected_epoch != EBPFOS_SUCCESSOR_PUBLICATION_EPOCH ||
+	    header->flags != PUBLICATION_FLAGS ||
+	    sizeof(*header) + (size_t)header->record_count * sizeof(*records) !=
+		bytes ||
+	    memcmp(header->image_sha256, image_digest, EBPFOS_SHA256_SIZE) ||
+	    memcmp(header->root_table_sha256,
+		   ebpfos_successor_root_table_sha256, EBPFOS_SHA256_SIZE) ||
+	    memcmp(header->entry_points_sha256,
+		   ebpfos_successor_entry_points_sha256, EBPFOS_SHA256_SIZE) ||
+	    memcmp(header->boot_state_sha256,
+		   ebpfos_successor_boot_state_sha256, EBPFOS_SHA256_SIZE))
+		return -1;
+	records = (const void *)((const unsigned char *)data + sizeof(*header));
+	for (index = 0; index < header->record_count; index++) {
+		const struct publication_record *record = &records[index];
+
+		if (record->flags != PUBLICATION_RECORD_FLAGS ||
+		    !nonzero_identity(record->root_identity))
+			return -1;
+		switch (record->kind) {
+		case ROOT_KIND_CPU:
+			if (record->cpu >= EBPFOS_RUNTIME_SUCCESSOR_CPUS ||
+			    cpu_mask & (1U << record->cpu) ||
+			    !nonzero_identity(record->component_identity) ||
+			    !nonzero_identity(record->descriptor_identity) ||
+			    record->operands[0] != EBPFOS_SUCCESSOR_CPU_ROOT_ENTRY ||
+			    record->operands[1] !=
+				ebpfos_successor_cpu_stacks[record->cpu] ||
+			    record->operands[2] != EBPFOS_SUCCESSOR_LSTAR ||
+			    record->operands[3] != EBPFOS_SUCCESSOR_IDT ||
+			    record->operands[4] != 4095 ||
+			    record->operands[5] != EBPFOS_SUCCESSOR_CR3 ||
+			    record->operands[6] !=
+				ebpfos_successor_cpu_contexts[record->cpu] ||
+			    record->operands[7] !=
+				ebpfos_successor_executor_stacks[record->cpu] ||
+			    record->operands[8] != EBPFOS_SUCCESSOR_CPU_ENTRY_COMPONENT ||
+			    record->operands[9] !=
+				ebpfos_successor_percpu_instances[record->cpu] ||
+			    record->operands[10] !=
+				ebpfos_successor_percpu_gs_bases[record->cpu] ||
+			    record->operands[11] !=
+				ebpfos_successor_percpu_gdt[record->cpu] ||
+			    record->operands[12] != EBPFOS_SUCCESSOR_GDT_LIMIT ||
+			    record->operands[13] !=
+				ebpfos_successor_percpu_tss[record->cpu] ||
+			    record->operands[14] != EBPFOS_SUCCESSOR_TSS_SELECTOR ||
+			    record->operands[15] !=
+				ebpfos_successor_cpu_stacks[record->cpu])
+				return -1;
+			cpu_mask |= 1U << record->cpu;
+			break;
+		case ROOT_KIND_BOOT_TASK_MM:
+			if (record->cpu != UINT32_MAX || boot++ ||
+			    !nonzero_identity(record->descriptor_identity) ||
+			    !nonzero_identity(record->state_identity) ||
+			    record->operands[0] != EBPFOS_SUCCESSOR_BOOT_TASK ||
+			    record->operands[1] != EBPFOS_SUCCESSOR_BOOT_MM ||
+			    record->operands[2] != EBPFOS_SUCCESSOR_BOOT_STACK ||
+			    record->operands[3] != EBPFOS_SUCCESSOR_BOOT_MM_PGD ||
+			    record->operands[4] != EBPFOS_SUCCESSOR_CR3 ||
+			    record->operands[5] != ebpfos_successor_current_task_roots[0] ||
+			    record->operands[6] != ebpfos_successor_current_task_roots[1] ||
+			    record->operands[7] != ebpfos_successor_current_task_roots[2] ||
+			    record->operands[8] != ebpfos_successor_current_task_roots[3])
+				return -1;
+			break;
+		case ROOT_KIND_APIC_TIMER:
+			if (record->cpu != UINT32_MAX || apic++ ||
+			    !nonzero_identity(record->component_identity) ||
+			    record->operands[0] != EBPFOS_SUCCESSOR_APIC_TIMER_TARGET)
+				return -1;
+			break;
+		case ROOT_KIND_UART_PIO:
+			if (record->cpu != UINT32_MAX || uart++ ||
+			    !nonzero_identity(record->component_identity) ||
+			    record->operands[0] != EBPFOS_SUCCESSOR_UART_PIO_TARGET)
+				return -1;
+			break;
+		default:
+			return -1;
+		}
+	}
+	return cpu_mask == 0xf && boot == 1 && apic == 1 && uart == 1 ? 0 : -1;
 }
 
 int main(void)
@@ -44,9 +202,10 @@ int main(void)
 		.cpus = EBPFOS_RUNTIME_SUCCESSOR_CPUS,
 	};
 	unsigned char digest[EBPFOS_SHA256_SIZE];
+	unsigned char publication_digest[EBPFOS_SHA256_SIZE];
 	struct stat status;
-	void *image;
-	int image_fd, root_fd;
+	void *image, *publication;
+	int image_fd, publication_fd, root_fd;
 	unsigned int cpu;
 
 	image_fd = open(EBPFOS_SUCCESSOR_IMAGE_PATH, O_RDONLY | O_CLOEXEC);
@@ -63,6 +222,25 @@ int main(void)
 	}
 	request.user_address = (uint64_t)(uintptr_t)image;
 	memcpy(request.image_sha256, digest, sizeof(digest));
+	publication_fd = open(EBPFOS_SUCCESSOR_PUBLICATION_PATH,
+			      O_RDONLY | O_CLOEXEC);
+	if (publication_fd < 0 || fstat(publication_fd, &status) ||
+	    status.st_size != (off_t)EBPFOS_SUCCESSOR_PUBLICATION_BYTES) {
+		fprintf(stderr, "successor publication open/size failed errno=%d\n",
+			errno);
+		return 3;
+	}
+	publication = mmap(NULL, EBPFOS_SUCCESSOR_PUBLICATION_BYTES, PROT_READ,
+			   MAP_PRIVATE, publication_fd, 0);
+	if (publication == MAP_FAILED ||
+	    digest_publication(publication, EBPFOS_SUCCESSOR_PUBLICATION_BYTES,
+			       publication_digest) ||
+	    validate_publication(publication, EBPFOS_SUCCESSOR_PUBLICATION_BYTES,
+				 digest)) {
+		fprintf(stderr, "successor publication identity failed errno=%d\n",
+			errno);
+		return 4;
+	}
 	for (cpu = 0; cpu < EBPFOS_RUNTIME_SUCCESSOR_CPUS; cpu++) {
 		request.cpu_stacks[cpu] = ebpfos_successor_cpu_stacks[cpu];
 		request.cpu_contexts[cpu] = ebpfos_successor_cpu_contexts[cpu];
@@ -76,7 +254,7 @@ int main(void)
 			"successor physical stage failed errno=%d staged=%u pages=%llu\n",
 			errno, request.staged,
 			(unsigned long long)request.mapped_pages);
-		return 3;
+		return 5;
 	}
 	printf("EBPFOS_SELFHOST_SUCCESSOR_STAGE_PASS bytes=%llu physical=%016llx "
 	       "cr3=%016llx idtr=%016llx lstar=%016llx cpu_root=%016llx "
@@ -91,6 +269,11 @@ int main(void)
 	       request.idt_vectors, request.cpus);
 	for (cpu = 0; cpu < sizeof(digest); cpu++)
 		printf("%02x", digest[cpu]);
+	printf(" publication_transaction=AUTHENTICATED publication_roots=%u "
+	       "publication_digest=sha256:",
+	       EBPFOS_SUCCESSOR_PUBLICATION_ROOTS);
+	for (cpu = 0; cpu < sizeof(publication_digest); cpu++)
+		printf("%02x", publication_digest[cpu]);
 	puts(" root_publication=NOT_PERFORMED execution_ready=0");
 	return 0;
 }

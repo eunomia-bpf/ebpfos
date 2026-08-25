@@ -257,6 +257,7 @@ selfhost-successor-donor-loader: selfhost-successor-donor-contract
 
 selfhost-successor-stage-image: selfhost-successor-donor-loader
 	@SELFHOST_SUCCESSOR_RUNTIME="$(SELFHOST_SUCCESSOR_RUNTIME)" \
+		SELFHOST_SUCCESSOR_DONOR_CONTRACT="$(SELFHOST_SUCCESSOR_DONOR_CONTRACT)" \
 		SELFHOST_SUCCESSOR_DONOR_LOADER="$(SELFHOST_SUCCESSOR_DONOR_LOADER)" \
 		TARGET_TINY_SEED_OUT="$(SELFHOST_DONOR_SEED_OUT)" JOBS="$(JOBS)" \
 		./scripts/build-target-tiny.sh "$(KERNEL)" \
@@ -265,7 +266,8 @@ selfhost-successor-stage-image: selfhost-successor-donor-loader
 selfhost-successor-stage-kvm: selfhost-successor-stage-image
 	@./scripts/run-selfhost-successor-stage-qemu.sh \
 		"$(SELFHOST_DONOR_OUT)" "$(SELFHOST_DONOR_INITRAMFS)" \
-		"$(SELFHOST_STAGE_RESULT)" "$(SELFHOST_SUCCESSOR_RUNTIME)"
+		"$(SELFHOST_STAGE_RESULT)" "$(SELFHOST_SUCCESSOR_RUNTIME)" \
+		"$(SELFHOST_SUCCESSOR_DONOR_CONTRACT)"
 
 selfhost-successor-closure-check:
 	@python3 tests/target-source-closure/test_target_source_closure.py

@@ -7,6 +7,7 @@ KERNEL_OUT=${1:?donor kernel output required}
 INITRAMFS=${2:?donor initramfs required}
 RESULT_DIR=${3:?result directory required}
 RUNTIME=${4:?successor runtime directory required}
+CONTRACT=${5:?successor donor contract directory required}
 BZIMAGE="$KERNEL_OUT/arch/x86/boot/bzImage"
 LINEAGE="$KERNEL_OUT/ebpfos-target-config-lineage.json"
 RUNTIME_MANIFEST="$RUNTIME/runtime-image.manifest.json"
@@ -17,6 +18,8 @@ test -s "$BZIMAGE"
 test -s "$INITRAMFS"
 test -s "$RUNTIME/successor-runtime.bin"
 test -s "$RUNTIME_MANIFEST"
+test -s "$CONTRACT/root-publication-transaction.bin"
+test -s "$CONTRACT/donor-contract.manifest.json"
 test -s "$LINEAGE"
 test -d "$SOURCE_ROOT/.git" || git -C "$SOURCE_ROOT" rev-parse --git-dir >/dev/null
 test ! -e "$RESULT_DIR"
@@ -94,6 +97,10 @@ print(value)
 mkdir -p "$RESULT_DIR"
 cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
 cp "$RUNTIME_MANIFEST" "$RESULT_DIR/runtime-image.manifest.json"
+cp "$CONTRACT/donor-contract.manifest.json" \
+	"$RESULT_DIR/donor-contract.manifest.json"
+cp "$CONTRACT/root-publication-transaction.bin" \
+	"$RESULT_DIR/root-publication-transaction.bin"
 for artifact in percpu-instances.ndjson machine-root-table.ndjson \
 	verifier-jobs.ndjson runtime-entry-points.json allocator-state.json \
 	cpu-descriptor-lineage.json process-layout-lineage.json \
@@ -126,11 +133,15 @@ grep -F "mapped_pages=$mapped_pages idt_vectors=256 cpus=4" \
 	"$RESULT_DIR/stdout.log"
 grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
 	"$RESULT_DIR/stdout.log"
+grep -F 'publication_transaction=AUTHENTICATED publication_roots=7 ' \
+	"$RESULT_DIR/stdout.log"
 {
 	printf 'kernel_sha256=%s\n' "$(sha256sum "$BZIMAGE" | awk '{print $1}')"
 	printf 'initramfs_sha256=%s\n' "$(sha256sum "$INITRAMFS" | awk '{print $1}')"
 	printf 'runtime_sha256=%s\n' "$(sha256sum "$RUNTIME/successor-runtime.bin" | awk '{print $1}')"
 	printf 'runtime_manifest_sha256=%s\n' "$(sha256sum "$RUNTIME_MANIFEST" | awk '{print $1}')"
+	printf 'publication_transaction_sha256=%s\n' "$(sha256sum "$CONTRACT/root-publication-transaction.bin" | awk '{print $1}')"
+	printf 'donor_contract_manifest_sha256=%s\n' "$(sha256sum "$CONTRACT/donor-contract.manifest.json" | awk '{print $1}')"
 	printf 'config_lineage_sha256=%s\n' "$(sha256sum "$LINEAGE" | awk '{print $1}')"
 	printf 'parent_source_commit=%s\n' "$parent_source_commit"
 	printf 'parent_source_tree=%s\n' "$parent_source_tree"
@@ -143,6 +154,6 @@ grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
 	printf 'allocator_pages=%s\n' "$allocator_pages"
 	printf 'cpu_descriptor_roots=%s\n' "$descriptor_roots"
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
-	printf 'cpus=4\nphysical_stage=PASS\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
+	printf 'cpus=4\nphysical_stage=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=7\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
 } >"$RESULT_DIR/evidence.env"
 printf '%s\n' "EBPFOS_SELFHOST_SUCCESSOR_STAGE_KVM_PASS result=$RESULT_DIR"

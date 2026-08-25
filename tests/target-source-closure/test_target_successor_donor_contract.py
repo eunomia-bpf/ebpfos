@@ -31,6 +31,88 @@ class DonorContractTest(unittest.TestCase):
     def tearDown(self) -> None:
         shutil.rmtree(self.temporary)
 
+    @staticmethod
+    def publication_fixture() -> tuple[list[dict[str, object]],
+                                       dict[str, int]]:
+        def identity(value: int) -> str:
+            return "sha256:" + f"{value:064x}"
+
+        entries = {
+            "cpu_root_entry": 0x1000, "lstar": 0x2000,
+            "idt": 0x3000, "cr3": 0x4000,
+            "boot_task": 0x5000, "boot_mm": 0x6000,
+            "boot_stack": 0x7000, "boot_mm_pgd": 0x8000,
+        }
+        roots: list[dict[str, object]] = []
+        for cpu in range(4):
+            roots.append({
+                "kind": "cpu-context", "cpu": cpu,
+                "id": identity(cpu + 1), "component_identity": identity(10),
+                "descriptor_lineage_id": identity(11),
+                "published": False, "donor_resource": False,
+                "native_fallback": 0, "pc": entries["cpu_root_entry"],
+                "sp": 0x9000 + cpu * 0x1000, "lstar": entries["lstar"],
+                "idtr_address": entries["idt"], "idtr_limit": 4095,
+                "cr3": entries["cr3"],
+                "executor_context": 0xd000 + cpu * 0x1000,
+                "executor_stack": 0x11000 + cpu * 0x1000,
+                "component_target": 0x15000,
+                "percpu_instance": 0x16000 + cpu * 0x1000,
+                "gs_base": cpu * 0x1000, "gdt_address": 0x1a000,
+                "gdt_limit": 127, "tss_address": 0x1b000 + cpu * 0x1000,
+                "tss_selector": 64, "tss_sp0": 0x1f000 + cpu * 0x1000,
+            })
+        roots.extend([{
+            "kind": "boot-task-single-mm", "id": identity(20),
+            "layout_lineage_id": identity(21), "state_identity": identity(22),
+            "published": False, "donor_resource": False,
+            "native_fallback": 0, "task_address": entries["boot_task"],
+            "mm_address": entries["boot_mm"],
+            "stack_address": entries["boot_stack"],
+            "pgd": entries["boot_mm_pgd"], "cr3": entries["cr3"],
+            "current_task_addresses": [0x23000, 0x24000, 0x25000, 0x26000],
+        }, {
+            "kind": "apic-timer-vector", "id": identity(30),
+            "component_identity": identity(31), "published": False,
+            "donor_resource": False, "native_fallback": 0,
+            "target": 0x27000,
+        }, {
+            "kind": "uart-pio-component", "id": identity(40),
+            "component_identity": identity(41), "published": False,
+            "donor_resource": False, "native_fallback": 0,
+            "target": 0x28000,
+        }])
+        return roots, entries
+
+    def test_materializes_one_complete_policy_free_root_transaction(self) -> None:
+        roots, entries = self.publication_fixture()
+        identity = "sha256:" + "a5" * 32
+        raw, counts = MODULE.publication_transaction(
+            roots, entries, identity, identity, identity, identity)
+        header = MODULE.PUBLICATION_HEADER.unpack_from(raw)
+        self.assertEqual(header[:7], (
+            b"EBPFOSRT", 1, MODULE.PUBLICATION_HEADER.size,
+            MODULE.PUBLICATION_RECORD.size, 7, 1, 0x1f))
+        kinds = [MODULE.PUBLICATION_RECORD.unpack_from(
+            raw, MODULE.PUBLICATION_HEADER.size +
+            index * MODULE.PUBLICATION_RECORD.size)[0]
+                 for index in range(7)]
+        self.assertEqual(kinds, [1, 1, 1, 1, 2, 3, 4])
+        self.assertEqual(counts, {
+            "roots": 7, "cpu_roots": 4, "boot_task_mm_roots": 1,
+            "apic_timer_roots": 1, "uart_pio_roots": 1,
+        })
+        self.assertEqual(len(raw), MODULE.PUBLICATION_HEADER.size +
+                         7 * MODULE.PUBLICATION_RECORD.size)
+
+    def test_rejects_partial_root_transaction(self) -> None:
+        roots, entries = self.publication_fixture()
+        identity = "sha256:" + "a5" * 32
+        with self.assertRaisesRegex(
+                MODULE.ContractError, "complete root table"):
+            MODULE.publication_transaction(
+                roots[:-1], entries, identity, identity, identity, identity)
+
     def test_rejects_runtime_without_complete_prepublication_identity(self) -> None:
         runtime = self.temporary / "runtime"
         runtime.mkdir()
