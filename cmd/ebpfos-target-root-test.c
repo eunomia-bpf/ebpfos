@@ -979,6 +979,11 @@ int main(void)
 	    !process_handoff.task_set_digest ||
 	    !process_handoff.address_space_set_digest ||
 	    !process_handoff.mmu_root_set_digest ||
+	    process_handoff.scheduler_decisions != process_handoff.returns ||
+	    process_handoff.scheduler_context_switch_growth ||
+	    !process_handoff.scheduler_cpu_owner_digest ||
+	    process_handoff.scheduler_native_fallbacks ||
+	    process_handoff.scheduler_cpu_claims != PROCESS_WORKER_COUNT + 1 ||
 	    process_handoff.mmu_observations != process_handoff.returns ||
 	    process_handoff.mmu_reloads != process_handoff.returns ||
 	    process_handoff.mmu_errors || process_handoff.mmu_first_epoch != 1 ||
@@ -995,6 +1000,7 @@ int main(void)
 			"process-root rollback/status failed errno=%d active=%u "
 			"epoch=%llu returns=%llu syscall=%llu irq=%llu errors=%llu "
 			"tasks=%u mms=%u cpus=%u cpu_mask=0x%llx enrollments=%llu "
+			"scheduler=%llu switch_growth=%llu cpu_claims=%u "
 			"mmu_observe=%llu mmu_reload=%llu mmu_errors=%llu\n",
 			errno, process_handoff.active,
 			(unsigned long long)process_handoff.expected_epoch,
@@ -1006,6 +1012,10 @@ int main(void)
 			process_handoff.cpus_observed,
 			(unsigned long long)process_handoff.cpu_mask,
 			(unsigned long long)process_handoff.task_enrollments,
+			(unsigned long long)process_handoff.scheduler_decisions,
+			(unsigned long long)
+				process_handoff.scheduler_context_switch_growth,
+			process_handoff.scheduler_cpu_claims,
 			(unsigned long long)process_handoff.mmu_observations,
 			(unsigned long long)process_handoff.mmu_reloads,
 			(unsigned long long)process_handoff.mmu_errors);
@@ -1131,8 +1141,13 @@ int main(void)
 	       "process_address_space_set_digest=0x%llx "
 	       "process_mmu_root_set_digest=0x%llx "
 	       "process_task_authority=CANONICAL_BPF_OWNER_PROCESS_TREE "
-	       "scheduler_process_role_closure=OPEN_NATIVE_SCHEDULER_MULTI_TASK_PROCESS_ROOT_MEASURED "
-	       "scheduler_donor_entry_observations_after_handoff=NONZERO_UNCLOSED_NATIVE_SCHEDULER "
+	       "scheduler_root_publication=PERFORMED scheduler_epoch=1->2 "
+	       "scheduler_decisions=%llu scheduler_cpu_claims=%u "
+	       "scheduler_cpu_owner_digest=0x%llx "
+	       "scheduler_context_switch_growth=%llu scheduler_native_fallbacks=%llu "
+	       "scheduler_policy=CANONICAL_BPF_PER_CPU_RUN_TO_COMPLETION "
+	       "scheduler_process_role_closure=MEASURED_BOUNDED_RUN_TO_COMPLETION_OPEN_BLOCK_WAKEUP_PREEMPTION "
+	       "scheduler_donor_entry_observations_after_handoff=ZERO_CONTEXT_SWITCH_GROWTH_MEASURED_TASK_INTERVALS "
 	       "process_rollback_abstract_state=EXACT_UNCHANGED "
 	       "mmu_root_publication=PERFORMED mmu_epoch=1->2 "
 	       "mmu_address_space_object=0x%llx mmu_root_physical=0x%llx "
@@ -1140,7 +1155,7 @@ int main(void)
 	       "mmu_observer_prog=%u mmu_reloader_prog=%u "
 	       "mmu_koperation=VERIFIER_PROVEN mmu_native_fallbacks=%llu "
 	       "mmu_address_space_role_closure=OPEN_NATIVE_VM_FOUR_MM_ROOTS_MEASURED "
-	       "mmu_donor_entry_observations_after_handoff=NONZERO_UNCLOSED_VM_CONTEXT_SWITCH "
+	       "mmu_donor_entry_observations_after_handoff=NONZERO_UNCLOSED_VM_POLICY "
 	       "mmu_rollback_abstract_state=EXACT_UNCHANGED "
 	       "device_root_publication=PERFORMED device_epoch=1->2 "
 	       "device_writes=%llu device_write_errors=%llu device_io_port=0x%x "
@@ -1212,6 +1227,12 @@ int main(void)
 	       (unsigned long long)process_handoff.task_set_digest,
 	       (unsigned long long)process_handoff.address_space_set_digest,
 	       (unsigned long long)process_handoff.mmu_root_set_digest,
+	       (unsigned long long)process_handoff.scheduler_decisions,
+	       process_handoff.scheduler_cpu_claims,
+	       (unsigned long long)process_handoff.scheduler_cpu_owner_digest,
+	       (unsigned long long)
+		process_handoff.scheduler_context_switch_growth,
+	       (unsigned long long)process_handoff.scheduler_native_fallbacks,
 	       (unsigned long long)process_handoff.address_space_object_id,
 	       (unsigned long long)process_handoff.mmu_root_physical,
 	       (unsigned long long)process_handoff.mmu_observations,
