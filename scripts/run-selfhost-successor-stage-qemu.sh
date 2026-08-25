@@ -2,18 +2,41 @@
 # SPDX-License-Identifier: MIT
 set -eu
 
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 KERNEL_OUT=${1:?donor kernel output required}
 INITRAMFS=${2:?donor initramfs required}
 RESULT_DIR=${3:?result directory required}
 RUNTIME=${4:?successor runtime directory required}
 BZIMAGE="$KERNEL_OUT/arch/x86/boot/bzImage"
+LINEAGE="$KERNEL_OUT/ebpfos-target-config-lineage.json"
+RUNTIME_MANIFEST="$RUNTIME/runtime-image.manifest.json"
+SOURCE_ROOT=${SELFHOST_SOURCE_ROOT:-"$ROOT"}
 
 test -c /dev/kvm
 test -s "$BZIMAGE"
 test -s "$INITRAMFS"
 test -s "$RUNTIME/successor-runtime.bin"
-test -s "$RUNTIME/runtime-image.manifest.json"
+test -s "$RUNTIME_MANIFEST"
+test -s "$LINEAGE"
+test -d "$SOURCE_ROOT/.git" || git -C "$SOURCE_ROOT" rev-parse --git-dir >/dev/null
 test ! -e "$RESULT_DIR"
+parent_source_commit=$(git -C "$SOURCE_ROOT" rev-parse HEAD)
+parent_source_tree=$(git -C "$SOURCE_ROOT" rev-parse 'HEAD^{tree}')
+if test -n "$(git -C "$SOURCE_ROOT" status --porcelain --untracked-files=no)"; then
+	parent_tracked_dirty=1
+else
+	parent_tracked_dirty=0
+fi
+if test "${SELFHOST_REQUIRE_CLEAN_SOURCE:-0}" = 1; then
+	test "$parent_tracked_dirty" -eq 0
+fi
+kernel_source_commit=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get("kernel_commit")
+if not isinstance(value, str) or len(value) != 40:
+    raise SystemExit("invalid kernel source commit in config lineage")
+print(value)
+' "$LINEAGE")
 mapped_pages=$(python3 -c '
 import json, sys
 manifest = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -21,7 +44,7 @@ value = manifest.get("counts", {}).get("mapped_pages")
 if not isinstance(value, int) or value <= 0:
     raise SystemExit("invalid successor mapped_pages")
 print(value)
-' "$RUNTIME/runtime-image.manifest.json")
+' "$RUNTIME_MANIFEST")
 mkdir -p "$RESULT_DIR"
 set +e
 timeout 120 qemu-system-x86_64 \
@@ -42,6 +65,12 @@ grep -F 'root_publication=NOT_PERFORMED execution_ready=0' \
 	printf 'kernel_sha256=%s\n' "$(sha256sum "$BZIMAGE" | awk '{print $1}')"
 	printf 'initramfs_sha256=%s\n' "$(sha256sum "$INITRAMFS" | awk '{print $1}')"
 	printf 'runtime_sha256=%s\n' "$(sha256sum "$RUNTIME/successor-runtime.bin" | awk '{print $1}')"
+	printf 'runtime_manifest_sha256=%s\n' "$(sha256sum "$RUNTIME_MANIFEST" | awk '{print $1}')"
+	printf 'config_lineage_sha256=%s\n' "$(sha256sum "$LINEAGE" | awk '{print $1}')"
+	printf 'parent_source_commit=%s\n' "$parent_source_commit"
+	printf 'parent_source_tree=%s\n' "$parent_source_tree"
+	printf 'parent_tracked_dirty=%s\n' "$parent_tracked_dirty"
+	printf 'kernel_source_commit=%s\n' "$kernel_source_commit"
 	printf 'qemu_exit=%s\n' "$status"
 	printf 'mapped_pages=%s\n' "$mapped_pages"
 	printf 'cpus=4\nphysical_stage=PASS\nroot_publication=NOT_PERFORMED\nexecution_ready=0\n'
