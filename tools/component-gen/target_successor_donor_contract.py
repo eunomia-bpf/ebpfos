@@ -36,6 +36,9 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("counts", {}).get("native_fallback") != 0 or
             manifest.get("all_idt_vectors_owned") is not True or
             manifest.get("successor_page_tables_instantiated") is not True or
+            manifest.get("compiled_boot_task_mm_state_materialized") is not True or
+            manifest.get("compiled_boot_mm_bound_to_successor_cr3") is not True or
+            manifest.get("per_cpu_current_task_bound_to_successor_state") is not True or
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
@@ -78,6 +81,24 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                                   entries["cpu_descriptor_lineage"]
                                   for value in cpu_roots)):
         fail("successor donor contract lacks four unpublished CPU roots")
+    boot_state = target_source_closure.load_canonical(
+        runtime / "boot-task-mm-state.json")
+    boot_roots = [value for value in roots
+                  if value.get("kind") == "boot-task-single-mm"]
+    if (len(boot_roots) != 1 or
+            boot_roots[0].get("state_identity") != boot_state.get("id") or
+            boot_roots[0].get("task_address") != entries.get("boot_task") or
+            boot_roots[0].get("mm_address") != entries.get("boot_mm") or
+            boot_roots[0].get("stack_address") != entries.get("boot_stack") or
+            boot_roots[0].get("pgd") != entries.get("boot_mm_pgd") or
+            boot_roots[0].get("cr3") != entries.get("cr3") or
+            boot_roots[0].get("published") is not False or
+            boot_roots[0].get("donor_resource") is not False or
+            boot_roots[0].get("native_fallback") != 0 or
+            boot_state.get("published") is not False or
+            boot_state.get("donor_resource") is not False or
+            boot_state.get("native_fallback") != 0):
+        fail("successor donor contract lacks compiled boot task/MM state")
     runtime_image = runtime / "successor-runtime.bin"
     image_digest = source_component.sha256_file(runtime_image)
     digest_bytes = bytes.fromhex(image_digest.removeprefix("sha256:"))
@@ -92,7 +113,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     for name in ("physical_load_base", "virtual_base", "cr3", "idt", "lstar",
                  "cpu_root_entry", "allocator_metadata", "free_page_arena",
                  "free_page_arena_physical", "free_page_bytes", "gdt_limit",
-                 "tss_selector"):
+                 "tss_selector", "boot_task", "boot_mm", "boot_stack",
+                 "boot_mm_pgd"):
         header += f"#define EBPFOS_SUCCESSOR_{name.upper()} 0x{entries[name]:016x}ULL\n"
     header += f"#define EBPFOS_SUCCESSOR_MAPPED_PAGES {manifest['counts']['mapped_pages']}ULL\n"
     header += c_u64_array(
@@ -137,6 +159,8 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "cpus": 4, "percpu_instances": 4, "idt_vectors": 256,
                 "cpu_descriptor_roots":
                     manifest["counts"]["cpu_descriptor_roots"],
+                "boot_task_roots": manifest["counts"]["boot_task_roots"],
+                "boot_mm_roots": manifest["counts"]["boot_mm_roots"],
                 "allocator_pages": manifest["counts"]["allocator_pages"],
                 "unknown": 0, "native_fallback": 0,
             },
@@ -150,6 +174,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "physical_staging_required": True,
             "per_cpu_state_staging_required": True,
             "cpu_descriptor_state_staging_required": True,
+            "boot_task_mm_state_staging_required": True,
             "allocator_state_migration_required": True,
             "root_publication_required": True,
             "publication_ready": False,

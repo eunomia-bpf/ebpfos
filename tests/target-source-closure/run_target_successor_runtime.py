@@ -35,6 +35,9 @@ def main() -> int:
             manifest.get("all_idt_vectors_owned") is not True or
             manifest.get("successor_page_tables_instantiated") is not True or
             manifest.get("successor_cr3_materialized") is not True or
+            manifest.get("compiled_boot_task_mm_state_materialized") is not True or
+            manifest.get("compiled_boot_mm_bound_to_successor_cr3") is not True or
+            manifest.get("per_cpu_current_task_bound_to_successor_state") is not True or
             manifest.get("machine_root_values_materialized") is not True or
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
             manifest.get("per_cpu_typed_arenas_instantiated") is not True or
@@ -51,6 +54,7 @@ def main() -> int:
                  "runtime-entry-points.json", "vector-root-table.ndjson",
                  "compiled-idt-lineage.json", "page-mappings.ndjson",
                  "cpu-descriptor-lineage.json",
+                 "process-layout-lineage.json", "boot-task-mm-state.json",
                  "machine-root-table.ndjson", "verifier-jobs.ndjson",
                  "percpu-instances.ndjson", "runtime-symbols.ndjson",
                  "applied-relocations.ndjson", "allocator-state.json"):
@@ -92,6 +96,10 @@ def main() -> int:
         directory / "allocator-state.json")
     descriptor_lineage = target_source_closure.load_canonical(
         directory / "cpu-descriptor-lineage.json")
+    process_layout_lineage = target_source_closure.load_canonical(
+        directory / "process-layout-lineage.json")
+    boot_state = target_source_closure.load_canonical(
+        directory / "boot-task-mm-state.json")
     base = manifest["inputs"]["virtual_base"]
     idt_offset = authoritative_entries["idt"] - base
     if len(vector_roots) != 256 or idt_offset < 0 or \
@@ -298,6 +306,136 @@ def main() -> int:
                 value["gdt_address"], value["tss_address"],
                 value["gdt_limit"], value["tss_selector"]):
             raise ValueError("successor descriptor root context differs")
+    if (process_layout_lineage.get("source") !=
+            "compiled-tinyconfig-elf-dwarf-anonymous-member-closure" or
+            process_layout_lineage.get("native_fallback") != 0 or
+            process_layout_lineage.get("donor_resource") is not False or
+            process_layout_lineage !=
+            manifest["inputs"]["process_layout_lineage"] or
+            boot_state.get("layout_lineage_id") !=
+            process_layout_lineage.get("id") or
+            boot_state.get("owner") != "successor-compiled-linux-state" or
+            boot_state.get("donor_resource") is not False or
+            boot_state.get("native_fallback") != 0 or
+            boot_state.get("published") is not False or
+            boot_state.get("cpu_count") != 4):
+        raise ValueError("successor compiled process/MM lineage differs")
+    task_members = process_layout_lineage["task_struct"]["members"]
+    mm_pgd = process_layout_lineage["mm_pgd"]
+    if (not {"stack", "mm", "active_mm"}.issubset(task_members) or
+            mm_pgd.get("member") != "pgd" or
+            mm_pgd.get("anonymous_depth", 0) < 1 or
+            mm_pgd.get("offset") >=
+            process_layout_lineage["mm_struct"]["bytes"]):
+        raise ValueError("successor compiled process/MM member layout differs")
+
+    def one_symbol(name: str) -> dict:
+        values = [value for value in runtime_symbols if value["name"] == name]
+        identities = {(value["id"], value["virtual_address"],
+                       value["virtual_offset"], value["bytes"],
+                       value["implementation"]) for value in values}
+        if len(identities) != 1:
+            raise ValueError(f"successor runtime symbol differs: {name}")
+        value = values[0]
+        return value
+
+    init_task = one_symbol("init_task")
+    init_mm = one_symbol("init_mm")
+    init_top_pgt = one_symbol("init_top_pgt")
+    if (init_task["implementation"] != "canonical-bpf" or
+            init_task["bytes"] !=
+            process_layout_lineage["task_struct"]["bytes"] or
+            init_mm["implementation"] != "canonical-bpf" or
+            init_mm["bytes"] < process_layout_lineage["mm_struct"]["bytes"] or
+            init_top_pgt["implementation"] !=
+            "generated-assembly-semantic" or init_top_pgt["bytes"] != 4096 or
+            boot_state["task"]["identity"] != init_task["id"] or
+            boot_state["task"]["address"] != init_task["virtual_address"] or
+            boot_state["mm"]["identity"] != init_mm["id"] or
+            boot_state["mm"]["address"] != init_mm["virtual_address"] or
+            boot_state["mm"]["compiled_initial_pgd"] !=
+            init_top_pgt["virtual_address"] or
+            boot_state["mm"]["compiled_initial_pgd_identity"] !=
+            init_top_pgt["id"] or
+            boot_state["mm"]["successor_pgd"] !=
+            authoritative_entries["page_tables"] or
+            boot_state["mm"]["successor_pgd"] !=
+            authoritative_entries["boot_mm_pgd"] or
+            boot_state["mm"]["cr3"] != authoritative_entries["cr3"] or
+            authoritative_entries["boot_task"] != init_task["virtual_address"] or
+            authoritative_entries["boot_mm"] != init_mm["virtual_address"] or
+            authoritative_entries["boot_stack"] !=
+            boot_state["stack"]["address"] or
+            authoritative_entries["boot_state_identity"] != boot_state["id"] or
+            authoritative_entries["process_layout_lineage"] !=
+            process_layout_lineage["id"]):
+        raise ValueError("successor compiled boot task/MM identities differ")
+
+    def state_u64(address: int) -> int:
+        offset = address - base
+        if offset < 0 or 8 > len(authoritative) - offset:
+            raise ValueError("successor boot state pointer escapes image")
+        return struct.unpack_from("<Q", authoritative, offset)[0]
+
+    if (state_u64(init_task["virtual_address"] +
+                  task_members["stack"]["offset"]) !=
+            boot_state["stack"]["address"] or
+            state_u64(init_task["virtual_address"] +
+                      task_members["mm"]["offset"]) != 0 or
+            state_u64(init_task["virtual_address"] +
+                      task_members["active_mm"]["offset"]) !=
+            init_mm["virtual_address"] or
+            state_u64(init_mm["virtual_address"] + mm_pgd["offset"]) !=
+            authoritative_entries["page_tables"] or
+            boot_state["compiled_task_mm"] != 0 or
+            boot_state["compiled_task_active_mm"] != init_mm["virtual_address"] or
+            boot_state["current_task_addresses"] !=
+            [value["current_task_address"] for value in percpu_instances] or
+            boot_state["current_task_pointers"] !=
+            [init_task["virtual_address"]] * 4 or
+            any(state_u64(address) != init_task["virtual_address"]
+                for address in boot_state["current_task_addresses"])):
+        raise ValueError("successor compiled boot task/MM state bytes differ")
+    resources_by_id = {value["id"]: value for value in resources}
+    if len(resources_by_id) != len(resources):
+        raise ValueError("successor authority resource identity is duplicated")
+    expected_boot_resources = (
+        (boot_state["task"]["resource_identity"], 3,
+         init_task["virtual_address"], init_task["bytes"]),
+        (boot_state["mm"]["resource_identity"], 3,
+         init_mm["virtual_address"], init_mm["bytes"]),
+        (boot_state["stack"]["resource_identity"], 4,
+         boot_state["stack"]["address"], boot_state["stack"]["bytes"]),
+        (boot_state["mm"]["page_table_resource_identity"], 7,
+         authoritative_entries["page_tables"],
+         manifest["counts"]["page_table_pages"] * 4096),
+    )
+    for identity, kind, address, bytes_count in expected_boot_resources:
+        resource = resources_by_id.get(identity)
+        if (resource is None or resource["kind"] != kind or
+                resource["rights"] != 3 or
+                resource["virtual_address"] > address or
+                bytes_count > resource["bytes"] -
+                (address - resource["virtual_address"]) or
+                resource["donor_resource"] is not False):
+            raise ValueError("successor compiled boot state authority differs")
+    boot_roots = [value for value in roots
+                  if value["kind"] == "boot-task-single-mm"]
+    if (len(boot_roots) != 1 or
+            boot_roots[0]["task_identity"] != init_task["id"] or
+            boot_roots[0]["mm_identity"] != init_mm["id"] or
+            boot_roots[0]["stack_identity"] != boot_state["stack"]["identity"] or
+            boot_roots[0]["pgd"] != authoritative_entries["page_tables"] or
+            boot_roots[0]["cr3"] != authoritative_entries["cr3"] or
+            boot_roots[0]["current_task_addresses"] !=
+            boot_state["current_task_addresses"] or
+            boot_roots[0]["layout_lineage_id"] !=
+            process_layout_lineage["id"] or
+            boot_roots[0]["state_identity"] != boot_state["id"] or
+            boot_roots[0]["published"] is not False or
+            boot_roots[0]["donor_resource"] is not False or
+            boot_roots[0]["native_fallback"] != 0):
+        raise ValueError("successor compiled boot task/MM root differs")
     active_ist = sorted({value["bits"] & 7 for value in vector_roots
                          if value["bits"] & 7})
     if (descriptor_lineage.get("source") !=
@@ -339,7 +477,8 @@ def main() -> int:
         if actual != expected:
             raise ValueError("successor generated per-CPU root table differs")
     if ({value["kind"] for value in roots} !=
-            {"cpu-context", "apic-timer-vector", "uart-pio-component"}):
+            {"cpu-context", "boot-task-single-mm", "apic-timer-vector",
+             "uart-pio-component"}):
         raise ValueError("successor machine-root kinds differ")
     if (len(verifier_jobs) != 10 or
             any(value["native_fallback"] != 0 or
@@ -533,6 +672,7 @@ int main(int argc, char **argv)
           "cpu_roots=4 apic_uart_roots=PASS isa_authority_negative=PASS "
           "percpu_instances=4 percpu_lddw=%d percpu_gs_roots=PASS "
           "cpu_descriptor_roots=4 gdt_tss_koperation_identity=PASS "
+          "boot_task_mm_root=PASS current_task_cpus=4 "
           "allocator_pages=%d allocator_ownership=PASS "
           "successor_reverification_jobs=10 successor_reverification_execution=PASS "
           "native_fallback=0" % (len(translated), pages))

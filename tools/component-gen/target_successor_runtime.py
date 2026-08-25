@@ -131,7 +131,7 @@ def parse_dwarf_struct(output: str, name: str) -> dict[str, Any]:
         size_match = re.search(
             r"DW_AT_byte_size\s+\((0x[0-9a-fA-F]+|[0-9]+)\)", block)
         if size_match is None:
-            fail(f"compiled DWARF structure has no size: {name}")
+            continue
         members = {}
         member_order = []
         for member in re.split(
@@ -142,7 +142,7 @@ def parse_dwarf_struct(output: str, name: str) -> dict[str, Any]:
                 r"DW_AT_data_member_location\s+"
                 r"\((0x[0-9a-fA-F]+|[0-9]+)\)", member)
             if member_name is None or location is None:
-                fail(f"compiled DWARF member is incomplete: {name}")
+                continue
             type_match = re.search(r'DW_AT_type\s+\([^\n]*"([^"]+)"\)', member)
             array_match = (re.search(r"\[([0-9]+)\]$", type_match.group(1))
                            if type_match is not None else None)
@@ -177,6 +177,174 @@ def dwarf_struct(vmlinux: pathlib.Path, dwarfdump: pathlib.Path,
     if result.returncode:
         fail(f"failed to read compiled DWARF structure: {name}")
     return parse_dwarf_struct(result.stdout, name)
+
+
+def parse_dwarf_nested_member(output: str, structure_name: str,
+                              member_name: str) -> dict[str, Any]:
+    """Resolve a member through config-specific anonymous C structures.
+
+    Linux uses anonymous aggregate members in structures such as mm_struct.
+    A shallow textual member scan cannot see those fields, so follow the
+    actual DWARF type DIE referenced by each anonymous member and accumulate
+    its data-member displacement.  Raw DIE offsets are deliberately excluded
+    from the result because equivalent definitions in different compilation
+    units have different offsets.
+    """
+    tag_pattern = re.compile(
+        r"^0x([0-9a-fA-F]+):(\s+)(DW_TAG_[A-Za-z0-9_]+|NULL)\s*$")
+    roots: list[dict[str, Any]] = []
+    stack: list[dict[str, Any]] = []
+    current: dict[str, Any] | None = None
+    for line in output.splitlines():
+        tag_match = tag_pattern.match(line)
+        if tag_match is not None:
+            spaces = len(tag_match.group(2))
+            if spaces < 1 or not spaces & 1:
+                fail("compiled DWARF indentation is malformed")
+            depth = (spaces - 1) // 2
+            tag = tag_match.group(3)
+            if tag == "NULL":
+                current = None
+                if depth < len(stack):
+                    stack = stack[:depth]
+                continue
+            node = {
+                "die": int(tag_match.group(1), 16), "tag": tag,
+                "attributes": [], "children": [],
+            }
+            if depth == 0:
+                roots.append(node)
+                stack = [node]
+            else:
+                if depth > len(stack):
+                    fail("compiled DWARF child has no parent")
+                stack = stack[:depth]
+                stack[-1]["children"].append(node)
+                stack.append(node)
+            current = node
+        elif current is not None:
+            current["attributes"].append(line.strip())
+
+    def attribute(node: Mapping[str, Any], name: str) -> str | None:
+        values = [value for value in node["attributes"]
+                  if value.startswith(name + "\t") or
+                  value.startswith(name + " ")]
+        if len(values) > 1:
+            fail(f"compiled DWARF attribute is duplicated: {name}")
+        return values[0] if values else None
+
+    def name_of(node: Mapping[str, Any]) -> str | None:
+        value = attribute(node, "DW_AT_name")
+        match = re.search(r'\("([^"]+)"\)', value or "")
+        return match.group(1) if match is not None else None
+
+    def unsigned_attribute(node: Mapping[str, Any], name: str) -> int | None:
+        value = attribute(node, name)
+        match = re.search(r"\((0x[0-9a-fA-F]+|[0-9]+)\)", value or "")
+        return int(match.group(1), 0) if match is not None else None
+
+    def type_die(node: Mapping[str, Any]) -> int | None:
+        value = attribute(node, "DW_AT_type")
+        match = re.search(r"\(0x([0-9a-fA-F]+)", value or "")
+        return int(match.group(1), 16) if match is not None else None
+
+    layouts = []
+    for root in roots:
+        if (root["tag"] != "DW_TAG_structure_type" or
+                name_of(root) != structure_name):
+            continue
+        structure_bytes = unsigned_attribute(root, "DW_AT_byte_size")
+        if structure_bytes is None:
+            continue
+        local_nodes: dict[int, dict[str, Any]] = {}
+
+        def index(node: dict[str, Any]) -> None:
+            previous = local_nodes.setdefault(node["die"], node)
+            if previous is not node:
+                fail("compiled DWARF DIE is duplicated in one structure")
+            for child in node["children"]:
+                index(child)
+
+        index(root)
+
+        def resolve_container(die: int, seen: set[int]) \
+                -> Mapping[str, Any] | None:
+            if die in seen:
+                fail("compiled DWARF anonymous type cycle is invalid")
+            node = local_nodes.get(die)
+            if node is None:
+                return None
+            if node["tag"] in {"DW_TAG_structure_type", "DW_TAG_union_type"}:
+                return node
+            next_die = type_die(node)
+            if next_die is None:
+                return None
+            return resolve_container(next_die, {*seen, die})
+
+        found = []
+
+        def visit(container: Mapping[str, Any], base: int,
+                  anonymous_offsets: list[int], seen: set[int]) -> None:
+            if container["die"] in seen:
+                fail("compiled DWARF anonymous aggregate cycle is invalid")
+            next_seen = {*seen, container["die"]}
+            for child in container["children"]:
+                if child["tag"] != "DW_TAG_member":
+                    continue
+                location = unsigned_attribute(
+                    child, "DW_AT_data_member_location")
+                if location is None:
+                    continue
+                child_name = name_of(child)
+                if child_name == member_name:
+                    found.append({
+                        "offset": base + location,
+                        "anonymous_offsets": [*anonymous_offsets],
+                        "anonymous_depth": len(anonymous_offsets),
+                    })
+                elif child_name is None:
+                    child_type = type_die(child)
+                    nested = (resolve_container(child_type, set())
+                              if child_type is not None else None)
+                    if nested is not None:
+                        visit(nested, base + location,
+                              [*anonymous_offsets, location], next_seen)
+
+        visit(root, 0, [], set())
+        if len(found) > 1:
+            fail(f"compiled DWARF nested member is ambiguous: "
+                 f"{structure_name}.{member_name}")
+        if found:
+            value = found[0]
+            if value["offset"] >= structure_bytes:
+                fail(f"compiled DWARF nested member escapes structure: "
+                     f"{structure_name}.{member_name}")
+            layouts.append({
+                "structure": structure_name, "structure_bytes": structure_bytes,
+                "member": member_name, **value,
+            })
+    if not layouts:
+        fail(f"compiled DWARF nested member is absent: "
+             f"{structure_name}.{member_name}")
+    canonical = {json.dumps(value, sort_keys=True) for value in layouts}
+    if len(canonical) != 1:
+        fail(f"compiled DWARF nested member layouts disagree: "
+             f"{structure_name}.{member_name}")
+    return layouts[0]
+
+
+def dwarf_nested_member(vmlinux: pathlib.Path, dwarfdump: pathlib.Path,
+                        structure_name: str, member_name: str) -> dict[str, Any]:
+    result = subprocess.run([
+        str(dwarfdump), "--name=" + structure_name, "--show-children",
+        "--recurse-depth=8", str(vmlinux),
+    ], check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+       text=True, timeout=120)
+    if result.returncode:
+        fail(f"failed to read compiled DWARF nested member: "
+             f"{structure_name}.{member_name}")
+    return parse_dwarf_nested_member(
+        result.stdout, structure_name, member_name)
 
 
 def descriptor_portal(portals: Sequence[Mapping[str, Any]],
@@ -765,6 +933,28 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     x86_tss_layout = dwarf_struct(vmlinux, dwarfdump, "x86_hw_tss")
     exception_stack_layout = dwarf_struct(
         vmlinux, dwarfdump, "exception_stacks")
+    task_struct_layout = dwarf_struct(vmlinux, dwarfdump, "task_struct")
+    mm_struct_layout = dwarf_struct(vmlinux, dwarfdump, "mm_struct")
+    mm_pgd_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "mm_struct", "pgd")
+    required_task_members = {"stack", "mm", "active_mm"}
+    if (not required_task_members.issubset(task_struct_layout["members"]) or
+            mm_pgd_layout["structure_bytes"] != mm_struct_layout["bytes"]):
+        fail("compiled boot task/MM DWARF layout is incomplete")
+    process_layout_lineage = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-process-layout-lineage-v1",
+            source_component.sha256_file(vmlinux),
+            source_component.sha256_file(dwarfdump),
+            task_struct_layout, mm_struct_layout, mm_pgd_layout),
+        "vmlinux_sha256": source_component.sha256_file(vmlinux),
+        "dwarfdump_sha256": source_component.sha256_file(dwarfdump),
+        "task_struct": task_struct_layout,
+        "mm_struct": mm_struct_layout,
+        "mm_pgd": mm_pgd_layout,
+        "source": "compiled-tinyconfig-elf-dwarf-anonymous-member-closure",
+        "donor_resource": False, "native_fallback": 0,
+    }
     ltr_portal = descriptor_portal(portal_table, "ltr ${0:w}")
     lgdt_portal = descriptor_portal(portal_table, "lgdt $0")
     ltr_arguments = ltr_portal["semantic_descriptor"].get("arguments", [])
@@ -1659,6 +1849,142 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         page_table_pages * PAGE_BYTES, permission_overrides)
     buffer[page_table_offset:page_table_offset + len(page_table_raw)] = \
         page_table_raw
+
+    # Bind the actual compiled Linux boot task/MM state to the generated
+    # successor address space.  These are not parallel test structs: their
+    # offsets come from this vmlinux's DWARF and their initial pointer values
+    # come from the fully relocated canonical state image.
+    init_task = runtime_symbol("init_task")
+    init_mm = runtime_symbol("init_mm")
+    init_top_pgt = runtime_symbol("init_top_pgt", PAGE_BYTES)
+    if (init_task["implementation"] != "canonical-bpf" or
+            init_task["bytes"] != task_struct_layout["bytes"] or
+            init_mm["implementation"] != "canonical-bpf" or
+            init_mm["bytes"] < mm_struct_layout["bytes"] or
+            init_top_pgt["implementation"] !=
+            "generated-assembly-semantic"):
+        fail("compiled boot task/MM symbols are not successor-owned state")
+    init_stack_instances = [
+        value for value in linker_instances
+        if value.get("symbol") == "init_stack" and
+        value.get("resolution", {}).get("kind") ==
+        "successor-typed-resource-boundary"]
+    if len(init_stack_instances) != 1:
+        fail("compiled init_stack typed resource boundary is ambiguous")
+    init_stack_instance = init_stack_instances[0]
+    init_stack_address = linker_by_id.get(init_stack_instance["id"])
+    if init_stack_address is None:
+        fail("compiled init_stack typed resource has no successor address")
+
+    def state_pointer(symbol: Mapping[str, Any], member_offset: int,
+                      what: str) -> int:
+        offset = symbol["virtual_offset"] + member_offset
+        if offset < 0 or 8 > len(buffer) - offset:
+            fail(f"{what} escapes compiled successor state")
+        return int.from_bytes(buffer[offset:offset + 8], "little")
+
+    stack_pointer = state_pointer(
+        init_task, task_struct_layout["members"]["stack"]["offset"],
+        "compiled init_task.stack")
+    task_mm_pointer = state_pointer(
+        init_task, task_struct_layout["members"]["mm"]["offset"],
+        "compiled init_task.mm")
+    active_mm_pointer = state_pointer(
+        init_task, task_struct_layout["members"]["active_mm"]["offset"],
+        "compiled init_task.active_mm")
+    initial_pgd_pointer = state_pointer(
+        init_mm, mm_pgd_layout["offset"], "compiled init_mm.pgd")
+    current_task_pointers = [
+        state_pointer(
+            {"virtual_offset": value["current_task_address"] - virtual_base},
+            0, f"compiled CPU {value['cpu']} current_task")
+        for value in percpu_instances]
+    if (stack_pointer != init_stack_address or task_mm_pointer != 0 or
+            active_mm_pointer != init_mm["virtual_address"] or
+            initial_pgd_pointer != init_top_pgt["virtual_address"] or
+            current_task_pointers !=
+            [init_task["virtual_address"]] * args.cpu_count):
+        fail("compiled boot task/MM relocation state differs from Linux ABI")
+
+    def owning_resource(address: int, bytes_count: int, kind: int) \
+            -> Mapping[str, Any]:
+        values = [
+            value for value in authority_resources
+            if value["kind"] == kind and value["rights"] == 3 and
+            value["virtual_address"] <= address and
+            bytes_count <= value["bytes"] -
+            (address - value["virtual_address"])]
+        if len(values) != 1:
+            fail("compiled boot state lacks exact successor typed ownership")
+        return values[0]
+
+    task_resource = owning_resource(
+        init_task["virtual_address"], init_task["bytes"], 3)
+    mm_resource = owning_resource(
+        init_mm["virtual_address"], init_mm["bytes"], 3)
+    stack_resources = [
+        value for value in authority_resources
+        if value["kind"] == 4 and value["rights"] == 3 and
+        value["virtual_address"] == init_stack_address]
+    if len(stack_resources) != 1:
+        fail("compiled init_stack lacks one successor stack resource")
+    stack_resource = stack_resources[0]
+    page_table_resource = owning_resource(
+        virtual_base + page_table_offset, page_table_pages * PAGE_BYTES, 7)
+    successor_pgd_pointer = virtual_base + page_table_offset
+    write_unsigned(
+        buffer, init_mm["virtual_offset"] + mm_pgd_layout["offset"],
+        successor_pgd_pointer, 8,
+        "successor-generated init_mm.pgd root")
+    if state_pointer(init_mm, mm_pgd_layout["offset"],
+                     "successor init_mm.pgd") != successor_pgd_pointer:
+        fail("successor init_mm page-table binding was not materialized")
+    boot_state = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-boot-task-mm-state-v1",
+            process_layout_lineage["id"], init_task["id"], init_mm["id"],
+            init_stack_instance["id"], init_top_pgt["id"],
+            successor_pgd_pointer, successor_cr3,
+            *current_task_pointers),
+        "layout_lineage_id": process_layout_lineage["id"],
+        "task": {
+            "symbol": "init_task", "identity": init_task["id"],
+            "address": init_task["virtual_address"],
+            "bytes": init_task["bytes"],
+            "implementation": init_task["implementation"],
+            "resource_identity": task_resource["id"],
+        },
+        "mm": {
+            "symbol": "init_mm", "identity": init_mm["id"],
+            "address": init_mm["virtual_address"],
+            "symbol_bytes": init_mm["bytes"],
+            "type_bytes": mm_struct_layout["bytes"],
+            "implementation": init_mm["implementation"],
+            "resource_identity": mm_resource["id"],
+            "pgd_member_offset": mm_pgd_layout["offset"],
+            "compiled_initial_pgd": initial_pgd_pointer,
+            "compiled_initial_pgd_identity": init_top_pgt["id"],
+            "successor_pgd": successor_pgd_pointer,
+            "cr3": successor_cr3,
+            "page_table_resource_identity": page_table_resource["id"],
+        },
+        "stack": {
+            "symbol": "init_stack",
+            "identity": init_stack_instance["id"],
+            "address": init_stack_address,
+            "bytes": stack_resource["bytes"],
+            "resource_identity": stack_resource["id"],
+        },
+        "compiled_task_mm": task_mm_pointer,
+        "compiled_task_active_mm": active_mm_pointer,
+        "current_task_addresses": [
+            value["current_task_address"] for value in percpu_instances],
+        "current_task_pointers": current_task_pointers,
+        "cpu_count": args.cpu_count,
+        "owner": "successor-compiled-linux-state",
+        "donor_resource": False, "native_fallback": 0,
+        "published": False,
+    }
     if physical_base + len(buffer) >= 1 << 52:
         fail("successor physical image exceeds x86_64 physical address bounds")
     if len(buffer) > args.physical_reservation_bytes:
@@ -1702,6 +2028,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             source_component.canonical(idt_lineage))
         (stage / "cpu-descriptor-lineage.json").write_bytes(
             source_component.canonical(descriptor_lineage))
+        (stage / "process-layout-lineage.json").write_bytes(
+            source_component.canonical(process_layout_lineage))
+        (stage / "boot-task-mm-state.json").write_bytes(
+            source_component.canonical(boot_state))
         (stage / "page-mappings.ndjson").write_bytes(b"".join(
             source_component.canonical(value) for value in page_mappings))
         (stage / "verifier-jobs.ndjson").write_bytes(b"".join(
@@ -1764,6 +2094,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "free_page_arena": virtual_base + allocator_arena_offset,
             "free_page_arena_physical": physical_base + allocator_arena_offset,
             "free_page_bytes": args.free_page_bytes,
+            "boot_task": boot_state["task"]["address"],
+            "boot_mm": boot_state["mm"]["address"],
+            "boot_stack": boot_state["stack"]["address"],
+            "boot_mm_pgd": boot_state["mm"]["successor_pgd"],
+            "boot_state_identity": boot_state["id"],
+            "process_layout_lineage": process_layout_lineage["id"],
             "cpu_stack_tops": [
                 virtual_base + cpu_stacks_offset +
                 (index + 1) * args.cpu_stack_bytes
@@ -1811,6 +2147,29 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "native_fallback": 0,
                 "successor_reverification_jobs": len(verifier_jobs),
             })
+        machine_roots.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-boot-task-mm-root-v1",
+                boot_state["id"], boot_state["task"]["identity"],
+                boot_state["mm"]["identity"],
+                boot_state["stack"]["identity"], successor_cr3),
+            "kind": "boot-task-single-mm",
+            "task_address": boot_state["task"]["address"],
+            "task_identity": boot_state["task"]["identity"],
+            "mm_address": boot_state["mm"]["address"],
+            "mm_identity": boot_state["mm"]["identity"],
+            "stack_address": boot_state["stack"]["address"],
+            "stack_identity": boot_state["stack"]["identity"],
+            "pgd": boot_state["mm"]["successor_pgd"],
+            "cr3": successor_cr3,
+            "current_task_addresses": boot_state["current_task_addresses"],
+            "layout_lineage_id": process_layout_lineage["id"],
+            "state_identity": boot_state["id"],
+            "implementation":
+                "canonical-bpf-state-bound-to-generated-page-tables",
+            "published": False, "donor_resource": False,
+            "native_fallback": 0,
+        })
         timer_roots = [value for value in vector_roots
                        if value["target_name"] ==
                        "asm_sysvec_apic_timer_interrupt"]
@@ -1852,6 +2211,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 ("vector-root-table.ndjson", len(vector_roots)),
                 ("compiled-idt-lineage.json", None),
                 ("cpu-descriptor-lineage.json", None),
+                ("process-layout-lineage.json", None),
+                ("boot-task-mm-state.json", None),
                 ("page-mappings.ndjson", len(page_mappings)),
                 ("verifier-jobs.ndjson", len(verifier_jobs)),
                 ("applied-relocations.ndjson", len(relocation_certificates)),
@@ -1882,6 +2243,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "executor_manifest_sha256": executor_sha,
                 "compiled_idt_lineage": idt_lineage,
                 "cpu_descriptor_lineage": descriptor_lineage,
+                "process_layout_lineage": process_layout_lineage,
                 "virtual_base": virtual_base,
                 "physical_base": physical_base,
                 "runtime_authority_profile":
@@ -1911,6 +2273,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "percpu_internal_pointer_fixups":
                     len(internal_percpu_fixups) * (args.cpu_count - 1),
                 "cpu_descriptor_roots": len(percpu_instances),
+                "boot_task_roots": 1,
+                "boot_mm_roots": 1,
                 "active_ist_roots": len(active_ist),
                 "allocator_pages": allocator_state["pages"],
                 "allocator_free_pages": allocator_state["free_pages"],
@@ -1937,6 +2301,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "all_idt_vectors_owned": True,
             "successor_page_tables_instantiated": True,
             "successor_cr3_materialized": True,
+            "compiled_boot_task_mm_state_materialized": True,
+            "compiled_boot_mm_bound_to_successor_cr3": True,
+            "per_cpu_current_task_bound_to_successor_state": True,
             "machine_root_values_materialized": True,
             "per_cpu_successor_reverification_materialized": True,
             "per_cpu_typed_arenas_instantiated": True,
@@ -1954,6 +2321,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "relocations": "all closure and executor relocations are materialized at successor addresses",
                 "publication": "CPU roots and page tables are not yet switched",
                 "allocator": "typed free pages are successor-owned; compiled Linux allocator dynamic state migration remains required",
+                "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; application task/VMA state migration and root publication remain required",
                 "native_fallback": "forbidden",
             },
         }

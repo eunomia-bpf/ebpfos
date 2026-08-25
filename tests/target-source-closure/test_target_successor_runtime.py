@@ -104,6 +104,31 @@ def main() -> int:
 ''', "x86_hw_tss")
     assert dwarf["bytes"] == 104
     assert dwarf["members"]["ist"] == {"offset": 36, "array_count": 7}
+    nested = RUNTIME.parse_dwarf_nested_member('''
+0x00000010: DW_TAG_structure_type
+              DW_AT_name ("mm_struct")
+              DW_AT_byte_size (0x480)
+0x00000011:   DW_TAG_member
+                DW_AT_type (0x00000012 "mm_struct::structure ")
+                DW_AT_data_member_location (0x00)
+0x00000012:   DW_TAG_structure_type
+                DW_AT_byte_size (0x480)
+0x00000013:     DW_TAG_member
+                  DW_AT_name ("task_size")
+                  DW_AT_data_member_location (0x60)
+0x00000014:     DW_TAG_member
+                  DW_AT_name ("pgd")
+                  DW_AT_type (0x00000015 "pgd_t *")
+                  DW_AT_data_member_location (0x68)
+0x00000016:     NULL
+0x00000017:   NULL
+0x00000018: NULL
+''', "mm_struct", "pgd")
+    assert nested == {
+        "structure": "mm_struct", "structure_bytes": 0x480,
+        "member": "pgd", "offset": 0x68,
+        "anonymous_offsets": [0], "anonymous_depth": 1,
+    }
     descriptor = RUNTIME.encode_tss_descriptor(0xffffffff90123000, 103)
     assert len(descriptor) == 16
     assert descriptor[5] == 0x89
@@ -136,7 +161,8 @@ def main() -> int:
     else:
         raise AssertionError("overflowing PC32 relocation was admitted")
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
-          "compiled_idt_primitives=PASS cr3_page_tables=PASS "
+          "compiled_idt_primitives=PASS dwarf_nested_layout=PASS "
+          "cr3_page_tables=PASS "
           "wx_resources=PASS native_fallback=0")
     return 0
 
