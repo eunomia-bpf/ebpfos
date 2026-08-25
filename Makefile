@@ -27,7 +27,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -101,6 +101,8 @@ target-tiny-runtime-kvm: target-tiny-runtime-image
 	@TARGET_TINY_EXPECT_RUNTIME_ROOT=1 ./scripts/run-target-tiny-qemu.sh \
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)" \
 		"$(TARGET_TINY_RESULT)"
+
+kvm-test: target-tiny-runtime-kvm
 
 koperation-check:
 	@python3 kernel/scripts/ebpfos-koperation-gen-test.py \

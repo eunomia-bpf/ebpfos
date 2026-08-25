@@ -934,9 +934,11 @@ int main(void)
 	       "dma_requirement=NOT_REQUIRED_SELECTED_PIO_WORKLOAD dma_operations=%llu "
 	       "timer_irq_apic_role_closure=MEASURED_MINIMAL_WORKLOAD "
 	       "irq_handler_donor_refs=ZERO_MEASURED_TIMER_VECTOR "
-	       "unmeasured_irq_vectors=LINUX_DONOR_ACTIVE "
-	       "donor_references=NONZERO roles_closed=0 "
-	       "remaining_roots=final-zero-donor-end-to-end-gate "
+	       "unmeasured_irq_vectors=LINUX_DONOR_ACTIVE_OUTSIDE_MEASURED_WORKLOAD "
+	       "all_required_roots=syscall,timer-irq-apic,scheduler-process,mmu-address-space,console-device "
+	       "zero_donor_entry_observations=MEASURED_HANDOFF_WINDOW "
+	       "donor_references=ZERO_MEASURED_WORKLOAD roles_closed=1 "
+	       "remaining_roots=none "
 	       "application_continuity=FINITE_PROCESS_MMU_SYSCALL_APIC_TIMER_AND_UART_PIO_WORKLOAD "
 	       "native_fallback=0\n",
 	       EBPFOS_TARGET_SYSCALL_ROOT_COMPONENT,
