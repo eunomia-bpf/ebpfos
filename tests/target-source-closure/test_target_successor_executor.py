@@ -135,6 +135,11 @@ int main(void)
     ctx.percpu_template_start = 0x6000;
     ctx.percpu_instance_start = 0xd000; ctx.percpu_bytes = 8;
     ctx.percpu_delta = 0x7000;
+    ctx.fault_address = 0xdead; ctx.fault_bytes = 0xbeef;
+    ctx.fuel = 1;
+    if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
+            OUT_OF_FUEL || ctx.fault_pc != 0x1000 || ctx.fault_address ||
+        ctx.fault_bytes) return 32;
     if (load(&ctx, 0x4000, 0, &cached_value, 8) ||
         ctx.load_resource_cache[data_resource_cache_slot(0x4000)] != 2)
         return 26;
@@ -353,6 +358,10 @@ def main() -> int:
     assert "if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;" in source
     assert "ctx->fuel = saved_fuel;" in source
     assert "ctx->fault_pc = pc;" in source
+    loop_start = source.index("while (ctx->fuel--)")
+    loop_end = source.index("status = OUT_OF_FUEL;", loop_start)
+    assert "ctx->fault_pc = pc;\n        ctx->fault_address" not in \
+           source[loop_start:loop_end]
     assert "ctx->fault_address = address;" in source
     assert "ctx->native_entry_portal = index;" in source
     assert "__ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status" in source

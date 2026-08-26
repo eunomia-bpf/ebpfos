@@ -443,7 +443,7 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
         0x07: "r[dst] += (u64)(s64)imm; pc += 8;",
         0x0F: "r[dst] += r[src]; pc += 8;",
         0x15: "pc = r[dst] == (u64)(s64)imm ? branch(pc, off) : pc + 8;",
-        0x18: "if (fetch(ctx, pc + 8, next)) return BAD_EXEC; value = (u32)imm | ((u64)get32(next + 4) << 32); if (src == PERCPU_LDDW_SRC) { if (percpu_lddw(ctx, value, &value)) FAIL(BAD_MEMORY); } else if (src != 0) FAIL(BAD_OPCODE); r[dst] = value; pc += 16;",
+        0x18: "if (fetch(ctx, pc + 8, next)) { ctx->fault_address = pc + 8; ctx->fault_bytes = 8; FAIL(BAD_EXEC); } value = (u32)imm | ((u64)get32(next + 4) << 32); if (src == PERCPU_LDDW_SRC) { if (percpu_lddw(ctx, value, &value)) FAIL(BAD_MEMORY); } else if (src != 0) FAIL(BAD_OPCODE); r[dst] = value; pc += 16;",
         0x1D: "pc = r[dst] == r[src] ? branch(pc, off) : pc + 8;",
         0x1F: "r[dst] -= r[src]; pc += 8;",
         0x25: "pc = r[dst] > (u64)(s64)imm ? branch(pc, off) : pc + 8;",
@@ -1271,11 +1271,11 @@ static __attribute__((noinline)) int invoke_portal_slow(
             (portal->semantic_target1 != 1 && portal->semantic_target1 != 2 &&
              portal->semantic_target1 != 4 && portal->semantic_target1 != 8))
             return BAD_PORTAL;
-        ctx->fault_address = r[1];
-        ctx->fault_bytes = portal->semantic_target1;
-        if (percpu_gs_address(ctx, r[1], portal->semantic_target1, &address))
+        if (percpu_gs_address(ctx, r[1], portal->semantic_target1, &address)) {{
+            ctx->fault_address = r[1];
+            ctx->fault_bytes = portal->semantic_target1;
             return BAD_MEMORY;
-        ctx->fault_address = address;
+        }}
         if (ctx->fuel <= __ebpfos_successor_component_probe_fuel) {{
             /* The bounded probe's provenance counters intentionally measure
              * canonical BPF state accesses, not its two GS KOperations. */
@@ -1283,8 +1283,11 @@ static __attribute__((noinline)) int invoke_portal_slow(
                                     RIGHT_R, RESOURCE_ANY);
             if (!percpu_source ||
                 read_scalar(percpu_source,
-                            (u32)portal->semantic_target1, &r[0]))
+                            (u32)portal->semantic_target1, &r[0])) {{
+                ctx->fault_address = address;
+                ctx->fault_bytes = portal->semantic_target1;
                 return BAD_MEMORY;
+            }}
         }} else if (load(ctx, address, 0, &r[0],
                          (u32)portal->semantic_target1)) {{
             return BAD_MEMORY;
@@ -1294,11 +1297,11 @@ static __attribute__((noinline)) int invoke_portal_slow(
             (portal->semantic_target1 != 1 && portal->semantic_target1 != 2 &&
              portal->semantic_target1 != 4 && portal->semantic_target1 != 8))
             return BAD_PORTAL;
-        ctx->fault_address = r[1];
-        ctx->fault_bytes = portal->semantic_target1;
-        if (percpu_gs_address(ctx, r[1], portal->semantic_target1, &address))
+        if (percpu_gs_address(ctx, r[1], portal->semantic_target1, &address)) {{
+            ctx->fault_address = r[1];
+            ctx->fault_bytes = portal->semantic_target1;
             return BAD_MEMORY;
-        ctx->fault_address = address;
+        }}
         if (store(ctx, address, 0, r[2], (u32)portal->semantic_target1))
             return BAD_MEMORY;
         r[0] = 0;
@@ -1335,10 +1338,11 @@ static __attribute__((noinline)) int invoke_portal_slow(
             r[5] > ctx->stack_virtual_start + ctx->stack_bytes ||
             (r[5] & 7))
             return BAD_PORTAL;
-        ctx->fault_address = r[1];
-        ctx->fault_bytes = 32;
-        if (!resolve(ctx, r[1], 32, RIGHT_R | RIGHT_W, RESOURCE_STACK))
+        if (!resolve(ctx, r[1], 32, RIGHT_R | RIGHT_W, RESOURCE_STACK)) {{
+            ctx->fault_address = r[1];
+            ctx->fault_bytes = 32;
             return BAD_MEMORY;
+        }}
         copy_count = r[2];
         copy_destination = r[3];
         copy_source = r[4];
@@ -1718,8 +1722,6 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
         short off;
         int imm;
         ctx->fault_pc = pc;
-        ctx->fault_address = 0;
-        ctx->fault_bytes = 0;
         if (!fetch_host_start || pc < fetch_virtual_start ||
             pc > fetch_virtual_end - 8) {{
             struct ebpfos_successor_resource *fetch_resource;
@@ -1733,6 +1735,8 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
             if (fetch_resource->bytes < 8 ||
                 fetch_resource->virtual_start + fetch_resource->bytes <
                     fetch_resource->virtual_start) {{
+                ctx->fault_address = 0;
+                ctx->fault_bytes = 0;
                 status = BAD_EXEC;
                 goto done;
             }}
@@ -1759,6 +1763,10 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
     }}
     status = OUT_OF_FUEL;
 done:
+    if (status != BAD_MEMORY && status != BAD_EXEC) {{
+        ctx->fault_address = 0;
+        ctx->fault_bytes = 0;
+    }}
     if (machine && status == OUT_OF_FUEL) {{
         for (i = 0; i != 11; ++i) machine->registers[i] = r[i];
         machine->pc = pc;
