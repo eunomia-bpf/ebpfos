@@ -83,6 +83,7 @@ int main(void)
     u64 copied_regs[11] = {{0}};
     u64 accelerated_pc;
     u64 copied_pc;
+    u64 cached_value;
     u64 *irq_frame = (u64 *)(unsigned long)(stack + 0x700);
     u64 native = (u64)(unsigned long)&native_add;
     resources[0] = (struct ebpfos_successor_resource){{
@@ -130,6 +131,21 @@ int main(void)
     ctx.percpu_template_start = 0x6000;
     ctx.percpu_instance_start = 0xd000; ctx.percpu_bytes = 8;
     ctx.percpu_delta = 0x7000;
+    if (load(&ctx, 0x4000, 0, &cached_value, 8) ||
+        ctx.load_resource_cache[data_resource_cache_slot(0x4000)] != 2 ||
+        load(&ctx, 0xd000, 0, &cached_value, 8) || cached_value != 77 ||
+        ctx.load_resource_cache[data_resource_cache_slot(0xd000)] != 4)
+        return 26;
+    resources[4].rights = RIGHT_W;
+    if (load(&ctx, 0xd000, 0, &cached_value, 8) != BAD_MEMORY) return 27;
+    resources[4].rights = RIGHT_R | RIGHT_W;
+    if (store(&ctx, 0xd000, 0, 88, 8) || percpu_value != 88 ||
+        ctx.store_resource_cache[data_resource_cache_slot(0xd000)] != 4)
+        return 28;
+    resources[4].rights = RIGHT_R;
+    if (store(&ctx, 0xd000, 0, 77, 8) != BAD_MEMORY) return 29;
+    resources[4].rights = RIGHT_R | RIGHT_W;
+    percpu_value = 77;
     for (u32 clear_index = 0; clear_index != 4096; ++clear_index)
         stack[0x1000 + clear_index] = 0xa5;
     irq_regs[1] = 0x4700; irq_regs[2] = 0; irq_regs[3] = 4096;

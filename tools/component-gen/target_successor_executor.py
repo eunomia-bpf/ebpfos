@@ -555,6 +555,7 @@ struct ebpfos_successor_resource {{
     0x{memset_accelerator_identity_low:016x}ULL
 #define MEMCPY_ACCELERATOR_IDENTITY_LOW \
     0x{memcpy_accelerator_identity_low:016x}ULL
+#define DATA_RESOURCE_CACHE_ENTRIES 4
 
 struct ebpfos_successor_portal {{
     u64 target;
@@ -625,6 +626,8 @@ struct ebpfos_successor_context {{
     u64 native_entry_portal;
     u64 fetch_resource_index;
     u64 stack_resource_index;
+    u64 load_resource_cache[DATA_RESOURCE_CACHE_ENTRIES];
+    u64 store_resource_cache[DATA_RESOURCE_CACHE_ENTRIES];
     struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
 }};
 
@@ -968,15 +971,24 @@ static __attribute__((always_inline)) inline int fetch(
     return OK;
 }}
 
+static __attribute__((always_inline)) inline u32 data_resource_cache_slot(
+        u64 address)
+{{
+    return (u32)(((address >> 6) ^ (address >> 12)) &
+                 (DATA_RESOURCE_CACHE_ENTRIES - 1));
+}}
+
 static int load(struct ebpfos_successor_context *ctx, u64 base, short offset,
                 u64 *value, u32 bytes)
 {{
     u64 address = base + (s64)offset;
     u64 resource_index;
+    u32 cache_slot;
     u8 *source;
     if (((s64)offset < 0 && address > base) ||
         ((s64)offset >= 0 && address < base)) return BAD_MEMORY;
-    resource_index = ctx->last_load_resource_index;
+    cache_slot = data_resource_cache_slot(address);
+    resource_index = ctx->load_resource_cache[cache_slot];
     source = resolve_cached(ctx, address, bytes, RIGHT_R, RESOURCE_ANY,
                             &resource_index);
     if (!source) {{
@@ -984,6 +996,7 @@ static int load(struct ebpfos_successor_context *ctx, u64 base, short offset,
         ctx->fault_bytes = bytes;
         return BAD_MEMORY;
     }}
+    ctx->load_resource_cache[cache_slot] = resource_index;
     if (read_scalar(source, bytes, value)) return BAD_MEMORY;
     /* This index is executor cache state, not diagnostic provenance.  Keep it
      * hot for the runtime path even when successful-access diagnostics are
@@ -1006,10 +1019,12 @@ static int store(struct ebpfos_successor_context *ctx, u64 base, short offset,
 {{
     u64 address = base + (s64)offset;
     u64 resource_index, before = 0, after = 0;
+    u32 cache_slot;
     u8 *destination;
     if (((s64)offset < 0 && address > base) ||
         ((s64)offset >= 0 && address < base)) return BAD_MEMORY;
-    resource_index = ctx->last_store_resource_index;
+    cache_slot = data_resource_cache_slot(address);
+    resource_index = ctx->store_resource_cache[cache_slot];
     destination = resolve_cached(ctx, address, bytes, RIGHT_W, RESOURCE_ANY,
                                  &resource_index);
     if (!destination) {{
@@ -1017,6 +1032,7 @@ static int store(struct ebpfos_successor_context *ctx, u64 base, short offset,
         ctx->fault_bytes = bytes;
         return BAD_MEMORY;
     }}
+    ctx->store_resource_cache[cache_slot] = resource_index;
     /* As with loads, resource selection is live executor cache state. */
     ctx->last_store_resource_index = resource_index;
     if (ctx->fuel <= __ebpfos_successor_component_probe_fuel) {{
