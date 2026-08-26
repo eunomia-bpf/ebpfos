@@ -392,6 +392,13 @@ def main() -> int:
     assert "accelerate_portal_trampoline(ctx, r, target, pc)" in source
     assert "static __attribute__((noinline)) int invoke_portal_slow(" in source
     assert "return invoke_portal_slow(ctx, r, index);" in source
+    slow_start = source.index("static __attribute__((noinline)) int "
+                              "invoke_portal_slow(")
+    invoke_start = source.index("static int invoke_portal(", slow_start)
+    assert "PORTAL_ABI_DYNAMIC_GS_LOAD64" not in \
+           source[slow_start:invoke_start]
+    assert "portal->abi == PORTAL_ABI_DYNAMIC_GS_LOAD64 ||" in \
+           source[invoke_start:]
     assert "ctx->fuel > __ebpfos_successor_component_probe_fuel" in source
     assert "encoding[0] != 0x85" in source
     assert "encoding[8] != 0x95" in source
