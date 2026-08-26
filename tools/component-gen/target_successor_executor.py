@@ -555,7 +555,7 @@ struct ebpfos_successor_resource {{
     0x{memset_accelerator_identity_low:016x}ULL
 #define MEMCPY_ACCELERATOR_IDENTITY_LOW \
     0x{memcpy_accelerator_identity_low:016x}ULL
-#define DATA_RESOURCE_CACHE_ENTRIES 4
+#define DATA_RESOURCE_CACHE_ENTRIES 16
 
 struct ebpfos_successor_portal {{
     u64 target;
