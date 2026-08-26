@@ -284,6 +284,7 @@ def main() -> int:
     assert "RIGHT_R | RIGHT_X" in source
     assert "RESOURCE_BPF_CODE,\n                         " \
            "&ctx->fetch_resource_index" in source
+    assert "RESOURCE_STACK,\n        &ctx->stack_resource_index" in source
     assert "source == 15" in source
     assert "source != 1" in source
     assert "PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE" in source

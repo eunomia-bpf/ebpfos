@@ -3086,7 +3086,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-verifier-jobs",
         bytes(binary_verifier_jobs), "r", "successor-verifier-state")
 
-    context_header_bytes = 296
+    context_header_bytes = 304
     context_bytes = (context_header_bytes +
                      executor["inputs"]["max_call_depth"] * 48)
     context_offset = append_segment(
@@ -4151,7 +4151,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         context_address = virtual_base + context_offset + slot * context_bytes
         stack_address = virtual_base + executor_stack_offset + slot * stack_bytes
         context_header = struct.pack(
-            "<9Q2I27Q",
+            "<9Q2I28Q",
             virtual_base + resource_table_offset,
             virtual_base + portal_table_offset,
             resource_count, len(portal_table), 1, authority_tag,
@@ -4162,7 +4162,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             percpu_instances[cpu]["gdt_address"],
             percpu_instances[cpu]["tss_address"], gdt_limit, tss_selector,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0)
+            0, 0, 0, 0, 0, 0)
         if len(context_header) != context_header_bytes:
             fail("successor executor context ABI size changed")
         destination = context_offset + slot * context_bytes

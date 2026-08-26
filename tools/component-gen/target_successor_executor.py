@@ -624,6 +624,7 @@ struct ebpfos_successor_context {{
     u64 fault_bytes;
     u64 native_entry_portal;
     u64 fetch_resource_index;
+    u64 stack_resource_index;
     struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
 }};
 
@@ -1062,9 +1063,10 @@ static int indexed_executable(struct ebpfos_successor_context *ctx,
 
 static int clear_stack_frame(struct ebpfos_successor_context *ctx, u32 frame)
 {{
-    u8 *destination = resolve(
+    u8 *destination = resolve_cached(
         ctx, ctx->stack_virtual_start + (u64)frame * STACK_FRAME_BYTES,
-        STACK_FRAME_BYTES, RIGHT_R | RIGHT_W, RESOURCE_STACK);
+        STACK_FRAME_BYTES, RIGHT_R | RIGHT_W, RESOURCE_STACK,
+        &ctx->stack_resource_index);
     u64 words = STACK_FRAME_BYTES / sizeof(u64);
     if (!destination) return BAD_MEMORY;
     /* Stack zeroing is executor hygiene required by the admitted verifier

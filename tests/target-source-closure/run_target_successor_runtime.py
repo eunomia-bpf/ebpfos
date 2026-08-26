@@ -1081,7 +1081,7 @@ struct context {{
         last_store_resource_index, last_store_before, last_store_after,
         last_store_bytes;
     u64 fault_pc, fault_address, fault_bytes, native_entry_portal;
-    u64 fetch_resource_index;
+    u64 fetch_resource_index, stack_resource_index;
     struct call_frame calls[{manifest["inputs"]["executor_max_call_depth"]}];
 }};
 struct invocation {{ u64 arguments[5], value; }};
