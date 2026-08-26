@@ -502,9 +502,6 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
     emitted = "\n".join(
         f"        case 0x{opcode:02x}: {cases[opcode]} break;"
         for opcode in sorted(opcodes - {0x00}))
-    register_write_opcodes = opcodes & target_successor_verifier.REGISTER_WRITES
-    write_cases = "\n".join(
-        f"    case 0x{opcode:02x}:" for opcode in sorted(register_write_opcodes))
     return f"""\
 /* Generated from the authenticated tinyconfig canonical-BPF opcode profile. */
 typedef unsigned char u8;
@@ -810,14 +807,14 @@ static u16 swap16(u16 x) {{ return (u16)((x << 8) | (x >> 8)); }}
 static u32 swap32(u32 x) {{ return __builtin_bswap32(x); }}
 static u64 swap64(u64 x) {{ return __builtin_bswap64(x); }}
 
-static int writes_register(u8 code)
+static inline int writes_register(u8 code)
 {{
-    switch (code) {{
-{write_cases}
-        return 1;
-    default:
-        return 0;
-    }}
+    u8 opcode_class = code & 7;
+    /* LDDW plus the LDX/ALU/ALU64 classes are the complete eBPF
+     * destination-register writers.  Opcode admission already happened;
+     * using the class encoding avoids a large per-step jump table. */
+    return code == 0x18 || opcode_class == 1 ||
+           opcode_class == 4 || opcode_class == 7;
 }}
 
 static u8 *resolve_with_index(struct ebpfos_successor_context *ctx,

@@ -252,6 +252,9 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
         BAD_PORTAL) return 18;
+    if (!writes_register(0x18) || !writes_register(0x79) ||
+        !writes_register(0xb7) || writes_register(0x00) ||
+        writes_register(0x7b) || writes_register(0x85)) return 25;
     return 0;
 }}
 """
