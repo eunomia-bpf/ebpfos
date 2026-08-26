@@ -219,6 +219,8 @@ def main() -> int:
     assert "while (low < high)" in source
     assert "for (i = 0; i < ctx->resource_count; ++i)" not in source
     assert "RIGHT_R | RIGHT_X" in source
+    assert "RESOURCE_BPF_CODE,\n                         " \
+           "&ctx->fetch_resource_index" in source
     assert "source == 15" in source
     assert "source != 1" in source
     assert "r[0] |= (u64)percpu_source[copy_count]" in source

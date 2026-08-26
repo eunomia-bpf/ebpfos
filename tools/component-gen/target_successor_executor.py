@@ -983,8 +983,9 @@ static int store(struct ebpfos_successor_context *ctx, u64 base, short offset,
 }}
 
 static int bpf_executable(struct ebpfos_successor_context *ctx, u64 target)
-{{ return resolve(ctx, target, 8, RIGHT_R | RIGHT_X,
-                  RESOURCE_BPF_CODE) ? OK : BAD_EXEC; }}
+{{ return resolve_cached(ctx, target, 8, RIGHT_R | RIGHT_X,
+                         RESOURCE_BPF_CODE,
+                         &ctx->fetch_resource_index) ? OK : BAD_EXEC; }}
 
 static int native_executable(struct ebpfos_successor_context *ctx, u64 target)
 {{ return resolve(ctx, target, 1, RIGHT_R | RIGHT_X,
