@@ -1668,15 +1668,27 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "canonical_memset_accelerator_identity")
     memset_component_identity = executor.get("inputs", {}).get(
         "canonical_memset_component_identity")
+    memcpy_accelerator_identity = executor.get("inputs", {}).get(
+        "canonical_memcpy_accelerator_identity")
+    memcpy_component_identity = executor.get("inputs", {}).get(
+        "canonical_memcpy_component_identity")
     if (not isinstance(memset_accelerator_identity, str) or
             re.fullmatch(r"sha256:[0-9a-f]{64}",
                          memset_accelerator_identity) is None or
             not isinstance(memset_component_identity, str) or
             re.fullmatch(r"sha256:[0-9a-f]{64}",
-                         memset_component_identity) is None):
-        fail("runtime canonical memset accelerator identity is absent")
+                         memset_component_identity) is None or
+            not isinstance(memcpy_accelerator_identity, str) or
+            re.fullmatch(r"sha256:[0-9a-f]{64}",
+                         memcpy_accelerator_identity) is None or
+            not isinstance(memcpy_component_identity, str) or
+            re.fullmatch(r"sha256:[0-9a-f]{64}",
+                         memcpy_component_identity) is None):
+        fail("runtime canonical memory accelerator identity is absent")
     memset_accelerator_identity_low = int(
         memset_accelerator_identity.removeprefix("sha256:")[:16], 16)
+    memcpy_accelerator_identity_low = int(
+        memcpy_accelerator_identity.removeprefix("sha256:")[:16], 16)
 
     layout = records(image_dir, image, "runtime-section-layout.ndjson")
     percpu_template = percpu_template_layout(layout)
@@ -3778,6 +3790,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             memset_component["symbol_type"] != whole_image.STT_FUNC or
             memset_component["id"] != memset_component_identity):
         fail("compiled cache constructor memset component is absent")
+    memcpy_component = runtime_symbol(
+        "__ebpfos_component_llvm_memcpy_p0_p0_i64")
+    if (memcpy_component["implementation"] != "canonical-bpf" or
+            memcpy_component["symbol_type"] != whole_image.STT_FUNC or
+            memcpy_component["id"] != memcpy_component_identity):
+        fail("compiled canonical memcpy component is absent")
     cache_constructor_state = []
     for plan in cache_plans:
         cache_address = virtual_base + cache_state_offset + plan["cache_offset"]
@@ -4208,6 +4226,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_memset_component")
     executor_memset_component_identity = executor_names.get(
         "__ebpfos_successor_memset_component_identity_low")
+    executor_memcpy_component = executor_names.get(
+        "__ebpfos_successor_memcpy_component")
+    executor_memcpy_component_identity = executor_names.get(
+        "__ebpfos_successor_memcpy_component_identity_low")
     executor_transaction_state = executor_names.get(
         "__ebpfos_successor_transaction_state_pointer")
     executor_transaction_source_target = executor_names.get(
@@ -4280,6 +4302,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_component_probe_store_or_mask is None or
             executor_memset_component is None or
             executor_memset_component_identity is None or
+            executor_memcpy_component is None or
+            executor_memcpy_component_identity is None or
             executor_transaction_state is None or
             executor_transaction_source_target is None or
             executor_transaction_replacement_target is None or
@@ -4372,6 +4396,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, executor_memset_component_identity,
         memset_accelerator_identity_low, 8,
         "successor canonical memset accelerator identity")
+    write_unsigned(
+        buffer, executor_memcpy_component,
+        memcpy_component["virtual_address"], 8,
+        "successor canonical memcpy accelerator target")
+    write_unsigned(
+        buffer, executor_memcpy_component_identity,
+        memcpy_accelerator_identity_low, 8,
+        "successor canonical memcpy accelerator identity")
     replacement_transaction_state = (virtual_base + publication_state_offset +
                                      PUBLICATION_TRANSACTION_BYTES)
     if (PUBLICATION_TRANSACTION_BYTES +
@@ -5016,6 +5048,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 executor_memset_component,
             "canonical_memset_accelerator_identity_pointer": virtual_base +
                 executor_memset_component_identity,
+            "canonical_memcpy_accelerator":
+                memcpy_component["virtual_address"],
+            "canonical_memcpy_accelerator_identity":
+                memcpy_accelerator_identity,
+            "canonical_memcpy_accelerator_pointer": virtual_base +
+                executor_memcpy_component,
+            "canonical_memcpy_accelerator_identity_pointer": virtual_base +
+                executor_memcpy_component_identity,
             "publication_cpu_flags_pointer": publication_cpu_flags,
             "cpu_context_table": virtual_base + executor_cpu_contexts,
             "cpu_portal_context_table": virtual_base +
@@ -5214,7 +5254,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "component_probe_store_bytes":
                     component_probe["store_bytes"],
                 "component_probe_idle_portals": 1,
-                "canonical_memory_accelerators": 1,
+                "canonical_memory_accelerators": 2,
                 "verified_halt_koperations": len(halt_koperations),
                 "dynamic_gs_load64_portals": portal_abis.count(
                     target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64),
@@ -5425,7 +5465,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "component_probe_store_bytes":
                     component_probe["store_bytes"],
                 "component_probe_idle_portals": 1,
-                "canonical_memory_accelerators": 1,
+                "canonical_memory_accelerators": 2,
                 "boot_task_roots": 1,
                 "boot_mm_roots": 1,
                 "vfs_hash_roots": len(vfs_hash_state),
@@ -5488,6 +5528,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "successor_verifier_packed": True,
             "policy_free_executor_packed": True,
             "canonical_memset_accelerator_hash_bound": True,
+            "canonical_memcpy_accelerator_hash_bound": True,
             "relocated_executor_host_probe_packed": True,
             "successor_resource_table_instantiated": True,
             "successor_portal_table_instantiated": True,

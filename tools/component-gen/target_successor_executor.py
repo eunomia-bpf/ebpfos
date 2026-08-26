@@ -28,6 +28,7 @@ import whole_image_pages
 
 
 FORMAT_VERSION = 1
+MEMCPY_COMPONENT = "__ebpfos_component_llvm_memcpy_p0_p0_i64"
 MEMSET_COMPONENT = "__ebpfos_component_llvm_memset_p0_i64"
 RIGHT_READ = 1
 RIGHT_WRITE = 2
@@ -427,7 +428,8 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
                        max_call_depth: int, max_steps: int,
                        interrupt_enable_portal: int,
                        interrupt_enable_identity_low: int,
-                       memset_accelerator_identity_low: int = 0) -> str:
+                       memset_accelerator_identity_low: int = 0,
+                       memcpy_accelerator_identity_low: int = 0) -> str:
     if stack_bytes < 512 or stack_bytes & 7:
         fail("successor executor stack frame size is invalid")
     if not 1 <= max_call_depth <= 64 or max_steps < 1:
@@ -554,6 +556,8 @@ struct ebpfos_successor_resource {{
 }};
 #define MEMSET_ACCELERATOR_IDENTITY_LOW \
     0x{memset_accelerator_identity_low:016x}ULL
+#define MEMCPY_ACCELERATOR_IDENTITY_LOW \
+    0x{memcpy_accelerator_identity_low:016x}ULL
 
 struct ebpfos_successor_portal {{
     u64 target;
@@ -764,6 +768,8 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
 extern u64 __ebpfos_successor_component_probe_fuel;
 extern u64 __ebpfos_successor_memset_component;
 extern u64 __ebpfos_successor_memset_component_identity_low;
+extern u64 __ebpfos_successor_memcpy_component;
+extern u64 __ebpfos_successor_memcpy_component_identity_low;
 
 static u16 get16(const u8 *p) {{ return (u16)p[0] | (u16)p[1] << 8; }}
 static u32 get32(const u8 *p) {{
@@ -886,6 +892,30 @@ static int accelerate_memset(struct ebpfos_successor_context *ctx,
     __asm__ __volatile__("rep stosb"
                          : "+D"(destination), "+c"(bytes)
                          : "a"(value) : "memory");
+    return 1;
+}}
+
+static int accelerate_memcpy(struct ebpfos_successor_context *ctx,
+                             u64 destination_address, u64 source_address,
+                             u64 bytes)
+{{
+    u64 destination_index = ctx->last_store_resource_index;
+    u64 source_index = ctx->last_load_resource_index;
+    u8 *destination, *source;
+    if (!bytes) return 1;
+    destination = resolve_cached(ctx, destination_address, bytes, RIGHT_W,
+                                 RESOURCE_ANY, &destination_index);
+    source = resolve_cached(ctx, source_address, bytes, RIGHT_R,
+                            RESOURCE_ANY, &source_index);
+    if (!destination || !source) return 0;
+    ctx->last_store_resource_index = destination_index;
+    ctx->last_load_resource_index = source_index;
+    /* This is the policy-free JIT emit for the exact admitted canonical
+     * LLVM memcpy component.  Both complete ranges retain current-epoch
+     * authority; cross-resource copies fall back to canonical BPF. */
+    __asm__ __volatile__("rep movsb"
+                         : "+D"(destination), "+S"(source), "+c"(bytes)
+                         : : "memory");
     return 1;
 }}
 
@@ -1436,6 +1466,14 @@ static int call_instruction(struct ebpfos_successor_context *ctx, u64 r[11],
     }}
     if (source != 1) return BAD_CALL;
     target = *pc + 8 + (s64)immediate * 8;
+    if (target == __ebpfos_successor_memcpy_component &&
+        __ebpfos_successor_memcpy_component_identity_low ==
+            MEMCPY_ACCELERATOR_IDENTITY_LOW &&
+        accelerate_memcpy(ctx, r[1], r[2], r[3])) {{
+        r[0] = 0;
+        *pc += 8;
+        return OK;
+    }}
     if (target == __ebpfos_successor_memset_component &&
         __ebpfos_successor_memset_component_identity_low ==
             MEMSET_ACCELERATOR_IDENTITY_LOW &&
@@ -1614,6 +1652,10 @@ __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_memset_component;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_memset_component_identity_low;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_memcpy_component;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_memcpy_component_identity_low;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_transaction_state_pointer;
 __attribute__((section(".data.successor.executor"), used))
@@ -2541,6 +2583,22 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         memset_symbol["bytes"])
     memset_accelerator_identity_low = int(
         memset_accelerator_identity.removeprefix("sha256:")[:16], 16)
+    memcpy_symbols = [
+        value for value in image_symbols
+        if value.get("name") == MEMCPY_COMPONENT and
+        value.get("arena") == "successor-code" and
+        value.get("symbol_type") == whole_image.STT_FUNC and
+        isinstance(value.get("bytes"), int) and value["bytes"] > 0 and
+        value.get("donor_resource") is False]
+    if len(memcpy_symbols) != 1:
+        fail("canonical memcpy accelerator target is not unique")
+    memcpy_symbol = memcpy_symbols[0]
+    memcpy_accelerator_identity = source_component.stable_id(
+        "successor-canonical-memcpy-accelerator-v1", image_sha,
+        memcpy_symbol["id"], memcpy_symbol["arena_offset"],
+        memcpy_symbol["bytes"])
+    memcpy_accelerator_identity_low = int(
+        memcpy_accelerator_identity.removeprefix("sha256:")[:16], 16)
     portals, portal_sha = authenticated_input(
         portal_dir, "portal-closure.manifest.json",
         "ebpfos-target-successor-portal-closure")
@@ -2605,7 +2663,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     source_text = interpreter_source(
         opcodes, args.successor_stack_frame_bytes,
         args.max_call_depth, args.max_steps, interrupt_enable["index"],
-        interrupt_enable_identity_low, memset_accelerator_identity_low)
+        interrupt_enable_identity_low, memset_accelerator_identity_low,
+        memcpy_accelerator_identity_low)
     families, target_ids = semantic_families(semantics_path, extension_paths)
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-successor-executor-", dir=output.parent))
@@ -2679,6 +2738,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "canonical_memset_accelerator_identity":
                 memset_accelerator_identity,
             "canonical_memset_component_identity": memset_symbol["id"],
+            "canonical_memcpy_accelerator_identity":
+                memcpy_accelerator_identity,
+            "canonical_memcpy_component_identity": memcpy_symbol["id"],
             "portal_abi": "generated-descriptor-profile-fail-closed-dispatch",
             "root_entries": sorted(expected_symbols),
             "policy_surface": 0,
@@ -2725,6 +2787,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "canonical_memset_accelerator_identity":
                     memset_accelerator_identity,
                 "canonical_memset_component_identity": memset_symbol["id"],
+                "canonical_memcpy_accelerator_identity":
+                    memcpy_accelerator_identity,
+                "canonical_memcpy_component_identity": memcpy_symbol["id"],
             },
             "counts": {
                 "observed_opcodes": len(opcodes),
@@ -2757,7 +2822,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         PORTAL_ABI_USER_ACCESS_DISABLE)),
                 "user_copy_string_portals": portal_abis.count(
                     PORTAL_ABI_USER_COPY_STRING),
-                "canonical_memory_accelerators": 1,
+                "canonical_memory_accelerators": 2,
                 "unknown": 0, "native_fallback": 0,
             },
             "artifacts": artifacts,
@@ -2769,6 +2834,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "dynamic_portal_abi_fail_closed": True,
             "interrupt_enable_koperation_bound": True,
             "canonical_memset_accelerator_hash_bound": True,
+            "canonical_memcpy_accelerator_hash_bound": True,
             "relocation_application_required": True,
             "root_publication_required": True,
             "publication_ready": False,

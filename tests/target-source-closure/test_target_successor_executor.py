@@ -80,7 +80,9 @@ int main(void)
     struct ebpfos_successor_native_frame frame = {{0}};
     u64 irq_regs[11] = {{0}};
     u64 accelerated_regs[11] = {{0}};
+    u64 copied_regs[11] = {{0}};
     u64 accelerated_pc;
+    u64 copied_pc;
     u64 *irq_frame = (u64 *)(unsigned long)(stack + 0x700);
     u64 native = (u64)(unsigned long)&native_add;
     resources[0] = (struct ebpfos_successor_resource){{
@@ -140,6 +142,25 @@ int main(void)
     __ebpfos_successor_memset_component = 0x1100;
     __ebpfos_successor_memset_component_identity_low =
         MEMSET_ACCELERATOR_IDENTITY_LOW;
+    __ebpfos_successor_memcpy_component = 0x1200;
+    __ebpfos_successor_memcpy_component_identity_low =
+        MEMCPY_ACCELERATOR_IDENTITY_LOW;
+    for (u32 copied_index = 0; copied_index != 17; ++copied_index)
+        stack[0x500 + copied_index] = (u8)(copied_index + 1);
+    copied_regs[1] = 0x4600;
+    copied_regs[2] = 0x4500;
+    copied_regs[3] = 17;
+    copied_pc = 0x1000;
+    if (call_instruction(&ctx, copied_regs, &copied_pc, 1, 63) ||
+        copied_pc != 0x1008) return 22;
+    for (u32 copied_index = 0; copied_index != 17; ++copied_index)
+        if (stack[0x600 + copied_index] != (u8)(copied_index + 1)) return 23;
+    __ebpfos_successor_memcpy_component_identity_low ^= 1;
+    copied_pc = 0x1000;
+    if (call_instruction(&ctx, copied_regs, &copied_pc, 1, 63) ||
+        copied_pc != 0x1200) return 24;
+    __ebpfos_successor_memcpy_component_identity_low =
+        MEMCPY_ACCELERATOR_IDENTITY_LOW;
     accelerated_regs[1] = 0x4500;
     accelerated_regs[2] = 0x5a;
     accelerated_regs[3] = 17;
@@ -318,6 +339,8 @@ def main() -> int:
     assert "__ebpfos_successor_component_probe_fuel" in source
     assert "accelerate_memset(ctx, r[1], (u8)r[2], r[3])" in source
     assert "MEMSET_ACCELERATOR_IDENTITY_LOW" in source
+    assert "accelerate_memcpy(ctx, r[1], r[2], r[3])" in source
+    assert "MEMCPY_ACCELERATOR_IDENTITY_LOW" in source
     load_start = source.index("static int load(")
     load_probe = source.index("if (ctx->fuel <=", load_start)
     assert source.index(
