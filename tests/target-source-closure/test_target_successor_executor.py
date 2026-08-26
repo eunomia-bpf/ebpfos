@@ -51,6 +51,10 @@ int main(void)
         [0x2a0] = 0xb7, [0x2a1] = 0x01,
         [0x2a8] = 0x85, [0x2a9] = 0xf0, [0x2ac] = 6,
         [0x2b0] = 0x95,
+        [0x2c0] = 0x85, [0x2c1] = 0x10, [0x2c4] = 1,
+        [0x2c8] = 0x95,
+        [0x2d0] = 0x85, [0x2d1] = 0xf0,
+        [0x2d8] = 0x95,
         [0x300] = 0xb7,
         [0x308] = 0x95,
     }};
@@ -237,6 +241,12 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x12a0, &invocation) ||
         invocation.value != 77) return 13;
+    stack[2048] = 0xa5;
+    ctx.fuel = 1000; invocation.value = 0;
+    invocation.arguments[0] = 5; invocation.arguments[1] = 7;
+    if (__ebpfos_successor_root_executor(&ctx, 0x12c0, &invocation) ||
+        invocation.value != 12 || stack[2048] != 0xa5 || ctx.depth)
+        return 30;
     ctx.percpu_bytes = 0; ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1220, &invocation) !=
         BAD_MEMORY) return 8;
@@ -361,6 +371,11 @@ def main() -> int:
     assert "MEMSET_ACCELERATOR_IDENTITY_LOW" in source
     assert "accelerate_memcpy(ctx, r[1], r[2], r[3])" in source
     assert "MEMCPY_ACCELERATOR_IDENTITY_LOW" in source
+    assert "accelerate_portal_trampoline(ctx, r, target, pc)" in source
+    assert "ctx->fuel > __ebpfos_successor_component_probe_fuel" in source
+    assert "encoding[0] != 0x85" in source
+    assert "encoding[8] != 0x95" in source
+    assert "for (argument = 1; argument <= 5; ++argument)" in source
     load_start = source.index("static int load(")
     load_probe = source.index("if (ctx->fuel <=", load_start)
     assert source.index(

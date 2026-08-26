@@ -1469,6 +1469,45 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
     return OK;
 }}
 
+static int accelerate_portal_trampoline(
+        struct ebpfos_successor_context *ctx, u64 r[11], u64 target,
+        u64 *pc)
+{{
+    u64 resource_index = ctx->fetch_resource_index;
+    u64 saved_stack_pointer;
+    u8 *encoding = resolve_cached(
+        ctx, target, 16, RIGHT_R | RIGHT_X, RESOURCE_BPF_CODE,
+        &resource_index);
+    u32 index, argument;
+    int status;
+    /* Generated BPF-to-native portals are exactly one admitted portal call
+     * followed by exit.  Fuse that verifier-visible trampoline without
+     * allocating or clearing a frame it provably never reads.  The temporary
+     * depth and R10 are still identical to a normal BPF call, and the portal
+     * performs the same current-epoch descriptor and native-code checks. */
+    if (!encoding || (target & 7) || encoding[0] != 0x85 ||
+        encoding[1] != 0xf0 || get16(encoding + 2) ||
+        (int)get32(encoding + 4) < 0 || encoding[8] != 0x95 ||
+        encoding[9] || get16(encoding + 10) || get32(encoding + 12))
+        return NOT_PORTAL;
+    index = get32(encoding + 4);
+    if (ctx->depth >= MAX_CALL_DEPTH ||
+        (u64)(ctx->depth + 2) * STACK_FRAME_BYTES > ctx->stack_bytes)
+        return BAD_CALL;
+    ctx->fetch_resource_index = resource_index;
+    saved_stack_pointer = r[10];
+    ++ctx->depth;
+    r[10] = ctx->stack_virtual_start +
+            (u64)(ctx->depth + 1) * STACK_FRAME_BYTES;
+    status = invoke_portal(ctx, r, index);
+    --ctx->depth;
+    r[10] = saved_stack_pointer;
+    if (status) return status;
+    for (argument = 1; argument <= 5; ++argument) r[argument] = 0;
+    *pc += 8;
+    return OK;
+}}
+
 static int call_instruction(struct ebpfos_successor_context *ctx, u64 r[11],
                             u64 *pc, u8 source, int immediate)
 {{
@@ -1482,6 +1521,10 @@ static int call_instruction(struct ebpfos_successor_context *ctx, u64 r[11],
     }}
     if (source != 1) return BAD_CALL;
     target = *pc + 8 + (s64)immediate * 8;
+    if (ctx->fuel > __ebpfos_successor_component_probe_fuel) {{
+        status = accelerate_portal_trampoline(ctx, r, target, pc);
+        if (status != NOT_PORTAL) return status;
+    }}
     if (target == __ebpfos_successor_memcpy_component &&
         __ebpfos_successor_memcpy_component_identity_low ==
             MEMCPY_ACCELERATOR_IDENTITY_LOW &&
