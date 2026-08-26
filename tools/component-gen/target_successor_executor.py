@@ -459,19 +459,19 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
         0x57: "r[dst] &= (u64)(s64)imm; pc += 8;",
         0x5D: "pc = r[dst] != r[src] ? branch(pc, off) : pc + 8;",
         0x5F: "r[dst] &= r[src]; pc += 8;",
-        0x61: "if (load(ctx, r[src], off, &value, 4)) return BAD_MEMORY; r[dst] = (u32)value; pc += 8;",
-        0x63: "value = (u32)r[src]; if (store(ctx, r[dst], off, value, 4)) return BAD_MEMORY; pc += 8;",
+        0x61: "if (bpf_load(ctx, r[src], off, &value, 4)) return BAD_MEMORY; r[dst] = (u32)value; pc += 8;",
+        0x63: "value = (u32)r[src]; if (bpf_store(ctx, r[dst], off, value, 4)) return BAD_MEMORY; pc += 8;",
         0x65: "pc = (s64)r[dst] > (s64)imm ? branch(pc, off) : pc + 8;",
         0x67: "r[dst] <<= (u32)imm & 63; pc += 8;",
-        0x69: "if (load(ctx, r[src], off, &value, 2)) return BAD_MEMORY; r[dst] = (u16)value; pc += 8;",
-        0x6B: "value = (u16)r[src]; if (store(ctx, r[dst], off, value, 2)) return BAD_MEMORY; pc += 8;",
+        0x69: "if (bpf_load(ctx, r[src], off, &value, 2)) return BAD_MEMORY; r[dst] = (u16)value; pc += 8;",
+        0x6B: "value = (u16)r[src]; if (bpf_store(ctx, r[dst], off, value, 2)) return BAD_MEMORY; pc += 8;",
         0x6D: "pc = (s64)r[dst] > (s64)r[src] ? branch(pc, off) : pc + 8;",
         0x6F: "r[dst] <<= r[src] & 63; pc += 8;",
-        0x71: "if (load(ctx, r[src], off, &value, 1)) return BAD_MEMORY; r[dst] = (u8)value; pc += 8;",
-        0x73: "value = (u8)r[src]; if (store(ctx, r[dst], off, value, 1)) return BAD_MEMORY; pc += 8;",
+        0x71: "if (bpf_load(ctx, r[src], off, &value, 1)) return BAD_MEMORY; r[dst] = (u8)value; pc += 8;",
+        0x73: "value = (u8)r[src]; if (bpf_store(ctx, r[dst], off, value, 1)) return BAD_MEMORY; pc += 8;",
         0x77: "r[dst] >>= (u32)imm & 63; pc += 8;",
-        0x79: "if (load(ctx, r[src], off, &value, 8)) return BAD_MEMORY; r[dst] = value; pc += 8;",
-        0x7B: "if (store(ctx, r[dst], off, r[src], 8)) return BAD_MEMORY; pc += 8;",
+        0x79: "if (bpf_load(ctx, r[src], off, &value, 8)) return BAD_MEMORY; r[dst] = value; pc += 8;",
+        0x7B: "if (bpf_store(ctx, r[dst], off, r[src], 8)) return BAD_MEMORY; pc += 8;",
         0x7D: "pc = (s64)r[dst] >= (s64)r[src] ? branch(pc, off) : pc + 8;",
         0x7F: "r[dst] >>= r[src] & 63; pc += 8;",
         0x85: "status = call_instruction(ctx, r, &pc, src, imm); if (status) goto done;",
@@ -978,6 +978,26 @@ static __attribute__((always_inline)) inline u32 data_resource_cache_slot(
                  (DATA_RESOURCE_CACHE_ENTRIES - 1));
 }}
 
+static __attribute__((always_inline)) inline u8 *data_resource_cache_hit(
+        struct ebpfos_successor_context *ctx, u64 address, u64 bytes,
+        u32 rights, u64 resource_index)
+{{
+    struct ebpfos_successor_resource *resource;
+    u64 offset;
+    if (!bytes || address + bytes < address ||
+        resource_index >= ctx->resource_count)
+        return (u8 *)0;
+    resource = &ctx->resources[resource_index];
+    if (address < resource->virtual_start)
+        return (u8 *)0;
+    offset = address - resource->virtual_start;
+    if (offset >= resource->bytes || bytes > resource->bytes - offset ||
+        resource->epoch != ctx->epoch ||
+        (resource->rights & rights) != rights)
+        return (u8 *)0;
+    return resource->host_start + offset;
+}}
+
 static int load(struct ebpfos_successor_context *ctx, u64 base, short offset,
                 u64 *value, u32 bytes)
 {{
@@ -1014,6 +1034,33 @@ static int load(struct ebpfos_successor_context *ctx, u64 base, short offset,
     return OK;
 }}
 
+static __attribute__((always_inline)) inline int bpf_load(
+        struct ebpfos_successor_context *ctx, u64 base, short offset,
+        u64 *value, u32 bytes)
+{{
+    u64 address = base + (s64)offset;
+    u64 resource_index;
+    u32 cache_slot;
+    u8 *source;
+    if (((s64)offset < 0 && address > base) ||
+        ((s64)offset >= 0 && address < base)) return BAD_MEMORY;
+    cache_slot = data_resource_cache_slot(address);
+    resource_index = ctx->load_resource_cache[cache_slot];
+    source = data_resource_cache_hit(ctx, address, bytes, RIGHT_R,
+                                     resource_index);
+    if (!source)
+        return load(ctx, base, offset, value, bytes);
+    if (read_scalar(source, bytes, value)) return BAD_MEMORY;
+    ctx->last_load_resource_index = resource_index;
+    if (ctx->fuel <= __ebpfos_successor_component_probe_fuel) {{
+        ++ctx->data_loads;
+        ctx->last_load_address = address;
+        ctx->last_load_resource_index = resource_index;
+        ctx->last_load_bytes = bytes;
+    }}
+    return OK;
+}}
+
 static int store(struct ebpfos_successor_context *ctx, u64 base, short offset,
                  u64 value, u32 bytes)
 {{
@@ -1034,6 +1081,40 @@ static int store(struct ebpfos_successor_context *ctx, u64 base, short offset,
     }}
     ctx->store_resource_cache[cache_slot] = resource_index;
     /* As with loads, resource selection is live executor cache state. */
+    ctx->last_store_resource_index = resource_index;
+    if (ctx->fuel <= __ebpfos_successor_component_probe_fuel) {{
+        if (read_scalar(destination, bytes, &before) ||
+            write_scalar(destination, bytes, value) ||
+            read_scalar(destination, bytes, &after))
+            return BAD_MEMORY;
+        ++ctx->data_stores;
+        ctx->last_store_address = address;
+        ctx->last_store_resource_index = resource_index;
+        ctx->last_store_before = before;
+        ctx->last_store_after = after;
+        ctx->last_store_bytes = bytes;
+    }} else if (write_scalar(destination, bytes, value)) {{
+        return BAD_MEMORY;
+    }}
+    return OK;
+}}
+
+static __attribute__((always_inline)) inline int bpf_store(
+        struct ebpfos_successor_context *ctx, u64 base, short offset,
+        u64 value, u32 bytes)
+{{
+    u64 address = base + (s64)offset;
+    u64 resource_index, before = 0, after = 0;
+    u32 cache_slot;
+    u8 *destination;
+    if (((s64)offset < 0 && address > base) ||
+        ((s64)offset >= 0 && address < base)) return BAD_MEMORY;
+    cache_slot = data_resource_cache_slot(address);
+    resource_index = ctx->store_resource_cache[cache_slot];
+    destination = data_resource_cache_hit(ctx, address, bytes, RIGHT_W,
+                                          resource_index);
+    if (!destination)
+        return store(ctx, base, offset, value, bytes);
     ctx->last_store_resource_index = resource_index;
     if (ctx->fuel <= __ebpfos_successor_component_probe_fuel) {{
         if (read_scalar(destination, bytes, &before) ||

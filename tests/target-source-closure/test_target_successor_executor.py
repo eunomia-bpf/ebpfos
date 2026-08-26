@@ -376,12 +376,17 @@ def main() -> int:
     assert "encoding[0] != 0x85" in source
     assert "encoding[8] != 0x95" in source
     assert "for (argument = 1; argument <= 5; ++argument)" in source
-    load_start = source.index("static int load(")
+    assert "data_resource_cache_hit(" in source
+    assert "inline int bpf_load(" in source
+    assert "inline int bpf_store(" in source
+    assert "return load(ctx, base, offset, value, bytes);" in source
+    assert "return store(ctx, base, offset, value, bytes);" in source
+    load_start = source.index("inline int bpf_load(")
     load_probe = source.index("if (ctx->fuel <=", load_start)
     assert source.index(
         "ctx->last_load_resource_index = resource_index;", load_start
     ) < load_probe
-    store_start = source.index("static int store(")
+    store_start = source.index("inline int bpf_store(")
     store_probe = source.index("if (ctx->fuel <=", store_start)
     assert source.index(
         "ctx->last_store_resource_index = resource_index;", store_start
