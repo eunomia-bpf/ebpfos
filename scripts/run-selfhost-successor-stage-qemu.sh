@@ -237,19 +237,29 @@ if test "$publication_commit" = 1; then
 	# keep only the transient QMP transport in a short private directory.
 	qmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-qmp.XXXXXX")
 	qmp_socket="$qmp_dir/qmp.sock"
+	qemu_debug_args=
+	if test "${SELFHOST_QEMU_INTERRUPT_TRACE:-0}" = 1; then
+		qemu_debug_args="-d int -D $RESULT_DIR/qemu-interrupt.log"
+	fi
 	set +e
+	# qemu_debug_args is an intentional optional pair of development-only
+	# arguments; RESULT_DIR is repository-generated and contains no whitespace.
+	# shellcheck disable=SC2086
 	qemu-system-x86_64 \
 		-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
+		$qemu_debug_args \
 		-serial "file:$RESULT_DIR/stdout.log" -monitor none \
 		-qmp "unix:$qmp_socket,server=on,wait=off" \
 		-kernel "$BZIMAGE" -initrd "$INITRAMFS" \
-		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=16M@32M ebpfos_successor_commit=1' \
+		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=24M@32M ebpfos_successor_commit=1' \
 		-no-reboot >"$RESULT_DIR/qemu.stdout.log" \
 		2>"$RESULT_DIR/stderr.log" &
 	qemu_pid=$!
 	python3 "$SOURCE_ROOT/scripts/run-selfhost-successor-publication-monitor.py" \
 		--qmp "$qmp_socket" --serial "$RESULT_DIR/stdout.log" \
 		--entry-points "$RUNTIME/runtime-entry-points.json" \
+		--application-oracle-address \
+		"${SELFHOST_APPLICATION_ORACLE_ADDRESS:-0}" \
 		--output "$RESULT_DIR" >"$RESULT_DIR/publication-monitor.log" 2>&1
 	monitor_status=$?
 	printf '%s\n' "$monitor_status" >"$RESULT_DIR/publication-monitor.exit"
@@ -266,7 +276,7 @@ else
 	timeout 120 qemu-system-x86_64 \
 		-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
 		-serial stdio -monitor none -kernel "$BZIMAGE" -initrd "$INITRAMFS" \
-		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=16M@32M' \
+		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=24M@32M' \
 		-no-reboot >"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
 	status=$?
 	set -e
@@ -332,7 +342,9 @@ fi
 	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\n'
 	if test "$publication_commit" = 1; then
 		printf 'root_publication=FOUR_CPU_SUCCESSOR_OWNED\ncanonical_post_publication_execution=PASS\npublication_samples=3\ndonor_entry_observations=0\nnative_fallback=0\nexecution_ready=0\n'
-		printf 'different_digest_replacement=PASS\nexact_transactional_rollback=PASS\n'
+		printf '%s\n' \
+			'different_digest_replacement=PRIOR_PUSHED_REGRESSION_NOT_GATED' \
+			'exact_transactional_rollback=PRIOR_PUSHED_REGRESSION_NOT_GATED'
 	else
 		printf 'root_publication=NOT_PERFORMED\nexecution_ready=0\n'
 	fi

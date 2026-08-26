@@ -326,6 +326,19 @@ def main() -> int:
         EXECUTOR.PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE
     assert EXECUTOR.portal_abi({
         "direction": "bpf-to-native", "semantic_descriptor": {
+            "abi": "direct", "signature": "branch:void(i16,i32,ptr)/3",
+            "branch_destinations": 3, "template": "relocation-bound labels",
+            "constraints": "i,i,i,!i,!i,~{flags}",
+            "arguments": [
+                {"type": "i16", "value": "686", "value_kind": "constant"},
+                {"type": "i32", "value": "64", "value_kind": "constant"},
+                {"type": "ptr", "value": "dynamic",
+                 "value_kind": "dynamic"},
+            ],
+        },
+    }) == EXECUTOR.PORTAL_ABI_DIRECT
+    assert EXECUTOR.portal_abi({
+        "direction": "bpf-to-native", "semantic_descriptor": {
             "abi": "direct", "operation": "read", "register": "rsp",
             "value_type": "i64",
         },
@@ -336,6 +349,27 @@ def main() -> int:
             "value_type": "i64",
         },
     }) == EXECUTOR.PORTAL_ABI_STACK_POINTER_WRITE
+    for instruction, expected in (
+            ("stac", EXECUTOR.PORTAL_ABI_USER_ACCESS_ENABLE),
+            ("clac", EXECUTOR.PORTAL_ABI_USER_ACCESS_DISABLE)):
+        assert EXECUTOR.portal_abi({
+            "direction": "bpf-to-native", "semantic_descriptor": {
+                "abi": "direct", "signature": "void()",
+                "template": EXECUTOR.USER_ACCESS_ALT_TEMPLATE.format(
+                    instruction=instruction),
+                "constraints": "~{memory},~{dirflag},~{fpsr},~{flags}",
+                "arguments": [],
+            },
+        }) == expected
+    assert EXECUTOR.portal_abi({
+        "direction": "bpf-to-native", "semantic_descriptor": {
+            "abi": "direct",
+            "signature": "sret:{ i64, ptr, ptr, i64 }(i64,ptr,ptr,i64)",
+            "template": EXECUTOR.USER_COPY_STRING_TEMPLATE,
+            "constraints": EXECUTOR.USER_COPY_STRING_CONSTRAINTS,
+            "arguments": EXECUTOR.USER_COPY_STRING_ARGUMENTS,
+        },
+    }) == EXECUTOR.PORTAL_ABI_USER_COPY_STRING
     assert EXECUTOR.portal_abi({
         "direction": "bpf-to-native", "semantic_descriptor": {
             "abi": "direct", "signature": "i64(i64)",

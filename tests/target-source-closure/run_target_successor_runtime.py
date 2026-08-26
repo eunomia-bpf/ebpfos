@@ -62,6 +62,10 @@ def main() -> int:
             manifest.get("per_cpu_descriptor_koperations_semantic_bound")
             is not True or
             manifest.get("successor_free_page_arena_instantiated") is not True or
+            manifest.get("successor_application_migration_state_instantiated")
+            is not True or
+            manifest.get("successor_application_page_arena_instantiated")
+            is not True or
             manifest.get("successor_root_publication_state_instantiated")
             is not True or
             manifest.get("successor_replacement_transaction_state_instantiated")
@@ -352,6 +356,32 @@ def main() -> int:
             allocator_state["free_pages"] != pages or
             sum(value.bit_count() for value in bitmap) != pages):
         raise ValueError("successor typed free-page allocator arena differs")
+    app_state_offset = authoritative_entries["application_state"] - base
+    app_state = authoritative[
+        app_state_offset:app_state_offset +
+        authoritative_entries["application_state_bytes"]]
+    app_state_resources = [
+        value for value in resources
+        if value["virtual_address"] ==
+        authoritative_entries["application_state"] and
+        value["bytes"] == authoritative_entries["application_state_bytes"] and
+        value["rights"] == 3 and value["donor_resource"] is False]
+    if (len(app_state_resources) != 1 or any(app_state) or
+            authoritative_entries["application_state_physical"] !=
+            authoritative_entries["physical_load_base"] + app_state_offset or
+            authoritative_entries["application_page_arena"] !=
+            authoritative_entries["free_page_arena"] or
+            authoritative_entries["application_page_arena_physical"] !=
+            authoritative_entries["free_page_arena_physical"] or
+            authoritative_entries["application_page_arena_bytes"] !=
+            authoritative_entries["free_page_bytes"] or
+            manifest["counts"]["application_state_pages"] !=
+            target_successor_runtime.APP_STATE_BYTES // 4096 or
+            authoritative_entries["application_page_capacity"] !=
+            (target_successor_runtime.APP_STATE_BYTES -
+             target_successor_runtime.APP_STATE_HEADER_BYTES) //
+            target_successor_runtime.APP_PAGE_RECORD_BYTES):
+        raise ValueError("successor application migration arena differs")
     publication_resources = [
         value for value in resources
         if value["kind"] == 10 and value["rights"] == 3 and
@@ -711,7 +741,8 @@ def main() -> int:
             handoff_roots[0].get("donor_resource") is not False or
             handoff_roots[0].get("native_fallback") != 0):
         raise ValueError("successor generated handoff root differs")
-    if (len(verifier_jobs) != 11 or
+    if (len(verifier_jobs) !=
+            manifest["counts"]["verifier_jobs"] or
             any(value["native_fallback"] != 0 or
                 value["program_bytes"] % 8 or
                 value["percpu_template_start"] !=
@@ -839,6 +870,11 @@ struct resource {{ u64 start, bytes; u8 *host; u64 epoch; u32 rights, kind; }};
 struct portal {{ u64 target, tag, semantic_target0, semantic_target1;
     u32 index, direction, abi, reserved; }};
 struct call_frame {{ u64 return_pc, r6, r7, r8, r9, r10; }};
+struct verifier_job {{
+    u64 program, program_bytes, portal_count, stack_bytes, max_steps;
+    u32 max_call_depth, reserved;
+    u64 runtime_authority_profile, percpu_template_start, percpu_bytes;
+}};
 struct context {{
     struct resource *resources; struct portal *portals;
     u64 resource_count, portal_count, epoch, authority, stack_start,
@@ -853,6 +889,7 @@ struct context {{
         last_load_resource_index, last_load_bytes, last_store_address,
         last_store_resource_index, last_store_before, last_store_after,
         last_store_bytes;
+    u64 fault_pc, fault_address, fault_bytes, native_entry_portal;
     struct call_frame calls[16];
 }};
 struct invocation {{ u64 arguments[5], value; }};
@@ -951,9 +988,13 @@ int main(int argc, char **argv)
     bootstrap_status = ((root_fn)(uintptr_t)0x{entries['cpu_bootstrap']:x}ULL)(
         &context, (u64)(uintptr_t)program, &invocation);
     if (bootstrap_status || invocation.value != 9) {{
-        dprintf(2, "bootstrap status=%d value=%llu fuel=%llu depth=%u active=%u\\n",
+        dprintf(2, "bootstrap status=%d value=%llu fuel=%llu depth=%u active=%u "
+                "pc=%llx address=%llx detail=%lld\\n",
                 bootstrap_status, (unsigned long long)invocation.value,
-                (unsigned long long)context.fuel, context.depth, context.active);
+                (unsigned long long)context.fuel, context.depth, context.active,
+                (unsigned long long)context.fault_pc,
+                (unsigned long long)context.fault_address,
+                (long long)context.fault_bytes);
         return 84;
     }}
     return 0;
@@ -983,8 +1024,9 @@ int main(int argc, char **argv)
           "cpu_descriptor_roots=4 gdt_tss_koperation_identity=PASS "
           "boot_task_mm_root=PASS current_task_cpus=4 "
           "allocator_pages=%d allocator_ownership=PASS "
+          "application_state=EMPTY_SUCCESSOR_OWNED "
           "publication_state=EMPTY_SUCCESSOR_OWNED "
-          "successor_reverification_jobs=11 successor_reverification_execution=PASS "
+          "successor_reverification_jobs=%d successor_reverification_execution=PASS "
           "different_digest_replacement=GENERATED_CANONICAL_BPF "
           "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION "
           "component_probe_fuel=%d component_probe_portal=%d "
@@ -993,7 +1035,8 @@ int main(int argc, char **argv)
           "component_probe_descriptor=%s component_probe_store=%x "
           "component_probe_store_resource=%s component_probe_store_bytes=%d "
           "native_fallback=0" % (
-              len(translated), pages, component_probe["fuel"],
+              len(translated), pages, len(verifier_jobs),
+              component_probe["fuel"],
               component_probe["portal_index"],
               component_probe["portal_abi"],
               component_probe["idle_portal_index"],

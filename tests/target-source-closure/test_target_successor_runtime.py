@@ -53,6 +53,19 @@ def main() -> int:
                                 "name": "indirect_target"}]})
     assert target == base + 0x1238 and encoded == 0x1238
     assert functions[0]["name"] == "indirect_target"
+    implicit_pointer = bytearray(16)
+    struct.pack_into("<q", implicit_pointer, 0, 40)
+    assert RUNTIME.bpf_implicit_data_addend(
+        implicit_pointer, 0, 2) == 40
+    struct.pack_into("<i", implicit_pointer, 0, -16)
+    assert RUNTIME.bpf_implicit_data_addend(
+        implicit_pointer, 0, 3) == -16
+    implicit_lddw = bytearray(b"\x18\x00\x00\x00" +
+                              struct.pack("<I", 0x89abcdef) +
+                              b"\x00\x00\x00\x00" +
+                              struct.pack("<I", 0x01234567))
+    assert RUNTIME.bpf_implicit_data_addend(
+        implicit_lddw, 0, 1) == 0x0123456789abcdef
     try:
         RUNTIME.bpf_section_relocation_target(
             section_call, 0, base, 10, 0,

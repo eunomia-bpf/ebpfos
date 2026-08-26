@@ -120,6 +120,76 @@ def align_up(value: int, alignment: int) -> int:
     return (value + alignment - 1) & -alignment
 
 
+def merge_bpf_objects(primary: Mapping[str, Any],
+                      extension: Mapping[str, Any]) -> dict[str, Any]:
+    """Merge parsed BPF objects while resolving extension calls by identity."""
+    section_base = len(primary["sections"])
+    data_base = len(primary["data"])
+    definitions: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for symbol in primary["symbols"]:
+        if (symbol["name"] and symbol["section_index"] not in
+                {whole_image.SHN_UNDEF, whole_image.SHN_ABS}):
+            definitions[symbol["name"]].append(symbol)
+
+    sections = [dict(value) for value in primary["sections"]]
+    for value in extension["sections"]:
+        copied = dict(value)
+        copied["index"] += section_base
+        copied["offset"] += data_base
+        if copied.get("link", 0):
+            copied["link"] += section_base
+        if (copied["type"] in {whole_image.SHT_REL, whole_image.SHT_RELA} and
+                copied.get("info", 0)):
+            copied["info"] += section_base
+        sections.append(copied)
+
+    symbols = [dict(value) for value in primary["symbols"]]
+    symbol_keys: dict[tuple[int, int], tuple[int, int]] = {}
+    resolved_symbols: dict[tuple[int, int], Mapping[str, Any]] = {}
+    for value in extension["symbols"]:
+        old_key = (value["symbol_table_index"], value["index"])
+        if value["section_index"] == whole_image.SHN_UNDEF and value["name"]:
+            candidates = definitions.get(value["name"], [])
+            if len(candidates) == 1:
+                selected = candidates[0]
+                symbol_keys[old_key] = (
+                    selected["symbol_table_index"], selected["index"])
+                resolved_symbols[old_key] = selected
+                continue
+        copied = dict(value)
+        copied["symbol_table_index"] += section_base
+        if 0 < copied["section_index"] < 0xff00:
+            copied["section_index"] += section_base
+        new_key = (copied["symbol_table_index"], copied["index"])
+        symbol_keys[old_key] = new_key
+        resolved_symbols[old_key] = copied
+        symbols.append(copied)
+
+    relocations = [dict(value) for value in primary["relocations"]]
+    for value in extension["relocations"]:
+        copied = dict(value)
+        copied["target_index"] += section_base
+        old_key = (value["symbol_table_index"], value["symbol_index"])
+        new_key = symbol_keys.get(old_key)
+        symbol = resolved_symbols.get(old_key)
+        if new_key is None or symbol is None:
+            fail("BPF extension relocation symbol identity is absent")
+        copied["symbol_table_index"], copied["symbol_index"] = new_key
+        copied["symbol_section_index"] = symbol["section_index"]
+        copied["symbol_value"] = symbol["value"]
+        copied["symbol_size"] = symbol["size"]
+        copied["symbol_type"] = symbol["type"]
+        copied["symbol_bind"] = symbol["bind"]
+        relocations.append(copied)
+    return {
+        "data": primary["data"] + extension["data"],
+        "sections": sections,
+        "section_by_name": {value["name"]: value for value in sections},
+        "symbols": symbols,
+        "relocations": relocations,
+    }
+
+
 def arena_for(section: Mapping[str, Any]) -> str:
     writable = bool(section["flags"] & whole_image.SHF_WRITE)
     executable = bool(section["flags"] & whole_image.SHF_EXECINSTR)
@@ -365,7 +435,8 @@ def load_relocations(parsed: Mapping[str, Any],
             "id": source_component.stable_id(
                 "tinyconfig-successor-load-relocation-v1",
                 relocation["target_index"], relocation["offset"],
-                relocation["type"], relocation["addend"], *key, provider_id),
+                relocation["type"], relocation["addend"],
+                relocation["addend_kind"], *key, provider_id),
             "target_section_index": relocation["target_index"],
             "target_section": relocation["target"],
             "target_section_id": target["id"],
@@ -374,6 +445,7 @@ def load_relocations(parsed: Mapping[str, Any],
             "offset": relocation["offset"], "type": relocation["type"],
             "relocation": RELOCATION_NAMES[relocation["type"]],
             "addend": relocation["addend"],
+            "addend_kind": relocation["addend_kind"],
             "symbol_table_index": key[0], "symbol_index": key[1],
             "symbol": relocation["symbol"], "provider_id": provider_id,
             "provenance": provenance, "application": "required",
@@ -524,6 +596,30 @@ def symbol_name_index(symbols: Sequence[Mapping[str, Any]]) \
     return result
 
 
+def canonical_bpf_native_resolution(
+        provider: Mapping[str, Any], pi_alias: bool,
+        relocation_type: int) -> tuple[str, str]:
+    """Classify a native reference to a canonical BPF definition.
+
+    Native calls need the generated cross-ISA executor portal.  Native loads
+    and stores of component state instead bind directly to the successor-owned
+    object in the typed state arena.  Treating an object reference as a call
+    portal corrupts RIP-relative/per-CPU operands before handoff.
+    """
+    symbol_type = provider.get("symbol_type")
+    if symbol_type == whole_image.STT_FUNC:
+        provenance = ("generated-kbuild-pi-canonical-bpf-portal"
+                      if pi_alias else
+                      "generated-cross-isa-canonical-bpf-portal")
+        return provenance, "generated-cross-isa-portal"
+    if symbol_type == whole_image.STT_OBJECT:
+        if relocation_type == 4:
+            fail("canonical successor state uses a call-only relocation")
+        return ("generated-successor-canonical-state-direct",
+                "successor-x86-relocation")
+    fail("native canonical BPF reference has no code/state symbol type")
+
+
 def load_koperation_relocations(
         parsed: Mapping[str, Any],
         load_sections: Mapping[int, Mapping[str, Any]],
@@ -555,10 +651,8 @@ def load_koperation_relocations(
                 pi_alias = provider is not None
             if provider is not None:
                 provider_id = provider["id"]
-                provenance = ("generated-kbuild-pi-canonical-bpf-portal"
-                              if pi_alias else
-                              "generated-cross-isa-canonical-bpf-portal")
-                application = "generated-cross-isa-portal"
+                provenance, application = canonical_bpf_native_resolution(
+                    provider, pi_alias, relocation["type"])
             else:
                 classified = graph_providers.get(relocation["symbol"])
                 if classified is None:
@@ -861,6 +955,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     koperation_dir = pathlib.Path(args.koperation_closure).resolve()
     kernel_out = pathlib.Path(args.kernel_out).resolve()
     output = pathlib.Path(args.output).resolve()
+    reuse_dir = (pathlib.Path(args.reuse_resolved_load_image).resolve()
+                 if args.reuse_resolved_load_image else None)
     if not output.parent.is_dir() or output.exists():
         fail("successor load-image output boundary is invalid")
     llvm_link = source_component.tool(args.llvm_link)
@@ -911,12 +1007,56 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         run([str(opt), "-passes=verify", "-disable-output", str(linked_ir)],
             stage, "successor resolved LLVM verification")
         bpf = stage / "successor.resolved.bpf.o"
-        run([str(clang), "-target", "bpf", "-O2", "-g", "-Xclang",
-             "-disable-llvm-passes", "-c", "-mllvm",
-             f"-bpf-stack-size={args.successor_stack_arena_bytes}",
-             str(linked_ir), "-o", str(bpf)], stage,
-            "successor resolved BPF code generation")
-        parsed = elf_audit.parse_elf(bpf, allow_duplicate_section_names=True)
+        reused_manifest_sha = None
+        if reuse_dir is not None:
+            reuse_manifest_path = \
+                reuse_dir / "successor-load-image.manifest.json"
+            reuse_manifest = target_source_closure.load_canonical(
+                reuse_manifest_path)
+            reuse_inputs = reuse_manifest.get("inputs", {})
+            reuse_artifacts = reuse_manifest.get("artifacts", {})
+            reuse_ir = reuse_artifacts.get("successor.resolved.ll", {})
+            reuse_bpf = reuse_artifacts.get("successor.resolved.bpf.o", {})
+            reuse_bpf_path = reuse_dir / "successor.resolved.bpf.o"
+            if (reuse_manifest.get("artifact_kind") !=
+                    "ebpfos-target-successor-load-image" or
+                    reuse_inputs.get("component_graph_manifest_sha256") !=
+                    graph_manifest_sha or
+                    reuse_inputs.get("canonical_provider_manifest_sha256") !=
+                    source_component.sha256_file(
+                        providers_dir /
+                        "canonical-provider-closure.manifest.json") or
+                    reuse_inputs.get("koperation_closure_manifest_sha256") !=
+                    source_component.sha256_file(
+                        koperation_dir / "closure.manifest.json") or
+                    reuse_inputs.get("successor_stack_arena_bytes") !=
+                    args.successor_stack_arena_bytes or
+                    reuse_ir.get("sha256") !=
+                    source_component.sha256_file(linked_ir) or
+                    reuse_bpf.get("file") != reuse_bpf_path.name or
+                    reuse_bpf.get("bytes") != reuse_bpf_path.stat().st_size or
+                    reuse_bpf.get("sha256") !=
+                    source_component.sha256_file(reuse_bpf_path)):
+                fail("reused resolved BPF object is not bound to identical LLVM input")
+            shutil.copyfile(reuse_bpf_path, bpf)
+            reused_manifest_sha = source_component.sha256_file(
+                reuse_manifest_path)
+        else:
+            run([str(clang), "-target", "bpf", "-O2", "-g", "-Xclang",
+                 "-disable-llvm-passes", "-c", "-mllvm",
+                 f"-bpf-stack-size={args.successor_stack_arena_bytes}",
+                 str(linked_ir), "-o", str(bpf)], stage,
+                "successor resolved BPF code generation")
+        adapter_source = (pathlib.Path(__file__).resolve().parent /
+                          "target-successor-linux-console-adapter.ll")
+        adapter_object = stage / "successor.linux-console-adapter.bpf.o"
+        run([str(clang), "-target", "bpf", "-O2", "-g", "-c",
+             str(adapter_source), "-o", str(adapter_object)], stage,
+            "successor Linux console ABI adapter code generation")
+        parsed = merge_bpf_objects(
+            elf_audit.parse_elf(bpf, allow_duplicate_section_names=True),
+            elf_audit.parse_elf(
+                adapter_object, allow_duplicate_section_names=True))
         undefined = sorted({value["name"] for value in parsed["symbols"]
                             if value["section_index"] == whole_image.SHN_UNDEF and
                             value["name"]})
@@ -1037,6 +1177,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         artifacts = {}
         artifact_names = [
             "successor.resolved.ll", "successor.resolved.bpf.o",
+            "successor.linux-console-adapter.bpf.o",
             "successor.koperations.x86_64.o",
             "successor.assembly.x86_64.o",
             "load-sections.ndjson", "load-symbols.ndjson",
@@ -1111,7 +1252,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "llvm_link_sha256": source_component.sha256_file(llvm_link),
                 "opt_sha256": source_component.sha256_file(opt),
                 "clang_sha256": source_component.sha256_file(clang),
+                "linux_console_adapter_sha256":
+                    source_component.sha256_file(adapter_source),
                 "successor_stack_arena_bytes": args.successor_stack_arena_bytes,
+                "reused_resolved_load_image_manifest_sha256":
+                    reused_manifest_sha,
             },
             "counts": {
                 "canonical_provider_functions": len(canonical),
@@ -1140,6 +1285,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "llvm_link_complete": True,
             "llvm_verification_complete": True,
             "bpf_codegen_complete": True,
+            "bpf_codegen_reused_identical_llvm_input":
+                reused_manifest_sha is not None,
             "load_image_pack_complete": True,
             "symbol_identity_complete": True,
             "relocation_plan_complete": True,
@@ -1180,6 +1327,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--koperation-closure", required=True)
     parser.add_argument("--kernel-out", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--reuse-resolved-load-image")
     parser.add_argument("--llvm-link", default="/usr/bin/llvm-link-18")
     parser.add_argument("--opt", default="/usr/bin/opt-18")
     parser.add_argument("--clang", default="/usr/bin/clang")

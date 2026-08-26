@@ -42,6 +42,9 @@ ALLOCATOR_MAGIC = b"EBPFOSPA"
 PUBLICATION_STATE_BYTES = PAGE_BYTES
 PUBLICATION_TRANSACTION_BYTES = 3 * PAGE_BYTES // 4
 REPLACEMENT_TRANSACTION_STATE_BYTES = 38 * 8
+APP_STATE_BYTES = 16 * PAGE_BYTES
+APP_STATE_HEADER_BYTES = 264
+APP_PAGE_RECORD_BYTES = 32
 REPLACEMENT_SOURCE_SYMBOL = "arch_cpu_idle_prepare"
 REPLACEMENT_SYMBOL = "arch_cpu_idle_prepare.__ebpfos_replacement_b"
 HANDOFF_DIRECT_MAP_BASE = 0xFFFF888000000000
@@ -112,6 +115,29 @@ def bpf_section_relocation_target(
         fail("executable BPF section target lacks canonical function identity")
     target = provider_address + encoded_offset + addend
     return target, candidates, encoded_offset
+
+
+def bpf_implicit_data_addend(buffer: bytes | bytearray, place: int,
+                             relocation_type: int) -> int:
+    """Decode an ELF SHT_REL addend from its BPF relocation field."""
+    if place < 0 or place >= len(buffer):
+        fail("BPF implicit relocation site escapes the runtime image")
+    if relocation_type == 1:
+        if (place + 16 > len(buffer) or buffer[place] != 0x18 or
+                buffer[place + 8] != 0):
+            fail("BPF implicit LDDW relocation site is malformed")
+        value = (struct.unpack_from("<I", buffer, place + 4)[0] |
+                 struct.unpack_from("<I", buffer, place + 12)[0] << 32)
+        return value if value < 1 << 63 else value - (1 << 64)
+    if relocation_type == 2:
+        if place + 8 > len(buffer):
+            fail("BPF implicit ABS64 relocation site is truncated")
+        return struct.unpack_from("<q", buffer, place)[0]
+    if relocation_type == 3:
+        if place + 4 > len(buffer):
+            fail("BPF implicit ABS32 relocation site is truncated")
+        return struct.unpack_from("<i", buffer, place)[0]
+    fail("BPF relocation type has no implicit data-addend semantics")
 
 
 def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
@@ -573,7 +599,8 @@ def parse_dwarf_nested_member(output: str, structure_name: str,
                  f"{structure_name}.{member_name}")
         if found:
             value = found[0]
-            if value["offset"] >= structure_bytes:
+            # A C flexible-array member begins exactly at sizeof(struct).
+            if value["offset"] > structure_bytes:
                 fail(f"compiled DWARF nested member escapes structure: "
                      f"{structure_name}.{member_name}")
             layouts.append({
@@ -1273,13 +1300,41 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     exception_stack_layout = dwarf_struct(
         vmlinux, dwarfdump, "exception_stacks")
     task_struct_layout = dwarf_struct(vmlinux, dwarfdump, "task_struct")
+    files_struct_layout = dwarf_struct(vmlinux, dwarfdump, "files_struct")
     mm_struct_layout = dwarf_struct(vmlinux, dwarfdump, "mm_struct")
     mm_pgd_layout = dwarf_nested_member(
         vmlinux, dwarfdump, "mm_struct", "pgd")
-    required_task_members = {"stack", "mm", "active_mm"}
+    required_task_members = {"stack", "mm", "active_mm", "pid", "tgid",
+                             "files"}
     if (not required_task_members.issubset(task_struct_layout["members"]) or
             mm_pgd_layout["structure_bytes"] != mm_struct_layout["bytes"]):
         fail("compiled boot task/MM DWARF layout is incomplete")
+    stdio_layout = {
+        "file_f_mode": dwarf_nested_member(
+            vmlinux, dwarfdump, "file", "f_mode"),
+        "file_f_op": dwarf_nested_member(
+            vmlinux, dwarfdump, "file", "f_op"),
+        "file_f_inode": dwarf_nested_member(
+            vmlinux, dwarfdump, "file", "f_inode"),
+        "fops_write": dwarf_nested_member(
+            vmlinux, dwarfdump, "file_operations", "write"),
+        "inode_i_mode": dwarf_nested_member(
+            vmlinux, dwarfdump, "inode", "i_mode"),
+        "console_data": dwarf_nested_member(
+            vmlinux, dwarfdump, "console", "data"),
+        "earlycon_port": dwarf_nested_member(
+            vmlinux, dwarfdump, "earlycon_device", "port"),
+        "uart_iobase": dwarf_nested_member(
+            vmlinux, dwarfdump, "uart_port", "iobase"),
+        "uart_regshift": dwarf_nested_member(
+            vmlinux, dwarfdump, "uart_port", "regshift"),
+        "uart_iotype": dwarf_nested_member(
+            vmlinux, dwarfdump, "uart_port", "iotype"),
+        "pid_numbers": dwarf_nested_member(
+            vmlinux, dwarfdump, "pid", "numbers"),
+        "upid_nr": dwarf_nested_member(
+            vmlinux, dwarfdump, "upid", "nr"),
+    }
     process_layout_lineage = {
         "id": source_component.stable_id(
             "tinyconfig-successor-process-layout-lineage-v1",
@@ -1606,6 +1661,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             resolution = ("successor-percpu-template-address"
                           if percpu_provider else "successor-provider")
         addend = value["addend"]
+        addend_kind = value.get("addend_kind")
+        if addend_kind not in {"explicit", "implicit"}:
+            fail("BPF relocation addend provenance is absent")
         section_targets = ()
         encoded_section_offset = None
         if (portal is None and value["type"] in {1, 2, 3, 10} and
@@ -1621,6 +1679,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             addend = 0
             resolution = "successor-section-offset-provider"
             section_offset_relocations += 1
+        elif addend_kind == "implicit" and value["type"] in {1, 2, 3}:
+            addend += bpf_implicit_data_addend(
+                buffer, place, value["type"])
+            resolution += "-implicit-addend"
         if value["type"] == 10:
             delta = target + addend - (virtual_base + place + 8)
             if delta & 7:
@@ -1750,6 +1812,27 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     vector_roots, idt_lineage = instantiate_compiled_idt(
         kernel_out, buffer, virtual_base, runtime_symbol_by_name,
         virtual_base + executor_names["__ebpfos_successor_ud_root_entry"])
+    timer_roots = [value for value in vector_roots
+                   if value["target_name"] ==
+                   "asm_sysvec_apic_timer_interrupt"]
+    timer_portals = [value for value in portal_table
+                     if value["direction"] == "native-to-bpf" and
+                     value["target_symbol"] ==
+                     timer_roots[0]["target_name"].removeprefix("asm_")] \
+        if len(timer_roots) == 1 else []
+    if len(timer_portals) != 1:
+        fail("successor APIC timer root has no unique canonical portal")
+    apic_timer_portal = {
+        "vector": timer_roots[0]["vector"],
+        "root_descriptor_id": timer_roots[0]["descriptor_id"],
+        "root_target": timer_roots[0]["target"],
+        "index": timer_portals[0]["index"],
+        "portal_identity": timer_portals[0]["id"],
+        "component_identity": timer_portals[0]["target_symbol_id"],
+        "component": timer_portals[0]["target_symbol"],
+        "donor_resource": False,
+        "native_fallback": 0,
+    }
 
     template_offset = percpu_template["virtual_offset"]
     template_bytes = percpu_template["bytes"]
@@ -1920,13 +2003,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if (not active_ist or active_ist[-1] > ist_count or
             active_ist[-1] > len(stack_members)):
         fail("compiled IDT IST roots exceed compiled exception stacks")
-    ist_stack_tops = {}
+    ist_stack_ranges = {}
     for ist in active_ist:
         member = exception_stack_layout["members"][stack_members[ist - 1]]
         top = member["offset"] + member["array_count"]
         if top > exception_stack_bytes:
             fail("compiled exception stack escapes its per-CPU state")
-        ist_stack_tops[ist] = top
+        ist_stack_ranges[ist] = (member["offset"], top)
     descriptor_lineage = {
         "id": source_component.stable_id(
             "tinyconfig-successor-cpu-descriptor-lineage-v1",
@@ -1980,7 +2063,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         write_unsigned(
             buffer, instance_offset + tss_relative + sp0_offset,
             cpu_stack_top, 8, "successor TSS ring-zero stack")
-        for ist, top in ist_stack_tops.items():
+        for ist, (_, top) in ist_stack_ranges.items():
             write_unsigned(
                 buffer, instance_offset + tss_relative + ist_offset +
                 (ist - 1) * 8,
@@ -2018,7 +2101,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "tss_sp0": cpu_stack_top,
             "tss_ist": {
                 str(ist): instance_address + exception_stack_relative + top
-                for ist, top in ist_stack_tops.items()},
+                for ist, (_, top) in ist_stack_ranges.items()},
+            "tss_ist_low": {
+                str(ist): instance_address + exception_stack_relative + low
+                for ist, (low, _) in ist_stack_ranges.items()},
             "descriptor_lineage_id": descriptor_lineage["id"],
             "internal_pointer_fixups": len(internal_percpu_fixups),
             "owner": "successor-typed-percpu-arena",
@@ -2222,6 +2308,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-root-publication-state",
         b"\0" * PUBLICATION_STATE_BYTES, "rw",
         "successor-root-graph-state")
+    app_state_offset = append_segment(
+        buffer, segments, "successor-application-migration-state",
+        b"\0" * APP_STATE_BYTES, "rw",
+        "successor-application-state")
     if (actual_allocator_metadata_offset != allocator_metadata_offset or
             actual_allocator_arena_offset != allocator_arena_offset):
         fail("successor allocator arena layout changed during materialization")
@@ -2469,6 +2559,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_cpu_stack_lows")
     executor_cpu_stack_highs = executor_names.get(
         "__ebpfos_successor_cpu_stack_highs")
+    executor_cpu_ist_stack_lows = executor_names.get(
+        "__ebpfos_successor_cpu_ist_stack_lows")
+    executor_cpu_ist_stack_highs = executor_names.get(
+        "__ebpfos_successor_cpu_ist_stack_highs")
     executor_verifier_entry = executor_names.get(
         "__ebpfos_successor_verifier_entry")
     executor_verifier_jobs = executor_names.get(
@@ -2503,6 +2597,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_transaction_source_digest")
     executor_transaction_replacement_digest = executor_names.get(
         "__ebpfos_successor_transaction_replacement_digest")
+    executor_application_state = executor_names.get(
+        "__ebpfos_successor_application_state_pointer")
+    executor_application_kernel_gs = executor_names.get(
+        "__ebpfos_successor_application_kernel_gs_base")
+    executor_task_pid_address = executor_names.get(
+        "__ebpfos_successor_task_pid_address")
+    executor_task_tgid_address = executor_names.get(
+        "__ebpfos_successor_task_tgid_address")
+    executor_pid_number_address = executor_names.get(
+        "__ebpfos_successor_pid_number_address")
     if (executor_context_pointer is None or
             executor_ud_fallback_pointer is None or
             executor_cpu_entry_target is None or executor_cpu_contexts is None or
@@ -2510,6 +2614,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_cpu_transaction_contexts is None or
             executor_cpu_stack_lows is None or
             executor_cpu_stack_highs is None or
+            executor_cpu_ist_stack_lows is None or
+            executor_cpu_ist_stack_highs is None or
             executor_verifier_entry is None or
             executor_verifier_jobs is None or
             executor_verifier_job_count is None or
@@ -2527,6 +2633,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_transaction_replacement_target is None or
             executor_transaction_source_digest is None or
             executor_transaction_replacement_digest is None or
+            executor_application_state is None or
+            executor_application_kernel_gs is None or
+            executor_task_pid_address is None or
+            executor_task_tgid_address is None or
+            executor_pid_number_address is None or
             executor_publication_cpu_flags is None or
             cpu_entry_component is None):
         fail("successor executor root pointer symbols are absent")
@@ -2596,6 +2707,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, executor_transaction_state, replacement_transaction_state, 8,
         "successor replacement transaction state pointer")
     write_unsigned(
+        buffer, executor_application_state, virtual_base + app_state_offset, 8,
+        "successor application migration state pointer")
+    write_unsigned(
+        buffer, executor_application_kernel_gs, percpu_deltas[0], 8,
+        "successor application kernel GS base")
+    write_unsigned(
         buffer, executor_transaction_source_target,
         replacement_component["source_address"], 8,
         "successor replacement source target")
@@ -2644,6 +2761,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             virtual_base + cpu_stacks_offset +
             (cpu + 1) * args.cpu_stack_bytes, 8,
             "successor per-CPU hardware stack high")
+        for ist in range(1, 8):
+            low = percpu_instances[cpu]["tss_ist_low"].get(str(ist), 0)
+            high = percpu_instances[cpu]["tss_ist"].get(str(ist), 0)
+            if bool(low) != bool(high) or (low and low >= high):
+                fail("successor per-CPU IST stack range is invalid")
+            slot = (cpu * 7 + ist - 1) * 8
+            write_unsigned(
+                buffer, executor_cpu_ist_stack_lows + slot, low, 8,
+                "successor per-CPU IST stack low")
+            write_unsigned(
+                buffer, executor_cpu_ist_stack_highs + slot, high, 8,
+                "successor per-CPU IST stack high")
 
     direct_map_aliases = successor_direct_map_aliases(
         segments, virtual_base, physical_base, permission_overrides,
@@ -2662,10 +2791,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     init_task = runtime_symbol("init_task")
     init_mm = runtime_symbol("init_mm")
     init_top_pgt = runtime_symbol("init_top_pgt", PAGE_BYTES)
+    init_files = runtime_symbol("init_files")
+    init_struct_pid = runtime_symbol("init_struct_pid")
     if (init_task["implementation"] != "canonical-bpf" or
             init_task["bytes"] != task_struct_layout["bytes"] or
             init_mm["implementation"] != "canonical-bpf" or
             init_mm["bytes"] < mm_struct_layout["bytes"] or
+            init_files["implementation"] != "canonical-bpf" or
+            init_struct_pid["implementation"] != "canonical-bpf" or
             init_top_pgt["implementation"] !=
             "generated-assembly-semantic"):
         fail("compiled boot task/MM symbols are not successor-owned state")
@@ -2744,6 +2877,91 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if state_pointer(init_mm, mm_pgd_layout["offset"],
                      "successor init_mm.pgd") != successor_pgd_pointer:
         fail("successor init_mm page-table binding was not materialized")
+
+    stdio_file = runtime_symbol("__ebpfos_successor_stdio_file", PAGE_BYTES)
+    stdio_fops = runtime_symbol("__ebpfos_successor_stdio_fops", PAGE_BYTES)
+    stdio_inode = runtime_symbol("__ebpfos_successor_stdio_inode", PAGE_BYTES)
+    early_console = runtime_symbol(
+        "__ebpfos_successor_early_console", PAGE_BYTES)
+    earlycon_device = runtime_symbol(
+        "__ebpfos_successor_earlycon_device", PAGE_BYTES)
+    console_write = runtime_symbol(
+        "__ebpfos_successor_linux_console_file_write")
+    early_console_write = runtime_symbol("early_serial8250_write")
+    if any(value["implementation"] != "canonical-bpf" for value in (
+            stdio_file, stdio_fops, stdio_inode, early_console,
+            earlycon_device, console_write, early_console_write)):
+        fail("successor stdio component graph is not canonical BPF")
+
+    def member_write(symbol: Mapping[str, Any], layout_name: str,
+                     value: int, bytes_count: int, what: str) -> None:
+        layout_value = stdio_layout[layout_name]
+        if (layout_value["structure_bytes"] > symbol["bytes"] or
+                layout_value["offset"] + bytes_count > symbol["bytes"]):
+            fail(f"{what} escapes its successor typed object")
+        write_unsigned(buffer, symbol["virtual_offset"] +
+                       layout_value["offset"], value, bytes_count, what)
+
+    # Standard Linux fd lookup and vfs_write remain canonical components.
+    # Only object instantiation and the signature adapter are generated here.
+    member_write(stdio_file, "file_f_mode",
+                 (1 << 1) | (1 << 18) | (1 << 21), 4,
+                 "successor stdio file mode")
+    member_write(stdio_file, "file_f_op", stdio_fops["virtual_address"], 8,
+                 "successor stdio file operations")
+    member_write(stdio_file, "file_f_inode",
+                 stdio_inode["virtual_address"], 8,
+                 "successor stdio inode")
+    member_write(stdio_fops, "fops_write",
+                 console_write["virtual_address"], 8,
+                 "successor stdio canonical write component")
+    member_write(stdio_inode, "inode_i_mode", 0x2000, 2,
+                 "successor stdio character inode mode")
+    member_write(early_console, "console_data",
+                 earlycon_device["virtual_address"], 8,
+                 "successor early console device")
+    port_address = (earlycon_device["virtual_address"] +
+                    stdio_layout["earlycon_port"]["offset"])
+    def port_member_write(layout_name: str, value: int, bytes_count: int,
+                          what: str) -> None:
+        member = stdio_layout[layout_name]
+        offset = stdio_layout["earlycon_port"]["offset"] + member["offset"]
+        if offset + bytes_count > earlycon_device["bytes"]:
+            fail(f"{what} escapes successor earlycon device")
+        write_unsigned(buffer, earlycon_device["virtual_offset"] + offset,
+                       value, bytes_count, what)
+
+    port_member_write("uart_iobase", 0x3f8, 8,
+                      "successor UART PIO base")
+    port_member_write("uart_regshift", 0, 1,
+                      "successor UART register shift")
+    port_member_write("uart_iotype", 0, 4,
+                      "successor UART PIO type")
+    if port_address != (earlycon_device["virtual_address"] +
+                        stdio_layout["earlycon_port"]["offset"]):
+        fail("successor early console port address differs")
+    fd_array_offset = files_struct_layout["members"]["fd_array"]["offset"]
+    if files_struct_layout["members"]["fd_array"]["array_count"] < 2:
+        fail("compiled init_files lacks stdout descriptor capacity")
+    write_unsigned(buffer, init_files["virtual_offset"] + fd_array_offset + 8,
+                   stdio_file["virtual_address"], 8,
+                   "successor stdout file descriptor")
+
+    pid_number_address = (init_struct_pid["virtual_address"] +
+                          stdio_layout["pid_numbers"]["offset"] +
+                          stdio_layout["upid_nr"]["offset"])
+    task_pid_address = (init_task["virtual_address"] +
+                        task_struct_layout["members"]["pid"]["offset"])
+    task_tgid_address = (init_task["virtual_address"] +
+                         task_struct_layout["members"]["tgid"]["offset"])
+    for pointer, address, what in (
+            (executor_task_pid_address, task_pid_address,
+             "successor task PID migration target"),
+            (executor_task_tgid_address, task_tgid_address,
+             "successor task TGID migration target"),
+            (executor_pid_number_address, pid_number_address,
+             "successor struct pid migration target")):
+        write_unsigned(buffer, pointer, address, 8, what)
     boot_state = {
         "id": source_component.stable_id(
             "tinyconfig-successor-boot-task-mm-state-v1",
@@ -2782,6 +3000,32 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         },
         "compiled_task_mm": task_mm_pointer,
         "compiled_task_active_mm": active_mm_pointer,
+        "stdio": {
+            "file": stdio_file["virtual_address"],
+            "file_operations": stdio_fops["virtual_address"],
+            "inode": stdio_inode["virtual_address"],
+            "write_component": console_write["virtual_address"],
+            "write_component_identity": console_write["id"],
+            "early_console_component": early_console_write["virtual_address"],
+            "early_console_component_identity": early_console_write["id"],
+            "early_console": early_console["virtual_address"],
+            "earlycon_device": earlycon_device["virtual_address"],
+            "uart_port": port_address,
+            "uart_iobase": 0x3f8,
+            "stdout_fd": 1,
+            "owner": "successor-typed-stdio-object-graph",
+            "donor_resource": False,
+            "native_fallback": 0,
+        },
+        "pid_migration": {
+            "task_pid": task_pid_address,
+            "task_tgid": task_tgid_address,
+            "pid_number": pid_number_address,
+            "source": "successor-application-state.donor_pid_tgid",
+            "owner": "generated-handoff-state-instantiation",
+            "donor_resource": False,
+            "native_fallback": 0,
+        },
         "current_task_addresses": [
             value["current_task_address"] for value in percpu_instances],
         "current_task_pointers": current_task_pointers,
@@ -2876,6 +3120,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "__ebpfos_successor_ud_root_entry"],
             "cpu_root_entry": virtual_base + executor_names[
                 "__ebpfos_successor_cpu_root_entry"],
+            "application_resume": virtual_base + executor_names[
+                "__ebpfos_successor_application_resume"],
             "component_probe": virtual_base + executor_names[
                 COMPONENT_PROBE_SYMBOL],
             "component_executor": virtual_base + executor_names[
@@ -2978,6 +3224,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "free_page_arena": virtual_base + allocator_arena_offset,
             "free_page_arena_physical": physical_base + allocator_arena_offset,
             "free_page_bytes": args.free_page_bytes,
+            "application_state": virtual_base + app_state_offset,
+            "application_state_physical": physical_base + app_state_offset,
+            "application_state_bytes": APP_STATE_BYTES,
+            "application_page_capacity":
+                (APP_STATE_BYTES - APP_STATE_HEADER_BYTES) //
+                APP_PAGE_RECORD_BYTES,
+            "application_page_arena": virtual_base + allocator_arena_offset,
+            "application_page_arena_physical":
+                physical_base + allocator_arena_offset,
+            "application_page_arena_bytes": args.free_page_bytes,
             "publication_state": virtual_base + publication_state_offset,
             "publication_capacity": PUBLICATION_TRANSACTION_BYTES,
             "replacement_transaction_state": replacement_transaction_state,
@@ -3002,7 +3258,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 index * args.cpu_stack_bytes
                 for index in range(args.cpu_count)
             ],
+            "cpu_ist_stack_lows": [
+                [percpu_instances[cpu]["tss_ist_low"].get(str(ist), 0)
+                 for ist in range(1, 8)]
+                for cpu in range(args.cpu_count)
+            ],
+            "cpu_ist_stack_highs": [
+                [percpu_instances[cpu]["tss_ist"].get(str(ist), 0)
+                 for ist in range(1, 8)]
+                for cpu in range(args.cpu_count)
+            ],
             "halt_koperations": halt_koperations,
+            "apic_timer_portal": apic_timer_portal,
             "native_execution_ranges": native_execution_ranges,
         }
         machine_roots = []
@@ -3115,10 +3382,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "published": False, "donor_resource": False,
             "native_fallback": 0,
         })
-        timer_roots = [value for value in vector_roots
-                       if value["target_name"] ==
-                       "asm_sysvec_apic_timer_interrupt"]
-        uart_component = runtime_symbol_by_name.get("serial8250_console_write")
+        uart_component = runtime_symbol_by_name.get("early_serial8250_write")
         if len(timer_roots) != 1 or uart_component is None or \
                 uart_component["implementation"] != "canonical-bpf":
             fail("successor APIC/UART compiled roots are absent")
@@ -3266,6 +3530,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "active_ist_roots": len(active_ist),
                 "allocator_pages": allocator_state["pages"],
                 "allocator_free_pages": allocator_state["free_pages"],
+                "application_state_pages": APP_STATE_BYTES // PAGE_BYTES,
+                "application_page_capacity":
+                    (APP_STATE_BYTES - APP_STATE_HEADER_BYTES) //
+                    APP_PAGE_RECORD_BYTES,
                 "publication_state_pages":
                     PUBLICATION_STATE_BYTES // PAGE_BYTES,
                 "cpu_stacks": args.cpu_count,
@@ -3321,6 +3589,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "per_cpu_gdt_tss_roots_materialized": True,
             "per_cpu_descriptor_koperations_semantic_bound": True,
             "successor_free_page_arena_instantiated": True,
+            "successor_application_migration_state_instantiated": True,
+            "successor_application_page_arena_instantiated": True,
             "successor_root_publication_state_instantiated": True,
             "successor_replacement_transaction_state_instantiated": True,
             "successor_different_digest_replacement_materialized": True,
@@ -3336,8 +3606,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "boundary": {
                 "relocations": "all closure and executor relocations are materialized at successor addresses",
                 "publication": "CPU roots and page tables are not yet switched",
-                "allocator": "typed free pages are successor-owned; compiled Linux allocator dynamic state migration remains required",
-                "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; application task/VMA state migration and root publication remain required",
+                "allocator": "typed free pages are successor-owned; application page consumption and compiled Linux allocator dynamic state migration remain required",
+                "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; the typed application migration arena is empty until donor state capture",
                 "native_fallback": "forbidden",
             },
         }
@@ -3363,9 +3633,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--physical-base", default="0x02000000")
     parser.add_argument("--cpu-count", type=int, default=4)
     parser.add_argument("--cpu-stack-bytes", type=int, default=65536)
-    parser.add_argument("--free-page-bytes", type=int, default=4 * 1024 * 1024)
+    parser.add_argument("--free-page-bytes", type=int, default=8 * 1024 * 1024)
     parser.add_argument("--physical-reservation-bytes", type=int,
-                        default=16 * 1024 * 1024)
+                        default=24 * 1024 * 1024)
     return parser.parse_args(argv)
 
 

@@ -459,6 +459,43 @@ def structural_profile_opcodes(parsed: Mapping[str, Any]) -> list[str]:
     return [f"0x{value:02x}" for value in sorted(values)]
 
 
+def parsed_load_image(image_dir: pathlib.Path,
+                      manifest: Mapping[str, Any]) -> dict[str, Any]:
+    """Reconstruct every packed canonical BPF section, including extensions."""
+    section_artifact = manifest.get("artifacts", {}).get(
+        "load-sections.ndjson", {})
+    sections_path = image_dir / "load-sections.ndjson"
+    if (section_artifact.get("sha256") !=
+            source_component.sha256_file(sections_path) or
+            not isinstance(section_artifact.get("records"), int)):
+        fail("successor load section identity differs")
+    records = target_component_graph.load_records(
+        sections_path, section_artifact["records"])
+    arenas: dict[str, bytes] = {}
+    data = bytearray()
+    sections = []
+    for value in records:
+        arena_name = value["arena"] + ".bin"
+        arena_artifact = manifest.get("artifacts", {}).get(arena_name, {})
+        arena_path = image_dir / arena_name
+        if (arena_artifact.get("sha256") !=
+                source_component.sha256_file(arena_path)):
+            fail("successor BPF arena identity differs")
+        arena = arenas.setdefault(arena_name, arena_path.read_bytes())
+        start = value["arena_offset"]
+        raw = arena[start:start + value["bytes"]]
+        if len(raw) != value["bytes"]:
+            fail("successor BPF load section escapes its arena")
+        offset = len(data)
+        data.extend(raw)
+        sections.append({
+            "index": value["section_index"], "name": value["section"],
+            "type": value["section_type"], "flags": value["flags"],
+            "offset": offset, "size": value["bytes"],
+        })
+    return {"data": bytes(data), "sections": sections}
+
+
 def generate(args: argparse.Namespace) -> dict[str, Any]:
     image_dir = pathlib.Path(args.successor_image).resolve()
     portal_dir = pathlib.Path(args.portals).resolve()
@@ -486,7 +523,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     relocations = target_component_graph.load_records(
         image_dir / "load-relocations.ndjson",
         image_manifest["artifacts"]["load-relocations.ndjson"]["records"])
-    parsed = elf_audit.parse_elf(bpf_path, allow_duplicate_section_names=True)
+    parsed = parsed_load_image(image_dir, image_manifest)
     units, profile = structural_verify(
         parsed, relocations, args.successor_stack_arena_bytes)
     dataflow, dataflow_profile = fixed_profile_verify(

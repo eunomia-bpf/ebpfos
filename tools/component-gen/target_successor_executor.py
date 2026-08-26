@@ -37,6 +37,50 @@ PORTAL_ABI_STACK_POINTER_READ = 3
 PORTAL_ABI_STACK_POINTER_WRITE = 4
 PORTAL_ABI_STACK_CALL = 5
 PORTAL_ABI_IRQ_STACK_CALL = 6
+PORTAL_ABI_USER_ACCESS_ENABLE = 7
+PORTAL_ABI_USER_ACCESS_DISABLE = 8
+PORTAL_ABI_USER_COPY_STRING = 9
+
+USER_ACCESS_ALT_TEMPLATE = (
+    "# ALT: oldinstr\\0A771:\\0A\\09\\0A772:\\0A# ALT: padding\\0A"
+    ".skip -(((775f-774f)-(772b-771b)) > 0) * "
+    "((775f-774f)-(772b-771b)),0x90\\0A773:\\0A"
+    ".pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A"
+    " .long 771b - .\\0A .long 774f - .\\0A"
+    " .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A"
+    " .byte 775f-774f\\0A.popsection\\0A"
+    ".pushsection .altinstr_replacement, \\22ax\\22\\0A"
+    "912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; "
+    ".long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A"
+    "774:\\0A\\09{instruction}\\0A775:\\0A.popsection\\0A")
+USER_COPY_STRING_TEMPLATE = (
+    "1:\\0A\\09# ALT: oldinstr\\0A771:\\0A\\09rep movsb\\0A772:\\0A"
+    "# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * "
+    "((775f-774f)-(772b-771b)),0x90\\0A773:\\0A"
+    ".pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A"
+    " .long 771b - .\\0A .long 774f - .\\0A"
+    " .4byte (((1 << 0) << 16) $| ((18*32+ 4)))\\0A"
+    " .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A"
+    ".pushsection .altinstr_replacement, \\22ax\\22\\0A"
+    "912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; "
+    ".long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A"
+    "774:\\0A\\09call rep_movs_alternative\\0A775:\\0A.popsection\\0A"
+    "2:\\0A .pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A"
+    " .balign 4\\0A .long (1b) - .\\0A .long (2b) - .\\0A"
+    " .long 3 \\0A .popsection\\0A")
+USER_COPY_STRING_CONSTRAINTS = (
+    "={cx},={di},={si},={rsp},0,1,2,{rsp},~{memory},~{rax},~{dirflag},"
+    "~{fpsr},~{flags}")
+USER_COPY_STRING_ARGUMENTS = [
+    {"llvm_prefix": "i64", "type": "i64", "value": "dynamic",
+     "value_kind": "dynamic"},
+    {"llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+     "value_kind": "dynamic"},
+    {"llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+     "value_kind": "dynamic"},
+    {"llvm_prefix": "i64", "type": "i64", "value": "dynamic",
+     "value_kind": "dynamic"},
+]
 
 IRQ_STACK_CALL_TEMPLATE = (
     "movq\\09%rsp, ($3)\\09\\09\\09\\09\\0A"
@@ -132,6 +176,23 @@ def portal_abi(portal: Mapping[str, Any]) -> int:
         constraints)
     if len(consuming) != len(arguments):
         fail("portal semantic descriptor constraint arity differs")
+    if (descriptor.get("abi") == "direct" and
+            descriptor.get("signature") ==
+            "sret:{ i64, ptr, ptr, i64 }(i64,ptr,ptr,i64)" and
+            descriptor.get("template") == USER_COPY_STRING_TEMPLATE and
+            constraints == USER_COPY_STRING_CONSTRAINTS and
+            arguments == USER_COPY_STRING_ARGUMENTS):
+        return PORTAL_ABI_USER_COPY_STRING
+    if (descriptor.get("abi") == "direct" and
+            descriptor.get("signature") == "void()" and
+            constraints == "~{memory},~{dirflag},~{fpsr},~{flags}" and
+            arguments == []):
+        if descriptor.get("template") == \
+                USER_ACCESS_ALT_TEMPLATE.format(instruction="stac"):
+            return PORTAL_ABI_USER_ACCESS_ENABLE
+        if descriptor.get("template") == \
+                USER_ACCESS_ALT_TEMPLATE.format(instruction="clac"):
+            return PORTAL_ABI_USER_ACCESS_DISABLE
     if (descriptor.get("abi") == "typed-frame" and
             descriptor.get("signature") ==
             "sret:{ ptr, i64 }(ptr,ptr,ptr,ptr,i64)" and
@@ -139,6 +200,18 @@ def portal_abi(portal: Mapping[str, Any]) -> int:
             constraints == IRQ_STACK_CALL_CONSTRAINTS and
             arguments == IRQ_STACK_CALL_ARGUMENTS):
         return PORTAL_ABI_IRQ_STACK_CALL
+    branch_destinations = descriptor.get("branch_destinations")
+    if (descriptor.get("abi") == "direct" and
+            isinstance(descriptor.get("signature"), str) and
+            descriptor["signature"].startswith("branch:") and
+            isinstance(branch_destinations, int) and
+            branch_destinations >= 2 and
+            descriptor["signature"].endswith(f"/{branch_destinations}")):
+        # asm-goto destinations are relocation-bound into the generated,
+        # verifier-proven KOperation leaf.  The leaf returns the selected
+        # destination ordinal to canonical BPF; its label operand is not an
+        # unbound run-time immediate supplied by the caller.
+        return PORTAL_ABI_DIRECT
     if (descriptor.get("abi") == "direct" and
             descriptor.get("signature") == "i64(i64)" and
             descriptor.get("template") == "call preempt_schedule_thunk" and
@@ -296,7 +369,10 @@ enum {{ PORTAL_ABI_DIRECT = {PORTAL_ABI_DIRECT},
         PORTAL_ABI_STACK_POINTER_READ = {PORTAL_ABI_STACK_POINTER_READ},
         PORTAL_ABI_STACK_POINTER_WRITE = {PORTAL_ABI_STACK_POINTER_WRITE},
         PORTAL_ABI_STACK_CALL = {PORTAL_ABI_STACK_CALL},
-        PORTAL_ABI_IRQ_STACK_CALL = {PORTAL_ABI_IRQ_STACK_CALL} }};
+        PORTAL_ABI_IRQ_STACK_CALL = {PORTAL_ABI_IRQ_STACK_CALL},
+        PORTAL_ABI_USER_ACCESS_ENABLE = {PORTAL_ABI_USER_ACCESS_ENABLE},
+        PORTAL_ABI_USER_ACCESS_DISABLE = {PORTAL_ABI_USER_ACCESS_DISABLE},
+        PORTAL_ABI_USER_COPY_STRING = {PORTAL_ABI_USER_COPY_STRING} }};
 enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
         MAX_EXECUTOR_STEPS = {max_steps},
         PERCPU_LDDW_SRC = {target_successor_verifier.PERCPU_LDDW_SRC_REG} }};
@@ -429,6 +505,53 @@ struct ebpfos_successor_transaction_state {{
     volatile u64 exact_rollback;
     volatile u64 failure;
 }};
+
+enum {{ APPLICATION_STATE_MAGIC = 0x454250464f534150ULL,
+        APPLICATION_STATE_VERSION = 1, APPLICATION_RESUMED = 1 }};
+
+struct ebpfos_successor_application_state {{
+    volatile u64 magic;
+    volatile u32 version;
+    volatile u32 header_bytes;
+    volatile u32 page_record_bytes;
+    volatile u32 page_capacity;
+    volatile u32 page_count;
+    volatile u32 donor_pid;
+    volatile u32 donor_tgid;
+    volatile u32 retired;
+    volatile u32 resume_state;
+    volatile u64 user_rip;
+    volatile u64 user_rsp;
+    volatile u64 user_rflags;
+    volatile u64 user_rax;
+    volatile u64 user_rbx;
+    volatile u64 user_rcx;
+    volatile u64 user_rdx;
+    volatile u64 user_rsi;
+    volatile u64 user_rdi;
+    volatile u64 user_rbp;
+    volatile u64 user_r8;
+    volatile u64 user_r9;
+    volatile u64 user_r10;
+    volatile u64 user_r11;
+    volatile u64 user_r12;
+    volatile u64 user_r13;
+    volatile u64 user_r14;
+    volatile u64 user_r15;
+    volatile u64 user_cs;
+    volatile u64 user_ss;
+    volatile u64 copied_bytes;
+    volatile u64 allocator_pages_consumed;
+    volatile u64 donor_pages_poisoned;
+    volatile u64 donor_pages_reclaimed;
+    volatile u64 donor_fault_address;
+    volatile u64 user_fs_base;
+    volatile u64 user_gs_base;
+}};
+
+void __ebpfos_successor_application_resume(
+    struct ebpfos_successor_application_state *state)
+    __attribute__((noreturn));
 
 static int run(struct ebpfos_successor_context *ctx, u64 entry,
                struct ebpfos_successor_invocation *out, u32 nested,
@@ -635,6 +758,7 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
     native_portal_fn invoke;
     u8 *encoding, *percpu_source;
     u64 offset, template_address, target, stack_pointer;
+    u64 copy_count, copy_destination, copy_source;
     u64 callback, irq_stack, pt_regs, duplicate_irq_stack, saved_stack;
     s64 relative;
     u32 nested_index;
@@ -684,6 +808,43 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
             return BAD_MEMORY;
         r[10] = r[1];
         r[0] = 0;
+    }} else if (portal->abi == PORTAL_ABI_USER_ACCESS_ENABLE) {{
+        if (portal->semantic_target0 || portal->semantic_target1)
+            return BAD_PORTAL;
+        __asm__ __volatile__("stac" ::: "memory");
+        r[0] = 0;
+    }} else if (portal->abi == PORTAL_ABI_USER_ACCESS_DISABLE) {{
+        if (portal->semantic_target0 || portal->semantic_target1)
+            return BAD_PORTAL;
+        __asm__ __volatile__("clac" ::: "memory");
+        r[0] = 0;
+    }} else if (portal->abi == PORTAL_ABI_USER_COPY_STRING) {{
+        if (portal->semantic_target0 || portal->semantic_target1 ||
+            ctx->stack_virtual_start + ctx->stack_bytes <
+                ctx->stack_virtual_start ||
+            r[5] < ctx->stack_virtual_start ||
+            r[5] > ctx->stack_virtual_start + ctx->stack_bytes ||
+            (r[5] & 7))
+            return BAD_PORTAL;
+        if (r[2] > STACK_FRAME_BYTES ||
+            r[4] >= 0x0000800000000000ULL ||
+            r[2] > 0x0000800000000000ULL - r[4] ||
+            !resolve(ctx, r[1], 32, RIGHT_R | RIGHT_W, RESOURCE_STACK) ||
+            !resolve(ctx, r[3], r[2], RIGHT_R | RIGHT_W, RESOURCE_STACK))
+            return BAD_MEMORY;
+        copy_count = r[2];
+        copy_destination = r[3];
+        copy_source = r[4];
+        __asm__ __volatile__("rep movsb"
+                             : "+c"(copy_count), "+D"(copy_destination),
+                               "+S"(copy_source)
+                             : : "memory");
+        if (store(ctx, r[1], 0, copy_count, 8) ||
+            store(ctx, r[1], 8, copy_destination, 8) ||
+            store(ctx, r[1], 16, copy_source, 8) ||
+            store(ctx, r[1], 24, r[5], 8))
+            return BAD_MEMORY;
+        r[0] = r[1];
     }} else if (portal->abi == PORTAL_ABI_STACK_CALL) {{
         if (portal->semantic_target0 || portal->semantic_target1)
             return BAD_PORTAL;
@@ -912,6 +1073,10 @@ u64 __ebpfos_successor_cpu_stack_lows[4];
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_cpu_stack_highs[4];
 __attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_ist_stack_lows[4][7];
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_ist_stack_highs[4][7];
+__attribute__((section(".data.successor.executor"), used))
 struct ebpfos_successor_machine __ebpfos_successor_cpu_machines[4];
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_verifier_entry;
@@ -947,6 +1112,16 @@ __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_transaction_source_digest[4];
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_transaction_replacement_digest[4];
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_application_state_pointer;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_application_kernel_gs_base;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_task_pid_address;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_task_tgid_address;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_pid_number_address;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_publication_cpu_flags[4];
 
@@ -1027,6 +1202,54 @@ __asm__(
 "9: hlt\\n"
 "jmp 9b\\n"
 ".size __ebpfos_successor_cpu_root_entry, .-__ebpfos_successor_cpu_root_entry\\n"
+".balign 16\\n"
+".globl __ebpfos_successor_application_resume\\n"
+".type __ebpfos_successor_application_resume,@function\\n"
+"__ebpfos_successor_application_resume:\\n"
+"cli\\n"
+"movq %rdi, %r10\\n"
+"movq __ebpfos_successor_application_kernel_gs_base(%rip), %r8\\n"
+"movl $0xc0000101, %ecx\\n"
+"movl %r8d, %eax\\n"
+"shrq $32, %r8\\n"
+"movl %r8d, %edx\\n"
+"wrmsr\\n"
+"movq 248(%r10), %r8\\n"
+"movl $0xc0000100, %ecx\\n"
+"movl %r8d, %eax\\n"
+"shrq $32, %r8\\n"
+"movl %r8d, %edx\\n"
+"wrmsr\\n"
+"movq 256(%r10), %r8\\n"
+"movl $0xc0000102, %ecx\\n"
+"movl %r8d, %eax\\n"
+"shrq $32, %r8\\n"
+"movl %r8d, %edx\\n"
+"wrmsr\\n"
+"movq %r10, %rax\\n"
+"pushq 200(%rax)\\n"
+"pushq 56(%rax)\\n"
+"pushq 64(%rax)\\n"
+"pushq 192(%rax)\\n"
+"pushq 48(%rax)\\n"
+"movq 80(%rax), %rbx\\n"
+"movq 88(%rax), %rcx\\n"
+"movq 96(%rax), %rdx\\n"
+"movq 104(%rax), %rsi\\n"
+"movq 120(%rax), %rbp\\n"
+"movq 128(%rax), %r8\\n"
+"movq 136(%rax), %r9\\n"
+"movq 144(%rax), %r10\\n"
+"movq 152(%rax), %r11\\n"
+"movq 160(%rax), %r12\\n"
+"movq 168(%rax), %r13\\n"
+"movq 176(%rax), %r14\\n"
+"movq 184(%rax), %r15\\n"
+"movq 112(%rax), %rdi\\n"
+"movq 72(%rax), %rax\\n"
+"swapgs\\n"
+"iretq\\n"
+".size __ebpfos_successor_application_resume, .-__ebpfos_successor_application_resume\\n"
 ".popsection\\n");
 
 /* This one-page bridge is emitted from the same authenticated semantic unit as
@@ -1153,7 +1376,13 @@ static int successor_reverify(struct ebpfos_successor_context *ctx)
         status = run(ctx, __ebpfos_successor_verifier_entry,
                      &verification, 0,
                      (struct ebpfos_successor_machine *)0);
-        if (status || verification.value) return status ? status : BAD_EXEC;
+        if (status || verification.value) {{
+            ctx->fault_pc = __ebpfos_successor_verifier_entry;
+            ctx->fault_address = __ebpfos_successor_verifier_jobs +
+                index * sizeof(*jobs);
+            ctx->fault_bytes = status ? (u64)(s64)status : verification.value;
+            return status ? status : BAD_EXEC;
+        }}
     }}
     return OK;
 }}
@@ -1299,6 +1528,58 @@ fail:
     return status;
 }}
 
+static int successor_all_cpus_published(void)
+{{
+    u32 cpu;
+    for (cpu = 0; cpu < 4; ++cpu)
+        if (__ebpfos_successor_publication_cpu_flags[cpu] != 2)
+            return 0;
+    return 1;
+}}
+
+static int successor_application_resume_if_ready(u64 cpu)
+{{
+    struct ebpfos_successor_application_state *application;
+    volatile u32 *task_pid;
+    volatile u32 *task_tgid;
+    volatile u32 *pid_number;
+    if (cpu) return OK;
+    if (!successor_all_cpus_published()) return OK;
+    application = (struct ebpfos_successor_application_state *)(unsigned long)
+        __ebpfos_successor_application_state_pointer;
+    if (!application || application->magic != APPLICATION_STATE_MAGIC ||
+        application->version != APPLICATION_STATE_VERSION ||
+        application->header_bytes != 264 ||
+        application->page_record_bytes != 32 ||
+        !application->page_count ||
+        application->page_count > application->page_capacity ||
+        !application->retired ||
+        application->donor_pages_poisoned < application->page_count ||
+        application->donor_pages_reclaimed < application->page_count ||
+        application->donor_pages_poisoned !=
+            application->donor_pages_reclaimed ||
+        !application->donor_fault_address ||
+        !application->user_rip || !application->user_rsp ||
+        (application->user_cs & 3) != 3 ||
+        (application->user_ss & 3) != 3 || application->resume_state)
+        return BAD_ARGUMENT;
+    task_pid = (volatile u32 *)(unsigned long)
+        __ebpfos_successor_task_pid_address;
+    task_tgid = (volatile u32 *)(unsigned long)
+        __ebpfos_successor_task_tgid_address;
+    pid_number = (volatile u32 *)(unsigned long)
+        __ebpfos_successor_pid_number_address;
+    if (!application->donor_pid || !application->donor_tgid ||
+        !task_pid || !task_tgid || !pid_number)
+        return BAD_ARGUMENT;
+    *task_pid = application->donor_pid;
+    *task_tgid = application->donor_tgid;
+    *pid_number = application->donor_pid;
+    application->resume_state = APPLICATION_RESUMED;
+    __asm__ volatile("" : : : "memory");
+    __ebpfos_successor_application_resume(application);
+}}
+
 __attribute__((section(".text.successor.executor"), used))
 int __ebpfos_successor_cpu_component_probe(u64 cpu)
 {{
@@ -1433,12 +1714,20 @@ int __ebpfos_successor_cpu_component_executor(u64 cpu)
             __ebpfos_successor_component_probe_store_or_mask))
         return status == OUT_OF_FUEL ? -20 : status;
     __ebpfos_successor_publication_cpu_flags[cpu] = 2;
+    if (!cpu) {{
+        while (!successor_all_cpus_published())
+            __asm__ volatile("pause" : : : "memory");
+        status = successor_application_resume_if_ready(cpu);
+        if (status) return status;
+    }}
     for (;;) {{
         ctx->fuel = MAX_EXECUTOR_STEPS;
         status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
                      machine);
         if (status != OUT_OF_FUEL) return status;
         status = successor_transaction_step(cpu);
+        if (status) return status;
+        status = successor_application_resume_if_ready(cpu);
         if (status) return status;
     }}
 }}
@@ -1460,11 +1749,17 @@ int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
 __attribute__((section(".text.successor.executor"), used, noinline))
 static u32 cpu_for_stack(u64 address)
 {{
-    u32 cpu;
-    for (cpu = 0; cpu < 4; ++cpu)
+    u32 cpu, ist;
+    for (cpu = 0; cpu < 4; ++cpu) {{
         if (address >= __ebpfos_successor_cpu_stack_lows[cpu] &&
             address < __ebpfos_successor_cpu_stack_highs[cpu])
             return cpu;
+        for (ist = 0; ist < 7; ++ist)
+            if (__ebpfos_successor_cpu_ist_stack_lows[cpu][ist] &&
+                address >= __ebpfos_successor_cpu_ist_stack_lows[cpu][ist] &&
+                address < __ebpfos_successor_cpu_ist_stack_highs[cpu][ist])
+                return cpu;
+    }}
     return 4;
 }}
 
@@ -1643,6 +1938,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "__ebpfos_successor_cpu_bootstrap",
             "__ebpfos_successor_cpu_component_probe",
             "__ebpfos_successor_cpu_component_executor",
+            "__ebpfos_successor_application_resume",
             "__ebpfos_successor_handoff_preflight",
             "__ebpfos_successor_handoff_publish",
         }
@@ -1723,6 +2019,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         PORTAL_ABI_STACK_POINTER_WRITE,
                         PORTAL_ABI_STACK_CALL,
                         PORTAL_ABI_IRQ_STACK_CALL)),
+                "user_access_portals": sum(
+                    portal_abis.count(value) for value in (
+                        PORTAL_ABI_USER_ACCESS_ENABLE,
+                        PORTAL_ABI_USER_ACCESS_DISABLE)),
+                "user_copy_string_portals": portal_abis.count(
+                    PORTAL_ABI_USER_COPY_STRING),
                 "unknown": 0, "native_fallback": 0,
             },
             "artifacts": artifacts,

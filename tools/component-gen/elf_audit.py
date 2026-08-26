@@ -19,6 +19,7 @@ EM_BPF = 247
 ET_REL = 1
 SHT_SYMTAB = 2
 SHT_RELA = 4
+SHT_NOBITS = 8
 SHT_REL = 9
 SHF_ALLOC = 0x2
 SHF_EXECINSTR = 0x4
@@ -289,7 +290,9 @@ def parse_elf(
             "align": raw[8],
             "entry_size": raw[9],
         }
-        _slice(data, section["offset"], section["size"], f"section {name!r}")
+        if section["type"] != SHT_NOBITS:
+            _slice(data, section["offset"], section["size"],
+                   f"section {name!r}")
         if name and name in section_by_name and not allow_duplicate_section_names:
             _fail(f"duplicate ELF section name: {name}")
         if name and name not in section_by_name:
@@ -348,6 +351,9 @@ def parse_elf(
                     "offset": r_offset,
                     "type": r_info & 0xFFFFFFFF,
                     "addend": addend,
+                    "addend_kind": (
+                        "explicit" if section["type"] == SHT_RELA
+                        else "implicit"),
                     "symbol_table_index": section["link"],
                     "symbol_index": symbol_index,
                     "symbol": symbol["name"],

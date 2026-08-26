@@ -19,3 +19,27 @@ description: Deliver load-bearing eBPFOS implementation milestones through batch
 5. Commit and push validated kernel changes first. Then commit and push the
    parent gitlink, code, and evidence together.
 6. Immediately continue with the next load-bearing milestone.
+
+## eBPFOS Product Constraints
+
+- Minimize the upstream `ebpfos-linux` submodule delta. Put source/LLVM
+  componentization, manifests, generated roots, admission, orchestration, and
+  workload code in the parent or generated artifacts. Linux changes must be the
+  smallest general policy-free execution or privileged-effect substrate that
+  cannot live elsewhere, with no workload/syscall/subsystem/vector/device/driver
+  special case; reuse upstream interfaces/generated tables and delete obsolete
+  experimental hooks.
+- Permit full native Linux only as the pre-handoff donor. Post-handoff semantics
+  must be canonical eBPF or verifier-proven/hash-bound KOperation; allow native
+  instructions only in the generated policy-free executor and verified emits.
+  Never use donor policy fallback or manual kprobe/ftrace/static-call/root hooks.
+- Workload order is: Linux-tree nolibc continuity (`getpid`,
+  `write("EBPFOS_ALIVE")`, UART, IRQ, user counter, donor app-page
+  poison/unmap/reclaim); successor-launched `/bin/busybox echo EBPFOS` via owned
+  initramfs/VFS/exec/MM/write/exit_group; BusyBox `sh -c 'echo EBPFOS; cat
+  /hello'`; then virtio block/network/DMA/IOMMU. Do not gate the first workload
+  on clock/tk_core or broad timekeeping.
+- Keep the already-pushed different-digest replacement/rollback result as
+  regression evidence, not a repeated workload gate. Continue after each
+  kernel-first then parent push toward all 34 roles and hardware roots with
+  `unknown=0`, `native_fallback=0`, and `donor_references=0`.

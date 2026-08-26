@@ -41,3 +41,31 @@
 - For each validated milestone, commit and push kernel changes first. Then
   commit and push the parent gitlink, code, and evidence together, and continue
   immediately to the next load-bearing milestone.
+
+## Product Path and Boundaries
+
+- Minimize the `ebpfos-linux` delta. Keep componentization, LLVM/source
+  transformation, manifests, generated roots, admission, orchestration, and
+  workloads in this parent repository or generated artifacts. Change Linux
+  only for the smallest general, policy-free execution or privileged-effect
+  substrate that cannot live outside it; never add workload, syscall,
+  subsystem, vector, device, driver, or policy special cases. Prefer upstream
+  interfaces and generated tables, and remove obsolete experimental hooks.
+- Native donor Linux is allowed only before handoff. Afterwards, every accepted
+  OS semantic is canonical eBPF or verifier-proven, hash-bound KOperation; native
+  code is limited to the generated policy-free root executor and verified
+  privileged-effect emits. Donor C/assembly policy fallback and kprobe, ftrace,
+  static-call, or manual subsystem/syscall/vector/driver hooks are forbidden.
+- Deliver workloads in this order: Linux-tree nolibc ELF continuity with
+  `getpid`, `write("EBPFOS_ALIVE")`, UART, IRQ, a user counter, and donor app-page
+  poison/unmap/reclaim; successor-launched `/bin/busybox echo EBPFOS` through
+  successor initramfs/VFS/exec/MM/write/exit_group; then
+  `busybox sh -c 'echo EBPFOS; cat /hello'`; only then virtio block/network and
+  DMA/IOMMU. Clock/tk_core and broad timekeeping do not block the first workload.
+- Different-digest replacement and exact rollback are retained as previously
+  pushed regression evidence, not rerun as a blocker for every new workload.
+- After one focused-development chain and exactly one clean real 4-vCPU KVM
+  gate, push a validated kernel change first, then the parent gitlink,
+  code/evidence/rules change, and immediately continue. The terminal gate remains
+  all 34 roles and hardware roots with `unknown=0`, `native_fallback=0`, and
+  `donor_references=0`.

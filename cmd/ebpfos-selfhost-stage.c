@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/ebpfos_runtime.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -22,6 +23,53 @@ _Static_assert(sizeof(struct ebpfos_runtime_successor_transaction_header) ==
 _Static_assert(sizeof(struct ebpfos_runtime_successor_transaction_record) ==
 	       EBPFOS_SUCCESSOR_PUBLICATION_RECORD_BYTES,
 	       "publication record ABI differs");
+_Static_assert(offsetof(struct ebpfos_runtime_successor_app_state, pages) == 264,
+	       "successor application state ABI differs");
+
+#define EBPFOS_APPLICATION_ORACLE_MAGIC 0x454250464f53414fULL
+
+struct ebpfos_application_oracle {
+	volatile uint64_t magic;
+	volatile uint64_t version;
+	volatile uint64_t resume_count;
+	volatile uint64_t sequence;
+	volatile int64_t getpid_result;
+	volatile int64_t write_result;
+	volatile uint64_t alive_lines;
+	volatile uint64_t user_counter;
+	volatile uint64_t syscall_count;
+	volatile uint64_t last_completed_counter;
+};
+
+__attribute__((section(".data"), aligned(64), used))
+struct ebpfos_application_oracle ebpfos_successor_application_oracle = {
+	.magic = EBPFOS_APPLICATION_ORACLE_MAGIC,
+	.version = 1,
+};
+
+static void successor_application_workload(void)
+{
+	static const char marker[] =
+		"EBPFOS_ALIVE\n";
+	uint64_t counter;
+	long result;
+
+	ebpfos_successor_application_oracle.resume_count++;
+	for (;;) {
+		counter = ebpfos_successor_application_oracle.user_counter + 1;
+		result = getpid();
+		ebpfos_successor_application_oracle.getpid_result = result;
+		result = write(STDOUT_FILENO, marker, sizeof(marker) - 1);
+		ebpfos_successor_application_oracle.write_result = result;
+		ebpfos_successor_application_oracle.alive_lines++;
+		ebpfos_successor_application_oracle.syscall_count += 2;
+		ebpfos_successor_application_oracle.user_counter = counter;
+		ebpfos_successor_application_oracle.last_completed_counter = counter;
+		/* Publish completion last so the monitor samples one coherent loop. */
+		__atomic_store_n(&ebpfos_successor_application_oracle.sequence,
+				 counter, __ATOMIC_RELEASE);
+	}
+}
 
 static int digest_image(const void *image, size_t bytes,
 			unsigned char digest[EBPFOS_SHA256_SIZE])
@@ -313,6 +361,15 @@ int main(int argc, char **argv)
 			EBPFOS_SUCCESSOR_PUBLICATION_CPU_FLAGS_BYTES,
 		.publication_state = EBPFOS_SUCCESSOR_PUBLICATION_STATE,
 		.publication_capacity = EBPFOS_SUCCESSOR_PUBLICATION_CAPACITY,
+		.allocator_metadata = EBPFOS_SUCCESSOR_ALLOCATOR_METADATA,
+		.allocator_metadata_bytes = 4096,
+		.app_state = EBPFOS_SUCCESSOR_APPLICATION_STATE,
+		.app_state_bytes = EBPFOS_SUCCESSOR_APPLICATION_STATE_BYTES,
+		.app_page_arena = EBPFOS_SUCCESSOR_APPLICATION_PAGE_ARENA,
+		.app_page_arena_physical =
+			EBPFOS_SUCCESSOR_APPLICATION_PAGE_ARENA_PHYSICAL,
+		.app_page_arena_bytes =
+			EBPFOS_SUCCESSOR_APPLICATION_PAGE_ARENA_BYTES,
 		.mapped_pages = EBPFOS_SUCCESSOR_MAPPED_PAGES,
 		.idt_vectors = 256,
 		.cpus = EBPFOS_RUNTIME_SUCCESSOR_CPUS,
@@ -471,8 +528,7 @@ int main(int argc, char **argv)
 				errno);
 			return 11;
 		}
-		fprintf(stderr, "successor publication commit returned unexpectedly\n");
-		return 12;
+		successor_application_workload();
 	}
 	return 0;
 }

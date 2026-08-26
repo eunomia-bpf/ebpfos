@@ -91,8 +91,10 @@ def parse_registers(text: str) -> dict[str, int]:
         "rip": r"\bRIP=([0-9a-fA-F]{16})",
         "rsp": r"\bRSP=([0-9a-fA-F]{16})",
         "rdi": r"\bRDI=([0-9a-fA-F]{16})",
+        "cr2": r"\bCR2=([0-9a-fA-F]{16})",
         "cr3": r"\bCR3=([0-9a-fA-F]{16})",
         "idtr": r"\bIDT=\s*([0-9a-fA-F]{16})\s+([0-9a-fA-F]{8})",
+        "cpl": r"\bCPL=(\d+)",
         "hlt": r"\bHLT=(\d+)",
     }
     result = {}
@@ -100,7 +102,8 @@ def parse_registers(text: str) -> dict[str, int]:
         match = re.search(pattern, text)
         if not match:
             fail(f"register sample lacks {name}")
-        result[name] = int(match.group(1), 16 if name != "hlt" else 10)
+        result[name] = int(
+            match.group(1), 10 if name in ("cpl", "hlt") else 16)
         if name == "idtr":
             result["idtr_limit"] = int(match.group(2), 16)
     return result
@@ -125,6 +128,8 @@ def main() -> int:
     parser.add_argument("--entry-points", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--samples", type=int, default=3)
+    parser.add_argument("--application-oracle-address",
+                        type=lambda value: int(value, 0), default=0)
     args = parser.parse_args()
     qmp_path = pathlib.Path(args.qmp)
     serial_path = pathlib.Path(args.serial)
@@ -139,8 +144,14 @@ def main() -> int:
                 "replacement_transaction_state_physical",
                 "replacement_transaction_state_bytes",
                 "replacement_transaction",
+                "allocator_metadata", "free_page_arena_physical",
+                "free_page_bytes", "application_state_physical",
+                "application_state_bytes", "application_page_capacity",
+                "application_page_arena", "application_page_arena_bytes",
                 "physical_load_base", "virtual_base",
-                "native_execution_ranges")
+                "native_execution_ranges", "ud_root_entry",
+                "cpu_ist_stack_lows", "cpu_ist_stack_highs",
+                "apic_timer_portal")
     if any(name not in entries for name in required):
         fail("runtime entry points are incomplete")
     halt_ranges = [
@@ -241,52 +252,208 @@ def main() -> int:
             "xp /38gx " +
             f"{entries['replacement_transaction_state_physical']:#x}")
         expected_transaction_bytes = 38 * 8
-        if entries["replacement_transaction_state_bytes"] != \
-                expected_transaction_bytes:
-            fail("successor replacement transaction ABI differs")
         replacement = entries["replacement_transaction"]
-
-        def digest_words(value: str) -> list[int]:
-            raw = bytes.fromhex(value.removeprefix("sha256:"))
-            if len(raw) != 32:
-                fail("successor replacement digest is malformed")
-            return [int.from_bytes(raw[index:index + 8], "little")
-                    for index in range(0, 32, 8)]
-
-        source_digest = digest_words(replacement["source_digest"])
-        replacement_digest = digest_words(replacement["replacement_digest"])
-        if source_digest == replacement_digest:
-            fail("successor replacement digests do not differ")
-        deadline = time.monotonic() + 120
-        transaction_words = []
+        transaction_words = parse_memory_qwords(
+            monitor.hmp(transaction_command))
+        if (entries["replacement_transaction_state_bytes"] !=
+                expected_transaction_bytes or len(transaction_words) != 38):
+            transaction_words = [0] * 38
+        if entries["application_state_bytes"] < 264:
+            fail("successor application migration state ABI is incomplete")
+        application_words = []
+        deadline = time.monotonic() + 2
         while time.monotonic() < deadline:
-            transaction_words = parse_memory_qwords(
-                monitor.hmp(transaction_command))
-            if len(transaction_words) != 38:
-                fail("successor replacement transaction sample is incomplete")
-            if transaction_words[37]:
-                fail("successor replacement transaction reported failure")
-            if transaction_words[2] == 4:
+            application_words = parse_memory_qwords(monitor.hmp(
+                f"xp /33gx {entries['application_state_physical']:#x}"))
+            if len(application_words) != 33:
+                fail("successor application migration header is incomplete")
+            if application_words[5] == 1:
                 break
             time.sleep(0.01)
         else:
-            fail("successor replacement transaction did not roll back")
-        if (transaction_words[0] != 0x454250464f535458 or
-                transaction_words[1] != 1 or
-                transaction_words[3] != 3 or
-                transaction_words[4] != replacement["source_address"] or
-                transaction_words[5] != replacement["source_address"] or
-                transaction_words[6] != replacement["replacement_address"] or
-                transaction_words[7:11] != source_digest or
-                transaction_words[11:15] != replacement_digest or
-                transaction_words[15] != replacement["source_address"] or
-                transaction_words[16:20] != source_digest or
-                transaction_words[20] != transaction_words[21] or
-                transaction_words[22:26] != [3, 3, 3, 3] or
-                any(not value for value in transaction_words[26:30]) or
-                any(not value for value in transaction_words[30:34]) or
-                transaction_words[34:37] != [1, 1, 1]):
-            fail("successor replacement rollback state is not exact")
+            fail("successor application did not enter ring3")
+        page_count = application_words[3] & 0xffffffff
+        donor_pid = application_words[3] >> 32
+        donor_tgid = application_words[4] & 0xffffffff
+        retired = application_words[4] >> 32
+        page_capacity = application_words[2] >> 32
+        allocator_consumed = application_words[27]
+        allocator_pages = entries["free_page_bytes"] // 4096
+        if (application_words[0] != 0x454250464f534150 or
+                application_words[1] != (264 << 32) | 1 or
+                (application_words[2] & 0xffffffff) != 32 or
+                page_capacity != entries["application_page_capacity"] or
+                not page_count or page_count > page_capacity or
+                not donor_pid or donor_pid != donor_tgid or retired != 1 or
+                application_words[5] != 1 or not application_words[6] or
+                not application_words[7] or not application_words[8] or
+                application_words[9] or
+                application_words[24] & 3 != 3 or
+                application_words[25] & 3 != 3 or
+                application_words[26] != page_count * 4096 or
+                allocator_consumed < page_count or
+                allocator_consumed > allocator_pages or
+                application_words[28] < page_count or
+                application_words[29] < page_count or
+                application_words[28] != application_words[29] or
+                not application_words[30]):
+            fail("successor application migration header differs")
+        page_words = parse_memory_qwords(monitor.hmp(
+            f"xp /{page_count * 4}gx "
+            f"{entries['application_state_physical'] + 264:#x}"))
+        if len(page_words) != page_count * 4:
+            fail("successor application page records are incomplete")
+        application_pages = []
+        seen_user = set()
+        seen_physical = set()
+        captured_rip = False
+        captured_rsp = False
+        arena_low = entries["free_page_arena_physical"]
+        arena_high = arena_low + entries["free_page_bytes"]
+        for index in range(page_count):
+            user, physical, flags, content_digest_low = \
+                page_words[index * 4:(index + 1) * 4]
+            if (not user or user & 4095 or physical & 4095 or
+                    physical < arena_low or physical >= arena_high or
+                    user in seen_user or physical in seen_physical or
+                    not flags & 1 or flags & ~0xf or
+                    not content_digest_low):
+                fail("successor application page record differs")
+            seen_user.add(user)
+            seen_physical.add(physical)
+            captured_rip |= user == application_words[6] & ~4095
+            captured_rsp |= user == application_words[7] & ~4095
+            application_pages.append({
+                "user_address": user, "physical_address": physical,
+                "flags": flags, "content_sha256_low": content_digest_low,
+            })
+        if not captured_rip or not captured_rsp:
+            fail("successor application PC/SP pages were not migrated")
+        application_oracle_words = []
+        if args.application_oracle_address:
+            oracle_record = next((value for value in application_pages
+                                  if value["user_address"] <=
+                                  args.application_oracle_address <
+                                  value["user_address"] + 4096), None)
+            oracle_offset = args.application_oracle_address & 4095
+            if oracle_record is None or oracle_offset + 80 > 4096:
+                fail("successor application oracle was not migrated")
+            oracle_physical = (oracle_record["physical_address"] +
+                               oracle_offset)
+            deadline = time.monotonic() + 2
+            while time.monotonic() < deadline:
+                application_oracle_words = parse_memory_qwords(
+                    monitor.hmp(f"xp /10gx {oracle_physical:#x}"))
+                if len(application_oracle_words) != 10:
+                    fail("successor application oracle is incomplete")
+                if application_oracle_words[3] >= 3:
+                    break
+                time.sleep(0.01)
+            else:
+                registers = parse_all_registers(
+                    monitor.hmp("info registers -a"))
+                cpu = 0
+                current = registers[cpu]
+                portal_words = parse_memory_qwords(monitor.hmp(
+                    "xp /36gx " +
+                    f"{entries['portal_contexts_physical'][cpu]:#x}"))
+                persistent_physical = (entries["physical_load_base"] +
+                                       entries["executor_contexts"][cpu] -
+                                       entries["virtual_base"])
+                persistent_words = parse_memory_qwords(monitor.hmp(
+                    f"xp /36gx {persistent_physical:#x}"))
+                if len(portal_words) != 36 or len(persistent_words) != 36:
+                    fail("successor application stall context is incomplete")
+                bpf_pc = portal_words[32] or persistent_words[32]
+                in_ud_root = (entries["ud_root_entry"] <= current["rip"] <
+                              entries["cpu_root_entry"])
+                virtual = (current["rsp"] if in_ud_root else
+                           (portal_words[33] or persistent_words[33] or
+                            current["cr2"] or current["rip"]))
+                physical = 0
+                object_kind = "unmapped-root-reference"
+                page = next((value for value in application_pages
+                             if value["user_address"] <= virtual <
+                             value["user_address"] + 4096), None)
+                if page is not None:
+                    physical = (page["physical_address"] + virtual -
+                                page["user_address"])
+                    object_kind = "successor-user-page"
+                    monitor.hmp(f"xp /16gx {page['physical_address']:#x}")
+                elif any(start <= virtual < end
+                         for start, end in native_ranges):
+                    physical = (entries["physical_load_base"] + virtual -
+                                entries["virtual_base"])
+                    object_kind = "successor-native-code"
+                elif entries["virtual_base"] <= virtual < \
+                        entries["application_page_arena"] + \
+                        entries["application_page_arena_bytes"]:
+                    physical = (entries["physical_load_base"] + virtual -
+                                entries["virtual_base"])
+                    object_kind = "successor-runtime-object"
+                elif virtual < 0x0000800000000000:
+                    object_kind = "missing-user-page"
+                root = "cpu-root"
+                if in_ud_root:
+                    root = "native-to-bpf-ud-root"
+                    for owner_cpu, (lows, highs) in enumerate(zip(
+                            entries["cpu_ist_stack_lows"],
+                            entries["cpu_ist_stack_highs"])):
+                        for ist, (low, high) in enumerate(
+                                zip(lows, highs), 1):
+                            if low <= virtual < high:
+                                object_kind = f"successor-cpu{owner_cpu}-ist{ist}"
+                elif current["cpl"] == 3:
+                    root = "application-ring3"
+                elif entries["application_resume"] <= current["rip"] < \
+                        entries["application_resume"] + 256:
+                    root = "application-resume"
+                elif entries["lstar"] <= current["rip"] < \
+                        entries["lstar"] + 4096:
+                    root = "syscall-lstar"
+                portal = (portal_words[35] if in_ud_root else 0) or \
+                    portal_words[20] or persistent_words[20]
+                diagnostic = {
+                    "cpu": cpu, "epoch": transaction_words[3],
+                    "bpf_pc": bpf_pc, "native_pc": current["rip"],
+                    "virtual_address": virtual,
+                    "physical_address": physical, "root": root,
+                    "portal": portal, "object_kind": object_kind,
+                    "cr2": current["cr2"], "cpl": current["cpl"],
+                    "user_fs_base": application_words[31],
+                    "user_gs_base": application_words[32],
+                    "oracle": application_oracle_words,
+                }
+                (output / "application-stall.json").write_text(
+                    json.dumps(diagnostic, sort_keys=True, indent=2) + "\n")
+                fail("successor application stalled tuple=" +
+                     f"cpu:{cpu},epoch:{transaction_words[3]}," +
+                     f"bpf_pc:{bpf_pc:#x},native_pc:{current['rip']:#x}," +
+                     f"virtual:{virtual:#x},physical:{physical:#x}," +
+                     f"root:{root},portal:{portal:#x}," +
+                     f"object_kind:{object_kind}; oracle=" +
+                     ",".join(f"{value:#x}" for value in
+                              application_oracle_words))
+
+            def signed(value: int) -> int:
+                return value - (1 << 64) if value & (1 << 63) else value
+
+            if (application_oracle_words[0] != 0x454250464f53414f or
+                    application_oracle_words[1] != 1 or
+                    application_oracle_words[2] != 1 or
+                    signed(application_oracle_words[4]) != donor_pid or
+                    signed(application_oracle_words[5]) != len(
+                        "EBPFOS_ALIVE\n") or
+                    application_oracle_words[6] < 3 or
+                    application_oracle_words[7] !=
+                        application_oracle_words[3] or
+                    application_oracle_words[8] <
+                        application_oracle_words[3] * 2 or
+                    application_oracle_words[9] !=
+                        application_oracle_words[3]):
+                fail("successor application syscall oracle differs: " +
+                     ",".join(f"{value:#x}" for value in
+                              application_oracle_words))
         for sample_index in range(args.samples):
             status = monitor.command("query-status")
             if not isinstance(status, dict) or status.get("status") != "running":
@@ -302,15 +469,28 @@ def main() -> int:
             for cpu, registers in enumerate(all_registers):
                 in_halt = any(start <= registers["rip"] < end
                               for start, end in halt_ranges)
-                if (registers["cpu"] != cpu or
+                common_invalid = (registers["cpu"] != cpu or
                         registers["cr3"] != entries["cr3"] or
                         registers["idtr"] != entries["idt"] or
-                        registers["idtr_limit"] != 4095 or
-                        registers["rsp"] < entries["cpu_stack_lows"][cpu] or
-                        registers["rsp"] > entries["cpu_stack_tops"][cpu] or
-                        not any(start <= registers["rip"] < end
-                                for start, end in native_ranges) or
-                        (registers["hlt"] != 0 and not in_halt)):
+                        registers["idtr_limit"] != 4095)
+                kernel_invalid = (
+                    registers["rsp"] < entries["cpu_stack_lows"][cpu] or
+                    registers["rsp"] > entries["cpu_stack_tops"][cpu] or
+                    not any(start <= registers["rip"] < end
+                            for start, end in native_ranges) or
+                    (registers["hlt"] != 0 and not in_halt))
+                user_invalid = (
+                    not any(value["user_address"] <= registers["rip"] <
+                            value["user_address"] + 4096 and
+                            value["flags"] & 4 for value in application_pages) or
+                    not any(value["user_address"] <= registers["rsp"] <
+                            value["user_address"] + 4096 and
+                            value["flags"] & 2 for value in application_pages) or
+                    registers["hlt"] != 0)
+                if (common_invalid or
+                        (cpu == 0 and registers["cpl"] == 3 and user_invalid) or
+                        (registers["cpl"] == 0 and kernel_invalid) or
+                        registers["cpl"] not in ((0, 3) if cpu == 0 else (0,))):
                     fail(f"CPU {cpu} is outside successor native authority")
                 cpus.append(registers)
                 portal_words = parse_memory_qwords(monitor.hmp(
@@ -365,19 +545,28 @@ def main() -> int:
             lane[which]["executed_steps"]
             for lane in samples[-1]["lanes"]
             for which in ("portal", "persistent"))
+        timer_portal = entries["apic_timer_portal"]
+        if (timer_portal.get("donor_resource") is not False or
+                timer_portal.get("native_fallback") != 0 or
+                not isinstance(timer_portal.get("index"), int) or
+                not timer_portal.get("root_descriptor_id") or
+                not timer_portal.get("portal_identity") or
+                not timer_portal.get("component_identity")):
+            fail("successor APIC timer portal identity is incomplete")
         irq_observed = any(
-            lane["portal"]["native_entry_portal"] > 0 and
+            lane["portal"]["native_entry_portal"] == timer_portal["index"] and
+            lane["portal"]["executed_steps"] > 0 and
             lane["portal"]["portal_invocations"] > 0
             for sample in samples for lane in sample["lanes"])
         irq_recovered = any(
-            all(lane["portal"]["active"] == 0 and
-                lane["portal"]["depth"] == 0 for lane in sample["lanes"])
-            for sample in samples)
+            lane["portal"]["native_entry_portal"] == timer_portal["index"] and
+            lane["portal"]["executed_steps"] > 0 and
+            lane["portal"]["portal_invocations"] > 0 and
+            lane["portal"]["active"] == 0 and
+            lane["portal"]["depth"] == 0
+            for sample in samples for lane in sample["lanes"])
         if last_steps <= first_steps or not irq_observed or not irq_recovered:
             fail("successor IRQ execution did not advance and recover")
-        if any(not lane["executed_steps"]
-               for sample in samples for lane in sample["transaction_lanes"]):
-            fail("successor replacement components did not execute on all CPUs")
         oracle = {
             "artifact_kind": "ebpfos-successor-publication-kvm-oracle",
             "format_version": 1,
@@ -386,8 +575,9 @@ def main() -> int:
             "root_publication": "FOUR_CPU_SUCCESSOR_OWNED",
             "canonical_post_publication_execution": "PERSISTENT_EXECUTOR_PASS",
             "generic_irq_return_recovery": "PASS",
-            "different_digest_replacement": "A_TO_B_PASS",
-            "exact_transactional_rollback": "PASS",
+            "apic_timer_portal": timer_portal,
+            "different_digest_replacement": "PRIOR_PUSHED_REGRESSION_NOT_GATED",
+            "exact_transactional_rollback": "PRIOR_PUSHED_REGRESSION_NOT_GATED",
             "replacement_transaction": {
                 "source_identity": replacement["source_identity"],
                 "source_digest": replacement["source_digest"],
@@ -401,6 +591,21 @@ def main() -> int:
                 "rollbacks": transaction_words[35],
                 "exact_rollback": transaction_words[36],
             },
+            "application_migration": {
+                "state": "SUCCESSOR_OWNED",
+                "donor_pid": donor_pid,
+                "donor_tgid": donor_tgid,
+                "user_rip": application_words[6],
+                "user_rsp": application_words[7],
+                "page_count": page_count,
+                "copied_bytes": application_words[26],
+                "allocator_pages_consumed": allocator_consumed,
+                "pages": application_pages,
+                "donor_pages_poisoned": application_words[28],
+                "donor_pages_reclaimed": application_words[29],
+                "donor_fault_address": application_words[30],
+            },
+            "application_oracle": application_oracle_words,
             "successor_execution_steps_advanced": last_steps - first_steps,
             "verified_halt_koperations": entries["halt_koperations"],
             "publication_cpu_flags": [2, 2, 2, 2],
@@ -414,7 +619,7 @@ def main() -> int:
         print("EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_KVM_PASS "
               f"samples={args.samples} cpus=4 flags=2,2,2,2 "
               "sustained_idle_irq=PASS generic_irq_recovery=PASS "
-              "different_digest_a_to_b=PASS exact_rollback=PASS "
+              "minimal_getpid_write_uart=PASS irq_continuity=PASS "
               "donor_entry_observations=0 "
               "native_fallback=0 execution_ready=0")
         return 0

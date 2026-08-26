@@ -225,6 +225,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("per_cpu_descriptor_koperations_semantic_bound")
             is not True or
             manifest.get("successor_free_page_arena_instantiated") is not True or
+            manifest.get("successor_application_migration_state_instantiated")
+            is not True or
+            manifest.get("successor_application_page_arena_instantiated")
+            is not True or
             manifest.get("successor_root_publication_state_instantiated")
             is not True or
             manifest.get("successor_replacement_transaction_state_instantiated")
@@ -422,6 +426,11 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     for name in ("physical_load_base", "virtual_base", "cr3", "idt", "lstar",
                  "cpu_root_entry", "allocator_metadata", "free_page_arena",
                  "free_page_arena_physical", "free_page_bytes", "gdt_limit",
+                 "application_state", "application_state_physical",
+                 "application_state_bytes", "application_page_capacity",
+                 "application_page_arena",
+                 "application_page_arena_physical",
+                 "application_page_arena_bytes",
                  "tss_selector", "boot_task", "boot_mm", "boot_stack",
                  "boot_mm_pgd", "cpu_entry_component"):
         header += f"#define EBPFOS_SUCCESSOR_{name.upper()} 0x{entries[name]:016x}ULL\n"
@@ -569,6 +578,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
                 "publication_state_pages":
                     manifest["counts"]["publication_state_pages"],
                 "allocator_pages": manifest["counts"]["allocator_pages"],
+                "application_state_pages":
+                    manifest["counts"]["application_state_pages"],
+                "application_page_capacity":
+                    manifest["counts"]["application_page_capacity"],
                 "unknown": 0, "native_fallback": 0,
             },
             "artifacts": {
@@ -588,6 +601,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "cpu_descriptor_state_staging_required": True,
             "boot_task_mm_state_staging_required": True,
             "allocator_state_migration_required": True,
+            "application_state_migration_required": True,
             "root_publication_required": True,
             "root_publication_transaction_materialized": True,
             "root_publication_transaction_atomic": True,

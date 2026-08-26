@@ -1,0 +1,1 @@
+EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_KVM_PASS samples=3 cpus=4 flags=2,2,2,2 sustained_idle_irq=PASS generic_irq_recovery=PASS minimal_getpid_write_uart=PASS irq_continuity=PASS donor_entry_observations=0 native_fallback=0 execution_ready=0

@@ -17,6 +17,7 @@ import source_component
 import target_component_graph
 import target_component_providers
 import target_source_closure
+import whole_image
 
 
 FORMAT_VERSION = 1
@@ -163,6 +164,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "target_symbol": target["name"], "relocation_ids": [],
                 })
                 request["relocation_ids"].append(relocation["id"])
+            elif provenance == "generated-successor-canonical-state-direct":
+                target = symbols_by_id.get(relocation["provider_id"])
+                if (target is None or
+                        target.get("symbol_type") != whole_image.STT_OBJECT):
+                    fail("native canonical state target identity is absent")
+                native_direct.append({
+                    "id": relocation["id"],
+                    "provider_id": relocation["provider_id"],
+                    "symbol": relocation["symbol"],
+                    "target_symbol_id": target["id"],
+                    "target_virtual_offset": target["virtual_offset"],
+                    "resolution": "successor-canonical-state-direct",
+                })
             elif provenance == "classified-successor-provider-portal":
                 provider = providers_by_id.get(relocation["provider_id"])
                 if provider is None:
