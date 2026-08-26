@@ -1145,13 +1145,19 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
         if (percpu_gs_address(ctx, r[1], portal->semantic_target1, &address))
             return BAD_MEMORY;
         ctx->fault_address = address;
-        percpu_source = resolve(ctx, address, portal->semantic_target1,
-                                RIGHT_R, RESOURCE_ANY);
-        if (!percpu_source) return BAD_MEMORY;
-        r[0] = 0;
-        for (copy_count = 0; copy_count != portal->semantic_target1;
-             ++copy_count)
-            r[0] |= (u64)percpu_source[copy_count] << (8 * copy_count);
+        if (ctx->fuel <= __ebpfos_successor_component_probe_fuel) {{
+            /* The bounded probe's provenance counters intentionally measure
+             * canonical BPF state accesses, not its two GS KOperations. */
+            percpu_source = resolve(ctx, address, portal->semantic_target1,
+                                    RIGHT_R, RESOURCE_ANY);
+            if (!percpu_source ||
+                read_scalar(percpu_source,
+                            (u32)portal->semantic_target1, &r[0]))
+                return BAD_MEMORY;
+        }} else if (load(ctx, address, 0, &r[0],
+                         (u32)portal->semantic_target1)) {{
+            return BAD_MEMORY;
+        }}
     }} else if (portal->abi == PORTAL_ABI_DYNAMIC_GS_STORE) {{
         if (portal->semantic_target0 ||
             (portal->semantic_target1 != 1 && portal->semantic_target1 != 2 &&

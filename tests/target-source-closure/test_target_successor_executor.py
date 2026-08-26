@@ -250,11 +250,12 @@ def main() -> int:
            "&ctx->fetch_resource_index" in source
     assert "source == 15" in source
     assert "source != 1" in source
-    assert "r[0] |= (u64)percpu_source[copy_count]" in source
     assert "PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE" in source
     assert f"PERCPU_LDDW_SRC = {VERIFIER.PERCPU_LDDW_SRC_REG}" in source
     assert "percpu_lddw(ctx, value, &value)" in source
     assert "percpu_gs_address(ctx, r[1], portal->semantic_target1" in source
+    assert "load(ctx, address, 0, &r[0]," in source
+    assert "ctx->fuel <= __ebpfos_successor_component_probe_fuel" in source
     assert "operand < ctx->percpu_bytes" in source
     assert "call context_for_stack" in source
     assert "static struct ebpfos_successor_context *owned_context_for_stack" \
