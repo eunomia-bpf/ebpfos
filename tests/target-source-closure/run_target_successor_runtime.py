@@ -383,8 +383,10 @@ def main() -> int:
             len(allocator_page_resources) != 1 or
             magic != b"EBPFOSPA" or version != 1 or page_bytes != 4096 or
             epoch != 1 or reserved or
-            arena_virtual != authoritative_entries["free_page_arena"] or
-            arena_physical != authoritative_entries["free_page_arena_physical"] or
+            arena_virtual != authoritative_entries[
+                "application_page_arena"] or
+            arena_physical != authoritative_entries[
+                "application_page_arena_physical"] or
             pages != manifest["counts"]["allocator_pages"] or
             allocator_state["arena_pages"] !=
             authoritative_entries["free_page_bytes"] // 4096 or
@@ -397,8 +399,9 @@ def main() -> int:
             sum(value.bit_count() for value in bitmap) !=
             allocator_state["free_pages"] or
             not isinstance(buddy_state, dict) or
-            buddy_state.get("start_page") != pages or
-            buddy_state.get("pages") + pages !=
+            buddy_state.get("start_page") !=
+            allocator_state["application_start_page"] + pages or
+            buddy_state.get("pages") + buddy_state.get("start_page") !=
             allocator_state["arena_pages"] or
             buddy_state.get("pages") !=
             manifest["counts"]["allocator_buddy_pages"] or
@@ -408,9 +411,11 @@ def main() -> int:
             buddy_state.get("donor_resource") is not False or
             buddy_state.get("native_fallback") != 0 or
             authoritative_entries["linux_buddy_page_arena"] !=
-            authoritative_entries["free_page_arena"] + pages * 4096 or
+            authoritative_entries["free_page_arena"] +
+            buddy_state["start_page"] * 4096 or
             authoritative_entries["linux_buddy_page_arena_physical"] !=
-            authoritative_entries["free_page_arena_physical"] + pages * 4096 or
+            authoritative_entries["free_page_arena_physical"] +
+            buddy_state["start_page"] * 4096 or
             authoritative_entries["linux_buddy_page_bytes"] !=
             buddy_state["pages"] * 4096 or
             authoritative_entries["linux_buddy_pgdat"] !=
@@ -432,9 +437,11 @@ def main() -> int:
             authoritative_entries["application_state_physical"] !=
             authoritative_entries["physical_load_base"] + app_state_offset or
             authoritative_entries["application_page_arena"] !=
-            authoritative_entries["free_page_arena"] or
+            authoritative_entries["free_page_arena"] +
+            allocator_state["application_start_page"] * 4096 or
             authoritative_entries["application_page_arena_physical"] !=
-            authoritative_entries["free_page_arena_physical"] or
+            authoritative_entries["free_page_arena_physical"] +
+            allocator_state["application_start_page"] * 4096 or
             authoritative_entries["application_page_arena_bytes"] !=
             allocator_state["bytes"] or
             manifest["counts"]["application_state_pages"] !=

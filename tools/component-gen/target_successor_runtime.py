@@ -3109,15 +3109,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "successor-compiled-linux-allocator-state")
     used_pages = arena_cursor // PAGE_BYTES
     total_allocator_pages = args.free_page_bytes // PAGE_BYTES
-    application_allocator_pages = (
-        used_pages + APPLICATION_ALLOCATOR_FREE_PAGES)
-    if application_allocator_pages >= total_allocator_pages:
+    application_allocator_start_page = used_pages
+    application_allocator_pages = APPLICATION_ALLOCATOR_FREE_PAGES
+    if (application_allocator_start_page + application_allocator_pages >=
+            total_allocator_pages):
         fail("successor allocator has no disjoint Linux buddy interval")
     allocator_metadata_offset = align_up(len(buffer), PAGE_BYTES)
     allocator_arena_offset = allocator_metadata_offset + PAGE_BYTES
     allocator_raw, allocator_state = allocator_metadata(
-        virtual_base + allocator_arena_offset,
-        physical_base + allocator_arena_offset,
+        virtual_base + allocator_arena_offset +
+        application_allocator_start_page * PAGE_BYTES,
+        physical_base + allocator_arena_offset +
+        application_allocator_start_page * PAGE_BYTES,
         application_allocator_pages * PAGE_BYTES)
     actual_allocator_metadata_offset = append_segment(
         buffer, segments, "successor-allocator-metadata", allocator_raw, "rw",
@@ -3530,24 +3533,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     }
     write_unsigned(buffer, slab_state["virtual_offset"], 2, 4,
                    "successor SLUB UP state")
-    bitmap_start = (allocator_metadata_offset +
-                    allocator_state["bitmap_offset"])
-    for page in range(used_pages):
-        byte = bitmap_start + page // 8
-        buffer[byte] &= ~(1 << (page & 7))
-    allocator_state["reserved_pages"] = used_pages
-    allocator_state["free_pages"] -= used_pages
+    # The donor capture allocator is a generated contiguous sub-arena, not a
+    # sparse view over the preceding compiled cache pools.  This preserves the
+    # generic sequential donor allocator and keeps ordinary layout policy in
+    # the parent generator rather than Linux runtime_root.c.
+    allocator_state["application_start_page"] = \
+        application_allocator_start_page
+    allocator_state["reserved_pages"] = 0
     allocator_state["vmemmap_base"] = successor_vmemmap_base
     allocator_state["cache_pools"] = len(cache_plans)
     allocator_state["cache_objects"] = sum(
         value["capacity"] for value in cache_plans)
     allocator_state["sparsemem"] = sparsemem_state
 
-    # The donor-capture bitmap and the compiled Linux buddy allocator own
-    # disjoint PFN intervals in one typed successor arena.  The former keeps
-    # a fixed 64-page continuity budget; every remaining page is published
-    # through the actual tinyconfig zone/zonelist/PCP/free_area roots.
-    buddy_start_page = allocator_state["pages"]
+    # The compiled cache pools, contiguous donor-capture sub-arena, and Linux
+    # buddy allocator own disjoint PFN intervals in one typed successor arena.
+    buddy_start_page = (application_allocator_start_page +
+                        allocator_state["pages"])
     buddy_pages = total_allocator_pages - buddy_start_page
     buddy_blocks = linux_buddy_blocks(
         first_pfn, buddy_start_page, buddy_pages)
@@ -5042,9 +5044,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "application_page_capacity":
                 (APP_STATE_BYTES - APP_STATE_HEADER_BYTES) //
                 APP_PAGE_RECORD_BYTES,
-            "application_page_arena": virtual_base + allocator_arena_offset,
-            "application_page_arena_physical":
-                physical_base + allocator_arena_offset,
+            "application_page_arena": virtual_base + allocator_arena_offset +
+                application_allocator_start_page * PAGE_BYTES,
+            "application_page_arena_physical": physical_base +
+                allocator_arena_offset +
+                application_allocator_start_page * PAGE_BYTES,
             "application_page_arena_bytes": allocator_state["bytes"],
             "publication_state": virtual_base + publication_state_offset,
             "publication_capacity": PUBLICATION_TRANSACTION_BYTES,
