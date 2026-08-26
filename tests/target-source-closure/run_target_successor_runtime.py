@@ -968,24 +968,35 @@ def main() -> int:
     portal_offset = (authoritative_entries["portal_table"] - base +
                      component_probe["portal_index"] * 48)
     portal_value = struct.unpack_from("<QQQQIIII", authoritative, portal_offset)
+    portal_target_resources = [
+        index for index, resource in enumerate(resources)
+        if resource["kind"] == 2 and resource["rights"] == 5 and
+        resource["virtual_address"] <= portal_value[0] and
+        portal_value[0] - resource["virtual_address"] < resource["bytes"]]
     if (portal_value[1] != component_probe["descriptor_identity_low"] or
             portal_value[2] != 0 or portal_value[3] != 8 or
             portal_value[4] != component_probe["portal_index"] or
             portal_value[5] != 1 or
             portal_value[6] != component_probe["portal_abi"] or
-            portal_value[7] != 0):
+            portal_target_resources != [portal_value[7]]):
         raise ValueError("successor component probe portal ABI differs")
     idle_portal_offset = (authoritative_entries["portal_table"] - base +
                           component_probe["idle_portal_index"] * 48)
     idle_portal_value = struct.unpack_from(
         "<QQQQIIII", authoritative, idle_portal_offset)
+    idle_portal_target_resources = [
+        index for index, resource in enumerate(resources)
+        if resource["kind"] == 2 and resource["rights"] == 5 and
+        resource["virtual_address"] <= idle_portal_value[0] and
+        idle_portal_value[0] - resource["virtual_address"] <
+        resource["bytes"]]
     if (idle_portal_value[1] !=
             component_probe["idle_descriptor_identity_low"] or
             idle_portal_value[2] != 0 or idle_portal_value[3] != 8 or
             idle_portal_value[4] != component_probe["idle_portal_index"] or
             idle_portal_value[5] != 1 or
             idle_portal_value[6] != component_probe["idle_portal_abi"] or
-            idle_portal_value[7] != 0):
+            idle_portal_target_resources != [idle_portal_value[7]]):
         raise ValueError("successor component idle portal ABI differs")
     runtime_path = directory / "successor-executor-probe.bin"
     runtime_artifact = manifest["artifacts"][runtime_path.name]

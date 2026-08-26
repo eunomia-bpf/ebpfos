@@ -100,24 +100,24 @@ int main(void)
         native, 1, (u8 *)(unsigned long)native, 1,
         RIGHT_R | RIGHT_X, RESOURCE_NATIVE_CODE}};
     portals[0] = (struct ebpfos_successor_portal){{
-        native, 0, 0, 0, 0, PORTAL_BPF_TO_NATIVE, PORTAL_ABI_DIRECT, 0}};
+        native, 0, 0, 0, 0, PORTAL_BPF_TO_NATIVE, PORTAL_ABI_DIRECT, 5}};
     portals[1] = (struct ebpfos_successor_portal){{
         0x1100, 0, 0, 0, 1, PORTAL_NATIVE_TO_BPF, PORTAL_ABI_DIRECT, 0}};
     portals[2] = (struct ebpfos_successor_portal){{
         native, 0, 0, 0, 2, PORTAL_BPF_TO_NATIVE,
-        PORTAL_ABI_STACK_POINTER_READ, 0}};
+        PORTAL_ABI_STACK_POINTER_READ, 5}};
     portals[3] = (struct ebpfos_successor_portal){{
         native, 0, 0, 0, 3, PORTAL_BPF_TO_NATIVE,
-        PORTAL_ABI_STACK_POINTER_WRITE, 0}};
+        PORTAL_ABI_STACK_POINTER_WRITE, 5}};
     portals[4] = (struct ebpfos_successor_portal){{
         0x3010, 0, 0, 0, 4, PORTAL_BPF_TO_NATIVE,
-        PORTAL_ABI_STACK_CALL, 0}};
+        PORTAL_ABI_STACK_CALL, 1}};
     portals[5] = (struct ebpfos_successor_portal){{
         native, 0, 0x1300, 0x1300, 5, PORTAL_BPF_TO_NATIVE,
-        PORTAL_ABI_IRQ_STACK_CALL, 0}};
+        PORTAL_ABI_IRQ_STACK_CALL, 5}};
     portals[6] = (struct ebpfos_successor_portal){{
         native, 0, 0, 8, 6, PORTAL_BPF_TO_NATIVE,
-        PORTAL_ABI_DYNAMIC_GS_LOAD64, 0}};
+        PORTAL_ABI_DYNAMIC_GS_LOAD64, 5}};
     ctx.resources = resources; ctx.portals = portals;
     ctx.resource_count = 6; ctx.portal_count = 7; ctx.epoch = 1;
     ctx.runtime_authority_profile = 0x{tag:016x}ULL;
@@ -214,6 +214,11 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
         BAD_PORTAL) return 5;
+    resources[5].kind = RESOURCE_NATIVE_CODE;
+    portals[0].target_resource_index = 4;
+    ctx.fuel = 1000; invocation.value = 0;
+    if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
+        BAD_PORTAL) return 18;
     return 0;
 }}
 """

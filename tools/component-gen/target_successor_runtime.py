@@ -4067,6 +4067,24 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         if previous["virtual_address"] + previous["bytes"] > \
                 current["virtual_address"]:
             fail("successor authority resources overlap")
+    for index in range(len(portals_by_index)):
+        value = portals_by_index[index]
+        target = virtual_base + value["target_virtual_offset"]
+        target_kind = 2 if value["direction"] == "bpf-to-native" else 1
+        matches = [
+            resource_index for resource_index, resource in
+            enumerate(authority_resources)
+            if resource["kind"] == target_kind and
+            resource["rights"] & PERMISSION_RIGHTS["rx"] ==
+            PERMISSION_RIGHTS["rx"] and
+            resource["virtual_address"] <= target and
+            target - resource["virtual_address"] < resource["bytes"]
+        ]
+        if len(matches) != 1 or matches[0] >= 1 << 32:
+            fail("successor portal target executable authority is not unique")
+        write_unsigned(
+            buffer, portal_table_offset + index * 48 + 44, matches[0], 4,
+            "successor portal target resource index")
     probe_state_symbol = runtime_symbol_by_name.get("init_task")
     if (probe_state_symbol is None or
             probe_state_symbol.get("implementation") != "canonical-bpf"):

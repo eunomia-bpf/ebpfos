@@ -563,7 +563,7 @@ struct ebpfos_successor_portal {{
     u32 index;
     u32 direction;
     u32 abi;
-    u32 reserved;
+    u32 target_resource_index;
 }};
 
 struct ebpfos_successor_call_frame {{
@@ -1016,6 +1016,22 @@ static int native_executable(struct ebpfos_successor_context *ctx, u64 target)
 {{ return resolve(ctx, target, 1, RIGHT_R | RIGHT_X,
                   RESOURCE_NATIVE_CODE) ? OK : BAD_EXEC; }}
 
+static int indexed_executable(struct ebpfos_successor_context *ctx,
+                              u64 target, u32 kind, u32 resource_index)
+{{
+    struct ebpfos_successor_resource *resource;
+    u64 offset;
+    if (resource_index >= ctx->resource_count) return BAD_EXEC;
+    resource = &ctx->resources[resource_index];
+    if (target < resource->virtual_start) return BAD_EXEC;
+    offset = target - resource->virtual_start;
+    if (offset >= resource->bytes || resource->epoch != ctx->epoch ||
+        (resource->rights & (RIGHT_R | RIGHT_X)) !=
+            (RIGHT_R | RIGHT_X) || resource->kind != kind)
+        return BAD_EXEC;
+    return OK;
+}}
+
 static int clear_stack_frame(struct ebpfos_successor_context *ctx, u32 frame)
 {{
     u8 *destination = resolve(
@@ -1106,7 +1122,8 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
     if (index >= ctx->portal_count) return BAD_PORTAL;
     portal = &ctx->portals[index];
     if (portal->index != index || portal->direction != PORTAL_BPF_TO_NATIVE ||
-        portal->reserved || native_executable(ctx, portal->target))
+        indexed_executable(ctx, portal->target, RESOURCE_NATIVE_CODE,
+                           portal->target_resource_index))
         return BAD_PORTAL;
     if (portal->abi == PORTAL_ABI_DIRECT) {{
         if (portal->semantic_target0 || portal->semantic_target1)
@@ -1337,8 +1354,10 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
             nested_portal->direction != PORTAL_NATIVE_TO_BPF ||
             nested_portal->abi != PORTAL_ABI_DIRECT ||
             nested_portal->semantic_target0 ||
-            nested_portal->semantic_target1 || nested_portal->reserved ||
-            bpf_executable(ctx, nested_portal->target))
+            nested_portal->semantic_target1 ||
+            indexed_executable(ctx, nested_portal->target,
+                               RESOURCE_BPF_CODE,
+                               nested_portal->target_resource_index))
             return BAD_PORTAL;
         stack_pointer = r[1];
         status = run(ctx, nested_portal->target, &nested_invocation, 1,
@@ -2428,7 +2447,9 @@ int __ebpfos_successor_native_portal_trap(
     portal = &ctx->portals[index];
     if (portal->index != index || portal->direction != PORTAL_NATIVE_TO_BPF ||
         portal->abi != PORTAL_ABI_DIRECT || portal->semantic_target0 ||
-        portal->semantic_target1 || portal->reserved)
+        portal->semantic_target1 ||
+        indexed_executable(ctx, portal->target, RESOURCE_BPF_CODE,
+                           portal->target_resource_index))
         return NOT_PORTAL;
     ctx->native_entry_portal = index;
     invocation.arguments[0] = frame->rdi;
