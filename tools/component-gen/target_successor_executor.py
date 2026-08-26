@@ -1230,13 +1230,12 @@ static int leave(struct ebpfos_successor_context *ctx, u64 r[11], u64 *pc,
 typedef u64 (*native_portal_fn)(u64, u64, u64, u64, u64);
 typedef u64 (*native_unary_portal_fn)(u64);
 
-static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
-                         u32 index)
+static __attribute__((noinline)) int invoke_portal_slow(
+        struct ebpfos_successor_context *ctx, u64 r[11], u32 index)
 {{
     struct ebpfos_successor_portal *portal;
     struct ebpfos_successor_invocation nested_invocation = {{{{0}}, 0}};
     struct ebpfos_successor_portal *nested_portal;
-    native_portal_fn invoke;
     native_unary_portal_fn invoke_unary;
     u8 *encoding, *percpu_source, *clear_destination;
     u8 *copy_destination_resource, *copy_source_resource;
@@ -1252,17 +1251,8 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
         indexed_executable(ctx, portal->target, RESOURCE_NATIVE_CODE,
                            portal->target_resource_index))
         return BAD_PORTAL;
-    if (portal->abi == PORTAL_ABI_DIRECT) {{
-        if (portal->semantic_target0 || portal->semantic_target1)
-            return BAD_PORTAL;
-        invoke = (native_portal_fn)(unsigned long)portal->target;
-        /* A native KOperation may synchronously or asynchronously enter the
-         * universal root.  Publish the interpreter state before the leaf and
-         * invalidate compiler-cached state after it returns. */
-        __asm__ __volatile__("" ::: "memory");
-        r[0] = invoke(r[1], r[2], r[3], r[4], r[5]);
-        __asm__ __volatile__("" ::: "memory");
-    }} else if (portal->abi == PORTAL_ABI_DYNAMIC_GS_LOAD64) {{
+    if (portal->abi == PORTAL_ABI_DIRECT) return BAD_PORTAL;
+    if (portal->abi == PORTAL_ABI_DYNAMIC_GS_LOAD64) {{
         if (portal->semantic_target0 ||
             (portal->semantic_target1 != 1 && portal->semantic_target1 != 2 &&
              portal->semantic_target1 != 4 && portal->semantic_target1 != 8))
@@ -1544,6 +1534,34 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
     }} else {{
         return BAD_PORTAL;
     }}
+    ++ctx->portal_invocations;
+    ctx->last_portal = index;
+    ctx->last_portal_identity_low = portal->descriptor_identity_low;
+    return OK;
+}}
+
+static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
+                         u32 index)
+{{
+    struct ebpfos_successor_portal *portal;
+    native_portal_fn invoke;
+    if (index >= ctx->portal_count) return BAD_PORTAL;
+    portal = &ctx->portals[index];
+    if (portal->index != index || portal->direction != PORTAL_BPF_TO_NATIVE ||
+        indexed_executable(ctx, portal->target, RESOURCE_NATIVE_CODE,
+                           portal->target_resource_index))
+        return BAD_PORTAL;
+    if (portal->abi != PORTAL_ABI_DIRECT)
+        return invoke_portal_slow(ctx, r, index);
+    if (portal->semantic_target0 || portal->semantic_target1)
+        return BAD_PORTAL;
+    invoke = (native_portal_fn)(unsigned long)portal->target;
+    /* Keep direct KOperations out of the multi-ABI slow function while
+     * retaining its exact descriptor/resource admission and compiler memory
+     * boundary.  No portal index or KOperation semantic is special-cased. */
+    __asm__ __volatile__("" ::: "memory");
+    r[0] = invoke(r[1], r[2], r[3], r[4], r[5]);
+    __asm__ __volatile__("" ::: "memory");
     ++ctx->portal_invocations;
     ctx->last_portal = index;
     ctx->last_portal_identity_low = portal->descriptor_identity_low;

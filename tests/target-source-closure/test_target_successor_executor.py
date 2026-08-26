@@ -372,6 +372,8 @@ def main() -> int:
     assert "accelerate_memcpy(ctx, r[1], r[2], r[3])" in source
     assert "MEMCPY_ACCELERATOR_IDENTITY_LOW" in source
     assert "accelerate_portal_trampoline(ctx, r, target, pc)" in source
+    assert "static __attribute__((noinline)) int invoke_portal_slow(" in source
+    assert "return invoke_portal_slow(ctx, r, index);" in source
     assert "ctx->fuel > __ebpfos_successor_component_probe_fuel" in source
     assert "encoding[0] != 0x85" in source
     assert "encoding[8] != 0x95" in source
