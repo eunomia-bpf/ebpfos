@@ -239,7 +239,7 @@ if test "$publication_commit" = 1; then
 	qmp_socket="$qmp_dir/qmp.sock"
 	qemu_debug_args=
 	if test "${SELFHOST_QEMU_INTERRUPT_TRACE:-0}" = 1; then
-		qemu_debug_args="-d int -D $RESULT_DIR/qemu-interrupt.log"
+		qemu_debug_args="-d int,cpu_reset,guest_errors -D $RESULT_DIR/qemu-interrupt.log -no-shutdown"
 	fi
 	set +e
 	# qemu_debug_args is an intentional optional pair of development-only
@@ -260,6 +260,7 @@ if test "$publication_commit" = 1; then
 		--entry-points "$RUNTIME/runtime-entry-points.json" \
 		--application-oracle-address \
 		"${SELFHOST_APPLICATION_ORACLE_ADDRESS:-0}" \
+		${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:+--expect-busybox-echo} \
 		--output "$RESULT_DIR" >"$RESULT_DIR/publication-monitor.log" 2>&1
 	monitor_status=$?
 	printf '%s\n' "$monitor_status" >"$RESULT_DIR/publication-monitor.exit"

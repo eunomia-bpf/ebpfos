@@ -40,6 +40,9 @@ def main() -> int:
             manifest.get("compiled_boot_task_mm_state_materialized") is not True or
             manifest.get("compiled_boot_mm_bound_to_successor_cr3") is not True or
             manifest.get("per_cpu_current_task_bound_to_successor_state") is not True or
+            manifest.get("per_cpu_task_context_materialized") is not True or
+            manifest.get("per_cpu_scheduler_roots_materialized") is not True or
+            manifest.get("compiled_user_pointer_limit_materialized") is not True or
             manifest.get("machine_root_values_materialized") is not True or
             manifest.get("per_cpu_successor_reverification_materialized") is not True or
             manifest.get("per_cpu_canonical_component_probe_materialized")
@@ -59,9 +62,13 @@ def main() -> int:
             manifest.get("per_cpu_bpf_addressing_verifier_visible") is not True or
             manifest.get("per_cpu_gs_roots_materialized") is not True or
             manifest.get("per_cpu_gdt_tss_roots_materialized") is not True or
+            manifest.get("per_cpu_cr4_shadows_materialized") is not True or
             manifest.get("per_cpu_descriptor_koperations_semantic_bound")
             is not True or
             manifest.get("successor_free_page_arena_instantiated") is not True or
+            manifest.get("successor_compiled_linux_buddy_state_instantiated")
+            is not True or
+            manifest.get("successor_allocator_intervals_disjoint") is not True or
             manifest.get("successor_application_migration_state_instantiated")
             is not True or
             manifest.get("successor_application_page_arena_instantiated")
@@ -123,6 +130,7 @@ def main() -> int:
         manifest["artifacts"][relocations_path.name]["records"])
     allocator_state = target_source_closure.load_canonical(
         directory / "allocator-state.json")
+    buddy_state = allocator_state.get("buddy")
     descriptor_lineage = target_source_closure.load_canonical(
         directory / "cpu-descriptor-lineage.json")
     process_layout_lineage = target_source_closure.load_canonical(
@@ -136,6 +144,32 @@ def main() -> int:
     runtime_symbol_by_name = {
         value["name"]: value for value in runtime_symbols if value.get("name")
     }
+    user_pointer_limit = authoritative_entries.get("user_pointer_limit", {})
+    user_ptr_max_symbol = runtime_symbol_by_name.get("USER_PTR_MAX")
+    expected_user_ptr_max = (1 << 47) - 4096
+    user_ptr_fixups = [
+        value for value in applied_relocations
+        if value.get("state_symbol") == "USER_PTR_MAX"
+    ]
+    if (user_ptr_max_symbol is None or
+            user_pointer_limit.get("identity") != user_ptr_max_symbol["id"] or
+            user_pointer_limit.get("address") !=
+            user_ptr_max_symbol["virtual_address"] or
+            user_pointer_limit.get("value") != expected_user_ptr_max or
+            user_pointer_limit.get("page_table_levels") != 4 or
+            user_pointer_limit.get("owner") !=
+            "successor-compiled-linux-state" or
+            user_pointer_limit.get("donor_resource") is not False or
+            user_pointer_limit.get("native_fallback") != 0 or
+            struct.unpack_from(
+                "<Q", authoritative,
+                user_ptr_max_symbol["virtual_offset"])[0] !=
+            expected_user_ptr_max or
+            not user_ptr_fixups or
+            any(value.get("applied_value") != expected_user_ptr_max or
+                value.get("native_fallback") != 0
+                for value in user_ptr_fixups)):
+        raise ValueError("successor generated USER_PTR_MAX state differs")
     idle_lineage = component_probe.get("idle_component_lineage")
     expected_idle_names = ["arch_cpu_idle_prepare", "cpuhp_online_idle"]
     idle_call_steps = [
@@ -352,9 +386,37 @@ def main() -> int:
             arena_virtual != authoritative_entries["free_page_arena"] or
             arena_physical != authoritative_entries["free_page_arena_physical"] or
             pages != manifest["counts"]["allocator_pages"] or
-            pages != manifest["counts"]["allocator_free_pages"] or
-            allocator_state["free_pages"] != pages or
-            sum(value.bit_count() for value in bitmap) != pages):
+            allocator_state["arena_pages"] !=
+            authoritative_entries["free_page_bytes"] // 4096 or
+            allocator_state["free_pages"] !=
+            manifest["counts"]["allocator_free_pages"] or
+            allocator_state["reserved_pages"] !=
+            manifest["counts"]["allocator_reserved_pages"] or
+            allocator_state["free_pages"] +
+            allocator_state["reserved_pages"] != pages or
+            sum(value.bit_count() for value in bitmap) !=
+            allocator_state["free_pages"] or
+            not isinstance(buddy_state, dict) or
+            buddy_state.get("start_page") != pages or
+            buddy_state.get("pages") + pages !=
+            allocator_state["arena_pages"] or
+            buddy_state.get("pages") !=
+            manifest["counts"]["allocator_buddy_pages"] or
+            buddy_state.get("blocks") !=
+            manifest["counts"]["allocator_buddy_blocks"] or
+            buddy_state.get("pcp_instances") != 4 or
+            buddy_state.get("donor_resource") is not False or
+            buddy_state.get("native_fallback") != 0 or
+            authoritative_entries["linux_buddy_page_arena"] !=
+            authoritative_entries["free_page_arena"] + pages * 4096 or
+            authoritative_entries["linux_buddy_page_arena_physical"] !=
+            authoritative_entries["free_page_arena_physical"] + pages * 4096 or
+            authoritative_entries["linux_buddy_page_bytes"] !=
+            buddy_state["pages"] * 4096 or
+            authoritative_entries["linux_buddy_pgdat"] !=
+            buddy_state["pgdat"] or
+            authoritative_entries["linux_buddy_zone"] !=
+            buddy_state["zone"]):
         raise ValueError("successor typed free-page allocator arena differs")
     app_state_offset = authoritative_entries["application_state"] - base
     app_state = authoritative[
@@ -374,7 +436,7 @@ def main() -> int:
             authoritative_entries["application_page_arena_physical"] !=
             authoritative_entries["free_page_arena_physical"] or
             authoritative_entries["application_page_arena_bytes"] !=
-            authoritative_entries["free_page_bytes"] or
+            allocator_state["bytes"] or
             manifest["counts"]["application_state_pages"] !=
             target_successor_runtime.APP_STATE_BYTES // 4096 or
             authoritative_entries["application_page_capacity"] !=
@@ -450,6 +512,11 @@ def main() -> int:
                 value["percpu_bytes"] != authoritative_entries["percpu_bytes"] or
                 value["gs_base"] !=
                 authoritative_entries["percpu_deltas"][value["cpu"]] or
+                value.get("cr4_shadow_address") !=
+                authoritative_entries["cpu_cr4_shadow_addresses"][
+                    value["cpu"]] or
+                value.get("cr4_shadow_lineage_id") !=
+                authoritative_entries["cpu_cr4_shadow_lineage"]["id"] or
                 value["gdt_limit"] != authoritative_entries["gdt_limit"] or
                 value["tss_selector"] !=
                 authoritative_entries["tss_selector"] or
@@ -464,16 +531,29 @@ def main() -> int:
             len(set(authoritative_entries["transaction_contexts"])) != 4 or
             len(set(authoritative_entries["transaction_stacks"])) != 4 or
             len(set(authoritative_entries["percpu_instances"])) != 4 or
-            manifest["counts"].get("component_probe_roots") != 4):
+            manifest["counts"].get("component_probe_roots") != 4 or
+            manifest["counts"].get("task_context_preempt_roots") != 4 or
+            manifest["counts"].get("scheduler_cpu_roots") != 4 or
+            manifest["counts"].get("scheduler_task_roots") != 1 or
+            manifest.get("boot_task_scheduler_class_materialized") is not True):
         raise ValueError("successor executor state is shared across CPUs")
 
     percpu_instances.sort(key=lambda value: value["cpu"])
+    cr4_lineage = authoritative_entries["cpu_cr4_shadow_lineage"]
     if (len(percpu_instances) != 4 or
             [value["cpu"] for value in percpu_instances] != list(range(4)) or
             [value["virtual_address"] for value in percpu_instances] !=
             authoritative_entries["percpu_instances"] or
             [value["percpu_delta"] for value in percpu_instances] !=
             authoritative_entries["percpu_deltas"] or
+            [value["cr4_shadow_address"] for value in percpu_instances] !=
+            authoritative_entries["cpu_cr4_shadow_addresses"] or
+            cr4_lineage.get("symbol") != "cpu_tlbstate" or
+            cr4_lineage.get("structure") != "tlb_state" or
+            cr4_lineage.get("member") != "cr4" or
+            cr4_lineage.get("owner") != "successor-typed-percpu-arena" or
+            cr4_lineage.get("donor_resource") is not False or
+            cr4_lineage.get("native_fallback") != 0 or
             any(value["bytes"] != authoritative_entries["percpu_bytes"] or
                 value["template_virtual_address"] !=
                 authoritative_entries["percpu_template"] or
@@ -485,6 +565,41 @@ def main() -> int:
                 value["donor_resource"] is not False or
                 value["native_fallback"] != 0 for value in percpu_instances)):
         raise ValueError("successor generated per-CPU typed arenas differ")
+    for value in percpu_instances:
+        preempt_offset = value["preempt_count_address"] - base
+        runqueue_current_offset = value["runqueue_current_address"] - base
+        runqueue_idle_offset = value["runqueue_idle_address"] - base
+        scheduler_task_class_offset = \
+            value["scheduler_task_class_address"] - base
+        shadow_offset = value["cr4_shadow_address"] - base
+        if (value.get("preempt_count_value") != 1 or
+                preempt_offset < value["virtual_offset"] or
+                preempt_offset + 4 >
+                value["virtual_offset"] + value["bytes"] or
+                struct.unpack_from("<I", authoritative, preempt_offset)[0] != 1 or
+                value["runqueue_current_task"] !=
+                boot_state["task"]["address"] or
+                value["runqueue_idle_task"] !=
+                boot_state["task"]["address"] or
+                struct.unpack_from(
+                    "<Q", authoritative, runqueue_current_offset)[0] !=
+                value["runqueue_current_task"] or
+                struct.unpack_from(
+                    "<Q", authoritative, runqueue_idle_offset)[0] !=
+                value["runqueue_idle_task"] or
+                value["scheduler_task_class_address"] !=
+                boot_state["task"]["address"] +
+                process_layout_lineage["task_struct"]["members"]
+                ["sched_class"]["offset"] or
+                struct.unpack_from(
+                    "<Q", authoritative, scheduler_task_class_offset)[0] !=
+                value["scheduler_task_class"] or
+                shadow_offset < value["virtual_offset"] or
+                shadow_offset + 8 >
+                value["virtual_offset"] + value["bytes"] or
+                struct.unpack_from("<Q", authoritative, shadow_offset)[0] !=
+                (1 << 64) - 1):
+            raise ValueError("successor pre-publication CR4 shadow differs")
     def symbol_offset(name: str) -> int:
         values = [value for value in runtime_symbols if value["name"] == name]
         offsets = {value["virtual_offset"] for value in values}
@@ -597,6 +712,8 @@ def main() -> int:
             init_top_pgt["virtual_address"] or
             boot_state["mm"]["compiled_initial_pgd_identity"] !=
             init_top_pgt["id"] or
+            boot_state["mm"]["kernel_pgd_template"] !=
+            init_top_pgt["virtual_address"] or
             boot_state["mm"]["successor_pgd"] !=
             authoritative_entries["page_tables"] or
             boot_state["mm"]["successor_pgd"] !=
@@ -610,6 +727,17 @@ def main() -> int:
             authoritative_entries["process_layout_lineage"] !=
             process_layout_lineage["id"]):
         raise ValueError("successor compiled boot task/MM identities differ")
+
+    pgd_template = authoritative[
+        init_top_pgt["virtual_offset"]:
+        init_top_pgt["virtual_offset"] + 4096]
+    successor_pgd = authoritative[
+        authoritative_entries["boot_mm_pgd"] - base:
+        authoritative_entries["boot_mm_pgd"] - base + 4096]
+    if (pgd_template != successor_pgd or
+            not any(pgd_template[256 * 8:])):
+        raise ValueError(
+            "successor userspace PGD template lacks generated kernel roots")
 
     def state_u64(address: int) -> int:
         offset = address - base
@@ -810,7 +938,7 @@ def main() -> int:
                      component_probe["portal_index"] * 48)
     portal_value = struct.unpack_from("<QQQQIIII", authoritative, portal_offset)
     if (portal_value[1] != component_probe["descriptor_identity_low"] or
-            portal_value[2] != 0 or portal_value[3] != 0 or
+            portal_value[2] != 0 or portal_value[3] != 8 or
             portal_value[4] != component_probe["portal_index"] or
             portal_value[5] != 1 or
             portal_value[6] != component_probe["portal_abi"] or
@@ -822,7 +950,7 @@ def main() -> int:
         "<QQQQIIII", authoritative, idle_portal_offset)
     if (idle_portal_value[1] !=
             component_probe["idle_descriptor_identity_low"] or
-            idle_portal_value[2] != 0 or idle_portal_value[3] != 0 or
+            idle_portal_value[2] != 0 or idle_portal_value[3] != 8 or
             idle_portal_value[4] != component_probe["idle_portal_index"] or
             idle_portal_value[5] != 1 or
             idle_portal_value[6] != component_probe["idle_portal_abi"] or
@@ -890,7 +1018,8 @@ struct context {{
         last_store_resource_index, last_store_before, last_store_after,
         last_store_bytes;
     u64 fault_pc, fault_address, fault_bytes, native_entry_portal;
-    struct call_frame calls[16];
+    u64 fetch_resource_index;
+    struct call_frame calls[{manifest["inputs"]["executor_max_call_depth"]}];
 }};
 struct invocation {{ u64 arguments[5], value; }};
 struct segment {{ u64 address, offset, bytes; int protection; }};

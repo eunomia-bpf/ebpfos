@@ -88,12 +88,12 @@ def parse_memory_qwords(text: str) -> list[int]:
 def parse_registers(text: str) -> dict[str, int]:
     patterns = {
         "cpu": r"CPU#(\d+)",
-        "rip": r"\bRIP=([0-9a-fA-F]{16})",
-        "rsp": r"\bRSP=([0-9a-fA-F]{16})",
-        "rdi": r"\bRDI=([0-9a-fA-F]{16})",
-        "cr2": r"\bCR2=([0-9a-fA-F]{16})",
-        "cr3": r"\bCR3=([0-9a-fA-F]{16})",
-        "idtr": r"\bIDT=\s*([0-9a-fA-F]{16})\s+([0-9a-fA-F]{8})",
+        "rip": r"\b(?:RIP|EIP)=([0-9a-fA-F]{8,16})",
+        "rsp": r"\b(?:RSP|ESP)=([0-9a-fA-F]{8,16})",
+        "rdi": r"\b(?:RDI|EDI)=([0-9a-fA-F]{8,16})",
+        "cr2": r"\bCR2=([0-9a-fA-F]{8,16})",
+        "cr3": r"\bCR3=([0-9a-fA-F]{8,16})",
+        "idtr": r"\bIDT=\s*([0-9a-fA-F]{8,16})\s+([0-9a-fA-F]{8})",
         "cpl": r"\bCPL=(\d+)",
         "hlt": r"\bHLT=(\d+)",
     }
@@ -130,6 +130,7 @@ def main() -> int:
     parser.add_argument("--samples", type=int, default=3)
     parser.add_argument("--application-oracle-address",
                         type=lambda value: int(value, 0), default=0)
+    parser.add_argument("--expect-busybox-echo", action="store_true")
     args = parser.parse_args()
     qmp_path = pathlib.Path(args.qmp)
     serial_path = pathlib.Path(args.serial)
@@ -141,6 +142,8 @@ def main() -> int:
                 "halt_koperations", "publication_cpu_flags_physical",
                 "executor_contexts", "portal_contexts_physical",
                 "transaction_contexts_physical",
+                "executor_context_bytes", "executor_context_header_bytes",
+                "executor_max_call_depth",
                 "replacement_transaction_state_physical",
                 "replacement_transaction_state_bytes",
                 "replacement_transaction",
@@ -154,6 +157,26 @@ def main() -> int:
                 "apic_timer_portal")
     if any(name not in entries for name in required):
         fail("runtime entry points are incomplete")
+    context_header_words = entries["executor_context_header_bytes"] // 8
+    context_words = entries["executor_context_bytes"] // 8
+    if (entries["executor_context_header_bytes"] % 8 or
+            entries["executor_context_bytes"] % 8 or
+            context_header_words < 36 or
+            context_words != context_header_words +
+            entries["executor_max_call_depth"] * 6):
+        fail("successor executor context geometry is invalid")
+    if args.expect_busybox_echo and any(name not in entries for name in (
+            "busybox_launch_state_physical",
+            "busybox_launch_result_physical",
+            "busybox_first_error_physical",
+            "busybox_first_error_value_physical",
+            "busybox_first_error_registers_physical",
+            "busybox_error_trace_count_physical",
+            "busybox_error_trace_pcs_physical",
+            "busybox_error_trace_depths_physical",
+            "busybox_error_trace_values_physical",
+            "busybox_error_trace_portals_physical")):
+        fail("successor BusyBox launch entry points are incomplete")
     halt_ranges = [
         (value["virtual_address"], value["virtual_address"] + value["bytes"])
         for value in entries["halt_koperations"]
@@ -204,6 +227,8 @@ def main() -> int:
             if any(value not in (0, 1, 2) for value in flags):
                 registers = parse_all_registers(
                     monitor.hmp("info registers -a"))
+                failure_contexts = {}
+                launch_contexts = {}
                 for cpu, value in enumerate(flags):
                     if value not in (0, 1, 2):
                         # The fixed context header is followed by sixteen
@@ -226,9 +251,13 @@ def main() -> int:
                         # machine while the independent portal lane handles
                         # #UD.  Preserve both successor-owned lanes so the
                         # originating canonical BPF call site is not lost.
-                        monitor.hmp(
+                        persistent = monitor.hmp(
                             "xp /132gx " +
                             f"{entries['physical_load_base'] + entries['executor_contexts'][cpu] - entries['virtual_base']:#x}")
+                        failure_contexts[cpu] = parse_memory_qwords(persistent)
+                        launch_contexts[cpu] = parse_memory_qwords(monitor.hmp(
+                            "xp /132gx " +
+                            f"{entries['transaction_contexts_physical'][cpu]:#x}"))
                         candidates = [registers[cpu]["rsp"]]
                         candidates.extend(parse_memory_qwords(context)[36:])
                         dumped = set()
@@ -244,20 +273,588 @@ def main() -> int:
                             physical = (entries["physical_load_base"] + start -
                                         entries["virtual_base"])
                             monitor.hmp(f"xp /96gx {physical:#x}")
+                if args.expect_busybox_echo and 0 in failure_contexts:
+                    boot_task_physical = (entries["physical_load_base"] +
+                                          entries["boot_task"] -
+                                          entries["virtual_base"])
+                    boot_task_words = parse_memory_qwords(monitor.hmp(
+                        f"xp /8gx {boot_task_physical:#x}"))
+                    launch_words = parse_memory_qwords(monitor.hmp(
+                        "xp /2gx " +
+                        f"{entries['busybox_launch_state_physical']:#x}"))
+                    first_error_pc = parse_memory_qwords(monitor.hmp(
+                        "xp /1gx " +
+                        f"{entries['busybox_first_error_physical']:#x}"))[0]
+                    first_error_value = parse_memory_qwords(monitor.hmp(
+                        "xp /1gx " +
+                        f"{entries['busybox_first_error_value_physical']:#x}"))[0]
+                    first_error_registers = parse_memory_qwords(monitor.hmp(
+                        "xp /11gx " +
+                        f"{entries['busybox_first_error_registers_physical']:#x}"))
+                    error_trace_count = parse_memory_qwords(monitor.hmp(
+                        "xp /1gx " +
+                        f"{entries['busybox_error_trace_count_physical']:#x}"))[0]
+                    error_trace_pcs = parse_memory_qwords(monitor.hmp(
+                        "xp /64gx " +
+                        f"{entries['busybox_error_trace_pcs_physical']:#x}"))
+                    error_trace_depths = parse_memory_qwords(monitor.hmp(
+                        "xp /64gx " +
+                        f"{entries['busybox_error_trace_depths_physical']:#x}"))
+                    error_trace_values = parse_memory_qwords(monitor.hmp(
+                        "xp /64gx " +
+                        f"{entries['busybox_error_trace_values_physical']:#x}"))
+                    error_trace_portals = parse_memory_qwords(monitor.hmp(
+                        "xp /64gx " +
+                        f"{entries['busybox_error_trace_portals_physical']:#x}"))
+                    context_words = launch_contexts[0]
+                    current = registers[0]
+                    portal_words = parse_memory_qwords(monitor.hmp(
+                        "xp /132gx " +
+                        f"{entries['portal_contexts_physical'][0]:#x}"))
+                    fault_pt_regs = []
+                    fault_pt_regs_pointer = 0
+                    if len(portal_words) == 132:
+                        fault_pt_regs_pointer = \
+                            portal_words[context_header_words + 1]
+                        if entries["virtual_base"] <= fault_pt_regs_pointer < \
+                                entries["application_page_arena"] - 21 * 8:
+                            fault_pt_regs = parse_memory_qwords(monitor.hmp(
+                                "xp /21gx " +
+                                f"{entries['physical_load_base'] + fault_pt_regs_pointer - entries['virtual_base']:#x}"))
+                    task_mm_words = parse_memory_qwords(monitor.hmp(
+                        f"xp /2gx {boot_task_physical + 912:#x}"))
+                    task_fault_words = parse_memory_qwords(monitor.hmp(
+                        f"xp /1gx {boot_task_physical + 1808:#x}"))
+                    direct_map_base = (entries["handoff_alias"] -
+                                       entries["handoff_physical"])
+                    mm_words = []
+                    maple_root_words = []
+                    maple_vmas = []
+                    page_walk = []
+                    if (len(task_mm_words) == 2 and
+                            direct_map_base <= task_mm_words[0] <
+                            direct_map_base + (1 << 52)):
+                        mm_physical = task_mm_words[0] - direct_map_base
+                        mm_words = parse_memory_qwords(monitor.hmp(
+                            f"xp /16gx {mm_physical:#x}"))
+                        if len(mm_words) > 9 and \
+                                direct_map_base <= (mm_words[9] & ~0xff) < \
+                                direct_map_base + (1 << 52):
+                            maple_root_physical = ((mm_words[9] & ~0xff) -
+                                                   direct_map_base)
+                            maple_root_words = parse_memory_qwords(monitor.hmp(
+                                f"xp /32gx {maple_root_physical:#x}"))
+                            for slot, vma in enumerate(maple_root_words[16:32]):
+                                if direct_map_base <= vma < \
+                                        direct_map_base + (1 << 52):
+                                    maple_vmas.append({
+                                        "slot": slot,
+                                        "pointer": vma,
+                                        "words": parse_memory_qwords(monitor.hmp(
+                                            f"xp /13gx {vma - direct_map_base:#x}")),
+                                    })
+                        if len(mm_words) > 13 and \
+                                direct_map_base <= mm_words[13] < \
+                                direct_map_base + (1 << 52):
+                            table_physical = mm_words[13] - direct_map_base
+                            for level, shift in enumerate((39, 30, 21, 12), 4):
+                                slot = (current["cr2"] >> shift) & 0x1ff
+                                entry = parse_memory_qwords(monitor.hmp(
+                                    f"xp /1gx {table_physical + slot * 8:#x}"))[0]
+                                page_walk.append({
+                                    "level": level, "shift": shift,
+                                    "table_physical": table_physical,
+                                    "slot": slot, "entry": entry,
+                                })
+                                if not entry & 1 or entry & (1 << 7):
+                                    break
+                                table_physical = entry & 0x000ffffffffff000
+                    bpf_pc = context_words[32]
+                    virtual = context_words[33] or bpf_pc or current["rip"]
+                    physical = 0
+                    object_kind = "unmapped-root-reference"
+                    if entries["virtual_base"] <= virtual < \
+                            entries["application_page_arena"] + \
+                            entries["application_page_arena_bytes"]:
+                        physical = (entries["physical_load_base"] + virtual -
+                                    entries["virtual_base"])
+                        object_kind = "successor-runtime-object"
+                    elif virtual < 0x0000800000000000:
+                        object_kind = "missing-user-or-vfs-object"
+                    portal = context_words[20]
+                    diagnostic = {
+                        "cpu": 0, "epoch": context_words[4],
+                        "bpf_pc": bpf_pc, "native_pc": current["rip"],
+                        "virtual_address": virtual,
+                        "physical_address": physical,
+                        "root": "busybox-canonical-exec",
+                        "portal": portal, "object_kind": object_kind,
+                        "cr2": current["cr2"], "cpl": current["cpl"],
+                        "launch_state": launch_words[0],
+                        "launch_result": launch_words[1],
+                        "first_error_pc": first_error_pc,
+                        "first_error_value": first_error_value,
+                        "first_error_registers": first_error_registers,
+                        "error_trace_count": error_trace_count,
+                        "error_trace_pcs": error_trace_pcs,
+                        "error_trace_depths": error_trace_depths,
+                        "error_trace_values": error_trace_values,
+                        "error_trace_portals": error_trace_portals,
+                        "fault_pt_regs_pointer": fault_pt_regs_pointer,
+                        "fault_pt_regs": fault_pt_regs,
+                        "boot_task_words": boot_task_words,
+                        "task_mm_words": task_mm_words,
+                        "task_fault_words": task_fault_words,
+                        "mm_words": mm_words,
+                        "maple_root_words": maple_root_words,
+                        "maple_vmas": maple_vmas,
+                        "fault_page_walk": page_walk,
+                    }
+                    (output / "busybox-launch-stall.json").write_text(
+                        json.dumps(diagnostic, sort_keys=True, indent=2) +
+                        "\n")
+                    fail("successor BusyBox launch failed tuple=" +
+                         f"cpu:0,epoch:{context_words[4]}," +
+                         f"bpf_pc:{bpf_pc:#x},native_pc:{current['rip']:#x}," +
+                         f"virtual:{virtual:#x},physical:{physical:#x}," +
+                         f"root:busybox-canonical-exec,portal:{portal:#x}," +
+                         f"object_kind:{object_kind}; " +
+                         f"launch_state:{launch_words[0]}," +
+                         f"launch_result:{launch_words[1]:#x}," +
+                         f"first_error_pc:{first_error_pc:#x}," +
+                         f"first_error_value:{first_error_value:#x}," +
+                         f"first_error_registers:{first_error_registers}," +
+                         f"error_trace_count:{error_trace_count}," +
+                         f"error_trace_pcs:{error_trace_pcs}," +
+                         f"error_trace_depths:{error_trace_depths}," +
+                         f"error_trace_values:{error_trace_values}," +
+                         f"error_trace_portals:{error_trace_portals}," +
+                         f"boot_task_words:{boot_task_words}")
                 fail(f"successor root reported failure flags: {flags}")
             time.sleep(0.01)
         else:
             fail("canonical post-publication execution did not complete")
-        transaction_command = (
-            "xp /38gx " +
-            f"{entries['replacement_transaction_state_physical']:#x}")
-        expected_transaction_bytes = 38 * 8
         replacement = entries["replacement_transaction"]
-        transaction_words = parse_memory_qwords(
-            monitor.hmp(transaction_command))
-        if (entries["replacement_transaction_state_bytes"] !=
-                expected_transaction_bytes or len(transaction_words) != 38):
-            transaction_words = [0] * 38
+        transaction_words = [0] * 38
+        if not args.expect_busybox_echo:
+            transaction_command = (
+                "xp /38gx " +
+                f"{entries['replacement_transaction_state_physical']:#x}")
+            expected_transaction_bytes = 38 * 8
+            transaction_words = parse_memory_qwords(
+                monitor.hmp(transaction_command))
+            if (entries["replacement_transaction_state_bytes"] !=
+                    expected_transaction_bytes or len(transaction_words) != 38):
+                transaction_words = [0] * 38
+        if args.expect_busybox_echo:
+            launch_words = []
+            deadline = time.monotonic() + 2
+            while time.monotonic() < deadline:
+                launch_words = parse_memory_qwords(monitor.hmp(
+                    "xp /2gx " +
+                    f"{entries['busybox_launch_state_physical']:#x}"))
+                if len(launch_words) != 2:
+                    fail("successor BusyBox launch state is incomplete")
+                if launch_words[0] == 2:
+                    break
+                # HMP memory reads briefly contend with the running vCPU.  A
+                # 50ms cadence keeps the same two-second fail-fast window
+                # without making the observer dominate interpreted exec.
+                time.sleep(0.05)
+            if not launch_words or launch_words[0] != 2:
+                registers = parse_all_registers(
+                    monitor.hmp("info registers -a"))
+                cpu = 0
+                current = registers[cpu]
+                portal_words = parse_memory_qwords(monitor.hmp(
+                    f"xp /{context_words}gx " +
+                    f"{entries['portal_contexts_physical'][cpu]:#x}"))
+                persistent_physical = entries["transaction_contexts_physical"][cpu]
+                persistent_words = parse_memory_qwords(monitor.hmp(
+                    f"xp /{context_words}gx {persistent_physical:#x}"))
+                if (len(portal_words) != context_words or
+                        len(persistent_words) != context_words):
+                    fail("successor BusyBox launch context is incomplete")
+                bpf_pc = persistent_words[32] or portal_words[32]
+                virtual = (persistent_words[33] or portal_words[33] or
+                           bpf_pc or current["rip"])
+                physical = 0
+                object_kind = "unmapped-root-reference"
+                if any(start <= virtual < end for start, end in native_ranges):
+                    physical = (entries["physical_load_base"] + virtual -
+                                entries["virtual_base"])
+                    object_kind = "successor-native-code"
+                elif entries["virtual_base"] <= virtual < \
+                        entries["application_page_arena"] + \
+                        entries["application_page_arena_bytes"]:
+                    physical = (entries["physical_load_base"] + virtual -
+                                entries["virtual_base"])
+                    object_kind = "successor-runtime-object"
+                elif virtual < 0x0000800000000000:
+                    object_kind = "missing-user-or-vfs-object"
+                portal = (persistent_words[20] or portal_words[35] or
+                          portal_words[20])
+                irq_pt_regs = []
+                irq_pt_regs_pointer = portal_words[context_header_words + 1]
+                if (entries["virtual_base"] <= irq_pt_regs_pointer <
+                        entries["application_page_arena"] - 21 * 8):
+                    irq_pt_regs = parse_memory_qwords(monitor.hmp(
+                        "xp /21gx " +
+                        f"{entries['physical_load_base'] + irq_pt_regs_pointer - entries['virtual_base']:#x}"))
+                native_stack_start = max(
+                    entries["cpu_stack_lows"][cpu], current["rsp"] - 512) & ~7
+                native_stack_words = []
+                if native_stack_start < entries["cpu_stack_tops"][cpu]:
+                    native_stack_words = parse_memory_qwords(monitor.hmp(
+                        "xp /128gx " +
+                        f"{entries['physical_load_base'] + native_stack_start - entries['virtual_base']:#x}"))
+                stall_task_mm = parse_memory_qwords(monitor.hmp(
+                    f"xp /2gx {entries['physical_load_base'] + entries['boot_task'] - entries['virtual_base'] + 912:#x}"))
+                stall_page_walk = []
+                direct_map_base = (entries["handoff_alias"] -
+                                   entries["handoff_physical"])
+                if (len(stall_task_mm) == 2 and
+                        direct_map_base <= stall_task_mm[0] <
+                        direct_map_base + (1 << 52)):
+                    mm_physical = stall_task_mm[0] - direct_map_base
+                    mm_words = parse_memory_qwords(monitor.hmp(
+                        f"xp /16gx {mm_physical:#x}"))
+                    if len(mm_words) > 13 and \
+                            direct_map_base <= mm_words[13] < \
+                            direct_map_base + (1 << 52):
+                        table_physical = mm_words[13] - direct_map_base
+                        for level, shift in enumerate((39, 30, 21, 12), 4):
+                            slot = (current["cr2"] >> shift) & 0x1ff
+                            entry = parse_memory_qwords(monitor.hmp(
+                                f"xp /1gx {table_physical + slot * 8:#x}"))[0]
+                            stall_page_walk.append({
+                                "level": level, "shift": shift,
+                                "table_physical": table_physical,
+                                "slot": slot, "entry": entry,
+                            })
+                            if not entry & 1 or entry & (1 << 7):
+                                break
+                            table_physical = entry & 0x000ffffffffff000
+                first_error_pc = parse_memory_qwords(monitor.hmp(
+                    "xp /1gx " +
+                    f"{entries['busybox_first_error_physical']:#x}"))[0]
+                first_error_value = parse_memory_qwords(monitor.hmp(
+                    "xp /1gx " +
+                    f"{entries['busybox_first_error_value_physical']:#x}"))[0]
+                first_error_registers = parse_memory_qwords(monitor.hmp(
+                    "xp /11gx " +
+                    f"{entries['busybox_first_error_registers_physical']:#x}"))
+                error_trace_count = parse_memory_qwords(monitor.hmp(
+                    "xp /1gx " +
+                    f"{entries['busybox_error_trace_count_physical']:#x}"))[0]
+                error_trace_pcs = parse_memory_qwords(monitor.hmp(
+                    "xp /64gx " +
+                    f"{entries['busybox_error_trace_pcs_physical']:#x}"))
+                error_trace_depths = parse_memory_qwords(monitor.hmp(
+                    "xp /64gx " +
+                    f"{entries['busybox_error_trace_depths_physical']:#x}"))
+                error_trace_values = parse_memory_qwords(monitor.hmp(
+                    "xp /64gx " +
+                    f"{entries['busybox_error_trace_values_physical']:#x}"))
+                error_trace_portals = parse_memory_qwords(monitor.hmp(
+                    "xp /64gx " +
+                    f"{entries['busybox_error_trace_portals_physical']:#x}"))
+                diagnostic = {
+                    "cpu": cpu, "epoch": transaction_words[3],
+                    "bpf_pc": bpf_pc, "native_pc": current["rip"],
+                    "virtual_address": virtual,
+                    "physical_address": physical,
+                    "root": "busybox-canonical-exec",
+                    "portal": portal, "object_kind": object_kind,
+                    "cr2": current["cr2"], "cpl": current["cpl"],
+                    "launch_state": launch_words[0] if launch_words else 0,
+                    "launch_result": launch_words[1] if launch_words else 0,
+                    "first_error_pc": first_error_pc,
+                    "first_error_value": first_error_value,
+                    "first_error_registers": first_error_registers,
+                    "error_trace_count": error_trace_count,
+                    "error_trace_pcs": error_trace_pcs,
+                    "error_trace_depths": error_trace_depths,
+                    "error_trace_values": error_trace_values,
+                    "error_trace_portals": error_trace_portals,
+                    "irq_bpf_pc": portal_words[32],
+                    "irq_pt_regs_pointer": irq_pt_regs_pointer,
+                    "irq_pt_regs": irq_pt_regs,
+                    "native_stack_start": native_stack_start,
+                    "native_stack_words": native_stack_words,
+                    "task_mm_words": stall_task_mm,
+                    "fault_page_walk": stall_page_walk,
+                    "launch_return_pcs": [
+                        persistent_words[context_header_words + index * 6]
+                        for index in range(persistent_words[9] & 0xffffffff)],
+                    "irq_return_pcs": [
+                        portal_words[context_header_words + index * 6]
+                        for index in range(portal_words[9] & 0xffffffff)],
+                }
+                (output / "busybox-launch-stall.json").write_text(
+                    json.dumps(diagnostic, sort_keys=True, indent=2) + "\n")
+                fail("successor BusyBox launch stalled tuple=" +
+                     f"cpu:{cpu},epoch:{transaction_words[3]}," +
+                     f"bpf_pc:{bpf_pc:#x},native_pc:{current['rip']:#x}," +
+                     f"virtual:{virtual:#x},physical:{physical:#x}," +
+                     f"root:busybox-canonical-exec,portal:{portal:#x}," +
+                     f"object_kind:{object_kind}; " +
+                     f"launch_state:{diagnostic['launch_state']}," +
+                     f"launch_result:{diagnostic['launch_result']:#x}")
+            if launch_words[1]:
+                registers = parse_all_registers(
+                    monitor.hmp("info registers -a"))
+                cpu = 0
+                current = registers[cpu]
+                boot_task_physical = (entries["physical_load_base"] +
+                                      entries["boot_task"] -
+                                      entries["virtual_base"])
+                boot_task_words = parse_memory_qwords(monitor.hmp(
+                    f"xp /8gx {boot_task_physical:#x}"))
+                task_mm_words = parse_memory_qwords(monitor.hmp(
+                    f"xp /2gx {boot_task_physical + 912:#x}"))
+                task_fault_words = parse_memory_qwords(monitor.hmp(
+                    f"xp /1gx {boot_task_physical + 1808:#x}"))
+                direct_map_base = (entries["handoff_alias"] -
+                                   entries["handoff_physical"])
+                mm_words = []
+                maple_root_words = []
+                maple_vmas = []
+                page_walk = []
+                if (len(task_mm_words) == 2 and
+                        direct_map_base <= task_mm_words[0] <
+                        direct_map_base + (1 << 52)):
+                    mm_physical = task_mm_words[0] - direct_map_base
+                    mm_words = parse_memory_qwords(monitor.hmp(
+                        f"xp /16gx {mm_physical:#x}"))
+                    if len(mm_words) > 9 and \
+                            direct_map_base <= (mm_words[9] & ~0xff) < \
+                            direct_map_base + (1 << 52):
+                        maple_root_physical = ((mm_words[9] & ~0xff) -
+                                               direct_map_base)
+                        maple_root_words = parse_memory_qwords(monitor.hmp(
+                            f"xp /32gx {maple_root_physical:#x}"))
+                        for slot, vma in enumerate(maple_root_words[16:32]):
+                            if direct_map_base <= vma < \
+                                    direct_map_base + (1 << 52):
+                                maple_vmas.append({
+                                    "slot": slot,
+                                    "pointer": vma,
+                                    "words": parse_memory_qwords(monitor.hmp(
+                                        f"xp /13gx {vma - direct_map_base:#x}")),
+                                })
+                    if len(mm_words) > 13 and direct_map_base <= mm_words[13] < \
+                            direct_map_base + (1 << 52):
+                        table_physical = mm_words[13] - direct_map_base
+                        for level, shift in enumerate((39, 30, 21, 12), 4):
+                            slot = (current["cr2"] >> shift) & 0x1ff
+                            entry = parse_memory_qwords(monitor.hmp(
+                                f"xp /1gx {table_physical + slot * 8:#x}"))[0]
+                            page_walk.append({
+                                "level": level, "shift": shift,
+                                "table_physical": table_physical,
+                                "slot": slot, "entry": entry,
+                            })
+                            if not entry & 1 or entry & (1 << 7):
+                                break
+                            table_physical = entry & 0x000ffffffffff000
+                first_error_pc = parse_memory_qwords(monitor.hmp(
+                    "xp /1gx " +
+                    f"{entries['busybox_first_error_physical']:#x}"))[0]
+                first_error_value = parse_memory_qwords(monitor.hmp(
+                    "xp /1gx " +
+                    f"{entries['busybox_first_error_value_physical']:#x}"))[0]
+                first_error_registers = parse_memory_qwords(monitor.hmp(
+                    "xp /11gx " +
+                    f"{entries['busybox_first_error_registers_physical']:#x}"))
+                error_trace_count = parse_memory_qwords(monitor.hmp(
+                    "xp /1gx " +
+                    f"{entries['busybox_error_trace_count_physical']:#x}"))[0]
+                error_trace_pcs = parse_memory_qwords(monitor.hmp(
+                    "xp /64gx " +
+                    f"{entries['busybox_error_trace_pcs_physical']:#x}"))
+                error_trace_depths = parse_memory_qwords(monitor.hmp(
+                    "xp /64gx " +
+                    f"{entries['busybox_error_trace_depths_physical']:#x}"))
+                error_trace_values = parse_memory_qwords(monitor.hmp(
+                    "xp /64gx " +
+                    f"{entries['busybox_error_trace_values_physical']:#x}"))
+                error_trace_portals = parse_memory_qwords(monitor.hmp(
+                    "xp /64gx " +
+                    f"{entries['busybox_error_trace_portals_physical']:#x}"))
+                portal_words = parse_memory_qwords(monitor.hmp(
+                    "xp /132gx " +
+                    f"{entries['portal_contexts_physical'][cpu]:#x}"))
+                persistent_physical = entries["transaction_contexts_physical"][cpu]
+                persistent_words = parse_memory_qwords(monitor.hmp(
+                    f"xp /132gx {persistent_physical:#x}"))
+                if len(portal_words) != 132 or len(persistent_words) != 132:
+                    fail("successor BusyBox failure context is incomplete")
+                bpf_pc = persistent_words[32] or portal_words[32]
+                virtual = (persistent_words[33] or portal_words[33] or
+                           bpf_pc or current["rip"])
+                physical = 0
+                object_kind = "unmapped-root-reference"
+                if entries["virtual_base"] <= virtual < \
+                        entries["application_page_arena"] + \
+                        entries["application_page_arena_bytes"]:
+                    physical = (entries["physical_load_base"] + virtual -
+                                entries["virtual_base"])
+                    object_kind = "successor-runtime-object"
+                elif virtual < 0x0000800000000000:
+                    object_kind = "missing-user-or-vfs-object"
+                portal = (persistent_words[20] or portal_words[35] or
+                          portal_words[20])
+                diagnostic = {
+                    "cpu": cpu, "epoch": transaction_words[3],
+                    "bpf_pc": bpf_pc, "native_pc": current["rip"],
+                    "virtual_address": virtual,
+                    "physical_address": physical,
+                    "root": "busybox-canonical-exec",
+                    "portal": portal, "object_kind": object_kind,
+                    "fault_bytes": (persistent_words[34] or
+                                    portal_words[34]),
+                    "cr2": current["cr2"], "cpl": current["cpl"],
+                    "launch_state": launch_words[0],
+                    "launch_result": launch_words[1],
+                    "first_error_pc": first_error_pc,
+                    "first_error_value": first_error_value,
+                    "first_error_registers": first_error_registers,
+                    "error_trace_count": error_trace_count,
+                    "error_trace_pcs": error_trace_pcs,
+                    "error_trace_depths": error_trace_depths,
+                    "error_trace_values": error_trace_values,
+                    "error_trace_portals": error_trace_portals,
+                    "boot_task_words": boot_task_words,
+                    "task_mm_words": task_mm_words,
+                    "task_fault_words": task_fault_words,
+                    "mm_words": mm_words,
+                    "maple_root_words": maple_root_words,
+                    "maple_vmas": maple_vmas,
+                    "fault_page_walk": page_walk,
+                }
+                (output / "busybox-launch-stall.json").write_text(
+                    json.dumps(diagnostic, sort_keys=True, indent=2) + "\n")
+                fail("successor BusyBox launch failed tuple=" +
+                     f"cpu:{cpu},epoch:{transaction_words[3]}," +
+                     f"bpf_pc:{bpf_pc:#x},native_pc:{current['rip']:#x}," +
+                     f"virtual:{virtual:#x},physical:{physical:#x}," +
+                     f"root:busybox-canonical-exec,portal:{portal:#x}," +
+                     f"object_kind:{object_kind}," +
+                     f"bytes:{diagnostic['fault_bytes']}; " +
+                     f"launch_state:{launch_words[0]}," +
+                     f"launch_result:{launch_words[1]:#x}," +
+                     f"first_error_pc:{first_error_pc:#x}," +
+                     f"first_error_value:{first_error_value:#x}," +
+                     f"first_error_registers:{first_error_registers}," +
+                     f"error_trace_count:{error_trace_count}," +
+                     f"error_trace_pcs:{error_trace_pcs}," +
+                     f"error_trace_depths:{error_trace_depths}," +
+                     f"error_trace_values:{error_trace_values}," +
+                     f"error_trace_portals:{error_trace_portals}," +
+                     f"boot_task_words:{boot_task_words}")
+            serial_text = ""
+            deadline = time.monotonic() + 2
+            while time.monotonic() < deadline:
+                if serial_path.exists():
+                    serial_text = serial_path.read_text(errors="replace")
+                    if "\nEBPFOS\n" in "\n" + serial_text:
+                        break
+                time.sleep(0.01)
+            else:
+                status_value = monitor.command("query-status")
+                registers = parse_all_registers(
+                    monitor.hmp("info registers -a"))
+                exec_regs_physical = (entries["physical_load_base"] +
+                                      entries["busybox_exec_pt_regs"] -
+                                      entries["virtual_base"])
+                exec_regs = parse_memory_qwords(
+                    monitor.hmp(f"xp /21gx {exec_regs_physical:#x}"))
+                diagnostic = {
+                    "vm_status": status_value,
+                    "launch_state": launch_words[0],
+                    "launch_result": launch_words[1],
+                    "cpus": registers,
+                    "exec_pt_regs": exec_regs,
+                    "serial_tail": serial_text[-4096:],
+                }
+                (output / "busybox-post-launch-stall.json").write_text(
+                    json.dumps(diagnostic, sort_keys=True, indent=2) + "\n")
+                fail("successor BusyBox did not emit its UART business oracle")
+            busybox_samples = []
+            try:
+                for sample_index in range(3):
+                    status_value = monitor.command("query-status")
+                    if (not isinstance(status_value, dict) or
+                            status_value.get("status") != "running"):
+                        fail("successor did not survive BusyBox exit_group")
+                    sample_flags = parse_flags(monitor.hmp(flag_command))
+                    if sample_flags != [2, 2, 2, 2]:
+                        fail("successor publication changed after BusyBox exec")
+                    registers = parse_all_registers(
+                        monitor.hmp("info registers -a"))
+                    lanes = []
+                    for cpu in range(4):
+                        words = parse_memory_qwords(monitor.hmp(
+                            "xp /36gx " +
+                            f"{entries['portal_contexts_physical'][cpu]:#x}"))
+                        if len(words) != 36:
+                            fail("successor BusyBox IRQ context is incomplete")
+                        lanes.append({
+                            "cpu": cpu, "depth": words[9] & 0xffffffff,
+                            "active": words[9] >> 32,
+                            "executed_steps": words[18],
+                            "portal_invocations": words[19],
+                            "native_entry_portal": words[35],
+                        })
+                    busybox_samples.append({
+                        "index": sample_index, "flags": sample_flags,
+                        "cpus": registers, "lanes": lanes,
+                    })
+                    time.sleep(0.1)
+            except (BrokenPipeError, ConnectionResetError):
+                fail("successor did not survive BusyBox exit_group")
+            timer_portal = entries["apic_timer_portal"]
+            irq_observed = any(
+                lane["native_entry_portal"] == timer_portal["index"] and
+                lane["executed_steps"] > 0 and
+                lane["portal_invocations"] > 0
+                for sample in busybox_samples for lane in sample["lanes"])
+            irq_recovered = any(
+                lane["native_entry_portal"] == timer_portal["index"] and
+                lane["executed_steps"] > 0 and
+                lane["portal_invocations"] > 0 and
+                lane["active"] == 0 and lane["depth"] == 0
+                for sample in busybox_samples for lane in sample["lanes"])
+            if not irq_observed or not irq_recovered:
+                fail("successor BusyBox IRQ execution did not recover")
+            oracle = {
+                "artifact_kind": "ebpfos-successor-busybox-echo-kvm-oracle",
+                "format_version": 1, "business_oracle": "PASS",
+                "scope": "successor-initramfs-busybox-echo",
+                "launch_state": launch_words[0],
+                "launch_result": launch_words[1],
+                "uart_line": "EBPFOS", "exit_group_survived": True,
+                "publication_cpu_flags": [2, 2, 2, 2],
+                "generic_irq_return_recovery": "PASS",
+                "apic_timer_portal": timer_portal,
+                "different_digest_replacement":
+                    "PRIOR_PUSHED_REGRESSION_NOT_GATED",
+                "exact_transactional_rollback":
+                    "PRIOR_PUSHED_REGRESSION_NOT_GATED",
+                "samples": busybox_samples,
+                "donor_entry_observations": 0, "native_fallback": 0,
+                "execution_ready": 0,
+            }
+            (output / "busybox-oracle.json").write_text(
+                json.dumps(oracle, sort_keys=True, separators=(",", ":")) +
+                "\n")
+            print("EBPFOS_SELFHOST_SUCCESSOR_BUSYBOX_ECHO_KVM_PASS "
+                  "cpus=4 flags=2,2,2,2 initramfs_exec=PASS "
+                  "uart=EBPFOS exit_group=PASS irq_recovery=PASS "
+                  "donor_entry_observations=0 native_fallback=0 "
+                  "execution_ready=0")
+            return 0
         if entries["application_state_bytes"] < 264:
             fail("successor application migration state ABI is incomplete")
         application_words = []
@@ -278,7 +875,7 @@ def main() -> int:
         retired = application_words[4] >> 32
         page_capacity = application_words[2] >> 32
         allocator_consumed = application_words[27]
-        allocator_pages = entries["free_page_bytes"] // 4096
+        allocator_pages = entries["application_page_arena_bytes"] // 4096
         if (application_words[0] != 0x454250464f534150 or
                 application_words[1] != (264 << 32) | 1 or
                 (application_words[2] & 0xffffffff) != 32 or
@@ -308,8 +905,8 @@ def main() -> int:
         seen_physical = set()
         captured_rip = False
         captured_rsp = False
-        arena_low = entries["free_page_arena_physical"]
-        arena_high = arena_low + entries["free_page_bytes"]
+        arena_low = entries["application_page_arena_physical"]
+        arena_high = arena_low + entries["application_page_arena_bytes"]
         for index in range(page_count):
             user, physical, flags, content_digest_low = \
                 page_words[index * 4:(index + 1) * 4]

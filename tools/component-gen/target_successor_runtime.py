@@ -45,6 +45,11 @@ REPLACEMENT_TRANSACTION_STATE_BYTES = 38 * 8
 APP_STATE_BYTES = 16 * PAGE_BYTES
 APP_STATE_HEADER_BYTES = 264
 APP_PAGE_RECORD_BYTES = 32
+APPLICATION_ALLOCATOR_FREE_PAGES = 64
+LINUX_MAX_PAGE_ORDER = 10
+LINUX_MIGRATE_TYPES = 4
+LINUX_PCP_LISTS = 12
+VFS_HASH_BITS = 10
 REPLACEMENT_SOURCE_SYMBOL = "arch_cpu_idle_prepare"
 REPLACEMENT_SYMBOL = "arch_cpu_idle_prepare.__ebpfos_replacement_b"
 HANDOFF_DIRECT_MAP_BASE = 0xFFFF888000000000
@@ -54,6 +59,15 @@ HANDOFF_PUBLISH_SYMBOL = "__ebpfos_successor_handoff_publish"
 PUBLICATION_CPU_FLAGS_SYMBOL = "__ebpfos_successor_publication_cpu_flags"
 COMPONENT_PROBE_SYMBOL = "__ebpfos_successor_cpu_component_probe"
 COMPONENT_EXECUTOR_SYMBOL = "__ebpfos_successor_cpu_component_executor"
+BUSYBOX_LAUNCH_SYMBOL = "__ebpfos_successor_linux_busybox_echo_launch"
+INITRAMFS_DATA_SYMBOL = "__ebpfos_successor_initramfs_data"
+INITRAMFS_BYTES_SYMBOL = "__ebpfos_successor_initramfs_bytes"
+PCPU_ALLOC_INFO_SYMBOL = "__ebpfos_successor_pcpu_alloc_info"
+PCPU_BASE_SYMBOL = "__ebpfos_successor_pcpu_base"
+USER_TASK_FLAGS_SYMBOL = "__ebpfos_successor_user_task_flags"
+USER_TASK_FLAGS_VALUE_SYMBOL = "__ebpfos_successor_user_task_flags_value"
+PREEMPT_COUNT_INPUT_SYMBOL = "__ebpfos_successor_preempt_count"
+PREEMPT_ENABLED_VALUE_SYMBOL = "__ebpfos_successor_preempt_enabled_value"
 
 
 class RuntimeError(ValueError):
@@ -353,6 +367,8 @@ def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
         fail("compiled per-CPU section is not successor canonical state")
     start = values[0]["virtual_offset"]
     end = max(value["virtual_offset"] + value["bytes"] for value in values)
+    if start & (PAGE_BYTES - 1):
+        fail("compiled successor __per_cpu_start is not page aligned")
     for previous, current in zip(values, values[1:]):
         if previous["virtual_offset"] + previous["bytes"] > \
                 current["virtual_offset"]:
@@ -397,6 +413,301 @@ def allocator_metadata(virtual_start: int, physical_start: int,
         "bitmap_offset": len(header), "bitmap_bytes": bitmap_bytes,
         "epoch": 1, "owner": "successor-page-allocator",
         "donor_resource": False, "native_fallback": 0,
+    }
+
+
+def linux_buddy_blocks(first_pfn: int, start_page: int,
+                       pages: int) -> list[tuple[int, int]]:
+    """Partition one successor-owned PFN interval into aligned buddy heads."""
+    if first_pfn < 0 or start_page < 0 or pages <= 0:
+        fail("successor Linux buddy interval is invalid")
+    cursor = start_page
+    end = start_page + pages
+    blocks = []
+    while cursor < end:
+        order = min(LINUX_MAX_PAGE_ORDER,
+                    (end - cursor).bit_length() - 1)
+        while order and (first_pfn + cursor) & ((1 << order) - 1):
+            order -= 1
+        blocks.append((cursor, order))
+        cursor += 1 << order
+    if sum(1 << order for _, order in blocks) != pages:
+        fail("successor Linux buddy partition lost pages")
+    return blocks
+
+
+def compiled_cache_specs(ir_path: pathlib.Path) -> list[dict[str, Any]]:
+    """Extract constant Linux kmem-cache creation bindings from linked LLVM."""
+    source = ir_path.read_text()
+    found: dict[str, tuple[int, str | None]] = {}
+    for function in re.split(r"(?=^define )", source, flags=re.MULTILINE):
+        ctor_slots = {
+            match.group(1): match.group(2)
+            for match in re.finditer(
+                r"^\s*(%[A-Za-z0-9._]+) = getelementptr inbounds "
+                r"%struct\.kmem_cache_args, ptr "
+                r"(%[A-Za-z0-9._]+), i64 0, i32 5",
+                function, flags=re.MULTILINE)
+        }
+        ctor_by_args = {}
+        for match in re.finditer(
+                r"^\s*store ptr @([A-Za-z0-9_.$]+), ptr "
+                r"(%[A-Za-z0-9._]+)", function, flags=re.MULTILINE):
+            argument = ctor_slots.get(match.group(2))
+            if argument is not None:
+                ctor_by_args[argument] = match.group(1)
+        calls = {
+            match.group(1): (int(match.group(2)),
+                             ctor_by_args.get(match.group(3)))
+            for match in re.finditer(
+                r"^\s*(%[A-Za-z0-9._]+) = (?:tail )?call ptr "
+                r"@__kmem_cache_create_args\([^\n]*?i32 noundef ([0-9]+), "
+                r"ptr(?: [^,]*)? (%[A-Za-z0-9._]+), i32",
+                function, flags=re.MULTILINE)
+        }
+        for match in re.finditer(
+                r"^\s*store ptr (%[A-Za-z0-9._]+), ptr "
+                r"@([A-Za-z0-9_.$]+)", function, flags=re.MULTILINE):
+            binding = calls.get(match.group(1))
+            if binding is None:
+                continue
+            name = match.group(2)
+            previous = found.setdefault(name, binding)
+            if previous != binding:
+                fail(f"compiled cache binding is ambiguous: {name}")
+    if "__names_cache" not in found or any(
+            size < 8 or size > 8192 for size, _ in found.values()):
+        fail("compiled Linux cache creation closure is incomplete")
+    return [{
+        "id": source_component.stable_id(
+            "tinyconfig-successor-compiled-cache-spec-v1", name, size,
+            constructor),
+        "name": name, "object_bytes": size, "constructor": constructor,
+        "source": "authenticated-linked-llvm-kmem-cache-create",
+    } for name, (size, constructor) in sorted(found.items())]
+
+
+def compiled_percpu_counter_specs(ir_path: pathlib.Path) -> list[dict[str, Any]]:
+    """Extract standalone Linux percpu_counter roots from linked LLVM."""
+    source = ir_path.read_text()
+    names = sorted(set(re.findall(
+        r"^@([A-Za-z0-9_.$]+)\s*=\s*[^\n]*\bglobal\s+"
+        r"%struct\.percpu_counter\s+(?:zeroinitializer|\{)",
+        source, flags=re.MULTILINE)))
+    if "nr_files" not in names:
+        fail("compiled Linux percpu-counter closure is incomplete")
+    return [{
+        "id": source_component.stable_id(
+            "tinyconfig-successor-compiled-percpu-counter-spec-v1", name),
+        "name": name,
+        "source": "authenticated-linked-llvm-percpu-counter-global",
+    } for name in names]
+
+
+def compiled_list_lru_specs(ir_path: pathlib.Path) -> list[dict[str, Any]]:
+    """Extract global list_lru roots selected by compiled init functions."""
+    source = ir_path.read_text()
+    names = sorted(set(re.findall(
+        r"@__list_lru_init\(ptr(?: [^,]*)? @([A-Za-z0-9_.$]+),",
+        source)))
+    if not names:
+        fail("compiled Linux list_lru initialization closure is absent")
+    return [{
+        "id": source_component.stable_id(
+            "tinyconfig-successor-compiled-list-lru-spec-v1", name),
+        "name": name,
+        "source": "authenticated-linked-llvm-list-lru-init",
+    } for name in names]
+
+
+def compiled_sparsemem_profile(
+        ir_path: pathlib.Path, mem_section_layout: Mapping[str, Any],
+        usage_layout: Mapping[str, Any]) -> dict[str, int]:
+    """Derive the active sparsemem geometry from canonical LLVM and DWARF."""
+    source = ir_path.read_text()
+    match = re.search(
+        r"^define [^\n]*@pfn_valid\([^\n]*\)[^{]*\{(?P<body>.*?)^\}",
+        source, flags=re.MULTILINE | re.DOTALL)
+    usage_size_match = re.search(
+        r"^define [^\n]*@mem_section_usage_size\([^\n]*\)[^{]*\{\s*"
+        r"ret i64 ([0-9]+),[^\n]*\n\}", source,
+        flags=re.MULTILINE)
+    section_bytes = mem_section_layout["bytes"]
+    sections_per_root = PAGE_BYTES // section_bytes
+    if (match is None or usage_size_match is None or
+            section_bytes < 16 or PAGE_BYTES % section_bytes or
+            sections_per_root & (sections_per_root - 1)):
+        fail("compiled Linux sparsemem closure is incomplete")
+    root_bits = sections_per_root.bit_length() - 1
+    body = match.group("body")
+    shifts = set(int(value) for value in re.findall(
+        r"lshr i64 [^,\n]+, ([0-9]+)", body))
+    masks = set(int(value) for value in re.findall(
+        r"and i64 [^,\n]+, ([0-9]+)", body))
+    candidates = sorted(
+        value for value in shifts
+        if value + root_bits in shifts and sections_per_root - 1 in masks)
+    subsection = usage_layout["members"].get("subsection_map", {})
+    pageblock = usage_layout["members"].get("pageblock_flags", {})
+    subsection_words = subsection.get("array_count")
+    usage_bytes = int(usage_size_match.group(1))
+    if (len(candidates) != 1 or subsection_words is None or
+            subsection_words < 1 or subsection_words & (subsection_words - 1) or
+            pageblock.get("offset") is None or
+            usage_bytes < pageblock["offset"] or usage_bytes & 7):
+        fail("compiled Linux sparsemem geometry is ambiguous")
+    subsection_count = subsection_words * 64
+    if subsection_count & (subsection_count - 1):
+        fail("compiled Linux sparsemem subsection geometry is invalid")
+    pfn_section_shift = candidates[0]
+    subsection_bits = subsection_count.bit_length() - 1
+    if pfn_section_shift <= subsection_bits:
+        fail("compiled Linux sparsemem subsection shift is invalid")
+    return {
+        "pfn_section_shift": pfn_section_shift,
+        "sections_per_root": sections_per_root,
+        "root_bits": root_bits,
+        "usage_bytes": usage_bytes,
+        "subsection_count": subsection_count,
+        "subsection_pfn_shift": pfn_section_shift - subsection_bits,
+    }
+
+
+def zero_self_list_constructor(raw: bytes, address: int,
+                               memset_address: int,
+                               object_bytes: int) -> list[int] | None:
+    """Recognize a compiled zero-fill constructor with one self-list head."""
+    if len(raw) != 80 or len(raw) % 8:
+        return None
+    insns = [struct.unpack_from("<BBhi", raw, offset)
+             for offset in range(0, len(raw), 8)]
+    expected = (
+        (0xbf, 0x16, 0, 0),
+        (0xb7, 0x02, 0, 0),
+        (0xb7, 0x03, 0, object_bytes),
+        (0xb7, 0x04, 0, 0),
+    )
+    if tuple(insns[:4]) != expected or insns[4][0] != 0x85:
+        return None
+    call_target = address + 5 * 8 + insns[4][3] * 8
+    if call_target != memset_address or insns[5] != (0xbf, 0x61, 0, 0) or \
+            insns[6][0:3] != (0x07, 0x01, 0) or \
+            insns[7][0:2] != (0x7b, 0x16) or \
+            insns[8][0:2] != (0x7b, 0x16) or \
+            insns[9] != (0x95, 0, 0, 0):
+        return None
+    list_offset = insns[6][3]
+    if (list_offset < 0 or list_offset + 16 > object_bytes or
+            insns[7][2] != list_offset or
+            insns[8][2] != list_offset + 8 or
+            insns[7][3] or insns[8][3]):
+        return None
+    return [list_offset]
+
+
+def percpu_padding_slot(buffer: bytes | bytearray, template_offset: int,
+                        template_bytes: int,
+                        runtime_symbols: Sequence[Mapping[str, Any]],
+                        relocation_offsets: Sequence[int], bytes_count: int,
+                        alignment: int = 8) -> int:
+    """Reserve typed dynamic-percpu backing in compiled alignment padding."""
+    occupied = []
+    template_end = template_offset + template_bytes
+    for value in runtime_symbols:
+        start = value["virtual_offset"]
+        end = start + value["bytes"]
+        if value["bytes"] and template_offset <= start < end <= template_end:
+            occupied.append((start - template_offset, end - template_offset))
+    occupied.extend((value, value + 8) for value in relocation_offsets)
+    occupied.sort()
+    cursor = 0
+    for start, end in [*occupied, (template_bytes, template_bytes)]:
+        candidate = align_up(cursor, alignment)
+        if (candidate + bytes_count <= start and
+                buffer[template_offset + candidate:
+                       template_offset + candidate + bytes_count] ==
+                b"\0" * bytes_count):
+            return candidate
+        cursor = max(cursor, end)
+    fail("compiled per-CPU unit has no typed dynamic-state padding")
+
+
+def cache_capacity(object_bytes: int) -> int:
+    if object_bytes <= 512:
+        return 256
+    if object_bytes <= 2048:
+        return 128
+    if object_bytes <= 4096:
+        return 64
+    return 32
+
+
+def successor_busybox_initramfs(path: pathlib.Path) \
+        -> tuple[bytes, dict[str, Any]]:
+    """Build the deterministic successor-owned newc archive and ELF lineage."""
+    if not path.is_file() or path.is_symlink():
+        fail("successor BusyBox must be one regular static ELF")
+    raw = path.read_bytes()
+    if len(raw) < 64 or raw[:4] != b"\x7fELF":
+        fail("successor BusyBox is not ELF64")
+    header = struct.unpack_from("<16sHHIQQQIHHHHHH", raw, 0)
+    if (raw[4:6] != b"\x02\x01" or header[1] != whole_image.ET_EXEC or
+            header[2] != whole_image.EM_X86_64 or header[9] != 56 or
+            not header[10]):
+        fail("successor BusyBox is not one static x86_64 ET_EXEC")
+    load_segments = []
+    for index in range(header[10]):
+        offset = header[5] + index * header[9]
+        if offset < 0 or 56 > len(raw) - offset:
+            fail("successor BusyBox program headers are truncated")
+        kind, flags, file_offset, virtual, physical, file_bytes, memory_bytes, \
+            alignment = struct.unpack_from("<IIQQQQQQ", raw, offset)
+        if kind == 3:
+            fail("successor BusyBox contains a dynamic interpreter")
+        if kind != 1:
+            continue
+        if (not memory_bytes or file_bytes > memory_bytes or
+                file_offset > len(raw) or file_bytes > len(raw) - file_offset or
+                flags & 3 == 3 or alignment < PAGE_BYTES or
+                alignment & (alignment - 1)):
+            fail("successor BusyBox PT_LOAD authority is malformed")
+        load_segments.append({
+            "index": index, "file_offset": file_offset,
+            "virtual_address": virtual, "physical_address": physical,
+            "file_bytes": file_bytes, "memory_bytes": memory_bytes,
+            "alignment": alignment,
+            "permissions": ("r" + ("w" if flags & 2 else "") +
+                            ("x" if flags & 1 else "")),
+        })
+    if (not load_segments or not any(
+            value["virtual_address"] <= header[4] <
+            value["virtual_address"] + value["memory_bytes"] and
+            "x" in value["permissions"] for value in load_segments)):
+        fail("successor BusyBox entry lacks an executable PT_LOAD")
+
+    def entry(name: str, mode: int, data: bytes, inode: int) -> bytes:
+        name_raw = name.encode("ascii") + b"\0"
+        fields = (inode, mode, 0, 0, 2 if mode & 0o170000 == 0o040000 else 1,
+                  0, len(data), 0, 0, 0, 0, len(name_raw), 0)
+        record = b"070701" + b"".join(
+            f"{value:08x}".encode("ascii") for value in fields) + name_raw
+        record += b"\0" * (-len(record) & 3)
+        record += data
+        record += b"\0" * (-len(record) & 3)
+        return record
+
+    archive = (entry(".", 0o040755, b"", 1) +
+               entry("bin", 0o040755, b"", 2) +
+               entry("bin/busybox", 0o100755, raw, 3) +
+               entry("TRAILER!!!", 0, b"", 0))
+    return archive, {
+        "format_version": 1, "path": "/bin/busybox",
+        "source": str(path), "source_sha256": source_component.sha256_bytes(raw),
+        "archive_sha256": source_component.sha256_bytes(archive),
+        "archive_bytes": len(archive), "elf_bytes": len(raw),
+        "elf_entry": header[4], "load_segments": load_segments,
+        "owner": "successor-initramfs", "donor_resource": False,
+        "native_fallback": 0,
     }
 
 
@@ -1233,12 +1544,94 @@ def x86_apply(buffer: bytearray, place: int, target: int, relocation_type: int,
     return value
 
 
+def apply_runtime_constants(
+        buffer: bytearray, layout: Sequence[Mapping[str, Any]],
+        runtime_symbols: Mapping[str, Mapping[str, Any]],
+        virtual_base: int) -> list[dict[str, Any]]:
+    """Materialize x86 runtime-const metadata into its native immediates.
+
+    Linux records each fixup as a signed displacement from a four-byte
+    metadata entry to the immediate field.  The value is the current value of
+    the named canonical state object, matching runtime_const_init(), rather
+    than the address of that object.
+    """
+    executable = [
+        (value["virtual_offset"],
+         value["virtual_offset"] + value["bytes"], value)
+        for value in layout if value["permissions"] == "rx"]
+    certificates = []
+    prefixes = (("runtime_ptr_", 8, 0x0123456789ABCDEF),
+                ("runtime_shift_", 1, 12))
+    for section in layout:
+        matches = [value for value in prefixes
+                   if section["section"].startswith(value[0])]
+        if not matches:
+            continue
+        if (len(matches) != 1 or section["permissions"] != "r" or
+                section["bytes"] < 4 or section["bytes"] % 4):
+            fail("x86 runtime-constant metadata section is malformed")
+        prefix, field_bytes, sentinel = matches[0]
+        symbol_name = section["section"][len(prefix):]
+        symbol = runtime_symbols.get(symbol_name)
+        if (symbol is None or symbol.get("implementation") != "canonical-bpf" or
+                symbol.get("symbol_type") != whole_image.STT_OBJECT or
+                symbol.get("donor_resource") is not False or
+                symbol.get("bytes", 0) < field_bytes):
+            fail(f"x86 runtime constant lacks canonical state: {symbol_name}")
+        state_place = symbol["virtual_offset"]
+        if state_place < 0 or field_bytes > len(buffer) - state_place:
+            fail(f"x86 runtime constant state escapes image: {symbol_name}")
+        value = int.from_bytes(
+            buffer[state_place:state_place + field_bytes], "little")
+        if field_bytes == 1 and value > 0xFF:
+            fail(f"x86 runtime shift value overflows: {symbol_name}")
+        for index in range(section["bytes"] // 4):
+            metadata_place = section["virtual_offset"] + index * 4
+            displacement = struct.unpack_from("<i", buffer, metadata_place)[0]
+            patch_place = metadata_place + displacement
+            owners = [owner for low, high, owner in executable
+                      if low <= patch_place and
+                      field_bytes <= high - patch_place]
+            if len(owners) != 1 or owners[0]["origin"] not in {
+                    "verified-koperation", "semantic-assembly"}:
+                fail("x86 runtime constant target lacks one verified native owner")
+            current = int.from_bytes(
+                buffer[patch_place:patch_place + field_bytes], "little")
+            if current != sentinel:
+                fail("x86 runtime constant target sentinel differs")
+            write_unsigned(
+                buffer, patch_place, value, field_bytes,
+                f"x86 runtime constant {symbol_name}")
+            certificates.append({
+                "id": source_component.stable_id(
+                    "tinyconfig-successor-runtime-constant-fixup-v1",
+                    section["load_section_id"], index, symbol["id"],
+                    patch_place, field_bytes, value),
+                "isa": "x86_64", "place": virtual_base + patch_place,
+                "target": symbol["virtual_address"],
+                "applied_value": value,
+                "type": "RUNTIME_CONST_" +
+                    ("PTR" if field_bytes == 8 else "SHIFT"),
+                "resolution": "successor-canonical-state-value",
+                "metadata_place": virtual_base + metadata_place,
+                "metadata_section_id": section["load_section_id"],
+                "state_symbol": symbol_name,
+                "state_symbol_id": symbol["id"],
+                "native_owner": owners[0]["origin"],
+                "native_fallback": 0,
+            })
+    if not certificates:
+        fail("x86 runtime-constant closure is absent")
+    return certificates
+
+
 def generate(args: argparse.Namespace) -> dict[str, Any]:
     image_dir = pathlib.Path(args.successor_image).resolve()
     portal_dir = pathlib.Path(args.portals).resolve()
     verifier_dir = pathlib.Path(args.verifier).resolve()
     executor_dir = pathlib.Path(args.executor).resolve()
     kernel_out = pathlib.Path(args.kernel_out).resolve()
+    busybox_path = pathlib.Path(args.busybox).resolve()
     output = pathlib.Path(args.output).resolve()
     virtual_base = int(args.virtual_base, 0)
     physical_base = int(args.physical_base, 0)
@@ -1299,16 +1692,205 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     x86_tss_layout = dwarf_struct(vmlinux, dwarfdump, "x86_hw_tss")
     exception_stack_layout = dwarf_struct(
         vmlinux, dwarfdump, "exception_stacks")
+    tlb_state_layout = dwarf_struct(vmlinux, dwarfdump, "tlb_state")
     task_struct_layout = dwarf_struct(vmlinux, dwarfdump, "task_struct")
+    rq_curr_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "rq", "curr")
+    rq_idle_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "rq", "idle")
+    task_sched_class_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "task_struct", "sched_class")
     files_struct_layout = dwarf_struct(vmlinux, dwarfdump, "files_struct")
     mm_struct_layout = dwarf_struct(vmlinux, dwarfdump, "mm_struct")
+    kmem_cache_layout = dwarf_struct(vmlinux, dwarfdump, "kmem_cache")
+    percpu_counter_layout = dwarf_struct(
+        vmlinux, dwarfdump, "percpu_counter")
+    percpu_sheaves_layout = dwarf_struct(
+        vmlinux, dwarfdump, "slub_percpu_sheaves")
+    slab_sheaf_layout = dwarf_struct(vmlinux, dwarfdump, "slab_sheaf")
+    pcpu_alloc_info_layout = dwarf_struct(
+        vmlinux, dwarfdump, "pcpu_alloc_info")
+    pcpu_group_info_layout = dwarf_struct(
+        vmlinux, dwarfdump, "pcpu_group_info")
+    memblock_layout = dwarf_struct(vmlinux, dwarfdump, "memblock")
+    memblock_type_layout = dwarf_struct(
+        vmlinux, dwarfdump, "memblock_type")
+    memblock_region_layout = dwarf_struct(
+        vmlinux, dwarfdump, "memblock_region")
+    pglist_data_layout = dwarf_struct(vmlinux, dwarfdump, "pglist_data")
+    zoneref_layout = dwarf_struct(vmlinux, dwarfdump, "zoneref")
+    per_cpu_pages_layout = dwarf_struct(
+        vmlinux, dwarfdump, "per_cpu_pages")
+    per_cpu_nodestat_layout = dwarf_struct(
+        vmlinux, dwarfdump, "per_cpu_nodestat")
+    per_cpu_zonestat_layout = dwarf_struct(
+        vmlinux, dwarfdump, "per_cpu_zonestat")
+    list_lru_layout = dwarf_struct(vmlinux, dwarfdump, "list_lru")
+    list_lru_node_layout = dwarf_struct(vmlinux, dwarfdump, "list_lru_node")
+    list_lru_one_layout = dwarf_struct(vmlinux, dwarfdump, "list_lru_one")
+    mem_section_layout = dwarf_struct(vmlinux, dwarfdump, "mem_section")
+    mem_section_usage_layout = dwarf_struct(
+        vmlinux, dwarfdump, "mem_section_usage")
+    slab_cache_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "slab", "slab_cache")
+    slab_page_type_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "slab", "__page_type")
+    slab_refcount_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "slab", "__page_refcount")
+    page_flags_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "page", "flags")
+    page_buddy_list_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "page", "buddy_list")
+    page_private_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "page", "private")
+    page_type_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "page", "page_type")
+    page_refcount_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "page", "_refcount")
+    free_area_list_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "free_area", "free_list")
+    free_area_count_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "free_area", "nr_free")
+    zone_watermark_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "_watermark")
+    zone_reserve_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "lowmem_reserve")
+    zone_pgdat_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "zone_pgdat")
+    zone_pageset_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "per_cpu_pageset")
+    zone_zonestats_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "per_cpu_zonestats")
+    zone_start_pfn_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "zone_start_pfn")
+    zone_managed_pages_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "managed_pages")
+    zone_spanned_pages_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "spanned_pages")
+    zone_present_pages_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "present_pages")
+    zone_initialized_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "initialized")
+    zone_free_area_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "free_area")
+    zone_flags_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "flags")
+    zone_lock_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "lock")
+    zone_vm_stat_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zone", "vm_stat")
+    pgdat_zones_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "pglist_data", "node_zones")
+    pgdat_zonelists_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "pglist_data", "node_zonelists")
+    pgdat_nr_zones_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "pglist_data", "nr_zones")
+    pgdat_start_pfn_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "pglist_data", "node_start_pfn")
+    pgdat_present_pages_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "pglist_data", "node_present_pages")
+    pgdat_spanned_pages_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "pglist_data", "node_spanned_pages")
+    pgdat_node_id_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "pglist_data", "node_id")
+    pgdat_nodestats_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "pglist_data", "per_cpu_nodestats")
+    zonelist_refs_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zonelist", "_zonerefs")
+    zoneref_zone_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zoneref", "zone")
+    zoneref_index_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "zoneref", "zone_idx")
+    pcp_batch_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "per_cpu_pages", "batch")
+    pcp_lists_layout = dwarf_nested_member(
+        vmlinux, dwarfdump, "per_cpu_pages", "lists")
     mm_pgd_layout = dwarf_nested_member(
         vmlinux, dwarfdump, "mm_struct", "pgd")
-    required_task_members = {"stack", "mm", "active_mm", "pid", "tgid",
-                             "files"}
+    required_task_members = {"stack", "flags", "mm", "active_mm", "pid",
+                             "tgid", "files"}
     if (not required_task_members.issubset(task_struct_layout["members"]) or
             mm_pgd_layout["structure_bytes"] != mm_struct_layout["bytes"]):
         fail("compiled boot task/MM DWARF layout is incomplete")
+    required_cache_members = {
+        "cpu_sheaves", "flags", "size", "object_size", "offset",
+        "sheaf_capacity", "ctor", "inuse", "align"}
+    if (not required_cache_members.issubset(kmem_cache_layout["members"]) or
+            not {"lock", "main"}.issubset(
+                percpu_sheaves_layout["members"]) or
+            not {"cache", "size", "objects"}.issubset(
+                slab_sheaf_layout["members"]) or
+            not {"static_size", "reserved_size", "dyn_size", "unit_size",
+                 "atom_size", "alloc_size", "__ai_size", "nr_groups",
+                 "groups"}.issubset(pcpu_alloc_info_layout["members"]) or
+            not {"nr_units", "base_offset", "cpu_map"}.issubset(
+                pcpu_group_info_layout["members"]) or
+            not {"bottom_up", "current_limit", "memory", "reserved"}.issubset(
+                memblock_layout["members"]) or
+            not {"cnt", "max", "total_size", "regions"}.issubset(
+                memblock_type_layout["members"]) or
+            not {"base", "size", "flags"}.issubset(
+                memblock_region_layout["members"]) or
+            "counters" not in percpu_counter_layout["members"] or
+            percpu_counter_layout["members"]["counters"]["offset"] + 8 >
+                percpu_counter_layout["bytes"] or
+            slab_cache_layout["structure_bytes"] != 64 or
+            slab_page_type_layout["structure_bytes"] != 64 or
+            slab_refcount_layout["structure_bytes"] != 64 or
+            page_type_layout["structure_bytes"] != 64 or
+            free_area_count_layout["structure_bytes"] != 72 or
+            zone_free_area_layout["structure_bytes"] != 1216 or
+            pglist_data_layout["bytes"] != 4672 or
+            zonelist_refs_layout["structure_bytes"] != 64 or
+            zoneref_layout["bytes"] != 16 or
+            per_cpu_pages_layout["bytes"] != 256 or
+            per_cpu_nodestat_layout["bytes"] != 62 or
+            per_cpu_zonestat_layout["bytes"] != 11 or
+            per_cpu_nodestat_layout["members"].get(
+                "stat_threshold", {}).get("offset") != 0 or
+            per_cpu_zonestat_layout["members"].get(
+                "stat_threshold", {}).get("offset") != 10 or
+            list_lru_layout["bytes"] != 8 or
+            list_lru_layout["members"].get("node", {}).get("offset") != 0 or
+            list_lru_node_layout["bytes"] != 64 or
+            list_lru_node_layout["members"].get("lru", {}).get("offset") != 0 or
+            list_lru_node_layout["members"].get(
+                "nr_items", {}).get("offset") != 32 or
+            list_lru_one_layout["bytes"] != 32 or
+            list_lru_one_layout["members"].get("list", {}).get("offset") != 0 or
+            list_lru_one_layout["members"].get(
+                "nr_items", {}).get("offset") != 16 or
+            list_lru_one_layout["members"].get("lock", {}).get("offset") != 24 or
+            mem_section_layout["members"].get(
+                "section_mem_map", {}).get("offset") != 0 or
+            mem_section_layout["members"].get(
+                "usage", {}).get("offset") != 8 or
+            mem_section_usage_layout["members"].get(
+                "subsection_map", {}).get("offset") != 16 or
+            free_area_count_layout["offset"] -
+                free_area_list_layout["offset"] !=
+                LINUX_MIGRATE_TYPES * 16 or
+            zone_flags_layout["offset"] - zone_free_area_layout["offset"] !=
+                (LINUX_MAX_PAGE_ORDER + 1) *
+                free_area_count_layout["structure_bytes"] or
+            pglist_data_layout["members"].get("node_zones", {}).get(
+                "array_count") != 3 or
+            pglist_data_layout["members"].get("node_zonelists", {}).get(
+                "array_count") != 1 or
+            zonelist_refs_layout["structure_bytes"] !=
+                4 * zoneref_layout["bytes"] or
+            per_cpu_pages_layout["members"].get("lists", {}).get(
+                "array_count") != LINUX_PCP_LISTS):
+        fail("compiled SLUB typed state DWARF layout is incomplete")
+    cache_specs = compiled_cache_specs(artifact(
+        image_dir, image, "successor.resolved.ll"))
+    percpu_counter_specs = compiled_percpu_counter_specs(artifact(
+        image_dir, image, "successor.resolved.ll"))
+    list_lru_specs = compiled_list_lru_specs(artifact(
+        image_dir, image, "successor.resolved.ll"))
+    sparsemem_profile = compiled_sparsemem_profile(
+        artifact(image_dir, image, "successor.resolved.ll"),
+        mem_section_layout, mem_section_usage_layout)
     stdio_layout = {
         "file_f_mode": dwarf_nested_member(
             vmlinux, dwarfdump, "file", "f_mode"),
@@ -1739,9 +2321,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             percpu_bpf_relocations != expected_percpu_bpf_relocations):
         fail("BPF per-CPU relocation translation closure differs")
     cpu_entry_component = runtime_symbol_by_name.get("cpu_startup_entry")
+    busybox_launch_component = runtime_symbol_by_name.get(BUSYBOX_LAUNCH_SYMBOL)
     if (cpu_entry_component is None or
-            cpu_entry_component["implementation"] != "canonical-bpf"):
-        fail("successor canonical CPU entry component is absent")
+            cpu_entry_component["implementation"] != "canonical-bpf" or
+            busybox_launch_component is None or
+            busybox_launch_component["implementation"] != "canonical-bpf" or
+            busybox_launch_component.get("donor_resource") is not False):
+        fail("successor canonical CPU/BusyBox launch component is absent")
     component_probe = component_probe_prefix(
         buffer, virtual_base, cpu_entry_component, bpf_portal_offset,
         len(bpf_portal_raw), portal_table, runtime_symbol_by_name)
@@ -1933,6 +2519,32 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "value": args.cpu_count,
         }
 
+    # This generator emits a four-level PML4/PDPT/PD/PT hierarchy.  Materialize
+    # the matching Linux TASK_SIZE_MAX state before runtime-constant fixups so
+    # every generated uaccess KOperation observes the successor address-space
+    # limit instead of the uninitialized .bss value left by skipped native
+    # CPU bring-up.
+    user_ptr_max_symbol = runtime_symbol("USER_PTR_MAX", 8)
+    if (user_ptr_max_symbol.get("implementation") != "canonical-bpf" or
+            user_ptr_max_symbol.get("donor_resource") is not False):
+        fail("compiled USER_PTR_MAX state is not canonical")
+    successor_user_ptr_max = (1 << 47) - PAGE_BYTES
+    write_unsigned(
+        buffer, user_ptr_max_symbol["virtual_offset"],
+        successor_user_ptr_max, 8,
+        "successor four-level USER_PTR_MAX")
+    user_pointer_limit_state = {
+        "symbol": "USER_PTR_MAX",
+        "identity": user_ptr_max_symbol["id"],
+        "address": user_ptr_max_symbol["virtual_address"],
+        "value": successor_user_ptr_max,
+        "page_table_levels": 4,
+        "source": "generated-successor-page-table-geometry",
+        "owner": "successor-compiled-linux-state",
+        "donor_resource": False,
+        "native_fallback": 0,
+    }
+
     per_cpu_offset_symbol = runtime_symbol("__per_cpu_offset")
     if per_cpu_offset_symbol["bytes"] != args.cpu_count * 8:
         fail("compiled __per_cpu_offset cardinality differs from CPU roots")
@@ -1946,6 +2558,37 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             delta, 8, "successor __per_cpu_offset")
 
     this_cpu_off_relative = percpu_relative("this_cpu_off", 8)
+    preempt_count_symbol = runtime_symbol("__preempt_count", 4)
+    if (preempt_count_symbol.get("implementation") != "canonical-bpf" or
+            preempt_count_symbol.get("donor_resource") is not False):
+        fail("compiled preempt-count state is not canonical")
+    preempt_count_relative = percpu_relative("__preempt_count", 4)
+    runqueues_symbol = runtime_symbol(
+        "runqueues", rq_curr_layout["structure_bytes"])
+    boot_task_symbol = runtime_symbol("init_task")
+    idle_sched_class_symbol = runtime_symbol("idle_sched_class")
+    if (rq_idle_layout["structure_bytes"] !=
+            rq_curr_layout["structure_bytes"] or
+            task_sched_class_layout["structure_bytes"] !=
+            task_struct_layout["bytes"] or
+            runqueues_symbol.get("implementation") != "canonical-bpf" or
+            runqueues_symbol.get("donor_resource") is not False or
+            boot_task_symbol.get("implementation") != "canonical-bpf" or
+            boot_task_symbol.get("donor_resource") is not False or
+            idle_sched_class_symbol.get("implementation") != "canonical-bpf" or
+            idle_sched_class_symbol.get("donor_resource") is not False or
+            rq_curr_layout["offset"] + 8 > runqueues_symbol["bytes"] or
+            rq_idle_layout["offset"] + 8 > runqueues_symbol["bytes"] or
+            task_sched_class_layout["offset"] + 8 >
+            boot_task_symbol["bytes"]):
+        fail("compiled scheduler CPU-root state is malformed")
+    write_unsigned(
+        buffer, boot_task_symbol["virtual_offset"] +
+        task_sched_class_layout["offset"],
+        idle_sched_class_symbol["virtual_address"], 8,
+        "successor boot task idle scheduling class")
+    runqueues_relative = percpu_relative(
+        "runqueues", rq_curr_layout["structure_bytes"])
     cpu_number_relative = percpu_relative("cpu_number", 4)
     cpu_stack_top_relative = percpu_relative("cpu_current_top_of_stack", 8)
     hardirq_stack_ptr_relative = percpu_relative("hardirq_stack_ptr", 8)
@@ -1955,6 +2598,32 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     tss_relative = percpu_relative("cpu_tss_rw")
     exception_stack_relative = percpu_relative("exception_stacks")
     current_task_relative = percpu_relative("current_task", 8)
+    cpu_tlbstate_relative = percpu_relative("cpu_tlbstate")
+    cpu_tlbstate_bytes = runtime_symbol("cpu_tlbstate")["bytes"]
+    cr4_member = tlb_state_layout["members"].get("cr4")
+    if (tlb_state_layout["bytes"] > cpu_tlbstate_bytes or
+            not isinstance(cr4_member, dict) or
+            cr4_member.get("array_count") is not None or
+            cr4_member.get("offset", -1) < 0 or
+            cr4_member["offset"] + 8 > tlb_state_layout["bytes"]):
+        fail("compiled cpu_tlbstate CR4 shadow ABI differs")
+    cr4_shadow_relative = cpu_tlbstate_relative + cr4_member["offset"]
+    cr4_shadow_lineage = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-percpu-cr4-shadow-v1",
+            source_component.sha256_file(vmlinux),
+            source_component.sha256_file(dwarfdump),
+            runtime_symbol("cpu_tlbstate")["id"], tlb_state_layout,
+            cr4_member["offset"]),
+        "symbol": "cpu_tlbstate", "symbol_identity":
+            runtime_symbol("cpu_tlbstate")["id"],
+        "structure": "tlb_state", "member": "cr4",
+        "member_offset": cr4_member["offset"],
+        "structure_bytes": tlb_state_layout["bytes"],
+        "owner": "successor-typed-percpu-arena",
+        "source": "compiled-tinyconfig-elf-dwarf-machine-state",
+        "donor_resource": False, "native_fallback": 0,
+    }
     common_startup = runtime_symbol("common_startup_64")
     if common_startup["implementation"] != "generated-assembly-semantic":
         fail("compiled common_startup_64 is not semantic assembly")
@@ -2050,6 +2719,20 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         write_unsigned(
             buffer, instance_offset + this_cpu_off_relative, delta, 8,
             "successor this_cpu_off")
+        # Match Linux's compiled bootstrap context until sched_init has built
+        # the scheduler roots.  The canonical launch adapter performs the
+        # generated transition to PREEMPT_ENABLED after sched_init returns.
+        write_unsigned(
+            buffer, instance_offset + preempt_count_relative, 1, 4,
+            "successor bootstrap preempt count")
+        write_unsigned(
+            buffer, instance_offset + runqueues_relative +
+            rq_curr_layout["offset"], boot_task_symbol["virtual_address"], 8,
+            "successor runqueue current task")
+        write_unsigned(
+            buffer, instance_offset + runqueues_relative +
+            rq_idle_layout["offset"], boot_task_symbol["virtual_address"], 8,
+            "successor runqueue idle task")
         write_unsigned(
             buffer, instance_offset + cpu_number_relative, cpu, 4,
             "successor cpu_number")
@@ -2084,8 +2767,26 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "virtual_address": instance_address, "bytes": template_bytes,
             "template_virtual_address": template_address,
             "percpu_delta": delta, "gs_base": delta,
+            "preempt_count_address":
+                instance_address + preempt_count_relative,
+            "preempt_count_value": 1,
+            "runqueue_address": instance_address + runqueues_relative,
+            "runqueue_current_address":
+                instance_address + runqueues_relative +
+                rq_curr_layout["offset"],
+            "runqueue_idle_address":
+                instance_address + runqueues_relative +
+                rq_idle_layout["offset"],
+            "runqueue_current_task": boot_task_symbol["virtual_address"],
+            "runqueue_idle_task": boot_task_symbol["virtual_address"],
+            "scheduler_task_class_address":
+                boot_task_symbol["virtual_address"] +
+                task_sched_class_layout["offset"],
+            "scheduler_task_class":
+                idle_sched_class_symbol["virtual_address"],
             "cpu_number_address": instance_address + cpu_number_relative,
             "current_task_address": instance_address + current_task_relative,
+            "cr4_shadow_address": instance_address + cr4_shadow_relative,
             "cpu_stack_top_address": instance_address + cpu_stack_top_relative,
             "cpu_stack_top": cpu_stack_top,
             "hardirq_stack_pointer_address":
@@ -2110,6 +2811,54 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "owner": "successor-typed-percpu-arena",
             "donor_resource": False, "native_fallback": 0,
         })
+
+    counter_slot_bytes = align_up(len(percpu_counter_specs) * 4, 8)
+    counter_slot_relative = percpu_padding_slot(
+        buffer, template_offset, template_bytes, runtime_symbols,
+        internal_percpu_fixups, counter_slot_bytes)
+    counter_roots = []
+    counters_member_offset = percpu_counter_layout["members"][
+        "counters"]["offset"]
+    for index, spec in enumerate(percpu_counter_specs):
+        root = runtime_symbol_by_name.get(spec["name"])
+        pointer = template_address + counter_slot_relative + index * 4
+        if (root is None or root["bytes"] != percpu_counter_layout["bytes"] or
+                root["implementation"] != "canonical-bpf" or
+                root.get("donor_resource") is not False):
+            fail(f"compiled percpu-counter root is absent: {spec['name']}")
+        write_unsigned(
+            buffer, root["virtual_offset"] + counters_member_offset,
+            pointer, 8, "successor percpu-counter backing pointer")
+        for instance_offset in percpu_instance_offsets:
+            write_unsigned(
+                buffer, instance_offset + counter_slot_relative + index * 4,
+                0, 4, "successor percpu-counter CPU value")
+        counter_roots.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-percpu-counter-instance-v1",
+                spec["id"], root["id"], pointer, args.cpu_count),
+            "name": spec["name"], "spec_identity": spec["id"],
+            "root_identity": root["id"],
+            "root_address": root["virtual_address"],
+            "percpu_pointer": pointer, "value_bytes": 4,
+            "cpu_values": [pointer + value for value in percpu_deltas],
+            "implementation": "compiled-linux-percpu-counter-state",
+            "owner": "successor-typed-percpu-arena",
+            "donor_resource": False, "native_fallback": 0,
+        })
+    percpu_counter_state = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-percpu-counter-state-v1",
+            counter_slot_relative, counter_slot_bytes,
+            *(value["id"] for value in counter_roots)),
+        "slot_relative": counter_slot_relative,
+        "slot_bytes": counter_slot_bytes,
+        "roots": counter_roots,
+        "cpu_count": args.cpu_count,
+        "source": "compiled-llvm-globals-and-dwarf-layout",
+        "owner": "successor-typed-percpu-arena",
+        "donor_resource": False, "native_fallback": 0,
+    }
 
     # A separate low-address relocation of the exact same executor object is
     # emitted only so a host process can execute the generated mechanism.  It
@@ -2172,7 +2921,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         abi = target_successor_executor.portal_abi(value)
         portal_abis.append(abi)
         semantic_targets = [0, 0]
-        if abi == target_successor_executor.PORTAL_ABI_IRQ_STACK_CALL:
+        descriptor = value.get("semantic_descriptor")
+        gs_access = (target_successor_executor.dynamic_gs_access(descriptor)
+                     if isinstance(descriptor, Mapping) else None)
+        if abi in {target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64,
+                   target_successor_executor.PORTAL_ABI_DYNAMIC_GS_STORE}:
+            if (gs_access is None or
+                    (abi == target_successor_executor.
+                     PORTAL_ABI_DYNAMIC_GS_LOAD64) !=
+                    (gs_access[0] == "load")):
+                fail("successor dynamic GS semantic binding is absent")
+            semantic_targets[1] = gs_access[1]
+        elif abi == target_successor_executor.PORTAL_ABI_IRQ_STACK_CALL:
             for slot, name in enumerate(("irq_enter_rcu", "irq_exit_rcu")):
                 symbol = runtime_symbol_by_name.get(name)
                 if (symbol is None or symbol.get("symbol_type") != 2 or
@@ -2180,6 +2940,22 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         symbol.get("donor_resource") is not False):
                     fail(f"successor IRQ stack semantic target is absent: {name}")
                 semantic_targets[slot] = symbol["virtual_address"]
+        elif abi == \
+                target_successor_executor.PORTAL_ABI_STACK_PASSTHROUGH_UNARY_CALL:
+            binding = (target_successor_executor.stack_passthrough_unary_call(
+                descriptor) if isinstance(descriptor, Mapping) else None)
+            if binding is None:
+                fail("successor stack-passthrough semantic binding is absent")
+            name, result_bytes = binding
+            symbol = runtime_symbol_by_name.get(name)
+            if (symbol is None or symbol.get("symbol_type") != 2 or
+                    symbol.get("implementation") !=
+                    "generated-assembly-semantic" or
+                    symbol.get("donor_resource") is not False):
+                fail("successor stack-passthrough semantic target is absent: " +
+                     name)
+            semantic_targets[0] = symbol["virtual_address"]
+            semantic_targets[1] = result_bytes
         binary_portals.extend(struct.pack(
             "<QQQQIIII", target, tag, *semantic_targets, index,
             PORTAL_DIRECTIONS[value["direction"]], abi, 0))
@@ -2285,18 +3061,64 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-verifier-jobs",
         bytes(binary_verifier_jobs), "r", "successor-verifier-state")
 
-    context_header_bytes = 288
+    context_header_bytes = 296
     context_bytes = (context_header_bytes +
                      executor["inputs"]["max_call_depth"] * 48)
     context_offset = append_segment(
         buffer, segments, "successor-executor-context",
         b"\0" * (args.cpu_count * executor_lanes * context_bytes), "rw",
         "successor-executor-state")
+    kmalloc_sizes = {
+        1: 96, 2: 192,
+        **{index: 1 << index for index in range(3, 14)},
+    }
+    cache_plans = []
+    cache_state_bytes = 0
+    arena_cursor = 0
+    for spec in [
+            *cache_specs,
+            *({"id": source_component.stable_id(
+                    "tinyconfig-successor-kmalloc-cache-spec-v1", index, size),
+                "name": f"kmalloc_caches[{index}]", "object_bytes": size,
+                "kmalloc_index": index,
+                "source": "compiled-tinyconfig-kmalloc-size-class"}
+              for index, size in sorted(kmalloc_sizes.items()))]:
+        capacity = cache_capacity(spec["object_bytes"])
+        cache_offset = align_up(cache_state_bytes, 64)
+        sheaves_offset = cache_offset + kmem_cache_layout["bytes"]
+        sheaf_offset = align_up(
+            sheaves_offset + percpu_sheaves_layout["bytes"], 16)
+        end = (sheaf_offset + slab_sheaf_layout["bytes"] + capacity * 8)
+        object_stride = align_up(spec["object_bytes"], 16)
+        arena_cursor = align_up(arena_cursor, PAGE_BYTES)
+        object_arena_offset = arena_cursor
+        object_arena_bytes = align_up(object_stride * capacity, PAGE_BYTES)
+        arena_cursor += object_arena_bytes
+        cache_plans.append({
+            **spec, "capacity": capacity, "cache_offset": cache_offset,
+            "sheaves_offset": sheaves_offset, "sheaf_offset": sheaf_offset,
+            "object_stride": object_stride,
+            "object_arena_offset": object_arena_offset,
+            "object_arena_bytes": object_arena_bytes,
+        })
+        cache_state_bytes = end
+    cache_state_bytes = align_up(cache_state_bytes, PAGE_BYTES)
+    cache_state_offset = append_segment(
+        buffer, segments, "successor-compiled-slub-state",
+        b"\0" * cache_state_bytes, "rw",
+        "successor-compiled-linux-allocator-state")
+    used_pages = arena_cursor // PAGE_BYTES
+    total_allocator_pages = args.free_page_bytes // PAGE_BYTES
+    application_allocator_pages = (
+        used_pages + APPLICATION_ALLOCATOR_FREE_PAGES)
+    if application_allocator_pages >= total_allocator_pages:
+        fail("successor allocator has no disjoint Linux buddy interval")
     allocator_metadata_offset = align_up(len(buffer), PAGE_BYTES)
     allocator_arena_offset = allocator_metadata_offset + PAGE_BYTES
     allocator_raw, allocator_state = allocator_metadata(
         virtual_base + allocator_arena_offset,
-        physical_base + allocator_arena_offset, args.free_page_bytes)
+        physical_base + allocator_arena_offset,
+        application_allocator_pages * PAGE_BYTES)
     actual_allocator_metadata_offset = append_segment(
         buffer, segments, "successor-allocator-metadata", allocator_raw, "rw",
         "successor-page-allocator-state")
@@ -2304,6 +3126,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-free-page-arena",
         b"\0" * args.free_page_bytes, "rw",
         "successor-free-page-arena")
+    vmemmap_bytes = (total_allocator_pages *
+                     page_type_layout["structure_bytes"])
+    vmemmap_offset = append_segment(
+        buffer, segments, "successor-allocator-vmemmap",
+        b"\0" * vmemmap_bytes, "rw",
+        "successor-compiled-linux-page-descriptors")
     publication_state_offset = append_segment(
         buffer, segments, "successor-root-publication-state",
         b"\0" * PUBLICATION_STATE_BYTES, "rw",
@@ -2312,9 +3140,762 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-application-migration-state",
         b"\0" * APP_STATE_BYTES, "rw",
         "successor-application-state")
+    pcpu_unit_bytes = 32768
+    pcpu_static_bytes = 4
+    pcpu_dynamic_bytes = pcpu_unit_bytes - pcpu_static_bytes
+    pcpu_arena_bytes = align_up(
+        max(percpu_deltas) + pcpu_unit_bytes, PAGE_BYTES)
+    pcpu_arena_offset = append_segment(
+        buffer, segments, "successor-dynamic-percpu-arena",
+        b"\0" * pcpu_arena_bytes, "rw",
+        "successor-compiled-linux-percpu-allocator-state")
+    pcpu_info_offset = append_segment(
+        buffer, segments, "successor-pcpu-allocation-info",
+        b"\0" * PAGE_BYTES, "rw",
+        "successor-compiled-linux-percpu-allocator-state")
+    pcpu_bootstrap_bytes = 65536
+    pcpu_bootstrap_offset = append_segment(
+        buffer, segments, "successor-pcpu-memblock-bootstrap",
+        b"\0" * pcpu_bootstrap_bytes, "rw",
+        "successor-compiled-linux-percpu-allocator-state")
+
+    def info_member(name: str) -> int:
+        return pcpu_info_offset + pcpu_alloc_info_layout["members"][name][
+            "offset"]
+
+    for name, value in (
+            ("static_size", pcpu_static_bytes),
+            ("reserved_size", 0),
+            ("dyn_size", pcpu_dynamic_bytes),
+            ("unit_size", pcpu_unit_bytes),
+            ("atom_size", PAGE_BYTES),
+            ("alloc_size", pcpu_unit_bytes),
+            ("__ai_size", PAGE_BYTES)):
+        write_unsigned(buffer, info_member(name), value, 8,
+                       f"successor pcpu alloc_info {name}")
+    write_unsigned(buffer, info_member("nr_groups"), args.cpu_count, 4,
+                   "successor pcpu alloc_info group count")
+    groups_offset = info_member("groups")
+    cpu_maps_offset = align_up(
+        groups_offset + args.cpu_count * pcpu_group_info_layout["bytes"], 4)
+    if cpu_maps_offset + args.cpu_count * 4 > pcpu_info_offset + PAGE_BYTES:
+        fail("successor pcpu alloc_info escapes its typed page")
+    for cpu, delta in enumerate(percpu_deltas):
+        group = groups_offset + cpu * pcpu_group_info_layout["bytes"]
+        write_unsigned(
+            buffer,
+            group + pcpu_group_info_layout["members"]["nr_units"]["offset"],
+            1, 4, "successor pcpu group unit count")
+        write_unsigned(
+            buffer,
+            group + pcpu_group_info_layout["members"]["base_offset"]["offset"],
+            delta, 8, "successor pcpu group base offset")
+        cpu_map = cpu_maps_offset + cpu * 4
+        write_unsigned(
+            buffer,
+            group + pcpu_group_info_layout["members"]["cpu_map"]["offset"],
+            virtual_base + cpu_map, 8,
+            "successor pcpu group CPU map pointer")
+        write_unsigned(buffer, cpu_map, cpu, 4,
+                       "successor pcpu group CPU identity")
+
+    memblock = runtime_symbol("memblock", memblock_layout["bytes"])
+    if memblock["implementation"] != "canonical-bpf":
+        fail("compiled Linux memblock root is not canonical state")
+    memory_regions_offset = pcpu_bootstrap_offset
+    reserved_regions_offset = align_up(
+        memory_regions_offset + 128 * memblock_region_layout["bytes"],
+        PAGE_BYTES)
+    bootstrap_pool_offset = align_up(
+        reserved_regions_offset + 128 * memblock_region_layout["bytes"],
+        PAGE_BYTES)
+    bootstrap_pool_bytes = (pcpu_bootstrap_offset + pcpu_bootstrap_bytes -
+                            bootstrap_pool_offset)
+    if bootstrap_pool_bytes < 32768:
+        fail("successor pcpu memblock bootstrap pool is too small")
+
+    def memblock_member(name: str) -> int:
+        return memblock["virtual_offset"] + memblock_layout["members"][name][
+            "offset"]
+
+    write_unsigned(buffer, memblock_member("bottom_up"), 0, 1,
+                   "successor pcpu memblock direction")
+    write_unsigned(buffer, memblock_member("current_limit"), (1 << 64) - 1,
+                   8, "successor pcpu memblock physical limit")
+
+    def materialize_memblock_type(offset: int, count: int, total: int,
+                                  regions: int, what: str) -> None:
+        for name, value in (("cnt", count), ("max", 128),
+                            ("total_size", total),
+                            ("regions", virtual_base + regions)):
+            write_unsigned(
+                buffer, offset + memblock_type_layout["members"][name]["offset"],
+                value, 8, f"{what} {name}")
+
+    materialize_memblock_type(
+        memblock_member("memory"), 1, bootstrap_pool_bytes,
+        memory_regions_offset, "successor pcpu memblock memory")
+    materialize_memblock_type(
+        memblock_member("reserved"), 0, 0, reserved_regions_offset,
+        "successor pcpu memblock reserved")
+    write_unsigned(
+        buffer,
+        memory_regions_offset + memblock_region_layout["members"]["base"][
+            "offset"],
+        physical_base + bootstrap_pool_offset, 8,
+        "successor pcpu memblock pool physical base")
+    write_unsigned(
+        buffer,
+        memory_regions_offset + memblock_region_layout["members"]["size"][
+            "offset"],
+        bootstrap_pool_bytes, 8, "successor pcpu memblock pool bytes")
+    write_unsigned(
+        buffer,
+        memory_regions_offset + memblock_region_layout["members"]["flags"][
+            "offset"],
+        0, 4, "successor pcpu memblock pool flags")
+
+    pcpu_info_input = runtime_symbol(PCPU_ALLOC_INFO_SYMBOL, 8)
+    pcpu_base_input = runtime_symbol(PCPU_BASE_SYMBOL, 8)
+    if any(value["implementation"] != "canonical-bpf" for value in (
+            pcpu_info_input, pcpu_base_input)):
+        fail("successor pcpu boot inputs are not canonical state")
+    write_unsigned(buffer, pcpu_info_input["virtual_offset"],
+                   virtual_base + pcpu_info_offset, 8,
+                   "successor pcpu canonical alloc_info input")
+    write_unsigned(buffer, pcpu_base_input["virtual_offset"],
+                   virtual_base + pcpu_arena_offset, 8,
+                   "successor pcpu canonical base input")
+    successor_initramfs, busybox_lineage = successor_busybox_initramfs(
+        busybox_path)
+    initramfs_offset = append_segment(
+        buffer, segments, "successor-initramfs", successor_initramfs, "r",
+        "successor-initramfs-vfs-state")
+    initramfs_data = runtime_symbol(INITRAMFS_DATA_SYMBOL, 8)
+    initramfs_bytes = runtime_symbol(INITRAMFS_BYTES_SYMBOL, 8)
+    if any(value["implementation"] != "canonical-bpf" for value in (
+            initramfs_data, initramfs_bytes)):
+        fail("successor initramfs boot inputs are not canonical state")
+    write_unsigned(buffer, initramfs_data["virtual_offset"],
+                   virtual_base + initramfs_offset, 8,
+                   "successor initramfs canonical data input")
+    write_unsigned(buffer, initramfs_bytes["virtual_offset"],
+                   len(successor_initramfs), 8,
+                   "successor initramfs canonical size input")
+
+    # Materialize the alloc_large_system_hash() results consumed by the
+    # compiled dcache, inode, and mount implementations.  These are ordinary
+    # successor-owned Linux state roots; their only native consumers are the
+    # hash-bound runtime-constant KOperation immediates patched below.
+    vfs_hash_buckets = 1 << VFS_HASH_BITS
+
+    def materialize_vfs_hash(name: str, pointer_name: str,
+                             shift_name: str, mask_name: str | None,
+                             runtime_shift: bool) -> Mapping[str, Any]:
+        pointer = runtime_symbol(pointer_name, 8)
+        shift = runtime_symbol(shift_name, 4)
+        mask = (runtime_symbol(mask_name, 4)
+                if mask_name is not None else None)
+        roots = [pointer, shift, *([mask] if mask is not None else [])]
+        if any(value["implementation"] != "canonical-bpf" or
+               value["donor_resource"] is not False for value in roots):
+            fail(f"compiled Linux {name} hash roots are not canonical state")
+        table_bytes = vfs_hash_buckets * 8
+        table_offset = append_segment(
+            buffer, segments, f"successor-vfs-{name}-hash",
+            b"\0" * table_bytes, "rw", "successor-compiled-linux-vfs-state",
+            alignment=PAGE_BYTES)
+        table_address = virtual_base + table_offset
+        write_unsigned(buffer, pointer["virtual_offset"], table_address, 8,
+                       f"successor {name} hash table pointer")
+        shift_value = 32 - VFS_HASH_BITS if runtime_shift else VFS_HASH_BITS
+        write_unsigned(buffer, shift["virtual_offset"], shift_value, 4,
+                       f"successor {name} hash shift")
+        if mask is not None:
+            write_unsigned(buffer, mask["virtual_offset"],
+                           vfs_hash_buckets - 1, 4,
+                           f"successor {name} hash mask")
+        return {
+            "name": name, "table": table_address, "bytes": table_bytes,
+            "buckets": vfs_hash_buckets, "shift": shift_value,
+            "mask": vfs_hash_buckets - 1 if mask is not None else None,
+            "pointer_identity": pointer["id"], "shift_identity": shift["id"],
+            "mask_identity": mask["id"] if mask is not None else None,
+            "owner": "successor-compiled-linux-vfs-state",
+            "donor_resource": False, "native_fallback": 0,
+        }
+
+    vfs_hash_state = [
+        materialize_vfs_hash(
+            "dentry", "dentry_hashtable", "d_hash_shift", None, True),
+        materialize_vfs_hash(
+            "inode", "inode_hashtable", "i_hash_shift", "i_hash_mask",
+            False),
+        materialize_vfs_hash(
+            "mount", "mount_hashtable", "m_hash_shift", "m_hash_mask",
+            False),
+        materialize_vfs_hash(
+            "mountpoint", "mountpoint_hashtable", "mp_hash_shift",
+            "mp_hash_mask", False),
+    ]
+
+    # Instantiate every global list_lru root selected by the compiled
+    # tinyconfig initializers.  The one-node topology and all field offsets
+    # come from the authenticated config-specific LLVM/DWARF closure; no
+    # workload or native subsystem hook participates in this state creation.
+    list_lru_raw = bytearray(
+        len(list_lru_specs) * list_lru_node_layout["bytes"])
+    list_lru_offset = append_segment(
+        buffer, segments, "successor-compiled-list-lru-state",
+        bytes(list_lru_raw), "rw", "successor-compiled-linux-vfs-state",
+        alignment=64)
+    list_lru_state = []
+    for index, spec in enumerate(list_lru_specs):
+        root = runtime_symbol(spec["name"], list_lru_layout["bytes"])
+        if (root["implementation"] != "canonical-bpf" or
+                root["donor_resource"] is not False):
+            fail(f"compiled Linux list_lru root is not canonical: {spec['name']}")
+        node_offset = (list_lru_offset +
+                       index * list_lru_node_layout["bytes"])
+        node_address = virtual_base + node_offset
+        list_address = (node_address +
+                        list_lru_node_layout["members"]["lru"]["offset"] +
+                        list_lru_one_layout["members"]["list"]["offset"])
+        write_unsigned(buffer, root["virtual_offset"], node_address, 8,
+                       f"successor {spec['name']} list_lru node")
+        write_unsigned(buffer, node_offset, list_address, 8,
+                       f"successor {spec['name']} empty list next")
+        write_unsigned(buffer, node_offset + 8, list_address, 8,
+                       f"successor {spec['name']} empty list previous")
+        list_lru_state.append({
+            **spec, "root_identity": root["id"],
+            "root": root["virtual_address"], "node": node_address,
+            "nodes": 1, "node_bytes": list_lru_node_layout["bytes"],
+            "owner": "successor-compiled-linux-vfs-state",
+            "donor_resource": False, "native_fallback": 0,
+        })
     if (actual_allocator_metadata_offset != allocator_metadata_offset or
-            actual_allocator_arena_offset != allocator_arena_offset):
+            actual_allocator_arena_offset != allocator_arena_offset or
+            arena_cursor > args.free_page_bytes):
         fail("successor allocator arena layout changed during materialization")
+
+    def cache_member(plan: Mapping[str, Any], member: str) -> int:
+        return (cache_state_offset + plan["cache_offset"] +
+                kmem_cache_layout["members"][member]["offset"])
+
+    cache_state_lineage = []
+    kmalloc_caches = runtime_symbol_by_name.get("kmalloc_caches")
+    slab_state = runtime_symbol_by_name.get("slab_state")
+    vmemmap_base_symbol = runtime_symbol_by_name.get("vmemmap_base")
+    contig_page_data = runtime_symbol_by_name.get("contig_page_data")
+    boot_pageset = runtime_symbol_by_name.get("boot_pageset")
+    boot_zonestats = runtime_symbol_by_name.get("boot_zonestats")
+    boot_nodestats = runtime_symbol_by_name.get("boot_nodestats")
+    totalram_pages_root = runtime_symbol_by_name.get("_totalram_pages")
+    memory_extent_roots = {
+        name: runtime_symbol_by_name.get(name)
+        for name in ("min_low_pfn", "max_low_pfn", "max_pfn",
+                     "max_possible_pfn", "max_mapnr",
+                     "highest_memmap_pfn")
+    }
+    mobility_disabled = runtime_symbol_by_name.get(
+        "page_group_by_mobility_disabled")
+    if (kmalloc_caches is None or kmalloc_caches["bytes"] != 14 * 8 or
+            slab_state is None or slab_state["bytes"] != 4 or
+            vmemmap_base_symbol is None or vmemmap_base_symbol["bytes"] != 8):
+        fail("compiled Linux allocator root state is absent")
+    if (contig_page_data is None or
+            contig_page_data["bytes"] != pglist_data_layout["bytes"] or
+            boot_pageset is None or
+            boot_pageset["bytes"] != per_cpu_pages_layout["bytes"] or
+            boot_zonestats is None or
+            boot_zonestats["bytes"] != per_cpu_zonestat_layout["bytes"] or
+            boot_nodestats is None or
+            boot_nodestats["bytes"] != per_cpu_nodestat_layout["bytes"] or
+            mobility_disabled is None or mobility_disabled["bytes"] != 4 or
+            any(value.get("implementation") != "canonical-bpf" or
+                value.get("donor_resource") is not False
+                for value in (contig_page_data, boot_pageset,
+                              boot_zonestats, boot_nodestats,
+                              mobility_disabled))):
+        fail("compiled Linux buddy allocator root state is absent")
+    if (totalram_pages_root is None or totalram_pages_root["bytes"] != 8 or
+            totalram_pages_root.get("implementation") != "canonical-bpf" or
+            totalram_pages_root.get("donor_resource") is not False):
+        fail("compiled Linux total-RAM root state is absent")
+    if any(value is None or value["bytes"] != 8 or
+           value.get("implementation") != "canonical-bpf" or
+           value.get("donor_resource") is not False
+           for value in memory_extent_roots.values()):
+        fail("compiled Linux PFN extent root state is absent")
+    first_pfn = (physical_base + allocator_arena_offset) // PAGE_BYTES
+    successor_vmemmap_base = virtual_base + vmemmap_offset - first_pfn * 64
+    write_unsigned(buffer, vmemmap_base_symbol["virtual_offset"],
+                   successor_vmemmap_base, 8, "successor vmemmap base")
+
+    # Materialize the CONFIG_SPARSEMEM_EXTREME topology for exactly the PFNs
+    # owned by the successor allocator.  Section/root geometry and the
+    # flexible usage size are taken from the compiled pfn_valid LLVM and
+    # config-specific DWARF, so this is Linux state generation rather than an
+    # allocator-call or workload hook.
+    mem_section_root = runtime_symbol("mem_section", 8)
+    if (mem_section_root["implementation"] != "canonical-bpf" or
+            mem_section_root["donor_resource"] is not False):
+        fail("compiled Linux sparsemem root is not canonical state")
+    pfn_section_shift = sparsemem_profile["pfn_section_shift"]
+    sections_per_root = sparsemem_profile["sections_per_root"]
+    first_section = first_pfn >> pfn_section_shift
+    last_section = ((first_pfn + total_allocator_pages - 1) >>
+                    pfn_section_shift)
+    populated_sections = list(range(first_section, last_section + 1))
+    populated_roots = sorted(set(
+        section // sections_per_root for section in populated_sections))
+    root_table_entries = populated_roots[-1] + 1
+    root_table_offset = append_segment(
+        buffer, segments, "successor-compiled-sparsemem-root-table",
+        b"\0" * (root_table_entries * 8), "rw",
+        "successor-compiled-linux-sparsemem-state")
+    section_roots_offset = append_segment(
+        buffer, segments, "successor-compiled-sparsemem-sections",
+        b"\0" * (len(populated_roots) * PAGE_BYTES), "rw",
+        "successor-compiled-linux-sparsemem-state")
+    usage_offset = append_segment(
+        buffer, segments, "successor-compiled-sparsemem-usage",
+        b"\0" * (len(populated_sections) *
+                   sparsemem_profile["usage_bytes"]), "rw",
+        "successor-compiled-linux-sparsemem-state", alignment=8)
+    write_unsigned(buffer, mem_section_root["virtual_offset"],
+                   virtual_base + root_table_offset, 8,
+                   "successor sparsemem canonical root table")
+    root_slot_by_number = {
+        root: index for index, root in enumerate(populated_roots)}
+    for root, index in root_slot_by_number.items():
+        write_unsigned(buffer, root_table_offset + root * 8,
+                       virtual_base + section_roots_offset + index * PAGE_BYTES,
+                       8, "successor sparsemem section root")
+    subsection_shift = sparsemem_profile["subsection_pfn_shift"]
+    subsection_mask = sparsemem_profile["subsection_count"] - 1
+    subsection_offset = mem_section_usage_layout["members"][
+        "subsection_map"]["offset"]
+    section_state = []
+    for index, section in enumerate(populated_sections):
+        root = section // sections_per_root
+        slot = section & (sections_per_root - 1)
+        descriptor = (section_roots_offset +
+                      root_slot_by_number[root] * PAGE_BYTES +
+                      slot * mem_section_layout["bytes"])
+        usage = usage_offset + index * sparsemem_profile["usage_bytes"]
+        # sparse_init_one_section() encodes mem_map - section_start_pfn;
+        # vmemmap_base is already that config-specific struct-page base.
+        write_unsigned(buffer, descriptor, successor_vmemmap_base | 7, 8,
+                       "successor sparsemem section map")
+        write_unsigned(buffer, descriptor + 8, virtual_base + usage, 8,
+                       "successor sparsemem usage pointer")
+        owned_first = max(first_pfn, section << pfn_section_shift)
+        owned_last = min(first_pfn + total_allocator_pages,
+                         (section + 1) << pfn_section_shift)
+        first_subsection = ((owned_first >> subsection_shift) &
+                            subsection_mask)
+        last_subsection = (((owned_last - 1) >> subsection_shift) &
+                           subsection_mask)
+        for subsection_index in range(first_subsection,
+                                      last_subsection + 1):
+            word = subsection_index // 64
+            bit = subsection_index & 63
+            word_offset = usage + subsection_offset + word * 8
+            value = int.from_bytes(buffer[word_offset:word_offset + 8],
+                                   "little") | 1 << bit
+            write_unsigned(buffer, word_offset, value, 8,
+                           "successor sparsemem subsection bitmap")
+        section_state.append({
+            "section": section, "root": root, "slot": slot,
+            "descriptor": virtual_base + descriptor,
+            "usage": virtual_base + usage,
+            "first_pfn": owned_first, "end_pfn": owned_last,
+        })
+    sparsemem_state = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-sparsemem-state-v1",
+            mem_section_root["id"], sparsemem_profile, section_state,
+            successor_vmemmap_base),
+        "root_identity": mem_section_root["id"],
+        "root_table": virtual_base + root_table_offset,
+        "root_table_entries": root_table_entries,
+        "section_roots": len(populated_roots),
+        "sections": section_state,
+        "profile": sparsemem_profile,
+        "encoded_mem_map": successor_vmemmap_base | 7,
+        "owner": "successor-compiled-linux-sparsemem-state",
+        "donor_resource": False, "native_fallback": 0,
+    }
+    write_unsigned(buffer, slab_state["virtual_offset"], 2, 4,
+                   "successor SLUB UP state")
+    bitmap_start = (allocator_metadata_offset +
+                    allocator_state["bitmap_offset"])
+    for page in range(used_pages):
+        byte = bitmap_start + page // 8
+        buffer[byte] &= ~(1 << (page & 7))
+    allocator_state["reserved_pages"] = used_pages
+    allocator_state["free_pages"] -= used_pages
+    allocator_state["vmemmap_base"] = successor_vmemmap_base
+    allocator_state["cache_pools"] = len(cache_plans)
+    allocator_state["cache_objects"] = sum(
+        value["capacity"] for value in cache_plans)
+    allocator_state["sparsemem"] = sparsemem_state
+
+    # The donor-capture bitmap and the compiled Linux buddy allocator own
+    # disjoint PFN intervals in one typed successor arena.  The former keeps
+    # a fixed 64-page continuity budget; every remaining page is published
+    # through the actual tinyconfig zone/zonelist/PCP/free_area roots.
+    buddy_start_page = allocator_state["pages"]
+    buddy_pages = total_allocator_pages - buddy_start_page
+    buddy_blocks = linux_buddy_blocks(
+        first_pfn, buddy_start_page, buddy_pages)
+    buddy_by_order: dict[int, list[int]] = collections.defaultdict(list)
+    for page, order in buddy_blocks:
+        buddy_by_order[order].append(page)
+    for page in range(total_allocator_pages):
+        descriptor = (vmemmap_offset +
+                      page * page_type_layout["structure_bytes"])
+        write_unsigned(
+            buffer, descriptor + page_type_layout["offset"], 0xffffffff, 4,
+            "successor free page initial type")
+
+    pgdat_offset = contig_page_data["virtual_offset"]
+    pgdat_address = contig_page_data["virtual_address"]
+    zone_offset = pgdat_offset + pgdat_zones_layout["offset"]
+    zone_address = virtual_base + zone_offset
+    buddy_start_pfn = first_pfn + buddy_start_page
+    write_unsigned(buffer, mobility_disabled["virtual_offset"], 1, 4,
+                   "successor single-zone mobility policy")
+    for index in range(4):
+        write_unsigned(
+            buffer, zone_offset + zone_watermark_layout["offset"] + index * 8,
+            0, 8, "successor zone watermark")
+    for index in range(3):
+        write_unsigned(
+            buffer, zone_offset + zone_reserve_layout["offset"] + index * 8,
+            0, 8, "successor zone lowmem reserve")
+    write_unsigned(buffer, zone_offset + zone_pgdat_layout["offset"],
+                   pgdat_address, 8, "successor zone pgdat")
+    write_unsigned(buffer, zone_offset + zone_pageset_layout["offset"],
+                   boot_pageset["virtual_address"], 8,
+                   "successor zone per-CPU pageset")
+    write_unsigned(buffer, zone_offset + zone_zonestats_layout["offset"],
+                   boot_zonestats["virtual_address"], 8,
+                   "successor zone per-CPU statistics")
+    write_unsigned(buffer, zone_offset + zone_start_pfn_layout["offset"],
+                   buddy_start_pfn, 8, "successor zone start PFN")
+    for member, label in (
+            (zone_managed_pages_layout, "managed"),
+            (zone_spanned_pages_layout, "spanned"),
+            (zone_present_pages_layout, "present")):
+        write_unsigned(buffer, zone_offset + member["offset"], buddy_pages, 8,
+                       f"successor zone {label} pages")
+    write_unsigned(buffer, zone_offset + zone_initialized_layout["offset"],
+                   1, 4, "successor zone initialized")
+    write_unsigned(buffer, zone_offset + zone_flags_layout["offset"], 0, 8,
+                   "successor zone flags")
+    write_unsigned(buffer, zone_offset + zone_lock_layout["offset"], 0, 4,
+                   "successor zone lock")
+    write_unsigned(buffer, zone_offset + zone_vm_stat_layout["offset"],
+                   buddy_pages, 8, "successor zone NR_FREE_PAGES")
+
+    for order in range(LINUX_MAX_PAGE_ORDER + 1):
+        area_offset = (zone_offset + zone_free_area_layout["offset"] +
+                       order * free_area_count_layout["structure_bytes"])
+        for migratetype in range(LINUX_MIGRATE_TYPES):
+            head_offset = (area_offset + free_area_list_layout["offset"] +
+                           migratetype * 16)
+            head_address = virtual_base + head_offset
+            write_unsigned(buffer, head_offset, head_address, 8,
+                           "successor empty buddy list next")
+            write_unsigned(buffer, head_offset + 8, head_address, 8,
+                           "successor empty buddy list previous")
+        nodes = [
+            virtual_base + vmemmap_offset +
+            page * page_type_layout["structure_bytes"] +
+            page_buddy_list_layout["offset"]
+            for page in buddy_by_order.get(order, [])
+        ]
+        head_offset = area_offset + free_area_list_layout["offset"]
+        head_address = virtual_base + head_offset
+        if nodes:
+            write_unsigned(buffer, head_offset, nodes[0], 8,
+                           "successor buddy list first")
+            write_unsigned(buffer, head_offset + 8, nodes[-1], 8,
+                           "successor buddy list last")
+        for index, (page, node) in enumerate(zip(
+                buddy_by_order.get(order, []), nodes)):
+            descriptor = (vmemmap_offset +
+                          page * page_type_layout["structure_bytes"])
+            previous = head_address if index == 0 else nodes[index - 1]
+            following = (head_address if index + 1 == len(nodes)
+                         else nodes[index + 1])
+            write_unsigned(buffer, descriptor + page_flags_layout["offset"],
+                           0, 8, "successor buddy page flags")
+            write_unsigned(buffer, descriptor + page_buddy_list_layout["offset"],
+                           following, 8, "successor buddy list next")
+            write_unsigned(
+                buffer, descriptor + page_buddy_list_layout["offset"] + 8,
+                previous, 8, "successor buddy list previous")
+            write_unsigned(buffer, descriptor + page_private_layout["offset"],
+                           order, 8, "successor buddy page order")
+            write_unsigned(buffer, descriptor + page_type_layout["offset"],
+                           0xf0000000, 4, "successor buddy page type")
+            write_unsigned(buffer, descriptor + page_refcount_layout["offset"],
+                           0, 4, "successor buddy page refcount")
+        write_unsigned(buffer, area_offset + free_area_count_layout["offset"],
+                       len(nodes), 8, "successor buddy free block count")
+
+    zonelist_offset = pgdat_offset + pgdat_zonelists_layout["offset"]
+    zoneref_offset = zonelist_offset + zonelist_refs_layout["offset"]
+    write_unsigned(buffer, zoneref_offset + zoneref_zone_layout["offset"],
+                   zone_address, 8, "successor zonelist zone")
+    write_unsigned(buffer, zoneref_offset + zoneref_index_layout["offset"],
+                   0, 4, "successor zonelist zone index")
+    write_unsigned(buffer, pgdat_offset + pgdat_nr_zones_layout["offset"],
+                   1, 4, "successor pgdat zone count")
+    write_unsigned(buffer, pgdat_offset + pgdat_start_pfn_layout["offset"],
+                   buddy_start_pfn, 8, "successor pgdat start PFN")
+    write_unsigned(buffer, pgdat_offset + pgdat_present_pages_layout["offset"],
+                   buddy_pages, 8, "successor pgdat present pages")
+    write_unsigned(buffer, pgdat_offset + pgdat_spanned_pages_layout["offset"],
+                   buddy_pages, 8, "successor pgdat spanned pages")
+    write_unsigned(buffer, pgdat_offset + pgdat_node_id_layout["offset"],
+                   0, 4, "successor pgdat node ID")
+    write_unsigned(buffer, pgdat_offset + pgdat_nodestats_layout["offset"],
+                   boot_nodestats["virtual_address"], 8,
+                   "successor pgdat per-CPU node statistics")
+
+    boot_pageset_relative = percpu_relative(
+        "boot_pageset", per_cpu_pages_layout["bytes"])
+    boot_nodestats_relative = percpu_relative(
+        "boot_nodestats", per_cpu_nodestat_layout["bytes"])
+    boot_zonestats_relative = percpu_relative(
+        "boot_zonestats", per_cpu_zonestat_layout["bytes"])
+    for instance_offset in percpu_instance_offsets:
+        pageset_offset = instance_offset + boot_pageset_relative
+        write_unsigned(buffer, pageset_offset + pcp_batch_layout["offset"],
+                       1, 4, "successor PCP batch")
+        for index in range(LINUX_PCP_LISTS):
+            head_offset = pageset_offset + pcp_lists_layout["offset"] + index * 16
+            head_address = virtual_base + head_offset
+            write_unsigned(buffer, head_offset, head_address, 8,
+                           "successor empty PCP list next")
+            write_unsigned(buffer, head_offset + 8, head_address, 8,
+                           "successor empty PCP list previous")
+        write_unsigned(
+            buffer, instance_offset + boot_nodestats_relative +
+            per_cpu_nodestat_layout["members"]["stat_threshold"]["offset"],
+            32, 1, "successor per-CPU node-stat threshold")
+        write_unsigned(
+            buffer, instance_offset + boot_zonestats_relative +
+            per_cpu_zonestat_layout["members"]["stat_threshold"]["offset"],
+            32, 1, "successor per-CPU zone-stat threshold")
+
+    buddy_state = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-linux-buddy-state-v1",
+            contig_page_data["id"], boot_pageset["id"],
+            boot_zonestats["id"], boot_nodestats["id"],
+            buddy_start_pfn, buddy_pages, buddy_blocks),
+        "pgdat": pgdat_address, "zone": zone_address, "zone_index": 0,
+        "percpu_pageset": boot_pageset["virtual_address"],
+        "percpu_zonestats": boot_zonestats["virtual_address"],
+        "percpu_nodestats": boot_nodestats["virtual_address"],
+        "start_page": buddy_start_page, "start_pfn": buddy_start_pfn,
+        "pages": buddy_pages, "blocks": len(buddy_blocks),
+        "blocks_by_order": {
+            str(order): len(buddy_by_order.get(order, []))
+            for order in range(LINUX_MAX_PAGE_ORDER + 1)},
+        "migratetype": 0, "pcp_instances": len(percpu_instance_offsets),
+        "source": "compiled-tinyconfig-linux-buddy-zone-pcp-state",
+        "owner": "successor-page-allocator", "donor_resource": False,
+        "native_fallback": 0,
+    }
+    allocator_state["arena_pages"] = total_allocator_pages
+    # Linux VM commit accounting is part of the compiled allocator state.
+    # The successor owns this entire typed arena, including the reserved
+    # application/cache interval and the disjoint buddy interval, so publish
+    # that exact ownership as the canonical _totalram_pages root.
+    write_unsigned(buffer, totalram_pages_root["virtual_offset"],
+                   total_allocator_pages, 8,
+                   "successor compiled Linux total RAM pages")
+    end_pfn = first_pfn + total_allocator_pages
+    memory_extent_values = {
+        "min_low_pfn": first_pfn,
+        "max_low_pfn": end_pfn,
+        "max_pfn": end_pfn,
+        "max_possible_pfn": end_pfn,
+        "max_mapnr": total_allocator_pages,
+        "highest_memmap_pfn": end_pfn - 1,
+    }
+    for name, value in memory_extent_values.items():
+        write_unsigned(buffer, memory_extent_roots[name]["virtual_offset"],
+                       value, 8, f"successor compiled Linux {name}")
+    allocator_state["totalram_pages"] = {
+        "root": totalram_pages_root["virtual_address"],
+        "root_identity": totalram_pages_root["id"],
+        "pages": total_allocator_pages,
+        "owner": "successor-page-allocator",
+        "donor_resource": False, "native_fallback": 0,
+    }
+    allocator_state["pfn_extent"] = {
+        "first_pfn": first_pfn, "end_pfn": end_pfn,
+        "max_mapnr": total_allocator_pages,
+        "highest_memmap_pfn": end_pfn - 1,
+        "roots": {
+            name: {"address": memory_extent_roots[name]["virtual_address"],
+                   "identity": memory_extent_roots[name]["id"],
+                   "value": value}
+            for name, value in memory_extent_values.items()
+        },
+        "owner": "successor-page-allocator",
+        "donor_resource": False, "native_fallback": 0,
+    }
+    allocator_state["application_free_pages"] = \
+        APPLICATION_ALLOCATOR_FREE_PAGES
+    allocator_state["buddy"] = buddy_state
+    memset_component = runtime_symbol(
+        "__ebpfos_component_llvm_memset_p0_i64")
+    if (memset_component["implementation"] != "canonical-bpf" or
+            memset_component["symbol_type"] != whole_image.STT_FUNC):
+        fail("compiled cache constructor memset component is absent")
+    cache_constructor_state = []
+    for plan in cache_plans:
+        cache_address = virtual_base + cache_state_offset + plan["cache_offset"]
+        sheaves_address = (virtual_base + cache_state_offset +
+                           plan["sheaves_offset"])
+        sheaf_address = virtual_base + cache_state_offset + plan["sheaf_offset"]
+        object_base = (HANDOFF_DIRECT_MAP_BASE + physical_base +
+                       allocator_arena_offset + plan["object_arena_offset"])
+        write_unsigned(buffer, cache_member(plan, "cpu_sheaves"),
+                       sheaves_address, 8, "successor cache CPU sheaves")
+        write_unsigned(buffer, cache_member(plan, "size"),
+                       plan["object_stride"], 4, "successor cache size")
+        write_unsigned(buffer, cache_member(plan, "object_size"),
+                       plan["object_bytes"], 4,
+                       "successor cache object size")
+        write_unsigned(buffer, cache_member(plan, "offset"), 0, 4,
+                       "successor cache freelist offset")
+        write_unsigned(buffer, cache_member(plan, "sheaf_capacity"),
+                       plan["capacity"], 4,
+                       "successor cache sheaf capacity")
+        write_unsigned(buffer, cache_member(plan, "inuse"),
+                       plan["object_stride"], 4,
+                       "successor cache inuse bytes")
+        write_unsigned(buffer, cache_member(plan, "align"), 16, 4,
+                       "successor cache object alignment")
+        constructor = None
+        constructor_lists = None
+        if plan.get("constructor") is not None:
+            constructor = runtime_symbol(plan["constructor"])
+            if (constructor["implementation"] != "canonical-bpf" or
+                    constructor["symbol_type"] != whole_image.STT_FUNC or
+                    constructor["bytes"] <= 0):
+                fail(f"compiled cache constructor is absent: {plan['name']}")
+            constructor_raw = bytes(buffer[
+                constructor["virtual_offset"]:
+                constructor["virtual_offset"] + constructor["bytes"]])
+            constructor_lists = zero_self_list_constructor(
+                constructor_raw, constructor["virtual_address"],
+                memset_component["virtual_address"], plan["object_bytes"])
+        if constructor_lists is not None:
+            write_unsigned(buffer, cache_member(plan, "ctor"),
+                           constructor["virtual_address"], 8,
+                           "successor cache constructor")
+            for index in range(plan["capacity"]):
+                object_offset = (allocator_arena_offset +
+                                 plan["object_arena_offset"] +
+                                 index * plan["object_stride"])
+                object_address = object_base + index * plan["object_stride"]
+                for list_offset in constructor_lists:
+                    list_address = object_address + list_offset
+                    write_unsigned(
+                        buffer, object_offset + list_offset, list_address, 8,
+                        "successor constructed cache list next")
+                    write_unsigned(
+                        buffer, object_offset + list_offset + 8,
+                        list_address, 8,
+                        "successor constructed cache list previous")
+            cache_constructor_state.append({
+                "cache": plan["name"], "cache_spec_identity": plan["id"],
+                "constructor": constructor["name"],
+                "constructor_identity": constructor["id"],
+                "constructor_address": constructor["virtual_address"],
+                "profile": "canonical-zero-self-list",
+                "list_offsets": constructor_lists,
+                "objects": plan["capacity"],
+                "owner": "successor-page-allocator",
+                "donor_resource": False, "native_fallback": 0,
+            })
+        write_unsigned(
+            buffer, cache_state_offset + plan["sheaves_offset"] +
+            percpu_sheaves_layout["members"]["main"]["offset"],
+            sheaf_address, 8, "successor cache main sheaf")
+        write_unsigned(
+            buffer, cache_state_offset + plan["sheaf_offset"] +
+            slab_sheaf_layout["members"]["cache"]["offset"],
+            cache_address, 8, "successor sheaf cache")
+        write_unsigned(
+            buffer, cache_state_offset + plan["sheaf_offset"] +
+            slab_sheaf_layout["members"]["size"]["offset"],
+            plan["capacity"], 4, "successor populated sheaf size")
+        objects_offset = (cache_state_offset + plan["sheaf_offset"] +
+                          slab_sheaf_layout["members"]["objects"]["offset"])
+        for index in range(plan["capacity"]):
+            write_unsigned(
+                buffer, objects_offset + index * 8,
+                object_base + index * plan["object_stride"], 8,
+                "successor cache object")
+        first_page = plan["object_arena_offset"] // PAGE_BYTES
+        page_count = plan["object_arena_bytes"] // PAGE_BYTES
+        for page in range(first_page, first_page + page_count):
+            descriptor = vmemmap_offset + page * 64
+            write_unsigned(
+                buffer, descriptor + slab_cache_layout["offset"],
+                cache_address, 8, "successor slab cache page owner")
+            write_unsigned(
+                buffer, descriptor + slab_page_type_layout["offset"],
+                0xF5000000, 4, "successor slab page type")
+            write_unsigned(
+                buffer, descriptor + slab_refcount_layout["offset"],
+                1, 4, "successor slab page refcount")
+        global_symbol = runtime_symbol_by_name.get(plan["name"])
+        if "kmalloc_index" in plan:
+            write_unsigned(
+                buffer, kmalloc_caches["virtual_offset"] +
+                plan["kmalloc_index"] * 8,
+                cache_address, 8, "successor kmalloc cache root")
+            symbol_identity = kmalloc_caches["id"]
+        else:
+            if (global_symbol is None or global_symbol["bytes"] != 8 or
+                    global_symbol["implementation"] != "canonical-bpf" or
+                    global_symbol.get("donor_resource") is not False):
+                fail(f"compiled cache root state is absent: {plan['name']}")
+            write_unsigned(buffer, global_symbol["virtual_offset"],
+                           cache_address, 8,
+                           "successor compiled cache root")
+            symbol_identity = global_symbol["id"]
+        cache_state_lineage.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-cache-pool-instance-v1", plan["id"],
+                cache_address, object_base, plan["capacity"]),
+            "spec_identity": plan["id"], "name": plan["name"],
+            "root_symbol_identity": symbol_identity,
+            "cache": cache_address, "cpu_sheaves": sheaves_address,
+            "main_sheaf": sheaf_address, "object_base": object_base,
+            "object_bytes": plan["object_bytes"],
+            "object_stride": plan["object_stride"],
+            "capacity": plan["capacity"], "pages": page_count,
+            "constructor": (constructor["name"]
+                            if constructor_lists is not None else None),
+            "constructor_initialized": constructor_lists is not None,
+            "implementation": "compiled-linux-slub-fast-path-state",
+            "owner": "successor-page-allocator",
+            "donor_resource": False, "native_fallback": 0,
+        })
 
     idt_offset = idt_lineage["idt_virtual_address"] - virtual_base
     if idt_offset & (PAGE_BYTES - 1):
@@ -2518,7 +4099,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         context_address = virtual_base + context_offset + slot * context_bytes
         stack_address = virtual_base + executor_stack_offset + slot * stack_bytes
         context_header = struct.pack(
-            "<9Q2I26Q",
+            "<9Q2I27Q",
             virtual_base + resource_table_offset,
             virtual_base + portal_table_offset,
             resource_count, len(portal_table), 1, authority_tag,
@@ -2529,7 +4110,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             percpu_instances[cpu]["gdt_address"],
             percpu_instances[cpu]["tss_address"], gdt_limit, tss_selector,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0)
+            0, 0, 0, 0, 0)
         if len(context_header) != context_header_bytes:
             fail("successor executor context ABI size changed")
         destination = context_offset + slot * context_bytes
@@ -2563,6 +4144,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_cpu_ist_stack_lows")
     executor_cpu_ist_stack_highs = executor_names.get(
         "__ebpfos_successor_cpu_ist_stack_highs")
+    executor_cpu_cr4_shadow_addresses = executor_names.get(
+        "__ebpfos_successor_cpu_cr4_shadow_addresses")
     executor_verifier_entry = executor_names.get(
         "__ebpfos_successor_verifier_entry")
     executor_verifier_jobs = executor_names.get(
@@ -2607,6 +4190,34 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_task_tgid_address")
     executor_pid_number_address = executor_names.get(
         "__ebpfos_successor_pid_number_address")
+    executor_launch_entry = executor_names.get(
+        "__ebpfos_successor_launch_entry")
+    executor_exec_pt_regs = executor_names.get(
+        "__ebpfos_successor_exec_pt_regs")
+    executor_exec_application_state_pointer = executor_names.get(
+        "__ebpfos_successor_exec_application_state_pointer")
+    executor_exec_application_state = executor_names.get(
+        "__ebpfos_successor_exec_application_state")
+    executor_launch_state = executor_names.get(
+        "__ebpfos_successor_launch_state")
+    executor_launch_result = executor_names.get(
+        "__ebpfos_successor_launch_result")
+    executor_first_error_pc = executor_names.get(
+        "__ebpfos_successor_first_error_pc")
+    executor_first_error_value = executor_names.get(
+        "__ebpfos_successor_first_error_value")
+    executor_first_error_registers = executor_names.get(
+        "__ebpfos_successor_first_error_registers")
+    executor_error_trace_count = executor_names.get(
+        "__ebpfos_successor_error_trace_count")
+    executor_error_trace_pcs = executor_names.get(
+        "__ebpfos_successor_error_trace_pcs")
+    executor_error_trace_depths = executor_names.get(
+        "__ebpfos_successor_error_trace_depths")
+    executor_error_trace_values = executor_names.get(
+        "__ebpfos_successor_error_trace_values")
+    executor_error_trace_portals = executor_names.get(
+        "__ebpfos_successor_error_trace_portals")
     if (executor_context_pointer is None or
             executor_ud_fallback_pointer is None or
             executor_cpu_entry_target is None or executor_cpu_contexts is None or
@@ -2616,6 +4227,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_cpu_stack_highs is None or
             executor_cpu_ist_stack_lows is None or
             executor_cpu_ist_stack_highs is None or
+            executor_cpu_cr4_shadow_addresses is None or
             executor_verifier_entry is None or
             executor_verifier_jobs is None or
             executor_verifier_job_count is None or
@@ -2638,6 +4250,20 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_task_pid_address is None or
             executor_task_tgid_address is None or
             executor_pid_number_address is None or
+            executor_launch_entry is None or
+            executor_exec_pt_regs is None or
+            executor_exec_application_state_pointer is None or
+            executor_exec_application_state is None or
+            executor_launch_state is None or
+            executor_launch_result is None or
+            executor_first_error_pc is None or
+            executor_first_error_value is None or
+            executor_first_error_registers is None or
+            executor_error_trace_count is None or
+            executor_error_trace_pcs is None or
+            executor_error_trace_depths is None or
+            executor_error_trace_values is None or
+            executor_error_trace_portals is None or
             executor_publication_cpu_flags is None or
             cpu_entry_component is None):
         fail("successor executor root pointer symbols are absent")
@@ -2713,6 +4339,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, executor_application_kernel_gs, percpu_deltas[0], 8,
         "successor application kernel GS base")
     write_unsigned(
+        buffer, executor_launch_entry,
+        busybox_launch_component["virtual_address"], 8,
+        "successor canonical BusyBox launch entry")
+    write_unsigned(
         buffer, executor_transaction_source_target,
         replacement_component["source_address"], 8,
         "successor replacement source target")
@@ -2761,6 +4391,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             virtual_base + cpu_stacks_offset +
             (cpu + 1) * args.cpu_stack_bytes, 8,
             "successor per-CPU hardware stack high")
+        write_unsigned(
+            buffer, executor_cpu_cr4_shadow_addresses + cpu * 8,
+            percpu_instances[cpu]["cr4_shadow_address"], 8,
+            "successor per-CPU CR4 shadow address")
         for ist in range(1, 8):
             low = percpu_instances[cpu]["tss_ist_low"].get(str(ist), 0)
             high = percpu_instances[cpu]["tss_ist"].get(str(ist), 0)
@@ -2802,6 +4436,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             init_top_pgt["implementation"] !=
             "generated-assembly-semantic"):
         fail("compiled boot task/MM symbols are not successor-owned state")
+    # pgd_alloc() inherits the kernel half of every new userspace address
+    # space from Linux's compiled init_top_pgt.  The generated successor CR3
+    # is assembled after the source image, so materialize that same root into
+    # the compiled template before canonical exec creates its first mm.  The
+    # child entries remain the generated page-table physical addresses; no
+    # workload mapping or policy is introduced here.
+    pgd_root = bytes(buffer[page_table_offset:
+                            page_table_offset + PAGE_BYTES])
+    if (len(pgd_root) != PAGE_BYTES or
+            not any(pgd_root[256 * 8:])):
+        fail("generated successor kernel PGD root is empty")
+    buffer[init_top_pgt["virtual_offset"]:
+           init_top_pgt["virtual_offset"] + PAGE_BYTES] = pgd_root
     init_stack_instances = [
         value for value in linker_instances
         if value.get("symbol") == "init_stack" and
@@ -2813,6 +4460,31 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     init_stack_address = linker_by_id.get(init_stack_instance["id"])
     if init_stack_address is None:
         fail("compiled init_stack typed resource has no successor address")
+    init_regs_instances = [
+        value for value in linker_instances
+        if value.get("symbol") == "__top_init_kernel_stack" and
+        value.get("resolution", {}).get("kind") ==
+        "successor-typed-resource-boundary"]
+    if len(init_regs_instances) != 1:
+        fail("compiled task_pt_regs typed boundary is ambiguous")
+    init_regs_instance = init_regs_instances[0]
+    init_regs_address = linker_by_id.get(init_regs_instance["id"])
+    relative_regs = init_regs_instance["resolution"].get(
+        "compiled_relative_offset")
+    init_stack_bytes = image.get("runtime_layout", {}).get(
+        "init_stack", {}).get("bytes")
+    if (init_regs_address is None or not isinstance(relative_regs, int) or
+            not isinstance(init_stack_bytes, int) or
+            init_regs_address != init_stack_address + relative_regs or
+            relative_regs <= 0 or relative_regs + 168 > init_stack_bytes):
+        fail("compiled task_pt_regs boundary escapes successor init_stack")
+    write_unsigned(
+        buffer, executor_exec_pt_regs, init_regs_address, 8,
+        "successor compiled exec pt_regs boundary")
+    write_unsigned(
+        buffer, executor_exec_application_state_pointer,
+        virtual_base + executor_exec_application_state, 8,
+        "successor exec iret state pointer")
 
     def state_pointer(symbol: Mapping[str, Any], member_offset: int,
                       what: str) -> int:
@@ -2824,6 +4496,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     stack_pointer = state_pointer(
         init_task, task_struct_layout["members"]["stack"]["offset"],
         "compiled init_task.stack")
+    task_flags_offset = task_struct_layout["members"]["flags"]["offset"]
+    initial_task_flags = int.from_bytes(
+        buffer[init_task["virtual_offset"] + task_flags_offset:
+               init_task["virtual_offset"] + task_flags_offset + 4], "little")
     task_mm_pointer = state_pointer(
         init_task, task_struct_layout["members"]["mm"]["offset"],
         "compiled init_task.mm")
@@ -2837,12 +4513,50 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             {"virtual_offset": value["current_task_address"] - virtual_base},
             0, f"compiled CPU {value['cpu']} current_task")
         for value in percpu_instances]
-    if (stack_pointer != init_stack_address or task_mm_pointer != 0 or
+    if (stack_pointer != init_stack_address or
+            not initial_task_flags & 0x00200000 or task_mm_pointer != 0 or
             active_mm_pointer != init_mm["virtual_address"] or
             initial_pgd_pointer != init_top_pgt["virtual_address"] or
             current_task_pointers !=
             [init_task["virtual_address"]] * args.cpu_count):
         fail("compiled boot task/MM relocation state differs from Linux ABI")
+
+    # Linux creates its first userspace init as a user-mode thread: it starts
+    # with mm == NULL and active_mm == init_mm, but it is not PF_KTHREAD.
+    # Materialize that generic compiled-task transition before canonical
+    # kernel_execve; no workload or executable semantics live here.
+    successor_task_flags = initial_task_flags & ~0x00200000
+    write_unsigned(
+        buffer, init_task["virtual_offset"] + task_flags_offset,
+        successor_task_flags, 4,
+        "successor generated user-mode init task flags")
+    user_task_flags_input = runtime_symbol(USER_TASK_FLAGS_SYMBOL, 8)
+    user_task_flags_value_input = runtime_symbol(
+        USER_TASK_FLAGS_VALUE_SYMBOL, 4)
+    preempt_count_input = runtime_symbol(PREEMPT_COUNT_INPUT_SYMBOL, 8)
+    preempt_enabled_value_input = runtime_symbol(
+        PREEMPT_ENABLED_VALUE_SYMBOL, 4)
+    if any(value["implementation"] != "canonical-bpf" for value in (
+            user_task_flags_input, user_task_flags_value_input,
+            preempt_count_input, preempt_enabled_value_input)):
+        fail("successor task-context transition inputs are not canonical state")
+    write_unsigned(
+        buffer, user_task_flags_input["virtual_offset"],
+        init_task["virtual_address"] + task_flags_offset, 8,
+        "successor canonical user-mode task flags address")
+    write_unsigned(
+        buffer, user_task_flags_value_input["virtual_offset"],
+        successor_task_flags, 4,
+        "successor canonical user-mode task flags value")
+    successor_preempt_enabled = 1 << 31
+    write_unsigned(
+        buffer, preempt_count_input["virtual_offset"],
+        percpu_instances[0]["preempt_count_address"], 8,
+        "successor canonical preempt-count address")
+    write_unsigned(
+        buffer, preempt_enabled_value_input["virtual_offset"],
+        successor_preempt_enabled, 4,
+        "successor canonical x86 preempt-enabled value")
 
     def owning_resource(address: int, bytes_count: int, kind: int) \
             -> Mapping[str, Any]:
@@ -2968,6 +4682,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             process_layout_lineage["id"], init_task["id"], init_mm["id"],
             init_stack_instance["id"], init_top_pgt["id"],
             successor_pgd_pointer, successor_cr3,
+            initial_task_flags, successor_task_flags,
             *current_task_pointers),
         "layout_lineage_id": process_layout_lineage["id"],
         "task": {
@@ -2987,6 +4702,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "pgd_member_offset": mm_pgd_layout["offset"],
             "compiled_initial_pgd": initial_pgd_pointer,
             "compiled_initial_pgd_identity": init_top_pgt["id"],
+            "kernel_pgd_template": init_top_pgt["virtual_address"],
             "successor_pgd": successor_pgd_pointer,
             "cr3": successor_cr3,
             "page_table_resource_identity": page_table_resource["id"],
@@ -3000,6 +4716,35 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         },
         "compiled_task_mm": task_mm_pointer,
         "compiled_task_active_mm": active_mm_pointer,
+        "compiled_task_flags": initial_task_flags,
+        "successor_task_flags": successor_task_flags,
+        "task_flags_member_offset": task_flags_offset,
+        "runtime_task_transition": {
+            "flags_address_input": user_task_flags_input["virtual_address"],
+            "flags_address_input_identity": user_task_flags_input["id"],
+            "flags_value_input":
+                user_task_flags_value_input["virtual_address"],
+            "flags_value_input_identity": user_task_flags_value_input["id"],
+            "source_semantics": "linux-user_mode_thread-after-sched_init",
+            "implementation": "canonical-bpf",
+            "donor_resource": False,
+            "native_fallback": 0,
+        },
+        "runtime_preempt_transition": {
+            "count_address_input": preempt_count_input["virtual_address"],
+            "count_address_input_identity": preempt_count_input["id"],
+            "enabled_value_input":
+                preempt_enabled_value_input["virtual_address"],
+            "enabled_value_input_identity": preempt_enabled_value_input["id"],
+            "count_address": percpu_instances[0]["preempt_count_address"],
+            "bootstrap_value": 1,
+            "enabled_value": successor_preempt_enabled,
+            "source_semantics": "x86-sched-init-to-task-context",
+            "implementation": "canonical-bpf",
+            "donor_resource": False,
+            "native_fallback": 0,
+        },
+        "task_profile": "generated-linux-user-mode-init",
         "stdio": {
             "file": stdio_file["virtual_address"],
             "file_operations": stdio_fops["virtual_address"],
@@ -3035,6 +4780,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "donor_resource": False, "native_fallback": 0,
         "published": False,
     }
+    runtime_constant_certificates = apply_runtime_constants(
+        buffer, layout, runtime_symbol_by_name, virtual_base)
+    relocation_certificates.extend(runtime_constant_certificates)
     handoff_sha256 = source_component.sha256_bytes(
         bytes(buffer[handoff_offset:handoff_offset + handoff_bytes]))
     handoff_publish_sha256 = source_component.sha256_bytes(bytes(
@@ -3077,6 +4825,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             source_component.canonical(value) for value in percpu_instances))
         (stage / "allocator-state.json").write_bytes(
             source_component.canonical(allocator_state))
+        (stage / "cache-pools.ndjson").write_bytes(b"".join(
+            source_component.canonical(value)
+            for value in cache_state_lineage))
+        (stage / "successor-initramfs.cpio").write_bytes(successor_initramfs)
+        (stage / "successor-initramfs-lineage.json").write_bytes(
+            source_component.canonical(busybox_lineage))
         (stage / "vector-root-table.ndjson").write_bytes(b"".join(
             source_component.canonical(value) for value in vector_roots))
         (stage / "compiled-idt-lineage.json").write_bytes(
@@ -3122,6 +4876,45 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "__ebpfos_successor_cpu_root_entry"],
             "application_resume": virtual_base + executor_names[
                 "__ebpfos_successor_application_resume"],
+            "busybox_launch_component":
+                busybox_launch_component["virtual_address"],
+            "busybox_launch_component_identity":
+                busybox_launch_component["id"],
+            "busybox_launch_entry_pointer": virtual_base +
+                executor_launch_entry,
+            "busybox_exec_pt_regs": init_regs_address,
+            "busybox_exec_application_state": virtual_base +
+                executor_exec_application_state,
+            "busybox_launch_state": virtual_base + executor_launch_state,
+            "busybox_launch_state_physical": physical_base +
+                executor_launch_state,
+            "busybox_launch_result": virtual_base + executor_launch_result,
+            "busybox_launch_result_physical": physical_base +
+                executor_launch_result,
+            "busybox_first_error_physical": physical_base +
+                executor_first_error_pc,
+            "busybox_first_error_value_physical": physical_base +
+                executor_first_error_value,
+            "busybox_first_error_registers_physical": physical_base +
+                executor_first_error_registers,
+            "busybox_error_trace_count_physical": physical_base +
+                executor_error_trace_count,
+            "busybox_error_trace_pcs_physical": physical_base +
+                executor_error_trace_pcs,
+            "busybox_error_trace_depths_physical": physical_base +
+                executor_error_trace_depths,
+            "busybox_error_trace_values_physical": physical_base +
+                executor_error_trace_values,
+            "busybox_error_trace_portals_physical": physical_base +
+                executor_error_trace_portals,
+            "executor_context_bytes": context_bytes,
+            "executor_context_header_bytes": context_header_bytes,
+            "executor_max_call_depth":
+                executor["inputs"]["max_call_depth"],
+            "successor_initramfs": virtual_base + initramfs_offset,
+            "successor_initramfs_physical": physical_base + initramfs_offset,
+            "successor_initramfs_bytes": len(successor_initramfs),
+            "successor_busybox": busybox_lineage,
             "component_probe": virtual_base + executor_names[
                 COMPONENT_PROBE_SYMBOL],
             "component_executor": virtual_base + executor_names[
@@ -3216,14 +5009,33 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "percpu_bytes": template_bytes,
             "percpu_instances": percpu_instance_addresses,
             "percpu_deltas": percpu_deltas,
+            "percpu_counter_state": percpu_counter_state,
             "cpu_topology": cpu_topology_state,
+            "user_pointer_limit": user_pointer_limit_state,
             "gdt_limit": gdt_limit,
             "tss_selector": tss_selector,
             "cpu_descriptor_lineage": descriptor_lineage["id"],
+            "cpu_cr4_shadow_addresses": [
+                value["cr4_shadow_address"] for value in percpu_instances
+            ],
+            "cpu_cr4_shadow_lineage": cr4_shadow_lineage,
             "allocator_metadata": virtual_base + allocator_metadata_offset,
+            "allocator_cache_state": virtual_base + cache_state_offset,
+            "allocator_cache_state_bytes": cache_state_bytes,
+            "allocator_vmemmap": virtual_base + vmemmap_offset,
+            "allocator_vmemmap_base": successor_vmemmap_base,
+            "allocator_vmemmap_bytes": vmemmap_bytes,
             "free_page_arena": virtual_base + allocator_arena_offset,
             "free_page_arena_physical": physical_base + allocator_arena_offset,
             "free_page_bytes": args.free_page_bytes,
+            "linux_buddy_page_arena": (virtual_base + allocator_arena_offset +
+                                       buddy_start_page * PAGE_BYTES),
+            "linux_buddy_page_arena_physical": (
+                physical_base + allocator_arena_offset +
+                buddy_start_page * PAGE_BYTES),
+            "linux_buddy_page_bytes": buddy_pages * PAGE_BYTES,
+            "linux_buddy_pgdat": pgdat_address,
+            "linux_buddy_zone": zone_address,
             "application_state": virtual_base + app_state_offset,
             "application_state_physical": physical_base + app_state_offset,
             "application_state_bytes": APP_STATE_BYTES,
@@ -3233,7 +5045,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "application_page_arena": virtual_base + allocator_arena_offset,
             "application_page_arena_physical":
                 physical_base + allocator_arena_offset,
-            "application_page_arena_bytes": args.free_page_bytes,
+            "application_page_arena_bytes": allocator_state["bytes"],
             "publication_state": virtual_base + publication_state_offset,
             "publication_capacity": PUBLICATION_TRANSACTION_BYTES,
             "replacement_transaction_state": replacement_transaction_state,
@@ -3276,7 +5088,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         for cpu, stack_top in enumerate(entry_points["cpu_stack_tops"]):
             machine_roots.append({
                 "id": source_component.stable_id(
-                    "tinyconfig-successor-cpu-root-v5", cpu,
+                    "tinyconfig-successor-cpu-root-v6", cpu,
                     entry_points["cpu_root_entry"], stack_top,
                     entry_points["lstar"], entry_points["idt"],
                     entry_points["cr3"], percpu_instance_addresses[cpu],
@@ -3288,6 +5100,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     percpu_instances[cpu]["gdt_address"],
                     percpu_instances[cpu]["tss_address"],
                     gdt_limit, tss_selector, descriptor_lineage["id"],
+                    percpu_instances[cpu]["cr4_shadow_address"],
+                    cr4_shadow_lineage["id"],
                     cpu_entry_component["id"]),
                 "kind": "cpu-context", "cpu": cpu,
                 "pc": entry_points["cpu_root_entry"], "sp": stack_top,
@@ -3304,6 +5118,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "percpu_instance": percpu_instance_addresses[cpu],
                 "percpu_bytes": template_bytes,
                 "gs_base": percpu_deltas[cpu],
+                "cr4_shadow_address":
+                    percpu_instances[cpu]["cr4_shadow_address"],
+                "cr4_shadow_lineage_id": cr4_shadow_lineage["id"],
                 "gdt_address": percpu_instances[cpu]["gdt_address"],
                 "gdt_limit": gdt_limit,
                 "tss_address": percpu_instances[cpu]["tss_address"],
@@ -3342,6 +5159,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "verified_halt_koperations": len(halt_koperations),
                 "dynamic_gs_load64_portals": portal_abis.count(
                     target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64),
+                "dynamic_gs_store_portals": portal_abis.count(
+                    target_successor_executor.PORTAL_ABI_DYNAMIC_GS_STORE),
                 "unbound_dynamic_immediate_portals": portal_abis.count(
                     target_successor_executor.
                     PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE),
@@ -3350,7 +5169,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         target_successor_executor.PORTAL_ABI_STACK_POINTER_READ,
                         target_successor_executor.PORTAL_ABI_STACK_POINTER_WRITE,
                         target_successor_executor.PORTAL_ABI_STACK_CALL,
-                        target_successor_executor.PORTAL_ABI_IRQ_STACK_CALL)),
+                        target_successor_executor.PORTAL_ABI_IRQ_STACK_CALL,
+                        target_successor_executor.
+                        PORTAL_ABI_STACK_PASSTHROUGH_UNARY_CALL,
+                        target_successor_executor.PORTAL_ABI_PAGE_CLEAR,
+                        target_successor_executor.PORTAL_ABI_USER_CLEAR)),
                 "component_probe_store_or_mask":
                     component_probe["store_or_mask"],
                 "component_identity": cpu_entry_component["id"],
@@ -3448,6 +5271,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 ("runtime-symbols.ndjson", len(runtime_symbols)),
                 ("percpu-instances.ndjson", len(percpu_instances)),
                 ("allocator-state.json", None),
+                ("cache-pools.ndjson", len(cache_state_lineage)),
+                ("successor-initramfs.cpio", None),
+                ("successor-initramfs-lineage.json", None),
                 ("vector-root-table.ndjson", len(vector_roots)),
                 ("compiled-idt-lineage.json", None),
                 ("cpu-descriptor-lineage.json", None),
@@ -3470,7 +5296,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         expected_relocations = (len(bpf_relocations) +
                                 len(koperation_relocations) +
                                 len(assembly_relocations) +
-                                len(executor_relocations))
+                                len(executor_relocations) +
+                                len(runtime_constant_certificates))
         if len(relocation_certificates) != expected_relocations:
             fail("successor applied relocation cardinality differs")
         manifest = {
@@ -3486,6 +5313,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "compiled_idt_lineage": idt_lineage,
                 "cpu_descriptor_lineage": descriptor_lineage,
                 "process_layout_lineage": process_layout_lineage,
+                "percpu_counter_state": percpu_counter_state,
                 "component_probe_lineage": component_probe,
                 "replacement_transaction_lineage": replacement_component,
                 "virtual_base": virtual_base,
@@ -3496,7 +5324,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cpu_count": args.cpu_count,
                 "cpu_stack_bytes": args.cpu_stack_bytes,
                 "executor_max_steps": executor["inputs"]["max_steps"],
+                "executor_max_call_depth":
+                    executor["inputs"]["max_call_depth"],
                 "free_page_bytes": args.free_page_bytes,
+                "busybox_sha256": busybox_lineage["source_sha256"],
+                "vfs_hash_state": vfs_hash_state,
+                "list_lru_state": list_lru_state,
+                "sparsemem_state": sparsemem_state,
+                "cache_constructor_state": cache_constructor_state,
                 "physical_reservation_bytes":
                     args.physical_reservation_bytes,
             },
@@ -3507,12 +5342,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "native_relocations": (len(koperation_relocations) +
                                        len(assembly_relocations)),
                 "executor_relocations": len(executor_relocations),
+                "runtime_constant_fixups":
+                    len(runtime_constant_certificates),
                 "applied_relocations": len(relocation_certificates),
                 "portals": len(portal_table),
                 "resources": resource_count,
                 "runtime_symbols": len(runtime_symbols),
                 "percpu_sections": percpu_template["sections"],
                 "percpu_instances": len(percpu_instances),
+                "task_context_preempt_roots": len(percpu_instances),
+                "scheduler_cpu_roots": len(percpu_instances),
+                "scheduler_task_roots": 1,
+                "percpu_counter_roots": len(counter_roots),
                 "cpu_topology_masks": len(cpu_topology_state["masks"]),
                 "cpu_topology_counts": len(cpu_topology_state["counts"]),
                 "percpu_bpf_relocations": percpu_bpf_relocations,
@@ -3527,13 +5368,35 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "component_probe_idle_portals": 1,
                 "boot_task_roots": 1,
                 "boot_mm_roots": 1,
+                "vfs_hash_roots": len(vfs_hash_state),
+                "vfs_hash_buckets": sum(
+                    value["buckets"] for value in vfs_hash_state),
+                "list_lru_roots": len(list_lru_state),
+                "allocator_sparsemem_roots":
+                    sparsemem_state["section_roots"],
+                "allocator_sparsemem_sections":
+                    len(sparsemem_state["sections"]),
                 "active_ist_roots": len(active_ist),
                 "allocator_pages": allocator_state["pages"],
                 "allocator_free_pages": allocator_state["free_pages"],
+                "allocator_reserved_pages":
+                    allocator_state["reserved_pages"],
+                "allocator_cache_pools": len(cache_state_lineage),
+                "allocator_cache_objects":
+                    allocator_state["cache_objects"],
+                "allocator_cache_constructors":
+                    len(cache_constructor_state),
+                "allocator_buddy_pages": buddy_pages,
+                "allocator_buddy_blocks": len(buddy_blocks),
+                "allocator_buddy_pcp_instances":
+                    len(percpu_instance_offsets),
                 "application_state_pages": APP_STATE_BYTES // PAGE_BYTES,
                 "application_page_capacity":
                     (APP_STATE_BYTES - APP_STATE_HEADER_BYTES) //
                     APP_PAGE_RECORD_BYTES,
+                "successor_initramfs_bytes": len(successor_initramfs),
+                "successor_busybox_load_segments":
+                    len(busybox_lineage["load_segments"]),
                 "publication_state_pages":
                     PUBLICATION_STATE_BYTES // PAGE_BYTES,
                 "cpu_stacks": args.cpu_count,
@@ -3560,6 +5423,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "entry_points": entry_points,
             "artifacts": artifacts,
             "all_relocations_applied": True,
+            "all_runtime_constants_materialized": True,
             "wx_exclusive": True,
             "successor_verifier_packed": True,
             "policy_free_executor_packed": True,
@@ -3573,7 +5437,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "compiled_boot_task_mm_state_materialized": True,
             "compiled_boot_mm_bound_to_successor_cr3": True,
             "per_cpu_current_task_bound_to_successor_state": True,
+            "per_cpu_task_context_materialized": True,
+            "per_cpu_scheduler_roots_materialized": True,
+            "boot_task_scheduler_class_materialized": True,
             "compiled_cpu_topology_state_materialized": True,
+            "compiled_user_pointer_limit_materialized": True,
             "machine_root_values_materialized": True,
             "per_cpu_successor_reverification_materialized": True,
             "per_cpu_canonical_component_probe_materialized": True,
@@ -3587,10 +5455,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "per_cpu_bpf_addressing_verifier_visible": True,
             "per_cpu_gs_roots_materialized": True,
             "per_cpu_gdt_tss_roots_materialized": True,
+            "per_cpu_cr4_shadows_materialized": True,
             "per_cpu_descriptor_koperations_semantic_bound": True,
             "successor_free_page_arena_instantiated": True,
+            "successor_compiled_slub_fast_path_state_instantiated": True,
+            "successor_compiled_cache_constructor_state_instantiated": True,
+            "successor_compiled_vmemmap_state_instantiated": True,
+            "successor_compiled_sparsemem_state_instantiated": True,
+            "successor_compiled_linux_buddy_state_instantiated": True,
+            "successor_compiled_list_lru_state_instantiated": True,
+            "successor_allocator_intervals_disjoint": True,
+            "successor_compiled_percpu_counter_state_instantiated": True,
             "successor_application_migration_state_instantiated": True,
             "successor_application_page_arena_instantiated": True,
+            "successor_initramfs_instantiated": True,
+            "successor_busybox_static_elf_instantiated": True,
             "successor_root_publication_state_instantiated": True,
             "successor_replacement_transaction_state_instantiated": True,
             "successor_different_digest_replacement_materialized": True,
@@ -3606,7 +5485,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "boundary": {
                 "relocations": "all closure and executor relocations are materialized at successor addresses",
                 "publication": "CPU roots and page tables are not yet switched",
-                "allocator": "typed free pages are successor-owned; application page consumption and compiled Linux allocator dynamic state migration remain required",
+                "allocator": "compiled SLUB cache/sheaf/vmemmap and Linux buddy/zone/zonelist/PCP state own disjoint successor page intervals",
                 "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; the typed application migration arena is empty until donor state capture",
                 "native_fallback": "forbidden",
             },
@@ -3627,6 +5506,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--verifier", required=True)
     parser.add_argument("--executor", required=True)
     parser.add_argument("--kernel-out", required=True)
+    parser.add_argument("--busybox", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
     parser.add_argument("--virtual-base", default="0xffffffff90000000")

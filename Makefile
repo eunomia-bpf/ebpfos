@@ -34,6 +34,7 @@ SELFHOST_SUCCESSOR_STACK_ARENA_BYTES ?= 32768
 SELFHOST_SUCCESSOR_BPF_FRAME_BYTES ?= 2048
 SELFHOST_SUCCESSOR_MAX_CALL_DEPTH ?= 16
 SELFHOST_SUCCESSOR_MAX_STEPS ?= 250000000
+SELFHOST_SUCCESSOR_BUSYBOX ?= /usr/bin/busybox
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
@@ -239,6 +240,7 @@ selfhost-successor-runtime: selfhost-successor-executor
 		--verifier "$(SELFHOST_SUCCESSOR_VERIFIER)" \
 		--executor "$(SELFHOST_SUCCESSOR_EXECUTOR)" \
 		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--busybox "$(SELFHOST_SUCCESSOR_BUSYBOX)" \
 		--output "$(SELFHOST_SUCCESSOR_RUNTIME)"
 
 selfhost-successor-runtime-probe: selfhost-successor-runtime

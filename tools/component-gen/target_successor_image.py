@@ -59,6 +59,10 @@ X86_RELOCATION_NAMES = {
     1: "R_X86_64_64", 2: "R_X86_64_PC32", 4: "R_X86_64_PLT32",
     10: "R_X86_64_32", 11: "R_X86_64_32S",
 }
+SCHED_CLASS_SECTION_ORDER = (
+    "__stop_sched_class", "__dl_sched_class", "__rt_sched_class",
+    "__fair_sched_class", "__ext_sched_class", "__idle_sched_class",
+)
 
 
 class ImageError(ValueError):
@@ -708,7 +712,12 @@ def runtime_section_sort_key(value: Mapping[str, Any]) \
         ".initcall6.init": 8, ".initcall7.init": 9,
         ".con_initcall.init": 10,
     }
-    if name in initcall_order:
+    if name in SCHED_CLASS_SECTION_ORDER:
+        # Match include/asm-generic/vmlinux.lds.h:SCHED_DATA.  The scheduler
+        # compares these object addresses to order classes, so alphabetical
+        # packing changes executable Linux semantics.
+        semantic = 200 + SCHED_CLASS_SECTION_ORDER.index(name)
+    elif name in initcall_order:
         semantic = 500 + initcall_order[name]
     elif name == "__ex_table":
         semantic = 300
@@ -743,6 +752,12 @@ def runtime_section_layout(
             cursor = align_up(
                 cursor, 2 * 1024 * 1024
                 if previous_permissions == "r" and permissions == "rw" else 4096)
+        # Linux's per-CPU linker region has a page-aligned start even though
+        # the first input fragment only advertises cache-line alignment.
+        # Preserve that linker-script invariant in the generated successor;
+        # pcpu_setup_first_chunk() rejects a non-page-aligned __per_cpu_start.
+        if section["section"] == ".data..percpu":
+            cursor = align_up(cursor, 4096)
         cursor = align_up(cursor, section["alignment"])
         records.append({
             "id": source_component.stable_id(
@@ -758,6 +773,18 @@ def runtime_section_layout(
         })
         cursor += section["bytes"]
         previous_permissions = permissions
+    sched_classes = [value for value in records
+                     if value["section"] in SCHED_CLASS_SECTION_ORDER]
+    expected_sched_classes = [name for name in SCHED_CLASS_SECTION_ORDER
+                              if any(value["section"] == name
+                                     for value in sched_classes)]
+    if ([value["section"] for value in sched_classes] !=
+            expected_sched_classes or
+            any(previous["virtual_offset"] + previous["bytes"] !=
+                current["virtual_offset"]
+                for previous, current in zip(
+                    sched_classes, sched_classes[1:]))):
+        fail("compiled scheduler-class linker order is not contiguous")
     cursor = align_up(cursor, 4096)
     stack_path = stage / "successor-init-stack.bin"
     stack_path.write_bytes(b"\0" * stack_bytes)
@@ -799,6 +826,7 @@ def linker_provider_instances(
         layout_by_id[value["load_section_id"]] = value
     symbols = symbol_name_index(
         [value for group in symbol_groups for value in group])
+    provider_by_symbol = {value["symbol"]: value for value in providers}
 
     def region(values: Sequence[Mapping[str, Any]], anchor: str) \
             -> tuple[int, list[str]]:
@@ -909,10 +937,28 @@ def linker_provider_instances(
             }
         elif symbol in {"init_stack", "__top_init_kernel_stack"}:
             stack = by_section[".init.stack"]
-            offset, fragments = region(
-                stack, "start" if symbol == "init_stack" else "end")
+            offset, fragments = region(stack, "start")
+            if symbol == "__top_init_kernel_stack":
+                # x86 defines this at task_pt_regs(&init_task), not at the
+                # byte after init_stack.  Carry the compiled linker-relative
+                # position so PTREGS_SIZE/config padding changes remain
+                # source-derived instead of becoming a hand-written ABI.
+                stack_provider = provider_by_symbol.get("init_stack")
+                stack_native = (stack_provider or {}).get(
+                    "native_lineage", {}).get("address")
+                top_native = provider.get("native_lineage", {}).get("address")
+                stack_bytes = sum(value["bytes"] for value in stack)
+                if (not isinstance(stack_native, int) or
+                        not isinstance(top_native, int)):
+                    fail("compiled init task register boundary lacks native lineage")
+                relative = top_native - stack_native
+                if relative <= 0 or relative >= stack_bytes or relative % 8:
+                    fail("compiled init task register boundary is outside init_stack")
+                offset += relative
             resolution = {"kind": "successor-typed-resource-boundary",
                           "virtual_offset": offset, "fragment_ids": fragments}
+            if symbol == "__top_init_kernel_stack":
+                resolution["compiled_relative_offset"] = relative
         elif symbol == "__initramfs_size":
             values = named_sections([".init.ramfs"])
             resolution = {"kind": "successor-computed-constant",

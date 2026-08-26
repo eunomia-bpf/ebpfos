@@ -18,6 +18,162 @@ target triple = "bpf"
 
 declare void @early_serial8250_write(ptr, ptr, i32)
 declare i64 @_copy_from_user(ptr, ptr, i64)
+declare i32 @kernel_execve(ptr, ptr, ptr)
+declare ptr @vfs_kern_mount(ptr, i32, ptr, ptr)
+declare void @set_fs_root(ptr, ptr)
+declare void @set_fs_pwd(ptr, ptr)
+declare ptr @unpack_to_rootfs(ptr, i64)
+declare void @flush_delayed_fput()
+declare void @task_work_run()
+declare i32 @init_elf_binfmt()
+declare void @pcpu_setup_first_chunk(ptr, ptr)
+declare void @sched_init()
+
+@init_fs = external global [56 x i8]
+@rootfs_fs_type = external global [64 x i8]
+@__ebpfos_successor_initramfs_data = global ptr null,
+    section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_initramfs_bytes = global i64 0,
+    section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_pcpu_alloc_info = global ptr null,
+    section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_pcpu_base = global ptr null,
+    section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_user_task_flags = global ptr null,
+    section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_user_task_flags_value = global i32 0,
+    section ".data.ebpfos.exec-adapter", align 4
+@__ebpfos_successor_preempt_count = global ptr null,
+    section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_preempt_enabled_value = global i32 0,
+    section ".data.ebpfos.exec-adapter", align 4
+@__ebpfos_successor_rootfs_name = private constant [7 x i8]
+    c"rootfs\00", align 1
+
+@__ebpfos_successor_busybox_path = private constant [13 x i8]
+    c"/bin/busybox\00", align 1
+@__ebpfos_successor_busybox_echo = private constant [5 x i8]
+    c"echo\00", align 1
+@__ebpfos_successor_busybox_word = private constant [7 x i8]
+    c"EBPFOS\00", align 1
+@__ebpfos_successor_busybox_argv = private global [4 x ptr] [
+    ptr @__ebpfos_successor_busybox_path,
+    ptr @__ebpfos_successor_busybox_echo,
+    ptr @__ebpfos_successor_busybox_word,
+    ptr null
+], section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_busybox_envp = private global [1 x ptr] [ptr null],
+    section ".data.ebpfos.exec-adapter", align 8
+
+; Instantiate the successor root through the compiled rootfs mount and
+; initramfs unpack paths.  Pathname/VFS/ELF/task/MM semantics stay in the
+; componentized Linux closure; this component only sequences its typed boot
+; inputs and launch signature.
+define dso_local i32 @__ebpfos_successor_linux_busybox_echo_launch()
+    local_unnamed_addr nounwind section ".text.ebpfos.exec-adapter" {
+entry:
+  %root_path = alloca { ptr, ptr }, align 8
+  %pcpu_info = load ptr, ptr @__ebpfos_successor_pcpu_alloc_info, align 8
+  %pcpu_base = load ptr, ptr @__ebpfos_successor_pcpu_base, align 8
+  %pcpu_info_missing = icmp eq ptr %pcpu_info, null
+  %pcpu_base_missing = icmp eq ptr %pcpu_base, null
+  %pcpu_invalid = or i1 %pcpu_info_missing, %pcpu_base_missing
+  br i1 %pcpu_invalid, label %invalid, label %pcpu_bootstrap
+
+pcpu_bootstrap:
+  call void @pcpu_setup_first_chunk(ptr nonnull %pcpu_info,
+      ptr nonnull %pcpu_base)
+  ; Restore the generic compiled scheduler root before VFS allocation.  This
+  ; is the tinyconfig source initializer (including hashed wait queues), not
+  ; a workload-specific replacement or native hook.
+  call void @sched_init()
+  ; sched_init deliberately leaves the boot idle context preempt-disabled.
+  ; This launch continues in that same compiled task instead of forking the
+  ; native kernel_init thread, so complete the equivalent generic task-context
+  ; transition using generated x86 preempt ABI state.
+  %preempt_count = load ptr, ptr @__ebpfos_successor_preempt_count, align 8
+  %preempt_count_missing = icmp eq ptr %preempt_count, null
+  br i1 %preempt_count_missing, label %invalid, label %task_context
+
+task_context:
+  %preempt_enabled = load i32,
+      ptr @__ebpfos_successor_preempt_enabled_value, align 4
+  store i32 %preempt_enabled, ptr %preempt_count, align 4
+  ; sched_init establishes the boot idle task and therefore restores its
+  ; PF_KTHREAD/PF_NO_SETAFFINITY flags.  Reapply the generated user-mode init
+  ; transition derived from task_struct DWARF and Linux's user_mode_thread
+  ; creation semantics before entering the compiled exec path.
+  %task_flags = load ptr, ptr @__ebpfos_successor_user_task_flags, align 8
+  %task_flags_missing = icmp eq ptr %task_flags, null
+  br i1 %task_flags_missing, label %invalid, label %user_task
+
+user_task:
+  %task_flags_value = load i32,
+      ptr @__ebpfos_successor_user_task_flags_value, align 4
+  store i32 %task_flags_value, ptr %task_flags, align 4
+  %root_mount = call ptr @vfs_kern_mount(
+      ptr nonnull @rootfs_fs_type, i32 0,
+      ptr nonnull @__ebpfos_successor_rootfs_name, ptr null)
+  %root_mount_value = ptrtoint ptr %root_mount to i64
+  %mount_failed = icmp uge i64 %root_mount_value, -4095
+  br i1 %mount_failed, label %mount_error, label %bind_root
+
+bind_root:
+  %root_dentry = load ptr, ptr %root_mount, align 8
+  %root_missing = icmp eq ptr %root_dentry, null
+  br i1 %root_missing, label %invalid, label %unpack
+
+unpack:
+  %root_path_mount = getelementptr inbounds { ptr, ptr }, ptr %root_path,
+      i32 0, i32 0
+  %root_path_dentry = getelementptr inbounds { ptr, ptr }, ptr %root_path,
+      i32 0, i32 1
+  store ptr %root_mount, ptr %root_path_mount, align 8
+  store ptr %root_dentry, ptr %root_path_dentry, align 8
+  call void @set_fs_root(ptr nonnull @init_fs, ptr nonnull %root_path)
+  call void @set_fs_pwd(ptr nonnull @init_fs, ptr nonnull %root_path)
+  %archive = load ptr, ptr @__ebpfos_successor_initramfs_data, align 8
+  %archive_bytes = load i64, ptr @__ebpfos_successor_initramfs_bytes, align 8
+  %archive_missing = icmp eq ptr %archive, null
+  %archive_empty = icmp eq i64 %archive_bytes, 0
+  %archive_invalid = or i1 %archive_missing, %archive_empty
+  br i1 %archive_invalid, label %invalid, label %populate
+
+populate:
+  %unpack_error = call ptr @unpack_to_rootfs(ptr nonnull %archive,
+      i64 %archive_bytes)
+  %unpack_failed = icmp ne ptr %unpack_error, null
+  br i1 %unpack_failed, label %invalid, label %finish_unpack
+
+finish_unpack:
+  ; Match upstream init_flush_fput(): initramfs writers must be fully closed
+  ; before deny_write_access() admits the same inode for exec.
+  call void @flush_delayed_fput()
+  call void @task_work_run()
+  ; Execute the canonical Kbuild .initcall1.init registration component for
+  ; the compiled ELF loader before using the compiled binary-handler list.
+  ; Both registration and load semantics stay in the tinyconfig BPF closure.
+  %elf_init_status = call i32 @init_elf_binfmt()
+  %elf_init_failed = icmp ne i32 %elf_init_status, 0
+  br i1 %elf_init_failed, label %elf_init_error, label %launch
+
+launch:
+  %status = call i32 @kernel_execve(
+      ptr nonnull @__ebpfos_successor_busybox_path,
+      ptr nonnull @__ebpfos_successor_busybox_argv,
+      ptr nonnull @__ebpfos_successor_busybox_envp)
+  ret i32 %status
+
+mount_error:
+  %mount_status = trunc i64 %root_mount_value to i32
+  ret i32 %mount_status
+
+elf_init_error:
+  ret i32 %elf_init_status
+
+invalid:
+  ret i32 -22
+}
 
 define dso_local i64 @__ebpfos_successor_linux_console_file_write(
     ptr nocapture readnone %file, ptr nocapture readonly %buffer,

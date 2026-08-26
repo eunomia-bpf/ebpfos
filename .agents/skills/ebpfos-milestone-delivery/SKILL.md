@@ -8,23 +8,27 @@ description: Deliver load-bearing eBPFOS implementation milestones through batch
 1. Select one load-bearing product milestone that removes a demonstrated
    blocker. Define success by executable behavior, not artifact counts or
    identity markers.
-2. Preserve unrelated dirty work and failed evidence. Batch the milestone's
-   dependent changes, using incremental artifacts and focused tests while
-   iterating.
+2. Preserve unrelated dirty work and failed evidence. Use incremental artifacts
+   and focused tests while iterating. Once a coherent change closes the observed
+   blocker, commit and push it immediately; keep failed experiments and
+   temporary diagnostics uncommitted.
 3. Do not add one-shot preflights, proof-only slices, evidence-only commits, or
    a full authoritative rebuild per micro-step. Keep fail-closed checks
    proportional and tied to the implementation path.
-4. When the whole batch is ready, run one clean authoritative source-to-real-
-   4-vCPU-KVM gate and preserve its raw output.
-5. Commit and push validated kernel changes first. Then commit and push the
-   parent gitlink, code, and evidence together.
+4. When the whole workload milestone is ready, run its one clean authoritative
+   source-to-real-4-vCPU-KVM gate and preserve the raw output.
+5. Change and push the kernel first only for an irreducible generic privileged
+   or root substrate. Otherwise keep the step in the parent and do not create a
+   kernel commit.
 6. Immediately continue with the next load-bearing milestone.
 
 ## eBPFOS Product Constraints
 
 - Minimize the upstream `ebpfos-linux` submodule delta. Put source/LLVM
   componentization, manifests, generated roots, admission, orchestration, and
-  workload code in the parent or generated artifacts. Linux changes must be the
+  workload code in the parent or generated artifacts, including ordinary state
+  initialization, portal ABI classification, resource caching, allocator
+  layout, and root tables. Linux changes must be the
   smallest general policy-free execution or privileged-effect substrate that
   cannot live elsewhere, with no workload/syscall/subsystem/vector/device/driver
   special case; reuse upstream interfaces/generated tables and delete obsolete

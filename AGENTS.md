@@ -38,15 +38,19 @@
   retirement.
 - Fail closed, but keep verification proportional to the risk and milestone.
   Verification supports implementation; it does not replace it.
-- For each validated milestone, commit and push kernel changes first. Then
-  commit and push the parent gitlink, code, and evidence together, and continue
-  immediately to the next load-bearing milestone.
+- Commit and push each coherent change as soon as it closes an observed
+  load-bearing blocker under focused validation; leave failed experiments and
+  temporary diagnostics uncommitted. Run the one clean authoritative KVM gate
+  only after the complete workload milestone. If a Linux change is truly
+  required, push it first; otherwise commit only the parent toolchain/artifacts.
 
 ## Product Path and Boundaries
 
 - Minimize the `ebpfos-linux` delta. Keep componentization, LLVM/source
   transformation, manifests, generated roots, admission, orchestration, and
-  workloads in this parent repository or generated artifacts. Change Linux
+  workloads in this parent repository or generated artifacts. This includes
+  ordinary state initialization, portal ABI classification, resource caches,
+  allocator layout, and root tables. Change Linux
   only for the smallest general, policy-free execution or privileged-effect
   substrate that cannot live outside it; never add workload, syscall,
   subsystem, vector, device, driver, or policy special cases. Prefer upstream
@@ -64,8 +68,7 @@
   DMA/IOMMU. Clock/tk_core and broad timekeeping do not block the first workload.
 - Different-digest replacement and exact rollback are retained as previously
   pushed regression evidence, not rerun as a blocker for every new workload.
-- After one focused-development chain and exactly one clean real 4-vCPU KVM
-  gate, push a validated kernel change first, then the parent gitlink,
-  code/evidence/rules change, and immediately continue. The terminal gate remains
-  all 34 roles and hardware roots with `unknown=0`, `native_fallback=0`, and
-  `donor_references=0`.
+- After the complete workload chain, run exactly one clean real 4-vCPU KVM
+  gate, commit its evidence under the same kernel-if-needed then parent order,
+  and immediately continue. The terminal gate remains all 34 roles and hardware
+  roots with `unknown=0`, `native_fallback=0`, and `donor_references=0`.
