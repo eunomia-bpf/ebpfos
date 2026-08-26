@@ -136,7 +136,11 @@ int main(void)
     ctx.percpu_instance_start = 0xd000; ctx.percpu_bytes = 8;
     ctx.percpu_delta = 0x7000;
     if (load(&ctx, 0x4000, 0, &cached_value, 8) ||
-        ctx.load_resource_cache[data_resource_cache_slot(0x4000)] != 2 ||
+        ctx.load_resource_cache[data_resource_cache_slot(0x4000)] != 2)
+        return 26;
+    ctx.load_resource_cache[data_resource_cache_slot(0x4040)] = (u64)-1;
+    if (bpf_load(&ctx, 0x4040, 0, &cached_value, 8) ||
+        ctx.load_resource_cache[data_resource_cache_slot(0x4040)] != 2 ||
         load(&ctx, 0xd000, 0, &cached_value, 8) || cached_value != 77 ||
         ctx.load_resource_cache[data_resource_cache_slot(0xd000)] != 4)
         return 26;
@@ -150,6 +154,11 @@ int main(void)
     if (store(&ctx, 0xd000, 0, 77, 8) != BAD_MEMORY) return 29;
     resources[4].rights = RIGHT_R | RIGHT_W;
     percpu_value = 77;
+    if (store(&ctx, 0x4000, 0, 0, 8)) return 30;
+    ctx.store_resource_cache[data_resource_cache_slot(0x4040)] = (u64)-1;
+    if (bpf_store(&ctx, 0x4040, 0, 0, 8) ||
+        ctx.store_resource_cache[data_resource_cache_slot(0x4040)] != 2)
+        return 31;
     for (u32 clear_index = 0; clear_index != 4096; ++clear_index)
         stack[0x1000 + clear_index] = 0xa5;
     irq_regs[1] = 0x4700; irq_regs[2] = 0; irq_regs[3] = 4096;

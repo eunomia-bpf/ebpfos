@@ -1048,6 +1048,13 @@ static __attribute__((always_inline)) inline int bpf_load(
     resource_index = ctx->load_resource_cache[cache_slot];
     source = data_resource_cache_hit(ctx, address, bytes, RIGHT_R,
                                      resource_index);
+    if (!source && resource_index != ctx->last_load_resource_index) {{
+        resource_index = ctx->last_load_resource_index;
+        source = data_resource_cache_hit(ctx, address, bytes, RIGHT_R,
+                                         resource_index);
+        if (source)
+            ctx->load_resource_cache[cache_slot] = resource_index;
+    }}
     if (!source)
         return load(ctx, base, offset, value, bytes);
     if (read_scalar(source, bytes, value)) return BAD_MEMORY;
@@ -1113,6 +1120,13 @@ static __attribute__((always_inline)) inline int bpf_store(
     resource_index = ctx->store_resource_cache[cache_slot];
     destination = data_resource_cache_hit(ctx, address, bytes, RIGHT_W,
                                           resource_index);
+    if (!destination && resource_index != ctx->last_store_resource_index) {{
+        resource_index = ctx->last_store_resource_index;
+        destination = data_resource_cache_hit(ctx, address, bytes, RIGHT_W,
+                                              resource_index);
+        if (destination)
+            ctx->store_resource_cache[cache_slot] = resource_index;
+    }}
     if (!destination)
         return store(ctx, base, offset, value, bytes);
     ctx->last_store_resource_index = resource_index;
