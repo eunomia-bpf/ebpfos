@@ -28,6 +28,7 @@ import whole_image_pages
 
 
 FORMAT_VERSION = 1
+MEMSET_COMPONENT = "__ebpfos_component_llvm_memset_p0_i64"
 RIGHT_READ = 1
 RIGHT_WRITE = 2
 RIGHT_EXECUTE = 4
@@ -425,7 +426,8 @@ def observed_opcodes(profile: Mapping[str, Any]) -> set[int]:
 def interpreter_source(opcodes: set[int], stack_bytes: int,
                        max_call_depth: int, max_steps: int,
                        interrupt_enable_portal: int,
-                       interrupt_enable_identity_low: int) -> str:
+                       interrupt_enable_identity_low: int,
+                       memset_accelerator_identity_low: int = 0) -> str:
     if stack_bytes < 512 or stack_bytes & 7:
         fail("successor executor stack frame size is invalid")
     if not 1 <= max_call_depth <= 64 or max_steps < 1:
@@ -550,6 +552,8 @@ struct ebpfos_successor_resource {{
     u32 rights;
     u32 kind;
 }};
+#define MEMSET_ACCELERATOR_IDENTITY_LOW \
+    0x{memset_accelerator_identity_low:016x}ULL
 
 struct ebpfos_successor_portal {{
     u64 target;
@@ -758,6 +762,8 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
                struct ebpfos_successor_invocation *out, u32 nested,
                struct ebpfos_successor_machine *machine);
 extern u64 __ebpfos_successor_component_probe_fuel;
+extern u64 __ebpfos_successor_memset_component;
+extern u64 __ebpfos_successor_memset_component_identity_low;
 
 static u16 get16(const u8 *p) {{ return (u16)p[0] | (u16)p[1] << 8; }}
 static u32 get32(const u8 *p) {{
@@ -862,6 +868,25 @@ static u8 *resolve_cached(struct ebpfos_successor_context *ctx,
     }}
     return resolve_with_index(ctx, address, bytes, rights, kind,
                               resource_index);
+}}
+
+static int accelerate_memset(struct ebpfos_successor_context *ctx,
+                             u64 address, u8 value, u64 bytes)
+{{
+    u64 resource_index = ctx->last_store_resource_index;
+    u8 *destination;
+    if (!bytes) return 1;
+    destination = resolve_cached(ctx, address, bytes, RIGHT_W, RESOURCE_ANY,
+                                 &resource_index);
+    if (!destination) return 0;
+    ctx->last_store_resource_index = resource_index;
+    /* This is a policy-free JIT emit for the exact admitted canonical memset
+     * component.  Full-range authority is checked before the machine effect;
+     * calls spanning resource boundaries fall back to canonical BPF. */
+    __asm__ __volatile__("rep stosb"
+                         : "+D"(destination), "+c"(bytes)
+                         : "a"(value) : "memory");
+    return 1;
 }}
 
 static int percpu_lddw(struct ebpfos_successor_context *ctx, u64 template,
@@ -1371,6 +1396,7 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
 static int call_instruction(struct ebpfos_successor_context *ctx, u64 r[11],
                             u64 *pc, u8 source, int immediate)
 {{
+    u64 target;
     int status;
     if (source == 15) {{
         if (immediate < 0) return BAD_PORTAL;
@@ -1379,7 +1405,16 @@ static int call_instruction(struct ebpfos_successor_context *ctx, u64 r[11],
         return status;
     }}
     if (source != 1) return BAD_CALL;
-    return enter(ctx, r, pc, *pc + 8 + (s64)immediate * 8);
+    target = *pc + 8 + (s64)immediate * 8;
+    if (target == __ebpfos_successor_memset_component &&
+        __ebpfos_successor_memset_component_identity_low ==
+            MEMSET_ACCELERATOR_IDENTITY_LOW &&
+        accelerate_memset(ctx, r[1], (u8)r[2], r[3])) {{
+        r[0] = 0;
+        *pc += 8;
+        return OK;
+    }}
+    return enter(ctx, r, pc, target);
 }}
 
 static int successor_enable_interrupts(struct ebpfos_successor_context *ctx)
@@ -1545,6 +1580,10 @@ __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_store_bytes;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_store_or_mask;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_memset_component;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_memset_component_identity_low;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_transaction_state_pointer;
 __attribute__((section(".data.successor.executor"), used))
@@ -2445,6 +2484,31 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     image, image_sha = authenticated_input(
         image_dir, "successor-load-image.manifest.json",
         "ebpfos-target-successor-load-image")
+    symbol_path = image_dir / "load-symbols.ndjson"
+    symbol_artifact = image.get("artifacts", {}).get(symbol_path.name)
+    if (not isinstance(symbol_artifact, Mapping) or
+            symbol_artifact.get("sha256") !=
+            source_component.sha256_file(symbol_path) or
+            not isinstance(symbol_artifact.get("records"), int)):
+        fail("executor load-symbol identity differs")
+    image_symbols = target_component_graph.load_records(
+        symbol_path, symbol_artifact["records"])
+    memset_symbols = [
+        value for value in image_symbols
+        if value.get("name") == MEMSET_COMPONENT and
+        value.get("arena") == "successor-code" and
+        value.get("symbol_type") == whole_image.STT_FUNC and
+        isinstance(value.get("bytes"), int) and value["bytes"] > 0 and
+        value.get("donor_resource") is False]
+    if len(memset_symbols) != 1:
+        fail("canonical memset accelerator target is not unique")
+    memset_symbol = memset_symbols[0]
+    memset_accelerator_identity = source_component.stable_id(
+        "successor-canonical-memset-accelerator-v1", image_sha,
+        memset_symbol["id"], memset_symbol["arena_offset"],
+        memset_symbol["bytes"])
+    memset_accelerator_identity_low = int(
+        memset_accelerator_identity.removeprefix("sha256:")[:16], 16)
     portals, portal_sha = authenticated_input(
         portal_dir, "portal-closure.manifest.json",
         "ebpfos-target-successor-portal-closure")
@@ -2509,7 +2573,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     source_text = interpreter_source(
         opcodes, args.successor_stack_frame_bytes,
         args.max_call_depth, args.max_steps, interrupt_enable["index"],
-        interrupt_enable_identity_low)
+        interrupt_enable_identity_low, memset_accelerator_identity_low)
     families, target_ids = semantic_families(semantics_path, extension_paths)
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-successor-executor-", dir=output.parent))
@@ -2580,6 +2644,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "call_bound": "successor-owned-fixed-call-frame-array",
             "indirect_control": "successor-executable-resource-check",
             "native_portals": "authenticated-index-and-executable-resource-check",
+            "canonical_memset_accelerator_identity":
+                memset_accelerator_identity,
+            "canonical_memset_component_identity": memset_symbol["id"],
             "portal_abi": "generated-descriptor-profile-fail-closed-dispatch",
             "root_entries": sorted(expected_symbols),
             "policy_surface": 0,
@@ -2623,6 +2690,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "interrupt_enable_portal": interrupt_enable["index"],
                 "interrupt_enable_descriptor_identity":
                     interrupt_enable["descriptor_identities"][0],
+                "canonical_memset_accelerator_identity":
+                    memset_accelerator_identity,
+                "canonical_memset_component_identity": memset_symbol["id"],
             },
             "counts": {
                 "observed_opcodes": len(opcodes),
@@ -2655,6 +2725,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         PORTAL_ABI_USER_ACCESS_DISABLE)),
                 "user_copy_string_portals": portal_abis.count(
                     PORTAL_ABI_USER_COPY_STRING),
+                "canonical_memory_accelerators": 1,
                 "unknown": 0, "native_fallback": 0,
             },
             "artifacts": artifacts,
@@ -2665,6 +2736,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "native_instruction_semantic_closure_complete": True,
             "dynamic_portal_abi_fail_closed": True,
             "interrupt_enable_koperation_bound": True,
+            "canonical_memset_accelerator_hash_bound": True,
             "relocation_application_required": True,
             "root_publication_required": True,
             "publication_ready": False,

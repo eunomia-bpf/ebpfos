@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import struct
 import subprocess
 import sys
@@ -37,6 +38,7 @@ def main() -> int:
             manifest.get("all_idt_vectors_owned") is not True or
             manifest.get("successor_page_tables_instantiated") is not True or
             manifest.get("successor_cr3_materialized") is not True or
+            manifest.get("canonical_memset_accelerator_hash_bound") is not True or
             manifest.get("compiled_boot_task_mm_state_materialized") is not True or
             manifest.get("compiled_boot_mm_bound_to_successor_cr3") is not True or
             manifest.get("per_cpu_current_task_bound_to_successor_state") is not True or
@@ -177,6 +179,28 @@ def main() -> int:
         if value.get("target_symbol") in expected_idle_names
     ]
     base = manifest["inputs"]["virtual_base"]
+    memset_component = runtime_symbol_by_name.get(
+        "__ebpfos_component_llvm_memset_p0_i64")
+    memset_identity = authoritative_entries.get(
+        "canonical_memset_accelerator_identity")
+    if (manifest["counts"].get("canonical_memory_accelerators") != 1 or
+            memset_component is None or
+            memset_component.get("implementation") != "canonical-bpf" or
+            authoritative_entries.get("canonical_memset_accelerator") !=
+            memset_component.get("virtual_address") or
+            not isinstance(memset_identity, str) or
+            re.fullmatch(r"sha256:[0-9a-f]{64}", memset_identity) is None or
+            struct.unpack_from(
+                "<Q", authoritative,
+                authoritative_entries["canonical_memset_accelerator_pointer"] -
+                base)[0] != memset_component["virtual_address"] or
+            struct.unpack_from(
+                "<Q", authoritative,
+                authoritative_entries[
+                    "canonical_memset_accelerator_identity_pointer"] -
+                base)[0] != int(
+                    memset_identity.removeprefix("sha256:")[:16], 16)):
+        raise ValueError("successor canonical memset accelerator differs")
     if (component_probe != manifest["inputs"].get("component_probe_lineage") or
             component_probe.get("source_symbol") != "cpu_startup_entry" or
             component_probe.get("provider_kind") !=

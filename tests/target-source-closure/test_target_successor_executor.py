@@ -20,7 +20,8 @@ import target_koperation_closure as KOPERATIONS  # noqa: E402
 def executable_harness() -> None:
     opcodes = {0x00, 0x07, 0x18, 0x79, 0x7B, 0x85, 0x95, 0xB7, 0xBF}
     source = EXECUTOR.interpreter_source(
-        opcodes, 2048, 16, 100000, 0, 0x123456789abcdef0)
+        opcodes, 2048, 16, 100000, 0, 0x123456789abcdef0,
+        0xaabbccddeeff0011)
     tag = int(VERIFIER.RUNTIME_AUTHORITY_PROFILE.removeprefix("sha256:")[:16], 16)
     harness = source + f"""
 static u64 native_add(u64 a, u64 b, u64 c, u64 d, u64 e)
@@ -78,6 +79,8 @@ int main(void)
         .arguments = {{0}}, .value = 0}};
     struct ebpfos_successor_native_frame frame = {{0}};
     u64 irq_regs[11] = {{0}};
+    u64 accelerated_regs[11] = {{0}};
+    u64 accelerated_pc;
     u64 *irq_frame = (u64 *)(unsigned long)(stack + 0x700);
     u64 native = (u64)(unsigned long)&native_add;
     resources[0] = (struct ebpfos_successor_resource){{
@@ -122,6 +125,25 @@ int main(void)
     ctx.percpu_template_start = 0x6000;
     ctx.percpu_instance_start = 0xd000; ctx.percpu_bytes = 8;
     ctx.percpu_delta = 0x7000;
+    __ebpfos_successor_memset_component = 0x1100;
+    __ebpfos_successor_memset_component_identity_low =
+        MEMSET_ACCELERATOR_IDENTITY_LOW;
+    accelerated_regs[1] = 0x4500;
+    accelerated_regs[2] = 0x5a;
+    accelerated_regs[3] = 17;
+    accelerated_pc = 0x1000;
+    if (call_instruction(&ctx, accelerated_regs, &accelerated_pc, 1, 31) ||
+        accelerated_pc != 0x1008) return 15;
+    for (u32 accelerated_index = 0; accelerated_index != 17;
+         ++accelerated_index)
+        if (stack[0x500 + accelerated_index] != 0x5a) return 16;
+    __ebpfos_successor_memset_component_identity_low ^= 1;
+    accelerated_pc = 0x1000;
+    if (call_instruction(&ctx, accelerated_regs, &accelerated_pc, 1, 31) ||
+        accelerated_pc != 0x1100) return 17;
+    ctx.depth = 0;
+    __ebpfos_successor_memset_component_identity_low =
+        MEMSET_ACCELERATOR_IDENTITY_LOW;
     ctx.fuel = 1000;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) ||
         invocation.value != 12) return 1;
@@ -276,6 +298,8 @@ def main() -> int:
     assert "struct ebpfos_successor_machine" in source
     assert "machine->valid = 1" in source
     assert "__ebpfos_successor_component_probe_fuel" in source
+    assert "accelerate_memset(ctx, r[1], (u8)r[2], r[3])" in source
+    assert "MEMSET_ACCELERATOR_IDENTITY_LOW" in source
     load_start = source.index("static int load(")
     load_probe = source.index("if (ctx->fuel <=", load_start)
     assert source.index(
