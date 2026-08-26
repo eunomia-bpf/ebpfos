@@ -274,6 +274,16 @@ def main() -> int:
     assert "struct ebpfos_successor_machine" in source
     assert "machine->valid = 1" in source
     assert "__ebpfos_successor_component_probe_fuel" in source
+    load_start = source.index("static int load(")
+    load_probe = source.index("if (ctx->fuel <=", load_start)
+    assert source.index(
+        "ctx->last_load_resource_index = resource_index;", load_start
+    ) < load_probe
+    store_start = source.index("static int store(")
+    store_probe = source.index("if (ctx->fuel <=", store_start)
+    assert source.index(
+        "ctx->last_store_resource_index = resource_index;", store_start
+    ) < store_probe
     assert "__ebpfos_successor_component_probe_portal" in source
     assert "__ebpfos_successor_component_probe_idle_portal" in source
     assert "ctx->portal_invocations != 2" in source

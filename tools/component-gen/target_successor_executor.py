@@ -931,6 +931,10 @@ static int load(struct ebpfos_successor_context *ctx, u64 base, short offset,
         return BAD_MEMORY;
     }}
     if (read_scalar(source, bytes, value)) return BAD_MEMORY;
+    /* This index is executor cache state, not diagnostic provenance.  Keep it
+     * hot for the runtime path even when successful-access diagnostics are
+     * disabled outside the bounded component probe. */
+    ctx->last_load_resource_index = resource_index;
     /* Successful-access provenance is consumed by the bounded component
      * probe.  Runtime failures already publish fault_pc/address/bytes, so do
      * not turn every admitted OS-state access into a diagnostic state write. */
@@ -959,6 +963,8 @@ static int store(struct ebpfos_successor_context *ctx, u64 base, short offset,
         ctx->fault_bytes = bytes;
         return BAD_MEMORY;
     }}
+    /* As with loads, resource selection is live executor cache state. */
+    ctx->last_store_resource_index = resource_index;
     if (ctx->fuel <= __ebpfos_successor_component_probe_fuel) {{
         if (read_scalar(destination, bytes, &before) ||
             write_scalar(destination, bytes, value) ||
