@@ -33,6 +33,37 @@ RIGHT_EXECUTE = 4
 PORTAL_ABI_DIRECT = 0
 PORTAL_ABI_DYNAMIC_GS_LOAD64 = 1
 PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE = 2
+PORTAL_ABI_STACK_POINTER_READ = 3
+PORTAL_ABI_STACK_POINTER_WRITE = 4
+PORTAL_ABI_STACK_CALL = 5
+PORTAL_ABI_IRQ_STACK_CALL = 6
+
+IRQ_STACK_CALL_TEMPLATE = (
+    "movq\\09%rsp, ($3)\\09\\09\\09\\09\\0A"
+    "movq\\09$3, %rsp\\09\\09\\09\\09\\0A"
+    "call irq_enter_rcu\\09\\09\\09\\09\\0A"
+    "movq\\09$4, %rdi\\09\\09\\09\\09\\0A"
+    "1: call ${2:c}\\09\\09\\09\\09\\0A"
+    ".pushsection .discard.annotate_insn, \\22M\\22, @progbits, 8; "
+    ".long 1b - ., 8; .popsection\\09\\09\\09\\0A"
+    "call irq_exit_rcu\\09\\09\\09\\09\\0A"
+    "popq\\09%rsp\\09\\09\\09\\09\\09\\0A")
+IRQ_STACK_CALL_CONSTRAINTS = (
+    "={r11},={rsp},i,{r11},r,{r11},{rsp},~{cc},~{rax},~{rcx},~{rdx},"
+    "~{rsi},~{rdi},~{r8},~{r9},~{r10},~{memory},~{dirflag},~{fpsr},"
+    "~{flags}")
+IRQ_STACK_CALL_ARGUMENTS = [
+    {"llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+     "value_kind": "dynamic"},
+    {"llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+     "value_kind": "dynamic"},
+    {"llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+     "value_kind": "dynamic"},
+    {"llvm_prefix": "ptr", "type": "ptr", "value": "dynamic",
+     "value_kind": "dynamic"},
+    {"llvm_prefix": "i64", "type": "i64", "value": "dynamic",
+     "value_kind": "dynamic"},
+]
 
 
 class ExecutorError(ValueError):
@@ -72,6 +103,22 @@ def portal_abi(portal: Mapping[str, Any]) -> int:
         return PORTAL_ABI_DIRECT
     if not isinstance(descriptor, Mapping):
         fail("portal semantic descriptor is malformed")
+    if (descriptor.get("abi") == "direct" and
+            descriptor.get("operation") == "read" and
+            descriptor.get("register") == "rsp" and
+            descriptor.get("value_type") == "i64" and
+            descriptor.get("arguments") is None and
+            descriptor.get("constraints") is None and
+            descriptor.get("template") is None):
+        return PORTAL_ABI_STACK_POINTER_READ
+    if (descriptor.get("abi") == "direct" and
+            descriptor.get("operation") == "write" and
+            descriptor.get("register") == "rsp" and
+            descriptor.get("value_type") == "i64" and
+            descriptor.get("arguments") is None and
+            descriptor.get("constraints") is None and
+            descriptor.get("template") is None):
+        return PORTAL_ABI_STACK_POINTER_WRITE
     arguments = descriptor.get("arguments")
     constraints = descriptor.get("constraints")
     if (arguments is None and constraints is None and
@@ -85,6 +132,22 @@ def portal_abi(portal: Mapping[str, Any]) -> int:
         constraints)
     if len(consuming) != len(arguments):
         fail("portal semantic descriptor constraint arity differs")
+    if (descriptor.get("abi") == "typed-frame" and
+            descriptor.get("signature") ==
+            "sret:{ ptr, i64 }(ptr,ptr,ptr,ptr,i64)" and
+            descriptor.get("template") == IRQ_STACK_CALL_TEMPLATE and
+            constraints == IRQ_STACK_CALL_CONSTRAINTS and
+            arguments == IRQ_STACK_CALL_ARGUMENTS):
+        return PORTAL_ABI_IRQ_STACK_CALL
+    if (descriptor.get("abi") == "direct" and
+            descriptor.get("signature") == "i64(i64)" and
+            descriptor.get("template") == "call preempt_schedule_thunk" and
+            constraints == "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}" and
+            arguments == [{
+                "llvm_prefix": "i64", "type": "i64", "value": "dynamic",
+                "value_kind": "dynamic",
+            }]):
+        return PORTAL_ABI_STACK_CALL
     if (descriptor.get("abi") == "direct" and
             descriptor.get("signature") == "i64(ptr)" and
             ((descriptor.get("template") == "movq %gs:${1:a}, $0" and
@@ -95,10 +158,13 @@ def portal_abi(portal: Mapping[str, Any]) -> int:
               }]) or
              (descriptor.get("template") == "movq %gs:$1, $0" and
               constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
-              arguments == [{
-                "llvm_prefix": "ptr elementtype(i64)", "type": "ptr",
-                "value": "dynamic", "value_kind": "dynamic",
-              }]))):
+              arguments in ([{
+                  "llvm_prefix": "ptr elementtype(i64)", "type": "ptr",
+                  "value": "dynamic", "value_kind": "dynamic",
+              }], [{
+                  "llvm_prefix": "ptr elementtype(ptr)", "type": "ptr",
+                  "value": "dynamic", "value_kind": "dynamic",
+              }])))):
         return PORTAL_ABI_DYNAMIC_GS_LOAD64
     dynamic_immediate = any(
         argument.get("value_kind") == "dynamic" and constraint == "i"
@@ -216,15 +282,21 @@ enum {{ RIGHT_R = {RIGHT_READ}, RIGHT_W = {RIGHT_WRITE}, RIGHT_X = {RIGHT_EXECUT
 enum {{ RESOURCE_ANY = 0, RESOURCE_BPF_CODE = 1, RESOURCE_NATIVE_CODE = 2,
         RESOURCE_DATA = 3, RESOURCE_STACK = 4, RESOURCE_PORTAL_TABLE = 5,
         RESOURCE_CONTEXT = 6, RESOURCE_PAGE_TABLE = 7,
-        RESOURCE_ALLOCATOR_STATE = 8, RESOURCE_FREE_PAGE = 9 }};
+        RESOURCE_ALLOCATOR_STATE = 8, RESOURCE_FREE_PAGE = 9,
+        RESOURCE_ROOT_GRAPH = 10 }};
 enum {{ OK = 0, FINISHED = 1, BAD_ARGUMENT = -1, BAD_EXEC = -2,
         BAD_MEMORY = -3, BAD_OPCODE = -4, BAD_CALL = -5,
-        BAD_PORTAL = -6, BAD_DIVIDE = -7, OUT_OF_FUEL = -8 }};
+        BAD_PORTAL = -6, BAD_DIVIDE = -7, OUT_OF_FUEL = -8,
+        NOT_PORTAL = -9 }};
 enum {{ PORTAL_BPF_TO_NATIVE = 1, PORTAL_NATIVE_TO_BPF = 2 }};
 enum {{ PORTAL_ABI_DIRECT = {PORTAL_ABI_DIRECT},
         PORTAL_ABI_DYNAMIC_GS_LOAD64 = {PORTAL_ABI_DYNAMIC_GS_LOAD64},
         PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE =
-            {PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE} }};
+            {PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE},
+        PORTAL_ABI_STACK_POINTER_READ = {PORTAL_ABI_STACK_POINTER_READ},
+        PORTAL_ABI_STACK_POINTER_WRITE = {PORTAL_ABI_STACK_POINTER_WRITE},
+        PORTAL_ABI_STACK_CALL = {PORTAL_ABI_STACK_CALL},
+        PORTAL_ABI_IRQ_STACK_CALL = {PORTAL_ABI_IRQ_STACK_CALL} }};
 enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
         MAX_EXECUTOR_STEPS = {max_steps},
         PERCPU_LDDW_SRC = {target_successor_verifier.PERCPU_LDDW_SRC_REG} }};
@@ -241,6 +313,8 @@ struct ebpfos_successor_resource {{
 struct ebpfos_successor_portal {{
     u64 target;
     u64 descriptor_identity_low;
+    u64 semantic_target0;
+    u64 semantic_target1;
     u32 index;
     u32 direction;
     u32 abi;
@@ -256,6 +330,15 @@ struct ebpfos_successor_call_frame {{
     u64 r10;
 }};
 
+struct ebpfos_successor_machine {{
+    u64 registers[11];
+    u64 pc;
+    u32 base_depth;
+    u32 saved_depth;
+    u32 valid;
+    u32 reserved;
+}};
+
 struct ebpfos_successor_context {{
     struct ebpfos_successor_resource *resources;
     struct ebpfos_successor_portal *portals;
@@ -266,8 +349,8 @@ struct ebpfos_successor_context {{
     u64 stack_virtual_start;
     u64 stack_bytes;
     u64 fuel;
-    u32 depth;
-    u32 active;
+    volatile u32 depth;
+    volatile u32 active;
     u64 percpu_template_start;
     u64 percpu_instance_start;
     u64 percpu_bytes;
@@ -290,6 +373,10 @@ struct ebpfos_successor_context {{
     u64 last_store_before;
     u64 last_store_after;
     u64 last_store_bytes;
+    u64 fault_pc;
+    u64 fault_address;
+    u64 fault_bytes;
+    u64 native_entry_portal;
     struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
 }};
 
@@ -311,9 +398,48 @@ struct ebpfos_successor_verifier_job {{
     u64 percpu_bytes;
 }};
 
+enum {{ TRANSACTION_EMPTY = 0, TRANSACTION_SOURCE = 1,
+        TRANSACTION_REPLACEMENT = 2, TRANSACTION_ROLLED_BACK = 3,
+        TRANSACTION_COMPLETE = 4 }};
+enum {{ TRANSACTION_MAGIC = 0x454250464f535458ULL,
+        TRANSACTION_VERSION = 1 }};
+
+/* This typed state is placed in the successor-owned root-graph arena.  The
+ * source/replacement bindings are compiler-generated inputs; this executor
+ * only provides the bounded all-CPU publication mechanism. */
+struct ebpfos_successor_transaction_state {{
+    volatile u64 magic;
+    volatile u64 version;
+    volatile u64 phase;
+    volatile u64 epoch;
+    volatile u64 target;
+    volatile u64 source_target;
+    volatile u64 replacement_target;
+    volatile u64 source_digest[4];
+    volatile u64 replacement_digest[4];
+    volatile u64 saved_target;
+    volatile u64 saved_digest[4];
+    volatile u64 abstract_state;
+    volatile u64 saved_abstract_state;
+    volatile u64 acknowledged_epoch[4];
+    volatile u64 source_calls[4];
+    volatile u64 replacement_calls[4];
+    volatile u64 commits;
+    volatile u64 rollbacks;
+    volatile u64 exact_rollback;
+    volatile u64 failure;
+}};
+
+static int run(struct ebpfos_successor_context *ctx, u64 entry,
+               struct ebpfos_successor_invocation *out, u32 nested,
+               struct ebpfos_successor_machine *machine);
+
 static u16 get16(const u8 *p) {{ return (u16)p[0] | (u16)p[1] << 8; }}
 static u32 get32(const u8 *p) {{
     return (u32)p[0] | (u32)p[1] << 8 | (u32)p[2] << 16 | (u32)p[3] << 24;
+}}
+static u64 get64(const u8 *p) {{
+    return (u64)get32(p) | (u64)get32(p + 4) << 32;
 }}
 static u64 branch(u64 pc, short off) {{ return pc + 8 + (s64)off * 8; }}
 static u16 swap16(u16 x) {{ return (u16)((x << 8) | (x >> 8)); }}
@@ -402,7 +528,11 @@ static int load(struct ebpfos_successor_context *ctx, u64 base, short offset,
         ((s64)offset >= 0 && address < base)) return BAD_MEMORY;
     source = resolve_with_index(ctx, address, bytes, RIGHT_R, RESOURCE_ANY,
                                 &resource_index);
-    if (!source) return BAD_MEMORY;
+    if (!source) {{
+        ctx->fault_address = address;
+        ctx->fault_bytes = bytes;
+        return BAD_MEMORY;
+    }}
     *value = 0;
     for (i = 0; i != bytes; ++i) *value |= (u64)source[i] << (8 * i);
     ++ctx->data_loads;
@@ -423,7 +553,11 @@ static int store(struct ebpfos_successor_context *ctx, u64 base, short offset,
         ((s64)offset >= 0 && address < base)) return BAD_MEMORY;
     destination = resolve_with_index(ctx, address, bytes, RIGHT_W,
                                      RESOURCE_ANY, &resource_index);
-    if (!destination) return BAD_MEMORY;
+    if (!destination) {{
+        ctx->fault_address = address;
+        ctx->fault_bytes = bytes;
+        return BAD_MEMORY;
+    }}
     for (i = 0; i != bytes; ++i)
         before |= (u64)destination[i] << (8 * i);
     for (i = 0; i != bytes; ++i) destination[i] = (u8)(value >> (8 * i));
@@ -492,33 +626,39 @@ static int leave(struct ebpfos_successor_context *ctx, u64 r[11], u64 *pc,
 
 typedef u64 (*native_portal_fn)(u64, u64, u64, u64, u64);
 
-__attribute__((section(".text.successor.executor"), used))
-static u64 successor_koperation_dynamic_gs_load64(u64 template_address)
-{{
-    u64 value;
-    __asm__("movq %%gs:(%1), %0"
-            : "=r"(value) : "r"(template_address));
-    return value;
-}}
-
 static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
                          u32 index)
 {{
     struct ebpfos_successor_portal *portal;
+    struct ebpfos_successor_invocation nested_invocation = {{{{0}}, 0}};
+    struct ebpfos_successor_portal *nested_portal;
     native_portal_fn invoke;
-    u64 offset, template_address;
+    u8 *encoding, *percpu_source;
+    u64 offset, template_address, target, stack_pointer;
+    u64 callback, irq_stack, pt_regs, duplicate_irq_stack, saved_stack;
+    s64 relative;
+    u32 nested_index;
+    int status;
     if (index >= ctx->portal_count) return BAD_PORTAL;
     portal = &ctx->portals[index];
     if (portal->index != index || portal->direction != PORTAL_BPF_TO_NATIVE ||
         portal->reserved || native_executable(ctx, portal->target))
         return BAD_PORTAL;
     if (portal->abi == PORTAL_ABI_DIRECT) {{
+        if (portal->semantic_target0 || portal->semantic_target1)
+            return BAD_PORTAL;
         invoke = (native_portal_fn)(unsigned long)portal->target;
+        /* A native KOperation may synchronously or asynchronously enter the
+         * universal root.  Publish the interpreter state before the leaf and
+         * invalidate compiler-cached state after it returns. */
+        __asm__ __volatile__("" ::: "memory");
         r[0] = invoke(r[1], r[2], r[3], r[4], r[5]);
+        __asm__ __volatile__("" ::: "memory");
     }} else if (portal->abi == PORTAL_ABI_DYNAMIC_GS_LOAD64) {{
+        if (portal->semantic_target0 || portal->semantic_target1)
+            return BAD_PORTAL;
         if (ctx->percpu_bytes < 8 || r[1] < ctx->percpu_instance_start ||
-            r[1] - ctx->percpu_instance_start > ctx->percpu_bytes - 8 ||
-            !resolve(ctx, r[1], 8, RIGHT_R, RESOURCE_ANY))
+            r[1] - ctx->percpu_instance_start > ctx->percpu_bytes - 8)
             return BAD_MEMORY;
         offset = r[1] - ctx->percpu_instance_start;
         template_address = ctx->percpu_template_start + offset;
@@ -526,7 +666,128 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
             template_address + ctx->percpu_delta < template_address ||
             template_address + ctx->percpu_delta != r[1])
             return BAD_MEMORY;
-        r[0] = successor_koperation_dynamic_gs_load64(template_address);
+        percpu_source = resolve(ctx, r[1], 8, RIGHT_R, RESOURCE_ANY);
+        if (!percpu_source) return BAD_MEMORY;
+        r[0] = get64(percpu_source);
+    }} else if (portal->abi == PORTAL_ABI_STACK_POINTER_READ) {{
+        if (portal->semantic_target0 || portal->semantic_target1)
+            return BAD_PORTAL;
+        r[0] = r[10];
+    }} else if (portal->abi == PORTAL_ABI_STACK_POINTER_WRITE) {{
+        if (portal->semantic_target0 || portal->semantic_target1)
+            return BAD_PORTAL;
+        if (ctx->stack_virtual_start + ctx->stack_bytes <
+                ctx->stack_virtual_start ||
+            r[1] < ctx->stack_virtual_start ||
+            r[1] > ctx->stack_virtual_start + ctx->stack_bytes ||
+            (r[1] & 7))
+            return BAD_MEMORY;
+        r[10] = r[1];
+        r[0] = 0;
+    }} else if (portal->abi == PORTAL_ABI_STACK_CALL) {{
+        if (portal->semantic_target0 || portal->semantic_target1)
+            return BAD_PORTAL;
+        /* The verified KOperation's native encoding changes hardware RSP.
+         * Decode its one bound call target, then execute that canonical BPF
+         * component on the successor's logical stack instead. */
+        encoding = resolve(ctx, portal->target, 12, RIGHT_R | RIGHT_X,
+                           RESOURCE_NATIVE_CODE);
+        if (!encoding || encoding[0] != 0x48 || encoding[1] != 0x89 ||
+            encoding[2] != 0xfc || encoding[3] != 0xe8 ||
+            encoding[8] != 0x48 || encoding[9] != 0x89 ||
+            encoding[10] != 0xe0 || encoding[11] != 0xc3)
+            return BAD_PORTAL;
+        relative = (s64)(int)get32(encoding + 4);
+        target = portal->target + 8;
+        if ((relative < 0 && (u64)(-relative) > target) ||
+            (relative >= 0 && target + (u64)relative < target))
+            return BAD_PORTAL;
+        target += relative;
+        encoding = resolve(ctx, target, 37, RIGHT_R | RIGHT_X,
+                           RESOURCE_NATIVE_CODE);
+        if (!encoding ||
+            encoding[0] != 0x55 || encoding[1] != 0x48 ||
+            encoding[2] != 0x89 || encoding[3] != 0xe5 ||
+            encoding[4] != 0x57 || encoding[5] != 0x56 ||
+            encoding[6] != 0x52 || encoding[7] != 0x51 ||
+            encoding[8] != 0x50 || encoding[9] != 0x41 ||
+            encoding[10] != 0x50 || encoding[11] != 0x41 ||
+            encoding[12] != 0x51 || encoding[13] != 0x41 ||
+            encoding[14] != 0x52 || encoding[15] != 0x41 ||
+            encoding[16] != 0x53 || encoding[17] != 0xe8 ||
+            encoding[22] != 0x41 || encoding[23] != 0x5b ||
+            encoding[24] != 0x41 || encoding[25] != 0x5a ||
+            encoding[26] != 0x41 || encoding[27] != 0x59 ||
+            encoding[28] != 0x41 || encoding[29] != 0x58 ||
+            encoding[30] != 0x58 || encoding[31] != 0x59 ||
+            encoding[32] != 0x5a || encoding[33] != 0x5e ||
+            encoding[34] != 0x5f || encoding[35] != 0x5d ||
+            encoding[36] != 0xc3)
+            return BAD_PORTAL;
+        relative = (s64)(int)get32(encoding + 18);
+        if ((relative < 0 && (u64)(-relative) > target + 22) ||
+            (relative >= 0 && target + 22 + (u64)relative < target + 22))
+            return BAD_PORTAL;
+        target += 22 + relative;
+        encoding = resolve(ctx, target, 7, RIGHT_R | RIGHT_X,
+                           RESOURCE_NATIVE_CODE);
+        if (!encoding || encoding[0] != 0x0f || encoding[1] != 0x0b ||
+            encoding[6] != 0xc3)
+            return BAD_PORTAL;
+        nested_index = get32(encoding + 2);
+        if (nested_index >= ctx->portal_count) return BAD_PORTAL;
+        nested_portal = &ctx->portals[nested_index];
+        if (nested_portal->index != nested_index ||
+            nested_portal->direction != PORTAL_NATIVE_TO_BPF ||
+            nested_portal->abi != PORTAL_ABI_DIRECT ||
+            nested_portal->semantic_target0 ||
+            nested_portal->semantic_target1 || nested_portal->reserved ||
+            bpf_executable(ctx, nested_portal->target))
+            return BAD_PORTAL;
+        stack_pointer = r[1];
+        status = run(ctx, nested_portal->target, &nested_invocation, 1,
+                     (struct ebpfos_successor_machine *)0);
+        if (status) return status;
+        r[0] = stack_pointer;
+    }} else if (portal->abi == PORTAL_ABI_IRQ_STACK_CALL) {{
+        /* The typed frame is the complete verifier-visible semantics for the
+         * generated hardirq stack leaf.  Keep hardware RSP in this universal
+         * executor and run enter/callback/exit as canonical BPF instead. */
+        if (bpf_executable(ctx, portal->semantic_target0) ||
+            bpf_executable(ctx, portal->semantic_target1) ||
+            load(ctx, r[1], 16, &callback, 8) ||
+            load(ctx, r[1], 24, &irq_stack, 8) ||
+            load(ctx, r[1], 32, &pt_regs, 8) ||
+            load(ctx, r[1], 40, &duplicate_irq_stack, 8) ||
+            load(ctx, r[1], 48, &saved_stack, 8))
+            return BAD_MEMORY;
+        if (bpf_executable(ctx, callback) || irq_stack < 8 ||
+            duplicate_irq_stack != irq_stack || saved_stack != r[10] ||
+            !resolve(ctx, irq_stack - 8, 8, RIGHT_R | RIGHT_W,
+                     RESOURCE_ANY) ||
+            !resolve(ctx, pt_regs, 8, RIGHT_R, RESOURCE_ANY))
+            return BAD_PORTAL;
+        status = run(ctx, portal->semantic_target0, &nested_invocation, 1,
+                     (struct ebpfos_successor_machine *)0);
+        if (status) return status;
+        nested_invocation.arguments[0] = pt_regs;
+        nested_invocation.arguments[1] = 0;
+        nested_invocation.arguments[2] = 0;
+        nested_invocation.arguments[3] = 0;
+        nested_invocation.arguments[4] = 0;
+        nested_invocation.value = 0;
+        status = run(ctx, callback, &nested_invocation, 1,
+                     (struct ebpfos_successor_machine *)0);
+        if (status) return status;
+        nested_invocation.arguments[0] = 0;
+        nested_invocation.value = 0;
+        status = run(ctx, portal->semantic_target1, &nested_invocation, 1,
+                     (struct ebpfos_successor_machine *)0);
+        if (status) return status;
+        if (store(ctx, r[1], 0, 0, 8) ||
+            store(ctx, r[1], 8, saved_stack, 8))
+            return BAD_MEMORY;
+        r[0] = 0;
     }} else {{
         return BAD_PORTAL;
     }}
@@ -551,14 +812,16 @@ static int call_instruction(struct ebpfos_successor_context *ctx, u64 r[11],
 }}
 
 static int run(struct ebpfos_successor_context *ctx, u64 entry,
-               struct ebpfos_successor_invocation *out, u32 nested)
+               struct ebpfos_successor_invocation *out, u32 nested,
+               struct ebpfos_successor_machine *machine)
 {{
     u64 r[11] = {{0}};
     u64 pc = entry, value = 0;
     u8 instruction[8], next[8];
-    u32 i, base_depth, saved_depth;
+    u32 i, base_depth, saved_depth, resuming;
     int status;
-    if (!ctx || !out || (!nested && ctx->active) ||
+    resuming = machine && machine->valid;
+    if (!ctx || !out || (!nested && ctx->active) || (resuming && nested) ||
         ctx->active >= MAX_CALL_DEPTH || !ctx->resources || !ctx->portals ||
         ctx->runtime_authority_profile != 0x{authority_tag:016x}ULL ||
         !ctx->fuel || ctx->fuel > MAX_EXECUTOR_STEPS ||
@@ -566,22 +829,41 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
             ctx->stack_bytes ||
         !resolve(ctx, ctx->stack_virtual_start, ctx->stack_bytes,
                  RIGHT_R | RIGHT_W, RESOURCE_STACK)) return BAD_ARGUMENT;
-    saved_depth = ctx->depth;
-    if (nested) ++ctx->depth;
-    base_depth = ctx->depth;
-    if (clear_stack_frame(ctx, base_depth)) {{
-        ctx->depth = saved_depth;
-        return BAD_MEMORY;
+    if (resuming) {{
+        if (machine->reserved || machine->base_depth > ctx->depth ||
+            machine->saved_depth > machine->base_depth ||
+            bpf_executable(ctx, machine->pc))
+            return BAD_ARGUMENT;
+        for (i = 0; i != 11; ++i) r[i] = machine->registers[i];
+        pc = machine->pc;
+        base_depth = machine->base_depth;
+        saved_depth = machine->saved_depth;
+    }} else {{
+        saved_depth = ctx->depth;
+        if (nested) ++ctx->depth;
+        base_depth = ctx->depth;
+        if (clear_stack_frame(ctx, base_depth)) {{
+            ctx->depth = saved_depth;
+            return BAD_MEMORY;
+        }}
+        for (i = 0; i != 5; ++i) r[i + 1] = out->arguments[i];
+        r[10] = ctx->stack_virtual_start +
+                (u64)(base_depth + 1) * STACK_FRAME_BYTES;
     }}
     ++ctx->active;
-    for (i = 0; i != 5; ++i) r[i + 1] = out->arguments[i];
-    r[10] = ctx->stack_virtual_start +
-            (u64)(base_depth + 1) * STACK_FRAME_BYTES;
     while (ctx->fuel--) {{
         u8 code, registers, dst, src;
         short off;
         int imm;
-        if (fetch(ctx, pc, instruction)) {{ status = BAD_EXEC; goto done; }}
+        ctx->fault_pc = pc;
+        ctx->fault_address = 0;
+        ctx->fault_bytes = 0;
+        if (fetch(ctx, pc, instruction)) {{
+            ctx->fault_address = pc;
+            ctx->fault_bytes = 8;
+            status = BAD_EXEC;
+            goto done;
+        }}
         code = instruction[0]; registers = instruction[1];
         dst = registers & 15; src = registers >> 4;
         off = (short)get16(instruction + 2); imm = (int)get32(instruction + 4);
@@ -598,7 +880,17 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
     }}
     status = OUT_OF_FUEL;
 done:
-    ctx->depth = saved_depth;
+    if (machine && status == OUT_OF_FUEL) {{
+        for (i = 0; i != 11; ++i) machine->registers[i] = r[i];
+        machine->pc = pc;
+        machine->base_depth = base_depth;
+        machine->saved_depth = saved_depth;
+        machine->valid = 1;
+        machine->reserved = 0;
+    }} else {{
+        if (machine) machine->valid = 0;
+        ctx->depth = saved_depth;
+    }}
     --ctx->active;
     return status;
 }}
@@ -612,9 +904,15 @@ u64 __ebpfos_successor_cpu_entry_target;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_cpu_contexts[4];
 __attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_portal_contexts[4];
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_transaction_contexts[4];
+__attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_cpu_stack_lows[4];
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_cpu_stack_highs[4];
+__attribute__((section(".data.successor.executor"), used))
+struct ebpfos_successor_machine __ebpfos_successor_cpu_machines[4];
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_verifier_entry;
 __attribute__((section(".data.successor.executor"), used))
@@ -639,6 +937,16 @@ __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_store_bytes;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_store_or_mask;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_transaction_state_pointer;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_transaction_source_target;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_transaction_replacement_target;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_transaction_source_digest[4];
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_transaction_replacement_digest[4];
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_publication_cpu_flags[4];
 
@@ -670,6 +978,12 @@ __asm__(
 "popq %r9\\n"
 "iretq\\n"
 "1:\\n"
+"cmpl $-9, %eax\\n"
+"je 2f\\n"
+"cli\\n"
+"3: hlt\\n"
+"jmp 3b\\n"
+"2:\\n"
 "popq %rax\\n"
 "popq %rdi\\n"
 "popq %rsi\\n"
@@ -705,15 +1019,10 @@ __asm__(
 "movl %r8d, %edx\\n"
 "wrmsr\\n"
 "movq 16(%rsp), %rdi\\n"
-"call __ebpfos_successor_cpu_component_probe\\n"
+"call __ebpfos_successor_cpu_component_executor\\n"
 "movq 16(%rsp), %rdi\\n"
 "leaq __ebpfos_successor_publication_cpu_flags(%rip), %rdx\\n"
-"cmpl $-8, %eax\\n"
-"jne 8f\\n"
-"movq $2, (%rdx,%rdi,8)\\n"
-"jmp 7f\\n"
-"8: movq $-1, (%rdx,%rdi,8)\\n"
-"7:\\n"
+"movq $-1, (%rdx,%rdi,8)\\n"
 "addq $64, %rsp\\n"
 "9: hlt\\n"
 "jmp 9b\\n"
@@ -821,7 +1130,7 @@ __attribute__((section(".text.successor.executor"), used))
 int __ebpfos_successor_root_executor(struct ebpfos_successor_context *ctx,
                                      u64 entry,
                                      struct ebpfos_successor_invocation *out)
-{{ return run(ctx, entry, out, 0); }}
+{{ return run(ctx, entry, out, 0, (struct ebpfos_successor_machine *)0); }}
 
 static int successor_reverify(struct ebpfos_successor_context *ctx)
 {{
@@ -842,7 +1151,8 @@ static int successor_reverify(struct ebpfos_successor_context *ctx)
             __ebpfos_successor_verifier_jobs + index * sizeof(*jobs);
         verification.value = 0;
         status = run(ctx, __ebpfos_successor_verifier_entry,
-                     &verification, 0);
+                     &verification, 0,
+                     (struct ebpfos_successor_machine *)0);
         if (status || verification.value) return status ? status : BAD_EXEC;
     }}
     return OK;
@@ -860,6 +1170,133 @@ static void write_gs_base(u64 value)
     u32 low = (u32)value, high = (u32)(value >> 32);
     __asm__ volatile("wrmsr" : : "c"(0xc0000101U), "a"(low), "d"(high)
                      : "memory");
+}}
+
+static int transaction_digest_equal(
+        volatile u64 left[4], volatile u64 right[4])
+{{
+    u32 index;
+    for (index = 0; index < 4; ++index)
+        if (left[index] != right[index]) return 0;
+    return 1;
+}}
+
+static int transaction_all_acknowledged(
+        struct ebpfos_successor_transaction_state *state, u64 epoch)
+{{
+    u32 cpu;
+    for (cpu = 0; cpu < 4; ++cpu)
+        if (state->acknowledged_epoch[cpu] != epoch) return 0;
+    return 1;
+}}
+
+static int transaction_all_called(
+        volatile u64 calls[4])
+{{
+    u32 cpu;
+    for (cpu = 0; cpu < 4; ++cpu)
+        if (!calls[cpu]) return 0;
+    return 1;
+}}
+
+static int successor_transaction_step(u64 cpu)
+{{
+    struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
+    struct ebpfos_successor_transaction_state *state;
+    struct ebpfos_successor_context *ctx;
+    u64 epoch, index, target;
+    int status;
+    if (cpu >= 4) return BAD_ARGUMENT;
+    ctx = (struct ebpfos_successor_context *)(unsigned long)
+        __ebpfos_successor_cpu_transaction_contexts[cpu];
+    if (!ctx || ctx->active || ctx->depth) return BAD_ARGUMENT;
+    state = (struct ebpfos_successor_transaction_state *)resolve(
+        ctx, __ebpfos_successor_transaction_state_pointer, sizeof(*state),
+        RIGHT_R | RIGHT_W, RESOURCE_ROOT_GRAPH);
+    if (!state) return BAD_MEMORY;
+    for (index = 0; index < 4; ++index)
+        if (__ebpfos_successor_publication_cpu_flags[index] != 2) return OK;
+    if (state->magic != TRANSACTION_MAGIC) {{
+        if (cpu || state->magic) return OK;
+        if (bpf_executable(ctx,
+                __ebpfos_successor_transaction_source_target) ||
+            bpf_executable(ctx,
+                __ebpfos_successor_transaction_replacement_target))
+            return BAD_EXEC;
+        state->version = TRANSACTION_VERSION;
+        state->phase = TRANSACTION_SOURCE;
+        state->epoch = 1;
+        state->target = __ebpfos_successor_transaction_source_target;
+        state->source_target =
+            __ebpfos_successor_transaction_source_target;
+        state->replacement_target =
+            __ebpfos_successor_transaction_replacement_target;
+        for (index = 0; index < 4; ++index) {{
+            state->source_digest[index] =
+                __ebpfos_successor_transaction_source_digest[index];
+            state->replacement_digest[index] =
+                __ebpfos_successor_transaction_replacement_digest[index];
+        }}
+        if (transaction_digest_equal(state->source_digest,
+                                     state->replacement_digest))
+            return BAD_ARGUMENT;
+        state->abstract_state = 0x535543434553534fULL;
+        state->magic = TRANSACTION_MAGIC;
+    }}
+    if (state->magic != TRANSACTION_MAGIC ||
+        state->version != TRANSACTION_VERSION || state->failure ||
+        state->phase < TRANSACTION_SOURCE ||
+        state->phase > TRANSACTION_COMPLETE || !state->epoch)
+        return BAD_ARGUMENT;
+    epoch = state->epoch;
+    target = state->target;
+    if (bpf_executable(ctx, target)) return BAD_EXEC;
+    ctx->fuel = MAX_EXECUTOR_STEPS;
+    status = run(ctx, target, &invocation, 0,
+                 (struct ebpfos_successor_machine *)0);
+    if (status) goto fail;
+    if (target == state->source_target)
+        ++state->source_calls[cpu];
+    else if (target == state->replacement_target)
+        ++state->replacement_calls[cpu];
+    else {{ status = BAD_EXEC; goto fail; }}
+    state->acknowledged_epoch[cpu] = epoch;
+    if (cpu || !transaction_all_acknowledged(state, epoch)) return OK;
+    if (state->phase == TRANSACTION_SOURCE) {{
+        if (epoch != 1 || target != state->source_target ||
+            !transaction_all_called(state->source_calls))
+            {{ status = BAD_ARGUMENT; goto fail; }}
+        state->saved_target = state->target;
+        state->saved_abstract_state = state->abstract_state;
+        for (index = 0; index < 4; ++index)
+            state->saved_digest[index] = state->source_digest[index];
+        state->target = state->replacement_target;
+        state->phase = TRANSACTION_REPLACEMENT;
+        state->epoch = 2;
+        state->commits = 1;
+    }} else if (state->phase == TRANSACTION_REPLACEMENT) {{
+        if (epoch != 2 || target != state->replacement_target ||
+            !transaction_all_called(state->replacement_calls))
+            {{ status = BAD_ARGUMENT; goto fail; }}
+        state->target = state->source_target;
+        state->phase = TRANSACTION_ROLLED_BACK;
+        state->epoch = 3;
+        state->rollbacks = 1;
+    }} else if (state->phase == TRANSACTION_ROLLED_BACK) {{
+        if (epoch != 3 || target != state->saved_target ||
+            !transaction_digest_equal(state->source_digest,
+                                      state->saved_digest) ||
+            state->abstract_state != state->saved_abstract_state ||
+            !transaction_all_called(state->source_calls) ||
+            !transaction_all_called(state->replacement_calls))
+            {{ status = BAD_ARGUMENT; goto fail; }}
+        state->exact_rollback = 1;
+        state->phase = TRANSACTION_COMPLETE;
+    }}
+    return OK;
+fail:
+    state->failure = (u64)(s64)status;
+    return status;
 }}
 
 __attribute__((section(".text.successor.executor"), used))
@@ -911,7 +1348,8 @@ int __ebpfos_successor_cpu_component_probe(u64 cpu)
     donor_gs = read_gs_base();
     write_gs_base(ctx->percpu_delta);
     ctx->fuel = __ebpfos_successor_component_probe_fuel;
-    status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0);
+    status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
+                 (struct ebpfos_successor_machine *)0);
     write_gs_base(donor_gs);
     if (status != OUT_OF_FUEL) return status;
     if (ctx->executed_steps != __ebpfos_successor_component_probe_fuel)
@@ -941,6 +1379,71 @@ int __ebpfos_successor_cpu_component_probe(u64 cpu)
 }}
 
 __attribute__((section(".text.successor.executor"), used))
+int __ebpfos_successor_cpu_component_executor(u64 cpu)
+{{
+    struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
+    struct ebpfos_successor_machine *machine;
+    struct ebpfos_successor_context *ctx;
+    int status;
+    if (cpu >= 4) return BAD_ARGUMENT;
+    ctx = (struct ebpfos_successor_context *)(unsigned long)
+        __ebpfos_successor_cpu_contexts[cpu];
+    machine = &__ebpfos_successor_cpu_machines[cpu];
+    if (!ctx || ctx->active || ctx->depth || machine->valid ||
+        machine->reserved) return BAD_ARGUMENT;
+    status = successor_reverify(ctx);
+    if (status) return status;
+    ctx->executed_steps = 0;
+    ctx->portal_invocations = 0;
+    ctx->last_portal = (u64)-1;
+    ctx->last_portal_identity_low = 0;
+    ctx->data_loads = 0;
+    ctx->data_stores = 0;
+    ctx->last_load_address = 0;
+    ctx->last_load_resource_index = (u64)-1;
+    ctx->last_load_bytes = 0;
+    ctx->last_store_address = 0;
+    ctx->last_store_resource_index = (u64)-1;
+    ctx->last_store_before = 0;
+    ctx->last_store_after = 0;
+    ctx->last_store_bytes = 0;
+    ctx->fuel = __ebpfos_successor_component_probe_fuel;
+    status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
+                 machine);
+    if (status != OUT_OF_FUEL || !machine->valid ||
+        ctx->executed_steps != __ebpfos_successor_component_probe_fuel ||
+        ctx->portal_invocations != 2 ||
+        ctx->last_portal != __ebpfos_successor_component_probe_idle_portal ||
+        ctx->last_portal_identity_low !=
+            __ebpfos_successor_component_probe_idle_descriptor_identity_low ||
+        ctx->data_loads != 1 || ctx->data_stores != 1 ||
+        ctx->last_load_address !=
+            __ebpfos_successor_component_probe_store_address ||
+        ctx->last_store_address !=
+            __ebpfos_successor_component_probe_store_address ||
+        ctx->last_load_resource_index !=
+            __ebpfos_successor_component_probe_store_resource_index ||
+        ctx->last_store_resource_index !=
+            __ebpfos_successor_component_probe_store_resource_index ||
+        ctx->last_load_bytes !=
+            __ebpfos_successor_component_probe_store_bytes ||
+        ctx->last_store_bytes !=
+            __ebpfos_successor_component_probe_store_bytes ||
+        ctx->last_store_after != (ctx->last_store_before |
+            __ebpfos_successor_component_probe_store_or_mask))
+        return status == OUT_OF_FUEL ? -20 : status;
+    __ebpfos_successor_publication_cpu_flags[cpu] = 2;
+    for (;;) {{
+        ctx->fuel = MAX_EXECUTOR_STEPS;
+        status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
+                     machine);
+        if (status != OUT_OF_FUEL) return status;
+        status = successor_transaction_step(cpu);
+        if (status) return status;
+    }}
+}}
+
+__attribute__((section(".text.successor.executor"), used))
 int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
                                     u64 entry,
                                     struct ebpfos_successor_invocation *out)
@@ -950,19 +1453,28 @@ int __ebpfos_successor_cpu_bootstrap(struct ebpfos_successor_context *ctx,
     status = successor_reverify(ctx);
     if (status) return status;
     ctx->fuel = MAX_EXECUTOR_STEPS;
-    return run(ctx, entry, out, 0);
+    return run(ctx, entry, out, 0,
+               (struct ebpfos_successor_machine *)0);
 }}
 
 __attribute__((section(".text.successor.executor"), used, noinline))
-static struct ebpfos_successor_context *context_for_stack(u64 address)
+static u32 cpu_for_stack(u64 address)
 {{
     u32 cpu;
     for (cpu = 0; cpu < 4; ++cpu)
         if (address >= __ebpfos_successor_cpu_stack_lows[cpu] &&
             address < __ebpfos_successor_cpu_stack_highs[cpu])
-            return (struct ebpfos_successor_context *)(unsigned long)
-                __ebpfos_successor_cpu_contexts[cpu];
-    return (struct ebpfos_successor_context *)0;
+            return cpu;
+    return 4;
+}}
+
+__attribute__((section(".text.successor.executor"), used, noinline))
+static struct ebpfos_successor_context *context_for_stack(u64 address)
+{{
+    u32 cpu = cpu_for_stack(address);
+    if (cpu >= 4) return (struct ebpfos_successor_context *)0;
+    return (struct ebpfos_successor_context *)(unsigned long)
+        __ebpfos_successor_cpu_portal_contexts[cpu];
 }}
 
 __attribute__((section(".text.successor.executor"), used))
@@ -973,29 +1485,45 @@ int __ebpfos_successor_native_portal_trap(
     struct ebpfos_successor_invocation invocation;
     struct ebpfos_successor_portal *portal;
     u8 *encoding;
-    u32 index;
+    u64 saved_fuel;
+    u32 cpu = 4, index;
+    u32 nested;
     int status;
     if (!frame) return BAD_ARGUMENT;
-    if (!ctx) ctx = context_for_stack((u64)(unsigned long)frame);
+    if (!ctx) {{
+        cpu = cpu_for_stack((u64)(unsigned long)frame);
+        ctx = context_for_stack((u64)(unsigned long)frame);
+    }}
     if (!ctx) return BAD_ARGUMENT;
     encoding = resolve(ctx, frame->rip, 6, RIGHT_R | RIGHT_X,
                        RESOURCE_NATIVE_CODE);
     if (!encoding || encoding[0] != 0x0f || encoding[1] != 0x0b)
-        return BAD_PORTAL;
+        return NOT_PORTAL;
     index = get32(encoding + 2);
-    if (index >= ctx->portal_count) return BAD_PORTAL;
+    if (index >= ctx->portal_count) return NOT_PORTAL;
     portal = &ctx->portals[index];
     if (portal->index != index || portal->direction != PORTAL_NATIVE_TO_BPF ||
-        portal->abi != PORTAL_ABI_DIRECT || portal->reserved)
-        return BAD_PORTAL;
+        portal->abi != PORTAL_ABI_DIRECT || portal->semantic_target0 ||
+        portal->semantic_target1 || portal->reserved)
+        return NOT_PORTAL;
+    ctx->native_entry_portal = index;
     invocation.arguments[0] = frame->rdi;
     invocation.arguments[1] = frame->rsi;
     invocation.arguments[2] = frame->rdx;
     invocation.arguments[3] = frame->rcx;
     invocation.arguments[4] = frame->r8;
     invocation.value = 0;
-    status = run(ctx, portal->target, &invocation, 1);
-    if (status) return status;
+    nested = ctx->active != 0;
+    saved_fuel = ctx->fuel;
+    if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;
+    status = run(ctx, portal->target, &invocation, nested,
+                 (struct ebpfos_successor_machine *)0);
+    ctx->fuel = saved_fuel;
+    if (status) {{
+        if (cpu < 4)
+            __ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status;
+        return status;
+    }}
     frame->rax = invocation.value;
     frame->rip += 6;
     return OK;
@@ -1114,6 +1642,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "__ebpfos_successor_cpu_root_entry",
             "__ebpfos_successor_cpu_bootstrap",
             "__ebpfos_successor_cpu_component_probe",
+            "__ebpfos_successor_cpu_component_executor",
             "__ebpfos_successor_handoff_preflight",
             "__ebpfos_successor_handoff_publish",
         }
@@ -1188,6 +1717,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     PORTAL_ABI_DYNAMIC_GS_LOAD64),
                 "unbound_dynamic_immediate_portals": portal_abis.count(
                     PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE),
+                "logical_stack_portals": sum(
+                    portal_abis.count(value) for value in (
+                        PORTAL_ABI_STACK_POINTER_READ,
+                        PORTAL_ABI_STACK_POINTER_WRITE,
+                        PORTAL_ABI_STACK_CALL,
+                        PORTAL_ABI_IRQ_STACK_CALL)),
                 "unknown": 0, "native_fallback": 0,
             },
             "artifacts": artifacts,

@@ -227,6 +227,10 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             manifest.get("successor_free_page_arena_instantiated") is not True or
             manifest.get("successor_root_publication_state_instantiated")
             is not True or
+            manifest.get("successor_replacement_transaction_state_instantiated")
+            is not True or
+            manifest.get("successor_different_digest_replacement_materialized")
+            is not True or
             manifest.get("successor_handoff_bridge_semantic_bound") is not True or
             manifest.get("successor_handoff_publish_semantic_bound") is not True or
             manifest.get("successor_handoff_alias_instantiated") is not True or
@@ -401,6 +405,11 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
         source_component.sha256_file(root_table_path),
         source_component.sha256_file(entry_points_path),
         source_component.sha256_file(boot_state_path))
+    if (len(transaction) > entries["publication_capacity"] or
+            entries["replacement_transaction_state"] <
+            entries["publication_state"] + entries["publication_capacity"] or
+            entries["replacement_transaction_state_bytes"] <= 0):
+        fail("publication transaction overlaps successor replacement state")
     header = """\
 /* Generated from one authenticated self-host successor runtime image. */
 #ifndef EBPFOS_SUCCESSOR_DONOR_CONTRACT_H

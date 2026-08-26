@@ -26,6 +26,44 @@ def main() -> int:
         image, 8, base + 24, 1, 0, base, "test ABS64")
     assert value == base + 24
     assert int.from_bytes(image[8:16], "little") == base + 24
+    section_call = bytearray(bytes((0x85, 0x10, 0, 0)) +
+                             (474187).to_bytes(4, "little", signed=True))
+    section_id = "sha256:" + "ab" * 32
+    function_id = "sha256:" + "cd" * 32
+    target, functions, encoded = RUNTIME.bpf_section_relocation_target(
+        section_call, 0, base, 10, 0,
+        {"symbol_type": 3, "section_id": section_id,
+         "section_offset": 0},
+        {"load_section_id": section_id, "bytes": 0x400000,
+         "permissions": "rx"},
+        {(section_id, 0x39e260): [{"id": function_id,
+                                  "name": "handle_invalid_op"}]})
+    assert target == base + 0x39e260
+    assert functions == [{"id": function_id, "name": "handle_invalid_op"}]
+    assert encoded == 0x39e260
+    section_pointer = bytearray(16)
+    struct.pack_into("<Q", section_pointer, 0, 0x1238)
+    target, functions, encoded = RUNTIME.bpf_section_relocation_target(
+        section_pointer, 0, base, 2, 0,
+        {"symbol_type": 3, "section_id": section_id,
+         "section_offset": 0},
+        {"load_section_id": section_id, "bytes": 0x400000,
+         "permissions": "rx"},
+        {(section_id, 0x1238): [{"id": function_id,
+                                "name": "indirect_target"}]})
+    assert target == base + 0x1238 and encoded == 0x1238
+    assert functions[0]["name"] == "indirect_target"
+    try:
+        RUNTIME.bpf_section_relocation_target(
+            section_call, 0, base, 10, 0,
+            {"symbol_type": 3, "section_id": section_id,
+             "section_offset": 0},
+            {"load_section_id": section_id, "bytes": 0x400000,
+             "permissions": "rx"}, {})
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("unowned BPF section call target was admitted")
     segments = []
     packed = bytearray()
     offset = RUNTIME.append_segment(
@@ -86,6 +124,31 @@ def main() -> int:
     assert allocator_state["pages"] == 8
     assert allocator_state["free_pages"] == 8
     assert allocator[allocator_state["bitmap_offset"]] == 0xff
+    assert RUNTIME.cpu_topology_mask(4, 8) == 0x0f
+    assert RUNTIME.cpu_topology_mask(64, 8) == 0xffffffffffffffff
+    try:
+        RUNTIME.cpu_topology_mask(65, 8)
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("oversized successor CPU topology was admitted")
+    assert RUNTIME.executor_stack_bytes(2048, 16) == 2048 * 17
+    assert RUNTIME.replacement_component_bytes(
+        b"\x95\0\0\0\0\0\0\0") == (
+            b"\xbf\0\0\0\0\0\0\0\x95\0\0\0\0\0\0\0")
+    try:
+        RUNTIME.replacement_component_bytes(b"\x95" * 8)
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("non-leaf replacement source was admitted")
+    for frame_bytes, depth in ((504, 16), (2048, 0), (2048, 65)):
+        try:
+            RUNTIME.executor_stack_bytes(frame_bytes, depth)
+        except RUNTIME.RuntimeError:
+            pass
+        else:
+            raise AssertionError("invalid executor stack geometry was admitted")
     dwarf = RUNTIME.parse_dwarf_struct('''
 0x00000001: DW_TAG_structure_type
               DW_AT_name ("x86_hw_tss")
@@ -251,6 +314,16 @@ def main() -> int:
         page_segments, base, 0x2000000, 12288,
         alias_table_pages * 4096, {}, alias_pages)
     assert len(alias_mappings) == 8
+    direct_aliases = RUNTIME.successor_direct_map_aliases(
+        page_segments, base, 0x2000000, {}, alias_pages)
+    assert len(direct_aliases) == 7
+    assert direct_aliases[0] == {
+        "virtual_address": 0xffff888002000000,
+        "physical_address": 0x2000000,
+        "permissions": "rx",
+        "owners": ["successor-physical-direct-map",
+                   "successor-handoff-bridge-alias"],
+    }
 
     def alias_table_value(physical: int, index: int) -> int:
         offset = physical - alias_cr3 + index * 8
@@ -269,8 +342,10 @@ def main() -> int:
     else:
         raise AssertionError("overflowing PC32 relocation was admitted")
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
+          "section_call_identity=PASS "
           "compiled_idt_primitives=PASS dwarf_nested_layout=PASS "
           "generated_component_koperation_probe=PASS "
+          "compiled_different_digest_replacement=PASS "
           "cr3_page_tables=PASS "
           "wx_resources=PASS native_fallback=0")
     return 0

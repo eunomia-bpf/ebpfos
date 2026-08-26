@@ -40,12 +40,17 @@ IDT_GATE_BYTES = 16
 IDT_DATA_BYTES = 24
 ALLOCATOR_MAGIC = b"EBPFOSPA"
 PUBLICATION_STATE_BYTES = PAGE_BYTES
+PUBLICATION_TRANSACTION_BYTES = 3 * PAGE_BYTES // 4
+REPLACEMENT_TRANSACTION_STATE_BYTES = 38 * 8
+REPLACEMENT_SOURCE_SYMBOL = "arch_cpu_idle_prepare"
+REPLACEMENT_SYMBOL = "arch_cpu_idle_prepare.__ebpfos_replacement_b"
 HANDOFF_DIRECT_MAP_BASE = 0xFFFF888000000000
 HANDOFF_PREFLIGHT_MAGIC = 0x45425046484F4631
 HANDOFF_PREFLIGHT_SYMBOL = "__ebpfos_successor_handoff_preflight"
 HANDOFF_PUBLISH_SYMBOL = "__ebpfos_successor_handoff_publish"
 PUBLICATION_CPU_FLAGS_SYMBOL = "__ebpfos_successor_publication_cpu_flags"
 COMPONENT_PROBE_SYMBOL = "__ebpfos_successor_cpu_component_probe"
+COMPONENT_EXECUTOR_SYMBOL = "__ebpfos_successor_cpu_component_executor"
 
 
 class RuntimeError(ValueError):
@@ -60,6 +65,53 @@ def align_up(value: int, alignment: int) -> int:
     if alignment < 1 or alignment & (alignment - 1):
         fail("runtime alignment is not a power of two")
     return (value + alignment - 1) & -alignment
+
+
+def replacement_component_bytes(source: bytes) -> bytes:
+    """Make one verifier-visible, semantics-preserving compiler revision."""
+    if source != b"\x95\0\0\0\0\0\0\0":
+        fail("replacement source component is not the compiled no-op leaf")
+    return b"\xbf\0\0\0\0\0\0\0" + source
+
+
+def bpf_section_relocation_target(
+        buffer: bytes | bytearray, place: int, provider_address: int,
+        relocation_type: int, addend: int, provider: Mapping[str, Any],
+        section: Mapping[str, Any],
+        functions: Mapping[tuple[str, int], Sequence[Mapping[str, Any]]]) \
+        -> tuple[int, Sequence[Mapping[str, Any]], int]:
+    """Preserve LLVM's implicit offset for a BPF STT_SECTION relocation."""
+    if (provider.get("symbol_type") != whole_image.STT_SECTION or
+            provider.get("section_id") != section.get("load_section_id") or
+            place < 0 or place + 8 > len(buffer)):
+        fail("BPF section relocation site or provider identity is malformed")
+    if relocation_type == 10:
+        if buffer[place] != 0x85 or buffer[place + 1] >> 4 != 1:
+            fail("BPF section call site is not a direct canonical call")
+        raw = struct.unpack_from("<i", buffer, place + 4)[0]
+        encoded_offset = (raw + 1) * 8
+    elif relocation_type == 1:
+        if (place + 16 > len(buffer) or buffer[place] != 0x18 or
+                buffer[place + 8] != 0):
+            fail("BPF section LDDW site is malformed")
+        encoded_offset = (struct.unpack_from("<I", buffer, place + 4)[0] |
+                          struct.unpack_from("<I", buffer, place + 12)[0]
+                          << 32)
+    elif relocation_type == 2:
+        encoded_offset = struct.unpack_from("<Q", buffer, place)[0]
+    elif relocation_type == 3:
+        encoded_offset = struct.unpack_from("<I", buffer, place)[0]
+    else:
+        fail("BPF section relocation type has no implicit-offset semantics")
+    section_offset = provider["section_offset"] + encoded_offset + addend
+    if section_offset < 0 or section_offset >= section["bytes"]:
+        fail("BPF section relocation target escapes its owned section")
+    candidates = functions.get((provider["section_id"], section_offset), ())
+    if section["permissions"] == "rx" and (section_offset & 7 or
+                                             not candidates):
+        fail("executable BPF section target lacks canonical function identity")
+    target = provider_address + encoded_offset + addend
+    return target, candidates, encoded_offset
 
 
 def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
@@ -644,6 +696,22 @@ def write_unsigned(buffer: bytearray, offset: int, value: int,
         bytes_count, "little")
 
 
+def cpu_topology_mask(cpu_count: int, bytes_count: int) -> int:
+    if (type(cpu_count) is not int or type(bytes_count) is not int or
+            cpu_count <= 0 or bytes_count <= 0 or
+            cpu_count > bytes_count * 8):
+        fail("successor CPU topology exceeds its compiled cpumask")
+    return (1 << cpu_count) - 1
+
+
+def executor_stack_bytes(frame_bytes: int, max_call_depth: int) -> int:
+    """Reserve the base BPF frame plus every admitted call frame."""
+    if (frame_bytes < 512 or frame_bytes & 7 or
+            not 1 <= max_call_depth <= 64):
+        fail("successor executor stack geometry is invalid")
+    return frame_bytes * (max_call_depth + 1)
+
+
 def write_signed(buffer: bytearray, offset: int, value: int,
                  bytes_count: int, what: str) -> None:
     low = -(1 << (bytes_count * 8 - 1))
@@ -915,6 +983,37 @@ def page_table_page_count(segments: Sequence[Mapping[str, Any]],
         pdpt.add(indices[:2])
         pd.add(indices)
     return 1 + len(pml4) + len(pdpt) + len(pd)
+
+
+def successor_direct_map_aliases(
+        segments: Sequence[Mapping[str, Any]], virtual_base: int,
+        physical_base: int, permission_overrides: Mapping[int, str],
+        special: Sequence[Mapping[str, Any]] = ()) -> list[dict[str, Any]]:
+    """Mirror every successor-owned physical page through Linux's direct map."""
+    primary = mapped_pages(segments, virtual_base, permission_overrides)
+    special_by_address = {value["virtual_address"]: value for value in special}
+    if len(special_by_address) != len(special):
+        fail("successor direct-map special aliases are duplicated")
+    aliases = []
+    consumed = set()
+    for offset, value in sorted(primary.items()):
+        physical = physical_base + offset
+        address = HANDOFF_DIRECT_MAP_BASE + physical
+        owners = ["successor-physical-direct-map"]
+        selected = special_by_address.get(address)
+        if selected is not None:
+            if (selected.get("physical_address") != physical or
+                    selected.get("permissions") != value["permissions"]):
+                fail("successor direct-map special alias geometry differs")
+            owners.extend(selected["owners"])
+            consumed.add(address)
+        aliases.append({
+            "virtual_address": address, "physical_address": physical,
+            "permissions": value["permissions"], "owners": owners,
+        })
+    if consumed != set(special_by_address):
+        fail("successor direct-map special alias lacks a primary page")
+    return aliases
 
 
 def page_mappings(
@@ -1330,11 +1429,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         },
     ]
 
-    stack_bytes = (executor["inputs"]["stack_frame_bytes"] *
-                   executor["inputs"]["max_call_depth"])
+    stack_bytes = executor_stack_bytes(
+        executor["inputs"]["stack_frame_bytes"],
+        executor["inputs"]["max_call_depth"])
+    # Persistent compiled execution, asynchronous IRQ return, and an
+    # independent epoch/root-graph transaction lane must not share BPF frames.
+    executor_lanes = 3
     executor_stack_offset = append_segment(
         buffer, segments, "successor-executor-bpf-stack",
-        b"\0" * (args.cpu_count * stack_bytes), "rw",
+        b"\0" * (args.cpu_count * executor_lanes * stack_bytes), "rw",
         "successor-typed-executor-stack")
     cpu_stacks_offset = append_segment(
         buffer, segments, "successor-cpu-stacks",
@@ -1348,6 +1451,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     symbol_by_name = {}
     runtime_symbols = []
     runtime_symbol_by_name = {}
+    bpf_functions_by_section_offset = collections.defaultdict(list)
+    for value in bpf_symbols:
+        if value["symbol_type"] == 2:
+            bpf_functions_by_section_offset[
+                (value["section_id"], value["section_offset"])].append(value)
     for values, implementation in (
             (bpf_symbols, "canonical-bpf"),
             (koperation_symbols, "verified-koperation"),
@@ -1380,6 +1488,57 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     value["name"], runtime_symbols[-1])
                 if previous_record["virtual_address"] != address:
                     fail("successor runtime symbol record is ambiguous")
+    replacement_source = runtime_symbol_by_name.get(REPLACEMENT_SOURCE_SYMBOL)
+    if (replacement_source is None or
+            replacement_source.get("implementation") != "canonical-bpf" or
+            replacement_source.get("symbol_type") != whole_image.STT_FUNC or
+            replacement_source.get("bytes") != 8):
+        fail("compiled replacement source component is absent")
+    replacement_source_offset = replacement_source["virtual_offset"]
+    replacement_source_raw = bytes(buffer[
+        replacement_source_offset:
+        replacement_source_offset + replacement_source["bytes"]])
+    replacement_raw = replacement_component_bytes(replacement_source_raw)
+    replacement_offset = append_segment(
+        buffer, segments, "successor-canonical-replacement-b",
+        replacement_raw, "rx", "canonical-bpf-hot-replacement")
+    replacement_source_digest = source_component.sha256_bytes(
+        replacement_source_raw)
+    replacement_digest = source_component.sha256_bytes(replacement_raw)
+    if replacement_source_digest == replacement_digest:
+        fail("generated replacement component digest did not change")
+    replacement_component = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-compiled-hot-replacement-v1",
+            replacement_source["id"], replacement_source_digest,
+            "canonical-register-self-move-prefix-v1", replacement_digest),
+        "source_symbol": REPLACEMENT_SOURCE_SYMBOL,
+        "source_identity": replacement_source["id"],
+        "source_address": replacement_source["virtual_address"],
+        "source_bytes": replacement_source["bytes"],
+        "source_digest": replacement_source_digest,
+        "replacement_symbol": REPLACEMENT_SYMBOL,
+        "replacement_address": virtual_base + replacement_offset,
+        "replacement_bytes": len(replacement_raw),
+        "replacement_digest": replacement_digest,
+        "compiler_transform": "canonical-register-self-move-prefix-v1",
+        "abstract_contract": "compiled-no-op-idle-prepare-leaf-v1",
+        "implementation": "canonical-bpf",
+        "owner": "successor-root-graph",
+        "donor_resource": False,
+        "native_fallback": 0,
+    }
+    runtime_symbols.append({
+        "id": replacement_component["id"], "name": REPLACEMENT_SYMBOL,
+        "virtual_address": replacement_component["replacement_address"],
+        "virtual_offset": replacement_offset,
+        "bytes": replacement_component["replacement_bytes"],
+        "symbol_type": whole_image.STT_FUNC,
+        "implementation": "canonical-bpf",
+        "section": ".text.ebpfos.replacement",
+        "section_id": replacement_component["id"],
+        "donor_resource": False,
+    })
     linker_by_provider = {}
     linker_by_id = {}
     for value in linker_instances:
@@ -1426,6 +1585,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
 
     relocation_certificates = []
     percpu_bpf_relocations = 0
+    section_offset_relocations = 0
     for value in bpf_relocations:
         place = section_place(value)
         portal = portal_by_relocation.get(value["id"])
@@ -1446,6 +1606,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             resolution = ("successor-percpu-template-address"
                           if percpu_provider else "successor-provider")
         addend = value["addend"]
+        section_targets = ()
+        encoded_section_offset = None
+        if (portal is None and value["type"] in {1, 2, 3, 10} and
+                provider_record is not None and
+                provider_record["symbol_type"] == whole_image.STT_SECTION):
+            section = layout_by_id.get(provider_record["section_id"])
+            if section is None:
+                fail("BPF section provider lacks its runtime section")
+            target, section_targets, encoded_section_offset = \
+                bpf_section_relocation_target(
+                    buffer, place, target, value["type"], addend,
+                    provider_record, section, bpf_functions_by_section_offset)
+            addend = 0
+            resolution = "successor-section-offset-provider"
+            section_offset_relocations += 1
         if value["type"] == 10:
             delta = target + addend - (virtual_base + place + 8)
             if delta & 7:
@@ -1478,14 +1653,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             write_unsigned(buffer, place, applied, 4, "BPF ABS32")
         else:
             fail("runtime image has an unsupported BPF relocation")
-        relocation_certificates.append({
+        certificate = {
             "id": value["id"], "isa": "bpf", "place": virtual_base + place,
             "target": target, "applied_value": applied,
             "type": value["relocation"], "resolution": resolution,
             "percpu_translation": bool(
                 value["type"] == 1 and percpu_provider),
             "native_fallback": 0,
-        })
+        }
+        if encoded_section_offset is not None:
+            certificate.update({
+                "encoded_section_offset": encoded_section_offset,
+                "target_symbols": [item["name"] for item in section_targets],
+                "target_symbol_ids": [item["id"] for item in section_targets],
+            })
+        relocation_certificates.append(certificate)
     expected_percpu_bpf_relocations = sum(
         value["type"] == 1 and
         bpf_symbol_record_by_id.get(value["provider_id"], {}).get(
@@ -1627,6 +1809,46 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         if relative < 0 or value["bytes"] > template_bytes - relative:
             fail(f"compiled per-CPU ABI symbol escapes its unit: {name}")
         return relative
+
+    cpu_topology_state = {
+        "cpu_count": args.cpu_count,
+        "masks": {},
+        "counts": {},
+        "owner": "successor-compiled-linux-state",
+        "donor_resource": False,
+        "native_fallback": 0,
+    }
+    for name in (
+            "__cpu_online_mask", "__cpu_present_mask",
+            "__cpu_possible_mask", "__cpu_active_mask"):
+        value = runtime_symbol(name)
+        if (value.get("implementation") != "canonical-bpf" or
+                value.get("donor_resource") is not False):
+            fail(f"compiled CPU topology symbol is not canonical: {name}")
+        mask = cpu_topology_mask(args.cpu_count, value["bytes"])
+        write_unsigned(
+            buffer, value["virtual_offset"], mask, value["bytes"],
+            f"successor {name}")
+        cpu_topology_state["masks"][name] = {
+            "identity": value["id"],
+            "address": value["virtual_address"],
+            "bytes": value["bytes"],
+            "value": mask,
+        }
+    for name in ("nr_cpu_ids", "__num_online_cpus"):
+        value = runtime_symbol(name, 4)
+        if (value.get("implementation") != "canonical-bpf" or
+                value.get("donor_resource") is not False):
+            fail(f"compiled CPU topology count is not canonical: {name}")
+        write_unsigned(
+            buffer, value["virtual_offset"], args.cpu_count, value["bytes"],
+            f"successor {name}")
+        cpu_topology_state["counts"][name] = {
+            "identity": value["id"],
+            "address": value["virtual_address"],
+            "bytes": value["bytes"],
+            "value": args.cpu_count,
+        }
 
     per_cpu_offset_symbol = runtime_symbol("__per_cpu_offset")
     if per_cpu_offset_symbol["bytes"] != args.cpu_count * 8:
@@ -1853,6 +2075,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
 
     binary_portals = bytearray()
     portal_abis = []
+    halt_koperations = []
     for index in range(len(portals_by_index)):
         value = portals_by_index.get(index)
         if value is None:
@@ -1862,9 +2085,45 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         tag = int(identities[0].removeprefix("sha256:")[:16], 16)
         abi = target_successor_executor.portal_abi(value)
         portal_abis.append(abi)
+        semantic_targets = [0, 0]
+        if abi == target_successor_executor.PORTAL_ABI_IRQ_STACK_CALL:
+            for slot, name in enumerate(("irq_enter_rcu", "irq_exit_rcu")):
+                symbol = runtime_symbol_by_name.get(name)
+                if (symbol is None or symbol.get("symbol_type") != 2 or
+                        symbol.get("implementation") != "canonical-bpf" or
+                        symbol.get("donor_resource") is not False):
+                    fail(f"successor IRQ stack semantic target is absent: {name}")
+                semantic_targets[slot] = symbol["virtual_address"]
         binary_portals.extend(struct.pack(
-            "<QQIIII", target, tag, index,
+            "<QQQQIIII", target, tag, *semantic_targets, index,
             PORTAL_DIRECTIONS[value["direction"]], abi, 0))
+        template = (value.get("semantic_descriptor") or {}).get("template")
+        if template in {"hlt", "sti; hlt"}:
+            symbol = runtime_symbol_by_name.get(value.get("target_symbol"))
+            if (value.get("direction") != "bpf-to-native" or
+                    value.get("provider_kind") != "verified-koperation-leaf" or
+                    value.get("native_fallback") != 0 or
+                    abi != target_successor_executor.PORTAL_ABI_DIRECT or
+                    symbol is None or
+                    symbol.get("implementation") != "verified-koperation" or
+                    symbol.get("virtual_address") != target or
+                    not isinstance(symbol.get("bytes"), int) or
+                    symbol["bytes"] < 2):
+                fail("successor halt portal is not one verified KOperation")
+            halt_koperations.append({
+                "portal_index": index,
+                "portal_identity": value["id"],
+                "descriptor_identity": identities[0],
+                "template": template,
+                "virtual_address": target,
+                "bytes": symbol["bytes"],
+                "symbol": symbol["name"],
+                "implementation": "verified-koperation",
+                "donor_resource": False,
+                "native_fallback": 0,
+            })
+    if len(halt_koperations) < 1:
+        fail("successor compiled closure has no verified halt KOperation")
     portal_table_offset = append_segment(
         buffer, segments, "successor-portal-table", bytes(binary_portals), "r",
         "successor-root-graph")
@@ -1905,16 +2164,47 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             job["portal_count"], job["stack_bytes"], job["max_steps"],
             job["max_call_depth"], 0, authority_tag,
             template_address, template_bytes))
-    if len(verifier_jobs) != verifier["counts"]["executable_sections"]:
+    replacement_job = {
+        "id": source_component.stable_id(
+            "tinyconfig-successor-verifier-job-v1",
+            replacement_component["id"], replacement_offset,
+            len(replacement_raw), len(portal_table),
+            executor["inputs"]["stack_frame_bytes"],
+            executor["inputs"]["max_call_depth"],
+            executor["inputs"]["max_steps"], authority_tag),
+        "section_id": replacement_component["id"],
+        "section": ".text.ebpfos.replacement",
+        "program": replacement_component["replacement_address"],
+        "program_bytes": len(replacement_raw),
+        "portal_count": len(portal_table),
+        "stack_bytes": executor["inputs"]["stack_frame_bytes"],
+        "max_steps": executor["inputs"]["max_steps"],
+        "max_call_depth": executor["inputs"]["max_call_depth"],
+        "runtime_authority_profile":
+            target_successor_verifier.RUNTIME_AUTHORITY_PROFILE,
+        "percpu_template_start": template_address,
+        "percpu_bytes": template_bytes,
+        "donor_resource": False, "native_fallback": 0,
+    }
+    verifier_jobs.append(replacement_job)
+    binary_verifier_jobs.extend(struct.pack(
+        "<QQQQQIIQQQ", replacement_job["program"],
+        replacement_job["program_bytes"], replacement_job["portal_count"],
+        replacement_job["stack_bytes"], replacement_job["max_steps"],
+        replacement_job["max_call_depth"], 0, authority_tag,
+        template_address, template_bytes))
+    if len(verifier_jobs) != verifier["counts"]["executable_sections"] + 1:
         fail("successor verifier job table differs from verified sections")
     verifier_job_offset = append_segment(
         buffer, segments, "successor-verifier-jobs",
         bytes(binary_verifier_jobs), "r", "successor-verifier-state")
 
-    context_bytes = 256 + executor["inputs"]["max_call_depth"] * 48
+    context_header_bytes = 288
+    context_bytes = (context_header_bytes +
+                     executor["inputs"]["max_call_depth"] * 48)
     context_offset = append_segment(
         buffer, segments, "successor-executor-context",
-        b"\0" * (args.cpu_count * context_bytes), "rw",
+        b"\0" * (args.cpu_count * executor_lanes * context_bytes), "rw",
         "successor-executor-state")
     allocator_metadata_offset = align_up(len(buffer), PAGE_BYTES)
     allocator_arena_offset = allocator_metadata_offset + PAGE_BYTES
@@ -1951,8 +2241,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             layout_resource_count += 1
     nonbase_segment_count = sum(
         not value["name"].startswith("successor-base-") for value in segments)
-    planned_resource_count = (layout_resource_count + nonbase_segment_count +
+    primary_resource_count = (layout_resource_count + nonbase_segment_count +
                               2)  # page-table arena and resource table
+    # Each owned range has an authority-preserving direct-map view of the same
+    # physical backing.  It has identical rights and never creates W+X.
+    planned_resource_count = primary_resource_count * 2
     resource_table_bytes = planned_resource_count * 40
     page_table_pages = 1
     for _ in range(16):
@@ -1970,9 +2263,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "bytes": resource_table_bytes,
             "permissions": "r",
         }]
+        planned_direct_aliases = successor_direct_map_aliases(
+            planned_segments, virtual_base, physical_base,
+            permission_overrides, handoff_aliases)
         required_pages = page_table_page_count(
             planned_segments, virtual_base, permission_overrides,
-            handoff_aliases)
+            planned_direct_aliases)
         if required_pages == page_table_pages:
             break
         page_table_pages = required_pages
@@ -1992,13 +2288,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     authority_resources = []
 
     def add_resource(name: str, offset: int, bytes_count: int,
-                     permissions: str, kind: int, owner: str) -> None:
+                     permissions: str, kind: int, owner: str,
+                     virtual_address: int | None = None,
+                     host_address: int | None = None) -> None:
+        if virtual_address is None:
+            virtual_address = virtual_base + offset
+        if host_address is None:
+            host_address = virtual_base + offset
         authority_resources.append({
             "id": source_component.stable_id(
-                "tinyconfig-successor-authority-resource-v1", name, offset,
-                bytes_count, permissions, kind, owner),
+                "tinyconfig-successor-authority-resource-v2", name, offset,
+                virtual_address, host_address, bytes_count, permissions,
+                kind, owner),
             "name": name, "virtual_offset": offset,
-            "virtual_address": virtual_base + offset, "bytes": bytes_count,
+            "virtual_address": virtual_address,
+            "host_address": host_address, "bytes": bytes_count,
             "permissions": permissions, "rights": PERMISSION_RIGHTS[permissions],
             "kind": kind, "epoch": 1, "owner": owner,
             "donor_resource": False,
@@ -2032,7 +2336,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         name = value["name"]
         if name.startswith("successor-base-"):
             continue
-        if (name == "successor-bpf-portals" or
+        if (name in {"successor-bpf-portals",
+                     "successor-canonical-replacement-b"} or
                 (name.startswith("successor-verifier:") and
                  value["permissions"] == "rx")):
             kind = 1
@@ -2059,13 +2364,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         add_resource(
             name, value["virtual_offset"], value["bytes"],
             value["permissions"], kind, value["owner"])
+    primary_authority_resources = list(authority_resources)
+    for value in primary_authority_resources:
+        add_resource(
+            "direct-map:" + value["name"], value["virtual_offset"],
+            value["bytes"], value["permissions"], value["kind"],
+            value["owner"],
+            HANDOFF_DIRECT_MAP_BASE + physical_base + value["virtual_offset"],
+            value["virtual_address"])
     resource_count = len(authority_resources)
     if resource_count != planned_resource_count:
         fail("successor resource table cardinality is unstable")
-    authority_resources.sort(key=lambda value: value["virtual_offset"])
+    authority_resources.sort(key=lambda value: value["virtual_address"])
     for previous, current in zip(authority_resources, authority_resources[1:]):
-        if previous["virtual_offset"] + previous["bytes"] > \
-                current["virtual_offset"]:
+        if previous["virtual_address"] + previous["bytes"] > \
+                current["virtual_address"]:
             fail("successor authority resources overlap")
     probe_state_symbol = runtime_symbol_by_name.get("init_task")
     if (probe_state_symbol is None or
@@ -2096,20 +2409,26 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         cpu_entry_component["id"], component_probe)
     binary_resources = bytearray()
     for value in authority_resources:
-        address = virtual_base + value["virtual_offset"]
         binary_resources.extend(struct.pack(
-            "<QQQQII", address, value["bytes"], address, 1,
+            "<QQQQII", value["virtual_address"], value["bytes"],
+            value["host_address"], 1,
             value["rights"], value["kind"]))
     buffer[resource_table_offset:resource_table_offset + resource_table_bytes] = \
         binary_resources
 
     executor_contexts = []
     executor_stacks = []
-    for cpu in range(args.cpu_count):
-        context_address = virtual_base + context_offset + cpu * context_bytes
-        stack_address = virtual_base + executor_stack_offset + cpu * stack_bytes
+    portal_contexts = []
+    portal_stacks = []
+    transaction_contexts = []
+    transaction_stacks = []
+    for lane in range(executor_lanes):
+      for cpu in range(args.cpu_count):
+        slot = lane * args.cpu_count + cpu
+        context_address = virtual_base + context_offset + slot * context_bytes
+        stack_address = virtual_base + executor_stack_offset + slot * stack_bytes
         context_header = struct.pack(
-            "<9Q2I22Q",
+            "<9Q2I26Q",
             virtual_base + resource_table_offset,
             virtual_base + portal_table_offset,
             resource_count, len(portal_table), 1, authority_tag,
@@ -2119,13 +2438,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             template_bytes, percpu_deltas[cpu],
             percpu_instances[cpu]["gdt_address"],
             percpu_instances[cpu]["tss_address"], gdt_limit, tss_selector,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-        if len(context_header) != 256:
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0)
+        if len(context_header) != context_header_bytes:
             fail("successor executor context ABI size changed")
-        destination = context_offset + cpu * context_bytes
+        destination = context_offset + slot * context_bytes
         buffer[destination:destination + len(context_header)] = context_header
-        executor_contexts.append(context_address)
-        executor_stacks.append(stack_address)
+        if lane == 0:
+            executor_contexts.append(context_address)
+            executor_stacks.append(stack_address)
+        elif lane == 1:
+            portal_contexts.append(context_address)
+            portal_stacks.append(stack_address)
+        else:
+            transaction_contexts.append(context_address)
+            transaction_stacks.append(stack_address)
     executor_context_pointer = executor_names.get(
         "__ebpfos_successor_context_pointer")
     executor_ud_fallback_pointer = executor_names.get(
@@ -2134,6 +2461,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_cpu_entry_target")
     executor_cpu_contexts = executor_names.get(
         "__ebpfos_successor_cpu_contexts")
+    executor_cpu_portal_contexts = executor_names.get(
+        "__ebpfos_successor_cpu_portal_contexts")
+    executor_cpu_transaction_contexts = executor_names.get(
+        "__ebpfos_successor_cpu_transaction_contexts")
     executor_cpu_stack_lows = executor_names.get(
         "__ebpfos_successor_cpu_stack_lows")
     executor_cpu_stack_highs = executor_names.get(
@@ -2162,9 +2493,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_component_probe_store_bytes")
     executor_component_probe_store_or_mask = executor_names.get(
         "__ebpfos_successor_component_probe_store_or_mask")
+    executor_transaction_state = executor_names.get(
+        "__ebpfos_successor_transaction_state_pointer")
+    executor_transaction_source_target = executor_names.get(
+        "__ebpfos_successor_transaction_source_target")
+    executor_transaction_replacement_target = executor_names.get(
+        "__ebpfos_successor_transaction_replacement_target")
+    executor_transaction_source_digest = executor_names.get(
+        "__ebpfos_successor_transaction_source_digest")
+    executor_transaction_replacement_digest = executor_names.get(
+        "__ebpfos_successor_transaction_replacement_digest")
     if (executor_context_pointer is None or
             executor_ud_fallback_pointer is None or
             executor_cpu_entry_target is None or executor_cpu_contexts is None or
+            executor_cpu_portal_contexts is None or
+            executor_cpu_transaction_contexts is None or
             executor_cpu_stack_lows is None or
             executor_cpu_stack_highs is None or
             executor_verifier_entry is None or
@@ -2179,6 +2522,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_component_probe_store_resource is None or
             executor_component_probe_store_bytes is None or
             executor_component_probe_store_or_mask is None or
+            executor_transaction_state is None or
+            executor_transaction_source_target is None or
+            executor_transaction_replacement_target is None or
+            executor_transaction_source_digest is None or
+            executor_transaction_replacement_digest is None or
             executor_publication_cpu_flags is None or
             cpu_entry_component is None):
         fail("successor executor root pointer symbols are absent")
@@ -2239,6 +2587,35 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, executor_component_probe_store_or_mask,
         component_probe["store_or_mask"], 8,
         "successor generated component probe store transform")
+    replacement_transaction_state = (virtual_base + publication_state_offset +
+                                     PUBLICATION_TRANSACTION_BYTES)
+    if (PUBLICATION_TRANSACTION_BYTES +
+            REPLACEMENT_TRANSACTION_STATE_BYTES > PUBLICATION_STATE_BYTES):
+        fail("successor replacement transaction state escapes root graph")
+    write_unsigned(
+        buffer, executor_transaction_state, replacement_transaction_state, 8,
+        "successor replacement transaction state pointer")
+    write_unsigned(
+        buffer, executor_transaction_source_target,
+        replacement_component["source_address"], 8,
+        "successor replacement source target")
+    write_unsigned(
+        buffer, executor_transaction_replacement_target,
+        replacement_component["replacement_address"], 8,
+        "successor replacement target")
+    for digest_pointer, digest_value, description in (
+            (executor_transaction_source_digest,
+             replacement_component["source_digest"],
+             "successor replacement source digest"),
+            (executor_transaction_replacement_digest,
+             replacement_component["replacement_digest"],
+             "successor replacement target digest")):
+        raw_digest = bytes.fromhex(digest_value.removeprefix("sha256:"))
+        for index in range(4):
+            write_unsigned(
+                buffer, digest_pointer + index * 8,
+                int.from_bytes(raw_digest[index * 8:(index + 1) * 8],
+                               "little"), 8, description)
     publication_cpu_flags_bytes = args.cpu_count * 8
     if any(buffer[executor_publication_cpu_flags:
                   executor_publication_cpu_flags +
@@ -2251,6 +2628,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_contexts[cpu], 8,
             "successor per-CPU executor context pointer")
         write_unsigned(
+            buffer, executor_cpu_portal_contexts + cpu * 8,
+            portal_contexts[cpu], 8,
+            "successor per-CPU portal context pointer")
+        write_unsigned(
+            buffer, executor_cpu_transaction_contexts + cpu * 8,
+            transaction_contexts[cpu], 8,
+            "successor per-CPU transaction context pointer")
+        write_unsigned(
             buffer, executor_cpu_stack_lows + cpu * 8,
             virtual_base + cpu_stacks_offset + cpu * args.cpu_stack_bytes, 8,
             "successor per-CPU hardware stack low")
@@ -2260,9 +2645,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             (cpu + 1) * args.cpu_stack_bytes, 8,
             "successor per-CPU hardware stack high")
 
+    direct_map_aliases = successor_direct_map_aliases(
+        segments, virtual_base, physical_base, permission_overrides,
+        handoff_aliases)
     page_table_raw, page_mappings, successor_cr3 = instantiate_page_tables(
         segments, virtual_base, physical_base, page_table_offset,
-        page_table_pages * PAGE_BYTES, permission_overrides, handoff_aliases)
+        page_table_pages * PAGE_BYTES, permission_overrides,
+        direct_map_aliases)
     buffer[page_table_offset:page_table_offset + len(page_table_raw)] = \
         page_table_raw
 
@@ -2397,6 +2786,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             value["current_task_address"] for value in percpu_instances],
         "current_task_pointers": current_task_pointers,
         "cpu_count": args.cpu_count,
+        "cpu_topology": cpu_topology_state,
         "owner": "successor-compiled-linux-state",
         "donor_resource": False, "native_fallback": 0,
         "published": False,
@@ -2455,6 +2845,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             source_component.canonical(boot_state))
         (stage / "component-probe-lineage.json").write_bytes(
             source_component.canonical(component_probe))
+        (stage / "replacement-transaction-lineage.json").write_bytes(
+            source_component.canonical(replacement_component))
         (stage / "page-mappings.ndjson").write_bytes(b"".join(
             source_component.canonical(value) for value in page_mappings))
         (stage / "verifier-jobs.ndjson").write_bytes(b"".join(
@@ -2463,6 +2855,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (stage / "applied-relocations.ndjson").write_bytes(b"".join(
             source_component.canonical(value)
             for value in relocation_certificates))
+        native_execution_ranges = [{
+            "id": value["id"],
+            "virtual_address": value["virtual_address"],
+            "bytes": value["bytes"],
+            "owner": value["owner"],
+            "donor_resource": False,
+            "native_fallback": 0,
+        } for value in authority_resources
+            if value["kind"] == 2 and
+            not value["name"].startswith("direct-map:")]
+        if not native_execution_ranges:
+            fail("successor native execution authority is absent")
         entry_points = {
             "root_executor": virtual_base + executor_names[
                 "__ebpfos_successor_root_executor"],
@@ -2474,6 +2878,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "__ebpfos_successor_cpu_root_entry"],
             "component_probe": virtual_base + executor_names[
                 COMPONENT_PROBE_SYMBOL],
+            "component_executor": virtual_base + executor_names[
+                COMPONENT_EXECUTOR_SYMBOL],
             "handoff_preflight": virtual_base + handoff_offset,
             "handoff_alias": handoff_alias,
             "handoff_physical": handoff_physical,
@@ -2517,6 +2923,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 executor_component_probe_store_or_mask,
             "publication_cpu_flags_pointer": publication_cpu_flags,
             "cpu_context_table": virtual_base + executor_cpu_contexts,
+            "cpu_portal_context_table": virtual_base +
+                executor_cpu_portal_contexts,
+            "cpu_transaction_context_table": virtual_base +
+                executor_cpu_transaction_contexts,
             "cpu_stack_low_table": virtual_base + executor_cpu_stack_lows,
             "cpu_stack_high_table": virtual_base + executor_cpu_stack_highs,
             "cpu_entry_component": cpu_entry_component["virtual_address"],
@@ -2544,10 +2954,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "executor_stack": virtual_base + executor_stack_offset,
             "executor_contexts": executor_contexts,
             "executor_stacks": executor_stacks,
+            "portal_contexts": portal_contexts,
+            "portal_stacks": portal_stacks,
+            "portal_contexts_physical": [
+                physical_base + value - virtual_base
+                for value in portal_contexts
+            ],
+            "transaction_contexts": transaction_contexts,
+            "transaction_stacks": transaction_stacks,
+            "transaction_contexts_physical": [
+                physical_base + value - virtual_base
+                for value in transaction_contexts
+            ],
             "percpu_template": template_address,
             "percpu_bytes": template_bytes,
             "percpu_instances": percpu_instance_addresses,
             "percpu_deltas": percpu_deltas,
+            "cpu_topology": cpu_topology_state,
             "gdt_limit": gdt_limit,
             "tss_selector": tss_selector,
             "cpu_descriptor_lineage": descriptor_lineage["id"],
@@ -2556,7 +2979,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "free_page_arena_physical": physical_base + allocator_arena_offset,
             "free_page_bytes": args.free_page_bytes,
             "publication_state": virtual_base + publication_state_offset,
-            "publication_capacity": PUBLICATION_STATE_BYTES,
+            "publication_capacity": PUBLICATION_TRANSACTION_BYTES,
+            "replacement_transaction_state": replacement_transaction_state,
+            "replacement_transaction_state_physical": (physical_base +
+                replacement_transaction_state - virtual_base),
+            "replacement_transaction_state_bytes":
+                REPLACEMENT_TRANSACTION_STATE_BYTES,
+            "replacement_transaction": replacement_component,
             "boot_task": boot_state["task"]["address"],
             "boot_mm": boot_state["mm"]["address"],
             "boot_stack": boot_state["stack"]["address"],
@@ -2568,6 +2997,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 (index + 1) * args.cpu_stack_bytes
                 for index in range(args.cpu_count)
             ],
+            "cpu_stack_lows": [
+                virtual_base + cpu_stacks_offset +
+                index * args.cpu_stack_bytes
+                for index in range(args.cpu_count)
+            ],
+            "halt_koperations": halt_koperations,
+            "native_execution_ranges": native_execution_ranges,
         }
         machine_roots = []
         for cpu, stack_top in enumerate(entry_points["cpu_stack_tops"]):
@@ -2594,6 +3030,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cr3": entry_points["cr3"],
                 "executor_context": executor_contexts[cpu],
                 "executor_stack": executor_stacks[cpu],
+                "portal_context": portal_contexts[cpu],
+                "portal_stack": portal_stacks[cpu],
+                "transaction_context": transaction_contexts[cpu],
+                "transaction_stack": transaction_stacks[cpu],
                 "percpu_instance": percpu_instance_addresses[cpu],
                 "percpu_bytes": template_bytes,
                 "gs_base": percpu_deltas[cpu],
@@ -2632,11 +3072,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "component_probe_store_bytes":
                     component_probe["store_bytes"],
                 "component_probe_idle_portals": 1,
+                "verified_halt_koperations": len(halt_koperations),
                 "dynamic_gs_load64_portals": portal_abis.count(
                     target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64),
                 "unbound_dynamic_immediate_portals": portal_abis.count(
                     target_successor_executor.
                     PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE),
+                "logical_stack_portals": sum(
+                    portal_abis.count(value) for value in (
+                        target_successor_executor.PORTAL_ABI_STACK_POINTER_READ,
+                        target_successor_executor.PORTAL_ABI_STACK_POINTER_WRITE,
+                        target_successor_executor.PORTAL_ABI_STACK_CALL,
+                        target_successor_executor.PORTAL_ABI_IRQ_STACK_CALL)),
                 "component_probe_store_or_mask":
                     component_probe["store_or_mask"],
                 "component_identity": cpu_entry_component["id"],
@@ -2743,6 +3190,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 ("process-layout-lineage.json", None),
                 ("boot-task-mm-state.json", None),
                 ("component-probe-lineage.json", None),
+                ("replacement-transaction-lineage.json", None),
                 ("page-mappings.ndjson", len(page_mappings)),
                 ("verifier-jobs.ndjson", len(verifier_jobs)),
                 ("applied-relocations.ndjson", len(relocation_certificates)),
@@ -2775,6 +3223,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cpu_descriptor_lineage": descriptor_lineage,
                 "process_layout_lineage": process_layout_lineage,
                 "component_probe_lineage": component_probe,
+                "replacement_transaction_lineage": replacement_component,
                 "virtual_base": virtual_base,
                 "physical_base": physical_base,
                 "runtime_authority_profile":
@@ -2800,7 +3249,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "runtime_symbols": len(runtime_symbols),
                 "percpu_sections": percpu_template["sections"],
                 "percpu_instances": len(percpu_instances),
+                "cpu_topology_masks": len(cpu_topology_state["masks"]),
+                "cpu_topology_counts": len(cpu_topology_state["counts"]),
                 "percpu_bpf_relocations": percpu_bpf_relocations,
+                "section_offset_relocations": section_offset_relocations,
                 "percpu_internal_pointer_fixups":
                     len(internal_percpu_fixups) * (args.cpu_count - 1),
                 "cpu_descriptor_roots": len(percpu_instances),
@@ -2817,11 +3269,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "publication_state_pages":
                     PUBLICATION_STATE_BYTES // PAGE_BYTES,
                 "cpu_stacks": args.cpu_count,
-                "executor_contexts": len(executor_contexts),
-                "executor_stacks": len(executor_stacks),
+                "executor_contexts": len(executor_contexts) +
+                    len(portal_contexts) + len(transaction_contexts),
+                "executor_stacks": len(executor_stacks) + len(portal_stacks) +
+                    len(transaction_stacks),
+                "portal_contexts": len(portal_contexts),
+                "portal_stacks": len(portal_stacks),
+                "transaction_contexts": len(transaction_contexts),
+                "transaction_stacks": len(transaction_stacks),
+                "replacement_components": 1,
                 "idt_vectors": len(vector_roots),
                 "mapped_pages": len(page_mappings),
                 "handoff_alias_mappings": len(handoff_aliases),
+                "direct_map_alias_mappings": len(direct_map_aliases),
                 "handoff_bridge_roots": 1,
                 "publication_cpu_flags": args.cpu_count,
                 "page_table_pages": page_table_pages,
@@ -2845,6 +3305,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "compiled_boot_task_mm_state_materialized": True,
             "compiled_boot_mm_bound_to_successor_cr3": True,
             "per_cpu_current_task_bound_to_successor_state": True,
+            "compiled_cpu_topology_state_materialized": True,
             "machine_root_values_materialized": True,
             "per_cpu_successor_reverification_materialized": True,
             "per_cpu_canonical_component_probe_materialized": True,
@@ -2861,6 +3322,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "per_cpu_descriptor_koperations_semantic_bound": True,
             "successor_free_page_arena_instantiated": True,
             "successor_root_publication_state_instantiated": True,
+            "successor_replacement_transaction_state_instantiated": True,
+            "successor_different_digest_replacement_materialized": True,
             "successor_handoff_bridge_semantic_bound": True,
             "successor_handoff_publish_semantic_bound": True,
             "successor_handoff_alias_instantiated": True,

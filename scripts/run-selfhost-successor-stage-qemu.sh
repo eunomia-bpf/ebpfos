@@ -205,7 +205,8 @@ cp "$CONTRACT/root-publication-transaction.bin" \
 for artifact in percpu-instances.ndjson machine-root-table.ndjson \
 	verifier-jobs.ndjson runtime-entry-points.json allocator-state.json \
 	cpu-descriptor-lineage.json process-layout-lineage.json \
-	boot-task-mm-state.json component-probe-lineage.json; do
+	boot-task-mm-state.json component-probe-lineage.json \
+	replacement-transaction-lineage.json; do
 	test -s "$RUNTIME/$artifact"
 	cp "$RUNTIME/$artifact" "$RESULT_DIR/$artifact"
 done
@@ -221,6 +222,8 @@ grep -F "allocator_pages=$allocator_pages allocator_ownership=PASS " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "publication_state=EMPTY_SUCCESSOR_OWNED " \
 	"$RESULT_DIR/runtime-probe.log"
+grep -F "different_digest_replacement=GENERATED_CANONICAL_BPF " \
+	"$RESULT_DIR/runtime-probe.log"
 grep -F "handoff_bridge=GENERATED_RX_ALIAS root_publication=NOT_PERFORMED " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_portal_abi=$component_probe_portal_abi component_probe_idle_portal=$component_probe_idle_portal component_probe_idle_portal_abi=$component_probe_idle_portal_abi " \
@@ -229,7 +232,11 @@ grep -F "component_probe_store=$component_probe_store component_probe_store_reso
 	"$RESULT_DIR/runtime-probe.log"
 publication_commit=${SELFHOST_SUCCESSOR_COMMIT:-0}
 if test "$publication_commit" = 1; then
-	qmp_socket="$RESULT_DIR/qmp.sock"
+	# AF_UNIX paths are limited to 107 usable bytes on Linux.  Evidence paths
+	# intentionally carry the milestone identity and can exceed that limit, so
+	# keep only the transient QMP transport in a short private directory.
+	qmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-qmp.XXXXXX")
+	qmp_socket="$qmp_dir/qmp.sock"
 	set +e
 	qemu-system-x86_64 \
 		-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
@@ -251,6 +258,8 @@ if test "$publication_commit" = 1; then
 	fi
 	wait "$qemu_pid"
 	status=$?
+	rm -f "$qmp_socket"
+	rmdir "$qmp_dir"
 	set -e
 else
 	set +e
@@ -323,6 +332,7 @@ fi
 	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\n'
 	if test "$publication_commit" = 1; then
 		printf 'root_publication=FOUR_CPU_SUCCESSOR_OWNED\ncanonical_post_publication_execution=PASS\npublication_samples=3\ndonor_entry_observations=0\nnative_fallback=0\nexecution_ready=0\n'
+		printf 'different_digest_replacement=PASS\nexact_transactional_rollback=PASS\n'
 	else
 		printf 'root_publication=NOT_PERFORMED\nexecution_ready=0\n'
 	fi

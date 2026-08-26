@@ -1,0 +1,1 @@
+{"bitmap_bytes":128,"bitmap_offset":56,"bytes":4194304,"donor_resource":false,"epoch":1,"format_version":1,"free_pages":1024,"native_fallback":0,"owner":"successor-page-allocator","page_bytes":4096,"pages":1024,"physical_address":42450944,"virtual_address":18446744071839399936}

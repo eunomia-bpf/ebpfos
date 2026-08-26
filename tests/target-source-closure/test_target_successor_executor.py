@@ -18,7 +18,7 @@ import target_koperation_closure as KOPERATIONS  # noqa: E402
 
 
 def executable_harness() -> None:
-    opcodes = {0x00, 0x18, 0x79, 0x7B, 0x85, 0x95, 0xB7}
+    opcodes = {0x00, 0x07, 0x18, 0x79, 0x7B, 0x85, 0x95, 0xB7, 0xBF}
     source = EXECUTOR.interpreter_source(opcodes, 2048, 16, 100000)
     tag = int(VERIFIER.RUNTIME_AUTHORITY_PROFILE.removeprefix("sha256:")[:16], 16)
     harness = source + f"""
@@ -50,15 +50,31 @@ int main(void)
         [0x308] = 0x95,
     }};
     static u8 stack[2048 * 16];
-    static u8 x86_portal[7] = {{0x0f, 0x0b, 1, 0, 0, 0, 0xc3}};
+    static u8 x86_portal[96] = {{
+        [0] = 0x0f, [1] = 0x0b, [2] = 1, [6] = 0xc3,
+        [16] = 0x48, [17] = 0x89, [18] = 0xfc, [19] = 0xe8,
+        [20] = 0x18, [24] = 0x48, [25] = 0x89, [26] = 0xe0,
+        [27] = 0xc3,
+        [48] = 0x55, [49] = 0x48, [50] = 0x89, [51] = 0xe5,
+        [52] = 0x57, [53] = 0x56, [54] = 0x52, [55] = 0x51,
+        [56] = 0x50, [57] = 0x41, [58] = 0x50, [59] = 0x41,
+        [60] = 0x51, [61] = 0x41, [62] = 0x52, [63] = 0x41,
+        [64] = 0x53, [65] = 0xe8, [66] = 0xba, [67] = 0xff,
+        [68] = 0xff, [69] = 0xff, [70] = 0x41, [71] = 0x5b,
+        [72] = 0x41, [73] = 0x5a, [74] = 0x41, [75] = 0x59,
+        [76] = 0x41, [77] = 0x58, [78] = 0x58, [79] = 0x59,
+        [80] = 0x5a, [81] = 0x5e, [82] = 0x5f, [83] = 0x5d,
+        [84] = 0xc3}};
     static u64 percpu_value = 77;
     struct ebpfos_successor_verifier_job jobs[1] = {{0}};
     struct ebpfos_successor_resource resources[6];
-    struct ebpfos_successor_portal portals[2];
+    struct ebpfos_successor_portal portals[6];
     struct ebpfos_successor_context ctx = {{0}};
     struct ebpfos_successor_invocation invocation = {{
         .arguments = {{0}}, .value = 0}};
     struct ebpfos_successor_native_frame frame = {{0}};
+    u64 irq_regs[11] = {{0}};
+    u64 *irq_frame = (u64 *)(unsigned long)(stack + 0x700);
     u64 native = (u64)(unsigned long)&native_add;
     resources[0] = (struct ebpfos_successor_resource){{
         0x1000, sizeof(code), code, 1, RIGHT_R | RIGHT_X, RESOURCE_BPF_CODE}};
@@ -77,11 +93,23 @@ int main(void)
         native, 1, (u8 *)(unsigned long)native, 1,
         RIGHT_R | RIGHT_X, RESOURCE_NATIVE_CODE}};
     portals[0] = (struct ebpfos_successor_portal){{
-        native, 0, 0, PORTAL_BPF_TO_NATIVE, PORTAL_ABI_DIRECT, 0}};
+        native, 0, 0, 0, 0, PORTAL_BPF_TO_NATIVE, PORTAL_ABI_DIRECT, 0}};
     portals[1] = (struct ebpfos_successor_portal){{
-        0x1100, 0, 1, PORTAL_NATIVE_TO_BPF, PORTAL_ABI_DIRECT, 0}};
+        0x1100, 0, 0, 0, 1, PORTAL_NATIVE_TO_BPF, PORTAL_ABI_DIRECT, 0}};
+    portals[2] = (struct ebpfos_successor_portal){{
+        native, 0, 0, 0, 2, PORTAL_BPF_TO_NATIVE,
+        PORTAL_ABI_STACK_POINTER_READ, 0}};
+    portals[3] = (struct ebpfos_successor_portal){{
+        native, 0, 0, 0, 3, PORTAL_BPF_TO_NATIVE,
+        PORTAL_ABI_STACK_POINTER_WRITE, 0}};
+    portals[4] = (struct ebpfos_successor_portal){{
+        0x3010, 0, 0, 0, 4, PORTAL_BPF_TO_NATIVE,
+        PORTAL_ABI_STACK_CALL, 0}};
+    portals[5] = (struct ebpfos_successor_portal){{
+        native, 0, 0x1300, 0x1300, 5, PORTAL_BPF_TO_NATIVE,
+        PORTAL_ABI_IRQ_STACK_CALL, 0}};
     ctx.resources = resources; ctx.portals = portals;
-    ctx.resource_count = 6; ctx.portal_count = 2; ctx.epoch = 1;
+    ctx.resource_count = 6; ctx.portal_count = 6; ctx.epoch = 1;
     ctx.runtime_authority_profile = 0x{tag:016x}ULL;
     ctx.stack_virtual_start = 0x4000; ctx.stack_bytes = sizeof(stack);
     ctx.percpu_template_start = 0x6000;
@@ -96,6 +124,33 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1200, &invocation) ||
         invocation.value != 42) return 3;
+    code[0x240] = 0x85; code[0x241] = 0xf0; code[0x244] = 2;
+    code[0x248] = 0x95;
+    ctx.fuel = 1000; invocation.value = 0;
+    if (__ebpfos_successor_root_executor(&ctx, 0x1240, &invocation) ||
+        invocation.value != 0x4800) return 9;
+    code[0x250] = 0xbf; code[0x251] = 0xa1;
+    code[0x258] = 0x07; code[0x259] = 0x01;
+    code[0x25c] = 0xf0; code[0x25d] = 0xff;
+    code[0x25e] = 0xff; code[0x25f] = 0xff;
+    code[0x260] = 0x85; code[0x261] = 0xf0; code[0x264] = 3;
+    code[0x268] = 0xbf; code[0x269] = 0xa0;
+    code[0x270] = 0x95;
+    ctx.fuel = 1000; invocation.value = 0;
+    if (__ebpfos_successor_root_executor(&ctx, 0x1250, &invocation) ||
+        invocation.value != 0x47f0) return 10;
+    code[0x280] = 0xbf; code[0x281] = 0xa1;
+    code[0x288] = 0x85; code[0x289] = 0xf0; code[0x28c] = 4;
+    code[0x290] = 0x95;
+    ctx.fuel = 1000; invocation.value = 0;
+    if (__ebpfos_successor_root_executor(&ctx, 0x1280, &invocation) ||
+        invocation.value != 0x4800) return 11;
+    irq_regs[1] = 0x4700; irq_regs[10] = 0x4800;
+    irq_frame[2] = 0x1100; irq_frame[3] = 0x4800;
+    irq_frame[4] = 0x4700; irq_frame[5] = 0x4800;
+    irq_frame[6] = 0x4800; ctx.fuel = 1000;
+    if (invoke_portal(&ctx, irq_regs, 5) || irq_frame[0] ||
+        irq_frame[1] != 0x4800) return 12;
     ctx.fuel = 1000; invocation.value = 0;
     {{ int status = __ebpfos_successor_root_executor(
            &ctx, 0x1220, &invocation);
@@ -109,7 +164,7 @@ int main(void)
     if (__ebpfos_successor_native_portal_trap(&ctx, &frame) ||
         frame.rax != 9 || frame.rip != 0x3006) return 4;
     jobs[0].program = 0x1300; jobs[0].program_bytes = 16;
-    jobs[0].portal_count = 2; jobs[0].stack_bytes = 2048;
+    jobs[0].portal_count = 6; jobs[0].stack_bytes = 2048;
     jobs[0].max_steps = 100000; jobs[0].max_call_depth = 16;
     jobs[0].runtime_authority_profile = 0x{tag:016x}ULL;
     __ebpfos_successor_verifier_entry = 0x1300;
@@ -150,11 +205,25 @@ def main() -> int:
     assert "RIGHT_R | RIGHT_X" in source
     assert "source == 15" in source
     assert "source != 1" in source
-    assert "successor_koperation_dynamic_gs_load64" in source
+    assert "r[0] = get64(percpu_source);" in source
     assert "PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE" in source
     assert f"PERCPU_LDDW_SRC = {VERIFIER.PERCPU_LDDW_SRC_REG}" in source
     assert "percpu_lddw(ctx, value, &value)" in source
     assert "call context_for_stack" in source
+    assert "static u32 cpu_for_stack" in source
+    assert "__ebpfos_successor_cpu_portal_contexts[cpu]" in source
+    assert "__ebpfos_successor_cpu_transaction_contexts[cpu]" in source
+    assert "nested = ctx->active != 0;" in source
+    assert "volatile u32 depth;" in source
+    assert "volatile u32 active;" in source
+    assert source.count('__asm__ __volatile__("" ::: "memory");') == 2
+    assert "if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;" in source
+    assert "ctx->fuel = saved_fuel;" in source
+    assert "ctx->fault_pc = pc;" in source
+    assert "ctx->fault_address = address;" in source
+    assert "ctx->native_entry_portal = index;" in source
+    assert "__ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status" in source
+    assert '"cmpl $-9, %eax\\n"' in source
     assert "wrmsr" in source
     assert "lgdtq 0(%rsp)" in source
     assert "ltr %ax" in source
@@ -164,6 +233,9 @@ def main() -> int:
     assert "__ebpfos_successor_cpu_root_entry" in source
     assert "__ebpfos_successor_cpu_bootstrap" in source
     assert "__ebpfos_successor_cpu_component_probe" in source
+    assert "__ebpfos_successor_cpu_component_executor" in source
+    assert "struct ebpfos_successor_machine" in source
+    assert "machine->valid = 1" in source
     assert "__ebpfos_successor_component_probe_fuel" in source
     assert "__ebpfos_successor_component_probe_portal" in source
     assert "__ebpfos_successor_component_probe_idle_portal" in source
@@ -179,8 +251,16 @@ def main() -> int:
     assert "__ebpfos_successor_handoff_preflight" in source
     assert "__ebpfos_successor_handoff_publish" in source
     assert "__ebpfos_successor_publication_cpu_flags" in source
-    assert '"call __ebpfos_successor_cpu_component_probe\\n"' in source
-    assert '"movq $2, (%rdx,%rdi,8)\\n"' in source
+    assert '"call __ebpfos_successor_cpu_component_executor\\n"' in source
+    assert "__ebpfos_successor_publication_cpu_flags[cpu] = 2" in source
+    assert "status = successor_transaction_step(cpu);" in source
+    assert "TRANSACTION_REPLACEMENT = 2" in source
+    assert "TRANSACTION_ROLLED_BACK = 3" in source
+    assert "state->target = state->replacement_target;" in source
+    assert "state->target = state->source_target;" in source
+    assert "state->exact_rollback = 1;" in source
+    assert "RESOURCE_ROOT_GRAPH = 10" in source
+    assert '"movq $-1, (%rdx,%rdi,8)\\n"' in source
     assert '"movq $1, (%rax,%rdi,8)\\n"' in source
     assert '"jmpq *%r9\\n"' in source
     assert '"movq %rsp, %r10\\n"' in source
@@ -211,6 +291,17 @@ def main() -> int:
     }
     assert EXECUTOR.portal_abi(portal) == \
         EXECUTOR.PORTAL_ABI_DYNAMIC_GS_LOAD64
+    pointer_slot = dict(portal)
+    pointer_slot["semantic_descriptor"] = dict(portal["semantic_descriptor"])
+    pointer_slot["semantic_descriptor"]["template"] = "movq %gs:$1, $0"
+    pointer_slot["semantic_descriptor"]["constraints"] = \
+        "=r,*m,~{dirflag},~{fpsr},~{flags}"
+    pointer_slot["semantic_descriptor"]["arguments"] = [{
+        "llvm_prefix": "ptr elementtype(ptr)", "type": "ptr",
+        "value": "dynamic", "value_kind": "dynamic",
+    }]
+    assert EXECUTOR.portal_abi(pointer_slot) == \
+        EXECUTOR.PORTAL_ABI_DYNAMIC_GS_LOAD64
     portal["semantic_descriptor"] = {
         "abi": "direct", "signature": "i64(ptr)",
         "template": "movq %gs:$1, $0",
@@ -238,7 +329,33 @@ def main() -> int:
             "abi": "direct", "operation": "read", "register": "rsp",
             "value_type": "i64",
         },
-    }) == EXECUTOR.PORTAL_ABI_DIRECT
+    }) == EXECUTOR.PORTAL_ABI_STACK_POINTER_READ
+    assert EXECUTOR.portal_abi({
+        "direction": "bpf-to-native", "semantic_descriptor": {
+            "abi": "direct", "operation": "write", "register": "rsp",
+            "value_type": "i64",
+        },
+    }) == EXECUTOR.PORTAL_ABI_STACK_POINTER_WRITE
+    assert EXECUTOR.portal_abi({
+        "direction": "bpf-to-native", "semantic_descriptor": {
+            "abi": "direct", "signature": "i64(i64)",
+            "template": "call preempt_schedule_thunk",
+            "constraints": "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}",
+            "arguments": [{
+                "llvm_prefix": "i64", "type": "i64", "value": "dynamic",
+                "value_kind": "dynamic",
+            }],
+        },
+    }) == EXECUTOR.PORTAL_ABI_STACK_CALL
+    assert EXECUTOR.portal_abi({
+        "direction": "bpf-to-native", "semantic_descriptor": {
+            "abi": "typed-frame",
+            "signature": "sret:{ ptr, i64 }(ptr,ptr,ptr,ptr,i64)",
+            "template": EXECUTOR.IRQ_STACK_CALL_TEMPLATE,
+            "constraints": EXECUTOR.IRQ_STACK_CALL_CONSTRAINTS,
+            "arguments": EXECUTOR.IRQ_STACK_CALL_ARGUMENTS,
+        },
+    }) == EXECUTOR.PORTAL_ABI_IRQ_STACK_CALL
     lidt = KOPERATIONS.decode_system_instruction(
         bytes.fromhex("0f015c2410"), "lidt")
     sidt = KOPERATIONS.decode_system_instruction(

@@ -19,6 +19,7 @@ import source_component  # noqa: E402
 import target_component_graph  # noqa: E402
 import target_source_closure  # noqa: E402
 import target_successor_executor  # noqa: E402
+import target_successor_runtime  # noqa: E402
 import target_successor_verifier  # noqa: E402
 
 
@@ -63,6 +64,10 @@ def main() -> int:
             manifest.get("successor_free_page_arena_instantiated") is not True or
             manifest.get("successor_root_publication_state_instantiated")
             is not True or
+            manifest.get("successor_replacement_transaction_state_instantiated")
+            is not True or
+            manifest.get("successor_different_digest_replacement_materialized")
+            is not True or
             manifest.get("successor_handoff_bridge_semantic_bound") is not True or
             manifest.get("successor_handoff_alias_instantiated") is not True or
             manifest.get("successor_allocator_component_state_migration_required")
@@ -74,6 +79,7 @@ def main() -> int:
                  "cpu-descriptor-lineage.json",
                  "process-layout-lineage.json", "boot-task-mm-state.json",
                  "component-probe-lineage.json",
+                 "replacement-transaction-lineage.json",
                  "machine-root-table.ndjson", "verifier-jobs.ndjson",
                  "percpu-instances.ndjson", "runtime-symbols.ndjson",
                  "applied-relocations.ndjson", "allocator-state.json"):
@@ -121,6 +127,8 @@ def main() -> int:
         directory / "boot-task-mm-state.json")
     component_probe = target_source_closure.load_canonical(
         directory / "component-probe-lineage.json")
+    replacement = target_source_closure.load_canonical(
+        directory / "replacement-transaction-lineage.json")
     runtime_symbol_by_name = {
         value["name"]: value for value in runtime_symbols if value.get("name")
     }
@@ -348,15 +356,21 @@ def main() -> int:
         value for value in resources
         if value["kind"] == 10 and value["rights"] == 3 and
         value["virtual_address"] == authoritative_entries["publication_state"] and
-        value["bytes"] == authoritative_entries["publication_capacity"] and
+        value["bytes"] == target_successor_runtime.PUBLICATION_STATE_BYTES and
         value["donor_resource"] is False]
     publication_offset = authoritative_entries["publication_state"] - base
     publication_state = authoritative[
         publication_offset:publication_offset +
-        authoritative_entries["publication_capacity"]]
+        target_successor_runtime.PUBLICATION_STATE_BYTES]
     if (len(publication_resources) != 1 or
             manifest["counts"]["publication_state_pages"] != 1 or
-            authoritative_entries["publication_capacity"] != 4096 or
+            authoritative_entries["publication_capacity"] !=
+            target_successor_runtime.PUBLICATION_TRANSACTION_BYTES or
+            authoritative_entries["replacement_transaction_state"] !=
+            authoritative_entries["publication_state"] +
+            target_successor_runtime.PUBLICATION_TRANSACTION_BYTES or
+            authoritative_entries["replacement_transaction_state_bytes"] !=
+            target_successor_runtime.REPLACEMENT_TRANSACTION_STATE_BYTES or
             len(publication_state) != 4096 or any(publication_state)):
         raise ValueError("successor root publication state differs")
     cpu_roots = [value for value in roots if value["kind"] == "cpu-context"]
@@ -397,6 +411,10 @@ def main() -> int:
                 authoritative_entries["executor_contexts"][value["cpu"]] or
                 value["executor_stack"] !=
                 authoritative_entries["executor_stacks"][value["cpu"]] or
+                value["transaction_context"] !=
+                authoritative_entries["transaction_contexts"][value["cpu"]] or
+                value["transaction_stack"] !=
+                authoritative_entries["transaction_stacks"][value["cpu"]] or
                 value["percpu_instance"] !=
                 authoritative_entries["percpu_instances"][value["cpu"]] or
                 value["percpu_bytes"] != authoritative_entries["percpu_bytes"] or
@@ -412,6 +430,9 @@ def main() -> int:
         raise ValueError("successor four-CPU root values differ")
     if (len(set(authoritative_entries["executor_contexts"])) != 4 or
             len(set(authoritative_entries["executor_stacks"])) != 4 or
+            len(set(authoritative_entries["portal_contexts"])) != 4 or
+            len(set(authoritative_entries["transaction_contexts"])) != 4 or
+            len(set(authoritative_entries["transaction_stacks"])) != 4 or
             len(set(authoritative_entries["percpu_instances"])) != 4 or
             manifest["counts"].get("component_probe_roots") != 4):
         raise ValueError("successor executor state is shared across CPUs")
@@ -657,6 +678,8 @@ def main() -> int:
             raise ValueError("successor verifier-visible per-CPU LDDW differs")
     for name, expected in (
             ("cpu_context_table", authoritative_entries["executor_contexts"]),
+            ("cpu_transaction_context_table",
+             authoritative_entries["transaction_contexts"]),
             ("cpu_stack_low_table", [
                 value["sp"] - manifest["inputs"]["cpu_stack_bytes"]
                                      for value in cpu_roots]),
@@ -688,7 +711,7 @@ def main() -> int:
             handoff_roots[0].get("donor_resource") is not False or
             handoff_roots[0].get("native_fallback") != 0):
         raise ValueError("successor generated handoff root differs")
-    if (len(verifier_jobs) != 10 or
+    if (len(verifier_jobs) != 11 or
             any(value["native_fallback"] != 0 or
                 value["program_bytes"] % 8 or
                 value["percpu_template_start"] !=
@@ -696,6 +719,25 @@ def main() -> int:
                 value["percpu_bytes"] != authoritative_entries["percpu_bytes"]
                 for value in verifier_jobs)):
         raise ValueError("successor verifier job closure differs")
+    replacement_symbol = one_symbol(
+        target_successor_runtime.REPLACEMENT_SYMBOL)
+    source_symbol = one_symbol(replacement["source_symbol"])
+    replacement_job_values = [
+        value for value in verifier_jobs
+        if value["program"] == replacement["replacement_address"]]
+    if (replacement !=
+            manifest["inputs"].get("replacement_transaction_lineage") or
+            replacement["source_identity"] != source_symbol["id"] or
+            replacement["source_address"] != source_symbol["virtual_address"] or
+            replacement["replacement_address"] !=
+            replacement_symbol["virtual_address"] or
+            replacement["source_digest"] == replacement["replacement_digest"] or
+            replacement["compiler_transform"] !=
+            "canonical-register-self-move-prefix-v1" or
+            replacement["donor_resource"] is not False or
+            replacement["native_fallback"] != 0 or
+            len(replacement_job_values) != 1):
+        raise ValueError("successor different-digest replacement differs")
     for job in verifier_jobs:
         executable = [resource for resource in resources
                       if resource["kind"] == 1 and resource["rights"] == 5 and
@@ -734,24 +776,26 @@ def main() -> int:
         if struct.unpack_from("<Q", authoritative, offset)[0] != expected:
             raise ValueError("successor component probe parameter differs")
     portal_offset = (authoritative_entries["portal_table"] - base +
-                     component_probe["portal_index"] * 32)
-    portal_value = struct.unpack_from("<QQIIII", authoritative, portal_offset)
+                     component_probe["portal_index"] * 48)
+    portal_value = struct.unpack_from("<QQQQIIII", authoritative, portal_offset)
     if (portal_value[1] != component_probe["descriptor_identity_low"] or
-            portal_value[2] != component_probe["portal_index"] or
-            portal_value[3] != 1 or
-            portal_value[4] != component_probe["portal_abi"] or
-            portal_value[5] != 0):
+            portal_value[2] != 0 or portal_value[3] != 0 or
+            portal_value[4] != component_probe["portal_index"] or
+            portal_value[5] != 1 or
+            portal_value[6] != component_probe["portal_abi"] or
+            portal_value[7] != 0):
         raise ValueError("successor component probe portal ABI differs")
     idle_portal_offset = (authoritative_entries["portal_table"] - base +
-                          component_probe["idle_portal_index"] * 32)
+                          component_probe["idle_portal_index"] * 48)
     idle_portal_value = struct.unpack_from(
-        "<QQIIII", authoritative, idle_portal_offset)
+        "<QQQQIIII", authoritative, idle_portal_offset)
     if (idle_portal_value[1] !=
             component_probe["idle_descriptor_identity_low"] or
-            idle_portal_value[2] != component_probe["idle_portal_index"] or
-            idle_portal_value[3] != 1 or
-            idle_portal_value[4] != component_probe["idle_portal_abi"] or
-            idle_portal_value[5] != 0):
+            idle_portal_value[2] != 0 or idle_portal_value[3] != 0 or
+            idle_portal_value[4] != component_probe["idle_portal_index"] or
+            idle_portal_value[5] != 1 or
+            idle_portal_value[6] != component_probe["idle_portal_abi"] or
+            idle_portal_value[7] != 0):
         raise ValueError("successor component idle portal ABI differs")
     runtime_path = directory / "successor-executor-probe.bin"
     runtime_artifact = manifest["artifacts"][runtime_path.name]
@@ -792,7 +836,8 @@ def main() -> int:
 #endif
 typedef uint8_t u8; typedef uint32_t u32; typedef uint64_t u64;
 struct resource {{ u64 start, bytes; u8 *host; u64 epoch; u32 rights, kind; }};
-struct portal {{ u64 target, tag; u32 index, direction, abi, reserved; }};
+struct portal {{ u64 target, tag, semantic_target0, semantic_target1;
+    u32 index, direction, abi, reserved; }};
 struct call_frame {{ u64 return_pc, r6, r7, r8, r9, r10; }};
 struct context {{
     struct resource *resources; struct portal *portals;
@@ -939,7 +984,8 @@ int main(int argc, char **argv)
           "boot_task_mm_root=PASS current_task_cpus=4 "
           "allocator_pages=%d allocator_ownership=PASS "
           "publication_state=EMPTY_SUCCESSOR_OWNED "
-          "successor_reverification_jobs=10 successor_reverification_execution=PASS "
+          "successor_reverification_jobs=11 successor_reverification_execution=PASS "
+          "different_digest_replacement=GENERATED_CANONICAL_BPF "
           "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION "
           "component_probe_fuel=%d component_probe_portal=%d "
           "component_probe_portal_abi=%d "
