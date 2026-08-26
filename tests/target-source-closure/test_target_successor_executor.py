@@ -73,7 +73,7 @@ int main(void)
     static u64 percpu_value = 77;
     struct ebpfos_successor_verifier_job jobs[1] = {{0}};
     struct ebpfos_successor_resource resources[6];
-    struct ebpfos_successor_portal portals[7];
+    struct ebpfos_successor_portal portals[8];
     struct ebpfos_successor_context ctx = {{0}};
     struct ebpfos_successor_invocation invocation = {{
         .arguments = {{0}}, .value = 0}};
@@ -91,7 +91,7 @@ int main(void)
     resources[2] = (struct ebpfos_successor_resource){{
         0x4000, sizeof(stack), stack, 1, RIGHT_R | RIGHT_W, RESOURCE_STACK}};
     resources[3] = (struct ebpfos_successor_resource){{
-        0x5000, sizeof(jobs), (u8 *)(unsigned long)jobs, 1,
+        0xc000, sizeof(jobs), (u8 *)(unsigned long)jobs, 1,
         RIGHT_R, RESOURCE_DATA}};
     resources[4] = (struct ebpfos_successor_resource){{
         0xd000, sizeof(percpu_value), (u8 *)(unsigned long)&percpu_value, 1,
@@ -118,13 +118,25 @@ int main(void)
     portals[6] = (struct ebpfos_successor_portal){{
         native, 0, 0, 8, 6, PORTAL_BPF_TO_NATIVE,
         PORTAL_ABI_DYNAMIC_GS_LOAD64, 5}};
+    portals[7] = (struct ebpfos_successor_portal){{
+        native, 0, 0, 0, 7, PORTAL_BPF_TO_NATIVE,
+        PORTAL_ABI_PAGE_CLEAR, 5}};
     ctx.resources = resources; ctx.portals = portals;
-    ctx.resource_count = 6; ctx.portal_count = 7; ctx.epoch = 1;
+    ctx.resource_count = 6; ctx.portal_count = 8; ctx.epoch = 1;
     ctx.runtime_authority_profile = 0x{tag:016x}ULL;
     ctx.stack_virtual_start = 0x4000; ctx.stack_bytes = sizeof(stack);
     ctx.percpu_template_start = 0x6000;
     ctx.percpu_instance_start = 0xd000; ctx.percpu_bytes = 8;
     ctx.percpu_delta = 0x7000;
+    for (u32 clear_index = 0; clear_index != 4096; ++clear_index)
+        stack[0x1000 + clear_index] = 0xa5;
+    irq_regs[1] = 0x4700; irq_regs[2] = 0; irq_regs[3] = 4096;
+    irq_regs[4] = 0x5000; irq_regs[5] = 0x4800; irq_regs[10] = 0x4800;
+    if (invoke_portal(&ctx, irq_regs, 7)) return 19;
+    for (u32 clear_index = 0; clear_index != 4096; ++clear_index)
+        if (stack[0x1000 + clear_index]) return 20;
+    if (irq_frame[0] || irq_frame[1] != 0x6000 ||
+        irq_frame[2] != 0x4800) return 21;
     __ebpfos_successor_memset_component = 0x1100;
     __ebpfos_successor_memset_component_identity_low =
         MEMSET_ACCELERATOR_IDENTITY_LOW;
@@ -196,11 +208,11 @@ int main(void)
     if (__ebpfos_successor_native_portal_trap(&ctx, &frame) ||
         frame.rax != 9 || frame.rip != 0x3006) return 4;
     jobs[0].program = 0x1300; jobs[0].program_bytes = 16;
-    jobs[0].portal_count = 7; jobs[0].stack_bytes = 2048;
+    jobs[0].portal_count = 8; jobs[0].stack_bytes = 2048;
     jobs[0].max_steps = 100000; jobs[0].max_call_depth = 16;
     jobs[0].runtime_authority_profile = 0x{tag:016x}ULL;
     __ebpfos_successor_verifier_entry = 0x1300;
-    __ebpfos_successor_verifier_jobs = 0x5000;
+    __ebpfos_successor_verifier_jobs = 0xc000;
     __ebpfos_successor_verifier_job_count = 1;
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_cpu_bootstrap(&ctx, 0x1100, &invocation) ||

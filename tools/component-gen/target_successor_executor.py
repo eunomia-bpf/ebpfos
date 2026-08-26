@@ -1278,8 +1278,13 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
         clear_destination = resolve(
             ctx, r[4], 4096, RIGHT_R | RIGHT_W, RESOURCE_ANY);
         if (!clear_destination) return BAD_MEMORY;
-        for (copy_count = 0; copy_count != 4096; ++copy_count)
-            clear_destination[copy_count] = 0;
+        copy_count = 4096 / sizeof(u64);
+        /* The admitted descriptor's alternative instruction is exactly
+         * "shrq $3; rep stosq".  Execute that hash-bound, policy-free
+         * machine effect after checking authority for the complete page. */
+        __asm__ __volatile__("rep stosq"
+                             : "+D"(clear_destination), "+c"(copy_count)
+                             : "a"(0ULL) : "memory");
         if (store(ctx, r[1], 0, 0, 8) ||
             store(ctx, r[1], 8, r[4] + 4096, 8) ||
             store(ctx, r[1], 16, r[5], 8))
