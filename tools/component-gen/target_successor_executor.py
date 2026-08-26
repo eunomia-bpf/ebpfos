@@ -807,7 +807,7 @@ static u16 swap16(u16 x) {{ return (u16)((x << 8) | (x >> 8)); }}
 static u32 swap32(u32 x) {{ return __builtin_bswap32(x); }}
 static u64 swap64(u64 x) {{ return __builtin_bswap64(x); }}
 
-static inline int writes_register(u8 code)
+static __attribute__((always_inline)) inline int writes_register(u8 code)
 {{
     u8 opcode_class = code & 7;
     /* LDDW plus the LDX/ALU/ALU64 classes are the complete eBPF
@@ -854,9 +854,9 @@ static u8 *resolve(struct ebpfos_successor_context *ctx, u64 address,
     return resolve_with_index(ctx, address, bytes, rights, kind, (u64 *)0);
 }}
 
-static u8 *resolve_cached(struct ebpfos_successor_context *ctx,
-                          u64 address, u64 bytes, u32 rights, u32 kind,
-                          u64 *resource_index)
+static __attribute__((always_inline)) inline u8 *resolve_cached(
+        struct ebpfos_successor_context *ctx, u64 address, u64 bytes,
+        u32 rights, u32 kind, u64 *resource_index)
 {{
     u64 index = *resource_index;
     if (bytes && address + bytes >= address && index < ctx->resource_count) {{
@@ -956,7 +956,8 @@ static int percpu_gs_address(struct ebpfos_successor_context *ctx,
     return OK;
 }}
 
-static int fetch(struct ebpfos_successor_context *ctx, u64 pc, u8 out[8])
+static __attribute__((always_inline)) inline int fetch(
+        struct ebpfos_successor_context *ctx, u64 pc, u8 out[8])
 {{
     u8 *source = resolve_cached(
         ctx, pc, 8, RIGHT_R | RIGHT_X, RESOURCE_BPF_CODE,
