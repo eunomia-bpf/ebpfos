@@ -429,7 +429,8 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
                        interrupt_enable_portal: int,
                        interrupt_enable_identity_low: int,
                        memset_accelerator_identity_low: int = 0,
-                       memcpy_accelerator_identity_low: int = 0) -> str:
+                       memcpy_accelerator_identity_low: int = 0,
+                       opcode_counts: Mapping[int, int] | None = None) -> str:
     if stack_bytes < 512 or stack_bytes & 7:
         fail("successor executor stack frame size is invalid")
     if not 1 <= max_call_depth <= 64 or max_steps < 1:
@@ -499,9 +500,11 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
                       "BAD_PORTAL", "BAD_DIVIDE"):
             body = body.replace(f"return {error};", f"FAIL({error});")
         cases[opcode] = body
+    counts = opcode_counts or {}
     emitted = "\n".join(
         f"        case 0x{opcode:02x}: {cases[opcode]} break;"
-        for opcode in sorted(opcodes - {0x00}))
+        for opcode in sorted(
+            opcodes - {0x00}, key=lambda value: (-counts.get(value, 0), value)))
     return f"""\
 /* Generated from the authenticated tinyconfig canonical-BPF opcode profile. */
 typedef unsigned char u8;
@@ -2839,6 +2842,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("executor verifier profile identity differs")
     profile = target_source_closure.load_canonical(profile_path)
     opcodes = observed_opcodes(profile)
+    opcode_counts = {
+        opcode: profile["opcodes"][f"0x{opcode:02x}"] for opcode in opcodes
+    }
     stack_low = profile.get("stack_low_watermark")
     if (not isinstance(stack_low, int) or stack_low >= 0 or
             -stack_low > args.successor_stack_frame_bytes):
@@ -2847,7 +2853,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         opcodes, args.successor_stack_frame_bytes,
         args.max_call_depth, args.max_steps, interrupt_enable["index"],
         interrupt_enable_identity_low, memset_accelerator_identity_low,
-        memcpy_accelerator_identity_low)
+        memcpy_accelerator_identity_low, opcode_counts)
     families, target_ids = semantic_families(semantics_path, extension_paths)
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-successor-executor-", dir=output.parent))

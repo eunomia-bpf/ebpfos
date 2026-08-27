@@ -401,6 +401,10 @@ def main() -> int:
            source[slow_start:invoke_start]
     assert "portal->abi == PORTAL_ABI_DYNAMIC_GS_LOAD64 ||" in \
            source[invoke_start:]
+    hot_source = EXECUTOR.interpreter_source(
+        {0x05, 0xbf}, 2048, 16, 100000, 1, 0x1234,
+        opcode_counts={0xbf: 2, 0x05: 1})
+    assert hot_source.index("case 0xbf") < hot_source.index("case 0x05")
     assert "ctx->fuel > __ebpfos_successor_component_probe_fuel" in source
     assert "encoding[0] != 0x85" in source
     assert "encoding[8] != 0x95" in source
