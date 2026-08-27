@@ -26,6 +26,7 @@ BPF_JA = 0x05
 BPF_LDDW = 0x18
 BPF_EXIT = 0x95
 BPF_ADD64_IMM = 0x07
+BPF_ADD64_REG = 0x0f
 BPF_LDX_W = 0x61
 BPF_LDX_DW = 0x79
 BPF_LSH64_IMM = 0x67
@@ -440,12 +441,93 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         place for owner in selected
         for place, provider in direct_sites[owner["id"]].items()
         if place not in preserved_places and pointer_return_provider(provider)}
+    def koperation_integer_result_builds_pointer(
+            owner: Mapping[str, Any], place: int,
+            portal: Mapping[str, Any]) -> bool:
+        semantics = provider_semantics.get(portal.get("provider_id"))
+        signature = semantics.get("signature") if isinstance(
+            semantics, Mapping) else None
+        if not isinstance(signature, str) or not re.fullmatch(
+                r"i(?:1|8|16|32|64)", signature.split("(", 1)[0]):
+            return False
+        start = owner["arena_offset"]
+        body = code[start:start + owner["bytes"]]
+        initial = (place - start) // 8 + 1
+        relocation_places = {
+            (value["target_arena_offset"] - start) // 8
+            for value in owner_relocations[owner["id"]]
+            if value.get("relocation") == "R_BPF_64_64"}
+        integer_aliases = 1
+        address_aliases = 0
+        index = initial
+        while index < min(len(body) // 8, initial + 32):
+            opcode, registers, _, _ = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            destination = registers & 15
+            source = registers >> 4
+            if opcode == BPF_LDDW:
+                integer_aliases &= ~(1 << destination)
+                address_aliases = (address_aliases & ~(1 << destination)) | \
+                    ((1 << destination) if index in relocation_places else 0)
+                index += 2
+                continue
+            if opcode == BPF_MOV64_REG:
+                integer_aliases = (integer_aliases & ~(1 << destination)) | \
+                    ((1 << destination)
+                     if integer_aliases & (1 << source) else 0)
+                address_aliases = (address_aliases & ~(1 << destination)) | \
+                    ((1 << destination)
+                     if address_aliases & (1 << source) else 0)
+            elif opcode == BPF_ADD64_REG:
+                if ((integer_aliases & (1 << destination) and
+                     address_aliases & (1 << source)) or
+                        (address_aliases & (1 << destination) and
+                         integer_aliases & (1 << source))):
+                    return True
+                if not address_aliases & ((1 << destination) |
+                                          (1 << source)) and \
+                        integer_aliases & ((1 << destination) |
+                                           (1 << source)):
+                    integer_aliases |= 1 << destination
+                else:
+                    integer_aliases &= ~(1 << destination)
+                address_aliases &= ~(1 << destination)
+            elif opcode in (BPF_CALL, BPF_EXIT, BPF_JA):
+                break
+            elif opcode & 0x07 in (4, 7):
+                operation = opcode & 0xf0
+                if operation == 0xb0:
+                    integer_aliases = (
+                        integer_aliases & ~(1 << destination)) | \
+                        ((1 << destination)
+                         if opcode & 0x08 and
+                         integer_aliases & (1 << source) else 0)
+                elif opcode & 0x08 and integer_aliases & (1 << source):
+                    integer_aliases |= 1 << destination
+                address_aliases &= ~(1 << destination)
+            elif opcode & 0x07 in (0, 1):
+                integer_aliases &= ~(1 << destination)
+                address_aliases &= ~(1 << destination)
+            index += 1
+        return False
+
+    scalar_address_offset_portal_places = {
+        relocation["target_arena_offset"]
+        for owner in selected
+        for relocation in owner_relocations[owner["id"]]
+        if relocation.get("relocation") == "R_BPF_64_32" and
+        relocation.get("id") in portal_by_relocation and
+        koperation_integer_result_builds_pointer(
+            owner, relocation["target_arena_offset"],
+            portal_by_relocation[relocation["id"]])}
     pointer_result_portal_places = {
         relocation["target_arena_offset"]
         for owner in selected
         for relocation in owner_relocations[owner["id"]]
         if relocation.get("relocation") == "R_BPF_64_32" and
         relocation.get("id") in portal_by_relocation and
+        relocation["target_arena_offset"] not in
+        scalar_address_offset_portal_places and
         koperation_result_can_be_pointer(
             portal_by_relocation[relocation["id"]]) and
         nonreturning_koperation(
@@ -811,6 +893,14 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "generated-pointer-result-koperation-call-relocation"
                     binding["verifier_placeholder_identity"] = \
                         pointer_result_identity
+                    binding["publication_requires_hash_bound_native_emit"] = True
+                elif source_place in scalar_address_offset_portal_places:
+                    program[output_place:output_place + 8] = bytes(
+                        [BPF_MOV64_IMM]) + bytes(7)
+                    binding["verifier_result_classification"] = \
+                        "scalar-address-offset"
+                    binding["verifier_placeholder"] = \
+                        "BPF_MOV64_IMM"
                     binding["publication_requires_hash_bound_native_emit"] = True
                 elif termination is None or source_place not in \
                         verifier_termination_places:
