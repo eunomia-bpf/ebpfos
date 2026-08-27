@@ -383,6 +383,88 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if value < 0 or value >= runtime_bytes:
             fail("canonical data symbol runtime relocation is out of bounds")
         return value
+
+    def nonreturning_koperation(portal: Mapping[str, Any]) \
+            -> Mapping[str, Any] | None:
+        semantics = provider_semantics.get(portal.get("provider_id"))
+        identities = portal.get("descriptor_identities", [])
+        if (portal.get("provider_kind") != "verified-koperation-leaf" or
+                not isinstance(semantics, Mapping) or
+                semantics.get("descriptor_identity") not in identities or
+                semantics.get("signature") != "void()" or
+                semantics.get("qualifiers") != "sideeffect" or
+                semantics.get("template", "").strip() != "ud2"):
+            return None
+        return semantics
+
+    def cfg_reachable_with_terminations(
+            owner: Mapping[str, Any], terminations: set[int]) -> bool:
+        start = owner["arena_offset"]
+        output_start = body_offsets[owner["id"]]
+        body = program[output_start:output_start + packed_sizes[owner["id"]]]
+        count = len(body) // 8
+        instruction_starts = set()
+        index = 0
+        while index < count:
+            instruction_starts.add(index)
+            if body[index * 8] == BPF_LDDW:
+                if index + 1 >= count:
+                    fail("canonical BPF LDDW escapes its component")
+                index += 2
+            else:
+                index += 1
+        reachable = set()
+        pending = [0]
+        while pending:
+            index = pending.pop()
+            if index in reachable or index == count:
+                continue
+            if index not in instruction_starts:
+                fail("canonical BPF control flow targets a non-instruction")
+            reachable.add(index)
+            place = (start + index * 8
+                     if index * 8 < owner["bytes"] else -1)
+            opcode = body[index * 8]
+            successors: list[int] = []
+            if place in terminations or opcode == BPF_EXIT:
+                pass
+            elif opcode == BPF_LDDW:
+                successors.append(index + 2)
+            elif opcode in (BPF_CALL, 0x8d):
+                successors.append(index + 1)
+            elif opcode & 0x07 in (0x05, 0x06):
+                offset = struct.unpack_from("<h", body, index * 8 + 2)[0]
+                target = index + 1 + offset
+                successors.append(target)
+                if opcode & 0xf0:
+                    successors.append(index + 1)
+            else:
+                successors.append(index + 1)
+            for successor in successors:
+                if not 0 <= successor <= count:
+                    fail("canonical BPF control flow escapes its component")
+                if successor not in reachable:
+                    pending.append(successor)
+        return reachable == instruction_starts
+
+    termination_candidates: dict[str, list[int]] = collections.defaultdict(list)
+    for owner in selected:
+        for relocation in owner_relocations[owner["id"]]:
+            portal = portal_by_relocation.get(relocation.get("id"))
+            if (relocation.get("relocation") == "R_BPF_64_32" and
+                    portal is not None and
+                    nonreturning_koperation(portal) is not None):
+                termination_candidates[owner["id"]].append(
+                    relocation["target_arena_offset"])
+    verifier_termination_places: set[int] = set()
+    for owner in selected:
+        accepted: set[int] = set()
+        for place in sorted(termination_candidates[owner["id"]]):
+            candidate = accepted | {place}
+            if cfg_reachable_with_terminations(owner, candidate):
+                accepted = candidate
+        verifier_termination_places.update(accepted)
+
     addresses = []
     percpu_specializations = []
     for owner in selected:
@@ -435,11 +517,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "native_fallback": 0,
                     })
             elif kind == "R_BPF_64_32" and portal is not None:
-                program[output_place] = BPF_CALL
-                program[output_place + 1] = 0
-                struct.pack_into("<i", program, output_place + 4,
-                                 BPF_FUNC_KTIME_GET_NS)
-                calls.append({
+                termination = nonreturning_koperation(portal)
+                binding = {
                     "instruction": output_place // 8,
                     "relocation_id": relocation["id"],
                     "binding_kind": "generated-compiler-call-relocation",
@@ -449,7 +528,31 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "provider_kind": portal["provider_kind"],
                     "descriptor_identities": portal["descriptor_identities"],
                     "native_fallback": 0,
-                })
+                }
+                if termination is None or source_place not in \
+                        verifier_termination_places:
+                    program[output_place] = BPF_CALL
+                    program[output_place + 1] = 0
+                    struct.pack_into("<i", program, output_place + 4,
+                                     BPF_FUNC_KTIME_GET_NS)
+                    if termination is not None:
+                        binding["nonreturning_semantics"] = True
+                        binding["verifier_placeholder"] = \
+                            "BPF_FUNC_ktime_get_ns"
+                        binding["native_emit_template"] = \
+                            termination["template"]
+                        binding["publication_requires_hash_bound_native_emit"] = \
+                            True
+                else:
+                    program[output_place:output_place + 8] = \
+                        bytes([BPF_EXIT]) + bytes(7)
+                    binding["binding_kind"] = \
+                        "generated-noreturn-koperation-termination"
+                    binding["verifier_placeholder"] = "BPF_EXIT"
+                    binding["native_emit_template"] = termination["template"]
+                    binding["publication_requires_hash_bound_native_emit"] = True
+                    verifier_terminations += 1
+                calls.append(binding)
             elif kind == "R_BPF_64_64":
                 if output_place + 16 > len(program) or program[output_place] != BPF_LDDW:
                     fail("canonical BPF address relocation is not LDDW")
