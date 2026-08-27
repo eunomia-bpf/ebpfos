@@ -1629,6 +1629,85 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "native_fallback": 0,
             })
 
+    nested_retry_specializations = []
+    existing_retry_backedges = {
+        value["instruction"] + 1 for value in retry_loop_specializations}
+    for owner in selected:
+        paired = [value for value in conditional_retry_specializations
+                  if value["component_identity"] == owner["id"] and
+                  value["verifier_projection"] == "paired-bounded-retry"]
+        if not paired:
+            continue
+        output_start = body_offsets[owner["id"]]
+        body = bytes(program[output_start:
+                             output_start + owner["bytes"]])
+        count = len(body) // 8
+        for backedge in range(4, count):
+            opcode, _, offset, immediate = struct.unpack_from(
+                "<BBhi", body, backedge * 8)
+            if (opcode != BPF_JA or immediate or offset >= 0 or
+                    output_start // 8 + backedge in
+                    existing_retry_backedges):
+                continue
+            loop_start = backedge + 1 + offset
+            previous = struct.unpack_from(
+                "<BBhi", body, (backedge - 1) * 8)
+            if (not 0 <= loop_start < backedge or
+                    previous[0] not in (BPF_LDX_W, BPF_LDX_DW) or
+                    previous[1] >> 4 != 10 or
+                    not any(body[index * 8] == BPF_CALL
+                            for index in range(loop_start, backedge))):
+                continue
+            candidates = [value for value in paired
+                          if value["counter_initialization_instruction"] <
+                          output_start // 8 + loop_start]
+            if len(candidates) != 1:
+                continue
+            counter = candidates[0]
+            state_offset = counter["state_offset"]
+            condition = previous[1] & 15
+            tail_start = backedge - 4
+            branch_offset = loop_start - (backedge - 1) - 1
+            original = bytes(body[tail_start * 8:(backedge + 1) * 8])
+            specialized = b"".join((
+                struct.pack("<BBhi", BPF_LDX_DW,
+                            condition | 10 << 4, state_offset, 0),
+                struct.pack("<BBhi", BPF_ADD64_IMM, condition, 0, -1),
+                struct.pack("<BBhi", BPF_STX_DW,
+                            10 | condition << 4, state_offset, 0),
+                struct.pack("<BBhi", BPF_JNE_IMM, condition,
+                            branch_offset, 0),
+                struct.pack("<BBhi", BPF_MOV64_REG,
+                            condition | condition << 4, 0, 0),
+            ))
+            trial = bytearray(body)
+            trial[tail_start * 8:(backedge + 1) * 8] = specialized
+            if not cfg_reachable_without_conditional_backedges(
+                    bytes(trial), set()):
+                continue
+            place = output_start + tail_start * 8
+            program[place:place + len(specialized)] = specialized
+            nested_retry_specializations.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-nested-retry-loop-v1",
+                    owner["id"], backedge, original, specialized),
+                "component_identity": owner["id"],
+                "instruction": place // 8,
+                "backedge_instruction": output_start // 8 + backedge,
+                "counter_initialization_instruction":
+                    counter["counter_initialization_instruction"],
+                "state_offset": state_offset,
+                "verifier_retry_iterations": 2,
+                "original_canonical_bpf_sha256":
+                    source_component.sha256_bytes(original),
+                "verifier_specialized_bpf_sha256":
+                    source_component.sha256_bytes(specialized),
+                "verifier_projection": "nested-bounded-retry",
+                "publication_requires_identity_bound_native_retry_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+
     sentinel_loop_specializations = []
     for provider in selected:
         output_start = body_offsets[provider["id"]]
@@ -2078,6 +2157,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_retry_loop_specializations": retry_loop_specializations,
         "verifier_conditional_retry_specializations":
             conditional_retry_specializations,
+        "verifier_nested_retry_specializations":
+            nested_retry_specializations,
         "verifier_pointer_scalarizations": pointer_scalarizations,
         "verifier_pointer_copy_scalarizations":
             pointer_copy_scalarizations,
