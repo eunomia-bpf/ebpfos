@@ -14,6 +14,7 @@ import argparse
 import collections
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -63,6 +64,9 @@ SCHED_CLASS_SECTION_ORDER = (
     "__stop_sched_class", "__dl_sched_class", "__rt_sched_class",
     "__fair_sched_class", "__ext_sched_class", "__idle_sched_class",
 )
+RUNTIME_POINTER_LOAD_SYMBOL = "__ebpfos_generated_runtime_pointer_load"
+RUNTIME_VOLATILE_POINTER_LOAD_SYMBOL = \
+    "__ebpfos_generated_runtime_volatile_pointer_load"
 
 
 class ImageError(ValueError):
@@ -71,6 +75,57 @@ class ImageError(ValueError):
 
 def fail(message: str) -> None:
     raise ImageError(message)
+
+
+def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, Any]]]:
+    """Expose direct runtime pointer loads to the upstream verifier backend.
+
+    Opaque LLVM pointers retain the source type, but the BPF instruction that
+    loads one from ordinary global state is otherwise indistinguishable from
+    a scalar load.  Keep the load in generated canonical BPF and give the
+    admission packer an identity-bound call site at which it can recover the
+    frozen null or successor-arena pointer provenance.
+    """
+    pattern = re.compile(
+        r"^(?P<indent>\s*)(?P<result>%[-\w.]+)\s*=\s*load\s+"
+        r"(?P<volatile>volatile\s+)?ptr,\s+ptr\s+"
+        r"(?P<symbol>@[A-Za-z_.$][\w.$]*)(?P<tail>,.*)$")
+    output = []
+    counts = collections.Counter()
+    for line in text.splitlines():
+        match = pattern.match(line)
+        if match is None:
+            output.append(line)
+            continue
+        volatile = match.group("volatile") is not None
+        symbol = (RUNTIME_VOLATILE_POINTER_LOAD_SYMBOL if volatile else
+                  RUNTIME_POINTER_LOAD_SYMBOL)
+        debug = re.search(r",\s*!dbg\s+![0-9]+", match.group("tail"))
+        output.append(
+            f"{match.group('indent')}{match.group('result')} = call ptr "
+            f"@{symbol}(ptr {match.group('symbol')})" +
+            (debug.group(0) if debug else ""))
+        counts[(symbol, volatile)] += 1
+    if not counts:
+        return text, []
+    definitions = []
+    for (symbol, volatile), _ in sorted(counts.items()):
+        definitions.extend((
+            f"define internal ptr @{symbol}(ptr %slot) noinline {{",
+            "entry:",
+            f"  %value = load {'volatile ' if volatile else ''}ptr, "
+            "ptr %slot, align 1",
+            "  ret ptr %value",
+            "}",
+            "",
+        ))
+    insert = next((index for index, line in enumerate(output)
+                   if line.startswith("attributes #") or line.startswith("!llvm.")
+                   or re.match(r"^![0-9]+ =", line)), len(output))
+    output[insert:insert] = ["", *definitions]
+    records = [{"symbol": symbol, "volatile": volatile, "loads": count}
+               for (symbol, volatile), count in sorted(counts.items())]
+    return "\n".join(output) + "\n", records
 
 
 def run(command: Sequence[str], cwd: pathlib.Path, what: str) -> None:
@@ -1050,6 +1105,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         run([str(llvm_link), "-S", str(graph_dir / "successor.whole.ll"),
              str(providers_dir / "canonical-providers.ll"), "-o", str(linked_ir)],
             stage, "successor provider LLVM link")
+        lowered_ir, runtime_pointer_loads = lower_direct_runtime_pointer_loads(
+            linked_ir.read_text(encoding="utf-8"))
+        linked_ir.write_text(lowered_ir, encoding="utf-8")
         run([str(opt), "-passes=verify", "-disable-output", str(linked_ir)],
             stage, "successor resolved LLVM verification")
         bpf = stage / "successor.resolved.bpf.o"
@@ -1121,6 +1179,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         load_records, arena_summaries = pack_arenas(parsed, stage)
         load_by_index = {value["section_index"]: value for value in load_records}
         symbols, symbols_by_index = load_symbols(parsed, load_by_index)
+        for record in runtime_pointer_loads:
+            matches = [value for value in symbols
+                       if value.get("name") == record["symbol"] and
+                       value.get("symbol_type") == whole_image.STT_FUNC and
+                       value.get("arena") == "successor-code"]
+            if len(matches) != 1:
+                fail("generated runtime pointer load lacks one code identity")
+            record["provider_id"] = matches[0]["id"]
         relocations = load_relocations(
             parsed, load_by_index, symbols_by_index, remaining)
         koperation_object_copy = stage / "successor.koperations.x86_64.o"
@@ -1322,8 +1388,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "assembly_load_symbols": len(assembly_load_symbols),
                 "assembly_load_relocations": len(assembly_relocations),
                 "runtime_layout_sections": len(runtime_layout),
+                "direct_runtime_pointer_loads": sum(
+                    value["loads"] for value in runtime_pointer_loads),
                 "unknown": 0, "native_fallback": 0,
             },
+            "generated_runtime_pointer_loads": runtime_pointer_loads,
             "arenas": {**arena_summaries, **koperation_arena_summaries,
                        **assembly_arena_summaries},
             "runtime_layout": runtime_layout_summary,
