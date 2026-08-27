@@ -121,6 +121,19 @@ def llvm_pointer_globals(paths: Sequence[pathlib.Path]) -> set[str]:
     return names
 
 
+def llvm_pointer_functions(paths: Sequence[pathlib.Path]) -> set[str]:
+    pattern = re.compile(
+        r'^define\s+[^@\n]*\bptr\s+@(?P<name>[A-Za-z$._][A-Za-z0-9$._-]*)\(')
+    names = set()
+    for path in paths:
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                match = pattern.match(line)
+                if match:
+                    names.add(match.group("name"))
+    return names
+
+
 def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  relocations: Sequence[Mapping[str, Any]],
                  portals: Sequence[Mapping[str, Any]],
@@ -130,7 +143,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  linker_instances: Sequence[Mapping[str, Any]],
                  runtime_layout: Sequence[Mapping[str, Any]],
                  runtime_image: bytes, runtime_virtual_base: int,
-                 pointer_symbol_ids: set[str], cpu: int,
+                 pointer_symbol_ids: set[str],
+                 pointer_function_names: set[str], cpu: int,
                  percpu_delta: int, root: str) -> tuple[
                      bytes, dict[str, Any]]:
     functions, by_identity = canonical_functions(symbols)
@@ -221,6 +235,82 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                           if value["id"] in reached and value is not entry]
     selected_by_id = {identity: value for value in selected
                       for identity in value["identities"]}
+    portal_by_relocation: dict[str, Mapping[str, Any]] = {}
+    for portal in portals:
+        for identity in portal.get("relocation_ids", []):
+            if identity in portal_by_relocation:
+                fail("one relocation is bound to multiple portals")
+            portal_by_relocation[identity] = portal
+
+    def pointer_return_provider(provider: Mapping[str, Any]) -> bool:
+        return bool(set(provider.get("aliases", [])) & pointer_function_names)
+
+    def nonreturning_koperation(portal: Mapping[str, Any]) \
+            -> Mapping[str, Any] | None:
+        semantics = provider_semantics.get(portal.get("provider_id"))
+        identities = portal.get("descriptor_identities", [])
+        if (portal.get("provider_kind") != "verified-koperation-leaf" or
+                not isinstance(semantics, Mapping) or
+                semantics.get("descriptor_identity") not in identities or
+                semantics.get("signature") != "void()" or
+                semantics.get("qualifiers") != "sideeffect" or
+                semantics.get("template", "").strip() != "ud2"):
+            return None
+        return semantics
+
+    def call_result_is_dereferenced(owner: Mapping[str, Any], place: int) -> bool:
+        start = owner["arena_offset"]
+        body = code[start:start + owner["bytes"]]
+        count = len(body) // 8
+        initial = (place - start) // 8 + 1
+        pending = [(initial, 1)]
+        seen = set()
+        while pending:
+            index, aliases = pending.pop()
+            state = (index, aliases)
+            if state in seen or index == count or not aliases:
+                continue
+            seen.add(state)
+            if not 0 <= index < count:
+                fail("canonical BPF result use escapes its component")
+            offset = index * 8
+            opcode = body[offset]
+            registers = body[offset + 1]
+            destination = registers & 15
+            source = registers >> 4
+            instruction_class = opcode & 0x07
+            successors: list[tuple[int, int]] = []
+            if instruction_class == 1:
+                if aliases & (1 << source):
+                    return True
+                successors.append((index + 1, aliases & ~(1 << destination)))
+            elif instruction_class in (2, 3):
+                if aliases & (1 << destination):
+                    return True
+                successors.append((index + 1, aliases))
+            elif opcode == BPF_LDDW:
+                successors.append((index + 2, aliases & ~(1 << destination)))
+            elif instruction_class in (4, 7):
+                updated = aliases & ~(1 << destination)
+                if (opcode & 0xf0) == 0xb0 and opcode & 0x08 and \
+                        aliases & (1 << source):
+                    updated |= 1 << destination
+                elif aliases & (1 << destination):
+                    updated |= 1 << destination
+                successors.append((index + 1, updated))
+            elif opcode in (BPF_CALL, 0x8d):
+                successors.append((index + 1, aliases & ~0x3f))
+            elif instruction_class in (5, 6):
+                if opcode != BPF_EXIT:
+                    branch = index + 1 + struct.unpack_from(
+                        "<h", body, offset + 2)[0]
+                    successors.append((branch, aliases))
+                    if opcode & 0xf0:
+                        successors.append((index + 1, aliases))
+            else:
+                successors.append((index + 1, aliases))
+            pending.extend(successors)
+        return False
     # Keep the verifier-visible call graph within upstream MAX_CALL_FRAMES.
     # Each component has at most one retained incoming edge; cycles, repeated
     # edges, and depth overflow become identity-bound native-link relocations.
@@ -270,6 +360,35 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             verifier_terminations += 1
         for identity in value["identities"]:
             packed_sizes[identity] = len(program) - body_offsets[identity]
+
+    pointer_result_places = {
+        place for owner in selected
+        for place, provider in direct_sites[owner["id"]].items()
+        if place not in preserved_places and pointer_return_provider(provider)}
+    pointer_result_portal_places = {
+        relocation["target_arena_offset"]
+        for owner in selected
+        for relocation in owner_relocations[owner["id"]]
+        if relocation.get("relocation") == "R_BPF_64_32" and
+        relocation.get("id") in portal_by_relocation and
+        nonreturning_koperation(
+            portal_by_relocation[relocation["id"]]) is None and
+        call_result_is_dereferenced(
+            owner, relocation["target_arena_offset"])}
+    pointer_result_entry = None
+    pointer_result_identity = None
+    if pointer_result_places or pointer_result_portal_places:
+        pointer_result_entry = len(program)
+        placeholder = bytearray(24)
+        placeholder[0] = BPF_LDDW
+        placeholder[1] = BPF_PSEUDO_MAP_VALUE << 4
+        struct.pack_into("<i", placeholder, 4, 1)
+        placeholder[16] = BPF_EXIT
+        program.extend(placeholder)
+        verifier_terminations += 1
+        pointer_result_identity = source_component.stable_id(
+            "upstream-verifier-pointer-result-component-v1",
+            "successor-runtime-layout", 1, 0, bytes(placeholder))
 
     program[0] = BPF_MOV64_IMM
     program[8] = BPF_JEQ_IMM
@@ -333,23 +452,34 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     fail("linked canonical BPF call displacement does not fit")
                 struct.pack_into("<i", program, output_place + 4, displacement)
             else:
-                program[output_place + 1] = 0
-                struct.pack_into("<i", program, output_place + 4,
-                                 BPF_FUNC_KTIME_GET_NS)
-                calls.append({
+                pointer_result = source_place in pointer_result_places
+                if pointer_result:
+                    displacement = (pointer_result_entry - output_place) // 8 - 1
+                    program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                    struct.pack_into("<i", program, output_place + 4,
+                                     displacement)
+                else:
+                    program[output_place + 1] = 0
+                    struct.pack_into("<i", program, output_place + 4,
+                                     BPF_FUNC_KTIME_GET_NS)
+                binding = {
                     "instruction": output_place // 8,
-                    "binding_kind": "generated-component-call-relocation",
+                    "binding_kind": (
+                        "generated-pointer-result-component-call-relocation"
+                        if pointer_result else
+                        "generated-component-call-relocation"),
                     "target_component_identity": provider["id"],
                     "original_call_site": source_place // 8,
                     "native_fallback": 0,
-                })
+                }
+                if pointer_result:
+                    binding.update({
+                        "verifier_placeholder_identity":
+                            pointer_result_identity,
+                        "publication_requires_identity_bound_native_call": True,
+                    })
+                calls.append(binding)
 
-    portal_by_relocation: dict[str, Mapping[str, Any]] = {}
-    for portal in portals:
-        for identity in portal.get("relocation_ids", []):
-            if identity in portal_by_relocation:
-                fail("one relocation is bound to multiple portals")
-            portal_by_relocation[identity] = portal
     all_symbols = {value["id"]: value for value in symbols
                    if isinstance(value.get("id"), str)}
     symbols_by_name: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
@@ -383,19 +513,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if value < 0 or value >= runtime_bytes:
             fail("canonical data symbol runtime relocation is out of bounds")
         return value
-
-    def nonreturning_koperation(portal: Mapping[str, Any]) \
-            -> Mapping[str, Any] | None:
-        semantics = provider_semantics.get(portal.get("provider_id"))
-        identities = portal.get("descriptor_identities", [])
-        if (portal.get("provider_kind") != "verified-koperation-leaf" or
-                not isinstance(semantics, Mapping) or
-                semantics.get("descriptor_identity") not in identities or
-                semantics.get("signature") != "void()" or
-                semantics.get("qualifiers") != "sideeffect" or
-                semantics.get("template", "").strip() != "ud2"):
-            return None
-        return semantics
 
     def cfg_reachable_with_terminations(
             owner: Mapping[str, Any], terminations: set[int]) -> bool:
@@ -504,20 +621,37 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     struct.pack_into("<i", program, output_place + 4,
                                      displacement)
                 else:
-                    program[output_place + 1] = 0
-                    struct.pack_into("<i", program, output_place + 4,
-                                     BPF_FUNC_KTIME_GET_NS)
-                    calls.append({
+                    pointer_result = source_place in pointer_result_places
+                    if pointer_result:
+                        displacement = (pointer_result_entry - output_place) // 8 - 1
+                        program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                        struct.pack_into("<i", program, output_place + 4,
+                                         displacement)
+                    else:
+                        program[output_place + 1] = 0
+                        struct.pack_into("<i", program, output_place + 4,
+                                         BPF_FUNC_KTIME_GET_NS)
+                    binding = {
                         "instruction": output_place // 8,
                         "relocation_id": relocation["id"],
-                        "binding_kind":
-                            "generated-component-call-relocation",
+                        "binding_kind": (
+                            "generated-pointer-result-component-call-relocation"
+                            if pointer_result else
+                            "generated-component-call-relocation"),
                         "target_component_identity": provider["id"],
                         "original_call_site": source_place // 8,
                         "native_fallback": 0,
-                    })
+                    }
+                    if pointer_result:
+                        binding.update({
+                            "verifier_placeholder_identity":
+                                pointer_result_identity,
+                            "publication_requires_identity_bound_native_call": True,
+                        })
+                    calls.append(binding)
             elif kind == "R_BPF_64_32" and portal is not None:
                 termination = nonreturning_koperation(portal)
+                pointer_result = source_place in pointer_result_portal_places
                 binding = {
                     "instruction": output_place // 8,
                     "relocation_id": relocation["id"],
@@ -529,7 +663,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "descriptor_identities": portal["descriptor_identities"],
                     "native_fallback": 0,
                 }
-                if termination is None or source_place not in \
+                if pointer_result:
+                    displacement = (pointer_result_entry - output_place) // 8 - 1
+                    program[output_place] = BPF_CALL
+                    program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                    struct.pack_into("<i", program, output_place + 4,
+                                     displacement)
+                    binding["binding_kind"] = \
+                        "generated-pointer-result-koperation-call-relocation"
+                    binding["verifier_placeholder_identity"] = \
+                        pointer_result_identity
+                    binding["publication_requires_hash_bound_native_emit"] = True
+                elif termination is None or source_place not in \
                         verifier_termination_places:
                     program[output_place] = BPF_CALL
                     program[output_place + 1] = 0
@@ -838,6 +983,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "component_call_relocations": sum(
             value.get("binding_kind") in {
                 "generated-component-call-relocation",
+                "generated-pointer-result-component-call-relocation",
                 "generated-indirect-component-call-relocation"}
             for value in calls),
         "component_layout": [{
@@ -848,6 +994,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "packed_instructions": packed_sizes[value["id"]] // 8,
         } for value in selected],
         "verifier_termination_instructions": verifier_terminations,
+        "verifier_pointer_result_placeholder": ({
+            "identity": pointer_result_identity,
+            "entry_instruction": pointer_result_entry // 8,
+            "arena": "successor-runtime-layout", "arena_slot": 1,
+            "arena_offset": 0, "native_fallback": 0,
+        } if pointer_result_entry is not None else None),
         "compiler_call_relocations": calls,
         "address_relocations": addresses,
         "frozen_runtime_pointer_relocations": frozen_pointers,
@@ -954,6 +1106,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provider_semantics[identity] = semantics
     pointer_names = llvm_pointer_globals(
         (resolved_llvm_path, adapter_llvm_path))
+    pointer_function_names = llvm_pointer_functions(
+        (resolved_llvm_path, adapter_llvm_path))
     pointer_symbol_ids = {
         value["id"] for value in symbols
         if value.get("name") in pointer_names and
@@ -1011,7 +1165,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         load_ndjson(sections_path), load_ndjson(linker_path),
         load_ndjson(runtime_layout_path),
         bytes(runtime_image), runtime_virtual_base,
-        pointer_symbol_ids, args.cpu, percpu["percpu_delta"], args.root)
+        pointer_symbol_ids, pointer_function_names,
+        args.cpu, percpu["percpu_delta"], args.root)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
