@@ -258,12 +258,13 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             return None
         return semantics
 
-    def call_result_is_dereferenced(owner: Mapping[str, Any], place: int) -> bool:
+    def register_result_is_dereferenced(
+            owner: Mapping[str, Any], place: int, result_register: int) -> bool:
         start = owner["arena_offset"]
         body = code[start:start + owner["bytes"]]
         count = len(body) // 8
         initial = (place - start) // 8 + 1
-        pending = [(initial, 1)]
+        pending = [(initial, 1 << result_register)]
         seen = set()
         while pending:
             index, aliases = pending.pop()
@@ -373,8 +374,27 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         relocation.get("id") in portal_by_relocation and
         nonreturning_koperation(
             portal_by_relocation[relocation["id"]]) is None and
-        call_result_is_dereferenced(
-            owner, relocation["target_arena_offset"])}
+        register_result_is_dereferenced(
+            owner, relocation["target_arena_offset"], 0)}
+    pointer_load_candidates = []
+    for owner in selected:
+        start = owner["arena_offset"]
+        for place in range(start, start + owner["bytes"], 8):
+            instruction = code[place:place + 8]
+            opcode = instruction[0]
+            if (opcode & 0x07) != 1 or (opcode & 0x18) != 0x18:
+                continue
+            destination = instruction[1] & 15
+            source = instruction[1] >> 4
+            if register_result_is_dereferenced(
+                    owner, place, destination):
+                pointer_load_candidates.append({
+                    "place": place,
+                    "owner_component_identity": owner["id"],
+                    "destination_register": destination,
+                    "source_register": source,
+                    "original_instruction": bytes(instruction),
+                })
     pointer_result_entry = None
     pointer_result_identity = None
     if pointer_result_places or pointer_result_portal_places:
@@ -968,6 +988,33 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "admission": "immutable-runtime-pointer-slot",
         })
 
+    pointer_loads = []
+    for candidate in pointer_load_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        output_place = (body_offsets[owner["id"]] + candidate["place"] -
+                        owner["arena_offset"])
+        if program[output_place] == BPF_MOV64_REG:
+            continue
+        original = candidate["original_instruction"]
+        if program[output_place:output_place + 8] != original:
+            fail("typed pointer load changed before verifier projection")
+        destination = candidate["destination_register"]
+        source = candidate["source_register"]
+        program[output_place:output_place + 8] = bytes([
+            BPF_MOV64_REG, destination | source << 4, 0, 0, 0, 0, 0, 0])
+        identity = source_component.stable_id(
+            "upstream-verifier-typed-pointer-load-v1",
+            owner["id"], candidate["place"], original)
+        pointer_loads.append({
+            "instruction": output_place // 8,
+            "identity": identity,
+            "owner_component_identity": owner["id"],
+            "original_bpf_instruction": original.hex(),
+            "verifier_placeholder": "BPF_MOV64_REG",
+            "publication_requires_identity_bound_native_load": True,
+            "native_fallback": 0,
+        })
+
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
     metadata = {
@@ -1000,6 +1047,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "arena": "successor-runtime-layout", "arena_slot": 1,
             "arena_offset": 0, "native_fallback": 0,
         } if pointer_result_entry is not None else None),
+        "verifier_pointer_load_relocations": pointer_loads,
         "compiler_call_relocations": calls,
         "address_relocations": addresses,
         "frozen_runtime_pointer_relocations": frozen_pointers,
