@@ -362,9 +362,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                                    aliases & ~(1 << destination)))
             elif instruction_class in (4, 7):
                 updated = aliases & ~(1 << destination)
-                if (opcode & 0xf0) == 0xb0 and opcode & 0x08 and \
-                        aliases & (1 << source):
-                    updated |= 1 << destination
+                if (opcode & 0xf0) == 0xb0:
+                    if opcode & 0x08 and aliases & (1 << source):
+                        updated |= 1 << destination
                 elif aliases & (1 << destination):
                     updated |= 1 << destination
                 successors.append((owner_id, index + 1, updated))
