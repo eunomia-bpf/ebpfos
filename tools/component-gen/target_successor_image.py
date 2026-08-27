@@ -1105,8 +1105,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         run([str(llvm_link), "-S", str(graph_dir / "successor.whole.ll"),
              str(providers_dir / "canonical-providers.ll"), "-o", str(linked_ir)],
             stage, "successor provider LLVM link")
+        externalized_ir, externalized_variadic_frames = \
+            target_source_closure.externalize_generated_variadic_frames(
+                linked_ir.read_text(encoding="utf-8"))
         lowered_ir, runtime_pointer_loads = lower_direct_runtime_pointer_loads(
-            linked_ir.read_text(encoding="utf-8"))
+            externalized_ir)
         linked_ir.write_text(lowered_ir, encoding="utf-8")
         run([str(opt), "-passes=verify", "-disable-output", str(linked_ir)],
             stage, "successor resolved LLVM verification")
@@ -1350,6 +1353,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     pathlib.Path(target_component_graph.__file__).resolve()),
                 "target_component_providers_sha256": source_component.sha256_file(
                     pathlib.Path(target_component_providers.__file__).resolve()),
+                "target_source_closure_sha256": source_component.sha256_file(
+                    pathlib.Path(target_source_closure.__file__).resolve()),
                 "component_graph_manifest_sha256": graph_manifest_sha,
                 "canonical_provider_manifest_sha256": source_component.sha256_file(
                     providers_dir / "canonical-provider-closure.manifest.json"),
@@ -1390,6 +1395,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "runtime_layout_sections": len(runtime_layout),
                 "direct_runtime_pointer_loads": sum(
                     value["loads"] for value in runtime_pointer_loads),
+                "externalized_variadic_call_frames":
+                    externalized_variadic_frames,
                 "unknown": 0, "native_fallback": 0,
             },
             "generated_runtime_pointer_loads": runtime_pointer_loads,

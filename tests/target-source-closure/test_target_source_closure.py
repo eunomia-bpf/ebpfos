@@ -166,6 +166,10 @@ def main() -> int:
     assert {item["kind"] for item in variadic} == {
         "canonical-variadic-definition", "canonical-variadic-cursor",
         "typed-variadic-component-frame", "canonical-va-list-component"}
+    assert "%ebpfos.component.call.vararg.1 = alloca" not in portable
+    assert "@__ebpfos_component_vararg_frame_" in portable
+    assert 'section ".data..percpu", align 8' in portable
+    assert "%ebpfos.component.call.vararg.1 = getelementptr inbounds" in portable
     assert "define dso_local i32 @variadic_value(i32 %value, ptr noundef %ebpfos.vararg.frame)" in portable
     definition = next(item for item in variadic
                       if item["kind"] == "canonical-variadic-definition")

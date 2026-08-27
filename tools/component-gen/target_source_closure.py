@@ -904,6 +904,69 @@ def lower_variadic_calls(text: str) -> tuple[str, list[dict[str, Any]]]:
         bindings.values(), key=lambda item: (item["symbol"], item["kind"]))
 
 
+def externalize_generated_variadic_frames(text: str) -> tuple[str, int]:
+    """Move generated caller ABI frames from the BPF stack to per-CPU state.
+
+    A typed variadic portal consumes its caller frame synchronously and copies
+    the values into the portal's own backing before invoking the source
+    definition.  Giving every callsite a distinct per-CPU object therefore
+    preserves nesting while avoiding cumulative fixed-frame pressure against
+    the upstream verifier's BPF stack bound.
+    """
+    lines = text.splitlines()
+    output: list[str] = []
+    globals_: list[str] = []
+    module_identity = source_component.stable_id(
+        "tinyconfig-variadic-frame-module-v1",
+        source_component.sha256_bytes(text.encode("utf-8")))
+    function = ""
+    occurrence = 0
+    definition = re.compile(
+        r'^define\b.*@(?:"(?P<quoted>[^"]+)"|'
+        r'(?P<plain>[A-Za-z_.$][\w.$]*))\(')
+    frame_alloca = re.compile(
+        r"^(?P<indent>\s*)"
+        r"(?P<frame>%ebpfos\.component\.call\.vararg\.[-\w.]+)\s*=\s*"
+        r"alloca\s+(?P<type>\{.*\}),\s*align\s+"
+        r"(?P<align>[0-9]+)(?P<tail>.*)$")
+    for line in lines:
+        match = definition.match(line)
+        if match:
+            function = match.group("quoted") or match.group("plain")
+        frame = frame_alloca.match(line)
+        if frame is None:
+            output.append(line)
+            if function and line.strip() == "}":
+                function = ""
+            continue
+        if not function:
+            fail("generated variadic frame is outside a function")
+        alignment = int(frame.group("align"))
+        if alignment < 1 or alignment & (alignment - 1):
+            fail("generated variadic frame alignment is invalid")
+        occurrence += 1
+        identity = source_component.stable_id(
+            "tinyconfig-variadic-callsite-percpu-frame-v1",
+            module_identity, function, frame.group("frame"),
+            frame.group("type"), str(occurrence)).removeprefix("sha256:")
+        backing = "__ebpfos_component_vararg_frame_" + identity
+        globals_.append(
+            f"@{backing} = internal global {frame.group('type')} "
+            f"zeroinitializer, section \".data..percpu\", align {alignment}")
+        output.append(
+            f"{frame.group('indent')}{frame.group('frame')} = "
+            f"getelementptr inbounds {frame.group('type')}, "
+            f"ptr @{backing}, i32 0{frame.group('tail')}")
+    if not globals_:
+        return text, 0
+    insert = next((index for index, line in enumerate(output)
+                   if line.startswith("attributes #") or
+                   line.startswith("!llvm.") or
+                   re.match(r"^![0-9]+ =", line)), len(output))
+    output[insert:insert] = ["", *sorted(globals_), ""]
+    return "\n".join(output) + "\n", occurrence
+
+
 def hoist_generated_allocas(text: str) -> str:
     """Make every generated fixed-size frame a verifier-visible entry alloca."""
     lines = text.splitlines()
@@ -1830,7 +1893,8 @@ def portable_ir(text: str, module: str) \
     variadic_bindings.sort(key=lambda item: (item["symbol"], item["kind"]))
     abi_lowered, frame_bindings = lower_wide_function_abi(va_lowered)
     indirect_lowered, indirect_bindings = lower_wide_indirect_calls(abi_lowered)
-    hoisted = hoist_generated_allocas(indirect_lowered)
+    externalized, _ = externalize_generated_variadic_frames(indirect_lowered)
+    hoisted = hoist_generated_allocas(externalized)
     debug_stripped = strip_debug_intrinsics(hoisted)
     attributes_normalized = strip_invalid_abi_optimizer_attributes(
         debug_stripped)

@@ -111,3 +111,7 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 ---
 
 用户最新硬约束，立即执行：禁止 eBPFOS 自研 JIT、verifier、interpreter 或 runtime code cache。立刻撤销 dev181 未提交的 native-cache detour 和手工 13 digest selection，并审计删除项目现有 obsolete 自写 execution verifier JIT interpreter cache runtime paths；保留 componentizer inventory admission KOperation、已提交 substrate/evidence 和其他旧 dirty work。正确路径是复用 upstream Linux BPF verifier+x86_64 JIT：handoff 前 verify/compile 全部 manifest/call-graph reachable canonical components，冻结 artifact；eBPFOS admission 绑定 component digest、ABI/import/export/root/portal、CPU feature、Linux verifier/JIT build identity 和生成字节，数据路径直接执行 admitted JIT artifact。handoff 后新组件只可通过一个 generated generic compiler portal 调隔离 donor compiler service；它只能 verify/compile，不能处理/拥有 syscall IRQ MM VFS scheduler device 等业务语义，也不是 fallback；调用计量，输出重新 admission 后才 publish。此阶段诚实标 donor-assisted、zero-donor=false，业务数据路径 donor entry=0。随后把 Linux verifier/JIT 源码走 source/LLVM-first 转为 canonical eBPF/KOperation component，完成后 poison/unmap/reclaim donor；禁止手写替代。Linux delta 最小，优先 parent/generated 与 upstream interface，不能加 workload/syscall/vector/driver 特例或 hook。把用户本轮原话逐字加入 docs/user-instruction.md，蒸馏规则进 AGENTS.md 和 milestone skill，随下一 load-bearing commit 提交。当前最快目标仍是 4-vCPU KVM busybox echo EBPFOS，只增量/focused gate，不全量构建、broad negatives、timeout 或 per-opcode 优化。每个验证步骤立即 commit push，kernel 先于 parent。先输出精确删除/复用 inventory，然后马上实现，不能停在计划。
+
+---
+
+你也要想想 busybox 下一个 milestone 是啥? 能不能尽快? 能不能并行多个 agent 去做(不要切换 branch 和工作区) .
