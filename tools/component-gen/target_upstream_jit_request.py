@@ -287,6 +287,39 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             return None
         return semantics
 
+    def koperation_result_can_be_pointer(portal: Mapping[str, Any]) -> bool:
+        if portal.get("provider_kind") != "verified-koperation-leaf":
+            return True
+        semantics = provider_semantics.get(portal.get("provider_id"))
+        identities = portal.get("descriptor_identities", [])
+        if (not isinstance(semantics, Mapping) or
+                semantics.get("descriptor_identity") not in identities):
+            fail("KOperation portal lacks its verified semantic descriptor")
+        signature = semantics.get("signature")
+        if isinstance(signature, str) and "(" in signature:
+            result = signature.split("(", 1)[0]
+        elif (semantics.get("operation") == "read" and
+              isinstance(semantics.get("value_type"), str)):
+            result = semantics["value_type"]
+        elif semantics.get("operation") == "write":
+            result = "void"
+        else:
+            fail("KOperation portal signature is malformed")
+        if result.startswith("branch:"):
+            result = result.removeprefix("branch:")
+        if result in {"ptr", "i64"}:
+            return True
+        if result == "void" or re.fullmatch(r"i(?:1|8|16|32)", result):
+            return False
+        structure = re.fullmatch(r"sret:\{ (?P<fields>[^{}]+) \}", result)
+        if structure is not None:
+            fields = {value.strip()
+                      for value in structure.group("fields").split(",")}
+            if not fields <= {"ptr", "i1", "i8", "i16", "i32", "i64"}:
+                fail("KOperation portal has an unsupported aggregate result ABI")
+            return bool(fields & {"ptr", "i64"})
+        fail("KOperation portal has an unsupported result ABI")
+
     def register_result_is_dereferenced(
             owner: Mapping[str, Any], place: int, result_register: int) -> bool:
         initial = (place - owner["arena_offset"]) // 8 + 1
@@ -412,6 +445,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         for relocation in owner_relocations[owner["id"]]
         if relocation.get("relocation") == "R_BPF_64_32" and
         relocation.get("id") in portal_by_relocation and
+        koperation_result_can_be_pointer(
+            portal_by_relocation[relocation["id"]]) and
         nonreturning_koperation(
             portal_by_relocation[relocation["id"]]) is None and
         register_result_is_dereferenced(
