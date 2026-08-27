@@ -521,8 +521,16 @@ def variadic_portal(symbol: str, descriptor: Mapping[str, Any],
         fail(f"variadic portal return ABI differs: {symbol}")
     input_frame = frame_type(types)
     slots = max(6, len(types))
-    lines = [f"define dso_local {result_type} @{symbol}(ptr %frame) {{", "entry:",
-             f"  %backing = alloca [{slots} x i64], align 16"]
+    backing_identity = source_component.stable_id(
+        "tinyconfig-variadic-percpu-backing-v1", symbol,
+        descriptor["descriptor_identity"], *types).removeprefix("sha256:")
+    backing = "__ebpfos_component_vararg_backing_" + backing_identity
+    lines = [
+        f"@{backing} = internal global [{slots} x i64] zeroinitializer, "
+        'section ".data..percpu", align 16', "",
+        f"define dso_local {result_type} @{symbol}(ptr %frame) {{", "entry:",
+        f"  %backing = getelementptr inbounds [{slots} x i64], "
+        f"ptr @{backing}, i32 0, i32 0"]
     loaded, values = load_fields(input_frame, types, "%frame", "portal.arg")
     lines.extend(loaded)
     for index, (value_type, value) in enumerate(zip(types, values)):

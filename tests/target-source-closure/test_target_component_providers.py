@@ -97,6 +97,9 @@ def main() -> int:
     assert "store ptr %backing, ptr %registers.pointer" in ir
     assert "@print_value(ptr %portal.arg.0, ptr %backing)" in ir
     assert "@wide_value(ptr %wide.frame)" in ir
+    assert "%backing = alloca" not in ir
+    assert "__ebpfos_component_vararg_backing_" in ir
+    assert 'section ".data..percpu", align 16' in ir
 
     with tempfile.TemporaryDirectory(prefix="ebpfos-provider-test-") as directory:
         source = pathlib.Path(directory) / "providers.ll"

@@ -598,12 +598,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     image_manifest = json.loads(image_manifest_path.read_text(encoding="utf-8"))
     portal_manifest = json.loads(portal_manifest_path.read_text(encoding="utf-8"))
     runtime_manifest = json.loads(runtime_manifest_path.read_text(encoding="utf-8"))
-    if (runtime_manifest.get("artifact_kind") !=
-            "ebpfos-target-successor-runtime-image" or
-            runtime_manifest.get("inputs", {}).get(
-                "successor_image_manifest_sha256") !=
-            source_component.sha256_file(image_manifest_path)):
-        fail("frozen successor runtime is not bound to the load image")
+    if runtime_manifest.get("artifact_kind") != \
+            "ebpfos-target-successor-runtime-image":
+        fail("frozen successor runtime identity is invalid")
+    image_manifest_sha = source_component.sha256_file(image_manifest_path)
+    runtime_source_image_sha = runtime_manifest.get("inputs", {}).get(
+        "successor_image_manifest_sha256")
+    if not isinstance(runtime_source_image_sha, str):
+        fail("frozen successor runtime lacks source image identity")
     code_path = authenticated_artifact(image_dir, image_manifest,
                                        "successor-code.bin")
     symbols_path = authenticated_artifact(image_dir, image_manifest,
@@ -628,6 +630,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         runtime_dir, runtime_manifest, "successor-runtime.bin")
     runtime_segments_path = authenticated_artifact(
         runtime_dir, runtime_manifest, "runtime-segments.ndjson")
+    runtime_symbols_path = authenticated_artifact(
+        runtime_dir, runtime_manifest, "runtime-symbols.ndjson")
     adapter_llvm_path = pathlib.Path(__file__).with_name(
         "target-successor-linux-console-adapter.ll").resolve()
     if image_manifest.get("inputs", {}).get(
@@ -650,12 +654,44 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if len(runtime_bases) != 1 or not isinstance(next(iter(runtime_bases)), int):
         fail("frozen successor runtime lacks one virtual base")
     runtime_virtual_base = next(iter(runtime_bases))
+    runtime_source = runtime_path.read_bytes()
+    runtime_image = bytearray(runtime_source)
+    migrated_symbols = 0
+    if runtime_source_image_sha != image_manifest_sha:
+        old_by_name: dict[str, list[Mapping[str, Any]]] = \
+            collections.defaultdict(list)
+        for value in load_ndjson(runtime_symbols_path):
+            if value.get("name") and isinstance(value.get("virtual_offset"), int):
+                old_by_name[value["name"]].append(value)
+        new_layout = {value["load_section_id"]: value
+                      for value in load_ndjson(runtime_layout_path)}
+        for value in symbols:
+            if (value.get("arena") == "successor-code" or
+                    not value.get("name") or not value.get("bytes")):
+                continue
+            extent = new_layout.get(value.get("section_id"))
+            old = [candidate for candidate in old_by_name[value["name"]]
+                   if candidate.get("bytes") == value["bytes"]]
+            if extent is None or len(old) != 1:
+                continue
+            source_offset = old[0]["virtual_offset"]
+            target_offset = extent["virtual_offset"] + value["section_offset"]
+            size = value["bytes"]
+            if (source_offset < 0 or source_offset + size > len(runtime_image) or
+                    target_offset < 0):
+                fail("stable runtime symbol migration escapes its source")
+            if target_offset + size > len(runtime_image):
+                runtime_image.extend(bytes(target_offset + size -
+                                           len(runtime_image)))
+            runtime_image[target_offset:target_offset + size] = \
+                runtime_source[source_offset:source_offset + size]
+            migrated_symbols += 1
     program, metadata = pack_program(
         code_path.read_bytes(), symbols,
         load_ndjson(relocations_path), load_ndjson(portals_path),
         load_ndjson(sections_path), load_ndjson(linker_path),
         load_ndjson(runtime_layout_path),
-        runtime_path.read_bytes(), runtime_virtual_base,
+        bytes(runtime_image), runtime_virtual_base,
         pointer_symbol_ids, args.root)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
@@ -684,6 +720,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     source_component.sha256_file(portal_manifest_path),
                 "runtime_manifest_sha256":
                     source_component.sha256_file(runtime_manifest_path),
+                "runtime_source_image_manifest_sha256":
+                    runtime_source_image_sha,
                 "resolved_llvm_sha256":
                     source_component.sha256_file(resolved_llvm_path),
                 "adapter_llvm_sha256":
@@ -692,6 +730,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     pathlib.Path(__file__).resolve()),
             },
             "root": metadata,
+            "runtime_state_migration": {
+                "required": runtime_source_image_sha != image_manifest_sha,
+                "stable_symbols_migrated": migrated_symbols,
+                "source_image_manifest_sha256": runtime_source_image_sha,
+                "target_image_manifest_sha256": image_manifest_sha,
+            },
             "compiler_service": {
                 "kind": "isolated-upstream-linux-bpf-verifier-x86-jit",
                 "business_semantics": 0,
