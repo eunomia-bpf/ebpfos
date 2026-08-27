@@ -1088,58 +1088,93 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             previous = struct.unpack_from(
                 "<BBhi", body, (backedge - 1) * 8)
-            if (previous[0] & 0x07 not in (5, 6) or
-                    previous[0] in (BPF_CALL, BPF_EXIT, BPF_JA) or
-                    previous[0] & 0xf0 == 0 or previous[2:] != (1, 0)):
+            conditional_exit = (
+                previous[0] & 0x07 in (5, 6) and
+                previous[0] not in (BPF_CALL, BPF_EXIT, BPF_JA) and
+                previous[0] & 0xf0 != 0 and previous[2:] == (1, 0))
+            replaceable_reload = (
+                previous[0] != BPF_LDDW and
+                previous[0] & 0x07 in (0, 1, 4, 7))
+            if not conditional_exit and not replaceable_reload:
                 continue
             loop_start = backedge + 1 + offset
             if not 0 <= loop_start < backedge:
                 fail("canonical BPF retry backedge escapes its component")
             counter = None
+            counter_initialization = None
+            patch_initialization = False
             for index in range(loop_start - 1, -1, -1):
                 instruction = struct.unpack_from("<BBhi", body, index * 8)
                 register = instruction[1] & 15
-                if (instruction != (BPF_MOV64_IMM, register, 0, 1) or
+                expected = 1 if conditional_exit else 0
+                if (instruction !=
+                        (BPF_MOV64_IMM, register, 0, expected) or
                         not 6 <= register <= 9 or
                         not instruction_dominates_in_body(
                             body, index, backedge)):
                     continue
-                overwritten = False
-                for place in range(index + 1, backedge):
+                unavailable = False
+                end = backedge if conditional_exit else backedge - 1
+                for place in range(index + 1, end):
                     current = struct.unpack_from(
                         "<BBhi", body, place * 8)
-                    instruction_class = current[0] & 0x07
-                    if (instruction_class in (0, 1, 4, 7) and
-                            current[1] & 15 == register):
-                        overwritten = True
+                    if conditional_exit:
+                        instruction_class = current[0] & 0x07
+                        used = (instruction_class in (0, 1, 4, 7) and
+                                current[1] & 15 == register)
+                    else:
+                        used = (current[1] & 15 == register or
+                                current[1] >> 4 == register)
+                    if used:
+                        unavailable = True
                         break
-                if not overwritten:
+                if not unavailable:
                     counter = register
+                    counter_initialization = index
+                    patch_initialization = not conditional_exit
                     break
             if counter is not None:
-                candidates.append((backedge, counter))
-        for backedge, counter in candidates:
+                candidates.append((backedge, counter,
+                                   counter_initialization,
+                                   patch_initialization))
+        for backedge, counter, initialization, patch_initialization in \
+                candidates:
             place = output_start + (backedge - 1) * 8
-            original = bytes(program[place:place + 16])
-            branch_offset = struct.unpack_from("<h", original, 10)[0]
+            initialization_place = output_start + initialization * 8
+            original_initialization = bytes(
+                program[initialization_place:initialization_place + 8])
+            original_tail = bytes(program[place:place + 16])
+            branch_offset = struct.unpack_from("<h", original_tail, 10)[0]
+            if patch_initialization:
+                struct.pack_into("<BBhi", program, initialization_place,
+                                 BPF_MOV64_IMM, counter, 0, 1)
             struct.pack_into("<BBhi", program, place,
                              BPF_ADD64_IMM, counter, 0, -1)
             struct.pack_into("<BBhi", program, place + 8,
                              BPF_JNE_IMM, counter, branch_offset, 0)
-            specialized = bytes(program[place:place + 16])
+            specialized_initialization = bytes(
+                program[initialization_place:initialization_place + 8])
+            specialized_tail = bytes(program[place:place + 16])
+            original = original_initialization + original_tail
+            specialized = specialized_initialization + specialized_tail
             retry_loop_specializations.append({
                 "identity": source_component.stable_id(
                     "upstream-verifier-single-retry-loop-v1", owner["id"],
                     backedge, original, specialized),
                 "component_identity": owner["id"],
                 "instruction": place // 8,
+                "counter_initialization_instruction":
+                    initialization_place // 8,
                 "counter_register": counter,
                 "verifier_retry_iterations": 1,
                 "original_canonical_bpf_sha256":
                     source_component.sha256_bytes(original),
                 "verifier_specialized_bpf_sha256":
                     source_component.sha256_bytes(specialized),
-                "verifier_projection": "single-retry-or-failure",
+                "verifier_projection": (
+                    "zero-preserving-single-retry-or-failure"
+                    if patch_initialization else
+                    "single-retry-or-failure"),
                 "publication_requires_identity_bound_native_retry_restoration":
                     True,
                 "native_fallback": 0,
