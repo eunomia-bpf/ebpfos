@@ -124,11 +124,13 @@ def llvm_pointer_globals(paths: Sequence[pathlib.Path]) -> set[str]:
 def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  relocations: Sequence[Mapping[str, Any]],
                  portals: Sequence[Mapping[str, Any]],
+                 provider_semantics: Mapping[str, Mapping[str, Any]],
                  sections: Sequence[Mapping[str, Any]],
                  linker_instances: Sequence[Mapping[str, Any]],
                  runtime_layout: Sequence[Mapping[str, Any]],
                  runtime_image: bytes, runtime_virtual_base: int,
-                 pointer_symbol_ids: set[str], root: str) -> tuple[
+                 pointer_symbol_ids: set[str], cpu: int,
+                 percpu_delta: int, root: str) -> tuple[
                      bytes, dict[str, Any]]:
     functions, by_identity = canonical_functions(symbols)
     starts = [value["arena_offset"] for value in functions]
@@ -353,6 +355,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             fail("canonical data symbol runtime relocation is out of bounds")
         return value
     addresses = []
+    percpu_specializations = []
     for owner in selected:
         output_start = body_offsets[owner["id"]]
         for relocation in owner_relocations[owner["id"]]:
@@ -399,6 +402,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "binding_kind": "generated-compiler-call-relocation",
                     "portal_index": portal["index"],
                     "portal_identity": portal["id"],
+                    "provider_id": portal["provider_id"],
                     "provider_kind": portal["provider_kind"],
                     "descriptor_identities": portal["descriptor_identities"],
                     "native_fallback": 0,
@@ -433,6 +437,73 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "arena": "successor-runtime-layout", "arena_slot": 1,
                         "arena_offset": address, "provider_id": target["id"],
                     })
+                    if (target.get("section", "").startswith(".data..percpu") and
+                            output_place >= 24 and
+                            program[output_place - 8] == BPF_CALL):
+                        call_instruction = output_place // 8 - 1
+                        bindings = [value for value in calls
+                                    if value["instruction"] == call_instruction]
+                        binding = bindings[0] if len(bindings) == 1 else None
+                        semantics = provider_semantics.get(
+                            binding.get("provider_id")) if binding else None
+                        arguments = (semantics.get("arguments")
+                                     if isinstance(semantics, Mapping) else None)
+                        input_instruction = call_instruction - 2
+                        inputs = [value for value in addresses
+                                  if value["instruction"] == input_instruction]
+                        input_address = inputs[0] if len(inputs) == 1 else None
+                        input_symbol = (all_symbols.get(
+                            input_address.get("provider_id"))
+                            if input_address else None)
+                        input_offset = (input_address.get("arena_offset")
+                                        if input_address else None)
+                        frozen_result = None
+                        if (isinstance(input_offset, int) and
+                                input_offset + percpu_delta >= 0 and
+                                input_offset + percpu_delta + 8 <=
+                                len(runtime_image)):
+                            frozen_result = struct.unpack_from(
+                                "<Q", runtime_image,
+                                input_offset + percpu_delta)[0]
+                        if (binding is not None and
+                                binding.get("provider_kind") ==
+                                "verified-koperation-leaf" and
+                                isinstance(semantics, Mapping) and
+                                semantics.get("template") ==
+                                "movq %gs:$1, $0" and
+                                semantics.get("signature") == "i64(ptr)" and
+                                isinstance(arguments, list) and
+                                len(arguments) == 1 and
+                                arguments[0].get("type") == "ptr" and
+                                arguments[0].get("value_kind") == "dynamic" and
+                                input_address is not None and
+                                input_address.get("binding_kind") ==
+                                "upstream-map-value-relocation" and
+                                isinstance(input_symbol, Mapping) and
+                                input_symbol.get("section", "").startswith(
+                                    ".data..percpu") and
+                                frozen_result == percpu_delta and
+                                frozen_result <= 0x7fffffff):
+                            program[output_place - 8:output_place] = bytes(
+                                [BPF_MOV64_IMM, 0, 0, 0]) + struct.pack(
+                                    "<i", frozen_result)
+                            binding["binding_kind"] = \
+                                "upstream-percpu-koperation-specialization"
+                            binding["cpu"] = cpu
+                            binding["verified_result"] = frozen_result
+                            percpu_specializations.append({
+                                "instruction": call_instruction,
+                                "cpu": cpu,
+                                "verified_result": frozen_result,
+                                "portal_identity": binding["portal_identity"],
+                                "provider_id": binding["provider_id"],
+                                "descriptor_identity":
+                                    semantics["descriptor_identity"],
+                                "input_percpu_symbol_id": input_symbol["id"],
+                                "output_percpu_symbol_id": target["id"],
+                                "admission":
+                                    "cpu-bound-frozen-gs-load-koperation-result",
+                            })
                 elif target is not None:
                     token = target["arena_offset"] // 8 + 1
                     program[output_place + 1] &= 15
@@ -579,6 +650,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "compiler_call_relocations": calls,
         "address_relocations": addresses,
         "frozen_runtime_pointer_relocations": frozen_pointers,
+        "percpu_koperation_specializations": percpu_specializations,
         "arenas": [{"name": "successor-runtime-layout", "slot": 1,
                     "bytes": runtime_bytes}],
     }
@@ -586,18 +658,28 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
 
 def generate(args: argparse.Namespace) -> dict[str, Any]:
+    graph_dir = pathlib.Path(args.component_graph).resolve()
     image_dir = pathlib.Path(args.successor_image).resolve()
     portal_dir = pathlib.Path(args.portals).resolve()
     runtime_dir = pathlib.Path(args.runtime_image).resolve()
     output = pathlib.Path(args.output).resolve()
     if output.exists() or output.is_symlink():
         fail("upstream JIT request output already exists")
+    graph_manifest_path = graph_dir / "component-graph.manifest.json"
     image_manifest_path = image_dir / "successor-load-image.manifest.json"
     portal_manifest_path = portal_dir / "portal-closure.manifest.json"
     runtime_manifest_path = runtime_dir / "runtime-image.manifest.json"
+    graph_manifest = json.loads(graph_manifest_path.read_text(encoding="utf-8"))
     image_manifest = json.loads(image_manifest_path.read_text(encoding="utf-8"))
     portal_manifest = json.loads(portal_manifest_path.read_text(encoding="utf-8"))
     runtime_manifest = json.loads(runtime_manifest_path.read_text(encoding="utf-8"))
+    if graph_manifest.get("artifact_kind") != \
+            "ebpfos-target-component-graph":
+        fail("upstream JIT component graph identity is invalid")
+    graph_manifest_sha = source_component.sha256_file(graph_manifest_path)
+    if portal_manifest.get("inputs", {}).get(
+            "component_graph_manifest_sha256") != graph_manifest_sha:
+        fail("portal closure differs from the component graph")
     if runtime_manifest.get("artifact_kind") != \
             "ebpfos-target-successor-runtime-image":
         fail("frozen successor runtime identity is invalid")
@@ -608,6 +690,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("frozen successor runtime lacks source image identity")
     code_path = authenticated_artifact(image_dir, image_manifest,
                                        "successor-code.bin")
+    providers_path = authenticated_artifact(
+        graph_dir, graph_manifest, "providers.ndjson")
     symbols_path = authenticated_artifact(image_dir, image_manifest,
                                           "load-symbols.ndjson")
     assembly_symbols_path = authenticated_artifact(
@@ -632,6 +716,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         runtime_dir, runtime_manifest, "runtime-segments.ndjson")
     runtime_symbols_path = authenticated_artifact(
         runtime_dir, runtime_manifest, "runtime-symbols.ndjson")
+    percpu_instances_path = authenticated_artifact(
+        runtime_dir, runtime_manifest, "percpu-instances.ndjson")
     adapter_llvm_path = pathlib.Path(__file__).with_name(
         "target-successor-linux-console-adapter.ll").resolve()
     if image_manifest.get("inputs", {}).get(
@@ -641,6 +727,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     symbols = (load_ndjson(symbols_path) +
                load_ndjson(assembly_symbols_path) +
                load_ndjson(koperation_symbols_path))
+    provider_semantics: dict[str, Mapping[str, Any]] = {}
+    for provider in load_ndjson(providers_path):
+        identity = provider.get("id")
+        semantics = provider.get("semantic_descriptor")
+        if not isinstance(identity, str):
+            fail("component graph provider lacks an identity")
+        if identity in provider_semantics:
+            fail("component graph provider identity is duplicated")
+        if isinstance(semantics, Mapping):
+            provider_semantics[identity] = semantics
     pointer_names = llvm_pointer_globals(
         (resolved_llvm_path, adapter_llvm_path))
     pointer_symbol_ids = {
@@ -654,6 +750,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if len(runtime_bases) != 1 or not isinstance(next(iter(runtime_bases)), int):
         fail("frozen successor runtime lacks one virtual base")
     runtime_virtual_base = next(iter(runtime_bases))
+    percpu_instances = {value.get("cpu"): value
+                         for value in load_ndjson(percpu_instances_path)}
+    percpu = percpu_instances.get(args.cpu)
+    if (not isinstance(percpu, Mapping) or
+            not isinstance(percpu.get("percpu_delta"), int) or
+            not 0 <= percpu["percpu_delta"] <= 0x7fffffff):
+        fail("requested CPU lacks one frozen per-CPU instance")
     runtime_source = runtime_path.read_bytes()
     runtime_image = bytearray(runtime_source)
     migrated_symbols = 0
@@ -689,10 +792,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     program, metadata = pack_program(
         code_path.read_bytes(), symbols,
         load_ndjson(relocations_path), load_ndjson(portals_path),
+        provider_semantics,
         load_ndjson(sections_path), load_ndjson(linker_path),
         load_ndjson(runtime_layout_path),
         bytes(runtime_image), runtime_virtual_base,
-        pointer_symbol_ids, args.root)
+        pointer_symbol_ids, args.cpu, percpu["percpu_delta"], args.root)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
@@ -714,6 +818,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "format_version": FORMAT_VERSION,
             "request_identity": request_identity,
             "inputs": {
+                "component_graph_manifest_sha256": graph_manifest_sha,
                 "successor_image_manifest_sha256":
                     source_component.sha256_file(image_manifest_path),
                 "portal_manifest_sha256":
@@ -735,6 +840,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "stable_symbols_migrated": migrated_symbols,
                 "source_image_manifest_sha256": runtime_source_image_sha,
                 "target_image_manifest_sha256": image_manifest_sha,
+            },
+            "cpu_specialization": {
+                "cpu": args.cpu,
+                "percpu_delta": percpu["percpu_delta"],
+                "percpu_instance_identity": percpu["id"],
             },
             "compiler_service": {
                 "kind": "isolated-upstream-linux-bpf-verifier-x86-jit",
@@ -771,9 +881,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
 
 def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--component-graph", required=True)
     parser.add_argument("--successor-image", required=True)
     parser.add_argument("--portals", required=True)
     parser.add_argument("--runtime-image", required=True)
+    parser.add_argument("--cpu", required=True, type=int)
     parser.add_argument("--root", required=True)
     parser.add_argument("--output", required=True)
     return parser.parse_args(argv)
