@@ -51,3 +51,12 @@ description: Deliver load-bearing eBPFOS implementation milestones through batch
   regression evidence, not a repeated workload gate. Continue after each
   kernel-first then parent push toward all 34 roles and hardware roots with
   `unknown=0`, `native_fallback=0`, and `donor_references=0`.
+- Never build a project-specific BPF verifier, interpreter, JIT, or runtime code
+  cache. Freeze manifest-reachable artifacts produced before handoff by the
+  pinned upstream Linux verifier/x86_64 JIT and admit exact component, ABI,
+  root/portal, CPU-feature, compiler-build, and emitted-byte identities. Route
+  later compilation only through a generated metered portal to an isolated
+  donor compiler service, re-admit before publication, label that phase
+  donor-assisted/`zero-donor=false`, and keep business data paths out of donor
+  kernel code. Reach donor retirement by source/LLVM-first componentization of
+  the upstream verifier/JIT implementation, not a handwritten substitute.

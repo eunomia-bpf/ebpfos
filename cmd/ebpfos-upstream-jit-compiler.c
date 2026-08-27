@@ -1,0 +1,281 @@
+// SPDX-License-Identifier: MIT
+#include "ebpfos-sha256.h"
+
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/bpf.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/utsname.h>
+#include <unistd.h>
+
+#ifndef EBPFOS_LINUX_VERIFIER_SOURCE_SHA256
+#error "pinned Linux verifier source identity is required"
+#endif
+#ifndef EBPFOS_LINUX_X86_JIT_SOURCE_SHA256
+#error "pinned Linux x86 JIT source identity is required"
+#endif
+
+#define REQUEST_VERSION 1U
+#define ARTIFACT_VERSION 1U
+#define MAX_ARENAS 8U
+#define LOG_BYTES (4U * 1024U * 1024U)
+#define ARTIFACT_F_DONOR_ASSISTED (1U << 0)
+
+static const unsigned char request_magic[8] = "EBPFJIT1";
+static const unsigned char artifact_magic[8] = "EBPFJIT2";
+
+struct upstream_jit_request {
+	unsigned char magic[8];
+	uint32_t version;
+	uint32_t header_bytes;
+	uint32_t instruction_count;
+	uint32_t arena_count;
+	uint64_t program_offset;
+	uint64_t arena_bytes[MAX_ARENAS];
+};
+
+struct upstream_jit_artifact {
+	unsigned char magic[8];
+	uint32_t version;
+	uint32_t header_bytes;
+	uint32_t compiler_calls;
+	uint32_t flags;
+	uint32_t program_id;
+	uint32_t reserved;
+	uint64_t request_bytes;
+	uint64_t xlated_bytes;
+	uint64_t jited_bytes;
+	uint64_t jited_address;
+	uint64_t cpu_features[4];
+	unsigned char program_tag[8];
+	unsigned char request_sha256[32];
+	unsigned char xlated_sha256[32];
+	unsigned char jited_sha256[32];
+	char verifier_source_sha256[65];
+	char x86_jit_source_sha256[65];
+};
+
+_Static_assert(sizeof(struct upstream_jit_request) == 96,
+	       "upstream JIT request ABI drift");
+
+static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
+{
+	return (int)syscall(__NR_bpf, command, attr, sizeof(*attr));
+}
+
+static void sha256(const void *data, size_t bytes, unsigned char digest[32])
+{
+	struct ebpfos_sha256 hash;
+
+	ebpfos_sha256_init(&hash);
+	ebpfos_sha256_update(&hash, data, bytes);
+	ebpfos_sha256_final(&hash, digest);
+}
+
+static int write_all(int fd, const void *data, size_t bytes)
+{
+	const unsigned char *cursor = data;
+
+	while (bytes) {
+		ssize_t written = write(fd, cursor, bytes);
+
+		if (written <= 0)
+			return -1;
+		cursor += written;
+		bytes -= written;
+	}
+	return 0;
+}
+
+static int create_arena_map(uint32_t value_bytes)
+{
+	union bpf_attr attr = {
+		.map_type = BPF_MAP_TYPE_ARRAY,
+		.key_size = sizeof(uint32_t),
+		.value_size = value_bytes,
+		.max_entries = 1,
+	};
+
+	return bpf_syscall(BPF_MAP_CREATE, &attr);
+}
+
+static void cpu_features(uint64_t output[4])
+{
+#if defined(__x86_64__)
+	uint32_t eax, ebx, ecx, edx;
+
+	eax = 1;
+	__asm__ volatile("cpuid" : "+a"(eax), "=b"(ebx), "=c"(ecx), "=d"(edx));
+	output[0] = (uint64_t)edx << 32 | ecx;
+	eax = 7;
+	ecx = 0;
+	__asm__ volatile("cpuid" : "+a"(eax), "=b"(ebx), "+c"(ecx), "=d"(edx));
+	output[1] = (uint64_t)ecx << 32 | ebx;
+	output[2] = edx;
+	output[3] = 0x7838365f3634ULL;
+#else
+#error "the upstream compiler service currently requires x86_64"
+#endif
+}
+
+static int program_info(int fd, struct bpf_prog_info *info,
+			void *xlated, void *jited, uint64_t *ksyms,
+			uint32_t *func_lens)
+{
+	union bpf_attr attr = { 0 };
+
+	if (xlated)
+		info->xlated_prog_insns = (uint64_t)(uintptr_t)xlated;
+	if (jited)
+		info->jited_prog_insns = (uint64_t)(uintptr_t)jited;
+	if (ksyms)
+		info->jited_ksyms = (uint64_t)(uintptr_t)ksyms;
+	if (func_lens)
+		info->jited_func_lens = (uint64_t)(uintptr_t)func_lens;
+	attr.info.bpf_fd = (uint32_t)fd;
+	attr.info.info_len = sizeof(*info);
+	attr.info.info = (uint64_t)(uintptr_t)info;
+	return bpf_syscall(BPF_OBJ_GET_INFO_BY_FD, &attr);
+}
+
+static int fail(const char *phase, const char *log)
+{
+	fprintf(stderr, "EBPFOS_UPSTREAM_JIT_COMPILER_FAIL phase=%s errno=%d log=%s\n",
+		phase, errno, log ? log : "none");
+	return 1;
+}
+
+int main(int argc, char **argv)
+{
+	static const char license[] = "GPL";
+	struct upstream_jit_artifact artifact = {
+		.version = ARTIFACT_VERSION,
+		.header_bytes = sizeof(artifact),
+		.compiler_calls = 1,
+		.flags = ARTIFACT_F_DONOR_ASSISTED,
+	};
+	struct upstream_jit_request *request;
+	struct bpf_prog_info info = { 0 };
+	struct bpf_insn *instructions;
+	struct stat status;
+	union bpf_attr attr = { 0 };
+	uint64_t *ksyms = NULL;
+	uint32_t *func_lens = NULL;
+	void *input, *log, *xlated, *jited;
+	int maps[MAX_ARENAS];
+	int input_fd, output_fd, program_fd;
+	unsigned int index;
+
+	if (argc != 3)
+		return fail("arguments", NULL);
+	memset(maps, -1, sizeof(maps));
+	input_fd = open(argv[1], O_RDONLY | O_CLOEXEC);
+	if (input_fd < 0 || fstat(input_fd, &status) || status.st_size < 96)
+		return fail("request-open", NULL);
+	input = mmap(NULL, status.st_size, PROT_READ | PROT_WRITE, MAP_PRIVATE,
+		     input_fd, 0);
+	if (input == MAP_FAILED)
+		return fail("request-map", NULL);
+	request = input;
+	if (memcmp(request->magic, request_magic, sizeof(request_magic)) ||
+	    request->version != REQUEST_VERSION ||
+	    request->header_bytes != sizeof(*request) ||
+	    request->program_offset != sizeof(*request) ||
+	    !request->instruction_count || request->arena_count > MAX_ARENAS ||
+	    request->program_offset +
+		(uint64_t)request->instruction_count * sizeof(*instructions) !=
+		(uint64_t)status.st_size)
+		return fail("request-abi", NULL);
+	instructions = (void *)((unsigned char *)input + request->program_offset);
+	for (index = 0; index < request->arena_count; index++) {
+		if (!request->arena_bytes[index] || request->arena_bytes[index] > UINT32_MAX)
+			return fail("arena-size", NULL);
+		maps[index] = create_arena_map((uint32_t)request->arena_bytes[index]);
+		if (maps[index] < 0)
+			return fail("arena-map", NULL);
+	}
+	for (index = 0; index < request->instruction_count; index++) {
+		struct bpf_insn *instruction = &instructions[index];
+		uint32_t slot;
+
+		if (instruction->code != (BPF_LD | BPF_DW | BPF_IMM) ||
+		    instruction->src_reg != BPF_PSEUDO_MAP_VALUE)
+			continue;
+		slot = (uint32_t)instruction->imm;
+		if (!slot || slot > request->arena_count || maps[slot - 1] < 0)
+			return fail("arena-relocation", NULL);
+		instruction->imm = maps[slot - 1];
+		index++;
+	}
+	log = mmap(NULL, LOG_BYTES, PROT_READ | PROT_WRITE,
+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if (log == MAP_FAILED)
+		return fail("log-map", NULL);
+	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+	attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.insn_cnt = request->instruction_count;
+	attr.insns = (uint64_t)(uintptr_t)instructions;
+	attr.license = (uint64_t)(uintptr_t)license;
+	attr.log_buf = (uint64_t)(uintptr_t)log;
+	attr.log_size = LOG_BYTES;
+	attr.log_level = 1;
+	program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+	if (program_fd < 0)
+		return fail("upstream-bpf-prog-load", log);
+	if (program_info(program_fd, &info, NULL, NULL, NULL, NULL) ||
+	    !info.id || !info.xlated_prog_len || !info.jited_prog_len)
+		return fail("upstream-program-info", NULL);
+	xlated = mmap(NULL, info.xlated_prog_len, PROT_READ | PROT_WRITE,
+		      MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	jited = mmap(NULL, info.jited_prog_len, PROT_READ | PROT_WRITE,
+		     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if (xlated == MAP_FAILED || jited == MAP_FAILED)
+		return fail("artifact-map", NULL);
+	if (info.nr_jited_ksyms) {
+		ksyms = mmap(NULL, (size_t)info.nr_jited_ksyms * sizeof(*ksyms),
+			      PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS,
+			      -1, 0);
+		if (ksyms == MAP_FAILED)
+			return fail("ksym-map", NULL);
+	}
+	if (info.nr_jited_func_lens) {
+		func_lens = mmap(NULL,
+			(size_t)info.nr_jited_func_lens * sizeof(*func_lens),
+			PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+		if (func_lens == MAP_FAILED)
+			return fail("func-lens-map", NULL);
+	}
+	if (program_info(program_fd, &info, xlated, jited, ksyms, func_lens))
+		return fail("upstream-artifact-read", NULL);
+	memcpy(artifact.magic, artifact_magic, sizeof(artifact.magic));
+	artifact.program_id = info.id;
+	artifact.request_bytes = status.st_size;
+	artifact.xlated_bytes = info.xlated_prog_len;
+	artifact.jited_bytes = info.jited_prog_len;
+	artifact.jited_address = info.nr_jited_ksyms && ksyms ? ksyms[0] : 0;
+	memcpy(artifact.program_tag, info.tag, sizeof(artifact.program_tag));
+	cpu_features(artifact.cpu_features);
+	sha256(input, status.st_size, artifact.request_sha256);
+	sha256(xlated, info.xlated_prog_len, artifact.xlated_sha256);
+	sha256(jited, info.jited_prog_len, artifact.jited_sha256);
+	memcpy(artifact.verifier_source_sha256,
+	       EBPFOS_LINUX_VERIFIER_SOURCE_SHA256, 65);
+	memcpy(artifact.x86_jit_source_sha256,
+	       EBPFOS_LINUX_X86_JIT_SOURCE_SHA256, 65);
+	output_fd = open(argv[2], O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
+	if (output_fd < 0 || write_all(output_fd, &artifact, sizeof(artifact)) ||
+	    write_all(output_fd, jited, info.jited_prog_len) ||
+	    write_all(output_fd, xlated, info.xlated_prog_len) || close(output_fd))
+		return fail("artifact-write", NULL);
+	printf("EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=%u xlated=%u jited=%u "
+	       "ksyms=%u compiler_calls=1 donor_assisted=1 zero_donor=0 "
+	       "business_data_path_donor_entries=0\n",
+	       info.id, info.xlated_prog_len, info.jited_prog_len,
+	       info.nr_jited_ksyms);
+	return 0;
+}

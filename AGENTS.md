@@ -72,6 +72,18 @@
   DMA/IOMMU. Clock/tk_core and broad timekeeping do not block the first workload.
 - Different-digest replacement and exact rollback are retained as previously
   pushed regression evidence, not rerun as a blocker for every new workload.
+- Do not implement an eBPFOS-specific BPF verifier, interpreter, JIT, or runtime
+  code cache. Before handoff, compile every manifest-reachable canonical
+  component with the pinned upstream Linux BPF verifier and x86_64 JIT, freeze
+  the result, and admit it by component/ABI/root/portal identity, CPU features,
+  verifier/JIT build identity, and exact emitted bytes. Post-handoff compilation
+  may use only a generated, metered portal to an isolated donor compiler
+  service; that service owns no OS policy or workload state, and its output must
+  pass admission before publication. Report this phase as donor-assisted with
+  `zero-donor=false` while keeping accepted business data paths at zero donor
+  kernel entries. Retire the donor only by componentizing the upstream Linux
+  verifier/JIT sources through the same source/LLVM-first path, never by writing
+  substitutes.
 - After the complete workload chain, run exactly one clean real 4-vCPU KVM
   gate, commit its evidence under the same kernel-if-needed then parent order,
   and immediately continue. The terminal gate remains all 34 roles and hardware

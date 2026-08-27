@@ -1,0 +1,651 @@
+#!/usr/bin/env python3
+"""Pack manifest-reachable canonical BPF for the upstream Linux verifier/JIT."""
+
+from __future__ import annotations
+
+import argparse
+import bisect
+import collections
+import json
+import pathlib
+import shutil
+import struct
+import sys
+import tempfile
+from typing import Any, Mapping, Sequence
+
+import source_component
+import whole_image
+
+
+FORMAT_VERSION = 1
+MAGIC = b"EBPFJIT1"
+BPF_CALL = 0x85
+BPF_JA = 0x05
+BPF_LDDW = 0x18
+BPF_EXIT = 0x95
+BPF_MOV64_IMM = 0xb7
+BPF_JEQ_IMM = 0x15
+BPF_PSEUDO_CALL = 1
+BPF_PSEUDO_MAP_VALUE = 2
+BPF_FUNC_KTIME_GET_NS = 5
+STT_FUNC = 2
+HEADER = struct.Struct("<8sIIIIQ8Q")
+MAX_ARENAS = 8
+
+
+class RequestError(ValueError):
+    pass
+
+
+def fail(message: str) -> None:
+    raise RequestError(message)
+
+
+def load_ndjson(path: pathlib.Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text(
+        encoding="utf-8").splitlines() if line]
+
+
+def authenticated_artifact(directory: pathlib.Path, manifest: Mapping[str, Any],
+                           name: str) -> pathlib.Path:
+    record = manifest.get("artifacts", {}).get(name)
+    path = directory / name
+    if (not isinstance(record, Mapping) or not path.is_file() or
+            record.get("bytes") != path.stat().st_size or
+            record.get("sha256") != source_component.sha256_file(path)):
+        fail(f"upstream JIT input {name} is not authenticated")
+    return path
+
+
+def canonical_functions(symbols: Sequence[Mapping[str, Any]]) -> tuple[
+        list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    aliases: dict[tuple[int, int], list[dict[str, Any]]] = collections.defaultdict(list)
+    for value in symbols:
+        if (value.get("arena") == "successor-code" and
+                value.get("symbol_type") == STT_FUNC and
+                isinstance(value.get("arena_offset"), int) and
+                isinstance(value.get("bytes"), int) and value["bytes"] > 0 and
+                value.get("donor_resource") is False):
+            aliases[(value["arena_offset"], value["bytes"])].append(dict(value))
+    functions = []
+    by_identity: dict[str, dict[str, Any]] = {}
+    for (offset, size), values in aliases.items():
+        values.sort(key=lambda value: (value.get("bind", 0) == 0,
+                                       value.get("name", ""), value["id"]))
+        representative = dict(values[0])
+        representative["aliases"] = sorted(
+            {value.get("name", "") for value in values if value.get("name")})
+        representative["identities"] = sorted(value["id"] for value in values)
+        functions.append(representative)
+        for value in values:
+            if value["id"] in by_identity:
+                fail("canonical BPF function identity is duplicated")
+            by_identity[value["id"]] = representative
+    functions.sort(key=lambda value: (value["arena_offset"], value["bytes"],
+                                      value["id"]))
+    return functions, by_identity
+
+
+def containing_function(functions: Sequence[Mapping[str, Any]], starts: Sequence[int],
+                        place: int) -> Mapping[str, Any] | None:
+    index = bisect.bisect_right(starts, place) - 1
+    while index >= 0 and functions[index]["arena_offset"] == starts[index]:
+        value = functions[index]
+        if place < value["arena_offset"] + value["bytes"]:
+            return value
+        index -= 1
+    return None
+
+
+def root_function(functions: Sequence[Mapping[str, Any]], root: str) -> Mapping[str, Any]:
+    matches = [value for value in functions
+               if root == value["id"] or root in value.get("aliases", [])]
+    if len(matches) != 1:
+        fail(f"upstream JIT root {root} is not one canonical function")
+    return matches[0]
+
+
+def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
+                 relocations: Sequence[Mapping[str, Any]],
+                 portals: Sequence[Mapping[str, Any]],
+                 sections: Sequence[Mapping[str, Any]],
+                 linker_instances: Sequence[Mapping[str, Any]],
+                 runtime_layout: Sequence[Mapping[str, Any]],
+                 runtime_bytes: int, root: str) -> tuple[
+                     bytes, dict[str, Any]]:
+    functions, by_identity = canonical_functions(symbols)
+    starts = [value["arena_offset"] for value in functions]
+    raw_symbols = {value["id"]: value for value in symbols
+                   if isinstance(value.get("id"), str)}
+
+    def call_provider(relocation: Mapping[str, Any]) -> Mapping[str, Any] | None:
+        provider = by_identity.get(relocation.get("provider_id"))
+        if provider is not None:
+            return provider
+        section = raw_symbols.get(relocation.get("provider_id"))
+        place = relocation.get("target_arena_offset")
+        if (relocation.get("relocation") != "R_BPF_64_32" or
+                section is None or section.get("arena") != "successor-code" or
+                section.get("symbol_type") != 3 or not isinstance(place, int) or
+                place < 0 or place + 8 > len(code)):
+            return None
+        addend = struct.unpack_from("<i", code, place + 4)[0]
+        target = section["arena_offset"] + addend * 8
+        return containing_function(functions, starts, target)
+
+    owner_relocations: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    edges: dict[str, set[str]] = collections.defaultdict(set)
+    direct_sites: dict[str, dict[int, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    call_relocation_places = {
+        value.get("target_arena_offset") for value in relocations
+        if value.get("target_arena") == "successor-code" and
+        value.get("relocation") == "R_BPF_64_32"}
+    linked_calls: dict[str, dict[int, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in functions:
+        for place in range(owner["arena_offset"],
+                           owner["arena_offset"] + owner["bytes"], 8):
+            if (place in call_relocation_places or code[place] != BPF_CALL or
+                    code[place + 1] >> 4 != BPF_PSEUDO_CALL):
+                continue
+            immediate = struct.unpack_from("<i", code, place + 4)[0]
+            target_place = place + 8 + immediate * 8
+            provider = containing_function(functions, starts, target_place)
+            if provider is None or provider["arena_offset"] != target_place:
+                fail("linked canonical BPF call lacks a function entry")
+            linked_calls[owner["id"]][place] = provider
+            direct_sites[owner["id"]][place] = provider
+            edges[owner["id"]].add(provider["id"])
+    for relocation in relocations:
+        if relocation.get("target_arena") != "successor-code":
+            continue
+        place = relocation.get("target_arena_offset")
+        if not isinstance(place, int):
+            fail("successor-code relocation lacks an integer place")
+        owner = containing_function(functions, starts, place)
+        if owner is None:
+            continue
+        owner_relocations[owner["id"]].append(dict(relocation))
+        provider = call_provider(relocation)
+        if relocation.get("relocation") == "R_BPF_64_32" and provider:
+            if place in direct_sites[owner["id"]]:
+                fail("canonical BPF call site has duplicate providers")
+            direct_sites[owner["id"]][place] = provider
+            edges[owner["id"]].add(provider["id"])
+
+    entry = root_function(functions, root)
+    reached = {entry["id"]}
+    frontier = [entry["id"]]
+    while frontier:
+        identity = frontier.pop()
+        for provider in sorted(edges[identity]):
+            if provider not in reached:
+                reached.add(provider)
+                frontier.append(provider)
+    selected = [entry] + [value for value in functions
+                          if value["id"] in reached and value is not entry]
+    selected_by_id = {identity: value for value in selected
+                      for identity in value["identities"]}
+    # Keep the verifier-visible call graph within upstream MAX_CALL_FRAMES.
+    # Each component has at most one retained incoming edge; cycles, repeated
+    # edges, and depth overflow become identity-bound native-link relocations.
+    max_component_depth = 7
+    depths = {entry["id"]: 0}
+    preserved_places: set[int] = set()
+    forest_roots: list[str] = []
+    frontier = collections.deque([entry["id"]])
+    while frontier:
+        owner_id = frontier.popleft()
+        owner_depth = depths[owner_id]
+        for place, provider in sorted(direct_sites[owner_id].items()):
+            provider_id = provider["id"]
+            if provider_id in depths:
+                continue
+            if owner_depth < max_component_depth:
+                depths[provider_id] = owner_depth + 1
+                preserved_places.add(place)
+            else:
+                depths[provider_id] = 1
+                forest_roots.append(provider_id)
+            frontier.append(provider_id)
+    missing = sorted(value["id"] for value in selected
+                     if value["id"] not in depths)
+    if missing:
+        fail("reachable canonical BPF component is absent from call forest")
+    if len(forest_roots) > 0x7fff:
+        fail("upstream verifier registration forest exceeds BPF jump range")
+
+    prologue_bytes = (2 + len(forest_roots)) * 8
+    body_offsets: dict[str, int] = {}
+    entry_offsets: dict[str, int] = {}
+    packed_sizes: dict[str, int] = {}
+    verifier_terminations = 0
+    program = bytearray(prologue_bytes)
+    for value in selected:
+        if len(program) & 7 or value["arena_offset"] + value["bytes"] > len(code):
+            fail("canonical BPF function extent is malformed")
+        for identity in value["identities"]:
+            body_offsets[identity] = len(program)
+            entry_offsets[identity] = (0 if value is entry else len(program))
+        program.extend(code[value["arena_offset"]:
+                            value["arena_offset"] + value["bytes"]])
+        last_opcode = program[-8]
+        if last_opcode not in (BPF_EXIT, BPF_JA, 0x06):
+            program.extend(bytes([BPF_EXIT]) + bytes(7))
+            verifier_terminations += 1
+        for identity in value["identities"]:
+            packed_sizes[identity] = len(program) - body_offsets[identity]
+
+    program[0] = BPF_MOV64_IMM
+    program[8] = BPF_JEQ_IMM
+    struct.pack_into("<h", program, 10, len(forest_roots))
+    for index, identity in enumerate(forest_roots, 2):
+        output_place = index * 8
+        target = entry_offsets[identity]
+        displacement = (target - output_place) // 8 - 1
+        program[output_place] = BPF_CALL
+        program[output_place + 1] = BPF_PSEUDO_CALL << 4
+        struct.pack_into("<i", program, output_place + 4, displacement)
+
+    calls = []
+    for owner in selected:
+        output_start = body_offsets[owner["id"]]
+        for source_place in range(owner["arena_offset"],
+                                  owner["arena_offset"] + owner["bytes"], 8):
+            output_place = output_start + source_place - owner["arena_offset"]
+            if program[output_place] != 0x8d:
+                continue
+            target_register = struct.unpack_from(
+                "<i", program, output_place + 4)[0]
+            if (program[output_place + 1] or
+                    struct.unpack_from("<h", program, output_place + 2)[0] or
+                    not 0 <= target_register <= 9):
+                fail("canonical indirect component call is malformed")
+            program[output_place] = BPF_CALL
+            struct.pack_into("<i", program, output_place + 4,
+                             BPF_FUNC_KTIME_GET_NS)
+            calls.append({
+                "instruction": output_place // 8,
+                "binding_kind":
+                    "generated-indirect-component-call-relocation",
+                "caller_component_identity": owner["id"],
+                "target_register": target_register,
+                "original_call_site": source_place // 8,
+                "admission_target_set":
+                    "manifest-reachable-canonical-components",
+                "native_fallback": 0,
+            })
+        for source_place, provider in linked_calls[owner["id"]].items():
+            output_place = output_start + source_place - owner["arena_offset"]
+            if source_place in preserved_places:
+                target = entry_offsets[provider["id"]]
+                displacement = (target - output_place) // 8 - 1
+                if not -(1 << 31) <= displacement < (1 << 31):
+                    fail("linked canonical BPF call displacement does not fit")
+                struct.pack_into("<i", program, output_place + 4, displacement)
+            else:
+                program[output_place + 1] = 0
+                struct.pack_into("<i", program, output_place + 4,
+                                 BPF_FUNC_KTIME_GET_NS)
+                calls.append({
+                    "instruction": output_place // 8,
+                    "binding_kind": "generated-component-call-relocation",
+                    "target_component_identity": provider["id"],
+                    "original_call_site": source_place // 8,
+                    "native_fallback": 0,
+                })
+
+    portal_by_relocation: dict[str, Mapping[str, Any]] = {}
+    for portal in portals:
+        for identity in portal.get("relocation_ids", []):
+            if identity in portal_by_relocation:
+                fail("one relocation is bound to multiple portals")
+            portal_by_relocation[identity] = portal
+    all_symbols = {value["id"]: value for value in symbols
+                   if isinstance(value.get("id"), str)}
+    symbols_by_name: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for value in symbols:
+        if isinstance(value.get("name"), str) and value["name"]:
+            symbols_by_name[value["name"]].append(value)
+    linker_resolutions = {}
+    for instance in linker_instances:
+        resolution = instance.get("resolution")
+        if (not isinstance(instance.get("provider_id"), str) or
+                not isinstance(resolution, Mapping)):
+            fail("generated linker provider instance is not canonical")
+        if instance["provider_id"] in linker_resolutions:
+            fail("generated linker provider identity is duplicated")
+        linker_resolutions[instance["provider_id"]] = resolution
+    section_layout = {}
+    for extent in runtime_layout:
+        identity = extent.get("load_section_id")
+        if not isinstance(identity, str) or identity in section_layout:
+            fail("runtime section layout identity is not unique")
+        section_layout[identity] = extent
+    if runtime_bytes <= 0 or runtime_bytes > 0x7fffffff:
+        fail("successor runtime layout does not fit one upstream map value")
+
+    def symbol_runtime_offset(target: Mapping[str, Any], addend: int) -> int:
+        extent = section_layout.get(target.get("section_id"))
+        if extent is None:
+            fail("canonical data symbol lacks runtime layout")
+        value = extent["virtual_offset"] + target.get("section_offset", 0) + addend
+        if value < 0 or value >= runtime_bytes:
+            fail("canonical data symbol runtime relocation is out of bounds")
+        return value
+    addresses = []
+    for owner in selected:
+        output_start = body_offsets[owner["id"]]
+        for relocation in owner_relocations[owner["id"]]:
+            source_place = relocation["target_arena_offset"]
+            relative = source_place - owner["arena_offset"]
+            if relative < 0 or relative + 8 > owner["bytes"] or relative & 7:
+                fail("canonical BPF relocation escapes its function")
+            output_place = output_start + relative
+            kind = relocation.get("relocation")
+            provider = (selected_by_id.get(relocation.get("provider_id")) or
+                        call_provider(relocation))
+            portal = portal_by_relocation.get(relocation.get("id"))
+            if kind == "R_BPF_64_32" and provider is not None:
+                program[output_place] = BPF_CALL
+                if source_place in preserved_places:
+                    target = entry_offsets[provider["id"]]
+                    displacement = (target - output_place) // 8 - 1
+                    if not -(1 << 31) <= displacement < (1 << 31):
+                        fail("canonical BPF call displacement does not fit")
+                    program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                    struct.pack_into("<i", program, output_place + 4,
+                                     displacement)
+                else:
+                    program[output_place + 1] = 0
+                    struct.pack_into("<i", program, output_place + 4,
+                                     BPF_FUNC_KTIME_GET_NS)
+                    calls.append({
+                        "instruction": output_place // 8,
+                        "relocation_id": relocation["id"],
+                        "binding_kind":
+                            "generated-component-call-relocation",
+                        "target_component_identity": provider["id"],
+                        "original_call_site": source_place // 8,
+                        "native_fallback": 0,
+                    })
+            elif kind == "R_BPF_64_32" and portal is not None:
+                program[output_place] = BPF_CALL
+                program[output_place + 1] = 0
+                struct.pack_into("<i", program, output_place + 4,
+                                 BPF_FUNC_KTIME_GET_NS)
+                calls.append({
+                    "instruction": output_place // 8,
+                    "relocation_id": relocation["id"],
+                    "binding_kind": "generated-compiler-call-relocation",
+                    "portal_index": portal["index"],
+                    "portal_identity": portal["id"],
+                    "provider_kind": portal["provider_kind"],
+                    "descriptor_identities": portal["descriptor_identities"],
+                    "native_fallback": 0,
+                })
+            elif kind == "R_BPF_64_64":
+                if output_place + 16 > len(program) or program[output_place] != BPF_LDDW:
+                    fail("canonical BPF address relocation is not LDDW")
+                target = all_symbols.get(relocation.get("provider_id"))
+                linker = linker_resolutions.get(relocation.get("provider_id"))
+                if (target is None and linker is not None and
+                        linker.get("kind") == "successor-load-symbol-alias"):
+                    target = all_symbols.get(linker.get("target_symbol_id"))
+                    if target is None:
+                        fail("linker symbol alias lacks its canonical target")
+                if target is None:
+                    matches = symbols_by_name.get(relocation.get("symbol"), [])
+                    unique = {(value.get("arena"), value.get("arena_offset"),
+                               value.get("bytes")): value for value in matches}
+                    if len(unique) == 1:
+                        target = next(iter(unique.values()))
+                if target is not None and target.get("arena") != "successor-code":
+                    address = symbol_runtime_offset(
+                        target, int(relocation.get("addend", 0)))
+                    program[output_place + 1] = (BPF_PSEUDO_MAP_VALUE << 4) | (
+                        program[output_place + 1] & 15)
+                    struct.pack_into("<i", program, output_place + 4, 1)
+                    struct.pack_into("<i", program, output_place + 12, address)
+                    addresses.append({
+                        "instruction": output_place // 8,
+                        "relocation_id": relocation["id"],
+                        "binding_kind": "upstream-map-value-relocation",
+                        "arena": "successor-runtime-layout", "arena_slot": 1,
+                        "arena_offset": address, "provider_id": target["id"],
+                    })
+                elif target is not None:
+                    token = target["arena_offset"] // 8 + 1
+                    program[output_place + 1] &= 15
+                    struct.pack_into("<I", program, output_place + 4,
+                                     token & 0xffffffff)
+                    struct.pack_into("<I", program, output_place + 12,
+                                     token >> 32)
+                    addresses.append({
+                        "instruction": output_place // 8,
+                        "relocation_id": relocation["id"],
+                        "binding_kind": "component-address-token",
+                        "target_identity": target["id"],
+                    })
+                elif linker is not None and linker.get("kind") != \
+                        "successor-computed-constant":
+                    address = linker.get("virtual_offset")
+                    if not isinstance(address, int) or not 0 <= address < runtime_bytes:
+                        fail("generated linker pointer is outside runtime layout")
+                    program[output_place + 1] = (BPF_PSEUDO_MAP_VALUE << 4) | (
+                        program[output_place + 1] & 15)
+                    struct.pack_into("<i", program, output_place + 4, 1)
+                    struct.pack_into("<i", program, output_place + 12, address)
+                    addresses.append({
+                        "instruction": output_place // 8,
+                        "relocation_id": relocation["id"],
+                        "binding_kind": "generated-linker-map-value-relocation",
+                        "arena": "successor-runtime-layout", "arena_slot": 1,
+                        "arena_offset": address,
+                        "provider_id": relocation.get("provider_id"),
+                        "linker_kind": linker.get("kind"),
+                    })
+                elif linker is not None:
+                    token = linker.get("value")
+                    if not isinstance(token, int) or not 0 <= token < 1 << 64:
+                        fail("generated linker constant is malformed")
+                    program[output_place + 1] &= 15
+                    struct.pack_into("<I", program, output_place + 4,
+                                     token & 0xffffffff)
+                    struct.pack_into("<I", program, output_place + 12,
+                                     token >> 32)
+                    addresses.append({
+                        "instruction": output_place // 8,
+                        "relocation_id": relocation["id"],
+                        "binding_kind": "generated-linker-constant",
+                        "value": token,
+                        "provider_id": relocation.get("provider_id"),
+                    })
+                elif provider is not None or portal is not None:
+                    token = (portal["index"] + 1 if portal is not None else
+                             entry_offsets[provider["id"]] // 8 + 1)
+                    program[output_place + 1] &= 15
+                    struct.pack_into("<I", program, output_place + 4,
+                                     token & 0xffffffff)
+                    struct.pack_into("<I", program, output_place + 12,
+                                     token >> 32)
+                    addresses.append({
+                        "instruction": output_place // 8,
+                        "relocation_id": relocation["id"],
+                        "binding_kind": ("portal-address-token" if portal
+                                         else "component-address-token"),
+                        "target_identity": (portal["id"] if portal else
+                                            provider["id"]),
+                    })
+                else:
+                    fail("canonical BPF address relocation has no admitted target: "
+                         f"id={relocation.get('id')} symbol={relocation.get('symbol')} "
+                         f"provider={relocation.get('provider_id')} "
+                         f"provenance={relocation.get('provenance')}")
+            else:
+                fail("canonical BPF relocation is not upstream-JIT packable: "
+                     f"kind={kind} id={relocation.get('id')} "
+                     f"symbol={relocation.get('symbol')} "
+                     f"provider={relocation.get('provider_id')} "
+                     f"provenance={relocation.get('provenance')}")
+    if not program or len(program) & 7:
+        fail("upstream JIT program is not aligned canonical BPF")
+    metadata = {
+        "root_component_identity": entry["id"],
+        "root_symbol": root,
+        "component_identities": sorted(reached),
+        "components": len(selected),
+        "canonical_bpf_bytes": sum(value["bytes"] for value in selected),
+        "instructions": len(program) // 8,
+        "upstream_call_forest_roots": forest_roots,
+        "upstream_call_forest_root_count": len(forest_roots),
+        "upstream_call_depth_max": max(depths.values()),
+        "component_call_relocations": sum(
+            value.get("binding_kind") in {
+                "generated-component-call-relocation",
+                "generated-indirect-component-call-relocation"}
+            for value in calls),
+        "component_layout": [{
+            "component_identity": value["id"],
+            "entry_instruction": entry_offsets[value["id"]] // 8,
+            "body_instruction": body_offsets[value["id"]] // 8,
+            "canonical_instructions": value["bytes"] // 8,
+            "packed_instructions": packed_sizes[value["id"]] // 8,
+        } for value in selected],
+        "verifier_termination_instructions": verifier_terminations,
+        "compiler_call_relocations": calls,
+        "address_relocations": addresses,
+        "arenas": [{"name": "successor-runtime-layout", "slot": 1,
+                    "bytes": runtime_bytes}],
+    }
+    return bytes(program), metadata
+
+
+def generate(args: argparse.Namespace) -> dict[str, Any]:
+    image_dir = pathlib.Path(args.successor_image).resolve()
+    portal_dir = pathlib.Path(args.portals).resolve()
+    output = pathlib.Path(args.output).resolve()
+    if output.exists() or output.is_symlink():
+        fail("upstream JIT request output already exists")
+    image_manifest_path = image_dir / "successor-load-image.manifest.json"
+    portal_manifest_path = portal_dir / "portal-closure.manifest.json"
+    image_manifest = json.loads(image_manifest_path.read_text(encoding="utf-8"))
+    portal_manifest = json.loads(portal_manifest_path.read_text(encoding="utf-8"))
+    code_path = authenticated_artifact(image_dir, image_manifest,
+                                       "successor-code.bin")
+    symbols_path = authenticated_artifact(image_dir, image_manifest,
+                                          "load-symbols.ndjson")
+    assembly_symbols_path = authenticated_artifact(
+        image_dir, image_manifest, "assembly-load-symbols.ndjson")
+    koperation_symbols_path = authenticated_artifact(
+        image_dir, image_manifest, "koperation-load-symbols.ndjson")
+    relocations_path = authenticated_artifact(image_dir, image_manifest,
+                                              "load-relocations.ndjson")
+    sections_path = authenticated_artifact(image_dir, image_manifest,
+                                           "load-sections.ndjson")
+    linker_path = authenticated_artifact(
+        image_dir, image_manifest, "linker-provider-instances.ndjson")
+    runtime_layout_path = authenticated_artifact(
+        image_dir, image_manifest, "runtime-section-layout.ndjson")
+    portals_path = authenticated_artifact(portal_dir, portal_manifest,
+                                          "portal-table.ndjson")
+    symbols = (load_ndjson(symbols_path) +
+               load_ndjson(assembly_symbols_path) +
+               load_ndjson(koperation_symbols_path))
+    program, metadata = pack_program(
+        code_path.read_bytes(), symbols,
+        load_ndjson(relocations_path), load_ndjson(portals_path),
+        load_ndjson(sections_path), load_ndjson(linker_path),
+        load_ndjson(runtime_layout_path),
+        image_manifest.get("runtime_layout", {}).get("bytes", 0), args.root)
+    arena_sizes = [0] * MAX_ARENAS
+    for arena in metadata["arenas"]:
+        arena_sizes[arena["slot"] - 1] = arena["bytes"]
+    header = HEADER.pack(MAGIC, FORMAT_VERSION, HEADER.size,
+                         len(program) // 8, len(metadata["arenas"]),
+                         HEADER.size, *arena_sizes)
+    request = header + program
+    stage = pathlib.Path(tempfile.mkdtemp(
+        prefix=".target-upstream-jit-request-", dir=output.parent))
+    try:
+        (stage / "upstream-jit-request.bin").write_bytes(request)
+        (stage / "program.bpf.bin").write_bytes(program)
+        request_identity = source_component.stable_id(
+            "upstream-linux-bpf-verifier-x86-jit-request-v1",
+            source_component.sha256_bytes(program), metadata["root_component_identity"],
+            *(metadata["component_identities"]))
+        manifest = {
+            "artifact_kind": "ebpfos-upstream-linux-bpf-jit-request",
+            "format_version": FORMAT_VERSION,
+            "request_identity": request_identity,
+            "inputs": {
+                "successor_image_manifest_sha256":
+                    source_component.sha256_file(image_manifest_path),
+                "portal_manifest_sha256":
+                    source_component.sha256_file(portal_manifest_path),
+                "generator_sha256": source_component.sha256_file(
+                    pathlib.Path(__file__).resolve()),
+            },
+            "root": metadata,
+            "compiler_service": {
+                "kind": "isolated-upstream-linux-bpf-verifier-x86-jit",
+                "business_semantics": 0,
+                "compiler_portal": "generated-generic-metered",
+                "requests": 1,
+            },
+            "admission_requirements": [
+                "component-digest", "abi-import-export-root-portal",
+                "cpu-features", "linux-verifier-jit-build-identity",
+                "canonical-bpf-bytes", "emitted-native-bytes"],
+            "artifacts": {},
+            "donor_assisted": True, "zero_donor": False,
+            "business_data_path_donor_entries_required": 0,
+            "upstream_verification_complete": False,
+            "upstream_jit_complete": False,
+            "publication_ready": False, "execution_ready": False,
+            "unknown": 0, "native_fallback": 0,
+        }
+        for name in ("upstream-jit-request.bin", "program.bpf.bin"):
+            path = stage / name
+            manifest["artifacts"][name] = {
+                "file": name, "bytes": path.stat().st_size,
+                "sha256": source_component.sha256_file(path),
+            }
+        (stage / "upstream-jit-request.manifest.json").write_bytes(
+            source_component.canonical(manifest))
+        stage.rename(output)
+        return manifest
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def parse_args(argv: Sequence[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--successor-image", required=True)
+    parser.add_argument("--portals", required=True)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--output", required=True)
+    return parser.parse_args(argv)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    try:
+        manifest = generate(parse_args(sys.argv[1:] if argv is None else argv))
+    except (RequestError, OSError, UnicodeError, json.JSONDecodeError,
+            whole_image.WholeImageError) as error:
+        print(f"target-upstream-jit-request: {error}", file=sys.stderr)
+        return 2
+    root = manifest["root"]
+    print("TARGET_UPSTREAM_JIT_REQUEST_PASS components=%d instructions=%d "
+          "compiler_calls=%d donor_assisted=1 zero_donor=0 "
+          "business_data_path_donor_entries_required=0" % (
+              root["components"], root["instructions"],
+              len(root["compiler_call_relocations"])))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
