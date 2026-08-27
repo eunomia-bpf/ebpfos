@@ -1497,10 +1497,20 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             previous = struct.unpack_from(
                 "<BBhi", body, (backedge - 1) * 8)
             condition = registers & 15
+            state_reload = None
+            if (previous[0] in (BPF_LDX_W, BPF_LDX_DW) and
+                    previous[1] & 15 == condition):
+                state_reload = backedge - 1
+            elif (backedge >= 2 and previous[0] == BPF_AND64_IMM and
+                  previous[1] & 15 == condition):
+                reload = struct.unpack_from(
+                    "<BBhi", body, (backedge - 2) * 8)
+                if (reload[0] in (BPF_LDX_W, BPF_LDX_DW) and
+                        reload[1] & 15 == condition and
+                        reload[1] >> 4 != 10):
+                    state_reload = backedge - 2
             if (not 0 <= loop_start < backedge or
-                    previous[0] not in (BPF_LDX_W, BPF_LDX_DW) or
-                    previous[1] & 15 != condition or
-                    previous[1] >> 4 != 10 or
+                    state_reload is None or
                     not any(body[index * 8] == BPF_CALL
                             for index in range(loop_start, backedge))):
                 continue
@@ -1510,10 +1520,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "<BBhi", body, (backedge + 1) * 8)
                 if following[0] == BPF_JA and following[2] < 0:
                     companion = backedge + 1
-            candidates.append((backedge, condition, companion, offset))
+            candidates.append((backedge, condition, companion, offset,
+                               state_reload))
         accepted: set[int] = set()
-        for backedge, condition, companion, inner_offset in candidates:
+        for backedge, condition, companion, inner_offset, state_reload in \
+                candidates:
             if companion is not None:
+                if state_reload != backedge - 1 or \
+                        body[state_reload * 8 + 1] >> 4 != 10:
+                    continue
                 state_offset = struct.unpack_from(
                     "<h", body, (backedge - 1) * 8 + 2)[0]
                 initialization = None
@@ -1617,7 +1632,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "instruction": place // 8,
                 "companion_backedge_instruction": (
                     None),
-                "state_reload_instruction": place // 8 - 1,
+                "state_reload_instruction":
+                    output_start // 8 + state_reload,
                 "condition_register": condition,
                 "original_canonical_bpf_sha256":
                     source_component.sha256_bytes(original),
