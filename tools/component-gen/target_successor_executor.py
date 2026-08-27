@@ -837,7 +837,6 @@ struct ebpfos_successor_context {{
     u64 fetch_resource_index;
     u64 stack_resource_index;
     u64 portal_trampoline_resource_index;
-    u64 portals_admitted_epoch;
     u64 load_resource_cache[DATA_RESOURCE_CACHE_ENTRIES];
     u64 store_resource_cache[DATA_RESOURCE_CACHE_ENTRIES];
     struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
@@ -1392,45 +1391,6 @@ static int indexed_executable(struct ebpfos_successor_context *ctx,
     return OK;
 }}
 
-static int admit_portal_table(struct ebpfos_successor_context *ctx)
-{{
-    struct ebpfos_successor_resource *table_resource;
-    struct ebpfos_successor_portal *portal;
-    u64 table_address, table_bytes, table_resource_index = (u64)-1;
-    u32 index, target_kind;
-    ctx->portals_admitted_epoch = 0;
-    if (!ctx->epoch) return BAD_PORTAL;
-    if (!ctx->portal_count) {{
-        ctx->portals_admitted_epoch = ctx->epoch;
-        return OK;
-    }}
-    if (!ctx->portals ||
-        ctx->portal_count > ((u64)-1) / sizeof(*ctx->portals))
-        return BAD_PORTAL;
-    table_address = (u64)(unsigned long)ctx->portals;
-    table_bytes = ctx->portal_count * sizeof(*ctx->portals);
-    if (!resolve_with_index(ctx, table_address, table_bytes, RIGHT_R,
-                            RESOURCE_PORTAL_TABLE, &table_resource_index) ||
-        table_resource_index >= ctx->resource_count)
-        return BAD_PORTAL;
-    table_resource = &ctx->resources[table_resource_index];
-    if (table_resource->rights & RIGHT_W) return BAD_PORTAL;
-    for (index = 0; index < ctx->portal_count; ++index) {{
-        portal = &ctx->portals[index];
-        if (portal->index != index ||
-            (portal->direction != PORTAL_BPF_TO_NATIVE &&
-             portal->direction != PORTAL_NATIVE_TO_BPF))
-            return BAD_PORTAL;
-        target_kind = portal->direction == PORTAL_BPF_TO_NATIVE ?
-            RESOURCE_NATIVE_CODE : RESOURCE_BPF_CODE;
-        if (indexed_executable(ctx, portal->target, target_kind,
-                               portal->target_resource_index))
-            return BAD_PORTAL;
-    }}
-    ctx->portals_admitted_epoch = ctx->epoch;
-    return OK;
-}}
-
 static int stack_clear_bytes(u64 target)
 {{
     const struct ebpfos_successor_stack_extent *extent;
@@ -1549,10 +1509,11 @@ static __attribute__((noinline)) int invoke_portal_slow(
     s64 relative;
     u32 nested_index;
     int status;
-    if (ctx->portals_admitted_epoch != ctx->epoch ||
-        index >= ctx->portal_count) return BAD_PORTAL;
+    if (index >= ctx->portal_count) return BAD_PORTAL;
     portal = &ctx->portals[index];
-    if (portal->index != index || portal->direction != PORTAL_BPF_TO_NATIVE)
+    if (portal->index != index || portal->direction != PORTAL_BPF_TO_NATIVE ||
+        indexed_executable(ctx, portal->target, RESOURCE_NATIVE_CODE,
+                           portal->target_resource_index))
         return BAD_PORTAL;
     if (portal->abi == PORTAL_ABI_DIRECT) return BAD_PORTAL;
     if (portal->abi == PORTAL_ABI_STACK_POINTER_READ) {{
@@ -1815,10 +1776,11 @@ static int invoke_portal(struct ebpfos_successor_context *ctx, u64 r[11],
     native_portal_fn invoke;
     u8 *percpu_source;
     u64 address;
-    if (ctx->portals_admitted_epoch != ctx->epoch ||
-        index >= ctx->portal_count) return BAD_PORTAL;
+    if (index >= ctx->portal_count) return BAD_PORTAL;
     portal = &ctx->portals[index];
-    if (portal->index != index || portal->direction != PORTAL_BPF_TO_NATIVE)
+    if (portal->index != index || portal->direction != PORTAL_BPF_TO_NATIVE ||
+        indexed_executable(ctx, portal->target, RESOURCE_NATIVE_CODE,
+                           portal->target_resource_index))
         return BAD_PORTAL;
     if (portal->abi == PORTAL_ABI_DYNAMIC_GS_LOAD64 ||
         portal->abi == PORTAL_ABI_DYNAMIC_GS_STORE) {{
@@ -2023,15 +1985,11 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
     if (!ctx || !out || (!nested && ctx->active) || (resuming && nested) ||
         ctx->active >= MAX_CALL_DEPTH || !ctx->resources || !ctx->portals ||
         ctx->runtime_authority_profile != 0x{authority_tag:016x}ULL ||
-        !ctx->epoch || !ctx->fuel || ctx->fuel > MAX_EXECUTOR_STEPS ||
+        !ctx->fuel || ctx->fuel > MAX_EXECUTOR_STEPS ||
         (u64)(ctx->depth + 1 + (nested != 0)) * STACK_FRAME_BYTES >
             ctx->stack_bytes ||
         !resolve(ctx, ctx->stack_virtual_start, ctx->stack_bytes,
                  RIGHT_R | RIGHT_W, RESOURCE_STACK)) return BAD_ARGUMENT;
-    if (ctx->portals_admitted_epoch != ctx->epoch) {{
-        status = admit_portal_table(ctx);
-        if (status) return status;
-    }}
     if (resuming) {{
         if (machine->reserved || machine->base_depth > ctx->depth ||
             machine->saved_depth > machine->base_depth ||

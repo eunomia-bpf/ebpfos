@@ -78,7 +78,7 @@ int main(void)
         [84] = 0xc3}};
     static u64 percpu_value = 77;
     struct ebpfos_successor_verifier_job jobs[1] = {{0}};
-    struct ebpfos_successor_resource resources[7];
+    struct ebpfos_successor_resource resources[6];
     struct ebpfos_successor_portal portals[8];
     struct ebpfos_successor_context ctx = {{0}};
     struct ebpfos_successor_invocation invocation = {{
@@ -108,9 +108,6 @@ int main(void)
     resources[5] = (struct ebpfos_successor_resource){{
         native, 1, (u8 *)(unsigned long)native, 1,
         RIGHT_R | RIGHT_X, RESOURCE_NATIVE_CODE}};
-    resources[6] = (struct ebpfos_successor_resource){{
-        (u64)(unsigned long)portals, sizeof(portals),
-        (u8 *)(unsigned long)portals, 1, RIGHT_R, RESOURCE_PORTAL_TABLE}};
     portals[0] = (struct ebpfos_successor_portal){{
         native, 0, 0, 0, 0, PORTAL_BPF_TO_NATIVE, PORTAL_ABI_DIRECT, 5}};
     portals[1] = (struct ebpfos_successor_portal){{
@@ -134,7 +131,7 @@ int main(void)
         native, 0, 0, 0, 7, PORTAL_BPF_TO_NATIVE,
         PORTAL_ABI_PAGE_CLEAR, 5}};
     ctx.resources = resources; ctx.portals = portals;
-    ctx.resource_count = 7; ctx.portal_count = 8; ctx.epoch = 1;
+    ctx.resource_count = 6; ctx.portal_count = 8; ctx.epoch = 1;
     ctx.runtime_authority_profile = 0x{tag:016x}ULL;
     ctx.stack_virtual_start = 0x4000; ctx.stack_bytes = sizeof(stack);
     ctx.percpu_template_start = 0x6000;
@@ -218,7 +215,7 @@ int main(void)
         MEMSET_ACCELERATOR_IDENTITY_LOW;
     ctx.fuel = 1000;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) ||
-        invocation.value != 12 || ctx.portals_admitted_epoch != 1) return 1;
+        invocation.value != 12) return 1;
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1100, &invocation) ||
         invocation.value != 9) return 2;
@@ -288,20 +285,12 @@ int main(void)
     if (owned_context_for_stack(0x47f0, (u32 *)0) != &ctx ||
         context_for_stack(0x47f0) != &ctx ||
         cpu_for_stack(0x47f0) != 2) return 14;
-    resources[6].rights = RIGHT_R | RIGHT_W;
-    ctx.portals_admitted_epoch = 0;
-    ctx.fuel = 1000; invocation.value = 0;
-    if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
-        BAD_PORTAL) return 33;
-    resources[6].rights = RIGHT_R;
     resources[5].kind = RESOURCE_BPF_CODE;
-    ctx.portals_admitted_epoch = 0;
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
         BAD_PORTAL) return 5;
     resources[5].kind = RESOURCE_NATIVE_CODE;
     portals[0].target_resource_index = 4;
-    ctx.portals_admitted_epoch = 0;
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
         BAD_PORTAL) return 18;
