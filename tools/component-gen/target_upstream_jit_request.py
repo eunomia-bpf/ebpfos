@@ -30,8 +30,11 @@ BPF_LDX_W = 0x61
 BPF_LDX_DW = 0x79
 BPF_LSH64_IMM = 0x67
 BPF_RSH64_IMM = 0x77
+BPF_MUL64_REG = 0x2f
 BPF_MOV64_IMM = 0xb7
 BPF_MOV64_REG = 0xbf
+BPF_ST_MEM_W = 0x62
+BPF_ST_MEM_DW = 0x7a
 BPF_JEQ_IMM = 0x15
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
@@ -140,6 +143,24 @@ def llvm_pointer_functions(paths: Sequence[pathlib.Path]) -> set[str]:
     return names
 
 
+def llvm_ptrtoint_functions(paths: Sequence[pathlib.Path]) -> set[str]:
+    definition = re.compile(
+        r'^define\s+[^@\n]*@(?P<name>[A-Za-z$._][A-Za-z0-9$._-]*)\(')
+    names = set()
+    current = None
+    for path in paths:
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                match = definition.match(line)
+                if match:
+                    current = match.group("name")
+                if current is not None and "ptrtoint ptr " in line:
+                    names.add(current)
+                if current is not None and line.startswith("}"):
+                    current = None
+    return names
+
+
 def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  relocations: Sequence[Mapping[str, Any]],
                  portals: Sequence[Mapping[str, Any]],
@@ -150,7 +171,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  runtime_layout: Sequence[Mapping[str, Any]],
                  runtime_image: bytes, runtime_virtual_base: int,
                  pointer_symbol_ids: set[str],
-                 pointer_function_names: set[str], cpu: int,
+                 pointer_function_names: set[str],
+                 ptrtoint_function_names: set[str], cpu: int,
                  percpu_delta: int, root: str) -> tuple[
                      bytes, dict[str, Any]]:
     functions, by_identity = canonical_functions(symbols)
@@ -1095,6 +1117,70 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
+    pointer_scalarizations = []
+    for owner in selected:
+        if not set(owner.get("aliases", [])) & ptrtoint_function_names:
+            continue
+        output_start = body_offsets[owner["id"]]
+        if owner["bytes"] < 9 * 8:
+            continue
+        body = bytes(program[output_start:output_start + 9 * 8])
+        instructions = [struct.unpack_from("<BBhi", body, index * 8)
+                        for index in range(9)]
+        if not (
+                instructions[0] == (BPF_MOV64_IMM, 2, 0, 0) and
+                instructions[1] == (0x7b, 10 | 2 << 4, -8, 0) and
+                instructions[2] == (BPF_LDDW, 2, 0, -1) and
+                instructions[3] == (0, 0, 0, 0) and
+                instructions[4] == (0x63, 10 | 2 << 4, -16, 0) and
+                instructions[5] == (0x7b, 10 | 1 << 4, -24, 0) and
+                instructions[6][0:3] == (BPF_LDDW, 2, 0) and
+                instructions[7][0:3] == (0, 0, 0) and
+                instructions[8] == (BPF_MUL64_REG, 1 | 2 << 4, 0, 0)):
+            continue
+        owner_start = owner["arena_offset"]
+        if any(owner_start <= relocation["target_arena_offset"] <
+               owner_start + 9 * 8
+               for relocation in owner_relocations[owner["id"]]):
+            continue
+        original = bytes(program[output_start:output_start + 9 * 8])
+        struct.pack_into("<BBhi", program, output_start,
+                         BPF_ST_MEM_DW, 10, -8, 0)
+        struct.pack_into("<BBhi", program, output_start + 8,
+                         BPF_ST_MEM_W, 10, -16, -1)
+        program[output_start + 2 * 8:output_start + 3 * 8] = \
+            original[5 * 8:6 * 8]
+        struct.pack_into("<BBhi", program, output_start + 3 * 8,
+                         BPF_CALL, 0, 0, BPF_FUNC_KTIME_GET_NS)
+        struct.pack_into("<BBhi", program, output_start + 4 * 8,
+                         BPF_MOV64_REG, 1, 0, 0)
+        program[output_start + 5 * 8:output_start + 7 * 8] = \
+            original[6 * 8:8 * 8]
+        program[output_start + 7 * 8:output_start + 8 * 8] = \
+            original[8 * 8:9 * 8]
+        struct.pack_into("<BBhi", program, output_start + 8 * 8,
+                         BPF_MOV64_REG, 1 | 1 << 4, 0, 0)
+        specialized = bytes(program[output_start:output_start + 9 * 8])
+        pointer_scalarizations.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-pointer-scalarization-v1", owner["id"],
+                source_component.sha256_bytes(original),
+                source_component.sha256_bytes(specialized)),
+            "component_identity": owner["id"],
+            "instruction": output_start // 8 + 3,
+            "llvm_functions": sorted(
+                set(owner.get("aliases", [])) & ptrtoint_function_names),
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "verifier_placeholder": "BPF_FUNC_ktime_get_ns",
+            "canonical_semantics": "ptrtoint-then-integer-alu",
+            "publication_requires_identity_bound_native_pointer_scalarization":
+                True,
+            "native_fallback": 0,
+        })
+
     frozen_pointer_loads = []
     for binding in calls:
         if binding.get("binding_kind") != "generated-runtime-pointer-load":
@@ -1261,6 +1347,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "percpu_koperation_specializations": percpu_specializations,
         "immutable_sentinel_loop_specializations":
             sentinel_loop_specializations,
+        "verifier_pointer_scalarizations": pointer_scalarizations,
         "arenas": ([{"name": "successor-runtime-layout", "slot": 1,
                      "bytes": runtime_bytes}] +
                    ([{"name": "upstream-verifier-immutable-resource-view",
@@ -1370,6 +1457,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (resolved_llvm_path, adapter_llvm_path))
     pointer_function_names = llvm_pointer_functions(
         (resolved_llvm_path, adapter_llvm_path))
+    ptrtoint_function_names = llvm_ptrtoint_functions(
+        (resolved_llvm_path, adapter_llvm_path))
     pointer_symbol_ids = {
         value["id"] for value in symbols
         if value.get("name") in pointer_names and
@@ -1428,6 +1517,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         load_ndjson(runtime_layout_path),
         bytes(runtime_image), runtime_virtual_base,
         pointer_symbol_ids, pointer_function_names,
+        ptrtoint_function_names,
         args.cpu, percpu["percpu_delta"], args.root)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
