@@ -25,6 +25,11 @@ BPF_CALL = 0x85
 BPF_JA = 0x05
 BPF_LDDW = 0x18
 BPF_EXIT = 0x95
+BPF_ADD64_IMM = 0x07
+BPF_LDX_W = 0x61
+BPF_LDX_DW = 0x79
+BPF_LSH64_IMM = 0x67
+BPF_RSH64_IMM = 0x77
 BPF_MOV64_IMM = 0xb7
 BPF_MOV64_REG = 0xbf
 BPF_JEQ_IMM = 0x15
@@ -34,6 +39,7 @@ BPF_FUNC_KTIME_GET_NS = 5
 STT_FUNC = 2
 HEADER = struct.Struct("<8sIIIIQ8Q")
 MAX_ARENAS = 8
+VERIFIER_IMMUTABLE_RESOURCE_BYTES = 4096
 
 
 class RequestError(ValueError):
@@ -506,6 +512,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     for value in symbols:
         if isinstance(value.get("name"), str) and value["name"]:
             symbols_by_name[value["name"]].append(value)
+    data_symbols_by_section: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for value in symbols:
+        if (value.get("arena") != "successor-code" and
+                value.get("symbol_type") != 3 and
+                isinstance(value.get("section_id"), str) and
+                isinstance(value.get("section_offset"), int) and
+                isinstance(value.get("bytes"), int) and value["bytes"] > 0):
+            data_symbols_by_section[value["section_id"]].append(value)
+    for values in data_symbols_by_section.values():
+        values.sort(key=lambda value: (value["section_offset"],
+                                       value["bytes"], value["id"]))
     linker_resolutions = {}
     for instance in linker_instances:
         resolution = instance.get("resolution")
@@ -533,6 +551,35 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if value < 0 or value >= runtime_bytes:
             fail("canonical data symbol runtime relocation is out of bounds")
         return value
+
+    def implicit_bpf_imm64(place: int) -> int:
+        if (place < 0 or place + 16 > len(code) or
+                code[place] != BPF_LDDW or code[place + 8] != 0):
+            fail("implicit BPF 64-bit addend is not one LDDW")
+        value = (struct.unpack_from("<I", code, place + 4)[0] |
+                 struct.unpack_from("<I", code, place + 12)[0] << 32)
+        return value - (1 << 64) if value >= 1 << 63 else value
+
+    def resolve_data_target(target: Mapping[str, Any], addend: int) \
+            -> tuple[Mapping[str, Any], int]:
+        if target.get("symbol_type") != 3:
+            return target, addend
+        position = target.get("section_offset", 0) + addend
+        matches = [value for value in data_symbols_by_section.get(
+            target.get("section_id"), [])
+                   if value["section_offset"] <= position <
+                   value["section_offset"] + value["bytes"]]
+        extents = {(value["section_offset"], value["bytes"])
+                   for value in matches}
+        if len(extents) != 1:
+            return target, addend
+        extent = next(iter(extents))
+        resolved = min(
+            (value for value in matches
+             if (value["section_offset"], value["bytes"]) == extent),
+            key=lambda value: (value.get("bind", 0) == 0,
+                               value.get("name", ""), value["id"]))
+        return resolved, position - resolved["section_offset"]
 
     def cfg_reachable_with_terminations(
             owner: Mapping[str, Any], terminations: set[int]) -> bool:
@@ -603,6 +650,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         verifier_termination_places.update(accepted)
 
     addresses = []
+    bounded_immutable_resources = []
     percpu_specializations = []
     for owner in selected:
         output_start = body_offsets[owner["id"]]
@@ -721,6 +769,13 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             elif kind == "R_BPF_64_64":
                 if output_place + 16 > len(program) or program[output_place] != BPF_LDDW:
                     fail("canonical BPF address relocation is not LDDW")
+                addend_kind = relocation.get("addend_kind")
+                if addend_kind == "implicit":
+                    addend = implicit_bpf_imm64(source_place)
+                else:
+                    addend = relocation.get("addend")
+                    if not isinstance(addend, int) or isinstance(addend, bool):
+                        fail("canonical BPF address relocation addend is malformed")
                 target = all_symbols.get(relocation.get("provider_id"))
                 linker = linker_resolutions.get(relocation.get("provider_id"))
                 if (target is None and linker is not None and
@@ -735,19 +790,51 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     if len(unique) == 1:
                         target = next(iter(unique.values()))
                 if target is not None and target.get("arena") != "successor-code":
-                    address = symbol_runtime_offset(
-                        target, int(relocation.get("addend", 0)))
+                    target, addend = resolve_data_target(target, addend)
+                    address = symbol_runtime_offset(target, addend)
+                    bounded_resource = (
+                        target.get("arena") == "successor-constant" and
+                        isinstance(target.get("bytes"), int) and
+                        0 < target["bytes"] <=
+                        VERIFIER_IMMUTABLE_RESOURCE_BYTES and
+                        0 <= addend < target["bytes"])
+                    slot = 2 if bounded_resource else 1
+                    verifier_offset = addend if bounded_resource else address
                     program[output_place + 1] = (BPF_PSEUDO_MAP_VALUE << 4) | (
                         program[output_place + 1] & 15)
-                    struct.pack_into("<i", program, output_place + 4, 1)
-                    struct.pack_into("<i", program, output_place + 12, address)
-                    addresses.append({
+                    struct.pack_into("<i", program, output_place + 4, slot)
+                    struct.pack_into("<i", program, output_place + 12,
+                                     verifier_offset)
+                    binding = {
                         "instruction": output_place // 8,
                         "relocation_id": relocation["id"],
-                        "binding_kind": "upstream-map-value-relocation",
-                        "arena": "successor-runtime-layout", "arena_slot": 1,
-                        "arena_offset": address, "provider_id": target["id"],
-                    })
+                        "binding_kind": (
+                            "upstream-bounded-immutable-resource-relocation"
+                            if bounded_resource else
+                            "upstream-map-value-relocation"),
+                        "arena": ("upstream-verifier-immutable-resource-view"
+                                  if bounded_resource else
+                                  "successor-runtime-layout"),
+                        "arena_slot": slot,
+                        "arena_offset": verifier_offset,
+                        "provider_id": target["id"],
+                        "provider_addend": addend,
+                    }
+                    if bounded_resource:
+                        binding.update({
+                            "resource_identity": source_component.stable_id(
+                                "upstream-verifier-immutable-resource-view-v1",
+                                target["id"], target["bytes"], address),
+                            "resource_bytes": target["bytes"],
+                            "runtime_arena": "successor-runtime-layout",
+                            "runtime_arena_slot": 1,
+                            "runtime_arena_offset": address,
+                            "publication_requires_identity_bound_native_address":
+                                True,
+                            "native_fallback": 0,
+                        })
+                        bounded_immutable_resources.append(binding)
+                    addresses.append(binding)
                     if (target.get("section", "").startswith(".data..percpu") and
                             output_place >= 24 and
                             program[output_place - 8] == BPF_CALL):
@@ -889,6 +976,125 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                      f"symbol={relocation.get('symbol')} "
                      f"provider={relocation.get('provider_id')} "
                      f"provenance={relocation.get('provenance')}")
+    sentinel_loop_specializations = []
+    for provider in selected:
+        output_start = body_offsets[provider["id"]]
+        packed_bytes = packed_sizes[provider["id"]]
+        if provider["bytes"] != 18 * 8 or packed_bytes != provider["bytes"]:
+            continue
+        body = bytes(program[output_start:output_start + packed_bytes])
+        instructions = [struct.unpack_from("<BBhi", body, index * 8)
+                        for index in range(18)]
+        if not (
+                instructions[0] == (BPF_MOV64_REG, 6 | 3 << 4, 0, 0) and
+                instructions[1] == (BPF_MOV64_REG, 8 | 2 << 4, 0, 0) and
+                instructions[2] == (BPF_MOV64_REG, 7 | 1 << 4, 0, 0) and
+                instructions[3] == (BPF_LDX_DW, 2 | 7 << 4, 0, 0) and
+                instructions[4] == (BPF_JEQ_IMM, 2, 11, 0) and
+                instructions[5] == (BPF_MOV64_REG, 1 | 8 << 4, 0, 0) and
+                instructions[6][0] == BPF_CALL and
+                instructions[7] == (BPF_LSH64_IMM, 0, 0, 32) and
+                instructions[8] == (BPF_RSH64_IMM, 0, 0, 32) and
+                instructions[9] == (BPF_JEQ_IMM, 0, 4, 0) and
+                instructions[10] == (BPF_LDX_DW, 2 | 7 << 4, 16, 0) and
+                instructions[11] == (BPF_ADD64_IMM, 7, 0, 16) and
+                instructions[12] == (BPF_JEQ_IMM, 2, 3, 0) and
+                instructions[13] == (BPF_JA, 0, -9, 0) and
+                instructions[14] == (BPF_JEQ_IMM, 7, 1, 0) and
+                instructions[15] == (BPF_LDX_W, 6 | 7 << 4, 8, 0) and
+                instructions[16] == (BPF_MOV64_REG, 0 | 6 << 4, 0, 0) and
+                instructions[17] == (BPF_EXIT, 0, 0, 0)):
+            continue
+        incoming = [(owner, place) for owner in selected
+                    for place, target in direct_sites[owner["id"]].items()
+                    if target["id"] == provider["id"]]
+        if not incoming:
+            continue
+        resources = []
+        defaults = set()
+        call_instructions = []
+        for owner, source_place in incoming:
+            call_place = (body_offsets[owner["id"]] + source_place -
+                          owner["arena_offset"])
+            call_instruction = call_place // 8
+            table_input = (struct.unpack_from("<BBhi", program,
+                                              call_place - 32)
+                           if call_instruction >= 4 else None)
+            name_input = (struct.unpack_from("<BBhi", program,
+                                             call_place - 16)
+                          if call_instruction >= 4 else None)
+            if (call_instruction < 4 or program[call_place] != BPF_CALL or
+                    table_input is None or
+                    table_input[:3] !=
+                    (BPF_LDDW, 1 | BPF_PSEUDO_MAP_VALUE << 4, 0) or
+                    name_input is None or name_input[0] != BPF_MOV64_REG or
+                    name_input[1] & 15 != 2 or name_input[2:] != (0, 0) or
+                    struct.unpack_from("<BBhi", program,
+                                       call_place - 8)[:3] !=
+                    (BPF_MOV64_IMM, 3, 0)):
+                resources = []
+                break
+            default = struct.unpack_from("<i", program, call_place - 4)[0]
+            matches = [value for value in addresses
+                       if value["instruction"] == call_instruction - 4 and
+                       value.get("binding_kind") ==
+                       "upstream-bounded-immutable-resource-relocation"]
+            if len(matches) != 1:
+                resources = []
+                break
+            resource = matches[0]
+            size = resource["resource_bytes"]
+            runtime_offset = resource["runtime_arena_offset"]
+            if (size < 16 or size % 16 or
+                    runtime_offset + size > len(runtime_image) or
+                    runtime_image[runtime_offset + size - 16:
+                                  runtime_offset + size - 8] != bytes(8)):
+                resources = []
+                break
+            resources.append(resource)
+            defaults.add(default)
+            call_instructions.append(call_instruction)
+        if not resources or len(defaults) != 1:
+            continue
+        max_entries = max(value["resource_bytes"] // 16
+                          for value in resources)
+        if not 1 <= max_entries <= 0x7fffffff:
+            fail("immutable sentinel table bound does not fit BPF immediate")
+        default = next(iter(defaults))
+        original = bytes(program[output_start:output_start + packed_bytes])
+        struct.pack_into("<BBhi", program, output_start,
+                         BPF_MOV64_IMM, 6, 0, max_entries - 1)
+        struct.pack_into("<BBhi", program, output_start + 7 * 8,
+                         BPF_JEQ_IMM, 0, 6, 0)
+        struct.pack_into("<BBhi", program, output_start + 8 * 8,
+                         BPF_JEQ_IMM, 6, 7, 0)
+        struct.pack_into("<BBhi", program, output_start + 9 * 8,
+                         BPF_ADD64_IMM, 6, 0, -1)
+        struct.pack_into("<BBhi", program, output_start + 16 * 8,
+                         BPF_MOV64_IMM, 0, 0, default)
+        specialized = bytes(program[output_start:output_start + packed_bytes])
+        resource_identities = sorted({value["resource_identity"]
+                                      for value in resources})
+        sentinel_loop_specializations.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-immutable-sentinel-loop-v1",
+                provider["id"], source_component.sha256_bytes(original),
+                source_component.sha256_bytes(specialized), max_entries,
+                default, *resource_identities),
+            "component_identity": provider["id"],
+            "instruction": output_start // 8,
+            "call_instructions": sorted(call_instructions),
+            "resource_identities": resource_identities,
+            "max_entries": max_entries,
+            "default_value": default,
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "admission": "exact-immutable-sentinel-table-bound",
+            "native_fallback": 0,
+        })
+
     frozen_pointer_loads = []
     for binding in calls:
         if binding.get("binding_kind") != "generated-runtime-pointer-load":
@@ -1053,8 +1259,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "frozen_runtime_pointer_relocations": frozen_pointers,
         "frozen_runtime_pointer_loads": frozen_pointer_loads,
         "percpu_koperation_specializations": percpu_specializations,
-        "arenas": [{"name": "successor-runtime-layout", "slot": 1,
-                    "bytes": runtime_bytes}],
+        "immutable_sentinel_loop_specializations":
+            sentinel_loop_specializations,
+        "arenas": ([{"name": "successor-runtime-layout", "slot": 1,
+                     "bytes": runtime_bytes}] +
+                   ([{"name": "upstream-verifier-immutable-resource-view",
+                      "slot": 2,
+                      "bytes": VERIFIER_IMMUTABLE_RESOURCE_BYTES}]
+                    if bounded_immutable_resources else [])),
+        "bounded_immutable_resource_relocations":
+            bounded_immutable_resources,
     }
     return bytes(program), metadata
 
