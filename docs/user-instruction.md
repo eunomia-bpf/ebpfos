@@ -93,3 +93,13 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 所有 post-handoff OS component 的 source、identity 和 contract 都必须是 canonical eBPF。KOperation/kprog 不是与 canonical eBPF 并列的 component 类型；它只能是一对一从所属 canonical eBPF component 的 verifier-visible semantics 导出并绑定的 JIT/direct-execution cache。该 cache 没有独立 owner、持久状态、authority 或 fallback 身份，不能被计作一个 component，也不能替代缺失的 eBPF implementation。
 
 当前 scheduler、memory、syscall、driver、filesystem、network、block、security 等只返回 CONTINUE/FALLBACK 或让 Linux 完成实际操作的 BPF 程序必须明确记为 donor-dependent policy shim，component ownership 计数为零。MVP closure 只能由真实接管 object state、entry/root、device queue/IRQ/DMA 和结果语义的 canonical eBPF implementation 关闭；已知未完成必须写成 required-unimplemented 或 donor-dependent，不能写 UNKNOWN，也不能伪装成完成。
+
+---
+
+“做一步就 commit push 一步, 另外, 应该尽可能不改内核代码吧?”
+
+“我们是不是这些修改都是 llvm 或者编译工具链上面的?”
+
+“还在 debug 还是咋滴? 我们这样做之后扩大会更麻烦吗? 能不能先去 commit push”
+
+“我们要尽可能准备好编译工具链对吧? 之后要做的事情是直接编译就行, 不需要折腾去手动改代码?”

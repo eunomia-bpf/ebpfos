@@ -55,6 +55,10 @@
   substrate that cannot live outside it; never add workload, syscall,
   subsystem, vector, device, driver, or policy special cases. Prefer upstream
   interfaces and generated tables, and remove obsolete experimental hooks.
+- Make ordinary expansion a Kconfig/source input to the generic LLVM
+  componentizer and KOperation backend. Unsupported semantics must fail closed
+  and be implemented once in the generic toolchain/backend, never as
+  workload- or subsystem-specific Linux code or a manual hook.
 - Native donor Linux is allowed only before handoff. Afterwards, every accepted
   OS semantic is canonical eBPF or verifier-proven, hash-bound KOperation; native
   code is limited to the generated policy-free root executor and verified

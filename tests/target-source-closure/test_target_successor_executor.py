@@ -21,7 +21,9 @@ def executable_harness() -> None:
     opcodes = {0x00, 0x07, 0x18, 0x79, 0x7B, 0x85, 0x95, 0xB7, 0xBF}
     source = EXECUTOR.interpreter_source(
         opcodes, 2048, 16, 100000, 0, 0x123456789abcdef0,
-        0xaabbccddeeff0011)
+        0xaabbccddeeff0011,
+        portal_trampoline_runtime_offset=0x12d0,
+        portal_trampoline_indices=[0])
     tag = int(VERIFIER.RUNTIME_AUTHORITY_PROFILE.removeprefix("sha256:")[:16], 16)
     harness = source + f"""
 static u64 native_add(u64 a, u64 b, u64 c, u64 d, u64 e)
@@ -292,9 +294,6 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
         BAD_PORTAL) return 18;
-    if (!writes_register(0x18) || !writes_register(0x79) ||
-        !writes_register(0xb7) || writes_register(0x00) ||
-        writes_register(0x7b) || writes_register(0x85)) return 25;
     return 0;
 }}
 """
@@ -330,7 +329,9 @@ def main() -> int:
     assert sum(value is not None for value in stack_slots) == 4
     profile = {0x00, 0x18, 0x79, 0x7B, 0x85, 0x8D, 0x95, 0xBF}
     source = EXECUTOR.interpreter_source(
-        profile, 32768, 16, 100000, 175, 0x5489b5af890bde14)
+        profile, 32768, 16, 100000, 175, 0x5489b5af890bde14,
+        portal_trampoline_runtime_offset=0x12d0,
+        portal_trampoline_indices=[0])
     for opcode in profile - {0x00}:
         assert f"case 0x{opcode:02x}:" in source
     assert "successor_resource" in source
@@ -377,14 +378,19 @@ def main() -> int:
     assert "if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;" in source
     assert "ctx->fuel = saved_fuel;" in source
     assert "u64 pc = entry, fault_pc = entry" in source
-    loop_start = source.index("while (ctx->fuel)")
+    loop_start = source.index("while (fuel)")
     loop_end = source.index("status = OUT_OF_FUEL;", loop_start)
-    assert "--ctx->fuel;" in source[loop_start:loop_end]
+    assert "writes_register" not in source
+    assert "dst > 10" not in source[loop_start:loop_end]
+    assert "--fuel;" in source[loop_start:loop_end]
+    assert "--ctx->fuel;" not in source[loop_start:loop_end]
+    assert "ctx->fuel = fuel; status = call_instruction" in \
+        source[loop_start:loop_end]
     assert "++ctx->executed_steps;" not in source
-    assert "ctx->executed_steps += fuel_start - ctx->fuel;" in source
+    assert "ctx->executed_steps += fuel_start - fuel;" in source
     assert "fault_pc = pc;" in source[loop_start:loop_end]
     assert "ctx->fault_pc" not in source[loop_start:loop_end]
-    assert "ctx->executed_steps += fuel_start - ctx->fuel;\n" \
+    assert "ctx->executed_steps += fuel_start - fuel;\n" \
            "    ctx->fault_pc = fault_pc;" in source
     assert "ctx->fault_pc = pc;\n        ctx->fault_address" not in \
            source[loop_start:loop_end]
@@ -432,8 +438,15 @@ def main() -> int:
         opcode_counts={0xbf: 2, 0x05: 1})
     assert hot_source.index("case 0xbf") < hot_source.index("case 0x05")
     assert "ctx->fuel > __ebpfos_successor_component_probe_fuel" in source
-    assert "encoding[0] != 0x85" in source
-    assert "encoding[8] != 0x95" in source
+    assert "BPF_PORTAL_TRAMPOLINE_COUNT" in source
+    assert "successor_bpf_portal_indices[relative / 16]" in source
+    accelerate_start = source.index("static int accelerate_portal_trampoline(")
+    accelerate_end = source.index("static int call_instruction(",
+                                  accelerate_start)
+    assert "encoding[0]" not in source[accelerate_start:accelerate_end]
+    assert "u64 resource_index = " \
+           "ctx->portal_trampoline_resource_index;" in source
+    assert "ctx->portal_trampoline_resource_index = resource_index;" in source
     assert "for (argument = 1; argument <= 5; ++argument)" in source
     assert "data_resource_cache_hit(" in source
     assert "inline int bpf_load(" in source

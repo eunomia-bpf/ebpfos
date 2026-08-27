@@ -284,7 +284,8 @@ def portal_records(directory: pathlib.Path,
 def bpf_portal_stack_extents(
         directory: pathlib.Path, manifest: Mapping[str, Any],
         records: Sequence[Mapping[str, Any]],
-        layout: Sequence[Mapping[str, Any]]) -> dict[int, int]:
+        layout: Sequence[Mapping[str, Any]]) \
+        -> tuple[dict[int, int], int, list[int]]:
     """Bind generated BPF portal entries into the exact-entry stack profile."""
     path = directory / "bpf-portals.bin"
     artifact = manifest.get("artifacts", {}).get(path.name)
@@ -305,6 +306,7 @@ def bpf_portal_stack_extents(
                     -RUNTIME_PAGE_BYTES)
     extents: dict[int, int] = {}
     encoded_offsets: set[int] = set()
+    indices: list[int | None] = [None] * (len(raw) // 16)
     for portal in records:
         if portal.get("direction") != "bpf-to-native":
             continue
@@ -322,9 +324,13 @@ def bpf_portal_stack_extents(
             fail("executor BPF portal encoding differs from its table")
         encoded_offsets.add(offset)
         extents[runtime_base + offset] = 0
+        indices[offset // 16] = index
     if encoded_offsets != set(range(0, len(raw), 16)):
         fail("executor BPF portal image is not completely described")
-    return extents
+    if any(value is None for value in indices):
+        fail("executor BPF portal index table is incomplete")
+    return extents, runtime_base, [
+        value for value in indices if value is not None]
 
 
 def portal_abi(portal: Mapping[str, Any]) -> int:
@@ -592,7 +598,9 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
                        opcode_counts: Mapping[int, int] | None = None,
                        stack_extent_slots: Sequence[
                            tuple[int, int] | None] | None = None,
-                       stack_extent_max_probe: int = 0) -> str:
+                       stack_extent_max_probe: int = 0,
+                       portal_trampoline_runtime_offset: int = 0,
+                       portal_trampoline_indices: Sequence[int] = ()) -> str:
     if stack_bytes < 512 or stack_bytes & 7:
         fail("successor executor stack frame size is invalid")
     if not 1 <= max_call_depth <= 64 or max_steps < 1:
@@ -605,12 +613,20 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
             stack_extent_max_probe < 0 or
             stack_extent_max_probe >= len(slots)):
         fail("successor stack extent lookup profile is invalid")
+    trampoline_indices = list(portal_trampoline_indices)
+    if (portal_trampoline_runtime_offset < 0 or
+            portal_trampoline_runtime_offset & 15 or
+            any(not isinstance(value, int) or value < 0 or value >= 1 << 31
+                for value in trampoline_indices)):
+        fail("successor portal trampoline profile is invalid")
     extent_entries = sum(value is not None for value in slots)
     extent_initializers = "\n".join(
         f"    [{index}] = {{ {value[0]}U, {value[1]}U, 0 }},"
         for index, value in enumerate(slots) if value is not None)
     if not extent_initializers:
         extent_initializers = "    { 0, 0, 0 },"
+    trampoline_initializers = ",".join(
+        str(value) for value in trampoline_indices) or "0"
 
     cases = {
         0x05: "pc = branch(pc, off);",
@@ -648,7 +664,7 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
         0x7B: "if (bpf_store(ctx, r[dst], off, r[src], 8)) return BAD_MEMORY; pc += 8;",
         0x7D: "pc = (s64)r[dst] >= (s64)r[src] ? branch(pc, off) : pc + 8;",
         0x7F: "r[dst] >>= r[src] & 63; pc += 8;",
-        0x85: "status = call_instruction(ctx, r, &pc, src, imm); if (status) goto done;",
+        0x85: "ctx->fuel = fuel; status = call_instruction(ctx, r, &pc, src, imm); fuel = ctx->fuel; if (status) goto done;",
         0x87: "r[dst] = (u64)-(s64)r[dst]; pc += 8;",
         0x8D: "if (imm < 0 || imm > 9) FAIL(BAD_CALL); status = enter(ctx, r, &pc, r[(u32)imm]); if (status) goto done;",
         0x95: "status = leave(ctx, r, &pc, base_depth); if (status == FINISHED) { out->value = r[0]; status = OK; goto done; } if (status) goto done;",
@@ -718,6 +734,9 @@ enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
         STACK_EXTENT_TABLE_SIZE = {len(slots)},
         STACK_EXTENT_TABLE_ENTRIES = {extent_entries},
         STACK_EXTENT_MAX_PROBE = {stack_extent_max_probe},
+        BPF_PORTAL_TRAMPOLINE_RUNTIME_OFFSET =
+            {portal_trampoline_runtime_offset},
+        BPF_PORTAL_TRAMPOLINE_COUNT = {len(trampoline_indices)},
         PERCPU_LDDW_SRC = {target_successor_verifier.PERCPU_LDDW_SRC_REG},
         INTERRUPT_ENABLE_PORTAL = {interrupt_enable_portal} }};
 #define INTERRUPT_ENABLE_IDENTITY_LOW {interrupt_enable_identity_low}ULL
@@ -805,6 +824,7 @@ struct ebpfos_successor_context {{
     u64 native_entry_portal;
     u64 fetch_resource_index;
     u64 stack_resource_index;
+    u64 portal_trampoline_resource_index;
     u64 load_resource_cache[DATA_RESOURCE_CACHE_ENTRIES];
     u64 store_resource_cache[DATA_RESOURCE_CACHE_ENTRIES];
     struct ebpfos_successor_call_frame calls[MAX_CALL_DEPTH];
@@ -837,6 +857,11 @@ struct ebpfos_successor_stack_extent {{
 static const struct ebpfos_successor_stack_extent
     successor_stack_extents[STACK_EXTENT_TABLE_SIZE] = {{
 {extent_initializers}
+}};
+
+static const u32 successor_bpf_portal_indices[
+    BPF_PORTAL_TRAMPOLINE_COUNT ? BPF_PORTAL_TRAMPOLINE_COUNT : 1] = {{
+{trampoline_initializers}
 }};
 
 extern u64 __ebpfos_successor_runtime_virtual_base;
@@ -1002,16 +1027,6 @@ static u64 branch(u64 pc, short off) {{ return pc + 8 + (s64)off * 8; }}
 static u16 swap16(u16 x) {{ return (u16)((x << 8) | (x >> 8)); }}
 static u32 swap32(u32 x) {{ return __builtin_bswap32(x); }}
 static u64 swap64(u64 x) {{ return __builtin_bswap64(x); }}
-
-static __attribute__((always_inline)) inline int writes_register(u8 code)
-{{
-    u8 opcode_class = code & 7;
-    /* LDDW plus the LDX/ALU/ALU64 classes are the complete eBPF
-     * destination-register writers.  Opcode admission already happened;
-     * using the class encoding avoids a large per-step jump table. */
-    return code == 0x18 || opcode_class == 1 ||
-           opcode_class == 4 || opcode_class == 7;
-}}
 
 static u8 *resolve_with_index(struct ebpfos_successor_context *ctx,
                               u64 address, u64 bytes, u32 rights, u32 kind,
@@ -1816,11 +1831,11 @@ static int accelerate_portal_trampoline(
         struct ebpfos_successor_context *ctx, u64 r[11], u64 target,
         u64 *pc)
 {{
-    u64 resource_index = ctx->fetch_resource_index;
+    u64 resource_index = ctx->portal_trampoline_resource_index;
     u64 saved_stack_pointer;
-    u8 *encoding = resolve_cached(
-        ctx, target, 16, RIGHT_R | RIGHT_X, RESOURCE_BPF_CODE,
-        &resource_index);
+    u64 runtime_base = __ebpfos_successor_runtime_virtual_base +
+                       BPF_PORTAL_TRAMPOLINE_RUNTIME_OFFSET;
+    u64 relative;
     u32 index, argument;
     int status;
     /* Generated BPF-to-native portals are exactly one admitted portal call
@@ -1828,16 +1843,19 @@ static int accelerate_portal_trampoline(
      * allocating or clearing a frame it provably never reads.  The temporary
      * depth and R10 are still identical to a normal BPF call, and the portal
      * performs the same current-epoch descriptor and native-code checks. */
-    if (!encoding || (target & 7) || encoding[0] != 0x85 ||
-        encoding[1] != 0xf0 || get16(encoding + 2) ||
-        (int)get32(encoding + 4) < 0 || encoding[8] != 0x95 ||
-        encoding[9] || get16(encoding + 10) || get32(encoding + 12))
+    if (!BPF_PORTAL_TRAMPOLINE_COUNT || target < runtime_base)
         return NOT_PORTAL;
-    index = get32(encoding + 4);
+    relative = target - runtime_base;
+    if ((relative & 15) ||
+        relative / 16 >= BPF_PORTAL_TRAMPOLINE_COUNT ||
+        !resolve_cached(ctx, target, 16, RIGHT_R | RIGHT_X,
+                        RESOURCE_BPF_CODE, &resource_index))
+        return NOT_PORTAL;
+    index = successor_bpf_portal_indices[relative / 16];
     if (ctx->depth >= MAX_CALL_DEPTH ||
         (u64)(ctx->depth + 2) * STACK_FRAME_BYTES > ctx->stack_bytes)
         return BAD_CALL;
-    ctx->fetch_resource_index = resource_index;
+    ctx->portal_trampoline_resource_index = resource_index;
     saved_stack_pointer = r[10];
     ++ctx->depth;
     r[10] = ctx->stack_virtual_start +
@@ -1907,7 +1925,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
 {{
     u64 r[11] = {{0}};
     u64 pc = entry, fault_pc = entry, value = 0;
-    u64 fuel_start;
+    u64 fuel_start, fuel;
     u64 fetch_virtual_start = 0, fetch_virtual_end = 0;
     u8 *fetch_host_start = (u8 *)0;
     u8 instruction[8], next[8];
@@ -1944,8 +1962,13 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
                 (u64)(base_depth + 1) * STACK_FRAME_BYTES;
     }}
     fuel_start = ctx->fuel;
+    fuel = fuel_start;
+    /* The executor owns fuel while this invocation is active.  Publish it at
+     * portal/recursive boundaries and on exit instead of writing shared
+     * context state for every canonical instruction.  Probe provenance only
+     * tests whether the invocation started inside its bounded fuel window. */
     ++ctx->active;
-    while (ctx->fuel) {{
+    while (fuel) {{
         u8 code, registers, dst, src;
         short off;
         int imm;
@@ -1978,10 +2001,11 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
         code = instruction[0]; registers = instruction[1];
         dst = registers & 15; src = registers >> 4;
         off = (short)get16(instruction + 2); imm = (int)get32(instruction + 4);
-        if (dst > 10 || src > 15 || (dst == 10 && writes_register(code))) {{
-            status = BAD_OPCODE; goto done;
-        }}
-        --ctx->fuel;
+        /* The current-epoch executable resource is immutable and was
+         * successor-reverified before publication.  Its register operands,
+         * including the read-only R10 rule, therefore need no duplicate
+         * admission branch in this policy-free execution loop. */
+        --fuel;
 #define FAIL(error) do {{ status = (error); goto done; }} while (0)
         switch (code) {{
 {emitted}
@@ -1991,7 +2015,8 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
     }}
     status = OUT_OF_FUEL;
 done:
-    ctx->executed_steps += fuel_start - ctx->fuel;
+    ctx->fuel = fuel;
+    ctx->executed_steps += fuel_start - fuel;
     ctx->fault_pc = fault_pc;
     if (status != BAD_MEMORY && status != BAD_EXEC) {{
         ctx->fault_address = 0;
@@ -3047,7 +3072,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             target_successor_verifier.RUNTIME_AUTHORITY_PROFILE):
         fail("successor verifier has not closed the executor authority profile")
     portal_table = portal_records(portal_dir, portals)
-    portal_stack_extents = bpf_portal_stack_extents(
+    portal_stack_extents, portal_trampoline_runtime_offset, \
+        portal_trampoline_indices = bpf_portal_stack_extents(
         portal_dir, portals, portal_table, runtime_layout)
     stack_extent_slots, stack_extent_max_probe, stack_extents = \
         successor_stack_extent_table(
@@ -3103,7 +3129,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         args.max_call_depth, args.max_steps, interrupt_enable["index"],
         interrupt_enable_identity_low, memset_accelerator_identity_low,
         memcpy_accelerator_identity_low, opcode_counts,
-        stack_extent_slots, stack_extent_max_probe)
+        stack_extent_slots, stack_extent_max_probe,
+        portal_trampoline_runtime_offset, portal_trampoline_indices)
     families, target_ids = semantic_families(semantics_path, extension_paths)
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-successor-executor-", dir=output.parent))

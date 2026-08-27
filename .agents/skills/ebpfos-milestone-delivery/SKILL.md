@@ -33,6 +33,10 @@ description: Deliver load-bearing eBPFOS implementation milestones through batch
   cannot live elsewhere, with no workload/syscall/subsystem/vector/device/driver
   special case; reuse upstream interfaces/generated tables and delete obsolete
   experimental hooks.
+- Treat ordinary expansion as Kconfig/source input to the generic LLVM
+  componentizer and KOperation backend. Fail closed on unsupported semantics,
+  then extend the generic toolchain once; never add a workload/subsystem Linux
+  special case or manual hook.
 - Permit full native Linux only as the pre-handoff donor. Post-handoff semantics
   must be canonical eBPF or verifier-proven/hash-bound KOperation; allow native
   instructions only in the generated policy-free executor and verified emits.
