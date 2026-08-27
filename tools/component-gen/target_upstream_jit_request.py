@@ -386,7 +386,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             destination = instruction[1] & 15
             source = instruction[1] >> 4
-            if register_result_is_dereferenced(
+            if source != 10 and register_result_is_dereferenced(
                     owner, place, destination):
                 pointer_load_candidates.append({
                     "place": place,
