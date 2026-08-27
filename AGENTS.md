@@ -19,6 +19,17 @@
   covered workload's remaining calls into retired Linux implementations. Hook
   count and source coverage alone are not system replacement evidence.
 
+## Git Discipline
+
+- The eBPFOS parent repository is `main`-only. All agents and helpers must stay
+  on `main` in the single authoritative worktree; never create or switch a
+  branch or worktree. Inspect status before committing, preserve unrelated
+  dirty work, stage explicit paths, and commit and push every verified
+  load-bearing step immediately.
+- The kernel submodule is a separate pinned repository. Parent `main`-only
+  development does not merge the eBPFOS kernel line into upstream Linux
+  `main`.
+
 ## Milestone Delivery
 
 - Prioritize irreversible, load-bearing product milestones over micro-proof
