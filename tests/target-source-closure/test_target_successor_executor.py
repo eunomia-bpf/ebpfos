@@ -389,6 +389,8 @@ def main() -> int:
     assert "MEMSET_ACCELERATOR_IDENTITY_LOW" in source
     assert "accelerate_memcpy(ctx, r[1], r[2], r[3])" in source
     assert "MEMCPY_ACCELERATOR_IDENTITY_LOW" in source
+    assert "pc <= fetch_virtual_end - 16" in source
+    assert "pc + 8 - fetch_virtual_start" in source
     assert "accelerate_portal_trampoline(ctx, r, target, pc)" in source
     assert "static __attribute__((noinline)) int invoke_portal_slow(" in source
     assert "return invoke_portal_slow(ctx, r, index);" in source
