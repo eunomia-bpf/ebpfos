@@ -8,6 +8,7 @@ import bisect
 import collections
 import json
 import pathlib
+import re
 import shutil
 import struct
 import sys
@@ -25,6 +26,7 @@ BPF_JA = 0x05
 BPF_LDDW = 0x18
 BPF_EXIT = 0x95
 BPF_MOV64_IMM = 0xb7
+BPF_MOV64_REG = 0xbf
 BPF_JEQ_IMM = 0x15
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
@@ -106,13 +108,27 @@ def root_function(functions: Sequence[Mapping[str, Any]], root: str) -> Mapping[
     return matches[0]
 
 
+def llvm_pointer_globals(paths: Sequence[pathlib.Path]) -> set[str]:
+    pattern = re.compile(
+        r'^@(?P<name>[A-Za-z$._][A-Za-z0-9$._-]*)\s*=.*\bglobal\s+ptr\b')
+    names = set()
+    for path in paths:
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                match = pattern.match(line)
+                if match:
+                    names.add(match.group("name"))
+    return names
+
+
 def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  relocations: Sequence[Mapping[str, Any]],
                  portals: Sequence[Mapping[str, Any]],
                  sections: Sequence[Mapping[str, Any]],
                  linker_instances: Sequence[Mapping[str, Any]],
                  runtime_layout: Sequence[Mapping[str, Any]],
-                 runtime_bytes: int, root: str) -> tuple[
+                 runtime_image: bytes, runtime_virtual_base: int,
+                 pointer_symbol_ids: set[str], root: str) -> tuple[
                      bytes, dict[str, Any]]:
     functions, by_identity = canonical_functions(symbols)
     starts = [value["arena_offset"] for value in functions]
@@ -324,6 +340,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if not isinstance(identity, str) or identity in section_layout:
             fail("runtime section layout identity is not unique")
         section_layout[identity] = extent
+    runtime_bytes = len(runtime_image)
     if runtime_bytes <= 0 or runtime_bytes > 0x7fffffff:
         fail("successor runtime layout does not fit one upstream map value")
 
@@ -490,6 +507,50 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                      f"symbol={relocation.get('symbol')} "
                      f"provider={relocation.get('provider_id')} "
                      f"provenance={relocation.get('provenance')}")
+    frozen_pointers = []
+    for address in addresses:
+        if (address.get("binding_kind") != "upstream-map-value-relocation" or
+                address.get("provider_id") not in pointer_symbol_ids):
+            continue
+        instruction = address["instruction"]
+        place = instruction * 8
+        load_place = place + 16
+        if load_place + 8 > len(program):
+            fail("typed pointer materialization escapes canonical program")
+        pointer_slot = address["arena_offset"]
+        if pointer_slot + 8 > runtime_bytes:
+            fail("typed pointer slot escapes frozen successor runtime")
+        pointer_value = struct.unpack_from("<Q", runtime_image, pointer_slot)[0]
+        if not (runtime_virtual_base <= pointer_value <
+                runtime_virtual_base + runtime_bytes):
+            continue
+        target_offset = pointer_value - runtime_virtual_base
+        destination = program[place + 1] & 15
+        load_registers = program[load_place + 1]
+        if (program[place] != BPF_LDDW or
+                program[load_place] != 0x79 or
+                load_registers & 15 != destination or
+                load_registers >> 4 != destination or
+                struct.unpack_from("<h", program, load_place + 2)[0] or
+                struct.unpack_from("<i", program, load_place + 4)[0]):
+            continue
+        struct.pack_into("<i", program, place + 12, target_offset)
+        program[load_place:load_place + 8] = bytes(
+            [BPF_MOV64_REG, destination | destination << 4, 0, 0, 0, 0, 0, 0])
+        address["binding_kind"] = \
+            "upstream-frozen-pointer-map-value-relocation"
+        address["pointer_slot_offset"] = pointer_slot
+        address["arena_offset"] = target_offset
+        address["frozen_pointer_value"] = pointer_value
+        frozen_pointers.append({
+            "instruction": instruction,
+            "pointer_symbol_id": address["provider_id"],
+            "pointer_slot_offset": pointer_slot,
+            "frozen_pointer_value": pointer_value,
+            "target_arena_offset": target_offset,
+            "admission": "immutable-runtime-pointer-slot",
+        })
+
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
     metadata = {
@@ -517,6 +578,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_termination_instructions": verifier_terminations,
         "compiler_call_relocations": calls,
         "address_relocations": addresses,
+        "frozen_runtime_pointer_relocations": frozen_pointers,
         "arenas": [{"name": "successor-runtime-layout", "slot": 1,
                     "bytes": runtime_bytes}],
     }
@@ -526,13 +588,22 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 def generate(args: argparse.Namespace) -> dict[str, Any]:
     image_dir = pathlib.Path(args.successor_image).resolve()
     portal_dir = pathlib.Path(args.portals).resolve()
+    runtime_dir = pathlib.Path(args.runtime_image).resolve()
     output = pathlib.Path(args.output).resolve()
     if output.exists() or output.is_symlink():
         fail("upstream JIT request output already exists")
     image_manifest_path = image_dir / "successor-load-image.manifest.json"
     portal_manifest_path = portal_dir / "portal-closure.manifest.json"
+    runtime_manifest_path = runtime_dir / "runtime-image.manifest.json"
     image_manifest = json.loads(image_manifest_path.read_text(encoding="utf-8"))
     portal_manifest = json.loads(portal_manifest_path.read_text(encoding="utf-8"))
+    runtime_manifest = json.loads(runtime_manifest_path.read_text(encoding="utf-8"))
+    if (runtime_manifest.get("artifact_kind") !=
+            "ebpfos-target-successor-runtime-image" or
+            runtime_manifest.get("inputs", {}).get(
+                "successor_image_manifest_sha256") !=
+            source_component.sha256_file(image_manifest_path)):
+        fail("frozen successor runtime is not bound to the load image")
     code_path = authenticated_artifact(image_dir, image_manifest,
                                        "successor-code.bin")
     symbols_path = authenticated_artifact(image_dir, image_manifest,
@@ -549,17 +620,43 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         image_dir, image_manifest, "linker-provider-instances.ndjson")
     runtime_layout_path = authenticated_artifact(
         image_dir, image_manifest, "runtime-section-layout.ndjson")
+    resolved_llvm_path = authenticated_artifact(
+        image_dir, image_manifest, "successor.resolved.ll")
     portals_path = authenticated_artifact(portal_dir, portal_manifest,
                                           "portal-table.ndjson")
+    runtime_path = authenticated_artifact(
+        runtime_dir, runtime_manifest, "successor-runtime.bin")
+    runtime_segments_path = authenticated_artifact(
+        runtime_dir, runtime_manifest, "runtime-segments.ndjson")
+    adapter_llvm_path = pathlib.Path(__file__).with_name(
+        "target-successor-linux-console-adapter.ll").resolve()
+    if image_manifest.get("inputs", {}).get(
+            "linux_console_adapter_sha256") != \
+            source_component.sha256_file(adapter_llvm_path):
+        fail("successor adapter LLVM identity differs from the load image")
     symbols = (load_ndjson(symbols_path) +
                load_ndjson(assembly_symbols_path) +
                load_ndjson(koperation_symbols_path))
+    pointer_names = llvm_pointer_globals(
+        (resolved_llvm_path, adapter_llvm_path))
+    pointer_symbol_ids = {
+        value["id"] for value in symbols
+        if value.get("name") in pointer_names and
+        value.get("arena") != "successor-code"}
+    runtime_segments = load_ndjson(runtime_segments_path)
+    runtime_bases = {
+        value.get("virtual_address") for value in runtime_segments
+        if value.get("virtual_offset") == 0}
+    if len(runtime_bases) != 1 or not isinstance(next(iter(runtime_bases)), int):
+        fail("frozen successor runtime lacks one virtual base")
+    runtime_virtual_base = next(iter(runtime_bases))
     program, metadata = pack_program(
         code_path.read_bytes(), symbols,
         load_ndjson(relocations_path), load_ndjson(portals_path),
         load_ndjson(sections_path), load_ndjson(linker_path),
         load_ndjson(runtime_layout_path),
-        image_manifest.get("runtime_layout", {}).get("bytes", 0), args.root)
+        runtime_path.read_bytes(), runtime_virtual_base,
+        pointer_symbol_ids, args.root)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
@@ -585,6 +682,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     source_component.sha256_file(image_manifest_path),
                 "portal_manifest_sha256":
                     source_component.sha256_file(portal_manifest_path),
+                "runtime_manifest_sha256":
+                    source_component.sha256_file(runtime_manifest_path),
+                "resolved_llvm_sha256":
+                    source_component.sha256_file(resolved_llvm_path),
+                "adapter_llvm_sha256":
+                    source_component.sha256_file(adapter_llvm_path),
                 "generator_sha256": source_component.sha256_file(
                     pathlib.Path(__file__).resolve()),
             },
@@ -626,6 +729,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--successor-image", required=True)
     parser.add_argument("--portals", required=True)
+    parser.add_argument("--runtime-image", required=True)
     parser.add_argument("--root", required=True)
     parser.add_argument("--output", required=True)
     return parser.parse_args(argv)
