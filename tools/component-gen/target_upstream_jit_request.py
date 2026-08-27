@@ -1442,6 +1442,98 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "native_fallback": 0,
             })
 
+    conditional_retry_specializations = []
+    def cfg_reachable_without_conditional_backedges(
+            body: bytes, suppressed: set[int]) -> bool:
+        count = len(body) // 8
+        instruction_starts = set(range(count))
+        instruction_starts -= {
+            index + 1 for index in range(count)
+            if body[index * 8] == BPF_LDDW and index + 1 < count}
+        pending = [0]
+        reachable = set()
+        while pending:
+            index = pending.pop()
+            if index in reachable or index == count:
+                continue
+            if index not in instruction_starts:
+                return False
+            reachable.add(index)
+            opcode = body[index * 8]
+            if index in suppressed:
+                successors = [index + 1]
+            elif opcode == BPF_EXIT:
+                successors = []
+            elif opcode == BPF_LDDW:
+                successors = [index + 2]
+            elif opcode & 0x07 in (5, 6) and opcode != BPF_CALL:
+                branch = index + 1 + struct.unpack_from(
+                    "<h", body, index * 8 + 2)[0]
+                successors = [branch]
+                if opcode & 0xf0:
+                    successors.append(index + 1)
+            else:
+                successors = [index + 1]
+            if any(not 0 <= successor <= count for successor in successors):
+                return False
+            pending.extend(successors)
+        return reachable == instruction_starts
+
+    for owner in selected:
+        output_start = body_offsets[owner["id"]]
+        body = bytes(program[output_start:
+                             output_start + owner["bytes"]])
+        count = len(body) // 8
+        candidates = []
+        for backedge in range(1, count):
+            opcode, registers, offset, immediate = struct.unpack_from(
+                "<BBhi", body, backedge * 8)
+            if (opcode & 0x07 not in (5, 6) or
+                    opcode in (BPF_CALL, BPF_EXIT, BPF_JA) or
+                    opcode & 0x08 or offset >= 0):
+                continue
+            loop_start = backedge + 1 + offset
+            previous = struct.unpack_from(
+                "<BBhi", body, (backedge - 1) * 8)
+            condition = registers & 15
+            if (not 0 <= loop_start < backedge or
+                    previous[0] not in (BPF_LDX_W, BPF_LDX_DW) or
+                    previous[1] & 15 != condition or
+                    previous[1] >> 4 != 10 or
+                    not any(body[index * 8] == BPF_CALL
+                            for index in range(loop_start, backedge))):
+                continue
+            candidates.append((backedge, condition))
+        accepted: set[int] = set()
+        for backedge, condition in candidates:
+            if not cfg_reachable_without_conditional_backedges(
+                    body, accepted | {backedge}):
+                continue
+            accepted.add(backedge)
+            place = output_start + backedge * 8
+            original = bytes(program[place:place + 8])
+            specialized = bytes([
+                BPF_MOV64_REG, condition | condition << 4,
+                0, 0, 0, 0, 0, 0])
+            program[place:place + 8] = specialized
+            conditional_retry_specializations.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-conditional-retry-loop-v1",
+                    owner["id"], backedge, original, specialized),
+                "component_identity": owner["id"],
+                "instruction": place // 8,
+                "state_reload_instruction": place // 8 - 1,
+                "condition_register": condition,
+                "original_canonical_bpf_sha256":
+                    source_component.sha256_bytes(original),
+                "verifier_specialized_bpf_sha256":
+                    source_component.sha256_bytes(specialized),
+                "verifier_projection": "single-conditional-retry",
+                "publication_requires_identity_bound_native_retry_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+
     sentinel_loop_specializations = []
     for provider in selected:
         output_start = body_offsets[provider["id"]]
@@ -1889,6 +1981,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "immutable_sentinel_loop_specializations":
             sentinel_loop_specializations,
         "verifier_retry_loop_specializations": retry_loop_specializations,
+        "verifier_conditional_retry_specializations":
+            conditional_retry_specializations,
         "verifier_pointer_scalarizations": pointer_scalarizations,
         "verifier_pointer_copy_scalarizations":
             pointer_copy_scalarizations,
