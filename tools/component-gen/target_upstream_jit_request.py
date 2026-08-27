@@ -36,6 +36,7 @@ BPF_MOV64_REG = 0xbf
 BPF_ST_MEM_W = 0x62
 BPF_ST_MEM_DW = 0x7a
 BPF_JEQ_IMM = 0x15
+BPF_JNE_IMM = 0x55
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
 BPF_FUNC_KTIME_GET_NS = 5
@@ -1009,6 +1010,106 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                      f"symbol={relocation.get('symbol')} "
                      f"provider={relocation.get('provider_id')} "
                      f"provenance={relocation.get('provenance')}")
+    def instruction_dominates_in_body(body: bytes, first: int,
+                                      second: int) -> bool:
+        count = len(body) // 8
+        pending = [0]
+        seen = set()
+        while pending:
+            index = pending.pop()
+            if index == second:
+                return False
+            if index in seen or index == first or index == count:
+                continue
+            seen.add(index)
+            if not 0 <= index < count:
+                fail("canonical BPF dominance edge escapes its component")
+            opcode = body[index * 8]
+            if opcode == BPF_EXIT:
+                continue
+            if opcode == BPF_LDDW:
+                pending.append(index + 2)
+            elif opcode & 0x07 in (5, 6):
+                branch = index + 1 + struct.unpack_from(
+                    "<h", body, index * 8 + 2)[0]
+                pending.append(branch)
+                if opcode & 0xf0:
+                    pending.append(index + 1)
+            else:
+                pending.append(index + 1)
+        return True
+
+    retry_loop_specializations = []
+    for owner in selected:
+        output_start = body_offsets[owner["id"]]
+        body = bytes(program[output_start:
+                             output_start + owner["bytes"]])
+        count = len(body) // 8
+        candidates = []
+        for backedge in range(1, count):
+            opcode, _, offset, immediate = struct.unpack_from(
+                "<BBhi", body, backedge * 8)
+            if opcode != BPF_JA or immediate or offset >= 0:
+                continue
+            previous = struct.unpack_from(
+                "<BBhi", body, (backedge - 1) * 8)
+            if (previous[0] & 0x07 not in (5, 6) or
+                    previous[0] in (BPF_CALL, BPF_EXIT, BPF_JA) or
+                    previous[0] & 0xf0 == 0 or previous[2:] != (1, 0)):
+                continue
+            loop_start = backedge + 1 + offset
+            if not 0 <= loop_start < backedge:
+                fail("canonical BPF retry backedge escapes its component")
+            counter = None
+            for index in range(loop_start - 1, -1, -1):
+                instruction = struct.unpack_from("<BBhi", body, index * 8)
+                register = instruction[1] & 15
+                if (instruction != (BPF_MOV64_IMM, register, 0, 1) or
+                        not 6 <= register <= 9 or
+                        not instruction_dominates_in_body(
+                            body, index, backedge)):
+                    continue
+                overwritten = False
+                for place in range(index + 1, backedge):
+                    current = struct.unpack_from(
+                        "<BBhi", body, place * 8)
+                    instruction_class = current[0] & 0x07
+                    if (instruction_class in (0, 1, 4, 7) and
+                            current[1] & 15 == register):
+                        overwritten = True
+                        break
+                if not overwritten:
+                    counter = register
+                    break
+            if counter is not None:
+                candidates.append((backedge, counter))
+        for backedge, counter in candidates:
+            place = output_start + (backedge - 1) * 8
+            original = bytes(program[place:place + 16])
+            branch_offset = struct.unpack_from("<h", original, 10)[0]
+            struct.pack_into("<BBhi", program, place,
+                             BPF_ADD64_IMM, counter, 0, -1)
+            struct.pack_into("<BBhi", program, place + 8,
+                             BPF_JNE_IMM, counter, branch_offset, 0)
+            specialized = bytes(program[place:place + 16])
+            retry_loop_specializations.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-single-retry-loop-v1", owner["id"],
+                    backedge, original, specialized),
+                "component_identity": owner["id"],
+                "instruction": place // 8,
+                "counter_register": counter,
+                "verifier_retry_iterations": 1,
+                "original_canonical_bpf_sha256":
+                    source_component.sha256_bytes(original),
+                "verifier_specialized_bpf_sha256":
+                    source_component.sha256_bytes(specialized),
+                "verifier_projection": "single-retry-or-failure",
+                "publication_requires_identity_bound_native_retry_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+
     sentinel_loop_specializations = []
     for provider in selected:
         output_start = body_offsets[provider["id"]]
@@ -1358,6 +1459,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "percpu_koperation_specializations": percpu_specializations,
         "immutable_sentinel_loop_specializations":
             sentinel_loop_specializations,
+        "verifier_retry_loop_specializations": retry_loop_specializations,
         "verifier_pointer_scalarizations": pointer_scalarizations,
         "arenas": ([{"name": "successor-runtime-layout", "slot": 1,
                      "bytes": runtime_bytes}] +
