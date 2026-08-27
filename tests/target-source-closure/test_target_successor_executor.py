@@ -313,6 +313,21 @@ int main(void)
 
 
 def main() -> int:
+    stack_code = bytes.fromhex(
+        "7b1af8ff00000000"  # direct [r10-8] store
+        "bfa1000000000000"  # derived r10 pointer
+        "9500000000000000")  # no stack access
+    stack_symbols = [
+        {"arena": "successor-code", "symbol_type": 2,
+         "arena_offset": index * 8, "bytes": 8, "name": f"stack_{index}"}
+        for index in range(3)]
+    stack_slots, stack_probes, stack_extents = \
+        EXECUTOR.successor_stack_extent_table(
+            stack_code, stack_symbols, 2048,
+            additional_runtime_extents={24: 0})
+    assert stack_extents == {0: 8, 8: 2048, 16: 0}
+    assert len(stack_slots) == 8 and 0 <= stack_probes < len(stack_slots)
+    assert sum(value is not None for value in stack_slots) == 4
     profile = {0x00, 0x18, 0x79, 0x7B, 0x85, 0x8D, 0x95, 0xBF}
     source = EXECUTOR.interpreter_source(
         profile, 32768, 16, 100000, 175, 0x5489b5af890bde14)
@@ -325,6 +340,10 @@ def main() -> int:
     assert "RESOURCE_BPF_CODE,\n                         " \
            "&ctx->fetch_resource_index" in source
     assert "RESOURCE_STACK,\n        &ctx->stack_resource_index" in source
+    assert "if (!STACK_EXTENT_TABLE_ENTRIES) return STACK_FRAME_BYTES;" \
+           in source
+    assert "clear_bytes = stack_clear_bytes(target);" in source
+    assert "clear_stack_frame(ctx, base_depth, STACK_FRAME_BYTES)" in source
     assert "source == 15" in source
     assert "source != 1" in source
     assert "PORTAL_ABI_UNBOUND_DYNAMIC_IMMEDIATE" in source

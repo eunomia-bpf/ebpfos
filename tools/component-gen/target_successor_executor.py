@@ -28,6 +28,7 @@ import whole_image_pages
 
 
 FORMAT_VERSION = 1
+RUNTIME_PAGE_BYTES = 4096
 MEMCPY_COMPONENT = "__ebpfos_component_llvm_memcpy_p0_p0_i64"
 MEMSET_COMPONENT = "__ebpfos_component_llvm_memset_p0_i64"
 RIGHT_READ = 1
@@ -280,6 +281,52 @@ def portal_records(directory: pathlib.Path,
     return target_component_graph.load_records(path, artifact.get("records"))
 
 
+def bpf_portal_stack_extents(
+        directory: pathlib.Path, manifest: Mapping[str, Any],
+        records: Sequence[Mapping[str, Any]],
+        layout: Sequence[Mapping[str, Any]]) -> dict[int, int]:
+    """Bind generated BPF portal entries into the exact-entry stack profile."""
+    path = directory / "bpf-portals.bin"
+    artifact = manifest.get("artifacts", {}).get(path.name)
+    if (not isinstance(artifact, Mapping) or
+            artifact.get("file") != path.name or
+            artifact.get("sha256") != source_component.sha256_file(path) or
+            artifact.get("bytes") != path.stat().st_size):
+        fail("executor BPF portal identity differs")
+    raw = path.read_bytes()
+    if not raw or len(raw) & 15 or not layout:
+        fail("executor BPF portal image is malformed")
+    base_end = max(
+        value.get("virtual_offset", -1) + value.get("bytes", -1)
+        for value in layout)
+    if base_end < 0:
+        fail("executor BPF portal runtime base is malformed")
+    runtime_base = ((base_end + RUNTIME_PAGE_BYTES - 1) &
+                    -RUNTIME_PAGE_BYTES)
+    extents: dict[int, int] = {}
+    encoded_offsets: set[int] = set()
+    for portal in records:
+        if portal.get("direction") != "bpf-to-native":
+            continue
+        index = portal.get("index")
+        offset = portal.get("portal_offset")
+        if (not isinstance(index, int) or index < 0 or index >= 1 << 31 or
+                portal.get("portal_arena") != "successor-bpf-portal-rx" or
+                portal.get("bytes") != 16 or not isinstance(offset, int) or
+                offset < 0 or offset & 15 or offset > len(raw) - 16 or
+                offset in encoded_offsets):
+            fail("executor BPF portal entry is malformed")
+        expected = (b"\x85\xf0\0\0" + index.to_bytes(4, "little") +
+                    b"\x95\0\0\0\0\0\0\0")
+        if raw[offset:offset + 16] != expected:
+            fail("executor BPF portal encoding differs from its table")
+        encoded_offsets.add(offset)
+        extents[runtime_base + offset] = 0
+    if encoded_offsets != set(range(0, len(raw), 16)):
+        fail("executor BPF portal image is not completely described")
+    return extents
+
+
 def portal_abi(portal: Mapping[str, Any]) -> int:
     descriptor = portal.get("semantic_descriptor")
     if portal.get("direction") != "bpf-to-native" or descriptor is None:
@@ -424,13 +471,128 @@ def observed_opcodes(profile: Mapping[str, Any]) -> set[int]:
     return result
 
 
+def successor_stack_extent_table(
+        code: bytes, symbols: Sequence[Mapping[str, Any]], stack_bytes: int,
+        layout: Sequence[Mapping[str, Any]] | None = None,
+        additional_runtime_extents: Mapping[int, int] | None = None) \
+        -> tuple[list[tuple[int, int] | None], int, dict[int, int]]:
+    """Build a fail-closed exact-function stack-clear profile.
+
+    Direct R10 memory operands expose their exact verifier-reachable tail.
+    Any other use of R10 can create or escape a derived stack pointer, so that
+    function conservatively retains whole-frame clearing.
+    """
+    functions: dict[int, tuple[int, str]] = {}
+    for symbol in symbols:
+        if (symbol.get("arena") != "successor-code" or
+                symbol.get("symbol_type") != whole_image.STT_FUNC or
+                not isinstance(symbol.get("arena_offset"), int) or
+                not isinstance(symbol.get("bytes"), int) or
+                symbol["bytes"] <= 0):
+            continue
+        offset, size = symbol["arena_offset"], symbol["bytes"]
+        name = symbol.get("name")
+        if (not isinstance(name, str) or not name or offset < 0 or
+                (offset | size) & 7 or offset + size > len(code)):
+            fail("successor BPF function stack extent is malformed")
+        previous = functions.get(offset)
+        if previous is not None and previous[0] != size:
+            fail("aliased successor BPF functions disagree on their extent")
+        functions[offset] = (size, name)
+    if not functions:
+        fail("successor BPF function stack extent profile is empty")
+
+    widths = {0x00: 4, 0x08: 2, 0x10: 1, 0x18: 8}
+    extents: dict[int, int] = {}
+    for offset, (size, _) in sorted(functions.items()):
+        extent = 0
+        derived = False
+        for place in range(offset, offset + size, 8):
+            opcode = code[place]
+            if opcode == 0:
+                continue
+            registers = code[place + 1]
+            dst, src = registers & 15, registers >> 4
+            instruction_class = opcode & 7
+            direct = False
+            if instruction_class == 1 and src == 10:
+                direct = True
+            elif instruction_class in (2, 3) and dst == 10:
+                direct = True
+            if direct:
+                width = widths[opcode & 0x18]
+                displacement = int.from_bytes(
+                    code[place + 2:place + 4], "little", signed=True)
+                if (displacement >= 0 or displacement + width > 0 or
+                        -displacement > stack_bytes):
+                    fail("successor BPF direct stack access escapes its frame")
+                extent = max(extent, -displacement)
+                if instruction_class == 3 and src == 10:
+                    derived = True
+            elif src == 10 or dst == 10:
+                derived = True
+        extents[offset] = stack_bytes if derived else (extent + 7) & ~7
+
+    runtime_extents = dict(extents)
+    if layout is not None:
+        runtime_extents = {}
+        code_layout = [value for value in layout
+                       if value.get("source_arena") == "successor-code"]
+        for offset, extent in extents.items():
+            size = functions[offset][0]
+            matches = [
+                value for value in code_layout
+                if value.get("source_arena_offset", -1) <= offset and
+                offset + size <= value.get("source_arena_offset", -1) +
+                value.get("bytes", -1)]
+            if len(matches) != 1:
+                fail("successor BPF function lacks one runtime layout extent")
+            value = matches[0]
+            runtime_offset = (value["virtual_offset"] + offset -
+                              value["source_arena_offset"])
+            if runtime_offset in runtime_extents:
+                fail("successor BPF runtime function offset is duplicated")
+            runtime_extents[runtime_offset] = extent
+
+    for offset, extent in sorted((additional_runtime_extents or {}).items()):
+        if (not isinstance(offset, int) or offset < 0 or
+                offset >= 0xffffffff or offset & 7 or
+                not isinstance(extent, int) or extent < 0 or
+                extent > stack_bytes or extent & 7):
+            fail("additional successor BPF stack extent is malformed")
+        previous = runtime_extents.get(offset)
+        if previous is not None and previous != extent:
+            fail("successor BPF runtime stack extents disagree")
+        runtime_extents[offset] = extent
+
+    table_size = 1
+    while table_size < len(runtime_extents) * 2:
+        table_size <<= 1
+    slots: list[tuple[int, int] | None] = [None] * table_size
+    max_probe = 0
+    for offset, extent in sorted(runtime_extents.items()):
+        index = ((offset >> 3) * 2654435761) & (table_size - 1)
+        probe = 0
+        while slots[index] is not None:
+            probe += 1
+            if probe >= table_size:
+                fail("successor BPF stack extent hash table is full")
+            index = (index + 1) & (table_size - 1)
+        slots[index] = (offset + 1, extent)
+        max_probe = max(max_probe, probe)
+    return slots, max_probe, extents
+
+
 def interpreter_source(opcodes: set[int], stack_bytes: int,
                        max_call_depth: int, max_steps: int,
                        interrupt_enable_portal: int,
                        interrupt_enable_identity_low: int,
                        memset_accelerator_identity_low: int = 0,
                        memcpy_accelerator_identity_low: int = 0,
-                       opcode_counts: Mapping[int, int] | None = None) -> str:
+                       opcode_counts: Mapping[int, int] | None = None,
+                       stack_extent_slots: Sequence[
+                           tuple[int, int] | None] | None = None,
+                       stack_extent_max_probe: int = 0) -> str:
     if stack_bytes < 512 or stack_bytes & 7:
         fail("successor executor stack frame size is invalid")
     if not 1 <= max_call_depth <= 64 or max_steps < 1:
@@ -438,6 +600,17 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
     authority_tag = int(
         target_successor_verifier.RUNTIME_AUTHORITY_PROFILE.removeprefix(
             "sha256:")[:16], 16)
+    slots = list(stack_extent_slots or [None])
+    if (len(slots) & (len(slots) - 1) or
+            stack_extent_max_probe < 0 or
+            stack_extent_max_probe >= len(slots)):
+        fail("successor stack extent lookup profile is invalid")
+    extent_entries = sum(value is not None for value in slots)
+    extent_initializers = "\n".join(
+        f"    [{index}] = {{ {value[0]}U, {value[1]}U, 0 }},"
+        for index, value in enumerate(slots) if value is not None)
+    if not extent_initializers:
+        extent_initializers = "    { 0, 0, 0 },"
 
     cases = {
         0x05: "pc = branch(pc, off);",
@@ -542,6 +715,9 @@ enum {{ PORTAL_ABI_DIRECT = {PORTAL_ABI_DIRECT},
         PORTAL_ABI_USER_CLEAR = {PORTAL_ABI_USER_CLEAR} }};
 enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
         MAX_EXECUTOR_STEPS = {max_steps},
+        STACK_EXTENT_TABLE_SIZE = {len(slots)},
+        STACK_EXTENT_TABLE_ENTRIES = {extent_entries},
+        STACK_EXTENT_MAX_PROBE = {stack_extent_max_probe},
         PERCPU_LDDW_SRC = {target_successor_verifier.PERCPU_LDDW_SRC_REG},
         INTERRUPT_ENABLE_PORTAL = {interrupt_enable_portal} }};
 #define INTERRUPT_ENABLE_IDENTITY_LOW {interrupt_enable_identity_low}ULL
@@ -651,6 +827,19 @@ struct ebpfos_successor_verifier_job {{
     u64 percpu_template_start;
     u64 percpu_bytes;
 }};
+
+struct ebpfos_successor_stack_extent {{
+    u32 offset_plus_one;
+    u16 bytes;
+    u16 reserved;
+}};
+
+static const struct ebpfos_successor_stack_extent
+    successor_stack_extents[STACK_EXTENT_TABLE_SIZE] = {{
+{extent_initializers}
+}};
+
+extern u64 __ebpfos_successor_runtime_virtual_base;
 
 /* The launch lane records the first Linux-style error return before callers
  * propagate or translate it.  This is generic executor provenance for the
@@ -1175,18 +1364,45 @@ static int indexed_executable(struct ebpfos_successor_context *ctx,
     return OK;
 }}
 
-static int clear_stack_frame(struct ebpfos_successor_context *ctx, u32 frame)
+static int stack_clear_bytes(u64 target)
 {{
-    u8 *destination = resolve_cached(
-        ctx, ctx->stack_virtual_start + (u64)frame * STACK_FRAME_BYTES,
-        STACK_FRAME_BYTES, RIGHT_R | RIGHT_W, RESOURCE_STACK,
+    const struct ebpfos_successor_stack_extent *extent;
+    u64 relative;
+    u32 index, key, probe;
+    if (!STACK_EXTENT_TABLE_ENTRIES) return STACK_FRAME_BYTES;
+    if (target < __ebpfos_successor_runtime_virtual_base) return -1;
+    relative = target - __ebpfos_successor_runtime_virtual_base;
+    if ((relative & 7) || relative >= 0xffffffffULL) return -1;
+    key = (u32)relative + 1;
+    index = ((u32)(relative >> 3) * 2654435761U) &
+            (STACK_EXTENT_TABLE_SIZE - 1);
+    for (probe = 0; probe <= STACK_EXTENT_MAX_PROBE; ++probe) {{
+        extent = &successor_stack_extents[index];
+        if (!extent->offset_plus_one) return -1;
+        if (extent->offset_plus_one == key) return extent->bytes;
+        index = (index + 1) & (STACK_EXTENT_TABLE_SIZE - 1);
+    }}
+    return -1;
+}}
+
+static int clear_stack_frame(struct ebpfos_successor_context *ctx, u32 frame,
+                             u32 bytes)
+{{
+    u64 frame_end;
+    u64 words;
+    u8 *destination;
+    if (bytes > STACK_FRAME_BYTES || (bytes & 7)) return BAD_MEMORY;
+    if (!bytes) return OK;
+    frame_end = ctx->stack_virtual_start +
+                (u64)(frame + 1) * STACK_FRAME_BYTES;
+    destination = resolve_cached(
+        ctx, frame_end - bytes, bytes, RIGHT_R | RIGHT_W, RESOURCE_STACK,
         &ctx->stack_resource_index);
-    u64 words = STACK_FRAME_BYTES / sizeof(u64);
+    words = bytes / sizeof(u64);
     if (!destination) return BAD_MEMORY;
     /* Stack zeroing is executor hygiene required by the admitted verifier
-     * profile, not an OS semantic.  Keep the exact whole-frame contract while
-     * using the architecture's policy-free bulk store instead of spending one
-     * native loop iteration per word on every canonical BPF call. */
+     * profile, not an OS semantic.  The generated exact-entry table supplies
+     * the conservative verifier-reachable extent for this subprogram. */
     __asm__ __volatile__("rep stosq"
                          : "+D"(destination), "+c"(words)
                          : "a"(0ULL) : "memory");
@@ -1197,10 +1413,14 @@ static int enter(struct ebpfos_successor_context *ctx, u64 r[11], u64 *pc,
                  u64 target)
 {{
     struct ebpfos_successor_call_frame *frame;
+    int clear_bytes;
     if (ctx->depth >= MAX_CALL_DEPTH || bpf_executable(ctx, target) ||
         (u64)(ctx->depth + 2) * STACK_FRAME_BYTES > ctx->stack_bytes)
         return BAD_CALL;
-    if (clear_stack_frame(ctx, ctx->depth + 1)) return BAD_MEMORY;
+    clear_bytes = stack_clear_bytes(target);
+    if (clear_bytes < 0) return BAD_CALL;
+    if (clear_stack_frame(ctx, ctx->depth + 1, (u32)clear_bytes))
+        return BAD_MEMORY;
     frame = &ctx->calls[ctx->depth];
     frame->return_pc = *pc + 8;
     frame->r6 = r[6]; frame->r7 = r[7]; frame->r8 = r[8];
@@ -1714,7 +1934,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
         saved_depth = ctx->depth;
         if (nested) ++ctx->depth;
         base_depth = ctx->depth;
-        if (clear_stack_frame(ctx, base_depth)) {{
+        if (clear_stack_frame(ctx, base_depth, STACK_FRAME_BYTES)) {{
             ctx->depth = saved_depth;
             return BAD_MEMORY;
         }}
@@ -1791,6 +2011,8 @@ done:
 
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_context_pointer;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_runtime_virtual_base;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_ud_fallback_pointer;
 __attribute__((section(".data.successor.executor"), used))
@@ -2754,6 +2976,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("executor load-symbol identity differs")
     image_symbols = target_component_graph.load_records(
         symbol_path, symbol_artifact["records"])
+    layout_path = image_dir / "runtime-section-layout.ndjson"
+    layout_artifact = image.get("artifacts", {}).get(layout_path.name)
+    if (not isinstance(layout_artifact, Mapping) or
+            layout_artifact.get("sha256") !=
+            source_component.sha256_file(layout_path) or
+            not isinstance(layout_artifact.get("records"), int)):
+        fail("executor runtime-layout identity differs")
+    runtime_layout = target_component_graph.load_records(
+        layout_path, layout_artifact["records"])
+    code_path = image_dir / "successor-code.bin"
+    code_artifact = image.get("artifacts", {}).get(code_path.name)
+    if (not isinstance(code_artifact, Mapping) or
+            code_artifact.get("sha256") !=
+            source_component.sha256_file(code_path) or
+            code_artifact.get("bytes") != code_path.stat().st_size):
+        fail("executor successor-code identity differs")
+    successor_code = code_path.read_bytes()
     memset_symbols = [
         value for value in image_symbols
         if value.get("name") == MEMSET_COMPONENT and
@@ -2805,6 +3044,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             target_successor_verifier.RUNTIME_AUTHORITY_PROFILE):
         fail("successor verifier has not closed the executor authority profile")
     portal_table = portal_records(portal_dir, portals)
+    portal_stack_extents = bpf_portal_stack_extents(
+        portal_dir, portals, portal_table, runtime_layout)
+    stack_extent_slots, stack_extent_max_probe, stack_extents = \
+        successor_stack_extent_table(
+            successor_code, image_symbols, args.successor_stack_frame_bytes,
+            runtime_layout, portal_stack_extents)
     portal_abis = [portal_abi(value) for value in portal_table]
     interrupt_enable_portals = []
     for portal, abi in zip(portal_table, portal_abis):
@@ -2854,7 +3099,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         opcodes, args.successor_stack_frame_bytes,
         args.max_call_depth, args.max_steps, interrupt_enable["index"],
         interrupt_enable_identity_low, memset_accelerator_identity_low,
-        memcpy_accelerator_identity_low, opcode_counts)
+        memcpy_accelerator_identity_low, opcode_counts,
+        stack_extent_slots, stack_extent_max_probe)
     families, target_ids = semantic_families(semantics_path, extension_paths)
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-successor-executor-", dir=output.parent))
@@ -2923,6 +3169,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 target_successor_verifier.RUNTIME_AUTHORITY_PROFILE,
             "loop_bound": "successor-owned-fuel",
             "call_bound": "successor-owned-fixed-call-frame-array",
+            "subprogram_stack_clearance":
+                "generated-exact-entry-verifier-reachable-tail",
+            "subprogram_stack_extent_entries": len(stack_extents),
+            "subprogram_stack_extent_full_frames": sum(
+                value == args.successor_stack_frame_bytes
+                for value in stack_extents.values()),
+            "subprogram_stack_extent_zero_frames": sum(
+                value == 0 for value in stack_extents.values()),
+            "generated_portal_stack_extent_entries":
+                len(portal_stack_extents),
+            "subprogram_stack_extent_hash_slots": len(stack_extent_slots),
+            "subprogram_stack_extent_max_probe": stack_extent_max_probe,
             "indirect_control": "successor-executable-resource-check",
             "native_portals": "authenticated-index-and-executable-resource-check",
             "canonical_memset_accelerator_identity":

@@ -4179,6 +4179,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             transaction_stacks.append(stack_address)
     executor_context_pointer = executor_names.get(
         "__ebpfos_successor_context_pointer")
+    executor_runtime_virtual_base = executor_names.get(
+        "__ebpfos_successor_runtime_virtual_base")
     executor_ud_fallback_pointer = executor_names.get(
         "__ebpfos_successor_ud_fallback_pointer")
     executor_cpu_entry_target = executor_names.get(
@@ -4280,6 +4282,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     executor_error_trace_portals = executor_names.get(
         "__ebpfos_successor_error_trace_portals")
     if (executor_context_pointer is None or
+            executor_runtime_virtual_base is None or
             executor_ud_fallback_pointer is None or
             executor_cpu_entry_target is None or executor_cpu_contexts is None or
             executor_cpu_portal_contexts is None or
@@ -4335,6 +4338,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     write_unsigned(
         buffer, executor_context_pointer, executor_contexts[0], 8,
         "successor executor context pointer")
+    write_unsigned(
+        buffer, executor_runtime_virtual_base, virtual_base, 8,
+        "successor runtime virtual base")
     write_unsigned(
         buffer, executor_ud_fallback_pointer,
         vector_roots[6]["canonical_target"], 8,
