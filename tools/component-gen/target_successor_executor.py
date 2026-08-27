@@ -1686,7 +1686,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
                struct ebpfos_successor_machine *machine)
 {{
     u64 r[11] = {{0}};
-    u64 pc = entry, value = 0;
+    u64 pc = entry, fault_pc = entry, value = 0;
     u64 fetch_virtual_start = 0, fetch_virtual_end = 0;
     u8 *fetch_host_start = (u8 *)0;
     u8 instruction[8], next[8];
@@ -1727,7 +1727,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
         u8 code, registers, dst, src;
         short off;
         int imm;
-        ctx->fault_pc = pc;
+        fault_pc = pc;
         if (!fetch_host_start || pc < fetch_virtual_start ||
             pc > fetch_virtual_end - 8) {{
             struct ebpfos_successor_resource *fetch_resource;
@@ -1769,6 +1769,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
     }}
     status = OUT_OF_FUEL;
 done:
+    ctx->fault_pc = fault_pc;
     if (status != BAD_MEMORY && status != BAD_EXEC) {{
         ctx->fault_address = 0;
         ctx->fault_bytes = 0;

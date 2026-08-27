@@ -357,9 +357,12 @@ def main() -> int:
     assert source.count('__asm__ __volatile__("" ::: "memory");') == 6
     assert "if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;" in source
     assert "ctx->fuel = saved_fuel;" in source
-    assert "ctx->fault_pc = pc;" in source
+    assert "u64 pc = entry, fault_pc = entry" in source
     loop_start = source.index("while (ctx->fuel--)")
     loop_end = source.index("status = OUT_OF_FUEL;", loop_start)
+    assert "fault_pc = pc;" in source[loop_start:loop_end]
+    assert "ctx->fault_pc" not in source[loop_start:loop_end]
+    assert "done:\n    ctx->fault_pc = fault_pc;" in source
     assert "ctx->fault_pc = pc;\n        ctx->fault_address" not in \
            source[loop_start:loop_end]
     assert "ctx->fault_address = address;" in source
