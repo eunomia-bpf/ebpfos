@@ -1907,6 +1907,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
 {{
     u64 r[11] = {{0}};
     u64 pc = entry, fault_pc = entry, value = 0;
+    u64 fuel_start;
     u64 fetch_virtual_start = 0, fetch_virtual_end = 0;
     u8 *fetch_host_start = (u8 *)0;
     u8 instruction[8], next[8];
@@ -1942,8 +1943,9 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
         r[10] = ctx->stack_virtual_start +
                 (u64)(base_depth + 1) * STACK_FRAME_BYTES;
     }}
+    fuel_start = ctx->fuel;
     ++ctx->active;
-    while (ctx->fuel--) {{
+    while (ctx->fuel) {{
         u8 code, registers, dst, src;
         short off;
         int imm;
@@ -1979,7 +1981,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
         if (dst > 10 || src > 15 || (dst == 10 && writes_register(code))) {{
             status = BAD_OPCODE; goto done;
         }}
-        ++ctx->executed_steps;
+        --ctx->fuel;
 #define FAIL(error) do {{ status = (error); goto done; }} while (0)
         switch (code) {{
 {emitted}
@@ -1989,6 +1991,7 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
     }}
     status = OUT_OF_FUEL;
 done:
+    ctx->executed_steps += fuel_start - ctx->fuel;
     ctx->fault_pc = fault_pc;
     if (status != BAD_MEMORY && status != BAD_EXEC) {{
         ctx->fault_address = 0;

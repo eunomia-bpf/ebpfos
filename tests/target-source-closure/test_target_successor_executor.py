@@ -139,7 +139,7 @@ int main(void)
     ctx.fuel = 1;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
             OUT_OF_FUEL || ctx.fault_pc != 0x1000 || ctx.fault_address ||
-        ctx.fault_bytes) return 32;
+        ctx.fault_bytes || ctx.fuel || ctx.executed_steps != 1) return 32;
     if (load(&ctx, 0x4000, 0, &cached_value, 8) ||
         ctx.load_resource_cache[data_resource_cache_slot(0x4000)] != 2)
         return 26;
@@ -377,11 +377,15 @@ def main() -> int:
     assert "if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;" in source
     assert "ctx->fuel = saved_fuel;" in source
     assert "u64 pc = entry, fault_pc = entry" in source
-    loop_start = source.index("while (ctx->fuel--)")
+    loop_start = source.index("while (ctx->fuel)")
     loop_end = source.index("status = OUT_OF_FUEL;", loop_start)
+    assert "--ctx->fuel;" in source[loop_start:loop_end]
+    assert "++ctx->executed_steps;" not in source
+    assert "ctx->executed_steps += fuel_start - ctx->fuel;" in source
     assert "fault_pc = pc;" in source[loop_start:loop_end]
     assert "ctx->fault_pc" not in source[loop_start:loop_end]
-    assert "done:\n    ctx->fault_pc = fault_pc;" in source
+    assert "ctx->executed_steps += fuel_start - ctx->fuel;\n" \
+           "    ctx->fault_pc = fault_pc;" in source
     assert "ctx->fault_pc = pc;\n        ctx->fault_address" not in \
            source[loop_start:loop_end]
     assert "ctx->fault_address = address;" in source
