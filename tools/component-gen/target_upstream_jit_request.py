@@ -33,6 +33,7 @@ BPF_RSH64_IMM = 0x77
 BPF_MUL64_REG = 0x2f
 BPF_MOV64_IMM = 0xb7
 BPF_MOV64_REG = 0xbf
+BPF_AND64_IMM = 0x57
 BPF_ST_MEM_W = 0x62
 BPF_ST_MEM_DW = 0x7a
 BPF_JEQ_IMM = 0x15
@@ -1074,6 +1075,177 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 pending.append(index + 1)
         return True
 
+    def register_survives_in_body(body: bytes, first: int, second: int,
+                                  register: int) -> bool:
+        for index in range(first + 1, second):
+            opcode = body[index * 8]
+            destination = body[index * 8 + 1] & 15
+            instruction_class = opcode & 0x07
+            if (opcode in (BPF_CALL, 0x8d) and register <= 5) or \
+                    (instruction_class in (0, 1, 4, 7) and
+                     destination == register):
+                return False
+        return True
+
+    def pointer_copy_is_integerized(body: bytes, initial: int,
+                                    register: int) -> bool:
+        count = len(body) // 8
+        pending = [(initial + 1, 1 << register)]
+        seen = set()
+        integer_operations = {0x20, 0x30, 0x40, 0x50, 0x60,
+                              0x70, 0x80, 0x90, 0xa0, 0xc0, 0xd0}
+        while pending:
+            index, aliases = pending.pop()
+            state = (index, aliases)
+            if state in seen or index == count or not aliases:
+                continue
+            seen.add(state)
+            if not 0 <= index < count:
+                fail("canonical BPF pointer copy escapes its component")
+            offset = index * 8
+            opcode = body[offset]
+            registers = body[offset + 1]
+            destination = registers & 15
+            source = registers >> 4
+            instruction_class = opcode & 0x07
+            successors: list[tuple[int, int]] = []
+            if instruction_class == 1:
+                successors.append((index + 1,
+                                   aliases & ~(1 << destination)))
+            elif instruction_class in (2, 3):
+                successors.append((index + 1, aliases))
+            elif opcode == BPF_LDDW:
+                successors.append((index + 2,
+                                   aliases & ~(1 << destination)))
+            elif instruction_class in (4, 7):
+                operation = opcode & 0xf0
+                if (operation in integer_operations and
+                        (aliases & (1 << destination) or
+                         opcode & 0x08 and aliases & (1 << source))):
+                    return True
+                updated = aliases & ~(1 << destination)
+                if operation == 0xb0:
+                    if opcode & 0x08 and aliases & (1 << source):
+                        updated |= 1 << destination
+                elif aliases & (1 << destination):
+                    updated |= 1 << destination
+                successors.append((index + 1, updated))
+            elif opcode in (BPF_CALL, 0x8d):
+                successors.append((index + 1, aliases & ~0x3f))
+            elif instruction_class in (5, 6):
+                if opcode != BPF_EXIT:
+                    branch = index + 1 + struct.unpack_from(
+                        "<h", body, offset + 2)[0]
+                    successors.append((branch, aliases))
+                    if opcode & 0xf0:
+                        successors.append((index + 1, aliases))
+            else:
+                successors.append((index + 1, aliases))
+            pending.extend(successors)
+        return False
+
+    pointer_copy_scalarization_candidates = []
+    pointer_alignment_mask_candidates = []
+    pointer_tag_mask_candidates = []
+    loads_by_owner: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for candidate in pointer_load_candidates:
+        loads_by_owner[candidate["owner_component_identity"]].append(candidate)
+    for owner in selected:
+        start = owner["arena_offset"]
+        body = code[start:start + owner["bytes"]]
+        for index in range(owner["bytes"] // 8):
+            place = start + index * 8
+            opcode, registers, offset, immediate = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            if opcode != BPF_MOV64_REG or offset or immediate:
+                continue
+            destination = registers & 15
+            source = registers >> 4
+            if (register_result_is_dereferenced(
+                    owner, place, destination) or
+                    not pointer_copy_is_integerized(body, index, destination)):
+                continue
+            for load in reversed(loads_by_owner[owner["id"]]):
+                load_index = (load["place"] - start) // 8
+                if (load_index >= index or
+                        load["destination_register"] != source or
+                        not instruction_dominates_in_body(
+                            body, load_index, index) or
+                        not register_survives_in_body(
+                            body, load_index, index, source)):
+                    continue
+                pointer_copy_scalarization_candidates.append({
+                    "place": place,
+                    "owner_component_identity": owner["id"],
+                    "source_pointer_load_place": load["place"],
+                    "destination_register": destination,
+                    "original_instruction": bytes(body[index * 8:
+                                                       index * 8 + 8]),
+                })
+                break
+        for index in range(1, owner["bytes"] // 8):
+            place = start + index * 8
+            opcode, registers, offset, immediate = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            previous = struct.unpack_from("<BBhi", body, (index - 1) * 8)
+            destination = registers & 15
+            alignment = -immediate
+            if (opcode != BPF_AND64_IMM or offset or
+                    alignment < 2 or alignment & (alignment - 1) or
+                    previous[0] != BPF_MOV64_REG or
+                    previous[1] & 15 != destination or
+                    previous[2:] != (0, 0) or
+                    not register_result_is_dereferenced(
+                        owner, place - 8, destination)):
+                continue
+            pointer_alignment_mask_candidates.append({
+                "place": place,
+                "owner_component_identity": owner["id"],
+                "pointer_copy_place": place - 8,
+                "destination_register": destination,
+                "alignment": alignment,
+                "original_instruction": bytes(body[index * 8:
+                                                   index * 8 + 8]),
+            })
+
+    seen_pointer_tag_masks = set()
+    for candidate in pointer_alignment_mask_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        start = owner["arena_offset"]
+        body = code[start:start + owner["bytes"]]
+        copy_index = (candidate["pointer_copy_place"] - start) // 8
+        _, copy_registers, _, _ = struct.unpack_from(
+            "<BBhi", body, copy_index * 8)
+        source = copy_registers >> 4
+        alignment = candidate["alignment"]
+        for index in range(copy_index + 2, owner["bytes"] // 8):
+            opcode, registers, offset, immediate = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            destination = registers & 15
+            if (opcode != BPF_AND64_IMM or destination != source or offset or
+                    immediate <= 0 or immediate & ~(alignment - 1) or
+                    not instruction_dominates_in_body(
+                        body, copy_index, index) or
+                    not register_survives_in_body(
+                        body, copy_index, index, source)):
+                continue
+            place = start + index * 8
+            key = (owner["id"], place)
+            if key in seen_pointer_tag_masks:
+                continue
+            seen_pointer_tag_masks.add(key)
+            pointer_tag_mask_candidates.append({
+                "place": place,
+                "owner_component_identity": owner["id"],
+                "aligned_pointer_copy_place": candidate["pointer_copy_place"],
+                "destination_register": destination,
+                "alignment": alignment,
+                "mask": immediate,
+                "original_instruction": bytes(body[index * 8:
+                                                   index * 8 + 8]),
+            })
+
     retry_loop_specializations = []
     for owner in selected:
         output_start = body_offsets[owner["id"]]
@@ -1489,6 +1661,103 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
+    pointer_copy_scalarizations = []
+    for candidate in pointer_copy_scalarization_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        output_place = (body_offsets[owner["id"]] + candidate["place"] -
+                        owner["arena_offset"])
+        original = candidate["original_instruction"]
+        if program[output_place:output_place + 8] != original:
+            fail("pointer scalar copy changed before verifier projection")
+        destination = candidate["destination_register"]
+        specialized = bytes([BPF_MOV64_IMM, destination, 0, 0,
+                             0, 0, 0, 0])
+        program[output_place:output_place + 8] = specialized
+        pointer_copy_scalarizations.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-pointer-copy-scalarization-v1",
+                owner["id"], candidate["place"], original,
+                candidate["source_pointer_load_place"], specialized),
+            "component_identity": owner["id"],
+            "instruction": output_place // 8,
+            "source_pointer_load_instruction": (
+                body_offsets[owner["id"]] +
+                candidate["source_pointer_load_place"] -
+                owner["arena_offset"]) // 8,
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "verifier_projection": "pointer-copy-scalar-only-use",
+            "publication_requires_identity_bound_native_pointer_copy": True,
+            "native_fallback": 0,
+        })
+
+    pointer_alignment_masks = []
+    for candidate in pointer_alignment_mask_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        output_place = (body_offsets[owner["id"]] + candidate["place"] -
+                        owner["arena_offset"])
+        original = candidate["original_instruction"]
+        if program[output_place:output_place + 8] != original:
+            fail("pointer alignment mask changed before verifier projection")
+        destination = candidate["destination_register"]
+        specialized = bytes([BPF_MOV64_REG,
+                             destination | destination << 4,
+                             0, 0, 0, 0, 0, 0])
+        program[output_place:output_place + 8] = specialized
+        pointer_alignment_masks.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-pointer-alignment-mask-v1",
+                owner["id"], candidate["place"], original,
+                candidate["pointer_copy_place"], specialized),
+            "component_identity": owner["id"],
+            "instruction": output_place // 8,
+            "pointer_copy_instruction": output_place // 8 - 1,
+            "alignment": candidate["alignment"],
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "verifier_projection": "identity-preserving-pointer-alignment",
+            "publication_requires_identity_bound_native_alignment_mask": True,
+            "native_fallback": 0,
+        })
+
+    pointer_tag_masks = []
+    for candidate in pointer_tag_mask_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        output_place = (body_offsets[owner["id"]] + candidate["place"] -
+                        owner["arena_offset"])
+        original = candidate["original_instruction"]
+        if program[output_place:output_place + 8] != original:
+            fail("pointer tag mask changed before verifier projection")
+        destination = candidate["destination_register"]
+        specialized = bytes([BPF_MOV64_IMM, destination, 0, 0,
+                             0, 0, 0, 0])
+        program[output_place:output_place + 8] = specialized
+        pointer_tag_masks.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-pointer-tag-mask-v1", owner["id"],
+                candidate["place"], original,
+                candidate["aligned_pointer_copy_place"], specialized),
+            "component_identity": owner["id"],
+            "instruction": output_place // 8,
+            "aligned_pointer_copy_instruction": (
+                body_offsets[owner["id"]] +
+                candidate["aligned_pointer_copy_place"] -
+                owner["arena_offset"]) // 8,
+            "alignment": candidate["alignment"],
+            "mask": candidate["mask"],
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "verifier_projection": "aligned-pointer-tag-scalar-use",
+            "publication_requires_identity_bound_native_pointer_tag_mask": True,
+            "native_fallback": 0,
+        })
+
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
     metadata = {
@@ -1531,6 +1800,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             sentinel_loop_specializations,
         "verifier_retry_loop_specializations": retry_loop_specializations,
         "verifier_pointer_scalarizations": pointer_scalarizations,
+        "verifier_pointer_copy_scalarizations":
+            pointer_copy_scalarizations,
+        "verifier_pointer_alignment_masks": pointer_alignment_masks,
+        "verifier_pointer_tag_masks": pointer_tag_masks,
         "arenas": ([{"name": "successor-runtime-layout", "slot": 1,
                      "bytes": runtime_bytes}] +
                    ([{"name": "upstream-verifier-immutable-resource-view",
