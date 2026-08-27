@@ -288,18 +288,23 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     def register_result_is_dereferenced(
             owner: Mapping[str, Any], place: int, result_register: int) -> bool:
-        start = owner["arena_offset"]
-        body = code[start:start + owner["bytes"]]
-        count = len(body) // 8
-        initial = (place - start) // 8 + 1
-        pending = [(initial, 1 << result_register)]
+        initial = (place - owner["arena_offset"]) // 8 + 1
+        pending = [(owner["id"], initial, 1 << result_register)]
         seen = set()
         while pending:
-            index, aliases = pending.pop()
-            state = (index, aliases)
-            if state in seen or index == count or not aliases:
+            owner_id, index, aliases = pending.pop()
+            state = (owner_id, index, aliases)
+            if state in seen or not aliases:
                 continue
             seen.add(state)
+            current = selected_by_id.get(owner_id)
+            if current is None:
+                fail("canonical BPF result use enters an unselected component")
+            start = current["arena_offset"]
+            body = code[start:start + current["bytes"]]
+            count = len(body) // 8
+            if index == count:
+                continue
             if not 0 <= index < count:
                 fail("canonical BPF result use escapes its component")
             offset = index * 8
@@ -308,17 +313,19 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             destination = registers & 15
             source = registers >> 4
             instruction_class = opcode & 0x07
-            successors: list[tuple[int, int]] = []
+            successors: list[tuple[str, int, int]] = []
             if instruction_class == 1:
                 if aliases & (1 << source):
                     return True
-                successors.append((index + 1, aliases & ~(1 << destination)))
+                successors.append((owner_id, index + 1,
+                                   aliases & ~(1 << destination)))
             elif instruction_class in (2, 3):
                 if aliases & (1 << destination):
                     return True
-                successors.append((index + 1, aliases))
+                successors.append((owner_id, index + 1, aliases))
             elif opcode == BPF_LDDW:
-                successors.append((index + 2, aliases & ~(1 << destination)))
+                successors.append((owner_id, index + 2,
+                                   aliases & ~(1 << destination)))
             elif instruction_class in (4, 7):
                 updated = aliases & ~(1 << destination)
                 if (opcode & 0xf0) == 0xb0 and opcode & 0x08 and \
@@ -326,18 +333,22 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     updated |= 1 << destination
                 elif aliases & (1 << destination):
                     updated |= 1 << destination
-                successors.append((index + 1, updated))
+                successors.append((owner_id, index + 1, updated))
             elif opcode in (BPF_CALL, 0x8d):
-                successors.append((index + 1, aliases & ~0x3f))
+                arguments = aliases & 0x3e
+                provider = direct_sites[current["id"]].get(start + offset)
+                if provider is not None and arguments:
+                    successors.append((provider["id"], 0, arguments))
+                successors.append((owner_id, index + 1, aliases & ~0x3f))
             elif instruction_class in (5, 6):
                 if opcode != BPF_EXIT:
                     branch = index + 1 + struct.unpack_from(
                         "<h", body, offset + 2)[0]
-                    successors.append((branch, aliases))
+                    successors.append((owner_id, branch, aliases))
                     if opcode & 0xf0:
-                        successors.append((index + 1, aliases))
+                        successors.append((owner_id, index + 1, aliases))
             else:
-                successors.append((index + 1, aliases))
+                successors.append((owner_id, index + 1, aliases))
             pending.extend(successors)
         return False
     # Keep the verifier-visible call graph within upstream MAX_CALL_FRAMES.
