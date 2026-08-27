@@ -384,6 +384,9 @@ def main() -> int:
     assert "dst > 10" not in source[loop_start:loop_end]
     assert "--fuel;" in source[loop_start:loop_end]
     assert "--ctx->fuel;" not in source[loop_start:loop_end]
+    assert "accelerate_linear_block(" in source[loop_start:loop_end]
+    assert "raw = get64(fetch_host_start + (pc - fetch_virtual_start));" in \
+        source
     assert "ctx->fuel = fuel; status = call_instruction" in \
         source[loop_start:loop_end]
     assert "++ctx->executed_steps;" not in source

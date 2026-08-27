@@ -690,10 +690,20 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
             body = body.replace(f"return {error};", f"FAIL({error});")
         cases[opcode] = body
     counts = opcode_counts or {}
+    linear_opcodes = opcodes & {
+        0x07, 0x0f, 0x1f, 0x27, 0x2f, 0x47, 0x4f, 0x57, 0x5f, 0x67,
+        0x6f, 0x77, 0x7f, 0x87, 0xa7, 0xaf, 0xb7, 0xbf, 0xc7, 0xcf,
+    }
+    linear_emitted = "\n".join(
+        f"        case 0x{opcode:02x}: {cases[opcode]} break;"
+        for opcode in sorted(
+            linear_opcodes,
+            key=lambda value: (-counts.get(value, 0), value)))
     emitted = "\n".join(
         f"        case 0x{opcode:02x}: {cases[opcode]} break;"
         for opcode in sorted(
-            opcodes - {0x00}, key=lambda value: (-counts.get(value, 0), value)))
+            opcodes - {0x00} - linear_opcodes,
+            key=lambda value: (-counts.get(value, 0), value)))
     return f"""\
 /* Generated from the authenticated tinyconfig canonical-BPF opcode profile. */
 typedef unsigned char u8;
@@ -1905,6 +1915,43 @@ static int call_instruction(struct ebpfos_successor_context *ctx, u64 r[11],
     return enter(ctx, r, pc, target);
 }}
 
+static __attribute__((always_inline)) inline int accelerate_linear_block(
+        u64 r[11], u64 *pc_address, u64 *fuel_address,
+        u64 *fault_pc_address, u64 fetch_virtual_start,
+        u64 fetch_virtual_end, u8 *fetch_host_start, u8 code,
+        u8 registers, short off, int imm)
+{{
+    u64 pc = *pc_address, fuel = *fuel_address, raw;
+    u8 dst, src;
+    int accelerated = 0;
+    for (;;) {{
+        dst = registers & 15;
+        src = registers >> 4;
+        if (!fuel) break;
+        --fuel;
+        switch (code) {{
+{linear_emitted}
+        default:
+            ++fuel;
+            goto done;
+        }}
+        accelerated = 1;
+        *fault_pc_address = pc - 8;
+        if (!fuel || pc < fetch_virtual_start ||
+            pc > fetch_virtual_end - 8)
+            break;
+        raw = get64(fetch_host_start + (pc - fetch_virtual_start));
+        code = (u8)raw;
+        registers = (u8)(raw >> 8);
+        off = (short)(raw >> 16);
+        imm = (int)(raw >> 32);
+    }}
+done:
+    *pc_address = pc;
+    *fuel_address = fuel;
+    return accelerated;
+}}
+
 static int successor_enable_interrupts(struct ebpfos_successor_context *ctx)
 {{
     u64 registers[11] = {{ 0 }};
@@ -2005,6 +2052,11 @@ static int run(struct ebpfos_successor_context *ctx, u64 entry,
          * successor-reverified before publication.  Its register operands,
          * including the read-only R10 rule, therefore need no duplicate
          * admission branch in this policy-free execution loop. */
+        if (accelerate_linear_block(
+                r, &pc, &fuel, &fault_pc, fetch_virtual_start,
+                fetch_virtual_end, fetch_host_start, code, registers,
+                off, imm))
+            continue;
         --fuel;
 #define FAIL(error) do {{ status = (error); goto done; }} while (0)
         switch (code) {{
