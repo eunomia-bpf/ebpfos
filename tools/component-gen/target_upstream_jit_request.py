@@ -37,6 +37,7 @@ BPF_MOV64_REG = 0xbf
 BPF_AND64_IMM = 0x57
 BPF_ST_MEM_W = 0x62
 BPF_ST_MEM_DW = 0x7a
+BPF_STX_DW = 0x7b
 BPF_JEQ_IMM = 0x15
 BPF_JNE_IMM = 0x55
 BPF_PSEUDO_CALL = 1
@@ -1503,25 +1504,119 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     not any(body[index * 8] == BPF_CALL
                             for index in range(loop_start, backedge))):
                 continue
-            candidates.append((backedge, condition))
+            companion = None
+            if backedge + 1 < count:
+                following = struct.unpack_from(
+                    "<BBhi", body, (backedge + 1) * 8)
+                if following[0] == BPF_JA and following[2] < 0:
+                    companion = backedge + 1
+            candidates.append((backedge, condition, companion, offset))
         accepted: set[int] = set()
-        for backedge, condition in candidates:
-            if not cfg_reachable_without_conditional_backedges(
-                    body, accepted | {backedge}):
+        for backedge, condition, companion, inner_offset in candidates:
+            if companion is not None:
+                state_offset = struct.unpack_from(
+                    "<h", body, (backedge - 1) * 8 + 2)[0]
+                initialization = None
+                counter_register = None
+                for store in range(backedge - 2, 0, -1):
+                    current = struct.unpack_from(
+                        "<BBhi", body, store * 8)
+                    if (current[0] in (BPF_STX_DW,) and
+                            current[1] & 15 == 10 and
+                            current[2] == state_offset):
+                        source = current[1] >> 4
+                        initializer = struct.unpack_from(
+                            "<BBhi", body, (store - 1) * 8)
+                        if (6 <= source <= 9 and
+                                initializer[1] & 15 == source and
+                                initializer[0] & 0x07 in (4, 7) and
+                                instruction_dominates_in_body(
+                                    body, store - 1, backedge)):
+                            initialization = store - 1
+                            counter_register = source
+                        break
+                tail_start = backedge - 3
+                if initialization is None or tail_start < 0:
+                    continue
+                original_initialization = bytes(
+                    body[initialization * 8:(initialization + 1) * 8])
+                original_tail = bytes(
+                    body[tail_start * 8:(companion + 1) * 8])
+                specialized_initialization = struct.pack(
+                    "<BBhi", BPF_MOV64_IMM, counter_register, 0, 2)
+                specialized_tail = b"".join((
+                    struct.pack("<BBhi", BPF_LDX_DW,
+                                condition | 10 << 4, state_offset, 0),
+                    struct.pack("<BBhi", BPF_ADD64_IMM,
+                                condition, 0, -1),
+                    struct.pack("<BBhi", BPF_STX_DW,
+                                10 | condition << 4, state_offset, 0),
+                    struct.pack("<BBhi", BPF_JEQ_IMM, condition,
+                                inner_offset, 1),
+                    struct.pack("<BBhi", BPF_JEQ_IMM, condition,
+                                struct.unpack_from(
+                                    "<h", body, companion * 8 + 2)[0], 0),
+                ))
+                trial = bytearray(body)
+                trial[initialization * 8:(initialization + 1) * 8] = \
+                    specialized_initialization
+                trial[tail_start * 8:(companion + 1) * 8] = specialized_tail
+                if not cfg_reachable_without_conditional_backedges(
+                        bytes(trial), set()):
+                    continue
+                initialization_place = output_start + initialization * 8
+                tail_place = output_start + tail_start * 8
+                program[initialization_place:initialization_place + 8] = \
+                    specialized_initialization
+                program[tail_place:tail_place + len(specialized_tail)] = \
+                    specialized_tail
+                original = original_initialization + original_tail
+                specialized = specialized_initialization + specialized_tail
+                conditional_retry_specializations.append({
+                    "identity": source_component.stable_id(
+                        "upstream-verifier-paired-retry-loop-v1",
+                        owner["id"], backedge, original, specialized),
+                    "component_identity": owner["id"],
+                    "instruction": tail_place // 8,
+                    "conditional_backedge_instruction":
+                        output_start // 8 + backedge,
+                    "companion_backedge_instruction":
+                        output_start // 8 + companion,
+                    "counter_initialization_instruction":
+                        initialization_place // 8,
+                    "counter_register": counter_register,
+                    "state_offset": state_offset,
+                    "verifier_retry_iterations": 2,
+                    "original_canonical_bpf_sha256":
+                        source_component.sha256_bytes(original),
+                    "verifier_specialized_bpf_sha256":
+                        source_component.sha256_bytes(specialized),
+                    "verifier_projection": "paired-bounded-retry",
+                    "publication_requires_identity_bound_native_retry_restoration":
+                        True,
+                    "native_fallback": 0,
+                })
                 continue
-            accepted.add(backedge)
+            suppressed = {backedge}
+            if not cfg_reachable_without_conditional_backedges(
+                    body, accepted | suppressed):
+                continue
+            accepted.update(suppressed)
             place = output_start + backedge * 8
-            original = bytes(program[place:place + 8])
+            size = 8
+            original = bytes(program[place:place + size])
             specialized = bytes([
                 BPF_MOV64_REG, condition | condition << 4,
                 0, 0, 0, 0, 0, 0])
-            program[place:place + 8] = specialized
+            program[place:place + size] = specialized
             conditional_retry_specializations.append({
                 "identity": source_component.stable_id(
                     "upstream-verifier-conditional-retry-loop-v1",
                     owner["id"], backedge, original, specialized),
                 "component_identity": owner["id"],
                 "instruction": place // 8,
+                "companion_backedge_instruction": (
+                    None),
                 "state_reload_instruction": place // 8 - 1,
                 "condition_register": condition,
                 "original_canonical_bpf_sha256":
