@@ -1498,6 +1498,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "<BBhi", body, (backedge - 1) * 8)
             condition = registers & 15
             state_reload = None
+            copied_state_reload = False
             if (previous[0] in (BPF_LDX_W, BPF_LDX_DW) and
                     previous[1] & 15 == condition):
                 state_reload = backedge - 1
@@ -1509,6 +1510,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         reload[1] & 15 == condition and
                         reload[1] >> 4 != 10):
                     state_reload = backedge - 2
+                elif backedge >= 3:
+                    copy = reload
+                    reload = struct.unpack_from(
+                        "<BBhi", body, (backedge - 3) * 8)
+                    source = copy[1] >> 4
+                    if (copy == (BPF_MOV64_REG,
+                                 condition | source << 4, 0, 0) and
+                            source != condition and
+                            reload[0] in (BPF_LDX_W, BPF_LDX_DW) and
+                            reload[1] & 15 == source):
+                        state_reload = backedge - 3
+                        copied_state_reload = True
             if (not 0 <= loop_start < backedge or
                     state_reload is None or
                     not any(body[index * 8] == BPF_CALL
@@ -1520,12 +1533,14 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "<BBhi", body, (backedge + 1) * 8)
                 if following[0] == BPF_JA and following[2] < 0:
                     companion = backedge + 1
+            if copied_state_reload and companion is None:
+                continue
             candidates.append((backedge, condition, companion, offset,
-                               state_reload))
+                               state_reload, copied_state_reload))
         accepted: set[int] = set()
-        for backedge, condition, companion, inner_offset, state_reload in \
-                candidates:
-            if companion is not None:
+        for (backedge, condition, companion, inner_offset, state_reload,
+             copied_state_reload) in candidates:
+            if companion is not None and not copied_state_reload:
                 frame_counter = (state_reload == backedge - 1 and
                                  body[state_reload * 8 + 1] >> 4 == 10)
                 if frame_counter:
@@ -1640,7 +1655,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "component_identity": owner["id"],
                 "instruction": place // 8,
                 "companion_backedge_instruction": (
-                    None),
+                    output_start // 8 + companion
+                    if companion is not None else None),
                 "state_reload_instruction":
                     output_start // 8 + state_reload,
                 "condition_register": condition,
