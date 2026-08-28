@@ -1526,14 +1526,21 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         for backedge, condition, companion, inner_offset, state_reload in \
                 candidates:
             if companion is not None:
-                if state_reload != backedge - 1 or \
-                        body[state_reload * 8 + 1] >> 4 != 10:
+                frame_counter = (state_reload == backedge - 1 and
+                                 body[state_reload * 8 + 1] >> 4 == 10)
+                if frame_counter:
+                    state_offset = struct.unpack_from(
+                        "<h", body, state_reload * 8 + 2)[0]
+                    stores = range(backedge - 2, 0, -1)
+                elif backedge >= 4:
+                    state_offset = struct.unpack_from(
+                        "<h", body, (backedge - 4) * 8 + 2)[0]
+                    stores = (backedge - 4,)
+                else:
                     continue
-                state_offset = struct.unpack_from(
-                    "<h", body, (backedge - 1) * 8 + 2)[0]
                 initialization = None
                 counter_register = None
-                for store in range(backedge - 2, 0, -1):
+                for store in stores:
                     current = struct.unpack_from(
                         "<BBhi", body, store * 8)
                     if (current[0] in (BPF_STX_DW,) and
@@ -1542,11 +1549,13 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         source = current[1] >> 4
                         initializer = struct.unpack_from(
                             "<BBhi", body, (store - 1) * 8)
-                        if (6 <= source <= 9 and
+                        if ((6 <= source <= 9 if frame_counter else
+                             1 <= source <= 9) and
                                 initializer[1] & 15 == source and
                                 initializer[0] & 0x07 in (4, 7) and
-                                instruction_dominates_in_body(
-                                    body, store - 1, backedge)):
+                                (not frame_counter or
+                                 instruction_dominates_in_body(
+                                     body, store - 1, backedge))):
                             initialization = store - 1
                             counter_register = source
                         break
@@ -1677,9 +1686,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             candidates = [value for value in paired
                           if value["counter_initialization_instruction"] <
                           output_start // 8 + loop_start]
-            if len(candidates) != 1:
+            if not candidates:
                 continue
-            counter = candidates[0]
+            counter = max(
+                candidates,
+                key=lambda value: value["counter_initialization_instruction"])
             state_offset = counter["state_offset"]
             condition = previous[1] & 15
             tail_start = backedge - 4
