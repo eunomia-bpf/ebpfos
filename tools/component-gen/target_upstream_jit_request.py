@@ -40,6 +40,7 @@ BPF_ST_MEM_DW = 0x7a
 BPF_STX_DW = 0x7b
 BPF_JEQ_IMM = 0x15
 BPF_JNE_IMM = 0x55
+BPF_JGE_REG = 0x3d
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
 BPF_FUNC_KTIME_GET_NS = 5
@@ -1491,7 +1492,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "<BBhi", body, backedge * 8)
             if (opcode & 0x07 not in (5, 6) or
                     opcode in (BPF_CALL, BPF_EXIT, BPF_JA) or
-                    opcode & 0x08 or offset >= 0):
+                    offset >= 0):
+                continue
+            register_condition = bool(opcode & 0x08)
+            if (register_condition and
+                    (opcode != BPF_JGE_REG or registers >> 4 != 0)):
                 continue
             loop_start = backedge + 1 + offset
             previous = struct.unpack_from(
@@ -1527,6 +1532,17 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     not any(body[index * 8] == BPF_CALL
                             for index in range(loop_start, backedge))):
                 continue
+            if register_condition:
+                reload = struct.unpack_from(
+                    "<BBhi", body, state_reload * 8)
+                timer_call = (struct.unpack_from(
+                    "<BBhi", body, (backedge - 2) * 8)
+                    if backedge >= 2 else None)
+                if (state_reload != backedge - 1 or
+                        reload[1] >> 4 != 10 or
+                        timer_call != (BPF_CALL, 0, 0,
+                                       BPF_FUNC_KTIME_GET_NS)):
+                    continue
             companion = None
             if backedge + 1 < count:
                 following = struct.unpack_from(
@@ -1535,11 +1551,14 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     companion = backedge + 1
             if copied_state_reload and companion is None:
                 continue
+            if register_condition and companion is not None:
+                continue
             candidates.append((backedge, condition, companion, offset,
-                               state_reload, copied_state_reload))
+                               state_reload, copied_state_reload,
+                               register_condition))
         accepted: set[int] = set()
         for (backedge, condition, companion, inner_offset, state_reload,
-             copied_state_reload) in candidates:
+             copied_state_reload, register_condition) in candidates:
             if companion is not None and not copied_state_reload:
                 frame_counter = (state_reload == backedge - 1 and
                                  body[state_reload * 8 + 1] >> 4 == 10)
@@ -1660,11 +1679,17 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "state_reload_instruction":
                     output_start // 8 + state_reload,
                 "condition_register": condition,
+                **({"condition_source_register":
+                    body[backedge * 8 + 1] >> 4}
+                   if register_condition else {}),
                 "original_canonical_bpf_sha256":
                     source_component.sha256_bytes(original),
                 "verifier_specialized_bpf_sha256":
                     source_component.sha256_bytes(specialized),
-                "verifier_projection": "single-conditional-retry",
+                "verifier_projection": (
+                    "single-register-conditional-retry"
+                    if register_condition else
+                    "single-conditional-retry"),
                 "publication_requires_identity_bound_native_retry_restoration":
                     True,
                 "native_fallback": 0,
