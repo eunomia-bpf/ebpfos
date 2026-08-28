@@ -1,0 +1,1 @@
+{"artifact_kind":"ebpfos-immutable-ramfs-input","files":[{"mode":365,"path":"/bin/busybox","source":"busybox"},{"mode":365,"path":"/etc/init.d/rcS","source":"rcS"},{"mode":292,"path":"/etc/inittab","source":"inittab"},{"mode":292,"path":"/hello","source":"hello"},{"mode":365,"path":"/init","source":"busybox"}],"format_version":1}

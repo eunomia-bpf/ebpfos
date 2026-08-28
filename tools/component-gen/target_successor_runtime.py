@@ -25,6 +25,7 @@ from typing import Any, Mapping, Sequence
 import elf_audit
 import source_component
 import target_component_graph
+import target_immutable_ramfs
 import target_source_closure
 import target_successor_executor
 import target_successor_verifier
@@ -62,6 +63,9 @@ COMPONENT_EXECUTOR_SYMBOL = "__ebpfos_successor_cpu_component_executor"
 BUSYBOX_LAUNCH_SYMBOL = "__ebpfos_successor_linux_busybox_echo_launch"
 INITRAMFS_DATA_SYMBOL = "__ebpfos_successor_initramfs_data"
 INITRAMFS_BYTES_SYMBOL = "__ebpfos_successor_initramfs_bytes"
+LAUNCH_PATH_SYMBOL = "__ebpfos_successor_launch_path"
+LAUNCH_ARGV_SYMBOL = "__ebpfos_successor_launch_argv"
+LAUNCH_ENVP_SYMBOL = "__ebpfos_successor_launch_envp"
 PCPU_ALLOC_INFO_SYMBOL = "__ebpfos_successor_pcpu_alloc_info"
 PCPU_BASE_SYMBOL = "__ebpfos_successor_pcpu_base"
 USER_TASK_FLAGS_SYMBOL = "__ebpfos_successor_user_task_flags"
@@ -642,12 +646,8 @@ def cache_capacity(object_bytes: int) -> int:
     return 32
 
 
-def successor_busybox_initramfs(path: pathlib.Path) \
-        -> tuple[bytes, dict[str, Any]]:
-    """Build the deterministic successor-owned newc archive and ELF lineage."""
-    if not path.is_file() or path.is_symlink():
-        fail("successor BusyBox must be one regular static ELF")
-    raw = path.read_bytes()
+def successor_busybox_elf(raw: bytes, source: str) -> dict[str, Any]:
+    """Validate the static BusyBox ELF consumed by successor exec."""
     if len(raw) < 64 or raw[:4] != b"\x7fELF":
         fail("successor BusyBox is not ELF64")
     header = struct.unpack_from("<16sHHIQQQIHHHHHH", raw, 0)
@@ -684,31 +684,303 @@ def successor_busybox_initramfs(path: pathlib.Path) \
             value["virtual_address"] + value["memory_bytes"] and
             "x" in value["permissions"] for value in load_segments)):
         fail("successor BusyBox entry lacks an executable PT_LOAD")
+    return {
+        "path": "/bin/busybox", "source": source,
+        "source_sha256": source_component.sha256_bytes(raw),
+        "elf_bytes": len(raw), "elf_entry": header[4],
+        "load_segments": load_segments,
+    }
 
-    def entry(name: str, mode: int, data: bytes, inode: int) -> bytes:
-        name_raw = name.encode("ascii") + b"\0"
-        fields = (inode, mode, 0, 0, 2 if mode & 0o170000 == 0o040000 else 1,
-                  0, len(data), 0, 0, 0, 0, len(name_raw), 0)
-        record = b"070701" + b"".join(
-            f"{value:08x}".encode("ascii") for value in fields) + name_raw
-        record += b"\0" * (-len(record) & 3)
-        record += data
-        record += b"\0" * (-len(record) & 3)
-        return record
 
-    archive = (entry(".", 0o040755, b"", 1) +
-               entry("bin", 0o040755, b"", 2) +
-               entry("bin/busybox", 0o100755, raw, 3) +
-               entry("TRAILER!!!", 0, b"", 0))
-    return archive, {
-        "format_version": 1, "path": "/bin/busybox",
-        "source": str(path), "source_sha256": source_component.sha256_bytes(raw),
+def newc_entry(name: str, mode: int, data: bytes, inode: int,
+               links: int) -> bytes:
+    name_raw = name.encode("utf-8") + b"\0"
+    fields = (inode, mode, 0, 0, links, 0, len(data), 0, 0, 0, 0,
+              len(name_raw), 0)
+    record = b"070701" + b"".join(
+        f"{value:08x}".encode("ascii") for value in fields) + name_raw
+    record += b"\0" * (-len(record) & 3)
+    record += data
+    record += b"\0" * (-len(record) & 3)
+    return record
+
+
+def successor_busybox_initramfs(path: pathlib.Path) \
+        -> tuple[bytes, dict[str, Any]]:
+    """Build the legacy deterministic BusyBox-only newc archive."""
+    if not path.is_file() or path.is_symlink():
+        fail("successor BusyBox must be one regular static ELF")
+    raw = path.read_bytes()
+    lineage = successor_busybox_elf(raw, str(path))
+    archive = (newc_entry(".", 0o040755, b"", 1, 2) +
+               newc_entry("bin", 0o040755, b"", 2, 2) +
+               newc_entry("bin/busybox", 0o100755, raw, 3, 1) +
+               newc_entry("TRAILER!!!", 0, b"", 0, 1))
+    lineage.update({
+        "format_version": FORMAT_VERSION,
         "archive_sha256": source_component.sha256_bytes(archive),
-        "archive_bytes": len(archive), "elf_bytes": len(raw),
-        "elf_entry": header[4], "load_segments": load_segments,
+        "archive_bytes": len(archive),
         "owner": "successor-initramfs", "donor_resource": False,
         "native_fallback": 0,
+    })
+    return archive, lineage
+
+
+def successor_immutable_initramfs(directory: pathlib.Path) \
+        -> tuple[bytes, dict[str, Any]]:
+    """Validate an immutable ramfs artifact and serialize deterministic newc."""
+    manifest, manifest_sha = authenticated_manifest(
+        directory, "immutable-ramfs.manifest.json",
+        "ebpfos-target-immutable-ramfs")
+    if (set(manifest) != {
+            "artifact_kind", "artifacts", "boundary", "counts", "files",
+            "format_version", "inputs", "packing",
+            "successor_ownership_complete"} or
+            manifest.get("successor_ownership_complete") is not True or
+            manifest.get("boundary") != {
+                "directories": "explicit", "directory_mode": 0o555,
+                "donor_resource": False, "immutable": True,
+                "native_fallback": 0, "owner": "successor-immutable-ramfs",
+                "path_lookup": "canonical-absolute-posix"} or
+            manifest.get("packing") != {
+                "alignment": target_immutable_ramfs.ALIGNMENT,
+                "byte_order": "little"} or
+            set(manifest.get("artifacts", {})) != {
+                "immutable-ramfs.bin", "immutable-ramfs.ndjson"}):
+        fail("immutable ramfs manifest boundary differs")
+    image_path = artifact(directory, manifest, "immutable-ramfs.bin")
+    image = image_path.read_bytes()
+    table_path = artifact(
+        directory, manifest, "immutable-ramfs.ndjson", records=True)
+    table = target_component_graph.load_records(
+        table_path,
+        manifest["artifacts"]["immutable-ramfs.ndjson"]["records"])
+    paths = [value.get("path") for value in table]
+    if paths != sorted(paths) or len(paths) != len(set(paths)):
+        fail("immutable ramfs record paths are not canonical and unique")
+
+    directories = []
+    regular = []
+    cursor = 0
+    for value in table:
+        path = value.get("path")
+        if path != "/":
+            target_immutable_ramfs.canonical_ramfs_path(path)
+        path_identity = source_component.sha256_bytes(
+            b"ebpfos-immutable-ramfs-path-v1\0" + path.encode("utf-8"))
+        common = {
+            "donor_resource": False, "immutable": True,
+            "native_fallback": 0, "owner": "successor-immutable-ramfs",
+            "path": path, "path_identity": path_identity,
+        }
+        if value.get("kind") == "directory":
+            identity = source_component.sha256_bytes(source_component.canonical({
+                "artifact_kind": "ebpfos-immutable-ramfs-directory",
+                "format_version": FORMAT_VERSION, "mode": 0o555,
+                "path_identity": path_identity,
+            }))
+            if value != {**common, "id": identity, "kind": "directory",
+                         "mode": 0o555}:
+                fail("immutable ramfs directory record differs")
+            directories.append(value)
+            continue
+        if value.get("kind") != "regular":
+            fail("immutable ramfs record kind differs")
+        mode = value.get("mode")
+        offset = value.get("image_offset")
+        size = value.get("size")
+        if (isinstance(offset, bool) or not isinstance(offset, int) or
+                isinstance(size, bool) or not isinstance(size, int) or
+                mode not in target_immutable_ramfs.IMMUTABLE_MODES or
+                offset != align_up(cursor, target_immutable_ramfs.ALIGNMENT) or
+                size < 0 or offset > len(image) or size > len(image) - offset or
+                any(image[cursor:offset])):
+            fail("immutable ramfs regular-file extent differs")
+        data = image[offset:offset + size]
+        content_identity = source_component.sha256_bytes(data)
+        identity = source_component.sha256_bytes(source_component.canonical({
+            "artifact_kind": "ebpfos-immutable-ramfs-regular-file",
+            "content_identity": content_identity,
+            "format_version": FORMAT_VERSION, "mode": mode,
+            "path_identity": path_identity,
+        }))
+        if value != {
+                **common, "content_identity": content_identity, "id": identity,
+                "image_offset": offset, "kind": "regular", "mode": mode,
+                "size": size}:
+            fail("immutable ramfs regular-file record differs")
+        regular.append((value, data))
+        cursor = offset + size
+    if cursor != len(image):
+        fail("immutable ramfs image has trailing unowned bytes")
+
+    inferred_directories = {"/"}
+    for value, _ in regular:
+        parts = value["path"].split("/")[1:]
+        for end in range(1, len(parts)):
+            inferred_directories.add("/" + "/".join(parts[:end]))
+    if {value["path"] for value in directories} != inferred_directories:
+        fail("immutable ramfs directory closure differs")
+    counts = manifest.get("counts")
+    if counts != {
+            "data_bytes": sum(len(data) for _, data in regular),
+            "directories": len(directories), "donor_resources": 0,
+            "entries": len(table), "files": len(regular),
+            "native_fallback": 0, "unknown": 0}:
+        fail("immutable ramfs manifest counts differ")
+
+    manifest_files = manifest.get("files")
+    expected_files = []
+    for value, _ in regular:
+        matches = [item for item in manifest_files
+                   if isinstance(item, dict) and item.get("path") == value["path"]]
+        if len(matches) != 1:
+            fail("immutable ramfs manifest file lineage differs")
+        source = target_immutable_ramfs.canonical_source_path(
+            matches[0].get("source"))
+        expected_files.append({
+            "content_identity": value["content_identity"],
+            "mode": value["mode"], "path": value["path"],
+            "path_identity": value["path_identity"],
+            "source": source.as_posix(),
+        })
+    if manifest_files != expected_files:
+        fail("immutable ramfs manifest file ordering differs")
+
+    child_directories = collections.Counter()
+    for value in directories:
+        if value["path"] == "/":
+            continue
+        parent = value["path"].rsplit("/", 1)[0] or "/"
+        child_directories[parent] += 1
+    data_by_path = {value["path"]: data for value, data in regular}
+    archive = bytearray()
+    for inode, value in enumerate(table, 1):
+        path = value["path"]
+        name = "." if path == "/" else path.removeprefix("/")
+        if value["kind"] == "directory":
+            mode = 0o040000 | value["mode"]
+            data = b""
+            links = 2 + child_directories[path]
+        else:
+            mode = 0o100000 | value["mode"]
+            data = data_by_path[path]
+            links = 1
+        archive.extend(newc_entry(name, mode, data, inode, links))
+    archive.extend(newc_entry("TRAILER!!!", 0, b"", 0, 1))
+    archive_raw = bytes(archive)
+    busybox = data_by_path.get("/bin/busybox")
+    if busybox is None:
+        fail("immutable ramfs lacks /bin/busybox")
+    lineage = successor_busybox_elf(
+        busybox, "immutable-ramfs:/bin/busybox")
+    lineage.update({
+        "format_version": FORMAT_VERSION,
+        "archive_sha256": source_component.sha256_bytes(archive_raw),
+        "archive_bytes": len(archive_raw),
+        "ramfs_manifest_sha256": manifest_sha,
+        "ramfs_image_sha256": source_component.sha256_file(image_path),
+        "ramfs_table_sha256": source_component.sha256_file(table_path),
+        "ramfs_entries": len(table), "ramfs_files": len(regular),
+        "ramfs_paths": paths,
+        "owner": "successor-immutable-ramfs", "donor_resource": False,
+        "native_fallback": 0,
+    })
+    return archive_raw, lineage
+
+
+def successor_workload_fixture(path: pathlib.Path, workload_id: str) \
+        -> dict[str, Any]:
+    value = target_source_closure.load_canonical(path)
+    if (set(value) != {"artifact_kind", "format_version", "requirements",
+                       "runtime_proof", "workloads"} or
+            value.get("artifact_kind") != "ebpfos-successor-workload-fixtures" or
+            value.get("format_version") != FORMAT_VERSION or
+            value.get("runtime_proof") is not False):
+        fail("successor workload fixture envelope differs")
+    requirements = value.get("requirements")
+    if (not isinstance(requirements, dict) or set(requirements) != {
+            "busybox_applets", "busybox_shell_applet_resolution",
+            "ramfs_paths"} or
+            requirements.get("busybox_shell_applet_resolution") != "standalone" or
+            not all(isinstance(item, list) and item and
+                    all(isinstance(entry, str) and entry for entry in item)
+                    for item in (requirements.get("busybox_applets"),
+                                 requirements.get("ramfs_paths")))):
+        fail("successor workload fixture requirements differ")
+    selected = [item for item in value.get("workloads", [])
+                if isinstance(item, dict) and item.get("id") == workload_id]
+    if len(selected) != 1:
+        fail("successor workload fixture selection differs")
+    workload = selected[0]
+    if set(workload) != {"exec", "id", "oracle"}:
+        fail("successor workload fixture fields differ")
+    execution = workload.get("exec")
+    if (not isinstance(execution, dict) or
+            set(execution) != {"argv", "env", "path"} or
+            execution.get("path") not in requirements["ramfs_paths"] or
+            not isinstance(execution.get("argv"), list) or
+            not execution["argv"] or
+            not all(isinstance(item, str) and item and "\0" not in item
+                    for item in execution["argv"]) or
+            not isinstance(execution.get("env"), list) or
+            not all(isinstance(item, str) and "=" in item and
+                    item.split("=", 1)[0] and "\0" not in item
+                    for item in execution["env"])):
+        fail("successor workload exec vector differs")
+    target_immutable_ramfs.canonical_ramfs_path(execution["path"])
+    return {
+        "id": workload_id, "exec": execution, "oracle": workload["oracle"],
+        "requirements": requirements, "runtime_proof": False,
+        "fixture_sha256": source_component.sha256_file(path),
     }
+
+
+def successor_launch_vector(workload: Mapping[str, Any],
+                            virtual_address: int) \
+        -> tuple[bytes, dict[str, Any]]:
+    execution = workload.get("exec")
+    if (not isinstance(execution, Mapping) or virtual_address < 0 or
+            virtual_address >= 1 << 64):
+        fail("successor workload launch vector input differs")
+    raw = bytearray()
+    offsets: dict[str, int] = {}
+
+    def string(value: str) -> int:
+        previous = offsets.get(value)
+        if previous is not None:
+            return previous
+        encoded = value.encode("utf-8") + b"\0"
+        offset = len(raw)
+        raw.extend(encoded)
+        offsets[value] = offset
+        return offset
+
+    path_offset = string(execution["path"])
+    argv_offsets = [string(value) for value in execution["argv"]]
+    env_offsets = [string(value) for value in execution["env"]]
+    raw.extend(b"\0" * (-len(raw) & 7))
+    argv_offset = len(raw)
+    for offset in argv_offsets:
+        raw.extend(struct.pack("<Q", virtual_address + offset))
+    raw.extend(b"\0" * 8)
+    envp_offset = len(raw)
+    for offset in env_offsets:
+        raw.extend(struct.pack("<Q", virtual_address + offset))
+    raw.extend(b"\0" * 8)
+    payload = bytes(raw)
+    lineage = {
+        "id": workload["id"], "fixture_sha256": workload["fixture_sha256"],
+        "runtime_proof": False, "path": execution["path"],
+        "argv": execution["argv"], "env": execution["env"],
+        "path_address": virtual_address + path_offset,
+        "argv_address": virtual_address + argv_offset,
+        "envp_address": virtual_address + envp_offset,
+        "bytes": len(payload), "sha256": source_component.sha256_bytes(payload),
+        "owner": "successor-workload-launch-state",
+        "donor_resource": False, "native_fallback": 0,
+    }
+    return payload, lineage
 
 
 def parse_dwarf_struct(output: str, name: str) -> dict[str, Any]:
@@ -1632,6 +1904,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     executor_dir = pathlib.Path(args.executor).resolve()
     kernel_out = pathlib.Path(args.kernel_out).resolve()
     busybox_path = pathlib.Path(args.busybox).resolve()
+    immutable_ramfs_arg = getattr(args, "immutable_ramfs", None)
+    workload_fixtures_arg = getattr(args, "workload_fixtures", None)
+    workload_id = getattr(args, "workload_id", None)
+    optional_workload_inputs = (
+        immutable_ramfs_arg, workload_fixtures_arg, workload_id)
+    if any(optional_workload_inputs) and not all(optional_workload_inputs):
+        fail("immutable ramfs workload inputs must be supplied together")
+    immutable_ramfs_dir = (pathlib.Path(immutable_ramfs_arg).resolve()
+                           if immutable_ramfs_arg else None)
+    workload_fixtures_path = (pathlib.Path(workload_fixtures_arg).resolve()
+                              if workload_fixtures_arg else None)
     output = pathlib.Path(args.output).resolve()
     virtual_base = int(args.virtual_base, 0)
     physical_base = int(args.physical_base, 0)
@@ -3294,8 +3577,36 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     write_unsigned(buffer, pcpu_base_input["virtual_offset"],
                    virtual_base + pcpu_arena_offset, 8,
                    "successor pcpu canonical base input")
-    successor_initramfs, busybox_lineage = successor_busybox_initramfs(
-        busybox_path)
+    if immutable_ramfs_dir is not None:
+        successor_initramfs, busybox_lineage = successor_immutable_initramfs(
+            immutable_ramfs_dir)
+        if (not busybox_path.is_file() or busybox_path.is_symlink() or
+                source_component.sha256_file(busybox_path) !=
+                busybox_lineage["source_sha256"]):
+            fail("immutable ramfs BusyBox identity differs from runtime input")
+        assert workload_fixtures_path is not None and workload_id is not None
+        successor_workload = successor_workload_fixture(
+            workload_fixtures_path, workload_id)
+        if not set(successor_workload["requirements"]["ramfs_paths"]).issubset(
+                busybox_lineage["ramfs_paths"]):
+            fail("successor workload requires absent immutable ramfs paths")
+    else:
+        successor_initramfs, busybox_lineage = successor_busybox_initramfs(
+            busybox_path)
+        successor_workload = {
+            "id": "legacy-busybox-echo",
+            "exec": {"path": "/bin/busybox",
+                     "argv": ["/bin/busybox", "echo", "EBPFOS"],
+                     "env": []},
+            "oracle": {"stdout": "EBPFOS\n", "exit_status": 0,
+                       "stderr": ""},
+            "requirements": {"busybox_applets": ["echo"],
+                             "busybox_shell_applet_resolution": "standalone",
+                             "ramfs_paths": ["/bin/busybox"]},
+            "runtime_proof": False,
+            "fixture_sha256": source_component.stable_id(
+                "legacy-successor-busybox-echo-fixture-v1"),
+        }
     initramfs_offset = append_segment(
         buffer, segments, "successor-initramfs", successor_initramfs, "r",
         "successor-initramfs-vfs-state")
@@ -3310,6 +3621,27 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     write_unsigned(buffer, initramfs_bytes["virtual_offset"],
                    len(successor_initramfs), 8,
                    "successor initramfs canonical size input")
+    launch_offset = align_up(len(buffer), PAGE_BYTES)
+    launch_raw, launch_lineage = successor_launch_vector(
+        successor_workload, virtual_base + launch_offset)
+    actual_launch_offset = append_segment(
+        buffer, segments, "successor-workload-launch-vector", launch_raw, "r",
+        "successor-workload-launch-state")
+    if actual_launch_offset != launch_offset:
+        fail("successor workload launch segment placement differs")
+    for symbol_name, address, description in (
+            (LAUNCH_PATH_SYMBOL, launch_lineage["path_address"],
+             "successor workload path input"),
+            (LAUNCH_ARGV_SYMBOL, launch_lineage["argv_address"],
+             "successor workload argv input"),
+            (LAUNCH_ENVP_SYMBOL, launch_lineage["envp_address"],
+             "successor workload envp input")):
+        symbol = runtime_symbol(symbol_name, 8)
+        if (symbol["implementation"] != "canonical-bpf" or
+                symbol.get("donor_resource") is not False):
+            fail("successor workload launch input is not canonical state")
+        write_unsigned(buffer, symbol["virtual_offset"], address, 8,
+                       description)
 
     # Materialize the alloc_large_system_hash() results consumed by the
     # compiled dcache, inode, and mount implementations.  These are ordinary
@@ -5002,6 +5334,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "successor_initramfs_physical": physical_base + initramfs_offset,
             "successor_initramfs_bytes": len(successor_initramfs),
             "successor_busybox": busybox_lineage,
+            "successor_workload": launch_lineage,
             "component_probe": virtual_base + executor_names[
                 COMPONENT_PROBE_SYMBOL],
             "component_executor": virtual_base + executor_names[
@@ -5434,6 +5767,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     executor["inputs"]["max_call_depth"],
                 "free_page_bytes": args.free_page_bytes,
                 "busybox_sha256": busybox_lineage["source_sha256"],
+                "successor_initramfs_lineage": busybox_lineage,
+                "successor_workload_lineage": launch_lineage,
                 "vfs_hash_state": vfs_hash_state,
                 "list_lru_state": list_lru_state,
                 "sparsemem_state": sparsemem_state,
@@ -5502,6 +5837,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     (APP_STATE_BYTES - APP_STATE_HEADER_BYTES) //
                     APP_PAGE_RECORD_BYTES,
                 "successor_initramfs_bytes": len(successor_initramfs),
+                "successor_workload_launch_bytes": len(launch_raw),
                 "successor_busybox_load_segments":
                     len(busybox_lineage["load_segments"]),
                 "publication_state_pages":
@@ -5579,6 +5915,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "successor_application_page_arena_instantiated": True,
             "successor_initramfs_instantiated": True,
             "successor_busybox_static_elf_instantiated": True,
+            "successor_workload_launch_vector_materialized": True,
             "successor_root_publication_state_instantiated": True,
             "successor_replacement_transaction_state_instantiated": True,
             "successor_different_digest_replacement_materialized": True,
@@ -5616,6 +5953,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--executor", required=True)
     parser.add_argument("--kernel-out", required=True)
     parser.add_argument("--busybox", required=True)
+    parser.add_argument("--immutable-ramfs")
+    parser.add_argument("--workload-fixtures")
+    parser.add_argument("--workload-id")
     parser.add_argument("--output", required=True)
     parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
     parser.add_argument("--virtual-base", default="0xffffffff90000000")

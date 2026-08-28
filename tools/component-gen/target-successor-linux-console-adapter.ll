@@ -50,19 +50,11 @@ declare void @sched_init()
 @__ebpfos_successor_rootfs_name = private constant [7 x i8]
     c"rootfs\00", align 1
 
-@__ebpfos_successor_busybox_path = private constant [13 x i8]
-    c"/bin/busybox\00", align 1
-@__ebpfos_successor_busybox_echo = private constant [5 x i8]
-    c"echo\00", align 1
-@__ebpfos_successor_busybox_word = private constant [7 x i8]
-    c"EBPFOS\00", align 1
-@__ebpfos_successor_busybox_argv = private global [4 x ptr] [
-    ptr @__ebpfos_successor_busybox_path,
-    ptr @__ebpfos_successor_busybox_echo,
-    ptr @__ebpfos_successor_busybox_word,
-    ptr null
-], section ".data.ebpfos.exec-adapter", align 8
-@__ebpfos_successor_busybox_envp = private global [1 x ptr] [ptr null],
+@__ebpfos_successor_launch_path = global ptr null,
+    section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_launch_argv = global ptr null,
+    section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_launch_envp = global ptr null,
     section ".data.ebpfos.exec-adapter", align 8
 
 ; Instantiate the successor root through the compiled rootfs mount and
@@ -158,10 +150,20 @@ finish_unpack:
   br i1 %elf_init_failed, label %elf_init_error, label %launch
 
 launch:
+  %launch_path = load ptr, ptr @__ebpfos_successor_launch_path, align 8
+  %launch_argv = load ptr, ptr @__ebpfos_successor_launch_argv, align 8
+  %launch_envp = load ptr, ptr @__ebpfos_successor_launch_envp, align 8
+  %launch_path_missing = icmp eq ptr %launch_path, null
+  %launch_argv_missing = icmp eq ptr %launch_argv, null
+  %launch_envp_missing = icmp eq ptr %launch_envp, null
+  %launch_vector_missing = or i1 %launch_path_missing, %launch_argv_missing
+  %launch_input_missing = or i1 %launch_vector_missing, %launch_envp_missing
+  br i1 %launch_input_missing, label %invalid, label %exec
+
+exec:
   %status = call i32 @kernel_execve(
-      ptr nonnull @__ebpfos_successor_busybox_path,
-      ptr nonnull @__ebpfos_successor_busybox_argv,
-      ptr nonnull @__ebpfos_successor_busybox_envp)
+      ptr nonnull %launch_path, ptr nonnull %launch_argv,
+      ptr nonnull %launch_envp)
   ret i32 %status
 
 mount_error:
