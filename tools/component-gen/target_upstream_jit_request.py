@@ -1179,6 +1179,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 return False
         return True
 
+    def nearest_register_write_in_body(
+            body: bytes, start: int, minimum: int,
+            register: int) -> tuple[int, tuple[int, int, int, int]] | None:
+        for index in range(start, minimum - 1, -1):
+            instruction = struct.unpack_from("<BBhi", body, index * 8)
+            instruction_class = instruction[0] & 0x07
+            if ((instruction[0] in (BPF_CALL, 0x8d) and register <= 5) or
+                    (instruction_class in (0, 1, 4, 7) and
+                     instruction[1] & 15 == register)):
+                return index, instruction
+        return None
+
     def pointer_copy_is_integerized(body: bytes, initial: int,
                                     register: int) -> bool:
         count = len(body) // 8
@@ -1505,6 +1517,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             state_reload = None
             copied_state_reload = False
             normalized_state_reload = False
+            interleaved_state_reload = False
             if (previous[0] in (BPF_LDX_W, BPF_LDX_DW) and
                     previous[1] & 15 == condition):
                 state_reload = backedge - 1
@@ -1554,6 +1567,28 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                             state_reload = index
                             normalized_state_reload = True
                         break
+            if state_reload is None and not register_condition:
+                mask_write = nearest_register_write_in_body(
+                    body, backedge - 1, loop_start, condition)
+                if (mask_write is not None and
+                        mask_write[0] < backedge - 1 and
+                        mask_write[1][0] == BPF_AND64_IMM):
+                    copy_write = nearest_register_write_in_body(
+                        body, mask_write[0] - 1, loop_start, condition)
+                    if copy_write is not None:
+                        source = copy_write[1][1] >> 4
+                        if (copy_write[1] ==
+                                (BPF_MOV64_REG,
+                                 condition | source << 4, 0, 0) and
+                                source != condition):
+                            reload_write = nearest_register_write_in_body(
+                                body, copy_write[0] - 1,
+                                loop_start, source)
+                            if (reload_write is not None and
+                                    reload_write[1][0] in
+                                    (BPF_LDX_W, BPF_LDX_DW)):
+                                state_reload = reload_write[0]
+                                interleaved_state_reload = True
             if (not 0 <= loop_start < backedge or
                     state_reload is None or
                     not any(body[index * 8] == BPF_CALL
@@ -1580,13 +1615,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             if register_condition and companion is not None:
                 continue
+            if interleaved_state_reload and companion is not None:
+                continue
             candidates.append((backedge, condition, companion, offset,
                                state_reload, copied_state_reload,
-                               register_condition, normalized_state_reload))
+                               register_condition, normalized_state_reload,
+                               interleaved_state_reload))
         accepted: set[int] = set()
         for (backedge, condition, companion, inner_offset, state_reload,
              copied_state_reload, register_condition,
-             normalized_state_reload) in candidates:
+             normalized_state_reload, interleaved_state_reload) in candidates:
             if companion is not None and not copied_state_reload:
                 frame_counter = (state_reload == backedge - 1 and
                                  body[state_reload * 8 + 1] >> 4 == 10)
@@ -1719,6 +1757,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     if register_condition else
                     "single-normalized-conditional-retry"
                     if normalized_state_reload else
+                    "single-interleaved-conditional-retry"
+                    if interleaved_state_reload else
                     "single-conditional-retry"),
                 "publication_requires_identity_bound_native_retry_restoration":
                     True,
