@@ -1504,6 +1504,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             condition = registers & 15
             state_reload = None
             copied_state_reload = False
+            normalized_state_reload = False
             if (previous[0] in (BPF_LDX_W, BPF_LDX_DW) and
                     previous[1] & 15 == condition):
                 state_reload = backedge - 1
@@ -1527,6 +1528,32 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                             reload[1] & 15 == source):
                         state_reload = backedge - 3
                         copied_state_reload = True
+            elif (backedge >= 4 and
+                  previous == (BPF_RSH64_IMM, condition, 0, 32)):
+                shift = struct.unpack_from(
+                    "<BBhi", body, (backedge - 2) * 8)
+                copy = struct.unpack_from(
+                    "<BBhi", body, (backedge - 3) * 8)
+                source = copy[1] >> 4
+                if (shift == (BPF_LSH64_IMM, condition, 0, 32) and
+                        copy == (BPF_MOV64_REG,
+                                 condition | source << 4, 0, 0) and
+                        source != condition):
+                    for index in range(backedge - 4, loop_start - 1, -1):
+                        current = struct.unpack_from(
+                            "<BBhi", body, index * 8)
+                        instruction_class = current[0] & 0x07
+                        writes_source = (
+                            (current[0] in (BPF_CALL, 0x8d) and source <= 5) or
+                            (instruction_class in (0, 1, 4, 7) and
+                             current[1] & 15 == source))
+                        if not writes_source:
+                            continue
+                        if (current[0] in (BPF_LDX_W, BPF_LDX_DW) and
+                                current[1] & 15 == source):
+                            state_reload = index
+                            normalized_state_reload = True
+                        break
             if (not 0 <= loop_start < backedge or
                     state_reload is None or
                     not any(body[index * 8] == BPF_CALL
@@ -1555,10 +1582,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             candidates.append((backedge, condition, companion, offset,
                                state_reload, copied_state_reload,
-                               register_condition))
+                               register_condition, normalized_state_reload))
         accepted: set[int] = set()
         for (backedge, condition, companion, inner_offset, state_reload,
-             copied_state_reload, register_condition) in candidates:
+             copied_state_reload, register_condition,
+             normalized_state_reload) in candidates:
             if companion is not None and not copied_state_reload:
                 frame_counter = (state_reload == backedge - 1 and
                                  body[state_reload * 8 + 1] >> 4 == 10)
@@ -1689,6 +1717,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "verifier_projection": (
                     "single-register-conditional-retry"
                     if register_condition else
+                    "single-normalized-conditional-retry"
+                    if normalized_state_reload else
                     "single-conditional-retry"),
                 "publication_requires_identity_bound_native_retry_restoration":
                     True,
