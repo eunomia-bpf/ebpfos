@@ -32,6 +32,7 @@ BPF_LDX_DW = 0x79
 BPF_LSH64_IMM = 0x67
 BPF_RSH64_IMM = 0x77
 BPF_MUL64_REG = 0x2f
+BPF_OR64_REG = 0x4f
 BPF_MOV64_IMM = 0xb7
 BPF_MOV64_REG = 0xbf
 BPF_AND64_IMM = 0x57
@@ -1251,6 +1252,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     pointer_copy_scalarization_candidates = []
     pointer_alignment_mask_candidates = []
     pointer_tag_mask_candidates = []
+    pointer_tag_merge_candidates = []
     loads_by_owner: dict[str, list[Mapping[str, Any]]] = \
         collections.defaultdict(list)
     for candidate in pointer_load_candidates:
@@ -1309,6 +1311,60 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "pointer_copy_place": place - 8,
                 "destination_register": destination,
                 "alignment": alignment,
+                "original_instruction": bytes(body[index * 8:
+                                                   index * 8 + 8]),
+            })
+        for index in range(4, owner["bytes"] // 8):
+            place = start + index * 8
+            pointer_copy, dereference_copy, load, mask, merge = [
+                struct.unpack_from("<BBhi", body, current * 8)
+                for current in range(index - 4, index + 1)]
+            pointer = pointer_copy[1] & 15
+            base = pointer_copy[1] >> 4
+            dereference = dereference_copy[1] & 15
+            tag = load[1] & 15
+            typed_pointer_loads = {
+                (candidate["place"],
+                 candidate["destination_register"],
+                 candidate["source_register"])
+                for candidate in loads_by_owner[owner["id"]]}
+            pointer_place = place - 32
+            dereference_place = place - 24
+            projected_pointer_pair = (
+                pointer_copy ==
+                (BPF_MOV64_REG, pointer | base << 4, 0, 0) and
+                dereference_copy ==
+                (BPF_MOV64_REG, dereference | base << 4, 0, 0))
+            typed_pointer_pair = (
+                pointer_copy[0] == BPF_LDX_DW and
+                pointer_copy[1] == pointer | base << 4 and
+                pointer_copy[3] == 0 and
+                dereference_copy[0] == BPF_LDX_DW and
+                dereference_copy[1] == dereference | base << 4 and
+                dereference_copy[3] == 0 and
+                (pointer_place, pointer, base) in typed_pointer_loads and
+                (dereference_place, dereference, base) in typed_pointer_loads)
+            if (not projected_pointer_pair and not typed_pointer_pair or
+                    load[0] != BPF_LDX_DW or
+                    load[1] != tag | dereference << 4 or
+                    load[2] & 7 or load[3] or
+                    mask[0] != BPF_AND64_IMM or
+                    mask[1] & 15 != tag or mask[2] or
+                    not 0 < mask[3] < 8 or
+                    merge != (BPF_OR64_REG, tag | pointer << 4, 0, 0) or
+                    len({pointer, base, dereference, tag}) != 4):
+                continue
+            pointer_tag_merge_candidates.append({
+                "place": place,
+                "owner_component_identity": owner["id"],
+                "pointer_copy_place": place - 32,
+                "pointer_load_place": place - 16,
+                "destination_register": tag,
+                "pointer_register": pointer,
+                "alignment": 8,
+                "mask": mask[3],
+                "original_sequence": bytes(body[(index - 4) * 8:
+                                                (index + 1) * 8]),
                 "original_instruction": bytes(body[index * 8:
                                                    index * 8 + 8]),
             })
@@ -2252,6 +2308,42 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
+    pointer_tag_merges = []
+    for candidate in pointer_tag_merge_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        output_place = (body_offsets[owner["id"]] + candidate["place"] -
+                        owner["arena_offset"])
+        original = candidate["original_instruction"]
+        if program[output_place:output_place + 8] != original:
+            fail("pointer tag merge changed before verifier projection")
+        destination = candidate["destination_register"]
+        pointer = candidate["pointer_register"]
+        specialized = bytes([BPF_MOV64_REG,
+                             destination | pointer << 4,
+                             0, 0, 0, 0, 0, 0])
+        program[output_place:output_place + 8] = specialized
+        pointer_tag_merges.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-pointer-tag-merge-v1", owner["id"],
+                candidate["place"], candidate["original_sequence"],
+                specialized),
+            "component_identity": owner["id"],
+            "instruction": output_place // 8,
+            "pointer_copy_instruction": output_place // 8 - 4,
+            "pointer_load_instruction": output_place // 8 - 2,
+            "alignment": candidate["alignment"],
+            "mask": candidate["mask"],
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(
+                    candidate["original_sequence"]),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "verifier_projection": "aligned-pointer-tag-merge",
+            "publication_requires_identity_bound_native_pointer_tag_merge":
+                True,
+            "native_fallback": 0,
+        })
+
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
     metadata = {
@@ -2302,6 +2394,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             pointer_copy_scalarizations,
         "verifier_pointer_alignment_masks": pointer_alignment_masks,
         "verifier_pointer_tag_masks": pointer_tag_masks,
+        "verifier_pointer_tag_merges": pointer_tag_merges,
         "arenas": ([{"name": "successor-runtime-layout", "slot": 1,
                      "bytes": runtime_bytes}] +
                    ([{"name": "upstream-verifier-immutable-resource-view",
