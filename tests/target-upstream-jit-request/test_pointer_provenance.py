@@ -35,39 +35,44 @@ class PointerProvenanceTest(unittest.TestCase):
          "-o", str(plugin)],
         check=True,
     )
-      source = tmp_path / "origin.ll"
-      source.write_text(
+      c_source = tmp_path / "origin.c"
+      c_source.write_text(
         """
-        target datalayout = "e-m:e-p:64:64-i64:64-n32:64-S128"
-        @__object_cache = internal global ptr null
-        %struct.object = type { [152 x i8], ptr }
-        define i64 @target(ptr %slot) {
-        entry:
-          %field = getelementptr %struct.object, ptr %slot, i64 0, i32 1
-          %initial = load ptr, ptr %field, align 8
-          br label %loop
-        loop:
-          %current = phi ptr [ %initial, %entry ], [ %next, %latch ]
-          %base = getelementptr i8, ptr %current, i64 -152
-          %value = load i64, ptr %base, align 8
-          br label %latch
-        latch:
-          %next = load ptr, ptr %current, align 8
-          %done = icmp eq ptr %next, null
-          br i1 %done, label %exit, label %loop
-        exit:
-          ret i64 %value
+        struct node { struct node *next; };
+        struct dentry {
+          unsigned long flags;
+          char padding[144];
+          struct node sibling;
+        };
+        void *__dentry_cache;
+        __attribute__((section("program")))
+        unsigned long target(struct dentry *slot) {
+          struct node *current = slot->sibling.next;
+          unsigned long value = 0;
+          while (current) {
+            struct dentry *object =
+                (struct dentry *)((char *)current - 152);
+            value = object->flags;
+            struct node *next = current->next;
+            slot->sibling.next = next;
+            current = next;
+          }
+          return value;
         }
         """
     )
+      source = tmp_path / "origin.ll"
+      subprocess.run(
+          ["clang", "-target", "bpf", "-O1", "-g", "-S", "-emit-llvm",
+           str(c_source), "-o", str(source)], check=True)
       sidecar = tmp_path / "provenance.json"
       transformed = tmp_path / "transformed.ll"
       subprocess.run(
         [
             str(plugin),
             str(source),
-            "target",
-            "-152",
+            "/sys/kernel/btf/vmlinux",
+            "/usr/local/sbin/bpftool",
             str(transformed),
             str(sidecar),
         ],
@@ -75,7 +80,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v3")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v4")
       self.assertEqual(len(payload["records"]), 1)
       record = payload["records"][0]
       self.assertEqual(record["relation_kind"],
@@ -84,15 +89,21 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(record["projection_offset"], 152)
       self.assertEqual(record["verifier_object_span"], 160)
       self.assertEqual(record["comparison_predicate"], "eq-null")
-      self.assertEqual(record["allocator_cache_global"], "__object_cache")
-      self.assertEqual(record["object_type"], "struct.object")
+      self.assertEqual(record["allocator_cache_global"], "__dentry_cache")
+      self.assertEqual(record["object_type"], "struct.dentry")
       self.assertTrue(record["backedge_on_nonnull"])
       self.assertLess(record["initial_load_instruction_ordinal"],
                       record["progress_load_instruction_ordinal"])
       self.assertEqual(record["initial_cast"],
-                       "bpf-addr-space-cast-1-to-0")
+                       "bpf-rdonly-cast-btf")
       self.assertEqual(record["progress_cast"],
-                       "bpf-addr-space-cast-1-to-0")
+                       "bpf-rdonly-cast-btf")
+      self.assertEqual(record["emitted_access_offset"], 0)
+      self.assertEqual(record["progress_source_offset"], 152)
+      self.assertEqual(record["kfunc_symbol"], "bpf_rdonly_cast")
+      self.assertEqual(record["kfunc_call_count"], 2)
+      self.assertGreater(record["object_btf_id"], 0)
+      self.assertGreater(record["kfunc_btf_id"], 0)
       subprocess.run(
           ["opt", "-passes=verify", "-disable-output", str(transformed)],
           check=True)
@@ -102,27 +113,33 @@ class PointerProvenanceTest(unittest.TestCase):
            "-o", str(bpf_object)], check=True)
       text_section = tmp_path / "transformed.text"
       subprocess.run(
-          ["llvm-objcopy", f"--dump-section=.text={text_section}",
+          ["llvm-objcopy", f"--dump-section=program={text_section}",
            str(bpf_object)], check=True)
       code = text_section.read_bytes()
       instructions = [struct.unpack_from("<BBhi", code, offset)
                       for offset in range(0, len(code), 8)]
-      casts = [index for index, (opcode, _, offset, immediate)
-               in enumerate(instructions)
-               if opcode == 0xbf and offset == 1 and immediate == 1]
+      self.assertTrue(all(offset == 0 and immediate == 0
+                          for opcode, _, offset, immediate in instructions
+                          if opcode == 0xbf))
       pointer_loads = [index for index, (opcode, _, _, _)
                        in enumerate(instructions) if opcode == 0x79]
-      self.assertEqual(len(casts), 2)
+      calls = [index for index, (opcode, _, _, _)
+               in enumerate(instructions) if opcode == 0x85]
+      self.assertEqual(len(calls), 2)
       self.assertGreaterEqual(len(pointer_loads), 2)
-      progress_load = pointer_loads[-1]
-      progress_cast = casts[-1]
+      progress_loads = [index for index, (opcode, _, offset, _)
+                        in enumerate(instructions)
+                        if opcode == 0x79 and offset == 152]
+      self.assertEqual(len(progress_loads), 2)
+      progress_load = progress_loads[-1]
       termination = next(
-          index for index in range(progress_cast + 1, len(instructions))
-          if instructions[index][0] & 0x07 in (5, 6))
-      self.assertLess(progress_load, progress_cast)
-      self.assertLess(progress_cast, termination)
-      self.assertEqual(sum(1 for opcode, _, offset, _ in instructions
-                           if opcode == 0x79 and offset == 0), 1)
+          index for index in range(progress_load + 1, len(instructions))
+          if instructions[index][0] & 0x07 in (5, 6) and
+          instructions[index][0] != 0x85)
+      self.assertLess(progress_load, termination)
+      relocations = subprocess.check_output(
+          ["llvm-readelf", "-r", str(bpf_object)], text=True)
+      self.assertEqual(relocations.count("bpf_rdonly_cast"), 2)
 
 
 if __name__ == "__main__":

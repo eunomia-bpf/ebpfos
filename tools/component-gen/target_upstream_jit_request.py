@@ -20,7 +20,7 @@ import source_component
 import whole_image
 
 
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 MAGIC = b"EBPFJIT1"
 BPF_CALL = 0x85
 BPF_JA = 0x05
@@ -47,8 +47,9 @@ BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
 BPF_FUNC_KTIME_GET_NS = 5
 STT_FUNC = 2
-HEADER = struct.Struct("<8sIIIIQ8Q")
+HEADER = struct.Struct("<8sIIIIQ8QIIII4I")
 MAX_ARENAS = 8
+MAX_KFUNC_RELOCATIONS = 4
 VERIFIER_IMMUTABLE_RESOURCE_BYTES = 4096
 
 
@@ -172,22 +173,24 @@ def load_pointer_provenance(
     payload = json.loads(path.read_text())
     if set(payload) != {"artifact_kind", "module", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v3":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v4":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
-    if not isinstance(payload["records"], list):
+    if not isinstance(payload["records"], list) or len(payload["records"]) != 1:
         fail("pointer provenance records are invalid")
     required = {
         "allocator_cache_global", "backedge_instruction_ordinal",
         "backedge_on_nonnull",
         "canonical_access_offset", "comparison_instruction_ordinal",
-        "comparison_predicate", "debug_column", "debug_line", "function",
+        "comparison_predicate", "debug_column", "debug_line",
+        "emitted_access_offset", "function",
         "identity", "initial_cast", "initial_load_instruction_ordinal",
-        "instruction_ordinal", "object_type", "origin_kind",
+        "instruction_ordinal", "kfunc_btf_id", "kfunc_call_count",
+        "kfunc_symbol", "object_btf_id", "object_type", "origin_kind",
         "progress_cast", "progress_load_instruction_ordinal",
-        "progress_load_rank_after_initial", "projection_offset",
-        "relation_kind", "verifier_object_span",
+        "progress_source_offset", "projection_offset", "relation_kind",
+        "representation", "verifier_object_span",
     }
     for record in payload["records"]:
         if not isinstance(record, dict) or set(record) != required:
@@ -210,9 +213,17 @@ def load_pointer_provenance(
         if (record["relation_kind"] != "null-terminated-pointer-chain" or
                 record["comparison_predicate"] != "eq-null" or
                 record["backedge_on_nonnull"] is not True or
-                record["initial_cast"] != "bpf-addr-space-cast-1-to-0" or
-                record["progress_cast"] != "bpf-addr-space-cast-1-to-0" or
-                record["progress_load_rank_after_initial"] != 1 or
+                record["initial_cast"] != "bpf-rdonly-cast-btf" or
+                record["progress_cast"] != "bpf-rdonly-cast-btf" or
+                record["emitted_access_offset"] != 0 or
+                record["progress_source_offset"] !=
+                record["projection_offset"] or
+                record["representation"] !=
+                "embedded-node-to-object-base" or
+                record["kfunc_symbol"] != "bpf_rdonly_cast" or
+                record["kfunc_call_count"] != 2 or
+                any(not isinstance(record[name], int) or record[name] <= 0
+                    for name in ("kfunc_btf_id", "object_btf_id")) or
                 record["verifier_object_span"] !=
                 record["projection_offset"] + 8):
             fail("pointer provenance progress relation is invalid")
@@ -642,6 +653,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         struct.pack_into("<i", program, output_place + 4, displacement)
 
     calls = []
+    kfunc_calls = []
     for owner in selected:
         output_start = body_offsets[owner["id"]]
         for source_place in range(owner["arena_offset"],
@@ -878,7 +890,33 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             provider = (selected_by_id.get(relocation.get("provider_id")) or
                         call_provider(relocation))
             portal = portal_by_relocation.get(relocation.get("id"))
-            if kind == "R_BPF_64_32" and provider is not None:
+            if (kind == "R_BPF_64_32" and
+                    relocation.get("provenance") ==
+                    "llvm-btf-kfunc-provenance"):
+                records = pointer_provenance.get("records", [])
+                record = records[0] if len(records) == 1 else None
+                if (not isinstance(record, Mapping) or
+                        relocation.get("symbol") != record.get("kfunc_symbol") or
+                        relocation.get("kfunc_btf_id") !=
+                        record.get("kfunc_btf_id") or
+                        relocation.get("object_btf_id") !=
+                        record.get("object_btf_id") or
+                        program[output_place] != BPF_CALL or
+                        program[output_place + 1] >> 4 != BPF_PSEUDO_CALL or
+                        program[output_place + 2:output_place + 4] != b"\0\0" or
+                        struct.unpack_from("<i", program,
+                                           output_place + 4)[0] != -1):
+                    fail("LLVM BTF kfunc relocation is not canonical")
+                kfunc_calls.append({
+                    "instruction": output_place // 8,
+                    "relocation_id": relocation["id"],
+                    "identity": record["identity"],
+                    "symbol": record["kfunc_symbol"],
+                    "kfunc_btf_id": record["kfunc_btf_id"],
+                    "object_btf_id": record["object_btf_id"],
+                    "native_fallback": 0,
+                })
+            elif kind == "R_BPF_64_32" and provider is not None:
                 program[output_place] = BPF_CALL
                 pointer_loader = pointer_load_provider(provider)
                 if pointer_loader is not None:
@@ -2441,6 +2479,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_pointer_projection_accesses":
             pointer_projection_accesses,
         "compiler_call_relocations": calls,
+        "upstream_kfunc_relocations": kfunc_calls,
         "address_relocations": addresses,
         "frozen_runtime_pointer_relocations": frozen_pointers,
         "frozen_runtime_pointer_loads": frozen_pointer_loads,
@@ -2638,9 +2677,27 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
+    kfunc_relocations = metadata["upstream_kfunc_relocations"]
+    provenance_record = pointer_provenance["records"][0]
+    if (len(kfunc_relocations) != provenance_record["kfunc_call_count"] or
+            len(kfunc_relocations) > MAX_KFUNC_RELOCATIONS or
+            any(value["kfunc_btf_id"] !=
+                provenance_record["kfunc_btf_id"] or
+                value["object_btf_id"] !=
+                provenance_record["object_btf_id"]
+                for value in kfunc_relocations)):
+        fail("upstream kfunc relocation closure is incomplete")
+    kfunc_instruction_indices = [
+        value["instruction"] for value in kfunc_relocations]
+    kfunc_instruction_indices.extend(
+        [0] * (MAX_KFUNC_RELOCATIONS - len(kfunc_instruction_indices)))
     header = HEADER.pack(MAGIC, FORMAT_VERSION, HEADER.size,
                          len(program) // 8, len(metadata["arenas"]),
-                         HEADER.size, *arena_sizes)
+                         HEADER.size, *arena_sizes,
+                         len(kfunc_relocations),
+                         provenance_record["kfunc_btf_id"],
+                         provenance_record["object_btf_id"], 0,
+                         *kfunc_instruction_indices)
     request = header + program
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-upstream-jit-request-", dir=output.parent))
@@ -2648,7 +2705,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (stage / "upstream-jit-request.bin").write_bytes(request)
         (stage / "program.bpf.bin").write_bytes(program)
         request_identity = source_component.stable_id(
-            "upstream-linux-bpf-verifier-x86-jit-request-v1",
+            "upstream-linux-bpf-verifier-x86-jit-request-v2",
             source_component.sha256_bytes(program), metadata["root_component_identity"],
             *(metadata["component_identities"]))
         manifest = {

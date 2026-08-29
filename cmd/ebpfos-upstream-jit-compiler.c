@@ -20,9 +20,10 @@
 #error "pinned Linux x86 JIT source identity is required"
 #endif
 
-#define REQUEST_VERSION 1U
+#define REQUEST_VERSION 2U
 #define ARTIFACT_VERSION 1U
 #define MAX_ARENAS 8U
+#define MAX_KFUNC_RELOCATIONS 4U
 #define LOG_BYTES (4U * 1024U * 1024U)
 #define ARTIFACT_F_DONOR_ASSISTED (1U << 0)
 
@@ -37,6 +38,11 @@ struct upstream_jit_request {
 	uint32_t arena_count;
 	uint64_t program_offset;
 	uint64_t arena_bytes[MAX_ARENAS];
+	uint32_t kfunc_relocation_count;
+	uint32_t kfunc_btf_id;
+	uint32_t object_btf_id;
+	uint32_t reserved;
+	uint32_t kfunc_instruction_indices[MAX_KFUNC_RELOCATIONS];
 };
 
 struct upstream_jit_artifact {
@@ -60,7 +66,7 @@ struct upstream_jit_artifact {
 	char x86_jit_source_sha256[65];
 };
 
-_Static_assert(sizeof(struct upstream_jit_request) == 96,
+_Static_assert(sizeof(struct upstream_jit_request) == 128,
 	       "upstream JIT request ABI drift");
 
 static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
@@ -187,11 +193,28 @@ int main(int argc, char **argv)
 	    request->header_bytes != sizeof(*request) ||
 	    request->program_offset != sizeof(*request) ||
 	    !request->instruction_count || request->arena_count > MAX_ARENAS ||
+	    !request->kfunc_relocation_count ||
+	    request->kfunc_relocation_count > MAX_KFUNC_RELOCATIONS ||
+	    !request->kfunc_btf_id || !request->object_btf_id || request->reserved ||
 	    request->program_offset +
 		(uint64_t)request->instruction_count * sizeof(*instructions) !=
 		(uint64_t)status.st_size)
 		return fail("request-abi", NULL);
 	instructions = (void *)((unsigned char *)input + request->program_offset);
+	for (index = 0; index < request->kfunc_relocation_count; index++) {
+		uint32_t instruction_index = request->kfunc_instruction_indices[index];
+		struct bpf_insn *instruction;
+
+		if (instruction_index >= request->instruction_count)
+			return fail("kfunc-relocation-index", NULL);
+		instruction = &instructions[instruction_index];
+		if (instruction->code != (BPF_JMP | BPF_CALL) ||
+		    instruction->src_reg != BPF_PSEUDO_CALL || instruction->off ||
+		    instruction->imm != -1)
+			return fail("kfunc-relocation-site", NULL);
+		instruction->src_reg = BPF_PSEUDO_KFUNC_CALL;
+		instruction->imm = request->kfunc_btf_id;
+	}
 	for (index = 0; index < request->arena_count; index++) {
 		if (!request->arena_bytes[index] || request->arena_bytes[index] > UINT32_MAX)
 			return fail("arena-size", NULL);
