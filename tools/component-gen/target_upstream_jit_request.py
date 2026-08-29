@@ -28,6 +28,7 @@ BPF_LDDW = 0x18
 BPF_EXIT = 0x95
 BPF_ADD64_IMM = 0x07
 BPF_ADD64_REG = 0x0f
+BPF_ADD32_IMM = 0x04
 BPF_LDX_W = 0x61
 BPF_LDX_DW = 0x79
 BPF_LSH64_IMM = 0x67
@@ -36,10 +37,12 @@ BPF_MUL64_REG = 0x2f
 BPF_OR64_REG = 0x4f
 BPF_MOV64_IMM = 0xb7
 BPF_MOV64_REG = 0xbf
+BPF_MOV32_IMM = 0xb4
 BPF_AND64_IMM = 0x57
 BPF_ST_MEM_W = 0x62
 BPF_ST_MEM_DW = 0x7a
 BPF_STX_DW = 0x7b
+BPF_STX_W = 0x63
 BPF_JEQ_IMM = 0x15
 BPF_JNE_IMM = 0x55
 BPF_JGE_REG = 0x3d
@@ -172,31 +175,48 @@ def load_pointer_provenance(
     payload = json.loads(path.read_text())
     if set(payload) != {"artifact_kind", "module", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v1":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v2":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
     if not isinstance(payload["records"], list):
         fail("pointer provenance records are invalid")
     required = {
-        "canonical_access_offset", "debug_column", "debug_line", "function",
-        "identity", "instruction_ordinal", "origin_argument", "origin_kind",
-        "projection_offset",
+        "allocator_cache_global", "backedge_instruction_ordinal",
+        "backedge_on_nonnull",
+        "canonical_access_offset", "comparison_instruction_ordinal",
+        "comparison_predicate", "debug_column", "debug_line", "function",
+        "identity", "initial_load_instruction_ordinal",
+        "instruction_ordinal", "object_type", "origin_kind",
+        "progress_load_instruction_ordinal",
+        "progress_load_rank_after_initial", "projection_offset",
+        "relation_kind", "verifier_object_span",
     }
     for record in payload["records"]:
         if not isinstance(record, dict) or set(record) != required:
             fail("pointer provenance record schema changed")
         if not isinstance(record["function"], str) or not record["function"]:
             fail("pointer provenance function is invalid")
-        if record["origin_kind"] not in {
-                "argument", "global", "instruction", "load"}:
+        if record["origin_kind"] != "phi":
             fail("pointer provenance origin is invalid")
+        if (not isinstance(record["allocator_cache_global"], str) or
+                not record["allocator_cache_global"].startswith("__") or
+                not isinstance(record["object_type"], str) or
+                not record["object_type"].startswith("struct.")):
+            fail("pointer provenance allocator identity is invalid")
         offsets = (
             record["canonical_access_offset"], record["projection_offset"])
         if any(not isinstance(value, int) for value in offsets):
             fail("pointer provenance displacement is invalid")
         if sum(offsets) != 0:
             fail("pointer provenance identity equation is invalid")
+        if (record["relation_kind"] != "null-terminated-pointer-chain" or
+                record["comparison_predicate"] != "eq-null" or
+                record["backedge_on_nonnull"] is not True or
+                record["progress_load_rank_after_initial"] != 1 or
+                record["verifier_object_span"] !=
+                record["projection_offset"] + 8):
+            fail("pointer provenance progress relation is invalid")
     payload["sidecar_sha256"] = (
         "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
     payload["llvm_sha256"] = (
@@ -226,15 +246,127 @@ def specialize_pointer_access_from_provenance(
         return None
     if candidate["projected_access_offset"] != 0:
         fail("pointer provenance projection did not reach object base")
-    specialized = bytearray(original)
-    struct.pack_into(
-        "<h", specialized, 2, candidate["projected_access_offset"])
     identity_pair = dict(matches[0])
     identity_pair.update({
         "sidecar_sha256": pointer_provenance["sidecar_sha256"],
         "llvm_sha256": pointer_provenance["llvm_sha256"],
     })
-    return bytes(specialized), identity_pair
+    return original, identity_pair
+
+
+def apply_pointer_progress_guards(
+        program: bytes, metadata: dict[str, Any],
+        relations: Sequence[Mapping[str, Any]],
+        ) -> tuple[bytes, dict[str, Any]]:
+    if not relations:
+        return program, metadata
+    count = len(program) // 8
+    insertions: dict[int, list[bytes]] = collections.defaultdict(list)
+    for relation in relations:
+        load = relation["initial_load_instruction"]
+        access = relation["access_instruction"]
+        destination = relation["destination_register"]
+        projection = relation["projection_offset"]
+        bound = relation["iteration_bound"]
+        if not (0 <= load < access < count and 0 < bound <= 0x7fffffff):
+            fail("pointer progress guard placement is invalid")
+        insertions[load].extend([
+            struct.pack("<BBhi", BPF_MOV32_IMM, 1, 0, bound),
+            struct.pack("<BBhi", BPF_STX_W, 10 | 1 << 4, -512, 0),
+        ])
+        insertions[load + 1].append(
+            struct.pack("<BBhi", BPF_ADD64_IMM, destination, 0, projection))
+        insertions[access].extend([
+            struct.pack("<BBhi", BPF_LDX_W, 1 | 10 << 4, -512, 0),
+            struct.pack("<BBhi", BPF_JNE_IMM, 1, 2, 0),
+            struct.pack("<BBhi", BPF_MOV64_IMM, 0, 0, 0),
+            struct.pack("<BBhi", BPF_EXIT, 0, 0, 0),
+            struct.pack("<BBhi", BPF_ADD32_IMM, 1, 0, -1),
+            struct.pack("<BBhi", BPF_STX_W, 10 | 1 << 4, -512, 0),
+        ])
+
+    target_map: list[int] = [0] * (count + 1)
+    instruction_map: list[int] = [0] * count
+    expanded = bytearray()
+    for index in range(count):
+        target_map[index] = len(expanded) // 8
+        for instruction in insertions.get(index, []):
+            expanded.extend(instruction)
+        instruction_map[index] = len(expanded) // 8
+        expanded.extend(program[index * 8:(index + 1) * 8])
+    target_map[count] = len(expanded) // 8
+
+    for old_index in range(count):
+        new_index = instruction_map[old_index]
+        offset = new_index * 8
+        opcode = expanded[offset]
+        registers = expanded[offset + 1]
+        if opcode == BPF_CALL and registers >> 4 == BPF_PSEUDO_CALL:
+            displacement = struct.unpack_from("<i", expanded, offset + 4)[0]
+            old_target = old_index + 1 + displacement
+            if not 0 <= old_target < count:
+                fail("pointer progress expansion found an escaping call")
+            struct.pack_into("<i", expanded, offset + 4,
+                             target_map[old_target] - new_index - 1)
+        elif ((opcode & 0x07) in (5, 6) and
+              opcode not in (BPF_CALL, BPF_EXIT)):
+            displacement = struct.unpack_from("<h", expanded, offset + 2)[0]
+            old_target = old_index + 1 + displacement
+            if not 0 <= old_target < count:
+                fail("pointer progress expansion found an escaping branch")
+            new_displacement = target_map[old_target] - new_index - 1
+            if not -0x8000 <= new_displacement <= 0x7fff:
+                fail("pointer progress expansion overflowed a branch")
+            struct.pack_into("<h", expanded, offset + 2, new_displacement)
+
+    instruction_fields = {
+        "aligned_pointer_copy_instruction", "backedge_instruction",
+        "companion_backedge_instruction", "conditional_backedge_instruction",
+        "counter_initialization_instruction", "instruction",
+        "pointer_copy_instruction", "pointer_load_instruction",
+        "source_pointer_load_instruction", "state_reload_instruction",
+    }
+
+    def remap(value: Any, key: str | None = None) -> Any:
+        if key in instruction_fields and isinstance(value, int):
+            return instruction_map[value]
+        if key == "call_instructions" and isinstance(value, list):
+            return [instruction_map[item] for item in value]
+        if key in {"entry_instruction", "body_instruction"} and \
+                isinstance(value, int):
+            return target_map[value]
+        if isinstance(value, dict):
+            return {item_key: remap(item, item_key)
+                    for item_key, item in value.items()}
+        if isinstance(value, list):
+            return [remap(item) for item in value]
+        return value
+
+    metadata = remap(metadata)
+    metadata["instructions"] = len(expanded) // 8
+    metadata["verifier_termination_instructions"] += len(relations)
+    metadata["verifier_pointer_progress_guards"] = [{
+        "identity": relation["identity"],
+        "component_identity": relation["component_identity"],
+        "initial_load_instruction":
+            instruction_map[relation["initial_load_instruction"]],
+        "base_adjustment_instruction":
+            target_map[relation["initial_load_instruction"] + 1],
+        "guard_instruction": target_map[relation["access_instruction"]],
+        "access_instruction":
+            instruction_map[relation["access_instruction"]],
+        "progress_load_instruction":
+            instruction_map[relation["progress_load_instruction"]],
+        "projection_offset": relation["projection_offset"],
+        "canonical_access_offset": relation["canonical_access_offset"],
+        "effective_access_offset": 0,
+        "counter_stack_offset": -512,
+        "iteration_bound": relation["iteration_bound"],
+        "allocator_cache_identity": relation["allocator_cache_identity"],
+        "source_relation": "llvm-null-terminated-pointer-chain-v1",
+        "native_fallback": 0,
+    } for relation in relations]
+    return bytes(expanded), metadata
 
 
 def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
@@ -246,6 +378,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  linker_instances: Sequence[Mapping[str, Any]],
                  runtime_symbols: Sequence[Mapping[str, Any]],
                  applied_relocations: Sequence[Mapping[str, Any]],
+                 cache_pools: Sequence[Mapping[str, Any]],
                  runtime_layout: Sequence[Mapping[str, Any]],
                  runtime_image: bytes, runtime_virtual_base: int,
                  pointer_symbol_ids: set[str],
@@ -2376,6 +2509,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         })
 
     pointer_projection_accesses = []
+    pointer_progress_relations = []
     for candidate in pointer_projection_access_candidates:
         owner = selected_by_id[candidate["owner_component_identity"]]
         output_place = (
@@ -2389,7 +2523,58 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if original != candidate["original_instruction"]:
             fail("typed pointer access changed before provenance projection")
         specialized, identity_pair = projection
-        program[output_place:output_place + 8] = specialized
+        if specialized != original:
+            fail("LLVM provenance changed the canonical pointer access")
+        owner_loads = loads_by_owner[owner["id"]]
+        initial_matches = [
+            index for index, value in enumerate(owner_loads)
+            if value["place"] == candidate["pointer_load_place"]]
+        rank = identity_pair["progress_load_rank_after_initial"]
+        if len(initial_matches) != 1 or rank != 1 or \
+                initial_matches[0] + rank >= len(owner_loads):
+            fail("LLVM pointer progress load cannot be joined exactly")
+        initial_load = owner_loads[initial_matches[0]]
+        progress_load = owner_loads[initial_matches[0] + rank]
+        body = code[owner["arena_offset"]:
+                    owner["arena_offset"] + owner["bytes"]]
+        for index in range(owner["bytes"] // 8):
+            opcode, registers, offset, _ = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            if (((opcode & 0x07) == 1 and registers >> 4 == 10) or
+                    ((opcode & 0x07) in (2, 3) and
+                     registers & 15 == 10)) and offset == -512:
+                fail("LLVM pointer progress guard stack identity is occupied")
+        load_output_place = (
+            body_offsets[owner["id"]] + candidate["pointer_load_place"] -
+            owner["arena_offset"])
+        progress_output_place = (
+            body_offsets[owner["id"]] + progress_load["place"] -
+            owner["arena_offset"])
+        cache_matches = [
+            value for value in cache_pools
+            if value.get("name") == identity_pair["allocator_cache_global"]
+            and value.get("donor_resource") is False
+            and value.get("native_fallback") == 0
+            and isinstance(value.get("capacity"), int)
+            and value["capacity"] > 0
+            and isinstance(value.get("object_bytes"), int)
+            and value["object_bytes"] >=
+                identity_pair["verifier_object_span"]]
+        if len(cache_matches) != 1:
+            fail("LLVM pointer progress allocator identity is ambiguous")
+        pointer_progress_relations.append({
+            "identity": identity_pair["identity"],
+            "component_identity": owner["id"],
+            "initial_load_instruction": load_output_place // 8,
+            "destination_register":
+                initial_load["destination_register"],
+            "access_instruction": output_place // 8,
+            "progress_load_instruction": progress_output_place // 8,
+            "projection_offset": candidate["projection_offset"],
+            "canonical_access_offset": candidate["canonical_access_offset"],
+            "iteration_bound": cache_matches[0]["capacity"],
+            "allocator_cache_identity": cache_matches[0]["id"],
+        })
         pointer_projection_accesses.append({
             "identity": "sha256:" + hashlib.sha256(
                 b"upstream-verifier-llvm-pointer-projection-v1\0" +
@@ -2404,6 +2589,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "projection_offset": candidate["projection_offset"],
             "canonical_access_offset": candidate["canonical_access_offset"],
             "projected_access_offset": candidate["projected_access_offset"],
+            "emitted_access_offset": candidate["canonical_access_offset"],
             "pointer_identity_pairs": [identity_pair],
             "original_canonical_bpf_sha256":
                 "sha256:" + hashlib.sha256(original).hexdigest(),
@@ -2611,7 +2797,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "bounded_immutable_resource_relocations":
             bounded_immutable_resources,
     }
-    return bytes(program), metadata
+    return apply_pointer_progress_guards(
+        bytes(program), metadata, pointer_progress_relations)
 
 
 def generate(args: argparse.Namespace) -> dict[str, Any]:
@@ -2673,6 +2860,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         runtime_dir, runtime_manifest, "runtime-segments.ndjson")
     runtime_symbols_path = authenticated_artifact(
         runtime_dir, runtime_manifest, "runtime-symbols.ndjson")
+    cache_pools_path = authenticated_artifact(
+        runtime_dir, runtime_manifest, "cache-pools.ndjson")
     applied_relocations_path = authenticated_artifact(
         runtime_dir, runtime_manifest, "applied-relocations.ndjson")
     percpu_instances_path = authenticated_artifact(
@@ -2772,7 +2961,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         load_ndjson(relocations_path), load_ndjson(portals_path),
         provider_semantics, pointer_load_providers,
         load_ndjson(sections_path), load_ndjson(linker_path),
-        load_ndjson(runtime_symbols_path), load_ndjson(applied_relocations_path), load_ndjson(runtime_layout_path),
+        load_ndjson(runtime_symbols_path), load_ndjson(applied_relocations_path),
+        load_ndjson(cache_pools_path), load_ndjson(runtime_layout_path),
         bytes(runtime_image), runtime_virtual_base,
         pointer_symbol_ids, pointer_function_names,
         ptrtoint_function_names,

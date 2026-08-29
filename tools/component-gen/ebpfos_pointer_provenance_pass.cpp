@@ -12,11 +12,13 @@ struct LLVMOpaqueMemoryBuffer;
 struct LLVMOpaqueModule;
 struct LLVMOpaqueValue;
 struct LLVMOpaqueBasicBlock;
+struct LLVMOpaqueUse;
 using LLVMContextRef = LLVMOpaqueContext *;
 using LLVMMemoryBufferRef = LLVMOpaqueMemoryBuffer *;
 using LLVMModuleRef = LLVMOpaqueModule *;
 using LLVMValueRef = LLVMOpaqueValue *;
 using LLVMBasicBlockRef = LLVMOpaqueBasicBlock *;
+using LLVMUseRef = LLVMOpaqueUse *;
 
 LLVMContextRef LLVMContextCreate(void);
 void LLVMContextDispose(LLVMContextRef);
@@ -40,8 +42,24 @@ LLVMValueRef LLVMGetOperand(LLVMValueRef, unsigned);
 LLVMValueRef LLVMIsAArgument(LLVMValueRef);
 LLVMValueRef LLVMIsAGlobalValue(LLVMValueRef);
 LLVMValueRef LLVMIsALoadInst(LLVMValueRef);
+LLVMValueRef LLVMIsAPHINode(LLVMValueRef);
+LLVMValueRef LLVMIsAICmpInst(LLVMValueRef);
+LLVMValueRef LLVMIsABranchInst(LLVMValueRef);
+LLVMUseRef LLVMGetFirstUse(LLVMValueRef);
+LLVMUseRef LLVMGetNextUse(LLVMUseRef);
+LLVMValueRef LLVMGetUser(LLVMUseRef);
+unsigned LLVMCountIncoming(LLVMValueRef);
+LLVMValueRef LLVMGetIncomingValue(LLVMValueRef, unsigned);
+LLVMBasicBlockRef LLVMGetIncomingBlock(LLVMValueRef, unsigned);
+LLVMBasicBlockRef LLVMGetInstructionParent(LLVMValueRef);
+LLVMValueRef LLVMGetBasicBlockTerminator(LLVMBasicBlockRef);
+unsigned LLVMGetNumSuccessors(LLVMValueRef);
+LLVMBasicBlockRef LLVMGetSuccessor(LLVMValueRef, unsigned);
+unsigned LLVMGetICmpPredicate(LLVMValueRef);
+int LLVMIsNull(LLVMValueRef);
 LLVMValueRef LLVMGetFirstParam(LLVMValueRef);
 LLVMValueRef LLVMGetNextParam(LLVMValueRef);
+LLVMValueRef LLVMGetNamedGlobal(LLVMModuleRef, const char *);
 unsigned LLVMGetDebugLocLine(LLVMValueRef);
 unsigned LLVMGetDebugLocColumn(LLVMValueRef);
 }
@@ -80,6 +98,27 @@ int64_t parse_displacement(const char *text) {
   if (!end || *end != '\0')
     fail("invalid provenance displacement");
   return static_cast<int64_t>(value);
+}
+
+unsigned instruction_ordinal(LLVMValueRef function, LLVMValueRef selected) {
+  unsigned ordinal = 0;
+  for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+       block = LLVMGetNextBasicBlock(block)) {
+    for (LLVMValueRef instruction = LLVMGetFirstInstruction(block); instruction;
+         instruction = LLVMGetNextInstruction(instruction)) {
+      ++ordinal;
+      if (instruction == selected)
+        return ordinal;
+    }
+  }
+  fail("LLVM provenance instruction is outside its function");
+}
+
+bool reaches_block(LLVMValueRef terminator, LLVMBasicBlockRef target) {
+  for (unsigned index = 0; index < LLVMGetNumSuccessors(terminator); ++index)
+    if (LLVMGetSuccessor(terminator, index) == target)
+      return true;
+  return false;
 }
 
 } // namespace
@@ -147,50 +186,129 @@ int main(int argc, char **argv) {
     fail("eBPFOS provenance relation must be unique");
 
   LLVMValueRef origin = LLVMGetOperand(selected, 0);
-  std::string origin_kind = "instruction";
-  int64_t argument_index = -1;
-  if (LLVMIsAArgument(origin)) {
-    origin_kind = "argument";
-    int64_t index = 0;
-    for (LLVMValueRef parameter = LLVMGetFirstParam(selected_function);
-         parameter; parameter = LLVMGetNextParam(parameter), ++index) {
-      if (parameter == origin) {
-        argument_index = index;
-        break;
+  if (!LLVMIsAPHINode(origin))
+    fail("eBPFOS pointer-chain access does not originate at a phi");
+  const LLVMBasicBlockRef header = LLVMGetInstructionParent(origin);
+  LLVMValueRef progress_load = nullptr;
+  LLVMValueRef initial_load = nullptr;
+  LLVMValueRef null_compare = nullptr;
+  LLVMValueRef backedge = nullptr;
+  unsigned progress_matches = 0;
+  for (unsigned index = 0; index < LLVMCountIncoming(origin); ++index) {
+    LLVMValueRef incoming = LLVMGetIncomingValue(origin, index);
+    if (!LLVMIsALoadInst(incoming))
+      continue;
+    if (LLVMGetOperand(incoming, 0) != origin) {
+      if (initial_load)
+        fail("eBPFOS pointer-chain initial identity is ambiguous");
+      initial_load = incoming;
+      continue;
+    }
+    const LLVMBasicBlockRef incoming_block = LLVMGetIncomingBlock(origin, index);
+    LLVMValueRef terminator = LLVMGetBasicBlockTerminator(incoming_block);
+    if (LLVMGetInstructionParent(incoming) != incoming_block || !terminator ||
+        !reaches_block(terminator, header))
+      continue;
+    LLVMValueRef comparison = nullptr;
+    for (LLVMUseRef use = LLVMGetFirstUse(incoming); use;
+         use = LLVMGetNextUse(use)) {
+      LLVMValueRef user = LLVMGetUser(use);
+      if (!LLVMIsAICmpInst(user) || LLVMGetICmpPredicate(user) != 32)
+        continue;
+      if (!LLVMIsNull(LLVMGetOperand(user, 0)) &&
+          !LLVMIsNull(LLVMGetOperand(user, 1)))
+        continue;
+      if (comparison)
+        fail("eBPFOS pointer-chain null comparison is ambiguous");
+      comparison = user;
+    }
+    if (!comparison)
+      continue;
+    LLVMValueRef branch = nullptr;
+    for (LLVMUseRef use = LLVMGetFirstUse(comparison); use;
+         use = LLVMGetNextUse(use)) {
+      LLVMValueRef user = LLVMGetUser(use);
+      if (LLVMIsABranchInst(user) && reaches_block(user, header)) {
+        if (branch)
+          fail("eBPFOS pointer-chain backedge is ambiguous");
+        branch = user;
       }
     }
-  } else if (LLVMIsAGlobalValue(origin)) {
-    origin_kind = "global";
-  } else if (LLVMIsALoadInst(origin)) {
-    origin_kind = "load";
+    if (!branch)
+      continue;
+    progress_load = incoming;
+    null_compare = comparison;
+    backedge = branch;
+    ++progress_matches;
   }
+  if (progress_matches != 1 || !initial_load)
+    fail("eBPFOS pointer-chain progress relation must be unique");
+  char *initial_pointer_text =
+      LLVMPrintValueToString(LLVMGetOperand(initial_load, 0));
+  const std::string initial_pointer_ir =
+      initial_pointer_text ? initial_pointer_text : "";
+  if (initial_pointer_text)
+    LLVMDisposeMessage(initial_pointer_text);
+  std::smatch object_match;
+  const std::regex object_pattern(
+      "getelementptr[^\\n]*%(struct\\.[A-Za-z0-9$._-]+)");
+  if (!std::regex_search(initial_pointer_ir, object_match, object_pattern))
+    fail("eBPFOS pointer-chain object type is unavailable");
+  const std::string object_type = object_match[1].str();
+  const std::string object_name = object_type.substr(std::string("struct.").size());
+  const std::string allocator_cache_global = "__" + object_name + "_cache";
+  if (!LLVMGetNamedGlobal(module, allocator_cache_global.c_str()))
+    fail("eBPFOS pointer-chain allocator cache identity is unavailable");
 
   size_t module_size = 0;
   const char *module_data = LLVMGetModuleIdentifier(module, &module_size);
   const std::string module_name(module_data ? module_data : "", module_size);
   const unsigned line = LLVMGetDebugLocLine(selected);
   const unsigned column = LLVMGetDebugLocColumn(selected);
-  const std::string identity = "llvm-gep:" + function_name + ":" +
+  const unsigned initial_ordinal =
+      instruction_ordinal(selected_function, initial_load);
+  const unsigned progress_ordinal =
+      instruction_ordinal(selected_function, progress_load);
+  const unsigned compare_ordinal =
+      instruction_ordinal(selected_function, null_compare);
+  const unsigned backedge_ordinal =
+      instruction_ordinal(selected_function, backedge);
+  const std::string identity = "llvm-pointer-chain:" + function_name + ":" +
                                std::to_string(selected_ordinal) + ":" +
-                               std::to_string(displacement);
+                               std::to_string(progress_ordinal);
 
   std::ofstream sidecar(output, std::ios::binary | std::ios::trunc);
   if (!sidecar)
     fail("cannot write provenance sidecar");
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v1\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v2\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"records\": [\n"
           << "    {\n"
+          << "      \"allocator_cache_global\": \""
+          << escape(allocator_cache_global) << "\",\n"
           << "      \"canonical_access_offset\": " << displacement << ",\n"
+          << "      \"backedge_instruction_ordinal\": " << backedge_ordinal
+          << ",\n"
+          << "      \"backedge_on_nonnull\": true,\n"
+          << "      \"comparison_instruction_ordinal\": " << compare_ordinal
+          << ",\n"
+          << "      \"comparison_predicate\": \"eq-null\",\n"
           << "      \"debug_column\": " << column << ",\n"
           << "      \"debug_line\": " << line << ",\n"
           << "      \"function\": \"" << escape(function_name) << "\",\n"
           << "      \"identity\": \"" << escape(identity) << "\",\n"
+          << "      \"initial_load_instruction_ordinal\": " << initial_ordinal
+          << ",\n"
           << "      \"instruction_ordinal\": " << selected_ordinal << ",\n"
-          << "      \"origin_argument\": " << argument_index << ",\n"
-          << "      \"origin_kind\": \"" << origin_kind << "\",\n"
-          << "      \"projection_offset\": " << -displacement << "\n"
+          << "      \"origin_kind\": \"phi\",\n"
+          << "      \"object_type\": \"" << escape(object_type) << "\",\n"
+          << "      \"progress_load_instruction_ordinal\": "
+          << progress_ordinal << ",\n"
+          << "      \"progress_load_rank_after_initial\": 1,\n"
+          << "      \"projection_offset\": " << -displacement << ",\n"
+          << "      \"relation_kind\": \"null-terminated-pointer-chain\",\n"
+          << "      \"verifier_object_span\": " << -displacement + 8 << "\n"
           << "    }\n"
           << "  ]\n"
           << "}\n";
