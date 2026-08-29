@@ -13,12 +13,16 @@ struct LLVMOpaqueModule;
 struct LLVMOpaqueValue;
 struct LLVMOpaqueBasicBlock;
 struct LLVMOpaqueUse;
+struct LLVMOpaqueBuilder;
+struct LLVMOpaqueType;
 using LLVMContextRef = LLVMOpaqueContext *;
 using LLVMMemoryBufferRef = LLVMOpaqueMemoryBuffer *;
 using LLVMModuleRef = LLVMOpaqueModule *;
 using LLVMValueRef = LLVMOpaqueValue *;
 using LLVMBasicBlockRef = LLVMOpaqueBasicBlock *;
 using LLVMUseRef = LLVMOpaqueUse *;
+using LLVMBuilderRef = LLVMOpaqueBuilder *;
+using LLVMTypeRef = LLVMOpaqueType *;
 
 LLVMContextRef LLVMContextCreate(void);
 void LLVMContextDispose(LLVMContextRef);
@@ -60,6 +64,17 @@ int LLVMIsNull(LLVMValueRef);
 LLVMValueRef LLVMGetFirstParam(LLVMValueRef);
 LLVMValueRef LLVMGetNextParam(LLVMValueRef);
 LLVMValueRef LLVMGetNamedGlobal(LLVMModuleRef, const char *);
+LLVMTypeRef LLVMTypeOf(LLVMValueRef);
+LLVMTypeRef LLVMFunctionType(LLVMTypeRef, LLVMTypeRef *, unsigned, int);
+LLVMValueRef LLVMGetInlineAsm(LLVMTypeRef, const char *, size_t, const char *,
+                              size_t, int, int, unsigned, int);
+LLVMBuilderRef LLVMCreateBuilderInContext(LLVMContextRef);
+void LLVMDisposeBuilder(LLVMBuilderRef);
+void LLVMPositionBuilderBefore(LLVMBuilderRef, LLVMValueRef);
+LLVMValueRef LLVMBuildCall2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
+                            LLVMValueRef *, unsigned, const char *);
+void LLVMSetOperand(LLVMValueRef, unsigned, LLVMValueRef);
+int LLVMPrintModuleToFile(LLVMModuleRef, const char *, char **);
 unsigned LLVMGetDebugLocLine(LLVMValueRef);
 unsigned LLVMGetDebugLocColumn(LLVMValueRef);
 }
@@ -121,15 +136,49 @@ bool reaches_block(LLVMValueRef terminator, LLVMBasicBlockRef target) {
   return false;
 }
 
+LLVMValueRef build_arena_pointer_cast(LLVMContextRef context,
+                                      LLVMValueRef loaded,
+                                      const char *result_name) {
+  static const std::string assembly =
+      ".byte 0xBF;"
+      ".ifc $0, r0;.byte 0x00;.endif;"
+      ".ifc $0, r1;.byte 0x11;.endif;"
+      ".ifc $0, r2;.byte 0x22;.endif;"
+      ".ifc $0, r3;.byte 0x33;.endif;"
+      ".ifc $0, r4;.byte 0x44;.endif;"
+      ".ifc $0, r5;.byte 0x55;.endif;"
+      ".ifc $0, r6;.byte 0x66;.endif;"
+      ".ifc $0, r7;.byte 0x77;.endif;"
+      ".ifc $0, r8;.byte 0x88;.endif;"
+      ".ifc $0, r9;.byte 0x99;.endif;"
+      ".short 1;.long 1";
+  static const std::string constraints = "=r,0";
+  LLVMTypeRef pointer_type = LLVMTypeOf(loaded);
+  LLVMTypeRef parameters[] = {pointer_type};
+  LLVMTypeRef function_type =
+      LLVMFunctionType(pointer_type, parameters, 1, 0);
+  LLVMValueRef inline_asm = LLVMGetInlineAsm(
+      function_type, assembly.data(), assembly.size(), constraints.data(),
+      constraints.size(), 1, 0, 0, 0);
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMPositionBuilderBefore(builder, LLVMGetNextInstruction(loaded));
+  LLVMValueRef arguments[] = {loaded};
+  LLVMValueRef cast = LLVMBuildCall2(builder, function_type, inline_asm,
+                                     arguments, 1, result_name);
+  LLVMDisposeBuilder(builder);
+  return cast;
+}
+
 } // namespace
 
 int main(int argc, char **argv) {
-  if (argc != 5)
-    fail("usage: provenance-pass INPUT FUNCTION DISPLACEMENT OUTPUT");
+  if (argc != 6)
+    fail("usage: provenance-pass INPUT FUNCTION DISPLACEMENT TRANSFORMED_IR SIDECAR");
   const std::string input = argv[1];
   const std::string function_name = argv[2];
   const int64_t displacement = parse_displacement(argv[3]);
-  const std::string output = argv[4];
+  const std::string transformed_output = argv[4];
+  const std::string sidecar_output = argv[5];
 
   LLVMContextRef context = LLVMContextCreate();
   LLVMMemoryBufferRef buffer = nullptr;
@@ -260,6 +309,33 @@ int main(int argc, char **argv) {
   if (!LLVMGetNamedGlobal(module, allocator_cache_global.c_str()))
     fail("eBPFOS pointer-chain allocator cache identity is unavailable");
 
+  LLVMValueRef initial_cast =
+      build_arena_pointer_cast(context, initial_load, "ebpfos.initial.arena");
+  LLVMValueRef progress_cast =
+      build_arena_pointer_cast(context, progress_load, "ebpfos.progress.arena");
+  unsigned replaced_initial = 0;
+  unsigned replaced_progress = 0;
+  for (unsigned index = 0; index < LLVMCountIncoming(origin); ++index) {
+    LLVMValueRef incoming = LLVMGetIncomingValue(origin, index);
+    if (incoming == initial_load) {
+      LLVMSetOperand(origin, index, initial_cast);
+      ++replaced_initial;
+    } else if (incoming == progress_load) {
+      LLVMSetOperand(origin, index, progress_cast);
+      ++replaced_progress;
+    }
+  }
+  if (replaced_initial != 1 || replaced_progress != 1)
+    fail("eBPFOS pointer-chain phi replacement is ambiguous");
+
+  if (LLVMPrintModuleToFile(module, transformed_output.c_str(), &message)) {
+    const std::string detail =
+        message ? message : "cannot write transformed LLVM IR";
+    if (message)
+      LLVMDisposeMessage(message);
+    fail(detail);
+  }
+
   size_t module_size = 0;
   const char *module_data = LLVMGetModuleIdentifier(module, &module_size);
   const std::string module_name(module_data ? module_data : "", module_size);
@@ -277,11 +353,11 @@ int main(int argc, char **argv) {
                                std::to_string(selected_ordinal) + ":" +
                                std::to_string(progress_ordinal);
 
-  std::ofstream sidecar(output, std::ios::binary | std::ios::trunc);
+  std::ofstream sidecar(sidecar_output, std::ios::binary | std::ios::trunc);
   if (!sidecar)
     fail("cannot write provenance sidecar");
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v2\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v3\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"records\": [\n"
           << "    {\n"
@@ -298,6 +374,7 @@ int main(int argc, char **argv) {
           << "      \"debug_line\": " << line << ",\n"
           << "      \"function\": \"" << escape(function_name) << "\",\n"
           << "      \"identity\": \"" << escape(identity) << "\",\n"
+          << "      \"initial_cast\": \"bpf-addr-space-cast-1-to-0\",\n"
           << "      \"initial_load_instruction_ordinal\": " << initial_ordinal
           << ",\n"
           << "      \"instruction_ordinal\": " << selected_ordinal << ",\n"
@@ -305,6 +382,7 @@ int main(int argc, char **argv) {
           << "      \"object_type\": \"" << escape(object_type) << "\",\n"
           << "      \"progress_load_instruction_ordinal\": "
           << progress_ordinal << ",\n"
+          << "      \"progress_cast\": \"bpf-addr-space-cast-1-to-0\",\n"
           << "      \"progress_load_rank_after_initial\": 1,\n"
           << "      \"projection_offset\": " << -displacement << ",\n"
           << "      \"relation_kind\": \"null-terminated-pointer-chain\",\n"
