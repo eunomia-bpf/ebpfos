@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import bisect
 import collections
 import json
@@ -166,6 +167,75 @@ def llvm_ptrtoint_functions(paths: Sequence[pathlib.Path]) -> set[str]:
                     current = None
     return names
 
+def load_pointer_provenance(
+        path: Path, llvm_path: Path) -> dict[str, Any]:
+    payload = json.loads(path.read_text())
+    if set(payload) != {"artifact_kind", "module", "records"}:
+        fail("pointer provenance sidecar schema changed")
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v1":
+        fail("pointer provenance sidecar kind changed")
+    if not isinstance(payload["module"], str):
+        fail("pointer provenance module identity is invalid")
+    if not isinstance(payload["records"], list):
+        fail("pointer provenance records are invalid")
+    required = {
+        "canonical_access_offset", "debug_column", "debug_line", "function",
+        "identity", "instruction_ordinal", "origin_argument", "origin_kind",
+        "projection_offset",
+    }
+    for record in payload["records"]:
+        if not isinstance(record, dict) or set(record) != required:
+            fail("pointer provenance record schema changed")
+        if not isinstance(record["function"], str) or not record["function"]:
+            fail("pointer provenance function is invalid")
+        if record["origin_kind"] not in {
+                "argument", "global", "instruction", "load"}:
+            fail("pointer provenance origin is invalid")
+        offsets = (
+            record["canonical_access_offset"], record["projection_offset"])
+        if any(not isinstance(value, int) for value in offsets):
+            fail("pointer provenance displacement is invalid")
+        if sum(offsets) != 0:
+            fail("pointer provenance identity equation is invalid")
+    payload["sidecar_sha256"] = (
+        "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
+    payload["llvm_sha256"] = (
+        "sha256:" + hashlib.sha256(llvm_path.read_bytes()).hexdigest())
+    return payload
+
+
+def specialize_pointer_access_from_provenance(
+        original: bytes, owner: Mapping[str, Any],
+        candidate: Mapping[str, Any],
+        pointer_provenance: Mapping[str, Any],
+        ) -> tuple[bytes, dict[str, Any]] | None:
+    matches = [
+        record for record in pointer_provenance["records"]
+        if record["function"] == owner["name"]
+        and record["canonical_access_offset"] ==
+            candidate["canonical_access_offset"]
+        and record["projection_offset"] == candidate["projection_offset"]
+    ]
+    if not matches:
+        return None
+    if len(matches) != 1:
+        fail("pointer provenance sidecar relation is ambiguous")
+    if owner.get("donor_resource", False) is not False:
+        return None
+    if owner.get("native_fallback", 0) != 0:
+        return None
+    if candidate["projected_access_offset"] != 0:
+        fail("pointer provenance projection did not reach object base")
+    specialized = bytearray(original)
+    struct.pack_into(
+        "<h", specialized, 2, candidate["projected_access_offset"])
+    identity_pair = dict(matches[0])
+    identity_pair.update({
+        "sidecar_sha256": pointer_provenance["sidecar_sha256"],
+        "llvm_sha256": pointer_provenance["llvm_sha256"],
+    })
+    return bytes(specialized), identity_pair
+
 
 def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  relocations: Sequence[Mapping[str, Any]],
@@ -174,11 +244,14 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  pointer_load_providers: Mapping[str, Mapping[str, Any]],
                  sections: Sequence[Mapping[str, Any]],
                  linker_instances: Sequence[Mapping[str, Any]],
+                 runtime_symbols: Sequence[Mapping[str, Any]],
+                 applied_relocations: Sequence[Mapping[str, Any]],
                  runtime_layout: Sequence[Mapping[str, Any]],
                  runtime_image: bytes, runtime_virtual_base: int,
                  pointer_symbol_ids: set[str],
                  pointer_function_names: set[str],
-                 ptrtoint_function_names: set[str], cpu: int,
+                 ptrtoint_function_names: set[str],
+                 pointer_provenance: Mapping[str, Any], cpu: int,
                  percpu_delta: int, root: str) -> tuple[
                      bytes, dict[str, Any]]:
     functions, by_identity = canonical_functions(symbols)
@@ -1249,6 +1322,97 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             pending.extend(successors)
         return False
 
+    applied_relocations_by_place: dict[int, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for relocation in applied_relocations:
+        if isinstance(relocation.get("place"), int):
+            applied_relocations_by_place[relocation["place"]].append(
+                relocation)
+
+    def pointer_identity_pairs(
+            candidate: Mapping[str, Any],
+            displacement: int) -> tuple[Mapping[str, Any], ...]:
+        source_base_arena_offset = candidate["source_base_arena_offset"]
+        pointer_slot_offset = source_base_arena_offset + displacement
+        matches = [
+            relocation
+            for relocation in applied_relocations_by_place.get(
+                runtime_virtual_base + pointer_slot_offset, [])
+            if (relocation.get("isa") == "bpf" and
+                relocation.get("type") == "R_BPF_64_ABS64" and
+                relocation.get("donor_resource", False) is False and
+                relocation.get("native_fallback", 0) == 0 and
+                isinstance(relocation.get("applied_value"), int) and
+                relocation["applied_value"] - runtime_virtual_base ==
+                source_base_arena_offset + displacement and
+                isinstance(relocation.get("id"), str))
+        ]
+        if len(matches) != 1:
+            return ()
+        return ({
+            "load_record_identity": source_component.stable_id(
+                "upstream-verifier-typed-pointer-load-v1",
+                candidate["owner_component_identity"],
+                candidate["place"],
+                candidate["original_instruction"].hex()),
+            "object_identity":
+                candidate["source_address_relocation_identity"],
+            "object_base_offset": source_base_arena_offset,
+            "object_base_target_offset": source_base_arena_offset,
+            "loaded_target_offset":
+                matches[0]["applied_value"] - runtime_virtual_base,
+            "displacement": displacement,
+            "recorded_displacement": displacement,
+            "pointer_slot_offset": pointer_slot_offset,
+            "relocation_identity": matches[0]["id"],
+        },)
+
+    pointer_projection_access_candidates = []
+    for candidate in pointer_load_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        start = owner["arena_offset"]
+        body = code[start:start + owner["bytes"]]
+        load_index = (candidate["place"] - start) // 8
+        load = struct.unpack_from("<BBhi", body, load_index * 8)
+        projection_offset = load[2]
+        register = candidate["destination_register"]
+        identity_pairs = ()
+        if projection_offset <= 0:
+            continue
+        for index in range(load_index + 1, owner["bytes"] // 8):
+            current = struct.unpack_from("<BBhi", body, index * 8)
+            instruction_class = current[0] & 0x07
+            memory_base = None
+            if instruction_class == 1:
+                memory_base = current[1] >> 4
+            elif instruction_class in (2, 3):
+                memory_base = current[1] & 15
+            adjusted_offset = projection_offset + current[2]
+            if (memory_base == register and current[2] < 0 and
+                    0 <= adjusted_offset <= 0x7fff and
+                    instruction_dominates_in_body(body, load_index, index) and
+                    register_survives_in_body(
+                        body, load_index, index, register)):
+                pointer_projection_access_candidates.append({
+                    "place": start + index * 8,
+                    "owner_component_identity": owner["id"],
+                    "pointer_load_place": candidate["place"],
+                    "projection_offset": projection_offset,
+                    "canonical_access_offset": current[2],
+                    "projected_access_offset": adjusted_offset,
+                    "original_pointer_load": candidate[
+                        "original_instruction"],
+                    "pointer_identity_pairs": identity_pairs,
+                    "original_instruction": bytes(
+                        body[index * 8:(index + 1) * 8]),
+                })
+            writes_register = (
+                (current[0] in (BPF_CALL, 0x8d) and register <= 5) or
+                (instruction_class in (0, 1, 4, 7) and
+                 current[1] & 15 == register))
+            if writes_register:
+                break
+
     pointer_copy_scalarization_candidates = []
     pointer_alignment_mask_candidates = []
     pointer_tag_mask_candidates = []
@@ -2211,6 +2375,47 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
+    pointer_projection_accesses = []
+    for candidate in pointer_projection_access_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        output_place = (
+            body_offsets[owner["id"]] + candidate["place"] -
+            owner["arena_offset"])
+        original = bytes(program[output_place:output_place + 8])
+        projection = specialize_pointer_access_from_provenance(
+            original, owner, candidate, pointer_provenance)
+        if projection is None:
+            continue
+        if original != candidate["original_instruction"]:
+            fail("typed pointer access changed before provenance projection")
+        specialized, identity_pair = projection
+        program[output_place:output_place + 8] = specialized
+        pointer_projection_accesses.append({
+            "identity": "sha256:" + hashlib.sha256(
+                b"upstream-verifier-llvm-pointer-projection-v1\0" +
+                owner["id"].encode() + b"\0" +
+                str(output_place // 8).encode() + b"\0" +
+                identity_pair["identity"].encode()).hexdigest(),
+            "component_identity": owner["id"],
+            "instruction": output_place // 8,
+            "pointer_load_instruction": (
+                body_offsets[owner["id"]] +
+                candidate["pointer_load_place"] - owner["arena_offset"]) // 8,
+            "projection_offset": candidate["projection_offset"],
+            "canonical_access_offset": candidate["canonical_access_offset"],
+            "projected_access_offset": candidate["projected_access_offset"],
+            "pointer_identity_pairs": [identity_pair],
+            "original_canonical_bpf_sha256":
+                "sha256:" + hashlib.sha256(original).hexdigest(),
+            "verifier_specialized_bpf_sha256":
+                "sha256:" + hashlib.sha256(specialized).hexdigest(),
+            "verifier_projection":
+                "llvm-prelowering-exact-pointer-provenance-v1",
+            "admission": "exact-llvm-origin-and-displacement",
+            "publication_requires_identity_bound_native_pointer_access": True,
+            "native_fallback": 0,
+        })
+
     pointer_copy_scalarizations = []
     for candidate in pointer_copy_scalarization_candidates:
         owner = selected_by_id[candidate["owner_component_identity"]]
@@ -2377,6 +2582,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "arena_offset": 0, "native_fallback": 0,
         } if pointer_result_entry is not None else None),
         "verifier_pointer_load_relocations": pointer_loads,
+        "verifier_pointer_projection_accesses":
+            pointer_projection_accesses,
         "compiler_call_relocations": calls,
         "address_relocations": addresses,
         "frozen_runtime_pointer_relocations": frozen_pointers,
@@ -2466,6 +2673,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         runtime_dir, runtime_manifest, "runtime-segments.ndjson")
     runtime_symbols_path = authenticated_artifact(
         runtime_dir, runtime_manifest, "runtime-symbols.ndjson")
+    applied_relocations_path = authenticated_artifact(
+        runtime_dir, runtime_manifest, "applied-relocations.ndjson")
     percpu_instances_path = authenticated_artifact(
         runtime_dir, runtime_manifest, "percpu-instances.ndjson")
     adapter_llvm_path = pathlib.Path(__file__).with_name(
@@ -2506,6 +2715,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (resolved_llvm_path, adapter_llvm_path))
     ptrtoint_function_names = llvm_ptrtoint_functions(
         (resolved_llvm_path, adapter_llvm_path))
+    pointer_provenance = load_pointer_provenance(
+        pathlib.Path(args.pointer_provenance), resolved_llvm_path)
     pointer_symbol_ids = {
         value["id"] for value in symbols
         if value.get("name") in pointer_names and
@@ -2561,10 +2772,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         load_ndjson(relocations_path), load_ndjson(portals_path),
         provider_semantics, pointer_load_providers,
         load_ndjson(sections_path), load_ndjson(linker_path),
-        load_ndjson(runtime_layout_path),
+        load_ndjson(runtime_symbols_path), load_ndjson(applied_relocations_path), load_ndjson(runtime_layout_path),
         bytes(runtime_image), runtime_virtual_base,
         pointer_symbol_ids, pointer_function_names,
         ptrtoint_function_names,
+        pointer_provenance,
         args.cpu, percpu["percpu_delta"], args.root)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
@@ -2656,6 +2868,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--runtime-image", required=True)
     parser.add_argument("--cpu", required=True, type=int)
     parser.add_argument("--root", required=True)
+    parser.add_argument("--pointer-provenance", required=True)
     parser.add_argument("--output", required=True)
     return parser.parse_args(argv)
 
