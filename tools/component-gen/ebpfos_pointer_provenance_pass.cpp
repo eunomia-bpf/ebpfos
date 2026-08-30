@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cstdint>
 #include <cstdlib>
 #include <fstream>
@@ -78,10 +79,18 @@ LLVMValueRef LLVMConstInt(LLVMTypeRef, unsigned long long, int);
 LLVMBuilderRef LLVMCreateBuilderInContext(LLVMContextRef);
 void LLVMDisposeBuilder(LLVMBuilderRef);
 void LLVMPositionBuilderBefore(LLVMBuilderRef, LLVMValueRef);
+void LLVMPositionBuilderAtEnd(LLVMBuilderRef, LLVMBasicBlockRef);
+LLVMBasicBlockRef LLVMAppendBasicBlockInContext(LLVMContextRef, LLVMValueRef,
+                                                const char *);
 LLVMValueRef LLVMBuildGEP2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
                            LLVMValueRef *, unsigned, const char *);
 LLVMValueRef LLVMBuildCall2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
                             LLVMValueRef *, unsigned, const char *);
+LLVMValueRef LLVMBuildBr(LLVMBuilderRef, LLVMBasicBlockRef);
+LLVMValueRef LLVMBuildPhi(LLVMBuilderRef, LLVMTypeRef, const char *);
+void LLVMAddIncoming(LLVMValueRef, LLVMValueRef *, LLVMBasicBlockRef *,
+                     unsigned);
+void LLVMSetSuccessor(LLVMValueRef, unsigned, LLVMBasicBlockRef);
 void LLVMSetOperand(LLVMValueRef, unsigned, LLVMValueRef);
 void LLVMSetSection(LLVMValueRef, const char *);
 void LLVMReplaceAllUsesWith(LLVMValueRef, LLVMValueRef);
@@ -161,12 +170,12 @@ struct Relation {
   std::string object_type;
   std::string object_name;
   std::string allocator_cache_global;
+  std::string relocation_symbol;
+  uint32_t object_btf_id = 0;
 };
 
-bool admissible_relation(LLVMModuleRef module, LLVMValueRef function,
-                         LLVMValueRef access, int64_t displacement,
-                         Relation &relation) {
-  LLVMValueRef origin = LLVMGetOperand(access, 0);
+bool admissible_chain(LLVMValueRef function, LLVMValueRef origin,
+                      Relation &relation) {
   if (!LLVMIsAPHINode(origin))
     return false;
   const LLVMBasicBlockRef header = LLVMGetInstructionParent(origin);
@@ -224,6 +233,34 @@ bool admissible_relation(LLVMModuleRef module, LLVMValueRef function,
   }
   if (progress_matches != 1 || !initial_load)
     return false;
+  unsigned initial_null_matches = 0;
+  for (LLVMUseRef use = LLVMGetFirstUse(initial_load); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (LLVMIsAICmpInst(user) && LLVMGetICmpPredicate(user) == 32 &&
+        (LLVMIsNull(LLVMGetOperand(user, 0)) ||
+         LLVMIsNull(LLVMGetOperand(user, 1))))
+      ++initial_null_matches;
+  }
+  if (initial_null_matches != 1)
+    return false;
+  relation.function = function;
+  relation.origin = origin;
+  relation.initial_load = initial_load;
+  relation.progress_load = progress_load;
+  relation.null_compare = null_compare;
+  relation.backedge = backedge;
+  relation.function_name = name(function);
+  return true;
+}
+
+bool admissible_projected_relation(LLVMModuleRef module, LLVMValueRef function,
+                                   LLVMValueRef access, int64_t displacement,
+                                   Relation &relation) {
+  LLVMValueRef origin = LLVMGetOperand(access, 0);
+  if (!admissible_chain(function, origin, relation))
+    return false;
+  LLVMValueRef initial_load = relation.initial_load;
   const std::string initial_pointer_ir = printed(LLVMGetOperand(initial_load, 0));
   std::smatch object_match;
   const std::regex object_pattern(
@@ -235,14 +272,44 @@ bool admissible_relation(LLVMModuleRef module, LLVMValueRef function,
   const std::string allocator_cache_global = "__" + object_name + "_cache";
   if (!LLVMGetNamedGlobal(module, allocator_cache_global.c_str()))
     return false;
-  relation = {function, access, origin, initial_load, progress_load,
-              null_compare, backedge, displacement, name(function),
-              object_type, object_name, allocator_cache_global};
+  relation.access = access;
+  relation.displacement = displacement;
+  relation.object_type = object_type;
+  relation.object_name = object_name;
+  relation.allocator_cache_global = allocator_cache_global;
   return true;
 }
 
-Relation discover_relation(LLVMModuleRef module) {
-  std::vector<Relation> relations;
+bool admissible_direct_relation(LLVMValueRef function, LLVMValueRef origin,
+                                Relation &relation) {
+  if (!admissible_chain(function, origin, relation))
+    return false;
+  std::string object_type;
+  const std::regex object_pattern(
+      "getelementptr[^\\n]*%(struct\\.[A-Za-z0-9$._-]+)");
+  for (LLVMUseRef use = LLVMGetFirstUse(origin); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (!LLVMIsAGetElementPtrInst(user))
+      continue;
+    std::smatch object_match;
+    const std::string user_ir = printed(user);
+    if (!std::regex_search(user_ir, object_match, object_pattern))
+      continue;
+    if (!object_type.empty() && object_type != object_match[1].str())
+      return false;
+    object_type = object_match[1].str();
+  }
+  if (object_type.empty())
+    return false;
+  relation.displacement = 0;
+  relation.object_type = object_type;
+  relation.object_name = object_type.substr(std::string("struct.").size());
+  return true;
+}
+
+std::vector<Relation> discover_relations(LLVMModuleRef module) {
+  std::vector<Relation> projected;
   for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
        function = LLVMGetNextFunction(function)) {
     for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
@@ -259,15 +326,37 @@ Relation discover_relation(LLVMModuleRef module) {
         const long long displacement =
             LLVMConstIntGetSExtValue(LLVMGetOperand(instruction, 1));
         Relation relation;
-        if (admissible_relation(module, function, instruction, displacement,
-                                relation))
-          relations.push_back(relation);
+        if (admissible_projected_relation(module, function, instruction,
+                                          displacement, relation))
+          projected.push_back(relation);
       }
     }
   }
-  if (relations.size() != 1)
-    fail("eBPFOS provenance relation must be unique");
-  return relations.front();
+  if (projected.size() != 1)
+    fail("eBPFOS projected provenance relation must be unique");
+  std::vector<Relation> direct;
+  LLVMValueRef function = projected.front().function;
+  for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+       block = LLVMGetNextBasicBlock(block)) {
+    for (LLVMValueRef instruction = LLVMGetFirstInstruction(block); instruction;
+         instruction = LLVMGetNextInstruction(instruction)) {
+      if (!LLVMIsAPHINode(instruction) ||
+          instruction == projected.front().origin)
+        continue;
+      Relation relation;
+      if (admissible_direct_relation(function, instruction, relation))
+        direct.push_back(relation);
+    }
+  }
+  if (direct.size() != 1)
+    fail("eBPFOS direct provenance relation must be unique");
+  direct.push_back(projected.front());
+  std::sort(direct.begin(), direct.end(), [](const Relation &left,
+                                             const Relation &right) {
+    return instruction_ordinal(left.function, left.origin) <
+           instruction_ordinal(right.function, right.origin);
+  });
+  return direct;
 }
 
 std::string btf_dump(const std::string &bpftool, const std::string &vmlinux) {
@@ -383,65 +472,139 @@ int main(int argc, char **argv) {
     fail(detail);
   }
 
-  Relation relation = discover_relation(module);
+  std::vector<Relation> relations = discover_relations(module);
   const std::string dump = btf_dump(bpftool, vmlinux);
-  const uint32_t object_btf_id = unique_btf_id(
-      dump, "STRUCT", relation.object_name);
   const uint32_t kfunc_btf_id = unique_btf_id(
       dump, "FUNC", "bpf_rdonly_cast");
+  for (Relation &relation : relations)
+    relation.object_btf_id = unique_btf_id(
+        dump, "STRUCT", relation.object_name);
 
-  LLVMTypeRef pointer_type = LLVMTypeOf(relation.initial_load);
+  LLVMTypeRef pointer_type = LLVMTypeOf(relations.front().initial_load);
   LLVMTypeRef parameters[] = {pointer_type, LLVMInt32TypeInContext(context)};
   LLVMTypeRef cast_type = LLVMFunctionType(pointer_type, parameters, 2, 0);
-  LLVMValueRef cast_function = LLVMGetNamedFunction(module, "bpf_rdonly_cast");
-  if (cast_function)
-    fail("LLVM provenance kfunc declaration is ambiguous");
-  cast_function = LLVMAddFunction(module, "bpf_rdonly_cast", cast_type);
-  LLVMSetSection(cast_function, ".ksyms");
+  for (Relation &relation : relations) {
+    relation.relocation_symbol =
+        "__ebpfos_bpf_rdonly_cast_" + relation.object_name;
+    std::replace_if(relation.relocation_symbol.begin(),
+                    relation.relocation_symbol.end(),
+                    [](unsigned char value) {
+                      return !(value == '_' ||
+                               (value >= 'a' && value <= 'z') ||
+                               (value >= 'A' && value <= 'Z') ||
+                               (value >= '0' && value <= '9'));
+                    }, '_');
+    if (LLVMGetNamedFunction(module, relation.relocation_symbol.c_str()))
+      fail("LLVM provenance relocation identity is ambiguous");
+    LLVMValueRef cast_function = LLVMAddFunction(
+        module, relation.relocation_symbol.c_str(), cast_type);
+    LLVMSetSection(cast_function, ".ksyms");
+    LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+    LLVMValueRef initial_next = LLVMGetNextInstruction(relation.initial_load);
+    if (!initial_next)
+      fail("LLVM provenance load placement is invalid");
+    LLVMPositionBuilderBefore(builder, initial_next);
+    LLVMValueRef initial_base = relation.initial_load;
+    if (relation.displacement)
+      initial_base = build_byte_gep(
+          context, builder, relation.initial_load, relation.displacement,
+          "ebpfos.initial.object.base");
+    LLVMValueRef initial_cast = build_rdonly_cast(
+        context, builder, cast_function, cast_type, initial_base,
+        relation.object_btf_id, "ebpfos.initial.object");
 
-  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
-  LLVMValueRef initial_next = LLVMGetNextInstruction(relation.initial_load);
-  LLVMValueRef progress_next = LLVMGetNextInstruction(relation.progress_load);
-  if (!initial_next || !progress_next)
-    fail("LLVM provenance load placement is invalid");
-  LLVMPositionBuilderBefore(builder, initial_next);
-  LLVMValueRef initial_base = build_byte_gep(
-      context, builder, relation.initial_load, relation.displacement,
-      "ebpfos.initial.object.base");
-  LLVMValueRef initial_cast = build_rdonly_cast(
-      context, builder, cast_function, cast_type, initial_base, object_btf_id,
-      "ebpfos.initial.object");
-
-  LLVMPositionBuilderBefore(builder, relation.progress_load);
-  LLVMValueRef progress_field = build_byte_gep(
-      context, builder, relation.origin, -relation.displacement,
-      "ebpfos.progress.field");
-  LLVMSetOperand(relation.progress_load, 0, progress_field);
-  LLVMPositionBuilderBefore(builder, progress_next);
-  LLVMValueRef progress_base = build_byte_gep(
-      context, builder, relation.progress_load, relation.displacement,
-      "ebpfos.progress.object.base");
-  LLVMValueRef progress_cast = build_rdonly_cast(
-      context, builder, cast_function, cast_type, progress_base, object_btf_id,
-      "ebpfos.progress.object");
-  LLVMDisposeBuilder(builder);
-
-  unsigned replaced_initial = 0;
-  unsigned replaced_progress = 0;
-  for (unsigned index = 0; index < LLVMCountIncoming(relation.origin); ++index) {
-    LLVMValueRef incoming = LLVMGetIncomingValue(relation.origin, index);
-    if (incoming == relation.initial_load) {
-      LLVMSetOperand(relation.origin, index, initial_cast);
-      ++replaced_initial;
-    } else if (incoming == relation.progress_load) {
-      LLVMSetOperand(relation.origin, index, progress_cast);
-      ++replaced_progress;
+    LLVMPositionBuilderBefore(builder, relation.progress_load);
+    if (relation.displacement) {
+      LLVMValueRef progress_field = build_byte_gep(
+          context, builder, relation.origin, -relation.displacement,
+          "ebpfos.progress.field");
+      LLVMSetOperand(relation.progress_load, 0, progress_field);
     }
+    const LLVMBasicBlockRef header = LLVMGetInstructionParent(relation.origin);
+    LLVMBasicBlockRef cast_block = LLVMAppendBasicBlockInContext(
+        context, relation.function, "ebpfos.pointer.progress");
+    LLVMPositionBuilderAtEnd(builder, cast_block);
+    LLVMValueRef progress_base = relation.progress_load;
+    if (relation.displacement)
+      progress_base = build_byte_gep(
+          context, builder, relation.progress_load, relation.displacement,
+          "ebpfos.progress.object.base");
+    LLVMValueRef progress_cast = build_rdonly_cast(
+        context, builder, cast_function, cast_type, progress_base,
+        relation.object_btf_id, "ebpfos.progress.object");
+    LLVMBuildBr(builder, header);
+
+    unsigned header_successors = 0;
+    for (unsigned index = 0; index < LLVMGetNumSuccessors(relation.backedge);
+         ++index) {
+      if (LLVMGetSuccessor(relation.backedge, index) != header)
+        continue;
+      LLVMSetSuccessor(relation.backedge, index, cast_block);
+      ++header_successors;
+    }
+    if (header_successors != 1)
+      fail("eBPFOS pointer-chain backedge is ambiguous");
+
+    LLVMBasicBlockRef progress_block = nullptr;
+    for (unsigned index = 0; index < LLVMCountIncoming(relation.origin);
+         ++index) {
+      if (LLVMGetIncomingValue(relation.origin, index) == relation.progress_load)
+        progress_block = LLVMGetIncomingBlock(relation.origin, index);
+    }
+    if (!progress_block)
+      fail("eBPFOS pointer-chain phi replacement is ambiguous");
+
+    std::vector<LLVMValueRef> header_phis;
+    for (LLVMValueRef instruction = LLVMGetFirstInstruction(header);
+         instruction && LLVMIsAPHINode(instruction);
+         instruction = LLVMGetNextInstruction(instruction))
+      header_phis.push_back(instruction);
+    LLVMValueRef typed_origin = nullptr;
+    for (LLVMValueRef old_phi : header_phis) {
+      LLVMPositionBuilderBefore(builder, old_phi);
+      LLVMValueRef new_phi = LLVMBuildPhi(
+          builder, LLVMTypeOf(old_phi),
+          old_phi == relation.origin ? "ebpfos.pointer.object"
+                                     : "ebpfos.pointer.carried");
+      std::vector<LLVMValueRef> incoming_values;
+      std::vector<LLVMBasicBlockRef> incoming_blocks;
+      unsigned replaced_initial = 0;
+      unsigned replaced_progress = 0;
+      for (unsigned index = 0; index < LLVMCountIncoming(old_phi); ++index) {
+        LLVMValueRef incoming = LLVMGetIncomingValue(old_phi, index);
+        LLVMBasicBlockRef incoming_block = LLVMGetIncomingBlock(old_phi, index);
+        if (old_phi == relation.origin && incoming == relation.initial_load) {
+          incoming = initial_cast;
+          ++replaced_initial;
+        } else if (old_phi == relation.origin &&
+                   incoming == relation.progress_load) {
+          incoming = progress_cast;
+          ++replaced_progress;
+        }
+        if (incoming_block == progress_block)
+          incoming_block = cast_block;
+        incoming_values.push_back(incoming);
+        incoming_blocks.push_back(incoming_block);
+      }
+      if (old_phi == relation.origin &&
+          (replaced_initial != 1 || replaced_progress != 1))
+        fail("eBPFOS pointer-chain phi replacement is ambiguous");
+      LLVMAddIncoming(new_phi, incoming_values.data(), incoming_blocks.data(),
+                      static_cast<unsigned>(incoming_values.size()));
+      LLVMReplaceAllUsesWith(old_phi, new_phi);
+      if (old_phi == relation.origin)
+        typed_origin = new_phi;
+      LLVMInstructionEraseFromParent(old_phi);
+    }
+    if (!typed_origin)
+      fail("eBPFOS pointer-chain typed origin is absent");
+    relation.origin = typed_origin;
+    if (relation.access) {
+      LLVMReplaceAllUsesWith(relation.access, relation.origin);
+      LLVMInstructionEraseFromParent(relation.access);
+    }
+    LLVMDisposeBuilder(builder);
   }
-  if (replaced_initial != 1 || replaced_progress != 1)
-    fail("eBPFOS pointer-chain phi replacement is ambiguous");
-  LLVMReplaceAllUsesWith(relation.access, relation.origin);
-  LLVMInstructionEraseFromParent(relation.access);
 
   if (LLVMPrintModuleToFile(module, transformed_output.c_str(), &message)) {
     const std::string detail =
@@ -454,70 +617,81 @@ int main(int argc, char **argv) {
   size_t module_size = 0;
   const char *module_data = LLVMGetModuleIdentifier(module, &module_size);
   const std::string module_name(module_data ? module_data : "", module_size);
-  const unsigned selected_ordinal =
-      instruction_ordinal(relation.function, relation.origin);
-  const unsigned initial_ordinal =
-      instruction_ordinal(relation.function, relation.initial_load);
-  const unsigned progress_ordinal =
-      instruction_ordinal(relation.function, relation.progress_load);
-  const unsigned compare_ordinal =
-      instruction_ordinal(relation.function, relation.null_compare);
-  const unsigned backedge_ordinal =
-      instruction_ordinal(relation.function, relation.backedge);
-  const unsigned line = LLVMGetDebugLocLine(relation.origin);
-  const unsigned column = LLVMGetDebugLocColumn(relation.origin);
-  const std::string identity =
-      "llvm-pointer-chain:" + relation.function_name + ":" +
-      std::to_string(selected_ordinal) + ":" + std::to_string(progress_ordinal);
-
   std::ofstream sidecar(sidecar_output, std::ios::binary | std::ios::trunc);
   if (!sidecar)
     fail("cannot write provenance sidecar");
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v4\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v5\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
-          << "  \"records\": [\n"
-          << "    {\n"
-          << "      \"allocator_cache_global\": \""
-          << escape(relation.allocator_cache_global) << "\",\n"
-          << "      \"backedge_instruction_ordinal\": " << backedge_ordinal
-          << ",\n"
-          << "      \"backedge_on_nonnull\": true,\n"
-          << "      \"canonical_access_offset\": " << relation.displacement
-          << ",\n"
-          << "      \"comparison_instruction_ordinal\": " << compare_ordinal
-          << ",\n"
-          << "      \"comparison_predicate\": \"eq-null\",\n"
-          << "      \"debug_column\": " << column << ",\n"
-          << "      \"debug_line\": " << line << ",\n"
-          << "      \"emitted_access_offset\": 0,\n"
-          << "      \"function\": \"" << escape(relation.function_name)
-          << "\",\n"
-          << "      \"identity\": \"" << escape(identity) << "\",\n"
-          << "      \"initial_cast\": \"bpf-rdonly-cast-btf\",\n"
-          << "      \"initial_load_instruction_ordinal\": " << initial_ordinal
-          << ",\n"
-          << "      \"instruction_ordinal\": " << selected_ordinal << ",\n"
-          << "      \"kfunc_btf_id\": " << kfunc_btf_id << ",\n"
-          << "      \"kfunc_call_count\": 2,\n"
-          << "      \"kfunc_symbol\": \"bpf_rdonly_cast\",\n"
-          << "      \"object_btf_id\": " << object_btf_id << ",\n"
-          << "      \"object_type\": \"" << escape(relation.object_type)
-          << "\",\n"
-          << "      \"origin_kind\": \"phi\",\n"
-          << "      \"progress_cast\": \"bpf-rdonly-cast-btf\",\n"
-          << "      \"progress_load_instruction_ordinal\": "
-          << progress_ordinal << ",\n"
-          << "      \"progress_source_offset\": " << -relation.displacement
-          << ",\n"
-          << "      \"projection_offset\": " << -relation.displacement
-          << ",\n"
-          << "      \"relation_kind\": \"null-terminated-pointer-chain\",\n"
-          << "      \"representation\": \"embedded-node-to-object-base\",\n"
-          << "      \"verifier_object_span\": "
-          << -relation.displacement + 8 << "\n"
-          << "    }\n"
-          << "  ]\n"
+          << "  \"records\": [\n";
+  for (size_t index = 0; index < relations.size(); ++index) {
+    const Relation &relation = relations[index];
+    const unsigned selected_ordinal =
+        instruction_ordinal(relation.function, relation.origin);
+    const unsigned initial_ordinal =
+        instruction_ordinal(relation.function, relation.initial_load);
+    const unsigned progress_ordinal =
+        instruction_ordinal(relation.function, relation.progress_load);
+    const unsigned compare_ordinal =
+        instruction_ordinal(relation.function, relation.null_compare);
+    const unsigned backedge_ordinal =
+        instruction_ordinal(relation.function, relation.backedge);
+    const unsigned line = LLVMGetDebugLocLine(relation.origin);
+    const unsigned column = LLVMGetDebugLocColumn(relation.origin);
+    const std::string identity =
+        "llvm-pointer-chain:" + relation.function_name + ":" +
+        std::to_string(selected_ordinal) + ":" +
+        std::to_string(progress_ordinal);
+    sidecar << "    {\n"
+            << "      \"allocator_cache_global\": ";
+    if (relation.allocator_cache_global.empty())
+      sidecar << "null,\n";
+    else
+      sidecar << "\"" << escape(relation.allocator_cache_global) << "\",\n";
+    sidecar << "      \"backedge_instruction_ordinal\": " << backedge_ordinal
+            << ",\n"
+            << "      \"backedge_on_nonnull\": true,\n"
+            << "      \"canonical_access_offset\": " << relation.displacement
+            << ",\n"
+            << "      \"comparison_instruction_ordinal\": " << compare_ordinal
+            << ",\n"
+            << "      \"comparison_predicate\": \"eq-null\",\n"
+            << "      \"debug_column\": " << column << ",\n"
+            << "      \"debug_line\": " << line << ",\n"
+            << "      \"emitted_access_offset\": 0,\n"
+            << "      \"function\": \"" << escape(relation.function_name)
+            << "\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"initial_cast\": \"bpf-rdonly-cast-btf\",\n"
+            << "      \"initial_load_instruction_ordinal\": "
+            << initial_ordinal << ",\n"
+            << "      \"instruction_ordinal\": " << selected_ordinal << ",\n"
+            << "      \"kfunc_btf_id\": " << kfunc_btf_id << ",\n"
+            << "      \"kfunc_call_count\": 2,\n"
+            << "      \"kfunc_symbol\": \"bpf_rdonly_cast\",\n"
+            << "      \"object_btf_id\": " << relation.object_btf_id << ",\n"
+            << "      \"object_type\": \"" << escape(relation.object_type)
+            << "\",\n"
+            << "      \"origin_kind\": \"phi\",\n"
+            << "      \"progress_cast\": \"bpf-rdonly-cast-btf\",\n"
+            << "      \"progress_load_instruction_ordinal\": "
+            << progress_ordinal << ",\n"
+            << "      \"progress_source_offset\": "
+            << -relation.displacement << ",\n"
+            << "      \"projection_offset\": " << -relation.displacement
+            << ",\n"
+            << "      \"relocation_symbol\": \""
+            << escape(relation.relocation_symbol) << "\",\n"
+            << "      \"relation_kind\": \"null-terminated-pointer-chain\",\n"
+            << "      \"representation\": \""
+            << (relation.displacement ? "embedded-node-to-object-base"
+                                      : "typed-object-chain")
+            << "\",\n"
+            << "      \"verifier_object_span\": "
+            << -relation.displacement + 8 << "\n"
+            << "    }" << (index + 1 == relations.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ]\n"
           << "}\n";
   sidecar.close();
 

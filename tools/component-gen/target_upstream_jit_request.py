@@ -173,11 +173,11 @@ def load_pointer_provenance(
     payload = json.loads(path.read_text())
     if set(payload) != {"artifact_kind", "module", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v4":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v5":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
-    if not isinstance(payload["records"], list) or len(payload["records"]) != 1:
+    if not isinstance(payload["records"], list) or len(payload["records"]) != 2:
         fail("pointer provenance records are invalid")
     required = {
         "allocator_cache_global", "backedge_instruction_ordinal",
@@ -189,8 +189,8 @@ def load_pointer_provenance(
         "instruction_ordinal", "kfunc_btf_id", "kfunc_call_count",
         "kfunc_symbol", "object_btf_id", "object_type", "origin_kind",
         "progress_cast", "progress_load_instruction_ordinal",
-        "progress_source_offset", "projection_offset", "relation_kind",
-        "representation", "verifier_object_span",
+        "progress_source_offset", "projection_offset", "relocation_symbol",
+        "relation_kind", "representation", "verifier_object_span",
     }
     for record in payload["records"]:
         if not isinstance(record, dict) or set(record) != required:
@@ -199,11 +199,9 @@ def load_pointer_provenance(
             fail("pointer provenance function is invalid")
         if record["origin_kind"] != "phi":
             fail("pointer provenance origin is invalid")
-        if (not isinstance(record["allocator_cache_global"], str) or
-                not record["allocator_cache_global"].startswith("__") or
-                not isinstance(record["object_type"], str) or
+        if (not isinstance(record["object_type"], str) or
                 not record["object_type"].startswith("struct.")):
-            fail("pointer provenance allocator identity is invalid")
+            fail("pointer provenance object identity is invalid")
         offsets = (
             record["canonical_access_offset"], record["projection_offset"])
         if any(not isinstance(value, int) for value in offsets):
@@ -218,15 +216,37 @@ def load_pointer_provenance(
                 record["emitted_access_offset"] != 0 or
                 record["progress_source_offset"] !=
                 record["projection_offset"] or
-                record["representation"] !=
-                "embedded-node-to-object-base" or
+                record["representation"] not in
+                {"embedded-node-to-object-base", "typed-object-chain"} or
                 record["kfunc_symbol"] != "bpf_rdonly_cast" or
+                not isinstance(record["relocation_symbol"], str) or
+                not record["relocation_symbol"].startswith(
+                    "__ebpfos_bpf_rdonly_cast_") or
                 record["kfunc_call_count"] != 2 or
                 any(not isinstance(record[name], int) or record[name] <= 0
                     for name in ("kfunc_btf_id", "object_btf_id")) or
                 record["verifier_object_span"] !=
                 record["projection_offset"] + 8):
             fail("pointer provenance progress relation is invalid")
+        projected = record["representation"] == \
+            "embedded-node-to-object-base"
+        if (projected and
+                (not isinstance(record["allocator_cache_global"], str) or
+                 not record["allocator_cache_global"].startswith("__") or
+                 record["projection_offset"] <= 0)):
+            fail("projected pointer provenance identity is invalid")
+        if (not projected and
+                (record["allocator_cache_global"] is not None or
+                 record["projection_offset"] != 0)):
+            fail("direct pointer provenance identity is invalid")
+    if ({record["representation"] for record in payload["records"]} !=
+            {"embedded-node-to-object-base", "typed-object-chain"} or
+            len({record["identity"] for record in payload["records"]}) != 2 or
+            len({record["object_btf_id"] for record in payload["records"]}) != 2 or
+            len({record["kfunc_btf_id"] for record in payload["records"]}) != 1 or
+            len({record["relocation_symbol"]
+                 for record in payload["records"]}) != 2):
+        fail("pointer provenance relation closure is invalid")
     payload["sidecar_sha256"] = (
         "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
     payload["llvm_sha256"] = (
@@ -894,9 +914,13 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     relocation.get("provenance") ==
                     "llvm-btf-kfunc-provenance"):
                 records = pointer_provenance.get("records", [])
-                record = records[0] if len(records) == 1 else None
+                matches = [record for record in records
+                           if record.get("identity") ==
+                           relocation.get("provider_id")]
+                record = matches[0] if len(matches) == 1 else None
                 if (not isinstance(record, Mapping) or
-                        relocation.get("symbol") != record.get("kfunc_symbol") or
+                        relocation.get("symbol") !=
+                        record.get("relocation_symbol") or
                         relocation.get("kfunc_btf_id") !=
                         record.get("kfunc_btf_id") or
                         relocation.get("object_btf_id") !=
@@ -912,6 +936,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "relocation_id": relocation["id"],
                     "identity": record["identity"],
                     "symbol": record["kfunc_symbol"],
+                    "relocation_symbol": record["relocation_symbol"],
                     "kfunc_btf_id": record["kfunc_btf_id"],
                     "object_btf_id": record["object_btf_id"],
                     "native_fallback": 0,
@@ -2678,14 +2703,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
     kfunc_relocations = metadata["upstream_kfunc_relocations"]
-    provenance_record = pointer_provenance["records"][0]
-    if (len(kfunc_relocations) != provenance_record["kfunc_call_count"] or
+    provenance_records = pointer_provenance["records"]
+    provenance_by_identity = {
+        value["identity"]: value for value in provenance_records}
+    expected_kfunc_relocations = sum(
+        value["kfunc_call_count"] for value in provenance_records)
+    if (len(kfunc_relocations) != expected_kfunc_relocations or
             len(kfunc_relocations) > MAX_KFUNC_RELOCATIONS or
-            any(value["kfunc_btf_id"] !=
-                provenance_record["kfunc_btf_id"] or
+            any(value["identity"] not in provenance_by_identity or
+                value["kfunc_btf_id"] !=
+                provenance_by_identity[value["identity"]]["kfunc_btf_id"] or
                 value["object_btf_id"] !=
-                provenance_record["object_btf_id"]
-                for value in kfunc_relocations)):
+                provenance_by_identity[value["identity"]]["object_btf_id"]
+                for value in kfunc_relocations) or
+            any(sum(value["identity"] == record["identity"]
+                    for value in kfunc_relocations) !=
+                record["kfunc_call_count"]
+                for record in provenance_records)):
         fail("upstream kfunc relocation closure is incomplete")
     kfunc_instruction_indices = [
         value["instruction"] for value in kfunc_relocations]
@@ -2695,8 +2729,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                          len(program) // 8, len(metadata["arenas"]),
                          HEADER.size, *arena_sizes,
                          len(kfunc_relocations),
-                         provenance_record["kfunc_btf_id"],
-                         provenance_record["object_btf_id"], 0,
+                         provenance_records[0]["kfunc_btf_id"],
+                         provenance_records[0]["object_btf_id"], 0,
                          *kfunc_instruction_indices)
     request = header + program
     stage = pathlib.Path(tempfile.mkdtemp(

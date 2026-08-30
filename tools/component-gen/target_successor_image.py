@@ -462,7 +462,8 @@ def load_relocations(parsed: Mapping[str, Any],
                      load_sections: Mapping[int, Mapping[str, Any]],
                      symbols: Mapping[tuple[int, int], Mapping[str, Any]],
                      remaining: Mapping[str, Mapping[str, Any]],
-                     provenance_kfuncs: Mapping[str, Mapping[str, Any]]) \
+                     provenance_kfuncs: Mapping[
+                         str, Sequence[Mapping[str, Any]]]) \
         -> list[dict[str, Any]]:
     records = []
     for relocation in parsed["relocations"]:
@@ -475,8 +476,12 @@ def load_relocations(parsed: Mapping[str, Any],
         validate_relocation_site(parsed, relocation)
         key = (relocation["symbol_table_index"], relocation["symbol_index"])
         if relocation["symbol_section_index"] == whole_image.SHN_UNDEF:
-            kfunc = provenance_kfuncs.get(relocation["symbol"])
-            if kfunc is not None:
+            kfunc_candidates = provenance_kfuncs.get(
+                relocation["symbol"], ())
+            if kfunc_candidates:
+                if len(kfunc_candidates) != 1:
+                    fail("LLVM BTF kfunc relocation identity is ambiguous")
+                kfunc = kfunc_candidates[0]
                 records.append({
                     "id": source_component.stable_id(
                         "llvm-btf-kfunc-provenance-relocation-v1",
@@ -1168,23 +1173,31 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 provenance_sidecar.read_text(encoding="utf-8"))
             records = provenance_payload.get("records")
             if (provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v4" or
-                    not isinstance(records, list) or len(records) != 1):
-                fail("LLVM pointer provenance sidecar is not unique")
-            provenance_record = records[0]
-            if (not isinstance(provenance_record, dict) or
-                    provenance_record.get("kfunc_symbol") !=
-                    "bpf_rdonly_cast" or
-                    provenance_record.get("kfunc_call_count") != 2 or
-                    provenance_record.get("emitted_access_offset") != 0 or
-                    provenance_record.get("relation_kind") !=
+                    "ebpfos-llvm-pointer-provenance-v5" or
+                    not isinstance(records, list) or len(records) != 2):
+                fail("LLVM pointer provenance sidecar is incomplete")
+            if (any(not isinstance(record, dict) or
+                    record.get("kfunc_symbol") != "bpf_rdonly_cast" or
+                    record.get("kfunc_call_count") != 2 or
+                    record.get("emitted_access_offset") != 0 or
+                    record.get("relation_kind") !=
                     "null-terminated-pointer-chain" or
-                    any(not isinstance(provenance_record.get(name), int) or
-                        provenance_record[name] <= 0
-                        for name in ("kfunc_btf_id", "object_btf_id"))):
+                    any(not isinstance(record.get(name), int) or
+                        record[name] <= 0
+                        for name in ("kfunc_btf_id", "object_btf_id"))
+                    for record in records) or
+                    len({record["identity"] for record in records}) != 2 or
+                    len({record["object_btf_id"] for record in records}) != 2 or
+                    len({record["kfunc_btf_id"] for record in records}) != 1 or
+                    len({record.get("relocation_symbol")
+                         for record in records}) != 2 or
+                    any(not isinstance(record.get("relocation_symbol"), str) or
+                        not record["relocation_symbol"].startswith(
+                            "__ebpfos_bpf_rdonly_cast_")
+                        for record in records)):
                 fail("LLVM pointer provenance sidecar is not admissible")
             provenance_kfuncs = {
-                provenance_record["kfunc_symbol"]: provenance_record}
+                record["relocation_symbol"]: [record] for record in records}
         run([str(opt), "-passes=verify", "-disable-output", str(linked_ir)],
             stage, "successor resolved LLVM verification")
         bpf = stage / "successor.resolved.bpf.o"
@@ -1279,7 +1292,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             value for value in relocations
             if value.get("provenance") == "llvm-btf-kfunc-provenance"]
         expected_kfunc_calls = sum(
-            value["kfunc_call_count"] for value in provenance_kfuncs.values())
+            record["kfunc_call_count"]
+            for values in provenance_kfuncs.values() for record in values)
         if (len(kfunc_relocations) != expected_kfunc_calls or
                 any(value.get("relocation") != "R_BPF_64_32" or
                     value.get("native_fallback") != 0
