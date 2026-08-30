@@ -1212,8 +1212,24 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_payload = json.loads(
                 provenance_sidecar.read_text(encoding="utf-8"))
             records = provenance_payload.get("records")
-            if (provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v6" or
+            progress_induction = provenance_payload.get("progress_induction")
+            progress_required = {
+                "arena_root_binding_count", "arena_root_symbol",
+                "control_flow_identity", "fail_closed_on_ambiguity",
+                "function", "identity", "load_instruction_ordinal",
+                "lowered_instance_count", "mutability", "object_type",
+                "ownership_proof", "pointer_control", "relation_kind",
+                "relocation_symbol", "representation", "root_comparison",
+                "runtime_arena_bytes", "runtime_virtual_base",
+                "termination_transform", "verifier_object_span",
+            }
+            if (set(provenance_payload) != {
+                    "artifact_kind", "module", "progress_induction",
+                    "records"} or
+                    provenance_payload.get("artifact_kind") !=
+                    "ebpfos-llvm-pointer-provenance-v8" or
+                    not isinstance(progress_induction, dict) or
+                    set(progress_induction) != progress_required or
                     not isinstance(records, list) or len(records) != 2):
                 fail("LLVM pointer provenance sidecar is incomplete")
             mutable = [record for record in records
@@ -1237,7 +1253,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     mutable[0].get("runtime_arena_bytes") !=
                     args.llvm_pointer_provenance_runtime_bytes or
                     readonly[0].get("kfunc_symbol") != "bpf_rdonly_cast" or
-                    readonly[0].get("kfunc_call_count") != 2 or
+                    readonly[0].get("kfunc_call_count") != 2 * readonly[0]["lowered_instance_count"] or
                     readonly[0].get("initial_cast") !=
                     "bpf-rdonly-cast-btf" or
                     readonly[0].get("progress_cast") !=
@@ -1249,6 +1265,36 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     not isinstance(record.get("object_btf_id"), int) or
                     record["object_btf_id"] <= 0
                     for record in records) or
+                    any(
+                        not isinstance(record.get("progress_callers"), list)
+                        or not record["progress_callers"]
+                        or record["progress_callers"]
+                        != sorted(set(record["progress_callers"]))
+                        or not isinstance(
+                            record.get("terminating_condition_function"), str)
+                        or record.get("terminating_condition_argument")
+                        != "progress-result"
+                        or record.get("terminating_condition_transform")
+                        != "llvm-always-inline"
+                        or record.get("terminating_condition_progress_edge_count")
+                        != len(record["progress_callers"])
+                        or not isinstance(
+                            record.get("terminating_condition_call_count"), int)
+                        for record in records) or
+                    any(
+                        record.get("progress_function_transform")
+                        != "llvm-callsite-always-inline"
+                        or record.get("lowered_instance_count")
+                        != (1 if record.get("progress_function_call_count") == 1 else 2)
+                        or record.get("progress_inline_caller")
+                        not in record["progress_callers"]
+                        or not isinstance(record.get("progress_function_call_count"), int)
+                        or record["progress_function_call_count"] <= 0
+                        for record in records) or
+                    mutable[0].get("arena_root_binding_count")
+                    != 2 * mutable[0]["lowered_instance_count"] or
+                    readonly[0].get("arena_root_binding_count") != 0 or
+                    len({record["control_flow_identity"] for record in records}) != 1 or
                     len({record["identity"] for record in records}) != 2 or
                     len({record["object_btf_id"] for record in records}) != 2 or
                     len({record["kfunc_btf_id"] for record in records}) != 1 or
@@ -1259,12 +1305,72 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     not readonly[0].get("relocation_symbol", "").startswith(
                         "__ebpfos_bpf_rdonly_cast_")):
                 fail("LLVM pointer provenance sidecar is not admissible")
+            if (
+                    not isinstance(progress_induction.get("identity"), str) or
+                    not progress_induction["identity"] or
+                    progress_induction["identity"] in
+                    {record["identity"] for record in records} or
+                    not isinstance(
+                        progress_induction.get("load_instruction_ordinal"), int) or
+                    progress_induction["load_instruction_ordinal"] <= 0 or
+                    progress_induction.get("function") !=
+                    mutable[0].get("function") or
+                    progress_induction.get("control_flow_identity") !=
+                    mutable[0].get("control_flow_identity") or
+                    not isinstance(
+                        progress_induction.get("lowered_instance_count"), int) or
+                    progress_induction["lowered_instance_count"] <= 0 or
+                    progress_induction["lowered_instance_count"] !=
+                    mutable[0].get("lowered_instance_count") or
+                    progress_induction.get("arena_root_binding_count") !=
+                    progress_induction["lowered_instance_count"] or
+                    progress_induction.get("mutability") !=
+                    "successor-owned-writable-arena" or
+                    progress_induction.get("object_type") !=
+                    readonly[0].get("object_type") or
+                    progress_induction.get("ownership_proof") !=
+                    "source-member-load-with-successor-arena-bound" or
+                    progress_induction.get("pointer_control") !=
+                    "progress-pointer-or-null" or
+                    progress_induction.get("relation_kind") !=
+                    "returned-progress-induction" or
+                    progress_induction.get("representation") !=
+                    "source-loaded-mutable-object" or
+                    progress_induction.get("root_comparison") !=
+                    "eq-current-object" or
+                    progress_induction.get("termination_transform") !=
+                    "llvm-volatile-pointer-or-null" or
+                    progress_induction.get("fail_closed_on_ambiguity") is not True or
+                    not isinstance(
+                        progress_induction.get("verifier_object_span"), int) or
+                    not 8 <= progress_induction["verifier_object_span"] <= \
+                    args.llvm_pointer_provenance_runtime_bytes or
+                    progress_induction.get("runtime_virtual_base") !=
+                    int(args.llvm_pointer_provenance_runtime_base, 0) or
+                    progress_induction.get("runtime_arena_bytes") !=
+                    args.llvm_pointer_provenance_runtime_bytes or
+                    not isinstance(
+                        progress_induction.get("arena_root_symbol"), str) or
+                    not progress_induction["arena_root_symbol"] or
+                    progress_induction.get("relocation_symbol") !=
+                    progress_induction["arena_root_symbol"] or
+                    progress_induction["arena_root_symbol"] ==
+                    mutable[0].get("arena_root_symbol") or
+                    len({record["relocation_symbol"] for record in records} |
+                        {progress_induction["relocation_symbol"]}) != 3):
+                fail("LLVM returned-pointer induction identity is not admissible")
             provenance_kfuncs = {
                 record["relocation_symbol"]: [record] for record in readonly}
             provenance_roots = {
                 record["arena_root_symbol"]: record for record in mutable}
-        run([str(opt), "-passes=verify", "-disable-output", str(linked_ir)],
-            stage, "successor resolved LLVM verification")
+            provenance_roots[progress_induction["arena_root_symbol"]] = \
+                progress_induction
+        inlined_ir = linked_ir.with_suffix(".inlined.ll")
+        run(
+            [str(opt), "--passes=always-inline,verify", "-S", str(linked_ir),
+             "-o", str(inlined_ir)],
+            stage, "successor resolved LLVM inlining")
+        inlined_ir.replace(linked_ir)
         bpf = stage / "successor.resolved.bpf.o"
         reused_manifest_sha = None
         if reuse_dir is not None:
@@ -1354,6 +1460,29 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         relocations = load_relocations(
             parsed, load_by_index, symbols_by_index, remaining,
             provenance_kfuncs, provenance_roots)
+        root_relocations = [
+            value for value in relocations
+            if value.get("provenance") ==
+            "llvm-mutable-arena-root-provenance"]
+        if (len(root_relocations) != sum(
+                root["arena_root_binding_count"]
+                for root in provenance_roots.values()) or
+                len({(value["target_section_id"],
+                      value["target_arena_offset"])
+                     for value in root_relocations}) !=
+                len(root_relocations)):
+            fail("LLVM mutable arena root relocation closure is incomplete")
+        for root in provenance_roots.values():
+            matches = [
+                value for value in root_relocations
+                if value.get("provider_id") == root["identity"] and
+                value.get("symbol") == root["arena_root_symbol"]]
+            if (len(matches) != root["arena_root_binding_count"] or
+                    any(value.get("relocation") != "R_BPF_64_64" or
+                        value.get("donor_resource") is not False or
+                        value.get("native_fallback") != 0
+                        for value in matches)):
+                fail("LLVM mutable arena root identity is incomplete")
         kfunc_relocations = [
             value for value in relocations
             if value.get("provenance") == "llvm-btf-kfunc-provenance"]

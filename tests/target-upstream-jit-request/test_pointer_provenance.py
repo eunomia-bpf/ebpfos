@@ -47,12 +47,14 @@ class PointerProvenanceTest(unittest.TestCase):
         struct dentry {
           unsigned long flags;
           struct list_head *pending;
-          char padding[136];
+          struct dentry *parent;
+          char padding[128];
           struct node sibling;
         };
         void *__dentry_cache;
         __attribute__((section("program"), noinline))
-        unsigned long target(struct dentry *slot) {
+        static struct dentry *target(struct dentry *slot) {
+          struct dentry *parent = slot->parent;
           struct node *current = slot->sibling.next;
           unsigned long value = 0;
           struct list_head *pending = slot->pending;
@@ -70,13 +72,31 @@ class PointerProvenanceTest(unittest.TestCase):
             slot->sibling.next = next;
             current = next;
           }
-          return value;
+          if (parent == slot)
+            return 0;
+          parent->flags |= 2;
+          return value ? parent : 0;
         }
         __attribute__((section("program"), noinline, used))
-        unsigned long publish_waiter(struct dentry *slot) {
+        struct dentry *publish_waiter(struct dentry *slot) {
           struct list_head waiter = {0, 0};
           slot->pending = &waiter;
           return target(slot);
+        }
+
+        __attribute__((noinline))
+        static _Bool lock_for_progress(struct dentry *slot) {
+          return slot->flags != 0;
+        }
+
+        __attribute__((section("program"), noinline, used))
+        struct dentry *finish_progress(struct dentry *slot) {
+          while (lock_for_progress(slot)) {
+            slot = target(slot);
+            if (!slot)
+              return 0;
+          }
+          return slot;
         }
         """
     )
@@ -101,13 +121,36 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v6")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v8")
       self.assertEqual(len(payload["records"]), 2)
+      progress = payload["progress_induction"]
       direct = next(record for record in payload["records"]
                     if record["representation"] == "typed-object-chain")
       record = next(record for record in payload["records"]
                     if record["representation"] ==
                     "embedded-node-to-object-base")
+      for record in payload["records"]:
+        self.assertEqual(record["function"], "target")
+        self.assertEqual(record["progress_callers"], ["finish_progress"])
+        self.assertEqual(
+            record["terminating_condition_function"], "lock_for_progress")
+        self.assertEqual(record["terminating_condition_call_count"], 1)
+        self.assertEqual(
+            record["terminating_condition_progress_edge_count"], 1)
+        self.assertEqual(
+            record["terminating_condition_argument"], "progress-result")
+        self.assertEqual(
+            record["terminating_condition_transform"], "llvm-always-inline")
+        self.assertEqual(
+            record["control_flow_identity"],
+            "target->[finish_progress]->lock_for_progress=>inline[finish_progress]")
+      for provenance_record in payload["records"]:
+        self.assertEqual(provenance_record["progress_function_transform"],
+                         "llvm-callsite-always-inline")
+        self.assertEqual(provenance_record["lowered_instance_count"], 2)
+        self.assertEqual(provenance_record["progress_inline_caller"],
+                         "finish_progress")
+        self.assertEqual(provenance_record["progress_function_call_count"], 2)
       self.assertIsNone(direct["allocator_cache_global"])
       self.assertEqual(direct["object_type"], "struct.list_head")
       self.assertEqual(direct["canonical_access_offset"], 0)
@@ -127,6 +170,7 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(direct["progress_cast"],
                        "successor-mutable-map-value")
       self.assertEqual(direct["kfunc_call_count"], 0)
+      self.assertEqual(direct["arena_root_binding_count"], 4)
       self.assertIsNone(direct["kfunc_symbol"])
       self.assertEqual(direct["runtime_virtual_base"], 0xffffffff90000000)
       self.assertEqual(direct["runtime_arena_bytes"], 33554432)
@@ -150,18 +194,56 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(record["emitted_access_offset"], 0)
       self.assertEqual(record["progress_source_offset"], 152)
       self.assertEqual(record["kfunc_symbol"], "bpf_rdonly_cast")
-      self.assertEqual(record["kfunc_call_count"], 2)
+      self.assertEqual(record["kfunc_call_count"], 4)
+      self.assertEqual(record["arena_root_binding_count"], 0)
       self.assertGreater(record["object_btf_id"], 0)
       self.assertGreater(record["kfunc_btf_id"], 0)
-      subprocess.run(
-          ["opt", "-passes=verify", "-disable-output", str(transformed)],
-          check=True)
+      self.assertEqual(progress["function"], "target")
+      self.assertEqual(progress["object_type"], "struct.dentry")
+      self.assertEqual(progress["verifier_object_span"], 160)
+      self.assertEqual(progress["lowered_instance_count"], 2)
+      self.assertEqual(progress["arena_root_binding_count"], 2)
+      self.assertEqual(progress["mutability"],
+                       "successor-owned-writable-arena")
+      self.assertEqual(progress["ownership_proof"],
+                       "source-member-load-with-successor-arena-bound")
+      self.assertEqual(progress["pointer_control"],
+                       "progress-pointer-or-null")
+      self.assertEqual(progress["relation_kind"],
+                       "returned-progress-induction")
+      self.assertEqual(progress["representation"],
+                       "source-loaded-mutable-object")
+      self.assertEqual(progress["root_comparison"], "eq-current-object")
+      self.assertEqual(progress["termination_transform"],
+                       "llvm-volatile-pointer-or-null")
+      self.assertTrue(progress["fail_closed_on_ambiguity"])
+      self.assertGreater(progress["load_instruction_ordinal"], 0)
+      self.assertEqual(progress["runtime_virtual_base"], 0xffffffff90000000)
+      self.assertEqual(progress["runtime_arena_bytes"], 33554432)
+      self.assertEqual(progress["relocation_symbol"],
+                       progress["arena_root_symbol"])
+      self.assertNotEqual(progress["arena_root_symbol"],
+                          direct["arena_root_symbol"])
+      self.assertEqual(
+          len({record["identity"] for record in payload["records"]} |
+              {progress["identity"]}), 3)
+      inlined = tmp_path / "inlined.ll"
+      subprocess.run([
+          "opt", "--passes=always-inline,verify", "-S", str(transformed),
+          "-o", str(inlined),
+      ], check=True)
+      inlined.replace(transformed)
       transformed_ir = transformed.read_text()
+      self.assertIn("__ebpfos_successor_mutable_progress_arena_root",
+                    transformed_ir)
+      self.assertIn("volatile", transformed_ir)
       self.assertRegex(
           transformed_ir,
           re.compile(r"phi ptr .*%ebpfos\.progress\.object.*"
                      r"%ebpfos\.pointer\.progress"))
       self.assertIn("icmp eq ptr", transformed_ir)
+      self.assertNotRegex(
+          transformed_ir, re.compile(r"call .*@lock_for_progress"))
       bpf_object = tmp_path / "transformed.o"
       subprocess.run(
           ["llc", "-march=bpf", "-filetype=obj", str(transformed),
@@ -190,7 +272,7 @@ class PointerProvenanceTest(unittest.TestCase):
       progress_loads = [index for index, (opcode, _, offset, _)
                         in enumerate(instructions)
                         if opcode == 0x79 and offset == 152]
-      self.assertEqual(len(progress_loads), 2)
+      self.assertEqual(len(progress_loads), 4)
       progress_load = progress_loads[-1]
       termination = next(
           index for index in range(progress_load + 1, len(instructions))
@@ -213,9 +295,13 @@ class PointerProvenanceTest(unittest.TestCase):
           re.compile(r"store .*%ebpfos\.(?:initial|progress)\.object"))
       relocations = subprocess.check_output(
           ["llvm-readelf", "-r", str(bpf_object)], text=True)
-      self.assertEqual(relocations.count("bpf_rdonly_cast"), 2)
-      self.assertGreaterEqual(
-          relocations.count("__ebpfos_successor_mutable_arena_root"), 1)
+      self.assertEqual(relocations.count("bpf_rdonly_cast"), 4)
+      self.assertNotIn("lock_for_progress", relocations)
+      self.assertEqual(
+          relocations.count("__ebpfos_successor_mutable_arena_root"), 4)
+      self.assertEqual(
+          relocations.count(
+              "__ebpfos_successor_mutable_progress_arena_root"), 2)
 
 
 if __name__ == "__main__":

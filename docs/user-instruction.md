@@ -115,3 +115,9 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 ---
 
 你也要想想 busybox 下一个 milestone 是啥? 能不能尽快? 能不能并行多个 agent 去做(不要切换 branch 和工作区) .
+
+---
+
+“是不是太严格了. 我只需要我的原话, 最快速度吧 busybox 搞定”
+
+“然后先去 commit push”

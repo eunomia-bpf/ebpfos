@@ -171,20 +171,41 @@ def llvm_ptrtoint_functions(paths: Sequence[pathlib.Path]) -> set[str]:
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
-    if set(payload) != {"artifact_kind", "module", "records"}:
+    if set(payload) != {
+            "artifact_kind", "module", "progress_induction", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v6":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v8":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
     if not isinstance(payload["records"], list) or len(payload["records"]) != 2:
         fail("pointer provenance records are invalid")
+    progress_required = {
+        "arena_root_binding_count", "arena_root_symbol",
+        "control_flow_identity", "fail_closed_on_ambiguity", "function",
+        "identity", "load_instruction_ordinal", "lowered_instance_count",
+        "mutability", "object_type", "ownership_proof", "pointer_control",
+        "relation_kind", "relocation_symbol", "representation",
+        "root_comparison", "runtime_arena_bytes", "runtime_virtual_base",
+        "termination_transform", "verifier_object_span",
+    }
+    progress_induction = payload["progress_induction"]
+    if (not isinstance(progress_induction, dict) or
+            set(progress_induction) != progress_required):
+        fail("returned-pointer induction schema changed")
     required = {
         "arena_root_symbol", "allocator_cache_global",
         "backedge_instruction_ordinal",
         "backedge_on_nonnull",
         "canonical_access_offset", "comparison_instruction_ordinal",
         "comparison_predicate", "debug_column", "debug_line",
+        "control_flow_identity", "progress_callers",
+        "arena_root_binding_count", "lowered_instance_count",
+        "progress_function_transform",
+        "progress_function_call_count", "progress_inline_caller",
+        "terminating_condition_progress_edge_count",
+        "terminating_condition_argument", "terminating_condition_call_count",
+        "terminating_condition_function", "terminating_condition_transform",
         "emitted_access_offset", "function",
         "identity", "initial_cast", "initial_load_instruction_ordinal",
         "instruction_ordinal", "kfunc_btf_id", "kfunc_call_count",
@@ -224,6 +245,39 @@ def load_pointer_provenance(
                     for name in ("kfunc_btf_id", "object_btf_id"))
 ):
             fail("pointer provenance progress relation is invalid")
+        expected_control_identity = (
+            f'{record["function"]}->['
+            f'{",".join(record["progress_callers"])}]->'
+            f'{record["terminating_condition_function"]}=>inline['
+            f'{record["progress_inline_caller"]}]'
+        )
+        if (
+            not isinstance(record["progress_callers"], list)
+            or not record["progress_callers"]
+            or any(
+                not isinstance(caller, str) or not caller
+                for caller in record["progress_callers"])
+            or record["progress_callers"] != sorted(set(record["progress_callers"]))
+            or not isinstance(record["terminating_condition_function"], str)
+            or not record["terminating_condition_function"]
+            or not isinstance(record["terminating_condition_call_count"], int)
+            or record["terminating_condition_call_count"]
+            < len(record["progress_callers"])
+            or record["terminating_condition_call_count"]
+            > 2 * len(record["progress_callers"])
+            or record["terminating_condition_progress_edge_count"]
+            != len(record["progress_callers"])
+            or record["terminating_condition_argument"] != "progress-result"
+            or record["terminating_condition_transform"] != "llvm-always-inline"
+            or record["control_flow_identity"] != expected_control_identity
+            or record["progress_function_transform"] != "llvm-callsite-always-inline"
+            or not isinstance(record["progress_inline_caller"], str)
+            or record["progress_inline_caller"] not in record["progress_callers"]
+            or not isinstance(record["progress_function_call_count"], int)
+            or record["progress_function_call_count"] <= 0
+            or record["lowered_instance_count"] != (1 if record["progress_function_call_count"] == 1 else 2)
+        ):
+            fail("pointer provenance control-flow identity is invalid")
         projected = record["representation"] == \
             "embedded-node-to-object-base"
         if (projected and
@@ -237,7 +291,8 @@ def load_pointer_provenance(
                  record["initial_cast"] != "bpf-rdonly-cast-btf" or
                  record["progress_cast"] != "bpf-rdonly-cast-btf" or
                  record["kfunc_symbol"] != "bpf_rdonly_cast" or
-                 record["kfunc_call_count"] != 2 or
+                 record["kfunc_call_count"] != 2 * record["lowered_instance_count"] or
+                record["arena_root_binding_count"] != 0 or
                  not record["relocation_symbol"].startswith(
                      "__ebpfos_bpf_rdonly_cast_") or
                  record["arena_root_symbol"] is not None or
@@ -254,6 +309,8 @@ def load_pointer_provenance(
                  record["progress_cast"] != "successor-mutable-map-value" or
                  record["kfunc_symbol"] is not None or
                  record["kfunc_call_count"] != 0 or
+                record["arena_root_binding_count"]
+                != 2 * record["lowered_instance_count"] or
                  record["arena_root_symbol"] !=
                  "__ebpfos_successor_mutable_arena_root" or
                  record["relocation_symbol"] != record["arena_root_symbol"] or
@@ -271,16 +328,71 @@ def load_pointer_provenance(
             fail("direct pointer provenance identity is invalid")
     if ({record["representation"] for record in payload["records"]} !=
             {"embedded-node-to-object-base", "typed-object-chain"} or
+            len({record["control_flow_identity"] for record in payload["records"]}) != 1 or
             len({record["identity"] for record in payload["records"]}) != 2 or
             len({record["object_btf_id"] for record in payload["records"]}) != 2 or
             len({record["kfunc_btf_id"] for record in payload["records"]}) != 1 or
             len({record["relocation_symbol"]
                  for record in payload["records"]}) != 2):
         fail("pointer provenance relation closure is invalid")
+    mutable = next(
+        record for record in payload["records"]
+        if record["representation"] == "typed-object-chain")
+    projected = next(
+        record for record in payload["records"]
+        if record["representation"] == "embedded-node-to-object-base")
+    if (
+            not isinstance(progress_induction["identity"], str) or
+            not progress_induction["identity"] or
+            progress_induction["identity"] in
+            {record["identity"] for record in payload["records"]} or
+            not isinstance(progress_induction["load_instruction_ordinal"], int) or
+            progress_induction["load_instruction_ordinal"] <= 0 or
+            progress_induction["function"] != mutable["function"] or
+            progress_induction["control_flow_identity"] !=
+            mutable["control_flow_identity"] or
+            not isinstance(progress_induction["lowered_instance_count"], int) or
+            progress_induction["lowered_instance_count"] <= 0 or
+            progress_induction["lowered_instance_count"] !=
+            mutable["lowered_instance_count"] or
+            progress_induction["arena_root_binding_count"] !=
+            progress_induction["lowered_instance_count"] or
+            progress_induction["mutability"] !=
+            "successor-owned-writable-arena" or
+            progress_induction["object_type"] != projected["object_type"] or
+            progress_induction["ownership_proof"] !=
+            "source-member-load-with-successor-arena-bound" or
+            progress_induction["pointer_control"] !=
+            "progress-pointer-or-null" or
+            progress_induction["relation_kind"] !=
+            "returned-progress-induction" or
+            progress_induction["representation"] !=
+            "source-loaded-mutable-object" or
+            progress_induction["root_comparison"] != "eq-current-object" or
+            progress_induction["termination_transform"] !=
+            "llvm-volatile-pointer-or-null" or
+            progress_induction["fail_closed_on_ambiguity"] is not True or
+            not isinstance(progress_induction["verifier_object_span"], int) or
+            not 8 <= progress_induction["verifier_object_span"] <=
+            mutable["runtime_arena_bytes"] or
+            progress_induction["runtime_virtual_base"] !=
+            mutable["runtime_virtual_base"] or
+            progress_induction["runtime_arena_bytes"] !=
+            mutable["runtime_arena_bytes"] or
+            not isinstance(progress_induction["arena_root_symbol"], str) or
+            not progress_induction["arena_root_symbol"] or
+            progress_induction["relocation_symbol"] !=
+            progress_induction["arena_root_symbol"] or
+            progress_induction["arena_root_symbol"] ==
+            mutable["arena_root_symbol"] or
+            len({record["relocation_symbol"] for record in payload["records"]} |
+                {progress_induction["relocation_symbol"]}) != 3):
+        fail("returned-pointer induction identity is invalid")
     payload["sidecar_sha256"] = (
         "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
     payload["llvm_sha256"] = (
         "sha256:" + hashlib.sha256(llvm_path.read_bytes()).hexdigest())
+    payload["mutable_root_relations"] = [mutable, progress_induction]
     return payload
 
 
@@ -943,7 +1055,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             if (kind == "R_BPF_64_64" and
                     relocation.get("provenance") ==
                     "llvm-mutable-arena-root-provenance"):
-                records = pointer_provenance.get("records", [])
+                records = pointer_provenance.get("mutable_root_relations", [])
                 matches = [record for record in records
                            if record.get("identity") ==
                            relocation.get("provider_id") and

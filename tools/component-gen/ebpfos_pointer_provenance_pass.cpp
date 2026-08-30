@@ -20,6 +20,7 @@ struct LLVMOpaqueUse;
 struct LLVMOpaqueBuilder;
 struct LLVMOpaqueType;
 struct LLVMOpaqueTargetData;
+struct LLVMOpaqueAttribute;
 using LLVMContextRef = LLVMOpaqueContext *;
 using LLVMMemoryBufferRef = LLVMOpaqueMemoryBuffer *;
 using LLVMModuleRef = LLVMOpaqueModule *;
@@ -29,6 +30,7 @@ using LLVMUseRef = LLVMOpaqueUse *;
 using LLVMBuilderRef = LLVMOpaqueBuilder *;
 using LLVMTypeRef = LLVMOpaqueType *;
 using LLVMTargetDataRef = LLVMOpaqueTargetData *;
+using LLVMAttributeRef = LLVMOpaqueAttribute *;
 
 LLVMContextRef LLVMContextCreate(void);
 void LLVMContextDispose(LLVMContextRef);
@@ -55,6 +57,16 @@ LLVMValueRef LLVMGetNextInstruction(LLVMValueRef);
 char *LLVMPrintValueToString(LLVMValueRef);
 LLVMValueRef LLVMGetOperand(LLVMValueRef, unsigned);
 int LLVMGetNumOperands(LLVMValueRef);
+LLVMValueRef LLVMGetCalledValue(LLVMValueRef);
+LLVMValueRef LLVMIsAFunction(LLVMValueRef);
+unsigned LLVMGetEnumAttributeKindForName(const char *, size_t);
+LLVMAttributeRef LLVMCreateEnumAttribute(LLVMContextRef, unsigned,
+                                         uint64_t);
+void LLVMAddAttributeAtIndex(LLVMValueRef, unsigned, LLVMAttributeRef);
+void LLVMAddCallSiteAttribute(LLVMValueRef, unsigned, LLVMAttributeRef);
+void LLVMRemoveEnumAttributeAtIndex(LLVMValueRef, unsigned, unsigned);
+unsigned LLVMCountParams(LLVMValueRef);
+LLVMValueRef LLVMGetParam(LLVMValueRef, unsigned);
 LLVMValueRef LLVMIsAConstantInt(LLVMValueRef);
 LLVMValueRef LLVMIsAAllocaInst(LLVMValueRef);
 LLVMValueRef LLVMIsACallInst(LLVMValueRef);
@@ -63,6 +75,8 @@ long long LLVMConstIntGetSExtValue(LLVMValueRef);
 LLVMValueRef LLVMIsALoadInst(LLVMValueRef);
 LLVMValueRef LLVMIsAGetElementPtrInst(LLVMValueRef);
 LLVMValueRef LLVMIsAPHINode(LLVMValueRef);
+LLVMValueRef LLVMIsAReturnInst(LLVMValueRef);
+LLVMValueRef LLVMIsASelectInst(LLVMValueRef);
 LLVMValueRef LLVMIsAICmpInst(LLVMValueRef);
 LLVMValueRef LLVMIsABranchInst(LLVMValueRef);
 LLVMUseRef LLVMGetFirstUse(LLVMValueRef);
@@ -81,6 +95,7 @@ int LLVMIsNull(LLVMValueRef);
 LLVMValueRef LLVMGetNamedGlobal(LLVMModuleRef, const char *);
 LLVMValueRef LLVMAddGlobal(LLVMModuleRef, LLVMTypeRef, const char *);
 LLVMTypeRef LLVMTypeOf(LLVMValueRef);
+LLVMTypeRef LLVMGetGEPSourceElementType(LLVMValueRef);
 LLVMTypeRef LLVMInt8TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt32TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt64TypeInContext(LLVMContextRef);
@@ -105,6 +120,16 @@ LLVMValueRef LLVMBuildOr(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
 LLVMValueRef LLVMBuildCall2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
                             LLVMValueRef *, unsigned, const char *);
 LLVMValueRef LLVMBuildBr(LLVMBuilderRef, LLVMBasicBlockRef);
+LLVMValueRef LLVMBuildCondBr(LLVMBuilderRef, LLVMValueRef, LLVMBasicBlockRef,
+                             LLVMBasicBlockRef);
+LLVMValueRef LLVMBuildSelect(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
+                             LLVMValueRef, const char *);
+LLVMValueRef LLVMBuildAlloca(LLVMBuilderRef, LLVMTypeRef, const char *);
+LLVMValueRef LLVMBuildStore(LLVMBuilderRef, LLVMValueRef, LLVMValueRef);
+LLVMValueRef LLVMBuildLoad2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
+                            const char *);
+void LLVMSetVolatile(LLVMValueRef, int);
+LLVMValueRef LLVMConstNull(LLVMTypeRef);
 LLVMValueRef LLVMBuildPhi(LLVMBuilderRef, LLVMTypeRef, const char *);
 void LLVMAddIncoming(LLVMValueRef, LLVMValueRef *, LLVMBasicBlockRef *,
                      unsigned);
@@ -154,6 +179,29 @@ std::string escape(const std::string &value) {
   return out.str();
 }
 
+std::string join_strings(const std::vector<std::string> &values,
+                         const std::string &delimiter) {
+    std::ostringstream out;
+    for (size_t index = 0; index < values.size(); ++index) {
+        if (index)
+            out << delimiter;
+        out << values[index];
+    }
+    return out.str();
+}
+
+std::string json_string_array(const std::vector<std::string> &values) {
+    std::ostringstream out;
+    out << "[";
+    for (size_t index = 0; index < values.size(); ++index) {
+        if (index)
+            out << ",";
+        out << "\"" << escape(values[index]) << "\"";
+    }
+    out << "]";
+    return out.str();
+}
+
 unsigned instruction_ordinal(LLVMValueRef function, LLVMValueRef selected) {
   unsigned ordinal = 0;
   for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
@@ -194,6 +242,13 @@ struct Relation {
   uint32_t object_btf_id = 0;
   bool mutable_arena = false;
     uint64_t mutable_object_span = 0;
+    std::vector<std::string> progress_callers;
+    LLVMValueRef terminating_condition_function = nullptr;
+    uint32_t terminating_condition_call_count = 0;
+    uint32_t terminating_condition_progress_edge_count = 0;
+    std::string progress_inline_caller;
+    uint32_t progress_function_call_count = 0;
+    uint32_t lowered_instance_count = 0;
 };
 
 bool admissible_chain(LLVMValueRef function, LLVMValueRef origin,
@@ -403,6 +458,386 @@ bool unique_successor_alloca_store(LLVMModuleRef module,
     return relation.mutable_object_span >= 8;
 }
 
+bool call_uses_progress_value(LLVMValueRef call, LLVMValueRef value) {
+    const int operands = LLVMGetNumOperands(call);
+    for (int index = 0; index < operands; ++index) {
+        LLVMValueRef operand = LLVMGetOperand(
+            call, static_cast<unsigned>(index));
+        if (operand == value)
+            return true;
+        if (!LLVMIsAPHINode(operand))
+            continue;
+        const unsigned incoming = LLVMCountIncoming(operand);
+        for (unsigned incoming_index = 0; incoming_index < incoming;
+             ++incoming_index) {
+            if (LLVMGetIncomingValue(operand, incoming_index) == value)
+                return true;
+        }
+    }
+    return false;
+}
+
+LLVMValueRef call_progress_operand(LLVMValueRef call, LLVMValueRef value) {
+    LLVMValueRef result = nullptr;
+    const int operands = LLVMGetNumOperands(call);
+    for (int index = 0; index < operands; ++index) {
+        LLVMValueRef operand = LLVMGetOperand(
+            call, static_cast<unsigned>(index));
+        bool matches = operand == value;
+        if (!matches && LLVMIsAPHINode(operand)) {
+            for (unsigned incoming = 0; incoming < LLVMCountIncoming(operand);
+                 ++incoming)
+                if (LLVMGetIncomingValue(operand, incoming) == value)
+                    matches = true;
+        }
+        if (!matches)
+            continue;
+        if (result && result != operand)
+            fail("eBPFOS terminating condition progress operand is ambiguous");
+        result = operand;
+    }
+    return result;
+}
+
+bool call_controls_conditional_branch(LLVMValueRef call) {
+    for (LLVMUseRef use = LLVMGetFirstUse(call); use;
+         use = LLVMGetNextUse(use)) {
+        LLVMValueRef user = LLVMGetUser(use);
+        if (LLVMIsABranchInst(user) && LLVMGetNumOperands(user) == 3 &&
+            LLVMGetOperand(user, 0) == call)
+            return true;
+    }
+    return false;
+}
+
+struct TerminatingConditionCandidate {
+    LLVMValueRef caller = nullptr;
+    LLVMValueRef function = nullptr;
+    LLVMValueRef progress_call = nullptr;
+    LLVMValueRef condition_call = nullptr;
+    LLVMValueRef condition_value = nullptr;
+};
+
+struct ProgressControl {
+    LLVMValueRef function = nullptr;
+    LLVMValueRef caller = nullptr;
+    LLVMValueRef progress_call = nullptr;
+    LLVMValueRef condition_call = nullptr;
+    LLVMValueRef condition_value = nullptr;
+    LLVMValueRef condition_branch = nullptr;
+    LLVMValueRef induction_load = nullptr;
+    LLVMValueRef root_compare = nullptr;
+    LLVMValueRef root_branch = nullptr;
+    LLVMBasicBlockRef root_block = nullptr;
+    LLVMBasicBlockRef nonroot_block = nullptr;
+    LLVMTypeRef object_type = nullptr;
+    std::string object_type_name;
+    uint64_t object_span = 0;
+};
+
+bool value_contains_induction(LLVMValueRef value, LLVMValueRef induction,
+                              std::vector<LLVMValueRef> &seen) {
+    if (value == induction)
+        return true;
+    if (std::find(seen.begin(), seen.end(), value) != seen.end())
+        return false;
+    seen.push_back(value);
+    if (LLVMIsAPHINode(value)) {
+        for (unsigned index = 0; index < LLVMCountIncoming(value); ++index)
+            if (value_contains_induction(LLVMGetIncomingValue(value, index),
+                                         induction, seen))
+                return true;
+        return false;
+    }
+    if (LLVMIsASelectInst(value)) {
+        for (unsigned index = 1; index < 3; ++index)
+            if (value_contains_induction(LLVMGetOperand(value, index),
+                                         induction, seen))
+                return true;
+    }
+    return false;
+}
+
+bool reaches_return(LLVMValueRef function, LLVMValueRef induction) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+        LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+        if (!terminator || !LLVMIsAReturnInst(terminator) ||
+            LLVMGetNumOperands(terminator) != 1)
+            continue;
+        std::vector<LLVMValueRef> seen;
+        if (value_contains_induction(LLVMGetOperand(terminator, 0), induction,
+                                     seen))
+            return true;
+    }
+    return false;
+}
+
+ProgressControl discover_progress_control(
+    LLVMModuleRef module, const TerminatingConditionCandidate &candidate) {
+    ProgressControl result;
+    result.function = LLVMGetCalledValue(candidate.progress_call);
+    result.caller = candidate.caller;
+    result.progress_call = candidate.progress_call;
+    result.condition_call = candidate.condition_call;
+    result.condition_value = candidate.condition_value;
+    if (!result.condition_value)
+        fail("eBPFOS terminating condition progress value is absent");
+    if (!result.function || LLVMCountParams(result.function) != 1)
+        fail("eBPFOS progress induction function must have one pointer input");
+    LLVMValueRef parameter = LLVMGetParam(result.function, 0);
+    std::vector<ProgressControl> matches;
+    const std::regex object_pattern(
+        "getelementptr[^\\n]*%(struct\\.[A-Za-z0-9$._-]+)");
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(result.function);
+         block; block = LLVMGetNextBasicBlock(block)) {
+        for (LLVMValueRef load = LLVMGetFirstInstruction(block); load;
+             load = LLVMGetNextInstruction(load)) {
+            if (!LLVMIsALoadInst(load) ||
+                LLVMTypeOf(load) != LLVMTypeOf(candidate.progress_call) ||
+                !reaches_return(result.function, load))
+                continue;
+            LLVMValueRef address = LLVMGetOperand(load, 0);
+            if (!LLVMIsAGetElementPtrInst(address) ||
+                LLVMGetOperand(address, 0) != parameter)
+                continue;
+            LLVMValueRef comparison = nullptr;
+            LLVMValueRef branch = nullptr;
+            for (LLVMUseRef use = LLVMGetFirstUse(load); use;
+                 use = LLVMGetNextUse(use)) {
+                LLVMValueRef user = LLVMGetUser(use);
+                if (!LLVMIsAICmpInst(user) ||
+                    LLVMGetICmpPredicate(user) != 32 ||
+                    !((LLVMGetOperand(user, 0) == load &&
+                       LLVMGetOperand(user, 1) == parameter) ||
+                      (LLVMGetOperand(user, 1) == load &&
+                       LLVMGetOperand(user, 0) == parameter)))
+                    continue;
+                if (comparison)
+                    fail("eBPFOS progress root comparison is ambiguous");
+                comparison = user;
+            }
+            if (!comparison)
+                continue;
+            for (LLVMUseRef use = LLVMGetFirstUse(comparison); use;
+                 use = LLVMGetNextUse(use)) {
+                LLVMValueRef user = LLVMGetUser(use);
+                if (!LLVMIsABranchInst(user) ||
+                    LLVMGetNumOperands(user) != 3 ||
+                    LLVMGetOperand(user, 0) != comparison)
+                    continue;
+                if (branch)
+                    fail("eBPFOS progress root branch is ambiguous");
+                branch = user;
+            }
+            if (!branch)
+                continue;
+            LLVMBasicBlockRef root_block = LLVMGetSuccessor(branch, 0);
+            LLVMBasicBlockRef nonroot_block = LLVMGetSuccessor(branch, 1);
+            unsigned nonroot_uses = 0;
+            for (LLVMUseRef use = LLVMGetFirstUse(load); use;
+                 use = LLVMGetNextUse(use)) {
+                LLVMValueRef user = LLVMGetUser(use);
+                const bool dereferences =
+                    LLVMIsAGetElementPtrInst(user) ||
+                    (LLVMIsALoadInst(user) &&
+                     LLVMGetOperand(user, 0) == load) ||
+                    (LLVMIsAStoreInst(user) &&
+                     LLVMGetOperand(user, 1) == load);
+                if (dereferences &&
+                    LLVMGetInstructionParent(user) == nonroot_block)
+                    ++nonroot_uses;
+            }
+            if (!nonroot_uses)
+                continue;
+            std::smatch object_match;
+            const std::string address_ir = printed(address);
+            if (!std::regex_search(address_ir, object_match, object_pattern))
+                continue;
+            ProgressControl match = result;
+            match.induction_load = load;
+            match.root_compare = comparison;
+            match.root_branch = branch;
+            match.root_block = root_block;
+            match.nonroot_block = nonroot_block;
+            match.object_type = LLVMGetGEPSourceElementType(address);
+            match.object_type_name = object_match[1].str();
+            match.object_span = LLVMABISizeOfType(
+                LLVMGetModuleDataLayout(module), match.object_type);
+            if (match.object_span < 8)
+                fail("eBPFOS progress induction object extent is invalid");
+            matches.push_back(match);
+        }
+    }
+    if (matches.size() != 1)
+        fail("eBPFOS returned progress induction must be unique");
+    result = matches.front();
+    unsigned condition_branch_uses = 0;
+    for (LLVMUseRef use = LLVMGetFirstUse(result.condition_call); use;
+         use = LLVMGetNextUse(use)) {
+        LLVMValueRef user = LLVMGetUser(use);
+        if (LLVMIsABranchInst(user) && LLVMGetNumOperands(user) == 3 &&
+            LLVMGetOperand(user, 0) == result.condition_call) {
+            result.condition_branch = user;
+            ++condition_branch_uses;
+        } else {
+            fail("eBPFOS terminating condition has a non-control use");
+        }
+    }
+    if (condition_branch_uses != 1)
+        fail("eBPFOS terminating condition branch must be unique");
+    return result;
+}
+
+ProgressControl bind_terminating_condition(LLVMContextRef context,
+                                           LLVMModuleRef module,
+                                           std::vector<Relation> &relations) {
+    if (relations.empty())
+        fail("eBPFOS pointer provenance relation is absent");
+    LLVMValueRef progress_function = relations.front().function;
+    std::vector<TerminatingConditionCandidate> candidates;
+    for (LLVMUseRef use = LLVMGetFirstUse(progress_function); use;
+         use = LLVMGetNextUse(use)) {
+        LLVMValueRef progress_call = LLVMGetUser(use);
+        if (!LLVMIsACallInst(progress_call) ||
+            LLVMGetCalledValue(progress_call) != progress_function)
+            continue;
+        LLVMValueRef caller = LLVMGetBasicBlockParent(
+            LLVMGetInstructionParent(progress_call));
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+             block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+                 instruction; instruction = LLVMGetNextInstruction(instruction)) {
+                if (!LLVMIsACallInst(instruction) ||
+                    !call_uses_progress_value(instruction, progress_call) ||
+                    !call_controls_conditional_branch(instruction))
+                    continue;
+                LLVMValueRef condition_function =
+                    LLVMGetCalledValue(instruction);
+                if (!LLVMIsAFunction(condition_function) ||
+                    condition_function == progress_function)
+                    continue;
+                const auto duplicate = std::find_if(
+                    candidates.begin(), candidates.end(),
+                    [&](const TerminatingConditionCandidate &candidate) {
+                        return candidate.caller == caller &&
+                               candidate.function == condition_function;
+                    });
+                if (duplicate == candidates.end())
+                    candidates.push_back(
+                        {caller, condition_function, progress_call,
+                         instruction,
+                         call_progress_operand(instruction, progress_call)});
+            }
+        }
+    }
+    if (candidates.empty())
+        fail("eBPFOS progress-result terminating condition is absent");
+    uint32_t progress_function_call_count = 0;
+    for (LLVMUseRef use = LLVMGetFirstUse(progress_function); use;
+         use = LLVMGetNextUse(use)) {
+        LLVMValueRef user = LLVMGetUser(use);
+        if (LLVMIsACallInst(user) &&
+            LLVMGetCalledValue(user) == progress_function)
+            ++progress_function_call_count;
+    }
+    if (!progress_function_call_count)
+        fail("eBPFOS progress function has no direct lowering instance");
+    LLVMValueRef condition_function = candidates.front().function;
+    uint32_t condition_calls = 0;
+    std::vector<std::string> progress_callers;
+    for (const TerminatingConditionCandidate &candidate : candidates) {
+        if (candidate.function != condition_function)
+            fail("eBPFOS progress-result terminating condition is ambiguous");
+        uint32_t caller_condition_calls = 0;
+        uint32_t progress_result_calls = 0;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(candidate.caller);
+             block; block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+                 instruction;
+                 instruction = LLVMGetNextInstruction(instruction)) {
+                if (!LLVMIsACallInst(instruction) ||
+                    LLVMGetCalledValue(instruction) != condition_function ||
+                    !call_controls_conditional_branch(instruction))
+                    continue;
+                ++caller_condition_calls;
+                if (call_uses_progress_value(instruction,
+                                             candidate.progress_call))
+                    ++progress_result_calls;
+            }
+        }
+        if (!caller_condition_calls || caller_condition_calls > 2 ||
+            progress_result_calls != 1)
+            fail("eBPFOS terminating condition does not preserve one progress-result edge");
+        condition_calls += caller_condition_calls;
+        progress_callers.push_back(name(candidate.caller));
+    }
+    std::sort(progress_callers.begin(), progress_callers.end());
+    if (std::adjacent_find(progress_callers.begin(), progress_callers.end()) !=
+        progress_callers.end())
+        fail("eBPFOS progress-result caller identity is ambiguous");
+    std::vector<TerminatingConditionCandidate> inline_candidates;
+    for (const TerminatingConditionCandidate &candidate : candidates) {
+        if (LLVMCountParams(candidate.caller) != 1)
+            continue;
+        LLVMValueRef initial_value = LLVMGetParam(candidate.caller, 0);
+        bool starts_from_parameter = false;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(candidate.caller);
+             block && !starts_from_parameter;
+             block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+                 instruction; instruction = LLVMGetNextInstruction(instruction)) {
+                if (LLVMIsACallInst(instruction) &&
+                    LLVMGetCalledValue(instruction) == condition_function &&
+                    call_controls_conditional_branch(instruction) &&
+                    call_uses_progress_value(instruction, initial_value)) {
+                    starts_from_parameter = true;
+                    break;
+                }
+            }
+        }
+        if (starts_from_parameter)
+            inline_candidates.push_back(candidate);
+    }
+    if (inline_candidates.size() != 1)
+        fail("eBPFOS progress inline caller must be unique");
+    const TerminatingConditionCandidate inline_candidate =
+        inline_candidates.front();
+    ProgressControl progress_control =
+        discover_progress_control(module, inline_candidate);
+    static constexpr char attribute_name[] = "alwaysinline";
+    const unsigned attribute_kind = LLVMGetEnumAttributeKindForName(
+        attribute_name, sizeof(attribute_name) - 1);
+    if (!attribute_kind)
+        fail("LLVM alwaysinline attribute is unavailable");
+    static constexpr char noinline_name[] = "noinline";
+    const unsigned noinline_kind = LLVMGetEnumAttributeKindForName(
+        noinline_name, sizeof(noinline_name) - 1);
+    if (noinline_kind)
+        LLVMRemoveEnumAttributeAtIndex(condition_function, ~0U,
+                                       noinline_kind);
+    LLVMAddAttributeAtIndex(
+        condition_function, ~0U,
+        LLVMCreateEnumAttribute(context, attribute_kind, 0));
+    if (noinline_kind)
+        LLVMRemoveEnumAttributeAtIndex(progress_function, ~0U, noinline_kind);
+    LLVMAddCallSiteAttribute(
+        inline_candidate.progress_call, ~0U,
+        LLVMCreateEnumAttribute(context, attribute_kind, 0));
+    for (Relation &relation : relations) {
+        relation.progress_callers = progress_callers;
+        relation.terminating_condition_function = condition_function;
+        relation.terminating_condition_call_count = condition_calls;
+        relation.terminating_condition_progress_edge_count =
+            static_cast<uint32_t>(progress_callers.size());
+        relation.progress_inline_caller = name(inline_candidate.caller);
+        relation.progress_function_call_count = progress_function_call_count;
+        relation.lowered_instance_count =
+            progress_function_call_count == 1 ? 1 : 2;
+    }
+    return progress_control;
+}
+
 std::vector<Relation> discover_relations(LLVMModuleRef module) {
   std::vector<Relation> projected;
   for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
@@ -571,6 +1006,189 @@ void guard_arena_offset(LLVMContextRef context, LLVMBuilderRef builder,
   LLVMSetOperand(branch, 0, invalid);
 }
 
+void redirect_phi_predecessor(LLVMContextRef context, LLVMBasicBlockRef block,
+                              LLVMBasicBlockRef old_predecessor,
+                              LLVMBasicBlockRef new_predecessor) {
+  std::vector<LLVMValueRef> phis;
+  for (LLVMValueRef phi = LLVMGetFirstInstruction(block);
+       phi && LLVMIsAPHINode(phi); phi = LLVMGetNextInstruction(phi))
+    phis.push_back(phi);
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  for (LLVMValueRef phi : phis) {
+    std::vector<LLVMValueRef> values;
+    std::vector<LLVMBasicBlockRef> blocks;
+    unsigned matches = 0;
+    for (unsigned index = 0; index < LLVMCountIncoming(phi); ++index) {
+      LLVMValueRef value = LLVMGetIncomingValue(phi, index);
+      LLVMBasicBlockRef incoming = LLVMGetIncomingBlock(phi, index);
+      if (incoming == old_predecessor) {
+        incoming = new_predecessor;
+        ++matches;
+      }
+      values.push_back(value);
+      blocks.push_back(incoming);
+    }
+    if (matches > 1)
+      fail("eBPFOS progress induction phi predecessor is ambiguous");
+    if (!matches)
+      continue;
+    LLVMPositionBuilderBefore(builder, phi);
+    LLVMValueRef replacement = LLVMBuildPhi(
+        builder, LLVMTypeOf(phi), "ebpfos.progress.redirected.phi");
+    LLVMAddIncoming(replacement, values.data(), blocks.data(),
+                    static_cast<unsigned>(values.size()));
+    LLVMReplaceAllUsesWith(phi, replacement);
+    LLVMInstructionEraseFromParent(phi);
+  }
+  LLVMDisposeBuilder(builder);
+}
+
+void duplicate_phi_predecessor(LLVMContextRef context, LLVMBasicBlockRef block,
+                               LLVMBasicBlockRef old_predecessor,
+                               LLVMBasicBlockRef new_predecessor) {
+  std::vector<LLVMValueRef> phis;
+  for (LLVMValueRef phi = LLVMGetFirstInstruction(block);
+       phi && LLVMIsAPHINode(phi); phi = LLVMGetNextInstruction(phi))
+    phis.push_back(phi);
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  for (LLVMValueRef phi : phis) {
+    std::vector<LLVMValueRef> values;
+    std::vector<LLVMBasicBlockRef> blocks;
+    LLVMValueRef incoming = nullptr;
+    unsigned matches = 0;
+    for (unsigned index = 0; index < LLVMCountIncoming(phi); ++index) {
+      LLVMValueRef value = LLVMGetIncomingValue(phi, index);
+      LLVMBasicBlockRef incoming_block = LLVMGetIncomingBlock(phi, index);
+      values.push_back(value);
+      blocks.push_back(incoming_block);
+      if (incoming_block == old_predecessor) {
+        incoming = value;
+        ++matches;
+      }
+    }
+    if (matches != 1)
+      fail("eBPFOS progress induction root phi is ambiguous");
+    values.push_back(incoming);
+    blocks.push_back(new_predecessor);
+    LLVMPositionBuilderBefore(builder, phi);
+    LLVMValueRef replacement = LLVMBuildPhi(
+        builder, LLVMTypeOf(phi), "ebpfos.progress.expanded.phi");
+    LLVMAddIncoming(replacement, values.data(), blocks.data(),
+                    static_cast<unsigned>(values.size()));
+    LLVMReplaceAllUsesWith(phi, replacement);
+    LLVMInstructionEraseFromParent(phi);
+  }
+  LLVMDisposeBuilder(builder);
+}
+
+void materialize_progress_induction(LLVMContextRef context,
+                                    LLVMValueRef arena_root,
+                                    uint64_t runtime_virtual_base,
+                                    uint64_t runtime_bytes,
+                                    const ProgressControl &control) {
+  if (!control.induction_load || !control.root_compare ||
+      !control.root_branch || control.object_span > runtime_bytes)
+    fail("eBPFOS progress induction identity is incomplete");
+  std::vector<LLVMValueRef> users;
+  for (LLVMUseRef use = LLVMGetFirstUse(control.induction_load); use;
+       use = LLVMGetNextUse(use))
+    users.push_back(LLVMGetUser(use));
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMPositionBuilderBefore(builder, control.root_branch);
+  LLVMValueRef offset = build_arena_offset(
+      context, builder, control.induction_load, runtime_virtual_base,
+      "ebpfos.returned.progress.arena.offset");
+  LLVMValueRef limit = LLVMConstInt(
+      LLVMInt64TypeInContext(context), runtime_bytes - control.object_span, 0);
+  LLVMValueRef outside = LLVMBuildICmp(
+      builder, 34, offset, limit, "ebpfos.returned.progress.outside.arena");
+
+  LLVMBasicBlockRef source_block =
+      LLVMGetInstructionParent(control.root_branch);
+  LLVMBasicBlockRef cast_block = LLVMAppendBasicBlockInContext(
+      context, control.function, "ebpfos.returned.progress.cast");
+  LLVMSetOperand(control.root_branch, 0, outside);
+  LLVMSetSuccessor(control.root_branch, 1, cast_block);
+
+  redirect_phi_predecessor(context, control.nonroot_block, source_block,
+                           cast_block);
+  duplicate_phi_predecessor(context, control.root_block, source_block,
+                            cast_block);
+
+  LLVMPositionBuilderAtEnd(builder, cast_block);
+  LLVMValueRef typed = build_mutable_arena_pointer(
+      context, builder, arena_root, offset,
+      "ebpfos.returned.progress.mutable.object");
+  LLVMValueRef parameter = LLVMGetParam(control.function, 0);
+  LLVMValueRef is_root = LLVMBuildICmp(
+      builder, 32, typed, parameter, "ebpfos.returned.progress.is.root");
+  LLVMBuildCondBr(builder, is_root, control.root_block,
+                  control.nonroot_block);
+
+  unsigned replacements = 0;
+  for (LLVMValueRef user : users) {
+    if (user == control.root_compare)
+      continue;
+    if (LLVMIsACallInst(user) && LLVMGetCalledValue(user) &&
+        name(LLVMGetCalledValue(user)).rfind("llvm.dbg.", 0) == 0)
+      continue;
+    if (LLVMIsAPHINode(user)) {
+      for (unsigned index = 0; index < LLVMCountIncoming(user); ++index) {
+        if (LLVMGetIncomingValue(user, index) != control.induction_load)
+          continue;
+        if (LLVMGetIncomingBlock(user, index) != control.nonroot_block)
+          fail("eBPFOS returned progress phi edge is not the non-root edge");
+        LLVMSetOperand(user, index, typed);
+        ++replacements;
+      }
+      continue;
+    }
+    if (LLVMGetInstructionParent(user) != control.nonroot_block)
+      fail("eBPFOS returned progress use escapes its proven non-root block");
+    for (int index = 0; index < LLVMGetNumOperands(user); ++index) {
+      if (LLVMGetOperand(user, static_cast<unsigned>(index)) !=
+          control.induction_load)
+        continue;
+      LLVMSetOperand(user, static_cast<unsigned>(index), typed);
+      ++replacements;
+    }
+  }
+  if (replacements < 2)
+    fail("eBPFOS returned progress induction has no load-bearing uses");
+  if (LLVMGetFirstUse(control.root_compare))
+    fail("eBPFOS obsolete progress root comparison remains live");
+  LLVMInstructionEraseFromParent(control.root_compare);
+  LLVMDisposeBuilder(builder);
+}
+
+void preserve_progress_pointer_condition(LLVMContextRef context,
+                                         const ProgressControl &control) {
+  LLVMTypeRef pointer_type = LLVMTypeOf(control.progress_call);
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMBasicBlockRef entry = LLVMGetFirstBasicBlock(control.caller);
+  LLVMValueRef first = entry ? LLVMGetFirstInstruction(entry) : nullptr;
+  if (!first)
+    fail("eBPFOS progress caller entry is empty");
+  LLVMPositionBuilderBefore(builder, first);
+  LLVMValueRef slot = LLVMBuildAlloca(
+      builder, pointer_type, "ebpfos.progress.termination.slot");
+
+  LLVMPositionBuilderBefore(builder, control.condition_branch);
+  LLVMValueRef selected = LLVMBuildSelect(
+      builder, control.condition_call, control.condition_value,
+      LLVMConstNull(pointer_type), "ebpfos.progress.termination.pointer");
+  LLVMValueRef store = LLVMBuildStore(builder, selected, slot);
+  LLVMSetVolatile(store, 1);
+  LLVMValueRef loaded = LLVMBuildLoad2(
+      builder, pointer_type, slot, "ebpfos.progress.termination.loaded");
+  LLVMSetVolatile(loaded, 1);
+  LLVMValueRef continues = LLVMBuildICmp(
+      builder, 33, loaded, LLVMConstNull(pointer_type),
+      "ebpfos.progress.termination.visible");
+  LLVMSetOperand(control.condition_branch, 0, continues);
+  LLVMDisposeBuilder(builder);
+}
+
 } // namespace
 
 int main(int argc, char **argv) {
@@ -607,6 +1225,26 @@ int main(int argc, char **argv) {
   }
 
   std::vector<Relation> relations = discover_relations(module);
+  LLVMTypeRef pointer_type = LLVMTypeOf(relations.front().initial_load);
+  const std::string arena_root_symbol =
+      "__ebpfos_successor_mutable_arena_root";
+  const std::string progress_arena_root_symbol =
+      "__ebpfos_successor_mutable_progress_arena_root";
+  if (LLVMGetNamedGlobal(module, arena_root_symbol.c_str()) ||
+      LLVMGetNamedGlobal(module, progress_arena_root_symbol.c_str()))
+    fail("successor mutable arena root identity is ambiguous");
+  LLVMValueRef arena_root = LLVMAddGlobal(
+      module, LLVMInt8TypeInContext(context), arena_root_symbol.c_str());
+  LLVMValueRef progress_arena_root = LLVMAddGlobal(
+      module, LLVMInt8TypeInContext(context),
+      progress_arena_root_symbol.c_str());
+  ProgressControl progress_control =
+      bind_terminating_condition(context, module, relations);
+  materialize_progress_induction(
+      context, progress_arena_root, runtime_virtual_base, runtime_bytes,
+      progress_control);
+  preserve_progress_pointer_condition(context, progress_control);
+
   const std::string dump = btf_dump(bpftool, vmlinux);
   const uint32_t kfunc_btf_id = unique_btf_id(
       dump, "FUNC", "bpf_rdonly_cast");
@@ -614,15 +1252,8 @@ int main(int argc, char **argv) {
     relation.object_btf_id = unique_btf_id(
         dump, "STRUCT", relation.object_name);
 
-  LLVMTypeRef pointer_type = LLVMTypeOf(relations.front().initial_load);
   LLVMTypeRef parameters[] = {pointer_type, LLVMInt32TypeInContext(context)};
   LLVMTypeRef cast_type = LLVMFunctionType(pointer_type, parameters, 2, 0);
-  const std::string arena_root_symbol =
-      "__ebpfos_successor_mutable_arena_root";
-  if (LLVMGetNamedGlobal(module, arena_root_symbol.c_str()))
-    fail("successor mutable arena root identity is ambiguous");
-  LLVMValueRef arena_root = LLVMAddGlobal(
-      module, LLVMInt8TypeInContext(context), arena_root_symbol.c_str());
   for (Relation &relation : relations) {
     relation.relocation_symbol = relation.mutable_arena
         ? arena_root_symbol
@@ -811,9 +1442,55 @@ guard_arena_offset(context, builder, relation.null_compare,
   std::ofstream sidecar(sidecar_output, std::ios::binary | std::ios::trunc);
   if (!sidecar)
     fail("cannot write provenance sidecar");
+  const Relation &control_relation = relations.front();
+  const unsigned progress_induction_ordinal = instruction_ordinal(
+      progress_control.function, progress_control.induction_load);
+  const std::string progress_induction_identity =
+      "llvm-returned-pointer-induction:" + name(progress_control.function) +
+      ":" + std::to_string(progress_induction_ordinal);
+  const std::string control_flow_identity =
+      control_relation.function_name + "->[" +
+      join_strings(control_relation.progress_callers, ",") + "]->" +
+      name(control_relation.terminating_condition_function) + "=>inline[" +
+      control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v6\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v8\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
+          << "  \"progress_induction\": {\n"
+          << "    \"arena_root_binding_count\": "
+          << control_relation.lowered_instance_count << ",\n"
+          << "    \"arena_root_symbol\": \""
+          << progress_arena_root_symbol << "\",\n"
+          << "    \"control_flow_identity\": \""
+          << escape(control_flow_identity) << "\",\n"
+          << "    \"fail_closed_on_ambiguity\": true,\n"
+          << "    \"function\": \""
+          << escape(name(progress_control.function)) << "\",\n"
+          << "    \"identity\": \""
+          << escape(progress_induction_identity) << "\",\n"
+          << "    \"load_instruction_ordinal\": "
+          << progress_induction_ordinal << ",\n"
+          << "    \"lowered_instance_count\": "
+          << control_relation.lowered_instance_count << ",\n"
+          << "    \"mutability\": \"successor-owned-writable-arena\",\n"
+          << "    \"object_type\": \""
+          << escape(progress_control.object_type_name) << "\",\n"
+          << "    \"ownership_proof\": "
+             "\"source-member-load-with-successor-arena-bound\",\n"
+          << "    \"pointer_control\": \"progress-pointer-or-null\",\n"
+          << "    \"relation_kind\": \"returned-progress-induction\",\n"
+          << "    \"relocation_symbol\": \""
+          << progress_arena_root_symbol << "\",\n"
+          << "    \"representation\": \"source-loaded-mutable-object\",\n"
+          << "    \"root_comparison\": \"eq-current-object\",\n"
+          << "    \"runtime_arena_bytes\": " << runtime_bytes << ",\n"
+          << "    \"runtime_virtual_base\": " << runtime_virtual_base
+          << ",\n"
+          << "    \"termination_transform\": "
+             "\"llvm-volatile-pointer-or-null\",\n"
+          << "    \"verifier_object_span\": "
+          << progress_control.object_span << "\n"
+          << "  },\n"
           << "  \"records\": [\n";
   for (size_t index = 0; index < relations.size(); ++index) {
     const Relation &relation = relations[index];
@@ -868,7 +1545,7 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"instruction_ordinal\": " << selected_ordinal << ",\n"
             << "      \"kfunc_btf_id\": " << kfunc_btf_id << ",\n"
             << "      \"kfunc_call_count\": "
-            << (relation.mutable_arena ? 0 : 2) << ",\n"
+            << (relation.mutable_arena ? 0 : 2 * relation.lowered_instance_count) << ",\n"
             << "      \"kfunc_symbol\": ";
     if (relation.mutable_arena)
       sidecar << "null,\n";
@@ -917,6 +1594,34 @@ guard_arena_offset(context, builder, relation.null_compare,
     sidecar << "      \"verifier_object_span\": "
             << (relation.mutable_arena ? relation.mutable_object_span
                                         : -relation.displacement + 8) << ",\n"
+            << "      \"progress_callers\": "
+            << json_string_array(relation.progress_callers) << ",\n"
+            << "      \"terminating_condition_function\": \""
+            << escape(name(relation.terminating_condition_function))
+            << "\",\n"
+            << "      \"terminating_condition_call_count\": "
+            << relation.terminating_condition_call_count << ",\n"
+            << "      \"terminating_condition_progress_edge_count\": "
+            << relation.terminating_condition_progress_edge_count << ",\n"
+            << "      \"terminating_condition_argument\": "
+               "\"progress-result\",\n"
+            << "      \"terminating_condition_transform\": "
+               "\"llvm-always-inline\",\n"
+            << "      \"progress_inline_caller\": \""
+            << escape(relation.progress_inline_caller) << "\",\n"
+            << "      \"progress_function_call_count\": "
+            << relation.progress_function_call_count << ",\n"
+            << "      \"progress_function_transform\": "
+               "\"llvm-callsite-always-inline\",\n"
+            << "      \"lowered_instance_count\": "
+            << relation.lowered_instance_count << ",\n"
+            << "      \"arena_root_binding_count\": "
+            << (relation.mutable_arena ? 2 * relation.lowered_instance_count
+                                       : 0)
+            << ",\n"
+            << "      \"control_flow_identity\": \""
+            << escape(control_flow_identity)
+            << "\",\n"
             << "      \"write_effect\": \""
             << (relation.mutable_arena ? "callee-mutates-embedded-object"
                                        : "read-only")
