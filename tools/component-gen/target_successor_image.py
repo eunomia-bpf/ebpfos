@@ -463,7 +463,9 @@ def load_relocations(parsed: Mapping[str, Any],
                      symbols: Mapping[tuple[int, int], Mapping[str, Any]],
                      remaining: Mapping[str, Mapping[str, Any]],
                      provenance_kfuncs: Mapping[
-                         str, Sequence[Mapping[str, Any]]]) \
+                         str, Sequence[Mapping[str, Any]]],
+                     provenance_roots: Mapping[
+                         str, Mapping[str, Any]]) \
         -> list[dict[str, Any]]:
     records = []
     for relocation in parsed["relocations"]:
@@ -476,6 +478,36 @@ def load_relocations(parsed: Mapping[str, Any],
         validate_relocation_site(parsed, relocation)
         key = (relocation["symbol_table_index"], relocation["symbol_index"])
         if relocation["symbol_section_index"] == whole_image.SHN_UNDEF:
+            root = provenance_roots.get(relocation["symbol"])
+            if root is not None:
+                if relocation["type"] != 1:
+                    fail("LLVM mutable arena root relocation is not canonical")
+                records.append({
+                    "id": source_component.stable_id(
+                        "llvm-mutable-arena-root-relocation-v1",
+                        relocation["target_index"], relocation["offset"],
+                        root["identity"], root["runtime_virtual_base"],
+                        root["runtime_arena_bytes"]),
+                    "target_section_index": relocation["target_index"],
+                    "target_section": relocation["target"],
+                    "target_section_id": target["id"],
+                    "target_arena": target["arena"],
+                    "target_arena_offset":
+                        target["arena_offset"] + relocation["offset"],
+                    "offset": relocation["offset"], "type": relocation["type"],
+                    "relocation": RELOCATION_NAMES[relocation["type"]],
+                    "addend": relocation["addend"],
+                    "addend_kind": relocation["addend_kind"],
+                    "symbol_table_index": key[0], "symbol_index": key[1],
+                    "symbol": relocation["symbol"],
+                    "provider_id": root["identity"],
+                    "provenance": "llvm-mutable-arena-root-provenance",
+                    "runtime_virtual_base": root["runtime_virtual_base"],
+                    "runtime_arena_bytes": root["runtime_arena_bytes"],
+                    "application": "successor-runtime-map-value-relocation",
+                    "donor_resource": False, "native_fallback": 0,
+                })
+                continue
             kfunc_candidates = provenance_kfuncs.get(
                 relocation["symbol"], ())
             if kfunc_candidates:
@@ -1108,6 +1140,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     provenance_vmlinux = (pathlib.Path(
         args.llvm_pointer_provenance_vmlinux).resolve()
         if args.llvm_pointer_provenance_vmlinux else None)
+    if ((args.llvm_pointer_provenance_runtime_base is None) !=
+            (provenance_pass is None) or
+            (args.llvm_pointer_provenance_runtime_bytes is None) !=
+            (provenance_pass is None)):
+        fail("LLVM mutable arena provenance selection is incomplete")
     if provenance_vmlinux is not None and not provenance_vmlinux.is_file():
         fail("LLVM pointer provenance kernel BTF is absent")
     graph_manifest, graph_providers = target_component_providers.authenticated_graph(
@@ -1159,6 +1196,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         linked_ir.write_text(lowered_ir, encoding="utf-8")
         provenance_sidecar = None
         provenance_kfuncs = {}
+        provenance_roots = {}
         if provenance_pass is not None:
             transformed_ir = stage / "successor.pointer-transformed.ll"
             provenance_sidecar = stage / "llvm-pointer-provenance.json"
@@ -1166,6 +1204,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 str(provenance_pass), str(linked_ir),
                 str(provenance_vmlinux),
                 str(bpftool),
+                args.llvm_pointer_provenance_runtime_base,
+                str(args.llvm_pointer_provenance_runtime_bytes),
                 str(transformed_ir), str(provenance_sidecar),
             ], stage, "successor LLVM pointer provenance transform")
             transformed_ir.replace(linked_ir)
@@ -1173,31 +1213,56 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 provenance_sidecar.read_text(encoding="utf-8"))
             records = provenance_payload.get("records")
             if (provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v5" or
+                    "ebpfos-llvm-pointer-provenance-v6" or
                     not isinstance(records, list) or len(records) != 2):
                 fail("LLVM pointer provenance sidecar is incomplete")
-            if (any(not isinstance(record, dict) or
-                    record.get("kfunc_symbol") != "bpf_rdonly_cast" or
-                    record.get("kfunc_call_count") != 2 or
+            mutable = [record for record in records
+                       if record.get("mutability") ==
+                       "successor-owned-writable-arena"]
+            readonly = [record for record in records
+                        if record.get("mutability") == "read-only-kernel-btf"]
+            if (len(mutable) != 1 or len(readonly) != 1 or
+                    mutable[0].get("kfunc_symbol") is not None or
+                    mutable[0].get("kfunc_call_count") != 0 or
+                    mutable[0].get("initial_cast") !=
+                    "successor-mutable-map-value" or
+                    mutable[0].get("progress_cast") !=
+                    "successor-mutable-map-value" or
+                    mutable[0].get("ownership_proof") !=
+                    "unique-successor-stack-alloca-store" or
+                    mutable[0].get("write_effect") !=
+                    "callee-mutates-embedded-object" or
+                    mutable[0].get("runtime_virtual_base") !=
+                    int(args.llvm_pointer_provenance_runtime_base, 0) or
+                    mutable[0].get("runtime_arena_bytes") !=
+                    args.llvm_pointer_provenance_runtime_bytes or
+                    readonly[0].get("kfunc_symbol") != "bpf_rdonly_cast" or
+                    readonly[0].get("kfunc_call_count") != 2 or
+                    readonly[0].get("initial_cast") !=
+                    "bpf-rdonly-cast-btf" or
+                    readonly[0].get("progress_cast") !=
+                    "bpf-rdonly-cast-btf" or
+                    any(not isinstance(record, dict) or
                     record.get("emitted_access_offset") != 0 or
                     record.get("relation_kind") !=
                     "null-terminated-pointer-chain" or
-                    any(not isinstance(record.get(name), int) or
-                        record[name] <= 0
-                        for name in ("kfunc_btf_id", "object_btf_id"))
+                    not isinstance(record.get("object_btf_id"), int) or
+                    record["object_btf_id"] <= 0
                     for record in records) or
                     len({record["identity"] for record in records}) != 2 or
                     len({record["object_btf_id"] for record in records}) != 2 or
                     len({record["kfunc_btf_id"] for record in records}) != 1 or
-                    len({record.get("relocation_symbol")
-                         for record in records}) != 2 or
-                    any(not isinstance(record.get("relocation_symbol"), str) or
-                        not record["relocation_symbol"].startswith(
-                            "__ebpfos_bpf_rdonly_cast_")
-                        for record in records)):
+                    mutable[0].get("arena_root_symbol") !=
+                    "__ebpfos_successor_mutable_arena_root" or
+                    mutable[0].get("relocation_symbol") !=
+                    mutable[0].get("arena_root_symbol") or
+                    not readonly[0].get("relocation_symbol", "").startswith(
+                        "__ebpfos_bpf_rdonly_cast_")):
                 fail("LLVM pointer provenance sidecar is not admissible")
             provenance_kfuncs = {
-                record["relocation_symbol"]: [record] for record in records}
+                record["relocation_symbol"]: [record] for record in readonly}
+            provenance_roots = {
+                record["arena_root_symbol"]: record for record in mutable}
         run([str(opt), "-passes=verify", "-disable-output", str(linked_ir)],
             stage, "successor resolved LLVM verification")
         bpf = stage / "successor.resolved.bpf.o"
@@ -1254,7 +1319,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         undefined = sorted({value["name"] for value in parsed["symbols"]
                             if value["section_index"] == whole_image.SHN_UNDEF and
                             value["name"]})
-        expected_undefined = set(remaining) | set(provenance_kfuncs)
+        expected_undefined = (set(remaining) | set(provenance_kfuncs) |
+                              set(provenance_roots))
         if set(undefined) != expected_undefined:
             fail("resolved successor undefined-provider closure differs: missing=" +
                  ",".join(sorted(expected_undefined - set(undefined))[:10]) +
@@ -1287,7 +1353,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             record["provider_id"] = matches[0]["id"]
         relocations = load_relocations(
             parsed, load_by_index, symbols_by_index, remaining,
-            provenance_kfuncs)
+            provenance_kfuncs, provenance_roots)
         kfunc_relocations = [
             value for value in relocations
             if value.get("provenance") == "llvm-btf-kfunc-provenance"]
@@ -1485,6 +1551,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "llvm_pointer_provenance_vmlinux_sha256": (
                     source_component.sha256_file(provenance_vmlinux)
                     if provenance_pass is not None else None),
+                "llvm_pointer_provenance_runtime_base": (
+                    args.llvm_pointer_provenance_runtime_base
+                    if provenance_pass is not None else None),
+                "llvm_pointer_provenance_runtime_bytes": (
+                    args.llvm_pointer_provenance_runtime_bytes
+                    if provenance_pass is not None else None),
                 "linux_console_adapter_sha256":
                     source_component.sha256_file(adapter_source),
                 "successor_stack_arena_bytes": args.successor_stack_arena_bytes,
@@ -1573,6 +1645,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--bpftool", default="/usr/local/sbin/bpftool")
     parser.add_argument("--llvm-pointer-provenance-pass")
     parser.add_argument("--llvm-pointer-provenance-vmlinux")
+    parser.add_argument("--llvm-pointer-provenance-runtime-base")
+    parser.add_argument("--llvm-pointer-provenance-runtime-bytes", type=int)
     parser.add_argument("--successor-stack-arena-bytes", type=int, required=True)
     return parser.parse_args(argv)
 

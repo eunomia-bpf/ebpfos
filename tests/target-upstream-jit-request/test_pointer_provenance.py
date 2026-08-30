@@ -51,7 +51,7 @@ class PointerProvenanceTest(unittest.TestCase):
           struct node sibling;
         };
         void *__dentry_cache;
-        __attribute__((section("program")))
+        __attribute__((section("program"), noinline))
         unsigned long target(struct dentry *slot) {
           struct node *current = slot->sibling.next;
           unsigned long value = 0;
@@ -59,6 +59,7 @@ class PointerProvenanceTest(unittest.TestCase):
           while (pending) {
             struct list_head *next = pending->next;
             value += pending->value;
+            pending->value = value;
             pending = next;
           }
           while (current) {
@@ -70,6 +71,12 @@ class PointerProvenanceTest(unittest.TestCase):
             current = next;
           }
           return value;
+        }
+        __attribute__((section("program"), noinline, used))
+        unsigned long publish_waiter(struct dentry *slot) {
+          struct list_head waiter = {0, 0};
+          slot->pending = &waiter;
+          return target(slot);
         }
         """
     )
@@ -85,6 +92,8 @@ class PointerProvenanceTest(unittest.TestCase):
             str(source),
             "/sys/kernel/btf/vmlinux",
             "/usr/local/sbin/bpftool",
+            "0xffffffff90000000",
+            "33554432",
             str(transformed),
             str(sidecar),
         ],
@@ -92,7 +101,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v5")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v6")
       self.assertEqual(len(payload["records"]), 2)
       direct = next(record for record in payload["records"]
                     if record["representation"] == "typed-object-chain")
@@ -104,9 +113,23 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(direct["canonical_access_offset"], 0)
       self.assertEqual(direct["projection_offset"], 0)
       self.assertEqual(direct["progress_source_offset"], 0)
-      self.assertEqual(direct["verifier_object_span"], 8)
+      self.assertEqual(direct["verifier_object_span"], 16)
       self.assertEqual(direct["comparison_predicate"], "eq-null")
       self.assertTrue(direct["backedge_on_nonnull"])
+      self.assertEqual(direct["mutability"],
+                       "successor-owned-writable-arena")
+      self.assertEqual(direct["ownership_proof"],
+                       "unique-successor-stack-alloca-store")
+      self.assertEqual(direct["write_effect"],
+                       "callee-mutates-embedded-object")
+      self.assertEqual(direct["initial_cast"],
+                       "successor-mutable-map-value")
+      self.assertEqual(direct["progress_cast"],
+                       "successor-mutable-map-value")
+      self.assertEqual(direct["kfunc_call_count"], 0)
+      self.assertIsNone(direct["kfunc_symbol"])
+      self.assertEqual(direct["runtime_virtual_base"], 0xffffffff90000000)
+      self.assertEqual(direct["runtime_arena_bytes"], 33554432)
       self.assertLess(direct["initial_load_instruction_ordinal"],
                       direct["progress_load_instruction_ordinal"])
       self.assertEqual(record["relation_kind"],
@@ -153,11 +176,16 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertTrue(all(offset == 0 and immediate == 0
                           for opcode, _, offset, immediate in instructions
                           if opcode == 0xbf))
+      self.assertGreaterEqual(
+          sum(1 for _, _, _, immediate in instructions
+              if immediate == 33554416),
+          2,
+      )
       pointer_loads = [index for index, (opcode, _, _, _)
                        in enumerate(instructions) if opcode == 0x79]
       calls = [index for index, (opcode, _, _, _)
                in enumerate(instructions) if opcode == 0x85]
-      self.assertEqual(len(calls), 4)
+      self.assertGreaterEqual(len(calls), 2)
       self.assertGreaterEqual(len(pointer_loads), 4)
       progress_loads = [index for index, (opcode, _, offset, _)
                         in enumerate(instructions)
@@ -169,23 +197,25 @@ class PointerProvenanceTest(unittest.TestCase):
           if instructions[index][0] & 0x07 in (5, 6) and
           instructions[index][0] != 0x85)
       self.assertLess(progress_load, termination)
-      direct_calls = [index for index in calls
-                      if index > 0 and instructions[index - 1][0] == 0xb7 and
-                      instructions[index - 1][3] == direct["object_btf_id"]]
-      self.assertEqual(len(direct_calls), 2)
-      direct_progress = [index for index in range(direct_calls[0] + 1,
-                                                   direct_calls[1])
-                         if instructions[index][0] == 0x79 and
-                         instructions[index][2] == 0]
-      self.assertEqual(len(direct_progress), 1)
-      direct_backedges = [
-          index for index in range(direct_calls[1] + 1, len(instructions))
-          if instructions[index][0] & 0x07 in (5, 6) and
-          instructions[index][2] < 0]
+      direct_progress = [index for index, (opcode, _, offset, _)
+                         in enumerate(instructions)
+                         if opcode == 0x79 and offset == 0]
+      self.assertTrue(direct_progress)
+      direct_backedges = [index for index, instruction in
+                          enumerate(instructions)
+                          if instruction[0] & 0x07 in (5, 6) and
+                          instruction[2] < 0]
       self.assertTrue(direct_backedges)
+      self.assertIn("store i64", transformed_ir)
+      self.assertIn("%ebpfos.pointer.object", transformed_ir)
+      self.assertNotRegex(
+          transformed_ir,
+          re.compile(r"store .*%ebpfos\.(?:initial|progress)\.object"))
       relocations = subprocess.check_output(
           ["llvm-readelf", "-r", str(bpf_object)], text=True)
-      self.assertEqual(relocations.count("bpf_rdonly_cast"), 4)
+      self.assertEqual(relocations.count("bpf_rdonly_cast"), 2)
+      self.assertGreaterEqual(
+          relocations.count("__ebpfos_successor_mutable_arena_root"), 1)
 
 
 if __name__ == "__main__":

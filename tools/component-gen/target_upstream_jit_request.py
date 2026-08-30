@@ -173,24 +173,27 @@ def load_pointer_provenance(
     payload = json.loads(path.read_text())
     if set(payload) != {"artifact_kind", "module", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v5":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v6":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
     if not isinstance(payload["records"], list) or len(payload["records"]) != 2:
         fail("pointer provenance records are invalid")
     required = {
-        "allocator_cache_global", "backedge_instruction_ordinal",
+        "arena_root_symbol", "allocator_cache_global",
+        "backedge_instruction_ordinal",
         "backedge_on_nonnull",
         "canonical_access_offset", "comparison_instruction_ordinal",
         "comparison_predicate", "debug_column", "debug_line",
         "emitted_access_offset", "function",
         "identity", "initial_cast", "initial_load_instruction_ordinal",
         "instruction_ordinal", "kfunc_btf_id", "kfunc_call_count",
-        "kfunc_symbol", "object_btf_id", "object_type", "origin_kind",
+        "kfunc_symbol", "mutability", "object_btf_id", "object_type",
+        "origin_kind", "ownership_proof",
         "progress_cast", "progress_load_instruction_ordinal",
         "progress_source_offset", "projection_offset", "relocation_symbol",
-        "relation_kind", "representation", "verifier_object_span",
+        "relation_kind", "representation", "runtime_arena_bytes",
+        "runtime_virtual_base", "verifier_object_span", "write_effect",
     }
     for record in payload["records"]:
         if not isinstance(record, dict) or set(record) != required:
@@ -211,33 +214,60 @@ def load_pointer_provenance(
         if (record["relation_kind"] != "null-terminated-pointer-chain" or
                 record["comparison_predicate"] != "eq-null" or
                 record["backedge_on_nonnull"] is not True or
-                record["initial_cast"] != "bpf-rdonly-cast-btf" or
-                record["progress_cast"] != "bpf-rdonly-cast-btf" or
                 record["emitted_access_offset"] != 0 or
                 record["progress_source_offset"] !=
                 record["projection_offset"] or
                 record["representation"] not in
                 {"embedded-node-to-object-base", "typed-object-chain"} or
-                record["kfunc_symbol"] != "bpf_rdonly_cast" or
                 not isinstance(record["relocation_symbol"], str) or
-                not record["relocation_symbol"].startswith(
-                    "__ebpfos_bpf_rdonly_cast_") or
-                record["kfunc_call_count"] != 2 or
                 any(not isinstance(record[name], int) or record[name] <= 0
-                    for name in ("kfunc_btf_id", "object_btf_id")) or
-                record["verifier_object_span"] !=
-                record["projection_offset"] + 8):
+                    for name in ("kfunc_btf_id", "object_btf_id"))
+):
             fail("pointer provenance progress relation is invalid")
         projected = record["representation"] == \
             "embedded-node-to-object-base"
         if (projected and
                 (not isinstance(record["allocator_cache_global"], str) or
                  not record["allocator_cache_global"].startswith("__") or
-                 record["projection_offset"] <= 0)):
+                 record["projection_offset"] <= 0 or
+                record["verifier_object_span"]
+                != record["projection_offset"] + 8
+                or
+                 record["mutability"] != "read-only-kernel-btf" or
+                 record["initial_cast"] != "bpf-rdonly-cast-btf" or
+                 record["progress_cast"] != "bpf-rdonly-cast-btf" or
+                 record["kfunc_symbol"] != "bpf_rdonly_cast" or
+                 record["kfunc_call_count"] != 2 or
+                 not record["relocation_symbol"].startswith(
+                     "__ebpfos_bpf_rdonly_cast_") or
+                 record["arena_root_symbol"] is not None or
+                 record["runtime_virtual_base"] is not None or
+                 record["runtime_arena_bytes"] is not None or
+                 record["write_effect"] != "read-only")):
             fail("projected pointer provenance identity is invalid")
         if (not projected and
                 (record["allocator_cache_global"] is not None or
-                 record["projection_offset"] != 0)):
+                 record["projection_offset"] != 0 or
+                 record["mutability"] !=
+                 "successor-owned-writable-arena" or
+                 record["initial_cast"] != "successor-mutable-map-value" or
+                 record["progress_cast"] != "successor-mutable-map-value" or
+                 record["kfunc_symbol"] is not None or
+                 record["kfunc_call_count"] != 0 or
+                 record["arena_root_symbol"] !=
+                 "__ebpfos_successor_mutable_arena_root" or
+                 record["relocation_symbol"] != record["arena_root_symbol"] or
+                 not isinstance(record["runtime_virtual_base"], int) or
+                 not isinstance(record["runtime_arena_bytes"], int) or
+                 record["runtime_arena_bytes"] <= 0 or
+                record["verifier_object_span"] < 8
+                or record["verifier_object_span"]
+                > record["runtime_arena_bytes"]
+                or
+                 record["ownership_proof"] !=
+                 "unique-successor-stack-alloca-store" or
+                 record["write_effect"] !=
+                 "callee-mutates-embedded-object")):
             fail("direct pointer provenance identity is invalid")
     if ({record["representation"] for record in payload["records"]} !=
             {"embedded-node-to-object-base", "typed-object-chain"} or
@@ -910,7 +940,50 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             provider = (selected_by_id.get(relocation.get("provider_id")) or
                         call_provider(relocation))
             portal = portal_by_relocation.get(relocation.get("id"))
-            if (kind == "R_BPF_64_32" and
+            if (kind == "R_BPF_64_64" and
+                    relocation.get("provenance") ==
+                    "llvm-mutable-arena-root-provenance"):
+                records = pointer_provenance.get("records", [])
+                matches = [record for record in records
+                           if record.get("identity") ==
+                           relocation.get("provider_id") and
+                           record.get("mutability") ==
+                           "successor-owned-writable-arena"]
+                record = matches[0] if len(matches) == 1 else None
+                if (not isinstance(record, Mapping) or
+                        relocation.get("symbol") !=
+                        record.get("arena_root_symbol") or
+                        relocation.get("runtime_virtual_base") !=
+                        runtime_virtual_base or
+                        relocation.get("runtime_arena_bytes") !=
+                        runtime_bytes or
+                        record.get("runtime_virtual_base") !=
+                        runtime_virtual_base or
+                        record.get("runtime_arena_bytes") != runtime_bytes or
+                        relocation.get("donor_resource") is not False or
+                        relocation.get("native_fallback") != 0 or
+                        program[output_place] != BPF_LDDW or
+                        program[output_place + 1] & 0xf0 or
+                        program[output_place + 8:output_place + 16] !=
+                        bytes(8)):
+                    fail("LLVM mutable arena root relocation is not canonical")
+                program[output_place + 1] = (
+                    BPF_PSEUDO_MAP_VALUE << 4) | (
+                    program[output_place + 1] & 15)
+                struct.pack_into("<i", program, output_place + 4, 1)
+                struct.pack_into("<i", program, output_place + 12, 0)
+                addresses.append({
+                    "instruction": output_place // 8,
+                    "relocation_id": relocation["id"],
+                    "binding_kind":
+                    "llvm-successor-mutable-arena-root-relocation",
+                    "arena": "successor-runtime-layout", "arena_slot": 1,
+                    "arena_offset": 0, "provider_id": record["identity"],
+                    "runtime_virtual_base": runtime_virtual_base,
+                    "runtime_arena_bytes": runtime_bytes,
+                    "donor_resource": False, "native_fallback": 0,
+                })
+            elif (kind == "R_BPF_64_32" and
                     relocation.get("provenance") ==
                     "llvm-btf-kfunc-provenance"):
                 records = pointer_provenance.get("records", [])

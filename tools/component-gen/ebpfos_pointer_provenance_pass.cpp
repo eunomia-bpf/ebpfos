@@ -19,6 +19,7 @@ struct LLVMOpaqueBasicBlock;
 struct LLVMOpaqueUse;
 struct LLVMOpaqueBuilder;
 struct LLVMOpaqueType;
+struct LLVMOpaqueTargetData;
 using LLVMContextRef = LLVMOpaqueContext *;
 using LLVMMemoryBufferRef = LLVMOpaqueMemoryBuffer *;
 using LLVMModuleRef = LLVMOpaqueModule *;
@@ -27,6 +28,7 @@ using LLVMBasicBlockRef = LLVMOpaqueBasicBlock *;
 using LLVMUseRef = LLVMOpaqueUse *;
 using LLVMBuilderRef = LLVMOpaqueBuilder *;
 using LLVMTypeRef = LLVMOpaqueType *;
+using LLVMTargetDataRef = LLVMOpaqueTargetData *;
 
 LLVMContextRef LLVMContextCreate(void);
 void LLVMContextDispose(LLVMContextRef);
@@ -38,6 +40,9 @@ int LLVMParseIRInContext(LLVMContextRef, LLVMMemoryBufferRef, LLVMModuleRef *,
 void LLVMDisposeModule(LLVMModuleRef);
 void LLVMDisposeMessage(char *);
 const char *LLVMGetModuleIdentifier(LLVMModuleRef, size_t *);
+LLVMTargetDataRef LLVMGetModuleDataLayout(LLVMModuleRef);
+LLVMTypeRef LLVMGetAllocatedType(LLVMValueRef);
+unsigned long long LLVMABISizeOfType(LLVMTargetDataRef, LLVMTypeRef);
 LLVMValueRef LLVMGetFirstFunction(LLVMModuleRef);
 LLVMValueRef LLVMGetNextFunction(LLVMValueRef);
 LLVMValueRef LLVMGetNamedFunction(LLVMModuleRef, const char *);
@@ -51,6 +56,9 @@ char *LLVMPrintValueToString(LLVMValueRef);
 LLVMValueRef LLVMGetOperand(LLVMValueRef, unsigned);
 int LLVMGetNumOperands(LLVMValueRef);
 LLVMValueRef LLVMIsAConstantInt(LLVMValueRef);
+LLVMValueRef LLVMIsAAllocaInst(LLVMValueRef);
+LLVMValueRef LLVMIsACallInst(LLVMValueRef);
+LLVMValueRef LLVMIsAStoreInst(LLVMValueRef);
 long long LLVMConstIntGetSExtValue(LLVMValueRef);
 LLVMValueRef LLVMIsALoadInst(LLVMValueRef);
 LLVMValueRef LLVMIsAGetElementPtrInst(LLVMValueRef);
@@ -64,12 +72,14 @@ unsigned LLVMCountIncoming(LLVMValueRef);
 LLVMValueRef LLVMGetIncomingValue(LLVMValueRef, unsigned);
 LLVMBasicBlockRef LLVMGetIncomingBlock(LLVMValueRef, unsigned);
 LLVMBasicBlockRef LLVMGetInstructionParent(LLVMValueRef);
+LLVMValueRef LLVMGetBasicBlockParent(LLVMBasicBlockRef);
 LLVMValueRef LLVMGetBasicBlockTerminator(LLVMBasicBlockRef);
 unsigned LLVMGetNumSuccessors(LLVMValueRef);
 LLVMBasicBlockRef LLVMGetSuccessor(LLVMValueRef, unsigned);
 unsigned LLVMGetICmpPredicate(LLVMValueRef);
 int LLVMIsNull(LLVMValueRef);
 LLVMValueRef LLVMGetNamedGlobal(LLVMModuleRef, const char *);
+LLVMValueRef LLVMAddGlobal(LLVMModuleRef, LLVMTypeRef, const char *);
 LLVMTypeRef LLVMTypeOf(LLVMValueRef);
 LLVMTypeRef LLVMInt8TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt32TypeInContext(LLVMContextRef);
@@ -84,6 +94,14 @@ LLVMBasicBlockRef LLVMAppendBasicBlockInContext(LLVMContextRef, LLVMValueRef,
                                                 const char *);
 LLVMValueRef LLVMBuildGEP2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
                            LLVMValueRef *, unsigned, const char *);
+LLVMValueRef LLVMBuildPtrToInt(LLVMBuilderRef, LLVMValueRef, LLVMTypeRef,
+                               const char *);
+LLVMValueRef LLVMBuildSub(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
+                          const char *);
+LLVMValueRef LLVMBuildICmp(LLVMBuilderRef, unsigned, LLVMValueRef,
+                           LLVMValueRef, const char *);
+LLVMValueRef LLVMBuildOr(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
+                         const char *);
 LLVMValueRef LLVMBuildCall2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
                             LLVMValueRef *, unsigned, const char *);
 LLVMValueRef LLVMBuildBr(LLVMBuilderRef, LLVMBasicBlockRef);
@@ -163,6 +181,8 @@ struct Relation {
   LLVMValueRef origin = nullptr;
   LLVMValueRef initial_load = nullptr;
   LLVMValueRef progress_load = nullptr;
+  LLVMValueRef initial_compare = nullptr;
+  LLVMValueRef initial_branch = nullptr;
   LLVMValueRef null_compare = nullptr;
   LLVMValueRef backedge = nullptr;
   int64_t displacement = 0;
@@ -172,6 +192,8 @@ struct Relation {
   std::string allocator_cache_global;
   std::string relocation_symbol;
   uint32_t object_btf_id = 0;
+  bool mutable_arena = false;
+    uint64_t mutable_object_span = 0;
 };
 
 bool admissible_chain(LLVMValueRef function, LLVMValueRef origin,
@@ -239,10 +261,23 @@ bool admissible_chain(LLVMValueRef function, LLVMValueRef origin,
     LLVMValueRef user = LLVMGetUser(use);
     if (LLVMIsAICmpInst(user) && LLVMGetICmpPredicate(user) == 32 &&
         (LLVMIsNull(LLVMGetOperand(user, 0)) ||
-         LLVMIsNull(LLVMGetOperand(user, 1))))
+         LLVMIsNull(LLVMGetOperand(user, 1)))) {
+      relation.initial_compare = user;
       ++initial_null_matches;
+    }
   }
   if (initial_null_matches != 1)
+    return false;
+  for (LLVMUseRef use = LLVMGetFirstUse(relation.initial_compare); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (!LLVMIsABranchInst(user))
+      continue;
+    if (relation.initial_branch)
+      return false;
+    relation.initial_branch = user;
+  }
+  if (!relation.initial_branch)
     return false;
   relation.function = function;
   relation.origin = origin;
@@ -305,7 +340,67 @@ bool admissible_direct_relation(LLVMValueRef function, LLVMValueRef origin,
   relation.displacement = 0;
   relation.object_type = object_type;
   relation.object_name = object_type.substr(std::string("struct.").size());
+  relation.mutable_arena = true;
   return true;
+}
+
+bool unique_successor_alloca_store(LLVMModuleRef module,
+                                   Relation &relation) {
+  const std::string initial_pointer = printed(
+      LLVMGetOperand(relation.initial_load, 0));
+  std::smatch field_match;
+  const std::regex field_pattern(
+      "getelementptr[^\\n]*%(struct\\.[A-Za-z0-9$._-]+)[^\\n]*i32 ([0-9]+)(?:[^0-9]|$)");
+  if (!std::regex_search(initial_pointer, field_match, field_pattern))
+    return false;
+  const std::string owner_type = field_match[1].str();
+  const std::string field_index = field_match[2].str();
+  const std::regex exact_field(
+      "getelementptr[^\\n]*%" + owner_type +
+      "[^\\n]*i32 " + field_index + "(?:[^0-9]|$)");
+  std::vector<LLVMValueRef> callers;
+  for (LLVMUseRef use = LLVMGetFirstUse(relation.function); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (!LLVMIsACallInst(user))
+      continue;
+    LLVMValueRef caller = LLVMGetBasicBlockParent(
+        LLVMGetInstructionParent(user));
+    if (std::find(callers.begin(), callers.end(), caller) == callers.end())
+      callers.push_back(caller);
+  }
+  if (callers.empty())
+    return false;
+  unsigned nonnull_stores = 0;
+    LLVMValueRef unique_alloca = nullptr;
+  for (LLVMValueRef function : callers) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+           instruction; instruction = LLVMGetNextInstruction(instruction)) {
+        if (!LLVMIsAStoreInst(instruction))
+          continue;
+        LLVMValueRef destination = LLVMGetOperand(instruction, 1);
+        if (!LLVMIsAGetElementPtrInst(destination) ||
+            !std::regex_search(printed(destination), exact_field))
+          continue;
+        LLVMValueRef stored = LLVMGetOperand(instruction, 0);
+        if (LLVMIsNull(stored))
+          continue;
+        if (!LLVMIsAAllocaInst(stored) ||
+            printed(stored).find("%" + relation.object_type) ==
+                std::string::npos)
+          return false;
+        ++nonnull_stores;
+                unique_alloca = stored;
+      }
+    }
+  }
+    if (nonnull_stores != 1 || unique_alloca == nullptr)
+        return false;
+    relation.mutable_object_span = LLVMABISizeOfType(
+        LLVMGetModuleDataLayout(module), LLVMGetAllocatedType(unique_alloca));
+    return relation.mutable_object_span >= 8;
 }
 
 std::vector<Relation> discover_relations(LLVMModuleRef module) {
@@ -350,6 +445,8 @@ std::vector<Relation> discover_relations(LLVMModuleRef module) {
   }
   if (direct.size() != 1)
     fail("eBPFOS direct provenance relation must be unique");
+  if (!unique_successor_alloca_store(module, direct.front()))
+    fail("eBPFOS mutable pointer chain lacks one successor-owned alloca origin");
   direct.push_back(projected.front());
   std::sort(direct.begin(), direct.end(), [](const Relation &left,
                                              const Relation &right) {
@@ -441,16 +538,53 @@ LLVMValueRef build_rdonly_cast(LLVMContextRef context, LLVMBuilderRef builder,
                         result_name);
 }
 
+LLVMValueRef build_arena_offset(LLVMContextRef context, LLVMBuilderRef builder,
+                                LLVMValueRef raw_pointer,
+                                uint64_t runtime_virtual_base,
+                                const char *result_name) {
+  LLVMTypeRef integer_type = LLVMInt64TypeInContext(context);
+  LLVMValueRef raw = LLVMBuildPtrToInt(builder, raw_pointer, integer_type,
+                                       "ebpfos.raw.successor.pointer");
+  LLVMValueRef base = LLVMConstInt(integer_type, runtime_virtual_base, 0);
+  return LLVMBuildSub(builder, raw, base, result_name);
+}
+
+LLVMValueRef build_mutable_arena_pointer(LLVMContextRef context,
+                                         LLVMBuilderRef builder,
+                                         LLVMValueRef arena_root,
+                                         LLVMValueRef offset,
+                                         const char *result_name) {
+  return LLVMBuildGEP2(builder, LLVMInt8TypeInContext(context), arena_root,
+                       &offset, 1, result_name);
+}
+
+void guard_arena_offset(LLVMContextRef context, LLVMBuilderRef builder,
+                        LLVMValueRef raw_compare, LLVMValueRef branch,
+                        LLVMValueRef offset, uint64_t maximum_offset) {
+  LLVMPositionBuilderBefore(builder, branch);
+  LLVMValueRef limit = LLVMConstInt(LLVMInt64TypeInContext(context),
+                                    maximum_offset, 0);
+  LLVMValueRef outside = LLVMBuildICmp(builder, 34, offset, limit,
+                                       "ebpfos.pointer.outside.arena");
+  LLVMValueRef invalid = LLVMBuildOr(builder, raw_compare, outside,
+                                     "ebpfos.pointer.invalid");
+  LLVMSetOperand(branch, 0, invalid);
+}
+
 } // namespace
 
 int main(int argc, char **argv) {
-  if (argc != 6)
-    fail("usage: provenance-pass INPUT VMLINUX BPFTOOL TRANSFORMED_IR SIDECAR");
+  if (argc != 8)
+    fail("usage: provenance-pass INPUT VMLINUX BPFTOOL RUNTIME_BASE RUNTIME_BYTES TRANSFORMED_IR SIDECAR");
   const std::string input = argv[1];
   const std::string vmlinux = argv[2];
   const std::string bpftool = argv[3];
-  const std::string transformed_output = argv[4];
-  const std::string sidecar_output = argv[5];
+  const uint64_t runtime_virtual_base = std::stoull(argv[4], nullptr, 0);
+  const uint64_t runtime_bytes = std::stoull(argv[5], nullptr, 0);
+  const std::string transformed_output = argv[6];
+  const std::string sidecar_output = argv[7];
+  if (runtime_bytes < 8 || runtime_bytes > UINT32_MAX)
+    fail("successor mutable arena boundary is invalid");
 
   LLVMContextRef context = LLVMContextCreate();
   LLVMMemoryBufferRef buffer = nullptr;
@@ -483,9 +617,20 @@ int main(int argc, char **argv) {
   LLVMTypeRef pointer_type = LLVMTypeOf(relations.front().initial_load);
   LLVMTypeRef parameters[] = {pointer_type, LLVMInt32TypeInContext(context)};
   LLVMTypeRef cast_type = LLVMFunctionType(pointer_type, parameters, 2, 0);
+  const std::string arena_root_symbol =
+      "__ebpfos_successor_mutable_arena_root";
+  if (LLVMGetNamedGlobal(module, arena_root_symbol.c_str()))
+    fail("successor mutable arena root identity is ambiguous");
+  LLVMValueRef arena_root = LLVMAddGlobal(
+      module, LLVMInt8TypeInContext(context), arena_root_symbol.c_str());
   for (Relation &relation : relations) {
-    relation.relocation_symbol =
-        "__ebpfos_bpf_rdonly_cast_" + relation.object_name;
+    relation.relocation_symbol = relation.mutable_arena
+        ? arena_root_symbol
+        : "__ebpfos_bpf_rdonly_cast_" + relation.object_name;
+        if (relation.mutable_arena &&
+            (relation.mutable_object_span < 8 ||
+             relation.mutable_object_span > runtime_bytes))
+            fail("successor mutable arena object extent is invalid");
     std::replace_if(relation.relocation_symbol.begin(),
                     relation.relocation_symbol.end(),
                     [](unsigned char value) {
@@ -494,24 +639,53 @@ int main(int argc, char **argv) {
                                (value >= 'A' && value <= 'Z') ||
                                (value >= '0' && value <= '9'));
                     }, '_');
-    if (LLVMGetNamedFunction(module, relation.relocation_symbol.c_str()))
+    if (!relation.mutable_arena &&
+        LLVMGetNamedFunction(module, relation.relocation_symbol.c_str()))
       fail("LLVM provenance relocation identity is ambiguous");
-    LLVMValueRef cast_function = LLVMAddFunction(
-        module, relation.relocation_symbol.c_str(), cast_type);
-    LLVMSetSection(cast_function, ".ksyms");
+    LLVMValueRef cast_function = nullptr;
+    if (!relation.mutable_arena) {
+      cast_function = LLVMAddFunction(
+          module, relation.relocation_symbol.c_str(), cast_type);
+      LLVMSetSection(cast_function, ".ksyms");
+    }
     LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
-    LLVMValueRef initial_next = LLVMGetNextInstruction(relation.initial_load);
-    if (!initial_next)
-      fail("LLVM provenance load placement is invalid");
-    LLVMPositionBuilderBefore(builder, initial_next);
-    LLVMValueRef initial_base = relation.initial_load;
-    if (relation.displacement)
-      initial_base = build_byte_gep(
-          context, builder, relation.initial_load, relation.displacement,
-          "ebpfos.initial.object.base");
-    LLVMValueRef initial_cast = build_rdonly_cast(
-        context, builder, cast_function, cast_type, initial_base,
-        relation.object_btf_id, "ebpfos.initial.object");
+    LLVMValueRef initial_cast = nullptr;
+    LLVMValueRef initial_offset = nullptr;
+    if (relation.mutable_arena) {
+      LLVMPositionBuilderBefore(builder, relation.initial_compare);
+      initial_offset = build_arena_offset(
+          context, builder, relation.initial_load, runtime_virtual_base,
+          "ebpfos.initial.arena.offset");
+guard_arena_offset(context, builder, relation.initial_compare,
+                         relation.initial_branch, initial_offset,
+                         runtime_bytes - relation.mutable_object_span);
+      LLVMBasicBlockRef initial_block = nullptr;
+      for (unsigned index = 0; index < LLVMCountIncoming(relation.origin);
+           ++index)
+        if (LLVMGetIncomingValue(relation.origin, index) ==
+            relation.initial_load)
+          initial_block = LLVMGetIncomingBlock(relation.origin, index);
+      if (!initial_block)
+        fail("successor mutable arena initial edge is ambiguous");
+      LLVMPositionBuilderBefore(
+          builder, LLVMGetBasicBlockTerminator(initial_block));
+      initial_cast = build_mutable_arena_pointer(
+          context, builder, arena_root, initial_offset,
+          "ebpfos.initial.mutable.object");
+    } else {
+      LLVMValueRef initial_next = LLVMGetNextInstruction(relation.initial_load);
+      if (!initial_next)
+        fail("LLVM provenance load placement is invalid");
+      LLVMPositionBuilderBefore(builder, initial_next);
+      LLVMValueRef initial_base = relation.initial_load;
+      if (relation.displacement)
+        initial_base = build_byte_gep(
+            context, builder, relation.initial_load, relation.displacement,
+            "ebpfos.initial.object.base");
+      initial_cast = build_rdonly_cast(
+          context, builder, cast_function, cast_type, initial_base,
+          relation.object_btf_id, "ebpfos.initial.object");
+    }
 
     LLVMPositionBuilderBefore(builder, relation.progress_load);
     if (relation.displacement) {
@@ -521,17 +695,34 @@ int main(int argc, char **argv) {
       LLVMSetOperand(relation.progress_load, 0, progress_field);
     }
     const LLVMBasicBlockRef header = LLVMGetInstructionParent(relation.origin);
+    LLVMValueRef progress_offset = nullptr;
+    if (relation.mutable_arena) {
+      LLVMPositionBuilderBefore(builder, relation.null_compare);
+      progress_offset = build_arena_offset(
+          context, builder, relation.progress_load, runtime_virtual_base,
+          "ebpfos.progress.arena.offset");
+guard_arena_offset(context, builder, relation.null_compare,
+                         relation.backedge, progress_offset,
+                         runtime_bytes - relation.mutable_object_span);
+    }
     LLVMBasicBlockRef cast_block = LLVMAppendBasicBlockInContext(
         context, relation.function, "ebpfos.pointer.progress");
     LLVMPositionBuilderAtEnd(builder, cast_block);
-    LLVMValueRef progress_base = relation.progress_load;
-    if (relation.displacement)
-      progress_base = build_byte_gep(
-          context, builder, relation.progress_load, relation.displacement,
-          "ebpfos.progress.object.base");
-    LLVMValueRef progress_cast = build_rdonly_cast(
-        context, builder, cast_function, cast_type, progress_base,
-        relation.object_btf_id, "ebpfos.progress.object");
+    LLVMValueRef progress_cast = nullptr;
+    if (relation.mutable_arena) {
+      progress_cast = build_mutable_arena_pointer(
+          context, builder, arena_root, progress_offset,
+          "ebpfos.progress.mutable.object");
+    } else {
+      LLVMValueRef progress_base = relation.progress_load;
+      if (relation.displacement)
+        progress_base = build_byte_gep(
+            context, builder, relation.progress_load, relation.displacement,
+            "ebpfos.progress.object.base");
+      progress_cast = build_rdonly_cast(
+          context, builder, cast_function, cast_type, progress_base,
+          relation.object_btf_id, "ebpfos.progress.object");
+    }
     LLVMBuildBr(builder, header);
 
     unsigned header_successors = 0;
@@ -621,7 +812,7 @@ int main(int argc, char **argv) {
   if (!sidecar)
     fail("cannot write provenance sidecar");
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v5\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v6\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"records\": [\n";
   for (size_t index = 0; index < relations.size(); ++index) {
@@ -643,6 +834,12 @@ int main(int argc, char **argv) {
         std::to_string(selected_ordinal) + ":" +
         std::to_string(progress_ordinal);
     sidecar << "    {\n"
+            << "      \"arena_root_symbol\": ";
+    if (relation.mutable_arena)
+      sidecar << "\"" << arena_root_symbol << "\",\n";
+    else
+      sidecar << "null,\n";
+    sidecar
             << "      \"allocator_cache_global\": ";
     if (relation.allocator_cache_global.empty())
       sidecar << "null,\n";
@@ -662,18 +859,38 @@ int main(int argc, char **argv) {
             << "      \"function\": \"" << escape(relation.function_name)
             << "\",\n"
             << "      \"identity\": \"" << escape(identity) << "\",\n"
-            << "      \"initial_cast\": \"bpf-rdonly-cast-btf\",\n"
+            << "      \"initial_cast\": \""
+            << (relation.mutable_arena ? "successor-mutable-map-value"
+                                       : "bpf-rdonly-cast-btf")
+            << "\",\n"
             << "      \"initial_load_instruction_ordinal\": "
             << initial_ordinal << ",\n"
             << "      \"instruction_ordinal\": " << selected_ordinal << ",\n"
             << "      \"kfunc_btf_id\": " << kfunc_btf_id << ",\n"
-            << "      \"kfunc_call_count\": 2,\n"
-            << "      \"kfunc_symbol\": \"bpf_rdonly_cast\",\n"
+            << "      \"kfunc_call_count\": "
+            << (relation.mutable_arena ? 0 : 2) << ",\n"
+            << "      \"kfunc_symbol\": ";
+    if (relation.mutable_arena)
+      sidecar << "null,\n";
+    else
+      sidecar << "\"bpf_rdonly_cast\",\n";
+    sidecar
+            << "      \"mutability\": \""
+            << (relation.mutable_arena ? "successor-owned-writable-arena"
+                                       : "read-only-kernel-btf")
+            << "\",\n"
             << "      \"object_btf_id\": " << relation.object_btf_id << ",\n"
             << "      \"object_type\": \"" << escape(relation.object_type)
             << "\",\n"
             << "      \"origin_kind\": \"phi\",\n"
-            << "      \"progress_cast\": \"bpf-rdonly-cast-btf\",\n"
+            << "      \"ownership_proof\": \""
+            << (relation.mutable_arena ? "unique-successor-stack-alloca-store"
+                                       : "allocator-cache-object")
+            << "\",\n"
+            << "      \"progress_cast\": \""
+            << (relation.mutable_arena ? "successor-mutable-map-value"
+                                       : "bpf-rdonly-cast-btf")
+            << "\",\n"
             << "      \"progress_load_instruction_ordinal\": "
             << progress_ordinal << ",\n"
             << "      \"progress_source_offset\": "
@@ -687,8 +904,23 @@ int main(int argc, char **argv) {
             << (relation.displacement ? "embedded-node-to-object-base"
                                       : "typed-object-chain")
             << "\",\n"
-            << "      \"verifier_object_span\": "
-            << -relation.displacement + 8 << "\n"
+            << "      \"runtime_arena_bytes\": ";
+    if (relation.mutable_arena)
+      sidecar << runtime_bytes << ",\n";
+    else
+      sidecar << "null,\n";
+    sidecar << "      \"runtime_virtual_base\": ";
+    if (relation.mutable_arena)
+      sidecar << runtime_virtual_base << ",\n";
+    else
+      sidecar << "null,\n";
+    sidecar << "      \"verifier_object_span\": "
+            << (relation.mutable_arena ? relation.mutable_object_span
+                                        : -relation.displacement + 8) << ",\n"
+            << "      \"write_effect\": \""
+            << (relation.mutable_arena ? "callee-mutates-embedded-object"
+                                       : "read-only")
+            << "\"\n"
             << "    }" << (index + 1 == relations.size() ? "\n" : ",\n");
   }
   sidecar << "  ]\n"
