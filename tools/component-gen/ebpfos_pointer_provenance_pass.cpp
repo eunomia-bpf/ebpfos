@@ -1110,11 +1110,6 @@ void materialize_progress_induction(LLVMContextRef context,
   LLVMSetOperand(control.root_branch, 0, outside);
   LLVMSetSuccessor(control.root_branch, 1, cast_block);
 
-  redirect_phi_predecessor(context, control.nonroot_block, source_block,
-                           cast_block);
-  duplicate_phi_predecessor(context, control.root_block, source_block,
-                            cast_block);
-
   LLVMPositionBuilderAtEnd(builder, cast_block);
   LLVMValueRef typed = build_mutable_arena_pointer(
       context, builder, arena_root, offset,
@@ -1153,6 +1148,10 @@ void materialize_progress_induction(LLVMContextRef context,
       ++replacements;
     }
   }
+  redirect_phi_predecessor(context, control.nonroot_block, source_block,
+                           cast_block);
+  duplicate_phi_predecessor(context, control.root_block, source_block,
+                            cast_block);
   if (replacements < 2)
     fail("eBPFOS returned progress induction has no load-bearing uses");
   if (LLVMGetFirstUse(control.root_compare))
