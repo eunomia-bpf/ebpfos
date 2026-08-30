@@ -175,7 +175,7 @@ def load_pointer_provenance(
             "artifact_kind", "module", "pointer_links",
             "progress_induction", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v14":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v15":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -217,6 +217,7 @@ def load_pointer_provenance(
         "arena_root_symbol", "allocator_cache_global",
         "backedge_instruction_ordinal",
         "backedge_on_nonnull",
+        "chain_bound", "chain_bound_transform",
         "canonical_access_offset", "comparison_instruction_ordinal",
         "comparison_predicate", "debug_column", "debug_line",
         "control_flow_identity", "progress_callers",
@@ -229,7 +230,8 @@ def load_pointer_provenance(
         "emitted_access_offset", "function",
         "identity", "initial_cast", "initial_load_instruction_ordinal",
         "instruction_ordinal", "kfunc_btf_id", "kfunc_call_count",
-        "kfunc_symbol", "mutability", "object_btf_id", "object_type",
+        "kfunc_symbol", "maximum_chain_iterations", "mutability",
+        "object_btf_id", "object_type",
         "origin_kind", "ownership_proof",
         "progress_cast", "progress_load_instruction_ordinal",
         "progress_source_offset", "projection_offset", "relocation_symbol",
@@ -255,6 +257,12 @@ def load_pointer_provenance(
         if (record["relation_kind"] != "null-terminated-pointer-chain" or
                 record["comparison_predicate"] != "eq-null" or
                 record["backedge_on_nonnull"] is not True or
+                record["chain_bound"] !=
+                "successor-cache-and-upstream-jump-sequence-budget" or
+                record["chain_bound_transform"] !=
+                "llvm-loop-carried-ssa" or
+                not isinstance(record["maximum_chain_iterations"], int) or
+                record["maximum_chain_iterations"] <= 0 or
                 record["emitted_access_offset"] != 0 or
                 record["progress_source_offset"] !=
                 record["projection_offset"] or
@@ -421,6 +429,13 @@ def load_pointer_provenance(
             len({record["relocation_symbol"] for record in payload["records"]} |
                 {progress_induction["relocation_symbol"]}) != 3):
         fail("returned-pointer induction identity is invalid")
+    expected_chain_iterations = max(
+        1, progress_induction["progress_jump_sequence_budget"] //
+        (progress_induction["progress_control_flow_branches"] *
+         progress_induction["maximum_progress_iterations"]))
+    if any(record["maximum_chain_iterations"] != expected_chain_iterations
+           for record in payload["records"]):
+        fail("pointer-chain iteration bound is invalid")
     pointer_link = pointer_links[0]
     if (
             not isinstance(pointer_link["identity"], str) or

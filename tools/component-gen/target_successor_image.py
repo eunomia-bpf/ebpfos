@@ -1243,7 +1243,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "artifact_kind", "module", "progress_induction",
                     "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v14" or
+                    "ebpfos-llvm-pointer-provenance-v15" or
                     not isinstance(progress_induction, dict) or
                     set(progress_induction) != progress_required or
                     not isinstance(pointer_links, list) or
@@ -1282,6 +1282,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     record.get("emitted_access_offset") != 0 or
                     record.get("relation_kind") !=
                     "null-terminated-pointer-chain" or
+                    record.get("chain_bound") !=
+                    "successor-cache-and-upstream-jump-sequence-budget" or
+                    record.get("chain_bound_transform") !=
+                    "llvm-loop-carried-ssa" or
+                    not isinstance(record.get(
+                        "maximum_chain_iterations"), int) or
+                    record["maximum_chain_iterations"] <= 0 or
                     not isinstance(record.get("object_btf_id"), int) or
                     record["object_btf_id"] <= 0
                     for record in records) or
@@ -1393,6 +1400,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     len({record["relocation_symbol"] for record in records} |
                         {progress_induction["relocation_symbol"]}) != 3):
                 fail("LLVM returned-pointer induction identity is not admissible")
+            expected_chain_iterations = max(
+                1, progress_induction["progress_jump_sequence_budget"] //
+                (progress_induction["progress_control_flow_branches"] *
+                 progress_induction["maximum_progress_iterations"]))
+            if any(record.get("maximum_chain_iterations") !=
+                   expected_chain_iterations for record in records):
+                fail("LLVM pointer-chain iteration bound is not admissible")
             pointer_link = pointer_links[0]
             if (
                     not isinstance(pointer_link.get("identity"), str) or

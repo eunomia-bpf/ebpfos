@@ -1428,6 +1428,54 @@ void preserve_progress_pointer_condition(LLVMContextRef context,
   LLVMDisposeBuilder(builder);
 }
 
+void preserve_pointer_chain_condition(LLVMContextRef context,
+                                      const Relation &relation,
+                                      uint64_t maximum_iterations) {
+  if (!maximum_iterations || maximum_iterations > UINT32_MAX ||
+      !relation.origin || !relation.backedge ||
+      LLVMGetNumSuccessors(relation.backedge) != 2)
+    fail("eBPFOS pointer-chain iteration bound is invalid");
+  LLVMBasicBlockRef header = LLVMGetInstructionParent(relation.origin);
+  if (LLVMGetSuccessor(relation.backedge, 0) == header ||
+      LLVMGetSuccessor(relation.backedge, 1) != header)
+    fail("eBPFOS pointer-chain nonnull backedge is not canonical");
+  LLVMBasicBlockRef initial_block = nullptr;
+  LLVMBasicBlockRef progress_block = nullptr;
+  for (unsigned index = 0; index < LLVMCountIncoming(relation.origin);
+       ++index) {
+    LLVMValueRef incoming = LLVMGetIncomingValue(relation.origin, index);
+    LLVMBasicBlockRef block = LLVMGetIncomingBlock(relation.origin, index);
+    if (incoming == relation.initial_load)
+      initial_block = block;
+    else if (incoming == relation.progress_load)
+      progress_block = block;
+  }
+  if (!initial_block || !progress_block || initial_block == progress_block)
+    fail("eBPFOS pointer-chain budget edges are ambiguous");
+
+  LLVMTypeRef budget_type = LLVMInt32TypeInContext(context);
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMPositionBuilderBefore(builder, relation.origin);
+  LLVMValueRef budget = LLVMBuildPhi(
+      builder, budget_type, "ebpfos.pointer.chain.budget");
+  LLVMPositionBuilderBefore(builder, relation.backedge);
+  LLVMValueRef next_budget = LLVMBuildSub(
+      builder, budget, LLVMConstInt(budget_type, 1, 0),
+      "ebpfos.pointer.chain.budget.next");
+  LLVMValueRef exhausted = LLVMBuildICmp(
+      builder, 32, next_budget, LLVMConstInt(budget_type, 0, 0),
+      "ebpfos.pointer.chain.exhausted");
+  LLVMValueRef stop = LLVMBuildOr(
+      builder, LLVMGetOperand(relation.backedge, 0), exhausted,
+      "ebpfos.pointer.chain.stop");
+  LLVMSetOperand(relation.backedge, 0, stop);
+  LLVMValueRef values[] = {
+      LLVMConstInt(budget_type, maximum_iterations, 0), next_budget};
+  LLVMBasicBlockRef blocks[] = {initial_block, progress_block};
+  LLVMAddIncoming(budget, values, blocks, 2);
+  LLVMDisposeBuilder(builder);
+}
+
 uint64_t branch_instruction_count(LLVMValueRef function) {
   uint64_t count = 0;
   for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
@@ -1533,6 +1581,9 @@ int main(int argc, char **argv) {
   const uint64_t maximum_progress_iterations = std::min(
       maximum_successor_cache_objects,
       progress_jump_sequence_budget / progress_control_flow_branches);
+  const uint64_t maximum_chain_iterations = std::max<uint64_t>(
+      1, progress_jump_sequence_budget /
+             (progress_control_flow_branches * maximum_progress_iterations));
   preserve_progress_pointer_condition(
       context, progress_control, maximum_progress_iterations);
 
@@ -1627,6 +1678,8 @@ guard_arena_offset(context, builder, relation.null_compare,
                          relation.backedge, progress_offset,
                          runtime_bytes - relation.mutable_object_span);
     }
+    preserve_pointer_chain_condition(
+        context, relation, maximum_chain_iterations);
     LLVMBasicBlockRef cast_block = LLVMAppendBasicBlockInContext(
         context, relation.function, "ebpfos.pointer.progress");
     LLVMPositionBuilderAtEnd(builder, cast_block);
@@ -1752,7 +1805,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v14\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v15\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"progress_induction\": {\n"
           << "    \"arena_root_binding_count\": "
@@ -1877,6 +1930,10 @@ guard_arena_offset(context, builder, relation.null_compare,
     sidecar << "      \"backedge_instruction_ordinal\": " << backedge_ordinal
             << ",\n"
             << "      \"backedge_on_nonnull\": true,\n"
+            << "      \"chain_bound\": "
+               "\"successor-cache-and-upstream-jump-sequence-budget\",\n"
+            << "      \"chain_bound_transform\": "
+               "\"llvm-loop-carried-ssa\",\n"
             << "      \"canonical_access_offset\": " << relation.displacement
             << ",\n"
             << "      \"comparison_instruction_ordinal\": " << compare_ordinal
@@ -1904,6 +1961,8 @@ guard_arena_offset(context, builder, relation.null_compare,
     else
       sidecar << "\"bpf_rdonly_cast\",\n";
     sidecar
+            << "      \"maximum_chain_iterations\": "
+            << maximum_chain_iterations << ",\n"
             << "      \"mutability\": \""
             << (relation.mutable_arena ? "successor-owned-writable-arena"
                                        : "read-only-kernel-btf")

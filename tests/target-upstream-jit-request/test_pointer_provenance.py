@@ -132,7 +132,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v14")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v15")
       self.assertEqual(len(payload["records"]), 2)
       progress = payload["progress_induction"]
       self.assertEqual(len(payload["pointer_links"]), 1)
@@ -143,6 +143,12 @@ class PointerProvenanceTest(unittest.TestCase):
                     if record["representation"] ==
                     "embedded-node-to-object-base")
       for record in payload["records"]:
+        self.assertEqual(
+            record["chain_bound"],
+            "successor-cache-and-upstream-jump-sequence-budget")
+        self.assertEqual(record["chain_bound_transform"],
+                         "llvm-loop-carried-ssa")
+        self.assertEqual(record["maximum_chain_iterations"], 1)
         self.assertEqual(record["function"], "target")
         self.assertEqual(record["progress_callers"], ["finish_progress"])
         self.assertEqual(
@@ -290,6 +296,8 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertIn("ebpfos.progress.termination.condition", transformed_ir)
       self.assertIn("ebpfos.progress.termination.bounded", transformed_ir)
       self.assertIn("ebpfos.progress.budget.next", transformed_ir)
+      self.assertIn("ebpfos.pointer.chain.exhausted", transformed_ir)
+      self.assertIn("ebpfos.pointer.chain.stop", transformed_ir)
       self.assertRegex(transformed_ir,
                        re.compile(r"ebpfos\.progress\.budget = phi i32"))
       self.assertRegex(
