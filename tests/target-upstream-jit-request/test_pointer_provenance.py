@@ -44,17 +44,28 @@ class PointerProvenanceTest(unittest.TestCase):
           struct list_head *next;
           unsigned long value;
         };
+        struct super_block {
+          char padding[24];
+          struct list_head lru;
+        };
         struct dentry {
           unsigned long flags;
           struct list_head *pending;
           struct dentry *parent;
-          char padding[128];
+          struct super_block *owner;
+          char padding[120];
           struct node sibling;
         };
         void *__dentry_cache;
+        __attribute__((noinline))
+        static void touch_owner(struct list_head *lru) {
+          lru->value |= 1;
+        }
         __attribute__((section("program"), noinline))
         static struct dentry *target(struct dentry *slot) {
           struct dentry *parent = slot->parent;
+          if (slot->flags & 4)
+            touch_owner(&slot->owner->lru);
           struct node *current = slot->sibling.next;
           unsigned long value = 0;
           struct list_head *pending = slot->pending;
@@ -121,9 +132,11 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v8")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v9")
       self.assertEqual(len(payload["records"]), 2)
       progress = payload["progress_induction"]
+      self.assertEqual(len(payload["pointer_links"]), 1)
+      pointer_link = payload["pointer_links"][0]
       direct = next(record for record in payload["records"]
                     if record["representation"] == "typed-object-chain")
       record = next(record for record in payload["records"]
@@ -226,7 +239,32 @@ class PointerProvenanceTest(unittest.TestCase):
                           direct["arena_root_symbol"])
       self.assertEqual(
           len({record["identity"] for record in payload["records"]} |
-              {progress["identity"]}), 3)
+              {progress["identity"], pointer_link["identity"]}), 4)
+      self.assertEqual(pointer_link["function"], "target")
+      self.assertEqual(pointer_link["source_object_type"], "struct.dentry")
+      self.assertEqual(pointer_link["object_type"], "struct.super_block")
+      self.assertEqual(pointer_link["verifier_object_span"], 40)
+      self.assertEqual(pointer_link["lowered_instance_count"], 2)
+      self.assertEqual(pointer_link["arena_root_binding_count"], 2)
+      self.assertEqual(pointer_link["mutability"],
+                       "successor-owned-writable-arena")
+      self.assertEqual(pointer_link["ownership_proof"],
+                       "source-member-load-with-successor-arena-bound")
+      self.assertEqual(pointer_link["relation_kind"],
+                       "source-mutable-object-link")
+      self.assertEqual(pointer_link["invalid_pointer_effect"],
+                       "skip-source-effect")
+      self.assertEqual(pointer_link["write_effect"],
+                       "source-call-preserved-on-valid-object")
+      self.assertTrue(pointer_link["fail_closed_on_ambiguity"])
+      self.assertGreater(pointer_link["load_instruction_ordinal"], 0)
+      self.assertGreater(pointer_link["call_instruction_ordinal"],
+                         pointer_link["load_instruction_ordinal"])
+      self.assertEqual(pointer_link["relocation_symbol"],
+                       pointer_link["arena_root_symbol"])
+      self.assertNotIn(pointer_link["arena_root_symbol"],
+                       {direct["arena_root_symbol"],
+                        progress["arena_root_symbol"]})
       inlined = tmp_path / "inlined.ll"
       subprocess.run([
           "opt", "--passes=always-inline,verify", "-S", str(transformed),
@@ -235,6 +273,8 @@ class PointerProvenanceTest(unittest.TestCase):
       inlined.replace(transformed)
       transformed_ir = transformed.read_text()
       self.assertIn("__ebpfos_successor_mutable_progress_arena_root",
+                    transformed_ir)
+      self.assertIn("__ebpfos_successor_mutable_link_arena_root",
                     transformed_ir)
       self.assertIn("volatile", transformed_ir)
       self.assertRegex(
@@ -302,6 +342,9 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(
           relocations.count(
               "__ebpfos_successor_mutable_progress_arena_root"), 2)
+      self.assertEqual(
+          relocations.count(
+              "__ebpfos_successor_mutable_link_arena_root"), 2)
 
 
 if __name__ == "__main__":

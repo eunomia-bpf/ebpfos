@@ -1213,6 +1213,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 provenance_sidecar.read_text(encoding="utf-8"))
             records = provenance_payload.get("records")
             progress_induction = provenance_payload.get("progress_induction")
+            pointer_links = provenance_payload.get("pointer_links")
             progress_required = {
                 "arena_root_binding_count", "arena_root_symbol",
                 "control_flow_identity", "fail_closed_on_ambiguity",
@@ -1223,13 +1224,28 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "runtime_arena_bytes", "runtime_virtual_base",
                 "termination_transform", "verifier_object_span",
             }
+            pointer_link_required = {
+                "arena_root_binding_count", "arena_root_symbol",
+                "call_instruction_ordinal", "control_flow_identity",
+                "fail_closed_on_ambiguity", "function", "identity",
+                "invalid_pointer_effect", "load_instruction_ordinal",
+                "lowered_instance_count", "mutability", "object_type",
+                "ownership_proof", "relation_kind", "relocation_symbol",
+                "representation", "runtime_arena_bytes",
+                "runtime_virtual_base", "source_object_type",
+                "verifier_object_span", "write_effect",
+            }
             if (set(provenance_payload) != {
                     "artifact_kind", "module", "progress_induction",
-                    "records"} or
+                    "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v8" or
+                    "ebpfos-llvm-pointer-provenance-v9" or
                     not isinstance(progress_induction, dict) or
                     set(progress_induction) != progress_required or
+                    not isinstance(pointer_links, list) or
+                    len(pointer_links) != 1 or
+                    not isinstance(pointer_links[0], dict) or
+                    set(pointer_links[0]) != pointer_link_required or
                     not isinstance(records, list) or len(records) != 2):
                 fail("LLVM pointer provenance sidecar is incomplete")
             mutable = [record for record in records
@@ -1359,12 +1375,75 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     len({record["relocation_symbol"] for record in records} |
                         {progress_induction["relocation_symbol"]}) != 3):
                 fail("LLVM returned-pointer induction identity is not admissible")
+            pointer_link = pointer_links[0]
+            if (
+                    not isinstance(pointer_link.get("identity"), str) or
+                    not pointer_link["identity"] or
+                    pointer_link["identity"] in
+                    ({record["identity"] for record in records} |
+                     {progress_induction["identity"]}) or
+                    not isinstance(
+                        pointer_link.get("load_instruction_ordinal"), int) or
+                    not isinstance(
+                        pointer_link.get("call_instruction_ordinal"), int) or
+                    pointer_link["load_instruction_ordinal"] <= 0 or
+                    pointer_link["call_instruction_ordinal"] <=
+                    pointer_link["load_instruction_ordinal"] or
+                    pointer_link.get("function") != mutable[0].get("function") or
+                    pointer_link.get("control_flow_identity") !=
+                    mutable[0].get("control_flow_identity") or
+                    not isinstance(
+                        pointer_link.get("lowered_instance_count"), int) or
+                    pointer_link["lowered_instance_count"] <= 0 or
+                    pointer_link["lowered_instance_count"] !=
+                    mutable[0].get("lowered_instance_count") or
+                    pointer_link.get("arena_root_binding_count") !=
+                    pointer_link["lowered_instance_count"] or
+                    pointer_link.get("mutability") !=
+                    "successor-owned-writable-arena" or
+                    pointer_link.get("source_object_type") !=
+                    progress_induction.get("object_type") or
+                    not isinstance(pointer_link.get("object_type"), str) or
+                    not pointer_link["object_type"].startswith("struct.") or
+                    pointer_link["object_type"] ==
+                    pointer_link["source_object_type"] or
+                    pointer_link.get("ownership_proof") !=
+                    "source-member-load-with-successor-arena-bound" or
+                    pointer_link.get("relation_kind") !=
+                    "source-mutable-object-link" or
+                    pointer_link.get("representation") !=
+                    "source-loaded-mutable-object" or
+                    pointer_link.get("invalid_pointer_effect") !=
+                    "skip-source-effect" or
+                    pointer_link.get("write_effect") !=
+                    "source-call-preserved-on-valid-object" or
+                    pointer_link.get("fail_closed_on_ambiguity") is not True or
+                    not isinstance(
+                        pointer_link.get("verifier_object_span"), int) or
+                    not 8 <= pointer_link["verifier_object_span"] <= \
+                    args.llvm_pointer_provenance_runtime_bytes or
+                    pointer_link.get("runtime_virtual_base") !=
+                    int(args.llvm_pointer_provenance_runtime_base, 0) or
+                    pointer_link.get("runtime_arena_bytes") !=
+                    args.llvm_pointer_provenance_runtime_bytes or
+                    not isinstance(pointer_link.get("arena_root_symbol"), str) or
+                    not pointer_link["arena_root_symbol"] or
+                    pointer_link.get("relocation_symbol") !=
+                    pointer_link["arena_root_symbol"] or
+                    pointer_link["arena_root_symbol"] in {
+                        mutable[0]["arena_root_symbol"],
+                        progress_induction["arena_root_symbol"]} or
+                    len({record["relocation_symbol"] for record in records} |
+                        {progress_induction["relocation_symbol"],
+                         pointer_link["relocation_symbol"]}) != 4):
+                fail("LLVM source mutable pointer-link identity is not admissible")
             provenance_kfuncs = {
                 record["relocation_symbol"]: [record] for record in readonly}
             provenance_roots = {
                 record["arena_root_symbol"]: record for record in mutable}
             provenance_roots[progress_induction["arena_root_symbol"]] = \
                 progress_induction
+            provenance_roots[pointer_link["arena_root_symbol"]] = pointer_link
         inlined_ir = linked_ir.with_suffix(".inlined.ll")
         run(
             [str(opt), "--passes=always-inline,verify", "-S", str(linked_ir),

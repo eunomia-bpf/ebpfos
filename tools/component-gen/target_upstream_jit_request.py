@@ -172,9 +172,10 @@ def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
     if set(payload) != {
-            "artifact_kind", "module", "progress_induction", "records"}:
+            "artifact_kind", "module", "pointer_links",
+            "progress_induction", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v8":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v9":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -193,6 +194,21 @@ def load_pointer_provenance(
     if (not isinstance(progress_induction, dict) or
             set(progress_induction) != progress_required):
         fail("returned-pointer induction schema changed")
+    pointer_link_required = {
+        "arena_root_binding_count", "arena_root_symbol",
+        "call_instruction_ordinal", "control_flow_identity",
+        "fail_closed_on_ambiguity", "function", "identity",
+        "invalid_pointer_effect", "load_instruction_ordinal",
+        "lowered_instance_count", "mutability", "object_type",
+        "ownership_proof", "relation_kind", "relocation_symbol",
+        "representation", "runtime_arena_bytes", "runtime_virtual_base",
+        "source_object_type", "verifier_object_span", "write_effect",
+    }
+    pointer_links = payload["pointer_links"]
+    if (not isinstance(pointer_links, list) or len(pointer_links) != 1 or
+            not isinstance(pointer_links[0], dict) or
+            set(pointer_links[0]) != pointer_link_required):
+        fail("source mutable pointer-link schema changed")
     required = {
         "arena_root_symbol", "allocator_cache_global",
         "backedge_instruction_ordinal",
@@ -388,11 +404,67 @@ def load_pointer_provenance(
             len({record["relocation_symbol"] for record in payload["records"]} |
                 {progress_induction["relocation_symbol"]}) != 3):
         fail("returned-pointer induction identity is invalid")
+    pointer_link = pointer_links[0]
+    if (
+            not isinstance(pointer_link["identity"], str) or
+            not pointer_link["identity"] or
+            pointer_link["identity"] in
+            ({record["identity"] for record in payload["records"]} |
+             {progress_induction["identity"]}) or
+            not isinstance(pointer_link["load_instruction_ordinal"], int) or
+            not isinstance(pointer_link["call_instruction_ordinal"], int) or
+            pointer_link["load_instruction_ordinal"] <= 0 or
+            pointer_link["call_instruction_ordinal"] <=
+            pointer_link["load_instruction_ordinal"] or
+            pointer_link["function"] != mutable["function"] or
+            pointer_link["control_flow_identity"] !=
+            mutable["control_flow_identity"] or
+            not isinstance(pointer_link["lowered_instance_count"], int) or
+            pointer_link["lowered_instance_count"] <= 0 or
+            pointer_link["lowered_instance_count"] !=
+            mutable["lowered_instance_count"] or
+            pointer_link["arena_root_binding_count"] !=
+            pointer_link["lowered_instance_count"] or
+            pointer_link["mutability"] !=
+            "successor-owned-writable-arena" or
+            pointer_link["source_object_type"] !=
+            progress_induction["object_type"] or
+            not isinstance(pointer_link["object_type"], str) or
+            not pointer_link["object_type"].startswith("struct.") or
+            pointer_link["object_type"] == pointer_link["source_object_type"] or
+            pointer_link["ownership_proof"] !=
+            "source-member-load-with-successor-arena-bound" or
+            pointer_link["relation_kind"] != "source-mutable-object-link" or
+            pointer_link["representation"] !=
+            "source-loaded-mutable-object" or
+            pointer_link["invalid_pointer_effect"] != "skip-source-effect" or
+            pointer_link["write_effect"] !=
+            "source-call-preserved-on-valid-object" or
+            pointer_link["fail_closed_on_ambiguity"] is not True or
+            not isinstance(pointer_link["verifier_object_span"], int) or
+            not 8 <= pointer_link["verifier_object_span"] <=
+            mutable["runtime_arena_bytes"] or
+            pointer_link["runtime_virtual_base"] !=
+            mutable["runtime_virtual_base"] or
+            pointer_link["runtime_arena_bytes"] !=
+            mutable["runtime_arena_bytes"] or
+            not isinstance(pointer_link["arena_root_symbol"], str) or
+            not pointer_link["arena_root_symbol"] or
+            pointer_link["relocation_symbol"] !=
+            pointer_link["arena_root_symbol"] or
+            pointer_link["arena_root_symbol"] in {
+                mutable["arena_root_symbol"],
+                progress_induction["arena_root_symbol"]} or
+            len({record["relocation_symbol"] for record in payload["records"]} |
+                {progress_induction["relocation_symbol"],
+                 pointer_link["relocation_symbol"]}) != 4):
+        fail("source mutable pointer-link identity is invalid")
     payload["sidecar_sha256"] = (
         "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
     payload["llvm_sha256"] = (
         "sha256:" + hashlib.sha256(llvm_path.read_bytes()).hexdigest())
-    payload["mutable_root_relations"] = [mutable, progress_induction]
+    payload["mutable_root_relations"] = [
+        mutable, progress_induction, pointer_link]
     return payload
 
 
