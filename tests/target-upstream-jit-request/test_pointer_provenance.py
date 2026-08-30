@@ -132,7 +132,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v9")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v14")
       self.assertEqual(len(payload["records"]), 2)
       progress = payload["progress_induction"]
       self.assertEqual(len(payload["pointer_links"]), 1)
@@ -213,6 +213,7 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertGreater(record["kfunc_btf_id"], 0)
       self.assertEqual(progress["function"], "target")
       self.assertEqual(progress["object_type"], "struct.dentry")
+      self.assertEqual(progress["allocator_cache_global"], "__dentry_cache")
       self.assertEqual(progress["verifier_object_span"], 160)
       self.assertEqual(progress["lowered_instance_count"], 2)
       self.assertEqual(progress["arena_root_binding_count"], 2)
@@ -221,18 +222,27 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(progress["ownership_proof"],
                        "source-member-load-with-successor-arena-bound")
       self.assertEqual(progress["pointer_control"],
-                       "progress-pointer-or-null")
+                       "progress-pointer-source-condition-and-arena-bound")
+      self.assertEqual(progress["progress_bound"],
+                       "successor-cache-and-upstream-jump-sequence-budget")
+      self.assertEqual(progress["progress_bound_transform"],
+                       "llvm-loop-carried-ssa")
+      self.assertGreater(progress["progress_control_flow_branches"], 0)
+      self.assertEqual(progress["progress_jump_sequence_budget"], 4096)
       self.assertEqual(progress["relation_kind"],
                        "returned-progress-induction")
       self.assertEqual(progress["representation"],
                        "source-loaded-mutable-object")
       self.assertEqual(progress["root_comparison"], "eq-current-object")
       self.assertEqual(progress["termination_transform"],
-                       "llvm-volatile-pointer-or-null")
+                       "llvm-visible-source-condition-pointer-and-ssa-arena-bound")
       self.assertTrue(progress["fail_closed_on_ambiguity"])
       self.assertGreater(progress["load_instruction_ordinal"], 0)
       self.assertEqual(progress["runtime_virtual_base"], 0xffffffff90000000)
       self.assertEqual(progress["runtime_arena_bytes"], 33554432)
+      self.assertEqual(
+          progress["maximum_progress_iterations"],
+          min(256, 4096 // progress["progress_control_flow_branches"]))
       self.assertEqual(progress["relocation_symbol"],
                        progress["arena_root_symbol"])
       self.assertNotEqual(progress["arena_root_symbol"],
@@ -277,6 +287,11 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertIn("__ebpfos_successor_mutable_link_arena_root",
                     transformed_ir)
       self.assertIn("volatile", transformed_ir)
+      self.assertIn("ebpfos.progress.termination.condition", transformed_ir)
+      self.assertIn("ebpfos.progress.termination.bounded", transformed_ir)
+      self.assertIn("ebpfos.progress.budget.next", transformed_ir)
+      self.assertRegex(transformed_ir,
+                       re.compile(r"ebpfos\.progress\.budget = phi i32"))
       self.assertRegex(
           transformed_ir,
           re.compile(r"phi ptr .*%ebpfos\.progress\.object.*"
@@ -295,6 +310,8 @@ class PointerProvenanceTest(unittest.TestCase):
       code = text_section.read_bytes()
       instructions = [struct.unpack_from("<BBhi", code, offset)
                       for offset in range(0, len(code), 8)]
+      self.assertTrue(any(immediate == progress["maximum_progress_iterations"]
+                          for _, _, _, immediate in instructions))
       self.assertTrue(all(offset == 0 and immediate == 0
                           for opcode, _, offset, immediate in instructions
                           if opcode == 0xbf))

@@ -1215,11 +1215,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             progress_induction = provenance_payload.get("progress_induction")
             pointer_links = provenance_payload.get("pointer_links")
             progress_required = {
-                "arena_root_binding_count", "arena_root_symbol",
+                "allocator_cache_global", "arena_root_binding_count",
+                "arena_root_symbol",
                 "control_flow_identity", "fail_closed_on_ambiguity",
                 "function", "identity", "load_instruction_ordinal",
-                "lowered_instance_count", "mutability", "object_type",
-                "ownership_proof", "pointer_control", "relation_kind",
+                "lowered_instance_count", "maximum_progress_iterations",
+                "mutability", "object_type", "ownership_proof",
+                "pointer_control", "progress_bound",
+                "progress_bound_transform", "progress_control_flow_branches",
+                "progress_jump_sequence_budget", "relation_kind",
                 "relocation_symbol", "representation", "root_comparison",
                 "runtime_arena_bytes", "runtime_virtual_base",
                 "termination_transform", "verifier_object_span",
@@ -1239,7 +1243,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "artifact_kind", "module", "progress_induction",
                     "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v9" or
+                    "ebpfos-llvm-pointer-provenance-v14" or
                     not isinstance(progress_induction, dict) or
                     set(progress_induction) != progress_required or
                     not isinstance(pointer_links, list) or
@@ -1344,10 +1348,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "successor-owned-writable-arena" or
                     progress_induction.get("object_type") !=
                     readonly[0].get("object_type") or
+                    progress_induction.get("allocator_cache_global") !=
+                    readonly[0].get("allocator_cache_global") or
                     progress_induction.get("ownership_proof") !=
                     "source-member-load-with-successor-arena-bound" or
                     progress_induction.get("pointer_control") !=
-                    "progress-pointer-or-null" or
+                    "progress-pointer-source-condition-and-arena-bound" or
+                    progress_induction.get("progress_bound") !=
+                    "successor-cache-and-upstream-jump-sequence-budget" or
+                    progress_induction.get("progress_bound_transform") !=
+                    "llvm-loop-carried-ssa" or
+                    not isinstance(progress_induction.get(
+                        "progress_control_flow_branches"), int) or
+                    progress_induction["progress_control_flow_branches"] <= 0 or
+                    progress_induction.get("progress_jump_sequence_budget") !=
+                    4096 or
                     progress_induction.get("relation_kind") !=
                     "returned-progress-induction" or
                     progress_induction.get("representation") !=
@@ -1355,12 +1370,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     progress_induction.get("root_comparison") !=
                     "eq-current-object" or
                     progress_induction.get("termination_transform") !=
-                    "llvm-volatile-pointer-or-null" or
+                    "llvm-visible-source-condition-pointer-and-ssa-arena-bound" or
                     progress_induction.get("fail_closed_on_ambiguity") is not True or
                     not isinstance(
                         progress_induction.get("verifier_object_span"), int) or
                     not 8 <= progress_induction["verifier_object_span"] <= \
                     args.llvm_pointer_provenance_runtime_bytes or
+                    progress_induction.get("maximum_progress_iterations") !=
+                    min(256, 4096 // progress_induction[
+                        "progress_control_flow_branches"]) or
                     progress_induction.get("runtime_virtual_base") !=
                     int(args.llvm_pointer_provenance_runtime_base, 0) or
                     progress_induction.get("runtime_arena_bytes") !=

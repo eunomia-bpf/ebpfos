@@ -175,18 +175,22 @@ def load_pointer_provenance(
             "artifact_kind", "module", "pointer_links",
             "progress_induction", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v9":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v14":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
     if not isinstance(payload["records"], list) or len(payload["records"]) != 2:
         fail("pointer provenance records are invalid")
     progress_required = {
-        "arena_root_binding_count", "arena_root_symbol",
+        "allocator_cache_global", "arena_root_binding_count",
+        "arena_root_symbol",
         "control_flow_identity", "fail_closed_on_ambiguity", "function",
         "identity", "load_instruction_ordinal", "lowered_instance_count",
-        "mutability", "object_type", "ownership_proof", "pointer_control",
-        "relation_kind", "relocation_symbol", "representation",
+        "maximum_progress_iterations", "mutability", "object_type",
+        "ownership_proof", "pointer_control", "progress_bound",
+        "progress_bound_transform", "progress_control_flow_branches",
+        "progress_jump_sequence_budget", "relation_kind", "relocation_symbol",
+        "representation",
         "root_comparison", "runtime_arena_bytes", "runtime_virtual_base",
         "termination_transform", "verifier_object_span",
     }
@@ -376,21 +380,34 @@ def load_pointer_provenance(
             progress_induction["mutability"] !=
             "successor-owned-writable-arena" or
             progress_induction["object_type"] != projected["object_type"] or
+            progress_induction["allocator_cache_global"] !=
+            projected["allocator_cache_global"] or
             progress_induction["ownership_proof"] !=
             "source-member-load-with-successor-arena-bound" or
             progress_induction["pointer_control"] !=
-            "progress-pointer-or-null" or
+            "progress-pointer-source-condition-and-arena-bound" or
+            progress_induction["progress_bound"] !=
+            "successor-cache-and-upstream-jump-sequence-budget" or
+            progress_induction["progress_bound_transform"] !=
+            "llvm-loop-carried-ssa" or
+            not isinstance(
+                progress_induction["progress_control_flow_branches"], int) or
+            progress_induction["progress_control_flow_branches"] <= 0 or
+            progress_induction["progress_jump_sequence_budget"] != 4096 or
             progress_induction["relation_kind"] !=
             "returned-progress-induction" or
             progress_induction["representation"] !=
             "source-loaded-mutable-object" or
             progress_induction["root_comparison"] != "eq-current-object" or
             progress_induction["termination_transform"] !=
-            "llvm-volatile-pointer-or-null" or
+            "llvm-visible-source-condition-pointer-and-ssa-arena-bound" or
             progress_induction["fail_closed_on_ambiguity"] is not True or
             not isinstance(progress_induction["verifier_object_span"], int) or
             not 8 <= progress_induction["verifier_object_span"] <=
             mutable["runtime_arena_bytes"] or
+            progress_induction["maximum_progress_iterations"] !=
+            min(256, 4096 // progress_induction[
+                "progress_control_flow_branches"]) or
             progress_induction["runtime_virtual_base"] !=
             mutable["runtime_virtual_base"] or
             progress_induction["runtime_arena_bytes"] !=

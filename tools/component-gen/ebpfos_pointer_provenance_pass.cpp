@@ -119,6 +119,8 @@ LLVMValueRef LLVMBuildICmp(LLVMBuilderRef, unsigned, LLVMValueRef,
                            LLVMValueRef, const char *);
 LLVMValueRef LLVMBuildOr(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
                          const char *);
+LLVMValueRef LLVMBuildAnd(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
+                          const char *);
 LLVMValueRef LLVMBuildCall2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
                             LLVMValueRef *, unsigned, const char *);
 LLVMValueRef LLVMBuildBr(LLVMBuilderRef, LLVMBasicBlockRef);
@@ -1340,9 +1342,45 @@ void materialize_mutable_pointer_link(LLVMContextRef context,
 }
 
 void preserve_progress_pointer_condition(LLVMContextRef context,
-                                         const ProgressControl &control) {
+                                         const ProgressControl &control,
+                                         uint64_t maximum_iterations) {
+  if (!maximum_iterations || maximum_iterations > UINT32_MAX)
+    fail("eBPFOS progress iteration bound is invalid");
   LLVMTypeRef pointer_type = LLVMTypeOf(control.progress_call);
+  LLVMTypeRef budget_type = LLVMInt32TypeInContext(context);
   LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMBasicBlockRef backedge_block = nullptr;
+  LLVMBasicBlockRef loop_header = nullptr;
+  LLVMBasicBlockRef initial_block = nullptr;
+  LLVMValueRef carrier_phi = nullptr;
+  for (int operand = 0; operand < LLVMGetNumOperands(control.progress_call);
+       ++operand) {
+    LLVMValueRef phi = LLVMGetOperand(
+        control.progress_call, static_cast<unsigned>(operand));
+    if (!LLVMIsAPHINode(phi) || LLVMCountIncoming(phi) != 2)
+      continue;
+    LLVMBasicBlockRef candidate_backedge = nullptr;
+    LLVMBasicBlockRef candidate_initial = nullptr;
+    for (unsigned incoming = 0; incoming < LLVMCountIncoming(phi);
+         ++incoming) {
+      LLVMValueRef incoming_value = LLVMGetIncomingValue(phi, incoming);
+      LLVMBasicBlockRef incoming_block = LLVMGetIncomingBlock(phi, incoming);
+      if (incoming_value == control.progress_call)
+        candidate_backedge = incoming_block;
+      else
+        candidate_initial = incoming_block;
+    }
+    if (!candidate_backedge || !candidate_initial)
+      continue;
+    if (carrier_phi)
+      fail("eBPFOS progress budget carrier is ambiguous");
+    carrier_phi = phi;
+    loop_header = LLVMGetInstructionParent(phi);
+    backedge_block = candidate_backedge;
+    initial_block = candidate_initial;
+  }
+  if (!loop_header || !initial_block || !backedge_block || !carrier_phi)
+    fail("eBPFOS progress budget carrier is absent");
   LLVMBasicBlockRef entry = LLVMGetFirstBasicBlock(control.caller);
   LLVMValueRef first = entry ? LLVMGetFirstInstruction(entry) : nullptr;
   if (!first)
@@ -1350,21 +1388,54 @@ void preserve_progress_pointer_condition(LLVMContextRef context,
   LLVMPositionBuilderBefore(builder, first);
   LLVMValueRef slot = LLVMBuildAlloca(
       builder, pointer_type, "ebpfos.progress.termination.slot");
+  LLVMPositionBuilderBefore(builder, carrier_phi);
+  LLVMValueRef budget = LLVMBuildPhi(
+      builder, budget_type, "ebpfos.progress.budget");
+
+  LLVMValueRef backedge_terminator =
+      LLVMGetBasicBlockTerminator(backedge_block);
+  if (!backedge_terminator)
+    fail("eBPFOS progress budget backedge is incomplete");
+  LLVMPositionBuilderBefore(builder, backedge_terminator);
+  LLVMValueRef next_budget = LLVMBuildSub(
+      builder, budget, LLVMConstInt(budget_type, 1, 0),
+      "ebpfos.progress.budget.next");
+  LLVMValueRef budget_values[] = {
+      LLVMConstInt(budget_type, maximum_iterations, 0), next_budget};
+  LLVMBasicBlockRef budget_blocks[] = {initial_block, backedge_block};
+  LLVMAddIncoming(budget, budget_values, budget_blocks, 2);
 
   LLVMPositionBuilderBefore(builder, control.condition_branch);
-  LLVMValueRef selected = LLVMBuildSelect(
-      builder, control.condition_call, control.condition_value,
-      LLVMConstNull(pointer_type), "ebpfos.progress.termination.pointer");
-  LLVMValueRef store = LLVMBuildStore(builder, selected, slot);
+  LLVMValueRef store = LLVMBuildStore(
+      builder, control.condition_value, slot);
   LLVMSetVolatile(store, 1);
   LLVMValueRef loaded = LLVMBuildLoad2(
       builder, pointer_type, slot, "ebpfos.progress.termination.loaded");
   LLVMSetVolatile(loaded, 1);
-  LLVMValueRef continues = LLVMBuildICmp(
+  LLVMValueRef pointer_continues = LLVMBuildICmp(
       builder, 33, loaded, LLVMConstNull(pointer_type),
       "ebpfos.progress.termination.visible");
+  LLVMValueRef source_continues = LLVMBuildAnd(
+      builder, control.condition_call, pointer_continues,
+      "ebpfos.progress.termination.condition");
+  LLVMValueRef has_budget = LLVMBuildICmp(
+      builder, 33, budget, LLVMConstInt(budget_type, 0, 0),
+      "ebpfos.progress.budget.available");
+  LLVMValueRef continues = LLVMBuildAnd(
+      builder, source_continues, has_budget,
+      "ebpfos.progress.termination.bounded");
   LLVMSetOperand(control.condition_branch, 0, continues);
   LLVMDisposeBuilder(builder);
+}
+
+uint64_t branch_instruction_count(LLVMValueRef function) {
+  uint64_t count = 0;
+  for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+       block = LLVMGetNextBasicBlock(block))
+    for (LLVMValueRef instruction = LLVMGetFirstInstruction(block); instruction;
+         instruction = LLVMGetNextInstruction(instruction))
+      count += LLVMIsABranchInst(instruction) != nullptr;
+  return count;
 }
 
 } // namespace
@@ -1432,7 +1503,38 @@ int main(int argc, char **argv) {
   materialize_mutable_pointer_link(
       context, link_arena_root, runtime_virtual_base, runtime_bytes,
       pointer_link);
-  preserve_progress_pointer_condition(context, progress_control);
+  const Relation *progress_cache_relation = nullptr;
+  for (const Relation &relation : relations) {
+    if (relation.mutable_arena || relation.allocator_cache_global.empty() ||
+        relation.object_type != progress_control.object_type_name)
+      continue;
+    if (progress_cache_relation)
+      fail("eBPFOS progress allocator cache identity is ambiguous");
+    progress_cache_relation = &relation;
+  }
+  if (!progress_cache_relation)
+    fail("eBPFOS progress allocator cache identity is absent");
+  static constexpr uint64_t maximum_successor_cache_objects = 256;
+  static constexpr uint64_t progress_jump_sequence_budget = 4096;
+  LLVMValueRef condition_function =
+      LLVMGetCalledValue(progress_control.condition_call);
+  if (!condition_function || !LLVMIsAFunction(condition_function))
+    fail("eBPFOS progress condition function identity is absent");
+  const uint64_t progress_control_flow_branches =
+      branch_instruction_count(progress_control.function) +
+      branch_instruction_count(progress_control.caller) +
+      (condition_function == progress_control.function ||
+               condition_function == progress_control.caller
+           ? 0
+           : branch_instruction_count(condition_function));
+  if (!progress_control_flow_branches ||
+      progress_control_flow_branches > progress_jump_sequence_budget)
+    fail("eBPFOS progress control-flow budget is invalid");
+  const uint64_t maximum_progress_iterations = std::min(
+      maximum_successor_cache_objects,
+      progress_jump_sequence_budget / progress_control_flow_branches);
+  preserve_progress_pointer_condition(
+      context, progress_control, maximum_progress_iterations);
 
   const std::string dump = btf_dump(bpftool, vmlinux);
   const uint32_t kfunc_btf_id = unique_btf_id(
@@ -1650,13 +1752,16 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v9\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v14\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"progress_induction\": {\n"
           << "    \"arena_root_binding_count\": "
           << control_relation.lowered_instance_count << ",\n"
           << "    \"arena_root_symbol\": \""
           << progress_arena_root_symbol << "\",\n"
+          << "    \"allocator_cache_global\": \""
+          << escape(progress_cache_relation->allocator_cache_global)
+          << "\",\n"
           << "    \"control_flow_identity\": \""
           << escape(control_flow_identity) << "\",\n"
           << "    \"fail_closed_on_ambiguity\": true,\n"
@@ -1666,6 +1771,8 @@ guard_arena_offset(context, builder, relation.null_compare,
           << escape(progress_induction_identity) << "\",\n"
           << "    \"load_instruction_ordinal\": "
           << progress_induction_ordinal << ",\n"
+          << "    \"maximum_progress_iterations\": "
+          << maximum_progress_iterations << ",\n"
           << "    \"lowered_instance_count\": "
           << control_relation.lowered_instance_count << ",\n"
           << "    \"mutability\": \"successor-owned-writable-arena\",\n"
@@ -1673,7 +1780,16 @@ guard_arena_offset(context, builder, relation.null_compare,
           << escape(progress_control.object_type_name) << "\",\n"
           << "    \"ownership_proof\": "
              "\"source-member-load-with-successor-arena-bound\",\n"
-          << "    \"pointer_control\": \"progress-pointer-or-null\",\n"
+          << "    \"pointer_control\": "
+             "\"progress-pointer-source-condition-and-arena-bound\",\n"
+          << "    \"progress_control_flow_branches\": "
+          << progress_control_flow_branches << ",\n"
+          << "    \"progress_bound\": "
+             "\"successor-cache-and-upstream-jump-sequence-budget\",\n"
+          << "    \"progress_bound_transform\": "
+             "\"llvm-loop-carried-ssa\",\n"
+          << "    \"progress_jump_sequence_budget\": "
+          << progress_jump_sequence_budget << ",\n"
           << "    \"relation_kind\": \"returned-progress-induction\",\n"
           << "    \"relocation_symbol\": \""
           << progress_arena_root_symbol << "\",\n"
@@ -1683,7 +1799,7 @@ guard_arena_offset(context, builder, relation.null_compare,
           << "    \"runtime_virtual_base\": " << runtime_virtual_base
           << ",\n"
           << "    \"termination_transform\": "
-             "\"llvm-volatile-pointer-or-null\",\n"
+             "\"llvm-visible-source-condition-pointer-and-ssa-arena-bound\",\n"
           << "    \"verifier_object_span\": "
           << progress_control.object_span << "\n"
           << "  },\n"
