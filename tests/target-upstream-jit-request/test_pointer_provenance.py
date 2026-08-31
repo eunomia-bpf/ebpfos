@@ -49,6 +49,14 @@ class PointerProvenanceTest(unittest.TestCase):
           struct list_head *next;
           unsigned long value;
         };
+        struct local_link {
+          struct local_link *next;
+          struct local_link *prev;
+        };
+        struct local_wait {
+          void *key;
+          struct local_link entry;
+        };
         struct super_block {
           char padding[24];
           struct list_head lru;
@@ -75,6 +83,12 @@ class PointerProvenanceTest(unittest.TestCase):
         __attribute__((noinline))
         static void touch_owner(struct list_head *lru) {
           lru->value |= 1;
+        }
+        __attribute__((noinline))
+        static void init_local_wait(struct local_wait *wait, void *key) {
+          wait->key = key;
+          wait->entry.next = &wait->entry;
+          wait->entry.prev = &wait->entry;
         }
         __attribute__((noinline))
         static void mark_inode_state(struct inode *inode) {
@@ -116,6 +130,10 @@ class PointerProvenanceTest(unittest.TestCase):
         }
         __attribute__((section("program"), noinline))
         static struct dentry *target(struct dentry *slot) {
+          struct local_wait wait;
+          init_local_wait(&wait, slot);
+          if (wait.entry.next == &wait.entry)
+            slot->flags |= 8;
           struct dentry *parent = slot->parent;
           drop_inode(slot);
           if (slot->flags & 4)
@@ -186,7 +204,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v22")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v23")
       self.assertEqual(len(payload["call_depth_reductions"]), 1)
       depth_reduction = payload["call_depth_reductions"][0]
       self.assertEqual(depth_reduction["caller_function"], "consume_inode")
@@ -230,6 +248,28 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(read_only_return["transform"],
                        "llvm-btf-readonly-cast")
       self.assertTrue(read_only_return["fail_closed_on_ambiguity"])
+      self.assertEqual(len(payload["stack_local_initializers"]), 1)
+      stack_initializer = payload["stack_local_initializers"][0]
+      self.assertEqual(stack_initializer["caller_function"], "target")
+      self.assertEqual(stack_initializer["callee_function"],
+                       "init_local_wait")
+      self.assertGreater(stack_initializer["call_instruction_ordinal"], 0)
+      self.assertEqual(stack_initializer["alloca_object_span"], 24)
+      self.assertEqual(stack_initializer["tracked_parameter_index"], 0)
+      self.assertEqual(stack_initializer["inline_instruction_budget"], 32)
+      self.assertGreater(stack_initializer["source_instruction_count"], 0)
+      self.assertLessEqual(stack_initializer["source_instruction_count"], 32)
+      self.assertEqual(stack_initializer["koperation_call_count"], 0)
+      self.assertGreaterEqual(
+          stack_initializer["self_reference_store_count"], 2)
+      self.assertEqual(
+          stack_initializer["relation_kind"],
+          "stack-local-self-reference-initializer")
+      self.assertEqual(stack_initializer["transform"],
+                       "llvm-callsite-always-inline")
+      self.assertEqual(stack_initializer["write_effect"],
+                       "caller-stack-local-initialization")
+      self.assertTrue(stack_initializer["fail_closed_on_ambiguity"])
       request.load_pointer_provenance(sidecar, transformed)
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
@@ -461,6 +501,8 @@ class PointerProvenanceTest(unittest.TestCase):
           transformed_ir, re.compile(r"call .*@mark_inode_state"))
       self.assertNotRegex(
           transformed_ir, re.compile(r"call .*@consume_inode"))
+      self.assertNotRegex(
+          transformed_ir, re.compile(r"call .*@init_local_wait"))
       mutable_body = re.search(
           r"define[^@]*@reject_mutable_backing\([^}]+\}", transformed_ir)
       self.assertIsNotNone(mutable_body)

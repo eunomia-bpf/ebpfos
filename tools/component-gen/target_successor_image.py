@@ -1216,6 +1216,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "call_depth_reductions")
             read_only_pointer_returns = provenance_payload.get(
                 "read_only_pointer_returns")
+            stack_local_initializers = provenance_payload.get(
+                "stack_local_initializers")
             mutable_propagations = provenance_payload.get(
                 "mutable_propagations")
             progress_induction = provenance_payload.get("progress_induction")
@@ -1282,12 +1284,22 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "source_call_count", "transform", "use_effect",
                 "verifier_object_span",
             }
+            stack_local_required = {
+                "alloca_object_span", "call_instruction_ordinal",
+                "callee_function", "caller_function",
+                "fail_closed_on_ambiguity", "identity",
+                "inline_instruction_budget", "koperation_call_count",
+                "relation_kind", "self_reference_store_count",
+                "source_instruction_count", "tracked_parameter_index",
+                "transform", "write_effect",
+            }
             if (set(provenance_payload) != {
                     "artifact_kind", "call_depth_reductions", "module",
                     "mutable_propagations", "progress_induction",
-                    "pointer_links", "read_only_pointer_returns", "records"} or
+                    "pointer_links", "read_only_pointer_returns", "records",
+                    "stack_local_initializers"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v22" or
+                    "ebpfos-llvm-pointer-provenance-v23" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or
@@ -1298,6 +1310,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     any(not isinstance(record, dict) or
                         set(record) != read_only_return_required
                         for record in read_only_pointer_returns) or
+                    not isinstance(stack_local_initializers, list) or
+                    not stack_local_initializers or
+                    any(not isinstance(record, dict) or
+                        set(record) != stack_local_required
+                        for record in stack_local_initializers) or
                     not isinstance(mutable_propagations, list) or
                     len(mutable_propagations) != 1 or
                     not isinstance(mutable_propagations[0], dict) or
@@ -1405,6 +1422,50 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         record["fail_closed_on_ambiguity"] is not True
                         for record in read_only_pointer_returns)):
                 fail("LLVM read-only pointer-return sidecar is not admissible")
+            stack_local_keys = [
+                (record["caller_function"],
+                 record["call_instruction_ordinal"],
+                 record["callee_function"])
+                for record in stack_local_initializers]
+            if (
+                    stack_local_keys != sorted(stack_local_keys) or
+                    len(set(stack_local_keys)) != len(stack_local_keys) or
+                    len({record["identity"] for record in
+                         stack_local_initializers}) !=
+                    len(stack_local_initializers) or
+                    any(
+                        not isinstance(record["identity"], str) or
+                        not record["identity"] or
+                        not isinstance(record["caller_function"], str) or
+                        not record["caller_function"] or
+                        not isinstance(record["callee_function"], str) or
+                        not record["callee_function"] or
+                        not isinstance(
+                            record["call_instruction_ordinal"], int) or
+                        record["call_instruction_ordinal"] <= 0 or
+                        not isinstance(record["alloca_object_span"], int) or
+                        not 8 <= record["alloca_object_span"] <= 512 or
+                        record["inline_instruction_budget"] != 32 or
+                        not isinstance(
+                            record["source_instruction_count"], int) or
+                        not 0 < record["source_instruction_count"] <=
+                        record["inline_instruction_budget"] or
+                        not isinstance(
+                            record["koperation_call_count"], int) or
+                        record["koperation_call_count"] < 0 or
+                        not isinstance(
+                            record["self_reference_store_count"], int) or
+                        record["self_reference_store_count"] <= 0 or
+                        record["tracked_parameter_index"] != 0 or
+                        record["relation_kind"] !=
+                        "stack-local-self-reference-initializer" or
+                        record["transform"] !=
+                        "llvm-callsite-always-inline" or
+                        record["write_effect"] !=
+                        "caller-stack-local-initialization" or
+                        record["fail_closed_on_ambiguity"] is not True
+                        for record in stack_local_initializers)):
+                fail("LLVM stack-local initializer sidecar is not admissible")
             mutable = [record for record in records
                        if record.get("mutability") ==
                        "successor-owned-writable-arena"]

@@ -174,9 +174,10 @@ def load_pointer_provenance(
     if set(payload) != {
             "artifact_kind", "call_depth_reductions", "module",
             "mutable_propagations", "pointer_links", "progress_induction",
-            "read_only_pointer_returns", "records"}:
+            "read_only_pointer_returns", "records",
+            "stack_local_initializers"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v22":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v23":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -294,6 +295,57 @@ def load_pointer_provenance(
                 record["fail_closed_on_ambiguity"] is not True
                 for record in read_only_pointer_returns)):
         fail("read-only pointer-return identity is invalid")
+    stack_local_required = {
+        "alloca_object_span", "call_instruction_ordinal", "callee_function",
+        "caller_function", "fail_closed_on_ambiguity", "identity",
+        "inline_instruction_budget", "koperation_call_count",
+        "relation_kind", "self_reference_store_count",
+        "source_instruction_count", "tracked_parameter_index", "transform",
+        "write_effect",
+    }
+    stack_local_initializers = payload["stack_local_initializers"]
+    if (not isinstance(stack_local_initializers, list) or
+            not stack_local_initializers or
+            any(not isinstance(record, dict) or
+                set(record) != stack_local_required
+                for record in stack_local_initializers)):
+        fail("stack-local initializer schema changed")
+    stack_local_keys = [
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"])
+        for record in stack_local_initializers]
+    if (
+            stack_local_keys != sorted(stack_local_keys) or
+            len(set(stack_local_keys)) != len(stack_local_keys) or
+            len({record["identity"] for record in stack_local_initializers}) !=
+            len(stack_local_initializers) or
+            any(not isinstance(record["identity"], str) or
+                not record["identity"] or
+                not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                not isinstance(record["callee_function"], str) or
+                not record["callee_function"] or
+                not isinstance(record["call_instruction_ordinal"], int) or
+                record["call_instruction_ordinal"] <= 0 or
+                not isinstance(record["alloca_object_span"], int) or
+                not 8 <= record["alloca_object_span"] <= 512 or
+                record["inline_instruction_budget"] != 32 or
+                not isinstance(record["source_instruction_count"], int) or
+                not 0 < record["source_instruction_count"] <=
+                record["inline_instruction_budget"] or
+                not isinstance(record["koperation_call_count"], int) or
+                record["koperation_call_count"] < 0 or
+                not isinstance(record["self_reference_store_count"], int) or
+                record["self_reference_store_count"] <= 0 or
+                record["tracked_parameter_index"] != 0 or
+                record["relation_kind"] !=
+                "stack-local-self-reference-initializer" or
+                record["transform"] != "llvm-callsite-always-inline" or
+                record["write_effect"] !=
+                "caller-stack-local-initialization" or
+                record["fail_closed_on_ambiguity"] is not True
+                for record in stack_local_initializers)):
+        fail("stack-local initializer identity is invalid")
     progress_required = {
         "allocator_cache_global", "arena_root_binding_count",
         "arena_root_symbol",

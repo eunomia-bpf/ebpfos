@@ -81,6 +81,7 @@ LLVMValueRef LLVMIsAReturnInst(LLVMValueRef);
 LLVMValueRef LLVMIsASelectInst(LLVMValueRef);
 LLVMValueRef LLVMIsAICmpInst(LLVMValueRef);
 LLVMValueRef LLVMIsABranchInst(LLVMValueRef);
+LLVMValueRef LLVMIsAIntToPtrInst(LLVMValueRef);
 LLVMUseRef LLVMGetFirstUse(LLVMValueRef);
 LLVMUseRef LLVMGetNextUse(LLVMUseRef);
 LLVMValueRef LLVMGetUser(LLVMUseRef);
@@ -609,8 +610,20 @@ struct ReadOnlyPointerReturn {
     std::vector<LLVMValueRef> direct_users;
 };
 
+struct StackLocalInitializer {
+    LLVMValueRef caller = nullptr;
+    LLVMValueRef callee = nullptr;
+    LLVMValueRef call = nullptr;
+    uint64_t alloca_object_span = 0;
+    unsigned call_instruction_ordinal = 0;
+    unsigned koperation_call_count = 0;
+    unsigned self_reference_store_count = 0;
+    unsigned source_instruction_count = 0;
+};
+
 static constexpr unsigned
     identity_bound_pointer_projection_instruction_budget = 16;
+static constexpr unsigned stack_local_initializer_instruction_budget = 32;
 
 uint32_t unique_btf_id(const std::string &dump, const std::string &kind,
                        const std::string &type_name);
@@ -1278,6 +1291,147 @@ void materialize_read_only_pointer_returns(
     if (!replacements)
       fail("LLVM read-only pointer-return identity was not consumed");
   }
+}
+
+bool stack_local_self_reference_initializer(
+    LLVMValueRef callee,
+    unsigned &source_instruction_count,
+    unsigned &koperation_call_count,
+    unsigned &self_reference_store_count) {
+  if (!LLVMGetFirstBasicBlock(callee) ||
+      LLVMGetNextBasicBlock(LLVMGetFirstBasicBlock(callee)) ||
+      !LLVMCountParams(callee))
+    return false;
+  LLVMValueRef parameter = LLVMGetParam(callee, 0);
+  unsigned instructions = 0;
+  unsigned stores = 0;
+  unsigned koperations = 0;
+  unsigned self_references = 0;
+  for (LLVMValueRef instruction =
+           LLVMGetFirstInstruction(LLVMGetFirstBasicBlock(callee));
+       instruction; instruction = LLVMGetNextInstruction(instruction)) {
+    if (debug_intrinsic_call(instruction))
+      continue;
+    ++instructions;
+    if (instructions > stack_local_initializer_instruction_budget)
+      return false;
+    if (LLVMIsAGetElementPtrInst(instruction)) {
+      std::vector<LLVMValueRef> seen;
+      if (!pointer_derived_from(instruction, parameter, seen))
+        return false;
+      continue;
+    }
+    if (LLVMIsAStoreInst(instruction)) {
+      std::vector<LLVMValueRef> address_seen;
+      if (!pointer_derived_from(
+              LLVMGetOperand(instruction, 1), parameter, address_seen))
+        return false;
+      ++stores;
+      std::vector<LLVMValueRef> value_seen;
+      if (pointer_derived_from(
+              LLVMGetOperand(instruction, 0), parameter, value_seen))
+        ++self_references;
+      continue;
+    }
+    if (LLVMIsACallInst(instruction)) {
+      LLVMValueRef target = LLVMGetCalledValue(instruction);
+      if (!target || !LLVMIsAFunction(target) ||
+          name(target).rfind("__ebpfos_koperation_", 0) != 0)
+        return false;
+      ++koperations;
+      continue;
+    }
+    if (LLVMIsAIntToPtrInst(instruction))
+      continue;
+    if (LLVMIsAReturnInst(instruction)) {
+      if (LLVMGetNumOperands(instruction) != 0)
+        return false;
+      continue;
+    }
+    return false;
+  }
+  source_instruction_count = instructions;
+  koperation_call_count = koperations;
+  self_reference_store_count = self_references;
+  return instructions > 0 && stores > 0 && self_references > 0;
+}
+
+std::vector<StackLocalInitializer> inline_stack_local_initializers(
+    LLVMContextRef context, LLVMModuleRef module) {
+  std::vector<StackLocalInitializer> relations;
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || debug_intrinsic_call(call) ||
+            LLVMGetNumOperands(call) < 1)
+          continue;
+        LLVMValueRef alloca = LLVMGetOperand(call, 0);
+        LLVMValueRef callee = LLVMGetCalledValue(call);
+        if (!LLVMIsAAllocaInst(alloca) || !callee ||
+            !LLVMIsAFunction(callee))
+          continue;
+        unsigned source_instructions = 0;
+        unsigned koperation_calls = 0;
+        unsigned self_reference_stores = 0;
+        if (!stack_local_self_reference_initializer(
+                callee, source_instructions, koperation_calls,
+                self_reference_stores))
+          continue;
+        const uint64_t object_span = LLVMABISizeOfType(
+            LLVMGetModuleDataLayout(module), LLVMGetAllocatedType(alloca));
+        if (object_span < 8 || object_span > 512)
+          continue;
+        StackLocalInitializer relation;
+        relation.caller = caller;
+        relation.callee = callee;
+        relation.call = call;
+        relation.alloca_object_span = object_span;
+        relation.call_instruction_ordinal = instruction_ordinal(caller, call);
+        relation.koperation_call_count = koperation_calls;
+        relation.self_reference_store_count = self_reference_stores;
+        relation.source_instruction_count = source_instructions;
+        if (!relation.call_instruction_ordinal)
+          fail("eBPFOS stack-local initializer call identity is absent");
+        relations.push_back(std::move(relation));
+      }
+    }
+  }
+  if (relations.empty())
+    fail("eBPFOS stack-local self-reference initializer is absent");
+  std::sort(relations.begin(), relations.end(),
+            [](const StackLocalInitializer &left,
+               const StackLocalInitializer &right) {
+              if (name(left.caller) != name(right.caller))
+                return name(left.caller) < name(right.caller);
+              if (left.call_instruction_ordinal !=
+                  right.call_instruction_ordinal)
+                return left.call_instruction_ordinal <
+                       right.call_instruction_ordinal;
+              return name(left.callee) < name(right.callee);
+            });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].call == relations[index].call)
+      fail("eBPFOS stack-local initializer identity is ambiguous");
+  static constexpr char alwaysinline_name[] = "alwaysinline";
+  const unsigned alwaysinline_kind = LLVMGetEnumAttributeKindForName(
+      alwaysinline_name, sizeof(alwaysinline_name) - 1);
+  if (!alwaysinline_kind)
+    fail("LLVM alwaysinline attribute is unavailable");
+  static constexpr char noinline_name[] = "noinline";
+  const unsigned noinline_kind = LLVMGetEnumAttributeKindForName(
+      noinline_name, sizeof(noinline_name) - 1);
+  for (const StackLocalInitializer &relation : relations) {
+    if (noinline_kind)
+      LLVMRemoveEnumAttributeAtIndex(
+          relation.callee, ~0U, noinline_kind);
+    LLVMAddCallSiteAttribute(
+        relation.call, ~0U,
+        LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+  }
+  return relations;
 }
 
 bool function_writes_parameter(LLVMValueRef function, unsigned parameter_index) {
@@ -2608,6 +2762,8 @@ int main(int argc, char **argv) {
       object_propagation);
   std::vector<ReadOnlyPointerReturn> read_only_pointer_returns =
       discover_read_only_pointer_returns(module, call_depth_reductions);
+  const std::vector<StackLocalInitializer> stack_local_initializers =
+      inline_stack_local_initializers(context, module);
   const Relation *progress_cache_relation = nullptr;
   for (const Relation &relation : relations) {
     if (relation.mutable_arena || relation.allocator_cache_global.empty() ||
@@ -2871,7 +3027,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v22\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v23\",\n"
           << "  \"call_depth_reductions\": [\n";
   for (size_t index = 0; index < call_depth_reductions.size(); ++index) {
     const CallDepthReduction &reduction = call_depth_reductions[index];
@@ -2950,6 +3106,44 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "    }"
             << (index + 1 == read_only_pointer_returns.size() ? "\n"
                                                                : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"stack_local_initializers\": [\n";
+  for (size_t index = 0; index < stack_local_initializers.size(); ++index) {
+    const StackLocalInitializer &relation = stack_local_initializers[index];
+    const std::string identity =
+        "llvm-stack-local-self-reference-initializer:" +
+        name(relation.caller) + ":" +
+        std::to_string(relation.call_instruction_ordinal) + "->" +
+        name(relation.callee);
+    sidecar << "    {\n"
+            << "      \"alloca_object_span\": "
+            << relation.alloca_object_span << ",\n"
+            << "      \"call_instruction_ordinal\": "
+            << relation.call_instruction_ordinal << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(relation.callee)) << "\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.caller)) << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"inline_instruction_budget\": "
+            << stack_local_initializer_instruction_budget << ",\n"
+            << "      \"koperation_call_count\": "
+            << relation.koperation_call_count << ",\n"
+            << "      \"relation_kind\": "
+               "\"stack-local-self-reference-initializer\",\n"
+            << "      \"self_reference_store_count\": "
+            << relation.self_reference_store_count << ",\n"
+            << "      \"source_instruction_count\": "
+            << relation.source_instruction_count << ",\n"
+            << "      \"tracked_parameter_index\": 0,\n"
+            << "      \"transform\": \"llvm-callsite-always-inline\",\n"
+            << "      \"write_effect\": "
+               "\"caller-stack-local-initialization\"\n"
+            << "    }"
+            << (index + 1 == stack_local_initializers.size() ? "\n"
+                                                              : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"

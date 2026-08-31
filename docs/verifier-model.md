@@ -88,6 +88,20 @@ generation pass with the target relation present and `native_fallback=0`;
 runtime KVM evidence is still pending. No upstream verifier or JIT source was
 changed for this mapping.
 
+Dev334 cleared that scalar return and reached the next upstream rule in raw
+4-vCPU KVM: `init_wait_var_entry` attempted to store a pointer derived from an
+`evict` alloca into the caller's stack frame, which the verifier correctly
+rejects across a BPF subprogram boundary. The v23 compiler mapping selectively
+inlines a call only when argument zero is an exact caller alloca and the callee
+is a bounded single-block initializer whose writes stay inside that parameter,
+whose self-reference stores are explicit, and whose only calls are verified
+KOperations. The sidecar binds the alloca extent, exact callsite, instruction
+budget, self-reference count and effect; ambiguous or escaping shapes remain
+unchanged. Dev335 whole-image opt/llc and echo-root admission pass with the
+`evict` call removed and `native_fallback=0`; its KVM result is pending. This is
+again compiler expression for the unchanged upstream verifier/JIT, not a Linux
+policy change.
+
 Correct retry continuation remains unimplemented. It must prove a safe suspend
 point, retain the inode reference and exact pending operation, preserve lock,
 atomic and memory-order semantics, avoid crossing RCU/IRQ/non-sleepable regions,
