@@ -172,12 +172,13 @@ def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
     if set(payload) != {
-            "artifact_kind", "call_depth_reductions", "module",
+            "arena_pointer_identities", "artifact_kind",
+            "call_depth_reductions", "module",
             "mutable_propagations", "pointer_links", "progress_induction",
             "read_only_pointer_returns", "records",
             "stack_local_initializers"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v23":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v24":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -346,6 +347,87 @@ def load_pointer_provenance(
                 record["fail_closed_on_ambiguity"] is not True
                 for record in stack_local_initializers)):
         fail("stack-local initializer identity is invalid")
+    arena_identity_required = {
+        "arena_root_symbol", "call_instruction_ordinal", "callee_function",
+        "caller_function",
+        "canonical_address", "fail_closed_on_ambiguity", "identity",
+        "identity_consumer_instruction_count", "lowering_count_policy",
+        "mutability", "object_type", "ownership_proof",
+        "pointer_integer_use", "relation_kind", "relocation_symbol",
+        "representation", "runtime_arena_bytes", "runtime_virtual_base",
+        "source_functions", "source_parameter_index", "transform",
+    }
+    arena_pointer_identities = payload["arena_pointer_identities"]
+    arena_identity_keys = [
+        (record.get("caller_function"),
+         record.get("call_instruction_ordinal"),
+         record.get("callee_function"))
+        for record in arena_pointer_identities
+    ] if isinstance(arena_pointer_identities, list) else []
+    if (
+            not isinstance(arena_pointer_identities, list) or
+            not arena_pointer_identities or
+            any(not isinstance(record, dict) or
+                set(record) != arena_identity_required
+                for record in arena_pointer_identities) or
+            arena_identity_keys != sorted(arena_identity_keys) or
+            len(set(arena_identity_keys)) != len(arena_identity_keys) or
+            len({record["identity"] for record in arena_pointer_identities}) !=
+            len(arena_pointer_identities) or
+            len({record["arena_root_symbol"]
+                 for record in arena_pointer_identities}) !=
+            len(arena_pointer_identities) or
+            any(
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                not isinstance(record["callee_function"], str) or
+                not record["callee_function"] or
+                not isinstance(record["call_instruction_ordinal"], int) or
+                record["call_instruction_ordinal"] <= 0 or
+                not isinstance(
+                    record["identity_consumer_instruction_count"], int) or
+                not 0 < record["identity_consumer_instruction_count"] <= 12 or
+                not isinstance(record["arena_root_symbol"], str) or
+                not record["arena_root_symbol"].startswith(
+                    "__ebpfos_successor_pointer_identity_arena_root_") or
+                record["relocation_symbol"] !=
+                record["arena_root_symbol"] or
+                record["canonical_address"] !=
+                "runtime-base-plus-map-value-offset" or
+                record["lowering_count_policy"] !=
+                "canonical-bpf-relocation-closure" or
+                record["mutability"] !=
+                "successor-owned-writable-arena" or
+                not isinstance(record["object_type"], str) or
+                not record["object_type"].startswith("struct.") or
+                record["ownership_proof"] !=
+                "source-mutable-object-propagation-call-chain" or
+                record["pointer_integer_use"] !=
+                "pure-returned-global-bucket-index" or
+                record["relation_kind"] !=
+                "source-arena-pointer-identity" or
+                record["representation"] !=
+                "canonical-successor-virtual-address" or
+                not isinstance(record["runtime_arena_bytes"], int) or
+                record["runtime_arena_bytes"] <= 0 or
+                not isinstance(record["runtime_virtual_base"], int) or
+                not isinstance(record["source_functions"], list) or
+                not record["source_functions"] or
+                len(set(record["source_functions"])) !=
+                len(record["source_functions"]) or
+                record["source_functions"][-1] !=
+                record["caller_function"] or
+                any(not isinstance(value, str) or not value
+                    for value in record["source_functions"]) or
+                not isinstance(record["source_parameter_index"], int) or
+                record["source_parameter_index"] < 0 or
+                record["transform"] !=
+                "llvm-canonical-arena-address-token" or
+                record["fail_closed_on_ambiguity"] is not True
+                for record in arena_pointer_identities)):
+        fail("arena pointer-identity relation is invalid")
     progress_required = {
         "allocator_cache_global", "arena_root_binding_count",
         "arena_root_symbol",
@@ -771,14 +853,25 @@ def load_pointer_provenance(
                  for record in payload["records"]} |
                 {progress_induction["relocation_symbol"],
                  pointer_link["relocation_symbol"],
-                 mutable_propagation["relocation_symbol"]}) != 5):
+                 mutable_propagation["relocation_symbol"]} |
+                {record["relocation_symbol"]
+                 for record in arena_pointer_identities}) !=
+            5 + len(arena_pointer_identities) or
+            any(record["object_type"] !=
+                    mutable_propagation["object_type"] or
+                record["runtime_virtual_base"] !=
+                    mutable_propagation["runtime_virtual_base"] or
+                record["runtime_arena_bytes"] !=
+                    mutable_propagation["runtime_arena_bytes"]
+                for record in arena_pointer_identities)):
         fail("mutable object propagation identity is invalid")
     payload["sidecar_sha256"] = (
         "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
     payload["llvm_sha256"] = (
         "sha256:" + hashlib.sha256(llvm_path.read_bytes()).hexdigest())
     payload["mutable_root_relations"] = [
-        mutable, progress_induction, pointer_link, mutable_propagation]
+        mutable, progress_induction, pointer_link, mutable_propagation,
+        *arena_pointer_identities]
     return payload
 
 

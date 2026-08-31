@@ -1214,6 +1214,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             records = provenance_payload.get("records")
             call_depth_reductions = provenance_payload.get(
                 "call_depth_reductions")
+            arena_pointer_identities = provenance_payload.get(
+                "arena_pointer_identities")
             read_only_pointer_returns = provenance_payload.get(
                 "read_only_pointer_returns")
             stack_local_initializers = provenance_payload.get(
@@ -1293,13 +1295,26 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "source_instruction_count", "tracked_parameter_index",
                 "transform", "write_effect",
             }
+            arena_identity_required = {
+                "arena_root_symbol", "call_instruction_ordinal",
+                "callee_function",
+                "caller_function", "canonical_address",
+                "fail_closed_on_ambiguity", "identity",
+                "identity_consumer_instruction_count",
+                "lowering_count_policy", "mutability", "object_type",
+                "ownership_proof", "pointer_integer_use", "relation_kind",
+                "relocation_symbol", "representation", "runtime_arena_bytes",
+                "runtime_virtual_base",
+                "source_functions", "source_parameter_index", "transform",
+            }
             if (set(provenance_payload) != {
-                    "artifact_kind", "call_depth_reductions", "module",
+                    "arena_pointer_identities", "artifact_kind",
+                    "call_depth_reductions", "module",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "read_only_pointer_returns", "records",
                     "stack_local_initializers"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v23" or
+                    "ebpfos-llvm-pointer-provenance-v24" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or
@@ -1315,6 +1330,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     any(not isinstance(record, dict) or
                         set(record) != stack_local_required
                         for record in stack_local_initializers) or
+                    not isinstance(arena_pointer_identities, list) or
+                    not arena_pointer_identities or
+                    any(not isinstance(record, dict) or
+                        set(record) != arena_identity_required
+                        for record in arena_pointer_identities) or
                     not isinstance(mutable_propagations, list) or
                     len(mutable_propagations) != 1 or
                     not isinstance(mutable_propagations[0], dict) or
@@ -1466,6 +1486,76 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         record["fail_closed_on_ambiguity"] is not True
                         for record in stack_local_initializers)):
                 fail("LLVM stack-local initializer sidecar is not admissible")
+            arena_identity_keys = [
+                (record["caller_function"],
+                 record["call_instruction_ordinal"],
+                 record["callee_function"])
+                for record in arena_pointer_identities]
+            if (
+                    arena_identity_keys != sorted(arena_identity_keys) or
+                    len(set(arena_identity_keys)) !=
+                    len(arena_identity_keys) or
+                    len({record["identity"] for record in
+                         arena_pointer_identities}) !=
+                    len(arena_pointer_identities) or
+                    len({record["arena_root_symbol"] for record in
+                         arena_pointer_identities}) !=
+                    len(arena_pointer_identities) or
+                    any(
+                        not isinstance(record["identity"], str) or
+                        not record["identity"] or
+                        not isinstance(record["caller_function"], str) or
+                        not record["caller_function"] or
+                        not isinstance(record["callee_function"], str) or
+                        not record["callee_function"] or
+                        not isinstance(
+                            record["call_instruction_ordinal"], int) or
+                        record["call_instruction_ordinal"] <= 0 or
+                        not isinstance(record[
+                            "identity_consumer_instruction_count"], int) or
+                        not 0 < record[
+                            "identity_consumer_instruction_count"] <= 12 or
+                        not isinstance(record["arena_root_symbol"], str) or
+                        not record["arena_root_symbol"].startswith(
+                            "__ebpfos_successor_pointer_identity_arena_root_") or
+                        record["relocation_symbol"] !=
+                        record["arena_root_symbol"] or
+                        record["canonical_address"] !=
+                        "runtime-base-plus-map-value-offset" or
+                        record["lowering_count_policy"] !=
+                        "canonical-bpf-relocation-closure" or
+                        record["mutability"] !=
+                        "successor-owned-writable-arena" or
+                        not isinstance(record["object_type"], str) or
+                        not record["object_type"].startswith("struct.") or
+                        record["ownership_proof"] !=
+                        "source-mutable-object-propagation-call-chain" or
+                        record["pointer_integer_use"] !=
+                        "pure-returned-global-bucket-index" or
+                        record["relation_kind"] !=
+                        "source-arena-pointer-identity" or
+                        record["representation"] !=
+                        "canonical-successor-virtual-address" or
+                        record["runtime_virtual_base"] !=
+                        int(args.llvm_pointer_provenance_runtime_base, 0) or
+                        record["runtime_arena_bytes"] !=
+                        args.llvm_pointer_provenance_runtime_bytes or
+                        not isinstance(record["source_functions"], list) or
+                        not record["source_functions"] or
+                        len(set(record["source_functions"])) !=
+                        len(record["source_functions"]) or
+                        record["source_functions"][-1] !=
+                        record["caller_function"] or
+                        any(not isinstance(value, str) or not value
+                            for value in record["source_functions"]) or
+                        not isinstance(
+                            record["source_parameter_index"], int) or
+                        record["source_parameter_index"] < 0 or
+                        record["transform"] !=
+                        "llvm-canonical-arena-address-token" or
+                        record["fail_closed_on_ambiguity"] is not True
+                        for record in arena_pointer_identities)):
+                fail("LLVM arena pointer-identity sidecar is not admissible")
             mutable = [record for record in records
                        if record.get("mutability") ==
                        "successor-owned-writable-arena"]
@@ -1784,7 +1874,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     len({record["relocation_symbol"] for record in records} |
                         {progress_induction["relocation_symbol"],
                          pointer_link["relocation_symbol"],
-                         mutable_propagation["relocation_symbol"]}) != 5):
+                         mutable_propagation["relocation_symbol"]} |
+                        {record["relocation_symbol"]
+                         for record in arena_pointer_identities}) !=
+                    5 + len(arena_pointer_identities) or
+                    any(record["object_type"] !=
+                            mutable_propagation["object_type"] or
+                        record["runtime_virtual_base"] !=
+                            mutable_propagation["runtime_virtual_base"] or
+                        record["runtime_arena_bytes"] !=
+                            mutable_propagation["runtime_arena_bytes"]
+                        for record in arena_pointer_identities)):
                 fail("LLVM mutable object propagation is not admissible")
             provenance_kfuncs = {}
             for record in [*readonly, *read_only_pointer_returns]:
@@ -1797,6 +1897,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_roots[pointer_link["arena_root_symbol"]] = pointer_link
             provenance_roots[mutable_propagation["arena_root_symbol"]] = \
                 mutable_propagation
+            for record in arena_pointer_identities:
+                provenance_roots[record["arena_root_symbol"]] = record
         inlined_ir = linked_ir.with_suffix(".inlined.ll")
         run(
             [str(opt), "--passes=always-inline,verify", "-S", str(linked_ir),
@@ -1896,25 +1998,31 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             value for value in relocations
             if value.get("provenance") ==
             "llvm-mutable-arena-root-provenance"]
-        if (len(root_relocations) != sum(
-                root["arena_root_binding_count"]
-                for root in provenance_roots.values()) or
-                len({(value["target_section_id"],
-                      value["target_arena_offset"])
-                     for value in root_relocations}) !=
+        if (len({(value["target_section_id"],
+                 value["target_arena_offset"])
+                for value in root_relocations}) !=
                 len(root_relocations)):
             fail("LLVM mutable arena root relocation closure is incomplete")
+        accounted_root_relocations = 0
         for root in provenance_roots.values():
             matches = [
                 value for value in root_relocations
                 if value.get("provider_id") == root["identity"] and
                 value.get("symbol") == root["arena_root_symbol"]]
-            if (len(matches) != root["arena_root_binding_count"] or
+            expected = root.get("arena_root_binding_count")
+            closure = root.get("lowering_count_policy") == \
+                "canonical-bpf-relocation-closure"
+            if ((isinstance(expected, int) and len(matches) != expected) or
+                    (expected is None and
+                     (not closure or not matches)) or
                     any(value.get("relocation") != "R_BPF_64_64" or
                         value.get("donor_resource") is not False or
                         value.get("native_fallback") != 0
                         for value in matches)):
                 fail("LLVM mutable arena root identity is incomplete")
+            accounted_root_relocations += len(matches)
+        if accounted_root_relocations != len(root_relocations):
+            fail("LLVM mutable arena root relocation closure is incomplete")
         kfunc_relocations = [
             value for value in relocations
             if value.get("provenance") == "llvm-btf-kfunc-provenance"]

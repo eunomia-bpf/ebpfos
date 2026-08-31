@@ -70,6 +70,9 @@ class PointerProvenanceTest(unittest.TestCase):
           char padding[192];
           unsigned int capabilities;
         };
+        struct wait_bucket {
+          unsigned long value;
+        };
         struct dentry {
           unsigned long flags;
           struct list_head *pending;
@@ -80,6 +83,7 @@ class PointerProvenanceTest(unittest.TestCase):
           struct inode *inode;
         };
         void *__dentry_cache;
+        struct wait_bucket wait_table[256];
         __attribute__((noinline))
         static void touch_owner(struct list_head *lru) {
           lru->value |= 1;
@@ -108,7 +112,13 @@ class PointerProvenanceTest(unittest.TestCase):
           return inode->backing;
         }
         __attribute__((noinline))
+        static struct wait_bucket *pointer_bucket(void *pointer) {
+          unsigned long identity = (unsigned long)pointer;
+          return &wait_table[(identity * 7046029254386353131UL) >> 56];
+        }
+        __attribute__((noinline))
         static void consume_inode(struct inode *inode) {
+          inode->state |= pointer_bucket(&inode->state)->value;
           struct backing_dev_info *backing = inode_backing(inode);
           if (backing)
             inode->state |= backing->capabilities;
@@ -121,6 +131,11 @@ class PointerProvenanceTest(unittest.TestCase):
           struct backing_dev_info *backing = inode_backing(inode);
           if (backing)
             backing->capabilities |= 2;
+        }
+        __attribute__((section("negative"), noinline, used))
+        unsigned long reject_stack_pointer_identity(void) {
+          unsigned long local = 0;
+          return pointer_bucket(&local)->value;
         }
         __attribute__((noinline))
         static void drop_inode(struct dentry *slot) {
@@ -204,7 +219,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v23")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v24")
       self.assertEqual(len(payload["call_depth_reductions"]), 1)
       depth_reduction = payload["call_depth_reductions"][0]
       self.assertEqual(depth_reduction["caller_function"], "consume_inode")
@@ -270,6 +285,24 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(stack_initializer["write_effect"],
                        "caller-stack-local-initialization")
       self.assertTrue(stack_initializer["fail_closed_on_ambiguity"])
+      self.assertEqual(len(payload["arena_pointer_identities"]), 1)
+      pointer_identity = payload["arena_pointer_identities"][0]
+      self.assertEqual(pointer_identity["caller_function"], "consume_inode")
+      self.assertEqual(pointer_identity["callee_function"], "pointer_bucket")
+      self.assertEqual(pointer_identity["object_type"], "struct.inode")
+      self.assertEqual(pointer_identity["source_functions"], ["consume_inode"])
+      self.assertEqual(pointer_identity["source_parameter_index"], 0)
+      self.assertEqual(pointer_identity["lowering_count_policy"],
+                       "canonical-bpf-relocation-closure")
+      self.assertEqual(pointer_identity["canonical_address"],
+                       "runtime-base-plus-map-value-offset")
+      self.assertEqual(pointer_identity["pointer_integer_use"],
+                       "pure-returned-global-bucket-index")
+      self.assertEqual(pointer_identity["ownership_proof"],
+                       "source-mutable-object-propagation-call-chain")
+      self.assertEqual(pointer_identity["transform"],
+                       "llvm-canonical-arena-address-token")
+      self.assertTrue(pointer_identity["fail_closed_on_ambiguity"])
       request.load_pointer_provenance(sidecar, transformed)
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
@@ -476,6 +509,9 @@ class PointerProvenanceTest(unittest.TestCase):
                     transformed_ir)
       self.assertIn("__ebpfos_successor_mutable_propagation_arena_root",
                     transformed_ir)
+      self.assertIn(pointer_identity["arena_root_symbol"], transformed_ir)
+      self.assertIn("ebpfos.identity.arena.offset", transformed_ir)
+      self.assertIn("ebpfos.identity.canonical.address", transformed_ir)
       self.assertIn("ebpfos.propagated.object.outside.arena", transformed_ir)
       self.assertIn("volatile", transformed_ir)
       self.assertIn("ebpfos.progress.termination.condition", transformed_ir)
@@ -510,6 +546,13 @@ class PointerProvenanceTest(unittest.TestCase):
                        re.compile(r"call .*@inode_backing"))
       self.assertNotIn("__ebpfos_bpf_rdonly_cast_return_",
                        mutable_body.group(0))
+      stack_identity_body = re.search(
+          r"define[^@]*@reject_stack_pointer_identity\([^}]+\}",
+          transformed_ir)
+      self.assertIsNotNone(stack_identity_body)
+      self.assertRegex(stack_identity_body.group(0),
+                       re.compile(r"call .*@pointer_bucket"))
+      self.assertNotIn("ebpfos.identity", stack_identity_body.group(0))
       self.assertIn(read_only_return["relocation_symbol"], transformed_ir)
       bpf_object = tmp_path / "transformed.o"
       subprocess.run(
@@ -566,6 +609,14 @@ class PointerProvenanceTest(unittest.TestCase):
           struct.unpack_from("<BBhi", subprogram_code, offset)
           for offset in range(0, len(subprogram_code), 8)
       ]
+      all_instructions = [*instructions, *subprogram_instructions]
+      self.assertTrue(any(opcode == 0x1f
+                          for opcode, _, _, _ in all_instructions))
+      self.assertTrue(any(opcode == 0x2f
+                          for opcode, _, _, _ in all_instructions))
+      self.assertTrue(all(offset == 0 and immediate == 0
+                          for opcode, _, offset, immediate in all_instructions
+                          if opcode == 0xbf))
       state_stores = [
           index for index, (opcode, _, offset, _) in
           enumerate(subprogram_instructions)
@@ -606,6 +657,8 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(
           relocations.count(
               "__ebpfos_successor_mutable_propagation_arena_root"), 1)
+      self.assertGreaterEqual(
+          relocations.count(pointer_identity["arena_root_symbol"]), 1)
 
 
 if __name__ == "__main__":

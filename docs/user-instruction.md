@@ -135,3 +135,7 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 “干嘛没有继续? 是不是应该给 utral 设置好 goal?”
 
 “然后你的定时任务也坏掉了?”
+
+---
+
+“去做啊”

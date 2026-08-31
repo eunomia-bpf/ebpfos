@@ -102,6 +102,26 @@ unchanged. Dev335 whole-image opt/llc and echo-root admission pass with the
 again compiler expression for the unchanged upstream verifier/JIT, not a Linux
 policy change.
 
+Dev336 cleared that stack-local initializer boundary, then raw 4-vCPU KVM
+reached `__var_waitqueue`: canonical BPF tried to multiply a map-value pointer
+by the `hash_ptr` constant, which the upstream verifier correctly rejected.
+The source operation hashes the original successor virtual address, so the v24
+compiler mapping now forms that same integer address as the exact arena-relative
+pointer displacement plus the admitted runtime virtual base. Discovery is
+limited to a pure, returned global-bucket calculation reached through an
+already-proven mutable-object propagation chain; stack objects, ambiguous
+chains, escapes, and impure consumers remain unchanged and fail closed.
+
+The actual echo-root transform produced two distinct `struct.inode` relations:
+the direct `evict` call and the nested `inode_bit_waitqueue` call. Each has a
+unique source callsite, identity, arena-root symbol, and authenticated canonical
+BPF relocation. Focused IR-to-BPF regression proves the ordinary pointer
+subtraction and integer hash operations, rejects noncanonical reserved fields,
+and includes a stack-negative case. Whole-image generation and request
+admission pass with both relations, `unknown=0`, `native_fallback=0`, and zero
+business-path donor entries. This is static compiler evidence only; a new real
+4-vCPU KVM result is still required, and no upstream verifier/JIT source changed.
+
 Correct retry continuation remains unimplemented. It must prove a safe suspend
 point, retain the inode reference and exact pending operation, preserve lock,
 atomic and memory-order semantics, avoid crossing RCU/IRQ/non-sleepable regions,

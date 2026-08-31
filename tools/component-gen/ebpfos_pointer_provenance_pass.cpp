@@ -82,6 +82,8 @@ LLVMValueRef LLVMIsASelectInst(LLVMValueRef);
 LLVMValueRef LLVMIsAICmpInst(LLVMValueRef);
 LLVMValueRef LLVMIsABranchInst(LLVMValueRef);
 LLVMValueRef LLVMIsAIntToPtrInst(LLVMValueRef);
+LLVMValueRef LLVMIsAPtrToIntInst(LLVMValueRef);
+LLVMValueRef LLVMIsABinaryOperator(LLVMValueRef);
 LLVMUseRef LLVMGetFirstUse(LLVMValueRef);
 LLVMUseRef LLVMGetNextUse(LLVMUseRef);
 LLVMValueRef LLVMGetUser(LLVMUseRef);
@@ -116,6 +118,10 @@ LLVMValueRef LLVMBuildPtrToInt(LLVMBuilderRef, LLVMValueRef, LLVMTypeRef,
                                const char *);
 LLVMValueRef LLVMBuildSub(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
                           const char *);
+LLVMValueRef LLVMBuildAdd(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
+                          const char *);
+LLVMValueRef LLVMBuildIntToPtr(LLVMBuilderRef, LLVMValueRef, LLVMTypeRef,
+                               const char *);
 LLVMValueRef LLVMBuildICmp(LLVMBuilderRef, unsigned, LLVMValueRef,
                            LLVMValueRef, const char *);
 LLVMValueRef LLVMBuildOr(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
@@ -619,6 +625,18 @@ struct StackLocalInitializer {
     unsigned koperation_call_count = 0;
     unsigned self_reference_store_count = 0;
     unsigned source_instruction_count = 0;
+};
+
+struct ArenaPointerIdentity {
+    LLVMValueRef caller = nullptr;
+    LLVMValueRef callee = nullptr;
+    LLVMValueRef call = nullptr;
+    unsigned source_parameter_index = 0;
+    unsigned call_instruction_ordinal = 0;
+    unsigned identity_consumer_instruction_count = 0;
+    std::string object_type_name;
+    std::string relocation_symbol;
+    std::vector<std::string> source_functions;
 };
 
 static constexpr unsigned
@@ -2654,6 +2672,236 @@ void preserve_pointer_chain_condition(LLVMContextRef context,
   LLVMDisposeBuilder(builder);
 }
 
+bool exact_pointer_projection(LLVMValueRef value, LLVMValueRef root,
+                              unsigned &depth) {
+  if (value == root)
+    return true;
+  if (!LLVMIsAGetElementPtrInst(value))
+    return false;
+  ++depth;
+  return exact_pointer_projection(LLVMGetOperand(value, 0), root, depth);
+}
+
+bool parameter_has_object_type(LLVMValueRef parameter,
+                               const std::string &object_type_name) {
+  const std::regex typed_gep(
+      "getelementptr(?: inbounds)? %" + object_type_name + "(?:,| )");
+  for (LLVMUseRef use = LLVMGetFirstUse(parameter); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (LLVMIsAGetElementPtrInst(user) &&
+        std::regex_search(printed(user), typed_gep))
+      return true;
+  }
+  return false;
+}
+
+bool value_depends_on(LLVMValueRef value, LLVMValueRef source,
+                      std::vector<LLVMValueRef> &seen) {
+  if (value == source)
+    return true;
+  if (std::find(seen.begin(), seen.end(), value) != seen.end())
+    return false;
+  seen.push_back(value);
+  const int operands = LLVMGetNumOperands(value);
+  for (int index = 0; index < operands; ++index)
+    if (value_depends_on(
+            LLVMGetOperand(value, static_cast<unsigned>(index)), source,
+            seen))
+      return true;
+  return false;
+}
+
+bool pure_pointer_identity_consumer(
+    LLVMValueRef function, unsigned parameter_index,
+    unsigned &source_instruction_count) {
+  if (!LLVMGetFirstBasicBlock(function) ||
+      LLVMGetNextBasicBlock(LLVMGetFirstBasicBlock(function)) ||
+      LLVMCountParams(function) != 1 || parameter_index != 0)
+    return false;
+  LLVMValueRef parameter = LLVMGetParam(function, parameter_index);
+  LLVMValueRef pointer_integer = nullptr;
+  LLVMValueRef returned_pointer = nullptr;
+  unsigned instructions = 0;
+  unsigned parameter_uses = 0;
+  unsigned returns = 0;
+  for (LLVMUseRef use = LLVMGetFirstUse(parameter); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (debug_intrinsic_call(user))
+      continue;
+    ++parameter_uses;
+    if (!LLVMIsAPtrToIntInst(user) || pointer_integer)
+      return false;
+    pointer_integer = user;
+  }
+  for (LLVMValueRef instruction =
+           LLVMGetFirstInstruction(LLVMGetFirstBasicBlock(function));
+       instruction; instruction = LLVMGetNextInstruction(instruction)) {
+    if (debug_intrinsic_call(instruction))
+      continue;
+    ++instructions;
+    if (instructions > 12)
+      return false;
+    if (LLVMIsAPtrToIntInst(instruction) ||
+        LLVMIsABinaryOperator(instruction) ||
+        LLVMIsAGetElementPtrInst(instruction))
+      continue;
+    if (LLVMIsAReturnInst(instruction)) {
+      if (LLVMGetNumOperands(instruction) != 1 || ++returns != 1)
+        return false;
+      returned_pointer = LLVMGetOperand(instruction, 0);
+      continue;
+    }
+    return false;
+  }
+  if (parameter_uses != 1 || !pointer_integer || returns != 1 ||
+      !LLVMIsAGetElementPtrInst(returned_pointer))
+    return false;
+  std::vector<LLVMValueRef> seen;
+  if (!value_depends_on(returned_pointer, pointer_integer, seen))
+    return false;
+  source_instruction_count = instructions;
+  return true;
+}
+
+std::string symbol_fragment(const std::string &value) {
+  std::string result = value;
+  std::replace_if(result.begin(), result.end(), [](unsigned char character) {
+    return !(character == '_' ||
+             (character >= 'a' && character <= 'z') ||
+             (character >= 'A' && character <= 'Z') ||
+             (character >= '0' && character <= '9'));
+  }, '_');
+  return result;
+}
+
+std::vector<ArenaPointerIdentity> materialize_arena_pointer_identities(
+    LLVMContextRef context, LLVMModuleRef module,
+    const MutableObjectPropagation &propagation,
+    uint64_t runtime_virtual_base) {
+  if (!propagation.loop_progress_consumer ||
+      LLVMCountParams(propagation.loop_progress_consumer) != 1)
+    fail("eBPFOS mutable pointer-identity root is invalid");
+  struct Pending {
+    LLVMValueRef function;
+    unsigned parameter_index;
+    std::vector<std::string> source_functions;
+  };
+  std::vector<Pending> pending{{
+      propagation.loop_progress_consumer, 0,
+      {name(propagation.loop_progress_consumer)}}};
+  std::vector<std::pair<LLVMValueRef, unsigned>> seen;
+  std::vector<ArenaPointerIdentity> relations;
+  for (size_t pending_index = 0; pending_index < pending.size();
+       ++pending_index) {
+    const Pending current = pending[pending_index];
+    const std::pair<LLVMValueRef, unsigned> key{
+        current.function, current.parameter_index};
+    if (std::find(seen.begin(), seen.end(), key) != seen.end())
+      continue;
+    seen.push_back(key);
+    LLVMValueRef parameter =
+        LLVMGetParam(current.function, current.parameter_index);
+    const bool typed_mutable_object =
+        parameter_has_object_type(parameter, propagation.object_type_name);
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(current.function);
+         block; block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+          continue;
+        LLVMValueRef callee = LLVMGetCalledValue(call);
+        if (!callee || !LLVMIsAFunction(callee) ||
+            !LLVMGetFirstBasicBlock(callee))
+          continue;
+        for (unsigned callee_parameter = 0;
+             callee_parameter < LLVMCountParams(callee) &&
+             callee_parameter <
+                 static_cast<unsigned>(LLVMGetNumOperands(call));
+             ++callee_parameter) {
+          LLVMValueRef argument = LLVMGetOperand(call, callee_parameter);
+          unsigned projection_depth = 0;
+          const bool projected = exact_pointer_projection(
+              argument, parameter, projection_depth);
+          unsigned consumer_instructions = 0;
+          if (typed_mutable_object && projected &&
+              pure_pointer_identity_consumer(
+                  callee, callee_parameter, consumer_instructions)) {
+            ArenaPointerIdentity relation;
+            relation.caller = current.function;
+            relation.callee = callee;
+            relation.call = call;
+            relation.source_parameter_index = current.parameter_index;
+            relation.call_instruction_ordinal =
+                instruction_ordinal(current.function, call);
+            relation.identity_consumer_instruction_count =
+                consumer_instructions;
+            relation.object_type_name = propagation.object_type_name;
+            relation.source_functions = current.source_functions;
+            if (!relation.call_instruction_ordinal)
+              fail("eBPFOS arena pointer-identity call is absent");
+            relations.push_back(std::move(relation));
+          } else if (argument == parameter) {
+            std::vector<std::string> source_functions =
+                current.source_functions;
+            source_functions.push_back(name(callee));
+            pending.push_back(
+                {callee, callee_parameter, std::move(source_functions)});
+          }
+        }
+      }
+    }
+  }
+  if (relations.empty())
+    fail("eBPFOS source-derived arena pointer identity is absent");
+  std::sort(relations.begin(), relations.end(),
+            [](const ArenaPointerIdentity &left,
+               const ArenaPointerIdentity &right) {
+              if (name(left.caller) != name(right.caller))
+                return name(left.caller) < name(right.caller);
+              if (left.call_instruction_ordinal !=
+                  right.call_instruction_ordinal)
+                return left.call_instruction_ordinal <
+                       right.call_instruction_ordinal;
+              return name(left.callee) < name(right.callee);
+            });
+  for (size_t index = 0; index < relations.size(); ++index) {
+    ArenaPointerIdentity &relation = relations[index];
+    if (index && relations[index - 1].call == relation.call)
+      fail("eBPFOS arena pointer-identity relation is ambiguous");
+    relation.relocation_symbol =
+        "__ebpfos_successor_pointer_identity_arena_root_" +
+        symbol_fragment(name(relation.caller)) + "_" +
+        std::to_string(relation.call_instruction_ordinal);
+    if (LLVMGetNamedGlobal(module, relation.relocation_symbol.c_str()))
+      fail("eBPFOS arena pointer-identity root is ambiguous");
+    LLVMValueRef arena_root = LLVMAddGlobal(
+        module, LLVMInt8TypeInContext(context),
+        relation.relocation_symbol.c_str());
+    LLVMValueRef argument = LLVMGetOperand(relation.call, 0);
+    LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+    LLVMPositionBuilderBefore(builder, relation.call);
+    LLVMTypeRef integer_type = LLVMInt64TypeInContext(context);
+    LLVMValueRef raw = LLVMBuildPtrToInt(
+        builder, argument, integer_type, "ebpfos.identity.raw.pointer");
+    LLVMValueRef base = LLVMBuildPtrToInt(
+        builder, arena_root, integer_type, "ebpfos.identity.arena.base");
+    LLVMValueRef offset = LLVMBuildSub(
+        builder, raw, base, "ebpfos.identity.arena.offset");
+    LLVMValueRef canonical = LLVMBuildAdd(
+        builder, offset,
+        LLVMConstInt(integer_type, runtime_virtual_base, 0),
+        "ebpfos.identity.canonical.address");
+    LLVMValueRef token = LLVMBuildIntToPtr(
+        builder, canonical, LLVMTypeOf(argument),
+        "ebpfos.identity.pointer.token");
+    LLVMSetOperand(relation.call, 0, token);
+    LLVMDisposeBuilder(builder);
+  }
+  return relations;
+}
+
 uint64_t branch_instruction_count(LLVMValueRef function) {
   uint64_t count = 0;
   for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
@@ -2733,6 +2981,9 @@ int main(int argc, char **argv) {
   expose_mutable_loop_progress(context, object_propagation);
   const std::vector<CallDepthReduction> call_depth_reductions =
       inline_identity_bound_pointer_projections(context, object_propagation);
+  const std::vector<ArenaPointerIdentity> arena_pointer_identities =
+      materialize_arena_pointer_identities(
+          context, module, object_propagation, runtime_virtual_base);
   object_propagation.loop_control_flow_branches =
       branch_instruction_count(object_propagation.loop_progress_consumer);
   for (LLVMValueRef function : object_propagation.loop_progress_values)
@@ -3027,7 +3278,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v23\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v24\",\n"
           << "  \"call_depth_reductions\": [\n";
   for (size_t index = 0; index < call_depth_reductions.size(); ++index) {
     const CallDepthReduction &reduction = call_depth_reductions[index];
@@ -3058,6 +3309,58 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"transform\": \"llvm-callsite-always-inline\"\n"
             << "    }"
             << (index + 1 == call_depth_reductions.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"arena_pointer_identities\": [\n";
+  for (size_t index = 0; index < arena_pointer_identities.size(); ++index) {
+    const ArenaPointerIdentity &relation = arena_pointer_identities[index];
+    const std::string identity =
+        "llvm-source-arena-pointer-identity:" + name(relation.caller) +
+        ":" + std::to_string(relation.call_instruction_ordinal) + "->" +
+        name(relation.callee);
+    sidecar << "    {\n"
+            << "      \"arena_root_symbol\": \""
+            << escape(relation.relocation_symbol) << "\",\n"
+            << "      \"call_instruction_ordinal\": "
+            << relation.call_instruction_ordinal << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(relation.callee)) << "\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.caller)) << "\",\n"
+            << "      \"canonical_address\": "
+               "\"runtime-base-plus-map-value-offset\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"identity_consumer_instruction_count\": "
+            << relation.identity_consumer_instruction_count << ",\n"
+            << "      \"lowering_count_policy\": "
+               "\"canonical-bpf-relocation-closure\",\n"
+            << "      \"mutability\": "
+               "\"successor-owned-writable-arena\",\n"
+            << "      \"object_type\": \""
+            << escape(relation.object_type_name) << "\",\n"
+            << "      \"ownership_proof\": "
+               "\"source-mutable-object-propagation-call-chain\",\n"
+            << "      \"pointer_integer_use\": "
+               "\"pure-returned-global-bucket-index\",\n"
+            << "      \"relation_kind\": "
+               "\"source-arena-pointer-identity\",\n"
+            << "      \"relocation_symbol\": \""
+            << escape(relation.relocation_symbol) << "\",\n"
+            << "      \"representation\": "
+               "\"canonical-successor-virtual-address\",\n"
+            << "      \"runtime_arena_bytes\": " << runtime_bytes << ",\n"
+            << "      \"runtime_virtual_base\": "
+            << runtime_virtual_base << ",\n"
+            << "      \"source_functions\": "
+            << json_string_array(relation.source_functions) << ",\n"
+            << "      \"source_parameter_index\": "
+            << relation.source_parameter_index << ",\n"
+            << "      \"transform\": "
+               "\"llvm-canonical-arena-address-token\"\n"
+            << "    }"
+            << (index + 1 == arena_pointer_identities.size() ? "\n"
+                                                              : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"read_only_pointer_returns\": [\n";
