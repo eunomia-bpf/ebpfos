@@ -1212,6 +1212,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_payload = json.loads(
                 provenance_sidecar.read_text(encoding="utf-8"))
             records = provenance_payload.get("records")
+            mutable_propagations = provenance_payload.get(
+                "mutable_propagations")
             progress_induction = provenance_payload.get("progress_induction")
             pointer_links = provenance_payload.get("pointer_links")
             progress_required = {
@@ -1239,11 +1241,26 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "runtime_virtual_base", "source_object_type",
                 "verifier_object_span", "write_effect",
             }
+            mutable_propagation_required = {
+                "arena_root_binding_count", "arena_root_symbol",
+                "consumer_functions", "fail_closed_on_ambiguity",
+                "function", "identity", "invalid_pointer_effect",
+                "load_instruction_ordinal", "mutability", "object_type",
+                "ownership_proof", "relation_kind", "relocation_symbol",
+                "representation", "runtime_arena_bytes",
+                "runtime_virtual_base", "source_object_type",
+                "verifier_object_span", "write_effect",
+            }
             if (set(provenance_payload) != {
-                    "artifact_kind", "module", "progress_induction",
-                    "pointer_links", "records"} or
+                    "artifact_kind", "module", "mutable_propagations",
+                    "progress_induction", "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v15" or
+                    "ebpfos-llvm-pointer-provenance-v16" or
+                    not isinstance(mutable_propagations, list) or
+                    len(mutable_propagations) != 1 or
+                    not isinstance(mutable_propagations[0], dict) or
+                    set(mutable_propagations[0]) !=
+                    mutable_propagation_required or
                     not isinstance(progress_induction, dict) or
                     set(progress_induction) != progress_required or
                     not isinstance(pointer_links, list) or
@@ -1469,6 +1486,70 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         {progress_induction["relocation_symbol"],
                          pointer_link["relocation_symbol"]}) != 4):
                 fail("LLVM source mutable pointer-link identity is not admissible")
+            mutable_propagation = mutable_propagations[0]
+            if (
+                    not isinstance(mutable_propagation.get("identity"), str) or
+                    not mutable_propagation["identity"] or
+                    mutable_propagation["identity"] in
+                    ({record["identity"] for record in records} |
+                     {progress_induction["identity"],
+                      pointer_link["identity"]}) or
+                    not isinstance(mutable_propagation.get(
+                        "load_instruction_ordinal"), int) or
+                    mutable_propagation["load_instruction_ordinal"] <= 0 or
+                    not isinstance(mutable_propagation.get("function"), str) or
+                    not mutable_propagation["function"] or
+                    mutable_propagation.get("source_object_type") !=
+                    progress_induction.get("object_type") or
+                    not isinstance(mutable_propagation.get("object_type"), str) or
+                    not mutable_propagation["object_type"].startswith("struct.") or
+                    mutable_propagation["object_type"] ==
+                    mutable_propagation["source_object_type"] or
+                    not isinstance(mutable_propagation.get(
+                        "consumer_functions"), list) or
+                    not mutable_propagation["consumer_functions"] or
+                    mutable_propagation["consumer_functions"] !=
+                    sorted(set(mutable_propagation["consumer_functions"])) or
+                    any(not isinstance(value, str) or not value
+                        for value in
+                        mutable_propagation["consumer_functions"]) or
+                    mutable_propagation.get("arena_root_binding_count") != 1 or
+                    mutable_propagation.get("mutability") !=
+                    "successor-owned-writable-arena" or
+                    mutable_propagation.get("ownership_proof") !=
+                    "source-member-load-with-successor-arena-bound" or
+                    mutable_propagation.get("relation_kind") !=
+                    "source-mutable-object-propagation" or
+                    mutable_propagation.get("representation") !=
+                    "source-loaded-mutable-object" or
+                    mutable_propagation.get("invalid_pointer_effect") !=
+                    "skip-source-function" or
+                    mutable_propagation.get("write_effect") !=
+                    "source-function-preserved-on-valid-object" or
+                    mutable_propagation.get("fail_closed_on_ambiguity") is not
+                    True or
+                    not isinstance(mutable_propagation.get(
+                        "verifier_object_span"), int) or
+                    not 8 <= mutable_propagation["verifier_object_span"] <= \
+                    args.llvm_pointer_provenance_runtime_bytes or
+                    mutable_propagation.get("runtime_virtual_base") !=
+                    int(args.llvm_pointer_provenance_runtime_base, 0) or
+                    mutable_propagation.get("runtime_arena_bytes") !=
+                    args.llvm_pointer_provenance_runtime_bytes or
+                    not isinstance(mutable_propagation.get(
+                        "arena_root_symbol"), str) or
+                    not mutable_propagation["arena_root_symbol"] or
+                    mutable_propagation.get("relocation_symbol") !=
+                    mutable_propagation["arena_root_symbol"] or
+                    mutable_propagation["arena_root_symbol"] in {
+                        mutable[0]["arena_root_symbol"],
+                        progress_induction["arena_root_symbol"],
+                        pointer_link["arena_root_symbol"]} or
+                    len({record["relocation_symbol"] for record in records} |
+                        {progress_induction["relocation_symbol"],
+                         pointer_link["relocation_symbol"],
+                         mutable_propagation["relocation_symbol"]}) != 5):
+                fail("LLVM mutable object propagation is not admissible")
             provenance_kfuncs = {
                 record["relocation_symbol"]: [record] for record in readonly}
             provenance_roots = {
@@ -1476,6 +1557,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_roots[progress_induction["arena_root_symbol"]] = \
                 progress_induction
             provenance_roots[pointer_link["arena_root_symbol"]] = pointer_link
+            provenance_roots[mutable_propagation["arena_root_symbol"]] = \
+                mutable_propagation
         inlined_ir = linked_ir.with_suffix(".inlined.ll")
         run(
             [str(opt), "--passes=always-inline,verify", "-S", str(linked_ir),

@@ -172,10 +172,10 @@ def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
     if set(payload) != {
-            "artifact_kind", "module", "pointer_links",
-            "progress_induction", "records"}:
+            "artifact_kind", "module", "mutable_propagations",
+            "pointer_links", "progress_induction", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v15":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v16":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -213,6 +213,21 @@ def load_pointer_provenance(
             not isinstance(pointer_links[0], dict) or
             set(pointer_links[0]) != pointer_link_required):
         fail("source mutable pointer-link schema changed")
+    mutable_propagation_required = {
+        "arena_root_binding_count", "arena_root_symbol",
+        "consumer_functions", "fail_closed_on_ambiguity", "function",
+        "identity", "invalid_pointer_effect", "load_instruction_ordinal",
+        "mutability", "object_type", "ownership_proof", "relation_kind",
+        "relocation_symbol", "representation", "runtime_arena_bytes",
+        "runtime_virtual_base", "source_object_type",
+        "verifier_object_span", "write_effect",
+    }
+    mutable_propagations = payload["mutable_propagations"]
+    if (not isinstance(mutable_propagations, list) or
+            len(mutable_propagations) != 1 or
+            not isinstance(mutable_propagations[0], dict) or
+            set(mutable_propagations[0]) != mutable_propagation_required):
+        fail("mutable object propagation schema changed")
     required = {
         "arena_root_symbol", "allocator_cache_global",
         "backedge_instruction_ordinal",
@@ -491,12 +506,72 @@ def load_pointer_provenance(
                 {progress_induction["relocation_symbol"],
                  pointer_link["relocation_symbol"]}) != 4):
         fail("source mutable pointer-link identity is invalid")
+    mutable_propagation = mutable_propagations[0]
+    if (
+            not isinstance(mutable_propagation["identity"], str) or
+            not mutable_propagation["identity"] or
+            mutable_propagation["identity"] in
+            ({record["identity"] for record in payload["records"]} |
+             {progress_induction["identity"], pointer_link["identity"]}) or
+            not isinstance(
+                mutable_propagation["load_instruction_ordinal"], int) or
+            mutable_propagation["load_instruction_ordinal"] <= 0 or
+            not isinstance(mutable_propagation["function"], str) or
+            not mutable_propagation["function"] or
+            mutable_propagation["source_object_type"] !=
+            progress_induction["object_type"] or
+            not isinstance(mutable_propagation["object_type"], str) or
+            not mutable_propagation["object_type"].startswith("struct.") or
+            mutable_propagation["object_type"] ==
+            mutable_propagation["source_object_type"] or
+            not isinstance(mutable_propagation["consumer_functions"], list) or
+            not mutable_propagation["consumer_functions"] or
+            mutable_propagation["consumer_functions"] !=
+            sorted(set(mutable_propagation["consumer_functions"])) or
+            any(not isinstance(value, str) or not value
+                for value in mutable_propagation["consumer_functions"]) or
+            mutable_propagation["arena_root_binding_count"] != 1 or
+            mutable_propagation["mutability"] !=
+            "successor-owned-writable-arena" or
+            mutable_propagation["ownership_proof"] !=
+            "source-member-load-with-successor-arena-bound" or
+            mutable_propagation["relation_kind"] !=
+            "source-mutable-object-propagation" or
+            mutable_propagation["representation"] !=
+            "source-loaded-mutable-object" or
+            mutable_propagation["invalid_pointer_effect"] !=
+            "skip-source-function" or
+            mutable_propagation["write_effect"] !=
+            "source-function-preserved-on-valid-object" or
+            mutable_propagation["fail_closed_on_ambiguity"] is not True or
+            not isinstance(
+                mutable_propagation["verifier_object_span"], int) or
+            not 8 <= mutable_propagation["verifier_object_span"] <=
+            mutable["runtime_arena_bytes"] or
+            mutable_propagation["runtime_virtual_base"] !=
+            mutable["runtime_virtual_base"] or
+            mutable_propagation["runtime_arena_bytes"] !=
+            mutable["runtime_arena_bytes"] or
+            not isinstance(mutable_propagation["arena_root_symbol"], str) or
+            not mutable_propagation["arena_root_symbol"] or
+            mutable_propagation["relocation_symbol"] !=
+            mutable_propagation["arena_root_symbol"] or
+            mutable_propagation["arena_root_symbol"] in {
+                mutable["arena_root_symbol"],
+                progress_induction["arena_root_symbol"],
+                pointer_link["arena_root_symbol"]} or
+            len({record["relocation_symbol"]
+                 for record in payload["records"]} |
+                {progress_induction["relocation_symbol"],
+                 pointer_link["relocation_symbol"],
+                 mutable_propagation["relocation_symbol"]}) != 5):
+        fail("mutable object propagation identity is invalid")
     payload["sidecar_sha256"] = (
         "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
     payload["llvm_sha256"] = (
         "sha256:" + hashlib.sha256(llvm_path.read_bytes()).hexdigest())
     payload["mutable_root_relations"] = [
-        mutable, progress_induction, pointer_link]
+        mutable, progress_induction, pointer_link, mutable_propagation]
     return payload
 
 

@@ -126,6 +126,7 @@ LLVMValueRef LLVMBuildCall2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
 LLVMValueRef LLVMBuildBr(LLVMBuilderRef, LLVMBasicBlockRef);
 LLVMValueRef LLVMBuildCondBr(LLVMBuilderRef, LLVMValueRef, LLVMBasicBlockRef,
                              LLVMBasicBlockRef);
+LLVMValueRef LLVMBuildRetVoid(LLVMBuilderRef);
 LLVMValueRef LLVMBuildSelect(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
                              LLVMValueRef, const char *);
 LLVMValueRef LLVMBuildAlloca(LLVMBuilderRef, LLVMTypeRef, const char *);
@@ -557,6 +558,20 @@ struct MutablePointerLink {
     std::vector<LLVMValueRef> moved_instructions;
 };
 
+struct MutableObjectPropagation {
+    LLVMValueRef function = nullptr;
+    LLVMValueRef load = nullptr;
+    LLVMBasicBlockRef source_block = nullptr;
+    LLVMTypeRef object_type = nullptr;
+    std::string source_object_type_name;
+    std::string object_type_name;
+    std::string relocation_symbol;
+    uint64_t object_span = 0;
+    std::vector<std::string> consumer_functions;
+    std::vector<LLVMValueRef> users;
+    std::vector<LLVMValueRef> moved_instructions;
+};
+
 bool debug_intrinsic_call(LLVMValueRef value) {
     if (!LLVMIsACallInst(value))
         return false;
@@ -676,6 +691,136 @@ MutablePointerLink discover_mutable_pointer_link(
     }
     if (matches.size() != 1)
         fail("eBPFOS source mutable pointer link must be unique");
+    return std::move(matches.front());
+}
+
+MutableObjectPropagation discover_mutable_object_propagation(
+    LLVMModuleRef module, const ProgressControl &control) {
+    std::vector<LLVMValueRef> callees;
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(control.function);
+         block; block = LLVMGetNextBasicBlock(block)) {
+        for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+             instruction; instruction = LLVMGetNextInstruction(instruction)) {
+            if (!LLVMIsACallInst(instruction))
+                continue;
+            LLVMValueRef callee = LLVMGetCalledValue(instruction);
+            if (!callee || !LLVMIsAFunction(callee) ||
+                !LLVMGetFirstBasicBlock(callee) ||
+                std::find(callees.begin(), callees.end(), callee) !=
+                    callees.end())
+                continue;
+            callees.push_back(callee);
+        }
+    }
+    const std::regex object_pattern(
+        "getelementptr[^\\n]*%(struct\\.[A-Za-z0-9$._-]+)");
+    std::vector<MutableObjectPropagation> matches;
+    for (LLVMValueRef function : callees) {
+        if (LLVMCountParams(function) != 1)
+            continue;
+        LLVMValueRef parameter = LLVMGetParam(function, 0);
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef load = LLVMGetFirstInstruction(block); load;
+                 load = LLVMGetNextInstruction(load)) {
+                if (!LLVMIsALoadInst(load) ||
+                    LLVMTypeOf(load) != LLVMTypeOf(parameter))
+                    continue;
+                LLVMValueRef address = LLVMGetOperand(load, 0);
+                if (!LLVMIsAGetElementPtrInst(address) ||
+                    LLVMGetOperand(address, 0) != parameter)
+                    continue;
+                std::smatch source_match;
+                const std::string address_ir = printed(address);
+                if (!std::regex_search(address_ir, source_match,
+                                       object_pattern))
+                    continue;
+                LLVMTypeRef object_type = nullptr;
+                std::string object_type_name;
+                std::vector<std::string> consumers;
+                std::vector<LLVMValueRef> users;
+                bool admissible = true;
+                for (LLVMUseRef use = LLVMGetFirstUse(load); use;
+                     use = LLVMGetNextUse(use)) {
+                    LLVMValueRef user = LLVMGetUser(use);
+                    users.push_back(user);
+                    if (debug_intrinsic_call(user))
+                        continue;
+                    if (LLVMIsAGetElementPtrInst(user) &&
+                        LLVMGetOperand(user, 0) == load) {
+                        std::smatch object_match;
+                        const std::string user_ir = printed(user);
+                        if (!std::regex_search(user_ir, object_match,
+                                               object_pattern) ||
+                            object_match[1].str() == source_match[1].str()) {
+                            admissible = false;
+                            break;
+                        }
+                        LLVMTypeRef candidate_type =
+                            LLVMGetGEPSourceElementType(user);
+                        if (object_type && object_type != candidate_type) {
+                            admissible = false;
+                            break;
+                        }
+                        object_type = candidate_type;
+                        object_type_name = object_match[1].str();
+                        continue;
+                    }
+                    if (LLVMIsACallInst(user)) {
+                        LLVMValueRef callee = LLVMGetCalledValue(user);
+                        if (callee && LLVMIsAFunction(callee))
+                            consumers.push_back(name(callee));
+                        continue;
+                    }
+                    admissible = false;
+                    break;
+                }
+                std::sort(consumers.begin(), consumers.end());
+                consumers.erase(std::unique(consumers.begin(), consumers.end()),
+                                consumers.end());
+                if (!admissible || !object_type || consumers.empty() ||
+                    block != LLVMGetFirstBasicBlock(function))
+                    continue;
+                bool returns_void = true;
+                for (LLVMBasicBlockRef candidate =
+                         LLVMGetFirstBasicBlock(function);
+                     candidate; candidate = LLVMGetNextBasicBlock(candidate)) {
+                    LLVMValueRef terminator =
+                        LLVMGetBasicBlockTerminator(candidate);
+                    if (terminator && LLVMIsAReturnInst(terminator) &&
+                        LLVMGetNumOperands(terminator) != 0)
+                        returns_void = false;
+                }
+                if (!returns_void)
+                    continue;
+                std::vector<LLVMValueRef> moved;
+                for (LLVMValueRef instruction = LLVMGetNextInstruction(load);
+                     instruction;
+                     instruction = LLVMGetNextInstruction(instruction))
+                    moved.push_back(instruction);
+                if (moved.empty() ||
+                    moved.back() != LLVMGetBasicBlockTerminator(block))
+                    continue;
+                MutableObjectPropagation match;
+                match.function = function;
+                match.load = load;
+                match.source_block = block;
+                match.object_type = object_type;
+                match.source_object_type_name = source_match[1].str();
+                match.object_type_name = object_type_name;
+                match.object_span = LLVMABISizeOfType(
+                    LLVMGetModuleDataLayout(module), object_type);
+                match.consumer_functions = std::move(consumers);
+                match.users = std::move(users);
+                match.moved_instructions = std::move(moved);
+                if (match.object_span < 8)
+                    fail("eBPFOS propagated mutable object extent is invalid");
+                matches.push_back(std::move(match));
+            }
+        }
+    }
+    if (matches.size() != 1)
+        fail("eBPFOS mutable object propagation must be unique");
     return std::move(matches.front());
 }
 
@@ -1341,6 +1486,59 @@ void materialize_mutable_pointer_link(LLVMContextRef context,
   LLVMDisposeBuilder(builder);
 }
 
+void materialize_mutable_object_propagation(
+    LLVMContextRef context, LLVMValueRef arena_root,
+    uint64_t runtime_virtual_base, uint64_t runtime_bytes,
+    const MutableObjectPropagation &propagation) {
+  if (!propagation.function || !propagation.load ||
+      !propagation.source_block || propagation.object_span > runtime_bytes ||
+      propagation.moved_instructions.empty())
+    fail("eBPFOS mutable object propagation identity is incomplete");
+  LLVMValueRef terminator = propagation.moved_instructions.back();
+  const unsigned successor_count = LLVMGetNumSuccessors(terminator);
+  std::vector<LLVMBasicBlockRef> successors;
+  for (unsigned index = 0; index < successor_count; ++index)
+    successors.push_back(LLVMGetSuccessor(terminator, index));
+  for (LLVMValueRef instruction : propagation.moved_instructions)
+    LLVMInstructionRemoveFromParent(instruction);
+
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMPositionBuilderAtEnd(builder, propagation.source_block);
+  LLVMValueRef offset = build_arena_offset(
+      context, builder, propagation.load, runtime_virtual_base,
+      "ebpfos.propagated.object.arena.offset");
+  LLVMValueRef limit = LLVMConstInt(
+      LLVMInt64TypeInContext(context),
+      runtime_bytes - propagation.object_span, 0);
+  LLVMValueRef outside = LLVMBuildICmp(
+      builder, 34, offset, limit,
+      "ebpfos.propagated.object.outside.arena");
+  LLVMBasicBlockRef valid_block = LLVMAppendBasicBlockInContext(
+      context, propagation.function, "ebpfos.propagated.object.valid");
+  LLVMBasicBlockRef invalid_block = LLVMAppendBasicBlockInContext(
+      context, propagation.function, "ebpfos.propagated.object.invalid");
+  LLVMBuildCondBr(builder, outside, invalid_block, valid_block);
+
+  LLVMPositionBuilderAtEnd(builder, valid_block);
+  LLVMValueRef typed = build_mutable_arena_pointer(
+      context, builder, arena_root, offset,
+      "ebpfos.propagated.mutable.object");
+  for (LLVMValueRef user : propagation.users)
+    for (int index = 0; index < LLVMGetNumOperands(user); ++index)
+      if (LLVMGetOperand(user, static_cast<unsigned>(index)) ==
+          propagation.load)
+        LLVMSetOperand(user, static_cast<unsigned>(index), typed);
+  for (LLVMValueRef instruction : propagation.moved_instructions)
+    LLVMInsertIntoBuilder(builder, instruction);
+  for (LLVMBasicBlockRef successor : successors)
+    redirect_phi_predecessor(
+        context, successor, propagation.source_block, valid_block);
+
+  LLVMPositionBuilderAtEnd(builder, invalid_block);
+  LLVMBuildRetVoid(builder);
+  LLVMDisposeBuilder(builder);
+}
+
 void preserve_progress_pointer_condition(LLVMContextRef context,
                                          const ProgressControl &control,
                                          uint64_t maximum_iterations) {
@@ -1529,9 +1727,12 @@ int main(int argc, char **argv) {
       "__ebpfos_successor_mutable_progress_arena_root";
   const std::string link_arena_root_symbol =
       "__ebpfos_successor_mutable_link_arena_root";
+  const std::string propagation_arena_root_symbol =
+      "__ebpfos_successor_mutable_propagation_arena_root";
   if (LLVMGetNamedGlobal(module, arena_root_symbol.c_str()) ||
       LLVMGetNamedGlobal(module, progress_arena_root_symbol.c_str()) ||
-      LLVMGetNamedGlobal(module, link_arena_root_symbol.c_str()))
+      LLVMGetNamedGlobal(module, link_arena_root_symbol.c_str()) ||
+      LLVMGetNamedGlobal(module, propagation_arena_root_symbol.c_str()))
     fail("successor mutable arena root identity is ambiguous");
   LLVMValueRef arena_root = LLVMAddGlobal(
       module, LLVMInt8TypeInContext(context), arena_root_symbol.c_str());
@@ -1540,17 +1741,26 @@ int main(int argc, char **argv) {
       progress_arena_root_symbol.c_str());
   LLVMValueRef link_arena_root = LLVMAddGlobal(
       module, LLVMInt8TypeInContext(context), link_arena_root_symbol.c_str());
+  LLVMValueRef propagation_arena_root = LLVMAddGlobal(
+      module, LLVMInt8TypeInContext(context),
+      propagation_arena_root_symbol.c_str());
   ProgressControl progress_control =
       bind_terminating_condition(context, module, relations);
   MutablePointerLink pointer_link = discover_mutable_pointer_link(
       module, progress_control, relations.front().lowered_instance_count);
+  MutableObjectPropagation object_propagation =
+      discover_mutable_object_propagation(module, progress_control);
   pointer_link.relocation_symbol = link_arena_root_symbol;
+  object_propagation.relocation_symbol = propagation_arena_root_symbol;
   materialize_progress_induction(
       context, progress_arena_root, runtime_virtual_base, runtime_bytes,
       progress_control);
   materialize_mutable_pointer_link(
       context, link_arena_root, runtime_virtual_base, runtime_bytes,
       pointer_link);
+  materialize_mutable_object_propagation(
+      context, propagation_arena_root, runtime_virtual_base, runtime_bytes,
+      object_propagation);
   const Relation *progress_cache_relation = nullptr;
   for (const Relation &relation : relations) {
     if (relation.mutable_arena || relation.allocator_cache_global.empty() ||
@@ -1799,14 +2009,59 @@ guard_arena_offset(context, builder, relation.null_compare,
   const std::string pointer_link_identity =
       "llvm-source-mutable-pointer-link:" + name(pointer_link.function) +
       ":" + std::to_string(pointer_link_ordinal);
+  const unsigned object_propagation_ordinal = instruction_ordinal(
+      object_propagation.function, object_propagation.load);
+  const std::string object_propagation_identity =
+      "llvm-source-mutable-object-propagation:" +
+      name(object_propagation.function) + ":" +
+      std::to_string(object_propagation_ordinal);
   const std::string control_flow_identity =
       control_relation.function_name + "->[" +
       join_strings(control_relation.progress_callers, ",") + "]->" +
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v15\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v16\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
+          << "  \"mutable_propagations\": [\n"
+          << "    {\n"
+          << "      \"arena_root_binding_count\": 1,\n"
+          << "      \"arena_root_symbol\": \""
+          << escape(object_propagation.relocation_symbol) << "\",\n"
+          << "      \"consumer_functions\": "
+          << json_string_array(object_propagation.consumer_functions)
+          << ",\n"
+          << "      \"fail_closed_on_ambiguity\": true,\n"
+          << "      \"function\": \""
+          << escape(name(object_propagation.function)) << "\",\n"
+          << "      \"identity\": \""
+          << escape(object_propagation_identity) << "\",\n"
+          << "      \"invalid_pointer_effect\": "
+             "\"skip-source-function\",\n"
+          << "      \"load_instruction_ordinal\": "
+          << object_propagation_ordinal << ",\n"
+          << "      \"mutability\": \"successor-owned-writable-arena\",\n"
+          << "      \"object_type\": \""
+          << escape(object_propagation.object_type_name) << "\",\n"
+          << "      \"ownership_proof\": "
+             "\"source-member-load-with-successor-arena-bound\",\n"
+          << "      \"relation_kind\": "
+             "\"source-mutable-object-propagation\",\n"
+          << "      \"relocation_symbol\": \""
+          << escape(object_propagation.relocation_symbol) << "\",\n"
+          << "      \"representation\": "
+             "\"source-loaded-mutable-object\",\n"
+          << "      \"runtime_arena_bytes\": " << runtime_bytes << ",\n"
+          << "      \"runtime_virtual_base\": " << runtime_virtual_base
+          << ",\n"
+          << "      \"source_object_type\": \""
+          << escape(object_propagation.source_object_type_name) << "\",\n"
+          << "      \"verifier_object_span\": "
+          << object_propagation.object_span << ",\n"
+          << "      \"write_effect\": "
+             "\"source-function-preserved-on-valid-object\"\n"
+          << "    }\n"
+          << "  ],\n"
           << "  \"progress_induction\": {\n"
           << "    \"arena_root_binding_count\": "
           << control_relation.lowered_instance_count << ",\n"
