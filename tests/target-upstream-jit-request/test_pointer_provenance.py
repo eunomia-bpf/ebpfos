@@ -161,13 +161,20 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v19")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v20")
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
       propagation = payload["mutable_propagations"][0]
       self.assertEqual(propagation["source_object_type"], "struct.dentry")
       self.assertEqual(propagation["object_type"], "struct.inode")
       self.assertEqual(propagation["consumer_functions"], ["consume_inode"])
+      self.assertEqual(propagation["consumer_inline_function"],
+                       "consume_inode")
+      self.assertEqual(propagation["consumer_inline_call_count"], 1)
+      self.assertEqual(propagation["consumer_inline_transform"],
+                       "llvm-callsite-always-inline")
+      self.assertEqual(propagation["call_depth_effect"],
+                       "remove-one-propagation-consumer-frame")
       self.assertEqual(propagation["loop_progress_functions"],
                        ["mark_inode_state", "settle_inode"])
       self.assertEqual(propagation["loop_progress_call_count"], 2)
@@ -383,6 +390,8 @@ class PointerProvenanceTest(unittest.TestCase):
           transformed_ir, re.compile(r"call .*@settle_inode"))
       self.assertNotRegex(
           transformed_ir, re.compile(r"call .*@mark_inode_state"))
+      self.assertNotRegex(
+          transformed_ir, re.compile(r"call .*@consume_inode"))
       bpf_object = tmp_path / "transformed.o"
       subprocess.run(
           ["llc", "-march=bpf", "-filetype=obj", str(transformed),
@@ -466,6 +475,7 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertNotIn("lock_for_progress", relocations)
       self.assertNotIn("settle_inode", relocations)
       self.assertNotIn("mark_inode_state", relocations)
+      self.assertNotIn("consume_inode", relocations)
       self.assertEqual(
           relocations.count("__ebpfos_successor_mutable_arena_root"), 4)
       self.assertEqual(

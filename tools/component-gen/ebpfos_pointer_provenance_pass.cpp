@@ -569,6 +569,9 @@ struct MutableObjectPropagation {
     uint64_t object_span = 0;
     std::vector<std::string> consumer_functions;
     std::vector<LLVMValueRef> consumer_values;
+    std::vector<LLVMValueRef> consumer_calls;
+    std::string consumer_inline_function;
+    uint32_t consumer_inline_call_count = 0;
     std::vector<std::string> loop_progress_functions;
     std::vector<LLVMValueRef> loop_progress_values;
     LLVMValueRef loop_progress_consumer = nullptr;
@@ -748,6 +751,7 @@ MutableObjectPropagation discover_mutable_object_propagation(
                 std::string object_type_name;
                 std::vector<std::string> consumers;
                 std::vector<LLVMValueRef> consumer_values;
+                std::vector<LLVMValueRef> consumer_calls;
                 std::vector<LLVMValueRef> users;
                 bool admissible = true;
                 for (LLVMUseRef use = LLVMGetFirstUse(load); use;
@@ -781,6 +785,7 @@ MutableObjectPropagation discover_mutable_object_propagation(
                         if (callee && LLVMIsAFunction(callee)) {
                             consumers.push_back(name(callee));
                             consumer_values.push_back(callee);
+                            consumer_calls.push_back(user);
                         }
                         continue;
                     }
@@ -828,6 +833,7 @@ MutableObjectPropagation discover_mutable_object_propagation(
                     std::unique(consumer_values.begin(), consumer_values.end()),
                     consumer_values.end());
                 match.consumer_values = std::move(consumer_values);
+                match.consumer_calls = std::move(consumer_calls);
                 match.users = std::move(users);
                 match.moved_instructions = std::move(moved);
                 if (match.object_span < 8)
@@ -1100,6 +1106,21 @@ void expose_mutable_loop_progress(LLVMContextRef context,
     if (!propagation.loop_progress_consumer ||
         !propagation.loop_progress_branch)
         fail("eBPFOS mutable loop progress control is absent");
+    std::vector<LLVMValueRef> consumer_inline_calls;
+    for (LLVMValueRef call : propagation.consumer_calls)
+        if (LLVMGetCalledValue(call) == propagation.loop_progress_consumer)
+            consumer_inline_calls.push_back(call);
+    if (consumer_inline_calls.size() != 1)
+        fail("eBPFOS mutable propagation consumer call must be unique");
+    if (noinline_kind)
+        LLVMRemoveEnumAttributeAtIndex(propagation.loop_progress_consumer,
+                                       ~0U, noinline_kind);
+    LLVMAddCallSiteAttribute(
+        consumer_inline_calls.front(), ~0U,
+        LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+    propagation.consumer_inline_function =
+        name(propagation.loop_progress_consumer);
+    propagation.consumer_inline_call_count = 1;
 }
 
 bool value_contains_induction(LLVMValueRef value, LLVMValueRef induction,
@@ -2481,7 +2502,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v19\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v20\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"mutable_propagations\": [\n"
           << "    {\n"
@@ -2491,6 +2512,14 @@ guard_arena_offset(context, builder, relation.null_compare,
           << "      \"consumer_functions\": "
           << json_string_array(object_propagation.consumer_functions)
           << ",\n"
+          << "      \"consumer_inline_call_count\": "
+          << object_propagation.consumer_inline_call_count << ",\n"
+          << "      \"consumer_inline_function\": \""
+          << escape(object_propagation.consumer_inline_function) << "\",\n"
+          << "      \"consumer_inline_transform\": "
+             "\"llvm-callsite-always-inline\",\n"
+          << "      \"call_depth_effect\": "
+             "\"remove-one-propagation-consumer-frame\",\n"
           << "      \"fail_closed_on_ambiguity\": true,\n"
           << "      \"function\": \""
           << escape(name(object_propagation.function)) << "\",\n"

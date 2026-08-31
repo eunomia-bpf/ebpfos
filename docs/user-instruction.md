@@ -121,3 +121,11 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 “是不是太严格了. 我只需要我的原话, 最快速度吧 busybox 搞定”
 
 “然后先去 commit push”
+
+---
+
+“我们是不是要一个专门的文档来 track 对 verifier 模型的改动”
+
+“我们以后总之会碰到 loop 的吧? 咋搞?”
+
+“我觉得是不是得想想. 你让这个 AI 去想想, 这个肯定不那么好解决, 还有别的 challenge 吗?”

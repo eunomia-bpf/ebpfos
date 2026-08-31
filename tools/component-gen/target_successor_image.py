@@ -1243,7 +1243,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             }
             mutable_propagation_required = {
                 "arena_root_binding_count", "arena_root_symbol",
-                "consumer_functions", "fail_closed_on_ambiguity",
+                "call_depth_effect", "consumer_functions",
+                "consumer_inline_call_count", "consumer_inline_function",
+                "consumer_inline_transform", "fail_closed_on_ambiguity",
                 "function", "identity", "invalid_pointer_effect",
                 "load_instruction_ordinal", "loop_control_flow_branches",
                 "loop_progress_call_count",
@@ -1261,7 +1263,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "artifact_kind", "module", "mutable_propagations",
                     "progress_induction", "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v19" or
+                    "ebpfos-llvm-pointer-provenance-v20" or
                     not isinstance(mutable_propagations, list) or
                     len(mutable_propagations) != 1 or
                     not isinstance(mutable_propagations[0], dict) or
@@ -1519,6 +1521,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     any(not isinstance(value, str) or not value
                         for value in
                         mutable_propagation["consumer_functions"]) or
+                    mutable_propagation.get(
+                        "consumer_inline_call_count") != 1 or
+                    mutable_propagation.get("consumer_inline_function") not in
+                    mutable_propagation["consumer_functions"] or
+                    mutable_propagation.get("consumer_inline_transform") !=
+                    "llvm-callsite-always-inline" or
+                    mutable_propagation.get("call_depth_effect") !=
+                    "remove-one-propagation-consumer-frame" or
                     not isinstance(mutable_propagation.get(
                         "loop_progress_functions"), list) or
                     not mutable_propagation["loop_progress_functions"] or

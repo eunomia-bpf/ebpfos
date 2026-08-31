@@ -1,0 +1,93 @@
+# Upstream verifier expression model
+
+This note tracks semantic differences that the eBPFOS compiler must express to
+the upstream Linux BPF verifier. It does not define a project verifier and does
+not authorize verifier or JIT policy changes in Linux.
+
+## Boundary
+
+Compiler-side changes may preserve source values in SSA, selectively inline an
+identity-bound callsite, materialize an admitted typed arena root, split work at
+a legal continuation point, or select an existing upstream BPF primitive. They
+must preserve object lifetime, authority, ordering, and observable completion.
+Sidecars authenticate those source-derived relations; Python only validates and
+consumes them.
+
+An upstream-verifier source change is a separate category. It requires a
+minimal, workload-independent Linux bug or missing general execution primitive
+that cannot be expressed with existing upstream interfaces. None of the raw
+BusyBox failures through dev329 establishes such a bug. They match upstream
+termination and eight-call-frame rules, so no verifier/JIT change is currently
+justified.
+
+## Loop classes
+
+| Source loop | Valid compiler expression | What LLVM visibility cannot prove |
+| --- | --- | --- |
+| Statically bounded induction | Preserve the real induction, comparison, and bound in canonical BPF. | Nothing beyond the source bound; invented limits are not source semantics. |
+| Data-structure traversal | Preserve pointer/null progress, exact ownership and lifetime, plus a real container/cardinality bound; otherwise use an applicable upstream finite iterator contract. | Selective inlining alone does not bound an unbounded list or protect an object whose lifetime can end concurrently. |
+| Atomic or concurrency retry | Use a verifier-known atomic primitive when it has the same memory-order contract, or suspend and resume at a proven legal boundary while retaining exact work and object references. | The verifier does not infer termination from changing map-value fields, locks, or another CPU's eventual progress. |
+| Event wait or long-lived service | End the current BPF invocation at a safe point and resume from a bound event/continuation identity. | A single verifier invocation cannot represent an indefinitely waiting or permanent service loop. |
+
+Upstream Linux accepts statically bounded loops, finite `bpf_loop` contracts,
+and supported open-coded iterators. It also enforces finite call depth and stack
+use. These mechanisms do not make arbitrary shared-memory retry or wait loops
+finite, and a mechanical yield is invalid while holding a lock, inside an RCU
+read-side critical section, with IRQ/preemption state constrained, or in another
+non-sleepable context.
+
+## Current evidence and semantic gap
+
+The LLVM provenance chain in `f0d172b`, `940fc12`, and `859ecd4` proves an exact
+successor-owned `dentry -> inode` relation, exposes `sync_lazytime` and its
+nested state update before BPF lowering, and keeps Python out of instruction
+synthesis. Focused IR/BPF checks and actual image/request admission passed;
+those are compiler evidence, not workload runtime proof.
+
+Commit `f7e2b86` derives 59 `iput` retries from 69 source-CFG branches and the
+upstream 4096-jump analysis budget. That number is an analysis budget, not a
+Linux semantic bound. On exhaustion the transform returns while the last inode
+reference remains live; it skips `atomic_dec_and_test`, `iput_final`, and
+`evict`. This can prolong inode/resource lifetime, delay or prevent reclaim, and
+change unlink and observable resource behavior. It is therefore diagnostic
+verifier compatibility, not semantic equivalence, and cannot close BusyBox or
+donor-retirement evidence.
+
+The dev329 real 4-vCPU raw result in
+`results/selfhost-busybox-dev329-upstream-jit/stdout.log` is a hard failure:
+`the call stack of 9 frames is too deep`. The observed path is BusyBox echo root
+through `vfs_kern_mount`, `put_fs_context`, `dput`, `finish_dput`,
+`dentry_unlink_inode`, `iput`, and `write_inode_now`, followed by the generated
+leaf trampoline. The compiler may remove one frame by inlining the unique
+identity-bound propagation-consumer callsite; raising the upstream limit is not
+warranted.
+
+Correct retry continuation remains unimplemented. It must prove a safe suspend
+point, retain the inode reference and exact pending operation, preserve lock,
+atomic and memory-order semantics, avoid crossing RCU/IRQ/non-sleepable regions,
+bind resumption to the same component epoch, and complete exactly once. Until
+that exists, a later raw echo marker would expose more of the path but would not
+make the `iput` mapping equivalent.
+
+## Workload-relevant challenges
+
+1. Pointer alias, extent, ownership, and lifetime: exact provenance and arena
+   bounds are proven for the current dentry/inode relation; lifetime across a
+   future asynchronous continuation is not.
+2. SMP atomics, locks, memory ordering, and RCU: verified KOperation boundaries
+   exist for privileged effects, but a general suspend/resume contract and its
+   memory-order proof do not.
+3. Blocking and context transitions: no generic compiler/runtime continuation
+   for sleepable versus atomic contexts has yet passed KVM.
+4. Whole-image calls: direct and indirect identities are admitted, but dev329
+   proves call-depth planning still needs compiler-driven selective inlining;
+   recursion and stack closure remain fail-closed.
+5. Privileged IRQ/MMU/DMA effects and donor retirement: generated boundaries
+   exist in earlier evidence, but they are not current BusyBox runtime proof and
+   do not block echo before VFS/exec/write/exit continuity is real.
+
+The shortest workload path remains echo, then immutable `/hello`, then the
+combined shell command. `cat` additionally requires proven immutable file and
+VFS lifetime; `sh` additionally exercises process/FD/wait and scheduler-facing
+loops. Static admission never substitutes for their raw 4-vCPU business
+markers.
