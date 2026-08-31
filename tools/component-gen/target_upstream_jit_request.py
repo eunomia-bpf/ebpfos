@@ -175,7 +175,7 @@ def load_pointer_provenance(
             "artifact_kind", "module", "mutable_propagations",
             "pointer_links", "progress_induction", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v18":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v19":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -217,11 +217,15 @@ def load_pointer_provenance(
         "arena_root_binding_count", "arena_root_symbol",
         "consumer_functions", "fail_closed_on_ambiguity", "function",
         "identity", "invalid_pointer_effect", "load_instruction_ordinal",
+        "loop_control_flow_branches",
         "loop_progress_call_count", "loop_progress_functions",
-        "loop_progress_transform",
+        "loop_progress_transform", "loop_retry_bound",
+        "loop_retry_bound_transform", "loop_retry_exhaustion",
+        "maximum_loop_retries",
         "mutability", "object_type", "ownership_proof", "relation_kind",
         "relocation_symbol", "representation", "runtime_arena_bytes",
-        "runtime_virtual_base", "source_object_type",
+        "runtime_virtual_base", "retry_jump_sequence_budget",
+        "source_object_type",
         "verifier_object_span", "write_effect",
     }
     mutable_propagations = payload["mutable_propagations"]
@@ -544,6 +548,21 @@ def load_pointer_provenance(
             len(mutable_propagation["loop_progress_functions"]) or
             mutable_propagation["loop_progress_transform"] !=
             "llvm-always-inline-state-transition" or
+            not isinstance(
+                mutable_propagation["loop_control_flow_branches"], int) or
+            mutable_propagation["loop_control_flow_branches"] <= 0 or
+            mutable_propagation["retry_jump_sequence_budget"] != 4096 or
+            mutable_propagation["loop_control_flow_branches"] >
+            mutable_propagation["retry_jump_sequence_budget"] or
+            mutable_propagation["maximum_loop_retries"] !=
+            min(256, mutable_propagation["retry_jump_sequence_budget"] //
+                mutable_propagation["loop_control_flow_branches"]) or
+            mutable_propagation["loop_retry_bound"] !=
+            "source-state-transition-and-upstream-jump-sequence-budget" or
+            mutable_propagation["loop_retry_bound_transform"] !=
+            "llvm-loop-carried-ssa" or
+            mutable_propagation["loop_retry_exhaustion"] !=
+            "return-with-successor-owned-object-retained" or
             mutable_propagation["arena_root_binding_count"] != 1 or
             mutable_propagation["mutability"] !=
             "successor-owned-writable-arena" or

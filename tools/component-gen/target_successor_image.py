@@ -1245,19 +1245,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "arena_root_binding_count", "arena_root_symbol",
                 "consumer_functions", "fail_closed_on_ambiguity",
                 "function", "identity", "invalid_pointer_effect",
-                "load_instruction_ordinal", "loop_progress_call_count",
+                "load_instruction_ordinal", "loop_control_flow_branches",
+                "loop_progress_call_count",
                 "loop_progress_functions", "loop_progress_transform",
+                "loop_retry_bound", "loop_retry_bound_transform",
+                "loop_retry_exhaustion", "maximum_loop_retries",
                 "mutability", "object_type",
                 "ownership_proof", "relation_kind", "relocation_symbol",
                 "representation", "runtime_arena_bytes",
-                "runtime_virtual_base", "source_object_type",
+                "runtime_virtual_base", "retry_jump_sequence_budget",
+                "source_object_type",
                 "verifier_object_span", "write_effect",
             }
             if (set(provenance_payload) != {
                     "artifact_kind", "module", "mutable_propagations",
                     "progress_induction", "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v18" or
+                    "ebpfos-llvm-pointer-provenance-v19" or
                     not isinstance(mutable_propagations, list) or
                     len(mutable_propagations) != 1 or
                     not isinstance(mutable_propagations[0], dict) or
@@ -1528,6 +1532,24 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     len(mutable_propagation["loop_progress_functions"]) or
                     mutable_propagation.get("loop_progress_transform") !=
                     "llvm-always-inline-state-transition" or
+                    not isinstance(mutable_propagation.get(
+                        "loop_control_flow_branches"), int) or
+                    mutable_propagation["loop_control_flow_branches"] <= 0 or
+                    mutable_propagation.get(
+                        "retry_jump_sequence_budget") != 4096 or
+                    mutable_propagation["loop_control_flow_branches"] >
+                    mutable_propagation["retry_jump_sequence_budget"] or
+                    mutable_propagation.get("maximum_loop_retries") !=
+                    min(256,
+                        mutable_propagation["retry_jump_sequence_budget"] //
+                        mutable_propagation[
+                            "loop_control_flow_branches"]) or
+                    mutable_propagation.get("loop_retry_bound") !=
+                    "source-state-transition-and-upstream-jump-sequence-budget" or
+                    mutable_propagation.get("loop_retry_bound_transform") !=
+                    "llvm-loop-carried-ssa" or
+                    mutable_propagation.get("loop_retry_exhaustion") !=
+                    "return-with-successor-owned-object-retained" or
                     mutable_propagation.get("arena_root_binding_count") != 1 or
                     mutable_propagation.get("mutability") !=
                     "successor-owned-writable-arena" or

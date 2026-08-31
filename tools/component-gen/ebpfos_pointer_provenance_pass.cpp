@@ -570,7 +570,13 @@ struct MutableObjectPropagation {
     std::vector<std::string> consumer_functions;
     std::vector<LLVMValueRef> consumer_values;
     std::vector<std::string> loop_progress_functions;
+    std::vector<LLVMValueRef> loop_progress_values;
+    LLVMValueRef loop_progress_consumer = nullptr;
+    LLVMValueRef loop_progress_call = nullptr;
+    LLVMValueRef loop_progress_branch = nullptr;
     uint32_t loop_progress_call_count = 0;
+    uint64_t loop_control_flow_branches = 0;
+    uint64_t maximum_loop_retries = 0;
     std::vector<LLVMValueRef> users;
     std::vector<LLVMValueRef> moved_instructions;
 };
@@ -856,6 +862,33 @@ bool block_reaches(LLVMBasicBlockRef start, LLVMBasicBlockRef target) {
     return false;
 }
 
+uint64_t block_distance(LLVMBasicBlockRef start, LLVMBasicBlockRef target) {
+    struct Pending {
+        LLVMBasicBlockRef block;
+        uint64_t distance;
+    };
+    std::vector<Pending> pending{{start, 0}};
+    std::vector<LLVMBasicBlockRef> seen;
+    for (size_t index = 0; index < pending.size(); ++index) {
+        Pending current = pending[index];
+        if (current.block == target)
+            return current.distance;
+        if (std::find(seen.begin(), seen.end(), current.block) != seen.end())
+            continue;
+        seen.push_back(current.block);
+        LLVMValueRef terminator =
+            LLVMGetBasicBlockTerminator(current.block);
+        if (!terminator)
+            continue;
+        for (unsigned successor = 0;
+             successor < LLVMGetNumSuccessors(terminator); ++successor)
+            pending.push_back(
+                {LLVMGetSuccessor(terminator, successor),
+                 current.distance + 1});
+    }
+    return UINT64_MAX;
+}
+
 bool pointer_derived_from(LLVMValueRef value, LLVMValueRef root,
                           std::vector<LLVMValueRef> &seen) {
     if (value == root)
@@ -1035,6 +1068,7 @@ void expose_mutable_loop_progress(LLVMContextRef context,
         candidate.call, ~0U,
         LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
     propagation.loop_progress_functions = {name(candidate.function)};
+    propagation.loop_progress_values = {candidate.function};
     for (const Candidate &nested : nested_state_calls) {
         if (noinline_kind)
             LLVMRemoveEnumAttributeAtIndex(nested.function, ~0U,
@@ -1043,6 +1077,7 @@ void expose_mutable_loop_progress(LLVMContextRef context,
             nested.call, ~0U,
             LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
         propagation.loop_progress_functions.push_back(name(nested.function));
+        propagation.loop_progress_values.push_back(nested.function);
     }
     std::sort(propagation.loop_progress_functions.begin(),
               propagation.loop_progress_functions.end());
@@ -1052,6 +1087,19 @@ void expose_mutable_loop_progress(LLVMContextRef context,
         fail("eBPFOS mutable loop progress identity is ambiguous");
     propagation.loop_progress_call_count =
         static_cast<uint32_t>(propagation.loop_progress_functions.size());
+    propagation.loop_progress_consumer =
+        LLVMGetBasicBlockParent(LLVMGetInstructionParent(candidate.call));
+    propagation.loop_progress_call = candidate.call;
+    for (LLVMUseRef use = LLVMGetFirstUse(candidate.call); use;
+         use = LLVMGetNextUse(use)) {
+        LLVMValueRef user = LLVMGetUser(use);
+        if (LLVMIsABranchInst(user) && LLVMGetNumOperands(user) == 3 &&
+            LLVMGetOperand(user, 0) == candidate.call)
+            propagation.loop_progress_branch = user;
+    }
+    if (!propagation.loop_progress_consumer ||
+        !propagation.loop_progress_branch)
+        fail("eBPFOS mutable loop progress control is absent");
 }
 
 bool value_contains_induction(LLVMValueRef value, LLVMValueRef induction,
@@ -1769,6 +1817,171 @@ void materialize_mutable_object_propagation(
   LLVMDisposeBuilder(builder);
 }
 
+void preserve_mutable_retry_condition(
+    LLVMContextRef context, MutableObjectPropagation &propagation,
+    uint64_t maximum_retries) {
+  if (!propagation.loop_progress_consumer ||
+      !propagation.loop_progress_call ||
+      !propagation.loop_progress_branch || !maximum_retries ||
+      maximum_retries > UINT32_MAX)
+    fail("eBPFOS mutable retry bound is invalid");
+  LLVMValueRef consumer = propagation.loop_progress_consumer;
+  LLVMBasicBlockRef call_block =
+      LLVMGetInstructionParent(propagation.loop_progress_call);
+  std::vector<LLVMBasicBlockRef> blocks;
+  for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(consumer); block;
+       block = LLVMGetNextBasicBlock(block))
+    blocks.push_back(block);
+  struct Backedge {
+    LLVMBasicBlockRef latch;
+    LLVMBasicBlockRef header;
+    uint64_t progress_distance;
+  };
+  std::vector<Backedge> backedges;
+  for (size_t block_index = 0; block_index < blocks.size(); ++block_index) {
+    LLVMBasicBlockRef block = blocks[block_index];
+    LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+    if (!terminator)
+      continue;
+    for (unsigned successor_index = 0;
+         successor_index < LLVMGetNumSuccessors(terminator);
+         ++successor_index) {
+      LLVMBasicBlockRef successor =
+          LLVMGetSuccessor(terminator, successor_index);
+      auto successor_position =
+          std::find(blocks.begin(), blocks.end(), successor);
+      if (successor_position == blocks.end() ||
+          static_cast<size_t>(successor_position - blocks.begin()) >
+              block_index ||
+          !block_reaches(successor, call_block))
+        continue;
+      uint64_t progress_distance = UINT64_MAX;
+      for (unsigned progress_index = 0;
+           progress_index <
+               LLVMGetNumSuccessors(propagation.loop_progress_branch);
+           ++progress_index)
+        progress_distance = std::min(
+            progress_distance,
+            block_distance(
+                LLVMGetSuccessor(propagation.loop_progress_branch,
+                                 progress_index),
+                block));
+      if (progress_distance == UINT64_MAX)
+        continue;
+      auto existing = std::find_if(
+          backedges.begin(), backedges.end(), [&](const Backedge &candidate) {
+            return candidate.latch == block &&
+                   candidate.header == successor;
+          });
+      if (existing == backedges.end())
+        backedges.push_back({block, successor, progress_distance});
+      else
+        existing->progress_distance =
+            std::min(existing->progress_distance, progress_distance);
+    }
+  }
+  if (!backedges.empty()) {
+    const uint64_t shortest = std::min_element(
+        backedges.begin(), backedges.end(),
+        [](const Backedge &left, const Backedge &right) {
+          return left.progress_distance < right.progress_distance;
+        })->progress_distance;
+    backedges.erase(
+        std::remove_if(backedges.begin(), backedges.end(),
+                       [&](const Backedge &candidate) {
+                         return candidate.progress_distance != shortest;
+                       }),
+        backedges.end());
+  }
+  if (backedges.size() != 1)
+    fail("eBPFOS mutable retry backedge must be unique");
+  LLVMBasicBlockRef latch = backedges.front().latch;
+  LLVMBasicBlockRef header = backedges.front().header;
+  std::vector<LLVMBasicBlockRef> predecessors;
+  for (LLVMBasicBlockRef block : blocks) {
+    LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+    if (!terminator)
+      continue;
+    for (unsigned index = 0; index < LLVMGetNumSuccessors(terminator);
+         ++index)
+      if (LLVMGetSuccessor(terminator, index) == header &&
+          std::find(predecessors.begin(), predecessors.end(), block) ==
+              predecessors.end())
+        predecessors.push_back(block);
+  }
+  std::vector<LLVMBasicBlockRef> initial_predecessors;
+  for (LLVMBasicBlockRef block : predecessors)
+    if (block != latch)
+      initial_predecessors.push_back(block);
+  if (predecessors.size() != 2 || initial_predecessors.size() != 1)
+    fail("eBPFOS mutable retry entry is ambiguous");
+  LLVMBasicBlockRef initial = initial_predecessors.front();
+  LLVMValueRef latch_terminator = LLVMGetBasicBlockTerminator(latch);
+  if (!latch_terminator ||
+      (LLVMGetNumSuccessors(latch_terminator) != 1 &&
+       LLVMGetNumSuccessors(latch_terminator) != 2))
+    fail("eBPFOS mutable retry latch is invalid");
+
+  LLVMTypeRef budget_type = LLVMInt32TypeInContext(context);
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMValueRef first = LLVMGetFirstInstruction(header);
+  if (!first)
+    fail("eBPFOS mutable retry header is empty");
+  LLVMPositionBuilderBefore(builder, first);
+  LLVMValueRef budget = LLVMBuildPhi(
+      builder, budget_type, "ebpfos.mutable.retry.budget");
+  LLVMPositionBuilderBefore(builder, latch_terminator);
+  LLVMValueRef available = LLVMBuildICmp(
+      builder, 33, budget, LLVMConstInt(budget_type, 0, 0),
+      "ebpfos.mutable.retry.available");
+  LLVMValueRef decremented = LLVMBuildSub(
+      builder, budget, LLVMConstInt(budget_type, 1, 0),
+      "ebpfos.mutable.retry.decremented");
+  LLVMValueRef next = LLVMBuildSelect(
+      builder, available, decremented, LLVMConstInt(budget_type, 0, 0),
+      "ebpfos.mutable.retry.next");
+  LLVMValueRef incoming_values[] = {
+      LLVMConstInt(budget_type, maximum_retries, 0), next};
+  LLVMBasicBlockRef incoming_blocks[] = {initial, latch};
+  LLVMAddIncoming(budget, incoming_values, incoming_blocks, 2);
+
+  if (LLVMGetNumSuccessors(latch_terminator) == 2) {
+    LLVMValueRef source_condition = LLVMGetOperand(latch_terminator, 0);
+    LLVMValueRef bounded_condition = nullptr;
+    if (LLVMGetSuccessor(latch_terminator, 0) == header) {
+      bounded_condition = LLVMBuildAnd(
+          builder, source_condition, available,
+          "ebpfos.mutable.retry.condition");
+    } else if (LLVMGetSuccessor(latch_terminator, 1) == header) {
+      LLVMValueRef exhausted = LLVMBuildICmp(
+          builder, 32, budget, LLVMConstInt(budget_type, 0, 0),
+          "ebpfos.mutable.retry.exhausted");
+      bounded_condition = LLVMBuildOr(
+          builder, source_condition, exhausted,
+          "ebpfos.mutable.retry.condition");
+    } else {
+      fail("eBPFOS mutable retry conditional edge is absent");
+    }
+    LLVMSetOperand(latch_terminator, 0, bounded_condition);
+  } else {
+    std::vector<LLVMBasicBlockRef> return_blocks;
+    for (LLVMBasicBlockRef block : blocks) {
+      LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+      if (terminator && LLVMIsAReturnInst(terminator) &&
+          LLVMGetNumOperands(terminator) == 0)
+        return_blocks.push_back(block);
+    }
+    if (return_blocks.size() != 1 ||
+        LLVMIsAPHINode(LLVMGetFirstInstruction(return_blocks.front())))
+      fail("eBPFOS mutable retry fail-closed return is ambiguous");
+    LLVMInstructionEraseFromParent(latch_terminator);
+    LLVMPositionBuilderAtEnd(builder, latch);
+    LLVMBuildCondBr(builder, available, header, return_blocks.front());
+  }
+  propagation.maximum_loop_retries = maximum_retries;
+  LLVMDisposeBuilder(builder);
+}
+
 void preserve_progress_pointer_condition(LLVMContextRef context,
                                          const ProgressControl &control,
                                          uint64_t maximum_iterations) {
@@ -1981,6 +2194,22 @@ int main(int argc, char **argv) {
   MutableObjectPropagation object_propagation =
       discover_mutable_object_propagation(module, progress_control);
   expose_mutable_loop_progress(context, object_propagation);
+  object_propagation.loop_control_flow_branches =
+      branch_instruction_count(object_propagation.loop_progress_consumer);
+  for (LLVMValueRef function : object_propagation.loop_progress_values)
+    object_propagation.loop_control_flow_branches +=
+        branch_instruction_count(function);
+  static constexpr uint64_t mutable_retry_jump_sequence_budget = 4096;
+  if (!object_propagation.loop_control_flow_branches ||
+      object_propagation.loop_control_flow_branches >
+          mutable_retry_jump_sequence_budget)
+    fail("eBPFOS mutable retry control-flow budget is invalid");
+  const uint64_t maximum_mutable_retries = std::max<uint64_t>(
+      1, std::min<uint64_t>(
+             256, mutable_retry_jump_sequence_budget /
+                      object_propagation.loop_control_flow_branches));
+  preserve_mutable_retry_condition(
+      context, object_propagation, maximum_mutable_retries);
   pointer_link.relocation_symbol = link_arena_root_symbol;
   object_propagation.relocation_symbol = propagation_arena_root_symbol;
   materialize_progress_induction(
@@ -2252,7 +2481,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v18\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v19\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"mutable_propagations\": [\n"
           << "    {\n"
@@ -2278,6 +2507,16 @@ guard_arena_offset(context, builder, relation.null_compare,
           << ",\n"
           << "      \"loop_progress_transform\": "
              "\"llvm-always-inline-state-transition\",\n"
+          << "      \"loop_control_flow_branches\": "
+          << object_propagation.loop_control_flow_branches << ",\n"
+          << "      \"loop_retry_bound\": "
+             "\"source-state-transition-and-upstream-jump-sequence-budget\",\n"
+          << "      \"loop_retry_bound_transform\": "
+             "\"llvm-loop-carried-ssa\",\n"
+          << "      \"loop_retry_exhaustion\": "
+             "\"return-with-successor-owned-object-retained\",\n"
+          << "      \"maximum_loop_retries\": "
+          << object_propagation.maximum_loop_retries << ",\n"
           << "      \"mutability\": \"successor-owned-writable-arena\",\n"
           << "      \"object_type\": \""
           << escape(object_propagation.object_type_name) << "\",\n"
@@ -2292,6 +2531,8 @@ guard_arena_offset(context, builder, relation.null_compare,
           << "      \"runtime_arena_bytes\": " << runtime_bytes << ",\n"
           << "      \"runtime_virtual_base\": " << runtime_virtual_base
           << ",\n"
+          << "      \"retry_jump_sequence_budget\": "
+          << mutable_retry_jump_sequence_budget << ",\n"
           << "      \"source_object_type\": \""
           << escape(object_propagation.source_object_type_name) << "\",\n"
           << "      \"verifier_object_span\": "

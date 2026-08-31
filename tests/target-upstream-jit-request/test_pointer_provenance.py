@@ -161,7 +161,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v18")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v19")
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
       propagation = payload["mutable_propagations"][0]
@@ -173,6 +173,19 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(propagation["loop_progress_call_count"], 2)
       self.assertEqual(propagation["loop_progress_transform"],
                        "llvm-always-inline-state-transition")
+      self.assertGreater(propagation["loop_control_flow_branches"], 0)
+      self.assertEqual(propagation["retry_jump_sequence_budget"], 4096)
+      self.assertEqual(
+          propagation["maximum_loop_retries"],
+          min(256, 4096 // propagation["loop_control_flow_branches"]))
+      self.assertEqual(
+          propagation["loop_retry_bound"],
+          "source-state-transition-and-upstream-jump-sequence-budget")
+      self.assertEqual(propagation["loop_retry_bound_transform"],
+                       "llvm-loop-carried-ssa")
+      self.assertEqual(
+          propagation["loop_retry_exhaustion"],
+          "return-with-successor-owned-object-retained")
       self.assertEqual(propagation["arena_root_binding_count"], 1)
       self.assertEqual(propagation["mutability"],
                        "successor-owned-writable-arena")
@@ -354,6 +367,9 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertIn("ebpfos.progress.budget.next", transformed_ir)
       self.assertIn("ebpfos.pointer.chain.exhausted", transformed_ir)
       self.assertIn("ebpfos.pointer.chain.stop", transformed_ir)
+      self.assertIn("ebpfos.mutable.retry.budget", transformed_ir)
+      self.assertIn("ebpfos.mutable.retry.available", transformed_ir)
+      self.assertIn("ebpfos.mutable.retry.next", transformed_ir)
       self.assertRegex(transformed_ir,
                        re.compile(r"ebpfos\.progress\.budget = phi i32"))
       self.assertRegex(
@@ -434,6 +450,10 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertTrue(any(
           store < backedge and backedge - store < 32
           for store in state_stores for backedge in state_backedges
+      ))
+      self.assertTrue(any(
+          immediate == propagation["maximum_loop_retries"]
+          for _, _, _, immediate in subprogram_instructions
       ))
       self.assertIn("store i64", transformed_ir)
       self.assertIn("%ebpfos.pointer.object", transformed_ir)
