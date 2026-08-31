@@ -149,10 +149,49 @@ static int program_info(int fd, struct bpf_prog_info *info,
 	return bpf_syscall(BPF_OBJ_GET_INFO_BY_FD, &attr);
 }
 
+static size_t bounded_log_bytes(const char *log)
+{
+	size_t bytes = 0;
+
+	if (!log)
+		return 0;
+	while (bytes < LOG_BYTES && log[bytes])
+		bytes++;
+	return bytes;
+}
+
+static void print_verifier_tail(const char *log, size_t bytes)
+{
+	const size_t tail_bytes = 8192;
+	size_t start = bytes > tail_bytes ? bytes - tail_bytes : 0;
+
+	if (!bytes)
+		return;
+	if (start) {
+		while (start < bytes && log[start - 1] != '\n')
+			start++;
+	}
+	fprintf(stderr,
+		"EBPFOS_UPSTREAM_JIT_VERIFIER_TAIL log_bytes=%zu tail_bytes=%zu log=",
+		bytes, bytes - start);
+	fwrite(log + start, 1, bytes - start, stderr);
+	if (log[bytes - 1] != '\n')
+		fputc('\n', stderr);
+}
+
 static int fail(const char *phase, const char *log)
 {
-	fprintf(stderr, "EBPFOS_UPSTREAM_JIT_COMPILER_FAIL phase=%s errno=%d log=%s\n",
-		phase, errno, log ? log : "none");
+	int error = errno;
+	size_t log_bytes = bounded_log_bytes(log);
+
+	print_verifier_tail(log, log_bytes);
+	fprintf(stderr, "EBPFOS_UPSTREAM_JIT_COMPILER_FAIL phase=%s errno=%d log=",
+		phase, error);
+	if (log)
+		fwrite(log, 1, log_bytes, stderr);
+	else
+		fputs("none", stderr);
+	fputc('\n', stderr);
 	return 1;
 }
 

@@ -172,15 +172,61 @@ def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
     if set(payload) != {
-            "artifact_kind", "module", "mutable_propagations",
-            "pointer_links", "progress_induction", "records"}:
+            "artifact_kind", "call_depth_reductions", "module",
+            "mutable_propagations", "pointer_links", "progress_induction",
+            "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v20":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v21":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
     if not isinstance(payload["records"], list) or len(payload["records"]) != 2:
         fail("pointer provenance records are invalid")
+    call_depth_required = {
+        "call_depth_effect", "call_instruction_ordinal", "callee_function",
+        "caller_function", "fail_closed_on_ambiguity", "identity",
+        "inline_instruction_budget", "relation_kind", "side_effect",
+        "source_instruction_count", "tracked_parameter_index", "transform",
+    }
+    call_depth_reductions = payload["call_depth_reductions"]
+    if (not isinstance(call_depth_reductions, list) or
+            not call_depth_reductions or
+            any(not isinstance(record, dict) or
+                set(record) != call_depth_required
+                for record in call_depth_reductions)):
+        fail("call-depth reduction schema changed")
+    call_depth_keys = [
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"])
+        for record in call_depth_reductions]
+    if (
+            call_depth_keys != sorted(call_depth_keys) or
+            len(set(call_depth_keys)) != len(call_depth_keys) or
+            len({record["identity"] for record in call_depth_reductions}) !=
+            len(call_depth_reductions) or
+            any(not isinstance(record["identity"], str) or
+                not record["identity"] or
+                not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                not isinstance(record["callee_function"], str) or
+                not record["callee_function"] or
+                not isinstance(record["call_instruction_ordinal"], int) or
+                record["call_instruction_ordinal"] <= 0 or
+                not isinstance(record["tracked_parameter_index"], int) or
+                record["tracked_parameter_index"] < 0 or
+                record["inline_instruction_budget"] != 16 or
+                not isinstance(record["source_instruction_count"], int) or
+                not 0 < record["source_instruction_count"] <=
+                record["inline_instruction_budget"] or
+                record["relation_kind"] !=
+                "identity-bound-read-only-pointer-projection" or
+                record["side_effect"] != "read-only" or
+                record["transform"] != "llvm-callsite-always-inline" or
+                record["call_depth_effect"] !=
+                "remove-one-source-call-frame" or
+                record["fail_closed_on_ambiguity"] is not True
+                for record in call_depth_reductions)):
+        fail("call-depth reduction identity is invalid")
     progress_required = {
         "allocator_cache_global", "arena_root_binding_count",
         "arena_root_symbol",

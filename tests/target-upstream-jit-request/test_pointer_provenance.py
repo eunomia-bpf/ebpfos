@@ -51,7 +51,9 @@ class PointerProvenanceTest(unittest.TestCase):
         struct inode {
           char padding[288];
           unsigned int state;
+          struct backing_dev *backing;
         };
+        struct backing_dev { unsigned int capabilities; };
         struct dentry {
           unsigned long flags;
           struct list_head *pending;
@@ -78,7 +80,16 @@ class PointerProvenanceTest(unittest.TestCase):
           return 1;
         }
         __attribute__((noinline))
+        static struct backing_dev *inode_backing(struct inode *inode) {
+          if (!inode)
+            return 0;
+          return inode->backing;
+        }
+        __attribute__((noinline))
         static void consume_inode(struct inode *inode) {
+          struct backing_dev *backing = inode_backing(inode);
+          if (backing)
+            inode->state |= backing->capabilities;
           inode->state |= 6;
           while (settle_inode(inode)) {
           }
@@ -161,7 +172,26 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v20")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v21")
+      self.assertEqual(len(payload["call_depth_reductions"]), 1)
+      depth_reduction = payload["call_depth_reductions"][0]
+      self.assertEqual(depth_reduction["caller_function"], "consume_inode")
+      self.assertEqual(depth_reduction["callee_function"], "inode_backing")
+      self.assertGreater(depth_reduction["call_instruction_ordinal"], 0)
+      self.assertEqual(depth_reduction["tracked_parameter_index"], 0)
+      self.assertEqual(depth_reduction["inline_instruction_budget"], 16)
+      self.assertGreater(depth_reduction["source_instruction_count"], 0)
+      self.assertLessEqual(depth_reduction["source_instruction_count"],
+                           depth_reduction["inline_instruction_budget"])
+      self.assertEqual(
+          depth_reduction["relation_kind"],
+          "identity-bound-read-only-pointer-projection")
+      self.assertEqual(depth_reduction["side_effect"], "read-only")
+      self.assertEqual(depth_reduction["transform"],
+                       "llvm-callsite-always-inline")
+      self.assertEqual(depth_reduction["call_depth_effect"],
+                       "remove-one-source-call-frame")
+      self.assertTrue(depth_reduction["fail_closed_on_ambiguity"])
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
       propagation = payload["mutable_propagations"][0]
@@ -392,6 +422,8 @@ class PointerProvenanceTest(unittest.TestCase):
           transformed_ir, re.compile(r"call .*@mark_inode_state"))
       self.assertNotRegex(
           transformed_ir, re.compile(r"call .*@consume_inode"))
+      self.assertNotRegex(
+          transformed_ir, re.compile(r"call .*@inode_backing"))
       bpf_object = tmp_path / "transformed.o"
       subprocess.run(
           ["llc", "-march=bpf", "-filetype=obj", str(transformed),

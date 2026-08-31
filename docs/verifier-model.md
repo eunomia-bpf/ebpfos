@@ -55,12 +55,25 @@ donor-retirement evidence.
 
 The dev329 real 4-vCPU raw result in
 `results/selfhost-busybox-dev329-upstream-jit/stdout.log` is a hard failure:
-`the call stack of 9 frames is too deep`. The observed path is BusyBox echo root
-through `vfs_kern_mount`, `put_fs_context`, `dput`, `finish_dput`,
-`dentry_unlink_inode`, `iput`, and `write_inode_now`, followed by the generated
-leaf trampoline. The compiler may remove one frame by inlining the unique
-identity-bound propagation-consumer callsite; raising the upstream limit is not
-warranted.
+`the call stack of 9 frames is too deep`. Inlining the unique identity-bound
+propagation-consumer callsite removed one real frame, but dev331 then proved the
+next exact path still exceeded the upstream limit: BusyBox echo root through
+`vfs_kern_mount`, `put_fs_context`, `dput`, `finish_dput`,
+`dentry_unlink_inode`, `write_inode_now`, and `writeback_single_inode`, followed
+by `inode_to_bdi`. The manifest's previous depth value omitted generated call
+boundaries, so it was not sufficient runtime evidence.
+
+The current compiler mapping follows the already authenticated mutable-object
+parameter only across exact same-value direct arguments. It may inline a
+callsite when the callee is a read-only, call-free pointer projection of that
+parameter and has at most 16 source IR instructions. The cap is only a code-size
+budget, not a semantic loop bound. The v21 sidecar records caller, callee,
+callsite ordinal, tracked parameter, source instruction count, and budget, and
+both consumers reject zero, duplicate, reordered, or oversized relations.
+Focused IR-to-BPF checks and the dev333 real load-image/request generation found
+three unique relations, removed the observed `writeback_single_inode` projection
+call, and retained `native_fallback=0`. This is a compiler expression for the
+unchanged upstream verifier; its KVM runtime result is still required.
 
 Correct retry continuation remains unimplemented. It must prove a safe suspend
 point, retain the inode reference and exact pending operation, preserve lock,

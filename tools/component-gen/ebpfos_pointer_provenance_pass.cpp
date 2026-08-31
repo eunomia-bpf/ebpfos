@@ -584,6 +584,18 @@ struct MutableObjectPropagation {
     std::vector<LLVMValueRef> moved_instructions;
 };
 
+struct CallDepthReduction {
+    LLVMValueRef caller = nullptr;
+    LLVMValueRef callee = nullptr;
+    LLVMValueRef call = nullptr;
+    unsigned tracked_parameter_index = 0;
+    unsigned call_instruction_ordinal = 0;
+    unsigned source_instruction_count = 0;
+};
+
+static constexpr unsigned
+    identity_bound_pointer_projection_instruction_budget = 16;
+
 bool debug_intrinsic_call(LLVMValueRef value) {
     if (!LLVMIsACallInst(value))
         return false;
@@ -916,6 +928,141 @@ bool pointer_derived_from(LLVMValueRef value, LLVMValueRef root,
                 return true;
     }
     return false;
+}
+
+bool read_only_pointer_projection(LLVMValueRef function,
+                                  unsigned tracked_parameter_index,
+                                  unsigned &source_instruction_count) {
+    if (!LLVMGetFirstBasicBlock(function) ||
+        tracked_parameter_index >= LLVMCountParams(function))
+        return false;
+    LLVMValueRef parameter = LLVMGetParam(function, tracked_parameter_index);
+    unsigned instructions = 0;
+    unsigned loads = 0;
+    unsigned parameter_geps = 0;
+    unsigned returns = 0;
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+        for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+             instruction; instruction = LLVMGetNextInstruction(instruction)) {
+            if (debug_intrinsic_call(instruction))
+                continue;
+            ++instructions;
+            if (LLVMIsALoadInst(instruction)) {
+                ++loads;
+                continue;
+            }
+            if (LLVMIsAGetElementPtrInst(instruction)) {
+                std::vector<LLVMValueRef> seen;
+                if (pointer_derived_from(instruction, parameter, seen))
+                    ++parameter_geps;
+                continue;
+            }
+            if (LLVMIsAICmpInst(instruction) ||
+                LLVMIsABranchInst(instruction) ||
+                LLVMIsAPHINode(instruction) ||
+                LLVMIsASelectInst(instruction))
+                continue;
+            if (LLVMIsAReturnInst(instruction)) {
+                if (LLVMGetNumOperands(instruction) != 1 ||
+                    LLVMTypeOf(LLVMGetOperand(instruction, 0)) !=
+                        LLVMTypeOf(parameter))
+                    return false;
+                ++returns;
+                continue;
+            }
+            return false;
+        }
+    }
+    source_instruction_count = instructions;
+    return instructions > 0 &&
+           instructions <=
+               identity_bound_pointer_projection_instruction_budget &&
+           loads > 0 && parameter_geps > 0 && returns > 0;
+}
+
+std::vector<CallDepthReduction> inline_identity_bound_pointer_projections(
+    LLVMContextRef context, const MutableObjectPropagation &propagation) {
+    if (!propagation.loop_progress_consumer ||
+        LLVMCountParams(propagation.loop_progress_consumer) != 1)
+        fail("eBPFOS mutable propagation call-depth root is invalid");
+    std::vector<std::pair<LLVMValueRef, unsigned>> pending{
+        {propagation.loop_progress_consumer, 0}};
+    std::vector<std::pair<LLVMValueRef, unsigned>> seen;
+    std::vector<CallDepthReduction> reductions;
+    for (size_t pending_index = 0; pending_index < pending.size();
+         ++pending_index) {
+        const auto current = pending[pending_index];
+        if (std::find(seen.begin(), seen.end(), current) != seen.end())
+            continue;
+        seen.push_back(current);
+        LLVMValueRef function = current.first;
+        LLVMValueRef parameter = LLVMGetParam(function, current.second);
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+                 call = LLVMGetNextInstruction(call)) {
+                if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+                    continue;
+                LLVMValueRef callee = LLVMGetCalledValue(call);
+                if (!callee || !LLVMIsAFunction(callee) ||
+                    !LLVMGetFirstBasicBlock(callee))
+                    continue;
+                const unsigned parameters = LLVMCountParams(callee);
+                for (unsigned parameter_index = 0;
+                     parameter_index < parameters; ++parameter_index) {
+                    if (parameter_index >=
+                            static_cast<unsigned>(LLVMGetNumOperands(call)) ||
+                        LLVMGetOperand(call, parameter_index) != parameter)
+                        continue;
+                    unsigned source_instruction_count = 0;
+                    if (read_only_pointer_projection(
+                            callee, parameter_index,
+                            source_instruction_count)) {
+                        reductions.push_back(
+                            {function, callee, call, parameter_index,
+                             instruction_ordinal(function, call),
+                             source_instruction_count});
+                    } else {
+                        pending.push_back({callee, parameter_index});
+                    }
+                }
+            }
+        }
+    }
+    if (reductions.empty())
+        fail("eBPFOS identity-bound pointer projection is absent");
+    std::sort(reductions.begin(), reductions.end(),
+              [](const CallDepthReduction &left,
+                 const CallDepthReduction &right) {
+                  if (name(left.caller) != name(right.caller))
+                      return name(left.caller) < name(right.caller);
+                  if (left.call_instruction_ordinal !=
+                      right.call_instruction_ordinal)
+                      return left.call_instruction_ordinal <
+                             right.call_instruction_ordinal;
+                  return name(left.callee) < name(right.callee);
+              });
+    for (size_t index = 1; index < reductions.size(); ++index)
+        if (reductions[index - 1].call == reductions[index].call)
+            fail("eBPFOS identity-bound pointer projection is ambiguous");
+    static constexpr char alwaysinline_name[] = "alwaysinline";
+    const unsigned alwaysinline_kind = LLVMGetEnumAttributeKindForName(
+        alwaysinline_name, sizeof(alwaysinline_name) - 1);
+    if (!alwaysinline_kind)
+        fail("LLVM alwaysinline attribute is unavailable");
+    static constexpr char noinline_name[] = "noinline";
+    const unsigned noinline_kind = LLVMGetEnumAttributeKindForName(
+        noinline_name, sizeof(noinline_name) - 1);
+    for (const CallDepthReduction &reduction : reductions) {
+        if (noinline_kind)
+            LLVMRemoveEnumAttributeAtIndex(reduction.callee, ~0U,
+                                           noinline_kind);
+        LLVMAddCallSiteAttribute(
+            reduction.call, ~0U,
+            LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+    }
+    return reductions;
 }
 
 bool function_writes_parameter(LLVMValueRef function, unsigned parameter_index) {
@@ -2215,6 +2362,8 @@ int main(int argc, char **argv) {
   MutableObjectPropagation object_propagation =
       discover_mutable_object_propagation(module, progress_control);
   expose_mutable_loop_progress(context, object_propagation);
+  const std::vector<CallDepthReduction> call_depth_reductions =
+      inline_identity_bound_pointer_projections(context, object_propagation);
   object_propagation.loop_control_flow_branches =
       branch_instruction_count(object_propagation.loop_progress_consumer);
   for (LLVMValueRef function : object_propagation.loop_progress_values)
@@ -2502,7 +2651,39 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v20\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v21\",\n"
+          << "  \"call_depth_reductions\": [\n";
+  for (size_t index = 0; index < call_depth_reductions.size(); ++index) {
+    const CallDepthReduction &reduction = call_depth_reductions[index];
+    const std::string identity =
+        "llvm-identity-bound-pointer-projection:" + name(reduction.caller) +
+        ":" + std::to_string(reduction.call_instruction_ordinal) + "->" +
+        name(reduction.callee);
+    sidecar << "    {\n"
+            << "      \"call_depth_effect\": "
+               "\"remove-one-source-call-frame\",\n"
+            << "      \"call_instruction_ordinal\": "
+            << reduction.call_instruction_ordinal << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(reduction.callee)) << "\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(reduction.caller)) << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"inline_instruction_budget\": "
+            << identity_bound_pointer_projection_instruction_budget << ",\n"
+            << "      \"relation_kind\": "
+               "\"identity-bound-read-only-pointer-projection\",\n"
+            << "      \"side_effect\": \"read-only\",\n"
+            << "      \"source_instruction_count\": "
+            << reduction.source_instruction_count << ",\n"
+            << "      \"tracked_parameter_index\": "
+            << reduction.tracked_parameter_index << ",\n"
+            << "      \"transform\": \"llvm-callsite-always-inline\"\n"
+            << "    }"
+            << (index + 1 == call_depth_reductions.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"mutable_propagations\": [\n"
           << "    {\n"

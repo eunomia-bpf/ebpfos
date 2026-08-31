@@ -1212,6 +1212,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_payload = json.loads(
                 provenance_sidecar.read_text(encoding="utf-8"))
             records = provenance_payload.get("records")
+            call_depth_reductions = provenance_payload.get(
+                "call_depth_reductions")
             mutable_propagations = provenance_payload.get(
                 "mutable_propagations")
             progress_induction = provenance_payload.get("progress_induction")
@@ -1259,11 +1261,25 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "source_object_type",
                 "verifier_object_span", "write_effect",
             }
+            call_depth_reduction_required = {
+                "call_depth_effect", "call_instruction_ordinal",
+                "callee_function", "caller_function",
+                "fail_closed_on_ambiguity", "identity",
+                "inline_instruction_budget", "relation_kind",
+                "side_effect", "source_instruction_count",
+                "tracked_parameter_index", "transform",
+            }
             if (set(provenance_payload) != {
-                    "artifact_kind", "module", "mutable_propagations",
-                    "progress_induction", "pointer_links", "records"} or
+                    "artifact_kind", "call_depth_reductions", "module",
+                    "mutable_propagations", "progress_induction",
+                    "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v20" or
+                    "ebpfos-llvm-pointer-provenance-v21" or
+                    not isinstance(call_depth_reductions, list) or
+                    not call_depth_reductions or
+                    any(not isinstance(record, dict) or
+                        set(record) != call_depth_reduction_required
+                        for record in call_depth_reductions) or
                     not isinstance(mutable_propagations, list) or
                     len(mutable_propagations) != 1 or
                     not isinstance(mutable_propagations[0], dict) or
@@ -1277,6 +1293,41 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     set(pointer_links[0]) != pointer_link_required or
                     not isinstance(records, list) or len(records) != 2):
                 fail("LLVM pointer provenance sidecar is incomplete")
+            call_depth_keys = [
+                (record["caller_function"],
+                 record["call_instruction_ordinal"],
+                 record["callee_function"])
+                for record in call_depth_reductions]
+            if (
+                    call_depth_keys != sorted(call_depth_keys) or
+                    len(set(call_depth_keys)) != len(call_depth_keys) or
+                    len({record["identity"]
+                         for record in call_depth_reductions}) !=
+                    len(call_depth_reductions) or
+                    any(not isinstance(record["identity"], str) or
+                        not record["identity"] or
+                        not isinstance(record["caller_function"], str) or
+                        not record["caller_function"] or
+                        not isinstance(record["callee_function"], str) or
+                        not record["callee_function"] or
+                        not isinstance(record["call_instruction_ordinal"], int) or
+                        record["call_instruction_ordinal"] <= 0 or
+                        not isinstance(record["tracked_parameter_index"], int) or
+                        record["tracked_parameter_index"] < 0 or
+                        record["inline_instruction_budget"] != 16 or
+                        not isinstance(record["source_instruction_count"], int) or
+                        not 0 < record["source_instruction_count"] <=
+                        record["inline_instruction_budget"] or
+                        record["relation_kind"] !=
+                        "identity-bound-read-only-pointer-projection" or
+                        record["side_effect"] != "read-only" or
+                        record["transform"] !=
+                        "llvm-callsite-always-inline" or
+                        record["call_depth_effect"] !=
+                        "remove-one-source-call-frame" or
+                        record["fail_closed_on_ambiguity"] is not True
+                        for record in call_depth_reductions)):
+                fail("LLVM call-depth reduction sidecar is not admissible")
             mutable = [record for record in records
                        if record.get("mutability") ==
                        "successor-owned-writable-arena"]
