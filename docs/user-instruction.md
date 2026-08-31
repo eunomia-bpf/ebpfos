@@ -129,3 +129,9 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 “我们以后总之会碰到 loop 的吧? 咋搞?”
 
 “我觉得是不是得想想. 你让这个 AI 去想想, 这个肯定不那么好解决, 还有别的 challenge 吗?”
+
+---
+
+“干嘛没有继续? 是不是应该给 utral 设置好 goal?”
+
+“然后你的定时任务也坏掉了?”

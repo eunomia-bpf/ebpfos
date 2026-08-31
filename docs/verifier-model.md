@@ -67,13 +67,26 @@ The current compiler mapping follows the already authenticated mutable-object
 parameter only across exact same-value direct arguments. It may inline a
 callsite when the callee is a read-only, call-free pointer projection of that
 parameter and has at most 16 source IR instructions. The cap is only a code-size
-budget, not a semantic loop bound. The v21 sidecar records caller, callee,
+budget, not a semantic loop bound. The v22 sidecar records caller, callee,
 callsite ordinal, tracked parameter, source instruction count, and budget, and
 both consumers reject zero, duplicate, reordered, or oversized relations.
 Focused IR-to-BPF checks and the dev333 real load-image/request generation found
 three unique relations, removed the observed `writeback_single_inode` projection
 call, and retained `native_fallback=0`. This is a compiler expression for the
 unchanged upstream verifier; its KVM runtime result is still required.
+
+Dev333 then exposed a distinct subprogram-return boundary: `inode_to_bdi`
+returned the source pointer as a verifier scalar before `write_inode_now` read
+`backing_dev_info.capabilities`. The compiler now emits a real upstream
+`bpf_rdonly_cast` only when one exact direct return has a unique typed-struct
+GEP and load-only uses. A store, escape, or competing type leaves the value
+unchanged and therefore fail-closed. The sidecar binds the source call ordinal,
+callee, object BTF identity and unique relocation symbol; the image and request
+consumers authenticate every canonical-BPF relocation rather than predicting
+LLVM's root-specific duplication count. Dev334 opt/llc and actual echo-root
+generation pass with the target relation present and `native_fallback=0`;
+runtime KVM evidence is still pending. No upstream verifier or JIT source was
+changed for this mapping.
 
 Correct retry continuation remains unimplemented. It must prove a safe suspend
 point, retain the inode reference and exact pending operation, preserve lock,

@@ -15,6 +15,11 @@ import target_upstream_jit_request as request
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
+    self.assertEqual(request.FORMAT_VERSION, 3)
+    self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 32)
+    self.assertEqual(request.HEADER.size, 240)
+
   def test_python_cannot_insert_pointer_progress_guards(self) -> None:
     self.assertFalse(hasattr(request, "apply_pointer_progress_guards"))
 
@@ -51,9 +56,12 @@ class PointerProvenanceTest(unittest.TestCase):
         struct inode {
           char padding[288];
           unsigned int state;
-          struct backing_dev *backing;
+          struct backing_dev_info *backing;
         };
-        struct backing_dev { unsigned int capabilities; };
+        struct backing_dev_info {
+          char padding[192];
+          unsigned int capabilities;
+        };
         struct dentry {
           unsigned long flags;
           struct list_head *pending;
@@ -80,19 +88,25 @@ class PointerProvenanceTest(unittest.TestCase):
           return 1;
         }
         __attribute__((noinline))
-        static struct backing_dev *inode_backing(struct inode *inode) {
+        static struct backing_dev_info *inode_backing(struct inode *inode) {
           if (!inode)
             return 0;
           return inode->backing;
         }
         __attribute__((noinline))
         static void consume_inode(struct inode *inode) {
-          struct backing_dev *backing = inode_backing(inode);
+          struct backing_dev_info *backing = inode_backing(inode);
           if (backing)
             inode->state |= backing->capabilities;
           inode->state |= 6;
           while (settle_inode(inode)) {
           }
+        }
+        __attribute__((section("negative"), noinline, used))
+        void reject_mutable_backing(struct inode *inode) {
+          struct backing_dev_info *backing = inode_backing(inode);
+          if (backing)
+            backing->capabilities |= 2;
         }
         __attribute__((noinline))
         static void drop_inode(struct dentry *slot) {
@@ -172,7 +186,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v21")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v22")
       self.assertEqual(len(payload["call_depth_reductions"]), 1)
       depth_reduction = payload["call_depth_reductions"][0]
       self.assertEqual(depth_reduction["caller_function"], "consume_inode")
@@ -192,6 +206,31 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(depth_reduction["call_depth_effect"],
                        "remove-one-source-call-frame")
       self.assertTrue(depth_reduction["fail_closed_on_ambiguity"])
+      self.assertEqual(len(payload["read_only_pointer_returns"]), 1)
+      read_only_return = payload["read_only_pointer_returns"][0]
+      self.assertEqual(read_only_return["caller_function"], "consume_inode")
+      self.assertEqual(read_only_return["callee_function"], "inode_backing")
+      self.assertGreater(read_only_return["call_instruction_ordinal"], 0)
+      self.assertEqual(read_only_return["object_type"],
+                       "struct.backing_dev_info")
+      self.assertGreaterEqual(read_only_return["verifier_object_span"], 196)
+      self.assertGreater(read_only_return["object_btf_id"], 0)
+      self.assertGreater(read_only_return["kfunc_btf_id"], 0)
+      self.assertEqual(read_only_return["kfunc_symbol"], "bpf_rdonly_cast")
+      self.assertEqual(read_only_return["source_call_count"], 1)
+      self.assertEqual(read_only_return["lowering_count_policy"],
+                       "canonical-bpf-relocation-closure")
+      self.assertGreater(read_only_return["load_use_count"], 0)
+      self.assertEqual(read_only_return["mutability"],
+                       "read-only-kernel-btf")
+      self.assertEqual(read_only_return["use_effect"], "load-only")
+      self.assertEqual(
+          read_only_return["relation_kind"],
+          "identity-bound-read-only-pointer-return")
+      self.assertEqual(read_only_return["transform"],
+                       "llvm-btf-readonly-cast")
+      self.assertTrue(read_only_return["fail_closed_on_ambiguity"])
+      request.load_pointer_provenance(sidecar, transformed)
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
       propagation = payload["mutable_propagations"][0]
@@ -422,8 +461,14 @@ class PointerProvenanceTest(unittest.TestCase):
           transformed_ir, re.compile(r"call .*@mark_inode_state"))
       self.assertNotRegex(
           transformed_ir, re.compile(r"call .*@consume_inode"))
-      self.assertNotRegex(
-          transformed_ir, re.compile(r"call .*@inode_backing"))
+      mutable_body = re.search(
+          r"define[^@]*@reject_mutable_backing\([^}]+\}", transformed_ir)
+      self.assertIsNotNone(mutable_body)
+      self.assertRegex(mutable_body.group(0),
+                       re.compile(r"call .*@inode_backing"))
+      self.assertNotIn("__ebpfos_bpf_rdonly_cast_return_",
+                       mutable_body.group(0))
+      self.assertIn(read_only_return["relocation_symbol"], transformed_ir)
       bpf_object = tmp_path / "transformed.o"
       subprocess.run(
           ["llc", "-march=bpf", "-filetype=obj", str(transformed),
@@ -503,11 +548,11 @@ class PointerProvenanceTest(unittest.TestCase):
           re.compile(r"store .*%ebpfos\.(?:initial|progress)\.object"))
       relocations = subprocess.check_output(
           ["llvm-readelf", "-r", str(bpf_object)], text=True)
-      self.assertEqual(relocations.count("bpf_rdonly_cast"), 4)
+      self.assertEqual(relocations.count("bpf_rdonly_cast"), 6)
       self.assertNotIn("lock_for_progress", relocations)
       self.assertNotIn("settle_inode", relocations)
       self.assertNotIn("mark_inode_state", relocations)
-      self.assertNotIn("consume_inode", relocations)
+      self.assertNotRegex(relocations, re.compile(r"\sconsume_inode(?:\n|$)"))
       self.assertEqual(
           relocations.count("__ebpfos_successor_mutable_arena_root"), 4)
       self.assertEqual(

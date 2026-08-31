@@ -20,10 +20,10 @@
 #error "pinned Linux x86 JIT source identity is required"
 #endif
 
-#define REQUEST_VERSION 2U
+#define REQUEST_VERSION 3U
 #define ARTIFACT_VERSION 1U
 #define MAX_ARENAS 8U
-#define MAX_KFUNC_RELOCATIONS 4U
+#define MAX_KFUNC_RELOCATIONS 32U
 #define LOG_BYTES (4U * 1024U * 1024U)
 #define ARTIFACT_F_DONOR_ASSISTED (1U << 0)
 
@@ -66,7 +66,7 @@ struct upstream_jit_artifact {
 	char x86_jit_source_sha256[65];
 };
 
-_Static_assert(sizeof(struct upstream_jit_request) == 128,
+_Static_assert(sizeof(struct upstream_jit_request) == 240,
 	       "upstream JIT request ABI drift");
 
 static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)

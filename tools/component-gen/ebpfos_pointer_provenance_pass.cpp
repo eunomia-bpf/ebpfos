@@ -593,8 +593,27 @@ struct CallDepthReduction {
     unsigned source_instruction_count = 0;
 };
 
+struct ReadOnlyPointerReturn {
+    LLVMValueRef caller = nullptr;
+    LLVMValueRef callee = nullptr;
+    LLVMValueRef call = nullptr;
+    LLVMTypeRef object_type = nullptr;
+    std::string object_type_name;
+    std::string object_name;
+    std::string relocation_symbol;
+    uint64_t object_span = 0;
+    uint32_t object_btf_id = 0;
+    unsigned call_instruction_ordinal = 0;
+    unsigned load_use_count = 0;
+    unsigned null_comparison_count = 0;
+    std::vector<LLVMValueRef> direct_users;
+};
+
 static constexpr unsigned
     identity_bound_pointer_projection_instruction_budget = 16;
+
+uint32_t unique_btf_id(const std::string &dump, const std::string &kind,
+                       const std::string &type_name);
 
 bool debug_intrinsic_call(LLVMValueRef value) {
     if (!LLVMIsACallInst(value))
@@ -1063,6 +1082,202 @@ std::vector<CallDepthReduction> inline_identity_bound_pointer_projections(
             LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
     }
     return reductions;
+}
+
+bool analyze_read_only_pointer_return(
+    LLVMModuleRef module, LLVMValueRef caller, LLVMValueRef callee,
+    LLVMValueRef call, ReadOnlyPointerReturn &relation) {
+  const std::regex object_pattern(
+      "getelementptr[^\\n]*%(struct\\.[A-Za-z0-9$._-]+)");
+  std::vector<LLVMValueRef> pending{call};
+  std::vector<LLVMValueRef> seen;
+  LLVMTypeRef object_type = nullptr;
+  std::string object_type_name;
+  unsigned loads = 0;
+  unsigned null_comparisons = 0;
+  std::vector<LLVMValueRef> direct_users;
+  for (size_t index = 0; index < pending.size(); ++index) {
+    LLVMValueRef value = pending[index];
+    if (std::find(seen.begin(), seen.end(), value) != seen.end())
+      continue;
+    seen.push_back(value);
+    for (LLVMUseRef use = LLVMGetFirstUse(value); use;
+         use = LLVMGetNextUse(use)) {
+      LLVMValueRef user = LLVMGetUser(use);
+      if (debug_intrinsic_call(user))
+        continue;
+      if (value == call &&
+          std::find(direct_users.begin(), direct_users.end(), user) ==
+              direct_users.end())
+        direct_users.push_back(user);
+      if (LLVMIsAGetElementPtrInst(user) &&
+          LLVMGetOperand(user, 0) == value) {
+        if (value == call) {
+          std::smatch object_match;
+          const std::string user_ir = printed(user);
+          if (!std::regex_search(user_ir, object_match, object_pattern))
+            return false;
+          LLVMTypeRef candidate_type = LLVMGetGEPSourceElementType(user);
+          const std::string candidate_name = object_match[1].str();
+          if ((object_type && object_type != candidate_type) ||
+              (!object_type_name.empty() &&
+               object_type_name != candidate_name))
+            return false;
+          object_type = candidate_type;
+          object_type_name = candidate_name;
+        }
+        pending.push_back(user);
+        continue;
+      }
+      if (LLVMIsALoadInst(user) && LLVMGetOperand(user, 0) == value) {
+        ++loads;
+        continue;
+      }
+      if (LLVMIsAICmpInst(user) && value == call &&
+          LLVMGetNumOperands(user) == 2 &&
+          ((LLVMGetOperand(user, 0) == value &&
+            LLVMIsNull(LLVMGetOperand(user, 1))) ||
+           (LLVMGetOperand(user, 1) == value &&
+            LLVMIsNull(LLVMGetOperand(user, 0))))) {
+        ++null_comparisons;
+        continue;
+      }
+      return false;
+    }
+  }
+  if (!object_type || object_type_name.rfind("struct.", 0) != 0 ||
+      !loads || direct_users.empty())
+    return false;
+  relation.caller = caller;
+  relation.callee = callee;
+  relation.call = call;
+  relation.object_type = object_type;
+  relation.object_type_name = object_type_name;
+  relation.object_name = object_type_name.substr(7);
+  relation.object_span = LLVMABISizeOfType(
+      LLVMGetModuleDataLayout(module), object_type);
+  relation.call_instruction_ordinal = instruction_ordinal(caller, call);
+  relation.load_use_count = loads;
+  relation.null_comparison_count = null_comparisons;
+  relation.direct_users = std::move(direct_users);
+  return relation.object_span >= 8 && relation.call_instruction_ordinal > 0;
+}
+
+std::vector<ReadOnlyPointerReturn> discover_read_only_pointer_returns(
+    LLVMModuleRef module,
+    const std::vector<CallDepthReduction> &call_depth_reductions) {
+  std::vector<std::pair<LLVMValueRef, unsigned>> projections;
+  for (const CallDepthReduction &reduction : call_depth_reductions) {
+    const std::pair<LLVMValueRef, unsigned> projection{
+        reduction.callee, reduction.tracked_parameter_index};
+    if (std::find(projections.begin(), projections.end(), projection) ==
+        projections.end())
+      projections.push_back(projection);
+  }
+  std::vector<ReadOnlyPointerReturn> relations;
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+          continue;
+        LLVMValueRef callee = LLVMGetCalledValue(call);
+        if (!callee || !LLVMIsAFunction(callee))
+          continue;
+        const auto projection = std::find_if(
+            projections.begin(), projections.end(),
+            [callee](const std::pair<LLVMValueRef, unsigned> &candidate) {
+              return candidate.first == callee;
+            });
+        if (projection == projections.end())
+          continue;
+        if (std::count_if(
+                projections.begin(), projections.end(),
+                [callee](const std::pair<LLVMValueRef, unsigned> &candidate) {
+                  return candidate.first == callee;
+                }) != 1)
+          fail("eBPFOS read-only pointer-return parameter is ambiguous");
+        ReadOnlyPointerReturn relation;
+        if (analyze_read_only_pointer_return(
+                module, caller, callee, call, relation))
+          relations.push_back(std::move(relation));
+      }
+    }
+  }
+  if (relations.empty())
+    fail("eBPFOS identity-bound read-only pointer return is absent");
+  std::sort(relations.begin(), relations.end(),
+            [](const ReadOnlyPointerReturn &left,
+               const ReadOnlyPointerReturn &right) {
+              if (name(left.caller) != name(right.caller))
+                return name(left.caller) < name(right.caller);
+              if (left.call_instruction_ordinal !=
+                  right.call_instruction_ordinal)
+                return left.call_instruction_ordinal <
+                       right.call_instruction_ordinal;
+              return name(left.callee) < name(right.callee);
+            });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].call == relations[index].call)
+      fail("eBPFOS identity-bound read-only pointer return is ambiguous");
+  return relations;
+}
+
+void materialize_read_only_pointer_returns(
+    LLVMContextRef context, LLVMModuleRef module, LLVMTypeRef pointer_type,
+    uint32_t kfunc_btf_id, const std::string &btf_dump,
+    std::vector<ReadOnlyPointerReturn> &relations) {
+  LLVMTypeRef parameters[] = {pointer_type, LLVMInt32TypeInContext(context)};
+  LLVMTypeRef cast_type = LLVMFunctionType(pointer_type, parameters, 2, 0);
+  for (ReadOnlyPointerReturn &relation : relations) {
+    relation.object_btf_id = unique_btf_id(
+        btf_dump, "STRUCT", relation.object_name);
+    relation.relocation_symbol =
+        "__ebpfos_bpf_rdonly_cast_return_" + name(relation.caller) + "_" +
+        std::to_string(relation.call_instruction_ordinal) + "_" +
+        relation.object_name;
+    std::replace_if(relation.relocation_symbol.begin(),
+                    relation.relocation_symbol.end(),
+                    [](unsigned char value) {
+                      return !(value == '_' ||
+                               (value >= 'a' && value <= 'z') ||
+                               (value >= 'A' && value <= 'Z') ||
+                               (value >= '0' && value <= '9'));
+                    }, '_');
+    if (LLVMGetNamedFunction(module, relation.relocation_symbol.c_str()))
+      fail("LLVM read-only pointer-return relocation identity is ambiguous");
+    LLVMValueRef cast_function = LLVMAddFunction(
+        module, relation.relocation_symbol.c_str(), cast_type);
+    LLVMSetSection(cast_function, ".ksyms");
+    LLVMValueRef next = LLVMGetNextInstruction(relation.call);
+    if (!next)
+      fail("LLVM read-only pointer-return insertion point is absent");
+    LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+    LLVMPositionBuilderBefore(builder, next);
+    LLVMValueRef arguments[] = {
+        relation.call,
+        LLVMConstInt(LLVMInt32TypeInContext(context),
+                     relation.object_btf_id, 0)};
+    LLVMValueRef cast = LLVMBuildCall2(
+        builder, cast_type, cast_function, arguments, 2,
+        "ebpfos.readonly.return");
+    unsigned replacements = 0;
+    for (LLVMValueRef user : relation.direct_users) {
+      for (unsigned operand = 0;
+           operand < static_cast<unsigned>(LLVMGetNumOperands(user));
+           ++operand) {
+        if (LLVMGetOperand(user, operand) != relation.call)
+          continue;
+        LLVMSetOperand(user, operand, cast);
+        ++replacements;
+      }
+    }
+    LLVMDisposeBuilder(builder);
+    if (!replacements)
+      fail("LLVM read-only pointer-return identity was not consumed");
+  }
 }
 
 bool function_writes_parameter(LLVMValueRef function, unsigned parameter_index) {
@@ -2391,6 +2606,8 @@ int main(int argc, char **argv) {
   materialize_mutable_object_propagation(
       context, propagation_arena_root, runtime_virtual_base, runtime_bytes,
       object_propagation);
+  std::vector<ReadOnlyPointerReturn> read_only_pointer_returns =
+      discover_read_only_pointer_returns(module, call_depth_reductions);
   const Relation *progress_cache_relation = nullptr;
   for (const Relation &relation : relations) {
     if (relation.mutable_arena || relation.allocator_cache_global.empty() ||
@@ -2430,6 +2647,9 @@ int main(int argc, char **argv) {
   const std::string dump = btf_dump(bpftool, vmlinux);
   const uint32_t kfunc_btf_id = unique_btf_id(
       dump, "FUNC", "bpf_rdonly_cast");
+  materialize_read_only_pointer_returns(
+      context, module, pointer_type, kfunc_btf_id, dump,
+      read_only_pointer_returns);
   for (Relation &relation : relations)
     relation.object_btf_id = unique_btf_id(
         dump, "STRUCT", relation.object_name);
@@ -2651,7 +2871,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v21\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v22\",\n"
           << "  \"call_depth_reductions\": [\n";
   for (size_t index = 0; index < call_depth_reductions.size(); ++index) {
     const CallDepthReduction &reduction = call_depth_reductions[index];
@@ -2682,6 +2902,54 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"transform\": \"llvm-callsite-always-inline\"\n"
             << "    }"
             << (index + 1 == call_depth_reductions.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"read_only_pointer_returns\": [\n";
+  for (size_t index = 0; index < read_only_pointer_returns.size(); ++index) {
+    const ReadOnlyPointerReturn &relation = read_only_pointer_returns[index];
+    const std::string identity =
+        "llvm-identity-bound-read-only-pointer-return:" +
+        name(relation.caller) + ":" +
+        std::to_string(relation.call_instruction_ordinal) + "->" +
+        name(relation.callee) + ":" + relation.object_type_name;
+    sidecar << "    {\n"
+            << "      \"call_instruction_ordinal\": "
+            << relation.call_instruction_ordinal << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(relation.callee)) << "\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.caller)) << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"kfunc_btf_id\": " << kfunc_btf_id << ",\n"
+            << "      \"kfunc_symbol\": \"bpf_rdonly_cast\",\n"
+            << "      \"load_use_count\": " << relation.load_use_count
+            << ",\n"
+            << "      \"lowering_count_policy\": "
+               "\"canonical-bpf-relocation-closure\",\n"
+            << "      \"mutability\": \"read-only-kernel-btf\",\n"
+            << "      \"null_comparison_count\": "
+            << relation.null_comparison_count << ",\n"
+            << "      \"object_btf_id\": " << relation.object_btf_id
+            << ",\n"
+            << "      \"object_type\": \""
+            << escape(relation.object_type_name) << "\",\n"
+            << "      \"ownership_proof\": "
+               "\"direct-call-return-with-unique-typed-load-use\",\n"
+            << "      \"relation_kind\": "
+               "\"identity-bound-read-only-pointer-return\",\n"
+            << "      \"relocation_symbol\": \""
+            << escape(relation.relocation_symbol) << "\",\n"
+            << "      \"representation\": "
+               "\"btf-typed-read-only-return\",\n"
+            << "      \"source_call_count\": 1,\n"
+            << "      \"transform\": \"llvm-btf-readonly-cast\",\n"
+            << "      \"use_effect\": \"load-only\",\n"
+            << "      \"verifier_object_span\": "
+            << relation.object_span << "\n"
+            << "    }"
+            << (index + 1 == read_only_pointer_returns.size() ? "\n"
+                                                               : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"

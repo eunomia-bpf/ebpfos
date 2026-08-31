@@ -20,7 +20,7 @@ import source_component
 import whole_image
 
 
-FORMAT_VERSION = 2
+FORMAT_VERSION = 3
 MAGIC = b"EBPFJIT1"
 BPF_CALL = 0x85
 BPF_JA = 0x05
@@ -47,9 +47,9 @@ BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
 BPF_FUNC_KTIME_GET_NS = 5
 STT_FUNC = 2
-HEADER = struct.Struct("<8sIIIIQ8QIIII4I")
+HEADER = struct.Struct("<8sIIIIQ8QIIII32I")
 MAX_ARENAS = 8
-MAX_KFUNC_RELOCATIONS = 4
+MAX_KFUNC_RELOCATIONS = 32
 VERIFIER_IMMUTABLE_RESOURCE_BYTES = 4096
 
 
@@ -174,9 +174,9 @@ def load_pointer_provenance(
     if set(payload) != {
             "artifact_kind", "call_depth_reductions", "module",
             "mutable_propagations", "pointer_links", "progress_induction",
-            "records"}:
+            "read_only_pointer_returns", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v21":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v22":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -227,6 +227,73 @@ def load_pointer_provenance(
                 record["fail_closed_on_ambiguity"] is not True
                 for record in call_depth_reductions)):
         fail("call-depth reduction identity is invalid")
+    read_only_return_required = {
+        "call_instruction_ordinal", "callee_function", "caller_function",
+        "fail_closed_on_ambiguity", "identity", "kfunc_btf_id",
+        "kfunc_symbol", "load_use_count", "lowering_count_policy",
+        "mutability", "null_comparison_count", "object_btf_id", "object_type",
+        "ownership_proof", "relation_kind", "relocation_symbol",
+        "representation", "source_call_count", "transform", "use_effect",
+        "verifier_object_span",
+    }
+    read_only_pointer_returns = payload["read_only_pointer_returns"]
+    if (not isinstance(read_only_pointer_returns, list) or
+            not read_only_pointer_returns or
+            any(not isinstance(record, dict) or
+                set(record) != read_only_return_required
+                for record in read_only_pointer_returns)):
+        fail("read-only pointer-return schema changed")
+    read_only_return_keys = [
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"])
+        for record in read_only_pointer_returns]
+    if (
+            read_only_return_keys != sorted(read_only_return_keys) or
+            len(set(read_only_return_keys)) != len(read_only_return_keys) or
+            len({record["identity"] for record in
+                 read_only_pointer_returns}) !=
+            len(read_only_pointer_returns) or
+            len({record["relocation_symbol"] for record in
+                 read_only_pointer_returns}) !=
+            len(read_only_pointer_returns) or
+            any(not isinstance(record["identity"], str) or
+                not record["identity"] or
+                not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                not isinstance(record["callee_function"], str) or
+                not record["callee_function"] or
+                not isinstance(record["call_instruction_ordinal"], int) or
+                record["call_instruction_ordinal"] <= 0 or
+                not isinstance(record["load_use_count"], int) or
+                record["load_use_count"] <= 0 or
+                not isinstance(record["null_comparison_count"], int) or
+                record["null_comparison_count"] < 0 or
+                record["kfunc_symbol"] != "bpf_rdonly_cast" or
+                record["source_call_count"] != 1 or
+                record["lowering_count_policy"] !=
+                "canonical-bpf-relocation-closure" or
+                not isinstance(record["kfunc_btf_id"], int) or
+                record["kfunc_btf_id"] <= 0 or
+                not isinstance(record["object_btf_id"], int) or
+                record["object_btf_id"] <= 0 or
+                not isinstance(record["object_type"], str) or
+                not record["object_type"].startswith("struct.") or
+                not isinstance(record["verifier_object_span"], int) or
+                record["verifier_object_span"] < 8 or
+                record["mutability"] != "read-only-kernel-btf" or
+                record["ownership_proof"] !=
+                "direct-call-return-with-unique-typed-load-use" or
+                record["relation_kind"] !=
+                "identity-bound-read-only-pointer-return" or
+                not record["relocation_symbol"].startswith(
+                    "__ebpfos_bpf_rdonly_cast_return_") or
+                record["representation"] !=
+                "btf-typed-read-only-return" or
+                record["transform"] != "llvm-btf-readonly-cast" or
+                record["use_effect"] != "load-only" or
+                record["fail_closed_on_ambiguity"] is not True
+                for record in read_only_pointer_returns)):
+        fail("read-only pointer-return identity is invalid")
     progress_required = {
         "allocator_cache_global", "arena_root_binding_count",
         "arena_root_symbol",
@@ -1365,7 +1432,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             elif (kind == "R_BPF_64_32" and
                     relocation.get("provenance") ==
                     "llvm-btf-kfunc-provenance"):
-                records = pointer_provenance.get("records", [])
+                records = (pointer_provenance.get("records", []) +
+                           pointer_provenance.get(
+                               "read_only_pointer_returns", []))
                 matches = [record for record in records
                            if record.get("identity") ==
                            relocation.get("provider_id")]
@@ -3155,13 +3224,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
     kfunc_relocations = metadata["upstream_kfunc_relocations"]
-    provenance_records = pointer_provenance["records"]
+    provenance_records = (
+        pointer_provenance["records"] +
+        pointer_provenance["read_only_pointer_returns"])
     provenance_by_identity = {
         value["identity"]: value for value in provenance_records}
-    expected_kfunc_relocations = sum(
-        value["kfunc_call_count"] for value in provenance_records)
-    if (len(kfunc_relocations) != expected_kfunc_relocations or
+    exact_provenance_records = pointer_provenance["records"]
+    derived_provenance_records = \
+        pointer_provenance["read_only_pointer_returns"]
+    if (not kfunc_relocations or
             len(kfunc_relocations) > MAX_KFUNC_RELOCATIONS or
+            len(provenance_by_identity) != len(provenance_records) or
             any(value["identity"] not in provenance_by_identity or
                 value["kfunc_btf_id"] !=
                 provenance_by_identity[value["identity"]]["kfunc_btf_id"] or
@@ -3171,7 +3244,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             any(sum(value["identity"] == record["identity"]
                     for value in kfunc_relocations) !=
                 record["kfunc_call_count"]
-                for record in provenance_records)):
+                for record in exact_provenance_records) or
+            not any(sum(value["identity"] == record["identity"]
+                        for value in kfunc_relocations) >=
+                    record["source_call_count"]
+                    for record in derived_provenance_records)):
         fail("upstream kfunc relocation closure is incomplete")
     kfunc_instruction_indices = [
         value["instruction"] for value in kfunc_relocations]
