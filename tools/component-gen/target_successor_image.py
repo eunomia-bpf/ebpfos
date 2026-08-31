@@ -1257,7 +1257,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "artifact_kind", "module", "mutable_propagations",
                     "progress_induction", "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v17" or
+                    "ebpfos-llvm-pointer-provenance-v18" or
                     not isinstance(mutable_propagations, list) or
                     len(mutable_propagations) != 1 or
                     not isinstance(mutable_propagations[0], dict) or
@@ -1517,7 +1517,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         mutable_propagation["consumer_functions"]) or
                     not isinstance(mutable_propagation.get(
                         "loop_progress_functions"), list) or
-                    len(mutable_propagation["loop_progress_functions"]) != 1 or
+                    not mutable_propagation["loop_progress_functions"] or
                     mutable_propagation["loop_progress_functions"] !=
                     sorted(set(
                         mutable_propagation["loop_progress_functions"])) or

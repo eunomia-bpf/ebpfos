@@ -175,7 +175,7 @@ def load_pointer_provenance(
             "artifact_kind", "module", "mutable_propagations",
             "pointer_links", "progress_induction", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v17":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v18":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -534,7 +534,7 @@ def load_pointer_provenance(
                 for value in mutable_propagation["consumer_functions"]) or
             not isinstance(
                 mutable_propagation["loop_progress_functions"], list) or
-            len(mutable_propagation["loop_progress_functions"]) != 1 or
+            not mutable_propagation["loop_progress_functions"] or
             mutable_propagation["loop_progress_functions"] !=
             sorted(set(mutable_propagation["loop_progress_functions"])) or
             any(not isinstance(value, str) or not value

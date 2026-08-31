@@ -879,10 +879,10 @@ bool pointer_derived_from(LLVMValueRef value, LLVMValueRef root,
     return false;
 }
 
-bool function_writes_parameter(LLVMValueRef function) {
-    if (LLVMCountParams(function) != 1)
+bool function_writes_parameter(LLVMValueRef function, unsigned parameter_index) {
+    if (LLVMCountParams(function) <= parameter_index)
         return false;
-    LLVMValueRef parameter = LLVMGetParam(function, 0);
+    LLVMValueRef parameter = LLVMGetParam(function, parameter_index);
     for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
          block = LLVMGetNextBasicBlock(block)) {
         for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
@@ -967,7 +967,6 @@ void expose_mutable_loop_progress(LLVMContextRef context,
                 if (!function || !LLVMIsAFunction(function) ||
                     !LLVMGetFirstBasicBlock(function) ||
                     LLVMCountParams(function) != 1 ||
-                    !function_writes_parameter(function) ||
                     !function_has_boolean_termination(function))
                     continue;
                 LLVMValueRef branch = nullptr;
@@ -1005,6 +1004,27 @@ void expose_mutable_loop_progress(LLVMContextRef context,
     const unsigned noinline_kind = LLVMGetEnumAttributeKindForName(
         noinline_name, sizeof(noinline_name) - 1);
     Candidate candidate = candidates.front();
+    std::vector<Candidate> nested_state_calls;
+    LLVMValueRef progress_object = LLVMGetParam(candidate.function, 0);
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(candidate.function);
+         block; block = LLVMGetNextBasicBlock(block)) {
+        for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+             call = LLVMGetNextInstruction(call)) {
+            if (!LLVMIsACallInst(call) ||
+                !call_uses_progress_value(call, progress_object))
+                continue;
+            LLVMValueRef function = LLVMGetCalledValue(call);
+            if (!function || !LLVMIsAFunction(function) ||
+                !LLVMGetFirstBasicBlock(function) ||
+                !function_writes_parameter(function, 0))
+                continue;
+            nested_state_calls.push_back({function, call});
+        }
+    }
+    if (nested_state_calls.size() > 1 ||
+        (!function_writes_parameter(candidate.function, 0) &&
+         nested_state_calls.size() != 1))
+        fail("eBPFOS mutable loop nested state transition is ambiguous");
     if (noinline_kind)
         LLVMRemoveEnumAttributeAtIndex(candidate.function, ~0U,
                                        noinline_kind);
@@ -1015,7 +1035,23 @@ void expose_mutable_loop_progress(LLVMContextRef context,
         candidate.call, ~0U,
         LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
     propagation.loop_progress_functions = {name(candidate.function)};
-    propagation.loop_progress_call_count = 1;
+    for (const Candidate &nested : nested_state_calls) {
+        if (noinline_kind)
+            LLVMRemoveEnumAttributeAtIndex(nested.function, ~0U,
+                                           noinline_kind);
+        LLVMAddCallSiteAttribute(
+            nested.call, ~0U,
+            LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+        propagation.loop_progress_functions.push_back(name(nested.function));
+    }
+    std::sort(propagation.loop_progress_functions.begin(),
+              propagation.loop_progress_functions.end());
+    if (std::adjacent_find(propagation.loop_progress_functions.begin(),
+                           propagation.loop_progress_functions.end()) !=
+        propagation.loop_progress_functions.end())
+        fail("eBPFOS mutable loop progress identity is ambiguous");
+    propagation.loop_progress_call_count =
+        static_cast<uint32_t>(propagation.loop_progress_functions.size());
 }
 
 bool value_contains_induction(LLVMValueRef value, LLVMValueRef induction,
@@ -2216,7 +2252,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v17\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v18\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"mutable_propagations\": [\n"
           << "    {\n"

@@ -67,10 +67,14 @@ class PointerProvenanceTest(unittest.TestCase):
           lru->value |= 1;
         }
         __attribute__((noinline))
+        static void mark_inode_state(struct inode *inode) {
+          inode->state &= ~4U;
+        }
+        __attribute__((noinline))
         static _Bool settle_inode(struct inode *inode) {
           if (!(inode->state & 4))
             return 0;
-          inode->state &= ~4U;
+          mark_inode_state(inode);
           return 1;
         }
         __attribute__((noinline))
@@ -157,7 +161,7 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v17")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v18")
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
       propagation = payload["mutable_propagations"][0]
@@ -165,8 +169,8 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(propagation["object_type"], "struct.inode")
       self.assertEqual(propagation["consumer_functions"], ["consume_inode"])
       self.assertEqual(propagation["loop_progress_functions"],
-                       ["settle_inode"])
-      self.assertEqual(propagation["loop_progress_call_count"], 1)
+                       ["mark_inode_state", "settle_inode"])
+      self.assertEqual(propagation["loop_progress_call_count"], 2)
       self.assertEqual(propagation["loop_progress_transform"],
                        "llvm-always-inline-state-transition")
       self.assertEqual(propagation["arena_root_binding_count"], 1)
@@ -361,6 +365,8 @@ class PointerProvenanceTest(unittest.TestCase):
           transformed_ir, re.compile(r"call .*@lock_for_progress"))
       self.assertNotRegex(
           transformed_ir, re.compile(r"call .*@settle_inode"))
+      self.assertNotRegex(
+          transformed_ir, re.compile(r"call .*@mark_inode_state"))
       bpf_object = tmp_path / "transformed.o"
       subprocess.run(
           ["llc", "-march=bpf", "-filetype=obj", str(transformed),
@@ -439,6 +445,7 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(relocations.count("bpf_rdonly_cast"), 4)
       self.assertNotIn("lock_for_progress", relocations)
       self.assertNotIn("settle_inode", relocations)
+      self.assertNotIn("mark_inode_state", relocations)
       self.assertEqual(
           relocations.count("__ebpfos_successor_mutable_arena_root"), 4)
       self.assertEqual(
