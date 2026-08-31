@@ -67,8 +67,17 @@ class PointerProvenanceTest(unittest.TestCase):
           lru->value |= 1;
         }
         __attribute__((noinline))
+        static _Bool settle_inode(struct inode *inode) {
+          if (!(inode->state & 4))
+            return 0;
+          inode->state &= ~4U;
+          return 1;
+        }
+        __attribute__((noinline))
         static void consume_inode(struct inode *inode) {
-          inode->state |= 2;
+          inode->state |= 6;
+          while (settle_inode(inode)) {
+          }
         }
         __attribute__((noinline))
         static void drop_inode(struct dentry *slot) {
@@ -148,13 +157,18 @@ class PointerProvenanceTest(unittest.TestCase):
     )
       payload = json.loads(sidecar.read_text())
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v16")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v17")
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
       propagation = payload["mutable_propagations"][0]
       self.assertEqual(propagation["source_object_type"], "struct.dentry")
       self.assertEqual(propagation["object_type"], "struct.inode")
       self.assertEqual(propagation["consumer_functions"], ["consume_inode"])
+      self.assertEqual(propagation["loop_progress_functions"],
+                       ["settle_inode"])
+      self.assertEqual(propagation["loop_progress_call_count"], 1)
+      self.assertEqual(propagation["loop_progress_transform"],
+                       "llvm-always-inline-state-transition")
       self.assertEqual(propagation["arena_root_binding_count"], 1)
       self.assertEqual(propagation["mutability"],
                        "successor-owned-writable-arena")
@@ -345,6 +359,8 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertIn("icmp eq ptr", transformed_ir)
       self.assertNotRegex(
           transformed_ir, re.compile(r"call .*@lock_for_progress"))
+      self.assertNotRegex(
+          transformed_ir, re.compile(r"call .*@settle_inode"))
       bpf_object = tmp_path / "transformed.o"
       subprocess.run(
           ["llc", "-march=bpf", "-filetype=obj", str(transformed),
@@ -391,6 +407,28 @@ class PointerProvenanceTest(unittest.TestCase):
                           if instruction[0] & 0x07 in (5, 6) and
                           instruction[2] < 0]
       self.assertTrue(direct_backedges)
+      subprogram_text = tmp_path / "transformed.subprograms.text"
+      subprocess.run(
+          ["llvm-objcopy", f"--dump-section=.text={subprogram_text}",
+           str(bpf_object)], check=True)
+      subprogram_code = subprogram_text.read_bytes()
+      subprogram_instructions = [
+          struct.unpack_from("<BBhi", subprogram_code, offset)
+          for offset in range(0, len(subprogram_code), 8)
+      ]
+      state_stores = [
+          index for index, (opcode, _, offset, _) in
+          enumerate(subprogram_instructions)
+          if opcode in {0x62, 0x63} and offset == 288
+      ]
+      state_backedges = [
+          index for index, instruction in enumerate(subprogram_instructions)
+          if instruction[0] & 0x07 in (5, 6) and instruction[2] < 0
+      ]
+      self.assertTrue(any(
+          store < backedge and backedge - store < 32
+          for store in state_stores for backedge in state_backedges
+      ))
       self.assertIn("store i64", transformed_ir)
       self.assertIn("%ebpfos.pointer.object", transformed_ir)
       self.assertNotRegex(
@@ -400,6 +438,7 @@ class PointerProvenanceTest(unittest.TestCase):
           ["llvm-readelf", "-r", str(bpf_object)], text=True)
       self.assertEqual(relocations.count("bpf_rdonly_cast"), 4)
       self.assertNotIn("lock_for_progress", relocations)
+      self.assertNotIn("settle_inode", relocations)
       self.assertEqual(
           relocations.count("__ebpfos_successor_mutable_arena_root"), 4)
       self.assertEqual(

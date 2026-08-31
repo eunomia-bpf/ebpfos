@@ -175,7 +175,7 @@ def load_pointer_provenance(
             "artifact_kind", "module", "mutable_propagations",
             "pointer_links", "progress_induction", "records"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v16":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v17":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -217,6 +217,8 @@ def load_pointer_provenance(
         "arena_root_binding_count", "arena_root_symbol",
         "consumer_functions", "fail_closed_on_ambiguity", "function",
         "identity", "invalid_pointer_effect", "load_instruction_ordinal",
+        "loop_progress_call_count", "loop_progress_functions",
+        "loop_progress_transform",
         "mutability", "object_type", "ownership_proof", "relation_kind",
         "relocation_symbol", "representation", "runtime_arena_bytes",
         "runtime_virtual_base", "source_object_type",
@@ -530,6 +532,18 @@ def load_pointer_provenance(
             sorted(set(mutable_propagation["consumer_functions"])) or
             any(not isinstance(value, str) or not value
                 for value in mutable_propagation["consumer_functions"]) or
+            not isinstance(
+                mutable_propagation["loop_progress_functions"], list) or
+            len(mutable_propagation["loop_progress_functions"]) != 1 or
+            mutable_propagation["loop_progress_functions"] !=
+            sorted(set(mutable_propagation["loop_progress_functions"])) or
+            any(not isinstance(value, str) or not value
+                for value in
+                mutable_propagation["loop_progress_functions"]) or
+            mutable_propagation["loop_progress_call_count"] !=
+            len(mutable_propagation["loop_progress_functions"]) or
+            mutable_propagation["loop_progress_transform"] !=
+            "llvm-always-inline-state-transition" or
             mutable_propagation["arena_root_binding_count"] != 1 or
             mutable_propagation["mutability"] !=
             "successor-owned-writable-arena" or

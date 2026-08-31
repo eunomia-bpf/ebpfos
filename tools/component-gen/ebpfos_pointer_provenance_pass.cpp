@@ -568,6 +568,9 @@ struct MutableObjectPropagation {
     std::string relocation_symbol;
     uint64_t object_span = 0;
     std::vector<std::string> consumer_functions;
+    std::vector<LLVMValueRef> consumer_values;
+    std::vector<std::string> loop_progress_functions;
+    uint32_t loop_progress_call_count = 0;
     std::vector<LLVMValueRef> users;
     std::vector<LLVMValueRef> moved_instructions;
 };
@@ -738,6 +741,7 @@ MutableObjectPropagation discover_mutable_object_propagation(
                 LLVMTypeRef object_type = nullptr;
                 std::string object_type_name;
                 std::vector<std::string> consumers;
+                std::vector<LLVMValueRef> consumer_values;
                 std::vector<LLVMValueRef> users;
                 bool admissible = true;
                 for (LLVMUseRef use = LLVMGetFirstUse(load); use;
@@ -768,8 +772,10 @@ MutableObjectPropagation discover_mutable_object_propagation(
                     }
                     if (LLVMIsACallInst(user)) {
                         LLVMValueRef callee = LLVMGetCalledValue(user);
-                        if (callee && LLVMIsAFunction(callee))
+                        if (callee && LLVMIsAFunction(callee)) {
                             consumers.push_back(name(callee));
+                            consumer_values.push_back(callee);
+                        }
                         continue;
                     }
                     admissible = false;
@@ -811,6 +817,11 @@ MutableObjectPropagation discover_mutable_object_propagation(
                 match.object_span = LLVMABISizeOfType(
                     LLVMGetModuleDataLayout(module), object_type);
                 match.consumer_functions = std::move(consumers);
+                std::sort(consumer_values.begin(), consumer_values.end());
+                consumer_values.erase(
+                    std::unique(consumer_values.begin(), consumer_values.end()),
+                    consumer_values.end());
+                match.consumer_values = std::move(consumer_values);
                 match.users = std::move(users);
                 match.moved_instructions = std::move(moved);
                 if (match.object_span < 8)
@@ -822,6 +833,189 @@ MutableObjectPropagation discover_mutable_object_propagation(
     if (matches.size() != 1)
         fail("eBPFOS mutable object propagation must be unique");
     return std::move(matches.front());
+}
+
+bool block_reaches(LLVMBasicBlockRef start, LLVMBasicBlockRef target) {
+    std::vector<LLVMBasicBlockRef> pending{start};
+    std::vector<LLVMBasicBlockRef> seen;
+    while (!pending.empty()) {
+        LLVMBasicBlockRef block = pending.back();
+        pending.pop_back();
+        if (block == target)
+            return true;
+        if (std::find(seen.begin(), seen.end(), block) != seen.end())
+            continue;
+        seen.push_back(block);
+        LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+        if (!terminator)
+            continue;
+        for (unsigned index = 0; index < LLVMGetNumSuccessors(terminator);
+             ++index)
+            pending.push_back(LLVMGetSuccessor(terminator, index));
+    }
+    return false;
+}
+
+bool pointer_derived_from(LLVMValueRef value, LLVMValueRef root,
+                          std::vector<LLVMValueRef> &seen) {
+    if (value == root)
+        return true;
+    if (std::find(seen.begin(), seen.end(), value) != seen.end())
+        return false;
+    seen.push_back(value);
+    if (LLVMIsAGetElementPtrInst(value))
+        return pointer_derived_from(LLVMGetOperand(value, 0), root, seen);
+    if (LLVMIsAPHINode(value)) {
+        for (unsigned index = 0; index < LLVMCountIncoming(value); ++index)
+            if (pointer_derived_from(LLVMGetIncomingValue(value, index), root,
+                                     seen))
+                return true;
+    }
+    if (LLVMIsASelectInst(value)) {
+        for (unsigned index = 1; index < 3; ++index)
+            if (pointer_derived_from(LLVMGetOperand(value, index), root, seen))
+                return true;
+    }
+    return false;
+}
+
+bool function_writes_parameter(LLVMValueRef function) {
+    if (LLVMCountParams(function) != 1)
+        return false;
+    LLVMValueRef parameter = LLVMGetParam(function, 0);
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+        for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+             instruction; instruction = LLVMGetNextInstruction(instruction)) {
+            if (!LLVMIsAStoreInst(instruction))
+                continue;
+            std::vector<LLVMValueRef> seen;
+            if (pointer_derived_from(LLVMGetOperand(instruction, 1), parameter,
+                                     seen))
+                return true;
+        }
+    }
+    return false;
+}
+
+void collect_boolean_constants(LLVMValueRef value,
+                               std::vector<LLVMValueRef> &seen,
+                               bool &saw_false, bool &saw_true) {
+    if (std::find(seen.begin(), seen.end(), value) != seen.end())
+        return;
+    seen.push_back(value);
+    if (LLVMIsAConstantInt(value)) {
+        if (LLVMConstIntGetSExtValue(value) == 0)
+            saw_false = true;
+        else
+            saw_true = true;
+        return;
+    }
+    if (LLVMIsAICmpInst(value)) {
+        saw_false = true;
+        saw_true = true;
+        return;
+    }
+    if (LLVMIsAPHINode(value)) {
+        for (unsigned index = 0; index < LLVMCountIncoming(value); ++index)
+            collect_boolean_constants(LLVMGetIncomingValue(value, index), seen,
+                                      saw_false, saw_true);
+        return;
+    }
+    if (LLVMIsASelectInst(value))
+        for (unsigned index = 1; index < 3; ++index)
+            collect_boolean_constants(LLVMGetOperand(value, index), seen,
+                                      saw_false, saw_true);
+}
+
+bool function_has_boolean_termination(LLVMValueRef function) {
+    bool saw_false = false;
+    bool saw_true = false;
+    std::vector<LLVMValueRef> seen;
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+        LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+        if (!terminator || !LLVMIsAReturnInst(terminator) ||
+            LLVMGetNumOperands(terminator) != 1)
+            continue;
+        collect_boolean_constants(LLVMGetOperand(terminator, 0), seen,
+                                  saw_false, saw_true);
+    }
+    return saw_false && saw_true;
+}
+
+void expose_mutable_loop_progress(LLVMContextRef context,
+                                  MutableObjectPropagation &propagation) {
+    struct Candidate {
+        LLVMValueRef function;
+        LLVMValueRef call;
+    };
+    std::vector<Candidate> candidates;
+    for (LLVMValueRef consumer : propagation.consumer_values) {
+        if (LLVMCountParams(consumer) != 1)
+            continue;
+        LLVMValueRef object = LLVMGetParam(consumer, 0);
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(consumer); block;
+             block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+                 call = LLVMGetNextInstruction(call)) {
+                if (!LLVMIsACallInst(call) ||
+                    !call_controls_conditional_branch(call) ||
+                    !call_uses_progress_value(call, object))
+                    continue;
+                LLVMValueRef function = LLVMGetCalledValue(call);
+                if (!function || !LLVMIsAFunction(function) ||
+                    !LLVMGetFirstBasicBlock(function) ||
+                    LLVMCountParams(function) != 1 ||
+                    !function_writes_parameter(function) ||
+                    !function_has_boolean_termination(function))
+                    continue;
+                LLVMValueRef branch = nullptr;
+                for (LLVMUseRef use = LLVMGetFirstUse(call); use;
+                     use = LLVMGetNextUse(use)) {
+                    LLVMValueRef user = LLVMGetUser(use);
+                    if (!LLVMIsABranchInst(user) ||
+                        LLVMGetNumOperands(user) != 3 ||
+                        LLVMGetOperand(user, 0) != call)
+                        continue;
+                    if (branch && branch != user)
+                        fail("eBPFOS mutable loop progress branch is ambiguous");
+                    branch = user;
+                }
+                if (!branch)
+                    continue;
+                bool closes_cycle = false;
+                for (unsigned index = 0; index < LLVMGetNumSuccessors(branch);
+                     ++index)
+                    closes_cycle = closes_cycle || block_reaches(
+                        LLVMGetSuccessor(branch, index), block);
+                if (closes_cycle)
+                    candidates.push_back({function, call});
+            }
+        }
+    }
+    if (candidates.size() != 1)
+        fail("eBPFOS mutable loop progress function must be unique");
+    static constexpr char alwaysinline_name[] = "alwaysinline";
+    const unsigned alwaysinline_kind = LLVMGetEnumAttributeKindForName(
+        alwaysinline_name, sizeof(alwaysinline_name) - 1);
+    if (!alwaysinline_kind)
+        fail("LLVM alwaysinline attribute is unavailable");
+    static constexpr char noinline_name[] = "noinline";
+    const unsigned noinline_kind = LLVMGetEnumAttributeKindForName(
+        noinline_name, sizeof(noinline_name) - 1);
+    Candidate candidate = candidates.front();
+    if (noinline_kind)
+        LLVMRemoveEnumAttributeAtIndex(candidate.function, ~0U,
+                                       noinline_kind);
+    LLVMAddAttributeAtIndex(
+        candidate.function, ~0U,
+        LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+    LLVMAddCallSiteAttribute(
+        candidate.call, ~0U,
+        LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+    propagation.loop_progress_functions = {name(candidate.function)};
+    propagation.loop_progress_call_count = 1;
 }
 
 bool value_contains_induction(LLVMValueRef value, LLVMValueRef induction,
@@ -1750,6 +1944,7 @@ int main(int argc, char **argv) {
       module, progress_control, relations.front().lowered_instance_count);
   MutableObjectPropagation object_propagation =
       discover_mutable_object_propagation(module, progress_control);
+  expose_mutable_loop_progress(context, object_propagation);
   pointer_link.relocation_symbol = link_arena_root_symbol;
   object_propagation.relocation_symbol = propagation_arena_root_symbol;
   materialize_progress_induction(
@@ -2021,7 +2216,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v16\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v17\",\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
           << "  \"mutable_propagations\": [\n"
           << "    {\n"
@@ -2040,6 +2235,13 @@ guard_arena_offset(context, builder, relation.null_compare,
              "\"skip-source-function\",\n"
           << "      \"load_instruction_ordinal\": "
           << object_propagation_ordinal << ",\n"
+          << "      \"loop_progress_call_count\": "
+          << object_propagation.loop_progress_call_count << ",\n"
+          << "      \"loop_progress_functions\": "
+          << json_string_array(object_propagation.loop_progress_functions)
+          << ",\n"
+          << "      \"loop_progress_transform\": "
+             "\"llvm-always-inline-state-transition\",\n"
           << "      \"mutability\": \"successor-owned-writable-arena\",\n"
           << "      \"object_type\": \""
           << escape(object_propagation.object_type_name) << "\",\n"

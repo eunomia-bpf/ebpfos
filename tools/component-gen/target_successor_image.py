@@ -1245,7 +1245,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "arena_root_binding_count", "arena_root_symbol",
                 "consumer_functions", "fail_closed_on_ambiguity",
                 "function", "identity", "invalid_pointer_effect",
-                "load_instruction_ordinal", "mutability", "object_type",
+                "load_instruction_ordinal", "loop_progress_call_count",
+                "loop_progress_functions", "loop_progress_transform",
+                "mutability", "object_type",
                 "ownership_proof", "relation_kind", "relocation_symbol",
                 "representation", "runtime_arena_bytes",
                 "runtime_virtual_base", "source_object_type",
@@ -1255,7 +1257,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "artifact_kind", "module", "mutable_propagations",
                     "progress_induction", "pointer_links", "records"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v16" or
+                    "ebpfos-llvm-pointer-provenance-v17" or
                     not isinstance(mutable_propagations, list) or
                     len(mutable_propagations) != 1 or
                     not isinstance(mutable_propagations[0], dict) or
@@ -1513,6 +1515,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     any(not isinstance(value, str) or not value
                         for value in
                         mutable_propagation["consumer_functions"]) or
+                    not isinstance(mutable_propagation.get(
+                        "loop_progress_functions"), list) or
+                    len(mutable_propagation["loop_progress_functions"]) != 1 or
+                    mutable_propagation["loop_progress_functions"] !=
+                    sorted(set(
+                        mutable_propagation["loop_progress_functions"])) or
+                    any(not isinstance(value, str) or not value
+                        for value in
+                        mutable_propagation["loop_progress_functions"]) or
+                    mutable_propagation.get("loop_progress_call_count") !=
+                    len(mutable_propagation["loop_progress_functions"]) or
+                    mutable_propagation.get("loop_progress_transform") !=
+                    "llvm-always-inline-state-transition" or
                     mutable_propagation.get("arena_root_binding_count") != 1 or
                     mutable_propagation.get("mutability") !=
                     "successor-owned-writable-arena" or
