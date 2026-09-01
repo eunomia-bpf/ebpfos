@@ -1007,6 +1007,300 @@ def llvm_ptrtoint_functions(paths: Sequence[pathlib.Path]) -> set[str]:
                     current = None
     return names
 
+
+def _llvm_parameter_list(definition: str, opening: int) -> list[str] | None:
+    depth = 0
+    closing = None
+    for index in range(opening, len(definition)):
+        value = definition[index]
+        if value == "(":
+            depth += 1
+        elif value == ")":
+            depth -= 1
+            if depth == 0:
+                closing = index
+                break
+        if depth < 0:
+            return None
+    if closing is None:
+        return None
+    parameters = []
+    start = opening + 1
+    depths = {"(": 0, "[": 0, "{": 0, "<": 0}
+    closing_for = {")": "(", "]": "[", "}": "{", ">": "<"}
+    for index in range(start, closing):
+        value = definition[index]
+        if value in depths:
+            depths[value] += 1
+        elif value in closing_for:
+            key = closing_for[value]
+            depths[key] -= 1
+            if depths[key] < 0:
+                return None
+        elif value == "," and not any(depths.values()):
+            parameters.append(definition[start:index].strip())
+            start = index + 1
+    parameters.append(definition[start:closing].strip())
+    return parameters
+
+
+def llvm_nonnull_select_pointer_calls(
+        paths: Sequence[pathlib.Path]) -> list[dict[str, Any]]:
+    """Authenticate direct pointer flow through a null-select call edge.
+
+    The verifier request may prove a caller parameter to be a non-null pointer
+    even when canonical LLVM retains a tagged sentinel for its null case.  Bind
+    only the exact SSA shape `icmp {eq,ne} param,null -> select -> direct call`;
+    the caller-side pointer binding makes the sentinel arm unreachable in the
+    verifier projection without misclassifying a backend spill as a must slot.
+    """
+    local = r"%[-A-Za-z$._0-9]+"
+    function_name = r"[A-Za-z$._][A-Za-z0-9$._-]*"
+    definition = re.compile(
+        rf"^define\s+[^@\n]*@(?P<name>{function_name})\(")
+    comparison = re.compile(
+        rf"^\s*(?P<result>{local})\s*=\s*icmp\s+"
+        rf"(?P<predicate>eq|ne)\s+ptr\s+(?P<value>{local}),\s+null(?:\s|,)")
+    selection = re.compile(
+        rf"^\s*(?P<result>{local})\s*=\s*select\s+i1\s+"
+        rf"(?P<condition>{local}),\s+ptr\s+(?P<true>[^,]+),\s+"
+        rf"ptr\s+(?P<false>{local})(?:\s|,)")
+    reversed_selection = re.compile(
+        rf"^\s*(?P<result>{local})\s*=\s*select\s+i1\s+"
+        rf"(?P<condition>{local}),\s+ptr\s+(?P<true>{local}),\s+"
+        rf"ptr\s+(?P<false>inttoptr\s*\([^\n]+\))(?:\s|,)")
+    sentinel = re.compile(
+        r"^inttoptr\s*\(i64\s+(?P<value>-?[0-9]+)\s+to\s+ptr\)$")
+    direct_call = re.compile(
+        rf"\bcall\b[^@\n]*@(?P<callee>{function_name})\(")
+    value_name = re.compile(local)
+    relations: list[dict[str, Any]] = []
+
+    def analyze(name: str, header: str, body: list[str]) -> None:
+        opening = header.find("(", header.find("@"))
+        parameters = _llvm_parameter_list(header, opening)
+        if parameters is None or not 0 < len(parameters) <= 5 or \
+                any(value == "..." for value in parameters):
+            return
+        pointer_parameters: dict[str, int] = {}
+        for index, parameter in enumerate(parameters):
+            values = value_name.findall(parameter)
+            if parameter.startswith("ptr ") and values:
+                pointer_parameters[values[-1]] = index
+
+        comparisons: dict[str, dict[str, Any]] = {}
+        selections: dict[str, dict[str, Any]] = {}
+        for ordinal, line in enumerate(body, 1):
+            match = comparison.match(line)
+            if match and match.group("value") in pointer_parameters:
+                comparisons[match.group("result")] = {
+                    "parameter": match.group("value"),
+                    "predicate": match.group("predicate"),
+                    "ordinal": ordinal,
+                    "instruction": line.strip(),
+                }
+                continue
+            match = selection.match(line)
+            reversed_match = reversed_selection.match(line)
+            if match:
+                condition = comparisons.get(match.group("condition"))
+                sentinel_match = sentinel.match(match.group("true").strip())
+                if (condition is not None and sentinel_match and
+                        condition["predicate"] == "eq" and
+                        match.group("false") == condition["parameter"]):
+                    selections[match.group("result")] = {
+                        **condition,
+                        "sentinel": int(sentinel_match.group("value")),
+                        "select_ordinal": ordinal,
+                        "select_instruction": line.strip(),
+                    }
+            elif reversed_match:
+                condition = comparisons.get(
+                    reversed_match.group("condition"))
+                sentinel_match = sentinel.match(
+                    reversed_match.group("false").strip())
+                if (condition is not None and sentinel_match and
+                        condition["predicate"] == "ne" and
+                        reversed_match.group("true") ==
+                        condition["parameter"]):
+                    selections[reversed_match.group("result")] = {
+                        **condition,
+                        "sentinel": int(sentinel_match.group("value")),
+                        "select_ordinal": ordinal,
+                        "select_instruction": line.strip(),
+                    }
+
+        uses: dict[str, int] = {value: 0 for value in selections}
+        matches: list[dict[str, Any]] = []
+        for ordinal, line in enumerate(body, 1):
+            for value in uses:
+                occurrences = len(re.findall(
+                    rf"(?<![-A-Za-z$._0-9]){re.escape(value)}"
+                    rf"(?![-A-Za-z$._0-9])", line))
+                if line.lstrip().startswith(value + " ="):
+                    occurrences -= 1
+                uses[value] += occurrences
+            call = direct_call.search(line)
+            if call is None:
+                continue
+            opening = line.find("(", call.start("callee"))
+            arguments = _llvm_parameter_list(line, opening)
+            if arguments is None or len(arguments) > 5:
+                continue
+            for parameter_index, argument in enumerate(arguments):
+                values = value_name.findall(argument)
+                if (not argument.startswith("ptr ") or
+                        " nonnull " not in " " + argument + " " or
+                        not values or values[-1] not in selections):
+                    continue
+                selected = selections[values[-1]]
+                matches.append({
+                    "caller_function": name,
+                    "callee_function": call.group("callee"),
+                    "source_parameter_index": pointer_parameters[
+                        selected["parameter"]],
+                    "callee_parameter_index": parameter_index,
+                    "comparison_predicate": selected["predicate"] +
+                        "-null",
+                    "comparison_source_ordinal": selected["ordinal"],
+                    "select_source_ordinal": selected["select_ordinal"],
+                    "call_source_ordinal": ordinal,
+                    "null_sentinel": selected["sentinel"],
+                    "comparison_instruction": selected["instruction"],
+                    "select_instruction": selected["select_instruction"],
+                    "call_instruction": line.strip(),
+                    "selected_value": values[-1],
+                })
+        for match in matches:
+            if uses.get(match["selected_value"]) != 1:
+                continue
+            match.pop("selected_value")
+            match["identity"] = source_component.stable_id(
+                "llvm-nonnull-select-pointer-call-v1",
+                match["caller_function"], match["callee_function"],
+                match["source_parameter_index"],
+                match["callee_parameter_index"],
+                match["comparison_source_ordinal"],
+                match["select_source_ordinal"],
+                match["call_source_ordinal"], match["null_sentinel"],
+                match["comparison_instruction"],
+                match["select_instruction"], match["call_instruction"])
+            match["relation_kind"] = \
+                "llvm-nonnull-select-pointer-call"
+            match["fail_closed_on_ambiguity"] = True
+            relations.append(match)
+
+    for path in paths:
+        current_name = None
+        current_header = None
+        body: list[str] = []
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                match = definition.match(line)
+                if match:
+                    if current_name is not None:
+                        fail("LLVM pointer-call definition is nested")
+                    current_name = match.group("name")
+                    current_header = line
+                    body = []
+                elif current_name is not None and line.startswith("}"):
+                    analyze(current_name, current_header, body)
+                    current_name = None
+                    current_header = None
+                    body = []
+                elif current_name is not None:
+                    body.append(line)
+        if current_name is not None:
+            fail("LLVM pointer-call definition is unterminated")
+    relations.sort(key=lambda value: (
+        value["caller_function"], value["call_source_ordinal"],
+        value["callee_function"], value["callee_parameter_index"]))
+    keys = [(value["caller_function"], value["call_source_ordinal"],
+             value["callee_function"], value["callee_parameter_index"])
+            for value in relations]
+    if (len(keys) != len(set(keys)) or
+            len(relations) != len({value["identity"] for value in relations})):
+        fail("LLVM non-null pointer-call relation is ambiguous")
+    return relations
+
+
+def bpf_nonnull_select_pointer_call_sites(
+        owners: Sequence[Mapping[str, Any]],
+        direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
+        retained_call_places: set[int],
+        relations: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Bind exact LLVM null-select relations to retained canonical calls."""
+    owners_by_alias: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    owner_ids = set()
+    for owner in owners:
+        identity = owner.get("id")
+        aliases = owner.get("aliases")
+        if (not isinstance(identity, str) or not identity or
+                identity in owner_ids or not isinstance(aliases, list) or
+                any(not isinstance(alias, str) or not alias
+                    for alias in aliases)):
+            fail("LLVM non-null pointer-call owner is malformed")
+        owner_ids.add(identity)
+        for alias in aliases:
+            owners_by_alias[alias].append(owner)
+
+    mapped: list[dict[str, Any]] = []
+    keys = set()
+    for relation in relations:
+        caller_name = relation.get("caller_function")
+        callee_name = relation.get("callee_function")
+        source_index = relation.get("source_parameter_index")
+        callee_index = relation.get("callee_parameter_index")
+        identity = relation.get("identity")
+        if (not isinstance(caller_name, str) or not caller_name or
+                not isinstance(callee_name, str) or not callee_name or
+                not isinstance(source_index, int) or
+                isinstance(source_index, bool) or
+                not isinstance(callee_index, int) or
+                isinstance(callee_index, bool) or
+                not 0 <= source_index < 5 or
+                not 0 <= callee_index < 5 or
+                not isinstance(identity, str) or not identity or
+                relation.get("relation_kind") !=
+                "llvm-nonnull-select-pointer-call" or
+                relation.get("fail_closed_on_ambiguity") is not True):
+            fail("LLVM non-null pointer-call relation is malformed")
+        callers = owners_by_alias.get(caller_name, [])
+        if not callers:
+            continue
+        callees = owners_by_alias.get(callee_name, [])
+        if len(callers) != 1 or len(callees) != 1:
+            fail("LLVM non-null pointer-call owner is ambiguous")
+        caller = callers[0]
+        callee = callees[0]
+        call_sites = [
+            place for place, provider in
+            direct_sites.get(caller["id"], {}).items()
+            if provider.get("id") == callee["id"]]
+        if len(call_sites) != 1:
+            fail("LLVM non-null pointer relation does not bind one BPF call")
+        place = call_sites[0]
+        if place not in retained_call_places:
+            continue
+        key = (caller["id"], callee["id"], place, callee_index)
+        if key in keys:
+            fail("LLVM non-null pointer BPF call binding is ambiguous")
+        keys.add(key)
+        mapped.append({
+            **relation,
+            "caller_component_identity": caller["id"],
+            "callee_component_identity": callee["id"],
+            "call_place": place,
+            "source_argument_register": source_index + 1,
+            "argument_register": callee_index + 1,
+        })
+    mapped.sort(key=lambda value: (
+        value["caller_component_identity"], value["call_place"],
+        value["callee_component_identity"], value["argument_register"]))
+    return mapped
+
+
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
@@ -1854,6 +2148,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  pointer_symbol_ids: set[str],
                  pointer_function_names: set[str],
                  ptrtoint_function_names: set[str],
+                 nonnull_select_pointer_calls: Sequence[Mapping[str, Any]],
                  pointer_provenance: Mapping[str, Any], cpu: int,
                  percpu_delta: int, root: str) -> tuple[
                      bytes, dict[str, Any]]:
@@ -2339,6 +2634,80 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             }
             pointer_argument_bindings.append(binding)
             pointer_argument_bindings_by_callee[callee_id].append(binding)
+    mapped_nonnull_pointer_calls = bpf_nonnull_select_pointer_call_sites(
+        selected, direct_sites, preserved_places,
+        nonnull_select_pointer_calls)
+    pending_nonnull_pointer_calls = list(mapped_nonnull_pointer_calls)
+    while pending_nonnull_pointer_calls:
+        unresolved = []
+        progress = False
+        for relation in pending_nonnull_pointer_calls:
+            caller_id = relation["caller_component_identity"]
+            callee_id = relation["callee_component_identity"]
+            place = relation["call_place"]
+            source_register = relation["source_argument_register"]
+            register = relation["argument_register"]
+            source_bindings = [
+                binding for binding in
+                pointer_argument_bindings_by_callee[caller_id]
+                if binding["argument_register"] == source_register]
+            if len(source_bindings) > 1:
+                fail("LLVM non-null pointer source binding is ambiguous")
+            if not source_bindings:
+                unresolved.append(relation)
+                continue
+            destination_bindings = [
+                binding for binding in
+                pointer_argument_bindings_by_callee[callee_id]
+                if binding["argument_register"] == register]
+            if len(destination_bindings) > 1:
+                fail("LLVM non-null pointer destination binding is ambiguous")
+            if destination_bindings:
+                continue
+            original = bytes(code[place:place + 8])
+            opcode, registers, offset, _ = struct.unpack(
+                "<BBhi", original)
+            if (opcode != BPF_CALL or registers !=
+                    BPF_PSEUDO_CALL << 4 or offset):
+                fail("LLVM non-null pointer BPF call is not canonical")
+            caller = selected_by_id[caller_id]
+            output_place = (body_offsets[caller_id] + place -
+                            caller["arena_offset"])
+            source_binding = source_bindings[0]
+            binding = {
+                "identity": source_component.stable_id(
+                    "upstream-verifier-llvm-nonnull-select-pointer-argument-v1",
+                    relation["identity"], source_binding["identity"],
+                    caller_id, callee_id, place, source_register, register,
+                    original),
+                "caller_component_identity": caller_id,
+                "callee_component_identity": callee_id,
+                "call_instruction": output_place // 8,
+                "argument_register": register,
+                "source_argument_register": source_register,
+                "source_pointer_argument_binding_identity":
+                    source_binding["identity"],
+                "source_relation_identity": relation["identity"],
+                "source_function": relation["caller_function"],
+                "callee_function": relation["callee_function"],
+                "source_parameter_index":
+                    relation["source_parameter_index"],
+                "callee_parameter_index":
+                    relation["callee_parameter_index"],
+                "null_sentinel": relation["null_sentinel"],
+                "original_canonical_bpf_sha256":
+                    source_component.sha256_bytes(original),
+                "verifier_projection":
+                    "llvm-nonnull-select-retained-call-pointer-argument",
+                "publication_requires_identity_bound_native_argument": True,
+                "native_fallback": 0,
+            }
+            pointer_argument_bindings.append(binding)
+            pointer_argument_bindings_by_callee[callee_id].append(binding)
+            progress = True
+        if not progress:
+            break
+        pending_nonnull_pointer_calls = unresolved
     pointer_argument_lineage: dict[
         str, dict[int, Mapping[int, int]]] = collections.defaultdict(dict)
     for callee_id, bindings in pointer_argument_bindings_by_callee.items():
@@ -3055,8 +3424,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 }
                 break
             if candidate is None:
-                if not pointer_add_must.get(place, 0) & (1 << source):
-                    continue
                 if index + 1 >= owner["bytes"] // 8:
                     continue
                 next_opcode, next_registers, _, _ = struct.unpack_from(
@@ -4548,6 +4915,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (resolved_llvm_path, adapter_llvm_path))
     ptrtoint_function_names = llvm_ptrtoint_functions(
         (resolved_llvm_path, adapter_llvm_path))
+    nonnull_select_pointer_calls = llvm_nonnull_select_pointer_calls(
+        (resolved_llvm_path, adapter_llvm_path))
     pointer_provenance = load_pointer_provenance(
         pathlib.Path(args.pointer_provenance), resolved_llvm_path)
     pointer_symbol_ids = {
@@ -4610,6 +4979,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         bytes(runtime_image), runtime_virtual_base,
         pointer_symbol_ids, pointer_function_names,
         ptrtoint_function_names,
+        nonnull_select_pointer_calls,
         pointer_provenance,
         args.cpu, percpu["percpu_delta"], args.root)
     arena_sizes = [0] * MAX_ARENAS

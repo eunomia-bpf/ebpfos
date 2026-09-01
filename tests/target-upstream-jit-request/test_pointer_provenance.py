@@ -573,6 +573,82 @@ class PointerProvenanceTest(unittest.TestCase):
       request.bpf_must_pointer_registers_before(
           code, owners[0], set(), set(), 1 << 6)
 
+  def test_llvm_nonnull_select_pointer_calls(self) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+      llvm = Path(tmp) / "nonnull-select.ll"
+      llvm.write_text(
+          """define ptr @eq_caller(ptr %source, i64 %unused) {
+  %cmp = icmp eq ptr %source, null
+  %selected = select i1 %cmp, ptr inttoptr (i64 1030 to ptr), ptr %source
+  %result = call ptr @callee(ptr nonnull %selected)
+  ret ptr %result
+}
+define ptr @ne_caller(ptr %source) {
+  %cmp = icmp ne ptr %source, null
+  %selected = select i1 %cmp, ptr %source, ptr inttoptr (i64 -62 to ptr)
+  %result = call ptr @other(ptr noundef nonnull %selected)
+  ret ptr %result
+}
+define ptr @missing_nonnull(ptr %source) {
+  %cmp = icmp eq ptr %source, null
+  %selected = select i1 %cmp, ptr inttoptr (i64 1030 to ptr), ptr %source
+  %result = call ptr @callee(ptr %selected)
+  ret ptr %result
+}
+define ptr @multiple_uses(ptr %source, ptr %sink) {
+  %cmp = icmp eq ptr %source, null
+  %selected = select i1 %cmp, ptr inttoptr (i64 1030 to ptr), ptr %source
+  store ptr %selected, ptr %sink
+  %result = call ptr @callee(ptr nonnull %selected)
+  ret ptr %result
+}
+""",
+          encoding="utf-8")
+      relations = request.llvm_nonnull_select_pointer_calls((llvm,))
+
+    self.assertEqual(
+        [(value["caller_function"], value["callee_function"])
+         for value in relations],
+        [("eq_caller", "callee"), ("ne_caller", "other")])
+    eq_relation, ne_relation = relations
+    self.assertEqual(eq_relation["source_parameter_index"], 0)
+    self.assertEqual(eq_relation["callee_parameter_index"], 0)
+    self.assertEqual(eq_relation["comparison_predicate"], "eq-null")
+    self.assertEqual(eq_relation["null_sentinel"], 1030)
+    self.assertEqual(ne_relation["comparison_predicate"], "ne-null")
+    self.assertEqual(ne_relation["null_sentinel"], -62)
+    self.assertNotEqual(eq_relation["identity"], ne_relation["identity"])
+
+    owners = [
+        {"id": "caller", "aliases": ["eq_caller"]},
+        {"id": "callee", "aliases": ["callee"]},
+    ]
+    call_place = 24
+    direct_sites = {
+        "caller": {call_place: owners[1]},
+        "callee": {},
+    }
+    mapped = request.bpf_nonnull_select_pointer_call_sites(
+        owners, direct_sites, {call_place}, relations)
+    self.assertEqual(len(mapped), 1)
+    self.assertEqual(mapped[0]["caller_component_identity"], "caller")
+    self.assertEqual(mapped[0]["callee_component_identity"], "callee")
+    self.assertEqual(mapped[0]["source_argument_register"], 1)
+    self.assertEqual(mapped[0]["argument_register"], 1)
+    self.assertEqual(
+        request.bpf_nonnull_select_pointer_call_sites(
+            owners, direct_sites, set(), relations),
+        [])
+
+    repeated_sites = {
+        "caller": {call_place: owners[1], call_place + 8: owners[1]},
+        "callee": {},
+    }
+    with self.assertRaisesRegex(
+        request.RequestError, "does not bind one BPF call"):
+      request.bpf_nonnull_select_pointer_call_sites(
+          owners, repeated_sites, {call_place}, relations)
+
   def test_call_forest_preserves_inherited_stack_pointer_fills(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
                     offset: int = 0, immediate: int = 0) -> bytes:
