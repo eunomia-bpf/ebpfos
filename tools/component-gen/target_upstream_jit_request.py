@@ -377,6 +377,82 @@ def instruction_dominates_in_body(body: bytes, first: int,
     return True
 
 
+def register_survives_in_body(body: bytes, first: int, second: int,
+                              register: int, *,
+                              definition_at_first: bool = False) -> bool:
+    """Prove that one register value reaches an instruction on every path."""
+    if (not body or len(body) & 7 or
+            not isinstance(first, int) or isinstance(first, bool) or
+            not isinstance(second, int) or isinstance(second, bool) or
+            not isinstance(register, int) or isinstance(register, bool) or
+            not 0 <= register <= 10 or
+            not isinstance(definition_at_first, bool)):
+        fail("canonical BPF register-survival query is malformed")
+    count = len(body) // 8
+    instruction_starts = set()
+    index = 0
+    while index < count:
+        instruction_starts.add(index)
+        if body[index * 8] == BPF_LDDW:
+            if index + 1 >= count:
+                fail("canonical BPF register-survival LDDW is truncated")
+            index += 2
+        else:
+            index += 1
+    if (first not in instruction_starts or second not in instruction_starts or
+            first >= second):
+        fail("canonical BPF register-survival extent is malformed")
+
+    def successors(instruction: int) -> list[int]:
+        opcode, _, offset, _ = struct.unpack_from(
+            "<BBhi", body, instruction * 8)
+        if opcode == BPF_EXIT:
+            return []
+        if opcode == BPF_LDDW:
+            return [instruction + 2]
+        if opcode & 0x07 in (5, 6) and opcode not in (BPF_CALL, 0x8d):
+            result = [instruction + 1 + offset]
+            if opcode & 0xf0:
+                result.append(instruction + 1)
+            return result
+        return [instruction + 1]
+
+    pending = [(successor, False) for successor in successors(first)]
+    seen = set()
+    reached = False
+    while pending:
+        index, clobbered = pending.pop()
+        state = (index, clobbered)
+        if state in seen:
+            continue
+        seen.add(state)
+        if index == second:
+            if clobbered:
+                return False
+            reached = True
+            continue
+        if index == count:
+            continue
+        if index not in instruction_starts:
+            fail("canonical BPF register-survival edge is not an instruction")
+        opcode, registers, _, _ = struct.unpack_from(
+            "<BBhi", body, index * 8)
+        destination = registers & 15
+        source = registers >> 4
+        instruction_class = opcode & 0x07
+        writes_register = (
+            opcode in (BPF_CALL, 0x8d) and register <= 5 or
+            instruction_class in (0, 1, 4, 7) and
+            destination == register or
+            instruction_class == 3 and opcode & 0xe0 == 0xc0 and
+            (source == register or register == 0))
+        next_clobbered = (False if definition_at_first and index == first
+                          else clobbered or writes_register)
+        pending.extend((successor, next_clobbered)
+                       for successor in successors(index))
+    return reached
+
+
 def bpf_mutable_retry_countdown(
         body: bytes, backedge: int,
         maximum_retries: int) -> tuple[int, int, int] | None:
@@ -3297,18 +3373,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                      f"symbol={relocation.get('symbol')} "
                      f"provider={relocation.get('provider_id')} "
                      f"provenance={relocation.get('provenance')}")
-    def register_survives_in_body(body: bytes, first: int, second: int,
-                                  register: int) -> bool:
-        for index in range(first + 1, second):
-            opcode = body[index * 8]
-            destination = body[index * 8 + 1] & 15
-            instruction_class = opcode & 0x07
-            if (opcode in (BPF_CALL, 0x8d) and register <= 5) or \
-                    (instruction_class in (0, 1, 4, 7) and
-                     destination == register):
-                return False
-        return True
-
     def nearest_register_write_in_body(
             body: bytes, start: int, minimum: int,
             register: int) -> tuple[int, tuple[int, int, int, int]] | None:
@@ -3409,7 +3473,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         not instruction_dominates_in_body(
                             body, load_index, index) or
                         not register_survives_in_body(
-                            body, load_index, index, source)):
+                            body, load_index, index, source,
+                            definition_at_first=True)):
                     continue
                 candidate = {
                     "place": place,

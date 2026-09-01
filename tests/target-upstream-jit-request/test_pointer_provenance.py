@@ -573,6 +573,50 @@ class PointerProvenanceTest(unittest.TestCase):
       request.bpf_must_pointer_registers_before(
           code, owners[0], set(), set(), 1 << 6)
 
+  def test_register_survival_ignores_disjoint_block_clobbers(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    disjoint_clobber = b"".join((
+        instruction(request.BPF_LDX_DW, 6, 1),
+        instruction(request.BPF_JEQ_IMM, offset=2),
+        instruction(request.BPF_MOV64_IMM, 6),
+        instruction(request.BPF_EXIT),
+        instruction(request.BPF_MOV64_REG, 1, 6),
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertTrue(request.instruction_dominates_in_body(
+        disjoint_clobber, 0, 4))
+    self.assertTrue(request.register_survives_in_body(
+        disjoint_clobber, 0, 4, 6))
+
+    reaching_clobber = bytearray(disjoint_clobber)
+    reaching_clobber[3 * 8:4 * 8] = instruction(request.BPF_JA)
+    self.assertFalse(request.register_survives_in_body(
+        bytes(reaching_clobber), 0, 4, 6))
+
+    restarting_definition = bytearray(reaching_clobber)
+    restarting_definition[3 * 8:4 * 8] = instruction(
+        request.BPF_JA, offset=-4)
+    self.assertFalse(request.register_survives_in_body(
+        bytes(restarting_definition), 0, 4, 6))
+    self.assertTrue(request.register_survives_in_body(
+        bytes(restarting_definition), 0, 4, 6,
+        definition_at_first=True))
+
+    unreachable_consumer = b"".join((
+        instruction(request.BPF_LDX_DW, 6, 1),
+        instruction(request.BPF_EXIT),
+        instruction(request.BPF_MOV64_REG, 1, 6),
+    ))
+    self.assertFalse(request.register_survives_in_body(
+        unreachable_consumer, 0, 2, 6, definition_at_first=True))
+    with self.assertRaisesRegex(
+        request.RequestError, "register-survival extent is malformed"):
+      request.register_survives_in_body(disjoint_clobber, 4, 4, 6)
+
   def test_llvm_nonnull_select_pointer_calls(self) -> None:
     with tempfile.TemporaryDirectory() as tmp:
       llvm = Path(tmp) / "nonnull-select.ll"
