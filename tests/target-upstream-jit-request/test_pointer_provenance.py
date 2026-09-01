@@ -20,6 +20,34 @@ class PointerProvenanceTest(unittest.TestCase):
     self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 32)
     self.assertEqual(request.HEADER.size, 240)
 
+  def test_packed_call_depth_reserves_pointer_result_frame(self) -> None:
+    self.assertEqual(request.UPSTREAM_MAX_CALL_FRAMES, 8)
+    self.assertEqual(request.VERIFIER_POINTER_RESULT_CALL_FRAMES, 1)
+    self.assertEqual(request.MAX_COMPONENT_CALL_DEPTH, 6)
+
+    def call_chain(frames: int) -> tuple[bytes, list[int]]:
+      program = bytearray()
+      entries = []
+      for index in range(frames):
+        entries.append(len(program) // 8)
+        if index + 1 < frames:
+          program.extend(struct.pack(
+              "<BBhi", request.BPF_CALL,
+              request.BPF_PSEUDO_CALL << 4, 0, 1))
+        program.extend(struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
+      return bytes(program), entries
+
+    accepted, accepted_entries = call_chain(8)
+    self.assertEqual(
+        request.maximum_verifier_call_frames(
+            accepted, accepted_entries, set()),
+        request.UPSTREAM_MAX_CALL_FRAMES)
+    rejected, rejected_entries = call_chain(9)
+    self.assertEqual(
+        request.maximum_verifier_call_frames(
+            rejected, rejected_entries, set()),
+        request.UPSTREAM_MAX_CALL_FRAMES + 1)
+
   def test_python_cannot_insert_pointer_progress_guards(self) -> None:
     self.assertFalse(hasattr(request, "apply_pointer_progress_guards"))
 

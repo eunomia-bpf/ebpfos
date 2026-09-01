@@ -51,6 +51,10 @@ HEADER = struct.Struct("<8sIIIIQ8QIIII32I")
 MAX_ARENAS = 8
 MAX_KFUNC_RELOCATIONS = 32
 VERIFIER_IMMUTABLE_RESOURCE_BYTES = 4096
+UPSTREAM_MAX_CALL_FRAMES = 8
+VERIFIER_POINTER_RESULT_CALL_FRAMES = 1
+MAX_COMPONENT_CALL_DEPTH = (UPSTREAM_MAX_CALL_FRAMES - 1 -
+                            VERIFIER_POINTER_RESULT_CALL_FRAMES)
 
 
 class RequestError(ValueError):
@@ -123,6 +127,52 @@ def root_function(functions: Sequence[Mapping[str, Any]], root: str) -> Mapping[
     if len(matches) != 1:
         fail(f"upstream JIT root {root} is not one canonical function")
     return matches[0]
+
+
+def maximum_verifier_call_frames(program: bytes,
+                                 subprogram_entries: Sequence[int],
+                                 kfunc_instructions: set[int]) -> int:
+    if not program or len(program) & 7:
+        fail("upstream verifier call graph is not aligned canonical BPF")
+    instruction_count = len(program) // 8
+    entries = sorted(set(subprogram_entries))
+    if (not entries or entries[0] != 0 or
+            any(not isinstance(entry, int) or
+                not 0 <= entry < instruction_count for entry in entries)):
+        fail("upstream verifier subprogram entries are invalid")
+    entry_set = set(entries)
+    edges: dict[int, set[int]] = collections.defaultdict(set)
+    for instruction in range(instruction_count):
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", program, instruction * 8)
+        if (opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or
+                instruction in kfunc_instructions):
+            continue
+        target = instruction + 1 + immediate
+        if target not in entry_set:
+            fail("upstream verifier call target is not a subprogram entry")
+        owner_index = bisect.bisect_right(entries, instruction) - 1
+        if owner_index < 0:
+            fail("upstream verifier call lacks an owning subprogram")
+        edges[entries[owner_index]].add(target)
+
+    visiting: set[int] = set()
+    depths: dict[int, int] = {}
+
+    def depth(entry: int) -> int:
+        if entry in visiting:
+            fail("upstream verifier call graph is recursive")
+        if entry in depths:
+            return depths[entry]
+        visiting.add(entry)
+        value = 1
+        for target in edges[entry]:
+            value = max(value, 1 + depth(target))
+        visiting.remove(entry)
+        depths[entry] = value
+        return value
+
+    return max(depth(entry) for entry in entries)
 
 
 def llvm_pointer_globals(paths: Sequence[pathlib.Path]) -> set[str]:
@@ -1230,7 +1280,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     # Keep the verifier-visible call graph within upstream MAX_CALL_FRAMES.
     # Each component has at most one retained incoming edge; cycles, repeated
     # edges, and depth overflow become identity-bound native-link relocations.
-    max_component_depth = 7
+    # Reserve one verifier frame for the synthetic pointer-result subprogram.
+    # It is emitted after the canonical call forest and is therefore not a
+    # component edge, but it still consumes one upstream BPF call frame.
+    max_component_depth = MAX_COMPONENT_CALL_DEPTH
     depths = {entry["id"]: 0}
     preserved_places: set[int] = set()
     forest_roots: list[str] = []
@@ -3262,6 +3315,14 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
+    subprogram_entries = {offset // 8 for offset in entry_offsets.values()}
+    if pointer_result_entry is not None:
+        subprogram_entries.add(pointer_result_entry // 8)
+    verifier_call_frames = maximum_verifier_call_frames(
+        bytes(program), sorted(subprogram_entries),
+        {record["instruction"] for record in kfunc_calls})
+    if verifier_call_frames > UPSTREAM_MAX_CALL_FRAMES:
+        fail("upstream verifier call-frame limit is exceeded")
     metadata = {
         "root_component_identity": entry["id"],
         "root_symbol": root,
@@ -3272,6 +3333,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "upstream_call_forest_roots": forest_roots,
         "upstream_call_forest_root_count": len(forest_roots),
         "upstream_call_depth_max": max(depths.values()),
+        "upstream_call_frames_max": verifier_call_frames,
+        "upstream_call_frames_limit": UPSTREAM_MAX_CALL_FRAMES,
+        "upstream_pointer_result_call_frames_reserved":
+            VERIFIER_POINTER_RESULT_CALL_FRAMES,
         "component_call_relocations": sum(
             value.get("binding_kind") in {
                 "generated-component-call-relocation",
