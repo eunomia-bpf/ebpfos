@@ -48,6 +48,172 @@ class PointerProvenanceTest(unittest.TestCase):
             rejected, rejected_entries, set()),
         request.UPSTREAM_MAX_CALL_FRAMES + 1)
 
+  def test_noreturn_projection_uses_local_zero_result_stub(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    original = b"".join([
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, immediate=-1),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=7),
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, immediate=-1),
+        instruction(request.BPF_MOV64_IMM, 0, immediate=1),
+        instruction(request.BPF_EXIT),
+    ])
+    program = bytearray(original)
+    stub = request.append_verifier_noreturn_stub(program)
+    component_end = len(program)
+    for place in (0, 16):
+      displacement = request.bind_verifier_noreturn_stub(
+          program, place, stub, 0, component_end)
+      opcode, registers, offset, immediate = struct.unpack_from(
+          "<BBhi", program, place)
+      self.assertEqual((opcode, registers, immediate),
+                       (request.BPF_JA, 0, 0))
+      self.assertEqual(place // 8 + 1 + offset, stub // 8)
+      self.assertEqual(offset, displacement)
+    self.assertEqual(program[8:16], original[8:16])
+    self.assertEqual(program[24:40], original[24:40])
+    self.assertEqual(program[stub:], b"".join([
+        instruction(request.BPF_MOV64_IMM, 0),
+        instruction(request.BPF_EXIT),
+    ]))
+
+    with self.assertRaisesRegex(
+        request.RequestError, "escapes its component"):
+      request.bind_verifier_noreturn_stub(
+          bytearray(original + program[stub:]), 0, len(original),
+          0, len(original))
+
+    for malformed in (
+        instruction(request.BPF_CALL, immediate=-1),
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, offset=1, immediate=-1),
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, immediate=0),
+        instruction(request.BPF_EXIT),
+    ):
+      malformed_program = bytearray(original)
+      malformed_program[:8] = malformed
+      malformed_stub = request.append_verifier_noreturn_stub(
+          malformed_program)
+      with self.assertRaisesRegex(
+          request.RequestError, "source call is not canonical"):
+        request.bind_verifier_noreturn_stub(
+            malformed_program, 0, malformed_stub, 0,
+            len(malformed_program))
+
+    oversized = bytearray(((1 << 15) + 2) * 8)
+    oversized[:8] = instruction(
+        request.BPF_CALL, source=request.BPF_PSEUDO_CALL, immediate=-1)
+    oversized_stub = request.append_verifier_noreturn_stub(oversized)
+    with self.assertRaisesRegex(
+        request.RequestError, "exceeds BPF jump range"):
+      request.bind_verifier_noreturn_stub(
+          oversized, 0, oversized_stub, 0, len(oversized))
+
+  def test_retry_projection_requires_verified_scalar_koperation_result(
+      self) -> None:
+    descriptor = "sha256:test-descriptor"
+    provider = "sha256:test-provider"
+    binding = {
+        "binding_kind": "generated-compiler-call-relocation",
+        "provider_kind": "verified-koperation-leaf",
+        "provider_id": provider,
+        "descriptor_identities": [descriptor],
+        "relocation_id": "sha256:test-relocation",
+        "portal_identity": "sha256:test-portal",
+        "native_fallback": 0,
+    }
+    semantics = {
+        provider: {
+            "descriptor_identity": descriptor,
+            "abi": "direct",
+            "qualifiers": "sideeffect",
+            "signature": "i8(ptr,i64,ptr)",
+        },
+    }
+    self.assertEqual(
+        request.verified_koperation_retry_result(binding, semantics),
+        ("i8", 255, descriptor))
+
+    for update in (
+        {"binding_kind": "generated-component-call-relocation"},
+        {"provider_kind": "native-function"},
+        {"provider_id": []},
+        {"provider_id": ""},
+        {"relocation_id": ""},
+        {"portal_identity": ""},
+        {"descriptor_identities": [""]},
+        {"descriptor_identities": ["sha256:different"]},
+        {"descriptor_identities": [descriptor, "sha256:extra"]},
+        {"native_fallback": 1},
+    ):
+      rejected = dict(binding)
+      rejected.update(update)
+      self.assertIsNone(
+          request.verified_koperation_retry_result(rejected, semantics))
+    for update in (
+        {"abi": "sret"},
+        {"qualifiers": "readnone"},
+        {"signature": "i1(ptr,i64,ptr)"},
+        {"signature": "i16(ptr,i64,ptr)"},
+        {"signature": "i32(ptr,i64,ptr)"},
+        {"signature": "ptr(ptr,i64,ptr)"},
+    ):
+      rejected_semantics = {provider: dict(semantics[provider])}
+      rejected_semantics[provider].update(update)
+      self.assertIsNone(request.verified_koperation_retry_result(
+          binding, rejected_semantics))
+
+  def test_verified_koperation_retry_latch_is_exact(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    binding = {
+        "relocation_id": "sha256:test-relocation",
+        "portal_identity": "sha256:test-portal",
+        "provider_id": "sha256:test-provider",
+    }
+    retry = (binding, "i8", 255, "sha256:test-descriptor")
+    base = 100
+    body = b"".join((
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_AND64_IMM, immediate=255),
+        instruction(request.BPF_JNE_IMM, offset=-3),
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertEqual(
+        request.verified_koperation_result_retry_latch(
+            body, 2, base, {base: retry}),
+        retry)
+
+    malformed = (
+        instruction(request.BPF_CALL, immediate=6),
+        instruction(request.BPF_AND64_IMM, destination=1, immediate=255),
+        instruction(request.BPF_AND64_IMM, immediate=1),
+        instruction(request.BPF_JEQ_IMM, offset=-3),
+        instruction(request.BPF_JNE_IMM, destination=1, offset=-3),
+        instruction(request.BPF_JNE_IMM, offset=-3, immediate=1),
+        instruction(request.BPF_JNE_IMM, offset=1),
+        instruction(request.BPF_JNE_IMM, offset=-4),
+    )
+    replacements = (0, 8, 8, 16, 16, 16, 16, 16)
+    for replacement, offset in zip(malformed, replacements):
+      candidate = bytearray(body)
+      candidate[offset:offset + 8] = replacement
+      self.assertIsNone(
+          request.verified_koperation_result_retry_latch(
+              bytes(candidate), 2, base, {base: retry}))
+    self.assertIsNone(request.verified_koperation_result_retry_latch(
+        body, 2, base, {}))
+
   def test_pointer_use_tracks_exact_stack_spill_and_clobber(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
                     offset: int = 0, immediate: int = 0) -> bytes:

@@ -175,6 +175,89 @@ def maximum_verifier_call_frames(program: bytes,
     return max(depth(entry) for entry in entries)
 
 
+def append_verifier_noreturn_stub(program: bytearray) -> int:
+    if len(program) & 7:
+        fail("verifier noreturn stub is not instruction aligned")
+    place = len(program)
+    program.extend(struct.pack("<BBhi", BPF_MOV64_IMM, 0, 0, 0))
+    program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
+    return place
+
+
+def bind_verifier_noreturn_stub(program: bytearray, place: int, stub: int,
+                                component_start: int,
+                                component_end: int) -> int:
+    if (place & 7 or stub & 7 or component_start & 7 or component_end & 7 or
+            not 0 <= component_start <= place < stub or
+            stub + 16 > component_end or component_end > len(program) or
+            place + 8 > component_end):
+        fail("verifier noreturn stub escapes its component")
+    opcode, registers, offset, immediate = struct.unpack_from(
+        "<BBhi", program, place)
+    if (opcode != BPF_CALL or registers != BPF_PSEUDO_CALL << 4 or
+            offset != 0 or immediate != -1):
+        fail("verifier noreturn source call is not canonical")
+    displacement = (stub - place) // 8 - 1
+    if not 0 <= displacement < 1 << 15:
+        fail("verifier noreturn stub exceeds BPF jump range")
+    struct.pack_into("<BBhi", program, place, BPF_JA, 0, displacement, 0)
+    return displacement
+
+
+def verified_koperation_retry_result(
+        binding: Mapping[str, Any],
+        provider_semantics: Mapping[str, Mapping[str, Any]]) \
+        -> tuple[str, int, str] | None:
+    provider_id = binding.get("provider_id")
+    if (binding.get("binding_kind") !=
+            "generated-compiler-call-relocation" or
+            binding.get("provider_kind") != "verified-koperation-leaf" or
+            binding.get("native_fallback") != 0 or
+            not isinstance(binding.get("relocation_id"), str) or
+            not binding.get("relocation_id") or
+            not isinstance(binding.get("portal_identity"), str) or
+            not binding.get("portal_identity") or
+            not isinstance(provider_id, str) or not provider_id):
+        return None
+    semantics = provider_semantics.get(provider_id)
+    identities = binding.get("descriptor_identities", [])
+    if (not isinstance(semantics, Mapping) or
+            not isinstance(identities, list) or len(identities) != 1 or
+            not isinstance(identities[0], str) or not identities[0] or
+            semantics.get("descriptor_identity") != identities[0] or
+            semantics.get("abi") != "direct" or
+            semantics.get("qualifiers") != "sideeffect"):
+        return None
+    signature = semantics.get("signature")
+    if not isinstance(signature, str) or "(" not in signature:
+        return None
+    result = signature.split("(", 1)[0]
+    if result != "i8":
+        return None
+    return result, 0xff, identities[0]
+
+
+def verified_koperation_result_retry_latch(
+        body: bytes, backedge: int, instruction_base: int,
+        scalar_retry_calls: Mapping[
+            int, tuple[Mapping[str, Any], str, int, str]]) \
+        -> tuple[Mapping[str, Any], str, int, str] | None:
+    if len(body) & 7 or not 2 <= backedge < len(body) // 8:
+        return None
+    call = struct.unpack_from("<BBhi", body, (backedge - 2) * 8)
+    mask = struct.unpack_from("<BBhi", body, (backedge - 1) * 8)
+    branch = struct.unpack_from("<BBhi", body, backedge * 8)
+    binding = scalar_retry_calls.get(instruction_base + backedge - 2)
+    if (binding is None or
+            call != (BPF_CALL, 0, 0, BPF_FUNC_KTIME_GET_NS) or
+            mask != (BPF_AND64_IMM, 0, 0, binding[2]) or
+            branch[0] != BPF_JNE_IMM or branch[1] != 0 or
+            branch[2] >= 0 or branch[3] != 0 or
+            not 0 <= backedge + 1 + branch[2] < backedge):
+        return None
+    return binding
+
+
 def bpf_register_result_is_dereferenced(
         code: bytes, selected_by_id: Mapping[str, Mapping[str, Any]],
         direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
@@ -1334,6 +1417,76 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             return None
         return semantics
 
+    def cfg_reachable_with_terminations(
+            owner: Mapping[str, Any], terminations: set[int]) -> bool:
+        start = owner["arena_offset"]
+        body = bytearray(code[start:start + owner["bytes"]])
+        if body[-8] not in (BPF_EXIT, BPF_JA, 0x06):
+            body.extend(bytes([BPF_EXIT]) + bytes(7))
+        count = len(body) // 8
+        instruction_starts = set()
+        index = 0
+        while index < count:
+            instruction_starts.add(index)
+            if body[index * 8] == BPF_LDDW:
+                if index + 1 >= count:
+                    fail("canonical BPF LDDW escapes its component")
+                index += 2
+            else:
+                index += 1
+        reachable = set()
+        pending = [0]
+        while pending:
+            index = pending.pop()
+            if index in reachable or index == count:
+                continue
+            if index not in instruction_starts:
+                fail("canonical BPF control flow targets a non-instruction")
+            reachable.add(index)
+            place = (start + index * 8
+                     if index * 8 < owner["bytes"] else -1)
+            opcode = body[index * 8]
+            successors: list[int] = []
+            if place in terminations or opcode == BPF_EXIT:
+                pass
+            elif opcode == BPF_LDDW:
+                successors.append(index + 2)
+            elif opcode in (BPF_CALL, 0x8d):
+                successors.append(index + 1)
+            elif opcode & 0x07 in (0x05, 0x06):
+                offset = struct.unpack_from("<h", body, index * 8 + 2)[0]
+                target = index + 1 + offset
+                successors.append(target)
+                if opcode & 0xf0:
+                    successors.append(index + 1)
+            else:
+                successors.append(index + 1)
+            for successor in successors:
+                if not 0 <= successor <= count:
+                    fail("canonical BPF control flow escapes its component")
+                if successor not in reachable:
+                    pending.append(successor)
+        return reachable == instruction_starts
+
+    termination_candidates: dict[str, list[int]] = \
+        collections.defaultdict(list)
+    for owner in selected:
+        for relocation in owner_relocations[owner["id"]]:
+            portal = portal_by_relocation.get(relocation.get("id"))
+            if (relocation.get("relocation") == "R_BPF_64_32" and
+                    portal is not None and
+                    nonreturning_koperation(portal) is not None):
+                termination_candidates[owner["id"]].append(
+                    relocation["target_arena_offset"])
+    verifier_termination_places: set[int] = set()
+    for owner in selected:
+        accepted: set[int] = set()
+        for place in sorted(termination_candidates[owner["id"]]):
+            candidate = accepted | {place}
+            if cfg_reachable_with_terminations(owner, candidate):
+                accepted = candidate
+        verifier_termination_places.update(accepted)
+
     def koperation_result_can_be_pointer(portal: Mapping[str, Any]) -> bool:
         if portal.get("provider_kind") != "verified-koperation-leaf":
             return True
@@ -1408,6 +1561,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     body_offsets: dict[str, int] = {}
     entry_offsets: dict[str, int] = {}
     packed_sizes: dict[str, int] = {}
+    noreturn_termination_stubs: dict[str, dict[str, Any]] = {}
     verifier_terminations = 0
     program = bytearray(prologue_bytes)
     for value in selected:
@@ -1421,6 +1575,27 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         last_opcode = program[-8]
         if last_opcode not in (BPF_EXIT, BPF_JA, 0x06):
             program.extend(bytes([BPF_EXIT]) + bytes(7))
+            verifier_terminations += 1
+        accepted_terminations = sorted(
+            place for place in termination_candidates[value["id"]]
+            if place in verifier_termination_places)
+        if accepted_terminations:
+            stub = append_verifier_noreturn_stub(program)
+            stub_bytes = bytes(program[stub:stub + 16])
+            noreturn_termination_stubs[value["id"]] = {
+                "identity": source_component.stable_id(
+                    "upstream-verifier-noreturn-zero-result-stub-v1",
+                    value["id"], *accepted_terminations, stub_bytes.hex()),
+                "component_identity": value["id"],
+                "instruction": stub // 8,
+                "source_call_instructions": [
+                    place // 8 for place in accepted_terminations],
+                "verifier_result_register": 0,
+                "verifier_result_value": 0,
+                "verifier_instructions": 2,
+                "publication_requires_hash_bound_noreturn_restoration": True,
+                "native_fallback": 0,
+            }
             verifier_terminations += 1
         for identity in value["identities"]:
             packed_sizes[identity] = len(program) - body_offsets[identity]
@@ -1722,74 +1897,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                                value.get("name", ""), value["id"]))
         return resolved, position - resolved["section_offset"]
 
-    def cfg_reachable_with_terminations(
-            owner: Mapping[str, Any], terminations: set[int]) -> bool:
-        start = owner["arena_offset"]
-        output_start = body_offsets[owner["id"]]
-        body = program[output_start:output_start + packed_sizes[owner["id"]]]
-        count = len(body) // 8
-        instruction_starts = set()
-        index = 0
-        while index < count:
-            instruction_starts.add(index)
-            if body[index * 8] == BPF_LDDW:
-                if index + 1 >= count:
-                    fail("canonical BPF LDDW escapes its component")
-                index += 2
-            else:
-                index += 1
-        reachable = set()
-        pending = [0]
-        while pending:
-            index = pending.pop()
-            if index in reachable or index == count:
-                continue
-            if index not in instruction_starts:
-                fail("canonical BPF control flow targets a non-instruction")
-            reachable.add(index)
-            place = (start + index * 8
-                     if index * 8 < owner["bytes"] else -1)
-            opcode = body[index * 8]
-            successors: list[int] = []
-            if place in terminations or opcode == BPF_EXIT:
-                pass
-            elif opcode == BPF_LDDW:
-                successors.append(index + 2)
-            elif opcode in (BPF_CALL, 0x8d):
-                successors.append(index + 1)
-            elif opcode & 0x07 in (0x05, 0x06):
-                offset = struct.unpack_from("<h", body, index * 8 + 2)[0]
-                target = index + 1 + offset
-                successors.append(target)
-                if opcode & 0xf0:
-                    successors.append(index + 1)
-            else:
-                successors.append(index + 1)
-            for successor in successors:
-                if not 0 <= successor <= count:
-                    fail("canonical BPF control flow escapes its component")
-                if successor not in reachable:
-                    pending.append(successor)
-        return reachable == instruction_starts
-
-    termination_candidates: dict[str, list[int]] = collections.defaultdict(list)
-    for owner in selected:
-        for relocation in owner_relocations[owner["id"]]:
-            portal = portal_by_relocation.get(relocation.get("id"))
-            if (relocation.get("relocation") == "R_BPF_64_32" and
-                    portal is not None and
-                    nonreturning_koperation(portal) is not None):
-                termination_candidates[owner["id"]].append(
-                    relocation["target_arena_offset"])
-    verifier_termination_places: set[int] = set()
-    for owner in selected:
-        accepted: set[int] = set()
-        for place in sorted(termination_candidates[owner["id"]]):
-            candidate = accepted | {place}
-            if cfg_reachable_with_terminations(owner, candidate):
-                accepted = candidate
-        verifier_termination_places.update(accepted)
-
     addresses = []
     bounded_immutable_resources = []
     percpu_specializations = []
@@ -1982,14 +2089,26 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         binding["publication_requires_hash_bound_native_emit"] = \
                             True
                 else:
-                    program[output_place:output_place + 8] = \
-                        bytes([BPF_EXIT]) + bytes(7)
+                    stub = noreturn_termination_stubs.get(owner["id"])
+                    if stub is None:
+                        fail("verifier noreturn termination lacks a local stub")
+                    displacement = bind_verifier_noreturn_stub(
+                        program, output_place, stub["instruction"] * 8,
+                        output_start,
+                        output_start + packed_sizes[owner["id"]])
                     binding["binding_kind"] = \
                         "generated-noreturn-koperation-termination"
-                    binding["verifier_placeholder"] = "BPF_EXIT"
+                    binding["verifier_placeholder"] = \
+                        "BPF_JA-to-local-zero-result-exit"
+                    binding["verifier_placeholder_identity"] = stub["identity"]
+                    binding["verifier_termination_stub_instruction"] = \
+                        stub["instruction"]
+                    binding["verifier_termination_jump_displacement"] = \
+                        displacement
                     binding["native_emit_template"] = termination["template"]
                     binding["publication_requires_hash_bound_native_emit"] = True
-                    verifier_terminations += 1
+                    binding["publication_requires_stub_unreachable_after_emit"] = \
+                        True
                 calls.append(binding)
             elif kind == "R_BPF_64_64":
                 if output_place + 16 > len(program) or program[output_place] != BPF_LDDW:
@@ -2574,6 +2693,17 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "native_fallback": 0,
             })
 
+    scalar_retry_calls: dict[
+        int, tuple[Mapping[str, Any], str, int, str]] = {}
+    for binding in calls:
+        result = verified_koperation_retry_result(binding, provider_semantics)
+        if result is None:
+            continue
+        instruction = binding.get("instruction")
+        if not isinstance(instruction, int) or instruction in scalar_retry_calls:
+            fail("verified KOperation retry result binding is ambiguous")
+        scalar_retry_calls[instruction] = (binding, *result)
+
     conditional_retry_specializations = []
     def cfg_reachable_without_conditional_backedges(
             body: bytes, suppressed: set[int]) -> bool:
@@ -2636,7 +2766,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             copied_state_reload = False
             normalized_state_reload = False
             interleaved_state_reload = False
-            if (previous[0] in (BPF_LDX_W, BPF_LDX_DW) and
+            call_result_retry = verified_koperation_result_retry_latch(
+                body, backedge, output_start // 8, scalar_retry_calls)
+            if call_result_retry is not None:
+                state_reload = backedge - 2
+            elif (previous[0] in (BPF_LDX_W, BPF_LDX_DW) and
                     previous[1] & 15 == condition):
                 state_reload = backedge - 1
             elif (backedge >= 2 and previous[0] == BPF_AND64_IMM and
@@ -2735,14 +2869,17 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             if interleaved_state_reload and companion is not None:
                 continue
+            if call_result_retry is not None and companion is not None:
+                continue
             candidates.append((backedge, condition, companion, offset,
                                state_reload, copied_state_reload,
                                register_condition, normalized_state_reload,
-                               interleaved_state_reload))
+                               interleaved_state_reload, call_result_retry))
         accepted: set[int] = set()
         for (backedge, condition, companion, inner_offset, state_reload,
              copied_state_reload, register_condition,
-             normalized_state_reload, interleaved_state_reload) in candidates:
+             normalized_state_reload, interleaved_state_reload,
+             call_result_retry) in candidates:
             if companion is not None and not copied_state_reload:
                 frame_counter = (state_reload == backedge - 1 and
                                  body[state_reload * 8 + 1] >> 4 == 10)
@@ -2851,10 +2988,27 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 BPF_MOV64_REG, condition | condition << 4,
                 0, 0, 0, 0, 0, 0])
             program[place:place + size] = specialized
-            conditional_retry_specializations.append({
-                "identity": source_component.stable_id(
+            if call_result_retry is not None:
+                binding, result_abi, result_mask, descriptor_identity = \
+                    call_result_retry
+                sequence_start = output_start + state_reload * 8
+                original_sequence = bytes(
+                    body[state_reload * 8:(backedge + 1) * 8])
+                specialized_sequence = bytes(
+                    program[sequence_start:place + size])
+                identity = source_component.stable_id(
+                    "upstream-verifier-koperation-result-retry-loop-v1",
+                    owner["id"], backedge, state_reload,
+                    binding["relocation_id"], binding["portal_identity"],
+                    binding["provider_id"], descriptor_identity,
+                    result_abi, result_mask, original_sequence,
+                    specialized_sequence)
+            else:
+                identity = source_component.stable_id(
                     "upstream-verifier-conditional-retry-loop-v1",
-                    owner["id"], backedge, original, specialized),
+                    owner["id"], backedge, original, specialized)
+            conditional_retry_specializations.append({
+                "identity": identity,
                 "component_identity": owner["id"],
                 "instruction": place // 8,
                 "companion_backedge_instruction": (
@@ -2866,11 +3020,29 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 **({"condition_source_register":
                     body[backedge * 8 + 1] >> 4}
                    if register_condition else {}),
+                **({
+                    "condition_call_instruction":
+                        output_start // 8 + state_reload,
+                    "condition_mask_instruction":
+                        output_start // 8 + backedge - 1,
+                    "condition_portal_identity": binding["portal_identity"],
+                    "condition_provider_id": binding["provider_id"],
+                    "condition_relocation_id": binding["relocation_id"],
+                    "condition_descriptor_identity": descriptor_identity,
+                    "condition_result_abi": result_abi,
+                    "condition_result_mask": result_mask,
+                    "verifier_condition_sequence_before_sha256":
+                        source_component.sha256_bytes(original_sequence),
+                    "verifier_condition_sequence_after_sha256":
+                        source_component.sha256_bytes(specialized_sequence),
+                } if call_result_retry is not None else {}),
                 "original_canonical_bpf_sha256":
                     source_component.sha256_bytes(original),
                 "verifier_specialized_bpf_sha256":
                     source_component.sha256_bytes(specialized),
                 "verifier_projection": (
+                    "single-verified-koperation-result-retry"
+                    if call_result_retry is not None else
                     "single-register-conditional-retry"
                     if register_condition else
                     "single-normalized-conditional-retry"
@@ -3446,6 +3618,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "packed_instructions": packed_sizes[value["id"]] // 8,
         } for value in selected],
         "verifier_termination_instructions": verifier_terminations,
+        "verifier_noreturn_termination_stubs": sorted(
+            noreturn_termination_stubs.values(),
+            key=lambda value: value["instruction"]),
         "verifier_pointer_result_placeholder": ({
             "identity": pointer_result_identity,
             "entry_instruction": pointer_result_entry // 8,
