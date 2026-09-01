@@ -617,6 +617,70 @@ class PointerProvenanceTest(unittest.TestCase):
         request.RequestError, "register-survival extent is malformed"):
       request.register_survives_in_body(disjoint_clobber, 4, 4, 6)
 
+  def test_llvm_pointer_integer_relations_bind_masks_tags_and_sentinels(
+      self) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+      llvm = Path(tmp) / "tagged-pointer.ll"
+      llvm.write_text("""\
+define ptr @tagged_pointer(ptr %value, i1 %condition) {
+  %raw = ptrtoint ptr %value to i64
+  %low = and i64 %raw, 3
+  %tagged = or i64 %raw, 2
+  %pointer = inttoptr i64 %tagged to ptr
+  %selected = select i1 %condition, ptr %pointer, ptr inttoptr (i64 1030 to ptr)
+  ret ptr %selected
+}
+""", encoding="utf-8")
+      relations = request.llvm_pointer_integer_relations((llvm,))
+
+    self.assertEqual(
+        [(value["relation_kind"], value["constant"])
+         for value in relations], [
+             ("llvm-pointer-low-mask", 3),
+             ("llvm-immediate-pointer-tag", 2),
+             ("llvm-pointer-phi-sentinel", 1030),
+         ])
+    self.assertTrue(all(value["function"] == "tagged_pointer"
+                        for value in relations))
+    self.assertEqual(len({value["identity"] for value in relations}), 3)
+    self.assertTrue(all(value["fail_closed_on_ambiguity"] is True
+                        for value in relations))
+
+  def test_tagged_pointer_lineage_joins_pointer_and_sentinel_paths(
+      self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    body = b"".join((
+        instruction(request.BPF_LDX_DW, 6, 1),
+        instruction(request.BPF_JEQ_IMM, offset=1),
+        instruction(request.BPF_JA, offset=1),
+        instruction(request.BPF_MOV64_IMM, 6, immediate=1030),
+        instruction(request.BPF_MOV64_REG, 2, 6),
+        instruction(request.BPF_AND64_IMM, 2, immediate=3),
+        instruction(request.BPF_OR64_IMM, 6, immediate=2),
+        instruction(request.BPF_EXIT),
+    ))
+    lineage = request.bpf_tagged_pointer_lineage_before(
+        body, {0: ["typed-load"]}, {}, {3: ["llvm-sentinel"]},
+        {6: ["llvm-tag"]})
+    self.assertEqual(
+        lineage[4][6], frozenset(("typed-load", "llvm-sentinel")))
+    self.assertEqual(lineage[5][2], lineage[4][6])
+    self.assertEqual(
+        lineage[7][6],
+        frozenset(("typed-load", "llvm-sentinel", "llvm-tag")))
+
+    unbound = request.bpf_tagged_pointer_lineage_before(
+        body, {0: ["typed-load"]}, {}, {}, {})
+    self.assertEqual(unbound[4][6], frozenset())
+    with self.assertRaisesRegex(
+        request.RequestError, "merge lacks an authenticated pointer"):
+      request.bpf_tagged_pointer_lineage_before(
+          body, {}, {}, {3: ["llvm-sentinel"]}, {6: ["llvm-tag"]})
+
   def test_llvm_nonnull_select_pointer_calls(self) -> None:
     with tempfile.TemporaryDirectory() as tmp:
       llvm = Path(tmp) / "nonnull-select.ll"

@@ -34,6 +34,7 @@ BPF_LDX_DW = 0x79
 BPF_LSH64_IMM = 0x67
 BPF_RSH64_IMM = 0x77
 BPF_MUL64_REG = 0x2f
+BPF_OR64_IMM = 0x47
 BPF_OR64_REG = 0x4f
 BPF_MOV64_IMM = 0xb7
 BPF_MOV64_REG = 0xbf
@@ -451,6 +452,129 @@ def register_survives_in_body(body: bytes, first: int, second: int,
         pending.extend((successor, next_clobbered)
                        for successor in successors(index))
     return reached
+
+
+def bpf_tagged_pointer_lineage_before(
+        body: bytes,
+        pointer_definitions: Mapping[int, Sequence[str]],
+        pointer_result_definitions: Mapping[int, Sequence[str]],
+        sentinel_definitions: Mapping[int, Sequence[str]],
+        tag_definitions: Mapping[int, Sequence[str]],
+        initial_definitions: Mapping[int, Sequence[str]] | None = None) \
+        -> dict[int, tuple[frozenset[str], ...]]:
+    """Prove a pointer/sentinel/tag lineage on every path to each instruction."""
+    if not body or len(body) & 7:
+        fail("canonical BPF tagged-pointer body is malformed")
+    count = len(body) // 8
+    instruction_starts = set()
+    index = 0
+    while index < count:
+        instruction_starts.add(index)
+        if body[index * 8] == BPF_LDDW:
+            if index + 1 >= count:
+                fail("canonical BPF tagged-pointer LDDW is truncated")
+            index += 2
+        else:
+            index += 1
+
+    def checked_definitions(
+            name: str, values: Mapping[int, Sequence[str]], *,
+            registers: bool = False) -> dict[int, frozenset[str]]:
+        result = {}
+        for place, identities in values.items():
+            valid_place = 0 <= place <= 10 if registers else \
+                place in instruction_starts
+            if (not isinstance(place, int) or isinstance(place, bool) or
+                    not valid_place or not isinstance(identities, Sequence) or
+                    isinstance(identities, (str, bytes)) or not identities or
+                    any(not isinstance(identity, str) or not identity
+                        for identity in identities)):
+                fail(f"canonical BPF tagged-pointer {name} is malformed")
+            result[place] = frozenset(identities)
+        return result
+
+    pointer_sources = checked_definitions(
+        "pointer definition", pointer_definitions)
+    pointer_results = checked_definitions(
+        "pointer-result definition", pointer_result_definitions)
+    sentinels = checked_definitions(
+        "sentinel definition", sentinel_definitions)
+    tags = checked_definitions("tag definition", tag_definitions)
+    initial = checked_definitions(
+        "entry definition", initial_definitions or {}, registers=True)
+
+    def successors(instruction: int) -> list[int]:
+        opcode, _, offset, _ = struct.unpack_from(
+            "<BBhi", body, instruction * 8)
+        if opcode == BPF_EXIT:
+            return []
+        if opcode == BPF_LDDW:
+            return [instruction + 2]
+        if opcode & 0x07 in (5, 6) and opcode not in (BPF_CALL, 0x8d):
+            result = [instruction + 1 + offset]
+            if opcode & 0xf0:
+                result.append(instruction + 1)
+            return result
+        return [instruction + 1]
+
+    empty = frozenset()
+    entry = [empty] * 11
+    for register, identities in initial.items():
+        entry[register] = identities
+    before = {0: tuple(entry)}
+    pending = collections.deque([0])
+
+    def merge(successor: int, state: tuple[frozenset[str], ...]) -> None:
+        if successor == count:
+            return
+        if successor not in instruction_starts:
+            fail("canonical BPF tagged-pointer edge is not an instruction")
+        previous = before.get(successor)
+        if previous is None:
+            joined = state
+        else:
+            joined = tuple(
+                left | right if left and right else empty
+                for left, right in zip(previous, state))
+        if joined != previous:
+            before[successor] = joined
+            pending.append(successor)
+
+    while pending:
+        index = pending.popleft()
+        state = list(before[index])
+        opcode, registers, _, _ = struct.unpack_from(
+            "<BBhi", body, index * 8)
+        destination = registers & 15
+        source = registers >> 4
+        instruction_class = opcode & 0x07
+        if index in pointer_sources:
+            state[destination] = pointer_sources[index]
+        elif index in sentinels:
+            if opcode != BPF_MOV64_IMM:
+                fail("tagged-pointer sentinel is not an immediate definition")
+            state[destination] = sentinels[index]
+        elif opcode == BPF_MOV64_REG:
+            state[destination] = state[source]
+        elif index in tags:
+            if opcode != BPF_OR64_IMM or not state[destination]:
+                fail("tagged-pointer merge lacks an authenticated pointer")
+            state[destination] = state[destination] | tags[index]
+        elif opcode in (BPF_CALL, 0x8d):
+            for register in range(6):
+                state[register] = empty
+            if index in pointer_results:
+                state[0] = pointer_results[index]
+        elif opcode == BPF_LDDW:
+            state[destination] = empty
+        elif instruction_class in (0, 1, 4, 7):
+            state[destination] = empty
+        elif instruction_class == 3 and opcode & 0xe0 == 0xc0:
+            state[source] = empty
+            state[0] = empty
+        for successor in successors(index):
+            merge(successor, tuple(state))
+    return before
 
 
 def bpf_mutable_retry_countdown(
@@ -1082,6 +1206,169 @@ def llvm_ptrtoint_functions(paths: Sequence[pathlib.Path]) -> set[str]:
                 if current is not None and line.startswith("}"):
                     current = None
     return names
+
+
+def llvm_pointer_integer_relations(
+        paths: Sequence[pathlib.Path]) -> list[dict[str, Any]]:
+    """Authenticate pointer masks, immediate tags, and phi sentinels."""
+    local = r"%[-A-Za-z$._0-9]+"
+    function_name = r"[A-Za-z$._][A-Za-z0-9$._-]*"
+    definition = re.compile(
+        rf"^define\s+[^@\n]*@(?P<name>{function_name})\(")
+    assignment = re.compile(rf"^\s*(?P<result>{local})\s*=\s*(?P<body>.+)$")
+    ptrtoint = re.compile(
+        rf"^ptrtoint\s+ptr\s+(?P<pointer>{local})\s+to\s+"
+        rf"i(?P<bits>[0-9]+)(?:\s|,|$)")
+    integer_operation = re.compile(
+        rf"^(?P<operation>and|or)(?:\s+disjoint)?\s+"
+        rf"i(?P<bits>[0-9]+)\s+(?P<left>{local}|-?[0-9]+),\s+"
+        rf"(?P<right>{local}|-?[0-9]+)(?:\s|,|$)")
+    inttoptr = re.compile(
+        rf"^inttoptr\s+i(?P<bits>[0-9]+)\s+(?P<value>{local})\s+"
+        rf"to\s+ptr(?:\s|,|$)")
+    constant_pointer = re.compile(
+        r"inttoptr\s*\(i(?P<bits>[0-9]+)\s+(?P<value>-?[0-9]+)\s+"
+        r"to\s+ptr\)")
+    value_name = re.compile(local)
+    relations: list[dict[str, Any]] = []
+
+    def analyze(name: str, body: list[str], source_identity: str) -> None:
+        definitions: dict[str, dict[str, Any]] = {}
+        uses: collections.Counter[str] = collections.Counter()
+        for ordinal, line in enumerate(body, 1):
+            match = assignment.match(line)
+            result = match.group("result") if match else None
+            for value in value_name.findall(line):
+                if value != result:
+                    uses[value] += 1
+            if match:
+                definitions[result] = {
+                    "ordinal": ordinal,
+                    "instruction": line.strip(),
+                    "body": match.group("body"),
+                }
+
+        pointer_integers: dict[str, dict[str, Any]] = {}
+        integer_tags: dict[str, dict[str, Any]] = {}
+        for value, record in definitions.items():
+            match = ptrtoint.match(record["body"])
+            if match:
+                pointer_integers[value] = {
+                    **record,
+                    "pointer_value": match.group("pointer"),
+                    "bits": int(match.group("bits")),
+                }
+                continue
+            match = integer_operation.match(record["body"])
+            if match is None:
+                continue
+            left = match.group("left")
+            right = match.group("right")
+            pointer_value = left if left in pointer_integers else right
+            constant_value = right if pointer_value == left else left
+            source = pointer_integers.get(pointer_value)
+            if source is None or not re.fullmatch(r"-?[0-9]+", constant_value):
+                continue
+            constant = int(constant_value)
+            if (constant <= 0 or int(match.group("bits")) != source["bits"] or
+                    match.group("operation") not in {"and", "or"}):
+                continue
+            relation = {
+                "function": name,
+                "source_artifact_sha256": source_identity,
+                "relation_kind": ("llvm-pointer-low-mask" if
+                    match.group("operation") == "and" else
+                    "llvm-immediate-pointer-tag"),
+                "pointer_value": source["pointer_value"],
+                "pointer_integer_value": pointer_value,
+                "integer_result_value": value,
+                "bits": source["bits"],
+                "constant": constant,
+                "pointer_source_ordinal": source["ordinal"],
+                "integer_source_ordinal": record["ordinal"],
+                "pointer_instruction": source["instruction"],
+                "integer_instruction": record["instruction"],
+                "fail_closed_on_ambiguity": True,
+            }
+            if match.group("operation") == "and":
+                relation["identity"] = source_component.stable_id(
+                    "llvm-pointer-low-mask-v1", source_identity, name,
+                    source["ordinal"], record["ordinal"], constant,
+                    source["instruction"], record["instruction"])
+                relations.append(relation)
+            else:
+                integer_tags[value] = relation
+
+        for value, record in definitions.items():
+            match = inttoptr.match(record["body"])
+            if match is None:
+                continue
+            tag = integer_tags.get(match.group("value"))
+            if (tag is None or int(match.group("bits")) != tag["bits"] or
+                    uses[match.group("value")] != 1):
+                continue
+            tag = {**tag,
+                   "pointer_result_value": value,
+                   "pointer_result_ordinal": record["ordinal"],
+                   "pointer_result_instruction": record["instruction"]}
+            tag["identity"] = source_component.stable_id(
+                "llvm-immediate-pointer-tag-v1", source_identity, name,
+                tag["pointer_source_ordinal"],
+                tag["integer_source_ordinal"], record["ordinal"],
+                tag["constant"], tag["pointer_instruction"],
+                tag["integer_instruction"], record["instruction"])
+            relations.append(tag)
+
+        for ordinal, line in enumerate(body, 1):
+            stripped = line.strip()
+            if " = phi ptr " not in stripped and " = select " not in stripped:
+                continue
+            for occurrence, match in enumerate(
+                    constant_pointer.finditer(line), 1):
+                relation = {
+                    "function": name,
+                    "source_artifact_sha256": source_identity,
+                    "relation_kind": "llvm-pointer-phi-sentinel",
+                    "bits": int(match.group("bits")),
+                    "constant": int(match.group("value")),
+                    "source_ordinal": ordinal,
+                    "source_occurrence": occurrence,
+                    "source_instruction": stripped,
+                    "fail_closed_on_ambiguity": True,
+                }
+                relation["identity"] = source_component.stable_id(
+                    "llvm-pointer-phi-sentinel-v1", source_identity,
+                    name, ordinal, occurrence,
+                    relation["bits"], relation["constant"], stripped)
+                relations.append(relation)
+
+    for path in paths:
+        source_identity = source_component.sha256_file(path)
+        current_name = None
+        body: list[str] = []
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                match = definition.match(line)
+                if match:
+                    if current_name is not None:
+                        fail("LLVM pointer-integer definition is nested")
+                    current_name = match.group("name")
+                    body = []
+                elif current_name is not None and line.startswith("}"):
+                    analyze(current_name, body, source_identity)
+                    current_name = None
+                    body = []
+                elif current_name is not None:
+                    body.append(line)
+        if current_name is not None:
+            fail("LLVM pointer-integer definition is unterminated")
+    relations.sort(key=lambda value: (
+        value["function"], value.get("integer_source_ordinal",
+                                      value.get("source_ordinal", 0)),
+        value["relation_kind"], value["identity"]))
+    if len(relations) != len({value["identity"] for value in relations}):
+        fail("LLVM pointer-integer relation is ambiguous")
+    return relations
 
 
 def _llvm_parameter_list(definition: str, opening: int) -> list[str] | None:
@@ -2224,6 +2511,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  pointer_symbol_ids: set[str],
                  pointer_function_names: set[str],
                  ptrtoint_function_names: set[str],
+                 pointer_integer_relations: Sequence[Mapping[str, Any]],
                  nonnull_select_pointer_calls: Sequence[Mapping[str, Any]],
                  pointer_provenance: Mapping[str, Any], cpu: int,
                  percpu_delta: int, root: str) -> tuple[
@@ -3442,6 +3730,156 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             pending.extend(successors)
         return False
 
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in selected:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    pointer_integer_relations_by_owner: dict[
+        str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for relation in pointer_integer_relations:
+        kind = relation.get("relation_kind")
+        function = relation.get("function")
+        identity = relation.get("identity")
+        source_identity = relation.get("source_artifact_sha256")
+        bits = relation.get("bits")
+        constant = relation.get("constant")
+        if (kind not in {"llvm-pointer-low-mask",
+                         "llvm-immediate-pointer-tag",
+                         "llvm-pointer-phi-sentinel"} or
+                not isinstance(function, str) or not function or
+                not isinstance(identity, str) or not identity or
+                not isinstance(source_identity, str) or
+                not source_identity.startswith("sha256:") or
+                not isinstance(bits, int) or isinstance(bits, bool) or
+                bits <= 0 or
+                not isinstance(constant, int) or
+                isinstance(constant, bool) or
+                relation.get("fail_closed_on_ambiguity") is not True):
+            fail("LLVM pointer-integer relation is malformed")
+        owners = list(owners_by_alias.get(function, {}).values())
+        if not owners:
+            continue
+        if len(owners) != 1:
+            fail("LLVM pointer-integer relation owner is ambiguous")
+        pointer_integer_relations_by_owner[owners[0]["id"]].append(
+            relation)
+
+    tagged_pointer_lineage_by_owner: dict[
+        str, dict[int, tuple[frozenset[str], ...]]] = {}
+    pointer_low_masks_by_owner: dict[
+        str, dict[int, list[Mapping[str, Any]]]] = {}
+    pointer_immediate_tag_candidates = []
+    pointer_result_seed_places = (
+        component_pointer_result_places | pointer_result_portal_places |
+        strict_pointer_koperation_places)
+    for owner in selected:
+        relations = pointer_integer_relations_by_owner.get(owner["id"], [])
+        if not relations:
+            continue
+        start = owner["arena_offset"]
+        body = code[start:start + owner["bytes"]]
+        low_masks: dict[int, list[Mapping[str, Any]]] = \
+            collections.defaultdict(list)
+        sentinels: dict[int, list[Mapping[str, Any]]] = \
+            collections.defaultdict(list)
+        immediate_tags: dict[int, list[Mapping[str, Any]]] = \
+            collections.defaultdict(list)
+        for relation in relations:
+            constant = relation["constant"]
+            if relation["bits"] != 64 or not -(1 << 31) <= constant < 1 << 31:
+                continue
+            if relation["relation_kind"] == "llvm-pointer-low-mask" and \
+                    constant > 0:
+                low_masks[constant].append(relation)
+            elif relation["relation_kind"] == \
+                    "llvm-pointer-phi-sentinel":
+                sentinels[constant].append(relation)
+            elif relation["relation_kind"] == \
+                    "llvm-immediate-pointer-tag" and constant > 0:
+                immediate_tags[constant].append(relation)
+        if not low_masks and not immediate_tags:
+            continue
+
+        pointer_definitions: dict[int, list[str]] = {}
+        for candidate in pointer_load_candidates:
+            if candidate["owner_component_identity"] != owner["id"]:
+                continue
+            index = (candidate["place"] - start) // 8
+            if index in pointer_definitions:
+                fail("tagged-pointer load definition is duplicated")
+            pointer_definitions[index] = [source_component.stable_id(
+                "upstream-verifier-typed-pointer-load-v1", owner["id"],
+                candidate["place"], candidate["original_instruction"])]
+
+        pointer_result_definitions: dict[int, list[str]] = {}
+        for place in sorted(pointer_result_seed_places):
+            if not start <= place < start + owner["bytes"]:
+                continue
+            index = (place - start) // 8
+            if body[index * 8] not in (BPF_CALL, 0x8d):
+                fail("tagged-pointer result definition is not a call")
+            pointer_result_definitions[index] = [source_component.stable_id(
+                "upstream-verifier-tagged-pointer-call-result-v1",
+                owner["id"], place, bytes(body[index * 8:index * 8 + 8]))]
+
+        initial_definitions: dict[int, list[str]] = {}
+        for binding in pointer_argument_bindings_by_callee[owner["id"]]:
+            register = binding["argument_register"]
+            initial_definitions.setdefault(register, []).append(
+                binding["identity"])
+
+        sentinel_definitions: dict[int, list[str]] = {}
+        for index in range(owner["bytes"] // 8):
+            opcode, _, offset, immediate = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            matches = sentinels.get(immediate, [])
+            if opcode == BPF_MOV64_IMM and not offset and matches:
+                sentinel_definitions[index] = sorted(
+                    relation["identity"] for relation in matches)
+
+        tag_definitions: dict[int, list[str]] = {}
+        while True:
+            lineage = bpf_tagged_pointer_lineage_before(
+                body, pointer_definitions, pointer_result_definitions,
+                sentinel_definitions, tag_definitions,
+                initial_definitions)
+            added = False
+            for index in range(owner["bytes"] // 8):
+                opcode, registers, offset, immediate = struct.unpack_from(
+                    "<BBhi", body, index * 8)
+                matches = immediate_tags.get(immediate, [])
+                before = lineage.get(index)
+                destination = registers & 15
+                if (index in tag_definitions or opcode != BPF_OR64_IMM or
+                        offset or not matches or before is None or
+                        not before[destination]):
+                    continue
+                tag_definitions[index] = sorted(
+                    relation["identity"] for relation in matches)
+                added = True
+            if not added:
+                break
+        tagged_pointer_lineage_by_owner[owner["id"]] = lineage
+        pointer_low_masks_by_owner[owner["id"]] = low_masks
+        for index, relation_identities in tag_definitions.items():
+            opcode, registers, _, immediate = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            if opcode != BPF_OR64_IMM:
+                fail("authenticated immediate pointer tag changed")
+            destination = registers & 15
+            pointer_immediate_tag_candidates.append({
+                "place": start + index * 8,
+                "owner_component_identity": owner["id"],
+                "destination_register": destination,
+                "tag": immediate,
+                "source_relation_identities": relation_identities,
+                "source_pointer_lineage_identities":
+                    sorted(lineage[index][destination]),
+                "original_instruction": bytes(body[index * 8:
+                                                   index * 8 + 8]),
+            })
+
     pointer_copy_scalarization_candidates = []
     pointer_alignment_mask_candidates = []
     pointer_tag_mask_candidates = []
@@ -3491,13 +3929,42 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             if candidate is None:
                 if index + 1 >= owner["bytes"] // 8:
                     continue
-                next_opcode, next_registers, _, _ = struct.unpack_from(
+                next_opcode, next_registers, next_offset, next_immediate = \
+                    struct.unpack_from(
                     "<BBhi", body, (index + 1) * 8)
                 if (next_opcode & 0x07 not in (4, 7) or
                         next_opcode & 0xf0 not in {
                             0x20, 0x30, 0x40, 0x50, 0x60,
                             0x70, 0x80, 0x90, 0xa0, 0xc0, 0xd0} or
                         next_registers & 15 != destination):
+                    continue
+                tagged_lineage = tagged_pointer_lineage_by_owner.get(
+                    owner["id"], {}).get(index)
+                low_mask_relations = pointer_low_masks_by_owner.get(
+                    owner["id"], {}).get(next_immediate, [])
+                if (next_opcode == BPF_AND64_IMM and not next_offset and
+                        tagged_lineage is not None and
+                        tagged_lineage[source] and low_mask_relations):
+                    candidate = {
+                        "place": place,
+                        "owner_component_identity": owner["id"],
+                        "source_pointer_load_place": None,
+                        "source_pointer_register": source,
+                        "source_pointer_provenance":
+                            "llvm-authenticated-tagged-pointer",
+                        "source_pointer_argument_binding_identities": [],
+                        "source_pointer_lineage_identities":
+                            sorted(tagged_lineage[source]),
+                        "source_relation_identities": sorted(
+                            relation["identity"]
+                            for relation in low_mask_relations),
+                        "pointer_mask": next_immediate,
+                        "destination_register": destination,
+                        "original_instruction": bytes(body[index * 8:
+                                                           index * 8 + 8]),
+                    }
+                if candidate is not None:
+                    pointer_copy_scalarization_candidates.append(candidate)
                     continue
                 binding_identities = []
                 source_pointer_entry_mask = 0
@@ -4661,6 +5128,24 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     source_pointer_load_place -
                     owner["arena_offset"]) // 8,
             }
+        elif candidate["source_pointer_provenance"] == \
+                "llvm-authenticated-tagged-pointer":
+            lineage_identities = candidate[
+                "source_pointer_lineage_identities"]
+            relation_identities = candidate["source_relation_identities"]
+            identity = source_component.stable_id(
+                "upstream-verifier-tagged-pointer-scalarization-v1",
+                owner["id"], candidate["place"], original,
+                candidate["source_pointer_register"],
+                candidate["pointer_mask"], *lineage_identities,
+                *relation_identities, specialized)
+            source_metadata = {
+                "source_pointer_register":
+                    candidate["source_pointer_register"],
+                "source_pointer_lineage_identities": lineage_identities,
+                "source_relation_identities": relation_identities,
+                "pointer_mask": candidate["pointer_mask"],
+            }
         else:
             binding_identities = candidate[
                 "source_pointer_argument_binding_identities"]
@@ -4760,6 +5245,41 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         })
 
     pointer_tag_merges = []
+    for candidate in pointer_immediate_tag_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        output_place = (body_offsets[owner["id"]] + candidate["place"] -
+                        owner["arena_offset"])
+        original = candidate["original_instruction"]
+        if program[output_place:output_place + 8] != original:
+            fail("immediate pointer tag changed before verifier projection")
+        destination = candidate["destination_register"]
+        specialized = bytes([BPF_MOV64_REG,
+                             destination | destination << 4,
+                             0, 0, 0, 0, 0, 0])
+        program[output_place:output_place + 8] = specialized
+        lineage_identities = candidate[
+            "source_pointer_lineage_identities"]
+        relation_identities = candidate["source_relation_identities"]
+        pointer_tag_merges.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-immediate-pointer-tag-v1",
+                owner["id"], candidate["place"], original,
+                candidate["tag"], *lineage_identities,
+                *relation_identities, specialized),
+            "component_identity": owner["id"],
+            "instruction": output_place // 8,
+            "tag": candidate["tag"],
+            "source_pointer_lineage_identities": lineage_identities,
+            "source_relation_identities": relation_identities,
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "verifier_projection": "authenticated-immediate-pointer-tag",
+            "publication_requires_identity_bound_native_pointer_tag_merge":
+                True,
+            "native_fallback": 0,
+        })
     for candidate in pointer_tag_merge_candidates:
         owner = selected_by_id[candidate["owner_component_identity"]]
         output_place = (body_offsets[owner["id"]] + candidate["place"] -
@@ -4980,6 +5500,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (resolved_llvm_path, adapter_llvm_path))
     ptrtoint_function_names = llvm_ptrtoint_functions(
         (resolved_llvm_path, adapter_llvm_path))
+    pointer_integer_relations = llvm_pointer_integer_relations(
+        (resolved_llvm_path, adapter_llvm_path))
     nonnull_select_pointer_calls = llvm_nonnull_select_pointer_calls(
         (resolved_llvm_path, adapter_llvm_path))
     pointer_provenance = load_pointer_provenance(
@@ -5044,6 +5566,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         bytes(runtime_image), runtime_virtual_base,
         pointer_symbol_ids, pointer_function_names,
         ptrtoint_function_names,
+        pointer_integer_relations,
         nonnull_select_pointer_calls,
         pointer_provenance,
         args.cpu, percpu["percpu_delta"], args.root)
