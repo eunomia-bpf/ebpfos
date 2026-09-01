@@ -470,7 +470,8 @@ def bpf_mutable_retry_countdown(
 def bpf_must_pointer_registers_before(
         code: bytes, owner: Mapping[str, Any],
         pointer_result_call_places: set[int],
-        pointer_address_places: set[int] | None = None) -> dict[int, int]:
+        pointer_address_places: set[int] | None = None,
+        initial_pointer_registers: int = 0) -> dict[int, int]:
     """Return authenticated pointer-result registers at each reachable place.
 
     The lattice is deliberately a must property: joins retain a register only
@@ -483,6 +484,10 @@ def bpf_must_pointer_registers_before(
     if (not isinstance(start, int) or not isinstance(size, int) or
             start < 0 or size <= 0 or size & 7 or start + size > len(code)):
         fail("canonical BPF pointer provenance extent is malformed")
+    if (not isinstance(initial_pointer_registers, int) or
+            isinstance(initial_pointer_registers, bool) or
+            initial_pointer_registers & ~0x3e):
+        fail("canonical BPF pointer argument provenance is malformed")
     body = code[start:start + size]
     address_places = pointer_address_places or set()
     count = len(body) // 8
@@ -497,7 +502,7 @@ def bpf_must_pointer_registers_before(
         else:
             index += 1
 
-    before: dict[int, int] = {0: 0}
+    before: dict[int, int] = {0: initial_pointer_registers}
     pending = collections.deque([0])
 
     def merge(successor: int, pointers: int) -> None:
@@ -564,6 +569,74 @@ def bpf_must_pointer_registers_before(
 
     return {start + index * 8: pointers
             for index, pointers in before.items()}
+
+
+def bpf_call_forest_must_pointer_registers(
+        code: bytes, owners: Sequence[Mapping[str, Any]],
+        direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
+        retained_call_places: set[int], forest_roots: set[str],
+        pointer_result_call_places: set[int],
+        pointer_address_places: set[int]) -> tuple[
+            dict[int, int], dict[str, int],
+            list[tuple[str, str, int, int]]]:
+    """Propagate must-pointer arguments through the retained call forest.
+
+    The packed verifier graph deliberately retains at most one incoming edge
+    for each non-root component.  Authenticate each callee argument only when
+    the caller's must-pointer state proves it at that exact retained call.
+    Roots begin with no pointer arguments because the synthetic registration
+    prologue does not authenticate any component ABI parameters.
+    """
+    owners_by_id: dict[str, Mapping[str, Any]] = {}
+    for owner in owners:
+        identity = owner.get("id")
+        if not isinstance(identity, str) or not identity or \
+                identity in owners_by_id:
+            fail("canonical BPF call forest component identity is malformed")
+        owners_by_id[identity] = owner
+    if (not forest_roots or
+            any(not isinstance(identity, str) or
+                identity not in owners_by_id for identity in forest_roots)):
+        fail("canonical BPF call forest roots are malformed")
+
+    entry_pointers = {identity: 0 for identity in forest_roots}
+    before: dict[int, int] = {}
+    pointer_edges: list[tuple[str, str, int, int]] = []
+    pending = collections.deque(sorted(forest_roots))
+    processed: set[str] = set()
+    while pending:
+        owner_id = pending.popleft()
+        if owner_id in processed:
+            fail("canonical BPF call forest component is processed twice")
+        processed.add(owner_id)
+        owner = owners_by_id[owner_id]
+        states = bpf_must_pointer_registers_before(
+            code, owner, pointer_result_call_places,
+            pointer_address_places, entry_pointers[owner_id])
+        overlap = set(before) & set(states)
+        if overlap:
+            fail("canonical BPF call forest component extents overlap")
+        before.update(states)
+        for place, provider in sorted(direct_sites.get(owner_id, {}).items()):
+            if place not in retained_call_places:
+                continue
+            provider_id = provider.get("id")
+            if provider_id not in owners_by_id:
+                fail("retained canonical BPF call leaves the selected forest")
+            if provider_id in entry_pointers:
+                fail("retained canonical BPF component has multiple incoming edges")
+            arguments = states.get(place)
+            if arguments is None:
+                fail("retained canonical BPF call is unreachable")
+            arguments &= 0x3e
+            entry_pointers[provider_id] = arguments
+            pointer_edges.append((owner_id, provider_id, place, arguments))
+            pending.append(provider_id)
+    if processed != set(owners_by_id):
+        fail("canonical BPF component is absent from the retained call forest")
+    if set(retained_call_places) != {place for _, _, place, _ in pointer_edges}:
+        fail("retained canonical BPF call is absent from pointer provenance")
+    return before, entry_pointers, pointer_edges
 
 
 def bpf_register_result_is_dereferenced(
@@ -2071,13 +2144,52 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     linker.get("kind") != "successor-computed-constant"):
                 verified_pointer_address_places.add(
                     relocation["target_arena_offset"])
-    pointer_add_must: dict[int, int] = {}
     authenticated_pointer_calls = (
         component_pointer_result_places | strict_pointer_koperation_places)
-    for owner in selected:
-        pointer_add_must.update(bpf_must_pointer_registers_before(
-            code, owner, authenticated_pointer_calls,
-            verified_pointer_address_places))
+    pointer_add_must, _pointer_entry_must, pointer_call_edges = \
+        bpf_call_forest_must_pointer_registers(
+            code, selected, direct_sites, preserved_places,
+            {entry["id"], *forest_roots}, authenticated_pointer_calls,
+            verified_pointer_address_places)
+    pointer_argument_bindings = []
+    pointer_argument_bindings_by_callee: dict[
+        str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for caller_id, callee_id, place, arguments in pointer_call_edges:
+        caller = selected_by_id[caller_id]
+        output_place = (body_offsets[caller_id] + place -
+                        caller["arena_offset"])
+        original = bytes(code[place:place + 8])
+        for register in range(1, 6):
+            if not arguments & (1 << register):
+                continue
+            binding = {
+                "identity": source_component.stable_id(
+                    "upstream-verifier-pointer-argument-binding-v1",
+                    caller_id, callee_id, place, register, original),
+                "caller_component_identity": caller_id,
+                "callee_component_identity": callee_id,
+                "call_instruction": output_place // 8,
+                "argument_register": register,
+                "original_canonical_bpf_sha256":
+                    source_component.sha256_bytes(original),
+                "verifier_projection":
+                    "retained-call-forest-must-pointer-argument",
+                "publication_requires_identity_bound_native_argument": True,
+                "native_fallback": 0,
+            }
+            pointer_argument_bindings.append(binding)
+            pointer_argument_bindings_by_callee[callee_id].append(binding)
+    pointer_argument_lineage: dict[
+        str, dict[int, Mapping[int, int]]] = collections.defaultdict(dict)
+    for callee_id, bindings in pointer_argument_bindings_by_callee.items():
+        callee = selected_by_id[callee_id]
+        for binding in bindings:
+            register = binding["argument_register"]
+            if register in pointer_argument_lineage[callee_id]:
+                fail("retained pointer argument register is duplicated")
+            pointer_argument_lineage[callee_id][register] = \
+                bpf_must_pointer_registers_before(
+                    code, callee, set(), set(), 1 << register)
 
     def koperation_integer_result_builds_pointer(
             owner: Mapping[str, Any], place: int,
@@ -2759,6 +2871,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     owner, place, destination) or
                     not pointer_copy_is_integerized(body, index, destination)):
                 continue
+            candidate = None
             for load in reversed(loads_by_owner[owner["id"]]):
                 load_index = (load["place"] - start) // 8
                 if (load_index >= index or
@@ -2768,15 +2881,58 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         not register_survives_in_body(
                             body, load_index, index, source)):
                     continue
-                pointer_copy_scalarization_candidates.append({
+                candidate = {
                     "place": place,
                     "owner_component_identity": owner["id"],
                     "source_pointer_load_place": load["place"],
+                    "source_pointer_register": source,
+                    "source_pointer_provenance": "typed-pointer-load",
+                    "source_pointer_argument_binding_identities": [],
                     "destination_register": destination,
                     "original_instruction": bytes(body[index * 8:
                                                        index * 8 + 8]),
-                })
+                }
                 break
+            if candidate is None:
+                if not pointer_add_must.get(place, 0) & (1 << source):
+                    continue
+                if index + 1 >= owner["bytes"] // 8:
+                    continue
+                next_opcode, next_registers, _, _ = struct.unpack_from(
+                    "<BBhi", body, (index + 1) * 8)
+                if (next_opcode & 0x07 not in (4, 7) or
+                        next_opcode & 0xf0 not in {
+                            0x20, 0x30, 0x40, 0x50, 0x60,
+                            0x70, 0x80, 0x90, 0xa0, 0xc0, 0xd0} or
+                        next_registers & 15 != destination):
+                    continue
+                binding_identities = []
+                source_pointer_entry_mask = 0
+                for binding in pointer_argument_bindings_by_callee[
+                        owner["id"]]:
+                    register = binding["argument_register"]
+                    lineage = pointer_argument_lineage[owner["id"]][register]
+                    if lineage.get(place, 0) & (1 << source):
+                        binding_identities.append(binding["identity"])
+                        source_pointer_entry_mask |= 1 << register
+                if not binding_identities:
+                    continue
+                candidate = {
+                    "place": place,
+                    "owner_component_identity": owner["id"],
+                    "source_pointer_load_place": None,
+                    "source_pointer_register": source,
+                    "source_pointer_provenance":
+                        "retained-call-forest-must-pointer",
+                    "source_pointer_entry_mask":
+                        source_pointer_entry_mask,
+                    "source_pointer_argument_binding_identities":
+                        sorted(binding_identities),
+                    "destination_register": destination,
+                    "original_instruction": bytes(body[index * 8:
+                                                       index * 8 + 8]),
+                }
+            pointer_copy_scalarization_candidates.append(candidate)
         for index in range(1, owner["bytes"] // 8):
             place = start + index * 8
             opcode, registers, offset, immediate = struct.unpack_from(
@@ -3900,17 +4056,42 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         specialized = bytes([BPF_MOV64_IMM, destination, 0, 0,
                              0, 0, 0, 0])
         program[output_place:output_place + 8] = specialized
-        pointer_copy_scalarizations.append({
-            "identity": source_component.stable_id(
+        source_pointer_load_place = candidate["source_pointer_load_place"]
+        if source_pointer_load_place is not None:
+            identity = source_component.stable_id(
                 "upstream-verifier-pointer-copy-scalarization-v1",
                 owner["id"], candidate["place"], original,
-                candidate["source_pointer_load_place"], specialized),
+                source_pointer_load_place, specialized)
+            source_metadata = {
+                "source_pointer_load_instruction": (
+                    body_offsets[owner["id"]] +
+                    source_pointer_load_place -
+                    owner["arena_offset"]) // 8,
+            }
+        else:
+            binding_identities = candidate[
+                "source_pointer_argument_binding_identities"]
+            identity = source_component.stable_id(
+                "upstream-verifier-pointer-argument-scalarization-v1",
+                owner["id"], candidate["place"], original,
+                candidate["source_pointer_register"],
+                candidate["source_pointer_entry_mask"],
+                *binding_identities, specialized)
+            source_metadata = {
+                "source_pointer_register":
+                    candidate["source_pointer_register"],
+                "source_pointer_entry_mask":
+                    candidate["source_pointer_entry_mask"],
+                "source_pointer_argument_binding_identities":
+                    binding_identities,
+            }
+        pointer_copy_scalarizations.append({
+            "identity": identity,
             "component_identity": owner["id"],
             "instruction": output_place // 8,
-            "source_pointer_load_instruction": (
-                body_offsets[owner["id"]] +
-                candidate["source_pointer_load_place"] -
-                owner["arena_offset"]) // 8,
+            "source_pointer_provenance":
+                candidate["source_pointer_provenance"],
+            **source_metadata,
             "original_canonical_bpf_sha256":
                 source_component.sha256_bytes(original),
             "verifier_specialized_bpf_sha256":
@@ -4087,6 +4268,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_nested_retry_specializations":
             nested_retry_specializations,
         "verifier_pointer_scalarizations": pointer_scalarizations,
+        "verifier_pointer_argument_bindings": pointer_argument_bindings,
         "verifier_pointer_copy_scalarizations":
             pointer_copy_scalarizations,
         "verifier_pointer_alignment_masks": pointer_alignment_masks,

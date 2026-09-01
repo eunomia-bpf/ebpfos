@@ -520,6 +520,59 @@ class PointerProvenanceTest(unittest.TestCase):
     self.assertFalse(classified(address_body, set()))
     self.assertTrue(classified(address_body, set(), {2 * 8}))
 
+  def test_call_forest_propagates_exact_must_pointer_arguments(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    caller = b"".join((
+        instruction(request.BPF_LDDW, 6),
+        instruction(0),
+        instruction(request.BPF_MOV64_REG, 3, 6),
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, immediate=1),
+        instruction(request.BPF_EXIT),
+    ))
+    callee = b"".join((
+        instruction(request.BPF_MOV64_REG, 8, 3),
+        instruction(request.BPF_MOV64_REG, 1, 8),
+        instruction(request.BPF_AND64_IMM, 1, immediate=3),
+        instruction(request.BPF_EXIT),
+    ))
+    code = caller + callee
+    owners = [
+        {"id": "caller", "arena_offset": 0, "bytes": len(caller)},
+        {"id": "callee", "arena_offset": len(caller),
+         "bytes": len(callee)},
+    ]
+    call_place = 3 * 8
+    direct_sites = {
+        "caller": {call_place: owners[1]},
+        "callee": {},
+    }
+    before, entries, edges = \
+        request.bpf_call_forest_must_pointer_registers(
+            code, owners, direct_sites, {call_place}, {"caller"}, set(), {0})
+    self.assertEqual(entries, {"caller": 0, "callee": 1 << 3})
+    self.assertEqual(edges, [("caller", "callee", call_place, 1 << 3)])
+    self.assertEqual(before[len(caller)], 1 << 3)
+    self.assertTrue(before[len(caller) + 8] & (1 << 8))
+
+    clobbered = bytearray(code)
+    clobbered[2 * 8:3 * 8] = instruction(request.BPF_MOV64_IMM, 3)
+    clobbered_before, clobbered_entries, _ = \
+        request.bpf_call_forest_must_pointer_registers(
+            bytes(clobbered), owners, direct_sites, {call_place},
+            {"caller"}, set(), {0})
+    self.assertEqual(clobbered_entries["callee"], 0)
+    self.assertFalse(clobbered_before[len(caller) + 8] & (1 << 8))
+
+    with self.assertRaisesRegex(
+        request.RequestError, "pointer argument provenance is malformed"):
+      request.bpf_must_pointer_registers_before(
+          code, owners[0], set(), set(), 1 << 6)
+
   def test_python_cannot_insert_pointer_progress_guards(self) -> None:
     self.assertFalse(hasattr(request, "apply_pointer_progress_guards"))
 
