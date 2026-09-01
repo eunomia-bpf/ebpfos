@@ -685,6 +685,22 @@ struct StackLocalCopy {
     unsigned call_instruction_ordinal = 0;
 };
 
+struct ExactAlignedCopy {
+    LLVMValueRef caller = nullptr;
+    LLVMValueRef callee = nullptr;
+    LLVMValueRef call = nullptr;
+    LLVMValueRef destination = nullptr;
+    LLVMValueRef source = nullptr;
+    uint64_t copy_length = 0;
+    uint64_t destination_dereferenceable_bytes = 0;
+    uint64_t source_dereferenceable_bytes = 0;
+    unsigned destination_alignment = 0;
+    unsigned source_alignment = 0;
+    unsigned load_count = 0;
+    unsigned store_count = 0;
+    unsigned call_instruction_ordinal = 0;
+};
+
 struct BoundedScalarAddressOffset {
   LLVMValueRef caller = nullptr;
   LLVMValueRef length_callee = nullptr;
@@ -767,6 +783,8 @@ static constexpr uint64_t maximum_stack_local_fill_span = 512;
 static constexpr unsigned stack_local_fill_store_width = 8;
 static constexpr uint64_t maximum_stack_local_copy_span = 512;
 static constexpr unsigned stack_local_copy_word_width = 8;
+static constexpr uint64_t maximum_exact_aligned_copy_span = 512;
+static constexpr unsigned exact_aligned_copy_word_width = 8;
 
 uint32_t unique_btf_id(const std::string &dump, const std::string &kind,
                        const std::string &type_name);
@@ -1929,6 +1947,18 @@ unsigned callsite_argument_alignment(LLVMValueRef call,
   return static_cast<unsigned>(alignment);
 }
 
+uint64_t callsite_argument_dereferenceable_bytes(
+    LLVMValueRef call, unsigned argument_index) {
+  static constexpr char dereferenceable_name[] = "dereferenceable";
+  const unsigned dereferenceable_kind = LLVMGetEnumAttributeKindForName(
+      dereferenceable_name, sizeof(dereferenceable_name) - 1);
+  if (!dereferenceable_kind)
+    return 0;
+  LLVMAttributeRef attribute = LLVMGetCallSiteEnumAttribute(
+      call, argument_index + 1, dereferenceable_kind);
+  return attribute ? LLVMGetEnumAttributeValue(attribute) : 0;
+}
+
 bool analyze_exact_stack_local_copy(LLVMModuleRef module,
                                     LLVMValueRef caller,
                                     LLVMValueRef call,
@@ -2049,6 +2079,123 @@ std::vector<StackLocalCopy> lower_exact_stack_local_copies(
           "ebpfos.stack.copy.destination");
       LLVMValueRef store = LLVMBuildStore(builder, load, destination_address);
       LLVMSetAlignment(store, stack_local_copy_word_width);
+      LLVMSetVolatile(store, 1);
+    }
+    LLVMInstructionEraseFromParent(relation.call);
+  }
+  LLVMDisposeBuilder(builder);
+  return relations;
+}
+
+bool analyze_exact_aligned_copy(LLVMValueRef caller, LLVMValueRef call,
+                                ExactAlignedCopy &relation) {
+  static constexpr char memcpy_name[] =
+      "__ebpfos_component_llvm_memcpy_p0_p0_i64";
+  LLVMValueRef callee = LLVMGetCalledValue(call);
+  if (!callee || !LLVMIsAFunction(callee) || name(callee) != memcpy_name ||
+      !canonical_component_memcpy_signature(callee, call))
+    return false;
+  LLVMValueRef destination = LLVMGetArgOperand(call, 0);
+  LLVMValueRef source = LLVMGetArgOperand(call, 1);
+  LLVMValueRef length = LLVMGetArgOperand(call, 2);
+  LLVMValueRef is_volatile = LLVMGetArgOperand(call, 3);
+  if (!LLVMIsAConstantInt(length) || !LLVMIsAConstantInt(is_volatile) ||
+      LLVMGetTypeKind(LLVMTypeOf(destination)) != 12 ||
+      LLVMGetTypeKind(LLVMTypeOf(source)) != 12 ||
+      LLVMGetTypeKind(LLVMTypeOf(length)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(length)) != 64 ||
+      LLVMGetTypeKind(LLVMTypeOf(is_volatile)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(is_volatile)) != 1 ||
+      LLVMConstIntGetZExtValue(is_volatile) != 0)
+    return false;
+  const uint64_t copy_length = LLVMConstIntGetZExtValue(length);
+  if (!copy_length || copy_length > maximum_exact_aligned_copy_span ||
+      copy_length % exact_aligned_copy_word_width)
+    return false;
+  const unsigned destination_alignment =
+      callsite_argument_alignment(call, 0);
+  const unsigned source_alignment = callsite_argument_alignment(call, 1);
+  const uint64_t destination_dereferenceable_bytes =
+      callsite_argument_dereferenceable_bytes(call, 0);
+  const uint64_t source_dereferenceable_bytes =
+      callsite_argument_dereferenceable_bytes(call, 1);
+  if (destination_alignment < exact_aligned_copy_word_width ||
+      source_alignment < exact_aligned_copy_word_width ||
+      destination_dereferenceable_bytes < copy_length ||
+      source_dereferenceable_bytes < copy_length)
+    return false;
+  relation.caller = caller;
+  relation.callee = callee;
+  relation.call = call;
+  relation.destination = destination;
+  relation.source = source;
+  relation.copy_length = copy_length;
+  relation.destination_alignment = destination_alignment;
+  relation.destination_dereferenceable_bytes =
+      destination_dereferenceable_bytes;
+  relation.source_alignment = source_alignment;
+  relation.source_dereferenceable_bytes = source_dereferenceable_bytes;
+  relation.load_count =
+      static_cast<unsigned>(copy_length / exact_aligned_copy_word_width);
+  relation.store_count = relation.load_count;
+  relation.call_instruction_ordinal = instruction_ordinal(caller, call);
+  return relation.call_instruction_ordinal > 0 && relation.load_count > 0;
+}
+
+std::vector<ExactAlignedCopy> lower_exact_aligned_copies(
+    LLVMContextRef context, LLVMModuleRef module) {
+  std::vector<ExactAlignedCopy> relations;
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+          continue;
+        ExactAlignedCopy relation;
+        if (analyze_exact_aligned_copy(caller, call, relation))
+          relations.push_back(std::move(relation));
+      }
+    }
+  }
+  if (relations.empty())
+    fail("eBPFOS exact aligned copy is absent");
+  std::sort(relations.begin(), relations.end(),
+            [](const ExactAlignedCopy &left,
+               const ExactAlignedCopy &right) {
+              if (name(left.caller) != name(right.caller))
+                return name(left.caller) < name(right.caller);
+              if (left.call_instruction_ordinal !=
+                  right.call_instruction_ordinal)
+                return left.call_instruction_ordinal <
+                       right.call_instruction_ordinal;
+              return name(left.callee) < name(right.callee);
+            });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].call == relations[index].call)
+      fail("eBPFOS exact aligned copy identity is ambiguous");
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMTypeRef i64_type = LLVMInt64TypeInContext(context);
+  LLVMTypeRef i8_type = LLVMInt8TypeInContext(context);
+  for (const ExactAlignedCopy &relation : relations) {
+    LLVMPositionBuilderBefore(builder, relation.call);
+    for (unsigned index = 0; index < relation.load_count; ++index) {
+      const uint64_t word_offset =
+          static_cast<uint64_t>(index) * exact_aligned_copy_word_width;
+      LLVMValueRef indices[] = {LLVMConstInt(i64_type, word_offset, 0)};
+      LLVMValueRef source_address = LLVMBuildGEP2(
+          builder, i8_type, relation.source, indices, 1,
+          "ebpfos.copy.source");
+      LLVMValueRef load = LLVMBuildLoad2(
+          builder, i64_type, source_address, "ebpfos.copy.word");
+      LLVMSetAlignment(load, exact_aligned_copy_word_width);
+      LLVMSetVolatile(load, 1);
+      LLVMValueRef destination_address = LLVMBuildGEP2(
+          builder, i8_type, relation.destination, indices, 1,
+          "ebpfos.copy.destination");
+      LLVMValueRef store = LLVMBuildStore(builder, load, destination_address);
+      LLVMSetAlignment(store, exact_aligned_copy_word_width);
       LLVMSetVolatile(store, 1);
     }
     LLVMInstructionEraseFromParent(relation.call);
@@ -4313,6 +4460,8 @@ int main(int argc, char **argv) {
       lower_exact_stack_local_fills(context, module);
   const std::vector<StackLocalCopy> stack_local_copies =
       lower_exact_stack_local_copies(context, module);
+  const std::vector<ExactAlignedCopy> exact_aligned_copies =
+      lower_exact_aligned_copies(context, module);
   const std::vector<BoundedScalarAddressOffset>
       bounded_scalar_address_offsets =
           discover_bounded_scalar_address_offsets(module, runtime_bytes);
@@ -4579,7 +4728,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v28\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v29\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -5015,6 +5164,62 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"caller-stack-local-subobject-copy\"\n"
             << "    }"
             << (index + 1 == stack_local_copies.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"exact_aligned_copies\": [\n";
+  for (size_t index = 0; index < exact_aligned_copies.size(); ++index) {
+    const ExactAlignedCopy &relation = exact_aligned_copies[index];
+    const std::string identity =
+        "llvm-exact-aligned-copy:" + name(relation.caller) + ":" +
+        std::to_string(relation.call_instruction_ordinal) + "->" +
+        name(relation.callee) + ":" +
+        std::to_string(relation.copy_length) + ":" +
+        std::to_string(relation.destination_alignment) + ":" +
+        std::to_string(relation.destination_dereferenceable_bytes) + ":" +
+        std::to_string(relation.source_alignment) + ":" +
+        std::to_string(relation.source_dereferenceable_bytes) + ":" +
+        std::to_string(exact_aligned_copy_word_width) + ":" +
+        std::to_string(relation.load_count) + ":" +
+        std::to_string(relation.store_count);
+    sidecar << "    {\n"
+            << "      \"call_instruction_ordinal\": "
+            << relation.call_instruction_ordinal << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(relation.callee)) << "\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.caller)) << "\",\n"
+            << "      \"copy_length\": " << relation.copy_length << ",\n"
+            << "      \"destination_alignment\": "
+            << relation.destination_alignment << ",\n"
+            << "      \"destination_dereferenceable_bytes\": "
+            << relation.destination_dereferenceable_bytes << ",\n"
+            << "      \"emitted_load_alignment\": "
+            << exact_aligned_copy_word_width << ",\n"
+            << "      \"emitted_loads_volatile\": true,\n"
+            << "      \"emitted_store_alignment\": "
+            << exact_aligned_copy_word_width << ",\n"
+            << "      \"emitted_stores_volatile\": true,\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"input_is_volatile\": false,\n"
+            << "      \"load_count\": " << relation.load_count << ",\n"
+            << "      \"load_width_bytes\": "
+            << exact_aligned_copy_word_width << ",\n"
+            << "      \"relation_kind\": "
+               "\"bounded-exact-aligned-copy\",\n"
+            << "      \"source_alignment\": "
+            << relation.source_alignment << ",\n"
+            << "      \"source_dereferenceable_bytes\": "
+            << relation.source_dereferenceable_bytes << ",\n"
+            << "      \"store_count\": " << relation.store_count << ",\n"
+            << "      \"store_width_bytes\": "
+            << exact_aligned_copy_word_width << ",\n"
+            << "      \"transform\": "
+               "\"llvm-exact-aligned-copy-load-stores\",\n"
+            << "      \"write_effect\": "
+               "\"exact-aligned-object-copy\"\n"
+            << "    }"
+            << (index + 1 == exact_aligned_copies.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"

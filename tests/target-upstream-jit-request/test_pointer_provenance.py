@@ -1568,12 +1568,118 @@ entry:
   ret void
 }
 """
+      exact_aligned_copy_definitions = """
+define void @exact_aligned_copy(ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 16 dereferenceable(32) %destination,
+      ptr align 8 dereferenceable(16) %source, i64 16, i1 false)
+  ret void
+}
+
+define void @reject_dynamic_aligned_copy(
+    ptr %destination, ptr %source, i64 %length) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(24) %destination,
+      ptr align 8 dereferenceable(24) %source, i64 %length, i1 false)
+  ret void
+}
+
+define void @reject_oversized_aligned_copy(ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(520) %destination,
+      ptr align 8 dereferenceable(520) %source, i64 520, i1 false)
+  ret void
+}
+
+define void @reject_volatile_aligned_copy(ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(24) %destination,
+      ptr align 8 dereferenceable(24) %source, i64 24, i1 true)
+  ret void
+}
+
+define void @reject_misaligned_destination_aligned_copy(
+    ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 4 dereferenceable(24) %destination,
+      ptr align 8 dereferenceable(24) %source, i64 24, i1 false)
+  ret void
+}
+
+define void @reject_misaligned_source_aligned_copy(
+    ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(24) %destination,
+      ptr align 4 dereferenceable(24) %source, i64 24, i1 false)
+  ret void
+}
+
+define void @reject_short_destination_aligned_copy(
+    ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(16) %destination,
+      ptr align 8 dereferenceable(24) %source, i64 24, i1 false)
+  ret void
+}
+
+define void @reject_short_source_aligned_copy(
+    ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(24) %destination,
+      ptr align 8 dereferenceable(16) %source, i64 24, i1 false)
+  ret void
+}
+
+define void @reject_missing_destination_dereferenceable_aligned_copy(
+    ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %destination,
+      ptr align 8 dereferenceable(24) %source, i64 24, i1 false)
+  ret void
+}
+
+define void @reject_missing_source_dereferenceable_aligned_copy(
+    ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(24) %destination,
+      ptr align 8 %source, i64 24, i1 false)
+  ret void
+}
+
+define void @reject_non_multiple_aligned_copy(
+    ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(15) %destination,
+      ptr align 8 dereferenceable(15) %source, i64 15, i1 false)
+  ret void
+}
+
+define void @reject_zero_aligned_copy(ptr %destination, ptr %source) {
+entry:
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 dereferenceable(8) %destination,
+      ptr align 8 dereferenceable(8) %source, i64 0, i1 false)
+  ret void
+}
+"""
       attribute_start = re.search(r"(?m)^attributes #", source_ir)
       self.assertIsNotNone(attribute_start)
       source_ir = (source_ir[:attribute_start.start()] +
                    bounded_declarations +
                    "".join(bounded_definitions) + "\n" +
                    stack_copy_definitions + "\n" +
+                   exact_aligned_copy_definitions + "\n" +
                    source_ir[attribute_start.start():])
       source.write_text(source_ir)
       malformed_ir, malformed_declarations = re.subn(
@@ -1643,7 +1749,7 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v28")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v29")
       self.assertEqual(len(payload["bounded_scalar_address_offsets"]), 1)
       scalar_offset = payload["bounded_scalar_address_offsets"][0]
       self.assertEqual(scalar_offset["caller_function"],
@@ -1955,6 +2061,82 @@ entry:
         self.assertIn(
             "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64",
             rejected_ir.group(0))
+      self.assertEqual(len(payload["exact_aligned_copies"]), 1)
+      exact_copy = payload["exact_aligned_copies"][0]
+      self.assertEqual(set(exact_copy), {
+          "call_instruction_ordinal", "callee_function", "caller_function",
+          "copy_length", "destination_alignment",
+          "destination_dereferenceable_bytes", "emitted_load_alignment",
+          "emitted_loads_volatile", "emitted_store_alignment",
+          "emitted_stores_volatile", "fail_closed_on_ambiguity", "identity",
+          "input_is_volatile", "load_count", "load_width_bytes",
+          "relation_kind", "source_alignment",
+          "source_dereferenceable_bytes", "store_count", "store_width_bytes",
+          "transform", "write_effect",
+      })
+      self.assertEqual(exact_copy["call_instruction_ordinal"], 1)
+      self.assertEqual(
+          exact_copy["callee_function"],
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64")
+      self.assertEqual(exact_copy["caller_function"], "exact_aligned_copy")
+      self.assertEqual(exact_copy["copy_length"], 16)
+      self.assertEqual(exact_copy["destination_alignment"], 16)
+      self.assertEqual(exact_copy["destination_dereferenceable_bytes"], 32)
+      self.assertEqual(exact_copy["source_alignment"], 8)
+      self.assertEqual(exact_copy["source_dereferenceable_bytes"], 16)
+      self.assertEqual(exact_copy["load_width_bytes"], 8)
+      self.assertEqual(exact_copy["store_width_bytes"], 8)
+      self.assertEqual(exact_copy["load_count"], 2)
+      self.assertEqual(exact_copy["store_count"], 2)
+      self.assertEqual(exact_copy["emitted_load_alignment"], 8)
+      self.assertEqual(exact_copy["emitted_store_alignment"], 8)
+      self.assertFalse(exact_copy["input_is_volatile"])
+      self.assertTrue(exact_copy["emitted_loads_volatile"])
+      self.assertTrue(exact_copy["emitted_stores_volatile"])
+      self.assertTrue(exact_copy["fail_closed_on_ambiguity"])
+      self.assertEqual(
+          exact_copy["identity"],
+          "llvm-exact-aligned-copy:exact_aligned_copy:1->"
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64:16:16:32:8:16:8:2:2")
+      self.assertEqual(
+          exact_copy["relation_kind"], "bounded-exact-aligned-copy")
+      self.assertEqual(
+          exact_copy["transform"],
+          "llvm-exact-aligned-copy-load-stores")
+      self.assertEqual(
+          exact_copy["write_effect"], "exact-aligned-object-copy")
+      exact_copy_ir = re.search(
+          r"define[^@]*@exact_aligned_copy\([^}]+\}", pre_inline_ir)
+      self.assertIsNotNone(exact_copy_ir)
+      self.assertNotIn(
+          "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64",
+          exact_copy_ir.group(0))
+      self.assertEqual(exact_copy_ir.group(0).count("load volatile i64"), 2)
+      self.assertEqual(exact_copy_ir.group(0).count("store volatile i64"), 2)
+      self.assertEqual(
+          len(re.findall(
+              r"load volatile i64, ptr [^\n]+, align 8",
+              exact_copy_ir.group(0))), 2)
+      self.assertEqual(
+          len(re.findall(
+              r"store volatile i64 [^\n]+, ptr [^\n]+, align 8",
+              exact_copy_ir.group(0))), 2)
+      for rejected_function in (
+          "reject_dynamic_aligned_copy", "reject_oversized_aligned_copy",
+          "reject_volatile_aligned_copy",
+          "reject_misaligned_destination_aligned_copy",
+          "reject_misaligned_source_aligned_copy",
+          "reject_short_destination_aligned_copy",
+          "reject_short_source_aligned_copy",
+          "reject_missing_destination_dereferenceable_aligned_copy",
+          "reject_missing_source_dereferenceable_aligned_copy",
+          "reject_non_multiple_aligned_copy", "reject_zero_aligned_copy"):
+        rejected_ir = re.search(
+            rf"define[^@]*@{rejected_function}\([^}}]+\}}", pre_inline_ir)
+        self.assertIsNotNone(rejected_ir)
+        self.assertIn(
+            "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64",
+            rejected_ir.group(0))
       self.assertEqual(len(payload["arena_pointer_identities"]), 1)
       pointer_identity = payload["arena_pointer_identities"][0]
       self.assertEqual(pointer_identity["caller_function"], "consume_inode")
@@ -2032,6 +2214,24 @@ entry:
                        "typed-gep-only")
       self.assertTrue(nested_member_pointer["fail_closed_on_ambiguity"])
       request.load_pointer_provenance(sidecar, transformed)
+      for field in (
+          "load_width_bytes", "store_width_bytes",
+          "emitted_load_alignment", "emitted_store_alignment"):
+        malformed_payload = json.loads(json.dumps(payload))
+        malformed_payload["exact_aligned_copies"][0][field] = 8.0
+        malformed_sidecar = tmp_path / f"malformed-{field}.json"
+        malformed_sidecar.write_text(json.dumps(malformed_payload))
+        with self.assertRaisesRegex(
+            request.RequestError, "exact aligned copy identity is invalid"):
+          request.load_pointer_provenance(malformed_sidecar, transformed)
+      for field in ("caller_function", "identity"):
+        malformed_payload = json.loads(json.dumps(payload))
+        malformed_payload["exact_aligned_copies"][0][field] = ["invalid"]
+        malformed_sidecar = tmp_path / f"malformed-{field}.json"
+        malformed_sidecar.write_text(json.dumps(malformed_payload))
+        with self.assertRaisesRegex(
+            request.RequestError, "exact aligned copy identity is invalid"):
+          request.load_pointer_provenance(malformed_sidecar, transformed)
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
       propagation = payload["mutable_propagations"][0]

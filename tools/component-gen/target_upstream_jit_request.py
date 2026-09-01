@@ -2097,6 +2097,112 @@ def validate_bounded_scalar_address_offsets(
     return records
 
 
+EXACT_ALIGNED_COPY_REQUIRED = {
+    "call_instruction_ordinal", "callee_function", "caller_function",
+    "copy_length", "destination_alignment",
+    "destination_dereferenceable_bytes", "emitted_load_alignment",
+    "emitted_loads_volatile", "emitted_store_alignment",
+    "emitted_stores_volatile", "fail_closed_on_ambiguity", "identity",
+    "input_is_volatile", "load_count", "load_width_bytes",
+    "relation_kind", "source_alignment", "source_dereferenceable_bytes",
+    "store_count", "store_width_bytes", "transform", "write_effect",
+}
+
+
+def validate_exact_aligned_copies(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or not records or
+            any(not isinstance(record, dict) or
+                set(record) != EXACT_ALIGNED_COPY_REQUIRED
+                for record in records)):
+        fail("exact aligned copy schema changed")
+    integer_fields = (
+        "call_instruction_ordinal", "copy_length", "destination_alignment",
+        "destination_dereferenceable_bytes", "emitted_load_alignment",
+        "emitted_store_alignment", "load_count", "load_width_bytes",
+        "source_alignment", "source_dereferenceable_bytes", "store_count",
+        "store_width_bytes",
+    )
+    if any(
+            not isinstance(record["caller_function"], str) or
+            not record["caller_function"] or
+            not isinstance(record["callee_function"], str) or
+            not record["callee_function"] or
+            not isinstance(record["identity"], str) or
+            not record["identity"] or
+            any(not isinstance(record[field], int) or
+                isinstance(record[field], bool) for field in integer_fields)
+            for record in records):
+        fail("exact aligned copy identity is invalid")
+    keys = [
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"])
+        for record in records]
+    if (keys != sorted(keys) or len(keys) != len(set(keys)) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("exact aligned copy identity is ambiguous")
+    for record in records:
+        copy_length = record["copy_length"]
+        destination_alignment = record["destination_alignment"]
+        source_alignment = record["source_alignment"]
+        destination_bytes = record["destination_dereferenceable_bytes"]
+        source_bytes = record["source_dereferenceable_bytes"]
+        expected_identity = (
+            "llvm-exact-aligned-copy:"
+            f"{record['caller_function']}:"
+            f"{record['call_instruction_ordinal']}->"
+            f"{record['callee_function']}:"
+            f"{copy_length}:{destination_alignment}:"
+            f"{destination_bytes}:{source_alignment}:{source_bytes}:8:"
+            f"{record['load_count']}:{record['store_count']}")
+        if (not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                record["callee_function"] !=
+                "__ebpfos_component_llvm_memcpy_p0_p0_i64" or
+                not isinstance(record["call_instruction_ordinal"], int) or
+                isinstance(record["call_instruction_ordinal"], bool) or
+                record["call_instruction_ordinal"] <= 0 or
+                not isinstance(copy_length, int) or
+                isinstance(copy_length, bool) or
+                not 8 <= copy_length <= 512 or copy_length % 8 or
+                not isinstance(destination_alignment, int) or
+                isinstance(destination_alignment, bool) or
+                not 8 <= destination_alignment <= 0xffffffff or
+                destination_alignment & (destination_alignment - 1) or
+                not isinstance(source_alignment, int) or
+                isinstance(source_alignment, bool) or
+                not 8 <= source_alignment <= 0xffffffff or
+                source_alignment & (source_alignment - 1) or
+                not isinstance(destination_bytes, int) or
+                isinstance(destination_bytes, bool) or
+                not copy_length <= destination_bytes <= 0xffffffffffffffff or
+                not isinstance(source_bytes, int) or
+                isinstance(source_bytes, bool) or
+                not copy_length <= source_bytes <= 0xffffffffffffffff or
+                not isinstance(record["load_count"], int) or
+                isinstance(record["load_count"], bool) or
+                not isinstance(record["store_count"], int) or
+                isinstance(record["store_count"], bool) or
+                record["load_width_bytes"] != 8 or
+                record["store_width_bytes"] != 8 or
+                record["emitted_load_alignment"] != 8 or
+                record["emitted_store_alignment"] != 8 or
+                record["load_count"] != copy_length // 8 or
+                record["store_count"] != copy_length // 8 or
+                record["input_is_volatile"] is not False or
+                record["emitted_loads_volatile"] is not True or
+                record["emitted_stores_volatile"] is not True or
+                record["identity"] != expected_identity or
+                record["relation_kind"] != "bounded-exact-aligned-copy" or
+                record["transform"] !=
+                "llvm-exact-aligned-copy-load-stores" or
+                record["write_effect"] != "exact-aligned-object-copy" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("exact aligned copy identity is invalid")
+    return records
+
+
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
@@ -2104,12 +2210,13 @@ def load_pointer_provenance(
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "module",
+            "exact_aligned_copies",
             "mutable_propagations", "pointer_links", "progress_induction",
             "read_only_pointer_returns", "records",
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v28":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v29":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -2117,6 +2224,7 @@ def load_pointer_provenance(
         fail("pointer provenance records are invalid")
     validate_bounded_scalar_address_offsets(
         payload["bounded_scalar_address_offsets"])
+    validate_exact_aligned_copies(payload["exact_aligned_copies"])
     call_depth_required = {
         "call_depth_effect", "call_instruction_ordinal", "callee_function",
         "caller_function", "fail_closed_on_ambiguity", "identity",
