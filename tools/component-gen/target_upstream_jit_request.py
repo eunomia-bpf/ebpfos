@@ -44,6 +44,7 @@ BPF_ST_MEM_DW = 0x7a
 BPF_STX_DW = 0x7b
 BPF_JEQ_IMM = 0x15
 BPF_JNE_IMM = 0x55
+BPF_JLT_IMM = 0xa5
 BPF_JGE_REG = 0x3d
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
@@ -55,8 +56,10 @@ MAX_KFUNC_RELOCATIONS = 32
 VERIFIER_IMMUTABLE_RESOURCE_BYTES = 4096
 UPSTREAM_MAX_CALL_FRAMES = 8
 VERIFIER_POINTER_RESULT_CALL_FRAMES = 1
+VERIFIER_BOUNDED_SCALAR_CALL_FRAMES = 1
 MAX_COMPONENT_CALL_DEPTH = (UPSTREAM_MAX_CALL_FRAMES - 1 -
-                            VERIFIER_POINTER_RESULT_CALL_FRAMES)
+                            max(VERIFIER_POINTER_RESULT_CALL_FRAMES,
+                                VERIFIER_BOUNDED_SCALAR_CALL_FRAMES))
 
 
 class RequestError(ValueError):
@@ -198,6 +201,32 @@ def append_verifier_noreturn_stub(program: bytearray) -> int:
     if len(program) & 7:
         fail("verifier noreturn stub is not instruction aligned")
     place = len(program)
+    program.extend(struct.pack("<BBhi", BPF_MOV64_IMM, 0, 0, 0))
+    program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
+    return place
+
+
+def append_verifier_bounded_scalar_stub(
+        program: bytearray, upper_bound_exclusive: int) -> int:
+    if (len(program) & 7 or
+            not isinstance(upper_bound_exclusive, int) or
+            isinstance(upper_bound_exclusive, bool) or
+            not 1 <= upper_bound_exclusive <= 0x7fffffff):
+        fail("verifier bounded scalar stub is malformed")
+    place = len(program)
+    # Make the pinned upstream verifier, rather than the request generator's
+    # local pointer lattice, authenticate the exact projected strlen argument.
+    # The two boundary reads intersect only at offset zero in the successor
+    # arena and prove that R1 spans the complete admitted arena.  These bytes
+    # are verifier-only and publication keeps them non-executable.
+    program.extend(struct.pack("<BBhi", BPF_LDX_B, 1 << 4, 0, 0))
+    program.extend(struct.pack(
+        "<BBhi", BPF_ADD64_IMM, 1, 0, upper_bound_exclusive - 1))
+    program.extend(struct.pack("<BBhi", BPF_LDX_B, 1 << 4, 0, 0))
+    program.extend(struct.pack(
+        "<BBhi", BPF_CALL, 0, 0, BPF_FUNC_KTIME_GET_NS))
+    program.extend(struct.pack(
+        "<BBhi", BPF_JLT_IMM, 0, 1, upper_bound_exclusive))
     program.extend(struct.pack("<BBhi", BPF_MOV64_IMM, 0, 0, 0))
     program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
     return place
@@ -1681,22 +1710,235 @@ def bpf_nonnull_select_pointer_call_sites(
     return mapped
 
 
+def bpf_bounded_scalar_address_offset_call_sites(
+        owners: Sequence[Mapping[str, Any]],
+        direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
+        retained_call_places: set[int],
+        relations: Sequence[Mapping[str, Any]],
+        runtime_arena_bytes: int) -> list[dict[str, Any]]:
+    """Bind authenticated LLVM scalar bounds to exact canonical BPF calls."""
+    owners_by_alias: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    owner_ids = set()
+    for owner in owners:
+        identity = owner.get("id")
+        aliases = owner.get("aliases")
+        if (not isinstance(identity, str) or not identity or
+                identity in owner_ids or not isinstance(aliases, list) or
+                any(not isinstance(alias, str) or not alias
+                    for alias in aliases)):
+            fail("bounded scalar BPF owner is malformed")
+        owner_ids.add(identity)
+        for alias in aliases:
+            owners_by_alias[alias].append(owner)
+
+    mapped = []
+    keys = set()
+    for relation in relations:
+        caller_name = relation["caller_function"]
+        length_name = relation["length_function"]
+        allocation_name = relation["allocation_function"]
+        copy_name = relation["copy_function"]
+        callers = owners_by_alias.get(caller_name, [])
+        if not callers:
+            continue
+        length_providers = owners_by_alias.get(length_name, [])
+        allocation_providers = owners_by_alias.get(allocation_name, [])
+        copy_providers = owners_by_alias.get(copy_name, [])
+        if (len(callers) != 1 or len(length_providers) != 1 or
+                len(allocation_providers) != 1 or
+                len(copy_providers) != 1):
+            fail("bounded scalar BPF provider identity is ambiguous")
+        caller = callers[0]
+        length_provider = length_providers[0]
+        allocation_provider = allocation_providers[0]
+        copy_provider = copy_providers[0]
+
+        def one_call(provider: Mapping[str, Any], role: str) -> int:
+            places = [
+                place for place, candidate in
+                direct_sites.get(caller["id"], {}).items()
+                if candidate.get("id") == provider["id"]]
+            if len(places) != 1:
+                fail(f"bounded scalar {role} does not bind one BPF call")
+            return places[0]
+
+        length_place = one_call(length_provider, "length provider")
+        allocation_place = one_call(
+            allocation_provider, "allocation provider")
+        copy_place = one_call(copy_provider, "copy provider")
+        if (not length_place < allocation_place < copy_place or
+                length_place in retained_call_places or
+                relation["runtime_arena_bytes"] != runtime_arena_bytes):
+            fail("bounded scalar BPF call relation is not admissible")
+        key = (caller["id"], length_place, allocation_place, copy_place)
+        if key in keys:
+            fail("bounded scalar BPF call binding is ambiguous")
+        keys.add(key)
+        mapped.append({
+            **relation,
+            "caller_component_identity": caller["id"],
+            "length_component_identity": length_provider["id"],
+            "allocation_component_identity": allocation_provider["id"],
+            "copy_component_identity": copy_provider["id"],
+            "length_call_place": length_place,
+            "allocation_call_place": allocation_place,
+            "copy_call_place": copy_place,
+        })
+    mapped.sort(key=lambda value: (
+        value["caller_component_identity"], value["length_call_place"],
+        value["allocation_call_place"], value["copy_call_place"]))
+    return mapped
+
+
+BOUNDED_SCALAR_ADDRESS_OFFSET_REQUIRED = {
+    "allocation_call_instruction_ordinal", "allocation_contract",
+    "allocation_function", "allocation_null_branch_instruction_ordinal",
+    "allocation_null_compare_instruction_ordinal",
+    "allocation_result_noalias", "allocation_result_use_closure",
+    "allocation_result_use_count", "allocation_size_argument_index",
+    "allocation_size_relation",
+    "allocation_success_phi_instruction_ordinal",
+    "allocation_success_return_instruction_ordinal", "caller_function",
+    "copy_call_instruction_ordinal", "copy_function",
+    "copy_input_is_volatile", "copy_length_relation",
+    "copy_source_relation", "destination_relation",
+    "fail_closed_on_ambiguity", "identity",
+    "length_call_instruction_ordinal", "length_contract",
+    "length_function", "length_increment",
+    "length_increment_instruction_ordinal", "length_result_bits",
+    "length_result_use_count", "nonnull_allocation_span",
+    "nonnull_successor_relation", "nonwrapping_premise", "relation_kind",
+    "runtime_arena_bytes", "successful_path_length_upper_bound",
+    "terminator_gep_instruction_ordinal",
+    "terminator_store_instruction_ordinal", "terminator_store_volatile",
+    "terminator_value", "terminator_width_bytes", "transform",
+}
+
+
+def validate_bounded_scalar_address_offsets(
+        records: Any, runtime_arena_bytes: int | None = None) \
+        -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or not records or
+            any(not isinstance(record, dict) or
+                set(record) != BOUNDED_SCALAR_ADDRESS_OFFSET_REQUIRED
+                for record in records)):
+        fail("bounded scalar address-offset schema changed")
+    keys = [
+        (record["caller_function"],
+         record["length_call_instruction_ordinal"],
+         record["length_function"])
+        for record in records]
+    if (keys != sorted(keys) or len(keys) != len(set(keys)) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("bounded scalar address-offset identity is ambiguous")
+    for record in records:
+        ordinals = [
+            record["length_call_instruction_ordinal"],
+            record["length_increment_instruction_ordinal"],
+            record["allocation_call_instruction_ordinal"],
+            record["allocation_null_compare_instruction_ordinal"],
+            record["allocation_null_branch_instruction_ordinal"],
+            record["copy_call_instruction_ordinal"],
+            record["terminator_gep_instruction_ordinal"],
+            record["terminator_store_instruction_ordinal"],
+            record["allocation_success_phi_instruction_ordinal"],
+            record["allocation_success_return_instruction_ordinal"],
+        ]
+        expected_identity = (
+            "llvm-bounded-scalar-address-offset:"
+            f"{record['caller_function']}:"
+            f"{record['length_call_instruction_ordinal']}->"
+            f"{record['length_function']}:"
+            f"{record['length_increment_instruction_ordinal']}:"
+            f"{record['allocation_call_instruction_ordinal']}->"
+            f"{record['allocation_function']}["
+            f"{record['allocation_size_argument_index']}]:"
+            f"{record['allocation_null_compare_instruction_ordinal']}:"
+            f"{record['allocation_null_branch_instruction_ordinal']}:"
+            f"{record['copy_call_instruction_ordinal']}->"
+            f"{record['copy_function']}:"
+            f"{record['terminator_gep_instruction_ordinal']}:"
+            f"{record['terminator_store_instruction_ordinal']}:"
+            f"{record['allocation_success_phi_instruction_ordinal']}:"
+            f"{record['allocation_success_return_instruction_ordinal']}:"
+            f"{record['runtime_arena_bytes']}")
+        if (not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                record["length_function"] != "strlen" or
+                record["length_contract"] !=
+                "pinned-linux-strlen-valid-nul-object-byte-distance-v1" or
+                record["allocation_function"] !=
+                "__kmalloc_node_track_caller_noprof" or
+                record["allocation_contract"] !=
+                "pinned-linux-alloc-size-1-nonnull-span-v1" or
+                record["copy_function"] !=
+                "__ebpfos_component_llvm_memcpy_p0_p0_i64" or
+                any(not isinstance(value, int) or isinstance(value, bool) or
+                    value <= 0 for value in ordinals) or
+                ordinals != sorted(ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                record["allocation_size_argument_index"] != 0 or
+                record["allocation_result_noalias"] is not True or
+                record["allocation_result_use_count"] != 4 or
+                record["allocation_result_use_closure"] !=
+                "null-check-copy-gep-success-phi-return" or
+                record["allocation_size_relation"] !=
+                "exact-length-plus-one" or
+                record["length_increment"] != 1 or
+                record["length_result_bits"] != 64 or
+                record["length_result_use_count"] != 3 or
+                record["copy_input_is_volatile"] is not False or
+                record["copy_length_relation"] != "exact-length-result" or
+                record["copy_source_relation"] !=
+                "same-ssa-source-as-length" or
+                record["destination_relation"] !=
+                "same-noalias-allocation-result" or
+                record["nonnull_allocation_span"] !=
+                "length-plus-one-within-successor-runtime-arena" or
+                record["nonnull_successor_relation"] !=
+                "direct-false-edge-unique-predecessor" or
+                record["nonwrapping_premise"] !=
+                "valid-nul-terminated-object-plus-successful-successor-sized-allocation" or
+                record["terminator_store_volatile"] is not False or
+                record["terminator_value"] != 0 or
+                record["terminator_width_bytes"] != 1 or
+                record["relation_kind"] !=
+                "bounded-scalar-address-offset" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True or
+                not isinstance(record["runtime_arena_bytes"], int) or
+                isinstance(record["runtime_arena_bytes"], bool) or
+                not 8 <= record["runtime_arena_bytes"] <= 0x7fffffff or
+                record["successful_path_length_upper_bound"] !=
+                record["runtime_arena_bytes"] - 1 or
+                runtime_arena_bytes is not None and
+                record["runtime_arena_bytes"] != runtime_arena_bytes or
+                record["identity"] != expected_identity):
+            fail("bounded scalar address-offset identity is invalid")
+    return records
+
+
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
     if set(payload) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
+            "bounded_scalar_address_offsets",
             "call_depth_reductions", "module",
             "mutable_propagations", "pointer_links", "progress_induction",
             "read_only_pointer_returns", "records",
             "stack_local_fills", "stack_local_initializers"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v26":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v27":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
     if not isinstance(payload["records"], list) or len(payload["records"]) != 2:
         fail("pointer provenance records are invalid")
+    validate_bounded_scalar_address_offsets(
+        payload["bounded_scalar_address_offsets"])
     call_depth_required = {
         "call_depth_effect", "call_instruction_ordinal", "callee_function",
         "caller_function", "fail_closed_on_ambiguity", "identity",
@@ -2944,9 +3186,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     # Keep the verifier-visible call graph within upstream MAX_CALL_FRAMES.
     # Each component has at most one retained incoming edge; cycles, repeated
     # edges, and depth overflow become identity-bound native-link relocations.
-    # Reserve one verifier frame for the synthetic pointer-result subprogram.
-    # It is emitted after the canonical call forest and is therefore not a
-    # component edge, but it still consumes one upstream BPF call frame.
+    # Reserve one verifier frame for either synthetic result-projection leaf.
+    # The pointer and bounded-scalar leaves are alternatives at distinct call
+    # sites and never call one another, so their frame reservations overlap.
     max_component_depth = MAX_COMPONENT_CALL_DEPTH
     depths = {entry["id"]: 0}
     preserved_places: set[int] = set()
@@ -3054,6 +3296,34 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         bpf_call_forest_must_stack_pointer_registers(
             code, selected, direct_sites, preserved_places,
             {entry["id"], *forest_roots})
+    bounded_scalar_address_offsets = \
+        bpf_bounded_scalar_address_offset_call_sites(
+            selected, direct_sites, preserved_places,
+            pointer_provenance["bounded_scalar_address_offsets"],
+            runtime_bytes)
+    bounded_scalar_by_place = {}
+    for relation in bounded_scalar_address_offsets:
+        owner = selected_by_id[relation["caller_component_identity"]]
+        length_place = relation["length_call_place"]
+        length_provider = selected_by_id[
+            relation["length_component_identity"]]
+        if length_place in component_pointer_result_places:
+            fail("bounded scalar BPF length result is pointer-classified")
+        if pointer_return_provider(length_provider):
+            fail("bounded scalar BPF length provider returns a pointer")
+        if not register_result_is_dereferenced(
+                owner, length_place, 0, pointer_add_must):
+            fail("bounded scalar BPF result lacks pointer-add dereference proof")
+        for role in ("length", "allocation", "copy"):
+            place = relation[f"{role}_call_place"]
+            opcode, registers, offset, _ = struct.unpack_from(
+                "<BBhi", code, place)
+            if (opcode != BPF_CALL or
+                    registers != BPF_PSEUDO_CALL << 4 or offset):
+                fail(f"bounded scalar {role} BPF call is not canonical")
+        if length_place in bounded_scalar_by_place:
+            fail("bounded scalar BPF source call is duplicated")
+        bounded_scalar_by_place[length_place] = relation
     pointer_argument_bindings = []
     pointer_argument_bindings_by_callee: dict[
         str, list[Mapping[str, Any]]] = collections.defaultdict(list)
@@ -3238,6 +3508,20 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 })
     pointer_result_entry = None
     pointer_result_identity = None
+    bounded_scalar_entry = None
+    bounded_scalar_identity = None
+    bounded_scalar_stub = None
+    if bounded_scalar_address_offsets:
+        bounded_scalar_entry = append_verifier_bounded_scalar_stub(
+            program, runtime_bytes)
+        bounded_scalar_stub = bytes(program[bounded_scalar_entry:])
+        bounded_scalar_identity = source_component.stable_id(
+            "upstream-verifier-bounded-scalar-address-offset-v2",
+            "successor-runtime-layout", 1, runtime_bytes,
+            *(relation["identity"]
+              for relation in bounded_scalar_address_offsets),
+            bounded_scalar_stub)
+        verifier_terminations += 1
     if pointer_result_places or pointer_result_portal_places:
         pointer_result_entry = len(program)
         placeholder = bytearray(24)
@@ -3264,6 +3548,57 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     calls = []
     kfunc_calls = []
+
+    def bounded_scalar_binding(
+            relation: Mapping[str, Any], owner: Mapping[str, Any],
+            output_start: int, output_place: int) -> dict[str, Any]:
+        original = code[relation["length_call_place"]:
+                        relation["length_call_place"] + 8]
+        specialized = bytes(program[output_place:output_place + 8])
+        return {
+            "source_relation_identity": relation["identity"],
+            "caller_component_identity":
+                relation["caller_component_identity"],
+            "length_component_identity":
+                relation["length_component_identity"],
+            "allocation_component_identity":
+                relation["allocation_component_identity"],
+            "copy_component_identity": relation["copy_component_identity"],
+            "allocation_call_instruction": (
+                output_start + relation["allocation_call_place"] -
+                owner["arena_offset"]) // 8,
+            "copy_call_instruction": (
+                output_start + relation["copy_call_place"] -
+                owner["arena_offset"]) // 8,
+            "allocation_contract": relation["allocation_contract"],
+            "allocation_size_argument_index":
+                relation["allocation_size_argument_index"],
+            "length_contract": relation["length_contract"],
+            "resolved_llvm_sha256": pointer_provenance["llvm_sha256"],
+            "verifier_placeholder_identity": bounded_scalar_identity,
+            "verifier_result_classification":
+                "llvm-authenticated-bounded-scalar-address-offset",
+            "verifier_witness_classification":
+                "unique-ordered-sites-full-llvm-closure-and-must-pointer-add-dereference",
+            "verifier_argument_register": 1,
+            "verifier_argument_projection":
+                "upstream-verifier-successor-arena-boundary-reads",
+            "verifier_argument_read_offsets": [0, runtime_bytes - 1],
+            "verifier_argument_read_width_bytes": 1,
+            "verifier_argument_span_bytes": runtime_bytes,
+            "verifier_bound_exclusive": runtime_bytes,
+            "verifier_arena": "successor-runtime-layout",
+            "verifier_arena_slot": 1,
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "publication_requires_identity_bound_native_call": True,
+            "publication_requires_identity_bound_native_argument": True,
+            "publication_requires_native_source_arena_member_nul_relation":
+                True,
+        }
+
     for owner in selected:
         output_start = body_offsets[owner["id"]]
         for source_place in range(owner["arena_offset"],
@@ -3314,8 +3649,17 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     fail("linked canonical BPF call displacement does not fit")
                 struct.pack_into("<i", program, output_place + 4, displacement)
             else:
+                bounded_scalar = bounded_scalar_by_place.get(source_place)
                 pointer_result = source_place in pointer_result_places
-                if pointer_result:
+                if bounded_scalar is not None:
+                    displacement = (
+                        bounded_scalar_entry - output_place) // 8 - 1
+                    program[output_place] = BPF_CALL
+                    program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                    struct.pack_into("<h", program, output_place + 2, 0)
+                    struct.pack_into("<i", program, output_place + 4,
+                                     displacement)
+                elif pointer_result:
                     displacement = (pointer_result_entry - output_place) // 8 - 1
                     program[output_place + 1] = BPF_PSEUDO_CALL << 4
                     struct.pack_into("<i", program, output_place + 4,
@@ -3327,6 +3671,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 binding = {
                     "instruction": output_place // 8,
                     "binding_kind": (
+                        "generated-bounded-scalar-component-call-relocation"
+                        if bounded_scalar is not None else
                         "generated-pointer-result-component-call-relocation"
                         if pointer_result else
                         "generated-component-call-relocation"),
@@ -3334,7 +3680,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "original_call_site": source_place // 8,
                     "native_fallback": 0,
                 }
-                if pointer_result:
+                if bounded_scalar is not None:
+                    binding.update(bounded_scalar_binding(
+                        bounded_scalar, owner, output_start, output_place))
+                elif pointer_result:
                     binding.update({
                         "verifier_placeholder_identity":
                             pointer_result_identity,
@@ -3458,8 +3807,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     struct.pack_into("<i", program, output_place + 4,
                                      displacement)
                 else:
+                    bounded_scalar = bounded_scalar_by_place.get(source_place)
                     pointer_result = source_place in pointer_result_places
-                    if pointer_result:
+                    if bounded_scalar is not None:
+                        displacement = (
+                            bounded_scalar_entry - output_place) // 8 - 1
+                        program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                        struct.pack_into("<h", program, output_place + 2, 0)
+                        struct.pack_into("<i", program, output_place + 4,
+                                         displacement)
+                    elif pointer_result:
                         displacement = (pointer_result_entry - output_place) // 8 - 1
                         program[output_place + 1] = BPF_PSEUDO_CALL << 4
                         struct.pack_into("<i", program, output_place + 4,
@@ -3472,6 +3829,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "instruction": output_place // 8,
                         "relocation_id": relocation["id"],
                         "binding_kind": (
+                            "generated-bounded-scalar-component-call-relocation"
+                            if bounded_scalar is not None else
                             "generated-pointer-result-component-call-relocation"
                             if pointer_result else
                             "generated-component-call-relocation"),
@@ -3479,7 +3838,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "original_call_site": source_place // 8,
                         "native_fallback": 0,
                     }
-                    if pointer_result:
+                    if bounded_scalar is not None:
+                        binding.update(bounded_scalar_binding(
+                            bounded_scalar, owner, output_start, output_place))
+                    elif pointer_result:
                         binding.update({
                             "verifier_placeholder_identity":
                                 pointer_result_identity,
@@ -5401,7 +5763,61 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
+    program_bytes = bytes(program)
+    program_sha256 = source_component.sha256_bytes(program_bytes)
+    request_identity = source_component.stable_id(
+        "upstream-linux-bpf-verifier-x86-jit-request-v2",
+        program_sha256, entry["id"], *sorted(reached))
+    bounded_scalar_publication_groups = []
+    for relation in bounded_scalar_address_offsets:
+        owner = selected_by_id[relation["caller_component_identity"]]
+        target_calls = []
+        identity_parts: list[object] = []
+        for role in ("length", "allocation", "copy"):
+            source_place = relation[f"{role}_call_place"]
+            output_place = (body_offsets[owner["id"]] + source_place -
+                            owner["arena_offset"])
+            original_sha256 = source_component.sha256_bytes(
+                bytes(code[source_place:source_place + 8]))
+            projected_sha256 = source_component.sha256_bytes(
+                bytes(program[output_place:output_place + 8]))
+            target_component_identity = relation[
+                f"{role}_component_identity"]
+            target_calls.append({
+                "role": role,
+                "target_component_identity": target_component_identity,
+                "packed_instruction": output_place // 8,
+                "original_canonical_bpf_sha256": original_sha256,
+                "verifier_projected_bpf_sha256": projected_sha256,
+            })
+            identity_parts.extend((
+                role, target_component_identity, output_place // 8,
+                original_sha256, projected_sha256))
+        group_identity = source_component.stable_id(
+            "upstream-bounded-scalar-atomic-publication-group-v2",
+            relation["identity"], request_identity, program_sha256,
+            bounded_scalar_identity, pointer_provenance["llvm_sha256"],
+            *identity_parts)
+        bounded_scalar_publication_groups.append({
+            "identity": group_identity,
+            "source_relation_identity": relation["identity"],
+            "request_identity": request_identity,
+            "program_canonical_bpf_sha256": program_sha256,
+            "verifier_placeholder_identity": bounded_scalar_identity,
+            "resolved_llvm_sha256": pointer_provenance["llvm_sha256"],
+            "target_calls": target_calls,
+            "atomic_restoration_required": True,
+            "projected_bytes_executable": False,
+            "native_source_arena_member_nul_relation_present": False,
+            "publication_requires_native_source_arena_member_nul_relation":
+                True,
+            "publication_requires_coherent_identity_bound_native_calls":
+                True,
+            "native_fallback": 0,
+        })
     subprogram_entries = {offset // 8 for offset in entry_offsets.values()}
+    if bounded_scalar_entry is not None:
+        subprogram_entries.add(bounded_scalar_entry // 8)
     if pointer_result_entry is not None:
         subprogram_entries.add(pointer_result_entry // 8)
     verifier_call_frames = maximum_verifier_call_frames(
@@ -5423,9 +5839,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "upstream_call_frames_limit": UPSTREAM_MAX_CALL_FRAMES,
         "upstream_pointer_result_call_frames_reserved":
             VERIFIER_POINTER_RESULT_CALL_FRAMES,
+        "upstream_bounded_scalar_call_frames_reserved":
+            VERIFIER_BOUNDED_SCALAR_CALL_FRAMES,
         "component_call_relocations": sum(
             value.get("binding_kind") in {
                 "generated-component-call-relocation",
+                "generated-bounded-scalar-component-call-relocation",
                 "generated-pointer-result-component-call-relocation",
                 "generated-indirect-component-call-relocation"}
             for value in calls),
@@ -5446,6 +5865,32 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "arena": "successor-runtime-layout", "arena_slot": 1,
             "arena_offset": 0, "native_fallback": 0,
         } if pointer_result_entry is not None else None),
+        "verifier_bounded_scalar_placeholder": ({
+            "identity": bounded_scalar_identity,
+            "entry_instruction": bounded_scalar_entry // 8,
+            "arena": "successor-runtime-layout", "arena_slot": 1,
+            "bound_exclusive": runtime_bytes,
+            "result_unsigned_minimum": 0,
+            "result_unsigned_maximum": runtime_bytes - 1,
+            "argument_register": 1,
+            "argument_projection":
+                "upstream-verifier-successor-arena-boundary-reads",
+            "argument_read_offsets": [0, runtime_bytes - 1],
+            "argument_read_width_bytes": 1,
+            "argument_span_bytes": runtime_bytes,
+            "verifier_instructions": len(bounded_scalar_stub) // 8,
+            "canonical_bpf_sha256":
+                source_component.sha256_bytes(bounded_scalar_stub),
+            "source_relation_identities": [
+                relation["identity"]
+                for relation in bounded_scalar_address_offsets],
+            "resolved_llvm_sha256": pointer_provenance["llvm_sha256"],
+            "native_source_arena_member_nul_relation_required_for_publication":
+                True,
+            "native_fallback": 0,
+        } if bounded_scalar_entry is not None else None),
+        "bounded_scalar_publication_groups":
+            bounded_scalar_publication_groups,
         "verifier_pointer_load_relocations": pointer_loads,
         "verifier_pointer_projection_accesses":
             pointer_projection_accesses,

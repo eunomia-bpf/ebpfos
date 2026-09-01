@@ -77,6 +77,133 @@ def fail(message: str) -> None:
     raise ImageError(message)
 
 
+BOUNDED_SCALAR_ADDRESS_OFFSET_REQUIRED = {
+    "allocation_call_instruction_ordinal", "allocation_contract",
+    "allocation_function", "allocation_null_branch_instruction_ordinal",
+    "allocation_null_compare_instruction_ordinal",
+    "allocation_result_noalias", "allocation_result_use_closure",
+    "allocation_result_use_count", "allocation_size_argument_index",
+    "allocation_size_relation",
+    "allocation_success_phi_instruction_ordinal",
+    "allocation_success_return_instruction_ordinal", "caller_function",
+    "copy_call_instruction_ordinal", "copy_function",
+    "copy_input_is_volatile", "copy_length_relation",
+    "copy_source_relation", "destination_relation",
+    "fail_closed_on_ambiguity", "identity",
+    "length_call_instruction_ordinal", "length_contract",
+    "length_function", "length_increment",
+    "length_increment_instruction_ordinal", "length_result_bits",
+    "length_result_use_count", "nonnull_allocation_span",
+    "nonnull_successor_relation", "nonwrapping_premise", "relation_kind",
+    "runtime_arena_bytes", "successful_path_length_upper_bound",
+    "terminator_gep_instruction_ordinal",
+    "terminator_store_instruction_ordinal", "terminator_store_volatile",
+    "terminator_value", "terminator_width_bytes", "transform",
+}
+
+
+def validate_bounded_scalar_address_offsets(
+        records: Any, runtime_arena_bytes: int) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or not records or
+            any(not isinstance(record, dict) or
+                set(record) != BOUNDED_SCALAR_ADDRESS_OFFSET_REQUIRED
+                for record in records)):
+        fail("LLVM bounded scalar address-offset sidecar is incomplete")
+    keys = [
+        (record["caller_function"],
+         record["length_call_instruction_ordinal"],
+         record["length_function"])
+        for record in records]
+    if (keys != sorted(keys) or len(keys) != len(set(keys)) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM bounded scalar address-offset identity is ambiguous")
+    for record in records:
+        ordinals = [
+            record["length_call_instruction_ordinal"],
+            record["length_increment_instruction_ordinal"],
+            record["allocation_call_instruction_ordinal"],
+            record["allocation_null_compare_instruction_ordinal"],
+            record["allocation_null_branch_instruction_ordinal"],
+            record["copy_call_instruction_ordinal"],
+            record["terminator_gep_instruction_ordinal"],
+            record["terminator_store_instruction_ordinal"],
+            record["allocation_success_phi_instruction_ordinal"],
+            record["allocation_success_return_instruction_ordinal"],
+        ]
+        expected_identity = (
+            "llvm-bounded-scalar-address-offset:"
+            f"{record['caller_function']}:"
+            f"{record['length_call_instruction_ordinal']}->"
+            f"{record['length_function']}:"
+            f"{record['length_increment_instruction_ordinal']}:"
+            f"{record['allocation_call_instruction_ordinal']}->"
+            f"{record['allocation_function']}["
+            f"{record['allocation_size_argument_index']}]:"
+            f"{record['allocation_null_compare_instruction_ordinal']}:"
+            f"{record['allocation_null_branch_instruction_ordinal']}:"
+            f"{record['copy_call_instruction_ordinal']}->"
+            f"{record['copy_function']}:"
+            f"{record['terminator_gep_instruction_ordinal']}:"
+            f"{record['terminator_store_instruction_ordinal']}:"
+            f"{record['allocation_success_phi_instruction_ordinal']}:"
+            f"{record['allocation_success_return_instruction_ordinal']}:"
+            f"{record['runtime_arena_bytes']}")
+        if (not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                record["length_function"] != "strlen" or
+                record["length_contract"] !=
+                "pinned-linux-strlen-valid-nul-object-byte-distance-v1" or
+                record["allocation_function"] !=
+                "__kmalloc_node_track_caller_noprof" or
+                record["allocation_contract"] !=
+                "pinned-linux-alloc-size-1-nonnull-span-v1" or
+                record["copy_function"] !=
+                "__ebpfos_component_llvm_memcpy_p0_p0_i64" or
+                any(not isinstance(value, int) or isinstance(value, bool) or
+                    value <= 0 for value in ordinals) or
+                ordinals != sorted(ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                record["allocation_size_argument_index"] != 0 or
+                record["allocation_result_noalias"] is not True or
+                record["allocation_result_use_count"] != 4 or
+                record["allocation_result_use_closure"] !=
+                "null-check-copy-gep-success-phi-return" or
+                record["allocation_size_relation"] !=
+                "exact-length-plus-one" or
+                record["length_increment"] != 1 or
+                record["length_result_bits"] != 64 or
+                record["length_result_use_count"] != 3 or
+                record["copy_input_is_volatile"] is not False or
+                record["copy_length_relation"] != "exact-length-result" or
+                record["copy_source_relation"] !=
+                "same-ssa-source-as-length" or
+                record["destination_relation"] !=
+                "same-noalias-allocation-result" or
+                record["nonnull_allocation_span"] !=
+                "length-plus-one-within-successor-runtime-arena" or
+                record["nonnull_successor_relation"] !=
+                "direct-false-edge-unique-predecessor" or
+                record["nonwrapping_premise"] !=
+                "valid-nul-terminated-object-plus-successful-successor-sized-allocation" or
+                record["terminator_store_volatile"] is not False or
+                record["terminator_value"] != 0 or
+                record["terminator_width_bytes"] != 1 or
+                record["relation_kind"] !=
+                "bounded-scalar-address-offset" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True or
+                not isinstance(record["runtime_arena_bytes"], int) or
+                isinstance(record["runtime_arena_bytes"], bool) or
+                not 8 <= record["runtime_arena_bytes"] <= 0x7fffffff or
+                record["successful_path_length_upper_bound"] !=
+                record["runtime_arena_bytes"] - 1 or
+                record["runtime_arena_bytes"] != runtime_arena_bytes or
+                record["identity"] != expected_identity):
+            fail("LLVM bounded scalar address-offset sidecar is not admissible")
+    return records
+
+
 def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, Any]]]:
     """Expose direct runtime pointer loads to the upstream verifier backend.
 
@@ -1218,6 +1345,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "arena_pointer_identities")
             arena_member_pointers = provenance_payload.get(
                 "arena_member_pointers")
+            bounded_scalar_address_offsets = provenance_payload.get(
+                "bounded_scalar_address_offsets")
             read_only_pointer_returns = provenance_payload.get(
                 "read_only_pointer_returns")
             stack_local_initializers = provenance_payload.get(
@@ -1227,6 +1356,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "mutable_propagations")
             progress_induction = provenance_payload.get("progress_induction")
             pointer_links = provenance_payload.get("pointer_links")
+            validate_bounded_scalar_address_offsets(
+                bounded_scalar_address_offsets,
+                args.llvm_pointer_provenance_runtime_bytes)
             progress_required = {
                 "allocator_cache_global", "arena_root_binding_count",
                 "arena_root_symbol",
@@ -1336,12 +1468,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             if (set(provenance_payload) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
+                    "bounded_scalar_address_offsets",
                     "call_depth_reductions", "module",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "read_only_pointer_returns", "records",
                     "stack_local_fills", "stack_local_initializers"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v26" or
+                    "ebpfos-llvm-pointer-provenance-v27" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

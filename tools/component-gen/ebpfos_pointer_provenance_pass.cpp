@@ -72,6 +72,8 @@ unsigned LLVMGetEnumAttributeKindForName(const char *, size_t);
 LLVMAttributeRef LLVMCreateEnumAttribute(LLVMContextRef, unsigned,
                                          uint64_t);
 LLVMAttributeRef LLVMGetEnumAttributeAtIndex(LLVMValueRef, unsigned, unsigned);
+LLVMAttributeRef LLVMGetCallSiteEnumAttribute(LLVMValueRef, unsigned,
+                                              unsigned);
 void LLVMAddAttributeAtIndex(LLVMValueRef, unsigned, LLVMAttributeRef);
 void LLVMAddCallSiteAttribute(LLVMValueRef, unsigned, LLVMAttributeRef);
 void LLVMRemoveEnumAttributeAtIndex(LLVMValueRef, unsigned, unsigned);
@@ -94,6 +96,7 @@ LLVMValueRef LLVMIsAUnreachableInst(LLVMValueRef);
 LLVMValueRef LLVMIsAIntToPtrInst(LLVMValueRef);
 LLVMValueRef LLVMIsAPtrToIntInst(LLVMValueRef);
 LLVMValueRef LLVMIsABinaryOperator(LLVMValueRef);
+unsigned LLVMGetInstructionOpcode(LLVMValueRef);
 LLVMUseRef LLVMGetFirstUse(LLVMValueRef);
 LLVMUseRef LLVMGetNextUse(LLVMUseRef);
 LLVMValueRef LLVMGetUser(LLVMUseRef);
@@ -161,6 +164,8 @@ LLVMValueRef LLVMBuildStore(LLVMBuilderRef, LLVMValueRef, LLVMValueRef);
 LLVMValueRef LLVMBuildLoad2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
                             const char *);
 void LLVMSetVolatile(LLVMValueRef, int);
+int LLVMGetVolatile(LLVMValueRef);
+unsigned LLVMGetOrdering(LLVMValueRef);
 unsigned LLVMGetAlignment(LLVMValueRef);
 void LLVMSetAlignment(LLVMValueRef, unsigned);
 LLVMValueRef LLVMConstNull(LLVMTypeRef);
@@ -662,6 +667,51 @@ struct StackLocalFill {
     unsigned store_count = 0;
     unsigned call_instruction_ordinal = 0;
 };
+
+struct BoundedScalarAddressOffset {
+  LLVMValueRef caller = nullptr;
+  LLVMValueRef length_callee = nullptr;
+  LLVMValueRef length_call = nullptr;
+  LLVMValueRef length_increment = nullptr;
+  LLVMValueRef allocation_callee = nullptr;
+  LLVMValueRef allocation_call = nullptr;
+  LLVMValueRef allocation_null_compare = nullptr;
+  LLVMValueRef allocation_null_branch = nullptr;
+  LLVMValueRef allocation_success_phi = nullptr;
+  LLVMValueRef allocation_success_return = nullptr;
+  LLVMValueRef copy_callee = nullptr;
+  LLVMValueRef copy_call = nullptr;
+  LLVMValueRef terminator_gep = nullptr;
+  LLVMValueRef terminator_store = nullptr;
+  std::string length_contract;
+  std::string allocation_contract;
+  unsigned allocation_size_argument_index = 0;
+  unsigned length_call_instruction_ordinal = 0;
+  unsigned length_increment_instruction_ordinal = 0;
+  unsigned allocation_call_instruction_ordinal = 0;
+  unsigned allocation_null_compare_instruction_ordinal = 0;
+  unsigned allocation_null_branch_instruction_ordinal = 0;
+  unsigned allocation_success_phi_instruction_ordinal = 0;
+  unsigned allocation_success_return_instruction_ordinal = 0;
+  unsigned copy_call_instruction_ordinal = 0;
+  unsigned terminator_gep_instruction_ordinal = 0;
+  unsigned terminator_store_instruction_ordinal = 0;
+  uint64_t runtime_arena_bytes = 0;
+};
+
+struct SizedAllocatorContract {
+  const char *function_name;
+  unsigned size_argument_index;
+  const char *identity;
+};
+
+static constexpr SizedAllocatorContract sized_allocator_contracts[] = {
+    {"__kmalloc_node_track_caller_noprof", 0,
+     "pinned-linux-alloc-size-1-nonnull-span-v1"},
+};
+
+static constexpr char canonical_strlen_contract[] =
+    "pinned-linux-strlen-valid-nul-object-byte-distance-v1";
 
 struct ArenaPointerIdentity {
     LLVMValueRef caller = nullptr;
@@ -1762,6 +1812,428 @@ std::vector<StackLocalFill> lower_exact_stack_local_fills(
     LLVMInstructionEraseFromParent(relation.call);
   }
   LLVMDisposeBuilder(builder);
+  return relations;
+}
+
+std::vector<LLVMValueRef> value_users(LLVMValueRef value) {
+  std::vector<LLVMValueRef> users;
+  for (LLVMUseRef use = LLVMGetFirstUse(value); use;
+       use = LLVMGetNextUse(use))
+    users.push_back(LLVMGetUser(use));
+  return users;
+}
+
+bool exact_value_users(LLVMValueRef value,
+                       std::vector<LLVMValueRef> expected) {
+  std::vector<LLVMValueRef> users = value_users(value);
+  if (users.size() != expected.size())
+    return false;
+  for (LLVMValueRef user : users) {
+    auto match = std::find(expected.begin(), expected.end(), user);
+    if (match == expected.end())
+      return false;
+    expected.erase(match);
+  }
+  return expected.empty();
+}
+
+LLVMValueRef next_semantic_instruction(LLVMValueRef instruction) {
+  LLVMValueRef next = LLVMGetNextInstruction(instruction);
+  while (next && debug_intrinsic_call(next))
+    next = LLVMGetNextInstruction(next);
+  return next;
+}
+
+bool exact_i64_constant(LLVMValueRef value, uint64_t expected) {
+  return LLVMIsAConstantInt(value) &&
+         LLVMGetTypeKind(LLVMTypeOf(value)) == 8 &&
+         LLVMGetIntTypeWidth(LLVMTypeOf(value)) == 64 &&
+         LLVMConstIntGetZExtValue(value) == expected;
+}
+
+bool canonical_strlen_signature(LLVMValueRef callee, LLVMValueRef call) {
+  LLVMTypeRef function_type = LLVMGlobalGetValueType(callee);
+  if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
+      LLVMIsFunctionVarArg(function_type) ||
+      LLVMGetTypeKind(LLVMGetReturnType(function_type)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMGetReturnType(function_type)) != 64 ||
+      LLVMCountParamTypes(function_type) != 1 ||
+      LLVMGetFunctionCallConv(callee) != 0 ||
+      LLVMGetInstructionCallConv(call) != 0 ||
+      LLVMGetTypeKind(LLVMTypeOf(call)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(call)) != 64 ||
+      LLVMCountParams(callee) != 1 || LLVMGetNumArgOperands(call) != 1)
+    return false;
+  LLVMTypeRef parameter = nullptr;
+  LLVMGetParamTypes(function_type, &parameter);
+  return LLVMGetTypeKind(parameter) == 12 &&
+         LLVMGetTypeKind(LLVMTypeOf(LLVMGetArgOperand(call, 0))) == 12;
+}
+
+bool canonical_component_memcpy_signature(LLVMValueRef callee,
+                                          LLVMValueRef call) {
+  LLVMTypeRef function_type = LLVMGlobalGetValueType(callee);
+  if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
+      LLVMIsFunctionVarArg(function_type) ||
+      LLVMGetTypeKind(LLVMGetReturnType(function_type)) != 0 ||
+      LLVMCountParamTypes(function_type) != 4 ||
+      LLVMGetFunctionCallConv(callee) != 0 ||
+      LLVMGetInstructionCallConv(call) != 0 ||
+      LLVMGetTypeKind(LLVMTypeOf(call)) != 0 || LLVMGetFirstUse(call) ||
+      LLVMCountParams(callee) != 4 || LLVMGetNumArgOperands(call) != 4)
+    return false;
+  LLVMTypeRef parameters[4] = {};
+  LLVMGetParamTypes(function_type, parameters);
+  return LLVMGetTypeKind(parameters[0]) == 12 &&
+         LLVMGetTypeKind(parameters[1]) == 12 &&
+         LLVMGetTypeKind(parameters[2]) == 8 &&
+         LLVMGetIntTypeWidth(parameters[2]) == 64 &&
+         LLVMGetTypeKind(parameters[3]) == 8 &&
+         LLVMGetIntTypeWidth(parameters[3]) == 1;
+}
+
+const SizedAllocatorContract *sized_allocator_contract(
+    LLVMValueRef callee, LLVMValueRef call) {
+  const SizedAllocatorContract *contract = nullptr;
+  for (const SizedAllocatorContract &candidate : sized_allocator_contracts)
+    if (name(callee) == candidate.function_name) {
+      if (contract)
+        fail("eBPFOS sized allocator contract identity is ambiguous");
+      contract = &candidate;
+    }
+  if (!contract)
+    return nullptr;
+  LLVMTypeRef function_type = LLVMGlobalGetValueType(callee);
+  const unsigned parameter_count = function_type &&
+          LLVMGetTypeKind(function_type) == 9
+      ? LLVMCountParamTypes(function_type)
+      : 0;
+  if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
+      LLVMIsFunctionVarArg(function_type) ||
+      LLVMGetTypeKind(LLVMGetReturnType(function_type)) != 12 ||
+      parameter_count != 4 ||
+      contract->size_argument_index >= parameter_count ||
+      LLVMGetFunctionCallConv(callee) != 0 ||
+      LLVMGetInstructionCallConv(call) != 0 ||
+      LLVMGetTypeKind(LLVMTypeOf(call)) != 12 ||
+      LLVMCountParams(callee) != parameter_count ||
+      LLVMGetNumArgOperands(call) != parameter_count)
+    return nullptr;
+  std::vector<LLVMTypeRef> parameters(parameter_count);
+  LLVMGetParamTypes(function_type, parameters.data());
+  static constexpr char noalias_name[] = "noalias";
+  const unsigned noalias_kind = LLVMGetEnumAttributeKindForName(
+      noalias_name, sizeof(noalias_name) - 1);
+  if (!noalias_kind ||
+      !LLVMGetCallSiteEnumAttribute(call, 0, noalias_kind) ||
+      LLVMGetTypeKind(parameters[0]) != 8 ||
+      LLVMGetIntTypeWidth(parameters[0]) != 64 ||
+      LLVMGetTypeKind(parameters[1]) != 8 ||
+      LLVMGetIntTypeWidth(parameters[1]) != 32 ||
+      LLVMGetTypeKind(parameters[2]) != 8 ||
+      LLVMGetIntTypeWidth(parameters[2]) != 32 ||
+      LLVMGetTypeKind(parameters[3]) != 8 ||
+      LLVMGetIntTypeWidth(parameters[3]) != 64)
+    return nullptr;
+  return contract;
+}
+
+bool unique_block_predecessor(LLVMValueRef function,
+                              LLVMBasicBlockRef target,
+                              LLVMValueRef expected_terminator) {
+  unsigned predecessors = 0;
+  for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+       block = LLVMGetNextBasicBlock(block)) {
+    LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+    if (!terminator)
+      continue;
+    for (unsigned index = 0; index < LLVMGetNumSuccessors(terminator);
+         ++index) {
+      if (LLVMGetSuccessor(terminator, index) != target)
+        continue;
+      if (terminator != expected_terminator)
+        return false;
+      ++predecessors;
+    }
+  }
+  return predecessors == 1;
+}
+
+bool analyze_bounded_scalar_address_offset(
+    LLVMValueRef caller, LLVMValueRef length_call, uint64_t runtime_bytes,
+    BoundedScalarAddressOffset &relation) {
+  static constexpr char strlen_name[] = "strlen";
+  static constexpr char memcpy_name[] =
+      "__ebpfos_component_llvm_memcpy_p0_p0_i64";
+  LLVMValueRef length_callee = LLVMGetCalledValue(length_call);
+  if (!length_callee || !LLVMIsAFunction(length_callee) ||
+      name(length_callee) != strlen_name ||
+      !canonical_strlen_signature(length_callee, length_call))
+    return false;
+
+  std::vector<LLVMValueRef> length_users = value_users(length_call);
+  if (length_users.size() != 3)
+    return false;
+  LLVMValueRef length_increment = nullptr;
+  LLVMValueRef copy_call = nullptr;
+  LLVMValueRef terminator_gep = nullptr;
+  for (LLVMValueRef user : length_users) {
+    if (LLVMIsABinaryOperator(user) &&
+        LLVMGetInstructionOpcode(user) == 8 &&
+        LLVMGetNumOperands(user) == 2 &&
+        LLVMGetOperand(user, 0) == length_call &&
+        exact_i64_constant(LLVMGetOperand(user, 1), 1)) {
+      if (length_increment)
+        return false;
+      length_increment = user;
+      continue;
+    }
+    if (LLVMIsACallInst(user) && LLVMGetNumArgOperands(user) == 4 &&
+        LLVMGetArgOperand(user, 2) == length_call) {
+      LLVMValueRef callee = LLVMGetCalledValue(user);
+      if (!callee || !LLVMIsAFunction(callee) ||
+          name(callee) != memcpy_name ||
+          !canonical_component_memcpy_signature(callee, user) || copy_call)
+        return false;
+      copy_call = user;
+      continue;
+    }
+    if (LLVMIsAGetElementPtrInst(user) &&
+        LLVMGetNumOperands(user) == 2 &&
+        LLVMGetOperand(user, 1) == length_call &&
+        LLVMGetTypeKind(LLVMGetGEPSourceElementType(user)) == 8 &&
+        LLVMGetIntTypeWidth(LLVMGetGEPSourceElementType(user)) == 8) {
+      if (terminator_gep)
+        return false;
+      terminator_gep = user;
+      continue;
+    }
+    return false;
+  }
+  if (!length_increment || !copy_call || !terminator_gep ||
+      !exact_value_users(length_call,
+                         {length_increment, copy_call, terminator_gep}))
+    return false;
+
+  std::vector<LLVMValueRef> increment_users = value_users(length_increment);
+  if (increment_users.size() != 1 ||
+      !LLVMIsACallInst(increment_users.front()))
+    return false;
+  LLVMValueRef allocation_call = increment_users.front();
+  LLVMValueRef allocation_callee = LLVMGetCalledValue(allocation_call);
+  if (!allocation_callee || !LLVMIsAFunction(allocation_callee))
+    return false;
+  const SizedAllocatorContract *contract =
+      sized_allocator_contract(allocation_callee, allocation_call);
+  if (!contract ||
+      LLVMGetArgOperand(allocation_call,
+                        contract->size_argument_index) != length_increment ||
+      !exact_value_users(length_increment, {allocation_call}))
+    return false;
+
+  LLVMValueRef copy_callee = LLVMGetCalledValue(copy_call);
+  LLVMValueRef copy_destination = LLVMGetArgOperand(copy_call, 0);
+  LLVMValueRef copy_source = LLVMGetArgOperand(copy_call, 1);
+  LLVMValueRef copy_volatile = LLVMGetArgOperand(copy_call, 3);
+  if (copy_destination != allocation_call ||
+      copy_source != LLVMGetArgOperand(length_call, 0) ||
+      !LLVMIsAConstantInt(copy_volatile) ||
+      LLVMGetTypeKind(LLVMTypeOf(copy_volatile)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(copy_volatile)) != 1 ||
+      LLVMConstIntGetZExtValue(copy_volatile) != 0 ||
+      LLVMGetOperand(terminator_gep, 0) != allocation_call)
+    return false;
+
+  LLVMValueRef terminator_store = next_semantic_instruction(terminator_gep);
+  if (next_semantic_instruction(copy_call) != terminator_gep ||
+      !terminator_store || !LLVMIsAStoreInst(terminator_store) ||
+      LLVMGetNumOperands(terminator_store) != 2 ||
+      LLVMGetOperand(terminator_store, 1) != terminator_gep ||
+      LLVMGetVolatile(terminator_store) ||
+      LLVMGetOrdering(terminator_store) != 0 ||
+      !LLVMIsAConstantInt(LLVMGetOperand(terminator_store, 0)) ||
+      LLVMGetTypeKind(LLVMTypeOf(LLVMGetOperand(terminator_store, 0))) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(LLVMGetOperand(terminator_store, 0))) !=
+          8 ||
+      LLVMConstIntGetZExtValue(LLVMGetOperand(terminator_store, 0)) != 0 ||
+      !exact_value_users(terminator_gep, {terminator_store}))
+    return false;
+
+  LLVMBasicBlockRef source_block = LLVMGetInstructionParent(length_call);
+  LLVMBasicBlockRef allocation_block =
+      LLVMGetInstructionParent(allocation_call);
+  LLVMBasicBlockRef copy_block = LLVMGetInstructionParent(copy_call);
+  if (!source_block || source_block != LLVMGetInstructionParent(
+                                    length_increment) ||
+      source_block != allocation_block || !copy_block ||
+      copy_block != LLVMGetInstructionParent(terminator_gep) ||
+      copy_block != LLVMGetInstructionParent(terminator_store))
+    return false;
+
+  LLVMValueRef null_compare = nullptr;
+  for (LLVMUseRef use = LLVMGetFirstUse(allocation_call); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (!LLVMIsAICmpInst(user) || LLVMGetICmpPredicate(user) != 32 ||
+        LLVMGetNumOperands(user) != 2 ||
+        !((LLVMGetOperand(user, 0) == allocation_call &&
+           LLVMIsNull(LLVMGetOperand(user, 1))) ||
+          (LLVMGetOperand(user, 1) == allocation_call &&
+           LLVMIsNull(LLVMGetOperand(user, 0)))))
+      continue;
+    if (null_compare)
+      return false;
+    null_compare = user;
+  }
+  if (!null_compare || LLVMGetInstructionParent(null_compare) !=
+                           allocation_block ||
+      next_semantic_instruction(allocation_call) != null_compare)
+    return false;
+  std::vector<LLVMValueRef> null_users = value_users(null_compare);
+  if (null_users.size() != 1 || !LLVMIsABranchInst(null_users.front()))
+    return false;
+  LLVMValueRef null_branch = null_users.front();
+  if (LLVMGetInstructionParent(null_branch) != allocation_block ||
+      next_semantic_instruction(null_compare) != null_branch ||
+      LLVMGetBasicBlockTerminator(allocation_block) != null_branch ||
+      LLVMGetNumOperands(null_branch) != 3 ||
+      LLVMGetOperand(null_branch, 0) != null_compare ||
+      LLVMGetNumSuccessors(null_branch) != 2 ||
+      LLVMGetSuccessor(null_branch, 1) != copy_block ||
+      !unique_block_predecessor(caller, copy_block, null_branch))
+    return false;
+
+  LLVMValueRef success_phi = nullptr;
+  for (LLVMUseRef use = LLVMGetFirstUse(allocation_call); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (!LLVMIsAPHINode(user))
+      continue;
+    if (success_phi)
+      return false;
+    success_phi = user;
+  }
+  if (!success_phi ||
+      !exact_value_users(allocation_call,
+                         {null_compare, copy_call, terminator_gep,
+                          success_phi}))
+    return false;
+  unsigned success_incoming_count = 0;
+  for (unsigned index = 0; index < LLVMCountIncoming(success_phi); ++index)
+    if (LLVMGetIncomingValue(success_phi, index) == allocation_call) {
+      if (LLVMGetIncomingBlock(success_phi, index) != copy_block)
+        return false;
+      ++success_incoming_count;
+    }
+  if (success_incoming_count != 1)
+    return false;
+  LLVMBasicBlockRef return_block = LLVMGetInstructionParent(success_phi);
+  LLVMValueRef copy_branch = LLVMGetBasicBlockTerminator(copy_block);
+  std::vector<LLVMValueRef> success_users = value_users(success_phi);
+  LLVMValueRef success_return = success_users.size() == 1
+      ? success_users.front()
+      : nullptr;
+  if (!return_block || !copy_branch ||
+      next_semantic_instruction(terminator_store) != copy_branch ||
+      !LLVMIsABranchInst(copy_branch) ||
+      LLVMGetNumSuccessors(copy_branch) != 1 ||
+      LLVMGetSuccessor(copy_branch, 0) != return_block ||
+      !success_return || !LLVMIsAReturnInst(success_return) ||
+      LLVMGetInstructionParent(success_return) != return_block ||
+      LLVMGetNumOperands(success_return) != 1 ||
+      LLVMGetOperand(success_return, 0) != success_phi ||
+      !exact_value_users(success_phi, {success_return}))
+    return false;
+
+  const unsigned length_ordinal = instruction_ordinal(caller, length_call);
+  const unsigned increment_ordinal =
+      instruction_ordinal(caller, length_increment);
+  const unsigned allocation_ordinal =
+      instruction_ordinal(caller, allocation_call);
+  const unsigned compare_ordinal = instruction_ordinal(caller, null_compare);
+  const unsigned branch_ordinal = instruction_ordinal(caller, null_branch);
+  const unsigned success_phi_ordinal =
+      instruction_ordinal(caller, success_phi);
+  const unsigned success_return_ordinal =
+      instruction_ordinal(caller, success_return);
+  const unsigned copy_ordinal = instruction_ordinal(caller, copy_call);
+  const unsigned gep_ordinal = instruction_ordinal(caller, terminator_gep);
+  const unsigned store_ordinal = instruction_ordinal(caller, terminator_store);
+  if (!(length_ordinal < increment_ordinal &&
+        increment_ordinal < allocation_ordinal &&
+        allocation_ordinal < compare_ordinal &&
+        compare_ordinal < branch_ordinal && branch_ordinal < copy_ordinal &&
+        copy_ordinal < gep_ordinal && gep_ordinal < store_ordinal &&
+        store_ordinal < success_phi_ordinal &&
+        success_phi_ordinal < success_return_ordinal))
+    return false;
+
+  relation.caller = caller;
+  relation.length_callee = length_callee;
+  relation.length_call = length_call;
+  relation.length_increment = length_increment;
+  relation.allocation_callee = allocation_callee;
+  relation.allocation_call = allocation_call;
+  relation.allocation_null_compare = null_compare;
+  relation.allocation_null_branch = null_branch;
+  relation.allocation_success_phi = success_phi;
+  relation.allocation_success_return = success_return;
+  relation.copy_callee = copy_callee;
+  relation.copy_call = copy_call;
+  relation.terminator_gep = terminator_gep;
+  relation.terminator_store = terminator_store;
+  relation.length_contract = canonical_strlen_contract;
+  relation.allocation_contract = contract->identity;
+  relation.allocation_size_argument_index = contract->size_argument_index;
+  relation.length_call_instruction_ordinal = length_ordinal;
+  relation.length_increment_instruction_ordinal = increment_ordinal;
+  relation.allocation_call_instruction_ordinal = allocation_ordinal;
+  relation.allocation_null_compare_instruction_ordinal = compare_ordinal;
+  relation.allocation_null_branch_instruction_ordinal = branch_ordinal;
+  relation.allocation_success_phi_instruction_ordinal = success_phi_ordinal;
+  relation.allocation_success_return_instruction_ordinal =
+      success_return_ordinal;
+  relation.copy_call_instruction_ordinal = copy_ordinal;
+  relation.terminator_gep_instruction_ordinal = gep_ordinal;
+  relation.terminator_store_instruction_ordinal = store_ordinal;
+  relation.runtime_arena_bytes = runtime_bytes;
+  return true;
+}
+
+std::vector<BoundedScalarAddressOffset>
+discover_bounded_scalar_address_offsets(LLVMModuleRef module,
+                                        uint64_t runtime_bytes) {
+  std::vector<BoundedScalarAddressOffset> relations;
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller))
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block))
+      for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+           instruction; instruction = LLVMGetNextInstruction(instruction)) {
+        if (!LLVMIsACallInst(instruction) || debug_intrinsic_call(instruction))
+          continue;
+        BoundedScalarAddressOffset relation;
+        if (analyze_bounded_scalar_address_offset(
+                caller, instruction, runtime_bytes, relation))
+          relations.push_back(std::move(relation));
+      }
+  if (relations.empty())
+    fail("eBPFOS bounded scalar address-offset relation is absent");
+  std::sort(
+      relations.begin(), relations.end(),
+      [](const BoundedScalarAddressOffset &left,
+         const BoundedScalarAddressOffset &right) {
+        if (name(left.caller) != name(right.caller))
+          return name(left.caller) < name(right.caller);
+        if (left.length_call_instruction_ordinal !=
+            right.length_call_instruction_ordinal)
+          return left.length_call_instruction_ordinal <
+                 right.length_call_instruction_ordinal;
+        return name(left.length_callee) < name(right.length_callee);
+      });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].length_call == relations[index].length_call)
+      fail("eBPFOS bounded scalar address-offset identity is ambiguous");
   return relations;
 }
 
@@ -3576,7 +4048,7 @@ int main(int argc, char **argv) {
   const uint64_t runtime_bytes = std::stoull(argv[5], nullptr, 0);
   const std::string transformed_output = argv[6];
   const std::string sidecar_output = argv[7];
-  if (runtime_bytes < 8 || runtime_bytes > UINT32_MAX)
+  if (runtime_bytes < 8 || runtime_bytes > INT32_MAX)
     fail("successor mutable arena boundary is invalid");
 
   LLVMContextRef context = LLVMContextCreate();
@@ -3674,6 +4146,9 @@ int main(int argc, char **argv) {
       inline_stack_local_initializers(context, module);
   const std::vector<StackLocalFill> stack_local_fills =
       lower_exact_stack_local_fills(context, module);
+  const std::vector<BoundedScalarAddressOffset>
+      bounded_scalar_address_offsets =
+          discover_bounded_scalar_address_offsets(module, runtime_bytes);
   const Relation *progress_cache_relation = nullptr;
   for (const Relation &relation : relations) {
     if (relation.mutable_arena || relation.allocator_cache_global.empty() ||
@@ -3937,7 +4412,109 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v26\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v27\",\n"
+          << "  \"bounded_scalar_address_offsets\": [\n";
+  for (size_t index = 0; index < bounded_scalar_address_offsets.size();
+       ++index) {
+    const BoundedScalarAddressOffset &relation =
+        bounded_scalar_address_offsets[index];
+    const std::string identity =
+        "llvm-bounded-scalar-address-offset:" + name(relation.caller) + ":" +
+        std::to_string(relation.length_call_instruction_ordinal) + "->" +
+        name(relation.length_callee) + ":" +
+        std::to_string(relation.length_increment_instruction_ordinal) + ":" +
+        std::to_string(relation.allocation_call_instruction_ordinal) + "->" +
+        name(relation.allocation_callee) + "[" +
+        std::to_string(relation.allocation_size_argument_index) + "]:" +
+        std::to_string(
+            relation.allocation_null_compare_instruction_ordinal) + ":" +
+        std::to_string(
+            relation.allocation_null_branch_instruction_ordinal) + ":" +
+        std::to_string(relation.copy_call_instruction_ordinal) + "->" +
+        name(relation.copy_callee) + ":" +
+        std::to_string(relation.terminator_gep_instruction_ordinal) + ":" +
+        std::to_string(relation.terminator_store_instruction_ordinal) + ":" +
+        std::to_string(
+            relation.allocation_success_phi_instruction_ordinal) + ":" +
+        std::to_string(
+            relation.allocation_success_return_instruction_ordinal) + ":" +
+        std::to_string(relation.runtime_arena_bytes);
+    sidecar << "    {\n"
+            << "      \"allocation_call_instruction_ordinal\": "
+            << relation.allocation_call_instruction_ordinal << ",\n"
+            << "      \"allocation_contract\": \""
+            << escape(relation.allocation_contract) << "\",\n"
+            << "      \"allocation_function\": \""
+            << escape(name(relation.allocation_callee)) << "\",\n"
+            << "      \"allocation_null_branch_instruction_ordinal\": "
+            << relation.allocation_null_branch_instruction_ordinal << ",\n"
+            << "      \"allocation_null_compare_instruction_ordinal\": "
+            << relation.allocation_null_compare_instruction_ordinal << ",\n"
+            << "      \"allocation_result_noalias\": true,\n"
+            << "      \"allocation_result_use_closure\": "
+               "\"null-check-copy-gep-success-phi-return\",\n"
+            << "      \"allocation_result_use_count\": 4,\n"
+            << "      \"allocation_size_argument_index\": "
+            << relation.allocation_size_argument_index << ",\n"
+            << "      \"allocation_size_relation\": "
+               "\"exact-length-plus-one\",\n"
+            << "      \"allocation_success_phi_instruction_ordinal\": "
+            << relation.allocation_success_phi_instruction_ordinal << ",\n"
+            << "      \"allocation_success_return_instruction_ordinal\": "
+            << relation.allocation_success_return_instruction_ordinal
+            << ",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.caller)) << "\",\n"
+            << "      \"copy_call_instruction_ordinal\": "
+            << relation.copy_call_instruction_ordinal << ",\n"
+            << "      \"copy_function\": \""
+            << escape(name(relation.copy_callee)) << "\",\n"
+            << "      \"copy_input_is_volatile\": false,\n"
+            << "      \"copy_length_relation\": "
+               "\"exact-length-result\",\n"
+            << "      \"copy_source_relation\": "
+               "\"same-ssa-source-as-length\",\n"
+            << "      \"destination_relation\": "
+               "\"same-noalias-allocation-result\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"length_call_instruction_ordinal\": "
+            << relation.length_call_instruction_ordinal << ",\n"
+            << "      \"length_contract\": \""
+            << escape(relation.length_contract) << "\",\n"
+            << "      \"length_function\": \""
+            << escape(name(relation.length_callee)) << "\",\n"
+            << "      \"length_increment\": 1,\n"
+            << "      \"length_increment_instruction_ordinal\": "
+            << relation.length_increment_instruction_ordinal << ",\n"
+            << "      \"length_result_bits\": 64,\n"
+            << "      \"length_result_use_count\": 3,\n"
+            << "      \"nonnull_allocation_span\": "
+               "\"length-plus-one-within-successor-runtime-arena\",\n"
+            << "      \"nonnull_successor_relation\": "
+               "\"direct-false-edge-unique-predecessor\",\n"
+            << "      \"nonwrapping_premise\": "
+               "\"valid-nul-terminated-object-plus-successful-successor-sized-allocation\",\n"
+            << "      \"relation_kind\": "
+               "\"bounded-scalar-address-offset\",\n"
+            << "      \"runtime_arena_bytes\": "
+            << relation.runtime_arena_bytes << ",\n"
+            << "      \"successful_path_length_upper_bound\": "
+            << relation.runtime_arena_bytes - 1 << ",\n"
+            << "      \"terminator_gep_instruction_ordinal\": "
+            << relation.terminator_gep_instruction_ordinal << ",\n"
+            << "      \"terminator_store_instruction_ordinal\": "
+            << relation.terminator_store_instruction_ordinal << ",\n"
+            << "      \"terminator_store_volatile\": false,\n"
+            << "      \"terminator_value\": 0,\n"
+            << "      \"terminator_width_bytes\": 1,\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\"\n"
+            << "    }"
+            << (index + 1 == bounded_scalar_address_offsets.size() ? "\n"
+                                                                    : ",\n");
+  }
+  sidecar << "  ],\n"
           << "  \"call_depth_reductions\": [\n";
   for (size_t index = 0; index < call_depth_reductions.size(); ++index) {
     const CallDepthReduction &reduction = call_depth_reductions[index];

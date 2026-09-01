@@ -19,6 +19,74 @@ class PointerProvenanceTest(unittest.TestCase):
     self.assertEqual(request.FORMAT_VERSION, 3)
     self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 32)
     self.assertEqual(request.HEADER.size, 240)
+    self.assertEqual(request.VERIFIER_POINTER_RESULT_CALL_FRAMES, 1)
+    self.assertEqual(request.VERIFIER_BOUNDED_SCALAR_CALL_FRAMES, 1)
+    self.assertEqual(request.MAX_COMPONENT_CALL_DEPTH, 6)
+
+  def test_bounded_scalar_stub_is_exact(self) -> None:
+    program = bytearray(bytes([request.BPF_EXIT]) + bytes(7))
+    entry = request.append_verifier_bounded_scalar_stub(program, 4096)
+    self.assertEqual(entry, 8)
+    self.assertEqual(program[entry:], b"".join((
+        struct.pack("<BBhi", request.BPF_LDX_B, 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_ADD64_IMM, 1, 0, 4095),
+        struct.pack("<BBhi", request.BPF_LDX_B, 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_CALL, 0, 0,
+                    request.BPF_FUNC_KTIME_GET_NS),
+        struct.pack("<BBhi", request.BPF_JLT_IMM, 0, 1, 4096),
+        struct.pack("<BBhi", request.BPF_MOV64_IMM, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    for bound in (0, -1, 0x80000000, True):
+      with self.assertRaisesRegex(
+          request.RequestError, "bounded scalar stub is malformed"):
+        request.append_verifier_bounded_scalar_stub(bytearray(), bound)
+    with self.assertRaisesRegex(
+        request.RequestError, "bounded scalar stub is malformed"):
+      request.append_verifier_bounded_scalar_stub(bytearray(b"x"), 8)
+
+  def test_bounded_scalar_call_mapping_is_exact(self) -> None:
+    caller = {"id": "caller-id", "aliases": ["copy_string"]}
+    length = {"id": "length-id", "aliases": ["strlen"]}
+    allocation = {
+        "id": "allocation-id",
+        "aliases": ["__kmalloc_node_track_caller_noprof"],
+    }
+    copy = {
+        "id": "copy-id",
+        "aliases": ["__ebpfos_component_llvm_memcpy_p0_p0_i64"],
+    }
+    owners = [caller, length, allocation, copy]
+    direct = {"caller-id": {8: length, 24: allocation, 40: copy}}
+    relation = {
+        "identity": "relation-id",
+        "caller_function": "copy_string",
+        "length_function": "strlen",
+        "allocation_function": "__kmalloc_node_track_caller_noprof",
+        "copy_function": "__ebpfos_component_llvm_memcpy_p0_p0_i64",
+        "runtime_arena_bytes": 4096,
+    }
+    mapped = request.bpf_bounded_scalar_address_offset_call_sites(
+        owners, direct, set(), [relation], 4096)
+    self.assertEqual(len(mapped), 1)
+    self.assertEqual(mapped[0]["caller_component_identity"], "caller-id")
+    self.assertEqual(mapped[0]["length_component_identity"], "length-id")
+    self.assertEqual(mapped[0]["allocation_component_identity"],
+                     "allocation-id")
+    self.assertEqual(mapped[0]["copy_component_identity"], "copy-id")
+    self.assertEqual(mapped[0]["length_call_place"], 8)
+    self.assertEqual(mapped[0]["allocation_call_place"], 24)
+    self.assertEqual(mapped[0]["copy_call_place"], 40)
+    with self.assertRaisesRegex(
+        request.RequestError, "call relation is not admissible"):
+      request.bpf_bounded_scalar_address_offset_call_sites(
+          owners, direct, {8}, [relation], 4096)
+    with self.assertRaisesRegex(
+        request.RequestError, "does not bind one BPF call"):
+      request.bpf_bounded_scalar_address_offset_call_sites(
+          owners, {"caller-id": {8: length, 16: length,
+                                  24: allocation, 40: copy}},
+          set(), [relation], 4096)
 
   def test_packed_call_depth_reserves_pointer_result_frame(self) -> None:
     self.assertEqual(request.UPSTREAM_MAX_CALL_FRAMES, 8)
@@ -1113,6 +1181,103 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
           ["clang", "-target", "bpf", "-O1", "-g", "-S", "-emit-llvm",
            str(c_source), "-o", str(source)], check=True)
       source_ir = source.read_text()
+      bounded_declarations = """
+@bounded_length_sink = internal global i64 0
+declare i64 @strlen(ptr)
+declare i32 @bad_strlen_i32(ptr)
+declare ptr @__kmalloc_node_track_caller_noprof(i64, i32, i32, i64)
+declare ptr @uncontracted_allocator(i64, i32, i32, i64)
+declare void @__ebpfos_component_llvm_memcpy_p0_p0_i64(ptr, ptr, i64, i1)
+declare void @bad_component_memcpy(ptr, ptr, i32, i1)
+declare void @bounded_intervening_effect()
+"""
+
+      def bounded_function(
+          function_name: str, *, parameters: str = "ptr %source",
+          length_sequence: str = "%len = call i64 @strlen(ptr %source)",
+          after_length: str = "", allocator: str =
+          "__kmalloc_node_track_caller_noprof",
+          allocation_noalias: str = "noalias ",
+          copy_instruction: str =
+          "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64("
+          "ptr %dst, ptr %source, i64 %len, i1 false)",
+          gep_destination: str = "%dst", between_gep_store: str = "",
+          store_instruction: str = "store i8 0, ptr %end") -> str:
+        return f"""
+define ptr @{function_name}({parameters}) {{
+entry:
+  {length_sequence}
+  %size = add i64 %len, 1
+  {after_length}
+  %dst = call {allocation_noalias}ptr @{allocator}(
+      i64 %size, i32 0, i32 -1, i64 0)
+  %is_null = icmp eq ptr %dst, null
+  br i1 %is_null, label %failure, label %success
+
+success:
+  {copy_instruction}
+  %end = getelementptr i8, ptr {gep_destination}, i64 %len
+  {between_gep_store}
+  {store_instruction}
+  br label %done
+
+failure:
+  br label %done
+
+done:
+  %result = phi ptr [ null, %failure ], [ %dst, %success ]
+  ret ptr %result
+}}
+"""
+
+      bounded_definitions = [
+          bounded_function("exact_bounded_scalar_offset"),
+          bounded_function(
+              "reject_bounded_source_mismatch",
+              parameters="ptr %source, ptr %other",
+              copy_instruction=
+              "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64("
+              "ptr %dst, ptr %other, i64 %len, i1 false)"),
+          bounded_function(
+              "reject_bounded_destination_mismatch",
+              parameters="ptr %source, ptr %other",
+              gep_destination="%other"),
+          bounded_function(
+              "reject_bounded_nonzero_store",
+              store_instruction="store i8 1, ptr %end"),
+          bounded_function(
+              "reject_bounded_volatile_store",
+              store_instruction="store volatile i8 0, ptr %end"),
+          bounded_function(
+              "reject_bounded_uncontracted_allocator",
+              allocator="uncontracted_allocator"),
+          bounded_function(
+              "reject_bounded_missing_noalias", allocation_noalias=""),
+          bounded_function(
+              "reject_bounded_extra_length_use",
+              after_length="store i64 %len, ptr @bounded_length_sink"),
+          bounded_function(
+              "reject_bounded_intervening_instruction",
+              between_gep_store="call void @bounded_intervening_effect()"),
+          bounded_function(
+              "reject_bounded_length_signature",
+              length_sequence=(
+                  "%short = call i32 @bad_strlen_i32(ptr %source)\n"
+                  "  %len = zext i32 %short to i64")),
+          bounded_function(
+              "reject_bounded_copy_signature",
+              copy_instruction=(
+                  "%short_copy = trunc i64 %len to i32\n"
+                  "  call void @bad_component_memcpy("
+                  "ptr %dst, ptr %source, i32 %short_copy, i1 false)")),
+      ]
+      attribute_start = re.search(r"(?m)^attributes #", source_ir)
+      self.assertIsNotNone(attribute_start)
+      source_ir = (source_ir[:attribute_start.start()] +
+                   bounded_declarations +
+                   "".join(bounded_definitions) + "\n" +
+                   source_ir[attribute_start.start():])
+      source.write_text(source_ir)
       malformed_ir, malformed_declarations = re.subn(
           r"(declare[^\n]*@__ebpfos_component_llvm_memset_p0_i64\("
           r"[^\n]*i1 noundef zeroext)(\))",
@@ -1180,7 +1345,101 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v26")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v27")
+      self.assertEqual(len(payload["bounded_scalar_address_offsets"]), 1)
+      scalar_offset = payload["bounded_scalar_address_offsets"][0]
+      self.assertEqual(scalar_offset["caller_function"],
+                       "exact_bounded_scalar_offset")
+      self.assertEqual(scalar_offset["length_function"], "strlen")
+      self.assertEqual(
+          scalar_offset["length_contract"],
+          "pinned-linux-strlen-valid-nul-object-byte-distance-v1")
+      self.assertEqual(
+          scalar_offset["allocation_function"],
+          "__kmalloc_node_track_caller_noprof")
+      self.assertEqual(
+          scalar_offset["allocation_contract"],
+          "pinned-linux-alloc-size-1-nonnull-span-v1")
+      self.assertEqual(scalar_offset["allocation_size_argument_index"], 0)
+      self.assertTrue(scalar_offset["allocation_result_noalias"])
+      self.assertEqual(scalar_offset["allocation_result_use_count"], 4)
+      self.assertEqual(
+          scalar_offset["allocation_result_use_closure"],
+          "null-check-copy-gep-success-phi-return")
+      self.assertEqual(scalar_offset["length_result_use_count"], 3)
+      self.assertEqual(scalar_offset["length_result_bits"], 64)
+      self.assertEqual(scalar_offset["length_increment"], 1)
+      self.assertEqual(scalar_offset["allocation_size_relation"],
+                       "exact-length-plus-one")
+      self.assertEqual(scalar_offset["copy_function"],
+                       "__ebpfos_component_llvm_memcpy_p0_p0_i64")
+      self.assertEqual(scalar_offset["copy_length_relation"],
+                       "exact-length-result")
+      self.assertEqual(scalar_offset["copy_source_relation"],
+                       "same-ssa-source-as-length")
+      self.assertEqual(scalar_offset["destination_relation"],
+                       "same-noalias-allocation-result")
+      self.assertEqual(
+          scalar_offset["nonnull_allocation_span"],
+          "length-plus-one-within-successor-runtime-arena")
+      self.assertEqual(
+          scalar_offset["nonnull_successor_relation"],
+          "direct-false-edge-unique-predecessor")
+      self.assertEqual(
+          scalar_offset["nonwrapping_premise"],
+          "valid-nul-terminated-object-plus-successful-successor-sized-allocation")
+      self.assertEqual(scalar_offset["runtime_arena_bytes"], 33554432)
+      self.assertEqual(
+          scalar_offset["successful_path_length_upper_bound"], 33554431)
+      self.assertFalse(scalar_offset["copy_input_is_volatile"])
+      self.assertFalse(scalar_offset["terminator_store_volatile"])
+      self.assertEqual(scalar_offset["terminator_value"], 0)
+      self.assertEqual(scalar_offset["terminator_width_bytes"], 1)
+      self.assertEqual(scalar_offset["relation_kind"],
+                       "bounded-scalar-address-offset")
+      self.assertEqual(scalar_offset["transform"],
+                       "authentication-only-no-ir-rewrite")
+      scalar_ordinals = [
+          scalar_offset["length_call_instruction_ordinal"],
+          scalar_offset["length_increment_instruction_ordinal"],
+          scalar_offset["allocation_call_instruction_ordinal"],
+          scalar_offset["allocation_null_compare_instruction_ordinal"],
+          scalar_offset["allocation_null_branch_instruction_ordinal"],
+          scalar_offset["copy_call_instruction_ordinal"],
+          scalar_offset["terminator_gep_instruction_ordinal"],
+          scalar_offset["terminator_store_instruction_ordinal"],
+          scalar_offset["allocation_success_phi_instruction_ordinal"],
+          scalar_offset["allocation_success_return_instruction_ordinal"],
+      ]
+      self.assertEqual(scalar_ordinals, [1, 2, 3, 4, 5, 6, 7, 8, 11, 12])
+      self.assertEqual(
+          scalar_offset["identity"],
+          "llvm-bounded-scalar-address-offset:"
+          "exact_bounded_scalar_offset:1->strlen:2:3->"
+          "__kmalloc_node_track_caller_noprof[0]:4:5:6->"
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64:7:8:11:12:33554432")
+      self.assertTrue(scalar_offset["fail_closed_on_ambiguity"])
+      exact_scalar_ir = re.search(
+          r"define[^@]*@exact_bounded_scalar_offset\([^}]+\}",
+          pre_inline_ir)
+      self.assertIsNotNone(exact_scalar_ir)
+      self.assertIn("i64 %len, i1 false", exact_scalar_ir.group(0))
+      self.assertIn("getelementptr i8, ptr %dst, i64 %len",
+                    exact_scalar_ir.group(0))
+      self.assertIn("store i8 0, ptr %end", exact_scalar_ir.group(0))
+      for rejected_function in (
+          "reject_bounded_source_mismatch",
+          "reject_bounded_destination_mismatch",
+          "reject_bounded_nonzero_store",
+          "reject_bounded_volatile_store",
+          "reject_bounded_uncontracted_allocator",
+          "reject_bounded_missing_noalias",
+          "reject_bounded_extra_length_use",
+          "reject_bounded_intervening_instruction",
+          "reject_bounded_length_signature",
+          "reject_bounded_copy_signature"):
+        self.assertNotEqual(
+            scalar_offset["caller_function"], rejected_function)
       self.assertEqual(len(payload["call_depth_reductions"]), 1)
       depth_reduction = payload["call_depth_reductions"][0]
       self.assertEqual(depth_reduction["caller_function"], "consume_inode")
