@@ -45,6 +45,65 @@ class PointerProvenanceTest(unittest.TestCase):
         request.RequestError, "bounded scalar stub is malformed"):
       request.append_verifier_bounded_scalar_stub(bytearray(b"x"), 8)
 
+  def test_llvm_void_return_profiles_bind_definitions_and_aliases(self) -> None:
+    with tempfile.TemporaryDirectory() as directory:
+      source = Path(directory) / "returns.ll"
+      source.write_text(
+          "@void_alias = alias void (), ptr @void_body\n"
+          "define dso_local void @void_body(ptr %value) {\n"
+          "  ret void\n"
+          "}\n"
+          "define dso_local i64 @scalar_body() {\n"
+          "  ret i64 0\n"
+          "}\n"
+          "declare void @void_declaration()\n",
+          encoding="utf-8")
+      profiles = request.llvm_function_return_profiles((source,))
+      self.assertEqual(set(profiles), {
+          "void_alias", "void_body", "scalar_body"})
+      self.assertTrue(profiles["void_body"]["returns_void"])
+      self.assertEqual(
+          profiles["void_alias"]["definition_function"], "void_body")
+      self.assertEqual(profiles["void_alias"]["alias_chain"], ["void_alias"])
+      self.assertEqual(
+          profiles["void_alias"]["definition_sha256"],
+          profiles["void_body"]["definition_sha256"])
+      self.assertFalse(profiles["scalar_body"]["returns_void"])
+      self.assertNotIn("void_declaration", profiles)
+      selected = request.llvm_void_component_profiles(
+          {"aliases": ["void_alias", "void_body"]}, profiles)
+      self.assertEqual(
+          [profile["function"] for profile in selected],
+          ["void_alias", "void_body"])
+      with self.assertRaisesRegex(
+          request.RequestError, "ambiguous LLVM void ABI"):
+        request.llvm_void_component_profiles(
+            {"aliases": ["void_body", "scalar_body"]}, profiles)
+      with self.assertRaisesRegex(
+          request.RequestError, "ambiguous LLVM void ABI"):
+        request.llvm_void_component_profiles(
+            {"aliases": ["void_body", "missing_body"]}, profiles)
+      self.assertEqual(
+          request.llvm_void_component_profiles(
+              {"aliases": ["scalar_body", "missing_body"]}, profiles), [])
+
+      cycle = Path(directory) / "cycle.ll"
+      cycle.write_text(
+          "@cycle_a = alias void (), ptr @cycle_b\n"
+          "@cycle_b = alias void (), ptr @cycle_a\n",
+          encoding="utf-8")
+      with self.assertRaisesRegex(
+          request.RequestError, "alias cycle is ambiguous"):
+        request.llvm_function_return_profiles((cycle,))
+
+      duplicate = Path(directory) / "duplicate.ll"
+      duplicate.write_text(
+          "define void @void_body() {\n  ret void\n}\n",
+          encoding="utf-8")
+      with self.assertRaisesRegex(
+          request.RequestError, "return identity is ambiguous"):
+        request.llvm_function_return_profiles((source, duplicate))
+
   def test_bounded_scalar_call_mapping_is_exact(self) -> None:
     caller = {"id": "caller-id", "aliases": ["copy_string"]}
     length = {"id": "length-id", "aliases": ["strlen"]}
@@ -181,6 +240,72 @@ class PointerProvenanceTest(unittest.TestCase):
     with self.assertRaisesRegex(
         request.RequestError, "exceeds BPF jump range"):
       request.bind_verifier_noreturn_stub(
+          oversized, 0, oversized_stub, 0, len(oversized))
+
+  def test_void_return_projection_uses_one_local_scalar_stub(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    original = b"".join((
+        instruction(request.BPF_MOV64_IMM, destination=0, immediate=9),
+        instruction(request.BPF_JEQ_IMM, destination=0,
+                    offset=2, immediate=0),
+        instruction(request.BPF_LDDW, destination=1, immediate=7),
+        instruction(0, immediate=11),
+        instruction(request.BPF_EXIT),
+        instruction(request.BPF_MOV64_IMM, destination=0, immediate=3),
+        instruction(request.BPF_EXIT),
+    ))
+    program = bytearray(original)
+    exits = request.verifier_void_return_exit_places(
+        program, 0, len(program))
+    self.assertEqual(exits, [32, 48])
+    stub = request.append_verifier_void_return_stub(program)
+    component_end = len(program)
+    for place in exits:
+      displacement = request.bind_verifier_void_return_stub(
+          program, place, stub, 0, component_end)
+      opcode, registers, offset, immediate = struct.unpack_from(
+          "<BBhi", program, place)
+      self.assertEqual((opcode, registers, immediate),
+                       (request.BPF_JA, 0, 0))
+      self.assertEqual(offset, displacement)
+      self.assertEqual(place // 8 + 1 + offset, stub // 8)
+    self.assertEqual(program[stub:], b"".join((
+        instruction(request.BPF_MOV64_IMM, destination=0, immediate=0),
+        instruction(request.BPF_EXIT),
+    )))
+
+    loop = bytearray(instruction(request.BPF_JA, offset=-1))
+    self.assertEqual(
+        request.verifier_void_return_exit_places(loop, 0, len(loop)), [])
+    with self.assertRaisesRegex(
+        request.RequestError, "malformed LDDW"):
+      malformed_lddw = bytearray(
+          instruction(request.BPF_LDDW) + instruction(request.BPF_EXIT))
+      request.verifier_void_return_exit_places(
+          malformed_lddw, 0, len(malformed_lddw))
+    with self.assertRaisesRegex(
+        request.RequestError, "branch escapes"):
+      escaped = bytearray(instruction(request.BPF_JA, offset=1))
+      request.verifier_void_return_exit_places(escaped, 0, len(escaped))
+    with self.assertRaisesRegex(
+        request.RequestError, "source exit is not canonical"):
+      malformed_exit = bytearray(
+          instruction(request.BPF_EXIT, destination=1))
+      request.verifier_void_return_exit_places(
+          malformed_exit, 0, len(malformed_exit))
+    with self.assertRaisesRegex(
+        request.RequestError, "not instruction aligned"):
+      request.append_verifier_void_return_stub(bytearray(b"x"))
+    oversized = bytearray(((1 << 15) + 2) * 8)
+    oversized[:8] = instruction(request.BPF_EXIT)
+    oversized_stub = request.append_verifier_void_return_stub(oversized)
+    with self.assertRaisesRegex(
+        request.RequestError, "exceeds BPF jump range"):
+      request.bind_verifier_void_return_stub(
           oversized, 0, oversized_stub, 0, len(oversized))
 
   def test_retry_projection_requires_verified_scalar_koperation_result(

@@ -206,6 +206,68 @@ def append_verifier_noreturn_stub(program: bytearray) -> int:
     return place
 
 
+def append_verifier_void_return_stub(program: bytearray) -> int:
+    if len(program) & 7:
+        fail("verifier void-return stub is not instruction aligned")
+    place = len(program)
+    program.extend(struct.pack("<BBhi", BPF_MOV64_IMM, 0, 0, 0))
+    program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
+    return place
+
+
+def bind_verifier_void_return_stub(
+        program: bytearray, place: int, stub: int,
+        component_start: int, component_end: int) -> int:
+    if (place & 7 or stub & 7 or component_start & 7 or component_end & 7 or
+            not 0 <= component_start <= place < stub or
+            stub + 16 > component_end or component_end > len(program) or
+            place + 8 > component_end):
+        fail("verifier void-return stub escapes its component")
+    opcode, registers, offset, immediate = struct.unpack_from(
+        "<BBhi", program, place)
+    if (opcode != BPF_EXIT or registers or offset or immediate):
+        fail("verifier void-return source exit is not canonical")
+    displacement = (stub - place) // 8 - 1
+    if not 0 <= displacement < 1 << 15:
+        fail("verifier void-return stub exceeds BPF jump range")
+    struct.pack_into("<BBhi", program, place, BPF_JA, 0, displacement, 0)
+    return displacement
+
+
+def verifier_void_return_exit_places(
+        program: bytearray, component_start: int,
+        component_scan_end: int) -> list[int]:
+    """Return real canonical EXITs after validating local BPF structure."""
+    if (component_start & 7 or component_scan_end & 7 or
+            component_start < 0 or
+            not component_start < component_scan_end <= len(program)):
+        fail("verifier void-return component extent is malformed")
+    instruction_starts: set[int] = set()
+    branch_targets: list[int] = []
+    exits: list[int] = []
+    place = component_start
+    while place < component_scan_end:
+        instruction_starts.add(place)
+        opcode, registers, offset, immediate = struct.unpack_from(
+            "<BBhi", program, place)
+        if opcode == BPF_LDDW:
+            if (place + 16 > component_scan_end or
+                    program[place + 8] != 0):
+                fail("verifier void-return component has malformed LDDW")
+            place += 16
+            continue
+        if opcode == BPF_EXIT:
+            if registers or offset or immediate:
+                fail("verifier void-return source exit is not canonical")
+            exits.append(place)
+        elif opcode not in (BPF_CALL, 0x8d) and opcode & 0x07 in (0x05, 0x06):
+            branch_targets.append(place + 8 + offset * 8)
+        place += 8
+    if any(target not in instruction_starts for target in branch_targets):
+        fail("verifier void-return branch escapes its component")
+    return exits
+
+
 def append_verifier_bounded_scalar_stub(
         program: bytearray, upper_bound_exclusive: int) -> int:
     if (len(program) & 7 or
@@ -1234,6 +1296,105 @@ def llvm_pointer_functions(paths: Sequence[pathlib.Path]) -> set[str]:
                 if match:
                     names.add(match.group("name"))
     return names
+
+
+def llvm_function_return_profiles(
+        paths: Sequence[pathlib.Path]) -> dict[str, dict[str, Any]]:
+    """Authenticate exact LLVM definitions whose BPF ABI needs an R0 type."""
+    function_name = r"[A-Za-z$._][A-Za-z0-9$._-]*"
+    definition = re.compile(
+        rf"^define\s+[^@\n]*@(?P<name>{function_name})\(")
+    void_definition = re.compile(
+        rf"^define\s+[^@\n]*\bvoid\s+@(?P<name>{function_name})\(")
+    alias_definition = re.compile(
+        rf"^@(?P<name>{function_name})\s*=\s*[^\n]*\balias\b[^@\n]*"
+        rf"\bptr\s+@(?P<target>{function_name})(?:\s|,|$)")
+    definitions: dict[str, dict[str, Any]] = {}
+    aliases: dict[str, dict[str, Any]] = {}
+    for path in paths:
+        source_identity = source_component.sha256_file(path)
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                match = definition.match(line)
+                alias_match = alias_definition.match(line)
+                if match is None and alias_match is None:
+                    continue
+                name = (match if match is not None else alias_match).group(
+                    "name")
+                if name in definitions or name in aliases:
+                    fail("LLVM function return identity is ambiguous")
+                record = {
+                    "source_artifact_sha256": source_identity,
+                    "line_sha256": source_component.sha256_bytes(
+                        line.rstrip("\n").encode()),
+                }
+                if match is not None:
+                    definitions[name] = {
+                        **record,
+                        "returns_void": void_definition.match(line) is not None,
+                    }
+                else:
+                    aliases[name] = {
+                        **record,
+                        "target": alias_match.group("target"),
+                    }
+
+    profiles: dict[str, dict[str, Any]] = {}
+    for name, record in definitions.items():
+        profiles[name] = {
+            "function": name,
+            "definition_function": name,
+            "returns_void": record["returns_void"],
+            "source_artifact_sha256s": [
+                record["source_artifact_sha256"]],
+            "definition_sha256": record["line_sha256"],
+            "alias_chain": [],
+            "alias_definition_sha256s": [],
+        }
+    for name in sorted(aliases):
+        chain: list[str] = []
+        alias_hashes: list[str] = []
+        source_hashes: set[str] = set()
+        target = name
+        seen: set[str] = set()
+        while target in aliases:
+            if target in seen:
+                fail("LLVM function return alias cycle is ambiguous")
+            seen.add(target)
+            chain.append(target)
+            alias_hashes.append(aliases[target]["line_sha256"])
+            source_hashes.add(aliases[target]["source_artifact_sha256"])
+            target = aliases[target]["target"]
+        definition_record = definitions.get(target)
+        if definition_record is None:
+            continue
+        source_hashes.add(definition_record["source_artifact_sha256"])
+        profiles[name] = {
+            "function": name,
+            "definition_function": target,
+            "returns_void": definition_record["returns_void"],
+            "source_artifact_sha256s": sorted(source_hashes),
+            "definition_sha256": definition_record["line_sha256"],
+            "alias_chain": chain,
+            "alias_definition_sha256s": alias_hashes,
+        }
+    return profiles
+
+
+def llvm_void_component_profiles(
+        component: Mapping[str, Any],
+        profiles: Mapping[str, Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    aliases = component.get("aliases")
+    if not isinstance(aliases, list) or any(
+            not isinstance(alias, str) or not alias for alias in aliases):
+        fail("canonical BPF component aliases are malformed")
+    matches = [profiles[alias] for alias in aliases if alias in profiles]
+    if not matches or not any(record["returns_void"] for record in matches):
+        return []
+    if (len(matches) != len(aliases) or
+            any(not record["returns_void"] for record in matches)):
+        fail("canonical BPF component has an ambiguous LLVM void ABI")
+    return sorted(matches, key=lambda record: record["function"])
 
 
 def llvm_ptrtoint_functions(paths: Sequence[pathlib.Path]) -> set[str]:
@@ -2836,6 +2997,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  runtime_image: bytes, runtime_virtual_base: int,
                  pointer_symbol_ids: set[str],
                  pointer_function_names: set[str],
+                 llvm_return_profiles: Mapping[str, Mapping[str, Any]],
                  ptrtoint_function_names: set[str],
                  pointer_integer_relations: Sequence[Mapping[str, Any]],
                  nonnull_select_pointer_calls: Sequence[Mapping[str, Any]],
@@ -3220,6 +3382,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     entry_offsets: dict[str, int] = {}
     packed_sizes: dict[str, int] = {}
     noreturn_termination_stubs: dict[str, dict[str, Any]] = {}
+    void_return_normalizations: dict[str, dict[str, Any]] = {}
+    pending_void_return_bindings: list[dict[str, Any]] = []
     verifier_terminations = 0
     program = bytearray(prologue_bytes)
     for value in selected:
@@ -3228,12 +3392,25 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         for identity in value["identities"]:
             body_offsets[identity] = len(program)
             entry_offsets[identity] = (0 if value is entry else len(program))
+        component_start = len(program)
+        canonical_end = component_start + value["bytes"]
         program.extend(code[value["arena_offset"]:
                             value["arena_offset"] + value["bytes"]])
         last_opcode = program[-8]
         if last_opcode not in (BPF_EXIT, BPF_JA, 0x06):
             program.extend(bytes([BPF_EXIT]) + bytes(7))
             verifier_terminations += 1
+        component_scan_end = len(program)
+        void_profiles = llvm_void_component_profiles(
+            value, llvm_return_profiles)
+        exit_places: list[int] = []
+        original_exits: dict[int, bytes] = {}
+        if void_profiles:
+            exit_places = verifier_void_return_exit_places(
+                program, component_start, component_scan_end)
+            original_exits = {
+                place: bytes(program[place:place + 8])
+                for place in exit_places}
         accepted_terminations = sorted(
             place for place in termination_candidates[value["id"]]
             if place in verifier_termination_places)
@@ -3252,6 +3429,74 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "verifier_result_value": 0,
                 "verifier_instructions": 2,
                 "publication_requires_hash_bound_noreturn_restoration": True,
+                "native_fallback": 0,
+            }
+            verifier_terminations += 1
+        if exit_places:
+            # Keep the older noreturn target immediately after the canonical
+            # extent.  Several pre-pack provenance analyses intentionally
+            # slice only that extent; the void EXIT rewrites are deferred
+            # until those analyses have completed.
+            stub = append_verifier_void_return_stub(program)
+            exit_normalizations = []
+            for place in exit_places:
+                displacement = (stub - place) // 8 - 1
+                if not 0 <= displacement < 1 << 15:
+                    fail("verifier void-return stub exceeds BPF jump range")
+                normalized = struct.pack(
+                    "<BBhi", BPF_JA, 0, displacement, 0)
+                pending_void_return_bindings.append({
+                    "component_identity": value["id"],
+                    "place": place,
+                    "stub": stub,
+                    "original": original_exits[place],
+                    "normalized": normalized,
+                })
+                exit_normalizations.append({
+                    "instruction": place // 8,
+                    "source_kind": (
+                        "canonical-bpf-exit"
+                        if place < canonical_end else
+                        "synthesized-fallthrough-exit"),
+                    "original_exit_bpf_hex": original_exits[place].hex(),
+                    "original_exit_sha256":
+                        source_component.sha256_bytes(original_exits[place]),
+                    "normalized_jump_bpf_hex": normalized.hex(),
+                    "normalized_jump_sha256":
+                        source_component.sha256_bytes(normalized),
+                    "jump_displacement": displacement,
+                })
+            profile_bindings = [dict(profile)
+                                for profile in void_profiles]
+            stub_bytes = bytes(program[stub:stub + 16])
+            identity_payload = {
+                "component_identity": value["id"],
+                "resolved_llvm_sha256": pointer_provenance["llvm_sha256"],
+                "llvm_function_profiles": profile_bindings,
+                "exit_normalizations": exit_normalizations,
+                "stub_instruction": stub // 8,
+                "stub_bpf_hex": stub_bytes.hex(),
+            }
+            void_return_normalizations[value["id"]] = {
+                "identity": source_component.stable_id(
+                    "upstream-verifier-llvm-void-r0-zero-normalization-v1",
+                    json.dumps(identity_payload, sort_keys=True,
+                               separators=(",", ":"))),
+                **identity_payload,
+                "llvm_function_aliases": [
+                    profile["function"] for profile in void_profiles],
+                "component_body_instruction": component_start // 8,
+                "component_scan_end_instruction":
+                    component_scan_end // 8,
+                "stub_instructions": 2,
+                "stub_sha256": source_component.sha256_bytes(stub_bytes),
+                "canonical_semantics": "llvm-void-r0-zero-v1",
+                "verifier_result_register": 0,
+                "verifier_result_value": 0,
+                "executable": True,
+                "semantics_preserving": True,
+                "publication_retains_normalized_bytes": True,
+                "publication_requires_native_restoration": False,
                 "native_fallback": 0,
             }
             verifier_terminations += 1
@@ -5761,6 +6006,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
+    for binding in pending_void_return_bindings:
+        component_identity = binding["component_identity"]
+        component_start = body_offsets[component_identity]
+        component_end = component_start + packed_sizes[component_identity]
+        place = binding["place"]
+        if bytes(program[place:place + 8]) != binding["original"]:
+            fail("LLVM void return changed before ABI normalization")
+        bind_verifier_void_return_stub(
+            program, place, binding["stub"], component_start, component_end)
+        if bytes(program[place:place + 8]) != binding["normalized"]:
+            fail("LLVM void return ABI normalization identity differs")
+
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
     program_bytes = bytes(program)
@@ -5859,6 +6116,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_noreturn_termination_stubs": sorted(
             noreturn_termination_stubs.values(),
             key=lambda value: value["instruction"]),
+        "verifier_void_return_abi_normalizations": sorted(
+            void_return_normalizations.values(),
+            key=lambda value: value["component_body_instruction"]),
         "verifier_pointer_result_placeholder": ({
             "identity": pointer_result_identity,
             "entry_instruction": pointer_result_entry // 8,
@@ -6029,6 +6289,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (resolved_llvm_path, adapter_llvm_path))
     pointer_function_names = llvm_pointer_functions(
         (resolved_llvm_path, adapter_llvm_path))
+    llvm_return_profiles = llvm_function_return_profiles(
+        (resolved_llvm_path, adapter_llvm_path))
     ptrtoint_function_names = llvm_ptrtoint_functions(
         (resolved_llvm_path, adapter_llvm_path))
     pointer_integer_relations = llvm_pointer_integer_relations(
@@ -6096,6 +6358,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         load_ndjson(runtime_layout_path),
         bytes(runtime_image), runtime_virtual_base,
         pointer_symbol_ids, pointer_function_names,
+        llvm_return_profiles,
         ptrtoint_function_names,
         pointer_integer_relations,
         nonnull_select_pointer_calls,
