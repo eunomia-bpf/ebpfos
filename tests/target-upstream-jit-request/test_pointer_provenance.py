@@ -573,6 +573,80 @@ class PointerProvenanceTest(unittest.TestCase):
       request.bpf_must_pointer_registers_before(
           code, owners[0], set(), set(), 1 << 6)
 
+  def test_call_forest_preserves_inherited_stack_pointer_fills(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    caller = b"".join((
+        instruction(request.BPF_MOV64_REG, 1, 10),
+        instruction(request.BPF_ADD64_IMM, 1, immediate=-56),
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, immediate=1),
+        instruction(request.BPF_EXIT),
+    ))
+    callee = b"".join((
+        instruction(request.BPF_MOV64_REG, 5, 1),
+        instruction(request.BPF_LDX_DW, 1, 5),
+        instruction(request.BPF_LDX_W, 2, 1, 4),
+        instruction(request.BPF_EXIT),
+    ))
+    code = caller + callee
+    owners = [
+        {"id": "caller", "arena_offset": 0, "bytes": len(caller)},
+        {"id": "callee", "arena_offset": len(caller),
+         "bytes": len(callee)},
+    ]
+    call_place = 2 * 8
+    direct_sites = {
+        "caller": {call_place: owners[1]},
+        "callee": {},
+    }
+    before, entries, edges = \
+        request.bpf_call_forest_must_stack_pointer_registers(
+            code, owners, direct_sites, {call_place}, {"caller"})
+    self.assertEqual(entries, {"caller": 0, "callee": 1 << 1})
+    self.assertEqual(edges, [("caller", "callee", call_place, 1 << 1)])
+    load_place = len(caller) + 8
+    self.assertTrue(before[load_place] & (1 << 5))
+    self.assertFalse(before[load_place + 8] & (1 << 1))
+
+    clobbered = bytearray(code)
+    clobbered[len(caller):len(caller) + 8] = instruction(
+        request.BPF_MOV64_IMM, 5)
+    clobbered_before, _, _ = \
+        request.bpf_call_forest_must_stack_pointer_registers(
+            bytes(clobbered), owners, direct_sites, {call_place}, {"caller"})
+    self.assertFalse(clobbered_before[load_place] & (1 << 5))
+
+    joined_callee = b"".join((
+        instruction(request.BPF_JEQ_IMM, offset=1),
+        instruction(request.BPF_MOV64_IMM, 1),
+        instruction(request.BPF_MOV64_REG, 5, 1),
+        instruction(request.BPF_LDX_DW, 1, 5),
+        instruction(request.BPF_EXIT),
+    ))
+    joined_code = caller + joined_callee
+    joined_owners = [owners[0], {
+        "id": "callee", "arena_offset": len(caller),
+        "bytes": len(joined_callee),
+    }]
+    joined_sites = {
+        "caller": {call_place: joined_owners[1]},
+        "callee": {},
+    }
+    joined_before, _, _ = \
+        request.bpf_call_forest_must_stack_pointer_registers(
+            joined_code, joined_owners, joined_sites, {call_place},
+            {"caller"})
+    self.assertFalse(joined_before[len(caller) + 3 * 8] & (1 << 5))
+
+    with self.assertRaisesRegex(
+        request.RequestError, "stack argument provenance is malformed"):
+      request.bpf_must_stack_pointer_registers_before(
+          code, owners[0], 1 << 6)
+
   def test_python_cannot_insert_pointer_progress_guards(self) -> None:
     self.assertFalse(hasattr(request, "apply_pointer_progress_guards"))
 

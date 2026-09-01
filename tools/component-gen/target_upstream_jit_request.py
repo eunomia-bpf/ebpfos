@@ -639,6 +639,162 @@ def bpf_call_forest_must_pointer_registers(
     return before, entry_pointers, pointer_edges
 
 
+def bpf_must_stack_pointer_registers_before(
+        code: bytes, owner: Mapping[str, Any],
+        initial_stack_pointer_registers: int = 0) -> dict[int, int]:
+    """Return registers that must carry a verifier stack pointer.
+
+    This is intentionally separate from object-pointer provenance.  It exists
+    to preserve canonical full-width stack fills, which the upstream verifier
+    can type from an exact spilled register.  Unsupported writes and ambiguous
+    joins drop the classification rather than projecting another object over
+    the stack address.
+    """
+    start = owner["arena_offset"]
+    size = owner["bytes"]
+    if (not isinstance(start, int) or not isinstance(size, int) or
+            start < 0 or size <= 0 or size & 7 or start + size > len(code)):
+        fail("canonical BPF stack provenance extent is malformed")
+    if (not isinstance(initial_stack_pointer_registers, int) or
+            isinstance(initial_stack_pointer_registers, bool) or
+            initial_stack_pointer_registers & ~0x3e):
+        fail("canonical BPF stack argument provenance is malformed")
+    body = code[start:start + size]
+    count = len(body) // 8
+    instruction_starts: set[int] = set()
+    index = 0
+    while index < count:
+        instruction_starts.add(index)
+        if body[index * 8] == BPF_LDDW:
+            if index + 1 >= count:
+                fail("canonical BPF stack provenance LDDW escapes component")
+            index += 2
+        else:
+            index += 1
+
+    before: dict[int, int] = {
+        0: initial_stack_pointer_registers | 1 << 10}
+    pending = collections.deque([0])
+
+    def merge(successor: int, pointers: int) -> None:
+        if successor == count:
+            return
+        if successor not in instruction_starts:
+            fail("canonical BPF stack provenance targets a non-instruction")
+        previous = before.get(successor)
+        updated = pointers if previous is None else previous & pointers
+        if previous is None or updated != previous:
+            before[successor] = updated
+            pending.append(successor)
+
+    while pending:
+        index = pending.popleft()
+        pointers = before[index]
+        offset = index * 8
+        opcode, registers, branch_offset, _ = struct.unpack_from(
+            "<BBhi", body, offset)
+        destination = registers & 15
+        source = registers >> 4
+        instruction_class = opcode & 0x07
+        next_index = index + 1
+
+        if opcode == BPF_LDDW:
+            pointers &= ~(1 << destination)
+            next_index = index + 2
+        elif opcode in (BPF_CALL, 0x8d):
+            pointers &= ~0x3f
+        elif instruction_class == 0:
+            pointers &= ~1
+        elif instruction_class == 1:
+            pointers &= ~(1 << destination)
+        elif instruction_class == 3 and opcode & 0xe0 == 0xc0:
+            pointers &= ~((1 << source) | 1)
+        elif instruction_class in (4, 7):
+            operation = opcode & 0xf0
+            register_source = bool(opcode & 0x08)
+            if opcode == BPF_MOV64_REG:
+                pointers = (pointers & ~(1 << destination)) | (
+                    (1 << destination)
+                    if pointers & (1 << source) else 0)
+            elif (instruction_class == 7 and not register_source and
+                  operation in (0x00, 0x10)):
+                # A constant displacement preserves the stack object class.
+                pass
+            else:
+                pointers &= ~(1 << destination)
+
+        if opcode == BPF_EXIT:
+            continue
+        if instruction_class in (5, 6) and opcode not in (BPF_CALL, 0x8d):
+            target = index + 1 + branch_offset
+            merge(target, pointers)
+            if opcode & 0xf0:
+                merge(next_index, pointers)
+        else:
+            merge(next_index, pointers)
+
+    return {start + index * 8: pointers
+            for index, pointers in before.items()}
+
+
+def bpf_call_forest_must_stack_pointer_registers(
+        code: bytes, owners: Sequence[Mapping[str, Any]],
+        direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
+        retained_call_places: set[int], forest_roots: set[str]) -> tuple[
+            dict[int, int], dict[str, int],
+            list[tuple[str, str, int, int]]]:
+    """Propagate exact stack-pointer arguments through the retained forest."""
+    owners_by_id: dict[str, Mapping[str, Any]] = {}
+    for owner in owners:
+        identity = owner.get("id")
+        if not isinstance(identity, str) or not identity or \
+                identity in owners_by_id:
+            fail("canonical BPF stack forest component identity is malformed")
+        owners_by_id[identity] = owner
+    if (not forest_roots or
+            any(not isinstance(identity, str) or
+                identity not in owners_by_id for identity in forest_roots)):
+        fail("canonical BPF stack forest roots are malformed")
+
+    entry_pointers = {identity: 0 for identity in forest_roots}
+    before: dict[int, int] = {}
+    pointer_edges: list[tuple[str, str, int, int]] = []
+    pending = collections.deque(sorted(forest_roots))
+    processed: set[str] = set()
+    while pending:
+        owner_id = pending.popleft()
+        if owner_id in processed:
+            fail("canonical BPF stack forest component is processed twice")
+        processed.add(owner_id)
+        owner = owners_by_id[owner_id]
+        states = bpf_must_stack_pointer_registers_before(
+            code, owner, entry_pointers[owner_id])
+        overlap = set(before) & set(states)
+        if overlap:
+            fail("canonical BPF stack forest component extents overlap")
+        before.update(states)
+        for place, provider in sorted(direct_sites.get(owner_id, {}).items()):
+            if place not in retained_call_places:
+                continue
+            provider_id = provider.get("id")
+            if provider_id not in owners_by_id:
+                fail("retained canonical BPF stack call leaves the selected forest")
+            if provider_id in entry_pointers:
+                fail("retained canonical BPF stack component has multiple incoming edges")
+            arguments = states.get(place)
+            if arguments is None:
+                fail("retained canonical BPF stack call is unreachable")
+            arguments &= 0x3e
+            entry_pointers[provider_id] = arguments
+            pointer_edges.append((owner_id, provider_id, place, arguments))
+            pending.append(provider_id)
+    if processed != set(owners_by_id):
+        fail("canonical BPF component is absent from the retained stack forest")
+    if set(retained_call_places) != {place for _, _, place, _ in pointer_edges}:
+        fail("retained canonical BPF call is absent from stack provenance")
+    return before, entry_pointers, pointer_edges
+
+
 def bpf_register_result_is_dereferenced(
         code: bytes, selected_by_id: Mapping[str, Mapping[str, Any]],
         direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
@@ -2151,6 +2307,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             code, selected, direct_sites, preserved_places,
             {entry["id"], *forest_roots}, authenticated_pointer_calls,
             verified_pointer_address_places)
+    stack_pointer_must, _stack_pointer_entry_must, _stack_pointer_edges = \
+        bpf_call_forest_must_stack_pointer_registers(
+            code, selected, direct_sites, preserved_places,
+            {entry["id"], *forest_roots})
     pointer_argument_bindings = []
     pointer_argument_bindings_by_callee: dict[
         str, list[Mapping[str, Any]]] = collections.defaultdict(list)
@@ -2249,8 +2409,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             destination = instruction[1] & 15
             source = instruction[1] >> 4
-            if source != 10 and register_result_is_dereferenced(
-                    owner, place, destination):
+            if (not stack_pointer_must.get(place, 0) & (1 << source) and
+                    register_result_is_dereferenced(
+                        owner, place, destination)):
                 pointer_load_candidates.append({
                     "place": place,
                     "owner_component_identity": owner["id"],
