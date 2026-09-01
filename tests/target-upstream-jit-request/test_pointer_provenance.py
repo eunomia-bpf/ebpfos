@@ -50,24 +50,49 @@ class PointerProvenanceTest(unittest.TestCase):
       source = Path(directory) / "returns.ll"
       source.write_text(
           "@void_alias = alias void (), ptr @void_body\n"
+          "@terminal_alias = alias void (), ptr @terminal_body\n"
           "define dso_local void @void_body(ptr %value) {\n"
+          "  ret void\n"
+          "}\n"
+          "define dso_local void @terminal_body() #7 {\n"
+          "  unreachable\n"
+          "}\n"
+          "define dso_local void @quoted_body() #8 {\n"
+          "  ret void\n"
+          "}\n"
+          "define dso_local void @comment_body() { ; noreturn\n"
           "  ret void\n"
           "}\n"
           "define dso_local i64 @scalar_body() {\n"
           "  ret i64 0\n"
           "}\n"
-          "declare void @void_declaration()\n",
+          "declare void @void_declaration()\n"
+          "attributes #7 = { noreturn nounwind }\n"
+          "attributes #8 = { \"proof\"=\"not really noreturn\" }\n",
           encoding="utf-8")
       profiles = request.llvm_function_return_profiles((source,))
       self.assertEqual(set(profiles), {
-          "void_alias", "void_body", "scalar_body"})
+          "void_alias", "void_body", "terminal_alias", "terminal_body",
+          "quoted_body", "comment_body", "scalar_body"})
       self.assertTrue(profiles["void_body"]["returns_void"])
+      self.assertFalse(profiles["void_body"]["does_not_return"])
       self.assertEqual(
           profiles["void_alias"]["definition_function"], "void_body")
       self.assertEqual(profiles["void_alias"]["alias_chain"], ["void_alias"])
       self.assertEqual(
           profiles["void_alias"]["definition_sha256"],
           profiles["void_body"]["definition_sha256"])
+      self.assertTrue(profiles["terminal_body"]["does_not_return"])
+      self.assertEqual(
+          profiles["terminal_body"]["noreturn_proof"],
+          "function-attribute-group")
+      self.assertEqual(
+          profiles["terminal_body"]["function_attribute_group"], 7)
+      self.assertEqual(
+          profiles["terminal_alias"]["function_attribute_group_sha256"],
+          profiles["terminal_body"]["function_attribute_group_sha256"])
+      self.assertFalse(profiles["quoted_body"]["does_not_return"])
+      self.assertFalse(profiles["comment_body"]["does_not_return"])
       self.assertFalse(profiles["scalar_body"]["returns_void"])
       self.assertNotIn("void_declaration", profiles)
       selected = request.llvm_void_component_profiles(
@@ -86,6 +111,19 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(
           request.llvm_void_component_profiles(
               {"aliases": ["scalar_body", "missing_body"]}, profiles), [])
+      selected_noreturn = request.llvm_noreturn_component_profiles(
+          {"aliases": ["terminal_alias", "terminal_body"]}, profiles)
+      self.assertEqual(
+          [profile["function"] for profile in selected_noreturn],
+          ["terminal_alias", "terminal_body"])
+      with self.assertRaisesRegex(
+          request.RequestError, "ambiguous LLVM noreturn ABI"):
+        request.llvm_noreturn_component_profiles(
+            {"aliases": ["terminal_body", "void_body"]}, profiles)
+      with self.assertRaisesRegex(
+          request.RequestError, "ambiguous LLVM noreturn ABI"):
+        request.llvm_noreturn_component_profiles(
+            {"aliases": ["terminal_body", "missing_body"]}, profiles)
 
       cycle = Path(directory) / "cycle.ll"
       cycle.write_text(
@@ -103,6 +141,34 @@ class PointerProvenanceTest(unittest.TestCase):
       with self.assertRaisesRegex(
           request.RequestError, "return identity is ambiguous"):
         request.llvm_function_return_profiles((source, duplicate))
+
+      missing_group = Path(directory) / "missing-group.ll"
+      missing_group.write_text(
+          "define void @missing_group() #91 {\n  unreachable\n}\n",
+          encoding="utf-8")
+      with self.assertRaisesRegex(
+          request.RequestError, "attribute identity is incomplete"):
+        request.llvm_function_return_profiles((missing_group,))
+
+      duplicate_group = Path(directory) / "duplicate-group.ll"
+      duplicate_group.write_text(
+          "define void @duplicate_group() #2 {\n  unreachable\n}\n"
+          "attributes #2 = { noreturn }\n"
+          "attributes #2 = { nounwind }\n",
+          encoding="utf-8")
+      with self.assertRaisesRegex(
+          request.RequestError, "attribute identity is ambiguous"):
+        request.llvm_function_return_profiles((duplicate_group,))
+
+      module_local = Path(directory) / "module-local.ll"
+      module_local.write_text(
+          "define void @module_local() #7 {\n  ret void\n}\n"
+          "attributes #7 = { nounwind }\n",
+          encoding="utf-8")
+      combined = request.llvm_function_return_profiles(
+          (source, module_local))
+      self.assertTrue(combined["terminal_body"]["does_not_return"])
+      self.assertFalse(combined["module_local"]["does_not_return"])
 
   def test_bounded_scalar_call_mapping_is_exact(self) -> None:
     caller = {"id": "caller-id", "aliases": ["copy_string"]}
@@ -241,6 +307,207 @@ class PointerProvenanceTest(unittest.TestCase):
         request.RequestError, "exceeds BPF jump range"):
       request.bind_verifier_noreturn_stub(
           oversized, 0, oversized_stub, 0, len(oversized))
+
+  def test_verified_void_sideeffect_koperation_is_exact(self) -> None:
+    provider_id = "sha256:" + "11" * 32
+    descriptor_id = "sha256:" + "22" * 32
+
+    def descriptor(template: str) -> dict[str, object]:
+      return {
+          "descriptor_identity": descriptor_id,
+          "abi": "direct",
+          "signature": "void()",
+          "qualifiers": "sideeffect",
+          "symbol": "effect_symbol",
+          "template": template,
+          "template_sha256": request.source_component.sha256_bytes(
+              template.encode()),
+      }
+
+    semantics = descriptor("pause")
+    portal = {
+        "id": "sha256:" + "33" * 32,
+        "sha256": "sha256:" + "44" * 32,
+        "index": 7,
+        "provider_id": provider_id,
+        "provider_kind": "verified-koperation-leaf",
+        "native_fallback": 0,
+        "descriptor_identities": [descriptor_id],
+        "semantic_descriptor": semantics,
+    }
+    self.assertEqual(
+        request.verified_void_sideeffect_koperation(
+            portal, {provider_id: semantics}),
+        semantics)
+
+    alternate = descriptor("sti")
+    alternate_portal = dict(portal, semantic_descriptor=alternate)
+    self.assertEqual(
+        request.verified_void_sideeffect_koperation(
+            alternate_portal, {provider_id: alternate}),
+        alternate)
+
+    for rejected in (
+        dict(portal, native_fallback=1),
+        dict(portal, provider_kind="native-component"),
+        dict(portal, descriptor_identities=[]),
+        dict(portal, descriptor_identities=[descriptor_id, descriptor_id]),
+        dict(portal, semantic_descriptor=dict(
+            semantics, signature="i64()")),
+        dict(portal, semantic_descriptor=dict(
+            semantics, template_sha256="sha256:" + "55" * 32)),
+    ):
+      provider_descriptor = rejected.get("semantic_descriptor", semantics)
+      self.assertIsNone(request.verified_void_sideeffect_koperation(
+          rejected, {provider_id: provider_descriptor}))
+
+  def test_llvm_noreturn_koperation_self_loop_is_exact(self) -> None:
+    provider_id = "sha256:" + "11" * 32
+    descriptor_id = "sha256:" + "22" * 32
+    relocation_id = "sha256:" + "33" * 32
+    template = "pause"
+    semantics = {
+        "descriptor_identity": descriptor_id,
+        "abi": "direct",
+        "signature": "void()",
+        "qualifiers": "sideeffect",
+        "symbol": "effect_symbol",
+        "template": template,
+        "template_sha256": request.source_component.sha256_bytes(
+            template.encode()),
+    }
+    portal = {
+        "id": "sha256:" + "44" * 32,
+        "sha256": "sha256:" + "55" * 32,
+        "index": 3,
+        "provider_id": provider_id,
+        "provider_kind": "verified-koperation-leaf",
+        "native_fallback": 0,
+        "descriptor_identities": [descriptor_id],
+        "relocation_ids": [relocation_id],
+        "semantic_descriptor": semantics,
+        "target_symbol": "effect_symbol",
+        "target_symbol_id": "sha256:" + "66" * 32,
+    }
+    relocation = {
+        "id": relocation_id,
+        "relocation": "R_BPF_64_32",
+        "target_arena": "successor-code",
+        "target_arena_offset": 0,
+        "provider_id": provider_id,
+        "symbol": "effect_symbol",
+        "native_fallback": 0,
+    }
+    component = {
+        "id": "sha256:" + "77" * 32,
+        "aliases": ["terminal"],
+        "arena_offset": 0,
+        "bytes": 16,
+    }
+    profiles = {
+        "terminal": {
+            "function": "terminal",
+            "definition_function": "terminal",
+            "returns_void": True,
+            "does_not_return": True,
+            "function_attribute_group": 1,
+            "function_attribute_group_sha256": "sha256:" + "88" * 32,
+            "noreturn_proof": "function-attribute-group",
+            "definition_sha256": "sha256:" + "99" * 32,
+            "source_artifact_sha256s": ["sha256:" + "aa" * 32],
+            "alias_chain": [],
+        },
+    }
+    canonical = b"".join((
+        struct.pack("<BBhi", request.BPF_CALL,
+                    request.BPF_PSEUDO_CALL << 4, 0, -1),
+        struct.pack("<BBhi", request.BPF_JA, 0, -2, 0),
+    ))
+    candidate = request.llvm_noreturn_koperation_self_loop(
+        canonical, component, [relocation], {relocation_id: portal},
+        {provider_id: semantics}, profiles)
+    self.assertIsNotNone(candidate)
+    self.assertEqual(candidate["canonical_body"], canonical)
+    self.assertEqual(candidate["semantics"]["template"], "pause")
+
+    not_noreturn = {"terminal": dict(
+        profiles["terminal"], does_not_return=False, noreturn_proof=None)}
+    self.assertIsNone(request.llvm_noreturn_koperation_self_loop(
+        canonical, component, [relocation], {relocation_id: portal},
+        {provider_id: semantics}, not_noreturn))
+    for malformed in (
+        struct.pack("<BBhi", request.BPF_CALL, 0, 0, -1) + canonical[8:],
+        canonical[:8] + struct.pack(
+            "<BBhi", request.BPF_JA, 0, -1, 0),
+        canonical[:8] + struct.pack(
+            "<BBhi", request.BPF_JA, 1, -2, 0),
+    ):
+      self.assertIsNone(request.llvm_noreturn_koperation_self_loop(
+          malformed, component, [relocation], {relocation_id: portal},
+          {provider_id: semantics}, profiles))
+    with self.assertRaisesRegex(
+        request.RequestError, "binding is ambiguous"):
+      request.llvm_noreturn_koperation_self_loop(
+          canonical, component, [], {relocation_id: portal},
+          {provider_id: semantics}, profiles)
+    with self.assertRaisesRegex(
+        request.RequestError, "binding is incomplete"):
+      request.llvm_noreturn_koperation_self_loop(
+          canonical, component, [dict(relocation, native_fallback=1)],
+          {relocation_id: portal}, {provider_id: semantics}, profiles)
+    with self.assertRaisesRegex(
+        request.RequestError, "semantics are not verified"):
+      request.llvm_noreturn_koperation_self_loop(
+          canonical, component, [relocation],
+          {relocation_id: dict(portal, native_fallback=1)},
+          {provider_id: semantics}, profiles)
+
+  def test_noreturn_self_loop_backedge_uses_adjacent_local_stub(self) -> None:
+    verifier_call = struct.pack(
+        "<BBhi", request.BPF_CALL, 0, 0,
+        request.BPF_FUNC_KTIME_GET_NS)
+    canonical_backedge = struct.pack(
+        "<BBhi", request.BPF_JA, 0, -2, 0)
+    program = bytearray(verifier_call + canonical_backedge)
+    stub = request.append_verifier_noreturn_stub(program)
+    before = bytes(program)
+    displacement = request.bind_verifier_noreturn_backedge_stub(
+        program, 8, 0, stub, 0, len(program))
+    self.assertEqual(displacement, 0)
+    self.assertEqual(program[:8], before[:8])
+    self.assertEqual(
+        program[8:16], struct.pack("<BBhi", request.BPF_JA, 0, 0, 0))
+    self.assertEqual(program[stub:], before[stub:])
+
+    malformed_backedge = bytearray(
+        verifier_call + struct.pack("<BBhi", request.BPF_JA, 0, -1, 0))
+    malformed_stub = request.append_verifier_noreturn_stub(
+        malformed_backedge)
+    with self.assertRaisesRegex(
+        request.RequestError, "source backedge is not canonical"):
+      request.bind_verifier_noreturn_backedge_stub(
+          malformed_backedge, 8, 0, malformed_stub, 0,
+          len(malformed_backedge))
+
+    nonadjacent = bytearray(
+        verifier_call + canonical_backedge +
+        struct.pack("<BBhi", request.BPF_MOV64_IMM, 1, 0, 7))
+    nonadjacent_stub = request.append_verifier_noreturn_stub(nonadjacent)
+    with self.assertRaisesRegex(
+        request.RequestError, "escapes its component"):
+      request.bind_verifier_noreturn_backedge_stub(
+          nonadjacent, 8, 0, nonadjacent_stub, 0, len(nonadjacent))
+
+    malformed_stub_program = bytearray(verifier_call + canonical_backedge)
+    malformed_stub_place = request.append_verifier_noreturn_stub(
+        malformed_stub_program)
+    struct.pack_into("<i", malformed_stub_program,
+                     malformed_stub_place + 12, 1)
+    with self.assertRaisesRegex(
+        request.RequestError, "stub is not canonical"):
+      request.bind_verifier_noreturn_backedge_stub(
+          malformed_stub_program, 8, 0, malformed_stub_place, 0,
+          len(malformed_stub_program))
 
   def test_void_return_projection_uses_one_local_scalar_stub(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,

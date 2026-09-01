@@ -314,6 +314,75 @@ def bind_verifier_noreturn_stub(program: bytearray, place: int, stub: int,
     return displacement
 
 
+def bind_verifier_noreturn_backedge_stub(
+        program: bytearray, place: int, loop_target: int, stub: int,
+        component_start: int, component_end: int) -> int:
+    if (place & 7 or loop_target & 7 or stub & 7 or component_start & 7 or
+            component_end & 7 or
+            not 0 <= component_start == loop_target < place < stub or
+            place != component_start + 8 or stub != place + 8 or
+            component_end != stub + 16 or
+            stub + 16 > component_end or component_end > len(program) or
+            place + 8 > component_end):
+        fail("verifier noreturn backedge stub escapes its component")
+    opcode, registers, offset, immediate = struct.unpack_from(
+        "<BBhi", program, place)
+    if (opcode != BPF_JA or registers or immediate or offset >= 0 or
+            place + 8 + offset * 8 != loop_target):
+        fail("verifier noreturn source backedge is not canonical")
+    stub_bytes = bytes(program[stub:stub + 16])
+    expected_stub = (
+        struct.pack("<BBhi", BPF_MOV64_IMM, 0, 0, 0) +
+        struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
+    if stub_bytes != expected_stub:
+        fail("verifier noreturn backedge stub is not canonical")
+    displacement = (stub - place) // 8 - 1
+    if not 0 <= displacement < 1 << 15:
+        fail("verifier noreturn backedge stub exceeds BPF jump range")
+    struct.pack_into("<BBhi", program, place, BPF_JA, 0, displacement, 0)
+    return displacement
+
+
+def verified_void_sideeffect_koperation(
+        portal: Mapping[str, Any],
+        provider_semantics: Mapping[str, Mapping[str, Any]]) \
+        -> Mapping[str, Any] | None:
+    provider_id = portal.get("provider_id")
+    portal_identity = portal.get("id")
+    portal_sha256 = portal.get("sha256")
+    portal_index = portal.get("index")
+    identities = portal.get("descriptor_identities")
+    semantics = provider_semantics.get(provider_id)
+    if (portal.get("provider_kind") != "verified-koperation-leaf" or
+            portal.get("native_fallback") != 0 or
+            not isinstance(portal_identity, str) or
+            not portal_identity.startswith("sha256:") or
+            not isinstance(portal_sha256, str) or
+            not portal_sha256.startswith("sha256:") or
+            not isinstance(portal_index, int) or
+            isinstance(portal_index, bool) or portal_index < 0 or
+            not isinstance(provider_id, str) or
+            not provider_id.startswith("sha256:") or
+            not isinstance(identities, list) or len(identities) != 1 or
+            not isinstance(identities[0], str) or
+            not identities[0].startswith("sha256:") or
+            not isinstance(semantics, Mapping) or
+            semantics.get("descriptor_identity") != identities[0] or
+            portal.get("semantic_descriptor") != semantics or
+            semantics.get("abi") != "direct" or
+            semantics.get("signature") != "void()" or
+            semantics.get("qualifiers") != "sideeffect"):
+        return None
+    template = semantics.get("template")
+    template_sha256 = semantics.get("template_sha256")
+    if (not isinstance(template, str) or not template.strip() or
+            not isinstance(template_sha256, str) or
+            template_sha256 != source_component.sha256_bytes(
+                template.encode())):
+        return None
+    return semantics
+
+
 def verified_koperation_retry_result(
         binding: Mapping[str, Any],
         provider_semantics: Mapping[str, Mapping[str, Any]]) \
@@ -1325,14 +1394,40 @@ def llvm_function_return_profiles(
     alias_definition = re.compile(
         rf"^@(?P<name>{function_name})\s*=\s*[^\n]*\balias\b[^@\n]*"
         rf"\bptr\s+@(?P<target>{function_name})(?:\s|,|$)")
+    attribute_definition = re.compile(
+        r"^attributes\s+#(?P<group>[0-9]+)\s*=\s*\{(?P<body>.*)\}\s*$")
+    attribute_reference = re.compile(r"(?:^|\s)#(?P<group>[0-9]+)(?=\s|$)")
+    quoted_string = re.compile(r'"(?:\\.|[^"\\])*"')
     definitions: dict[str, dict[str, Any]] = {}
     aliases: dict[str, dict[str, Any]] = {}
     for path in paths:
         source_identity = source_component.sha256_file(path)
+        attribute_groups: dict[int, dict[str, Any]] = {}
         with path.open(encoding="utf-8") as source:
-            for line in source:
-                match = definition.match(line)
-                alias_match = alias_definition.match(line)
+            for raw_line in source:
+                line = raw_line.rstrip("\n")
+                semantic_line = quoted_string.sub(
+                    '""', line).split(";", 1)[0]
+                match = attribute_definition.match(semantic_line)
+                if match is None:
+                    continue
+                group = int(match.group("group"))
+                if group in attribute_groups:
+                    fail("LLVM function attribute identity is ambiguous")
+                attribute_groups[group] = {
+                    "line_sha256": source_component.sha256_bytes(
+                        line.encode()),
+                    "does_not_return": re.search(
+                        r"(?:^|\s)noreturn(?:\s|$)",
+                        match.group("body")) is not None,
+                }
+        with path.open(encoding="utf-8") as source:
+            for raw_line in source:
+                line = raw_line.rstrip("\n")
+                semantic_line = quoted_string.sub(
+                    '""', line).split(";", 1)[0]
+                match = definition.match(semantic_line)
+                alias_match = alias_definition.match(semantic_line)
                 if match is None and alias_match is None:
                     continue
                 name = (match if match is not None else alias_match).group(
@@ -1342,12 +1437,33 @@ def llvm_function_return_profiles(
                 record = {
                     "source_artifact_sha256": source_identity,
                     "line_sha256": source_component.sha256_bytes(
-                        line.rstrip("\n").encode()),
+                        line.encode()),
                 }
                 if match is not None:
+                    references = [int(value) for value in
+                                  attribute_reference.findall(semantic_line)]
+                    if len(references) > 1:
+                        fail("LLVM function attribute identity is ambiguous")
+                    group = references[0] if references else None
+                    group_record = (attribute_groups.get(group)
+                                    if group is not None else None)
+                    if group is not None and group_record is None:
+                        fail("LLVM function attribute identity is incomplete")
                     definitions[name] = {
                         **record,
-                        "returns_void": void_definition.match(line) is not None,
+                        "returns_void": void_definition.match(
+                            semantic_line) is not None,
+                        "does_not_return": bool(
+                            group_record is not None and
+                            group_record["does_not_return"]),
+                        "function_attribute_group": group,
+                        "function_attribute_group_sha256": (
+                            group_record["line_sha256"]
+                            if group_record is not None else None),
+                        "noreturn_proof": (
+                            "function-attribute-group"
+                            if group_record is not None and
+                            group_record["does_not_return"] else None),
                     }
                 else:
                     aliases[name] = {
@@ -1361,6 +1477,11 @@ def llvm_function_return_profiles(
             "function": name,
             "definition_function": name,
             "returns_void": record["returns_void"],
+            "does_not_return": record["does_not_return"],
+            "function_attribute_group": record["function_attribute_group"],
+            "function_attribute_group_sha256":
+                record["function_attribute_group_sha256"],
+            "noreturn_proof": record["noreturn_proof"],
             "source_artifact_sha256s": [
                 record["source_artifact_sha256"]],
             "definition_sha256": record["line_sha256"],
@@ -1389,6 +1510,12 @@ def llvm_function_return_profiles(
             "function": name,
             "definition_function": target,
             "returns_void": definition_record["returns_void"],
+            "does_not_return": definition_record["does_not_return"],
+            "function_attribute_group":
+                definition_record["function_attribute_group"],
+            "function_attribute_group_sha256":
+                definition_record["function_attribute_group_sha256"],
+            "noreturn_proof": definition_record["noreturn_proof"],
             "source_artifact_sha256s": sorted(source_hashes),
             "definition_sha256": definition_record["line_sha256"],
             "alias_chain": chain,
@@ -1411,6 +1538,99 @@ def llvm_void_component_profiles(
             any(not record["returns_void"] for record in matches)):
         fail("canonical BPF component has an ambiguous LLVM void ABI")
     return sorted(matches, key=lambda record: record["function"])
+
+
+def llvm_noreturn_component_profiles(
+        component: Mapping[str, Any],
+        profiles: Mapping[str, Mapping[str, Any]]) \
+        -> list[Mapping[str, Any]]:
+    aliases = component.get("aliases")
+    if not isinstance(aliases, list) or any(
+            not isinstance(alias, str) or not alias for alias in aliases):
+        fail("canonical BPF component aliases are malformed")
+    matches = [profiles[alias] for alias in aliases if alias in profiles]
+    if not matches or not any(
+            record.get("does_not_return") is True for record in matches):
+        return []
+    if (len(matches) != len(aliases) or
+            any(record.get("returns_void") is not True or
+                record.get("does_not_return") is not True or
+                record.get("noreturn_proof") !=
+                "function-attribute-group" or
+                not isinstance(record.get("definition_sha256"), str) or
+                not record["definition_sha256"].startswith("sha256:") or
+                record.get("noreturn_proof") ==
+                "function-attribute-group" and
+                (not isinstance(
+                    record.get("function_attribute_group"), int) or
+                 not isinstance(
+                    record.get("function_attribute_group_sha256"), str) or
+                 not record["function_attribute_group_sha256"].startswith(
+                    "sha256:"))
+                for record in matches)):
+        fail("canonical BPF component has an ambiguous LLVM noreturn ABI")
+    return sorted(matches, key=lambda record: record["function"])
+
+
+def llvm_noreturn_koperation_self_loop(
+        code: bytes, component: Mapping[str, Any],
+        relocations: Sequence[Mapping[str, Any]],
+        portal_by_relocation: Mapping[str, Mapping[str, Any]],
+        provider_semantics: Mapping[str, Mapping[str, Any]],
+        llvm_profiles: Mapping[str, Mapping[str, Any]]) \
+        -> dict[str, Any] | None:
+    llvm_bindings = llvm_noreturn_component_profiles(
+        component, llvm_profiles)
+    if not llvm_bindings:
+        return None
+    start = component.get("arena_offset")
+    size = component.get("bytes")
+    if (not isinstance(start, int) or isinstance(start, bool) or
+            not isinstance(size, int) or isinstance(size, bool) or
+            start < 0 or start + size > len(code)):
+        fail("LLVM noreturn component extent is malformed")
+    if size != 16:
+        return None
+    canonical_body = bytes(code[start:start + size])
+    expected_body = (
+        struct.pack("<BBhi", BPF_CALL, BPF_PSEUDO_CALL << 4, 0, -1) +
+        struct.pack("<BBhi", BPF_JA, 0, -2, 0))
+    if canonical_body != expected_body:
+        return None
+    if len(relocations) != 1:
+        fail("LLVM noreturn self-loop KOperation binding is ambiguous")
+    relocation = relocations[0]
+    relocation_identity = relocation.get("id")
+    portal = portal_by_relocation.get(relocation_identity)
+    relocation_identities = (portal.get("relocation_ids")
+                             if isinstance(portal, Mapping) else None)
+    if (relocation.get("relocation") != "R_BPF_64_32" or
+            relocation.get("target_arena") != "successor-code" or
+            relocation.get("target_arena_offset") != start or
+            relocation.get("native_fallback") != 0 or
+            not isinstance(relocation_identity, str) or
+            not relocation_identity.startswith("sha256:") or
+            not isinstance(portal, Mapping) or
+            not isinstance(relocation_identities, list) or
+            relocation_identity not in relocation_identities or
+            relocation.get("provider_id") != portal.get("provider_id") or
+            relocation.get("symbol") != portal.get("target_symbol")):
+        fail("LLVM noreturn self-loop KOperation binding is incomplete")
+    semantics = verified_void_sideeffect_koperation(
+        portal, provider_semantics)
+    if (semantics is None or
+            semantics.get("symbol") != portal.get("target_symbol") or
+            not isinstance(portal.get("target_symbol_id"), str) or
+            not portal["target_symbol_id"].startswith("sha256:")):
+        fail("LLVM noreturn self-loop KOperation semantics are not verified")
+    return {
+        "component_identity": component.get("id"),
+        "canonical_body": canonical_body,
+        "llvm_function_profiles": [dict(value) for value in llvm_bindings],
+        "relocation": dict(relocation),
+        "portal": dict(portal),
+        "semantics": dict(semantics),
+    }
 
 
 def llvm_ptrtoint_functions(paths: Sequence[pathlib.Path]) -> set[str]:
@@ -3301,6 +3521,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             if identity in portal_by_relocation:
                 fail("one relocation is bound to multiple portals")
             portal_by_relocation[identity] = portal
+    noreturn_self_loop_candidates: dict[str, dict[str, Any]] = {}
+    for owner in selected:
+        candidate = llvm_noreturn_koperation_self_loop(
+            code, owner, owner_relocations[owner["id"]],
+            portal_by_relocation, provider_semantics, llvm_return_profiles)
+        if candidate is not None:
+            if owner["id"] in noreturn_self_loop_candidates:
+                fail("LLVM noreturn self-loop component is duplicated")
+            noreturn_self_loop_candidates[owner["id"]] = candidate
 
     def pointer_return_provider(provider: Mapping[str, Any]) -> bool:
         return bool(set(provider.get("aliases", [])) & pointer_function_names)
@@ -3428,13 +3657,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     def nonreturning_koperation(portal: Mapping[str, Any]) \
             -> Mapping[str, Any] | None:
-        semantics = provider_semantics.get(portal.get("provider_id"))
-        identities = portal.get("descriptor_identities", [])
-        if (portal.get("provider_kind") != "verified-koperation-leaf" or
-                not isinstance(semantics, Mapping) or
-                semantics.get("descriptor_identity") not in identities or
-                semantics.get("signature") != "void()" or
-                semantics.get("qualifiers") != "sideeffect" or
+        semantics = verified_void_sideeffect_koperation(
+            portal, provider_semantics)
+        if (semantics is None or
                 semantics.get("template", "").strip() != "ud2"):
             return None
         return semantics
@@ -3585,6 +3810,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     entry_offsets: dict[str, int] = {}
     packed_sizes: dict[str, int] = {}
     noreturn_termination_stubs: dict[str, dict[str, Any]] = {}
+    noreturn_self_loop_stubs: dict[str, dict[str, Any]] = {}
     void_return_normalizations: dict[str, dict[str, Any]] = {}
     pending_void_return_bindings: list[dict[str, Any]] = []
     verifier_terminations = 0
@@ -3633,6 +3859,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "verifier_instructions": 2,
                 "publication_requires_hash_bound_noreturn_restoration": True,
                 "native_fallback": 0,
+            }
+            verifier_terminations += 1
+        if value["id"] in noreturn_self_loop_candidates:
+            stub = append_verifier_noreturn_stub(program)
+            stub_bytes = bytes(program[stub:stub + 16])
+            noreturn_self_loop_stubs[value["id"]] = {
+                "instruction": stub // 8,
+                "bpf_hex": stub_bytes.hex(),
+                "sha256": source_component.sha256_bytes(stub_bytes),
             }
             verifier_terminations += 1
         if exit_places:
@@ -6209,6 +6444,140 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
+    noreturn_self_loop_specializations = []
+    for owner in selected:
+        candidate = noreturn_self_loop_candidates.get(owner["id"])
+        if candidate is None:
+            continue
+        component_start = body_offsets[owner["id"]]
+        component_end = component_start + packed_sizes[owner["id"]]
+        call_place = component_start
+        backedge_place = component_start + 8
+        stub_record = noreturn_self_loop_stubs.get(owner["id"])
+        if stub_record is None:
+            fail("LLVM noreturn self-loop lacks a local verifier stub")
+        stub_place = stub_record["instruction"] * 8
+        relocation = candidate["relocation"]
+        portal = candidate["portal"]
+        semantics = candidate["semantics"]
+        call_bindings = [
+            binding for binding in calls
+            if binding.get("instruction") == call_place // 8 and
+            binding.get("relocation_id") == relocation["id"]]
+        if len(call_bindings) != 1:
+            fail("LLVM noreturn self-loop call binding is ambiguous")
+        call_binding = call_bindings[0]
+        if (call_binding.get("binding_kind") !=
+                "generated-compiler-call-relocation" or
+                call_binding.get("portal_index") != portal["index"] or
+                call_binding.get("portal_identity") != portal["id"] or
+                call_binding.get("provider_id") != portal["provider_id"] or
+                call_binding.get("provider_kind") !=
+                "verified-koperation-leaf" or
+                call_binding.get("descriptor_identities") !=
+                portal["descriptor_identities"] or
+                call_binding.get("native_fallback") != 0):
+            fail("LLVM noreturn self-loop call identity differs")
+        verifier_call = struct.pack(
+            "<BBhi", BPF_CALL, 0, 0, BPF_FUNC_KTIME_GET_NS)
+        canonical_backedge = struct.pack("<BBhi", BPF_JA, 0, -2, 0)
+        verifier_bound_body = bytes(
+            program[component_start:component_start + 16])
+        if verifier_bound_body != verifier_call + canonical_backedge:
+            fail("LLVM noreturn self-loop verifier binding differs")
+        original_canonical_body = candidate["canonical_body"]
+        if original_canonical_body != bytes(
+                code[owner["arena_offset"]:
+                     owner["arena_offset"] + owner["bytes"]]):
+            fail("LLVM noreturn self-loop canonical identity differs")
+        displacement = bind_verifier_noreturn_backedge_stub(
+            program, backedge_place, component_start, stub_place,
+            component_start, component_end)
+        specialized_component = bytes(
+            program[component_start:component_end])
+        specialized_backedge = bytes(
+            program[backedge_place:backedge_place + 8])
+        stub_bytes = bytes(program[stub_place:stub_place + 16])
+        if (stub_record["bpf_hex"] != stub_bytes.hex() or
+                stub_record["sha256"] !=
+                source_component.sha256_bytes(stub_bytes)):
+            fail("LLVM noreturn self-loop stub identity differs")
+        record = {
+            "component_identity": owner["id"],
+            "resolved_llvm_sha256": pointer_provenance["llvm_sha256"],
+            "llvm_function_aliases": [
+                value["function"]
+                for value in candidate["llvm_function_profiles"]],
+            "llvm_function_profiles": candidate["llvm_function_profiles"],
+            "component_body_instruction": component_start // 8,
+            "component_scan_end_instruction": component_start // 8 + 2,
+            "effect_call_instruction": call_place // 8,
+            "backedge_instruction": backedge_place // 8,
+            "loop_target_instruction": component_start // 8,
+            "stub_instruction": stub_place // 8,
+            "relocation_id": relocation["id"],
+            "portal_index": portal["index"],
+            "portal_identity": portal["id"],
+            "portal_sha256": portal["sha256"],
+            "provider_id": portal["provider_id"],
+            "provider_kind": portal["provider_kind"],
+            "descriptor_identity":
+                portal["descriptor_identities"][0],
+            "target_symbol": portal["target_symbol"],
+            "target_symbol_id": portal["target_symbol_id"],
+            "native_emit_template": semantics["template"],
+            "native_emit_template_sha256": semantics["template_sha256"],
+            "original_canonical_body_bpf_hex":
+                original_canonical_body.hex(),
+            "original_canonical_body_sha256":
+                source_component.sha256_bytes(original_canonical_body),
+            "verifier_bound_body_bpf_hex": verifier_bound_body.hex(),
+            "verifier_bound_body_sha256":
+                source_component.sha256_bytes(verifier_bound_body),
+            "verifier_specialized_component_bpf_hex":
+                specialized_component.hex(),
+            "verifier_specialized_component_sha256":
+                source_component.sha256_bytes(specialized_component),
+            "original_backedge_bpf_hex": canonical_backedge.hex(),
+            "original_backedge_sha256":
+                source_component.sha256_bytes(canonical_backedge),
+            "specialized_backedge_bpf_hex": specialized_backedge.hex(),
+            "specialized_backedge_sha256":
+                source_component.sha256_bytes(specialized_backedge),
+            "stub_bpf_hex": stub_bytes.hex(),
+            "stub_sha256": source_component.sha256_bytes(stub_bytes),
+            "verifier_termination_jump_displacement": displacement,
+            "canonical_semantics":
+                "verified-koperation-plus-unconditional-entry-backedge",
+            "verifier_projection":
+                "llvm-noreturn-verified-koperation-self-loop-to-local-exit",
+            "verifier_only": True,
+            "semantics_preserving": False,
+            "projected_bytes_executable": False,
+            "publication_retains_specialized_bytes": False,
+            "atomic_restoration_required": True,
+            "publication_requires_hash_bound_native_emit": True,
+            "publication_requires_identity_bound_native_backedge_restoration":
+                True,
+            "publication_requires_coherent_native_call_and_backedge_restoration":
+                True,
+            "publication_requires_stub_unreachable_after_restoration": True,
+            "native_fallback": 0,
+            "_compiler_call_binding": call_binding,
+        }
+        call_binding.update({
+            "verifier_placeholder":
+                "BPF_FUNC_ktime_get_ns-plus-local-zero-result-exit",
+            "native_emit_template": semantics["template"],
+            "native_emit_template_sha256": semantics["template_sha256"],
+            "publication_requires_hash_bound_native_emit": True,
+            "publication_requires_identity_bound_native_backedge_restoration":
+                True,
+            "publication_requires_stub_unreachable_after_restoration": True,
+            "projected_bytes_executable": False,
+        })
+        noreturn_self_loop_specializations.append(record)
+
     for binding in pending_void_return_bindings:
         component_identity = binding["component_identity"]
         component_start = body_offsets[component_identity]
@@ -6228,6 +6597,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     request_identity = source_component.stable_id(
         "upstream-linux-bpf-verifier-x86-jit-request-v2",
         program_sha256, entry["id"], *sorted(reached))
+    for record in noreturn_self_loop_specializations:
+        call_binding = record.pop("_compiler_call_binding")
+        record["request_identity"] = request_identity
+        record["program_canonical_bpf_sha256"] = program_sha256
+        identity_payload = json.dumps(
+            record, sort_keys=True, separators=(",", ":"))
+        identity = source_component.stable_id(
+            "upstream-verifier-llvm-noreturn-koperation-self-loop-v1",
+            identity_payload)
+        record["identity"] = identity
+        call_binding[
+            "verifier_noreturn_self_loop_specialization_identity"] = identity
     bounded_scalar_publication_groups = []
     for relation in bounded_scalar_address_offsets:
         owner = selected_by_id[relation["caller_component_identity"]]
@@ -6319,6 +6700,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_noreturn_termination_stubs": sorted(
             noreturn_termination_stubs.values(),
             key=lambda value: value["instruction"]),
+        "verifier_noreturn_self_loop_specializations": sorted(
+            noreturn_self_loop_specializations,
+            key=lambda value: value["component_body_instruction"]),
         "verifier_void_return_abi_normalizations": sorted(
             void_return_normalizations.values(),
             key=lambda value: value["component_body_instruction"]),
