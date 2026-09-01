@@ -57,14 +57,20 @@ class PointerProvenanceTest(unittest.TestCase):
           void *key;
           struct local_link entry;
         };
+        struct owner_operations {
+          char padding[48];
+          unsigned long value;
+        };
         struct super_block {
           char padding[24];
           struct list_head lru;
+          struct owner_operations * volatile operations;
         };
         struct inode {
           char padding[288];
           unsigned int state;
           struct backing_dev_info *backing;
+          struct super_block *owner;
         };
         struct backing_dev_info {
           char padding[192];
@@ -84,6 +90,7 @@ class PointerProvenanceTest(unittest.TestCase):
         };
         void *__dentry_cache;
         struct wait_bucket wait_table[256];
+        extern void __ebpfos_koperation_test_fail(void);
         __attribute__((noinline))
         static void touch_owner(struct list_head *lru) {
           lru->value |= 1;
@@ -118,6 +125,15 @@ class PointerProvenanceTest(unittest.TestCase):
         }
         __attribute__((noinline))
         static void consume_inode(struct inode *inode) {
+          if (!inode) {
+            __ebpfos_koperation_test_fail();
+            __builtin_unreachable();
+          }
+          struct super_block *owner = inode->owner;
+          struct owner_operations *operations = owner->operations;
+          if (inode->state & 1)
+            touch_owner(&owner->lru);
+          inode->state |= operations->value;
           inode->state |= pointer_bucket(&inode->state)->value;
           struct backing_dev_info *backing = inode_backing(inode);
           if (backing)
@@ -202,6 +218,28 @@ class PointerProvenanceTest(unittest.TestCase):
       subprocess.run(
           ["clang", "-target", "bpf", "-O1", "-g", "-S", "-emit-llvm",
            str(c_source), "-o", str(source)], check=True)
+      source_ir = source.read_text()
+      source_consumer = re.search(
+          r"define[^@]*@consume_inode\([^}]+\}", source_ir)
+      self.assertIsNotNone(source_consumer)
+      nested_gep = re.search(
+          r"getelementptr inbounds %struct\.owner_operations, ptr "
+          r"%(?P<pointer>[-A-Za-z$._0-9]+)", source_consumer.group(0))
+      self.assertIsNotNone(nested_gep)
+      nested_load = re.search(
+          rf"(?m)^\s*%{re.escape(nested_gep.group('pointer'))} = "
+          r"load volatile ptr,",
+          source_consumer.group(0))
+      self.assertIsNotNone(nested_load)
+      block_labels = re.compile(r"(?m)^([-A-Za-z$._0-9]+):")
+      load_blocks = list(block_labels.finditer(
+          source_consumer.group(0), 0, nested_load.start()))
+      use_blocks = list(block_labels.finditer(
+          source_consumer.group(0), 0, nested_gep.start()))
+      self.assertTrue(use_blocks)
+      self.assertNotEqual(
+          load_blocks[-1].group(1) if load_blocks else "entry",
+          use_blocks[-1].group(1))
       sidecar = tmp_path / "provenance.json"
       transformed = tmp_path / "transformed.ll"
       subprocess.run(
@@ -218,8 +256,9 @@ class PointerProvenanceTest(unittest.TestCase):
         check=True,
     )
       payload = json.loads(sidecar.read_text())
+      pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v24")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v25")
       self.assertEqual(len(payload["call_depth_reductions"]), 1)
       depth_reduction = payload["call_depth_reductions"][0]
       self.assertEqual(depth_reduction["caller_function"], "consume_inode")
@@ -303,10 +342,70 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(pointer_identity["transform"],
                        "llvm-canonical-arena-address-token")
       self.assertTrue(pointer_identity["fail_closed_on_ambiguity"])
+      self.assertEqual(len(payload["arena_member_pointers"]), 2)
+      member_pointer = next(
+          record for record in payload["arena_member_pointers"]
+          if record["object_type"] == "struct.super_block")
+      nested_member_pointer = next(
+          record for record in payload["arena_member_pointers"]
+          if record["object_type"] == "struct.owner_operations")
+      self.assertEqual(member_pointer["function"], "consume_inode")
+      self.assertEqual(member_pointer["source_functions"],
+                       ["consume_inode"])
+      self.assertEqual(member_pointer["source_parameter_index"], 0)
+      self.assertEqual(member_pointer["source_object_type"], "struct.inode")
+      self.assertEqual(member_pointer["object_type"], "struct.super_block")
+      self.assertGreaterEqual(member_pointer["verifier_object_span"], 40)
+      self.assertGreaterEqual(member_pointer["typed_gep_use_count"], 1)
+      self.assertEqual(member_pointer["member_pointer_depth"], 1)
+      self.assertEqual(member_pointer["failure_effect"],
+                       "__ebpfos_koperation_test_fail")
+      self.assertEqual(member_pointer["invalid_pointer_effect"],
+                       "source-invariant-failure-effect")
+      self.assertEqual(member_pointer["lowering_count_policy"],
+                       "canonical-bpf-relocation-closure")
+      self.assertEqual(member_pointer["ownership_proof"],
+                       "source-mutable-object-call-chain-and-runtime-arena-bound")
+      self.assertEqual(member_pointer["relation_kind"],
+                       "source-arena-member-pointer")
+      self.assertEqual(member_pointer["transform"],
+                       "llvm-arena-member-pointer")
+      self.assertEqual(member_pointer["use_effect"], "typed-gep-only")
+      self.assertTrue(member_pointer["fail_closed_on_ambiguity"])
+      self.assertEqual(nested_member_pointer["function"], "consume_inode")
+      self.assertEqual(nested_member_pointer["source_functions"],
+                       ["consume_inode"])
+      self.assertEqual(nested_member_pointer["source_parameter_index"], 0)
+      self.assertEqual(nested_member_pointer["source_object_type"],
+                       "struct.super_block")
+      self.assertEqual(nested_member_pointer["object_type"],
+                       "struct.owner_operations")
+      self.assertGreaterEqual(
+          nested_member_pointer["verifier_object_span"], 56)
+      self.assertEqual(nested_member_pointer["typed_gep_use_count"], 1)
+      self.assertEqual(nested_member_pointer["member_pointer_depth"], 2)
+      self.assertEqual(nested_member_pointer["source_relation_identity"],
+                       member_pointer["identity"])
+      self.assertEqual(nested_member_pointer["failure_effect"],
+                       "__ebpfos_koperation_test_fail")
+      self.assertEqual(nested_member_pointer["lowering_count_policy"],
+                       "canonical-bpf-relocation-closure")
+      self.assertEqual(
+          nested_member_pointer["ownership_proof"],
+          "source-mutable-object-call-chain-and-runtime-arena-bound")
+      self.assertEqual(nested_member_pointer["relation_kind"],
+                       "source-arena-member-pointer")
+      self.assertEqual(nested_member_pointer["transform"],
+                       "llvm-arena-member-pointer")
+      self.assertEqual(nested_member_pointer["use_effect"],
+                       "typed-gep-only")
+      self.assertTrue(nested_member_pointer["fail_closed_on_ambiguity"])
       request.load_pointer_provenance(sidecar, transformed)
       self.assertEqual(len(payload["records"]), 2)
       self.assertEqual(len(payload["mutable_propagations"]), 1)
       propagation = payload["mutable_propagations"][0]
+      self.assertEqual(member_pointer["source_relation_identity"],
+                       propagation["identity"])
       self.assertEqual(propagation["source_object_type"], "struct.dentry")
       self.assertEqual(propagation["object_type"], "struct.inode")
       self.assertEqual(propagation["consumer_functions"], ["consume_inode"])
@@ -474,7 +573,7 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(pointer_link["function"], "target")
       self.assertEqual(pointer_link["source_object_type"], "struct.dentry")
       self.assertEqual(pointer_link["object_type"], "struct.super_block")
-      self.assertEqual(pointer_link["verifier_object_span"], 40)
+      self.assertEqual(pointer_link["verifier_object_span"], 48)
       self.assertEqual(pointer_link["lowered_instance_count"], 2)
       self.assertEqual(pointer_link["arena_root_binding_count"], 2)
       self.assertEqual(pointer_link["mutability"],
@@ -509,9 +608,30 @@ class PointerProvenanceTest(unittest.TestCase):
                     transformed_ir)
       self.assertIn("__ebpfos_successor_mutable_propagation_arena_root",
                     transformed_ir)
-      self.assertIn(pointer_identity["arena_root_symbol"], transformed_ir)
-      self.assertIn("ebpfos.identity.arena.offset", transformed_ir)
-      self.assertIn("ebpfos.identity.canonical.address", transformed_ir)
+      self.assertIn(pointer_identity["arena_root_symbol"], pre_inline_ir)
+      self.assertIn(member_pointer["arena_root_symbol"], pre_inline_ir)
+      self.assertIn(nested_member_pointer["arena_root_symbol"], pre_inline_ir)
+      self.assertGreaterEqual(
+          pre_inline_ir.count("ebpfos.member.pointer.outside.arena"), 2)
+      self.assertRegex(
+          pre_inline_ir,
+          re.compile(
+              r"getelementptr inbounds %struct\.owner_operations, ptr "
+              r"%ebpfos\.member\.mutable\.object(?:\.[0-9]+)?"))
+      member_body = re.search(
+          r"define[^@]*@consume_inode\([^}]+\}", pre_inline_ir)
+      self.assertIsNotNone(member_body)
+      member_failure_branch = re.search(
+          r"br i1 %ebpfos\.member\.pointer\.outside\.arena, "
+          r"label %(?P<label>[-A-Za-z$._0-9]+),",
+          member_body.group(0))
+      self.assertIsNotNone(member_failure_branch)
+      self.assertRegex(
+          member_body.group(0),
+          re.compile(
+              rf"(?:^|\n){re.escape(member_failure_branch.group('label'))}:"
+              r"[^}]+call .*@__ebpfos_koperation_test_fail",
+              re.S))
       self.assertIn("ebpfos.propagated.object.outside.arena", transformed_ir)
       self.assertIn("volatile", transformed_ir)
       self.assertIn("ebpfos.progress.termination.condition", transformed_ir)
@@ -659,6 +779,10 @@ class PointerProvenanceTest(unittest.TestCase):
               "__ebpfos_successor_mutable_propagation_arena_root"), 1)
       self.assertGreaterEqual(
           relocations.count(pointer_identity["arena_root_symbol"]), 1)
+      self.assertGreaterEqual(
+          relocations.count(member_pointer["arena_root_symbol"]), 1)
+      self.assertGreaterEqual(
+          relocations.count(nested_member_pointer["arena_root_symbol"]), 1)
 
 
 if __name__ == "__main__":

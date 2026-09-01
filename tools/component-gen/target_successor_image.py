@@ -1216,6 +1216,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "call_depth_reductions")
             arena_pointer_identities = provenance_payload.get(
                 "arena_pointer_identities")
+            arena_member_pointers = provenance_payload.get(
+                "arena_member_pointers")
             read_only_pointer_returns = provenance_payload.get(
                 "read_only_pointer_returns")
             stack_local_initializers = provenance_payload.get(
@@ -1307,14 +1309,29 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "runtime_virtual_base",
                 "source_functions", "source_parameter_index", "transform",
             }
+            arena_member_required = {
+                "arena_root_symbol", "fail_closed_on_ambiguity",
+                "failure_effect", "function", "identity",
+                "invalid_pointer_effect", "load_instruction_ordinal",
+                "lowering_count_policy", "member_pointer_depth",
+                "mutability", "object_type",
+                "ownership_proof", "relation_kind", "relocation_symbol",
+                "representation", "runtime_arena_bytes",
+                "runtime_virtual_base", "source_functions",
+                "source_object_type", "source_parameter_index",
+                "source_relation_identity", "transform",
+                "typed_gep_use_count", "use_effect",
+                "verifier_object_span",
+            }
             if (set(provenance_payload) != {
-                    "arena_pointer_identities", "artifact_kind",
+                    "arena_member_pointers", "arena_pointer_identities",
+                    "artifact_kind",
                     "call_depth_reductions", "module",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "read_only_pointer_returns", "records",
                     "stack_local_initializers"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v24" or
+                    "ebpfos-llvm-pointer-provenance-v25" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or
@@ -1335,6 +1352,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     any(not isinstance(record, dict) or
                         set(record) != arena_identity_required
                         for record in arena_pointer_identities) or
+                    not isinstance(arena_member_pointers, list) or
+                    not arena_member_pointers or
+                    any(not isinstance(record, dict) or
+                        set(record) != arena_member_required
+                        for record in arena_member_pointers) or
                     not isinstance(mutable_propagations, list) or
                     len(mutable_propagations) != 1 or
                     not isinstance(mutable_propagations[0], dict) or
@@ -1556,6 +1578,85 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         record["fail_closed_on_ambiguity"] is not True
                         for record in arena_pointer_identities)):
                 fail("LLVM arena pointer-identity sidecar is not admissible")
+            arena_member_keys = [
+                (record["member_pointer_depth"], record["function"],
+                 record["load_instruction_ordinal"], record["object_type"])
+                for record in arena_member_pointers]
+            if (
+                    arena_member_keys != sorted(arena_member_keys) or
+                    len(set(arena_member_keys)) != len(arena_member_keys) or
+                    len({record["identity"] for record in
+                         arena_member_pointers}) !=
+                    len(arena_member_pointers) or
+                    len({record["arena_root_symbol"] for record in
+                         arena_member_pointers}) !=
+                    len(arena_member_pointers) or
+                    any(
+                        not isinstance(record["identity"], str) or
+                        not record["identity"] or
+                        not isinstance(record["function"], str) or
+                        not record["function"] or
+                        not isinstance(
+                            record["load_instruction_ordinal"], int) or
+                        record["load_instruction_ordinal"] <= 0 or
+                        not isinstance(record["member_pointer_depth"], int) or
+                        not 1 <= record["member_pointer_depth"] <= 32 or
+                        not isinstance(record["arena_root_symbol"], str) or
+                        not record["arena_root_symbol"].startswith(
+                            "__ebpfos_successor_member_pointer_arena_root_") or
+                        record["relocation_symbol"] !=
+                        record["arena_root_symbol"] or
+                        record["lowering_count_policy"] !=
+                        "canonical-bpf-relocation-closure" or
+                        record["mutability"] !=
+                        "successor-owned-writable-arena" or
+                        not isinstance(record["source_object_type"], str) or
+                        not record["source_object_type"].startswith(
+                            "struct.") or
+                        not isinstance(record["object_type"], str) or
+                        not record["object_type"].startswith("struct.") or
+                        record["object_type"] ==
+                        record["source_object_type"] or
+                        record["ownership_proof"] !=
+                        "source-mutable-object-call-chain-and-runtime-arena-bound" or
+                        record["relation_kind"] !=
+                        "source-arena-member-pointer" or
+                        record["representation"] !=
+                        "source-loaded-mutable-object" or
+                        record["invalid_pointer_effect"] !=
+                        "source-invariant-failure-effect" or
+                        not isinstance(record["failure_effect"], str) or
+                        not record["failure_effect"].startswith(
+                            "__ebpfos_koperation_") or
+                        record["runtime_virtual_base"] !=
+                        int(args.llvm_pointer_provenance_runtime_base, 0) or
+                        record["runtime_arena_bytes"] !=
+                        args.llvm_pointer_provenance_runtime_bytes or
+                        not isinstance(record["source_functions"], list) or
+                        not record["source_functions"] or
+                        len(set(record["source_functions"])) !=
+                        len(record["source_functions"]) or
+                        record["source_functions"][-1] !=
+                        record["function"] or
+                        any(not isinstance(value, str) or not value
+                            for value in record["source_functions"]) or
+                        not isinstance(
+                            record["source_parameter_index"], int) or
+                        record["source_parameter_index"] < 0 or
+                        not isinstance(
+                            record["source_relation_identity"], str) or
+                        not record["source_relation_identity"] or
+                        record["transform"] !=
+                        "llvm-arena-member-pointer" or
+                        not isinstance(record["typed_gep_use_count"], int) or
+                        record["typed_gep_use_count"] <= 0 or
+                        record["use_effect"] != "typed-gep-only" or
+                        not isinstance(record["verifier_object_span"], int) or
+                        not 8 <= record["verifier_object_span"] <=
+                        args.llvm_pointer_provenance_runtime_bytes or
+                        record["fail_closed_on_ambiguity"] is not True
+                        for record in arena_member_pointers)):
+                fail("LLVM arena member-pointer sidecar is not admissible")
             mutable = [record for record in records
                        if record.get("mutability") ==
                        "successor-owned-writable-arena"]
@@ -1780,7 +1881,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     mutable_propagation["identity"] in
                     ({record["identity"] for record in records} |
                      {progress_induction["identity"],
-                      pointer_link["identity"]}) or
+                      pointer_link["identity"]} |
+                     {record["identity"]
+                      for record in arena_member_pointers}) or
                     not isinstance(mutable_propagation.get(
                         "load_instruction_ordinal"), int) or
                     mutable_propagation["load_instruction_ordinal"] <= 0 or
@@ -1870,22 +1973,61 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     mutable_propagation["arena_root_symbol"] in {
                         mutable[0]["arena_root_symbol"],
                         progress_induction["arena_root_symbol"],
-                        pointer_link["arena_root_symbol"]} or
+                        pointer_link["arena_root_symbol"]} |
+                        {record["arena_root_symbol"]
+                         for record in arena_member_pointers} or
                     len({record["relocation_symbol"] for record in records} |
                         {progress_induction["relocation_symbol"],
                          pointer_link["relocation_symbol"],
                          mutable_propagation["relocation_symbol"]} |
                         {record["relocation_symbol"]
-                         for record in arena_pointer_identities}) !=
-                    5 + len(arena_pointer_identities) or
+                         for record in arena_pointer_identities} |
+                        {record["relocation_symbol"]
+                         for record in arena_member_pointers}) !=
+                    5 + len(arena_pointer_identities) +
+                    len(arena_member_pointers) or
                     any(record["object_type"] !=
                             mutable_propagation["object_type"] or
                         record["runtime_virtual_base"] !=
                             mutable_propagation["runtime_virtual_base"] or
                         record["runtime_arena_bytes"] !=
                             mutable_propagation["runtime_arena_bytes"]
-                        for record in arena_pointer_identities)):
+                        for record in arena_pointer_identities) or
+                    any(record["runtime_virtual_base"] !=
+                            mutable_propagation["runtime_virtual_base"] or
+                        record["runtime_arena_bytes"] !=
+                            mutable_propagation["runtime_arena_bytes"]
+                        for record in arena_member_pointers)):
                 fail("LLVM mutable object propagation is not admissible")
+            arena_member_lineage = {}
+            for record in arena_member_pointers:
+                if record["member_pointer_depth"] == 1:
+                    if (record["source_relation_identity"] !=
+                            mutable_propagation["identity"] or
+                            record["source_object_type"] !=
+                            mutable_propagation["object_type"] or
+                            record["source_functions"][0] not in
+                            mutable_propagation["consumer_functions"]):
+                        fail("LLVM arena member-pointer root lineage is invalid")
+                else:
+                    parent = arena_member_lineage.get(
+                        record["source_relation_identity"])
+                    if (not isinstance(parent, dict) or
+                            record["member_pointer_depth"] !=
+                            parent["member_pointer_depth"] + 1 or
+                            record["source_object_type"] !=
+                            parent["object_type"] or
+                            record["function"] != parent["function"] or
+                            record["source_functions"] !=
+                            parent["source_functions"] or
+                            record["source_parameter_index"] !=
+                            parent["source_parameter_index"] or
+                            record["failure_effect"] !=
+                            parent["failure_effect"]):
+                        fail("LLVM arena member-pointer parent lineage is invalid")
+                arena_member_lineage[record["identity"]] = record
+            if len(arena_member_lineage) != len(arena_member_pointers):
+                fail("LLVM arena member-pointer lineage is ambiguous")
             provenance_kfuncs = {}
             for record in [*readonly, *read_only_pointer_returns]:
                 provenance_kfuncs.setdefault(
@@ -1898,6 +2040,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_roots[mutable_propagation["arena_root_symbol"]] = \
                 mutable_propagation
             for record in arena_pointer_identities:
+                provenance_roots[record["arena_root_symbol"]] = record
+            for record in arena_member_pointers:
                 provenance_roots[record["arena_root_symbol"]] = record
         inlined_ir = linked_ir.with_suffix(".inlined.ll")
         run(

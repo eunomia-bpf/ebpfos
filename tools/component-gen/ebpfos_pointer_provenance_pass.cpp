@@ -81,6 +81,7 @@ LLVMValueRef LLVMIsAReturnInst(LLVMValueRef);
 LLVMValueRef LLVMIsASelectInst(LLVMValueRef);
 LLVMValueRef LLVMIsAICmpInst(LLVMValueRef);
 LLVMValueRef LLVMIsABranchInst(LLVMValueRef);
+LLVMValueRef LLVMIsAUnreachableInst(LLVMValueRef);
 LLVMValueRef LLVMIsAIntToPtrInst(LLVMValueRef);
 LLVMValueRef LLVMIsAPtrToIntInst(LLVMValueRef);
 LLVMValueRef LLVMIsABinaryOperator(LLVMValueRef);
@@ -637,6 +638,24 @@ struct ArenaPointerIdentity {
     std::string object_type_name;
     std::string relocation_symbol;
     std::vector<std::string> source_functions;
+};
+
+struct ArenaMemberPointer {
+    LLVMValueRef function = nullptr;
+    LLVMValueRef load = nullptr;
+    LLVMValueRef parent_load = nullptr;
+    LLVMValueRef failure_effect = nullptr;
+    LLVMBasicBlockRef failure_block = nullptr;
+    LLVMTypeRef object_type = nullptr;
+    unsigned member_pointer_depth = 0;
+    unsigned source_parameter_index = 0;
+    unsigned load_instruction_ordinal = 0;
+    std::string source_object_type_name;
+    std::string object_type_name;
+    std::string relocation_symbol;
+    uint64_t object_span = 0;
+    std::vector<std::string> source_functions;
+    std::vector<LLVMValueRef> typed_geps;
 };
 
 static constexpr unsigned
@@ -2682,6 +2701,40 @@ bool exact_pointer_projection(LLVMValueRef value, LLVMValueRef root,
   return exact_pointer_projection(LLVMGetOperand(value, 0), root, depth);
 }
 
+bool exact_arena_member_projection(
+    LLVMValueRef address, LLVMValueRef root, LLVMValueRef &parent_load,
+    unsigned &member_pointer_depth, unsigned instruction_depth = 0) {
+  static constexpr unsigned instruction_budget = 64;
+  if (!address || !root || instruction_depth >= instruction_budget)
+    return false;
+  LLVMValueRef base = address;
+  unsigned projection_depth = 0;
+  while (LLVMIsAGetElementPtrInst(base)) {
+    if (++instruction_depth >= instruction_budget)
+      return false;
+    ++projection_depth;
+    base = LLVMGetOperand(base, 0);
+  }
+  if (!projection_depth)
+    return false;
+  if (base == root) {
+    parent_load = nullptr;
+    member_pointer_depth = 1;
+    return true;
+  }
+  if (!LLVMIsALoadInst(base))
+    return false;
+  LLVMValueRef ancestor_load = nullptr;
+  unsigned ancestor_depth = 0;
+  if (!exact_arena_member_projection(
+          LLVMGetOperand(base, 0), root, ancestor_load, ancestor_depth,
+          instruction_depth + 1))
+    return false;
+  parent_load = base;
+  member_pointer_depth = ancestor_depth + 1;
+  return member_pointer_depth <= instruction_budget / 2;
+}
+
 bool parameter_has_object_type(LLVMValueRef parameter,
                                const std::string &object_type_name) {
   const std::regex typed_gep(
@@ -2774,6 +2827,311 @@ std::string symbol_fragment(const std::string &value) {
              (character >= '0' && character <= '9'));
   }, '_');
   return result;
+}
+
+LLVMBasicBlockRef unique_invariant_failure_block(
+    LLVMValueRef function, LLVMValueRef &failure_effect) {
+  std::vector<std::pair<LLVMBasicBlockRef, LLVMValueRef>> candidates;
+  for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+       block = LLVMGetNextBasicBlock(block)) {
+    LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+    if (!terminator || !LLVMIsAUnreachableInst(terminator))
+      continue;
+    LLVMValueRef effect = nullptr;
+    bool admissible = true;
+    for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+         instruction; instruction = LLVMGetNextInstruction(instruction)) {
+      if (instruction == terminator || debug_intrinsic_call(instruction))
+        continue;
+      if (!LLVMIsACallInst(instruction)) {
+        admissible = false;
+        break;
+      }
+      LLVMValueRef callee = LLVMGetCalledValue(instruction);
+      if (!callee || !LLVMIsAFunction(callee) || effect ||
+          name(callee).rfind("__ebpfos_koperation_", 0) != 0) {
+        admissible = false;
+        break;
+      }
+      effect = callee;
+    }
+    if (admissible && effect)
+      candidates.push_back({block, effect});
+  }
+  if (candidates.empty())
+    return nullptr;
+  failure_effect = candidates.front().second;
+  for (const auto &candidate : candidates)
+    if (candidate.second != failure_effect)
+      return nullptr;
+  for (LLVMValueRef instruction =
+           LLVMGetFirstInstruction(candidates.front().first);
+       instruction && LLVMIsAPHINode(instruction);
+       instruction = LLVMGetNextInstruction(instruction))
+    return nullptr;
+  return candidates.front().first;
+}
+
+std::vector<ArenaMemberPointer> discover_arena_member_pointers(
+    LLVMModuleRef module, const MutableObjectPropagation &propagation) {
+  if (!propagation.loop_progress_consumer ||
+      LLVMCountParams(propagation.loop_progress_consumer) != 1)
+    fail("eBPFOS arena member-pointer root is invalid");
+  struct Pending {
+    LLVMValueRef function;
+    unsigned parameter_index;
+    std::vector<std::string> source_functions;
+  };
+  std::vector<Pending> pending{{
+      propagation.loop_progress_consumer, 0,
+      {name(propagation.loop_progress_consumer)}}};
+  std::vector<std::pair<LLVMValueRef, unsigned>> seen;
+  std::vector<ArenaMemberPointer> relations;
+  const std::regex object_pattern(
+      "getelementptr[^\\n]*%(struct\\.[A-Za-z0-9$._-]+)");
+  for (size_t pending_index = 0; pending_index < pending.size();
+       ++pending_index) {
+    const Pending current = pending[pending_index];
+    const std::pair<LLVMValueRef, unsigned> key{
+        current.function, current.parameter_index};
+    if (std::find(seen.begin(), seen.end(), key) != seen.end())
+      continue;
+    seen.push_back(key);
+    LLVMValueRef parameter =
+        LLVMGetParam(current.function, current.parameter_index);
+    const bool typed_source = parameter_has_object_type(
+        parameter, propagation.object_type_name);
+    LLVMValueRef failure_effect = nullptr;
+    LLVMBasicBlockRef failure_block = typed_source
+        ? unique_invariant_failure_block(current.function, failure_effect)
+        : nullptr;
+    if (failure_block) {
+      for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(current.function);
+           block; block = LLVMGetNextBasicBlock(block)) {
+        for (LLVMValueRef load = LLVMGetFirstInstruction(block); load;
+             load = LLVMGetNextInstruction(load)) {
+          if (!LLVMIsALoadInst(load) ||
+              LLVMTypeOf(load) != LLVMTypeOf(parameter))
+            continue;
+          LLVMValueRef address = LLVMGetOperand(load, 0);
+          LLVMValueRef parent_load = nullptr;
+          unsigned member_pointer_depth = 0;
+          if (!exact_arena_member_projection(
+                  address, parameter, parent_load,
+                  member_pointer_depth))
+            continue;
+          std::smatch source_match;
+          const std::string address_ir = printed(address);
+          if (!std::regex_search(address_ir, source_match,
+                                 object_pattern))
+            continue;
+          const std::string source_object_type_name = source_match[1].str();
+          if (member_pointer_depth == 1 &&
+              source_object_type_name != propagation.object_type_name)
+            continue;
+          LLVMTypeRef object_type = nullptr;
+          std::string object_type_name;
+          std::vector<LLVMValueRef> typed_geps;
+          bool admissible = true;
+          for (LLVMUseRef use = LLVMGetFirstUse(load); use;
+               use = LLVMGetNextUse(use)) {
+            LLVMValueRef user = LLVMGetUser(use);
+            if (debug_intrinsic_call(user))
+              continue;
+            if (!LLVMIsAGetElementPtrInst(user) ||
+                LLVMGetOperand(user, 0) != load) {
+              admissible = false;
+              break;
+            }
+            std::smatch object_match;
+            const std::string user_ir = printed(user);
+            if (!std::regex_search(user_ir, object_match,
+                                   object_pattern)) {
+              admissible = false;
+              break;
+            }
+            LLVMTypeRef candidate_type = LLVMGetGEPSourceElementType(user);
+            const std::string candidate_name = object_match[1].str();
+            if (candidate_name == source_object_type_name ||
+                (object_type && object_type != candidate_type) ||
+                (!object_type_name.empty() &&
+                 object_type_name != candidate_name)) {
+              admissible = false;
+              break;
+            }
+            object_type = candidate_type;
+            object_type_name = candidate_name;
+            typed_geps.push_back(user);
+          }
+          if (!admissible || typed_geps.empty() || !object_type)
+            continue;
+          ArenaMemberPointer relation;
+          relation.function = current.function;
+          relation.load = load;
+          relation.parent_load = parent_load;
+          relation.failure_effect = failure_effect;
+          relation.failure_block = failure_block;
+          relation.object_type = object_type;
+          relation.member_pointer_depth = member_pointer_depth;
+          relation.source_parameter_index = current.parameter_index;
+          relation.load_instruction_ordinal =
+              instruction_ordinal(current.function, load);
+          relation.source_object_type_name = source_object_type_name;
+          relation.object_type_name = object_type_name;
+          relation.object_span = LLVMABISizeOfType(
+              LLVMGetModuleDataLayout(module), object_type);
+          relation.source_functions = current.source_functions;
+          relation.typed_geps = std::move(typed_geps);
+          if (!relation.load_instruction_ordinal || relation.object_span < 8)
+            fail("eBPFOS arena member-pointer extent is invalid");
+          relations.push_back(std::move(relation));
+        }
+      }
+    }
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(current.function);
+         block; block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+          continue;
+        LLVMValueRef callee = LLVMGetCalledValue(call);
+        if (!callee || !LLVMIsAFunction(callee) ||
+            !LLVMGetFirstBasicBlock(callee))
+          continue;
+        for (unsigned callee_parameter = 0;
+             callee_parameter < LLVMCountParams(callee) &&
+             callee_parameter <
+                 static_cast<unsigned>(LLVMGetNumOperands(call));
+             ++callee_parameter) {
+          if (LLVMGetOperand(call, callee_parameter) != parameter)
+            continue;
+          std::vector<std::string> source_functions =
+              current.source_functions;
+          source_functions.push_back(name(callee));
+          pending.push_back(
+              {callee, callee_parameter, std::move(source_functions)});
+        }
+      }
+    }
+  }
+  if (relations.empty())
+    fail("eBPFOS source-derived arena member pointer is absent");
+  std::sort(relations.begin(), relations.end(),
+            [](const ArenaMemberPointer &left,
+               const ArenaMemberPointer &right) {
+              if (left.member_pointer_depth != right.member_pointer_depth)
+                return left.member_pointer_depth < right.member_pointer_depth;
+              if (name(left.function) != name(right.function))
+                return name(left.function) < name(right.function);
+              if (left.load_instruction_ordinal !=
+                  right.load_instruction_ordinal)
+                return left.load_instruction_ordinal <
+                       right.load_instruction_ordinal;
+              return left.object_type_name < right.object_type_name;
+            });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].load == relations[index].load)
+      fail("eBPFOS arena member-pointer relation is ambiguous");
+  for (const ArenaMemberPointer &relation : relations) {
+    if (relation.member_pointer_depth == 1) {
+      if (relation.parent_load ||
+          relation.source_object_type_name != propagation.object_type_name)
+        fail("eBPFOS arena member-pointer root lineage is invalid");
+      continue;
+    }
+    std::vector<const ArenaMemberPointer *> parents;
+    for (const ArenaMemberPointer &candidate : relations)
+      if (candidate.load == relation.parent_load)
+        parents.push_back(&candidate);
+    if (parents.size() != 1 ||
+        parents.front()->function != relation.function ||
+        parents.front()->member_pointer_depth + 1 !=
+            relation.member_pointer_depth ||
+        parents.front()->object_type_name !=
+            relation.source_object_type_name ||
+        parents.front()->source_parameter_index !=
+            relation.source_parameter_index ||
+        parents.front()->source_functions != relation.source_functions)
+      fail("eBPFOS arena member-pointer parent lineage is invalid");
+  }
+  return relations;
+}
+
+std::string arena_member_pointer_identity(
+    const ArenaMemberPointer &relation) {
+  return "llvm-source-arena-member-pointer:" + name(relation.function) +
+      ":" + std::to_string(relation.load_instruction_ordinal) + ":" +
+      relation.object_type_name;
+}
+
+void materialize_arena_member_pointers(
+    LLVMContextRef context, LLVMModuleRef module,
+    uint64_t runtime_virtual_base, uint64_t runtime_bytes,
+    std::vector<ArenaMemberPointer> &relations) {
+  for (ArenaMemberPointer &relation : relations) {
+    if (!relation.function || !relation.load || !relation.failure_effect ||
+        !relation.failure_block || relation.typed_geps.empty() ||
+        !relation.member_pointer_depth ||
+        relation.object_span > runtime_bytes)
+      fail("eBPFOS arena member-pointer identity is incomplete");
+    relation.relocation_symbol =
+        "__ebpfos_successor_member_pointer_arena_root_" +
+        symbol_fragment(name(relation.function)) + "_" +
+        std::to_string(relation.load_instruction_ordinal);
+    if (LLVMGetNamedGlobal(module, relation.relocation_symbol.c_str()))
+      fail("eBPFOS arena member-pointer root is ambiguous");
+    LLVMValueRef arena_root = LLVMAddGlobal(
+        module, LLVMInt8TypeInContext(context),
+        relation.relocation_symbol.c_str());
+    LLVMBasicBlockRef source_block =
+        LLVMGetInstructionParent(relation.load);
+    if (!source_block || source_block == relation.failure_block)
+      fail("eBPFOS arena member-pointer source block is invalid");
+    std::vector<LLVMValueRef> moved;
+    for (LLVMValueRef instruction = LLVMGetNextInstruction(relation.load);
+         instruction; instruction = LLVMGetNextInstruction(instruction))
+      moved.push_back(instruction);
+    if (moved.empty() ||
+        moved.back() != LLVMGetBasicBlockTerminator(source_block))
+      fail("eBPFOS arena member-pointer continuation is incomplete");
+    LLVMValueRef terminator = moved.back();
+    std::vector<LLVMBasicBlockRef> successors;
+    for (unsigned index = 0; index < LLVMGetNumSuccessors(terminator);
+         ++index)
+      successors.push_back(LLVMGetSuccessor(terminator, index));
+    for (LLVMValueRef instruction : moved)
+      LLVMInstructionRemoveFromParent(instruction);
+
+    LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+    LLVMPositionBuilderAtEnd(builder, source_block);
+    LLVMValueRef offset = build_arena_offset(
+        context, builder, relation.load, runtime_virtual_base,
+        "ebpfos.member.pointer.arena.offset");
+    LLVMValueRef limit = LLVMConstInt(
+        LLVMInt64TypeInContext(context),
+        runtime_bytes - relation.object_span, 0);
+    LLVMValueRef outside = LLVMBuildICmp(
+        builder, 34, offset, limit,
+        "ebpfos.member.pointer.outside.arena");
+    LLVMBasicBlockRef valid_block = LLVMAppendBasicBlockInContext(
+        context, relation.function, "ebpfos.member.pointer.valid");
+    LLVMBuildCondBr(builder, outside, relation.failure_block, valid_block);
+    for (LLVMBasicBlockRef successor : successors)
+      redirect_phi_predecessor(context, successor, source_block, valid_block);
+
+    LLVMPositionBuilderAtEnd(builder, valid_block);
+    LLVMValueRef typed = build_mutable_arena_pointer(
+        context, builder, arena_root, offset,
+        "ebpfos.member.mutable.object");
+    for (LLVMValueRef user : relation.typed_geps) {
+      if (LLVMGetOperand(user, 0) != relation.load)
+        fail("eBPFOS arena member-pointer typed use changed");
+      LLVMSetOperand(user, 0, typed);
+    }
+    for (LLVMValueRef instruction : moved)
+      LLVMInsertIntoBuilder(builder, instruction);
+    LLVMDisposeBuilder(builder);
+  }
 }
 
 std::vector<ArenaPointerIdentity> materialize_arena_pointer_identities(
@@ -2981,6 +3339,8 @@ int main(int argc, char **argv) {
   expose_mutable_loop_progress(context, object_propagation);
   const std::vector<CallDepthReduction> call_depth_reductions =
       inline_identity_bound_pointer_projections(context, object_propagation);
+  std::vector<ArenaMemberPointer> arena_member_pointers =
+      discover_arena_member_pointers(module, object_propagation);
   const std::vector<ArenaPointerIdentity> arena_pointer_identities =
       materialize_arena_pointer_identities(
           context, module, object_propagation, runtime_virtual_base);
@@ -3000,6 +3360,9 @@ int main(int argc, char **argv) {
                       object_propagation.loop_control_flow_branches));
   preserve_mutable_retry_condition(
       context, object_propagation, maximum_mutable_retries);
+  materialize_arena_member_pointers(
+      context, module, runtime_virtual_base, runtime_bytes,
+      arena_member_pointers);
   pointer_link.relocation_symbol = link_arena_root_symbol;
   object_propagation.relocation_symbol = propagation_arena_root_symbol;
   materialize_progress_induction(
@@ -3278,7 +3641,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v24\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v25\",\n"
           << "  \"call_depth_reductions\": [\n";
   for (size_t index = 0; index < call_depth_reductions.size(); ++index) {
     const CallDepthReduction &reduction = call_depth_reductions[index];
@@ -3361,6 +3724,72 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "    }"
             << (index + 1 == arena_pointer_identities.size() ? "\n"
                                                               : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"arena_member_pointers\": [\n";
+  for (size_t index = 0; index < arena_member_pointers.size(); ++index) {
+    const ArenaMemberPointer &relation = arena_member_pointers[index];
+    const std::string identity = arena_member_pointer_identity(relation);
+    std::string source_relation_identity = object_propagation_identity;
+    if (relation.parent_load) {
+      std::vector<const ArenaMemberPointer *> parents;
+      for (const ArenaMemberPointer &candidate : arena_member_pointers)
+        if (candidate.load == relation.parent_load)
+          parents.push_back(&candidate);
+      if (parents.size() != 1)
+        fail("eBPFOS arena member-pointer sidecar parent is ambiguous");
+      source_relation_identity =
+          arena_member_pointer_identity(*parents.front());
+    }
+    sidecar << "    {\n"
+            << "      \"arena_root_symbol\": \""
+            << escape(relation.relocation_symbol) << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"failure_effect\": \""
+            << escape(name(relation.failure_effect)) << "\",\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"invalid_pointer_effect\": "
+               "\"source-invariant-failure-effect\",\n"
+            << "      \"load_instruction_ordinal\": "
+            << relation.load_instruction_ordinal << ",\n"
+            << "      \"member_pointer_depth\": "
+            << relation.member_pointer_depth << ",\n"
+            << "      \"lowering_count_policy\": "
+               "\"canonical-bpf-relocation-closure\",\n"
+            << "      \"mutability\": "
+               "\"successor-owned-writable-arena\",\n"
+            << "      \"object_type\": \""
+            << escape(relation.object_type_name) << "\",\n"
+            << "      \"ownership_proof\": "
+               "\"source-mutable-object-call-chain-and-runtime-arena-bound\",\n"
+            << "      \"relation_kind\": "
+               "\"source-arena-member-pointer\",\n"
+            << "      \"relocation_symbol\": \""
+            << escape(relation.relocation_symbol) << "\",\n"
+            << "      \"representation\": "
+               "\"source-loaded-mutable-object\",\n"
+            << "      \"runtime_arena_bytes\": " << runtime_bytes << ",\n"
+            << "      \"runtime_virtual_base\": "
+            << runtime_virtual_base << ",\n"
+            << "      \"source_functions\": "
+            << json_string_array(relation.source_functions) << ",\n"
+            << "      \"source_object_type\": \""
+            << escape(relation.source_object_type_name) << "\",\n"
+            << "      \"source_parameter_index\": "
+            << relation.source_parameter_index << ",\n"
+            << "      \"source_relation_identity\": \""
+            << escape(source_relation_identity) << "\",\n"
+            << "      \"transform\": "
+               "\"llvm-arena-member-pointer\",\n"
+            << "      \"typed_gep_use_count\": "
+            << relation.typed_geps.size() << ",\n"
+            << "      \"use_effect\": \"typed-gep-only\",\n"
+            << "      \"verifier_object_span\": "
+            << relation.object_span << "\n"
+            << "    }"
+            << (index + 1 == arena_member_pointers.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"read_only_pointer_returns\": [\n";
