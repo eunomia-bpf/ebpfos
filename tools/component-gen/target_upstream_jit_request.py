@@ -20,7 +20,7 @@ import source_component
 import whole_image
 
 
-FORMAT_VERSION = 3
+FORMAT_VERSION = 4
 MAGIC = b"EBPFJIT1"
 BPF_CALL = 0x85
 BPF_JA = 0x05
@@ -48,11 +48,20 @@ BPF_JLT_IMM = 0xa5
 BPF_JGE_REG = 0x3d
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
+BPF_PSEUDO_KOP_SIDECAR = 3
+BPF_PSEUDO_KOP_CALL = 4
 BPF_FUNC_KTIME_GET_NS = 5
 STT_FUNC = 2
-HEADER = struct.Struct("<8sIIIIQ8QIIII32I")
+HEADER = struct.Struct("<8sIIIIQ8QIIII32I2IQ32I")
 MAX_ARENAS = 8
 MAX_KFUNC_RELOCATIONS = 32
+MAX_TERMINAL_KOP_PAIRS = 32
+TERMINAL_SOURCE_TEMPLATE = "pause"
+TERMINAL_SOURCE_TEMPLATE_SHA256 = source_component.sha256_bytes(
+    TERMINAL_SOURCE_TEMPLATE.encode())
+TERMINAL_EFFECT_EQUIVALENCE_CONTRACT = (
+    "authenticated-source-pause-plus-self-loop-equals-"
+    "terminal-pause-backedge-v1")
 VERIFIER_IMMUTABLE_RESOURCE_BYTES = 4096
 UPSTREAM_MAX_CALL_FRAMES = 8
 VERIFIER_POINTER_RESULT_CALL_FRAMES = 1
@@ -314,33 +323,119 @@ def bind_verifier_noreturn_stub(program: bytearray, place: int, stub: int,
     return displacement
 
 
-def bind_verifier_noreturn_backedge_stub(
-        program: bytearray, place: int, loop_target: int, stub: int,
-        component_start: int, component_end: int) -> int:
-    if (place & 7 or loop_target & 7 or stub & 7 or component_start & 7 or
-            component_end & 7 or
-            not 0 <= component_start == loop_target < place < stub or
-            place != component_start + 8 or stub != place + 8 or
-            component_end != stub + 16 or
-            stub + 16 > component_end or component_end > len(program) or
-            place + 8 > component_end):
-        fail("verifier noreturn backedge stub escapes its component")
-    opcode, registers, offset, immediate = struct.unpack_from(
-        "<BBhi", program, place)
-    if (opcode != BPF_JA or registers or immediate or offset >= 0 or
-            place + 8 + offset * 8 != loop_target):
-        fail("verifier noreturn source backedge is not canonical")
-    stub_bytes = bytes(program[stub:stub + 16])
-    expected_stub = (
-        struct.pack("<BBhi", BPF_MOV64_IMM, 0, 0, 0) +
-        struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
-    if stub_bytes != expected_stub:
-        fail("verifier noreturn backedge stub is not canonical")
-    displacement = (stub - place) // 8 - 1
-    if not 0 <= displacement < 1 << 15:
-        fail("verifier noreturn backedge stub exceeds BPF jump range")
-    struct.pack_into("<BBhi", program, place, BPF_JA, 0, displacement, 0)
-    return displacement
+def terminal_koperation_sidecar(payload: int) -> bytes:
+    if (not isinstance(payload, int) or isinstance(payload, bool) or
+            not 0 < payload <= 0xffffffff):
+        fail("terminal KOperation payload is malformed")
+    offset = (payload >> 4) & 0xffff
+    if offset >= 1 << 15:
+        offset -= 1 << 16
+    return struct.pack(
+        "<BBhi", BPF_MOV64_IMM,
+        (payload & 0xf) | BPF_PSEUDO_KOP_SIDECAR << 4,
+        offset, payload >> 20)
+
+
+def bind_terminal_effect_koperation_pair(
+        program: bytearray, place: int, component_start: int,
+        component_end: int, kfunc_btf_id: int, payload: int) -> bytes:
+    if (place & 7 or component_start & 7 or component_end & 7 or
+            not 0 <= component_start == place or
+            place + 16 != component_end or component_end > len(program) or
+            not isinstance(kfunc_btf_id, int) or
+            isinstance(kfunc_btf_id, bool) or
+            not 0 < kfunc_btf_id <= 0xffffffff or payload != kfunc_btf_id):
+        fail("terminal KOperation pair escapes its canonical component")
+    canonical = (
+        struct.pack("<BBhi", BPF_CALL, BPF_PSEUDO_CALL << 4, 0, -1) +
+        struct.pack("<BBhi", BPF_JA, 0, -2, 0))
+    if bytes(program[place:place + 16]) != canonical:
+        fail("terminal KOperation source pair is not canonical")
+    signed_btf_id = (kfunc_btf_id if kfunc_btf_id < 1 << 31 else
+                     kfunc_btf_id - (1 << 32))
+    pair = terminal_koperation_sidecar(payload) + struct.pack(
+        "<BBhi", BPF_CALL, BPF_PSEUDO_KOP_CALL << 4, 0, signed_btf_id)
+    program[place:place + 16] = pair
+    return pair
+
+
+def validate_terminal_koperation_pairs(
+        program: bytes, records: Sequence[Mapping[str, Any]],
+        kfunc_instruction_indices: Sequence[int]) -> tuple[
+            int, int, list[int]]:
+    if (not isinstance(records, Sequence) or isinstance(records, (str, bytes)) or
+            len(records) > MAX_TERMINAL_KOP_PAIRS or
+            any(not isinstance(record, Mapping) for record in records) or
+            len(program) & 7):
+        fail("terminal KOperation pair closure is incomplete")
+    instruction_count = len(program) // 8
+    pointer_kfunc_indices = set(kfunc_instruction_indices)
+    if (len(pointer_kfunc_indices) != len(kfunc_instruction_indices) or
+            any(not isinstance(index, int) or isinstance(index, bool) or
+                not 0 <= index < instruction_count
+                for index in pointer_kfunc_indices)):
+        fail("upstream kfunc relocation indices are ambiguous")
+    if not records:
+        for index in range(instruction_count):
+            opcode, registers = struct.unpack_from("<BB", program, index * 8)
+            source = registers >> 4
+            if ((opcode == BPF_MOV64_IMM and
+                 source == BPF_PSEUDO_KOP_SIDECAR) or
+                    (opcode == BPF_CALL and
+                     source == BPF_PSEUDO_KOP_CALL)):
+                fail("unlisted terminal KOperation pseudo-instruction")
+        return 0, 0, []
+    btf_ids = {record.get("terminal_kfunc_btf_id") for record in records}
+    payloads = {record.get("terminal_payload") for record in records}
+    if len(btf_ids) != 1 or len(payloads) != 1:
+        fail("terminal KOperation identity is ambiguous")
+    kfunc_btf_id = next(iter(btf_ids))
+    payload = next(iter(payloads))
+    if (not isinstance(kfunc_btf_id, int) or
+            isinstance(kfunc_btf_id, bool) or
+            not 0 < kfunc_btf_id <= 0xffffffff or payload != kfunc_btf_id):
+        fail("terminal KOperation identity is malformed")
+    call_indices: list[int] = []
+    occupied: set[int] = set()
+    signed_btf_id = (kfunc_btf_id if kfunc_btf_id < 1 << 31 else
+                     kfunc_btf_id - (1 << 32))
+    expected = terminal_koperation_sidecar(payload) + struct.pack(
+        "<BBhi", BPF_CALL, BPF_PSEUDO_KOP_CALL << 4, 0, signed_btf_id)
+    for record in records:
+        call = record.get("call_instruction")
+        sidecar = record.get("sidecar_instruction")
+        if (not isinstance(call, int) or isinstance(call, bool) or
+                not isinstance(sidecar, int) or isinstance(sidecar, bool) or
+                sidecar + 1 != call or not 0 <= sidecar < call <
+                instruction_count or
+                record.get("semantics_preserving") is not True or
+                record.get("projected_bytes_executable") is not True or
+                record.get("publication_retains_terminal_pair") is not True or
+                record.get("native_fallback") != 0 or
+                any("restor" in key or "stub" in key for key in record)):
+            fail("terminal KOperation pair metadata is malformed")
+        pair_indices = {sidecar, call}
+        if (occupied & pair_indices or pointer_kfunc_indices & pair_indices):
+            fail("terminal KOperation pair indices overlap")
+        if program[sidecar * 8:(call + 1) * 8] != expected:
+            fail("terminal KOperation pair bytes differ")
+        occupied.update(pair_indices)
+        call_indices.append(call)
+    if len(set(call_indices)) != len(call_indices):
+        fail("terminal KOperation call indices are ambiguous")
+    listed_sidecars = {index - 1 for index in call_indices}
+    listed_calls = set(call_indices)
+    for index in range(instruction_count):
+        opcode, registers = struct.unpack_from("<BB", program, index * 8)
+        source = registers >> 4
+        if (opcode == BPF_MOV64_IMM and
+                source == BPF_PSEUDO_KOP_SIDECAR and
+                index not in listed_sidecars):
+            fail("unlisted terminal KOperation pseudo-instruction")
+        if (opcode == BPF_CALL and source == BPF_PSEUDO_KOP_CALL and
+                index not in listed_calls):
+            fail("unlisted terminal KOperation pseudo-instruction")
+    return kfunc_btf_id, payload, call_indices
 
 
 def verified_void_sideeffect_koperation(
@@ -1540,65 +1635,37 @@ def llvm_void_component_profiles(
     return sorted(matches, key=lambda record: record["function"])
 
 
-def llvm_noreturn_component_profiles(
-        component: Mapping[str, Any],
-        profiles: Mapping[str, Mapping[str, Any]]) \
-        -> list[Mapping[str, Any]]:
-    aliases = component.get("aliases")
-    if not isinstance(aliases, list) or any(
-            not isinstance(alias, str) or not alias for alias in aliases):
-        fail("canonical BPF component aliases are malformed")
-    matches = [profiles[alias] for alias in aliases if alias in profiles]
-    if not matches or not any(
-            record.get("does_not_return") is True for record in matches):
-        return []
-    if (len(matches) != len(aliases) or
-            any(record.get("returns_void") is not True or
-                record.get("does_not_return") is not True or
-                record.get("noreturn_proof") !=
-                "function-attribute-group" or
-                not isinstance(record.get("definition_sha256"), str) or
-                not record["definition_sha256"].startswith("sha256:") or
-                record.get("noreturn_proof") ==
-                "function-attribute-group" and
-                (not isinstance(
-                    record.get("function_attribute_group"), int) or
-                 not isinstance(
-                    record.get("function_attribute_group_sha256"), str) or
-                 not record["function_attribute_group_sha256"].startswith(
-                    "sha256:"))
-                for record in matches)):
-        fail("canonical BPF component has an ambiguous LLVM noreturn ABI")
-    return sorted(matches, key=lambda record: record["function"])
-
-
-def llvm_noreturn_koperation_self_loop(
+def llvm_terminal_effect_koperation_pair(
         code: bytes, component: Mapping[str, Any],
         relocations: Sequence[Mapping[str, Any]],
         portal_by_relocation: Mapping[str, Mapping[str, Any]],
         provider_semantics: Mapping[str, Mapping[str, Any]],
-        llvm_profiles: Mapping[str, Mapping[str, Any]]) \
-        -> dict[str, Any] | None:
-    llvm_bindings = llvm_noreturn_component_profiles(
-        component, llvm_profiles)
-    if not llvm_bindings:
-        return None
+        relation: Mapping[str, Any]) -> dict[str, Any]:
+    """Bind one LLVM-authenticated terminal relation to canonical BPF.
+
+    The sidecar, not textual LLVM inspection here, is the sole authority that
+    the source call and self-loop form one terminal effect.  The original
+    fall-through pause descriptor remains shared and is authenticated only as
+    the source effect whose native bytes the distinct terminal KOperation
+    replaces.
+    """
+    aliases = component.get("aliases")
     start = component.get("arena_offset")
     size = component.get("bytes")
-    if (not isinstance(start, int) or isinstance(start, bool) or
+    if (not isinstance(aliases, list) or
+            relation.get("caller_function") not in aliases or
+            not isinstance(start, int) or isinstance(start, bool) or
             not isinstance(size, int) or isinstance(size, bool) or
-            start < 0 or start + size > len(code)):
-        fail("LLVM noreturn component extent is malformed")
-    if size != 16:
-        return None
+            start < 0 or size != 16 or start + size > len(code)):
+        fail("LLVM terminal-effect component extent is malformed")
     canonical_body = bytes(code[start:start + size])
     expected_body = (
         struct.pack("<BBhi", BPF_CALL, BPF_PSEUDO_CALL << 4, 0, -1) +
         struct.pack("<BBhi", BPF_JA, 0, -2, 0))
     if canonical_body != expected_body:
-        return None
+        fail("LLVM terminal-effect canonical BPF pair differs")
     if len(relocations) != 1:
-        fail("LLVM noreturn self-loop KOperation binding is ambiguous")
+        fail("LLVM terminal-effect KOperation binding is ambiguous")
     relocation = relocations[0]
     relocation_identity = relocation.get("id")
     portal = portal_by_relocation.get(relocation_identity)
@@ -1614,19 +1681,30 @@ def llvm_noreturn_koperation_self_loop(
             not isinstance(relocation_identities, list) or
             relocation_identity not in relocation_identities or
             relocation.get("provider_id") != portal.get("provider_id") or
-            relocation.get("symbol") != portal.get("target_symbol")):
-        fail("LLVM noreturn self-loop KOperation binding is incomplete")
+            relocation.get("symbol") != relation.get("callee_function") or
+            relocation.get("symbol") != portal.get("target_symbol") or
+            portal.get("descriptor_identities") !=
+            [relation.get("descriptor_identity")]):
+        fail("LLVM terminal-effect KOperation binding is incomplete")
     semantics = verified_void_sideeffect_koperation(
         portal, provider_semantics)
     if (semantics is None or
-            semantics.get("symbol") != portal.get("target_symbol") or
+            semantics.get("symbol") != relation.get("callee_function") or
+            semantics.get("descriptor_identity") !=
+            relation.get("descriptor_identity") or
             not isinstance(portal.get("target_symbol_id"), str) or
             not portal["target_symbol_id"].startswith("sha256:")):
-        fail("LLVM noreturn self-loop KOperation semantics are not verified")
+        fail("LLVM terminal-effect source semantics are not verified")
+    if (semantics.get("template") != TERMINAL_SOURCE_TEMPLATE or
+            semantics.get("template_sha256") !=
+            TERMINAL_SOURCE_TEMPLATE_SHA256):
+        fail("LLVM terminal-effect semantic equivalence is not proved")
     return {
         "component_identity": component.get("id"),
         "canonical_body": canonical_body,
-        "llvm_function_profiles": [dict(value) for value in llvm_bindings],
+        "semantic_equivalence_contract":
+            TERMINAL_EFFECT_EQUIVALENCE_CONTRACT,
+        "relation": dict(relation),
         "relocation": dict(relocation),
         "portal": dict(portal),
         "semantics": dict(semantics),
@@ -2423,6 +2501,99 @@ def validate_exact_aligned_copies(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+TERMINAL_EFFECT_CALL_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_relation",
+    "call_instruction_ordinal", "callee_function", "callee_signature",
+    "caller_function", "caller_noreturn", "caller_parameter_count",
+    "caller_return_type", "canonical_pair_instruction_count",
+    "descriptor_identity", "direct_call", "entry_block_instruction_count",
+    "entry_branch_instruction_ordinal", "fail_closed_on_ambiguity",
+    "identity", "kfunc_btf_id", "kfunc_symbol",
+    "loop_block_instruction_count", "payload", "payload_encoding",
+    "relation_kind", "source_call_count", "source_pair", "transform",
+}
+
+
+def validate_terminal_effect_calls(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_TERMINAL_KOP_PAIRS or
+            any(not isinstance(record, dict) or
+                set(record) != TERMINAL_EFFECT_CALL_REQUIRED
+                for record in records)):
+        fail("LLVM terminal-effect sidecar is incomplete")
+    if not records:
+        return records
+    integer_fields = (
+        "backedge_instruction_ordinal", "call_instruction_ordinal",
+        "caller_parameter_count", "canonical_pair_instruction_count",
+        "entry_block_instruction_count", "entry_branch_instruction_ordinal",
+        "kfunc_btf_id", "loop_block_instruction_count", "payload",
+        "source_call_count",
+    )
+    if any(
+            not isinstance(record["caller_function"], str) or
+            not record["caller_function"] or
+            not isinstance(record["callee_function"], str) or
+            not isinstance(record["descriptor_identity"], str) or
+            not isinstance(record["identity"], str) or
+            any(type(record[field]) is not int for field in integer_fields)
+            for record in records):
+        fail("LLVM terminal-effect sidecar is not admissible")
+    keys = [
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"])
+        for record in records]
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records) or
+            len({record["kfunc_btf_id"] for record in records}) != 1 or
+            len({record["payload"] for record in records}) != 1):
+        fail("LLVM terminal-effect sidecar is not admissible")
+    for record in records:
+        callee_match = re.fullmatch(
+            r"__ebpfos_koperation_([0-9a-f]{64})",
+            record["callee_function"])
+        expected_identity = (
+            "llvm-terminal-effect-call:" + record["caller_function"] +
+            f":{record['entry_branch_instruction_ordinal']}:" +
+            f"{record['call_instruction_ordinal']}->" +
+            record["callee_function"] +
+            f":{record['backedge_instruction_ordinal']}:" +
+            record["descriptor_identity"])
+        if (callee_match is None or
+                record["descriptor_identity"] !=
+                "sha256:" + callee_match.group(1) or
+                record["entry_branch_instruction_ordinal"] != 1 or
+                record["call_instruction_ordinal"] != 2 or
+                record["backedge_instruction_ordinal"] != 3 or
+                record["entry_block_instruction_count"] != 1 or
+                record["loop_block_instruction_count"] != 2 or
+                record["canonical_pair_instruction_count"] != 2 or
+                record["caller_parameter_count"] < 0 or
+                record["caller_noreturn"] is not True or
+                record["caller_return_type"] != "void" or
+                record["callee_signature"] != "void()" or
+                record["direct_call"] is not True or
+                record["source_call_count"] != 1 or
+                record["backedge_relation"] !=
+                "unconditional-self-loop-to-call-block" or
+                record["source_pair"] !=
+                "direct-koperation-call-plus-unconditional-self-loop" or
+                not 0 < record["kfunc_btf_id"] <= 0xffffffff or
+                record["kfunc_symbol"] !=
+                "bpf_ebpfos_kprog_terminal_effect" or
+                record["payload"] != record["kfunc_btf_id"] or
+                record["payload_encoding"] !=
+                "terminal-kop-btf-id-v1" or
+                record["relation_kind"] !=
+                "noreturn-void-direct-koperation-self-loop" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM terminal-effect sidecar is not admissible")
+    return records
+
+
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
@@ -2434,9 +2605,9 @@ def load_pointer_provenance(
             "mutable_propagations", "pointer_links", "progress_induction",
             "read_only_pointer_returns", "records",
             "stack_local_copies", "stack_local_fills",
-            "stack_local_initializers"}:
+            "stack_local_initializers", "terminal_effect_calls"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v29":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v30":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -2445,6 +2616,7 @@ def load_pointer_provenance(
     validate_bounded_scalar_address_offsets(
         payload["bounded_scalar_address_offsets"])
     validate_exact_aligned_copies(payload["exact_aligned_copies"])
+    validate_terminal_effect_calls(payload["terminal_effect_calls"])
     call_depth_required = {
         "call_depth_effect", "call_instruction_ordinal", "callee_function",
         "caller_function", "fail_closed_on_ambiguity", "identity",
@@ -3521,15 +3693,27 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             if identity in portal_by_relocation:
                 fail("one relocation is bound to multiple portals")
             portal_by_relocation[identity] = portal
-    noreturn_self_loop_candidates: dict[str, dict[str, Any]] = {}
-    for owner in selected:
-        candidate = llvm_noreturn_koperation_self_loop(
-            code, owner, owner_relocations[owner["id"]],
-            portal_by_relocation, provider_semantics, llvm_return_profiles)
-        if candidate is not None:
-            if owner["id"] in noreturn_self_loop_candidates:
-                fail("LLVM noreturn self-loop component is duplicated")
-            noreturn_self_loop_candidates[owner["id"]] = candidate
+    terminal_effect_candidates: dict[str, dict[str, Any]] = {}
+    for relation in pointer_provenance["terminal_effect_calls"]:
+        owners = [
+            owner for owner in functions
+            if relation["caller_function"] in owner.get("aliases", [])]
+        if len(owners) != 1:
+            fail("LLVM terminal-effect sidecar does not bind one component")
+        owner = owners[0]
+        if owner["id"] in terminal_effect_candidates:
+            fail("LLVM terminal-effect component is duplicated")
+        terminal_effect_candidates[owner["id"]] = \
+            llvm_terminal_effect_koperation_pair(
+                code, owner, owner_relocations[owner["id"]],
+                portal_by_relocation, provider_semantics, relation)
+    selected_terminal_effects = {
+        identity: candidate
+        for identity, candidate in terminal_effect_candidates.items()
+        if identity in reached}
+    terminal_effect_source_places = {
+        candidate["relocation"]["target_arena_offset"]
+        for candidate in selected_terminal_effects.values()}
 
     def pointer_return_provider(provider: Mapping[str, Any]) -> bool:
         return bool(set(provider.get("aliases", [])) & pointer_function_names)
@@ -3810,7 +3994,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     entry_offsets: dict[str, int] = {}
     packed_sizes: dict[str, int] = {}
     noreturn_termination_stubs: dict[str, dict[str, Any]] = {}
-    noreturn_self_loop_stubs: dict[str, dict[str, Any]] = {}
     void_return_normalizations: dict[str, dict[str, Any]] = {}
     pending_void_return_bindings: list[dict[str, Any]] = []
     verifier_terminations = 0
@@ -3859,15 +4042,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "verifier_instructions": 2,
                 "publication_requires_hash_bound_noreturn_restoration": True,
                 "native_fallback": 0,
-            }
-            verifier_terminations += 1
-        if value["id"] in noreturn_self_loop_candidates:
-            stub = append_verifier_noreturn_stub(program)
-            stub_bytes = bytes(program[stub:stub + 16])
-            noreturn_self_loop_stubs[value["id"]] = {
-                "instruction": stub // 8,
-                "bpf_hex": stub_bytes.hex(),
-                "sha256": source_component.sha256_bytes(stub_bytes),
             }
             verifier_terminations += 1
         if exit_places:
@@ -4545,7 +4719,13 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "descriptor_identities": portal["descriptor_identities"],
                     "native_fallback": 0,
                 }
-                if pointer_result:
+                if source_place in terminal_effect_source_places:
+                    binding["binding_kind"] = \
+                        "generated-terminal-effect-koperation-call-relocation"
+                    binding["source_relation_identity"] = \
+                        selected_terminal_effects[owner["id"]][
+                            "relation"]["identity"]
+                elif pointer_result:
                     displacement = (pointer_result_entry - output_place) // 8 - 1
                     program[output_place] = BPF_CALL
                     program[output_place + 1] = BPF_PSEUDO_CALL << 4
@@ -6444,31 +6624,28 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
-    noreturn_self_loop_specializations = []
+    terminal_effect_pairs = []
     for owner in selected:
-        candidate = noreturn_self_loop_candidates.get(owner["id"])
+        candidate = selected_terminal_effects.get(owner["id"])
         if candidate is None:
             continue
         component_start = body_offsets[owner["id"]]
         component_end = component_start + packed_sizes[owner["id"]]
-        call_place = component_start
-        backedge_place = component_start + 8
-        stub_record = noreturn_self_loop_stubs.get(owner["id"])
-        if stub_record is None:
-            fail("LLVM noreturn self-loop lacks a local verifier stub")
-        stub_place = stub_record["instruction"] * 8
         relocation = candidate["relocation"]
         portal = candidate["portal"]
         semantics = candidate["semantics"]
+        relation = candidate["relation"]
         call_bindings = [
             binding for binding in calls
-            if binding.get("instruction") == call_place // 8 and
+            if binding.get("instruction") == component_start // 8 and
             binding.get("relocation_id") == relocation["id"]]
         if len(call_bindings) != 1:
-            fail("LLVM noreturn self-loop call binding is ambiguous")
+            fail("LLVM terminal-effect call binding is ambiguous")
         call_binding = call_bindings[0]
         if (call_binding.get("binding_kind") !=
-                "generated-compiler-call-relocation" or
+                "generated-terminal-effect-koperation-call-relocation" or
+                call_binding.get("source_relation_identity") !=
+                relation["identity"] or
                 call_binding.get("portal_index") != portal["index"] or
                 call_binding.get("portal_identity") != portal["id"] or
                 call_binding.get("provider_id") != portal["provider_id"] or
@@ -6477,106 +6654,63 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 call_binding.get("descriptor_identities") !=
                 portal["descriptor_identities"] or
                 call_binding.get("native_fallback") != 0):
-            fail("LLVM noreturn self-loop call identity differs")
-        verifier_call = struct.pack(
-            "<BBhi", BPF_CALL, 0, 0, BPF_FUNC_KTIME_GET_NS)
-        canonical_backedge = struct.pack("<BBhi", BPF_JA, 0, -2, 0)
-        verifier_bound_body = bytes(
-            program[component_start:component_start + 16])
-        if verifier_bound_body != verifier_call + canonical_backedge:
-            fail("LLVM noreturn self-loop verifier binding differs")
+            fail("LLVM terminal-effect call identity differs")
         original_canonical_body = candidate["canonical_body"]
         if original_canonical_body != bytes(
-                code[owner["arena_offset"]:
-                     owner["arena_offset"] + owner["bytes"]]):
-            fail("LLVM noreturn self-loop canonical identity differs")
-        displacement = bind_verifier_noreturn_backedge_stub(
-            program, backedge_place, component_start, stub_place,
-            component_start, component_end)
-        specialized_component = bytes(
-            program[component_start:component_end])
-        specialized_backedge = bytes(
-            program[backedge_place:backedge_place + 8])
-        stub_bytes = bytes(program[stub_place:stub_place + 16])
-        if (stub_record["bpf_hex"] != stub_bytes.hex() or
-                stub_record["sha256"] !=
-                source_component.sha256_bytes(stub_bytes)):
-            fail("LLVM noreturn self-loop stub identity differs")
+                program[component_start:component_end]):
+            fail("LLVM terminal-effect canonical identity differs")
+        terminal_pair = bind_terminal_effect_koperation_pair(
+            program, component_start, component_start, component_end,
+            relation["kfunc_btf_id"], relation["payload"])
         record = {
-            "component_identity": owner["id"],
+            "source_relation_identity": relation["identity"],
+            "source_sidecar_sha256": pointer_provenance["sidecar_sha256"],
             "resolved_llvm_sha256": pointer_provenance["llvm_sha256"],
-            "llvm_function_aliases": [
-                value["function"]
-                for value in candidate["llvm_function_profiles"]],
-            "llvm_function_profiles": candidate["llvm_function_profiles"],
+            "component_identity": owner["id"],
             "component_body_instruction": component_start // 8,
-            "component_scan_end_instruction": component_start // 8 + 2,
-            "effect_call_instruction": call_place // 8,
-            "backedge_instruction": backedge_place // 8,
-            "loop_target_instruction": component_start // 8,
-            "stub_instruction": stub_place // 8,
+            "sidecar_instruction": component_start // 8,
+            "call_instruction": component_start // 8 + 1,
             "relocation_id": relocation["id"],
             "portal_index": portal["index"],
             "portal_identity": portal["id"],
             "portal_sha256": portal["sha256"],
-            "provider_id": portal["provider_id"],
-            "provider_kind": portal["provider_kind"],
-            "descriptor_identity":
+            "source_provider_id": portal["provider_id"],
+            "source_provider_kind": portal["provider_kind"],
+            "source_descriptor_identity":
                 portal["descriptor_identities"][0],
-            "target_symbol": portal["target_symbol"],
-            "target_symbol_id": portal["target_symbol_id"],
-            "native_emit_template": semantics["template"],
-            "native_emit_template_sha256": semantics["template_sha256"],
-            "original_canonical_body_bpf_hex":
+            "source_target_symbol_id": portal["target_symbol_id"],
+            "source_native_template": semantics["template"],
+            "source_native_template_sha256": semantics["template_sha256"],
+            "semantic_equivalence_contract":
+                candidate["semantic_equivalence_contract"],
+            "source_control_relation": relation["source_pair"],
+            "terminal_effect_semantics":
+                "pause-plus-self-backedge-without-fallthrough",
+            "terminal_kfunc_btf_id": relation["kfunc_btf_id"],
+            "terminal_kfunc_symbol": relation["kfunc_symbol"],
+            "terminal_payload": relation["payload"],
+            "terminal_payload_encoding": relation["payload_encoding"],
+            "original_canonical_pair_bpf_hex":
                 original_canonical_body.hex(),
-            "original_canonical_body_sha256":
+            "original_canonical_pair_sha256":
                 source_component.sha256_bytes(original_canonical_body),
-            "verifier_bound_body_bpf_hex": verifier_bound_body.hex(),
-            "verifier_bound_body_sha256":
-                source_component.sha256_bytes(verifier_bound_body),
-            "verifier_specialized_component_bpf_hex":
-                specialized_component.hex(),
-            "verifier_specialized_component_sha256":
-                source_component.sha256_bytes(specialized_component),
-            "original_backedge_bpf_hex": canonical_backedge.hex(),
-            "original_backedge_sha256":
-                source_component.sha256_bytes(canonical_backedge),
-            "specialized_backedge_bpf_hex": specialized_backedge.hex(),
-            "specialized_backedge_sha256":
-                source_component.sha256_bytes(specialized_backedge),
-            "stub_bpf_hex": stub_bytes.hex(),
-            "stub_sha256": source_component.sha256_bytes(stub_bytes),
-            "verifier_termination_jump_displacement": displacement,
-            "canonical_semantics":
-                "verified-koperation-plus-unconditional-entry-backedge",
-            "verifier_projection":
-                "llvm-noreturn-verified-koperation-self-loop-to-local-exit",
-            "verifier_only": True,
-            "semantics_preserving": False,
-            "projected_bytes_executable": False,
-            "publication_retains_specialized_bytes": False,
-            "atomic_restoration_required": True,
-            "publication_requires_hash_bound_native_emit": True,
-            "publication_requires_identity_bound_native_backedge_restoration":
-                True,
-            "publication_requires_coherent_native_call_and_backedge_restoration":
-                True,
-            "publication_requires_stub_unreachable_after_restoration": True,
+            "terminal_koperation_pair_bpf_hex": terminal_pair.hex(),
+            "terminal_koperation_pair_sha256":
+                source_component.sha256_bytes(terminal_pair),
+            "semantics_preserving": True,
+            "projected_bytes_executable": True,
+            "publication_retains_terminal_pair": True,
             "native_fallback": 0,
-            "_compiler_call_binding": call_binding,
         }
         call_binding.update({
-            "verifier_placeholder":
-                "BPF_FUNC_ktime_get_ns-plus-local-zero-result-exit",
-            "native_emit_template": semantics["template"],
-            "native_emit_template_sha256": semantics["template_sha256"],
-            "publication_requires_hash_bound_native_emit": True,
-            "publication_requires_identity_bound_native_backedge_restoration":
-                True,
-            "publication_requires_stub_unreachable_after_restoration": True,
-            "projected_bytes_executable": False,
+            "terminal_kfunc_btf_id": relation["kfunc_btf_id"],
+            "terminal_payload": relation["payload"],
+            "terminal_pair_call_instruction": component_start // 8 + 1,
+            "terminal_pair_sha256":
+                source_component.sha256_bytes(terminal_pair),
+            "publication_retains_terminal_pair": True,
         })
-        noreturn_self_loop_specializations.append(record)
+        terminal_effect_pairs.append(record)
 
     for binding in pending_void_return_bindings:
         component_identity = binding["component_identity"]
@@ -6597,18 +6731,33 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     request_identity = source_component.stable_id(
         "upstream-linux-bpf-verifier-x86-jit-request-v2",
         program_sha256, entry["id"], *sorted(reached))
-    for record in noreturn_self_loop_specializations:
-        call_binding = record.pop("_compiler_call_binding")
-        record["request_identity"] = request_identity
+    for record in terminal_effect_pairs:
         record["program_canonical_bpf_sha256"] = program_sha256
-        identity_payload = json.dumps(
-            record, sort_keys=True, separators=(",", ":"))
-        identity = source_component.stable_id(
-            "upstream-verifier-llvm-noreturn-koperation-self-loop-v1",
-            identity_payload)
-        record["identity"] = identity
-        call_binding[
-            "verifier_noreturn_self_loop_specialization_identity"] = identity
+        record["source_binding_identity"] = source_component.stable_id(
+            "upstream-verifier-llvm-terminal-source-binding-v1",
+            record["source_relation_identity"],
+            record["source_sidecar_sha256"],
+            record["resolved_llvm_sha256"],
+            record["component_identity"], record["relocation_id"],
+            record["portal_index"], record["portal_identity"],
+            record["portal_sha256"], record["source_provider_id"],
+            record["source_provider_kind"],
+            record["source_descriptor_identity"],
+            record["source_target_symbol_id"],
+            record["source_native_template"],
+            record["source_native_template_sha256"],
+            record["semantic_equivalence_contract"],
+            record["source_control_relation"],
+            record["terminal_kfunc_symbol"],
+            record["terminal_kfunc_btf_id"], record["terminal_payload"],
+            record["terminal_payload_encoding"],
+            record["original_canonical_pair_sha256"],
+            record["terminal_koperation_pair_sha256"])
+        record["identity"] = source_component.stable_id(
+            "upstream-verifier-llvm-terminal-koperation-pair-v1",
+            record["source_binding_identity"], program_sha256,
+            record["component_identity"], record["call_instruction"],
+            record["terminal_koperation_pair_sha256"])
     bounded_scalar_publication_groups = []
     for relation in bounded_scalar_address_offsets:
         owner = selected_by_id[relation["caller_component_identity"]]
@@ -6700,8 +6849,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_noreturn_termination_stubs": sorted(
             noreturn_termination_stubs.values(),
             key=lambda value: value["instruction"]),
-        "verifier_noreturn_self_loop_specializations": sorted(
-            noreturn_self_loop_specializations,
+        "terminal_effect_koperation_pairs": sorted(
+            terminal_effect_pairs,
             key=lambda value: value["component_body_instruction"]),
         "verifier_void_return_abi_normalizations": sorted(
             void_return_normalizations.values(),
@@ -6983,29 +7132,75 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("upstream kfunc relocation closure is incomplete")
     kfunc_instruction_indices = [
         value["instruction"] for value in kfunc_relocations]
+    terminal_records = metadata["terminal_effect_koperation_pairs"]
+    terminal_kfunc_btf_id, terminal_payload, terminal_instruction_indices = \
+        validate_terminal_koperation_pairs(
+            program, terminal_records, kfunc_instruction_indices)
     kfunc_instruction_indices.extend(
         [0] * (MAX_KFUNC_RELOCATIONS - len(kfunc_instruction_indices)))
+    terminal_instruction_indices.extend(
+        [0] * (MAX_TERMINAL_KOP_PAIRS -
+               len(terminal_instruction_indices)))
     header = HEADER.pack(MAGIC, FORMAT_VERSION, HEADER.size,
                          len(program) // 8, len(metadata["arenas"]),
                          HEADER.size, *arena_sizes,
                          len(kfunc_relocations),
                          provenance_records[0]["kfunc_btf_id"],
                          provenance_records[0]["object_btf_id"], 0,
-                         *kfunc_instruction_indices)
+                         *kfunc_instruction_indices,
+                         len(terminal_records), terminal_kfunc_btf_id,
+                         terminal_payload, *terminal_instruction_indices)
     request = header + program
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-upstream-jit-request-", dir=output.parent))
     try:
         (stage / "upstream-jit-request.bin").write_bytes(request)
         (stage / "program.bpf.bin").write_bytes(program)
+        request_sha256 = source_component.sha256_bytes(request)
         request_identity = source_component.stable_id(
-            "upstream-linux-bpf-verifier-x86-jit-request-v2",
-            source_component.sha256_bytes(program), metadata["root_component_identity"],
-            *(metadata["component_identities"]))
+            "upstream-linux-bpf-verifier-x86-jit-request-v4",
+            request_sha256, metadata["root_component_identity"],
+            *metadata["component_identities"],
+            *(record["source_relation_identity"]
+              for record in terminal_records),
+            *(record["source_binding_identity"]
+              for record in terminal_records))
+        for record in metadata["terminal_effect_koperation_pairs"]:
+            record["request_identity"] = request_identity
+            record["identity"] = source_component.stable_id(
+                "upstream-verifier-llvm-terminal-koperation-pair-v2",
+                request_identity, record["source_binding_identity"],
+                record["source_relation_identity"],
+                record["portal_identity"], record["portal_sha256"],
+                record["source_descriptor_identity"],
+                record["source_native_template"],
+                record["source_native_template_sha256"],
+                record["semantic_equivalence_contract"],
+                record["terminal_kfunc_symbol"],
+                record["terminal_kfunc_btf_id"],
+                record["terminal_payload"],
+                record["terminal_koperation_pair_sha256"],
+                record["call_instruction"])
+        for group in metadata["bounded_scalar_publication_groups"]:
+            identity_parts: list[object] = []
+            for target in group["target_calls"]:
+                identity_parts.extend((
+                    target["role"], target["target_component_identity"],
+                    target["packed_instruction"],
+                    target["original_canonical_bpf_sha256"],
+                    target["verifier_projected_bpf_sha256"]))
+            group["request_identity"] = request_identity
+            group["identity"] = source_component.stable_id(
+                "upstream-bounded-scalar-atomic-publication-group-v2",
+                group["source_relation_identity"], request_identity,
+                group["program_canonical_bpf_sha256"],
+                group["verifier_placeholder_identity"],
+                group["resolved_llvm_sha256"], *identity_parts)
         manifest = {
             "artifact_kind": "ebpfos-upstream-linux-bpf-jit-request",
             "format_version": FORMAT_VERSION,
             "request_identity": request_identity,
+            "request_sha256": request_sha256,
             "inputs": {
                 "component_graph_manifest_sha256": graph_manifest_sha,
                 "successor_image_manifest_sha256":
@@ -7036,6 +7231,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cpu": args.cpu,
                 "percpu_delta": percpu["percpu_delta"],
                 "percpu_instance_identity": percpu["id"],
+            },
+            "terminal_koperation_request": {
+                "pair_count": len(terminal_records),
+                "kfunc_btf_id": terminal_kfunc_btf_id,
+                "payload": terminal_payload,
+                "call_instruction_indices": terminal_instruction_indices[
+                    :len(terminal_records)],
+                "maximum_pairs": MAX_TERMINAL_KOP_PAIRS,
             },
             "compiler_service": {
                 "kind": "isolated-upstream-linux-bpf-verifier-x86-jit",

@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -20,10 +21,11 @@
 #error "pinned Linux x86 JIT source identity is required"
 #endif
 
-#define REQUEST_VERSION 3U
+#define REQUEST_VERSION 4U
 #define ARTIFACT_VERSION 1U
 #define MAX_ARENAS 8U
 #define MAX_KFUNC_RELOCATIONS 32U
+#define MAX_TERMINAL_KOP_PAIRS 32U
 #define LOG_BYTES (4U * 1024U * 1024U)
 #define ARTIFACT_F_DONOR_ASSISTED (1U << 0)
 
@@ -43,6 +45,10 @@ struct upstream_jit_request {
 	uint32_t object_btf_id;
 	uint32_t reserved;
 	uint32_t kfunc_instruction_indices[MAX_KFUNC_RELOCATIONS];
+	uint32_t terminal_kop_pair_count;
+	uint32_t terminal_kop_btf_id;
+	uint64_t terminal_kop_payload;
+	uint32_t terminal_kop_instruction_indices[MAX_TERMINAL_KOP_PAIRS];
 };
 
 struct upstream_jit_artifact {
@@ -66,8 +72,27 @@ struct upstream_jit_artifact {
 	char x86_jit_source_sha256[65];
 };
 
-_Static_assert(sizeof(struct upstream_jit_request) == 240,
+_Static_assert(sizeof(struct upstream_jit_request) == 384,
 	       "upstream JIT request ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       terminal_kop_pair_count) == 240,
+	       "terminal KOperation count ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       terminal_kop_btf_id) == 244,
+	       "terminal KOperation BTF ID ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       terminal_kop_payload) == 248,
+	       "terminal KOperation payload ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       terminal_kop_instruction_indices) == 256,
+	       "terminal KOperation indices ABI drift");
+
+static uint64_t kop_sidecar_payload(const struct bpf_insn *instruction)
+{
+	return (uint64_t)(instruction->dst_reg & 0xf) |
+	       ((uint64_t)(uint16_t)instruction->off << 4) |
+	       ((uint64_t)(uint32_t)instruction->imm << 20);
+}
 
 static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
 {
@@ -211,6 +236,7 @@ int main(int argc, char **argv)
 	union bpf_attr attr = { 0 };
 	uint64_t *ksyms = NULL;
 	uint32_t *func_lens = NULL;
+	unsigned char request_digest[32];
 	void *input, *log, *xlated, *jited;
 	int maps[MAX_ARENAS];
 	int input_fd, output_fd, program_fd;
@@ -220,7 +246,8 @@ int main(int argc, char **argv)
 		return fail("arguments", NULL);
 	memset(maps, -1, sizeof(maps));
 	input_fd = open(argv[1], O_RDONLY | O_CLOEXEC);
-	if (input_fd < 0 || fstat(input_fd, &status) || status.st_size < 96)
+	if (input_fd < 0 || fstat(input_fd, &status) ||
+	    status.st_size < (off_t)sizeof(struct upstream_jit_request))
 		return fail("request-open", NULL);
 	input = mmap(NULL, status.st_size, PROT_READ | PROT_WRITE, MAP_PRIVATE,
 		     input_fd, 0);
@@ -235,11 +262,103 @@ int main(int argc, char **argv)
 	    !request->kfunc_relocation_count ||
 	    request->kfunc_relocation_count > MAX_KFUNC_RELOCATIONS ||
 	    !request->kfunc_btf_id || !request->object_btf_id || request->reserved ||
+	    request->terminal_kop_pair_count > MAX_TERMINAL_KOP_PAIRS ||
+	    (!request->terminal_kop_pair_count &&
+	     (request->terminal_kop_btf_id || request->terminal_kop_payload)) ||
+	    (request->terminal_kop_pair_count &&
+	     (!request->terminal_kop_btf_id ||
+	      request->terminal_kop_payload != request->terminal_kop_btf_id)) ||
 	    request->program_offset +
 		(uint64_t)request->instruction_count * sizeof(*instructions) !=
 		(uint64_t)status.st_size)
 		return fail("request-abi", NULL);
 	instructions = (void *)((unsigned char *)input + request->program_offset);
+	for (index = 0; index < MAX_KFUNC_RELOCATIONS; index++) {
+		uint32_t instruction_index =
+			request->kfunc_instruction_indices[index];
+		unsigned int previous;
+
+		if (index >= request->kfunc_relocation_count) {
+			if (instruction_index)
+				return fail("kfunc-relocation-padding", NULL);
+			continue;
+		}
+		if (instruction_index >= request->instruction_count)
+			return fail("kfunc-relocation-index", NULL);
+		for (previous = 0; previous < index; previous++)
+			if (request->kfunc_instruction_indices[previous] ==
+			    instruction_index)
+				return fail("kfunc-relocation-duplicate", NULL);
+	}
+	for (index = 0; index < MAX_TERMINAL_KOP_PAIRS; index++) {
+		uint32_t instruction_index =
+			request->terminal_kop_instruction_indices[index];
+		struct bpf_insn *sidecar, *call;
+		unsigned int previous, kfunc;
+
+		if (index >= request->terminal_kop_pair_count) {
+			if (instruction_index)
+				return fail("terminal-kop-padding", NULL);
+			continue;
+		}
+		if (!instruction_index ||
+		    instruction_index >= request->instruction_count)
+			return fail("terminal-kop-index", NULL);
+		for (previous = 0; previous < index; previous++) {
+			uint32_t prior =
+				request->terminal_kop_instruction_indices[previous];
+
+			if (instruction_index == prior ||
+			    (instruction_index > prior &&
+			     instruction_index - prior == 1) ||
+			    (prior > instruction_index &&
+			     prior - instruction_index == 1))
+				return fail("terminal-kop-overlap", NULL);
+		}
+		for (kfunc = 0; kfunc < request->kfunc_relocation_count; kfunc++) {
+			uint32_t pointer_call =
+				request->kfunc_instruction_indices[kfunc];
+
+			if (pointer_call == instruction_index ||
+			    pointer_call == instruction_index - 1)
+				return fail("terminal-kop-kfunc-overlap", NULL);
+		}
+		sidecar = &instructions[instruction_index - 1];
+		call = &instructions[instruction_index];
+		if (sidecar->code != (BPF_ALU64 | BPF_MOV | BPF_K) ||
+		    sidecar->src_reg != BPF_PSEUDO_KOP_SIDECAR ||
+		    kop_sidecar_payload(sidecar) != request->terminal_kop_payload ||
+		    call->code != (BPF_JMP | BPF_CALL) || call->dst_reg ||
+		    call->src_reg != BPF_PSEUDO_KOP_CALL || call->off ||
+		    (uint32_t)call->imm != request->terminal_kop_btf_id)
+			return fail("terminal-kop-pair", NULL);
+	}
+	for (index = 0; index < request->instruction_count; index++) {
+		struct bpf_insn *instruction = &instructions[index];
+		int is_sidecar =
+			instruction->code == (BPF_ALU64 | BPF_MOV | BPF_K) &&
+			instruction->src_reg == BPF_PSEUDO_KOP_SIDECAR;
+		int is_call = instruction->code == (BPF_JMP | BPF_CALL) &&
+			instruction->src_reg == BPF_PSEUDO_KOP_CALL;
+		int listed = 0;
+		unsigned int pair;
+
+		if (!is_sidecar && !is_call)
+			continue;
+		for (pair = 0; pair < request->terminal_kop_pair_count; pair++) {
+			uint32_t call_index =
+				request->terminal_kop_instruction_indices[pair];
+
+			if ((is_sidecar && index == call_index - 1) ||
+			    (is_call && index == call_index)) {
+				listed = 1;
+				break;
+			}
+		}
+		if (!listed)
+			return fail("terminal-kop-unlisted", NULL);
+	}
+	sha256(input, status.st_size, request_digest);
 	for (index = 0; index < request->kfunc_relocation_count; index++) {
 		uint32_t instruction_index = request->kfunc_instruction_indices[index];
 		struct bpf_insn *instruction;
@@ -322,7 +441,8 @@ int main(int argc, char **argv)
 	artifact.jited_address = info.nr_jited_ksyms && ksyms ? ksyms[0] : 0;
 	memcpy(artifact.program_tag, info.tag, sizeof(artifact.program_tag));
 	cpu_features(artifact.cpu_features);
-	sha256(input, status.st_size, artifact.request_sha256);
+	memcpy(artifact.request_sha256, request_digest,
+	       sizeof(artifact.request_sha256));
 	sha256(xlated, info.xlated_prog_len, artifact.xlated_sha256);
 	sha256(jited, info.jited_prog_len, artifact.jited_sha256);
 	memcpy(artifact.verifier_source_sha256,
@@ -335,9 +455,10 @@ int main(int argc, char **argv)
 	    write_all(output_fd, xlated, info.xlated_prog_len) || close(output_fd))
 		return fail("artifact-write", NULL);
 	printf("EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=%u xlated=%u jited=%u "
-	       "ksyms=%u compiler_calls=1 donor_assisted=1 zero_donor=0 "
+	       "ksyms=%u terminal_kop_pairs=%u compiler_calls=1 "
+	       "donor_assisted=1 zero_donor=0 "
 	       "business_data_path_donor_entries=0\n",
 	       info.id, info.xlated_prog_len, info.jited_prog_len,
-	       info.nr_jited_ksyms);
+	       info.nr_jited_ksyms, request->terminal_kop_pair_count);
 	return 0;
 }

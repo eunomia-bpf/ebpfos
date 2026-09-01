@@ -310,6 +310,100 @@ def validate_exact_aligned_copies(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+TERMINAL_EFFECT_CALL_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_relation",
+    "call_instruction_ordinal", "callee_function", "callee_signature",
+    "caller_function", "caller_noreturn", "caller_parameter_count",
+    "caller_return_type", "canonical_pair_instruction_count",
+    "descriptor_identity", "direct_call", "entry_block_instruction_count",
+    "entry_branch_instruction_ordinal", "fail_closed_on_ambiguity",
+    "identity", "kfunc_btf_id", "kfunc_symbol",
+    "loop_block_instruction_count", "payload", "payload_encoding",
+    "relation_kind", "source_call_count", "source_pair", "transform",
+}
+MAX_TERMINAL_EFFECT_CALLS = 32
+
+
+def validate_terminal_effect_calls(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_TERMINAL_EFFECT_CALLS or
+            any(not isinstance(record, dict) or
+                set(record) != TERMINAL_EFFECT_CALL_REQUIRED
+                for record in records)):
+        fail("LLVM terminal-effect sidecar is incomplete")
+    if not records:
+        return records
+    integer_fields = (
+        "backedge_instruction_ordinal", "call_instruction_ordinal",
+        "caller_parameter_count", "canonical_pair_instruction_count",
+        "entry_block_instruction_count", "entry_branch_instruction_ordinal",
+        "kfunc_btf_id", "loop_block_instruction_count", "payload",
+        "source_call_count",
+    )
+    if any(
+            not isinstance(record["caller_function"], str) or
+            not record["caller_function"] or
+            not isinstance(record["callee_function"], str) or
+            not isinstance(record["descriptor_identity"], str) or
+            not isinstance(record["identity"], str) or
+            any(type(record[field]) is not int for field in integer_fields)
+            for record in records):
+        fail("LLVM terminal-effect sidecar is not admissible")
+    keys = [
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"])
+        for record in records]
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records) or
+            len({record["kfunc_btf_id"] for record in records}) != 1 or
+            len({record["payload"] for record in records}) != 1):
+        fail("LLVM terminal-effect sidecar is not admissible")
+    for record in records:
+        callee_match = re.fullmatch(
+            r"__ebpfos_koperation_([0-9a-f]{64})",
+            record["callee_function"])
+        expected_identity = (
+            "llvm-terminal-effect-call:" + record["caller_function"] +
+            f":{record['entry_branch_instruction_ordinal']}:" +
+            f"{record['call_instruction_ordinal']}->" +
+            record["callee_function"] +
+            f":{record['backedge_instruction_ordinal']}:" +
+            record["descriptor_identity"])
+        if (callee_match is None or
+                record["descriptor_identity"] !=
+                "sha256:" + callee_match.group(1) or
+                record["entry_branch_instruction_ordinal"] != 1 or
+                record["call_instruction_ordinal"] != 2 or
+                record["backedge_instruction_ordinal"] != 3 or
+                record["entry_block_instruction_count"] != 1 or
+                record["loop_block_instruction_count"] != 2 or
+                record["canonical_pair_instruction_count"] != 2 or
+                record["caller_parameter_count"] < 0 or
+                record["caller_noreturn"] is not True or
+                record["caller_return_type"] != "void" or
+                record["callee_signature"] != "void()" or
+                record["direct_call"] is not True or
+                record["source_call_count"] != 1 or
+                record["backedge_relation"] !=
+                "unconditional-self-loop-to-call-block" or
+                record["source_pair"] !=
+                "direct-koperation-call-plus-unconditional-self-loop" or
+                not 0 < record["kfunc_btf_id"] <= 0xffffffff or
+                record["kfunc_symbol"] !=
+                "bpf_ebpfos_kprog_terminal_effect" or
+                record["payload"] != record["kfunc_btf_id"] or
+                record["payload_encoding"] !=
+                "terminal-kop-btf-id-v1" or
+                record["relation_kind"] !=
+                "noreturn-void-direct-koperation-self-loop" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM terminal-effect sidecar is not admissible")
+    return records
+
+
 def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, Any]]]:
     """Expose direct runtime pointer loads to the upstream verifier backend.
 
@@ -1455,6 +1549,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "bounded_scalar_address_offsets")
             exact_aligned_copies = provenance_payload.get(
                 "exact_aligned_copies")
+            terminal_effect_calls = provenance_payload.get(
+                "terminal_effect_calls")
             read_only_pointer_returns = provenance_payload.get(
                 "read_only_pointer_returns")
             stack_local_initializers = provenance_payload.get(
@@ -1469,6 +1565,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 bounded_scalar_address_offsets,
                 args.llvm_pointer_provenance_runtime_bytes)
             validate_exact_aligned_copies(exact_aligned_copies)
+            validate_terminal_effect_calls(terminal_effect_calls)
             progress_required = {
                 "allocator_cache_global", "arena_root_binding_count",
                 "arena_root_symbol",
@@ -1595,9 +1692,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "read_only_pointer_returns", "records",
                     "stack_local_copies", "stack_local_fills",
-                    "stack_local_initializers"} or
+                    "stack_local_initializers", "terminal_effect_calls"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v29" or
+                    "ebpfos-llvm-pointer-provenance-v30" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

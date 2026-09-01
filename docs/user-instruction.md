@@ -139,3 +139,11 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 ---
 
 “去做啊”
+
+---
+
+“1. LLVM pass 输出对象身份、边界、只读/可写属性和来源关系。 2. 指针经过函数参数、返回值、栈复制、对象复制时保留 provenance。 3. 可写指针只能从 admitted successor arena/map root 派生；`bpf_rdonly_cast` 永远只读。 4. Python 只认证 sidecar、做打包；不能猜测或把 scalar 强行 retag 成 pointer。 5. 无法证明唯一对象、边界或写权限时直接拒绝编译。bpf arena 是不是有帮助? 链表这样我记得 bpf 有专门的数据结构可以用来 verify. `pause`  这种你可以修改一下 verifier 吧? 让 verifier 识别?”
+
+“提醒一下, 类似的去修改, 把我的话记录下来”
+
+“当前 upstream 没有 `KF_NORETURN`  你可以加上. 增加类似 `KF_NORETURN` 或 `terminal_effect` 的通用 verifier 标志。Verifier 遇到该调用时停止该 CFG 路径，而不是继续检查 fall-through”

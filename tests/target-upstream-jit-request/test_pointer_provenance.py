@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import struct
@@ -12,16 +13,376 @@ ROOT = Path(__file__).resolve().parents[2]
 PASS = ROOT / "tools/component-gen/ebpfos_pointer_provenance_pass.cpp"
 sys.path.insert(0, str(ROOT / "tools/component-gen"))
 import target_upstream_jit_request as request
+import target_successor_image as successor_image
+
+
+def terminal_fixture(kfunc_btf_id: int = 4_000_000_000) -> tuple[
+    bytes, dict, dict, dict, dict, dict]:
+  descriptor_digest = "22" * 32
+  descriptor_id = "sha256:" + descriptor_digest
+  callee = "__ebpfos_koperation_" + descriptor_digest
+  provider_id = "sha256:" + "11" * 32
+  relocation_id = "sha256:" + "33" * 32
+  template = "pause"
+  semantics = {
+      "descriptor_identity": descriptor_id,
+      "abi": "direct",
+      "signature": "void()",
+      "qualifiers": "sideeffect",
+      "symbol": callee,
+      "template": template,
+      "template_sha256": request.source_component.sha256_bytes(
+          template.encode()),
+  }
+  portal = {
+      "id": "sha256:" + "44" * 32,
+      "sha256": "sha256:" + "55" * 32,
+      "index": 3,
+      "provider_id": provider_id,
+      "provider_kind": "verified-koperation-leaf",
+      "native_fallback": 0,
+      "descriptor_identities": [descriptor_id],
+      "relocation_ids": [relocation_id],
+      "semantic_descriptor": semantics,
+      "target_symbol": callee,
+      "target_symbol_id": "sha256:" + "66" * 32,
+  }
+  relocation = {
+      "id": relocation_id,
+      "relocation": "R_BPF_64_32",
+      "target_arena": "successor-code",
+      "target_arena_offset": 0,
+      "provider_id": provider_id,
+      "symbol": callee,
+      "native_fallback": 0,
+  }
+  component = {
+      "id": "sha256:" + "77" * 32,
+      "aliases": ["terminal_component"],
+      "arena_offset": 0,
+      "bytes": 16,
+  }
+  relation = {
+      "backedge_instruction_ordinal": 3,
+      "backedge_relation": "unconditional-self-loop-to-call-block",
+      "call_instruction_ordinal": 2,
+      "callee_function": callee,
+      "callee_signature": "void()",
+      "caller_function": "terminal_component",
+      "caller_noreturn": True,
+      "caller_parameter_count": 0,
+      "caller_return_type": "void",
+      "canonical_pair_instruction_count": 2,
+      "descriptor_identity": descriptor_id,
+      "direct_call": True,
+      "entry_block_instruction_count": 1,
+      "entry_branch_instruction_ordinal": 1,
+      "fail_closed_on_ambiguity": True,
+      "identity": (
+          "llvm-terminal-effect-call:terminal_component:1:2->" + callee +
+          ":3:" + descriptor_id),
+      "kfunc_btf_id": kfunc_btf_id,
+      "kfunc_symbol": "bpf_ebpfos_kprog_terminal_effect",
+      "loop_block_instruction_count": 2,
+      "payload": kfunc_btf_id,
+      "payload_encoding": "terminal-kop-btf-id-v1",
+      "relation_kind": "noreturn-void-direct-koperation-self-loop",
+      "source_call_count": 1,
+      "source_pair":
+          "direct-koperation-call-plus-unconditional-self-loop",
+      "transform": "authentication-only-no-ir-rewrite",
+  }
+  canonical = b"".join((
+      struct.pack("<BBhi", request.BPF_CALL,
+                  request.BPF_PSEUDO_CALL << 4, 0, -1),
+      struct.pack("<BBhi", request.BPF_JA, 0, -2, 0),
+  ))
+  return canonical, component, relocation, portal, semantics, relation
 
 
 class PointerProvenanceTest(unittest.TestCase):
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
-    self.assertEqual(request.FORMAT_VERSION, 3)
+    self.assertEqual(request.FORMAT_VERSION, 4)
     self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 32)
-    self.assertEqual(request.HEADER.size, 240)
+    self.assertEqual(request.MAX_TERMINAL_KOP_PAIRS, 32)
+    self.assertEqual(request.HEADER.size, 384)
     self.assertEqual(request.VERIFIER_POINTER_RESULT_CALL_FRAMES, 1)
     self.assertEqual(request.VERIFIER_BOUNDED_SCALAR_CALL_FRAMES, 1)
     self.assertEqual(request.MAX_COMPONENT_CALL_DEPTH, 6)
+    terminal_btf_id = 4_000_000_000
+    packed = request.HEADER.pack(
+        request.MAGIC, request.FORMAT_VERSION, request.HEADER.size, 9, 1,
+        request.HEADER.size, *([4096] + [0] * 7),
+        1, 17, 19, 0, *([3] + [0] * 31),
+        1, terminal_btf_id, terminal_btf_id, *([7] + [0] * 31))
+    fields = request.HEADER.unpack(packed)
+    self.assertEqual(fields[50:53],
+                     (1, terminal_btf_id, terminal_btf_id))
+    self.assertEqual(fields[53], 7)
+    zero_terminal = request.HEADER.pack(
+        request.MAGIC, request.FORMAT_VERSION, request.HEADER.size, 2, 1,
+        request.HEADER.size, *([4096] + [0] * 7),
+        1, 17, 19, 0, *([0] * 32),
+        0, 0, 0, *([0] * 32))
+    zero_fields = request.HEADER.unpack(zero_terminal)
+    self.assertEqual(zero_fields[50:53], (0, 0, 0))
+    self.assertEqual(zero_fields[53:], (0,) * 32)
+
+  def test_c_compiler_hashes_original_request_before_relocations(self) -> None:
+    kernel = next((candidate for candidate in (
+        ROOT / "kernel",
+        ROOT.parent / "kernel-authoritative-worktree",
+    ) if (candidate / "include/uapi/linux/bpf.h").is_file()), None)
+    self.assertIsNotNone(kernel, "pinned Linux UAPI checkout is unavailable")
+
+    terminal_btf_id = 4_000_000_000
+    program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_CALL,
+                    request.BPF_PSEUDO_CALL << 4, 0, -1),
+        struct.pack("<BBhi", request.BPF_JA, 0, -2, 0),
+    )))
+    request.bind_terminal_effect_koperation_pair(
+        program, 0, 0, 16, terminal_btf_id, terminal_btf_id)
+    program.extend(b"".join((
+        struct.pack("<BBhi", request.BPF_CALL,
+                    request.BPF_PSEUDO_CALL << 4, 0, -1),
+        struct.pack("<BBhi", request.BPF_LDDW,
+                    1 | request.BPF_PSEUDO_MAP_VALUE << 4, 0, 1),
+        struct.pack("<BBhi", 0, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    header = request.HEADER.pack(
+        request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
+        len(program) // 8, 1, request.HEADER.size,
+        *([8] + [0] * 7),
+        1, 17, 19, 0, *([2] + [0] * 31),
+        1, terminal_btf_id, terminal_btf_id, *([1] + [0] * 31))
+    original_request = header + bytes(program)
+    zero_terminal_program = b"".join((
+        struct.pack("<BBhi", request.BPF_CALL,
+                    request.BPF_PSEUDO_CALL << 4, 0, -1),
+        struct.pack("<BBhi", request.BPF_LDDW,
+                    1 | request.BPF_PSEUDO_MAP_VALUE << 4, 0, 1),
+        struct.pack("<BBhi", 0, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    ))
+    zero_terminal_header = request.HEADER.pack(
+        request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
+        len(zero_terminal_program) // 8, 1, request.HEADER.size,
+        *([8] + [0] * 7),
+        1, 17, 19, 0, *([0] * 32),
+        0, 0, 0, *([0] * 32))
+    zero_terminal_request = zero_terminal_header + zero_terminal_program
+    unlisted_terminal_header = request.HEADER.pack(
+        request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
+        len(program) // 8, 1, request.HEADER.size,
+        *([8] + [0] * 7),
+        1, 17, 19, 0, *([2] + [0] * 31),
+        0, 0, 0, *([0] * 32))
+    unlisted_terminal_request = unlisted_terminal_header + bytes(program)
+    unlisted_call_program = bytearray(program)
+    unlisted_call_program[:8] = struct.pack(
+        "<BBhi", request.BPF_MOV64_IMM, 0, 0, 0)
+    unlisted_call_request = (
+        unlisted_terminal_header + bytes(unlisted_call_program))
+    malformed_zero_identity_header = request.HEADER.pack(
+        request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
+        len(zero_terminal_program) // 8, 1, request.HEADER.size,
+        *([8] + [0] * 7),
+        1, 17, 19, 0, *([0] * 32),
+        0, terminal_btf_id, terminal_btf_id, *([0] * 32))
+    malformed_zero_identity_request = (
+        malformed_zero_identity_header + zero_terminal_program)
+
+    mock_source = r"""
+#include <errno.h>
+#include <linux/bpf.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <string.h>
+#include <sys/syscall.h>
+
+static int saw_relocations;
+
+static long reject_mock_call(void)
+{
+	errno = EINVAL;
+	return -1;
+}
+
+long __wrap_syscall(long number, ...)
+{
+	static const unsigned char xlated_bytes[8] = {
+		0x95, 0, 0, 0, 0, 0, 0, 0,
+	};
+	static const unsigned char jited_bytes[8] = {
+		0x48, 0x31, 0xc0, 0xc3, 0, 0, 0, 0,
+	};
+	union bpf_attr *attr;
+	struct bpf_prog_info *info;
+	const struct bpf_insn *instructions;
+	size_t attr_bytes;
+	va_list arguments;
+	int command;
+
+	if (number != __NR_bpf)
+		return reject_mock_call();
+	va_start(arguments, number);
+	command = va_arg(arguments, int);
+	attr = va_arg(arguments, union bpf_attr *);
+	attr_bytes = va_arg(arguments, size_t);
+	va_end(arguments);
+	if (attr_bytes != sizeof(*attr))
+		return reject_mock_call();
+
+	switch (command) {
+	case BPF_MAP_CREATE:
+		if (attr->map_type != BPF_MAP_TYPE_ARRAY ||
+		    attr->key_size != sizeof(uint32_t) ||
+		    attr->value_size != 8 || attr->max_entries != 1)
+			return reject_mock_call();
+		return 401;
+	case BPF_PROG_LOAD:
+		if (attr->prog_type != BPF_PROG_TYPE_SYSCALL ||
+		    !(attr->prog_flags & BPF_F_SLEEPABLE))
+			return reject_mock_call();
+		instructions = (const void *)(uintptr_t)attr->insns;
+		if (attr->insn_cnt == 6) {
+			if (instructions[1].code != (BPF_JMP | BPF_CALL) ||
+			    instructions[1].src_reg != BPF_PSEUDO_KOP_CALL ||
+			    (uint32_t)instructions[1].imm !=
+				UINT32_C(4000000000) ||
+			    instructions[2].code != (BPF_JMP | BPF_CALL) ||
+			    instructions[2].src_reg != BPF_PSEUDO_KFUNC_CALL ||
+			    instructions[2].imm != 17 ||
+			    instructions[3].code != (BPF_LD | BPF_DW | BPF_IMM) ||
+			    instructions[3].src_reg != BPF_PSEUDO_MAP_VALUE ||
+			    instructions[3].imm != 401)
+				return reject_mock_call();
+		} else if (attr->insn_cnt == 4) {
+			if (instructions[0].code != (BPF_JMP | BPF_CALL) ||
+			    instructions[0].src_reg != BPF_PSEUDO_KFUNC_CALL ||
+			    instructions[0].imm != 17 ||
+			    instructions[1].code != (BPF_LD | BPF_DW | BPF_IMM) ||
+			    instructions[1].src_reg != BPF_PSEUDO_MAP_VALUE ||
+			    instructions[1].imm != 401)
+				return reject_mock_call();
+		} else {
+			return reject_mock_call();
+		}
+		saw_relocations = 1;
+		return 402;
+	case BPF_OBJ_GET_INFO_BY_FD:
+		if (!saw_relocations || attr->info.bpf_fd != 402 ||
+		    attr->info.info_len != sizeof(struct bpf_prog_info))
+			return reject_mock_call();
+		info = (void *)(uintptr_t)attr->info.info;
+		if (!info->xlated_prog_insns && !info->jited_prog_insns) {
+			info->id = 73;
+			info->xlated_prog_len = sizeof(xlated_bytes);
+			info->jited_prog_len = sizeof(jited_bytes);
+			memcpy(info->tag, "REQHASH1", sizeof(info->tag));
+			return 0;
+		}
+		if (!info->xlated_prog_insns || !info->jited_prog_insns ||
+		    info->xlated_prog_len != sizeof(xlated_bytes) ||
+		    info->jited_prog_len != sizeof(jited_bytes))
+			return reject_mock_call();
+		memcpy((void *)(uintptr_t)info->xlated_prog_insns,
+		       xlated_bytes, sizeof(xlated_bytes));
+		memcpy((void *)(uintptr_t)info->jited_prog_insns,
+		       jited_bytes, sizeof(jited_bytes));
+		info->id = 73;
+		return 0;
+	default:
+		return reject_mock_call();
+	}
+}
+"""
+
+    with tempfile.TemporaryDirectory() as directory:
+      temporary = Path(directory)
+      mock = temporary / "bpf-syscall-mock.c"
+      compiler = temporary / "ebpfos-upstream-jit-compiler"
+      request_path = temporary / "request.bin"
+      artifact_path = temporary / "artifact.bin"
+      mock.write_text(mock_source, encoding="utf-8")
+      request_path.write_bytes(original_request)
+      source_identity = "11" * 32
+      build = subprocess.run([
+          "cc", "-Wall", "-Wextra", "-Werror", "-D__EXPORTED_HEADERS__",
+          "-I", str(ROOT / "cmd"),
+          "-I", str(kernel / "include/uapi"),
+          ("-DEBPFOS_LINUX_VERIFIER_SOURCE_SHA256=\"" +
+           source_identity + "\""),
+          ("-DEBPFOS_LINUX_X86_JIT_SOURCE_SHA256=\"" +
+           source_identity + "\""),
+          str(ROOT / "cmd/ebpfos-upstream-jit-compiler.c"),
+          str(ROOT / "cmd/ebpfos-sha256.c"), str(mock),
+          "-Wl,--wrap=syscall", "-o", str(compiler),
+      ], text=True, capture_output=True)
+      self.assertEqual(build.returncode, 0, build.stderr)
+      execution = subprocess.run(
+          [str(compiler), str(request_path), str(artifact_path)],
+          text=True, capture_output=True)
+      self.assertEqual(execution.returncode, 0, execution.stderr)
+      self.assertIn("EBPFOS_UPSTREAM_JIT_COMPILER_PASS", execution.stdout)
+      self.assertIn("terminal_kop_pairs=1", execution.stdout)
+      self.assertEqual(request_path.read_bytes(), original_request)
+
+      artifact = artifact_path.read_bytes()
+      self.assertEqual(artifact[:8], b"EBPFJIT2")
+      artifact_header_bytes = struct.unpack_from("<I", artifact, 12)[0]
+      self.assertEqual(struct.unpack_from("<Q", artifact, 32)[0],
+                       len(original_request))
+      self.assertEqual(struct.unpack_from("<Q", artifact, 40)[0], 8)
+      self.assertEqual(struct.unpack_from("<Q", artifact, 48)[0], 8)
+      self.assertEqual(len(artifact), artifact_header_bytes + 16)
+      self.assertEqual(
+          artifact[104:136], hashlib.sha256(original_request).digest())
+
+      zero_request_path = temporary / "zero-terminal-request.bin"
+      zero_artifact_path = temporary / "zero-terminal-artifact.bin"
+      zero_request_path.write_bytes(zero_terminal_request)
+      zero_execution = subprocess.run(
+          [str(compiler), str(zero_request_path), str(zero_artifact_path)],
+          text=True, capture_output=True)
+      self.assertEqual(zero_execution.returncode, 0, zero_execution.stderr)
+      self.assertIn("terminal_kop_pairs=0", zero_execution.stdout)
+      zero_artifact = zero_artifact_path.read_bytes()
+      self.assertEqual(
+          zero_artifact[104:136],
+          hashlib.sha256(zero_terminal_request).digest())
+
+      unlisted_request_path = temporary / "unlisted-terminal-request.bin"
+      unlisted_artifact_path = temporary / "unlisted-terminal-artifact.bin"
+      unlisted_request_path.write_bytes(unlisted_terminal_request)
+      unlisted_execution = subprocess.run(
+          [str(compiler), str(unlisted_request_path),
+           str(unlisted_artifact_path)], text=True, capture_output=True)
+      self.assertNotEqual(unlisted_execution.returncode, 0)
+      self.assertIn("phase=terminal-kop-unlisted", unlisted_execution.stderr)
+      self.assertFalse(unlisted_artifact_path.exists())
+      unlisted_call_path = temporary / "unlisted-terminal-call-request.bin"
+      unlisted_call_artifact = temporary / "unlisted-terminal-call.bin"
+      unlisted_call_path.write_bytes(unlisted_call_request)
+      unlisted_call_execution = subprocess.run(
+          [str(compiler), str(unlisted_call_path),
+           str(unlisted_call_artifact)], text=True, capture_output=True)
+      self.assertNotEqual(unlisted_call_execution.returncode, 0)
+      self.assertIn(
+          "phase=terminal-kop-unlisted", unlisted_call_execution.stderr)
+      self.assertFalse(unlisted_call_artifact.exists())
+
+      malformed_zero_path = temporary / "malformed-zero-terminal-request.bin"
+      malformed_zero_artifact = temporary / "malformed-zero-terminal.bin"
+      malformed_zero_path.write_bytes(malformed_zero_identity_request)
+      malformed_zero_execution = subprocess.run(
+          [str(compiler), str(malformed_zero_path),
+           str(malformed_zero_artifact)], text=True, capture_output=True)
+      self.assertNotEqual(malformed_zero_execution.returncode, 0)
+      self.assertIn("phase=request-abi", malformed_zero_execution.stderr)
+      self.assertFalse(malformed_zero_artifact.exists())
 
   def test_bounded_scalar_stub_is_exact(self) -> None:
     program = bytearray(bytes([request.BPF_EXIT]) + bytes(7))
@@ -111,20 +472,6 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertEqual(
           request.llvm_void_component_profiles(
               {"aliases": ["scalar_body", "missing_body"]}, profiles), [])
-      selected_noreturn = request.llvm_noreturn_component_profiles(
-          {"aliases": ["terminal_alias", "terminal_body"]}, profiles)
-      self.assertEqual(
-          [profile["function"] for profile in selected_noreturn],
-          ["terminal_alias", "terminal_body"])
-      with self.assertRaisesRegex(
-          request.RequestError, "ambiguous LLVM noreturn ABI"):
-        request.llvm_noreturn_component_profiles(
-            {"aliases": ["terminal_body", "void_body"]}, profiles)
-      with self.assertRaisesRegex(
-          request.RequestError, "ambiguous LLVM noreturn ABI"):
-        request.llvm_noreturn_component_profiles(
-            {"aliases": ["terminal_body", "missing_body"]}, profiles)
-
       cycle = Path(directory) / "cycle.ll"
       cycle.write_text(
           "@cycle_a = alias void (), ptr @cycle_b\n"
@@ -361,153 +708,181 @@ class PointerProvenanceTest(unittest.TestCase):
       self.assertIsNone(request.verified_void_sideeffect_koperation(
           rejected, {provider_id: provider_descriptor}))
 
-  def test_llvm_noreturn_koperation_self_loop_is_exact(self) -> None:
-    provider_id = "sha256:" + "11" * 32
-    descriptor_id = "sha256:" + "22" * 32
-    relocation_id = "sha256:" + "33" * 32
-    template = "pause"
-    semantics = {
-        "descriptor_identity": descriptor_id,
-        "abi": "direct",
-        "signature": "void()",
-        "qualifiers": "sideeffect",
-        "symbol": "effect_symbol",
-        "template": template,
-        "template_sha256": request.source_component.sha256_bytes(
-            template.encode()),
-    }
-    portal = {
-        "id": "sha256:" + "44" * 32,
-        "sha256": "sha256:" + "55" * 32,
-        "index": 3,
-        "provider_id": provider_id,
-        "provider_kind": "verified-koperation-leaf",
-        "native_fallback": 0,
-        "descriptor_identities": [descriptor_id],
-        "relocation_ids": [relocation_id],
-        "semantic_descriptor": semantics,
-        "target_symbol": "effect_symbol",
-        "target_symbol_id": "sha256:" + "66" * 32,
-    }
-    relocation = {
-        "id": relocation_id,
-        "relocation": "R_BPF_64_32",
-        "target_arena": "successor-code",
-        "target_arena_offset": 0,
-        "provider_id": provider_id,
-        "symbol": "effect_symbol",
-        "native_fallback": 0,
-    }
-    component = {
-        "id": "sha256:" + "77" * 32,
-        "aliases": ["terminal"],
-        "arena_offset": 0,
-        "bytes": 16,
-    }
-    profiles = {
-        "terminal": {
-            "function": "terminal",
-            "definition_function": "terminal",
-            "returns_void": True,
-            "does_not_return": True,
-            "function_attribute_group": 1,
-            "function_attribute_group_sha256": "sha256:" + "88" * 32,
-            "noreturn_proof": "function-attribute-group",
-            "definition_sha256": "sha256:" + "99" * 32,
-            "source_artifact_sha256s": ["sha256:" + "aa" * 32],
-            "alias_chain": [],
-        },
-    }
-    canonical = b"".join((
-        struct.pack("<BBhi", request.BPF_CALL,
-                    request.BPF_PSEUDO_CALL << 4, 0, -1),
-        struct.pack("<BBhi", request.BPF_JA, 0, -2, 0),
-    ))
-    candidate = request.llvm_noreturn_koperation_self_loop(
-        canonical, component, [relocation], {relocation_id: portal},
-        {provider_id: semantics}, profiles)
-    self.assertIsNotNone(candidate)
+  def test_terminal_effect_sidecar_is_the_only_pair_authority(self) -> None:
+    canonical, component, relocation, portal, semantics, relation = \
+        terminal_fixture()
+    self.assertEqual(request.validate_terminal_effect_calls([]), [])
+    self.assertEqual(request.validate_terminal_effect_calls([relation]),
+                     [relation])
+    candidate = request.llvm_terminal_effect_koperation_pair(
+        canonical, component, [relocation], {relocation["id"]: portal},
+        {portal["provider_id"]: semantics}, relation)
     self.assertEqual(candidate["canonical_body"], canonical)
+    self.assertEqual(candidate["relation"]["identity"], relation["identity"])
     self.assertEqual(candidate["semantics"]["template"], "pause")
+    self.assertEqual(
+        candidate["semantic_equivalence_contract"],
+        request.TERMINAL_EFFECT_EQUIVALENCE_CONTRACT)
+    self.assertFalse(hasattr(request, "llvm_noreturn_component_profiles"))
+    self.assertFalse(hasattr(request,
+                             "llvm_noreturn_koperation_self_loop"))
 
-    not_noreturn = {"terminal": dict(
-        profiles["terminal"], does_not_return=False, noreturn_proof=None)}
-    self.assertIsNone(request.llvm_noreturn_koperation_self_loop(
-        canonical, component, [relocation], {relocation_id: portal},
-        {provider_id: semantics}, not_noreturn))
-    for malformed in (
-        struct.pack("<BBhi", request.BPF_CALL, 0, 0, -1) + canonical[8:],
-        canonical[:8] + struct.pack(
-            "<BBhi", request.BPF_JA, 0, -1, 0),
-        canonical[:8] + struct.pack(
-            "<BBhi", request.BPF_JA, 1, -2, 0),
-    ):
-      self.assertIsNone(request.llvm_noreturn_koperation_self_loop(
-          malformed, component, [relocation], {relocation_id: portal},
-          {provider_id: semantics}, profiles))
-    with self.assertRaisesRegex(
-        request.RequestError, "binding is ambiguous"):
-      request.llvm_noreturn_koperation_self_loop(
-          canonical, component, [], {relocation_id: portal},
-          {provider_id: semantics}, profiles)
+    mismatched_relation = dict(
+        relation, descriptor_identity="sha256:" + "99" * 32)
     with self.assertRaisesRegex(
         request.RequestError, "binding is incomplete"):
-      request.llvm_noreturn_koperation_self_loop(
-          canonical, component, [dict(relocation, native_fallback=1)],
-          {relocation_id: portal}, {provider_id: semantics}, profiles)
+      request.llvm_terminal_effect_koperation_pair(
+          canonical, component, [relocation], {relocation["id"]: portal},
+          {portal["provider_id"]: semantics}, mismatched_relation)
     with self.assertRaisesRegex(
-        request.RequestError, "semantics are not verified"):
-      request.llvm_noreturn_koperation_self_loop(
+        request.RequestError, "canonical BPF pair differs"):
+      request.llvm_terminal_effect_koperation_pair(
+          canonical[:8] + struct.pack(
+              "<BBhi", request.BPF_JA, 0, -1, 0),
+          component, [relocation], {relocation["id"]: portal},
+          {portal["provider_id"]: semantics}, relation)
+    with self.assertRaisesRegex(
+        request.RequestError, "binding is ambiguous"):
+      request.llvm_terminal_effect_koperation_pair(
+          canonical, component, [], {relocation["id"]: portal},
+          {portal["provider_id"]: semantics}, relation)
+    alternate_template = "sti"
+    alternate_semantics = dict(
+        semantics, template=alternate_template,
+        template_sha256=request.source_component.sha256_bytes(
+            alternate_template.encode()))
+    alternate_portal = dict(portal, semantic_descriptor=alternate_semantics)
+    with self.assertRaisesRegex(
+        request.RequestError, "semantic equivalence is not proved"):
+      request.llvm_terminal_effect_koperation_pair(
           canonical, component, [relocation],
-          {relocation_id: dict(portal, native_fallback=1)},
-          {provider_id: semantics}, profiles)
+          {relocation["id"]: alternate_portal},
+          {portal["provider_id"]: alternate_semantics}, relation)
 
-  def test_noreturn_self_loop_backedge_uses_adjacent_local_stub(self) -> None:
-    verifier_call = struct.pack(
-        "<BBhi", request.BPF_CALL, 0, 0,
-        request.BPF_FUNC_KTIME_GET_NS)
-    canonical_backedge = struct.pack(
-        "<BBhi", request.BPF_JA, 0, -2, 0)
-    program = bytearray(verifier_call + canonical_backedge)
-    stub = request.append_verifier_noreturn_stub(program)
-    before = bytes(program)
-    displacement = request.bind_verifier_noreturn_backedge_stub(
-        program, 8, 0, stub, 0, len(program))
-    self.assertEqual(displacement, 0)
-    self.assertEqual(program[:8], before[:8])
+  def test_successor_terminal_effect_sidecar_optional_and_bounded(self) -> None:
+    _, _, _, _, _, relation = terminal_fixture()
+
+    def numbered(index: int) -> dict:
+      caller = f"terminal_component_{index:02d}"
+      record = dict(relation, caller_function=caller)
+      record["identity"] = (
+          "llvm-terminal-effect-call:" + caller + ":1:2->" +
+          record["callee_function"] + ":3:" +
+          record["descriptor_identity"])
+      return record
+
+    self.assertEqual(successor_image.validate_terminal_effect_calls([]), [])
+    maximum = [numbered(index) for index in range(
+        successor_image.MAX_TERMINAL_EFFECT_CALLS)]
     self.assertEqual(
-        program[8:16], struct.pack("<BBhi", request.BPF_JA, 0, 0, 0))
-    self.assertEqual(program[stub:], before[stub:])
-
-    malformed_backedge = bytearray(
-        verifier_call + struct.pack("<BBhi", request.BPF_JA, 0, -1, 0))
-    malformed_stub = request.append_verifier_noreturn_stub(
-        malformed_backedge)
+        successor_image.validate_terminal_effect_calls(maximum), maximum)
     with self.assertRaisesRegex(
-        request.RequestError, "source backedge is not canonical"):
-      request.bind_verifier_noreturn_backedge_stub(
-          malformed_backedge, 8, 0, malformed_stub, 0,
-          len(malformed_backedge))
-
-    nonadjacent = bytearray(
-        verifier_call + canonical_backedge +
-        struct.pack("<BBhi", request.BPF_MOV64_IMM, 1, 0, 7))
-    nonadjacent_stub = request.append_verifier_noreturn_stub(nonadjacent)
+        successor_image.ImageError, "sidecar is incomplete"):
+      successor_image.validate_terminal_effect_calls(
+          maximum + [numbered(len(maximum))])
+    overflow = dict(
+        numbered(0), kfunc_btf_id=1 << 32, payload=1 << 32)
     with self.assertRaisesRegex(
-        request.RequestError, "escapes its component"):
-      request.bind_verifier_noreturn_backedge_stub(
-          nonadjacent, 8, 0, nonadjacent_stub, 0, len(nonadjacent))
+        successor_image.ImageError, "sidecar is not admissible"):
+      successor_image.validate_terminal_effect_calls([overflow])
 
-    malformed_stub_program = bytearray(verifier_call + canonical_backedge)
-    malformed_stub_place = request.append_verifier_noreturn_stub(
-        malformed_stub_program)
-    struct.pack_into("<i", malformed_stub_program,
-                     malformed_stub_place + 12, 1)
+  def test_terminal_pair_preserves_shared_ordinary_effect_sites(self) -> None:
+    canonical, _, _, _, _, relation = terminal_fixture()
+    ordinary = b"".join((
+        struct.pack("<BBhi", request.BPF_CALL,
+                    request.BPF_PSEUDO_CALL << 4, 0, -1),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    ))
+    program = bytearray(canonical + ordinary)
+    before_bytes = len(program)
+    terminal_pair = request.bind_terminal_effect_koperation_pair(
+        program, 0, 0, 16, relation["kfunc_btf_id"], relation["payload"])
+    self.assertEqual(len(program), before_bytes)
+    self.assertEqual(bytes(program[:16]), terminal_pair)
+    self.assertEqual(bytes(program[16:]), ordinary)
+    self.assertNotIn(bytes([request.BPF_EXIT]), terminal_pair)
+    self.assertEqual(
+        struct.unpack_from("<BBhi", terminal_pair, 8),
+        (request.BPF_CALL, request.BPF_PSEUDO_KOP_CALL << 4, 0,
+         relation["kfunc_btf_id"] - (1 << 32)))
+    source = (ROOT / "tools/component-gen/target_upstream_jit_request.py").read_text()
+    self.assertNotIn("verifier_noreturn_self_loop_specializations", source)
+    self.assertNotIn("native_backedge_restoration", source)
+
+  def test_terminal_pair_mismatches_and_abi_bounds_fail_closed(self) -> None:
+    canonical, _, _, _, _, relation = terminal_fixture()
+    program = bytearray(canonical)
+    pair = request.bind_terminal_effect_koperation_pair(
+        program, 0, 0, 16, relation["kfunc_btf_id"], relation["payload"])
+    record = {
+        "sidecar_instruction": 0,
+        "call_instruction": 1,
+        "terminal_kfunc_btf_id": relation["kfunc_btf_id"],
+        "terminal_payload": relation["payload"],
+        "semantics_preserving": True,
+        "projected_bytes_executable": True,
+        "publication_retains_terminal_pair": True,
+        "native_fallback": 0,
+    }
+    self.assertEqual(
+        request.validate_terminal_koperation_pairs(bytes(program), [record], []),
+        (relation["kfunc_btf_id"], relation["payload"], [1]))
+    ordinary = struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0)
+    self.assertEqual(
+        request.validate_terminal_koperation_pairs(ordinary, [], []),
+        (0, 0, []))
+    for malformed in (
+        dict(record, terminal_payload=relation["payload"] + 1),
+        dict(record, call_instruction=0),
+        dict(record, semantics_preserving=False),
+        dict(record, publication_requires_backedge_restoration=True),
+    ):
+      with self.assertRaises(request.RequestError):
+        request.validate_terminal_koperation_pairs(
+            bytes(program), [malformed], [])
+    changed = bytearray(program)
+    changed[-1] ^= 1
+    with self.assertRaisesRegex(request.RequestError, "pair bytes differ"):
+      request.validate_terminal_koperation_pairs(bytes(changed), [record], [])
+    with self.assertRaisesRegex(request.RequestError, "indices overlap"):
+      request.validate_terminal_koperation_pairs(bytes(program), [record], [0])
+    for unlisted in (
+        request.terminal_koperation_sidecar(relation["payload"]),
+        struct.pack(
+            "<BBhi", request.BPF_CALL,
+            request.BPF_PSEUDO_KOP_CALL << 4, 0,
+            relation["kfunc_btf_id"] - (1 << 32)),
+    ):
+      with self.assertRaisesRegex(
+          request.RequestError,
+          "unlisted terminal KOperation pseudo-instruction"):
+        request.validate_terminal_koperation_pairs(ordinary + unlisted, [], [])
+      with self.assertRaisesRegex(
+          request.RequestError,
+          "unlisted terminal KOperation pseudo-instruction"):
+        request.validate_terminal_koperation_pairs(
+            bytes(program) + unlisted, [record], [])
+
+    maximum = bytearray()
+    records = []
+    for index in range(request.MAX_TERMINAL_KOP_PAIRS):
+      sidecar = len(maximum) // 8
+      maximum.extend(pair)
+      records.append(dict(record, sidecar_instruction=sidecar,
+                          call_instruction=sidecar + 1))
+    self.assertEqual(len(request.validate_terminal_koperation_pairs(
+        bytes(maximum), records, [])[2]), request.MAX_TERMINAL_KOP_PAIRS)
+    maximum.extend(pair)
+    records.append(dict(record,
+                        sidecar_instruction=request.MAX_TERMINAL_KOP_PAIRS * 2,
+                        call_instruction=request.MAX_TERMINAL_KOP_PAIRS * 2 + 1))
+    with self.assertRaisesRegex(request.RequestError, "closure is incomplete"):
+      request.validate_terminal_koperation_pairs(bytes(maximum), records, [])
     with self.assertRaisesRegex(
-        request.RequestError, "stub is not canonical"):
-      request.bind_verifier_noreturn_backedge_stub(
-          malformed_stub_program, 8, 0, malformed_stub_place, 0,
-          len(malformed_stub_program))
+        request.RequestError, "escapes its canonical component"):
+      request.bind_terminal_effect_koperation_pair(
+          bytearray(canonical), 0, 0, 16,
+          relation["kfunc_btf_id"], relation["payload"] + 1)
 
   def test_void_return_projection_uses_one_local_scalar_stub(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
@@ -1420,6 +1795,17 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
          "-o", str(plugin)],
         check=True,
     )
+      bpftool = tmp_path / "bpftool-with-terminal"
+      bpftool.write_text(
+          "#!/bin/bash\n"
+          "set -o pipefail\n"
+          "/usr/local/sbin/bpftool \"$@\" | "
+          "sed \"/FUNC 'bpf_ebpfos_kprog_terminal_effect'/d\"\n"
+          "status=${PIPESTATUS[0]}\n"
+          "if (( status != 0 )); then exit \"$status\"; fi\n"
+          "printf '%s\\n' \"[4000000000] FUNC "
+          "'bpf_ebpfos_kprog_terminal_effect' type_id=1 linkage=static\"\n")
+      bpftool.chmod(0o755)
       c_source = tmp_path / "origin.c"
       c_source.write_text(
         """
@@ -1665,6 +2051,19 @@ declare ptr @uncontracted_allocator(i64, i32, i32, i64)
 declare void @__ebpfos_component_llvm_memcpy_p0_p0_i64(ptr, ptr, i64, i1)
 declare void @bad_component_memcpy(ptr, ptr, i32, i1)
 declare void @bounded_intervening_effect()
+declare void @__ebpfos_koperation_a91ebb3a4a6283bb102dc9149110052335d5fb24cf2033a0995b949851c865bb()
+"""
+
+      terminal_definition = """
+define void @exact_terminal_effect() #997 {
+entry:
+  br label %loop
+loop:
+  call void @__ebpfos_koperation_a91ebb3a4a6283bb102dc9149110052335d5fb24cf2033a0995b949851c865bb()
+  br label %loop
+}
+
+attributes #997 = { noreturn }
 """
 
       def bounded_function(
@@ -1947,6 +2346,7 @@ entry:
                    "".join(bounded_definitions) + "\n" +
                    stack_copy_definitions + "\n" +
                    exact_aligned_copy_definitions + "\n" +
+                   terminal_definition + "\n" +
                    source_ir[attribute_start.start():])
       source.write_text(source_ir)
       malformed_ir, malformed_declarations = re.subn(
@@ -1961,7 +2361,7 @@ entry:
             str(plugin),
             str(malformed_source),
             "/sys/kernel/btf/vmlinux",
-            "/usr/local/sbin/bpftool",
+            str(bpftool),
             "0xffffffff90000000",
             "33554432",
             str(tmp_path / "malformed-transformed.ll"),
@@ -2002,7 +2402,7 @@ entry:
             str(plugin),
             str(source),
             "/sys/kernel/btf/vmlinux",
-            "/usr/local/sbin/bpftool",
+            str(bpftool),
             "0xffffffff90000000",
             "33554432",
             str(transformed),
@@ -2016,7 +2416,48 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v29")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v30")
+      self.assertEqual(len(payload["terminal_effect_calls"]), 1)
+      terminal = payload["terminal_effect_calls"][0]
+      self.assertEqual(terminal["caller_function"], "exact_terminal_effect")
+      self.assertEqual(terminal["kfunc_btf_id"], 4_000_000_000)
+      self.assertEqual(terminal["payload"], terminal["kfunc_btf_id"])
+      self.assertEqual(
+          terminal["descriptor_identity"],
+          "sha256:a91ebb3a4a6283bb102dc9149110052335d5fb24cf2033a0995b949851c865bb")
+      self.assertEqual(
+          (terminal["entry_branch_instruction_ordinal"],
+           terminal["call_instruction_ordinal"],
+           terminal["backedge_instruction_ordinal"]),
+          (1, 2, 3))
+      self.assertEqual(
+          request.validate_terminal_effect_calls(
+              payload["terminal_effect_calls"]),
+          payload["terminal_effect_calls"])
+      no_terminal_source = tmp_path / "no-terminal.ll"
+      no_terminal_ir, noreturn_replacements = source_ir.replace(
+          "attributes #997 = { noreturn }",
+          "attributes #997 = { nounwind }"), source_ir.count(
+              "attributes #997 = { noreturn }")
+      self.assertEqual(noreturn_replacements, 1)
+      no_terminal_source.write_text(no_terminal_ir)
+      no_terminal_sidecar = tmp_path / "no-terminal-provenance.json"
+      subprocess.run(
+        [
+            str(plugin),
+            str(no_terminal_source),
+            "/sys/kernel/btf/vmlinux",
+            str(bpftool),
+            "0xffffffff90000000",
+            "33554432",
+            str(tmp_path / "no-terminal-transformed.ll"),
+            str(no_terminal_sidecar),
+        ],
+        check=True,
+    )
+      self.assertEqual(
+          json.loads(no_terminal_sidecar.read_text())["terminal_effect_calls"],
+          [])
       self.assertEqual(len(payload["bounded_scalar_address_offsets"]), 1)
       scalar_offset = payload["bounded_scalar_address_offsets"][0]
       self.assertEqual(scalar_offset["caller_function"],

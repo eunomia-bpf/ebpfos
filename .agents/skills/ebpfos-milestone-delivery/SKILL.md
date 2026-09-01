@@ -37,6 +37,21 @@ description: Deliver load-bearing eBPFOS implementation milestones through batch
   componentizer and KOperation backend. Fail closed on unsupported semantics,
   then extend the generic toolchain once; never add a workload/subsystem Linux
   special case or manual hook.
+- Require LLVM-produced sidecars to carry object identity, bounds, mutability,
+  and pointer provenance across calls, returns, stack copies, and object
+  copies. Writable pointers must descend from an admitted successor arena/map
+  root; `bpf_rdonly_cast` stays read-only. Python only authenticates/packages
+  these facts and must not guess a pointer or retag a scalar. Fail compilation
+  when uniqueness, bounds, or write authority is unproved. Prefer upstream BPF
+  arenas and verifier-aware graph/iterator contracts when semantics match, and
+  never reinterpret an arbitrary Linux list/tree without proof.
+- For a non-returning effect, use a generic verifier terminal-call flag that
+  removes only that verified call's fall-through edge. Keep ordinary infinite
+  loops rejected; bind the call to a distinct admitted KOperation/portal,
+  root-only terminal capability, and exact emitted bytes; reject active locks,
+  RCU/preemption/IRQ critical sections, and unreleased references. Do not use a
+  symbol-name/workload allowlist, verifier bypass, or mark a shared
+  fall-through operation terminal.
 - Permit full native Linux only as the pre-handoff donor. Post-handoff semantics
   must be canonical eBPF or verifier-proven/hash-bound KOperation; allow native
   instructions only in the generated policy-free executor and verified emits.

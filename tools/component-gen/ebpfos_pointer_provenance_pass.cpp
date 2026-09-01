@@ -293,6 +293,126 @@ struct Relation {
     uint32_t lowered_instance_count = 0;
 };
 
+struct TerminalEffectCall {
+  LLVMValueRef function = nullptr;
+  LLVMValueRef callee = nullptr;
+  LLVMValueRef entry_branch = nullptr;
+  LLVMValueRef call = nullptr;
+  LLVMValueRef backedge = nullptr;
+  std::string descriptor_identity;
+  unsigned caller_parameter_count = 0;
+};
+
+std::string generated_koperation_descriptor_identity(
+    LLVMValueRef function) {
+  static constexpr char prefix[] = "__ebpfos_koperation_";
+  const std::string symbol = name(function);
+  if (symbol.size() != sizeof(prefix) - 1 + 64 ||
+      symbol.compare(0, sizeof(prefix) - 1, prefix) != 0)
+    return "";
+  const std::string digest = symbol.substr(sizeof(prefix) - 1);
+  if (!std::all_of(digest.begin(), digest.end(), [](unsigned char value) {
+        return (value >= '0' && value <= '9') ||
+               (value >= 'a' && value <= 'f');
+      }))
+    return "";
+  return "sha256:" + digest;
+}
+
+unsigned block_instruction_count(LLVMBasicBlockRef block) {
+  unsigned count = 0;
+  for (LLVMValueRef instruction = LLVMGetFirstInstruction(block); instruction;
+       instruction = LLVMGetNextInstruction(instruction))
+    ++count;
+  return count;
+}
+
+std::vector<TerminalEffectCall> discover_terminal_effect_calls(
+    LLVMModuleRef module) {
+  static constexpr char noreturn_name[] = "noreturn";
+  const unsigned noreturn_kind = LLVMGetEnumAttributeKindForName(
+      noreturn_name, sizeof(noreturn_name) - 1);
+  if (!noreturn_kind)
+    fail("LLVM noreturn attribute is unavailable");
+
+  std::vector<TerminalEffectCall> relations;
+  for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+       function = LLVMGetNextFunction(function)) {
+    LLVMTypeRef function_type = LLVMGlobalGetValueType(function);
+    if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
+        LLVMIsFunctionVarArg(function_type) ||
+        LLVMGetTypeKind(LLVMGetReturnType(function_type)) != 0 ||
+        !LLVMGetEnumAttributeAtIndex(function, ~0U, noreturn_kind))
+      continue;
+
+    LLVMBasicBlockRef entry = LLVMGetFirstBasicBlock(function);
+    if (!entry)
+      continue;
+    LLVMBasicBlockRef loop = LLVMGetNextBasicBlock(entry);
+    if (!loop || LLVMGetNextBasicBlock(loop) ||
+        block_instruction_count(entry) != 1 ||
+        block_instruction_count(loop) != 2)
+      continue;
+
+    LLVMValueRef entry_branch = LLVMGetFirstInstruction(entry);
+    LLVMValueRef call = LLVMGetFirstInstruction(loop);
+    LLVMValueRef backedge = LLVMGetNextInstruction(call);
+    if (!LLVMIsABranchInst(entry_branch) ||
+        LLVMGetBasicBlockTerminator(entry) != entry_branch ||
+        LLVMGetNumSuccessors(entry_branch) != 1 ||
+        LLVMGetSuccessor(entry_branch, 0) != loop ||
+        !LLVMIsACallInst(call) ||
+        !LLVMIsABranchInst(backedge) ||
+        LLVMGetBasicBlockTerminator(loop) != backedge ||
+        LLVMGetNumSuccessors(backedge) != 1 ||
+        LLVMGetSuccessor(backedge, 0) != loop)
+      continue;
+
+    LLVMValueRef callee = LLVMGetCalledValue(call);
+    if (!callee || !LLVMIsAFunction(callee) ||
+        LLVMGetFirstBasicBlock(callee) || LLVMGetNumArgOperands(call) != 0 ||
+        LLVMGetFunctionCallConv(callee) != LLVMGetInstructionCallConv(call) ||
+        LLVMGetTypeKind(LLVMTypeOf(call)) != 0 || LLVMGetFirstUse(call))
+      continue;
+    LLVMTypeRef callee_type = LLVMGlobalGetValueType(callee);
+    if (!callee_type || LLVMGetTypeKind(callee_type) != 9 ||
+        LLVMIsFunctionVarArg(callee_type) ||
+        LLVMGetTypeKind(LLVMGetReturnType(callee_type)) != 0 ||
+        LLVMCountParamTypes(callee_type) != 0 || LLVMCountParams(callee) != 0)
+      continue;
+    const std::string descriptor_identity =
+        generated_koperation_descriptor_identity(callee);
+    if (descriptor_identity.empty())
+      continue;
+
+    TerminalEffectCall relation;
+    relation.function = function;
+    relation.callee = callee;
+    relation.entry_branch = entry_branch;
+    relation.call = call;
+    relation.backedge = backedge;
+    relation.descriptor_identity = descriptor_identity;
+    relation.caller_parameter_count = LLVMCountParamTypes(function_type);
+    relations.push_back(std::move(relation));
+  }
+  std::sort(relations.begin(), relations.end(),
+            [](const TerminalEffectCall &left,
+               const TerminalEffectCall &right) {
+              if (name(left.function) != name(right.function))
+                return name(left.function) < name(right.function);
+              if (instruction_ordinal(left.function, left.call) !=
+                  instruction_ordinal(right.function, right.call))
+                return instruction_ordinal(left.function, left.call) <
+                       instruction_ordinal(right.function, right.call);
+              return name(left.callee) < name(right.callee);
+            });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].function == relations[index].function &&
+        relations[index - 1].call == relations[index].call)
+      fail("LLVM terminal-effect KOperation relation is ambiguous");
+  return relations;
+}
+
 bool admissible_chain(LLVMValueRef function, LLVMValueRef origin,
                       Relation &relation) {
   if (!LLVMIsAPHINode(origin))
@@ -3170,6 +3290,15 @@ uint32_t unique_btf_id(const std::string &dump, const std::string &kind,
   return result;
 }
 
+uint32_t resolve_terminal_effect_kfunc_btf_id(
+    const std::vector<TerminalEffectCall> &relations,
+    const std::string &dump) {
+  return relations.empty()
+      ? 0
+      : unique_btf_id(
+            dump, "FUNC", "bpf_ebpfos_kprog_terminal_effect");
+}
+
 LLVMValueRef build_byte_gep(LLVMContextRef context, LLVMBuilderRef builder,
                             LLVMValueRef pointer, int64_t displacement,
                             const char *result_name) {
@@ -4383,6 +4512,8 @@ int main(int argc, char **argv) {
     fail(detail);
   }
 
+  const std::vector<TerminalEffectCall> terminal_effect_calls =
+      discover_terminal_effect_calls(module);
   std::vector<Relation> relations = discover_relations(module);
   LLVMTypeRef pointer_type = LLVMTypeOf(relations.front().initial_load);
   const std::string arena_root_symbol =
@@ -4504,6 +4635,8 @@ int main(int argc, char **argv) {
   const std::string dump = btf_dump(bpftool, vmlinux);
   const uint32_t kfunc_btf_id = unique_btf_id(
       dump, "FUNC", "bpf_rdonly_cast");
+  const uint32_t terminal_effect_kfunc_btf_id =
+      resolve_terminal_effect_kfunc_btf_id(terminal_effect_calls, dump);
   materialize_read_only_pointer_returns(
       context, module, pointer_type, kfunc_btf_id, dump,
       read_only_pointer_returns);
@@ -4728,7 +4861,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v29\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v30\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -5220,6 +5353,65 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"exact-aligned-object-copy\"\n"
             << "    }"
             << (index + 1 == exact_aligned_copies.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"terminal_effect_calls\": [\n";
+  for (size_t index = 0; index < terminal_effect_calls.size(); ++index) {
+    const TerminalEffectCall &relation = terminal_effect_calls[index];
+    const unsigned entry_branch_ordinal = instruction_ordinal(
+        relation.function, relation.entry_branch);
+    const unsigned call_ordinal = instruction_ordinal(
+        relation.function, relation.call);
+    const unsigned backedge_ordinal = instruction_ordinal(
+        relation.function, relation.backedge);
+    const std::string identity =
+        "llvm-terminal-effect-call:" + name(relation.function) + ":" +
+        std::to_string(entry_branch_ordinal) + ":" +
+        std::to_string(call_ordinal) + "->" + name(relation.callee) + ":" +
+        std::to_string(backedge_ordinal) + ":" +
+        relation.descriptor_identity;
+    sidecar << "    {\n"
+            << "      \"backedge_instruction_ordinal\": "
+            << backedge_ordinal << ",\n"
+            << "      \"backedge_relation\": "
+               "\"unconditional-self-loop-to-call-block\",\n"
+            << "      \"call_instruction_ordinal\": " << call_ordinal
+            << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(relation.callee)) << "\",\n"
+            << "      \"callee_signature\": \"void()\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"caller_noreturn\": true,\n"
+            << "      \"caller_parameter_count\": "
+            << relation.caller_parameter_count << ",\n"
+            << "      \"caller_return_type\": \"void\",\n"
+            << "      \"canonical_pair_instruction_count\": 2,\n"
+            << "      \"descriptor_identity\": \""
+            << relation.descriptor_identity << "\",\n"
+            << "      \"direct_call\": true,\n"
+            << "      \"entry_block_instruction_count\": 1,\n"
+            << "      \"entry_branch_instruction_ordinal\": "
+            << entry_branch_ordinal << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"kfunc_btf_id\": "
+            << terminal_effect_kfunc_btf_id << ",\n"
+            << "      \"kfunc_symbol\": "
+               "\"bpf_ebpfos_kprog_terminal_effect\",\n"
+            << "      \"loop_block_instruction_count\": 2,\n"
+            << "      \"payload\": " << terminal_effect_kfunc_btf_id
+            << ",\n"
+            << "      \"payload_encoding\": \"terminal-kop-btf-id-v1\",\n"
+            << "      \"relation_kind\": "
+               "\"noreturn-void-direct-koperation-self-loop\",\n"
+            << "      \"source_call_count\": 1,\n"
+            << "      \"source_pair\": "
+               "\"direct-koperation-call-plus-unconditional-self-loop\",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\"\n"
+            << "    }"
+            << (index + 1 == terminal_effect_calls.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
