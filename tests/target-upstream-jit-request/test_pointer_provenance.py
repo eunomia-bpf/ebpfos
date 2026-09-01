@@ -630,6 +630,89 @@ class PointerProvenanceTest(unittest.TestCase):
     pointer_offset[2] = instruction(request.BPF_ADD64_IMM, 7)
     self.assertFalse(classified(b"".join(pointer_offset), {}))
 
+  def test_pointer_use_tracks_exact_caller_stack_argument(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    caller = b"".join((
+        instruction(request.BPF_MOV64_REG, 2, 2),
+        instruction(request.BPF_MOV64_REG, 1, 10),
+        instruction(request.BPF_ADD64_IMM, 1, immediate=-16),
+        instruction(request.BPF_STX_DW, 1, 2, offset=8),
+        instruction(request.BPF_CALL, source=request.BPF_PSEUDO_CALL,
+                    immediate=1),
+        instruction(request.BPF_EXIT),
+    ))
+    callee = b"".join((
+        instruction(request.BPF_MOV64_REG, 6, 1),
+        instruction(request.BPF_LDX_DW, 7, 6, offset=8),
+        instruction(request.BPF_LDX_W, 0, 7),
+        instruction(request.BPF_EXIT),
+    ))
+    caller_owner = {
+        "arena_offset": 0,
+        "bytes": len(caller),
+        "id": "caller-component",
+    }
+    callee_owner = {
+        "arena_offset": len(caller),
+        "bytes": len(callee),
+        "id": "callee-component",
+    }
+    def classified(caller_body: bytes, callee_body: bytes = callee,
+                   call_index: int = 4) -> bool:
+      caller_value = dict(caller_owner, bytes=len(caller_body))
+      callee_value = dict(
+          callee_owner, arena_offset=len(caller_body), bytes=len(callee_body))
+      selected = {
+          caller_value["id"]: caller_value,
+          callee_value["id"]: callee_value,
+      }
+      sites = {
+          caller_value["id"]: {call_index * 8: callee_value},
+          callee_value["id"]: {},
+      }
+      return request.bpf_register_result_is_dereferenced(
+          caller_body + callee_body, selected, sites,
+          caller_value, 0, 2)
+
+    self.assertTrue(classified(caller))
+    wrong_slot = bytearray(caller)
+    wrong_slot[3 * 8:4 * 8] = instruction(
+        request.BPF_STX_DW, 1, 2, offset=0)
+    self.assertFalse(classified(bytes(wrong_slot)))
+    clobbered = b"".join((
+        caller[:4 * 8],
+        instruction(request.BPF_ST_MEM_DW, 1, offset=8),
+        caller[4 * 8:],
+    ))
+    self.assertFalse(classified(clobbered, call_index=5))
+    own_stack_load = b"".join((
+        instruction(request.BPF_LDX_DW, 7, 10, offset=-8),
+        instruction(request.BPF_LDX_W, 0, 7),
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertFalse(classified(caller, own_stack_load))
+
+    direct_caller = b"".join((
+        instruction(request.BPF_MOV64_REG, 2, 2),
+        instruction(request.BPF_MOV64_REG, 1, 2),
+        instruction(request.BPF_CALL, source=request.BPF_PSEUDO_CALL,
+                    immediate=1),
+        instruction(request.BPF_EXIT),
+    ))
+    direct_callee = b"".join((
+        instruction(request.BPF_STX_DW, 10, 1, offset=-8),
+        instruction(request.BPF_MOV64_IMM, 1),
+        instruction(request.BPF_LDX_DW, 6, 10, offset=-8),
+        instruction(request.BPF_LDX_W, 0, 6),
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertTrue(classified(
+        direct_caller, direct_callee, call_index=2))
+
   def test_scalar_offset_requires_must_pointer_operand(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
                     offset: int = 0, immediate: int = 0) -> bytes:
@@ -1396,11 +1479,101 @@ done:
                   "  call void @bad_component_memcpy("
                   "ptr %dst, ptr %source, i32 %short_copy, i1 false)")),
       ]
+      stack_copy_definitions = """
+define i64 @exact_stack_copy(ptr align 16 %source) {
+entry:
+  %local = alloca %struct.local_fill, align 16
+  %slice = getelementptr inbounds %struct.local_fill, ptr %local, i64 0, i32 1
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 16 %slice, ptr align 16 %source, i64 24, i1 false)
+  %result = load i64, ptr %slice, align 16
+  ret i64 %result
+}
+
+define i64 @exact_full_stack_copy(ptr align 8 %source) {
+entry:
+  %local = alloca [3 x i64], align 8
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %local, ptr align 8 %source, i64 24, i1 false)
+  %result = load i64, ptr %local, align 8
+  ret i64 %result
+}
+
+define void @reject_dynamic_stack_copy(ptr align 8 %source, i64 %length) {
+entry:
+  %local = alloca [3 x i64], align 8
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %local, ptr align 8 %source, i64 %length, i1 false)
+  ret void
+}
+
+define void @reject_ambiguous_stack_copy(
+    ptr align 8 %source, i1 %choose) {
+entry:
+  %left = alloca [3 x i64], align 8
+  %right = alloca [3 x i64], align 8
+  %destination = select i1 %choose, ptr %left, ptr %right
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %destination, ptr align 8 %source, i64 24, i1 false)
+  ret void
+}
+
+define void @reject_out_of_bounds_stack_copy(ptr align 8 %source) {
+entry:
+  %local = alloca %struct.local_fill, align 8
+  %destination = getelementptr inbounds i8, ptr %local, i64 48
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %destination, ptr align 8 %source, i64 16, i1 false)
+  ret void
+}
+
+define void @reject_volatile_stack_copy(ptr align 8 %source) {
+entry:
+  %local = alloca [3 x i64], align 8
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %local, ptr align 8 %source, i64 24, i1 true)
+  ret void
+}
+
+define void @reject_misaligned_destination_stack_copy(ptr align 8 %source) {
+entry:
+  %local = alloca %struct.local_fill, align 8
+  %destination = getelementptr inbounds i8, ptr %local, i64 33
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 1 %destination, ptr align 8 %source, i64 16, i1 false)
+  ret void
+}
+
+define void @reject_misaligned_source_stack_copy(ptr align 4 %source) {
+entry:
+  %local = alloca [3 x i64], align 8
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %local, ptr align 4 %source, i64 24, i1 false)
+  ret void
+}
+
+define void @reject_non_multiple_stack_copy(ptr align 8 %source) {
+entry:
+  %local = alloca [3 x i64], align 8
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %local, ptr align 8 %source, i64 15, i1 false)
+  ret void
+}
+
+define void @reject_zero_stack_copy(ptr align 8 %source) {
+entry:
+  %local = alloca [3 x i64], align 8
+  call void @__ebpfos_component_llvm_memcpy_p0_p0_i64(
+      ptr align 8 %local, ptr align 8 %source, i64 0, i1 false)
+  ret void
+}
+"""
       attribute_start = re.search(r"(?m)^attributes #", source_ir)
       self.assertIsNotNone(attribute_start)
       source_ir = (source_ir[:attribute_start.start()] +
                    bounded_declarations +
                    "".join(bounded_definitions) + "\n" +
+                   stack_copy_definitions + "\n" +
                    source_ir[attribute_start.start():])
       source.write_text(source_ir)
       malformed_ir, malformed_declarations = re.subn(
@@ -1470,7 +1643,7 @@ done:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v27")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v28")
       self.assertEqual(len(payload["bounded_scalar_address_offsets"]), 1)
       scalar_offset = payload["bounded_scalar_address_offsets"][0]
       self.assertEqual(scalar_offset["caller_function"],
@@ -1699,6 +1872,88 @@ done:
         self.assertIsNotNone(rejected_ir)
         self.assertIn(
             "call void @__ebpfos_component_llvm_memset_p0_i64",
+            rejected_ir.group(0))
+      self.assertEqual(len(payload["stack_local_copies"]), 2)
+      stack_copies = {
+          record["caller_function"]: record
+          for record in payload["stack_local_copies"]}
+      stack_copy = stack_copies["exact_stack_copy"]
+      self.assertEqual(
+          stack_copy["callee_function"],
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64")
+      self.assertEqual(stack_copy["call_instruction_ordinal"], 3)
+      self.assertEqual(stack_copy["alloca_object_span"], 56)
+      self.assertEqual(stack_copy["slice_offset"], 32)
+      self.assertEqual(stack_copy["slice_length"], 24)
+      self.assertEqual(stack_copy["destination_alignment"], 16)
+      self.assertEqual(stack_copy["source_alignment"], 16)
+      self.assertEqual(stack_copy["load_width_bytes"], 8)
+      self.assertEqual(stack_copy["store_width_bytes"], 8)
+      self.assertEqual(stack_copy["load_count"], 3)
+      self.assertEqual(stack_copy["store_count"], 3)
+      self.assertEqual(stack_copy["emitted_load_alignment"], 8)
+      self.assertEqual(stack_copy["emitted_store_alignment"], 8)
+      self.assertFalse(stack_copy["input_is_volatile"])
+      self.assertTrue(stack_copy["emitted_loads_volatile"])
+      self.assertTrue(stack_copy["emitted_stores_volatile"])
+      self.assertEqual(
+          stack_copy["identity"],
+          "llvm-exact-aligned-stack-local-copy:exact_stack_copy:3->"
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64:56:32:24:16:16:8:3:3")
+      self.assertEqual(
+          stack_copy["relation_kind"],
+          "bounded-stack-local-subobject-copy")
+      self.assertEqual(
+          stack_copy["transform"], "llvm-exact-stack-copy-load-stores")
+      self.assertEqual(
+          stack_copy["write_effect"],
+          "caller-stack-local-subobject-copy")
+      self.assertTrue(stack_copy["fail_closed_on_ambiguity"])
+      full_stack_copy = stack_copies["exact_full_stack_copy"]
+      self.assertEqual(full_stack_copy["call_instruction_ordinal"], 2)
+      self.assertEqual(full_stack_copy["alloca_object_span"], 24)
+      self.assertEqual(full_stack_copy["slice_offset"], 0)
+      self.assertEqual(full_stack_copy["slice_length"], 24)
+      self.assertEqual(full_stack_copy["destination_alignment"], 8)
+      self.assertEqual(full_stack_copy["source_alignment"], 8)
+      self.assertEqual(full_stack_copy["load_count"], 3)
+      self.assertEqual(full_stack_copy["store_count"], 3)
+      self.assertEqual(
+          full_stack_copy["identity"],
+          "llvm-exact-aligned-stack-local-copy:exact_full_stack_copy:2->"
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64:24:0:24:8:8:8:3:3")
+      for accepted_function in (
+          "exact_stack_copy", "exact_full_stack_copy"):
+        accepted_ir = re.search(
+            rf"define[^@]*@{accepted_function}\([^}}]+\}}", pre_inline_ir)
+        self.assertIsNotNone(accepted_ir)
+        self.assertNotIn(
+            "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64",
+            accepted_ir.group(0))
+        self.assertEqual(
+            accepted_ir.group(0).count("load volatile i64"), 3)
+        self.assertEqual(
+            accepted_ir.group(0).count("store volatile i64"), 3)
+        self.assertEqual(
+            len(re.findall(
+                r"load volatile i64, ptr [^\n]+, align 8",
+                accepted_ir.group(0))), 3)
+        self.assertEqual(
+            len(re.findall(
+                r"store volatile i64 [^\n]+, ptr [^\n]+, align 8",
+                accepted_ir.group(0))), 3)
+      for rejected_function in (
+          "reject_dynamic_stack_copy", "reject_ambiguous_stack_copy",
+          "reject_out_of_bounds_stack_copy",
+          "reject_volatile_stack_copy",
+          "reject_misaligned_destination_stack_copy",
+          "reject_misaligned_source_stack_copy",
+          "reject_non_multiple_stack_copy", "reject_zero_stack_copy"):
+        rejected_ir = re.search(
+            rf"define[^@]*@{rejected_function}\([^}}]+\}}", pre_inline_ir)
+        self.assertIsNotNone(rejected_ir)
+        self.assertIn(
+            "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64",
             rejected_ir.group(0))
       self.assertEqual(len(payload["arena_pointer_identities"]), 1)
       pointer_identity = payload["arena_pointer_identities"][0]

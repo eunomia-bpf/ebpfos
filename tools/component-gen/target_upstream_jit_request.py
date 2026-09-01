@@ -1242,16 +1242,32 @@ def bpf_register_result_is_dereferenced(
             successors.append((owner_id, index + 1, updated,
                                stack_aliases, tuple(stack_offsets)))
         elif opcode in (BPF_CALL, 0x8d):
-            if any(stack_offsets_value[register] is not None
-                   for register in range(1, 6)):
-                stack_aliases = 0
             arguments = aliases & 0x3e
             provider = direct_sites[current["id"]].get(start + offset)
+            exact_stack_arguments = {
+                register: stack_offsets_value[register]
+                for register in range(1, 6)
+                if (stack_offsets_value[register] is not None and
+                    stack_offsets_value[register] != stack_unknown)}
             if provider is not None and arguments:
                 callee_stack_offsets: list[int | None] = [None] * 11
                 callee_stack_offsets[10] = 0
                 successors.append((provider["id"], 0, arguments, 0,
                                    tuple(callee_stack_offsets)))
+            if (provider is not None and stack_aliases and
+                    exact_stack_arguments):
+                callee_stack_offsets: list[int | None] = [None] * 11
+                for register, stack_offset in exact_stack_arguments.items():
+                    callee_stack_offsets[register] = stack_offset
+                successors.append((provider["id"], 0, arguments,
+                                   stack_aliases,
+                                   tuple(callee_stack_offsets)))
+            # A called component may overwrite any caller-stack object that
+            # it receives.  Explore its exact argument view above, but do not
+            # retain caller-side slot facts after the call returns.
+            if any(stack_offsets_value[register] is not None
+                   for register in range(1, 6)):
+                stack_aliases = 0
             for register in range(6):
                 stack_offsets[register] = None
             successors.append((owner_id, index + 1, aliases & ~0x3f,
@@ -2090,9 +2106,10 @@ def load_pointer_provenance(
             "call_depth_reductions", "module",
             "mutable_propagations", "pointer_links", "progress_induction",
             "read_only_pointer_returns", "records",
-            "stack_local_fills", "stack_local_initializers"}:
+            "stack_local_copies", "stack_local_fills",
+            "stack_local_initializers"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v27":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v28":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -2330,6 +2347,84 @@ def load_pointer_provenance(
                 record["fail_closed_on_ambiguity"] is not True
                 for record in stack_local_fills)):
         fail("stack-local fill identity is invalid")
+    stack_local_copy_required = {
+        "alloca_object_span", "call_instruction_ordinal", "callee_function",
+        "caller_function", "destination_alignment",
+        "emitted_load_alignment", "emitted_loads_volatile",
+        "emitted_store_alignment", "emitted_stores_volatile",
+        "fail_closed_on_ambiguity", "identity", "input_is_volatile",
+        "load_count", "load_width_bytes", "relation_kind", "slice_length",
+        "slice_offset", "source_alignment", "store_count",
+        "store_width_bytes", "transform", "write_effect",
+    }
+    stack_local_copies = payload["stack_local_copies"]
+    if (not isinstance(stack_local_copies, list) or
+            not stack_local_copies or
+            any(not isinstance(record, dict) or
+                set(record) != stack_local_copy_required
+                for record in stack_local_copies)):
+        fail("stack-local copy schema changed")
+    stack_local_copy_keys = [
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"])
+        for record in stack_local_copies]
+    if (
+            stack_local_copy_keys != sorted(stack_local_copy_keys) or
+            len(set(stack_local_copy_keys)) != len(stack_local_copy_keys) or
+            len({record["identity"] for record in stack_local_copies}) !=
+            len(stack_local_copies) or
+            any(not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                record["callee_function"] !=
+                "__ebpfos_component_llvm_memcpy_p0_p0_i64" or
+                not isinstance(record["call_instruction_ordinal"], int) or
+                record["call_instruction_ordinal"] <= 0 or
+                not isinstance(record["alloca_object_span"], int) or
+                not 8 <= record["alloca_object_span"] <= 512 or
+                not isinstance(record["slice_offset"], int) or
+                record["slice_offset"] < 0 or
+                not isinstance(record["slice_length"], int) or
+                record["slice_length"] <= 0 or
+                record["slice_offset"] + record["slice_length"] >
+                record["alloca_object_span"] or
+                not isinstance(record["destination_alignment"], int) or
+                record["destination_alignment"] < 8 or
+                record["destination_alignment"] &
+                (record["destination_alignment"] - 1) != 0 or
+                not isinstance(record["source_alignment"], int) or
+                record["source_alignment"] < 8 or
+                record["source_alignment"] &
+                (record["source_alignment"] - 1) != 0 or
+                record["load_width_bytes"] != 8 or
+                record["store_width_bytes"] != 8 or
+                record["emitted_load_alignment"] != 8 or
+                record["emitted_store_alignment"] != 8 or
+                record["slice_length"] % 8 != 0 or
+                record["load_count"] != record["slice_length"] // 8 or
+                record["store_count"] != record["slice_length"] // 8 or
+                record["input_is_volatile"] is not False or
+                record["emitted_loads_volatile"] is not True or
+                record["emitted_stores_volatile"] is not True or
+                record["identity"] !=
+                f"llvm-exact-aligned-stack-local-copy:"
+                f"{record['caller_function']}:"
+                f"{record['call_instruction_ordinal']}->"
+                f"{record['callee_function']}:"
+                f"{record['alloca_object_span']}:"
+                f"{record['slice_offset']}:"
+                f"{record['slice_length']}:"
+                f"{record['destination_alignment']}:"
+                f"{record['source_alignment']}:8:"
+                f"{record['load_count']}:{record['store_count']}" or
+                record["relation_kind"] !=
+                "bounded-stack-local-subobject-copy" or
+                record["transform"] !=
+                "llvm-exact-stack-copy-load-stores" or
+                record["write_effect"] !=
+                "caller-stack-local-subobject-copy" or
+                record["fail_closed_on_ambiguity"] is not True
+                for record in stack_local_copies)):
+        fail("stack-local copy identity is invalid")
     arena_identity_required = {
         "arena_root_symbol", "call_instruction_ordinal", "callee_function",
         "caller_function",
