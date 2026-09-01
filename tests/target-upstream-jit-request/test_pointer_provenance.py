@@ -214,6 +214,174 @@ class PointerProvenanceTest(unittest.TestCase):
     self.assertIsNone(request.verified_koperation_result_retry_latch(
         body, 2, base, {}))
 
+  def test_verified_koperation_sret_retry_latch_is_exact(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    descriptor = "sha256:test-descriptor"
+    provider = "sha256:test-provider"
+    binding = {
+        "binding_kind": "generated-compiler-call-relocation",
+        "provider_kind": "verified-koperation-leaf",
+        "provider_id": provider,
+        "descriptor_identities": [descriptor],
+        "relocation_id": "sha256:test-relocation",
+        "portal_identity": "sha256:test-portal",
+        "native_fallback": 0,
+    }
+    semantics = {
+        provider: {
+            "descriptor_identity": descriptor,
+            "abi": "direct",
+            "qualifiers": "sideeffect",
+            "signature": "sret:{ i8, i32 }(ptr,i32,ptr,i32)",
+        },
+    }
+    result = (binding, "sret:{ i8, i32 }", 255, descriptor)
+    self.assertEqual(
+        request.verified_koperation_sret_retry_result(binding, semantics),
+        result[1:])
+
+    base = 100
+    body = b"".join((
+        instruction(request.BPF_MOV64_REG, 1, 10),
+        instruction(request.BPF_ADD64_IMM, 1, immediate=-8),
+        instruction(request.BPF_MOV64_REG, 2, 8),
+        instruction(request.BPF_MOV64_REG, 4, 8),
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_LDX_B, 1, 10, -8),
+        instruction(request.BPF_JNE_IMM, 1, offset=-7),
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertEqual(
+        request.verified_koperation_sret_result_retry_latch(
+            body, 6, base, {base + 4: result}),
+        (*result, 0, -8, 0))
+    self.assertIsNone(
+        request.verified_koperation_sret_result_retry_latch(
+            body, 6, base, {}))
+
+    malformed = (
+        (4, instruction(request.BPF_CALL, immediate=6)),
+        (5, instruction(request.BPF_LDX_W, 1, 10, -8)),
+        (5, instruction(request.BPF_LDX_B, 1, 9, -8)),
+        (5, instruction(request.BPF_LDX_B, 1, 10, -16)),
+        (6, instruction(request.BPF_JNE_IMM, 2, offset=-7)),
+        (6, instruction(request.BPF_JNE_IMM, 1, offset=1)),
+    )
+    for index, replacement in malformed:
+      candidate = bytearray(body)
+      candidate[index * 8:(index + 1) * 8] = replacement
+      self.assertIsNone(
+          request.verified_koperation_sret_result_retry_latch(
+              bytes(candidate), 6, base, {base + 4: result}))
+
+    for frame_offset in (-4, -10):
+      candidate = bytearray(body)
+      candidate[8:16] = instruction(
+          request.BPF_ADD64_IMM, 1, immediate=frame_offset)
+      candidate[5 * 8:6 * 8] = instruction(
+          request.BPF_LDX_B, 1, 10, frame_offset)
+      self.assertIsNone(
+          request.verified_koperation_sret_result_retry_latch(
+              bytes(candidate), 6, base, {base + 4: result}))
+
+    call_clobbered = bytearray(body)
+    call_clobbered[3 * 8:4 * 8] = instruction(
+        request.BPF_CALL, immediate=request.BPF_FUNC_KTIME_GET_NS)
+    self.assertIsNone(
+        request.verified_koperation_sret_result_retry_latch(
+            bytes(call_clobbered), 6, base, {base + 4: result}))
+
+    bypassed_setup = b"".join((
+        instruction(request.BPF_JEQ_IMM, offset=2),
+        instruction(request.BPF_MOV64_REG, 1, 10),
+        instruction(request.BPF_ADD64_IMM, 1, immediate=-8),
+        instruction(request.BPF_MOV64_REG, 2, 8),
+        instruction(request.BPF_MOV64_REG, 4, 8),
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_LDX_B, 1, 10, -8),
+        instruction(request.BPF_JNE_IMM, 1, offset=-8),
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertIsNone(
+        request.verified_koperation_sret_result_retry_latch(
+            bypassed_setup, 7, base, {base + 5: result}))
+
+    for update in (
+        {"signature": "i8(ptr,i32,ptr,i32)"},
+        {"signature": "sret:{ i8 }(ptr,i32,ptr,i32)"},
+        {"signature": "sret:{ i8, ptr }(ptr,i32,ptr,i32)"},
+        {"signature": "sret:{ i32, i8 }(ptr,i32,ptr,i32)"},
+        {"signature": "sret:{ i8, float }(ptr,i32,ptr,i32)"},
+        {"abi": "sret"},
+        {"qualifiers": "readnone"},
+        {"descriptor_identity": "sha256:different"},
+    ):
+      rejected_semantics = {provider: dict(semantics[provider])}
+      rejected_semantics[provider].update(update)
+      self.assertIsNone(request.verified_koperation_sret_retry_result(
+          binding, rejected_semantics))
+
+  def test_mutable_retry_countdown_is_exact_and_dominated(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    tail = (
+        instruction(request.BPF_MOV64_REG, 1, 9),
+        instruction(request.BPF_ADD64_IMM, 1, immediate=-1),
+        instruction(request.BPF_LSH64_IMM, 9, immediate=32),
+        instruction(request.BPF_MOV64_REG, 2, 9),
+        instruction(request.BPF_RSH64_IMM, 2, immediate=32),
+        instruction(request.BPF_JNE_IMM, 2, offset=1),
+        instruction(request.BPF_MOV64_IMM, 1),
+        instruction(request.BPF_MOV64_REG, 9, 1),
+        instruction(request.BPF_JNE_IMM, 2, offset=-10),
+    )
+    body = b"".join((
+        instruction(request.BPF_MOV64_IMM, 9, immediate=59),
+        instruction(request.BPF_MOV64_REG, 0, 0),
+        *tail,
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertEqual(request.bpf_mutable_retry_countdown(body, 10, 59),
+                     (9, 0, 1))
+    self.assertIsNone(request.bpf_mutable_retry_countdown(body, 10, 58))
+
+    clobbered = bytearray(body)
+    clobbered[8:16] = instruction(
+        request.BPF_MOV64_IMM, 9, immediate=1)
+    self.assertIsNone(request.bpf_mutable_retry_countdown(
+        bytes(clobbered), 10, 59))
+
+    observed = bytearray(body)
+    observed[8:16] = instruction(request.BPF_MOV64_REG, 0, 9)
+    self.assertIsNone(request.bpf_mutable_retry_countdown(
+        bytes(observed), 10, 59))
+
+    malformed_tail = bytearray(body)
+    malformed_tail[9 * 8:10 * 8] = instruction(
+        request.BPF_MOV64_REG, 8, 1)
+    self.assertIsNone(request.bpf_mutable_retry_countdown(
+        bytes(malformed_tail), 10, 59))
+
+    bypassed_initialization = b"".join((
+        instruction(request.BPF_JEQ_IMM, offset=1),
+        instruction(request.BPF_MOV64_IMM, 9, immediate=59),
+        instruction(request.BPF_MOV64_REG, 0, 0),
+        *tail[:-1],
+        instruction(request.BPF_JNE_IMM, 2, offset=-10),
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertIsNone(request.bpf_mutable_retry_countdown(
+        bypassed_initialization, 11, 59))
+
   def test_pointer_use_tracks_exact_stack_spill_and_clobber(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
                     offset: int = 0, immediate: int = 0) -> bytes:

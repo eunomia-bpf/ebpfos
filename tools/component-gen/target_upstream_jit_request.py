@@ -29,6 +29,7 @@ BPF_EXIT = 0x95
 BPF_ADD64_IMM = 0x07
 BPF_ADD64_REG = 0x0f
 BPF_LDX_W = 0x61
+BPF_LDX_B = 0x71
 BPF_LDX_DW = 0x79
 BPF_LSH64_IMM = 0x67
 BPF_RSH64_IMM = 0x77
@@ -237,6 +238,40 @@ def verified_koperation_retry_result(
     return result, 0xff, identities[0]
 
 
+def verified_koperation_sret_retry_result(
+        binding: Mapping[str, Any],
+        provider_semantics: Mapping[str, Mapping[str, Any]]) \
+        -> tuple[str, int, str] | None:
+    """Authenticate an aggregate KOperation whose first result is i8 status."""
+    provider_id = binding.get("provider_id")
+    if (binding.get("binding_kind") !=
+            "generated-compiler-call-relocation" or
+            binding.get("provider_kind") != "verified-koperation-leaf" or
+            binding.get("native_fallback") != 0 or
+            not isinstance(binding.get("relocation_id"), str) or
+            not binding.get("relocation_id") or
+            not isinstance(binding.get("portal_identity"), str) or
+            not binding.get("portal_identity") or
+            not isinstance(provider_id, str) or not provider_id):
+        return None
+    semantics = provider_semantics.get(provider_id)
+    identities = binding.get("descriptor_identities", [])
+    if (not isinstance(semantics, Mapping) or
+            not isinstance(identities, list) or len(identities) != 1 or
+            not isinstance(identities[0], str) or not identities[0] or
+            semantics.get("descriptor_identity") != identities[0] or
+            semantics.get("abi") != "direct" or
+            semantics.get("qualifiers") != "sideeffect"):
+        return None
+    signature = semantics.get("signature")
+    if (not isinstance(signature, str) or
+            re.fullmatch(
+                r"sret:\{\s*i8\s*,\s*i32\s*\}\([^()\r\n]*\)",
+                signature) is None):
+        return None
+    return signature.split("(", 1)[0], 0xff, identities[0]
+
+
 def verified_koperation_result_retry_latch(
         body: bytes, backedge: int, instruction_base: int,
         scalar_retry_calls: Mapping[
@@ -256,6 +291,180 @@ def verified_koperation_result_retry_latch(
             not 0 <= backedge + 1 + branch[2] < backedge):
         return None
     return binding
+
+
+def verified_koperation_sret_result_retry_latch(
+        body: bytes, backedge: int, instruction_base: int,
+        sret_retry_calls: Mapping[
+            int, tuple[Mapping[str, Any], str, int, str]]) \
+        -> tuple[Mapping[str, Any], str, int, str, int, int, int] | None:
+    """Recognize call, exact frame status load, and retry backedge."""
+    if len(body) & 7 or not 4 <= backedge < len(body) // 8:
+        return None
+    call_index = backedge - 2
+    call = struct.unpack_from("<BBhi", body, call_index * 8)
+    load = struct.unpack_from("<BBhi", body, (backedge - 1) * 8)
+    branch = struct.unpack_from("<BBhi", body, backedge * 8)
+    binding = sret_retry_calls.get(instruction_base + call_index)
+    condition = load[1] & 15
+    frame_offset = load[2]
+    loop_start = backedge + 1 + branch[2]
+    if (binding is None or
+            call != (BPF_CALL, 0, 0, BPF_FUNC_KTIME_GET_NS) or
+            load[0] != BPF_LDX_B or load[1] >> 4 != 10 or
+            condition > 9 or not -512 <= frame_offset <= -8 or
+            frame_offset & 3 or load[3] or
+            branch != (BPF_JNE_IMM, condition, branch[2], 0) or
+            branch[2] >= 0 or not 0 <= loop_start < call_index or
+            loop_start > 0 and
+            body[(loop_start - 1) * 8] == BPF_LDDW):
+        return None
+
+    frame_pointer = None
+    for index in range(call_index - 1, loop_start - 1, -1):
+        instruction = struct.unpack_from("<BBhi", body, index * 8)
+        instruction_class = instruction[0] & 0x07
+        writes_argument = (
+            instruction[0] == BPF_LDDW and instruction[1] & 15 == 1 or
+            instruction[0] == BPF_CALL or
+            instruction_class in (0, 1, 4, 7) and
+            instruction[1] & 15 == 1 or
+            instruction_class == 3 and instruction[0] & 0xe0 == 0xc0 and
+            instruction[1] >> 4 == 1)
+        if not writes_argument:
+            continue
+        previous = (struct.unpack_from("<BBhi", body, (index - 1) * 8)
+                    if index > loop_start else None)
+        if (instruction == (BPF_ADD64_IMM, 1, 0, frame_offset) and
+                previous == (BPF_MOV64_REG, 1 | 10 << 4, 0, 0) and
+                instruction_dominates_in_body(
+                    body, index - 1, call_index) and
+                instruction_dominates_in_body(body, index, call_index)):
+            frame_pointer = index - 1
+        break
+    if frame_pointer is None:
+        return None
+    return (*binding, frame_pointer, frame_offset, loop_start)
+
+
+def instruction_dominates_in_body(body: bytes, first: int,
+                                  second: int) -> bool:
+    count = len(body) // 8
+    pending = [0]
+    seen = set()
+    while pending:
+        index = pending.pop()
+        if index == second:
+            return False
+        if index in seen or index == first or index == count:
+            continue
+        seen.add(index)
+        if not 0 <= index < count:
+            fail("canonical BPF dominance edge escapes its component")
+        opcode = body[index * 8]
+        if opcode == BPF_EXIT:
+            continue
+        if opcode == BPF_LDDW:
+            pending.append(index + 2)
+        elif opcode & 0x07 in (5, 6):
+            branch = index + 1 + struct.unpack_from(
+                "<h", body, index * 8 + 2)[0]
+            pending.append(branch)
+            if opcode & 0xf0:
+                pending.append(index + 1)
+        else:
+            pending.append(index + 1)
+    return True
+
+
+def bpf_mutable_retry_countdown(
+        body: bytes, backedge: int,
+        maximum_retries: int) -> tuple[int, int, int] | None:
+    """Recognize the BPF lowering of the LLVM mutable-retry budget latch.
+
+    Return the counter register, initialization instruction, and loop start.
+    The exact select-lowered countdown is identity-bound at publication before
+    the original retry budget is restored.
+    """
+    if (len(body) & 7 or not isinstance(maximum_retries, int) or
+            isinstance(maximum_retries, bool) or maximum_retries <= 0 or
+            not 8 <= backedge < len(body) // 8):
+        return None
+    tail = [struct.unpack_from("<BBhi", body, index * 8)
+            for index in range(backedge - 8, backedge + 1)]
+    branch = tail[8]
+    if (branch[0] != BPF_JNE_IMM or branch[2] >= 0 or branch[3] != 0):
+        return None
+    condition = branch[1] & 15
+    counter = tail[2][1] & 15
+    temporary = tail[0][1] & 15
+    loop_start = backedge + 1 + branch[2]
+    if (not 0 <= loop_start <= backedge - 8 or
+            not 6 <= counter <= 9 or
+            len({condition, counter, temporary}) != 3 or
+            tail != [
+                (BPF_MOV64_REG, temporary | counter << 4, 0, 0),
+                (BPF_ADD64_IMM, temporary, 0, -1),
+                (BPF_LSH64_IMM, counter, 0, 32),
+                (BPF_MOV64_REG, condition | counter << 4, 0, 0),
+                (BPF_RSH64_IMM, condition, 0, 32),
+                (BPF_JNE_IMM, condition, 1, 0),
+                (BPF_MOV64_IMM, temporary, 0, 0),
+                (BPF_MOV64_REG, counter | temporary << 4, 0, 0),
+                (BPF_JNE_IMM, condition, branch[2], 0),
+            ]):
+        return None
+
+    def writes_register(instruction: tuple[int, int, int, int],
+                        register: int) -> bool:
+        instruction_class = instruction[0] & 0x07
+        return bool(
+            instruction[0] == BPF_LDDW and instruction[1] & 15 == register or
+            instruction_class in (0, 1, 4, 7) and
+            instruction[1] & 15 == register or
+            instruction_class == 3 and instruction[0] & 0xe0 == 0xc0 and
+            instruction[1] >> 4 == register)
+
+    def mentions_register(instruction: tuple[int, int, int, int],
+                          register: int) -> bool:
+        opcode, registers, _offset, _immediate = instruction
+        instruction_class = opcode & 0x07
+        destination = registers & 15
+        source = registers >> 4
+        if opcode in (BPF_CALL, BPF_EXIT, BPF_JA):
+            return False
+        if destination == register:
+            return True
+        return bool(
+            instruction_class in (1, 3) and source == register or
+            instruction_class in (4, 7) and opcode & 0x08 and
+            source == register or
+            instruction_class in (5, 6) and opcode & 0x08 and
+            source == register)
+
+    initialization = None
+    for index in range(loop_start - 1, -1, -1):
+        current = struct.unpack_from("<BBhi", body, index * 8)
+        if not writes_register(current, counter):
+            continue
+        if current == (BPF_MOV64_IMM, counter, 0, maximum_retries):
+            initialization = index
+        break
+    counter_mentioned = False
+    index = initialization + 1 if initialization is not None else 0
+    while initialization is not None and index < backedge - 8:
+        current = struct.unpack_from("<BBhi", body, index * 8)
+        if mentions_register(current, counter):
+            counter_mentioned = True
+            break
+        index += 2 if current[0] == BPF_LDDW else 1
+    if (initialization is None or counter_mentioned or
+            not instruction_dominates_in_body(
+                body, initialization, loop_start) or
+            not instruction_dominates_in_body(
+                body, initialization, backedge)):
+        return None
+    return counter, initialization, loop_start
 
 
 def bpf_must_pointer_registers_before(
@@ -2446,35 +2655,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                      f"symbol={relocation.get('symbol')} "
                      f"provider={relocation.get('provider_id')} "
                      f"provenance={relocation.get('provenance')}")
-    def instruction_dominates_in_body(body: bytes, first: int,
-                                      second: int) -> bool:
-        count = len(body) // 8
-        pending = [0]
-        seen = set()
-        while pending:
-            index = pending.pop()
-            if index == second:
-                return False
-            if index in seen or index == first or index == count:
-                continue
-            seen.add(index)
-            if not 0 <= index < count:
-                fail("canonical BPF dominance edge escapes its component")
-            opcode = body[index * 8]
-            if opcode == BPF_EXIT:
-                continue
-            if opcode == BPF_LDDW:
-                pending.append(index + 2)
-            elif opcode & 0x07 in (5, 6):
-                branch = index + 1 + struct.unpack_from(
-                    "<h", body, index * 8 + 2)[0]
-                pending.append(branch)
-                if opcode & 0xf0:
-                    pending.append(index + 1)
-            else:
-                pending.append(index + 1)
-        return True
-
     def register_survives_in_body(body: bytes, first: int, second: int,
                                   register: int) -> bool:
         for index in range(first + 1, second):
@@ -2713,6 +2893,78 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                                                    index * 8 + 8]),
             })
 
+    mutable_retry_specializations = []
+    mutable_retry_backedges: set[int] = set()
+    mutable_retry_relations = [
+        record for record in pointer_provenance.get(
+            "mutable_propagations", [])
+        if record.get("relation_kind") ==
+        "source-mutable-object-propagation"]
+    for relation in mutable_retry_relations:
+        owners = [owner for owner in selected
+                  if relation["function"] in owner.get("aliases", [])]
+        if not owners:
+            continue
+        if len(owners) != 1:
+            fail("authenticated mutable retry component is not unique")
+        matches = []
+        for owner in owners:
+            output_start = body_offsets[owner["id"]]
+            body = bytes(program[output_start:
+                                 output_start + owner["bytes"]])
+            for backedge in range(8, len(body) // 8):
+                countdown = bpf_mutable_retry_countdown(
+                    body, backedge, relation["maximum_loop_retries"])
+                if countdown is not None:
+                    matches.append((owner, body, backedge, *countdown))
+        if len(matches) != 1:
+            fail("authenticated mutable retry countdown is not unique")
+        owner, body, backedge, counter, initialization, loop_start = matches[0]
+        output_start = body_offsets[owner["id"]]
+        initialization_place = output_start + initialization * 8
+        tail_place = output_start + (backedge - 8) * 8
+        original_initialization = bytes(
+            program[initialization_place:initialization_place + 8])
+        original_tail = bytes(program[tail_place:tail_place + 9 * 8])
+        specialized_initialization = struct.pack(
+            "<BBhi", BPF_MOV64_IMM, counter, 0, 0)
+        program[initialization_place:initialization_place + 8] = \
+            specialized_initialization
+        global_backedge = output_start // 8 + backedge
+        if global_backedge in mutable_retry_backedges:
+            fail("authenticated mutable retry backedge is duplicated")
+        mutable_retry_backedges.add(global_backedge)
+        original = original_initialization + original_tail
+        specialized = specialized_initialization + original_tail
+        mutable_retry_specializations.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-source-mutable-retry-countdown-v1",
+                relation["identity"], owner["id"], backedge,
+                original, specialized),
+            "source_relation_identity": relation["identity"],
+            "source_function": relation["function"],
+            "component_identity": owner["id"],
+            "instruction": tail_place // 8,
+            "loop_start_instruction": output_start // 8 + loop_start,
+            "backedge_instruction": global_backedge,
+            "counter_initialization_instruction":
+                initialization_place // 8,
+            "counter_register": counter,
+            "authenticated_maximum_loop_retries":
+                relation["maximum_loop_retries"],
+            "verifier_retry_iterations": 0,
+            "verifier_body_executions": 1,
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_specialized_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "verifier_projection":
+                "single-pass-authenticated-mutable-retry-countdown",
+            "publication_requires_identity_bound_native_retry_restoration":
+                True,
+            "native_fallback": 0,
+        })
+
     retry_loop_specializations = []
     for owner in selected:
         output_start = body_offsets[owner["id"]]
@@ -2821,14 +3073,23 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     scalar_retry_calls: dict[
         int, tuple[Mapping[str, Any], str, int, str]] = {}
+    sret_retry_calls: dict[
+        int, tuple[Mapping[str, Any], str, int, str]] = {}
     for binding in calls:
         result = verified_koperation_retry_result(binding, provider_semantics)
-        if result is None:
-            continue
         instruction = binding.get("instruction")
-        if not isinstance(instruction, int) or instruction in scalar_retry_calls:
-            fail("verified KOperation retry result binding is ambiguous")
-        scalar_retry_calls[instruction] = (binding, *result)
+        if result is not None:
+            if (not isinstance(instruction, int) or
+                    instruction in scalar_retry_calls):
+                fail("verified KOperation retry result binding is ambiguous")
+            scalar_retry_calls[instruction] = (binding, *result)
+        result = verified_koperation_sret_retry_result(
+            binding, provider_semantics)
+        if result is not None:
+            if (not isinstance(instruction, int) or
+                    instruction in sret_retry_calls):
+                fail("verified KOperation sret retry binding is ambiguous")
+            sret_retry_calls[instruction] = (binding, *result)
 
     conditional_retry_specializations = []
     def cfg_reachable_without_conditional_backedges(
@@ -2880,6 +3141,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     opcode in (BPF_CALL, BPF_EXIT, BPF_JA) or
                     offset >= 0):
                 continue
+            if output_start // 8 + backedge in mutable_retry_backedges:
+                continue
             register_condition = bool(opcode & 0x08)
             if (register_condition and
                     (opcode != BPF_JGE_REG or registers >> 4 != 0)):
@@ -2894,8 +3157,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             interleaved_state_reload = False
             call_result_retry = verified_koperation_result_retry_latch(
                 body, backedge, output_start // 8, scalar_retry_calls)
+            sret_result_retry = verified_koperation_sret_result_retry_latch(
+                body, backedge, output_start // 8, sret_retry_calls)
             if call_result_retry is not None:
                 state_reload = backedge - 2
+            elif sret_result_retry is not None:
+                state_reload = backedge - 1
             elif (previous[0] in (BPF_LDX_W, BPF_LDX_DW) and
                     previous[1] & 15 == condition):
                 state_reload = backedge - 1
@@ -2995,17 +3262,19 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             if interleaved_state_reload and companion is not None:
                 continue
-            if call_result_retry is not None and companion is not None:
+            if ((call_result_retry is not None or
+                 sret_result_retry is not None) and companion is not None):
                 continue
             candidates.append((backedge, condition, companion, offset,
                                state_reload, copied_state_reload,
                                register_condition, normalized_state_reload,
-                               interleaved_state_reload, call_result_retry))
+                               interleaved_state_reload, call_result_retry,
+                               sret_result_retry))
         accepted: set[int] = set()
         for (backedge, condition, companion, inner_offset, state_reload,
              copied_state_reload, register_condition,
              normalized_state_reload, interleaved_state_reload,
-             call_result_retry) in candidates:
+             call_result_retry, sret_result_retry) in candidates:
             if companion is not None and not copied_state_reload:
                 frame_counter = (state_reload == backedge - 1 and
                                  body[state_reload * 8 + 1] >> 4 == 10)
@@ -3114,6 +3383,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 BPF_MOV64_REG, condition | condition << 4,
                 0, 0, 0, 0, 0, 0])
             program[place:place + size] = specialized
+            retry_sequence_metadata = {}
             if call_result_retry is not None:
                 binding, result_abi, result_mask, descriptor_identity = \
                     call_result_retry
@@ -3129,6 +3399,62 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     binding["provider_id"], descriptor_identity,
                     result_abi, result_mask, original_sequence,
                     specialized_sequence)
+                retry_sequence_metadata = {
+                    "condition_call_instruction":
+                        output_start // 8 + state_reload,
+                    "condition_mask_instruction":
+                        output_start // 8 + backedge - 1,
+                    "condition_portal_identity": binding["portal_identity"],
+                    "condition_provider_id": binding["provider_id"],
+                    "condition_relocation_id": binding["relocation_id"],
+                    "condition_descriptor_identity": descriptor_identity,
+                    "condition_result_abi": result_abi,
+                    "condition_result_mask": result_mask,
+                    "verifier_condition_sequence_before_sha256":
+                        source_component.sha256_bytes(original_sequence),
+                    "verifier_condition_sequence_after_sha256":
+                        source_component.sha256_bytes(specialized_sequence),
+                }
+            elif sret_result_retry is not None:
+                (binding, result_abi, result_mask, descriptor_identity,
+                 frame_pointer, frame_offset, loop_start) = sret_result_retry
+                sequence_start = output_start + loop_start * 8
+                original_sequence = bytes(
+                    body[loop_start * 8:(backedge + 1) * 8])
+                specialized_sequence = bytes(
+                    program[sequence_start:place + size])
+                identity = source_component.stable_id(
+                    "upstream-verifier-koperation-sret-result-retry-loop-v1",
+                    owner["id"], backedge, loop_start,
+                    frame_pointer, frame_offset,
+                    binding["relocation_id"], binding["portal_identity"],
+                    binding["provider_id"], descriptor_identity,
+                    result_abi, result_mask, original_sequence,
+                    specialized_sequence)
+                retry_sequence_metadata = {
+                    "condition_call_instruction":
+                        output_start // 8 + backedge - 2,
+                    "condition_result_load_instruction":
+                        output_start // 8 + backedge - 1,
+                    "condition_retry_target_instruction":
+                        output_start // 8 + loop_start,
+                    "condition_frame_pointer_instruction":
+                        output_start // 8 + frame_pointer,
+                    "condition_frame_base_offset": frame_offset,
+                    "condition_frame_bytes": 8,
+                    "condition_result_field_offset": 0,
+                    "condition_result_field_bytes": 1,
+                    "condition_portal_identity": binding["portal_identity"],
+                    "condition_provider_id": binding["provider_id"],
+                    "condition_relocation_id": binding["relocation_id"],
+                    "condition_descriptor_identity": descriptor_identity,
+                    "condition_result_abi": result_abi,
+                    "condition_result_mask": result_mask,
+                    "verifier_condition_sequence_before_sha256":
+                        source_component.sha256_bytes(original_sequence),
+                    "verifier_condition_sequence_after_sha256":
+                        source_component.sha256_bytes(specialized_sequence),
+                }
             else:
                 identity = source_component.stable_id(
                     "upstream-verifier-conditional-retry-loop-v1",
@@ -3146,22 +3472,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 **({"condition_source_register":
                     body[backedge * 8 + 1] >> 4}
                    if register_condition else {}),
-                **({
-                    "condition_call_instruction":
-                        output_start // 8 + state_reload,
-                    "condition_mask_instruction":
-                        output_start // 8 + backedge - 1,
-                    "condition_portal_identity": binding["portal_identity"],
-                    "condition_provider_id": binding["provider_id"],
-                    "condition_relocation_id": binding["relocation_id"],
-                    "condition_descriptor_identity": descriptor_identity,
-                    "condition_result_abi": result_abi,
-                    "condition_result_mask": result_mask,
-                    "verifier_condition_sequence_before_sha256":
-                        source_component.sha256_bytes(original_sequence),
-                    "verifier_condition_sequence_after_sha256":
-                        source_component.sha256_bytes(specialized_sequence),
-                } if call_result_retry is not None else {}),
+                **retry_sequence_metadata,
                 "original_canonical_bpf_sha256":
                     source_component.sha256_bytes(original),
                 "verifier_specialized_bpf_sha256":
@@ -3169,6 +3480,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "verifier_projection": (
                     "single-verified-koperation-result-retry"
                     if call_result_retry is not None else
+                    "single-verified-koperation-sret-status-retry"
+                    if sret_result_retry is not None else
                     "single-register-conditional-retry"
                     if register_condition else
                     "single-normalized-conditional-retry"
@@ -3183,7 +3496,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     nested_retry_specializations = []
     existing_retry_backedges = {
-        value["instruction"] + 1 for value in retry_loop_specializations}
+        value["instruction"] + 1 for value in retry_loop_specializations} | {
+        value["backedge_instruction"]
+        for value in mutable_retry_specializations}
     for owner in selected:
         paired = [value for value in conditional_retry_specializations
                   if value["component_identity"] == owner["id"] and
@@ -3764,6 +4079,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "percpu_koperation_specializations": percpu_specializations,
         "immutable_sentinel_loop_specializations":
             sentinel_loop_specializations,
+        "verifier_mutable_retry_specializations":
+            mutable_retry_specializations,
         "verifier_retry_loop_specializations": retry_loop_specializations,
         "verifier_conditional_retry_specializations":
             conditional_retry_specializations,
