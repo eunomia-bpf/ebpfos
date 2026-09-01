@@ -48,6 +48,41 @@ class PointerProvenanceTest(unittest.TestCase):
             rejected, rejected_entries, set()),
         request.UPSTREAM_MAX_CALL_FRAMES + 1)
 
+  def test_pointer_use_tracks_exact_stack_spill_and_clobber(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    prefix = [
+        instruction(request.BPF_MOV64_REG, 1, 1),
+        instruction(request.BPF_STX_DW, 10, 1, -16),
+        instruction(request.BPF_MOV64_IMM, 1),
+        instruction(request.BPF_CALL, immediate=request.BPF_FUNC_KTIME_GET_NS),
+    ]
+    suffix = [
+        instruction(request.BPF_LDX_DW, 2, 10, -16),
+        instruction(request.BPF_LDX_W, 3, 2, 88),
+        instruction(request.BPF_EXIT),
+    ]
+
+    def classified(body: bytes) -> bool:
+      owner = {
+          "arena_offset": 0,
+          "bytes": len(body),
+          "id": "test-component",
+      }
+      return request.bpf_register_result_is_dereferenced(
+          body, {owner["id"]: owner}, {owner["id"]: {}}, owner, 0, 1)
+
+    self.assertTrue(classified(b"".join([*prefix, *suffix])))
+    nonoverlapping_store = instruction(0x62, 10, offset=-24)
+    self.assertTrue(classified(
+        b"".join([*prefix, nonoverlapping_store, *suffix])))
+    overlapping_store = instruction(0x62, 10, offset=-12)
+    self.assertFalse(classified(
+        b"".join([*prefix, overlapping_store, *suffix])))
+
   def test_python_cannot_insert_pointer_progress_guards(self) -> None:
     self.assertFalse(hasattr(request, "apply_pointer_progress_guards"))
 

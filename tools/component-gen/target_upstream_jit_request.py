@@ -175,6 +175,161 @@ def maximum_verifier_call_frames(program: bytes,
     return max(depth(entry) for entry in entries)
 
 
+def bpf_register_result_is_dereferenced(
+        code: bytes, selected_by_id: Mapping[str, Mapping[str, Any]],
+        direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
+        owner: Mapping[str, Any], place: int, result_register: int) -> bool:
+    stack_slot_count = 64
+    stack_unknown = 1 << 30
+
+    def memory_width(opcode: int) -> int:
+        return {0x00: 4, 0x08: 2, 0x10: 1, 0x18: 8}[opcode & 0x18]
+
+    def overlapping_stack_slots(offset: int, width: int) -> int:
+        if offset < -512 or offset + width > 0:
+            return (1 << stack_slot_count) - 1
+        result = 0
+        for slot in range(stack_slot_count):
+            start = -8 * (slot + 1)
+            if max(start, offset) < min(start + 8, offset + width):
+                result |= 1 << slot
+        return result
+
+    def exact_stack_slot(offset: int) -> int | None:
+        if -512 <= offset <= -8 and offset & 7 == 0:
+            return -offset // 8 - 1
+        return None
+
+    initial = (place - owner["arena_offset"]) // 8 + 1
+    stack_offsets: list[int | None] = [None] * 11
+    stack_offsets[10] = 0
+    pending = [(owner["id"], initial, 1 << result_register, 0,
+                tuple(stack_offsets))]
+    seen = set()
+    while pending:
+        owner_id, index, aliases, stack_aliases, stack_offsets_value = \
+            pending.pop()
+        state = (owner_id, index, aliases, stack_aliases,
+                 stack_offsets_value)
+        if state in seen or not aliases and not stack_aliases:
+            continue
+        seen.add(state)
+        current = selected_by_id.get(owner_id)
+        if current is None:
+            fail("canonical BPF result use enters an unselected component")
+        start = current["arena_offset"]
+        body = code[start:start + current["bytes"]]
+        count = len(body) // 8
+        if index == count:
+            continue
+        if not 0 <= index < count:
+            fail("canonical BPF result use escapes its component")
+        offset = index * 8
+        opcode, registers, memory_offset, immediate = struct.unpack_from(
+            "<BBhi", body, offset)
+        destination = registers & 15
+        source = registers >> 4
+        instruction_class = opcode & 0x07
+        stack_offsets = list(stack_offsets_value)
+        successors: list[tuple[str, int, int, int,
+                               tuple[int | None, ...]]] = []
+        if instruction_class == 1:
+            if aliases & (1 << source):
+                return True
+            aliases &= ~(1 << destination)
+            stack_offsets[destination] = None
+            base = stack_offsets_value[source]
+            if (opcode == BPF_LDX_DW and base is not None and
+                    base != stack_unknown):
+                slot = exact_stack_slot(base + memory_offset)
+                if slot is not None and stack_aliases & (1 << slot):
+                    aliases |= 1 << destination
+            successors.append((owner_id, index + 1, aliases,
+                               stack_aliases, tuple(stack_offsets)))
+        elif instruction_class in (2, 3):
+            if aliases & (1 << destination):
+                return True
+            base = stack_offsets_value[destination]
+            if base is not None:
+                if base == stack_unknown:
+                    stack_aliases = 0
+                else:
+                    address = base + memory_offset
+                    stack_aliases &= ~overlapping_stack_slots(
+                        address, memory_width(opcode))
+                    if (instruction_class == 3 and
+                            opcode == BPF_STX_DW and
+                            aliases & (1 << source)):
+                        slot = exact_stack_slot(address)
+                        if slot is not None:
+                            stack_aliases |= 1 << slot
+            successors.append((owner_id, index + 1, aliases,
+                               stack_aliases, tuple(stack_offsets)))
+        elif opcode == BPF_LDDW:
+            aliases &= ~(1 << destination)
+            stack_offsets[destination] = None
+            successors.append((owner_id, index + 2, aliases,
+                               stack_aliases, tuple(stack_offsets)))
+        elif instruction_class in (4, 7):
+            updated = aliases & ~(1 << destination)
+            operation = opcode & 0xf0
+            register_source = bool(opcode & 0x08)
+            if operation == 0xb0:
+                if register_source and aliases & (1 << source):
+                    updated |= 1 << destination
+                stack_offsets[destination] = (
+                    stack_offsets_value[source]
+                    if instruction_class == 7 and register_source else None)
+            else:
+                if aliases & (1 << destination):
+                    updated |= 1 << destination
+                if instruction_class == 4:
+                    stack_offsets[destination] = None
+                elif (not register_source and operation in (0x00, 0x10) and
+                      stack_offsets_value[destination] is not None):
+                    base = stack_offsets_value[destination]
+                    if base != stack_unknown:
+                        adjusted = (
+                            base + immediate if operation == 0x00 else
+                            base - immediate)
+                        stack_offsets[destination] = (
+                            adjusted if -512 <= adjusted <= 0 else
+                            stack_unknown)
+                elif stack_offsets_value[destination] is not None:
+                    stack_offsets[destination] = stack_unknown
+            successors.append((owner_id, index + 1, updated,
+                               stack_aliases, tuple(stack_offsets)))
+        elif opcode in (BPF_CALL, 0x8d):
+            if any(stack_offsets_value[register] is not None
+                   for register in range(1, 6)):
+                stack_aliases = 0
+            arguments = aliases & 0x3e
+            provider = direct_sites[current["id"]].get(start + offset)
+            if provider is not None and arguments:
+                callee_stack_offsets: list[int | None] = [None] * 11
+                callee_stack_offsets[10] = 0
+                successors.append((provider["id"], 0, arguments, 0,
+                                   tuple(callee_stack_offsets)))
+            for register in range(6):
+                stack_offsets[register] = None
+            successors.append((owner_id, index + 1, aliases & ~0x3f,
+                               stack_aliases, tuple(stack_offsets)))
+        elif instruction_class in (5, 6):
+            if opcode != BPF_EXIT:
+                branch = index + 1 + memory_offset
+                successors.append((owner_id, branch, aliases,
+                                   stack_aliases, tuple(stack_offsets)))
+                if opcode & 0xf0:
+                    successors.append((owner_id, index + 1, aliases,
+                                       stack_aliases,
+                                       tuple(stack_offsets)))
+        else:
+            successors.append((owner_id, index + 1, aliases,
+                               stack_aliases, tuple(stack_offsets)))
+        pending.extend(successors)
+    return False
+
+
 def llvm_pointer_globals(paths: Sequence[pathlib.Path]) -> set[str]:
     pattern = re.compile(
         r'^@(?P<name>[A-Za-z$._][A-Za-z0-9$._-]*)\s*=.*\bglobal\s+ptr\b')
@@ -1214,69 +1369,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     def register_result_is_dereferenced(
             owner: Mapping[str, Any], place: int, result_register: int) -> bool:
-        initial = (place - owner["arena_offset"]) // 8 + 1
-        pending = [(owner["id"], initial, 1 << result_register)]
-        seen = set()
-        while pending:
-            owner_id, index, aliases = pending.pop()
-            state = (owner_id, index, aliases)
-            if state in seen or not aliases:
-                continue
-            seen.add(state)
-            current = selected_by_id.get(owner_id)
-            if current is None:
-                fail("canonical BPF result use enters an unselected component")
-            start = current["arena_offset"]
-            body = code[start:start + current["bytes"]]
-            count = len(body) // 8
-            if index == count:
-                continue
-            if not 0 <= index < count:
-                fail("canonical BPF result use escapes its component")
-            offset = index * 8
-            opcode = body[offset]
-            registers = body[offset + 1]
-            destination = registers & 15
-            source = registers >> 4
-            instruction_class = opcode & 0x07
-            successors: list[tuple[str, int, int]] = []
-            if instruction_class == 1:
-                if aliases & (1 << source):
-                    return True
-                successors.append((owner_id, index + 1,
-                                   aliases & ~(1 << destination)))
-            elif instruction_class in (2, 3):
-                if aliases & (1 << destination):
-                    return True
-                successors.append((owner_id, index + 1, aliases))
-            elif opcode == BPF_LDDW:
-                successors.append((owner_id, index + 2,
-                                   aliases & ~(1 << destination)))
-            elif instruction_class in (4, 7):
-                updated = aliases & ~(1 << destination)
-                if (opcode & 0xf0) == 0xb0:
-                    if opcode & 0x08 and aliases & (1 << source):
-                        updated |= 1 << destination
-                elif aliases & (1 << destination):
-                    updated |= 1 << destination
-                successors.append((owner_id, index + 1, updated))
-            elif opcode in (BPF_CALL, 0x8d):
-                arguments = aliases & 0x3e
-                provider = direct_sites[current["id"]].get(start + offset)
-                if provider is not None and arguments:
-                    successors.append((provider["id"], 0, arguments))
-                successors.append((owner_id, index + 1, aliases & ~0x3f))
-            elif instruction_class in (5, 6):
-                if opcode != BPF_EXIT:
-                    branch = index + 1 + struct.unpack_from(
-                        "<h", body, offset + 2)[0]
-                    successors.append((owner_id, branch, aliases))
-                    if opcode & 0xf0:
-                        successors.append((owner_id, index + 1, aliases))
-            else:
-                successors.append((owner_id, index + 1, aliases))
-            pending.extend(successors)
-        return False
+        return bpf_register_result_is_dereferenced(
+            code, selected_by_id, direct_sites, owner, place,
+            result_register)
     # Keep the verifier-visible call graph within upstream MAX_CALL_FRAMES.
     # Each component has at most one retained incoming edge; cycles, repeated
     # edges, and depth overflow become identity-bound native-link relocations.
