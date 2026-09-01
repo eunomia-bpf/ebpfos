@@ -258,10 +258,110 @@ def verified_koperation_result_retry_latch(
     return binding
 
 
+def bpf_must_pointer_registers_before(
+        code: bytes, owner: Mapping[str, Any],
+        pointer_result_call_places: set[int],
+        pointer_address_places: set[int] | None = None) -> dict[int, int]:
+    """Return authenticated pointer-result registers at each reachable place.
+
+    The lattice is deliberately a must property: joins retain a register only
+    when every reachable predecessor proves that it carries a pointer result.
+    This is type provenance, not scalar range inference, so unsupported writes
+    fail closed by killing the destination.
+    """
+    start = owner["arena_offset"]
+    size = owner["bytes"]
+    if (not isinstance(start, int) or not isinstance(size, int) or
+            start < 0 or size <= 0 or size & 7 or start + size > len(code)):
+        fail("canonical BPF pointer provenance extent is malformed")
+    body = code[start:start + size]
+    address_places = pointer_address_places or set()
+    count = len(body) // 8
+    instruction_starts: set[int] = set()
+    index = 0
+    while index < count:
+        instruction_starts.add(index)
+        if body[index * 8] == BPF_LDDW:
+            if index + 1 >= count:
+                fail("canonical BPF pointer provenance LDDW escapes component")
+            index += 2
+        else:
+            index += 1
+
+    before: dict[int, int] = {0: 0}
+    pending = collections.deque([0])
+
+    def merge(successor: int, pointers: int) -> None:
+        if successor == count:
+            return
+        if successor not in instruction_starts:
+            fail("canonical BPF pointer provenance targets a non-instruction")
+        previous = before.get(successor)
+        updated = pointers if previous is None else previous & pointers
+        if previous is None or updated != previous:
+            before[successor] = updated
+            pending.append(successor)
+
+    while pending:
+        index = pending.popleft()
+        pointers = before[index]
+        offset = index * 8
+        place = start + offset
+        opcode, registers, branch_offset, _ = struct.unpack_from(
+            "<BBhi", body, offset)
+        destination = registers & 15
+        source = registers >> 4
+        instruction_class = opcode & 0x07
+        next_index = index + 1
+
+        if opcode == BPF_LDDW:
+            pointers = (pointers & ~(1 << destination)) | (
+                (1 << destination) if place in address_places else 0)
+            next_index = index + 2
+        elif opcode in (BPF_CALL, 0x8d):
+            pointers &= ~0x3f
+            if place in pointer_result_call_places:
+                pointers |= 1
+        elif instruction_class == 0:
+            pointers &= ~1
+        elif instruction_class == 1:
+            pointers &= ~(1 << destination)
+        elif instruction_class == 3 and opcode & 0xe0 == 0xc0:
+            # Atomic fetch/xchg/cmpxchg forms may overwrite their source or R0.
+            pointers &= ~((1 << source) | 1)
+        elif instruction_class in (4, 7):
+            operation = opcode & 0xf0
+            register_source = bool(opcode & 0x08)
+            if opcode == BPF_MOV64_REG:
+                pointers = (pointers & ~(1 << destination)) | (
+                    (1 << destination)
+                    if pointers & (1 << source) else 0)
+            elif (instruction_class == 7 and not register_source and
+                  operation in (0x00, 0x10)):
+                # A constant byte offset preserves pointer provenance.
+                pass
+            else:
+                pointers &= ~(1 << destination)
+
+        if opcode == BPF_EXIT:
+            continue
+        if instruction_class in (5, 6) and opcode not in (BPF_CALL, 0x8d):
+            target = index + 1 + branch_offset
+            merge(target, pointers)
+            if opcode & 0xf0:
+                merge(next_index, pointers)
+        else:
+            merge(next_index, pointers)
+
+    return {start + index * 8: pointers
+            for index, pointers in before.items()}
+
+
 def bpf_register_result_is_dereferenced(
         code: bytes, selected_by_id: Mapping[str, Mapping[str, Any]],
         direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
-        owner: Mapping[str, Any], place: int, result_register: int) -> bool:
+        owner: Mapping[str, Any], place: int, result_register: int,
+        pointer_add_must: Mapping[int, int] | None = None) -> bool:
     stack_slot_count = 64
     stack_unknown = 1 << 30
 
@@ -318,7 +418,7 @@ def bpf_register_result_is_dereferenced(
                                tuple[int | None, ...]]] = []
         if instruction_class == 1:
             if aliases & (1 << source):
-                return True
+                return pointer_add_must is None
             aliases &= ~(1 << destination)
             stack_offsets[destination] = None
             base = stack_offsets_value[source]
@@ -331,7 +431,7 @@ def bpf_register_result_is_dereferenced(
                                stack_aliases, tuple(stack_offsets)))
         elif instruction_class in (2, 3):
             if aliases & (1 << destination):
-                return True
+                return pointer_add_must is None
             base = stack_offsets_value[destination]
             if base is not None:
                 if base == stack_unknown:
@@ -354,6 +454,19 @@ def bpf_register_result_is_dereferenced(
             successors.append((owner_id, index + 2, aliases,
                                stack_aliases, tuple(stack_offsets)))
         elif instruction_class in (4, 7):
+            if pointer_add_must is not None and opcode == BPF_ADD64_REG:
+                destination_is_scalar = bool(aliases & (1 << destination))
+                source_is_scalar = bool(aliases & (1 << source))
+                pointers = pointer_add_must.get(start + offset, 0)
+                joined = destination != source and (
+                    (source_is_scalar and not destination_is_scalar and
+                     pointers & (1 << destination)) or
+                    (destination_is_scalar and not source_is_scalar and
+                     pointers & (1 << source)))
+                if joined and bpf_register_result_is_dereferenced(
+                        code, selected_by_id, direct_sites, current,
+                        start + offset, destination):
+                    return True
             updated = aliases & ~(1 << destination)
             operation = opcode & 0xf0
             register_source = bool(opcode & 0x08)
@@ -1404,6 +1517,127 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     def pointer_return_provider(provider: Mapping[str, Any]) -> bool:
         return bool(set(provider.get("aliases", [])) & pointer_function_names)
 
+    def strict_pointer_koperation_result(portal: Mapping[str, Any]) -> bool:
+        semantics = provider_semantics.get(portal.get("provider_id"))
+        identities = portal.get("descriptor_identities", [])
+        signature = semantics.get("signature") if isinstance(
+            semantics, Mapping) else None
+        return bool(
+            portal.get("provider_kind") == "verified-koperation-leaf" and
+            portal.get("native_fallback") == 0 and
+            isinstance(identities, list) and len(identities) == 1 and
+            isinstance(identities[0], str) and identities[0] and
+            isinstance(semantics, Mapping) and
+            semantics.get("descriptor_identity") == identities[0] and
+            semantics.get("abi") == "direct" and
+            isinstance(signature, str) and
+            re.fullmatch(r"ptr\([^()]*\)", signature))
+
+    all_symbols = {value["id"]: value for value in symbols
+                   if isinstance(value.get("id"), str)}
+    symbols_by_name: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for value in symbols:
+        if isinstance(value.get("name"), str) and value["name"]:
+            symbols_by_name[value["name"]].append(value)
+    data_symbols_by_section: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for value in symbols:
+        if (value.get("arena") != "successor-code" and
+                value.get("symbol_type") != 3 and
+                isinstance(value.get("section_id"), str) and
+                isinstance(value.get("section_offset"), int) and
+                isinstance(value.get("bytes"), int) and value["bytes"] > 0):
+            data_symbols_by_section[value["section_id"]].append(value)
+    for values in data_symbols_by_section.values():
+        values.sort(key=lambda value: (value["section_offset"],
+                                       value["bytes"], value["id"]))
+    linker_resolutions = {}
+    for instance in linker_instances:
+        resolution = instance.get("resolution")
+        if (not isinstance(instance.get("provider_id"), str) or
+                not isinstance(resolution, Mapping)):
+            fail("generated linker provider instance is not canonical")
+        if instance["provider_id"] in linker_resolutions:
+            fail("generated linker provider identity is duplicated")
+        linker_resolutions[instance["provider_id"]] = resolution
+    section_layout = {}
+    for extent in runtime_layout:
+        identity = extent.get("load_section_id")
+        if not isinstance(identity, str) or identity in section_layout:
+            fail("runtime section layout identity is not unique")
+        section_layout[identity] = extent
+    runtime_bytes = len(runtime_image)
+    if runtime_bytes <= 0 or runtime_bytes > 0x7fffffff:
+        fail("successor runtime layout does not fit one upstream map value")
+
+    def symbol_runtime_offset(target: Mapping[str, Any], addend: int) -> int:
+        extent = section_layout.get(target.get("section_id"))
+        if extent is None:
+            fail("canonical data symbol lacks runtime layout")
+        value = extent["virtual_offset"] + target.get("section_offset", 0) + addend
+        if value < 0 or value >= runtime_bytes:
+            fail("canonical data symbol runtime relocation is out of bounds")
+        return value
+
+    def implicit_bpf_imm64(place: int) -> int:
+        if (place < 0 or place + 16 > len(code) or
+                code[place] != BPF_LDDW or code[place + 8] != 0):
+            fail("implicit BPF 64-bit addend is not one LDDW")
+        value = (struct.unpack_from("<I", code, place + 4)[0] |
+                 struct.unpack_from("<I", code, place + 12)[0] << 32)
+        return value - (1 << 64) if value >= 1 << 63 else value
+
+    def resolve_data_target(target: Mapping[str, Any], addend: int) \
+            -> tuple[Mapping[str, Any], int]:
+        if target.get("symbol_type") != 3:
+            return target, addend
+        position = target.get("section_offset", 0) + addend
+        matches = [value for value in data_symbols_by_section.get(
+            target.get("section_id"), [])
+                   if value["section_offset"] <= position <
+                   value["section_offset"] + value["bytes"]]
+        extents = {(value["section_offset"], value["bytes"])
+                   for value in matches}
+        if len(extents) != 1:
+            return target, addend
+        extent = next(iter(extents))
+        resolved = min(
+            (value for value in matches
+             if (value["section_offset"], value["bytes"]) == extent),
+            key=lambda value: (value.get("bind", 0) == 0,
+                               value.get("name", ""), value["id"]))
+        return resolved, position - resolved["section_offset"]
+
+    def resolve_address_relocation(
+            relocation: Mapping[str, Any]) -> tuple[
+                Mapping[str, Any] | None, Mapping[str, Any] | None, int]:
+        place = relocation.get("target_arena_offset")
+        if relocation.get("addend_kind") == "implicit":
+            if not isinstance(place, int):
+                fail("canonical BPF address relocation lacks a place")
+            addend = implicit_bpf_imm64(place)
+        else:
+            addend = relocation.get("addend")
+            if not isinstance(addend, int) or isinstance(addend, bool):
+                fail("canonical BPF address relocation addend is malformed")
+        target = all_symbols.get(relocation.get("provider_id"))
+        linker = linker_resolutions.get(relocation.get("provider_id"))
+        if (target is None and linker is not None and
+                linker.get("kind") == "successor-load-symbol-alias"):
+            target = all_symbols.get(linker.get("target_symbol_id"))
+            if target is None:
+                fail("linker symbol alias lacks its canonical target")
+        if target is None:
+            matches = symbols_by_name.get(relocation.get("symbol"), [])
+            unique = {(value.get("arena"), value.get("arena_offset"),
+                       value.get("bytes")): value for value in matches}
+            if len(unique) == 1:
+                target = next(iter(unique.values()))
+        if target is not None and target.get("arena") != "successor-code":
+            target, addend = resolve_data_target(target, addend)
+        return target, linker, addend
+
     def nonreturning_koperation(portal: Mapping[str, Any]) \
             -> Mapping[str, Any] | None:
         semantics = provider_semantics.get(portal.get("provider_id"))
@@ -1521,10 +1755,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         fail("KOperation portal has an unsupported result ABI")
 
     def register_result_is_dereferenced(
-            owner: Mapping[str, Any], place: int, result_register: int) -> bool:
+            owner: Mapping[str, Any], place: int, result_register: int,
+            pointer_add_must: Mapping[int, int] | None = None) -> bool:
         return bpf_register_result_is_dereferenced(
             code, selected_by_id, direct_sites, owner, place,
-            result_register)
+            result_register, pointer_add_must)
     # Keep the verifier-visible call graph within upstream MAX_CALL_FRAMES.
     # Each component has at most one retained incoming edge; cycles, repeated
     # edges, and depth overflow become identity-bound native-link relocations.
@@ -1600,78 +1835,64 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         for identity in value["identities"]:
             packed_sizes[identity] = len(program) - body_offsets[identity]
 
-    pointer_result_places = {
+    component_pointer_result_places = {
         place for owner in selected
         for place, provider in direct_sites[owner["id"]].items()
-        if place not in preserved_places and pointer_return_provider(provider)}
+        if pointer_return_provider(provider)}
+    pointer_result_places = component_pointer_result_places - preserved_places
+    strict_pointer_koperation_places = {
+        relocation["target_arena_offset"]
+        for owner in selected
+        for relocation in owner_relocations[owner["id"]]
+        if relocation.get("relocation") == "R_BPF_64_32" and
+        relocation.get("id") in portal_by_relocation and
+        strict_pointer_koperation_result(
+            portal_by_relocation[relocation["id"]])}
+    verified_pointer_address_places: set[int] = set()
+    for owner in selected:
+        for relocation in owner_relocations[owner["id"]]:
+            if relocation.get("relocation") != "R_BPF_64_64":
+                continue
+            target, linker, _ = resolve_address_relocation(relocation)
+            if (relocation.get("provenance") ==
+                    "llvm-mutable-arena-root-provenance" or
+                    target is not None and
+                    target.get("arena") != "successor-code" or
+                    target is None and linker is not None and
+                    linker.get("kind") != "successor-computed-constant"):
+                verified_pointer_address_places.add(
+                    relocation["target_arena_offset"])
+    pointer_add_must: dict[int, int] = {}
+    authenticated_pointer_calls = (
+        component_pointer_result_places | strict_pointer_koperation_places)
+    for owner in selected:
+        pointer_add_must.update(bpf_must_pointer_registers_before(
+            code, owner, authenticated_pointer_calls,
+            verified_pointer_address_places))
+
     def koperation_integer_result_builds_pointer(
             owner: Mapping[str, Any], place: int,
             portal: Mapping[str, Any]) -> bool:
         semantics = provider_semantics.get(portal.get("provider_id"))
+        identities = portal.get("descriptor_identities", [])
         signature = semantics.get("signature") if isinstance(
             semantics, Mapping) else None
-        if not isinstance(signature, str) or not re.fullmatch(
-                r"i(?:1|8|16|32|64)", signature.split("(", 1)[0]):
+        if (portal.get("provider_kind") != "verified-koperation-leaf" or
+                portal.get("native_fallback") != 0 or
+                not isinstance(identities, list) or len(identities) != 1 or
+                not isinstance(identities[0], str) or not identities[0] or
+                not isinstance(semantics, Mapping) or
+                semantics.get("descriptor_identity") != identities[0] or
+                semantics.get("abi") != "direct" or
+                not isinstance(signature, str) or
+                not re.fullmatch(r"i(?:1|8|16|32|64)\([^()]*\)", signature)):
             return False
-        start = owner["arena_offset"]
-        body = code[start:start + owner["bytes"]]
-        initial = (place - start) // 8 + 1
-        relocation_places = {
-            (value["target_arena_offset"] - start) // 8
-            for value in owner_relocations[owner["id"]]
-            if value.get("relocation") == "R_BPF_64_64"}
-        integer_aliases = 1
-        address_aliases = 0
-        index = initial
-        while index < min(len(body) // 8, initial + 32):
-            opcode, registers, _, _ = struct.unpack_from(
-                "<BBhi", body, index * 8)
-            destination = registers & 15
-            source = registers >> 4
-            if opcode == BPF_LDDW:
-                integer_aliases &= ~(1 << destination)
-                address_aliases = (address_aliases & ~(1 << destination)) | \
-                    ((1 << destination) if index in relocation_places else 0)
-                index += 2
-                continue
-            if opcode == BPF_MOV64_REG:
-                integer_aliases = (integer_aliases & ~(1 << destination)) | \
-                    ((1 << destination)
-                     if integer_aliases & (1 << source) else 0)
-                address_aliases = (address_aliases & ~(1 << destination)) | \
-                    ((1 << destination)
-                     if address_aliases & (1 << source) else 0)
-            elif opcode == BPF_ADD64_REG:
-                if ((integer_aliases & (1 << destination) and
-                     address_aliases & (1 << source)) or
-                        (address_aliases & (1 << destination) and
-                         integer_aliases & (1 << source))):
-                    return True
-                if not address_aliases & ((1 << destination) |
-                                          (1 << source)) and \
-                        integer_aliases & ((1 << destination) |
-                                           (1 << source)):
-                    integer_aliases |= 1 << destination
-                else:
-                    integer_aliases &= ~(1 << destination)
-                address_aliases &= ~(1 << destination)
-            elif opcode in (BPF_CALL, BPF_EXIT, BPF_JA):
-                break
-            elif opcode & 0x07 in (4, 7):
-                operation = opcode & 0xf0
-                if operation == 0xb0:
-                    integer_aliases = (
-                        integer_aliases & ~(1 << destination)) | \
-                        ((1 << destination)
-                         if opcode & 0x08 and
-                         integer_aliases & (1 << source) else 0)
-                elif opcode & 0x08 and integer_aliases & (1 << source):
-                    integer_aliases |= 1 << destination
-                address_aliases &= ~(1 << destination)
-            elif opcode & 0x07 in (0, 1):
-                integer_aliases &= ~(1 << destination)
-                address_aliases &= ~(1 << destination)
-            index += 1
+        # An offset projection requires an independently authenticated pointer
+        # operand at the exact add.  The derived-use walk ignores direct memory
+        # uses, so an ordinary pointer result cannot satisfy this predicate.
+        if register_result_is_dereferenced(
+                owner, place, 0, pointer_add_must):
+            return True
         return False
 
     scalar_address_offset_portal_places = {
@@ -1821,81 +2042,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "publication_requires_identity_bound_native_call": True,
                     })
                 calls.append(binding)
-
-    all_symbols = {value["id"]: value for value in symbols
-                   if isinstance(value.get("id"), str)}
-    symbols_by_name: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
-    for value in symbols:
-        if isinstance(value.get("name"), str) and value["name"]:
-            symbols_by_name[value["name"]].append(value)
-    data_symbols_by_section: dict[str, list[Mapping[str, Any]]] = \
-        collections.defaultdict(list)
-    for value in symbols:
-        if (value.get("arena") != "successor-code" and
-                value.get("symbol_type") != 3 and
-                isinstance(value.get("section_id"), str) and
-                isinstance(value.get("section_offset"), int) and
-                isinstance(value.get("bytes"), int) and value["bytes"] > 0):
-            data_symbols_by_section[value["section_id"]].append(value)
-    for values in data_symbols_by_section.values():
-        values.sort(key=lambda value: (value["section_offset"],
-                                       value["bytes"], value["id"]))
-    linker_resolutions = {}
-    for instance in linker_instances:
-        resolution = instance.get("resolution")
-        if (not isinstance(instance.get("provider_id"), str) or
-                not isinstance(resolution, Mapping)):
-            fail("generated linker provider instance is not canonical")
-        if instance["provider_id"] in linker_resolutions:
-            fail("generated linker provider identity is duplicated")
-        linker_resolutions[instance["provider_id"]] = resolution
-    section_layout = {}
-    for extent in runtime_layout:
-        identity = extent.get("load_section_id")
-        if not isinstance(identity, str) or identity in section_layout:
-            fail("runtime section layout identity is not unique")
-        section_layout[identity] = extent
-    runtime_bytes = len(runtime_image)
-    if runtime_bytes <= 0 or runtime_bytes > 0x7fffffff:
-        fail("successor runtime layout does not fit one upstream map value")
-
-    def symbol_runtime_offset(target: Mapping[str, Any], addend: int) -> int:
-        extent = section_layout.get(target.get("section_id"))
-        if extent is None:
-            fail("canonical data symbol lacks runtime layout")
-        value = extent["virtual_offset"] + target.get("section_offset", 0) + addend
-        if value < 0 or value >= runtime_bytes:
-            fail("canonical data symbol runtime relocation is out of bounds")
-        return value
-
-    def implicit_bpf_imm64(place: int) -> int:
-        if (place < 0 or place + 16 > len(code) or
-                code[place] != BPF_LDDW or code[place + 8] != 0):
-            fail("implicit BPF 64-bit addend is not one LDDW")
-        value = (struct.unpack_from("<I", code, place + 4)[0] |
-                 struct.unpack_from("<I", code, place + 12)[0] << 32)
-        return value - (1 << 64) if value >= 1 << 63 else value
-
-    def resolve_data_target(target: Mapping[str, Any], addend: int) \
-            -> tuple[Mapping[str, Any], int]:
-        if target.get("symbol_type") != 3:
-            return target, addend
-        position = target.get("section_offset", 0) + addend
-        matches = [value for value in data_symbols_by_section.get(
-            target.get("section_id"), [])
-                   if value["section_offset"] <= position <
-                   value["section_offset"] + value["bytes"]]
-        extents = {(value["section_offset"], value["bytes"])
-                   for value in matches}
-        if len(extents) != 1:
-            return target, addend
-        extent = next(iter(extents))
-        resolved = min(
-            (value for value in matches
-             if (value["section_offset"], value["bytes"]) == extent),
-            key=lambda value: (value.get("bind", 0) == 0,
-                               value.get("name", ""), value["id"]))
-        return resolved, position - resolved["section_offset"]
 
     addresses = []
     bounded_immutable_resources = []
@@ -2113,28 +2259,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             elif kind == "R_BPF_64_64":
                 if output_place + 16 > len(program) or program[output_place] != BPF_LDDW:
                     fail("canonical BPF address relocation is not LDDW")
-                addend_kind = relocation.get("addend_kind")
-                if addend_kind == "implicit":
-                    addend = implicit_bpf_imm64(source_place)
-                else:
-                    addend = relocation.get("addend")
-                    if not isinstance(addend, int) or isinstance(addend, bool):
-                        fail("canonical BPF address relocation addend is malformed")
-                target = all_symbols.get(relocation.get("provider_id"))
-                linker = linker_resolutions.get(relocation.get("provider_id"))
-                if (target is None and linker is not None and
-                        linker.get("kind") == "successor-load-symbol-alias"):
-                    target = all_symbols.get(linker.get("target_symbol_id"))
-                    if target is None:
-                        fail("linker symbol alias lacks its canonical target")
-                if target is None:
-                    matches = symbols_by_name.get(relocation.get("symbol"), [])
-                    unique = {(value.get("arena"), value.get("arena_offset"),
-                               value.get("bytes")): value for value in matches}
-                    if len(unique) == 1:
-                        target = next(iter(unique.values()))
+                target, linker, addend = resolve_address_relocation(relocation)
                 if target is not None and target.get("arena") != "successor-code":
-                    target, addend = resolve_data_target(target, addend)
                     address = symbol_runtime_offset(target, addend)
                     bounded_resource = (
                         target.get("arena") == "successor-constant" and

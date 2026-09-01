@@ -232,22 +232,125 @@ class PointerProvenanceTest(unittest.TestCase):
         instruction(request.BPF_EXIT),
     ]
 
-    def classified(body: bytes) -> bool:
+    def classified(
+        body: bytes,
+        pointer_add_must: dict[int, int] | None = None,
+    ) -> bool:
       owner = {
           "arena_offset": 0,
           "bytes": len(body),
           "id": "test-component",
       }
       return request.bpf_register_result_is_dereferenced(
-          body, {owner["id"]: owner}, {owner["id"]: {}}, owner, 0, 1)
+          body, {owner["id"]: owner}, {owner["id"]: {}}, owner, 0, 1,
+          pointer_add_must)
 
     self.assertTrue(classified(b"".join([*prefix, *suffix])))
+    self.assertFalse(classified(
+        b"".join([*prefix, *suffix]), pointer_add_must={}))
     nonoverlapping_store = instruction(0x62, 10, offset=-24)
     self.assertTrue(classified(
         b"".join([*prefix, nonoverlapping_store, *suffix])))
     overlapping_store = instruction(0x62, 10, offset=-12)
     self.assertFalse(classified(
         b"".join([*prefix, overlapping_store, *suffix])))
+
+    pointer_offset = [
+        instruction(request.BPF_MOV64_IMM, 7),
+        instruction(request.BPF_LSH64_IMM, 1, immediate=3),
+        instruction(request.BPF_ADD64_REG, 7, 1),
+        instruction(request.BPF_JEQ_IMM, offset=1),
+        instruction(request.BPF_MOV64_IMM, 2),
+        instruction(request.BPF_LDX_W, 3, 7),
+        instruction(request.BPF_EXIT),
+    ]
+    self.assertFalse(classified(b"".join(pointer_offset)))
+    self.assertFalse(classified(b"".join(pointer_offset), {}))
+    pointer_offset[2] = instruction(request.BPF_ADD64_IMM, 7)
+    self.assertFalse(classified(b"".join(pointer_offset), {}))
+
+  def test_scalar_offset_requires_must_pointer_operand(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    def classified(
+        body: bytes,
+        pointer_calls: set[int],
+        pointer_addresses: set[int] | None = None,
+    ) -> bool:
+      owner = {
+          "arena_offset": 0,
+          "bytes": len(body),
+          "id": "test-component",
+      }
+      must = request.bpf_must_pointer_registers_before(
+          body, owner, pointer_calls, pointer_addresses)
+      return request.bpf_register_result_is_dereferenced(
+          body, {owner["id"]: owner}, {owner["id"]: {}}, owner, 0, 0,
+          must)
+
+    pointer_call = 2 * 8
+    positive = [
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 7, 0),
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 8, 0),
+        instruction(request.BPF_LSH64_IMM, 7, immediate=3),
+        instruction(request.BPF_ADD64_REG, 8, 7),
+        instruction(request.BPF_JEQ_IMM, offset=1),
+        instruction(request.BPF_MOV64_IMM, 2),
+        instruction(request.BPF_LDX_W, 3, 8),
+        instruction(request.BPF_EXIT),
+    ]
+    positive_body = b"".join(positive)
+    self.assertFalse(classified(positive_body, set()))
+    self.assertTrue(classified(positive_body, {pointer_call}))
+
+    reversed_operands = list(positive)
+    reversed_operands[5] = instruction(request.BPF_ADD64_REG, 7, 8)
+    reversed_operands[8] = instruction(request.BPF_LDX_W, 3, 7)
+    self.assertTrue(classified(b"".join(reversed_operands), {pointer_call}))
+
+    clobbered = list(positive)
+    clobbered[4] = instruction(request.BPF_MOV64_IMM, 8)
+    self.assertFalse(classified(b"".join(clobbered), {pointer_call}))
+
+    immediate_add = list(positive)
+    immediate_add[5] = instruction(request.BPF_ADD64_IMM, 8)
+    self.assertFalse(classified(b"".join(immediate_add), {pointer_call}))
+
+    branch_join = [
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 7, 0),
+        instruction(request.BPF_JEQ_IMM, offset=2),
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 8, 0),
+        instruction(request.BPF_ADD64_REG, 8, 7),
+        instruction(request.BPF_LDX_W, 3, 8),
+        instruction(request.BPF_EXIT),
+    ]
+    self.assertFalse(classified(b"".join(branch_join), {3 * 8}))
+
+    address_base = [
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 7, 0),
+        instruction(request.BPF_LDDW, 8),
+        instruction(0),
+        instruction(request.BPF_LSH64_IMM, 7, immediate=3),
+        instruction(request.BPF_ADD64_REG, 8, 7),
+        instruction(request.BPF_LDX_W, 3, 8),
+        instruction(request.BPF_EXIT),
+    ]
+    address_body = b"".join(address_base)
+    self.assertFalse(classified(address_body, set()))
+    self.assertTrue(classified(address_body, set(), {2 * 8}))
 
   def test_python_cannot_insert_pointer_progress_guards(self) -> None:
     self.assertFalse(hasattr(request, "apply_pointer_progress_guards"))
