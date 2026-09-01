@@ -46,10 +46,15 @@ const char *LLVMGetModuleIdentifier(LLVMModuleRef, size_t *);
 LLVMTargetDataRef LLVMGetModuleDataLayout(LLVMModuleRef);
 LLVMTypeRef LLVMGetAllocatedType(LLVMValueRef);
 unsigned long long LLVMABISizeOfType(LLVMTargetDataRef, LLVMTypeRef);
+unsigned LLVMABIAlignmentOfType(LLVMTargetDataRef, LLVMTypeRef);
+unsigned long long LLVMOffsetOfElement(LLVMTargetDataRef, LLVMTypeRef,
+                                      unsigned);
 LLVMValueRef LLVMGetFirstFunction(LLVMModuleRef);
 LLVMValueRef LLVMGetNextFunction(LLVMValueRef);
 LLVMValueRef LLVMGetNamedFunction(LLVMModuleRef, const char *);
 LLVMValueRef LLVMAddFunction(LLVMModuleRef, const char *, LLVMTypeRef);
+LLVMTypeRef LLVMGlobalGetValueType(LLVMValueRef);
+unsigned LLVMGetFunctionCallConv(LLVMValueRef);
 const char *LLVMGetValueName2(LLVMValueRef, size_t *);
 LLVMBasicBlockRef LLVMGetFirstBasicBlock(LLVMValueRef);
 LLVMBasicBlockRef LLVMGetNextBasicBlock(LLVMBasicBlockRef);
@@ -58,7 +63,10 @@ LLVMValueRef LLVMGetNextInstruction(LLVMValueRef);
 char *LLVMPrintValueToString(LLVMValueRef);
 LLVMValueRef LLVMGetOperand(LLVMValueRef, unsigned);
 int LLVMGetNumOperands(LLVMValueRef);
+unsigned LLVMGetNumArgOperands(LLVMValueRef);
+LLVMValueRef LLVMGetArgOperand(LLVMValueRef, unsigned);
 LLVMValueRef LLVMGetCalledValue(LLVMValueRef);
+unsigned LLVMGetInstructionCallConv(LLVMValueRef);
 LLVMValueRef LLVMIsAFunction(LLVMValueRef);
 unsigned LLVMGetEnumAttributeKindForName(const char *, size_t);
 LLVMAttributeRef LLVMCreateEnumAttribute(LLVMContextRef, unsigned,
@@ -74,6 +82,7 @@ LLVMValueRef LLVMIsAAllocaInst(LLVMValueRef);
 LLVMValueRef LLVMIsACallInst(LLVMValueRef);
 LLVMValueRef LLVMIsAStoreInst(LLVMValueRef);
 long long LLVMConstIntGetSExtValue(LLVMValueRef);
+unsigned long long LLVMConstIntGetZExtValue(LLVMValueRef);
 LLVMValueRef LLVMIsALoadInst(LLVMValueRef);
 LLVMValueRef LLVMIsAGetElementPtrInst(LLVMValueRef);
 LLVMValueRef LLVMIsAPHINode(LLVMValueRef);
@@ -101,6 +110,16 @@ int LLVMIsNull(LLVMValueRef);
 LLVMValueRef LLVMGetNamedGlobal(LLVMModuleRef, const char *);
 LLVMValueRef LLVMAddGlobal(LLVMModuleRef, LLVMTypeRef, const char *);
 LLVMTypeRef LLVMTypeOf(LLVMValueRef);
+int LLVMGetTypeKind(LLVMTypeRef);
+unsigned LLVMGetIntTypeWidth(LLVMTypeRef);
+int LLVMIsFunctionVarArg(LLVMTypeRef);
+LLVMTypeRef LLVMGetReturnType(LLVMTypeRef);
+unsigned LLVMCountParamTypes(LLVMTypeRef);
+void LLVMGetParamTypes(LLVMTypeRef, LLVMTypeRef *);
+unsigned LLVMCountStructElementTypes(LLVMTypeRef);
+LLVMTypeRef LLVMStructGetTypeAtIndex(LLVMTypeRef, unsigned);
+LLVMTypeRef LLVMGetElementType(LLVMTypeRef);
+unsigned long long LLVMGetArrayLength2(LLVMTypeRef);
 LLVMTypeRef LLVMGetGEPSourceElementType(LLVMValueRef);
 LLVMTypeRef LLVMInt8TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt32TypeInContext(LLVMContextRef);
@@ -142,6 +161,8 @@ LLVMValueRef LLVMBuildStore(LLVMBuilderRef, LLVMValueRef, LLVMValueRef);
 LLVMValueRef LLVMBuildLoad2(LLVMBuilderRef, LLVMTypeRef, LLVMValueRef,
                             const char *);
 void LLVMSetVolatile(LLVMValueRef, int);
+unsigned LLVMGetAlignment(LLVMValueRef);
+void LLVMSetAlignment(LLVMValueRef, unsigned);
 LLVMValueRef LLVMConstNull(LLVMTypeRef);
 LLVMValueRef LLVMBuildPhi(LLVMBuilderRef, LLVMTypeRef, const char *);
 void LLVMAddIncoming(LLVMValueRef, LLVMValueRef *, LLVMBasicBlockRef *,
@@ -628,6 +649,20 @@ struct StackLocalInitializer {
     unsigned source_instruction_count = 0;
 };
 
+struct StackLocalFill {
+    LLVMValueRef caller = nullptr;
+    LLVMValueRef callee = nullptr;
+    LLVMValueRef call = nullptr;
+    LLVMValueRef alloca = nullptr;
+    uint64_t alloca_object_span = 0;
+    uint64_t slice_offset = 0;
+    uint64_t slice_length = 0;
+    uint64_t fill_value = 0;
+    unsigned slice_alignment = 0;
+    unsigned store_count = 0;
+    unsigned call_instruction_ordinal = 0;
+};
+
 struct ArenaPointerIdentity {
     LLVMValueRef caller = nullptr;
     LLVMValueRef callee = nullptr;
@@ -661,6 +696,8 @@ struct ArenaMemberPointer {
 static constexpr unsigned
     identity_bound_pointer_projection_instruction_budget = 16;
 static constexpr unsigned stack_local_initializer_instruction_budget = 32;
+static constexpr uint64_t maximum_stack_local_fill_span = 512;
+static constexpr unsigned stack_local_fill_store_width = 8;
 
 uint32_t unique_btf_id(const std::string &dump, const std::string &kind,
                        const std::string &type_name);
@@ -1468,6 +1505,263 @@ std::vector<StackLocalInitializer> inline_stack_local_initializers(
         relation.call, ~0U,
         LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
   }
+  return relations;
+}
+
+bool checked_stack_local_offset_add(uint64_t left, uint64_t right,
+                                    uint64_t &result) {
+  if (right > UINT64_MAX - left)
+    return false;
+  result = left + right;
+  return true;
+}
+
+bool checked_stack_local_offset_scale(uint64_t index, uint64_t stride,
+                                      uint64_t &result) {
+  if (index && stride > UINT64_MAX / index)
+    return false;
+  result = index * stride;
+  return true;
+}
+
+bool constant_gep_byte_offset(LLVMModuleRef module, LLVMValueRef gep,
+                              uint64_t &offset) {
+  if (!LLVMIsAGetElementPtrInst(gep) || LLVMGetNumOperands(gep) < 2)
+    return false;
+  LLVMTargetDataRef layout = LLVMGetModuleDataLayout(module);
+  LLVMTypeRef indexed_type = LLVMGetGEPSourceElementType(gep);
+  uint64_t result = 0;
+  for (unsigned operand_index = 1;
+       operand_index < static_cast<unsigned>(LLVMGetNumOperands(gep));
+       ++operand_index) {
+    LLVMValueRef index_value = LLVMGetOperand(gep, operand_index);
+    if (!LLVMIsAConstantInt(index_value))
+      return false;
+    const int64_t signed_index = LLVMConstIntGetSExtValue(index_value);
+    if (signed_index < 0)
+      return false;
+    const uint64_t index = static_cast<uint64_t>(signed_index);
+    uint64_t displacement = 0;
+    if (operand_index == 1) {
+      if (!checked_stack_local_offset_scale(
+              index, LLVMABISizeOfType(layout, indexed_type),
+              displacement))
+        return false;
+    } else if (LLVMGetTypeKind(indexed_type) == 10) {
+      const unsigned elements = LLVMCountStructElementTypes(indexed_type);
+      if (index >= elements)
+        return false;
+      displacement = LLVMOffsetOfElement(
+          layout, indexed_type, static_cast<unsigned>(index));
+      indexed_type = LLVMStructGetTypeAtIndex(
+          indexed_type, static_cast<unsigned>(index));
+    } else if (LLVMGetTypeKind(indexed_type) == 11) {
+      const uint64_t elements = LLVMGetArrayLength2(indexed_type);
+      if (index >= elements)
+        return false;
+      indexed_type = LLVMGetElementType(indexed_type);
+      if (!checked_stack_local_offset_scale(
+              index, LLVMABISizeOfType(layout, indexed_type),
+              displacement))
+        return false;
+    } else {
+      return false;
+    }
+    if (!checked_stack_local_offset_add(result, displacement, result))
+      return false;
+  }
+  offset = result;
+  return true;
+}
+
+bool constant_alloca_slice(LLVMModuleRef module, LLVMValueRef value,
+                           LLVMValueRef &alloca, uint64_t &offset,
+                           std::vector<LLVMValueRef> &seen) {
+  if (std::find(seen.begin(), seen.end(), value) != seen.end())
+    return false;
+  seen.push_back(value);
+  if (LLVMIsAAllocaInst(value)) {
+    if (LLVMGetNumOperands(value) != 1 ||
+        !LLVMIsAConstantInt(LLVMGetOperand(value, 0)) ||
+        LLVMConstIntGetSExtValue(LLVMGetOperand(value, 0)) != 1)
+      return false;
+    alloca = value;
+    offset = 0;
+    return true;
+  }
+  if (!LLVMIsAGetElementPtrInst(value))
+    return false;
+  LLVMValueRef base_alloca = nullptr;
+  uint64_t base_offset = 0;
+  if (!constant_alloca_slice(
+          module, LLVMGetOperand(value, 0), base_alloca, base_offset, seen))
+    return false;
+  uint64_t gep_offset = 0;
+  if (!constant_gep_byte_offset(module, value, gep_offset) ||
+      !checked_stack_local_offset_add(base_offset, gep_offset, offset))
+    return false;
+  alloca = base_alloca;
+  return true;
+}
+
+unsigned alloca_slice_alignment(LLVMModuleRef module, LLVMValueRef alloca,
+                                uint64_t offset) {
+  unsigned alignment = LLVMGetAlignment(alloca);
+  if (!alignment)
+    alignment = LLVMABIAlignmentOfType(
+        LLVMGetModuleDataLayout(module), LLVMGetAllocatedType(alloca));
+  if (offset) {
+    uint64_t offset_alignment = offset & (~offset + 1);
+    while (offset_alignment > UINT32_MAX)
+      offset_alignment >>= 1;
+    alignment = std::min<unsigned>(
+        alignment, static_cast<unsigned>(offset_alignment));
+  }
+  return alignment;
+}
+
+bool canonical_component_memset_signature(LLVMValueRef callee,
+                                          LLVMValueRef call) {
+  LLVMTypeRef function_type = LLVMGlobalGetValueType(callee);
+  if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
+      LLVMIsFunctionVarArg(function_type) ||
+      LLVMGetTypeKind(LLVMGetReturnType(function_type)) != 0 ||
+      LLVMCountParamTypes(function_type) != 4 ||
+      LLVMGetFunctionCallConv(callee) != 0 ||
+      LLVMGetInstructionCallConv(call) != 0 ||
+      LLVMGetTypeKind(LLVMTypeOf(call)) != 0 || LLVMGetFirstUse(call))
+    return false;
+  LLVMTypeRef parameters[4] = {};
+  LLVMGetParamTypes(function_type, parameters);
+  return LLVMGetTypeKind(parameters[0]) == 12 &&
+         LLVMGetTypeKind(parameters[1]) == 8 &&
+         LLVMGetIntTypeWidth(parameters[1]) == 8 &&
+         LLVMGetTypeKind(parameters[2]) == 8 &&
+         LLVMGetIntTypeWidth(parameters[2]) == 64 &&
+         LLVMGetTypeKind(parameters[3]) == 8 &&
+         LLVMGetIntTypeWidth(parameters[3]) == 1;
+}
+
+bool analyze_exact_stack_local_fill(LLVMModuleRef module,
+                                    LLVMValueRef caller,
+                                    LLVMValueRef call,
+                                    StackLocalFill &relation) {
+  static constexpr char memset_name[] =
+      "__ebpfos_component_llvm_memset_p0_i64";
+  LLVMValueRef callee = LLVMGetCalledValue(call);
+  if (!callee || !LLVMIsAFunction(callee) || name(callee) != memset_name ||
+      !canonical_component_memset_signature(callee, call) ||
+      LLVMCountParams(callee) != 4 || LLVMGetNumArgOperands(call) != 4)
+    return false;
+  LLVMValueRef destination = LLVMGetArgOperand(call, 0);
+  LLVMValueRef value = LLVMGetArgOperand(call, 1);
+  LLVMValueRef length = LLVMGetArgOperand(call, 2);
+  LLVMValueRef is_volatile = LLVMGetArgOperand(call, 3);
+  if (!LLVMIsAConstantInt(value) || !LLVMIsAConstantInt(length) ||
+      !LLVMIsAConstantInt(is_volatile) ||
+      LLVMGetTypeKind(LLVMTypeOf(destination)) != 12 ||
+      LLVMGetTypeKind(LLVMTypeOf(value)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(value)) != 8 ||
+      LLVMGetTypeKind(LLVMTypeOf(length)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(length)) != 64 ||
+      LLVMGetTypeKind(LLVMTypeOf(is_volatile)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(is_volatile)) != 1 ||
+      LLVMConstIntGetZExtValue(is_volatile) != 0)
+    return false;
+  const uint64_t fill_length = LLVMConstIntGetZExtValue(length);
+  if (!fill_length || fill_length > maximum_stack_local_fill_span ||
+      fill_length % stack_local_fill_store_width)
+    return false;
+  LLVMValueRef alloca = nullptr;
+  uint64_t slice_offset = 0;
+  std::vector<LLVMValueRef> seen;
+  if (!constant_alloca_slice(
+          module, destination, alloca, slice_offset, seen))
+    return false;
+  const uint64_t object_span = LLVMABISizeOfType(
+      LLVMGetModuleDataLayout(module), LLVMGetAllocatedType(alloca));
+  if (object_span < stack_local_fill_store_width ||
+      object_span > maximum_stack_local_fill_span ||
+      slice_offset > object_span ||
+      (!slice_offset && fill_length == object_span) ||
+      fill_length > object_span - slice_offset)
+    return false;
+  const unsigned alignment =
+      alloca_slice_alignment(module, alloca, slice_offset);
+  if (alignment < stack_local_fill_store_width)
+    return false;
+  relation.caller = caller;
+  relation.callee = callee;
+  relation.call = call;
+  relation.alloca = alloca;
+  relation.alloca_object_span = object_span;
+  relation.slice_offset = slice_offset;
+  relation.slice_length = fill_length;
+  relation.fill_value = LLVMConstIntGetZExtValue(value);
+  relation.slice_alignment = alignment;
+  relation.store_count =
+      static_cast<unsigned>(fill_length / stack_local_fill_store_width);
+  relation.call_instruction_ordinal = instruction_ordinal(caller, call);
+  return relation.call_instruction_ordinal > 0 && relation.store_count > 0;
+}
+
+std::vector<StackLocalFill> lower_exact_stack_local_fills(
+    LLVMContextRef context, LLVMModuleRef module) {
+  std::vector<StackLocalFill> relations;
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+          continue;
+        StackLocalFill relation;
+        if (analyze_exact_stack_local_fill(
+                module, caller, call, relation))
+          relations.push_back(std::move(relation));
+      }
+    }
+  }
+  if (relations.empty())
+    fail("eBPFOS exact stack-local subobject fill is absent");
+  std::sort(relations.begin(), relations.end(),
+            [](const StackLocalFill &left, const StackLocalFill &right) {
+              if (name(left.caller) != name(right.caller))
+                return name(left.caller) < name(right.caller);
+              if (left.call_instruction_ordinal !=
+                  right.call_instruction_ordinal)
+                return left.call_instruction_ordinal <
+                       right.call_instruction_ordinal;
+              return name(left.callee) < name(right.callee);
+            });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].call == relations[index].call)
+      fail("eBPFOS exact stack-local subobject fill identity is ambiguous");
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMTypeRef i64_type = LLVMInt64TypeInContext(context);
+  LLVMTypeRef i8_type = LLVMInt8TypeInContext(context);
+  const uint64_t repeated_value = 0x0101010101010101ULL;
+  for (const StackLocalFill &relation : relations) {
+    LLVMPositionBuilderBefore(builder, relation.call);
+    for (unsigned index = 0; index < relation.store_count; ++index) {
+      const uint64_t offset = relation.slice_offset +
+          static_cast<uint64_t>(index) * stack_local_fill_store_width;
+      LLVMValueRef indices[] = {LLVMConstInt(i64_type, offset, 0)};
+      LLVMValueRef address = LLVMBuildGEP2(
+          builder, i8_type, relation.alloca, indices, 1,
+          "ebpfos.stack.fill.address");
+      LLVMValueRef store = LLVMBuildStore(
+          builder,
+          LLVMConstInt(i64_type,
+                       relation.fill_value * repeated_value, 0),
+          address);
+      LLVMSetAlignment(store, stack_local_fill_store_width);
+      LLVMSetVolatile(store, 1);
+    }
+    LLVMInstructionEraseFromParent(relation.call);
+  }
+  LLVMDisposeBuilder(builder);
   return relations;
 }
 
@@ -3378,6 +3672,8 @@ int main(int argc, char **argv) {
       discover_read_only_pointer_returns(module, call_depth_reductions);
   const std::vector<StackLocalInitializer> stack_local_initializers =
       inline_stack_local_initializers(context, module);
+  const std::vector<StackLocalFill> stack_local_fills =
+      lower_exact_stack_local_fills(context, module);
   const Relation *progress_cache_relation = nullptr;
   for (const Relation &relation : relations) {
     if (relation.mutable_arena || relation.allocator_cache_global.empty() ||
@@ -3641,7 +3937,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v25\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v26\",\n"
           << "  \"call_depth_reductions\": [\n";
   for (size_t index = 0; index < call_depth_reductions.size(); ++index) {
     const CallDepthReduction &reduction = call_depth_reductions[index];
@@ -3876,6 +4172,48 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "    }"
             << (index + 1 == stack_local_initializers.size() ? "\n"
                                                               : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"stack_local_fills\": [\n";
+  for (size_t index = 0; index < stack_local_fills.size(); ++index) {
+    const StackLocalFill &relation = stack_local_fills[index];
+    const std::string identity =
+        "llvm-exact-stack-local-fill:" + name(relation.caller) + ":" +
+        std::to_string(relation.call_instruction_ordinal) + "->" +
+        name(relation.callee) + ":" +
+        std::to_string(relation.slice_offset) + ":" +
+        std::to_string(relation.slice_length) + ":" +
+        std::to_string(relation.fill_value);
+    sidecar << "    {\n"
+            << "      \"alloca_object_span\": "
+            << relation.alloca_object_span << ",\n"
+            << "      \"call_instruction_ordinal\": "
+            << relation.call_instruction_ordinal << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(relation.callee)) << "\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.caller)) << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"fill_value\": " << relation.fill_value << ",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"emitted_stores_volatile\": true,\n"
+            << "      \"input_is_volatile\": false,\n"
+            << "      \"relation_kind\": "
+               "\"bounded-stack-local-subobject-fill\",\n"
+            << "      \"slice_alignment\": "
+            << relation.slice_alignment << ",\n"
+            << "      \"slice_length\": "
+            << relation.slice_length << ",\n"
+            << "      \"slice_offset\": "
+            << relation.slice_offset << ",\n"
+            << "      \"store_count\": " << relation.store_count << ",\n"
+            << "      \"store_width_bytes\": "
+            << stack_local_fill_store_width << ",\n"
+            << "      \"transform\": \"llvm-exact-stack-fill-stores\",\n"
+            << "      \"write_effect\": "
+               "\"caller-stack-local-subobject-fill\"\n"
+            << "    }"
+            << (index + 1 == stack_local_fills.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"

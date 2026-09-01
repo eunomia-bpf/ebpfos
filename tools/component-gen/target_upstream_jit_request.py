@@ -83,6 +83,23 @@ def authenticated_artifact(directory: pathlib.Path, manifest: Mapping[str, Any],
     return path
 
 
+def authenticated_pointer_provenance(
+        directory: pathlib.Path, manifest: Mapping[str, Any],
+        provided: pathlib.Path) -> pathlib.Path:
+    authenticated = authenticated_artifact(
+        directory, manifest, "llvm-pointer-provenance.json")
+    try:
+        resolved = provided.resolve(strict=True)
+    except (FileNotFoundError, OSError):
+        fail("provided LLVM pointer provenance is absent")
+    if (not resolved.is_file() or
+            resolved.stat().st_size != authenticated.stat().st_size or
+            source_component.sha256_file(resolved) !=
+            source_component.sha256_file(authenticated)):
+        fail("provided LLVM pointer provenance differs from the load image")
+    return authenticated
+
+
 def canonical_functions(symbols: Sequence[Mapping[str, Any]]) -> tuple[
         list[dict[str, Any]], dict[str, dict[str, Any]]]:
     aliases: dict[tuple[int, int], list[dict[str, Any]]] = collections.defaultdict(list)
@@ -1672,9 +1689,9 @@ def load_pointer_provenance(
             "call_depth_reductions", "module",
             "mutable_propagations", "pointer_links", "progress_induction",
             "read_only_pointer_returns", "records",
-            "stack_local_initializers"}:
+            "stack_local_fills", "stack_local_initializers"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v25":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v26":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -1843,6 +1860,73 @@ def load_pointer_provenance(
                 record["fail_closed_on_ambiguity"] is not True
                 for record in stack_local_initializers)):
         fail("stack-local initializer identity is invalid")
+    stack_local_fill_required = {
+        "alloca_object_span", "call_instruction_ordinal", "callee_function",
+        "caller_function", "emitted_stores_volatile",
+        "fail_closed_on_ambiguity", "fill_value", "identity",
+        "input_is_volatile", "relation_kind", "slice_alignment",
+        "slice_length", "slice_offset", "store_count",
+        "store_width_bytes", "transform", "write_effect",
+    }
+    stack_local_fills = payload["stack_local_fills"]
+    if (not isinstance(stack_local_fills, list) or
+            not stack_local_fills or
+            any(not isinstance(record, dict) or
+                set(record) != stack_local_fill_required
+                for record in stack_local_fills)):
+        fail("stack-local fill schema changed")
+    stack_local_fill_keys = [
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"])
+        for record in stack_local_fills]
+    if (
+            stack_local_fill_keys != sorted(stack_local_fill_keys) or
+            len(set(stack_local_fill_keys)) != len(stack_local_fill_keys) or
+            len({record["identity"] for record in stack_local_fills}) !=
+            len(stack_local_fills) or
+            any(not isinstance(record["caller_function"], str) or
+                not record["caller_function"] or
+                record["callee_function"] !=
+                "__ebpfos_component_llvm_memset_p0_i64" or
+                not isinstance(record["call_instruction_ordinal"], int) or
+                record["call_instruction_ordinal"] <= 0 or
+                not isinstance(record["alloca_object_span"], int) or
+                not 8 <= record["alloca_object_span"] <= 512 or
+                not isinstance(record["slice_offset"], int) or
+                record["slice_offset"] < 0 or
+                not isinstance(record["slice_length"], int) or
+                record["slice_length"] <= 0 or
+                record["slice_offset"] + record["slice_length"] >
+                record["alloca_object_span"] or
+                (record["slice_offset"] == 0 and
+                 record["slice_length"] == record["alloca_object_span"]) or
+                not isinstance(record["fill_value"], int) or
+                not 0 <= record["fill_value"] <= 255 or
+                not isinstance(record["slice_alignment"], int) or
+                record["slice_alignment"] < 8 or
+                record["slice_alignment"] &
+                (record["slice_alignment"] - 1) != 0 or
+                record["store_width_bytes"] != 8 or
+                record["slice_length"] % record["store_width_bytes"] != 0 or
+                record["store_count"] !=
+                record["slice_length"] // record["store_width_bytes"] or
+                record["input_is_volatile"] is not False or
+                record["emitted_stores_volatile"] is not True or
+                record["identity"] !=
+                f"llvm-exact-stack-local-fill:"
+                f"{record['caller_function']}:"
+                f"{record['call_instruction_ordinal']}->"
+                f"{record['callee_function']}:"
+                f"{record['slice_offset']}:"
+                f"{record['slice_length']}:{record['fill_value']}" or
+                record["relation_kind"] !=
+                "bounded-stack-local-subobject-fill" or
+                record["transform"] != "llvm-exact-stack-fill-stores" or
+                record["write_effect"] !=
+                "caller-stack-local-subobject-fill" or
+                record["fail_closed_on_ambiguity"] is not True
+                for record in stack_local_fills)):
+        fail("stack-local fill identity is invalid")
     arena_identity_required = {
         "arena_root_symbol", "call_instruction_ordinal", "callee_function",
         "caller_function",
@@ -5450,6 +5534,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         image_dir, image_manifest, "runtime-section-layout.ndjson")
     resolved_llvm_path = authenticated_artifact(
         image_dir, image_manifest, "successor.resolved.ll")
+    pointer_provenance_path = authenticated_pointer_provenance(
+        image_dir, image_manifest, pathlib.Path(args.pointer_provenance))
     portals_path = authenticated_artifact(portal_dir, portal_manifest,
                                           "portal-table.ndjson")
     runtime_path = authenticated_artifact(
@@ -5505,7 +5591,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     nonnull_select_pointer_calls = llvm_nonnull_select_pointer_calls(
         (resolved_llvm_path, adapter_llvm_path))
     pointer_provenance = load_pointer_provenance(
-        pathlib.Path(args.pointer_provenance), resolved_llvm_path)
+        pointer_provenance_path, resolved_llvm_path)
     pointer_symbol_ids = {
         value["id"] for value in symbols
         if value.get("name") in pointer_names and
@@ -5637,6 +5723,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     runtime_source_image_sha,
                 "resolved_llvm_sha256":
                     source_component.sha256_file(resolved_llvm_path),
+                "llvm_pointer_provenance_sha256":
+                    source_component.sha256_file(pointer_provenance_path),
                 "adapter_llvm_sha256":
                     source_component.sha256_file(adapter_llvm_path),
                 "generator_sha256": source_component.sha256_file(

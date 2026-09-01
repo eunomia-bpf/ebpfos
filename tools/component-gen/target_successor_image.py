@@ -1222,6 +1222,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "read_only_pointer_returns")
             stack_local_initializers = provenance_payload.get(
                 "stack_local_initializers")
+            stack_local_fills = provenance_payload.get("stack_local_fills")
             mutable_propagations = provenance_payload.get(
                 "mutable_propagations")
             progress_induction = provenance_payload.get("progress_induction")
@@ -1297,6 +1298,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "source_instruction_count", "tracked_parameter_index",
                 "transform", "write_effect",
             }
+            stack_local_fill_required = {
+                "alloca_object_span", "call_instruction_ordinal",
+                "callee_function", "caller_function",
+                "emitted_stores_volatile", "fail_closed_on_ambiguity",
+                "fill_value", "identity", "input_is_volatile",
+                "relation_kind", "slice_alignment", "slice_length",
+                "slice_offset", "store_count", "store_width_bytes",
+                "transform", "write_effect",
+            }
             arena_identity_required = {
                 "arena_root_symbol", "call_instruction_ordinal",
                 "callee_function",
@@ -1329,9 +1339,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "call_depth_reductions", "module",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "read_only_pointer_returns", "records",
-                    "stack_local_initializers"} or
+                    "stack_local_fills", "stack_local_initializers"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v25" or
+                    "ebpfos-llvm-pointer-provenance-v26" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or
@@ -1347,6 +1357,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     any(not isinstance(record, dict) or
                         set(record) != stack_local_required
                         for record in stack_local_initializers) or
+                    not isinstance(stack_local_fills, list) or
+                    not stack_local_fills or
+                    any(not isinstance(record, dict) or
+                        set(record) != stack_local_fill_required
+                        for record in stack_local_fills) or
                     not isinstance(arena_pointer_identities, list) or
                     not arena_pointer_identities or
                     any(not isinstance(record, dict) or
@@ -1508,6 +1523,67 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         record["fail_closed_on_ambiguity"] is not True
                         for record in stack_local_initializers)):
                 fail("LLVM stack-local initializer sidecar is not admissible")
+            stack_local_fill_keys = [
+                (record["caller_function"],
+                 record["call_instruction_ordinal"],
+                 record["callee_function"])
+                for record in stack_local_fills]
+            if (
+                    stack_local_fill_keys !=
+                    sorted(stack_local_fill_keys) or
+                    len(set(stack_local_fill_keys)) !=
+                    len(stack_local_fill_keys) or
+                    len({record["identity"] for record in
+                         stack_local_fills}) != len(stack_local_fills) or
+                    any(
+                        not isinstance(record["caller_function"], str) or
+                        not record["caller_function"] or
+                        record["callee_function"] !=
+                        "__ebpfos_component_llvm_memset_p0_i64" or
+                        not isinstance(
+                            record["call_instruction_ordinal"], int) or
+                        record["call_instruction_ordinal"] <= 0 or
+                        not isinstance(record["alloca_object_span"], int) or
+                        not 8 <= record["alloca_object_span"] <= 512 or
+                        not isinstance(record["slice_offset"], int) or
+                        record["slice_offset"] < 0 or
+                        not isinstance(record["slice_length"], int) or
+                        record["slice_length"] <= 0 or
+                        record["slice_offset"] + record["slice_length"] >
+                        record["alloca_object_span"] or
+                        (record["slice_offset"] == 0 and
+                         record["slice_length"] ==
+                         record["alloca_object_span"]) or
+                        not isinstance(record["fill_value"], int) or
+                        not 0 <= record["fill_value"] <= 255 or
+                        not isinstance(record["slice_alignment"], int) or
+                        record["slice_alignment"] < 8 or
+                        record["slice_alignment"] &
+                        (record["slice_alignment"] - 1) != 0 or
+                        record["store_width_bytes"] != 8 or
+                        record["slice_length"] %
+                        record["store_width_bytes"] != 0 or
+                        record["store_count"] !=
+                        record["slice_length"] //
+                        record["store_width_bytes"] or
+                        record["input_is_volatile"] is not False or
+                        record["emitted_stores_volatile"] is not True or
+                        record["identity"] !=
+                        f"llvm-exact-stack-local-fill:"
+                        f"{record['caller_function']}:"
+                        f"{record['call_instruction_ordinal']}->"
+                        f"{record['callee_function']}:"
+                        f"{record['slice_offset']}:"
+                        f"{record['slice_length']}:{record['fill_value']}" or
+                        record["relation_kind"] !=
+                        "bounded-stack-local-subobject-fill" or
+                        record["transform"] !=
+                        "llvm-exact-stack-fill-stores" or
+                        record["write_effect"] !=
+                        "caller-stack-local-subobject-fill" or
+                        record["fail_closed_on_ambiguity"] is not True
+                        for record in stack_local_fills)):
+                fail("LLVM stack-local fill sidecar is not admissible")
             arena_identity_keys = [
                 (record["caller_function"],
                  record["call_instruction_ordinal"],

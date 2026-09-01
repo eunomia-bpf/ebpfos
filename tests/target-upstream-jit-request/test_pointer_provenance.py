@@ -837,6 +837,31 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
   def test_exact_pointer_provenance_sidecar(self) -> None:
     with tempfile.TemporaryDirectory() as directory:
       tmp_path = Path(directory)
+      authenticated_dir = tmp_path / "authenticated-image"
+      authenticated_dir.mkdir()
+      authenticated_sidecar = \
+          authenticated_dir / "llvm-pointer-provenance.json"
+      authenticated_sidecar.write_bytes(b'{"authenticated":true}\n')
+      authenticated_manifest = {"artifacts": {
+          authenticated_sidecar.name: {
+              "bytes": authenticated_sidecar.stat().st_size,
+              "sha256": request.source_component.sha256_file(
+                  authenticated_sidecar),
+          },
+      }}
+      identical_sidecar = tmp_path / "identical-provenance.json"
+      identical_sidecar.write_bytes(authenticated_sidecar.read_bytes())
+      self.assertEqual(
+          request.authenticated_pointer_provenance(
+              authenticated_dir, authenticated_manifest, identical_sidecar),
+          authenticated_sidecar)
+      mismatched_sidecar = tmp_path / "mismatched-provenance.json"
+      mismatched_sidecar.write_bytes(b'{"authenticated":null}\n')
+      with self.assertRaisesRegex(
+          request.RequestError,
+          "provided LLVM pointer provenance differs from the load image"):
+        request.authenticated_pointer_provenance(
+            authenticated_dir, authenticated_manifest, mismatched_sidecar)
       plugin = tmp_path / "ebpfos-pointer-provenance"
       flags = subprocess.check_output(
         [
@@ -867,6 +892,10 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
         struct local_wait {
           void *key;
           struct local_link entry;
+        };
+        struct local_fill {
+          unsigned long prefix[4];
+          unsigned long slice[3];
         };
         struct owner_operations {
           char padding[48];
@@ -902,6 +931,8 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
         void *__dentry_cache;
         struct wait_bucket wait_table[256];
         extern void __ebpfos_koperation_test_fail(void);
+        extern void __ebpfos_component_llvm_memset_p0_i64(
+            void *, unsigned char, unsigned long, _Bool);
         __attribute__((noinline))
         static void touch_owner(struct list_head *lru) {
           lru->value |= 1;
@@ -963,6 +994,58 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
         unsigned long reject_stack_pointer_identity(void) {
           unsigned long local = 0;
           return pointer_bucket(&local)->value;
+        }
+        __attribute__((section("fill"), noinline, optnone, used))
+        unsigned long exact_stack_fill(void) {
+          struct local_fill local;
+          __ebpfos_component_llvm_memset_p0_i64(
+              &local.slice, 0, sizeof(local.slice), 0);
+          return local.slice[0];
+        }
+        __attribute__((section("fill"), noinline, optnone, used))
+        unsigned long exact_nonzero_stack_fill(void) {
+          struct local_fill local;
+          __ebpfos_component_llvm_memset_p0_i64(
+              &local.slice, 0xa5, sizeof(local.slice), 0);
+          return local.slice[0];
+        }
+        __attribute__((section("negative"), noinline, optnone, used))
+        void reject_dynamic_stack_fill(unsigned long length) {
+          struct local_fill local;
+          __ebpfos_component_llvm_memset_p0_i64(
+              &local.slice, 0, length, 0);
+        }
+        __attribute__((section("negative"), noinline, optnone, used))
+        void reject_ambiguous_stack_fill(_Bool select_right) {
+          struct local_fill left;
+          struct local_fill right;
+          void *slice = select_right ? &right.slice : &left.slice;
+          __ebpfos_component_llvm_memset_p0_i64(
+              slice, 0, sizeof(left.slice), 0);
+        }
+        __attribute__((section("negative"), noinline, optnone, used))
+        void reject_out_of_bounds_stack_fill(void) {
+          struct local_fill local;
+          __ebpfos_component_llvm_memset_p0_i64(
+              (unsigned char *)&local + 48, 0, 16, 0);
+        }
+        __attribute__((section("negative"), noinline, optnone, used))
+        void reject_volatile_stack_fill(void) {
+          struct local_fill local;
+          __ebpfos_component_llvm_memset_p0_i64(
+              &local.slice, 0, sizeof(local.slice), 1);
+        }
+        __attribute__((section("negative"), noinline, optnone, used))
+        void reject_misaligned_stack_fill(void) {
+          struct local_fill local;
+          __ebpfos_component_llvm_memset_p0_i64(
+              (unsigned char *)&local + 33, 0, 16, 0);
+        }
+        __attribute__((section("negative"), noinline, optnone, used))
+        void reject_non_multiple_stack_fill(void) {
+          struct local_fill local;
+          __ebpfos_component_llvm_memset_p0_i64(
+              &local.slice, 0, 15, 0);
         }
         __attribute__((noinline))
         static void drop_inode(struct dentry *slot) {
@@ -1030,6 +1113,31 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
           ["clang", "-target", "bpf", "-O1", "-g", "-S", "-emit-llvm",
            str(c_source), "-o", str(source)], check=True)
       source_ir = source.read_text()
+      malformed_ir, malformed_declarations = re.subn(
+          r"(declare[^\n]*@__ebpfos_component_llvm_memset_p0_i64\("
+          r"[^\n]*i1 noundef zeroext)(\))",
+          r"\1, ...\2", source_ir)
+      self.assertEqual(malformed_declarations, 1)
+      malformed_source = tmp_path / "malformed-signature.ll"
+      malformed_source.write_text(malformed_ir)
+      malformed_result = subprocess.run(
+        [
+            str(plugin),
+            str(malformed_source),
+            "/sys/kernel/btf/vmlinux",
+            "/usr/local/sbin/bpftool",
+            "0xffffffff90000000",
+            "33554432",
+            str(tmp_path / "malformed-transformed.ll"),
+            str(tmp_path / "malformed-provenance.json"),
+        ],
+        text=True,
+        capture_output=True,
+    )
+      self.assertNotEqual(malformed_result.returncode, 0)
+      self.assertIn(
+          "eBPFOS exact stack-local subobject fill is absent",
+          malformed_result.stderr)
       source_consumer = re.search(
           r"define[^@]*@consume_inode\([^}]+\}", source_ir)
       self.assertIsNotNone(source_consumer)
@@ -1066,10 +1174,13 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
         ],
         check=True,
     )
+      subprocess.run(
+          ["opt", "--passes=verify", "-disable-output", str(transformed)],
+          check=True)
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v25")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v26")
       self.assertEqual(len(payload["call_depth_reductions"]), 1)
       depth_reduction = payload["call_depth_reductions"][0]
       self.assertEqual(depth_reduction["caller_function"], "consume_inode")
@@ -1135,6 +1246,76 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
       self.assertEqual(stack_initializer["write_effect"],
                        "caller-stack-local-initialization")
       self.assertTrue(stack_initializer["fail_closed_on_ambiguity"])
+      self.assertEqual(len(payload["stack_local_fills"]), 2)
+      stack_fills = {
+          record["caller_function"]: record
+          for record in payload["stack_local_fills"]}
+      stack_fill = stack_fills["exact_stack_fill"]
+      self.assertEqual(stack_fill["caller_function"], "exact_stack_fill")
+      self.assertEqual(
+          stack_fill["callee_function"],
+          "__ebpfos_component_llvm_memset_p0_i64")
+      self.assertGreater(stack_fill["call_instruction_ordinal"], 0)
+      self.assertEqual(stack_fill["alloca_object_span"], 56)
+      self.assertEqual(stack_fill["slice_offset"], 32)
+      self.assertEqual(stack_fill["slice_length"], 24)
+      self.assertEqual(stack_fill["fill_value"], 0)
+      self.assertEqual(stack_fill["slice_alignment"], 8)
+      self.assertEqual(stack_fill["store_width_bytes"], 8)
+      self.assertEqual(stack_fill["store_count"], 3)
+      self.assertFalse(stack_fill["input_is_volatile"])
+      self.assertTrue(stack_fill["emitted_stores_volatile"])
+      self.assertEqual(
+          stack_fill["identity"],
+          "llvm-exact-stack-local-fill:exact_stack_fill:"
+          f"{stack_fill['call_instruction_ordinal']}->"
+          "__ebpfos_component_llvm_memset_p0_i64:32:24:0")
+      self.assertEqual(
+          stack_fill["relation_kind"],
+          "bounded-stack-local-subobject-fill")
+      self.assertEqual(
+          stack_fill["transform"], "llvm-exact-stack-fill-stores")
+      self.assertEqual(
+          stack_fill["write_effect"],
+          "caller-stack-local-subobject-fill")
+      self.assertTrue(stack_fill["fail_closed_on_ambiguity"])
+      nonzero_stack_fill = stack_fills["exact_nonzero_stack_fill"]
+      self.assertEqual(nonzero_stack_fill["alloca_object_span"], 56)
+      self.assertEqual(nonzero_stack_fill["slice_offset"], 32)
+      self.assertEqual(nonzero_stack_fill["slice_length"], 24)
+      self.assertEqual(nonzero_stack_fill["fill_value"], 0xa5)
+      self.assertEqual(nonzero_stack_fill["slice_alignment"], 8)
+      self.assertEqual(nonzero_stack_fill["store_count"], 3)
+      self.assertFalse(nonzero_stack_fill["input_is_volatile"])
+      self.assertTrue(nonzero_stack_fill["emitted_stores_volatile"])
+      exact_fill_ir = re.search(
+          r"define[^@]*@exact_stack_fill\([^}]+\}", pre_inline_ir)
+      self.assertIsNotNone(exact_fill_ir)
+      self.assertNotIn(
+          "call void @__ebpfos_component_llvm_memset_p0_i64",
+          exact_fill_ir.group(0))
+      self.assertEqual(
+          exact_fill_ir.group(0).count("store volatile i64 0"), 3)
+      nonzero_fill_ir = re.search(
+          r"define[^@]*@exact_nonzero_stack_fill\([^}]+\}", pre_inline_ir)
+      self.assertIsNotNone(nonzero_fill_ir)
+      self.assertNotIn(
+          "call void @__ebpfos_component_llvm_memset_p0_i64",
+          nonzero_fill_ir.group(0))
+      self.assertEqual(
+          nonzero_fill_ir.group(0).count(
+              "store volatile i64 -6510615555426900571"), 3)
+      for rejected_function in (
+          "reject_dynamic_stack_fill", "reject_ambiguous_stack_fill",
+          "reject_out_of_bounds_stack_fill", "reject_volatile_stack_fill",
+          "reject_misaligned_stack_fill",
+          "reject_non_multiple_stack_fill"):
+        rejected_ir = re.search(
+            rf"define[^@]*@{rejected_function}\([^}}]+\}}", pre_inline_ir)
+        self.assertIsNotNone(rejected_ir)
+        self.assertIn(
+            "call void @__ebpfos_component_llvm_memset_p0_i64",
+            rejected_ir.group(0))
       self.assertEqual(len(payload["arena_pointer_identities"]), 1)
       pointer_identity = payload["arena_pointer_identities"][0]
       self.assertEqual(pointer_identity["caller_function"], "consume_inode")
