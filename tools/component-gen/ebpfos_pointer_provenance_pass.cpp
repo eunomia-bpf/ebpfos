@@ -335,6 +335,14 @@ struct QuiescentRetryChunk {
   uint64_t maximum_loop_retries = 0;
 };
 
+struct PointerTraversalLoop {
+  LLVMValueRef function = nullptr;
+  LLVMValueRef induction = nullptr;
+  LLVMValueRef progress_load = nullptr;
+  LLVMValueRef backedge = nullptr;
+  unsigned backedge_successor_index = 0;
+};
+
 std::string generated_koperation_descriptor_identity(
     LLVMValueRef function) {
   static constexpr char prefix[] = "__ebpfos_koperation_";
@@ -1793,6 +1801,72 @@ std::vector<QuiescentRetryChunk> discover_quiescent_retry_chunks(
             chunks[index - 1].header == chunks[index].header)
             fail("LLVM quiescent retry chunk identity is ambiguous");
     return chunks;
+}
+
+std::vector<PointerTraversalLoop> discover_pointer_traversal_loops(
+    LLVMModuleRef module) {
+    std::vector<PointerTraversalLoop> loops;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        for (LLVMBasicBlockRef header = LLVMGetFirstBasicBlock(function); header;
+             header = LLVMGetNextBasicBlock(header)) {
+            std::vector<PointerTraversalLoop> candidates;
+            for (LLVMValueRef induction = LLVMGetFirstInstruction(header);
+                 induction && LLVMIsAPHINode(induction);
+                 induction = LLVMGetNextInstruction(induction)) {
+                if (LLVMGetTypeKind(LLVMTypeOf(induction)) != 12 ||
+                    LLVMCountIncoming(induction) != 2)
+                    continue;
+                for (unsigned incoming = 0; incoming < 2; ++incoming) {
+                    LLVMValueRef progress =
+                        LLVMGetIncomingValue(induction, incoming);
+                    LLVMBasicBlockRef latch =
+                        LLVMGetIncomingBlock(induction, incoming);
+                    if (!progress || !LLVMIsALoadInst(progress) ||
+                        LLVMGetTypeKind(LLVMTypeOf(progress)) != 12 ||
+                        LLVMGetNumOperands(progress) != 1 ||
+                        LLVMGetOperand(progress, 0) != induction ||
+                        !LLVMGetVolatile(progress))
+                        continue;
+                    LLVMValueRef backedge =
+                        LLVMGetBasicBlockTerminator(latch);
+                    if (!backedge || !LLVMIsABranchInst(backedge) ||
+                        !has_mustprogress_loop_metadata(module, backedge))
+                        continue;
+                    unsigned header_edges = 0;
+                    unsigned successor_index = 0;
+                    for (unsigned successor = 0;
+                         successor < LLVMGetNumSuccessors(backedge);
+                         ++successor) {
+                        if (LLVMGetSuccessor(backedge, successor) != header)
+                            continue;
+                        successor_index = successor;
+                        ++header_edges;
+                    }
+                    if (header_edges != 1)
+                        continue;
+                    candidates.push_back(
+                        {function, induction, progress, backedge,
+                         successor_index});
+                }
+            }
+            if (candidates.size() == 1)
+                loops.push_back(candidates.front());
+        }
+    }
+    std::sort(loops.begin(), loops.end(),
+              [](const PointerTraversalLoop &left,
+                 const PointerTraversalLoop &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  return instruction_ordinal(left.function, left.backedge) <
+                         instruction_ordinal(right.function, right.backedge);
+              });
+    for (size_t index = 1; index < loops.size(); ++index)
+        if (loops[index - 1].function == loops[index].function &&
+            loops[index - 1].backedge == loops[index].backedge)
+            fail("LLVM pointer traversal loop identity is ambiguous");
+    return loops;
 }
 
 void materialize_quiescent_retry_chunks(
@@ -5460,6 +5534,9 @@ guard_arena_offset(context, builder, relation.null_compare,
     LLVMDisposeBuilder(builder);
   }
 
+  const std::vector<PointerTraversalLoop> pointer_traversal_loops =
+      discover_pointer_traversal_loops(module);
+
   if (LLVMPrintModuleToFile(module, transformed_output.c_str(), &message)) {
     const std::string detail =
         message ? message : "cannot write transformed LLVM IR";
@@ -5499,7 +5576,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v31\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v32\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -6141,6 +6218,46 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"llvm-loop-carried-ssa-quiescent-exit\"\n"
             << "    }"
             << (index + 1 == quiescent_retry_chunks.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"pointer_traversal_loops\": [\n";
+  for (size_t index = 0; index < pointer_traversal_loops.size(); ++index) {
+    const PointerTraversalLoop &relation = pointer_traversal_loops[index];
+    const unsigned induction_ordinal = instruction_ordinal(
+        relation.function, relation.induction);
+    const unsigned progress_ordinal = instruction_ordinal(
+        relation.function, relation.progress_load);
+    const unsigned backedge_ordinal = instruction_ordinal(
+        relation.function, relation.backedge);
+    const std::string identity =
+        "llvm-pointer-traversal-loop:" + name(relation.function) + ":" +
+        std::to_string(induction_ordinal) + ":" +
+        std::to_string(progress_ordinal) + ":" +
+        std::to_string(backedge_ordinal);
+    sidecar << "    {\n"
+            << "      \"backedge_instruction_ordinal\": "
+            << backedge_ordinal << ",\n"
+            << "      \"backedge_successor_index\": "
+            << relation.backedge_successor_index << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"induction_incoming_count\": 2,\n"
+            << "      \"induction_phi_instruction_ordinal\": "
+            << induction_ordinal << ",\n"
+            << "      \"loop_metadata\": \"llvm.loop.mustprogress\",\n"
+            << "      \"progress_load_instruction_ordinal\": "
+            << progress_ordinal << ",\n"
+            << "      \"progress_load_source\": "
+               "\"loop-carried-pointer-phi\",\n"
+            << "      \"progress_load_volatile\": true,\n"
+            << "      \"relation_kind\": "
+               "\"volatile-pointer-induction-loop\",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\"\n"
+            << "    }"
+            << (index + 1 == pointer_traversal_loops.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"

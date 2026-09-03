@@ -829,6 +829,109 @@ long __wrap_syscall(long number, ...)
         request.RequestError, "sidecar is incomplete"):
       request.validate_quiescent_retry_chunks([malformed])
 
+  def test_pointer_traversal_sidecar_and_projection_are_exact(self) -> None:
+    relation = {
+        "backedge_instruction_ordinal": 9,
+        "backedge_successor_index": 0,
+        "fail_closed_on_ambiguity": True,
+        "function": "walk_nodes",
+        "identity": "llvm-pointer-traversal-loop:walk_nodes:2:7:9",
+        "induction_incoming_count": 2,
+        "induction_phi_instruction_ordinal": 2,
+        "loop_metadata": "llvm.loop.mustprogress",
+        "progress_load_instruction_ordinal": 7,
+        "progress_load_source": "loop-carried-pointer-phi",
+        "progress_load_volatile": True,
+        "relation_kind": "volatile-pointer-induction-loop",
+        "transform": "authentication-only-no-ir-rewrite",
+    }
+    self.assertEqual(
+        request.validate_pointer_traversal_loops([relation]), [relation])
+    self.assertEqual(
+        successor_image.validate_pointer_traversal_loops([relation]),
+        [relation])
+    malformed = dict(relation, progress_load_volatile=False)
+    with self.assertRaisesRegex(
+        request.RequestError, "pointer-traversal sidecar is not admissible"):
+      request.validate_pointer_traversal_loops([malformed])
+
+    owner_id = "sha256:" + "12" * 32
+    original_load = struct.pack(
+        "<BBhi", request.BPF_LDX_DW, 8 | 8 << 4, 0, 0)
+    program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_CALL, 0, 0,
+                    request.BPF_FUNC_KTIME_GET_NS),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, -3, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    load_id = "sha256:" + "34" * 32
+    projected = request.project_pointer_traversal_loops(
+        program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 1,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(projected), 1)
+    self.assertEqual(projected[0]["pointer_load_identity"], load_id)
+    self.assertEqual(projected[0]["backedge_instructions"], [3])
+    self.assertEqual(
+        bytes(program[24:32]),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0))
+    self.assertTrue(
+        projected[0][
+            "publication_requires_identity_bound_native_traversal_restoration"])
+
+    terminal_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_MOV64_IMM, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_CALL, 0, 0,
+                    request.BPF_FUNC_KTIME_GET_NS),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, -3, 0),
+    )))
+    terminal_projection = request.project_pointer_traversal_loops(
+        terminal_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(terminal_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 1,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(terminal_projection), 1)
+    self.assertEqual(
+        bytes(terminal_program[-8:]),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
+
+    bridged_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_JA, 0, 1, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, -2, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    bridged_projection = request.project_pointer_traversal_loops(
+        bridged_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(bridged_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 1,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(bridged_projection), 1)
+    self.assertEqual(
+        bridged_projection[0]["forward_bridge_instructions"], [0])
+    self.assertEqual(
+        bytes(bridged_program[:8]),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 0, 0, 0))
+
   def test_successor_terminal_effect_sidecar_optional_and_bounded(self) -> None:
     _, _, _, _, _, relation = terminal_fixture()
 
@@ -1458,6 +1561,7 @@ long __wrap_syscall(long number, ...)
     provenance = {
         "bounded_scalar_address_offsets": [],
         "llvm_sha256": "sha256:" + "56" * 32,
+        "pointer_traversal_loops": [],
         "quiescent_retry_chunks": [relation],
         "read_only_pointer_returns": [],
         "records": [],
@@ -2717,11 +2821,15 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v31")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v32")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
           payload["quiescent_retry_chunks"])
+      self.assertEqual(
+          request.validate_pointer_traversal_loops(
+              payload["pointer_traversal_loops"]),
+          payload["pointer_traversal_loops"])
       self.assertEqual(len(payload["terminal_effect_calls"]), 1)
       terminal = payload["terminal_effect_calls"][0]
       self.assertEqual(terminal["caller_function"], "exact_terminal_effect")

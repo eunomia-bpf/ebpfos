@@ -61,6 +61,7 @@ MAX_ARENAS = 8
 MAX_KFUNC_RELOCATIONS = 32
 MAX_TERMINAL_KOP_PAIRS = 32
 MAX_QUIESCENT_RETRY_CHUNKS = 32
+MAX_POINTER_TRAVERSAL_LOOPS = 8192
 TERMINAL_SOURCE_TEMPLATE = "pause"
 TERMINAL_SOURCE_TEMPLATE_SHA256 = source_component.sha256_bytes(
     TERMINAL_SOURCE_TEMPLATE.encode())
@@ -731,6 +732,236 @@ def register_survives_in_body(body: bytes, first: int, second: int,
         pending.extend((successor, next_clobbered)
                        for successor in successors(index))
     return reached
+
+
+def project_pointer_traversal_loops(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        body_offsets: Mapping[str, int],
+        pointer_loads: Sequence[Mapping[str, Any]],
+        relations: Sequence[Mapping[str, Any]],
+        excluded_backedges: set[int], sidecar_sha256: str,
+        llvm_sha256: str) -> list[dict[str, Any]]:
+    """Make LLVM-authenticated pointer traversals finite for verification.
+
+    Typed pointer loads are projected to register copies for the upstream
+    verifier.  A loop carried by such a load would otherwise have no visible
+    progress.  This suppresses only the matching BPF backedges and records the
+    exact native-restoration obligation; it never infers pointer identity.
+    """
+    def reachable_instructions(body: bytes) -> set[int]:
+        count = len(body) // 8
+        starts = set(range(count)) - {
+            index + 1 for index in range(count - 1)
+            if body[index * 8] == BPF_LDDW}
+        pending = [0]
+        reached = set()
+        while pending:
+            index = pending.pop()
+            if index in reached or index == count:
+                continue
+            if index not in starts:
+                return set()
+            reached.add(index)
+            opcode, _, offset, _ = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            if opcode == BPF_EXIT:
+                successors = []
+            elif opcode == BPF_LDDW:
+                successors = [index + 2]
+            elif opcode & 0x07 in (5, 6) and opcode not in (BPF_CALL, 0x8d):
+                successors = [index + 1 + offset]
+                if opcode & 0xf0:
+                    successors.append(index + 1)
+            else:
+                successors = [index + 1]
+            if any(not 0 <= successor <= count for successor in successors):
+                return set()
+            pending.extend(successors)
+        return reached
+
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    relations_by_owner: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for relation in relations:
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM pointer-traversal component is not unique")
+        relations_by_owner[matches[0]["id"]].append(relation)
+
+    loads_by_owner: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for load in pointer_loads:
+        loads_by_owner[load["owner_component_identity"]].append(load)
+
+    projections = []
+    for owner in owners:
+        owner_relations = sorted(
+            relations_by_owner.get(owner["id"], []),
+            key=lambda value: value["progress_load_instruction_ordinal"])
+        if not owner_relations:
+            continue
+        output_start = body_offsets[owner["id"]]
+        instruction_base = output_start // 8
+        instruction_count = owner["bytes"] // 8
+        body = bytes(program[output_start:output_start + owner["bytes"]])
+        instruction_starts = set(range(instruction_count)) - {
+            index + 1 for index in range(instruction_count - 1)
+            if body[index * 8] == BPF_LDDW}
+        backedges = []
+        for index in sorted(instruction_starts):
+            opcode, _, offset, _ = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            global_instruction = instruction_base + index
+            if (opcode & 0x07 not in (5, 6) or
+                    opcode in (BPF_CALL, BPF_EXIT) or offset >= 0 or
+                    global_instruction in excluded_backedges):
+                continue
+            loop_start = index + 1 + offset
+            if loop_start in instruction_starts and loop_start < index:
+                backedges.append((index, loop_start))
+
+        self_loads = []
+        for load in sorted(loads_by_owner.get(owner["id"], []),
+                           key=lambda value: value["instruction"]):
+            local_instruction = load["instruction"] - instruction_base
+            original = bytes.fromhex(load["original_bpf_instruction"])
+            if len(original) != 8:
+                fail("LLVM pointer-traversal load identity is malformed")
+            opcode, registers, offset, immediate = struct.unpack(
+                "<BBhi", original)
+            destination = registers & 15
+            source = registers >> 4
+            placeholder = struct.pack(
+                "<BBhi", BPF_MOV64_REG,
+                destination | source << 4, 0, 0)
+            if (opcode != BPF_LDX_DW or destination != source or
+                    offset or immediate or
+                    bytes(program[load["instruction"] * 8:
+                                  load["instruction"] * 8 + 8]) !=
+                    placeholder or
+                    not any(loop_start <= local_instruction < backedge
+                            for backedge, loop_start in backedges)):
+                continue
+            self_loads.append((local_instruction, load))
+        if len(self_loads) != len(owner_relations):
+            continue
+
+        assignments: list[list[tuple[int, int]]] = [
+            [] for _ in owner_relations]
+        for backedge, loop_start in backedges:
+            candidates = [
+                index for index, (instruction, _) in enumerate(self_loads)
+                if loop_start <= instruction < backedge]
+            if not candidates:
+                continue
+            assignments[max(candidates)].append((backedge, loop_start))
+        if any(not values for values in assignments):
+            continue
+
+        trial = bytearray(body)
+        for edges in assignments:
+            for backedge, _ in edges:
+                original = bytes(trial[backedge * 8:(backedge + 1) * 8])
+                opcode, registers, _, _ = struct.unpack("<BBhi", original)
+                if backedge == instruction_count - 1:
+                    specialized = struct.pack("<BBhi", BPF_EXIT, 0, 0, 0)
+                else:
+                    register = registers & 15 if opcode != BPF_JA else 0
+                    specialized = struct.pack(
+                        "<BBhi", BPF_MOV64_REG,
+                        register | register << 4, 0, 0)
+                trial[backedge * 8:(backedge + 1) * 8] = specialized
+
+        bridge_assignments: list[list[int]] = [
+            [] for _ in owner_relations]
+        while True:
+            reached = reachable_instructions(bytes(trial))
+            if reached == instruction_starts:
+                break
+            if not reached:
+                break
+            bridge = None
+            for index in sorted(reached):
+                opcode, _, offset, immediate = struct.unpack_from(
+                    "<BBhi", trial, index * 8)
+                if opcode != BPF_JA or offset <= 0 or immediate or \
+                        index + 1 in reached:
+                    continue
+                target = index + 1 + offset
+                candidates = [
+                    relation_index for relation_index,
+                    (progress, _) in enumerate(self_loads)
+                    if index < progress < target]
+                if not candidates:
+                    continue
+                bridge = (index, min(candidates))
+                break
+            if bridge is None:
+                break
+            index, relation_index = bridge
+            trial[index * 8:(index + 1) * 8] = struct.pack(
+                "<BBhi", BPF_MOV64_REG, 0, 0, 0)
+            bridge_assignments[relation_index].append(index)
+        if reachable_instructions(bytes(trial)) != instruction_starts:
+            continue
+
+        for relation_index, (relation, (progress_instruction, load), edges) \
+                in enumerate(zip(owner_relations, self_loads, assignments)):
+            backedge_indices = [backedge for backedge, _ in edges]
+            modified_indices = sorted(
+                backedge_indices + bridge_assignments[relation_index])
+            original_bytes = b"".join(
+                body[index * 8:(index + 1) * 8]
+                for index in modified_indices)
+            specialized_bytes = b"".join(
+                trial[index * 8:(index + 1) * 8]
+                for index in modified_indices)
+            for index in modified_indices:
+                place = output_start + index * 8
+                program[place:place + 8] = trial[
+                    index * 8:(index + 1) * 8]
+            global_backedges = [
+                instruction_base + backedge for backedge in backedge_indices]
+            global_loop_starts = [
+                instruction_base + loop_start for _, loop_start in edges]
+            global_bridges = [
+                instruction_base + index
+                for index in bridge_assignments[relation_index]]
+            projections.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-llvm-pointer-traversal-v1",
+                    relation["identity"], owner["id"], load["identity"],
+                    sidecar_sha256, llvm_sha256, original_bytes,
+                    specialized_bytes, *global_backedges),
+                "source_relation_identity": relation["identity"],
+                "source_relation": dict(relation),
+                "source_sidecar_sha256": sidecar_sha256,
+                "resolved_llvm_sha256": llvm_sha256,
+                "component_identity": owner["id"],
+                "pointer_load_identity": load["identity"],
+                "pointer_progress_instruction":
+                    instruction_base + progress_instruction,
+                "backedge_instructions": global_backedges,
+                "loop_start_instructions": global_loop_starts,
+                "forward_bridge_instructions": global_bridges,
+                "verifier_backedge_executions": 0,
+                "original_canonical_control_flow_sha256":
+                    source_component.sha256_bytes(original_bytes),
+                "verifier_projected_control_flow_sha256":
+                    source_component.sha256_bytes(specialized_bytes),
+                "verifier_projection":
+                    "single-pass-llvm-authenticated-pointer-traversal",
+                "publication_requires_identity_bound_native_traversal_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+    return projections
 
 
 def bpf_tagged_pointer_lineage_before(
@@ -3074,6 +3305,68 @@ def validate_quiescent_retry_chunks(
     return records
 
 
+POINTER_TRAVERSAL_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_successor_index",
+    "fail_closed_on_ambiguity", "function", "identity",
+    "induction_incoming_count", "induction_phi_instruction_ordinal",
+    "loop_metadata", "progress_load_instruction_ordinal",
+    "progress_load_source", "progress_load_volatile", "relation_kind",
+    "transform",
+}
+
+
+def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
+    """Validate LLVM-authenticated loop-carried pointer loads."""
+    if (not isinstance(records, list) or
+            len(records) > MAX_POINTER_TRAVERSAL_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != POINTER_TRAVERSAL_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM pointer-traversal sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "induction_incoming_count", "induction_phi_instruction_ordinal",
+        "progress_load_instruction_ordinal",
+    )
+    if any(
+            not isinstance(record["function"], str) or
+            not record["function"] or
+            not isinstance(record["identity"], str) or
+            not record["identity"] or
+            any(type(record[field]) is not int for field in integer_fields)
+            for record in records):
+        fail("LLVM pointer-traversal sidecar is not admissible")
+    keys = [
+        (record["function"], record["backedge_instruction_ordinal"])
+        for record in records]
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM pointer-traversal sidecar is not admissible")
+    for record in records:
+        expected_identity = (
+            "llvm-pointer-traversal-loop:" + record["function"] +
+            f":{record['induction_phi_instruction_ordinal']}:" +
+            f"{record['progress_load_instruction_ordinal']}:" +
+            f"{record['backedge_instruction_ordinal']}")
+        if (record["backedge_instruction_ordinal"] <= 0 or
+                record["backedge_successor_index"] not in (0, 1) or
+                record["induction_incoming_count"] != 2 or
+                record["induction_phi_instruction_ordinal"] <= 0 or
+                record["progress_load_instruction_ordinal"] <= 0 or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["progress_load_source"] !=
+                "loop-carried-pointer-phi" or
+                record["progress_load_volatile"] is not True or
+                record["relation_kind"] !=
+                "volatile-pointer-induction-loop" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM pointer-traversal sidecar is not admissible")
+    return records
+
+
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
@@ -3083,12 +3376,12 @@ def load_pointer_provenance(
             "call_depth_reductions", "module",
             "exact_aligned_copies",
             "mutable_propagations", "pointer_links", "progress_induction",
-            "quiescent_retry_chunks",
+            "pointer_traversal_loops", "quiescent_retry_chunks",
             "read_only_pointer_returns", "records",
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers", "terminal_effect_calls"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v31":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v32":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -3099,6 +3392,7 @@ def load_pointer_provenance(
     validate_exact_aligned_copies(payload["exact_aligned_copies"])
     validate_terminal_effect_calls(payload["terminal_effect_calls"])
     validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
+    validate_pointer_traversal_loops(payload["pointer_traversal_loops"])
     call_depth_required = {
         "call_depth_effect", "call_instruction_ordinal", "callee_function",
         "caller_function", "fail_closed_on_ambiguity", "identity",
@@ -6970,6 +7264,13 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
+    pointer_traversal_projections = project_pointer_traversal_loops(
+        program, selected, body_offsets, pointer_loads,
+        pointer_provenance["pointer_traversal_loops"],
+        restoration_retry_backedges | quiescent_retry_backedges,
+        pointer_provenance["sidecar_sha256"],
+        pointer_provenance["llvm_sha256"])
+
     pointer_projection_accesses = []
 
     pointer_copy_scalarizations = []
@@ -7493,6 +7794,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "bounded_scalar_publication_groups":
             bounded_scalar_publication_groups,
         "verifier_pointer_load_relocations": pointer_loads,
+        "verifier_pointer_traversal_projections":
+            pointer_traversal_projections,
         "verifier_pointer_projection_accesses":
             pointer_projection_accesses,
         "compiler_call_relocations": calls,

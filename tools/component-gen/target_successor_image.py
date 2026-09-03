@@ -526,6 +526,67 @@ def validate_quiescent_retry_chunks(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+POINTER_TRAVERSAL_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_successor_index",
+    "fail_closed_on_ambiguity", "function", "identity",
+    "induction_incoming_count", "induction_phi_instruction_ordinal",
+    "loop_metadata", "progress_load_instruction_ordinal",
+    "progress_load_source", "progress_load_volatile", "relation_kind",
+    "transform",
+}
+MAX_POINTER_TRAVERSAL_LOOPS = 8192
+
+
+def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_POINTER_TRAVERSAL_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != POINTER_TRAVERSAL_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM pointer traversal sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "induction_incoming_count", "induction_phi_instruction_ordinal",
+        "progress_load_instruction_ordinal",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM pointer traversal sidecar is not admissible")
+        expected_identity = (
+            "llvm-pointer-traversal-loop:" + record["function"] +
+            f":{record['induction_phi_instruction_ordinal']}:" +
+            f"{record['progress_load_instruction_ordinal']}:" +
+            f"{record['backedge_instruction_ordinal']}")
+        if (record["backedge_instruction_ordinal"] <= 0 or
+                record["backedge_successor_index"] not in (0, 1) or
+                record["induction_incoming_count"] != 2 or
+                record["induction_phi_instruction_ordinal"] <= 0 or
+                record["progress_load_instruction_ordinal"] <= 0 or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["progress_load_source"] !=
+                "loop-carried-pointer-phi" or
+                record["progress_load_volatile"] is not True or
+                record["relation_kind"] !=
+                "volatile-pointer-induction-loop" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM pointer traversal sidecar is not admissible")
+        keys.append((record["function"],
+                     record["backedge_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM pointer traversal sidecar is not admissible")
+    return records
+
+
 def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, Any]]]:
     """Expose direct runtime pointer loads to the upstream verifier backend.
 
@@ -1675,6 +1736,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "terminal_effect_calls")
             quiescent_retry_chunks = provenance_payload.get(
                 "quiescent_retry_chunks")
+            pointer_traversal_loops = provenance_payload.get(
+                "pointer_traversal_loops")
             read_only_pointer_returns = provenance_payload.get(
                 "read_only_pointer_returns")
             stack_local_initializers = provenance_payload.get(
@@ -1691,6 +1754,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             validate_exact_aligned_copies(exact_aligned_copies)
             validate_terminal_effect_calls(terminal_effect_calls)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
+            validate_pointer_traversal_loops(pointer_traversal_loops)
             progress_required = {
                 "allocator_cache_global", "arena_root_binding_count",
                 "arena_root_symbol",
@@ -1815,12 +1879,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "call_depth_reductions", "module",
                     "exact_aligned_copies",
                     "mutable_propagations", "progress_induction",
-                    "pointer_links", "read_only_pointer_returns", "records",
+                    "pointer_links", "pointer_traversal_loops",
+                    "read_only_pointer_returns", "records",
                     "stack_local_copies", "stack_local_fills",
                     "stack_local_initializers", "terminal_effect_calls",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v31" or
+                    "ebpfos-llvm-pointer-provenance-v32" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or
