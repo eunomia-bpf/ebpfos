@@ -34,6 +34,9 @@ import whole_image
 
 FORMAT_VERSION = 1
 PAGE_BYTES = 4096
+BPF_CALL = 0x85
+BPF_LDDW = 0x18
+BPF_PSEUDO_CALL = 1
 PERMISSION_RIGHTS = {"r": 1, "rw": 3, "rx": 5}
 PORTAL_DIRECTIONS = {"bpf-to-native": 1, "native-to-bpf": 2}
 IDT_ENTRIES = 256
@@ -156,6 +159,80 @@ def bpf_implicit_data_addend(buffer: bytes | bytearray, place: int,
             fail("BPF implicit ABS32 relocation site is truncated")
         return struct.unpack_from("<i", buffer, place)[0]
     fail("BPF relocation type has no implicit data-addend semantics")
+
+
+def deferred_upstream_kfunc_relocation(
+        buffer: bytes | bytearray, place: int, virtual_base: int,
+        value: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Authenticate one canonical call left for the upstream verifier/JIT."""
+    provenance = value.get("provenance")
+    application = value.get("application")
+    if (provenance != "llvm-btf-kfunc-provenance" and
+            application != "compiler-service-required"):
+        return None
+    if (provenance != "llvm-btf-kfunc-provenance" or
+            application != "compiler-service-required" or
+            value.get("relocation") != "R_BPF_64_32" or
+            value.get("type") != 10 or value.get("addend") != 0 or
+            value.get("addend_kind") != "implicit" or
+            value.get("native_fallback") != 0 or
+            value.get("donor_resource") is True or
+            not isinstance(value.get("id"), str) or
+            not isinstance(value.get("provider_id"), str) or
+            not isinstance(value.get("symbol"), str) or
+            not isinstance(value.get("kfunc_btf_id"), int) or
+            value["kfunc_btf_id"] <= 0 or
+            not isinstance(value.get("object_btf_id"), int) or
+            value["object_btf_id"] <= 0 or place < 0 or place & 7 or
+            place + 8 > len(buffer)):
+        fail("upstream BTF kfunc relocation identity is malformed")
+    instruction = struct.unpack_from("<BBhi", buffer, place)
+    if instruction != (BPF_CALL, BPF_PSEUDO_CALL << 4, 0, -1):
+        fail("upstream BTF kfunc relocation placeholder is not canonical")
+    return {
+        "id": value["id"], "isa": "bpf",
+        "place": virtual_base + place,
+        "applied_value": -1, "type": value["relocation"],
+        "resolution": "upstream-linux-verifier-jit-kfunc-deferred",
+        "provider_id": value["provider_id"], "symbol": value["symbol"],
+        "kfunc_btf_id": value["kfunc_btf_id"],
+        "object_btf_id": value["object_btf_id"],
+        "compiler_service_required": True,
+        "percpu_translation": False, "native_fallback": 0,
+    }
+
+
+def successor_mutable_arena_root_address(
+        buffer: bytes | bytearray, place: int, virtual_base: int,
+        value: Mapping[str, Any]) -> int | None:
+    """Authenticate a writable-root LDDW and return its admitted arena base."""
+    provenance = value.get("provenance")
+    application = value.get("application")
+    if (provenance != "llvm-mutable-arena-root-provenance" and
+            application != "successor-runtime-map-value-relocation"):
+        return None
+    runtime_bytes = value.get("runtime_arena_bytes")
+    if (provenance != "llvm-mutable-arena-root-provenance" or
+            application != "successor-runtime-map-value-relocation" or
+            value.get("relocation") != "R_BPF_64_64" or
+            value.get("type") != 1 or value.get("addend") != 0 or
+            value.get("addend_kind") != "implicit" or
+            value.get("runtime_virtual_base") != virtual_base or
+            not isinstance(runtime_bytes, int) or runtime_bytes <= 0 or
+            len(buffer) > runtime_bytes or
+            value.get("donor_resource") is not False or
+            value.get("native_fallback") != 0 or
+            not isinstance(value.get("provider_id"), str) or
+            not isinstance(value.get("symbol"), str) or place < 0 or
+            place & 7 or place + 16 > len(buffer)):
+        fail("successor mutable arena root relocation is malformed")
+    opcode, registers, offset, immediate = struct.unpack_from(
+        "<BBhi", buffer, place)
+    continuation = struct.unpack_from("<BBhi", buffer, place + 8)
+    if (opcode != BPF_LDDW or registers >> 4 or registers & 15 > 10 or
+            offset or immediate or continuation != (0, 0, 0, 0)):
+        fail("successor mutable arena root placeholder is not canonical")
+    return virtual_base
 
 
 def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
@@ -2531,14 +2608,32 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     relocation_certificates = []
     percpu_bpf_relocations = 0
     section_offset_relocations = 0
+    upstream_compiler_relocations = 0
+    mutable_arena_root_relocations = 0
     for value in bpf_relocations:
         place = section_place(value)
         portal = portal_by_relocation.get(value["id"])
         provider_record = bpf_symbol_record_by_id.get(value["provider_id"])
+        deferred = deferred_upstream_kfunc_relocation(
+            buffer, place, virtual_base, value)
+        if deferred is not None:
+            if portal is not None or provider_record is not None:
+                fail("upstream BTF kfunc relocation has a runtime provider")
+            relocation_certificates.append(deferred)
+            upstream_compiler_relocations += 1
+            continue
+        mutable_arena_root = successor_mutable_arena_root_address(
+            buffer, place, virtual_base, value)
         percpu_provider = (provider_record is not None and
                            provider_record["section_id"] in
                            percpu_template["section_ids"])
-        if portal is not None:
+        if mutable_arena_root is not None:
+            if portal is not None or provider_record is not None:
+                fail("successor mutable arena root has a runtime provider")
+            target = mutable_arena_root
+            resolution = "successor-mutable-arena-root-address"
+            mutable_arena_root_relocations += 1
+        elif portal is not None:
             if percpu_provider:
                 fail("per-CPU state relocation was classified as a portal")
             if portal["direction"] != "bpf-to-native" or \
@@ -5785,7 +5880,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "executor_relocations": len(executor_relocations),
                 "runtime_constant_fixups":
                     len(runtime_constant_certificates),
-                "applied_relocations": len(relocation_certificates),
+                "relocation_certificates": len(relocation_certificates),
+                "applied_relocations": (len(relocation_certificates) -
+                                        upstream_compiler_relocations),
                 "portals": len(portal_table),
                 "resources": resource_count,
                 "runtime_symbols": len(runtime_symbols),
@@ -5799,6 +5896,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cpu_topology_counts": len(cpu_topology_state["counts"]),
                 "percpu_bpf_relocations": percpu_bpf_relocations,
                 "section_offset_relocations": section_offset_relocations,
+                "upstream_compiler_relocations":
+                    upstream_compiler_relocations,
+                "mutable_arena_root_relocations":
+                    mutable_arena_root_relocations,
                 "percpu_internal_pointer_fixups":
                     len(internal_percpu_fixups) * (args.cpu_count - 1),
                 "cpu_descriptor_roots": len(percpu_instances),
@@ -5865,7 +5966,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             },
             "entry_points": entry_points,
             "artifacts": artifacts,
-            "all_relocations_applied": True,
+            "all_relocations_applied": upstream_compiler_relocations == 0,
+            "upstream_compiler_relocations_deferred":
+                upstream_compiler_relocations > 0,
             "all_runtime_constants_materialized": True,
             "wx_exclusive": True,
             "successor_verifier_packed": True,
@@ -5929,7 +6032,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "publication_ready": False,
             "execution_ready": False,
             "boundary": {
-                "relocations": "all closure and executor relocations are materialized at successor addresses",
+                "relocations": ("all runtime-address relocations are "
+                                "materialized; authenticated BTF kfunc calls "
+                                "remain canonical until the upstream Linux "
+                                "verifier/JIT compiler service"),
                 "publication": "CPU roots and page tables are not yet switched",
                 "allocator": "compiled SLUB cache/sheaf/vmemmap and Linux buddy/zone/zonelist/PCP state own disjoint successor page intervals",
                 "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; the typed application migration arena is empty until donor state capture",

@@ -1317,6 +1317,41 @@ long __wrap_syscall(long number, ...)
     self.assertEqual(bound["counter_register"], 6)
     self.assertEqual(bound["counter_storage"], "register")
     self.assertEqual(bound["counter_spill_offset"], None)
+    self.assertEqual(bound["retry_gate_form"], "direct-exit")
+    materialized = b"".join((
+        instruction(request.BPF_MOV64_IMM, 9),
+        instruction(request.BPF_JA, offset=1),
+        instruction(request.BPF_ADD64_IMM, 9, immediate=1),
+        instruction(request.BPF_CALL, immediate=1),
+        instruction(request.BPF_MOV64_REG, 7, 0),
+        instruction(request.BPF_MOV64_REG, 2, 9),
+        instruction(request.BPF_LSH64_IMM, 2, immediate=32),
+        instruction(request.BPF_RSH64_IMM, 2, immediate=32),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=1),
+        instruction(request.BPF_JGT_IMM, 2, offset=1, immediate=126),
+        instruction(request.BPF_MOV64_IMM, 1),
+        instruction(request.BPF_XOR64_IMM, 7, immediate=-1),
+        instruction(request.BPF_OR64_REG, 7, 1),
+        instruction(request.BPF_AND64_IMM, 7, immediate=1),
+        instruction(request.BPF_JNE_IMM, 7, offset=2),
+        instruction(request.BPF_CALL, immediate=2),
+        instruction(request.BPF_JA, offset=-15),
+        instruction(request.BPF_EXIT),
+    ))
+    materialized_bound = request.bpf_quiescent_retry_chunk(
+        materialized, 128)
+    self.assertIsNotNone(materialized_bound)
+    self.assertEqual(materialized_bound["loop_start_instruction"], 2)
+    self.assertEqual(materialized_bound["retry_gate_instruction"], 9)
+    self.assertEqual(materialized_bound["backedge_instructions"], [16])
+    self.assertEqual(materialized_bound["counter_register"], 9)
+    self.assertEqual(materialized_bound["retry_gate_form"],
+                     "materialized-boolean-exit")
+    malformed_materialized = bytearray(materialized)
+    malformed_materialized[12 * 8:13 * 8] = instruction(
+        request.BPF_OR64_REG, 7, 2)
+    self.assertIsNone(request.bpf_quiescent_retry_chunk(
+        bytes(malformed_materialized), 128))
     split_latch = b"".join((
         instruction(request.BPF_MOV64_IMM, 6),
         instruction(request.BPF_CALL, immediate=1),
@@ -1441,8 +1476,9 @@ long __wrap_syscall(long number, ...)
     }]
     program, metadata = request.pack_program(
         canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
-        0xffffffff90000000, set(), set(), {}, set(), [], [], provenance,
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [], provenance,
         0, 0, "f")
+    self.assertEqual(metadata["arenas"][0]["bytes"], 4096)
     layout = metadata["component_layout"][0]
     body = layout["body_instruction"] * 8
     self.assertEqual(program[body:body + len(canonical)], canonical)
@@ -1468,7 +1504,7 @@ long __wrap_syscall(long number, ...)
     self.assertEqual(metadata["verifier_nested_retry_specializations"], [])
     normalized, normalized_metadata = request.pack_program(
         canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
-        0xffffffff90000000, set(), set(),
+        0xffffffff90000000, 1, set(), set(),
         {"f": {"function": "f", "returns_void": True}}, set(), [], [],
         provenance, 0, 0, "f")
     normalized_layout = normalized_metadata["component_layout"][0]

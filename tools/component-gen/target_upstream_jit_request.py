@@ -36,6 +36,7 @@ BPF_RSH64_IMM = 0x77
 BPF_MUL64_REG = 0x2f
 BPF_OR64_IMM = 0x47
 BPF_OR64_REG = 0x4f
+BPF_XOR64_IMM = 0xa7
 BPF_MOV64_IMM = 0xb7
 BPF_MOV64_REG = 0xbf
 BPF_AND64_IMM = 0x57
@@ -625,9 +626,11 @@ def verified_koperation_sret_result_retry_latch(
 
 
 def instruction_dominates_in_body(body: bytes, first: int,
-                                  second: int) -> bool:
+                                  second: int, *, entry: int = 0) -> bool:
     count = len(body) // 8
-    pending = [0]
+    if not 0 <= entry < count:
+        fail("canonical BPF dominance entry escapes its component")
+    pending = [entry]
     seen = set()
     while pending:
         index = pending.pop()
@@ -973,17 +976,20 @@ def bpf_quiescent_retry_chunk(
             instruction_class == 3 and opcode & 0xe0 == 0xc0 and
             (source == register or register == 0))
 
-    def compare_source(gate: int) -> tuple[str, int, int | None, int] | None:
-        if gate <= 0:
+    def compare_source(
+            gate: int, skipped_before_gate: int = 0) \
+            -> tuple[str, int, int | None, int] | None:
+        tail = gate - 1 - skipped_before_gate
+        if tail < 0:
             return None
         compare_register = instructions[gate][1] & 15
-        source_index = gate - 1
-        if (gate >= 3 and
-                instructions[gate - 2] ==
+        source_index = tail
+        if (tail >= 2 and
+                instructions[tail - 1] ==
                 (BPF_LSH64_IMM, compare_register, 0, 32) and
-                instructions[gate - 1] ==
+                instructions[tail] ==
                 (BPF_RSH64_IMM, compare_register, 0, 32)):
-            source_index = gate - 3
+            source_index = tail - 2
         source = instructions[source_index]
         if (source[0] == BPF_MOV64_REG and
                 source[1] & 15 == compare_register and source[2:] == (0, 0)):
@@ -994,9 +1000,39 @@ def bpf_quiescent_retry_chunk(
                 -512 <= source[2] <= -4 and
                 source[2] % (8 if source[0] == BPF_LDX_DW else 4) == 0):
             return "stack-spill", compare_register, source[2], source_index
-        if source_index == gate - 1:
+        if source_index == tail:
             return "register", compare_register, None, gate
         return None
+
+    def materialized_retry_exit(gate: int) -> int | None:
+        """Recognize LLVM's exact i1 materialization of the retry budget."""
+        if gate < 4 or gate + 5 >= count or instructions[gate][2] != 1:
+            return None
+        compare_register = instructions[gate][1] & 15
+        one = instructions[gate - 1]
+        boolean_register = one[1] & 15
+        zero = instructions[gate + 1]
+        invert = instructions[gate + 2]
+        condition_register = invert[1] & 15
+        merge = instructions[gate + 3]
+        mask = instructions[gate + 4]
+        branch = instructions[gate + 5]
+        if (not 0 <= compare_register <= 9 or
+                not 0 <= boolean_register <= 9 or
+                not 0 <= condition_register <= 9 or
+                len({boolean_register, condition_register}) != 2 or
+                one != (BPF_MOV64_IMM, boolean_register, 0, 1) or
+                zero != (BPF_MOV64_IMM, boolean_register, 0, 0) or
+                invert != (BPF_XOR64_IMM, condition_register, 0, -1) or
+                merge != (BPF_OR64_REG,
+                          condition_register | boolean_register << 4, 0, 0) or
+                mask != (BPF_AND64_IMM, condition_register, 0, 1) or
+                branch[0] != BPF_JNE_IMM or
+                branch[1] != condition_register or branch[2] <= 0 or
+                branch[3] != 0):
+            return None
+        target = gate + 6 + branch[2]
+        return target if gate + 5 < target <= count else None
 
     matches = []
     for gate, instruction in enumerate(instructions):
@@ -1010,39 +1046,81 @@ def bpf_quiescent_retry_chunk(
         exit_target = gate + 1 + exit_offset
         if exit_offset <= 0 or not gate < exit_target <= count:
             continue
-        source = compare_source(gate)
+        gate_form = "direct-exit"
+        materialized_exit = materialized_retry_exit(gate)
+        if materialized_exit is not None:
+            exit_target = materialized_exit
+            gate_form = "materialized-boolean-exit"
+        source = compare_source(
+            gate, 1 if materialized_exit is not None else 0)
         if source is None:
             continue
         counter_kind, source_counter, spill_offset, source_index = source
         if not 0 <= source_counter <= 9:
             continue
         candidate_backedges = []
-        for backedge in range(gate + 1, exit_target):
-            branch = instructions[backedge]
-            if (branch[0] & 0x07 not in (5, 6) or
-                    branch[0] in (BPF_CALL, BPF_EXIT) or
-                    branch[2] >= 0 or
-                    branch[0] == BPF_JA and branch[3]):
+        if materialized_exit is not None:
+            negative_edges = []
+            for backedge in range(gate + 1, exit_target):
+                branch = instructions[backedge]
+                if (branch[0] & 0x07 not in (5, 6) or
+                        branch[0] in (BPF_CALL, BPF_EXIT) or
+                        branch[2] >= 0 or
+                        branch[0] == BPF_JA and branch[3]):
+                    continue
+                header = backedge + 1 + branch[2]
+                if 0 <= header <= source_index:
+                    negative_edges.append((header, backedge))
+            headers = {value[0] for value in negative_edges}
+            if (counter_kind != "register" or
+                    not 6 <= source_counter <= 9 or len(headers) != 1):
                 continue
-            header = backedge + 1 + branch[2]
-            if not 0 <= header <= source_index:
+            header = next(iter(headers))
+            increments = [
+                index for index in range(header, gate)
+                if instructions[index] ==
+                (BPF_ADD64_IMM, source_counter, 0, 1) and
+                instruction_dominates_in_body(
+                    body, index, gate, entry=header) and
+                all(instruction_dominates_in_body(
+                    body, index, backedge, entry=header)
+                    for _target, backedge in negative_edges) and
+                register_survives_in_body(
+                    body, index, source_index, source_counter,
+                    definition_at_first=True)]
+            if len(increments) != 1:
                 continue
-            increment = backedge - 1
-            if increment < 0:
-                continue
-            increment_instruction = instructions[increment]
-            counter = increment_instruction[1] & 15
-            if (increment_instruction !=
-                    (BPF_ADD64_IMM, counter, 0, 1) or
-                    counter_kind == "register" and
-                    counter != source_counter):
-                continue
-            if (not instruction_dominates_in_body(body, gate, increment) or
-                    not instruction_dominates_in_body(
-                        body, increment, backedge)):
-                continue
-            candidate_backedges.append(
-                (header, increment, backedge, counter))
+            candidate_backedges = [
+                (header, increments[0], backedge, source_counter)
+                for _target, backedge in negative_edges]
+        else:
+            for backedge in range(gate + 1, exit_target):
+                branch = instructions[backedge]
+                if (branch[0] & 0x07 not in (5, 6) or
+                        branch[0] in (BPF_CALL, BPF_EXIT) or
+                        branch[2] >= 0 or
+                        branch[0] == BPF_JA and branch[3]):
+                    continue
+                header = backedge + 1 + branch[2]
+                if not 0 <= header <= source_index:
+                    continue
+                increment = backedge - 1
+                if increment < 0:
+                    continue
+                increment_instruction = instructions[increment]
+                counter = increment_instruction[1] & 15
+                if (increment_instruction !=
+                        (BPF_ADD64_IMM, counter, 0, 1) or
+                        counter_kind == "register" and
+                        counter != source_counter):
+                    continue
+                if (not instruction_dominates_in_body(
+                            body, gate, increment) or
+                        not instruction_dominates_in_body(
+                            body, increment, backedge)):
+                    continue
+                candidate_backedges.append(
+                    (header, increment, backedge, counter))
         if (not candidate_backedges or
                 len({value[0] for value in candidate_backedges}) != 1 or
                 len({value[3] for value in candidate_backedges}) != 1):
@@ -1064,7 +1142,9 @@ def bpf_quiescent_retry_chunk(
             continue
         backedges = sorted(index for index, _target in all_negative_edges)
         if any(not any(instruction_dominates_in_body(
-                           body, increment, backedge)
+                           body, increment, backedge,
+                           entry=(header if materialized_exit is not None
+                                  else 0))
                        for increment in increments)
                for backedge in backedges):
             continue
@@ -1120,7 +1200,9 @@ def bpf_quiescent_retry_chunk(
                    for index in range(header, spill_store)):
                 continue
         if any(not any(
-                instruction_dominates_in_body(body, increment, backedge) and
+                instruction_dominates_in_body(
+                    body, increment, backedge,
+                    entry=(header if materialized_exit is not None else 0)) and
                 register_survives_in_body(
                     body, increment, backedge, counter,
                     definition_at_first=True)
@@ -1130,6 +1212,7 @@ def bpf_quiescent_retry_chunk(
         matches.append({
             "loop_start_instruction": header,
             "retry_gate_instruction": gate,
+            "retry_gate_form": gate_form,
             "backedge_instructions": backedges,
             "counter_initialization_instruction": initialization,
             "counter_increment_instruction": increments[0],
@@ -3989,6 +4072,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  applied_relocations: Sequence[Mapping[str, Any]],
                  runtime_layout: Sequence[Mapping[str, Any]],
                  runtime_image: bytes, runtime_virtual_base: int,
+                 runtime_arena_bytes: int,
                  pointer_symbol_ids: set[str],
                  pointer_function_names: set[str],
                  llvm_return_profiles: Mapping[str, Mapping[str, Any]],
@@ -4167,8 +4251,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if not isinstance(identity, str) or identity in section_layout:
             fail("runtime section layout identity is not unique")
         section_layout[identity] = extent
-    runtime_bytes = len(runtime_image)
-    if runtime_bytes <= 0 or runtime_bytes > 0x7fffffff:
+    runtime_image_bytes = len(runtime_image)
+    runtime_bytes = runtime_arena_bytes
+    if (runtime_image_bytes <= 0 or runtime_bytes < runtime_image_bytes or
+            runtime_bytes > 0x7fffffff):
         fail("successor runtime layout does not fit one upstream map value")
 
     def symbol_runtime_offset(target: Mapping[str, Any], addend: int) -> int:
@@ -4176,7 +4262,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if extent is None:
             fail("canonical data symbol lacks runtime layout")
         value = extent["virtual_offset"] + target.get("section_offset", 0) + addend
-        if value < 0 or value >= runtime_bytes:
+        if value < 0 or value >= runtime_image_bytes:
             fail("canonical data symbol runtime relocation is out of bounds")
         return value
 
@@ -5311,7 +5397,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 elif linker is not None and linker.get("kind") != \
                         "successor-computed-constant":
                     address = linker.get("virtual_offset")
-                    if not isinstance(address, int) or not 0 <= address < runtime_bytes:
+                    if (not isinstance(address, int) or
+                            not 0 <= address < runtime_image_bytes):
                         fail("generated linker pointer is outside runtime layout")
                     program[output_place + 1] = (BPF_PSEUDO_MAP_VALUE << 4) | (
                         program[output_place + 1] & 15)
@@ -6770,7 +6857,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             continue
         address = matches[0]
         pointer_slot = address["arena_offset"]
-        if pointer_slot + 8 > runtime_bytes:
+        if pointer_slot + 8 > runtime_image_bytes:
             fail("generated runtime pointer load escapes its frozen slot")
         pointer_value = struct.unpack_from("<Q", runtime_image,
                                            pointer_slot)[0]
@@ -6823,7 +6910,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if load_place + 8 > len(program):
             fail("typed pointer materialization escapes canonical program")
         pointer_slot = address["arena_offset"]
-        if pointer_slot + 8 > runtime_bytes:
+        if pointer_slot + 8 > runtime_image_bytes:
             fail("typed pointer slot escapes frozen successor runtime")
         pointer_value = struct.unpack_from("<Q", runtime_image, pointer_slot)[0]
         if not (runtime_virtual_base <= pointer_value <
@@ -7604,6 +7691,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             runtime_image[target_offset:target_offset + size] = \
                 runtime_source[source_offset:source_offset + size]
             migrated_symbols += 1
+    provenance_base = image_manifest.get("inputs", {}).get(
+        "llvm_pointer_provenance_runtime_base")
+    provenance_arena_bytes = image_manifest.get("inputs", {}).get(
+        "llvm_pointer_provenance_runtime_bytes")
+    try:
+        parsed_provenance_base = (int(provenance_base, 0)
+                                  if isinstance(provenance_base, str)
+                                  else None)
+    except ValueError:
+        parsed_provenance_base = None
+    if (parsed_provenance_base != runtime_virtual_base or
+            not isinstance(provenance_arena_bytes, int) or
+            isinstance(provenance_arena_bytes, bool) or
+            not len(runtime_image) <= provenance_arena_bytes <= 0x7fffffff):
+        fail("LLVM pointer provenance arena differs from the runtime layout")
     program, metadata = pack_program(
         code_path.read_bytes(), symbols,
         load_ndjson(relocations_path), load_ndjson(portals_path),
@@ -7612,6 +7714,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         load_ndjson(runtime_symbols_path), load_ndjson(applied_relocations_path),
         load_ndjson(runtime_layout_path),
         bytes(runtime_image), runtime_virtual_base,
+        provenance_arena_bytes,
         pointer_symbol_ids, pointer_function_names,
         llvm_return_profiles,
         ptrtoint_function_names,

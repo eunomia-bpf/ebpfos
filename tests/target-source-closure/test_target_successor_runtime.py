@@ -66,6 +66,74 @@ def main() -> int:
                               struct.pack("<I", 0x01234567))
     assert RUNTIME.bpf_implicit_data_addend(
         implicit_lddw, 0, 1) == 0x0123456789abcdef
+    kfunc_id = "sha256:" + "ef" * 32
+    kfunc_call = bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
+    kfunc_relocation = {
+        "id": kfunc_id,
+        "provider_id": "llvm-identity-bound-read-only-pointer:dentry",
+        "symbol": "__ebpfos_bpf_rdonly_cast_dentry",
+        "relocation": "R_BPF_64_32", "type": 10,
+        "addend": 0, "addend_kind": "implicit",
+        "provenance": "llvm-btf-kfunc-provenance",
+        "application": "compiler-service-required",
+        "kfunc_btf_id": 16577, "object_btf_id": 18172,
+        "native_fallback": 0,
+    }
+    certificate = RUNTIME.deferred_upstream_kfunc_relocation(
+        kfunc_call, 0, base, kfunc_relocation)
+    assert certificate == {
+        "id": kfunc_id, "isa": "bpf", "place": base,
+        "applied_value": -1, "type": "R_BPF_64_32",
+        "resolution": "upstream-linux-verifier-jit-kfunc-deferred",
+        "provider_id": "llvm-identity-bound-read-only-pointer:dentry",
+        "symbol": "__ebpfos_bpf_rdonly_cast_dentry",
+        "kfunc_btf_id": 16577, "object_btf_id": 18172,
+        "compiler_service_required": True,
+        "percpu_translation": False, "native_fallback": 0,
+    }
+    assert kfunc_call == bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
+    malformed_kfunc = bytearray(kfunc_call)
+    struct.pack_into("<i", malformed_kfunc, 4, 16577)
+    try:
+        RUNTIME.deferred_upstream_kfunc_relocation(
+            malformed_kfunc, 0, base, kfunc_relocation)
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("resolved BTF kfunc placeholder was deferred")
+    mismatched_kfunc = dict(kfunc_relocation, application="runtime")
+    try:
+        RUNTIME.deferred_upstream_kfunc_relocation(
+            kfunc_call, 0, base, mismatched_kfunc)
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("mismatched BTF kfunc provenance was deferred")
+    mutable_root = bytearray(struct.pack(
+        "<BBhiBBhi", RUNTIME.BPF_LDDW, 9, 0, 0, 0, 0, 0, 0))
+    mutable_relocation = {
+        "provider_id": "llvm-returned-pointer-induction:test:1",
+        "symbol": "__ebpfos_successor_mutable_progress_arena_root",
+        "relocation": "R_BPF_64_64", "type": 1,
+        "addend": 0, "addend_kind": "implicit",
+        "provenance": "llvm-mutable-arena-root-provenance",
+        "application": "successor-runtime-map-value-relocation",
+        "runtime_virtual_base": base, "runtime_arena_bytes": 4096,
+        "donor_resource": False, "native_fallback": 0,
+    }
+    assert RUNTIME.successor_mutable_arena_root_address(
+        mutable_root, 0, base, mutable_relocation) == base
+    assert mutable_root == bytearray(struct.pack(
+        "<BBhiBBhi", RUNTIME.BPF_LDDW, 9, 0, 0, 0, 0, 0, 0))
+    try:
+        RUNTIME.successor_mutable_arena_root_address(
+            mutable_root, 0, base + 4096, mutable_relocation)
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("mutable arena root escaped its admitted base")
     try:
         RUNTIME.bpf_section_relocation_target(
             section_call, 0, base, 10, 0,
@@ -356,6 +424,8 @@ def main() -> int:
         raise AssertionError("overflowing PC32 relocation was admitted")
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
           "section_call_identity=PASS "
+          "upstream_kfunc_defer=PASS "
+          "mutable_arena_root=PASS "
           "compiled_idt_primitives=PASS dwarf_nested_layout=PASS "
           "generated_component_koperation_probe=PASS "
           "compiled_different_digest_replacement=PASS "
