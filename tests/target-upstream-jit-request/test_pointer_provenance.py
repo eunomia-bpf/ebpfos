@@ -2059,11 +2059,12 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
          "-o", str(plugin)],
         check=True,
     )
+      repository_bpftool = ROOT / "kernel/tools/bpf/bpftool/bpftool"
       bpftool = tmp_path / "bpftool-with-terminal"
       bpftool.write_text(
           "#!/bin/bash\n"
           "set -o pipefail\n"
-          "/usr/local/sbin/bpftool \"$@\" | "
+          f"\"{repository_bpftool}\" \"$@\" | "
           "sed \"/FUNC 'bpf_ebpfos_kprog_terminal_effect'/d\"\n"
           "status=${PIPESTATUS[0]}\n"
           "if (( status != 0 )); then exit \"$status\"; fi\n"

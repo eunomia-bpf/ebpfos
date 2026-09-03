@@ -31,6 +31,8 @@ import whole_image
 
 
 FORMAT_VERSION = 1
+REPOSITORY_BPFTOOL = (pathlib.Path(__file__).resolve().parents[2] /
+                      "kernel/tools/bpf/bpftool/bpftool")
 RELOCATION_NAMES = {1: "R_BPF_64_64", 2: "R_BPF_64_ABS64",
                     3: "R_BPF_64_ABS32", 4: "R_BPF_64_NODYLD32",
                     10: "R_BPF_64_32"}
@@ -3092,7 +3094,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--opt", default="/usr/bin/opt-18")
     parser.add_argument("--clang", default="/usr/bin/clang")
     parser.add_argument("--ld-x86", default="/usr/bin/ld")
-    parser.add_argument("--bpftool", default="/usr/local/sbin/bpftool")
+    parser.add_argument("--bpftool", default=str(REPOSITORY_BPFTOOL))
     parser.add_argument("--llvm-pointer-provenance-pass")
     parser.add_argument("--llvm-pointer-provenance-vmlinux")
     parser.add_argument("--llvm-pointer-provenance-runtime-base")

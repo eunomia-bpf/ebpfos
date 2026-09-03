@@ -193,6 +193,7 @@ selfhost-successor-load-image: selfhost-successor-canonical-providers
 		--canonical-providers "$(SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS)" \
 		--koperation-closure "$(SELFHOST_SUCCESSOR_KOPERATION_CLOSURE)" \
 		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--bpftool "$(BPFTOOL)" \
 		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
 		--output "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)"
 
