@@ -20,6 +20,10 @@ SELFHOST_SUCCESSOR_KOPERATION_CLOSURE ?= $(ROOT)/.build/selfhost-successor-koper
 SELFHOST_SUCCESSOR_COMPONENT_GRAPH ?= $(ROOT)/.build/selfhost-successor-component-graph
 SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS ?= $(ROOT)/.build/selfhost-successor-canonical-providers
 SELFHOST_SUCCESSOR_LOAD_IMAGE ?= $(ROOT)/.build/selfhost-successor-load-image
+SELFHOST_SUCCESSOR_COMPILER_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-compiler
+SELFHOST_SUCCESSOR_PROVENANCE_PASS ?= $(ROOT)/.build/selfhost-successor-tools/ebpfos-pointer-provenance
+SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE ?= 0xffffffff90000000
+SELFHOST_SUCCESSOR_RUNTIME_ARENA_BYTES ?= 33554432
 SELFHOST_SUCCESSOR_PORTALS ?= $(ROOT)/.build/selfhost-successor-portals
 SELFHOST_SUCCESSOR_VERIFIER ?= $(ROOT)/.build/selfhost-successor-verifier
 SELFHOST_SUCCESSOR_EXECUTOR ?= $(ROOT)/.build/selfhost-successor-executor
@@ -59,7 +63,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -187,13 +191,29 @@ selfhost-successor-canonical-providers: selfhost-successor-component-graph
 		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
 		--output "$(SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS)"
 
-selfhost-successor-load-image: selfhost-successor-canonical-providers
+selfhost-successor-compiler-kernel: bpftool
+	@BPFTOOL="$(BPFTOOL)" JOBS="$(JOBS)" \
+		./scripts/build-selfhost-successor-compiler-kernel.sh \
+		"$(KERNEL)" "$(SELFHOST_SUCCESSOR_COMPILER_OUT)"
+
+selfhost-successor-provenance-pass:
+	@mkdir -p "$(dir $(SELFHOST_SUCCESSOR_PROVENANCE_PASS))"
+	@clang++ -std=c++17 \
+		tools/component-gen/ebpfos_pointer_provenance_pass.cpp \
+		$$(llvm-config --cxxflags --ldflags) -l:libLLVM.so.18.1 \
+		-o "$(SELFHOST_SUCCESSOR_PROVENANCE_PASS)"
+
+selfhost-successor-load-image: selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass
 	@python3 tools/component-gen/target_successor_image.py \
 		--component-graph "$(SELFHOST_SUCCESSOR_COMPONENT_GRAPH)" \
 		--canonical-providers "$(SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS)" \
 		--koperation-closure "$(SELFHOST_SUCCESSOR_KOPERATION_CLOSURE)" \
 		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
 		--bpftool "$(BPFTOOL)" \
+		--llvm-pointer-provenance-pass "$(SELFHOST_SUCCESSOR_PROVENANCE_PASS)" \
+		--llvm-pointer-provenance-vmlinux "$(SELFHOST_SUCCESSOR_COMPILER_OUT)/vmlinux" \
+		--llvm-pointer-provenance-runtime-base "$(SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE)" \
+		--llvm-pointer-provenance-runtime-bytes "$(SELFHOST_SUCCESSOR_RUNTIME_ARENA_BYTES)" \
 		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
 		--output "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)"
 
