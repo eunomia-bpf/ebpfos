@@ -530,9 +530,11 @@ POINTER_TRAVERSAL_LOOP_REQUIRED = {
     "backedge_instruction_ordinal", "backedge_successor_index",
     "fail_closed_on_ambiguity", "function", "identity",
     "induction_incoming_count", "induction_phi_instruction_ordinal",
-    "loop_metadata", "progress_load_instruction_ordinal",
-    "progress_load_source", "progress_load_volatile", "relation_kind",
-    "transform",
+    "loop_metadata", "progress_access_bytes",
+    "progress_address_instruction_ordinal",
+    "progress_load_instruction_ordinal", "progress_load_offset_bytes",
+    "progress_load_source", "progress_load_volatile",
+    "progress_object_span_bytes", "relation_kind", "transform",
 }
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
 
@@ -547,7 +549,9 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     integer_fields = (
         "backedge_instruction_ordinal", "backedge_successor_index",
         "induction_incoming_count", "induction_phi_instruction_ordinal",
-        "progress_load_instruction_ordinal",
+        "progress_access_bytes", "progress_address_instruction_ordinal",
+        "progress_load_instruction_ordinal", "progress_load_offset_bytes",
+        "progress_object_span_bytes",
     )
     keys = []
     for record in records:
@@ -561,19 +565,46 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
         expected_identity = (
             "llvm-pointer-traversal-loop:" + record["function"] +
             f":{record['induction_phi_instruction_ordinal']}:" +
+            f"{record['progress_address_instruction_ordinal']}:" +
             f"{record['progress_load_instruction_ordinal']}:" +
-            f"{record['backedge_instruction_ordinal']}")
+            f"{record['backedge_instruction_ordinal']}:" +
+            f"{record['progress_load_offset_bytes']}+" +
+            f"{record['progress_access_bytes']}/" +
+            f"{record['progress_object_span_bytes']}")
+        direct = (
+            record["progress_load_source"] == "loop-carried-pointer-phi" and
+            record["progress_load_volatile"] is True and
+            record["relation_kind"] == "volatile-pointer-induction-loop" and
+            record["progress_address_instruction_ordinal"] ==
+            record["induction_phi_instruction_ordinal"] and
+            record["progress_load_offset_bytes"] == 0 and
+            record["progress_object_span_bytes"] ==
+            record["progress_access_bytes"])
+        bounded_field = (
+            record["progress_load_source"] ==
+            "loop-carried-pointer-constant-gep" and
+            type(record["progress_load_volatile"]) is bool and
+            record["relation_kind"] ==
+            "bounded-field-pointer-induction-loop" and
+            record["progress_address_instruction_ordinal"] !=
+            record["induction_phi_instruction_ordinal"] and
+            record["progress_address_instruction_ordinal"] <
+            record["progress_load_instruction_ordinal"] and
+            record["progress_load_offset_bytes"] > 0)
         if (record["backedge_instruction_ordinal"] <= 0 or
                 record["backedge_successor_index"] not in (0, 1) or
                 record["induction_incoming_count"] != 2 or
                 record["induction_phi_instruction_ordinal"] <= 0 or
                 record["progress_load_instruction_ordinal"] <= 0 or
+                record["progress_access_bytes"] != 8 or
+                record["progress_load_offset_bytes"] < 0 or
+                record["progress_object_span_bytes"] <
+                record["progress_access_bytes"] or
+                record["progress_load_offset_bytes"] >
+                record["progress_object_span_bytes"] -
+                record["progress_access_bytes"] or
                 record["loop_metadata"] != "llvm.loop.mustprogress" or
-                record["progress_load_source"] !=
-                "loop-carried-pointer-phi" or
-                record["progress_load_volatile"] is not True or
-                record["relation_kind"] !=
-                "volatile-pointer-induction-loop" or
+                not (direct or bounded_field) or
                 record["transform"] !=
                 "authentication-only-no-ir-rewrite" or
                 record["identity"] != expected_identity or
@@ -1958,7 +1989,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "stack_local_initializers", "terminal_effect_calls",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v33" or
+                    "ebpfos-llvm-pointer-provenance-v34" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

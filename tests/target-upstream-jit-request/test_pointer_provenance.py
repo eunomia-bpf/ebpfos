@@ -858,13 +858,17 @@ long __wrap_syscall(long number, ...)
         "backedge_successor_index": 0,
         "fail_closed_on_ambiguity": True,
         "function": "walk_nodes",
-        "identity": "llvm-pointer-traversal-loop:walk_nodes:2:7:9",
+        "identity": "llvm-pointer-traversal-loop:walk_nodes:2:2:7:9:0+8/8",
         "induction_incoming_count": 2,
         "induction_phi_instruction_ordinal": 2,
         "loop_metadata": "llvm.loop.mustprogress",
+        "progress_access_bytes": 8,
+        "progress_address_instruction_ordinal": 2,
         "progress_load_instruction_ordinal": 7,
+        "progress_load_offset_bytes": 0,
         "progress_load_source": "loop-carried-pointer-phi",
         "progress_load_volatile": True,
+        "progress_object_span_bytes": 8,
         "relation_kind": "volatile-pointer-induction-loop",
         "transform": "authentication-only-no-ir-rewrite",
     }
@@ -874,6 +878,25 @@ long __wrap_syscall(long number, ...)
         successor_image.validate_pointer_traversal_loops([relation]),
         [relation])
     malformed = dict(relation, progress_load_volatile=False)
+    with self.assertRaisesRegex(
+        request.RequestError, "pointer-traversal sidecar is not admissible"):
+      request.validate_pointer_traversal_loops([malformed])
+    bounded_relation = dict(
+        relation,
+        identity="llvm-pointer-traversal-loop:walk_nodes:2:6:7:9:32+8/40",
+        progress_address_instruction_ordinal=6,
+        progress_load_offset_bytes=32,
+        progress_load_source="loop-carried-pointer-constant-gep",
+        progress_load_volatile=False,
+        progress_object_span_bytes=40,
+        relation_kind="bounded-field-pointer-induction-loop")
+    self.assertEqual(
+        request.validate_pointer_traversal_loops([bounded_relation]),
+        [bounded_relation])
+    self.assertEqual(
+        successor_image.validate_pointer_traversal_loops([bounded_relation]),
+        [bounded_relation])
+    malformed = dict(bounded_relation, progress_object_span_bytes=39)
     with self.assertRaisesRegex(
         request.RequestError, "pointer-traversal sidecar is not admissible"):
       request.validate_pointer_traversal_loops([malformed])
@@ -909,6 +932,45 @@ long __wrap_syscall(long number, ...)
     self.assertTrue(
         projected[0][
             "publication_requires_identity_bound_native_traversal_restoration"])
+
+    field_load = struct.pack(
+        "<BBhi", request.BPF_LDX_DW, 8 | 8 << 4, 32, 0)
+    field_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_CALL, 0, 0,
+                    request.BPF_FUNC_KTIME_GET_NS),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, -3, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    field_projection = request.project_pointer_traversal_loops(
+        field_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(field_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 1,
+          "identity": load_id,
+          "original_bpf_instruction": field_load.hex()}],
+        [bounded_relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(field_projection), 1)
+    self.assertEqual(
+        field_projection[0]["pointer_progress_load_offset_bytes"], 32)
+    mismatched_program = bytearray(field_program)
+    struct.pack_into(
+        "<BBhi", mismatched_program, 3 * 8,
+        request.BPF_JNE_IMM, 8, -3, 0)
+    self.assertEqual(
+        request.project_pointer_traversal_loops(
+            mismatched_program,
+            [{"id": owner_id, "aliases": ["walk_nodes"],
+              "bytes": len(mismatched_program)}],
+            {owner_id: 0},
+            [{"owner_component_identity": owner_id, "instruction": 1,
+              "identity": load_id,
+              "original_bpf_instruction": field_load.hex()}],
+            [relation], set(), "sha256:" + "56" * 32,
+            "sha256:" + "78" * 32), [])
 
     terminal_program = bytearray(b"".join((
         struct.pack("<BBhi", request.BPF_MOV64_IMM, 0, 0, 0),
@@ -952,8 +1014,36 @@ long __wrap_syscall(long number, ...)
     self.assertEqual(
         bridged_projection[0]["forward_bridge_instructions"], [0])
     self.assertEqual(
+        bridged_projection[0]["forward_bridge_scalar_initializations"],
+        [{"instruction": 0, "register": 8, "value": 0}])
+    self.assertEqual(
         bytes(bridged_program[:8]),
-        struct.pack("<BBhi", request.BPF_MOV64_REG, 0, 0, 0))
+        struct.pack("<BBhi", request.BPF_MOV64_IMM, 8, 0, 0))
+
+    initialized_bridge_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JA, 0, 1, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, -2, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    initialized_bridge_projection = request.project_pointer_traversal_loops(
+        initialized_bridge_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(initialized_bridge_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 2,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(initialized_bridge_projection), 1)
+    self.assertEqual(
+        initialized_bridge_projection[0][
+            "forward_bridge_scalar_initializations"], [])
+    self.assertEqual(
+        bytes(initialized_bridge_program[8:16]),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0))
 
   def test_loaded_scalar_pointer_offset_projection_is_llvm_bound(self) -> None:
     relation = scalar_pointer_offset_fixture()
@@ -2557,6 +2647,49 @@ entry:
   %pointer = inttoptr i64 %address to ptr
   ret ptr %pointer
 }
+
+define ptr @exact_bounded_field_pointer_traversal(ptr %start, i64 %limit) {
+entry:
+  br label %loop
+
+loop:
+  %current = phi ptr [ %start, %entry ], [ %next, %loop ]
+  %index = phi i64 [ 0, %entry ], [ %incremented, %loop ]
+  %next.slot = getelementptr inbounds { [4 x i64], ptr }, ptr %current,
+      i64 0, i32 1
+  %next = load ptr, ptr %next.slot, align 8
+  %incremented = add nuw i64 %index, 1
+  %not.null = icmp ne ptr %next, null
+  %within.limit = icmp ult i64 %incremented, %limit
+  %continue = and i1 %not.null, %within.limit
+  br i1 %continue, label %loop, label %exit, !llvm.loop !999997
+
+exit:
+  ret ptr %next
+}
+
+define ptr @reject_out_of_bounds_field_pointer_traversal(
+    ptr %start, i64 %limit) {
+entry:
+  br label %loop
+
+loop:
+  %current = phi ptr [ %start, %entry ], [ %next, %loop ]
+  %index = phi i64 [ 0, %entry ], [ %incremented, %loop ]
+  %next.slot = getelementptr inbounds i8, ptr %current, i64 40
+  %next = load ptr, ptr %next.slot, align 8
+  %incremented = add nuw i64 %index, 1
+  %not.null = icmp ne ptr %next, null
+  %within.limit = icmp ult i64 %incremented, %limit
+  %continue = and i1 %not.null, %within.limit
+  br i1 %continue, label %loop, label %exit, !llvm.loop !999997
+
+exit:
+  ret ptr %next
+}
+
+!999997 = distinct !{!999997, !999998}
+!999998 = !{!"llvm.loop.mustprogress"}
 """
 
       terminal_definition = """
@@ -2921,7 +3054,7 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v33")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v34")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
@@ -2930,6 +3063,22 @@ entry:
           request.validate_pointer_traversal_loops(
               payload["pointer_traversal_loops"]),
           payload["pointer_traversal_loops"])
+      bounded_traversals = [
+          relation for relation in payload["pointer_traversal_loops"]
+          if relation["function"] ==
+          "exact_bounded_field_pointer_traversal"]
+      self.assertEqual(len(bounded_traversals), 1)
+      self.assertEqual(
+          (bounded_traversals[0]["progress_load_source"],
+           bounded_traversals[0]["progress_load_offset_bytes"],
+           bounded_traversals[0]["progress_access_bytes"],
+           bounded_traversals[0]["progress_object_span_bytes"],
+           bounded_traversals[0]["progress_load_volatile"]),
+          ("loop-carried-pointer-constant-gep", 32, 8, 40, False))
+      self.assertFalse(any(
+          relation["function"] ==
+          "reject_out_of_bounds_field_pointer_traversal"
+          for relation in payload["pointer_traversal_loops"]))
       self.assertEqual(
           request.validate_scalar_pointer_offsets(
               payload["scalar_pointer_offsets"]),

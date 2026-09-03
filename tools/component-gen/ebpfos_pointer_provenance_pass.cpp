@@ -341,9 +341,13 @@ struct QuiescentRetryChunk {
 struct PointerTraversalLoop {
   LLVMValueRef function = nullptr;
   LLVMValueRef induction = nullptr;
+  LLVMValueRef progress_address = nullptr;
   LLVMValueRef progress_load = nullptr;
   LLVMValueRef backedge = nullptr;
   unsigned backedge_successor_index = 0;
+  uint64_t progress_access_bytes = 0;
+  uint64_t progress_load_offset_bytes = 0;
+  uint64_t progress_object_span_bytes = 0;
 };
 
 struct ScalarPointerOffset {
@@ -1334,6 +1338,8 @@ bool reaches_unique_void_return_without_loop(LLVMBasicBlockRef start,
 uint64_t branch_instruction_count(LLVMValueRef function);
 bool exact_value_users(LLVMValueRef value,
                        std::vector<LLVMValueRef> expected);
+bool constant_gep_byte_offset(LLVMModuleRef module, LLVMValueRef gep,
+                              uint64_t &offset);
 
 bool metadata_contains_mustprogress(LLVMValueRef metadata, unsigned depth,
                                     std::vector<LLVMValueRef> &seen) {
@@ -1839,10 +1845,43 @@ std::vector<PointerTraversalLoop> discover_pointer_traversal_loops(
                         LLVMGetIncomingBlock(induction, incoming);
                     if (!progress || !LLVMIsALoadInst(progress) ||
                         LLVMGetTypeKind(LLVMTypeOf(progress)) != 12 ||
-                        LLVMGetNumOperands(progress) != 1 ||
-                        LLVMGetOperand(progress, 0) != induction ||
-                        !LLVMGetVolatile(progress))
+                        LLVMGetNumOperands(progress) != 1)
                         continue;
+                    LLVMValueRef progress_address =
+                        LLVMGetOperand(progress, 0);
+                    const uint64_t progress_access_bytes =
+                        LLVMABISizeOfType(
+                            LLVMGetModuleDataLayout(module),
+                            LLVMTypeOf(progress));
+                    if (progress_access_bytes != 8)
+                        continue;
+                    uint64_t progress_load_offset_bytes = 0;
+                    uint64_t progress_object_span_bytes =
+                        progress_access_bytes;
+                    if (progress_address == induction) {
+                        if (!LLVMGetVolatile(progress))
+                            continue;
+                    } else {
+                        if (!LLVMIsAGetElementPtrInst(progress_address) ||
+                            LLVMGetInstructionParent(progress_address) !=
+                                LLVMGetInstructionParent(progress) ||
+                            LLVMGetOperand(progress_address, 0) != induction ||
+                            !exact_value_users(progress_address, {progress}) ||
+                            !constant_gep_byte_offset(
+                                module, progress_address,
+                                progress_load_offset_bytes) ||
+                            !progress_load_offset_bytes)
+                            continue;
+                        progress_object_span_bytes = LLVMABISizeOfType(
+                            LLVMGetModuleDataLayout(module),
+                            LLVMGetGEPSourceElementType(progress_address));
+                        if (progress_access_bytes >
+                                progress_object_span_bytes ||
+                            progress_load_offset_bytes >
+                                progress_object_span_bytes -
+                                    progress_access_bytes)
+                            continue;
+                    }
                     LLVMValueRef backedge =
                         LLVMGetBasicBlockTerminator(latch);
                     if (!backedge || !LLVMIsABranchInst(backedge) ||
@@ -1861,8 +1900,10 @@ std::vector<PointerTraversalLoop> discover_pointer_traversal_loops(
                     if (header_edges != 1)
                         continue;
                     candidates.push_back(
-                        {function, induction, progress, backedge,
-                         successor_index});
+                        {function, induction, progress_address, progress,
+                         backedge, successor_index, progress_access_bytes,
+                         progress_load_offset_bytes,
+                         progress_object_span_bytes});
                 }
             }
             if (candidates.size() == 1)
@@ -5697,7 +5738,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v33\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v34\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -6346,6 +6387,8 @@ guard_arena_offset(context, builder, relation.null_compare,
     const PointerTraversalLoop &relation = pointer_traversal_loops[index];
     const unsigned induction_ordinal = instruction_ordinal(
         relation.function, relation.induction);
+    const unsigned progress_address_ordinal = instruction_ordinal(
+        relation.function, relation.progress_address);
     const unsigned progress_ordinal = instruction_ordinal(
         relation.function, relation.progress_load);
     const unsigned backedge_ordinal = instruction_ordinal(
@@ -6353,8 +6396,14 @@ guard_arena_offset(context, builder, relation.null_compare,
     const std::string identity =
         "llvm-pointer-traversal-loop:" + name(relation.function) + ":" +
         std::to_string(induction_ordinal) + ":" +
+        std::to_string(progress_address_ordinal) + ":" +
         std::to_string(progress_ordinal) + ":" +
-        std::to_string(backedge_ordinal);
+        std::to_string(backedge_ordinal) + ":" +
+        std::to_string(relation.progress_load_offset_bytes) + "+" +
+        std::to_string(relation.progress_access_bytes) + "/" +
+        std::to_string(relation.progress_object_span_bytes);
+    const bool direct_progress_address =
+        relation.progress_address == relation.induction;
     sidecar << "    {\n"
             << "      \"backedge_instruction_ordinal\": "
             << backedge_ordinal << ",\n"
@@ -6368,13 +6417,27 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"induction_phi_instruction_ordinal\": "
             << induction_ordinal << ",\n"
             << "      \"loop_metadata\": \"llvm.loop.mustprogress\",\n"
+            << "      \"progress_access_bytes\": "
+            << relation.progress_access_bytes << ",\n"
+            << "      \"progress_address_instruction_ordinal\": "
+            << progress_address_ordinal << ",\n"
             << "      \"progress_load_instruction_ordinal\": "
             << progress_ordinal << ",\n"
+            << "      \"progress_load_offset_bytes\": "
+            << relation.progress_load_offset_bytes << ",\n"
             << "      \"progress_load_source\": "
-               "\"loop-carried-pointer-phi\",\n"
-            << "      \"progress_load_volatile\": true,\n"
+            << (direct_progress_address
+                    ? "\"loop-carried-pointer-phi\",\n"
+                    : "\"loop-carried-pointer-constant-gep\",\n")
+            << "      \"progress_load_volatile\": "
+            << (LLVMGetVolatile(relation.progress_load) ? "true" : "false")
+            << ",\n"
+            << "      \"progress_object_span_bytes\": "
+            << relation.progress_object_span_bytes << ",\n"
             << "      \"relation_kind\": "
-               "\"volatile-pointer-induction-loop\",\n"
+            << (direct_progress_address
+                    ? "\"volatile-pointer-induction-loop\",\n"
+                    : "\"bounded-field-pointer-induction-loop\",\n")
             << "      \"transform\": "
                "\"authentication-only-no-ir-rewrite\"\n"
             << "    }"
