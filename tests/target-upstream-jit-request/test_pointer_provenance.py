@@ -141,6 +141,29 @@ def quiescent_fixture(function: str = "cooperative_retry") -> dict:
   }
 
 
+def scalar_pointer_offset_fixture(function: str = "offset_pointer") -> dict:
+  return {
+      "address_add_instruction_ordinal": 3,
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "identity": (
+          f"llvm-loaded-scalar-pointer-offset:{function}:2:3:4:"
+          "scalar_offsets->pointer_base"),
+      "load_instruction_ordinal": 2,
+      "load_ordering": "not-atomic",
+      "load_use_count": 1,
+      "load_volatile": False,
+      "pointer_base_global": "pointer_base",
+      "pointer_cast_instruction_ordinal": 4,
+      "pointer_operand_index": 1,
+      "projection_value": 0,
+      "relation_kind": "loaded-scalar-pointer-offset",
+      "scalar_bits": 64,
+      "scalar_source_global": "scalar_offsets",
+      "transform": "authentication-only-no-ir-rewrite",
+  }
+
+
 class PointerProvenanceTest(unittest.TestCase):
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
     self.assertEqual(request.FORMAT_VERSION, 4)
@@ -932,6 +955,45 @@ long __wrap_syscall(long number, ...)
         bytes(bridged_program[:8]),
         struct.pack("<BBhi", request.BPF_MOV64_REG, 0, 0, 0))
 
+  def test_loaded_scalar_pointer_offset_projection_is_llvm_bound(self) -> None:
+    relation = scalar_pointer_offset_fixture()
+    self.assertEqual(
+        request.validate_scalar_pointer_offsets([relation]), [relation])
+    self.assertEqual(
+        successor_image.validate_scalar_pointer_offsets([relation]),
+        [relation])
+    malformed = dict(relation, scalar_bits=32)
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_scalar_pointer_offsets([malformed])
+
+    owner_id = "sha256:" + "91" * 32
+    original = struct.pack("<BBhi", request.BPF_LDX_DW, 6 | 2 << 4, 0, 0)
+    program = bytearray(b"".join((
+        original,
+        struct.pack("<BBhi", request.BPF_LDDW, 1, 0, 0),
+        bytes(8),
+        struct.pack("<BBhi", request.BPF_ADD64_REG, 6 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_LDX_W, 0 | 6 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    projections = request.project_scalar_pointer_offsets(
+        program,
+        [{"id": owner_id, "aliases": ["offset_pointer"],
+          "arena_offset": 0, "bytes": len(program)}],
+        {owner_id: 0},
+        [{"place": 0, "owner_component_identity": owner_id,
+          "destination_register": 6, "source_register": 2,
+          "original_instruction": original}],
+        [relation], "sha256:" + "92" * 32, "sha256:" + "93" * 32)
+    self.assertEqual(len(projections), 1)
+    self.assertEqual(projections[0]["instruction"], 0)
+    self.assertEqual(
+        bytes(program[:8]),
+        struct.pack("<BBhi", request.BPF_MOV64_IMM, 6, 0, 0))
+    self.assertTrue(projections[0][
+        "publication_requires_identity_bound_native_scalar_load_restoration"])
+
   def test_successor_terminal_effect_sidecar_optional_and_bounded(self) -> None:
     _, _, _, _, _, relation = terminal_fixture()
 
@@ -1565,6 +1627,7 @@ long __wrap_syscall(long number, ...)
         "quiescent_retry_chunks": [relation],
         "read_only_pointer_returns": [],
         "records": [],
+        "scalar_pointer_offsets": [],
         "sidecar_sha256": "sha256:" + "34" * 32,
         "terminal_effect_calls": [],
     }
@@ -2475,6 +2538,8 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
       source_ir = source.read_text()
       bounded_declarations = """
 @bounded_length_sink = internal global i64 0
+@scalar_offsets = internal global [4 x i64] zeroinitializer
+@pointer_base = internal global [4096 x i8] zeroinitializer
 declare i64 @strlen(ptr)
 declare i32 @bad_strlen_i32(ptr)
 declare ptr @__kmalloc_node_track_caller_noprof(i64, i32, i32, i64)
@@ -2483,6 +2548,15 @@ declare void @__ebpfos_component_llvm_memcpy_p0_p0_i64(ptr, ptr, i64, i1)
 declare void @bad_component_memcpy(ptr, ptr, i32, i1)
 declare void @bounded_intervening_effect()
 declare void @__ebpfos_koperation_a91ebb3a4a6283bb102dc9149110052335d5fb24cf2033a0995b949851c865bb()
+
+define ptr @exact_loaded_scalar_pointer_offset(i64 %index) {
+entry:
+  %slot = getelementptr [4 x i64], ptr @scalar_offsets, i64 0, i64 %index
+  %offset = load i64, ptr %slot
+  %address = add i64 %offset, ptrtoint (ptr @pointer_base to i64)
+  %pointer = inttoptr i64 %address to ptr
+  ret ptr %pointer
+}
 """
 
       terminal_definition = """
@@ -2847,7 +2921,7 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v32")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v33")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
@@ -2856,6 +2930,20 @@ entry:
           request.validate_pointer_traversal_loops(
               payload["pointer_traversal_loops"]),
           payload["pointer_traversal_loops"])
+      self.assertEqual(
+          request.validate_scalar_pointer_offsets(
+              payload["scalar_pointer_offsets"]),
+          payload["scalar_pointer_offsets"])
+      loaded_offsets = [
+          relation for relation in payload["scalar_pointer_offsets"]
+          if relation["function"] ==
+          "exact_loaded_scalar_pointer_offset"]
+      self.assertEqual(len(loaded_offsets), 1)
+      self.assertEqual(loaded_offsets[0]["scalar_source_global"],
+                       "scalar_offsets")
+      self.assertEqual(loaded_offsets[0]["pointer_base_global"],
+                       "pointer_base")
+      self.assertEqual(loaded_offsets[0]["projection_value"], 0)
       self.assertEqual(len(payload["terminal_effect_calls"]), 1)
       terminal = payload["terminal_effect_calls"][0]
       self.assertEqual(terminal["caller_function"], "exact_terminal_effect")

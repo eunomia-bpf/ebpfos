@@ -587,6 +587,75 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+SCALAR_POINTER_OFFSET_REQUIRED = {
+    "address_add_instruction_ordinal", "fail_closed_on_ambiguity",
+    "function", "identity", "load_instruction_ordinal", "load_ordering",
+    "load_use_count", "load_volatile", "pointer_base_global",
+    "pointer_cast_instruction_ordinal", "pointer_operand_index",
+    "projection_value", "relation_kind", "scalar_bits",
+    "scalar_source_global", "transform",
+}
+MAX_SCALAR_POINTER_OFFSETS = 8192
+
+
+def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_SCALAR_POINTER_OFFSETS or
+            any(not isinstance(record, dict) or
+                set(record) != SCALAR_POINTER_OFFSET_REQUIRED
+                for record in records)):
+        fail("LLVM scalar pointer-offset sidecar is incomplete")
+    integer_fields = (
+        "address_add_instruction_ordinal", "load_instruction_ordinal",
+        "load_use_count", "pointer_cast_instruction_ordinal",
+        "pointer_operand_index", "projection_value", "scalar_bits",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                not isinstance(record["scalar_source_global"], str) or
+                not record["scalar_source_global"] or
+                not isinstance(record["pointer_base_global"], str) or
+                not record["pointer_base_global"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM scalar pointer-offset sidecar is not admissible")
+        ordinals = (
+            record["load_instruction_ordinal"],
+            record["address_add_instruction_ordinal"],
+            record["pointer_cast_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-loaded-scalar-pointer-offset:" + record["function"] +
+            f":{ordinals[0]}:{ordinals[1]}:{ordinals[2]}:" +
+            record["scalar_source_global"] + "->" +
+            record["pointer_base_global"])
+        if (any(value <= 0 for value in ordinals) or
+                ordinals != tuple(sorted(ordinals)) or
+                len(set(ordinals)) != len(ordinals) or
+                record["load_ordering"] != "not-atomic" or
+                record["load_use_count"] != 1 or
+                record["load_volatile"] is not False or
+                record["pointer_operand_index"] not in (0, 1) or
+                record["projection_value"] != 0 or
+                record["relation_kind"] !=
+                "loaded-scalar-pointer-offset" or
+                record["scalar_bits"] != 64 or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM scalar pointer-offset sidecar is not admissible")
+        keys.append((record["function"], ordinals[0]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM scalar pointer-offset sidecar is not admissible")
+    return records
+
+
 def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, Any]]]:
     """Expose direct runtime pointer loads to the upstream verifier backend.
 
@@ -1738,6 +1807,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "quiescent_retry_chunks")
             pointer_traversal_loops = provenance_payload.get(
                 "pointer_traversal_loops")
+            scalar_pointer_offsets = provenance_payload.get(
+                "scalar_pointer_offsets")
             read_only_pointer_returns = provenance_payload.get(
                 "read_only_pointer_returns")
             stack_local_initializers = provenance_payload.get(
@@ -1755,6 +1826,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             validate_terminal_effect_calls(terminal_effect_calls)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
             validate_pointer_traversal_loops(pointer_traversal_loops)
+            validate_scalar_pointer_offsets(scalar_pointer_offsets)
             progress_required = {
                 "allocator_cache_global", "arena_root_binding_count",
                 "arena_root_symbol",
@@ -1880,12 +1952,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "exact_aligned_copies",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "pointer_traversal_loops",
+                    "scalar_pointer_offsets",
                     "read_only_pointer_returns", "records",
                     "stack_local_copies", "stack_local_fills",
                     "stack_local_initializers", "terminal_effect_calls",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v32" or
+                    "ebpfos-llvm-pointer-provenance-v33" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

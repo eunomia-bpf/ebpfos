@@ -964,6 +964,88 @@ def project_pointer_traversal_loops(
     return projections
 
 
+def project_scalar_pointer_offsets(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        body_offsets: Mapping[str, int],
+        candidates: Sequence[Mapping[str, Any]],
+        relations: Sequence[Mapping[str, Any]], sidecar_sha256: str,
+        llvm_sha256: str) -> list[dict[str, Any]]:
+    """Project only LLVM-authenticated loaded address offsets to scalar zero."""
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    relations_by_owner: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for relation in relations:
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM scalar pointer-offset component is not unique")
+        relations_by_owner[matches[0]["id"]].append(relation)
+    candidates_by_owner: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for candidate in candidates:
+        candidates_by_owner[candidate["owner_component_identity"]].append(
+            candidate)
+
+    projections = []
+    for owner in owners:
+        owner_relations = sorted(
+            relations_by_owner.get(owner["id"], []),
+            key=lambda value: value["load_instruction_ordinal"])
+        if not owner_relations:
+            continue
+        owner_candidates = sorted(
+            candidates_by_owner.get(owner["id"], []),
+            key=lambda value: value["place"])
+        if len(owner_candidates) != len(owner_relations):
+            continue
+        for relation, candidate in zip(owner_relations, owner_candidates):
+            output_place = (body_offsets[owner["id"]] + candidate["place"] -
+                            owner["arena_offset"])
+            original = candidate["original_instruction"]
+            if (len(original) != 8 or
+                    program[output_place:output_place + 8] != original):
+                fail("LLVM scalar pointer-offset load changed before projection")
+            opcode, registers, offset, immediate = struct.unpack(
+                "<BBhi", original)
+            destination = registers & 15
+            if (opcode != BPF_LDX_DW or immediate or
+                    destination != candidate["destination_register"] or
+                    registers >> 4 != candidate["source_register"]):
+                fail("LLVM scalar pointer-offset BPF load is malformed")
+            specialized = struct.pack(
+                "<BBhi", BPF_MOV64_IMM, destination, 0,
+                relation["projection_value"])
+            program[output_place:output_place + 8] = specialized
+            projections.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-llvm-scalar-pointer-offset-v1",
+                    relation["identity"], owner["id"], sidecar_sha256,
+                    llvm_sha256, original, specialized),
+                "source_relation_identity": relation["identity"],
+                "source_relation": dict(relation),
+                "source_sidecar_sha256": sidecar_sha256,
+                "resolved_llvm_sha256": llvm_sha256,
+                "component_identity": owner["id"],
+                "instruction": output_place // 8,
+                "destination_register": destination,
+                "original_canonical_bpf_sha256":
+                    source_component.sha256_bytes(original),
+                "verifier_projected_bpf_sha256":
+                    source_component.sha256_bytes(specialized),
+                "verifier_projection":
+                    "llvm-authenticated-loaded-scalar-zero",
+                "publication_requires_identity_bound_native_scalar_load_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+    return projections
+
+
 def bpf_tagged_pointer_lineage_before(
         body: bytes,
         pointer_definitions: Mapping[int, Sequence[str]],
@@ -3367,6 +3449,75 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+SCALAR_POINTER_OFFSET_REQUIRED = {
+    "address_add_instruction_ordinal", "fail_closed_on_ambiguity",
+    "function", "identity", "load_instruction_ordinal", "load_ordering",
+    "load_use_count", "load_volatile", "pointer_base_global",
+    "pointer_cast_instruction_ordinal", "pointer_operand_index",
+    "projection_value", "relation_kind", "scalar_bits",
+    "scalar_source_global", "transform",
+}
+MAX_SCALAR_POINTER_OFFSETS = 8192
+
+
+def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_SCALAR_POINTER_OFFSETS or
+            any(not isinstance(record, dict) or
+                set(record) != SCALAR_POINTER_OFFSET_REQUIRED
+                for record in records)):
+        fail("LLVM scalar pointer-offset sidecar is incomplete")
+    integer_fields = (
+        "address_add_instruction_ordinal", "load_instruction_ordinal",
+        "load_use_count", "pointer_cast_instruction_ordinal",
+        "pointer_operand_index", "projection_value", "scalar_bits",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                not isinstance(record["scalar_source_global"], str) or
+                not record["scalar_source_global"] or
+                not isinstance(record["pointer_base_global"], str) or
+                not record["pointer_base_global"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM scalar pointer-offset sidecar is not admissible")
+        ordinals = (
+            record["load_instruction_ordinal"],
+            record["address_add_instruction_ordinal"],
+            record["pointer_cast_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-loaded-scalar-pointer-offset:" + record["function"] +
+            f":{ordinals[0]}:{ordinals[1]}:{ordinals[2]}:" +
+            record["scalar_source_global"] + "->" +
+            record["pointer_base_global"])
+        if (any(value <= 0 for value in ordinals) or
+                ordinals != tuple(sorted(ordinals)) or
+                len(set(ordinals)) != len(ordinals) or
+                record["load_ordering"] != "not-atomic" or
+                record["load_use_count"] != 1 or
+                record["load_volatile"] is not False or
+                record["pointer_operand_index"] not in (0, 1) or
+                record["projection_value"] != 0 or
+                record["relation_kind"] !=
+                "loaded-scalar-pointer-offset" or
+                record["scalar_bits"] != 64 or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM scalar pointer-offset sidecar is not admissible")
+        keys.append((record["function"], ordinals[0]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM scalar pointer-offset sidecar is not admissible")
+    return records
+
+
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
@@ -3377,11 +3528,12 @@ def load_pointer_provenance(
             "exact_aligned_copies",
             "mutable_propagations", "pointer_links", "progress_induction",
             "pointer_traversal_loops", "quiescent_retry_chunks",
+            "scalar_pointer_offsets",
             "read_only_pointer_returns", "records",
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers", "terminal_effect_calls"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v32":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v33":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -3393,6 +3545,7 @@ def load_pointer_provenance(
     validate_terminal_effect_calls(payload["terminal_effect_calls"])
     validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
     validate_pointer_traversal_loops(payload["pointer_traversal_loops"])
+    validate_scalar_pointer_offsets(payload["scalar_pointer_offsets"])
     call_depth_required = {
         "call_depth_effect", "call_instruction_ordinal", "callee_function",
         "caller_function", "fail_closed_on_ambiguity", "identity",
@@ -5123,6 +5276,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         register_result_is_dereferenced(
             owner, relocation["target_arena_offset"], 0)}
     pointer_load_candidates = []
+    scalar_pointer_offset_candidates = []
     for owner in selected:
         start = owner["arena_offset"]
         for place in range(start, start + owner["bytes"], 8):
@@ -5132,18 +5286,23 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             destination = instruction[1] & 15
             source = instruction[1] >> 4
-            if (not stack_pointer_must.get(place, 0) & (1 << source) and
-                    register_result_is_dereferenced(
-                        owner, place, destination) and
+            if (stack_pointer_must.get(place, 0) & (1 << source) or
                     not register_result_is_dereferenced(
-                        owner, place, destination, pointer_add_must)):
-                pointer_load_candidates.append({
-                    "place": place,
-                    "owner_component_identity": owner["id"],
-                    "destination_register": destination,
-                    "source_register": source,
-                    "original_instruction": bytes(instruction),
-                })
+                        owner, place, destination)):
+                continue
+            candidate = {
+                "place": place,
+                "owner_component_identity": owner["id"],
+                "destination_register": destination,
+                "source_register": source,
+                "original_instruction": bytes(instruction),
+            }
+            if register_result_is_dereferenced(
+                    owner, place, destination, pointer_add_must):
+                if opcode == BPF_LDX_DW:
+                    scalar_pointer_offset_candidates.append(candidate)
+                continue
+            pointer_load_candidates.append(candidate)
     pointer_result_entry = None
     pointer_result_identity = None
     bounded_scalar_entry = None
@@ -7239,6 +7398,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "admission": "immutable-runtime-pointer-slot",
         })
 
+    scalar_pointer_offset_projections = project_scalar_pointer_offsets(
+        program, selected, body_offsets, scalar_pointer_offset_candidates,
+        pointer_provenance["scalar_pointer_offsets"],
+        pointer_provenance["sidecar_sha256"],
+        pointer_provenance["llvm_sha256"])
+
     pointer_loads = []
     for candidate in pointer_load_candidates:
         owner = selected_by_id[candidate["owner_component_identity"]]
@@ -7795,6 +7960,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         } if bounded_scalar_entry is not None else None),
         "bounded_scalar_publication_groups":
             bounded_scalar_publication_groups,
+        "verifier_scalar_pointer_offset_projections":
+            scalar_pointer_offset_projections,
         "verifier_pointer_load_relocations": pointer_loads,
         "verifier_pointer_traversal_projections":
             pointer_traversal_projections,

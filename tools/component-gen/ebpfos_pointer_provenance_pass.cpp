@@ -81,6 +81,8 @@ void LLVMRemoveEnumAttributeAtIndex(LLVMValueRef, unsigned, unsigned);
 unsigned LLVMCountParams(LLVMValueRef);
 LLVMValueRef LLVMGetParam(LLVMValueRef, unsigned);
 LLVMValueRef LLVMIsAConstantInt(LLVMValueRef);
+LLVMValueRef LLVMIsAConstantExpr(LLVMValueRef);
+LLVMValueRef LLVMIsAGlobalVariable(LLVMValueRef);
 LLVMValueRef LLVMIsAAllocaInst(LLVMValueRef);
 LLVMValueRef LLVMIsACallInst(LLVMValueRef);
 LLVMValueRef LLVMIsAStoreInst(LLVMValueRef);
@@ -98,6 +100,7 @@ LLVMValueRef LLVMIsAIntToPtrInst(LLVMValueRef);
 LLVMValueRef LLVMIsAPtrToIntInst(LLVMValueRef);
 LLVMValueRef LLVMIsABinaryOperator(LLVMValueRef);
 unsigned LLVMGetInstructionOpcode(LLVMValueRef);
+unsigned LLVMGetConstOpcode(LLVMValueRef);
 LLVMUseRef LLVMGetFirstUse(LLVMValueRef);
 LLVMUseRef LLVMGetNextUse(LLVMUseRef);
 LLVMValueRef LLVMGetUser(LLVMUseRef);
@@ -341,6 +344,16 @@ struct PointerTraversalLoop {
   LLVMValueRef progress_load = nullptr;
   LLVMValueRef backedge = nullptr;
   unsigned backedge_successor_index = 0;
+};
+
+struct ScalarPointerOffset {
+  LLVMValueRef function = nullptr;
+  LLVMValueRef load = nullptr;
+  LLVMValueRef address_add = nullptr;
+  LLVMValueRef pointer_cast = nullptr;
+  LLVMValueRef scalar_source_global = nullptr;
+  LLVMValueRef pointer_base_global = nullptr;
+  unsigned pointer_operand_index = 0;
 };
 
 std::string generated_koperation_descriptor_identity(
@@ -1319,6 +1332,8 @@ bool reaches_unique_void_return_without_loop(LLVMBasicBlockRef start,
 }
 
 uint64_t branch_instruction_count(LLVMValueRef function);
+bool exact_value_users(LLVMValueRef value,
+                       std::vector<LLVMValueRef> expected);
 
 bool metadata_contains_mustprogress(LLVMValueRef metadata, unsigned depth,
                                     std::vector<LLVMValueRef> &seen) {
@@ -1867,6 +1882,110 @@ std::vector<PointerTraversalLoop> discover_pointer_traversal_loops(
             loops[index - 1].backedge == loops[index].backedge)
             fail("LLVM pointer traversal loop identity is ambiguous");
     return loops;
+}
+
+LLVMValueRef pointer_root_global(LLVMValueRef value, unsigned depth = 0) {
+    static constexpr unsigned maximum_pointer_root_depth = 8;
+    if (!value || depth > maximum_pointer_root_depth)
+        return nullptr;
+    if (LLVMIsAGlobalVariable(value))
+        return value;
+    if (LLVMIsAGetElementPtrInst(value))
+        return pointer_root_global(LLVMGetOperand(value, 0), depth + 1);
+    if (LLVMIsAConstantExpr(value)) {
+        const unsigned opcode = LLVMGetConstOpcode(value);
+        if (opcode == 29 || opcode == 41 || opcode == 60)
+            return pointer_root_global(LLVMGetOperand(value, 0), depth + 1);
+    }
+    return nullptr;
+}
+
+LLVMValueRef ptrtoint_global(LLVMValueRef value) {
+    static constexpr unsigned llvm_ptrtoint_opcode = 39;
+    if (LLVMIsAPtrToIntInst(value) ||
+        (LLVMIsAConstantExpr(value) &&
+         LLVMGetConstOpcode(value) == llvm_ptrtoint_opcode)) {
+        if (LLVMGetNumOperands(value) != 1)
+            return nullptr;
+        return pointer_root_global(LLVMGetOperand(value, 0));
+    }
+    return nullptr;
+}
+
+std::vector<ScalarPointerOffset> discover_scalar_pointer_offsets(
+    LLVMModuleRef module) {
+    static constexpr unsigned llvm_add_opcode = 8;
+    std::vector<ScalarPointerOffset> relations;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef pointer_cast = LLVMGetFirstInstruction(block);
+                 pointer_cast;
+                 pointer_cast = LLVMGetNextInstruction(pointer_cast)) {
+                if (!LLVMIsAIntToPtrInst(pointer_cast) ||
+                    LLVMGetNumOperands(pointer_cast) != 1 ||
+                    LLVMGetTypeKind(LLVMTypeOf(pointer_cast)) != 12)
+                    continue;
+                LLVMValueRef address_add = LLVMGetOperand(pointer_cast, 0);
+                if (!LLVMIsABinaryOperator(address_add) ||
+                    LLVMGetInstructionOpcode(address_add) !=
+                        llvm_add_opcode ||
+                    LLVMGetNumOperands(address_add) != 2 ||
+                    LLVMGetTypeKind(LLVMTypeOf(address_add)) != 8 ||
+                    LLVMGetIntTypeWidth(LLVMTypeOf(address_add)) != 64 ||
+                    !exact_value_users(address_add, {pointer_cast}))
+                    continue;
+                std::vector<ScalarPointerOffset> candidates;
+                for (unsigned pointer_index = 0; pointer_index < 2;
+                     ++pointer_index) {
+                    LLVMValueRef pointer_base = ptrtoint_global(
+                        LLVMGetOperand(address_add, pointer_index));
+                    LLVMValueRef load = LLVMGetOperand(
+                        address_add, pointer_index ^ 1U);
+                    if (!pointer_base || !LLVMIsALoadInst(load) ||
+                        LLVMGetNumOperands(load) != 1 ||
+                        LLVMGetTypeKind(LLVMTypeOf(load)) != 8 ||
+                        LLVMGetIntTypeWidth(LLVMTypeOf(load)) != 64 ||
+                        LLVMGetVolatile(load) || LLVMGetOrdering(load) != 0 ||
+                        !exact_value_users(load, {address_add}))
+                        continue;
+                    LLVMValueRef scalar_source = pointer_root_global(
+                        LLVMGetOperand(load, 0));
+                    if (!scalar_source || name(scalar_source).empty() ||
+                        name(pointer_base).empty())
+                        continue;
+                    const unsigned load_ordinal =
+                        instruction_ordinal(function, load);
+                    const unsigned add_ordinal =
+                        instruction_ordinal(function, address_add);
+                    const unsigned cast_ordinal =
+                        instruction_ordinal(function, pointer_cast);
+                    if (!(load_ordinal < add_ordinal &&
+                          add_ordinal < cast_ordinal))
+                        continue;
+                    candidates.push_back(
+                        {function, load, address_add, pointer_cast,
+                         scalar_source, pointer_base, pointer_index});
+                }
+                if (candidates.size() == 1)
+                    relations.push_back(candidates.front());
+            }
+        }
+    }
+    std::sort(relations.begin(), relations.end(),
+              [](const ScalarPointerOffset &left,
+                 const ScalarPointerOffset &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  return instruction_ordinal(left.function, left.load) <
+                         instruction_ordinal(right.function, right.load);
+              });
+    for (size_t index = 1; index < relations.size(); ++index)
+        if (relations[index - 1].function == relations[index].function &&
+            relations[index - 1].load == relations[index].load)
+            fail("LLVM scalar pointer-offset identity is ambiguous");
+    return relations;
 }
 
 void materialize_quiescent_retry_chunks(
@@ -5536,6 +5655,8 @@ guard_arena_offset(context, builder, relation.null_compare,
 
   const std::vector<PointerTraversalLoop> pointer_traversal_loops =
       discover_pointer_traversal_loops(module);
+  const std::vector<ScalarPointerOffset> scalar_pointer_offsets =
+      discover_scalar_pointer_offsets(module);
 
   if (LLVMPrintModuleToFile(module, transformed_output.c_str(), &message)) {
     const std::string detail =
@@ -5576,7 +5697,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v32\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v33\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -6258,6 +6379,52 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"authentication-only-no-ir-rewrite\"\n"
             << "    }"
             << (index + 1 == pointer_traversal_loops.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"scalar_pointer_offsets\": [\n";
+  for (size_t index = 0; index < scalar_pointer_offsets.size(); ++index) {
+    const ScalarPointerOffset &relation = scalar_pointer_offsets[index];
+    const unsigned load_ordinal = instruction_ordinal(
+        relation.function, relation.load);
+    const unsigned add_ordinal = instruction_ordinal(
+        relation.function, relation.address_add);
+    const unsigned cast_ordinal = instruction_ordinal(
+        relation.function, relation.pointer_cast);
+    const std::string identity =
+        "llvm-loaded-scalar-pointer-offset:" + name(relation.function) +
+        ":" + std::to_string(load_ordinal) + ":" +
+        std::to_string(add_ordinal) + ":" +
+        std::to_string(cast_ordinal) + ":" +
+        name(relation.scalar_source_global) + "->" +
+        name(relation.pointer_base_global);
+    sidecar << "    {\n"
+            << "      \"address_add_instruction_ordinal\": "
+            << add_ordinal << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"load_instruction_ordinal\": "
+            << load_ordinal << ",\n"
+            << "      \"load_ordering\": \"not-atomic\",\n"
+            << "      \"load_use_count\": 1,\n"
+            << "      \"load_volatile\": false,\n"
+            << "      \"pointer_base_global\": \""
+            << escape(name(relation.pointer_base_global)) << "\",\n"
+            << "      \"pointer_cast_instruction_ordinal\": "
+            << cast_ordinal << ",\n"
+            << "      \"pointer_operand_index\": "
+            << relation.pointer_operand_index << ",\n"
+            << "      \"projection_value\": 0,\n"
+            << "      \"relation_kind\": "
+               "\"loaded-scalar-pointer-offset\",\n"
+            << "      \"scalar_bits\": 64,\n"
+            << "      \"scalar_source_global\": \""
+            << escape(name(relation.scalar_source_global)) << "\",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\"\n"
+            << "    }"
+            << (index + 1 == scalar_pointer_offsets.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"
