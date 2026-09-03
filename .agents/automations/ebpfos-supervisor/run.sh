@@ -11,6 +11,7 @@ readonly AUDIT_BASENAME=audit.log
 readonly LOCK_BASENAME=supervisor.lock
 readonly PROMPT_BASENAME=launch-prompt.txt
 readonly STALE_AFTER_SECONDS=3600
+readonly RETRY_BACKOFF_SECONDS=900
 readonly CODEX_BIN=/usr/local/bin/codex
 readonly SETSID_BIN=/usr/bin/setsid
 readonly CODEX_MODEL=gpt-5.6-sol
@@ -439,7 +440,12 @@ read_state() {
 	done <"$STATE_FILE"
 
 	((version_seen && progress_seen && since_seen && observed_seen &&
-		launch_progress_seen && launch_at_seen && launch_pid_seen))
+		launch_progress_seen && launch_at_seen && launch_pid_seen)) || return 1
+	if [[ "$state_launch_progress" == - ]]; then
+		((state_launch_at == 0 && state_launch_pid == 0)) || return 1
+	else
+		((state_launch_at > 0)) || return 1
+	fi
 }
 
 write_state() {
@@ -466,9 +472,19 @@ write_state() {
 
 decision() {
 	local event=$1 age=$2 active=$3 launch=$4
-	audit "$event" "progress=$PROGRESS_ID age=$age active=$active launch=$launch"
-	printf 'ebpfos-supervisor: event=%s progress=%s age=%s active=%s launch=%s\n' \
+	local detail
+	shift 4
+	detail="progress=$PROGRESS_ID age=$age active=$active launch=$launch"
+	if (($#)); then
+		detail+=" $*"
+	fi
+	audit "$event" "$detail"
+	printf 'ebpfos-supervisor: event=%s progress=%s age=%s active=%s launch=%s' \
 		"$event" "$PROGRESS_ID" "$age" "$active" "$launch"
+	if (($#)); then
+		printf ' %s' "$*"
+	fi
+	printf '\n'
 }
 
 if [[ ! -e "$STATE_FILE" ]]; then
@@ -494,7 +510,8 @@ if [[ "$state_progress" != "$PROGRESS_ID" ]]; then
 	exit 0
 fi
 
-if ((NOW < state_since || NOW < state_observed)); then
+if ((NOW < state_since || NOW < state_observed ||
+	(state_launch_at > 0 && NOW < state_launch_at))); then
 	state_since=$NOW
 	state_observed=$NOW
 	state_launch_progress=-
@@ -584,6 +601,10 @@ active_work() {
 				printf 'build:%s' "$pid"
 				return 0
 				;;
+			*/tools/component-gen/*.py:*|tools/component-gen/*.py:*)
+				printf 'build:%s' "$pid"
+				return 0
+				;;
 			*/tests/*:test_*|tests/*:test_*|*:pytest|*:unittest)
 				printf 'test:%s' "$pid"
 				return 0
@@ -608,9 +629,24 @@ if [[ -n "$active_reason" ]]; then
 fi
 
 if [[ "$state_launch_progress" == "$PROGRESS_ID" ]]; then
-	write_state || reject state-write-failed
-	decision deduplicated "$age" none 0
-	exit 0
+	if ((state_launch_pid > 0)); then
+		# No assistant remains active, so this is the first observation that the
+		# reserved launch exited without changing the progress identity.
+		state_launch_at=$NOW
+		state_launch_pid=0
+		write_state || reject state-write-failed
+		decision launch-exit-observed "$age" none 0 \
+			"retry_in=$((RETRY_BACKOFF_SECONDS + 1))"
+		exit 0
+	fi
+
+	retry_age=$((NOW - state_launch_at))
+	if ((retry_age <= RETRY_BACKOFF_SECONDS)); then
+		retry_in=$((RETRY_BACKOFF_SECONDS - retry_age + 1))
+		write_state || reject state-write-failed
+		decision deduplicated "$age" none 0 "retry_in=$retry_in"
+		exit 0
+	fi
 fi
 
 if ((dry_run)); then
@@ -639,6 +675,18 @@ not create a project-specific verifier, JIT, interpreter, or runtime code
 cache. Use focused incremental validation, do not substitute diagnostics for
 the real KVM behavior, and commit and push each verified load-bearing step on
 main immediately while preserving unrelated dirty work.
+
+You remain the sole judge, source writer, Git index owner, and commit/push
+owner. If exact local models are available through OpenCode, use them only as
+parallel read-only advisory lanes, with isolated reports under /tmp:
+qwen3.8-flash-next-nvfp4-220k for supervisor retry/dedup,
+glm-5.3-flash-nvfp4-dflash2-200k for local provider and report isolation, and
+qwen3.8-27b-nvfp4-200k for the BusyBox prompt and active-work detection. Treat
+advisory failures and timeouts as non-blocking, never fall back to cloud or
+free models, and use only flash-next then 27b as the Qwen local fallback order;
+if neither is local, continue the main work without an advisor. Never let an
+advisor edit the repository or Git, and never print secret values. Check only
+whether LITELLM_API_KEY is present. Do not modify any Secret or shared template.
 EOF
 then
 	rm -f -- "$prompt_temporary"
