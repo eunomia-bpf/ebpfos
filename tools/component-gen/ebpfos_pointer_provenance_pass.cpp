@@ -98,6 +98,7 @@ LLVMValueRef LLVMIsABranchInst(LLVMValueRef);
 LLVMValueRef LLVMIsAUnreachableInst(LLVMValueRef);
 LLVMValueRef LLVMIsAIntToPtrInst(LLVMValueRef);
 LLVMValueRef LLVMIsAPtrToIntInst(LLVMValueRef);
+LLVMValueRef LLVMIsAZExtInst(LLVMValueRef);
 LLVMValueRef LLVMIsABinaryOperator(LLVMValueRef);
 unsigned LLVMGetInstructionOpcode(LLVMValueRef);
 unsigned LLVMGetConstOpcode(LLVMValueRef);
@@ -364,6 +365,20 @@ struct KOperationInductionLoop {
   uint64_t progress_increment_value = 0;
   uint64_t progress_normalization_mask = 0;
   uint64_t inclusive_upper_bound = 0;
+};
+
+struct MaskedPointerIndex {
+  LLVMValueRef function = nullptr;
+  LLVMValueRef count_load = nullptr;
+  LLVMValueRef mask_shift = nullptr;
+  LLVMValueRef mask_invert = nullptr;
+  LLVMValueRef masked_index = nullptr;
+  LLVMValueRef base_load = nullptr;
+  LLVMValueRef indexed_pointer = nullptr;
+  unsigned root_parameter_index = 0;
+  uint64_t count_field_offset_bytes = 0;
+  uint64_t base_pointer_field_offset_bytes = 0;
+  uint64_t element_bytes = 0;
 };
 
 struct ScalarPointerOffset {
@@ -2145,6 +2160,160 @@ std::vector<KOperationInductionLoop> discover_koperation_induction_loops(
             loops[index - 1].progress_call == loops[index].progress_call)
             fail("LLVM KOperation induction loop identity is ambiguous");
     return loops;
+}
+
+bool parameter_pointer_address(LLVMModuleRef module, LLVMValueRef function,
+                               LLVMValueRef address,
+                               unsigned &parameter_index,
+                               uint64_t &offset, unsigned depth = 0) {
+    static constexpr unsigned maximum_address_depth = 4;
+    if (!address || depth > maximum_address_depth)
+        return false;
+    for (unsigned index = 0; index < LLVMCountParams(function); ++index) {
+        if (address != LLVMGetParam(function, index))
+            continue;
+        if (LLVMGetTypeKind(LLVMTypeOf(address)) != 12)
+            return false;
+        parameter_index = index;
+        offset = 0;
+        return true;
+    }
+    if (!LLVMIsAGetElementPtrInst(address))
+        return false;
+    uint64_t local_offset = 0;
+    uint64_t base_offset = 0;
+    if (!constant_gep_byte_offset(module, address, local_offset) ||
+        !parameter_pointer_address(
+            module, function, LLVMGetOperand(address, 0), parameter_index,
+            base_offset, depth + 1) ||
+        local_offset > UINT64_MAX - base_offset)
+        return false;
+    offset = base_offset + local_offset;
+    return true;
+}
+
+std::vector<MaskedPointerIndex> discover_masked_pointer_indices(
+    LLVMModuleRef module) {
+    static constexpr unsigned llvm_shl_opcode = 20;
+    static constexpr unsigned llvm_and_opcode = 23;
+    static constexpr unsigned llvm_xor_opcode = 25;
+    static constexpr unsigned llvm_zext_opcode = 31;
+    static constexpr unsigned llvm_integer_type_kind = 8;
+    static constexpr unsigned llvm_struct_type_kind = 10;
+    std::vector<MaskedPointerIndex> relations;
+    LLVMTargetDataRef layout = LLVMGetModuleDataLayout(module);
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef indexed_pointer = LLVMGetFirstInstruction(block);
+                 indexed_pointer;
+                 indexed_pointer = LLVMGetNextInstruction(indexed_pointer)) {
+                if (!LLVMIsAGetElementPtrInst(indexed_pointer) ||
+                    LLVMGetNumOperands(indexed_pointer) != 2)
+                    continue;
+                LLVMTypeRef element_type =
+                    LLVMGetGEPSourceElementType(indexed_pointer);
+                if (!element_type ||
+                    LLVMGetTypeKind(element_type) != llvm_struct_type_kind)
+                    continue;
+                const uint64_t element_bytes =
+                    LLVMABISizeOfType(layout, element_type);
+                LLVMValueRef base_load = LLVMGetOperand(indexed_pointer, 0);
+                LLVMValueRef masked_index = LLVMGetOperand(indexed_pointer, 1);
+                if (!element_bytes || element_bytes > 4096 ||
+                    !LLVMIsALoadInst(base_load) ||
+                    LLVMGetTypeKind(LLVMTypeOf(base_load)) != 12 ||
+                    !LLVMIsABinaryOperator(masked_index) ||
+                    LLVMGetInstructionOpcode(masked_index) !=
+                        llvm_and_opcode ||
+                    LLVMGetTypeKind(LLVMTypeOf(masked_index)) !=
+                        llvm_integer_type_kind ||
+                    LLVMGetIntTypeWidth(LLVMTypeOf(masked_index)) != 64 ||
+                    LLVMGetNumOperands(masked_index) != 2)
+                    continue;
+                LLVMValueRef mask_invert = nullptr;
+                for (unsigned operand = 0; operand < 2; ++operand) {
+                    LLVMValueRef value = LLVMGetOperand(masked_index, operand);
+                    if (LLVMIsABinaryOperator(value) &&
+                        LLVMGetInstructionOpcode(value) == llvm_xor_opcode)
+                        mask_invert = value;
+                }
+                if (!mask_invert || LLVMGetNumOperands(mask_invert) != 2)
+                    continue;
+                LLVMValueRef mask_shift = nullptr;
+                LLVMValueRef inverse_constant = nullptr;
+                for (unsigned operand = 0; operand < 2; ++operand) {
+                    LLVMValueRef value = LLVMGetOperand(mask_invert, operand);
+                    if (LLVMIsAConstantInt(value) &&
+                        LLVMConstIntGetSExtValue(value) == -1)
+                        inverse_constant = value;
+                    else
+                        mask_shift = value;
+                }
+                if (!inverse_constant || !mask_shift ||
+                    !LLVMIsABinaryOperator(mask_shift) ||
+                    LLVMGetInstructionOpcode(mask_shift) != llvm_shl_opcode ||
+                    LLVMGetNumOperands(mask_shift) != 2)
+                    continue;
+                LLVMValueRef shift_constant = nullptr;
+                LLVMValueRef count_value = nullptr;
+                for (unsigned operand = 0; operand < 2; ++operand) {
+                    LLVMValueRef value = LLVMGetOperand(mask_shift, operand);
+                    if (LLVMIsAConstantInt(value) &&
+                        LLVMConstIntGetSExtValue(value) == -1)
+                        shift_constant = value;
+                    else
+                        count_value = value;
+                }
+                if (!shift_constant || !count_value)
+                    continue;
+                LLVMValueRef count_load = count_value;
+                if (LLVMIsAZExtInst(count_value) &&
+                    LLVMGetInstructionOpcode(count_value) == llvm_zext_opcode &&
+                    LLVMGetNumOperands(count_value) == 1)
+                    count_load = LLVMGetOperand(count_value, 0);
+                if (!LLVMIsALoadInst(count_load) ||
+                    LLVMGetTypeKind(LLVMTypeOf(count_load)) !=
+                        llvm_integer_type_kind ||
+                    LLVMGetIntTypeWidth(LLVMTypeOf(count_load)) != 32)
+                    continue;
+                unsigned count_parameter = 0;
+                unsigned base_parameter = 0;
+                uint64_t count_offset = 0;
+                uint64_t base_offset = 0;
+                if (!parameter_pointer_address(
+                        module, function, LLVMGetOperand(count_load, 0),
+                        count_parameter, count_offset) ||
+                    !parameter_pointer_address(
+                        module, function, LLVMGetOperand(base_load, 0),
+                        base_parameter, base_offset) ||
+                    count_parameter != base_parameter ||
+                    count_offset == base_offset)
+                    continue;
+                relations.push_back({
+                    function, count_load, mask_shift, mask_invert,
+                    masked_index, base_load, indexed_pointer, count_parameter,
+                    count_offset, base_offset, element_bytes});
+            }
+        }
+    }
+    std::sort(relations.begin(), relations.end(),
+              [](const MaskedPointerIndex &left,
+                 const MaskedPointerIndex &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  return instruction_ordinal(left.function,
+                                             left.indexed_pointer) <
+                         instruction_ordinal(right.function,
+                                             right.indexed_pointer);
+              });
+    for (size_t index = 1; index < relations.size(); ++index)
+        if (relations[index - 1].function == relations[index].function &&
+            relations[index - 1].indexed_pointer ==
+                relations[index].indexed_pointer)
+            fail("LLVM masked pointer-index relation is ambiguous");
+    return relations;
 }
 
 LLVMValueRef pointer_root_global(LLVMValueRef value, unsigned depth = 0) {
@@ -5920,6 +6089,8 @@ guard_arena_offset(context, builder, relation.null_compare,
       discover_pointer_traversal_loops(module);
   const std::vector<KOperationInductionLoop> koperation_induction_loops =
       discover_koperation_induction_loops(module);
+  const std::vector<MaskedPointerIndex> masked_pointer_indices =
+      discover_masked_pointer_indices(module);
   const std::vector<ScalarPointerOffset> scalar_pointer_offsets =
       discover_scalar_pointer_offsets(module);
 
@@ -5962,7 +6133,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v35\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v36\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -6682,6 +6853,69 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "    }"
             << (index + 1 == koperation_induction_loops.size() ? "\n"
                                                                : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"masked_pointer_indices\": [\n";
+  for (size_t index = 0; index < masked_pointer_indices.size(); ++index) {
+    const MaskedPointerIndex &relation = masked_pointer_indices[index];
+    const unsigned count_ordinal = instruction_ordinal(
+        relation.function, relation.count_load);
+    const unsigned shift_ordinal = instruction_ordinal(
+        relation.function, relation.mask_shift);
+    const unsigned invert_ordinal = instruction_ordinal(
+        relation.function, relation.mask_invert);
+    const unsigned masked_ordinal = instruction_ordinal(
+        relation.function, relation.masked_index);
+    const unsigned base_ordinal = instruction_ordinal(
+        relation.function, relation.base_load);
+    const unsigned gep_ordinal = instruction_ordinal(
+        relation.function, relation.indexed_pointer);
+    const std::string identity =
+        "llvm-masked-pointer-index:" + name(relation.function) + ":arg" +
+        std::to_string(relation.root_parameter_index) + ":" +
+        std::to_string(count_ordinal) + "@" +
+        std::to_string(relation.count_field_offset_bytes) + ":" +
+        std::to_string(base_ordinal) + "@" +
+        std::to_string(relation.base_pointer_field_offset_bytes) + ":" +
+        std::to_string(shift_ordinal) + ":" +
+        std::to_string(invert_ordinal) + ":" +
+        std::to_string(masked_ordinal) + ":" +
+        std::to_string(gep_ordinal) + ":" +
+        std::to_string(relation.element_bytes);
+    sidecar << "    {\n"
+            << "      \"base_pointer_field_offset_bytes\": "
+            << relation.base_pointer_field_offset_bytes << ",\n"
+            << "      \"base_pointer_load_instruction_ordinal\": "
+            << base_ordinal << ",\n"
+            << "      \"count_bits\": 32,\n"
+            << "      \"count_field_offset_bytes\": "
+            << relation.count_field_offset_bytes << ",\n"
+            << "      \"count_load_instruction_ordinal\": "
+            << count_ordinal << ",\n"
+            << "      \"element_bytes\": " << relation.element_bytes
+            << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"gep_instruction_ordinal\": " << gep_ordinal
+            << ",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"mask_expression\": "
+               "\"dynamic-index-and-not-all-ones-shift-count\",\n"
+            << "      \"mask_invert_instruction_ordinal\": "
+            << invert_ordinal << ",\n"
+            << "      \"mask_shift_instruction_ordinal\": "
+            << shift_ordinal << ",\n"
+            << "      \"masked_index_instruction_ordinal\": "
+            << masked_ordinal << ",\n"
+            << "      \"relation_kind\": "
+               "\"same-object-power-of-two-masked-pointer-index\",\n"
+            << "      \"root_parameter_index\": "
+            << relation.root_parameter_index << ",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\"\n"
+            << "    }"
+            << (index + 1 == masked_pointer_indices.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"pointer_traversal_loops\": [\n";

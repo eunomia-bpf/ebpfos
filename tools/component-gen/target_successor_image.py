@@ -635,6 +635,86 @@ def validate_koperation_induction_loops(
     return records
 
 
+MASKED_POINTER_INDEX_REQUIRED = {
+    "base_pointer_field_offset_bytes",
+    "base_pointer_load_instruction_ordinal", "count_bits",
+    "count_field_offset_bytes", "count_load_instruction_ordinal",
+    "element_bytes", "fail_closed_on_ambiguity", "function",
+    "gep_instruction_ordinal", "identity", "mask_expression",
+    "mask_invert_instruction_ordinal", "mask_shift_instruction_ordinal",
+    "masked_index_instruction_ordinal", "relation_kind",
+    "root_parameter_index", "transform",
+}
+MAX_MASKED_POINTER_INDICES = 8192
+
+
+def validate_masked_pointer_indices(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_MASKED_POINTER_INDICES or
+            any(not isinstance(record, dict) or
+                set(record) != MASKED_POINTER_INDEX_REQUIRED
+                for record in records)):
+        fail("LLVM masked pointer-index sidecar is incomplete")
+    integer_fields = (
+        "base_pointer_field_offset_bytes",
+        "base_pointer_load_instruction_ordinal", "count_bits",
+        "count_field_offset_bytes", "count_load_instruction_ordinal",
+        "element_bytes", "gep_instruction_ordinal",
+        "mask_invert_instruction_ordinal",
+        "mask_shift_instruction_ordinal",
+        "masked_index_instruction_ordinal", "root_parameter_index",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM masked pointer-index sidecar is not admissible")
+        ordinals = (
+            record["count_load_instruction_ordinal"],
+            record["base_pointer_load_instruction_ordinal"],
+            record["mask_shift_instruction_ordinal"],
+            record["mask_invert_instruction_ordinal"],
+            record["masked_index_instruction_ordinal"],
+            record["gep_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-masked-pointer-index:" + record["function"] +
+            f":arg{record['root_parameter_index']}:" +
+            f"{ordinals[0]}@{record['count_field_offset_bytes']}:" +
+            f"{ordinals[1]}@{record['base_pointer_field_offset_bytes']}:" +
+            f"{ordinals[2]}:{ordinals[3]}:{ordinals[4]}:{ordinals[5]}:" +
+            f"{record['element_bytes']}")
+        if (any(value <= 0 for value in ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                not ordinals[2] < ordinals[3] < ordinals[4] or
+                not ordinals[4] < ordinals[5] or
+                record["base_pointer_field_offset_bytes"] < 0 or
+                record["count_field_offset_bytes"] < 0 or
+                record["base_pointer_field_offset_bytes"] ==
+                record["count_field_offset_bytes"] or
+                record["count_bits"] != 32 or
+                not 0 < record["element_bytes"] <= 4096 or
+                not 0 <= record["root_parameter_index"] <= 0xffffffff or
+                record["mask_expression"] !=
+                "dynamic-index-and-not-all-ones-shift-count" or
+                record["relation_kind"] !=
+                "same-object-power-of-two-masked-pointer-index" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM masked pointer-index sidecar is not admissible")
+        keys.append((record["function"], record["gep_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM masked pointer-index sidecar is not admissible")
+    return records
+
+
 def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     if (not isinstance(records, list) or
             len(records) > MAX_POINTER_TRAVERSAL_LOOPS or
@@ -1934,6 +2014,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "quiescent_retry_chunks")
             koperation_induction_loops = provenance_payload.get(
                 "koperation_induction_loops")
+            masked_pointer_indices = provenance_payload.get(
+                "masked_pointer_indices")
             pointer_traversal_loops = provenance_payload.get(
                 "pointer_traversal_loops")
             scalar_pointer_offsets = provenance_payload.get(
@@ -1955,6 +2037,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             validate_terminal_effect_calls(terminal_effect_calls)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
             validate_koperation_induction_loops(koperation_induction_loops)
+            validate_masked_pointer_indices(masked_pointer_indices)
             validate_pointer_traversal_loops(pointer_traversal_loops)
             validate_scalar_pointer_offsets(scalar_pointer_offsets)
             progress_required = {
@@ -2081,6 +2164,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "call_depth_reductions", "module",
                     "exact_aligned_copies",
                     "koperation_induction_loops",
+                    "masked_pointer_indices",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "pointer_traversal_loops",
                     "scalar_pointer_offsets",
@@ -2089,7 +2173,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "stack_local_initializers", "terminal_effect_calls",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v35" or
+                    "ebpfos-llvm-pointer-provenance-v36" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

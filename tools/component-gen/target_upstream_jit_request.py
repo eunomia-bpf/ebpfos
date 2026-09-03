@@ -33,6 +33,7 @@ BPF_LDX_B = 0x71
 BPF_LDX_DW = 0x79
 BPF_LSH64_IMM = 0x67
 BPF_RSH64_IMM = 0x77
+BPF_MUL64_IMM = 0x27
 BPF_MUL64_REG = 0x2f
 BPF_OR64_IMM = 0x47
 BPF_OR64_REG = 0x4f
@@ -64,6 +65,7 @@ MAX_TERMINAL_KOP_PAIRS = 32
 MAX_QUIESCENT_RETRY_CHUNKS = 32
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
 MAX_KOPERATION_INDUCTION_LOOPS = 8192
+MAX_MASKED_POINTER_INDICES = 8192
 TERMINAL_SOURCE_TEMPLATE = "pause"
 TERMINAL_SOURCE_TEMPLATE_SHA256 = source_component.sha256_bytes(
     TERMINAL_SOURCE_TEMPLATE.encode())
@@ -1448,6 +1450,179 @@ def bpf_tagged_pointer_lineage_before(
         for successor in successors(index):
             merge(successor, tuple(state))
     return before
+
+
+def project_masked_pointer_indices(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        body_offsets: Mapping[str, int],
+        pointer_loads: Sequence[Mapping[str, Any]],
+        relations: Sequence[Mapping[str, Any]], sidecar_sha256: str,
+        llvm_sha256: str) -> list[dict[str, Any]]:
+    """Project exact LLVM-authenticated masked array indices to element zero."""
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    relations_by_owner: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for relation in relations:
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM masked pointer-index component is not unique")
+        relations_by_owner[matches[0]["id"]].append(relation)
+    loads_by_owner: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for load in pointer_loads:
+        loads_by_owner[load["owner_component_identity"]].append(load)
+
+    projections = []
+    projected_instructions: set[int] = set()
+    for owner in owners:
+        owner_relations = relations_by_owner.get(owner["id"], [])
+        if not owner_relations:
+            continue
+        output_start = body_offsets[owner["id"]]
+        instruction_base = output_start // 8
+        body = bytes(program[output_start:output_start + owner["bytes"]])
+        count = len(body) // 8
+        root_parameter_indices = {
+            relation["root_parameter_index"] for relation in owner_relations}
+        if (len(root_parameter_indices) != 1 or
+                next(iter(root_parameter_indices)) >= 5):
+            continue
+        root_parameter_index = next(iter(root_parameter_indices))
+        root_register = root_parameter_index + 1
+        root_identity = source_component.stable_id(
+            "llvm-masked-pointer-index-root-parameter-v1", owner["id"],
+            root_parameter_index, sidecar_sha256, llvm_sha256)
+        root_lineage = bpf_tagged_pointer_lineage_before(
+            body, {}, {}, {}, {}, {root_register: [root_identity]})
+
+        pointer_definitions: dict[int, list[str]] = {}
+        load_offsets: dict[str, int] = {}
+        for load in loads_by_owner.get(owner["id"], []):
+            local = load["instruction"] - instruction_base
+            if not 0 <= local < count:
+                fail("masked pointer-index load escapes its component")
+            original = bytes.fromhex(load["original_bpf_instruction"])
+            if len(original) != 8:
+                fail("masked pointer-index load identity is malformed")
+            opcode, registers, offset, immediate = struct.unpack(
+                "<BBhi", original)
+            destination = registers & 15
+            source = registers >> 4
+            before = root_lineage.get(local)
+            if (opcode != BPF_LDX_DW or immediate or before is None or
+                    root_identity not in before[source]):
+                continue
+            pointer_definitions[local] = [load["identity"]]
+            load_offsets[load["identity"]] = offset
+        if not pointer_definitions:
+            continue
+        pointer_lineage = bpf_tagged_pointer_lineage_before(
+            body, pointer_definitions, {}, {}, {})
+
+        candidates_by_key: dict[
+            tuple[int, int], list[dict[str, Any]]] = \
+            collections.defaultdict(list)
+        element_sizes = {relation["element_bytes"]
+                         for relation in owner_relations}
+        for add in range(count):
+            opcode, registers, offset, immediate = struct.unpack_from(
+                "<BBhi", body, add * 8)
+            if opcode != BPF_ADD64_REG or offset or immediate:
+                continue
+            pointer_register = registers & 15
+            index_register = registers >> 4
+            before = pointer_lineage.get(add)
+            if before is None or len(before[pointer_register]) != 1:
+                continue
+            pointer_load_identity = next(iter(before[pointer_register]))
+            pointer_field_offset = load_offsets.get(pointer_load_identity)
+            if pointer_field_offset is None:
+                continue
+            multiplications = []
+            for multiply in range(add):
+                instruction = struct.unpack_from(
+                    "<BBhi", body, multiply * 8)
+                if (instruction[0] == BPF_MUL64_IMM and
+                        instruction[1] == index_register and
+                        instruction[2] == 0 and
+                        instruction[3] in element_sizes and
+                        instruction_dominates_in_body(body, multiply, add) and
+                        register_survives_in_body(
+                            body, multiply, add, index_register,
+                            definition_at_first=True)):
+                    multiplications.append((multiply, instruction[3]))
+            if len(multiplications) != 1:
+                continue
+            multiply, element_bytes = multiplications[0]
+            candidates_by_key[(pointer_field_offset, element_bytes)].append({
+                "add": add,
+                "multiply": multiply,
+                "index_register": index_register,
+                "pointer_load_identity": pointer_load_identity,
+            })
+
+        relations_by_key: dict[
+            tuple[int, int], list[Mapping[str, Any]]] = \
+            collections.defaultdict(list)
+        for relation in owner_relations:
+            relations_by_key[(
+                relation["base_pointer_field_offset_bytes"],
+                relation["element_bytes"])].append(relation)
+        for key, grouped_relations in relations_by_key.items():
+            grouped_relations.sort(
+                key=lambda value: value["gep_instruction_ordinal"])
+            candidates = sorted(
+                candidates_by_key.get(key, []),
+                key=lambda value: value["multiply"])
+            if len(candidates) != len(grouped_relations):
+                continue
+            for relation, candidate in zip(grouped_relations, candidates):
+                multiply = candidate["multiply"]
+                global_multiply = instruction_base + multiply
+                if global_multiply in projected_instructions:
+                    fail("LLVM masked pointer-index BPF projection is duplicated")
+                original = body[multiply * 8:(multiply + 1) * 8]
+                specialized = struct.pack(
+                    "<BBhi", BPF_MOV64_IMM,
+                    candidate["index_register"], 0, 0)
+                place = output_start + multiply * 8
+                program[place:place + 8] = specialized
+                projected_instructions.add(global_multiply)
+                projections.append({
+                    "identity": source_component.stable_id(
+                        "upstream-verifier-llvm-masked-pointer-index-v1",
+                        relation["identity"], owner["id"],
+                        candidate["pointer_load_identity"], sidecar_sha256,
+                        llvm_sha256, original, specialized),
+                    "source_relation_identity": relation["identity"],
+                    "source_relation": dict(relation),
+                    "source_sidecar_sha256": sidecar_sha256,
+                    "resolved_llvm_sha256": llvm_sha256,
+                    "component_identity": owner["id"],
+                    "pointer_load_identity":
+                        candidate["pointer_load_identity"],
+                    "pointer_add_instruction":
+                        instruction_base + candidate["add"],
+                    "scaled_index_instruction": global_multiply,
+                    "element_bytes": relation["element_bytes"],
+                    "verifier_index_value": 0,
+                    "original_canonical_scaled_index_bpf_hex": original.hex(),
+                    "verifier_projected_scaled_index_bpf_hex":
+                        specialized.hex(),
+                    "verifier_projection":
+                        "llvm-authenticated-masked-pointer-element-zero",
+                    "publication_requires_identity_bound_native_pointer_load":
+                        True,
+                    "publication_requires_exact_native_index_restoration": True,
+                    "native_fallback": 0,
+                })
+    return projections
 
 
 def bpf_mutable_retry_countdown(
@@ -3776,6 +3951,86 @@ def validate_koperation_induction_loops(
     return records
 
 
+MASKED_POINTER_INDEX_REQUIRED = {
+    "base_pointer_field_offset_bytes",
+    "base_pointer_load_instruction_ordinal", "count_bits",
+    "count_field_offset_bytes", "count_load_instruction_ordinal",
+    "element_bytes", "fail_closed_on_ambiguity", "function",
+    "gep_instruction_ordinal", "identity", "mask_expression",
+    "mask_invert_instruction_ordinal", "mask_shift_instruction_ordinal",
+    "masked_index_instruction_ordinal", "relation_kind",
+    "root_parameter_index", "transform",
+}
+
+
+def validate_masked_pointer_indices(records: Any) -> list[dict[str, Any]]:
+    """Validate same-object, power-of-two masked pointer indices."""
+    if (not isinstance(records, list) or
+            len(records) > MAX_MASKED_POINTER_INDICES or
+            any(not isinstance(record, dict) or
+                set(record) != MASKED_POINTER_INDEX_REQUIRED
+                for record in records)):
+        fail("LLVM masked pointer-index sidecar is incomplete")
+    integer_fields = (
+        "base_pointer_field_offset_bytes",
+        "base_pointer_load_instruction_ordinal", "count_bits",
+        "count_field_offset_bytes", "count_load_instruction_ordinal",
+        "element_bytes", "gep_instruction_ordinal",
+        "mask_invert_instruction_ordinal",
+        "mask_shift_instruction_ordinal",
+        "masked_index_instruction_ordinal", "root_parameter_index",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM masked pointer-index sidecar is not admissible")
+        ordinals = (
+            record["count_load_instruction_ordinal"],
+            record["base_pointer_load_instruction_ordinal"],
+            record["mask_shift_instruction_ordinal"],
+            record["mask_invert_instruction_ordinal"],
+            record["masked_index_instruction_ordinal"],
+            record["gep_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-masked-pointer-index:" + record["function"] +
+            f":arg{record['root_parameter_index']}:" +
+            f"{ordinals[0]}@{record['count_field_offset_bytes']}:" +
+            f"{ordinals[1]}@{record['base_pointer_field_offset_bytes']}:" +
+            f"{ordinals[2]}:{ordinals[3]}:{ordinals[4]}:{ordinals[5]}:" +
+            f"{record['element_bytes']}")
+        if (any(value <= 0 for value in ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                not ordinals[2] < ordinals[3] < ordinals[4] or
+                not ordinals[4] < ordinals[5] or
+                record["base_pointer_field_offset_bytes"] < 0 or
+                record["count_field_offset_bytes"] < 0 or
+                record["base_pointer_field_offset_bytes"] ==
+                record["count_field_offset_bytes"] or
+                record["count_bits"] != 32 or
+                not 0 < record["element_bytes"] <= 4096 or
+                not 0 <= record["root_parameter_index"] <= 0xffffffff or
+                record["mask_expression"] !=
+                "dynamic-index-and-not-all-ones-shift-count" or
+                record["relation_kind"] !=
+                "same-object-power-of-two-masked-pointer-index" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM masked pointer-index sidecar is not admissible")
+        keys.append((record["function"], record["gep_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM masked pointer-index sidecar is not admissible")
+    return records
+
+
 def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     """Validate LLVM-authenticated loop-carried pointer loads."""
     if (not isinstance(records, list) or
@@ -3935,6 +4190,7 @@ def load_pointer_provenance(
             "call_depth_reductions", "module",
             "exact_aligned_copies",
             "koperation_induction_loops",
+            "masked_pointer_indices",
             "mutable_propagations", "pointer_links", "progress_induction",
             "pointer_traversal_loops", "quiescent_retry_chunks",
             "scalar_pointer_offsets",
@@ -3942,7 +4198,7 @@ def load_pointer_provenance(
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers", "terminal_effect_calls"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v35":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v36":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -3955,6 +4211,7 @@ def load_pointer_provenance(
     validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
     validate_koperation_induction_loops(
         payload["koperation_induction_loops"])
+    validate_masked_pointer_indices(payload["masked_pointer_indices"])
     validate_pointer_traversal_loops(payload["pointer_traversal_loops"])
     validate_scalar_pointer_offsets(payload["scalar_pointer_offsets"])
     call_depth_required = {
@@ -7855,6 +8112,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         provider_semantics, pointer_provenance["sidecar_sha256"],
         pointer_provenance["llvm_sha256"])
 
+    masked_pointer_index_projections = project_masked_pointer_indices(
+        program, selected, body_offsets, pointer_loads,
+        pointer_provenance["masked_pointer_indices"],
+        pointer_provenance["sidecar_sha256"],
+        pointer_provenance["llvm_sha256"])
+
     pointer_projection_accesses = []
 
     pointer_copy_scalarizations = []
@@ -8384,6 +8647,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             pointer_traversal_projections,
         "verifier_koperation_induction_projections":
             koperation_induction_projections,
+        "verifier_masked_pointer_index_projections":
+            masked_pointer_index_projections,
         "verifier_pointer_projection_accesses":
             pointer_projection_accesses,
         "compiler_call_relocations": calls,

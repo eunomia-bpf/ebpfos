@@ -199,6 +199,31 @@ def koperation_induction_fixture(
   }
 
 
+def masked_pointer_index_fixture(
+    function: str = "masked_ring_lookup") -> dict:
+  return {
+      "base_pointer_field_offset_bytes": 8,
+      "base_pointer_load_instruction_ordinal": 8,
+      "count_bits": 32,
+      "count_field_offset_bytes": 0,
+      "count_load_instruction_ordinal": 3,
+      "element_bytes": 24,
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "gep_instruction_ordinal": 10,
+      "identity": (
+          f"llvm-masked-pointer-index:{function}:arg0:3@0:8@8:5:6:9:10:24"),
+      "mask_expression":
+          "dynamic-index-and-not-all-ones-shift-count",
+      "mask_invert_instruction_ordinal": 6,
+      "mask_shift_instruction_ordinal": 5,
+      "masked_index_instruction_ordinal": 9,
+      "relation_kind": "same-object-power-of-two-masked-pointer-index",
+      "root_parameter_index": 0,
+      "transform": "authentication-only-no-ir-rewrite",
+  }
+
+
 class PointerProvenanceTest(unittest.TestCase):
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
     self.assertEqual(request.FORMAT_VERSION, 4)
@@ -1225,6 +1250,75 @@ long __wrap_syscall(long number, ...)
     self.assertTrue(projections[0][
         "publication_requires_identity_bound_native_scalar_load_restoration"])
 
+  def test_masked_pointer_index_projection_is_llvm_bound(self) -> None:
+    relation = masked_pointer_index_fixture()
+    self.assertEqual(
+        request.validate_masked_pointer_indices([relation]), [relation])
+    self.assertEqual(
+        successor_image.validate_masked_pointer_indices([relation]),
+        [relation])
+    malformed = dict(relation, count_bits=64)
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_masked_pointer_indices([malformed])
+
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    owner_id = "sha256:" + "bc" * 32
+    original_load = instruction(request.BPF_LDX_DW, 8, 7, offset=8)
+    program = bytearray(b"".join((
+        instruction(request.BPF_MOV64_REG, 7, 1),
+        instruction(request.BPF_MOV64_REG, 8, 7),
+        instruction(request.BPF_MUL64_IMM, 2, immediate=24),
+        instruction(request.BPF_MOV64_REG, 3, 8),
+        instruction(request.BPF_ADD64_REG, 3, 2),
+        instruction(request.BPF_LDX_DW, 0, 3),
+        instruction(request.BPF_EXIT),
+    )))
+    pointer_load_id = "sha256:" + "de" * 32
+    projections = request.project_masked_pointer_indices(
+        program,
+        [{"id": owner_id, "aliases": [relation["function"]],
+          "bytes": len(program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 1,
+          "identity": pointer_load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], "sha256:" + "f0" * 32,
+        "sha256:" + "12" * 32)
+    self.assertEqual(len(projections), 1)
+    self.assertEqual(projections[0]["pointer_load_identity"], pointer_load_id)
+    self.assertEqual(projections[0]["pointer_add_instruction"], 4)
+    self.assertEqual(projections[0]["scaled_index_instruction"], 2)
+    self.assertEqual(
+        bytes(program[2 * 8:3 * 8]),
+        instruction(request.BPF_MOV64_IMM, 2))
+    self.assertTrue(projections[0][
+        "publication_requires_exact_native_index_restoration"])
+
+    unmatched = dict(
+        relation, base_pointer_field_offset_bytes=16,
+        identity=(
+            f"llvm-masked-pointer-index:{relation['function']}:arg0:3@0:"
+            "8@16:5:6:9:10:24"))
+    unprojected = bytearray(program)
+    unprojected[2 * 8:3 * 8] = instruction(
+        request.BPF_MUL64_IMM, 2, immediate=24)
+    self.assertEqual(
+        request.project_masked_pointer_indices(
+            unprojected,
+            [{"id": owner_id, "aliases": [relation["function"]],
+              "bytes": len(unprojected)}],
+            {owner_id: 0},
+            [{"owner_component_identity": owner_id, "instruction": 1,
+              "identity": pointer_load_id,
+              "original_bpf_instruction": original_load.hex()}],
+            [unmatched], "sha256:" + "f0" * 32,
+            "sha256:" + "12" * 32), [])
+
   def test_successor_terminal_effect_sidecar_optional_and_bounded(self) -> None:
     _, _, _, _, _, relation = terminal_fixture()
 
@@ -1855,6 +1949,7 @@ long __wrap_syscall(long number, ...)
         "bounded_scalar_address_offsets": [],
         "koperation_induction_loops": [],
         "llvm_sha256": "sha256:" + "56" * 32,
+        "masked_pointer_indices": [],
         "pointer_traversal_loops": [],
         "quiescent_retry_chunks": [relation],
         "read_only_pointer_returns": [],
@@ -3215,7 +3310,7 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v35")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v36")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
