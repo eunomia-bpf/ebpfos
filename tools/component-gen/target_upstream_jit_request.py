@@ -40,9 +40,12 @@ BPF_MOV64_IMM = 0xb7
 BPF_MOV64_REG = 0xbf
 BPF_AND64_IMM = 0x57
 BPF_ST_MEM_W = 0x62
+BPF_STX_W = 0x63
 BPF_ST_MEM_DW = 0x7a
 BPF_STX_DW = 0x7b
 BPF_JEQ_IMM = 0x15
+BPF_JGT_IMM = 0x25
+BPF_JGE_IMM = 0x35
 BPF_JNE_IMM = 0x55
 BPF_JLT_IMM = 0xa5
 BPF_JGE_REG = 0x3d
@@ -56,6 +59,7 @@ HEADER = struct.Struct("<8sIIIIQ8QIIII32I2IQ32I")
 MAX_ARENAS = 8
 MAX_KFUNC_RELOCATIONS = 32
 MAX_TERMINAL_KOP_PAIRS = 32
+MAX_QUIESCENT_RETRY_CHUNKS = 32
 TERMINAL_SOURCE_TEMPLATE = "pause"
 TERMINAL_SOURCE_TEMPLATE_SHA256 = source_component.sha256_bytes(
     TERMINAL_SOURCE_TEMPLATE.encode())
@@ -937,6 +941,259 @@ def bpf_mutable_retry_countdown(
                 body, initialization, backedge)):
         return None
     return counter, initialization, loop_start
+
+
+def bpf_quiescent_retry_chunk(
+        body: bytes, maximum_retries: int) -> dict[str, Any] | None:
+    """Bind one LLVM quiescent retry relation to unchanged bounded BPF.
+
+    This is deliberately an exact lowering recognizer, not a loop verifier.
+    It accepts the two forms emitted by LLVM's BPF backend for an i32
+    loop-carried counter: a callee-saved register, or that same incoming value
+    spilled across calls in the BPF stack.  The upstream verifier remains the
+    authority that admits the retained program.
+    """
+    if (not body or len(body) & 7 or type(maximum_retries) is not int or
+            maximum_retries < 2):
+        return None
+    count = len(body) // 8
+    instructions = [struct.unpack_from("<BBhi", body, index * 8)
+                    for index in range(count)]
+
+    def writes_register(index: int, register: int) -> bool:
+        opcode, registers, _offset, _immediate = instructions[index]
+        instruction_class = opcode & 0x07
+        destination = registers & 15
+        source = registers >> 4
+        return bool(
+            opcode in (BPF_CALL, 0x8d) and register <= 5 or
+            opcode == BPF_LDDW and destination == register or
+            instruction_class in (0, 1, 4, 7) and
+            destination == register or
+            instruction_class == 3 and opcode & 0xe0 == 0xc0 and
+            (source == register or register == 0))
+
+    def compare_source(gate: int) -> tuple[str, int, int | None, int] | None:
+        if gate <= 0:
+            return None
+        compare_register = instructions[gate][1] & 15
+        source_index = gate - 1
+        if (gate >= 3 and
+                instructions[gate - 2] ==
+                (BPF_LSH64_IMM, compare_register, 0, 32) and
+                instructions[gate - 1] ==
+                (BPF_RSH64_IMM, compare_register, 0, 32)):
+            source_index = gate - 3
+        source = instructions[source_index]
+        if (source[0] == BPF_MOV64_REG and
+                source[1] & 15 == compare_register and source[2:] == (0, 0)):
+            return "register", source[1] >> 4, None, source_index
+        if (source[0] in (BPF_LDX_W, BPF_LDX_DW) and
+                source[1] & 15 == compare_register and
+                source[1] >> 4 == 10 and source[3] == 0 and
+                -512 <= source[2] <= -4 and
+                source[2] % (8 if source[0] == BPF_LDX_DW else 4) == 0):
+            return "stack-spill", compare_register, source[2], source_index
+        if source_index == gate - 1:
+            return "register", compare_register, None, gate
+        return None
+
+    matches = []
+    for gate, instruction in enumerate(instructions):
+        opcode, _registers, exit_offset, immediate = instruction
+        if not (
+                opcode == BPF_JGT_IMM and
+                immediate == maximum_retries - 2 or
+                opcode == BPF_JGE_IMM and
+                immediate == maximum_retries - 1):
+            continue
+        exit_target = gate + 1 + exit_offset
+        if exit_offset <= 0 or not gate < exit_target <= count:
+            continue
+        source = compare_source(gate)
+        if source is None:
+            continue
+        counter_kind, source_counter, spill_offset, source_index = source
+        if not 0 <= source_counter <= 9:
+            continue
+        candidate_backedges = []
+        for backedge in range(gate + 1, exit_target):
+            branch = instructions[backedge]
+            if (branch[0] & 0x07 not in (5, 6) or
+                    branch[0] in (BPF_CALL, BPF_EXIT) or
+                    branch[2] >= 0 or
+                    branch[0] == BPF_JA and branch[3]):
+                continue
+            header = backedge + 1 + branch[2]
+            if not 0 <= header <= source_index:
+                continue
+            increment = backedge - 1
+            if increment < 0:
+                continue
+            increment_instruction = instructions[increment]
+            counter = increment_instruction[1] & 15
+            if (increment_instruction !=
+                    (BPF_ADD64_IMM, counter, 0, 1) or
+                    counter_kind == "register" and
+                    counter != source_counter):
+                continue
+            if (not instruction_dominates_in_body(body, gate, increment) or
+                    not instruction_dominates_in_body(
+                        body, increment, backedge)):
+                continue
+            candidate_backedges.append(
+                (header, increment, backedge, counter))
+        if (not candidate_backedges or
+                len({value[0] for value in candidate_backedges}) != 1 or
+                len({value[3] for value in candidate_backedges}) != 1):
+            continue
+        header = candidate_backedges[0][0]
+        counter = candidate_backedges[0][3]
+        increments = sorted({value[1] for value in candidate_backedges})
+        all_negative_edges = []
+        for index in range(header, exit_target):
+            branch = instructions[index]
+            if (branch[0] & 0x07 not in (5, 6) or
+                    branch[0] in (BPF_CALL, BPF_EXIT) or
+                    branch[2] >= 0):
+                continue
+            target = index + 1 + branch[2]
+            all_negative_edges.append((index, target))
+        if (not all_negative_edges or any(target != header
+                    for _index, target in all_negative_edges)):
+            continue
+        backedges = sorted(index for index, _target in all_negative_edges)
+        if any(not any(instruction_dominates_in_body(
+                           body, increment, backedge)
+                       for increment in increments)
+               for backedge in backedges):
+            continue
+        initialization = None
+        for index in range(header - 1, -1, -1):
+            if not writes_register(index, counter):
+                continue
+            if instructions[index] == (BPF_MOV64_IMM, counter, 0, 0):
+                initialization = index
+            break
+        if (initialization is None or
+                not instruction_dominates_in_body(
+                    body, initialization, header) or
+                any(not instruction_dominates_in_body(body, gate, backedge)
+                    for backedge in backedges)):
+            continue
+        spill_store = None
+        spill_reload = None
+        if counter_kind == "register":
+            if not 6 <= counter <= 9:
+                continue
+            writes = [index for index in range(header, increments[-1] + 1)
+                      if writes_register(index, counter)]
+            if writes != increments:
+                continue
+        else:
+            spill_load_opcode = instructions[source_index][0]
+            spill_store_opcode = (
+                BPF_STX_DW if spill_load_opcode == BPF_LDX_DW else BPF_STX_W)
+            if (spill_offset is None or any(
+                    increment == 0 or
+                    instructions[increment - 1][0] != spill_load_opcode or
+                    instructions[increment - 1][1] != counter | 10 << 4 or
+                    instructions[increment - 1][2] != spill_offset or
+                    instructions[increment - 1][3] != 0
+                    for increment in increments)):
+                continue
+            spill_reloads = [increment - 1 for increment in increments]
+            spill_reload = spill_reloads[0]
+            stores = [
+                index for index in range(header, source_index)
+                if instructions[index][0] == spill_store_opcode and
+                instructions[index][1] == 10 | counter << 4 and
+                instructions[index][2] == spill_offset and
+                instructions[index][3] == 0 and
+                instruction_dominates_in_body(body, index, source_index) and
+                all(instruction_dominates_in_body(body, index, reload)
+                    for reload in spill_reloads)]
+            if len(stores) != 1:
+                continue
+            spill_store = stores[0]
+            if any(writes_register(index, counter)
+                   for index in range(header, spill_store)):
+                continue
+        if any(not any(
+                instruction_dominates_in_body(body, increment, backedge) and
+                register_survives_in_body(
+                    body, increment, backedge, counter,
+                    definition_at_first=True)
+                for increment in increments if increment < backedge)
+                for backedge in backedges):
+            continue
+        matches.append({
+            "loop_start_instruction": header,
+            "retry_gate_instruction": gate,
+            "backedge_instructions": backedges,
+            "counter_initialization_instruction": initialization,
+            "counter_increment_instruction": increments[0],
+            "counter_increment_instructions": increments,
+            "counter_register": counter,
+            "counter_storage": counter_kind,
+            "counter_spill_offset": spill_offset,
+            "counter_spill_store_instruction": spill_store,
+            "counter_spill_reload_instruction": spill_reload,
+            "authenticated_maximum_loop_retries": maximum_retries,
+            "canonical_component_bpf_sha256":
+                source_component.sha256_bytes(body),
+        })
+    return matches[0] if len(matches) == 1 else None
+
+
+def llvm_quiescent_retry_chunk(
+        body: bytes, component: Mapping[str, Any],
+        relation: Mapping[str, Any], source_sidecar_sha256: str,
+        resolved_llvm_sha256: str) -> dict[str, Any]:
+    """Authenticate one sidecar relation against one canonical BPF body."""
+    aliases = component.get("aliases")
+    identity = component.get("id")
+    if (not isinstance(aliases, list) or
+            relation.get("function") not in aliases or
+            not isinstance(identity, str) or not identity or
+            component.get("bytes") != len(body) or
+            re.fullmatch(r"sha256:[0-9a-f]{64}",
+                         source_sidecar_sha256) is None or
+            re.fullmatch(r"sha256:[0-9a-f]{64}",
+                         resolved_llvm_sha256) is None):
+        fail("LLVM quiescent-retry component binding is incomplete")
+    bounded = bpf_quiescent_retry_chunk(
+        body, relation["maximum_loop_retries"])
+    if bounded is None:
+        fail("LLVM quiescent-retry bounded BPF is not unique")
+    return {
+        "identity": source_component.stable_id(
+            "upstream-verifier-llvm-quiescent-retry-chunk-v1",
+            json.dumps(relation, sort_keys=True, separators=(",", ":")),
+            source_sidecar_sha256, resolved_llvm_sha256, identity,
+            bounded["canonical_component_bpf_sha256"],
+            *bounded["counter_increment_instructions"],
+            *bounded["backedge_instructions"]),
+        "source_relation_identity": relation["identity"],
+        "source_relation": dict(relation),
+        "source_sidecar_sha256": source_sidecar_sha256,
+        "resolved_llvm_sha256": resolved_llvm_sha256,
+        "source_function": relation["function"],
+        "component_identity": identity,
+        **bounded,
+        "maximum_retry_backedges":
+            relation["maximum_loop_retries"] - 1,
+        "maximum_chunk_body_executions":
+            relation["maximum_loop_retries"],
+        "retry_condition": relation["retry_condition"],
+        "quiescent_exhaustion": relation["exhaustion_effect"],
+        "source_state_effect": relation["source_state_effect"],
+        "verifier_projection": "retained-canonical-bounded-retry",
+        "executable": True,
+        "publication_retains_canonical_bounded_bpf": True,
+        "publication_requires_native_restoration": False,
+        "native_fallback": 0,
+    }
 
 
 def bpf_must_pointer_registers_before(
@@ -2594,6 +2851,146 @@ def validate_terminal_effect_calls(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+QUIESCENT_RETRY_CHUNK_REQUIRED = {
+    "backedge_instruction_ordinal", "exhaustion_effect",
+    "exit_successor_index", "fail_closed_on_ambiguity", "function",
+    "header_instruction_ordinal", "identity", "latch_state_store_count",
+    "loop_control_flow_branches", "loop_metadata", "maximum_loop_retries",
+    "quiescent_exit_proof", "relation_kind",
+    "retry_acquire_branch_instruction_ordinal",
+    "retry_acquire_call_instruction_ordinal",
+    "retry_acquire_failure_effect", "retry_acquire_failure_successor_index",
+    "retry_acquire_result_contract", "retry_acquire_success_effect",
+    "retry_acquire_successor_index", "retry_condition",
+    "retry_effect_block_count", "retry_effect_call_count",
+    "retry_effect_instruction_count", "retry_effect_region",
+    "retry_gate_instruction_ordinal",
+    "retry_jump_sequence_budget", "retry_successor_index",
+    "retry_state_store_count", "source_condition_call_instruction_ordinal",
+    "source_condition_contract", "source_state_effect", "transform",
+}
+
+
+def validate_quiescent_retry_chunks(
+        records: Any) -> list[dict[str, Any]]:
+    """Validate LLVM-authenticated cooperative retry-loop relations.
+
+    The record is only an LLVM authority.  Binding it to the exact bounded BPF
+    loop happens later, after the retained canonical component is selected.
+    """
+    if (not isinstance(records, list) or
+            len(records) > MAX_QUIESCENT_RETRY_CHUNKS or
+            any(not isinstance(record, dict) or
+                set(record) != QUIESCENT_RETRY_CHUNK_REQUIRED
+                for record in records)):
+        fail("LLVM quiescent-retry sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "exit_successor_index",
+        "header_instruction_ordinal", "latch_state_store_count",
+        "loop_control_flow_branches", "maximum_loop_retries",
+        "retry_acquire_branch_instruction_ordinal",
+        "retry_acquire_call_instruction_ordinal",
+        "retry_acquire_failure_successor_index",
+        "retry_acquire_successor_index", "retry_effect_block_count",
+        "retry_effect_call_count", "retry_effect_instruction_count",
+        "retry_gate_instruction_ordinal", "retry_jump_sequence_budget",
+        "retry_state_store_count", "retry_successor_index",
+        "source_condition_call_instruction_ordinal",
+    )
+    positive_integer_fields = (
+        "backedge_instruction_ordinal", "header_instruction_ordinal",
+        "latch_state_store_count", "loop_control_flow_branches",
+        "maximum_loop_retries",
+        "retry_acquire_branch_instruction_ordinal",
+        "retry_acquire_call_instruction_ordinal", "retry_effect_block_count",
+        "retry_effect_call_count", "retry_effect_instruction_count",
+        "retry_gate_instruction_ordinal", "retry_jump_sequence_budget",
+        "retry_state_store_count",
+        "source_condition_call_instruction_ordinal",
+    )
+    if any(
+            not isinstance(record["function"], str) or
+            not record["function"] or
+            not isinstance(record["identity"], str) or
+            not record["identity"] or
+            any(type(record[field]) is not int for field in integer_fields) or
+            any(not 0 < record[field] <= 0xffffffff
+                for field in positive_integer_fields)
+            for record in records):
+        fail("LLVM quiescent-retry sidecar is not admissible")
+    keys = [
+        (record["function"], record["backedge_instruction_ordinal"])
+        for record in records]
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM quiescent-retry sidecar is not admissible")
+    for record in records:
+        branches = record["loop_control_flow_branches"]
+        expected_identity = (
+            "llvm-quiescent-retry-chunk:" + record["function"] +
+            f":{record['header_instruction_ordinal']}:" +
+            f"{record['source_condition_call_instruction_ordinal']}:" +
+            f"{record['retry_gate_instruction_ordinal']}:" +
+            f"{record['retry_acquire_call_instruction_ordinal']}:" +
+            f"{record['retry_acquire_branch_instruction_ordinal']}:" +
+            f"{record['backedge_instruction_ordinal']}:" +
+            f"{record['maximum_loop_retries']}")
+        if (not 0 < record["header_instruction_ordinal"] <=
+                record["source_condition_call_instruction_ordinal"] <
+                record["retry_gate_instruction_ordinal"] <
+                record["retry_acquire_call_instruction_ordinal"] <
+                record["retry_acquire_branch_instruction_ordinal"] <
+                record["backedge_instruction_ordinal"] or
+                not 0 < branches <= record["retry_jump_sequence_budget"] or
+                not 0 < record["retry_effect_block_count"] <=
+                record["retry_effect_instruction_count"] or
+                record["retry_effect_instruction_count"] !=
+                record["retry_effect_call_count"] +
+                record["retry_state_store_count"] or
+                not 0 < record["retry_effect_call_count"] or
+                not 0 < record["latch_state_store_count"] <=
+                record["retry_state_store_count"] or
+                record["retry_jump_sequence_budget"] != 4096 or
+                record["maximum_loop_retries"] !=
+                min(256, 4096 // branches) or
+                record["exit_successor_index"] not in (0, 1) or
+                record["retry_successor_index"] not in (0, 1) or
+                record["exit_successor_index"] ==
+                record["retry_successor_index"] or
+                record["retry_acquire_successor_index"] not in (0, 1) or
+                record["retry_acquire_failure_successor_index"] not in
+                (0, 1) or
+                record["retry_acquire_successor_index"] ==
+                record["retry_acquire_failure_successor_index"] or
+                record["exhaustion_effect"] !=
+                "existing-source-exit-before-retry-effects" or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["quiescent_exit_proof"] !=
+                "source-edge-avoids-retry-effect-region" or
+                record["relation_kind"] !=
+                "quiescent-source-retry-loop" or
+                record["retry_acquire_failure_effect"] !=
+                "same-existing-source-exit" or
+                record["retry_acquire_result_contract"] !=
+                "direct-integer-call-zero-success" or
+                record["retry_acquire_success_effect"] !=
+                "state-stores-and-backedge-only" or
+                record["retry_condition"] !=
+                "source-condition-and-remaining-budget" or
+                record["retry_effect_region"] !=
+                "retry-successor-to-latch-call-store-closure" or
+                record["source_condition_contract"] !=
+                "direct-i1-call-single-branch-use" or
+                record["source_state_effect"] !=
+                "retained-for-later-retry" or
+                record["transform"] !=
+                "llvm-loop-carried-ssa-quiescent-exit" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM quiescent-retry sidecar is not admissible")
+    return records
+
+
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
@@ -2603,11 +3000,12 @@ def load_pointer_provenance(
             "call_depth_reductions", "module",
             "exact_aligned_copies",
             "mutable_propagations", "pointer_links", "progress_induction",
+            "quiescent_retry_chunks",
             "read_only_pointer_returns", "records",
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers", "terminal_effect_calls"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v30":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v31":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -2617,6 +3015,7 @@ def load_pointer_provenance(
         payload["bounded_scalar_address_offsets"])
     validate_exact_aligned_copies(payload["exact_aligned_copies"])
     validate_terminal_effect_calls(payload["terminal_effect_calls"])
+    validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
     call_depth_required = {
         "call_depth_effect", "call_instruction_ordinal", "callee_function",
         "caller_function", "fail_closed_on_ambiguity", "identity",
@@ -5418,6 +5817,50 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                                                    index * 8 + 8]),
             })
 
+    quiescent_retry_chunks = []
+    quiescent_retry_backedges: set[int] = set()
+    quiescent_retry_components: set[str] = set()
+    for relation in pointer_provenance["quiescent_retry_chunks"]:
+        owners = [owner for owner in selected
+                  if relation["function"] in owner.get("aliases", [])]
+        if not owners:
+            continue
+        if len(owners) != 1:
+            fail("LLVM quiescent-retry component is not unique")
+        owner = owners[0]
+        if owner["id"] in quiescent_retry_components:
+            fail("LLVM quiescent-retry component is duplicated")
+        output_start = body_offsets[owner["id"]]
+        body = bytes(program[output_start:
+                             output_start + owner["bytes"]])
+        authenticated = llvm_quiescent_retry_chunk(
+            body, owner, relation, pointer_provenance["sidecar_sha256"],
+            pointer_provenance["llvm_sha256"])
+        local_backedges = authenticated.pop("backedge_instructions")
+        global_backedges = [output_start // 8 + value
+                            for value in local_backedges]
+        if quiescent_retry_backedges & set(global_backedges):
+            fail("LLVM quiescent-retry backedge is duplicated")
+        quiescent_retry_backedges.update(global_backedges)
+        quiescent_retry_components.add(owner["id"])
+        local_instruction_fields = (
+            "loop_start_instruction", "retry_gate_instruction",
+            "counter_initialization_instruction",
+            "counter_increment_instruction",
+            "counter_spill_store_instruction",
+            "counter_spill_reload_instruction",
+        )
+        for field in local_instruction_fields:
+            if authenticated[field] is not None:
+                authenticated[field] += output_start // 8
+        authenticated["counter_increment_instructions"] = [
+            output_start // 8 + value
+            for value in authenticated["counter_increment_instructions"]]
+        quiescent_retry_chunks.append({
+            **authenticated,
+            "backedge_instructions": global_backedges,
+        })
+
     mutable_retry_specializations = []
     mutable_retry_backedges: set[int] = set()
     mutable_retry_relations = [
@@ -5438,6 +5881,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             body = bytes(program[output_start:
                                  output_start + owner["bytes"]])
             for backedge in range(8, len(body) // 8):
+                if output_start // 8 + backedge in \
+                        quiescent_retry_backedges:
+                    continue
                 countdown = bpf_mutable_retry_countdown(
                     body, backedge, relation["maximum_loop_retries"])
                 if countdown is not None:
@@ -5501,6 +5947,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             opcode, _, offset, immediate = struct.unpack_from(
                 "<BBhi", body, backedge * 8)
             if opcode != BPF_JA or immediate or offset >= 0:
+                continue
+            if output_start // 8 + backedge in quiescent_retry_backedges:
                 continue
             previous = struct.unpack_from(
                 "<BBhi", body, (backedge - 1) * 8)
@@ -5666,7 +6114,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     opcode in (BPF_CALL, BPF_EXIT, BPF_JA) or
                     offset >= 0):
                 continue
-            if output_start // 8 + backedge in mutable_retry_backedges:
+            if output_start // 8 + backedge in (
+                    mutable_retry_backedges | quiescent_retry_backedges):
                 continue
             register_condition = bool(opcode & 0x08)
             if (register_condition and
@@ -6023,7 +6472,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     existing_retry_backedges = {
         value["instruction"] + 1 for value in retry_loop_specializations} | {
         value["backedge_instruction"]
-        for value in mutable_retry_specializations}
+        for value in mutable_retry_specializations} | \
+        quiescent_retry_backedges
     for owner in selected:
         paired = [value for value in conditional_retry_specializations
                   if value["component_identity"] == owner["id"] and
@@ -6101,6 +6551,28 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     True,
                 "native_fallback": 0,
             })
+
+    restoration_retry_backedges = {
+        value["backedge_instruction"]
+        for value in mutable_retry_specializations
+    } | {
+        value["instruction"] + 1
+        for value in retry_loop_specializations
+    } | {
+        value["backedge_instruction"]
+        for value in nested_retry_specializations
+    }
+    for value in conditional_retry_specializations:
+        if value["verifier_projection"] == "paired-bounded-retry":
+            restoration_retry_backedges.add(
+                value["conditional_backedge_instruction"])
+        else:
+            restoration_retry_backedges.add(value["instruction"])
+        companion = value.get("companion_backedge_instruction")
+        if companion is not None:
+            restoration_retry_backedges.add(companion)
+    if restoration_retry_backedges & quiescent_retry_backedges:
+        fail("LLVM quiescent-retry backedge entered a restoration path")
 
     sentinel_loop_specializations = []
     for provider in selected:
@@ -6731,6 +7203,52 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     request_identity = source_component.stable_id(
         "upstream-linux-bpf-verifier-x86-jit-request-v2",
         program_sha256, entry["id"], *sorted(reached))
+    for index, existing in enumerate(quiescent_retry_chunks):
+        owner = selected_by_id[existing["component_identity"]]
+        output_start = body_offsets[owner["id"]]
+        retained_bytes = packed_sizes[owner["id"]]
+        final_body = program_bytes[
+            output_start:output_start + retained_bytes]
+        retained_owner = dict(owner, bytes=retained_bytes)
+        rebound = llvm_quiescent_retry_chunk(
+            final_body, retained_owner, existing["source_relation"],
+            existing["source_sidecar_sha256"],
+            existing["resolved_llvm_sha256"])
+        local_backedges = rebound.pop("backedge_instructions")
+        rebound["backedge_instructions"] = [
+            output_start // 8 + value for value in local_backedges]
+        for field in (
+                "loop_start_instruction", "retry_gate_instruction",
+                "counter_initialization_instruction",
+                "counter_increment_instruction",
+                "counter_spill_store_instruction",
+                "counter_spill_reload_instruction"):
+            if rebound[field] is not None:
+                rebound[field] += output_start // 8
+        rebound["counter_increment_instructions"] = [
+            output_start // 8 + value
+            for value in rebound["counter_increment_instructions"]]
+        structural_fields = set(existing) - {
+            "identity", "canonical_component_bpf_sha256"}
+        if (set(rebound) - {
+                "identity", "canonical_component_bpf_sha256"} !=
+                structural_fields or
+                any(rebound[field] != existing[field]
+                    for field in structural_fields)):
+            fail("LLVM quiescent-retry retained BPF identity differs")
+        rebound["program_canonical_bpf_sha256"] = program_sha256
+        rebound["source_binding_identity"] = source_component.stable_id(
+            "upstream-verifier-llvm-quiescent-retry-chunk-v2",
+            json.dumps(rebound["source_relation"], sort_keys=True,
+                       separators=(",", ":")),
+            rebound["source_sidecar_sha256"],
+            rebound["resolved_llvm_sha256"], request_identity,
+            program_sha256, rebound["component_identity"],
+            rebound["canonical_component_bpf_sha256"],
+            *rebound["counter_increment_instructions"],
+            *rebound["backedge_instructions"])
+        rebound["identity"] = rebound["source_binding_identity"]
+        quiescent_retry_chunks[index] = rebound
     for record in terminal_effect_pairs:
         record["program_canonical_bpf_sha256"] = program_sha256
         record["source_binding_identity"] = source_component.stable_id(
@@ -6900,6 +7418,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             sentinel_loop_specializations,
         "verifier_mutable_retry_specializations":
             mutable_retry_specializations,
+        "verifier_quiescent_retry_chunks": quiescent_retry_chunks,
         "verifier_retry_loop_specializations": retry_loop_specializations,
         "verifier_conditional_retry_specializations":
             conditional_retry_specializations,
@@ -7133,6 +7652,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     kfunc_instruction_indices = [
         value["instruction"] for value in kfunc_relocations]
     terminal_records = metadata["terminal_effect_koperation_pairs"]
+    quiescent_records = metadata["verifier_quiescent_retry_chunks"]
     terminal_kfunc_btf_id, terminal_payload, terminal_instruction_indices = \
         validate_terminal_koperation_pairs(
             program, terminal_records, kfunc_instruction_indices)
@@ -7164,7 +7684,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             *(record["source_relation_identity"]
               for record in terminal_records),
             *(record["source_binding_identity"]
-              for record in terminal_records))
+              for record in terminal_records),
+            *(record["source_relation_identity"]
+              for record in quiescent_records),
+            *(record["source_binding_identity"]
+              for record in quiescent_records))
         for record in metadata["terminal_effect_koperation_pairs"]:
             record["request_identity"] = request_identity
             record["identity"] = source_component.stable_id(
@@ -7181,6 +7705,20 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 record["terminal_payload"],
                 record["terminal_koperation_pair_sha256"],
                 record["call_instruction"])
+        for record in quiescent_records:
+            record["request_identity"] = request_identity
+            record["identity"] = source_component.stable_id(
+                "upstream-verifier-llvm-quiescent-retry-chunk-v3",
+                request_identity, record["source_binding_identity"],
+                json.dumps(record["source_relation"], sort_keys=True,
+                           separators=(",", ":")),
+                record["source_sidecar_sha256"],
+                record["resolved_llvm_sha256"],
+                record["program_canonical_bpf_sha256"],
+                record["component_identity"],
+                record["canonical_component_bpf_sha256"],
+                *record["counter_increment_instructions"],
+                *record["backedge_instructions"])
         for group in metadata["bounded_scalar_publication_groups"]:
             identity_parts: list[object] = []
             for target in group["target_calls"]:

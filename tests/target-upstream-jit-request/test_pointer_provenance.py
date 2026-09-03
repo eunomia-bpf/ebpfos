@@ -100,6 +100,47 @@ def terminal_fixture(kfunc_btf_id: int = 4_000_000_000) -> tuple[
   return canonical, component, relocation, portal, semantics, relation
 
 
+def quiescent_fixture(function: str = "cooperative_retry") -> dict:
+  return {
+      "backedge_instruction_ordinal": 30,
+      "exhaustion_effect": "existing-source-exit-before-retry-effects",
+      "exit_successor_index": 1,
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "header_instruction_ordinal": 4,
+      "identity": (
+          f"llvm-quiescent-retry-chunk:{function}:4:8:18:22:24:30:128"),
+      "latch_state_store_count": 1,
+      "loop_control_flow_branches": 32,
+      "loop_metadata": "llvm.loop.mustprogress",
+      "maximum_loop_retries": 128,
+      "quiescent_exit_proof":
+          "source-edge-avoids-retry-effect-region",
+      "relation_kind": "quiescent-source-retry-loop",
+      "retry_acquire_branch_instruction_ordinal": 24,
+      "retry_acquire_call_instruction_ordinal": 22,
+      "retry_acquire_failure_effect": "same-existing-source-exit",
+      "retry_acquire_failure_successor_index": 1,
+      "retry_acquire_result_contract": "direct-integer-call-zero-success",
+      "retry_acquire_success_effect": "state-stores-and-backedge-only",
+      "retry_acquire_successor_index": 0,
+      "retry_condition": "source-condition-and-remaining-budget",
+      "retry_effect_block_count": 3,
+      "retry_effect_call_count": 2,
+      "retry_effect_instruction_count": 5,
+      "retry_effect_region":
+          "retry-successor-to-latch-call-store-closure",
+      "retry_gate_instruction_ordinal": 18,
+      "retry_jump_sequence_budget": 4096,
+      "retry_state_store_count": 3,
+      "retry_successor_index": 0,
+      "source_condition_call_instruction_ordinal": 8,
+      "source_condition_contract": "direct-i1-call-single-branch-use",
+      "source_state_effect": "retained-for-later-retry",
+      "transform": "llvm-loop-carried-ssa-quiescent-exit",
+  }
+
+
 class PointerProvenanceTest(unittest.TestCase):
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
     self.assertEqual(request.FORMAT_VERSION, 4)
@@ -759,6 +800,35 @@ long __wrap_syscall(long number, ...)
           {relocation["id"]: alternate_portal},
           {portal["provider_id"]: alternate_semantics}, relation)
 
+  def test_quiescent_retry_sidecar_is_strict_and_bounded(self) -> None:
+    relation = quiescent_fixture()
+    self.assertEqual(request.validate_quiescent_retry_chunks([]), [])
+    self.assertEqual(
+        request.validate_quiescent_retry_chunks([relation]), [relation])
+    malformed = dict(relation, maximum_loop_retries=127)
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_quiescent_retry_chunks([malformed])
+    malformed = dict(relation, retry_successor_index=1)
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_quiescent_retry_chunks([malformed])
+    for field, value in (
+        ("retry_acquire_result_contract", "guessed-scalar-result"),
+        ("source_condition_contract", "name-matched-condition"),
+        ("quiescent_exit_proof", "synthetic-exit"),
+        ("retry_effect_instruction_count", 4),
+        ("latch_state_store_count", 0),
+    ):
+      malformed = dict(relation, **{field: value})
+      with self.assertRaisesRegex(
+          request.RequestError, "sidecar is not admissible"):
+        request.validate_quiescent_retry_chunks([malformed])
+    malformed = dict(relation, inferred_bpf_backedge=7)
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is incomplete"):
+      request.validate_quiescent_retry_chunks([malformed])
+
   def test_successor_terminal_effect_sidecar_optional_and_bounded(self) -> None:
     _, _, _, _, _, relation = terminal_fixture()
 
@@ -1216,6 +1286,200 @@ long __wrap_syscall(long number, ...)
     ))
     self.assertIsNone(request.bpf_mutable_retry_countdown(
         bypassed_initialization, 11, 59))
+
+  def test_quiescent_retry_chunk_binds_retained_bounded_bpf(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    direct = b"".join((
+        instruction(request.BPF_MOV64_IMM, 6),
+        instruction(request.BPF_CALL, immediate=1),
+        instruction(request.BPF_AND64_IMM, 0, immediate=1),
+        instruction(request.BPF_JEQ_IMM, 0, offset=7),
+        instruction(request.BPF_MOV64_REG, 1, 6),
+        instruction(request.BPF_LSH64_IMM, 1, immediate=32),
+        instruction(request.BPF_RSH64_IMM, 1, immediate=32),
+        instruction(request.BPF_JGT_IMM, 1, offset=3, immediate=126),
+        instruction(request.BPF_CALL, immediate=2),
+        instruction(request.BPF_ADD64_IMM, 6, immediate=1),
+        instruction(request.BPF_JA, offset=-10),
+        instruction(request.BPF_EXIT),
+    ))
+    before = bytes(direct)
+    bound = request.bpf_quiescent_retry_chunk(direct, 128)
+    self.assertIsNotNone(bound)
+    self.assertEqual(direct, before)
+    self.assertEqual(bound["loop_start_instruction"], 1)
+    self.assertEqual(bound["retry_gate_instruction"], 7)
+    self.assertEqual(bound["backedge_instructions"], [10])
+    self.assertEqual(bound["counter_register"], 6)
+    self.assertEqual(bound["counter_storage"], "register")
+    self.assertEqual(bound["counter_spill_offset"], None)
+    split_latch = b"".join((
+        instruction(request.BPF_MOV64_IMM, 6),
+        instruction(request.BPF_CALL, immediate=1),
+        instruction(request.BPF_AND64_IMM, 0, immediate=1),
+        instruction(request.BPF_JEQ_IMM, 0, offset=8),
+        instruction(request.BPF_MOV64_REG, 1, 6),
+        instruction(request.BPF_LSH64_IMM, 1, immediate=32),
+        instruction(request.BPF_RSH64_IMM, 1, immediate=32),
+        instruction(request.BPF_JGT_IMM, 1, offset=4, immediate=126),
+        instruction(request.BPF_ADD64_IMM, 6, immediate=1),
+        instruction(request.BPF_JEQ_IMM, 0, offset=-9),
+        instruction(request.BPF_CALL, immediate=2),
+        instruction(request.BPF_JA, offset=-11),
+        instruction(request.BPF_EXIT),
+    ))
+    split = request.bpf_quiescent_retry_chunk(split_latch, 128)
+    self.assertIsNotNone(split)
+    self.assertEqual(split["counter_increment_instructions"], [8])
+    self.assertEqual(split["backedge_instructions"], [9, 11])
+    divergent_backedge = bytearray(split_latch)
+    divergent_backedge[11 * 8:12 * 8] = instruction(
+        request.BPF_JA, offset=-10)
+    self.assertIsNone(request.bpf_quiescent_retry_chunk(
+        bytes(divergent_backedge), 128))
+    relation = quiescent_fixture("f")
+    component = {
+        "id": "sha256:" + "12" * 32,
+        "aliases": ["f"],
+        "bytes": len(direct),
+    }
+    packaged = request.llvm_quiescent_retry_chunk(
+        direct, component, relation, "sha256:" + "34" * 32,
+        "sha256:" + "56" * 32)
+    self.assertEqual(packaged["backedge_instructions"], [10])
+    self.assertEqual(packaged["verifier_projection"],
+                     "retained-canonical-bounded-retry")
+    self.assertTrue(packaged["publication_retains_canonical_bounded_bpf"])
+    self.assertFalse(packaged["publication_requires_native_restoration"])
+    self.assertTrue(packaged["executable"])
+    self.assertNotIn("semantics_preserving", packaged)
+    self.assertEqual(packaged["source_relation"], relation)
+    self.assertEqual(packaged["source_sidecar_sha256"],
+                     "sha256:" + "34" * 32)
+    self.assertEqual(packaged["resolved_llvm_sha256"],
+                     "sha256:" + "56" * 32)
+    self.assertEqual(packaged["native_fallback"], 0)
+
+    spilled = b"".join((
+        instruction(request.BPF_MOV64_IMM, 1),
+        instruction(request.BPF_STX_DW, 10, 1, -8),
+        instruction(request.BPF_CALL, immediate=1),
+        instruction(request.BPF_LDX_DW, 2, 10, -8),
+        instruction(request.BPF_LSH64_IMM, 2, immediate=32),
+        instruction(request.BPF_RSH64_IMM, 2, immediate=32),
+        instruction(request.BPF_JGT_IMM, 2, offset=4, immediate=126),
+        instruction(request.BPF_CALL, immediate=2),
+        instruction(request.BPF_LDX_DW, 1, 10, -8),
+        instruction(request.BPF_ADD64_IMM, 1, immediate=1),
+        instruction(request.BPF_JA, offset=-10),
+        instruction(request.BPF_EXIT),
+    ))
+    bound = request.bpf_quiescent_retry_chunk(spilled, 128)
+    self.assertIsNotNone(bound)
+    self.assertEqual(bound["counter_storage"], "stack-spill")
+    self.assertEqual(bound["counter_spill_offset"], -8)
+    self.assertEqual(bound["counter_spill_store_instruction"], 1)
+    self.assertEqual(bound["counter_spill_reload_instruction"], 8)
+
+    malformed = bytearray(spilled)
+    malformed[9 * 8:10 * 8] = instruction(
+        request.BPF_ADD64_IMM, 1, immediate=2)
+    self.assertIsNone(
+        request.bpf_quiescent_retry_chunk(bytes(malformed), 128))
+    with self.assertRaisesRegex(
+        request.RequestError, "bounded BPF is not unique"):
+      request.llvm_quiescent_retry_chunk(
+          bytes(malformed), component, relation,
+          "sha256:" + "34" * 32, "sha256:" + "56" * 32)
+
+  def test_pack_program_retains_authenticated_quiescent_retry_bytes(self) \
+      -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    canonical = b"".join((
+        instruction(request.BPF_MOV64_IMM, 6),
+        instruction(request.BPF_MOV64_IMM, 0, immediate=1),
+        instruction(request.BPF_AND64_IMM, 0, immediate=1),
+        instruction(request.BPF_JEQ_IMM, 0, offset=8),
+        instruction(request.BPF_MOV64_REG, 1, 6),
+        instruction(request.BPF_LSH64_IMM, 1, immediate=32),
+        instruction(request.BPF_RSH64_IMM, 1, immediate=32),
+        instruction(request.BPF_JGT_IMM, 1, offset=4, immediate=126),
+        instruction(request.BPF_ADD64_IMM, 6, immediate=1),
+        instruction(request.BPF_JEQ_IMM, 0, offset=-9),
+        instruction(request.BPF_MOV64_IMM, 0),
+        instruction(request.BPF_JA, offset=-11),
+        instruction(request.BPF_EXIT),
+    ))
+    component_id = "sha256:" + "12" * 32
+    relation = quiescent_fixture("f")
+    provenance = {
+        "bounded_scalar_address_offsets": [],
+        "llvm_sha256": "sha256:" + "56" * 32,
+        "quiescent_retry_chunks": [relation],
+        "read_only_pointer_returns": [],
+        "records": [],
+        "sidecar_sha256": "sha256:" + "34" * 32,
+        "terminal_effect_calls": [],
+    }
+    symbols = [{
+        "id": component_id,
+        "name": "f",
+        "arena": "successor-code",
+        "arena_offset": 0,
+        "bytes": len(canonical),
+        "symbol_type": request.STT_FUNC,
+        "bind": 1,
+        "donor_resource": False,
+    }]
+    program, metadata = request.pack_program(
+        canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
+        0xffffffff90000000, set(), set(), {}, set(), [], [], provenance,
+        0, 0, "f")
+    layout = metadata["component_layout"][0]
+    body = layout["body_instruction"] * 8
+    self.assertEqual(program[body:body + len(canonical)], canonical)
+    self.assertEqual(len(metadata["verifier_quiescent_retry_chunks"]), 1)
+    packaged = metadata["verifier_quiescent_retry_chunks"][0]
+    bound_backedges = set(packaged["backedge_instructions"])
+    self.assertEqual(bound_backedges,
+                     {layout["body_instruction"] + 9,
+                      layout["body_instruction"] + 11})
+    self.assertFalse(packaged["publication_requires_native_restoration"])
+    self.assertEqual(packaged["source_relation"], relation)
+    self.assertEqual(packaged["canonical_component_bpf_sha256"],
+                     request.source_component.sha256_bytes(canonical))
+    self.assertEqual(packaged["program_canonical_bpf_sha256"],
+                     request.source_component.sha256_bytes(program))
+    self.assertEqual(packaged["identity"],
+                     packaged["source_binding_identity"])
+    self.assertEqual(
+        metadata["verifier_mutable_retry_specializations"], [])
+    self.assertEqual(metadata["verifier_retry_loop_specializations"], [])
+    self.assertEqual(
+        metadata["verifier_conditional_retry_specializations"], [])
+    self.assertEqual(metadata["verifier_nested_retry_specializations"], [])
+    normalized, normalized_metadata = request.pack_program(
+        canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
+        0xffffffff90000000, set(), set(),
+        {"f": {"function": "f", "returns_void": True}}, set(), [], [],
+        provenance, 0, 0, "f")
+    normalized_layout = normalized_metadata["component_layout"][0]
+    normalized_body = normalized_layout["body_instruction"] * 8
+    self.assertEqual(normalized[normalized_body:normalized_body + 12 * 8],
+                     canonical[:12 * 8])
+    self.assertEqual(
+        normalized_metadata["verifier_quiescent_retry_chunks"][0]
+        ["backedge_instructions"],
+        [normalized_layout["body_instruction"] + 9,
+         normalized_layout["body_instruction"] + 11])
 
   def test_pointer_use_tracks_exact_stack_spill_and_clobber(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
@@ -2416,7 +2680,11 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v30")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v31")
+      self.assertEqual(
+          request.validate_quiescent_retry_chunks(
+              payload["quiescent_retry_chunks"]),
+          payload["quiescent_retry_chunks"])
       self.assertEqual(len(payload["terminal_effect_calls"]), 1)
       terminal = payload["terminal_effect_calls"][0]
       self.assertEqual(terminal["caller_function"], "exact_terminal_effect")

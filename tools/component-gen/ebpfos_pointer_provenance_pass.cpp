@@ -109,6 +109,14 @@ LLVMValueRef LLVMGetBasicBlockParent(LLVMBasicBlockRef);
 LLVMValueRef LLVMGetBasicBlockTerminator(LLVMBasicBlockRef);
 unsigned LLVMGetNumSuccessors(LLVMValueRef);
 LLVMBasicBlockRef LLVMGetSuccessor(LLVMValueRef, unsigned);
+LLVMContextRef LLVMGetModuleContext(LLVMModuleRef);
+unsigned LLVMGetMDKindIDInContext(LLVMContextRef, const char *, unsigned);
+LLVMValueRef LLVMGetMetadata(LLVMValueRef, unsigned);
+LLVMValueRef LLVMIsAMDNode(LLVMValueRef);
+LLVMValueRef LLVMIsAMDString(LLVMValueRef);
+unsigned LLVMGetMDNodeNumOperands(LLVMValueRef);
+void LLVMGetMDNodeOperands(LLVMValueRef, LLVMValueRef *);
+const char *LLVMGetMDString(LLVMValueRef, unsigned *);
 unsigned LLVMGetICmpPredicate(LLVMValueRef);
 int LLVMIsNull(LLVMValueRef);
 LLVMValueRef LLVMGetNamedGlobal(LLVMModuleRef, const char *);
@@ -301,6 +309,30 @@ struct TerminalEffectCall {
   LLVMValueRef backedge = nullptr;
   std::string descriptor_identity;
   unsigned caller_parameter_count = 0;
+};
+
+struct QuiescentRetryChunk {
+  LLVMValueRef function = nullptr;
+  LLVMBasicBlockRef header = nullptr;
+  LLVMBasicBlockRef initial = nullptr;
+  LLVMBasicBlockRef latch = nullptr;
+  LLVMValueRef header_instruction = nullptr;
+  LLVMValueRef source_condition_call = nullptr;
+  LLVMValueRef retry_acquire_call = nullptr;
+  LLVMValueRef retry_acquire_branch = nullptr;
+  LLVMValueRef retry_gate = nullptr;
+  LLVMValueRef backedge = nullptr;
+  unsigned retry_successor_index = 0;
+  unsigned exit_successor_index = 0;
+  unsigned retry_acquire_successor_index = 0;
+  unsigned retry_acquire_failure_successor_index = 0;
+  unsigned retry_effect_instruction_count = 0;
+  unsigned retry_effect_block_count = 0;
+  unsigned retry_acquire_call_count = 0;
+  unsigned retry_state_store_count = 0;
+  unsigned latch_state_store_count = 0;
+  uint64_t loop_control_flow_branches = 0;
+  uint64_t maximum_loop_retries = 0;
 };
 
 std::string generated_koperation_descriptor_identity(
@@ -1218,6 +1250,609 @@ uint64_t block_distance(LLVMBasicBlockRef start, LLVMBasicBlockRef target) {
                  current.distance + 1});
     }
     return UINT64_MAX;
+}
+
+bool block_reaches_avoiding(LLVMBasicBlockRef start,
+                            LLVMBasicBlockRef target,
+                            LLVMBasicBlockRef avoided) {
+    std::vector<LLVMBasicBlockRef> pending{start};
+    std::vector<LLVMBasicBlockRef> seen;
+    while (!pending.empty()) {
+        LLVMBasicBlockRef block = pending.back();
+        pending.pop_back();
+        if (block == avoided)
+            continue;
+        if (block == target)
+            return true;
+        if (std::find(seen.begin(), seen.end(), block) != seen.end())
+            continue;
+        seen.push_back(block);
+        LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+        if (!terminator)
+            continue;
+        for (unsigned index = 0; index < LLVMGetNumSuccessors(terminator);
+             ++index)
+            pending.push_back(LLVMGetSuccessor(terminator, index));
+    }
+    return false;
+}
+
+bool reaches_unique_void_return_without_loop(LLVMBasicBlockRef start,
+                                             LLVMBasicBlockRef header,
+                                             LLVMBasicBlockRef latch) {
+    std::vector<LLVMBasicBlockRef> pending{start};
+    std::vector<LLVMBasicBlockRef> seen;
+    LLVMValueRef unique_return = nullptr;
+    while (!pending.empty()) {
+        LLVMBasicBlockRef block = pending.back();
+        pending.pop_back();
+        if (block == header || block == latch)
+            return false;
+        if (std::find(seen.begin(), seen.end(), block) != seen.end())
+            continue;
+        seen.push_back(block);
+        LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+        if (!terminator)
+            return false;
+        const unsigned successor_count = LLVMGetNumSuccessors(terminator);
+        if (!successor_count) {
+            if (!LLVMIsAReturnInst(terminator) ||
+                LLVMGetNumOperands(terminator) != 0)
+                return false;
+            if (unique_return && unique_return != terminator)
+                return false;
+            unique_return = terminator;
+            continue;
+        }
+        for (unsigned index = 0; index < successor_count; ++index)
+            pending.push_back(LLVMGetSuccessor(terminator, index));
+    }
+    return unique_return != nullptr;
+}
+
+uint64_t branch_instruction_count(LLVMValueRef function);
+
+bool metadata_contains_mustprogress(LLVMValueRef metadata, unsigned depth,
+                                    std::vector<LLVMValueRef> &seen) {
+    static constexpr unsigned maximum_loop_metadata_depth = 2;
+    if (!metadata ||
+        std::find(seen.begin(), seen.end(), metadata) != seen.end())
+        return false;
+    seen.push_back(metadata);
+    if (LLVMIsAMDString(metadata)) {
+        unsigned length = 0;
+        const char *text = LLVMGetMDString(metadata, &length);
+        return text && std::string(text, length) ==
+                           "llvm.loop.mustprogress";
+    }
+    if (!LLVMIsAMDNode(metadata) || depth >= maximum_loop_metadata_depth)
+        return false;
+    const unsigned operand_count = LLVMGetMDNodeNumOperands(metadata);
+    std::vector<LLVMValueRef> operands(operand_count);
+    if (operand_count)
+        LLVMGetMDNodeOperands(metadata, operands.data());
+    for (LLVMValueRef operand : operands)
+        if (metadata_contains_mustprogress(operand, depth + 1, seen))
+            return true;
+    return false;
+}
+
+bool has_mustprogress_loop_metadata(LLVMModuleRef module,
+                                    LLVMValueRef backedge) {
+    static constexpr char loop_kind_name[] = "llvm.loop";
+    LLVMContextRef context = LLVMGetModuleContext(module);
+    const unsigned loop_kind = LLVMGetMDKindIDInContext(
+        context, loop_kind_name, sizeof(loop_kind_name) - 1);
+    LLVMValueRef metadata = LLVMGetMetadata(backedge, loop_kind);
+    std::vector<LLVMValueRef> seen;
+    return metadata_contains_mustprogress(metadata, 0, seen);
+}
+
+std::vector<QuiescentRetryChunk> discover_quiescent_retry_chunks(
+    LLVMModuleRef module) {
+    struct GateCandidate {
+        LLVMValueRef branch;
+        LLVMValueRef source_condition_call;
+        LLVMValueRef retry_acquire_call;
+        LLVMValueRef retry_acquire_branch;
+        unsigned retry_successor_index;
+        unsigned exit_successor_index;
+        unsigned retry_acquire_successor_index;
+        unsigned retry_acquire_failure_successor_index;
+        unsigned retry_effect_instruction_count;
+        unsigned retry_effect_block_count;
+        unsigned retry_acquire_call_count;
+        unsigned retry_state_store_count;
+        uint64_t distance;
+    };
+    struct AcquireCandidate {
+        LLVMValueRef call;
+        LLVMValueRef branch;
+        unsigned success_successor_index;
+        unsigned failure_successor_index;
+    };
+    std::vector<QuiescentRetryChunk> chunks;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        LLVMTypeRef function_type = LLVMGlobalGetValueType(function);
+        if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
+            LLVMGetTypeKind(LLVMGetReturnType(function_type)) != 0)
+            continue;
+        std::vector<LLVMBasicBlockRef> blocks;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block))
+            blocks.push_back(block);
+        if (blocks.empty())
+            continue;
+        auto block_index = [&](LLVMBasicBlockRef selected) {
+            auto position = std::find(blocks.begin(), blocks.end(), selected);
+            return position == blocks.end()
+                       ? blocks.size()
+                       : static_cast<size_t>(position - blocks.begin());
+        };
+        std::vector<std::vector<size_t>> successors(blocks.size());
+        std::vector<std::vector<size_t>> predecessors(blocks.size());
+        for (size_t index = 0; index < blocks.size(); ++index) {
+            LLVMValueRef terminator =
+                LLVMGetBasicBlockTerminator(blocks[index]);
+            if (!terminator)
+                continue;
+            for (unsigned successor = 0;
+                 successor < LLVMGetNumSuccessors(terminator); ++successor) {
+                const size_t target =
+                    block_index(LLVMGetSuccessor(terminator, successor));
+                if (target == blocks.size())
+                    fail("LLVM quiescent retry successor leaves its function");
+                successors[index].push_back(target);
+                if (std::find(predecessors[target].begin(),
+                              predecessors[target].end(), index) ==
+                    predecessors[target].end())
+                    predecessors[target].push_back(index);
+            }
+        }
+        for (size_t latch_index = 0; latch_index < blocks.size();
+             ++latch_index) {
+            LLVMBasicBlockRef latch = blocks[latch_index];
+            LLVMValueRef backedge = LLVMGetBasicBlockTerminator(latch);
+            if (!backedge || !LLVMIsABranchInst(backedge) ||
+                LLVMGetNumSuccessors(backedge) != 1)
+                continue;
+            LLVMBasicBlockRef header = LLVMGetSuccessor(backedge, 0);
+            const size_t header_index = block_index(header);
+            if (header_index == blocks.size() || header_index >= latch_index)
+                continue;
+            unsigned latch_state_stores = 0;
+            bool latch_is_state_store_path = true;
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(latch);
+                 instruction && instruction != backedge;
+                 instruction = LLVMGetNextInstruction(instruction)) {
+                if (!LLVMIsAStoreInst(instruction)) {
+                    latch_is_state_store_path = false;
+                    break;
+                }
+                ++latch_state_stores;
+            }
+            if (!latch_is_state_store_path || !latch_state_stores)
+                continue;
+            LLVMValueRef header_instruction = LLVMGetFirstInstruction(header);
+            if (!header_instruction || LLVMIsAPHINode(header_instruction))
+                continue;
+            if (predecessors[header_index].size() != 2 ||
+                std::find(predecessors[header_index].begin(),
+                          predecessors[header_index].end(), latch_index) ==
+                    predecessors[header_index].end())
+                continue;
+            const size_t initial_index =
+                predecessors[header_index][0] == latch_index
+                    ? predecessors[header_index][1]
+                    : predecessors[header_index][0];
+            if (!has_mustprogress_loop_metadata(module, backedge))
+                continue;
+
+            std::vector<bool> can_reach_latch(blocks.size(), false);
+            std::vector<size_t> pending{latch_index};
+            can_reach_latch[latch_index] = true;
+            for (size_t pending_index = 0;
+                 pending_index < pending.size(); ++pending_index) {
+                const size_t current = pending[pending_index];
+                for (size_t predecessor : predecessors[current]) {
+                    if (can_reach_latch[predecessor])
+                        continue;
+                    can_reach_latch[predecessor] = true;
+                    pending.push_back(predecessor);
+                }
+            }
+            std::vector<uint64_t> distance(blocks.size(), UINT64_MAX);
+            pending.assign(1, header_index);
+            distance[header_index] = 0;
+            for (size_t pending_index = 0;
+                 pending_index < pending.size(); ++pending_index) {
+                const size_t current = pending[pending_index];
+                for (size_t successor : successors[current]) {
+                    if (distance[successor] != UINT64_MAX)
+                        continue;
+                    distance[successor] = distance[current] + 1;
+                    pending.push_back(successor);
+                }
+            }
+            auto reaches_latch_avoiding = [&](size_t avoided) {
+                std::vector<bool> seen(blocks.size(), false);
+                std::vector<size_t> work{header_index};
+                seen[header_index] = true;
+                for (size_t work_index = 0; work_index < work.size();
+                     ++work_index) {
+                    const size_t current = work[work_index];
+                    if (current == latch_index)
+                        return true;
+                    for (size_t successor : successors[current]) {
+                        if (successor == avoided || seen[successor])
+                            continue;
+                        seen[successor] = true;
+                        work.push_back(successor);
+                    }
+                }
+                return false;
+            };
+
+            std::vector<GateCandidate> gates;
+            for (size_t block_index_value = 0;
+                 block_index_value < blocks.size(); ++block_index_value) {
+                LLVMValueRef branch = LLVMGetBasicBlockTerminator(
+                    blocks[block_index_value]);
+                LLVMValueRef source_condition_call =
+                    branch && LLVMGetNumSuccessors(branch) == 2
+                        ? LLVMGetOperand(branch, 0)
+                        : nullptr;
+                if (!branch || !LLVMIsABranchInst(branch) ||
+                    LLVMGetNumSuccessors(branch) != 2 ||
+                    !LLVMIsACallInst(source_condition_call) ||
+                    distance[block_index_value] == UINT64_MAX ||
+                    !can_reach_latch[block_index_value] ||
+                    reaches_latch_avoiding(block_index_value))
+                    continue;
+                unsigned source_uses = 0;
+                for (LLVMUseRef use = LLVMGetFirstUse(source_condition_call);
+                     use; use = LLVMGetNextUse(use))
+                    if (LLVMGetUser(use) == branch)
+                        ++source_uses;
+                    else
+                        source_uses += 2;
+                if (source_uses != 1)
+                    continue;
+                for (unsigned retry_index = 0; retry_index < 2;
+                     ++retry_index) {
+                    const unsigned exit_index = retry_index ^ 1U;
+                    LLVMBasicBlockRef retry =
+                        LLVMGetSuccessor(branch, retry_index);
+                    LLVMBasicBlockRef exit =
+                        LLVMGetSuccessor(branch, exit_index);
+                    const size_t retry_block_index = block_index(retry);
+                    const size_t exit_block_index = block_index(exit);
+                    if (retry_block_index == blocks.size() ||
+                        exit_block_index == blocks.size() ||
+                        !can_reach_latch[retry_block_index] ||
+                        can_reach_latch[exit_block_index] ||
+                        !reaches_unique_void_return_without_loop(
+                            exit, header, latch))
+                        continue;
+                    std::vector<bool> retry_reachable(blocks.size(), false);
+                    std::vector<size_t> retry_pending{retry_block_index};
+                    retry_reachable[retry_block_index] = true;
+                    for (size_t retry_pending_index = 0;
+                         retry_pending_index < retry_pending.size();
+                         ++retry_pending_index) {
+                        const size_t current =
+                            retry_pending[retry_pending_index];
+                        for (size_t successor : successors[current]) {
+                            if (retry_reachable[successor] ||
+                                !can_reach_latch[successor])
+                                continue;
+                            retry_reachable[successor] = true;
+                            retry_pending.push_back(successor);
+                        }
+                    }
+                    unsigned effect_instructions = 0;
+                    unsigned effect_blocks = 0;
+                    unsigned acquire_calls = 0;
+                    unsigned state_stores = 0;
+                    for (size_t retry_block = 0;
+                         retry_block < blocks.size(); ++retry_block) {
+                        if (!retry_reachable[retry_block])
+                            continue;
+                        unsigned block_effects = 0;
+                        for (LLVMValueRef instruction =
+                                 LLVMGetFirstInstruction(blocks[retry_block]);
+                             instruction;
+                             instruction = LLVMGetNextInstruction(
+                                 instruction)) {
+                            if (LLVMIsACallInst(instruction)) {
+                                ++acquire_calls;
+                                ++block_effects;
+                            } else if (LLVMIsAStoreInst(instruction)) {
+                                ++state_stores;
+                                ++block_effects;
+                            }
+                        }
+                        if (block_effects)
+                            ++effect_blocks;
+                        effect_instructions += block_effects;
+                    }
+                    if (!acquire_calls || !state_stores)
+                        continue;
+                    std::vector<AcquireCandidate> acquire_candidates;
+                    for (size_t retry_block = 0;
+                         retry_block < blocks.size(); ++retry_block) {
+                        if (!retry_reachable[retry_block])
+                            continue;
+                        for (LLVMValueRef call =
+                                 LLVMGetFirstInstruction(blocks[retry_block]);
+                             call; call = LLVMGetNextInstruction(call)) {
+                            if (!LLVMIsACallInst(call) ||
+                                LLVMGetTypeKind(LLVMTypeOf(call)) != 8)
+                                continue;
+                            LLVMValueRef callee = LLVMGetCalledValue(call);
+                            if (!callee || !LLVMIsAFunction(callee))
+                                continue;
+                            LLVMValueRef comparison = nullptr;
+                            unsigned call_uses = 0;
+                            for (LLVMUseRef use = LLVMGetFirstUse(call); use;
+                                 use = LLVMGetNextUse(use)) {
+                                LLVMValueRef user = LLVMGetUser(use);
+                                ++call_uses;
+                                if (LLVMIsAICmpInst(user))
+                                    comparison = user;
+                            }
+                            if (call_uses != 1 || !comparison ||
+                                (LLVMGetICmpPredicate(comparison) != 32 &&
+                                 LLVMGetICmpPredicate(comparison) != 33))
+                                continue;
+                            LLVMValueRef left = LLVMGetOperand(comparison, 0);
+                            LLVMValueRef right = LLVMGetOperand(comparison, 1);
+                            LLVMValueRef constant =
+                                left == call ? right : right == call ? left
+                                                                      : nullptr;
+                            if (!constant || !LLVMIsAConstantInt(constant) ||
+                                LLVMConstIntGetZExtValue(constant) != 0)
+                                continue;
+                            LLVMValueRef acquire_branch = nullptr;
+                            unsigned comparison_uses = 0;
+                            for (LLVMUseRef use = LLVMGetFirstUse(comparison);
+                                 use; use = LLVMGetNextUse(use)) {
+                                ++comparison_uses;
+                                LLVMValueRef user = LLVMGetUser(use);
+                                if (LLVMIsABranchInst(user) &&
+                                    LLVMGetNumSuccessors(user) == 2)
+                                    acquire_branch = user;
+                            }
+                            if (comparison_uses != 1 || !acquire_branch)
+                                continue;
+                            const unsigned success_index =
+                                LLVMGetICmpPredicate(comparison) == 32 ? 0 : 1;
+                            const unsigned failure_index = success_index ^ 1U;
+                            LLVMBasicBlockRef success = LLVMGetSuccessor(
+                                acquire_branch, success_index);
+                            LLVMBasicBlockRef failure = LLVMGetSuccessor(
+                                acquire_branch, failure_index);
+                            if (!block_reaches(failure, exit) ||
+                                block_reaches(failure, latch))
+                                continue;
+                            std::vector<LLVMBasicBlockRef> success_pending{
+                                success};
+                            std::vector<LLVMBasicBlockRef> success_seen;
+                            bool reached_latch = false;
+                            unsigned success_store_count = 0;
+                            bool explicit_state_path = true;
+                            for (size_t success_pending_index = 0;
+                                 success_pending_index < success_pending.size();
+                                 ++success_pending_index) {
+                                LLVMBasicBlockRef current =
+                                    success_pending[success_pending_index];
+                                if (current == latch) {
+                                    LLVMValueRef latch_terminator =
+                                        LLVMGetBasicBlockTerminator(latch);
+                                    for (LLVMValueRef instruction =
+                                             LLVMGetFirstInstruction(latch);
+                                         instruction &&
+                                         instruction != latch_terminator;
+                                         instruction = LLVMGetNextInstruction(
+                                             instruction)) {
+                                        if (!LLVMIsAStoreInst(instruction)) {
+                                            explicit_state_path = false;
+                                            break;
+                                        }
+                                        ++success_store_count;
+                                    }
+                                    reached_latch = true;
+                                    continue;
+                                }
+                                if (current == exit ||
+                                    std::find(success_seen.begin(),
+                                              success_seen.end(), current) !=
+                                        success_seen.end()) {
+                                    explicit_state_path = false;
+                                    break;
+                                }
+                                success_seen.push_back(current);
+                                LLVMValueRef terminator =
+                                    LLVMGetBasicBlockTerminator(current);
+                                if (!terminator ||
+                                    !LLVMIsABranchInst(terminator)) {
+                                    explicit_state_path = false;
+                                    break;
+                                }
+                                for (LLVMValueRef instruction =
+                                         LLVMGetFirstInstruction(current);
+                                     instruction &&
+                                     instruction != terminator;
+                                     instruction = LLVMGetNextInstruction(
+                                         instruction)) {
+                                    if (!LLVMIsAStoreInst(instruction)) {
+                                        explicit_state_path = false;
+                                        break;
+                                    }
+                                    ++success_store_count;
+                                }
+                                if (!explicit_state_path)
+                                    break;
+                                for (unsigned successor = 0;
+                                     successor <
+                                         LLVMGetNumSuccessors(terminator);
+                                     ++successor)
+                                    success_pending.push_back(
+                                        LLVMGetSuccessor(terminator,
+                                                         successor));
+                            }
+                            if (!explicit_state_path || !reached_latch ||
+                                !success_store_count)
+                                continue;
+                            acquire_candidates.push_back(
+                                {call, acquire_branch, success_index,
+                                 failure_index});
+                        }
+                    }
+                    if (acquire_candidates.size() != 1)
+                        continue;
+                    const AcquireCandidate &acquire =
+                        acquire_candidates.front();
+                    gates.push_back(
+                        {branch, source_condition_call, acquire.call,
+                         acquire.branch, retry_index, exit_index,
+                         acquire.success_successor_index,
+                         acquire.failure_successor_index,
+                         effect_instructions, effect_blocks, acquire_calls,
+                         state_stores,
+                         distance[block_index_value]});
+                }
+            }
+            if (gates.empty())
+                continue;
+            const uint64_t earliest =
+                std::min_element(
+                    gates.begin(), gates.end(),
+                    [](const GateCandidate &left,
+                       const GateCandidate &right) {
+                        return left.distance < right.distance;
+                    })->distance;
+            gates.erase(
+                std::remove_if(gates.begin(), gates.end(),
+                               [&](const GateCandidate &candidate) {
+                                   return candidate.distance != earliest;
+                               }),
+                gates.end());
+            if (gates.size() != 1)
+                continue;
+            const uint64_t branches = branch_instruction_count(function);
+            static constexpr uint64_t retry_jump_sequence_budget = 4096;
+            if (!branches || branches > retry_jump_sequence_budget)
+                continue;
+            QuiescentRetryChunk chunk;
+            chunk.function = function;
+            chunk.header = header;
+            chunk.initial = blocks[initial_index];
+            chunk.latch = latch;
+            chunk.header_instruction = header_instruction;
+            chunk.source_condition_call =
+                gates.front().source_condition_call;
+            chunk.retry_acquire_call = gates.front().retry_acquire_call;
+            chunk.retry_acquire_branch = gates.front().retry_acquire_branch;
+            chunk.retry_gate = gates.front().branch;
+            chunk.backedge = backedge;
+            chunk.retry_successor_index =
+                gates.front().retry_successor_index;
+            chunk.exit_successor_index = gates.front().exit_successor_index;
+            chunk.retry_acquire_successor_index =
+                gates.front().retry_acquire_successor_index;
+            chunk.retry_acquire_failure_successor_index =
+                gates.front().retry_acquire_failure_successor_index;
+            chunk.retry_effect_instruction_count =
+                gates.front().retry_effect_instruction_count;
+            chunk.retry_effect_block_count =
+                gates.front().retry_effect_block_count;
+            chunk.retry_acquire_call_count =
+                gates.front().retry_acquire_call_count;
+            chunk.retry_state_store_count =
+                gates.front().retry_state_store_count;
+            chunk.latch_state_store_count = latch_state_stores;
+            chunk.loop_control_flow_branches = branches;
+            chunk.maximum_loop_retries = std::max<uint64_t>(
+                1, std::min<uint64_t>(
+                       256, retry_jump_sequence_budget / branches));
+            chunks.push_back(std::move(chunk));
+        }
+    }
+    std::sort(chunks.begin(), chunks.end(),
+              [](const QuiescentRetryChunk &left,
+                 const QuiescentRetryChunk &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  return instruction_ordinal(left.function, left.backedge) <
+                         instruction_ordinal(right.function, right.backedge);
+              });
+    for (size_t index = 1; index < chunks.size(); ++index)
+        if (chunks[index - 1].function == chunks[index].function &&
+            chunks[index - 1].header == chunks[index].header)
+            fail("LLVM quiescent retry chunk identity is ambiguous");
+    return chunks;
+}
+
+void materialize_quiescent_retry_chunks(
+    LLVMContextRef context,
+    const std::vector<QuiescentRetryChunk> &chunks) {
+    LLVMTypeRef counter_type = LLVMInt32TypeInContext(context);
+    for (const QuiescentRetryChunk &chunk : chunks) {
+        if (!chunk.function || !chunk.header || !chunk.initial ||
+            !chunk.latch || !chunk.header_instruction || !chunk.retry_gate ||
+            !chunk.source_condition_call || !chunk.retry_acquire_call ||
+            !chunk.retry_acquire_branch || !chunk.backedge ||
+            !chunk.retry_effect_instruction_count ||
+            !chunk.retry_effect_block_count ||
+            !chunk.retry_acquire_call_count ||
+            !chunk.retry_state_store_count ||
+            !chunk.latch_state_store_count ||
+            !chunk.maximum_loop_retries ||
+            chunk.maximum_loop_retries > UINT32_MAX ||
+            chunk.retry_successor_index > 1 ||
+            chunk.exit_successor_index != (chunk.retry_successor_index ^ 1U) ||
+            chunk.retry_acquire_successor_index > 1 ||
+            chunk.retry_acquire_failure_successor_index !=
+                (chunk.retry_acquire_successor_index ^ 1U))
+            fail("eBPFOS quiescent retry chunk identity is incomplete");
+        LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+        LLVMPositionBuilderBefore(builder, chunk.header_instruction);
+        LLVMValueRef iterations = LLVMBuildPhi(
+            builder, counter_type, "ebpfos.quiescent.retry.iterations");
+        LLVMPositionBuilderBefore(builder, chunk.backedge);
+        LLVMValueRef next = LLVMBuildAdd(
+            builder, iterations, LLVMConstInt(counter_type, 1, 0),
+            "ebpfos.quiescent.retry.next");
+        LLVMValueRef incoming_values[] = {
+            LLVMConstInt(counter_type, 0, 0), next};
+        LLVMBasicBlockRef incoming_blocks[] = {chunk.initial, chunk.latch};
+        LLVMAddIncoming(iterations, incoming_values, incoming_blocks, 2);
+
+        LLVMPositionBuilderBefore(builder, chunk.retry_gate);
+        LLVMValueRef source_condition = LLVMGetOperand(chunk.retry_gate, 0);
+        LLVMValueRef last_retry = LLVMConstInt(
+            counter_type, chunk.maximum_loop_retries - 1, 0);
+        LLVMValueRef bounded_condition = nullptr;
+        if (chunk.retry_successor_index == 0) {
+            LLVMValueRef available = LLVMBuildICmp(
+                builder, 36, iterations, last_retry,
+                "ebpfos.quiescent.retry.available");
+            bounded_condition = LLVMBuildAnd(
+                builder, source_condition, available,
+                "ebpfos.quiescent.retry.condition");
+        } else {
+            LLVMValueRef exhausted = LLVMBuildICmp(
+                builder, 35, iterations, last_retry,
+                "ebpfos.quiescent.retry.exhausted");
+            bounded_condition = LLVMBuildOr(
+                builder, source_condition, exhausted,
+                "ebpfos.quiescent.retry.condition");
+        }
+        LLVMSetOperand(chunk.retry_gate, 0, bounded_condition);
+        LLVMDisposeBuilder(builder);
+    }
 }
 
 bool pointer_derived_from(LLVMValueRef value, LLVMValueRef root,
@@ -4514,6 +5149,9 @@ int main(int argc, char **argv) {
 
   const std::vector<TerminalEffectCall> terminal_effect_calls =
       discover_terminal_effect_calls(module);
+  const std::vector<QuiescentRetryChunk> quiescent_retry_chunks =
+      discover_quiescent_retry_chunks(module);
+  materialize_quiescent_retry_chunks(context, quiescent_retry_chunks);
   std::vector<Relation> relations = discover_relations(module);
   LLVMTypeRef pointer_type = LLVMTypeOf(relations.front().initial_load);
   const std::string arena_root_symbol =
@@ -4861,7 +5499,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v30\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v31\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -5412,6 +6050,97 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"authentication-only-no-ir-rewrite\"\n"
             << "    }"
             << (index + 1 == terminal_effect_calls.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"quiescent_retry_chunks\": [\n";
+  for (size_t index = 0; index < quiescent_retry_chunks.size(); ++index) {
+    const QuiescentRetryChunk &relation = quiescent_retry_chunks[index];
+    const unsigned header_ordinal = instruction_ordinal(
+        relation.function, relation.header_instruction);
+    const unsigned source_condition_call_ordinal = instruction_ordinal(
+        relation.function, relation.source_condition_call);
+    const unsigned gate_ordinal = instruction_ordinal(
+        relation.function, relation.retry_gate);
+    const unsigned retry_acquire_call_ordinal = instruction_ordinal(
+        relation.function, relation.retry_acquire_call);
+    const unsigned retry_acquire_branch_ordinal = instruction_ordinal(
+        relation.function, relation.retry_acquire_branch);
+    const unsigned backedge_ordinal = instruction_ordinal(
+        relation.function, relation.backedge);
+    const std::string identity =
+        "llvm-quiescent-retry-chunk:" + name(relation.function) + ":" +
+        std::to_string(header_ordinal) + ":" +
+        std::to_string(source_condition_call_ordinal) + ":" +
+        std::to_string(gate_ordinal) + ":" +
+        std::to_string(retry_acquire_call_ordinal) + ":" +
+        std::to_string(retry_acquire_branch_ordinal) + ":" +
+        std::to_string(backedge_ordinal) + ":" +
+        std::to_string(relation.maximum_loop_retries);
+    sidecar << "    {\n"
+            << "      \"backedge_instruction_ordinal\": "
+            << backedge_ordinal << ",\n"
+            << "      \"exhaustion_effect\": "
+               "\"existing-source-exit-before-retry-effects\",\n"
+            << "      \"exit_successor_index\": "
+            << relation.exit_successor_index << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"header_instruction_ordinal\": "
+            << header_ordinal << ",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"latch_state_store_count\": "
+            << relation.latch_state_store_count << ",\n"
+            << "      \"loop_control_flow_branches\": "
+            << relation.loop_control_flow_branches << ",\n"
+            << "      \"loop_metadata\": \"llvm.loop.mustprogress\",\n"
+            << "      \"maximum_loop_retries\": "
+            << relation.maximum_loop_retries << ",\n"
+            << "      \"relation_kind\": "
+               "\"quiescent-source-retry-loop\",\n"
+            << "      \"quiescent_exit_proof\": "
+               "\"source-edge-avoids-retry-effect-region\",\n"
+            << "      \"retry_acquire_branch_instruction_ordinal\": "
+            << retry_acquire_branch_ordinal << ",\n"
+            << "      \"retry_acquire_call_instruction_ordinal\": "
+            << retry_acquire_call_ordinal << ",\n"
+            << "      \"retry_acquire_failure_effect\": "
+               "\"same-existing-source-exit\",\n"
+            << "      \"retry_acquire_failure_successor_index\": "
+            << relation.retry_acquire_failure_successor_index << ",\n"
+            << "      \"retry_acquire_result_contract\": "
+               "\"direct-integer-call-zero-success\",\n"
+            << "      \"retry_acquire_success_effect\": "
+               "\"state-stores-and-backedge-only\",\n"
+            << "      \"retry_acquire_successor_index\": "
+            << relation.retry_acquire_successor_index << ",\n"
+            << "      \"retry_condition\": "
+               "\"source-condition-and-remaining-budget\",\n"
+            << "      \"retry_effect_block_count\": "
+            << relation.retry_effect_block_count << ",\n"
+            << "      \"retry_effect_call_count\": "
+            << relation.retry_acquire_call_count << ",\n"
+            << "      \"retry_effect_instruction_count\": "
+            << relation.retry_effect_instruction_count << ",\n"
+            << "      \"retry_effect_region\": "
+               "\"retry-successor-to-latch-call-store-closure\",\n"
+            << "      \"retry_gate_instruction_ordinal\": "
+            << gate_ordinal << ",\n"
+            << "      \"retry_jump_sequence_budget\": 4096,\n"
+            << "      \"retry_successor_index\": "
+            << relation.retry_successor_index << ",\n"
+            << "      \"retry_state_store_count\": "
+            << relation.retry_state_store_count << ",\n"
+            << "      \"source_condition_call_instruction_ordinal\": "
+            << source_condition_call_ordinal << ",\n"
+            << "      \"source_condition_contract\": "
+               "\"direct-i1-call-single-branch-use\",\n"
+            << "      \"source_state_effect\": "
+               "\"retained-for-later-retry\",\n"
+            << "      \"transform\": "
+               "\"llvm-loop-carried-ssa-quiescent-exit\"\n"
+            << "    }"
+            << (index + 1 == quiescent_retry_chunks.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"module\": \"" << escape(module_name) << "\",\n"

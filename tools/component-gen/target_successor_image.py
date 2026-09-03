@@ -404,6 +404,126 @@ def validate_terminal_effect_calls(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+QUIESCENT_RETRY_CHUNK_REQUIRED = {
+    "backedge_instruction_ordinal", "exhaustion_effect",
+    "exit_successor_index", "fail_closed_on_ambiguity", "function",
+    "header_instruction_ordinal", "identity", "latch_state_store_count",
+    "loop_control_flow_branches", "loop_metadata", "maximum_loop_retries",
+    "quiescent_exit_proof", "relation_kind",
+    "retry_acquire_branch_instruction_ordinal",
+    "retry_acquire_call_instruction_ordinal",
+    "retry_acquire_failure_effect",
+    "retry_acquire_failure_successor_index",
+    "retry_acquire_result_contract", "retry_acquire_success_effect",
+    "retry_acquire_successor_index", "retry_condition",
+    "retry_effect_block_count", "retry_effect_call_count",
+    "retry_effect_instruction_count", "retry_effect_region",
+    "retry_gate_instruction_ordinal", "retry_jump_sequence_budget",
+    "retry_state_store_count", "retry_successor_index",
+    "source_condition_call_instruction_ordinal",
+    "source_condition_contract", "source_state_effect", "transform",
+}
+MAX_QUIESCENT_RETRY_CHUNKS = 32
+
+
+def validate_quiescent_retry_chunks(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_QUIESCENT_RETRY_CHUNKS or
+            any(not isinstance(record, dict) or
+                set(record) != QUIESCENT_RETRY_CHUNK_REQUIRED
+                for record in records)):
+        fail("LLVM quiescent retry sidecar is incomplete")
+    if not records:
+        return records
+    integer_fields = (
+        "backedge_instruction_ordinal", "exit_successor_index",
+        "header_instruction_ordinal", "latch_state_store_count",
+        "loop_control_flow_branches", "maximum_loop_retries",
+        "retry_acquire_branch_instruction_ordinal",
+        "retry_acquire_call_instruction_ordinal",
+        "retry_acquire_failure_successor_index",
+        "retry_acquire_successor_index", "retry_effect_block_count",
+        "retry_effect_call_count", "retry_effect_instruction_count",
+        "retry_gate_instruction_ordinal", "retry_jump_sequence_budget",
+        "retry_state_store_count", "retry_successor_index",
+        "source_condition_call_instruction_ordinal",
+    )
+    if any(
+            not isinstance(record["function"], str) or
+            not record["function"] or
+            not isinstance(record["identity"], str) or
+            not record["identity"] or
+            any(type(record[field]) is not int for field in integer_fields)
+            for record in records):
+        fail("LLVM quiescent retry sidecar is not admissible")
+    keys = [(record["function"], record["backedge_instruction_ordinal"])
+            for record in records]
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM quiescent retry sidecar is not admissible")
+    for record in records:
+        header = record["header_instruction_ordinal"]
+        source_call = record["source_condition_call_instruction_ordinal"]
+        gate = record["retry_gate_instruction_ordinal"]
+        acquire_call = record["retry_acquire_call_instruction_ordinal"]
+        acquire_branch = record["retry_acquire_branch_instruction_ordinal"]
+        backedge = record["backedge_instruction_ordinal"]
+        branches = record["loop_control_flow_branches"]
+        retries = record["maximum_loop_retries"]
+        expected_identity = (
+            "llvm-quiescent-retry-chunk:" + record["function"] +
+            f":{header}:{source_call}:{gate}:{acquire_call}:"
+            f"{acquire_branch}:{backedge}:{retries}")
+        if (not 0 < header <= source_call < gate < acquire_call <
+                acquire_branch < backedge or
+                not 0 < branches <= 4096 or
+                retries != min(256, 4096 // branches) or
+                record["retry_jump_sequence_budget"] != 4096 or
+                record["retry_successor_index"] not in (0, 1) or
+                record["exit_successor_index"] !=
+                (record["retry_successor_index"] ^ 1) or
+                record["retry_acquire_successor_index"] not in (0, 1) or
+                record["retry_acquire_failure_successor_index"] !=
+                (record["retry_acquire_successor_index"] ^ 1) or
+                record["latch_state_store_count"] <= 0 or
+                record["retry_state_store_count"] <
+                record["latch_state_store_count"] or
+                record["retry_effect_call_count"] <= 0 or
+                record["retry_effect_block_count"] <= 0 or
+                record["retry_effect_instruction_count"] !=
+                record["retry_effect_call_count"] +
+                record["retry_state_store_count"] or
+                record["retry_effect_block_count"] >
+                record["retry_effect_instruction_count"] or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["relation_kind"] !=
+                "quiescent-source-retry-loop" or
+                record["retry_condition"] !=
+                "source-condition-and-remaining-budget" or
+                record["exhaustion_effect"] !=
+                "existing-source-exit-before-retry-effects" or
+                record["quiescent_exit_proof"] !=
+                "source-edge-avoids-retry-effect-region" or
+                record["retry_effect_region"] !=
+                "retry-successor-to-latch-call-store-closure" or
+                record["retry_acquire_result_contract"] !=
+                "direct-integer-call-zero-success" or
+                record["retry_acquire_failure_effect"] !=
+                "same-existing-source-exit" or
+                record["retry_acquire_success_effect"] !=
+                "state-stores-and-backedge-only" or
+                record["source_condition_contract"] !=
+                "direct-i1-call-single-branch-use" or
+                record["source_state_effect"] !=
+                "retained-for-later-retry" or
+                record["transform"] !=
+                "llvm-loop-carried-ssa-quiescent-exit" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM quiescent retry sidecar is not admissible")
+    return records
+
+
 def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, Any]]]:
     """Expose direct runtime pointer loads to the upstream verifier backend.
 
@@ -1551,6 +1671,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "exact_aligned_copies")
             terminal_effect_calls = provenance_payload.get(
                 "terminal_effect_calls")
+            quiescent_retry_chunks = provenance_payload.get(
+                "quiescent_retry_chunks")
             read_only_pointer_returns = provenance_payload.get(
                 "read_only_pointer_returns")
             stack_local_initializers = provenance_payload.get(
@@ -1566,6 +1688,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 args.llvm_pointer_provenance_runtime_bytes)
             validate_exact_aligned_copies(exact_aligned_copies)
             validate_terminal_effect_calls(terminal_effect_calls)
+            validate_quiescent_retry_chunks(quiescent_retry_chunks)
             progress_required = {
                 "allocator_cache_global", "arena_root_binding_count",
                 "arena_root_symbol",
@@ -1692,9 +1815,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "read_only_pointer_returns", "records",
                     "stack_local_copies", "stack_local_fills",
-                    "stack_local_initializers", "terminal_effect_calls"} or
+                    "stack_local_initializers", "terminal_effect_calls",
+                    "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v30" or
+                    "ebpfos-llvm-pointer-provenance-v31" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or
