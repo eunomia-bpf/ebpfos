@@ -1842,6 +1842,32 @@ long __wrap_syscall(long number, ...)
     self.assertFalse(classified(address_body, set()))
     self.assertTrue(classified(address_body, set(), {2 * 8}))
 
+    loaded_offset = b"".join((
+        instruction(request.BPF_LDDW, 2),
+        instruction(0),
+        instruction(request.BPF_LDX_DW, 6, 2),
+        instruction(request.BPF_LDDW, 1),
+        instruction(0),
+        instruction(request.BPF_ADD64_REG, 6, 1),
+        instruction(request.BPF_LDX_W, 0, 6),
+        instruction(request.BPF_EXIT),
+    ))
+    loaded_owner = {
+        "arena_offset": 0,
+        "bytes": len(loaded_offset),
+        "id": "loaded-offset-component",
+    }
+    loaded_selected = {loaded_owner["id"]: loaded_owner}
+    loaded_sites = {loaded_owner["id"]: {}}
+    self.assertTrue(request.bpf_register_result_is_dereferenced(
+        loaded_offset, loaded_selected, loaded_sites,
+        loaded_owner, 2 * 8, 6))
+    loaded_pointer_must = request.bpf_must_pointer_registers_before(
+        loaded_offset, loaded_owner, set(), {0, 3 * 8})
+    self.assertTrue(request.bpf_register_result_is_dereferenced(
+        loaded_offset, loaded_selected, loaded_sites,
+        loaded_owner, 2 * 8, 6, loaded_pointer_must))
+
   def test_call_forest_propagates_exact_must_pointer_arguments(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
                     offset: int = 0, immediate: int = 0) -> bytes:

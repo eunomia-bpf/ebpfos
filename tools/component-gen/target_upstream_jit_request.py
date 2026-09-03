@@ -5134,7 +5134,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             source = instruction[1] >> 4
             if (not stack_pointer_must.get(place, 0) & (1 << source) and
                     register_result_is_dereferenced(
-                        owner, place, destination)):
+                        owner, place, destination) and
+                    not register_result_is_dereferenced(
+                        owner, place, destination, pointer_add_must)):
                 pointer_load_candidates.append({
                     "place": place,
                     "owner_component_identity": owner["id"],
