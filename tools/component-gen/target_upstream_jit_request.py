@@ -46,6 +46,7 @@ BPF_ST_MEM_DW = 0x7a
 BPF_STX_DW = 0x7b
 BPF_JEQ_IMM = 0x15
 BPF_JGT_IMM = 0x25
+BPF_JGT_REG = 0x2d
 BPF_JGE_IMM = 0x35
 BPF_JNE_IMM = 0x55
 BPF_JLT_IMM = 0xa5
@@ -62,6 +63,7 @@ MAX_KFUNC_RELOCATIONS = 32
 MAX_TERMINAL_KOP_PAIRS = 32
 MAX_QUIESCENT_RETRY_CHUNKS = 32
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
+MAX_KOPERATION_INDUCTION_LOOPS = 8192
 TERMINAL_SOURCE_TEMPLATE = "pause"
 TERMINAL_SOURCE_TEMPLATE_SHA256 = source_component.sha256_bytes(
     TERMINAL_SOURCE_TEMPLATE.encode())
@@ -732,6 +734,193 @@ def register_survives_in_body(body: bytes, first: int, second: int,
         pending.extend((successor, next_clobbered)
                        for successor in successors(index))
     return reached
+
+
+def project_koperation_induction_loops(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        body_offsets: Mapping[str, int],
+        calls: Sequence[Mapping[str, Any]],
+        relations: Sequence[Mapping[str, Any]],
+        provider_semantics: Mapping[str, Mapping[str, Any]],
+        sidecar_sha256: str, llvm_sha256: str) -> list[dict[str, Any]]:
+    """Suppress only exact source-authenticated KOperation loop backedges.
+
+    The scalar verifier placeholder for a hash-bound native KOperation cannot
+    expose its progress semantics to the upstream verifier.  This recognizes
+    the exact canonical BPF lowering of a bounded u32 induction relation,
+    projects its remaining backedge to one pass, and records the exact native
+    restoration obligation.  No KOperation result or pointer identity is
+    inferred here.
+    """
+    expected_template = "tzcnt $1,$0"
+    expected_constraints = "=r,r,~{dirflag},~{fpsr},~{flags}"
+    expected_template_sha256 = source_component.sha256_bytes(
+        expected_template.encode())
+
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    relations_by_owner: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for relation in relations:
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM KOperation induction component is not unique")
+        relations_by_owner[matches[0]["id"]].append(relation)
+
+    projections = []
+    projected_backedges: set[int] = set()
+    for owner in owners:
+        owner_relations = sorted(
+            relations_by_owner.get(owner["id"], []),
+            key=lambda value: value["progress_call_instruction_ordinal"])
+        if not owner_relations:
+            continue
+        output_start = body_offsets[owner["id"]]
+        instruction_base = output_start // 8
+        instruction_count = owner["bytes"] // 8
+        owner_bindings = sorted((
+            binding for binding in calls
+            if binding.get("verifier_result_classification") ==
+            "scalar-address-offset" and
+            instruction_base <= binding.get("instruction", -1) <
+            instruction_base + instruction_count and
+            binding.get("publication_requires_hash_bound_native_emit") is True
+        ), key=lambda value: value["instruction"])
+        if len(owner_bindings) != len(owner_relations):
+            continue
+        pairs = list(zip(owner_relations, owner_bindings))
+        if any(
+                binding.get("descriptor_identities") !=
+                [relation["descriptor_identity"]] or
+                not isinstance(provider_semantics.get(
+                    binding.get("provider_id")), Mapping) or
+                provider_semantics[binding["provider_id"]].get(
+                    "descriptor_identity") != relation["descriptor_identity"] or
+                provider_semantics[binding["provider_id"]].get("abi") !=
+                "direct" or
+                provider_semantics[binding["provider_id"]].get("signature") !=
+                "i64(i64)" or
+                provider_semantics[binding["provider_id"]].get("symbol") !=
+                relation["callee_function"] or
+                provider_semantics[binding["provider_id"]].get("template") !=
+                expected_template or
+                provider_semantics[binding["provider_id"]].get(
+                    "template_sha256") != expected_template_sha256 or
+                provider_semantics[binding["provider_id"]].get("constraints") !=
+                expected_constraints or
+                provider_semantics[binding["provider_id"]].get(
+                    "qualifiers") != ""
+                for relation, binding in pairs):
+            continue
+
+        for relation, binding in pairs:
+            body = bytes(program[
+                output_start:output_start + owner["bytes"]])
+            call = binding["instruction"] - instruction_base
+            if not 0 <= call + 5 < instruction_count:
+                continue
+            call_instruction = struct.unpack_from("<BBhi", body, call * 8)
+            result_move = struct.unpack_from(
+                "<BBhi", body, (call + 1) * 8)
+            induction_register = result_move[1] & 15
+            if (call_instruction != (BPF_MOV64_IMM, 0, 0, 0) or
+                    result_move != (
+                        BPF_MOV64_REG, induction_register, 0, 0) or
+                    not 1 <= induction_register <= 9):
+                continue
+            compare_move = struct.unpack_from(
+                "<BBhi", body, (call + 2) * 8)
+            compare_register = compare_move[1] & 15
+            if (compare_move != (
+                    BPF_MOV64_REG,
+                    compare_register | induction_register << 4, 0, 0) or
+                    not 0 <= compare_register <= 9 or
+                    struct.unpack_from("<BBhi", body, (call + 3) * 8) != (
+                        BPF_LSH64_IMM, compare_register, 0, 32) or
+                    struct.unpack_from("<BBhi", body, (call + 4) * 8) != (
+                        BPF_RSH64_IMM, compare_register, 0, 32)):
+                continue
+            bound_check = struct.unpack_from(
+                "<BBhi", body, (call + 5) * 8)
+            if (bound_check[0] != BPF_JGT_IMM or
+                    bound_check[1] != compare_register or
+                    bound_check[2] <= 0 or
+                    bound_check[3] != relation["inclusive_upper_bound"]):
+                continue
+            exit_instruction = call + 6 + bound_check[2]
+            if not call + 6 < exit_instruction <= instruction_count:
+                continue
+            candidates = []
+            for backedge in range(call + 6, exit_instruction):
+                opcode, registers, offset, immediate = struct.unpack_from(
+                    "<BBhi", body, backedge * 8)
+                if (opcode != BPF_JGT_REG or offset >= 0 or immediate or
+                        registers >> 4 != induction_register or
+                        backedge + 1 != exit_instruction or
+                        backedge < 3):
+                    continue
+                loop_start = backedge + 1 + offset
+                if (not 0 <= loop_start <= call or
+                        struct.unpack_from(
+                            "<BBhi", body, (backedge - 3) * 8) != (
+                            BPF_ADD64_IMM, induction_register, 0,
+                            relation["progress_increment"]) or
+                        struct.unpack_from(
+                            "<BBhi", body, (backedge - 2) * 8) != (
+                            BPF_LSH64_IMM, induction_register, 0, 32) or
+                        struct.unpack_from(
+                            "<BBhi", body, (backedge - 1) * 8) != (
+                            BPF_RSH64_IMM, induction_register, 0, 32)):
+                    continue
+                candidates.append((backedge, loop_start))
+            if len(candidates) != 1:
+                continue
+            backedge, loop_start = candidates[0]
+            global_backedge = instruction_base + backedge
+            if global_backedge in projected_backedges:
+                fail("LLVM KOperation induction BPF backedge is duplicated")
+            original = body[backedge * 8:(backedge + 1) * 8]
+            specialized = struct.pack(
+                "<BBhi", BPF_MOV64_REG,
+                induction_register | induction_register << 4, 0, 0)
+            place = output_start + backedge * 8
+            program[place:place + 8] = specialized
+            projected_backedges.add(global_backedge)
+            semantics = provider_semantics[binding["provider_id"]]
+            projections.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-llvm-koperation-induction-v1",
+                    relation["identity"], owner["id"], binding["portal_identity"],
+                    sidecar_sha256, llvm_sha256, original, specialized),
+                "source_relation_identity": relation["identity"],
+                "source_relation": dict(relation),
+                "source_sidecar_sha256": sidecar_sha256,
+                "resolved_llvm_sha256": llvm_sha256,
+                "component_identity": owner["id"],
+                "compiler_call_instruction": binding["instruction"],
+                "portal_identity": binding["portal_identity"],
+                "provider_identity": binding["provider_id"],
+                "descriptor_identity": relation["descriptor_identity"],
+                "native_template_sha256": semantics["template_sha256"],
+                "backedge_instruction": global_backedge,
+                "loop_start_instruction": instruction_base + loop_start,
+                "inclusive_upper_bound": relation["inclusive_upper_bound"],
+                "verifier_backedge_executions": 0,
+                "original_canonical_backedge_bpf_hex": original.hex(),
+                "verifier_projected_backedge_bpf_hex": specialized.hex(),
+                "verifier_projection":
+                    "single-pass-llvm-authenticated-koperation-induction",
+                "publication_requires_hash_bound_native_emit": True,
+                "publication_requires_exact_native_control_flow_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+    return projections
 
 
 def project_pointer_traversal_loops(
@@ -3491,6 +3680,102 @@ POINTER_TRAVERSAL_LOOP_REQUIRED = {
 }
 
 
+KOPERATION_INDUCTION_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_predicate",
+    "backedge_successor_index", "bound_compare_instruction_ordinal",
+    "callee_function", "callee_signature", "descriptor_identity",
+    "fail_closed_on_ambiguity", "function", "identity",
+    "inclusive_upper_bound", "induction_incoming_count",
+    "induction_phi_instruction_ordinal", "initial_value", "loop_metadata",
+    "progress_call_argument_relation", "progress_call_instruction_ordinal",
+    "progress_increment", "progress_increment_instruction_ordinal",
+    "progress_normalization_instruction_ordinal",
+    "progress_normalization_mask", "relation_kind", "transform",
+}
+
+
+def validate_koperation_induction_loops(
+        records: Any) -> list[dict[str, Any]]:
+    """Validate source-authenticated bounded KOperation induction loops."""
+    if (not isinstance(records, list) or
+            len(records) > MAX_KOPERATION_INDUCTION_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != KOPERATION_INDUCTION_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM KOperation induction sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "bound_compare_instruction_ordinal", "inclusive_upper_bound",
+        "induction_incoming_count", "induction_phi_instruction_ordinal",
+        "initial_value", "progress_call_instruction_ordinal",
+        "progress_increment", "progress_increment_instruction_ordinal",
+        "progress_normalization_instruction_ordinal",
+        "progress_normalization_mask",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["callee_function"], str) or
+                not isinstance(record["descriptor_identity"], str) or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM KOperation induction sidecar is not admissible")
+        callee = re.fullmatch(
+            r"__ebpfos_koperation_([0-9a-f]{64})",
+            record["callee_function"])
+        ordinals = (
+            record["induction_phi_instruction_ordinal"],
+            record["progress_call_instruction_ordinal"],
+            record["progress_increment_instruction_ordinal"],
+            record["progress_normalization_instruction_ordinal"],
+            record["bound_compare_instruction_ordinal"],
+            record["backedge_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-bounded-koperation-induction-loop:" +
+            record["function"] + f":{ordinals[0]}:{ordinals[1]}->" +
+            record["callee_function"] +
+            f":{ordinals[2]}:{ordinals[3]}:{ordinals[4]}:{ordinals[5]}:" +
+            record["descriptor_identity"] +
+            f":{record['initial_value']}+{record['progress_increment']}&" +
+            f"{record['progress_normalization_mask']}<=" +
+            f"{record['inclusive_upper_bound']}")
+        if (callee is None or
+                record["descriptor_identity"] !=
+                "sha256:" + callee.group(1) or
+                any(value <= 0 for value in ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                not ordinals[2] < ordinals[3] < ordinals[4] < ordinals[5] or
+                record["backedge_successor_index"] != 1 or
+                record["backedge_predicate"] !=
+                "unsigned-greater-than-bound-exits" or
+                record["callee_signature"] != "i64(i64)" or
+                record["induction_incoming_count"] != 2 or
+                record["initial_value"] != 0 or
+                record["progress_increment"] != 1 or
+                record["progress_normalization_mask"] != 0xffffffff or
+                not 0 <= record["inclusive_upper_bound"] < 0xffffffff or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["progress_call_argument_relation"] !=
+                "ssa-depends-on-loop-induction" or
+                record["relation_kind"] !=
+                "bounded-u32-koperation-induction-loop" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM KOperation induction sidecar is not admissible")
+        keys.append((record["function"],
+                     record["progress_call_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM KOperation induction sidecar is not admissible")
+    return records
+
+
 def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     """Validate LLVM-authenticated loop-carried pointer loads."""
     if (not isinstance(records, list) or
@@ -3649,6 +3934,7 @@ def load_pointer_provenance(
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "module",
             "exact_aligned_copies",
+            "koperation_induction_loops",
             "mutable_propagations", "pointer_links", "progress_induction",
             "pointer_traversal_loops", "quiescent_retry_chunks",
             "scalar_pointer_offsets",
@@ -3656,7 +3942,7 @@ def load_pointer_provenance(
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers", "terminal_effect_calls"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v34":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v35":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -3667,6 +3953,8 @@ def load_pointer_provenance(
     validate_exact_aligned_copies(payload["exact_aligned_copies"])
     validate_terminal_effect_calls(payload["terminal_effect_calls"])
     validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
+    validate_koperation_induction_loops(
+        payload["koperation_induction_loops"])
     validate_pointer_traversal_loops(payload["pointer_traversal_loops"])
     validate_scalar_pointer_offsets(payload["scalar_pointer_offsets"])
     call_depth_required = {
@@ -7561,6 +7849,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         pointer_provenance["sidecar_sha256"],
         pointer_provenance["llvm_sha256"])
 
+    koperation_induction_projections = project_koperation_induction_loops(
+        program, selected, body_offsets, calls,
+        pointer_provenance["koperation_induction_loops"],
+        provider_semantics, pointer_provenance["sidecar_sha256"],
+        pointer_provenance["llvm_sha256"])
+
     pointer_projection_accesses = []
 
     pointer_copy_scalarizations = []
@@ -8088,6 +8382,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_pointer_load_relocations": pointer_loads,
         "verifier_pointer_traversal_projections":
             pointer_traversal_projections,
+        "verifier_koperation_induction_projections":
+            koperation_induction_projections,
         "verifier_pointer_projection_accesses":
             pointer_projection_accesses,
         "compiler_call_relocations": calls,

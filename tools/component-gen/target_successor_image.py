@@ -539,6 +539,102 @@ POINTER_TRAVERSAL_LOOP_REQUIRED = {
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
 
 
+KOPERATION_INDUCTION_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_predicate",
+    "backedge_successor_index", "bound_compare_instruction_ordinal",
+    "callee_function", "callee_signature", "descriptor_identity",
+    "fail_closed_on_ambiguity", "function", "identity",
+    "inclusive_upper_bound", "induction_incoming_count",
+    "induction_phi_instruction_ordinal", "initial_value", "loop_metadata",
+    "progress_call_argument_relation", "progress_call_instruction_ordinal",
+    "progress_increment", "progress_increment_instruction_ordinal",
+    "progress_normalization_instruction_ordinal",
+    "progress_normalization_mask", "relation_kind", "transform",
+}
+MAX_KOPERATION_INDUCTION_LOOPS = 8192
+
+
+def validate_koperation_induction_loops(
+        records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_KOPERATION_INDUCTION_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != KOPERATION_INDUCTION_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM KOperation induction sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "bound_compare_instruction_ordinal", "inclusive_upper_bound",
+        "induction_incoming_count", "induction_phi_instruction_ordinal",
+        "initial_value", "progress_call_instruction_ordinal",
+        "progress_increment", "progress_increment_instruction_ordinal",
+        "progress_normalization_instruction_ordinal",
+        "progress_normalization_mask",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["callee_function"], str) or
+                not isinstance(record["descriptor_identity"], str) or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM KOperation induction sidecar is not admissible")
+        callee = re.fullmatch(
+            r"__ebpfos_koperation_([0-9a-f]{64})",
+            record["callee_function"])
+        ordinals = (
+            record["induction_phi_instruction_ordinal"],
+            record["progress_call_instruction_ordinal"],
+            record["progress_increment_instruction_ordinal"],
+            record["progress_normalization_instruction_ordinal"],
+            record["bound_compare_instruction_ordinal"],
+            record["backedge_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-bounded-koperation-induction-loop:" +
+            record["function"] + f":{ordinals[0]}:{ordinals[1]}->" +
+            record["callee_function"] +
+            f":{ordinals[2]}:{ordinals[3]}:{ordinals[4]}:{ordinals[5]}:" +
+            record["descriptor_identity"] +
+            f":{record['initial_value']}+{record['progress_increment']}&" +
+            f"{record['progress_normalization_mask']}<=" +
+            f"{record['inclusive_upper_bound']}")
+        if (callee is None or
+                record["descriptor_identity"] !=
+                "sha256:" + callee.group(1) or
+                any(value <= 0 for value in ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                not ordinals[2] < ordinals[3] < ordinals[4] < ordinals[5] or
+                record["backedge_successor_index"] != 1 or
+                record["backedge_predicate"] !=
+                "unsigned-greater-than-bound-exits" or
+                record["callee_signature"] != "i64(i64)" or
+                record["induction_incoming_count"] != 2 or
+                record["initial_value"] != 0 or
+                record["progress_increment"] != 1 or
+                record["progress_normalization_mask"] != 0xffffffff or
+                not 0 <= record["inclusive_upper_bound"] < 0xffffffff or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["progress_call_argument_relation"] !=
+                "ssa-depends-on-loop-induction" or
+                record["relation_kind"] !=
+                "bounded-u32-koperation-induction-loop" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM KOperation induction sidecar is not admissible")
+        keys.append((record["function"],
+                     record["progress_call_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM KOperation induction sidecar is not admissible")
+    return records
+
+
 def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     if (not isinstance(records, list) or
             len(records) > MAX_POINTER_TRAVERSAL_LOOPS or
@@ -1836,6 +1932,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "terminal_effect_calls")
             quiescent_retry_chunks = provenance_payload.get(
                 "quiescent_retry_chunks")
+            koperation_induction_loops = provenance_payload.get(
+                "koperation_induction_loops")
             pointer_traversal_loops = provenance_payload.get(
                 "pointer_traversal_loops")
             scalar_pointer_offsets = provenance_payload.get(
@@ -1856,6 +1954,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             validate_exact_aligned_copies(exact_aligned_copies)
             validate_terminal_effect_calls(terminal_effect_calls)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
+            validate_koperation_induction_loops(koperation_induction_loops)
             validate_pointer_traversal_loops(pointer_traversal_loops)
             validate_scalar_pointer_offsets(scalar_pointer_offsets)
             progress_required = {
@@ -1981,6 +2080,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "bounded_scalar_address_offsets",
                     "call_depth_reductions", "module",
                     "exact_aligned_copies",
+                    "koperation_induction_loops",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "pointer_traversal_loops",
                     "scalar_pointer_offsets",
@@ -1989,7 +2089,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "stack_local_initializers", "terminal_effect_calls",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v34" or
+                    "ebpfos-llvm-pointer-provenance-v35" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

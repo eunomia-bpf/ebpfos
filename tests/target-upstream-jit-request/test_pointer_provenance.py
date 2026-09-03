@@ -164,6 +164,41 @@ def scalar_pointer_offset_fixture(function: str = "offset_pointer") -> dict:
   }
 
 
+def koperation_induction_fixture(
+    function: str = "walk_online_cpus") -> dict:
+  digest = "ab" * 32
+  descriptor = "sha256:" + digest
+  callee = "__ebpfos_koperation_" + digest
+  return {
+      "backedge_instruction_ordinal": 13,
+      "backedge_predicate": "unsigned-greater-than-bound-exits",
+      "backedge_successor_index": 1,
+      "bound_compare_instruction_ordinal": 12,
+      "callee_function": callee,
+      "callee_signature": "i64(i64)",
+      "descriptor_identity": descriptor,
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "identity": (
+          f"llvm-bounded-koperation-induction-loop:{function}:2:7->"
+          f"{callee}:10:11:12:13:{descriptor}:0+1&4294967295<=3"),
+      "inclusive_upper_bound": 3,
+      "induction_incoming_count": 2,
+      "induction_phi_instruction_ordinal": 2,
+      "initial_value": 0,
+      "loop_metadata": "llvm.loop.mustprogress",
+      "progress_call_argument_relation":
+          "ssa-depends-on-loop-induction",
+      "progress_call_instruction_ordinal": 7,
+      "progress_increment": 1,
+      "progress_increment_instruction_ordinal": 10,
+      "progress_normalization_instruction_ordinal": 11,
+      "progress_normalization_mask": 0xffffffff,
+      "relation_kind": "bounded-u32-koperation-induction-loop",
+      "transform": "authentication-only-no-ir-rewrite",
+  }
+
+
 class PointerProvenanceTest(unittest.TestCase):
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
     self.assertEqual(request.FORMAT_VERSION, 4)
@@ -1045,6 +1080,112 @@ long __wrap_syscall(long number, ...)
         bytes(initialized_bridge_program[8:16]),
         struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0))
 
+  def test_koperation_induction_projection_is_source_and_semantics_bound(
+      self) -> None:
+    relation = koperation_induction_fixture()
+    self.assertEqual(
+        request.validate_koperation_induction_loops([relation]), [relation])
+    self.assertEqual(
+        successor_image.validate_koperation_induction_loops([relation]),
+        [relation])
+    malformed = dict(relation, progress_normalization_mask=0xffff)
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_koperation_induction_loops([malformed])
+    latch_first = dict(
+        relation,
+        identity=(
+            "llvm-bounded-koperation-induction-loop:walk_online_cpus:"
+            f"14:18->{relation['callee_function']}:2:3:4:5:"
+            f"{relation['descriptor_identity']}:0+1&4294967295<=3"),
+        induction_phi_instruction_ordinal=14,
+        progress_call_instruction_ordinal=18,
+        progress_increment_instruction_ordinal=2,
+        progress_normalization_instruction_ordinal=3,
+        bound_compare_instruction_ordinal=4,
+        backedge_instruction_ordinal=5)
+    self.assertEqual(
+        request.validate_koperation_induction_loops([latch_first]),
+        [latch_first])
+    self.assertEqual(
+        successor_image.validate_koperation_induction_loops([latch_first]),
+        [latch_first])
+
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    program = bytearray(b"".join((
+        instruction(request.BPF_MOV64_IMM, 8, immediate=4),
+        instruction(request.BPF_MOV64_IMM, 6),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=-1),
+        instruction(0x6f, 1, 6),
+        instruction(request.BPF_AND64_IMM, 1, immediate=15),
+        instruction(request.BPF_MOV64_IMM, 0),
+        instruction(request.BPF_MOV64_REG, 6, 0),
+        instruction(request.BPF_MOV64_REG, 1, 6),
+        instruction(request.BPF_LSH64_IMM, 1, immediate=32),
+        instruction(request.BPF_RSH64_IMM, 1, immediate=32),
+        instruction(request.BPF_JGT_IMM, 1, offset=5, immediate=3),
+        instruction(request.BPF_MOV64_REG, 0, 0),
+        instruction(request.BPF_ADD64_IMM, 6, immediate=1),
+        instruction(request.BPF_LSH64_IMM, 6, immediate=32),
+        instruction(request.BPF_RSH64_IMM, 6, immediate=32),
+        instruction(request.BPF_JGT_REG, 8, 6, offset=-14),
+        instruction(request.BPF_EXIT),
+    )))
+    owner_id = "sha256:" + "12" * 32
+    descriptor = relation["descriptor_identity"]
+    provider_id = "sha256:" + "34" * 32
+    portal_id = "sha256:" + "56" * 32
+    semantics = {
+        "abi": "direct",
+        "constraints": "=r,r,~{dirflag},~{fpsr},~{flags}",
+        "descriptor_identity": descriptor,
+        "qualifiers": "",
+        "signature": "i64(i64)",
+        "symbol": relation["callee_function"],
+        "template": "tzcnt $1,$0",
+        "template_sha256": request.source_component.sha256_bytes(
+            b"tzcnt $1,$0"),
+    }
+    binding = {
+        "descriptor_identities": [descriptor],
+        "instruction": 5,
+        "portal_identity": portal_id,
+        "provider_id": provider_id,
+        "publication_requires_hash_bound_native_emit": True,
+        "verifier_result_classification": "scalar-address-offset",
+    }
+    projections = request.project_koperation_induction_loops(
+        program,
+        [{"id": owner_id, "aliases": [relation["function"]],
+          "bytes": len(program)}],
+        {owner_id: 0}, [binding], [relation], {provider_id: semantics},
+        "sha256:" + "78" * 32, "sha256:" + "9a" * 32)
+    self.assertEqual(len(projections), 1)
+    self.assertEqual(projections[0]["backedge_instruction"], 15)
+    self.assertEqual(projections[0]["compiler_call_instruction"], 5)
+    self.assertEqual(
+        bytes(program[15 * 8:16 * 8]),
+        instruction(request.BPF_MOV64_REG, 6, 6))
+    self.assertTrue(projections[0][
+        "publication_requires_exact_native_control_flow_restoration"])
+
+    unbound_program = bytearray(program)
+    unbound_program[15 * 8:16 * 8] = instruction(
+        request.BPF_JGT_REG, 8, 6, offset=-14)
+    wrong_semantics = dict(semantics, template="bsf $1,$0")
+    self.assertEqual(
+        request.project_koperation_induction_loops(
+            unbound_program,
+            [{"id": owner_id, "aliases": [relation["function"]],
+              "bytes": len(unbound_program)}],
+            {owner_id: 0}, [binding], [relation],
+            {provider_id: wrong_semantics},
+            "sha256:" + "78" * 32, "sha256:" + "9a" * 32), [])
+
   def test_loaded_scalar_pointer_offset_projection_is_llvm_bound(self) -> None:
     relation = scalar_pointer_offset_fixture()
     self.assertEqual(
@@ -1712,6 +1853,7 @@ long __wrap_syscall(long number, ...)
     relation = quiescent_fixture("f")
     provenance = {
         "bounded_scalar_address_offsets": [],
+        "koperation_induction_loops": [],
         "llvm_sha256": "sha256:" + "56" * 32,
         "pointer_traversal_loops": [],
         "quiescent_retry_chunks": [relation],
@@ -2638,6 +2780,7 @@ declare void @__ebpfos_component_llvm_memcpy_p0_p0_i64(ptr, ptr, i64, i1)
 declare void @bad_component_memcpy(ptr, ptr, i32, i1)
 declare void @bounded_intervening_effect()
 declare void @__ebpfos_koperation_a91ebb3a4a6283bb102dc9149110052335d5fb24cf2033a0995b949851c865bb()
+declare i64 @__ebpfos_koperation_abababababababababababababababababababababababababababababababab(i64)
 
 define ptr @exact_loaded_scalar_pointer_offset(i64 %index) {
 entry:
@@ -2666,6 +2809,24 @@ loop:
 
 exit:
   ret ptr %next
+}
+
+define i64 @exact_koperation_induction(i64 %mask) {
+entry:
+  br label %loop
+
+loop:
+  %induction = phi i64 [ 0, %entry ], [ %normalized, %loop ]
+  %remaining = shl i64 -1, %induction
+  %bounded = and i64 %remaining, %mask
+  %progress = call i64 @__ebpfos_koperation_abababababababababababababababababababababababababababababababab(i64 %bounded)
+  %incremented = add i64 %progress, 1
+  %normalized = and i64 %incremented, 4294967295
+  %exhausted = icmp ugt i64 %normalized, 3
+  br i1 %exhausted, label %exit, label %loop, !llvm.loop !999997
+
+exit:
+  ret i64 0
 }
 
 define ptr @reject_out_of_bounds_field_pointer_traversal(
@@ -3054,7 +3215,7 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v34")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v35")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
@@ -3063,6 +3224,23 @@ entry:
           request.validate_pointer_traversal_loops(
               payload["pointer_traversal_loops"]),
           payload["pointer_traversal_loops"])
+      self.assertEqual(
+          request.validate_koperation_induction_loops(
+              payload["koperation_induction_loops"]),
+          payload["koperation_induction_loops"])
+      koperation_inductions = [
+          relation for relation in payload["koperation_induction_loops"]
+          if relation["function"] == "exact_koperation_induction"]
+      self.assertEqual(len(koperation_inductions), 1)
+      self.assertEqual(
+          (koperation_inductions[0]["initial_value"],
+           koperation_inductions[0]["progress_increment"],
+           koperation_inductions[0]["progress_normalization_mask"],
+           koperation_inductions[0]["inclusive_upper_bound"]),
+          (0, 1, 0xffffffff, 3))
+      self.assertEqual(
+          koperation_inductions[0]["descriptor_identity"],
+          "sha256:" + "ab" * 32)
       bounded_traversals = [
           relation for relation in payload["pointer_traversal_loops"]
           if relation["function"] ==

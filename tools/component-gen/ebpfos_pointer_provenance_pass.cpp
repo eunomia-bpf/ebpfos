@@ -350,6 +350,22 @@ struct PointerTraversalLoop {
   uint64_t progress_object_span_bytes = 0;
 };
 
+struct KOperationInductionLoop {
+  LLVMValueRef function = nullptr;
+  LLVMValueRef induction = nullptr;
+  LLVMValueRef progress_call = nullptr;
+  LLVMValueRef progress_increment = nullptr;
+  LLVMValueRef progress_normalization = nullptr;
+  LLVMValueRef bound_compare = nullptr;
+  LLVMValueRef backedge = nullptr;
+  std::string descriptor_identity;
+  unsigned backedge_successor_index = 0;
+  uint64_t initial_value = 0;
+  uint64_t progress_increment_value = 0;
+  uint64_t progress_normalization_mask = 0;
+  uint64_t inclusive_upper_bound = 0;
+};
+
 struct ScalarPointerOffset {
   LLVMValueRef function = nullptr;
   LLVMValueRef load = nullptr;
@@ -1922,6 +1938,212 @@ std::vector<PointerTraversalLoop> discover_pointer_traversal_loops(
         if (loops[index - 1].function == loops[index].function &&
             loops[index - 1].backedge == loops[index].backedge)
             fail("LLVM pointer traversal loop identity is ambiguous");
+    return loops;
+}
+
+bool instruction_value_depends_on(LLVMValueRef value, LLVMValueRef target,
+                                  std::vector<LLVMValueRef> &seen,
+                                  unsigned depth = 0) {
+    static constexpr unsigned maximum_dependency_depth = 16;
+    if (value == target)
+        return true;
+    if (!value || depth >= maximum_dependency_depth ||
+        std::find(seen.begin(), seen.end(), value) != seen.end())
+        return false;
+    seen.push_back(value);
+    if (!LLVMIsABinaryOperator(value) && !LLVMIsAPHINode(value) &&
+        !LLVMIsASelectInst(value))
+        return false;
+    const unsigned operands = LLVMGetNumOperands(value);
+    for (unsigned index = 0; index < operands; ++index)
+        if (instruction_value_depends_on(LLVMGetOperand(value, index), target,
+                                         seen, depth + 1))
+            return true;
+    return false;
+}
+
+std::vector<KOperationInductionLoop> discover_koperation_induction_loops(
+    LLVMModuleRef module) {
+    static constexpr unsigned llvm_add_opcode = 8;
+    static constexpr unsigned llvm_and_opcode = 23;
+    static constexpr unsigned llvm_integer_type_kind = 8;
+    static constexpr unsigned llvm_function_type_kind = 9;
+    static constexpr unsigned llvm_int_ugt_predicate = 34;
+    static constexpr uint64_t u32_normalization_mask = 0xffffffffULL;
+    std::vector<KOperationInductionLoop> loops;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        for (LLVMBasicBlockRef header = LLVMGetFirstBasicBlock(function); header;
+             header = LLVMGetNextBasicBlock(header)) {
+            std::vector<KOperationInductionLoop> candidates;
+            for (LLVMValueRef induction = LLVMGetFirstInstruction(header);
+                 induction && LLVMIsAPHINode(induction);
+                 induction = LLVMGetNextInstruction(induction)) {
+                if (LLVMGetTypeKind(LLVMTypeOf(induction)) !=
+                        llvm_integer_type_kind ||
+                    LLVMGetIntTypeWidth(LLVMTypeOf(induction)) != 64 ||
+                    LLVMCountIncoming(induction) != 2)
+                    continue;
+                for (unsigned progress_index = 0; progress_index < 2;
+                     ++progress_index) {
+                    const unsigned initial_index = 1 - progress_index;
+                    LLVMValueRef initial =
+                        LLVMGetIncomingValue(induction, initial_index);
+                    LLVMValueRef normalization =
+                        LLVMGetIncomingValue(induction, progress_index);
+                    LLVMBasicBlockRef initial_block =
+                        LLVMGetIncomingBlock(induction, initial_index);
+                    LLVMBasicBlockRef latch =
+                        LLVMGetIncomingBlock(induction, progress_index);
+                    if (!LLVMIsAConstantInt(initial) ||
+                        LLVMConstIntGetZExtValue(initial) != 0 ||
+                        initial_block == latch ||
+                        !LLVMIsABinaryOperator(normalization) ||
+                        LLVMGetInstructionOpcode(normalization) !=
+                            llvm_and_opcode ||
+                        LLVMGetInstructionParent(normalization) != latch ||
+                        LLVMGetNumOperands(normalization) != 2)
+                        continue;
+                    LLVMValueRef increment = nullptr;
+                    LLVMValueRef mask = nullptr;
+                    for (unsigned operand = 0; operand < 2; ++operand) {
+                        LLVMValueRef value =
+                            LLVMGetOperand(normalization, operand);
+                        if (LLVMIsAConstantInt(value) &&
+                            LLVMConstIntGetZExtValue(value) ==
+                                u32_normalization_mask)
+                            mask = value;
+                        else
+                            increment = value;
+                    }
+                    if (!mask || !increment ||
+                        !LLVMIsABinaryOperator(increment) ||
+                        LLVMGetInstructionOpcode(increment) !=
+                            llvm_add_opcode ||
+                        LLVMGetNumOperands(increment) != 2)
+                        continue;
+                    LLVMValueRef progress_call = nullptr;
+                    LLVMValueRef increment_constant = nullptr;
+                    for (unsigned operand = 0; operand < 2; ++operand) {
+                        LLVMValueRef value = LLVMGetOperand(increment, operand);
+                        if (LLVMIsAConstantInt(value) &&
+                            LLVMConstIntGetZExtValue(value) == 1)
+                            increment_constant = value;
+                        else
+                            progress_call = value;
+                    }
+                    if (!increment_constant || !progress_call ||
+                        !LLVMIsACallInst(progress_call) ||
+                        LLVMGetNumArgOperands(progress_call) != 1 ||
+                        LLVMGetTypeKind(LLVMTypeOf(progress_call)) !=
+                            llvm_integer_type_kind ||
+                        LLVMGetIntTypeWidth(LLVMTypeOf(progress_call)) != 64)
+                        continue;
+                    LLVMValueRef callee = LLVMGetCalledValue(progress_call);
+                    LLVMTypeRef callee_type =
+                        callee ? LLVMGlobalGetValueType(callee) : nullptr;
+                    LLVMTypeRef parameter_types[1] = {nullptr};
+                    if (!callee || !LLVMIsAFunction(callee) ||
+                        LLVMGetFirstBasicBlock(callee) || !callee_type ||
+                        LLVMGetTypeKind(callee_type) !=
+                            llvm_function_type_kind ||
+                        LLVMIsFunctionVarArg(callee_type) ||
+                        LLVMCountParamTypes(callee_type) != 1 ||
+                        LLVMGetTypeKind(LLVMGetReturnType(callee_type)) !=
+                            llvm_integer_type_kind ||
+                        LLVMGetIntTypeWidth(LLVMGetReturnType(callee_type)) !=
+                            64)
+                        continue;
+                    LLVMGetParamTypes(callee_type, parameter_types);
+                    if (!parameter_types[0] ||
+                        LLVMGetTypeKind(parameter_types[0]) !=
+                            llvm_integer_type_kind ||
+                        LLVMGetIntTypeWidth(parameter_types[0]) != 64)
+                        continue;
+                    const std::string descriptor_identity =
+                        generated_koperation_descriptor_identity(callee);
+                    std::vector<LLVMValueRef> dependency_seen;
+                    if (descriptor_identity.empty() ||
+                        !instruction_value_depends_on(
+                            LLVMGetArgOperand(progress_call, 0), induction,
+                            dependency_seen))
+                        continue;
+                    LLVMValueRef bound_compare = nullptr;
+                    uint64_t inclusive_upper_bound = 0;
+                    unsigned bound_compare_count = 0;
+                    for (LLVMUseRef use = LLVMGetFirstUse(normalization); use;
+                         use = LLVMGetNextUse(use)) {
+                        LLVMValueRef user = LLVMGetUser(use);
+                        if (!LLVMIsAICmpInst(user) ||
+                            LLVMGetICmpPredicate(user) !=
+                                llvm_int_ugt_predicate ||
+                            LLVMGetOperand(user, 0) != normalization ||
+                            !LLVMIsAConstantInt(LLVMGetOperand(user, 1)))
+                            continue;
+                        bound_compare = user;
+                        inclusive_upper_bound = LLVMConstIntGetZExtValue(
+                            LLVMGetOperand(user, 1));
+                        ++bound_compare_count;
+                    }
+                    if (bound_compare_count != 1 || !bound_compare ||
+                        inclusive_upper_bound >=
+                            u32_normalization_mask ||
+                        !exact_value_users(increment, {normalization}) ||
+                        !exact_value_users(
+                            normalization, {induction, bound_compare}))
+                        continue;
+                    LLVMValueRef backedge = nullptr;
+                    unsigned backedge_count = 0;
+                    for (LLVMUseRef use = LLVMGetFirstUse(bound_compare); use;
+                         use = LLVMGetNextUse(use)) {
+                        LLVMValueRef user = LLVMGetUser(use);
+                        if (LLVMIsABranchInst(user) &&
+                            LLVMGetNumSuccessors(user) == 2 &&
+                            LLVMGetOperand(user, 0) == bound_compare) {
+                            backedge = user;
+                            ++backedge_count;
+                        }
+                    }
+                    if (backedge_count != 1 || !backedge ||
+                        LLVMGetInstructionParent(backedge) != latch ||
+                        !exact_value_users(bound_compare, {backedge}) ||
+                        !has_mustprogress_loop_metadata(module, backedge))
+                        continue;
+                    unsigned header_edges = 0;
+                    unsigned backedge_successor_index = 0;
+                    for (unsigned successor = 0; successor < 2; ++successor) {
+                        if (LLVMGetSuccessor(backedge, successor) != header)
+                            continue;
+                        backedge_successor_index = successor;
+                        ++header_edges;
+                    }
+                    if (header_edges != 1 || backedge_successor_index != 1)
+                        continue;
+                    candidates.push_back({
+                        function, induction, progress_call, increment,
+                        normalization, bound_compare, backedge,
+                        descriptor_identity, backedge_successor_index, 0, 1,
+                        u32_normalization_mask, inclusive_upper_bound});
+                }
+            }
+            if (candidates.size() == 1)
+                loops.push_back(candidates.front());
+        }
+    }
+    std::sort(loops.begin(), loops.end(),
+              [](const KOperationInductionLoop &left,
+                 const KOperationInductionLoop &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  return instruction_ordinal(left.function,
+                                             left.progress_call) <
+                         instruction_ordinal(right.function,
+                                             right.progress_call);
+              });
+    for (size_t index = 1; index < loops.size(); ++index)
+        if (loops[index - 1].function == loops[index].function &&
+            loops[index - 1].progress_call == loops[index].progress_call)
+            fail("LLVM KOperation induction loop identity is ambiguous");
     return loops;
 }
 
@@ -5696,6 +5918,8 @@ guard_arena_offset(context, builder, relation.null_compare,
 
   const std::vector<PointerTraversalLoop> pointer_traversal_loops =
       discover_pointer_traversal_loops(module);
+  const std::vector<KOperationInductionLoop> koperation_induction_loops =
+      discover_koperation_induction_loops(module);
   const std::vector<ScalarPointerOffset> scalar_pointer_offsets =
       discover_scalar_pointer_offsets(module);
 
@@ -5738,7 +5962,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v34\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v35\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -6380,6 +6604,84 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"llvm-loop-carried-ssa-quiescent-exit\"\n"
             << "    }"
             << (index + 1 == quiescent_retry_chunks.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"koperation_induction_loops\": [\n";
+  for (size_t index = 0; index < koperation_induction_loops.size(); ++index) {
+    const KOperationInductionLoop &relation =
+        koperation_induction_loops[index];
+    const unsigned induction_ordinal = instruction_ordinal(
+        relation.function, relation.induction);
+    const unsigned call_ordinal = instruction_ordinal(
+        relation.function, relation.progress_call);
+    const unsigned increment_ordinal = instruction_ordinal(
+        relation.function, relation.progress_increment);
+    const unsigned normalization_ordinal = instruction_ordinal(
+        relation.function, relation.progress_normalization);
+    const unsigned compare_ordinal = instruction_ordinal(
+        relation.function, relation.bound_compare);
+    const unsigned backedge_ordinal = instruction_ordinal(
+        relation.function, relation.backedge);
+    const std::string callee = name(LLVMGetCalledValue(
+        relation.progress_call));
+    const std::string identity =
+        "llvm-bounded-koperation-induction-loop:" +
+        name(relation.function) + ":" + std::to_string(induction_ordinal) +
+        ":" + std::to_string(call_ordinal) + "->" + callee + ":" +
+        std::to_string(increment_ordinal) + ":" +
+        std::to_string(normalization_ordinal) + ":" +
+        std::to_string(compare_ordinal) + ":" +
+        std::to_string(backedge_ordinal) + ":" +
+        relation.descriptor_identity + ":" +
+        std::to_string(relation.initial_value) + "+" +
+        std::to_string(relation.progress_increment_value) + "&" +
+        std::to_string(relation.progress_normalization_mask) + "<=" +
+        std::to_string(relation.inclusive_upper_bound);
+    sidecar << "    {\n"
+            << "      \"backedge_instruction_ordinal\": "
+            << backedge_ordinal << ",\n"
+            << "      \"backedge_predicate\": "
+               "\"unsigned-greater-than-bound-exits\",\n"
+            << "      \"backedge_successor_index\": "
+            << relation.backedge_successor_index << ",\n"
+            << "      \"bound_compare_instruction_ordinal\": "
+            << compare_ordinal << ",\n"
+            << "      \"callee_function\": \"" << escape(callee)
+            << "\",\n"
+            << "      \"callee_signature\": \"i64(i64)\",\n"
+            << "      \"descriptor_identity\": \""
+            << escape(relation.descriptor_identity) << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"inclusive_upper_bound\": "
+            << relation.inclusive_upper_bound << ",\n"
+            << "      \"induction_incoming_count\": 2,\n"
+            << "      \"induction_phi_instruction_ordinal\": "
+            << induction_ordinal << ",\n"
+            << "      \"initial_value\": " << relation.initial_value
+            << ",\n"
+            << "      \"loop_metadata\": \"llvm.loop.mustprogress\",\n"
+            << "      \"progress_call_argument_relation\": "
+               "\"ssa-depends-on-loop-induction\",\n"
+            << "      \"progress_call_instruction_ordinal\": "
+            << call_ordinal << ",\n"
+            << "      \"progress_increment\": "
+            << relation.progress_increment_value << ",\n"
+            << "      \"progress_increment_instruction_ordinal\": "
+            << increment_ordinal << ",\n"
+            << "      \"progress_normalization_instruction_ordinal\": "
+            << normalization_ordinal << ",\n"
+            << "      \"progress_normalization_mask\": "
+            << relation.progress_normalization_mask << ",\n"
+            << "      \"relation_kind\": "
+               "\"bounded-u32-koperation-induction-loop\",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\"\n"
+            << "    }"
+            << (index + 1 == koperation_induction_loops.size() ? "\n"
+                                                               : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"pointer_traversal_loops\": [\n";
