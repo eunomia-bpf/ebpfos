@@ -1,0 +1,148 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+KERNEL_OUT=${1:?compiler kernel output required}
+COMPILER=${2:?upstream JIT compiler required}
+REQUEST_DIR=${3:?upstream JIT request directory required}
+RESULT_DIR=${4:?result directory required}
+BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
+BZIMAGE="$KERNEL_OUT/arch/x86/boot/bzImage"
+VMLINUX="$KERNEL_OUT/vmlinux"
+REQUEST="$REQUEST_DIR/upstream-jit-request.bin"
+REQUEST_MANIFEST="$REQUEST_DIR/upstream-jit-request.manifest.json"
+STAGE=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-upstream-jit-kvm.XXXXXX")
+trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
+
+test -c /dev/kvm
+test -s "$VMLINUX"
+test -s "$BZIMAGE"
+test -x "$COMPILER"
+test -s "$REQUEST"
+test -s "$REQUEST_MANIFEST"
+test -x "$BUSYBOX"
+test ! -e "$RESULT_DIR"
+for required in \
+	CONFIG_SMP=y CONFIG_NR_CPUS=4 CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y \
+	CONFIG_BPF_JIT_ALWAYS_ON=y CONFIG_DEBUG_INFO_BTF=y \
+	CONFIG_BLK_DEV_INITRD=y CONFIG_BINFMT_ELF=y CONFIG_BINFMT_SCRIPT=y \
+	CONFIG_SERIAL_8250_CONSOLE=y; do
+	grep -qx "$required" "$KERNEL_OUT/.config" || {
+		echo "upstream JIT compiler kernel lost $required" >&2
+		exit 2
+	}
+done
+if grep -qx 'CONFIG_EBPFOS=y' "$KERNEL_OUT/.config"; then
+	echo "upstream JIT compiler kernel includes donor control-plane policy" >&2
+	exit 2
+fi
+
+mkdir -p "$STAGE/root/bin" "$STAGE/root/opt/ebpfos" \
+	"$STAGE/root/tmp" "$RESULT_DIR"
+cp "$BUSYBOX" "$STAGE/root/bin/busybox"
+cp "$COMPILER" "$STAGE/root/bin/ebpfos-upstream-jit-compiler"
+cp "$REQUEST" "$STAGE/root/opt/ebpfos/upstream-jit-request.bin"
+cat >"$STAGE/root/init" <<'EOF'
+#!/bin/busybox sh
+ulimit -l unlimited >/dev/null 2>&1 || true
+artifact=/tmp/upstream-jit-artifact.bin
+if /bin/ebpfos-upstream-jit-compiler \
+	/opt/ebpfos/upstream-jit-request.bin "$artifact"; then
+	set -- $(/bin/busybox sha256sum "$artifact")
+	bytes=$(/bin/busybox wc -c <"$artifact")
+	echo "EBPFOS_UPSTREAM_JIT_ARTIFACT_BEGIN bytes=$bytes sha256=$1"
+	/bin/busybox base64 "$artifact"
+	echo EBPFOS_UPSTREAM_JIT_ARTIFACT_END
+	echo EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_PASS
+else
+	code=$?
+	echo "EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_FAIL exit=$code"
+fi
+/bin/busybox sync
+/bin/busybox reboot -f
+while :; do :; done
+EOF
+chmod 0755 "$STAGE/root/init" "$STAGE/root/bin/busybox" \
+	"$STAGE/root/bin/ebpfos-upstream-jit-compiler"
+find "$STAGE/root" -exec touch -h -d '@0' {} +
+(cd "$STAGE/root" && find . -print0 | LC_ALL=C sort -z | \
+	cpio --null -o --format=newc --quiet --owner=0:0 --reproducible \
+	>"$STAGE/initramfs.cpio")
+
+parent_sha=$(git -C "$ROOT" rev-parse HEAD)
+kernel_sha=$(git -C "$ROOT/kernel" rev-parse HEAD)
+parent_dirty=false
+kernel_dirty=false
+test -z "$(git -C "$ROOT" status --porcelain --untracked-files=all)" || \
+	parent_dirty=true
+test -z "$(git -C "$ROOT/kernel" status --porcelain --untracked-files=all)" || \
+	kernel_dirty=true
+config_sha=$(sha256sum "$KERNEL_OUT/.config" | awk '{print $1}')
+vmlinux_sha=$(sha256sum "$VMLINUX" | awk '{print $1}')
+bzimage_sha=$(sha256sum "$BZIMAGE" | awk '{print $1}')
+compiler_sha=$(sha256sum "$COMPILER" | awk '{print $1}')
+request_sha=$(sha256sum "$REQUEST" | awk '{print $1}')
+manifest_sha=$(sha256sum "$REQUEST_MANIFEST" | awk '{print $1}')
+initramfs_sha=$(sha256sum "$STAGE/initramfs.cpio" | awk '{print $1}')
+cat >"$RESULT_DIR/command.txt" <<EOF
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel $BZIMAGE -initrd initramfs.cpio -append console=ttyS0\ panic=-1\ rdinit=/init -nographic -no-reboot
+EOF
+cat >"$RESULT_DIR/identity.txt" <<EOF
+parent_sha=$parent_sha
+kernel_sha=$kernel_sha
+parent_dirty=$parent_dirty
+kernel_dirty=$kernel_dirty
+config_sha256=$config_sha
+vmlinux_sha256=$vmlinux_sha
+bzimage_sha256=$bzimage_sha
+compiler_sha256=$compiler_sha
+request_sha256=$request_sha
+request_manifest_sha256=$manifest_sha
+initramfs_sha256=$initramfs_sha
+cpus=4
+acceleration=KVM
+compiler_authority=upstream-linux-verifier-x86_64-jit
+donor_assisted=true
+zero_donor=false
+EOF
+cp "$REQUEST_MANIFEST" "$RESULT_DIR/upstream-jit-request.manifest.json"
+
+set +e
+timeout 600 qemu-system-x86_64 \
+	-enable-kvm -cpu host -smp 4 -m 2048M \
+	-kernel "$BZIMAGE" -initrd "$STAGE/initramfs.cpio" \
+	-append 'console=ttyS0 panic=-1 rdinit=/init' \
+	-nographic -no-reboot \
+	>"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
+code=$?
+set -e
+
+clean_log="$STAGE/stdout.clean"
+tr -d '\r' <"$RESULT_DIR/stdout.log" >"$clean_log"
+if ! grep -Eq 'smp: Brought up 1 node, 4 CPUs|smpboot: Total of 4 processors activated' \
+	"$clean_log" ||
+	! grep -Fq 'EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_PASS' "$clean_log"; then
+	printf 'status=failed exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
+	exit 1
+fi
+metadata=$(sed -n 's/^EBPFOS_UPSTREAM_JIT_ARTIFACT_BEGIN //p' "$clean_log")
+test "$(printf '%s\n' "$metadata" | wc -l)" -eq 1
+expected_bytes=$(printf '%s\n' "$metadata" | sed -n 's/^bytes=\([0-9][0-9]*\) sha256=[0-9a-f]\{64\}$/\1/p')
+expected_sha=$(printf '%s\n' "$metadata" | sed -n 's/^bytes=[0-9][0-9]* sha256=\([0-9a-f]\{64\}\)$/\1/p')
+test -n "$expected_bytes"
+test -n "$expected_sha"
+sed -n '/^EBPFOS_UPSTREAM_JIT_ARTIFACT_BEGIN /,/^EBPFOS_UPSTREAM_JIT_ARTIFACT_END$/p' \
+	"$clean_log" | sed '1d;$d' | base64 -d \
+	>"$RESULT_DIR/upstream-jit-artifact.bin"
+actual_bytes=$(wc -c <"$RESULT_DIR/upstream-jit-artifact.bin")
+actual_sha=$(sha256sum "$RESULT_DIR/upstream-jit-artifact.bin" | awk '{print $1}')
+if [ "$actual_bytes" -ne "$expected_bytes" ] || \
+	[ "$actual_sha" != "$expected_sha" ]; then
+	printf 'status=failed exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
+	exit 1
+fi
+printf 'status=completed exit=%s artifact_bytes=%s artifact_sha256=%s\n' \
+	"$code" "$actual_bytes" "$actual_sha" >"$RESULT_DIR/status.txt"
+printf '%s\n' \
+	"EBPFOS_UPSTREAM_JIT_COMPILER_KVM_PASS cpus=4 acceleration=KVM artifact_bytes=$actual_bytes artifact_sha256=$actual_sha result=$RESULT_DIR"

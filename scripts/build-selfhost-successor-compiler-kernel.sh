@@ -8,6 +8,7 @@ OUT=${2:-"$ROOT/.build/kernel-x86_64-selfhost-compiler"}
 JOBS=${JOBS:-$(nproc)}
 BPFTOOL=${BPFTOOL:-"$ROOT/kernel/tools/bpf/bpftool/bpftool"}
 FRAGMENT="$ROOT/configs/ebpfos-target-tiny-seed-x86_64.config"
+KVM_FRAGMENT="$ROOT/configs/ebpfos-upstream-jit-compiler-kvm-x86_64.config"
 export KBUILD_BUILD_TIMESTAMP="${KBUILD_BUILD_TIMESTAMP:-1970-01-01}"
 export KBUILD_BUILD_USER="${KBUILD_BUILD_USER:-ebpfos}"
 export KBUILD_BUILD_HOST="${KBUILD_BUILD_HOST:-selfhost-compiler}"
@@ -23,6 +24,7 @@ case "$OUT" in "$ROOT/.build/"*) ;; *)
 esac
 test -f "$KERNEL/Makefile"
 test -f "$FRAGMENT"
+test -f "$KVM_FRAGMENT"
 test -x "$BPFTOOL"
 test ! -L "$OUT"
 mkdir -p "$OUT"
@@ -30,13 +32,16 @@ mkdir -p "$OUT"
 make -C "$KERNEL" O="$OUT" ARCH=x86_64 tinyconfig
 cp "$OUT/.config" "$OUT/tinyconfig.baseline"
 "$KERNEL/scripts/kconfig/merge_config.sh" -m -O "$OUT" \
-	"$OUT/.config" "$FRAGMENT"
+	"$OUT/.config" "$FRAGMENT" "$KVM_FRAGMENT"
 make -C "$KERNEL" O="$OUT" ARCH=x86_64 olddefconfig
 
 for required in \
-	CONFIG_X86_64=y CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y \
+	CONFIG_X86_64=y CONFIG_SMP=y CONFIG_NR_CPUS=4 \
+	CONFIG_KVM_GUEST=y CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y \
 	CONFIG_BPF_JIT_ALWAYS_ON=y CONFIG_DEBUG_INFO_BTF=y \
-	CONFIG_EBPFOS_RUNTIME_ROOT=y CONFIG_EBPFOS_KOPERATION=y; do
+	CONFIG_EBPFOS_RUNTIME_ROOT=y CONFIG_EBPFOS_KOPERATION=y \
+	CONFIG_BLK_DEV_INITRD=y CONFIG_BINFMT_ELF=y CONFIG_BINFMT_SCRIPT=y \
+	CONFIG_SERIAL_8250_CONSOLE=y; do
 	grep -qx "$required" "$OUT/.config" || {
 		echo "selfhost compiler config lost $required" >&2
 		exit 2
@@ -47,8 +52,9 @@ if grep -qx 'CONFIG_EBPFOS=y' "$OUT/.config"; then
 	exit 2
 fi
 
-make -C "$KERNEL" O="$OUT" ARCH=x86_64 -j"$JOBS" vmlinux
+make -C "$KERNEL" O="$OUT" ARCH=x86_64 -j"$JOBS" vmlinux bzImage
 test -s "$OUT/vmlinux"
+test -s "$OUT/arch/x86/boot/bzImage"
 "$BPFTOOL" btf dump file "$OUT/vmlinux" format raw >/dev/null
 for symbol in bpf_rdonly_cast bpf_ebpfos_kprog_terminal_effect; do
 	count=$("$BPFTOOL" btf dump file "$OUT/vmlinux" format raw | awk \
@@ -60,4 +66,4 @@ for symbol in bpf_rdonly_cast bpf_ebpfos_kprog_terminal_effect; do
 	fi
 done
 printf '%s\n' \
-	"EBPFOS_SELFHOST_COMPILER_KERNEL_PASS config=$(sha256sum "$OUT/.config" | awk '{print $1}') vmlinux=$(sha256sum "$OUT/vmlinux" | awk '{print $1}') verifier=upstream-linux jit=upstream-linux-x86_64 btf=present donor_control_plane=absent"
+	"EBPFOS_SELFHOST_COMPILER_KERNEL_PASS config=$(sha256sum "$OUT/.config" | awk '{print $1}') vmlinux=$(sha256sum "$OUT/vmlinux" | awk '{print $1}') bzImage=$(sha256sum "$OUT/arch/x86/boot/bzImage" | awk '{print $1}') cpus=4 verifier=upstream-linux jit=upstream-linux-x86_64 btf=present donor_control_plane=absent"
