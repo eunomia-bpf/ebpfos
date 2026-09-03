@@ -539,6 +539,90 @@ POINTER_TRAVERSAL_LOOP_REQUIRED = {
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
 
 
+CONSTANT_COUNTDOWN_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_predicate",
+    "backedge_successor_index", "body_call_argument",
+    "body_call_argument_bits", "body_call_function",
+    "body_call_instruction_ordinal", "body_call_signature",
+    "countdown_decrement", "countdown_decrement_instruction_ordinal",
+    "countdown_incoming_count", "countdown_phi_instruction_ordinal",
+    "exit_compare_instruction_ordinal", "fail_closed_on_ambiguity",
+    "function", "identity", "initial_value", "loop_instruction_count",
+    "loop_metadata", "relation_kind", "transform",
+}
+MAX_CONSTANT_COUNTDOWN_LOOPS = 8192
+
+
+def validate_constant_countdown_loops(
+        records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_CONSTANT_COUNTDOWN_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != CONSTANT_COUNTDOWN_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM constant countdown sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "body_call_argument", "body_call_argument_bits",
+        "body_call_instruction_ordinal", "countdown_decrement",
+        "countdown_decrement_instruction_ordinal",
+        "countdown_incoming_count", "countdown_phi_instruction_ordinal",
+        "exit_compare_instruction_ordinal", "initial_value",
+        "loop_instruction_count",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["body_call_function"], str) or
+                not record["body_call_function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM constant countdown sidecar is not admissible")
+        ordinals = (
+            record["countdown_phi_instruction_ordinal"],
+            record["countdown_decrement_instruction_ordinal"],
+            record["body_call_instruction_ordinal"],
+            record["exit_compare_instruction_ordinal"],
+            record["backedge_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-constant-countdown-call-loop:" + record["function"] +
+            f":{ordinals[0]}:{record['initial_value']}-" +
+            f"{record['countdown_decrement']}:{ordinals[1]}:" +
+            f"{ordinals[2]}->{record['body_call_function']}(" +
+            f"{record['body_call_argument']}):{ordinals[3]}:{ordinals[4]}")
+        if (any(value <= 0 for value in ordinals) or
+                not ordinals[0] < ordinals[1] < ordinals[2] < \
+                ordinals[3] < ordinals[4] or
+                record["backedge_successor_index"] != 1 or
+                record["backedge_predicate"] !=
+                "decrement-equals-zero-exits" or
+                not 0 <= record["body_call_argument"] <= 0xffffffffffffffff or
+                record["body_call_argument_bits"] != 64 or
+                record["body_call_signature"] != "void(i64)" or
+                record["countdown_decrement"] != 1 or
+                record["countdown_incoming_count"] != 2 or
+                not 1 <= record["initial_value"] <= 4096 or
+                record["loop_instruction_count"] != 5 or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["relation_kind"] !=
+                "finite-constant-countdown-call-loop" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM constant countdown sidecar is not admissible")
+        keys.append((record["function"],
+                     record["backedge_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM constant countdown sidecar is not admissible")
+    return records
+
+
 KOPERATION_INDUCTION_LOOP_REQUIRED = {
     "backedge_instruction_ordinal", "backedge_predicate",
     "backedge_successor_index", "bound_compare_instruction_ordinal",
@@ -2012,6 +2096,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "terminal_effect_calls")
             quiescent_retry_chunks = provenance_payload.get(
                 "quiescent_retry_chunks")
+            constant_countdown_loops = provenance_payload.get(
+                "constant_countdown_loops")
             koperation_induction_loops = provenance_payload.get(
                 "koperation_induction_loops")
             masked_pointer_indices = provenance_payload.get(
@@ -2036,6 +2122,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             validate_exact_aligned_copies(exact_aligned_copies)
             validate_terminal_effect_calls(terminal_effect_calls)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
+            validate_constant_countdown_loops(constant_countdown_loops)
             validate_koperation_induction_loops(koperation_induction_loops)
             validate_masked_pointer_indices(masked_pointer_indices)
             validate_pointer_traversal_loops(pointer_traversal_loops)
@@ -2161,7 +2248,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
                     "bounded_scalar_address_offsets",
-                    "call_depth_reductions", "module",
+                    "call_depth_reductions", "constant_countdown_loops",
+                    "module",
                     "exact_aligned_copies",
                     "koperation_induction_loops",
                     "masked_pointer_indices",
@@ -2173,7 +2261,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "stack_local_initializers", "terminal_effect_calls",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v36" or
+                    "ebpfos-llvm-pointer-provenance-v37" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

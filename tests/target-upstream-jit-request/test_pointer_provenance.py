@@ -199,6 +199,35 @@ def koperation_induction_fixture(
   }
 
 
+def constant_countdown_fixture(
+    function: str = "constant_delay") -> dict:
+  return {
+      "backedge_instruction_ordinal": 6,
+      "backedge_predicate": "decrement-equals-zero-exits",
+      "backedge_successor_index": 1,
+      "body_call_argument": 4295000,
+      "body_call_argument_bits": 64,
+      "body_call_function": "delay_once",
+      "body_call_instruction_ordinal": 4,
+      "body_call_signature": "void(i64)",
+      "countdown_decrement": 1,
+      "countdown_decrement_instruction_ordinal": 3,
+      "countdown_incoming_count": 2,
+      "countdown_phi_instruction_ordinal": 2,
+      "exit_compare_instruction_ordinal": 5,
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "identity": (
+          f"llvm-constant-countdown-call-loop:{function}:2:100-1:3:"
+          "4->delay_once(4295000):5:6"),
+      "initial_value": 100,
+      "loop_instruction_count": 5,
+      "loop_metadata": "llvm.loop.mustprogress",
+      "relation_kind": "finite-constant-countdown-call-loop",
+      "transform": "authentication-only-no-ir-rewrite",
+  }
+
+
 def masked_pointer_index_fixture(
     function: str = "masked_ring_lookup") -> dict:
   return {
@@ -1211,6 +1240,108 @@ long __wrap_syscall(long number, ...)
             {provider_id: wrong_semantics},
             "sha256:" + "78" * 32, "sha256:" + "9a" * 32), [])
 
+  def test_constant_countdown_projection_is_source_bound(self) -> None:
+    relation = constant_countdown_fixture()
+    self.assertEqual(
+        request.validate_constant_countdown_loops([relation]), [relation])
+    self.assertEqual(
+        successor_image.validate_constant_countdown_loops([relation]),
+        [relation])
+    malformed = dict(relation, initial_value=0)
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_constant_countdown_loops([malformed])
+
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    program = bytearray(b"".join((
+        instruction(request.BPF_MOV64_IMM, 9, immediate=-100),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=4295000),
+        instruction(request.BPF_CALL, immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_ADD64_IMM, 9, immediate=1),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=1),
+        instruction(request.BPF_JEQ_IMM, 9, offset=1),
+        instruction(request.BPF_MOV64_IMM, 1),
+        instruction(request.BPF_JNE_IMM, 1, offset=-7, immediate=1),
+        instruction(request.BPF_EXIT),
+    )))
+    owner_id = "sha256:" + "fe" * 32
+    callee_id = "sha256:" + "fd" * 32
+    relocation_id = "sha256:" + "fc" * 32
+    owners = [
+        {"id": owner_id, "aliases": [relation["function"]],
+         "bytes": len(program)},
+        {"id": callee_id, "aliases": [relation["body_call_function"]],
+         "bytes": 8},
+    ]
+    calls = [{
+        "binding_kind": "generated-component-call-relocation",
+        "instruction": 2,
+        "relocation_id": relocation_id,
+        "target_component_identity": callee_id,
+    }]
+    entry_offsets = {owner_id: 0, callee_id: len(program)}
+    projections = request.project_constant_countdown_loops(
+        program, owners, entry_offsets, {owner_id: 0}, calls, [relation], set(),
+        "sha256:" + "dc" * 32,
+        "sha256:" + "ba" * 32)
+    self.assertEqual(len(projections), 1)
+    self.assertEqual(projections[0]["countdown_initialization_instruction"], 0)
+    self.assertEqual(projections[0]["body_call_instruction"], 2)
+    self.assertEqual(projections[0]["backedge_instruction"], 7)
+    self.assertEqual(
+        bytes(program[7 * 8:8 * 8]),
+        instruction(request.BPF_MOV64_REG, 1, 1))
+    self.assertTrue(projections[0][
+        "publication_requires_exact_native_control_flow_restoration"])
+    self.assertEqual(
+        projections[0]["body_call_component_identity"], callee_id)
+    self.assertEqual(projections[0]["body_call_relocation_id"], relocation_id)
+
+    unmatched = bytearray(program)
+    unmatched[7 * 8:8 * 8] = instruction(
+        request.BPF_JNE_IMM, 1, offset=-7, immediate=1)
+    wrong_relation = dict(
+        relation, body_call_argument=1,
+        identity=(
+            "llvm-constant-countdown-call-loop:constant_delay:2:100-1:3:"
+            "4->delay_once(1):5:6"))
+    self.assertEqual(
+        request.project_constant_countdown_loops(
+            unmatched, owners, entry_offsets, {owner_id: 0}, calls,
+            [wrong_relation], set(),
+            "sha256:" + "dc" * 32, "sha256:" + "ba" * 32), [])
+
+    wrong_call = [dict(calls[0], target_component_identity=owner_id)]
+    self.assertEqual(
+        request.project_constant_countdown_loops(
+            unmatched, owners, entry_offsets, {owner_id: 0}, wrong_call,
+            [relation], set(),
+            "sha256:" + "dc" * 32, "sha256:" + "ba" * 32), [])
+    with self.assertRaisesRegex(
+        request.RequestError, "call binding is ambiguous"):
+      request.project_constant_countdown_loops(
+          unmatched, owners, entry_offsets, {owner_id: 0},
+          [calls[0], dict(calls[0])], [relation], set(),
+          "sha256:" + "dc" * 32,
+          "sha256:" + "ba" * 32)
+
+    direct = bytearray(unmatched)
+    direct[2 * 8:3 * 8] = instruction(
+        request.BPF_CALL, source=request.BPF_PSEUDO_CALL,
+        immediate=len(program) // 8 - 3)
+    direct_projections = request.project_constant_countdown_loops(
+        direct, owners, entry_offsets, {owner_id: 0}, [], [relation], set(),
+        "sha256:" + "dc" * 32, "sha256:" + "ba" * 32)
+    self.assertEqual(len(direct_projections), 1)
+    self.assertEqual(
+        direct_projections[0]["body_call_binding_kind"],
+        "packed-bpf-pseudo-component-call")
+    self.assertIsNone(direct_projections[0]["body_call_relocation_id"])
+
   def test_loaded_scalar_pointer_offset_projection_is_llvm_bound(self) -> None:
     relation = scalar_pointer_offset_fixture()
     self.assertEqual(
@@ -1947,6 +2078,7 @@ long __wrap_syscall(long number, ...)
     relation = quiescent_fixture("f")
     provenance = {
         "bounded_scalar_address_offsets": [],
+        "constant_countdown_loops": [],
         "koperation_induction_loops": [],
         "llvm_sha256": "sha256:" + "56" * 32,
         "masked_pointer_indices": [],
@@ -2874,8 +3006,24 @@ declare ptr @uncontracted_allocator(i64, i32, i32, i64)
 declare void @__ebpfos_component_llvm_memcpy_p0_p0_i64(ptr, ptr, i64, i1)
 declare void @bad_component_memcpy(ptr, ptr, i32, i1)
 declare void @bounded_intervening_effect()
+declare void @delay_once(i64)
 declare void @__ebpfos_koperation_a91ebb3a4a6283bb102dc9149110052335d5fb24cf2033a0995b949851c865bb()
 declare i64 @__ebpfos_koperation_abababababababababababababababababababababababababababababababab(i64)
+
+define void @exact_constant_countdown() {
+entry:
+  br label %loop
+
+loop:
+  %remaining = phi i64 [ 100, %entry ], [ %decremented, %loop ]
+  %decremented = add nsw i64 %remaining, -1
+  call void @delay_once(i64 4295000)
+  %exhausted = icmp eq i64 %decremented, 0
+  br i1 %exhausted, label %exit, label %loop, !llvm.loop !999997
+
+exit:
+  ret void
+}
 
 define ptr @exact_loaded_scalar_pointer_offset(i64 %index) {
 entry:
@@ -3310,7 +3458,7 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v36")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v37")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
@@ -3319,6 +3467,20 @@ entry:
           request.validate_pointer_traversal_loops(
               payload["pointer_traversal_loops"]),
           payload["pointer_traversal_loops"])
+      self.assertEqual(
+          request.validate_constant_countdown_loops(
+              payload["constant_countdown_loops"]),
+          payload["constant_countdown_loops"])
+      countdowns = [
+          relation for relation in payload["constant_countdown_loops"]
+          if relation["function"] == "exact_constant_countdown"]
+      self.assertEqual(len(countdowns), 1)
+      self.assertEqual(
+          (countdowns[0]["initial_value"],
+           countdowns[0]["countdown_decrement"],
+           countdowns[0]["body_call_function"],
+           countdowns[0]["body_call_argument"]),
+          (100, 1, "delay_once", 4295000))
       self.assertEqual(
           request.validate_koperation_induction_loops(
               payload["koperation_induction_loops"]),

@@ -65,6 +65,7 @@ MAX_TERMINAL_KOP_PAIRS = 32
 MAX_QUIESCENT_RETRY_CHUNKS = 32
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
 MAX_KOPERATION_INDUCTION_LOOPS = 8192
+MAX_CONSTANT_COUNTDOWN_LOOPS = 8192
 MAX_MASKED_POINTER_INDICES = 8192
 TERMINAL_SOURCE_TEMPLATE = "pause"
 TERMINAL_SOURCE_TEMPLATE_SHA256 = source_component.sha256_bytes(
@@ -736,6 +737,238 @@ def register_survives_in_body(body: bytes, first: int, second: int,
         pending.extend((successor, next_clobbered)
                        for successor in successors(index))
     return reached
+
+
+def project_constant_countdown_loops(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        entry_offsets: Mapping[str, int], body_offsets: Mapping[str, int],
+        calls: Sequence[Mapping[str, Any]],
+        relations: Sequence[Mapping[str, Any]],
+        excluded_backedges: set[int], sidecar_sha256: str,
+        llvm_sha256: str) -> list[dict[str, Any]]:
+    """Suppress exact LLVM-authenticated finite countdown backedges.
+
+    The pinned BPF backend lowers the five-instruction LLVM loop to a negative
+    counter, one constant-argument call, and an i1-materialized backedge. The
+    upstream verifier may enumerate every iteration when the loop is nested in
+    a larger control-flow path. Project only that exact lowering to one pass
+    and retain the original backedge as a publication obligation.
+    """
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    owners_by_entry: dict[int, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for owner in owners:
+        owners_by_entry[entry_offsets[owner["id"]] // 8].append(owner)
+    relations_by_owner: dict[
+        str, list[tuple[Mapping[str, Any], str]]] = \
+        collections.defaultdict(list)
+    for relation in relations:
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM constant countdown component is not unique")
+        callees = list(owners_by_alias.get(
+            relation["body_call_function"], {}).values())
+        if not callees:
+            continue
+        if len(callees) != 1:
+            fail("LLVM constant countdown callee component is not unique")
+        relations_by_owner[matches[0]["id"]].append(
+            (relation, callees[0]["id"]))
+
+    calls_by_instruction: dict[int, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for binding in calls:
+        instruction = binding.get("instruction")
+        if isinstance(instruction, int) and not isinstance(instruction, bool):
+            calls_by_instruction[instruction].append(binding)
+
+    projections = []
+    projected_backedges: set[int] = set()
+    for owner in owners:
+        owner_relations = relations_by_owner.get(owner["id"], [])
+        if not owner_relations:
+            continue
+        output_start = body_offsets[owner["id"]]
+        instruction_base = output_start // 8
+        body = bytes(program[output_start:output_start + owner["bytes"]])
+        instruction_count = len(body) // 8
+        candidates_by_key: dict[
+            tuple[int, int, str], list[dict[str, Any]]] = \
+            collections.defaultdict(list)
+        for initial in range(max(0, instruction_count - 7)):
+            instructions = [
+                struct.unpack_from("<BBhi", body, (initial + offset) * 8)
+                for offset in range(8)]
+            initialization, argument, call, increment, true_value, condition, \
+                false_value, backedge = instructions
+            counter_register = initialization[1] & 15
+            predicate_register = true_value[1] & 15
+            if (initialization[0] != BPF_MOV64_IMM or
+                    initialization[1] >> 4 or initialization[2] or
+                    not 6 <= counter_register <= 9 or
+                    not -4096 <= initialization[3] <= -1 or
+                    argument[0] != BPF_MOV64_IMM or argument[1] != 1 or
+                    argument[2] or not 0 <= argument[3] <= 0x7fffffff or
+                    call[0] != BPF_CALL or call[1] & 15 or
+                    call[1] >> 4 not in (0, BPF_PSEUDO_CALL) or call[2] or
+                    increment != (
+                        BPF_ADD64_IMM, counter_register, 0, 1) or
+                    true_value != (
+                        BPF_MOV64_IMM, predicate_register, 0, 1) or
+                    not 0 <= predicate_register <= 9 or
+                    predicate_register == counter_register or
+                    condition != (
+                        BPF_JEQ_IMM, counter_register, 1, 0) or
+                    false_value != (
+                        BPF_MOV64_IMM, predicate_register, 0, 0) or
+                    backedge != (
+                        BPF_JNE_IMM, predicate_register, -7, 1)):
+                continue
+            global_call = instruction_base + initial + 2
+            call_bindings = calls_by_instruction.get(global_call, [])
+            call_bytes = body[(initial + 2) * 8:(initial + 3) * 8]
+            if call[1] >> 4 == BPF_PSEUDO_CALL:
+                if call_bindings:
+                    fail("LLVM constant countdown direct call is ambiguous")
+                target_instruction = global_call + 1 + call[3]
+                target_owners = owners_by_entry.get(target_instruction, [])
+                if len(target_owners) > 1:
+                    fail("LLVM constant countdown direct target is ambiguous")
+                if not target_owners:
+                    continue
+                target_identity = target_owners[0]["id"]
+                binding_kind = "packed-bpf-pseudo-component-call"
+                relocation_id = None
+                binding_identity = source_component.stable_id(
+                    "upstream-verifier-packed-component-call-v1",
+                    owner["id"], global_call, target_identity,
+                    target_instruction, call_bytes)
+            else:
+                if call != (BPF_CALL, 0, 0, BPF_FUNC_KTIME_GET_NS):
+                    continue
+                if len(call_bindings) > 1:
+                    fail("LLVM constant countdown call binding is ambiguous")
+                if (not call_bindings or
+                        call_bindings[0].get("binding_kind") !=
+                        "generated-component-call-relocation" or
+                        not isinstance(call_bindings[0].get(
+                            "target_component_identity"), str) or
+                        not call_bindings[0]["target_component_identity"] or
+                        call_bindings[0]["target_component_identity"] not in
+                        entry_offsets or
+                        not isinstance(call_bindings[0].get("relocation_id"),
+                                       str) or
+                        not call_bindings[0]["relocation_id"]):
+                    continue
+                call_binding = call_bindings[0]
+                target_identity = call_binding["target_component_identity"]
+                binding_kind = call_binding["binding_kind"]
+                relocation_id = call_binding["relocation_id"]
+                binding_identity = relocation_id
+                target_instruction = entry_offsets[target_identity] // 8
+            candidates_by_key[
+                (-initialization[3], argument[3],
+                 target_identity)].append({
+                    "initialization": initial,
+                    "call": initial + 2,
+                    "increment": initial + 3,
+                    "backedge": initial + 7,
+                    "predicate_register": predicate_register,
+                    "call_binding_identity": binding_identity,
+                    "call_binding_kind": binding_kind,
+                    "call_relocation_id": relocation_id,
+                    "call_target_instruction": target_instruction,
+                    "original_call_bpf_hex": call_bytes.hex(),
+                })
+
+        relations_by_key: dict[
+            tuple[int, int, str], list[Mapping[str, Any]]] = \
+            collections.defaultdict(list)
+        for relation, callee_identity in owner_relations:
+            relations_by_key[(relation["initial_value"],
+                              relation["body_call_argument"],
+                              callee_identity)].append(relation)
+        for key, grouped_relations in relations_by_key.items():
+            grouped_relations.sort(
+                key=lambda value: value["backedge_instruction_ordinal"])
+            candidates = sorted(
+                candidates_by_key.get(key, []),
+                key=lambda value: value["backedge"])
+            if len(candidates) != len(grouped_relations):
+                if candidates:
+                    fail(
+                        "LLVM constant countdown BPF mapping is ambiguous: "
+                        f"component={owner['id']} initial={key[0]} "
+                        f"argument={key[1]} callee={key[2]} "
+                        f"relations={len(grouped_relations)} "
+                        f"candidates={len(candidates)}")
+                continue
+            for relation, candidate in zip(grouped_relations, candidates):
+                callee_identity = key[2]
+                global_backedge = instruction_base + candidate["backedge"]
+                if (global_backedge in excluded_backedges or
+                        global_backedge in projected_backedges):
+                    fail("LLVM constant countdown BPF backedge is duplicated")
+                original = body[
+                    candidate["backedge"] * 8:
+                    (candidate["backedge"] + 1) * 8]
+                predicate_register = candidate["predicate_register"]
+                specialized = struct.pack(
+                    "<BBhi", BPF_MOV64_REG,
+                    predicate_register | predicate_register << 4, 0, 0)
+                place = output_start + candidate["backedge"] * 8
+                program[place:place + 8] = specialized
+                projected_backedges.add(global_backedge)
+                projections.append({
+                    "identity": source_component.stable_id(
+                        "upstream-verifier-llvm-constant-countdown-v1",
+                        relation["identity"], owner["id"], callee_identity,
+                        candidate["call_binding_identity"], sidecar_sha256,
+                        llvm_sha256, original, specialized),
+                    "source_relation_identity": relation["identity"],
+                    "source_relation": dict(relation),
+                    "source_sidecar_sha256": sidecar_sha256,
+                    "resolved_llvm_sha256": llvm_sha256,
+                    "component_identity": owner["id"],
+                    "body_call_component_identity": callee_identity,
+                    "body_call_binding_identity":
+                        candidate["call_binding_identity"],
+                    "body_call_binding_kind":
+                        candidate["call_binding_kind"],
+                    "body_call_relocation_id":
+                        candidate["call_relocation_id"],
+                    "body_call_target_instruction":
+                        candidate["call_target_instruction"],
+                    "original_body_call_bpf_hex":
+                        candidate["original_call_bpf_hex"],
+                    "countdown_initialization_instruction":
+                        instruction_base + candidate["initialization"],
+                    "body_call_instruction":
+                        instruction_base + candidate["call"],
+                    "countdown_increment_instruction":
+                        instruction_base + candidate["increment"],
+                    "backedge_instruction": global_backedge,
+                    "loop_start_instruction":
+                        instruction_base + candidate["initialization"] + 1,
+                    "initial_value": relation["initial_value"],
+                    "body_call_argument": relation["body_call_argument"],
+                    "verifier_backedge_executions": 0,
+                    "original_canonical_backedge_bpf_hex": original.hex(),
+                    "verifier_projected_backedge_bpf_hex":
+                        specialized.hex(),
+                    "verifier_projection":
+                        "single-pass-llvm-authenticated-constant-countdown",
+                    "publication_requires_exact_native_control_flow_restoration":
+                        True,
+                    "native_fallback": 0,
+                })
+    return projections
 
 
 def project_koperation_induction_loops(
@@ -3855,6 +4088,90 @@ POINTER_TRAVERSAL_LOOP_REQUIRED = {
 }
 
 
+CONSTANT_COUNTDOWN_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_predicate",
+    "backedge_successor_index", "body_call_argument",
+    "body_call_argument_bits", "body_call_function",
+    "body_call_instruction_ordinal", "body_call_signature",
+    "countdown_decrement", "countdown_decrement_instruction_ordinal",
+    "countdown_incoming_count", "countdown_phi_instruction_ordinal",
+    "exit_compare_instruction_ordinal", "fail_closed_on_ambiguity",
+    "function", "identity", "initial_value", "loop_instruction_count",
+    "loop_metadata", "relation_kind", "transform",
+}
+
+
+def validate_constant_countdown_loops(
+        records: Any) -> list[dict[str, Any]]:
+    """Validate source-authenticated finite constant countdown loops."""
+    if (not isinstance(records, list) or
+            len(records) > MAX_CONSTANT_COUNTDOWN_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != CONSTANT_COUNTDOWN_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM constant countdown sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "body_call_argument", "body_call_argument_bits",
+        "body_call_instruction_ordinal", "countdown_decrement",
+        "countdown_decrement_instruction_ordinal",
+        "countdown_incoming_count", "countdown_phi_instruction_ordinal",
+        "exit_compare_instruction_ordinal", "initial_value",
+        "loop_instruction_count",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["body_call_function"], str) or
+                not record["body_call_function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM constant countdown sidecar is not admissible")
+        ordinals = (
+            record["countdown_phi_instruction_ordinal"],
+            record["countdown_decrement_instruction_ordinal"],
+            record["body_call_instruction_ordinal"],
+            record["exit_compare_instruction_ordinal"],
+            record["backedge_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-constant-countdown-call-loop:" + record["function"] +
+            f":{ordinals[0]}:{record['initial_value']}-" +
+            f"{record['countdown_decrement']}:{ordinals[1]}:" +
+            f"{ordinals[2]}->{record['body_call_function']}(" +
+            f"{record['body_call_argument']}):{ordinals[3]}:{ordinals[4]}")
+        if (any(value <= 0 for value in ordinals) or
+                not ordinals[0] < ordinals[1] < ordinals[2] < \
+                ordinals[3] < ordinals[4] or
+                record["backedge_successor_index"] != 1 or
+                record["backedge_predicate"] !=
+                "decrement-equals-zero-exits" or
+                not 0 <= record["body_call_argument"] <= 0xffffffffffffffff or
+                record["body_call_argument_bits"] != 64 or
+                record["body_call_signature"] != "void(i64)" or
+                record["countdown_decrement"] != 1 or
+                record["countdown_incoming_count"] != 2 or
+                not 1 <= record["initial_value"] <= 4096 or
+                record["loop_instruction_count"] != 5 or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["relation_kind"] !=
+                "finite-constant-countdown-call-loop" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM constant countdown sidecar is not admissible")
+        keys.append((record["function"],
+                     record["backedge_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM constant countdown sidecar is not admissible")
+    return records
+
+
 KOPERATION_INDUCTION_LOOP_REQUIRED = {
     "backedge_instruction_ordinal", "backedge_predicate",
     "backedge_successor_index", "bound_compare_instruction_ordinal",
@@ -4187,7 +4504,7 @@ def load_pointer_provenance(
     if set(payload) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "bounded_scalar_address_offsets",
-            "call_depth_reductions", "module",
+            "call_depth_reductions", "constant_countdown_loops", "module",
             "exact_aligned_copies",
             "koperation_induction_loops",
             "masked_pointer_indices",
@@ -4198,7 +4515,7 @@ def load_pointer_provenance(
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers", "terminal_effect_calls"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v36":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v37":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -4209,6 +4526,7 @@ def load_pointer_provenance(
     validate_exact_aligned_copies(payload["exact_aligned_copies"])
     validate_terminal_effect_calls(payload["terminal_effect_calls"])
     validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
+    validate_constant_countdown_loops(payload["constant_countdown_loops"])
     validate_koperation_induction_loops(
         payload["koperation_induction_loops"])
     validate_masked_pointer_indices(payload["masked_pointer_indices"])
@@ -7071,6 +7389,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "backedge_instructions": global_backedges,
         })
 
+    constant_countdown_projections = project_constant_countdown_loops(
+        program, selected, entry_offsets, body_offsets, calls,
+        pointer_provenance["constant_countdown_loops"],
+        quiescent_retry_backedges, pointer_provenance["sidecar_sha256"],
+        pointer_provenance["llvm_sha256"])
+    constant_countdown_backedges = {
+        projection["backedge_instruction"]
+        for projection in constant_countdown_projections}
+
     mutable_retry_specializations = []
     mutable_retry_backedges: set[int] = set()
     mutable_retry_relations = [
@@ -7092,7 +7419,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                                  output_start + owner["bytes"]])
             for backedge in range(8, len(body) // 8):
                 if output_start // 8 + backedge in \
-                        quiescent_retry_backedges:
+                        (quiescent_retry_backedges |
+                         constant_countdown_backedges):
                     continue
                 countdown = bpf_mutable_retry_countdown(
                     body, backedge, relation["maximum_loop_retries"])
@@ -7158,7 +7486,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "<BBhi", body, backedge * 8)
             if opcode != BPF_JA or immediate or offset >= 0:
                 continue
-            if output_start // 8 + backedge in quiescent_retry_backedges:
+            if output_start // 8 + backedge in (
+                    quiescent_retry_backedges |
+                    constant_countdown_backedges):
                 continue
             previous = struct.unpack_from(
                 "<BBhi", body, (backedge - 1) * 8)
@@ -7325,7 +7655,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     offset >= 0):
                 continue
             if output_start // 8 + backedge in (
-                    mutable_retry_backedges | quiescent_retry_backedges):
+                    mutable_retry_backedges | quiescent_retry_backedges |
+                    constant_countdown_backedges):
                 continue
             register_condition = bool(opcode & 0x08)
             if (register_condition and
@@ -7683,7 +8014,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         value["instruction"] + 1 for value in retry_loop_specializations} | {
         value["backedge_instruction"]
         for value in mutable_retry_specializations} | \
-        quiescent_retry_backedges
+        quiescent_retry_backedges | constant_countdown_backedges
     for owner in selected:
         paired = [value for value in conditional_retry_specializations
                   if value["component_identity"] == owner["id"] and
@@ -7771,7 +8102,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     } | {
         value["backedge_instruction"]
         for value in nested_retry_specializations
-    }
+    } | constant_countdown_backedges
     for value in conditional_retry_specializations:
         if value["verifier_projection"] == "paired-bounded-retry":
             restoration_retry_backedges.add(
@@ -8647,6 +8978,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             pointer_traversal_projections,
         "verifier_koperation_induction_projections":
             koperation_induction_projections,
+        "verifier_constant_countdown_projections":
+            constant_countdown_projections,
         "verifier_masked_pointer_index_projections":
             masked_pointer_index_projections,
         "verifier_pointer_projection_accesses":
