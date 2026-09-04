@@ -1412,6 +1412,46 @@ long __wrap_syscall(long number, ...)
     self.assertEqual(inlinings[0]["canonical_remaining_direct_call_count"], 0)
     self.assertEqual(inlinings[0]["runtime_semantics"],
                      "exact-inlined-callee-body")
+    inlined_loop = bytearray(b"".join((
+        instruction(request.BPF_MOV64_IMM, 9, immediate=-100),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=7),
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 2, 0),
+        instruction(request.BPF_ADD64_IMM, 9, immediate=1),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=1),
+        instruction(request.BPF_JEQ_IMM, 9, offset=1),
+        instruction(request.BPF_MOV64_IMM, 1),
+        instruction(request.BPF_JNE_IMM, 1, offset=-8, immediate=1),
+        instruction(request.BPF_EXIT),
+    )))
+    inline_owners[0]["bytes"] = len(inlined_loop)
+    inline_offsets = {owner_id: 0, callee_id: len(inlined_loop)}
+    inline_projections = request.project_inlined_constant_countdown_loops(
+        inlined_loop, inline_owners, inline_offsets, {owner_id: 0},
+        [inline_relation], set(), "sha256:" + "dc" * 32,
+        "sha256:" + "ba" * 32)
+    self.assertEqual(len(inline_projections), 1)
+    self.assertEqual(inline_projections[0]["backedge_instruction"], 8)
+    self.assertEqual(inline_projections[0]["inlined_body_start_instruction"],
+                     1)
+    self.assertEqual(inline_projections[0]["inlined_body_end_instruction"], 4)
+    self.assertEqual(inline_projections[0]["inlined_body_instruction_count"],
+                     3)
+    self.assertEqual(inline_projections[0]["body_call_binding_kind"],
+                     "llvm-callsite-always-inline")
+    self.assertEqual(
+        bytes(inlined_loop[8 * 8:9 * 8]),
+        instruction(request.BPF_MOV64_REG, 1, 1))
+    escaped_loop = bytearray(inlined_loop)
+    escaped_loop[8 * 8:9 * 8] = instruction(
+        request.BPF_JNE_IMM, 1, offset=-8, immediate=1)
+    escaped_loop[1 * 8:2 * 8] = instruction(request.BPF_JA, offset=8)
+    self.assertEqual(
+        request.project_inlined_constant_countdown_loops(
+            escaped_loop, inline_owners, inline_offsets, {owner_id: 0},
+            [inline_relation], set(), "sha256:" + "dc" * 32,
+            "sha256:" + "ba" * 32), [])
     residual_call = b"".join((
         instruction(request.BPF_CALL, source=request.BPF_PSEUDO_CALL,
                     immediate=1),

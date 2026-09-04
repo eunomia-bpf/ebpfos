@@ -1156,6 +1156,248 @@ def register_survives_in_body(body: bytes, first: int, second: int,
     return reached
 
 
+def bpf_inlined_constant_countdown_candidates(
+        body: bytes) -> list[dict[str, int]]:
+    """Find exact variable-body lowerings of an inlined countdown call."""
+    if not body or len(body) & 7:
+        fail("canonical BPF inlined countdown is not instruction aligned")
+    count = len(body) // 8
+    starts: set[int] = set()
+    index = 0
+    while index < count:
+        starts.add(index)
+        if body[index * 8] == BPF_LDDW:
+            if index + 1 >= count:
+                fail("canonical BPF inlined countdown LDDW is truncated")
+            index += 2
+        else:
+            index += 1
+
+    successors: dict[int, list[int]] = {}
+    for index in sorted(starts):
+        opcode, _, offset, immediate = struct.unpack_from(
+            "<BBhi", body, index * 8)
+        if opcode == BPF_EXIT:
+            edges: list[int] = []
+        elif opcode == BPF_LDDW:
+            edges = [index + 2]
+        elif opcode in (BPF_CALL, 0x8d):
+            edges = [index + 1]
+        elif opcode & 0x07 in (5, 6):
+            displacement = immediate if opcode == 0x06 else offset
+            edges = [index + 1 + displacement]
+            if opcode & 0xf0:
+                edges.append(index + 1)
+        else:
+            edges = [index + 1]
+        if any(edge != count and edge not in starts for edge in edges):
+            fail("canonical BPF inlined countdown edge is not an instruction")
+        successors[index] = edges
+
+    candidates = []
+    for backedge in sorted(starts):
+        if backedge < 5:
+            continue
+        opcode, registers, offset, immediate = struct.unpack_from(
+            "<BBhi", body, backedge * 8)
+        predicate_register = registers & 15
+        loop_start = backedge + 1 + offset
+        initialization = loop_start - 1
+        increment = backedge - 4
+        if (opcode != BPF_JNE_IMM or registers >> 4 or offset >= 0 or
+                immediate != 1 or not 0 <= predicate_register <= 9 or
+                initialization not in starts or increment <= loop_start or
+                not {increment, backedge - 3, backedge - 2, backedge - 1,
+                     backedge} <= starts):
+            continue
+        initialization_instruction = struct.unpack_from(
+            "<BBhi", body, initialization * 8)
+        counter_register = initialization_instruction[1] & 15
+        if (initialization_instruction[0] != BPF_MOV64_IMM or
+                initialization_instruction[1] >> 4 or
+                initialization_instruction[2] or
+                not 6 <= counter_register <= 9 or
+                not -4096 <= initialization_instruction[3] <= -1 or
+                counter_register == predicate_register or
+                struct.unpack_from(
+                    "<BBhi", body, increment * 8) != (
+                        BPF_ADD64_IMM, counter_register, 0, 1) or
+                struct.unpack_from(
+                    "<BBhi", body, (backedge - 3) * 8) != (
+                        BPF_MOV64_IMM, predicate_register, 0, 1) or
+                struct.unpack_from(
+                    "<BBhi", body, (backedge - 2) * 8) != (
+                        BPF_JEQ_IMM, counter_register, 1, 0) or
+                struct.unpack_from(
+                    "<BBhi", body, (backedge - 1) * 8) != (
+                        BPF_MOV64_IMM, predicate_register, 0, 0)):
+            continue
+
+        members = {member for member in starts
+                   if loop_start <= member <= backedge}
+        if (successors[initialization] != [loop_start] or
+                set(successors[backedge]) != {loop_start, backedge + 1} or
+                any(edge <= member or edge not in members
+                    for member in members if member != backedge
+                    for edge in successors[member]) or
+                [(source, target)
+                 for source in sorted(starts - members)
+                 for target in successors[source] if target in members] !=
+                [(initialization, loop_start)] or
+                not register_survives_in_body(
+                    body, initialization, increment, counter_register)):
+            continue
+        reached = set()
+        pending = [loop_start]
+        while pending:
+            member = pending.pop()
+            if member in reached:
+                continue
+            if member not in members:
+                continue
+            reached.add(member)
+            pending.extend(edge for edge in successors[member]
+                           if edge in members)
+        if reached != members:
+            continue
+        candidates.append({
+            "initialization": initialization,
+            "body_start": loop_start,
+            "body_end": increment,
+            "body_instruction_count": sum(
+                loop_start <= member < increment for member in starts),
+            "increment": increment,
+            "backedge": backedge,
+            "predicate_register": predicate_register,
+            "initial_value": -initialization_instruction[3],
+        })
+    return candidates
+
+
+def project_inlined_constant_countdown_loops(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        entry_offsets: Mapping[str, int], body_offsets: Mapping[str, int],
+        relations: Sequence[Mapping[str, Any]], excluded_backedges: set[int],
+        sidecar_sha256: str, llvm_sha256: str) -> list[dict[str, Any]]:
+    """Project exact source-authenticated countdowns after call inlining."""
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    relations_by_owner: dict[
+        str, list[tuple[Mapping[str, Any], str]]] = \
+        collections.defaultdict(list)
+    for relation in relations:
+        if not relation["body_call_inlined"]:
+            continue
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        callees = list(owners_by_alias.get(
+            relation["body_call_function"], {}).values())
+        if len(matches) != 1 or len(callees) != 1:
+            fail("LLVM inlined countdown component identity is not unique")
+        relations_by_owner[matches[0]["id"]].append(
+            (relation, callees[0]["id"]))
+
+    projections = []
+    projected_backedges: set[int] = set()
+    for owner in owners:
+        owner_relations = relations_by_owner.get(owner["id"], [])
+        if not owner_relations:
+            continue
+        output_start = body_offsets[owner["id"]]
+        instruction_base = output_start // 8
+        body = bytes(program[output_start:output_start + owner["bytes"]])
+        candidates_by_initial: dict[int, list[dict[str, int]]] = \
+            collections.defaultdict(list)
+        for candidate in bpf_inlined_constant_countdown_candidates(body):
+            candidates_by_initial[candidate["initial_value"]].append(candidate)
+        relations_by_initial: dict[
+            int, list[tuple[Mapping[str, Any], str]]] = \
+            collections.defaultdict(list)
+        for relation, callee_identity in owner_relations:
+            relations_by_initial[relation["initial_value"]].append(
+                (relation, callee_identity))
+        for initial_value, grouped_relations in relations_by_initial.items():
+            grouped_relations.sort(
+                key=lambda value: value[0]["backedge_instruction_ordinal"])
+            candidates = sorted(candidates_by_initial.get(initial_value, []),
+                                key=lambda value: value["backedge"])
+            if len(candidates) != len(grouped_relations):
+                if candidates:
+                    fail(
+                        "LLVM inlined countdown BPF mapping is ambiguous: "
+                        f"component={owner['id']} initial={initial_value} "
+                        f"relations={len(grouped_relations)} "
+                        f"candidates={len(candidates)}")
+                continue
+            for (relation, callee_identity), candidate in zip(
+                    grouped_relations, candidates):
+                global_backedge = instruction_base + candidate["backedge"]
+                if (global_backedge in excluded_backedges or
+                        global_backedge in projected_backedges):
+                    fail("LLVM inlined countdown BPF backedge is duplicated")
+                original = body[
+                    candidate["backedge"] * 8:
+                    (candidate["backedge"] + 1) * 8]
+                predicate_register = candidate["predicate_register"]
+                specialized = struct.pack(
+                    "<BBhi", BPF_MOV64_REG,
+                    predicate_register | predicate_register << 4, 0, 0)
+                place = output_start + candidate["backedge"] * 8
+                program[place:place + 8] = specialized
+                projected_backedges.add(global_backedge)
+                inline_identity = source_component.stable_id(
+                    "upstream-verifier-llvm-nested-countdown-callsite-inline-v1",
+                    relation["identity"], owner["id"], callee_identity,
+                    sidecar_sha256, llvm_sha256)
+                projections.append({
+                    "identity": source_component.stable_id(
+                        "upstream-verifier-llvm-inlined-constant-countdown-v1",
+                        relation["identity"], owner["id"], callee_identity,
+                        inline_identity, sidecar_sha256, llvm_sha256, original,
+                        specialized),
+                    "source_relation_identity": relation["identity"],
+                    "source_relation": dict(relation),
+                    "source_sidecar_sha256": sidecar_sha256,
+                    "resolved_llvm_sha256": llvm_sha256,
+                    "component_identity": owner["id"],
+                    "body_call_component_identity": callee_identity,
+                    "body_call_binding_identity": inline_identity,
+                    "body_call_binding_kind":
+                        "llvm-callsite-always-inline",
+                    "body_call_target_instruction":
+                        entry_offsets[callee_identity] // 8,
+                    "inlined_body_start_instruction":
+                        instruction_base + candidate["body_start"],
+                    "inlined_body_end_instruction":
+                        instruction_base + candidate["body_end"],
+                    "inlined_body_instruction_count":
+                        candidate["body_instruction_count"],
+                    "countdown_initialization_instruction":
+                        instruction_base + candidate["initialization"],
+                    "countdown_increment_instruction":
+                        instruction_base + candidate["increment"],
+                    "backedge_instruction": global_backedge,
+                    "loop_start_instruction":
+                        instruction_base + candidate["body_start"],
+                    "initial_value": relation["initial_value"],
+                    "body_call_argument": relation["body_call_argument"],
+                    "verifier_backedge_executions": 0,
+                    "original_canonical_backedge_bpf_hex": original.hex(),
+                    "verifier_projected_backedge_bpf_hex": specialized.hex(),
+                    "verifier_projection":
+                        "single-pass-llvm-authenticated-inlined-countdown",
+                    "runtime_semantics": "exact-inlined-callee-body",
+                    "publication_requires_exact_native_control_flow_restoration":
+                        True,
+                    "native_fallback": 0,
+                })
+    return projections
+
+
 def project_constant_countdown_loops(
         program: bytearray, owners: Sequence[Mapping[str, Any]],
         entry_offsets: Mapping[str, int], body_offsets: Mapping[str, int],
@@ -8178,11 +8420,25 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             pointer_provenance["constant_countdown_loops"],
             pointer_provenance["sidecar_sha256"],
             pointer_provenance["llvm_sha256"])
+    inlined_constant_countdown_projections = \
+        project_inlined_constant_countdown_loops(
+            program, selected, entry_offsets, body_offsets,
+            pointer_provenance["constant_countdown_loops"],
+            quiescent_retry_backedges, pointer_provenance["sidecar_sha256"],
+            pointer_provenance["llvm_sha256"])
+    inlined_constant_countdown_backedges = {
+        projection["backedge_instruction"]
+        for projection in inlined_constant_countdown_projections}
     constant_countdown_projections = project_constant_countdown_loops(
         program, selected, entry_offsets, body_offsets, calls,
         pointer_provenance["constant_countdown_loops"],
-        quiescent_retry_backedges, pointer_provenance["sidecar_sha256"],
+        quiescent_retry_backedges | inlined_constant_countdown_backedges,
+        pointer_provenance["sidecar_sha256"],
         pointer_provenance["llvm_sha256"])
+    constant_countdown_projections.extend(
+        inlined_constant_countdown_projections)
+    constant_countdown_projections.sort(
+        key=lambda value: value["backedge_instruction"])
     constant_countdown_backedges = {
         projection["backedge_instruction"]
         for projection in constant_countdown_projections}
