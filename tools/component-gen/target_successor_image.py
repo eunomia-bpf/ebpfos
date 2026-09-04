@@ -548,7 +548,12 @@ CONSTANT_COUNTDOWN_LOOP_REQUIRED = {
     "body_call_source_instruction_count", "caller_callee_call_count",
     "countdown_decrement", "countdown_decrement_instruction_ordinal",
     "countdown_incoming_count", "countdown_phi_instruction_ordinal",
-    "enclosing_cycle", "exit_compare_instruction_ordinal",
+    "enclosing_backedge_instruction_ordinal", "enclosing_backedge_kind",
+    "enclosing_backedge_successor_index", "enclosing_cycle",
+    "enclosing_header_instruction_ordinal", "enclosing_loop_block_count",
+    "enclosing_loop_entry_edge_count", "enclosing_loop_exit_edge_count",
+    "enclosing_loop_metadata", "enclosing_relation_identity",
+    "exit_compare_instruction_ordinal",
     "fail_closed_on_ambiguity",
     "function", "identity", "initial_value", "loop_instruction_count",
     "loop_metadata", "relation_kind", "transform",
@@ -573,6 +578,10 @@ def validate_constant_countdown_loops(
         "caller_callee_call_count", "countdown_decrement",
         "countdown_decrement_instruction_ordinal",
         "countdown_incoming_count", "countdown_phi_instruction_ordinal",
+        "enclosing_backedge_instruction_ordinal",
+        "enclosing_backedge_successor_index",
+        "enclosing_header_instruction_ordinal", "enclosing_loop_block_count",
+        "enclosing_loop_entry_edge_count", "enclosing_loop_exit_edge_count",
         "exit_compare_instruction_ordinal", "initial_value",
         "loop_instruction_count",
     )
@@ -611,6 +620,45 @@ def validate_constant_countdown_loops(
             all(candidate["enclosing_cycle"] is True and
                 0 < candidate["body_call_source_instruction_count"] <= 32
                 for candidate in group))
+        if record["enclosing_cycle"] is True:
+            expected_enclosing_identity = (
+                "llvm-enclosing-cycle:" + record["function"] + ":" +
+                f"{record['enclosing_header_instruction_ordinal']}:" +
+                f"{record['enclosing_backedge_instruction_ordinal']}:" +
+                f"{record['enclosing_backedge_successor_index']}:" +
+                record["enclosing_backedge_kind"] + ":blocks=" +
+                f"{record['enclosing_loop_block_count']}:entries=" +
+                f"{record['enclosing_loop_entry_edge_count']}:exits=" +
+                f"{record['enclosing_loop_exit_edge_count']}")
+            enclosing_admissible = (
+                0 < record["enclosing_header_instruction_ordinal"] <
+                ordinals[0] and
+                record["enclosing_backedge_instruction_ordinal"] >
+                ordinals[4] and
+                record["enclosing_backedge_kind"] in
+                {"conditional", "unconditional"} and
+                record["enclosing_backedge_successor_index"] in
+                ({0, 1} if record["enclosing_backedge_kind"] ==
+                 "conditional" else {0}) and
+                2 <= record["enclosing_loop_block_count"] <= 8192 and
+                1 <= record["enclosing_loop_entry_edge_count"] <= 8192 and
+                0 <= record["enclosing_loop_exit_edge_count"] <= 8192 and
+                (record["enclosing_backedge_kind"] != "conditional" or
+                 record["enclosing_loop_exit_edge_count"] > 0) and
+                record["enclosing_loop_metadata"] == "llvm.loop" and
+                record["enclosing_relation_identity"] ==
+                expected_enclosing_identity)
+        else:
+            enclosing_admissible = (
+                record["enclosing_backedge_instruction_ordinal"] == 0 and
+                record["enclosing_backedge_kind"] == "none" and
+                record["enclosing_backedge_successor_index"] == 0 and
+                record["enclosing_header_instruction_ordinal"] == 0 and
+                record["enclosing_loop_block_count"] == 0 and
+                record["enclosing_loop_entry_edge_count"] == 0 and
+                record["enclosing_loop_exit_edge_count"] == 0 and
+                record["enclosing_loop_metadata"] == "none" and
+                record["enclosing_relation_identity"] == "none")
         if (any(value <= 0 for value in ordinals) or
                 not ordinals[0] < ordinals[1] < ordinals[2] < \
                 ordinals[3] < ordinals[4] or
@@ -636,6 +684,7 @@ def validate_constant_countdown_loops(
                     "authentication-only-no-ir-rewrite") or
                 type(record["body_call_inlined"]) is not bool or
                 type(record["enclosing_cycle"]) is not bool or
+                not enclosing_admissible or
                 record["identity"] != expected_identity or
                 record["fail_closed_on_ambiguity"] is not True):
             fail("LLVM constant countdown sidecar is not admissible")
@@ -2486,7 +2535,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "terminal_sink_loops",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v40" or
+                    "ebpfos-llvm-pointer-provenance-v41" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

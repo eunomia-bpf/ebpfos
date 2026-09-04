@@ -383,6 +383,13 @@ struct ConstantCountdownLoop {
   uint64_t body_call_argument = 0;
   unsigned body_call_source_instruction_count = 0;
   unsigned caller_callee_call_count = 0;
+  LLVMBasicBlockRef enclosing_header = nullptr;
+  LLVMValueRef enclosing_backedge = nullptr;
+  unsigned enclosing_backedge_successor_index = 0;
+  unsigned enclosing_loop_block_count = 0;
+  unsigned enclosing_loop_entry_edge_count = 0;
+  unsigned enclosing_loop_exit_edge_count = 0;
+  std::string enclosing_backedge_kind = "none";
   bool enclosing_cycle = false;
   bool body_call_inlined = false;
 };
@@ -2766,13 +2773,86 @@ std::vector<ConstantCountdownLoop> discover_constant_countdown_loops(
                              instruction = LLVMGetNextInstruction(instruction))
                             if (!debug_intrinsic_call(instruction))
                                 ++body_call_source_instruction_count;
-                    candidates.push_back({
+                    ConstantCountdownLoop candidate{
                         function, induction, decrement, body_call,
                         exit_compare, backedge, backedge_successor_index,
                         LLVMConstIntGetZExtValue(initial), 1,
                         LLVMConstIntGetZExtValue(call_argument),
-                        body_call_source_instruction_count, 0,
-                        block_reaches(exit_block, header), false});
+                        body_call_source_instruction_count};
+                    LLVMValueRef enclosing_backedge =
+                        LLVMGetBasicBlockTerminator(exit_block);
+                    const unsigned enclosing_successors = enclosing_backedge
+                        ? LLVMGetNumSuccessors(enclosing_backedge) : 0;
+                    unsigned cycle_successors = 0;
+                    for (unsigned successor = 0;
+                         successor < enclosing_successors; ++successor) {
+                        LLVMBasicBlockRef selected =
+                            LLVMGetSuccessor(enclosing_backedge, successor);
+                        if (!block_reaches(selected, header))
+                            continue;
+                        candidate.enclosing_header = selected;
+                        candidate.enclosing_backedge_successor_index =
+                            successor;
+                        ++cycle_successors;
+                    }
+                    if (cycle_successors == 1 &&
+                        (enclosing_successors == 1 ||
+                         enclosing_successors == 2) &&
+                        LLVMIsABranchInst(enclosing_backedge) &&
+                        has_loop_metadata(module, enclosing_backedge)) {
+                        std::vector<LLVMBasicBlockRef> function_blocks;
+                        std::vector<LLVMBasicBlockRef> members;
+                        for (LLVMBasicBlockRef block =
+                                 LLVMGetFirstBasicBlock(function);
+                             block; block = LLVMGetNextBasicBlock(block)) {
+                            function_blocks.push_back(block);
+                            if (block_reaches(candidate.enclosing_header,
+                                              block) &&
+                                block_reaches(block,
+                                              candidate.enclosing_header))
+                                members.push_back(block);
+                        }
+                        if (std::find(members.begin(), members.end(), header) !=
+                                members.end() &&
+                            std::find(members.begin(), members.end(),
+                                      exit_block) != members.end()) {
+                            auto is_member = [&](LLVMBasicBlockRef block) {
+                                return std::find(members.begin(), members.end(),
+                                                 block) != members.end();
+                            };
+                            for (LLVMBasicBlockRef block : function_blocks) {
+                                LLVMValueRef terminator =
+                                    LLVMGetBasicBlockTerminator(block);
+                                if (!terminator)
+                                    continue;
+                                for (unsigned successor = 0;
+                                     successor <
+                                         LLVMGetNumSuccessors(terminator);
+                                     ++successor) {
+                                    LLVMBasicBlockRef target =
+                                        LLVMGetSuccessor(terminator, successor);
+                                    if (!is_member(block) && is_member(target))
+                                        ++candidate
+                                              .enclosing_loop_entry_edge_count;
+                                    if (is_member(block) && !is_member(target))
+                                        ++candidate
+                                              .enclosing_loop_exit_edge_count;
+                                }
+                            }
+                            if (candidate.enclosing_loop_entry_edge_count) {
+                                candidate.enclosing_backedge =
+                                    enclosing_backedge;
+                                candidate.enclosing_loop_block_count =
+                                    members.size();
+                                candidate.enclosing_backedge_kind =
+                                    enclosing_successors == 1
+                                        ? "unconditional"
+                                        : "conditional";
+                                candidate.enclosing_cycle = true;
+                            }
+                        }
+                    }
+                    candidates.push_back(std::move(candidate));
                 }
             }
             if (candidates.size() == 1)
@@ -6836,7 +6916,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v40\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v41\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -7648,6 +7728,27 @@ guard_arena_offset(context, builder, relation.null_compare,
         std::to_string(relation.body_call_argument) + "):" +
         std::to_string(compare_ordinal) + ":" +
         std::to_string(backedge_ordinal);
+    const unsigned enclosing_header_ordinal = relation.enclosing_header
+        ? instruction_ordinal(
+              relation.function,
+              LLVMGetFirstInstruction(relation.enclosing_header))
+        : 0;
+    const unsigned enclosing_backedge_ordinal = relation.enclosing_backedge
+        ? instruction_ordinal(relation.function,
+                              relation.enclosing_backedge)
+        : 0;
+    const std::string enclosing_identity = relation.enclosing_cycle
+        ? "llvm-enclosing-cycle:" + name(relation.function) + ":" +
+              std::to_string(enclosing_header_ordinal) + ":" +
+              std::to_string(enclosing_backedge_ordinal) + ":" +
+              std::to_string(relation.enclosing_backedge_successor_index) +
+              ":" + relation.enclosing_backedge_kind + ":blocks=" +
+              std::to_string(relation.enclosing_loop_block_count) +
+              ":entries=" +
+              std::to_string(relation.enclosing_loop_entry_edge_count) +
+              ":exits=" +
+              std::to_string(relation.enclosing_loop_exit_edge_count)
+        : "none";
     sidecar << "    {\n"
             << "      \"backedge_instruction_ordinal\": "
             << backedge_ordinal << ",\n"
@@ -7679,8 +7780,27 @@ guard_arena_offset(context, builder, relation.null_compare,
             << induction_ordinal << ",\n"
             << "      \"exit_compare_instruction_ordinal\": "
             << compare_ordinal << ",\n"
+            << "      \"enclosing_backedge_instruction_ordinal\": "
+            << enclosing_backedge_ordinal << ",\n"
+            << "      \"enclosing_backedge_kind\": \""
+            << relation.enclosing_backedge_kind << "\",\n"
+            << "      \"enclosing_backedge_successor_index\": "
+            << relation.enclosing_backedge_successor_index << ",\n"
             << "      \"enclosing_cycle\": "
             << (relation.enclosing_cycle ? "true" : "false") << ",\n"
+            << "      \"enclosing_header_instruction_ordinal\": "
+            << enclosing_header_ordinal << ",\n"
+            << "      \"enclosing_loop_block_count\": "
+            << relation.enclosing_loop_block_count << ",\n"
+            << "      \"enclosing_loop_entry_edge_count\": "
+            << relation.enclosing_loop_entry_edge_count << ",\n"
+            << "      \"enclosing_loop_exit_edge_count\": "
+            << relation.enclosing_loop_exit_edge_count << ",\n"
+            << "      \"enclosing_loop_metadata\": \""
+            << (relation.enclosing_cycle ? "llvm.loop" : "none")
+            << "\",\n"
+            << "      \"enclosing_relation_identity\": \""
+            << escape(enclosing_identity) << "\",\n"
             << "      \"fail_closed_on_ambiguity\": true,\n"
             << "      \"function\": \""
             << escape(name(relation.function)) << "\",\n"

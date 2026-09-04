@@ -291,8 +291,17 @@ def constant_countdown_fixture(
       "countdown_decrement_instruction_ordinal": 3,
       "countdown_incoming_count": 2,
       "countdown_phi_instruction_ordinal": 2,
+      "enclosing_backedge_instruction_ordinal": 0,
+      "enclosing_backedge_kind": "none",
+      "enclosing_backedge_successor_index": 0,
       "exit_compare_instruction_ordinal": 5,
       "enclosing_cycle": False,
+      "enclosing_header_instruction_ordinal": 0,
+      "enclosing_loop_block_count": 0,
+      "enclosing_loop_entry_edge_count": 0,
+      "enclosing_loop_exit_edge_count": 0,
+      "enclosing_loop_metadata": "none",
+      "enclosing_relation_identity": "none",
       "fail_closed_on_ambiguity": True,
       "function": function,
       "identity": (
@@ -1391,13 +1400,31 @@ long __wrap_syscall(long number, ...)
         body_call_inlined=True,
         body_call_source_instruction_count=2,
         caller_callee_call_count=1,
+        enclosing_backedge_instruction_ordinal=7,
+        enclosing_backedge_kind="conditional",
+        enclosing_backedge_successor_index=1,
         enclosing_cycle=True,
+        enclosing_header_instruction_ordinal=1,
+        enclosing_loop_block_count=2,
+        enclosing_loop_entry_edge_count=1,
+        enclosing_loop_exit_edge_count=1,
+        enclosing_loop_metadata="llvm.loop",
+        enclosing_relation_identity=(
+            "llvm-enclosing-cycle:constant_delay:1:7:1:conditional:"
+            "blocks=2:entries=1:exits=1"),
         transform="llvm-callsite-always-inline")
-    inlined_program = b"".join((
+    self.assertEqual(
+        request.validate_constant_countdown_loops([inline_relation]),
+        [inline_relation])
+    self.assertEqual(
+        successor_image.validate_constant_countdown_loops([inline_relation]),
+        [inline_relation])
+    canonical_inlined_loop = b"".join((
         instruction(request.BPF_MOV64_IMM, 0),
         instruction(request.BPF_EXIT),
         instruction(request.BPF_EXIT),
     ))
+    inlined_program = canonical_inlined_loop
     inline_owners = [
         {"id": owner_id, "aliases": [relation["function"]], "bytes": 16},
         {"id": callee_id, "aliases": [relation["body_call_function"]],
@@ -1412,7 +1439,7 @@ long __wrap_syscall(long number, ...)
     self.assertEqual(inlinings[0]["canonical_remaining_direct_call_count"], 0)
     self.assertEqual(inlinings[0]["runtime_semantics"],
                      "exact-inlined-callee-body")
-    inlined_loop = bytearray(b"".join((
+    canonical_inlined_loop = b"".join((
         instruction(request.BPF_MOV64_IMM, 9, immediate=-100),
         instruction(request.BPF_MOV64_IMM, 1, immediate=7),
         instruction(request.BPF_CALL,
@@ -1424,7 +1451,8 @@ long __wrap_syscall(long number, ...)
         instruction(request.BPF_MOV64_IMM, 1),
         instruction(request.BPF_JNE_IMM, 1, offset=-8, immediate=1),
         instruction(request.BPF_EXIT),
-    )))
+    ))
+    inlined_loop = bytearray(canonical_inlined_loop)
     inline_owners[0]["bytes"] = len(inlined_loop)
     inline_offsets = {owner_id: 0, callee_id: len(inlined_loop)}
     inline_projections = request.project_inlined_constant_countdown_loops(
@@ -1452,6 +1480,35 @@ long __wrap_syscall(long number, ...)
             escaped_loop, inline_owners, inline_offsets, {owner_id: 0},
             [inline_relation], set(), "sha256:" + "dc" * 32,
             "sha256:" + "ba" * 32), [])
+    outer_loop = bytearray(b"".join((
+        instruction(request.BPF_MOV64_IMM, 6),
+        instruction(request.BPF_MOV64_IMM, 7, immediate=1),
+        canonical_inlined_loop[:-8],
+        instruction(request.BPF_ADD64_IMM, 6, immediate=1),
+        instruction(request.BPF_JLT_IMM, 6, offset=-12, immediate=4),
+        instruction(request.BPF_EXIT),
+    )))
+    inline_owners[0]["bytes"] = len(outer_loop)
+    outer_offsets = {owner_id: 0, callee_id: len(outer_loop)}
+    outer_inner_projections = \
+        request.project_inlined_constant_countdown_loops(
+            outer_loop, inline_owners, outer_offsets, {owner_id: 0},
+            [inline_relation], set(), "sha256:" + "dc" * 32,
+            "sha256:" + "ba" * 32)
+    self.assertEqual(len(outer_inner_projections), 1)
+    outer_projections = request.project_enclosing_countdown_cycles(
+        outer_loop, inline_owners, {owner_id: 0}, [inline_relation],
+        outer_inner_projections,
+        {outer_inner_projections[0]["backedge_instruction"]},
+        "sha256:" + "dc" * 32, "sha256:" + "ba" * 32)
+    self.assertEqual(len(outer_projections), 1)
+    self.assertEqual(outer_projections[0]["loop_start_instruction"], 1)
+    self.assertEqual(outer_projections[0]["backedge_instruction"], 12)
+    self.assertEqual(outer_projections[0]["bpf_loop_entry_edge_count"], 1)
+    self.assertEqual(outer_projections[0]["bpf_loop_exit_edge_count"], 1)
+    self.assertEqual(
+        bytes(outer_loop[12 * 8:13 * 8]),
+        instruction(request.BPF_MOV64_REG, 6, 6))
     residual_call = b"".join((
         instruction(request.BPF_CALL, source=request.BPF_PSEUDO_CALL,
                     immediate=1),
@@ -3967,7 +4024,7 @@ entry:
       pre_inline_ir = transformed.read_text()
       inlined_ir = inlined.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v40")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v41")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
@@ -4002,6 +4059,20 @@ entry:
                        2)
       self.assertEqual(nested_countdown["caller_callee_call_count"], 1)
       self.assertTrue(nested_countdown["enclosing_cycle"])
+      self.assertEqual(
+          (nested_countdown["enclosing_header_instruction_ordinal"],
+           nested_countdown["enclosing_backedge_instruction_ordinal"],
+           nested_countdown["enclosing_backedge_successor_index"],
+           nested_countdown["enclosing_backedge_kind"],
+           nested_countdown["enclosing_loop_block_count"],
+           nested_countdown["enclosing_loop_entry_edge_count"],
+           nested_countdown["enclosing_loop_exit_edge_count"],
+           nested_countdown["enclosing_loop_metadata"]),
+          (2, 11, 1, "conditional", 3, 1, 1, "llvm.loop"))
+      self.assertEqual(
+          nested_countdown["enclosing_relation_identity"],
+          "llvm-enclosing-cycle:exact_nested_countdown_inline:2:11:1:"
+          "conditional:blocks=3:entries=1:exits=1")
       self.assertTrue(nested_countdown["body_call_inlined"])
       self.assertEqual(nested_countdown["transform"],
                        "llvm-callsite-always-inline")

@@ -1398,6 +1398,240 @@ def project_inlined_constant_countdown_loops(
     return projections
 
 
+def bpf_conditional_cycle_backedges(body: bytes) -> list[dict[str, Any]]:
+    """Find reachable single-backedge conditional BPF cycle regions."""
+    if not body or len(body) & 7:
+        fail("canonical BPF conditional cycle is not instruction aligned")
+    count = len(body) // 8
+    starts: set[int] = set()
+    index = 0
+    while index < count:
+        starts.add(index)
+        if body[index * 8] == BPF_LDDW:
+            if index + 1 >= count:
+                fail("canonical BPF conditional cycle LDDW is truncated")
+            index += 2
+        else:
+            index += 1
+
+    successors: dict[int, list[int]] = {}
+    predecessors: dict[int, list[int]] = collections.defaultdict(list)
+    for index in sorted(starts):
+        opcode, _, offset, immediate = struct.unpack_from(
+            "<BBhi", body, index * 8)
+        if opcode == BPF_EXIT:
+            edges: list[int] = []
+        elif opcode == BPF_LDDW:
+            edges = [index + 2]
+        elif opcode in (BPF_CALL, 0x8d):
+            edges = [index + 1]
+        elif opcode & 0x07 in (5, 6):
+            displacement = immediate if opcode == 0x06 else offset
+            edges = [index + 1 + displacement]
+            if opcode & 0xf0:
+                edges.append(index + 1)
+        else:
+            edges = [index + 1]
+        if any(edge != count and edge not in starts for edge in edges):
+            fail("canonical BPF conditional cycle edge is not an instruction")
+        successors[index] = edges
+        for edge in edges:
+            if edge != count:
+                predecessors[edge].append(index)
+
+    reachable: set[int] = set()
+    pending = [0]
+    while pending:
+        index = pending.pop()
+        if index == count or index in reachable:
+            continue
+        if index not in starts:
+            fail("canonical BPF conditional cycle reachability is malformed")
+        reachable.add(index)
+        pending.extend(successors[index])
+
+    candidates = []
+    for backedge in sorted(reachable):
+        opcode, registers, offset, immediate = struct.unpack_from(
+            "<BBhi", body, backedge * 8)
+        displacement = immediate if opcode == 0x06 else offset
+        target = backedge + 1 + displacement
+        if (opcode in (BPF_CALL, 0x8d) or opcode & 0x07 not in (5, 6) or
+                not opcode & 0xf0 or displacement >= 0 or
+                target not in starts or backedge + 1 not in starts or
+                registers & 15 > 9):
+            continue
+        forward: set[int] = set()
+        pending = [target]
+        while pending:
+            index = pending.pop()
+            if index == count or index in forward:
+                continue
+            forward.add(index)
+            pending.extend(successors[index])
+        reverse: set[int] = set()
+        pending = [target]
+        while pending:
+            index = pending.pop()
+            if index in reverse:
+                continue
+            reverse.add(index)
+            pending.extend(predecessors[index])
+        members = forward & reverse
+        if (backedge not in members or backedge + 1 in members or
+                target not in members):
+            continue
+        backward_edges = [
+            (source, destination)
+            for source in sorted(members)
+            for destination in successors[source]
+            if destination in members and destination <= source]
+        if backward_edges != [(backedge, target)]:
+            continue
+        entry_edge_count = sum(
+            source in reachable and source not in members
+            for member in members for source in predecessors[member])
+        exit_edge_count = sum(
+            destination == count or destination not in members
+            for member in members for destination in successors[member])
+        if not entry_edge_count or not exit_edge_count:
+            continue
+        candidates.append({
+            "backedge": backedge,
+            "target": target,
+            "member_instructions": sorted(members),
+            "loop_instruction_count": len(members),
+            "entry_edge_count": entry_edge_count,
+            "exit_edge_count": exit_edge_count,
+            "condition_register": registers & 15,
+        })
+    return candidates
+
+
+def project_enclosing_countdown_cycles(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        body_offsets: Mapping[str, int], relations: Sequence[Mapping[str, Any]],
+        countdown_projections: Sequence[Mapping[str, Any]],
+        excluded_backedges: set[int], sidecar_sha256: str,
+        llvm_sha256: str) -> list[dict[str, Any]]:
+    """Project conditional cycles enclosing authenticated countdown loops."""
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    projections_by_relation: dict[str, Mapping[str, Any]] = {}
+    for projection in countdown_projections:
+        identity = projection["source_relation_identity"]
+        if identity in projections_by_relation:
+            fail("LLVM countdown projection relation is duplicated")
+        projections_by_relation[identity] = projection
+
+    groups: dict[
+        tuple[str, str], list[tuple[Mapping[str, Any], Mapping[str, Any]]]] = \
+        collections.defaultdict(list)
+    for relation in relations:
+        if (not relation["enclosing_cycle"] or
+                relation["enclosing_backedge_kind"] != "conditional" or
+                relation["identity"] not in projections_by_relation):
+            continue
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM enclosing countdown component identity is not unique")
+        groups[(matches[0]["id"], relation["enclosing_relation_identity"])] \
+            .append((relation, projections_by_relation[relation["identity"]]))
+
+    projected_backedges: set[int] = set()
+    projections = []
+    for (owner_identity, enclosing_identity), grouped_relations in \
+            sorted(groups.items()):
+        owner = next(value for value in owners
+                     if value["id"] == owner_identity)
+        signature = {
+            (relation["enclosing_header_instruction_ordinal"],
+             relation["enclosing_backedge_instruction_ordinal"],
+             relation["enclosing_backedge_successor_index"],
+             relation["enclosing_loop_block_count"],
+             relation["enclosing_loop_entry_edge_count"],
+             relation["enclosing_loop_exit_edge_count"])
+            for relation, _ in grouped_relations}
+        if len(signature) != 1:
+            fail("LLVM enclosing countdown relation identity is ambiguous")
+        source_signature = next(iter(signature))
+        output_start = body_offsets[owner_identity]
+        instruction_base = output_start // 8
+        body = bytes(program[output_start:output_start + owner["bytes"]])
+        anchors = {
+            projection["countdown_initialization_instruction"] -
+            instruction_base
+            for _, projection in grouped_relations}
+        candidates = [
+            candidate for candidate in bpf_conditional_cycle_backedges(body)
+            if anchors <= set(candidate["member_instructions"]) and
+            candidate["entry_edge_count"] == source_signature[4] and
+            candidate["exit_edge_count"] == source_signature[5]]
+        if not candidates:
+            continue
+        if len(candidates) != 1:
+            fail("LLVM enclosing countdown BPF mapping is ambiguous")
+        candidate = candidates[0]
+        global_backedge = instruction_base + candidate["backedge"]
+        if (global_backedge in excluded_backedges or
+                global_backedge in projected_backedges):
+            fail("LLVM enclosing countdown BPF backedge is duplicated")
+        original = body[
+            candidate["backedge"] * 8:(candidate["backedge"] + 1) * 8]
+        condition_register = candidate["condition_register"]
+        specialized = struct.pack(
+            "<BBhi", BPF_MOV64_REG,
+            condition_register | condition_register << 4, 0, 0)
+        place = output_start + candidate["backedge"] * 8
+        program[place:place + 8] = specialized
+        projected_backedges.add(global_backedge)
+        source_relation_identities = sorted(
+            relation["identity"] for relation, _ in grouped_relations)
+        nested_projection_identities = sorted(
+            projection["identity"] for _, projection in grouped_relations)
+        projections.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-llvm-enclosing-countdown-cycle-v1",
+                enclosing_identity, owner_identity, source_relation_identities,
+                nested_projection_identities, sidecar_sha256, llvm_sha256,
+                original, specialized),
+            "source_enclosing_relation_identity": enclosing_identity,
+            "source_relation_identities": source_relation_identities,
+            "nested_countdown_projection_identities":
+                nested_projection_identities,
+            "source_sidecar_sha256": sidecar_sha256,
+            "resolved_llvm_sha256": llvm_sha256,
+            "component_identity": owner_identity,
+            "source_enclosing_header_instruction_ordinal":
+                source_signature[0],
+            "source_enclosing_backedge_instruction_ordinal":
+                source_signature[1],
+            "source_enclosing_backedge_successor_index": source_signature[2],
+            "source_enclosing_loop_block_count": source_signature[3],
+            "bpf_loop_instruction_count":
+                candidate["loop_instruction_count"],
+            "bpf_loop_entry_edge_count": candidate["entry_edge_count"],
+            "bpf_loop_exit_edge_count": candidate["exit_edge_count"],
+            "loop_start_instruction":
+                instruction_base + candidate["target"],
+            "backedge_instruction": global_backedge,
+            "verifier_backedge_executions": 0,
+            "original_canonical_backedge_bpf_hex": original.hex(),
+            "verifier_projected_backedge_bpf_hex": specialized.hex(),
+            "verifier_projection":
+                "single-pass-llvm-authenticated-enclosing-countdown-cycle",
+            "publication_requires_exact_native_control_flow_restoration":
+                True,
+            "native_fallback": 0,
+        })
+    return projections
+
+
 def project_constant_countdown_loops(
         program: bytearray, owners: Sequence[Mapping[str, Any]],
         entry_offsets: Mapping[str, int], body_offsets: Mapping[str, int],
@@ -4842,7 +5076,12 @@ CONSTANT_COUNTDOWN_LOOP_REQUIRED = {
     "body_call_source_instruction_count", "caller_callee_call_count",
     "countdown_decrement", "countdown_decrement_instruction_ordinal",
     "countdown_incoming_count", "countdown_phi_instruction_ordinal",
-    "enclosing_cycle", "exit_compare_instruction_ordinal",
+    "enclosing_backedge_instruction_ordinal", "enclosing_backedge_kind",
+    "enclosing_backedge_successor_index", "enclosing_cycle",
+    "enclosing_header_instruction_ordinal", "enclosing_loop_block_count",
+    "enclosing_loop_entry_edge_count", "enclosing_loop_exit_edge_count",
+    "enclosing_loop_metadata", "enclosing_relation_identity",
+    "exit_compare_instruction_ordinal",
     "fail_closed_on_ambiguity",
     "function", "identity", "initial_value", "loop_instruction_count",
     "loop_metadata", "relation_kind", "transform",
@@ -4866,6 +5105,10 @@ def validate_constant_countdown_loops(
         "caller_callee_call_count", "countdown_decrement",
         "countdown_decrement_instruction_ordinal",
         "countdown_incoming_count", "countdown_phi_instruction_ordinal",
+        "enclosing_backedge_instruction_ordinal",
+        "enclosing_backedge_successor_index",
+        "enclosing_header_instruction_ordinal", "enclosing_loop_block_count",
+        "enclosing_loop_entry_edge_count", "enclosing_loop_exit_edge_count",
         "exit_compare_instruction_ordinal", "initial_value",
         "loop_instruction_count",
     )
@@ -4904,6 +5147,45 @@ def validate_constant_countdown_loops(
             all(candidate["enclosing_cycle"] is True and
                 0 < candidate["body_call_source_instruction_count"] <= 32
                 for candidate in group))
+        if record["enclosing_cycle"] is True:
+            expected_enclosing_identity = (
+                "llvm-enclosing-cycle:" + record["function"] + ":" +
+                f"{record['enclosing_header_instruction_ordinal']}:" +
+                f"{record['enclosing_backedge_instruction_ordinal']}:" +
+                f"{record['enclosing_backedge_successor_index']}:" +
+                record["enclosing_backedge_kind"] + ":blocks=" +
+                f"{record['enclosing_loop_block_count']}:entries=" +
+                f"{record['enclosing_loop_entry_edge_count']}:exits=" +
+                f"{record['enclosing_loop_exit_edge_count']}")
+            enclosing_admissible = (
+                0 < record["enclosing_header_instruction_ordinal"] <
+                ordinals[0] and
+                record["enclosing_backedge_instruction_ordinal"] >
+                ordinals[4] and
+                record["enclosing_backedge_kind"] in
+                {"conditional", "unconditional"} and
+                record["enclosing_backedge_successor_index"] in
+                ({0, 1} if record["enclosing_backedge_kind"] ==
+                 "conditional" else {0}) and
+                2 <= record["enclosing_loop_block_count"] <= 8192 and
+                1 <= record["enclosing_loop_entry_edge_count"] <= 8192 and
+                0 <= record["enclosing_loop_exit_edge_count"] <= 8192 and
+                (record["enclosing_backedge_kind"] != "conditional" or
+                 record["enclosing_loop_exit_edge_count"] > 0) and
+                record["enclosing_loop_metadata"] == "llvm.loop" and
+                record["enclosing_relation_identity"] ==
+                expected_enclosing_identity)
+        else:
+            enclosing_admissible = (
+                record["enclosing_backedge_instruction_ordinal"] == 0 and
+                record["enclosing_backedge_kind"] == "none" and
+                record["enclosing_backedge_successor_index"] == 0 and
+                record["enclosing_header_instruction_ordinal"] == 0 and
+                record["enclosing_loop_block_count"] == 0 and
+                record["enclosing_loop_entry_edge_count"] == 0 and
+                record["enclosing_loop_exit_edge_count"] == 0 and
+                record["enclosing_loop_metadata"] == "none" and
+                record["enclosing_relation_identity"] == "none")
         if (any(value <= 0 for value in ordinals) or
                 not ordinals[0] < ordinals[1] < ordinals[2] < \
                 ordinals[3] < ordinals[4] or
@@ -4929,6 +5211,7 @@ def validate_constant_countdown_loops(
                     "authentication-only-no-ir-rewrite") or
                 type(record["body_call_inlined"]) is not bool or
                 type(record["enclosing_cycle"]) is not bool or
+                not enclosing_admissible or
                 record["identity"] != expected_identity or
                 record["fail_closed_on_ambiguity"] is not True):
             fail("LLVM constant countdown sidecar is not admissible")
@@ -5478,7 +5761,7 @@ def load_pointer_provenance(
             "stack_local_initializers", "terminal_effect_calls",
             "terminal_sink_loops"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v40":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v41":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -8439,9 +8722,21 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         inlined_constant_countdown_projections)
     constant_countdown_projections.sort(
         key=lambda value: value["backedge_instruction"])
+    enclosing_countdown_cycle_projections = \
+        project_enclosing_countdown_cycles(
+            program, selected, body_offsets,
+            pointer_provenance["constant_countdown_loops"],
+            constant_countdown_projections,
+            quiescent_retry_backedges | {
+                projection["backedge_instruction"]
+                for projection in constant_countdown_projections},
+            pointer_provenance["sidecar_sha256"],
+            pointer_provenance["llvm_sha256"])
     constant_countdown_backedges = {
         projection["backedge_instruction"]
-        for projection in constant_countdown_projections}
+        for projection in constant_countdown_projections} | {
+            projection["backedge_instruction"]
+            for projection in enclosing_countdown_cycle_projections}
 
     mutable_retry_specializations = []
     mutable_retry_backedges: set[int] = set()
@@ -10234,6 +10529,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             koperation_induction_projections,
         "verifier_constant_countdown_projections":
             constant_countdown_projections,
+        "verifier_enclosing_countdown_cycle_projections":
+            enclosing_countdown_cycle_projections,
         "verifier_nested_countdown_call_inlinings":
             nested_countdown_call_inlinings,
         "verifier_masked_pointer_index_projections":
