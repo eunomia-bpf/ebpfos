@@ -1184,6 +1184,8 @@ def project_constant_countdown_loops(
         str, list[tuple[Mapping[str, Any], str]]] = \
         collections.defaultdict(list)
     for relation in relations:
+        if relation["body_call_inlined"]:
+            continue
         matches = list(owners_by_alias.get(relation["function"], {}).values())
         if not matches:
             continue
@@ -1386,6 +1388,90 @@ def project_constant_countdown_loops(
                     "native_fallback": 0,
                 })
     return projections
+
+
+def authenticate_nested_countdown_call_inlinings(
+        program: bytes, owners: Sequence[Mapping[str, Any]],
+        entry_offsets: Mapping[str, int], body_offsets: Mapping[str, int],
+        calls: Sequence[Mapping[str, Any]],
+        relations: Sequence[Mapping[str, Any]], sidecar_sha256: str,
+        llvm_sha256: str) -> list[dict[str, Any]]:
+    """Bind LLVM-inlined nested countdown calls to an absent BPF call edge."""
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    calls_by_instruction: dict[int, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for binding in calls:
+        instruction = binding.get("instruction")
+        if isinstance(instruction, int) and not isinstance(instruction, bool):
+            calls_by_instruction[instruction].append(binding)
+
+    records = []
+    for relation in relations:
+        if not relation["body_call_inlined"]:
+            continue
+        caller_matches = list(
+            owners_by_alias.get(relation["function"], {}).values())
+        callee_matches = list(owners_by_alias.get(
+            relation["body_call_function"], {}).values())
+        if not caller_matches:
+            continue
+        if len(caller_matches) != 1 or len(callee_matches) != 1:
+            fail("LLVM nested countdown inline binding is not unique")
+        caller = caller_matches[0]
+        callee = callee_matches[0]
+        output_start = body_offsets[caller["id"]]
+        instruction_base = output_start // 8
+        body = bytes(program[output_start:output_start + caller["bytes"]])
+        remaining_calls = []
+        index = 0
+        while index < len(body) // 8:
+            opcode, registers, offset, immediate = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            if opcode == BPF_LDDW:
+                index += 2
+                continue
+            if opcode == BPF_CALL:
+                global_instruction = instruction_base + index
+                target_identity = None
+                if registers >> 4 == BPF_PSEUDO_CALL:
+                    target = global_instruction + 1 + immediate
+                    if target == entry_offsets[callee["id"]] // 8:
+                        target_identity = callee["id"]
+                for binding in calls_by_instruction.get(
+                        global_instruction, []):
+                    if binding.get("target_component_identity") == \
+                            callee["id"]:
+                        if target_identity is not None:
+                            fail("LLVM nested countdown inline call is ambiguous")
+                        target_identity = callee["id"]
+                if target_identity is not None:
+                    remaining_calls.append(global_instruction)
+            index += 1
+        if remaining_calls:
+            fail("LLVM nested countdown callsite was not inlined")
+        records.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-llvm-nested-countdown-callsite-inline-v1",
+                relation["identity"], caller["id"], callee["id"],
+                sidecar_sha256, llvm_sha256),
+            "source_relation_identity": relation["identity"],
+            "source_relation": dict(relation),
+            "source_sidecar_sha256": sidecar_sha256,
+            "resolved_llvm_sha256": llvm_sha256,
+            "caller_component_identity": caller["id"],
+            "inlined_callee_component_identity": callee["id"],
+            "source_caller_callee_call_count":
+                relation["caller_callee_call_count"],
+            "canonical_remaining_direct_call_count": 0,
+            "verifier_transform": "llvm-callsite-always-inline",
+            "runtime_semantics": "exact-inlined-callee-body",
+            "native_fallback": 0,
+        })
+    return records
 
 
 def project_koperation_induction_loops(
@@ -4509,10 +4595,13 @@ CONSTANT_COUNTDOWN_LOOP_REQUIRED = {
     "backedge_instruction_ordinal", "backedge_predicate",
     "backedge_successor_index", "body_call_argument",
     "body_call_argument_bits", "body_call_function",
+    "body_call_inline_instruction_budget", "body_call_inlined",
     "body_call_instruction_ordinal", "body_call_signature",
+    "body_call_source_instruction_count", "caller_callee_call_count",
     "countdown_decrement", "countdown_decrement_instruction_ordinal",
     "countdown_incoming_count", "countdown_phi_instruction_ordinal",
-    "exit_compare_instruction_ordinal", "fail_closed_on_ambiguity",
+    "enclosing_cycle", "exit_compare_instruction_ordinal",
+    "fail_closed_on_ambiguity",
     "function", "identity", "initial_value", "loop_instruction_count",
     "loop_metadata", "relation_kind", "transform",
 }
@@ -4530,23 +4619,30 @@ def validate_constant_countdown_loops(
     integer_fields = (
         "backedge_instruction_ordinal", "backedge_successor_index",
         "body_call_argument", "body_call_argument_bits",
-        "body_call_instruction_ordinal", "countdown_decrement",
+        "body_call_inline_instruction_budget",
+        "body_call_instruction_ordinal", "body_call_source_instruction_count",
+        "caller_callee_call_count", "countdown_decrement",
         "countdown_decrement_instruction_ordinal",
         "countdown_incoming_count", "countdown_phi_instruction_ordinal",
         "exit_compare_instruction_ordinal", "initial_value",
         "loop_instruction_count",
     )
+    if any(not isinstance(record["function"], str) or
+           not record["function"] or
+           not isinstance(record["body_call_function"], str) or
+           not record["body_call_function"] or
+           not isinstance(record["identity"], str) or
+           not record["identity"] or
+           any(type(record[field]) is not int for field in integer_fields)
+           for record in records):
+        fail("LLVM constant countdown sidecar is not admissible")
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = \
+        collections.defaultdict(list)
+    for record in records:
+        groups[(record["function"], record["body_call_function"])].append(
+            record)
     keys = []
     for record in records:
-        if (not isinstance(record["function"], str) or
-                not record["function"] or
-                not isinstance(record["body_call_function"], str) or
-                not record["body_call_function"] or
-                not isinstance(record["identity"], str) or
-                not record["identity"] or
-                any(type(record[field]) is not int
-                    for field in integer_fields)):
-            fail("LLVM constant countdown sidecar is not admissible")
         ordinals = (
             record["countdown_phi_instruction_ordinal"],
             record["countdown_decrement_instruction_ordinal"],
@@ -4560,6 +4656,12 @@ def validate_constant_countdown_loops(
             f"{record['countdown_decrement']}:{ordinals[1]}:" +
             f"{ordinals[2]}->{record['body_call_function']}(" +
             f"{record['body_call_argument']}):{ordinals[3]}:{ordinals[4]}")
+        group = groups[(record["function"], record["body_call_function"])]
+        expected_inline = (
+            len(group) == record["caller_callee_call_count"] and
+            all(candidate["enclosing_cycle"] is True and
+                0 < candidate["body_call_source_instruction_count"] <= 32
+                for candidate in group))
         if (any(value <= 0 for value in ordinals) or
                 not ordinals[0] < ordinals[1] < ordinals[2] < \
                 ordinals[3] < ordinals[4] or
@@ -4568,7 +4670,11 @@ def validate_constant_countdown_loops(
                 "decrement-equals-zero-exits" or
                 not 0 <= record["body_call_argument"] <= 0xffffffffffffffff or
                 record["body_call_argument_bits"] != 64 or
+                record["body_call_inline_instruction_budget"] != 32 or
+                record["body_call_inlined"] is not expected_inline or
                 record["body_call_signature"] != "void(i64)" or
+                not 0 <= record["body_call_source_instruction_count"] <= 32 or
+                record["caller_callee_call_count"] < 1 or
                 record["countdown_decrement"] != 1 or
                 record["countdown_incoming_count"] != 2 or
                 not 1 <= record["initial_value"] <= 4096 or
@@ -4576,15 +4682,23 @@ def validate_constant_countdown_loops(
                 record["loop_metadata"] != "llvm.loop.mustprogress" or
                 record["relation_kind"] !=
                 "finite-constant-countdown-call-loop" or
-                record["transform"] !=
-                "authentication-only-no-ir-rewrite" or
+                record["transform"] != (
+                    "llvm-callsite-always-inline" if expected_inline else
+                    "authentication-only-no-ir-rewrite") or
+                type(record["body_call_inlined"]) is not bool or
+                type(record["enclosing_cycle"]) is not bool or
                 record["identity"] != expected_identity or
                 record["fail_closed_on_ambiguity"] is not True):
             fail("LLVM constant countdown sidecar is not admissible")
         keys.append((record["function"],
                      record["backedge_instruction_ordinal"]))
     if (keys != sorted(keys) or len(set(keys)) != len(keys) or
-            len({record["identity"] for record in records}) != len(records)):
+            len({record["identity"] for record in records}) != len(records) or
+            any(record["body_call_inlined"] and
+                len(groups[(record["function"],
+                            record["body_call_function"])]) !=
+                record["caller_callee_call_count"]
+                for record in records)):
         fail("LLVM constant countdown sidecar is not admissible")
     return records
 
@@ -5122,7 +5236,7 @@ def load_pointer_provenance(
             "stack_local_initializers", "terminal_effect_calls",
             "terminal_sink_loops"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v39":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v40":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -8058,6 +8172,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "backedge_instructions": global_backedges,
         })
 
+    nested_countdown_call_inlinings = \
+        authenticate_nested_countdown_call_inlinings(
+            bytes(program), selected, entry_offsets, body_offsets, calls,
+            pointer_provenance["constant_countdown_loops"],
+            pointer_provenance["sidecar_sha256"],
+            pointer_provenance["llvm_sha256"])
     constant_countdown_projections = project_constant_countdown_loops(
         program, selected, entry_offsets, body_offsets, calls,
         pointer_provenance["constant_countdown_loops"],
@@ -9858,6 +9978,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             koperation_induction_projections,
         "verifier_constant_countdown_projections":
             constant_countdown_projections,
+        "verifier_nested_countdown_call_inlinings":
+            nested_countdown_call_inlinings,
         "verifier_masked_pointer_index_projections":
             masked_pointer_index_projections,
         "verifier_pointer_projection_accesses":

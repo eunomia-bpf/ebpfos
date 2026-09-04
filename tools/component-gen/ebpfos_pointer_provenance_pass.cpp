@@ -381,6 +381,10 @@ struct ConstantCountdownLoop {
   uint64_t initial_value = 0;
   uint64_t decrement_value = 0;
   uint64_t body_call_argument = 0;
+  unsigned body_call_source_instruction_count = 0;
+  unsigned caller_callee_call_count = 0;
+  bool enclosing_cycle = false;
+  bool body_call_inlined = false;
 };
 
 struct TerminalSinkLoop {
@@ -2740,19 +2744,35 @@ std::vector<ConstantCountdownLoop> discover_constant_countdown_loops(
                         continue;
                     unsigned header_edges = 0;
                     unsigned backedge_successor_index = 0;
+                    LLVMBasicBlockRef exit_block = nullptr;
                     for (unsigned successor = 0; successor < 2; ++successor) {
-                        if (LLVMGetSuccessor(backedge, successor) != header)
+                        if (LLVMGetSuccessor(backedge, successor) != header) {
+                            exit_block = LLVMGetSuccessor(backedge, successor);
                             continue;
+                        }
                         backedge_successor_index = successor;
                         ++header_edges;
                     }
-                    if (header_edges != 1 || backedge_successor_index != 1)
+                    if (header_edges != 1 || backedge_successor_index != 1 ||
+                        !exit_block)
                         continue;
+                    unsigned body_call_source_instruction_count = 0;
+                    for (LLVMBasicBlockRef block =
+                             LLVMGetFirstBasicBlock(callee);
+                         block; block = LLVMGetNextBasicBlock(block))
+                        for (LLVMValueRef instruction =
+                                 LLVMGetFirstInstruction(block);
+                             instruction;
+                             instruction = LLVMGetNextInstruction(instruction))
+                            if (!debug_intrinsic_call(instruction))
+                                ++body_call_source_instruction_count;
                     candidates.push_back({
                         function, induction, decrement, body_call,
                         exit_compare, backedge, backedge_successor_index,
                         LLVMConstIntGetZExtValue(initial), 1,
-                        LLVMConstIntGetZExtValue(call_argument)});
+                        LLVMConstIntGetZExtValue(call_argument),
+                        body_call_source_instruction_count, 0,
+                        block_reaches(exit_block, header), false});
                 }
             }
             if (candidates.size() == 1)
@@ -2772,6 +2792,65 @@ std::vector<ConstantCountdownLoop> discover_constant_countdown_loops(
             loops[index - 1].backedge == loops[index].backedge)
             fail("LLVM constant countdown loop identity is ambiguous");
     return loops;
+}
+
+void inline_nested_constant_countdown_body_calls(
+    LLVMContextRef context, std::vector<ConstantCountdownLoop> &loops) {
+    static constexpr unsigned inline_instruction_budget = 32;
+    static constexpr char alwaysinline_name[] = "alwaysinline";
+    const unsigned alwaysinline_kind = LLVMGetEnumAttributeKindForName(
+        alwaysinline_name, sizeof(alwaysinline_name) - 1);
+    if (!alwaysinline_kind)
+        fail("LLVM alwaysinline attribute is unavailable");
+    static constexpr char noinline_name[] = "noinline";
+    const unsigned noinline_kind = LLVMGetEnumAttributeKindForName(
+        noinline_name, sizeof(noinline_name) - 1);
+
+    for (ConstantCountdownLoop &relation : loops) {
+        LLVMValueRef callee = LLVMGetCalledValue(relation.body_call);
+        unsigned direct_calls = 0;
+        for (LLVMBasicBlockRef block =
+                 LLVMGetFirstBasicBlock(relation.function);
+             block; block = LLVMGetNextBasicBlock(block))
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+                 instruction;
+                 instruction = LLVMGetNextInstruction(instruction))
+                direct_calls += LLVMIsACallInst(instruction) &&
+                                !debug_intrinsic_call(instruction) &&
+                                LLVMGetCalledValue(instruction) == callee;
+        relation.caller_callee_call_count = direct_calls;
+    }
+
+    for (size_t index = 0; index < loops.size(); ++index) {
+        ConstantCountdownLoop &relation = loops[index];
+        if (relation.body_call_inlined || !relation.enclosing_cycle ||
+            !relation.body_call_source_instruction_count ||
+            relation.body_call_source_instruction_count >
+                inline_instruction_budget)
+            continue;
+        LLVMValueRef callee = LLVMGetCalledValue(relation.body_call);
+        std::vector<size_t> group;
+        for (size_t candidate = 0; candidate < loops.size(); ++candidate)
+            if (loops[candidate].function == relation.function &&
+                LLVMGetCalledValue(loops[candidate].body_call) == callee)
+                group.push_back(candidate);
+        if (group.size() != relation.caller_callee_call_count ||
+            std::any_of(group.begin(), group.end(), [&](size_t candidate) {
+                return !loops[candidate].enclosing_cycle ||
+                       !loops[candidate].body_call_source_instruction_count ||
+                       loops[candidate].body_call_source_instruction_count >
+                           inline_instruction_budget;
+            }))
+            continue;
+        if (noinline_kind)
+            LLVMRemoveEnumAttributeAtIndex(callee, ~0U, noinline_kind);
+        for (size_t candidate : group) {
+            LLVMAddCallSiteAttribute(
+                loops[candidate].body_call, ~0U,
+                LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+            loops[candidate].body_call_inlined = true;
+        }
+    }
 }
 
 bool parameter_pointer_address(LLVMModuleRef module, LLVMValueRef function,
@@ -6709,8 +6788,10 @@ guard_arena_offset(context, builder, relation.null_compare,
       discover_pointer_traversal_loops(module);
   const std::vector<KOperationInductionLoop> koperation_induction_loops =
       discover_koperation_induction_loops(module);
-  const std::vector<ConstantCountdownLoop> constant_countdown_loops =
+  std::vector<ConstantCountdownLoop> constant_countdown_loops =
       discover_constant_countdown_loops(module);
+  inline_nested_constant_countdown_body_calls(
+      context, constant_countdown_loops);
   const std::vector<MaskedPointerIndex> masked_pointer_indices =
       discover_masked_pointer_indices(module);
   const std::vector<ScalarPointerOffset> scalar_pointer_offsets =
@@ -6755,7 +6836,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v39\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v40\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -7579,9 +7660,16 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"body_call_argument_bits\": 64,\n"
             << "      \"body_call_function\": \"" << escape(callee)
             << "\",\n"
+            << "      \"body_call_inline_instruction_budget\": 32,\n"
+            << "      \"body_call_inlined\": "
+            << (relation.body_call_inlined ? "true" : "false") << ",\n"
             << "      \"body_call_instruction_ordinal\": "
             << call_ordinal << ",\n"
             << "      \"body_call_signature\": \"void(i64)\",\n"
+            << "      \"body_call_source_instruction_count\": "
+            << relation.body_call_source_instruction_count << ",\n"
+            << "      \"caller_callee_call_count\": "
+            << relation.caller_callee_call_count << ",\n"
             << "      \"countdown_decrement\": "
             << relation.decrement_value << ",\n"
             << "      \"countdown_decrement_instruction_ordinal\": "
@@ -7591,6 +7679,8 @@ guard_arena_offset(context, builder, relation.null_compare,
             << induction_ordinal << ",\n"
             << "      \"exit_compare_instruction_ordinal\": "
             << compare_ordinal << ",\n"
+            << "      \"enclosing_cycle\": "
+            << (relation.enclosing_cycle ? "true" : "false") << ",\n"
             << "      \"fail_closed_on_ambiguity\": true,\n"
             << "      \"function\": \""
             << escape(name(relation.function)) << "\",\n"
@@ -7601,8 +7691,11 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"loop_metadata\": \"llvm.loop.mustprogress\",\n"
             << "      \"relation_kind\": "
                "\"finite-constant-countdown-call-loop\",\n"
-            << "      \"transform\": "
-               "\"authentication-only-no-ir-rewrite\"\n"
+            << "      \"transform\": \""
+            << (relation.body_call_inlined
+                    ? "llvm-callsite-always-inline"
+                    : "authentication-only-no-ir-rewrite")
+            << "\"\n"
             << "    }"
             << (index + 1 == constant_countdown_loops.size() ? "\n"
                                                               : ",\n");

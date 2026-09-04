@@ -281,13 +281,18 @@ def constant_countdown_fixture(
       "body_call_argument": 4295000,
       "body_call_argument_bits": 64,
       "body_call_function": "delay_once",
+      "body_call_inline_instruction_budget": 32,
+      "body_call_inlined": False,
       "body_call_instruction_ordinal": 4,
       "body_call_signature": "void(i64)",
+      "body_call_source_instruction_count": 0,
+      "caller_callee_call_count": 1,
       "countdown_decrement": 1,
       "countdown_decrement_instruction_ordinal": 3,
       "countdown_incoming_count": 2,
       "countdown_phi_instruction_ordinal": 2,
       "exit_compare_instruction_ordinal": 5,
+      "enclosing_cycle": False,
       "fail_closed_on_ambiguity": True,
       "function": function,
       "identity": (
@@ -1327,6 +1332,10 @@ long __wrap_syscall(long number, ...)
     with self.assertRaisesRegex(
         request.RequestError, "sidecar is not admissible"):
       request.validate_constant_countdown_loops([malformed])
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_constant_countdown_loops([
+          dict(relation, body_call_inlined=True)])
 
     def instruction(opcode: int, destination: int = 0, source: int = 0,
                     offset: int = 0, immediate: int = 0) -> bytes:
@@ -1376,6 +1385,46 @@ long __wrap_syscall(long number, ...)
     self.assertEqual(
         projections[0]["body_call_component_identity"], callee_id)
     self.assertEqual(projections[0]["body_call_relocation_id"], relocation_id)
+
+    inline_relation = dict(
+        relation,
+        body_call_inlined=True,
+        body_call_source_instruction_count=2,
+        caller_callee_call_count=1,
+        enclosing_cycle=True,
+        transform="llvm-callsite-always-inline")
+    inlined_program = b"".join((
+        instruction(request.BPF_MOV64_IMM, 0),
+        instruction(request.BPF_EXIT),
+        instruction(request.BPF_EXIT),
+    ))
+    inline_owners = [
+        {"id": owner_id, "aliases": [relation["function"]], "bytes": 16},
+        {"id": callee_id, "aliases": [relation["body_call_function"]],
+         "bytes": 8},
+    ]
+    inlinings = request.authenticate_nested_countdown_call_inlinings(
+        inlined_program, inline_owners,
+        {owner_id: 0, callee_id: 16}, {owner_id: 0, callee_id: 16}, [],
+        [inline_relation], "sha256:" + "dc" * 32,
+        "sha256:" + "ba" * 32)
+    self.assertEqual(len(inlinings), 1)
+    self.assertEqual(inlinings[0]["canonical_remaining_direct_call_count"], 0)
+    self.assertEqual(inlinings[0]["runtime_semantics"],
+                     "exact-inlined-callee-body")
+    residual_call = b"".join((
+        instruction(request.BPF_CALL, source=request.BPF_PSEUDO_CALL,
+                    immediate=1),
+        instruction(request.BPF_EXIT),
+        instruction(request.BPF_EXIT),
+    ))
+    with self.assertRaisesRegex(
+        request.RequestError, "callsite was not inlined"):
+      request.authenticate_nested_countdown_call_inlinings(
+          residual_call, inline_owners,
+          {owner_id: 0, callee_id: 16}, {owner_id: 0, callee_id: 16}, [],
+          [inline_relation], "sha256:" + "dc" * 32,
+          "sha256:" + "ba" * 32)
 
     unmatched = bytearray(program)
     unmatched[7 * 8:8 * 8] = instruction(
@@ -3340,6 +3389,36 @@ declare void @delay_once(i64)
 declare void @__ebpfos_koperation_a91ebb3a4a6283bb102dc9149110052335d5fb24cf2033a0995b949851c865bb()
 declare i64 @__ebpfos_koperation_abababababababababababababababababababababababababababababababab(i64)
 
+define internal void @nested_countdown_body(i64 %value) #995 {
+entry:
+  call void @delay_once(i64 %value)
+  ret void
+}
+
+define i64 @exact_nested_countdown_inline(i64 %limit) {
+entry:
+  br label %outer
+
+outer:
+  %outer.index = phi i64 [ 0, %entry ], [ %outer.next, %inner.exit ]
+  br label %inner
+
+inner:
+  %remaining = phi i64 [ 100, %outer ], [ %decremented, %inner ]
+  %decremented = add nsw i64 %remaining, -1
+  call void @nested_countdown_body(i64 4295000)
+  %exhausted = icmp eq i64 %decremented, 0
+  br i1 %exhausted, label %inner.exit, label %inner, !llvm.loop !999997
+
+inner.exit:
+  %outer.next = add nuw i64 %outer.index, 1
+  %done = icmp uge i64 %outer.next, %limit
+  br i1 %done, label %exit, label %outer, !llvm.loop !999997
+
+exit:
+  ret i64 %outer.next
+}
+
 define void @exact_constant_countdown() {
 entry:
   br label %loop
@@ -3424,6 +3503,8 @@ exit:
 
 !999997 = distinct !{!999997, !999998}
 !999998 = !{!"llvm.loop.mustprogress"}
+
+attributes #995 = { noinline }
 """
 
       terminal_definition = """
@@ -3837,10 +3918,16 @@ entry:
       subprocess.run(
           ["opt", "--passes=verify", "-disable-output", str(transformed)],
           check=True)
+      inlined = tmp_path / "inlined.ll"
+      subprocess.run(
+          ["opt", "--passes=always-inline,verify", "-S", str(transformed),
+           "-o", str(inlined)],
+          check=True)
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
+      inlined_ir = inlined.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v39")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v40")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
@@ -3863,6 +3950,31 @@ entry:
            countdowns[0]["body_call_function"],
            countdowns[0]["body_call_argument"]),
           (100, 1, "delay_once", 4295000))
+      self.assertFalse(countdowns[0]["body_call_inlined"])
+      nested_countdowns = [
+          relation for relation in payload["constant_countdown_loops"]
+          if relation["function"] == "exact_nested_countdown_inline"]
+      self.assertEqual(len(nested_countdowns), 1)
+      nested_countdown = nested_countdowns[0]
+      self.assertEqual(nested_countdown["body_call_function"],
+                       "nested_countdown_body")
+      self.assertEqual(nested_countdown["body_call_source_instruction_count"],
+                       2)
+      self.assertEqual(nested_countdown["caller_callee_call_count"], 1)
+      self.assertTrue(nested_countdown["enclosing_cycle"])
+      self.assertTrue(nested_countdown["body_call_inlined"])
+      self.assertEqual(nested_countdown["transform"],
+                       "llvm-callsite-always-inline")
+      nested_pre_inline = re.search(
+          r"define[^@]*@exact_nested_countdown_inline\([^}]+\}",
+          pre_inline_ir)
+      nested_inlined = re.search(
+          r"define[^@]*@exact_nested_countdown_inline\([^}]+\}",
+          inlined_ir)
+      self.assertIsNotNone(nested_pre_inline)
+      self.assertIsNotNone(nested_inlined)
+      self.assertIn("@nested_countdown_body", nested_pre_inline.group(0))
+      self.assertNotIn("@nested_countdown_body", nested_inlined.group(0))
       self.assertEqual(
           request.validate_koperation_induction_loops(
               payload["koperation_induction_loops"]),
