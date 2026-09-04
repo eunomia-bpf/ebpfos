@@ -67,6 +67,7 @@ MAX_POINTER_TRAVERSAL_LOOPS = 8192
 MAX_KOPERATION_INDUCTION_LOOPS = 8192
 MAX_CONSTANT_COUNTDOWN_LOOPS = 8192
 MAX_TERMINAL_SINK_LOOPS = 8192
+MAX_READ_CONSISTENCY_RETRY_LOOPS = 8192
 MAX_MASKED_POINTER_INDICES = 8192
 TERMINAL_SOURCE_TEMPLATE = "pause"
 TERMINAL_SOURCE_TEMPLATE_SHA256 = source_component.sha256_bytes(
@@ -571,6 +572,180 @@ def bind_terminal_sink_koperation_sequences(
             "terminal_koperation_sequence_bpf_hex": sequence.hex(),
         })
     return bindings
+
+
+def bpf_read_consistency_retry_backedges(
+        body: bytes) -> list[dict[str, int]]:
+    """Find conditional retry edges to unique-entry cyclic BPF regions."""
+    if not body or len(body) & 7:
+        fail("canonical BPF read-consistency retry is not instruction aligned")
+    count = len(body) // 8
+    starts: set[int] = set()
+    index = 0
+    while index < count:
+        starts.add(index)
+        if body[index * 8] == BPF_LDDW:
+            if index + 1 >= count:
+                fail("canonical BPF read-consistency retry LDDW is truncated")
+            index += 2
+        else:
+            index += 1
+
+    successors: dict[int, list[int]] = {}
+    predecessors: dict[int, list[int]] = collections.defaultdict(list)
+    for index in sorted(starts):
+        opcode, _, offset, immediate = struct.unpack_from(
+            "<BBhi", body, index * 8)
+        if opcode == BPF_EXIT:
+            edges: list[int] = []
+        elif opcode == BPF_LDDW:
+            edges = [index + 2]
+        elif opcode in (BPF_CALL, 0x8d):
+            edges = [index + 1]
+        elif opcode & 0x07 in (5, 6):
+            displacement = immediate if opcode == 0x06 else offset
+            edges = [index + 1 + displacement]
+            if opcode & 0xf0:
+                edges.append(index + 1)
+        else:
+            edges = [index + 1]
+        if any(edge != count and edge not in starts for edge in edges):
+            fail("canonical BPF read-consistency edge is not an instruction")
+        successors[index] = edges
+        for edge in edges:
+            if edge != count:
+                predecessors[edge].append(index)
+
+    reachable: set[int] = set()
+    pending = [0]
+    while pending:
+        index = pending.pop()
+        if index == count or index in reachable:
+            continue
+        if index not in starts:
+            fail("canonical BPF read-consistency reachability is malformed")
+        reachable.add(index)
+        pending.extend(successors[index])
+
+    candidates = []
+    for gate in sorted(reachable):
+        opcode, registers, offset, immediate = struct.unpack_from(
+            "<BBhi", body, gate * 8)
+        if (opcode in (BPF_CALL, 0x8d) or
+                opcode & 0x07 not in (5, 6) or not opcode & 0xf0):
+            continue
+        target = gate + 1 + (immediate if opcode == 0x06 else offset)
+        fallthrough = gate + 1
+        if target not in starts or fallthrough not in starts or \
+                target == fallthrough:
+            continue
+
+        forward: set[int] = set()
+        pending = [target]
+        while pending:
+            instruction = pending.pop()
+            if instruction == count or instruction in forward:
+                continue
+            forward.add(instruction)
+            pending.extend(successors[instruction])
+        reverse: set[int] = set()
+        pending = [target]
+        while pending:
+            instruction = pending.pop()
+            if instruction in reverse:
+                continue
+            reverse.add(instruction)
+            pending.extend(predecessors[instruction])
+        members = forward & reverse & reachable
+        if gate not in members or len(members) < 2 or \
+                fallthrough in members:
+            continue
+        entry_edges = [
+            (predecessor, member)
+            for member in members
+            for predecessor in predecessors[member]
+            if predecessor in reachable and predecessor not in members]
+        exit_edges = [
+            (member, successor)
+            for member in members
+            for successor in successors[member]
+            if successor not in members]
+        retry_edges = [
+            predecessor for predecessor in predecessors[target]
+            if predecessor in members]
+        if (not entry_edges or
+                {member for _, member in entry_edges} != {target} or
+                retry_edges != [gate] or not exit_edges):
+            continue
+        candidates.append({
+            "gate": gate,
+            "target": target,
+            "entry_edge_count": len(entry_edges),
+            "exit_edge_count": len(exit_edges),
+            "loop_instruction_count": len(members),
+        })
+    return candidates
+
+
+def bind_read_consistency_retry_koperation_sequences(
+        program: bytearray, canonical_body: bytes, component_start: int,
+        component_end: int, reservations: Sequence[int],
+        relations: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    if (component_start & 7 or component_end & 7 or
+            component_start + len(canonical_body) > component_end or
+            component_end > len(program) or len(reservations) != len(relations)
+            or any(reservation & 7 for reservation in reservations)):
+        fail("read-consistency KOperation reservation is malformed")
+    candidates = bpf_read_consistency_retry_backedges(canonical_body)
+    ordered_relations = sorted(
+        relations, key=lambda value: value["backedge_instruction_ordinal"])
+    if len(candidates) != 1 or len(ordered_relations) != 1:
+        fail("LLVM read-consistency retry BPF mapping is ambiguous")
+    relation = ordered_relations[0]
+    candidate = candidates[0]
+    reservation = reservations[0]
+    if (candidate["entry_edge_count"] != relation["entry_edge_count"] or
+            candidate["exit_edge_count"] != relation["exit_edge_count"] or
+            reservation < component_start + len(canonical_body) or
+            reservation + 24 > component_end or
+            bytes(program[reservation:reservation + 24]) != bytes(24)):
+        fail("read-consistency KOperation reservation differs")
+    component_instruction = component_start // 8
+    gate = component_instruction + candidate["gate"]
+    target = component_instruction + candidate["target"]
+    place = component_start + candidate["gate"] * 8
+    original = canonical_body[
+        candidate["gate"] * 8:(candidate["gate"] + 1) * 8]
+    if bytes(program[place:place + 8]) != original:
+        fail("read-consistency canonical retry edge changed before binding")
+    opcode, registers, _, immediate = struct.unpack("<BBhi", original)
+    if opcode & 0x07 == 0x06:
+        fail("read-consistency retry uses unsupported JMP32 JA encoding")
+    sidecar = reservation // 8
+    bridge_displacement = sidecar - gate - 1
+    if not 0 <= bridge_displacement < 1 << 15:
+        fail("read-consistency retry bridge exceeds BPF jump range")
+    bridge = struct.pack(
+        "<BBhi", opcode, registers, bridge_displacement, immediate)
+    sequence = terminal_koperation_sequence(
+        sidecar, target, relation["kfunc_btf_id"], relation["payload"])
+    program[place:place + 8] = bridge
+    program[reservation:reservation + 24] = sequence
+    return [{
+        "relation": dict(relation),
+        "canonical_retry_gate_instruction": gate,
+        "canonical_loop_header_instruction": target,
+        "terminal_sidecar_instruction": sidecar,
+        "terminal_call_instruction": sidecar + 1,
+        "terminal_native_backedge_instruction": sidecar + 2,
+        "terminal_native_backedge_target_instruction": target,
+        "bpf_loop_entry_edge_count": candidate["entry_edge_count"],
+        "bpf_loop_exit_edge_count": candidate["exit_edge_count"],
+        "bpf_loop_instruction_count": candidate["loop_instruction_count"],
+        "original_canonical_retry_gate_bpf_hex": original.hex(),
+        "terminal_retry_bridge_bpf_hex": bridge.hex(),
+        "terminal_koperation_sequence_bpf_hex": sequence.hex(),
+    }]
 
 
 def validate_terminal_koperation_pairs(
@@ -4493,6 +4668,115 @@ def validate_terminal_sink_loops(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+READ_CONSISTENCY_RETRY_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_relation",
+    "backedge_successor_index", "entry_edge_count", "exit_edge_count",
+    "exit_successor_index", "fail_closed_on_ambiguity", "function",
+    "function_return_bits", "guard_compare_instruction_ordinal",
+    "guard_compare_predicate", "guard_load_bits",
+    "guard_load_instruction_ordinal", "guard_load_ordering",
+    "guard_load_volatile", "header_instruction_ordinal", "identity",
+    "kfunc_btf_id", "kfunc_symbol", "koperation_call_count",
+    "loop_block_count", "loop_instruction_count", "loop_metadata",
+    "loop_mustprogress", "native_continuation",
+    "non_koperation_call_count", "non_stack_store_count", "payload",
+    "payload_encoding", "relation_kind", "retry_effect",
+    "stack_store_count", "transform", "volatile_load_count",
+}
+
+
+def validate_read_consistency_retry_loops(
+        records: Any) -> list[dict[str, Any]]:
+    """Validate source-authenticated volatile read-only retry backedges."""
+    if (not isinstance(records, list) or
+            len(records) > MAX_READ_CONSISTENCY_RETRY_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != READ_CONSISTENCY_RETRY_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM read-consistency retry sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "entry_edge_count", "exit_edge_count", "exit_successor_index",
+        "function_return_bits", "guard_compare_instruction_ordinal",
+        "guard_load_bits", "guard_load_instruction_ordinal",
+        "header_instruction_ordinal", "kfunc_btf_id",
+        "koperation_call_count", "loop_block_count",
+        "loop_instruction_count", "non_koperation_call_count",
+        "non_stack_store_count", "payload", "stack_store_count",
+        "volatile_load_count",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM read-consistency retry sidecar is not admissible")
+        ordinals = (
+            record["header_instruction_ordinal"],
+            record["guard_load_instruction_ordinal"],
+            record["guard_compare_instruction_ordinal"],
+            record["backedge_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-read-consistency-retry-loop:" + record["function"] +
+            f":{ordinals[0]}:{ordinals[1]}:{ordinals[2]}:{ordinals[3]}:" +
+            f"{record['loop_block_count']}:" +
+            f"{record['loop_instruction_count']}")
+        expected_retry_successor = (
+            1 if record["guard_compare_predicate"] == "eq-zero" else 0)
+        if (ordinals[0] != ordinals[1] or
+                not 0 < ordinals[0] < ordinals[2] < ordinals[3] or
+                record["backedge_successor_index"] !=
+                expected_retry_successor or
+                record["exit_successor_index"] !=
+                (expected_retry_successor ^ 1) or
+                record["backedge_relation"] !=
+                "volatile-nonzero-guard-to-loop-header" or
+                record["entry_edge_count"] != 1 or
+                record["exit_edge_count"] < 1 or
+                not 0 < record["function_return_bits"] <= 64 or
+                record["guard_compare_predicate"] not in
+                ("eq-zero", "ne-zero") or
+                not 0 < record["guard_load_bits"] <= 64 or
+                record["guard_load_ordering"] != "not-atomic" or
+                record["guard_load_volatile"] is not True or
+                not 0 < record["kfunc_btf_id"] <= 0xffffffff or
+                record["payload"] != record["kfunc_btf_id"] or
+                record["kfunc_symbol"] !=
+                "bpf_ebpfos_kprog_terminal_effect" or
+                record["koperation_call_count"] < 1 or
+                record["loop_block_count"] < 2 or
+                record["loop_instruction_count"] <
+                record["loop_block_count"] or
+                record["loop_metadata"] not in ("absent", "llvm.loop") or
+                record["loop_mustprogress"] is not False or
+                record["native_continuation"] !=
+                "conditional-retry-plus-exact-native-backedge" or
+                record["non_koperation_call_count"] != 0 or
+                record["non_stack_store_count"] != 0 or
+                record["payload_encoding"] != "terminal-kop-btf-id-v1" or
+                record["relation_kind"] !=
+                "volatile-read-consistency-conditional-retry" or
+                record["retry_effect"] !=
+                "pause-then-repeat-complete-snapshot" or
+                record["stack_store_count"] < 1 or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["volatile_load_count"] < 1 or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM read-consistency retry sidecar is not admissible")
+        keys.append((record["function"],
+                     record["backedge_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM read-consistency retry sidecar is not admissible")
+    return records
+
+
 KOPERATION_INDUCTION_LOOP_REQUIRED = {
     "backedge_instruction_ordinal", "backedge_predicate",
     "backedge_successor_index", "bound_compare_instruction_ordinal",
@@ -4831,13 +5115,14 @@ def load_pointer_provenance(
             "masked_pointer_indices",
             "mutable_propagations", "pointer_links", "progress_induction",
             "pointer_traversal_loops", "quiescent_retry_chunks",
+            "read_consistency_retry_loops",
             "scalar_pointer_offsets",
             "read_only_pointer_returns", "records",
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers", "terminal_effect_calls",
             "terminal_sink_loops"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v38":
+    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v39":
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -4848,6 +5133,8 @@ def load_pointer_provenance(
     validate_exact_aligned_copies(payload["exact_aligned_copies"])
     validate_terminal_effect_calls(payload["terminal_effect_calls"])
     validate_terminal_sink_loops(payload["terminal_sink_loops"])
+    validate_read_consistency_retry_loops(
+        payload["read_consistency_retry_loops"])
     validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
     validate_constant_countdown_loops(payload["constant_countdown_loops"])
     validate_koperation_induction_loops(
@@ -5966,12 +6253,33 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             key=lambda value: value["backedge_instruction_ordinal"])
         if len(relations) != 1:
             fail("LLVM terminal sink component is ambiguous")
+    selected_read_consistency_retries: dict[
+        str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for relation in pointer_provenance["read_consistency_retry_loops"]:
+        owners = [
+            owner for owner in selected
+            if relation["function"] in owner.get("aliases", [])]
+        if not owners:
+            continue
+        if len(owners) != 1:
+            fail("LLVM read-consistency retry sidecar does not bind one component")
+        selected_read_consistency_retries[owners[0]["id"]].append(relation)
+    for relations in selected_read_consistency_retries.values():
+        relations.sort(
+            key=lambda value: value["backedge_instruction_ordinal"])
+        if len(relations) != 1:
+            fail("LLVM read-consistency retry component is ambiguous")
     if (len(selected_terminal_effects) +
             sum(len(relations)
-                for relations in selected_terminal_sinks.values()) >
+                for relations in selected_terminal_sinks.values()) +
+            sum(len(relations)
+                for relations in
+                selected_read_consistency_retries.values()) >
             MAX_TERMINAL_KOP_PAIRS):
         fail("selected terminal KOperation sequence closure is too large")
-    if set(selected_terminal_effects) & set(selected_terminal_sinks):
+    if (set(selected_terminal_effects) & set(selected_terminal_sinks) or
+            set(selected_terminal_effects) &
+            set(selected_read_consistency_retries)):
         fail("terminal effect and sink relations overlap one component")
     terminal_effect_source_places = {
         candidate["relocation"]["target_arena_offset"]
@@ -6262,6 +6570,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     pending_void_return_bindings: list[dict[str, Any]] = []
     terminal_sink_reservations: dict[str, list[int]] = \
         collections.defaultdict(list)
+    read_consistency_retry_reservations: dict[str, list[int]] = \
+        collections.defaultdict(list)
     verifier_terminations = 0
     program = bytearray(prologue_bytes)
     for value in selected:
@@ -6384,6 +6694,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             program.extend(bytes(8))
         for _ in selected_terminal_sinks.get(value["id"], []):
             terminal_sink_reservations[value["id"]].append(len(program))
+            program.extend(bytes(24))
+        for _ in selected_read_consistency_retries.get(value["id"], []):
+            read_consistency_retry_reservations[value["id"]].append(
+                len(program))
             program.extend(bytes(24))
         for identity in value["identities"]:
             packed_sizes[identity] = len(program) - body_offsets[identity]
@@ -9176,6 +9490,76 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "native_fallback": 0,
             })
 
+    for owner in selected:
+        relations = selected_read_consistency_retries.get(owner["id"], [])
+        if not relations:
+            continue
+        component_start = body_offsets[owner["id"]]
+        component_end = component_start + packed_sizes[owner["id"]]
+        canonical_body = bytes(code[
+            owner["arena_offset"]:owner["arena_offset"] + owner["bytes"]])
+        bindings = bind_read_consistency_retry_koperation_sequences(
+            program, canonical_body, component_start, component_end,
+            read_consistency_retry_reservations[owner["id"]], relations)
+        for binding in bindings:
+            relation = binding["relation"]
+            sequence = bytes.fromhex(
+                binding["terminal_koperation_sequence_bpf_hex"])
+            original = bytes.fromhex(
+                binding["original_canonical_retry_gate_bpf_hex"])
+            bridge = bytes.fromhex(
+                binding["terminal_retry_bridge_bpf_hex"])
+            terminal_effect_pairs.append({
+                "terminal_binding_kind":
+                    "llvm-read-consistency-retry-backedge",
+                "source_relation_identity": relation["identity"],
+                "source_relation": relation,
+                "source_sidecar_sha256":
+                    pointer_provenance["sidecar_sha256"],
+                "resolved_llvm_sha256": pointer_provenance["llvm_sha256"],
+                "component_identity": owner["id"],
+                "component_body_instruction": component_start // 8,
+                "canonical_retry_gate_instruction":
+                    binding["canonical_retry_gate_instruction"],
+                "canonical_loop_header_instruction":
+                    binding["canonical_loop_header_instruction"],
+                "sidecar_instruction":
+                    binding["terminal_sidecar_instruction"],
+                "call_instruction": binding["terminal_call_instruction"],
+                "native_backedge_instruction":
+                    binding["terminal_native_backedge_instruction"],
+                "native_backedge_target_instruction":
+                    binding[
+                        "terminal_native_backedge_target_instruction"],
+                "bpf_loop_entry_edge_count":
+                    binding["bpf_loop_entry_edge_count"],
+                "bpf_loop_exit_edge_count":
+                    binding["bpf_loop_exit_edge_count"],
+                "bpf_loop_instruction_count":
+                    binding["bpf_loop_instruction_count"],
+                "source_control_relation": relation["backedge_relation"],
+                "terminal_effect_semantics":
+                    "failed-read-snapshot-pause-and-exact-native-retry-"
+                    "without-verifier-fallthrough",
+                "terminal_kfunc_btf_id": relation["kfunc_btf_id"],
+                "terminal_kfunc_symbol": relation["kfunc_symbol"],
+                "terminal_payload": relation["payload"],
+                "terminal_payload_encoding": relation["payload_encoding"],
+                "original_canonical_retry_gate_bpf_hex": original.hex(),
+                "original_canonical_retry_gate_sha256":
+                    source_component.sha256_bytes(original),
+                "terminal_retry_bridge_bpf_hex": bridge.hex(),
+                "terminal_retry_bridge_sha256":
+                    source_component.sha256_bytes(bridge),
+                "terminal_koperation_sequence_bpf_hex": sequence.hex(),
+                "terminal_koperation_sequence_sha256":
+                    source_component.sha256_bytes(sequence),
+                "semantics_preserving": True,
+                "projected_bytes_executable": True,
+                "publication_retains_terminal_sequence": True,
+                "native_fallback": 0,
+            })
+
     for binding in pending_void_return_bindings:
         component_identity = binding["component_identity"]
         component_start = body_offsets[component_identity]
@@ -9298,6 +9682,35 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 record["native_backedge_target_instruction"])
             identity_domain = \
                 "upstream-verifier-llvm-terminal-sink-koperation-sequence-v1"
+        elif binding_kind == "llvm-read-consistency-retry-backedge":
+            record["source_binding_identity"] = source_component.stable_id(
+                "upstream-verifier-llvm-read-consistency-retry-source-"
+                "binding-v1",
+                json.dumps(record["source_relation"], sort_keys=True,
+                           separators=(",", ":")),
+                record["source_sidecar_sha256"],
+                record["resolved_llvm_sha256"],
+                record["component_identity"],
+                record["canonical_retry_gate_instruction"],
+                record["canonical_loop_header_instruction"],
+                record["bpf_loop_entry_edge_count"],
+                record["bpf_loop_exit_edge_count"],
+                record["bpf_loop_instruction_count"],
+                record["source_control_relation"],
+                record["terminal_kfunc_symbol"],
+                record["terminal_kfunc_btf_id"],
+                record["terminal_payload"],
+                record["terminal_payload_encoding"],
+                record["original_canonical_retry_gate_sha256"],
+                record["terminal_retry_bridge_sha256"],
+                record["terminal_koperation_sequence_sha256"],
+                record["sidecar_instruction"],
+                record["call_instruction"],
+                record["native_backedge_instruction"],
+                record["native_backedge_target_instruction"])
+            identity_domain = (
+                "upstream-verifier-llvm-read-consistency-retry-"
+                "koperation-sequence-v1")
         else:
             fail("terminal KOperation binding kind is invalid")
         record["identity"] = source_component.stable_id(
@@ -9756,6 +10169,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 identity_domain = (
                     "upstream-verifier-llvm-terminal-sink-koperation-"
                     "sequence-v2")
+            elif binding_kind == "llvm-read-consistency-retry-backedge":
+                identity_domain = (
+                    "upstream-verifier-llvm-read-consistency-retry-"
+                    "koperation-sequence-v1")
             else:
                 fail("terminal KOperation binding kind is invalid")
             record["identity"] = source_component.stable_id(

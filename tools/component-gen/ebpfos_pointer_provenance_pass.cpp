@@ -95,6 +95,9 @@ LLVMValueRef LLVMIsAReturnInst(LLVMValueRef);
 LLVMValueRef LLVMIsASelectInst(LLVMValueRef);
 LLVMValueRef LLVMIsAICmpInst(LLVMValueRef);
 LLVMValueRef LLVMIsABranchInst(LLVMValueRef);
+LLVMValueRef LLVMIsAAtomicCmpXchgInst(LLVMValueRef);
+LLVMValueRef LLVMIsAAtomicRMWInst(LLVMValueRef);
+LLVMValueRef LLVMIsAFenceInst(LLVMValueRef);
 LLVMValueRef LLVMIsAUnreachableInst(LLVMValueRef);
 LLVMValueRef LLVMIsAIntToPtrInst(LLVMValueRef);
 LLVMValueRef LLVMIsAPtrToIntInst(LLVMValueRef);
@@ -390,6 +393,28 @@ struct TerminalSinkLoop {
   unsigned loop_instruction_count = 0;
   unsigned entry_edge_count = 0;
   unsigned nested_mustprogress_backedge_count = 0;
+};
+
+struct ReadConsistencyRetryLoop {
+  LLVMValueRef function = nullptr;
+  LLVMBasicBlockRef header = nullptr;
+  LLVMBasicBlockRef latch = nullptr;
+  LLVMValueRef header_instruction = nullptr;
+  LLVMValueRef guard_load = nullptr;
+  LLVMValueRef guard_compare = nullptr;
+  LLVMValueRef backedge = nullptr;
+  unsigned retry_successor_index = 0;
+  unsigned exit_successor_index = 0;
+  unsigned loop_block_count = 0;
+  unsigned loop_instruction_count = 0;
+  unsigned entry_edge_count = 0;
+  unsigned exit_edge_count = 0;
+  unsigned volatile_load_count = 0;
+  unsigned stack_store_count = 0;
+  unsigned koperation_call_count = 0;
+  unsigned function_return_bits = 0;
+  unsigned guard_load_bits = 0;
+  bool loop_metadata_present = false;
 };
 
 struct MaskedPointerIndex {
@@ -1396,6 +1421,9 @@ bool exact_value_users(LLVMValueRef value,
                        std::vector<LLVMValueRef> expected);
 bool constant_gep_byte_offset(LLVMModuleRef module, LLVMValueRef gep,
                               uint64_t &offset);
+bool constant_alloca_slice(LLVMModuleRef module, LLVMValueRef value,
+                           LLVMValueRef &alloca, uint64_t &offset,
+                           std::vector<LLVMValueRef> &seen);
 
 bool metadata_contains_mustprogress(LLVMValueRef metadata, unsigned depth,
                                     std::vector<LLVMValueRef> &seen) {
@@ -1591,6 +1619,244 @@ std::vector<TerminalSinkLoop> discover_terminal_sink_loops(
         if (relations[index - 1].function == relations[index].function &&
             relations[index - 1].backedge == relations[index].backedge)
             fail("LLVM terminal sink loop relation is ambiguous");
+    return relations;
+}
+
+std::vector<ReadConsistencyRetryLoop>
+discover_read_consistency_retry_loops(LLVMModuleRef module) {
+    std::vector<ReadConsistencyRetryLoop> relations;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        LLVMTypeRef function_type = LLVMGlobalGetValueType(function);
+        if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
+            LLVMIsFunctionVarArg(function_type))
+            continue;
+        LLVMTypeRef return_type = LLVMGetReturnType(function_type);
+        if (!return_type || LLVMGetTypeKind(return_type) != 8)
+            continue;
+        const unsigned function_return_bits =
+            LLVMGetIntTypeWidth(return_type);
+        if (!function_return_bits || function_return_bits > 64)
+            continue;
+
+        std::vector<LLVMBasicBlockRef> blocks;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block))
+            blocks.push_back(block);
+        if (blocks.empty())
+            continue;
+        auto block_index = [&](LLVMBasicBlockRef selected) {
+            auto position = std::find(blocks.begin(), blocks.end(), selected);
+            return position == blocks.end()
+                       ? blocks.size()
+                       : static_cast<size_t>(position - blocks.begin());
+        };
+        std::vector<std::vector<size_t>> successors(blocks.size());
+        std::vector<std::vector<size_t>> predecessors(blocks.size());
+        for (size_t index = 0; index < blocks.size(); ++index) {
+            LLVMValueRef terminator =
+                LLVMGetBasicBlockTerminator(blocks[index]);
+            if (!terminator)
+                continue;
+            for (unsigned edge = 0; edge < LLVMGetNumSuccessors(terminator);
+                 ++edge) {
+                const size_t target =
+                    block_index(LLVMGetSuccessor(terminator, edge));
+                if (target == blocks.size())
+                    fail("LLVM read-consistency retry successor leaves its function");
+                successors[index].push_back(target);
+                predecessors[target].push_back(index);
+            }
+        }
+        std::vector<bool> function_reachable(blocks.size(), false);
+        std::vector<size_t> pending{0};
+        function_reachable[0] = true;
+        for (size_t cursor = 0; cursor < pending.size(); ++cursor)
+            for (size_t successor : successors[pending[cursor]])
+                if (!function_reachable[successor]) {
+                    function_reachable[successor] = true;
+                    pending.push_back(successor);
+                }
+
+        for (size_t latch_index = 0; latch_index < blocks.size();
+             ++latch_index) {
+            LLVMValueRef backedge =
+                LLVMGetBasicBlockTerminator(blocks[latch_index]);
+            if (!function_reachable[latch_index] || !backedge ||
+                !LLVMIsABranchInst(backedge) ||
+                LLVMGetNumSuccessors(backedge) != 2 ||
+                has_mustprogress_loop_metadata(module, backedge))
+                continue;
+            LLVMValueRef guard_compare = LLVMGetOperand(backedge, 0);
+            if (!guard_compare || !LLVMIsAICmpInst(guard_compare) ||
+                !exact_value_users(guard_compare, {backedge}))
+                continue;
+            const unsigned predicate = LLVMGetICmpPredicate(guard_compare);
+            if (predicate != 32 && predicate != 33)
+                continue;
+            LLVMValueRef left = LLVMGetOperand(guard_compare, 0);
+            LLVMValueRef right = LLVMGetOperand(guard_compare, 1);
+            LLVMValueRef guard_load = nullptr;
+            LLVMValueRef zero = nullptr;
+            if (LLVMIsALoadInst(left) && LLVMIsAConstantInt(right)) {
+                guard_load = left;
+                zero = right;
+            } else if (LLVMIsALoadInst(right) && LLVMIsAConstantInt(left)) {
+                guard_load = right;
+                zero = left;
+            }
+            if (!guard_load || !zero || LLVMConstIntGetZExtValue(zero) ||
+                !LLVMGetVolatile(guard_load) ||
+                LLVMGetOrdering(guard_load) != 0 ||
+                LLVMGetTypeKind(LLVMTypeOf(guard_load)) != 8)
+                continue;
+            const unsigned guard_load_bits =
+                LLVMGetIntTypeWidth(LLVMTypeOf(guard_load));
+            if (!guard_load_bits || guard_load_bits > 64)
+                continue;
+
+            const unsigned retry_index = predicate == 32 ? 1 : 0;
+            const unsigned exit_index = retry_index ^ 1U;
+            LLVMBasicBlockRef header =
+                LLVMGetSuccessor(backedge, retry_index);
+            LLVMBasicBlockRef exit = LLVMGetSuccessor(backedge, exit_index);
+            const size_t header_index = block_index(header);
+            const size_t exit_block_index = block_index(exit);
+            if (header_index == blocks.size() ||
+                exit_block_index == blocks.size() ||
+                header_index == latch_index ||
+                !function_reachable[header_index] ||
+                LLVMGetInstructionParent(guard_load) != header)
+                continue;
+            LLVMValueRef header_instruction = LLVMGetFirstInstruction(header);
+            if (header_instruction != guard_load)
+                continue;
+
+            std::vector<bool> from_header(blocks.size(), false);
+            pending.assign(1, header_index);
+            from_header[header_index] = true;
+            for (size_t cursor = 0; cursor < pending.size(); ++cursor)
+                for (size_t successor : successors[pending[cursor]])
+                    if (!from_header[successor]) {
+                        from_header[successor] = true;
+                        pending.push_back(successor);
+                    }
+            std::vector<bool> to_header(blocks.size(), false);
+            pending.assign(1, header_index);
+            to_header[header_index] = true;
+            for (size_t cursor = 0; cursor < pending.size(); ++cursor)
+                for (size_t predecessor : predecessors[pending[cursor]])
+                    if (!to_header[predecessor]) {
+                        to_header[predecessor] = true;
+                        pending.push_back(predecessor);
+                    }
+            std::vector<bool> member(blocks.size(), false);
+            unsigned member_count = 0;
+            for (size_t index = 0; index < blocks.size(); ++index) {
+                member[index] = function_reachable[index] &&
+                                from_header[index] && to_header[index];
+                member_count += member[index];
+            }
+            if (member_count < 2 || !member[latch_index] ||
+                member[exit_block_index])
+                continue;
+
+            unsigned entry_edges = 0;
+            unsigned exit_edges = 0;
+            unsigned header_backedges = 0;
+            unsigned instructions = 0;
+            unsigned volatile_loads = 0;
+            unsigned stack_stores = 0;
+            unsigned koperation_calls = 0;
+            bool exact_read_only_retry = true;
+            for (size_t index = 0; index < blocks.size(); ++index) {
+                if (!member[index])
+                    continue;
+                instructions += block_instruction_count(blocks[index]);
+                for (size_t predecessor : predecessors[index]) {
+                    if (member[predecessor] ||
+                        !function_reachable[predecessor])
+                        continue;
+                    ++entry_edges;
+                    if (index != header_index)
+                        exact_read_only_retry = false;
+                }
+                for (size_t successor : successors[index]) {
+                    if (!member[successor])
+                        ++exit_edges;
+                    if (successor == header_index)
+                        ++header_backedges;
+                }
+                for (LLVMValueRef instruction =
+                         LLVMGetFirstInstruction(blocks[index]);
+                     instruction;
+                     instruction = LLVMGetNextInstruction(instruction)) {
+                    if (LLVMIsALoadInst(instruction)) {
+                        volatile_loads += LLVMGetVolatile(instruction) != 0;
+                        continue;
+                    }
+                    if (LLVMIsAStoreInst(instruction)) {
+                        LLVMValueRef alloca = nullptr;
+                        uint64_t offset = 0;
+                        std::vector<LLVMValueRef> seen;
+                        if (!constant_alloca_slice(
+                                module, LLVMGetOperand(instruction, 1),
+                                alloca, offset, seen) ||
+                            LLVMGetBasicBlockParent(
+                                LLVMGetInstructionParent(alloca)) != function) {
+                            exact_read_only_retry = false;
+                            break;
+                        }
+                        ++stack_stores;
+                        continue;
+                    }
+                    if (LLVMIsACallInst(instruction)) {
+                        LLVMValueRef callee = LLVMGetCalledValue(instruction);
+                        if (!callee || !LLVMIsAFunction(callee) ||
+                            generated_koperation_descriptor_identity(callee)
+                                .empty()) {
+                            exact_read_only_retry = false;
+                            break;
+                        }
+                        ++koperation_calls;
+                        continue;
+                    }
+                    if (LLVMIsAAtomicCmpXchgInst(instruction) ||
+                        LLVMIsAAtomicRMWInst(instruction) ||
+                        LLVMIsAFenceInst(instruction)) {
+                        exact_read_only_retry = false;
+                        break;
+                    }
+                }
+                if (!exact_read_only_retry)
+                    break;
+            }
+            if (!exact_read_only_retry || entry_edges != 1 ||
+                exit_edges < 1 || header_backedges != 1 ||
+                !volatile_loads || !stack_stores || !koperation_calls)
+                continue;
+
+            relations.push_back(
+                {function, header, blocks[latch_index], header_instruction,
+                 guard_load, guard_compare, backedge, retry_index, exit_index,
+                 member_count, instructions, entry_edges, exit_edges,
+                 volatile_loads, stack_stores, koperation_calls,
+                 function_return_bits, guard_load_bits,
+                 has_loop_metadata(module, backedge)});
+        }
+    }
+    std::sort(relations.begin(), relations.end(),
+              [](const ReadConsistencyRetryLoop &left,
+                 const ReadConsistencyRetryLoop &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  return instruction_ordinal(left.function, left.backedge) <
+                         instruction_ordinal(right.function, right.backedge);
+              });
+    for (size_t index = 1; index < relations.size(); ++index)
+        if (relations[index - 1].function == relations[index].function &&
+            relations[index - 1].header == relations[index].header)
+            fail("LLVM read-consistency retry relation is ambiguous");
     return relations;
 }
 
@@ -6122,6 +6388,9 @@ int main(int argc, char **argv) {
       discover_terminal_effect_calls(module);
   const std::vector<TerminalSinkLoop> terminal_sink_loops =
       discover_terminal_sink_loops(module);
+  const std::vector<ReadConsistencyRetryLoop>
+      read_consistency_retry_loops =
+          discover_read_consistency_retry_loops(module);
   const std::vector<QuiescentRetryChunk> quiescent_retry_chunks =
       discover_quiescent_retry_chunks(module);
   materialize_quiescent_retry_chunks(context, quiescent_retry_chunks);
@@ -6248,7 +6517,8 @@ int main(int argc, char **argv) {
       dump, "FUNC", "bpf_rdonly_cast");
   const uint32_t terminal_effect_kfunc_btf_id =
       resolve_terminal_effect_kfunc_btf_id(
-          !terminal_effect_calls.empty() || !terminal_sink_loops.empty(),
+          !terminal_effect_calls.empty() || !terminal_sink_loops.empty() ||
+              !read_consistency_retry_loops.empty(),
           dump);
   materialize_read_only_pointer_returns(
       context, module, pointer_type, kfunc_btf_id, dump,
@@ -6485,7 +6755,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v38\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v39\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -7091,6 +7361,95 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"authentication-only-no-ir-rewrite\"\n"
             << "    }"
             << (index + 1 == terminal_sink_loops.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"read_consistency_retry_loops\": [\n";
+  for (size_t index = 0; index < read_consistency_retry_loops.size();
+       ++index) {
+    const ReadConsistencyRetryLoop &relation =
+        read_consistency_retry_loops[index];
+    const unsigned header_ordinal = instruction_ordinal(
+        relation.function, relation.header_instruction);
+    const unsigned guard_load_ordinal = instruction_ordinal(
+        relation.function, relation.guard_load);
+    const unsigned guard_compare_ordinal = instruction_ordinal(
+        relation.function, relation.guard_compare);
+    const unsigned backedge_ordinal = instruction_ordinal(
+        relation.function, relation.backedge);
+    const std::string identity =
+        "llvm-read-consistency-retry-loop:" + name(relation.function) +
+        ":" + std::to_string(header_ordinal) + ":" +
+        std::to_string(guard_load_ordinal) + ":" +
+        std::to_string(guard_compare_ordinal) + ":" +
+        std::to_string(backedge_ordinal) + ":" +
+        std::to_string(relation.loop_block_count) + ":" +
+        std::to_string(relation.loop_instruction_count);
+    sidecar << "    {\n"
+            << "      \"backedge_instruction_ordinal\": "
+            << backedge_ordinal << ",\n"
+            << "      \"backedge_relation\": "
+               "\"volatile-nonzero-guard-to-loop-header\",\n"
+            << "      \"backedge_successor_index\": "
+            << relation.retry_successor_index << ",\n"
+            << "      \"entry_edge_count\": "
+            << relation.entry_edge_count << ",\n"
+            << "      \"exit_edge_count\": "
+            << relation.exit_edge_count << ",\n"
+            << "      \"exit_successor_index\": "
+            << relation.exit_successor_index << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"function_return_bits\": "
+            << relation.function_return_bits << ",\n"
+            << "      \"guard_compare_instruction_ordinal\": "
+            << guard_compare_ordinal << ",\n"
+            << "      \"guard_compare_predicate\": \""
+            << (relation.retry_successor_index == 1 ? "eq-zero" : "ne-zero")
+            << "\",\n"
+            << "      \"guard_load_bits\": "
+            << relation.guard_load_bits << ",\n"
+            << "      \"guard_load_instruction_ordinal\": "
+            << guard_load_ordinal << ",\n"
+            << "      \"guard_load_ordering\": \"not-atomic\",\n"
+            << "      \"guard_load_volatile\": true,\n"
+            << "      \"header_instruction_ordinal\": "
+            << header_ordinal << ",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"kfunc_btf_id\": "
+            << terminal_effect_kfunc_btf_id << ",\n"
+            << "      \"kfunc_symbol\": "
+               "\"bpf_ebpfos_kprog_terminal_effect\",\n"
+            << "      \"koperation_call_count\": "
+            << relation.koperation_call_count << ",\n"
+            << "      \"loop_block_count\": "
+            << relation.loop_block_count << ",\n"
+            << "      \"loop_instruction_count\": "
+            << relation.loop_instruction_count << ",\n"
+            << "      \"loop_metadata\": \""
+            << (relation.loop_metadata_present ? "llvm.loop" : "absent")
+            << "\",\n"
+            << "      \"loop_mustprogress\": false,\n"
+            << "      \"native_continuation\": "
+               "\"conditional-retry-plus-exact-native-backedge\",\n"
+            << "      \"non_koperation_call_count\": 0,\n"
+            << "      \"non_stack_store_count\": 0,\n"
+            << "      \"payload\": "
+            << terminal_effect_kfunc_btf_id << ",\n"
+            << "      \"payload_encoding\": \"terminal-kop-btf-id-v1\",\n"
+            << "      \"relation_kind\": "
+               "\"volatile-read-consistency-conditional-retry\",\n"
+            << "      \"retry_effect\": "
+               "\"pause-then-repeat-complete-snapshot\",\n"
+            << "      \"stack_store_count\": "
+            << relation.stack_store_count << ",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\",\n"
+            << "      \"volatile_load_count\": "
+            << relation.volatile_load_count << "\n"
+            << "    }"
+            << (index + 1 == read_consistency_retry_loops.size()
+                    ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"quiescent_retry_chunks\": [\n";

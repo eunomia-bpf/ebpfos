@@ -702,6 +702,115 @@ def validate_terminal_sink_loops(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+READ_CONSISTENCY_RETRY_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_relation",
+    "backedge_successor_index", "entry_edge_count", "exit_edge_count",
+    "exit_successor_index", "fail_closed_on_ambiguity", "function",
+    "function_return_bits", "guard_compare_instruction_ordinal",
+    "guard_compare_predicate", "guard_load_bits",
+    "guard_load_instruction_ordinal", "guard_load_ordering",
+    "guard_load_volatile", "header_instruction_ordinal", "identity",
+    "kfunc_btf_id", "kfunc_symbol", "koperation_call_count",
+    "loop_block_count", "loop_instruction_count", "loop_metadata",
+    "loop_mustprogress", "native_continuation",
+    "non_koperation_call_count", "non_stack_store_count", "payload",
+    "payload_encoding", "relation_kind", "retry_effect",
+    "stack_store_count", "transform", "volatile_load_count",
+}
+MAX_READ_CONSISTENCY_RETRY_LOOPS = 8192
+
+
+def validate_read_consistency_retry_loops(
+        records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_READ_CONSISTENCY_RETRY_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != READ_CONSISTENCY_RETRY_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM read-consistency retry sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "entry_edge_count", "exit_edge_count", "exit_successor_index",
+        "function_return_bits", "guard_compare_instruction_ordinal",
+        "guard_load_bits", "guard_load_instruction_ordinal",
+        "header_instruction_ordinal", "kfunc_btf_id",
+        "koperation_call_count", "loop_block_count",
+        "loop_instruction_count", "non_koperation_call_count",
+        "non_stack_store_count", "payload", "stack_store_count",
+        "volatile_load_count",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM read-consistency retry sidecar is not admissible")
+        ordinals = (
+            record["header_instruction_ordinal"],
+            record["guard_load_instruction_ordinal"],
+            record["guard_compare_instruction_ordinal"],
+            record["backedge_instruction_ordinal"],
+        )
+        expected_identity = (
+            "llvm-read-consistency-retry-loop:" + record["function"] +
+            f":{ordinals[0]}:{ordinals[1]}:{ordinals[2]}:{ordinals[3]}:" +
+            f"{record['loop_block_count']}:" +
+            f"{record['loop_instruction_count']}")
+        expected_retry_successor = (
+            1 if record["guard_compare_predicate"] == "eq-zero" else 0)
+        if (ordinals[0] != ordinals[1] or
+                not 0 < ordinals[0] < ordinals[2] < ordinals[3] or
+                record["backedge_successor_index"] !=
+                expected_retry_successor or
+                record["exit_successor_index"] !=
+                (expected_retry_successor ^ 1) or
+                record["backedge_relation"] !=
+                "volatile-nonzero-guard-to-loop-header" or
+                record["entry_edge_count"] != 1 or
+                record["exit_edge_count"] < 1 or
+                not 0 < record["function_return_bits"] <= 64 or
+                record["guard_compare_predicate"] not in
+                ("eq-zero", "ne-zero") or
+                not 0 < record["guard_load_bits"] <= 64 or
+                record["guard_load_ordering"] != "not-atomic" or
+                record["guard_load_volatile"] is not True or
+                not 0 < record["kfunc_btf_id"] <= 0xffffffff or
+                record["payload"] != record["kfunc_btf_id"] or
+                record["kfunc_symbol"] !=
+                "bpf_ebpfos_kprog_terminal_effect" or
+                record["koperation_call_count"] < 1 or
+                record["loop_block_count"] < 2 or
+                record["loop_instruction_count"] <
+                record["loop_block_count"] or
+                record["loop_metadata"] not in ("absent", "llvm.loop") or
+                record["loop_mustprogress"] is not False or
+                record["native_continuation"] !=
+                "conditional-retry-plus-exact-native-backedge" or
+                record["non_koperation_call_count"] != 0 or
+                record["non_stack_store_count"] != 0 or
+                record["payload_encoding"] != "terminal-kop-btf-id-v1" or
+                record["relation_kind"] !=
+                "volatile-read-consistency-conditional-retry" or
+                record["retry_effect"] !=
+                "pause-then-repeat-complete-snapshot" or
+                record["stack_store_count"] < 1 or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["volatile_load_count"] < 1 or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM read-consistency retry sidecar is not admissible")
+        keys.append((record["function"],
+                     record["backedge_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM read-consistency retry sidecar is not admissible")
+    return records
+
+
 KOPERATION_INDUCTION_LOOP_REQUIRED = {
     "backedge_instruction_ordinal", "backedge_predicate",
     "backedge_successor_index", "bound_compare_instruction_ordinal",
@@ -2175,6 +2284,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "terminal_effect_calls")
             terminal_sink_loops = provenance_payload.get(
                 "terminal_sink_loops")
+            read_consistency_retry_loops = provenance_payload.get(
+                "read_consistency_retry_loops")
             quiescent_retry_chunks = provenance_payload.get(
                 "quiescent_retry_chunks")
             constant_countdown_loops = provenance_payload.get(
@@ -2203,6 +2314,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             validate_exact_aligned_copies(exact_aligned_copies)
             validate_terminal_effect_calls(terminal_effect_calls)
             validate_terminal_sink_loops(terminal_sink_loops)
+            validate_read_consistency_retry_loops(
+                read_consistency_retry_loops)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
             validate_constant_countdown_loops(constant_countdown_loops)
             validate_koperation_induction_loops(koperation_induction_loops)
@@ -2337,6 +2450,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "masked_pointer_indices",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "pointer_traversal_loops",
+                    "read_consistency_retry_loops",
                     "scalar_pointer_offsets",
                     "read_only_pointer_returns", "records",
                     "stack_local_copies", "stack_local_fills",
@@ -2344,7 +2458,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "terminal_sink_loops",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v38" or
+                    "ebpfos-llvm-pointer-provenance-v39" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

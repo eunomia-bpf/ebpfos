@@ -130,6 +130,49 @@ def terminal_sink_fixture(
   }
 
 
+def read_consistency_retry_fixture(
+    function: str = "read_consistent",
+    kfunc_btf_id: int = 4_000_000_000) -> dict:
+  return {
+      "backedge_instruction_ordinal": 12,
+      "backedge_relation": "volatile-nonzero-guard-to-loop-header",
+      "backedge_successor_index": 1,
+      "entry_edge_count": 1,
+      "exit_edge_count": 2,
+      "exit_successor_index": 0,
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "function_return_bits": 64,
+      "guard_compare_instruction_ordinal": 11,
+      "guard_compare_predicate": "eq-zero",
+      "guard_load_bits": 64,
+      "guard_load_instruction_ordinal": 2,
+      "guard_load_ordering": "not-atomic",
+      "guard_load_volatile": True,
+      "header_instruction_ordinal": 2,
+      "identity": (
+          f"llvm-read-consistency-retry-loop:{function}:2:2:11:12:4:11"),
+      "kfunc_btf_id": kfunc_btf_id,
+      "kfunc_symbol": "bpf_ebpfos_kprog_terminal_effect",
+      "koperation_call_count": 1,
+      "loop_block_count": 4,
+      "loop_instruction_count": 11,
+      "loop_metadata": "absent",
+      "loop_mustprogress": False,
+      "native_continuation":
+          "conditional-retry-plus-exact-native-backedge",
+      "non_koperation_call_count": 0,
+      "non_stack_store_count": 0,
+      "payload": kfunc_btf_id,
+      "payload_encoding": "terminal-kop-btf-id-v1",
+      "relation_kind": "volatile-read-consistency-conditional-retry",
+      "retry_effect": "pause-then-repeat-complete-snapshot",
+      "stack_store_count": 1,
+      "transform": "authentication-only-no-ir-rewrite",
+      "volatile_load_count": 2,
+  }
+
+
 def quiescent_fixture(function: str = "cooperative_retry") -> dict:
   return {
       "backedge_instruction_ordinal": 30,
@@ -1701,6 +1744,7 @@ long __wrap_syscall(long number, ...)
         "masked_pointer_indices": [],
         "pointer_traversal_loops": [],
         "quiescent_retry_chunks": [],
+        "read_consistency_retry_loops": [],
         "read_only_pointer_returns": [],
         "records": [],
         "scalar_pointer_offsets": [],
@@ -1730,6 +1774,129 @@ long __wrap_syscall(long number, ...)
     self.assertEqual(packaged["source_relation"], relation)
     self.assertEqual(packaged["native_backedge_target_instruction"],
                      metadata["component_layout"][0]["body_instruction"] + 2)
+    self.assertEqual(
+        request.validate_terminal_koperation_pairs(
+            packed, terminal_records, []),
+        (relation["kfunc_btf_id"], relation["payload"],
+         [packaged["call_instruction"]]))
+
+  def test_read_consistency_retry_maps_only_retry_edge_to_terminal_pair(
+      self) -> None:
+    relation = read_consistency_retry_fixture()
+    self.assertEqual(
+        request.validate_read_consistency_retry_loops([relation]),
+        [relation])
+    self.assertEqual(
+        successor_image.validate_read_consistency_retry_loops([relation]),
+        [relation])
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_read_consistency_retry_loops([
+          dict(relation, non_stack_store_count=1)])
+
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    canonical = b"".join((
+        instruction(request.BPF_JA, offset=4),
+        instruction(request.BPF_MOV64_IMM, destination=3, immediate=1),
+        instruction(request.BPF_JEQ_IMM, destination=1,
+                    offset=5, immediate=0),
+        instruction(request.BPF_JNE_IMM, destination=0,
+                    offset=1, immediate=0),
+        instruction(request.BPF_EXIT),
+        instruction(request.BPF_MOV64_IMM, destination=2, immediate=1),
+        instruction(request.BPF_JNE_IMM, destination=2,
+                    offset=-6, immediate=0),
+        instruction(request.BPF_JA, offset=-7),
+        instruction(request.BPF_EXIT),
+    ))
+    self.assertEqual(
+        request.bpf_read_consistency_retry_backedges(canonical), [{
+            "gate": 3,
+            "target": 5,
+            "entry_edge_count": 1,
+            "exit_edge_count": 2,
+            "loop_instruction_count": 6,
+        }])
+    program = bytearray(canonical + bytes(24))
+    bindings = request.bind_read_consistency_retry_koperation_sequences(
+        program, canonical, 0, len(program), [len(canonical)], [relation])
+    self.assertEqual(len(bindings), 1)
+    binding = bindings[0]
+    sequence = bytes.fromhex(
+        binding["terminal_koperation_sequence_bpf_hex"])
+    record = {
+        "sidecar_instruction": binding["terminal_sidecar_instruction"],
+        "call_instruction": binding["terminal_call_instruction"],
+        "native_backedge_instruction":
+            binding["terminal_native_backedge_instruction"],
+        "native_backedge_target_instruction":
+            binding["terminal_native_backedge_target_instruction"],
+        "terminal_kfunc_btf_id": relation["kfunc_btf_id"],
+        "terminal_payload": relation["payload"],
+        "terminal_koperation_sequence_bpf_hex": sequence.hex(),
+        "terminal_koperation_sequence_sha256":
+            request.source_component.sha256_bytes(sequence),
+        "semantics_preserving": True,
+        "projected_bytes_executable": True,
+        "publication_retains_terminal_sequence": True,
+        "native_fallback": 0,
+    }
+    self.assertEqual(
+        request.validate_terminal_koperation_pairs(
+            bytes(program), [record], []),
+        (relation["kfunc_btf_id"], relation["payload"],
+         [binding["terminal_call_instruction"]]))
+    opcode, registers, offset, immediate = struct.unpack_from(
+        "<BBhi", program, binding["canonical_retry_gate_instruction"] * 8)
+    self.assertEqual(
+        (opcode, registers, offset, immediate),
+        (request.BPF_JNE_IMM, 0, 5, 0))
+
+    component_id = "sha256:" + "13" * 32
+    provenance = {
+        "bounded_scalar_address_offsets": [],
+        "constant_countdown_loops": [],
+        "koperation_induction_loops": [],
+        "llvm_sha256": "sha256:" + "57" * 32,
+        "masked_pointer_indices": [],
+        "pointer_traversal_loops": [],
+        "quiescent_retry_chunks": [],
+        "read_consistency_retry_loops": [relation],
+        "read_only_pointer_returns": [],
+        "records": [],
+        "scalar_pointer_offsets": [],
+        "sidecar_sha256": "sha256:" + "35" * 32,
+        "terminal_effect_calls": [],
+        "terminal_sink_loops": [],
+    }
+    symbols = [{
+        "id": component_id,
+        "name": relation["function"],
+        "arena": "successor-code",
+        "arena_offset": 0,
+        "bytes": len(canonical),
+        "symbol_type": request.STT_FUNC,
+        "bind": 1,
+        "donor_resource": False,
+    }]
+    packed, metadata = request.pack_program(
+        canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+        provenance, 0, 0, relation["function"])
+    terminal_records = metadata["terminal_effect_koperation_pairs"]
+    self.assertEqual(len(terminal_records), 1)
+    packaged = terminal_records[0]
+    self.assertEqual(
+        packaged["terminal_binding_kind"],
+        "llvm-read-consistency-retry-backedge")
+    self.assertEqual(packaged["source_relation"], relation)
+    self.assertEqual(
+        packaged["native_backedge_target_instruction"],
+        metadata["component_layout"][0]["body_instruction"] + 5)
     self.assertEqual(
         request.validate_terminal_koperation_pairs(
             packed, terminal_records, []),
@@ -2251,6 +2418,7 @@ long __wrap_syscall(long number, ...)
         "sidecar_sha256": "sha256:" + "34" * 32,
         "terminal_effect_calls": [],
         "terminal_sink_loops": [],
+        "read_consistency_retry_loops": [],
     }
     symbols = [{
         "id": component_id,
@@ -3294,6 +3462,32 @@ attributes #996 = { noreturn }
 !999996 = distinct !{!999996}
 """
 
+      read_consistency_retry_definition = """
+define i64 @exact_read_consistency_retry(ptr %state) {
+entry:
+  %scratch = alloca i64, align 8
+  br label %header
+
+header:
+  %guard = load volatile i64, ptr %state, align 8
+  call void @__ebpfos_koperation_a91ebb3a4a6283bb102dc9149110052335d5fb24cf2033a0995b949851c865bb()
+  %snapshot = load volatile i64, ptr %state, align 8
+  %stable = icmp eq i64 %snapshot, %guard
+  br i1 %stable, label %done, label %latch
+
+latch:
+  store volatile i64 %snapshot, ptr %scratch, align 8
+  %empty = icmp eq i64 %guard, 0
+  br i1 %empty, label %empty.exit, label %header
+
+done:
+  ret i64 %snapshot
+
+empty.exit:
+  ret i64 0
+}
+"""
+
       def bounded_function(
           function_name: str, *, parameters: str = "ptr %source",
           length_sequence: str = "%len = call i64 @strlen(ptr %source)",
@@ -3576,6 +3770,7 @@ entry:
                    exact_aligned_copy_definitions + "\n" +
                    terminal_definition + "\n" +
                    terminal_sink_definition + "\n" +
+                   read_consistency_retry_definition + "\n" +
                    source_ir[attribute_start.start():])
       source.write_text(source_ir)
       malformed_ir, malformed_declarations = re.subn(
@@ -3645,7 +3840,7 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v38")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v39")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
@@ -3747,6 +3942,29 @@ entry:
            terminal_sink["entry_edge_count"],
            terminal_sink["nested_mustprogress_backedge_count"]),
           (2, 7, 4, 6, 1, 0))
+      self.assertEqual(
+          request.validate_read_consistency_retry_loops(
+              payload["read_consistency_retry_loops"]),
+          payload["read_consistency_retry_loops"])
+      self.assertEqual(len(payload["read_consistency_retry_loops"]), 1)
+      read_retry = payload["read_consistency_retry_loops"][0]
+      self.assertEqual(read_retry["function"],
+                       "exact_read_consistency_retry")
+      self.assertEqual(
+          (read_retry["header_instruction_ordinal"],
+           read_retry["guard_load_instruction_ordinal"],
+           read_retry["guard_compare_instruction_ordinal"],
+           read_retry["backedge_instruction_ordinal"],
+           read_retry["backedge_successor_index"],
+           read_retry["exit_successor_index"],
+           read_retry["loop_block_count"],
+           read_retry["loop_instruction_count"],
+           read_retry["entry_edge_count"],
+           read_retry["exit_edge_count"],
+           read_retry["volatile_load_count"],
+           read_retry["stack_store_count"],
+           read_retry["koperation_call_count"]),
+          (3, 3, 9, 10, 1, 0, 2, 8, 1, 2, 2, 1, 1))
       no_terminal_source = tmp_path / "no-terminal.ll"
       no_terminal_ir, noreturn_replacements = source_ir.replace(
           "attributes #997 = { noreturn }",
@@ -3771,6 +3989,8 @@ entry:
       no_terminal_payload = json.loads(no_terminal_sidecar.read_text())
       self.assertEqual(no_terminal_payload["terminal_effect_calls"], [])
       self.assertEqual(len(no_terminal_payload["terminal_sink_loops"]), 1)
+      self.assertEqual(
+          len(no_terminal_payload["read_consistency_retry_loops"]), 1)
       self.assertEqual(len(payload["bounded_scalar_address_offsets"]), 1)
       scalar_offset = payload["bounded_scalar_address_offsets"][0]
       self.assertEqual(scalar_offset["caller_function"],
