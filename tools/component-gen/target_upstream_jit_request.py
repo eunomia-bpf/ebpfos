@@ -2148,8 +2148,10 @@ def project_pointer_traversal_loops(
 
     Typed pointer loads are projected to register copies for the upstream
     verifier.  A loop carried by such a load would otherwise have no visible
-    progress.  This suppresses only the matching BPF backedges and records the
-    exact native-restoration obligation; it never infers pointer identity.
+    progress.  Conditional backedges take their canonical fallthrough while
+    unconditional backedges terminate the verifier-only path rather than
+    inventing a fallthrough edge.  The exact native-restoration obligation is
+    recorded; pointer identity is never inferred.
     """
     def reachable_instructions(body: bytes) -> set[int]:
         count = len(body) // 8
@@ -2330,10 +2332,10 @@ def project_pointer_traversal_loops(
             for backedge, _ in edges:
                 original = bytes(trial[backedge * 8:(backedge + 1) * 8])
                 opcode, registers, _, _ = struct.unpack("<BBhi", original)
-                if backedge == instruction_count - 1:
+                if opcode == BPF_JA or backedge == instruction_count - 1:
                     specialized = struct.pack("<BBhi", BPF_EXIT, 0, 0, 0)
                 else:
-                    register = registers & 15 if opcode != BPF_JA else 0
+                    register = registers & 15
                     specialized = struct.pack(
                         "<BBhi", BPF_MOV64_REG,
                         register | register << 4, 0, 0)

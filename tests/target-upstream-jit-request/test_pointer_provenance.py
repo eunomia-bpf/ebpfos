@@ -1112,6 +1112,35 @@ long __wrap_syscall(long number, ...)
         projected[0][
             "publication_requires_identity_bound_native_traversal_restoration"])
 
+    nested_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 1, 5, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, -2, 0),
+        struct.pack("<BBhi", request.BPF_ADD64_IMM, 7, 0, 1),
+        struct.pack("<BBhi", request.BPF_JA, 0, -5, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    nested_projection = request.project_pointer_traversal_loops(
+        nested_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(nested_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 2,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(nested_projection[0]["backedge_instructions"], [3, 5])
+    self.assertEqual(
+        nested_projection[0]["loop_start_instructions"], [2, 1])
+    self.assertEqual(
+        bytes(nested_program[3 * 8:4 * 8]),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0))
+    self.assertEqual(
+        bytes(nested_program[5 * 8:6 * 8]),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
+
     field_load = struct.pack(
         "<BBhi", request.BPF_LDX_DW, 8 | 8 << 4, 32, 0)
     field_program = bytearray(b"".join((
