@@ -100,6 +100,36 @@ def terminal_fixture(kfunc_btf_id: int = 4_000_000_000) -> tuple[
   return canonical, component, relocation, portal, semantics, relation
 
 
+def terminal_sink_fixture(
+    function: str = "terminal_sink",
+    kfunc_btf_id: int = 4_000_000_000) -> dict:
+  return {
+      "backedge_instruction_ordinal": 7,
+      "backedge_relation": "unconditional-to-terminal-sink-header",
+      "backedge_successor_index": 0,
+      "entry_edge_count": 1,
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "function_noreturn": True,
+      "function_return_type": "void",
+      "header_instruction_ordinal": 2,
+      "identity": f"llvm-terminal-sink-loop:{function}:2<-7:4:6",
+      "kfunc_btf_id": kfunc_btf_id,
+      "kfunc_symbol": "bpf_ebpfos_kprog_terminal_effect",
+      "loop_block_count": 4,
+      "loop_instruction_count": 6,
+      "loop_metadata": "llvm.loop",
+      "loop_mustprogress": False,
+      "native_continuation": "exact-unconditional-backedge",
+      "nested_mustprogress_backedge_count": 0,
+      "payload": kfunc_btf_id,
+      "payload_encoding": "terminal-kop-btf-id-v1",
+      "relation_kind": "noreturn-void-terminal-sink-backedge",
+      "sink_exit_edge_count": 0,
+      "transform": "authentication-only-no-ir-rewrite",
+  }
+
+
 def quiescent_fixture(function: str = "cooperative_retry") -> dict:
   return {
       "backedge_instruction_ordinal": 30,
@@ -293,9 +323,10 @@ class PointerProvenanceTest(unittest.TestCase):
         struct.pack("<BBhi", request.BPF_CALL,
                     request.BPF_PSEUDO_CALL << 4, 0, -1),
         struct.pack("<BBhi", request.BPF_JA, 0, -2, 0),
+        bytes(8),
     )))
     request.bind_terminal_effect_koperation_pair(
-        program, 0, 0, 16, terminal_btf_id, terminal_btf_id)
+        program, 0, 0, 24, terminal_btf_id, terminal_btf_id)
     program.extend(b"".join((
         struct.pack("<BBhi", request.BPF_CALL,
                     request.BPF_PSEUDO_CALL << 4, 0, -1),
@@ -308,7 +339,7 @@ class PointerProvenanceTest(unittest.TestCase):
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
         len(program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
-        1, 17, 19, 0, *([2] + [0] * 31),
+        1, 17, 19, 0, *([3] + [0] * 31),
         1, terminal_btf_id, terminal_btf_id, *([1] + [0] * 31))
     original_request = header + bytes(program)
     zero_terminal_program = b"".join((
@@ -330,7 +361,7 @@ class PointerProvenanceTest(unittest.TestCase):
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
         len(program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
-        1, 17, 19, 0, *([2] + [0] * 31),
+        1, 17, 19, 0, *([3] + [0] * 31),
         0, 0, 0, *([0] * 32))
     unlisted_terminal_request = unlisted_terminal_header + bytes(program)
     unlisted_call_program = bytearray(program)
@@ -400,17 +431,19 @@ long __wrap_syscall(long number, ...)
 		    !(attr->prog_flags & BPF_F_SLEEPABLE))
 			return reject_mock_call();
 		instructions = (const void *)(uintptr_t)attr->insns;
-		if (attr->insn_cnt == 6) {
+		if (attr->insn_cnt == 7) {
 			if (instructions[1].code != (BPF_JMP | BPF_CALL) ||
 			    instructions[1].src_reg != BPF_PSEUDO_KOP_CALL ||
 			    (uint32_t)instructions[1].imm !=
 				UINT32_C(4000000000) ||
-			    instructions[2].code != (BPF_JMP | BPF_CALL) ||
-			    instructions[2].src_reg != BPF_PSEUDO_KFUNC_CALL ||
-			    instructions[2].imm != 17 ||
-			    instructions[3].code != (BPF_LD | BPF_DW | BPF_IMM) ||
-			    instructions[3].src_reg != BPF_PSEUDO_MAP_VALUE ||
-			    instructions[3].imm != 401)
+			    instructions[2].code != (BPF_JMP | BPF_JA) ||
+			    instructions[2].off != -3 ||
+			    instructions[3].code != (BPF_JMP | BPF_CALL) ||
+			    instructions[3].src_reg != BPF_PSEUDO_KFUNC_CALL ||
+			    instructions[3].imm != 17 ||
+			    instructions[4].code != (BPF_LD | BPF_DW | BPF_IMM) ||
+			    instructions[4].src_reg != BPF_PSEUDO_MAP_VALUE ||
+			    instructions[4].imm != 401)
 				return reject_mock_call();
 		} else if (attr->insn_cnt == 4) {
 			if (instructions[0].code != (BPF_JMP | BPF_CALL) ||
@@ -1484,35 +1517,42 @@ long __wrap_syscall(long number, ...)
                     request.BPF_PSEUDO_CALL << 4, 0, -1),
         struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
     ))
-    program = bytearray(canonical + ordinary)
+    program = bytearray(canonical + bytes(8) + ordinary)
     before_bytes = len(program)
-    terminal_pair = request.bind_terminal_effect_koperation_pair(
-        program, 0, 0, 16, relation["kfunc_btf_id"], relation["payload"])
+    terminal_sequence = request.bind_terminal_effect_koperation_pair(
+        program, 0, 0, 24, relation["kfunc_btf_id"], relation["payload"])
     self.assertEqual(len(program), before_bytes)
-    self.assertEqual(bytes(program[:16]), terminal_pair)
-    self.assertEqual(bytes(program[16:]), ordinary)
-    self.assertNotIn(bytes([request.BPF_EXIT]), terminal_pair)
+    self.assertEqual(bytes(program[:24]), terminal_sequence)
+    self.assertEqual(bytes(program[24:]), ordinary)
+    self.assertNotIn(bytes([request.BPF_EXIT]), terminal_sequence)
     self.assertEqual(
-        struct.unpack_from("<BBhi", terminal_pair, 8),
+        struct.unpack_from("<BBhi", terminal_sequence, 8),
         (request.BPF_CALL, request.BPF_PSEUDO_KOP_CALL << 4, 0,
          relation["kfunc_btf_id"] - (1 << 32)))
+    self.assertEqual(
+        struct.unpack_from("<BBhi", terminal_sequence, 16),
+        (request.BPF_JA, 0, -3, 0))
     source = (ROOT / "tools/component-gen/target_upstream_jit_request.py").read_text()
     self.assertNotIn("verifier_noreturn_self_loop_specializations", source)
-    self.assertNotIn("native_backedge_restoration", source)
 
   def test_terminal_pair_mismatches_and_abi_bounds_fail_closed(self) -> None:
     canonical, _, _, _, _, relation = terminal_fixture()
-    program = bytearray(canonical)
-    pair = request.bind_terminal_effect_koperation_pair(
-        program, 0, 0, 16, relation["kfunc_btf_id"], relation["payload"])
+    program = bytearray(canonical + bytes(8))
+    sequence = request.bind_terminal_effect_koperation_pair(
+        program, 0, 0, 24, relation["kfunc_btf_id"], relation["payload"])
     record = {
         "sidecar_instruction": 0,
         "call_instruction": 1,
+        "native_backedge_instruction": 2,
+        "native_backedge_target_instruction": 0,
         "terminal_kfunc_btf_id": relation["kfunc_btf_id"],
         "terminal_payload": relation["payload"],
+        "terminal_koperation_sequence_bpf_hex": sequence.hex(),
+        "terminal_koperation_sequence_sha256":
+            request.source_component.sha256_bytes(sequence),
         "semantics_preserving": True,
         "projected_bytes_executable": True,
-        "publication_retains_terminal_pair": True,
+        "publication_retains_terminal_sequence": True,
         "native_fallback": 0,
     }
     self.assertEqual(
@@ -1533,7 +1573,7 @@ long __wrap_syscall(long number, ...)
             bytes(program), [malformed], [])
     changed = bytearray(program)
     changed[-1] ^= 1
-    with self.assertRaisesRegex(request.RequestError, "pair bytes differ"):
+    with self.assertRaisesRegex(request.RequestError, "sequence bytes differ"):
       request.validate_terminal_koperation_pairs(bytes(changed), [record], [])
     with self.assertRaisesRegex(request.RequestError, "indices overlap"):
       request.validate_terminal_koperation_pairs(bytes(program), [record], [0])
@@ -1558,22 +1598,143 @@ long __wrap_syscall(long number, ...)
     records = []
     for index in range(request.MAX_TERMINAL_KOP_PAIRS):
       sidecar = len(maximum) // 8
-      maximum.extend(pair)
+      maximum.extend(sequence)
       records.append(dict(record, sidecar_instruction=sidecar,
-                          call_instruction=sidecar + 1))
+                          call_instruction=sidecar + 1,
+                          native_backedge_instruction=sidecar + 2,
+                          native_backedge_target_instruction=sidecar,
+                          terminal_koperation_sequence_bpf_hex=
+                              sequence.hex()))
     self.assertEqual(len(request.validate_terminal_koperation_pairs(
         bytes(maximum), records, [])[2]), request.MAX_TERMINAL_KOP_PAIRS)
-    maximum.extend(pair)
+    maximum.extend(sequence)
     records.append(dict(record,
-                        sidecar_instruction=request.MAX_TERMINAL_KOP_PAIRS * 2,
-                        call_instruction=request.MAX_TERMINAL_KOP_PAIRS * 2 + 1))
+                        sidecar_instruction=request.MAX_TERMINAL_KOP_PAIRS * 3,
+                        call_instruction=request.MAX_TERMINAL_KOP_PAIRS * 3 + 1,
+                        native_backedge_instruction=
+                            request.MAX_TERMINAL_KOP_PAIRS * 3 + 2,
+                        native_backedge_target_instruction=
+                            request.MAX_TERMINAL_KOP_PAIRS * 3))
     with self.assertRaisesRegex(request.RequestError, "closure is incomplete"):
       request.validate_terminal_koperation_pairs(bytes(maximum), records, [])
     with self.assertRaisesRegex(
         request.RequestError, "escapes its canonical component"):
       request.bind_terminal_effect_koperation_pair(
-          bytearray(canonical), 0, 0, 16,
+          bytearray(canonical + bytes(8)), 0, 0, 24,
           relation["kfunc_btf_id"], relation["payload"] + 1)
+
+  def test_terminal_sink_maps_to_one_exact_native_backedge(self) -> None:
+    relation = terminal_sink_fixture()
+    self.assertEqual(request.validate_terminal_sink_loops([relation]),
+                     [relation])
+    self.assertEqual(successor_image.validate_terminal_sink_loops([relation]),
+                     [relation])
+    with self.assertRaisesRegex(
+        request.RequestError, "sidecar is not admissible"):
+      request.validate_terminal_sink_loops([
+          dict(relation, sink_exit_edge_count=1)])
+
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    canonical = b"".join((
+        instruction(request.BPF_MOV64_IMM, 0),
+        instruction(request.BPF_JA),
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_JEQ_IMM, 0, offset=1),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=1),
+        instruction(request.BPF_MOV64_IMM, 1, immediate=2),
+        instruction(request.BPF_JA, offset=-5),
+    ))
+    self.assertEqual(request.bpf_terminal_sink_backedges(canonical), [{
+        "backedge": 6,
+        "target": 2,
+        "entry_edge_count": 1,
+        "loop_instruction_count": 5,
+    }])
+    program = bytearray(canonical + bytes(24))
+    bindings = request.bind_terminal_sink_koperation_sequences(
+        program, canonical, 0, len(program), [len(canonical)], [relation])
+    self.assertEqual(len(bindings), 1)
+    binding = bindings[0]
+    sequence = bytes.fromhex(
+        binding["terminal_koperation_sequence_bpf_hex"])
+    record = {
+        "sidecar_instruction": binding["terminal_sidecar_instruction"],
+        "call_instruction": binding["terminal_call_instruction"],
+        "native_backedge_instruction":
+            binding["terminal_native_backedge_instruction"],
+        "native_backedge_target_instruction":
+            binding["terminal_native_backedge_target_instruction"],
+        "terminal_kfunc_btf_id": relation["kfunc_btf_id"],
+        "terminal_payload": relation["payload"],
+        "terminal_koperation_sequence_bpf_hex": sequence.hex(),
+        "terminal_koperation_sequence_sha256":
+            request.source_component.sha256_bytes(sequence),
+        "semantics_preserving": True,
+        "projected_bytes_executable": True,
+        "publication_retains_terminal_sequence": True,
+        "native_fallback": 0,
+    }
+    self.assertEqual(
+        request.validate_terminal_koperation_pairs(
+            bytes(program), [record], []),
+        (relation["kfunc_btf_id"], relation["payload"],
+         [binding["terminal_call_instruction"]]))
+    bypass = bytearray(program)
+    bypass[:8] = instruction(
+        request.BPF_JA,
+        offset=binding["terminal_native_backedge_instruction"] - 1)
+    with self.assertRaisesRegex(
+        request.RequestError, "continuation is bypassed"):
+      request.validate_terminal_koperation_pairs(bytes(bypass), [record], [])
+
+    component_id = "sha256:" + "12" * 32
+    provenance = {
+        "bounded_scalar_address_offsets": [],
+        "constant_countdown_loops": [],
+        "koperation_induction_loops": [],
+        "llvm_sha256": "sha256:" + "56" * 32,
+        "masked_pointer_indices": [],
+        "pointer_traversal_loops": [],
+        "quiescent_retry_chunks": [],
+        "read_only_pointer_returns": [],
+        "records": [],
+        "scalar_pointer_offsets": [],
+        "sidecar_sha256": "sha256:" + "34" * 32,
+        "terminal_effect_calls": [],
+        "terminal_sink_loops": [relation],
+    }
+    symbols = [{
+        "id": component_id,
+        "name": relation["function"],
+        "arena": "successor-code",
+        "arena_offset": 0,
+        "bytes": len(canonical),
+        "symbol_type": request.STT_FUNC,
+        "bind": 1,
+        "donor_resource": False,
+    }]
+    packed, metadata = request.pack_program(
+        canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+        provenance, 0, 0, relation["function"])
+    terminal_records = metadata["terminal_effect_koperation_pairs"]
+    self.assertEqual(len(terminal_records), 1)
+    packaged = terminal_records[0]
+    self.assertEqual(packaged["terminal_binding_kind"],
+                     "llvm-terminal-sink-backedge")
+    self.assertEqual(packaged["source_relation"], relation)
+    self.assertEqual(packaged["native_backedge_target_instruction"],
+                     metadata["component_layout"][0]["body_instruction"] + 2)
+    self.assertEqual(
+        request.validate_terminal_koperation_pairs(
+            packed, terminal_records, []),
+        (relation["kfunc_btf_id"], relation["payload"],
+         [packaged["call_instruction"]]))
 
   def test_void_return_projection_uses_one_local_scalar_stub(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
@@ -2089,6 +2250,7 @@ long __wrap_syscall(long number, ...)
         "scalar_pointer_offsets": [],
         "sidecar_sha256": "sha256:" + "34" * 32,
         "terminal_effect_calls": [],
+        "terminal_sink_loops": [],
     }
     symbols = [{
         "id": component_id,
@@ -3108,6 +3270,30 @@ loop:
 attributes #997 = { noreturn }
 """
 
+      terminal_sink_definition = """
+define void @exact_terminal_sink(i1 %condition) #996 {
+entry:
+  br label %header
+
+header:
+  br i1 %condition, label %left, label %right
+
+left:
+  call void @delay_once(i64 1)
+  br label %latch
+
+right:
+  call void @delay_once(i64 2)
+  br label %latch
+
+latch:
+  br label %header, !llvm.loop !999996
+}
+
+attributes #996 = { noreturn }
+!999996 = distinct !{!999996}
+"""
+
       def bounded_function(
           function_name: str, *, parameters: str = "ptr %source",
           length_sequence: str = "%len = call i64 @strlen(ptr %source)",
@@ -3389,6 +3575,7 @@ entry:
                    stack_copy_definitions + "\n" +
                    exact_aligned_copy_definitions + "\n" +
                    terminal_definition + "\n" +
+                   terminal_sink_definition + "\n" +
                    source_ir[attribute_start.start():])
       source.write_text(source_ir)
       malformed_ir, malformed_declarations = re.subn(
@@ -3458,7 +3645,7 @@ entry:
       payload = json.loads(sidecar.read_text())
       pre_inline_ir = transformed.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v37")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v38")
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),
@@ -3545,6 +3732,21 @@ entry:
           request.validate_terminal_effect_calls(
               payload["terminal_effect_calls"]),
           payload["terminal_effect_calls"])
+      self.assertEqual(
+          request.validate_terminal_sink_loops(
+              payload["terminal_sink_loops"]),
+          payload["terminal_sink_loops"])
+      self.assertEqual(len(payload["terminal_sink_loops"]), 1)
+      terminal_sink = payload["terminal_sink_loops"][0]
+      self.assertEqual(terminal_sink["function"], "exact_terminal_sink")
+      self.assertEqual(
+          (terminal_sink["header_instruction_ordinal"],
+           terminal_sink["backedge_instruction_ordinal"],
+           terminal_sink["loop_block_count"],
+           terminal_sink["loop_instruction_count"],
+           terminal_sink["entry_edge_count"],
+           terminal_sink["nested_mustprogress_backedge_count"]),
+          (2, 7, 4, 6, 1, 0))
       no_terminal_source = tmp_path / "no-terminal.ll"
       no_terminal_ir, noreturn_replacements = source_ir.replace(
           "attributes #997 = { noreturn }",
@@ -3566,9 +3768,9 @@ entry:
         ],
         check=True,
     )
-      self.assertEqual(
-          json.loads(no_terminal_sidecar.read_text())["terminal_effect_calls"],
-          [])
+      no_terminal_payload = json.loads(no_terminal_sidecar.read_text())
+      self.assertEqual(no_terminal_payload["terminal_effect_calls"], [])
+      self.assertEqual(len(no_terminal_payload["terminal_sink_loops"]), 1)
       self.assertEqual(len(payload["bounded_scalar_address_offsets"]), 1)
       scalar_offset = payload["bounded_scalar_address_offsets"][0]
       self.assertEqual(scalar_offset["caller_function"],

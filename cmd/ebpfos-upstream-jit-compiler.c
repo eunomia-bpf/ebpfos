@@ -293,7 +293,8 @@ int main(int argc, char **argv)
 	for (index = 0; index < MAX_TERMINAL_KOP_PAIRS; index++) {
 		uint32_t instruction_index =
 			request->terminal_kop_instruction_indices[index];
-		struct bpf_insn *sidecar, *call;
+		struct bpf_insn *sidecar, *call, *backedge;
+		int64_t target;
 		unsigned int previous, kfunc;
 
 		if (index >= request->terminal_kop_pair_count) {
@@ -310,28 +311,39 @@ int main(int argc, char **argv)
 
 			if (instruction_index == prior ||
 			    (instruction_index > prior &&
-			     instruction_index - prior == 1) ||
+			     instruction_index - prior <= 2) ||
 			    (prior > instruction_index &&
-			     prior - instruction_index == 1))
+			     prior - instruction_index <= 2))
 				return fail("terminal-kop-overlap", NULL);
 		}
 		for (kfunc = 0; kfunc < request->kfunc_relocation_count; kfunc++) {
 			uint32_t pointer_call =
 				request->kfunc_instruction_indices[kfunc];
 
-			if (pointer_call == instruction_index ||
-			    pointer_call == instruction_index - 1)
+			if (pointer_call == instruction_index - 1 ||
+			    pointer_call == instruction_index ||
+			    pointer_call == instruction_index + 1)
 				return fail("terminal-kop-kfunc-overlap", NULL);
 		}
+		if (instruction_index + 1 >= request->instruction_count)
+			return fail("terminal-kop-index", NULL);
 		sidecar = &instructions[instruction_index - 1];
 		call = &instructions[instruction_index];
+		backedge = &instructions[instruction_index + 1];
+		target = (int64_t)instruction_index + 2 + backedge->off;
 		if (sidecar->code != (BPF_ALU64 | BPF_MOV | BPF_K) ||
 		    sidecar->src_reg != BPF_PSEUDO_KOP_SIDECAR ||
 		    kop_sidecar_payload(sidecar) != request->terminal_kop_payload ||
 		    call->code != (BPF_JMP | BPF_CALL) || call->dst_reg ||
 		    call->src_reg != BPF_PSEUDO_KOP_CALL || call->off ||
-		    (uint32_t)call->imm != request->terminal_kop_btf_id)
-			return fail("terminal-kop-pair", NULL);
+		    (uint32_t)call->imm != request->terminal_kop_btf_id ||
+		    backedge->code != (BPF_JMP | BPF_JA) ||
+		    backedge->dst_reg || backedge->src_reg || backedge->imm ||
+		    backedge->off > -3 || target < 0 ||
+		    target > (int64_t)instruction_index - 1 ||
+		    (target && instructions[target - 1].code ==
+		     (BPF_LD | BPF_DW | BPF_IMM)))
+			return fail("terminal-kop-sequence", NULL);
 	}
 	for (index = 0; index < request->instruction_count; index++) {
 		struct bpf_insn *instruction = &instructions[index];
@@ -340,11 +352,9 @@ int main(int argc, char **argv)
 			instruction->src_reg == BPF_PSEUDO_KOP_SIDECAR;
 		int is_call = instruction->code == (BPF_JMP | BPF_CALL) &&
 			instruction->src_reg == BPF_PSEUDO_KOP_CALL;
-		int listed = 0;
+		int listed = 0, listed_backedge = 0;
 		unsigned int pair;
 
-		if (!is_sidecar && !is_call)
-			continue;
 		for (pair = 0; pair < request->terminal_kop_pair_count; pair++) {
 			uint32_t call_index =
 				request->terminal_kop_instruction_indices[pair];
@@ -352,11 +362,27 @@ int main(int argc, char **argv)
 			if ((is_sidecar && index == call_index - 1) ||
 			    (is_call && index == call_index)) {
 				listed = 1;
-				break;
 			}
+			if (index == call_index + 1)
+				listed_backedge = 1;
 		}
-		if (!listed)
+		if ((is_sidecar || is_call) && !listed)
 			return fail("terminal-kop-unlisted", NULL);
+		if (!listed_backedge &&
+		    (BPF_CLASS(instruction->code) == BPF_JMP ||
+		     BPF_CLASS(instruction->code) == BPF_JMP32) &&
+		    BPF_OP(instruction->code) != BPF_EXIT &&
+		    BPF_OP(instruction->code) != BPF_CALL) {
+			int64_t target = (int64_t)index + 1 +
+				(instruction->code == (BPF_JMP32 | BPF_JA) ?
+				 instruction->imm : instruction->off);
+
+			for (pair = 0;
+			     pair < request->terminal_kop_pair_count; pair++)
+				if (target == (int64_t)
+					request->terminal_kop_instruction_indices[pair] + 1)
+					return fail("terminal-kop-bypass", NULL);
+		}
 	}
 	sha256(input, status.st_size, request_digest);
 	for (index = 0; index < request->kfunc_relocation_count; index++) {

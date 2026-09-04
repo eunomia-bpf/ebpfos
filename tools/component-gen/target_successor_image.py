@@ -551,6 +551,7 @@ CONSTANT_COUNTDOWN_LOOP_REQUIRED = {
     "loop_metadata", "relation_kind", "transform",
 }
 MAX_CONSTANT_COUNTDOWN_LOOPS = 8192
+MAX_TERMINAL_SINK_LOOPS = 8192
 
 
 def validate_constant_countdown_loops(
@@ -620,6 +621,84 @@ def validate_constant_countdown_loops(
     if (keys != sorted(keys) or len(set(keys)) != len(keys) or
             len({record["identity"] for record in records}) != len(records)):
         fail("LLVM constant countdown sidecar is not admissible")
+    return records
+
+
+TERMINAL_SINK_LOOP_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_relation",
+    "backedge_successor_index", "entry_edge_count",
+    "fail_closed_on_ambiguity", "function", "function_noreturn",
+    "function_return_type", "header_instruction_ordinal", "identity",
+    "kfunc_btf_id", "kfunc_symbol", "loop_block_count",
+    "loop_instruction_count", "loop_metadata", "loop_mustprogress",
+    "native_continuation", "nested_mustprogress_backedge_count", "payload",
+    "payload_encoding", "relation_kind", "sink_exit_edge_count", "transform",
+}
+
+
+def validate_terminal_sink_loops(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_TERMINAL_SINK_LOOPS or
+            any(not isinstance(record, dict) or
+                set(record) != TERMINAL_SINK_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM terminal sink sidecar is incomplete")
+    integer_fields = (
+        "backedge_instruction_ordinal", "backedge_successor_index",
+        "entry_edge_count", "header_instruction_ordinal", "kfunc_btf_id",
+        "loop_block_count", "loop_instruction_count",
+        "nested_mustprogress_backedge_count", "payload",
+        "sink_exit_edge_count",
+    )
+    keys = []
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                any(type(record[field]) is not int
+                    for field in integer_fields)):
+            fail("LLVM terminal sink sidecar is not admissible")
+        expected_identity = (
+            "llvm-terminal-sink-loop:" + record["function"] + ":" +
+            f"{record['header_instruction_ordinal']}<-" +
+            f"{record['backedge_instruction_ordinal']}:" +
+            f"{record['loop_block_count']}:" +
+            f"{record['loop_instruction_count']}")
+        if (not 0 < record["header_instruction_ordinal"] <
+                record["backedge_instruction_ordinal"] or
+                record["backedge_successor_index"] != 0 or
+                record["backedge_relation"] !=
+                "unconditional-to-terminal-sink-header" or
+                record["entry_edge_count"] <= 0 or
+                record["function_noreturn"] is not True or
+                record["function_return_type"] != "void" or
+                not 0 < record["kfunc_btf_id"] <= 0xffffffff or
+                record["payload"] != record["kfunc_btf_id"] or
+                record["kfunc_symbol"] !=
+                "bpf_ebpfos_kprog_terminal_effect" or
+                record["loop_block_count"] < 2 or
+                record["loop_instruction_count"] <
+                record["loop_block_count"] or
+                record["loop_metadata"] != "llvm.loop" or
+                record["loop_mustprogress"] is not False or
+                record["native_continuation"] !=
+                "exact-unconditional-backedge" or
+                record["nested_mustprogress_backedge_count"] < 0 or
+                record["payload_encoding"] != "terminal-kop-btf-id-v1" or
+                record["relation_kind"] !=
+                "noreturn-void-terminal-sink-backedge" or
+                record["sink_exit_edge_count"] != 0 or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["identity"] != expected_identity or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM terminal sink sidecar is not admissible")
+        keys.append((record["function"],
+                     record["backedge_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM terminal sink sidecar is not admissible")
     return records
 
 
@@ -2094,6 +2173,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "exact_aligned_copies")
             terminal_effect_calls = provenance_payload.get(
                 "terminal_effect_calls")
+            terminal_sink_loops = provenance_payload.get(
+                "terminal_sink_loops")
             quiescent_retry_chunks = provenance_payload.get(
                 "quiescent_retry_chunks")
             constant_countdown_loops = provenance_payload.get(
@@ -2121,6 +2202,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 args.llvm_pointer_provenance_runtime_bytes)
             validate_exact_aligned_copies(exact_aligned_copies)
             validate_terminal_effect_calls(terminal_effect_calls)
+            validate_terminal_sink_loops(terminal_sink_loops)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
             validate_constant_countdown_loops(constant_countdown_loops)
             validate_koperation_induction_loops(koperation_induction_loops)
@@ -2259,9 +2341,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "read_only_pointer_returns", "records",
                     "stack_local_copies", "stack_local_fills",
                     "stack_local_initializers", "terminal_effect_calls",
+                    "terminal_sink_loops",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v37" or
+                    "ebpfos-llvm-pointer-provenance-v38" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

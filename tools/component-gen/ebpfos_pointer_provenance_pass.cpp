@@ -380,6 +380,18 @@ struct ConstantCountdownLoop {
   uint64_t body_call_argument = 0;
 };
 
+struct TerminalSinkLoop {
+  LLVMValueRef function = nullptr;
+  LLVMBasicBlockRef header = nullptr;
+  LLVMBasicBlockRef latch = nullptr;
+  LLVMValueRef header_instruction = nullptr;
+  LLVMValueRef backedge = nullptr;
+  unsigned loop_block_count = 0;
+  unsigned loop_instruction_count = 0;
+  unsigned entry_edge_count = 0;
+  unsigned nested_mustprogress_backedge_count = 0;
+};
+
 struct MaskedPointerIndex {
   LLVMValueRef function = nullptr;
   LLVMValueRef count_load = nullptr;
@@ -1419,6 +1431,167 @@ bool has_mustprogress_loop_metadata(LLVMModuleRef module,
     LLVMValueRef metadata = LLVMGetMetadata(backedge, loop_kind);
     std::vector<LLVMValueRef> seen;
     return metadata_contains_mustprogress(metadata, 0, seen);
+}
+
+bool has_loop_metadata(LLVMModuleRef module, LLVMValueRef backedge) {
+    static constexpr char loop_kind_name[] = "llvm.loop";
+    LLVMContextRef context = LLVMGetModuleContext(module);
+    const unsigned loop_kind = LLVMGetMDKindIDInContext(
+        context, loop_kind_name, sizeof(loop_kind_name) - 1);
+    return LLVMGetMetadata(backedge, loop_kind) != nullptr;
+}
+
+std::vector<TerminalSinkLoop> discover_terminal_sink_loops(
+    LLVMModuleRef module) {
+    static constexpr char noreturn_name[] = "noreturn";
+    const unsigned noreturn_kind = LLVMGetEnumAttributeKindForName(
+        noreturn_name, sizeof(noreturn_name) - 1);
+    if (!noreturn_kind)
+        fail("LLVM noreturn attribute is unavailable");
+
+    std::vector<TerminalSinkLoop> relations;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        LLVMTypeRef function_type = LLVMGlobalGetValueType(function);
+        if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
+            LLVMIsFunctionVarArg(function_type) ||
+            LLVMGetTypeKind(LLVMGetReturnType(function_type)) != 0 ||
+            !LLVMGetEnumAttributeAtIndex(function, ~0U, noreturn_kind))
+            continue;
+        std::vector<LLVMBasicBlockRef> blocks;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block))
+            blocks.push_back(block);
+        if (blocks.empty())
+            continue;
+        auto block_index = [&](LLVMBasicBlockRef selected) {
+            auto position = std::find(blocks.begin(), blocks.end(), selected);
+            return position == blocks.end()
+                       ? blocks.size()
+                       : static_cast<size_t>(position - blocks.begin());
+        };
+        std::vector<std::vector<size_t>> successors(blocks.size());
+        std::vector<std::vector<size_t>> predecessors(blocks.size());
+        for (size_t index = 0; index < blocks.size(); ++index) {
+            LLVMValueRef terminator =
+                LLVMGetBasicBlockTerminator(blocks[index]);
+            if (!terminator)
+                continue;
+            for (unsigned edge = 0; edge < LLVMGetNumSuccessors(terminator);
+                 ++edge) {
+                const size_t target =
+                    block_index(LLVMGetSuccessor(terminator, edge));
+                if (target == blocks.size())
+                    fail("LLVM terminal sink successor leaves its function");
+                successors[index].push_back(target);
+                predecessors[target].push_back(index);
+            }
+        }
+        std::vector<bool> function_reachable(blocks.size(), false);
+        std::vector<size_t> pending{0};
+        function_reachable[0] = true;
+        for (size_t cursor = 0; cursor < pending.size(); ++cursor)
+            for (size_t successor : successors[pending[cursor]])
+                if (!function_reachable[successor]) {
+                    function_reachable[successor] = true;
+                    pending.push_back(successor);
+                }
+
+        for (size_t latch_index = 0; latch_index < blocks.size();
+             ++latch_index) {
+            LLVMValueRef backedge =
+                LLVMGetBasicBlockTerminator(blocks[latch_index]);
+            if (!function_reachable[latch_index] || !backedge ||
+                !LLVMIsABranchInst(backedge) ||
+                LLVMGetNumSuccessors(backedge) != 1 ||
+                !has_loop_metadata(module, backedge) ||
+                has_mustprogress_loop_metadata(module, backedge))
+                continue;
+            LLVMBasicBlockRef header = LLVMGetSuccessor(backedge, 0);
+            const size_t header_index = block_index(header);
+            if (header_index == blocks.size() || header_index == latch_index ||
+                !function_reachable[header_index])
+                continue;
+
+            std::vector<bool> from_header(blocks.size(), false);
+            pending.assign(1, header_index);
+            from_header[header_index] = true;
+            for (size_t cursor = 0; cursor < pending.size(); ++cursor)
+                for (size_t successor : successors[pending[cursor]])
+                    if (!from_header[successor]) {
+                        from_header[successor] = true;
+                        pending.push_back(successor);
+                    }
+            std::vector<bool> to_header(blocks.size(), false);
+            pending.assign(1, header_index);
+            to_header[header_index] = true;
+            for (size_t cursor = 0; cursor < pending.size(); ++cursor)
+                for (size_t predecessor : predecessors[pending[cursor]])
+                    if (!to_header[predecessor]) {
+                        to_header[predecessor] = true;
+                        pending.push_back(predecessor);
+                    }
+            std::vector<bool> member(blocks.size(), false);
+            unsigned member_count = 0;
+            for (size_t index = 0; index < blocks.size(); ++index) {
+                member[index] = from_header[index] && to_header[index];
+                member_count += member[index];
+            }
+            if (member_count < 2 || !member[latch_index])
+                continue;
+
+            bool sink = true;
+            unsigned entry_edges = 0;
+            unsigned instructions = 0;
+            unsigned terminal_backedges = 0;
+            unsigned nested_mustprogress = 0;
+            for (size_t index = 0; index < blocks.size(); ++index) {
+                if (!member[index])
+                    continue;
+                instructions += block_instruction_count(blocks[index]);
+                for (size_t successor : successors[index])
+                    if (!member[successor])
+                        sink = false;
+                for (size_t predecessor : predecessors[index])
+                    if (!member[predecessor] && function_reachable[predecessor])
+                        ++entry_edges;
+                LLVMValueRef terminator =
+                    LLVMGetBasicBlockTerminator(blocks[index]);
+                if (!terminator || !has_loop_metadata(module, terminator))
+                    continue;
+                if (has_mustprogress_loop_metadata(module, terminator)) {
+                    ++nested_mustprogress;
+                    continue;
+                }
+                if (LLVMIsABranchInst(terminator) &&
+                    LLVMGetNumSuccessors(terminator) == 1 &&
+                    member[block_index(LLVMGetSuccessor(terminator, 0))])
+                    ++terminal_backedges;
+            }
+            if (!sink || !entry_edges || terminal_backedges != 1)
+                continue;
+            LLVMValueRef header_instruction = LLVMGetFirstInstruction(header);
+            if (!header_instruction)
+                continue;
+            relations.push_back({function, header, blocks[latch_index],
+                                 header_instruction, backedge, member_count,
+                                 instructions, entry_edges,
+                                 nested_mustprogress});
+        }
+    }
+    std::sort(relations.begin(), relations.end(),
+              [](const TerminalSinkLoop &left,
+                 const TerminalSinkLoop &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  return instruction_ordinal(left.function, left.backedge) <
+                         instruction_ordinal(right.function, right.backedge);
+              });
+    for (size_t index = 1; index < relations.size(); ++index)
+        if (relations[index - 1].function == relations[index].function &&
+            relations[index - 1].backedge == relations[index].backedge)
+            fail("LLVM terminal sink loop relation is ambiguous");
+    return relations;
 }
 
 std::vector<QuiescentRetryChunk> discover_quiescent_retry_chunks(
@@ -4724,9 +4897,9 @@ uint32_t unique_btf_id(const std::string &dump, const std::string &kind,
 }
 
 uint32_t resolve_terminal_effect_kfunc_btf_id(
-    const std::vector<TerminalEffectCall> &relations,
+    bool required,
     const std::string &dump) {
-  return relations.empty()
+  return !required
       ? 0
       : unique_btf_id(
             dump, "FUNC", "bpf_ebpfos_kprog_terminal_effect");
@@ -5947,6 +6120,8 @@ int main(int argc, char **argv) {
 
   const std::vector<TerminalEffectCall> terminal_effect_calls =
       discover_terminal_effect_calls(module);
+  const std::vector<TerminalSinkLoop> terminal_sink_loops =
+      discover_terminal_sink_loops(module);
   const std::vector<QuiescentRetryChunk> quiescent_retry_chunks =
       discover_quiescent_retry_chunks(module);
   materialize_quiescent_retry_chunks(context, quiescent_retry_chunks);
@@ -6072,7 +6247,9 @@ int main(int argc, char **argv) {
   const uint32_t kfunc_btf_id = unique_btf_id(
       dump, "FUNC", "bpf_rdonly_cast");
   const uint32_t terminal_effect_kfunc_btf_id =
-      resolve_terminal_effect_kfunc_btf_id(terminal_effect_calls, dump);
+      resolve_terminal_effect_kfunc_btf_id(
+          !terminal_effect_calls.empty() || !terminal_sink_loops.empty(),
+          dump);
   materialize_read_only_pointer_returns(
       context, module, pointer_type, kfunc_btf_id, dump,
       read_only_pointer_returns);
@@ -6308,7 +6485,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v37\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v38\",\n"
           << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
@@ -6859,6 +7036,61 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"authentication-only-no-ir-rewrite\"\n"
             << "    }"
             << (index + 1 == terminal_effect_calls.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"terminal_sink_loops\": [\n";
+  for (size_t index = 0; index < terminal_sink_loops.size(); ++index) {
+    const TerminalSinkLoop &relation = terminal_sink_loops[index];
+    const unsigned header_ordinal = instruction_ordinal(
+        relation.function, relation.header_instruction);
+    const unsigned backedge_ordinal = instruction_ordinal(
+        relation.function, relation.backedge);
+    const std::string identity =
+        "llvm-terminal-sink-loop:" + name(relation.function) + ":" +
+        std::to_string(header_ordinal) + "<-" +
+        std::to_string(backedge_ordinal) + ":" +
+        std::to_string(relation.loop_block_count) + ":" +
+        std::to_string(relation.loop_instruction_count);
+    sidecar << "    {\n"
+            << "      \"backedge_instruction_ordinal\": "
+            << backedge_ordinal << ",\n"
+            << "      \"backedge_relation\": "
+               "\"unconditional-to-terminal-sink-header\",\n"
+            << "      \"backedge_successor_index\": 0,\n"
+            << "      \"entry_edge_count\": "
+            << relation.entry_edge_count << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"function_noreturn\": true,\n"
+            << "      \"function_return_type\": \"void\",\n"
+            << "      \"header_instruction_ordinal\": "
+            << header_ordinal << ",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"kfunc_btf_id\": "
+            << terminal_effect_kfunc_btf_id << ",\n"
+            << "      \"kfunc_symbol\": "
+               "\"bpf_ebpfos_kprog_terminal_effect\",\n"
+            << "      \"loop_block_count\": "
+            << relation.loop_block_count << ",\n"
+            << "      \"loop_instruction_count\": "
+            << relation.loop_instruction_count << ",\n"
+            << "      \"loop_metadata\": \"llvm.loop\",\n"
+            << "      \"loop_mustprogress\": false,\n"
+            << "      \"native_continuation\": "
+               "\"exact-unconditional-backedge\",\n"
+            << "      \"nested_mustprogress_backedge_count\": "
+            << relation.nested_mustprogress_backedge_count << ",\n"
+            << "      \"payload\": "
+            << terminal_effect_kfunc_btf_id << ",\n"
+            << "      \"payload_encoding\": \"terminal-kop-btf-id-v1\",\n"
+            << "      \"relation_kind\": "
+               "\"noreturn-void-terminal-sink-backedge\",\n"
+            << "      \"sink_exit_edge_count\": 0,\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\"\n"
+            << "    }"
+            << (index + 1 == terminal_sink_loops.size() ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"quiescent_retry_chunks\": [\n";
