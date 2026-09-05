@@ -2148,10 +2148,16 @@ def project_pointer_traversal_loops(
 
     Typed pointer loads are projected to register copies for the upstream
     verifier.  A loop carried by such a load would otherwise have no visible
-    progress.  Conditional backedges take their canonical fallthrough while
-    unconditional backedges terminate the verifier-only path rather than
-    inventing a fallthrough edge.  The exact native-restoration obligation is
-    recorded; pointer identity is never inferred.
+    progress.  The reachable canonical BPF CFG is partitioned into strongly
+    connected components, and only the DFS feedback edges of a component that
+    carries an LLVM-authenticated progress load are removed, so an
+    unauthenticated cycle is never specialized.  Every removed or retargeted
+    edge is pure control flow: it never writes a register, so a loop-carried or
+    spilled pointer can never be retagged to a scalar.  Edges are retargeted,
+    never deleted, to keep every component instruction reachable and verified,
+    and a landing block may only read registers the original CFG already
+    initializes at the jump.  The exact native-restoration obligation is
+    recorded over every modified word.  Pointer identity is never inferred.
     """
     def reachable_instructions(body: bytes) -> set[int]:
         count = len(body) // 8
@@ -2234,6 +2240,180 @@ def project_pointer_traversal_loops(
                     pending.append(successor)
         return before
 
+    def cfg_edges(body: bytes) -> tuple[
+            set[int], dict[int, list[tuple[int, str]]],
+            dict[int, set[int]], set[int]]:
+        """Return starts, typed CFG edges, predecessors, and reachable nodes."""
+        count = len(body) // 8
+        starts = set(range(count)) - {
+            index + 1 for index in range(count - 1)
+            if body[index * 8] == BPF_LDDW}
+
+        successors: dict[int, list[tuple[int, str]]] = {}
+        predecessors: dict[int, set[int]] = collections.defaultdict(set)
+        for index in sorted(starts):
+            opcode, _, offset, immediate = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            if opcode == BPF_EXIT:
+                edges: list[tuple[int, str]] = []
+            elif opcode == BPF_LDDW:
+                edges = [(index + 2, "fallthrough")]
+            elif opcode in (BPF_CALL, 0x8d):
+                edges = [(index + 1, "fallthrough")]
+            elif opcode & 0x07 in (5, 6):
+                displacement = immediate if opcode == 0x06 else offset
+                edges = [(index + 1 + displacement, "branch")]
+                if opcode & 0xf0:
+                    edges.append((index + 1, "fallthrough"))
+            else:
+                edges = [(index + 1, "fallthrough")]
+            if any(target != count and target not in starts
+                   for target, _ in edges):
+                fail("canonical BPF pointer-traversal edge is malformed")
+            successors[index] = edges
+            for target, _ in edges:
+                if target != count:
+                    predecessors[target].add(index)
+
+        reachable: set[int] = set()
+        pending = [0]
+        while pending:
+            index = pending.pop()
+            if index == count or index in reachable:
+                continue
+            if index not in starts:
+                fail("canonical BPF pointer-traversal reachability is malformed")
+            reachable.add(index)
+            pending.extend(target for target, _ in successors[index])
+        return starts, successors, predecessors, reachable
+
+    def strongly_connected(
+            count: int, successors: Mapping[int, Sequence[tuple[int, str]]],
+            reachable: set[int]) -> list[set[int]]:
+        """Partition reachable CFG nodes into strongly connected components."""
+        reverse: dict[int, list[int]] = collections.defaultdict(list)
+        for index in sorted(reachable):
+            for target, _ in successors[index]:
+                if target != count:
+                    reverse[target].append(index)
+        order: list[int] = []
+        seen: set[int] = set()
+        for root in sorted(reachable):
+            if root in seen:
+                continue
+            seen.add(root)
+            stack: list[tuple[int, Any]] = [(root, iter(successors[root]))]
+            while stack:
+                index, pending = stack[-1]
+                for target, _ in pending:
+                    if target == count or target in seen:
+                        continue
+                    seen.add(target)
+                    stack.append((target, iter(successors[target])))
+                    break
+                else:
+                    order.append(index)
+                    stack.pop()
+        groups: list[set[int]] = []
+        assigned: set[int] = set()
+        for root in reversed(order):
+            if root in assigned:
+                continue
+            group = {root}
+            assigned.add(root)
+            pending = [root]
+            while pending:
+                index = pending.pop()
+                for predecessor in reverse[index]:
+                    if predecessor in assigned:
+                        continue
+                    assigned.add(predecessor)
+                    group.add(predecessor)
+                    pending.append(predecessor)
+            groups.append(group)
+        return groups
+
+    def is_cyclic(group: set[int],
+                  successors: Mapping[int, Sequence[tuple[int, str]]]) -> bool:
+        if len(group) > 1:
+            return True
+        only = next(iter(group))
+        return any(target == only for target, _ in successors[only])
+
+    def feedback_edges(
+            group: set[int], successors:
+            Mapping[int, Sequence[tuple[int, str]]],
+            predecessors: Mapping[int, set[int]], count: int):
+        """Yield CFG edges inside a component in deterministic DFS order."""
+        entries = sorted(
+            index for index in group
+            if any(node not in group for node in predecessors[index]))
+        if not entries:
+            entries = [min(group)]
+        colors: dict[int, int] = {}
+        for root in entries:
+            if colors.get(root):
+                continue
+            colors[root] = 1
+            stack: list[tuple[int, Any]] = [(root, iter(successors[root]))]
+            while stack:
+                index, pending = stack[-1]
+                for target, kind in pending:
+                    if target == count or target not in group:
+                        continue
+                    color = colors.get(target, 0)
+                    if color == 1:
+                        yield index, target, kind
+                    if color:
+                        continue
+                    colors[target] = 1
+                    stack.append((target, iter(successors[target])))
+                    break
+                else:
+                    colors[index] = 2
+                    stack.pop()
+
+    def neutralized_edge(body: bytes, index: int, kind: str, count: int) -> bytes:
+        """Return the control-flow word that removes one authenticated edge."""
+        opcode, _, offset, immediate = struct.unpack_from(
+            "<BBhi", body, index * 8)
+        jump = (opcode & 0x07 in (5, 6) and opcode not in (BPF_CALL, 0x8d))
+        if jump and kind == "fallthrough":
+            displacement = immediate if opcode == 0x06 else offset
+            if not -32768 <= displacement <= 32767:
+                fail("canonical BPF pointer-traversal exit escapes BPF_JA")
+            return struct.pack("<BBhi", BPF_JA, 0, displacement, 0)
+        if jump and index + 1 < count:
+            return struct.pack("<BBhi", BPF_JA, 0, 0, 0)
+        return struct.pack("<BBhi", BPF_EXIT, 0, 0, 0)
+
+    def instruction_reads(opcode: int, registers: int) -> set[int]:
+        """Return the registers an instruction reads before it is entered."""
+        destination = registers & 15
+        source = registers >> 4
+        instruction_class = opcode & 0x07
+        if opcode in (BPF_CALL, 0x8d):
+            return {0, 1, 2, 3, 4, 5}
+        if opcode in (BPF_EXIT, BPF_LDDW) or opcode == BPF_JA or opcode == 0x06:
+            return set()
+        if instruction_class in (0, 1):
+            return {source}
+        if instruction_class == 2:
+            return {destination}
+        if instruction_class == 3:
+            if (opcode & 0xe0) == 0x80:
+                return {source}
+            return {source, destination}
+        if instruction_class in (4, 7):
+            if opcode & 0x08:
+                return {destination, source}
+            return {destination}
+        if instruction_class in (5, 6):
+            if opcode & 0x08:
+                return {destination, source}
+            return {destination}
+        return {destination, source}
+
     owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
         collections.defaultdict(dict)
     for owner in owners:
@@ -2269,18 +2449,11 @@ def project_pointer_traversal_loops(
         instruction_starts = set(range(instruction_count)) - {
             index + 1 for index in range(instruction_count - 1)
             if body[index * 8] == BPF_LDDW}
-        backedges = []
-        for index in sorted(instruction_starts):
-            opcode, _, offset, _ = struct.unpack_from(
-                "<BBhi", body, index * 8)
-            global_instruction = instruction_base + index
-            if (opcode & 0x07 not in (5, 6) or
-                    opcode in (BPF_CALL, BPF_EXIT) or offset >= 0 or
-                    global_instruction in excluded_backedges):
-                continue
-            loop_start = index + 1 + offset
-            if loop_start in instruction_starts and loop_start < index:
-                backedges.append((index, loop_start))
+        _, original_successors, _, original_reachable = cfg_edges(body)
+        authenticated_groups = [
+            group for group in strongly_connected(
+                instruction_count, original_successors, original_reachable)
+            if is_cyclic(group, original_successors)]
 
         progress_loads = []
         relation_offsets = {
@@ -2304,8 +2477,8 @@ def project_pointer_traversal_loops(
                     bytes(program[load["instruction"] * 8:
                                   load["instruction"] * 8 + 8]) !=
                     placeholder or
-                    not any(loop_start <= local_instruction < backedge
-                            for backedge, loop_start in backedges)):
+                    not any(local_instruction in group
+                            for group in authenticated_groups)):
                 continue
             progress_loads.append((local_instruction, load, offset))
         if (len(progress_loads) != len(owner_relations) or
@@ -2314,96 +2487,94 @@ def project_pointer_traversal_loops(
                     zip(owner_relations, progress_loads))):
             continue
 
-        assignments: list[list[tuple[int, int]]] = [
-            [] for _ in owner_relations]
-        for backedge, loop_start in backedges:
-            candidates = [
-                index for index, (instruction, _, _) in
-                enumerate(progress_loads)
-                if loop_start <= instruction < backedge]
-            if not candidates:
-                continue
-            assignments[max(candidates)].append((backedge, loop_start))
-        if any(not values for values in assignments):
-            continue
-
         trial = bytearray(body)
-        for edges in assignments:
-            for backedge, _ in edges:
-                original = bytes(trial[backedge * 8:(backedge + 1) * 8])
-                opcode, registers, _, _ = struct.unpack("<BBhi", original)
-                if opcode == BPF_JA or backedge == instruction_count - 1:
-                    specialized = struct.pack("<BBhi", BPF_EXIT, 0, 0, 0)
-                else:
-                    register = registers & 15
-                    specialized = struct.pack(
-                        "<BBhi", BPF_MOV64_REG,
-                        register | register << 4, 0, 0)
-                trial[backedge * 8:(backedge + 1) * 8] = specialized
-
-        bridge_assignments: list[list[tuple[int, int | None]]] = [
-            [] for _ in owner_relations]
+        killed: list[tuple[int, int, str]] = []
+        bridges: list[int] = []
+        unprojectable = False
         while True:
-            reached = reachable_instructions(bytes(trial))
-            if reached == instruction_starts:
+            _, successors, predecessors, reachable = cfg_edges(bytes(trial))
+            cyclic = [
+                group for group in strongly_connected(
+                    instruction_count, successors, reachable)
+                if is_cyclic(group, successors) and any(
+                    instruction in group
+                    for instruction, _, _ in progress_loads)]
+            if not cyclic:
                 break
-            if not reached:
-                break
-            bridge = None
-            for index in sorted(reached):
-                opcode, _, offset, immediate = struct.unpack_from(
-                    "<BBhi", trial, index * 8)
-                if opcode != BPF_JA or offset <= 0 or immediate or \
-                        index + 1 in reached:
-                    continue
-                target = index + 1 + offset
-                candidates = [
-                    relation_index for relation_index,
-                    (progress, _, _) in enumerate(progress_loads)
-                    if index < progress < target]
-                if not candidates:
-                    continue
-                bridge = (index, min(candidates))
-                break
-            if bridge is None:
-                break
-            index, relation_index = bridge
-            next_opcode, next_registers, next_offset, next_immediate = \
-                struct.unpack_from("<BBhi", trial, (index + 1) * 8)
-            initialized_register = None
-            next_source = next_registers >> 4
-            available = defined_registers.get(index, set())
-            if (next_opcode == BPF_MOV64_REG and not next_offset and
-                    not next_immediate and next_source not in available and
-                    next_source != 10):
-                initialized_register = next_source
-                specialized = struct.pack(
-                    "<BBhi", BPF_MOV64_IMM, initialized_register, 0, 0)
-            else:
-                preserved_register = (
-                    next_source if next_opcode == BPF_MOV64_REG and
-                    not next_offset and not next_immediate and
-                    next_source in available and next_source != 10 else
-                    next((register for register in range(10)
-                          if register in available), None))
-                if preserved_register is None:
+            kill = None
+            for group in sorted(cyclic, key=min):
+                for source, target, kind in feedback_edges(
+                        group, successors, predecessors, instruction_count):
+                    if instruction_base + source in excluded_backedges:
+                        continue
+                    kill = (source, target, kind)
                     break
-                specialized = struct.pack(
-                    "<BBhi", BPF_MOV64_REG,
-                    preserved_register | preserved_register << 4, 0, 0)
-            trial[index * 8:(index + 1) * 8] = specialized
-            bridge_assignments[relation_index].append(
-                (index, initialized_register))
-        if reachable_instructions(bytes(trial)) != instruction_starts:
+                if kill is not None:
+                    break
+            if kill is None or len(killed) >= instruction_count:
+                unprojectable = True
+                break
+            source, target, kind = kill
+            trial[source * 8:(source + 1) * 8] = neutralized_edge(
+                bytes(trial), source, kind, instruction_count)
+            killed.append(kill)
+
+        attempts: set[tuple[int, int]] = set()
+        while (not unprojectable and
+               reachable_instructions(bytes(trial)) != instruction_starts):
+            reached = reachable_instructions(bytes(trial))
+            if not reached or len(bridges) > instruction_count:
+                unprojectable = True
+                break
+            missing = min(instruction_starts - reached)
+            retarget = None
+            for source in sorted(reached):
+                if (source, missing) in attempts:
+                    continue
+                opcode, registers, offset, immediate = struct.unpack_from(
+                    "<BBhi", trial, source * 8)
+                if (opcode & 0x07 not in (5, 6) or
+                        opcode in (BPF_CALL, 0x8d)):
+                    continue
+                displacement = immediate if opcode == 0x06 else offset
+                if not source < missing < source + 1 + displacement:
+                    continue
+                landing = struct.unpack_from("<BBhi", trial, missing * 8)
+                if (instruction_reads(landing[0], landing[1]) - {10} -
+                        defined_registers.get(source, set())):
+                    continue
+                moved = missing - source - 1
+                if opcode != 0x06 and not -32768 <= moved <= 32767:
+                    continue
+                attempts.add((source, missing))
+                retarget = (source, opcode, registers, offset, immediate, moved)
+                break
+            if retarget is None:
+                unprojectable = True
+                break
+            source, opcode, registers, offset, immediate, moved = retarget
+            trial[source * 8:(source + 1) * 8] = struct.pack(
+                "<BBhi", opcode, registers,
+                offset if opcode == 0x06 else moved,
+                moved if opcode == 0x06 else immediate)
+            bridges.append(source)
+        if (unprojectable or
+                reachable_instructions(bytes(trial)) != instruction_starts):
             continue
 
-        for relation_index, (relation, (progress_instruction, load, _), edges) \
-                in enumerate(zip(owner_relations, progress_loads, assignments)):
-            backedge_indices = [backedge for backedge, _ in edges]
-            modified_indices = sorted(
-                backedge_indices + [
-                    index for index, _ in
-                    bridge_assignments[relation_index]])
+        for relation, (progress_instruction, load, _) in zip(
+                owner_relations, progress_loads):
+            group = next((candidate for candidate in authenticated_groups
+                          if progress_instruction in candidate), None)
+            if group is None:
+                continue
+            relation_edges = [
+                (source, target) for source, target, _ in killed
+                if source in group]
+            backedge_indices = [source for source, _ in relation_edges]
+            if not backedge_indices:
+                continue
+            modified_indices = sorted(set(backedge_indices) | set(bridges))
             original_bytes = b"".join(
                 body[index * 8:(index + 1) * 8]
                 for index in modified_indices)
@@ -2417,15 +2588,10 @@ def project_pointer_traversal_loops(
             global_backedges = [
                 instruction_base + backedge for backedge in backedge_indices]
             global_loop_starts = [
-                instruction_base + loop_start for _, loop_start in edges]
+                instruction_base + target for _, target in relation_edges]
             global_bridges = [
-                instruction_base + index
-                for index, _ in bridge_assignments[relation_index]]
-            global_bridge_initializations = [
-                {"instruction": instruction_base + index,
-                 "register": register, "value": 0}
-                for index, register in bridge_assignments[relation_index]
-                if register is not None]
+                instruction_base + index for index in bridges]
+            global_bridge_initializations: list[dict[str, Any]] = []
             projections.append({
                 "identity": source_component.stable_id(
                     "upstream-verifier-llvm-pointer-traversal-v1",
@@ -2467,7 +2633,13 @@ def project_scalar_pointer_offsets(
         candidates: Sequence[Mapping[str, Any]],
         relations: Sequence[Mapping[str, Any]], sidecar_sha256: str,
         llvm_sha256: str) -> list[dict[str, Any]]:
-    """Project only LLVM-authenticated loaded address offsets to scalar zero."""
+    """Project only LLVM-authenticated loaded address offsets to scalar zero.
+
+    A loaded scalar offset addresses a global whose lowering base is an
+    admitted arena or map root; a frame-pointer load is a spill/reload slot
+    whose pointer lineage the sidecar proves separately, so it is never a
+    scalar-offset candidate and retagging one fails closed.
+    """
     owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
         collections.defaultdict(dict)
     for owner in owners:
@@ -2514,6 +2686,9 @@ def project_scalar_pointer_offsets(
                     destination != candidate["destination_register"] or
                     registers >> 4 != candidate["source_register"]):
                 fail("LLVM scalar pointer-offset BPF load is malformed")
+            if registers >> 4 == 10:
+                fail("LLVM scalar pointer-offset BPF load addresses the frame "
+                     "pointer instead of an admitted arena or map root")
             specialized = struct.pack(
                 "<BBhi", BPF_MOV64_IMM, destination, 0,
                 relation["projection_value"])

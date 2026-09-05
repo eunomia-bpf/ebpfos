@@ -1107,7 +1107,7 @@ long __wrap_syscall(long number, ...)
     self.assertEqual(projected[0]["backedge_instructions"], [3])
     self.assertEqual(
         bytes(program[24:32]),
-        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0))
+        struct.pack("<BBhi", request.BPF_JA, 0, 0, 0))
     self.assertTrue(
         projected[0][
             "publication_requires_identity_bound_native_traversal_restoration"])
@@ -1136,10 +1136,10 @@ long __wrap_syscall(long number, ...)
         nested_projection[0]["loop_start_instructions"], [2, 1])
     self.assertEqual(
         bytes(nested_program[3 * 8:4 * 8]),
-        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0))
+        struct.pack("<BBhi", request.BPF_JA, 0, 0, 0))
     self.assertEqual(
         bytes(nested_program[5 * 8:6 * 8]),
-        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
+        struct.pack("<BBhi", request.BPF_JA, 0, 0, 0))
 
     field_load = struct.pack(
         "<BBhi", request.BPF_LDX_DW, 8 | 8 << 4, 32, 0)
@@ -1220,13 +1220,14 @@ long __wrap_syscall(long number, ...)
         "sha256:" + "78" * 32)
     self.assertEqual(len(bridged_projection), 1)
     self.assertEqual(
-        bridged_projection[0]["forward_bridge_instructions"], [0])
+        bridged_projection[0]["backedge_instructions"], [1])
     self.assertEqual(
-        bridged_projection[0]["forward_bridge_scalar_initializations"],
-        [{"instruction": 0, "register": 8, "value": 0}])
+        bridged_projection[0]["loop_start_instructions"], [2])
     self.assertEqual(
-        bytes(bridged_program[:8]),
-        struct.pack("<BBhi", request.BPF_MOV64_IMM, 8, 0, 0))
+        bridged_projection[0]["forward_bridge_instructions"], [])
+    self.assertEqual(
+        bytes(bridged_program[8:16]),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
 
     initialized_bridge_program = bytearray(b"".join((
         struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 1 << 4, 0, 0),
@@ -1251,7 +1252,222 @@ long __wrap_syscall(long number, ...)
             "forward_bridge_scalar_initializations"], [])
     self.assertEqual(
         bytes(initialized_bridge_program[8:16]),
-        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0))
+        struct.pack("<BBhi", request.BPF_JA, 0, 1, 0))
+    self.assertEqual(
+        bytes(initialized_bridge_program[16:24]),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
+
+    layout_entry_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_JA, 0, 4, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_CALL, 0, 0,
+                    request.BPF_FUNC_KTIME_GET_NS),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, -3, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JA, 0, -6, 0),
+    )))
+    layout_entry_projection = request.project_pointer_traversal_loops(
+        layout_entry_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(layout_entry_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 1,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(
+        layout_entry_projection[0]["backedge_instructions"], [3])
+    self.assertEqual(
+        layout_entry_projection[0]["loop_start_instructions"], [1])
+    self.assertEqual(
+        layout_entry_projection[0]["forward_bridge_instructions"], [])
+    self.assertEqual(
+        bytes(layout_entry_program[6 * 8:7 * 8]),
+        struct.pack("<BBhi", request.BPF_JA, 0, -6, 0))
+
+    forward_latch_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_JA, 0, 2, 0),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, 1, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JA, 0, -4, 0),
+    )))
+    forward_latch_projection = request.project_pointer_traversal_loops(
+        forward_latch_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(forward_latch_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 3,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(
+        forward_latch_projection[0]["backedge_instructions"], [1])
+    self.assertEqual(
+        forward_latch_projection[0]["loop_start_instructions"], [3])
+    self.assertEqual(
+        bytes(forward_latch_program[8:16]),
+        struct.pack("<BBhi", request.BPF_JA, 0, 0, 0))
+
+    fallthrough_latch_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_JA, 0, 2, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 8, -2, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JA, 0, -3, 0),
+    )))
+    fallthrough_latch_projection = request.project_pointer_traversal_loops(
+        fallthrough_latch_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(fallthrough_latch_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 3,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(
+        fallthrough_latch_projection[0]["backedge_instructions"], [2])
+    self.assertEqual(
+        fallthrough_latch_projection[0]["loop_start_instructions"], [3])
+    self.assertEqual(
+        bytes(fallthrough_latch_program[2 * 8:3 * 8]),
+        struct.pack("<BBhi", request.BPF_JA, 0, -2, 0))
+
+    rotated_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_JA, 0, 4, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_LDX_DW, 9 | 10 << 4, -64, 0),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 7, -3, 8),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_STX_DW, 10, 8, -64),
+        struct.pack("<BBhi", request.BPF_JA, 0, -7, 0),
+    )))
+    rotated_projection = request.project_pointer_traversal_loops(
+        rotated_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(rotated_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 1,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(rotated_projection[0]["backedge_instructions"], [3])
+    self.assertEqual(rotated_projection[0]["loop_start_instructions"], [1])
+    self.assertEqual(
+        rotated_projection[0]["forward_bridge_instructions"], [])
+    self.assertEqual(
+        bytes(rotated_program[7 * 8:8 * 8]),
+        struct.pack("<BBhi", request.BPF_JA, 0, -7, 0))
+
+    def reaching_definitions(body: bytes, reload: int, spill: int,
+                             slots: int) -> bool:
+        starts = set(range(slots)) - {
+            index + 1 for index in range(slots - 1)
+            if body[index * 8] == request.BPF_LDDW}
+
+        def successors(index: int) -> list[int]:
+            opcode, _, offset, _ = struct.unpack_from(
+                "<BBhi", body, index * 8)
+            if opcode == request.BPF_EXIT:
+                return []
+            if opcode == request.BPF_LDDW:
+                return [index + 2]
+            if opcode & 0x07 in (5, 6) and opcode not in (
+                    request.BPF_CALL, 0x8d):
+                result = [index + 1 + offset]
+                if opcode & 0xf0:
+                    result.append(index + 1)
+                return result
+            return [index + 1]
+
+        pending = [0]
+        reached = set()
+        while pending:
+            index = pending.pop()
+            if index == reload:
+                return False
+            if index in reached or index == spill or index not in starts:
+                continue
+            reached.add(index)
+            pending.extend(successors(index))
+        return True
+
+    self.assertTrue(
+        reaching_definitions(bytes(rotated_program), 2, 6,
+                             len(rotated_program) // 8))
+
+    shared_latch_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 1 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 7, -2, 0),
+        struct.pack("<BBhi", request.BPF_ADD64_IMM, 7, 0, 1),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 7, -2, 8),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    shared_latch_projection = request.project_pointer_traversal_loops(
+        shared_latch_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(shared_latch_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 1,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(shared_latch_projection), 1)
+    self.assertEqual(
+        shared_latch_projection[0]["backedge_instructions"], [2])
+    self.assertEqual(
+        shared_latch_projection[0]["loop_start_instructions"], [1])
+    self.assertEqual(
+        shared_latch_projection[0]["forward_bridge_instructions"], [])
+    self.assertEqual(
+        bytes(shared_latch_program[2 * 8:3 * 8]),
+        struct.pack("<BBhi", request.BPF_JA, 0, 0, 0))
+    self.assertEqual(
+        bytes(shared_latch_program[4 * 8:5 * 8]),
+        struct.pack("<BBhi", request.BPF_JNE_IMM, 7, -2, 8))
+
+    irreducible_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JA, 0, 2, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JGT_IMM, 1, 4, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 1 | 8 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_ADD64_IMM, 7, 0, 1),
+        struct.pack("<BBhi", request.BPF_ADD64_IMM, 6, 0, 0),
+        struct.pack("<BBhi", request.BPF_JA, 0, -6, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    irreducible_projection = request.project_pointer_traversal_loops(
+        irreducible_program,
+        [{"id": owner_id, "aliases": ["walk_nodes"],
+          "bytes": len(irreducible_program)}],
+        {owner_id: 0},
+        [{"owner_component_identity": owner_id, "instruction": 2,
+          "identity": load_id,
+          "original_bpf_instruction": original_load.hex()}],
+        [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(irreducible_projection), 1)
+    self.assertEqual(
+        irreducible_projection[0]["backedge_instructions"], [3])
+    self.assertEqual(
+        irreducible_projection[0]["loop_start_instructions"], [4])
+    self.assertEqual(
+        irreducible_projection[0]["forward_bridge_instructions"], [])
+    self.assertEqual(
+        bytes(irreducible_program[3 * 8:4 * 8]),
+        struct.pack("<BBhi", request.BPF_JA, 0, 4, 0))
+    self.assertEqual(
+        bytes(irreducible_program[7 * 8:8 * 8]),
+        struct.pack("<BBhi", request.BPF_JA, 0, -6, 0))
 
   def test_koperation_induction_projection_is_source_and_semantics_bound(
       self) -> None:
@@ -2702,6 +2918,170 @@ long __wrap_syscall(long number, ...)
     self.assertFalse(classified(b"".join(pointer_offset), {}))
     pointer_offset[2] = instruction(request.BPF_ADD64_IMM, 7)
     self.assertFalse(classified(b"".join(pointer_offset), {}))
+
+  def test_stack_cursor_loop_offset_rejects_scalar_retag_fixes(self) -> None:
+    """Pin the upstream-jit-busybox v44 fp-64 cursor blocker generically.
+
+    The real failure dereferenced a cursor register whose only pointer
+    lineage was ``LDX_DW r9 = *(r10 -64)`` followed by a scaled loop-offset
+    projection (``r1 <<= 6; r9 += r1``).  Pointer authority must come from
+    the exact spill/reload slot lineage that the source/LLVM sidecar chain
+    proves, and it must never be granted or reinterpreted by Python-side
+    BPF opcode, branch, or scalar retagging.
+    """
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    def slot_lineage_chain(
+        spill_slot: int = -64, reload_slot: int = -64,
+        spill: bool = True, slot_load: bool = True,
+        clobber_slot: bool = False, enumerated_backedge: bool = True,
+    ) -> bytes:
+      cursor_call = instruction(
+          request.BPF_CALL, immediate=request.BPF_FUNC_KTIME_GET_NS)
+      parts = [
+          cursor_call,
+          instruction(request.BPF_MOV64_REG, 9, 0),
+          (instruction(request.BPF_STX_DW, 10, 9, spill_slot)
+           if spill else instruction(request.BPF_ADD64_IMM, 6, immediate=0)),
+          instruction(request.BPF_CALL,
+                      immediate=request.BPF_FUNC_KTIME_GET_NS),
+      ]
+      if clobber_slot:
+        parts.append(
+            instruction(request.BPF_ST_MEM_DW, 10, offset=spill_slot))
+        parts.append(cursor_call)
+      parts.append(
+          instruction(request.BPF_LDX_DW, 9, 10, reload_slot)
+          if slot_load else instruction(request.BPF_MOV64_REG, 9, 7))
+      parts.extend((
+          instruction(request.BPF_MOV64_REG, 1, 7),
+          instruction(request.BPF_LSH64_IMM, 1, immediate=6),
+          instruction(request.BPF_ADD64_REG, 9, 1),
+          instruction(request.BPF_LDX_W, 1, 9, 8),
+          instruction(request.BPF_ADD64_IMM, 7, immediate=1),
+          instruction(request.BPF_JLT_IMM if enumerated_backedge
+                      else request.BPF_JA, 7,
+                      offset=-10 if enumerated_backedge else -11,
+                      immediate=8 if enumerated_backedge else 0),
+          instruction(request.BPF_EXIT),
+      ))
+      return b"".join(parts)
+
+    owner = {"arena_offset": 0, "bytes": 0, "id": "cursor-walk-component"}
+
+    def slot_classified(body: bytes) -> bool:
+      owner["bytes"] = len(body)
+      return request.bpf_register_result_is_dereferenced(
+          body, {owner["id"]: owner}, {owner["id"]: {}}, owner, 0, 0)
+
+    authentic = slot_lineage_chain()
+    self.assertTrue(slot_classified(authentic))
+    self.assertFalse(slot_classified(slot_lineage_chain(clobber_slot=True)))
+    self.assertFalse(slot_classified(slot_lineage_chain(spill=False)))
+    self.assertFalse(
+        slot_classified(slot_lineage_chain(slot_load=False)))
+    self.assertFalse(
+        slot_classified(slot_lineage_chain(spill_slot=-64, reload_slot=-56)))
+    self.assertTrue(slot_classified(
+        slot_lineage_chain(spill_slot=-32, reload_slot=-32)))
+    self.assertTrue(
+        slot_classified(slot_lineage_chain(enumerated_backedge=False)))
+    self.assertFalse(
+        slot_classified(slot_lineage_chain(
+            spill=False, enumerated_backedge=False)))
+
+    def scalar_relation(function: str, load: int, add: int,
+                        cast: int) -> dict:
+      return {
+          "address_add_instruction_ordinal": add,
+          "fail_closed_on_ambiguity": True,
+          "function": function,
+          "identity": (
+              "llvm-loaded-scalar-pointer-offset:" + function +
+              f":{load}:{add}:{cast}:scalar_offsets->pointer_base"),
+          "load_instruction_ordinal": load,
+          "load_ordering": "not-atomic",
+          "load_use_count": 1,
+          "load_volatile": False,
+          "pointer_base_global": "pointer_base",
+          "pointer_cast_instruction_ordinal": cast,
+          "pointer_operand_index": 1,
+          "projection_value": 0,
+          "relation_kind": "loaded-scalar-pointer-offset",
+          "scalar_bits": 64,
+          "scalar_source_global": "scalar_offsets",
+          "transform": "authentication-only-no-ir-rewrite",
+      }
+
+    reload_instruction = 4
+    reload_place = reload_instruction * 8
+    self.assertEqual(
+        struct.unpack_from("<BBhi", authentic, reload_place),
+        (request.BPF_LDX_DW, 9 | 10 << 4, -64, 0))
+    loading_ordinal, scaling_ordinal, exit_ordinal = (5, 8, 12)
+    bogus_relation = scalar_relation(
+        owner["id"], loading_ordinal, scaling_ordinal, exit_ordinal)
+    self.assertEqual(
+        request.validate_scalar_pointer_offsets([bogus_relation]),
+        [bogus_relation])
+    self.assertEqual(
+        successor_image.validate_scalar_pointer_offsets([bogus_relation]),
+        [bogus_relation])
+    bogus_candidate = {
+        "place": reload_place,
+        "owner_component_identity": owner["id"],
+        "destination_register": 9,
+        "source_register": 10,
+        "original_instruction": bytes(
+            authentic[reload_place:reload_place + 8]),
+    }
+    owners = [dict(owner, aliases=[owner["id"]])]
+    retagged_program = bytearray(authentic)
+    try:
+      retag_projections = request.project_scalar_pointer_offsets(
+          retagged_program, owners, {owner["id"]: 0}, [bogus_candidate],
+          [bogus_relation], "sha256:" + "92" * 32, "sha256:" + "93" * 32)
+    except request.RequestError:
+      retag_projections = []
+    self.assertFalse(retag_projections)
+    self.assertEqual(
+        bytes(retagged_program[reload_place:reload_place + 8]),
+        bytes(authentic[reload_place:reload_place + 8]))
+
+    loaded_offset = b"".join((
+        instruction(request.BPF_LDDW, 2),
+        instruction(0, immediate=0),
+        instruction(request.BPF_LDX_DW, 6, 2),
+        instruction(request.BPF_LDDW, 1),
+        instruction(0, immediate=0),
+        instruction(request.BPF_ADD64_REG, 6, 1),
+        instruction(request.BPF_LDX_W, 0, 6),
+        instruction(request.BPF_EXIT),
+    ))
+    loaded_owner = {
+        "id": "loaded-offset-component",
+        "arena_offset": 0,
+        "bytes": len(loaded_offset),
+    }
+    legit_candidate = {
+        "place": 2 * 8,
+        "owner_component_identity": loaded_owner["id"],
+        "destination_register": 6,
+        "source_register": 2,
+        "original_instruction": bytes(loaded_offset[2 * 8:3 * 8]),
+    }
+    legit_projection = request.project_scalar_pointer_offsets(
+        bytearray(loaded_offset), [dict(loaded_owner, aliases=["f"])],
+        {loaded_owner["id"]: 0}, [legit_candidate],
+        [scalar_relation("f", 2, 3, 4)],
+        "sha256:" + "92" * 32, "sha256:" + "93" * 32)
+    self.assertEqual(len(legit_projection), 1)
+    self.assertEqual(legit_projection[0]["instruction"], 2)
+    self.assertTrue(legit_projection[0][
+        "publication_requires_identity_bound_native_scalar_load_restoration"])
 
   def test_pointer_use_tracks_exact_caller_stack_argument(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,

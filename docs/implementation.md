@@ -11,21 +11,40 @@ no native business-logic fallback.
 
 ## Live baseline (2026-09-05)
 
+- Committed step (2026-09-05): the traversal projection is now SCC-based and
+  control-flow only. It neutralizes only DFS feedback edges of strongly
+  connected components that contain an LLVM-authenticated progress load, restores
+  reachability by retargeting existing forward jumps, and never writes a
+  register. The fabricated scalar retag that produced the old
+  `R9 invalid mem access 'scalar'` rejection (`mov64 imm r9, 0` at insn 130805
+  in
+  `results/upstream-jit-busybox-compiler-20260904-terminal-unconditional-traversal-v44/`)
+  is gone, and so is the irreducible-loop regression (`infinite loop detected at
+  insn 130735` in the intermediate natural-loop candidate). Offline
+  regeneration from the pinned load image passes: 1436 components, 143897
+  instructions, 29 traversal projections, 0 retags, and every projected word is
+  `JA` or `EXIT`. `python3 -m unittest discover -s
+  tests/target-upstream-jit-request -p 'test_*.py'` gives 39/39.
 - Latest real four-vCPU KVM gate
-  `results/upstream-jit-busybox-compiler-20260904-terminal-unconditional-traversal-v44/`
-  is `status=failed`: the upstream verifier rejects insn 130870
-  `(61) r1 = *(u32 *)(r9 +8)` with `R9 invalid mem access 'scalar'` (R9 comes
-  from `r9 = *(u64 *)(r10 -64)` at insn 130864, i.e. a stack-cursor offset that
-  lost pointer provenance).
-- The two dirty files `tools/component-gen/target_upstream_jit_request.py` and
-  `tests/target-upstream-jit-request/test_pointer_provenance.py` are a candidate
-  answer, not a pass: `python3 -m unittest discover -s
-  tests/target-upstream-jit-request -p 'test_*.py'` gives 38/39 with
-  `test_stack_cursor_loop_offset_rejects_scalar_retag_fixes` red (an
-  authenticated loaded-scalar retag projection is still emitted). The later GLM
-  session log reported the same 38/39 with one red provenance regression. The
-  retained log is `/workspaces/.agent-state/ebpfos-supervisor/opencode/
-  glm-1788571509.log` (join the wrapped path).
+  `results/upstream-jit-busybox-compiler-20260905-scc-traversal-v48/` is
+  `status=failed` with a new, later blocker: `BPF program is too large.
+  Processed 1000001 insns (limit 1000000) total_states 11530`, `errno=28`
+  (the old failures stopped at insn 130870 / `processed 23599 insns`). The
+  verifier burns the budget inside `atomic_notifier_call_chain` (component entry
+  insn 61126): its loop 61140..61156 advances the loop-carried pointer through
+  the koperation call at 61153, whose return the log types as
+  `R0=scalar(id=55924)`, so the walk has no verifier-provable bound and the
+  `pointer_traversal_loops` relation
+  `llvm-pointer-traversal-loop:atomic_notifier_call_chain:13:14:15:11:8+8/24`
+  cannot be projected (no progress load exists in the emitted code).
+  That run's request artifacts bind as
+  `manifest sha256:3771ee95a09f2766c2cbf64f14102e4a62d90d34f5b9ec5897d24ebd8e4fedab`
+  and `program.bpf.bin sha256:0cfab2ee61e9cf74ed200705219da612e44a456069affc6fd9e665a65d6477cd`.
+- Remaining open compiler blocker, measured: 409 manifest-reachable components
+  still contain at least one real cycle with no loop-family specialization
+  record. The blocker class is therefore loop-termination provability for
+  LLVM-unbounded walks and koperation-typed scalar pointer advances, not
+  provenance retags.
 - Supervisor: an idle, process-free workspace is resumed after 10 minutes
   (equality at the threshold counts), correct activity suppresses duplicates, a
   nonzero cloud assistant exit execs the configured local OpenCode immediately, and
@@ -35,11 +54,14 @@ no native business-logic fallback.
 
 ## Current TODO (outcome-level)
 
-1. Reconcile the compiler/provenance blocker. Oracle: the focused command above
-   passes the full focused suite (currently 39 tests), the cursor fact is
-   carried generically by the source/LLVM path, and verifier projection versus
-   executed semantics is accounted for. The resolution is committed and pushed on
-   `origin/main`. Evidence: the focused unittest output plus the parent commit.
+1. Close loop-termination provability so the upstream verifier accepts every
+   manifest-reachable component. Oracle: the focused suite (39 tests) stays
+   green, the generic source/LLVM pass plus KOperation backend carry the bound
+   or pointer-return fact for each remaining cyclic component (no workload,
+   function, or subsystem allowlists), and the real four-vCPU compiler gate
+   `results/<run>/status.txt` reports `status=completed` with an artifact. The
+   fabricated-retag and irreducible-loop parts of this blocker are closed; the
+   walk-bound/pointer-advance part is not.
 2. Successor image plus real four-vCPU KVM `/bin/busybox echo EBPFOS` PASS.
    Oracle: a fresh real four-vCPU successor run with guest UART `EBPFOS`,
    continued execution after `exit_group`, and the publication monitor
