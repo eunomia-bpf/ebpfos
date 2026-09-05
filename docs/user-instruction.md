@@ -161,3 +161,9 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 “但是尽可能把任务交给 本地的 opencode”
 
 “云端 assistant 当前受账户用量上限阻塞，但不会阻止本地 OpenCode 继续开发。啥意思? 我们是优先云端 assistant, 阻塞之后 fallback 到本地对吧? 是不是 3h 如果没在运行就唤醒一次继续跑”
+
+---
+
+“10min 没活动也没进程在干活就应该继续啊?”
+
+蒸馏（本轮指令）：监督阈值从 3 小时改为 10 分钟，等于阈值即视为空闲可续；正确活动必须阻止重复启动；云端 assistant 非零退出仍立即 exec 本地 OpenCode，只有整条链完全退出才用 10 分钟重试延迟；保留 10 分钟 Flux 触发、Workspace、凭据、默认模型 assistant model、现有 runner 结构与去重；reasoning 暂保持 max。assistant 只做高层次优先级、统筹与审阅，实际代码开发与集成测试交给已配置的本地 OpenCode 模型；不给任何 agent 加 no-commit / no-KVM / 仅建议 / 文件所有权 / 单一写者限制，所有 agent 都可用完整工具并 commit push 已验证的连贯工作；不加逐条修复指令，也不设固定多 agent 配额。cloud assistant 不可用时，fallback OpenCode 自己完成实现、集成/KVM 与 commit push，而不是等待协调者。docs/implementation.md 是唯一当前简短 TODO，每次续跑先读它并按真实 raw/commit 证据推进；规划/文档 commit 不算业务进展。

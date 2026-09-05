@@ -10,8 +10,8 @@ readonly STATE_BASENAME=state
 readonly AUDIT_BASENAME=audit.log
 readonly LOCK_BASENAME=supervisor.lock
 readonly PROMPT_BASENAME=launch-prompt.txt
-readonly STALE_AFTER_SECONDS=10800
-readonly RETRY_BACKOFF_SECONDS=10800
+readonly STALE_AFTER_SECONDS=600
+readonly RETRY_BACKOFF_SECONDS=600
 readonly CODEX_BIN=/usr/local/bin/codex
 readonly SETSID_BIN=/usr/bin/setsid
 readonly BASH_BIN=/usr/bin/bash
@@ -528,7 +528,11 @@ fi
 
 age=$((NOW - state_since))
 state_observed=$NOW
-if ((age <= STALE_AFTER_SECONDS)); then
+# Equality at the threshold is already ten full idle minutes, and the Flux
+# trigger period equals the threshold, so an idle, process-free workspace must
+# be evaluated for launch at exactly STALE_AFTER_SECONDS rather than waiting a
+# whole extra period.
+if ((age < STALE_AFTER_SECONDS)); then
 	write_state || reject state-write-failed
 	decision recent "$age" none 0
 	exit 0
@@ -644,13 +648,17 @@ if [[ "$state_launch_progress" == "$PROGRESS_ID" ]]; then
 		state_launch_pid=0
 		write_state || reject state-write-failed
 		decision launch-exit-observed "$age" none 0 \
-			"retry_in=$((RETRY_BACKOFF_SECONDS + 1))"
+			"retry_in=$RETRY_BACKOFF_SECONDS"
 		exit 0
 	fi
 
+	# Only a fully exited chain reaches this delay.  A nonzero cloud assistant
+	# exit execs the local OpenCode immediately inside the tracked wrapper,
+	# so it stays active work and never consumes a retry tick.  Equality at
+	# the threshold retries now rather than one period later.
 	retry_age=$((NOW - state_launch_at))
-	if ((retry_age <= RETRY_BACKOFF_SECONDS)); then
-		retry_in=$((RETRY_BACKOFF_SECONDS - retry_age + 1))
+	if ((retry_age < RETRY_BACKOFF_SECONDS)); then
+		retry_in=$((RETRY_BACKOFF_SECONDS - retry_age))
 		write_state || reject state-write-failed
 		decision deduplicated "$age" none 0 "retry_in=$retry_in"
 		exit 0
@@ -677,19 +685,34 @@ prompt_temporary=$(mktemp "$STATE_DIR/.prompt.XXXXXX") ||
 	reject prompt-create-failed
 if ! cat >"$prompt_temporary" <<'EOF'
 Work only in /workspaces/repository, the dedicated eunomia-bpf/ebpfos workspace.
-Read AGENTS.md and .agents/skills/ebpfos-milestone-delivery/SKILL.md completely
-before acting. Stay on main in the authoritative worktree and preserve every
-existing dirty change. Prioritize the fastest load-bearing path to a real
-4-vCPU KVM run where successor-launched /bin/busybox echo EBPFOS succeeds.
-Minimize the Linux delta; keep ordinary expansion source/LLVM-first and
-canonical eBPF. Use the pinned upstream Linux verifier and x86_64 JIT, and do
-not create a project-specific verifier, JIT, interpreter, or runtime code
-cache. Use focused incremental validation, do not substitute diagnostics for
-the real KVM behavior, and commit and push each verified load-bearing step on
-main immediately while preserving unrelated dirty work.
+Read AGENTS.md, .agents/skills/ebpfos-milestone-delivery/SKILL.md and the ONE
+current TODO in docs/implementation.md completely before acting, then advance
+the highest open outcome from actual raw KVM/test/commit evidence rather than
+from plans. Stay on main in the authoritative worktree and preserve every
+existing dirty change.
+Codex does high-level prioritization, coordination and review only. Actual code
+development and integration tests are entrusted to the existing configured
+OpenCode models; combine different local models as useful (200k context each)
+instead of a single one. If cloud Codex is unavailable or exits nonzero, the
+local OpenCode fallback carries the same work through implementation,
+integration and real KVM validation and commits and pushes it itself instead of
+waiting for a coordinator. No agent is advisory-only or permission-restricted:
+every agent may use full tools and commit and push coherent validated work;
+there is no sole-writer or per-file ownership rule and no fixed multi-agent
+quota. Do not prescribe granular repairs.
+Prioritize the fastest load-bearing path to a real 4-vCPU KVM run where
+successor-launched /bin/busybox echo EBPFOS succeeds. Minimize the Linux delta;
+keep ordinary expansion source/LLVM-first and canonical eBPF post-handoff with
+no native business-logic fallback. Use the pinned upstream Linux verifier and
+x86_64 JIT, and do not create a project-specific verifier, JIT, interpreter, or
+runtime code cache. Use focused incremental validation, do not substitute
+diagnostics for real KVM behavior, do not treat scheduler-only or doc changes as
+business progress, and commit and push each verified load-bearing step on main
+immediately while preserving unrelated dirty work.
 
 “你在给里面的 codex 的提示里面要明确要求用 opencode 里面的本地模型做实际的代码开发, 可用结合不同的模型, 不要只用一个, 上下文是 200k, 所以要注意; qwen 27b 和 qwen next 和 glm next 都可以用, codex 只负责回复别人, 统筹和高层次调度.”
 “代码开发和集成测试也都交给本地模型。”
+“10min 没活动也没进程在干活就应该继续啊?”
 EOF
 then
 	rm -f -- "$prompt_temporary"

@@ -1,8 +1,62 @@
-# Implementation Status
+# Implementation TODO
 
-Last updated: 2026-08-15
+Last updated: 2026-09-05
 
-## Current artifact
+This file is the ONE current TODO. Read it at every continuation and advance the
+highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
+ledgers and markers are not business progress. Keep the `ebpfos-linux` delta
+minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
+post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
+no native business-logic fallback.
+
+## Live baseline (2026-09-05)
+
+- Latest real four-vCPU KVM gate
+  `results/upstream-jit-busybox-compiler-20260904-terminal-unconditional-traversal-v44/`
+  is `status=failed`: the upstream verifier rejects insn 130870
+  `(61) r1 = *(u32 *)(r9 +8)` with `R9 invalid mem access 'scalar'` (R9 comes
+  from `r9 = *(u64 *)(r10 -64)` at insn 130864, i.e. a stack-cursor offset that
+  lost pointer provenance).
+- The two dirty files `tools/component-gen/target_upstream_jit_request.py` and
+  `tests/target-upstream-jit-request/test_pointer_provenance.py` are a candidate
+  answer, not a pass: `python3 -m unittest discover -s
+  tests/target-upstream-jit-request -p 'test_*.py'` gives 38/39 with
+  `test_stack_cursor_loop_offset_rejects_scalar_retag_fixes` red (an
+  authenticated loaded-scalar retag projection is still emitted). The later GLM
+  session log reported the same 38/39 with one red provenance regression; no
+  local artifact stores that log.
+- Supervisor: an idle, process-free workspace is resumed after 10 minutes
+  (equality at the threshold counts), correct activity suppresses duplicates, a
+  nonzero cloud assistant exit execs the configured local OpenCode immediately, and
+  only a fully exited chain waits the ten-minute retry.
+
+## Current TODO (outcome-level)
+
+1. Reconcile the compiler/provenance blocker. Oracle: the focused command above
+   reports 39/39 and the v44 insn-130870 cursor fact is pinned generically in
+   the LLVM sidecar/request path; the resolution is committed and pushed on
+   `origin/main`. Evidence: the focused unittest output plus the parent commit.
+2. Successor image plus real four-vCPU KVM `/bin/busybox echo EBPFOS` PASS.
+   Oracle: a fresh `results/upstream-jit-busybox-*/` run with `status.txt`
+   `status=pass` and successor-launched `EBPFOS` in the raw guest `stdout.log`;
+   evidence and artifacts committed and pushed.
+3. `cat /hello` through the successor file path. Oracle: same-class raw KVM run
+   whose guest output contains the `/hello` contents; committed evidence.
+4. `busybox sh -c 'echo EBPFOS; cat /hello'`. Oracle: same-class raw KVM run
+   producing both outputs from one successor-launched `sh`; committed evidence.
+
+Only after item 4 should the next milestone (virtio block/network, then
+DMA/IOMMU) be planned here.
+
+## Historical evidence (superseded)
+
+The following dated state is retained as history only. The tmpfs/per-inode hook
+frontier listed here is superseded by the current AGENTS.md and user direction:
+no per-subsystem manual hooks, hook count is not ownership, and the delivery
+order is nolibc continuity, then successor BusyBox `echo`, then `cat /hello`,
+then `sh`, then virtio/DMA.
+
+### 2026-08-15 status
 
 - Private superproject: `eunomia-bpf/ebpfos`, `main`.
 - Public Linux fork: `eunomia-bpf/ebpfos-linux`, branch
@@ -30,41 +84,22 @@ Last updated: 2026-08-15
   finite configuration: TLC explored 2,772 distinct states and found no error
   in ten invariants or the abstract counter refinement property.
 
-## What exists
-
-The kernel has transactional raw eBPF dispatch, five typed `struct_ops`
+What existed then: transactional raw eBPF dispatch, five typed `struct_ops`
 registries, and call sites in syscall entry, VFS lookup/readdir, memory reclaim,
-block submission, network receive/transmit, and driver lifecycle. Separate
-native integrations cover `sched_ext`, BPF LSM, and TCP congestion control.
+block submission, network receive/transmit, and driver lifecycle, plus separate
+`sched_ext`, BPF LSM and TCP congestion-control integrations. The inherited
+graph was a flat global slot table and the CELL path a single custom object with
+native C state encoding, so neither could transfer a live Linux file, socket,
+task, address space or device queue.
 
-## What does not yet exist
-
-The inherited graph is a flat global slot table and the new CELL path is a
-single custom object. CELL state encoding, transition validation, and commit
-remain native C, so its eBPF programs are pure transition callbacks rather than
-complete providers. Neither mechanism can yet transfer an already-live Linux
-file, socket, task, address space, or device queue. This is the bootstrap
-nucleus, not whole-subsystem replacement.
-
-## Canonical commands
+Canonical commands then and now:
 
 ```sh
 git submodule update --init --depth 1
 make kvm-test
 ```
 
-Normal builds consume the committed kernel submodule. The old source rewriters
-and duplicated overlay have been removed; the kernel fork is the only source of
-the Linux patch.
-
-## Immediate implementation frontier
-
-1. Add a stable per-inode SRCU route binding without changing an already-open
-   `struct file` or its `f_op` lifetime.
-2. Split tmpfs `read_iter`/`write_iter` into routed wrappers and native bodies,
-   so direct AIO/io_uring callers cannot bypass the route; explicitly gate all
-   other managed-inode data and size paths.
-3. Move append-only tmpfs state and semantics into map-backed eBPF V1 and V2
-   providers using provider-owned export/import methods and concurrent deltas.
-4. Run stock BusyBox on four KVM vCPUs and require an independent history
-   checker plus zero entries into the retired tmpfs read/write bodies.
+Superseded frontier (historical, do not resume): a stable per-inode SRCU route,
+split tmpfs `read_iter`/`write_iter` routed wrappers, map-backed eBPF tmpfs V1/V2
+providers, and stock BusyBox on four KVM vCPUs with a history checker and zero
+entries into retired tmpfs read/write bodies.
