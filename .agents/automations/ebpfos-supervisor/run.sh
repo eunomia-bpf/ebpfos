@@ -640,29 +640,41 @@ if [[ -n "$active_reason" ]]; then
 	exit 0
 fi
 
+# The retry interval is measured against the previous launch attempt, not
+# against the moment its exit happens to be noticed.  Re-arming the hold on
+# every exit observation would postpone continuation by another whole Job.
+# Only a fully exited chain can consume this delay:  a nonzero cloud assistant exit
+# execs the local OpenCode immediately inside the tracked wrapper, and any live
+# cloud, local, build, test or KVM process was already reported active above.
+retry_age=$((NOW - state_launch_at))
+retry_in=$((RETRY_BACKOFF_SECONDS - retry_age))
+((retry_in > 0)) || retry_in=0
+retry_after_exit=0
+
 if [[ "$state_launch_progress" == "$PROGRESS_ID" ]]; then
 	if ((state_launch_pid > 0)); then
-		# No agent remains active, so this is the first observation that the
+		# Nothing remains active, so this is the first observation that the
 		# reserved launch exited without changing the progress identity.
-		state_launch_at=$NOW
+		# Keep the original attempt time so the next eligible check retries
+		# now instead of starting a fresh hold.
 		state_launch_pid=0
+		retry_after_exit=1
 		write_state || reject state-write-failed
-		decision launch-exit-observed "$age" none 0 \
-			"retry_in=$RETRY_BACKOFF_SECONDS"
-		exit 0
+		audit launch-exit-observed \
+			"progress=$PROGRESS_ID age=$age active=none launch=0" \
+			"retry_age=$retry_age" "retry_in=$retry_in"
 	fi
 
-	# Only a fully exited chain reaches this delay.  A nonzero cloud assistant
-	# exit execs the local OpenCode immediately inside the tracked wrapper,
-	# so it stays active work and never consumes a retry tick.  Equality at
-	# the threshold retries now rather than one period later.
-	retry_age=$((NOW - state_launch_at))
-	if ((retry_age < RETRY_BACKOFF_SECONDS)); then
-		retry_in=$((RETRY_BACKOFF_SECONDS - retry_age))
+	if ((retry_in > 0)); then
 		write_state || reject state-write-failed
 		decision deduplicated "$age" none 0 "retry_in=$retry_in"
 		exit 0
 	fi
+fi
+
+prior_note=
+if ((retry_after_exit)); then
+	prior_note=prior_exit=observed
 fi
 
 if ((dry_run)); then
@@ -670,7 +682,7 @@ if ((dry_run)); then
 	state_launch_at=$NOW
 	state_launch_pid=0
 	write_state || reject state-write-failed
-	decision would-launch "$age" none 0
+	decision would-launch "$age" none 0 ${prior_note:+"$prior_note"}
 	exit 0
 fi
 
@@ -730,13 +742,15 @@ if ! (set -o noclobber; : >"$run_log") 2>/dev/null; then
 fi
 
 # Reserve this progress identity before forking.  A supervisor crash can then
-# suppress a retry, but can never create two agent processes for one identity.
+# suppress a retry until the attempt is one interval old, while the active-work
+# scan above keeps a still-running chain from ever being launched twice.
 state_launch_progress=$PROGRESS_ID
 state_launch_at=$NOW
 state_launch_pid=0
 write_state || reject launch-reservation-failed
 audit launch-reserved \
-	"progress=$PROGRESS_ID age=$age active=none launch=1 log=${run_log##*/}"
+	"progress=$PROGRESS_ID age=$age active=none launch=1 log=${run_log##*/}" \
+	${prior_note:+"$prior_note"}
 
 # One detached wrapper process:  run the cloud assistant first, and if and only
 # if assistant exits nonzero, immediately exec the local OpenCode fallback with
@@ -767,6 +781,7 @@ launch_pid=$!
 state_launch_pid=$launch_pid
 write_state || reject launched-state-write-failed
 audit launched \
-	"progress=$PROGRESS_ID age=$age active=none launch=1 pid=$launch_pid log=${run_log##*/}"
-printf 'ebpfos-supervisor: event=launched progress=%s age=%s active=none launch=1 pid=%s log=%s\n' \
-	"$PROGRESS_ID" "$age" "$launch_pid" "$run_log"
+	"progress=$PROGRESS_ID age=$age active=none launch=1 pid=$launch_pid log=${run_log##*/}" \
+	${prior_note:+"$prior_note"}
+printf 'ebpfos-supervisor: event=launched progress=%s age=%s active=none launch=1 pid=%s log=%s%s\n' \
+	"$PROGRESS_ID" "$age" "$launch_pid" "$run_log" "${prior_note:+ $prior_note}"

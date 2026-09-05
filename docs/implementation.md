@@ -29,7 +29,9 @@ no native business-logic fallback.
 - Supervisor: an idle, process-free workspace is resumed after 10 minutes
   (equality at the threshold counts), correct activity suppresses duplicates, a
   nonzero cloud assistant exit execs the configured local OpenCode immediately, and
-  only a fully exited chain waits the ten-minute retry.
+  a fully exited chain is retried by the next eligible check once the previous
+  attempt is ten minutes old (the interval is measured from the attempt, so
+  noticing the exit never starts a new hold).
 
 ## Current TODO (outcome-level)
 
