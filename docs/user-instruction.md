@@ -159,3 +159,5 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 “用 gpt 6 astra 作为默认模型?”
 
 “但是尽可能把任务交给 本地的 opencode”
+
+“云端 assistant 当前受账户用量上限阻塞，但不会阻止本地 OpenCode 继续开发。啥意思? 我们是优先云端 assistant, 阻塞之后 fallback 到本地对吧? 是不是 3h 如果没在运行就唤醒一次继续跑”

@@ -10,12 +10,15 @@ readonly STATE_BASENAME=state
 readonly AUDIT_BASENAME=audit.log
 readonly LOCK_BASENAME=supervisor.lock
 readonly PROMPT_BASENAME=launch-prompt.txt
-readonly STALE_AFTER_SECONDS=3600
-readonly RETRY_BACKOFF_SECONDS=900
+readonly STALE_AFTER_SECONDS=10800
+readonly RETRY_BACKOFF_SECONDS=10800
 readonly CODEX_BIN=/usr/local/bin/codex
 readonly SETSID_BIN=/usr/bin/setsid
+readonly BASH_BIN=/usr/bin/bash
 readonly CODEX_MODEL=gpt-6-astra
 readonly CODEX_REASONING=max
+readonly OPENCODE_BIN=/usr/local/bin/opencode
+readonly OPENCODE_MODEL=spark-gateway/qwen3.8-flash-next-nvfp4-220k
 
 dry_run=0
 state_dir_override=
@@ -31,8 +34,9 @@ usage: run.sh [--dry-run] [--state-dir DIR]
               [--test-active auto|yes|no]
 
 Production mode has no overrides.  Dry-run mode exercises the real state
-machine but can never execute Codex; its test overrides are accepted only in
-that mode.  A temporary state directory is used when --state-dir is omitted.
+machine but can never execute the agent launch; its test overrides are
+accepted only in that mode.  A temporary state directory is used when
+--state-dir is omitted.
 EOF
 }
 
@@ -559,6 +563,10 @@ active_work() {
 			printf 'codex:%s' "$pid"
 			return 0
 			;;
+		opencode:*|*:opencode|dsh:*|*:dsh)
+			printf 'agent:%s' "$pid"
+			return 0
+			;;
 		qemu-system-*:*|*:qemu-system-*|qemu-kvm:*|*:qemu-kvm|kvm:*|*:kvm)
 			printf 'qemu-kvm:%s' "$pid"
 			return 0
@@ -630,7 +638,7 @@ fi
 
 if [[ "$state_launch_progress" == "$PROGRESS_ID" ]]; then
 	if ((state_launch_pid > 0)); then
-		# No assistant remains active, so this is the first observation that the
+		# No agent remains active, so this is the first observation that the
 		# reserved launch exited without changing the progress identity.
 		state_launch_at=$NOW
 		state_launch_pid=0
@@ -658,8 +666,12 @@ if ((dry_run)); then
 	exit 0
 fi
 
-[[ -x "$CODEX_BIN" ]] || reject codex-unavailable
+# A missing or non-executable assistant binary is a cloud launch failure, not a
+# supervisor rejection:  the wrapper falls through to the local OpenCode
+# fallback.  The local fallback and wrapper prerequisites must still exist.
+[[ -x "$OPENCODE_BIN" ]] || reject opencode-unavailable
 [[ -x "$SETSID_BIN" ]] || reject setsid-unavailable
+[[ -x "$BASH_BIN" ]] || reject bash-unavailable
 
 prompt_temporary=$(mktemp "$STATE_DIR/.prompt.XXXXXX") ||
 	reject prompt-create-failed
@@ -695,7 +707,7 @@ if ! (set -o noclobber; : >"$run_log") 2>/dev/null; then
 fi
 
 # Reserve this progress identity before forking.  A supervisor crash can then
-# suppress a retry, but can never create two assistant processes for one identity.
+# suppress a retry, but can never create two agent processes for one identity.
 state_launch_progress=$PROGRESS_ID
 state_launch_at=$NOW
 state_launch_pid=0
@@ -703,12 +715,30 @@ write_state || reject launch-reservation-failed
 audit launch-reserved \
 	"progress=$PROGRESS_ID age=$age active=none launch=1 log=${run_log##*/}"
 
-nohup "$SETSID_BIN" "$CODEX_BIN" exec \
-	--model "$CODEX_MODEL" \
-	--config "model_reasoning_effort=$CODEX_REASONING" \
-	--dangerously-bypass-approvals-and-sandbox \
-	--cd "$WORKSPACE" \
-	- <"$PROMPT_FILE" >>"$run_log" 2>&1 9>&- &
+# One detached wrapper process:  run the cloud assistant first, and if and only
+# if assistant exits nonzero, immediately exec the local OpenCode fallback with
+# the generated prompt passed as the final positional task message.  The
+# exec keeps the tracked PID and this script's log, reservation, and lock
+# semantics intact.
+nohup "$SETSID_BIN" "$BASH_BIN" -c '
+	"$1" exec \
+		--model "$2" \
+		--config "model_reasoning_effort=$3" \
+		--dangerously-bypass-approvals-and-sandbox \
+		--cd "$4" \
+		- <"$5" && exit 0
+	if ! prompt_content=$(cat "$5" && printf x); then
+		exit 1
+	fi
+	exec "$6" run \
+		--model "$7" \
+		--auto \
+		--dir "$8" \
+		"${prompt_content%x}"
+' agent-fallback \
+	"$CODEX_BIN" "$CODEX_MODEL" "$CODEX_REASONING" "$WORKSPACE" \
+	"$PROMPT_FILE" "$OPENCODE_BIN" "$OPENCODE_MODEL" "$WORKSPACE" \
+	>>"$run_log" 2>&1 9>&- &
 launch_pid=$!
 
 state_launch_pid=$launch_pid
