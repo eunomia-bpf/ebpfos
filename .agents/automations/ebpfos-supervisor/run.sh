@@ -676,17 +676,8 @@ cache. Use focused incremental validation, do not substitute diagnostics for
 the real KVM behavior, and commit and push each verified load-bearing step on
 main immediately while preserving unrelated dirty work.
 
-You remain the sole judge, source writer, Git index owner, and commit/push
-owner. If exact local models are available through OpenCode, use them only as
-parallel read-only advisory lanes, with isolated reports under /tmp:
-qwen3.8-flash-next-nvfp4-220k for supervisor retry/dedup,
-glm-5.3-flash-nvfp4-dflash2-200k for local provider and report isolation, and
-qwen3.8-27b-nvfp4-200k for the BusyBox prompt and active-work detection. Treat
-advisory failures and timeouts as non-blocking, never fall back to cloud or
-free models, and use only flash-next then 27b as the Qwen local fallback order;
-if neither is local, continue the main work without an advisor. Never let an
-advisor edit the repository or Git, and never print secret values. Check only
-whether LITELLM_API_KEY is present. Do not modify any Secret or shared template.
+“你在给里面的 codex 的提示里面要明确要求用 opencode 里面的本地模型做实际的代码开发, 可用结合不同的模型, 不要只用一个, 上下文是 200k, 所以要注意; qwen 27b 和 qwen next 和 glm next 都可以用, codex 只负责回复别人, 统筹和高层次调度.”
+“代码开发和集成测试也都交给本地模型。”
 EOF
 then
 	rm -f -- "$prompt_temporary"

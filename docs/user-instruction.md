@@ -147,3 +147,9 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 “提醒一下, 类似的去修改, 把我的话记录下来”
 
 “当前 upstream 没有 `KF_NORETURN`  你可以加上. 增加类似 `KF_NORETURN` 或 `terminal_effect` 的通用 verifier 标志。Verifier 遇到该调用时停止该 CFG 路径，而不是继续检查 fall-through”
+
+---
+
+“ebpfos 现在是在 will 上面跑吗? 你在给里面的 assistant 的提示里面要明确要求用 opencode 里面的本地模型做实际的代码开发, 可用结合不同的模型, 不要只用一个, 上下文是 200k, 所以要注意; qwen 27b 和 qwen next 和 glm next 都可以用, assistant 只负责回复别人, 统筹和高层次调度.”
+
+“我会在 `ebpfos-dev` 自己的 Coder Workspace 内改成：OpenCode 承担代码编辑与 focused test，assistant 只做拆分、跨模型调度、审阅、集成、提交推送和对外回复；每个真实阻塞至少使用两个不同本地模型，文件所有权不重叠。  不要那么复杂, 说我的原话就好? 集成  是啥意思? 代码开发和集成测试也都交给本地模型”
