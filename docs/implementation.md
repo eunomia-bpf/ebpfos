@@ -23,8 +23,9 @@ no native business-logic fallback.
   tests/target-upstream-jit-request -p 'test_*.py'` gives 38/39 with
   `test_stack_cursor_loop_offset_rejects_scalar_retag_fixes` red (an
   authenticated loaded-scalar retag projection is still emitted). The later GLM
-  session log reported the same 38/39 with one red provenance regression; no
-  local artifact stores that log.
+  session log reported the same 38/39 with one red provenance regression. The
+  retained log is `/workspaces/.agent-state/ebpfos-supervisor/opencode/
+  glm-1788571509.log` (join the wrapped path).
 - Supervisor: an idle, process-free workspace is resumed after 10 minutes
   (equality at the threshold counts), correct activity suppresses duplicates, a
   nonzero cloud assistant exit execs the configured local OpenCode immediately, and
@@ -33,13 +34,18 @@ no native business-logic fallback.
 ## Current TODO (outcome-level)
 
 1. Reconcile the compiler/provenance blocker. Oracle: the focused command above
-   reports 39/39 and the v44 insn-130870 cursor fact is pinned generically in
-   the LLVM sidecar/request path; the resolution is committed and pushed on
+   passes the full focused suite (currently 39 tests), the cursor fact is
+   carried generically by the source/LLVM path, and verifier projection versus
+   executed semantics is accounted for. The resolution is committed and pushed on
    `origin/main`. Evidence: the focused unittest output plus the parent commit.
 2. Successor image plus real four-vCPU KVM `/bin/busybox echo EBPFOS` PASS.
-   Oracle: a fresh `results/upstream-jit-busybox-*/` run with `status.txt`
-   `status=pass` and successor-launched `EBPFOS` in the raw guest `stdout.log`;
-   evidence and artifacts committed and pushed.
+   Oracle: a fresh real four-vCPU successor run with guest UART `EBPFOS`,
+   continued execution after `exit_group`, and the publication monitor
+   `EBPFOS_SELFHOST_SUCCESSOR_BUSYBOX_ECHO_KVM_PASS` result supported by raw
+   serial output and monitor samples in `results/<run>/busybox-oracle.json`.
+   The upstream-JIT compiler gate emits `status=completed` and an artifact;
+   that compiler-only result is not BusyBox success. Commit and push the
+   workload evidence and artifacts.
 3. `cat /hello` through the successor file path. Oracle: same-class raw KVM run
    whose guest output contains the `/hello` contents; committed evidence.
 4. `busybox sh -c 'echo EBPFOS; cat /hello'`. Oracle: same-class raw KVM run
