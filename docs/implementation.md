@@ -25,26 +25,37 @@ no native business-logic fallback.
   instructions, 29 traversal projections, 0 retags, and every projected word is
   `JA` or `EXIT`. `python3 -m unittest discover -s
   tests/target-upstream-jit-request -p 'test_*.py'` gives 39/39.
+- Committed step (2026-09-05, part 2): the traversal progress-load filter now
+  also accepts the constant-GEP walk shape. A zero-offset progress load must
+  still be the volatile self-load (`p = *(p + 0)`, `dst == src`), while a
+  nonzero LLVM offset (for example `nb = READ_ONCE(nb->next)` at `+8`) may
+  legitimately write a different register, and the placeholder word is still
+  matched against the authenticated original load bytes. This projects 52
+  traversals over 39 owners (previously 29 over 21), including
+  `atomic_notifier_call_chain`, whose `mov r9, r1` placeholder for
+  `r9 = *(u64 *)(r1 + 8)` at insn 61149 had made the notifier walk unbounded.
+  Projection coverage now: 1436 components, 143897 instructions, 0 scalar
+  retags, and every projected word is still `JA` or `EXIT`; focused suite 39/39.
 - Latest real four-vCPU KVM gate
-  `results/upstream-jit-busybox-compiler-20260905-scc-traversal-v48/` is
-  `status=failed` with a new, later blocker: `BPF program is too large.
-  Processed 1000001 insns (limit 1000000) total_states 11530`, `errno=28`
-  (the old failures stopped at insn 130870 / `processed 23599 insns`). The
-  verifier burns the budget inside `atomic_notifier_call_chain` (component entry
-  insn 61126): its loop 61140..61156 advances the loop-carried pointer through
-  the koperation call at 61153, whose return the log types as
-  `R0=scalar(id=55924)`, so the walk has no verifier-provable bound and the
-  `pointer_traversal_loops` relation
-  `llvm-pointer-traversal-loop:atomic_notifier_call_chain:13:14:15:11:8+8/24`
-  cannot be projected (no progress load exists in the emitted code).
-  That run's request artifacts bind as
-  `manifest sha256:3771ee95a09f2766c2cbf64f14102e4a62d90d34f5b9ec5897d24ebd8e4fedab`
-  and `program.bpf.bin sha256:0cfab2ee61e9cf74ed200705219da612e44a456069affc6fd9e665a65d6477cd`.
-- Remaining open compiler blocker, measured: 409 manifest-reachable components
-  still contain at least one real cycle with no loop-family specialization
-  record. The blocker class is therefore loop-termination provability for
-  LLVM-unbounded walks and koperation-typed scalar pointer advances, not
-  provenance retags.
+  `results/upstream-jit-busybox-compiler-20260905-field-traversal-v49/` is
+  `status=failed` with a new, later blocker class: at insn 140577 inside
+  `vpanic`, `r0 += r9` adds a *sign-extended 32-bit value returned by a callee*
+  to a map-value base (`map_value(vs=33554432)`), and the verifier reports
+  `value -2147483648 makes map_value pointer be out of bounds` (`errno=22`,
+  `processed 45771 insns`). The existing `scalar_pointer_offsets` projection
+  only zeroes offsets loaded from an admitted root, and
+  `bounded_scalar_address_offsets` has a single record, so a call-returned
+  offset carries no LLVM-proved bound.
+- Previous gates, retained for the record:
+  `results/upstream-jit-busybox-compiler-20260905-scc-traversal-v48/`
+  (`BPF program is too large. Processed 1000001 insns`, `errno=28`, spent
+  inside the unprojectable notifier walk), and before that the
+  `R9 invalid mem access 'scalar'` rejection at insn 130870 in
+  `results/upstream-jit-busybox-compiler-20260904-terminal-unconditional-traversal-v44/`.
+- Remaining open compiler blockers, measured: 379 manifest-reachable components
+  still contain a real cycle with no loop-family specialization record, and
+  call-returned signed address offsets are unprovable. Neither is a provenance
+  retag.
 - Supervisor: an idle, process-free workspace is resumed after 10 minutes
   (equality at the threshold counts), correct activity suppresses duplicates, a
   nonzero cloud assistant exit execs the configured local OpenCode immediately, and
@@ -54,14 +65,16 @@ no native business-logic fallback.
 
 ## Current TODO (outcome-level)
 
-1. Close loop-termination provability so the upstream verifier accepts every
-   manifest-reachable component. Oracle: the focused suite (39 tests) stays
-   green, the generic source/LLVM pass plus KOperation backend carry the bound
-   or pointer-return fact for each remaining cyclic component (no workload,
+1. Close verifier provability so the upstream verifier accepts every
+   manifest-reachable component. Two open classes: loop termination for the 379
+   remaining cyclic components with no loop-family record, and call-returned
+   signed address offsets that need an LLVM-proved span bound. Oracle: the
+   focused suite stays green, the generic source/LLVM pass plus KOperation
+   backend carry the bound or pointer-return fact for each case (no workload,
    function, or subsystem allowlists), and the real four-vCPU compiler gate
    `results/<run>/status.txt` reports `status=completed` with an artifact. The
-   fabricated-retag and irreducible-loop parts of this blocker are closed; the
-   walk-bound/pointer-advance part is not.
+   fabricated-retag, irreducible-loop, and constant-GEP walk-shape parts of this
+   blocker are closed.
 2. Successor image plus real four-vCPU KVM `/bin/busybox echo EBPFOS` PASS.
    Oracle: a fresh real four-vCPU successor run with guest UART `EBPFOS`,
    continued execution after `exit_group`, and the publication monitor

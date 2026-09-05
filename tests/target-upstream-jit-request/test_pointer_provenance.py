@@ -1469,6 +1469,59 @@ long __wrap_syscall(long number, ...)
         bytes(irreducible_program[7 * 8:8 * 8]),
         struct.pack("<BBhi", request.BPF_JA, 0, -6, 0))
 
+    field_relation = dict(
+        relation,
+        identity="llvm-pointer-traversal-loop:walk_nodes:2:6:7:9:8+8/24",
+        progress_address_instruction_ordinal=6,
+        progress_load_offset_bytes=8,
+        progress_load_source="loop-carried-pointer-constant-gep",
+        progress_load_volatile=False,
+        progress_object_span_bytes=24,
+        relation_kind="bounded-field-pointer-induction-loop")
+    field_load = struct.pack(
+        "<BBhi", request.BPF_LDX_DW, 9 | 1 << 4, 8, 0)
+    field_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 1 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 9 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_JEQ_IMM, 9, 2, 0),
+        struct.pack("<BBhi", request.BPF_ADD64_IMM, 1, 0, 1),
+        struct.pack("<BBhi", request.BPF_JA, 0, -4, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    field_owner = [{"id": owner_id, "aliases": ["walk_nodes"],
+                    "bytes": len(field_program)}]
+    field_pristine = bytes(field_program)
+    field_loads = [{"owner_component_identity": owner_id, "instruction": 1,
+                    "identity": load_id,
+                    "original_bpf_instruction": field_load.hex()}]
+    field_projection = request.project_pointer_traversal_loops(
+        field_program, field_owner, {owner_id: 0}, field_loads,
+        [field_relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(field_projection), 1)
+    self.assertEqual(
+        field_projection[0]["backedge_instructions"], [4])
+    self.assertEqual(
+        field_projection[0]["loop_start_instructions"], [1])
+    self.assertEqual(
+        field_projection[0]["forward_bridge_instructions"], [])
+    self.assertEqual(
+        bytes(field_program[4 * 8:5 * 8]),
+        struct.pack("<BBhi", request.BPF_JA, 0, 0, 0))
+    self.assertEqual(
+        bytes(field_program[1 * 8:2 * 8]),
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 9 | 1 << 4, 0, 0))
+
+    zero_offset_field_load_program = bytearray(field_pristine)
+    zero_offset_rejections = request.project_pointer_traversal_loops(
+        zero_offset_field_load_program, field_owner, {owner_id: 0},
+        [dict(field_loads[0], original_bpf_instruction=struct.pack(
+            "<BBhi", request.BPF_LDX_DW, 9 | 1 << 4, 0, 0).hex())],
+        [relation], set(), "sha256:" + "56" * 32, "sha256:" + "78" * 32)
+    self.assertEqual(zero_offset_rejections, [])
+    self.assertEqual(
+        bytes(zero_offset_field_load_program), field_pristine)
+
   def test_koperation_induction_projection_is_source_and_semantics_bound(
       self) -> None:
     relation = koperation_induction_fixture()

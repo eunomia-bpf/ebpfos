@@ -2472,7 +2472,8 @@ def project_pointer_traversal_loops(
             placeholder = struct.pack(
                 "<BBhi", BPF_MOV64_REG,
                 destination | source << 4, 0, 0)
-            if (opcode != BPF_LDX_DW or destination != source or
+            if (opcode != BPF_LDX_DW or
+                    (offset == 0 and destination != source) or
                     offset not in relation_offsets or immediate or
                     bytes(program[load["instruction"] * 8:
                                   load["instruction"] * 8 + 8]) !=
