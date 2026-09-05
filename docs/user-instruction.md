@@ -155,3 +155,7 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 “我会在 `ebpfos-dev` 自己的 Coder Workspace 内改成：OpenCode 承担代码编辑与 focused test，assistant 只做拆分、跨模型调度、审阅、集成、提交推送和对外回复；每个真实阻塞至少使用两个不同本地模型，文件所有权不重叠。  不要那么复杂, 说我的原话就好? 集成  是啥意思? 代码开发和集成测试也都交给本地模型”
 
 “改成 max 吧”
+
+“用 gpt 6 astra 作为默认模型?”
+
+“但是尽可能把任务交给 本地的 opencode”

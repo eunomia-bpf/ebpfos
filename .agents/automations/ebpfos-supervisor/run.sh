@@ -14,7 +14,7 @@ readonly STALE_AFTER_SECONDS=3600
 readonly RETRY_BACKOFF_SECONDS=900
 readonly CODEX_BIN=/usr/local/bin/codex
 readonly SETSID_BIN=/usr/bin/setsid
-readonly CODEX_MODEL=gpt-5.6-sol
+readonly CODEX_MODEL=gpt-6-astra
 readonly CODEX_REASONING=max
 
 dry_run=0
