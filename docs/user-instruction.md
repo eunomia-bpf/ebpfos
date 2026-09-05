@@ -153,3 +153,5 @@ MVP oracle 必须同时满足：全实体 `execution_proof_complete=true`、`unk
 “ebpfos 现在是在 will 上面跑吗? 你在给里面的 assistant 的提示里面要明确要求用 opencode 里面的本地模型做实际的代码开发, 可用结合不同的模型, 不要只用一个, 上下文是 200k, 所以要注意; qwen 27b 和 qwen next 和 glm next 都可以用, assistant 只负责回复别人, 统筹和高层次调度.”
 
 “我会在 `ebpfos-dev` 自己的 Coder Workspace 内改成：OpenCode 承担代码编辑与 focused test，assistant 只做拆分、跨模型调度、审阅、集成、提交推送和对外回复；每个真实阻塞至少使用两个不同本地模型，文件所有权不重叠。  不要那么复杂, 说我的原话就好? 集成  是啥意思? 代码开发和集成测试也都交给本地模型”
+
+“改成 max 吧”
