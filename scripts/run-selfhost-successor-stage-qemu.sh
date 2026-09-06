@@ -195,6 +195,14 @@ if value not in (1, 2, 4, 8):
     raise SystemExit("invalid generated component probe store width")
 print(value)
 ' "$RUNTIME_MANIFEST")
+deferred_compiler_relocations=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "counts", {}).get("upstream_compiler_relocations")
+if not isinstance(value, int) or value < 0:
+    raise SystemExit("invalid successor deferred compiler relocations")
+print(value)
+' "$RUNTIME_MANIFEST")
 mkdir -p "$RESULT_DIR"
 cp "$LINEAGE" "$RESULT_DIR/config-lineage.json"
 cp "$RUNTIME_MANIFEST" "$RESULT_DIR/runtime-image.manifest.json"
@@ -229,6 +237,8 @@ grep -F "handoff_bridge=GENERATED_RX_ALIAS root_publication=NOT_PERFORMED " \
 grep -F "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_portal_abi=$component_probe_portal_abi component_probe_idle_portal=$component_probe_idle_portal component_probe_idle_portal_abi=$component_probe_idle_portal_abi " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "component_probe_store=$component_probe_store component_probe_store_resource=$component_probe_store_identity component_probe_store_bytes=$component_probe_store_bytes " \
+	"$RESULT_DIR/runtime-probe.log"
+grep -F "upstream_compiler_relocations_deferred=$deferred_compiler_relocations " \
 	"$RESULT_DIR/runtime-probe.log"
 publication_commit=${SELFHOST_SUCCESSOR_COMMIT:-0}
 if test "$publication_commit" = 1; then
@@ -358,6 +368,8 @@ fi
 	printf 'successor_state_store=PASS\nsuccessor_state_cpus=4\ncomponent_probe_store=%s\ncomponent_probe_store_resource=%s\ncomponent_probe_store_identity=%s\ncomponent_probe_store_bytes=%s\n' \
 		"$component_probe_store" "$component_probe_store_resource" \
 		"$component_probe_store_identity" "$component_probe_store_bytes"
+	printf 'upstream_compiler_relocations_deferred=%s\n' \
+		"$deferred_compiler_relocations"
 	printf 'successor_idle_entry=PASS\nsuccessor_idle_cpus=4\n'
 } >"$RESULT_DIR/evidence.env"
 if test "$publication_commit" = 1; then

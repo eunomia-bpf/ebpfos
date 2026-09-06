@@ -32,7 +32,9 @@ def main() -> int:
     manifest_path = directory / "runtime-image.manifest.json"
     manifest = target_source_closure.load_canonical(manifest_path)
     if (manifest.get("artifact_kind") != "ebpfos-target-successor-runtime-image" or
-            manifest.get("all_relocations_applied") is not True or
+            not (manifest.get("all_relocations_applied") is True or
+                 manifest.get("upstream_compiler_relocations_deferred")
+                 is True) or
             manifest.get("wx_exclusive") is not True or
             manifest.get("compiled_tinyconfig_idt_instantiated") is not True or
             manifest.get("all_idt_vectors_owned") is not True or
@@ -180,6 +182,40 @@ def main() -> int:
         if value.get("target_symbol") in expected_idle_names
     ]
     base = manifest["inputs"]["virtual_base"]
+    deferred_compiler_relocations = [
+        value for value in applied_relocations
+        if value.get("resolution") ==
+        "upstream-linux-verifier-jit-kfunc-deferred"
+    ]
+    deferred_compiler_count = manifest["counts"].get(
+        "upstream_compiler_relocations")
+    if not (isinstance(deferred_compiler_count, int) and
+            deferred_compiler_count >= 0 and
+            deferred_compiler_count ==
+            len(deferred_compiler_relocations) and
+            all(value.get("isa") == "bpf" and
+                value.get("compiler_service_required") is True and
+                value.get("applied_value") == -1 and
+                value.get("type") == "R_BPF_64_32" and
+                value.get("percpu_translation") is False and
+                value.get("native_fallback") == 0 and
+                isinstance(value.get("kfunc_btf_id"), int) and
+                value["kfunc_btf_id"] > 0 and
+                isinstance(value.get("object_btf_id"), int) and
+                value["object_btf_id"] > 0 and
+                isinstance(value.get("symbol"), str) and
+                value["symbol"] and
+                isinstance(value.get("place"), int) and
+                base <= value["place"] and
+                value["place"] + 8 <= base + len(authoritative)
+                for value in deferred_compiler_relocations) and
+            (manifest.get("all_relocations_applied") is True) ==
+            (deferred_compiler_count == 0) and
+            (manifest.get("upstream_compiler_relocations_deferred")
+             is True) == (deferred_compiler_count > 0)):
+        raise ValueError(
+            "successor upstream compiler relocation is not an "
+            "authenticated deferred BTF kfunc")
     memset_component = runtime_symbol_by_name.get(
         "__ebpfos_component_llvm_memset_p0_i64")
     memset_identity = authoritative_entries.get(
@@ -1228,6 +1264,7 @@ int main(int argc, char **argv)
           "component_probe_idle_portal=%d component_probe_idle_portal_abi=%d "
           "component_probe_descriptor=%s component_probe_store=%x "
           "component_probe_store_resource=%s component_probe_store_bytes=%d "
+          "upstream_compiler_relocations_deferred=%d "
           "native_fallback=0" % (
               len(translated), pages, len(verifier_jobs),
               component_probe["fuel"],
@@ -1235,10 +1272,13 @@ int main(int argc, char **argv)
               component_probe["portal_abi"],
               component_probe["idle_portal_index"],
               component_probe["idle_portal_abi"],
-              component_probe["descriptor_identity"],
-              component_probe["store_address"],
-              component_probe["store_resource_identity"],
-              component_probe["store_bytes"]))
+               component_probe["descriptor_identity"],
+               component_probe["store_address"],
+               component_probe["store_resource_identity"],
+               component_probe["store_bytes"],
+               deferred_compiler_count
+               if manifest.get("upstream_compiler_relocations_deferred")
+               is True else 0))
     return 0
 
 
