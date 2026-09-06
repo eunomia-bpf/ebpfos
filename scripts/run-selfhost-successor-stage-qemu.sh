@@ -326,9 +326,15 @@ grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 if test "$publication_commit" = 1; then
 	grep -F 'EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_ARMED ' \
 		"$RESULT_DIR/stdout.log"
-	grep -F 'EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_KVM_PASS ' \
-		"$RESULT_DIR/publication-monitor.log"
-	test -s "$RESULT_DIR/publication-oracle.json"
+	if test -n "${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:-}"; then
+		grep -F 'EBPFOS_SELFHOST_SUCCESSOR_BUSYBOX_ECHO_KVM_PASS ' \
+			"$RESULT_DIR/publication-monitor.log"
+		test -s "$RESULT_DIR/busybox-oracle.json"
+	else
+		grep -F 'EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_KVM_PASS ' \
+			"$RESULT_DIR/publication-monitor.log"
+		test -s "$RESULT_DIR/publication-oracle.json"
+	fi
 fi
 {
 	printf 'kernel_sha256=%s\n' "$(sha256sum "$BZIMAGE" | awk '{print $1}')"
@@ -352,7 +358,12 @@ fi
 	printf 'handoff_bridge_roots=%s\n' "$handoff_bridge_roots"
 	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\n'
 	if test "$publication_commit" = 1; then
-		printf 'root_publication=FOUR_CPU_SUCCESSOR_OWNED\ncanonical_post_publication_execution=PASS\npublication_samples=3\ndonor_entry_observations=0\nnative_fallback=0\nexecution_ready=0\n'
+		if test -n "${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:-}"; then
+			printf 'busybox_echo_oracle=PASS\nbusybox_initramfs_exec=PASS\nbusybox_exit_group_survived=1\n'
+		else
+			printf 'canonical_post_publication_execution=PASS\napplication_migration=SUCCESSOR_OWNED\n'
+		fi
+		printf 'root_publication=FOUR_CPU_SUCCESSOR_OWNED\npublication_samples=3\ndonor_entry_observations=0\nnative_fallback=0\nexecution_ready=0\n'
 		printf '%s\n' \
 			'different_digest_replacement=PRIOR_PUSHED_REGRESSION_NOT_GATED' \
 			'exact_transactional_rollback=PRIOR_PUSHED_REGRESSION_NOT_GATED'
