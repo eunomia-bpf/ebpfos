@@ -8,7 +8,7 @@ User direction (2026-09-06): "让 opus 只负责分发任务, 不负责写代码
 
 - Starting with the next coordination round, assistant Opus only dispatches tasks,
   coordinates the existing local OpenCode models, and follows up on results.
-  Local models own code changes, implementation, builds, and tests.
+  Implementation agents own code changes, implementation, builds, and tests.
 - The internal agents choose the models and implementation methods themselves;
   do not prescribe a fixed model count or granular repair instructions.
 - Let the current work continue. Do not interrupt or restart active agents,
@@ -33,6 +33,22 @@ User direction (2026-09-06): "让 opus 只负责分发任务, 不负责写代码
 - Claims measure application continuity, state correctness, authority, and the
   covered workload's remaining calls into retired Linux implementations. Hook
   count and source coverage alone are not system replacement evidence.
+
+## Verifier and Agent Update (2026-09-06)
+
+User: "我觉得改 verifier 也行, 你具体思考一下怎么做, 和底下的 agent 说.
+底下的 agent 也需要用 gpt6 astra".
+
+- Modifying the existing Linux BPF verifier is authorized when it helps verify
+  the actual executed canonical eBPF and advance BusyBox. A small Linux delta
+  remains preferable; it is not an absolute ban on verifier changes. This
+  permission does not call for a separate project-specific verifier or JIT.
+- Use `assistant model` for subordinate technical and implementation agents. Opus
+  continues to dispatch and coordinate rather than write code. Preserve
+  correctly running work while applying the new division. Report actual model
+  availability; do not present another model as Astra when a route fails.
+- Internal agents decide the concrete verifier/compiler approach and validation
+  from evidence. Earlier preferences must not block the user's new permission.
 
 ## Git Discipline
 
