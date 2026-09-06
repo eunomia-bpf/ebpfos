@@ -1,5 +1,20 @@
 # Repository Rules
 
+
+## Agent Division from the Next Coordination Round
+
+User direction (2026-09-06): "让 opus 只负责分发任务, 不负责写代码";
+"这次就算了, 下次开始应该这样做".
+
+- Starting with the next coordination round, assistant Opus only dispatches tasks,
+  coordinates the existing local OpenCode models, and follows up on results.
+  Local models own code changes, implementation, builds, and tests.
+- The internal agents choose the models and implementation methods themselves;
+  do not prescribe a fixed model count or granular repair instructions.
+- Let the current work continue. Do not interrupt or restart active agents,
+  builds, tests, or KVM runs to apply this future-round division.
+
+
 - eBPFOS is not a collection of `xxx_ext` policy hooks. Its target is a common
   component model that can replace the implementations behind every OS object
   while unmodified applications continue to run.
