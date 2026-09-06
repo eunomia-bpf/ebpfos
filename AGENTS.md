@@ -36,6 +36,8 @@ User direction (2026-09-06): "让 opus 只负责分发任务, 不负责写代码
 
 ## Verifier and Agent Update (2026-09-06)
 
+The completed assistant model/max verifier design review is in [docs/tmp/20260906-verifier-semantics-review.md](docs/tmp/20260906-verifier-semantics-review.md). Read it as evidence and a candidate design, then choose the implementation and validation autonomously.
+
 User: "我觉得改 verifier 也行, 你具体思考一下怎么做, 和底下的 agent 说.
 底下的 agent 也需要用 gpt6 astra".
 
