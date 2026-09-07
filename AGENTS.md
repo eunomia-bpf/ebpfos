@@ -1,18 +1,29 @@
 # Repository Rules
 
 
-## Agent Division from the Next Coordination Round
+## Current Agent Division (2026-09-07 UTC)
 
-User direction (2026-09-06): "让 opus 只负责分发任务, 不负责写代码";
-"这次就算了, 下次开始应该这样做".
+Latest user direction: "是不是应该 assistant gpt6 负责高层次规划, opencode 负责干脏活".
 
-- Starting with the next coordination round, assistant Opus only dispatches tasks,
-  coordinates the existing local OpenCode models, and follows up on results.
-  Implementation agents own code changes, implementation, builds, and tests.
-- The internal agents choose the models and implementation methods themselves;
-  do not prescribe a fixed model count or granular repair instructions.
-- Let the current work continue. Do not interrupt or restart active agents,
-  builds, tests, or KVM runs to apply this future-round division.
+- assistant `assistant model`, reasoning `max`, owns high-level planning, architectural
+  judgment, outcome-level task dispatch, and review of real code/test/KVM
+  evidence. OpenCode with the existing local models owns implementation,
+  debugging, builds, integration tests, and validated commit/push steps.
+- Execution agents choose their local models, collaboration, concrete repair
+  methods and validation from evidence. Do not turn the planner's suggestions
+  into granular repair mandates, fixed model counts or per-model budgets.
+- This supersedes both Opus as the default planner and the earlier requirement
+  that every implementation worker use Astra. If Opus is used as an available
+  coordination fallback, it coordinates rather than writing code.
+- Preserve correctly running work and avoid duplicate responsibility processes.
+  A failed cloud call must not stop local implementation or create a three-hour
+  wait. Report the actual active model and availability, and use the existing
+  local execution chain while the cloud route is unavailable. Existing
+  credentials remain in place; do not copy or refresh them to switch roles.
+- Express this division in prompts. Keep a reusable Workspace runner at most
+  50 physical lines including fallback and project entrypoints at most 20;
+  runners do only necessary launch/resume plumbing, not scripted model roles,
+  partitions or budgets. Do not move unnecessary complexity into another helper.
 
 
 - eBPFOS is not a collection of `xxx_ext` policy hooks. Its target is a common
@@ -45,10 +56,9 @@ User: "我觉得改 verifier 也行, 你具体思考一下怎么做, 和底下�
   the actual executed canonical eBPF and advance BusyBox. A small Linux delta
   remains preferable; it is not an absolute ban on verifier changes. This
   permission does not call for a separate project-specific verifier or JIT.
-- Use `assistant model` for subordinate technical and implementation agents. Opus
-  continues to dispatch and coordinate rather than write code. Preserve
-  correctly running work while applying the new division. Report actual model
-  availability; do not present another model as Astra when a route fails.
+- The current division above supersedes this earlier model assignment:
+  assistant `assistant model` plans and reviews; local OpenCode models implement and test.
+  Preserve correctly running work and report actual model availability.
 - Internal agents decide the concrete verifier/compiler approach and validation
   from evidence. Earlier preferences must not block the user's new permission.
 
