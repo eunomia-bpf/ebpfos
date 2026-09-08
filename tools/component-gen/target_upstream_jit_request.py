@@ -22,6 +22,7 @@ from typing import Any, Mapping, Sequence
 
 import source_component
 import whole_image
+import target_successor_runtime
 
 
 FORMAT_VERSION = 4
@@ -10905,6 +10906,157 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     return bytes(program), metadata
 
 
+
+def migrate_frozen_runtime_state(
+        source: bytes, old_symbols: Sequence[Mapping[str, Any]],
+        symbols: Sequence[Mapping[str, Any]],
+        layout: Sequence[Mapping[str, Any]],
+        relocations: Sequence[Mapping[str, Any]],
+        certificates: Sequence[Mapping[str, Any]],
+        pristine_state: bytes, virtual_base: int) -> tuple[bytes, int, list[dict[str, Any]]]:
+    """Rebind unchanged ELF initializer fields in a frozen, never-live image.
+
+    Old applied certificates authenticate the field, not a guessed pointer value.
+    New compiler relocations and their original addends determine the new value.
+    Runtime-initialized fields that differ from their certificate remain untouched.
+    This deliberately does not migrate generated runtime pointers or per-CPU clones.
+    """
+    image = bytearray(source)
+    written = bytearray(len(source))
+    old_by_name: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for value in old_symbols:
+        if value.get("name") and isinstance(value.get("virtual_offset"), int):
+            old_by_name[value["name"]].append(value)
+    layout_by_id = {value["load_section_id"]: value for value in layout}
+    if len(layout_by_id) != len(layout):
+        fail("frozen migration has duplicate runtime sections")
+    migrated: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    count = 0
+    for value in symbols:
+        if value.get("arena") == "successor-code" or not value.get("name") or not value.get("bytes"):
+            continue
+        extent = layout_by_id.get(value.get("section_id"))
+        old = [candidate for candidate in old_by_name[value["name"]]
+               if candidate.get("bytes") == value["bytes"]]
+        if extent is None or len(old) != 1:
+            continue
+        source_offset = old[0]["virtual_offset"]
+        target_offset = extent["virtual_offset"] + value["section_offset"]
+        size = value["bytes"]
+        if (not 0 <= value["section_offset"] <= extent["bytes"] - size or
+                source_offset < 0 or source_offset + size > len(source) or target_offset < 0):
+            fail("stable runtime symbol migration escapes its source or target section")
+        if target_offset + size > len(image):
+            written.extend(bytes(target_offset + size - len(image)))
+            image.extend(bytes(target_offset + size - len(image)))
+        copied = source[source_offset:source_offset + size]
+        if written.find(b'\x01', target_offset, target_offset + size) >= 0:
+            if any(written[target_offset + i] and image[target_offset + i] != byte
+                   for i, byte in enumerate(copied)):
+                fail("conflicting stable runtime symbol copies overlap")
+        image[target_offset:target_offset + size] = copied
+        written[target_offset:target_offset + size] = b'\x01' * size
+        migrated[value["section_id"]].append({
+            "symbol": value["name"], "section_offset": value["section_offset"],
+            "source_offset": source_offset, "target_offset": target_offset, "bytes": size})
+        count += 1
+    by_id = {value["id"]: value for value in symbols}
+    if len(by_id) != len(symbols):
+        fail("frozen migration has duplicate load symbols")
+    by_place: dict[int, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for certificate in certificates:
+        by_place[certificate.get("place")].append(certificate)
+    records = []
+    patched: set[int] = set()
+    for relocation in relocations:
+        if relocation.get("target_arena") != "successor-state" or relocation.get("type") != 2:
+            continue
+        provider = by_id.get(relocation.get("provider_id"))
+        # Code, linker and generated runtime addresses require their own lineage.
+        if provider is None or provider.get("arena") != "successor-state":
+            continue
+        section = layout_by_id.get(relocation.get("target_section_id"))
+        target_section = layout_by_id.get(provider.get("section_id"))
+        offset = relocation.get("offset")
+        if (relocation.get("relocation") != "R_BPF_64_ABS64" or
+                section is None or target_section is None or
+                not isinstance(offset, int) or isinstance(offset, bool) or
+                not 0 <= offset <= section["bytes"] - 8 or
+                section.get("source_arena") != "successor-state" or
+                target_section.get("source_arena") != "successor-state"):
+            fail("frozen initializer relocation section or width is invalid")
+        owners = [owner for owner in migrated[relocation["target_section_id"]]
+                  if owner["section_offset"] <= offset and
+                  offset + 8 <= owner["section_offset"] + owner["bytes"]]
+        if not owners:
+            continue
+        if len(owners) != 1:
+            fail(f"frozen initializer relocation has ambiguous migrated owner: {relocation['id']}")
+        owner = owners[0]
+        relative = offset - owner["section_offset"]
+        old_place = owner["source_offset"] + relative
+        new_place = owner["target_offset"] + relative
+        candidates = by_place[virtual_base + old_place]
+        if len(candidates) != 1:
+            fail(f"frozen initializer relocation lacks one old certificate: {owner['symbol']}+{relative}")
+        certificate = candidates[0]
+        applied = certificate.get("applied_value")
+        if (certificate.get("isa") != "bpf" or
+                certificate.get("type") != "R_BPF_64_ABS64" or
+                certificate.get("native_fallback") != 0 or
+                not isinstance(applied, int) or isinstance(applied, bool) or
+                not 0 <= applied < 1 << 64):
+            fail(f"frozen initializer certificate is invalid: {owner['symbol']}+{relative}")
+        record = {"relocation_id": relocation["id"],
+                  "source_certificate_id": certificate["id"],
+                  "owner_symbol": owner["symbol"], "owner_offset": relative,
+                  "source_offset": old_place, "target_offset": new_place}
+        expected = struct.pack("<Q", applied)
+        if source[old_place:old_place + 8] != expected:
+            records.append({**record, "status": "preserved-runtime-initialized-field"})
+            continue
+        if image[new_place:new_place + 8] != expected:
+            fail("frozen initializer field was overwritten by overlapping migration")
+        if any(place in patched for place in range(new_place, new_place + 8)):
+            fail("frozen initializer relocation fields overlap")
+        pristine_place = section["source_arena_offset"] + offset
+        if not 0 <= pristine_place <= len(pristine_state) - 8:
+            fail("frozen initializer source field escapes authenticated state")
+        addend = relocation.get("addend")
+        if not isinstance(addend, int) or isinstance(addend, bool):
+            fail("frozen initializer relocation addend is malformed")
+        if relocation.get("addend_kind") not in {"implicit", "explicit"}:
+            fail("frozen initializer relocation lacks addend provenance")
+        address = virtual_base + target_section["virtual_offset"] + provider["section_offset"]
+        try:
+            if provider.get("symbol_type") == whole_image.STT_SECTION:
+                if relocation["addend_kind"] == "implicit":
+                    address, _, _ = target_successor_runtime.bpf_section_relocation_target(
+                        pristine_state, pristine_place, address, 2, addend, provider, target_section, {})
+                else:
+                    if not 0 <= provider["section_offset"] + addend < target_section["bytes"]:
+                        fail("frozen initializer target escapes its owned section")
+                    address += addend
+            else:
+                if relocation["addend_kind"] == "implicit":
+                    addend += target_successor_runtime.bpf_implicit_data_addend(pristine_state, pristine_place, 2)
+                # A direct object relocation may address its one-past pointer.
+                if (provider.get("symbol_type") != 1 or not isinstance(provider.get("bytes"), int) or
+                        not 0 <= addend <= provider["bytes"] or
+                        not 0 <= provider["section_offset"] <= target_section["bytes"] - provider["bytes"]):
+                    fail("frozen initializer target escapes its compiler object")
+                address += addend
+        except target_successor_runtime.RuntimeError as error:
+            fail(str(error))
+        if not 0 <= address < 1 << 64:
+            fail("frozen initializer target does not fit ABS64")
+        struct.pack_into("<Q", image, new_place, address)
+        patched.update(range(new_place, new_place + 8))
+        records.append({**record, "status": "rebound-unchanged-compiler-initializer",
+                        "previous_value": applied, "value": address})
+    return bytes(image), count, records
+
+
 def generate(args: argparse.Namespace) -> dict[str, Any]:
     graph_dir = pathlib.Path(args.component_graph).resolve()
     image_dir = pathlib.Path(args.successor_image).resolve()
@@ -11042,37 +11194,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             not 0 <= percpu["percpu_delta"] <= 0x7fffffff):
         fail("requested CPU lacks one frozen per-CPU instance")
     runtime_source = runtime_path.read_bytes()
-    runtime_image = bytearray(runtime_source)
+    runtime_image = runtime_source
     migrated_symbols = 0
+    frozen_initializer_relocations = []
     if runtime_source_image_sha != image_manifest_sha:
-        old_by_name: dict[str, list[Mapping[str, Any]]] = \
-            collections.defaultdict(list)
-        for value in load_ndjson(runtime_symbols_path):
-            if value.get("name") and isinstance(value.get("virtual_offset"), int):
-                old_by_name[value["name"]].append(value)
-        new_layout = {value["load_section_id"]: value
-                      for value in load_ndjson(runtime_layout_path)}
-        for value in symbols:
-            if (value.get("arena") == "successor-code" or
-                    not value.get("name") or not value.get("bytes")):
-                continue
-            extent = new_layout.get(value.get("section_id"))
-            old = [candidate for candidate in old_by_name[value["name"]]
-                   if candidate.get("bytes") == value["bytes"]]
-            if extent is None or len(old) != 1:
-                continue
-            source_offset = old[0]["virtual_offset"]
-            target_offset = extent["virtual_offset"] + value["section_offset"]
-            size = value["bytes"]
-            if (source_offset < 0 or source_offset + size > len(runtime_image) or
-                    target_offset < 0):
-                fail("stable runtime symbol migration escapes its source")
-            if target_offset + size > len(runtime_image):
-                runtime_image.extend(bytes(target_offset + size -
-                                           len(runtime_image)))
-            runtime_image[target_offset:target_offset + size] = \
-                runtime_source[source_offset:source_offset + size]
-            migrated_symbols += 1
+        state_path = authenticated_artifact(image_dir, image_manifest, "successor-state.bin")
+        runtime_image, migrated_symbols, frozen_initializer_relocations = migrate_frozen_runtime_state(
+            runtime_source, load_ndjson(runtime_symbols_path), symbols,
+            load_ndjson(runtime_layout_path), load_ndjson(relocations_path),
+            load_ndjson(applied_relocations_path), state_path.read_bytes(), runtime_virtual_base)
     provenance_base = image_manifest.get("inputs", {}).get(
         "llvm_pointer_provenance_runtime_base")
     provenance_arena_bytes = image_manifest.get("inputs", {}).get(
@@ -11261,6 +11391,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "runtime_state_migration": {
                 "required": runtime_source_image_sha != image_manifest_sha,
                 "stable_symbols_migrated": migrated_symbols,
+                "frozen_initializer_relocations": frozen_initializer_relocations,
                 "source_image_manifest_sha256": runtime_source_image_sha,
                 "target_image_manifest_sha256": image_manifest_sha,
             },

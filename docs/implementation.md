@@ -23,12 +23,14 @@ results; compiler reuse now authenticates the selected ISA.
 
 This closes opaque source atomic transitions, not allocation lifetime or
 BusyBox admission. Continue allocation/publication/reclamation contracts and
-pointer representation. Also repair frozen-state relocation rebasing: the old
-request migration copies pointer bytes unchanged when objects move. Observed
-v32->v71: init_task moves7140992->7143616 and init_cred6648144->6648080, while
-copied current_task and init_task's credential field retain old addresses.
-Use authenticated compiler relocation records; never infer pointers from scalars
-or overwrite changed live state with initializer values.
+pointer representation. Frozen compiler initializer rebasing is now repaired with authenticated
+relocation certificates and pristine new-image addends:857 fields rebound in
+real v32->v71 packaging, including current_task and init_task's credential link;
+2 runtime-initialized fields are preserved explicitly. Bounds, overlapping
+copies and certificate failures have regression coverage (81-test suite PASS).
+Evidence: `results/frozen-initializer-rebase-20260908-v73/`. Generated runtime
+pointer lineage and per-CPU clones still require their own authenticated update;
+this is not general live-state migration or allocation lifetime proof.
 
 ## Source allocation contract repair (2026-09-08)
 

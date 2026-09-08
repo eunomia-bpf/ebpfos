@@ -1,0 +1,7 @@
+.....................................skipping /sys/kernel/btf/vmlinux (will be loaded as base)
+skipping /sys/kernel/btf/vmlinux (will be loaded as base)
+............................................
+----------------------------------------------------------------------
+Ran 81 tests in 11.294s
+
+OK
