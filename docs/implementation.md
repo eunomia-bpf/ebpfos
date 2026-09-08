@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (source allocator attributes preserved through ABI lowering)
+Last updated: 2026-09-08 (source atomic reference operations executed in KVM)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -8,6 +8,27 @@ ledgers and markers are not business progress. Keep the `ebpfos-linux` delta
 minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
+
+## Source reference operations (2026-09-08)
+
+Generic descriptor-authenticated add/subtract/exchange/compare-exchange now
+become canonical volatile seq_cst LLVM atomics. Exact SSA operands, call types
+and alignment are required; sret flags/old values retain their source layout.
+The actual v71 source graph exposes64 atomic sites, including credential
+reference updates. Ten atomic and70 provenance/backend tests pass. Real
+four-vCPU KVM executed the source-generated fixture:66 verifier instructions,
+197 JIT bytes, correct flags/old values and final map words9/7. Raw evidence:
+`results/llvm-source-atomic-execution-20260908-v72/`. BPF v3 enables fetch atomic
+results; compiler reuse now authenticates the selected ISA.
+
+This closes opaque source atomic transitions, not allocation lifetime or
+BusyBox admission. Continue allocation/publication/reclamation contracts and
+pointer representation. Also repair frozen-state relocation rebasing: the old
+request migration copies pointer bytes unchanged when objects move. Observed
+v32->v71: init_task moves7140992->7143616 and init_cred6648144->6648080, while
+copied current_task and init_task's credential field retain old addresses.
+Use authenticated compiler relocation records; never infer pointers from scalars
+or overwrite changed live state with initializer values.
 
 ## Source allocation contract repair (2026-09-08)
 
@@ -63,7 +84,7 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
   `results/llvm-stack-copy-preservation-20260908-v70/`.
   Full v70 image, portals and request pass with 66 stack-copy and 234 non-stack
   contracts; 1,466 components, 146,403 instructions and 7,085 compiler-call
-  records. The full BPF object has no external memcpy symbol.
+  records. The full BPF object has no plain `memcpy` library call; `__memcpy` remains a generated assembly-semantic provider requiring admission.
   This closes premature copy expansion in both supported paths; the loaded
   allocation's identity, lifetime and authority remain open.
 

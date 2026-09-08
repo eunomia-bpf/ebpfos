@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/tests/atomic-source-lowering/generate.py", line 39, in <module>
+    image.compile_bpf_image((ROOT / '.build/llvm19/usr/bin/clang-19').resolve(),
+  File "/workspaces/repository/tools/component-gen/target_successor_image.py", line 2342, in compile_bpf_image
+    run([str(clang), "-target", "bpf", "-O2", "-g", "-Xclang",
+  File "/workspaces/repository/tools/component-gen/target_successor_image.py", line 1327, in run
+    fail(f"{what} failed: {detail[:8192]}")
+  File "/workspaces/repository/tools/component-gen/target_successor_image.py", line 81, in fail
+    raise ImageError(message)
+target_successor_image.ImageError: successor resolved BPF code generation failed: warning: overriding the module target triple with bpf [-Woverride-module]
+error: <unknown>:0:0: in function operation i64 (ptr): Invalid usage of the XADD return value
+
+1 warning and 1 error generated.

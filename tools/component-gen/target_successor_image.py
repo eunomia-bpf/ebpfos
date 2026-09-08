@@ -22,6 +22,7 @@ import tempfile
 from typing import Any, Mapping, Sequence
 
 import percpu_pointer_roots
+import atomic_source_lowering
 import elf_audit
 import source_component
 import target_component_graph
@@ -2333,20 +2334,24 @@ def compile_task_context(source: pathlib.Path, kernel_out: pathlib.Path,
 
 def compile_bpf_image(clang: pathlib.Path, source: pathlib.Path,
                       output: pathlib.Path, stack_bytes: int,
-                      opt: pathlib.Path | None = None) -> None:
+                      opt: pathlib.Path | None = None,
+                      bpf_cpu: str = "generic") -> None:
     """Use upstream bitcode upgrading between source and backend LLVM versions."""
     bitcode = output.with_suffix(".input.bc")
     run([str(opt or source_component.tool("/usr/bin/opt")), str(source),
          "-o", str(bitcode)], output.parent, "successor LLVM bitcode serialization")
-    run([str(clang), "-target", "bpf", "-O2", "-g", "-Xclang",
+    run([str(clang), "-target", "bpf", f"-mcpu={bpf_cpu}", "-O2", "-g", "-Xclang",
          "-disable-llvm-passes", "-c", "-mllvm", f"-bpf-stack-size={stack_bytes}",
          str(bitcode), "-o", str(output)], output.parent,
         "successor resolved BPF code generation")
 
 
-def validate_reused_bpf_compiler(inputs: Mapping[str, Any], clang: pathlib.Path) -> None:
+def validate_reused_bpf_compiler(inputs: Mapping[str, Any], clang: pathlib.Path,
+                                 bpf_cpu: str = "generic") -> None:
     # Historical images used the frontend for BPF as well. Never relabel their
     # output as produced by a newly selected backend merely because IR matches.
+    if inputs.get("bpf_cpu", "generic") != bpf_cpu:
+        fail("reused resolved BPF object was produced for a different BPF CPU")
     recorded = inputs.get("clang_bpf_sha256", inputs.get("clang_sha256"))
     if recorded != source_component.sha256_file(clang):
         fail("reused resolved BPF object was produced by a different compiler")
@@ -2452,6 +2457,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         if provenance_pass is not None:
             try:
                 lowered_ir = percpu_pointer_roots.annotate_accesses(lowered_ir, graph_providers)
+                lowered_ir = atomic_source_lowering.annotate_accesses(lowered_ir, graph_providers)
             except ValueError as error:
                 fail(str(error))
         linked_ir.write_text(lowered_ir, encoding="utf-8")
@@ -3549,7 +3555,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             reuse_manifest = target_source_closure.load_canonical(
                 reuse_manifest_path)
             reuse_inputs = reuse_manifest.get("inputs", {})
-            validate_reused_bpf_compiler(reuse_inputs, clang_bpf)
+            validate_reused_bpf_compiler(reuse_inputs, clang_bpf, args.bpf_cpu)
             reuse_artifacts = reuse_manifest.get("artifacts", {})
             reuse_ir = reuse_artifacts.get("successor.resolved.ll", {})
             reuse_bpf = reuse_artifacts.get("successor.resolved.bpf.o", {})
@@ -3579,7 +3585,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 reuse_manifest_path)
         else:
             compile_bpf_image(clang_bpf, linked_ir, bpf,
-                              args.successor_stack_arena_bytes, opt)
+                              args.successor_stack_arena_bytes, opt, args.bpf_cpu)
         parsed = elf_audit.parse_elf(bpf, allow_duplicate_section_names=True)
         undefined = sorted({value["name"] for value in parsed["symbols"]
                             if value["section_index"] == whole_image.SHN_UNDEF and
@@ -3847,6 +3853,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "opt_sha256": source_component.sha256_file(opt),
                 "clang_sha256": source_component.sha256_file(clang),
                 "clang_bpf_sha256": source_component.sha256_file(clang_bpf),
+                "bpf_cpu": args.bpf_cpu,
                 "bpftool_sha256": source_component.sha256_file(bpftool),
                 "llvm_pointer_provenance_pass_sha256": (
                     source_component.sha256_file(provenance_pass)
@@ -3950,6 +3957,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--llvm-link", default="/usr/bin/llvm-link-18")
     parser.add_argument("--opt", default="/usr/bin/opt-18")
     parser.add_argument("--clang", default="/usr/bin/clang")
+    parser.add_argument("--bpf-cpu", choices=("generic", "v1", "v2", "v3", "v4"),
+                        default="v3", help="canonical BPF ISA target (v3 enables fetch atomics)")
     parser.add_argument("--clang-bpf", help="BPF backend; defaults to --clang")
     parser.add_argument("--ld-x86", default="/usr/bin/ld")
     parser.add_argument("--bpftool", default=str(REPOSITORY_BPFTOOL))

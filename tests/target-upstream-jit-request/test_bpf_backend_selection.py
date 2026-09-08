@@ -62,6 +62,16 @@ class BackendSelectionTest(unittest.TestCase):
             image.validate_reused_bpf_compiler({'clang_sha256': digest,
                                                'clang_bpf_sha256': 'different'},frontend)
 
+    def test_reuse_requires_same_bpf_isa(self):
+        frontend = source_component.tool('/usr/bin/clang')
+        digest = source_component.sha256_file(frontend)
+        record = {'clang_bpf_sha256': digest, 'bpf_cpu': 'v3'}
+        image.validate_reused_bpf_compiler(record, frontend, 'v3')
+        for prior in (record, {'clang_bpf_sha256': digest}):
+            target = 'generic' if prior is record else 'v3'
+            with self.assertRaisesRegex(image.ImageError, 'different BPF CPU'):
+                image.validate_reused_bpf_compiler(prior, frontend, target)
+
     def test_selected_backend_emits_typed_arena_cast(self):
         backend = Path(os.environ.get('EBPFOS_TEST_BPF_CLANG',
                        ROOT / '.build/llvm19/usr/bin/clang-19'))
