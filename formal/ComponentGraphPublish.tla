@@ -80,6 +80,7 @@ VARIABLES
     callInstance,
     completed,
     completedEpoch,
+    postRollbackCalls,
     sourceEpoch,
     sourceBindings,
     sourceAlpha,
@@ -98,7 +99,7 @@ VARIABLES
 vars ==
     <<phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
       activeAlpha, abstractState, operationCount, inflight, callRole,
-      callEpoch, callInstance, completed, completedEpoch, sourceEpoch,
+      callEpoch, callInstance, completed, completedEpoch, postRollbackCalls, sourceEpoch,
       sourceBindings, sourceAlpha, sourceOperationCount, adapterSealed,
       targetAlpha, recheckedRoles, authorityRechecked, grantState,
       candidateIdsLive, oldIdsLive, rollbackSeen, failedIdsClosed,
@@ -122,6 +123,7 @@ Init ==
     /\ callInstance = [call \in Calls |-> 0]
     /\ completed = {}
     /\ completedEpoch = [call \in Calls |-> 0]
+    /\ postRollbackCalls = {}
     /\ sourceEpoch = 0
     /\ sourceBindings = OldBindings
     /\ sourceAlpha = 0
@@ -145,7 +147,7 @@ Stage ==
     /\ grantState' = [role \in Roles |-> "staged"]
     /\ candidateIdsLive' = Roles
     /\ UNCHANGED
-        <<gate, stableObject, graphEpoch, roleEpoch, graphBindings,
+        <<postRollbackCalls, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
           activeAlpha, abstractState, operationCount, inflight, callRole,
           callEpoch, callInstance, completed, completedEpoch, sourceEpoch,
           sourceBindings, sourceAlpha, sourceOperationCount,
@@ -155,7 +157,7 @@ Stage ==
 Acquire(call, role) ==
     /\ call \in Calls
     /\ role \in Roles
-    /\ phase \in {"staged", "committed"}
+    /\ phase \in {"staged", "committed", "rolled_back"}
     /\ gate = "open"
     /\ call \notin inflight \cup completed
     /\ inflight' = inflight \cup {call}
@@ -163,6 +165,9 @@ Acquire(call, role) ==
     /\ callEpoch' = [callEpoch EXCEPT ![call] = graphEpoch]
     /\ callInstance' =
         [callInstance EXCEPT ![call] = graphBindings[role].instance]
+    /\ postRollbackCalls' = IF phase = "rolled_back"
+                               THEN postRollbackCalls \cup {call}
+                               ELSE postRollbackCalls
     /\ UNCHANGED
         <<phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
           activeAlpha, abstractState, operationCount, completed,
@@ -185,7 +190,7 @@ Complete(call) ==
           THEN [role \in Roles |-> targetAlpha[role] + 1]
           ELSE targetAlpha
     /\ UNCHANGED
-        <<phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
+        <<postRollbackCalls, phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
           callRole, callEpoch, callInstance, sourceEpoch, sourceBindings,
           sourceAlpha, sourceOperationCount, adapterSealed, recheckedRoles,
           authorityRechecked, grantState, candidateIdsLive, oldIdsLive,
@@ -204,7 +209,7 @@ BeginPublication ==
     /\ recheckedRoles' = {}
     /\ authorityRechecked' = FALSE
     /\ UNCHANGED
-        <<stableObject, graphEpoch, roleEpoch, graphBindings, activeAlpha,
+        <<postRollbackCalls, stableObject, graphEpoch, roleEpoch, graphBindings, activeAlpha,
           abstractState, operationCount, inflight, callRole, callEpoch,
           callInstance, completed, completedEpoch, sourceAlpha,
           sourceOperationCount, adapterSealed, targetAlpha, grantState,
@@ -222,7 +227,7 @@ RefreshAndRecheck ==
     /\ recheckedRoles' = Roles
     /\ authorityRechecked' = TRUE
     /\ UNCHANGED
-        <<phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
+        <<postRollbackCalls, phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
           activeAlpha, abstractState, operationCount, inflight, callRole,
           callEpoch, callInstance, completed, completedEpoch, sourceEpoch,
           sourceBindings, adapterSealed, grantState, candidateIdsLive,
@@ -272,7 +277,7 @@ CommitPublication ==
     /\ oldIdsLive' = (Mutation # "retire_before_drain")
     /\ publicationCount' = publicationCount + 1
     /\ UNCHANGED
-        <<stableObject, abstractState, operationCount, inflight, callRole,
+        <<postRollbackCalls, stableObject, abstractState, operationCount, inflight, callRole,
           callEpoch, callInstance, completed, completedEpoch, sourceEpoch,
           sourceBindings, sourceAlpha, sourceOperationCount, adapterSealed,
           targetAlpha, recheckedRoles, authorityRechecked,
@@ -287,7 +292,7 @@ RollbackPublication ==
     /\ grantState' = [role \in Roles |-> "burned"]
     /\ rollbackSeen' = TRUE
     /\ UNCHANGED
-        <<stableObject, roleEpoch, graphBindings, activeAlpha,
+        <<postRollbackCalls, stableObject, roleEpoch, graphBindings, activeAlpha,
           abstractState, operationCount, inflight, callRole, callEpoch,
           callInstance, completed, completedEpoch, sourceEpoch,
           sourceBindings, sourceAlpha, sourceOperationCount, adapterSealed,
@@ -301,7 +306,7 @@ CloseFailedCandidateIds ==
     /\ candidateIdsLive' = {}
     /\ failedIdsClosed' = TRUE
     /\ UNCHANGED
-        <<phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
+        <<postRollbackCalls, phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
           activeAlpha, abstractState, operationCount, inflight, callRole,
           callEpoch, callInstance, completed, completedEpoch, sourceEpoch,
           sourceBindings, sourceAlpha, sourceOperationCount, adapterSealed,
@@ -314,7 +319,7 @@ CloseRetiredOldIds ==
     /\ inflight = {}
     /\ oldIdsLive' = FALSE
     /\ UNCHANGED
-        <<phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
+        <<postRollbackCalls, phase, gate, stableObject, graphEpoch, roleEpoch, graphBindings,
           activeAlpha, abstractState, operationCount, inflight, callRole,
           callEpoch, callInstance, completed, completedEpoch, sourceEpoch,
           sourceBindings, sourceAlpha, sourceOperationCount, adapterSealed,
@@ -366,6 +371,7 @@ TypeOK ==
     /\ callRole \in [Calls -> Roles \cup {NoRole}]
     /\ callEpoch \in [Calls -> 0..MaxEpoch]
     /\ callInstance \in [Calls -> 0..2]
+    /\ postRollbackCalls \subseteq inflight \cup completed
     /\ completed \subseteq Calls
     /\ completedEpoch \in [Calls -> 0..MaxEpoch]
     /\ sourceEpoch \in 0..MaxEpoch
@@ -477,5 +483,11 @@ NoRollbackWitness ==
     ~(phase = "rolled_back" /\ rollbackSeen /\ failedIdsClosed /\
       candidateIdsLive = {} /\ recheckedRoles = {} /\
       ~authorityRechecked /\ operationCount = 1 /\ completed # {})
+
+NoRollbackContinuityWitness ==
+    ~(phase = "rolled_back" /\ failedIdsClosed /\ candidateIdsLive = {} /\
+      \E call \in completed \cap postRollbackCalls :
+        /\ callInstance[call] = 1
+        /\ completedEpoch[call] = sourceEpoch)
 
 =============================================================================

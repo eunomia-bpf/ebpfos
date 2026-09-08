@@ -1,0 +1,278 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 4 and seed 4850739188991822484 with 1 worker on 8 cores with 7282MB heap and 64MB offheap memory [pid: 315893] (Linux 6.8.0-124-generic amd64, Ubuntu 21.0.12 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /workspaces/repository/formal/ComponentGraphPublish.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module ComponentGraphPublish
+Starting... (2026-09-08 04:59:22)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-09-08 04:59:22.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.3E-14
+The coverage statistics at 2026-09-08 04:59:22
+<Init line 110, col 1 to line 110, col 4 of module ComponentGraphPublish>: 1:1
+  line 111, col 5 to line 140, col 27 of module ComponentGraphPublish: 1
+<Stage line 142, col 1 to line 142, col 5 of module ComponentGraphPublish>: 1:1
+  line 143, col 8 to line 143, col 27 of module ComponentGraphPublish: 854
+  |line 143, col 8 to line 143, col 12 of module ComponentGraphPublish: 853
+  line 144, col 8 to line 144, col 24 of module ComponentGraphPublish: 1
+  line 145, col 8 to line 145, col 28 of module ComponentGraphPublish: 1
+  line 146, col 8 to line 146, col 56 of module ComponentGraphPublish: 1
+  line 147, col 8 to line 147, col 50 of module ComponentGraphPublish: 1
+  line 148, col 8 to line 148, col 32 of module ComponentGraphPublish: 1
+  line 149, col 8 to line 155, col 45 of module ComponentGraphPublish: 1
+<Acquire line 157, col 1 to line 157, col 19 of module ComponentGraphPublish>: 183:438
+  line 158, col 8 to line 158, col 21 of module ComponentGraphPublish: 5556
+  |line 158, col 8 to line 158, col 11 of module ComponentGraphPublish: 5118
+  |line 158, col 17 to line 158, col 21 of module ComponentGraphPublish: 5118
+  line 159, col 8 to line 159, col 21 of module ComponentGraphPublish: 5556
+  |line 159, col 8 to line 159, col 11 of module ComponentGraphPublish: 5118
+  |line 159, col 17 to line 159, col 21 of module ComponentGraphPublish: 5118
+  line 160, col 8 to line 160, col 55 of module ComponentGraphPublish: 5556
+  |line 160, col 8 to line 160, col 12 of module ComponentGraphPublish: 5118
+  |line 160, col 18 to line 160, col 55 of module ComponentGraphPublish: 5118
+  line 161, col 8 to line 161, col 20 of module ComponentGraphPublish: 5160
+  |line 161, col 8 to line 161, col 11 of module ComponentGraphPublish: 4722
+  line 162, col 8 to line 162, col 42 of module ComponentGraphPublish: 5160
+  |line 162, col 8 to line 162, col 11 of module ComponentGraphPublish: 4722
+  |line 162, col 20 to line 162, col 42 of module ComponentGraphPublish: 4722
+  line 163, col 8 to line 163, col 39 of module ComponentGraphPublish: 438
+  line 164, col 8 to line 164, col 51 of module ComponentGraphPublish: 438
+  line 165, col 8 to line 165, col 59 of module ComponentGraphPublish: 438
+  line 166, col 8 to line 167, col 68 of module ComponentGraphPublish: 438
+  line 168, col 8 to line 170, col 53 of module ComponentGraphPublish: 438
+  |line 168, col 29 to line 170, col 53 of module ComponentGraphPublish: 438
+  ||line 168, col 32 to line 168, col 52 of module ComponentGraphPublish: 438
+  ||line 169, col 37 to line 169, col 65 of module ComponentGraphPublish: 276
+  ||line 170, col 37 to line 170, col 53 of module ComponentGraphPublish: 162
+  line 171, col 8 to line 177, col 59 of module ComponentGraphPublish: 438
+<Complete line 179, col 1 to line 179, col 14 of module ComponentGraphPublish>: 204:636
+  line 180, col 8 to line 180, col 24 of module ComponentGraphPublish: 2342
+  |line 180, col 8 to line 180, col 11 of module ComponentGraphPublish: 1706
+  |line 180, col 17 to line 180, col 24 of module ComponentGraphPublish: 1706
+  line 181, col 8 to line 181, col 30 of module ComponentGraphPublish: 636
+  line 182, col 8 to line 182, col 36 of module ComponentGraphPublish: 636
+  line 183, col 8 to line 183, col 41 of module ComponentGraphPublish: 636
+  line 184, col 8 to line 184, col 74 of module ComponentGraphPublish: 636
+  line 185, col 8 to line 185, col 41 of module ComponentGraphPublish: 636
+  line 186, col 8 to line 186, col 43 of module ComponentGraphPublish: 636
+  line 187, col 8 to line 187, col 64 of module ComponentGraphPublish: 636
+  line 188, col 8 to line 191, col 26 of module ComponentGraphPublish: 636
+  |line 189, col 9 to line 191, col 26 of module ComponentGraphPublish: 636
+  ||line 189, col 12 to line 189, col 30 of module ComponentGraphPublish: 636
+  ||line 190, col 16 to line 190, col 57 of module ComponentGraphPublish: 120:360
+  ||line 191, col 16 to line 191, col 26 of module ComponentGraphPublish: 516
+  line 192, col 8 to line 197, col 59 of module ComponentGraphPublish: 636
+<BeginPublication line 199, col 1 to line 199, col 16 of module ComponentGraphPublish>: 49:49
+  line 200, col 8 to line 200, col 23 of module ComponentGraphPublish: 902
+  |line 200, col 8 to line 200, col 12 of module ComponentGraphPublish: 853
+  line 201, col 8 to line 201, col 20 of module ComponentGraphPublish: 49
+  line 202, col 8 to line 202, col 49 of module ComponentGraphPublish: 98
+  |line 202, col 8 to line 202, col 17 of module ComponentGraphPublish: 49
+  |line 202, col 21 to line 202, col 49 of module ComponentGraphPublish: 49:147
+  line 203, col 8 to line 203, col 31 of module ComponentGraphPublish: 98
+  |line 203, col 8 to line 203, col 23 of module ComponentGraphPublish: 49
+  |line 203, col 27 to line 203, col 31 of module ComponentGraphPublish: 49
+  line 204, col 8 to line 204, col 26 of module ComponentGraphPublish: 49
+  line 205, col 8 to line 206, col 31 of module ComponentGraphPublish: 49
+  line 207, col 8 to line 207, col 32 of module ComponentGraphPublish: 49
+  line 208, col 8 to line 208, col 38 of module ComponentGraphPublish: 49
+  line 209, col 8 to line 209, col 27 of module ComponentGraphPublish: 49
+  line 210, col 8 to line 210, col 34 of module ComponentGraphPublish: 49
+  line 211, col 8 to line 217, col 28 of module ComponentGraphPublish: 49
+<RefreshAndRecheck line 219, col 1 to line 219, col 17 of module ComponentGraphPublish>: 16:32
+  line 220, col 8 to line 220, col 25 of module ComponentGraphPublish: 885
+  |line 220, col 8 to line 220, col 12 of module ComponentGraphPublish: 853
+  line 221, col 11 to line 221, col 42 of module ComponentGraphPublish: 65
+  line 221, col 59 to line 221, col 71 of module ComponentGraphPublish: 97
+  |line 221, col 59 to line 221, col 66 of module ComponentGraphPublish: 65
+  |line 221, col 70 to line 221, col 71 of module ComponentGraphPublish: 65
+  line 222, col 8 to line 222, col 31 of module ComponentGraphPublish: 64
+  |line 222, col 8 to line 222, col 17 of module ComponentGraphPublish: 32
+  |line 222, col 21 to line 222, col 31 of module ComponentGraphPublish: 32
+  line 223, col 8 to line 223, col 37 of module ComponentGraphPublish: 64
+  |line 223, col 8 to line 223, col 20 of module ComponentGraphPublish: 32
+  |line 223, col 24 to line 223, col 37 of module ComponentGraphPublish: 32
+  line 224, col 8 to line 224, col 56 of module ComponentGraphPublish: 32
+  line 225, col 8 to line 225, col 35 of module ComponentGraphPublish: 32
+  line 226, col 8 to line 226, col 45 of module ComponentGraphPublish: 32
+  line 227, col 8 to line 227, col 30 of module ComponentGraphPublish: 32
+  line 228, col 8 to line 228, col 33 of module ComponentGraphPublish: 32
+  line 229, col 8 to line 234, col 71 of module ComponentGraphPublish: 32
+<CommitPublication line 236, col 1 to line 236, col 17 of module ComponentGraphPublish>: 16:16
+  line 237, col 8 to line 237, col 25 of module ComponentGraphPublish: 869
+  |line 237, col 8 to line 237, col 12 of module ComponentGraphPublish: 853
+  line 238, col 8 to line 238, col 33 of module ComponentGraphPublish: 16
+  |line 238, col 8 to line 238, col 21 of module ComponentGraphPublish: 65
+  |line 238, col 26 to line 238, col 33 of module ComponentGraphPublish: 65
+  line 239, col 11 to line 239, col 42 of module ComponentGraphPublish: 65
+  line 239, col 59 to line 239, col 71 of module ComponentGraphPublish: 81
+  |line 239, col 59 to line 239, col 66 of module ComponentGraphPublish: 65
+  |line 239, col 70 to line 239, col 71 of module ComponentGraphPublish: 65
+  line 240, col 11 to line 240, col 45 of module ComponentGraphPublish: 32
+  line 242, col 19 to line 242, col 40 of module ComponentGraphPublish: 48
+  |line 242, col 19 to line 242, col 32 of module ComponentGraphPublish: 32
+  |line 242, col 36 to line 242, col 40 of module ComponentGraphPublish: 32
+  line 243, col 19 to line 243, col 36 of module ComponentGraphPublish: 16
+  line 244, col 19 to line 244, col 31 of module ComponentGraphPublish: 16
+  line 245, col 19 to line 245, col 42 of module ComponentGraphPublish: 32
+  |line 245, col 19 to line 245, col 28 of module ComponentGraphPublish: 16
+  |line 245, col 32 to line 245, col 42 of module ComponentGraphPublish: 16
+  line 246, col 19 to line 246, col 48 of module ComponentGraphPublish: 32
+  |line 246, col 19 to line 246, col 31 of module ComponentGraphPublish: 16
+  |line 246, col 35 to line 246, col 48 of module ComponentGraphPublish: 16
+  line 247, col 19 to line 247, col 45 of module ComponentGraphPublish: 32
+  |line 247, col 19 to line 247, col 29 of module ComponentGraphPublish: 16
+  |line 247, col 33 to line 247, col 45 of module ComponentGraphPublish: 16
+  line 248, col 19 to line 248, col 55 of module ComponentGraphPublish: 32
+  |line 248, col 19 to line 248, col 38 of module ComponentGraphPublish: 16
+  |line 248, col 42 to line 248, col 55 of module ComponentGraphPublish: 16
+  line 249, col 19 to line 249, col 66 of module ComponentGraphPublish: 32
+  |line 249, col 19 to line 249, col 29 of module ComponentGraphPublish: 16
+  |line 249, col 33 to line 249, col 66 of module ComponentGraphPublish: 16:48
+  line 250, col 22 to line 250, col 51 of module ComponentGraphPublish: 16
+  line 253, col 28 to line 254, col 74 of module ComponentGraphPublish: 96
+  |line 253, col 28 to line 253, col 57 of module ComponentGraphPublish: 48
+  |line 254, col 32 to line 254, col 74 of module ComponentGraphPublish: 48
+  line 252, col 38 to line 252, col 42 of module ComponentGraphPublish: 16
+  line 255, col 8 to line 255, col 27 of module ComponentGraphPublish: 16
+  line 256, col 8 to line 256, col 21 of module ComponentGraphPublish: 16
+  line 257, col 8 to line 257, col 35 of module ComponentGraphPublish: 16
+  line 258, col 8 to line 263, col 29 of module ComponentGraphPublish: 16
+  line 264, col 8 to line 269, col 50 of module ComponentGraphPublish: 16
+  line 270, col 8 to line 270, col 33 of module ComponentGraphPublish: 16
+  line 271, col 8 to line 276, col 46 of module ComponentGraphPublish: 16
+  line 277, col 8 to line 277, col 55 of module ComponentGraphPublish: 16
+  line 278, col 8 to line 278, col 47 of module ComponentGraphPublish: 16
+  line 279, col 8 to line 284, col 59 of module ComponentGraphPublish: 16
+<RollbackPublication line 286, col 1 to line 286, col 19 of module ComponentGraphPublish>: 65:65
+  line 287, col 8 to line 287, col 25 of module ComponentGraphPublish: 918
+  |line 287, col 8 to line 287, col 12 of module ComponentGraphPublish: 853
+  line 288, col 8 to line 288, col 29 of module ComponentGraphPublish: 65
+  line 289, col 8 to line 289, col 21 of module ComponentGraphPublish: 65
+  line 290, col 8 to line 291, col 57 of module ComponentGraphPublish: 65
+  line 292, col 8 to line 292, col 50 of module ComponentGraphPublish: 65
+  line 293, col 8 to line 293, col 27 of module ComponentGraphPublish: 65
+  line 294, col 8 to line 300, col 75 of module ComponentGraphPublish: 65
+<CloseFailedCandidateIds line 302, col 1 to line 302, col 23 of module ComponentGraphPublish>: 269:269
+  line 303, col 8 to line 303, col 28 of module ComponentGraphPublish: 1122
+  |line 303, col 8 to line 303, col 12 of module ComponentGraphPublish: 853
+  line 304, col 8 to line 304, col 19 of module ComponentGraphPublish: 269
+  line 305, col 8 to line 305, col 31 of module ComponentGraphPublish: 807
+  |line 305, col 8 to line 305, col 23 of module ComponentGraphPublish: 538
+  |line 305, col 27 to line 305, col 31 of module ComponentGraphPublish: 538
+  line 306, col 8 to line 306, col 29 of module ComponentGraphPublish: 269
+  line 307, col 8 to line 307, col 30 of module ComponentGraphPublish: 269
+  line 308, col 8 to line 314, col 54 of module ComponentGraphPublish: 269
+<CloseRetiredOldIds line 316, col 1 to line 316, col 18 of module ComponentGraphPublish>: 49:49
+  line 317, col 8 to line 317, col 26 of module ComponentGraphPublish: 902
+  |line 317, col 8 to line 317, col 12 of module ComponentGraphPublish: 853
+  line 318, col 8 to line 318, col 17 of module ComponentGraphPublish: 49
+  line 319, col 8 to line 319, col 20 of module ComponentGraphPublish: 149
+  |line 319, col 8 to line 319, col 15 of module ComponentGraphPublish: 100
+  |line 319, col 19 to line 319, col 20 of module ComponentGraphPublish: 100
+  line 320, col 8 to line 320, col 26 of module ComponentGraphPublish: 49
+  line 321, col 8 to line 328, col 28 of module ComponentGraphPublish: 49
+<TypeOK line 356, col 1 to line 356, col 6 of module ComponentGraphPublish>
+  line 357, col 5 to line 395, col 32 of module ComponentGraphPublish: 853
+<StableObjectIdentity line 397, col 1 to line 397, col 20 of module ComponentGraphPublish>
+  line 397, col 25 to line 397, col 47 of module ComponentGraphPublish: 853
+<TypedBindings line 399, col 1 to line 399, col 13 of module ComponentGraphPublish>
+  line 400, col 5 to line 404, col 45 of module ComponentGraphPublish: 853
+  |line 401, col 7 to line 404, col 45 of module ComponentGraphPublish: 2559
+  |line 400, col 17 to line 400, col 21 of module ComponentGraphPublish: 853
+<AuthorityDoesNotAmplify line 406, col 1 to line 406, col 23 of module ComponentGraphPublish>
+  line 407, col 5 to line 409, col 51 of module ComponentGraphPublish: 853
+  |line 408, col 7 to line 409, col 51 of module ComponentGraphPublish: 2559
+  |line 407, col 17 to line 407, col 21 of module ComponentGraphPublish: 853
+<AuthorityUnionDoesNotGrow line 411, col 1 to line 411, col 25 of module ComponentGraphPublish>
+  line 412, col 5 to line 413, col 74 of module ComponentGraphPublish: 853
+  |line 412, col 5 to line 412, col 58 of module ComponentGraphPublish: 853
+  ||line 412, col 11 to line 412, col 58 of module ComponentGraphPublish: 853:4265
+  |||line 412, col 12 to line 412, col 40 of module ComponentGraphPublish: 2559
+  |||line 412, col 53 to line 412, col 57 of module ComponentGraphPublish: 853
+  |line 413, col 7 to line 413, col 74 of module ComponentGraphPublish: 853
+  ||line 413, col 7 to line 413, col 55 of module ComponentGraphPublish: 853
+  |||line 413, col 13 to line 413, col 55 of module ComponentGraphPublish: 853
+  ||||line 413, col 14 to line 413, col 37 of module ComponentGraphPublish: 2559
+  ||||line 413, col 50 to line 413, col 54 of module ComponentGraphPublish: 853
+  ||line 413, col 62 to line 413, col 74 of module ComponentGraphPublish: 853
+<ConcreteRefinesAbstract line 415, col 1 to line 415, col 23 of module ComponentGraphPublish>
+  line 416, col 5 to line 416, col 57 of module ComponentGraphPublish: 853
+  |line 416, col 25 to line 416, col 57 of module ComponentGraphPublish: 2559
+  |line 416, col 17 to line 416, col 21 of module ComponentGraphPublish: 853
+<OperationEpochsAreWhole line 418, col 1 to line 418, col 23 of module ComponentGraphPublish>
+  line 419, col 5 to line 423, col 54 of module ComponentGraphPublish: 853
+  |line 419, col 8 to line 421, col 71 of module ComponentGraphPublish: 853
+  ||line 420, col 10 to line 421, col 71 of module ComponentGraphPublish: 636
+  ||line 419, col 20 to line 419, col 27 of module ComponentGraphPublish: 853
+  |line 422, col 8 to line 423, col 54 of module ComponentGraphPublish: 853
+  ||line 422, col 8 to line 422, col 26 of module ComponentGraphPublish: 853
+  ||line 423, col 10 to line 423, col 54 of module ComponentGraphPublish: 200
+  |||line 423, col 33 to line 423, col 54 of module ComponentGraphPublish: 120
+  |||line 423, col 22 to line 423, col 29 of module ComponentGraphPublish: 200
+<GateClosedBeforeCommit line 425, col 1 to line 425, col 22 of module ComponentGraphPublish>
+  line 426, col 5 to line 426, col 43 of module ComponentGraphPublish: 853
+  |line 426, col 5 to line 426, col 22 of module ComponentGraphPublish: 853
+  |line 426, col 27 to line 426, col 43 of module ComponentGraphPublish: 65
+<PublicationRechecksExact line 428, col 1 to line 428, col 24 of module ComponentGraphPublish>
+  line 429, col 5 to line 434, col 37 of module ComponentGraphPublish: 853
+  |line 429, col 5 to line 429, col 23 of module ComponentGraphPublish: 853
+  |line 430, col 7 to line 434, col 37 of module ComponentGraphPublish: 200
+<AtomicAllRolePublication line 436, col 1 to line 436, col 24 of module ComponentGraphPublish>
+  line 437, col 5 to line 441, col 29 of module ComponentGraphPublish: 853
+  |line 437, col 5 to line 437, col 23 of module ComponentGraphPublish: 853
+  |line 438, col 7 to line 441, col 29 of module ComponentGraphPublish: 200
+<GrantLifecycleCoupled line 443, col 1 to line 443, col 21 of module ComponentGraphPublish>
+  line 444, col 5 to line 444, col 67 of module ComponentGraphPublish: 853
+  |line 444, col 32 to line 444, col 67 of module ComponentGraphPublish: 7677
+  |line 444, col 24 to line 444, col 28 of module ComponentGraphPublish: 853
+<ClaimedGrantsTerminate line 446, col 1 to line 446, col 22 of module ComponentGraphPublish>
+  line 447, col 5 to line 454, col 51 of module ComponentGraphPublish: 853
+  |line 447, col 8 to line 448, col 50 of module ComponentGraphPublish: 853
+  ||line 447, col 8 to line 447, col 27 of module ComponentGraphPublish: 853
+  ||line 448, col 10 to line 448, col 50 of module ComponentGraphPublish: 1
+  |line 449, col 8 to line 450, col 51 of module ComponentGraphPublish: 853
+  ||line 449, col 8 to line 449, col 39 of module ComponentGraphPublish: 853
+  ||line 450, col 10 to line 450, col 51 of module ComponentGraphPublish: 114
+  |line 451, col 8 to line 452, col 53 of module ComponentGraphPublish: 853
+  ||line 451, col 8 to line 451, col 26 of module ComponentGraphPublish: 853
+  ||line 452, col 10 to line 452, col 53 of module ComponentGraphPublish: 200
+  |line 453, col 8 to line 454, col 51 of module ComponentGraphPublish: 853
+  ||line 453, col 8 to line 453, col 28 of module ComponentGraphPublish: 853
+  ||line 454, col 10 to line 454, col 51 of module ComponentGraphPublish: 538
+<EpochStrictlyMonotonic line 456, col 1 to line 456, col 22 of module ComponentGraphPublish>
+  line 456, col 27 to line 456, col 59 of module ComponentGraphPublish: 853
+<RollbackIsExact line 458, col 1 to line 458, col 15 of module ComponentGraphPublish>
+  line 459, col 5 to line 465, col 29 of module ComponentGraphPublish: 853
+  |line 459, col 5 to line 459, col 16 of module ComponentGraphPublish: 853
+  |line 460, col 7 to line 465, col 29 of module ComponentGraphPublish: 538
+<CandidateLifetimeIsExplicit line 467, col 1 to line 467, col 27 of module ComponentGraphPublish>
+  line 468, col 5 to line 468, col 73 of module ComponentGraphPublish: 853
+  |line 468, col 5 to line 468, col 45 of module ComponentGraphPublish: 853
+  ||line 468, col 5 to line 468, col 25 of module ComponentGraphPublish: 853
+  ||line 468, col 30 to line 468, col 45 of module ComponentGraphPublish: 538
+  |line 468, col 50 to line 468, col 73 of module ComponentGraphPublish: 269
+<RetirementAfterQuiescence line 470, col 1 to line 470, col 25 of module ComponentGraphPublish>
+  line 471, col 5 to line 473, col 54 of module ComponentGraphPublish: 853
+  |line 471, col 5 to line 471, col 15 of module ComponentGraphPublish: 853
+  |line 472, col 7 to line 473, col 54 of module ComponentGraphPublish: 100
+  ||line 472, col 10 to line 472, col 28 of module ComponentGraphPublish: 100
+  ||line 473, col 10 to line 473, col 54 of module ComponentGraphPublish: 100
+  |||line 473, col 33 to line 473, col 54 of module ComponentGraphPublish: 60
+  |||line 473, col 22 to line 473, col 29 of module ComponentGraphPublish: 100
+<NoMixedRoleEpoch line 475, col 1 to line 475, col 16 of module ComponentGraphPublish>
+  line 476, col 5 to line 476, col 65 of module ComponentGraphPublish: 853
+  |line 476, col 32 to line 476, col 65 of module ComponentGraphPublish: 7677
+  |line 476, col 24 to line 476, col 28 of module ComponentGraphPublish: 853
+End of statistics.
+1556 states generated, 853 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 10.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 00s at (2026-09-08 04:59:22)

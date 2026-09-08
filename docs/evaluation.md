@@ -9,6 +9,37 @@
 | RQ3: Linux implementation extinction | Continuous unmodified workloads with post-cutover retired-provider count equal to zero on covered paths | Open |
 | RQ4: practicality | Production workloads, strong prior systems/baselines, latency/throughput/disruption/recovery/engineering-effort results | Open |
 
+## Current research continuation (2026-09-08)
+
+Phase remains BUILD_AND_EVALUATE. The shared research skills are a pinned
+submodule; installation and checks are dependencies, not research results.
+Current user intent and core system boundaries govern imported workflow advice.
+
+RQ1 supporting model repair: an explicit guard prevented all new acquisitions
+after rollback, despite reopening the gate. The revised model permits those
+calls and records their acquisition phase. The complete 13-configuration TLC
+matrix covers canonical safety, nine removed premises and three witnesses;
+its new trace acquires and completes a call after rollback on the source graph.
+The canonical bounded run exhausts 853 distinct states. This strengthens the
+existing finite protocol argument, without answering RQ1's unbounded theorem
+or proving compiler/runtime correspondence. See
+`results/rollback-continuity-model-20260908/matrix.md` and `formal/README.md`.
+The old guard is a regression comparison, not an external systems baseline.
+
+RQ3 remains blocked by actual stored-pointer identity/lifetime semantics in the
+canonical executed program. The last real four-vCPU compiler run is v61, with
+no BusyBox result. The alternatives under source inspection are array maps,
+upstream BPF arenas and verifier-aware kptr ownership; they are representation
+alternatives, not RQ4 performance baselines. Arena memory containment alone
+would not prove task/credential lifetime or authority. Preserve raw failures.
+
+RQ4 still needs matched real workload comparisons with the declared current
+practice/prior dynamic-system families; do not relabel hook/bootstrap controls
+or compilation successes as competing systems or fill performance placeholders.
+The existing manuscript also predates the current verifier/JIT retirement
+boundary; a targeted factual update must follow current user intent, without
+changing the paper's RQs or promoting intermediate compiler attempts to results.
+
 ## Bootstrap KVM preflight
 
 The canonical entrypoint is `make kvm-test`. It must use `/dev/kvm`, the pinned

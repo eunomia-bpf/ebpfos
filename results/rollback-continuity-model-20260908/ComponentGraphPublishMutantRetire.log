@@ -1,0 +1,211 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 67 and seed 408884288821647523 with 1 worker on 8 cores with 7282MB heap and 64MB offheap memory [pid: 316154] (Linux 6.8.0-124-generic amd64, Ubuntu 21.0.12 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /workspaces/repository/formal/ComponentGraphPublish.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module ComponentGraphPublish
+Starting... (2026-09-08 04:59:31)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-09-08 04:59:31.
+Error: Invariant RetirementAfterQuiescence is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "unprepared"
+/\ sourceBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ postRollbackCalls = {}
+/\ adapterSealed = FALSE
+/\ completed = {}
+/\ operationCount = 0
+/\ callEpoch = (call1 :> 0 @@ call2 :> 0)
+/\ candidateIdsLive = {}
+/\ publicationCount = 0
+/\ callInstance = (call1 :> 0 @@ call2 :> 0)
+/\ graphBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ graphEpoch = 1
+/\ authorityRechecked = FALSE
+/\ failedIdsClosed = FALSE
+/\ targetAlpha = (reader :> 0 @@ writer :> 0)
+/\ grantState = (reader :> "fresh" @@ writer :> "fresh")
+/\ recheckedRoles = {}
+/\ sourceAlpha = 0
+/\ inflight = {}
+/\ sourceOperationCount = 0
+/\ activeAlpha = (reader :> 0 @@ writer :> 0)
+/\ abstractState = 0
+/\ rollbackSeen = FALSE
+/\ stableObject = object
+/\ completedEpoch = (call1 :> 0 @@ call2 :> 0)
+/\ gate = "open"
+/\ callRole = (call1 :> no_role @@ call2 :> no_role)
+/\ oldIdsLive = TRUE
+/\ sourceEpoch = 0
+/\ roleEpoch = (reader :> 1 @@ writer :> 1)
+
+State 2: <Stage line 143, col 5 to line 155, col 45 of module ComponentGraphPublish>
+/\ phase = "staged"
+/\ sourceBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ postRollbackCalls = {}
+/\ adapterSealed = TRUE
+/\ completed = {}
+/\ operationCount = 0
+/\ callEpoch = (call1 :> 0 @@ call2 :> 0)
+/\ candidateIdsLive = {reader, writer}
+/\ publicationCount = 0
+/\ callInstance = (call1 :> 0 @@ call2 :> 0)
+/\ graphBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ graphEpoch = 1
+/\ authorityRechecked = FALSE
+/\ failedIdsClosed = FALSE
+/\ targetAlpha = (reader :> 0 @@ writer :> 0)
+/\ grantState = (reader :> "staged" @@ writer :> "staged")
+/\ recheckedRoles = {}
+/\ sourceAlpha = 0
+/\ inflight = {}
+/\ sourceOperationCount = 0
+/\ activeAlpha = (reader :> 0 @@ writer :> 0)
+/\ abstractState = 0
+/\ rollbackSeen = FALSE
+/\ stableObject = object
+/\ completedEpoch = (call1 :> 0 @@ call2 :> 0)
+/\ gate = "open"
+/\ callRole = (call1 :> no_role @@ call2 :> no_role)
+/\ oldIdsLive = TRUE
+/\ sourceEpoch = 0
+/\ roleEpoch = (reader :> 1 @@ writer :> 1)
+
+State 3: <Acquire line 158, col 5 to line 177, col 59 of module ComponentGraphPublish>
+/\ phase = "staged"
+/\ sourceBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ postRollbackCalls = {}
+/\ adapterSealed = TRUE
+/\ completed = {}
+/\ operationCount = 0
+/\ callEpoch = (call1 :> 1 @@ call2 :> 0)
+/\ candidateIdsLive = {reader, writer}
+/\ publicationCount = 0
+/\ callInstance = (call1 :> 1 @@ call2 :> 0)
+/\ graphBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ graphEpoch = 1
+/\ authorityRechecked = FALSE
+/\ failedIdsClosed = FALSE
+/\ targetAlpha = (reader :> 0 @@ writer :> 0)
+/\ grantState = (reader :> "staged" @@ writer :> "staged")
+/\ recheckedRoles = {}
+/\ sourceAlpha = 0
+/\ inflight = {call1}
+/\ sourceOperationCount = 0
+/\ activeAlpha = (reader :> 0 @@ writer :> 0)
+/\ abstractState = 0
+/\ rollbackSeen = FALSE
+/\ stableObject = object
+/\ completedEpoch = (call1 :> 0 @@ call2 :> 0)
+/\ gate = "open"
+/\ callRole = (call1 :> reader @@ call2 :> no_role)
+/\ oldIdsLive = TRUE
+/\ sourceEpoch = 0
+/\ roleEpoch = (reader :> 1 @@ writer :> 1)
+
+State 4: <BeginPublication line 200, col 5 to line 217, col 28 of module ComponentGraphPublish>
+/\ phase = "draining"
+/\ sourceBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ postRollbackCalls = {}
+/\ adapterSealed = TRUE
+/\ completed = {}
+/\ operationCount = 0
+/\ callEpoch = (call1 :> 1 @@ call2 :> 0)
+/\ candidateIdsLive = {reader, writer}
+/\ publicationCount = 0
+/\ callInstance = (call1 :> 1 @@ call2 :> 0)
+/\ graphBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ graphEpoch = 1
+/\ authorityRechecked = FALSE
+/\ failedIdsClosed = FALSE
+/\ targetAlpha = (reader :> 0 @@ writer :> 0)
+/\ grantState = (reader :> "staged" @@ writer :> "staged")
+/\ recheckedRoles = {}
+/\ sourceAlpha = 0
+/\ inflight = {call1}
+/\ sourceOperationCount = 0
+/\ activeAlpha = (reader :> 0 @@ writer :> 0)
+/\ abstractState = 0
+/\ rollbackSeen = FALSE
+/\ stableObject = object
+/\ completedEpoch = (call1 :> 0 @@ call2 :> 0)
+/\ gate = "draining"
+/\ callRole = (call1 :> reader @@ call2 :> no_role)
+/\ oldIdsLive = TRUE
+/\ sourceEpoch = 1
+/\ roleEpoch = (reader :> 1 @@ writer :> 1)
+
+State 5: <RefreshAndRecheck line 220, col 5 to line 234, col 71 of module ComponentGraphPublish>
+/\ phase = "draining"
+/\ sourceBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ postRollbackCalls = {}
+/\ adapterSealed = TRUE
+/\ completed = {}
+/\ operationCount = 0
+/\ callEpoch = (call1 :> 1 @@ call2 :> 0)
+/\ candidateIdsLive = {reader, writer}
+/\ publicationCount = 0
+/\ callInstance = (call1 :> 1 @@ call2 :> 0)
+/\ graphBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ graphEpoch = 1
+/\ authorityRechecked = TRUE
+/\ failedIdsClosed = FALSE
+/\ targetAlpha = (reader :> 0 @@ writer :> 0)
+/\ grantState = (reader :> "staged" @@ writer :> "staged")
+/\ recheckedRoles = {reader, writer}
+/\ sourceAlpha = 0
+/\ inflight = {call1}
+/\ sourceOperationCount = 0
+/\ activeAlpha = (reader :> 0 @@ writer :> 0)
+/\ abstractState = 0
+/\ rollbackSeen = FALSE
+/\ stableObject = object
+/\ completedEpoch = (call1 :> 0 @@ call2 :> 0)
+/\ gate = "draining"
+/\ callRole = (call1 :> reader @@ call2 :> no_role)
+/\ oldIdsLive = TRUE
+/\ sourceEpoch = 1
+/\ roleEpoch = (reader :> 1 @@ writer :> 1)
+
+State 6: <CommitPublication line 237, col 5 to line 284, col 59 of module ComponentGraphPublish>
+/\ phase = "committed"
+/\ sourceBindings = (reader :> [instance |-> 1, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 1, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ postRollbackCalls = {}
+/\ adapterSealed = TRUE
+/\ completed = {}
+/\ operationCount = 0
+/\ callEpoch = (call1 :> 1 @@ call2 :> 0)
+/\ candidateIdsLive = {reader, writer}
+/\ publicationCount = 1
+/\ callInstance = (call1 :> 1 @@ call2 :> 0)
+/\ graphBindings = (reader :> [instance |-> 2, imports |-> {reader}, exports |-> {reader}, authority |-> {reader, "migrate"}, role_type |-> reader, contract_type |-> reader] @@ writer :> [instance |-> 2, imports |-> {writer}, exports |-> {writer}, authority |-> {writer, "migrate"}, role_type |-> writer, contract_type |-> writer])
+/\ graphEpoch = 2
+/\ authorityRechecked = TRUE
+/\ failedIdsClosed = FALSE
+/\ targetAlpha = (reader :> 0 @@ writer :> 0)
+/\ grantState = (reader :> "consumed" @@ writer :> "consumed")
+/\ recheckedRoles = {reader, writer}
+/\ sourceAlpha = 0
+/\ inflight = {call1}
+/\ sourceOperationCount = 0
+/\ activeAlpha = (reader :> 0 @@ writer :> 0)
+/\ abstractState = 0
+/\ rollbackSeen = FALSE
+/\ stableObject = object
+/\ completedEpoch = (call1 :> 0 @@ call2 :> 0)
+/\ gate = "open"
+/\ callRole = (call1 :> reader @@ call2 :> no_role)
+/\ oldIdsLive = FALSE
+/\ sourceEpoch = 1
+/\ roleEpoch = (reader :> 2 @@ writer :> 2)
+
+90 states generated, 66 distinct states found, 36 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 2 (minimum is 1, the maximum 5 and the 95th percentile is 5).
+Finished in 00s at (2026-09-08 04:59:31)

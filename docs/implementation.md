@@ -24,6 +24,16 @@ Current phase: BUILD_AND_EVALUATE, with RQ3's canonical executed workload path
 still blocked at current-task pointer provenance. RQ1 proof scope and RQ4
 baseline completeness remain open; no bootstrap or story replacement is needed.
 
+## RQ1 bounded model correction (2026-09-08)
+
+Corrected the publication model's rolled-back Acquire guard. New calls can now
+complete on the source graph after rollback; a history-based witness separates
+these from pre-acquired calls. The complete 13-case TLC matrix passed its
+expected outcomes, canonical 853 distinct states with all actions covered.
+This is bounded protocol evidence only; it does not close the general theorem,
+compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
+`results/rollback-continuity-model-20260908/matrix.md`.
+
 ## Live baseline (2026-09-08)
 
 - Eligible directly rooted per-CPU GS reads now emit actual BPF loads for the

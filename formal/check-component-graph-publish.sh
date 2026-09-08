@@ -82,7 +82,9 @@ run_witnesses()
     require_violation ComponentGraphPublishCommitWitness NoCommitWitness \
         "all_roles_committed_old_ids_closed_new_epoch_call_completed" "$tmpdir"
     require_violation ComponentGraphPublishRollbackWitness NoRollbackWitness \
-        "early_burn_graph_exact_gate_reopened_old_call_completed_after_abort_user_closed_candidate_ids" "$tmpdir"
+        "early_burn_graph_exact_gate_reopened_completed_call_recorded_candidate_ids_closed" "$tmpdir"
+    require_violation ComponentGraphPublishRollbackContinuityWitness NoRollbackContinuityWitness \
+        "new_call_acquired_after_rollback_completed_on_old_graph" "$tmpdir"
     rm -rf -- "$tmpdir"
     trap - EXIT HUP INT TERM
 }

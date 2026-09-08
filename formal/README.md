@@ -2,6 +2,31 @@
 
 ## Shared typed component-graph publication core
 
+### Rollback continuity correction (2026-09-08)
+
+The earlier `Acquire` guard admitted calls only in staged/committed phases,
+although rollback reopened the gate. Its old witness completed a pre-acquired
+call and therefore did not cover a new operation after rollback. `Acquire` now
+also accepts the rolled-back phase. The history set `postRollbackCalls` records
+only calls acquired in that phase; the new continuity witness requires one of
+those calls to complete on source instance 1 and the source epoch, with failed
+candidate identities closed. This witness establishes reachability, not fairness
+or eventual progress under every schedule.
+
+TLC 2.19, release v1.7.4, checked the complete canonical three-role, two-call,
+two-epoch, two-operation state space: 1,556 generated / 853 distinct states,
+queue empty. All nine premise-removal configurations violate their expected
+invariants; the three reachability witnesses reach their expected states.
+Every canonical action has nonzero coverage. The same new witness with the old
+Acquire guard exhausts 226 distinct states without reaching post-rollback work.
+Raw logs for all configurations and the before comparison are retained in
+`results/rollback-continuity-model-20260908/`.
+
+These finite checks do not prove unbounded composition, liveness, kernel C,
+LLVM transformations, the Linux verifier/JIT, hardware behavior or correspondence
+with a complete BusyBox execution. RQ1's general theorem remains open.
+
+
 `ComponentGraphPublish.tla` factors the publication protocol out of the file
 reader/writer experiment.  `Roles` is a finite, nonempty parameter rather than
 a pair of scalar route variables; the canonical and coverage configuration
@@ -70,7 +95,7 @@ The depth of the complete state graph search is 10.
 Action coverage exercised every transition.  The commit witness reaches a new
 epoch call after all-role publication and old-ID close.  The early-rollback
 witness burns before refresh, reopens the old graph, explicitly closes the
-failed target IDs, and then completes an already acquired old call, proving
+failed target IDs, and records an already completed old call, showing
 that rollback does not freeze the abstract object counter.  TLC reached those
 witnesses after 234/155 and 131/89 generated/distinct states.  All nine
 mutants failed for their named invariants; these include partial role
