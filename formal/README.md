@@ -95,8 +95,9 @@ The depth of the complete state graph search is 10.
 Action coverage exercised every transition.  The commit witness reaches a new
 epoch call after all-role publication and old-ID close.  The early-rollback
 witness burns before refresh, reopens the old graph, explicitly closes the
-failed target IDs, and records an already completed old call, showing
-that rollback does not freeze the abstract object counter.  TLC reached those
+failed target IDs, and records a completed old call. That legacy predicate
+does not order completion relative to rollback; the new continuity witness
+above is required to establish a new post-rollback operation.  TLC reached those
 witnesses after 234/155 and 131/89 generated/distinct states.  All nine
 mutants failed for their named invariants; these include partial role
 visibility, mixed epochs, authority-union growth, wrong
