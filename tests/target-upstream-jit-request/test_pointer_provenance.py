@@ -3639,6 +3639,31 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
       request.bpf_must_stack_pointer_registers_before(
           code, owners[0], 1 << 6)
 
+  def test_shared_callee_intersects_incoming_stack_arguments(self) -> None:
+    def ins(op: int, dst: int = 0, src: int = 0) -> bytes:
+      return struct.pack("<BBhi", op, dst | src << 4, 0, 0)
+
+    caller = (ins(request.BPF_MOV64_REG, 1, 10) +
+              ins(request.BPF_CALL, src=request.BPF_PSEUDO_CALL) +
+              ins(request.BPF_EXIT))
+    code = caller + caller + ins(request.BPF_EXIT)
+    owners = [{"id": name, "arena_offset": offset, "bytes": size}
+              for name, offset, size in
+              (("a", 0, 24), ("b", 24, 24), ("c", 48, 8))]
+    sites = {"a": {8: owners[2]}, "b": {32: owners[2]}, "c": {}}
+    analyze = request.bpf_call_forest_must_stack_pointer_registers
+    _, entries, edges = analyze(code, owners, sites, {8, 32}, {"a", "b"})
+    self.assertEqual(entries["c"], 1 << 1)
+    self.assertEqual(len(edges), 2)
+    mixed = code[:24] + ins(request.BPF_MOV64_IMM, 1) + code[32:]
+    before, entries, _ = analyze(mixed, owners, sites, {8, 32}, {"a", "b"})
+    self.assertEqual(entries["c"], 0)
+    self.assertFalse(before[48] & (1 << 1))
+    # Synthetic registration may also enter the shared callee with no ABI
+    # arguments, even when both retained callers carry a stack pointer.
+    _, entries, _ = analyze(code, owners, sites, {8, 32}, {"a", "b", "c"})
+    self.assertEqual(entries["c"], 0)
+
   def test_python_cannot_insert_pointer_progress_guards(self) -> None:
     self.assertFalse(hasattr(request, "apply_pointer_progress_guards"))
 

@@ -3550,13 +3550,16 @@ def bpf_call_forest_must_pointer_registers(
         pointer_address_places: set[int]) -> tuple[
             dict[int, int], dict[str, int],
             list[tuple[str, str, int, int]]]:
-    """Propagate must-pointer arguments through the retained call forest.
+    """Propagate must-pointer arguments through the retained call graph.
 
-    The packed verifier graph deliberately retains at most one incoming edge
-    for each non-root component.  Authenticate each callee argument only when
-    the caller's must-pointer state proves it at that exact retained call.
-    Roots begin with no pointer arguments because the synthetic registration
-    prologue does not authenticate any component ABI parameters.
+    A component's entry mask is the intersection of the must-pointer argument
+    masks that every retained incoming edge proves at the callee register
+    set, so each interior proof holds on every entry path.  The retained
+    edges are acyclic (call-graph back-edges are never retained), so the
+    masks are fixed in one topological pass.  Components with no retained
+    incoming edge begin with no pointer arguments because the synthetic
+    registration prologue does not authenticate any component ABI
+    parameters.
     """
     owners_by_id: dict[str, Mapping[str, Any]] = {}
     for owner in owners:
@@ -3566,43 +3569,55 @@ def bpf_call_forest_must_pointer_registers(
             fail("canonical BPF call forest component identity is malformed")
         owners_by_id[identity] = owner
     if (not forest_roots or
-            any(not isinstance(identity, str) or
-                identity not in owners_by_id for identity in forest_roots)):
-        fail("canonical BPF call forest roots are malformed")
+            any(identity not in owners_by_id for identity in forest_roots)):
+        fail("canonical BPF call forest entry is malformed")
 
-    entry_pointers = {identity: 0 for identity in forest_roots}
-    before: dict[int, int] = {}
-    pointer_edges: list[tuple[str, str, int, int]] = []
-    pending = collections.deque(sorted(forest_roots))
-    processed: set[str] = set()
-    while pending:
-        owner_id = pending.popleft()
-        if owner_id in processed:
-            fail("canonical BPF call forest component is processed twice")
-        processed.add(owner_id)
-        owner = owners_by_id[owner_id]
-        states = bpf_must_pointer_registers_before(
-            code, owner, pointer_result_call_places,
-            pointer_address_places, entry_pointers[owner_id])
-        overlap = set(before) & set(states)
-        if overlap:
-            fail("canonical BPF call forest component extents overlap")
-        before.update(states)
+    retained_edges: dict[str, dict[int, str]] = {}
+    in_count: dict[str, int] = {identity: 0 for identity in owners_by_id}
+    for owner in owners:
+        owner_id = owner["id"]
         for place, provider in sorted(direct_sites.get(owner_id, {}).items()):
             if place not in retained_call_places:
                 continue
             provider_id = provider.get("id")
             if provider_id not in owners_by_id:
                 fail("retained canonical BPF call leaves the selected forest")
-            if provider_id in entry_pointers:
-                fail("retained canonical BPF component has multiple incoming edges")
+            retained_edges.setdefault(owner_id, {})[place] = provider_id
+            in_count[provider_id] += 1
+
+    entry_pointers: dict[str, int] = {identity: 0 for identity in forest_roots}
+    pending = collections.deque(
+        sorted(identity for identity in owners_by_id
+               if in_count[identity] == 0))
+    before: dict[int, int] = {}
+    pointer_edges: list[tuple[str, str, int, int]] = []
+    processed: set[str] = set()
+    while pending:
+        owner_id = pending.popleft()
+        if owner_id in processed:
+            continue
+        processed.add(owner_id)
+        owner = owners_by_id[owner_id]
+        states = bpf_must_pointer_registers_before(
+            code, owner, pointer_result_call_places,
+            pointer_address_places, entry_pointers.get(owner_id, 0))
+        overlap = set(before) & set(states)
+        if overlap:
+            fail("canonical BPF call forest component extents overlap")
+        before.update(states)
+        for place, provider_id in \
+                sorted(retained_edges.get(owner_id, {}).items()):
             arguments = states.get(place)
             if arguments is None:
                 fail("retained canonical BPF call is unreachable")
             arguments &= 0x3e
-            entry_pointers[provider_id] = arguments
             pointer_edges.append((owner_id, provider_id, place, arguments))
-            pending.append(provider_id)
+            previous = entry_pointers.get(provider_id)
+            entry_pointers[provider_id] = (
+                arguments if previous is None else previous & arguments)
+            in_count[provider_id] -= 1
+            if in_count[provider_id] == 0:
+                pending.append(provider_id)
     if processed != set(owners_by_id):
         fail("canonical BPF component is absent from the retained call forest")
     if set(retained_call_places) != {place for _, _, place, _ in pointer_edges}:
@@ -3714,7 +3729,15 @@ def bpf_call_forest_must_stack_pointer_registers(
         retained_call_places: set[int], forest_roots: set[str]) -> tuple[
             dict[int, int], dict[str, int],
             list[tuple[str, str, int, int]]]:
-    """Propagate exact stack-pointer arguments through the retained forest."""
+    """Propagate exact stack-pointer arguments through the retained call
+    graph.
+
+    A component's entry mask is the intersection of the must-stack-pointer
+    masks that every retained incoming edge proves, so each interior proof
+    holds on every entry path.  The retained edges are acyclic, so the masks
+    are fixed in one topological pass.  Components with no retained incoming
+    edge begin with no stack-pointer arguments.
+    """
     owners_by_id: dict[str, Mapping[str, Any]] = {}
     for owner in owners:
         identity = owner.get("id")
@@ -3723,42 +3746,54 @@ def bpf_call_forest_must_stack_pointer_registers(
             fail("canonical BPF stack forest component identity is malformed")
         owners_by_id[identity] = owner
     if (not forest_roots or
-            any(not isinstance(identity, str) or
-                identity not in owners_by_id for identity in forest_roots)):
-        fail("canonical BPF stack forest roots are malformed")
+            any(identity not in owners_by_id for identity in forest_roots)):
+        fail("canonical BPF stack forest entry is malformed")
 
-    entry_pointers = {identity: 0 for identity in forest_roots}
-    before: dict[int, int] = {}
-    pointer_edges: list[tuple[str, str, int, int]] = []
-    pending = collections.deque(sorted(forest_roots))
-    processed: set[str] = set()
-    while pending:
-        owner_id = pending.popleft()
-        if owner_id in processed:
-            fail("canonical BPF stack forest component is processed twice")
-        processed.add(owner_id)
-        owner = owners_by_id[owner_id]
-        states = bpf_must_stack_pointer_registers_before(
-            code, owner, entry_pointers[owner_id])
-        overlap = set(before) & set(states)
-        if overlap:
-            fail("canonical BPF stack forest component extents overlap")
-        before.update(states)
+    retained_edges: dict[str, dict[int, str]] = {}
+    in_count: dict[str, int] = {identity: 0 for identity in owners_by_id}
+    for owner in owners:
+        owner_id = owner["id"]
         for place, provider in sorted(direct_sites.get(owner_id, {}).items()):
             if place not in retained_call_places:
                 continue
             provider_id = provider.get("id")
             if provider_id not in owners_by_id:
                 fail("retained canonical BPF stack call leaves the selected forest")
-            if provider_id in entry_pointers:
-                fail("retained canonical BPF stack component has multiple incoming edges")
+            retained_edges.setdefault(owner_id, {})[place] = provider_id
+            in_count[provider_id] += 1
+
+    entry_pointers: dict[str, int] = {identity: 0 for identity in forest_roots}
+    pending = collections.deque(
+        sorted(identity for identity in owners_by_id
+               if in_count[identity] == 0))
+    before: dict[int, int] = {}
+    pointer_edges: list[tuple[str, str, int, int]] = []
+    processed: set[str] = set()
+    while pending:
+        owner_id = pending.popleft()
+        if owner_id in processed:
+            continue
+        processed.add(owner_id)
+        owner = owners_by_id[owner_id]
+        states = bpf_must_stack_pointer_registers_before(
+            code, owner, entry_pointers.get(owner_id, 0))
+        overlap = set(before) & set(states)
+        if overlap:
+            fail("canonical BPF call forest component extents overlap")
+        before.update(states)
+        for place, provider_id in \
+                sorted(retained_edges.get(owner_id, {}).items()):
             arguments = states.get(place)
             if arguments is None:
                 fail("retained canonical BPF stack call is unreachable")
             arguments &= 0x3e
-            entry_pointers[provider_id] = arguments
             pointer_edges.append((owner_id, provider_id, place, arguments))
-            pending.append(provider_id)
+            previous = entry_pointers.get(provider_id)
+            entry_pointers[provider_id] = (
+                arguments if previous is None else previous & arguments)
+            in_count[provider_id] -= 1
+            if in_count[provider_id] == 0:
+                pending.append(provider_id)
     if processed != set(owners_by_id):
         fail("canonical BPF component is absent from the retained stack forest")
     if set(retained_call_places) != {place for _, _, place, _ in pointer_edges}:
@@ -7346,35 +7381,200 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         return bpf_register_result_is_dereferenced(
             code, selected_by_id, direct_sites, owner, place,
             result_register, pointer_add_must)
-    # Keep the verifier-visible call graph within upstream MAX_CALL_FRAMES.
-    # Each component has at most one retained incoming edge; cycles, repeated
-    # edges, and depth overflow become identity-bound native-link relocations.
-    # Reserve one verifier frame for either synthetic result-projection leaf.
-    # The pointer and bounded-scalar leaves are alternatives at distinct call
-    # sites and never call one another, so their frame reservations overlap.
-    max_component_depth = MAX_COMPONENT_CALL_DEPTH
-    depths = {entry["id"]: 0}
-    preserved_places: set[int] = set()
-    forest_roots: list[str] = []
-    frontier = collections.deque([entry["id"]])
-    while frontier:
-        owner_id = frontier.popleft()
-        owner_depth = depths[owner_id]
-        for place, provider in sorted(direct_sites[owner_id].items()):
-            provider_id = provider["id"]
-            if provider_id in depths:
+    # Keep the verifier-visible call chains within upstream MAX_CALL_FRAMES.
+    # A canonical PSEUDO_CALL edge is retained while the deepest verifier
+    # frame that can execute through it fits the frame budget, so the
+    # verifier derives every callee's result range from the callee's actual
+    # body.  Frames are accounted over every execution path: a retained
+    # edge, a dropped pointer-result edge, and a dropped bounded-scalar
+    # edge each push one verifier frame, while a dropped ordinary-scalar
+    # edge degrades to a helper call that pushes none.  Call-graph
+    # back-edges (intra-SCC) are never retained, and bounded-scalar length
+    # sites keep their sidecar-proven stub.  Dropping an edge can only
+    # lower the frames reachable below it, so this budget closure is
+    # monotone and fails closed.
+    max_frame = UPSTREAM_MAX_CALL_FRAMES - 1
+    component_ids = sorted({value["id"] for value in selected})
+    call_succ: dict[str, set[str]] = collections.defaultdict(set)
+    call_pred: dict[str, set[str]] = collections.defaultdict(set)
+    for owner in selected:
+        for provider in direct_sites[owner["id"]].values():
+            call_succ[owner["id"]].add(provider["id"])
+            call_pred[provider["id"]].add(owner["id"])
+    scan_state = {value: -1 for value in component_ids}
+    finish_order: list[str] = []
+    for start in component_ids:
+        if scan_state[start] != -1:
+            continue
+        scan_state[start] = 0
+        scan_stack = [(start, iter(sorted(call_succ.get(start, ()))))]
+        while scan_stack:
+            node, children = scan_stack[-1]
+            descended = False
+            for child in children:
+                if scan_state[child] == -1:
+                    scan_state[child] = 0
+                    scan_stack.append(
+                        (child, iter(sorted(call_succ.get(child, ())))))
+                    descended = True
+                    break
+            if not descended:
+                scan_stack.pop()
+                scan_state[node] = 1
+                finish_order.append(node)
+    scc_id = {value: -1 for value in component_ids}
+    scc_count = 0
+    for start in reversed(finish_order):
+        if scc_id[start] != -1:
+            continue
+        scc_id[start] = scc_count
+        scc_stack = [iter(sorted(call_pred.get(start, ())))]
+        while scc_stack:
+            descended = False
+            for child in scc_stack[-1]:
+                if scc_id[child] == -1:
+                    scc_id[child] = scc_count
+                    scc_stack.append(iter(sorted(call_pred.get(child, ()))))
+                    descended = True
+                    break
+            if not descended:
+                scc_stack.pop()
+        scc_count += 1
+    owners_by_call_alias: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for owner in selected:
+        for alias in owner.get("aliases", []):
+            owners_by_call_alias[alias].append(owner)
+    bounded_length_places: set[int] = set()
+    for relation in pointer_provenance["bounded_scalar_address_offsets"]:
+        callers = owners_by_call_alias.get(
+            relation["caller_function"], [])
+        lengths = owners_by_call_alias.get(
+            relation["length_function"], [])
+        if len(callers) != 1 or len(lengths) != 1:
+            continue
+        places = [
+            place for place, candidate in
+            direct_sites.get(callers[0]["id"], {}).items()
+            if candidate.get("id") == lengths[0]["id"]]
+        if len(places) == 1:
+            bounded_length_places.add(places[0])
+    edge_owners: dict[int, tuple[str, str]] = {}
+    for owner in selected:
+        for place, provider in direct_sites[owner["id"]].items():
+            edge_owners[place] = (owner["id"], provider["id"])
+    inter_scc_places = {
+        place for place, (owner_id, provider_id) in edge_owners.items()
+        if scc_id[owner_id] != scc_id[provider_id]}
+    in_edges: dict[str, list[tuple[str, int]]] = \
+        collections.defaultdict(list)
+    out_edges: dict[str, list[tuple[str, int]]] = \
+        collections.defaultdict(list)
+    for place, (owner_id, provider_id) in edge_owners.items():
+        if place not in inter_scc_places:
+            continue
+        out_edges[owner_id].append((provider_id, place))
+        in_edges[provider_id].append((owner_id, place))
+
+    portal_stub_candidates = {
+        owner["id"]: {
+            relocation["target_arena_offset"]
+            for relocation in owner_relocations[owner["id"]]
+            if relocation.get("relocation") == "R_BPF_64_32" and
+            relocation.get("id") in portal_by_relocation and
+            koperation_result_can_be_pointer(
+                portal_by_relocation[relocation["id"]]) and
+            nonreturning_koperation(
+                portal_by_relocation[relocation["id"]]) is None}
+        for owner in selected}
+
+    def pseudo_stub_out_places(owner_id: str,
+                               kept: set[int]) -> set[int]:
+        return {
+            place for place, provider
+            in direct_sites.get(owner_id, {}).items()
+            if place in bounded_length_places or
+            (pointer_return_provider(selected_by_id[provider["id"]]) and
+             place not in kept)} | portal_stub_candidates[owner_id]
+
+    def execution_frames(kept: set[int]) -> tuple[dict[str, int],
+                                                  dict[str, int]]:
+        frame: dict[str, int] = {entry["id"]: 0}
+        for node in reversed(finish_order):
+            if node == entry["id"]:
                 continue
-            if owner_depth < max_component_depth:
-                depths[provider_id] = owner_depth + 1
-                preserved_places.add(place)
+            frame[node] = max(
+                (frame[parent] + 1 for parent, place
+                 in in_edges.get(node, []) if place in kept),
+                default=1)
+        below: dict[str, int] = {}
+        for node in finish_order:
+            below[node] = max(
+                [1 + below[child] for child, place
+                 in out_edges.get(node, []) if place in kept] +
+                ([1] if pseudo_stub_out_places(node, kept) else []),
+                default=0)
+        return frame, below
+
+    preserved_places = set(inter_scc_places - bounded_length_places)
+    edge_count = len(preserved_places)
+
+    for _ in range(2 * edge_count + 2):
+        frame, below = execution_frames(preserved_places)
+        resolved = False
+        for owner_id in sorted(component_ids,
+                               key=lambda value: (frame[value], value)):
+            retained_out = [
+                (child, place) for child, place
+                in out_edges.get(owner_id, [])
+                if place in preserved_places]
+            if retained_out:
+                max_below = max(below[child] for child, _ in retained_out)
+            elif pseudo_stub_out_places(owner_id, preserved_places):
+                max_below = 0
             else:
-                depths[provider_id] = 1
-                forest_roots.append(provider_id)
-            frontier.append(provider_id)
+                continue
+            required = max_frame - 1 - max_below
+            if frame[owner_id] <= required:
+                continue
+            # The owner is too deep for its retained callees (or for a
+            # PSEUDO_CALL stub, which pushes one verifier frame).  Lower the
+            # owner's frame by dropping every retained incoming edge whose
+            # source is too deep; each degraded call site still verifies.
+            shreds = [
+                (source, source_place)
+                for source, source_place in in_edges.get(owner_id, [])
+                if source_place in preserved_places and
+                frame[source] > required - 1]
+            if shreds:
+                for _, source_place in shreds:
+                    preserved_places.discard(source_place)
+                resolved = True
+                break
+            # The owner cannot be lowered (its frame comes from the
+            # registration prologue); drop the retained outgoing edge whose
+            # callee chain is too deep for the frame budget.
+            for child, place in retained_out:
+                if frame[owner_id] + 1 + below[child] > max_frame:
+                    preserved_places.discard(place)
+                    resolved = True
+            if resolved:
+                break
+        if not resolved:
+            break
+    else:
+        frame, below = execution_frames(preserved_places)
+        fail("canonical BPF call chain frame budget did not converge")
+    frame, below = execution_frames(preserved_places)
     missing = sorted(value["id"] for value in selected
-                     if value["id"] not in depths)
+                     if value["id"] not in frame)
     if missing:
         fail("reachable canonical BPF component is absent from call forest")
+    forest_roots = sorted(
+        value["id"] for value in selected
+        if value["id"] != entry["id"] and
+        not any(place in preserved_places
+                for _, place in in_edges.get(value["id"], [])))
     if len(forest_roots) > 0x7fff:
         fail("upstream verifier registration forest exceeds BPF jump range")
 
@@ -7551,12 +7751,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     pointer_add_must, _pointer_entry_must, pointer_call_edges = \
         bpf_call_forest_must_pointer_registers(
             code, selected, direct_sites, preserved_places,
-            {entry["id"], *forest_roots}, authenticated_pointer_calls,
+            set(forest_roots) | {entry["id"]}, authenticated_pointer_calls,
             verified_pointer_address_places)
     stack_pointer_must, _stack_pointer_entry_must, _stack_pointer_edges = \
         bpf_call_forest_must_stack_pointer_registers(
             code, selected, direct_sites, preserved_places,
-            {entry["id"], *forest_roots})
+            set(forest_roots) | {entry["id"]})
     bounded_scalar_address_offsets = \
         bpf_bounded_scalar_address_offset_call_sites(
             selected, direct_sites, preserved_places,
@@ -7594,7 +7794,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         caller["arena_offset"])
         original = bytes(code[place:place + 8])
         for register in range(1, 6):
-            if not arguments & (1 << register):
+            if not (arguments & _pointer_entry_must[callee_id]) & (1 << register):
                 continue
             binding = {
                 "identity": source_component.stable_id(
@@ -7626,21 +7826,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             place = relation["call_place"]
             source_register = relation["source_argument_register"]
             register = relation["argument_register"]
-            source_bindings = [
-                binding for binding in
-                pointer_argument_bindings_by_callee[caller_id]
-                if binding["argument_register"] == source_register]
-            if len(source_bindings) > 1:
-                fail("LLVM non-null pointer source binding is ambiguous")
-            if not source_bindings:
+            source_bindings = sorted(
+                (binding for binding in
+                 pointer_argument_bindings_by_callee[caller_id]
+                 if binding["argument_register"] == source_register),
+                key=lambda binding: binding["identity"])
+            if len(source_bindings) != 1:
                 unresolved.append(relation)
                 continue
             destination_bindings = [
                 binding for binding in
                 pointer_argument_bindings_by_callee[callee_id]
                 if binding["argument_register"] == register]
-            if len(destination_bindings) > 1:
-                fail("LLVM non-null pointer destination binding is ambiguous")
             if destination_bindings:
                 continue
             original = bytes(code[place:place + 8])
@@ -7694,7 +7891,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         for binding in bindings:
             register = binding["argument_register"]
             if register in pointer_argument_lineage[callee_id]:
-                fail("retained pointer argument register is duplicated")
+                continue
             pointer_argument_lineage[callee_id][register] = \
                 bpf_must_pointer_registers_before(
                     code, callee, set(), set(), 1 << register)
@@ -10635,7 +10832,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "instructions": len(program) // 8,
         "upstream_call_forest_roots": forest_roots,
         "upstream_call_forest_root_count": len(forest_roots),
-        "upstream_call_depth_max": max(depths.values()),
+        "upstream_call_depth_max": max(frame.values()),
         "upstream_call_frames_max": verifier_call_frames,
         "upstream_call_frames_limit": UPSTREAM_MAX_CALL_FRAMES,
         "upstream_pointer_result_call_frames_reserved":
