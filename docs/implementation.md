@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (continuation rules; workload evidence unchanged)
+Last updated: 2026-09-08 (call-graph repair and v50 compiler evidence)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -9,7 +9,26 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
-## Live baseline (2026-09-05)
+## Live baseline (2026-09-08)
+
+- Committed and pushed `c3f749b`: retained call-graph pointer facts now intersect
+  incoming paths while preserving synthetic registration roots; removed stale
+  `depths` metadata access and reserved frames for portal-generated pointer
+  stubs. Focused suite: 40/40. Actual request regeneration: 1,436 components,
+  144,094 instructions, eight verifier call frames (limit eight). Evidence:
+  `results/call-graph-repair-20260908T0130/`. This closes the five focused-test
+  errors and request frame-accounting blocker, not workload admission.
+- Latest real four-vCPU incremental compiler run:
+  `results/upstream-jit-busybox-compiler-20260908-call-graph-v50/` failed at
+  1,000,001 processed instructions (limit 1,000,000), ending in `parameq` at
+  packed instruction 118489 after variable-length string scans. The helper's
+  `status=failed exit=0` records QEMU's exit; the guest explicitly reports
+  compiler failure. No compiler artifact or BusyBox PASS was produced. Continue
+  generic string-bound/loop provability from this trace, preserving executed
+  semantics and upstream verifier limits. The v49 signed-return issue remains
+  unclosed; the earlier v50 failure does not establish that it was fixed.
+
+### Earlier implementation evidence
 
 - Committed step (2026-09-05): the traversal projection is now SCC-based and
   control-flow only. It neutralizes only DFS feedback edges of strongly
@@ -36,7 +55,7 @@ no native business-logic fallback.
   `r9 = *(u64 *)(r1 + 8)` at insn 61149 had made the notifier walk unbounded.
   Projection coverage now: 1436 components, 143897 instructions, 0 scalar
   retags, and every projected word is still `JA` or `EXIT`; focused suite 39/39.
-- Latest real four-vCPU KVM gate
+- Earlier real four-vCPU KVM gate
   `results/upstream-jit-busybox-compiler-20260905-field-traversal-v49/` is
   `status=failed` with a new, later blocker class: at insn 140577 inside
   `vpanic`, `r0 += r9` adds a *sign-extended 32-bit value returned by a callee*
@@ -69,7 +88,8 @@ no native business-logic fallback.
 ## Current TODO (outcome-level)
 
 1. Close verifier provability so the upstream verifier accepts every
-   manifest-reachable component. Two open classes: loop termination for the 379
+   manifest-reachable component. Start with v50 string-scan/compare verification
+   complexity; do not repeat the closed call-frame/API repairs. Retained classes: loop termination for the 379
    remaining cyclic components with no loop-family record, and call-returned
    signed address offsets that need an LLVM-proved span bound. Oracle: the
    focused suite stays green, the generic source/LLVM pass plus KOperation
