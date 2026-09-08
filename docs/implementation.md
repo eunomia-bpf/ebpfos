@@ -9,6 +9,21 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
+## Research continuation (2026-09-08)
+
+The owning coordination task relayed the user's exact Chinese request, appended
+verbatim to `docs/user-instruction.md`: coordinate local models for faster
+OSDI-quality iteration and install the shared research skills in both projects.
+This Workspace owns only eBPFOS; the other repository remains with its owner.
+The actual parent remote remains `eunomia-bpf/ebpfos`; `yunwei356/ebpfos-dev`
+identifies this Workspace, not a replacement Git remote.
+
+The academic-writing-skills remote advertises `master` as its default branch;
+the installed gitlink is `867d61c2fd50c506b5727067186b5ee4ff120f0d`.
+Current phase: BUILD_AND_EVALUATE, with RQ3's canonical executed workload path
+still blocked at current-task pointer provenance. RQ1 proof scope and RQ4
+baseline completeness remain open; no bootstrap or story replacement is needed.
+
 ## Live baseline (2026-09-08)
 
 - Eligible directly rooted per-CPU GS reads now emit actual BPF loads for the

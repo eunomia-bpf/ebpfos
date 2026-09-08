@@ -52,6 +52,21 @@ and mandatory-local-model assignments, including historical prompts and notes.
   covered workload's remaining calls into retired Linux implementations. Hook
   count and source coverage alone are not system replacement evidence.
 
+## Research skill integration (2026-09-08)
+
+- Shared research skills are pinned in the `research-skills` Git submodule and
+  discovered through relative links in `.agents/skills` and `.claude/skills`.
+  Keep one upstream implementation; preserve the local milestone skill.
+- Continue the existing BUILD_AND_EVALUATE work and paper in `docs/paper/`.
+  Do not bootstrap, migrate the paper or invoke `iter-refine-ideas` implicitly.
+  Research reviews are evidence, never acceptance guarantees or task authority.
+- Current user instructions and this repository's execution, publication and
+  scientific boundaries override conflicting imported workflow defaults. Keep
+  real compiler/admission identities and raw failures; do not hide limitations,
+  claim unexecuted experiments or promote bounded model checks to full proofs.
+  Do not introduce model, review, dirty-tree or provider waiting gates. The
+  existing infrastructure runner belongs to spark-manage; add no scheduler.
+
 ## Verifier and Agent Update (2026-09-06)
 
 The completed assistant model/max verifier design review is in [docs/tmp/20260906-verifier-semantics-review.md](docs/tmp/20260906-verifier-semantics-review.md). Read it as evidence and a candidate design, then choose the implementation and validation autonomously.

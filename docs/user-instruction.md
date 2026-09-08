@@ -189,3 +189,7 @@ data and real compiler/KVM evidence. Commit and push owned instruction repairs,
 then keep the existing implementation chain progressing, using assistant itself if
 needed without disturbing genuine active work. Report audited roots, changed
 files and concrete delivery evidence honestly.”
+
+---
+
+让里面的 assistant 带着本地模型去快速推进, 确保迭代到符合 osdi 的程度. 然后我们的 research skills 也得作为 submdoule 安装到这两个 repo 里面
