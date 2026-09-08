@@ -73,6 +73,8 @@ int LLVMGetNumOperands(LLVMValueRef);
 unsigned LLVMGetNumArgOperands(LLVMValueRef);
 LLVMValueRef LLVMGetArgOperand(LLVMValueRef, unsigned);
 LLVMValueRef LLVMGetCalledValue(LLVMValueRef);
+unsigned LLVMLookupIntrinsicID(const char *, size_t);
+LLVMValueRef LLVMGetIntrinsicDeclaration(LLVMModuleRef, unsigned, LLVMTypeRef *, size_t);
 unsigned LLVMGetInstructionCallConv(LLVMValueRef);
 LLVMValueRef LLVMIsAFunction(LLVMValueRef);
 unsigned LLVMGetEnumAttributeKindForName(const char *, size_t);
@@ -4264,6 +4266,8 @@ bool analyze_exact_aligned_copy(LLVMValueRef caller, LLVMValueRef call,
   if (!LLVMIsAConstantInt(length) || !LLVMIsAConstantInt(is_volatile) ||
       LLVMGetTypeKind(LLVMTypeOf(destination)) != 12 ||
       LLVMGetTypeKind(LLVMTypeOf(source)) != 12 ||
+      LLVMGetPointerAddressSpace(LLVMTypeOf(destination)) ||
+      LLVMGetPointerAddressSpace(LLVMTypeOf(source)) ||
       LLVMGetTypeKind(LLVMTypeOf(length)) != 8 ||
       LLVMGetIntTypeWidth(LLVMTypeOf(length)) != 64 ||
       LLVMGetTypeKind(LLVMTypeOf(is_volatile)) != 8 ||
@@ -4337,32 +4341,26 @@ std::vector<ExactAlignedCopy> lower_exact_aligned_copies(
   for (size_t index = 1; index < relations.size(); ++index)
     if (relations[index - 1].call == relations[index].call)
       fail("eBPFOS exact aligned copy identity is ambiguous");
-  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
-  LLVMTypeRef i64_type = LLVMInt64TypeInContext(context);
-  LLVMTypeRef i8_type = LLVMInt8TypeInContext(context);
-  for (const ExactAlignedCopy &relation : relations) {
-    LLVMPositionBuilderBefore(builder, relation.call);
-    for (unsigned index = 0; index < relation.load_count; ++index) {
-      const uint64_t word_offset =
-          static_cast<uint64_t>(index) * exact_aligned_copy_word_width;
-      LLVMValueRef indices[] = {LLVMConstInt(i64_type, word_offset, 0)};
-      LLVMValueRef source_address = LLVMBuildGEP2(
-          builder, i8_type, relation.source, indices, 1,
-          "ebpfos.copy.source");
-      LLVMValueRef load = LLVMBuildLoad2(
-          builder, i64_type, source_address, "ebpfos.copy.word");
-      LLVMSetAlignment(load, exact_aligned_copy_word_width);
-      LLVMSetVolatile(load, 1);
-      LLVMValueRef destination_address = LLVMBuildGEP2(
-          builder, i8_type, relation.destination, indices, 1,
-          "ebpfos.copy.destination");
-      LLVMValueRef store = LLVMBuildStore(builder, load, destination_address);
-      LLVMSetAlignment(store, exact_aligned_copy_word_width);
-      LLVMSetVolatile(store, 1);
-    }
-    LLVMInstructionEraseFromParent(relation.call);
+  const char intrinsic_name[] = "llvm.memcpy";
+  const unsigned intrinsic_id = LLVMLookupIntrinsicID(
+      intrinsic_name, sizeof(intrinsic_name) - 1);
+  if (!intrinsic_id) fail("upstream LLVM memcpy intrinsic is unavailable");
+  for (ExactAlignedCopy &relation : relations) {
+    LLVMTypeRef types[] = {LLVMTypeOf(relation.destination),
+                          LLVMTypeOf(relation.source),
+                          LLVMTypeOf(LLVMGetArgOperand(relation.call, 2))};
+    LLVMValueRef intrinsic = LLVMGetIntrinsicDeclaration(module, intrinsic_id, types, 3);
+    if (!intrinsic || LLVMGlobalGetValueType(intrinsic) !=
+                          LLVMGlobalGetValueType(relation.callee))
+      fail("upstream LLVM memcpy signature differs from source copy");
+    // Keep the source operands, parameter attributes, metadata and volatility.
+    // Restoring the intrinsic retains the memory-copy relation for subsequent
+    // LLVM provenance analysis; it does not grant authority to copied pointers.
+    LLVMSetOperand(relation.call, LLVMGetNumOperands(relation.call) - 1, intrinsic);
+    // No load/store instructions are emitted by this pass. The upstream backend
+    // chooses their widths and scheduling; do not report source-length guesses.
+    relation.load_count = relation.store_count = 0;
   }
-  LLVMDisposeBuilder(builder);
   return relations;
 }
 
@@ -7424,7 +7422,7 @@ guard_arena_offset(context, builder, relation.null_compare,
         std::to_string(relation.destination_dereferenceable_bytes) + ":" +
         std::to_string(relation.source_alignment) + ":" +
         std::to_string(relation.source_dereferenceable_bytes) + ":" +
-        std::to_string(exact_aligned_copy_word_width) + ":" +
+        std::to_string(0) + ":" +
         std::to_string(relation.load_count) + ":" +
         std::to_string(relation.store_count);
     sidecar << "    {\n"
@@ -7440,17 +7438,17 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"destination_dereferenceable_bytes\": "
             << relation.destination_dereferenceable_bytes << ",\n"
             << "      \"emitted_load_alignment\": "
-            << exact_aligned_copy_word_width << ",\n"
-            << "      \"emitted_loads_volatile\": true,\n"
+            << 0 << ",\n"
+            << "      \"emitted_loads_volatile\": false,\n"
             << "      \"emitted_store_alignment\": "
-            << exact_aligned_copy_word_width << ",\n"
-            << "      \"emitted_stores_volatile\": true,\n"
+            << 0 << ",\n"
+            << "      \"emitted_stores_volatile\": false,\n"
             << "      \"fail_closed_on_ambiguity\": true,\n"
             << "      \"identity\": \"" << escape(identity) << "\",\n"
             << "      \"input_is_volatile\": false,\n"
             << "      \"load_count\": " << relation.load_count << ",\n"
             << "      \"load_width_bytes\": "
-            << exact_aligned_copy_word_width << ",\n"
+            << 0 << ",\n"
             << "      \"relation_kind\": "
                "\"bounded-exact-aligned-copy\",\n"
             << "      \"source_alignment\": "
@@ -7459,9 +7457,9 @@ guard_arena_offset(context, builder, relation.null_compare,
             << relation.source_dereferenceable_bytes << ",\n"
             << "      \"store_count\": " << relation.store_count << ",\n"
             << "      \"store_width_bytes\": "
-            << exact_aligned_copy_word_width << ",\n"
+            << 0 << ",\n"
             << "      \"transform\": "
-               "\"llvm-exact-aligned-copy-load-stores\",\n"
+               "\"llvm-exact-aligned-copy-intrinsic\",\n"
             << "      \"write_effect\": "
                "\"exact-aligned-object-copy\"\n"
             << "    }"

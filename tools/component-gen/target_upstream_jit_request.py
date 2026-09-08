@@ -4993,13 +4993,17 @@ def validate_exact_aligned_copies(records: Any) -> list[dict[str, Any]]:
         source_alignment = record["source_alignment"]
         destination_bytes = record["destination_dereferenceable_bytes"]
         source_bytes = record["source_dereferenceable_bytes"]
+        intrinsic = record["transform"] == "llvm-exact-aligned-copy-intrinsic"
+        width = 0 if intrinsic else 8
+        count = 0 if intrinsic else copy_length // 8
+        volatile = not intrinsic
         expected_identity = (
             "llvm-exact-aligned-copy:"
             f"{record['caller_function']}:"
             f"{record['call_instruction_ordinal']}->"
             f"{record['callee_function']}:"
             f"{copy_length}:{destination_alignment}:"
-            f"{destination_bytes}:{source_alignment}:{source_bytes}:8:"
+            f"{destination_bytes}:{source_alignment}:{source_bytes}:{width}:"
             f"{record['load_count']}:{record['store_count']}")
         if (not isinstance(record["caller_function"], str) or
                 not record["caller_function"] or
@@ -5031,19 +5035,20 @@ def validate_exact_aligned_copies(records: Any) -> list[dict[str, Any]]:
                 isinstance(record["load_count"], bool) or
                 not isinstance(record["store_count"], int) or
                 isinstance(record["store_count"], bool) or
-                record["load_width_bytes"] != 8 or
-                record["store_width_bytes"] != 8 or
-                record["emitted_load_alignment"] != 8 or
-                record["emitted_store_alignment"] != 8 or
-                record["load_count"] != copy_length // 8 or
-                record["store_count"] != copy_length // 8 or
+                record["load_width_bytes"] != width or
+                record["store_width_bytes"] != width or
+                record["emitted_load_alignment"] != width or
+                record["emitted_store_alignment"] != width or
+                record["load_count"] != count or
+                record["store_count"] != count or
                 record["input_is_volatile"] is not False or
-                record["emitted_loads_volatile"] is not True or
-                record["emitted_stores_volatile"] is not True or
+                record["emitted_loads_volatile"] is not volatile or
+                record["emitted_stores_volatile"] is not volatile or
                 record["identity"] != expected_identity or
                 record["relation_kind"] != "bounded-exact-aligned-copy" or
-                record["transform"] !=
-                "llvm-exact-aligned-copy-load-stores" or
+                record["transform"] not in (
+                    "llvm-exact-aligned-copy-load-stores",
+                    "llvm-exact-aligned-copy-intrinsic") or
                 record["write_effect"] != "exact-aligned-object-copy" or
                 record["fail_closed_on_ambiguity"] is not True):
             fail("exact aligned copy identity is invalid")

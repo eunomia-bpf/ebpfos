@@ -1,0 +1,2 @@
+define dso_local ptr @prepare_creds() local_unnamed_addr #0 !dbg !1617545 {
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(136) %3, ptr noundef align 8 dereferenceable(136) %7, i64 136, i1 false), !dbg !1617583

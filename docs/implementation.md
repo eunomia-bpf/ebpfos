@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (live LLVM per-CPU pointer stores execute in KVM)
+Last updated: 2026-09-08 (exact object-copy semantics preserved through LLVM)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -35,6 +35,24 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 `results/rollback-continuity-model-20260908/matrix.md`.
 
 ## Live baseline (2026-09-08)
+
+- Exact bounded copies now retain canonical `llvm.memcpy` semantics instead of
+  becoming volatile integer pairs. The existing call's operands, attributes,
+  metadata and false volatility flag survive. Sidecars distinguish intrinsic
+  preservation from legacy expansion and do not invent emitted instruction
+  counts. All 69 focused tests pass.
+- A production-transform fixture copied two live stack-held pointers and a
+  neighboring integer, then dereferenced both copied pointers successfully in
+  real four-vCPU KVM: 254 upstream JIT bytes, 73 verifier-processed instructions,
+  and the complete value/readback oracle passed. Evidence:
+  `results/llvm-pointer-copy-execution-20260908-v69/`.
+  Full v69 image/portals/request pass: 234 copy contracts, including the actual
+  136-byte `prepare_creds` call; 1,466 components, 146,398 instructions and
+  7,085 compiler-call records. The fixture invokes the exact-copy lowering
+  directly; earlier stack-local copy expansion remains separate open work.
+  This removes premature copy expansion; it does not prove allocation lifetime
+  or make ARRAY-stored task/credential pointers dereferenceable. BusyBox remains
+  incomplete; continue source allocation, publication and reclamation contracts.
 
 - The source transform now preserves typed per-CPU pointer stores as well as
   immediate-address and memory-operand reads. Full-module LLVM verification

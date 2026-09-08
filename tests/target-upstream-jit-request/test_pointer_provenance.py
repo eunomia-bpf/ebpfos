@@ -5340,25 +5340,25 @@ entry:
       self.assertEqual(exact_copy["destination_dereferenceable_bytes"], 32)
       self.assertEqual(exact_copy["source_alignment"], 8)
       self.assertEqual(exact_copy["source_dereferenceable_bytes"], 16)
-      self.assertEqual(exact_copy["load_width_bytes"], 8)
-      self.assertEqual(exact_copy["store_width_bytes"], 8)
-      self.assertEqual(exact_copy["load_count"], 2)
-      self.assertEqual(exact_copy["store_count"], 2)
-      self.assertEqual(exact_copy["emitted_load_alignment"], 8)
-      self.assertEqual(exact_copy["emitted_store_alignment"], 8)
+      self.assertEqual(exact_copy["load_width_bytes"], 0)
+      self.assertEqual(exact_copy["store_width_bytes"], 0)
+      self.assertEqual(exact_copy["load_count"], 0)
+      self.assertEqual(exact_copy["store_count"], 0)
+      self.assertEqual(exact_copy["emitted_load_alignment"], 0)
+      self.assertEqual(exact_copy["emitted_store_alignment"], 0)
       self.assertFalse(exact_copy["input_is_volatile"])
-      self.assertTrue(exact_copy["emitted_loads_volatile"])
-      self.assertTrue(exact_copy["emitted_stores_volatile"])
+      self.assertFalse(exact_copy["emitted_loads_volatile"])
+      self.assertFalse(exact_copy["emitted_stores_volatile"])
       self.assertTrue(exact_copy["fail_closed_on_ambiguity"])
       self.assertEqual(
           exact_copy["identity"],
           "llvm-exact-aligned-copy:exact_aligned_copy:1->"
-          "__ebpfos_component_llvm_memcpy_p0_p0_i64:16:16:32:8:16:8:2:2")
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64:16:16:32:8:16:0:0:0")
       self.assertEqual(
           exact_copy["relation_kind"], "bounded-exact-aligned-copy")
       self.assertEqual(
           exact_copy["transform"],
-          "llvm-exact-aligned-copy-load-stores")
+          "llvm-exact-aligned-copy-intrinsic")
       self.assertEqual(
           exact_copy["write_effect"], "exact-aligned-object-copy")
       exact_copy_ir = re.search(
@@ -5367,16 +5367,45 @@ entry:
       self.assertNotIn(
           "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64",
           exact_copy_ir.group(0))
-      self.assertEqual(exact_copy_ir.group(0).count("load volatile i64"), 2)
-      self.assertEqual(exact_copy_ir.group(0).count("store volatile i64"), 2)
-      self.assertEqual(
-          len(re.findall(
-              r"load volatile i64, ptr [^\n]+, align 8",
-              exact_copy_ir.group(0))), 2)
-      self.assertEqual(
-          len(re.findall(
-              r"store volatile i64 [^\n]+, ptr [^\n]+, align 8",
-              exact_copy_ir.group(0))), 2)
+      self.assertIn("call void @llvm.memcpy.p0.p0.i64(", exact_copy_ir.group(0))
+      self.assertIn("ptr align 16 dereferenceable(32) %destination",
+                    exact_copy_ir.group(0))
+      self.assertIn("ptr align 8 dereferenceable(16) %source",
+                    exact_copy_ir.group(0))
+      self.assertIn("i64 16, i1 false", exact_copy_ir.group(0))
+      self.assertNotIn("load volatile i64", exact_copy_ir.group(0))
+      self.assertNotIn("store volatile i64", exact_copy_ir.group(0))
+      legacy_copy = dict(exact_copy)
+      legacy_copy.update({
+          "transform": "llvm-exact-aligned-copy-load-stores",
+          "load_count": 2, "store_count": 2,
+          "load_width_bytes": 8, "store_width_bytes": 8,
+          "emitted_load_alignment": 8, "emitted_store_alignment": 8,
+          "emitted_loads_volatile": True, "emitted_stores_volatile": True,
+          "identity": exact_copy["identity"].removesuffix(":0:0:0") + ":8:2:2",
+      })
+      for validator, error in (
+          (request.validate_exact_aligned_copies, request.RequestError),
+          (successor_image.validate_exact_aligned_copies, successor_image.ImageError),
+      ):
+        self.assertEqual(validator([exact_copy]), [exact_copy])
+        self.assertEqual(validator([legacy_copy]), [legacy_copy])
+        for original, replacement in ((exact_copy, legacy_copy),
+                                      (legacy_copy, exact_copy)):
+          for field in (
+              "transform", "load_count", "store_count", "load_width_bytes",
+              "store_width_bytes", "emitted_load_alignment",
+              "emitted_store_alignment", "emitted_loads_volatile",
+              "emitted_stores_volatile", "identity",
+          ):
+            with self.subTest(validator=validator.__module__, field=field):
+              hybrid = dict(original)
+              hybrid[field] = replacement[field]
+              with self.assertRaises(error):
+                validator([hybrid])
+        unknown = dict(exact_copy, transform="unknown")
+        with self.assertRaises(error):
+          validator([unknown])
       for rejected_function in (
           "reject_dynamic_aligned_copy", "reject_oversized_aligned_copy",
           "reject_volatile_aligned_copy",

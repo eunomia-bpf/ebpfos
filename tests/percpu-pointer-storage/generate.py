@@ -24,11 +24,12 @@ write = next(p for p in providers if p.get('semantic_descriptor',{}).get('templa
 # Fixture aliases reuse authenticated operation descriptors, not a hand-emitted memory operation.
 read, write = dict(read,symbol='read_cpu'), dict(write,symbol='write_cpu')
 source = output/'input.ll'
-source.write_text(roots.annotate_accesses((Path(__file__).with_name('operation.ll')).read_text(),[read,write]))
+fixture = Path(sys.argv[2]) if len(sys.argv) == 3 else Path(__file__).with_name('operation.ll')
+source.write_text(roots.annotate_accesses(fixture.read_text(),[read,write]))
 flags = subprocess.check_output(['llvm-config','--cxxflags','--ldflags'],text=True).split()
 subprocess.run(['clang++','-std=c++17','-I'+str(ROOT/'tools/component-gen'),
     str(Path(__file__).with_name('transform.cpp')),*flags,'-l:libLLVM.so.18.1','-o',str(output/'transform')],check=True)
-result = subprocess.run([str(output/'transform'),str(source),str(output/'transformed.ll')],capture_output=True,text=True,check=True)
+result = subprocess.run([str(output/'transform'),str(source),str(output/'transformed.ll')]+(['copy'] if len(sys.argv)==3 else []),capture_output=True,text=True,check=True)
 record = json.loads(result.stdout)['percpu_pointer_roots']
 if len(record) != 1: raise SystemExit('expected one source storage root')
 (output/'storage.json').write_text(json.dumps(record,indent=2)+'\n')

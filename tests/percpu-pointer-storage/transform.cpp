@@ -7,6 +7,7 @@ int main(int argc, char **argv) {
   if (LLVMCreateMemoryBufferWithContentsOfFile(argv[1], &b, &error) ||
       LLVMParseIRInContext(c, b, &m, &error)) return 2;
   auto roots = lower_percpu_pointer_accesses(c, m);
+  if (argc == 4) lower_exact_aligned_copies(c, m);
   if (LLVMPrintModuleToFile(m, argv[2], &error)) return 3;
   std::cout << "{";
   emit_percpu_pointer_roots(std::cout, roots, 0x100000, 65536);

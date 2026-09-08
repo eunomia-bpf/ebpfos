@@ -381,3 +381,30 @@ The raw four-vCPU result in
 `results/llvm-percpu-pointer-execution-20260908-v68b/` verifies actual stores and
 loads, distinct live values and unchanged neighboring bytes. It does not
 execute BusyBox or establish permission to dereference the loaded pointers.
+
+## Preserve exact memory-copy operations
+
+For authenticated, nonvolatile AS0 copies of 8–512 bytes with sufficient
+alignment and dereferenceability, the LLVM pass restores the canonical
+`llvm.memcpy` intrinsic. It retargets the existing call, preserving operands,
+parameter attributes and metadata. This keeps the copy relation available to
+subsequent analysis instead of replacing it with volatile integer accesses.
+The upstream BPF backend selects the emitted memory instructions.
+
+The sidecar uses `llvm-exact-aligned-copy-intrinsic` and records zero
+pass-emitted loads/stores, widths and alignments. Validators also accept the
+previous expanded-copy format, but reject hybrids. Neither format grants
+identity, lifetime or authority to a pointer loaded from a copied object.
+
+The existing execution fixture accepts an optional copy source:
+`python3 tests/percpu-pointer-storage/generate.py OUTPUT_DIR tests/percpu-pointer-storage/copy-operation.ll`.
+It copies two live pointers through stack storage and dereferences the copied
+values under the upstream verifier/JIT. The real four-vCPU diagnostic and
+actual object disassembly are retained in
+`results/llvm-pointer-copy-execution-20260908-v69/`. This is not proof of
+map-stored pointer authority or successor application continuity.
+
+The copy fixture invokes the production exact-copy lowering function directly.
+The complete pass still expands stack-local copies earlier; the diagnostic
+therefore does not establish full-pipeline preservation of stack copies. The
+actual non-stack `prepare_creds` copy uses the restored intrinsic path.
