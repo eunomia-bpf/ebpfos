@@ -35,6 +35,7 @@ SELFHOST_DONOR_SEED_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-donor-seed
 SELFHOST_DONOR_INITRAMFS ?= $(ROOT)/.build/selfhost-donor/initramfs.cpio.gz
 SELFHOST_STAGE_RESULT ?= $(ROOT)/results/selfhost-successor-stage-$(shell date -u +%Y%m%dT%H%M%SZ)
 SELFHOST_SUCCESSOR_STACK_ARENA_BYTES ?= 32768
+SELFHOST_SUCCESSOR_BPF_CLANG ?= /usr/bin/clang
 SELFHOST_SUCCESSOR_BPF_FRAME_BYTES ?= 2048
 SELFHOST_SUCCESSOR_MAX_CALL_DEPTH ?= 16
 SELFHOST_SUCCESSOR_MAX_STEPS ?= 250000000
@@ -205,6 +206,7 @@ selfhost-successor-provenance-pass:
 
 selfhost-successor-load-image: selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass
 	@python3 tools/component-gen/target_successor_image.py \
+		--clang-bpf "$(SELFHOST_SUCCESSOR_BPF_CLANG)" \
 		--component-graph "$(SELFHOST_SUCCESSOR_COMPONENT_GRAPH)" \
 		--canonical-providers "$(SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS)" \
 		--koperation-closure "$(SELFHOST_SUCCESSOR_KOPERATION_CLOSURE)" \

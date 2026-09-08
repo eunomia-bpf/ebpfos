@@ -95,6 +95,17 @@ def fail(message: str) -> None:
     raise RequestError(message)
 
 
+def indirect_call_register(instruction: bytes) -> int:
+    """Decode LLVM's old immediate and newer destination-register callx forms."""
+    if len(instruction) != 8:
+        fail("canonical indirect component call is malformed")
+    opcode, registers, offset, immediate = struct.unpack("<BBhi", instruction)
+    if (opcode != 0x8d or offset or registers > 9 or
+            not 0 <= immediate <= 9 or (registers and immediate)):
+        fail("canonical indirect component call is malformed")
+    return registers or immediate
+
+
 def load_ndjson(path: pathlib.Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(
         encoding="utf-8").splitlines() if line]
@@ -8074,13 +8085,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             output_place = output_start + source_place - owner["arena_offset"]
             if program[output_place] != 0x8d:
                 continue
-            target_register = struct.unpack_from(
-                "<i", program, output_place + 4)[0]
-            if (program[output_place + 1] or
-                    struct.unpack_from("<h", program, output_place + 2)[0] or
-                    not 0 <= target_register <= 9):
-                fail("canonical indirect component call is malformed")
+            target_register = indirect_call_register(
+                program[output_place:output_place + 8])
             program[output_place] = BPF_CALL
+            program[output_place + 1] = 0
             struct.pack_into("<i", program, output_place + 4,
                              BPF_FUNC_KTIME_GET_NS)
             calls.append({

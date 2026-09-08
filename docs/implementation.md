@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (canonical per-CPU counter updates retained and executed)
+Last updated: 2026-09-08 (independent upstream BPF backend builds the full image)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -35,6 +35,23 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 `results/rollback-continuity-model-20260908/matrix.md`.
 
 ## Live baseline (2026-09-08)
+
+- The successor image builder now selects the BPF backend independently from
+  its source frontend and serializes LLVM 18 IR to bitcode for upstream LLVM
+  19 upgrading. Both executable identities are bound in the manifest, including
+  reused-object checks. The packager retains indirect-call target registers
+  across the LLVM 18/19 encodings. Full v66 image, portals and BusyBox request
+  generation passed; 65 focused tests passed. Evidence:
+  `results/successor-bpf-backend-20260908/`. This removes the compiler-version
+  blocker to source-typed upstream arena code generation; it does not establish
+  pointer-object ownership or lifetime.
+- Real four-vCPU v66 compiler admission still rejects the actual stored
+  current-task pointer: instruction 115193 loads a scalar, then 115194 attempts
+  its credential member at +1360; 471 instructions processed. Raw failure:
+  `results/upstream-jit-busybox-compiler-20260908-clang19-v66/`.
+  No artifact or BusyBox success. Continue the LLVM storage/identity/lifetime
+  contract and admitted arena representation; do not retag that scalar in Python
+  or substitute a snapshot initializer for live task state.
 
 - The current request now retains 264 plain per-CPU increments/decrements
   (237/27) as upstream BPF atomic updates. Exact void descriptor, duplicate

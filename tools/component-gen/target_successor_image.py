@@ -2316,6 +2316,27 @@ def compile_task_context(source: pathlib.Path, kernel_out: pathlib.Path,
     return output
 
 
+def compile_bpf_image(clang: pathlib.Path, source: pathlib.Path,
+                      output: pathlib.Path, stack_bytes: int,
+                      opt: pathlib.Path | None = None) -> None:
+    """Use upstream bitcode upgrading between source and backend LLVM versions."""
+    bitcode = output.with_suffix(".input.bc")
+    run([str(opt or source_component.tool("/usr/bin/opt")), str(source),
+         "-o", str(bitcode)], output.parent, "successor LLVM bitcode serialization")
+    run([str(clang), "-target", "bpf", "-O2", "-g", "-Xclang",
+         "-disable-llvm-passes", "-c", "-mllvm", f"-bpf-stack-size={stack_bytes}",
+         str(bitcode), "-o", str(output)], output.parent,
+        "successor resolved BPF code generation")
+
+
+def validate_reused_bpf_compiler(inputs: Mapping[str, Any], clang: pathlib.Path) -> None:
+    # Historical images used the frontend for BPF as well. Never relabel their
+    # output as produced by a newly selected backend merely because IR matches.
+    recorded = inputs.get("clang_bpf_sha256", inputs.get("clang_sha256"))
+    if recorded != source_component.sha256_file(clang):
+        fail("reused resolved BPF object was produced by a different compiler")
+
+
 def generate(args: argparse.Namespace) -> dict[str, Any]:
     graph_dir = pathlib.Path(args.component_graph).resolve()
     providers_dir = pathlib.Path(args.canonical_providers).resolve()
@@ -2329,6 +2350,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     llvm_link = source_component.tool(args.llvm_link)
     opt = source_component.tool(args.opt)
     clang = source_component.tool(args.clang)
+    clang_bpf = source_component.tool(getattr(args, "clang_bpf", None) or args.clang)
     ld_x86 = source_component.tool(args.ld_x86)
     bpftool = source_component.tool(args.bpftool)
     provenance_pass = (source_component.tool(
@@ -3491,6 +3513,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             reuse_manifest = target_source_closure.load_canonical(
                 reuse_manifest_path)
             reuse_inputs = reuse_manifest.get("inputs", {})
+            validate_reused_bpf_compiler(reuse_inputs, clang_bpf)
             reuse_artifacts = reuse_manifest.get("artifacts", {})
             reuse_ir = reuse_artifacts.get("successor.resolved.ll", {})
             reuse_bpf = reuse_artifacts.get("successor.resolved.bpf.o", {})
@@ -3519,11 +3542,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             reused_manifest_sha = source_component.sha256_file(
                 reuse_manifest_path)
         else:
-            run([str(clang), "-target", "bpf", "-O2", "-g", "-Xclang",
-                 "-disable-llvm-passes", "-c", "-mllvm",
-                 f"-bpf-stack-size={args.successor_stack_arena_bytes}",
-                 str(linked_ir), "-o", str(bpf)], stage,
-                "successor resolved BPF code generation")
+            compile_bpf_image(clang_bpf, linked_ir, bpf,
+                              args.successor_stack_arena_bytes, opt)
         parsed = elf_audit.parse_elf(bpf, allow_duplicate_section_names=True)
         undefined = sorted({value["name"] for value in parsed["symbols"]
                             if value["section_index"] == whole_image.SHN_UNDEF and
@@ -3790,6 +3810,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "llvm_link_sha256": source_component.sha256_file(llvm_link),
                 "opt_sha256": source_component.sha256_file(opt),
                 "clang_sha256": source_component.sha256_file(clang),
+                "clang_bpf_sha256": source_component.sha256_file(clang_bpf),
                 "bpftool_sha256": source_component.sha256_file(bpftool),
                 "llvm_pointer_provenance_pass_sha256": (
                     source_component.sha256_file(provenance_pass)
@@ -3893,6 +3914,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--llvm-link", default="/usr/bin/llvm-link-18")
     parser.add_argument("--opt", default="/usr/bin/opt-18")
     parser.add_argument("--clang", default="/usr/bin/clang")
+    parser.add_argument("--clang-bpf", help="BPF backend; defaults to --clang")
     parser.add_argument("--ld-x86", default="/usr/bin/ld")
     parser.add_argument("--bpftool", default=str(REPOSITORY_BPFTOOL))
     parser.add_argument("--llvm-pointer-provenance-pass")

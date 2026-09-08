@@ -29,6 +29,20 @@ requirements, and verifier resource budgets. The JSON schema also reserves the
 normal Rust-to-LLVM path, but this first admission policy intentionally proves
 only the real C V1/V2 providers; an unconfigured Rust provider fails closed.
 
+## Successor source and BPF compiler selection
+
+For `selfhost-successor-load-image`, `--clang` remains the compiler for the
+kernel-context source adapter. `--clang-bpf` independently selects the BPF
+backend and defaults to `--clang`. The Makefile exposes
+`SELFHOST_SUCCESSOR_BPF_CLANG`, defaulting to `/usr/bin/clang`.
+
+The source-side LLVM toolchain serializes resolved IR to bitcode before BPF
+code generation. This lets LLVM's own bitcode reader upgrade older constructs,
+including constant-expression comparisons on PHI edges that clang 19 no longer
+accepts in textual IR. It does not grant arena pointer authority or change the
+kernel BTF identity. Both compiler executable hashes are recorded in the image
+manifest; reused bytecode must retain its actual BPF compiler identity.
+
 ## Trust and admission boundary
 
 The candidate contract is not allowed to define its own security semantics.
