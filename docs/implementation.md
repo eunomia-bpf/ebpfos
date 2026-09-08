@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (source atomic reference operations executed in KVM)
+Last updated: 2026-09-08 (per-CPU initializer repair and actual CPU1 KVM admission)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,22 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Frozen per-CPU initializer replay (2026-09-08)
+
+The frozen CPU1/2/3 copies still referenced old init_task after CPU0 migration.
+Replay now updates9 certified clone fields; actual state checks show all4
+current_task slots point to the new init_task.123 tests pass and the complete
+CPU1 request generates successfully. Evidence:
+`results/frozen-percpu-initializer-rebind-20260908-v76/`.
+
+Latest real4-CPU KVM run:
+`results/upstream-jit-busybox-compiler-20260908-v76-cpu1/`. It selects CPU1 storage
+at arena offset0x87fb40, then rejects scalar current_task at108463 and the
+credential dereference at108464 (412 processed instructions). There is still no
+upstream artifact or successor BusyBox execution. Continue actual pointer
+allocation/publication/lifetime representation; this state repair is not
+admission success or proof of general per-CPU live migration.
 
 ## Live stable-object storage (2026-09-08)
 

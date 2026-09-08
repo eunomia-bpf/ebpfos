@@ -1,0 +1,5 @@
+cpu=0 current_task_before=0xffffffff906cf680 current_task_after=0xffffffff906d00c0 expected=0xffffffff906d00c0
+cpu=1 current_task_before=0xffffffff906cf680 current_task_after=0xffffffff906d00c0 expected=0xffffffff906d00c0
+cpu=2 current_task_before=0xffffffff906cf680 current_task_after=0xffffffff906d00c0 expected=0xffffffff906d00c0
+cpu=3 current_task_before=0xffffffff906cf680 current_task_after=0xffffffff906d00c0 expected=0xffffffff906d00c0
+FROZEN_PERCPU_REPLAY_PASS cpus=4 clone_fields=9 scope=certified-pointer-fields-only execution_ready=0

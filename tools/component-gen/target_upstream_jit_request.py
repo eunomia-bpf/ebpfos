@@ -11104,6 +11104,96 @@ def migrate_frozen_runtime_state(
     return bytes(image), count, records
 
 
+def rebind_frozen_percpu_initializers(source, image, records, instances,
+                                      symbols, layout, relocations, virtual_base):
+    """Replay certified template fields in frozen CPU copies.
+
+    Only LLVM/ELF relocation identity determines which fields are pointers and
+    whether a target belongs to the same per-CPU instance. Changed generated
+    fields remain untouched. No runtime scalar is discovered or retagged.
+    """
+    try:
+        template = target_successor_runtime.percpu_template_layout(layout)
+    except target_successor_runtime.RuntimeError as error:
+        fail(str(error))
+    start, size = template["virtual_offset"], template["bytes"]
+    by_relocation = {v["id"]: v for v in relocations}
+    by_symbol = {v["id"]: v for v in symbols}
+    if len(by_relocation) != len(relocations) or len(by_symbol) != len(symbols):
+        fail("per-CPU replay has ambiguous compiler identity")
+    cpus, intervals = set(), []
+    for instance in instances:
+        cpu, delta = instance.get("cpu"), instance.get("percpu_delta")
+        if (not isinstance(cpu, int) or isinstance(cpu, bool) or cpu < 0 or cpu in cpus or
+                not isinstance(delta, int) or isinstance(delta, bool) or not 0 <= delta <= 0x7fffffff or
+                instance.get("owner") != "successor-typed-percpu-arena" or
+                instance.get("native_fallback") != 0 or instance.get("donor_resource") is not False or
+                instance.get("template_virtual_address") != virtual_base + start or
+                instance.get("bytes") != size or instance.get("virtual_offset") != start + delta or
+                instance.get("virtual_address") != virtual_base + start + delta or
+                not 0 <= start + delta <= min(len(source), len(image)) - size):
+            fail("per-CPU replay instance differs from frozen template")
+        if delta and any(start + delta < section["virtual_offset"] + section["bytes"] and
+                         section["virtual_offset"] < start + delta + size for section in layout):
+            fail("per-CPU replay clone overlaps current canonical section")
+        if any((section["virtual_offset"] + delta) % section["alignment"]
+               for section in layout if section["load_section_id"] in template["section_ids"]):
+            fail("per-CPU replay clone lost section alignment")
+        if any(start + delta < end and begin < start + delta + size for begin, end in intervals):
+            fail("per-CPU replay instances overlap")
+        cpus.add(cpu); intervals.append((start + delta, start + delta + size))
+    if not instances or sum(v["percpu_delta"] == 0 for v in instances) != 1:
+        fail("per-CPU replay lacks one template instance")
+    result, output, patched = bytearray(image), [], set()
+    for record in records:
+        relocation = by_relocation.get(record["relocation_id"])
+        if relocation is None:
+            fail("per-CPU replay relocation identity is missing")
+        if relocation.get("target_section_id") not in template["section_ids"]:
+            continue
+        old_place, new_place = record["source_offset"], record["target_offset"]
+        if (old_place != new_place or not start <= new_place <= start + size - 8):
+            fail("per-CPU replay field layout changed")
+        if record["status"] != "rebound-unchanged-compiler-initializer":
+            continue
+        provider = by_symbol.get(relocation.get("provider_id"))
+        if provider is None:
+            fail("per-CPU replay target identity is missing")
+        internal = provider.get("section_id") in template["section_ids"]
+        old_value, new_value = record["previous_value"], record["value"]
+        if internal and old_value != new_value:
+            fail("per-CPU replay internal target layout changed")
+        if internal and not all(virtual_base + start <= value <= virtual_base + start + size
+                                for value in (old_value, new_value)):
+            fail("per-CPU replay internal target escapes template")
+        for instance in instances:
+            delta = instance["percpu_delta"]
+            if not delta:
+                continue  # The authenticated template migration already wrote CPU0.
+            place = new_place + delta
+            if any(i in patched for i in range(place, place + 8)):
+                fail("per-CPU replay fields overlap")
+            patched.update(range(place, place + 8))
+            expected = old_value + (delta if internal else 0)
+            replacement = new_value + (delta if internal else 0)
+            if not 0 <= expected < 1 << 64 or not 0 <= replacement < 1 << 64:
+                fail("per-CPU replay target exceeds ABS64")
+            entry = {"cpu": instance["cpu"], "source_instance_identity": instance["id"],
+                     "source_certificate_id": record["source_certificate_id"],
+                     "relocation_id": record["relocation_id"], "place": virtual_base + place,
+                     "owner_symbol": record["owner_symbol"], "owner_offset": record["owner_offset"],
+                     "internal_target": internal}
+            if struct.unpack_from("<Q", source, place)[0] != expected:
+                output.append({**entry, "status": "preserved-runtime-initialized-field"})
+                continue
+            if struct.unpack_from("<Q", result, place)[0] != expected:
+                fail("per-CPU replay destination was overwritten")
+            struct.pack_into("<Q", result, place, replacement)
+            output.append({**entry, "status": "rebound-unchanged-compiler-initializer",
+                           "previous_value": expected, "value": replacement})
+    return bytes(result), output
+
+
 def rebind_frozen_scheduler_fields(source, image, old_symbols, symbols, layout,
                                    instances, virtual_base, *, old_layout_identity, new_layout_identity):
     """Replay explicit generated pointer fields, never discover pointers in bytes.
@@ -11326,8 +11416,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             image_manifest["inputs"]["llvm_pointer_provenance_runtime_bytes"])
     except ValueError as error:
         fail(str(error))
-    percpu_instances = {value.get("cpu"): value
-                         for value in load_ndjson(percpu_instances_path)}
+    percpu_records = load_ndjson(percpu_instances_path)
+    percpu_instances = {value.get("cpu"): value for value in percpu_records}
+    if len(percpu_instances) != len(percpu_records):
+        fail("frozen per-CPU instance identity is duplicated")
     percpu = percpu_instances.get(args.cpu)
     if (not isinstance(percpu, Mapping) or
             not isinstance(percpu.get("percpu_delta"), int) or
@@ -11338,6 +11430,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     migrated_symbols = 0
     frozen_initializer_relocations = []
     generated_scheduler_relocations = []
+    percpu_initializer_relocations = []
     if runtime_source_image_sha != image_manifest_sha:
         state_path = authenticated_artifact(image_dir, image_manifest, "successor-state.bin")
         runtime_image, migrated_symbols, frozen_initializer_relocations = migrate_frozen_runtime_state(
@@ -11350,6 +11443,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             old_layout_identity=runtime_manifest.get("inputs", {}).get(
                 "process_layout_lineage", {}).get("vmlinux_sha256"),
             new_layout_identity=graph_manifest.get("inputs", {}).get("vmlinux_sha256"))
+        runtime_image, percpu_initializer_relocations = rebind_frozen_percpu_initializers(
+            runtime_source, runtime_image, frozen_initializer_relocations,
+            list(percpu_instances.values()), symbols, load_ndjson(runtime_layout_path),
+            load_ndjson(relocations_path), runtime_virtual_base)
     provenance_base = image_manifest.get("inputs", {}).get(
         "llvm_pointer_provenance_runtime_base")
     provenance_arena_bytes = image_manifest.get("inputs", {}).get(
@@ -11537,6 +11634,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "root": metadata,
             "runtime_state_migration": {
                 "generated_scheduler_relocations": generated_scheduler_relocations,
+                "percpu_initializer_relocations": percpu_initializer_relocations,
                 "required": runtime_source_image_sha != image_manifest_sha,
                 "stable_symbols_migrated": migrated_symbols,
                 "frozen_initializer_relocations": frozen_initializer_relocations,
