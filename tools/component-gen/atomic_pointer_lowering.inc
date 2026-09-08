@@ -108,9 +108,13 @@ unsigned lower_source_atomics(LLVMContextRef context, LLVMModuleRef module) {
         const char *value = LLVMGetStringAttributeValue(attr, &length);
         std::string mode(value, length);
         bool compare = mode == "cmpxchg64";
-        if (mode != "add64" && mode != "subzero64" && mode != "xadd32" && !compare)
+        if (mode != "add64" && mode != "subzero64" && mode != "xadd32" && mode != "add32" && mode != "sub32" &&
+            mode != "subzero32" && mode != "addnegative32" && !compare)
           fail("unknown source atomic contract");
-        unsigned bits = mode == "xadd32" ? 32 : 64;
+        unsigned bits = mode == "xadd32" || mode == "add32" || mode == "sub32" ||
+                        mode == "subzero32" || mode == "addnegative32" ? 32 : 64;
+        bool no_result = mode == "add64" || mode == "add32" || mode == "sub32";
+        bool subtract = mode == "subzero64" || mode == "subzero32" || mode == "sub32";
         unsigned arity = compare ? 5 : 3;
         unsigned first = compare ? 1 : 0;
         LLVMTypeRef ft = LLVMGlobalGetValueType(callee);
@@ -140,7 +144,7 @@ unsigned lower_source_atomics(LLVMContextRef context, LLVMModuleRef module) {
               LLVMOffsetOfElement(LLVMGetModuleDataLayout(module), aggregate, 1) != 8 ||
               LLVMABISizeOfType(LLVMGetModuleDataLayout(module), aggregate) != 16 ||
               atomic_source_alignment(module, function, output) < 8) continue;
-        } else if (mode == "add64" ? result_kind != 0 :
+        } else if (no_result ? result_kind != 0 :
                    result_kind != 8 || LLVMGetIntTypeWidth(result_type) != (mode == "xadd32" ? 32U : 8U)) continue;
         unsigned alignment = std::max(callsite_argument_alignment(call, first),
             atomic_source_alignment(module, function, pointer));
@@ -162,11 +166,13 @@ unsigned lower_source_atomics(LLVMContextRef context, LLVMModuleRef module) {
           LLVMValueRef old_store = LLVMBuildStore(builder, old, old_slot);
           LLVMSetAlignment(old_store, 8);
         } else {
-          atomic = LLVMBuildAtomicRMW(builder, mode == "subzero64" ? 2 : 1, pointer, operand, 7, 0);
+          atomic = LLVMBuildAtomicRMW(builder, subtract ? 2 : 1, pointer, operand, 7, 0);
           if (mode == "xadd32") replacement = atomic;
-          if (mode == "subzero64") {
-            LLVMValueRef result = LLVMBuildSub(builder, atomic, operand, "ebpfos.atomic.new");
-            LLVMValueRef zero = LLVMBuildICmp(builder, 32, result, LLVMConstInt(LLVMTypeOf(operand), 0, 0), "ebpfos.atomic.zero");
+          if (mode == "subzero64" || mode == "subzero32" || mode == "addnegative32") {
+            LLVMValueRef result = subtract ?
+                LLVMBuildSub(builder, atomic, operand, "ebpfos.atomic.new") :
+                LLVMBuildAdd(builder, atomic, operand, "ebpfos.atomic.new");
+            LLVMValueRef zero = LLVMBuildICmp(builder, mode == "addnegative32" ? 40 /* LLVMIntSLT */ : 32, result, LLVMConstInt(LLVMTypeOf(operand), 0, 0), "ebpfos.atomic.zero");
             replacement = LLVMBuildZExt(builder, zero, result_type, "ebpfos.atomic.flag");
           }
         }

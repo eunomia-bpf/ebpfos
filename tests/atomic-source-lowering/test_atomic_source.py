@@ -152,6 +152,46 @@ entry:
         self.assertEqual(self.lower(later)[0], 0)
         self.assertEqual(self.lower(source.replace('i64 112', 'i64 -112'))[0], 0)
 
+    def test_32bit_reference_flags_and_wrapping(self):
+        modes = ['add32', 'sub32', 'subzero32', 'addnegative32']
+        source = 'target datalayout = "e-p:64:64-i64:64"\n'
+        for mode in modes:
+            result = 'void' if mode in ['add32', 'sub32'] else 'i8'
+            call = '' if result == 'void' else '%flag = '
+            ret = 'ret void' if result == 'void' else 'ret i8 %flag'
+            source += f"""declare {result} @source_{mode}(ptr, i32, ptr)
+define {result} @{mode}(ptr align 4 %p, i32 %amount) {{
+  {call}call {result} @source_{mode}(ptr %p, i32 %amount, ptr %p)
+  {ret}
+}}
+"""
+        providers = [provider('source_' + mode, mode) for mode in modes]
+        count, ir = self.lower(source, providers)
+        self.assertEqual(count, 4)
+        self.assertNotIn(' nsw ', ir)
+        self.assertIn('icmp slt i32', ir)
+        lib = self.out / 'reference32.so'
+        subprocess.run(['clang', '-shared', '-fPIC', str(self.out / 'output.ll'), '-o', str(lib)], check=True, capture_output=True)
+        operations = ctypes.CDLL(str(lib))
+        for mode in modes:
+            operation = getattr(operations, mode)
+            operation.argtypes = [ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint32]
+            operation.restype = None if mode in ['add32', 'sub32'] else ctypes.c_uint8
+            for before, amount in [(0, 1), (1, 1), (0x7fffffff, 1), (0xffffffff, 1), (0, 0xffffffff), (0x80000000, 0x80000000)]:
+                with self.subTest(mode=mode, before=before, amount=amount):
+                    after = (before - amount if mode.startswith('sub') else before + amount) & 0xffffffff
+                    value = ctypes.c_uint32(before)
+                    flag = operation(ctypes.byref(value), amount)
+                    self.assertEqual(value.value, after)
+                    if mode == 'subzero32': self.assertEqual(flag, int(after == 0))
+                    if mode == 'addnegative32': self.assertEqual(flag, int(bool(after & 0x80000000)))
+        self.assertEqual(self.lower(source.replace('ptr align 4 %p', 'ptr %p'), providers)[0], 0)
+        wrong_flag = provider('source_addnegative32', 'addnegative32')
+        descriptor = wrong_flag['semantic_descriptor']
+        descriptor['constraints'] = descriptor['constraints'].replace('@ccs', '@cco')
+        descriptor['constraints_sha256'] = 'sha256:' + hashlib.sha256(descriptor['constraints'].encode()).hexdigest()
+        self.assertEqual(self.lower(source, providers[:-1] + [wrong_flag])[0], 3)
+
     def test_different_memory_operands_rejected(self):
         source = self.source.replace('call void @source_add(ptr %p, i64 1, ptr %p)', 'call void @source_add(ptr %p, i64 1, ptr null)')
         count, _ = self.lower(source)

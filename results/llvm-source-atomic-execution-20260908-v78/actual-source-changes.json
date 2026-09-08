@@ -1,0 +1,94 @@
+[
+  {
+    "function": "filemap_unaccount_folio",
+    "additional_atomics": 1
+  },
+  {
+    "function": "folio_remove_rmap_ptes",
+    "additional_atomics": 2
+  },
+  {
+    "function": "__filemap_add_folio",
+    "additional_atomics": 1
+  },
+  {
+    "function": "alloc_ucounts",
+    "additional_atomics": 2
+  },
+  {
+    "function": "copy_page_range",
+    "additional_atomics": 1
+  },
+  {
+    "function": "gup_fast_fallback",
+    "additional_atomics": 6
+  },
+  {
+    "function": "gup_fast_pud_leaf",
+    "additional_atomics": 2
+  },
+  {
+    "function": "try_grab_folio_fast",
+    "additional_atomics": 2
+  },
+  {
+    "function": "gup_put_folio",
+    "additional_atomics": 1
+  },
+  {
+    "function": "follow_page_pte",
+    "additional_atomics": 4
+  },
+  {
+    "function": "_perf_event_refresh",
+    "additional_atomics": 1
+  },
+  {
+    "function": "filemap_map_pages",
+    "additional_atomics": 2
+  },
+  {
+    "function": "_raw_read_trylock",
+    "additional_atomics": 1
+  },
+  {
+    "function": "unpin_user_page",
+    "additional_atomics": 1
+  },
+  {
+    "function": "try_grab_folio",
+    "additional_atomics": 4
+  },
+  {
+    "function": "unpin_folio",
+    "additional_atomics": 1
+  },
+  {
+    "function": "folio_add_pin",
+    "additional_atomics": 1
+  },
+  {
+    "function": "unpin_user_pages_dirty_lock",
+    "additional_atomics": 1
+  },
+  {
+    "function": "unpin_user_pages",
+    "additional_atomics": 1
+  },
+  {
+    "function": "unpin_user_page_range_dirty_lock",
+    "additional_atomics": 1
+  },
+  {
+    "function": "unpin_user_folio",
+    "additional_atomics": 1
+  },
+  {
+    "function": "unpin_folios",
+    "additional_atomics": 1
+  },
+  {
+    "function": "folio_add_pins",
+    "additional_atomics": 3
+  }
+]

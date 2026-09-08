@@ -5,6 +5,10 @@ import re
 ATTRIBUTE = 'ebpfos.source.atomic'
 PREFIX = r'.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock '
 CONTRACTS = {
+    'add32': ('addl $1, $0', '=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}', 'void(ptr,i32,ptr)', 32),
+    'sub32': ('subl $1, $0', '=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}', 'void(ptr,i32,ptr)', 32),
+    'subzero32': ('subl $2, $0', '=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}', 'i8(ptr,i32,ptr)', 32),
+    'addnegative32': ('addl $2, $0', '=*m,={@ccs},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}', 'i8(ptr,i32,ptr)', 32),
     'add64': ('addq $1, $0', '=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}', 'void(ptr,i64,ptr)', 64),
     'subzero64': ('subq $2, $0', '=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}', 'i8(ptr,i64,ptr)', 64),
     'xadd32': ('xaddl $0, $1', '=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}', 'i32(ptr,i32,ptr)', 32),

@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (source sibling alignment and real atomic execution)
+Last updated: 2026-09-08 (32-bit source reference atomics)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,23 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## 32-bit source reference semantics (2026-09-08)
+
+Exact source add/sub32, zero-result subtraction and sign-result addition now
+lower to canonical volatile seq_cst atomics. Sign tests bit31 of the wrapped
+result, independently of overflow. The real source gains41 atomic operations
+across23 functions, including alloc_ucounts and page-reference transitions;
+49 candidate calls remain unlowered when alignment is not established. No
+allocation identity or lifetime is inferred from these arithmetic facts.
+
+14 tests pass. Four actual KVM CPUs execute14 operations including signed
+overflow and wrap cases:125 verifier instructions,383 JIT bytes, correct flags
+and final values9/7. Raw evidence and actual affected functions:
+`results/llvm-source-atomic-execution-20260908-v78/`.
+The v78 complete source image is the retained continuation artifact. BusyBox
+remains incomplete; use source allocation/publication/lifetime facts to establish
+writable loaded-pointer authority, never an arbitrary scalar cast.
 
 ## Source atomic alignment repair (2026-09-08)
 
@@ -25,9 +42,11 @@ no new pointer identity, lifetime or write authority.
 source-generated fixture operations:67 verifier instructions,201 JIT bytes,
 correct flags and final values9/7. Evidence:
 `results/llvm-source-atomic-execution-20260908-v77/`.
-Continue the v77 source image through request packaging and actual upstream
-compiler KVM, then repair the remaining current_task/credential authority
-blocker. No BusyBox execution is claimed. The owned Qwen read-only review
+The v77 complete image/request and real four-CPU compiler KVM ran:1,466
+components,138,122 instructions,7,045 compiler calls. Admission rejects at108416
+with R1 invalid scalar memory access after410 processed instructions. Raw
+evidence: `results/upstream-jit-busybox-compiler-20260908-v77/`. Continue repairing
+the current_task/credential authority blocker. No BusyBox execution is claimed. The owned Qwen read-only review
 produced no events or findings for over ten minutes; assistant implemented directly.
 
 ## Frozen per-CPU initializer replay (2026-09-08)
