@@ -3041,33 +3041,67 @@ def bpf_mutable_retry_countdown(
     the original retry budget is restored.
     """
     if (len(body) & 7 or not isinstance(maximum_retries, int) or
-            isinstance(maximum_retries, bool) or maximum_retries <= 0 or
+            isinstance(maximum_retries, bool) or not 0 < maximum_retries <= 0x7fffffff or
             not 8 <= backedge < len(body) // 8):
         return None
-    tail = [struct.unpack_from("<BBhi", body, index * 8)
-            for index in range(backedge - 8, backedge + 1)]
-    branch = tail[8]
-    if (branch[0] != BPF_JNE_IMM or branch[2] >= 0 or branch[3] != 0):
-        return None
-    condition = branch[1] & 15
-    counter = tail[2][1] & 15
-    temporary = tail[0][1] & 15
-    loop_start = backedge + 1 + branch[2]
-    if (not 0 <= loop_start <= backedge - 8 or
-            not 6 <= counter <= 9 or
-            len({condition, counter, temporary}) != 3 or
-            tail != [
-                (BPF_MOV64_REG, temporary | counter << 4, 0, 0),
-                (BPF_ADD64_IMM, temporary, 0, -1),
-                (BPF_LSH64_IMM, counter, 0, 32),
-                (BPF_MOV64_REG, condition | counter << 4, 0, 0),
-                (BPF_RSH64_IMM, condition, 0, 32),
-                (BPF_JNE_IMM, condition, 1, 0),
-                (BPF_MOV64_IMM, temporary, 0, 0),
-                (BPF_MOV64_REG, counter | temporary << 4, 0, 0),
-                (BPF_JNE_IMM, condition, branch[2], 0),
-            ]):
-        return None
+    branch = struct.unpack_from("<BBhi", body, backedge * 8)
+    compact = branch[0] == 0x56  # JMP32 JNE immediate
+    if compact:
+        tail_start = backedge - 4
+        tail = [struct.unpack_from("<BBhi", body, index * 8)
+                for index in range(tail_start, backedge + 1)]
+        counter = branch[1] & 15
+        temporary = tail[0][1] & 15
+        loop_start = backedge + 1 + branch[2]
+        if (branch[2] >= 0 or not 0 <= loop_start < tail_start or
+                not 6 <= counter <= 9 or not 0 <= temporary <= 9 or
+                temporary == counter or tail != [
+                    (0xbc, temporary | counter << 4, 0, 0),
+                    (0x04, temporary, 0, -1),
+                    (0x56, counter, 1, 0),
+                    (0xb4, temporary, 0, 0),
+                    (0x56, counter, branch[2], 0)] or
+                struct.unpack_from("<BBhi", body, loop_start * 8) !=
+                    (0xbc, counter | temporary << 4, 0, 0) or
+                not instruction_dominates_in_body(body, loop_start, tail_start)):
+            return None
+        # Only the authenticated select branch may enter the middle of the latch.
+        for index in range(len(body) // 8):
+            op, _regs, offset, immediate = struct.unpack_from("<BBhi", body, index * 8)
+            displacement = immediate if op == 0x06 else offset
+            if (op & 7 in (5, 6) and op not in (BPF_CALL, 0x8d, BPF_EXIT) and
+                    tail_start < index + 1 + displacement <= backedge and index != backedge - 2):
+                return None
+        initialization_register = temporary
+        initialization_opcode = 0xb4
+    else:
+        tail_start = backedge - 8
+        tail = [struct.unpack_from("<BBhi", body, index * 8)
+                for index in range(backedge - 8, backedge + 1)]
+        branch = tail[8]
+        if (branch[0] != BPF_JNE_IMM or branch[2] >= 0 or branch[3] != 0):
+            return None
+        condition = branch[1] & 15
+        counter = tail[2][1] & 15
+        temporary = tail[0][1] & 15
+        loop_start = backedge + 1 + branch[2]
+        if (not 0 <= loop_start <= backedge - 8 or
+                not 6 <= counter <= 9 or
+                len({condition, counter, temporary}) != 3 or
+                tail != [
+                    (BPF_MOV64_REG, temporary | counter << 4, 0, 0),
+                    (BPF_ADD64_IMM, temporary, 0, -1),
+                    (BPF_LSH64_IMM, counter, 0, 32),
+                    (BPF_MOV64_REG, condition | counter << 4, 0, 0),
+                    (BPF_RSH64_IMM, condition, 0, 32),
+                    (BPF_JNE_IMM, condition, 1, 0),
+                    (BPF_MOV64_IMM, temporary, 0, 0),
+                    (BPF_MOV64_REG, counter | temporary << 4, 0, 0),
+                    (BPF_JNE_IMM, condition, branch[2], 0),
+                ]):
+            return None
+        initialization_register = counter
+        initialization_opcode = BPF_MOV64_IMM
 
     def writes_register(instruction: tuple[int, int, int, int],
                         register: int) -> bool:
@@ -3099,20 +3133,23 @@ def bpf_mutable_retry_countdown(
     initialization = None
     for index in range(loop_start - 1, -1, -1):
         current = struct.unpack_from("<BBhi", body, index * 8)
-        if not writes_register(current, counter):
+        if not writes_register(current, initialization_register):
             continue
-        if current == (BPF_MOV64_IMM, counter, 0, maximum_retries):
+        if current == (initialization_opcode, initialization_register, 0, maximum_retries):
             initialization = index
         break
     counter_mentioned = False
     index = initialization + 1 if initialization is not None else 0
-    while initialization is not None and index < backedge - 8:
+    while initialization is not None and index < tail_start:
         current = struct.unpack_from("<BBhi", body, index * 8)
-        if mentions_register(current, counter):
+        if mentions_register(current, counter) and not (compact and index == loop_start):
             counter_mentioned = True
             break
         index += 2 if current[0] == BPF_LDDW else 1
     if (initialization is None or counter_mentioned or
+            compact and not register_survives_in_body(
+                body, initialization, loop_start, initialization_register,
+                definition_at_first=True) or
             not instruction_dominates_in_body(
                 body, initialization, loop_start) or
             not instruction_dominates_in_body(
@@ -3127,12 +3164,12 @@ def bpf_quiescent_retry_chunk(
 
     This is deliberately an exact lowering recognizer, not a loop verifier.
     It accepts the two forms emitted by LLVM's BPF backend for an i32
-    loop-carried counter: a callee-saved register, or that same incoming value
-    spilled across calls in the BPF stack.  The upstream verifier remains the
+    loop-carried counter (ALU64/JMP64 or ALU32/JMP32): a callee-saved
+    register, or that same incoming value spilled across calls in the BPF stack.  The upstream verifier remains the
     authority that admits the retained program.
     """
     if (not body or len(body) & 7 or type(maximum_retries) is not int or
-            maximum_retries < 2):
+            not 2 <= maximum_retries <= 0xffffffff):
         return None
     count = len(body) // 8
     instructions = [struct.unpack_from("<BBhi", body, index * 8)
@@ -3166,7 +3203,8 @@ def bpf_quiescent_retry_chunk(
                 (BPF_RSH64_IMM, compare_register, 0, 32)):
             source_index = tail - 2
         source = instructions[source_index]
-        if (source[0] == BPF_MOV64_REG and
+        move = 0xbc if instructions[gate][0] & 7 == 6 else BPF_MOV64_REG
+        if (source[0] == move and
                 source[1] & 15 == compare_register and source[2:] == (0, 0)):
             return "register", source[1] >> 4, None, source_index
         if (source[0] in (BPF_LDX_W, BPF_LDX_DW) and
@@ -3183,6 +3221,10 @@ def bpf_quiescent_retry_chunk(
         """Recognize LLVM's exact i1 materialization of the retry budget."""
         if gate < 4 or gate + 5 >= count or instructions[gate][2] != 1:
             return None
+        alu_class = 4 if instructions[gate][0] & 7 == 6 else 7
+        jump_class = 6 if alu_class == 4 else 5
+        def alu(opcode: int) -> int:
+            return (opcode & ~7) | alu_class
         compare_register = instructions[gate][1] & 15
         one = instructions[gate - 1]
         boolean_register = one[1] & 15
@@ -3196,13 +3238,13 @@ def bpf_quiescent_retry_chunk(
                 not 0 <= boolean_register <= 9 or
                 not 0 <= condition_register <= 9 or
                 len({boolean_register, condition_register}) != 2 or
-                one != (BPF_MOV64_IMM, boolean_register, 0, 1) or
-                zero != (BPF_MOV64_IMM, boolean_register, 0, 0) or
-                invert != (BPF_XOR64_IMM, condition_register, 0, -1) or
-                merge != (BPF_OR64_REG,
+                one != (alu(BPF_MOV64_IMM), boolean_register, 0, 1) or
+                zero != (alu(BPF_MOV64_IMM), boolean_register, 0, 0) or
+                invert != (alu(BPF_XOR64_IMM), condition_register, 0, -1) or
+                merge != (alu(BPF_OR64_REG),
                           condition_register | boolean_register << 4, 0, 0) or
-                mask != (BPF_AND64_IMM, condition_register, 0, 1) or
-                branch[0] != BPF_JNE_IMM or
+                mask != (alu(BPF_AND64_IMM), condition_register, 0, 1) or
+                branch[0] != ((BPF_JNE_IMM & ~7) | jump_class) or
                 branch[1] != condition_register or branch[2] <= 0 or
                 branch[3] != 0):
             return None
@@ -3213,11 +3255,13 @@ def bpf_quiescent_retry_chunk(
     for gate, instruction in enumerate(instructions):
         opcode, _registers, exit_offset, immediate = instruction
         if not (
-                opcode == BPF_JGT_IMM and
+                opcode in (BPF_JGT_IMM, 0x26) and
                 immediate == maximum_retries - 2 or
-                opcode == BPF_JGE_IMM and
+                opcode in (BPF_JGE_IMM, 0x36) and
                 immediate == maximum_retries - 1):
             continue
+        add_opcode = 0x04 if opcode & 7 == 6 else BPF_ADD64_IMM
+        zero_opcode = 0xb4 if opcode & 7 == 6 else BPF_MOV64_IMM
         exit_target = gate + 1 + exit_offset
         if exit_offset <= 0 or not gate < exit_target <= count:
             continue
@@ -3254,7 +3298,7 @@ def bpf_quiescent_retry_chunk(
             increments = [
                 index for index in range(header, gate)
                 if instructions[index] ==
-                (BPF_ADD64_IMM, source_counter, 0, 1) and
+                (add_opcode, source_counter, 0, 1) and
                 instruction_dominates_in_body(
                     body, index, gate, entry=header) and
                 all(instruction_dominates_in_body(
@@ -3285,7 +3329,7 @@ def bpf_quiescent_retry_chunk(
                 increment_instruction = instructions[increment]
                 counter = increment_instruction[1] & 15
                 if (increment_instruction !=
-                        (BPF_ADD64_IMM, counter, 0, 1) or
+                        (add_opcode, counter, 0, 1) or
                         counter_kind == "register" and
                         counter != source_counter):
                     continue
@@ -3327,7 +3371,7 @@ def bpf_quiescent_retry_chunk(
         for index in range(header - 1, -1, -1):
             if not writes_register(index, counter):
                 continue
-            if instructions[index] == (BPF_MOV64_IMM, counter, 0, 0):
+            if instructions[index] == (zero_opcode, counter, 0, 0):
                 initialization = index
             break
         if (initialization is None or
@@ -9213,12 +9257,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         owner, body, backedge, counter, initialization, loop_start = matches[0]
         output_start = body_offsets[owner["id"]]
         initialization_place = output_start + initialization * 8
-        tail_place = output_start + (backedge - 8) * 8
+        tail_length = 5 if body[backedge * 8] == 0x56 else 9
+        tail_place = output_start + (backedge + 1 - tail_length) * 8
         original_initialization = bytes(
             program[initialization_place:initialization_place + 8])
-        original_tail = bytes(program[tail_place:tail_place + 9 * 8])
+        original_tail = bytes(program[tail_place:tail_place + tail_length * 8])
+        init_opcode, init_registers, init_offset, _budget = struct.unpack(
+            "<BBhi", original_initialization)
         specialized_initialization = struct.pack(
-            "<BBhi", BPF_MOV64_IMM, counter, 0, 0)
+            "<BBhi", init_opcode, init_registers, init_offset, 0)
         program[initialization_place:initialization_place + 8] = \
             specialized_initialization
         global_backedge = output_start // 8 + backedge

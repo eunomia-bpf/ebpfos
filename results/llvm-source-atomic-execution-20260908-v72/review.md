@@ -31,6 +31,16 @@ portals directory. LLVM marks a source atomic provider fully lowered only after
 its last use disappears. Image accounting removes exactly those two providers;
 all other missing providers still fail. Eleven atomic/closure tests pass.
 The closure-only repair emits exactly the same operation.bin as the KVM run.
-Request integration remains open for BPFv3 retry-latch shape support; no full
-request or BusyBox success is claimed here. Allocation identity, publication/reference protection,
+Full request integration now passes:1,466 components,138,175 canonical
+instructions and7,062 compiler calls. Exact ALU32/JMP32 retry forms retain their
+width, initialization register, bounds, unique control flow and captured source
+bytes. The compact mutable latch has5instructions; the legacy latch has9.
+99 request/provenance tests pass, including real v3 body mutation regressions.
+The request manifest includes857 rebased compiler initializer fields and2
+explicitly preserved runtime-initialized fields. These counts describe compiler
+integration, not execution speed, application continuity or donor retirement.
+
+Retained request: /tmp/opencode/v72b-request-complete. No full workload KVM gate
+was rerun while allocation lifetime/authority remains unproved. The new real KVM
+result in this batch is the197-byte atomic operation above. Allocation identity, publication/reference protection,
 reclamation and ARRAY/AS0 pointer reload authority remain open.

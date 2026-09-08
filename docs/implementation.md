@@ -21,6 +21,13 @@ four-vCPU KVM executed the source-generated fixture:66 verifier instructions,
 `results/llvm-source-atomic-execution-20260908-v72/`. BPF v3 enables fetch atomic
 results; compiler reuse now authenticates the selected ISA.
 
+The complete v72b image, portals and request now pass using the v71 source
+closures:1,466 components,138,175 instructions,7,062 compiler calls. LLVM's
+no-use result discharges exactly2 fully lowered atomic providers. The request
+binders support the exact BPFv3 retry forms;99 request/provenance tests and11
+atomic tests pass. Artifacts remain at `.build/selfhost-successor-load-image-compiler-kvm-v72b`,
+matching portals and `/tmp/opencode/v72b-request-complete`.
+
 This closes opaque source atomic transitions, not allocation lifetime or
 BusyBox admission. Continue allocation/publication/reclamation contracts and
 pointer representation. Frozen compiler initializer rebasing is now repaired with authenticated
