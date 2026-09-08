@@ -1,0 +1,86 @@
+{
+  "source": ".build/selfhost-successor-load-image-compiler-kvm-v79/successor.resolved.ll",
+  "source_sha256": "bb7b53a24b8eade79da53597a9cd3efb34df6e805713dbe6596c1b5e7957fe00",
+  "checks": [
+    {
+      "index": 1,
+      "source_bytes": 96,
+      "runtime_bytes": 96,
+      "stride": 96
+    },
+    {
+      "index": 2,
+      "source_bytes": 192,
+      "runtime_bytes": 192,
+      "stride": 192
+    },
+    {
+      "index": 3,
+      "source_bytes": 8,
+      "runtime_bytes": 8,
+      "stride": 16
+    },
+    {
+      "index": 4,
+      "source_bytes": 16,
+      "runtime_bytes": 16,
+      "stride": 16
+    },
+    {
+      "index": 5,
+      "source_bytes": 32,
+      "runtime_bytes": 32,
+      "stride": 32
+    },
+    {
+      "index": 6,
+      "source_bytes": 64,
+      "runtime_bytes": 64,
+      "stride": 64
+    },
+    {
+      "index": 7,
+      "source_bytes": 128,
+      "runtime_bytes": 128,
+      "stride": 128
+    },
+    {
+      "index": 8,
+      "source_bytes": 256,
+      "runtime_bytes": 256,
+      "stride": 256
+    },
+    {
+      "index": 9,
+      "source_bytes": 512,
+      "runtime_bytes": 512,
+      "stride": 512
+    },
+    {
+      "index": 10,
+      "source_bytes": 1024,
+      "runtime_bytes": 1024,
+      "stride": 1024
+    },
+    {
+      "index": 11,
+      "source_bytes": 2048,
+      "runtime_bytes": 2048,
+      "stride": 2048
+    },
+    {
+      "index": 12,
+      "source_bytes": 4096,
+      "runtime_bytes": 4096,
+      "stride": 4096
+    },
+    {
+      "index": 13,
+      "source_bytes": 8192,
+      "runtime_bytes": 8192,
+      "stride": 8192
+    }
+  ],
+  "all_equal": true,
+  "pointer_authority_proved": false
+}

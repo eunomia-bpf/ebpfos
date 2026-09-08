@@ -521,6 +521,41 @@ def linux_buddy_blocks(first_pfn: int, start_page: int,
     return blocks
 
 
+def compiled_kmalloc_sizes(ir_path: pathlib.Path) -> dict[int, int]:
+    """Read size classes from authenticated LLVM, never infer pointer identity."""
+    source = ir_path.read_text()
+    if not re.search(r"^%struct\.kmalloc_info_struct = type \{ \[1 x ptr\], i32 \}$",
+                     source, re.MULTILINE):
+        fail("compiled kmalloc_info layout is unsupported")
+    roots = re.findall(r"^@kmalloc_caches = [^\n]*?global \[1 x \[(\d+) x ptr\]\] ",
+                       source, re.MULTILINE)
+    tables = re.findall(r"^@kmalloc_info = [^\n]*?constant \[(\d+) x "
+                        r"%struct\.kmalloc_info_struct\] \[(.*)\], section ",
+                        source, re.MULTILINE)
+    if len(roots) != 1 or len(tables) != 1:
+        fail("compiled kmalloc size table or root is absent or ambiguous")
+    count = int(roots[0])
+    declared, body = tables[0]
+    entries = source_component.split_arguments(body)
+    if len(entries) != int(declared) or count < 2 or count > len(entries):
+        fail("compiled kmalloc size table extent differs from its root")
+    sizes = []
+    for entry in entries:
+        match = re.fullmatch(r"%struct\.kmalloc_info_struct \{ (.*) \}", entry.strip())
+        if not match:
+            fail("compiled kmalloc size entry is not a constant structure")
+        fields = source_component.split_arguments(match[1])
+        if len(fields) != 2 or not re.fullmatch(r"\[1 x ptr\] \[.*\]", fields[0].strip()):
+            fail("compiled kmalloc size entry layout differs")
+        size = re.fullmatch(r"i32 ([0-9]+)", fields[1].strip())
+        if not size or int(size[1]) > 0xffffffff:
+            fail("compiled kmalloc object size is not an unsigned constant")
+        sizes.append(int(size[1]))
+    if sizes[0] != 0 or any(size < 8 or size > 8192 for size in sizes[1:count]):
+        fail("compiled kmalloc size class is unsupported by this runtime")
+    return dict(enumerate(sizes[1:count], 1))
+
+
 def compiled_cache_specs(ir_path: pathlib.Path) -> list[dict[str, Any]]:
     """Extract constant Linux kmem-cache creation bindings from linked LLVM."""
     source = ir_path.read_text()
@@ -3475,10 +3510,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-executor-context",
         b"\0" * (args.cpu_count * executor_lanes * context_bytes), "rw",
         "successor-executor-state")
-    kmalloc_sizes = {
-        1: 96, 2: 192,
-        **{index: 1 << index for index in range(3, 14)},
-    }
+    kmalloc_sizes = compiled_kmalloc_sizes(artifact(
+        image_dir, image, "successor.resolved.ll"))
     cache_plans = []
     cache_state_bytes = 0
     arena_cursor = 0
@@ -3488,7 +3521,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "tinyconfig-successor-kmalloc-cache-spec-v1", index, size),
                 "name": f"kmalloc_caches[{index}]", "object_bytes": size,
                 "kmalloc_index": index,
-                "source": "compiled-tinyconfig-kmalloc-size-class"}
+                "source": "authenticated-linked-llvm-kmalloc-info"}
               for index, size in sorted(kmalloc_sizes.items()))]:
         capacity = cache_capacity(spec["object_bytes"])
         cache_offset = align_up(cache_state_bytes, 64)
@@ -3859,7 +3892,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     }
     mobility_disabled = runtime_symbol_by_name.get(
         "page_group_by_mobility_disabled")
-    if (kmalloc_caches is None or kmalloc_caches["bytes"] != 14 * 8 or
+    if (kmalloc_caches is None or
+            kmalloc_caches["bytes"] != (len(kmalloc_sizes) + 1) * 8 or
             slab_state is None or slab_state["bytes"] != 4 or
             vmemmap_base_symbol is None or vmemmap_base_symbol["bytes"] != 8):
         fail("compiled Linux allocator root state is absent")

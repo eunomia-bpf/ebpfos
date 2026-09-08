@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (source allocation forwarding)
+Last updated: 2026-09-08 (compiled cache size classes)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,20 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Compiled cache dimensions (2026-09-08)
+
+Runtime kmalloc pool sizing now reads the authenticated linked LLVM kmalloc_info
+constant table and root extent, replacing the independent Python size formula.
+Two tests with rejection subcases and the runtime regression script pass. All13
+actual v79 classes match retained runtime pool sizes/strides. Evidence:
+`results/source-kmalloc-sizes-20260908-v80/`.
+
+This repairs size provenance only; cache pointer identity and live authority
+remain unproved. Runtime dimensions are unchanged, so do not repeat the same v79
+admission failure. The resumed GLM session produced no completed tools; it was
+stopped before assistant took implementation ownership, with all logs retained.
+Continue source-backed cache publication/lifetime and verifier representation.
 
 ## Source allocation boundary (2026-09-08)
 
