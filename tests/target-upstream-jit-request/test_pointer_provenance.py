@@ -4269,7 +4269,9 @@ define ptr @multiple_uses(ptr %source, ptr %sink) {
 @pointer_base = internal global [4096 x i8] zeroinitializer
 declare i64 @strlen(ptr)
 declare i32 @bad_strlen_i32(ptr)
-declare ptr @__kmalloc_node_track_caller_noprof(i64, i32, i32, i64)
+declare ptr @source_size_allocator(i64, i32, i32, i64) allocsize(0)
+declare noalias ptr @index_one_allocator(i32, i64) allocsize(1)
+declare noalias ptr @product_allocator(i64, i64) allocsize(0, 1)
 declare ptr @uncontracted_allocator(i64, i32, i32, i64)
 declare void @__ebpfos_component_llvm_memcpy_p0_p0_i64(ptr, ptr, i64, i1)
 declare void @bad_component_memcpy(ptr, ptr, i32, i1)
@@ -4462,8 +4464,10 @@ empty.exit:
           function_name: str, *, parameters: str = "ptr %source",
           length_sequence: str = "%len = call i64 @strlen(ptr %source)",
           after_length: str = "", allocator: str =
-          "__kmalloc_node_track_caller_noprof",
+          "source_size_allocator",
           allocation_noalias: str = "noalias ",
+          allocation_arguments: str = "i64 %size, i32 0, i32 -1, i64 0",
+          allocation_attributes: str = "",
           copy_instruction: str =
           "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64("
           "ptr %dst, ptr %source, i64 %len, i1 false)",
@@ -4476,7 +4480,7 @@ entry:
   %size = add i64 %len, 1
   {after_length}
   %dst = call {allocation_noalias}ptr @{allocator}(
-      i64 %size, i32 0, i32 -1, i64 0)
+      {allocation_arguments}) {allocation_attributes}
   %is_null = icmp eq ptr %dst, null
   br i1 %is_null, label %failure, label %success
 
@@ -4498,6 +4502,17 @@ done:
 
       bounded_definitions = [
           bounded_function("exact_bounded_scalar_offset"),
+          bounded_function("exact_index_one", allocator="index_one_allocator",
+                           allocation_noalias="", allocation_arguments="i32 0, i64 %size"),
+          bounded_function("exact_call_attribute", allocator="uncontracted_allocator",
+                           allocation_attributes="allocsize(0)"),
+          bounded_function("reject_signature_mismatch",
+                           allocation_arguments="i64 %size, i64 0, i32 -1, i64 0"),
+          bounded_function("reject_product", allocator="product_allocator",
+                           allocation_arguments="i64 %size, i64 1"),
+          bounded_function("reject_conflicting_contract", allocator="index_one_allocator",
+                           allocation_arguments="i32 0, i64 %size",
+                           allocation_attributes="allocsize(0)"),
           bounded_function(
               "reject_bounded_source_mismatch",
               parameters="ptr %source, ptr %other",
@@ -5006,8 +5021,10 @@ entry:
       self.assertEqual(len(no_terminal_payload["terminal_sink_loops"]), 1)
       self.assertEqual(
           len(no_terminal_payload["read_consistency_retry_loops"]), 1)
-      self.assertEqual(len(payload["bounded_scalar_address_offsets"]), 1)
-      scalar_offset = payload["bounded_scalar_address_offsets"][0]
+      relations = {item["caller_function"]: item for item in payload["bounded_scalar_address_offsets"]}
+      self.assertEqual(set(relations), {"exact_bounded_scalar_offset", "exact_index_one", "exact_call_attribute"})
+      self.assertEqual(relations["exact_index_one"]["allocation_size_argument_index"], 1)
+      scalar_offset = relations["exact_bounded_scalar_offset"]
       self.assertEqual(scalar_offset["caller_function"],
                        "exact_bounded_scalar_offset")
       self.assertEqual(scalar_offset["length_function"], "strlen")
@@ -5016,10 +5033,10 @@ entry:
           "pinned-linux-strlen-valid-nul-object-byte-distance-v1")
       self.assertEqual(
           scalar_offset["allocation_function"],
-          "__kmalloc_node_track_caller_noprof")
+          "source_size_allocator")
       self.assertEqual(
           scalar_offset["allocation_contract"],
-          "pinned-linux-alloc-size-1-nonnull-span-v1")
+          "llvm-allocsize-noalias-return-v1")
       self.assertEqual(scalar_offset["allocation_size_argument_index"], 0)
       self.assertTrue(scalar_offset["allocation_result_noalias"])
       self.assertEqual(scalar_offset["allocation_result_use_count"], 4)
@@ -5076,7 +5093,7 @@ entry:
           scalar_offset["identity"],
           "llvm-bounded-scalar-address-offset:"
           "exact_bounded_scalar_offset:1->strlen:2:3->"
-          "__kmalloc_node_track_caller_noprof[0]:4:5:6->"
+          "source_size_allocator[0]:4:5:6->"
           "__ebpfos_component_llvm_memcpy_p0_p0_i64:7:8:11:12:33554432")
       self.assertTrue(scalar_offset["fail_closed_on_ambiguity"])
       exact_scalar_ir = re.search(

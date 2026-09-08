@@ -296,6 +296,7 @@ selfhost-successor-stage-kvm: selfhost-successor-stage-image
 
 selfhost-successor-closure-check:
 	@python3 tests/target-source-closure/test_target_source_closure.py
+	@python3 tests/target-source-closure/test_allocation_attributes.py
 	@python3 tests/target-source-closure/test_target_component_providers.py
 	@python3 tests/target-source-closure/test_target_koperation_providers.py
 	@python3 tests/target-source-closure/test_target_successor_portals.py

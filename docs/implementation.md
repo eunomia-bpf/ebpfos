@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (exact object-copy semantics preserved through LLVM)
+Last updated: 2026-09-08 (source allocator attributes preserved through ABI lowering)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -8,6 +8,20 @@ ledgers and markers are not business progress. Keep the `ebpfos-linux` delta
 minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
+
+## Source allocation contract repair (2026-09-08)
+
+The source closure now retains `allocsize` on unchanged ABIs and removes invalid
+indexes only from rewritten pointer-frame edges. LLVM consumes source
+`allocsize`/`noalias` directly instead of an allocator-name allowlist; product
+sizes, conflicting attributes and argument type mismatches fail closed.
+Validation and retained actual-source identities are in
+`results/llvm-allocation-contracts-20260908-v71/` (69 provenance tests, eight
+source-closure tests, source-to-BPF backend PASS). This repairs lost size
+contracts, not allocator lifetime or writable authority. Cache merging prevents
+inferring these from cache names; `execution_ready=0` and the current-task /
+credential admission blocker remains. Continue the actual source closure and
+carry allocation identity, stores, copies and reclamation through LLVM.
 
 ## Research continuation (2026-09-08)
 

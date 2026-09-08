@@ -1015,14 +1015,8 @@ struct BoundedScalarAddressOffset {
 };
 
 struct SizedAllocatorContract {
-  const char *function_name;
-  unsigned size_argument_index;
-  const char *identity;
-};
-
-static constexpr SizedAllocatorContract sized_allocator_contracts[] = {
-    {"__kmalloc_node_track_caller_noprof", 0,
-     "pinned-linux-alloc-size-1-nonnull-span-v1"},
+  unsigned size_argument_index = 0;
+  const char *identity = "llvm-allocsize-noalias-return-v1";
 };
 
 static constexpr char canonical_strlen_contract[] =
@@ -4349,50 +4343,45 @@ std::vector<ExactAlignedCopy> lower_exact_aligned_copies(
   return relations;
 }
 
-const SizedAllocatorContract *sized_allocator_contract(
-    LLVMValueRef callee, LLVMValueRef call) {
-  const SizedAllocatorContract *contract = nullptr;
-  for (const SizedAllocatorContract &candidate : sized_allocator_contracts)
-    if (name(callee) == candidate.function_name) {
-      if (contract)
-        fail("eBPFOS sized allocator contract identity is ambiguous");
-      contract = &candidate;
-    }
-  if (!contract)
-    return nullptr;
+bool sized_allocator_contract(LLVMValueRef callee, LLVMValueRef call,
+                              SizedAllocatorContract &contract) {
+  if (!callee || !LLVMIsAFunction(callee) || !LLVMIsACallInst(call) ||
+      LLVMGetCalledValue(call) != callee) return false;
   LLVMTypeRef function_type = LLVMGlobalGetValueType(callee);
-  const unsigned parameter_count = function_type &&
-          LLVMGetTypeKind(function_type) == 9
-      ? LLVMCountParamTypes(function_type)
-      : 0;
   if (!function_type || LLVMGetTypeKind(function_type) != 9 ||
       LLVMIsFunctionVarArg(function_type) ||
       LLVMGetTypeKind(LLVMGetReturnType(function_type)) != 12 ||
-      parameter_count != 4 ||
-      contract->size_argument_index >= parameter_count ||
+      LLVMGetPointerAddressSpace(LLVMGetReturnType(function_type)) ||
       LLVMGetFunctionCallConv(callee) != 0 ||
       LLVMGetInstructionCallConv(call) != 0 ||
-      LLVMGetTypeKind(LLVMTypeOf(call)) != 12 ||
-      LLVMCountParams(callee) != parameter_count ||
-      LLVMGetNumArgOperands(call) != parameter_count)
-    return nullptr;
-  std::vector<LLVMTypeRef> parameters(parameter_count);
+      LLVMTypeOf(call) != LLVMGetReturnType(function_type)) return false;
+  const unsigned count = LLVMCountParamTypes(function_type);
+  if (!count || LLVMGetNumArgOperands(call) != count) return false;
+  const unsigned noalias = LLVMGetEnumAttributeKindForName("noalias", 7);
+  const unsigned allocsize = LLVMGetEnumAttributeKindForName("allocsize", 9);
+  if (!noalias || !allocsize ||
+      (!LLVMGetCallSiteEnumAttribute(call, 0, noalias) &&
+       !LLVMGetEnumAttributeAtIndex(callee, 0, noalias))) return false;
+  LLVMAttributeRef function_attribute = LLVMGetEnumAttributeAtIndex(callee, ~0U, allocsize);
+  LLVMAttributeRef call_attribute = LLVMGetCallSiteEnumAttribute(call, ~0U, allocsize);
+  if (!function_attribute && !call_attribute) return false;
+  const uint64_t encoded = LLVMGetEnumAttributeValue(
+      function_attribute ? function_attribute : call_attribute);
+  if (call_attribute && LLVMGetEnumAttributeValue(call_attribute) != encoded) return false;
+  // LLVM encodes element-size index in the high word and optional element-count
+  // index in the low word. Product-size contracts need separate overflow proof.
+  const unsigned index = encoded >> 32;
+  if (static_cast<uint32_t>(encoded) != UINT32_MAX || index >= count) return false;
+  std::vector<LLVMTypeRef> parameters(count);
   LLVMGetParamTypes(function_type, parameters.data());
-  static constexpr char noalias_name[] = "noalias";
-  const unsigned noalias_kind = LLVMGetEnumAttributeKindForName(
-      noalias_name, sizeof(noalias_name) - 1);
-  if (!noalias_kind ||
-      !LLVMGetCallSiteEnumAttribute(call, 0, noalias_kind) ||
-      LLVMGetTypeKind(parameters[0]) != 8 ||
-      LLVMGetIntTypeWidth(parameters[0]) != 64 ||
-      LLVMGetTypeKind(parameters[1]) != 8 ||
-      LLVMGetIntTypeWidth(parameters[1]) != 32 ||
-      LLVMGetTypeKind(parameters[2]) != 8 ||
-      LLVMGetIntTypeWidth(parameters[2]) != 32 ||
-      LLVMGetTypeKind(parameters[3]) != 8 ||
-      LLVMGetIntTypeWidth(parameters[3]) != 64)
-    return nullptr;
-  return contract;
+  for (unsigned argument = 0; argument < count; ++argument)
+    if (LLVMTypeOf(LLVMGetArgOperand(call, argument)) != parameters[argument])
+      return false;
+  if (LLVMGetTypeKind(parameters[index]) != 8 ||
+      LLVMGetIntTypeWidth(parameters[index]) != 64 ||
+      LLVMTypeOf(LLVMGetArgOperand(call, index)) != parameters[index]) return false;
+  contract.size_argument_index = index;
+  return true;
 }
 
 bool unique_block_predecessor(LLVMValueRef function,
@@ -4480,11 +4469,10 @@ bool analyze_bounded_scalar_address_offset(
   LLVMValueRef allocation_callee = LLVMGetCalledValue(allocation_call);
   if (!allocation_callee || !LLVMIsAFunction(allocation_callee))
     return false;
-  const SizedAllocatorContract *contract =
-      sized_allocator_contract(allocation_callee, allocation_call);
-  if (!contract ||
+  SizedAllocatorContract contract;
+  if (!sized_allocator_contract(allocation_callee, allocation_call, contract) ||
       LLVMGetArgOperand(allocation_call,
-                        contract->size_argument_index) != length_increment ||
+                        contract.size_argument_index) != length_increment ||
       !exact_value_users(length_increment, {allocation_call}))
     return false;
 
@@ -4640,8 +4628,8 @@ bool analyze_bounded_scalar_address_offset(
   relation.terminator_gep = terminator_gep;
   relation.terminator_store = terminator_store;
   relation.length_contract = canonical_strlen_contract;
-  relation.allocation_contract = contract->identity;
-  relation.allocation_size_argument_index = contract->size_argument_index;
+  relation.allocation_contract = contract.identity;
+  relation.allocation_size_argument_index = contract.size_argument_index;
   relation.length_call_instruction_ordinal = length_ordinal;
   relation.length_increment_instruction_ordinal = increment_ordinal;
   relation.allocation_call_instruction_ordinal = allocation_ordinal;

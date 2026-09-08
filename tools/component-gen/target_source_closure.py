@@ -1675,14 +1675,57 @@ def strip_debug_intrinsics(text: str) -> str:
     ) + "\n"
 
 
-def strip_invalid_abi_optimizer_attributes(text: str) -> str:
-    """Remove optimizer-only parameter indexes invalidated by typed frames."""
-    output = []
+def strip_invalid_abi_optimizer_attributes(
+        text: str, rewritten_symbols: set[str]) -> str:
+    """Keep allocation contracts except at edges rewritten to a pointer frame.
+
+    Attribute groups can be shared by direct allocators and rewritten functions.
+    Clone a group for a frame edge instead of destroying the original contract
+    throughout the module. Unsupported syntax stays intact for LLVM to reject.
+    """
+    allocation_re = re.compile(r"\s+allocsize\([0-9]+(?:,\s*[0-9]+)?\)")
+    group_re = re.compile(r"^attributes #([0-9]+) = (.*)$")
+    groups = {match.group(1): match.group(2)
+              for line in text.splitlines()
+              if (match := group_re.match(line))}
+    next_group = max((int(number) for number in groups), default=-1) + 1
+    clones: dict[str, str] = {}
+    output: list[str] = []
     for line in text.splitlines():
-        if line.startswith("attributes #"):
-            line = re.sub(
-                r"\s+allocsize\([0-9]+(?:,\s*[0-9]+)?\)", "", line)
+        # Every packed component ABI has exactly one pointer argument.  No
+        # allocsize index can describe its size: the source integers now live
+        # inside the frame.  Direct integer-argument allocators are unchanged.
+        edge = re.search(r'(?:^define\s|^declare\s|\bcall\s).*?'
+                         r'[@%](?P<symbol>[-\w.$]+|"[^"\n]+")\(', line)
+        if edge and edge.group("symbol") in rewritten_symbols:
+            start = edge.end()
+            cursor, depth = start, 1
+            while cursor < len(line) and depth:
+                if line[cursor] == "(":
+                    depth += 1
+                elif line[cursor] == ")":
+                    depth -= 1
+                cursor += 1
+            arguments = source_component.split_arguments(line[start:cursor - 1])
+            if not depth and len(arguments) == 1 and re.match(
+                    r"^ptr(?:\s|$)", arguments[0].strip()):
+                tail = allocation_re.sub("", line[cursor:])
+                def frame_group(match: re.Match[str]) -> str:
+                    nonlocal next_group
+                    number = match.group(1)
+                    original = groups.get(number, "")
+                    stripped = allocation_re.sub("", original)
+                    if stripped == original:
+                        return match.group(0)
+                    if number not in clones:
+                        clones[number] = str(next_group)
+                        next_group += 1
+                    return "#" + clones[number]
+                tail = re.sub(r"#([0-9]+)\b", frame_group, tail)
+                line = line[:cursor] + tail
         output.append(line)
+    for original, clone in clones.items():
+        output.append(f"attributes #{clone} = {allocation_re.sub('', groups[original])}")
     return "\n".join(output) + "\n"
 
 
@@ -1897,7 +1940,9 @@ def portable_ir(text: str, module: str) \
     hoisted = hoist_generated_allocas(externalized)
     debug_stripped = strip_debug_intrinsics(hoisted)
     attributes_normalized = strip_invalid_abi_optimizer_attributes(
-        debug_stripped)
+        debug_stripped, {binding["symbol"] for binding in
+                         [*frame_bindings, *indirect_bindings,
+                          *aggregate_bindings, *variadic_bindings]})
     return (source_component_graph.normalize_portable_ir(
                 attributes_normalized, module),
             obligations, component_imports, frame_bindings, variadic_bindings,

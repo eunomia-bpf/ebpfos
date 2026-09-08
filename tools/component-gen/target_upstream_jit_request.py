@@ -4892,17 +4892,24 @@ def validate_bounded_scalar_address_offsets(
                 record["length_function"] != "strlen" or
                 record["length_contract"] !=
                 "pinned-linux-strlen-valid-nul-object-byte-distance-v1" or
-                record["allocation_function"] !=
-                "__kmalloc_node_track_caller_noprof" or
-                record["allocation_contract"] !=
-                "pinned-linux-alloc-size-1-nonnull-span-v1" or
+                not isinstance(record["allocation_function"], str) or
+                not record["allocation_function"] or
+                not isinstance(record["allocation_size_argument_index"], int) or
+                isinstance(record["allocation_size_argument_index"], bool) or
+                not 0 <= record["allocation_size_argument_index"] < 0xffffffff or
+                not (record["allocation_contract"] ==
+                     "llvm-allocsize-noalias-return-v1" or
+                     (record["allocation_contract"] ==
+                      "pinned-linux-alloc-size-1-nonnull-span-v1" and
+                      record["allocation_function"] ==
+                      "__kmalloc_node_track_caller_noprof" and
+                      record["allocation_size_argument_index"] == 0)) or
                 record["copy_function"] !=
                 "__ebpfos_component_llvm_memcpy_p0_p0_i64" or
                 any(not isinstance(value, int) or isinstance(value, bool) or
                     value <= 0 for value in ordinals) or
                 ordinals != sorted(ordinals) or
                 len(set(ordinals)) != len(ordinals) or
-                record["allocation_size_argument_index"] != 0 or
                 record["allocation_result_noalias"] is not True or
                 record["allocation_result_use_count"] != 4 or
                 record["allocation_result_use_closure"] !=
