@@ -25,11 +25,21 @@ for mode, (operation, constraints, signature, bits) in atomic.CONTRACTS.items():
     alias = {'add64':'source_add', 'subzero64':'source_subzero', 'xadd32':'source_xadd', 'cmpxchg64':'source_cmpxchg'}.get(mode, 'source_' + mode)
     selected.append(dict(candidates[0], symbol=alias))
 source = output / 'input.ll'
-# Exercise inferred sibling-field alignment, without a parameter alignment claim.
+# Exercise dominating sibling-field alignment across a live branch and join,
+# without a parameter alignment claim. Both branch outcomes execute in KVM.
 operation = Path(__file__).with_name('operation.ll').read_text()
 operation = operation.replace('ptr align 8 %p', 'ptr %p').replace(
     'entry:', 'entry:\n  %sibling = getelementptr i8, ptr %p, i64 8\n'
-    '  %aligned = load volatile i64, ptr %sibling, align 8')
+    '  %aligned = load volatile i64, ptr %sibling, align 8\n'
+    '  %selector_slot = getelementptr i8, ptr %p, i64 16\n'
+    '  %selector = load volatile i64, ptr %selector_slot, align 1\n'
+    '  %marker = getelementptr i8, ptr %p, i64 24\n'
+    '  %choose = icmp eq i64 %selector, 0\n'
+    '  br i1 %choose, label %left, label %right\n'
+    'left:\n  store volatile i64 17, ptr %marker, align 1\n'
+    '  br label %joined\n'
+    'right:\n  store volatile i64 23, ptr %marker, align 1\n'
+    '  br label %joined\njoined:')
 for mode in ('add32', 'sub32', 'subzero32', 'addnegative32'):
     result_type = 'void' if mode in ('add32', 'sub32') else 'i8'
     operation = operation.replace('declare void @source_add(', f'declare {result_type} @source_{mode}(ptr, i32, ptr)\ndeclare void @source_add(')
@@ -54,6 +64,9 @@ operation = operation.replace('  ret i64 %return', """  %z32 = icmp eq i8 %zero3
   %all = and i1 %all32, %ok
   %final = zext i1 %all to i64
   ret i64 %final""")
+# BPF requires the fixed stack allocation in the function entry block.
+allocation = '  %result = alloca { i8, i64 }, align 8\n'
+operation = operation.replace(allocation, '').replace('entry:\n', 'entry:\n' + allocation)
 source.write_text(atomic.annotate_accesses(operation, selected))
 flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags'], text=True).split()
 subprocess.run(['clang++', '-std=c++17', '-I' + str(ROOT / 'tools/component-gen'),

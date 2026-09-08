@@ -43,12 +43,21 @@ int main(int argc, char **argv)
 	memset(&attr,0,sizeof(attr)); attr.info.bpf_fd = program;
 	attr.info.info_len = sizeof(info); attr.info.info = (unsigned long)&info;
 	if (bpf(BPF_OBJ_GET_INFO_BY_FD,&attr) || !info.jited_prog_len) return 1;
-	memset(&attr,0,sizeof(attr)); attr.test.prog_fd = program;
-	if (bpf(BPF_PROG_TEST_RUN,&attr) || attr.test.retval != 1) return 1;
-	memset(&attr,0,sizeof(attr)); attr.map_fd = map;
-	attr.key = (unsigned long)&key; attr.value = (unsigned long)values;
-	if (bpf(BPF_MAP_LOOKUP_ELEM,&attr) || values[0] != 9 || values[1] != 7) return 1;
-	for (unsigned int i=0; i<512; i++) if (i > 1 && values[i]) return 1;
+	for (unsigned int choice=0; choice<2; choice++) {
+		memset(values,0,sizeof(values));
+		values[0] = 7; values[1] = 4; values[2] = choice;
+		memset(&attr,0,sizeof(attr)); attr.map_fd = map;
+		attr.key = (unsigned long)&key; attr.value = (unsigned long)values;
+		if (bpf(BPF_MAP_UPDATE_ELEM,&attr)) return 1;
+		memset(&attr,0,sizeof(attr)); attr.test.prog_fd = program;
+		if (bpf(BPF_PROG_TEST_RUN,&attr) || attr.test.retval != 1) return 1;
+		memset(&attr,0,sizeof(attr)); attr.map_fd = map;
+		attr.key = (unsigned long)&key; attr.value = (unsigned long)values;
+		if (bpf(BPF_MAP_LOOKUP_ELEM,&attr) || values[0] != 9 || values[1] != 7 ||
+		    values[2] != choice || values[3] != (choice ? 23 : 17)) return 1;
+		for (unsigned int i=4; i<512; i++) if (values[i]) return 1;
+		printf("branch=%u marker=%lu retval=1 atomic64=9 atomic32=7\n",choice,values[3]);
+	}
 	printf("upstream_jited_bytes=%u atomic64=9 atomic32=7 conditions=correct\n", info.jited_prog_len);
 	puts("LLVM_SOURCE_ATOMIC_EXECUTION_PASS");
 	return 0;

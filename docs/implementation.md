@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (frozen function initializer relocation)
+Last updated: 2026-09-08 (atomic alignment across source control flow)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,22 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Atomic alignment across source control flow (2026-09-08)
+
+Atomic lowering now retains dominating alignment evidence across CFG joins and
+loops. It rejects unreachable, one-arm-only, after-call and overflowing-offset
+evidence. Replaying the retained v79 LLVM adds153 atomic operations across113
+functions; the old pass adds0 on the same input. This includes source mutex and
+credential reference updates, without granting new object or write authority.
+
+15 production-pass tests pass. Real four-vCPU KVM executes both live branch
+outcomes with14 source atomic operations per run:169 verifier instructions,
+550 JIT bytes, return1, markers17/23 and final words9/7. Raw evidence:
+`results/llvm-source-atomic-dominance-20260908-v82/`.
+Continue rebuilding the source image with the v82 provenance pass, then the
+retained BusyBox chain. This diagnostic is not BusyBox execution; cache pointer
+publication/lifetime remains unproved.
 
 ## Frozen function initializer relocation (2026-09-08)
 

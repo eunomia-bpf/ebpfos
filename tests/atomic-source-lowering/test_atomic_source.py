@@ -152,6 +152,49 @@ entry:
         self.assertEqual(self.lower(later)[0], 0)
         self.assertEqual(self.lower(source.replace('i64 112', 'i64 -112'))[0], 0)
 
+    def test_alignment_dominates_across_diamond_and_loop(self):
+        prefix = ('target datalayout = "e-p:64:64-i64:64"\n'
+                  'declare void @source_add(ptr, i64, ptr)\n'
+                  'define void @update(ptr %p, i1 %condition) {\n')
+        access = '  %field = getelementptr i8, ptr %p, i64 8\n  store i32 0, ptr %field, align 8\n'
+        diamond = ('entry:\n' + access + '  br i1 %condition, label %left, label %right\n'
+                   'left:\n  br label %merge\nright:\n  br label %merge\nmerge:\n'
+                   '  call void @source_add(ptr %p, i64 1, ptr %p)\n  ret void\n}\n')
+        count, ir = self.lower(prefix + diamond)
+        self.assertEqual(count, 1)
+        self.assertIn('atomicrmw volatile add', ir)
+        # Exercise both real control-flow paths and preserve the original access.
+        lib = self.out / 'diamond.so'
+        subprocess.run(['clang', '-shared', '-fPIC', str(self.out / 'output.ll'), '-o', str(lib)], check=True, capture_output=True)
+        update = ctypes.CDLL(str(lib)).update
+        update.argtypes = [ctypes.POINTER(ctypes.c_uint64), ctypes.c_bool]
+        update.restype = None
+        for condition in (False, True):
+            values = (ctypes.c_uint64 * 2)(7, 9)
+            update(values, condition)
+            self.assertEqual(list(values), [8, 0])
+        loop = ('entry:\n' + access + '  br label %loop\nloop:\n'
+                '  call void @source_add(ptr %p, i64 1, ptr %p)\n'
+                '  br i1 %condition, label %loop, label %done\ndone:\n  ret void\n}\n')
+        self.assertEqual(self.lower(prefix + loop)[0], 1)
+        # A dead predecessor cannot supply evidence, or erase valid dominance.
+        dead = 'dead:\n  %other = load volatile i64, ptr %p, align 8\n  br label %merge\n'
+        self.assertEqual(self.lower(prefix + diamond.replace('merge:\n', dead + 'merge:\n'))[0], 1)
+        self.assertEqual(self.lower(prefix + diamond.replace(access, '').replace('merge:\n', dead + 'merge:\n'))[0], 0)
+        # A store only on one arm, or only after the first loop iteration, does not dominate.
+        partial = diamond.replace(access, '').replace('left:\n', 'left:\n' + access)
+        self.assertEqual(self.lower(prefix + partial)[0], 0)
+        wrapped = diamond.replace('  %field = getelementptr i8, ptr %p, i64 8',
+            '  %far = getelementptr i8, ptr %p, i64 9223372036854775807\n'
+            '  %farther = getelementptr i8, ptr %far, i64 9223372036854775807\n'
+            '  %field = getelementptr i8, ptr %farther, i64 10')
+        self.assertEqual(self.lower(prefix + wrapped)[0], 0)
+        latch = loop.replace(access, '').replace('  br i1 %condition, label %loop', access + '  br i1 %condition, label %loop')
+        self.assertEqual(self.lower(prefix + latch)[0], 0)
+        unreachable = ('entry:\n  ret void\ndead:\n' + access +
+                       '  call void @source_add(ptr %p, i64 1, ptr %p)\n  ret void\n}\n')
+        self.assertEqual(self.lower(prefix + unreachable)[0], 0)
+
     def test_32bit_reference_flags_and_wrapping(self):
         modes = ['add32', 'sub32', 'subzero32', 'addnegative32']
         source = 'target datalayout = "e-p:64:64-i64:64"\n'

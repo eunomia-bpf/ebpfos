@@ -47,15 +47,46 @@ bool atomic_constant_base(LLVMModuleRef module, LLVMValueRef &pointer,
   return true;
 }
 
-// Follow only unique predecessor chains: every inspected access dominates call.
+// An access proves alignment only if every entry-to-call path executes it.
+// Test CFG reachability with its block removed, caching matching blocks. This
+// handles joins and backedges without taking evidence from unreachable blocks.
 unsigned atomic_dominating_alignment(LLVMModuleRef module, LLVMValueRef function, LLVMValueRef call,
                                      LLVMValueRef pointer) {
+  const LLVMBasicBlockRef entry = LLVMGetFirstBasicBlock(function);
+  const LLVMBasicBlockRef call_block = LLVMGetInstructionParent(call);
+  std::unordered_set<LLVMBasicBlockRef> reachable;
+  std::vector<LLVMBasicBlockRef> pending{entry};
+  for (size_t i = 0; i < pending.size(); ++i) {
+    LLVMBasicBlockRef block = pending[i];
+    if (!block || !reachable.insert(block).second) continue;
+    LLVMValueRef term = LLVMGetBasicBlockTerminator(block);
+    for (unsigned j = 0; term && j < LLVMGetNumSuccessors(term); ++j)
+      pending.push_back(LLVMGetSuccessor(term, j));
+  }
+  if (!reachable.count(call_block)) return 0;
+  std::vector<std::pair<LLVMBasicBlockRef, bool>> dominates;
+  auto block_dominates = [&](LLVMBasicBlockRef excluded) {
+    const auto cached = std::find_if(dominates.begin(), dominates.end(),
+        [excluded](const std::pair<LLVMBasicBlockRef, bool> &item) { return item.first == excluded; });
+    if (cached != dominates.end()) return cached->second;
+    std::unordered_set<LLVMBasicBlockRef> seen;
+    std::vector<LLVMBasicBlockRef> queue{entry};
+    bool result = true;
+    for (size_t i = 0; i < queue.size(); ++i) {
+      LLVMBasicBlockRef block = queue[i];
+      if (!block || block == excluded || !seen.insert(block).second) continue;
+      if (block == call_block) { result = false; break; }
+      LLVMValueRef term = LLVMGetBasicBlockTerminator(block);
+      for (unsigned j = 0; term && j < LLVMGetNumSuccessors(term); ++j)
+        queue.push_back(LLVMGetSuccessor(term, j));
+    }
+    dominates.push_back({excluded, result});
+    return result;
+  };
   unsigned alignment = 0;
-  LLVMBasicBlockRef block = LLVMGetInstructionParent(call);
-  LLVMValueRef stop = call;
-  std::unordered_set<LLVMBasicBlockRef> seen;
-  while (block && seen.insert(block).second) {
-    for (LLVMValueRef inst = LLVMGetFirstInstruction(block); inst && inst != stop;
+  for (LLVMBasicBlockRef block = entry; block; block = LLVMGetNextBasicBlock(block)) {
+    if (!reachable.count(block)) continue;
+    for (LLVMValueRef inst = LLVMGetFirstInstruction(block); inst && inst != call;
          inst = LLVMGetNextInstruction(inst)) {
       LLVMValueRef address = LLVMIsALoadInst(inst) ? LLVMGetOperand(inst, 0) :
                              LLVMIsAStoreInst(inst) ? LLVMGetOperand(inst, 1) : nullptr;
@@ -71,20 +102,9 @@ unsigned atomic_dominating_alignment(LLVMModuleRef module, LLVMValueRef function
             source_offset - target_offset : target_offset - source_offset;
         while (observed && difference % observed) observed >>= 1;
       }
-      alignment = std::max(alignment, observed);
+      if (observed > alignment && (block == call_block || block_dominates(block)))
+        alignment = observed;
     }
-    LLVMBasicBlockRef predecessor = nullptr;
-    for (LLVMBasicBlockRef candidate = LLVMGetFirstBasicBlock(function); candidate;
-         candidate = LLVMGetNextBasicBlock(candidate)) {
-      LLVMValueRef term = LLVMGetBasicBlockTerminator(candidate);
-      for (unsigned i = 0; term && i < LLVMGetNumSuccessors(term); ++i)
-        if (LLVMGetSuccessor(term, i) == block) {
-          if (predecessor && predecessor != candidate) return alignment;
-          predecessor = candidate;
-        }
-    }
-    block = predecessor;
-    stop = nullptr;
   }
   return alignment;
 }
