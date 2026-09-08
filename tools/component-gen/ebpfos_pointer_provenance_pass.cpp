@@ -6532,6 +6532,7 @@ void emit_runtime_object_roots(std::ostream &out, LLVMModuleRef module,
 
 #include "percpu_pointer_lowering.inc"
 #include "atomic_pointer_lowering.inc"
+#include "allocator_forwarding.inc"
 #include "source_pointer_storage.inc"
 
 } // namespace
@@ -6907,6 +6908,7 @@ guard_arena_offset(context, builder, relation.null_compare,
   const std::vector<ScalarPointerOffset> scalar_pointer_offsets =
       discover_scalar_pointer_offsets(module);
 
+  inline_source_allocator_forwarders(context, module);
   if (LLVMPrintModuleToFile(module, transformed_output.c_str(), &message)) {
     const std::string detail =
         message ? message : "cannot write transformed LLVM IR";

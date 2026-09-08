@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (32-bit source reference atomics)
+Last updated: 2026-09-08 (source allocation forwarding)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,21 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Source allocation boundary (2026-09-08)
+
+The LLVM pass now exposes single-block noalias allocation forwarders with exact
+pointer returns, preserving live field loads and honoring noinline. Actual
+prepare_creds and alloc_fs_context now call slab_alloc_node directly; LLVM
+carries existing noalias facts to the inner call. No cache-name sizing,
+allocation lifetime or writable-pointer authority is inferred.
+
+Two execution/negative tests and46 provenance regressions pass. The complete
+v79 source image compiles successfully; before/after actual source extracts and
+test evidence are in `results/source-allocation-forwarding-20260908-v79/`.
+Continue the matching v79 portal/request/real compiler run. BusyBox remains
+incomplete: source allocation/publication/lifetime must still establish the
+loaded current_task/credential pointer authority.
 
 ## 32-bit source reference semantics (2026-09-08)
 
