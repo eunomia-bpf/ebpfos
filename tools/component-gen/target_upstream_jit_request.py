@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import runtime_object_roots
+import percpu_read_lowering
 
 import argparse
 import hashlib
@@ -8573,6 +8574,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                      f"symbol={relocation.get('symbol')} "
                      f"provider={relocation.get('provider_id')} "
                      f"provenance={relocation.get('provenance')}")
+    percpu_memory_reads = percpu_read_lowering.lower(
+        program, calls, addresses, all_symbols, provider_semantics,
+        cpu, percpu_delta, runtime_image_bytes)
+    lowered_percpu_instructions = {v["instruction"] for v in percpu_memory_reads}
+    for owner in selected:
+        for relocation in owner_relocations[owner["id"]]:
+            place = relocation["target_arena_offset"]
+            output_instruction = (body_offsets[owner["id"]] + place -
+                                  owner["arena_offset"]) // 8
+            if output_instruction in lowered_percpu_instructions:
+                pointer_result_portal_places.discard(place)
+
     def nearest_register_write_in_body(
             body: bytes, start: int, minimum: int,
             register: int) -> tuple[int, tuple[int, int, int, int]] | None:
@@ -10799,6 +10812,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "frozen_runtime_pointer_relocations": frozen_pointers,
         "frozen_runtime_pointer_loads": frozen_pointer_loads,
         "percpu_koperation_specializations": percpu_specializations,
+        "canonical_percpu_memory_reads": percpu_memory_reads,
         "immutable_sentinel_loop_specializations":
             sentinel_loop_specializations,
         "verifier_mutable_retry_specializations":

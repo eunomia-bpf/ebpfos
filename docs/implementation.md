@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (source task-context destinations preserved)
+Last updated: 2026-09-08 (canonical per-CPU memory reads retained)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -10,6 +10,26 @@ post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
+
+- Eligible directly rooted per-CPU GS reads now emit actual BPF loads for the
+  authenticated operation descriptor and selected CPU storage address. The
+  result is not replaced by the whole-arena base or frozen memory. Source
+  symbol bounds, descriptor bytes and straight-line argument binding are
+  retained; ambiguous inputs keep their existing unresolved path. The v61
+  request contains 195 such reads. Focused suite: 55/55.
+  Evidence: `results/canonical-percpu-reads-20260908/`.
+- Real four-vCPU incremental compiler v61 **failed** after 472 processed
+  instructions. The current-task read is now an actual 64-bit load at trace
+  115198; its scalar result fails the following offset-1360 field read at
+  115199. This removes fabricated pointer authority; it does not establish a
+  task-object lifetime contract. No JIT artifact or BusyBox success. Raw output:
+  `results/upstream-jit-busybox-compiler-20260908-canonical-percpu-reads-v61/`.
+  The existing v60 source image, pinned compiler kernel and v32 layout were
+  reused. Next: carry task-object identity/lifetime through the actual stored
+  pointer and credential member access, with verifier-visible storage semantics;
+  do not restore the whole-arena pointer placeholder. Other projection families,
+  runtime object publication and the authoritative workload gate remain open.
+
 
 - The task-context adapter now compiles against the pinned Linux Kbuild headers,
   then joins the common portable LLVM/provenance pipeline. Its inlined stores
