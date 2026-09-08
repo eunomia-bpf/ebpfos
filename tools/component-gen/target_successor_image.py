@@ -1677,6 +1677,10 @@ def load_relocations(parsed: Mapping[str, Any],
                     "provenance": "llvm-mutable-arena-root-provenance",
                     "runtime_virtual_base": root["runtime_virtual_base"],
                     "runtime_arena_bytes": root["runtime_arena_bytes"],
+                    **({key: root[key] for key in (
+                        "runtime_segment", "minimum_bytes", "object_lifetime",
+                        "arena_root_symbol", "mutability")}
+                       if "runtime_segment" in root else {}),
                     "application": "successor-runtime-map-value-relocation",
                     "donor_resource": False, "native_fallback": 0,
                 })
@@ -2568,7 +2572,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "typed_gep_use_count", "use_effect",
                 "verifier_object_span",
             }
-            if (set(provenance_payload) != {
+            if ((set(provenance_payload) - {"runtime_object_roots"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
                     "bounded_scalar_address_offsets",
@@ -3440,6 +3444,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 provenance_roots[record["arena_root_symbol"]] = record
             for record in arena_member_pointers:
                 provenance_roots[record["arena_root_symbol"]] = record
+            for record in provenance_payload.get("runtime_object_roots", []):
+                symbol = record["arena_root_symbol"]
+                if symbol in provenance_roots:
+                    fail("LLVM runtime object root identity is duplicated")
+                provenance_roots[symbol] = record
         inlined_ir = linked_ir.with_suffix(".inlined.ll")
         run(
             [str(opt), "--passes=always-inline,verify", "-S", str(linked_ir),

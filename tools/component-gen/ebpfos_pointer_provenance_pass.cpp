@@ -49,6 +49,12 @@ unsigned long long LLVMABISizeOfType(LLVMTargetDataRef, LLVMTypeRef);
 unsigned LLVMABIAlignmentOfType(LLVMTargetDataRef, LLVMTypeRef);
 unsigned long long LLVMOffsetOfElement(LLVMTargetDataRef, LLVMTypeRef,
                                       unsigned);
+LLVMValueRef LLVMGetFirstGlobal(LLVMModuleRef);
+LLVMValueRef LLVMGetNextGlobal(LLVMValueRef);
+LLVMValueRef LLVMGetInitializer(LLVMValueRef);
+const char *LLVMGetSection(LLVMValueRef);
+int LLVMIsGlobalConstant(LLVMValueRef);
+char *LLVMPrintTypeToString(LLVMTypeRef);
 LLVMValueRef LLVMGetFirstFunction(LLVMModuleRef);
 LLVMValueRef LLVMGetNextFunction(LLVMValueRef);
 LLVMValueRef LLVMGetNamedFunction(LLVMModuleRef, const char *);
@@ -6508,6 +6514,46 @@ uint64_t branch_instruction_count(LLVMValueRef function) {
   return count;
 }
 
+// These declarations name stable runtime allocations, not scalar-to-pointer
+// conversions. The loader must bind each declaration to one owned segment.
+void emit_runtime_object_roots(std::ostream &out, LLVMModuleRef module,
+                               uint64_t runtime_base, uint64_t runtime_bytes) {
+  const std::string prefix = ".ebpfos.runtime-object.";
+  out << "  \"runtime_object_roots\": [";
+  bool first = true;
+  for (LLVMValueRef global = LLVMGetFirstGlobal(module); global;
+       global = LLVMGetNextGlobal(global)) {
+    const char *raw = LLVMGetSection(global);
+    const std::string section = raw ? raw : "";
+    if (section.compare(0, prefix.size(), prefix) != 0)
+      continue;
+    const std::string segment = section.substr(prefix.size());
+    char *type_text = LLVMPrintTypeToString(LLVMGlobalGetValueType(global));
+    const std::string type = type_text ? type_text : "";
+    LLVMDisposeMessage(type_text);
+    if (LLVMGetInitializer(global) || LLVMIsGlobalConstant(global) ||
+        !std::regex_match(segment, std::regex("[A-Za-z0-9_.:-]+")) ||
+        !std::regex_match(type, std::regex("\\[[0-9]+ x i8\\]")))
+      fail("eBPFOS runtime object root must be an external writable byte array");
+    const uint64_t minimum = LLVMABISizeOfType(
+        LLVMGetModuleDataLayout(module), LLVMGlobalGetValueType(global));
+    if (minimum > runtime_bytes)
+      fail("eBPFOS runtime object root exceeds its arena");
+    if (!first) out << ",";
+    first = false;
+    out << "\n    {\"identity\":\"llvm-runtime-object-root:" << escape(name(global))
+        << "\",\"arena_root_symbol\":\"" << escape(name(global))
+        << "\",\"runtime_segment\":\"" << escape(segment)
+        << "\",\"minimum_bytes\":" << minimum
+        << ",\"runtime_virtual_base\":" << runtime_base
+        << ",\"runtime_arena_bytes\":" << runtime_bytes
+        << ",\"mutability\":\"successor-owned-writable-arena\""
+        << ",\"object_lifetime\":\"runtime-segment\""
+        << ",\"lowering_count_policy\":\"canonical-bpf-relocation-closure\"}";
+  }
+  out << "\n  ],\n";
+}
+
 } // namespace
 
 int main(int argc, char **argv) {
@@ -6917,7 +6963,9 @@ guard_arena_offset(context, builder, relation.null_compare,
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
           << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v41\",\n"
-          << "  \"bounded_scalar_address_offsets\": [\n";
+          ;
+  emit_runtime_object_roots(sidecar, module, runtime_virtual_base, runtime_bytes);
+  sidecar << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
     const BoundedScalarAddressOffset &relation =

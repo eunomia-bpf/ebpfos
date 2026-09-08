@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import runtime_object_roots
+
 import argparse
 import hashlib
 import bisect
@@ -5958,7 +5960,7 @@ def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
-    if set(payload) != {
+    if (set(payload) - {"runtime_object_roots"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
@@ -6952,7 +6954,8 @@ def load_pointer_provenance(
         "sha256:" + hashlib.sha256(llvm_path.read_bytes()).hexdigest())
     payload["mutable_root_relations"] = [
         mutable, progress_induction, pointer_link, mutable_propagation,
-        *arena_pointer_identities, *arena_member_pointers]
+        *arena_pointer_identities, *arena_member_pointers,
+        *payload.get("runtime_object_roots", [])]
     return payload
 
 
@@ -8142,6 +8145,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 calls.append(binding)
 
     addresses = []
+    object_views = {}
     bounded_immutable_resources = []
     percpu_specializations = []
     for owner in selected:
@@ -8183,18 +8187,37 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         program[output_place + 8:output_place + 16] !=
                         bytes(8)):
                     fail("LLVM mutable arena root relocation is not canonical")
+                object_view = None
+                if "runtime_segment" in record:
+                    object_view = pointer_provenance.get(
+                        "runtime_object_bindings", {}).get(record["identity"])
+                    if object_view is None or any(
+                            relocation.get(key) != record.get(key) for key in
+                            ("runtime_segment", "minimum_bytes", "object_lifetime")):
+                        fail("LLVM runtime object root lacks its storage binding")
+                    if record["identity"] not in object_views:
+                        slot = 3 + len(object_views)
+                        if slot > MAX_ARENAS:
+                            fail("runtime object roots exceed the request arena ABI")
+                        object_views[record["identity"]] = dict(
+                            object_view, slot=slot, name=record["runtime_segment"])
+                    object_view = object_views[record["identity"]]
                 program[output_place + 1] = (
                     BPF_PSEUDO_MAP_VALUE << 4) | (
                     program[output_place + 1] & 15)
-                struct.pack_into("<i", program, output_place + 4, 1)
+                struct.pack_into("<i", program, output_place + 4,
+                                 object_view["slot"] if object_view else 1)
                 struct.pack_into("<i", program, output_place + 12, 0)
                 addresses.append({
                     "instruction": output_place // 8,
                     "relocation_id": relocation["id"],
                     "binding_kind":
                     "llvm-successor-mutable-arena-root-relocation",
-                    "arena": "successor-runtime-layout", "arena_slot": 1,
+                    "arena": (object_view["name"] if object_view else
+                              "successor-runtime-layout"),
+                    "arena_slot": object_view["slot"] if object_view else 1,
                     "arena_offset": 0, "provider_id": record["identity"],
+                    **({"runtime_object": object_view} if object_view else {}),
                     "runtime_virtual_base": runtime_virtual_base,
                     "runtime_arena_bytes": runtime_bytes,
                     "donor_resource": False, "native_fallback": 0,
@@ -10798,7 +10821,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                    ([{"name": "upstream-verifier-immutable-resource-view",
                       "slot": 2,
                       "bytes": VERIFIER_IMMUTABLE_RESOURCE_BYTES}]
-                    if bounded_immutable_resources else [])),
+                    if bounded_immutable_resources or object_views else []) +
+                   list(object_views.values())),
         "bounded_immutable_resource_relocations":
             bounded_immutable_resources,
     }
@@ -10927,6 +10951,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if len(runtime_bases) != 1 or not isinstance(next(iter(runtime_bases)), int):
         fail("frozen successor runtime lacks one virtual base")
     runtime_virtual_base = next(iter(runtime_bases))
+    try:
+        pointer_provenance["runtime_object_bindings"] = runtime_object_roots.bind_roots(
+            pointer_provenance.get("runtime_object_roots", []), runtime_segments,
+            runtime_virtual_base,
+            image_manifest["inputs"]["llvm_pointer_provenance_runtime_bytes"])
+    except ValueError as error:
+        fail(str(error))
     percpu_instances = {value.get("cpu"): value
                          for value in load_ndjson(percpu_instances_path)}
     percpu = percpu_instances.get(args.cpu)

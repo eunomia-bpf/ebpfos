@@ -35,6 +35,12 @@ declare void @sched_init()
     section ".data.ebpfos.exec-adapter", align 8
 @__ebpfos_successor_initramfs_bytes = global i64 0,
     section ".data.ebpfos.exec-adapter", align 8
+@__ebpfos_successor_pcpu_info_object = external global [4096 x i8],
+    section ".ebpfos.runtime-object.successor-pcpu-allocation-info"
+; A zero-length external array declares a runtime-sized allocation.
+@__ebpfos_successor_pcpu_arena_object = external global [0 x i8],
+    section ".ebpfos.runtime-object.successor-dynamic-percpu-arena"
+
 @__ebpfos_successor_pcpu_alloc_info = global ptr null,
     section ".data.ebpfos.exec-adapter", align 8
 @__ebpfos_successor_pcpu_base = global ptr null,
@@ -65,8 +71,8 @@ define dso_local i32 @__ebpfos_successor_linux_busybox_echo_launch()
     local_unnamed_addr nounwind section ".text.ebpfos.exec-adapter" {
 entry:
   %root_path = alloca { ptr, ptr }, align 8
-  %pcpu_info = load ptr, ptr @__ebpfos_successor_pcpu_alloc_info, align 8
-  %pcpu_base = load ptr, ptr @__ebpfos_successor_pcpu_base, align 8
+  %pcpu_info = getelementptr i8, ptr @__ebpfos_successor_pcpu_info_object, i64 0
+  %pcpu_base = getelementptr i8, ptr @__ebpfos_successor_pcpu_arena_object, i64 0
   %pcpu_info_missing = icmp eq ptr %pcpu_info, null
   %pcpu_base_missing = icmp eq ptr %pcpu_base, null
   %pcpu_invalid = or i1 %pcpu_info_missing, %pcpu_base_missing

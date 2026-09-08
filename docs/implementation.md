@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (source pointer-load alignment preserved)
+Last updated: 2026-09-08 (LLVM runtime object roots bound)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -10,6 +10,26 @@ post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
+
+- LLVM-declared external runtime objects now retain segment identity, minimum
+  extent, lifetime and writable authority in the authenticated sidecar. The
+  request binds the allocation-info and dynamic per-CPU declarations to separate
+  4,096-byte and 2,056,192-byte maps, without scalar retagging or frozen pointer
+  substitution. Full v59 source image, portals and request passed; focused suite
+  52/52. Evidence: `results/runtime-object-roots-20260908/`.
+- Real four-vCPU incremental compiler v59 accepted the formerly failing
+  allocation-info offset-56 read (trace 142406). It **failed** after 423 processed
+  instructions at trace 627: the adapter loads a scalar preemption-count
+  destination and writes through it. No JIT artifact, publication, or BusyBox
+  success. Raw evidence:
+  `results/upstream-jit-busybox-compiler-20260908-runtime-object-roots-v59/`.
+  This diagnostic reuses the pinned compiler kernel and historical v32 runtime
+  layout; it is not the authoritative source-to-workload gate. Runtime object
+  publication remains unresolved: the legacy native runtime resolver explicitly
+  rejects these declarations instead of resolving them to the whole-arena base.
+  Next: preserve the generated preemption/task-state destination's source object
+  identity, then connect object-specific upstream admission to runtime storage.
+
 
 - Runtime pointer-load lowering now preserves explicit alignment and implicit
   ABI alignment, grouping generated functions by alignment and volatility.

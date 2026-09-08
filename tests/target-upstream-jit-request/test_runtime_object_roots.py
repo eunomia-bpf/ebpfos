@@ -1,0 +1,88 @@
+import copy
+import struct
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/component-gen"))
+import runtime_object_roots
+import target_upstream_jit_request as request
+import target_successor_runtime as runtime
+
+
+def fixture():
+    record = dict(identity="llvm-runtime-object-root:boot", arena_root_symbol="boot",
+                  runtime_segment="boot-storage", minimum_bytes=64,
+                  runtime_virtual_base=0x100000, runtime_arena_bytes=65536,
+                  mutability="successor-owned-writable-arena",
+                  object_lifetime="runtime-segment")
+    segment = dict(name="boot-storage", id="sha256:" + "a" * 64,
+                   virtual_offset=4096, virtual_address=0x101000, bytes=4096,
+                   donor_resource=False, permissions="rw")
+    return record, segment
+
+
+class RuntimeObjectRootsTest(unittest.TestCase):
+    def test_storage_contract_rejects_wrong_authority_and_extent(self):
+        record, segment = fixture()
+        bound = runtime_object_roots.bind_roots([record], [segment], 0x100000, 65536)
+        self.assertEqual(bound[record["identity"]]["bytes"], 4096)
+        self.assertEqual(bound[record["identity"]]["offset"], 4096)
+        for change in ({"permissions": "r"}, {"donor_resource": True},
+                       {"bytes": 32}, {"bytes": 65536},
+                       {"virtual_address": 0x102000}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                runtime_object_roots.bind_roots([record], [dict(segment, **change)],
+                                               0x100000, 65536)
+        with self.assertRaises(ValueError):
+            runtime_object_roots.bind_roots([record], [segment, segment], 0x100000, 65536)
+        with self.assertRaises(ValueError):
+            runtime_object_roots.bind_roots([dict(record, object_lifetime="unknown")],
+                                           [segment], 0x100000, 65536)
+
+    def test_packer_binds_real_root_to_its_own_map_extent(self):
+        record, segment = fixture()
+        code = (struct.pack("<BBhi", request.BPF_LDDW, 1, 0, 0) + bytes(8) +
+                struct.pack("<BBhi", request.BPF_LDX_DW, 0x10, 56, 0) +
+                struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
+        symbol = dict(id="sha256:" + "1" * 64, name="entry", arena="successor-code",
+                      arena_offset=0, bytes=len(code), symbol_type=2, bind=1,
+                      donor_resource=False)
+        relocation = dict(record, id="sha256:" + "2" * 64,
+                          provider_id=record["identity"], symbol="boot",
+                          target_arena="successor-code", target_arena_offset=0,
+                          relocation="R_BPF_64_64", addend=0, donor_resource=False,
+                          native_fallback=0, provenance="llvm-mutable-arena-root-provenance")
+        provenance = {key: [] for key in (
+            "bounded_scalar_address_offsets", "constant_countdown_loops",
+            "koperation_induction_loops", "masked_pointer_indices",
+            "pointer_traversal_loops", "quiescent_retry_chunks",
+            "read_consistency_retry_loops", "read_only_pointer_returns",
+            "records", "scalar_pointer_offsets", "terminal_effect_calls",
+            "terminal_sink_loops")}
+        provenance.update(llvm_sha256="sha256:" + "3" * 64,
+                          sidecar_sha256="sha256:" + "4" * 64,
+                          mutable_root_relations=[record],
+                          runtime_object_bindings=runtime_object_roots.bind_roots(
+                              [record], [segment], 0x100000, 65536))
+        args = [code, [symbol], [relocation], [], {}, {}, [], [], [], [], [],
+                bytes(8), 0x100000, 65536, set(), set(), {}, set(), [], [],
+                provenance, 0, 0, "entry"]
+        program, metadata = request.pack_program(*args)
+        start = metadata["component_layout"][0]["body_instruction"] * 8
+        self.assertEqual(struct.unpack_from("<i", program, start + 4)[0], 3)
+        self.assertEqual(struct.unpack_from("<i", program, start + 12)[0], 0)
+        self.assertEqual(program[start + 16:start + 24], code[16:24])
+        self.assertEqual(metadata["arenas"][2]["bytes"], 4096)
+        self.assertEqual(metadata["arenas"][2]["slot"], 3)
+        bad = copy.deepcopy(provenance)
+        bad["runtime_object_bindings"] = {}
+        args[-4] = bad
+        with self.assertRaisesRegex(request.RequestError, "storage binding"):
+            request.pack_program(*args)
+
+    def test_legacy_runtime_cannot_substitute_the_whole_arena(self):
+        record, _ = fixture()
+        with self.assertRaisesRegex(runtime.RuntimeError, "object-specific"):
+            runtime.successor_mutable_arena_root_address(bytes(16), 0, 0x100000,
+                dict(record, provenance="llvm-mutable-arena-root-provenance"))

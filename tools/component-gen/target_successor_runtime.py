@@ -211,6 +211,9 @@ def successor_mutable_arena_root_address(
     if (provenance != "llvm-mutable-arena-root-provenance" and
             application != "successor-runtime-map-value-relocation"):
         return None
+    if value.get("runtime_segment") is not None:
+        fail("runtime object roots require object-specific upstream admission; "
+             "the legacy whole-arena relocation cannot resolve them")
     runtime_bytes = value.get("runtime_arena_bytes")
     if (provenance != "llvm-mutable-arena-root-provenance" or
             application != "successor-runtime-map-value-relocation" or
