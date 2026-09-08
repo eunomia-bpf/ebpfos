@@ -9,6 +9,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <utility>
+#include <unordered_set>
 #include <vector>
 
 extern "C" {
@@ -84,6 +85,7 @@ uint64_t LLVMGetEnumAttributeValue(LLVMAttributeRef);
 void LLVMAddAttributeAtIndex(LLVMValueRef, unsigned, LLVMAttributeRef);
 void LLVMAddCallSiteAttribute(LLVMValueRef, unsigned, LLVMAttributeRef);
 void LLVMRemoveEnumAttributeAtIndex(LLVMValueRef, unsigned, unsigned);
+void LLVMRemoveCallSiteEnumAttribute(LLVMValueRef, unsigned, unsigned);
 unsigned LLVMCountParams(LLVMValueRef);
 LLVMValueRef LLVMGetParam(LLVMValueRef, unsigned);
 LLVMValueRef LLVMIsAConstantInt(LLVMValueRef);
@@ -6594,7 +6596,7 @@ int main(int argc, char **argv) {
     fail(detail);
   }
 
-  const auto percpu_pointer_roots = lower_percpu_pointer_reads(context, module);
+  const auto percpu_pointer_roots = lower_percpu_pointer_accesses(context, module);
 
   const std::vector<TerminalEffectCall> terminal_effect_calls =
       discover_terminal_effect_calls(module);

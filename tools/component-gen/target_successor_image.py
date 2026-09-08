@@ -2439,7 +2439,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             externalized_ir)
         if provenance_pass is not None:
             try:
-                lowered_ir = percpu_pointer_roots.annotate_reads(lowered_ir, graph_providers)
+                lowered_ir = percpu_pointer_roots.annotate_accesses(lowered_ir, graph_providers)
             except ValueError as error:
                 fail(str(error))
         linked_ir.write_text(lowered_ir, encoding="utf-8")

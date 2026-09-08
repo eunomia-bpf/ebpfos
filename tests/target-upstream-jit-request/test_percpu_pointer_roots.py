@@ -24,27 +24,24 @@ def provider(volatile=False):
         arguments=[dict(type='ptr', value_kind='dynamic')]))
 
 
+def store_provider(volatile=False):
+    result = provider(volatile)
+    result['symbol'] = 'write_cpu'
+    d = result['semantic_descriptor']
+    d.update(template='movq $1, %gs:$0', signature='void(ptr,i64)',
+             constraints='=*m,re,~{dirflag},~{fpsr},~{flags}',
+             arguments=[dict(type='ptr',llvm_prefix='ptr elementtype(ptr)',value_kind='dynamic'),
+                        dict(type='i64',value_kind='dynamic')])
+    d['template_sha256'] = 'sha256:' + hashlib.sha256(d['template'].encode()).hexdigest()
+    return result
+
+
 class PerCpuPointerRootsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
         cls.directory = Path(cls.temp.name)
-        harness = cls.directory / 'lower.cpp'
-        harness.write_text('''#define main original_pass_main
-#include "ebpfos_pointer_provenance_pass.cpp"
-#undef main
-int main(int argc, char **argv) {
-  LLVMContextRef c = LLVMContextCreate();
-  LLVMMemoryBufferRef b = nullptr; LLVMModuleRef m = nullptr; char *error = nullptr;
-  if (LLVMCreateMemoryBufferWithContentsOfFile(argv[1], &b, &error) ||
-      LLVMParseIRInContext(c, b, &m, &error)) return 2;
-  auto roots = lower_percpu_pointer_reads(c, m);
-  if (LLVMPrintModuleToFile(m, argv[2], &error)) return 3;
-  std::cout << "{";
-  emit_percpu_pointer_roots(std::cout, roots, 0x100000, 65536);
-  std::cout << "\\\"test\\\":true}";
-}
-''')
+        harness = ROOT / 'tests/percpu-pointer-storage/transform.cpp'
         flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags'],text=True).split()
         cls.tool = cls.directory / 'lower'
         subprocess.run(['clang++', '-std=c++17', '-I'+str(ROOT / 'tools/component-gen'),
@@ -56,7 +53,7 @@ int main(int argc, char **argv) {
 
     def transform(self, text, descriptor=None):
         source, output = self.directory/'input.ll', self.directory/'output.ll'
-        source.write_text(roots.annotate_reads(text, [descriptor or provider()]))
+        source.write_text(roots.annotate_accesses(text, descriptor if isinstance(descriptor,list) else [descriptor or provider()]))
         result = subprocess.run([str(self.tool),str(source),str(output)],text=True,
                                 capture_output=True,check=True)
         subprocess.run(['opt-18','-passes=verify','-disable-output',str(output)],check=True)
@@ -114,9 +111,9 @@ define i64 @entry(ptr %unknown) {
         self.assertEqual(records,[])
         self.assertEqual(output.count('call i64 @read_cpu'),3)
         bad = provider();bad['semantic_descriptor']['template_sha256']='wrong'
-        self.assertNotIn(roots.ATTRIBUTE,roots.annotate_reads(text,[bad]))
+        self.assertNotIn(roots.ATTRIBUTE,roots.annotate_accesses(text,[bad]))
         with self.assertRaises(ValueError):
-            roots.annotate_reads(roots.annotate_reads(text,[provider()]),[provider()])
+            roots.annotate_accesses(roots.annotate_accesses(text,[provider()]),[provider()])
 
     def test_request_binds_exact_cpu_storage_without_retagging_loaded_value(self):
         record = dict(identity='llvm-percpu-pointer-root:cpu_slot', arena_root_symbol='cpu_slot',
@@ -154,3 +151,41 @@ define i64 @entry(ptr %unknown) {
         args[2] = [bad]
         with self.assertRaisesRegex(request.RequestError,'differs from its source'):
             request.pack_program(*args)
+
+    def test_store_uses_original_pointer_and_shares_cpu_root_with_load(self):
+        text = '''target datalayout = "e-p:64:64-i64:64-n32:64-S128"
+@slot = global ptr null, section ".data..percpu", align 8
+@object = global i64 0
+declare i64 @read_cpu(ptr)
+declare void @write_cpu(ptr, i64)
+define i64 @entry(ptr %next, i64 %unknown) memory(none) {
+  %bits = ptrtoint ptr %next to i64
+  call void @write_cpu(ptr @slot, i64 %bits)
+  %value = call i64 @read_cpu(ptr @slot)
+  call void @write_cpu(ptr @slot, i64 %unknown)
+  call void @write_cpu(ptr @slot, i64 ptrtoint (ptr @object to i64))
+  ret i64 %value
+}
+define i64 @caller(ptr %p) memory(none) {
+  %result = call i64 @entry(ptr %p, i64 0) memory(none)
+  ret i64 %result
+}
+'''
+        for volatile in (False,True):
+            read = provider(volatile)
+            read['semantic_descriptor']['constraints'] = '=r,*m,~{dirflag},~{fpsr},~{flags}'
+            read['semantic_descriptor']['arguments'][0]['llvm_prefix'] = 'ptr elementtype(ptr)'
+            output, records = self.transform(text,[read,store_provider(volatile)])
+            self.assertEqual(len(records),1)
+            prefix = 'store '+('volatile ' if volatile else '')+'ptr '
+            self.assertIn(prefix+'%next, ptr @__ebpfos_percpu_pointer_root_slot, align 8',output)
+            self.assertIn(prefix+'@object, ptr @__ebpfos_percpu_pointer_root_slot, align 8',output)
+            self.assertIn('call void @write_cpu(ptr @slot, i64 %unknown)',output)
+            self.assertNotIn('call void @write_cpu(ptr @slot, i64 %bits)',output)
+            self.assertNotIn('inttoptr',output)
+            self.assertNotIn('memory(none)',output)
+            self.assertEqual(records[0]['pointer_value_authority'],'unproved')
+        bad = store_provider();bad['semantic_descriptor']['arguments'][0]['llvm_prefix']='ptr elementtype(i64)'
+        output, records = self.transform(text,[bad])
+        self.assertEqual(records,[])
+        self.assertEqual(output.count('call void @write_cpu'),3)

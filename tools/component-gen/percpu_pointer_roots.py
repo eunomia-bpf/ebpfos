@@ -3,12 +3,13 @@ import hashlib
 import re
 
 ATTRIBUTE = 'ebpfos.percpu.pointer.read'
+STORE_ATTRIBUTE = 'ebpfos.percpu.pointer.write'
 FIELDS = ('percpu_source_symbol', 'percpu_source_section', 'minimum_bytes',
           'storage_alignment', 'object_lifetime', 'pointer_value_authority')
 
 
-def annotate_reads(text, providers):
-    if ATTRIBUTE in text:
+def annotate_accesses(text, providers):
+    if ATTRIBUTE in text or STORE_ATTRIBUTE in text:
         raise ValueError('reserved per-CPU LLVM annotation already exists')
     annotations = {}
     for provider in providers:
@@ -16,20 +17,32 @@ def annotate_reads(text, providers):
         template = d.get('template', '')
         args = d.get('arguments', [])
         if (provider.get('provider_kind') != 'verified-koperation-leaf' or
-                template not in ('movq %gs:$1, $0', 'movq %gs:${1:a}, $0') or
-                d.get('abi') != 'direct' or d.get('signature') != 'i64(ptr)' or
-                d.get('constraints') != '=r,i,~{dirflag},~{fpsr},~{flags}' or
-                d.get('qualifiers') not in ('', 'sideeffect') or
+                d.get('abi') != 'direct' or d.get('qualifiers') not in ('', 'sideeffect') or
                 d.get('template_sha256') != 'sha256:' + hashlib.sha256(template.encode()).hexdigest() or
-                len(args) != 1 or args[0].get('type') != 'ptr' or
+                not args or args[0].get('type') != 'ptr' or
                 args[0].get('value_kind') != 'dynamic'):
             continue
-        annotations[provider['symbol']] = 'volatile' if d['qualifiers'] else 'ordinary'
+        key = None
+        if (template in ('movq %gs:$1, $0', 'movq %gs:${1:a}, $0') and
+                d.get('signature') == 'i64(ptr)' and len(args) == 1 and
+                (d.get('constraints') == '=r,i,~{dirflag},~{fpsr},~{flags}' or
+                 (d.get('constraints') == '=r,*m,~{dirflag},~{fpsr},~{flags}' and
+                  args[0].get('llvm_prefix') == 'ptr elementtype(ptr)'))):
+            key = ATTRIBUTE
+        elif (template == 'movq $1, %gs:$0' and
+                d.get('signature') == 'void(ptr,i64)' and len(args) == 2 and
+                args[0].get('llvm_prefix') == 'ptr elementtype(ptr)' and
+                args[1].get('type') == 'i64' and args[1].get('value_kind') == 'dynamic' and
+                d.get('constraints') == '=*m,re,~{dirflag},~{fpsr},~{flags}'):
+            key = STORE_ATTRIBUTE
+        if key:
+            annotations[provider['symbol']] = (key, 'volatile' if d['qualifiers'] else 'ordinary')
     output = []
     for line in text.splitlines():
         match = re.match(r'^(?:define|declare)\b.*?@([\w.$-]+)\(', line)
         if match and match[1] in annotations:
-            attribute = f' "{ATTRIBUTE}"="{annotations[match[1]]}"'
+            key, mode = annotations[match[1]]
+            attribute = f' "{key}"="{mode}"'
             if line.rstrip().endswith('{'):
                 line = line.rstrip()[:-1] + attribute + ' {'
             else:

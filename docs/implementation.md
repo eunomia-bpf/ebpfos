@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (LLVM-derived per-CPU pointer storage reaches real admission)
+Last updated: 2026-09-08 (live LLVM per-CPU pointer stores execute in KVM)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -35,6 +35,24 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 `results/rollback-continuity-model-20260908/matrix.md`.
 
 ## Live baseline (2026-09-08)
+
+- The source transform now preserves typed per-CPU pointer stores as well as
+  immediate-address and memory-operand reads. Full-module LLVM verification
+  passes with 1,194 reads and 14 stores across three storage roots, including
+  the actual `%next` argument written by `__switch_to`. It never substitutes
+  an initializer for changing task state. Changed functions and their direct
+  callers lose obsolete memory-effect summaries; broader alias optimization
+  remains disabled pending complete source-alias representation.
+- All 69 focused tests pass. The production transform and Clang 19 compiled a
+  two-value storage exchange that passed real four-vCPU KVM: 29 verified
+  instructions, 102 upstream JIT bytes, both distinct pointer values preserved,
+  and all other map bytes unchanged. Evidence:
+  `results/llvm-percpu-pointer-execution-20260908-v68b/`.
+  This is an operation diagnostic, not the full `make kvm-test` workload gate.
+  Loaded pointee identity/lifetime remains unproved, so the v67 BusyBox
+  dereference failure below remains open. Next: represent live pointee
+  ownership and lifetime in LLVM and admitted storage before allowing access;
+  do not turn stored bits into authority in the packager.
 
 - The LLVM pass now exposes authenticated, directly rooted per-CPU pointer
   reads as real typed loads. Full v67 contains 1,098 such loads and one source

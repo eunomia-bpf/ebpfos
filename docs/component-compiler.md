@@ -358,3 +358,26 @@ portable component representation because its verifier, loader, maps, JIT, and
 Linux bootstrap path make gradual migration executable now. It does not by
 itself prove refinement, authority non-amplification, or epoch safety; those
 obligations remain explicit inputs to the zero-native-C end state.
+
+## Live per-CPU pointer storage
+
+The LLVM transform recognizes authenticated GS pointer reads in both immediate
+and typed memory-operand forms, and pointer stores whose value comes directly
+from LLVM `ptrtoint`. It preserves the original pointer, volatility, alignment
+and selected CPU storage slot. Unknown scalar stores retain their previous
+handling. Loads and stores share the same source-derived eight-byte root;
+this contract proves storage identity, not the loaded pointee's authority.
+Memory-effect summaries on changed functions and their direct callers are
+invalidated. The existing inlining/verification-only pipeline remains required
+until all aliases of runtime-specialized storage are represented.
+
+`tests/percpu-pointer-storage/generate.py OUTPUT_DIR` uses the production
+transform and configured source descriptors to compile the two-value exchange
+fixture. It uses the retained component graph and isolated Clang 19 build.
+Pass its `operation.bin` through the existing `tests/arena-pointer-storage/run.sh`
+with `PROBE_SOURCE=tests/percpu-pointer-storage/guest.c` and
+`EXPECTED_MARKER=LLVM_PERCPU_POINTER_STORAGE_EXECUTION_PASS`.
+The raw four-vCPU result in
+`results/llvm-percpu-pointer-execution-20260908-v68b/` verifies actual stores and
+loads, distinct live values and unchanged neighboring bytes. It does not
+execute BusyBox or establish permission to dereference the loaded pointers.

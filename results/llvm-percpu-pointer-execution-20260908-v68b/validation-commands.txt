@@ -1,0 +1,9 @@
+python3 -m unittest discover -s tests/target-upstream-jit-request
+python3 tests/percpu-pointer-storage/generate.py /tmp/opencode/v68-pointer-storage-final
+cmp /tmp/opencode/v68-pointer-storage-final/operation.bin /tmp/opencode/v68-pointer-storage-memory/operation.bin
+/tmp/opencode/v68-pointer-storage-final/transform /tmp/opencode/v68-pointer-storage-memory/full-input.ll /tmp/opencode/v68-pointer-storage-final/full-transformed.ll
+opt-18 -passes=verify -disable-output /tmp/opencode/v68-pointer-storage-final/full-transformed.ll
+
+full-input.ll is annotate_accesses applied to the retained v66 successor.resolved.ll and providers.ndjson from .build/selfhost-successor-component-graph.
+Executed fixture invocation:
+BPF_OPERATION=/tmp/opencode/v68-pointer-storage-memory/operation.bin PROBE_SOURCE=/workspaces/repository/tests/percpu-pointer-storage/guest.c EXPECTED_MARKER=LLVM_PERCPU_POINTER_STORAGE_EXECUTION_PASS tests/arena-pointer-storage/run.sh .build/kernel-x86_64-arena-storage results/llvm-percpu-pointer-execution-20260908-v68b
