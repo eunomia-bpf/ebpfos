@@ -26,3 +26,13 @@ The earlier v68 fixture attempt failed before VM execution because a typed
 memory-operand GS read was not recognized. Raw failed attempt remains local.
 This implementation adds that form. No loaded-object lifetime, BusyBox success,
 zero-donor result, full proof or performance claim follows from this test.
+
+Full v68 image and portal generation subsequently passed with the committed
+production pass; BusyBox request generation passed with 1,466 components,
+146,403 instructions and 7,085 compiler-call records. These are packaging
+results, not a new admission or workload execution. No repeated negative KVM
+compiler gate was run. Artifacts remain in
+.build/selfhost-successor-load-image-compiler-kvm-v68,
+.build/selfhost-successor-portals-compiler-kvm-v68 and
+/tmp/opencode/v68-llvm-percpu. The reusable runner now omits the unused default
+C source from future identity logs; historical raw identity.txt is unchanged.

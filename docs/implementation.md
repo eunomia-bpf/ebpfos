@@ -49,6 +49,9 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
   and all other map bytes unchanged. Evidence:
   `results/llvm-percpu-pointer-execution-20260908-v68b/`.
   This is an operation diagnostic, not the full `make kvm-test` workload gate.
+  Full v68 image, portals and request generation also pass (1,466 components,
+  146,403 instructions and 7,085 compiler-call records); no new admission or
+  BusyBox execution is claimed.
   Loaded pointee identity/lifetime remains unproved, so the v67 BusyBox
   dereference failure below remains open. Next: represent live pointee
   ownership and lifetime in LLVM and admitted storage before allowing access;
