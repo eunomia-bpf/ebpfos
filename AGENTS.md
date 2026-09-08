@@ -1,29 +1,36 @@
 # Repository Rules
 
 
-## Current Agent Division (2026-09-07 UTC)
+## Execution and Continuation (2026-09-08 UTC)
 
-Latest user direction: "是不是应该 assistant gpt6 负责高层次规划, opencode 负责干脏活".
+Latest user direction authorizes repairing artificial stoppage and prioritizes
+completing useful authorized work. This supersedes earlier coordinator-only
+and mandatory-local-model assignments, including historical prompts and notes.
 
-- assistant `assistant model`, reasoning `max`, owns high-level planning, architectural
-  judgment, outcome-level task dispatch, and review of real code/test/KVM
-  evidence. OpenCode with the existing local models owns implementation,
-  debugging, builds, integration tests, and validated commit/push steps.
-- Execution agents choose their local models, collaboration, concrete repair
-  methods and validation from evidence. Do not turn the planner's suggestions
-  into granular repair mandates, fixed model counts or per-model budgets.
-- This supersedes both Opus as the default planner and the earlier requirement
-  that every implementation worker use Astra. If Opus is used as an available
-  coordination fallback, it coordinates rather than writing code.
-- Preserve correctly running work and avoid duplicate responsibility processes.
-  A failed cloud call must not stop local implementation or create a three-hour
-  wait. Report the actual active model and availability, and use the existing
-  local execution chain while the cloud route is unavailable. Existing
-  credentials remain in place; do not copy or refresh them to switch roles.
-- Express this division in prompts. Keep a reusable Workspace runner at most
-  50 physical lines including fallback and project entrypoints at most 20;
-  runners do only necessary launch/resume plumbing, not scripted model roles,
-  partitions or budgets. Do not move unnecessary complexity into another helper.
+- assistant normally handles high-level planning, architectural judgment, dispatch,
+  and review; prefer available local OpenCode models for implementation and
+  verification. These are preferences, not exclusive permissions. assistant may
+  implement, debug, test, commit and push directly when local models are
+  unavailable or the existing chain cannot make progress.
+- Preserve genuine active implementation and avoid competing writers to its
+  source. Use the supervisor for independent useful work and review; do not
+  restart a healthy worker just to change its model. Choose models and repair
+  methods from availability and concrete evidence, without fixed role counts
+  or per-model budgets. Keep credentials in place.
+- Continue while a useful authorized next step remains. An incomplete status
+  report, failed experiment, model error, response limit, or exhausted worker
+  is not completed delivery. Recover an unjustified stop and continue the
+  existing chain; do not add a waiting period when recovery is already possible.
+  For unattended idle detection, ten minutes without real progress is the
+  recovery threshold, not a mandatory delay within an active task. Process
+  existence or repeated retries alone do not establish progress.
+- Preserve real authorization boundaries and unrelated data. A dirty tree is
+  not a blanket stop: inspect ownership, preserve unrelated changes, validate
+  the owned change and stage explicit paths. If a step is genuinely blocked,
+  state its evidence and continue independent authorized work that remains.
+- Keep reusable Workspace runners at most 50 physical lines including fallback
+  and project entrypoints at most 20. Use necessary launch/resume plumbing only;
+  add no penalty mechanism, hidden helper, or new gate to enforce continuation.
 
 
 - eBPFOS is not a collection of `xxx_ext` policy hooks. Its target is a common
@@ -57,7 +64,8 @@ User: "我觉得改 verifier 也行, 你具体思考一下怎么做, 和底下�
   remains preferable; it is not an absolute ban on verifier changes. This
   permission does not call for a separate project-specific verifier or JIT.
 - The current division above supersedes this earlier model assignment:
-  assistant `assistant model` plans and reviews; local OpenCode models implement and test.
+  assistant normally plans and reviews and local OpenCode models implement and test;
+  direct assistant implementation is permitted under the continuation rules above.
   Preserve correctly running work and report actual model availability.
 - Internal agents decide the concrete verifier/compiler approach and validation
   from evidence. Earlier preferences must not block the user's new permission.
@@ -90,8 +98,11 @@ User: "我觉得改 verifier 也行, 你具体思考一下怎么做, 和底下�
   lengthen the trace. Every change must directly remove a demonstrated blocker
   to sustained execution, rollback, application continuity, or donor
   retirement.
-- Fail closed, but keep verification proportional to the risk and milestone.
-  Verification supports implementation; it does not replace it.
+- Fail closed on actual compiler, admission and workload failures. Keep
+  verification proportional to the change; reuse applicable evidence and do not
+  add redundant preflights or repeat successful checks without a changed input,
+  new failure or unresolved concern. Verification supports implementation; it
+  does not replace it. Instruction-only repairs do not require a kernel/KVM run.
 - Commit and push each coherent change as soon as it closes an observed
   load-bearing blocker under focused validation; leave failed experiments and
   temporary diagnostics uncommitted. Run the one clean authoritative KVM gate

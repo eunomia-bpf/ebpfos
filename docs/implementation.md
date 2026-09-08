@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-05
+Last updated: 2026-09-08 (continuation rules; workload evidence unchanged)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -56,12 +56,15 @@ no native business-logic fallback.
   still contain a real cycle with no loop-family specialization record, and
   call-returned signed address offsets are unprovable. Neither is a provenance
   retag.
-- Supervisor: an idle, process-free workspace is resumed after 10 minutes
-  (equality at the threshold counts), correct activity suppresses duplicates, a
-  nonzero cloud assistant exit execs the configured local OpenCode immediately, and
-  a fully exited chain is retried by the next eligible check once the previous
-  attempt is ten minutes old (the interval is measured from the attempt, so
-  noticing the exit never starts a new hold).
+- Continuation: preserve genuine active implementation without duplicate writers.
+  Prefer available local OpenCode models; assistant may implement and verify directly
+  when local models are unavailable or cannot progress. Continue useful authorized
+  work instead of ending on an incomplete report. Recover exited or stuck chains
+  when possible; the ten-minute unattended idle threshold adds no waiting period
+  to an already active task. Process existence and repeated retries alone are not
+  progress. Preserve unrelated dirty work, stage explicit verified paths, and
+  retain real compiler/KVM failures as failures. Instruction repairs do not change
+  the workload baseline above or count as BusyBox delivery.
 
 ## Current TODO (outcome-level)
 
