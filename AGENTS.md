@@ -22,8 +22,10 @@ and mandatory-local-model assignments, including historical prompts and notes.
   is not completed delivery. Recover an unjustified stop and continue the
   existing chain; do not add a waiting period when recovery is already possible.
   For unattended idle detection, ten minutes without real progress is the
-  recovery threshold, not a mandatory delay within an active task. Process
-  existence or repeated retries alone do not establish progress.
+  recovery threshold. Once this session is active and no effective writer owns
+  the next source change, continue useful authorized work immediately. Never
+  end the turn merely because the latest progress is less than ten minutes old.
+  Process existence or repeated retries alone do not establish progress.
 - Preserve real authorization boundaries and unrelated data. A dirty tree is
   not a blanket stop: inspect ownership, preserve unrelated changes, validate
   the owned change and stage explicit paths. If a step is genuinely blocked,

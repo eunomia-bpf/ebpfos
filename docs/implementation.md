@@ -24,9 +24,17 @@ allocation lifetime or writable-pointer authority is inferred.
 Two execution/negative tests and46 provenance regressions pass. The complete
 v79 source image compiles successfully; before/after actual source extracts and
 test evidence are in `results/source-allocation-forwarding-20260908-v79/`.
-Continue the matching v79 portal/request/real compiler run. BusyBox remains
-incomplete: source allocation/publication/lifetime must still establish the
-loaded current_task/credential pointer authority.
+The matching v79 request and real four-CPU compiler run completed. The request
+contains1,461 components,138,138 instructions and7,032 compiler calls. Admission
+fails in slab_alloc_node at23502: R6 is scalar when reading cache+64, after402
+processed instructions. Raw output:
+`results/upstream-jit-busybox-compiler-20260908-v79/`.
+
+BusyBox remains incomplete. Next establish the actual cache pointer's source
+origin, extent and live authority at slab_alloc_node entry; preserve its field
+loads. The current_task/credential authority problem remains downstream. Do not
+repeat v79 without a relevant source change or substitute scalar casts, cache
+name guesses or frozen initializer values for source authority.
 
 ## 32-bit source reference semantics (2026-09-08)
 

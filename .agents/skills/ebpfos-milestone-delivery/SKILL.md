@@ -25,8 +25,10 @@ description: Deliver load-bearing eBPFOS implementation milestones through batch
    local models are unavailable or cannot progress. Preserve genuine active
    source work and use independent work or review to avoid competing writers.
    A report of incomplete work is not completion; recover unjustified stops
-   without adding penalties, helpers or gates. Preserve actual authorization
-   boundaries and evidence of real blockers.
+   without adding penalties, helpers or gates. Recent progress does not justify
+   ending an active task while useful work is unowned; the unattended ten-minute
+   threshold is not a waiting rule. Preserve actual authorization boundaries
+   and evidence of real blockers.
 7. Dirty files alone do not stop development or owned commits: preserve unrelated
    changes and stage explicit verified paths. Reuse applicable validation;
    repeat checks only for changed inputs, failures or unresolved concerns.
