@@ -341,6 +341,48 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_llvm_adapter_imports_link_private_definitions(self):
+    primary = '''target triple = "bpf"
+@"boot.state" = internal global i64 7
+@other = private global i64 9
+define internal i64 @"read.value"(ptr %p) {
+  %value = load i64, ptr %p
+  ret i64 %value
+}
+define internal i64 @unrelated() {
+  ret i64 13
+}
+'''
+    adapter = '''target triple = "bpf"
+@"boot.state" = external global i64
+declare i64 @"read.value"(ptr)
+define i64 @launch() {
+  %result = call i64 @"read.value"(ptr @"boot.state")
+  ret i64 %result
+}
+'''
+    exposed = successor_image.expose_llvm_imports(primary, adapter)
+    self.assertIn('@"boot.state" = hidden global i64 7', exposed)
+    self.assertIn('define hidden i64 @"read.value"', exposed)
+    self.assertIn('@other = private global i64 9', exposed)
+    self.assertIn('define internal i64 @unrelated()', exposed)
+    self.assertIn('%value = load i64, ptr %p', exposed)
+    with tempfile.TemporaryDirectory() as directory:
+      directory = Path(directory)
+      first, second = directory / "primary.ll", directory / "adapter.ll"
+      first.write_text(exposed)
+      second.write_text(adapter)
+      linked, obj = directory / "linked.ll", directory / "linked.o"
+      subprocess.run(["/usr/bin/llvm-link-18", "-S", str(first), str(second),
+                      "-o", str(linked)], check=True, capture_output=True)
+      subprocess.run(["/usr/bin/opt-18", "--passes=verify", "-disable-output",
+                      str(linked)], check=True, capture_output=True)
+      subprocess.run(["/usr/bin/clang", "-target", "bpf", "-O2", "-c",
+                      str(linked), "-o", str(obj)], check=True,
+                     capture_output=True)
+      self.assertGreater(obj.stat().st_size, 0)
+      self.assertNotRegex(linked.read_text(), r"declare.*@read.value")
+
   def test_runtime_pointer_loader_preserves_actual_read(self):
     for relocated in (False, True):
       for volatile in (False, True):

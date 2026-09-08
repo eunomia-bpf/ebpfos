@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (runtime load functions retained; launch-root provenance failure)
+Last updated: 2026-09-08 (launch adapter included in authoritative LLVM pipeline)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -11,6 +11,33 @@ no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
 
+- The launch/console adapter now joins the initial LLVM link, before pointer
+  lowering, provenance transformation, LLVM verification and BPF generation.
+  Previously it was compiled separately and merged afterwards, hiding launch
+  roots and call flow from the authoritative sidecar. Private definitions
+  explicitly imported by the adapter are exposed for linking without changing
+  their bodies or unrelated private definitions; this resolves the observed
+  `early_serial8250_write` and `init_elf_binfmt` link failures generically.
+  Request generation reads combined definitions once and retains compatibility
+  with historical separately compiled adapter images.
+- Full source-image and portal regeneration passed for v57. Focused suite:
+  48/48, including real LLVM linking, verification and BPF code generation for
+  private function/global imports. Evidence:
+  `results/llvm-launch-root-integration-20260908/`. The initial failed link
+  closure check is retained alongside the corrected successful build.
+- Latest real four-vCPU incremental compiler evidence:
+  `results/upstream-jit-busybox-compiler-20260908-linked-launch-root-v57/`.
+  **Failed**, no JIT artifact or BusyBox success. The actual generated pointer
+  loaders return scalars to the now LLVM-linked launch root; the retained call
+  to `pcpu_setup_first_chunk` fails on its offset-56 field read at trace 142449
+  after 60 processed instructions. Request: 1,465 components, 146,696
+  instructions. This closes the missing LLVM input/linkage blocker, not the
+  missing admitted boot-object contract. Next: express generated boot roots
+  with LLVM-derived object identity, bounds and write authority now that the
+  consuming launch code is in that same pipeline; do not restore frozen values.
+  This compiler diagnostic reuses the existing kernel and v32 runtime layout;
+  it is not the final fresh source-to-workload KVM gate.
+
 - Generated runtime pointer-load functions now participate in the ordinary
   canonical call graph, with their complete byte-load bodies preserved.
   Removed snapshot substitution for both helper and direct global pointer
@@ -20,7 +47,7 @@ no native business-logic fallback.
   Focused suite: 47/47. The new linked/relocated, ordinary/volatile regression
   produces four assertion failures against the prior implementation and passes
   after the correction. Other projection families still remain.
-- Latest real four-vCPU incremental compiler evidence:
+- Earlier real four-vCPU incremental compiler evidence:
   `results/upstream-jit-busybox-compiler-20260908-runtime-pointer-loads-v56/`.
   **Failed**, with no artifact or BusyBox success. The launch root's actual
   loads of `__ebpfos_successor_pcpu_alloc_info` and
@@ -196,7 +223,7 @@ no native business-logic fallback.
    closure. Remove the dependence on unreachable registration and unverified
    call/loop restoration, and consume upstream-produced bytes through exact
    runtime admission. Do not repeat the closed section-call, export, frame or
-   API repairs. Start with v56's generated launch-root pointer provenance failure in
+   API repairs. Start with v57's generated launch-root pointer provenance failure in
    `pcpu_setup_first_chunk`, then the v55 credential and v54 address-conversion
    paths; preserve their actual loads and calls. Loop termination and signed address offsets must be verified
    for the real executed semantics. Oracle: the

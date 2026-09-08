@@ -10902,18 +10902,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             fail("component graph provider identity is duplicated")
         if isinstance(semantics, Mapping):
             provider_semantics[identity] = semantics
-    pointer_names = llvm_pointer_globals(
-        (resolved_llvm_path, adapter_llvm_path))
-    pointer_function_names = llvm_pointer_functions(
-        (resolved_llvm_path, adapter_llvm_path))
-    llvm_return_profiles = llvm_function_return_profiles(
-        (resolved_llvm_path, adapter_llvm_path))
-    ptrtoint_function_names = llvm_ptrtoint_functions(
-        (resolved_llvm_path, adapter_llvm_path))
-    pointer_integer_relations = llvm_pointer_integer_relations(
-        (resolved_llvm_path, adapter_llvm_path))
-    nonnull_select_pointer_calls = llvm_nonnull_select_pointer_calls(
-        (resolved_llvm_path, adapter_llvm_path))
+    # New images compile the adapter inside the authenticated resolved IR.
+    # Historical images carry a separate adapter object and need its source
+    # too; reading it twice for a linked image duplicates function identities.
+    llvm_paths = ((resolved_llvm_path, adapter_llvm_path)
+                  if "successor.linux-console-adapter.bpf.o" in
+                  image_manifest["artifacts"] else (resolved_llvm_path,))
+    pointer_names = llvm_pointer_globals(llvm_paths)
+    pointer_function_names = llvm_pointer_functions(llvm_paths)
+    llvm_return_profiles = llvm_function_return_profiles(llvm_paths)
+    ptrtoint_function_names = llvm_ptrtoint_functions(llvm_paths)
+    pointer_integer_relations = llvm_pointer_integer_relations(llvm_paths)
+    nonnull_select_pointer_calls = llvm_nonnull_select_pointer_calls(llvm_paths)
     pointer_provenance = load_pointer_provenance(
         pointer_provenance_path, resolved_llvm_path)
     pointer_symbol_ids = {

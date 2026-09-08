@@ -1212,6 +1212,31 @@ def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+def expose_llvm_imports(text: str, importer: str) -> str:
+    """Expose private definitions explicitly referenced by another LLVM unit.
+
+    The former ELF merge linked these definitions by symbol name.  Preserve
+    that source composition at LLVM link time without exporting other private
+    definitions or altering their bodies, types, or object initializers.
+    """
+    identifier = r'(?:"(?:[^"\\]|\\.)*"|[-a-zA-Z$._0-9]+)'
+    imports = set(re.findall(
+        rf"^declare\s+[^@\n]*@({identifier})\(", importer, re.MULTILINE))
+    imports.update(re.findall(
+        rf"^@({identifier})\s*=\s*external\b", importer, re.MULTILINE))
+    function = re.compile(
+        rf"^(define\s+)(internal|private)(\s+[^@\n]*@({identifier})\()",
+        re.MULTILINE)
+    global_value = re.compile(
+        rf"^(@({identifier})\s*=\s*)(internal|private)(\s+)", re.MULTILINE)
+    text = function.sub(lambda match: (
+        match[1] + "hidden" + match[3] if match[4] in imports else match[0]),
+        text)
+    return global_value.sub(lambda match: (
+        match[1] + "hidden" + match[4] if match[2] in imports else match[0]),
+        text)
+
+
 def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, Any]]]:
     """Expose direct runtime pointer loads to the upstream verifier backend.
 
@@ -2320,9 +2345,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
              str(assembly_object), *(str(path) for _, path in assembly_inputs)],
             stage, "successor semantic assembly link")
         assembly_parsed = parse_x86_object(assembly_object)
+        # Launch and console code must share the same LLVM provenance and
+        # code-generation path as the functions it calls.  A later ELF merge
+        # hides its roots and argument flow from the authoritative sidecar.
+        adapter_source = (pathlib.Path(__file__).resolve().parent /
+                          "target-successor-linux-console-adapter.ll")
+        adapter_ir = adapter_source.read_text(encoding="utf-8")
+        link_inputs = []
+        for source_path in (graph_dir / "successor.whole.ll",
+                            providers_dir / "canonical-providers.ll"):
+            link_input = stage / (source_path.stem + ".link-input.ll")
+            link_input.write_text(expose_llvm_imports(
+                source_path.read_text(encoding="utf-8"), adapter_ir),
+                encoding="utf-8")
+            link_inputs.append(str(link_input))
         linked_ir = stage / "successor.resolved.ll"
-        run([str(llvm_link), "-S", str(graph_dir / "successor.whole.ll"),
-             str(providers_dir / "canonical-providers.ll"), "-o", str(linked_ir)],
+        run([str(llvm_link), "-S", *link_inputs, str(adapter_source),
+             "-o", str(linked_ir)],
             stage, "successor provider LLVM link")
         externalized_ir, externalized_variadic_frames = \
             target_source_closure.externalize_generated_variadic_frames(
@@ -3436,16 +3475,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                  f"-bpf-stack-size={args.successor_stack_arena_bytes}",
                  str(linked_ir), "-o", str(bpf)], stage,
                 "successor resolved BPF code generation")
-        adapter_source = (pathlib.Path(__file__).resolve().parent /
-                          "target-successor-linux-console-adapter.ll")
-        adapter_object = stage / "successor.linux-console-adapter.bpf.o"
-        run([str(clang), "-target", "bpf", "-O2", "-g", "-c",
-             str(adapter_source), "-o", str(adapter_object)], stage,
-            "successor Linux console ABI adapter code generation")
-        parsed = merge_bpf_objects(
-            elf_audit.parse_elf(bpf, allow_duplicate_section_names=True),
-            elf_audit.parse_elf(
-                adapter_object, allow_duplicate_section_names=True))
+        parsed = elf_audit.parse_elf(bpf, allow_duplicate_section_names=True)
         undefined = sorted({value["name"] for value in parsed["symbols"]
                             if value["section_index"] == whole_image.SHN_UNDEF and
                             value["name"]})
@@ -3633,7 +3663,6 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         artifacts = {}
         artifact_names = [
             "successor.resolved.ll", "successor.resolved.bpf.o",
-            "successor.linux-console-adapter.bpf.o",
             "successor.koperations.x86_64.o",
             "successor.assembly.x86_64.o",
             "load-sections.ndjson", "load-symbols.ndjson",
