@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (canonical per-CPU memory reads retained)
+Last updated: 2026-09-08 (upstream arena stored-pointer execution measured)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -35,6 +35,25 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 `results/rollback-continuity-model-20260908/matrix.md`.
 
 ## Live baseline (2026-09-08)
+
+- The three-case upstream storage experiment ran in real four-vCPU KVM with
+  the pinned kernel source and `CONFIG_NET=y` (required by upstream test-run).
+  Array storage and an arena load without address-space conversion both rejected
+  the scalar dereference. The arena cast case produced 71 JIT bytes, executed,
+  returned 42 and updated the pointed-to word from 41 to 42. Raw output:
+  `results/arena-pointer-storage-20260908-v2/stdout.txt`. This is a mechanism
+  diagnostic, not compiler-generated workload or BusyBox evidence. The compiler
+  config now selects the upstream execution facility; the original compiler
+  image is preserved. Production lowering still needs LLVM-derived identity,
+  lifetime and authority across pointer stores/loads, plus a consistent arena
+  representation. Do not infer these facts from cast acceptance.
+- The local GLM source inspection ended without a report or experiment. Direct
+  assistant recovery produced the storage experiment above. A tentative legacy
+  runtime-root deferral patch was set aside when generation correctly rejected
+  the mismatched verifier/executor closure. Rebuilding that superseded custom
+  executor is not the current delivery path; raw diagnostics remain under
+  `results/runtime-object-deferral-20260908/`. No production source from that
+  attempt was retained.
 
 - Eligible directly rooted per-CPU GS reads now emit actual BPF loads for the
   authenticated operation descriptor and selected CPU storage address. The
