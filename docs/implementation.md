@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (independent upstream BPF backend builds the full image)
+Last updated: 2026-09-08 (LLVM-derived per-CPU pointer storage reaches real admission)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -35,6 +35,25 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 `results/rollback-continuity-model-20260908/matrix.md`.
 
 ## Live baseline (2026-09-08)
+
+- The LLVM pass now exposes authenticated, directly rooted per-CPU pointer
+  reads as real typed loads. Full v67 contains 1,098 such loads and one source
+  storage contract; the BusyBox request binds 180 root relocations to the
+  selected CPU's actual eight-byte slot. Scalar/unknown/under-aligned operands
+  retain their previous handling. The sidecar explicitly leaves pointee
+  authority unproved; there is no initializer substitution or scalar retag.
+  Source alias relationships must be represented before enabling broader LLVM
+  alias optimization. The current inlining/verification-only path is retained.
+- Full image, portals and request generation passed; 68 focused tests passed.
+  Request: 1,466 components, 146,409 instructions and 7,094 compiler-call records.
+  Real four-vCPU compiler v67 still rejects the credential-member dereference
+  at 115057 after the actual LLVM-derived load at 115056; 471 instructions
+  processed. No artifact or BusyBox success. Build evidence:
+  `results/llvm-percpu-pointer-storage-20260908/`; raw failure:
+  `results/upstream-jit-busybox-compiler-20260908-llvm-percpu-v67/`.
+  The Qwen worker encountered a provider stream error before editing source;
+  direct assistant recovery implemented and tested this step. Its partial session
+  remains under `results/llvm-percpu-worker-20260908/`.
 
 - The successor image builder now selects the BPF backend independently from
   its source frontend and serializes LLVM 18 IR to bitcode for upstream LLVM
@@ -404,9 +423,10 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
    closure. Remove the dependence on unreachable registration and unverified
    call/loop restoration, and consume upstream-produced bytes through exact
    runtime admission. Do not repeat the closed section-call, export, frame or
-   API repairs. Start with v58's generated launch-root pointer provenance failure in
-   `pcpu_setup_first_chunk`, then the v55 credential and v54 address-conversion
-   paths; preserve their actual loads and calls. Loop termination and signed address offsets must be verified
+   API repairs. Start with v67's live stored task/credential pointer identity and lifetime
+   obligations. Its per-CPU source storage is now explicit in LLVM, while the
+   loaded pointee remains unproved. Carry real producers, stores, copies, calls
+   and reclamation through the source contract; preserve actual loads and calls. Loop termination and signed address offsets must be verified
    for the real executed semantics. Oracle: the
    focused suite stays green, the generic source/LLVM pass plus KOperation
    backend carry the bound or pointer-return fact for each case (no workload,

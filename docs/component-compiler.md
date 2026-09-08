@@ -43,6 +43,26 @@ accepts in textual IR. It does not grant arena pointer authority or change the
 kernel BTF identity. Both compiler executable hashes are recorded in the image
 manifest; reused bytecode must retain its actual BPF compiler identity.
 
+## Per-CPU pointer storage
+
+Authenticated GS reads of directly rooted, aligned pointer-valued per-CPU
+objects are lowered in the LLVM pass to actual pointer loads. The sidecar binds
+the source global, section, extent and alignment to the selected CPU instance.
+Integer consumers retain the loaded bits through `ptrtoint`; scalar-valued,
+under-aligned and unresolved source operands keep their existing lowering.
+Python authenticates this storage record and packages its relocation.
+
+Storage identity does not grant authority over the loaded pointee. The record
+explicitly marks pointer-value authority as unproved, so the upstream verifier
+still rejects an unproved dereference. No initializer is substituted for a live
+load, and no arena cast or pointer-lifetime claim is introduced.
+
+The CPU root is a separate LLVM global bound to existing storage at packaging.
+The current post-transform pipeline performs inlining/verification and disables
+LLVM optimization at BPF code generation. Broader alias-based optimization
+requires expressing the root's alias relationship with original accesses to
+that CPU storage first.
+
 ## Trust and admission boundary
 
 The candidate contract is not allowed to define its own security semantics.

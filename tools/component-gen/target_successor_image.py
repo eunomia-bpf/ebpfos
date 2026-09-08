@@ -21,6 +21,7 @@ import sys
 import tempfile
 from typing import Any, Mapping, Sequence
 
+import percpu_pointer_roots
 import elf_audit
 import source_component
 import target_component_graph
@@ -1681,6 +1682,8 @@ def load_relocations(parsed: Mapping[str, Any],
                         "runtime_segment", "minimum_bytes", "object_lifetime",
                         "arena_root_symbol", "mutability")}
                        if "runtime_segment" in root else {}),
+                    **({key: root[key] for key in percpu_pointer_roots.FIELDS}
+                       if "percpu_source_symbol" in root else {}),
                     "application": "successor-runtime-map-value-relocation",
                     "donor_resource": False, "native_fallback": 0,
                 })
@@ -2434,6 +2437,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 linked_ir.read_text(encoding="utf-8"))
         lowered_ir, runtime_pointer_loads = lower_direct_runtime_pointer_loads(
             externalized_ir)
+        if provenance_pass is not None:
+            try:
+                lowered_ir = percpu_pointer_roots.annotate_reads(lowered_ir, graph_providers)
+            except ValueError as error:
+                fail(str(error))
         linked_ir.write_text(lowered_ir, encoding="utf-8")
         provenance_sidecar = None
         provenance_kfuncs = {}
@@ -2622,7 +2630,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "typed_gep_use_count", "use_effect",
                 "verifier_object_span",
             }
-            if ((set(provenance_payload) - {"runtime_object_roots"}) != {
+            if ((set(provenance_payload) - {"runtime_object_roots", "percpu_pointer_roots"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
                     "bounded_scalar_address_offsets",
@@ -3494,7 +3502,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 provenance_roots[record["arena_root_symbol"]] = record
             for record in arena_member_pointers:
                 provenance_roots[record["arena_root_symbol"]] = record
-            for record in provenance_payload.get("runtime_object_roots", []):
+            try:
+                percpu_pointer_roots.validate(provenance_payload.get("percpu_pointer_roots", []))
+            except ValueError as error:
+                fail(str(error))
+            for record in (provenance_payload.get("runtime_object_roots", []) +
+                           provenance_payload.get("percpu_pointer_roots", [])):
                 symbol = record["arena_root_symbol"]
                 if symbol in provenance_roots:
                     fail("LLVM runtime object root identity is duplicated")

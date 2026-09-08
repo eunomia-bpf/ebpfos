@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import percpu_pointer_roots
 import runtime_object_roots
 import percpu_read_lowering
 
@@ -5972,7 +5973,7 @@ def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
-    if (set(payload) - {"runtime_object_roots"}) != {
+    if (set(payload) - {"runtime_object_roots", "percpu_pointer_roots"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
@@ -6967,7 +6968,12 @@ def load_pointer_provenance(
     payload["mutable_root_relations"] = [
         mutable, progress_induction, pointer_link, mutable_propagation,
         *arena_pointer_identities, *arena_member_pointers,
-        *payload.get("runtime_object_roots", [])]
+        *payload.get("runtime_object_roots", []),
+        *payload.get("percpu_pointer_roots", [])]
+    try:
+        percpu_pointer_roots.validate(payload.get("percpu_pointer_roots", []))
+    except ValueError as error:
+        fail(str(error))
     return payload
 
 
@@ -8196,6 +8202,17 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         program[output_place + 8:output_place + 16] !=
                         bytes(8)):
                     fail("LLVM mutable arena root relocation is not canonical")
+                root_offset = 0
+                if "percpu_source_symbol" in record:
+                    if any(relocation.get(key) != record.get(key)
+                           for key in percpu_pointer_roots.FIELDS):
+                        fail("LLVM per-CPU storage relocation differs from its source")
+                    try:
+                        root_offset = percpu_pointer_roots.storage_offset(
+                            record, symbols, symbol_runtime_offset, percpu_delta,
+                            runtime_bytes)
+                    except ValueError as error:
+                        fail(str(error))
                 object_view = None
                 if "runtime_segment" in record:
                     object_view = pointer_provenance.get(
@@ -8216,7 +8233,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     program[output_place + 1] & 15)
                 struct.pack_into("<i", program, output_place + 4,
                                  object_view["slot"] if object_view else 1)
-                struct.pack_into("<i", program, output_place + 12, 0)
+                struct.pack_into("<i", program, output_place + 12, root_offset)
                 addresses.append({
                     "instruction": output_place // 8,
                     "relocation_id": relocation["id"],
@@ -8225,7 +8242,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "arena": (object_view["name"] if object_view else
                               "successor-runtime-layout"),
                     "arena_slot": object_view["slot"] if object_view else 1,
-                    "arena_offset": 0, "provider_id": record["identity"],
+                    "arena_offset": root_offset, "provider_id": record["identity"],
+                    **({"percpu_source_symbol": record["percpu_source_symbol"],
+                        "cpu": cpu, "pointer_value_authority": "unproved"}
+                       if "percpu_source_symbol" in record else {}),
                     **({"runtime_object": object_view} if object_view else {}),
                     "runtime_virtual_base": runtime_virtual_base,
                     "runtime_arena_bytes": runtime_bytes,

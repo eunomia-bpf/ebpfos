@@ -189,6 +189,9 @@ void LLVMSetVolatile(LLVMValueRef, int);
 int LLVMGetVolatile(LLVMValueRef);
 unsigned LLVMGetOrdering(LLVMValueRef);
 unsigned LLVMGetAlignment(LLVMValueRef);
+unsigned LLVMGetPointerAddressSpace(LLVMTypeRef);
+LLVMAttributeRef LLVMGetStringAttributeAtIndex(LLVMValueRef, unsigned, const char *, unsigned);
+const char *LLVMGetStringAttributeValue(LLVMAttributeRef, unsigned *);
 void LLVMSetAlignment(LLVMValueRef, unsigned);
 LLVMValueRef LLVMConstNull(LLVMTypeRef);
 LLVMValueRef LLVMBuildPhi(LLVMBuilderRef, LLVMTypeRef, const char *);
@@ -6554,6 +6557,8 @@ void emit_runtime_object_roots(std::ostream &out, LLVMModuleRef module,
   out << "\n  ],\n";
 }
 
+#include "percpu_pointer_lowering.inc"
+
 } // namespace
 
 int main(int argc, char **argv) {
@@ -6588,6 +6593,8 @@ int main(int argc, char **argv) {
     LLVMContextDispose(context);
     fail(detail);
   }
+
+  const auto percpu_pointer_roots = lower_percpu_pointer_reads(context, module);
 
   const std::vector<TerminalEffectCall> terminal_effect_calls =
       discover_terminal_effect_calls(module);
@@ -6965,6 +6972,7 @@ guard_arena_offset(context, builder, relation.null_compare,
           << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v41\",\n"
           ;
   emit_runtime_object_roots(sidecar, module, runtime_virtual_base, runtime_bytes);
+  emit_percpu_pointer_roots(sidecar, percpu_pointer_roots, runtime_virtual_base, runtime_bytes);
   sidecar << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {
