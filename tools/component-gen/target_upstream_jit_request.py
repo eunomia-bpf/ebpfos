@@ -6982,17 +6982,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     raw_symbols = {value["id"]: value for value in symbols
                    if isinstance(value.get("id"), str)}
 
-    def pointer_load_provider(provider: Mapping[str, Any] | None) \
-            -> Mapping[str, Any] | None:
-        if provider is None:
-            return None
-        matches = [pointer_load_providers[identity]
-                   for identity in provider.get("identities", [])
-                   if identity in pointer_load_providers]
-        if len(matches) > 1:
-            fail("runtime pointer load aliases multiple generated providers")
-        return matches[0] if matches else None
-
     def call_provider(relocation: Mapping[str, Any]) -> Mapping[str, Any] | None:
         provider = by_identity.get(relocation.get("provider_id"))
         if provider is not None:
@@ -7038,9 +7027,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             if provider is None or provider["arena_offset"] != target_place:
                 fail("linked canonical BPF call lacks a function entry")
             linked_calls[owner["id"]][place] = provider
-            if pointer_load_provider(provider) is None:
-                direct_sites[owner["id"]][place] = provider
-                edges[owner["id"]].add(provider["id"])
+            direct_sites[owner["id"]][place] = provider
+            edges[owner["id"]].add(provider["id"])
     for relocation in relocations:
         if relocation.get("target_arena") != "successor-code":
             continue
@@ -7053,8 +7041,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         owner_relocations[owner["id"]].append(dict(relocation))
         provider = call_provider(relocation)
         if relocation.get("relocation") == "R_BPF_64_32" and provider:
-            if pointer_load_provider(provider) is not None:
-                continue
             if place in direct_sites[owner["id"]]:
                 fail("canonical BPF call site has duplicate providers")
             direct_sites[owner["id"]][place] = provider
@@ -8106,20 +8092,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             })
         for source_place, provider in linked_calls[owner["id"]].items():
             output_place = output_start + source_place - owner["arena_offset"]
-            pointer_loader = pointer_load_provider(provider)
-            if pointer_loader is not None:
-                program[output_place + 1] = 0
-                struct.pack_into("<i", program, output_place + 4,
-                                 BPF_FUNC_KTIME_GET_NS)
-                calls.append({
-                    "instruction": output_place // 8,
-                    "binding_kind": "generated-runtime-pointer-load",
-                    "provider_id": pointer_loader["provider_id"],
-                    "volatile": pointer_loader["volatile"],
-                    "original_call_site": source_place // 8,
-                    "native_fallback": 0,
-                })
-                continue
             if source_place in preserved_places:
                 target = entry_offsets[provider["id"]]
                 displacement = (target - output_place) // 8 - 1
@@ -8262,21 +8234,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 })
             elif kind == "R_BPF_64_32" and provider is not None:
                 program[output_place] = BPF_CALL
-                pointer_loader = pointer_load_provider(provider)
-                if pointer_loader is not None:
-                    program[output_place + 1] = 0
-                    struct.pack_into("<i", program, output_place + 4,
-                                     BPF_FUNC_KTIME_GET_NS)
-                    calls.append({
-                        "instruction": output_place // 8,
-                        "relocation_id": relocation["id"],
-                        "binding_kind": "generated-runtime-pointer-load",
-                        "provider_id": pointer_loader["provider_id"],
-                        "volatile": pointer_loader["volatile"],
-                        "original_call_site": source_place // 8,
-                        "native_fallback": 0,
-                    })
-                elif source_place in preserved_places:
+                if source_place in preserved_places:
                     target = entry_offsets[provider["id"]]
                     displacement = (target - output_place) // 8 - 1
                     if not -(1 << 31) <= displacement < (1 << 31):
@@ -10025,104 +9983,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "native_fallback": 0,
         })
 
+    # Mutable runtime snapshots do not prove immutable pointer slots.  Keep
+    # the actual loads, including generated load functions and volatile reads,
+    # in the ordinary canonical call graph instead of substituting a helper
+    # or a frozen null/map pointer.
     frozen_pointer_loads = []
-    for binding in calls:
-        if binding.get("binding_kind") != "generated-runtime-pointer-load":
-            continue
-        instruction = binding["instruction"]
-        input_instruction = instruction - 2
-        matches = [value for value in addresses
-                   if value["instruction"] == input_instruction and
-                   value.get("binding_kind") == "upstream-map-value-relocation"]
-        if len(matches) != 1:
-            continue
-        address = matches[0]
-        pointer_slot = address["arena_offset"]
-        if pointer_slot + 8 > runtime_image_bytes:
-            fail("generated runtime pointer load escapes its frozen slot")
-        pointer_value = struct.unpack_from("<Q", runtime_image,
-                                           pointer_slot)[0]
-        call_place = instruction * 8
-        input_place = input_instruction * 8
-        if (program[input_place] != BPF_LDDW or
-                program[input_place + 1] & 15 != 1 or
-                program[input_place + 1] >> 4 != BPF_PSEUDO_MAP_VALUE or
-                program[call_place] != BPF_CALL):
-            continue
-        target_offset = None
-        if pointer_value == 0:
-            program[call_place:call_place + 8] = bytes(
-                [BPF_MOV64_IMM, 0, 0, 0, 0, 0, 0, 0])
-            admission = "immutable-runtime-null-pointer-load"
-        elif (runtime_virtual_base <= pointer_value <
-              runtime_virtual_base + runtime_bytes):
-            target_offset = pointer_value - runtime_virtual_base
-            program[input_place + 1] = (BPF_PSEUDO_MAP_VALUE << 4)
-            struct.pack_into("<i", program, input_place + 12, target_offset)
-            program[call_place:call_place + 8] = bytes(
-                [BPF_MOV64_REG, 0, 0, 0, 0, 0, 0, 0])
-            admission = "immutable-runtime-map-value-pointer-load"
-        else:
-            continue
-        binding["binding_kind"] = "upstream-frozen-runtime-pointer-load"
-        binding["pointer_slot_offset"] = pointer_slot
-        binding["frozen_pointer_value"] = pointer_value
-        binding["target_arena_offset"] = target_offset
-        address["pointer_load_binding"] = binding["provider_id"]
-        frozen_pointer_loads.append({
-            "instruction": instruction,
-            "provider_id": binding["provider_id"],
-            "volatile": binding["volatile"],
-            "pointer_slot_symbol_id": address["provider_id"],
-            "pointer_slot_offset": pointer_slot,
-            "frozen_pointer_value": pointer_value,
-            "target_arena_offset": target_offset,
-            "admission": admission,
-        })
-
     frozen_pointers = []
-    for address in addresses:
-        if (address.get("binding_kind") != "upstream-map-value-relocation" or
-                address.get("provider_id") not in pointer_symbol_ids):
-            continue
-        instruction = address["instruction"]
-        place = instruction * 8
-        load_place = place + 16
-        if load_place + 8 > len(program):
-            fail("typed pointer materialization escapes canonical program")
-        pointer_slot = address["arena_offset"]
-        if pointer_slot + 8 > runtime_image_bytes:
-            fail("typed pointer slot escapes frozen successor runtime")
-        pointer_value = struct.unpack_from("<Q", runtime_image, pointer_slot)[0]
-        if not (runtime_virtual_base <= pointer_value <
-                runtime_virtual_base + runtime_bytes):
-            continue
-        target_offset = pointer_value - runtime_virtual_base
-        destination = program[place + 1] & 15
-        load_registers = program[load_place + 1]
-        if (program[place] != BPF_LDDW or
-                program[load_place] != 0x79 or
-                load_registers & 15 != destination or
-                load_registers >> 4 != destination or
-                struct.unpack_from("<h", program, load_place + 2)[0] or
-                struct.unpack_from("<i", program, load_place + 4)[0]):
-            continue
-        struct.pack_into("<i", program, place + 12, target_offset)
-        program[load_place:load_place + 8] = bytes(
-            [BPF_MOV64_REG, destination | destination << 4, 0, 0, 0, 0, 0, 0])
-        address["binding_kind"] = \
-            "upstream-frozen-pointer-map-value-relocation"
-        address["pointer_slot_offset"] = pointer_slot
-        address["arena_offset"] = target_offset
-        address["frozen_pointer_value"] = pointer_value
-        frozen_pointers.append({
-            "instruction": instruction,
-            "pointer_symbol_id": address["provider_id"],
-            "pointer_slot_offset": pointer_slot,
-            "frozen_pointer_value": pointer_value,
-            "target_arena_offset": target_offset,
-            "admission": "immutable-runtime-pointer-slot",
-        })
 
     scalar_pointer_offset_projections = project_scalar_pointer_offsets(
         program, selected, body_offsets, scalar_pointer_offset_candidates,

@@ -1218,8 +1218,9 @@ def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, A
     Opaque LLVM pointers retain the source type, but the BPF instruction that
     loads one from ordinary global state is otherwise indistinguishable from
     a scalar load.  Keep the load in generated canonical BPF and give the
-    admission packer an identity-bound call site at which it can recover the
-    frozen null or successor-arena pointer provenance.
+    admission packer an identity-bound function in the canonical call graph.
+    The actual load must execute; a snapshot null or arena address is not
+    proof that the slot is immutable or that its pointee remains live.
     """
     pattern = re.compile(
         r"^(?P<indent>\s*)(?P<result>%[-\w.]+)\s*=\s*load\s+"

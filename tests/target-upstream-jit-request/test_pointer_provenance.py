@@ -341,6 +341,68 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_runtime_pointer_loader_preserves_actual_read(self):
+    for relocated in (False, True):
+      for volatile in (False, True):
+        with self.subTest(relocated=relocated, volatile=volatile):
+          load = struct.pack("<BBhi", request.BPF_LDX_DW, 0x10, 0, 0)
+          exit_insn = struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0)
+          code = (struct.pack("<BBhi", request.BPF_CALL, 0x10, 0,
+                              -1 if relocated else 1) + exit_insn +
+                  load + exit_insn)
+          symbols = [dict(id="sha256:" + digest * 64, name=name,
+                          arena="successor-code", arena_offset=offset,
+                          bytes=16, symbol_type=2, bind=1,
+                          donor_resource=False)
+                     for digest, name, offset in (("1", "entry", 0),
+                                                  ("2", "loader", 16))]
+          relocation = dict(id="sha256:" + "3" * 64,
+                            relocation="R_BPF_64_32",
+                            target_arena="successor-code",
+                            target_arena_offset=0, provider_id=symbols[1]["id"])
+          provenance = {key: [] for key in (
+              "bounded_scalar_address_offsets", "constant_countdown_loops",
+              "koperation_induction_loops", "masked_pointer_indices",
+              "pointer_traversal_loops", "quiescent_retry_chunks",
+              "read_consistency_retry_loops", "read_only_pointer_returns",
+              "records", "scalar_pointer_offsets", "terminal_effect_calls",
+              "terminal_sink_loops")}
+          provenance.update(llvm_sha256="sha256:" + "4" * 64,
+                            sidecar_sha256="sha256:" + "5" * 64)
+          args = dict(code=code, symbols=symbols,
+                      relocations=[relocation] if relocated else [],
+                      portals=[], provider_semantics={},
+                      pointer_load_providers={symbols[1]["id"]: dict(
+                          provider_id=symbols[1]["id"], volatile=volatile)},
+                      sections=[], linker_instances=[], runtime_symbols=[],
+                      applied_relocations=[], runtime_layout=[],
+                      runtime_image=bytes(8), runtime_virtual_base=0x100000,
+                      runtime_arena_bytes=4096, pointer_symbol_ids=set(),
+                      pointer_function_names=set(), llvm_return_profiles={},
+                      ptrtoint_function_names=set(), pointer_integer_relations=[],
+                      nonnull_select_pointer_calls=[], pointer_provenance=provenance,
+                      cpu=0, percpu_delta=0, root="entry")
+          program, metadata = request.pack_program(**args)
+          start = next(item["body_instruction"] * 8 for item in
+                       metadata["component_layout"] if
+                       item["component_identity"] == symbols[0]["id"])
+          opcode, registers, offset, displacement = struct.unpack_from(
+              "<BBhi", program, start)
+          self.assertEqual((opcode, registers, offset),
+                           (request.BPF_CALL, 0x10, 0))
+          target = start + 8 + displacement * 8
+          loader_start = next(item["body_instruction"] * 8 for item in
+                              metadata["component_layout"] if
+                              item["component_identity"] == symbols[1]["id"])
+          # A real callee may have an entry prologue.  Check both the target
+          # identity and the unmodified memory-read body.
+          loader_entry = next(item["entry_instruction"] * 8 for item in
+                              metadata["component_layout"] if
+                              item["component_identity"] == symbols[1]["id"])
+          self.assertEqual(target, loader_entry)
+          self.assertEqual(program[loader_start:loader_start + 16],
+                           load + exit_insn)
+
   def test_packer_preserves_loaded_pointer_instead_of_container(self):
     canonical = b"".join((
         struct.pack("<BBhi", request.BPF_LDX_DW, 0x11, 16, 0),

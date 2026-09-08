@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (actual pointer loads retained; credential provenance failure)
+Last updated: 2026-09-08 (runtime load functions retained; launch-root provenance failure)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -11,19 +11,41 @@ no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
 
+- Generated runtime pointer-load functions now participate in the ordinary
+  canonical call graph, with their complete byte-load bodies preserved.
+  Removed snapshot substitution for both helper and direct global pointer
+  loads, including volatile reads. The real v56 request retains 222 calls to
+  the two loader functions and zero projected calls to those functions;
+  209 helper and eight direct frozen-pointer substitutions from v55 are gone.
+  Focused suite: 47/47. The new linked/relocated, ordinary/volatile regression
+  produces four assertion failures against the prior implementation and passes
+  after the correction. Other projection families still remain.
+- Latest real four-vCPU incremental compiler evidence:
+  `results/upstream-jit-busybox-compiler-20260908-runtime-pointer-loads-v56/`.
+  **Failed**, with no artifact or BusyBox success. The launch root's actual
+  loads of `__ebpfos_successor_pcpu_alloc_info` and
+  `__ebpfos_successor_pcpu_base` yield scalars. Its retained call to
+  `pcpu_setup_first_chunk` fails on the first field access at offset 56:
+  `R0 invalid mem access 'scalar'`, after 12 processed instructions. Raw trace
+  call target 142451 corresponds to request target 142455 after verifier
+  fixups; do not identify functions by unadjusted trace offsets.
+  Next: represent these generated launch roots with LLVM-derived admitted
+  object identity/bounds/authority, then propagate actual pointee contracts.
+  Mutable snapshot values alone are not such a contract.
+
 - Removed Python's generic substitution of pointer loads with container-pointer
   MOVs. Upstream now receives the actual load; all 3,192 substituted sites from
   v54 retain their original bytes in v55, with no pointer-load relocation or
   dependent traversal projection records. The new packer regression fails
   against the previous implementation and passes with the correction; focused
   suite: 46/46. Other historical projections remain and are not admission proof.
-- Latest real four-vCPU incremental compiler evidence:
+- Earlier real four-vCPU incremental compiler evidence:
   `results/upstream-jit-busybox-compiler-20260908-real-pointer-loads-v55/`.
   **Failed**, no artifact or BusyBox success. In `alloc_fs_context`, instruction
   115203 loads the credential pointer from current-task offset 1360; instruction
   115206 writes offset 120 through that value and upstream rejects
-  `R9 invalid mem access 'scalar'` after 483 processed instructions. This is the
-  current frontier, preceding v54's kfree failure. The source/LLVM representation
+  `R9 invalid mem access 'scalar'` after 483 processed instructions. This preceded
+  v54's kfree failure; v56 now exposes the launch-root failure before it. The source/LLVM representation
   must carry admitted object identity and write authority through the real
   current-task/credential edge. Container substitution or scalar retagging is
   not a repair. The retained current-task KOperation placeholder also requires
@@ -174,8 +196,9 @@ no native business-logic fallback.
    closure. Remove the dependence on unreachable registration and unverified
    call/loop restoration, and consume upstream-produced bytes through exact
    runtime admission. Do not repeat the closed section-call, export, frame or
-   API repairs. Start with the v54 `kfree` virtual/physical address conversion
-   rejection on the now-retained entry path. Loop termination and signed address offsets must be verified
+   API repairs. Start with v56's generated launch-root pointer provenance failure in
+   `pcpu_setup_first_chunk`, then the v55 credential and v54 address-conversion
+   paths; preserve their actual loads and calls. Loop termination and signed address offsets must be verified
    for the real executed semantics. Oracle: the
    focused suite stays green, the generic source/LLVM pass plus KOperation
    backend carry the bound or pointer-return fact for each case (no workload,
