@@ -11104,6 +11104,99 @@ def migrate_frozen_runtime_state(
     return bytes(image), count, records
 
 
+def rebind_frozen_scheduler_fields(source, image, old_symbols, symbols, layout,
+                                   instances, virtual_base, *, old_layout_identity, new_layout_identity):
+    """Replay explicit generated pointer fields, never discover pointers in bytes.
+
+    The authenticated per-CPU manifest names each field and its generated value.
+    Resolve those identities through unique, equal-sized old/new compiler objects.
+    This is frozen construction replay, not a live task/lifetime inference.
+    """
+    if (not isinstance(old_layout_identity, str) or
+            not re.fullmatch(r"sha256:[0-9a-f]{64}", old_layout_identity) or
+            old_layout_identity != new_layout_identity):
+        fail("generated scheduler compiler layout identity changed")
+    sections = {v["load_section_id"]: v for v in layout}
+    new_by_name = collections.defaultdict(list)
+    for symbol in symbols:
+        if symbol.get("arena") in {"successor-state", "successor-constant"} and symbol.get("bytes", 0) > 0:
+            new_by_name[symbol.get("name")].append(symbol)
+    old = [v for v in old_symbols if v.get("bytes", 0) > 0 and
+           isinstance(v.get("virtual_offset"), int)]
+
+    def resolve(address, width, writable=False, percpu=False):
+        offset = address - virtual_base
+        candidates = [v for v in old if v["virtual_offset"] <= offset and
+                      offset + width <= v["virtual_offset"] + v["bytes"]]
+        # Section aliases are not object identity certificates.
+        candidates = [v for v in candidates if len(new_by_name[v.get("name")]) == 1]
+        if len(candidates) != 1:
+            fail("generated scheduler field lacks one stable compiler object")
+        previous = candidates[0]
+        target = new_by_name[previous["name"]][0]
+        if percpu and not previous.get("section", "").startswith(".data..percpu"):
+            fail("generated scheduler field lacks per-CPU source identity")
+        extent = sections.get(target.get("section_id"))
+        if writable and target.get("arena") != "successor-state":
+            fail("generated scheduler field is not writable source state")
+        if (target["bytes"] != previous["bytes"] or extent is None or
+                not 0 <= target["section_offset"] <= extent["bytes"] - target["bytes"]):
+            fail("generated scheduler field compiler object bounds changed")
+        relative = offset - previous["virtual_offset"]
+        return (extent["virtual_offset"] + target["section_offset"] + relative,
+                previous["name"], relative)
+
+    result = bytearray(image)
+    records, patched = [], {}
+    for instance in instances:
+        delta = instance.get("percpu_delta")
+        if (instance.get("owner") != "successor-typed-percpu-arena" or
+                instance.get("native_fallback") != 0 or instance.get("donor_resource") is not False or
+                not isinstance(delta, int) or not 0 <= delta <= 0x7fffffff):
+            fail("generated scheduler per-CPU identity is invalid")
+        for field, value_key, field_delta in (
+                ("runqueue_current_address", "runqueue_current_task", delta),
+                ("runqueue_idle_address", "runqueue_idle_task", delta),
+                ("scheduler_task_class_address", "scheduler_task_class", 0)):
+            place, value = instance.get(field), instance.get(value_key)
+            if not all(isinstance(v, int) and not isinstance(v, bool) for v in (place, value)):
+                fail("generated scheduler pointer certificate is malformed")
+            is_percpu = field != "scheduler_task_class_address"
+            if is_percpu and not (instance.get("virtual_address", -1) <= place and
+                    place + 8 <= instance.get("virtual_address", -1) + instance.get("bytes", 0)):
+                fail("generated scheduler field escapes its per-CPU instance")
+            new_place, owner, relative = resolve(
+                place - field_delta, 8, writable=True, percpu=is_percpu)
+            new_place += field_delta
+            if is_percpu and not (instance["virtual_address"] <= virtual_base + new_place and
+                    virtual_base + new_place + 8 <= instance["virtual_address"] + instance["bytes"]):
+                fail("generated scheduler destination escapes its per-CPU instance")
+            new_value, pointee, pointee_relative = resolve(value, 1)
+            new_value += virtual_base
+            old_place = place - virtual_base
+            if (not 0 <= old_place <= len(source) - 8 or
+                    not 0 <= new_place <= len(result) - 8):
+                fail("generated scheduler field escapes frozen runtime")
+            if struct.unpack_from("<Q", source, old_place)[0] != value:
+                fail("generated scheduler field differs from frozen certificate")
+            if (new_place not in patched and
+                    struct.unpack_from("<Q", result, new_place)[0] != value):
+                fail("generated scheduler destination differs from preserved field")
+            encoded = struct.pack("<Q", new_value)
+            for index, byte in enumerate(encoded):
+                if new_place + index in patched and patched[new_place + index] != byte:
+                    fail("generated scheduler pointer fields overlap")
+                patched[new_place + index] = byte
+            result[new_place:new_place + 8] = encoded
+            records.append({"cpu": instance["cpu"], "field": field,
+                            "owner_symbol": owner, "owner_offset": relative,
+                            "target_symbol": pointee, "target_offset": pointee_relative,
+                            "source_place": place, "place": virtual_base + new_place,
+                            "previous_value": value, "value": new_value,
+                            "source_instance_identity": instance["id"]})
+    return bytes(result), records
+
+
 def generate(args: argparse.Namespace) -> dict[str, Any]:
     graph_dir = pathlib.Path(args.component_graph).resolve()
     image_dir = pathlib.Path(args.successor_image).resolve()
@@ -11244,12 +11337,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     runtime_image = runtime_source
     migrated_symbols = 0
     frozen_initializer_relocations = []
+    generated_scheduler_relocations = []
     if runtime_source_image_sha != image_manifest_sha:
         state_path = authenticated_artifact(image_dir, image_manifest, "successor-state.bin")
         runtime_image, migrated_symbols, frozen_initializer_relocations = migrate_frozen_runtime_state(
             runtime_source, load_ndjson(runtime_symbols_path), symbols,
             load_ndjson(runtime_layout_path), load_ndjson(relocations_path),
             load_ndjson(applied_relocations_path), state_path.read_bytes(), runtime_virtual_base)
+        runtime_image, generated_scheduler_relocations = rebind_frozen_scheduler_fields(
+            runtime_source, runtime_image, load_ndjson(runtime_symbols_path), symbols,
+            load_ndjson(runtime_layout_path), list(percpu_instances.values()), runtime_virtual_base,
+            old_layout_identity=runtime_manifest.get("inputs", {}).get(
+                "process_layout_lineage", {}).get("vmlinux_sha256"),
+            new_layout_identity=graph_manifest.get("inputs", {}).get("vmlinux_sha256"))
     provenance_base = image_manifest.get("inputs", {}).get(
         "llvm_pointer_provenance_runtime_base")
     provenance_arena_bytes = image_manifest.get("inputs", {}).get(
@@ -11436,6 +11536,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             },
             "root": metadata,
             "runtime_state_migration": {
+                "generated_scheduler_relocations": generated_scheduler_relocations,
                 "required": runtime_source_image_sha != image_manifest_sha,
                 "stable_symbols_migrated": migrated_symbols,
                 "frozen_initializer_relocations": frozen_initializer_relocations,

@@ -9,6 +9,10 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
+## Immediate real workload execution (2026-09-08)
+
+The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
 ## Source reference operations (2026-09-08)
 
 Generic descriptor-authenticated add/subtract/exchange/compare-exchange now
@@ -35,7 +39,7 @@ relocation certificates and pristine new-image addends:857 fields rebound in
 real v32->v71 packaging, including current_task and init_task's credential link;
 2 runtime-initialized fields are preserved explicitly. Bounds, overlapping
 copies and certificate failures have regression coverage (81-test suite PASS).
-Evidence: `results/frozen-initializer-rebase-20260908-v73/`. Generated runtime
+Evidence: `results/frozen-initializer-rebase-20260908-v73/`. Generated scheduler pointer replay now rebinds12 explicit fields across4 CPUs under matching compiled-layout identity (110 tests PASS; results/frozen-scheduler-rebind-20260908-v74/). Remaining generated runtime
 pointer lineage and per-CPU clones still require their own authenticated update;
 this is not general live-state migration or allocation lifetime proof.
 

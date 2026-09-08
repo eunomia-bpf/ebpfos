@@ -193,3 +193,12 @@ files and concrete delivery evidence honestly.”
 ---
 
 让里面的 assistant 带着本地模型去快速推进, 确保迭代到符合 osdi 的程度. 然后我们的 research skills 也得作为 submdoule 安装到这两个 repo 里面
+
+
+## Immediate execution priority (2026-09-08)
+
+The owning coordination task relayed the user’s exact request:
+
+“ebpf os 这个让它尽快去推进和去跑”
+
+Continue the existing implementation into the actual BusyBox/KVM execution path now; preserve active work, diagnose real failures, implement repairs and rerun. Fixtures and generated requests are not completed BusyBox execution.
