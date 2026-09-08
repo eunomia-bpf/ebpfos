@@ -341,6 +341,33 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_packer_preserves_loaded_pointer_instead_of_container(self):
+    canonical = b"".join((
+        struct.pack("<BBhi", request.BPF_LDX_DW, 0x11, 16, 0),
+        struct.pack("<BBhi", request.BPF_LDX_DW, 0x10, 0, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0)))
+    symbol = dict(id="sha256:" + "12" * 32, name="load_pointee",
+                  arena="successor-code", arena_offset=0,
+                  bytes=len(canonical), symbol_type=2, bind=1,
+                  donor_resource=False)
+    provenance = {key: [] for key in (
+        "bounded_scalar_address_offsets", "constant_countdown_loops",
+        "koperation_induction_loops", "masked_pointer_indices",
+        "pointer_traversal_loops", "quiescent_retry_chunks",
+        "read_consistency_retry_loops", "read_only_pointer_returns",
+        "records", "scalar_pointer_offsets", "terminal_effect_calls",
+        "terminal_sink_loops")}
+    provenance.update(llvm_sha256="sha256:" + "56" * 32,
+                      sidecar_sha256="sha256:" + "34" * 32)
+    program, metadata = request.pack_program(
+        canonical, [symbol], [], [], {}, {}, [], [], [], [], [], b"\0",
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+        provenance, 0, 0, "load_pointee")
+    start = metadata["component_layout"][0]["body_instruction"] * 8
+    self.assertEqual(program[start:start + len(canonical)], canonical)
+    self.assertEqual(metadata["verifier_pointer_load_relocations"], [])
+    self.assertEqual(metadata["verifier_pointer_traversal_projections"], [])
+
   def test_frame_budget_preserves_entry_calls_before_deep_overflow(self):
     symbols, relocations, code = [], [], bytearray()
     for index in range(10):

@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (real BusyBox entry calls retained; kfree translation failure)
+Last updated: 2026-09-08 (actual pointer loads retained; credential provenance failure)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -11,6 +11,24 @@ no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
 
+- Removed Python's generic substitution of pointer loads with container-pointer
+  MOVs. Upstream now receives the actual load; all 3,192 substituted sites from
+  v54 retain their original bytes in v55, with no pointer-load relocation or
+  dependent traversal projection records. The new packer regression fails
+  against the previous implementation and passes with the correction; focused
+  suite: 46/46. Other historical projections remain and are not admission proof.
+- Latest real four-vCPU incremental compiler evidence:
+  `results/upstream-jit-busybox-compiler-20260908-real-pointer-loads-v55/`.
+  **Failed**, no artifact or BusyBox success. In `alloc_fs_context`, instruction
+  115203 loads the credential pointer from current-task offset 1360; instruction
+  115206 writes offset 120 through that value and upstream rejects
+  `R9 invalid mem access 'scalar'` after 483 processed instructions. This is the
+  current frontier, preceding v54's kfree failure. The source/LLVM representation
+  must carry admitted object identity and write authority through the real
+  current-task/credential edge. Container substitution or scalar retagging is
+  not a repair. The retained current-task KOperation placeholder also requires
+  an actual verified result contract before admission.
+
 - Frame-budget repair now handles deepest overflows first instead of cutting
   shallow incoming calls. All ten direct calls in the BusyBox launch root are
   now real BPF PSEUDO_CALLs, including per-CPU/scheduler initialization,
@@ -19,12 +37,13 @@ no native business-logic fallback.
   the entry calls. Focused suite: 45/45. The v54 request has 1,463 components
   and 146,649 instructions; this does not remove all deeper placeholders or
   the unreachable registration prologue.
-- Latest real four-vCPU incremental compiler evidence:
+- Earlier real four-vCPU incremental compiler evidence:
   `results/upstream-jit-busybox-compiler-20260908-entry-calls-v54/`.
   **Failed**, with no artifact: `kfree`, packed instruction 16627, adds an
   unbounded scalar address translation to a map-value pointer. The upstream
-  verifier processed 1,043 instructions before rejecting it. This replaces
-  the small v53 projection as the current compiler frontier. Next source/LLVM
+  verifier processed 1,043 instructions before rejecting it. This replaced
+  the small v53 projection; v55 now exposes an earlier unsound pointer-load
+  substitution. Subsequent source/LLVM
   work must express the actual virtual/physical address conversion with
   admitted arena provenance; do not restore placeholder calls to recover a
   misleading compiler PASS, or retag the scalar in Python.

@@ -10130,32 +10130,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         pointer_provenance["sidecar_sha256"],
         pointer_provenance["llvm_sha256"])
 
+    # A load's result is not its source/container address.  Preserve the real
+    # load so upstream verification sees the actual pointee representation.
+    # Use-based Python candidates do not establish allocation identity or
+    # authority, and verifying a MOV then restoring a native load cannot do
+    # so either.  LLVM must express any required admitted-root conversion.
     pointer_loads = []
-    for candidate in pointer_load_candidates:
-        owner = selected_by_id[candidate["owner_component_identity"]]
-        output_place = (body_offsets[owner["id"]] + candidate["place"] -
-                        owner["arena_offset"])
-        if program[output_place] == BPF_MOV64_REG:
-            continue
-        original = candidate["original_instruction"]
-        if program[output_place:output_place + 8] != original:
-            fail("typed pointer load changed before verifier projection")
-        destination = candidate["destination_register"]
-        source = candidate["source_register"]
-        program[output_place:output_place + 8] = bytes([
-            BPF_MOV64_REG, destination | source << 4, 0, 0, 0, 0, 0, 0])
-        identity = source_component.stable_id(
-            "upstream-verifier-typed-pointer-load-v1",
-            owner["id"], candidate["place"], original)
-        pointer_loads.append({
-            "instruction": output_place // 8,
-            "identity": identity,
-            "owner_component_identity": owner["id"],
-            "original_bpf_instruction": original.hex(),
-            "verifier_placeholder": "BPF_MOV64_REG",
-            "publication_requires_identity_bound_native_load": True,
-            "native_fallback": 0,
-        })
 
     pointer_traversal_projections = project_pointer_traversal_loops(
         program, selected, body_offsets, pointer_loads,
