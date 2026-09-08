@@ -7,7 +7,8 @@ changed. The guest never dereferences the loaded value. This is diagnostic
 operation evidence, not BusyBox or the canonical full workload gate.
 
 69 focused tests passed. The retained full source module passes LLVM verify
-with 1,194 reads and 14 stores over three roots; source-accesses.json retains
+with 1,194 reads over nine roots and 14 stores to three of those roots;
+source-accesses.json retains
 the dynamic writers including __switch_to. Function/direct-call memory-effect
 summaries are invalidated after materialization. The final correction produces
 byte-identical operation.bin to the executed fixture (SHA256 in identity.txt

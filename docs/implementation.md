@@ -38,7 +38,7 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 
 - The source transform now preserves typed per-CPU pointer stores as well as
   immediate-address and memory-operand reads. Full-module LLVM verification
-  passes with 1,194 reads and 14 stores across three storage roots, including
+  passes with 1,194 reads across nine roots and 14 stores to three of those roots, including
   the actual `%next` argument written by `__switch_to`. It never substitutes
   an initializer for changing task state. Changed functions and their direct
   callers lose obsolete memory-effect summaries; broader alias optimization
