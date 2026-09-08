@@ -8580,8 +8580,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     percpu_memory_writes = percpu_read_lowering.lower_stores(
         program, calls, addresses, all_symbols, provider_semantics,
         cpu, percpu_delta, runtime_image_bytes)
+    percpu_atomic_updates = percpu_read_lowering.lower_increments(
+        program, calls, addresses, all_symbols, provider_semantics,
+        cpu, percpu_delta, runtime_image_bytes)
     lowered_percpu_instructions = {v["instruction"] for v in
-                                  percpu_memory_reads + percpu_memory_writes}
+        percpu_memory_reads + percpu_memory_writes + percpu_atomic_updates}
     for owner in selected:
         for relocation in owner_relocations[owner["id"]]:
             place = relocation["target_arena_offset"]
@@ -10818,6 +10821,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "percpu_koperation_specializations": percpu_specializations,
         "canonical_percpu_memory_reads": percpu_memory_reads,
         "canonical_percpu_memory_writes": percpu_memory_writes,
+        "canonical_percpu_atomic_updates": percpu_atomic_updates,
         "immutable_sentinel_loop_specializations":
             sentinel_loop_specializations,
         "verifier_mutable_retry_specializations":

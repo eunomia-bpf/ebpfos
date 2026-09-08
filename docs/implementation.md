@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (canonical per-CPU stores retained and executed)
+Last updated: 2026-09-08 (canonical per-CPU counter updates retained and executed)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -35,6 +35,23 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 `results/rollback-continuity-model-20260908/matrix.md`.
 
 ## Live baseline (2026-09-08)
+
+- The current request now retains 264 plain per-CPU increments/decrements
+  (237/27) as upstream BPF atomic updates. Exact void descriptor, duplicate
+  source-object identity, alignment, bounds and straight-line setup are
+  checked. Eight cases executed in one real four-vCPU KVM guest: ordinary
+  values and wraparound at 32/64 bits, nonzero neighboring words preserved,
+  full-map readback correct, 378 upstream JIT bytes. Evidence:
+  `results/canonical-percpu-rmw-boundaries-20260908/`. This is sequential
+  operation evidence, not a concurrent lifetime/ownership proof.
+- Full compiler v64 still fails after 472 instructions at the actual
+  current-task scalar dereference, trace 115199. Raw output:
+  `results/upstream-jit-busybox-compiler-20260908-percpu-rmw-v64/`.
+  No BusyBox admission or workload success. The local read-only pointer-contract
+  review ended without a report; its partial session is preserved under
+  `results/pointer-contract-review-20260908/`. Direct recovery produced the
+  counter update implementation. The next load-bearing blocker remains LLVM
+  identity, lifetime and authority across the stored task/credential pointers.
 
 - The current BusyBox request now retains 17 authenticated, directly rooted
   GS stores as real BPF writes instead of time-helper placeholders. Source

@@ -1,0 +1,7 @@
+4000c8f27517a64a68711244b404389727aa241bb67b814d30e28d114efa987e  /tmp/opencode/percpu-rmw-boundary-fixture/operation.bin
+7c00268a30fa30dd6607ee099596e9d095fc1684f0f7e85573537c610181efa2  /workspaces/repository/tests/arena-pointer-storage/operation.bpf.c
+07ea00846078480f4aaa609d0d58b57ecee0d8ec743e52339d440c757fb8a8ea  /workspaces/repository/tests/percpu-memory-store/guest.c
+be095fc82fb370f20dd98c90231e066e4ef0eec71444a15f605cfa50231aa2ad  /tmp/tmp.KOcDW8opFv/root/bin/probe
+d83b0a92067c49b31dffe66971791ec3beb4d4aaecf9c84aa267a51929cacb17  /tmp/tmp.KOcDW8opFv/initramfs.cpio
+e8d41ec09216d5f5293a55187ef9dba5127fa6c6cb7613ba3a44f00f892f9418  .build/kernel-x86_64-arena-storage/arch/x86/boot/bzImage
+1a8efcb166c0226cdfcf4327958c9ef4b0ad9f287e4b375178def1e3a670a445  .build/kernel-x86_64-arena-storage/.config

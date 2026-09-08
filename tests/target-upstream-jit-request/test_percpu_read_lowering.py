@@ -103,3 +103,45 @@ class PerCpuWriteTest(unittest.TestCase):
             before = copy.deepcopy(args)
             self.assertEqual(percpu_read_lowering.lower_stores(*args),[])
             self.assertEqual(args,before)
+
+
+class PerCpuIncrementTest(unittest.TestCase):
+    @staticmethod
+    def fixture(width=4, amount=1):
+        args = fixture(width)
+        template = ('inc' if amount == 1 else 'dec') + ('l' if width == 4 else 'q') + ' %gs:$0'
+        args[4]['provider'].update(template=template,signature='void(ptr,ptr)',
+            constraints='=*m,*m,~{dirflag},~{fpsr},~{flags}',
+            arguments=[dict(type='ptr',value_kind='dynamic') for _ in range(2)],
+            template_sha256='sha256:' + hashlib.sha256(template.encode()).hexdigest())
+        args[0][16:16] = struct.pack('<BBhi',0x18,0x22,0,1)+struct.pack('<BBhi',0,0,0,64)
+        args[1][0]['instruction'] = 4
+        args[2].append(dict(args[2][0],instruction=2))
+        return args
+
+    def test_increments_preserve_width_and_signed_amount(self):
+        for width in (4,8):
+            for amount in (-1,1):
+                args = self.fixture(width,amount)
+                records = percpu_read_lowering.lower_increments(*args)
+                self.assertEqual(len(records),1)
+                self.assertEqual(struct.unpack_from('<BBhi',args[0],32),
+                                 (0xc3 if width == 4 else 0xdb,0x21,0,0))
+                self.assertEqual(struct.unpack_from('<i',args[0],20)[0],amount)
+                self.assertEqual(struct.unpack_from('<i',args[0],28)[0],0 if amount == 1 else -1)
+                self.assertEqual(len(args[2]),1)
+                self.assertNotIn('verifier_placeholder_identity',args[1][0])
+                self.assertEqual(args[2][0]['arena_offset'],192)
+
+    def test_alias_mismatch_branch_and_unaligned_storage_stay_unresolved(self):
+        for case in ('identity','address','branch','unaligned','extent','flags'):
+            args = self.fixture()
+            if case == 'identity': args[2][1]['provider_id'] = 'other'
+            if case == 'address': args[2][1]['arena_offset'] = 128
+            if case == 'branch': args[0].extend(struct.pack('<BBhi',0x05,0,-4,0))
+            if case == 'unaligned': args[6] = 1
+            if case == 'extent': args[3]['object']['bytes'] = 2
+            if case == 'flags': args[4]['provider']['signature'] = 'i8(ptr,ptr)'
+            before = copy.deepcopy(args)
+            self.assertEqual(percpu_read_lowering.lower_increments(*args),[])
+            self.assertEqual(args,before)
