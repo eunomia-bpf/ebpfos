@@ -404,7 +404,9 @@ actual object disassembly are retained in
 `results/llvm-pointer-copy-execution-20260908-v69/`. This is not proof of
 map-stored pointer authority or successor application continuity.
 
-The copy fixture invokes the production exact-copy lowering function directly.
-The complete pass still expands stack-local copies earlier; the diagnostic
-therefore does not establish full-pipeline preservation of stack copies. The
-actual non-stack `prepare_creds` copy uses the restored intrinsic path.
+Both the stack-local and non-stack copy paths now restore the intrinsic through
+one helper. Stack destination alignment is retained from the original alloca
+and checked constant subobject offset. Add the final argument `stack-copy` to
+the fixture command to exercise the earlier stack-local path. Its emitted BPF
+is identical to the executed v69 operation; the v70 source and compiler identity
+are retained in `results/llvm-stack-copy-preservation-20260908-v70/`.

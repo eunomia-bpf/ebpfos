@@ -1,0 +1,10 @@
+python3 -m unittest discover -s tests/target-upstream-jit-request
+python3 tests/percpu-pointer-storage/generate.py /tmp/opencode/v70-stack-copy-execution tests/percpu-pointer-storage/copy-operation.ll stack-copy
+cmp /tmp/opencode/v70-stack-copy-execution/operation.bin /tmp/opencode/v69-copy-execution/operation.bin
+
+Full integration:
+clang++ -std=c++17 tools/component-gen/ebpfos_pointer_provenance_pass.cpp $(llvm-config --cxxflags --ldflags) -l:libLLVM.so.18.1 -o .build/selfhost-successor-tools/ebpfos-pointer-provenance-v70
+python3 -m unittest discover -s tests/target-upstream-jit-request
+python3 tools/component-gen/target_successor_image.py --component-graph .build/selfhost-successor-component-graph --canonical-providers .build/selfhost-successor-canonical-providers --koperation-closure .build/selfhost-successor-koperation-closure --kernel-out .build/kernel-x86_64-selfhost-successor --clang-bpf .build/llvm19/usr/bin/clang-19 --llvm-pointer-provenance-pass .build/selfhost-successor-tools/ebpfos-pointer-provenance-v70 --llvm-pointer-provenance-vmlinux .build/kernel-x86_64-selfhost-compiler-kvm/vmlinux --llvm-pointer-provenance-runtime-base 0xffffffff90000000 --llvm-pointer-provenance-runtime-bytes 33554432 --successor-stack-arena-bytes 32768 --output .build/selfhost-successor-load-image-compiler-kvm-v70
+python3 tools/component-gen/target_successor_portals.py --component-graph .build/selfhost-successor-component-graph --successor-image .build/selfhost-successor-load-image-compiler-kvm-v70 --output .build/selfhost-successor-portals-compiler-kvm-v70
+python3 tools/component-gen/target_upstream_jit_request.py --component-graph .build/selfhost-successor-component-graph --successor-image .build/selfhost-successor-load-image-compiler-kvm-v70 --portals .build/selfhost-successor-portals-compiler-kvm-v70 --runtime-image .build/selfhost-successor-layout-runtime-compiler-kvm-v32 --cpu 0 --root __ebpfos_successor_linux_busybox_echo_launch --pointer-provenance .build/selfhost-successor-load-image-compiler-kvm-v70/llvm-pointer-provenance.json --output /tmp/opencode/v70-llvm-copy

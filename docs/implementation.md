@@ -36,6 +36,19 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 
 ## Live baseline (2026-09-08)
 
+- The earlier stack-local copy path now also restores `llvm.memcpy` and retains
+  destination alignment proved from the alloca and constant slice offset.
+  Strict intrinsic/legacy sidecar variants and all 69 focused tests pass. The
+  fixture compiled through this production path is byte-identical to the
+  executed v69 BPF, so its copied-pointer dereference oracle remains applicable
+  without another VM run. Evidence:
+  `results/llvm-stack-copy-preservation-20260908-v70/`.
+  Full v70 image, portals and request pass with 66 stack-copy and 234 non-stack
+  contracts; 1,466 components, 146,403 instructions and 7,085 compiler-call
+  records. The full BPF object has no external memcpy symbol.
+  This closes premature copy expansion in both supported paths; the loaded
+  allocation's identity, lifetime and authority remain open.
+
 - Exact bounded copies now retain canonical `llvm.memcpy` semantics instead of
   becoming volatile integer pairs. The existing call's operands, attributes,
   metadata and false volatility flag survive. Sidecars distinguish intrinsic
@@ -49,7 +62,7 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
   Full v69 image/portals/request pass: 234 copy contracts, including the actual
   136-byte `prepare_creds` call; 1,466 components, 146,398 instructions and
   7,085 compiler-call records. The fixture invokes the exact-copy lowering
-  directly; earlier stack-local copy expansion remains separate open work.
+  directly; the following stack-local change closes that earlier expansion gap.
   This removes premature copy expansion; it does not prove allocation lifetime
   or make ARRAY-stored task/credential pointers dereferenceable. BusyBox remains
   incomplete; continue source allocation, publication and reclamation contracts.

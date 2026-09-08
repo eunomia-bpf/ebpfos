@@ -5249,24 +5249,24 @@ entry:
       self.assertEqual(stack_copy["slice_length"], 24)
       self.assertEqual(stack_copy["destination_alignment"], 16)
       self.assertEqual(stack_copy["source_alignment"], 16)
-      self.assertEqual(stack_copy["load_width_bytes"], 8)
-      self.assertEqual(stack_copy["store_width_bytes"], 8)
-      self.assertEqual(stack_copy["load_count"], 3)
-      self.assertEqual(stack_copy["store_count"], 3)
-      self.assertEqual(stack_copy["emitted_load_alignment"], 8)
-      self.assertEqual(stack_copy["emitted_store_alignment"], 8)
+      self.assertEqual(stack_copy["load_width_bytes"], 0)
+      self.assertEqual(stack_copy["store_width_bytes"], 0)
+      self.assertEqual(stack_copy["load_count"], 0)
+      self.assertEqual(stack_copy["store_count"], 0)
+      self.assertEqual(stack_copy["emitted_load_alignment"], 0)
+      self.assertEqual(stack_copy["emitted_store_alignment"], 0)
       self.assertFalse(stack_copy["input_is_volatile"])
-      self.assertTrue(stack_copy["emitted_loads_volatile"])
-      self.assertTrue(stack_copy["emitted_stores_volatile"])
+      self.assertFalse(stack_copy["emitted_loads_volatile"])
+      self.assertFalse(stack_copy["emitted_stores_volatile"])
       self.assertEqual(
           stack_copy["identity"],
           "llvm-exact-aligned-stack-local-copy:exact_stack_copy:3->"
-          "__ebpfos_component_llvm_memcpy_p0_p0_i64:56:32:24:16:16:8:3:3")
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64:56:32:24:16:16:0:0:0")
       self.assertEqual(
           stack_copy["relation_kind"],
           "bounded-stack-local-subobject-copy")
       self.assertEqual(
-          stack_copy["transform"], "llvm-exact-stack-copy-load-stores")
+          stack_copy["transform"], "llvm-stack-local-copy-intrinsic")
       self.assertEqual(
           stack_copy["write_effect"],
           "caller-stack-local-subobject-copy")
@@ -5278,12 +5278,12 @@ entry:
       self.assertEqual(full_stack_copy["slice_length"], 24)
       self.assertEqual(full_stack_copy["destination_alignment"], 8)
       self.assertEqual(full_stack_copy["source_alignment"], 8)
-      self.assertEqual(full_stack_copy["load_count"], 3)
-      self.assertEqual(full_stack_copy["store_count"], 3)
+      self.assertEqual(full_stack_copy["load_count"], 0)
+      self.assertEqual(full_stack_copy["store_count"], 0)
       self.assertEqual(
           full_stack_copy["identity"],
           "llvm-exact-aligned-stack-local-copy:exact_full_stack_copy:2->"
-          "__ebpfos_component_llvm_memcpy_p0_p0_i64:24:0:24:8:8:8:3:3")
+          "__ebpfos_component_llvm_memcpy_p0_p0_i64:24:0:24:8:8:0:0:0")
       for accepted_function in (
           "exact_stack_copy", "exact_full_stack_copy"):
         accepted_ir = re.search(
@@ -5292,18 +5292,10 @@ entry:
         self.assertNotIn(
             "call void @__ebpfos_component_llvm_memcpy_p0_p0_i64",
             accepted_ir.group(0))
-        self.assertEqual(
-            accepted_ir.group(0).count("load volatile i64"), 3)
-        self.assertEqual(
-            accepted_ir.group(0).count("store volatile i64"), 3)
-        self.assertEqual(
-            len(re.findall(
-                r"load volatile i64, ptr [^\n]+, align 8",
-                accepted_ir.group(0))), 3)
-        self.assertEqual(
-            len(re.findall(
-                r"store volatile i64 [^\n]+, ptr [^\n]+, align 8",
-                accepted_ir.group(0))), 3)
+        self.assertIn("call void @llvm.memcpy.p0.p0.i64(", accepted_ir.group(0))
+        self.assertIn("i64 24, i1 false", accepted_ir.group(0))
+        self.assertNotIn("load volatile i64", accepted_ir.group(0))
+        self.assertNotIn("store volatile i64", accepted_ir.group(0))
       for rejected_function in (
           "reject_dynamic_stack_copy", "reject_ambiguous_stack_copy",
           "reject_out_of_bounds_stack_copy",
@@ -5499,6 +5491,40 @@ entry:
                        "typed-gep-only")
       self.assertTrue(nested_member_pointer["fail_closed_on_ambiguity"])
       request.load_pointer_provenance(sidecar, transformed)
+      legacy_stack = dict(stack_copy)
+      legacy_stack.update({
+          "transform": "llvm-exact-stack-copy-load-stores",
+          "load_count": 3, "store_count": 3,
+          "load_width_bytes": 8, "store_width_bytes": 8,
+          "emitted_load_alignment": 8, "emitted_store_alignment": 8,
+          "emitted_loads_volatile": True, "emitted_stores_volatile": True,
+          "identity": stack_copy["identity"].removesuffix(":0:0:0") + ":8:3:3",
+      })
+      def validate_stack_copy(record):
+        copy_payload = json.loads(json.dumps(payload))
+        copy_payload["stack_local_copies"] = [record]
+        copy_sidecar = tmp_path / "stack-copy-variant.json"
+        copy_sidecar.write_text(json.dumps(copy_payload))
+        return request.load_pointer_provenance(copy_sidecar, transformed)
+      validate_stack_copy(stack_copy)
+      validate_stack_copy(legacy_stack)
+      for original, replacement in ((stack_copy, legacy_stack),
+                                    (legacy_stack, stack_copy)):
+        for field in (
+            "transform", "load_count", "store_count", "load_width_bytes",
+            "store_width_bytes", "emitted_load_alignment",
+            "emitted_store_alignment", "emitted_loads_volatile",
+            "emitted_stores_volatile", "identity",
+        ):
+          with self.subTest(stack_copy_field=field):
+            hybrid = dict(original)
+            hybrid[field] = replacement[field]
+            with self.assertRaises(request.RequestError):
+              validate_stack_copy(hybrid)
+      for field, value in (("load_count", 0.0), ("store_width_bytes", False),
+                           ("transform", "unknown")):
+        with self.assertRaises(request.RequestError):
+          validate_stack_copy(dict(stack_copy, **{field: value}))
       for field in (
           "load_width_bytes", "store_width_bytes",
           "emitted_load_alignment", "emitted_store_alignment"):

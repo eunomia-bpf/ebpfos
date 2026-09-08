@@ -6261,6 +6261,13 @@ def load_pointer_provenance(
                 set(record) != stack_local_copy_required
                 for record in stack_local_copies)):
         fail("stack-local copy schema changed")
+    if any(type(record[field]) is not int
+                   for record in stack_local_copies
+                   for field in ("call_instruction_ordinal", "alloca_object_span", "slice_offset",
+                     "slice_length", "destination_alignment", "source_alignment",
+                     "load_width_bytes", "store_width_bytes", "load_count", "store_count",
+                     "emitted_load_alignment", "emitted_store_alignment")):
+        fail("stack-local copy numeric field is invalid")
     stack_local_copy_keys = [
         (record["caller_function"], record["call_instruction_ordinal"],
          record["callee_function"])
@@ -6292,16 +6299,16 @@ def load_pointer_provenance(
                 record["source_alignment"] < 8 or
                 record["source_alignment"] &
                 (record["source_alignment"] - 1) != 0 or
-                record["load_width_bytes"] != 8 or
-                record["store_width_bytes"] != 8 or
-                record["emitted_load_alignment"] != 8 or
-                record["emitted_store_alignment"] != 8 or
+                record["load_width_bytes"] != width or
+                record["store_width_bytes"] != width or
+                record["emitted_load_alignment"] != width or
+                record["emitted_store_alignment"] != width or
                 record["slice_length"] % 8 != 0 or
-                record["load_count"] != record["slice_length"] // 8 or
-                record["store_count"] != record["slice_length"] // 8 or
+                record["load_count"] != count or
+                record["store_count"] != count or
                 record["input_is_volatile"] is not False or
-                record["emitted_loads_volatile"] is not True or
-                record["emitted_stores_volatile"] is not True or
+                record["emitted_loads_volatile"] is not volatile or
+                record["emitted_stores_volatile"] is not volatile or
                 record["identity"] !=
                 f"llvm-exact-aligned-stack-local-copy:"
                 f"{record['caller_function']}:"
@@ -6311,16 +6318,22 @@ def load_pointer_provenance(
                 f"{record['slice_offset']}:"
                 f"{record['slice_length']}:"
                 f"{record['destination_alignment']}:"
-                f"{record['source_alignment']}:8:"
+                f"{record['source_alignment']}:{width}:"
                 f"{record['load_count']}:{record['store_count']}" or
                 record["relation_kind"] !=
                 "bounded-stack-local-subobject-copy" or
-                record["transform"] !=
-                "llvm-exact-stack-copy-load-stores" or
+                record["transform"] not in (
+                    "llvm-exact-stack-copy-load-stores",
+                    "llvm-stack-local-copy-intrinsic") or
                 record["write_effect"] !=
                 "caller-stack-local-subobject-copy" or
                 record["fail_closed_on_ambiguity"] is not True
-                for record in stack_local_copies)):
+                for record in stack_local_copies
+                for intrinsic in (record["transform"] ==
+                                  "llvm-stack-local-copy-intrinsic",)
+                for width, count, volatile in (
+                    (0, 0, False) if intrinsic else
+                    (8, record["slice_length"] // 8, True),))):
         fail("stack-local copy identity is invalid")
     arena_identity_required = {
         "arena_root_symbol", "call_instruction_ordinal", "callee_function",
