@@ -1,0 +1,2 @@
+ACTUAL_SOURCE_STORAGE_LOWERINGS=0
+The final narrower source rule has no admissible load in the current whole image. Existing v72b BusyBox rejection is not resolved.

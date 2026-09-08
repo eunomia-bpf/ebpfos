@@ -1,0 +1,3 @@
+The source rule preserves the live pointer load and requires an executed dominating source store. It supports closed stable global alternatives only, not dynamic allocation lifetime.21 host tests pass. The final fixture matches the exact previously executed KVM bytes; no redundant VM run was performed.
+
+Full v75 canonical code/state/constant bytes equal v72b; the final rule transforms zero loads in the BusyBox closure. BusyBox admission and execution are still incomplete. Latest real full compiler failure: results/upstream-jit-busybox-compiler-20260908-v72b/,108463 scalar reload and108464 invalid dereference,412 processed instructions.

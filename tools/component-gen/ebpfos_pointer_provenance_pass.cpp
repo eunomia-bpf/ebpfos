@@ -6532,6 +6532,7 @@ void emit_runtime_object_roots(std::ostream &out, LLVMModuleRef module,
 
 #include "percpu_pointer_lowering.inc"
 #include "atomic_pointer_lowering.inc"
+#include "source_pointer_storage.inc"
 
 } // namespace
 
@@ -6570,6 +6571,7 @@ int main(int argc, char **argv) {
 
   const auto percpu_pointer_roots = lower_percpu_pointer_accesses(context, module);
   lower_source_atomics(context, module);
+  lower_source_pointer_storage(context, module);
 
   const std::vector<TerminalEffectCall> terminal_effect_calls =
       discover_terminal_effect_calls(module);

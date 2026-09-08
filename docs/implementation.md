@@ -13,6 +13,24 @@ no native business-logic fallback.
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
 
+## Live stable-object storage (2026-09-08)
+
+The production LLVM pass now follows closed internal pointer-slot stores, exact
+field offsets, calls and copies; a dominating executed source store is required
+before replacing load consumers with a live identity choice between stable
+source objects. Unknown writes, alias escapes, external initialization and
+assembly accesses remain unsupported.21 tests pass; actual four-CPU KVM executes
+dynamic choices1/0/1 with results11/29/11 (23 verifier instructions,100 JIT bytes).
+Evidence: `results/source-pointer-storage-execution-20260908-v1/`.
+
+The full v75 image passes but canonical code/state/constant bytes equal v72b.
+The final restricted rule finds zero applicable loads in this current BusyBox
+closure. This does NOT fix current_task/credential admission. Continue source
+allocation identity, publication, reference protection and reclamation with a
+consistent verifier-visible representation; no scalar casts or initialized-root
+substitution. The latest actual compiler rejection remains the v72b KVM run
+recorded above. Retain the v75 image as a validated unchanged-code build.
+
 ## Source reference operations (2026-09-08)
 
 Generic descriptor-authenticated add/subtract/exchange/compare-exchange now

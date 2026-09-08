@@ -298,6 +298,7 @@ selfhost-successor-closure-check:
 	@python3 tests/target-source-closure/test_target_source_closure.py
 	@python3 tests/target-source-closure/test_allocation_attributes.py
 	@python3 tests/atomic-source-lowering/test_atomic_source.py
+	@python3 tests/test_source_pointer_storage.py
 	@python3 tests/target-source-closure/test_target_component_providers.py
 	@python3 tests/target-source-closure/test_target_koperation_providers.py
 	@python3 tests/target-source-closure/test_target_successor_portals.py
