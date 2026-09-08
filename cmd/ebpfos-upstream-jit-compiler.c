@@ -22,7 +22,7 @@
 #endif
 
 #define REQUEST_VERSION 4U
-#define ARTIFACT_VERSION 1U
+#define ARTIFACT_VERSION 2U
 #define MAX_ARENAS 8U
 #define MAX_KFUNC_RELOCATIONS 32U
 #define MAX_TERMINAL_KOP_PAIRS 32U
@@ -70,7 +70,23 @@ struct upstream_jit_artifact {
 	unsigned char jited_sha256[32];
 	char verifier_source_sha256[65];
 	char x86_jit_source_sha256[65];
+	unsigned char reserved_tail[6];
+	uint32_t function_count;
+	uint32_t function_record_bytes;
+	unsigned char functions_sha256[32];
 };
+
+struct upstream_jit_function {
+	uint64_t address;
+	uint64_t offset;
+	uint32_t bytes;
+	uint32_t reserved;
+};
+
+_Static_assert(sizeof(struct upstream_jit_artifact) == 376,
+	       "upstream JIT artifact ABI drift");
+_Static_assert(sizeof(struct upstream_jit_function) == 24,
+	       "upstream JIT function ABI drift");
 
 _Static_assert(sizeof(struct upstream_jit_request) == 384,
 	       "upstream JIT request ABI drift");
@@ -246,6 +262,9 @@ int main(int argc, char **argv)
 	union bpf_attr attr = { 0 };
 	uint64_t *ksyms = NULL;
 	uint32_t *func_lens = NULL;
+	struct upstream_jit_function *functions;
+	size_t function_bytes;
+	uint64_t function_offset = 0;
 	unsigned char request_digest[32];
 	void *input, *log, *xlated, *jited;
 	int maps[MAX_ARENAS];
@@ -469,6 +488,25 @@ int main(int argc, char **argv)
 	}
 	if (program_info(program_fd, &info, xlated, jited, ksyms, func_lens))
 		return fail("upstream-artifact-read", NULL);
+	if (!info.nr_jited_ksyms ||
+	    info.nr_jited_ksyms != info.nr_jited_func_lens)
+		return fail("upstream-function-layout", NULL);
+	function_bytes = (size_t)info.nr_jited_ksyms * sizeof(*functions);
+	functions = mmap(NULL, function_bytes, PROT_READ | PROT_WRITE,
+			 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if (functions == MAP_FAILED)
+		return fail("function-layout-map", NULL);
+	for (index = 0; index < info.nr_jited_ksyms; index++) {
+		if (!ksyms[index] || !func_lens[index] ||
+		    ksyms[index] > UINT64_MAX - func_lens[index])
+			return fail("upstream-function-extent", NULL);
+		functions[index].address = ksyms[index];
+		functions[index].offset = function_offset;
+		functions[index].bytes = func_lens[index];
+		function_offset += func_lens[index];
+	}
+	if (function_offset != info.jited_prog_len)
+		return fail("upstream-function-coverage", NULL);
 	memcpy(artifact.magic, artifact_magic, sizeof(artifact.magic));
 	artifact.program_id = info.id;
 	artifact.request_bytes = status.st_size;
@@ -481,12 +519,16 @@ int main(int argc, char **argv)
 	       sizeof(artifact.request_sha256));
 	sha256(xlated, info.xlated_prog_len, artifact.xlated_sha256);
 	sha256(jited, info.jited_prog_len, artifact.jited_sha256);
+	artifact.function_count = info.nr_jited_ksyms;
+	artifact.function_record_bytes = sizeof(*functions);
+	sha256(functions, function_bytes, artifact.functions_sha256);
 	memcpy(artifact.verifier_source_sha256,
 	       EBPFOS_LINUX_VERIFIER_SOURCE_SHA256, 65);
 	memcpy(artifact.x86_jit_source_sha256,
 	       EBPFOS_LINUX_X86_JIT_SOURCE_SHA256, 65);
 	output_fd = open(argv[2], O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
 	if (output_fd < 0 || write_all(output_fd, &artifact, sizeof(artifact)) ||
+	    write_all(output_fd, functions, function_bytes) ||
 	    write_all(output_fd, jited, info.jited_prog_len) ||
 	    write_all(output_fd, xlated, info.xlated_prog_len) || close(output_fd))
 		return fail("artifact-write", NULL);

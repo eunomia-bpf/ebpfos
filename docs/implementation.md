@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (section-call repair and real compiler artifact export)
+Last updated: 2026-09-08 (authenticated JIT function-layout export)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -11,6 +11,22 @@ no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
 
+- Artifact format v2 now retains the upstream JIT function address/length
+  table, offsets into the concatenated native bytes, and the table digest.
+  `upstream_jit_artifact.read_artifact` authenticates the request, compiler
+  source identities, native/translated bytes and non-overlapping complete
+  function extents. The compiler KVM helper consumes it and retains
+  `upstream-jit-export.json`; this is an export reader, not runtime publication.
+  Real four-vCPU evidence:
+  `results/upstream-jit-busybox-compiler-20260908-function-layout-v53/`.
+  The 1,351-byte artifact preserves functions at `0xffffffffa0000028` (311
+  bytes) and `0xffffffffa0000188` (24 bytes), including their gap. Focused suite:
+  44/44, including C export/reader interoperability and corruption/layout
+  rejection. The reader was exercised against the retained real guest output;
+  no second unchanged compiler run was needed after reader integration.
+  These guest addresses cannot be used as host mappings or treated as admitted
+  successor addresses. Actual executed-closure verification and runtime
+  publication remain the next implementation work.
 - Committed and pushed `49587de`: correct LLVM STT_SECTION call addends
   `(immediate + 1) * 8` and require an exact function entry in the owning
   section. The old decoder redirected `pcpu_setup_first_chunk` calls to
@@ -33,8 +49,8 @@ no native business-logic fallback.
   BPF bytes, 335 JIT bytes and two JIT symbols. The request's registration
   prologue skips its synthetic forest calls unconditionally (`r0=0; if r0==0`),
   and dropped calls/traversal projections still do not certify the original
-  executed semantics. No consumer of EBPFJIT2 artifacts was found in the
-  successor runtime path. Do not present v52 as full component admission or
+  executed semantics. The v2 reader above now consumes compiler exports, but
+  there is still no publication into the successor runtime path. Do not present v52 as full component admission or
   BusyBox success, or replay the obsolete custom verifier/executor as the
   authorized upstream verifier/JIT path. Next: make the actual executed
   component closure verifiable and consumable, preserving upstream verifier

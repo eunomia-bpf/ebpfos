@@ -603,10 +603,17 @@ long __wrap_syscall(long number, ...)
 			info->id = 73;
 			info->xlated_prog_len = sizeof(xlated_bytes);
 			info->jited_prog_len = sizeof(jited_bytes);
+			info->nr_jited_ksyms = 1;
+			info->nr_jited_func_lens = 1;
+			info->nr_map_ids = 1;
+			info->nr_prog_tags = 1;
 			memcpy(info->tag, "REQHASH1", sizeof(info->tag));
 			return 0;
 		}
 		if (!info->xlated_prog_insns || !info->jited_prog_insns ||
+		    !info->jited_ksyms || !info->jited_func_lens ||
+		    info->nr_jited_ksyms != 1 || info->nr_jited_func_lens != 1 ||
+		    info->nr_map_ids || info->nr_prog_tags ||
 		    info->xlated_prog_len != sizeof(xlated_bytes) ||
 		    info->jited_prog_len != sizeof(jited_bytes))
 			return reject_mock_call();
@@ -614,6 +621,8 @@ long __wrap_syscall(long number, ...)
 		       xlated_bytes, sizeof(xlated_bytes));
 		memcpy((void *)(uintptr_t)info->jited_prog_insns,
 		       jited_bytes, sizeof(jited_bytes));
+		*(uint64_t *)(uintptr_t)info->jited_ksyms = 0x1000;
+		*(uint32_t *)(uintptr_t)info->jited_func_lens = sizeof(jited_bytes);
 		info->id = 73;
 		return 0;
 	default:
@@ -659,7 +668,15 @@ long __wrap_syscall(long number, ...)
                        len(original_request))
       self.assertEqual(struct.unpack_from("<Q", artifact, 40)[0], 8)
       self.assertEqual(struct.unpack_from("<Q", artifact, 48)[0], 8)
-      self.assertEqual(len(artifact), artifact_header_bytes + 16)
+      self.assertEqual(len(artifact), artifact_header_bytes + 24 + 16)
+      import upstream_jit_artifact
+      frozen = upstream_jit_artifact.read_artifact(
+          artifact, original_request,
+          artifact_sha256=hashlib.sha256(artifact).hexdigest(),
+          verifier_source_sha256=source_identity,
+          jit_source_sha256=source_identity)
+      self.assertEqual(frozen.functions[0].address, 0x1000)
+      self.assertEqual(len(frozen.functions[0].code), 8)
       self.assertEqual(
           artifact[104:136], hashlib.sha256(original_request).digest())
 

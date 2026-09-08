@@ -1,0 +1,27 @@
+{
+  "artifact_sha256": "3ed5106006500585057ce7e319b6ad178515726c9fd227b22d687a436af806d8",
+  "request_sha256": "c51ab6867688917eb7fefeef60d21947e975a3c2861e946de972ca9e6b675880",
+  "cpu_features": [
+    1696726761564811779,
+    18014416253223339,
+    2348810240,
+    132182825711156
+  ],
+  "translated_bytes": 592,
+  "functions": [
+    {
+      "compiler_address": 18446744072098938920,
+      "offset": 0,
+      "bytes": 311,
+      "sha256": "a78f8e07333285ee3d53035dc14467f98aefae9dea812dfdd609fcb05642cffd"
+    },
+    {
+      "compiler_address": 18446744072098939272,
+      "offset": 311,
+      "bytes": 24,
+      "sha256": "fcdad938e5cae17b309e9a02f65b2eccaba1b73f80e41337b23b898511752a9a"
+    }
+  ],
+  "scope": "compiler-export-only; guest addresses require runtime admission",
+  "execution_ready": false
+}

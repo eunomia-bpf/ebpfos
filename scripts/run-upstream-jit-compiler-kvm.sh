@@ -142,6 +142,34 @@ if [ "$actual_bytes" -ne "$expected_bytes" ] || \
 	printf 'status=failed exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
 	exit 1
 fi
+if ! python3 - "$ROOT" "$RESULT_DIR" "$REQUEST" "$actual_sha" <<'PY'
+import hashlib, json, pathlib, sys
+root, result, request = map(pathlib.Path, sys.argv[1:4])
+sys.path.insert(0, str(root / "tools/component-gen"))
+from upstream_jit_artifact import read_artifact
+sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+artifact = read_artifact(
+    (result / "upstream-jit-artifact.bin").read_bytes(), request.read_bytes(),
+    artifact_sha256=sys.argv[4],
+    verifier_source_sha256=sha(root / "kernel/kernel/bpf/verifier.c"),
+    jit_source_sha256=sha(root / "kernel/arch/x86/net/bpf_jit_comp.c"))
+(result / "upstream-jit-export.json").write_text(json.dumps({
+    "artifact_sha256": artifact.sha256,
+    "request_sha256": artifact.request_sha256,
+    "cpu_features": artifact.cpu_features,
+    "translated_bytes": len(artifact.translated_bpf),
+    "functions": [{"compiler_address": function.address,
+                   "offset": function.offset, "bytes": len(function.code),
+                   "sha256": hashlib.sha256(function.code).hexdigest()}
+                  for function in artifact.functions],
+    "scope": "compiler-export-only; guest addresses require runtime admission",
+    "execution_ready": False,
+}, indent=2) + "\n")
+PY
+then
+	printf 'status=failed phase=artifact-read exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
+	exit 1
+fi
 printf 'status=completed exit=%s artifact_bytes=%s artifact_sha256=%s\n' \
 	"$code" "$actual_bytes" "$actual_sha" >"$RESULT_DIR/status.txt"
 printf '%s\n' \
