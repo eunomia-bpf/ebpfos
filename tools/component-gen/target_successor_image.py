@@ -2293,6 +2293,29 @@ def linker_provider_instances(
     return records
 
 
+def compile_task_context(source: pathlib.Path, kernel_out: pathlib.Path,
+                         stage: pathlib.Path, clang: pathlib.Path) -> pathlib.Path:
+    kernel = (kernel_out / "source").resolve()
+    command = kernel_out / "init/.init_task.o.cmd"
+    flags, _ = source_component.parse_saved_command(
+        command, kernel / "init/init_task.c", kernel_out)
+    raw = stage / "task-context.source.ll"
+    run([str(clang), "-target", "x86_64-linux-gnu", "-O2", "-g", *flags,
+         "-S", "-emit-llvm", str(source), "-o", str(raw)], kernel_out,
+        "source task-context LLVM compile")
+    text = raw.read_text(encoding="utf-8")
+    portable, *obligations = target_source_closure.portable_ir(
+        text, "task-context.ll")
+    # This source adapter only stores through compiled object identities. Any
+    # privileged effect must enter the ordinary KOperation closure explicitly.
+    if any(obligations) or any(line.startswith("module asm ")
+                               for line in text.splitlines()):
+        fail("task-context source introduces unbound KOperation effects")
+    output = stage / "task-context.ll"
+    output.write_text(portable, encoding="utf-8")
+    return output
+
+
 def generate(args: argparse.Namespace) -> dict[str, Any]:
     graph_dir = pathlib.Path(args.component_graph).resolve()
     providers_dir = pathlib.Path(args.canonical_providers).resolve()
@@ -2366,7 +2389,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         # hides its roots and argument flow from the authoritative sidecar.
         adapter_source = (pathlib.Path(__file__).resolve().parent /
                           "target-successor-linux-console-adapter.ll")
-        adapter_ir = adapter_source.read_text(encoding="utf-8")
+        task_context_source = adapter_source.with_name(
+            "target-successor-linux-task-context.c")
+        task_context_ir = compile_task_context(
+            task_context_source, kernel_out, stage, clang)
+        adapter_ir = (adapter_source.read_text(encoding="utf-8") + "\n" +
+                      task_context_ir.read_text(encoding="utf-8"))
         link_inputs = []
         for source_path in (graph_dir / "successor.whole.ll",
                             providers_dir / "canonical-providers.ll"):
@@ -2376,7 +2404,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 encoding="utf-8")
             link_inputs.append(str(link_input))
         linked_ir = stage / "successor.resolved.ll"
-        run([str(llvm_link), "-S", *link_inputs, str(adapter_source),
+        run([str(llvm_link), "-S", *link_inputs, str(adapter_source), str(task_context_ir),
              "-o", str(linked_ir)],
             stage, "successor provider LLVM link")
         externalized_ir, externalized_variadic_frames = \
@@ -3775,6 +3803,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "llvm_pointer_provenance_runtime_bytes": (
                     args.llvm_pointer_provenance_runtime_bytes
                     if provenance_pass is not None else None),
+                "linux_task_context_source_sha256":
+                    source_component.sha256_file(task_context_source),
+                "linux_task_context_llvm_sha256":
+                    source_component.sha256_file(task_context_ir),
+                "linux_task_context_kbuild_sha256": source_component.sha256_file(
+                    kernel_out / "init/.init_task.o.cmd"),
                 "linux_console_adapter_sha256":
                     source_component.sha256_file(adapter_source),
                 "successor_stack_arena_bytes": args.successor_stack_arena_bytes,

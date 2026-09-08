@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (LLVM runtime object roots bound)
+Last updated: 2026-09-08 (source task-context destinations preserved)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -10,6 +10,25 @@ post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
+
+- The task-context adapter now compiles against the pinned Linux Kbuild headers,
+  then joins the common portable LLVM/provenance pipeline. Its inlined stores
+  address `__preempt_count` and the source-typed `init_task.flags` member directly;
+  no generated pointer slot, Python-inferred member offset or frozen pointer
+  value supplies either destination. Full v60 image/portals/request passed;
+  53/53 focused tests include real clang BPF output for two different task
+  layouts. Evidence: `results/source-task-context-20260908/`.
+- Real four-vCPU incremental compiler v60 passed the two destination writes and
+  **failed** in `alloc_fs_context`: a pointer read at task offset 1360 yields a
+  scalar, then a write at offset 120 fails (trace 115202, 477 processed insns).
+  No JIT artifact or BusyBox success. Evidence:
+  `results/upstream-jit-busybox-compiler-20260908-source-task-context-v60/`.
+  Next: preserve current-task object authority and member-pointer identity across
+  the credential access. The existing current-task KOperation still uses a
+  compiler projection; neither that projection nor a scalar retag proves the
+  source operation. Runtime object publication and the complete workload gate
+  remain open. The pinned compiler kernel/v32 layout were reused diagnostically.
+
 
 - LLVM-declared external runtime objects now retain segment identity, minimum
   extent, lifetime and writable authority in the authenticated sidecar. The

@@ -28,6 +28,7 @@ declare void @task_work_run()
 declare i32 @init_elf_binfmt()
 declare void @pcpu_setup_first_chunk(ptr, ptr)
 declare void @sched_init()
+declare void @__ebpfos_successor_set_task_context(i32, i32)
 
 @init_fs = external global [56 x i8]
 @rootfs_fs_type = external global [64 x i8]
@@ -89,26 +90,12 @@ pcpu_bootstrap:
   ; This launch continues in that same compiled task instead of forking the
   ; native kernel_init thread, so complete the equivalent generic task-context
   ; transition using generated x86 preempt ABI state.
-  %preempt_count = load ptr, ptr @__ebpfos_successor_preempt_count, align 8
-  %preempt_count_missing = icmp eq ptr %preempt_count, null
-  br i1 %preempt_count_missing, label %invalid, label %task_context
-
-task_context:
   %preempt_enabled = load i32,
       ptr @__ebpfos_successor_preempt_enabled_value, align 4
-  store i32 %preempt_enabled, ptr %preempt_count, align 4
-  ; sched_init establishes the boot idle task and therefore restores its
-  ; PF_KTHREAD/PF_NO_SETAFFINITY flags.  Reapply the generated user-mode init
-  ; transition derived from task_struct DWARF and Linux's user_mode_thread
-  ; creation semantics before entering the compiled exec path.
-  %task_flags = load ptr, ptr @__ebpfos_successor_user_task_flags, align 8
-  %task_flags_missing = icmp eq ptr %task_flags, null
-  br i1 %task_flags_missing, label %invalid, label %user_task
-
-user_task:
   %task_flags_value = load i32,
       ptr @__ebpfos_successor_user_task_flags_value, align 4
-  store i32 %task_flags_value, ptr %task_flags, align 4
+  call void @__ebpfos_successor_set_task_context(i32 %preempt_enabled,
+      i32 %task_flags_value)
   %root_mount = call ptr @vfs_kern_mount(
       ptr nonnull @rootfs_fs_type, i32 0,
       ptr nonnull @__ebpfos_successor_rootfs_name, ptr null)
