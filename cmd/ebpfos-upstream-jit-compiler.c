@@ -159,19 +159,29 @@ static int program_info(int fd, struct bpf_prog_info *info,
 			uint32_t *func_lens)
 {
 	union bpf_attr attr = { 0 };
+	struct bpf_prog_info query = {
+		.xlated_prog_len = xlated ? info->xlated_prog_len : 0,
+		.xlated_prog_insns = (uint64_t)(uintptr_t)xlated,
+		.jited_prog_len = jited ? info->jited_prog_len : 0,
+		.jited_prog_insns = (uint64_t)(uintptr_t)jited,
+		.nr_jited_ksyms = ksyms ? info->nr_jited_ksyms : 0,
+		.jited_ksyms = (uint64_t)(uintptr_t)ksyms,
+		.nr_jited_func_lens = func_lens ? info->nr_jited_func_lens : 0,
+		.jited_func_lens = (uint64_t)(uintptr_t)func_lens,
+	};
+	int result;
 
-	if (xlated)
-		info->xlated_prog_insns = (uint64_t)(uintptr_t)xlated;
-	if (jited)
-		info->jited_prog_insns = (uint64_t)(uintptr_t)jited;
-	if (ksyms)
-		info->jited_ksyms = (uint64_t)(uintptr_t)ksyms;
-	if (func_lens)
-		info->jited_func_lens = (uint64_t)(uintptr_t)func_lens;
+	/* Counts returned by the size query are not buffer capacities.  In
+	 * particular, replaying nr_map_ids or nr_prog_tags with NULL buffers
+	 * makes the export query fail with EFAULT.  Request only owned buffers.
+	 */
 	attr.info.bpf_fd = (uint32_t)fd;
-	attr.info.info_len = sizeof(*info);
-	attr.info.info = (uint64_t)(uintptr_t)info;
-	return bpf_syscall(BPF_OBJ_GET_INFO_BY_FD, &attr);
+	attr.info.info_len = sizeof(query);
+	attr.info.info = (uint64_t)(uintptr_t)&query;
+	result = bpf_syscall(BPF_OBJ_GET_INFO_BY_FD, &attr);
+	if (!result)
+		*info = query;
+	return result;
 }
 
 static size_t bounded_log_bytes(const char *log)

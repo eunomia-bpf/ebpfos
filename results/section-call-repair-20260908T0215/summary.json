@@ -1,0 +1,15 @@
+{
+  "scope": "focused host regressions and incremental real four-vCPU compiler export; no BusyBox or full-closure admission claim",
+  "focused_tests": 41,
+  "focused_errors": 0,
+  "section_call_commit": "49587defe20a0e957857a223a655408e78b4c30d",
+  "request_sha256": "c51ab6867688917eb7fefeef60d21947e975a3c2861e946de972ca9e6b675880",
+  "export_evidence": "results/upstream-jit-busybox-compiler-20260908-artifact-export-v52",
+  "remaining": "actual executed component admission and runtime artifact consumption",
+  "stopped_worker": {
+    "pid": 288342,
+    "session": "ses_f8151aaa3ffeLFOWELawgegXZU",
+    "reason": "21 minutes with no source edit or executable experiment; repeated source discovery",
+    "log": "/workspaces/.agent-state/ebpfos-supervisor/logs/compiler-loop-continuation-20260908T014227Z.jsonl"
+  }
+}

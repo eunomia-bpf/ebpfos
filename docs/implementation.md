@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (call-graph repair and v50 compiler evidence)
+Last updated: 2026-09-08 (section-call repair and real compiler artifact export)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -11,6 +11,37 @@ no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
 
+- Committed and pushed `49587de`: correct LLVM STT_SECTION call addends
+  `(immediate + 1) * 8` and require an exact function entry in the owning
+  section. The old decoder redirected `pcpu_setup_first_chunk` calls to
+  `pcpu_dump_alloc_info` into the preceding `parameq` function. Thus the v50
+  string-loop failure was not evidence that those were the intended calls.
+  A real clang-generated cross-section call regression and malformed interior
+  target rejection pass; the focused suite is now 41/41. Regenerated request:
+  1,463 components, 146,518 instructions. Real four-vCPU v51 reached artifact
+  export and failed with EFAULT, rather than verifier complexity rejection.
+- Repaired compiler artifact export: construct a fresh BPF_OBJ_GET_INFO_BY_FD
+  query containing capacities only for allocated output buffers. Replaying
+  the size query's map/tag counts with NULL buffers caused EFAULT. The actual
+  four-vCPU KVM run
+  `results/upstream-jit-busybox-compiler-20260908-artifact-export-v52/`
+  reports `status=completed`, with a 1,263-byte artifact, SHA-256
+  `fa4170626ac780e80804090f3fc598f5ad3e14c89fe0148aa6a2e228b05dbdd6`.
+  This used the pinned existing compiler guest image and a freshly built
+  compiler service; it is incremental compiler-only evidence.
+- Admission remains incomplete: that artifact contains only 592 translated
+  BPF bytes, 335 JIT bytes and two JIT symbols. The request's registration
+  prologue skips its synthetic forest calls unconditionally (`r0=0; if r0==0`),
+  and dropped calls/traversal projections still do not certify the original
+  executed semantics. No consumer of EBPFJIT2 artifacts was found in the
+  successor runtime path. Do not present v52 as full component admission or
+  BusyBox success, or replay the obsolete custom verifier/executor as the
+  authorized upstream verifier/JIT path. Next: make the actual executed
+  component closure verifiable and consumable, preserving upstream verifier
+  authority, real call/loop semantics and exact artifact admission.
+
+### Previous call-graph evidence
+
 - Committed and pushed `c3f749b`: retained call-graph pointer facts now intersect
   incoming paths while preserving synthetic registration roots; removed stale
   `depths` metadata access and reserved frames for portal-generated pointer
@@ -18,15 +49,14 @@ no native business-logic fallback.
   144,094 instructions, eight verifier call frames (limit eight). Evidence:
   `results/call-graph-repair-20260908T0130/`. This closes the five focused-test
   errors and request frame-accounting blocker, not workload admission.
-- Latest real four-vCPU incremental compiler run:
+- Earlier real four-vCPU incremental compiler run:
   `results/upstream-jit-busybox-compiler-20260908-call-graph-v50/` failed at
   1,000,001 processed instructions (limit 1,000,000), ending in `parameq` at
   packed instruction 118489 after variable-length string scans. The helper's
   `status=failed exit=0` records QEMU's exit; the guest explicitly reports
-  compiler failure. No compiler artifact or BusyBox PASS was produced. Continue
-  generic string-bound/loop provability from this trace, preserving executed
-  semantics and upstream verifier limits. The v49 signed-return issue remains
-  unclosed; the earlier v50 failure does not establish that it was fixed.
+  compiler failure. No compiler artifact or BusyBox PASS was produced in v50.
+  The section-call repair above supersedes this diagnosis. The v49 signed-return
+  issue is not independently established as closed for actual executed code.
 
 ### Earlier implementation evidence
 
@@ -87,11 +117,13 @@ no native business-logic fallback.
 
 ## Current TODO (outcome-level)
 
-1. Close verifier provability so the upstream verifier accepts every
-   manifest-reachable component. Start with v50 string-scan/compare verification
-   complexity; do not repeat the closed call-frame/API repairs. Retained classes: loop termination for the 379
-   remaining cyclic components with no loop-family record, and call-returned
-   signed address offsets that need an LLVM-proved span bound. Oracle: the
+1. Close actual component admission and artifact integration. The v52 export
+   oracle passes for the submitted projection, not the complete executed
+   closure. Remove the dependence on unreachable registration and unverified
+   call/loop restoration, and consume upstream-produced bytes through exact
+   runtime admission. Do not repeat the closed section-call, export, frame or
+   API repairs. Loop termination and signed address offsets must be verified
+   for the real executed semantics. Oracle: the
    focused suite stays green, the generic source/LLVM pass plus KOperation
    backend carry the bound or pointer-return fact for each case (no workload,
    function, or subsystem allowlists), and the real four-vCPU compiler gate
