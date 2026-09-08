@@ -752,6 +752,50 @@ def percpu_padding_slot(buffer: bytes | bytearray, template_offset: int,
     fail("compiled per-CPU unit has no typed dynamic-state padding")
 
 
+def cache_percpu_extent(template_bytes: int, deltas: Sequence[int]) -> int:
+    """Reserve the source per-CPU address translation without overlapping bands."""
+    if (type(template_bytes) is not int or template_bytes <= 0 or not deltas or
+            deltas[0] != 0 or any(type(d) is not int or d < 0 or d % 64 for d in deltas)):
+        fail("cache per-CPU metadata layout is invalid")
+    ordered = sorted(deltas)
+    if any(left + template_bytes > right for left, right in zip(ordered, ordered[1:])):
+        fail("cache per-CPU metadata instances overlap")
+    return ordered[-1] + template_bytes
+
+
+def initialize_cache_cpu_sheaves(buffer: bytearray, plan: Mapping[str, Any],
+        deltas: Sequence[int], state_offset: int, virtual_base: int,
+        cache_address: int, object_base: int, pcs_layout: Mapping[str, Any],
+        sheaf_layout: Mapping[str, Any]) -> list[dict[str, int]]:
+    """Populate disjoint cold per-CPU object slices; retain total pool capacity."""
+    total = plan["capacity"]
+    if (type(total) is not int or total <= 0 or not deltas or total % len(deltas)):
+        fail("cache object pool cannot be divided equally across CPUs")
+    capacity = total // len(deltas)
+    result = []
+    for cpu, delta in enumerate(deltas):
+        pcs = state_offset + plan["sheaves_offset"] + delta
+        sheaf = state_offset + plan["sheaf_offset"] + delta
+        first = cpu * capacity
+        write_unsigned(buffer, pcs + pcs_layout["members"]["main"]["offset"],
+                       virtual_base + sheaf, 8, "successor per-CPU cache main sheaf")
+        # Regular main sheaves use cache.sheaf_capacity; the union capacity
+        # belongs only to exported prefilled sheaves (otherwise barn_list/RCU).
+        for member, value, width in (("cache", cache_address, 8),
+                                      ("size", capacity, 4)):
+            write_unsigned(buffer, sheaf + sheaf_layout["members"][member]["offset"],
+                           value, width, "successor per-CPU sheaf " + member)
+        objects = sheaf + sheaf_layout["members"]["objects"]["offset"]
+        for index in range(capacity):
+            write_unsigned(buffer, objects + index * 8,
+                           object_base + (first + index) * plan["object_stride"], 8,
+                           "successor per-CPU cache object")
+        result.append({"cpu": cpu, "percpu_delta": delta,
+                       "cpu_sheaves": virtual_base + pcs, "main_sheaf": virtual_base + sheaf,
+                       "object_first": first, "capacity": capacity})
+    return result
+
+
 def cache_capacity(object_bytes: int) -> int:
     if object_bytes <= 512:
         return 256
@@ -3542,7 +3586,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "object_arena_bytes": object_arena_bytes,
         })
         cache_state_bytes = end
-    cache_state_bytes = align_up(cache_state_bytes, PAGE_BYTES)
+    cache_state_template_bytes = align_up(cache_state_bytes, PAGE_BYTES)
+    cache_state_bytes = cache_percpu_extent(cache_state_template_bytes, percpu_deltas)
     cache_state_offset = append_segment(
         buffer, segments, "successor-compiled-slub-state",
         b"\0" * cache_state_bytes, "rw",
@@ -4278,8 +4323,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                        "successor cache object size")
         write_unsigned(buffer, cache_member(plan, "offset"), 0, 4,
                        "successor cache freelist offset")
+        if plan["capacity"] % len(percpu_deltas):
+            fail("cache object pool cannot be divided equally across CPUs")
         write_unsigned(buffer, cache_member(plan, "sheaf_capacity"),
-                       plan["capacity"], 4,
+                       plan["capacity"] // len(percpu_deltas), 4,
                        "successor cache sheaf capacity")
         write_unsigned(buffer, cache_member(plan, "inuse"),
                        plan["object_stride"], 4,
@@ -4329,25 +4376,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "owner": "successor-page-allocator",
                 "donor_resource": False, "native_fallback": 0,
             })
-        write_unsigned(
-            buffer, cache_state_offset + plan["sheaves_offset"] +
-            percpu_sheaves_layout["members"]["main"]["offset"],
-            sheaf_address, 8, "successor cache main sheaf")
-        write_unsigned(
-            buffer, cache_state_offset + plan["sheaf_offset"] +
-            slab_sheaf_layout["members"]["cache"]["offset"],
-            cache_address, 8, "successor sheaf cache")
-        write_unsigned(
-            buffer, cache_state_offset + plan["sheaf_offset"] +
-            slab_sheaf_layout["members"]["size"]["offset"],
-            plan["capacity"], 4, "successor populated sheaf size")
-        objects_offset = (cache_state_offset + plan["sheaf_offset"] +
-                          slab_sheaf_layout["members"]["objects"]["offset"])
-        for index in range(plan["capacity"]):
-            write_unsigned(
-                buffer, objects_offset + index * 8,
-                object_base + index * plan["object_stride"], 8,
-                "successor cache object")
+        cpu_sheaves = initialize_cache_cpu_sheaves(
+            buffer, plan, percpu_deltas, cache_state_offset, virtual_base,
+            cache_address, object_base, percpu_sheaves_layout, slab_sheaf_layout)
         first_page = plan["object_arena_offset"] // PAGE_BYTES
         page_count = plan["object_arena_bytes"] // PAGE_BYTES
         for page in range(first_page, first_page + page_count):
@@ -4388,6 +4419,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "object_bytes": plan["object_bytes"],
             "object_stride": plan["object_stride"],
             "capacity": plan["capacity"], "pages": page_count,
+            "percpu_capacity": plan["capacity"] // len(percpu_deltas),
+            "percpu_sheaves": cpu_sheaves,
             "constructor": (constructor["name"]
                             if constructor_lists is not None else None),
             "constructor_initialized": constructor_lists is not None,

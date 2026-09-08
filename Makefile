@@ -301,6 +301,7 @@ selfhost-successor-closure-check:
 	@python3 tests/test_source_pointer_storage.py
 	@python3 tests/allocator-forwarding/test_forwarding.py
 	@python3 tests/target-source-closure/test_kmalloc_sizes.py
+	@python3 tests/target-source-closure/test_cache_percpu_state.py
 	@python3 tests/target-source-closure/test_target_component_providers.py
 	@python3 tests/target-source-closure/test_target_koperation_providers.py
 	@python3 tests/target-source-closure/test_target_successor_portals.py

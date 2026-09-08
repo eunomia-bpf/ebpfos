@@ -1,0 +1,13 @@
+{
+  "instances": 156,
+  "initialized": 156,
+  "unique_objects": 8480,
+  "runtime_bytes": 24585024,
+  "physical_reservation_bytes": 25165824,
+  "execution_ready": false,
+  "runtime_binary": {
+    "bytes": 24585024,
+    "file": "successor-runtime.bin",
+    "sha256": "sha256:c7f0046d3b90e4f024c1ec418e05649cda4d0e6c7dfb9a14a5a9a5e2810baf5d"
+  }
+}

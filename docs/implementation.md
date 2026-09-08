@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (atomic alignment across source control flow)
+Last updated: 2026-09-08 (per-CPU compiled cache state)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,25 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Per-CPU compiled cache state (2026-09-08)
+
+The frozen v32 runtime initialized only CPU0 cache sheaves. Adding this_cpu_off
+on CPUs1–3 addressed free-page storage with NULL main pointers:117 of156 cache
+instances were invalid. Runtime generation now reserves disjoint metadata bands
+at the actual CPU deltas and initializes each main sheaf with a private slice
+of the same object pool. Cache descriptors remain shared; all8,480 objects and
+constructor initialization are retained. Regular-main barn/RCU unions remain
+zero, rather than being confused with prefilled-sheaf capacity.
+
+Three tests and the runtime regression pass. Actual v83 runtime bytes validate
+all156 instances and8,480 unique objects, within the original24 MiB physical
+reservation. Evidence: `results/cache-percpu-state-20260908-v83/`.
+The new frozen runtime is `.build/selfhost-successor-layout-runtime-compiler-kvm-v83`.
+The matching CPU1 request at `/tmp/opencode/v83-request-cpu1` generates
+successfully with1,461 components,138,070 instructions and6,972 compiler calls.
+Continue with the v82 source image and the new frozen state. This fixes real
+multicore state, not source cache-pointer authority; BusyBox remains incomplete.
 
 ## Atomic alignment across source control flow (2026-09-08)
 
