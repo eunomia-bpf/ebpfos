@@ -53,3 +53,53 @@ class PerCpuReadTest(unittest.TestCase):
             before = copy.deepcopy(args)
             self.assertEqual(percpu_read_lowering.lower(*args), [])
             self.assertEqual(args, before)
+
+
+class PerCpuWriteTest(unittest.TestCase):
+    @staticmethod
+    def fixture(width=8):
+        args = fixture(width)
+        template = 'mov%s $1, %%gs:$0' % {1:'b',2:'w',4:'l',8:'q'}[width]
+        descriptor = args[4]['provider']
+        descriptor.update(template=template, signature=f'void(ptr,i{width * 8})',
+            constraints='=*m,%s,~{dirflag},~{fpsr},~{flags}' % {1:'qi',2:'ri',4:'ri',8:'re'}[width],
+            template_sha256='sha256:' + hashlib.sha256(template.encode()).hexdigest(),
+            arguments=[dict(type='ptr',value_kind='dynamic'),
+                       dict(type=f'i{width * 8}',value_kind='dynamic')])
+        args[0][16:16] = struct.pack('<BBhi',0xbf,0x62,0,0)
+        args[1][0]['instruction'] = 3
+        return args
+
+    def test_writes_preserve_argument_and_only_rebase_destination(self):
+        for width, opcode in ((1,0x73),(2,0x6b),(4,0x63),(8,0x7b)):
+            args = self.fixture(width)
+            records = percpu_read_lowering.lower_stores(*args)
+            self.assertEqual(len(records),1)
+            self.assertEqual(struct.unpack_from('<BBhi',args[0],24),(opcode,0x21,0,0))
+            self.assertEqual(struct.unpack_from('<BBhi',args[0],16),(0xbf,0x62,0,0))
+            self.assertEqual(struct.unpack_from('<i',args[0],12)[0],192)
+            self.assertFalse(records[0]['stored_value_substituted'])
+            self.assertNotIn('verifier_placeholder_identity',args[1][0])
+            self.assertEqual(args[1][0]['binding_kind'],'canonical-percpu-memory-write')
+
+    def test_member_destination_retains_gep(self):
+        args = self.fixture(4)
+        args[3]['object']['bytes'] = 16
+        args[0][16:16] = struct.pack('<BBhi',0x07,1,0,8)
+        args[1][0]['instruction'] = 4
+        records = percpu_read_lowering.lower_stores(*args)
+        self.assertEqual(records[0]['cpu_arena_offset'],200)
+        self.assertEqual(struct.unpack_from('<BBhi',args[0],16),(0x07,1,0,8))
+
+    def test_ambiguous_or_observed_destination_is_not_rebased(self):
+        for change in ('alias','branch','read','extent','donor','descriptor'):
+            args = self.fixture()
+            if change == 'alias': struct.pack_into('<BBhi',args[0],16,0xbf,0x12,0,0)
+            if change == 'read': struct.pack_into('<BBhi',args[0],16,0x79,0x12,0,0)
+            if change == 'branch': args[0].extend(struct.pack('<BBhi',0x05,0,-4,0))
+            if change == 'extent': args[3]['object']['bytes'] = 4
+            if change == 'donor': args[3]['object']['donor_resource'] = True
+            if change == 'descriptor': args[4]['provider']['template_sha256'] = 'wrong'
+            before = copy.deepcopy(args)
+            self.assertEqual(percpu_read_lowering.lower_stores(*args),[])
+            self.assertEqual(args,before)

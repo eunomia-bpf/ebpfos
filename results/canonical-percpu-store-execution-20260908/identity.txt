@@ -1,0 +1,7 @@
+4ef17a41af51b7a5aeeb8f041a5fb1d7433ce711472ac75c9404e8c15610a3b8  /tmp/opencode/percpu-store-fixture/operation.bin
+7c00268a30fa30dd6607ee099596e9d095fc1684f0f7e85573537c610181efa2  /workspaces/repository/tests/arena-pointer-storage/operation.bpf.c
+21f6223b0fe9a83c5cd895b93ab37f47f63e1172958d36637c5b6583a904f5e6  /workspaces/repository/tests/percpu-memory-store/guest.c
+b25b543a060ea54652c18912a15e18ce77625dde6372d91851a99e994bb42632  /tmp/tmp.tc1ps7ZkkD/root/bin/probe
+62df066ab9cb4156101d5bdf89cc7d9ca705b9492c463db7e9491ca2c485e176  /tmp/tmp.tc1ps7ZkkD/initramfs.cpio
+e8d41ec09216d5f5293a55187ef9dba5127fa6c6cb7613ba3a44f00f892f9418  .build/kernel-x86_64-arena-storage/arch/x86/boot/bzImage
+1a8efcb166c0226cdfcf4327958c9ef4b0ad9f287e4b375178def1e3a670a445  .build/kernel-x86_64-arena-storage/.config

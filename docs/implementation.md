@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (upstream arena stored-pointer execution measured)
+Last updated: 2026-09-08 (canonical per-CPU stores retained and executed)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -35,6 +35,21 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 `results/rollback-continuity-model-20260908/matrix.md`.
 
 ## Live baseline (2026-09-08)
+
+- The current BusyBox request now retains 17 authenticated, directly rooted
+  GS stores as real BPF writes instead of time-helper placeholders. Source
+  values, destination extents and CPU offsets are preserved; ambiguous roots
+  remain unresolved. Focused suite: 58/58. The production lowering executed in
+  real four-vCPU KVM with 42 upstream JIT bytes: return 41, only offset 192
+  changed to 41, every other map byte unchanged. Evidence:
+  `results/canonical-percpu-store-execution-20260908/`.
+- Full compiler v63 still fails after 472 instructions at the current-task
+  scalar dereference, trace 115199. No BusyBox success. Raw failures:
+  `results/upstream-jit-busybox-compiler-20260908-percpu-writes-v63/`.
+  v62 first used the diagnostic networking-enabled kernel and failed before
+  instruction verification because its BTF IDs differ; that raw failure is
+  retained. Use the matching original compiler kernel for these existing
+  sidecars, or regenerate the entire BTF-bound chain for a changed config.
 
 - The typed C arena operation now also compiles to canonical BPF with isolated
   clang 19 and executes in the same four-vCPU guest: 71 JIT bytes, return 42,
