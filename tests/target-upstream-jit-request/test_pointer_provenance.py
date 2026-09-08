@@ -341,6 +341,47 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_frame_budget_preserves_entry_calls_before_deep_overflow(self):
+    symbols, relocations, code = [], [], bytearray()
+    for index in range(10):
+      identity = "sha256:" + f"{index + 1:064x}"
+      symbols.append(dict(id=identity, name=f"f{index}", arena="successor-code",
+                          arena_offset=len(code), bytes=16, symbol_type=2,
+                          bind=1, donor_resource=False))
+      if index < 9:
+        relocations.append(dict(
+            id="sha256:" + f"{index + 100:064x}",
+            relocation="R_BPF_64_32", target_arena="successor-code",
+            target_arena_offset=len(code),
+            provider_id="sha256:" + f"{index + 2:064x}"))
+        code.extend(struct.pack("<BBhi", request.BPF_CALL, 16, 0, -1))
+      else:
+        code.extend(struct.pack("<BBhi", request.BPF_MOV64_IMM, 0, 0, 0))
+      code.extend(struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
+    provenance = {key: [] for key in (
+        "bounded_scalar_address_offsets", "constant_countdown_loops",
+        "koperation_induction_loops", "masked_pointer_indices",
+        "pointer_traversal_loops", "quiescent_retry_chunks",
+        "read_consistency_retry_loops", "read_only_pointer_returns",
+        "records", "scalar_pointer_offsets", "terminal_effect_calls",
+        "terminal_sink_loops")}
+    provenance.update(llvm_sha256="sha256:" + "56" * 32,
+                      sidecar_sha256="sha256:" + "34" * 32)
+    program, metadata = request.pack_program(
+        bytes(code), symbols, relocations, [], {}, {}, [], [], [], [], [], b"\0",
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+        provenance, 0, 0, "f0")
+    layout = {value["component_identity"]: value
+              for value in metadata["component_layout"]}
+    for caller, callee in zip(symbols[:3], symbols[1:4]):
+      place = layout[caller["id"]]["body_instruction"]
+      opcode, registers, _, immediate = struct.unpack_from("<BBhi", program,
+                                                          place * 8)
+      self.assertEqual((opcode, registers >> 4), (request.BPF_CALL, 1))
+      self.assertEqual(place + 1 + immediate,
+                       layout[callee["id"]]["entry_instruction"])
+    self.assertLessEqual(metadata["upstream_call_frames_max"], 8)
+
   def test_section_call_relocation_uses_exact_compiler_target(self) -> None:
     # A local callee in another section uses STT_SECTION and an implicit
     # (callee_offset / 8 - 1) addend.  The old decoder selected preceding.

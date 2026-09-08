@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (authenticated JIT function-layout export)
+Last updated: 2026-09-08 (real BusyBox entry calls retained; kfree translation failure)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -11,6 +11,23 @@ no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
 
+- Frame-budget repair now handles deepest overflows first instead of cutting
+  shallow incoming calls. All ten direct calls in the BusyBox launch root are
+  now real BPF PSEUDO_CALLs, including per-CPU/scheduler initialization,
+  `vfs_kern_mount`, `unpack_to_rootfs` and `kernel_execve`; maximum frames remain
+  eight. A ten-function regression checks that deep overflow does not discard
+  the entry calls. Focused suite: 45/45. The v54 request has 1,463 components
+  and 146,649 instructions; this does not remove all deeper placeholders or
+  the unreachable registration prologue.
+- Latest real four-vCPU incremental compiler evidence:
+  `results/upstream-jit-busybox-compiler-20260908-entry-calls-v54/`.
+  **Failed**, with no artifact: `kfree`, packed instruction 16627, adds an
+  unbounded scalar address translation to a map-value pointer. The upstream
+  verifier processed 1,043 instructions before rejecting it. This replaces
+  the small v53 projection as the current compiler frontier. Next source/LLVM
+  work must express the actual virtual/physical address conversion with
+  admitted arena provenance; do not restore placeholder calls to recover a
+  misleading compiler PASS, or retag the scalar in Python.
 - Artifact format v2 now retains the upstream JIT function address/length
   table, offsets into the concatenated native bytes, and the table digest.
   `upstream_jit_artifact.read_artifact` authenticates the request, compiler
@@ -138,7 +155,8 @@ no native business-logic fallback.
    closure. Remove the dependence on unreachable registration and unverified
    call/loop restoration, and consume upstream-produced bytes through exact
    runtime admission. Do not repeat the closed section-call, export, frame or
-   API repairs. Loop termination and signed address offsets must be verified
+   API repairs. Start with the v54 `kfree` virtual/physical address conversion
+   rejection on the now-retained entry path. Loop termination and signed address offsets must be verified
    for the real executed semantics. Oracle: the
    focused suite stays green, the generic source/LLVM pass plus KOperation
    backend carry the bound or pointer-return fact for each case (no workload,

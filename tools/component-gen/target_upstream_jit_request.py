@@ -7530,8 +7530,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     for _ in range(2 * edge_count + 2):
         frame, below = execution_frames(preserved_places)
         resolved = False
+        # Repair the deepest overflow first. Cutting shallow incoming edges
+        # first can discard the workload's entry calls merely because a much
+        # deeper descendant exceeds the budget, leaving only placeholders on
+        # the reachable path even when the entry calls themselves fit.
         for owner_id in sorted(component_ids,
-                               key=lambda value: (frame[value], value)):
+                               key=lambda value: (-frame[value], value)):
             retained_out = [
                 (child, place) for child, place
                 in out_edges.get(owner_id, [])

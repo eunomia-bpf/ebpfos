@@ -1,0 +1,63 @@
+{
+  "scope": "entry-call retention regression; compiler gate failed, no BusyBox admission",
+  "focused_tests": 45,
+  "maximum_call_frames": 8,
+  "entry_calls": [
+    {
+      "instruction": 614,
+      "pseudo_call": true,
+      "target": "pcpu_setup_first_chunk"
+    },
+    {
+      "instruction": 615,
+      "pseudo_call": true,
+      "target": "sched_init"
+    },
+    {
+      "instruction": 640,
+      "pseudo_call": true,
+      "target": "vfs_kern_mount"
+    },
+    {
+      "instruction": 654,
+      "pseudo_call": true,
+      "target": "set_fs_root"
+    },
+    {
+      "instruction": 658,
+      "pseudo_call": true,
+      "target": "set_fs_pwd"
+    },
+    {
+      "instruction": 669,
+      "pseudo_call": true,
+      "target": "unpack_to_rootfs"
+    },
+    {
+      "instruction": 674,
+      "pseudo_call": true,
+      "target": "flush_delayed_fput"
+    },
+    {
+      "instruction": 675,
+      "pseudo_call": true,
+      "target": "task_work_run"
+    },
+    {
+      "instruction": 676,
+      "pseudo_call": true,
+      "target": "init_elf_binfmt"
+    },
+    {
+      "instruction": 696,
+      "pseudo_call": true,
+      "target": "kernel_execve"
+    }
+  ],
+  "failure": {
+    "component": "kfree",
+    "instruction": 16627,
+    "processed_instructions": 1043,
+    "reason": "map-value pointer plus unbounded scalar address translation"
+  }
+}
