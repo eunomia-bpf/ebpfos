@@ -1,0 +1,19 @@
+{
+  "rebound_code_fields": 1099,
+  "all_actual_bytes_match_independent_compiler_targets": true,
+  "all_request_records_match_replay": true,
+  "canonical_program_unchanged": true,
+  "stable_symbols_migrated": 5449,
+  "busybox_executed": false,
+  "inputs": {
+    "adapter_llvm_sha256": "sha256:5960cf5247cbdd0cd4e1971aa7a4e132a9774c92e612dc6e1113e9a6096d59f8",
+    "component_graph_manifest_sha256": "sha256:cf4582fa5d187dde891079f9c20b093dfd5a4cb92f05268316d686b4dda162ac",
+    "generator_sha256": "sha256:47b65e9b7ddd9b80d99de67f04c2e29c6fe1a58a4e6499f5494396523245b7bb",
+    "llvm_pointer_provenance_sha256": "sha256:4ad7f1115deffb6a33d7b3655b4096c7cfbea39c7fbc96d5b3dd235e0ada3014",
+    "portal_manifest_sha256": "sha256:9dc428c7bfdd95857c91be269c4221dbf11ebd9a45702ee9f2155e9fe74ee7ff",
+    "resolved_llvm_sha256": "sha256:bb7b53a24b8eade79da53597a9cd3efb34df6e805713dbe6596c1b5e7957fe00",
+    "runtime_manifest_sha256": "sha256:aa6052d8c5db2764cc8bf1ef3da1bb757a9744147270130b71d8de89e701b680",
+    "runtime_source_image_manifest_sha256": "sha256:04212688140ecb5f0a99b5e5178ccf46566401d15d0f8ef66c786f8b7f22ae5d",
+    "successor_image_manifest_sha256": "sha256:6045a8f24b399d84b34ca628cb23894a9d4035b5bff386c5d56600004def9721"
+  }
+}

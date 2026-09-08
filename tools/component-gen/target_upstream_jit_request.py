@@ -11013,15 +11013,28 @@ def migrate_frozen_runtime_state(
     by_place: dict[int, list[Mapping[str, Any]]] = collections.defaultdict(list)
     for certificate in certificates:
         by_place[certificate.get("place")].append(certificate)
+    functions: dict[tuple[str, int], list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for value in symbols:
+        if value.get("arena") == "successor-code" and value.get("symbol_type") == STT_FUNC:
+            section = layout_by_id.get(value.get("section_id"))
+            offset, size = value.get("section_offset"), value.get("bytes")
+            if (section is None or section.get("source_arena") != "successor-code" or
+                    section.get("permissions") != "rx" or
+                    type(offset) is not int or type(size) is not int or size <= 0 or
+                    offset % 8 or size % 8 or not 0 <= offset <= section["bytes"] - size):
+                fail("frozen initializer function escapes its canonical code section")
+            functions[(value["section_id"], offset)].append(value)
     records = []
     patched: set[int] = set()
     for relocation in relocations:
         if relocation.get("target_arena") != "successor-state" or relocation.get("type") != 2:
             continue
         provider = by_id.get(relocation.get("provider_id"))
-        # Code, linker and generated runtime addresses require their own lineage.
-        if provider is None or provider.get("arena") != "successor-state":
+        # Only exact compiler state/code providers participate; generated and
+        # linker addresses still require their own runtime lineage.
+        if provider is None or provider.get("arena") not in {"successor-state", "successor-code"}:
             continue
+        code_target = provider["arena"] == "successor-code"
         section = layout_by_id.get(relocation.get("target_section_id"))
         target_section = layout_by_id.get(provider.get("section_id"))
         offset = relocation.get("offset")
@@ -11030,7 +11043,8 @@ def migrate_frozen_runtime_state(
                 not isinstance(offset, int) or isinstance(offset, bool) or
                 not 0 <= offset <= section["bytes"] - 8 or
                 section.get("source_arena") != "successor-state" or
-                target_section.get("source_arena") != "successor-state"):
+                target_section.get("source_arena") != provider["arena"] or
+                (code_target and target_section.get("permissions") != "rx")):
             fail("frozen initializer relocation section or width is invalid")
         owners = [owner for owner in migrated[relocation["target_section_id"]]
                   if owner["section_offset"] <= offset and
@@ -11079,16 +11093,22 @@ def migrate_frozen_runtime_state(
             if provider.get("symbol_type") == whole_image.STT_SECTION:
                 if relocation["addend_kind"] == "implicit":
                     address, _, _ = target_successor_runtime.bpf_section_relocation_target(
-                        pristine_state, pristine_place, address, 2, addend, provider, target_section, {})
+                        pristine_state, pristine_place, address, 2, addend, provider, target_section, functions)
                 else:
                     if not 0 <= provider["section_offset"] + addend < target_section["bytes"]:
                         fail("frozen initializer target escapes its owned section")
+                    entry = provider["section_offset"] + addend
+                    if code_target and (entry % 8 or not functions.get((provider["section_id"], entry))):
+                        fail("frozen initializer code target lacks canonical function identity")
                     address += addend
             else:
                 if relocation["addend_kind"] == "implicit":
                     addend += target_successor_runtime.bpf_implicit_data_addend(pristine_state, pristine_place, 2)
-                # A direct object relocation may address its one-past pointer.
-                if (provider.get("symbol_type") != 1 or not isinstance(provider.get("bytes"), int) or
+                # Data permits a one-past pointer. Code must name the exact
+                # canonical function entry, never an interior instruction.
+                if code_target and (provider.get("symbol_type") != STT_FUNC or addend != 0):
+                    fail("frozen initializer code target is not a canonical function entry")
+                if (provider.get("symbol_type") != (STT_FUNC if code_target else 1) or not isinstance(provider.get("bytes"), int) or
                         not 0 <= addend <= provider["bytes"] or
                         not 0 <= provider["section_offset"] <= target_section["bytes"] - provider["bytes"]):
                     fail("frozen initializer target escapes its compiler object")

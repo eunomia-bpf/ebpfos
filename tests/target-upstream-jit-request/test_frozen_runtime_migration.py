@@ -71,6 +71,62 @@ class FrozenRuntimeMigrationTests(unittest.TestCase):
         image, _, _ = self.migrate()
         self.assertEqual(struct.unpack_from('<Q', image, 72)[0], self.base + 68)
 
+    def code_target(self, section=False):
+        self.layout.append({'load_section_id': 'text', 'source_arena': 'successor-code',
+                            'virtual_offset': 192, 'bytes': 64, 'permissions': 'rx'})
+        self.symbols.append({'id': 'function', 'name': 'callback', 'arena': 'successor-code',
+                             'section_id': 'text', 'section_offset': 16, 'bytes': 16, 'symbol_type': 2})
+        self.relocations[0]['provider_id'] = 'function'
+        if section:
+            self.symbols.append({'id': 'code-section', 'name': '', 'arena': 'successor-code',
+                                 'section_id': 'text', 'section_offset': 0, 'bytes': 0, 'symbol_type': 3})
+            self.relocations[0]['provider_id'] = 'code-section'
+            struct.pack_into('<Q', self.pristine, 0, 16)
+
+    def test_moved_function_initializer_rebound(self):
+        for section in (False, True):
+            self.setUp()
+            self.code_target(section)
+            image, _, records = self.migrate()
+            self.assertEqual(struct.unpack_from('<Q', image, 64)[0], self.base + 208)
+            self.assertEqual(records[0]['previous_value'], self.base + 80)
+
+    def test_code_runtime_override_preserved(self):
+        self.code_target()
+        struct.pack_into('<Q', self.source, 16, self.base + 88)
+        image, _, records = self.migrate()
+        self.assertEqual(struct.unpack_from('<Q', image, 64)[0], self.base + 88)
+        self.assertEqual(records[0]['status'], 'preserved-runtime-initialized-field')
+
+    def test_code_section_explicit_addend(self):
+        self.code_target(True)
+        self.relocations[0].update(addend_kind='explicit', addend=16)
+        struct.pack_into('<Q', self.pristine, 0, 999)
+        image, _, _ = self.migrate()
+        self.assertEqual(struct.unpack_from('<Q', image, 64)[0], self.base + 208)
+
+    def test_code_interior_and_one_past_rejected(self):
+        for section, offset in [(False, 8), (False, 16), (True, 8), (True, 24), (True, 32)]:
+            self.setUp()
+            self.code_target(section)
+            self.relocations[0].update(addend_kind='explicit', addend=offset)
+            with self.subTest(section=section, offset=offset), self.assertRaisesRegex(request.RequestError, 'function'):
+                self.migrate()
+
+    def test_implicit_code_section_interior_rejected(self):
+        self.code_target(True)
+        struct.pack_into('<Q', self.pristine, 0, 24)
+        with self.assertRaisesRegex(request.RequestError, 'canonical function identity'):
+            self.migrate()
+
+    def test_code_section_authority_rejected(self):
+        for key, value in [('source_arena', 'successor-state'), ('permissions', 'rw'), ('load_section_id', 'wrong')]:
+            self.setUp()
+            self.code_target()
+            self.layout[-1][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(request.RequestError, 'code section'):
+                self.migrate()
+
     def test_symbol_copy_must_fit_target_section(self):
         self.symbols[0]['section_offset'] = 120
         self.relocations = []

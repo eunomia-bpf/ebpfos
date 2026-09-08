@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (compiled cache size classes)
+Last updated: 2026-09-08 (frozen function initializer relocation)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,23 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Frozen function initializer relocation (2026-09-08)
+
+Frozen state migration previously skipped compiler-certified function-pointer
+initializers when code layout changed. It now replays their exact new LLVM/ELF
+function entries, including implicit and explicit section relocations. Interior
+code addresses are rejected; runtime-modified fields remain untouched. This
+does not infer pointers from scalar values or rewrite generated cache state.
+
+The actual v32-to-v79 migration contains1,099 affected fields. The complete
+BusyBox compiler request is regenerated at `/tmp/opencode/v81-request`; retain
+the comparison and tests in `results/frozen-code-initializer-rebind-20260908-v81/`.
+This fixes frozen-state correctness, not the scalar-cache admission failure.
+Continue source-backed cache publication/lifetime: the kmalloc cache table's
+read-only-after-init section does not alone prove that aliased cache objects
+cannot be destroyed. No guessed root, initializer substitution or unbound
+terminal operation may replace that missing proof.
 
 ## Compiled cache dimensions (2026-09-08)
 
