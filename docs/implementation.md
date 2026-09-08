@@ -25,9 +25,15 @@ credential reference updates, without granting new object or write authority.
 outcomes with14 source atomic operations per run:169 verifier instructions,
 550 JIT bytes, return1, markers17/23 and final words9/7. Raw evidence:
 `results/llvm-source-atomic-dominance-20260908-v82/`.
-Continue rebuilding the source image with the v82 provenance pass, then the
-retained BusyBox chain. This diagnostic is not BusyBox execution; cache pointer
-publication/lifetime remains unproved.
+The complete v82 source image and portals compile; fresh full-source comparison
+also confirms153 added operations across113 functions. The matching request at
+`/tmp/opencode/v82-request` contains1,461 components,138,070 instructions and6,972
+compiler calls. Its real four-CPU compiler KVM run fails at23496 in
+slab_alloc_node: R6 is scalar on cache+64 after402 processed instructions.
+Raw failure: `results/upstream-jit-busybox-compiler-20260908-v82/`.
+BusyBox remains incomplete. Continue proving cache publication/lifetime and its
+admitted representation; the new atomic semantics grant no loaded-pointer
+authority and do not justify repeating this unchanged failure.
 
 ## Frozen function initializer relocation (2026-09-08)
 

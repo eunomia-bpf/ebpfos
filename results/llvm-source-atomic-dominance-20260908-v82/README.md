@@ -29,3 +29,12 @@ BPF_OPERATION=/tmp/opencode/v82c-atomic-execution/operation.bin PROBE_SOURCE=/wo
 
 Use new output directories when reproducing. Earlier scratch compiler failures
 remain under /tmp/opencode/v82-atomic-execution and v82b-atomic-execution.
+
+The fresh full v82 source image and portal builds subsequently passed. Comparing
+their resolved IR against v79 independently confirms153 added operations across
+113 functions (full-source-changes.json). The full request passed with1,461
+components,138,070 instructions and6,972 compiler calls. Its real four-CPU
+upstream compiler run rejected slab_alloc_node cache+64 at23496 with scalar R6,
+after402 processed instructions. That failed workload attempt is retained
+separately in results/upstream-jit-busybox-compiler-20260908-v82/ and is not
+promoted to positive execution evidence.
