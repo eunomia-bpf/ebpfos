@@ -1,0 +1,23 @@
+{
+  "before": {
+    "load_opcodes": [
+      "0x71",
+      "0x71",
+      "0x71",
+      "0x71",
+      "0x71",
+      "0x71",
+      "0x71",
+      "0x71"
+    ],
+    "instructions": 23,
+    "lowered_ir": "target triple = \"bpf\"\n@slot = external global ptr\ndefine ptr @entry() {\n  %p = call ptr @__ebpfos_generated_runtime_volatile_pointer_load(ptr @slot)\n  ret ptr %p\n}\n\ndefine internal ptr @__ebpfos_generated_runtime_volatile_pointer_load(ptr %slot) noinline {\nentry:\n  %value = load volatile ptr, ptr %slot, align 1\n  ret ptr %value\n}\n\n"
+  },
+  "after": {
+    "load_opcodes": [
+      "0x79"
+    ],
+    "instructions": 2,
+    "lowered_ir": "target triple = \"bpf\"\n@slot = external global ptr\ndefine ptr @entry() {\n  %p = call ptr @__ebpfos_generated_runtime_volatile_pointer_load_align_8(ptr @slot)\n  ret ptr %p\n}\n\ndefine internal ptr @__ebpfos_generated_runtime_volatile_pointer_load_align_8(ptr %slot) noinline {\nentry:\n  %value = load volatile ptr, ptr %slot, align 8\n  ret ptr %value\n}\n\n"
+  }
+}

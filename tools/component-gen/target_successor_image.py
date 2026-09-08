@@ -1250,7 +1250,7 @@ def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, A
     pattern = re.compile(
         r"^(?P<indent>\s*)(?P<result>%[-\w.]+)\s*=\s*load\s+"
         r"(?P<volatile>volatile\s+)?ptr,\s+ptr\s+"
-        r"(?P<symbol>@[A-Za-z_.$][\w.$]*)(?P<tail>,.*)$")
+        r"(?P<symbol>@[A-Za-z_.$][\w.$]*)(?P<tail>(?:,.*)?)$")
     output = []
     counts = collections.Counter()
     for line in text.splitlines():
@@ -1261,21 +1261,32 @@ def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, A
         volatile = match.group("volatile") is not None
         symbol = (RUNTIME_VOLATILE_POINTER_LOAD_SYMBOL if volatile else
                   RUNTIME_POINTER_LOAD_SYMBOL)
+        alignments = re.findall(r",\s*align\s+([0-9]+)\b", match.group("tail"))
+        alignment = int(alignments[0]) if alignments else None
+        if (len(alignments) > 1 or
+                (alignment is not None and
+                 (alignment == 0 or alignment & (alignment - 1)))):
+            fail("runtime pointer load has invalid source alignment")
+        # Keep the LLVM load contract, including implicit ABI alignment.
+        # Weakening an aligned volatile pointer read to align 1 can split it
+        # into separate byte reads and observe a torn pointer.
+        if alignment != 1:
+            symbol += f"_align_{alignment}" if alignment is not None else "_abi"
         debug = re.search(r",\s*!dbg\s+![0-9]+", match.group("tail"))
         output.append(
             f"{match.group('indent')}{match.group('result')} = call ptr "
             f"@{symbol}(ptr {match.group('symbol')})" +
             (debug.group(0) if debug else ""))
-        counts[(symbol, volatile)] += 1
+        counts[(symbol, volatile, alignment)] += 1
     if not counts:
         return text, []
     definitions = []
-    for (symbol, volatile), _ in sorted(counts.items()):
+    for (symbol, volatile, alignment), _ in sorted(counts.items()):
         definitions.extend((
             f"define internal ptr @{symbol}(ptr %slot) noinline {{",
             "entry:",
             f"  %value = load {'volatile ' if volatile else ''}ptr, "
-            "ptr %slot, align 1",
+            "ptr %slot" + (f", align {alignment}" if alignment is not None else ""),
             "  ret ptr %value",
             "}",
             "",
@@ -1284,8 +1295,9 @@ def lower_direct_runtime_pointer_loads(text: str) -> tuple[str, list[dict[str, A
                    if line.startswith("attributes #") or line.startswith("!llvm.")
                    or re.match(r"^![0-9]+ =", line)), len(output))
     output[insert:insert] = ["", *definitions]
-    records = [{"symbol": symbol, "volatile": volatile, "loads": count}
-               for (symbol, volatile), count in sorted(counts.items())]
+    records = [{"symbol": symbol, "volatile": volatile,
+                "alignment": alignment, "loads": count}
+               for (symbol, volatile, alignment), count in sorted(counts.items())]
     return "\n".join(output) + "\n", records
 
 

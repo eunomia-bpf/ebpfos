@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (launch adapter included in authoritative LLVM pipeline)
+Last updated: 2026-09-08 (source pointer-load alignment preserved)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -10,6 +10,26 @@ post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
 ## Live baseline (2026-09-08)
+
+- Runtime pointer-load lowering now preserves explicit alignment and implicit
+  ABI alignment, grouping generated functions by alignment and volatility.
+  It previously forced align 1: a real clang comparison shows an align-8
+  volatile source read becoming eight byte reads, while the corrected lowering
+  emits one 64-bit read. Explicitly unaligned source reads remain unaligned.
+  This repairs load semantics, not object authority. Focused suite: 49/49.
+  Full v58 image and portal regeneration passed; all four source loader groups
+  contain a 64-bit read and return, covering 1,664 lowered source loads,
+  including 71 volatile loads. Evidence:
+  `results/pointer-load-alignment-20260908/`.
+- Latest real four-vCPU incremental compiler evidence:
+  `results/upstream-jit-busybox-compiler-20260908-aligned-pointer-loads-v58/`.
+  **Failed**, with no JIT artifact or BusyBox success. The actual aligned loads
+  return scalar values; `pcpu_setup_first_chunk` still fails at its offset-56
+  field read, trace instruction 142407, after 18 processed instructions.
+  Request: 1,465 components, 146,654 instructions. The existing kernel and v32
+  runtime layout were reused for this compiler diagnostic. The next blocker
+  remains an admitted identity/bounds/authority contract for generated boot
+  objects; do not substitute frozen values or retag these scalars.
 
 - The launch/console adapter now joins the initial LLVM link, before pointer
   lowering, provenance transformation, LLVM verification and BPF generation.
@@ -25,7 +45,7 @@ no native business-logic fallback.
   private function/global imports. Evidence:
   `results/llvm-launch-root-integration-20260908/`. The initial failed link
   closure check is retained alongside the corrected successful build.
-- Latest real four-vCPU incremental compiler evidence:
+- Earlier real four-vCPU incremental compiler evidence:
   `results/upstream-jit-busybox-compiler-20260908-linked-launch-root-v57/`.
   **Failed**, no JIT artifact or BusyBox success. The actual generated pointer
   loaders return scalars to the now LLVM-linked launch root; the retained call
@@ -223,7 +243,7 @@ no native business-logic fallback.
    closure. Remove the dependence on unreachable registration and unverified
    call/loop restoration, and consume upstream-produced bytes through exact
    runtime admission. Do not repeat the closed section-call, export, frame or
-   API repairs. Start with v57's generated launch-root pointer provenance failure in
+   API repairs. Start with v58's generated launch-root pointer provenance failure in
    `pcpu_setup_first_chunk`, then the v55 credential and v54 address-conversion
    paths; preserve their actual loads and calls. Loop termination and signed address offsets must be verified
    for the real executed semantics. Oracle: the

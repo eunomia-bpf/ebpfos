@@ -341,6 +341,43 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_pointer_load_lowering_preserves_alignment_and_volatility(self):
+    source = '''target triple = "bpf"
+@slot = external global ptr
+define ptr @aligned() {
+  %p = load volatile ptr, ptr @slot, align 8
+  ret ptr %p
+}
+define ptr @unaligned() {
+  %p = load volatile ptr, ptr @slot, align 1
+  ret ptr %p
+}
+define ptr @implicit() {
+  %p = load ptr, ptr @slot
+  ret ptr %p
+}
+'''
+    lowered, records = successor_image.lower_direct_runtime_pointer_loads(source)
+    self.assertEqual({(r["volatile"], r["alignment"]) for r in records},
+                     {(True, 8), (True, 1), (False, None)})
+    self.assertIn("load volatile ptr, ptr %slot, align 8", lowered)
+    self.assertIn("load volatile ptr, ptr %slot, align 1", lowered)
+    self.assertIn("load ptr, ptr %slot\n", lowered)
+    with tempfile.TemporaryDirectory() as directory:
+      ir, obj = Path(directory) / "loads.ll", Path(directory) / "loads.o"
+      ir.write_text(lowered)
+      subprocess.run(["clang", "-target", "bpf", "-O2", "-Xclang",
+                      "-disable-llvm-passes", "-c", str(ir), "-o", str(obj)],
+                     check=True, capture_output=True)
+      parsed = successor_image.elf_audit.parse_elf(obj)
+    for record in records:
+      symbol = next(s for s in parsed["symbols"] if s["name"] == record["symbol"])
+      section = parsed["sections"][symbol["section_index"]]
+      start = section["offset"] + symbol["value"]
+      body = parsed["data"][start:start + symbol["size"]]
+      loads = [body[i] for i in range(0, len(body), 8) if body[i] & 7 == 1]
+      self.assertEqual(loads, [0x71] * 8 if record["alignment"] == 1 else [0x79])
+
   def test_llvm_adapter_imports_link_private_definitions(self):
     primary = '''target triple = "bpf"
 @"boot.state" = internal global i64 7
