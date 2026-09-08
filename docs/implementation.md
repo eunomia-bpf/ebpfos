@@ -20,8 +20,12 @@ Validation and retained actual-source identities are in
 source-closure tests, source-to-BPF backend PASS). This repairs lost size
 contracts, not allocator lifetime or writable authority. Cache merging prevents
 inferring these from cache names; `execution_ready=0` and the current-task /
-credential admission blocker remains. Continue the actual source closure and
-carry allocation identity, stores, copies and reclamation through LLVM.
+credential admission blocker remains. The complete v71 source closure, whole graph, successor image, portals and
+request also pass (1,466 components / 146,403 instructions / 7,085 compiler
+calls). Preserve those versioned build outputs. Next carry live cache allocation
+identity through stores/copies/publication, reference protection and matching
+direct/RCU reclamation. Production ARRAY/AS0 storage still lacks the pointer
+representation contract; do not substitute a cast or infer lifetime from size.
 
 ## Research continuation (2026-09-08)
 
