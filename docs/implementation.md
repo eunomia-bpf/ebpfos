@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (per-CPU initializer repair and actual CPU1 KVM admission)
+Last updated: 2026-09-08 (source sibling alignment and real atomic execution)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,23 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Source atomic alignment repair (2026-09-08)
+
+Dominating aligned accesses to constant-offset fields now prove alignment for
+source atomic operations on the same SSA object. The actual alloc_fs_context
+credential increment lowers to canonical volatile seq_cst atomicrmw; full
+source counts rise from64 to146 atomics. This proves alignment only and grants
+no new pointer identity, lifetime or write authority.
+
+13 atomic tests and46 provenance tests pass. Real four-CPU KVM executes all five
+source-generated fixture operations:67 verifier instructions,201 JIT bytes,
+correct flags and final values9/7. Evidence:
+`results/llvm-source-atomic-execution-20260908-v77/`.
+Continue the v77 source image through request packaging and actual upstream
+compiler KVM, then repair the remaining current_task/credential authority
+blocker. No BusyBox execution is claimed. The owned Qwen read-only review
+produced no events or findings for over ten minutes; assistant implemented directly.
 
 ## Frozen per-CPU initializer replay (2026-09-08)
 

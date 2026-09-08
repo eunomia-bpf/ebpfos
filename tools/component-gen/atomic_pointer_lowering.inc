@@ -33,8 +33,22 @@ unsigned atomic_source_alignment(LLVMModuleRef module, LLVMValueRef function,
   return 0;
 }
 
+// Constant offsets preserve alignment modulo their difference. This establishes
+// alignment only, never pointee identity, extent, or write authority.
+bool atomic_constant_base(LLVMModuleRef module, LLVMValueRef &pointer,
+                          uint64_t &offset) {
+  offset = 0;
+  for (unsigned depth = 0; LLVMIsAGetElementPtrInst(pointer); ++depth) {
+    uint64_t displacement = 0;
+    if (depth == 16 || !constant_gep_byte_offset(module, pointer, displacement) ||
+        !checked_stack_local_offset_add(offset, displacement, offset)) return false;
+    pointer = LLVMGetOperand(pointer, 0);
+  }
+  return true;
+}
+
 // Follow only unique predecessor chains: every inspected access dominates call.
-unsigned atomic_dominating_alignment(LLVMValueRef function, LLVMValueRef call,
+unsigned atomic_dominating_alignment(LLVMModuleRef module, LLVMValueRef function, LLVMValueRef call,
                                      LLVMValueRef pointer) {
   unsigned alignment = 0;
   LLVMBasicBlockRef block = LLVMGetInstructionParent(call);
@@ -45,7 +59,19 @@ unsigned atomic_dominating_alignment(LLVMValueRef function, LLVMValueRef call,
          inst = LLVMGetNextInstruction(inst)) {
       LLVMValueRef address = LLVMIsALoadInst(inst) ? LLVMGetOperand(inst, 0) :
                              LLVMIsAStoreInst(inst) ? LLVMGetOperand(inst, 1) : nullptr;
-      if (address == pointer) alignment = std::max(alignment, LLVMGetAlignment(inst));
+      if (!address) continue;
+      unsigned observed = LLVMGetAlignment(inst);
+      if (address != pointer) {
+        LLVMValueRef source_base = address, target_base = pointer;
+        uint64_t source_offset = 0, target_offset = 0;
+        if (!atomic_constant_base(module, source_base, source_offset) ||
+            !atomic_constant_base(module, target_base, target_offset) ||
+            source_base != target_base) continue;
+        uint64_t difference = source_offset >= target_offset ?
+            source_offset - target_offset : target_offset - source_offset;
+        while (observed && difference % observed) observed >>= 1;
+      }
+      alignment = std::max(alignment, observed);
     }
     LLVMBasicBlockRef predecessor = nullptr;
     for (LLVMBasicBlockRef candidate = LLVMGetFirstBasicBlock(function); candidate;
@@ -118,7 +144,7 @@ unsigned lower_source_atomics(LLVMContextRef context, LLVMModuleRef module) {
                    result_kind != 8 || LLVMGetIntTypeWidth(result_type) != (mode == "xadd32" ? 32U : 8U)) continue;
         unsigned alignment = std::max(callsite_argument_alignment(call, first),
             atomic_source_alignment(module, function, pointer));
-        alignment = std::max(alignment, atomic_dominating_alignment(function, call, pointer));
+        alignment = std::max(alignment, atomic_dominating_alignment(module, function, call, pointer));
         if (alignment < bits / 8) continue;
         LLVMPositionBuilderBefore(builder, call);
         LLVMValueRef atomic = nullptr, replacement = nullptr;

@@ -1,0 +1,10 @@
+{
+  "before": {
+    "atomicrmw": 34,
+    "cmpxchg": 30
+  },
+  "after": {
+    "atomicrmw": 115,
+    "cmpxchg": 31
+  }
+}

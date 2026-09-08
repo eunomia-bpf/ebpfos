@@ -25,7 +25,12 @@ for mode, (operation, constraints, signature, bits) in atomic.CONTRACTS.items():
     alias = {'add64':'source_add', 'subzero64':'source_subzero', 'xadd32':'source_xadd', 'cmpxchg64':'source_cmpxchg'}[mode]
     selected.append(dict(candidates[0], symbol=alias))
 source = output / 'input.ll'
-source.write_text(atomic.annotate_accesses(Path(__file__).with_name('operation.ll').read_text(), selected))
+# Exercise inferred sibling-field alignment, without a parameter alignment claim.
+operation = Path(__file__).with_name('operation.ll').read_text()
+operation = operation.replace('ptr align 8 %p', 'ptr %p').replace(
+    'entry:', 'entry:\n  %sibling = getelementptr i8, ptr %p, i64 8\n'
+    '  %aligned = load volatile i64, ptr %sibling, align 8')
+source.write_text(atomic.annotate_accesses(operation, selected))
 flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags'], text=True).split()
 subprocess.run(['clang++', '-std=c++17', '-I' + str(ROOT / 'tools/component-gen'),
                 str(Path(__file__).with_name('transform.cpp')), *flags,

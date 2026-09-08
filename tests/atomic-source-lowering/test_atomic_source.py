@@ -99,7 +99,58 @@ class AtomicSourceTests(unittest.TestCase):
     def test_dominating_aligned_access_is_evidence(self):
         source = self.source.replace('ptr align 8 %p', 'ptr %p').replace('entry:', 'entry:\n  %aligned = load volatile i64, ptr %p, align 8')
         count, _ = self.lower(source)
-        self.assertEqual(count, 4)  # derived p+8 conservatively remains opaque
+        self.assertEqual(count, 5)  # the aligned base also proves p+8 alignment
+
+    def test_sibling_field_alignment(self):
+        prefix = 'target datalayout = "e-p:64:64-i64:64"\ndeclare void @source_add(ptr, i64, ptr)\n'
+        for offset, expected in [('120', 1), ('124', 0), ('%index', 0)]:
+            source = prefix + f"""define void @update(ptr %p, i64 %index) {{
+entry:
+  %field = getelementptr i8, ptr %p, i64 {offset}
+  store i32 0, ptr %field, align 8
+  call void @source_add(ptr %p, i64 1, ptr %p)
+  ret void
+}}
+"""
+            with self.subTest(offset=offset):
+                count, ir = self.lower(source)
+                self.assertEqual(count, expected)
+                if expected:
+                    self.assertIn('atomicrmw volatile add ptr %p, i64 1 seq_cst, align 8', ir)
+        source = prefix + """define void @update(ptr %p, ptr %other, i1 %condition) {
+entry:
+  br i1 %condition, label %aligned, label %merge
+aligned:
+  %field = getelementptr i8, ptr %p, i64 120
+  store i32 0, ptr %field, align 8
+  br label %merge
+merge:
+  %unrelated = getelementptr i8, ptr %other, i64 120
+  store i32 0, ptr %unrelated, align 8
+  call void @source_add(ptr %p, i64 1, ptr %p)
+  ret void
+}
+"""
+        self.assertEqual(self.lower(source)[0], 0)
+
+    def test_nested_siblings_and_access_order(self):
+        source = """target datalayout = "e-p:64:64-i64:64"
+declare void @source_add(ptr, i64, ptr)
+define void @update(ptr %p) {
+entry:
+  %target = getelementptr i8, ptr %p, i64 8
+  %outer = getelementptr i8, ptr %p, i64 112
+  %field = getelementptr i8, ptr %outer, i64 8
+  store i32 0, ptr %field, align 8
+  call void @source_add(ptr %target, i64 1, ptr %target)
+  ret void
+}
+"""
+        self.assertEqual(self.lower(source)[0], 1)
+        later = source.replace('  store i32 0, ptr %field, align 8\n', '').replace(
+            '  ret void', '  store i32 0, ptr %field, align 8\n  ret void')
+        self.assertEqual(self.lower(later)[0], 0)
+        self.assertEqual(self.lower(source.replace('i64 112', 'i64 -112'))[0], 0)
 
     def test_different_memory_operands_rejected(self):
         source = self.source.replace('call void @source_add(ptr %p, i64 1, ptr %p)', 'call void @source_add(ptr %p, i64 1, ptr null)')

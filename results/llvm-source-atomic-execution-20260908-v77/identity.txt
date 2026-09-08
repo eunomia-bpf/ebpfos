@@ -1,0 +1,6 @@
+d14de1a21436f31e2256a5bc89534c21547e6be705f54468c1adc10786113bc2  /tmp/opencode/v77-atomic-execution/operation.bin
+fe57511d2e35d20dbdef7a872ed4491b779813787418c0f57c60a2e69f8b9c5e  /workspaces/repository/tests/atomic-source-lowering/guest.c
+bd05e46eed67036e93cdfbdb6a898af7c94bdfb3c7f856096145ba5e1c347b75  /tmp/tmp.ueTyzuAc6e/root/bin/probe
+a3956ec82d4f733523d46c511cf7c02645bdbeca506673bcb0c287c040db0ca8  /tmp/tmp.ueTyzuAc6e/initramfs.cpio
+e8d41ec09216d5f5293a55187ef9dba5127fa6c6cb7613ba3a44f00f892f9418  .build/kernel-x86_64-arena-storage/arch/x86/boot/bzImage
+1a8efcb166c0226cdfcf4327958c9ef4b0ad9f287e4b375178def1e3a670a445  .build/kernel-x86_64-arena-storage/.config
