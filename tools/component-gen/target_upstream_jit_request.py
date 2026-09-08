@@ -7005,8 +7005,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 place < 0 or place + 8 > len(code)):
             return None
         addend = struct.unpack_from("<i", code, place + 4)[0]
-        target = section["arena_offset"] + addend * 8
-        return containing_function(functions, starts, target)
+        # LLVM encodes an STT_SECTION call as target / 8 - 1.  The
+        # instruction-after-call bias applies even though this addend is
+        # section-relative, not relative to the call site.  Omitting it
+        # silently selects the preceding function's final instruction.
+        target = section["arena_offset"] + (addend + 1) * 8
+        provider = containing_function(functions, starts, target)
+        if (provider is None or provider["arena_offset"] != target or
+                provider.get("section_id") != section.get("section_id")):
+            fail("canonical BPF section call lacks an exact function entry")
+        return provider
 
     owner_relocations: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     edges: dict[str, set[str]] = collections.defaultdict(set)

@@ -341,6 +341,85 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_section_call_relocation_uses_exact_compiler_target(self) -> None:
+    # A local callee in another section uses STT_SECTION and an implicit
+    # (callee_offset / 8 - 1) addend.  The old decoder selected preceding.
+    with tempfile.TemporaryDirectory() as directory:
+      source = Path(directory) / "calls.ll"
+      obj = source.with_suffix(".o")
+      source.write_text('''target triple = "bpf"
+define i64 @preceding(i64 %x) { ret i64 42 }
+define internal i64 @callee(i64 %x) noinline {
+  %y = add i64 %x, 7
+  ret i64 %y
+}
+define i64 @entry(i64 %x) section ".entry" {
+  %y = call i64 @callee(i64 %x)
+  ret i64 %y
+}
+''', encoding="utf-8")
+      subprocess.run(["clang", "-target", "bpf", "-O0", "-c", str(source),
+                      "-o", str(obj)], check=True, capture_output=True)
+      parsed = successor_image.elf_audit.parse_elf(obj)
+    code = bytearray()
+    bases = {}
+    for section in parsed["sections"]:
+      if section["flags"] & 4:
+        bases[section["index"]] = len(code)
+        code.extend(parsed["data"][section["offset"]:
+                                   section["offset"] + section["size"]])
+    symbols = [{
+        "id": "sha256:" + f'{symbol["index"]:064x}',
+        "name": symbol["name"], "arena": "successor-code",
+        "arena_offset": bases[symbol["section_index"]] + symbol["value"],
+        "section_id": str(symbol["section_index"]),
+        "bytes": symbol["size"], "symbol_type": symbol["type"],
+        "bind": symbol["bind"], "donor_resource": False,
+    } for symbol in parsed["symbols"]
+        if symbol["section_index"] in bases]
+    relocations = [{
+        "id": "sha256:" + "ab" * 32,
+        "relocation": "R_BPF_64_32", "target_arena": "successor-code",
+        "target_arena_offset": bases[relocation["target_index"]] +
+                               relocation["offset"],
+        "provider_id": "sha256:" + f'{relocation["symbol_index"]:064x}',
+    } for relocation in parsed["relocations"] if relocation["type"] == 10]
+    self.assertEqual(len(relocations), 1)
+    provenance = {key: [] for key in (
+        "bounded_scalar_address_offsets", "constant_countdown_loops",
+        "koperation_induction_loops", "masked_pointer_indices",
+        "pointer_traversal_loops", "quiescent_retry_chunks",
+        "read_consistency_retry_loops", "read_only_pointer_returns",
+        "records", "scalar_pointer_offsets", "terminal_effect_calls",
+        "terminal_sink_loops")}
+    provenance.update(llvm_sha256="sha256:" + "56" * 32,
+                      sidecar_sha256="sha256:" + "34" * 32)
+
+    def pack(body):
+      return request.pack_program(
+          body, symbols, relocations, [], {}, {}, [], [], [], [], [], b"\0",
+          0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+          provenance, 0, 0, "entry")
+
+    program, metadata = pack(bytes(code))
+    identities = {symbol["name"]: symbol["id"] for symbol in symbols}
+    layout = {item["component_identity"]: item
+              for item in metadata["component_layout"]}
+    self.assertEqual(set(layout), {identities["entry"], identities["callee"]})
+    call = layout[identities["entry"]]["body_instruction"]
+    opcode, registers, _, immediate = struct.unpack_from("<BBhi", program,
+                                                        call * 8)
+    self.assertEqual((opcode, registers >> 4),
+                     (request.BPF_CALL, request.BPF_PSEUDO_CALL))
+    self.assertEqual(call + 1 + immediate,
+                     layout[identities["callee"]]["body_instruction"])
+    # An interior address must fail, even when it lies in a known function.
+    place = relocations[0]["target_arena_offset"]
+    original = struct.unpack_from("<i", code, place + 4)[0]
+    struct.pack_into("<i", code, place + 4, original + 1)
+    with self.assertRaisesRegex(request.RequestError, "exact function entry"):
+      pack(bytes(code))
+
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
     self.assertEqual(request.FORMAT_VERSION, 4)
     self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 32)
