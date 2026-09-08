@@ -36,6 +36,15 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
 
 ## Live baseline (2026-09-08)
 
+- The typed C arena operation now also compiles to canonical BPF with isolated
+  clang 19 and executes in the same four-vCPU guest: 71 JIT bytes, return 42,
+  pointed-to word 41 -> 42. Both negative controls still reject. Evidence:
+  `results/arena-pointer-storage-20260908-v3/`. Clang 18 cannot lower the explicit
+  LLVM address-space cast; the installed system compiler was preserved. This
+  validates source-generated storage semantics, not automatic Linux pointer
+  provenance, lifetime or application continuity. Next: define the generic LLVM
+  representation contract for admitted object pointers across stores and loads;
+  preserve rejection of arbitrary scalar-to-pointer promotion.
 - The three-case upstream storage experiment ran in real four-vCPU KVM with
   the pinned kernel source and `CONFIG_NET=y` (required by upstream test-run).
   Array storage and an arena load without address-space conversion both rejected

@@ -3,6 +3,8 @@
 #include <linux/bpf.h>
 #define I(c,d,s,o,i) ((struct bpf_insn){.code=(c),.dst_reg=(d),.src_reg=(s),.off=(o),.imm=(i)})
 static char log_buffer[65536];
+static struct bpf_insn compiled_operation[8];
+static unsigned int compiled_count;
 static int bpf(int command, union bpf_attr *attr)
 {
 	return syscall(__NR_bpf, command, attr, sizeof(*attr));
@@ -36,8 +38,13 @@ static int run_case(int arena, int cast_loaded)
 	if (arena) {
 		code[n++] = I(BPF_LD|BPF_DW|BPF_IMM,1,0,0,(unsigned int)base);
 		code[n++] = I(0,0,0,0,base >> 32);
-		code[n++] = I(BPF_ALU64|BPF_MOV|BPF_X,1,1,BPF_ADDR_SPACE_CAST,1);
+		if (cast_loaded != 2)
+			code[n++] = I(BPF_ALU64|BPF_MOV|BPF_X,1,1,BPF_ADDR_SPACE_CAST,1);
 	}
+	if (cast_loaded == 2) {
+		memcpy(&code[n],compiled_operation,compiled_count * sizeof(code[0]));
+		n += compiled_count;
+	} else {
 	code[n++] = I(BPF_LDX|BPF_DW|BPF_MEM,1,1,0,0);
 	if (cast_loaded)
 		code[n++] = I(BPF_ALU64|BPF_MOV|BPF_X,1,1,BPF_ADDR_SPACE_CAST,1);
@@ -45,6 +52,7 @@ static int run_case(int arena, int cast_loaded)
 	code[n++] = I(BPF_ALU64|BPF_ADD|BPF_K,0,0,0,1);
 	code[n++] = I(BPF_STX|BPF_W|BPF_MEM,1,0,0,0);
 	code[n++] = I(BPF_JMP|BPF_EXIT,0,0,0,0);
+	}
 	memset(&attr,0,sizeof(attr));
 	memset(log_buffer,0,sizeof(log_buffer));
 	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
@@ -74,9 +82,17 @@ static int run_case(int arena, int cast_loaded)
 	close(map);
 	return 0;
 }
-int main(void)
+int main(int argc, char **argv)
 {
-	if (run_case(0,0) || run_case(1,0) || run_case(1,1)) return 1;
+	struct stat status;
+	int fd;
+	if (argc != 2 || (fd = open(argv[1], O_RDONLY)) < 0 ||
+	    fstat(fd,&status) || status.st_size <= 0 ||
+	    status.st_size > (long)sizeof(compiled_operation) || status.st_size % 8 ||
+	    read(fd,compiled_operation,status.st_size) != status.st_size) return 1;
+	close(fd);
+	compiled_count = status.st_size / 8;
+	if (run_case(0,0) || run_case(1,0) || run_case(1,1) || run_case(1,2)) return 1;
 	puts("ARENA_POINTER_STORAGE_EXECUTION_PASS");
 	return 0;
 }
