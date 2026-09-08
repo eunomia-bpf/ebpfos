@@ -17,15 +17,16 @@ live patching and safe extensions preserve the kernel that owns each live
 object. \system{} separates object lifetime from implementation lifetime.
 Files, sockets, tasks, address spaces, and device queues retain stable typed
 capabilities and abstract state while verified components replace their
-implementations. A small native nucleus is designed to check authority and
+implementations. The component runtime is designed to check authority and
 contracts, migrate state, linearize in-flight calls at an epoch boundary, and
 roll back failed replacements. Linux supplies the initial implementation and
 unmodified application ABI, then progressively leaves each workload path. We
 target a formalization of local replacement as trace refinement with
 abstract-state preservation and authority non-amplification, including
-composition across an OS graph. The current KVM artifact establishes bootstrap
-dispatch and a bounded custom-object dependency test; real Linux-object
-replacement remains under implementation.
+composition across an OS graph. Current evidence includes bounded publication
+model checks and individual source-generated memory operations executed in KVM.
+The successor BusyBox path still fails upstream verifier admission; application
+continuity and donor retirement remain unestablished.
 \placeholder{Summarize continuity, retired-Linux-path, overhead, and recovery
 results after the final evaluation.}
 \end{abstract}
@@ -57,8 +58,9 @@ retains the previous implementation until validation commits.
 the application ABI and every implementation. Compatibility adapters register
 Linux objects with a common component runtime; verified eBPF components then
 take over real operations. The end state for a workload is not ``more hooks''
-but zero execution in retired Linux providers. A small native nucleus retains
-hardware control, capability enforcement, verification, and epoch switching.
+but zero execution in retired Linux providers. The target confines native code
+to generated hardware entry and verified privileged effects; authority checks,
+epoch switching, and other OS semantics belong to the component graph.
 
 The completed paper must make four contributions. First, it gives a
 compositional model for live OS replacement covering types, state, authority,
@@ -80,10 +82,12 @@ must preserve the resource's meaning, pending operations, access rights, and
 failure behavior under concurrency.
 
 Our goal is to let a declared workload continue while all replaceable logic on
-its paths moves out of Linux. We do not recursively implement the verifier or
-machine-control nucleus in the language it hosts. Instead, we minimize and
-stabilize that nucleus in the same sense that a component engine remains while
-its components change.
+its paths moves out of native Linux implementations. Before handoff, the pinned
+upstream Linux BPF verifier and JIT compile the reachable canonical components.
+Later compilation may use an isolated donor compiler service, whose output must
+pass admission before publication; this phase remains donor-assisted. Complete
+donor retirement requires componentizing those same upstream verifier and JIT
+sources, rather than introducing a replacement verifier or execution engine.
 
 \section{Replacement Model}
 
@@ -101,9 +105,12 @@ epoch. Replacing $M$ by $M'$ with migration $\mu:X\rightarrow X'$ requires
 \end{equation}
 
 contract-compatible boundaries, per-call epoch linearizability, and trace
-refinement. Under assume/guarantee compatibility at graph edges, these local
-obligations imply preservation of the application's global observable trace.
-\placeholder{State the mechanized theorem and proof scope.}
+refinement. We seek a compositional theorem connecting these obligations and
+assume/guarantee compatibility at graph edges to preservation of the
+application's global observable trace. Current finite-state publication checks
+do not establish that theorem, source-to-machine-code refinement, or pointer
+object lifetime.
+\placeholder{State the mechanized theorem and its remaining assumptions.}
 
 For workload distribution $W$, we measure residual Linux dependence as
 
@@ -118,9 +125,9 @@ and service-level constraints.
 
 Each object record contains a stable identity, contract, rights, current epoch,
 versioned state, and implementation route. Components import only typed
-capabilities; raw Linux pointers never cross the stable boundary. Linux
-subsystem hooks are generated compatibility adapters that resolve native
-objects to these records.
+capabilities; raw Linux pointers must not cross the stable boundary. Source
+and LLVM transformation must derive the object implementations and their
+interfaces; manual subsystem hooks are not the replacement mechanism.
 
 A replacement transaction loads and verifies a candidate, checks type and
 authority compatibility, runs it in shadow mode, migrates bulk state, captures
@@ -128,50 +135,66 @@ concurrent deltas, validates invariants, changes routing at one linearization
 point, drains old calls, and commits or rolls back. Coupled objects participate
 in one transaction only when a named invariant requires it.
 
-The nucleus owns exceptions, MMU and TLB control, interrupt and DMA mediation,
-capability enforcement, verification, epoch routing, and failure containment.
-Everything else is a component candidate. Linux starts as the universal
-provider and rollback implementation; once a provider is unreachable for the
-declared workload, a later live handoff can reclaim it.
+Generated native entry code and verified privileged effects provide the
+machine substrate for exceptions, MMU and TLB operations, interrupts, and DMA.
+Their OS policy, capability enforcement, epoch routing, and failure handling
+belong to components. Linux supplies the initial implementation before handoff.
+Reclaiming a retired provider requires transferring its authoritative state and
+resources and draining its references, as well as eliminating its execution
+from the declared workload.
 
 \section{Implementation}
 
-Our x86-64 prototype starts from Linux 7.1.8 and uses the in-kernel eBPF
-verifier, JIT, maps, links, and typed operations. A transactional graph manager
-publishes new implementations through RCU. Compatibility adapters cover system
-call entry, VFS, memory reclaim, block I/O, network receive and transmit, and
-driver lifecycle; native integrations cover scheduling, security, and TCP.
-The current common-object dependency slice adds capability, epoch, bounded
-delta, and rollback machinery for a custom CELL. The claim-bearing runtime must
-replace these bootstrap decision boundaries with provider-owned state and
-versioned migration on already-live Linux objects.
+The x86-64 prototype uses a pinned Linux fork and its upstream BPF verifier
+and JIT. The current source/LLVM pipeline generates a canonical successor image
+and a BusyBox compiler request. It records source and backend compiler identities
+separately and preserves real per-CPU memory effects in the request. Individual
+loads, stores, and counter updates have executed through the upstream verifier
+and JIT in four-vCPU KVM guests; those operation tests do not establish a
+complete successor workload.
 
-The current artifact builds from a pinned public kernel fork and boots a
-self-testing initramfs in KVM. All operation traces and failure evidence are
-preserved outside the guest. \placeholder{Report implementation size and trusted
-computing base after the object runtime is complete.}
+Full compiler admission still fails when a stored current-task pointer is
+loaded as a scalar and then dereferenced for a credential member. A typed LLVM
+pointer or an arena address-space cast alone does not prove the pointee's
+identity, bounds, authority, or lifetime. The production representation must
+carry those obligations through stores, loads, calls, and reclamation while
+preserving the actual source operations.
+
+The earlier custom-object publication and rollback tests remain dependency
+evidence. Neither those tests nor compiler-request generation demonstrates
+Linux-object replacement, application continuity, or donor retirement. Raw
+compiler and KVM failures are retained alongside successful operation tests.
+\placeholder{Report implementation size and trusted computing base after
+complete workload admission and successor execution.}
 
 \section{Evaluation}
 
 We organize evaluation around four questions.
 
-\textbf{RQ1: Are the replacement conditions sufficient?} We mechanize the
-local refinement theorem, generate adversarial interleavings from its missing
-premises, and compare them with runtime traces.
+\textbf{RQ1: Are the replacement conditions sufficient?} The current TLC
+publication model explores 853 distinct states for one object, three roles,
+two call identifiers, and bounds of two epochs and two operations.
+A 13-case matrix comprises that invariant check, nine premise-removal
+counterexamples, and three reachability witnesses. One witness exercises new
+calls completing on the source graph after rollback. These results check the
+modeled protocol at the declared bounds; they are not an unbounded compositional
+proof or a proof of compiler, kernel, or pointer-lifetime correctness.
+\placeholder{Connect the mechanized theorem and its assumptions to runtime
+traces from complete workload execution.}
 
-\textbf{RQ2: Does one mechanism span OS subsystems?} We replace stateful
-implementations for filesystem, network, memory, scheduling, syscall,
+\textbf{RQ2: Does one mechanism span OS subsystems?} The planned
+evaluation replaces stateful implementations for filesystem, network, memory, scheduling, syscall,
 security, storage, and device operations in KVM, using the same object and
 migration protocol.
 
-\textbf{RQ3: Can Linux stop implementing a live workload?} An unmodified
-application retains its PID, descriptors, connections, and memory while its
-objects change implementation and state layout. We verify exactly-once
-operations, final-state oracles, unchanged rights, and $D_L=0$ on covered
+\textbf{RQ3: Can Linux stop implementing a live workload?} Success requires an
+unmodified application to retain its PID, descriptors, connections, and memory
+while its objects change implementation and state layout. The evaluation must
+verify exactly-once operations, final-state oracles, unchanged rights, and $D_L=0$ on covered
 paths. \placeholder{Report continuity and extinction results.}
 
-\textbf{RQ4: Is replacement practical?} We compare against reboot, Linux live
-update, specialized extension frameworks, and prior dynamic systems using
+\textbf{RQ4: Is replacement practical?} Planned comparisons
+include reboot, Linux live update, specialized extension frameworks, and prior dynamic systems using
 throughput, tail latency, disruption, recovery, engineering effort, and trusted
 code. \placeholder{Report performance and effort results.}
 
@@ -187,11 +210,10 @@ completed from verified primary sources before the scientific contract freezes.
 
 \section{Conclusion}
 
-Operating-system objects need not die with their implementations. By making
-identity, abstract state, and authority explicit, \system{} turns live kernel
-replacement into a compositional state-machine refinement and turns Linux into
-an initial provider rather than a permanent architecture. The result is a path
-from a deployed Linux workload to a new, continuously specialized system
-without restarting its applications.
+The goal of \system{} is to let operating-system objects outlive their
+implementations by making identity, abstract state, and authority explicit.
+Bounded protocol checks and individual executed operations support parts of
+this design. A compositional proof, complete successor workload execution, and
+application continuity through donor retirement remain to be demonstrated.
 
 \end{document}
