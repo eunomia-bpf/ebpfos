@@ -25,7 +25,12 @@ before execution and covered by rejection tests. The actual v71 source graph
 produces64 lowered atomic sites, including credential reference updates; the
 current transformed module passes opt-18 verification. Its sites are retained.
 
-The full image integration is running from the unchanged v71 source closures
-at .build/selfhost-successor-load-image-compiler-kvm-v72; no result is claimed
-for that pending build. Allocation identity, publication/reference protection,
+The corrected full image and portals pass from unchanged v71 source closures
+at .build/selfhost-successor-load-image-compiler-kvm-v72b and corresponding
+portals directory. LLVM marks a source atomic provider fully lowered only after
+its last use disappears. Image accounting removes exactly those two providers;
+all other missing providers still fail. Eleven atomic/closure tests pass.
+The closure-only repair emits exactly the same operation.bin as the KVM run.
+Request integration remains open for BPFv3 retry-latch shape support; no full
+request or BusyBox success is claimed here. Allocation identity, publication/reference protection,
 reclamation and ARRAY/AS0 pointer reload authority remain open.

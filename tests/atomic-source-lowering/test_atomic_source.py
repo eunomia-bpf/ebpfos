@@ -81,6 +81,17 @@ class AtomicSourceTests(unittest.TestCase):
             self.assertEqual(operation(ctypes.byref(value)), flag)
             self.assertEqual(value.value, after)
 
+    def test_only_fully_discharged_providers_leave_closure(self):
+        _, ir = self.lower(self.source)
+        self.assertEqual(atomic.fully_lowered_providers(ir, self.providers), set(ALIASES))
+        source = self.source.replace('  %zero = call',
+            '  call void @source_add(ptr %p, i64 1, ptr null)\n  %zero = call')
+        _, ir = self.lower(source)
+        self.assertEqual(atomic.fully_lowered_providers(ir, self.providers),
+                         set(ALIASES) - {'source_add'})
+        with self.assertRaisesRegex(ValueError, 'reserved'):
+            atomic.annotate_accesses(ir, self.providers)
+
     def test_unproved_alignment_keeps_source_calls(self):
         count, _ = self.lower(self.source.replace('ptr align 8 %p', 'ptr %p'))
         self.assertEqual(count, 0)

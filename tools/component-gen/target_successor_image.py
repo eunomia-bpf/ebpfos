@@ -3590,6 +3590,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         undefined = sorted({value["name"] for value in parsed["symbols"]
                             if value["section_index"] == whole_image.SHN_UNDEF and
                             value["name"]})
+        try:
+            lowered_atomic_providers = atomic_source_lowering.fully_lowered_providers(
+                linked_ir.read_text(encoding="utf-8"), graph_providers)
+        except ValueError as error:
+            fail(str(error))
+        for symbol in lowered_atomic_providers:
+            remaining.pop(symbol, None)
         expected_undefined = (set(remaining) | set(provenance_kfuncs) |
                               set(provenance_roots))
         if set(undefined) != expected_undefined:
@@ -3911,6 +3918,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "llvm_link_complete": True,
             "llvm_verification_complete": True,
             "bpf_codegen_complete": True,
+            "llvm_fully_lowered_atomic_providers": sorted(lowered_atomic_providers),
             "bpf_codegen_reused_identical_llvm_input":
                 reused_manifest_sha is not None,
             "load_image_pack_complete": True,

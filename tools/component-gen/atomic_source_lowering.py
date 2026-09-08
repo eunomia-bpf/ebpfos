@@ -39,3 +39,21 @@ def annotate_accesses(text, providers):
             line = line.rstrip()[:-1] + attr + ' {' if line.rstrip().endswith('{') else line + attr
         output.append(line)
     return '\n'.join(output) + '\n'
+
+
+def fully_lowered_providers(text, providers):
+    """Read LLVM's no-remaining-uses result, not an inferred call-graph fact."""
+    groups = dict(re.findall(r'^attributes #(\d+) = (.*)$', text, re.M))
+    candidates = {p['symbol'] for p in providers
+                  if p.get('provider_kind') == 'verified-koperation-leaf'}
+    result = set()
+    for line in text.splitlines():
+        match = re.match(r'^declare\b.*?@([\w.$-]+)\(', line)
+        if not match:
+            continue
+        attrs = line + ' '.join(groups.get(n, '') for n in re.findall(r'#(\d+)', line))
+        if f'"{ATTRIBUTE}.fully-lowered"="1"' in attrs:
+            if match[1] not in candidates or f'"{ATTRIBUTE}"=' not in attrs:
+                raise ValueError('fully lowered atomic provider lacks source contract')
+            result.add(match[1])
+    return result

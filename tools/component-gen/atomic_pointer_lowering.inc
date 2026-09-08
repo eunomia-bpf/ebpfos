@@ -1,5 +1,6 @@
 // Exact source atomics expose reference updates without asserting object lifetime.
 extern "C" {
+LLVMAttributeRef LLVMCreateStringAttribute(LLVMContextRef, const char *, unsigned, const char *, unsigned);
 LLVMValueRef LLVMBuildAtomicRMW(LLVMBuilderRef, unsigned, LLVMValueRef, LLVMValueRef, unsigned, int);
 LLVMValueRef LLVMBuildAtomicCmpXchg(LLVMBuilderRef, LLVMValueRef, LLVMValueRef, LLVMValueRef, unsigned, unsigned, int);
 LLVMValueRef LLVMBuildZExt(LLVMBuilderRef, LLVMValueRef, LLVMTypeRef, const char *);
@@ -64,7 +65,7 @@ unsigned atomic_dominating_alignment(LLVMValueRef function, LLVMValueRef call,
 
 unsigned lower_source_atomics(LLVMContextRef context, LLVMModuleRef module) {
   unsigned count = 0;
-  std::unordered_set<LLVMValueRef> affected;
+  std::unordered_set<LLVMValueRef> affected, lowered_callees;
   LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
   for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
        function = LLVMGetNextFunction(function))
@@ -147,9 +148,16 @@ unsigned lower_source_atomics(LLVMContextRef context, LLVMModuleRef module) {
         LLVMSetVolatile(atomic, 1);
         if (replacement) LLVMReplaceAllUsesWith(call, replacement);
         LLVMInstructionEraseFromParent(call);
+        lowered_callees.insert(callee);
         affected.insert(function);
         ++count;
       }
+  for (LLVMValueRef callee : lowered_callees)
+    if (!LLVMGetFirstUse(callee)) {
+      const char marker[] = "ebpfos.source.atomic.fully-lowered";
+      LLVMAddAttributeAtIndex(callee, ~0U,
+          LLVMCreateStringAttribute(context, marker, sizeof(marker) - 1, "1", 1));
+    }
   LLVMDisposeBuilder(builder);
   invalidate_percpu_memory_summaries(module, std::move(affected));
   return count;
