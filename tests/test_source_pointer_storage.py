@@ -81,6 +81,69 @@ int main(int argc, char **argv) {
  ret void
 }''')[0], 0)
 
+    def test_shared_read_wrapper_preserves_live_slots_and_volatile_load(self):
+        body = '''@other = internal global ptr @b
+define internal ptr @read_slot(ptr %address) noinline {
+ %value = load volatile ptr, ptr %address, align 8
+ ret ptr %value
+}
+define i64 @run(i1 %choose) {
+ %p = select i1 %choose, ptr @a, ptr @b
+ store ptr %p, ptr @slot
+ store ptr @b, ptr @other
+ %live = call ptr @read_slot(ptr @slot)
+ %second = call ptr @read_slot(ptr @other)
+ %x = load i64, ptr %live
+ %y = load i64, ptr %second
+ %sum = add i64 %x, %y
+ ret i64 %sum
+}'''
+        self.assertEqual(self.check(body), (1, 2, 1))
+        output = self.path / 'wrapped.ll'
+        subprocess.run([str(self.binary), str(self.path / 'input.ll'), 'all', str(output)],
+                       check=True, capture_output=True)
+        ir = output.read_text()
+        self.assertIn('load volatile ptr, ptr %address, align 8', ir)
+        self.assertIn('call ptr @read_slot(ptr @slot)', ir)
+        self.assertIn('call ptr @read_slot(ptr @other)', ir)
+        self.assertIn('ebpfos.storage.live.identity', ir)
+        subprocess.run(['opt', '-passes=verify', '-disable-output', str(output)], check=True)
+        library = self.path / 'wrapped.so'
+        subprocess.run(['clang', '-shared', '-fPIC', str(output), '-o', str(library)],
+                       check=True, capture_output=True)
+        run = ctypes.CDLL(str(library)).run
+        run.argtypes = [ctypes.c_bool]
+        run.restype = ctypes.c_uint64
+        self.assertEqual([run(True), run(False), run(True)], [40, 58, 40])
+
+    def test_read_wrapper_does_not_hide_writes_or_replace_return(self):
+        for helper in ('''store ptr @b, ptr %address
+ %value = load ptr, ptr %address
+ ret ptr %value''', '''%value = load ptr, ptr %address
+ ret ptr @a'''):
+            with self.subTest(helper=helper):
+                self.assertEqual(self.check('''@other = internal global ptr @b
+define internal ptr @read_slot(ptr %address) {
+''' + helper + '''
+}
+define ptr @run() {
+ store ptr @b, ptr @slot
+ %live = call ptr @read_slot(ptr @slot)
+ %other = call ptr @read_slot(ptr @other)
+ ret ptr %live
+}''')[0], 0)
+
+    def test_read_wrapper_operand_bundle_is_not_body_only_effect(self):
+        self.assertEqual(self.check('''define internal ptr @read_slot(ptr %address) {
+ %value = load ptr, ptr %address
+ ret ptr %value
+}
+define ptr @run() {
+ store ptr @b, ptr @slot
+ %live = call ptr @read_slot(ptr @slot) [ "deopt"(ptr @slot) ]
+ ret ptr %live
+}''')[0], 0)
+
     def test_external_escape_rejected(self):
         self.assertEqual(self.check('''declare void @unknown(ptr)
 define void @run() { call void @unknown(ptr @slot)
@@ -137,7 +200,7 @@ define ptr @run() {
  %x = call ptr @read(ptr @other)
  %y = call ptr @read(ptr @slot)
  ret ptr %y
-}''')[0], 0)
+}'''), (1, 1, 1))
 
     def test_integer_pointer_store_rejected(self):
         self.assertEqual(self.check('''define void @run(i64 %bits) {

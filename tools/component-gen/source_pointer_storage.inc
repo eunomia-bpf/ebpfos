@@ -7,6 +7,7 @@ extern "C" LLVMValueRef LLVMIsAInlineAsm(LLVMValueRef);
 extern "C" unsigned LLVMGetLinkage(LLVMValueRef);
 extern "C" LLVMValueRef LLVMIsAArgument(LLVMValueRef);
 extern "C" LLVMValueRef LLVMGetParamParent(LLVMValueRef);
+extern "C" unsigned LLVMGetNumOperandBundles(LLVMValueRef);
 struct SourceStoredPointer {
   LLVMValueRef storage = nullptr;
   uint64_t offset = 0;
@@ -21,6 +22,25 @@ static bool local(LLVMValueRef value) {
 }
 static void add(std::vector<LLVMValueRef> &values, LLVMValueRef value) {
   if (std::find(values.begin(), values.end(), value) == values.end()) values.push_back(value);
+}
+// A shared read wrapper observes its actual argument, not every slot passed at
+// other call sites. Keep the call (and thus load volatility/alignment/ordering)
+// intact; only expose this exact body's storage effect to the closure analysis.
+static bool exact_pointer_read(LLVMValueRef call, LLVMValueRef address,
+                               LLVMTypeRef stored_type) {
+  LLVMValueRef function = LLVMGetCalledValue(call);
+  if (LLVMGetNumOperandBundles(call) || !LLVMIsAFunction(function) || !local(function) ||
+      LLVMCountParams(function) != 1 || LLVMGetNumArgOperands(call) != 1 ||
+      LLVMGetArgOperand(call, 0) != address || LLVMTypeOf(call) != stored_type)
+    return false;
+  LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function);
+  if (!block || LLVMGetNextBasicBlock(block)) return false;
+  LLVMValueRef load = LLVMGetFirstInstruction(block);
+  if (!load || !LLVMIsALoadInst(load) || LLVMTypeOf(load) != stored_type ||
+      LLVMGetOperand(load, 0) != LLVMGetParam(function, 0)) return false;
+  LLVMValueRef ret = LLVMGetNextInstruction(load);
+  return ret && LLVMIsAReturnInst(ret) && LLVMGetNumOperands(ret) == 1 &&
+         LLVMGetOperand(ret, 0) == load && !LLVMGetNextInstruction(ret);
 }
 // Require an executed source write before observation. Frozen runtime bytes may
 // legitimately differ from the ELF initializer, which therefore is not admission
@@ -159,6 +179,11 @@ struct Analysis {
           continue;
         }
         if (LLVMIsACallInst(user)) {
+          if (LLVMGetNumOperandBundles(user)) { ok = false; break; }
+          if (current.second == offset && exact_pointer_read(user, current.first, type)) {
+            add(result.loads, user);
+            continue;
+          }
           LLVMValueRef callee = LLVMGetCalledValue(user);
           if (LLVMIsAFunction(callee) && name(callee).rfind("llvm.memcpy.", 0) == 0 &&
               LLVMGetNumArgOperands(user) == 4 && LLVMGetArgOperand(user, 0) == current.first &&

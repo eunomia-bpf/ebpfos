@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (generated function field replay)
+Last updated: 2026-09-08 (source pointer read wrappers)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,21 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Source pointer read wrappers (2026-09-08)
+
+The image generator's shared noinline load helpers no longer obscure the
+actual slot argument from storage-closure analysis. Exact internal load/return
+bodies are recognized structurally; calls and volatile/alignment/ordering
+semantics remain intact. All24 source-storage tests pass, including executed
+mixed-slot selection. Actual v82 LLVM has1,663 matching calls over260 slots.
+Evidence: `results/source-pointer-read-wrapper-20260908-v85/`.
+Production pointer materializations remain0 because dynamic publication and
+lifetime are still unproved. This is a source-analysis repair, not admission
+or BusyBox completion. The next required batch is an LLVM-derived post-init
+publication contract plus explicit admitted object roots and their reachable
+writes/reclamation; do not relax allocator-return or read-only-section checks.
+Retain v84c runtime and v82 source artifacts until that batch changes execution.
 
 ## Generated function field replay (2026-09-08)
 

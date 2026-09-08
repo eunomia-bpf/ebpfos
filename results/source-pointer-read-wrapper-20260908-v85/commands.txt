@@ -1,0 +1,3 @@
+python3 -m unittest discover -s tests -p test_source_pointer_storage.py
+clang++ -std=c++17 -I tools/component-gen results/source-pointer-read-wrapper-20260908-v85/actual-source-check.cpp $(llvm-config --cxxflags --ldflags) -l:libLLVM.so.18.1 -o /tmp/opencode/v85-pointer-read/check
+/tmp/opencode/v85-pointer-read/check .build/selfhost-successor-load-image-compiler-kvm-v82/successor.resolved.ll
