@@ -1,0 +1,25 @@
+{
+  "runtime": ".build/selfhost-successor-layout-runtime-compiler-kvm-v84c",
+  "compiler_image": ".build/selfhost-successor-load-image-compiler-kvm-v82",
+  "generator_sha256": "sha256:cc354114d98e86d898bf756315d47feb977ee3eb800940d57a78c44fd2498411",
+  "field_offset": 9490880,
+  "old_address": "0xffffffff903b1e10",
+  "new_address": "0xffffffff9036f448",
+  "all_other_bytes_unchanged": true,
+  "frozen_bytes_equal_v83": true,
+  "records": [
+    {
+      "certificate_id": "sha256:faa83d322c6af571367592be46cdad51380e375ab30302b80574b6b534cef2a7",
+      "field_offset": 9490880,
+      "source_function_id": "sha256:c1cefe5b8b27fd8c9e14802f32e901fd6b88d4c84958f625404064d01230a7b9",
+      "target_function_id": "sha256:fd3419a058b25d99ce193432bc4d0dd7b49066579a0dc8aea52d8fb908c0712f",
+      "status": "rebound-unchanged-generated-function-field",
+      "previous_value": 18446744071834377744,
+      "value": 18446744071834104904
+    }
+  ],
+  "request_replay_matches": true,
+  "canonical_program_equal_v83": true,
+  "request_identity": "sha256:78feae8755639c8324fb7cc186ab2bba81ce84a43f2e5bee7e27a30f25661c13",
+  "request_sha256": "sha256:244a42339ec6b35182eec85f1853f65822aa205b08a5f51eba5700669d986793"
+}

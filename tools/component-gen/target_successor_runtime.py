@@ -752,6 +752,31 @@ def percpu_padding_slot(buffer: bytes | bytearray, template_offset: int,
     fail("compiled per-CPU unit has no typed dynamic-state padding")
 
 
+def write_generated_function_pointer(buffer: bytearray, offset: int,
+        function: Mapping[str, Any], segment: Mapping[str, Any], virtual_base: int) -> dict[str, Any]:
+    """Certify the exact generated field when writing an authenticated function."""
+    if (function.get("implementation") != "canonical-bpf" or
+            function.get("symbol_type") != whole_image.STT_FUNC or function.get("donor_resource") is not False or
+            type(function.get("bytes")) is not int or function["bytes"] <= 0 or function["bytes"] % 8 or
+            type(function.get("virtual_offset")) is not int or function["virtual_offset"] % 8 or
+            function.get("virtual_address") != virtual_base + function["virtual_offset"] or
+            not 0 <= function["virtual_offset"] <= len(buffer) - function["bytes"] or
+            not 0 <= function["virtual_address"] < 1 << 64 or
+            segment.get("permissions") != "rw" or segment.get("donor_resource") is not False or
+            type(offset) is not int or offset % 8 or
+            not segment["virtual_offset"] <= offset <= segment["virtual_offset"] + segment["bytes"] - 8):
+        fail("generated function pointer field lacks exact owned identity")
+    record = {"contract": "generated-function-pointer-field-v1", "field_offset": offset,
+              "segment_id": segment["id"], "function_id": function["id"],
+              "function_name": function["name"], "function_section_id": function["section_id"],
+              "function_bytes": function["bytes"], "applied_value": function["virtual_address"],
+              "native_fallback": 0}
+    record["id"] = source_component.stable_id(
+        "generated-function-pointer-field-v1", json.dumps(record, sort_keys=True, separators=(",", ":")))
+    write_unsigned(buffer, offset, function["virtual_address"], 8, "generated function pointer")
+    return record
+
+
 def cache_percpu_extent(template_bytes: int, deltas: Sequence[int]) -> int:
     """Reserve the source per-CPU address translation without overlapping bands."""
     if (type(template_bytes) is not int or template_bytes <= 0 or not deltas or
@@ -4307,6 +4332,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             memcpy_component["id"] != memcpy_component_identity):
         fail("compiled canonical memcpy component is absent")
     cache_constructor_state = []
+    generated_function_pointer_fields = []
     for plan in cache_plans:
         cache_address = virtual_base + cache_state_offset + plan["cache_offset"]
         sheaves_address = (virtual_base + cache_state_offset +
@@ -4348,9 +4374,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 constructor_raw, constructor["virtual_address"],
                 memset_component["virtual_address"], plan["object_bytes"])
         if constructor_lists is not None:
-            write_unsigned(buffer, cache_member(plan, "ctor"),
-                           constructor["virtual_address"], 8,
-                           "successor cache constructor")
+            field_certificate = write_generated_function_pointer(
+                buffer, cache_member(plan, "ctor"), constructor,
+                next(segment for segment in segments if segment["virtual_offset"] == cache_state_offset),
+                virtual_base)
+            generated_function_pointer_fields.append(field_certificate)
             for index in range(plan["capacity"]):
                 object_offset = (allocator_arena_offset +
                                  plan["object_arena_offset"] +
@@ -4370,6 +4398,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "constructor": constructor["name"],
                 "constructor_identity": constructor["id"],
                 "constructor_address": constructor["virtual_address"],
+                "function_pointer_certificate_id": field_certificate["id"],
+                "function_pointer_field_offset": field_certificate["field_offset"],
                 "profile": "canonical-zero-self-list",
                 "list_offsets": constructor_lists,
                 "objects": plan["capacity"],
@@ -5939,6 +5969,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "list_lru_state": list_lru_state,
                 "sparsemem_state": sparsemem_state,
                 "cache_constructor_state": cache_constructor_state,
+                "generated_function_pointer_fields": generated_function_pointer_fields,
                 "physical_reservation_bytes":
                     args.physical_reservation_bytes,
             },

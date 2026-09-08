@@ -11124,6 +11124,70 @@ def migrate_frozen_runtime_state(
     return bytes(image), count, records
 
 
+def rebind_generated_function_fields(source, image, certificates, old_symbols,
+                                      symbols, layout, segments, virtual_base):
+    """Rebind unchanged generated fields from explicit write-time certificates."""
+    result = bytearray(image)
+    records, seen = [], set()
+    for certificate in certificates:
+        payload = {k: v for k, v in certificate.items() if k != "id"}
+        if (certificate.get("contract") != "generated-function-pointer-field-v1" or
+                certificate.get("id") != source_component.stable_id(
+                    "generated-function-pointer-field-v1", json.dumps(payload, sort_keys=True, separators=(",", ":"))) or
+                certificate.get("native_fallback") != 0):
+            fail("generated function field certificate is invalid")
+        offset = certificate.get("field_offset")
+        if type(offset) is not int or offset % 8 or not 0 <= offset <= min(len(source), len(image)) - 8 or offset in seen:
+            fail("generated function field overlaps or escapes frozen image")
+        seen.add(offset)
+        owners = [v for v in segments if v.get("id") == certificate.get("segment_id")]
+        if (len(owners) != 1 or owners[0].get("permissions") != "rw" or
+                owners[0].get("donor_resource") is not False or
+                not owners[0]["virtual_offset"] <= offset <= owners[0]["virtual_offset"] + owners[0]["bytes"] - 8):
+            fail("generated function field lacks owned segment")
+        old = [v for v in old_symbols if v.get("id") == certificate.get("function_id")]
+        if (len(old) != 1 or old[0].get("symbol_type") != STT_FUNC or
+                old[0].get("implementation") != "canonical-bpf" or old[0].get("donor_resource") is not False or
+                old[0].get("name") != certificate.get("function_name") or
+                old[0].get("section_id") != certificate.get("function_section_id") or
+                old[0].get("bytes") != certificate.get("function_bytes") or
+                old[0].get("virtual_address") != certificate.get("applied_value") or
+                type(old[0].get("virtual_offset")) is not int or old[0]["virtual_offset"] % 8 or
+                old[0]["virtual_address"] != virtual_base + old[0]["virtual_offset"] or
+                type(old[0].get("bytes")) is not int or old[0]["bytes"] <= 0 or old[0]["bytes"] % 8 or
+                not 0 <= old[0]["virtual_offset"] <= len(source) - old[0]["bytes"]):
+            fail("generated function field old compiler identity differs")
+        targets = [v for v in symbols if v.get("name") == certificate["function_name"]]
+        if len(targets) != 1:
+            fail("generated function field target is missing or ambiguous")
+        target = targets[0]
+        sections = [v for v in layout if v.get("load_section_id") == target.get("section_id")]
+        if (target.get("arena") != "successor-code" or target.get("symbol_type") != STT_FUNC or
+                target.get("donor_resource") is not False or len(sections) != 1 or sections[0].get("source_arena") != "successor-code" or
+                sections[0].get("permissions") != "rx" or
+                type(target.get("section_offset")) is not int or target["section_offset"] % 8 or
+                type(target.get("bytes")) is not int or target["bytes"] <= 0 or target["bytes"] % 8 or
+                not 0 <= target["section_offset"] <= sections[0]["bytes"] - target["bytes"]):
+            fail("generated function field target is not an exact canonical function")
+        applied = certificate["applied_value"]
+        record = {"certificate_id": certificate["id"], "field_offset": offset,
+                  "source_function_id": old[0]["id"], "target_function_id": target["id"]}
+        if struct.unpack_from("<Q", source, offset)[0] != applied:
+            if result[offset:offset + 8] != source[offset:offset + 8]:
+                fail("generated runtime override was overwritten by migration")
+            records.append({**record, "status": "preserved-runtime-initialized-field"})
+            continue
+        if result[offset:offset + 8] != source[offset:offset + 8]:
+            fail("generated function field was overwritten by migration")
+        address = virtual_base + sections[0]["virtual_offset"] + target["section_offset"]
+        if not 0 <= address < 1 << 64:
+            fail("generated function address exceeds ABS64")
+        struct.pack_into("<Q", result, offset, address)
+        records.append({**record, "status": "rebound-unchanged-generated-function-field",
+                        "previous_value": applied, "value": address})
+    return bytes(result), records
+
+
 def rebind_frozen_percpu_initializers(source, image, records, instances,
                                       symbols, layout, relocations, virtual_base):
     """Replay certified template fields in frozen CPU copies.
@@ -11451,6 +11515,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     frozen_initializer_relocations = []
     generated_scheduler_relocations = []
     percpu_initializer_relocations = []
+    generated_function_relocations = []
+    generated_fields = runtime_manifest.get("inputs", {}).get("generated_function_pointer_fields", [])
+    fields_by_id = {v.get("id"): v for v in generated_fields}
+    if len(fields_by_id) != len(generated_fields):
+        fail("generated function field certificate identity is duplicated")
+    legacy_generated_fields = []
+    for constructor in runtime_manifest.get("inputs", {}).get("cache_constructor_state", []):
+        certificate_id = constructor.get("function_pointer_certificate_id")
+        if certificate_id is None:
+            legacy_generated_fields.append({"function_id": constructor.get("constructor_identity"),
+                                            "status": "legacy-generated-field-lacks-write-certificate"})
+        else:
+            field = fields_by_id.get(certificate_id)
+            if (field is None or field.get("function_id") != constructor.get("constructor_identity") or
+                    field.get("applied_value") != constructor.get("constructor_address") or
+                    field.get("field_offset") != constructor.get("function_pointer_field_offset")):
+                fail("generated cache constructor lacks its exact write certificate")
     if runtime_source_image_sha != image_manifest_sha:
         state_path = authenticated_artifact(image_dir, image_manifest, "successor-state.bin")
         runtime_image, migrated_symbols, frozen_initializer_relocations = migrate_frozen_runtime_state(
@@ -11467,6 +11548,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             runtime_source, runtime_image, frozen_initializer_relocations,
             list(percpu_instances.values()), symbols, load_ndjson(runtime_layout_path),
             load_ndjson(relocations_path), runtime_virtual_base)
+        runtime_image, generated_function_relocations = rebind_generated_function_fields(
+            runtime_source, runtime_image, generated_fields,
+            load_ndjson(runtime_symbols_path), symbols, load_ndjson(runtime_layout_path),
+            runtime_segments, runtime_virtual_base)
     provenance_base = image_manifest.get("inputs", {}).get(
         "llvm_pointer_provenance_runtime_base")
     provenance_arena_bytes = image_manifest.get("inputs", {}).get(
@@ -11654,6 +11739,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "root": metadata,
             "runtime_state_migration": {
                 "generated_scheduler_relocations": generated_scheduler_relocations,
+                "generated_function_relocations": generated_function_relocations,
+                "legacy_uncertified_generated_function_fields": legacy_generated_fields,
                 "percpu_initializer_relocations": percpu_initializer_relocations,
                 "required": runtime_source_image_sha != image_manifest_sha,
                 "stable_symbols_migrated": migrated_symbols,

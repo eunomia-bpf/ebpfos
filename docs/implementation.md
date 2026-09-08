@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (per-CPU compiled cache state)
+Last updated: 2026-09-08 (generated function field replay)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -12,6 +12,24 @@ no native business-logic fallback.
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.
+
+## Generated function field replay (2026-09-08)
+
+Generated cache constructor pointers now carry exact write-time certificates.
+Frozen migration rebinds unchanged fields through old and current compiler
+function identities; it preserves overrides and rejects ambiguous or unowned
+fields. Canonical JSON hashing survives manifest serialization. Actual replay
+updates the radix-tree constructor from 0xffffffff903b1e10 to
+0xffffffff9036f448, with all other bytes unchanged. All136 request tests pass.
+Evidence: `results/generated-function-field-rebind-20260908-v84/`.
+Use `.build/selfhost-successor-layout-runtime-compiler-kvm-v84c` with the v82
+source image; `/tmp/opencode/v84c-request-cpu1` generates successfully with
+1,461 components,138,070 instructions and6,972 compiler calls. This supersedes
+v83 runtime metadata while retaining exactly the same frozen runtime bytes.
+The canonical program is unchanged. Continue the actual cache publication,
+lifetime and admitted representation repair; the v82 scalar rejection and
+BusyBox execution remain open. No pointer authority is inferred from this
+frozen function-address replay.
 
 ## Per-CPU compiled cache state (2026-09-08)
 
