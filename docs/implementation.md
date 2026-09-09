@@ -9,6 +9,32 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
+## Security-preserving continuation (2026-09-09)
+
+The user explicitly requests fixing the root cause while preserving verifier
+security guarantees. Preserve active OpenCode PID453873/session
+`ses_f7b1a0147ffe0nu5u2zV0qgNli`; its live tools are recorded at
+`/workspaces/.agent-state/ebpfos-supervisor/opencode.jsonl`. Do not modify
+credentials, interrupt this worker or start a competing compiler/verifier writer.
+Supervisor inspection at12:58 UTC found its last completed tool at12:52:31 UTC
+reading upstream arena/verifier semantics; this is investigation, not a build
+or implementation completion claim.
+
+Rechecked v82 raw serial evidence:108350 loads scalar from a map field;
+23482 copies it into R6;23484's nonzero test retains scalar provenance.
+138061 returns a map value in R0, but23496 still dereferences scalar R6+64.
+Guest FAIL:402 processed instructions,28 states. Keep bounds, lifetime,
+aliasing, concurrency, calls, storage and relocation consistent in the repair.
+Load acceptance, actual runtime correctness and formal guarantees remain
+separate obligations. BusyBox has not passed.
+
+Independent runner repair rejects nonzero QEMU exits and explicit guest FAIL
+markers even if a PASS marker is also present, and distinguishes runner exit1
+from qemu_exit. Raw v82 log replay and five controlled status cases validate
+that decision in `results/compiler-kvm-outcome-20260909/checks.json`; these are
+host runner checks, not a new KVM run. Active compiler implementation remains
+with the existing OpenCode session.
+
 ## Immediate real workload execution (2026-09-08)
 
 The user explicitly requested “ebpf os 这个让它尽快去推进和去跑”, relayed by the owning coordination task. The retained v72b request ran through scripts/run-upstream-jit-compiler-kvm.sh on four real KVM CPUs: current_task reload at108463 is scalar and dereference+1360 at108464 rejects (412 processed instructions). Raw results: results/upstream-jit-busybox-compiler-20260908-v72b/. Repair source pointer storage/lifetime and continue into successor BusyBox execution. Do not defer execution behind another research or model preflight; retain raw results and preserve concurrent work.

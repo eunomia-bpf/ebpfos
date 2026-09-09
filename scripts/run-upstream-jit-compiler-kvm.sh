@@ -120,10 +120,12 @@ set -e
 
 clean_log="$STAGE/stdout.clean"
 tr -d '\r' <"$RESULT_DIR/stdout.log" >"$clean_log"
-if ! grep -Eq 'smp: Brought up 1 node, 4 CPUs|smpboot: Total of 4 processors activated' \
+if [ "$code" -ne 0 ] ||
+	grep -Fq 'EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_FAIL' "$clean_log" ||
+	! grep -Eq 'smp: Brought up 1 node, 4 CPUs|smpboot: Total of 4 processors activated' \
 	"$clean_log" ||
 	! grep -Fq 'EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_PASS' "$clean_log"; then
-	printf 'status=failed exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
+	printf 'status=failed phase=guest-or-qemu exit=1 qemu_exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
 	exit 1
 fi
 metadata=$(sed -n 's/^EBPFOS_UPSTREAM_JIT_ARTIFACT_BEGIN //p' "$clean_log")
