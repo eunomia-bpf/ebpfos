@@ -9,23 +9,37 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
-## Worker continuation recovery (2026-09-09 14:12 UTC)
+## LLVM cold constructor state (2026-09-09)
 
-PID480495 disappeared after source reads, without an implementation result or
-normal completion event. Its exact termination cause is not recorded; do not
-count the previous running process as delivery. The same OpenCode session
-`ses_f7b1a0147ffe0nu5u2zV0qgNli` is resumed with the configured Qwen27 route as
-PID482512, in its own process session with detached stdin and file-backed logs.
-Survival beyond the launch command is observed (PPID1, SID482512); survival
-across future supervisor turns remains to be checked from actual events.
-Preserve this worker's compiler/runtime ownership while it makes real progress.
-Current events: `/tmp/opencode/cache-publication-20260909/detached.jsonl`.
-Task and concrete alias findings are attached to the resumed request under the
-same directory. The persistent descriptor alias is `slab.slab_cache`, with a
-field-sensitive stack copy through `detached_freelist.s`; inspected free helpers
-keep cache metadata separate from the reclaimed payload argument. Complete
-publication and lifetime closure before granting pointer authority. No new
-BusyBox/KVM result or product implementation is claimed by this recovery.
+The resumed Qwen worker PID482512 survived across supervisor turns but produced
+only source reads for28minutes (21tools), with no implementation or test result.
+It was stopped at14:40UTC; its session and raw events remain in
+`/tmp/opencode/cache-publication-20260909/detached.jsonl`. assistant continued directly,
+with a non-overlapping constructor implementation and independent source execution.
+Do not preserve stale PID ownership as an active writer.
+
+The runtime now derives finite cold object writes from verified LLVM and its
+DataLayout, including helper calls, constant fields and object-relative pointers.
+It initializes anon_vma, inode, sighand and radix-tree caches and retains their
+canonical constructor replay pointers. Unknown effects, external calls, atomics,
+unsupported control flow, address spaces, bounds and alignment fail closed.
+The analyzer authenticates the generated fill body; Python packages certified
+writes into owned cold storage and does not infer pointer provenance.
+
+Eight extraction tests, six cache/slab tests and the runtime regression pass.
+All800constructed objects match complete object bytes from native execution of
+both v32 and v82 original LLVM constructors. All39pools/11,628objects and their
+folio metadata also validate. Final runtime:
+`.build/selfhost-successor-layout-runtime-cold-constructors-final-20260909`.
+The CPU1 compiler request retains1461components/138070instructions and rebinds
+all4constructor pointers; canonical program bytes remain unchanged, so the
+known scalar admission failure was not rerun unchanged.
+Exact commands, identities and raw results:
+`results/cold-cache-constructors-20260909/`.
+This removes missing constructor state, not the scalar cache descriptor admission
+failure. These host diagnostics are not BusyBox execution or a formal proof.
+Continue the generic publication/lifetime and pointer-representation repair,
+then the real compiler and BusyBox/KVM workload; preserve security guarantees.
 
 ## Pointer-array storage analysis (2026-09-09)
 

@@ -23,6 +23,7 @@ import tempfile
 from typing import Any, Mapping, Sequence
 
 import elf_audit
+import cold_initializer
 import source_component
 import target_component_graph
 import target_immutable_ramfs
@@ -2478,6 +2479,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("compiled SLUB typed state DWARF layout is incomplete")
     cache_specs = compiled_cache_specs(artifact(
         image_dir, image, "successor.resolved.ll"))
+    cold_initializers = cold_initializer.extract(
+        artifact(image_dir, image, "successor.resolved.ll"), cache_specs)
+    cold_recipes = {(r["constructor"], r["object_bytes"]): r
+                    for r in cold_initializers["recipes"]}
     percpu_counter_specs = compiled_percpu_counter_specs(artifact(
         image_dir, image, "successor.resolved.ll"))
     list_lru_specs = compiled_list_lru_specs(artifact(
@@ -4489,20 +4494,30 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 for delta in (0, 8):
                     write_unsigned(buffer, list_offset + delta, virtual_base + list_offset, 8, "successor cache empty " + member)
         constructor = None
-        constructor_lists = None
+        constructor_recipe = None
         if plan.get("constructor") is not None:
             constructor = runtime_symbol(plan["constructor"])
             if (constructor["implementation"] != "canonical-bpf" or
                     constructor["symbol_type"] != whole_image.STT_FUNC or
                     constructor["bytes"] <= 0):
                 fail(f"compiled cache constructor is absent: {plan['name']}")
-            constructor_raw = bytes(buffer[
-                constructor["virtual_offset"]:
-                constructor["virtual_offset"] + constructor["bytes"]])
-            constructor_lists = zero_self_list_constructor(
-                constructor_raw, constructor["virtual_address"],
-                memset_component["virtual_address"], plan["object_bytes"])
-        if constructor_lists is not None:
+            constructor_recipe = cold_recipes.get((plan["constructor"], plan["object_bytes"]))
+            if constructor_recipe is None:
+                fail(f"compiled cache constructor cold state is unsupported: {plan['name']}")
+        if constructor_recipe is not None:
+            constructor_functions = []
+            for name, llvm_sha in constructor_recipe["functions"].items():
+                function = runtime_symbol(name)
+                if function["implementation"] != "canonical-bpf" or function["symbol_type"] != whole_image.STT_FUNC:
+                    fail("cold initializer helper lacks canonical function identity")
+                raw = bytes(buffer[function["virtual_offset"]:function["virtual_offset"] + function["bytes"]])
+                constructor_functions.append({"name": name, "id": function["id"],
+                                              "llvm_sha256": llvm_sha,
+                                              "runtime_bytes_sha256": source_component.sha256_bytes(raw)})
+            # Compatibility description only; pointer authority comes from LLVM writes.
+            self_writes = {(w["offset"], w["target_offset"]) for w in constructor_recipe["writes"] if w["kind"] == "self"}
+            constructor_lists = sorted(offset for offset, target in self_writes
+                                       if offset == target and (offset + 8, target) in self_writes)
             field_certificate = write_generated_function_pointer(
                 buffer, cache_member(plan, "ctor"), constructor,
                 next(segment for segment in segments if segment["virtual_offset"] == cache_state_offset),
@@ -4513,15 +4528,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                                  plan["object_arena_offset"] +
                                  cache_object_offset(plan, index))
                 object_address = object_base + cache_object_offset(plan, index)
-                for list_offset in constructor_lists:
-                    list_address = object_address + list_offset
-                    write_unsigned(
-                        buffer, object_offset + list_offset, list_address, 8,
-                        "successor constructed cache list next")
-                    write_unsigned(
-                        buffer, object_offset + list_offset + 8,
-                        list_address, 8,
-                        "successor constructed cache list previous")
+                cold_initializer.apply(buffer, object_offset, object_address, constructor_recipe)
             cache_constructor_state.append({
                 "cache": plan["name"], "cache_spec_identity": plan["id"],
                 "constructor": constructor["name"],
@@ -4529,7 +4536,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "constructor_address": constructor["virtual_address"],
                 "function_pointer_certificate_id": field_certificate["id"],
                 "function_pointer_field_offset": field_certificate["field_offset"],
-                "profile": "canonical-zero-self-list",
+                "profile": "llvm-cold-object-initializer-v1",
+                "recipe": constructor_recipe, "functions": constructor_functions,
                 "list_offsets": constructor_lists,
                 "objects": plan["capacity"],
                 "owner": "successor-page-allocator",
@@ -4577,8 +4585,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "percpu_capacity": plan["capacity"] // len(percpu_deltas),
             "percpu_sheaves": cpu_sheaves,
             "constructor": (constructor["name"]
-                            if constructor_lists is not None else None),
-            "constructor_initialized": constructor_lists is not None,
+                            if constructor_recipe is not None else None),
+            "constructor_initialized": constructor_recipe is not None,
             "implementation": "compiled-linux-slub-fast-path-state",
             "owner": "successor-page-allocator",
             "donor_resource": False, "native_fallback": 0,
@@ -6094,6 +6102,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "list_lru_state": list_lru_state,
                 "sparsemem_state": sparsemem_state,
                 "cache_constructor_state": cache_constructor_state,
+                "cold_initializers": cold_initializers,
                 "generated_function_pointer_fields": generated_function_pointer_fields,
                 "physical_reservation_bytes":
                     args.physical_reservation_bytes,
