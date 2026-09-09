@@ -23,6 +23,14 @@ static bool local(LLVMValueRef value) {
 static void add(std::vector<LLVMValueRef> &values, LLVMValueRef value) {
   if (std::find(values.begin(), values.end(), value) == values.end()) values.push_back(value);
 }
+static bool pointer_storage_type(LLVMTypeRef type) {
+  if (LLVMGetTypeKind(type) == 12) return !LLVMGetPointerAddressSpace(type);
+  if (LLVMGetTypeKind(type) == 11) return pointer_storage_type(LLVMGetElementType(type));
+  if (LLVMGetTypeKind(type) == 10)
+    for (unsigned i = 0; i < LLVMCountStructElementTypes(type); ++i)
+      if (pointer_storage_type(LLVMStructGetTypeAtIndex(type, i))) return true;
+  return false;
+}
 // A shared read wrapper observes its actual argument, not every slot passed at
 // other call sites. Keep the call (and thus load volatility/alignment/ordering)
 // intact; only expose this exact body's storage effect to the closure analysis.
@@ -127,7 +135,21 @@ struct Analysis {
     LLVMTypeRef type = LLVMGlobalGetValueType(root);
     uint64_t remaining = offset;
     LLVMValueRef init = LLVMGetInitializer(root);
-    while (LLVMGetTypeKind(type) == 10) {
+    while (LLVMGetTypeKind(type) == 10 || LLVMGetTypeKind(type) == 11) {
+      if (LLVMGetTypeKind(type) == 11) {
+        LLVMTypeRef element = LLVMGetElementType(type);
+        const uint64_t bytes = LLVMABISizeOfType(LLVMGetModuleDataLayout(module), element);
+        if (!bytes || remaining / bytes >= LLVMGetArrayLength2(type)) return false;
+        const uint64_t index = remaining / bytes;
+        remaining %= bytes;
+        type = element;
+        if (LLVMIsNull(init)) init = LLVMConstNull(type);
+        else {
+          if (index >= static_cast<uint64_t>(LLVMGetNumOperands(init))) return false;
+          init = LLVMGetOperand(init, static_cast<unsigned>(index));
+        }
+        continue;
+      }
       unsigned field = 0;
       const unsigned fields = LLVMCountStructElementTypes(type);
       for (; field < fields; ++field) {
@@ -135,8 +157,8 @@ struct Analysis {
         LLVMTypeRef item = LLVMStructGetTypeAtIndex(type, field);
         if (remaining >= begin && remaining - begin < LLVMABISizeOfType(LLVMGetModuleDataLayout(module), item)) {
           remaining -= begin; type = item;
-          if (LLVMIsNull(init)) return false; // Aggregate-zero needs typed extraction, not scalar inference.
-          init = LLVMGetOperand(init, field); break;
+          init = LLVMIsNull(init) ? LLVMConstNull(type) : LLVMGetOperand(init, field);
+          break;
         }
       }
       if (field == fields) return false;
@@ -286,10 +308,18 @@ unsigned lower_source_pointer_storage(LLVMContextRef context, LLVMModuleRef modu
     for (size_t i = 0; i < fields.size(); ++i) {
       LLVMTypeRef type = fields[i].first;
       const uint64_t offset = fields[i].second;
+      if (!source_pointer_storage::pointer_storage_type(type)) continue;
       if (LLVMGetTypeKind(type) == 10) {
         for (unsigned n = 0; n < LLVMCountStructElementTypes(type); ++n)
           fields.push_back({LLVMStructGetTypeAtIndex(type, n), offset +
               LLVMOffsetOfElement(LLVMGetModuleDataLayout(module), type, n)});
+      } else if (LLVMGetTypeKind(type) == 11) {
+        LLVMTypeRef element = LLVMGetElementType(type);
+        const uint64_t bytes = LLVMABISizeOfType(LLVMGetModuleDataLayout(module), element);
+        const uint64_t count = LLVMGetArrayLength2(type);
+        if (!bytes || count > (UINT64_MAX - offset) / bytes) continue;
+        for (uint64_t n = 0; n < count; ++n)
+          fields.push_back({element, offset + n * bytes});
       } else if (LLVMGetTypeKind(type) == 12 && !LLVMGetPointerAddressSpace(type) &&
                  LLVMABISizeOfType(LLVMGetModuleDataLayout(module), type) == 8) {
         SourceStoredPointer relation;

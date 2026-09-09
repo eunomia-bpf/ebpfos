@@ -296,5 +296,56 @@ define ptr @run() {
     def test_external_slot_rejected(self):
         self.assertEqual(self.check('', '@slot = global ptr @a')[0], 0)
 
+    def test_nested_pointer_array_executes_live_element_without_conflation(self):
+        body = """define i64 @run(i1 %choose) {
+ %dst = getelementptr [2 x [2 x ptr]], ptr @slot, i64 0, i64 1, i64 1
+ %other = getelementptr [2 x [2 x ptr]], ptr @slot, i64 0, i64 0, i64 0
+ %p = select i1 %choose, ptr @a, ptr @b
+ store ptr @b, ptr %other
+ store ptr %p, ptr %dst
+ %live = load volatile ptr, ptr %dst
+ %value = load i64, ptr %live
+ ret i64 %value
+}"""
+        self.assertEqual(self.check(body, '@slot = internal global [2 x [2 x ptr]] zeroinitializer', 24), (1, 3, 1))
+        output = self.path / 'array.ll'
+        count = subprocess.check_output([str(self.binary), str(self.path / 'input.ll'), 'all', str(output)], text=True)
+        self.assertEqual(int(count), 1)
+        subprocess.run(['opt', '-passes=verify', '-disable-output', str(output)], check=True)
+        library = self.path / 'array.so'
+        subprocess.run(['clang', '-shared', '-fPIC', str(output), '-o', str(library)], check=True, capture_output=True)
+        run = ctypes.CDLL(str(library)).run
+        run.argtypes = [ctypes.c_bool]
+        run.restype = ctypes.c_uint64
+        self.assertEqual([run(True), run(False), run(True)], [11, 29, 11])
+
+    def test_array_of_structs_preserves_exact_initializer(self):
+        self.assertEqual(self.check("""define ptr @run() {
+ %p = getelementptr [2 x {i32, ptr}], ptr @slot, i64 0, i64 1, i32 1
+ store ptr @a, ptr %p
+ %v = load ptr, ptr %p
+ ret ptr %v
+}""", '@slot = internal global [2 x {i32, ptr}] [{i32, ptr} {i32 0, ptr @a}, {i32, ptr} {i32 7, ptr @b}]', 24), (1, 2, 1))
+
+    def test_zero_struct_uses_typed_null(self):
+        self.assertEqual(self.check("""define ptr @run() {
+ %p = getelementptr {i32, ptr}, ptr @slot, i64 0, i32 1
+ store ptr @a, ptr %p
+ %v = load ptr, ptr %p
+ ret ptr %v
+}""", '@slot = internal global {i32, ptr} zeroinitializer', 8), (1, 2, 1))
+
+    def test_array_rejects_partial_dynamic_and_unproved_allocator_writes(self):
+        declaration = '@slot = internal global [2 x ptr] zeroinitializer'
+        for operation in ("""%p = getelementptr i8, ptr @slot, i64 12
+ store i32 1, ptr %p""", """%p = getelementptr [2 x ptr], ptr @slot, i64 0, i64 %index
+ store ptr @a, ptr %p""", """%p = getelementptr [2 x ptr], ptr @slot, i64 0, i64 1
+ %v = call ptr @allocate(i64 8)
+ store ptr %v, ptr %p"""):
+            with self.subTest(operation=operation):
+                self.assertEqual(self.check('declare noalias ptr @allocate(i64)\ndefine void @run(i64 %index) {\n' + operation + '\n ret void\n}', declaration, 8)[0], 0)
+        self.assertEqual(self.check('', declaration, 16)[0], 0)
+        self.assertEqual(self.check('', declaration, 12)[0], 0)
+
 if __name__ == '__main__':
     unittest.main()

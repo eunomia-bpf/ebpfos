@@ -1,0 +1,3 @@
+python3 tests/test_source_pointer_storage.py
+# Production replay compiles the same production-pass harness from that test:
+python3 results/source-pointer-array-20260909/replay.py

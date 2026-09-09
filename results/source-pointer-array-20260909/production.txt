@@ -1,0 +1,2 @@
+v82 materialized loads: 0
+LLVM verification: PASS

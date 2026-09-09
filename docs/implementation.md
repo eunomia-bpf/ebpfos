@@ -9,6 +9,21 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
+## Pointer-array storage analysis (2026-09-09)
+
+The source pass now descends through nested pointer arrays and structs using
+LLVM element layout and typed aggregate-zero extraction. It retains executed
+store, closed-domain, lifetime and escape requirements.28 tests pass, including
+host execution of transformed live array choices and rejection of partial,
+dynamic-index, out-of-bounds and unknown-allocator writes. Evidence:
+`results/source-pointer-array-20260909/`.
+Actual v82 replay still materializes0 loads and passes LLVM verification.
+This repairs missing array analysis but does not close exported dynamic cache
+publication/lifetime. BusyBox remains incomplete; no unchanged failing KVM run
+was repeated. Continue that contract/representation repair, using the latest
+constructor-corrected runtime below. Do not treat ro_after_init, dso_local or
+array containment alone as lifetime or mutable-pointer authority.
+
 ## Constructor-preserving slab freelists (2026-09-09)
 
 The frozen cache's old offset0 freelist write corrupts constructor payload:
