@@ -34,6 +34,14 @@ description: Deliver load-bearing eBPFOS implementation milestones through batch
    repeat checks only for changed inputs, failures or unresolved concerns.
    Instruction-only repairs need instruction validation, not a fresh KVM gate.
 
+When an OpenCode worker is intended to outlive the supervisor command, give it
+an independent process session and file-backed output with detached stdin.
+A tool's temporary command-session ID is not evidence of durable execution.
+Retain the existing OpenCode session and raw event path when recovering a worker
+that disappears without a completion result. Distinguish verified survival past
+command exit from unobserved survival across supervisor turns; add no runner or
+scheduler for this launch plumbing.
+
 ## eBPFOS Product Constraints
 
 - Minimize the upstream `ebpfos-linux` submodule delta. Put source/LLVM

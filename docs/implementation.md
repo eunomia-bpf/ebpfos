@@ -9,6 +9,24 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
+## Worker continuation recovery (2026-09-09 14:12 UTC)
+
+PID480495 disappeared after source reads, without an implementation result or
+normal completion event. Its exact termination cause is not recorded; do not
+count the previous running process as delivery. The same OpenCode session
+`ses_f7b1a0147ffe0nu5u2zV0qgNli` is resumed with the configured Qwen27 route as
+PID482512, in its own process session with detached stdin and file-backed logs.
+Survival beyond the launch command is observed (PPID1, SID482512); survival
+across future supervisor turns remains to be checked from actual events.
+Preserve this worker's compiler/runtime ownership while it makes real progress.
+Current events: `/tmp/opencode/cache-publication-20260909/detached.jsonl`.
+Task and concrete alias findings are attached to the resumed request under the
+same directory. The persistent descriptor alias is `slab.slab_cache`, with a
+field-sensitive stack copy through `detached_freelist.s`; inspected free helpers
+keep cache metadata separate from the reclaimed payload argument. Complete
+publication and lifetime closure before granting pointer authority. No new
+BusyBox/KVM result or product implementation is claimed by this recovery.
+
 ## Pointer-array storage analysis (2026-09-09)
 
 The source pass now descends through nested pointer arrays and structs using
