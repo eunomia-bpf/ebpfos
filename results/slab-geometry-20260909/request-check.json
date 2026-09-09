@@ -1,0 +1,19 @@
+{
+  "request_identity": "sha256:78feae8755639c8324fb7cc186ab2bba81ce84a43f2e5bee7e27a30f25661c13",
+  "request_sha256": "sha256:244a42339ec6b35182eec85f1853f65822aa205b08a5f51eba5700669d986793",
+  "canonical_program_equal_v84c": true,
+  "program_sha256": "05ca4981d9dae4b6b295b368ae5ff54e34e98bd8ff3963d0e8f5a26f5a6d3a3b",
+  "generated_function_relocations": [
+    {
+      "certificate_id": "sha256:6e8be0ea1a7c10da152103fc2d72b228150b491780288dd81d8e059d3836e76e",
+      "field_offset": 9498368,
+      "previous_value": 18446744071834377744,
+      "source_function_id": "sha256:c1cefe5b8b27fd8c9e14802f32e901fd6b88d4c84958f625404064d01230a7b9",
+      "status": "rebound-unchanged-generated-function-field",
+      "target_function_id": "sha256:fd3419a058b25d99ce193432bc4d0dd7b49066579a0dc8aea52d8fb908c0712f",
+      "value": 18446744071834104904
+    }
+  ],
+  "legacy_uncertified_generated_function_fields": [],
+  "busybox_executed": false
+}

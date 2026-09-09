@@ -788,6 +788,66 @@ def cache_percpu_extent(template_bytes: int, deltas: Sequence[int]) -> int:
     return ordered[-1] + template_bytes
 
 
+def cache_pool_geometry(object_bytes: int, requested: int, cpus: int) -> dict[str, int]:
+    """Use complete Linux slabs, partitioned into equally sized CPU sheaves."""
+    if any(type(x) is not int or x <= 0 for x in (object_bytes, requested, cpus)):
+        fail("cache pool geometry is invalid")
+    stride = align_up(object_bytes, 16)
+    order = max(0, (stride - 1).bit_length() - 12)
+    folio_bytes = PAGE_BYTES << order
+    objects = folio_bytes // stride
+    folios = ((requested + objects * cpus - 1) // (objects * cpus)) * cpus
+    return {"object_stride": stride, "folio_order": order,
+            "folio_bytes": folio_bytes, "objects_per_folio": objects,
+            "folio_count": folios, "capacity": folios * objects,
+            "requested_capacity": requested, "object_arena_bytes": folios * folio_bytes}
+
+
+def initialize_slab_folios(buffer: bytearray, plan: Mapping[str, Any],
+        vmemmap_offset: int, virtual_base: int, cache_address: int,
+        layouts: Mapping[str, int], mask_compound: bool, tail_mapping: int) -> None:
+    """Seed Linux full-slab accounting and the matching compound page topology."""
+    order = plan["folio_order"]
+    nr_pages = 1 << order
+    first_page = plan["object_arena_offset"] // PAGE_BYTES
+    for folio in range(plan["folio_count"]):
+        head = vmemmap_offset + (first_page + folio * nr_pages) * 64
+        head_address = virtual_base + head
+        for tail_index in range(1, nr_pages):
+            tail = head + tail_index * 64
+            info = (((1 << 64) - (64 << order)) | 1) if mask_compound else head_address | 1
+            if mask_compound and head_address % (64 << order):
+                fail("compound mask head is not naturally aligned")
+            write_unsigned(buffer, tail + layouts["compound_info"], info, 8, "slab compound head")
+            write_unsigned(buffer, tail + layouts["mapping"], tail_mapping, 8, "slab tail mapping")
+        if order:
+            write_unsigned(buffer, head + layouts["flags"], 1 << 6, 8, "slab PG_head")
+            write_unsigned(buffer, head + layouts["_flags_1"], order, 8, "slab folio order")
+            for name in ("_large_mapcount", "_entire_mapcount"):
+                write_unsigned(buffer, head + layouts[name], 0xffffffff, 4, "slab folio " + name)
+            if "_nr_pages" in layouts:
+                write_unsigned(buffer, head + layouts["_nr_pages"], nr_pages, 4, "slab folio page count")
+            if "_mm_id_mapcount" in layouts:
+                write_unsigned(buffer, head + layouts["_mm_id_mapcount"], (1 << 64) - 1, 8, "slab folio mm ids")
+            if order > 1:
+                address = head_address + layouts["_deferred_list"]
+                for delta in (0, 8):
+                    write_unsigned(buffer, head + layouts["_deferred_list"] + delta, address, 8, "slab deferred list")
+        write_unsigned(buffer, head + layouts["slab_cache"], cache_address, 8, "slab cache owner")
+        write_unsigned(buffer, head + layouts["__page_type"], 0xf5000000, 4, "slab page type")
+        write_unsigned(buffer, head + layouts["__page_refcount"], 0, 4, "slab head refcount")
+        objects = plan["objects_per_folio"]
+        # Objects parked in sheaves are allocated from the slab's perspective.
+        write_unsigned(buffer, head + layouts["counters"], objects | (objects << 16), 8, "slab full counters")
+
+
+def cache_object_offset(plan: Mapping[str, Any], index: int) -> int:
+    if not 0 <= index < plan["capacity"]:
+        fail("cache object index escapes pool")
+    folio, slot = divmod(index, plan["objects_per_folio"])
+    return folio * plan["folio_bytes"] + slot * plan["object_stride"]
+
+
 def initialize_cache_cpu_sheaves(buffer: bytearray, plan: Mapping[str, Any],
         deltas: Sequence[int], state_offset: int, virtual_base: int,
         cache_address: int, object_base: int, pcs_layout: Mapping[str, Any],
@@ -813,7 +873,7 @@ def initialize_cache_cpu_sheaves(buffer: bytearray, plan: Mapping[str, Any],
         objects = sheaf + sheaf_layout["members"]["objects"]["offset"]
         for index in range(capacity):
             write_unsigned(buffer, objects + index * 8,
-                           object_base + (first + index) * plan["object_stride"], 8,
+                           object_base + cache_object_offset(plan, first + index), 8,
                            "successor per-CPU cache object")
         result.append({"cpu": cpu, "percpu_delta": delta,
                        "cpu_sheaves": virtual_base + pcs, "main_sheaf": virtual_base + sheaf,
@@ -1311,12 +1371,13 @@ def parse_dwarf_nested_member(output: str, structure_name: str,
 
         def index(node: dict[str, Any]) -> None:
             previous = local_nodes.setdefault(node["die"], node)
-            if previous is not node:
-                fail("compiled DWARF DIE is duplicated in one structure")
+            if previous is not node and previous != node:
+                fail("compiled DWARF DIE has conflicting definitions")
             for child in node["children"]:
                 index(child)
 
-        index(root)
+        for candidate_root in roots:
+            index(candidate_root)
 
         def resolve_container(die: int, seen: set[int]) \
                 -> Mapping[str, Any] | None:
@@ -1386,9 +1447,11 @@ def parse_dwarf_nested_member(output: str, structure_name: str,
 
 
 def dwarf_nested_member(vmlinux: pathlib.Path, dwarfdump: pathlib.Path,
-                        structure_name: str, member_name: str) -> dict[str, Any]:
+                        structure_name: str, member_name: str,
+                        referenced_types: Sequence[str] = ()) -> dict[str, Any]:
     result = subprocess.run([
-        str(dwarfdump), "--name=" + structure_name, "--show-children",
+        str(dwarfdump), "--name=" + structure_name,
+        *("--name=" + name for name in referenced_types), "--show-children",
         "--recurse-depth=8", str(vmlinux),
     ], check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
        text=True, timeout=120)
@@ -2230,6 +2293,37 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         vmlinux, dwarfdump, "slab", "__page_type")
     slab_refcount_layout = dwarf_nested_member(
         vmlinux, dwarfdump, "slab", "__page_refcount")
+    gfp_dump = subprocess.run([str(dwarfdump), "--name=___GFP_COMP_BIT", str(vmlinux)],
+                              check=True, capture_output=True, text=True).stdout
+    gfp_bits = {int(value, 0) for value in re.findall(r"DW_AT_const_value\s+\((0x[0-9a-fA-F]+|[0-9]+)\)", gfp_dump)}
+    if len(gfp_bits) != 1 or not 0 <= next(iter(gfp_bits)) < 32:
+        fail("compiled GFP compound flag is absent or ambiguous")
+    gfp_comp = 1 << next(iter(gfp_bits))
+    slab_geometry_layouts = {
+        name: dwarf_nested_member(vmlinux, dwarfdump, "slab", name,
+                                  ("freelist_counters",))["offset"]
+        for name in ("slab_cache", "__page_type", "__page_refcount", "counters")}
+    slab_geometry_layouts.update({name: dwarf_nested_member(
+        vmlinux, dwarfdump, "page", name)["offset"]
+        for name in ("flags", "compound_info", "mapping")})
+    compiled_config = (kernel_out / ".config").read_text()
+    def configured(name: str) -> bool:
+        return name + "=y" in compiled_config.splitlines()
+    folio_members = ["_flags_1", "_large_mapcount", "_entire_mapcount", "_deferred_list"]
+    if configured("CONFIG_MEMCG") or configured("CONFIG_SLAB_OBJ_EXT"):
+        folio_members.append("_nr_pages")
+    if configured("CONFIG_MM_ID"):
+        folio_members.append("_mm_id_mapcount")
+    slab_geometry_layouts.update({name: dwarf_nested_member(
+        vmlinux, dwarfdump, "folio", name)["offset"] for name in folio_members})
+    poison = re.search(r"^CONFIG_ILLEGAL_POINTER_VALUE=(0x[0-9a-fA-F]+)$", compiled_config, re.M)
+    if poison is None:
+        fail("compiled tail mapping poison is absent")
+    tail_mapping = int(poison.group(1), 16) + 0x400
+    cache_node_layout = dwarf_struct(vmlinux, dwarfdump, "kmem_cache_node")
+    cache_barn_layout = dwarf_struct(vmlinux, dwarfdump, "node_barn")
+    cache_node_ptrs_layout = dwarf_struct(vmlinux, dwarfdump, "kmem_cache_per_node_ptrs")
+    reciprocal_layout = dwarf_struct(vmlinux, dwarfdump, "reciprocal_value")
     page_flags_layout = dwarf_nested_member(
         vmlinux, dwarfdump, "page", "flags")
     page_buddy_list_layout = dwarf_nested_member(
@@ -3592,25 +3686,30 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "kmalloc_index": index,
                 "source": "authenticated-linked-llvm-kmalloc-info"}
               for index, size in sorted(kmalloc_sizes.items()))]:
-        capacity = cache_capacity(spec["object_bytes"])
+        geometry = cache_pool_geometry(spec["object_bytes"],
+                                       cache_capacity(spec["object_bytes"]), args.cpu_count)
+        capacity = geometry["capacity"]
         cache_offset = align_up(cache_state_bytes, 64)
         sheaves_offset = cache_offset + kmem_cache_layout["bytes"]
         sheaf_offset = align_up(
             sheaves_offset + percpu_sheaves_layout["bytes"], 16)
         end = (sheaf_offset + slab_sheaf_layout["bytes"] + capacity * 8)
-        object_stride = align_up(spec["object_bytes"], 16)
-        arena_cursor = align_up(arena_cursor, PAGE_BYTES)
+        object_stride = geometry["object_stride"]
+        arena_cursor = align_up(arena_cursor, geometry["folio_bytes"])
         object_arena_offset = arena_cursor
-        object_arena_bytes = align_up(object_stride * capacity, PAGE_BYTES)
+        object_arena_bytes = geometry["object_arena_bytes"]
         arena_cursor += object_arena_bytes
         cache_plans.append({
-            **spec, "capacity": capacity, "cache_offset": cache_offset,
+            **spec, **geometry, "cache_offset": cache_offset,
             "sheaves_offset": sheaves_offset, "sheaf_offset": sheaf_offset,
             "object_stride": object_stride,
             "object_arena_offset": object_arena_offset,
             "object_arena_bytes": object_arena_bytes,
         })
-        cache_state_bytes = end
+        node_offset = align_up(end, 8)
+        barn_offset = node_offset + cache_node_layout["bytes"]
+        cache_plans[-1].update(node_offset=node_offset, barn_offset=barn_offset)
+        cache_state_bytes = barn_offset + cache_barn_layout["bytes"]
     cache_state_template_bytes = align_up(cache_state_bytes, PAGE_BYTES)
     cache_state_bytes = cache_percpu_extent(cache_state_template_bytes, percpu_deltas)
     cache_state_offset = append_segment(
@@ -3625,7 +3724,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             total_allocator_pages):
         fail("successor allocator has no disjoint Linux buddy interval")
     allocator_metadata_offset = align_up(len(buffer), PAGE_BYTES)
-    allocator_arena_offset = allocator_metadata_offset + PAGE_BYTES
+    slab_alignment = max(plan["folio_bytes"] for plan in cache_plans)
+    if physical_base % slab_alignment:
+        fail("allocator physical base lacks slab folio alignment")
+    allocator_arena_offset = align_up(allocator_metadata_offset + PAGE_BYTES, slab_alignment)
     allocator_raw, allocator_state = allocator_metadata(
         virtual_base + allocator_arena_offset +
         application_allocator_start_page * PAGE_BYTES,
@@ -3638,7 +3740,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     actual_allocator_arena_offset = append_segment(
         buffer, segments, "successor-free-page-arena",
         b"\0" * args.free_page_bytes, "rw",
-        "successor-free-page-arena")
+        "successor-free-page-arena", alignment=slab_alignment)
     vmemmap_bytes = (total_allocator_pages *
                      page_type_layout["structure_bytes"])
     vmemmap_offset = append_segment(
@@ -4359,6 +4461,25 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                        "successor cache inuse bytes")
         write_unsigned(buffer, cache_member(plan, "align"), 16, 4,
                        "successor cache object alignment")
+        write_unsigned(buffer, cache_member(plan, "allocflags"), gfp_comp, 4, "successor cache compound allocation")
+        for member in ("oo", "min"):
+            write_unsigned(buffer, cache_member(plan, member),
+                           (plan["folio_order"] << 16) | plan["objects_per_folio"],
+                           4, "successor cache " + member)
+        write_unsigned(buffer, cache_member(plan, "refcount"), 1, 4, "successor cache refcount")
+        shift = (plan["object_stride"] - 1).bit_length()
+        reciprocal = (((1 << 32) * ((1 << shift) - plan["object_stride"])) // plan["object_stride"] + 1) & 0xffffffff
+        for name, value, width in (("m", reciprocal, 4), ("sh1", min(shift, 1), 1), ("sh2", max(shift - 1, 0), 1)):
+            write_unsigned(buffer, cache_member(plan, "reciprocal_size") + reciprocal_layout["members"][name]["offset"], value, width, "successor cache reciprocal " + name)
+        for name, cache_object_layout, lists in (("node", cache_node_layout, ("partial",)),
+                                    ("barn", cache_barn_layout, ("sheaves_full", "sheaves_empty"))):
+            offset = cache_state_offset + plan[name + "_offset"]
+            pointer = cache_member(plan, "per_node") + cache_node_ptrs_layout["members"][name]["offset"]
+            write_unsigned(buffer, pointer, virtual_base + offset, 8, "successor cache " + name)
+            for member in lists:
+                list_offset = offset + cache_object_layout["members"][member]["offset"]
+                for delta in (0, 8):
+                    write_unsigned(buffer, list_offset + delta, virtual_base + list_offset, 8, "successor cache empty " + member)
         constructor = None
         constructor_lists = None
         if plan.get("constructor") is not None:
@@ -4382,8 +4503,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             for index in range(plan["capacity"]):
                 object_offset = (allocator_arena_offset +
                                  plan["object_arena_offset"] +
-                                 index * plan["object_stride"])
-                object_address = object_base + index * plan["object_stride"]
+                                 cache_object_offset(plan, index))
+                object_address = object_base + cache_object_offset(plan, index)
                 for list_offset in constructor_lists:
                     list_address = object_address + list_offset
                     write_unsigned(
@@ -4411,17 +4532,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             cache_address, object_base, percpu_sheaves_layout, slab_sheaf_layout)
         first_page = plan["object_arena_offset"] // PAGE_BYTES
         page_count = plan["object_arena_bytes"] // PAGE_BYTES
-        for page in range(first_page, first_page + page_count):
-            descriptor = vmemmap_offset + page * 64
-            write_unsigned(
-                buffer, descriptor + slab_cache_layout["offset"],
-                cache_address, 8, "successor slab cache page owner")
-            write_unsigned(
-                buffer, descriptor + slab_page_type_layout["offset"],
-                0xF5000000, 4, "successor slab page type")
-            write_unsigned(
-                buffer, descriptor + slab_refcount_layout["offset"],
-                1, 4, "successor slab page refcount")
+        initialize_slab_folios(buffer, plan, vmemmap_offset, virtual_base,
+                               cache_address, slab_geometry_layouts,
+                               configured("CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP"), tail_mapping)
         global_symbol = runtime_symbol_by_name.get(plan["name"])
         if "kmalloc_index" in plan:
             write_unsigned(
@@ -4449,6 +4562,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "object_bytes": plan["object_bytes"],
             "object_stride": plan["object_stride"],
             "capacity": plan["capacity"], "pages": page_count,
+            "requested_capacity": plan["requested_capacity"],
+            "folio_order": plan["folio_order"], "folio_bytes": plan["folio_bytes"],
+            "folio_count": plan["folio_count"], "objects_per_folio": plan["objects_per_folio"],
             "percpu_capacity": plan["capacity"] // len(percpu_deltas),
             "percpu_sheaves": cpu_sheaves,
             "constructor": (constructor["name"]

@@ -15,7 +15,7 @@ class CachePerCpuTests(unittest.TestCase):
         self.assertEqual(extent, 0x1ef000)
         state_offset, virtual_base, object_base = 64, 0x10000000, 0x20000000
         image = bytearray(b'X' * state_offset + bytes(extent) + b'Y' * 64)
-        plan = {'capacity': 256, 'sheaves_offset': 128, 'sheaf_offset': 160, 'object_stride': 192}
+        plan = {**runtime.cache_pool_geometry(192, 256, 4), 'sheaves_offset': 128, 'sheaf_offset': 160}
         pcs = {'members': {'main': {'offset': 8}}}
         sheaf = {'members': {'cache': {'offset': 16}, 'size': {'offset': 24}, 'objects': {'offset': 32}}}
         cache_address = virtual_base + state_offset
@@ -23,21 +23,21 @@ class CachePerCpuTests(unittest.TestCase):
             image, plan, deltas, state_offset, virtual_base, cache_address, object_base, pcs, sheaf)
         objects = []
         for cpu, row in enumerate(rows):
-            self.assertEqual(row['capacity'], 64)
-            self.assertEqual(row['object_first'], cpu * 64)
+            self.assertEqual(row['capacity'], 84)
+            self.assertEqual(row['object_first'], cpu * 84)
             pcs_offset = state_offset + 128 + deltas[cpu]
             sheaf_offset = state_offset + 160 + deltas[cpu]
             self.assertEqual(struct.unpack_from('<Q', image, pcs_offset + 8)[0], row['main_sheaf'])
             self.assertEqual(row['cpu_sheaves'], virtual_base + pcs_offset)
             self.assertEqual(struct.unpack_from('<Q', image, sheaf_offset + 16)[0], cache_address)
-            self.assertEqual(struct.unpack_from('<I', image, sheaf_offset + 24)[0], 64)
+            self.assertEqual(struct.unpack_from('<I', image, sheaf_offset + 24)[0], 84)
             # The regular-main barn/RCU union must not be initialized as prefill capacity.
             self.assertEqual(image[sheaf_offset:sheaf_offset + 16], bytes(16))
             self.assertEqual(image[pcs_offset:pcs_offset + 8], bytes(8))
-            pointers = list(struct.unpack_from('<64Q', image, sheaf_offset + 32))
-            self.assertEqual(pointers, [object_base + i * 192 for i in range(cpu * 64, (cpu + 1) * 64)])
+            pointers = list(struct.unpack_from('<84Q', image, sheaf_offset + 32))
+            self.assertEqual(pointers, [object_base + (i // 21) * 4096 + (i % 21) * 192 for i in range(cpu * 84, (cpu + 1) * 84)])
             objects.extend(pointers)
-        self.assertEqual(len(set(objects)), 256)
+        self.assertEqual(len(set(objects)), 336)
         self.assertEqual(image[:64], b'X' * 64)
         self.assertEqual(image[-64:], b'Y' * 64)
 

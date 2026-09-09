@@ -1,6 +1,6 @@
 # Implementation TODO
 
-Last updated: 2026-09-08 (source pointer read wrappers)
+Last updated: 2026-09-09 (resumed slab state implementation)
 
 This file is the ONE current TODO. Read it at every continuation and advance the
 highest open outcome from actual raw KVM/test/commit evidence. Planning, docs,
@@ -8,6 +8,52 @@ ledgers and markers are not business progress. Keep the `ebpfos-linux` delta
 minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
+
+## Compiled slab pool geometry (2026-09-09)
+
+The frozen cache pools now use complete, physically aligned Linux slab folios.
+Object enumeration is shared by CPU sheaves and constructor initialization;
+slab heads carry full inuse/objects counts and frozen page refcount0, and tails
+resolve to the correct compound head. Cache oo/min, GFP_COMP, reciprocal size,
+node and barn empty lists agree with that geometry and compiled DWARF layouts.
+Capacities round upward to complete folios equally partitioned across CPUs:
+39 pools contain11,624 objects in768 folios/800 pages (previously8,480 objects
+in688 pages). The192-byte kmalloc class has336 page-local objects rather than
+256 flat-packed objects, eight of which crossed separately tagged slab pages.
+
+Five geometry/per-CPU tests and runtime regression pass. Fresh runtime
+`.build/selfhost-successor-layout-runtime-slab-geometry-20260909` generates
+24,617,792 bytes within the existing25,165,824-byte physical reservation.
+Independent decoding checks every object, reciprocal index, slab head, all32
+compound tails, all140 constructed objects, and node/barn list state.
+Raw commands/results: `results/slab-geometry-20260909/`.
+The first generation's variable-shadowing failure remains preserved at
+`/tmp/slab-geometry-first-failure.log`; the corrected source generated the
+validated image. This is frozen-state correctness, not loaded-pointer
+provenance, allocator exhaustion/free execution, or BusyBox completion.
+CPU1 request `/tmp/opencode/slab-geometry-20260909-request-cpu1` generates
+successfully:1,461 components,138,070 instructions and6,972 compiler calls.
+Its canonical program is byte-identical to v84c; frozen state is corrected but
+the same scalar admission failure is not rerun as new evidence.
+Continue the cache publication/lifetime and admitted representation repair
+against v82 source with this runtime; retain prior raw KVM failures.
+
+## Active continuation (2026-09-09 13:25 UTC)
+
+OpenCode PID453873 has exited. Its last completed source read was13:01:52 UTC;
+the retained event stream subsequently records HTTP524 at13:24:24 UTC. There
+are no remaining OpenCode/build processes or source edits from that attempt.
+The preservation instruction below applies to genuine live ownership, not to
+an exited PID. assistant resumes useful implementation without changing credentials
+or restarting a competing worker. Runner commit3f8b103 is now pushed to main.
+
+The frozen v84c slab pool has a separate demonstrated runtime defect: flat
+object placement crosses independently tagged slab pages (eight crossings in
+the192-byte kmalloc class), and compound/counter metadata is incomplete.
+Repair source-compatible slab geometry and page ownership together with all
+sheaf/constructor object addresses. Preserve the original frozen image as
+negative evidence. This repair does not grant pointer authority; v82's scalar
+cache admission rejection remains open and security guarantees stay required.
 
 ## Security-preserving continuation (2026-09-09)
 
