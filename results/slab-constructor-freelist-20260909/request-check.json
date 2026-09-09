@@ -1,0 +1,8 @@
+{
+  "program_bytes": 1104560,
+  "canonical_program_unchanged": true,
+  "previous_request": "/tmp/opencode/slab-geometry-20260909-request-cpu1",
+  "request": "/tmp/opencode/slab-constructor-20260909-request-cpu1",
+  "new_kvm_run": false,
+  "busybox_executed": false
+}

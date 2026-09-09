@@ -9,6 +9,34 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
+## Constructor-preserving slab freelists (2026-09-09)
+
+The frozen cache's old offset0 freelist write corrupts constructor payload:
+executing the pinned SLUB set/get helpers on the old runtime reproduces this
+at radix_tree_node_cachep object1. Cache geometry now reserves an extra word
+outside constructor payloads, uses the ordinary middle-word offset otherwise,
+and separates word-rounded inuse from aligned allocation stride. All geometry,
+sheaf and constructor placement derives from that updated stride.
+
+Six focused tests and the runtime regression pass. The new image is
+`.build/selfhost-successor-layout-runtime-slab-constructor-20260909`:
+24,617,792 bytes,39 pools,11,628 objects,772 folios/804 pages. Actual-byte
+validation passes; host-compiled upstream freelist helpers round-trip all144
+initialized constructor objects without changing payload bytes. This executes
+only the source freelist helpers, not a whole allocator or BusyBox/KVM workload.
+Evidence and exact commands: `results/slab-constructor-freelist-20260909/`;
+negative old-image execution is retained at `/tmp/slab-constructor-old-failure.txt`.
+CPU1 request `/tmp/opencode/slab-constructor-20260909-request-cpu1` generates
+1,461 components,138,070 instructions and6,972 calls. Its canonical program is
+byte-identical to the preceding request; no unchanged failing KVM run is repeated.
+
+The existing initialization path still does not support the anon_vma, inode
+and sighand constructors; their layout reserves the required freelist word,
+but this does not claim their constructor state is initialized. The immediate
+admission blocker remains v82's scalar R6 cache pointer. Continue the LLVM
+publication/lifetime and admitted-root representation repair with this runtime;
+no verifier safety requirement or native-fallback boundary is relaxed.
+
 ## Compiled slab pool geometry (2026-09-09)
 
 The frozen cache pools now use complete, physically aligned Linux slab folios.

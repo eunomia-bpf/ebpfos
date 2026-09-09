@@ -7,7 +7,7 @@ sys.path.insert(0, 'tools/component-gen')
 import source_component
 import target_successor_runtime as runtime
 
-output = Path('.build/selfhost-successor-layout-runtime-slab-geometry-20260909')
+output = Path(sys.argv[1] if len(sys.argv) > 1 else '.build/selfhost-successor-layout-runtime-slab-geometry-20260909')
 vmlinux = Path('.build/kernel-x86_64-selfhost-successor/vmlinux')
 dwarfdump = Path('/usr/bin/llvm-dwarfdump-18')
 read_rows = lambda name: [json.loads(line) for line in (output / name).read_text().splitlines()]
@@ -111,5 +111,5 @@ for ctor in constructors:
 assert len(objects_seen) == sum(p['capacity'] for p in pools)
 assert len(image) <= 25165824
 result = {'status': 'PASS', 'objects': len(objects_seen), 'folios': len(folios_seen), 'pools': len(pools), 'constructor_objects': sum(c['objects'] for c in constructors), 'compound_tail_pages': sum(p['folio_count'] * ((1 << p['folio_order']) - 1) for p in pools), 'bytes': len(image), 'pool_pages': sum(p['pages'] for p in pools), 'vmlinux_sha256': source_component.sha256_file(vmlinux), 'generator_sha256': manifest['inputs']['generator_sha256'], 'runtime_sha256': source_component.sha256_bytes(image), 'layouts': layouts, 'slab_offsets': slab, 'folio_offsets': folio, 'capacities': rows, 'busybox_executed': False}
-Path('results/slab-geometry-20260909/actual-bytes.json').write_text(json.dumps(result, indent=2) + '\n')
+Path(sys.argv[2] if len(sys.argv) > 2 else 'results/slab-geometry-20260909/actual-bytes.json').write_text(json.dumps(result, indent=2) + '\n')
 print(json.dumps({k: v for k, v in result.items() if k not in ('layouts', 'slab_offsets', 'folio_offsets', 'capacities')}))

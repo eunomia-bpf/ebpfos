@@ -8,6 +8,25 @@ import target_successor_runtime as runtime
 
 
 class SlabGeometryTests(unittest.TestCase):
+    def test_freelist_round_trip_preserves_constructed_payload(self):
+        for size in (8, 17, 192, 576, 4096, 8192):
+            plan = runtime.cache_pool_geometry(size, 32, 4, constructor=True)
+            self.assertGreaterEqual(plan['freepointer_offset'], size)
+            self.assertLessEqual(plan['freepointer_offset'] + 8, plan['object_stride'])
+            image = bytearray(plan['object_arena_bytes'])
+            payload = bytes((i % 251 for i in range(size)))
+            previous = 0
+            for index in range(plan['capacity']):
+                offset = runtime.cache_object_offset(plan, index)
+                self.assertLessEqual(offset % plan['folio_bytes'] + plan['object_stride'], plan['folio_bytes'])
+                image[offset:offset + size] = payload
+                struct.pack_into('<Q', image, offset + plan['freepointer_offset'], previous)
+                previous = index + 1
+            for index in reversed(range(plan['capacity'])):
+                offset = runtime.cache_object_offset(plan, index)
+                self.assertEqual(image[offset:offset + size], payload)
+                self.assertEqual(struct.unpack_from('<Q', image, offset + plan['freepointer_offset'])[0], index)
+
     def test_page_local_objects_and_full_cpu_partition(self):
         for size in (96, 192, 272, 528, 2048, 4096, 8192):
             plan = runtime.cache_pool_geometry(size, runtime.cache_capacity(size), 4)

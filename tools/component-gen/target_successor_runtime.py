@@ -788,16 +788,23 @@ def cache_percpu_extent(template_bytes: int, deltas: Sequence[int]) -> int:
     return ordered[-1] + template_bytes
 
 
-def cache_pool_geometry(object_bytes: int, requested: int, cpus: int) -> dict[str, int]:
+def cache_pool_geometry(object_bytes: int, requested: int, cpus: int,
+                        constructor: bool = False) -> dict[str, int]:
     """Use complete Linux slabs, partitioned into equally sized CPU sheaves."""
     if any(type(x) is not int or x <= 0 for x in (object_bytes, requested, cpus)):
         fail("cache pool geometry is invalid")
-    stride = align_up(object_bytes, 16)
+    # Match SLUB calculate_sizes() for this cold, non-debug cache profile.
+    # Constructor state must survive a trip through the slab freelist. Its
+    # link is outside the payload, while ordinary caches use the middle word.
+    inuse = align_up(object_bytes, 8)
+    freepointer = inuse if constructor else (object_bytes // 2) & ~7
+    stride = align_up(inuse + (8 if constructor else 0), 16)
     order = max(0, (stride - 1).bit_length() - 12)
     folio_bytes = PAGE_BYTES << order
     objects = folio_bytes // stride
     folios = ((requested + objects * cpus - 1) // (objects * cpus)) * cpus
-    return {"object_stride": stride, "folio_order": order,
+    return {"object_stride": stride, "inuse": inuse,
+            "freepointer_offset": freepointer, "folio_order": order,
             "folio_bytes": folio_bytes, "objects_per_folio": objects,
             "folio_count": folios, "capacity": folios * objects,
             "requested_capacity": requested, "object_arena_bytes": folios * folio_bytes}
@@ -3687,7 +3694,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "source": "authenticated-linked-llvm-kmalloc-info"}
               for index, size in sorted(kmalloc_sizes.items()))]:
         geometry = cache_pool_geometry(spec["object_bytes"],
-                                       cache_capacity(spec["object_bytes"]), args.cpu_count)
+                                       cache_capacity(spec["object_bytes"]), args.cpu_count,
+                                       constructor=spec.get("constructor") is not None)
         capacity = geometry["capacity"]
         cache_offset = align_up(cache_state_bytes, 64)
         sheaves_offset = cache_offset + kmem_cache_layout["bytes"]
@@ -4449,7 +4457,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         write_unsigned(buffer, cache_member(plan, "object_size"),
                        plan["object_bytes"], 4,
                        "successor cache object size")
-        write_unsigned(buffer, cache_member(plan, "offset"), 0, 4,
+        write_unsigned(buffer, cache_member(plan, "offset"), plan["freepointer_offset"], 4,
                        "successor cache freelist offset")
         if plan["capacity"] % len(percpu_deltas):
             fail("cache object pool cannot be divided equally across CPUs")
@@ -4457,7 +4465,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                        plan["capacity"] // len(percpu_deltas), 4,
                        "successor cache sheaf capacity")
         write_unsigned(buffer, cache_member(plan, "inuse"),
-                       plan["object_stride"], 4,
+                       plan["inuse"], 4,
                        "successor cache inuse bytes")
         write_unsigned(buffer, cache_member(plan, "align"), 16, 4,
                        "successor cache object alignment")
@@ -4561,6 +4569,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "main_sheaf": sheaf_address, "object_base": object_base,
             "object_bytes": plan["object_bytes"],
             "object_stride": plan["object_stride"],
+            "inuse": plan["inuse"], "freepointer_offset": plan["freepointer_offset"],
             "capacity": plan["capacity"], "pages": page_count,
             "requested_capacity": plan["requested_capacity"],
             "folio_order": plan["folio_order"], "folio_bytes": plan["folio_bytes"],
