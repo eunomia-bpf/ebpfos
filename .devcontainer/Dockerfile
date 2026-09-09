@@ -39,6 +39,7 @@ RUN apt-get update \
         libzstd-dev \
         lld \
         llvm \
+        llvm-18-dev \
         musl-tools \
         ninja-build \
         openjdk-21-jre-headless \
