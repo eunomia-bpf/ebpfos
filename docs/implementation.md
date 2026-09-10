@@ -73,6 +73,31 @@ KVM gate. The earlier "arena re-encode" dead-end was a different approach
 (slot-1 runtime-load re-encode), not this `BPF_MAP_TYPE_ARENA` +
 `allow_ptr_leaks` migration. Preserve this raw KVM failure as evidence.
 
+Exact failing BPF (stdout.log lines 286-291 of the v1 evidence):
+```
+108609: (7b) *(u64 *)(r6 +32) = r0   ; write map_value+32 (ok, R6=map_value)
+108610: (18) r1 = 0xffffc900006f8c90 ; PSEUDO_MAP_VALUE(map1, off=0x6ebb40) -> R1=map_value(ks=4,vs=33554432,imm=0x6ebb40)
+108612: (79) r1 = *(u64 *)(r1 +0)    ; load task pointer from map value -> R1=scalar()
+108613: (79) r2 = *(u64 *)(r1 +1360) ; task_struct->cred -> "R1 invalid mem access 'scalar'"
+```
+The task pointer sits in map1 (`successor-runtime-layout`, `BPF_MAP_TYPE_ARRAY`,
+32 MiB) at byte offset `0x6ebb40`; the load yields an opaque scalar. This is a
+writable runtime object, so `bpf_rdonly_cast`/published-read-only-roots does not
+apply (those cover the read-only boot-metadata objects). The fix is the
+`BPF_MAP_TYPE_ARENA` + 32-bit-offset + `ADDR_SPACE_CAST` representation.
+
+Mechanism confirmed in real 4-vCPU KVM by the 2026-09-08 storage experiment
+(`results/arena-pointer-storage-20260908-v2/stdout.txt`, `-v3/`): array storage
+and an arena load *without* address-space conversion both rejected the scalar
+deref; the arena + `ADDR_SPACE_CAST` case produced 71 JIT bytes, executed and
+returned the updated word. So the pinned kernel tracks a cast arena load. What
+remains is the automatic pipeline: provenance pass + packer must emit the
+arena offset + `ADDR_SPACE_CAST` (`0xbf off=1 imm=1`) for these pointer loads,
+the in-guest compiler must create the arena as `BPF_MAP_TYPE_ARENA` (with a
+user VMA / `map_extra`, `allow_ptr_leaks`, `jit_requested`), and the runtime
+layout must store the OS pointer as a 32-bit offset. This is the next load-bearing
+batch.
+
 ## LLVM cold constructor state (2026-09-09)
 
 The resumed Qwen worker PID482512 survived across supervisor turns but produced
