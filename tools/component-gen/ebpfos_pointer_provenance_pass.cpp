@@ -149,8 +149,10 @@ unsigned LLVMCountStructElementTypes(LLVMTypeRef);
 LLVMTypeRef LLVMStructGetTypeAtIndex(LLVMTypeRef, unsigned);
 LLVMTypeRef LLVMGetElementType(LLVMTypeRef);
 unsigned long long LLVMGetArrayLength2(LLVMTypeRef);
-LLVMTypeRef LLVMGetGEPSourceElementType(LLVMValueRef);
-LLVMTypeRef LLVMInt8TypeInContext(LLVMContextRef);
+  LLVMTypeRef LLVMGetGEPSourceElementType(LLVMValueRef);
+  const char *LLVMGetStructName(LLVMTypeRef);
+  int LLVMIsAConstant(LLVMValueRef);
+  LLVMTypeRef LLVMInt8TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt32TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt64TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMFunctionType(LLVMTypeRef, LLVMTypeRef *, unsigned, int);
@@ -455,15 +457,25 @@ struct MaskedPointerIndex {
   uint64_t element_bytes = 0;
 };
 
-struct ScalarPointerOffset {
-  LLVMValueRef function = nullptr;
-  LLVMValueRef load = nullptr;
-  LLVMValueRef address_add = nullptr;
-  LLVMValueRef pointer_cast = nullptr;
-  LLVMValueRef scalar_source_global = nullptr;
-  LLVMValueRef pointer_base_global = nullptr;
-  unsigned pointer_operand_index = 0;
-};
+ struct ScalarPointerOffset {
+   LLVMValueRef function = nullptr;
+   LLVMValueRef load = nullptr;
+   LLVMValueRef address_add = nullptr;
+   LLVMValueRef pointer_cast = nullptr;
+   LLVMValueRef scalar_source_global = nullptr;
+   LLVMValueRef pointer_base_global = nullptr;
+   unsigned pointer_operand_index = 0;
+ };
+
+ struct SlabOffsetGuard {
+   LLVMValueRef function = nullptr;
+   LLVMValueRef compare = nullptr;
+   LLVMValueRef branch = nullptr;
+   LLVMValueRef offset = nullptr;
+   unsigned offset_field = 0;
+   unsigned bound_field = 0;
+   unsigned branch_ordinal = 0;
+ };
 
 std::string generated_koperation_descriptor_identity(
     LLVMValueRef function) {
@@ -3198,6 +3210,129 @@ std::vector<ScalarPointerOffset> discover_scalar_pointer_offsets(
     return relations;
 }
 
+LLVMValueRef branch_using_condition(LLVMValueRef condition) {
+  for (LLVMUseRef use = LLVMGetFirstUse(condition); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (LLVMIsABranchInst(user) && LLVMGetNumOperands(user) == 3 &&
+        LLVMGetOperand(user, 0) == condition)
+      return user;
+  }
+  return nullptr;
+}
+
+LLVMValueRef kmem_cache_field_base(LLVMValueRef load, unsigned *field) {
+  if (!LLVMIsALoadInst(load) || LLVMGetNumOperands(load) != 1 ||
+      LLVMGetTypeKind(LLVMTypeOf(load)) != 8 ||
+      LLVMGetIntTypeWidth(LLVMTypeOf(load)) != 32 ||
+      LLVMGetVolatile(load) != 0 || LLVMGetOrdering(load) != 0)
+    return nullptr;
+  LLVMValueRef source = LLVMGetOperand(load, 0);
+  if (!LLVMIsAGetElementPtrInst(source) || LLVMGetNumOperands(source) != 3)
+    return nullptr;
+  LLVMTypeRef element = LLVMGetGEPSourceElementType(source);
+  const char *element_name = element ? LLVMGetStructName(element) : nullptr;
+  if (!element || LLVMGetTypeKind(element) != 10)
+    return nullptr;
+  if (!element_name)
+    return nullptr;
+  std::string struct_name(element_name);
+  if (struct_name.rfind("struct.", 0) == 0)
+    struct_name = struct_name.substr(7);
+  if (struct_name != "kmem_cache")
+    return nullptr;
+  LLVMValueRef zero = LLVMGetOperand(source, 1);
+  LLVMValueRef field_constant = LLVMGetOperand(source, 2);
+  if (!LLVMIsAConstant(zero) || !LLVMIsAConstant(field_constant) ||
+      LLVMConstIntGetZExtValue(zero) != 0)
+    return nullptr;
+  if (field)
+    *field = static_cast<unsigned>(LLVMConstIntGetZExtValue(field_constant));
+  return LLVMGetOperand(source, 0);
+}
+
+bool value_used_as_memory_offset(LLVMValueRef value) {
+  for (LLVMUseRef use = LLVMGetFirstUse(value); use;
+       use = LLVMGetNextUse(use)) {
+    LLVMValueRef user = LLVMGetUser(use);
+    if (LLVMIsAGetElementPtrInst(user))
+      return true;
+    if (!LLVMIsAZExtInst(user))
+      continue;
+    for (LLVMUseRef zext_use = LLVMGetFirstUse(user); zext_use;
+         zext_use = LLVMGetNextUse(zext_use))
+      if (LLVMIsAGetElementPtrInst(LLVMGetUser(zext_use)))
+        return true;
+  }
+  return false;
+}
+
+std::vector<SlabOffsetGuard> discover_slab_offset_guards(LLVMModuleRef module) {
+  std::vector<SlabOffsetGuard> guards;
+  for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+       function = LLVMGetNextFunction(function)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+        for (LLVMValueRef icmp = LLVMGetFirstInstruction(block); icmp;
+             icmp = LLVMGetNextInstruction(icmp)) {
+          if (!LLVMIsAICmpInst(icmp) ||
+             LLVMGetICmpPredicate(icmp) != 36 ||
+             LLVMGetNumOperands(icmp) != 2 ||
+             LLVMGetTypeKind(LLVMTypeOf(icmp)) != 8 ||
+             LLVMGetIntTypeWidth(LLVMTypeOf(icmp)) != 1)
+           continue;
+        LLVMValueRef lhs = LLVMGetOperand(icmp, 0);
+        LLVMValueRef rhs = LLVMGetOperand(icmp, 1);
+        if (LLVMGetTypeKind(LLVMTypeOf(lhs)) != 8 ||
+            LLVMGetIntTypeWidth(LLVMTypeOf(lhs)) != 32 ||
+            LLVMGetTypeKind(LLVMTypeOf(rhs)) != 8 ||
+            LLVMGetIntTypeWidth(LLVMTypeOf(rhs)) != 32)
+          continue;
+         unsigned lhs_field = 0;
+         unsigned rhs_field = 0;
+         LLVMValueRef lhs_base = kmem_cache_field_base(lhs, &lhs_field);
+         LLVMValueRef rhs_base = kmem_cache_field_base(rhs, &rhs_field);
+         if (!lhs_base || !rhs_base || lhs_base != rhs_base ||
+             lhs_field == rhs_field)
+           continue;
+        LLVMValueRef offset = nullptr;
+        if (value_used_as_memory_offset(lhs))
+          offset = lhs;
+        else if (value_used_as_memory_offset(rhs))
+          offset = rhs;
+        if (!offset)
+          continue;
+        const unsigned offset_field =
+            (offset == lhs) ? lhs_field : rhs_field;
+        const unsigned bound_field =
+            (offset == lhs) ? rhs_field : lhs_field;
+        LLVMValueRef branch = branch_using_condition(icmp);
+        if (!branch)
+          continue;
+        SlabOffsetGuard guard;
+        guard.function = function;
+        guard.compare = icmp;
+        guard.branch = branch;
+        guard.offset = offset;
+        guard.offset_field = offset_field;
+        guard.bound_field = bound_field;
+        guard.branch_ordinal = instruction_ordinal(function, branch);
+        guards.push_back(guard);
+      }
+    }
+  }
+  std::sort(guards.begin(), guards.end(),
+            [](const SlabOffsetGuard &left, const SlabOffsetGuard &right) {
+              if (name(left.function) != name(right.function))
+                return name(left.function) < name(right.function);
+              return left.branch_ordinal < right.branch_ordinal;
+            });
+  for (size_t index = 1; index < guards.size(); ++index)
+    if (guards[index - 1].branch == guards[index].branch)
+      fail("LLVM slab offset-guard identity is ambiguous");
+  return guards;
+}
+
 void materialize_quiescent_retry_chunks(
     LLVMContextRef context,
     const std::vector<QuiescentRetryChunk> &chunks) {
@@ -5367,6 +5502,19 @@ void guard_arena_offset(LLVMContextRef context, LLVMBuilderRef builder,
   LLVMSetOperand(branch, 0, invalid);
 }
 
+void guard_slab_offset(LLVMContextRef context, LLVMBuilderRef builder,
+                       LLVMValueRef branch, LLVMValueRef compare,
+                       LLVMValueRef offset, uint64_t maximum_offset) {
+  LLVMPositionBuilderBefore(builder, branch);
+  LLVMValueRef limit = LLVMConstInt(LLVMInt32TypeInContext(context),
+                                    maximum_offset, 0);
+  LLVMValueRef within = LLVMBuildICmp(builder, 37, offset, limit,
+                                      "ebpfos.slab.offset.within");
+  LLVMValueRef valid = LLVMBuildAnd(builder, compare, within,
+                                    "ebpfos.slab.offset.valid");
+  LLVMSetOperand(branch, 0, valid);
+}
+
 void redirect_phi_predecessor(LLVMContextRef context, LLVMBasicBlockRef block,
                               LLVMBasicBlockRef old_predecessor,
                               LLVMBasicBlockRef new_predecessor) {
@@ -6538,8 +6686,9 @@ void emit_runtime_object_roots(std::ostream &out, LLVMModuleRef module,
 } // namespace
 
 int main(int argc, char **argv) {
-  if (argc != 8)
-    fail("usage: provenance-pass INPUT VMLINUX BPFTOOL RUNTIME_BASE RUNTIME_BYTES TRANSFORMED_IR SIDECAR");
+  if (argc != 8 &&
+      !(argc == 9 && std::string(argv[8]) == "--slab-discover-only"))
+    fail("usage: provenance-pass INPUT VMLINUX BPFTOOL RUNTIME_BASE RUNTIME_BYTES TRANSFORMED_IR SIDECAR [--slab-discover-only]");
   const std::string input = argv[1];
   const std::string vmlinux = argv[2];
   const std::string bpftool = argv[3];
@@ -6568,6 +6717,18 @@ int main(int argc, char **argv) {
       LLVMDisposeMessage(message);
     LLVMContextDispose(context);
     fail(detail);
+  }
+
+  if (argc == 9 && std::string(argv[8]) == "--slab-discover-only") {
+    const std::vector<SlabOffsetGuard> slab_guards =
+        discover_slab_offset_guards(module);
+    for (const SlabOffsetGuard &guard : slab_guards)
+      std::cerr << "SLAB_GUARD function=" << name(guard.function)
+                << " off=" << guard.offset_field
+                << " bound=" << guard.bound_field
+                << " ord=" << guard.branch_ordinal << " max=8192\n";
+    std::cerr << "SLAB_DISCOVER_DONE count=" << slab_guards.size() << "\n";
+    std::exit(0);
   }
 
   const auto percpu_pointer_roots = lower_percpu_pointer_accesses(context, module);
@@ -6905,8 +7066,20 @@ guard_arena_offset(context, builder, relation.null_compare,
       context, constant_countdown_loops);
   const std::vector<MaskedPointerIndex> masked_pointer_indices =
       discover_masked_pointer_indices(module);
-  const std::vector<ScalarPointerOffset> scalar_pointer_offsets =
-      discover_scalar_pointer_offsets(module);
+   const std::vector<ScalarPointerOffset> scalar_pointer_offsets =
+       discover_scalar_pointer_offsets(module);
+
+  const std::vector<SlabOffsetGuard> slab_offset_guards =
+      discover_slab_offset_guards(module);
+  {
+    static constexpr uint64_t kMaxSlubObjectBytes = 8192;
+    LLVMBuilderRef slab_builder = LLVMCreateBuilderInContext(context);
+    for (const SlabOffsetGuard &slab_guard : slab_offset_guards)
+      guard_slab_offset(context, slab_builder, slab_guard.branch,
+                        slab_guard.compare, slab_guard.offset,
+                        kMaxSlubObjectBytes);
+    LLVMDisposeBuilder(slab_builder);
+  }
 
   inline_source_allocator_forwarders(context, module);
   if (LLVMPrintModuleToFile(module, transformed_output.c_str(), &message)) {
@@ -6952,6 +7125,27 @@ guard_arena_offset(context, builder, relation.null_compare,
           ;
   emit_runtime_object_roots(sidecar, module, runtime_virtual_base, runtime_bytes);
   emit_percpu_pointer_roots(sidecar, percpu_pointer_roots, runtime_virtual_base, runtime_bytes);
+  sidecar << "  \"slab_offset_guards\": [\n";
+  for (size_t index = 0; index < slab_offset_guards.size(); ++index) {
+    const SlabOffsetGuard &relation = slab_offset_guards[index];
+    const std::string identity =
+        "llvm-slab-freepointer-offset-bound:" + name(relation.function) + ":" +
+        std::to_string(relation.branch_ordinal);
+    sidecar << "    {\n"
+            << "      \"function\": \""
+            << escape(name(relation.function)) << "\",\n"
+            << "      \"branch_instruction_ordinal\": "
+            << relation.branch_ordinal << ",\n"
+            << "      \"offset_field\": " << relation.offset_field << ",\n"
+            << "      \"bound_field\": " << relation.bound_field << ",\n"
+            << "      \"maximum_offset\": 8192,\n"
+            << "      \"relation_kind\": \"slub-freepointer-offset-bound\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true\n"
+            << "    }"
+            << (index + 1 == slab_offset_guards.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n";
   sidecar << "  \"bounded_scalar_address_offsets\": [\n";
   for (size_t index = 0; index < bounded_scalar_address_offsets.size();
        ++index) {

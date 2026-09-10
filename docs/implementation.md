@@ -9,6 +9,40 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
+## Published-roots freepointer bound (2026-09-09)
+
+The arena re-encode of slot-1 runtime loads was a dead end and is reverted: the
+pinned upstream arena read yields a scalar, which breaks the pervasive
+load-u64-then-dereference pointer walk (seen at insn 108598 in the v2 KVM run),
+and a raw runtime image does not match the arena contract. Reverting the
+guest-compiler arena map/`fd_array`/slot-1 guard and the packer
+`reencode_runtime_arena_loads` leaves `program.bpf.bin` byte-identical to the
+pre-arena request (sha256 `2602f945…`), so the v1 baseline evidence stands.
+Guest compiler rebuilt as `upstream-jit-compiler-kvm-v75`.
+
+Root cause of the v1 failure at insn 23522 (`*(u8*)(r2+7)=0`): `object` is an
+opaque `map_value(ks=4,vs=33554432)` and `s->offset` is an unbounded u32
+(`umax=0xfffffffe`), so `object + s->offset` has `umax >= BPF_MAX_VAR_OFF`
+(`1<<29`, verifier.c:5030) and is rejected. Slab `s->offset` is provably
+`< s->inuse` (the object size, checked at insn 23518) and far below 512MB.
+
+Implemented (new slab-freepointer pattern, does not reuse
+`scalar_pointer_offsets`/`mutable_arena`): the C++ provenance pass now has
+`kmem_cache_field_base` (a load from `getelementptr %struct.kmem_cache, base, 0,
+i32 N`; strip the clang `struct.` name prefix), `value_used_as_memory_offset`
+(zext→GEP), `branch_using_condition`, `discover_slab_offset_guards` (the
+`icmp ult i32 s->offset, s->inuse` where the offset operand feeds a GEP store),
+and `guard_slab_offset` (`within = offset ule 8192; branch.cond = icmp and
+within` — a constant ceiling on `s->offset`, byte-identity-preserving because
+`offset < inuse <= 8192`). It emits `slab_offset_guards` to the sidecar; the
+packer `validate_slab_offset_guards` reads it. Focused validation
+(`--slab-discover-only` on the pre-provenance IR): 6 guards, all
+`off=6 bound=13 max=8192` (incl. `slab_alloc_node`). Next: regenerate the
+published-roots load image + JIT request with this pass, then the 4-vCPU KVM
+compiler gate. Two prior recognizer bugs fixed here: the icmp result type is
+`i1` = IntegerTypeKind 8 (not 1), and `LLVMGetStructName` returns
+`struct.kmem_cache` (with the `struct.` prefix).
+
 ## LLVM cold constructor state (2026-09-09)
 
 The resumed Qwen worker PID482512 survived across supervisor turns but produced
