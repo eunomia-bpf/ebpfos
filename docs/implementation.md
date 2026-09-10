@@ -54,11 +54,24 @@ loaded-pointer-scalar / current-task->credential core blocker, distinct from
 the now-closed bounded-offset freepointer. The offset ceiling is
 byte-identity-preserving and closed the demonstrated insn-23522 blocker; the
 loaded-pointer authority contract remains the next load-bearing blocker. Note
-1002 current-task loads are already lowered through the
-`__ebpfos_percpu_pointer_root_current_task` arena root; the residual defect is
-that this particular current-task load is emitted as a raw kernel-address
-relocation whose loaded value the pinned verifier treats as an opaque scalar.
-Preserve this raw KVM failure as evidence.
+1100 current-task loads are already lowered through the
+`__ebpfos_percpu_pointer_root_current_task` arena root as a typed
+`load ptr, ptr @__ebpfos_percpu_pointer_root_current_task`; the residual defect
+is that the loaded task pointer is an opaque scalar the pinned verifier cannot
+deref. Root cause pinned: the runtime arena map is created as
+`BPF_MAP_TYPE_ARRAY` (`cmd/ebpfos-upstream-jit-compiler.c:145`), and an ARRAY
+map-value u64 load is always a scalar in the pinned verifier, so no loaded task
+pointer is ever tracked as a pointer. The pinned kernel *does* carry the
+BPF_ARENA machinery (`BPF_MAP_TYPE_ARENA`, `PTR_TO_ARENA`,
+`BPF_ADDR_SPACE_CAST`, `allow_ptr_leaks` = CAP_BPF+CAP_PERFMON+JIT,
+`kernel/kernel/bpf/verifier.c:17238`), so the concrete next milestone is a
+multi-component migration of the runtime arena to `BPF_MAP_TYPE_ARENA` +
+`allow_ptr_leaks` so pointer loads from the arena are tracked: in-guest
+compiler map type + caps, provenance-pass arena pointer-load marking, packer
+arena-reference emission, then load-image/request regeneration and the 4-vCPU
+KVM gate. The earlier "arena re-encode" dead-end was a different approach
+(slot-1 runtime-load re-encode), not this `BPF_MAP_TYPE_ARENA` +
+`allow_ptr_leaks` migration. Preserve this raw KVM failure as evidence.
 
 ## LLVM cold constructor state (2026-09-09)
 
