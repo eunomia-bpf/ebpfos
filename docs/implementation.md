@@ -37,11 +37,28 @@ within` — a constant ceiling on `s->offset`, byte-identity-preserving because
 `offset < inuse <= 8192`). It emits `slab_offset_guards` to the sidecar; the
 packer `validate_slab_offset_guards` reads it. Focused validation
 (`--slab-discover-only` on the pre-provenance IR): 6 guards, all
-`off=6 bound=13 max=8192` (incl. `slab_alloc_node`). Next: regenerate the
-published-roots load image + JIT request with this pass, then the 4-vCPU KVM
-compiler gate. Two prior recognizer bugs fixed here: the icmp result type is
-`i1` = IntegerTypeKind 8 (not 1), and `LLVMGetStructName` returns
-`struct.kmem_cache` (with the `struct.` prefix).
+`off=6 bound=13 max=8192` (incl. `slab_alloc_node`). Two prior recognizer bugs
+fixed here: the icmp result type is `i1` = IntegerTypeKind 8 (not 1), and
+`LLVMGetStructName` returns `struct.kmem_cache` (with the `struct.` prefix).
+
+KVM result (2026-09-10, `results/published-roots-kvm-20260910-v1/`): the
+load image, portals and JIT request were regenerated with this pass and the
+real 4-vCPU KVM compiler gate was run. The insn-23522 freepointer rejection is
+gone: the freepointer program now tracks `R1=untrusted_ptr_kmem_cache()`
+cleanly through the store. The blocker migrated to a later, different site,
+insn 108613 (556 insns / 42 states): a current-task pointer loaded from a raw
+kernel-address relocation (`r1 = *(u64*)(0xffffc900006f8c90 + 0)` = scalar) is
+then dereferenced at `+1360` (`task_struct->cred`) and the pinned upstream
+verifier rejects `R1 invalid mem access 'scalar'`. This is the recurring
+loaded-pointer-scalar / current-task->credential core blocker, distinct from
+the now-closed bounded-offset freepointer. The offset ceiling is
+byte-identity-preserving and closed the demonstrated insn-23522 blocker; the
+loaded-pointer authority contract remains the next load-bearing blocker. Note
+1002 current-task loads are already lowered through the
+`__ebpfos_percpu_pointer_root_current_task` arena root; the residual defect is
+that this particular current-task load is emitted as a raw kernel-address
+relocation whose loaded value the pinned verifier treats as an opaque scalar.
+Preserve this raw KVM failure as evidence.
 
 ## LLVM cold constructor state (2026-09-09)
 
