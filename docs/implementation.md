@@ -9,6 +9,102 @@ minimal, use the pinned upstream Linux BPF verifier and x86_64 JIT, keep
 post-handoff OS semantics canonical eBPF / verifier-proven KOperation, and allow
 no native business-logic fallback.
 
+## BPF_ARENA migration: in-guest compiler foundation (2026-09-10)
+
+Continuing the `BPF_MAP_TYPE_ARENA` + `allow_ptr_leaks` migration for the
+insn-108613 task->cred loaded-pointer-scalar blocker. In-guest compiler
+(`cmd/ebpfos-upstream-jit-compiler.c`) foundation is now in the working tree
+(uncommitted; entangled with the concurrent agent's REQUEST_VERSION 5 /
+MAX_KFUNC_RELOCATIONS 512 / struct-2304 ABI work in the same file, so it is
+staged only as a batch, not split):
+
+- `create_arena_map(value_bytes, slot)` is scoped: only slot 1 (index 0, the
+  `successor-runtime-layout` where the task/cred pointer lives) is created as
+  `BPF_MAP_TYPE_ARENA` with `max_entries = pages`, `BPF_F_MMAPABLE`,
+  `map_extra = EBPFOS_ARENA_BASE + (slot+1)*EBPFOS_ARENA_SLOT_STRIDE` and a
+  `MAP_SHARED|MAP_FIXED` user VMA at that base. Slot 2
+  (`upstream-verifier-immutable-resource-view`) and slots 3+ (object views) are
+  created as before (`BPF_MAP_TYPE_ARRAY`, `key_size=4`, `value_size=bytes`,
+  `max_entries=1`) because they are read through `PSEUDO_MAP_VALUE`, which for
+  an arena map yields a scalar and would break their loads. `EBPFOS_ARENA_BASE`
+  is `1UL<<44`; `EBPFOS_ARENA_SLOT_STRIDE` is `1UL<<25`.
+- The relocation loop now binds the arena map through `PSEUDO_MAP_FD`
+  (src_reg=1, kernel bpf.h:1348) as well as `PSEUDO_MAP_VALUE` (src_reg=2,
+  bpf.h:1359), using the same slot->fd rewrite; the 64-bit low insn is patched
+  in place and the high half is skipped. This matches the proven
+  `tests/arena-pointer-storage/probe.c` recipe (PSEUDO_MAP_FD to set
+  `aux->arena`, then LDDW base + `ADDR_SPACE_CAST` + LDX pointer +
+  `ADDR_SPACE_CAST` + deref, `0xbf off=1 imm=1`).
+
+Both changes build: `EBPFOS_UPSTREAM_JIT_COMPILER_BUILD_PASS`
+(`/tmp/ebpfos-upstream-jit-compiler-v77`, `-v78`). The compiler kernel is the
+pinned tree; `kernel/` is the Linux root so BPF is at `kernel/kernel/bpf/`.
+
+Why the gate still fails + the remaining load-bearing batch. The failing BPF
+(stdout.log:286-291 of `results/published-roots-kvm-20260910-v1/`) is canonical:
+`PSEUDO_MAP_VALUE(map1,0x6ebb40)` -> `LDX_DW` (task pointer, scalar) ->
+`LDX_DW +1360` (cred, rejected). The packer
+(`tools/component-gen/target_upstream_jit_request.py:8293-8385`,
+`llvm-successor-mutable-arena-root-relocation`) only fills the `PSEUDO_MAP_VALUE`
+immediates in place and validates the slot is `BPF_LDDW` with a zero second half
+(8315-8318); it cannot grow the instruction stream. So the
+`ADDR_SPACE_CAST` pointer-load sequence must be emitted by the BPF backend from
+the LLVM IR the provenance pass
+(`tools/component-gen/ebpfos_pointer_provenance_pass.cpp`) lowers for the
+slot-1 typed current-task load (`build_mutable_arena_pointer`,
+`lower_percpu_pointer_accesses`, `mutable_root_relations`), NOT by the packer.
+The x86 semantic-extension JSONs are the KOperation executor, not the BPF
+backend. Remaining batch, in order:
+1. Provenance pass / BPF backend: lower the slot-1 runtime-layout pointer loads
+   (the current-task/cred walk) to the arena-reference sequence
+   (`PSEUDO_MAP_FD` + LDDW base + `ADDR_SPACE_CAST` + LDX pointer +
+   `ADDR_SPACE_CAST`), leaving the slot-2/object-view `PSEUDO_MAP_VALUE` paths
+   intact.
+2. Runtime layout (`target_successor_runtime.py`): store the OS pointer as a
+   32-bit offset within the slot-1 arena (user-pointer base range), not a raw
+   kernel address.
+3. Regenerate load image + portals + JIT request; run one clean real 4-vCPU KVM
+   gate. The pinned kernel already tracks a cast arena load
+   (`results/arena-pointer-storage-20260908-v2/v3`: 71 JIT bytes, executed).
+
+Preserve the concurrent agent's uncommitted published_roots/packer/runtime work
+(`target_upstream_jit_request.py`, `published_roots.py`,
+`ebpfos_published_roots.cpp`, `target_successor_runtime.py`,
+`target_successor_image.py`, `tests/published-pointer-root/`); the in-guest
+compiler change keeps their ABI intact.
+
+Pinned verifier facts that correct the earlier loose interpretation
+(2026-09-10, from the pinned kernel source + raw gate):
+
+- `kernel/kernel/bpf/verifier.c:17236-17242`: a `PSEUDO_MAP_VALUE`
+  (or `PSEUDO_MAP_IDX_VALUE`) load whose map is `BPF_MAP_TYPE_ARENA` is handled
+  by `__mark_reg_unknown` → the destination register is a **scalar**, with only
+  `map_ptr` retained. Therefore making slot 1 a `BPF_MAP_TYPE_ARENA` while the
+  canonical BPF still uses `PSEUDO_MAP_VALUE` does NOT make the loaded task
+  pointer a tracked pointer; it is exactly the `insn-108612 r1=scalar` failure.
+  The in-guest-compiler arena map is necessary but not sufficient.
+- `kernel/kernel/bpf/verifier.c:15916-15923`: the only path to a dereferenceable
+  arena pointer is `BPF_ALU64|BPF_MOV|BPF_X` with `off=BPF_ADDR_SPACE_CAST` and
+  `imm=1`, which sets `dst_reg->type = PTR_TO_ARENA`. This matches the
+  `tests/arena-pointer-storage/probe.c` winning recipe
+  (LDDW user-base → `ADDR_SPACE_CAST` → LDX stored pointer → `ADDR_SPACE_CAST`
+  → deref), and it implies the pointee (task_struct/cred) must physically reside
+  inside the slot-1 arena so the cast loads an in-arena object.
+- Raw gate bytes (`results/published-roots-kvm-20260910-v1/stdout.log`):
+  `108610 (18) r1=PSEUDO_MAP_VALUE(map1,0x6ebb40)` → `108612 (79) r1=*(u64*)(r1+0)`
+  → `108613 (79) r2=*(u64*)(r1+1360)` rejected. The current-task pointer root
+  (`llvm-percpu-pointer-root:__ebpfos_percpu_pointer_root_current_task`,
+  `pointer_value_authority=unproved`) is a slot-1 per-CPU pointer load.
+- Consequence: the load-bearing edit is NOT "make slot 1 an arena". It is (a)
+  relocate the task_struct/cred objects into the slot-1 arena and store the
+  pointer as the arena user-space address (base+offset) in the per-CPU
+  current_task slot, and (b) emit the `ADDR_SPACE_CAST` reference sequence at
+  BPF-byte level so the loaded word becomes `PTR_TO_ARENA`. Both are required;
+  neither alone passes. The packer's in-place immutable-root path
+  (`target_upstream_jit_request.py:8363-8368`) fills `PSEUDO_MAP_VALUE`
+  immediates only and cannot insert the cast pair, so the byte lowering and the
+  runtime relocation must land together before a KVM gate is meaningful.
+
 ## Published-roots freepointer bound (2026-09-09)
 
 The arena re-encode of slot-1 runtime loads was a dead end and is reverted: the

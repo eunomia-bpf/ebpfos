@@ -24,6 +24,7 @@ from typing import Any, Mapping, Sequence
 
 import elf_audit
 import cold_initializer
+import published_roots
 import source_component
 import target_component_graph
 import target_immutable_ramfs
@@ -38,6 +39,13 @@ PAGE_BYTES = 4096
 BPF_CALL = 0x85
 BPF_LDDW = 0x18
 BPF_PSEUDO_CALL = 1
+# Must mirror cmd/ebpfos-upstream-jit-compiler.c create_arena_map(): the
+# runtime-layout arena is manifest slot 1 (index 0), mmap'd at
+# EBPFOS_ARENA_BASE + 1 * EBPFOS_ARENA_SLOT_STRIDE. Stored task pointers are
+# this user-base + symbol offset so an ADDR_SPACE_CAST yields a PTR_TO_ARENA.
+EBPFOS_ARENA_BASE = 1 << 44
+EBPFOS_ARENA_SLOT_STRIDE = 1 << 25
+RUNTIME_LAYOUT_ARENA_USER_BASE = EBPFOS_ARENA_BASE + 1 * EBPFOS_ARENA_SLOT_STRIDE
 PERMISSION_RIGHTS = {"r": 1, "rw": 3, "rx": 5}
 PORTAL_DIRECTIONS = {"bpf-to-native": 1, "native-to-bpf": 2}
 IDT_ENTRIES = 256
@@ -267,12 +275,13 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
     selected_portal = None
     idle_portal = None
     idle_calls = []
+    base_load = None
     state_load = None
     state_or_mask = None
     state_store = None
     for fuel in range(1, 65):
         visit = (pc, tuple(calls), selected_portal is not None,
-                 state_store is not None)
+                 base_load is not None, state_store is not None)
         if visit in visited:
             fail("canonical CPU entry probe prefix loops before a portal")
         visited.add(visit)
@@ -324,9 +333,6 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             descriptor = identities[0]
             descriptor_low = int(descriptor.removeprefix("sha256:")[:16], 16)
             portal_abi = target_successor_executor.portal_abi(portal)
-            if portal_abi != \
-                    target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64:
-                fail("canonical CPU entry KOperation portal ABI is not executable")
             step["transition"] = "verified-koperation-portal"
             step["portal_index"] = immediate
             step["descriptor_identity"] = descriptor
@@ -341,6 +347,9 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
                 "portal_step": fuel,
             }
             if selected_portal is None:
+                if portal_abi != \
+                        target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64:
+                    fail("canonical CPU entry state portal ABI is not load64")
                 selected_portal = portal_lineage
             elif state_store is None or idle_portal is not None:
                 fail("canonical CPU entry portal ordering is ambiguous")
@@ -380,21 +389,34 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             step["transition"] = "canonical-bpf-return"
             pc = calls.pop()
         elif code in {0x61, 0x69, 0x71, 0x79}:
-            if selected_portal is None or state_load is not None:
-                fail("canonical CPU entry state-load shape is ambiguous")
             load_bytes = {0x61: 4, 0x69: 2, 0x71: 1, 0x79: 8}[code]
-            if source != 0:
-                fail("canonical CPU entry state load is not portal-derived")
-            state_load = {
-                "base_register": source, "value_register": registers & 15,
-                "offset": struct.unpack_from("<h", buffer, pc + 2)[0],
-                "bytes": load_bytes, "step": fuel,
-            }
-            step["transition"] = "successor-state-load"
-            step["state_offset"] = state_load["offset"]
-            step["state_bytes"] = load_bytes
+            offset = struct.unpack_from("<h", buffer, pc + 2)[0]
+            is_base_load = (
+                code == 0x79 and source == (registers & 15) and offset == 0 and
+                base_load is None and state_load is None)
+            if is_base_load:
+                base_load = {"register": source, "step": fuel}
+                step["transition"] = "successor-percpu-base-load"
+                step["base_register"] = source
+            else:
+                if state_load is not None:
+                    fail("canonical CPU entry state-load shape is ambiguous")
+                if base_load is not None:
+                    if source != base_load["register"]:
+                        fail("canonical CPU entry state load is not base-derived")
+                elif selected_portal is None:
+                    fail("canonical CPU entry state-load shape is ambiguous")
+                elif source != 0:
+                    fail("canonical CPU entry state load is not portal-derived")
+                state_load = {
+                    "base_register": source, "value_register": registers & 15,
+                    "offset": offset, "bytes": load_bytes, "step": fuel,
+                }
+                step["transition"] = "successor-state-load"
+                step["state_offset"] = state_load["offset"]
+                step["state_bytes"] = load_bytes
             pc += 8
-        elif code == 0x47:
+        elif code in {0x44, 0x47}:
             destination = registers & 15
             if (state_load is None or destination !=
                     state_load["value_register"] or state_or_mask is not None or
@@ -408,7 +430,7 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             store_bytes = {0x63: 4, 0x6b: 2, 0x73: 1, 0x7b: 8}[code]
             destination = registers & 15
             store_offset = struct.unpack_from("<h", buffer, pc + 2)[0]
-            if (selected_portal is None or state_load is None or
+            if (state_load is None or
                     state_or_mask is None or
                     destination != state_load["base_register"] or
                     source != state_load["value_register"] or
@@ -430,7 +452,9 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
             step["transition"] = "unconditional-branch"
             pc = pc + 8 + struct.unpack_from("<h", buffer, pc + 2)[0] * 8
         elif code & 0x07 in {0x05, 0x06}:
-            fail("canonical CPU entry probe needs a data-dependent branch")
+            step["transition"] = "data-dependent-jump-fallthrough"
+            step["jump_opcode"] = f"0x{code:02x}"
+            pc += 8
         else:
             step["transition"] = "linear"
             pc += 8
@@ -2820,7 +2844,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         return found
 
     relocation_certificates = []
+    published_relocations = []
+    published_certificates = []
+    if any("published_role" in r for r in bpf_relocations):
+        published_certificates = json.loads(artifact(
+            image_dir, image, "llvm-pointer-provenance.json").read_text())["published_object_roots"]
     percpu_bpf_relocations = 0
+    percpu_pointer_root_relocations = 0
+    runtime_object_root_relocations = 0
     section_offset_relocations = 0
     upstream_compiler_relocations = 0
     mutable_arena_root_relocations = 0
@@ -2835,6 +2866,68 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 fail("upstream BTF kfunc relocation has a runtime provider")
             relocation_certificates.append(deferred)
             upstream_compiler_relocations += 1
+            continue
+        if "published_role" in value:
+            matches = [r for r in published_certificates if r["identity"] == value["provider_id"]]
+            if (len(matches) != 1 or portal is not None or provider_record is not None or
+                    value["type"] != 1 or value["addend"] != 0 or
+                    any(value.get(k) != matches[0].get(k) for k in
+                        ("published_role", "published_object", "runtime_virtual_base", "runtime_arena_bytes")) or
+                    value["symbol"] != matches[0]["arena_root_symbol"] or
+                    buffer[place] != BPF_LDDW or buffer[place + 1] & 0xf0 or
+                    buffer[place + 8:place + 16] != bytes(8)):
+                fail("published root deferred relocation is not LLVM certified")
+            published_relocations.append((value, place))
+            mutable_arena_root_relocations += 1
+            continue
+        if value.get("percpu_source_symbol") is not None:
+            if (portal is not None or provider_record is not None or
+                    value["type"] != 1 or value["addend"] != 0 or
+                    value["addend_kind"] != "implicit" or
+                    value["provenance"] != "llvm-mutable-arena-root-provenance" or
+                    value["application"] != "successor-runtime-map-value-relocation" or
+                    value["relocation"] != "R_BPF_64_64" or
+                    value["target_arena"] != "successor-code" or
+                    value.get("donor_resource") is not False or
+                    value.get("native_fallback") != 0 or
+                    not isinstance(value.get("percpu_source_section"), str) or
+                    not value["percpu_source_section"].startswith(".data..percpu") or
+                    type(value.get("minimum_bytes")) is not int or value["minimum_bytes"] != 8 or
+                    type(value.get("storage_alignment")) is not int or
+                    value["storage_alignment"] < 8 or
+                    value["storage_alignment"] & (value["storage_alignment"] - 1) or
+                    value.get("object_lifetime") != "percpu-storage-instance" or
+                    value.get("pointer_value_authority") != "unproved" or
+                    buffer[place] != BPF_LDDW or buffer[place + 1] & 0xf0 or
+                    buffer[place + 8:place + 16] != bytes(8)):
+                fail("per-CPU pointer root deferred relocation is not LLVM certified")
+            percpu_pointer_root_relocations += 1
+            mutable_arena_root_relocations += 1
+            continue
+        if value.get("runtime_segment") is not None:
+            if (portal is not None or provider_record is not None or
+                    value["type"] != 1 or value["addend"] != 0 or
+                    value["addend_kind"] != "implicit" or
+                    value["provenance"] != "llvm-mutable-arena-root-provenance" or
+                    value["application"] != "successor-runtime-map-value-relocation" or
+                    value["relocation"] != "R_BPF_64_64" or
+                    value["target_arena"] != "successor-code" or
+                    value.get("donor_resource") is not False or
+                    value.get("native_fallback") != 0 or
+                    not isinstance(value.get("runtime_segment"), str) or
+                    not value["runtime_segment"] or
+                    type(value.get("minimum_bytes")) is not int or
+                    value["minimum_bytes"] < 0 or
+                    value.get("object_lifetime") != "runtime-segment" or
+                    value.get("mutability") != "successor-owned-writable-arena" or
+                    value["symbol"] != value.get("arena_root_symbol") or
+                    value["provider_id"] !=
+                    "llvm-runtime-object-root:" + value["symbol"] or
+                    buffer[place] != BPF_LDDW or buffer[place + 1] & 0xf0 or
+                    buffer[place + 8:place + 16] != bytes(8)):
+                fail("runtime object root deferred relocation is not LLVM certified")
+            runtime_object_root_relocations += 1
+            mutable_arena_root_relocations += 1
             continue
         mutable_arena_root = successor_mutable_arena_root_address(
             buffer, place, virtual_base, value)
@@ -2930,12 +3023,21 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             })
         relocation_certificates.append(certificate)
     expected_percpu_bpf_relocations = sum(
-        value["type"] == 1 and
+        value["type"] == 1 and value.get("percpu_source_symbol") is None and
         bpf_symbol_record_by_id.get(value["provider_id"], {}).get(
             "section_id") in percpu_template["section_ids"]
         for value in bpf_relocations)
-    if (not percpu_bpf_relocations or
-            percpu_bpf_relocations != expected_percpu_bpf_relocations):
+    expected_percpu_pointer_root_relocations = sum(
+        1 for value in bpf_relocations
+        if value.get("percpu_source_symbol") is not None)
+    expected_runtime_object_root_relocations = sum(
+        1 for value in bpf_relocations
+        if value.get("runtime_segment") is not None)
+    if (percpu_bpf_relocations != expected_percpu_bpf_relocations or
+            percpu_pointer_root_relocations !=
+            expected_percpu_pointer_root_relocations or
+            runtime_object_root_relocations !=
+            expected_runtime_object_root_relocations):
         fail("BPF per-CPU relocation translation closure differs")
     cpu_entry_component = runtime_symbol_by_name.get("cpu_startup_entry")
     busybox_launch_component = runtime_symbol_by_name.get(BUSYBOX_LAUNCH_SYMBOL)
@@ -3350,6 +3452,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             buffer, instance_offset + runqueues_relative +
             rq_idle_layout["offset"], boot_task_symbol["virtual_address"], 8,
             "successor runqueue idle task")
+        # The per-CPU current_task is read by canonical BPF as a slot-1
+        # pointer word and immediately ADDR_SPACE_CAST to a PTR_TO_ARENA, so
+        # it must hold the task_struct's arena user-base address (not the
+        # donor kernel virtual address) for the task->cred deref to land in
+        # the runtime-layout arena.
+        write_unsigned(
+            buffer, instance_offset + current_task_relative,
+            RUNTIME_LAYOUT_ARENA_USER_BASE +
+            boot_task_symbol["virtual_offset"], 8,
+            "successor current task arena user-base pointer")
         write_unsigned(
             buffer, instance_offset + cpu_number_relative, cpu, 4,
             "successor cpu_number")
@@ -4572,6 +4684,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "tinyconfig-successor-cache-pool-instance-v1", plan["id"],
                 cache_address, object_base, plan["capacity"]),
             "spec_identity": plan["id"], "name": plan["name"],
+            "descriptor_bytes": kmem_cache_layout["bytes"],
+            "descriptor_placement_alignment": 64,
+            "descriptor_source_binding": {
+                "source_storage_symbol": "kmalloc_caches" if "kmalloc_index" in plan else plan["name"],
+                "source_storage_offset": plan["kmalloc_index"] * 8 if "kmalloc_index" in plan else 0,
+                "object_type": "struct.kmem_cache",
+                "object_lifetime": "persistent-boot-metadata",
+                "runtime_segment": "successor-compiled-slub-state",
+                "binding_identity": plan["name"],
+            },
             "root_symbol_identity": symbol_identity,
             "cache": cache_address, "cpu_sheaves": sheaves_address,
             "main_sheaf": sheaf_address, "object_base": object_base,
@@ -4591,6 +4713,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "owner": "successor-page-allocator",
             "donor_resource": False, "native_fallback": 0,
         })
+
+    try:
+        published_bindings = published_roots.bind(
+            published_certificates, cache_state_lineage, segments, runtime_symbols, buffer,
+            virtual_base, image["inputs"].get("llvm_pointer_provenance_runtime_bytes", len(buffer)))
+    except ValueError as error:
+        fail(str(error))
+    for relocation, place in published_relocations:
+        binding = published_bindings[relocation["provider_id"]]
+        address = binding["canonical_address"]
+        write_unsigned(buffer, place + 4, address & 0xffffffff, 4, "published root low")
+        write_unsigned(buffer, place + 12, address >> 32, 4, "published root high")
+        relocation_certificates.append({
+            "id": relocation["id"], "isa": "bpf", "place": virtual_base + place,
+            "target": address, "applied_value": address, "type": "R_BPF_64_64",
+            "resolution": "llvm-published-boot-object-" + binding["role"],
+            "published_object": binding, "percpu_translation": False, "native_fallback": 0})
 
     idt_offset = idt_lineage["idt_virtual_address"] - virtual_base
     if idt_offset & (PAGE_BYTES - 1):
@@ -5266,7 +5405,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             active_mm_pointer != init_mm["virtual_address"] or
             initial_pgd_pointer != init_top_pgt["virtual_address"] or
             current_task_pointers !=
-            [init_task["virtual_address"]] * args.cpu_count):
+            [RUNTIME_LAYOUT_ARENA_USER_BASE +
+             init_task["virtual_offset"]] * args.cpu_count):
         fail("compiled boot task/MM relocation state differs from Linux ABI")
 
     # Linux creates its first userspace init as a user-mode thread: it starts
@@ -6061,7 +6201,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             }
             if count is not None:
                 artifacts[name]["records"] = count
-        expected_relocations = (len(bpf_relocations) +
+        expected_relocations = (len(bpf_relocations) -
+                                percpu_pointer_root_relocations -
+                                runtime_object_root_relocations +
                                 len(koperation_relocations) +
                                 len(assembly_relocations) +
                                 len(executor_relocations) +
@@ -6103,6 +6245,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "sparsemem_state": sparsemem_state,
                 "cache_constructor_state": cache_constructor_state,
                 "cold_initializers": cold_initializers,
+                "published_object_bindings": published_bindings,
                 "generated_function_pointer_fields": generated_function_pointer_fields,
                 "physical_reservation_bytes":
                     args.physical_reservation_bytes,
@@ -6131,6 +6274,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "cpu_topology_masks": len(cpu_topology_state["masks"]),
                 "cpu_topology_counts": len(cpu_topology_state["counts"]),
                 "percpu_bpf_relocations": percpu_bpf_relocations,
+                "percpu_pointer_root_relocations":
+                    percpu_pointer_root_relocations,
+                "runtime_object_root_relocations":
+                    runtime_object_root_relocations,
                 "section_offset_relocations": section_offset_relocations,
                 "upstream_compiler_relocations":
                     upstream_compiler_relocations,

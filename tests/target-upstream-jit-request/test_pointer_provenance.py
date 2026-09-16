@@ -630,10 +630,10 @@ define i64 @entry(i64 %x) section ".entry" {
       pack(bytes(code))
 
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
-    self.assertEqual(request.FORMAT_VERSION, 4)
-    self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 32)
+    self.assertEqual(request.FORMAT_VERSION, 5)
+    self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 512)
     self.assertEqual(request.MAX_TERMINAL_KOP_PAIRS, 32)
-    self.assertEqual(request.HEADER.size, 384)
+    self.assertEqual(request.HEADER.size, 2304)
     self.assertEqual(request.VERIFIER_POINTER_RESULT_CALL_FRAMES, 1)
     self.assertEqual(request.VERIFIER_BOUNDED_SCALAR_CALL_FRAMES, 1)
     self.assertEqual(request.MAX_COMPONENT_CALL_DEPTH, 6)
@@ -641,20 +641,20 @@ define i64 @entry(i64 %x) section ".entry" {
     packed = request.HEADER.pack(
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size, 9, 1,
         request.HEADER.size, *([4096] + [0] * 7),
-        1, 17, 19, 0, *([3] + [0] * 31),
+        1, 17, 19, 0, *([3] + [0] * 511),
         1, terminal_btf_id, terminal_btf_id, *([7] + [0] * 31))
     fields = request.HEADER.unpack(packed)
-    self.assertEqual(fields[50:53],
+    self.assertEqual(fields[530:533],
                      (1, terminal_btf_id, terminal_btf_id))
-    self.assertEqual(fields[53], 7)
+    self.assertEqual(fields[533], 7)
     zero_terminal = request.HEADER.pack(
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size, 2, 1,
         request.HEADER.size, *([4096] + [0] * 7),
-        1, 17, 19, 0, *([0] * 32),
+        1, 17, 19, 0, *([0] * 512),
         0, 0, 0, *([0] * 32))
     zero_fields = request.HEADER.unpack(zero_terminal)
-    self.assertEqual(zero_fields[50:53], (0, 0, 0))
-    self.assertEqual(zero_fields[53:], (0,) * 32)
+    self.assertEqual(zero_fields[530:533], (0, 0, 0))
+    self.assertEqual(zero_fields[533:], (0,) * 32)
 
   def test_c_compiler_hashes_original_request_before_relocations(self) -> None:
     kernel = next((candidate for candidate in (
@@ -684,7 +684,7 @@ define i64 @entry(i64 %x) section ".entry" {
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
         len(program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
-        1, 17, 19, 0, *([3] + [0] * 31),
+        1, 17, 19, 0, *([3] + [0] * 511),
         1, terminal_btf_id, terminal_btf_id, *([1] + [0] * 31))
     original_request = header + bytes(program)
     zero_terminal_program = b"".join((
@@ -699,14 +699,14 @@ define i64 @entry(i64 %x) section ".entry" {
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
         len(zero_terminal_program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
-        1, 17, 19, 0, *([0] * 32),
+        1, 17, 19, 0, *([0] * 512),
         0, 0, 0, *([0] * 32))
     zero_terminal_request = zero_terminal_header + zero_terminal_program
     unlisted_terminal_header = request.HEADER.pack(
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
         len(program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
-        1, 17, 19, 0, *([3] + [0] * 31),
+        1, 17, 19, 0, *([3] + [0] * 511),
         0, 0, 0, *([0] * 32))
     unlisted_terminal_request = unlisted_terminal_header + bytes(program)
     unlisted_call_program = bytearray(program)
@@ -718,7 +718,7 @@ define i64 @entry(i64 %x) section ".entry" {
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
         len(zero_terminal_program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
-        1, 17, 19, 0, *([0] * 32),
+        1, 17, 19, 0, *([0] * 512),
         0, terminal_btf_id, terminal_btf_id, *([0] * 32))
     malformed_zero_identity_request = (
         malformed_zero_identity_header + zero_terminal_program)
@@ -727,9 +727,12 @@ define i64 @entry(i64 %x) section ".entry" {
 #include <errno.h>
 #include <linux/bpf.h>
 #include <stdarg.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include <sys/mman.h>
 #include <sys/syscall.h>
+#include <sys/types.h>
 
 static int saw_relocations;
 
@@ -737,6 +740,19 @@ static long reject_mock_call(void)
 {
 	errno = EINVAL;
 	return -1;
+}
+
+void *
+__real_mmap(void *address, size_t length, int prot, int flags,
+	    int fd, off_t offset);
+
+void *
+__wrap_mmap(void *address, size_t length, int prot, int flags,
+	     int fd, off_t offset)
+{
+	if (flags & MAP_FIXED)
+		return address;
+	return __real_mmap(address, length, prot, flags, fd, offset);
 }
 
 long __wrap_syscall(long number, ...)
@@ -766,6 +782,14 @@ long __wrap_syscall(long number, ...)
 
 	switch (command) {
 	case BPF_MAP_CREATE:
+		if (attr->map_type == BPF_MAP_TYPE_ARENA) {
+			if (attr->max_entries != 1 ||
+			    attr->map_flags != BPF_F_MMAPABLE ||
+			    attr->map_extra !=
+				((uint64_t)1 << 44) + ((uint64_t)1 << 25))
+				return reject_mock_call();
+			return 401;
+		}
 		if (attr->map_type != BPF_MAP_TYPE_ARRAY ||
 		    attr->key_size != sizeof(uint32_t) ||
 		    attr->value_size != 8 || attr->max_entries != 1)
@@ -859,7 +883,7 @@ long __wrap_syscall(long number, ...)
            source_identity + "\""),
           str(ROOT / "cmd/ebpfos-upstream-jit-compiler.c"),
           str(ROOT / "cmd/ebpfos-sha256.c"), str(mock),
-          "-Wl,--wrap=syscall", "-o", str(compiler),
+          "-Wl,--wrap=syscall", "-Wl,--wrap=mmap", "-o", str(compiler),
       ], text=True, capture_output=True)
       self.assertEqual(build.returncode, 0, build.stderr)
       execution = subprocess.run(

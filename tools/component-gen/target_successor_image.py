@@ -24,6 +24,7 @@ from typing import Any, Mapping, Sequence
 import percpu_pointer_roots
 import atomic_source_lowering
 import elf_audit
+import published_roots
 import source_component
 import target_component_graph
 import target_component_providers
@@ -1695,6 +1696,8 @@ def load_relocations(parsed: Mapping[str, Any],
                         "runtime_segment", "minimum_bytes", "object_lifetime",
                         "arena_root_symbol", "mutability")}
                        if "runtime_segment" in root else {}),
+                    **({key: root[key] for key in ("published_role", "published_object")}
+                       if "published_role" in root else {}),
                     **({key: root[key] for key in percpu_pointer_roots.FIELDS}
                        if "percpu_source_symbol" in root else {}),
                     "application": "successor-runtime-map-value-relocation",
@@ -2461,6 +2464,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             except ValueError as error:
                 fail(str(error))
         linked_ir.write_text(lowered_ir, encoding="utf-8")
+        published = []
+        if getattr(args, "llvm_published_root_runtime", None):
+            if provenance_pass is None:
+                fail("published boot roots require the LLVM provenance sidecar")
+            try:
+                published = published_roots.transform(
+                    linked_ir, pathlib.Path(args.llvm_published_root_runtime).resolve(), stage,
+                    int(args.llvm_pointer_provenance_runtime_base, 0),
+                    args.llvm_pointer_provenance_runtime_bytes, provenance_vmlinux, bpftool)
+            except (ValueError, subprocess.CalledProcessError) as error:
+                fail("published root transform failed: " + str(error) + " " + str(getattr(error, "stderr", "")))
         provenance_sidecar = None
         provenance_kfuncs = {}
         provenance_roots = {}
@@ -2648,7 +2662,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "typed_gep_use_count", "use_effect",
                 "verifier_object_span",
             }
-            if ((set(provenance_payload) - {"runtime_object_roots", "percpu_pointer_roots"}) != {
+            if ((set(provenance_payload) - {"runtime_object_roots", "percpu_pointer_roots", "published_object_roots"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
                     "bounded_scalar_address_offsets",
@@ -2661,6 +2675,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "pointer_links", "pointer_traversal_loops",
                     "read_consistency_retry_loops",
                     "scalar_pointer_offsets",
+                    "slab_offset_guards",
                     "read_only_pointer_returns", "records",
                     "stack_local_copies", "stack_local_fills",
                     "stack_local_initializers", "terminal_effect_calls",
@@ -3541,6 +3556,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 if symbol in provenance_roots:
                     fail("LLVM runtime object root identity is duplicated")
                 provenance_roots[symbol] = record
+        if published:
+            provenance_payload["published_object_roots"] = published
+            provenance_sidecar.write_bytes(source_component.canonical(provenance_payload))
+            for record in published:
+                if record["arena_root_symbol"] in provenance_roots:
+                    fail("published boot root identity is duplicated")
+                provenance_roots[record["arena_root_symbol"]] = record
+            for record in published_roots.cast_records(published):
+                provenance_kfuncs[record["relocation_symbol"]] = [record]
         inlined_ir = linked_ir.with_suffix(".inlined.ll")
         run(
             [str(opt), "--passes=always-inline,verify", "-S", str(linked_ir),
@@ -3971,6 +3995,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--ld-x86", default="/usr/bin/ld")
     parser.add_argument("--bpftool", default=str(REPOSITORY_BPFTOOL))
     parser.add_argument("--llvm-pointer-provenance-pass")
+    parser.add_argument("--llvm-published-root-runtime")
     parser.add_argument("--llvm-pointer-provenance-vmlinux")
     parser.add_argument("--llvm-pointer-provenance-runtime-base")
     parser.add_argument("--llvm-pointer-provenance-runtime-bytes", type=int)

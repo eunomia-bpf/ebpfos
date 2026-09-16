@@ -1,0 +1,211 @@
+import struct
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/component-gen'))
+import target_upstream_jit_request as req
+
+# BPF regs byte is (src_reg << 4) | dst_reg.
+
+
+def insn(code, regs, off, imm):
+    return struct.pack('<BBhi', code, regs, off, imm)
+
+
+def regs_byte(src, dst):
+    return (src << 4) | dst
+
+
+def mpv_low(dst, slot=1):
+    """Low half of an LDDW PSEUDO_MAP_VALUE pair for the given map slot."""
+    return insn(0x18, regs_byte(req.BPF_PSEUDO_MAP_VALUE, dst), 0, slot)
+
+
+def mpv_pair(dst, slot=1):
+    return mpv_low(dst, slot) + insn(0, 0, 0, 0)
+
+
+def ldx_dword(dst, src, off):
+    """LDX_DW dst = *(u64*)(src+off)."""
+    return insn(0x79, regs_byte(src, dst), off, 0)
+
+
+def deref_program():
+    """Slot-1 map value, load the pointer word (r2), then deref it through
+    ->cred.  The deref base r2 is a WORD, so a cast must be inserted before
+    the deref (instruction 3)."""
+    return bytearray(
+        mpv_pair(1)
+        + ldx_dword(2, 1, 0)
+        + ldx_dword(1, 2, 1360)
+        + insn(0x95, 0, 0, 0))
+
+
+class ArenaPointerLoadCastScanTest(unittest.TestCase):
+    def test_word_dereference_is_found(self):
+        self.assertEqual(req.arena_pointer_load_casts(deref_program()),
+                         [(3, 2)])
+
+    def test_exit_only_program_has_no_casts(self):
+        prog = bytearray(insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
+    def test_plain_scalar_base_needs_no_cast(self):
+        # r2 is an immediate scalar, not an arena word: no cast.
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_MOV64_IMM, 2, 0, 0)
+            + ldx_dword(1, 2, 8)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
+    def test_slot2_map_value_word_dereference_is_found(self):
+        # The strcmp exec path passes a word loaded through the slot-2
+        # immutable-resource view as a pointer argument; dereferencing it must
+        # be cast exactly like the slot-1 word (v7 verifier:
+        # "R2 invalid mem access 'scalar'" at the callee deref).
+        prog = bytearray(
+            mpv_pair(1, slot=2)
+            + ldx_dword(2, 1, 0)
+            + ldx_dword(1, 2, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(3, 2)])
+
+    def test_other_map_value_slots_need_no_cast(self):
+        # Slot 3 (pcpu allocation info) and slot 4 (dynamic percpu arena)
+        # carry metadata the canonical program only compares, never derives a
+        # memory base from: no cast.
+        for slot in (3, 4):
+            prog = bytearray(
+                mpv_pair(1, slot=slot)
+                + ldx_dword(2, 1, 0)
+                + ldx_dword(1, 2, 0)
+                + insn(0x95, 0, 0, 0))
+            self.assertEqual(req.arena_pointer_load_casts(prog), [],
+                             f"slot {slot} must not be treated as a pointer word")
+
+
+class ArenaPointerLoweringTest(unittest.TestCase):
+    def test_binder_and_cast_are_inserted(self):
+        prog = deref_program()
+        cast_count, old_to_new = req.apply_arena_pointer_lowering(prog, 5)
+        self.assertEqual(cast_count, 1)
+        # 5 original instructions + 2-instruction binder + 1 cast.
+        self.assertEqual(len(prog) // 8, 8)
+        self.assertEqual(old_to_new, [2, 3, 4, 6, 7])
+        # 0:1 are the LDDW PSEUDO_MAP_FD(5) binder (high half is zero).
+        self.assertEqual(struct.unpack_from('<BBhi', prog, 0),
+                         (0x18, regs_byte(req.BPF_PSEUDO_MAP_FD, 0), 0, 5))
+        self.assertEqual(struct.unpack_from('<BBhi', prog, 8), (0, 0, 0, 0))
+        # 5: the ADDR_SPACE_CAST of r2, right before the deref.
+        self.assertEqual(struct.unpack_from('<BBhi', prog, 40),
+                         (0xbf, regs_byte(2, 2), 1, 1))
+        # 6: the unchanged deref.
+        self.assertEqual(struct.unpack_from('<BBhi', prog, 48),
+                         (0x79, regs_byte(2, 1), 1360, 0))
+
+    def test_relative_jump_targeting_cast_lands_on_the_cast(self):
+        # A backward JA loops over the cast site: old indices
+        # 0: MPV low, 1: MPV high, 2: LDX r2, 3: LDX deref (cast target),
+        # 4: JA -> old2 (off = -3), 5: EXIT.
+        prog = bytearray(
+            mpv_low(1)
+            + insn(0, 0, 0, 0)
+            + ldx_dword(2, 1, 0)
+            + ldx_dword(1, 2, 1360)
+            + insn(req.BPF_JA, 0, -3, 0)
+            + insn(0x95, 0, 0, 0))
+        _, old_to_new = req.apply_arena_pointer_lowering(prog, 2)
+        self.assertEqual(old_to_new, [2, 3, 4, 6, 7, 8])
+        # The JA (new index 7) must still land on the LDX r2 instruction
+        # (new index 4), not on the cast.
+        code, regs, off, _ = struct.unpack_from('<BBhi', prog, 7 * 8)
+        self.assertEqual((code, regs), (req.BPF_JA, 0))
+        self.assertEqual(off, 4 - 7 - 1)
+
+    def test_pseudo_call_targeting_after_cast_is_advanced(self):
+        # A pseudo call at the head targets old5 (EXIT), past the cast:
+        # old indices 0: PSEUDO_CALL old5, 1: MPV low, 2: MPV high,
+        # 3: LDX r2, 4: LDX deref (cast target), 5: EXIT.
+        prog = bytearray(
+            insn(req.BPF_CALL, regs_byte(req.BPF_PSEUDO_CALL, 0), 0, 4)
+            + mpv_low(1)
+            + insn(0, 0, 0, 0)
+            + ldx_dword(2, 1, 0)
+            + ldx_dword(1, 2, 1360)
+            + insn(0x95, 0, 0, 0))
+        _, old_to_new = req.apply_arena_pointer_lowering(prog, 2)
+        self.assertEqual(old_to_new, [2, 3, 4, 5, 7, 8])
+        code, regs, off, imm = struct.unpack_from('<BBhi', prog, 2 * 8)
+        self.assertEqual((code, regs),
+                         (req.BPF_CALL, regs_byte(req.BPF_PSEUDO_CALL, 0)))
+        # New index 2; target EXIT is new index 8: imm 4 -> 5.
+        self.assertEqual(imm, 8 - 2 - 1)
+
+    def test_empty_program_lowering_is_a_noop(self):
+        prog = bytearray(insn(0x95, 0, 0, 0))
+        cast_count, old_to_new = req.apply_arena_pointer_lowering(prog, 1)
+        self.assertEqual(cast_count, 0)
+        self.assertEqual(old_to_new, [])
+        self.assertEqual(len(prog) // 8, 1)
+
+    def test_out_of_range_jump_target_fails_closed(self):
+        # A reachable cast site plus a jump that targets past the end of the
+        # program: the displacement recompute must fail closed.
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + ldx_dword(1, 2, 1360)
+            + insn(req.BPF_JA, 0, 94, 0)
+            + insn(0x95, 0, 0, 0))
+        with self.assertRaises(req.RequestError):
+            req.apply_arena_pointer_lowering(prog, 2)
+
+
+class ArenaPointerIndexRemapTest(unittest.TestCase):
+    def test_packed_indices_advance_and_counts_do_not(self):
+        # old_to_new for the pseudo-call shape above.
+        metadata = {
+            "component": {
+                "instruction": 4,
+                "call_instructions": [0, 4],
+                "body_instruction": 1,
+                "verifier_placeholder_offset": 128,
+                "count": 3,
+            },
+            "records": [
+                {"entry_instruction": 0, "body_instruction": 3},
+            ],
+        }
+        old_to_new = [2, 3, 4, 5, 7, 8]
+        changed = req.remap_arena_pointer_indexes(metadata, old_to_new)
+        self.assertEqual(changed, 6)
+        self.assertEqual(metadata["component"]["instruction"], 7)
+        self.assertEqual(metadata["component"]["call_instructions"], [2, 7])
+        self.assertEqual(metadata["component"]["body_instruction"], 3)
+        # Offsets and counts keep their meaning.
+        self.assertEqual(
+            metadata["component"]["verifier_placeholder_offset"], 128)
+        self.assertEqual(metadata["component"]["count"], 3)
+        self.assertEqual(
+            metadata["records"][0]["entry_instruction"], 2)
+        self.assertEqual(
+            metadata["records"][0]["body_instruction"], 5)
+
+    def test_index_escaping_the_program_fails_closed(self):
+        metadata = {"component": {"instruction": 99}}
+        with self.assertRaises(req.RequestError):
+            req.remap_arena_pointer_indexes(
+                metadata, [2, 3, 4, 5, 7, 8])
+
+    def test_empty_mapping_is_a_noop(self):
+        metadata = {"component": {"instruction": 0}}
+        self.assertEqual(
+            req.remap_arena_pointer_indexes(metadata, []), 0)
+        self.assertEqual(metadata["component"]["instruction"], 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

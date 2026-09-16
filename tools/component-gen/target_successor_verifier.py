@@ -30,11 +30,21 @@ SUPPORTED_OPCODES = {
     0x5F, 0x61, 0x63, 0x65, 0x67, 0x69, 0x6B, 0x6D, 0x6F, 0x71,
     0x73, 0x77, 0x79, 0x7B, 0x7D, 0x7F, 0x85, 0x87, 0x8D, 0x95,
     0x97, 0x9F, 0xA7, 0xAF, 0xB7, 0xBF, 0xC7, 0xCF, 0xDC,
+    0x04, 0x0C, 0x14, 0x1C, 0x24, 0x2C, 0x34, 0x3C, 0x44, 0x4C,
+    0x54, 0x5C, 0x64, 0x6C, 0x74, 0x7C, 0x84, 0x8C, 0x94, 0x9C,
+    0xA4, 0xAC, 0xB4, 0xBC, 0xC4, 0xCC,
+    0x16, 0x1E, 0x26, 0x2E, 0x3E, 0x56, 0x5E, 0x66, 0x6E, 0x7E,
+    0xA5, 0xAD, 0xBD, 0xC5, 0xCD, 0xDD,
+    0xA6, 0xAE, 0xBE, 0xC6, 0xCE, 0xDE,
+    0xC3, 0xDB,
 }
 REGISTER_WRITES = {
     0x07, 0x0F, 0x18, 0x1F, 0x27, 0x2F, 0x37, 0x3F, 0x47, 0x4F,
     0x57, 0x5F, 0x61, 0x67, 0x69, 0x6F, 0x71, 0x77, 0x79, 0x7F,
     0x87, 0x97, 0x9F, 0xA7, 0xAF, 0xB7, 0xBF, 0xC7, 0xCF, 0xDC,
+    0x04, 0x0C, 0x14, 0x1C, 0x24, 0x2C, 0x34, 0x3C, 0x44, 0x4C,
+    0x54, 0x5C, 0x64, 0x6C, 0x74, 0x7C, 0x84, 0x8C, 0x94, 0x9C,
+    0xA4, 0xAC, 0xB4, 0xBC, 0xC4, 0xCC,
 }
 MEMORY_LOADS = {0x61: 4, 0x69: 2, 0x71: 1, 0x79: 8}
 MEMORY_STORES = {0x63: 4, 0x6B: 2, 0x73: 1, 0x7B: 8}
@@ -72,6 +82,8 @@ def verifier_source(stack_bytes: int, opcodes: set[int], max_call_depth: int,
     allowed = "\n".join(
         f"    case 0x{value:02x}:" for value in sorted(opcodes - {0x00}))
     authority_tag = int(RUNTIME_AUTHORITY_PROFILE.removeprefix("sha256:")[:16], 16)
+    register_writes_guard = " || ".join(
+        f"code == 0x{value:02x}" for value in sorted(REGISTER_WRITES))
     return f"""\
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -181,16 +193,7 @@ int __ebpfos_successor_verify_program(struct verifier_program *program)
                               {target_successor_portals.SUCCESSOR_PORTAL_SRC_REG}) &&
              !(code == 0x18 && source == {PERCPU_LDDW_SRC_REG})))
             return -21;
-        if ((code == 0x18 || code == 0x07 || code == 0x0f ||
-             code == 0x1f || code == 0x27 || code == 0x2f ||
-             code == 0x37 || code == 0x3f || code == 0x47 ||
-             code == 0x4f || code == 0x57 || code == 0x5f ||
-             code == 0x61 || code == 0x67 || code == 0x69 ||
-             code == 0x6f || code == 0x71 || code == 0x77 ||
-             code == 0x79 || code == 0x7f || code == 0x87 ||
-             code == 0x97 || code == 0x9f || code == 0xa7 ||
-             code == 0xaf || code == 0xb7 || code == 0xbf ||
-             code == 0xc7 || code == 0xcf || code == 0xdc) &&
+        if ({register_writes_guard} &&
             destination == 10)
             return -22;
         if (code == 0x18) {{
@@ -261,6 +264,8 @@ def structural_verify(parsed: Mapping[str, Any],
         continuation = False
         section_calls = section_jumps = section_ldimm = 0
         for index in range(instructions):
+            if not slot_covered(parsed, section["index"], index * 8):
+                continue
             code, registers, branch_offset, immediate = struct.unpack_from(
                 "<BBhi", raw, index * 8)
             opcode_counts[code] += 1
@@ -352,6 +357,8 @@ def fixed_profile_verify(
         section_memory = section_indirect = section_backward = section_writes = 0
         continuation = False
         for index in range(len(raw) // 8):
+            if not slot_covered(parsed, section["index"], index * 8):
+                continue
             code, registers, branch_offset, immediate = struct.unpack_from(
                 "<BBhi", raw, index * 8)
             destination, source = registers & 15, registers >> 4
@@ -412,7 +419,7 @@ def fixed_profile_verify(
                 if target <= index:
                     backward_branches += 1
                     section_backward += 1
-            if code in {0x37, 0x97} and immediate == 0:
+            if code in {0x34, 0x37} and immediate == 0:
                 fail("fixed-profile immediate divide has a zero divisor")
         if continuation:
             fail("fixed profile section ends inside LDDW")
@@ -455,7 +462,9 @@ def structural_profile_opcodes(parsed: Mapping[str, Any]) -> list[str]:
         if not section["size"] or not section["flags"] & whole_image.SHF_EXECINSTR:
             continue
         raw = parsed["data"][section["offset"]:section["offset"] + section["size"]]
-        values.update(raw[index] for index in range(0, len(raw), 8))
+        values.update(
+            raw[index] for index in range(0, len(raw), 8)
+            if slot_covered(parsed, section["index"], index))
     return [f"0x{value:02x}" for value in sorted(values)]
 
 
@@ -471,9 +480,29 @@ def parsed_load_image(image_dir: pathlib.Path,
         fail("successor load section identity differs")
     records = target_component_graph.load_records(
         sections_path, section_artifact["records"])
+    symbol_artifact = manifest.get("artifacts", {}).get(
+        "load-symbols.ndjson", {})
+    symbols_path = image_dir / "load-symbols.ndjson"
+    if (symbol_artifact.get("sha256") !=
+            source_component.sha256_file(symbols_path) or
+            not isinstance(symbol_artifact.get("records"), int)):
+        fail("successor load symbol identity differs")
+    symbols = target_component_graph.load_records(
+        symbols_path, symbol_artifact["records"])
+    function_spans: list[tuple[int, int]] = []
+    for value in symbols:
+        if (value.get("arena") == "successor-code" and
+                value.get("symbol_type") == 2 and
+                value.get("donor_resource") is False and
+                isinstance(value.get("arena_offset"), int) and
+                isinstance(value.get("bytes"), int) and
+                value["bytes"] > 0):
+            function_spans.append(
+                (value["arena_offset"], value["arena_offset"] + value["bytes"]))
     arenas: dict[str, bytes] = {}
     data = bytearray()
     sections = []
+    covered: dict[int, list[tuple[int, int]]] = {}
     for value in records:
         arena_name = value["arena"] + ".bin"
         arena_artifact = manifest.get("artifacts", {}).get(arena_name, {})
@@ -493,7 +522,23 @@ def parsed_load_image(image_dir: pathlib.Path,
             "type": value["section_type"], "flags": value["flags"],
             "offset": offset, "size": value["bytes"],
         })
-    return {"data": bytes(data), "sections": sections}
+        if (value["arena"] == "successor-code" and value["flags"] & 0x4 and
+                function_spans):
+            covered_array = bytearray(value["bytes"] // 8)
+            for fstart, fend in function_spans:
+                if fstart >= start and fend <= start + value["bytes"]:
+                    covered_array[(fstart - start) // 8:(fend - start) // 8] = \
+                        b"\x01" * ((fend - fstart) // 8)
+            covered[value["section_index"]] = covered_array
+    return {"data": bytes(data), "sections": sections, "covered": covered}
+
+
+def slot_covered(parsed: Mapping[str, Any], section_index: int,
+                 byte_offset: int) -> bool:
+    array = parsed.get("covered", {}).get(section_index)
+    if array is None:
+        return True
+    return array[byte_offset // 8] == 1
 
 
 def generate(args: argparse.Namespace) -> dict[str, Any]:

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import percpu_pointer_roots
+import published_roots
 import runtime_object_roots
 import percpu_read_lowering
 
@@ -25,17 +26,24 @@ import whole_image
 import target_successor_runtime
 
 
-FORMAT_VERSION = 4
+FORMAT_VERSION = 5
 MAGIC = b"EBPFJIT1"
+BPF_JMP = 0x05
+BPF_JMP32 = 0x06
 BPF_CALL = 0x85
 BPF_JA = 0x05
+BPF_JA32 = 0x06
+BPF_JMP32_JEQ = 0x16
 BPF_LDDW = 0x18
 BPF_EXIT = 0x95
 BPF_ADD64_IMM = 0x07
 BPF_ADD64_REG = 0x0f
 BPF_LDX_W = 0x61
 BPF_LDX_B = 0x71
+BPF_REG_0 = 0
+BPF_ADDR_SPACE_CAST = 1
 BPF_LDX_DW = 0x79
+BPF_LDX_H = 0x69
 BPF_LSH64_IMM = 0x67
 BPF_RSH64_IMM = 0x77
 BPF_MUL64_IMM = 0x27
@@ -44,10 +52,15 @@ BPF_OR64_IMM = 0x47
 BPF_OR64_REG = 0x4f
 BPF_XOR64_IMM = 0xa7
 BPF_MOV64_IMM = 0xb7
+BPF_MOV32_IMM = 0xb4
+BPF_MOV32_REG = 0xbc
 BPF_MOV64_REG = 0xbf
+BPF_REG_FP = 10
 BPF_AND64_IMM = 0x57
 BPF_ST_MEM_W = 0x62
 BPF_STX_W = 0x63
+BPF_STX_B = 0x73
+BPF_STX_H = 0x6b
 BPF_ST_MEM_DW = 0x7a
 BPF_STX_DW = 0x7b
 BPF_JEQ_IMM = 0x15
@@ -59,13 +72,14 @@ BPF_JLT_IMM = 0xa5
 BPF_JGE_REG = 0x3d
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_MAP_VALUE = 2
+BPF_PSEUDO_MAP_FD = 1
 BPF_PSEUDO_KOP_SIDECAR = 3
 BPF_PSEUDO_KOP_CALL = 4
 BPF_FUNC_KTIME_GET_NS = 5
 STT_FUNC = 2
-HEADER = struct.Struct("<8sIIIIQ8QIIII32I2IQ32I")
+HEADER = struct.Struct("<8sIIIIQ8QIIII512I2IQ32I")
 MAX_ARENAS = 8
-MAX_KFUNC_RELOCATIONS = 32
+MAX_KFUNC_RELOCATIONS = 512
 MAX_TERMINAL_KOP_PAIRS = 32
 MAX_QUIESCENT_RETRY_CHUNKS = 32
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
@@ -251,6 +265,464 @@ def append_verifier_void_return_stub(program: bytearray) -> int:
     program.extend(struct.pack("<BBhi", BPF_MOV64_IMM, 0, 0, 0))
     program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
     return place
+
+def arena_pointer_load_casts(
+        program: bytearray) -> list[tuple[int, int]]:
+    """Find where slot-1/slot-2 arena pointer words must be cast before use.
+
+    A slot-1 or slot-2 ``PSEUDO_MAP_VALUE`` load dereferences the successor
+    runtime layout or its immutable-resource view through a
+    ``BPF_MAP_TYPE_ARRAY`` map value (a legal ``PTR_TO_MAP_VALUE``). Every
+    64-bit word loaded *through* such a layout, and every word loaded through
+    an already-cast arena pointer, is a scalar user-space arena address (the
+    runtime stores pointers as ``RUNTIME_LAYOUT_ARENA_USER_BASE + object
+    offset``). Using such a word as a memory base is rejected with "invalid
+    mem access 'scalar'" unless it is first turned into a ``PTR_TO_ARENA`` by
+    ``BPF_ADDR_SPACE_CAST`` (verifier.c:15916-15923). This is recursive: the
+    current-task word yields the task pointer, whose ``->cred`` field is
+    itself such a word.
+
+    Both pointer-word arenas are classified ``MPV``: the slot-1 runtime layout
+    and the slot-2 immutable-resource view, whose words are the runtime mirror
+    of the same arena user addresses (the packer's
+    ``upstream-bounded-immutable-resource-relocation`` bindings set
+    ``runtime_arena`` slot 1 for the slot-2 view). Slot 2 holds the word that
+    reaches ``strcmp``'s second argument on the exec path, so a slot-2 load
+    dereferenced without a cast is rejected; classifying it ``MPV`` records
+    that cast. The other map-value slots (slot 3 pcpu allocation info, slot 4
+    dynamic percpu arena) carry pcpu metadata that the canonical program only
+    compares, never dereferences, and have no such binding.
+
+    The scan is a forward dataflow pass that classifies registers as
+    ``MAP_VALUE`` (a slot-1/slot-2 map value), ``ARENA`` (already cast) or
+    ``WORD`` (an arena address held as a scalar, needing a cast before use as
+    a base). A cast is inserted immediately BEFORE each such use and the
+    register becomes ``ARENA`` from there on, so arithmetic, null comparisons
+    and stores of the word itself stay scalar while the dereference is legal.
+    Word registers spilled to and reloaded from the BPF stack keep their
+    class. ``BPF_CALL`` clobbers r1-r5 and sets r0 from the callee's own R0 at
+    its exit (verifier.c ``prepare_func_exit``); the R0 class of every
+    in-program callee is therefore estimated to a fixpoint before the main
+    pass, so a callee that returns a slot-1 map value keeps its register
+    addressable at the call site. Returns ascending ``(instruction, register)``
+    pairs: one ``ADDR_SPACE_CAST`` of that register must be inserted before
+    that instruction.
+    """
+    total = len(program) // 8
+    instructions = [struct.unpack_from("<BBhi", program, index * 8)
+                    for index in range(total)]
+    #   MPV   - a slot-1/slot-2 PSEUDO_MAP_VALUE base (the runtime layout
+    #           image or its immutable-resource view, a legal
+    #           PTR_TO_MAP_VALUE); 64-bit loads through it reach words
+    #   ARENA - a base produced by ADDR_SPACE_CAST (PTR_TO_ARENA); 64-bit loads
+    #           through it reach further words
+    #   WORD  - an arena address held as a scalar. It must be cast to
+    #           PTR_TO_ARENA before it is used as a memory base, otherwise the
+    #           dereference is rejected with "invalid mem access 'scalar'".
+    #
+    # A WORD is cast lazily, immediately before the instruction that
+    # dereferences it, so a value that is only used arithmetically, compared or
+    # stored as data keeps its exact 64-bit value (the imm==1 cast compiles to
+    # a 32-bit move, which would truncate such a value). This is recursive:
+    # the current-task word yields the task pointer, whose ->cred field is
+    # itself such a word.
+    PLAIN, MPV, ARENA, WORD = 0, 1, 2, 3
+    addressable = (MPV, ARENA, WORD)
+    STATE_LEN = 11
+    EMPTY = (tuple([PLAIN] * STATE_LEN), ())
+    RANKS = {PLAIN: 0, WORD: 1, MPV: 2, ARENA: 3}
+
+    def successors(index: int) -> list[int]:
+        code, ops, off, immediate = instructions[index]
+        cls = code & 0x07
+        if code == BPF_LDDW:
+            return [index + 2]
+        if code == BPF_EXIT:
+            return []
+        if code == 0x00:
+            return [index + 1]
+        if cls in (BPF_JMP, BPF_JMP32):
+            if code == BPF_CALL:
+                if not is_pseudo_call(index):
+                    return [index + 1]
+                return [index + 1, index + 1 + immediate]
+            if code in (BPF_JA, BPF_JA32):
+                if (code & 0x08) != 0:
+                    return [index + 1]
+                step = immediate if code == BPF_JA32 else off
+                return [index + 1 + step]
+            return [index + 1, index + 1 + off]
+        # A body bounded by pseudo-call *targets* is a subprogram: when a
+        # conditional jump leaves the region, Linux joins the region end with
+        # the fall-through (verifier.c CFG check), so a callee's fallthrough
+        # continues at the next body, never inside another body.
+        step = 2 if code == BPF_LDDW else 1
+        following = min((candidate for candidate in entry_order
+                         if candidate > index), default=None)
+        if following is not None and index + step >= following:
+            return [index + step, following]
+        return [index + step]
+
+    def is_pseudo_call(index: int) -> bool:
+        code, ops, off, immediate = instructions[index]
+        return (code == BPF_CALL and ops >> 4 == BPF_PSEUDO_CALL
+                and immediate != -1)
+
+    def call_target(index: int) -> int | None:
+        if not is_pseudo_call(index):
+            return None
+        return index + 1 + instructions[index][3]
+
+    # Subprogram bodies are contiguous and begin at the pseudo-call *target*:
+    # a body runs to the next greater target (or the program end). Call sites
+    # are not boundaries - a call instruction usually sits inside the body of
+    # the caller that contains it.
+    call_sites = [index for index in range(total) if is_pseudo_call(index)]
+    entry_order = sorted({0} | {call_target(index) for index in call_sites})
+    entry_indexes = set(entry_order)
+
+    def memory_base(index: int) -> int | None:
+        code, ops, off, immediate = instructions[index]
+        if code in (BPF_LDX_B, BPF_LDX_H, BPF_LDX_W, BPF_LDX_DW):
+            return ops >> 4
+        if code in (BPF_STX_B, BPF_STX_H, BPF_STX_W, BPF_STX_DW,
+                    BPF_ST_MEM_W, BPF_ST_MEM_DW, 0x6a, 0x72):
+            return ops & 0xf
+        return None
+
+    def transfer(index: int, state):
+        code, ops, off, immediate = instructions[index]
+        destination = ops & 0xf
+        source = ops >> 4
+        cls = code & 0x07
+        registers = list(state[0])
+        slots = dict(state[1])
+        if code == BPF_LDDW:
+            registers[destination] = (
+                MPV if source == BPF_PSEUDO_MAP_VALUE
+                and immediate in (1, 2)
+                else PLAIN)
+        elif code == 0x00:
+            pass
+        elif code in (BPF_LDX_B, BPF_LDX_H, BPF_LDX_W, BPF_LDX_DW):
+            base = (slots.get(off, PLAIN) if source == BPF_REG_FP
+                    else registers[source])
+            # A 64-bit or 32-bit load of a stored pointer word yields the
+            # value the addr_space_cast rebuilds into a user-arena address:
+            # the pinned x86 JIT (bpf_jit_comp.c insn_is_cast_user) emits
+            # user_vm_start | lower32, zeroing on null, so both widths read
+            # the arena offset. Byte/half loads truncate further than the
+            # offset and must stay plain.
+            registers[destination] = (
+                WORD if code in (BPF_LDX_DW, BPF_LDX_W)
+                and base in addressable else PLAIN)
+        elif code in (BPF_STX_B, BPF_STX_H, BPF_STX_W, BPF_STX_DW):
+            if destination == BPF_REG_FP:
+                slots[off] = registers[source]
+        elif code in (BPF_ST_MEM_W, BPF_ST_MEM_DW, 0x6a, 0x72):
+            pass
+        elif code == BPF_CALL:
+            # r1-r5 are clobbered; r0 carries the callee's own exit R0. A
+            # branch target or an unknown/kfunc call can return anything, so
+            # only an estimated in-program pseudo-call keeps a class.
+            for register in range(1, 6):
+                registers[register] = PLAIN
+            target = call_target(index)
+            registers[0] = (callee_returns.get(index, PLAIN)
+                            if target is not None else PLAIN)
+        elif cls in (0x04, 0x07):
+            if code == BPF_MOV64_REG:
+                registers[destination] = (
+                    PLAIN if source == BPF_REG_FP else registers[source])
+            elif code == BPF_MOV64_IMM:
+                registers[destination] = PLAIN
+            elif (code & 0xf0) in (0x00, 0x10, 0x40, 0x50, 0xa0):
+                # ADD/SUB/OR/AND/XOR preserve the address meaning of their
+                # inputs, so propagate the strongest operand class (implicit).
+                best = PLAIN
+                for candidate in (registers[source], registers[destination]):
+                    if candidate in (MPV, ARENA):
+                        best = candidate
+                    elif candidate == WORD and best == PLAIN:
+                        best = WORD
+                registers[destination] = best
+            else:
+                registers[destination] = PLAIN
+        return (tuple(registers), tuple(sorted(slots.items())))
+
+    def merge(left, right):
+        # Keep the strongest class any reaching path can produce. An extra cast
+        # is harmless for a value that really is an arena address, and a missed
+        # one fails closed at verification time.
+        ranks = RANKS
+        registers = tuple(
+            a if ranks[a] >= ranks[b] else b
+            for a, b in zip(left[0], right[0]))
+        slots: dict[int, int] = {}
+        right_slots = dict(right[1])
+        for offset, value in dict(left[1]).items():
+            other = right_slots.get(offset, PLAIN)
+            slots[offset] = value if ranks[value] >= ranks[other] else other
+        for offset, value in right_slots.items():
+            if offset not in slots:
+                slots[offset] = value
+        return (registers, tuple(sorted(slots.items())))
+
+    def run(entries: list[int]) -> tuple[list[Any], list[tuple[int, int]]]:
+        # Forward propagation from every body entry. Callee bodies are seeded
+        # with plain arguments: a stronger argument class only makes the
+        # callee's own loads stronger, so this is a conservative seed. A cast
+        # site is recorded while the *owning* state is being transferred, so a
+        # site is never reported from a state the transfer did not observe.
+        incoming: list[Any] = [None] * total
+        found: list[tuple[int, int]] = []
+        seen: set[tuple[int, int]] = set()
+        worklist: list[int] = []
+        for entry in entries:
+            if 0 <= entry < total and incoming[entry] is None:
+                incoming[entry] = EMPTY
+                worklist.append(entry)
+        while worklist:
+            index = worklist.pop()
+            state = incoming[index]
+            if state is None:
+                continue
+            register = memory_base(index)
+            if register is not None and register != BPF_REG_FP:
+                base = (dict(state[1]).get(instructions[index][2], PLAIN)
+                        if register == BPF_REG_FP else state[0][register])
+                if base == WORD and (index, register) not in seen:
+                    seen.add((index, register))
+                    found.append((index, register))
+            outgoing = transfer(index, state)
+            # A pseudo-call edge hands the callee the caller's live registers
+            # as its arguments and a fresh stack frame (verifier.c
+            # check_func_call copies r1-r5 and the callee-saved r6-r9 into the
+            # callee entry state, whose fp-relative slots are its own). The
+            # fallthrough state is the one that must have r1-r5 clobbered, so
+            # sending it to the callee too would erase the slot-1 map value
+            # that seeds the callee's arena pointer walk.
+            call_edge = call_target(index)
+            for target in successors(index):
+                if not 0 <= target < total:
+                    continue
+                edge = (state[0], ()) if target == call_edge else outgoing
+                if incoming[target] is None:
+                    incoming[target] = edge
+                    worklist.append(target)
+                    continue
+                merged = merge(incoming[target], edge)
+                if merged != incoming[target]:
+                    incoming[target] = merged
+                    worklist.append(target)
+        return incoming, found
+
+    # Estimate the R0 class each pseudo-call returns (verifier.c
+    # prepare_func_exit copies the callee's R0 to the caller) to a fixpoint.
+    # transfer reads the estimate, so this must converge before the main pass.
+    # The estimate is per call site: a callee inherits callee-saved registers
+    # from whichever caller reaches it, so different call sites can see
+    # different exit classes.
+    callee_returns: dict[int, int] = {index: PLAIN for index in call_sites}
+    for _ in range(len(call_sites) + 1):
+        changed = False
+        for entry in entry_order:
+            callers = [index for index in call_sites
+                       if call_target(index) == entry]
+            if not callers:
+                continue
+            callee_incoming, _ = run([entry])
+            exit_class = PLAIN
+            for index in range(total):
+                state = callee_incoming[index]
+                if state is None or instructions[index][0] != BPF_EXIT:
+                    continue
+                exit_class = max(exit_class, state[0][0], key=RANKS.__getitem__)
+            for caller in callers:
+                if callee_returns[caller] != exit_class:
+                    callee_returns[caller] = exit_class
+                    changed = True
+        if not changed:
+            break
+
+    _, casts = run(entry_order)
+    return sorted(casts)
+
+
+def apply_arena_pointer_lowering(
+        program: bytearray, arena_slot: int) -> tuple[int, list[int]]:
+    """Bind the address-space-cast arena and lower every pointer-word deref.
+
+    Two kinds of instruction are inserted, and the relative displacements of
+    every jump and pseudo call are recomputed so each keeps its original
+    target:
+
+    * one reachable ``LDDW r0 = PSEUDO_MAP_FD(arena_slot)`` binder at the head
+      of the program. The pinned verifier attaches the arena to the program
+      only when the map is loaded (``verifier.c`` ``check_map_prog_compatibility``
+      requires it), and ``BPF_ADDR_SPACE_CAST`` is rejected without it
+      ("addr_space_cast insn can only be used in a program that has an
+      associated arena"). The binder must be reachable because unreachable
+      instructions are rejected (``kernel/kernel/bpf/cfg.c:632``); the existing
+      entry instruction overwrites ``r0`` immediately afterwards.
+    * one ``BPF_ALU64|BPF_MOV|BPF_X r<dst> <- r<dst>`` with ``off =
+      BPF_ADDR_SPACE_CAST`` and ``imm = 1`` immediately after each slot-1 or
+      slot-2 pointer-word self-load, which turns the loaded scalar user-arena
+      into a ``PTR_TO_ARENA`` so the following field access is legal
+      (probe-validated: tests/arena-pointer-storage/probe_cast_from_mapvalue.c
+      mode 0 loads, mode 2 reproduces "invalid mem access 'scalar'").
+
+    Returns ``(cast_count, old_to_new)`` where ``old_to_new`` maps every
+    original 0-based instruction index to its final index, so recorded
+    indices can be advanced by the same insertions.
+    """
+    total = len(program) // 8
+    casts = arena_pointer_load_casts(program)
+    if not casts:
+        return 0, []
+    if any(not 1 <= index < total for index, _register in casts):
+        fail("arena pointer cast insertion index is outside the program")
+    instructions = [struct.unpack_from("<BBhi", program, index * 8)
+                    for index in range(total)]
+    insertions: dict[int, list[tuple[int, int, int, int]]] = {
+        0: [(BPF_LDDW, (BPF_PSEUDO_MAP_FD << 4) | BPF_REG_0, 0, arena_slot),
+            (0, 0, 0, 0)]}
+    for index, destination in casts:
+        if not 0 <= destination <= 10:
+            fail("arena pointer cast register is not a general register")
+        insertions.setdefault(index, []).append(
+            (BPF_MOV64_REG, (destination << 4) | destination,
+             BPF_ADDR_SPACE_CAST, 1))
+
+    rebuilt: list[tuple[int, int, int, int]] = []
+    old_to_new = [0] * total
+    landing = [0] * total
+    for old in range(total):
+        if insertions.get(old):
+            # A branch targeting this instruction must execute the inserted
+            # cast first, so its landing index is the first inserted value.
+            landing[old] = len(rebuilt)
+        for value in insertions.get(old, ()):
+            rebuilt.append(value)
+        old_to_new[old] = len(rebuilt)
+        if not insertions.get(old):
+            landing[old] = len(rebuilt)
+        rebuilt.append(instructions[old])
+
+    for old in range(total):
+        code, registers, off, immediate = instructions[old]
+        cls = code & 0x07
+        if code == BPF_CALL:
+            if registers >> 4 != BPF_PSEUDO_CALL or immediate == -1:
+                continue
+            index, local = 3, immediate
+        elif cls in (BPF_JMP, BPF_JMP32) and code != BPF_EXIT:
+            if code in (BPF_JA, BPF_JA32) and (code & 0x08) != 0:
+                continue  # BPF_JA|BPF_X computed goto has no static target
+            if code == BPF_JA32:
+                index, local = 3, immediate
+            else:
+                index, local = 2, off
+        else:
+            continue
+        target = old + 1 + local
+        if not 0 <= target < total:
+            fail("arena pointer lowering found an out-of-range jump target")
+        replaced = list(rebuilt[old_to_new[old]])
+        replaced[index] = landing[target] - old_to_new[old] - 1
+        if index == 2 and not -1 << 15 <= replaced[2] < 1 << 15:
+            fail("arena pointer lowering overflowed a jump displacement")
+        if index == 3 and not -1 << 31 <= replaced[3] < 1 << 31:
+            fail("arena pointer lowering overflowed a jump displacement")
+        rebuilt[old_to_new[old]] = tuple(replaced)
+
+    program[:] = b"".join(struct.pack("<BBhi", *value) for value in rebuilt)
+    return len(casts), old_to_new
+
+
+# Recorded instruction indices that address the packed program and therefore
+# move when the arena lowering inserts instructions. Every other recorded
+# index is either a source/canonical index, a byte offset (`*_place`), or a
+# count, and must NOT be shifted. ``canonical_backedge_instruction`` and
+# ``canonical_loop_header_instruction`` are packed despite their name: they are
+# computed as ``component_start // 8 + <local index>``.
+_PACKED_INDEX_FIELDS = frozenset({
+    "instruction", "entry_instruction", "body_instruction",
+    "packed_instruction", "stub_instruction", "call_instruction",
+    "component_body_instruction", "sidecar_instruction",
+    "native_backedge_instruction", "native_backedge_target_instruction",
+    "terminal_bridge_instruction", "terminal_sidecar_instruction",
+    "terminal_call_instruction", "terminal_native_backedge_instruction",
+    "terminal_native_backedge_target_instruction",
+    "canonical_backedge_instruction", "canonical_loop_header_instruction",
+    "verifier_termination_stub_instruction",
+})
+_PACKED_INDEX_LISTS = frozenset({
+    "call_instructions", "backedge_instructions",
+    "counter_increment_instructions",
+})
+
+
+def remap_arena_pointer_indexes(
+        metadata: Mapping[str, Any], old_to_new: Sequence[int]) -> int:
+    """Advance every packed-program instruction index after the lowering.
+
+    ``old_to_new`` maps an original 0-based instruction index to its final one.
+    Only the fields named in ``_PACKED_INDEX_FIELDS``/``_PACKED_INDEX_LISTS``
+    are touched, so source/canonical indices, byte offsets and counts keep
+    their meaning. A field outside the program extent fails closed rather than
+    silently recording a wrong binding. Returns the number of values changed.
+    """
+    if not old_to_new:
+        return 0
+    limit = len(old_to_new)
+    changed = 0
+
+    def advance(value: Any, label: str) -> Any:
+        nonlocal changed
+        if not isinstance(value, int) or isinstance(value, bool):
+            return value
+        if not 0 <= value < limit:
+            fail(f"recorded instruction index {label} escapes the program")
+        changed += 1
+        return old_to_new[value]
+
+    # ``metadata`` shares record objects between keys (for example a relocation
+    # record can be reachable from two top-level lists), so every container is
+    # advanced at most once: a record advanced twice would be encoded past the
+    # end of the program.
+    visited: set[int] = set()
+
+    def visit(node: Any) -> None:
+        if isinstance(node, (Mapping, list, tuple)):
+            identity = id(node)
+            if identity in visited:
+                return
+            visited.add(identity)
+        if isinstance(node, Mapping):
+            for key, value in node.items():
+                if isinstance(value, list):
+                    if key in _PACKED_INDEX_LISTS:
+                        for position, item in enumerate(value):
+                            if (isinstance(item, int) and
+                                    not isinstance(item, bool)):
+                                value[position] = advance(
+                                    item, f"{key}[{position}]")
+                            else:
+                                visit(item)
+                    else:
+                        visit(value)
+                elif isinstance(value, (Mapping, tuple)):
+                    visit(value)
+                elif key in _PACKED_INDEX_FIELDS:
+                    node[key] = advance(value, key)
+        elif isinstance(node, (list, tuple)):
+            for item in node:
+                visit(item)
+
+    for value in metadata.values():
+        visit(value)
+    return changed
 
 
 def bind_verifier_void_return_stub(
@@ -5967,6 +6439,46 @@ SCALAR_POINTER_OFFSET_REQUIRED = {
     "scalar_source_global", "transform",
 }
 MAX_SCALAR_POINTER_OFFSETS = 8192
+SLAB_OFFSET_GUARD_REQUIRED = {
+    "branch_instruction_ordinal", "bound_field",
+    "fail_closed_on_ambiguity", "function", "identity", "maximum_offset",
+    "offset_field", "relation_kind",
+}
+MAX_SLAB_OFFSET_GUARDS = 256
+
+
+def validate_slab_offset_guards(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_SLAB_OFFSET_GUARDS):
+        fail("LLVM slab offset-guard sidecar is malformed")
+    keys = []
+    for record in records:
+        if (not isinstance(record, dict) or
+                set(record) != SLAB_OFFSET_GUARD_REQUIRED or
+                not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                not record["identity"] or
+                type(record["branch_instruction_ordinal"]) is not int or
+                record["branch_instruction_ordinal"] <= 0 or
+                type(record["offset_field"]) is not int or
+                record["offset_field"] < 0 or
+                type(record["bound_field"]) is not int or
+                record["bound_field"] < 0 or
+                record["offset_field"] == record["bound_field"] or
+                record["maximum_offset"] != 8192 or
+                record["relation_kind"] != "slub-freepointer-offset-bound" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM slab offset-guard sidecar is not admissible")
+        expected_identity = (
+            "llvm-slab-freepointer-offset-bound:" + record["function"] +
+            f":{record['branch_instruction_ordinal']}")
+        if record["identity"] != expected_identity:
+            fail("LLVM slab offset-guard sidecar is not admissible")
+        keys.append((record["function"], record["branch_instruction_ordinal"]))
+    if (keys != sorted(keys) or len(set(keys)) != len(keys)):
+        fail("LLVM slab offset-guard sidecar is not admissible")
+    return records
 
 
 def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
@@ -6030,7 +6542,7 @@ def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
-    if (set(payload) - {"runtime_object_roots", "percpu_pointer_roots"}) != {
+    if (set(payload) - {"runtime_object_roots", "percpu_pointer_roots", "published_object_roots"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
@@ -6041,6 +6553,7 @@ def load_pointer_provenance(
             "pointer_traversal_loops", "quiescent_retry_chunks",
             "read_consistency_retry_loops",
             "scalar_pointer_offsets",
+            "slab_offset_guards",
             "read_only_pointer_returns", "records",
             "stack_local_copies", "stack_local_fills",
             "stack_local_initializers", "terminal_effect_calls",
@@ -6066,6 +6579,7 @@ def load_pointer_provenance(
     validate_masked_pointer_indices(payload["masked_pointer_indices"])
     validate_pointer_traversal_loops(payload["pointer_traversal_loops"])
     validate_scalar_pointer_offsets(payload["scalar_pointer_offsets"])
+    validate_slab_offset_guards(payload["slab_offset_guards"])
     call_depth_required = {
         "call_depth_effect", "call_instruction_ordinal", "callee_function",
         "caller_function", "fail_closed_on_ambiguity", "identity",
@@ -7035,16 +7549,105 @@ def load_pointer_provenance(
         "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
     payload["llvm_sha256"] = (
         "sha256:" + hashlib.sha256(llvm_path.read_bytes()).hexdigest())
+    payload["published_readonly_casts"] = published_roots.cast_records(payload.get("published_object_roots", []))
     payload["mutable_root_relations"] = [
         mutable, progress_induction, pointer_link, mutable_propagation,
         *arena_pointer_identities, *arena_member_pointers,
         *payload.get("runtime_object_roots", []),
-        *payload.get("percpu_pointer_roots", [])]
+        *payload.get("percpu_pointer_roots", []),
+        *payload.get("published_object_roots", [])]
     try:
         percpu_pointer_roots.validate(payload.get("percpu_pointer_roots", []))
     except ValueError as error:
         fail(str(error))
     return payload
+
+# The canonical immutable-sentinel table lookup is a bounded walk over
+# ``max_entries`` 16-byte records whose final record key is the NULL
+# terminator.  The canonical body tests each loaded key for zero and loops
+# until it finds one, which the verifier cannot bound: it proves every
+# non-NULL key unequal to zero and unrolls the loop to the end of the map
+# value, rejecting the read past the arena with "invalid access to map value".
+# ``immutable_sentinel_loop_bound`` rewrites the body to count the walk down
+# from a constant instead, so exactly ``max_entries - 1`` keys are read and
+# the terminator slot is never loaded.  It returns the rewritten body and the
+# slots it changed, or ``None`` when ``body`` is not the canonical 16-insn
+# body.  The rewrite is semantic, not admission-only: the specialized bytes
+# are the bytes the guest executes.
+SENTINEL_LOOP_BODY_INSN = 16
+SENTINEL_LOOP_SPECIALIZED_SLOTS = (4, 7, 10, 11, 12)
+SENTINEL_LOOP_SIGNATURE = (
+    (BPF_MOV32_REG, 6 | 3 << 4, 0, 0),
+    (BPF_MOV64_REG, 8 | 2 << 4, 0, 0),
+    (BPF_MOV64_REG, 7 | 1 << 4, 0, 0),
+    (BPF_LDX_DW, 2 | 7 << 4, 0, 0),
+    (BPF_JEQ_IMM, 2, 9, 0),
+    (BPF_MOV64_REG, 1 | 8 << 4, 0, 0),
+    None,
+    (BPF_JMP32_JEQ, 0, 4, 0),
+    (BPF_LDX_DW, 2 | 7 << 4, 16, 0),
+    (BPF_ADD64_IMM, 7, 0, 16),
+    (BPF_JEQ_IMM, 2, 3, 0),
+    (BPF_JA, 0, -7, 0),
+    (BPF_JEQ_IMM, 7, 1, 0),
+    (BPF_LDX_W, 6 | 7 << 4, 8, 0),
+    (BPF_MOV32_REG, 0 | 6 << 4, 0, 0),
+    (BPF_EXIT, 0, 0, 0),
+)
+
+
+def immutable_sentinel_loop_bound(body: bytes, max_entries: int) -> (
+        tuple[bytes, tuple[int, ...]] | None):
+    """Rewrite the canonical immutable-sentinel table walk to a counted walk.
+
+    The two call sites bind the immutable resource through r1 (the slot-2 map
+    value), the name pointer through r2 and the miss value through the third
+    argument, which reaches the body as ``w6``.  The body's call target is the
+    name comparison, whose 32-bit result selects the record's value at
+    ``[13]``; the canonical body returns the keyed value on a hit and the
+    miss value when it reaches the terminator.  The counted form keeps that
+    contract and makes the walk provably finite:
+
+    ``[4]``  ``r9 = max_entries - 1``  the number of keys still to compare
+    ``[7]``  a hit jumps straight to ``[13]`` (``7 + 1 + 5``)
+    ``[10]`` ``r9 -= 1``
+    ``[11]`` ``if r9 != 0 goto [5]`` (``11 + 1 - 7``)
+    ``[12]`` ``goto [14]``  exhausted: return the miss value
+
+    Every read is then inside the map value: the five records of a six-entry
+    table are read at ``[3]`` and ``[8]``, and the terminator at offset 4096
+    is never loaded.  The countdown lives in ``r9`` because ``r6``-``r9``
+    survive the ``BPF_CALL`` (the callee-saved set) and because the verifier
+    rejects a pointer-versus-immediate comparison, so the bound cannot live on
+    ``r7``.  The table must have no interior NULL key, otherwise the canonical
+    walk would stop early while the counted walk continues; the caller
+    enforces that on the runtime image.
+    """
+    if len(body) != SENTINEL_LOOP_BODY_INSN * 8:
+        return None
+    instructions = [struct.unpack_from("<BBhi", body, index * 8)
+                    for index in range(SENTINEL_LOOP_BODY_INSN)]
+    for index, expected in enumerate(SENTINEL_LOOP_SIGNATURE):
+        actual = instructions[index]
+        if expected is None:
+            if actual[0] != BPF_CALL or actual[1] >> 4 != BPF_PSEUDO_CALL:
+                return None
+        elif actual != expected:
+            return None
+    if max_entries < 2:
+        return None
+    bound = max_entries - 1
+    if bound > 0x7fffffff:
+        fail("immutable sentinel table bound does not fit BPF immediate")
+    specialized = bytearray(body)
+    for slot, instruction in (
+            (4, (BPF_MOV64_IMM, 9, 0, bound)),
+            (7, (BPF_JMP32_JEQ, 0, 5, 0)),
+            (10, (BPF_ADD64_IMM, 9, 0, -1)),
+            (11, (BPF_JNE_IMM, 9, -7, 0)),
+            (12, (BPF_JA, 0, 1, 0))):
+        struct.pack_into("<BBhi", specialized, slot * 8, *instruction)
+    return bytes(specialized), SENTINEL_LOOP_SPECIALIZED_SLOTS
 
 
 def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
@@ -8283,6 +8886,23 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                             runtime_bytes)
                     except ValueError as error:
                         fail(str(error))
+                if "published_role" in record:
+                    if any(relocation.get(k) != record[k] for k in ("published_role", "published_object")):
+                        fail("published object relocation differs from LLVM certificate")
+                    binding = pointer_provenance.get("published_object_bindings", {}).get(record["identity"])
+                    if binding is None:
+                        fail("published object relocation lacks persistent boot binding")
+                    if record["published_role"] == "canonical":
+                        identity = binding["canonical_address"]
+                        struct.pack_into("<I", program, output_place + 4, identity & 0xffffffff)
+                        struct.pack_into("<I", program, output_place + 12, identity >> 32)
+                        addresses.append({"instruction": output_place // 8,
+                            "relocation_id": relocation["id"], "provider_id": record["identity"],
+                            "binding_kind": "llvm-published-canonical-identity",
+                            "canonical_identity": identity, "published_object": binding,
+                            "donor_resource": False, "native_fallback": 0})
+                        continue
+                    root_offset = binding["offset"]
                 object_view = None
                 if "runtime_segment" in record:
                     object_view = pointer_provenance.get(
@@ -8326,7 +8946,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "llvm-btf-kfunc-provenance"):
                 records = (pointer_provenance.get("records", []) +
                            pointer_provenance.get(
-                               "read_only_pointer_returns", []))
+                               "read_only_pointer_returns", []) +
+                           pointer_provenance.get("published_readonly_casts", []))
                 matches = [record for record in records
                            if record.get("identity") ==
                            relocation.get("provider_id")]
@@ -9948,30 +10569,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     for provider in selected:
         output_start = body_offsets[provider["id"]]
         packed_bytes = packed_sizes[provider["id"]]
-        if provider["bytes"] != 18 * 8 or packed_bytes != provider["bytes"]:
-            continue
-        body = bytes(program[output_start:output_start + packed_bytes])
-        instructions = [struct.unpack_from("<BBhi", body, index * 8)
-                        for index in range(18)]
-        if not (
-                instructions[0] == (BPF_MOV64_REG, 6 | 3 << 4, 0, 0) and
-                instructions[1] == (BPF_MOV64_REG, 8 | 2 << 4, 0, 0) and
-                instructions[2] == (BPF_MOV64_REG, 7 | 1 << 4, 0, 0) and
-                instructions[3] == (BPF_LDX_DW, 2 | 7 << 4, 0, 0) and
-                instructions[4] == (BPF_JEQ_IMM, 2, 11, 0) and
-                instructions[5] == (BPF_MOV64_REG, 1 | 8 << 4, 0, 0) and
-                instructions[6][0] == BPF_CALL and
-                instructions[7] == (BPF_LSH64_IMM, 0, 0, 32) and
-                instructions[8] == (BPF_RSH64_IMM, 0, 0, 32) and
-                instructions[9] == (BPF_JEQ_IMM, 0, 4, 0) and
-                instructions[10] == (BPF_LDX_DW, 2 | 7 << 4, 16, 0) and
-                instructions[11] == (BPF_ADD64_IMM, 7, 0, 16) and
-                instructions[12] == (BPF_JEQ_IMM, 2, 3, 0) and
-                instructions[13] == (BPF_JA, 0, -9, 0) and
-                instructions[14] == (BPF_JEQ_IMM, 7, 1, 0) and
-                instructions[15] == (BPF_LDX_W, 6 | 7 << 4, 8, 0) and
-                instructions[16] == (BPF_MOV64_REG, 0 | 6 << 4, 0, 0) and
-                instructions[17] == (BPF_EXIT, 0, 0, 0)):
+        if packed_bytes != provider["bytes"]:
             continue
         incoming = [(owner, place) for owner in selected
                     for place, target in direct_sites[owner["id"]].items()
@@ -9991,15 +10589,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             name_input = (struct.unpack_from("<BBhi", program,
                                              call_place - 16)
                           if call_instruction >= 4 else None)
+            default_input = (struct.unpack_from("<BBhi", program,
+                                                call_place - 8)
+                             if call_instruction >= 4 else None)
             if (call_instruction < 4 or program[call_place] != BPF_CALL or
                     table_input is None or
                     table_input[:3] !=
                     (BPF_LDDW, 1 | BPF_PSEUDO_MAP_VALUE << 4, 0) or
                     name_input is None or name_input[0] != BPF_MOV64_REG or
                     name_input[1] & 15 != 2 or name_input[2:] != (0, 0) or
-                    struct.unpack_from("<BBhi", program,
-                                       call_place - 8)[:3] !=
-                    (BPF_MOV64_IMM, 3, 0)):
+                    default_input is None or
+                    default_input[0] not in (BPF_MOV64_IMM, BPF_MOV32_IMM) or
+                    default_input[1:3] != (3, 0)):
                 resources = []
                 break
             default = struct.unpack_from("<i", program, call_place - 4)[0]
@@ -10013,8 +10614,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             resource = matches[0]
             size = resource["resource_bytes"]
             runtime_offset = resource["runtime_arena_offset"]
+            records = size // 16
             if (size < 16 or size % 16 or
                     runtime_offset + size > len(runtime_image) or
+                    any(runtime_image[runtime_offset + index * 16:
+                                      runtime_offset + index * 16 + 8] ==
+                        bytes(8) for index in range(records - 1)) or
                     runtime_image[runtime_offset + size - 16:
                                   runtime_offset + size - 8] != bytes(8)):
                 resources = []
@@ -10026,21 +10631,13 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             continue
         max_entries = max(value["resource_bytes"] // 16
                           for value in resources)
-        if not 1 <= max_entries <= 0x7fffffff:
-            fail("immutable sentinel table bound does not fit BPF immediate")
         default = next(iter(defaults))
         original = bytes(program[output_start:output_start + packed_bytes])
-        struct.pack_into("<BBhi", program, output_start,
-                         BPF_MOV64_IMM, 6, 0, max_entries - 1)
-        struct.pack_into("<BBhi", program, output_start + 7 * 8,
-                         BPF_JEQ_IMM, 0, 6, 0)
-        struct.pack_into("<BBhi", program, output_start + 8 * 8,
-                         BPF_JEQ_IMM, 6, 7, 0)
-        struct.pack_into("<BBhi", program, output_start + 9 * 8,
-                         BPF_ADD64_IMM, 6, 0, -1)
-        struct.pack_into("<BBhi", program, output_start + 16 * 8,
-                         BPF_MOV64_IMM, 0, 0, default)
-        specialized = bytes(program[output_start:output_start + packed_bytes])
+        rewritten = immutable_sentinel_loop_bound(original, max_entries)
+        if rewritten is None:
+            continue
+        specialized, specialized_slots = rewritten
+        program[output_start:output_start + packed_bytes] = specialized
         resource_identities = sorted({value["resource_identity"]
                                       for value in resources})
         sentinel_loop_specializations.append({
@@ -10050,6 +10647,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 source_component.sha256_bytes(specialized), max_entries,
                 default, *resource_identities),
             "component_identity": provider["id"],
+            "countdown_register": 9,
+            "specialized_slots": list(specialized_slots),
             "instruction": output_start // 8,
             "call_instructions": sorted(call_instructions),
             "resource_identities": resource_identities,
@@ -10940,7 +11539,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_pointer_alignment_masks": pointer_alignment_masks,
         "verifier_pointer_tag_masks": pointer_tag_masks,
         "verifier_pointer_tag_merges": pointer_tag_merges,
-        "arenas": ([{"name": "successor-runtime-layout", "slot": 1,
+        "arenas": ([{"name": "successor-runtime-layout",
+                     "slot": 1,
                      "bytes": runtime_bytes}] +
                    ([{"name": "upstream-verifier-immutable-resource-view",
                       "slot": 2,
@@ -10950,6 +11550,25 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "bounded_immutable_resource_relocations":
             bounded_immutable_resources,
     }
+    # The address-space-cast arena is a dedicated map appended as the LAST
+    # request entry; the in-guest compiler creates exactly that entry as
+    # BPF_MAP_TYPE_ARENA at the successor runtime-layout user base, and every
+    # other entry stays a BPF_MAP_TYPE_ARRAY (their canonical access is
+    # PSEUDO_MAP_VALUE, which an arena map would turn into a scalar).
+    arena_slot = len(metadata["arenas"]) + 1
+    cast_arena = {"name": "successor-arena-address-space-cast",
+                  "slot": arena_slot, "bytes": runtime_bytes}
+    cast_count = 0
+    lowered = arena_pointer_load_casts(program)
+    if lowered:
+        metadata["arenas"].append(cast_arena)
+        cast_count, old_to_new = apply_arena_pointer_lowering(
+            program, arena_slot)
+        remap_arena_pointer_indexes(metadata, old_to_new)
+    if cast_count:
+        metadata["slot1_arena_pointer_casts"] = cast_count
+        metadata["slot1_arena_pointer_arena_slot"] = arena_slot
+        metadata["instructions"] = len(program) // 8
     return bytes(program), metadata
 
 
@@ -11500,6 +12119,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             image_manifest["inputs"]["llvm_pointer_provenance_runtime_bytes"])
     except ValueError as error:
         fail(str(error))
+    try:
+        pointer_provenance["published_object_bindings"] = published_roots.bind(
+            pointer_provenance.get("published_object_roots", []),
+            load_ndjson(authenticated_artifact(runtime_dir, runtime_manifest, "cache-pools.ndjson")),
+            runtime_segments, load_ndjson(runtime_symbols_path), runtime_path.read_bytes(),
+            runtime_virtual_base, image_manifest["inputs"]["llvm_pointer_provenance_runtime_bytes"])
+    except ValueError as error:
+        fail(str(error))
     percpu_records = load_ndjson(percpu_instances_path)
     percpu_instances = {value.get("cpu"): value for value in percpu_records}
     if len(percpu_instances) != len(percpu_records):
@@ -11589,12 +12216,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     kfunc_relocations = metadata["upstream_kfunc_relocations"]
     provenance_records = (
         pointer_provenance["records"] +
-        pointer_provenance["read_only_pointer_returns"])
+        pointer_provenance["read_only_pointer_returns"] +
+        pointer_provenance.get("published_readonly_casts", []))
     provenance_by_identity = {
         value["identity"]: value for value in provenance_records}
     exact_provenance_records = pointer_provenance["records"]
-    derived_provenance_records = \
-        pointer_provenance["read_only_pointer_returns"]
+    derived_provenance_records = (
+        pointer_provenance["read_only_pointer_returns"] +
+        pointer_provenance.get("published_readonly_casts", []))
     if (not kfunc_relocations or
             len(kfunc_relocations) > MAX_KFUNC_RELOCATIONS or
             len(provenance_by_identity) != len(provenance_records) or

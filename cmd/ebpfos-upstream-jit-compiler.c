@@ -21,10 +21,10 @@
 #error "pinned Linux x86 JIT source identity is required"
 #endif
 
-#define REQUEST_VERSION 4U
+#define REQUEST_VERSION 5U
 #define ARTIFACT_VERSION 2U
 #define MAX_ARENAS 8U
-#define MAX_KFUNC_RELOCATIONS 32U
+#define MAX_KFUNC_RELOCATIONS 512U
 #define MAX_TERMINAL_KOP_PAIRS 32U
 #define LOG_BYTES (4U * 1024U * 1024U)
 #define ARTIFACT_F_DONOR_ASSISTED (1U << 0)
@@ -88,19 +88,19 @@ _Static_assert(sizeof(struct upstream_jit_artifact) == 376,
 _Static_assert(sizeof(struct upstream_jit_function) == 24,
 	       "upstream JIT function ABI drift");
 
-_Static_assert(sizeof(struct upstream_jit_request) == 384,
+_Static_assert(sizeof(struct upstream_jit_request) == 2304,
 	       "upstream JIT request ABI drift");
 _Static_assert(offsetof(struct upstream_jit_request,
-		       terminal_kop_pair_count) == 240,
+		       terminal_kop_pair_count) == 2160,
 	       "terminal KOperation count ABI drift");
 _Static_assert(offsetof(struct upstream_jit_request,
-		       terminal_kop_btf_id) == 244,
+		       terminal_kop_btf_id) == 2164,
 	       "terminal KOperation BTF ID ABI drift");
 _Static_assert(offsetof(struct upstream_jit_request,
-		       terminal_kop_payload) == 248,
+		       terminal_kop_payload) == 2168,
 	       "terminal KOperation payload ABI drift");
 _Static_assert(offsetof(struct upstream_jit_request,
-		       terminal_kop_instruction_indices) == 256,
+		       terminal_kop_instruction_indices) == 2176,
 	       "terminal KOperation indices ABI drift");
 
 static uint64_t kop_sidecar_payload(const struct bpf_insn *instruction)
@@ -139,16 +139,56 @@ static int write_all(int fd, const void *data, size_t bytes)
 	return 0;
 }
 
-static int create_arena_map(uint32_t value_bytes)
-{
-	union bpf_attr attr = {
-		.map_type = BPF_MAP_TYPE_ARRAY,
-		.key_size = sizeof(uint32_t),
-		.value_size = value_bytes,
-		.max_entries = 1,
-	};
+#define EBPFOS_ARENA_BASE (1UL << 44)
+#define EBPFOS_ARENA_SLOT_STRIDE (1UL << 25)
 
-	return bpf_syscall(BPF_MAP_CREATE, &attr);
+static int create_arena_map(uint32_t value_bytes, uint32_t slot,
+			    uint32_t arena_slot)
+{
+	/* Exactly one map in the request is the BPF_ARENA: the dedicated
+	 * address-space-cast arena, which the packer appends as the LAST entry.
+	 * Every other entry (the slot-1 successor runtime layout, the slot-2
+	 * immutable resource view and the slot-3+ object views) must remain
+	 * BPF_MAP_TYPE_ARRAY: their canonical access is PSEUDO_MAP_VALUE, which
+	 * for an arena map yields a scalar and would break their loads.
+	 *
+	 * The arena's user VMA base is the successor runtime-layout base
+	 * (EBPFOS_ARENA_BASE + one stride), because the runtime stores pointer
+	 * words as RUNTIME_LAYOUT_ARENA_USER_BASE + object offset and canonical
+	 * BPF ADDR_SPACE_CASTs them before dereferencing.
+	 */
+	int is_arena = slot == arena_slot;
+	uint64_t base = EBPFOS_ARENA_BASE + EBPFOS_ARENA_SLOT_STRIDE;
+	union bpf_attr attr;
+	int fd;
+	void *user_vm;
+
+	if (is_arena) {
+		attr = (union bpf_attr) {
+			.map_type = BPF_MAP_TYPE_ARENA,
+			.max_entries = (value_bytes + 4095U) / 4096U,
+			.map_flags = BPF_F_MMAPABLE,
+			.map_extra = base,
+		};
+	} else {
+		attr = (union bpf_attr) {
+			.map_type = BPF_MAP_TYPE_ARRAY,
+			.key_size = sizeof(uint32_t),
+			.value_size = value_bytes,
+			.max_entries = 1,
+		};
+	}
+	fd = bpf_syscall(BPF_MAP_CREATE, &attr);
+	if (fd < 0)
+		return fd;
+	if (is_arena) {
+		user_vm = mmap((void *)base, (size_t)value_bytes,
+			       PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED,
+			       fd, 0);
+		if (user_vm != (void *)base)
+			return -1;
+	}
+	return fd;
 }
 
 static void cpu_features(uint64_t output[4])
@@ -431,7 +471,9 @@ int main(int argc, char **argv)
 	for (index = 0; index < request->arena_count; index++) {
 		if (!request->arena_bytes[index] || request->arena_bytes[index] > UINT32_MAX)
 			return fail("arena-size", NULL);
-		maps[index] = create_arena_map((uint32_t)request->arena_bytes[index]);
+		maps[index] = create_arena_map((uint32_t)request->arena_bytes[index],
+					       (uint32_t)index,
+					       request->arena_count - 1U);
 		if (maps[index] < 0)
 			return fail("arena-map", NULL);
 	}
@@ -440,7 +482,8 @@ int main(int argc, char **argv)
 		uint32_t slot;
 
 		if (instruction->code != (BPF_LD | BPF_DW | BPF_IMM) ||
-		    instruction->src_reg != BPF_PSEUDO_MAP_VALUE)
+		    (instruction->src_reg != BPF_PSEUDO_MAP_VALUE &&
+		     instruction->src_reg != BPF_PSEUDO_MAP_FD))
 			continue;
 		slot = (uint32_t)instruction->imm;
 		if (!slot || slot > request->arena_count || maps[slot - 1] < 0)
