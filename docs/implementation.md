@@ -1050,6 +1050,67 @@ compiler pointer-lifetime contract or BusyBox gate. Raw matrix:
   retain real compiler/KVM failures as failures. Instruction repairs do not change
   the workload baseline above or count as BusyBox delivery.
 
+## `__pa()` address substitution (2026-09-17)
+
+The immutable-sentinel walk is closed, committed and pushed as `7276ba0`: the
+previously committed 18-instruction rewrite was dead (its 18-term signature
+matched 0 of 1461 bodies) and also semantically broken (it reused `r6` as both
+the returned value and the countdown, so the hit path returned the default and
+discarded the looked-up value). `immutable_sentinel_loop_bound` now matches the
+16-instruction body the packer emits, puts `r9 = max_entries - 1` at `[4]`,
+tests the callee's zero-on-match at `[7]`, decrements at `[10]` and re-enters
+at `[11]`. Real 4-vCPU KVM gate `results/upstream-jit-sentinel-bound-kvm-20260916/`
+(`request_sha256=d2bb6049…`, matching the on-disk image): `invalid access to map
+value` **2 -> 0**, countdown verifier-live (10x `r9 += -1`).
+
+That closed rejection had been masking a distinct blocker at file instruction
+16078 (three sites: 15984, 16075, 137482):
+
+```
+16066: (18) r1 = PSEUDO_MAP_VALUE(slot 1, off)   ; map_value, NOT &symbol
+16068: (79) r1 = *(u64 *)(r1 +0)                 ; the object word
+16071: (2d) if r6 > r2 goto +5                   ; __START_KERNEL_map guard
+16072: (18) r1 = PSEUDO_MAP_VALUE(slot 1, page_offset_base)
+16074: (79) r2 = *(u64 *)(r1 +0)                 ; page_offset_base
+16075: (b7) r1 = -2147483648                     ; INT32_MIN == -__START_KERNEL_map
+16076: (1f) r1 -= r2
+16077: (bf) r2 = r6
+16078: (0f) r2 += r1                             ; map_value + unbounded scalar
+```
+
+This is `__phys_addr_nodebug()` on an object address, i.e. **pure i64 integer
+arithmetic**; the LLVM IR types it `i64` (`successor.whole.ll:131666-131669`,
+`:90959-90960`). Two candidate shortcuts were disproven with real KVM runs:
+
+1. **Constant-folding the load.** `check_reg_sane_offset_scalar`
+   (`verifier.c:14002-14026`) rejects a known constant with `|val| >=
+   BPF_MAX_VAR_OFF` (`1<<29`, `bpf_verifier.h:16`) as well as `smin == S64_MIN`.
+   `INT32_MIN - page_offset_base` is `0x777f80000000`, far over the bound.
+2. **`ADDR_SPACE_CAST` on the map value** (`results/upstream-jit-castprobe-kvm-20260917/`,
+   `request_sha256=f7be6a41…`). This does clear the rejection (verifier advances
+   1096 -> 1853 insns, `map_value + unbounded scalar` 2 -> 0), but the value is
+   wrong: the JIT lowering (`bpf_jit_comp.c:1846-1871`) is
+   `mov32; shl 32; or (user_vm_start>>32); rol 32`, i.e. `EBPFOS_ARENA_BASE |
+   low32(operand)`, which reconstructs `USER_BASE + offset` only for words
+   *loaded from* the layout, not for a map-value address
+   (`r6 low32 = 0x006ead60` vs. intended `USER_BASE + off = 0x1000026ead60`,
+   differing by `ARENA_SLOT_STRIDE`). It is a verifier-only retag, so it was
+   not shipped. Consequently `blocked`, not fixed.
+
+**Root cause: address substitution.** The packer binds `&symbol` as a
+`PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
+symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
+symbol's own kernel VA (`0xffffffff90721000` from `runtime-symbols.ndjson`).
+The substitution is valid for load-aliasing but not for address arithmetic, so
+`r2` is neither the physical result nor any address the model expects. A sound
+fix must carry the symbol VA as a *scalar* for this form, authenticated by the
+LLVM pass (the sidecar currently emits no relation for it: all 785
+`scalar_pointer_offsets` are `__per_cpu_offset`, 0 mention `page_offset_base`/
+`phys_base`/`vmemmap_base`), with an `artifact_kind` v41 -> v42 bump and
+coordinated readers. No consumer restores a verifier-only rewrite
+(`grep -c manifest cmd/ebpfos-upstream-jit-compiler.c` = 0), so any such
+increment must be runtime-correct, not admission-only.
+
 ## Current TODO (outcome-level)
 
 1. Close actual component admission and artifact integration. The v52 export
