@@ -1096,6 +1096,21 @@ arithmetic**; the LLVM IR types it `i64` (`successor.whole.ll:131666-131669`,
    (`r6 low32 = 0x006ead60` vs. intended `USER_BASE + off = 0x1000026ead60`,
    differing by `ARENA_SLOT_STRIDE`). It is a verifier-only retag, so it was
    not shipped. Consequently `blocked`, not fixed.
+3. **Bounding the scalar.** Replacing the `SUB64_REG` at 15985/16076/137483
+   with a small known scalar (`MOV64_IMM r1, 1`) (`results/upstream-jit-boundprobe-kvm-20260917/`,
+   `request_sha256=bf1508a8…`) changes the rejection to
+   `math between map_value pointer and 2147483648 is not allowed` and the
+   verifier stops at 1098 insns. So even a *bounded* scalar is rejected: it is
+   the `PTR_TO_MAP_VALUE` source type, not the operand's range, that is
+   illegal. Bounding the addend cannot make this form admissible.
+
+The control flow confirms the emitted code is already correct on the taken arm:
+`16071: if r6 > 0xffffffff7fffffff goto +5`. With `r6` = the symbol VA
+`0xffffffff906ead60` the branch is taken, `r1` is the frozen `phys_base` (0),
+and `r2 = r6 - 2^31 = 0xffffffff106ead60` — the canonical `__pa()` result, and
+bounded (below `BPF_MAX_VAR_OFF`). With `r6` as a map value the comparison is
+false, the huge `page_offset_base` arm is explored, and the pointer+scalar ADD
+is rejected. The defect is therefore that the operand is a pointer at all.
 
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
