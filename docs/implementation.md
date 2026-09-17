@@ -1112,6 +1112,22 @@ bounded (below `BPF_MAX_VAR_OFF`). With `r6` as a map value the comparison is
 false, the huge `page_offset_base` arm is explored, and the pointer+scalar ADD
 is rejected. The defect is therefore that the operand is a pointer at all.
 
+4. **Convert the operand to a scalar** (`results/exp-scalar-mov32-kvm-20260917/`).
+   One instruction: file 16077 `MOV64_REG r2 <- r6` (`0xbf62000000000000`) ->
+   `MOV32_REG r2 <- r6` (`0xbc62000000000000`). The zero-extending 32-bit move
+   discards the pointer type, so the verifier sees `R2=scalar`. The `__pa()`
+   body then verifies on **every** path — all six logged explorations of
+   instruction 16064 reach `16083` and continue. The
+   `math between map_value pointer and 2147483648` rejection is gone.
+
+This is the decisive diagnostic: the body's arithmetic is already correct, and
+the only thing standing between it and admission is the operand's *type*.
+Converting the value to a scalar at the arithmetic boundary is a sufficient
+local repair in principle. It is **not yet shippable as-is**, because a 32-bit
+move also truncates the 64-bit address, which is only sound here because
+`__pa()` immediately discards the upper 32 bits: the correct general form must
+preserve the full 64-bit symbol VA as a scalar, not truncate it.
+
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
 symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
