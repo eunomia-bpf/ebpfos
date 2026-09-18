@@ -1168,6 +1168,33 @@ integer consuming copy*, which is exactly what the existing per-site
 this site's pointer arrives through a callee parameter with no argument binding,
 so no candidate is built for it.
 
+**Why no candidate is built (exact gap).** The pointer feeding the body's `r1`
+is spilled and reloaded through the BPF stack, and the must-pointer analyses do
+not track stack slots:
+
+```
+116507  call ...          ; returns the object address in r0
+116509  *(u64 *)(r10-24) = r0     ; spill  (class 3, dst=r10)
+116522  r1 = *(u64 *)(r10-24)     ; reload (class 1) -- kills r1
+116523  call -> 16064             ; the __pa() body, r1 = the object address
+```
+
+`bpf_must_pointer_registers_before` (target_upstream_jit_request.py:4034-4046)
+classifies `BPF_LDDW` by `pointer_address_places`, `CALL` by
+`pointer_result_call_places`, and every `instruction_class == 1` load (all
+`BPF_LDX_*`, including the `LDXDW` reload at 116522) as killing its destination.
+Stack stores (`instruction_class == 3`) fall through every branch, so `fp-24`
+is never recorded and the reload can never restore a pointer class. The call
+site 116523 therefore contributes no `verifier_pointer_argument_bindings`
+entry, `pointer_result_places` never contains it, and the scalarization
+candidate builder has nothing to key on — even though the file-16077 copy is
+exactly the "pointer copied then integerized" shape the mechanism already
+handles 144 times.
+
+Note the log's instruction indices are shifted relative to the file (an
+artifact of the verifier's own printing), so the spill is *shown* at 116507 in
+the log while the file has it at 116509. All of the above uses file indices.
+
 Value-space check: every layout symbol VA is `runtime_virtual_base + offset`
 (`0xffffffff90000000 + off`, verified over the whole `runtime-symbols.ndjson`),
 spanning `0xffffffff90000758 .. 0xffffffff9086a000`. The arena user address
