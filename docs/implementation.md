@@ -1591,6 +1591,51 @@ than through the addend, and it is why the earlier "root cause: address
 substitution" paragraph is right about the defect even though its proposed
 mechanism (a scalar addend) cannot pass the verifier either.
 
+**The LLVM side already proves the property this needs (fix surface found).** The
+sidecar the gate used (`.build/tujr-llvmid-image-guarded/llvm-pointer-provenance.json`)
+already carries a `kfree` relation, and its own fields name exactly the shape of
+the `__pa` site:
+
+```
+function: kfree            parameter_index: 0     conversion_bits: 64
+integer_use_closure: "scalar-only-getelementptr-index"
+address_influencing_gep_count: 2
+guard_predicate: "ult"     guard_lower_bound: 17
+call_site_count: 680       object_pointer_call_site_count: 631
+```
+
+Matching it to the IR (`successor.resolved.ll` 64400-64415) makes the mapping
+exact — this *is* the emitted body, and the arithmetic the verifier refuses is
+`__phys_addr_nodebug` inlined into `kfree`:
+
+```
+64400: %2  = icmp ult ptr %0, inttoptr (i64 17 to ptr)   ; the ZERO_OR_NULL_PTR guard
+64404: %4  = ptrtoint ptr %0 to i64                       ; the integer conversion
+64409: %9  = load i64, ptr @phys_base
+64410: %10 = load i64, ptr @page_offset_base
+64411: %11 = sub i64 -2147483648, %10
+64412: %12 = select i1 %8, i64 %9, i64 %11                ; the two-arm addend
+64413: %13 = add i64 %7, %12
+64414: %14 = lshr i64 %13, 12                             ; __pa() >> 12
+64415: %15 = getelementptr %struct.page, ptr %6, i64 %14  ; index the page array
+```
+
+So `pointer_integer_closure_is_scalar`
+(`ebpfos_pointer_provenance_pass.cpp:6782`) has already proved, in the source,
+that this `ptrtoint` result flows only through integer ops into a **getelementptr
+index** (`address_influencing_gep_count = 2`), never into a pointer, and that the
+non-NULL edge is crossed on every path to it. That is the fact the packed form
+needs and does not have: the result is consumed as an array *index*, not as a
+base, so the correct lowering is not a cast of the argument but making the
+index arithmetic integer-only in a form the verifier accepts.
+
+That is also why the earlier casts at 16090/16098/… do not help this site: they
+are applied where a *pointer word is dereferenced*, and at 16078 the value is an
+index into `vmemmap_base`, i.e. a different consumer. The generic fix belongs in
+the LLVM/packer contract that carries this relation's
+`scalar-only-getelementptr-index` character to the packed bytes; it is not a
+per-site cast and not a value substitution.
+
 The new frontier is the byte-store loop in component `sha256:5daa0fc1…` (entry
 133983), rejected with `R0 unbounded memory access`. Its root cause is now
 isolated to the exact bytes, and it is **a missing arena cast, not a missing
