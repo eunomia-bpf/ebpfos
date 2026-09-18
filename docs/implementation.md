@@ -1509,6 +1509,56 @@ value escapes the frame into a `BPF_PSEUDO_CALL` (body index 38), which is a
 proof this walk cannot see. This is the number to improve without reintroducing
 value reasoning: 1106 is a real, reproducible, identity-verified baseline.
 
+**The verifier semantics that decide this site (read from the pinned kernel).**
+The rejection at 16078 is a *type* rejection with an exact source rule:
+
+```
+adjust_ptr_min_max_vals  (kernel/kernel/bpf/verifier.c:14371)
+  -> check_reg_sane_offset_scalar(off_reg)          (:14001)
+       if (smin == S64_MIN)                          (:14015)
+         "math between %s pointer and register with unbounded min value"
+```
+
+`off_reg` is `r1`, produced by `16074: r2 = *(u64 *)(r1 +0)` (a load, so
+`smin = S64_MIN`) and `16076: r1 -= r2`. The load is executed before the branch
+target, so both arms reach 16078 and neither can avoid it. Confirmed against the
+frozen runtime: `phys_base = 0` and `page_offset_base = 0x100000000000`
+(`EBPFOS_ARENA_BASE` in the pagebase runtime), so the fall-through addend
+`-2^31 - page_offset_base` is far over `BPF_MAX_VAR_OFF` (`1<<29`, :14021).
+
+**There is exactly one mechanism that admits this arithmetic, and it is a type,
+not a bound.** `check_alu_op` short-circuits before any offset check:
+
+```
+kernel/kernel/bpf/verifier.c:15710-15727
+  if (dst_reg->type == PTR_TO_ARENA || (src_reg && src_reg->type == PTR_TO_ARENA)) {
+          ...
+          /* Any arithmetic operations are allowed on arena pointers */
+          return 0;
+  }
+```
+
+`PTR_TO_ARENA` is deliberately absent from the pointer-type switch in
+`adjust_ptr_min_max_vals` (:14426-14453), so map-value/storage/packet pointers go
+through the offset checks and arena pointers do not. That is why the wide path's
+`134080: addr_space_cast(r1, 0, 1)` reaches `R1=arena` and its store at 134081 is
+admitted, while the `__pa` path's `r6` stays `PTR_TO_MAP_VALUE` through 16078.
+
+Consequences, stated plainly:
+
+* The address-substitution framing above (`__pa` needs the symbol VA as a scalar)
+  is **not** what this site needs. A scalar addend still fails
+  `check_reg_sane_offset_scalar`, and probe 3 already measured that even a bounded
+  constant is rejected (`results/upstream-jit-boundprobe-kvm-20260917/`).
+* The only lever is making the value `PTR_TO_ARENA` before the arithmetic. The
+  component already contains that form 12 times (casts at 16090, 16098, 16106,
+  16112, 16115, 16119, 16121, 16124, 16135, 16139, 16146, 16152) — but not at
+  16077, which is before all of them.
+* Because `arena_pointer_load_casts` runs on the *packed* program and this site's
+  base arrives as the callee's `MPV` argument, the cast is not inserted there.
+  That is the concrete gap, and it is now a semantics question with a source
+  citation rather than a guess.
+
 The new frontier is the byte-store loop in component `sha256:5daa0fc1…` (entry
 133983), rejected with `R0 unbounded memory access`. Its root cause is now
 isolated to the exact bytes, and it is **a missing arena cast, not a missing
