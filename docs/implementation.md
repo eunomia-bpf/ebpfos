@@ -1604,6 +1604,30 @@ one component: two independent builds on two different code offsets spend 100% o
 the instruction budget inside it and nowhere else. It also means the copy-extent
 relation is the whole critical path — no other component contributes.
 
+**The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
+dropped 7094 -> 4346 casts by argument (same register, no branch target between,
+no write between). Checked against the shipped bytes rather than the argument:
+
+```
+manifest slot1_arena_pointer_casts   4346
+casts physically present in program  4346   (counted as bf <r> 1 1)
+"invalid mem access" in the gate log    0   (also 0 in the pre-dedup gate)
+```
+
+So the metadata matches what shipped, and the verifier accepts the reduced cast
+set: no `invalid mem access` anywhere in either log. What I could **not** prove
+from the artifacts is the deduper's dominance claim itself — its inputs (the
+pre-lowering program) are not preserved, re-running `generate` fails on the
+unrelated scheduler-layout check, and my synthetic probes did not reproduce the
+scan's `MPV`/`WORD` classification. The measured facts (`peak_states 2422 ->
+461`, instructions 145483 -> 142735, casts 7094 -> 4346, frontier unchanged at
+the complexity limit) are the lane's and are consistent with the shipped hashes;
+the dominance proof is by construction and remains unindependently re-derived.
+
+That is worth stating because this change *deletes* instructions: if the dominance
+condition were ever wrong, the failure mode is a shipped dereference with no cast,
+which is exactly what `invalid mem access` would report — and it reports nothing.
+
 **The verifier semantics that decide this site (read from the pinned kernel).**
 The rejection at 16078 is a *type* rejection with an exact source rule:
 
