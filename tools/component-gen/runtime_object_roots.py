@@ -38,3 +38,23 @@ def bind_roots(records: Sequence[Mapping], segments: Sequence[Mapping],
         bound[identity] = dict(record, offset=offset, bytes=size,
                                segment_identity=segment.get("id"))
     return bound
+
+
+def arena_user_address(binding: Mapping, arena_user_base: int) -> int:
+    """Return the exact successor-visible address of a bound runtime object.
+
+    A runtime-object binding is already the authenticated relation between an
+    LLVM root and one owned runtime segment.  Its verifier representation must
+    therefore use the successor arena address, not the host-side map-value
+    address of a temporary object view.
+    """
+    offset = binding.get("offset")
+    size = binding.get("bytes")
+    arena_bytes = binding.get("runtime_arena_bytes")
+    if (type(arena_user_base) is not int or arena_user_base < 0 or
+            type(offset) is not int or type(size) is not int or
+            type(arena_bytes) is not int or offset < 0 or size <= 0 or
+            offset + size > arena_bytes or
+            arena_user_base + offset >= 1 << 64):
+        raise ValueError("runtime object has no valid successor arena address")
+    return arena_user_base + offset
