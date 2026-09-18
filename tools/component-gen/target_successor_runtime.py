@@ -4195,6 +4195,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     kmalloc_caches = runtime_symbol_by_name.get("kmalloc_caches")
     slab_state = runtime_symbol_by_name.get("slab_state")
     vmemmap_base_symbol = runtime_symbol_by_name.get("vmemmap_base")
+    page_offset_base_symbol = runtime_symbol_by_name.get("page_offset_base")
     contig_page_data = runtime_symbol_by_name.get("contig_page_data")
     boot_pageset = runtime_symbol_by_name.get("boot_pageset")
     boot_zonestats = runtime_symbol_by_name.get("boot_zonestats")
@@ -4211,7 +4212,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if (kmalloc_caches is None or
             kmalloc_caches["bytes"] != (len(kmalloc_sizes) + 1) * 8 or
             slab_state is None or slab_state["bytes"] != 4 or
-            vmemmap_base_symbol is None or vmemmap_base_symbol["bytes"] != 8):
+            vmemmap_base_symbol is None or vmemmap_base_symbol["bytes"] != 8 or
+            page_offset_base_symbol is None or
+            page_offset_base_symbol["bytes"] != 8):
         fail("compiled Linux allocator root state is absent")
     if (contig_page_data is None or
             contig_page_data["bytes"] != pglist_data_layout["bytes"] or
@@ -4241,6 +4244,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     successor_vmemmap_base = virtual_base + vmemmap_offset - first_pfn * 64
     write_unsigned(buffer, vmemmap_base_symbol["virtual_offset"],
                    successor_vmemmap_base, 8, "successor vmemmap base")
+    if physical_base > RUNTIME_LAYOUT_ARENA_USER_BASE:
+        fail("successor physical base exceeds its arena user address")
+    # Canonical pointers stored in the runtime image use the arena user VMA,
+    # not the donor kernel's direct map.  Linux __pa() subtracts
+    # page_offset_base on that address-space arm, so bind the compiled root to
+    # the unique translation that maps every arena offset to the corresponding
+    # successor physical offset.
+    successor_page_offset_base = (
+        RUNTIME_LAYOUT_ARENA_USER_BASE - physical_base)
+    write_unsigned(buffer, page_offset_base_symbol["virtual_offset"],
+                   successor_page_offset_base, 8,
+                   "successor arena page offset base")
 
     # Materialize the CONFIG_SPARSEMEM_EXTREME topology for exactly the PFNs
     # owned by the successor allocator.  Section/root geometry and the
@@ -4347,6 +4362,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         application_allocator_start_page
     allocator_state["reserved_pages"] = 0
     allocator_state["vmemmap_base"] = successor_vmemmap_base
+    allocator_state["page_offset_base"] = successor_page_offset_base
     allocator_state["cache_pools"] = len(cache_plans)
     allocator_state["cache_objects"] = sum(
         value["capacity"] for value in cache_plans)
