@@ -1571,33 +1571,38 @@ base (frame5's path, where `r8`/`r7` are `arena` at the call), and at least one
 reaches it with a bare `map_value` (frame4's `16151`, whose caller frame shows
 `R6=map_value R7=arena R8=arena` and passes `r1 = r6`).
 
-This is why widening the cast predicate cannot work: the defect is not in how
-the scan classifies a base, it is that one call site passes a `map_value` where
-the component's semantics require the arena address. The fix belongs at that
-call site (materialise the arena word as the argument), and it is a source/LLVM
-representation question, not a packer-classification one. The 140 call sites
-make the blast radius checkable before any change: only the sites that pass a
-non-arena base need the argument changed.
+So the offending call site passes a `map_value` where the component's semantics
+need the arena address. Whether the repair is at that call site or in the cast
+scan is settled by measurement rather than by argument: the next paragraph shows
+the scan *does* fire on this site once its predicate admits an `MPV` base, so
+both levers exist and the choice is about blast radius. The 140 call sites make
+that checkable before any change.
 
-**Blind `MPV` widening measured and disproved.** The paragraph above proposed
-that the base is `MPV` and the `WORD` rule misses it. That was tested offline
-against the reconstructed pre-lowering program (the shipped request minus the
-two-instruction arena binder), without touching the owned packer file, by
-widening the recording predicate from `base == WORD` to `base in (WORD, MPV)`:
+**`MPV` widening measured: it does fire on this site (corrected).** The earlier
+claim here that widening "still misses" the byte path was an artifact of a buggy
+membership test — `134051 in set_of_(index, register)_tuples` is always false.
+Re-measured with the correct test, widening the recording predicate from
+`base == WORD` to `base in (WORD, MPV)`:
 
 ```
 base casts    4933
 fixed casts  12649      (+7716, 0 removed)
-byte path at pre 134051 (post 134053): still NOT cast
+byte path at pre 134051 (post 134053): ADDED
+added in 134040..134060: [134051, 134054, 134057, 134060]
 ```
 
-So the class reaching that store base is neither `WORD` nor `MPV` under the
-current transfer, and blind widening would change 7716 sites while still missing
-the one that matters. The incompleteness is earlier: the class is not
-propagated to the store base at all (the base is `r0`, set by `133983: r0 = r1`
-from the callee argument, and the store block at 134049-134053 is reached
-through the `134047 jge` / `134050 goto` pair). The fix must start from why the
-transfer loses the class there, not from widening the acceptance test.
+So the diagnosis in the previous paragraph is right and the class at that store
+base really is `MPV` (confirmed by dumping the converged scan state:
+`pre 134051: op=73 r0=MPV r1=MPV r4=PLAIN slots={-24: MPV, -16: PLAIN, -8: MPV}`).
+The rejection is exactly the `base == WORD` test refusing an `MPV` base.
+
+What is *not* yet established is whether widening is the right fix, because it
+adds 7716 casts, not one. Each is a store or load base classified `MPV`; some
+are legitimate (the wide path's own base) and some may be ordinary map-value
+accesses that must stay uncast. The blast radius is the work: classify the 7716
+added sites before shipping any of them. Probe 2's objection still applies to
+any site whose value is not an arena address, so widening cannot be justified by
+"the verifier accepts it".
 
 The packer is owned by a live lane (`target_upstream_jit_request.py` unchanged
 since 17:44), so this is recorded rather than edited.
