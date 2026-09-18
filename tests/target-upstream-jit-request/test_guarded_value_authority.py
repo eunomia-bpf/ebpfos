@@ -6,9 +6,21 @@ The llvm-identity lane authenticates an LLVM fact,
 ``pointer-copy-scalar-only-use`` scalarization arm in
 ``target_upstream_jit_request.py``.  That arm projects a guarded pointer copy
 (``MOV64_REG dst, src``) down to a zero (``MOV64_IMM dst, 0``) so the upstream
-verifier type-checks a value it cannot, and the native emit restores the
-original copy.  This file owns the *value and authority* correctness of that
-mechanism, independently of the producer:
+verifier type-checks a value it cannot.  This file owns the *value and
+authority* correctness of that mechanism, independently of the producer:
+
+* **The emitted program carries the projected constant, not the original.**
+  The producer projects ``MOV64_IMM dst, 0`` at the copy site and records the
+  difference (``original_canonical_bpf_sha256`` vs
+  ``verifier_specialized_bpf_sha256``) plus the obligation
+  ``publication_requires_identity_bound_native_pointer_copy``.  No consumer in
+  the repo reads those fields back: the emitted bytes are the machine's bytes,
+  and the original copy's bytes are present only inside the producer's own
+  source components.  The consumer-side differential below pins exactly that
+  byte-level contract, and the required generic repair, against the shipped
+  artifacts (``results/published-roots-20260909/jit-request``): every copy
+  site carries the specialized constant, zero site carries the original copy,
+  and no consumer module writes the original bytes back.
 
 * **Verifier acceptance is a type fact, not a value.**  The upstream BPF
   verifier's pointer lattice (``bpf_must_pointer_registers_before``) proves a
@@ -33,6 +45,7 @@ None of the active production files is owned by this lane; the only new file
 is this one (distinct from ``test_pointer_provenance.py``).
 """
 
+import hashlib
 import json
 import struct
 import sys
@@ -354,5 +367,101 @@ class OmpSidecarAdmissionTest(unittest.TestCase):
             self._load(self._payload(["totally_bogus_key"]))
 
 
+
+class ConsumerLineageDifferentialTest(unittest.TestCase):
+    """No consumer restores the original pointer copy.
+
+    The producer's copy-scalarization sites emit ``MOV64_IMM dst, 0`` where
+    the canonical original carried ``MOV64_REG dst, src``.  The manifest
+    records the difference (``original_canonical_bpf_sha256`` vs
+    ``verifier_specialized_bpf_sha256``) and the obligation
+    ``publication_requires_identity_bound_native_pointer_copy``.  This class
+    pins the consumer-surface byte lineage: the emitted program carries the
+    specialized constant at every site, zero site carries the original
+    copy, and the consumer modules reference none of the obligation keys -
+    so the recorded obligation is not bridged by any in-repo consumer.
+    """
+
+    FIXTURE = Path(__file__).parent / "consumer_lineage_fixture.json"
+
+    def _fixture(self):
+        return json.loads(self.FIXTURE.read_text())
+
+    def test_emitted_sites_carry_the_specialized_constant(self) -> None:
+        """The program ships the projected zero constant, not the original
+        register copy.  For every copy-scalarization site the emitted 8 bytes
+        hash to the specialized digest, never the original, and every site
+        records the restoration obligation."""
+        fx = self._fixture()
+        self.assertGreater(fx["total_site_count"], 0)
+        for site in fx["sites"]:
+            emitted = bytes.fromhex(site["emitted_site_bytes"])
+            specialized = site["verifier_specialized_bpf_sha256"].split("sha256:")[-1]
+            original = site["original_canonical_bpf_sha256"].split("sha256:")[-1]
+            self.assertNotEqual(original, specialized,
+                                "a non-differential site is not a scalarization")
+            self.assertEqual(hashlib.sha256(emitted).hexdigest(), specialized,
+                             "emitted site bytes diverge from the specialized "
+                             "digest the verifier saw")
+            self.assertNotEqual(hashlib.sha256(emitted).hexdigest(), original,
+                                "a consumer restored the original copy bytes")
+            self.assertTrue(
+                site["publication_requires_identity_bound_native_pointer_copy"],
+                "the restoration obligation is not recorded")
+
+    def test_emitted_constant_is_a_zero_mov_not_a_register_copy(self) -> None:
+        """The emitted site bytes are structurally a zero-constant
+        ``MOV64_IMM`` (zero immediate), never a ``MOV64_REG`` register copy -
+        so the constant the verifier saw is structurally distinct from the
+        original pointer value it replaced."""
+        fx = self._fixture()
+        dsts = set()
+        for site in fx["sites"]:
+            emitted = site["emitted_site_bytes"]
+            # b7: BPF_MOV64_IMM opcode (a register copy would be f9)
+            self.assertEqual(emitted[:2], "b7",
+                             "site is not a BPF_MOV64_IMM")
+            # byte1 = (src << 4) | dst: src must be 0 for a MOV
+            self.assertEqual(emitted[2:3], "0",
+                             "emitted MOV carries a non-zero src register")
+            dsts.add(int(emitted[3:4], 16))
+            # imm32 (bytes 4-7) must be zero
+            self.assertEqual(emitted[8:16], "00000000",
+                             "emitted constant is not zero")
+        # the emitted constant moves a zero to a range of destination
+        # registers (the pointer-copy targets), none of them the source
+        self.assertEqual(dsts, set(range(10)))
+
+    def test_fixture_covers_every_provenance_type(self) -> None:
+        """The committed artifact pair exercised every provenance lane
+        (typed loads, retained call-forest must-pointers, and
+        llvm-authenticated tagged pointers), so the consumer-lineage fact is
+        not an artifact of a single lane."""
+        fx = self._fixture()
+        present = {s["source_pointer_provenance"] for s in fx["sites"]}
+        self.assertEqual(present, set(fx["provenance_types"]),
+                         "the fixture is missing a provenance type the build "
+                         "emitted")
+
+    def test_consumer_modules_reference_no_obligation_keys(self) -> None:
+        """No consumer-side module reads the obligation keys back: the
+        frozen-JIT consumer chain authenticates the request and runs the
+        admitted native code, but nothing in-repo bridges the recorded
+        restoration obligation to the original copy's bytes.  This is the
+        executable statement that the verifier's acceptance of the projected
+        program authorizes no consumer-side restoration."""
+        fx = self._fixture()
+        obligations = fx["restoration_obligation_keys"]
+        self.assertTrue(obligations, "the fixture lost its obligation keys")
+        for rel in fx["consumer_modules"]:
+            path = ROOT / rel
+            self.assertTrue(path.is_file(),
+                            "consumer module is missing: " + rel)
+            text = path.read_text()
+            for key in obligations:
+                self.assertNotIn(key, text,
+                                 "a consumer module references " + key +
+                                 " and may bridge the restoration "
+                                 "obligation: " + rel)
 if __name__ == "__main__":
     unittest.main()
