@@ -313,6 +313,7 @@ selfhost-successor-closure-check:
 	@python3 tests/test_source_pointer_storage.py
 	@python3 tests/llvm-guarded-pointer-integer/test_guarded_pointer_integer.py
 	@python3 tests/llvm-guarded-pointer-integer/test_successor_address_window.py
+	@python3 tests/llvm-guarded-pointer-integer/test_arena_cast_dedupe.py
 	@python3 tests/llvm-guarded-pointer-integer/test_projected_constant_observability.py
 	@python3 tests/allocator-forwarding/test_forwarding.py
 	@python3 tests/target-source-closure/test_kmalloc_sizes.py
