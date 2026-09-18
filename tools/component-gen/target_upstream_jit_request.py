@@ -8925,11 +8925,23 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         verifier_terminations += 1
     if pointer_result_places or pointer_result_portal_places:
         pointer_result_entry = len(program)
-        placeholder = bytearray(24)
+        # Model a dropped pointer-returning call by the value the successor
+        # actually returns: a stored pointer word, which is an arena user
+        # address (RUNTIME_LAYOUT_ARENA_USER_BASE + object offset). Handing
+        # back the slot-1 map value instead returns a host ARRAY address,
+        # which is not an equivalent representation across calls or ptrtoint
+        # -- the same reason a certified arena root is materialised as its
+        # successor address. It is also why every object allocated through
+        # this stub reaches __pa() as a PTR_TO_MAP_VALUE and is rejected
+        # doing address arithmetic; a loaded word is a scalar there, and the
+        # existing arena-cast lowering supplies the ADDR_SPACE_CAST wherever
+        # it is dereferenced.
+        placeholder = bytearray(32)
         placeholder[0] = BPF_LDDW
         placeholder[1] = BPF_PSEUDO_MAP_VALUE << 4
         struct.pack_into("<i", placeholder, 4, 1)
-        placeholder[16] = BPF_EXIT
+        placeholder[16] = BPF_LDX_DW
+        placeholder[24] = BPF_EXIT
         program.extend(placeholder)
         verifier_terminations += 1
         pointer_result_identity = source_component.stable_id(
