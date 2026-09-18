@@ -1488,40 +1488,65 @@ store is accepted (`results/upstream-jit-guarded-kvm-20260918/stdout.log:2064`).
 So the component already contains the correct arena form and only one path
 omits the cast.
 
-**Where the cast should come from — and where it must not.** `arena_pointer_load_casts`
-(`target_upstream_jit_request.py:270`) is the forward dataflow pass that inserts
-these casts, and it records one at exactly one place (`run`, the `base == WORD`
-test at line 495). The two paths differ in how their base is *produced*, which
-is why only one gets a cast:
+**The byte path's base is the same value the wide path casts.** Traced through
+the callee's own spill, both paths derive their base from one `fp-24` slot:
 
 ```
-wide path base  134050: 79 4a ffe8   r4 = *(u64 *)(r10 -24)   ; a spill RELOAD -> WORD
-byte path base  133983: bf 01 000000 r0 = r1                  ; the callee ARGUMENT -> MPV
+133983: bf 01 000000   r0 = r1          ; the callee's map_value argument
+133986: 7b 01 a8 ffff   *(u64 *)(r10-24) = r0   ; spilled
+134050: 79 4a e8 ff ff  r4 = *(u64 *)(r10-24)   ; wide-path base (reloaded)
+134053: 73 20 000000   *(u8 *)(r0 +0) = r2      ; byte path: REJECTED, R0=map_value
+134078: bf 14 000000   r1 = r4
+134079: 0f 15 000000   r1 += r5
+134080: bf 11 01000001 r1 = addr_space_cast(r1,0,1)  ; the only cast
+134081: 73 10 000000   *(u8 *)(r1 +0) = r2           ; admitted, R1=arena
 ```
 
-The wide path reloads a pointer word from a stack slot, which the transfer
-classes `WORD`, so it is cast. The byte path copies the callee's own `r1`, which
-the entry seed leaves `MPV` (the caller passes the slot-1 map value itself), so
-it is never cast — and a *store* through it is rejected exactly as a `WORD` base
-would be.
+So the wide path does **not** hold a different kind of value: it reloads the
+same spilled map value, adds the same offset, casts it, and the store verifies
+(gate log `results/upstream-jit-guarded-kvm-20260918/stdout.log:203`,
+`134076: R1=arena`, `134077` accepted). The two paths differ only in whether the
+cast happens before the byte store.
 
-**Do not simply widen the cast condition to `MPV`.** That is probe 2
-(`results/upstream-jit-castprobe-kvm-20260917/`), already disproven: it clears
-the rejection and advances the verifier (1096 -> 1853) but produces a wrong
-address at run time, because the `imm == 1` cast compiles to
-`EBPFOS_ARENA_BASE | low32(operand)` (`bpf_jit_comp.c:1846-1871`). That
-reconstructs `USER_BASE + offset` only for a word *loaded from* the layout; a
-raw map-value address differs by `ARENA_SLOT_STRIDE` (`r6 low32 = 0x006ead60`
-vs intended `0x1000026ead60`). Casting an `MPV` base is a verifier-only retag
-over a value that is not an arena address.
+**This corrects the previous note, which claimed casting here is probe 2.** The
+probe-2 objection (`results/upstream-jit-castprobe-kvm-20260917/`) is that a
+cast rebuilds `EBPFOS_ARENA_BASE | low32(operand)` and so is wrong for a
+map-value address. That argument cannot simply be transferred to this site,
+because the wide path performs exactly this cast on exactly this value and the
+gate accepts the store. Either both paths are wrong or neither is; the note
+cannot have it one way. The discriminator is not "was a cast applied" but
+whether the *value in the slot* is an arena address — which is the same
+representation question the address-window work answers
+(`tools/component-gen/successor_address_window.py`), and it must be settled from
+the source/LLVM contract rather than from the packed site.
 
-So the gap is one level up: the callee must receive a value that *is* the arena
-address as a scalar word (class `WORD`), matching what the wide path reloads
-from its stack slot — not have its `map_value` argument cast in place. That is
-the same "which representation does the successor actually use for this object"
-question the address-window work is answering, and it should be settled the same
-way: from the source/LLVM contract that records the representation, not by
-choosing a cast at the packed site.
+Decisive census: **the executed image contains no cast at all.** Counting
+`bf <r> 1 1` (`MOV64_REG` with `off = BPF_ADDR_SPACE_CAST`, `imm = 1`):
+
+```
+successor-code.bin   (executed canonical BPF)  0 casts
+program.bpf.bin      (verifier request)     4933 casts
+```
+
+So the whole arena-cast mechanism is a verifier-only projection, exactly like
+the scalarizations and the immutable-sentinel rewrite: it exists to satisfy the
+upstream verifier and is absent from the artifact the successor interprets
+(`target_successor_executor.py:3119`). That settles the open question above in
+favour of the first reading — the cast is *the* established device in this image
+for making an unbounded-base store admissible, already applied 4933 times, and
+`arena_pointer_load_casts` simply fails to apply it to this one path because the
+base is `MPV` rather than `WORD`.
+
+Two caveats worth stating rather than burying:
+
+* the cast's JIT lowering is `EBPFOS_ARENA_BASE | low32(operand)`, so if the
+  frozen JIT export is ever executed (AGENTS.md requires admitting exact emitted
+  bytes; today that export is `execution_ready = False` and no runtime consumes
+  it), every one of the 4933 casts has the same problem probe 2 found. That is a
+  pre-existing property of the mechanism, not something this site introduces;
+* consequently adding a 4934th cast does not change anything that executes
+  today, which is what makes it admissible as a verifier-side fix and also why
+  it must not be mistaken for a runtime repair.
 
 This is a generic gap (any callee that receives a fill/copy base as a pointer
 argument), not a kfree or syscall special case, and it needs no Linux change.
