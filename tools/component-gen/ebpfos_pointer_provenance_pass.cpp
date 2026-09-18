@@ -93,6 +93,7 @@ LLVMValueRef LLVMGetParam(LLVMValueRef, unsigned);
 LLVMValueRef LLVMIsAConstantInt(LLVMValueRef);
 LLVMValueRef LLVMIsAConstantExpr(LLVMValueRef);
 LLVMValueRef LLVMIsAGlobalVariable(LLVMValueRef);
+LLVMValueRef LLVMIsAInstruction(LLVMValueRef);
 LLVMValueRef LLVMIsAAllocaInst(LLVMValueRef);
 LLVMValueRef LLVMIsACallInst(LLVMValueRef);
 LLVMValueRef LLVMIsAStoreInst(LLVMValueRef);
@@ -6678,6 +6679,585 @@ void emit_runtime_object_roots(std::ostream &out, LLVMModuleRef module,
   out << "\n  ],\n";
 }
 
+// ---------------------------------------------------------------------------
+// Guarded pointer/integer address conversions.
+//
+// A source function that converts one of its own pointer parameters into an
+// integer address compiles to a plain register copy, so the canonical BPF
+// operand keeps its pointer type and the upstream verifier refuses the integer
+// arithmetic that follows -- even where the callee has already excluded the
+// NULL callers itself. This relation authenticates, from the source LLVM
+// alone, the two facts such a site needs:
+//
+//   * every path from the function entry to the conversion crosses an edge on
+//     which the converted parameter is proved non-NULL, so the conversion is
+//     unreachable whenever a caller passed NULL; and
+//   * the integer the conversion produces is consumed only as an integer. It
+//     may index a getelementptr, whose result takes the base operand's
+//     provenance, but it never becomes a dereferenced pointer of its own, so
+//     projecting it to an unknown scalar removes no access check.
+//
+// It also records what every call site passes in that parameter, so a consumer
+// intersects per-call object identities over the call forest it actually
+// retains instead of over the whole source module. Nothing here rewrites IR:
+// the relation is evidence, and the runtime value of the conversion is
+// unchanged.
+// ---------------------------------------------------------------------------
+
+// One source function that calls the converting function, with the weakest
+// class any of its calls passes in the converted parameter.
+struct PointerIntegerCaller {
+    std::string function;
+    uint64_t call_count = 0;
+    std::string argument_class;
+    std::string object_identity;
+};
+
+struct GuardedPointerIntegerConversion {
+    LLVMValueRef function = nullptr;
+    std::string function_name;
+    unsigned parameter_index = 0;
+    unsigned conversion_instruction_ordinal = 0;
+    unsigned conversion_bits = 0;
+    unsigned guard_compare_instruction_ordinal = 0;
+    unsigned guard_branch_instruction_ordinal = 0;
+    unsigned guard_predicate = 0;
+    uint64_t guard_lower_bound = 0;
+    unsigned guard_nonnull_successor_index = 0;
+    unsigned integer_use_instruction_count = 0;
+    bool address_taken = false;
+    uint64_t call_site_count = 0;
+    uint64_t null_constant_call_sites = 0;
+    uint64_t object_pointer_call_sites = 0;
+    uint64_t integer_derived_call_sites = 0;
+    uint64_t unclassified_call_sites = 0;
+    bool callers_complete = false;
+    std::vector<PointerIntegerCaller> callers;
+};
+
+std::string llvm_unsigned_predicate_name(unsigned predicate) {
+    switch (predicate) {
+    case 32: return "eq";
+    case 33: return "ne";
+    case 34: return "ugt";
+    case 35: return "uge";
+    case 36: return "ult";
+    case 37: return "ule";
+    default: return "";
+    }
+}
+
+// A pointer-typed constant with a known address value: a null pointer, an
+// inttoptr of a constant, or a plain constant integer operand.
+bool constant_pointer_address(LLVMValueRef value, uint64_t &address) {
+    static constexpr unsigned llvm_inttoptr_opcode = 40;
+    if (!value)
+        return false;
+    if (LLVMIsAConstantInt(value)) {
+        address = LLVMConstIntGetZExtValue(value);
+        return true;
+    }
+    if (LLVMIsAConstantExpr(value) &&
+        LLVMGetConstOpcode(value) == llvm_inttoptr_opcode &&
+        LLVMGetNumOperands(value) == 1 &&
+        LLVMIsAConstantInt(LLVMGetOperand(value, 0))) {
+        address = LLVMConstIntGetZExtValue(LLVMGetOperand(value, 0));
+        return true;
+    }
+    if (LLVMIsNull(value)) {
+        address = 0;
+        return true;
+    }
+    return false;
+}
+
+// The integer a ptrtoint produces must stay an integer. getelementptr accepts
+// it as an index only: a pointer derived from the index carries the base
+// operand's provenance, not this conversion's.
+bool pointer_integer_closure_is_scalar(LLVMValueRef conversion,
+                                       unsigned &closure_instructions) {
+    static constexpr unsigned maximum_pointer_integer_closure = 512;
+    static constexpr unsigned llvm_getelementptr_opcode = 29;
+    static constexpr unsigned llvm_icmp_opcode = 42;
+    static const std::vector<unsigned> integer_opcodes = {
+        8,  /* add */   10, /* sub */   12, /* mul */
+        20, /* shl */   21, /* lshr */  22, /* ashr */
+        23, /* and */   24, /* or */    25, /* xor */
+        30, /* trunc */ 31, /* zext */  32, /* sext */
+        44, /* phi */   46, /* select */
+    };
+    std::vector<LLVMValueRef> pending{conversion};
+    std::vector<LLVMValueRef> seen;
+    while (!pending.empty()) {
+        LLVMValueRef value = pending.back();
+        pending.pop_back();
+        if (std::find(seen.begin(), seen.end(), value) != seen.end())
+            continue;
+        seen.push_back(value);
+        if (seen.size() > maximum_pointer_integer_closure)
+            return false;
+        for (LLVMValueRef user : value_users(value)) {
+            const unsigned opcode = LLVMGetInstructionOpcode(user);
+            if (opcode == llvm_getelementptr_opcode) {
+                if (LLVMGetOperand(user, 0) == value)
+                    return false;
+                continue;
+            }
+            if (opcode == llvm_icmp_opcode)
+                continue;
+            if (std::find(integer_opcodes.begin(), integer_opcodes.end(),
+                          opcode) == integer_opcodes.end())
+                return false;
+            pending.push_back(user);
+        }
+    }
+    closure_instructions = static_cast<unsigned>(seen.size()) - 1;
+    return true;
+}
+
+bool block_reaches_without_edge(LLVMValueRef function,
+                                LLVMBasicBlockRef target,
+                                LLVMValueRef removed_branch,
+                                unsigned removed_successor) {
+    LLVMBasicBlockRef entry = LLVMGetFirstBasicBlock(function);
+    if (!entry)
+        return true;
+    std::vector<LLVMBasicBlockRef> pending{entry};
+    std::vector<LLVMBasicBlockRef> seen;
+    while (!pending.empty()) {
+        LLVMBasicBlockRef block = pending.back();
+        pending.pop_back();
+        if (block == target)
+            return true;
+        if (std::find(seen.begin(), seen.end(), block) != seen.end())
+            continue;
+        seen.push_back(block);
+        LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+        if (!terminator)
+            continue;
+        for (unsigned index = 0; index < LLVMGetNumSuccessors(terminator);
+             ++index) {
+            if (terminator == removed_branch && index == removed_successor)
+                continue;
+            pending.push_back(LLVMGetSuccessor(terminator, index));
+        }
+    }
+    return false;
+}
+
+// Find a conditional branch on an unsigned comparison of this parameter whose
+// non-NULL edge every entry path to the conversion must cross. Signed
+// predicates are refused: a kernel virtual address is negative when read as a
+// signed integer, so a signed bound proves nothing about NULL.
+bool parameter_nonnull_guard(LLVMValueRef function, LLVMValueRef parameter,
+                             LLVMBasicBlockRef target,
+                             GuardedPointerIntegerConversion &relation) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+        LLVMValueRef branch = LLVMGetBasicBlockTerminator(block);
+        if (!branch || !LLVMIsABranchInst(branch) ||
+            LLVMGetNumSuccessors(branch) != 2)
+            continue;
+        LLVMValueRef compare = LLVMGetOperand(branch, 0);
+        if (!compare || !LLVMIsAICmpInst(compare))
+            continue;
+        LLVMValueRef left = LLVMGetOperand(compare, 0);
+        LLVMValueRef right = LLVMGetOperand(compare, 1);
+        unsigned predicate = LLVMGetICmpPredicate(compare);
+        uint64_t bound = 0;
+        if (left == parameter && right != parameter) {
+            if (!constant_pointer_address(right, bound))
+                continue;
+        } else if (right == parameter && left != parameter) {
+            if (!constant_pointer_address(left, bound))
+                continue;
+            switch (predicate) {
+            case 34: predicate = 36; break;
+            case 35: predicate = 37; break;
+            case 36: predicate = 34; break;
+            case 37: predicate = 35; break;
+            default: break;
+            }
+        } else {
+            continue;
+        }
+        unsigned nonnull_successor = 0;
+        uint64_t lower_bound = 0;
+        switch (predicate) {
+        case 32: /* parameter == bound */
+            if (!bound)
+                nonnull_successor = 1, lower_bound = 1;
+            else
+                nonnull_successor = 0, lower_bound = bound;
+            break;
+        case 33: /* parameter != bound */
+            if (bound)
+                continue;
+            nonnull_successor = 0;
+            lower_bound = 1;
+            break;
+        case 36: /* parameter <u bound; the false edge proves >=u bound */
+            if (!bound)
+                continue;
+            nonnull_successor = 1;
+            lower_bound = bound;
+            break;
+        case 37: /* parameter <=u bound; the false edge proves >u bound */
+            if (bound == UINT64_MAX)
+                continue;
+            nonnull_successor = 1;
+            lower_bound = bound + 1;
+            break;
+        case 34: /* parameter >u bound */
+            if (bound == UINT64_MAX)
+                continue;
+            nonnull_successor = 0;
+            lower_bound = bound + 1;
+            break;
+        case 35: /* parameter >=u bound */
+            if (!bound)
+                continue;
+            nonnull_successor = 0;
+            lower_bound = bound;
+            break;
+        default:
+            continue;
+        }
+        if (block_reaches_without_edge(function, target, branch,
+                                       nonnull_successor))
+            continue;
+        relation.guard_compare_instruction_ordinal =
+            instruction_ordinal(function, compare);
+        relation.guard_branch_instruction_ordinal =
+            instruction_ordinal(function, branch);
+        relation.guard_predicate = LLVMGetICmpPredicate(compare);
+        relation.guard_lower_bound = lower_bound;
+        relation.guard_nonnull_successor_index = nonnull_successor;
+        return true;
+    }
+    return false;
+}
+
+// What a call site hands to the converted parameter. "object-pointer" means
+// the value is the address of a source object, however it was obtained;
+// "integer-derived-pointer" means an inttoptr made it from a computed integer,
+// which is exactly the case a non-NULL bound must not be allowed to license.
+std::string call_argument_object_identity(LLVMValueRef caller,
+                                          LLVMValueRef argument,
+                                          unsigned depth,
+                                          std::vector<LLVMValueRef> &seen,
+                                          std::string &argument_class) {
+    static constexpr unsigned maximum_argument_identity_depth = 4;
+    static constexpr unsigned llvm_getelementptr_opcode = 29;
+    static constexpr unsigned llvm_inttoptr_opcode = 40;
+    static constexpr unsigned llvm_bitcast_opcode = 41;
+    static constexpr unsigned llvm_addrspacecast_opcode = 60;
+    if (!argument || depth > maximum_argument_identity_depth ||
+        std::find(seen.begin(), seen.end(), argument) != seen.end()) {
+        argument_class = "unclassified";
+        return "unclassified-depth-or-cycle";
+    }
+    seen.push_back(argument);
+    if (LLVMIsNull(argument)) {
+        argument_class = "null-constant";
+        return "null";
+    }
+    if (LLVMIsAGlobalVariable(argument)) {
+        argument_class = "object-pointer";
+        return "global:" + name(argument);
+    }
+    if (LLVMIsAConstantExpr(argument)) {
+        const unsigned opcode = LLVMGetConstOpcode(argument);
+        if (opcode == llvm_inttoptr_opcode) {
+            argument_class = "integer-derived-pointer";
+            return "constant-address";
+        }
+        if ((opcode == llvm_getelementptr_opcode ||
+             opcode == llvm_bitcast_opcode ||
+             opcode == llvm_addrspacecast_opcode) &&
+            LLVMGetNumOperands(argument) >= 1)
+            return call_argument_object_identity(
+                caller, LLVMGetOperand(argument, 0), depth + 1, seen,
+                argument_class);
+        argument_class = "unclassified";
+        return "unclassified-constant-opcode:" + std::to_string(opcode);
+    }
+    for (unsigned index = 0; index < LLVMCountParams(caller); ++index)
+        if (LLVMGetParam(caller, index) == argument) {
+            argument_class = "object-pointer";
+            return "parameter:" + name(caller) + ":" + std::to_string(index);
+        }
+    if (!LLVMIsAInstruction(argument)) {
+        argument_class = "unclassified";
+        return "unclassified-non-instruction";
+    }
+    const unsigned opcode = LLVMGetInstructionOpcode(argument);
+    if (opcode == llvm_inttoptr_opcode) {
+        argument_class = "integer-derived-pointer";
+        return "computed-address:" + name(caller) + ":" +
+               std::to_string(instruction_ordinal(caller, argument));
+    }
+    if (opcode == llvm_getelementptr_opcode ||
+        opcode == llvm_bitcast_opcode || opcode == llvm_addrspacecast_opcode)
+        return call_argument_object_identity(caller,
+                                             LLVMGetOperand(argument, 0),
+                                             depth + 1, seen, argument_class);
+    if (LLVMIsAAllocaInst(argument)) {
+        argument_class = "object-pointer";
+        return "stack:" + name(caller) + ":" +
+               std::to_string(instruction_ordinal(caller, argument));
+    }
+    if (LLVMIsALoadInst(argument)) {
+        argument_class = "object-pointer";
+        return "loaded-pointer";
+    }
+    if (LLVMIsACallInst(argument)) {
+        LLVMValueRef callee = LLVMGetCalledValue(argument);
+        argument_class = "object-pointer";
+        return "call-result:" +
+               (callee && LLVMIsAFunction(callee) ? name(callee)
+                                                  : std::string("indirect"));
+    }
+    if (LLVMIsAPHINode(argument) || LLVMIsASelectInst(argument)) {
+        const bool phi = LLVMIsAPHINode(argument) != nullptr;
+        const unsigned count =
+            phi ? LLVMCountIncoming(argument) : 2U;
+        std::vector<std::string> identities;
+        bool null_only = true;
+        for (unsigned index = 0; index < count; ++index) {
+            LLVMValueRef incoming =
+                phi ? LLVMGetIncomingValue(argument, index)
+                    : LLVMGetOperand(argument, index + 1);
+            std::string incoming_class;
+            const std::string identity = call_argument_object_identity(
+                caller, incoming, depth + 1, seen, incoming_class);
+            if (incoming_class == "null-constant")
+                continue;
+            null_only = false;
+            if (incoming_class != "object-pointer") {
+                argument_class = incoming_class;
+                return identity;
+            }
+            identities.push_back(identity);
+        }
+        if (null_only) {
+            argument_class = "null-constant";
+            return "null";
+        }
+        std::sort(identities.begin(), identities.end());
+        identities.erase(std::unique(identities.begin(), identities.end()),
+                         identities.end());
+        argument_class = "object-pointer";
+        return join_strings(identities, "|");
+    }
+    argument_class = "unclassified";
+    return "unclassified-opcode:" + std::to_string(opcode);
+}
+
+// A caller that passes two different classes is reported at its weakest, so a
+// consumer never reads a stronger identity than every one of its calls holds.
+unsigned pointer_integer_class_rank(const std::string &argument_class) {
+    if (argument_class == "null-constant")
+        return 0;
+    if (argument_class == "object-pointer")
+        return 1;
+    if (argument_class == "integer-derived-pointer")
+        return 2;
+    return 3;
+}
+
+void classify_pointer_integer_call_sites(
+    LLVMValueRef function, unsigned parameter_index,
+    GuardedPointerIntegerConversion &relation) {
+    static constexpr size_t maximum_reported_callers = 4096;
+    std::vector<PointerIntegerCaller> callers;
+    for (LLVMValueRef user : value_users(function)) {
+        if (!LLVMIsACallInst(user) || LLVMGetCalledValue(user) != function ||
+            parameter_index >= LLVMGetNumArgOperands(user)) {
+            relation.address_taken = true;
+            continue;
+        }
+        LLVMValueRef caller = LLVMGetBasicBlockParent(
+            LLVMGetInstructionParent(user));
+        std::vector<LLVMValueRef> seen;
+        std::string argument_class = "unclassified";
+        const std::string identity = call_argument_object_identity(
+            caller, LLVMGetArgOperand(user, parameter_index), 0, seen,
+            argument_class);
+        ++relation.call_site_count;
+        if (argument_class == "null-constant")
+            ++relation.null_constant_call_sites;
+        else if (argument_class == "object-pointer")
+            ++relation.object_pointer_call_sites;
+        else if (argument_class == "integer-derived-pointer")
+            ++relation.integer_derived_call_sites;
+        else
+            ++relation.unclassified_call_sites;
+        const std::string caller_name = name(caller);
+        PointerIntegerCaller *existing = nullptr;
+        for (PointerIntegerCaller &candidate : callers)
+            if (candidate.function == caller_name)
+                existing = &candidate;
+        if (!existing) {
+            callers.push_back({caller_name, 1, argument_class, identity});
+            continue;
+        }
+        ++existing->call_count;
+        if (pointer_integer_class_rank(argument_class) >
+            pointer_integer_class_rank(existing->argument_class)) {
+            existing->argument_class = argument_class;
+            existing->object_identity = identity;
+        } else if (argument_class == existing->argument_class &&
+                   identity != existing->object_identity) {
+            existing->object_identity =
+                existing->object_identity < identity
+                    ? existing->object_identity + "|" + identity
+                    : identity + "|" + existing->object_identity;
+        }
+    }
+    std::sort(callers.begin(), callers.end(),
+              [](const PointerIntegerCaller &left,
+                 const PointerIntegerCaller &right) {
+                  return left.function < right.function;
+              });
+    relation.callers_complete = callers.size() <= maximum_reported_callers;
+    if (relation.callers_complete)
+        relation.callers = std::move(callers);
+}
+
+std::vector<GuardedPointerIntegerConversion>
+discover_guarded_pointer_integer_conversions(LLVMModuleRef module) {
+    static constexpr unsigned llvm_pointer_type_kind = 12;
+    static constexpr unsigned llvm_integer_type_kind = 8;
+    std::vector<GuardedPointerIntegerConversion> relations;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        if (!LLVMGetFirstBasicBlock(function))
+            continue;
+        for (unsigned index = 0; index < LLVMCountParams(function); ++index) {
+            LLVMValueRef parameter = LLVMGetParam(function, index);
+            if (LLVMGetTypeKind(LLVMTypeOf(parameter)) !=
+                llvm_pointer_type_kind)
+                continue;
+            for (LLVMValueRef user : value_users(parameter)) {
+                if (!LLVMIsAPtrToIntInst(user) ||
+                    LLVMGetOperand(user, 0) != parameter ||
+                    LLVMGetTypeKind(LLVMTypeOf(user)) !=
+                        llvm_integer_type_kind)
+                    continue;
+                GuardedPointerIntegerConversion relation;
+                relation.function = function;
+                relation.function_name = name(function);
+                relation.parameter_index = index;
+                relation.conversion_instruction_ordinal =
+                    instruction_ordinal(function, user);
+                relation.conversion_bits =
+                    LLVMGetIntTypeWidth(LLVMTypeOf(user));
+                if (!pointer_integer_closure_is_scalar(
+                        user, relation.integer_use_instruction_count))
+                    continue;
+                if (!parameter_nonnull_guard(
+                        function, parameter,
+                        LLVMGetInstructionParent(user), relation))
+                    continue;
+                classify_pointer_integer_call_sites(function, index, relation);
+                relations.push_back(relation);
+            }
+        }
+    }
+    std::sort(relations.begin(), relations.end(),
+              [](const GuardedPointerIntegerConversion &left,
+                 const GuardedPointerIntegerConversion &right) {
+                  if (left.function_name != right.function_name)
+                      return left.function_name < right.function_name;
+                  if (left.parameter_index != right.parameter_index)
+                      return left.parameter_index < right.parameter_index;
+                  return left.conversion_instruction_ordinal <
+                         right.conversion_instruction_ordinal;
+              });
+    return relations;
+}
+
+void emit_guarded_pointer_integer_conversions(
+    std::ostream &out,
+    const std::vector<GuardedPointerIntegerConversion> &relations) {
+    out << "  \"guarded_pointer_integer_conversions\": [\n";
+    for (size_t index = 0; index < relations.size(); ++index) {
+        const GuardedPointerIntegerConversion &relation = relations[index];
+        const std::string identity =
+            "llvm-guarded-pointer-integer-conversion:" +
+            relation.function_name + ":" +
+            std::to_string(relation.parameter_index) + ":" +
+            std::to_string(relation.conversion_instruction_ordinal);
+        std::ostringstream callers;
+        callers << "[";
+        for (size_t caller = 0; caller < relation.callers.size(); ++caller) {
+            const PointerIntegerCaller &record = relation.callers[caller];
+            callers << (caller ? "," : "") << "{\"function\":\""
+                    << escape(record.function) << "\",\"call_count\":"
+                    << record.call_count << ",\"argument_class\":\""
+                    << escape(record.argument_class)
+                    << "\",\"object_identity\":\""
+                    << escape(record.object_identity) << "\"}";
+        }
+        callers << "]";
+        const bool every_caller_classified =
+            !relation.address_taken && !relation.integer_derived_call_sites &&
+            !relation.unclassified_call_sites &&
+            relation.callers_complete;
+        out << "    {\n"
+            << "      \"address_taken\": "
+            << (relation.address_taken ? "true" : "false") << ",\n"
+            << "      \"call_site_count\": " << relation.call_site_count
+            << ",\n"
+            << "      \"callers\": " << callers.str() << ",\n"
+            << "      \"callers_complete\": "
+            << (relation.callers_complete ? "true" : "false") << ",\n"
+            << "      \"conversion_bits\": " << relation.conversion_bits
+            << ",\n"
+            << "      \"conversion_instruction_ordinal\": "
+            << relation.conversion_instruction_ordinal << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \"" << escape(relation.function_name)
+            << "\",\n"
+            << "      \"guard_branch_instruction_ordinal\": "
+            << relation.guard_branch_instruction_ordinal << ",\n"
+            << "      \"guard_compare_instruction_ordinal\": "
+            << relation.guard_compare_instruction_ordinal << ",\n"
+            << "      \"guard_lower_bound\": " << relation.guard_lower_bound
+            << ",\n"
+            << "      \"guard_nonnull_successor_index\": "
+            << relation.guard_nonnull_successor_index << ",\n"
+            << "      \"guard_predicate\": \""
+            << llvm_unsigned_predicate_name(relation.guard_predicate)
+            << "\",\n"
+            << "      \"guard_relation\": "
+               "\"every-entry-path-to-conversion-crosses-nonnull-edge\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"integer_derived_call_site_count\": "
+            << relation.integer_derived_call_sites << ",\n"
+            << "      \"integer_use_closure\": "
+               "\"scalar-only-no-pointer-materialization\",\n"
+            << "      \"integer_use_instruction_count\": "
+            << relation.integer_use_instruction_count << ",\n"
+            << "      \"null_constant_call_site_count\": "
+            << relation.null_constant_call_sites << ",\n"
+            << "      \"object_pointer_call_site_count\": "
+            << relation.object_pointer_call_sites << ",\n"
+            << "      \"parameter_index\": " << relation.parameter_index
+            << ",\n"
+            << "      \"relation_kind\": "
+               "\"guarded-pointer-integer-conversion\",\n"
+            << "      \"transform\": \"authentication-only-no-ir-rewrite\",\n"
+            << "      \"unclassified_call_site_count\": "
+            << relation.unclassified_call_sites << ",\n"
+            << "      \"nonnull_callers_pass_object_pointers\": "
+            << (every_caller_classified ? "true" : "false") << "\n"
+            << "    }" << (index + 1 == relations.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
 #include "percpu_pointer_lowering.inc"
 #include "atomic_pointer_lowering.inc"
 #include "allocator_forwarding.inc"
@@ -7090,6 +7670,10 @@ guard_arena_offset(context, builder, relation.null_compare,
     fail(detail);
   }
 
+  const std::vector<GuardedPointerIntegerConversion>
+      guarded_pointer_integer_conversions =
+          discover_guarded_pointer_integer_conversions(module);
+
   size_t module_size = 0;
   const char *module_data = LLVMGetModuleIdentifier(module, &module_size);
   const std::string module_name(module_data ? module_data : "", module_size);
@@ -7247,8 +7831,10 @@ guard_arena_offset(context, builder, relation.null_compare,
             << (index + 1 == bounded_scalar_address_offsets.size() ? "\n"
                                                                     : ",\n");
   }
-  sidecar << "  ],\n"
-          << "  \"call_depth_reductions\": [\n";
+  sidecar << "  ],\n";
+  emit_guarded_pointer_integer_conversions(
+      sidecar, guarded_pointer_integer_conversions);
+  sidecar << "  \"call_depth_reductions\": [\n";
   for (size_t index = 0; index < call_depth_reductions.size(); ++index) {
     const CallDepthReduction &reduction = call_depth_reductions[index];
     const std::string identity =

@@ -311,6 +311,7 @@ selfhost-successor-closure-check:
 	@python3 tests/target-source-closure/test_allocation_attributes.py
 	@python3 tests/atomic-source-lowering/test_atomic_source.py
 	@python3 tests/test_source_pointer_storage.py
+	@python3 tests/llvm-guarded-pointer-integer/test_guarded_pointer_integer.py
 	@python3 tests/allocator-forwarding/test_forwarding.py
 	@python3 tests/target-source-closure/test_kmalloc_sizes.py
 	@python3 tests/target-source-closure/test_cache_percpu_state.py

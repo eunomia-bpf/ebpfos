@@ -107,6 +107,128 @@ BOUNDED_SCALAR_ADDRESS_OFFSET_REQUIRED = {
 }
 
 
+GUARDED_POINTER_INTEGER_CONVERSION_REQUIRED = {
+    "address_taken", "call_site_count", "callers", "callers_complete",
+    "conversion_bits", "conversion_instruction_ordinal",
+    "fail_closed_on_ambiguity", "function",
+    "guard_branch_instruction_ordinal", "guard_compare_instruction_ordinal",
+    "guard_lower_bound", "guard_nonnull_successor_index", "guard_predicate",
+    "guard_relation", "identity", "integer_derived_call_site_count",
+    "integer_use_closure", "integer_use_instruction_count",
+    "nonnull_callers_pass_object_pointers",
+    "null_constant_call_site_count", "object_pointer_call_site_count",
+    "parameter_index", "relation_kind", "transform",
+    "unclassified_call_site_count",
+}
+GUARDED_POINTER_INTEGER_CALLER_REQUIRED = {
+    "argument_class", "call_count", "function", "object_identity",
+}
+GUARDED_POINTER_INTEGER_ARGUMENT_CLASSES = {
+    "null-constant", "object-pointer", "integer-derived-pointer",
+    "unclassified",
+}
+
+
+def validate_guarded_pointer_integer_conversions(
+        records: Any) -> list[dict[str, Any]]:
+    """A sidecar written before this relation existed simply omits it."""
+    if records is None:
+        return []
+    if (not isinstance(records, list) or
+            any(not isinstance(record, dict) or
+                set(record) != GUARDED_POINTER_INTEGER_CONVERSION_REQUIRED
+                for record in records)):
+        fail("LLVM guarded pointer/integer conversion sidecar is incomplete")
+    keys = [(record["function"], record["parameter_index"],
+             record["conversion_instruction_ordinal"]) for record in records]
+    if (keys != sorted(keys) or len(keys) != len(set(keys)) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("LLVM guarded pointer/integer conversion identity is ambiguous")
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                not isinstance(record["identity"], str) or
+                record["identity"] !=
+                "llvm-guarded-pointer-integer-conversion:"
+                f"{record['function']}:{record['parameter_index']}:"
+                f"{record['conversion_instruction_ordinal']}" or
+                record["relation_kind"] !=
+                "guarded-pointer-integer-conversion" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["guard_relation"] !=
+                "every-entry-path-to-conversion-crosses-nonnull-edge" or
+                record["integer_use_closure"] !=
+                "scalar-only-no-pointer-materialization" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM guarded pointer/integer conversion contract differs")
+        ordinals = [record["guard_compare_instruction_ordinal"],
+                    record["guard_branch_instruction_ordinal"],
+                    record["conversion_instruction_ordinal"]]
+        if (any(type(value) is not int or value <= 0 for value in ordinals) or
+                ordinals != sorted(ordinals) or
+                len(set(ordinals)) != len(ordinals)):
+            fail("LLVM guarded pointer/integer conversion order differs")
+        if (record["guard_predicate"] not in
+                {"eq", "ne", "ugt", "uge", "ult", "ule"} or
+                type(record["guard_lower_bound"]) is not int or
+                record["guard_lower_bound"] < 1 or
+                record["guard_nonnull_successor_index"] not in (0, 1)):
+            fail("LLVM guarded pointer/integer conversion guard is not "
+                 "an unsigned non-NULL bound")
+        counts = [record["null_constant_call_site_count"],
+                  record["object_pointer_call_site_count"],
+                  record["integer_derived_call_site_count"],
+                  record["unclassified_call_site_count"]]
+        if (type(record["call_site_count"]) is not int or
+                any(type(value) is not int or value < 0 for value in counts) or
+                sum(counts) != record["call_site_count"] or
+                type(record["conversion_bits"]) is not int or
+                record["conversion_bits"] <= 0 or
+                type(record["parameter_index"]) is not int or
+                record["parameter_index"] < 0 or
+                type(record["integer_use_instruction_count"]) is not int or
+                record["integer_use_instruction_count"] < 0 or
+                not isinstance(record["address_taken"], bool) or
+                not isinstance(record["callers_complete"], bool) or
+                not isinstance(
+                    record["nonnull_callers_pass_object_pointers"], bool)):
+            fail("LLVM guarded pointer/integer conversion census differs")
+        callers = record["callers"]
+        if (not isinstance(callers, list) or
+                any(not isinstance(caller, dict) or
+                    set(caller) != GUARDED_POINTER_INTEGER_CALLER_REQUIRED or
+                    not isinstance(caller["function"], str) or
+                    not caller["function"] or
+                    not isinstance(caller["object_identity"], str) or
+                    not caller["object_identity"] or
+                    caller["argument_class"] not in
+                    GUARDED_POINTER_INTEGER_ARGUMENT_CLASSES or
+                    type(caller["call_count"]) is not int or
+                    caller["call_count"] < 1 for caller in callers)):
+            fail("LLVM guarded pointer/integer conversion caller is invalid")
+        names = [caller["function"] for caller in callers]
+        if names != sorted(names) or len(names) != len(set(names)):
+            fail("LLVM guarded pointer/integer conversion callers are "
+                 "unordered or duplicated")
+        reported_calls = sum(caller["call_count"] for caller in callers)
+        if (reported_calls > record["call_site_count"] or
+                (record["callers_complete"] and
+                 reported_calls != record["call_site_count"])):
+            fail("LLVM guarded pointer/integer conversion caller census "
+                 "does not close")
+        # The aggregate may only claim every call site is a NULL constant or a
+        # source object address when nothing was left unproved.
+        if (record["nonnull_callers_pass_object_pointers"] !=
+                (not record["address_taken"] and
+                 record["callers_complete"] and
+                 not record["integer_derived_call_site_count"] and
+                 not record["unclassified_call_site_count"])):
+            fail("LLVM guarded pointer/integer conversion aggregate "
+                 "disagrees with its own call census")
+    return records
+
+
 def validate_bounded_scalar_address_offsets(
         records: Any, runtime_arena_bytes: int) -> list[dict[str, Any]]:
     if (not isinstance(records, list) or not records or
@@ -2531,6 +2653,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "mutable_propagations")
             progress_induction = provenance_payload.get("progress_induction")
             pointer_links = provenance_payload.get("pointer_links")
+            validate_guarded_pointer_integer_conversions(
+                provenance_payload.get(
+                    "guarded_pointer_integer_conversions"))
             validate_bounded_scalar_address_offsets(
                 bounded_scalar_address_offsets,
                 args.llvm_pointer_provenance_runtime_bytes)
@@ -2662,7 +2787,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "typed_gep_use_count", "use_effect",
                 "verifier_object_span",
             }
-            if ((set(provenance_payload) - {"runtime_object_roots", "percpu_pointer_roots", "published_object_roots"}) != {
+            if ((set(provenance_payload) - {
+                    "runtime_object_roots", "percpu_pointer_roots",
+                    "published_object_roots",
+                    "guarded_pointer_integer_conversions"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
                     "bounded_scalar_address_offsets",
