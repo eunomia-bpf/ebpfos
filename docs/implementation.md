@@ -1582,6 +1582,28 @@ This also bounds what the pointer-result fix did and did not do: it removed the
 representation rejection so the verifier could finally reach these loops at all.
 The remaining blocker is the extent relation the copy-extent lane is building.
 
+**Confirmed on the next gate, at a different offset.** The cast-dedup build
+(`.build/tujr-arenaret-dedupe`, commit `c20ce7d`) reran the gate and moved the
+component, so the pattern is not incidental to one layout:
+
+```
+upstream-jit-arenaret-kvm-20260918        61617 evaluated lines, all in 135978..136110
+upstream-jit-arenaret-dedupe-kvm-20260918 60088 evaluated lines, all in 133404..133498
+```
+
+Both windows are component `sha256:5daa0fc1…` (104 packed insns) — the first at
+body 135973, the second at body 133399 after the dedup shifted it. Its loop
+structure is the same in both: back-edges at `133461: jgt -> 133408` and
+`133495: goto -> 133462` in the newer layout, one back-edge per copy loop. Both
+gates end on `BPF program is too large. Processed 1000001 insn`, and both log
+**0** occurrences of `math between map_value pointer` and `R0 unbounded memory
+access`.
+
+That is strong evidence the remaining blocker is exactly the copy extent in this
+one component: two independent builds on two different code offsets spend 100% of
+the instruction budget inside it and nowhere else. It also means the copy-extent
+relation is the whole critical path — no other component contributes.
+
 **The verifier semantics that decide this site (read from the pinned kernel).**
 The rejection at 16078 is a *type* rejection with an exact source rule:
 
