@@ -1559,6 +1559,38 @@ Consequences, stated plainly:
   That is the concrete gap, and it is now a semantics question with a source
   citation rather than a guess.
 
+**But making it type-admissible would ship a *wrong address*, so the type is not
+the fix either (correction).** Checked the runtime value rather than the type
+alone. The caller passes a `PTR_TO_MAP_VALUE` whose runtime value is the kernel
+address of the arena *copy* of the symbol's contents, `0xffffc9000071dda8`, and
+the model's `__pa()` needs the symbol's own kernel VA `0xffffffff906ead60`
+(`runtime_virtual_base + offset`). Evaluating both arms numerically:
+
+```
+r6 = 0xffffc9000071dda8 (map value, what the caller passes)
+r6 > 0xffffffff7fffffff ?  No  -> the FALL-THROUGH arm runs at runtime
+fall-through: r2 = r6 + (-2^31 - page_offset_base) = 0xffffb8ff8071dda8
+__pa(map value)                                  = 0xffffb9008071dda8
+__pa(symbol VA 0xffffffff906ead60)               =          0x106ead60
+```
+
+None of these is the value the model expects, and the arm the machine actually
+takes is the one the verifier is refusing. So the verifier rejection is a
+*symptom*: the semantic defect is that the caller passes the arena-copy address
+where `__phys_addr_nodebug` needs the symbol's kernel VA. Giving that argument
+`PTR_TO_ARENA` would satisfy the verifier and compute `0xffffb8ff8071dda8` — an
+admissible, wrong physical address. That is exactly the class of verifier-only
+retag AGENTS.md forbids, one level further back than probe 2.
+
+The corrected statement of the site: it needs the *value* to be
+`runtime_virtual_base + symbol_offset` (whose `__pa` is `0x106ead60`, comfortably
+under `BPF_MAX_VAR_OFF`), carried from the source/LLVM relation that knows which
+symbol the object is — not a cast applied at the packed site. That is the
+address-substitution framing, but reached through the caller's argument rather
+than through the addend, and it is why the earlier "root cause: address
+substitution" paragraph is right about the defect even though its proposed
+mechanism (a scalar addend) cannot pass the verifier either.
+
 The new frontier is the byte-store loop in component `sha256:5daa0fc1…` (entry
 133983), rejected with `R0 unbounded memory access`. Its root cause is now
 isolated to the exact bytes, and it is **a missing arena cast, not a missing
