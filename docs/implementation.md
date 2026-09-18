@@ -1551,6 +1551,34 @@ Two caveats worth stating rather than burying:
 This is a generic gap (any callee that receives a fill/copy base as a pointer
 argument), not a kfree or syscall special case, and it needs no Linux change.
 
+**Definitive root cause: the callee's `fp-24` slot type is per-call-site.** The
+gate log shows the same instruction typed two ways depending on the caller, and
+that decides the store:
+
+```
+frame5 (verifies)  134046: r4 = *(u64 *)(r10-24)   fp-24=arena
+                   134049: *(u8 *)(r0 +0) = r2     R0=arena   -> accepted
+frame4 (rejected)  134043 -> 134049:               fp-24=map_value
+                   134049: *(u8 *)(r0 +0) = r2     R0=map_value -> REJECTED
+```
+
+`r0` is then loaded from that slot into the store base, so the store's legality
+is exactly the slot's type, and the slot's type is whatever the *caller* passed:
+the callee is reached from 140 call sites and `r1` is set 26 times from `r6`,
+22 from `r7`, 11 from `r8`, 10 from `r10`, and so on — none of them a cast of
+`r1` itself. So some callers legitimately reach the callee with an arena-typed
+base (frame5's path, where `r8`/`r7` are `arena` at the call), and at least one
+reaches it with a bare `map_value` (frame4's `16151`, whose caller frame shows
+`R6=map_value R7=arena R8=arena` and passes `r1 = r6`).
+
+This is why widening the cast predicate cannot work: the defect is not in how
+the scan classifies a base, it is that one call site passes a `map_value` where
+the component's semantics require the arena address. The fix belongs at that
+call site (materialise the arena word as the argument), and it is a source/LLVM
+representation question, not a packer-classification one. The 140 call sites
+make the blast radius checkable before any change: only the sites that pass a
+non-arena base need the argument changed.
+
 **Blind `MPV` widening measured and disproved.** The paragraph above proposed
 that the base is `MPV` and the `WORD` rule misses it. That was tested offline
 against the reconstructed pre-lowering program (the shipped request minus the
