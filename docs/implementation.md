@@ -1128,6 +1128,29 @@ move also truncates the 64-bit address, which is only sound here because
 `__pa()` immediately discards the upper 32 bits: the correct general form must
 preserve the full 64-bit symbol VA as a scalar, not truncate it.
 
+5. **Scalarize the shared pointer-result placeholder** (`results/exp-ph2-kvm-20260918/`).
+   The `map_value` argument does not come from a symbol LDDW: it is the
+   *return value* of a pseudo-call bound to the packer's single
+   `pointer_result_entry` placeholder (file 143318, one
+   `LDDW PSEUDO_MAP_VALUE slot 1` reached from 335 call sites). Changing that
+   one placeholder to a scalar (`MOV64_IMM r0, 0`) rejects everywhere else:
+   `math between map_value pointer and register with unbounded min value`,
+   because the other 334 sites legitimately dereference the returned pointer.
+
+So the placeholder cannot be retyped globally; the scalar conversion has to be
+per-site, at the copy that feeds integer arithmetic. The packer already has that
+machinery — `verifier_pointer_copy_scalarizations` (144 records) rewrites a
+`MOV64_REG` whose result is integerized to `MOV64_IMM dst, 0` at that copy only.
+It does not fire at file 16077 because `16077` copies `r6`, whose pointer type
+arrives through the callee's parameter (r1 of the `__pa()` body) rather than from
+a typed load, an authenticated tag, or a retained-call-forest argument binding:
+the body's call site `116523` is not in `compiler_call_relocations` and the
+component has no `verifier_pointer_argument_bindings`, so no candidate is built.
+The concrete next increment is therefore to teach that candidate builder the
+specific IR shape at lines 52248-52255 of `successor.resolved.ll`
+(`%3 = ptrtoint ptr %1 to i64`, then `add`/`sub`/`select`/`lshr`), so the
+ptrtoint-of-a-pointer-argument form gets the same per-site scalarization.
+
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
 symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
