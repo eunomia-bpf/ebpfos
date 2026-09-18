@@ -1269,6 +1269,26 @@ regenerate the load image and run exactly one authoritative KVM gate. The
    1833 insns with a *different* message at the same 134049, so that component
    is its own blocker.
 
+**The 1853-insn blocker, diagnosed.** The failing instruction is file 134053
+(`*(u8 *)(r0 +0) = r2`, log index 134049; this region's log indices run +4 ahead
+of the file). It lives in component `sha256:5daa0fc1…` (entry 133983, 104 packed
+insns), a byte-store loop that writes 32 bytes per iteration through `r0` and
+advances `r0 += 32`. It is reached from file 16151, which is *inside* the
+16064 component, with the caller computing the base as
+`16142: r1 = r6 ; 16143: r1 += r9` — a byte pointer `map_value + r9` where `r9`
+is a loop counter the verifier has as
+`scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))`. The callee's
+`R1` is therefore an unbounded `map_value`, and `134053` writes through it with
+no bounds proof: `R0 unbounded memory access`.
+
+This is a genuine, independent verifier-semantics gap — a byte-granular store
+loop whose extent is not proved — not a consequence of the `__pa` operand type.
+It is reproduced byte-for-byte by probe 4's type-only 32-bit patch
+(`results/exp-scalar-mov32-kvm-20260917/`), which cannot affect this site, and
+by probe 8 (`results/exp-anyconst-kvm-20260918/`). Fixing it requires carrying a
+proved byte extent for the copy loop through the source/LLVM contract, which is
+the same class of work as the other bounded-loop relations in the sidecar.
+
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
 symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
