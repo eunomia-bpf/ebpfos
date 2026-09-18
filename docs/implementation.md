@@ -1636,6 +1636,36 @@ the LLVM/packer contract that carries this relation's
 `scalar-only-getelementptr-index` character to the packed bytes; it is not a
 per-site cast and not a value substitution.
 
+**What the sidecar does *not* prove, measured (the actual gap).** The relation is
+necessary but not sufficient for this site, and the shortfall is precise. Its
+per-caller `object_identity` field is mostly a *class*, not an identity:
+
+```
+call_site_count 680 over 479 named callers;
+argument_class: object-pointer 442, unclassified 32, integer-derived-pointer 5
+object_identity kinds: loaded-pointer 198, call-result 141, parameter 77,
+                       unclassified-depth-or-cycle 32, computed-address 5,
+                       and 27 multi-hop "loaded-pointer|...|parameter" chains
+callers with a NAMED object (parameter:/global:/call-result:/stack:): 218 of 479
+```
+
+`loaded-pointer` says *how* the argument was obtained, not *which* object it is.
+For 198 callers (plus the 27 chains) the relation therefore cannot say what
+address `__pa()` is being applied to, and 32 are `unclassified` entirely. So the
+relation's `scalar-only-getelementptr-index` closure proves the *use* is an index,
+but the *value* it indexes with is the arena-copy address, not the symbol VA —
+the same defect the numeric check above found.
+
+That is the concrete thing to build: resolve the object identity through the load
+(`loaded-pointer` -> the global/parameter/field it was loaded from) so a call site
+knows its object's `runtime_virtual_base + offset`, and fail closed where it does
+not. 218 of 479 callers already name an object, so the shape exists in the
+relation; the missing piece is carrying it through the load for the rest.
+
+Still true and unchanged: this must not be approximated. An unresolved
+`loaded-pointer` given a guessed address is exactly the verifier-only retag
+AGENTS.md forbids.
+
 The new frontier is the byte-store loop in component `sha256:5daa0fc1…` (entry
 133983), rejected with `R0 unbounded memory access`. Its root cause is now
 isolated to the exact bytes, and it is **a missing arena cast, not a missing
