@@ -1439,8 +1439,8 @@ the taint walk once the verifier holds a full unknown range for it — that is t
 arm that lets `bpf_projected_constant_is_unobservable` accept the `kfree` site
 while still refusing the 140.
 
-**Real 4-vCPU KVM gate on the final image (2026-09-18).** The guarded
-scalarization is now verified end-to-end, not just at the packer:
+**Real 4-vCPU KVM gate on the final image (2026-09-18) — WITHDRAWN as unsound.**
+The gate itself ran and its identity is intact:
 
 ```
 results/upstream-jit-guarded-kvm-20260918/
@@ -1450,14 +1450,36 @@ request_sha256=1374733de1d351d84b762f1be057b9ef…
 
 That hash matches both the request's own `request_sha256` and the SHA-256 of
 `.build/tujr-llvmid-final/upstream-jit-request.bin`, so the artifact that ran is
-the artifact on disk. Result:
+the artifact on disk. Measured: the `kfree`/`__pa` rejection `math between
+map_value pointer and register with unbounded min value` went **2 -> 0** and the
+frontier advanced **1096 -> 1859** insns.
 
-* the `kfree`/`__pa` rejection `math between map_value pointer and register with
-  unbounded min value` goes **2 -> 0**;
-* the verifier frontier advances **1096 -> 1859** insns;
-* the admitted site 16077 *was* evaluated by the verifier and did not fail;
-  of the 140 refused sites only one (16092) was reached, and it did not fail
-  either.
+**But that advance was bought by an unsound admission, and it is withdrawn.** The
+consumer I re-landed in `ebcf6ed` decided the projection was harmless with
+`bpf_unknown_scalar_registers_before`, a Python lattice that re-derived the
+verifier's range semantics. It was wrong, and the counterexample is one
+instruction long:
+
+```
+r3 *= 0      ; the verifier knows exactly r3 == 0 (scalar_min_max_mul)
+r2 += r3     ; so the verifier knows r2 == the projected constant
+if r2 == 0   ; the verifier folds this on the constant, not on the real value
+```
+
+`MUL` was in the lattice's laundering set, so `r3` was marked *unknown* and the
+branch was treated as value-independent. Measured, not argued: with the
+laundering set emptied, `bpf_projected_constant_is_unobservable` **refuses** the
+kfree site that the shipped consumer admits. So the admission — and therefore the
+1096 -> 1859 frontier — depends on the hole. Patching multiply-by-zero would only
+move it (`r3 ^= r3`, `r3 -= r3`, `r3 &= 0`, `r3 >>= 63`, `r3 = 0` are the same
+shape). The correct action is the one commit `0868e10` took: delete the value
+reasoning rather than extend it.
+
+Consequence for every measurement below in this section: the packed-byte analysis
+of the byte-store frontier, the cast census, and the per-call-site root cause are
+independent of the consumer and still stand, but the frontier number 1859 is an
+artifact of the escape and must not be quoted as progress. The correct current
+state is the conservative one: all 144 copy projections are refused.
 
 The new frontier is the byte-store loop in component `sha256:5daa0fc1…` (entry
 133983), rejected with `R0 unbounded memory access`. Its root cause is now
