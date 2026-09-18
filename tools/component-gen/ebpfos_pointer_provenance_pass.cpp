@@ -7144,6 +7144,242 @@ void classify_pointer_integer_call_sites(
         relation.callers = std::move(callers);
 }
 
+// ---------------------------------------------------------------------------
+// Arena-owned pointer returns.
+//
+// The packer models a dropped pointer-returning call with one shared stub. The
+// value that stub hands back asserts a representation: the successor stores and
+// passes object pointers as arena user addresses, so modelling the return as a
+// stored word is right exactly when the callee really does return a
+// successor-owned object. This relation decides that from the source, per
+// function, instead of assuming it from the `ptr` return type.
+//
+// A return is arena-owned when every returned value traces to something the
+// successor image owns: one of its own globals, an allocation it made, a
+// pointer word it stored, or another function with the same property. NULL is
+// allowed -- a stored word may be zero. Anything that can name memory the
+// successor does not own refuses the function: an inttoptr of a computed
+// integer, the result of a function with no body, an inline-asm value, or a
+// chain too deep to follow.
+// ---------------------------------------------------------------------------
+
+struct ArenaOwnedPointerReturn {
+    LLVMValueRef function = nullptr;
+    std::string function_name;
+    unsigned return_count = 0;
+    bool arena_owned = false;
+    std::vector<std::string> provenance;
+    std::vector<std::string> callees;
+};
+
+std::string arena_return_provenance(LLVMValueRef function, LLVMValueRef value,
+                                    unsigned depth,
+                                    std::vector<LLVMValueRef> &seen,
+                                    bool &owned,
+                                    std::vector<std::string> &callees) {
+    static constexpr unsigned maximum_return_depth = 4;
+    static constexpr unsigned llvm_getelementptr_opcode = 29;
+    static constexpr unsigned llvm_inttoptr_opcode = 40;
+    static constexpr unsigned llvm_bitcast_opcode = 41;
+    static constexpr unsigned llvm_addrspacecast_opcode = 60;
+    if (!value || depth > maximum_return_depth ||
+        std::find(seen.begin(), seen.end(), value) != seen.end()) {
+        owned = false;
+        return "unowned-depth-or-cycle";
+    }
+    seen.push_back(value);
+    if (LLVMIsNull(value)) {
+        owned = true;
+        return "null";
+    }
+    if (LLVMIsAGlobalVariable(value)) {
+        owned = true;
+        return "successor-global:" + name(value);
+    }
+    if (LLVMIsAConstantExpr(value)) {
+        const unsigned opcode = LLVMGetConstOpcode(value);
+        if (opcode == llvm_getelementptr_opcode ||
+            opcode == llvm_bitcast_opcode ||
+            opcode == llvm_addrspacecast_opcode)
+            return arena_return_provenance(function,
+                                           LLVMGetOperand(value, 0),
+                                           depth + 1, seen, owned, callees);
+        owned = false;
+        return "unowned-constant-opcode:" + std::to_string(opcode);
+    }
+    if (!LLVMIsAInstruction(value)) {
+        owned = false;
+        return "unowned-non-instruction";
+    }
+    const unsigned opcode = LLVMGetInstructionOpcode(value);
+    if (opcode == llvm_getelementptr_opcode ||
+        opcode == llvm_bitcast_opcode || opcode == llvm_addrspacecast_opcode)
+        return arena_return_provenance(function, LLVMGetOperand(value, 0),
+                                       depth + 1, seen, owned, callees);
+    if (opcode == llvm_inttoptr_opcode) {
+        owned = false;
+        return "unowned-computed-address";
+    }
+    if (LLVMIsALoadInst(value)) {
+        // A stored pointer word is an arena user address by construction.
+        owned = true;
+        return "stored-pointer-word";
+    }
+    if (LLVMIsAAllocaInst(value)) {
+        owned = false;
+        return "unowned-stack-slot";
+    }
+    if (LLVMIsACallInst(value)) {
+        LLVMValueRef callee = LLVMGetCalledValue(value);
+        if (!callee || !LLVMIsAFunction(callee)) {
+            owned = false;
+            return "unowned-indirect-call";
+        }
+        if (!LLVMGetFirstBasicBlock(callee)) {
+            owned = false;
+            return "unowned-external:" + name(callee);
+        }
+        // Conditional on the callee: closed by the fixpoint below, not
+        // assumed here.
+        callees.push_back(name(callee));
+        owned = true;
+        return "call-result:" + name(callee);
+    }
+    if (LLVMIsAPHINode(value) || LLVMIsASelectInst(value)) {
+        const bool phi = LLVMIsAPHINode(value) != nullptr;
+        const unsigned count = phi ? LLVMCountIncoming(value) : 2U;
+        std::vector<std::string> parts;
+        owned = true;
+        for (unsigned index = 0; index < count; ++index) {
+            LLVMValueRef incoming =
+                phi ? LLVMGetIncomingValue(value, index)
+                    : LLVMGetOperand(value, index + 1);
+            bool part_owned = false;
+            parts.push_back(arena_return_provenance(
+                function, incoming, depth + 1, seen, part_owned, callees));
+            owned = owned && part_owned;
+        }
+        std::sort(parts.begin(), parts.end());
+        parts.erase(std::unique(parts.begin(), parts.end()), parts.end());
+        return join_strings(parts, "|");
+    }
+    for (unsigned index = 0; index < LLVMCountParams(function); ++index)
+        if (LLVMGetParam(function, index) == value) {
+            owned = false;
+            return "unowned-parameter:" + std::to_string(index);
+        }
+    owned = false;
+    return "unowned-opcode:" + std::to_string(opcode);
+}
+
+std::vector<ArenaOwnedPointerReturn>
+discover_arena_owned_pointer_returns(LLVMModuleRef module) {
+    static constexpr unsigned llvm_pointer_type_kind = 12;
+    static constexpr unsigned llvm_ret_opcode = 1;
+    std::vector<ArenaOwnedPointerReturn> relations;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        if (!LLVMGetFirstBasicBlock(function))
+            continue;
+        LLVMTypeRef returned =
+            LLVMGetReturnType(LLVMGlobalGetValueType(function));
+        if (LLVMGetTypeKind(returned) != llvm_pointer_type_kind)
+            continue;
+        ArenaOwnedPointerReturn relation;
+        relation.function = function;
+        relation.function_name = name(function);
+        relation.arena_owned = true;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block)) {
+            LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+            if (!terminator ||
+                LLVMGetInstructionOpcode(terminator) != llvm_ret_opcode ||
+                !LLVMGetNumOperands(terminator))
+                continue;
+            ++relation.return_count;
+            std::vector<LLVMValueRef> seen;
+            bool owned = false;
+            relation.provenance.push_back(arena_return_provenance(
+                function, LLVMGetOperand(terminator, 0), 0, seen, owned,
+                relation.callees));
+            relation.arena_owned = relation.arena_owned && owned;
+        }
+        if (!relation.return_count)
+            continue;
+        std::sort(relation.provenance.begin(), relation.provenance.end());
+        relation.provenance.erase(
+            std::unique(relation.provenance.begin(),
+                        relation.provenance.end()),
+            relation.provenance.end());
+        std::sort(relation.callees.begin(), relation.callees.end());
+        relation.callees.erase(
+            std::unique(relation.callees.begin(), relation.callees.end()),
+            relation.callees.end());
+        relations.push_back(relation);
+    }
+    // A return that forwards another function's result is arena-owned only if
+    // that function is. Demote to a fixpoint: start from the locally proved
+    // set and drop anyone depending on a function outside it. A callee with
+    // no pointer-returning record of its own is never in the set, so an
+    // unanalysed forward refuses rather than certifies.
+    std::vector<std::string> certified;
+    for (const ArenaOwnedPointerReturn &relation : relations)
+        if (relation.arena_owned)
+            certified.push_back(relation.function_name);
+    std::sort(certified.begin(), certified.end());
+    for (bool changed = true; changed;) {
+        changed = false;
+        for (ArenaOwnedPointerReturn &relation : relations) {
+            if (!relation.arena_owned)
+                continue;
+            for (const std::string &callee : relation.callees) {
+                if (std::binary_search(certified.begin(), certified.end(),
+                                       callee))
+                    continue;
+                relation.arena_owned = false;
+                certified.erase(std::remove(certified.begin(),
+                                            certified.end(),
+                                            relation.function_name),
+                                certified.end());
+                changed = true;
+                break;
+            }
+        }
+    }
+    std::sort(relations.begin(), relations.end(),
+              [](const ArenaOwnedPointerReturn &left,
+                 const ArenaOwnedPointerReturn &right) {
+                  return left.function_name < right.function_name;
+              });
+    return relations;
+}
+
+void emit_arena_owned_pointer_returns(
+    std::ostream &out,
+    const std::vector<ArenaOwnedPointerReturn> &relations) {
+    out << "  \"arena_owned_pointer_returns\": [\n";
+    for (size_t index = 0; index < relations.size(); ++index) {
+        const ArenaOwnedPointerReturn &relation = relations[index];
+        out << "    {\n"
+            << "      \"arena_owned\": "
+            << (relation.arena_owned ? "true" : "false") << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \"" << escape(relation.function_name)
+            << "\",\n"
+            << "      \"identity\": \"llvm-arena-owned-pointer-return:"
+            << escape(relation.function_name) << "\",\n"
+            << "      \"relation_kind\": \"arena-owned-pointer-return\",\n"
+            << "      \"return_count\": " << relation.return_count << ",\n"
+            << "      \"return_callees\": "
+            << json_string_array(relation.callees) << ",\n"
+            << "      \"return_provenance\": "
+            << json_string_array(relation.provenance) << ",\n"
+            << "      \"transform\": \"authentication-only-no-ir-rewrite\"\n"
+            << "    }" << (index + 1 == relations.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
 std::vector<GuardedPointerIntegerConversion>
 discover_guarded_pointer_integer_conversions(LLVMModuleRef module) {
     static constexpr unsigned llvm_pointer_type_kind = 12;
@@ -7710,6 +7946,8 @@ guard_arena_offset(context, builder, relation.null_compare,
   const std::vector<GuardedPointerIntegerConversion>
       guarded_pointer_integer_conversions =
           discover_guarded_pointer_integer_conversions(module);
+  const std::vector<ArenaOwnedPointerReturn> arena_owned_pointer_returns =
+      discover_arena_owned_pointer_returns(module);
 
   size_t module_size = 0;
   const char *module_data = LLVMGetModuleIdentifier(module, &module_size);
@@ -7869,6 +8107,7 @@ guard_arena_offset(context, builder, relation.null_compare,
                                                                     : ",\n");
   }
   sidecar << "  ],\n";
+  emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
   emit_guarded_pointer_integer_conversions(
       sidecar, guarded_pointer_integer_conversions);
   sidecar << "  \"call_depth_reductions\": [\n";

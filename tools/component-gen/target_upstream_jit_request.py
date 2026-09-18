@@ -6836,7 +6836,8 @@ def load_pointer_provenance(
     if (set(payload) - {
             "runtime_object_roots", "percpu_pointer_roots",
             "published_object_roots",
-            "guarded_pointer_integer_conversions"}) != {
+            "guarded_pointer_integer_conversions",
+            "arena_owned_pointer_returns"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",

@@ -2808,7 +2808,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             if ((set(provenance_payload) - {
                     "runtime_object_roots", "percpu_pointer_roots",
                     "published_object_roots",
-                    "guarded_pointer_integer_conversions"}) != {
+                    "guarded_pointer_integer_conversions",
+                    "arena_owned_pointer_returns"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
                     "bounded_scalar_address_offsets",
