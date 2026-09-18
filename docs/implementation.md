@@ -1204,6 +1204,29 @@ range, so the model's object addresses are kernel VAs and a scalar carrying
 (`0xffffffff906ead60 - 0xffffffff80000000 = 0x106ead60`, below
 `BPF_MAX_VAR_OFF`).
 
+**Fix plan (next increment).** Two coordinated pieces; no Linux delta.
+
+1. LLVM pass: add a relation that authenticates the exact form
+   `ptrtoint(ptr param) -> i64` whose result flows only into integer arithmetic
+   (`add`/`sub`/`select`/`lshr`) and never into a `getelementptr`/load/store
+   base — the shape at `successor.resolved.ll` 52248-52255. Emit it with the
+   symbol/offset so the packer can compute `runtime_virtual_base + offset`.
+   Bump `artifact_kind` v41 -> v42 and update every reader.
+2. Packer: at the integer-consuming copy (`body_offsets[id] + place -
+   arena_offset`) project the copy to a *scalar carrying the symbol's kernel
+   VA* instead of the current constant `0`
+   (`verifier_pointer_copy_scalarizations` writes `MOV64_IMM dst, 0`; that
+   family is value-destroying and must not be reused as-is for this form).
+   The bytes are executed by the guest (`cmd/ebpfos-upstream-jit-compiler.c`
+   never reads the manifest), so the projection must be runtime-correct.
+
+Verification: focused `python3 -m unittest
+tests.target-upstream-jit-request.test_pointer_provenance` stays green; then
+regenerate the load image and run exactly one authoritative KVM gate. The
+`__pa()` body at 16064 must verify on both arms (the taken arm computes
+`r6 - 2^31` and the fall-through arm `r6 - 2^31 - page_offset_base`; both equal
+`__phys_addr_nodebug`, checked numerically for a kernel VA and a direct-map VA).
+
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
 symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
