@@ -172,45 +172,42 @@ undefined:
 def memory_provider(symbol: str, source: str) -> str:
     if source == "llvm.memset.p0.i64":
         return f"""\
+define internal i64 @__ebpfos_component_memset_loop(i32 %index, ptr %opaque) {{
+entry:
+  %destination.slot = getelementptr {{ ptr, i64 }}, ptr %opaque, i32 0, i32 0
+  %destination = load ptr, ptr %destination.slot, align 8
+  %pattern.slot = getelementptr {{ ptr, i64 }}, ptr %opaque, i32 0, i32 1
+  %pattern = load i64, ptr %pattern.slot, align 8
+  %index64 = zext i32 %index to i64
+  %offset = shl i64 %index64, 3
+  %target = getelementptr i8, ptr %destination, i64 %offset
+  store volatile i64 %pattern, ptr %target, align 8
+  ret i64 0
+}}
+
 define dso_local void @{symbol}(ptr %destination, i8 %value, i64 %length, i1 %isvolatile) {{
 entry:
+  %loop.context = alloca {{ ptr, i64 }}, align 8
   %value64 = zext i8 %value to i64
   %pattern = mul i64 %value64, 72340172838076673
   %destination.bits = ptrtoint ptr %destination to i64
   %destination.low = and i64 %destination.bits, 7
   %destination.aligned = icmp eq i64 %destination.low, 0
-  br i1 %destination.aligned, label %wide.condition, label %byte.condition
-wide.condition:
-  %wide.index = phi i64 [ 0, %entry ], [ %wide.next, %wide.body ]
-  %wide.remaining = sub i64 %length, %wide.index
-  %wide.ready = icmp uge i64 %wide.remaining, 32
-  br i1 %wide.ready, label %wide.body, label %word.condition
-wide.body:
-  %wide.target.0 = getelementptr i8, ptr %destination, i64 %wide.index
-  store volatile i64 %pattern, ptr %wide.target.0, align 8
-  %wide.index.8 = add i64 %wide.index, 8
-  %wide.target.8 = getelementptr i8, ptr %destination, i64 %wide.index.8
-  store volatile i64 %pattern, ptr %wide.target.8, align 8
-  %wide.index.16 = add i64 %wide.index, 16
-  %wide.target.16 = getelementptr i8, ptr %destination, i64 %wide.index.16
-  store volatile i64 %pattern, ptr %wide.target.16, align 8
-  %wide.index.24 = add i64 %wide.index, 24
-  %wide.target.24 = getelementptr i8, ptr %destination, i64 %wide.index.24
-  store volatile i64 %pattern, ptr %wide.target.24, align 8
-  %wide.next = add i64 %wide.index, 32
-  br label %wide.condition
-word.condition:
-  %word.index = phi i64 [ %wide.index, %wide.condition ], [ %word.next, %word.body ]
-  %word.remaining = sub i64 %length, %word.index
-  %word.ready = icmp uge i64 %word.remaining, 8
-  br i1 %word.ready, label %word.body, label %byte.condition
-word.body:
-  %word.target = getelementptr i8, ptr %destination, i64 %word.index
-  store volatile i64 %pattern, ptr %word.target, align 8
-  %word.next = add i64 %word.index, 8
-  br label %word.condition
+  %loop.within.helper.limit = icmp ule i64 %length, 67108864
+  %loop.eligible = and i1 %destination.aligned, %loop.within.helper.limit
+  br i1 %loop.eligible, label %loop.setup, label %byte.condition
+loop.setup:
+  %destination.slot = getelementptr {{ ptr, i64 }}, ptr %loop.context, i32 0, i32 0
+  store ptr %destination, ptr %destination.slot, align 8
+  %pattern.slot = getelementptr {{ ptr, i64 }}, ptr %loop.context, i32 0, i32 1
+  store i64 %pattern, ptr %pattern.slot, align 8
+  %loop.count64 = lshr i64 %length, 3
+  %loop.count = trunc i64 %loop.count64 to i32
+  %loop.result = call i64 inttoptr (i64 181 to ptr)(i32 %loop.count, ptr @__ebpfos_component_memset_loop, ptr %loop.context, i64 0)
+  %loop.bytes = and i64 %length, -8
+  br label %byte.condition
 byte.condition:
-  %byte.index = phi i64 [ 0, %entry ], [ %word.index, %word.condition ], [ %byte.next, %byte.body ]
+  %byte.index = phi i64 [ 0, %entry ], [ %loop.bytes, %loop.setup ], [ %byte.next, %byte.body ]
   %done = icmp uge i64 %byte.index, %length
   br i1 %done, label %exit, label %byte.body
 byte.body:
@@ -757,6 +754,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             and value["type"] == whole_image.STT_FUNC
         }
         expected_symbols = {value["symbol"] for value in canonical}
+        # The canonical memset body uses the upstream bpf_loop callback ABI.
+        # Its internal subprogram is part of the authenticated memset body,
+        # not another graph provider, but it remains an ELF function so the
+        # verifier can bind the callback's exact instructions.
+        support_symbols = ({"__ebpfos_component_memset_loop"}
+                           if any(value["semantic_descriptor"].get(
+                               "source_symbol") == "llvm.memset.p0.i64"
+                                  for value in canonical) else set())
+        expected_symbols |= support_symbols
         if definitions_in_object != expected_symbols:
             missing = sorted(expected_symbols - definitions_in_object)
             extra = sorted(definitions_in_object - expected_symbols)
