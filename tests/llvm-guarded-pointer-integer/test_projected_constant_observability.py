@@ -37,6 +37,10 @@ KERNEL_CODE = (ROOT / '.build/selfhost-successor-load-image-published-roots-2026
                / 'successor-code.bin')
 KFREE_OFFSET, KFREE_BYTES = 324992, 728
 KFREE_COPY_INDEX, KFREE_COPY_REGISTER = 13, 2
+# The canonical body holds no BPF_ADDR_SPACE_CAST; the packer inserts one
+# before the `r2 = *(u64 *)(r1 + 8)` at body index 26, which is what makes the
+# only dereference the projected value reaches an arena access.
+KFREE_ARENA_CAST_USE, KFREE_ARENA_CAST_BASE = 26, 1
 
 
 def instruction(opcode, destination=0, source=0, offset=0, immediate=0):
@@ -176,6 +180,59 @@ class ArenaDereferenceTests(unittest.TestCase):
         self.assertFalse(unobservable(body, 1, 2))
 
 
+class ValueReasoningRegressionTests(unittest.TestCase):
+    """The walk must not decide what the verifier believes about a value.
+
+    An earlier version carried a `BPF_LAUNDERING_ALU64` lattice that dropped
+    the obligation once a register looked like a full unknown range. It
+    modelled `r3 *= 0` as leaving `r3` unknown, so a projected constant could
+    launder itself through `r2 += r3` and then fold a branch. Every way of
+    writing zero is one hole; the lattice is gone rather than patched.
+    """
+
+    def walk(self, *body):
+        blob = b''.join(body)
+        owner = {'id': 'probe', 'arena_offset': 0, 'bytes': len(blob)}
+        return request.bpf_projected_constant_is_unobservable(blob, owner, 0, 2)
+
+    def zeroed_then_branched(self, zeroing):
+        return self.walk(
+            instruction(MOV64_REG, 2, 6),        # projected to r2 = 0
+            instruction(0x79, 3, 1),             # r3 = *(u64 *)(r1 + 0)
+            zeroing,                             # r3 becomes exactly zero
+            instruction(0x0f, 2, 3),             # r2 += r3
+            instruction(0x15, 2, offset=1),      # if r2 == 0 goto +1
+            instruction(0x79, 4, 2),             # never verified
+            instruction(EXIT))
+
+    def test_multiply_by_zero_no_longer_launders(self):
+        self.assertFalse(self.zeroed_then_branched(
+            instruction(0x27, 3, immediate=0)))          # r3 *= 0
+
+    def test_other_ways_of_writing_zero_do_not_launder_either(self):
+        for zeroing in (instruction(0xaf, 3, 3),         # r3 ^= r3
+                        instruction(0x1f, 3, 3),         # r3 -= r3
+                        instruction(0x57, 3, immediate=0),   # r3 &= 0
+                        instruction(0xb7, 3, immediate=0),   # r3 = 0
+                        instruction(0x77, 3, immediate=63)): # r3 >>= 63
+            self.assertFalse(self.zeroed_then_branched(zeroing), zeroing.hex())
+
+    def test_a_genuinely_unknown_addend_is_also_refused(self):
+        """No laundering escape at all, so even this conservative case goes."""
+        self.assertFalse(self.walk(
+            instruction(MOV64_REG, 2, 6),
+            instruction(0x79, 3, 1),
+            instruction(0x0f, 2, 3),
+            instruction(0x15, 2, offset=1),
+            instruction(0xb7, 4, immediate=1),
+            instruction(EXIT)))
+
+    def test_the_lattice_is_gone(self):
+        for name in ('bpf_unknown_scalar_registers_before',
+                     'BPF_LAUNDERING_ALU64'):
+            self.assertFalse(hasattr(request, name), name)
+
+
 class RealSiteTests(unittest.TestCase):
     """The site the shipped gate admits, checked against the canonical bytes."""
 
@@ -196,15 +253,45 @@ class RealSiteTests(unittest.TestCase):
                       KFREE_OFFSET + (KFREE_COPY_INDEX + 1) * 8],
             instruction(MOV64_REG, KFREE_COPY_REGISTER, 6))
 
-    def test_the_admitted_site_is_unobservable(self):
-        """It is admitted because its only dereference goes through a cast.
-
-        The gate log shows the verifier typing the base `arena` at 16090
-        immediately after `addr_space_cast`, and proving no bound on it.
-        """
-        self.assertTrue(request.bpf_projected_constant_is_unobservable(
+    def test_the_canonical_body_alone_is_refused(self):
+        """No cast exists in the executed image, so on those bytes the value
+        reaches a bare map-value base at body index 26."""
+        self.assertFalse(request.bpf_projected_constant_is_unobservable(
             self.code, self.owner(),
             KFREE_OFFSET + KFREE_COPY_INDEX * 8, KFREE_COPY_REGISTER))
+
+    def test_the_packers_cast_is_not_enough_the_value_escapes_the_frame(self):
+        """Granting the cast at 26 only moves the refusal to body index 38,
+        a BPF_PSEUDO_CALL with the derived page pointer live in r1.
+
+        The callee is verified as its own frame with that argument, so the
+        projected constant shapes a proof this walk cannot see. This is the
+        site `ebcf6ed` admits; it is admissible only under the laundering
+        escape that the `r3 *= 0` counterexample disproved.
+        """
+        self.assertFalse(request.bpf_projected_constant_is_unobservable(
+            self.code, self.owner(),
+            KFREE_OFFSET + KFREE_COPY_INDEX * 8, KFREE_COPY_REGISTER,
+            frozenset({(KFREE_ARENA_CAST_USE, KFREE_ARENA_CAST_BASE)})))
+        opcode, registers = struct.unpack_from(
+            '<BB', self.code, KFREE_OFFSET + 38 * 8)
+        self.assertEqual((opcode, registers >> 4),
+                         (0x85, request.BPF_PSEUDO_CALL))
+
+    def test_a_cast_admits_a_site_whose_value_stays_in_the_frame(self):
+        """The cast set is load-bearing: the same body, walked from a copy
+        whose derived value never leaves the frame, is admitted only when the
+        packer's cast is supplied."""
+        body = b''.join([
+            instruction(MOV64_REG, 2, 6),
+            instruction(0x79, 3, 2),          # r3 = *(u64 *)(r2 + 0)
+            instruction(0x95),
+        ])
+        owner = {'id': 'probe', 'arena_offset': 0, 'bytes': len(body)}
+        self.assertFalse(request.bpf_projected_constant_is_unobservable(
+            body, owner, 0, 2))
+        self.assertTrue(request.bpf_projected_constant_is_unobservable(
+            body, owner, 0, 2, frozenset({(1, 2)})))
 
 
 if __name__ == '__main__':
