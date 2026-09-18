@@ -1488,23 +1488,43 @@ store is accepted (`results/upstream-jit-guarded-kvm-20260918/stdout.log:2064`).
 So the component already contains the correct arena form and only one path
 omits the cast.
 
-**Where the cast should come from.** `arena_pointer_load_casts`
+**Where the cast should come from — and where it must not.** `arena_pointer_load_casts`
 (`target_upstream_jit_request.py:270`) is the forward dataflow pass that inserts
-these casts. Its transfer promotes `ADD/SUB/OR/AND/XOR` to the strongest operand
-class (`MPV` outranks `WORD`), and it records a cast only where a register's
-class is exactly `WORD` at a memory base (`run`, the `base == WORD` test). A
-base that is `MPV` — either the callee's map-value argument directly, or an
-`MPV`-ranked result — is therefore never cast, yet a *store* through it is
-rejected exactly as a `WORD` base would be. The callee's argument arrives as
-`MPV` because the caller passes the slot-1 map value itself, and the callee
-bodies are seeded plain, so no path gives it `WORD`.
+these casts, and it records one at exactly one place (`run`, the `base == WORD`
+test at line 495). The two paths differ in how their base is *produced*, which
+is why only one gets a cast:
 
-This is a generic gap (any `map_value + offset` fill base), not a kfree or
-syscall special case, and it needs no Linux change. It is the same defect class
-the handoff named, but the fix point is the `MPV`-base arm rather than a new
-copy-extent relation: the verifier needs no extent proof once the base is
-`PTR_TO_ARENA`, because it checks no bound there and the x86 JIT confines the
-address to the arena region.
+```
+wide path base  134050: 79 4a ffe8   r4 = *(u64 *)(r10 -24)   ; a spill RELOAD -> WORD
+byte path base  133983: bf 01 000000 r0 = r1                  ; the callee ARGUMENT -> MPV
+```
+
+The wide path reloads a pointer word from a stack slot, which the transfer
+classes `WORD`, so it is cast. The byte path copies the callee's own `r1`, which
+the entry seed leaves `MPV` (the caller passes the slot-1 map value itself), so
+it is never cast — and a *store* through it is rejected exactly as a `WORD` base
+would be.
+
+**Do not simply widen the cast condition to `MPV`.** That is probe 2
+(`results/upstream-jit-castprobe-kvm-20260917/`), already disproven: it clears
+the rejection and advances the verifier (1096 -> 1853) but produces a wrong
+address at run time, because the `imm == 1` cast compiles to
+`EBPFOS_ARENA_BASE | low32(operand)` (`bpf_jit_comp.c:1846-1871`). That
+reconstructs `USER_BASE + offset` only for a word *loaded from* the layout; a
+raw map-value address differs by `ARENA_SLOT_STRIDE` (`r6 low32 = 0x006ead60`
+vs intended `0x1000026ead60`). Casting an `MPV` base is a verifier-only retag
+over a value that is not an arena address.
+
+So the gap is one level up: the callee must receive a value that *is* the arena
+address as a scalar word (class `WORD`), matching what the wide path reloads
+from its stack slot — not have its `map_value` argument cast in place. That is
+the same "which representation does the successor actually use for this object"
+question the address-window work is answering, and it should be settled the same
+way: from the source/LLVM contract that records the representation, not by
+choosing a cast at the packed site.
+
+This is a generic gap (any callee that receives a fill/copy base as a pointer
+argument), not a kfree or syscall special case, and it needs no Linux change.
 
 The packer is owned by a live lane (`target_upstream_jit_request.py` unchanged
 since 17:44), so this is recorded rather than edited.
