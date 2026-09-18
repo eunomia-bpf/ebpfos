@@ -1289,6 +1289,59 @@ by probe 8 (`results/exp-anyconst-kvm-20260918/`). Fixing it requires carrying a
 proved byte extent for the copy loop through the source/LLVM contract, which is
 the same class of work as the other bounded-loop relations in the sidecar.
 
+**Corrected root cause of the missing argument binding (2026-09-18).** The
+previous note blamed the spill/reload: that `bpf_must_pointer_registers_before`
+ignores BPF stack slots, so `fp-24` never records a pointer class and the
+reload at 116522 cannot restore one. That mechanism was implemented and
+measured, and it is **not** the blocker.
+
+Implemented in this session: `bpf_must_pointer_registers_before` now carries an
+exact fp-relative offset per register plus the set of slots holding a pointer,
+so a pointer spilled by `STX_DW fp, r` and reloaded by `LDX_DW r, fp` keeps its
+class through the join. Measured against the shipped image the change adds 39
+authenticated `verifier_pointer_argument_bindings` (730 -> 769) and leaves every
+existing binding intact (0 removed), with the byte-store, terminal, scalar-pin
+and slot-1 cast counts unchanged. It was reverted: it does **not** produce a
+binding for the `__pa()` call site and it perturbs one executed byte.
+
+The real reason is *may*-pointer, and it is structural:
+
+```
+116494  r4 = 0                 ; path A
+116495  *(u64 *)(r10-24) = r4  ; fp-24 = NULL
+116499  if r3 == 0 goto 116515 ; -> path A
+116507  call -> r0             ; r0 = the object pointer   (path B)
+116509  *(u64 *)(r10-24) = r0  ; fp-24 = map_value
+116514  goto 116518
+116522  r1 = *(u64 *)(r10-24)  ; join: NULL | map_value
+116523  call -> 16064          ; the __pa() body, r1 = the argument
+```
+
+`fp-24` is `NULL` on the path taken when `r3 == 0` and an object pointer
+otherwise, so at 116522 the value is a **may**-pointer. A must-analysis — which
+by construction has no scalar range inference — correctly intersects the two
+paths to "not a pointer" and refuses, exactly as documented at line 3982
+("type provenance, not scalar range inference"). The upstream verifier reaches
+`R1=map_value` at 116520 only because it *proves* `r3 != 0` on the path that
+reaches the arithmetic, and the `NULL` path is absorbed by the body's own
+`16065: if r6 < 0x11 goto +39` early-out. Reproducing that would require value
+range proof, not a wider lattice.
+
+Consequences for the fix:
+
+1. Widening the must-lattice cannot close this site; do not repeat this change.
+2. A *may*-pointer-to-scalar projection would be unsound: the same register
+   really does hold `0` on the other path.
+3. The projection must therefore stay at the integer-consuming copy (16077),
+   or be produced per call site, and it needs the calling site's own object
+   identity — which for this argument is the may-pointer above. The LLVM
+   relation must authenticate both that the argument is integer-consumed and
+   which object each site passes.
+
+No KVM gate was run: no blocker changed. `python3 -m unittest discover -s
+tests/target-upstream-jit-request` is green (154 tests) and `python3 -m unittest
+discover -s tests` is green (28 tests).
+
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
 symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
