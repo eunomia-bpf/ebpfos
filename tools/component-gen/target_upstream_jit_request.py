@@ -551,6 +551,64 @@ def arena_pointer_load_casts(
     return sorted(casts)
 
 
+def dedupe_arena_pointer_casts(
+        program: bytearray,
+        casts: Sequence[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Drop a cast the previous one already made redundant.
+
+    ``arena_pointer_load_casts`` reports one site per dereference, and its
+    contract says the register "becomes ARENA from there on". The scan cannot
+    model that -- it runs on a program with no casts yet -- so a register
+    dereferenced N times in a row is reported N times and the lowering emits
+    N casts. The byte-copy components pay 32 of them per iteration, which the
+    verifier then walks on every explored state.
+
+    A later cast is redundant when the earlier one provably still holds: same
+    register, no branch target in between (so no path reaches the second use
+    without the first cast) and no write to that register in between. An
+    ``ADDR_SPACE_CAST`` result stays ``PTR_TO_ARENA`` through the pointer
+    arithmetic the verifier allows on it (verifier.c:15710), so the surviving
+    cast covers the rest of the run. Anything unproved keeps its own cast, so
+    this only removes instructions that change no register class.
+    """
+    total = len(program) // 8
+    instructions = [struct.unpack_from("<BBhi", program, index * 8)
+                    for index in range(total)]
+    targets: set[int] = {0}
+    index = 0
+    while index < total:
+        opcode, _registers, offset, immediate = instructions[index]
+        if opcode == BPF_LDDW:
+            index += 2
+            continue
+        if (opcode & 0x07 in (5, 6) and
+                opcode not in (BPF_CALL, 0x8d, BPF_EXIT)):
+            targets.add(index + 1 + (immediate if opcode == BPF_JA32
+                                     else offset))
+        index += 1
+
+    def writes(position: int, register: int) -> bool:
+        opcode, registers, _offset, _immediate = instructions[position]
+        if opcode in (BPF_CALL, 0x8d):
+            return register <= 5
+        if opcode & 0x07 in (2, 3, 5, 6):        # stores and jumps
+            return False
+        return registers & 15 == register
+
+    kept: list[tuple[int, int]] = []
+    previous: dict[int, int] = {}
+    for position, register in sorted(casts):
+        earlier = previous.get(register)
+        redundant = earlier is not None and not any(
+            step in targets for step in range(earlier + 1, position + 1)
+        ) and not any(writes(step, register)
+                      for step in range(earlier, position))
+        if not redundant:
+            kept.append((position, register))
+            previous[register] = position
+    return kept
+
+
 def apply_arena_pointer_lowering(
         program: bytearray, arena_slot: int,
         casts: Sequence[tuple[int, int]] | None = None
@@ -11950,7 +12008,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     if lowered:
         metadata["arenas"].append(cast_arena)
         cast_count, old_to_new = apply_arena_pointer_lowering(
-            program, arena_slot, lowered)
+            program, arena_slot,
+            dedupe_arena_pointer_casts(program, lowered))
         remap_arena_pointer_indexes(metadata, old_to_new)
     if cast_count:
         metadata["slot1_arena_pointer_casts"] = cast_count
