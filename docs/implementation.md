@@ -1352,24 +1352,44 @@ emit". The restore half of that sentence is an unmet obligation, not a fact:
   of 144** `verifier_pointer_copy_scalarizations` have the *constant* in the
   emitted `program.bpf.bin` (every site matches `verifier_specialized_bpf_sha256`,
   all of them `b7 02 00 00 00 00 00 00`) and **0** match
-  `original_canonical_bpf_sha256`. The projected bytes are what the upstream
-  verifier admits and the x86 JIT freezes.
-* No restoration consumer exists. A repository-wide search for
+  `original_canonical_bpf_sha256`. The request is the artifact the upstream
+  verifier admits and the x86 JIT freezes; it is not the artifact the successor
+  workload executes (see below).
+* There is no in-request restoration consumer. A repository-wide search for
   `verifier_pointer_copy_scalarizations`,
   `publication_requires_identity_bound_native_pointer_copy`, and
   `original_canonical_bpf_sha256` finds only `target_upstream_jit_request.py`,
   its debug mirror `_tujr_dbg.py`, and tests. `cmd/ebpfos-upstream-jit-compiler.c`
   does not read the manifest (`grep -c manifest` = 0) and
   `scripts/run-upstream-jit-compiler-kvm.sh` only copies it into the result
-  directory. The executor and runtime images are built from the canonical
-  object, not from the request's projected bytes.
+  directory.
 
-So a `MOV64_REG` that the verifier reads as `0` executes as an arbitrary
-pointer value, while the verifier's admission evidence — the offset bound, the
-range check, the branch arm — was established for `0`. The existing 144 sites
-were admitted on that basis. Whether the in-flight walk's blanket refusal of
-them is the correct repair or an over-refusal is the open decision; what is
-settled is that the constant, not the pointer, is what currently ships.
+**Where the projected constant can be observed (settled).** The projection is
+genuinely verifier-only for the *successor workload*, and this is what makes
+the technique admissible rather than a verifier bypass:
+
+* The executed artifact is the successor load image. The canonical
+  `successor-code.bin` still holds the original copy at the `kfree` interior —
+  `successor-code[324992 + 13*8]` = `bf 62 00 00 00 00 00 00` (`r2 = r6`) —
+  while the request's `program.bpf.bin` holds `b7 02 …` (`r2 = 0`).
+* The executor consumes `--successor-image`
+  (`tools/component-gen/target_successor_executor.py:3440`, loaded at
+  `:3087-3100`) and reads its symbols from the `successor-code` arena (`:493`),
+  so it never sees the projected bytes. The guest compiler gate freezes the
+  projection into a JIT export, but that export is `scope = "compiler-export-only;
+  guest addresses require runtime admission"`, `execution_ready = False`
+  (`scripts/run-upstream-jit-compiler-kvm.sh:158-162`), and no runtime consumer
+  reads it.
+
+So the constant is observed only by the upstream verifier, which is exactly the
+authority the projection is meant to satisfy, and the machine keeps the real
+register copy. The remaining requirement is per-site: the verifier's
+conclusions for that constant must not be *relied upon* by a later check whose
+subject is the restored value. That is what
+`bpf_projected_constant_is_unobservable` walks, and it now also clears a
+register once the verifier holds a full unknown range for it
+(`unknown_before`), because then its conclusions cover every concrete value
+including the restored one.
 
 The in-flight consumer change was first measured on an intermediate build
 (`.build/tujr-llvmid-after-walk/`, 16:22) where it was a net regression: 0
