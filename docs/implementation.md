@@ -1151,6 +1151,32 @@ specific IR shape at lines 52248-52255 of `successor.resolved.ll`
 (`%3 = ptrtoint ptr %1 to i64`, then `add`/`sub`/`select`/`lshr`), so the
 ptrtoint-of-a-pointer-argument form gets the same per-site scalarization.
 
+6. **Bind the symbol as a scalar kernel VA** (`results/exp-scalarva-kvm-20260918/`).
+   The two symbol LDDWs at 135836/135845 (arena offset 7253344, VA
+   `0xffffffff906ead60`) were rewritten from `PSEUDO_MAP_VALUE` to a plain
+   64-bit immediate. This is *not* a viable binding: `r6` is also a **store
+   base** — six `STXDW` at 135838-135843 write through it — so the verifier
+   rejects with `R6 invalid mem access 'scalar'` at 998 insns. The same LDDW
+   value is used both as a dereference base and as a symbol VAs, so its
+   binding cannot be globally retyped either.
+
+Together with probes 4-6 the constraint set is now tight: the pointer type
+cannot be removed at the placeholder (probe 5), at the symbol LDDW (probe 6),
+or by re-ranging the addend (probe 3). It can only be removed *at the
+integer consuming copy*, which is exactly what the existing per-site
+`verifier_pointer_copy_scalarizations` mechanism does — and the only gap is that
+this site's pointer arrives through a callee parameter with no argument binding,
+so no candidate is built for it.
+
+Value-space check: every layout symbol VA is `runtime_virtual_base + offset`
+(`0xffffffff90000000 + off`, verified over the whole `runtime-symbols.ndjson`),
+spanning `0xffffffff90000758 .. 0xffffffff9086a000`. The arena user address
+(`RUNTIME_LAYOUT_ARENA_USER_BASE + off` = `0x1000026ead60`) is *outside* that
+range, so the model's object addresses are kernel VAs and a scalar carrying
+`runtime_virtual_base + offset` is the semantically correct `__pa()` operand
+(`0xffffffff906ead60 - 0xffffffff80000000 = 0x106ead60`, below
+`BPF_MAX_VAR_OFF`).
+
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
 symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
