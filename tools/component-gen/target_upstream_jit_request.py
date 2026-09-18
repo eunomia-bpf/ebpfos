@@ -24,6 +24,7 @@ from typing import Any, Mapping, Sequence
 import source_component
 import whole_image
 import target_successor_runtime
+import target_successor_image
 
 
 FORMAT_VERSION = 5
@@ -6542,7 +6543,10 @@ def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
-    if (set(payload) - {"runtime_object_roots", "percpu_pointer_roots", "published_object_roots"}) != {
+    if (set(payload) - {
+            "runtime_object_roots", "percpu_pointer_roots",
+            "published_object_roots",
+            "guarded_pointer_integer_conversions"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
@@ -6565,6 +6569,13 @@ def load_pointer_provenance(
         fail("pointer provenance module identity is invalid")
     if not isinstance(payload["records"], list) or len(payload["records"]) != 2:
         fail("pointer provenance records are invalid")
+    # One validator for one sidecar family; the key is optional so a sidecar
+    # produced before the relation existed still validates.
+    try:
+        target_successor_image.validate_guarded_pointer_integer_conversions(
+            payload.get("guarded_pointer_integer_conversions"))
+    except target_successor_image.ImageError as error:
+        fail(str(error))
     validate_bounded_scalar_address_offsets(
         payload["bounded_scalar_address_offsets"])
     validate_exact_aligned_copies(payload["exact_aligned_copies"])
