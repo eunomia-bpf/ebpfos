@@ -1459,12 +1459,55 @@ the artifact on disk. Result:
   of the 140 refused sites only one (16092) was reached, and it did not fail
   either.
 
-The new frontier is the independent blocker already identified: file 134049
-(`*(u8 *)(r0 +0) = r2`) in component `sha256:5daa0fc1…` (entry 133983), the
-byte-store loop, rejected with `R0 unbounded memory access` because its base is
-an unbounded `map_value` from `16142: r1 = r6 ; 16143: r1 += r9`. That is the
-same site probe 4 and probe 7 reach, so the guarded work neither caused nor
-shifted it.
+The new frontier is the byte-store loop in component `sha256:5daa0fc1…` (entry
+133983), rejected with `R0 unbounded memory access`. Its root cause is now
+isolated to the exact bytes, and it is **a missing arena cast, not a missing
+bound**:
+
+```
+133981: b7 00 00000000        r0 = 0
+133983: bf 01 00000000        r0 = r1     ; r1 is the callee's map_value argument
+  ...
+134053: 73 20 00000000        *(u8 *)(r0 +0) = r2   ; REJECTED: R0=map_value
+```
+
+The same component's *wide* path proves the shape the byte path is missing —
+it constructs its base identically and then casts it:
+
+```
+134078: bf 14 00000000        r1 = r4
+134079: 0f 15 00000000        r1 += r5
+134080: bf 11 01000001        r1 = addr_space_cast(r1, 0, 1)   ; R1=arena
+134081: 73 10 00000000        *(u8 *)(r1 +0) = r2             ; admitted
+```
+
+The gate log confirms both halves: frame4 enters the callee with
+`R1=map_value(...)` and `133979: r0 = r1` keeps that type on the store base at
+134053; frame5 reaches the *same* instruction 134049 with `R0=arena` and the
+store is accepted (`results/upstream-jit-guarded-kvm-20260918/stdout.log:2064`).
+So the component already contains the correct arena form and only one path
+omits the cast.
+
+**Where the cast should come from.** `arena_pointer_load_casts`
+(`target_upstream_jit_request.py:270`) is the forward dataflow pass that inserts
+these casts. Its transfer promotes `ADD/SUB/OR/AND/XOR` to the strongest operand
+class (`MPV` outranks `WORD`), and it records a cast only where a register's
+class is exactly `WORD` at a memory base (`run`, the `base == WORD` test). A
+base that is `MPV` — either the callee's map-value argument directly, or an
+`MPV`-ranked result — is therefore never cast, yet a *store* through it is
+rejected exactly as a `WORD` base would be. The callee's argument arrives as
+`MPV` because the caller passes the slot-1 map value itself, and the callee
+bodies are seeded plain, so no path gives it `WORD`.
+
+This is a generic gap (any `map_value + offset` fill base), not a kfree or
+syscall special case, and it needs no Linux change. It is the same defect class
+the handoff named, but the fix point is the `MPV`-base arm rather than a new
+copy-extent relation: the verifier needs no extent proof once the base is
+`PTR_TO_ARENA`, because it checks no bound there and the x86 JIT confines the
+address to the arena region.
+
+The packer is owned by a live lane (`target_upstream_jit_request.py` unchanged
+since 17:44), so this is recorded rather than edited.
 
 The committed generator is byte-exactly the one that ran. The final image
 records `inputs.generator_sha256 =
