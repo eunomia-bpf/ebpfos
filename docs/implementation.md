@@ -1632,6 +1632,37 @@ occurrences of `math between map_value pointer` and `R0 unbounded memory access`
 The conclusion for the fix is unchanged — the copy extent is the critical path —
 but the measurement above it was overstated.
 
+**Where inside the copy component the budget goes (measured).** The copy
+component is now two loops at 133043..133087 (component
+`sha256:5ede26a3…`, 38 canonical / 40 packed insns), and the gate's own
+visit counts name the hot body exactly:
+
+```
+most-revisited instructions in results/upstream-jit-alignedmemset-kvm-20260918:
+   133062, 133063, 133064 : 2893 visits each
+   133055..133059         : 2889 visits each
+   total evaluated lines  : 30406
+```
+
+Those are the *word-store* body — `133055: r6 = addr_space_cast(r6,0,1)` then
+`133056..133059: *(u64 *)(r6+0|8|16|24) = r5`, four 8-byte stores per
+iteration. The byte-count register `R3` is entered as
+`scalar(smin=0,smax=umax=0xffffffff)` and seen in the log at
+`0x168a8..0x168bf` (**92328..92351**), i.e. the loop runs on the order of 92k
+iterations; `133044: r5 = r1 ; 133045: r5 &= 7 ; 133046: if r5 != 0 goto +28`
+selects an unaligned byte path, and the aligned path is the wide one that
+verifies.
+
+Two consequences worth acting on rather than restating:
+
+* the cost is **~2.9k visits per instruction in a 40-instruction component**,
+  which at ~7.4 instructions per iteration matches the ~92k byte count only if
+  the verifier is unrolling the *word* loop over that span — so the bound, not
+  the body's instruction count, is what has to shrink;
+* `133046` branches on `r1 & 7`, so the loop's trip count and its alignment
+  selector are both derived from the same runtime argument. A proved extent for
+  that argument bounds both at once.
+
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
 no write between). Checked against the shipped bytes rather than the argument:
