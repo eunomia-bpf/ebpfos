@@ -35,6 +35,13 @@ authority* correctness of that mechanism, independently of the producer:
 * **Different calling objects, offsets, and path joins are covered
   generically** (entry register, shift/mask offsets, a two-edge join) by
   construction, not by fixed-address goldens.
+* **The 7-instruction walk-refusal family is pinned against the live walk.**
+  The user-reported program (a guarded copy, a GEP-fold, and a branch on the
+  result) is refused by ``bpf_projected_constant_is_unobservable`` on its
+  in-contract copy destination and admitted on an out-of-contract source
+  register; the admitted boundary is the value-free arena-cast load, where
+  the verifier's proof does not depend on the restored value even though
+  the register diverges at runtime.
 * **The committed validator gates the producer.**  The contributor sidecar schema
   already admits the guarded key; the sidecar content tests are owned by
   ``tests/llvm-guarded-pointer-integer``.  This lane only pins the schema
@@ -65,6 +72,8 @@ MOV64_IMM = 0xb7       # class 7, op 7
 AND64_IMM = 0x57       # class 7, op 2
 LSH64_IMM = 0x67       # class 7, op 4
 RSH64_IMM = 0x77       # class 7, op 6
+MUL64_IMM = 0x27      # class 7, op 7
+ADD64_REG = 0x0f       # class 7, op 1
 LDX_DW = 0x79         # class 1 (LDX), 64-bit
 STX_DW = 0x7b         # class 3 (STX), 64-bit
 EXIT = 0x95           # class 5 (JMP)
@@ -108,6 +117,10 @@ def _trace(body, reg):
                 value = (base << (imm & 0xff)) & MASK64
             elif opcode == RSH64_IMM:
                 value = base >> (imm & 0xff)
+            elif opcode == MUL64_IMM:
+                value = (base * (imm & 0xffffffff)) & MASK64
+            elif opcode == ADD64_REG:
+                value = (base + regs.get(src, 0)) & MASK64
             else:
                 value = base
             regs[dst] = value & MASK64
@@ -295,6 +308,117 @@ class GuardedConversionGateTest(unittest.TestCase):
             clobber, 0, 2, 2, definition_at_first=True),
             "a clobbered copy must not pass the survival gate")
 
+
+class ProjectedConstantWalkRefusalTest(unittest.TestCase):
+    """The user-reported 7-instruction walk-refusal family.
+
+    A guarded copy (``r2 = r6``), a zero-modelled LDX into ``r3``, a
+    ``MUL64_IMM`` fold, an ``ADD64_REG`` that puts the GEP index into ``r2``,
+    and a branch on ``r2``.  The zero-projection is refused on the in-contract
+    copy destination because the restored value reaches a branch and a load
+    base; it is admitted on an out-of-contract source register; the admitted
+    boundary is the value-free arena-cast load.  These cases pin the
+    walk's own executable refusal against the live contributor predicate, and the
+    tracer pins the runtime divergence that justifies it.
+    """
+
+    USER_HEX = ("bf62000000000000791300000000"
+                "000027030000030000000f320000"
+                "00000000150201000000000079200200000000009500000000000000")
+
+    @classmethod
+    def _user_body(cls, mul_imm=3, load_off=2):
+        """The user's exact 7-instruction program, with the GEP-fold
+        immediate and the load offset generalised: a guarded copy, a load,
+        a fold, an add that puts the GEP index into the copy destination,
+        a branch on it, a load, and an exit.  No-arg it is byte-identical
+        to ``USER_HEX``."""
+        return b"".join((
+            _ins(MOV64_REG, dst=2, src=6),
+            _ins(LDX_DW, dst=3, src=1, off=0),
+            _ins(MUL64_IMM, dst=3, imm=mul_imm),
+            _ins(ADD64_REG, dst=2, src=3),
+            _ins(JEQ, dst=2, off=1, imm=0),
+            _ins(LDX_DW, dst=0, src=2, off=load_off),
+            _ins(EXIT),
+        ))
+
+    @classmethod
+    def _specialized(cls, body):
+        """The zero-projection twin: insn 0 becomes ``MOV64_IMM r2, 0``."""
+        s = bytearray(body)
+        s[0:8] = _ins(MOV64_IMM, dst=2, imm=0)
+        return bytes(s)
+
+    @classmethod
+    def _walk(cls, body, register, cast=frozenset()):
+        owner = {"arena_offset": 0, "bytes": len(body)}
+        return request.bpf_projected_constant_is_unobservable(
+            body, owner, 0, register, cast, 0)
+
+    def test_user_program_is_refused_at_the_copy_destination(self) -> None:
+        """The user's exact 7-instruction program, byte-identical, is
+        refused at its in-contract copy destination (``r2``): the restored
+        value reaches a load base (``r0=[r2]``) and a branch (``JEQ r2,0``);
+        the walk treats each of these as an independent rejection trigger, so
+        the zero-projection is value-dependent."""
+        self.assertEqual(self._user_body().hex(), self.USER_HEX,
+                         "the user's byte sequence is not pinned")
+        self.assertFalse(self._walk(self._user_body(), 2),
+                         "the in-contract copy destination must be refused")
+
+    def test_refusal_follows_the_copy_destination_register(self) -> None:
+        """Different calling objects: moving the copy destination to r7
+        (a 1-instruction generalization) keeps the taint alive, and r7 still
+        reaches a load base and a branch, so the copy site is refused; a
+        source register that reaches no consumer (no load base, branch, or
+        call argument) is out of contract and its projection is admitted - the
+        vacuous True this test pins."""
+        body = b"".join((
+            _ins(MOV64_REG, dst=7, src=6),
+            _ins(LDX_DW, dst=3, src=1, off=0x79),
+            _ins(MUL64_IMM, dst=3, imm=3),
+            _ins(ADD64_REG, dst=7, src=3),
+            _ins(JEQ, dst=7, off=1, imm=0),
+            _ins(LDX_DW, dst=0, src=7, off=0),
+            _ins(EXIT),
+        ))
+        self.assertFalse(self._walk(body, 7),
+                         "a copy destination that feeds a load base "
+                         "must be refused")
+        self.assertTrue(self._walk(body, 6),
+                        "a source register never read after place 1 is "
+                        "vacuously out of contract")
+
+    def test_arena_cast_boundary_is_admitted(self) -> None:
+        """The admitted boundary: a guarded copy, an arena-cast load, and no
+        branch.  The cast site (the packer's ``BPF_ADDR_SPACE_CAST`` lowering)
+        admits the zero-projection because the verifier's proof does not
+        depend on the load base; the tracer shows the register diverges at
+        runtime (the actual pointer vs 0) - the verifier's acceptance without
+        runtime output equality."""
+        original = b"".join((
+            _ins(MOV64_REG, dst=2, src=6),
+            _ins(LDX_DW, dst=3, src=2, off=0),
+            _ins(EXIT),
+        ))
+        specialized = self._specialized(original)
+        cast = frozenset({(1, 2)})
+        self.assertTrue(self._walk(original, 2, cast),
+                        "the arena-cast load must admit the projection")
+        self.assertFalse(self._walk(original, 2),
+                         "without the cast the load base is a bare map "
+                         "value and the walk refuses")
+        P = 0xdeadbeef0001
+        orig_regs, _ = _trace(original, {6: P})
+        spec_regs, _ = _trace(specialized, {6: P})
+        self.assertEqual(orig_regs.get(2, 0), P,
+                         "the original carries the actual pointer")
+        self.assertEqual(spec_regs.get(2, 0), 0,
+                         "the projection carries the zero constant")
+        self.assertNotEqual(orig_regs.get(2, 0), spec_regs.get(2, 0),
+                            "runtime pointer equivalence is broken; the "
+                            "verifier's acceptance is a type fact only")
 
 class OmpSidecarAdmissionTest(unittest.TestCase):
     """Pin the contributor sidecar schema admission differential for the guarded key.
