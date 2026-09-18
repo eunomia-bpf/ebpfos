@@ -1548,6 +1548,40 @@ still receives the *same* value: the representation class is now correct, but th
 per-object identity gap measured above is unchanged. The next frontier is
 therefore the bounded-extent work, not this site.
 
+**Where the 1M budget is actually spent (measured).** The new frontier is not a
+type or value rejection, so the useful question is *which* code the verifier is
+unrolling. Parsed from the gated log itself
+(`results/upstream-jit-arenaret-kvm-20260918/stdout.log`):
+
+```
+evaluated instruction lines: 61617
+distinct indices evaluated:  135978 .. 136110   (a 132-instruction window)
+all 61617 lines fall in the single 10k bucket containing that window
+termination: "BPF program is too large. Processed 1000001 insn"
+             (limit 1000000, kernel/include/linux/bpf.h:2450; hit at verifier.c:18333)
+```
+
+That window is component `sha256:5daa0fc1…` (body 135973, 104 packed insns) — the
+same component whose byte-store loop was the earlier frontier. Its shape, read from
+the gated request's own bytes:
+
+```
+135982..136066   loop 1: 33 byte stores per iteration, back-edge
+                        136066: jgt r1, 31 -> 135982
+136075..136107   loop 2:  8 byte stores per iteration, back-edge
+                        136107: goto -> 136067
+```
+
+So the verifier is unrolling two byte-copy loops whose trip counts come from
+runtime struct fields, and the instruction budget is consumed by the *number of
+unrolled iterations*, not by any single instruction being illegal. That is why the
+next increment is a **proved bound on the copy extent**, not another typing fix:
+the loop needs the verifier to know how many iterations there are.
+
+This also bounds what the pointer-result fix did and did not do: it removed the
+representation rejection so the verifier could finally reach these loops at all.
+The remaining blocker is the extent relation the copy-extent lane is building.
+
 **The verifier semantics that decide this site (read from the pinned kernel).**
 The rejection at 16078 is a *type* rejection with an exact source rule:
 
