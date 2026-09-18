@@ -1439,6 +1439,33 @@ the taint walk once the verifier holds a full unknown range for it — that is t
 arm that lets `bpf_projected_constant_is_unobservable` accept the `kfree` site
 while still refusing the 140.
 
+**Real 4-vCPU KVM gate on the final image (2026-09-18).** The guarded
+scalarization is now verified end-to-end, not just at the packer:
+
+```
+results/upstream-jit-guarded-kvm-20260918/
+status=failed phase=guest-or-qemu exit=1 qemu_exit=0
+request_sha256=1374733de1d351d84b762f1be057b9ef…
+```
+
+That hash matches both the request's own `request_sha256` and the SHA-256 of
+`.build/tujr-llvmid-final/upstream-jit-request.bin`, so the artifact that ran is
+the artifact on disk. Result:
+
+* the `kfree`/`__pa` rejection `math between map_value pointer and register with
+  unbounded min value` goes **2 -> 0**;
+* the verifier frontier advances **1096 -> 1859** insns;
+* the admitted site 16077 *was* evaluated by the verifier and did not fail;
+  of the 140 refused sites only one (16092) was reached, and it did not fail
+  either.
+
+The new frontier is the independent blocker already identified: file 134049
+(`*(u8 *)(r0 +0) = r2`) in component `sha256:5daa0fc1…` (entry 133983), the
+byte-store loop, rejected with `R0 unbounded memory access` because its base is
+an unbounded `map_value` from `16142: r1 = r6 ; 16143: r1 += r9`. That is the
+same site probe 4 and probe 7 reach, so the guarded work neither caused nor
+shifted it.
+
 Verified directly against the canonical object: component
 `sha256:232eb628…` packed at 16064 is `kfree` (canonical extent
 `successor-code` offset 324992, 91 insns), its guard at canonical body index 1
