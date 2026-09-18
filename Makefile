@@ -40,6 +40,11 @@ SELFHOST_SUCCESSOR_BPF_FRAME_BYTES ?= 2048
 SELFHOST_SUCCESSOR_MAX_CALL_DEPTH ?= 16
 SELFHOST_SUCCESSOR_MAX_STEPS ?= 250000000
 SELFHOST_SUCCESSOR_BUSYBOX ?= /usr/bin/busybox
+SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS ?= $(ROOT)/.build/selfhost-successor-immutable-ramfs
+SELFHOST_SUCCESSOR_RAMFS_INPUT ?= $(ROOT)/tests/target-immutable-ramfs/fixtures/ramfs-input.json
+SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES ?= $(ROOT)/tests/target-immutable-ramfs/fixtures/workloads.json
+SELFHOST_SUCCESSOR_WORKLOAD_ID ?=
+SELFHOST_SUCCESSOR_EXPECT_WORKLOAD ?= $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),1,0)
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
@@ -64,7 +69,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-immutable-ramfs selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -256,14 +261,20 @@ selfhost-successor-executor: selfhost-successor-verifier
 		--max-steps "$(SELFHOST_SUCCESSOR_MAX_STEPS)" \
 		--output "$(SELFHOST_SUCCESSOR_EXECUTOR)"
 
-selfhost-successor-runtime: selfhost-successor-executor
+selfhost-successor-immutable-ramfs:
+	@./scripts/build-selfhost-successor-immutable-ramfs.sh \
+		"$(SELFHOST_SUCCESSOR_RAMFS_INPUT)" \
+		"$(SELFHOST_SUCCESSOR_BUSYBOX)" \
+		"$(SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS)"
+
+selfhost-successor-runtime: selfhost-successor-executor $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),selfhost-successor-immutable-ramfs)
 	@python3 tools/component-gen/target_successor_runtime.py \
 		--successor-image "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)" \
 		--portals "$(SELFHOST_SUCCESSOR_PORTALS)" \
 		--verifier "$(SELFHOST_SUCCESSOR_VERIFIER)" \
 		--executor "$(SELFHOST_SUCCESSOR_EXECUTOR)" \
 		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
-		--busybox "$(SELFHOST_SUCCESSOR_BUSYBOX)" \
+		--busybox "$(SELFHOST_SUCCESSOR_BUSYBOX)" $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),--immutable-ramfs "$(SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS)" --workload-fixtures "$(SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES)" --workload-id "$(SELFHOST_SUCCESSOR_WORKLOAD_ID)") \
 		--output "$(SELFHOST_SUCCESSOR_RUNTIME)"
 
 selfhost-successor-runtime-probe: selfhost-successor-runtime
@@ -289,7 +300,8 @@ selfhost-successor-stage-image: selfhost-successor-donor-loader
 		"$(SELFHOST_DONOR_OUT)" "$(SELFHOST_DONOR_INITRAMFS)"
 
 selfhost-successor-stage-kvm: selfhost-successor-stage-image
-	@./scripts/run-selfhost-successor-stage-qemu.sh \
+	@SELFHOST_SUCCESSOR_EXPECT_WORKLOAD="$(SELFHOST_SUCCESSOR_EXPECT_WORKLOAD)" \
+		./scripts/run-selfhost-successor-stage-qemu.sh \
 		"$(SELFHOST_DONOR_OUT)" "$(SELFHOST_DONOR_INITRAMFS)" \
 		"$(SELFHOST_STAGE_RESULT)" "$(SELFHOST_SUCCESSOR_RUNTIME)" \
 		"$(SELFHOST_SUCCESSOR_DONOR_CONTRACT)"

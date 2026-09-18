@@ -28,6 +28,12 @@ SPEC = importlib.util.spec_from_file_location(
 assert SPEC is not None and SPEC.loader is not None
 RAMFS = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(RAMFS)
+MONITOR_SPEC = importlib.util.spec_from_file_location(
+    "run_selfhost_successor_publication_monitor",
+    ROOT / "scripts/run-selfhost-successor-publication-monitor.py")
+assert MONITOR_SPEC is not None and MONITOR_SPEC.loader is not None
+MONITOR = importlib.util.module_from_spec(MONITOR_SPEC)
+MONITOR_SPEC.loader.exec_module(MONITOR)
 
 import target_successor_runtime as RUNTIME  # noqa: E402
 
@@ -373,6 +379,21 @@ def main() -> int:
             launch_raw, launch_lineage = RUNTIME.successor_launch_vector(
                 selected, launch_base)
             assert launch_lineage["runtime_proof"] is False
+            assert launch_lineage["oracle"] == workload["oracle"]
+            if "stdout" in workload["oracle"]:
+                observed_workload, observed_oracle = MONITOR.workload_oracle({
+                    "successor_workload": launch_lineage})
+                assert observed_workload == launch_lineage
+                assert observed_oracle == workload["oracle"]
+                assert MONITOR.normalized_uart(
+                    workload["oracle"]["stdout"].replace(
+                        "\n", "\r\n").encode()) == workload["oracle"]["stdout"]
+                uart = workload["oracle"]["stdout"].replace(
+                    "\n", "\r\n").encode()
+                assert MONITOR.exact_workload_uart(
+                    uart, workload["oracle"]["stdout"])
+                assert not MONITOR.exact_workload_uart(
+                    b"unexpected\r\n" + uart, workload["oracle"]["stdout"])
             assert decode_cstring(
                 launch_raw, launch_lineage["path_address"], launch_base) == \
                 workload["exec"]["path"]

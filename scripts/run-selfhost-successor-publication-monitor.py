@@ -121,6 +121,42 @@ def parse_all_registers(text: str) -> list[dict[str, int]]:
     return registers
 
 
+def workload_oracle(entries: dict) -> tuple[dict, dict]:
+    workload = entries.get("successor_workload")
+    if (not isinstance(workload, dict) or
+            not isinstance(workload.get("id"), str) or
+            not workload["id"] or
+            not isinstance(workload.get("fixture_sha256"), str) or
+            not re.fullmatch(r"sha256:[0-9a-f]{64}",
+                             workload["fixture_sha256"]) or
+            workload.get("runtime_proof") is not False):
+        fail("successor workload lineage is absent")
+    oracle = workload.get("oracle")
+    if (not isinstance(oracle, dict) or
+            set(oracle) != {"exit_status", "stderr", "stdout"} or
+            isinstance(oracle.get("exit_status"), bool) or
+            not isinstance(oracle.get("exit_status"), int) or
+            not 0 <= oracle["exit_status"] <= 255 or
+            not isinstance(oracle.get("stdout"), str) or
+            not oracle["stdout"] or
+            not isinstance(oracle.get("stderr"), str) or
+            "\0" in oracle["stdout"] or "\0" in oracle["stderr"]):
+        fail("successor workload oracle is invalid")
+    if oracle["stderr"]:
+        fail("successor workload stderr oracle is not observable on UART")
+    if oracle["exit_status"] != 0:
+        fail("successor nonzero exit status is not observable")
+    return workload, oracle
+
+
+def normalized_uart(raw: bytes) -> str:
+    return raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
+
+
+def exact_workload_uart(raw: bytes, expected: str) -> bool:
+    return normalized_uart(raw) == expected
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--qmp", required=True)
@@ -130,7 +166,9 @@ def main() -> int:
     parser.add_argument("--samples", type=int, default=3)
     parser.add_argument("--application-oracle-address",
                         type=lambda value: int(value, 0), default=0)
-    parser.add_argument("--expect-busybox-echo", action="store_true")
+    parser.add_argument("--workload-timeout", type=float, default=120.0)
+    parser.add_argument("--expect-successor-workload", "--expect-busybox-echo",
+                        dest="expect_successor_workload", action="store_true")
     args = parser.parse_args()
     qmp_path = pathlib.Path(args.qmp)
     serial_path = pathlib.Path(args.serial)
@@ -138,6 +176,8 @@ def main() -> int:
     entries = json.loads(pathlib.Path(args.entry_points).read_text())
     if args.samples < 3:
         fail("at least three external samples are required")
+    if not 0 < args.workload_timeout <= 600:
+        fail("workload timeout must be in (0, 600] seconds")
     required = ("cr3", "idt", "cpu_stack_lows", "cpu_stack_tops",
                 "halt_koperations", "publication_cpu_flags_physical",
                 "executor_contexts", "portal_contexts_physical",
@@ -157,6 +197,10 @@ def main() -> int:
                 "apic_timer_portal")
     if any(name not in entries for name in required):
         fail("runtime entry points are incomplete")
+    successor_workload = None
+    expected_oracle = None
+    if args.expect_successor_workload:
+        successor_workload, expected_oracle = workload_oracle(entries)
     context_header_words = entries["executor_context_header_bytes"] // 8
     context_words = entries["executor_context_bytes"] // 8
     if (entries["executor_context_header_bytes"] % 8 or
@@ -165,7 +209,7 @@ def main() -> int:
             context_words != context_header_words +
             entries["executor_max_call_depth"] * 6):
         fail("successor executor context geometry is invalid")
-    if args.expect_busybox_echo and any(name not in entries for name in (
+    if args.expect_successor_workload and any(name not in entries for name in (
             "busybox_launch_state_physical",
             "busybox_launch_result_physical",
             "busybox_first_error_physical",
@@ -175,7 +219,8 @@ def main() -> int:
             "busybox_error_trace_pcs_physical",
             "busybox_error_trace_depths_physical",
             "busybox_error_trace_values_physical",
-            "busybox_error_trace_portals_physical")):
+            "busybox_error_trace_portals_physical", "busybox_exec_pt_regs",
+            "boot_task", "handoff_alias", "handoff_physical")):
         fail("successor BusyBox launch entry points are incomplete")
     halt_ranges = [
         (value["virtual_address"], value["virtual_address"] + value["bytes"])
@@ -202,12 +247,17 @@ def main() -> int:
     try:
         deadline = time.monotonic() + 120
         armed = False
+        armed_serial_offset = 0
+        armed_marker = b"EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_ARMED"
         while time.monotonic() < deadline:
-            if serial_path.exists() and (
-                    "EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_ARMED" in
-                    serial_path.read_text(errors="replace")):
-                armed = True
-                break
+            if serial_path.exists():
+                serial_bytes = serial_path.read_bytes()
+                marker_offset = serial_bytes.find(armed_marker)
+                marker_end = serial_bytes.find(b"\n", marker_offset)
+                if marker_offset >= 0 and marker_end >= 0:
+                    armed = True
+                    armed_serial_offset = marker_end + 1
+                    break
             time.sleep(0.02)
         if not armed:
             monitor.hmp("info registers -a")
@@ -273,7 +323,7 @@ def main() -> int:
                             physical = (entries["physical_load_base"] + start -
                                         entries["virtual_base"])
                             monitor.hmp(f"xp /96gx {physical:#x}")
-                if args.expect_busybox_echo and 0 in failure_contexts:
+                if args.expect_successor_workload and 0 in failure_contexts:
                     boot_task_physical = (entries["physical_load_base"] +
                                           entries["boot_task"] -
                                           entries["virtual_base"])
@@ -436,7 +486,7 @@ def main() -> int:
             fail("canonical post-publication execution did not complete")
         replacement = entries["replacement_transaction"]
         transaction_words = [0] * 38
-        if not args.expect_busybox_echo:
+        if not args.expect_successor_workload:
             transaction_command = (
                 "xp /38gx " +
                 f"{entries['replacement_transaction_state_physical']:#x}")
@@ -446,9 +496,10 @@ def main() -> int:
             if (entries["replacement_transaction_state_bytes"] !=
                     expected_transaction_bytes or len(transaction_words) != 38):
                 transaction_words = [0] * 38
-        if args.expect_busybox_echo:
+        if args.expect_successor_workload:
+            assert successor_workload is not None and expected_oracle is not None
             launch_words = []
-            deadline = time.monotonic() + 2
+            deadline = time.monotonic() + args.workload_timeout
             while time.monotonic() < deadline:
                 launch_words = parse_memory_qwords(monitor.hmp(
                     "xp /2gx " +
@@ -458,8 +509,8 @@ def main() -> int:
                 if launch_words[0] == 2:
                     break
                 # HMP memory reads briefly contend with the running vCPU.  A
-                # 50ms cadence keeps the same two-second fail-fast window
-                # without making the observer dominate interpreted exec.
+                # 50ms cadence avoids making the observer dominate interpreted
+                # execution while sharing the caller's workload budget.
                 time.sleep(0.05)
             if not launch_words or launch_words[0] != 2:
                 registers = parse_all_registers(
@@ -754,11 +805,13 @@ def main() -> int:
                      f"error_trace_portals:{error_trace_portals}," +
                      f"boot_task_words:{boot_task_words}")
             serial_text = ""
-            deadline = time.monotonic() + 2
+            deadline = time.monotonic() + args.workload_timeout
             while time.monotonic() < deadline:
                 if serial_path.exists():
-                    serial_text = serial_path.read_text(errors="replace")
-                    if "\nEBPFOS\n" in "\n" + serial_text:
+                    serial_raw = serial_path.read_bytes()[armed_serial_offset:]
+                    serial_text = normalized_uart(serial_raw)
+                    if exact_workload_uart(serial_raw,
+                                           expected_oracle["stdout"]):
                         break
                 time.sleep(0.01)
             else:
@@ -780,7 +833,7 @@ def main() -> int:
                 }
                 (output / "busybox-post-launch-stall.json").write_text(
                     json.dumps(diagnostic, sort_keys=True, indent=2) + "\n")
-                fail("successor BusyBox did not emit its UART business oracle")
+                fail("successor workload did not emit its exact UART oracle")
             busybox_samples = []
             try:
                 for sample_index in range(3):
@@ -829,12 +882,17 @@ def main() -> int:
             if not irq_observed or not irq_recovered:
                 fail("successor BusyBox IRQ execution did not recover")
             oracle = {
-                "artifact_kind": "ebpfos-successor-busybox-echo-kvm-oracle",
+                "artifact_kind": "ebpfos-successor-workload-kvm-oracle",
                 "format_version": 1, "business_oracle": "PASS",
-                "scope": "successor-initramfs-busybox-echo",
+                "scope": "successor-initramfs-workload",
+                "workload_id": successor_workload["id"],
+                "workload_fixture_sha256":
+                    successor_workload["fixture_sha256"],
                 "launch_state": launch_words[0],
-                "launch_result": launch_words[1],
-                "uart_line": "EBPFOS", "exit_group_survived": True,
+                "exec_launch_result": launch_words[1],
+                "uart_stdout": expected_oracle["stdout"],
+                "fixture_exit_status": expected_oracle["exit_status"],
+                "exit_group_survived": True,
                 "publication_cpu_flags": [2, 2, 2, 2],
                 "generic_irq_return_recovery": "PASS",
                 "apic_timer_portal": timer_portal,
@@ -846,12 +904,13 @@ def main() -> int:
                 "donor_entry_observations": 0, "native_fallback": 0,
                 "execution_ready": 0,
             }
-            (output / "busybox-oracle.json").write_text(
+            (output / "workload-oracle.json").write_text(
                 json.dumps(oracle, sort_keys=True, separators=(",", ":")) +
                 "\n")
-            print("EBPFOS_SELFHOST_SUCCESSOR_BUSYBOX_ECHO_KVM_PASS "
+            print("EBPFOS_SELFHOST_SUCCESSOR_WORKLOAD_KVM_PASS "
+                  f"workload={successor_workload['id']} "
                   "cpus=4 flags=2,2,2,2 initramfs_exec=PASS "
-                  "uart=EBPFOS exit_group=PASS irq_recovery=PASS "
+                  "uart_oracle=PASS exit_group=PASS irq_recovery=PASS "
                   "donor_entry_observations=0 native_fallback=0 "
                   "execution_ready=0")
             return 0

@@ -1206,8 +1206,26 @@ def successor_workload_fixture(path: pathlib.Path, workload_id: str) \
                     for item in execution["env"])):
         fail("successor workload exec vector differs")
     target_immutable_ramfs.canonical_ramfs_path(execution["path"])
+    oracle = workload["oracle"]
+    exec_oracle = (isinstance(oracle, dict) and
+                   set(oracle) == {"exit_status", "stderr", "stdout"} and
+                   not isinstance(oracle.get("exit_status"), bool) and
+                   isinstance(oracle.get("exit_status"), int) and
+                   0 <= oracle["exit_status"] <= 255 and
+                   isinstance(oracle.get("stdout"), str) and
+                   isinstance(oracle.get("stderr"), str) and
+                   "\0" not in oracle["stdout"] and
+                   "\0" not in oracle["stderr"])
+    marker_oracle = (isinstance(oracle, dict) and
+                     set(oracle) == {"marker", "runtime_proof"} and
+                     isinstance(oracle.get("marker"), str) and
+                     bool(oracle["marker"]) and
+                     "\0" not in oracle["marker"] and
+                     oracle.get("runtime_proof") is False)
+    if not exec_oracle and not marker_oracle:
+        fail("successor workload oracle differs")
     return {
-        "id": workload_id, "exec": execution, "oracle": workload["oracle"],
+        "id": workload_id, "exec": execution, "oracle": oracle,
         "requirements": requirements, "runtime_proof": False,
         "fixture_sha256": source_component.sha256_file(path),
     }
@@ -1248,7 +1266,8 @@ def successor_launch_vector(workload: Mapping[str, Any],
     payload = bytes(raw)
     lineage = {
         "id": workload["id"], "fixture_sha256": workload["fixture_sha256"],
-        "runtime_proof": False, "path": execution["path"],
+        "runtime_proof": False, "oracle": workload["oracle"],
+        "path": execution["path"],
         "argv": execution["argv"], "env": execution["env"],
         "path_address": virtual_address + path_offset,
         "argv_address": virtual_address + argv_offset,

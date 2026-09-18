@@ -241,6 +241,15 @@ grep -F "component_probe_store=$component_probe_store component_probe_store_reso
 grep -F "upstream_compiler_relocations_deferred=$deferred_compiler_relocations " \
 	"$RESULT_DIR/runtime-probe.log"
 publication_commit=${SELFHOST_SUCCESSOR_COMMIT:-0}
+expect_workload=${SELFHOST_SUCCESSOR_EXPECT_WORKLOAD:-0}
+if test -n "${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:-}"; then
+	expect_workload=1
+fi
+case "$expect_workload" in
+	0) workload_monitor_arg= ;;
+	1) workload_monitor_arg=--expect-successor-workload ;;
+	*) echo "invalid SELFHOST_SUCCESSOR_EXPECT_WORKLOAD" >&2; exit 2 ;;
+esac
 if test "$publication_commit" = 1; then
 	# AF_UNIX paths are limited to 107 usable bytes on Linux.  Evidence paths
 	# intentionally carry the milestone identity and can exceed that limit, so
@@ -270,7 +279,8 @@ if test "$publication_commit" = 1; then
 		--entry-points "$RUNTIME/runtime-entry-points.json" \
 		--application-oracle-address \
 		"${SELFHOST_APPLICATION_ORACLE_ADDRESS:-0}" \
-		${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:+--expect-busybox-echo} \
+		--workload-timeout "${SELFHOST_SUCCESSOR_WORKLOAD_TIMEOUT:-120}" \
+		$workload_monitor_arg \
 		--output "$RESULT_DIR" >"$RESULT_DIR/publication-monitor.log" 2>&1
 	monitor_status=$?
 	printf '%s\n' "$monitor_status" >"$RESULT_DIR/publication-monitor.exit"
@@ -326,10 +336,10 @@ grep -F 'successor_component_probe=PASS successor_component_cpus=4 ' \
 if test "$publication_commit" = 1; then
 	grep -F 'EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_ARMED ' \
 		"$RESULT_DIR/stdout.log"
-	if test -n "${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:-}"; then
-		grep -F 'EBPFOS_SELFHOST_SUCCESSOR_BUSYBOX_ECHO_KVM_PASS ' \
+	if test "$expect_workload" = 1; then
+		grep -F 'EBPFOS_SELFHOST_SUCCESSOR_WORKLOAD_KVM_PASS ' \
 			"$RESULT_DIR/publication-monitor.log"
-		test -s "$RESULT_DIR/busybox-oracle.json"
+		test -s "$RESULT_DIR/workload-oracle.json"
 	else
 		grep -F 'EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_KVM_PASS ' \
 			"$RESULT_DIR/publication-monitor.log"
@@ -356,10 +366,16 @@ fi
 	printf 'cpu_descriptor_roots=%s\n' "$descriptor_roots"
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
 	printf 'handoff_bridge_roots=%s\n' "$handoff_bridge_roots"
-	printf 'cpus=4\nphysical_stage=PASS\nbusiness_oracle=PASS\npublication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\n'
+	printf 'cpus=4\nphysical_stage=PASS\n'
 	if test "$publication_commit" = 1; then
-		if test -n "${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:-}"; then
-			printf 'busybox_echo_oracle=PASS\nbusybox_initramfs_exec=PASS\nbusybox_exit_group_survived=1\n'
+		printf 'business_oracle=PASS\n'
+	else
+		printf 'business_oracle=NOT_EXECUTED\n'
+	fi
+	printf 'publication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\n'
+	if test "$publication_commit" = 1; then
+		if test "$expect_workload" = 1; then
+			printf 'successor_workload_oracle=PASS\nsuccessor_initramfs_exec=PASS\nsuccessor_exit_group_survived=1\n'
 		else
 			printf 'canonical_post_publication_execution=PASS\napplication_migration=SUCCESSOR_OWNED\n'
 		fi
