@@ -1342,6 +1342,51 @@ No KVM gate was run: no blocker changed. `python3 -m unittest discover -s
 tests/target-upstream-jit-request` is green (154 tests) and `python3 -m unittest
 discover -s tests` is green (28 tests).
 
+**Scalarization safety audit (2026-09-18, verified).** The in-flight consumer
+change for the `__pa` form rests on one premise, stated in
+`bpf_projected_constant_is_unobservable`: the projection "hands the upstream
+verifier `MOV64_IMM dst, 0` and restores the original register copy at native
+emit". The restore half of that sentence is an unmet obligation, not a fact:
+
+* Against the last shipped request (`.build/tujr-verify-20260918-v10/`), **144
+  of 144** `verifier_pointer_copy_scalarizations` have the *constant* in the
+  emitted `program.bpf.bin` (every site matches `verifier_specialized_bpf_sha256`,
+  all of them `b7 02 00 00 00 00 00 00`) and **0** match
+  `original_canonical_bpf_sha256`. The projected bytes are what the upstream
+  verifier admits and the x86 JIT freezes.
+* No restoration consumer exists. A repository-wide search for
+  `verifier_pointer_copy_scalarizations`,
+  `publication_requires_identity_bound_native_pointer_copy`, and
+  `original_canonical_bpf_sha256` finds only `target_upstream_jit_request.py`,
+  its debug mirror `_tujr_dbg.py`, and tests. `cmd/ebpfos-upstream-jit-compiler.c`
+  does not read the manifest (`grep -c manifest` = 0) and
+  `scripts/run-upstream-jit-compiler-kvm.sh` only copies it into the result
+  directory. The executor and runtime images are built from the canonical
+  object, not from the request's projected bytes.
+
+So a `MOV64_REG` that the verifier reads as `0` executes as an arbitrary
+pointer value, while the verifier's admission evidence — the offset bound, the
+range check, the branch arm — was established for `0`. The existing 144 sites
+were admitted on that basis. Whether the in-flight walk's blanket refusal of
+them is the correct repair or an over-refusal is the open decision; what is
+settled is that the constant, not the pointer, is what currently ships.
+
+The in-flight consumer change, measured on its own output
+(`.build/tujr-llvmid-after-walk/`, built 16:22 from
+`.build/tujr-llvmid-image-guarded/` with 9 emitted guarded conversions), is a
+net regression:
+
+* `verifier_pointer_copy_scalarizations` = **0**, `refused_...` = **144**, all
+  with `projected-constant-observable-to-upstream-verifier`;
+* `llvm-authenticated-guarded-pointer-integer` scalarizations = **0**: the new
+  arm matches no site, so the `__pa` copy at 16077 is still not scalarized.
+
+It must not be committed as-is. The sound shape is the per-site one the
+`__pa` form needs: admit exactly the conversions whose LLVM relation proves the
+argument is non-NULL on every path to the conversion (so a pointer, not `0`, is
+the verifier-visible operand) and whose packed guard re-proves that null-free
+entry, instead of refusing the whole corpus and adding none.
+
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
 symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
