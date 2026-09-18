@@ -1466,6 +1466,23 @@ an unbounded `map_value` from `16142: r1 = r6 ; 16143: r1 += r9`. That is the
 same site probe 4 and probe 7 reach, so the guarded work neither caused nor
 shifted it.
 
+The committed generator is byte-exactly the one that ran. The final image
+records `inputs.generator_sha256 =
+sha256:f07e431f88724727aa7c1668aac558c0e9ac7591a824873f06ab3deea035baaa`,
+and after re-landing the consumer from the preserved snapshot the working file
+hashes to that same value:
+
+```
+sha256sum tools/component-gen/target_upstream_jit_request.py
+f07e431f88724727aa7c1668aac558c0e9ac7591a824873f06ab3deea035baaa
+```
+
+so `ebcf6ed` is exactly the generator behind the gate, not a reconstruction. The
+image also pins `llvm_pointer_provenance_sha256 =
+sha256:e87e15e80d12ab28…` (the guarded sidecar, itself bound to the load image
+`.build/tujr-llvmid-image-guarded`), `cpu_specialization.cpu = 1`, and
+`resolved_llvm_sha256 = sha256:869209e498da8660…`.
+
 Verified directly against the canonical object: component
 `sha256:232eb628…` packed at 16064 is `kfree` (canonical extent
 `successor-code` offset 324992, 91 insns), its guard at canonical body index 1
