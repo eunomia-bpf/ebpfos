@@ -6725,6 +6725,8 @@ struct GuardedPointerIntegerConversion {
     uint64_t guard_lower_bound = 0;
     unsigned guard_nonnull_successor_index = 0;
     unsigned integer_use_instruction_count = 0;
+    unsigned address_influencing_gep_count = 0;
+    std::vector<unsigned> address_influencing_base_address_spaces;
     bool address_taken = false;
     uint64_t call_site_count = 0;
     uint64_t null_constant_call_sites = 0;
@@ -6771,14 +6773,20 @@ bool constant_pointer_address(LLVMValueRef value, uint64_t &address) {
     return false;
 }
 
-// The integer a ptrtoint produces must stay an integer. getelementptr accepts
-// it as an index only: a pointer derived from the index carries the base
-// operand's provenance, not this conversion's.
+// The integer a ptrtoint produces must stay an integer: it must never
+// materialize a pointer of its own. It may still index a getelementptr, and a
+// getelementptr index does determine a dereferenced address, so those uses are
+// counted and their base address spaces reported rather than waved through.
+// Proving such an access safe needs the base's type at the canonical-BPF
+// level, which the source cannot see; see the handoff's integration contract.
 bool pointer_integer_closure_is_scalar(LLVMValueRef conversion,
-                                       unsigned &closure_instructions) {
+                                       unsigned &closure_instructions,
+                                       unsigned &address_influencing_geps,
+                                       std::vector<unsigned> &base_spaces) {
     static constexpr unsigned maximum_pointer_integer_closure = 512;
     static constexpr unsigned llvm_getelementptr_opcode = 29;
     static constexpr unsigned llvm_icmp_opcode = 42;
+    static constexpr unsigned llvm_pointer_type_kind = 12;
     static const std::vector<unsigned> integer_opcodes = {
         8,  /* add */   10, /* sub */   12, /* mul */
         20, /* shl */   21, /* lshr */  22, /* ashr */
@@ -6786,6 +6794,8 @@ bool pointer_integer_closure_is_scalar(LLVMValueRef conversion,
         30, /* trunc */ 31, /* zext */  32, /* sext */
         44, /* phi */   46, /* select */
     };
+    address_influencing_geps = 0;
+    base_spaces.clear();
     std::vector<LLVMValueRef> pending{conversion};
     std::vector<LLVMValueRef> seen;
     while (!pending.empty()) {
@@ -6799,8 +6809,14 @@ bool pointer_integer_closure_is_scalar(LLVMValueRef conversion,
         for (LLVMValueRef user : value_users(value)) {
             const unsigned opcode = LLVMGetInstructionOpcode(user);
             if (opcode == llvm_getelementptr_opcode) {
-                if (LLVMGetOperand(user, 0) == value)
+                LLVMValueRef base = LLVMGetOperand(user, 0);
+                if (base == value)
                     return false;
+                ++address_influencing_geps;
+                LLVMTypeRef type = LLVMTypeOf(base);
+                if (LLVMGetTypeKind(type) != llvm_pointer_type_kind)
+                    return false;
+                base_spaces.push_back(LLVMGetPointerAddressSpace(type));
                 continue;
             }
             if (opcode == llvm_icmp_opcode)
@@ -6811,6 +6827,9 @@ bool pointer_integer_closure_is_scalar(LLVMValueRef conversion,
             pending.push_back(user);
         }
     }
+    std::sort(base_spaces.begin(), base_spaces.end());
+    base_spaces.erase(std::unique(base_spaces.begin(), base_spaces.end()),
+                      base_spaces.end());
     closure_instructions = static_cast<unsigned>(seen.size()) - 1;
     return true;
 }
@@ -7154,7 +7173,9 @@ discover_guarded_pointer_integer_conversions(LLVMModuleRef module) {
                 relation.conversion_bits =
                     LLVMGetIntTypeWidth(LLVMTypeOf(user));
                 if (!pointer_integer_closure_is_scalar(
-                        user, relation.integer_use_instruction_count))
+                        user, relation.integer_use_instruction_count,
+                        relation.address_influencing_gep_count,
+                        relation.address_influencing_base_address_spaces))
                     continue;
                 if (!parameter_nonnull_guard(
                         function, parameter,
@@ -7189,6 +7210,15 @@ void emit_guarded_pointer_integer_conversions(
             relation.function_name + ":" +
             std::to_string(relation.parameter_index) + ":" +
             std::to_string(relation.conversion_instruction_ordinal);
+        std::ostringstream address_spaces;
+        address_spaces << "[";
+        for (size_t space = 0;
+             space < relation.address_influencing_base_address_spaces.size();
+             ++space)
+            address_spaces
+                << (space ? "," : "")
+                << relation.address_influencing_base_address_spaces[space];
+        address_spaces << "]";
         std::ostringstream callers;
         callers << "[";
         for (size_t caller = 0; caller < relation.callers.size(); ++caller) {
@@ -7236,8 +7266,15 @@ void emit_guarded_pointer_integer_conversions(
             << "      \"identity\": \"" << escape(identity) << "\",\n"
             << "      \"integer_derived_call_site_count\": "
             << relation.integer_derived_call_sites << ",\n"
-            << "      \"integer_use_closure\": "
-               "\"scalar-only-no-pointer-materialization\",\n"
+            << "      \"address_influencing_base_address_spaces\": "
+            << address_spaces.str() << ",\n"
+            << "      \"address_influencing_gep_count\": "
+            << relation.address_influencing_gep_count << ",\n"
+            << "      \"integer_use_closure\": \""
+            << (relation.address_influencing_gep_count
+                    ? "scalar-only-getelementptr-index"
+                    : "scalar-only-no-address-influence")
+            << "\",\n"
             << "      \"integer_use_instruction_count\": "
             << relation.integer_use_instruction_count << ",\n"
             << "      \"null_constant_call_site_count\": "

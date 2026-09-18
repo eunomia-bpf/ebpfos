@@ -23,6 +23,7 @@ import target_successor_image  # noqa: E402
 PRELUDE = '''target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
 @vmemmap_base = external global i64
 @obj = internal global [64 x i8] zeroinitializer
+@arena = external addrspace(1) global i8
 %struct.page = type { i64, i64, i32 }
 declare noalias ptr @kmalloc(i64)
 declare void @sink(i64)
@@ -129,17 +130,60 @@ class GuardedPointerIntegerTests(DriverFixture):
         self.assertEqual(relation['guard_relation'],
                          'every-entry-path-to-conversion-crosses-nonnull-edge')
         self.assertEqual(relation['integer_use_closure'],
-                         'scalar-only-no-pointer-materialization')
+                         'scalar-only-getelementptr-index')
         self.assertEqual(relation['transform'],
                          'authentication-only-no-ir-rewrite')
         self.assertEqual(relation['identity'],
                          'llvm-guarded-pointer-integer-conversion:convert:0:3')
 
-    def test_integer_result_indexing_a_getelementptr_is_allowed(self):
-        """The derived pointer takes the base operand's provenance, not this
-        conversion's, so an index use keeps the closure scalar."""
-        self.assertEqual(
-            self.only(GUARDED_CONVERSION)['integer_use_instruction_count'], 1)
+    def test_getelementptr_index_use_is_reported_not_waved_through(self):
+        """The index does determine a dereferenced address. The relation must
+        count it and name the base address space rather than claim the value
+        cannot reach memory; only the canonical-BPF consumer can prove the
+        access carries no value-dependent bound."""
+        relation = self.only(GUARDED_CONVERSION)
+        self.assertEqual(relation['integer_use_instruction_count'], 1)
+        self.assertEqual(relation['integer_use_closure'],
+                         'scalar-only-getelementptr-index')
+        self.assertEqual(relation['address_influencing_gep_count'], 1)
+        self.assertEqual(relation['address_influencing_base_address_spaces'],
+                         [0])
+
+    def test_conversion_that_never_reaches_an_address_says_so(self):
+        relation = self.only(
+            'define i1 @convert(ptr %p) {\n'
+            'entry:\n'
+            '  %guard = icmp eq ptr %p, null\n'
+            '  br i1 %guard, label %done, label %convert\n'
+            'convert:\n'
+            '  %address = ptrtoint ptr %p to i64\n'
+            '  %high = icmp ugt i64 %address, 4096\n'
+            '  br label %done\n'
+            'done:\n'
+            '  %result = phi i1 [ 0, %entry ], [ %high, %convert ]\n'
+            '  ret i1 %result\n}\n')
+        self.assertEqual(relation['integer_use_closure'],
+                         'scalar-only-no-address-influence')
+        self.assertEqual(relation['address_influencing_gep_count'], 0)
+        self.assertEqual(relation['address_influencing_base_address_spaces'],
+                         [])
+
+    def test_nonzero_base_address_space_is_reported(self):
+        relation = self.only(
+            'define void @convert(ptr %p) {\n'
+            'entry:\n'
+            '  %guard = icmp eq ptr %p, null\n'
+            '  br i1 %guard, label %done, label %convert\n'
+            'convert:\n'
+            '  %address = ptrtoint ptr %p to i64\n'
+            '  %pfn = lshr i64 %address, 12\n'
+            '  %slot = getelementptr i8, ptr addrspace(1) @arena, i64 %pfn\n'
+            '  store volatile i8 0, ptr addrspace(1) %slot, align 1\n'
+            '  br label %done\n'
+            'done:\n'
+            '  ret void\n}\n')
+        self.assertEqual(relation['address_influencing_base_address_spaces'],
+                         [1])
 
     def test_null_compare_guard_uses_the_false_edge(self):
         relation = self.only(guarded('icmp eq ptr %p, null', 'done'))
@@ -467,6 +511,16 @@ define void @caller_null() {
 
     def test_restated_identity_must_match_its_own_fields(self):
         self.rejects(lambda record: record.update(parameter_index=1))
+
+    def test_misreported_address_influence_is_refused(self):
+        self.rejects(lambda record: record.update(
+            integer_use_closure='scalar-only-no-address-influence'))
+        self.rejects(lambda record: record.update(
+            address_influencing_gep_count=0))
+        self.rejects(lambda record: record.update(
+            address_influencing_base_address_spaces=[]))
+        self.rejects(lambda record: record.update(
+            address_influencing_base_address_spaces=[1, 0]))
 
     def test_weakened_contract_string_is_refused(self):
         self.rejects(lambda record: record.update(

@@ -108,6 +108,8 @@ BOUNDED_SCALAR_ADDRESS_OFFSET_REQUIRED = {
 
 
 GUARDED_POINTER_INTEGER_CONVERSION_REQUIRED = {
+    "address_influencing_base_address_spaces",
+    "address_influencing_gep_count",
     "address_taken", "call_site_count", "callers", "callers_complete",
     "conversion_bits", "conversion_instruction_ordinal",
     "fail_closed_on_ambiguity", "function",
@@ -158,10 +160,26 @@ def validate_guarded_pointer_integer_conversions(
                 "authentication-only-no-ir-rewrite" or
                 record["guard_relation"] !=
                 "every-entry-path-to-conversion-crosses-nonnull-edge" or
-                record["integer_use_closure"] !=
-                "scalar-only-no-pointer-materialization" or
                 record["fail_closed_on_ambiguity"] is not True):
             fail("LLVM guarded pointer/integer conversion contract differs")
+        # The conversion's integer may index a getelementptr, and that index
+        # does reach a dereferenced address. The relation must say so: only a
+        # conversion with no such use may claim no address influence, and the
+        # consumer still owes the canonical-BPF proof that each influenced
+        # access carries no verifier-checked, value-dependent bound.
+        geps = record["address_influencing_gep_count"]
+        spaces = record["address_influencing_base_address_spaces"]
+        if (type(geps) is not int or geps < 0 or
+                record["integer_use_closure"] != (
+                    "scalar-only-getelementptr-index" if geps else
+                    "scalar-only-no-address-influence")):
+            fail("LLVM guarded pointer/integer conversion misreports its "
+                 "address influence")
+        if (not isinstance(spaces, list) or
+                any(type(space) is not int or space < 0 for space in spaces) or
+                spaces != sorted(set(spaces)) or bool(spaces) != bool(geps)):
+            fail("LLVM guarded pointer/integer conversion address spaces "
+                 "are invalid")
         ordinals = [record["guard_compare_instruction_ordinal"],
                     record["guard_branch_instruction_ordinal"],
                     record["conversion_instruction_ordinal"]]
