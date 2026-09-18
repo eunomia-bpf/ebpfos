@@ -121,32 +121,30 @@ class ProjectedConstantObservabilityTests(unittest.TestCase):
         ))
         self.assertFalse(unobservable(body, 1, 2))
 
-    def test_unknown_range_makes_the_projection_harmless(self):
-        """Once the verifier holds a full unknown range for the *source*, its
-        conclusions cover every concrete value including the restored one, so a
-        dereference through it is admitted.
+    def test_a_laundered_addend_no_longer_admits_the_projection(self):
+        """A register the verifier knows exactly does not launder the constant.
 
-        This is the real shape at the admitted `kfree` site: the base register
-        is refilled by a load (`mark_reg_unknown`) before the projected value is
-        added to it, and the gate log shows the verifier typing it `scalar()`
-        with a full range at 16088-16089. The projected constant therefore
-        cannot change the conclusion, and the base is then typed `arena` by
-        `addr_space_cast` at 16090.
+        This replaces an earlier test that asserted the opposite. That test
+        relied on `bpf_unknown_scalar_registers_before`, which modelled
+        `r3 = *(u64 *)(r1)` as an unknown range and therefore treated the
+        following `r2 += r3` as value-independent -- but the verifier's range
+        for `r3` is only *some* range, and any operation that pins it to an
+        exact value makes a later branch on `r2` a branch on the projection.
+        The lattice is deleted (0868e10), so the walk now refuses, and the
+        counterexample is pinned in `ValueReasoningRegressionTests`.
         """
         body = b''.join((
             instruction(MOV64_REG, 6, 1),
             instruction(MOV64_REG, 2, 6),          # 1 <- projected
-            instruction(RSH64_IMM, 2, immediate=3),
-            instruction(LDDW, 1, immediate=0),     # 3..4 r1 = a map_value slot
+            instruction(LDDW, 1, immediate=0),     # 2..3 r1 = a map_value slot
             instruction(0),
-            instruction(LDX_DW, 1, 1, offset=0),   # 5 r1 = *(r1) -> full unknown
-            instruction(ADD64_REG, 1, 2),          # 6 unknown + taint stays unknown
-            instruction(MOV64_REG, 1, 1, offset=request.BPF_ADDR_SPACE_CAST,
-                        immediate=1),
-            instruction(LDX_W, 3, 1, offset=0),
+            instruction(LDX_DW, 3, 1, offset=0),   # 4 r3 = *(r1), some range
+            instruction(ADD64_REG, 2, 3),          # 5 r2 += r3
+            instruction(JEQ_IMM, 2, immediate=0, offset=1),   # 6 folds on r2
+            instruction(LDX_DW, 4, 2, offset=0),   # 7 the arm the constant picks
             instruction(EXIT),
         ))
-        self.assertTrue(unobservable(body, 1, 2))
+        self.assertFalse(unobservable(body, 1, 2))
 
 
 class ArenaDereferenceTests(unittest.TestCase):
