@@ -1227,6 +1227,36 @@ regenerate the load image and run exactly one authoritative KVM gate. The
 `r6 - 2^31` and the fall-through arm `r6 - 2^31 - page_offset_base`; both equal
 `__phys_addr_nodebug`, checked numerically for a kernel VA and a direct-map VA).
 
+7. **Per-site scalar VA at the copy** (`results/exp-copyimm-kvm-20260918/`).
+   Rewriting only file 16077 (`MOV64_REG r2 <- r6`) to
+   `MOV64_IMM r2, <low 32 of the symbol VA>` makes the `__pa()` body verify on
+   every arm — 21 logged lines past 16080, where the unpatched image had 0.
+   The frontier advances 1098 -> 1853 insns and the `math between map_value
+   pointer and ...` rejection is gone.
+
+   The single-immediate form is exact, not approximate: a `MOV64_IMM` immediate
+   is sign-extended from 32 bits, and every layout symbol VA is
+   `0xffffffff9xxxxxxx`, so `sign_extend(low32(VA)) == VA` — verified over all
+   72,932 `runtime-symbols.ndjson` entries (0 mismatches). No two-instruction
+   LDDW is needed.
+
+   Probe 6 already showed the *entry* cannot be retyped (the body also writes
+   through `r6`) and probe 5 showed the placeholder cannot. Probe 7 shows the
+   integer-consuming copy at 16077 is exactly the right place, and that the fix
+   must target that copy alone.
+
+   The value is confirmed semantically correct by field data: the frozen layout
+   stores pointer words as kernel VAs, not arena user addresses — 19,927 words
+   fall inside `0xffffffff90000000..0xffffffffa0000000` versus 899 in the arena
+   space, and the `__pa()` operand's own object
+   (`__ebpfos_component_vararg_backing_49f81068…`, arena offset 0x6ead60) has
+   stored value 0 there and symbol VA `0xffffffff906ead60 = runtime_virtual_base
+   + offset`.
+
+   The next blocker at 1853 insns (file 134049, `R0 unbounded memory access`) is
+   a *different*, pre-existing component — the same one the 32-bit probe from
+   probe 4 reached — so it is independent of this fix.
+
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
 symbol's contents (`0xffffc900…`), whereas canonical `__pa()` needs the
