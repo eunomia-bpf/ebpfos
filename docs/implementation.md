@@ -1409,6 +1409,36 @@ four matcher gates pass and the intended site now specializes:
 * `immutable_sentinel_loop_specializations` = 1 and `slot1_arena_pointer_casts`
   = 4933 are unchanged, so nothing already working regressed.
 
+**The working consumer was lost before commit (2026-09-18).** Measured on
+`.build/tujr-llvmid-final/` (16:42), the batch worked: 5 admitted
+scalarizations, 140 refused, and the `kfree` interior at 16077 admitted with
+`source_pointer_provenance = "llvm-authenticated-guarded-pointer-integer"`. But
+the implementation that produced it is **not** in `HEAD` and **not** in the
+working tree:
+
+* `git show HEAD:tools/component-gen/target_upstream_jit_request.py` contains
+  neither `guarded_pointer_integer_candidate` nor
+  `llvm-authenticated-guarded-pointer-integer` nor
+  `bpf_projected_constant_is_unobservable`; `70cab3b` ("Validate guarded pointer
+  provenance in JIT requests") adds only the 13-line sidecar-schema acceptance,
+  not the matcher or the safety walk.
+* The working copy has also been reverted to 12467 lines (from 12882 at 17:18),
+  so a rebuild from the tree cannot reproduce `.build/tujr-llvmid-final`.
+
+The only surviving copy was a read-only snapshot taken while the worker held it.
+It is preserved as `docs/tmp/20260918-guarded-pointer-integer-consumer-snapshot.py`
+(sha256 `f07e431f88724727aa7c1668…`, 12882 lines, parses clean) with a
+`git apply --check`-clean patch at
+`docs/tmp/20260918-guarded-pointer-integer-consumer.patch` (479 lines against
+HEAD). It is a strict superset of `HEAD`: 419 added lines, 0 removed.
+
+Before that batch is re-landed it needs the same validation any new increment
+needs, and the 140 refusals re-decided per site. Note it also carries a second
+new helper, `bpf_unknown_scalar_registers_before`, which clears a register from
+the taint walk once the verifier holds a full unknown range for it — that is the
+arm that lets `bpf_projected_constant_is_unobservable` accept the `kfree` site
+while still refusing the 140.
+
 Verified directly against the canonical object: component
 `sha256:232eb628…` packed at 16064 is `kfree` (canonical extent
 `successor-code` offset 324992, 91 insns), its guard at canonical body index 1
