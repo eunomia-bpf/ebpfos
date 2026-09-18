@@ -1551,6 +1551,26 @@ Two caveats worth stating rather than burying:
 This is a generic gap (any callee that receives a fill/copy base as a pointer
 argument), not a kfree or syscall special case, and it needs no Linux change.
 
+**Blind `MPV` widening measured and disproved.** The paragraph above proposed
+that the base is `MPV` and the `WORD` rule misses it. That was tested offline
+against the reconstructed pre-lowering program (the shipped request minus the
+two-instruction arena binder), without touching the owned packer file, by
+widening the recording predicate from `base == WORD` to `base in (WORD, MPV)`:
+
+```
+base casts    4933
+fixed casts  12649      (+7716, 0 removed)
+byte path at pre 134051 (post 134053): still NOT cast
+```
+
+So the class reaching that store base is neither `WORD` nor `MPV` under the
+current transfer, and blind widening would change 7716 sites while still missing
+the one that matters. The incompleteness is earlier: the class is not
+propagated to the store base at all (the base is `r0`, set by `133983: r0 = r1`
+from the callee argument, and the store block at 134049-134053 is reached
+through the `134047 jge` / `134050 goto` pair). The fix must start from why the
+transfer loses the class there, not from widening the acceptance test.
+
 The packer is owned by a live lane (`target_upstream_jit_request.py` unchanged
 since 17:44), so this is recorded rather than edited.
 
