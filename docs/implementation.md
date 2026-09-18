@@ -1509,6 +1509,45 @@ value escapes the frame into a `BPF_PSEUDO_CALL` (body index 38), which is a
 proof this walk cannot see. This is the number to improve without reintroducing
 value reasoning: 1106 is a real, reproducible, identity-verified baseline.
 
+**Independent verification of the pointer-result representation fix
+(`f15ce97`, 2026-09-18 22:31).** A concurrent lane changed the shared
+pointer-result stub from returning the slot-1 map value to returning a **loaded
+pointer word**:
+
+```
+r0 = LDDW map_value(slot 1, 0)
+r0 = *(u64 *)(r0 + 0)
+exit
+```
+
+Verified myself against the lane's artifact, not from their summary:
+
+```
+results/upstream-jit-arenaret-kvm-20260918/  request_sha256=343d541b3f64dd2a…
+  request binary on disk sha256 = 343d541b3f64dd2a…   (identity holds)
+  "math between map_value pointer"       0 occurrences   (was 2)
+  "R0 unbounded memory access"           0 occurrences
+  frontier: 1106 -> 1000001 insns, now "BPF program is too large"
+```
+
+So the rejection that stopped every previous run is genuinely gone, and it is
+gone for the right reason: measured against the frozen runtime, the word the stub
+returns is `0x1000026d00c0`, which is inside the arena window
+(`RUNTIME_LAYOUT_ARENA_USER_BASE = EBPFOS_ARENA_BASE + ARENA_SLOT_STRIDE =
+0x100002000000`, object offset `0x6d00c0`). A 64-bit load through a slot-1 map
+value was already the `WORD` class in `arena_pointer_load_casts`, so the existing
+lowering supplies casts where that word is dereferenced, and address arithmetic on
+it is scalar arithmetic the verifier accepts. No constant is substituted and no
+value is asserted, which is what distinguishes this from probe 2.
+
+**Scope, stated by the lane and confirmed here: this does not yet claim the
+`__pa` site verifies.** `kfree` is not reached in the new run — the verifier
+stops on the complexity limit inside the byte-copy loops first. And the stub is
+still **one shared instruction sequence**, so every dropped pointer-returning call
+still receives the *same* value: the representation class is now correct, but the
+per-object identity gap measured above is unchanged. The next frontier is
+therefore the bounded-extent work, not this site.
+
 **The verifier semantics that decide this site (read from the pinned kernel).**
 The rejection at 16078 is a *type* rejection with an exact source rule:
 
