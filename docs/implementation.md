@@ -1599,10 +1599,38 @@ gates end on `BPF program is too large. Processed 1000001 insn`, and both log
 **0** occurrences of `math between map_value pointer` and `R0 unbounded memory
 access`.
 
-That is strong evidence the remaining blocker is exactly the copy extent in this
-one component: two independent builds on two different code offsets spend 100% of
-the instruction budget inside it and nowhere else. It also means the copy-extent
-relation is the whole critical path — no other component contributes.
+That was strong evidence the blockage was concentrated in this component, but the
+next gate qualifies it (correction below): after the aligned-memset change the
+verifier explores 11 regions, and the dominance of the copy component is 97% of
+evaluated lines rather than 100%.
+
+**Correction: it is not 100% in one component once the memset is wide.** The
+aligned-memset gate (`results/upstream-jit-alignedmemset-kvm-20260918`, from
+`.build/tujr-alignedmemset-pagebase-v2`) spreads its evaluation across 11
+buckets:
+
+```
+evaluated 30406 lines, range 0..142311
+  130000-139999: 29491   <- the copy component, still dominant (97%)
+  110000-119999:   350
+  10000-19999:     158
+   70000-79999:    115
+   0-9999:          79
+  20000-29999:      62
+   60000-69999:     45
+  140000-149999:    43
+  120000-129999:    38
+   90000-99999:     19
+   40000-49999:      6
+```
+
+So the copy component still dominates by a factor of ~84, and the two earlier
+gates genuinely were 100% inside it, but the true statement is "the copy component
+dominates by two orders of magnitude", not "no other component contributes". The
+gate still ends on `BPF program is too large. Processed 1000001 insn` with 0
+occurrences of `math between map_value pointer` and `R0 unbounded memory access`.
+The conclusion for the fix is unchanged — the copy extent is the critical path —
+but the measurement above it was overstated.
 
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
