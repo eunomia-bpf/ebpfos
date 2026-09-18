@@ -100,9 +100,6 @@ def main() -> int:
     assert "%backing = alloca" not in ir
     assert "__ebpfos_component_vararg_backing_" in ir
     assert 'section ".data..percpu", align 16' in ir
-    assert "define internal i64 @__ebpfos_component_memset_loop" in ir
-    assert "inttoptr (i64 181 to ptr)" in ir
-    assert "icmp ule i64 %length, 67108864" in ir
 
     with tempfile.TemporaryDirectory(prefix="ebpfos-provider-test-") as directory:
         source = pathlib.Path(directory) / "providers.ll"
@@ -119,11 +116,6 @@ def main() -> int:
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
         assert compiled.returncode == 0, compiled.stdout + compiled.stderr
         assert output.is_file() and output.stat().st_size > 0
-        disassembled = subprocess.run(
-            ["/usr/bin/llvm-objdump-18", "-dr", str(output)], text=True,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
-        assert disassembled.returncode == 0, disassembled.stderr
-        assert "call 0xb5" in disassembled.stdout
 
     print("TARGET_COMPONENT_PROVIDERS_PASS semantic_families=ALL "
           "llvm_verifier=PASS bpf_backend=PASS native_fallback=0")

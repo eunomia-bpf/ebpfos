@@ -100,23 +100,14 @@ int main(int argc, char **argv) {
   if (argc < 5 || (argc - 3) % 2) fail("expected module, canonical-fill IR, constructor/size pairs");
   LLVMContext ctx; SMDiagnostic error;
   auto m = parseIRFile(argv[1], error, ctx); if (!m) { error.print(argv[0], errs()); return 2; }
-  auto ref = parseIRFile(argv[2], error, ctx); if (!ref) fail("invalid canonical fill module");
+  auto ref = parseIRFile(argv[2], error, ctx); if (!ref || ref->size() != 1) fail("invalid canonical fill module");
   if (verifyModule(*m, &errs()) || verifyModule(*ref, &errs())) fail("invalid LLVM module");
   if (!m->getDataLayout().isLittleEndian() || m->getDataLayout().getPointerSize() != 8) fail("unsupported object layout");
-  Function *fill = nullptr;
-  for (Function &candidate : *ref) {
-    if (candidate.isDeclaration() || candidate.hasLocalLinkage() ||
-        !candidate.getReturnType()->isVoidTy() || candidate.arg_size() != 4)
-      continue;
-    if (fill) fail("canonical fill module is ambiguous");
-    fill = &candidate;
-  }
-  if (!fill) fail("canonical fill module lacks its public provider");
   json::Array recipes;
   for (int i = 3; i < argc; i += 2) {
     uint64_t size; if (StringRef(argv[i+1]).getAsInteger(10, size) || size < 1 || size > 8192) fail("invalid object bound");
     auto *f = m->getFunction(argv[i]); if (!f || f->arg_size() != 1 || !f->getArg(0)->getType()->isPointerTy() || f->getArg(0)->getType()->getPointerAddressSpace() != 0) fail("invalid constructor root");
-    Extractor e{m->getDataLayout(), *fill, size}; e.visit(*f, {Fact{true, 0, nullptr, false}});
+    Extractor e{m->getDataLayout(), *ref->begin(), size}; e.visit(*f, {Fact{true, 0, nullptr, false}});
     json::Object ids; for (auto &kv : e.identities) ids[kv.first] = kv.second;
     recipes.push_back(json::Object{{"constructor", argv[i]}, {"object_bytes", int64_t(size)}, {"object_alignment", 16},
                                   {"functions", std::move(ids)}, {"writes", std::move(e.writes)}});
