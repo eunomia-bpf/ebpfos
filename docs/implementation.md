@@ -1371,21 +1371,41 @@ were admitted on that basis. Whether the in-flight walk's blanket refusal of
 them is the correct repair or an over-refusal is the open decision; what is
 settled is that the constant, not the pointer, is what currently ships.
 
-The in-flight consumer change, measured on its own output
-(`.build/tujr-llvmid-after-walk/`, built 16:22 from
-`.build/tujr-llvmid-image-guarded/` with 9 emitted guarded conversions), is a
-net regression:
+The in-flight consumer change was first measured on an intermediate build
+(`.build/tujr-llvmid-after-walk/`, 16:22) where it was a net regression: 0
+scalarizations against 144 refusals and no guarded arm firing. That
+measurement was **stale**. Re-measured on the current build
+(`.build/tujr-llvmid-final/`, 16:42, sidecar
+`.build/tujr-llvmid-image-guarded/` with 9 emitted guarded conversions) all
+four matcher gates pass and the intended site now specializes:
 
-* `verifier_pointer_copy_scalarizations` = **0**, `refused_...` = **144**, all
-  with `projected-constant-observable-to-upstream-verifier`;
-* `llvm-authenticated-guarded-pointer-integer` scalarizations = **0**: the new
-  arm matches no site, so the `__pa` copy at 16077 is still not scalarized.
+* `verifier_pointer_copy_scalarizations` = **5**, `refused_...` = **140**, all
+  still `projected-constant-observable-to-upstream-verifier`;
+* the `__pa`/`kfree` copy at **16077** is admitted with
+  `source_pointer_provenance = "llvm-authenticated-guarded-pointer-integer"`,
+  `conversion_canonical_body_index = 13`, `guard_canonical_body_index = 1`,
+  `guard_lower_bound = 17`, `projection_safety =
+  "arena-or-unobservable-projected-constant"`;
+* `immutable_sentinel_loop_specializations` = 1 and `slot1_arena_pointer_casts`
+  = 4933 are unchanged, so nothing already working regressed.
 
-It must not be committed as-is. The sound shape is the per-site one the
-`__pa` form needs: admit exactly the conversions whose LLVM relation proves the
-argument is non-NULL on every path to the conversion (so a pointer, not `0`, is
-the verifier-visible operand) and whose packed guard re-proves that null-free
-entry, instead of refusing the whole corpus and adding none.
+Verified directly against the canonical object: component
+`sha256:232eb628…` packed at 16064 is `kfree` (canonical extent
+`successor-code` offset 324992, 91 insns), its guard at canonical body index 1
+is `a5` (`jlt r6, 17`) matching the sidecar's `kfree` relation
+(`guard_predicate = "ult"`, `guard_lower_bound = 17`,
+`guard_nonnull_successor_index = 1`), and
+`bpf_must_pointer_registers_before` proves `r6` is a must-pointer at index 13
+from a fresh `1 << 1` seed. So 16077 is the inlined `__phys_addr_nodebug`
+interior of `kfree`, not a `__pa()` body reached through the may-pointer join
+described above; the two are distinct sites and the earlier note conflated
+them.
+
+The open question is narrower than "must not be committed": 140 sites that the
+previous image admitted on a verifier-only constant are now refused, and 4
+typed-pointer-load sites plus this one are admitted. Each of the 140 needs its
+own answer — admissible because its projected constant is genuinely
+unobservable, or correctly refused — before the batch is a clean win.
 
 **Root cause: address substitution.** The packer binds `&symbol` as a
 `PSEUDO_MAP_VALUE`, whose runtime value is the kernel address of a *copy* of the
