@@ -1481,6 +1481,34 @@ independent of the consumer and still stand, but the frontier number 1859 is an
 artifact of the escape and must not be quoted as progress. The correct current
 state is the conservative one: all 144 copy projections are refused.
 
+**Real 4-vCPU KVM gate on the honest (post-removal) build (2026-09-18).** Gate
+`results/upstream-jit-soundfix-kvm-20260918/` on `.build/tujr-runtime-roots-v1`
+(built 20:36 from the committed packer that deletes the value reasoning):
+
+```
+status=failed phase=guest-or-qemu exit=1 qemu_exit=0
+request_sha256=c3502450d46aff64ee64f90f8b87be3a7f1ecae6f76ee7c3fd7b2f6aa92f854c
+cpus=4  acceleration=KVM
+```
+
+The hash matches the request's own `request_sha256`, so the artifact that ran is
+the artifact on disk. Measured:
+
+* `verifier_pointer_copy_scalarizations` **0**, `refused_...` **144** — matching
+  the conservative rule exactly;
+* `slot1_arena_pointer_casts` **4969** (4933 plus 36 certified arena roots),
+  `immutable_sentinel_loop_specializations` 1, instructions 143357;
+* the verifier frontier is **1106** insns, and the rejection is the same
+  `__pa`/`kfree` one: `16078: math between map_value pointer and register with
+  unbounded min value`.
+
+So the honest state of the frontier is 1106, not 1859: the extra 753 insns of
+the earlier run were the unsound admission. The `__pa` site is refused because
+its projection is genuinely observable — the walk's own real-site test shows the
+value escapes the frame into a `BPF_PSEUDO_CALL` (body index 38), which is a
+proof this walk cannot see. This is the number to improve without reintroducing
+value reasoning: 1106 is a real, reproducible, identity-verified baseline.
+
 The new frontier is the byte-store loop in component `sha256:5daa0fc1…` (entry
 133983), rejected with `R0 unbounded memory access`. Its root cause is now
 isolated to the exact bytes, and it is **a missing arena cast, not a missing
