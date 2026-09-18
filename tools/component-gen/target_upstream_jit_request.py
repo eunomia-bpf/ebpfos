@@ -9155,54 +9155,32 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                             relocation.get(key) != record.get(key) for key in
                             ("runtime_segment", "minimum_bytes", "object_lifetime")):
                         fail("LLVM runtime object root lacks its storage binding")
-                    try:
-                        address = runtime_object_roots.arena_user_address(
-                            object_view,
-                            target_successor_runtime.RUNTIME_LAYOUT_ARENA_USER_BASE)
-                    except ValueError as error:
-                        fail(str(error))
-                    # The sidecar and runtime manifest authenticate this exact
-                    # segment offset.  Preserve the successor-visible value;
-                    # a temporary ARRAY map-value is a host address and is not
-                    # an equivalent representation of the LLVM root.
-                    program[output_place + 1] &= 15
-                    struct.pack_into("<I", program, output_place + 4,
-                                     address & 0xffffffff)
-                    struct.pack_into("<I", program, output_place + 12,
-                                     address >> 32)
-                    scalar_arena_roots.add(output_place // 8)
-                    addresses.append({
-                        "instruction": output_place // 8,
-                        "relocation_id": relocation["id"],
-                        "binding_kind":
-                            "llvm-successor-runtime-object-address",
-                        "arena": "successor-runtime-layout",
-                        "arena_offset": object_view["offset"],
-                        "provider_id": record["identity"],
-                        "runtime_object": object_view,
-                        "runtime_virtual_base": runtime_virtual_base,
-                        "runtime_arena_bytes": runtime_bytes,
-                        "donor_resource": False,
-                        "native_fallback": 0,
-                    })
-                    continue
-                program[output_place + 1] = (
-                    BPF_PSEUDO_MAP_VALUE << 4) | (
-                    program[output_place + 1] & 15)
-                struct.pack_into("<i", program, output_place + 4,
-                                 object_view["slot"] if object_view else 1)
-                struct.pack_into("<i", program, output_place + 12, root_offset)
+                    root_offset = object_view["offset"]
+                try:
+                    address = runtime_object_roots.arena_user_offset_address(
+                        root_offset, runtime_bytes,
+                        target_successor_runtime.RUNTIME_LAYOUT_ARENA_USER_BASE)
+                except ValueError as error:
+                    fail(str(error))
+                # Every record in this arm is an LLVM-authenticated,
+                # successor-owned writable arena root. Preserve its canonical
+                # successor address; an ARRAY map-value is a host address and
+                # is not an equivalent representation across calls or ptrtoint.
+                program[output_place + 1] &= 15
+                struct.pack_into("<I", program, output_place + 4,
+                                 address & 0xffffffff)
+                struct.pack_into("<I", program, output_place + 12,
+                                 address >> 32)
+                scalar_arena_roots.add(output_place // 8)
                 addresses.append({
                     "instruction": output_place // 8,
                     "relocation_id": relocation["id"],
                     "binding_kind":
-                    "llvm-successor-mutable-arena-root-relocation",
-                    "arena": (object_view["name"] if object_view else
-                              "successor-runtime-layout"),
-                    "arena_slot": object_view["slot"] if object_view else 1,
+                    "llvm-successor-mutable-arena-address",
+                    "arena": "successor-runtime-layout",
                     "arena_offset": root_offset, "provider_id": record["identity"],
                     **({"percpu_source_symbol": record["percpu_source_symbol"],
-                        "cpu": cpu, "pointer_value_authority": "unproved"}
+                        "cpu": cpu}
                        if "percpu_source_symbol" in record else {}),
                     **({"runtime_object": object_view} if object_view else {}),
                     "runtime_virtual_base": runtime_virtual_base,

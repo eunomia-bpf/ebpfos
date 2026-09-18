@@ -36,6 +36,12 @@ class RuntimeObjectRootsTest(unittest.TestCase):
             with self.subTest(binding=bad), self.assertRaises(ValueError):
                 runtime_object_roots.arena_user_address(
                     bad, 0x100002000000)
+        self.assertEqual(runtime_object_roots.arena_user_offset_address(
+            4096, 65536, 0x100002000000), 0x100002001000)
+        for offset in (-1, 65536):
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                runtime_object_roots.arena_user_offset_address(
+                    offset, 65536, 0x100002000000)
 
     def test_storage_contract_rejects_wrong_authority_and_extent(self):
         record, segment = fixture()
@@ -92,7 +98,7 @@ class RuntimeObjectRootsTest(unittest.TestCase):
             low | high << 32,
             runtime.RUNTIME_LAYOUT_ARENA_USER_BASE + segment["virtual_offset"])
         self.assertEqual(address["binding_kind"],
-                         "llvm-successor-runtime-object-address")
+                         "llvm-successor-mutable-arena-address")
         self.assertEqual(address["runtime_object"]["offset"], 4096)
         self.assertEqual(metadata["slot1_arena_pointer_casts"], 1)
         self.assertNotIn("boot-storage", [arena["name"]

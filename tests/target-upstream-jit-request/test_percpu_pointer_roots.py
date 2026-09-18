@@ -141,10 +141,17 @@ define i64 @entry(ptr %unknown) {
         args = [code,[function,source],[relocation],[],{},{},[],[],[],[],layout,
                 bytes(8192),0x100000,65536,set(),set(),{},set(),[],[],provenance,1,4096,'entry']
         program, metadata = request.pack_program(*args)
-        start = metadata['component_layout'][0]['body_instruction']*8
-        self.assertEqual(struct.unpack_from('<i',program,start+4)[0],1)
-        self.assertEqual(struct.unpack_from('<i',program,start+12)[0],4160)
-        self.assertEqual(program[start+16:start+24],code[16:24])
+        address = metadata['address_relocations'][0]
+        start = address['instruction']*8
+        low = struct.unpack_from('<I',program,start+4)[0]
+        high = struct.unpack_from('<I',program,start+12)[0]
+        self.assertEqual(program[start+1] >> 4, 0)
+        self.assertEqual(low | high << 32,
+                         runtime.RUNTIME_LAYOUT_ARENA_USER_BASE + 4160)
+        self.assertEqual(address['binding_kind'],
+                         'llvm-successor-mutable-arena-address')
+        self.assertEqual(address['arena_offset'],4160)
+        self.assertEqual(metadata['slot1_arena_pointer_casts'],1)
         with self.assertRaisesRegex(runtime.RuntimeError, 'object-specific'):
             runtime.successor_mutable_arena_root_address(code,0,0x100000,relocation)
         bad = copy.deepcopy(relocation);bad['percpu_source_symbol']='other'
