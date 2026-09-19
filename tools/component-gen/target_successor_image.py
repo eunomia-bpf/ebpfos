@@ -3772,9 +3772,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             for record in published_roots.cast_records(published):
                 provenance_kfuncs[record["relocation_symbol"]] = [record]
         inlined_ir = linked_ir.with_suffix(".inlined.ll")
+        # Run LLVM's ordinary cost-model inliner after the identity-bound
+        # always-inline transforms.  Besides reducing verifier call depth,
+        # this gives small callees used with different pointer kinds a
+        # distinct instruction identity in each caller.  That is the normal
+        # upstream BPF representation for call-context polymorphism: the
+        # verifier still checks every cloned load/store against the actual
+        # argument type, without retagging either argument or relaxing its
+        # same-instruction pointer-kind rule.
         run(
-            [str(opt), "--passes=always-inline,verify", "-S", str(linked_ir),
-             "-o", str(inlined_ir)],
+            [str(opt), "--passes=always-inline,inline,verify", "-S",
+             str(linked_ir), "-o", str(inlined_ir)],
             stage, "successor resolved LLVM inlining")
         inlined_ir.replace(linked_ir)
         bpf = stage / "successor.resolved.bpf.o"
