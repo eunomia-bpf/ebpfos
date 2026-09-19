@@ -182,6 +182,27 @@ artifact = read_artifact(
     "scope": "compiler-export-only; guest addresses require runtime admission",
     "execution_ready": False,
 }, indent=2) + "\n")
+# The export above authenticates the bytes; this binds them to the request's own
+# call sites so the runtime image builder has a consumable answer to "is what
+# upstream verified the code this image defers to it", instead of no consumer at
+# all. It records projected sites honestly and never claims execution.
+import upstream_jit_binding
+manifest_path = request.with_name("upstream-jit-request.manifest.json")
+program_path = request.with_name("program.bpf.bin")
+if manifest_path.exists() and program_path.exists():
+    manifest_bytes = manifest_path.read_bytes()
+    report = upstream_jit_binding.bind(
+        json.loads(manifest_bytes), program_path.read_bytes(),
+        manifest_sha256=hashlib.sha256(manifest_bytes).hexdigest(),
+        artifact=(result / "upstream-jit-artifact.bin").read_bytes(),
+        request=request.read_bytes(), artifact_sha256=sys.argv[4],
+        verifier_source_sha256=sha(root / "kernel/kernel/bpf/verifier.c"),
+        jit_source_sha256=sha(root / "kernel/arch/x86/net/bpf_jit_comp.c"))
+else:
+    report = {"artifact_kind": "ebpfos-upstream-jit-binding", "format_version": 1,
+              "inputs_absent": "the request manifest or packed program was not retained"}
+(result / "upstream-jit-binding.json").write_text(
+    json.dumps(report, indent=1, sort_keys=True) + "\n")
 PY
 then
 	printf 'status=failed phase=artifact-read exit=%s\n' "$code" >"$RESULT_DIR/status.txt"

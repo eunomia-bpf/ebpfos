@@ -1,0 +1,77 @@
+{
+ "artifact": {
+  "present": false
+ },
+ "artifact_kind": "ebpfos-upstream-jit-binding",
+ "by_binding_kind": {
+  "canonical-percpu-atomic-update": {
+   "other": 262
+  },
+  "canonical-percpu-memory-write": {
+   "other": 8
+  },
+  "generated-bounded-memset-koperation-call-relocation": {
+   "real_pseudo_call": 140
+  },
+  "generated-bounded-scalar-component-call-relocation": {
+   "real_pseudo_call": 1
+  },
+  "generated-compiler-call-relocation": {
+   "placeholder_call": 3735,
+   "placeholder_mov": 154
+  },
+  "generated-component-call-relocation": {
+   "placeholder_call": 2150
+  },
+  "generated-indirect-component-call-relocation": {
+   "placeholder_call": 264
+  },
+  "generated-noreturn-koperation-termination": {
+   "other": 57
+  },
+  "generated-pointer-result-component-call-relocation": {
+   "real_pseudo_call": 262
+  },
+  "generated-pointer-result-koperation-call-relocation": {
+   "real_pseudo_call": 73
+  },
+  "generated-terminal-effect-koperation-call-relocation": {
+   "placeholder_mov": 1
+  },
+  "upstream-percpu-koperation-specialization": {
+   "placeholder_mov": 5
+  }
+ },
+ "call_sites": {
+  "other": 327,
+  "placeholder_call": 6149,
+  "placeholder_mov": 160,
+  "real_pseudo_call": 476,
+  "total": 7112
+ },
+ "components": {
+  "projection_divergent": 1012,
+  "total": 1461,
+  "upstream_executable": 63,
+  "with_calls": 1075
+ },
+ "format_version": 1,
+ "inputs": {
+  "generator_sha256": "792760aab1fcbeb606bb8fef1f1f3f76722c3f11321e21735f4b6f6c879692e7",
+  "program_sha256": "3f28905a6c23f7f832c0bfa7b46b0624d0bf67eb49d1015c1bcc7cfc8ee47ae7",
+  "request_identity": "sha256:3caef0c9722672add8ad5889697b9fce8b33f0abb85e8fdaffcc14de4c240acc",
+  "request_manifest_sha256": "f948421895a47b2af64c1e82e16fed07865724deadc4ab037efea4cc9d9b9dc3",
+  "successor_image_manifest_sha256": "sha256:5a0c3b28d5a73c9f3f543dc53784458364564fc0b7c1aedec6d1f67c4f414b95"
+ },
+ "projected_call_sites": 6309,
+ "projected_call_sites_without_obligation": 6149,
+ "recorded_obligations": {
+  "publication_requires_hash_bound_native_emit": 290,
+  "publication_requires_identity_bound_native_argument": 1,
+  "publication_requires_identity_bound_native_call": 263,
+  "publication_requires_native_source_arena_member_nul_relation": 1,
+  "publication_requires_stub_unreachable_after_emit": 57
+ },
+ "resolved": false,
+ "upstream_execution_claim_allowed": false
+}

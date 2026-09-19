@@ -462,6 +462,56 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
     fail("canonical CPU entry idle KOperation exceeds probe bound")
 
 
+def upstream_jit_binding_summary(path: str | None, image_sha: str) \
+        -> dict[str, Any] | None:
+    """Consume the upstream compiler's binding report for this exact image.
+
+    The runtime image defers its authenticated BTF kfunc calls to the upstream
+    Linux verifier/JIT service.  `tools/component-gen/upstream_jit_binding.py`
+    reports, from the packed bytes that service verified, how many of those call
+    sites really contain a call and how many were replaced by a placeholder.
+    Binding it here is what connects the two: a report produced from a different
+    successor image, or one that claims an upstream execution guarantee it does
+    not support, is a hard failure.  A report that honestly records projected
+    sites is accepted and recorded -- this does not admit the projection as
+    successor semantics, and it does not mark anything ready.
+    """
+    if not path:
+        return None
+    report = json.loads(pathlib.Path(path).read_bytes())
+    if (report.get("artifact_kind") != "ebpfos-upstream-jit-binding" or
+            report.get("format_version") != 1):
+        fail("upstream JIT binding report is not this artifact kind")
+    inputs = report.get("inputs", {})
+    if inputs.get("successor_image_manifest_sha256") != image_sha:
+        fail("upstream JIT binding was produced from a different successor image")
+    sites = report.get("call_sites", {})
+    projected = report.get("projected_call_sites")
+    if projected != (sites.get("placeholder_call", 0) +
+                     sites.get("placeholder_mov", 0)):
+        fail("upstream JIT binding projected-site count is inconsistent")
+    if report.get("upstream_execution_claim_allowed") and not (
+            report.get("resolved") and
+            report.get("artifact", {}).get("present")):
+        fail("upstream JIT binding claims execution without a resolved artifact")
+    components = report.get("components", {})
+    return {
+        "report_sha256": source_component.sha256_file(pathlib.Path(path)),
+        "request_manifest_sha256": inputs.get("request_manifest_sha256"),
+        "program_sha256": inputs.get("program_sha256"),
+        "artifact_bound": bool(report.get("artifact", {}).get("present")),
+        "call_sites": sites.get("total"),
+        "real_call_sites": sites.get("real_pseudo_call", 0),
+        "projected_call_sites": projected,
+        "projected_call_sites_without_obligation":
+            report.get("projected_call_sites_without_obligation"),
+        "components_upstream_executable": components.get("upstream_executable"),
+        "components_projection_divergent": components.get("projection_divergent"),
+        "upstream_execution_claim_allowed":
+            bool(report.get("upstream_execution_claim_allowed")),
+    }
+
+
 def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
         -> dict[str, Any]:
     """Derive the Linux per-CPU unit from the compiled section closure."""
@@ -2246,6 +2296,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor.get("successor_memory_authority_enforced") is not True or
             executor.get("native_instruction_semantic_closure_complete") is not True):
         fail("runtime inputs are not one authenticated closure chain")
+    upstream_binding = upstream_jit_binding_summary(
+        getattr(args, "upstream_jit_binding", None), image_sha)
     memset_accelerator_identity = executor.get("inputs", {}).get(
         "canonical_memset_accelerator_identity")
     memset_component_identity = executor.get("inputs", {}).get(
@@ -6252,6 +6304,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "generator_sha256": source_component.sha256_file(
                     pathlib.Path(__file__).resolve()),
                 "successor_image_manifest_sha256": image_sha,
+                "upstream_jit_binding": upstream_binding,
                 "portal_manifest_sha256": portal_sha,
                 "verifier_manifest_sha256": verifier_sha,
                 "executor_manifest_sha256": executor_sha,
@@ -6453,7 +6506,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "relocations": ("all runtime-address relocations are "
                                 "materialized; authenticated BTF kfunc calls "
                                 "remain canonical until the upstream Linux "
-                                "verifier/JIT compiler service"),
+                                "verifier/JIT compiler service" +
+                                ("" if upstream_binding is None else
+                                 "; that service's bound request contains %d "
+                                 "real call sites and %d projected ones, so %d "
+                                 "components are upstream-executable and %d are "
+                                 "projection-divergent" % (
+                                     upstream_binding["real_call_sites"],
+                                     upstream_binding["projected_call_sites"],
+                                     upstream_binding[
+                                         "components_upstream_executable"],
+                                     upstream_binding[
+                                         "components_projection_divergent"]))),
                 "publication": "CPU roots and page tables are not yet switched",
                 "allocator": "compiled SLUB cache/sheaf/vmemmap and Linux buddy/zone/zonelist/PCP state own disjoint successor page intervals",
                 "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; the typed application migration arena is empty until donor state capture",
@@ -6481,6 +6545,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--workload-fixtures")
     parser.add_argument("--workload-id")
     parser.add_argument("--output", required=True)
+    parser.add_argument("--upstream-jit-binding")
     parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
     parser.add_argument("--virtual-base", default="0xffffffff90000000")
     parser.add_argument("--physical-base", default="0x02000000")
