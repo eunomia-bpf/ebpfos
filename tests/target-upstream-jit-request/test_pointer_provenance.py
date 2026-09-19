@@ -909,7 +909,7 @@ long __wrap_syscall(long number, ...)
       self.assertEqual(request_path.read_bytes(), original_request)
 
       artifact = artifact_path.read_bytes()
-      self.assertEqual(artifact[:8], b"EBPFJIT2")
+      self.assertEqual(artifact[:8], b"EBPFJIT4")
       artifact_header_bytes = struct.unpack_from("<I", artifact, 12)[0]
       self.assertEqual(struct.unpack_from("<Q", artifact, 32)[0],
                        len(original_request))
