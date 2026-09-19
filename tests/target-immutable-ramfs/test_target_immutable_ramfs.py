@@ -154,18 +154,6 @@ def run_busybox_oracle(workload: dict[str, object], root: pathlib.Path) -> None:
                    for item in execution["env"]}
     busybox = root / "bin/busybox"
     assert busybox.is_file() and os.access(busybox, os.X_OK)
-    if workload["id"] == "successor-busybox-init":
-        assert execution == {
-            "argv": ["/init"], "env": ["PATH=/bin"], "path": "/init"}
-        assert oracle["runtime_proof"] is False
-        result = subprocess.run(
-            [str(busybox), "sh", str(root / "etc/init.d/rcS")],
-            cwd=root, env=environment, text=True,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        assert result.returncode == 0, workload["id"]
-        assert result.stdout == oracle["marker"], workload["id"]
-        assert result.stderr == "", workload["id"]
-        return
     argv = execution["argv"]
     command = [str(CHROOT), str(root), execution["path"]] + list(argv[1:])
     # Enter the archive root so absolute paths such as /hello and the
@@ -428,11 +416,11 @@ def main() -> int:
                                "stdout": "15\n"},
                 },
                 {
-                    "exec": {"argv": ["/init"], "env": ["PATH=/bin"],
-                             "path": "/init"},
+                    "exec": {"argv": ["/etc/init.d/rcS"],
+                             "env": ["PATH=/bin"], "path": "/etc/init.d/rcS"},
                     "id": "successor-busybox-init",
-                    "oracle": {"marker": "EBPFOS_INIT_OK\n",
-                               "runtime_proof": False},
+                    "oracle": {"exit_status": 0, "stderr": "",
+                               "stdout": "EBPFOS_INIT_OK\n"},
                 },
             ],
         }
