@@ -1,0 +1,5 @@
+221d11be867a0b3cfd017d072daffa7c68ca480d0d8540cb029712fe32e2e175  tests/pointer-lifetime-invariant/probe_pointer_lifetime.c
+4d2c113ec4c6418a16d60f4605721c9945afe720832d4462a21ca4fd8f3a98bb  /tmp/tmp.83d5pme2KI/root/bin/probe
+d405cc6e67504b8a0575012c4d5e35e35d17f021e7da9d3c8f55e21ed20ccd0b  /tmp/tmp.83d5pme2KI/initramfs.cpio
+e8d41ec09216d5f5293a55187ef9dba5127fa6c6cb7613ba3a44f00f892f9418  .build/kernel-x86_64-arena-storage/arch/x86/boot/bzImage
+1a8efcb166c0226cdfcf4327958c9ef4b0ad9f287e4b375178def1e3a670a445  .build/kernel-x86_64-arena-storage/.config
