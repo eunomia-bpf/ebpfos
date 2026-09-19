@@ -6900,6 +6900,7 @@ def load_pointer_provenance(
             "published_object_roots",
             "guarded_pointer_integer_conversions",
             "arena_owned_pointer_returns",
+            "guarded_devirtualizations",
             "indirect_call_targets",
             "source_call_closure"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",

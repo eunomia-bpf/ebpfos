@@ -89,6 +89,23 @@ LLVMAttributeRef LLVMGetCallSiteEnumAttribute(LLVMValueRef, unsigned,
 uint64_t LLVMGetEnumAttributeValue(LLVMAttributeRef);
 void LLVMAddAttributeAtIndex(LLVMValueRef, unsigned, LLVMAttributeRef);
 void LLVMAddCallSiteAttribute(LLVMValueRef, unsigned, LLVMAttributeRef);
+unsigned LLVMGetCallSiteAttributeCount(LLVMValueRef, unsigned);
+void LLVMGetCallSiteAttributes(LLVMValueRef, unsigned, LLVMAttributeRef *);
+int LLVMIsTailCall(LLVMValueRef);
+void LLVMSetTailCall(LLVMValueRef, int);
+unsigned LLVMGetTailCallKind(LLVMValueRef);
+void LLVMSetTailCallKind(LLVMValueRef, unsigned);
+void LLVMSetInstructionCallConv(LLVMValueRef, unsigned);
+LLVMValueRef LLVMIsAInvokeInst(LLVMValueRef);
+int LLVMVerifyModule(LLVMModuleRef, int, char **);
+unsigned LLVMCountIncoming(LLVMValueRef);
+LLVMBasicBlockRef LLVMGetIncomingBlock(LLVMValueRef, unsigned);
+void LLVMInstructionEraseFromParent(LLVMValueRef);
+unsigned LLVMGetNumSuccessors(LLVMValueRef);
+LLVMBasicBlockRef LLVMGetSuccessor(LLVMValueRef, unsigned);
+using LLVMMetadataRef = struct LLVMOpaqueMetadata *;
+LLVMMetadataRef LLVMInstructionGetDebugLoc(LLVMValueRef);
+void LLVMInstructionSetDebugLoc(LLVMValueRef, LLVMMetadataRef);
 void LLVMRemoveEnumAttributeAtIndex(LLVMValueRef, unsigned, unsigned);
 void LLVMRemoveCallSiteEnumAttribute(LLVMValueRef, unsigned, unsigned);
 unsigned LLVMCountParams(LLVMValueRef);
@@ -7347,6 +7364,7 @@ bool arena_return_is_owned(LLVMValueRef function, LLVMValueRef root,
 bool function_address_is_taken(LLVMValueRef function);
 
 struct IndirectCallTargets {
+    LLVMValueRef call = nullptr;   // not emitted; the rewrite joins on this
     std::string caller;
     unsigned call_instruction_ordinal = 0;
     std::string field;
@@ -7573,6 +7591,7 @@ discover_indirect_call_targets(LLVMModuleRef module) {
                 if (callee && LLVMIsAFunction(callee))
                     continue;
                 IndirectCallTargets site;
+                site.call = call;
                 site.caller = name(function);
                 site.call_instruction_ordinal =
                     instruction_ordinal(function, call);
@@ -7606,6 +7625,254 @@ discover_indirect_call_targets(LLVMModuleRef module) {
                          right.call_instruction_ordinal;
               });
     return sites;
+}
+
+// ---------------------------------------------------------------------------
+// Guarded devirtualization of certified singleton targets.
+//
+// Where the analysis above proves a site can only reach one function, that
+// call is still emitted as a load-and-jump: nothing downstream can see the
+// callee, so it cannot be inlined, its frame cannot be counted against the
+// call-depth budget, and the verifier has to treat it as opaque.
+//
+// The rewrite specialises the site without relying on the analysis being
+// complete:
+//
+//     %f = load ptr, ptr %slot
+//     %is = icmp eq ptr %f, @target
+//     br i1 %is, label %direct, label %indirect
+//   direct:                          ; provably the only reachable callee
+//     %a = call @target(args...)
+//     br label %join
+//   indirect:                        ; the original instruction, untouched
+//     %b = call %f(args...)
+//     br label %join
+//   join:
+//     %r = phi [ %a, %direct ], [ %b, %indirect ]
+//
+// The guard is what makes this safe. If the target set were ever wrong -- a
+// store this analysis could not attribute, or a coordinate split by LLVM
+// renaming a duplicate struct type at link time -- control simply takes the
+// indirect edge and the original call runs. So the transform is semantics
+// preserving on its own terms, not merely on the strength of the analysis.
+//
+// The original call instruction is *moved* into the indirect arm rather than
+// rebuilt, so its attributes, calling convention and operand bundles survive
+// exactly. The new direct call is given the same calling convention and a
+// copy of every call-site attribute, and sites that cannot be reproduced
+// faithfully (tail calls, mismatched types or conventions, a target with no
+// body) are left alone.
+// ---------------------------------------------------------------------------
+
+struct GuardedDevirtualization {
+    std::string caller;
+    unsigned call_instruction_ordinal = 0;
+    std::string target;
+};
+
+void copy_call_site_attributes(LLVMValueRef from, LLVMValueRef to,
+                               unsigned index) {
+    const unsigned count = LLVMGetCallSiteAttributeCount(from, index);
+    if (!count)
+        return;
+    std::vector<LLVMAttributeRef> attributes(count);
+    LLVMGetCallSiteAttributes(from, index, attributes.data());
+    for (LLVMAttributeRef attribute : attributes)
+        LLVMAddCallSiteAttribute(to, index, attribute);
+}
+
+bool devirtualization_is_faithful(LLVMValueRef call, LLVMValueRef target) {
+    if (!target || !LLVMGetFirstBasicBlock(target))
+        return false;                       // declaration only: nothing to call
+    static constexpr unsigned llvm_tail_call_kind_must_tail = 2;
+    if (LLVMIsAInvokeInst(call))
+        return false;                       // control flow we are not rebuilding
+    // `tail` is a hint about the callee's use of the caller frame and stays
+    // true of the same callee reached directly. `musttail` is a placement
+    // constraint -- the call must be immediately followed by a return -- and
+    // the guard diamond breaks that, so those sites are left alone.
+    if (LLVMGetTailCallKind(call) == llvm_tail_call_kind_must_tail)
+        return false;
+    if (LLVMGetCalledFunctionType(call) != LLVMGlobalGetValueType(target))
+        return false;                       // a cast would change the ABI
+    if (LLVMGetInstructionCallConv(call) != LLVMGetFunctionCallConv(target))
+        return false;
+    LLVMBasicBlockRef block = LLVMGetInstructionParent(call);
+    return block && LLVMGetBasicBlockTerminator(block) &&
+           LLVMGetBasicBlockTerminator(block) != call;
+}
+
+// Splitting a block moves its terminator, so every phi in a successor still
+// names the original block as the predecessor it no longer is. The C API has
+// no way to rewrite an incoming block in place, so the phi is rebuilt with
+// the corrected edge and the old one replaced.
+void retarget_successor_phis(LLVMBuilderRef builder, LLVMBasicBlockRef from,
+                             LLVMBasicBlockRef to) {
+    static constexpr unsigned llvm_phi_opcode = 44;
+    LLVMValueRef terminator = LLVMGetBasicBlockTerminator(to);
+    if (!terminator)
+        return;
+    for (unsigned index = 0; index < LLVMGetNumSuccessors(terminator);
+         ++index) {
+        LLVMBasicBlockRef successor = LLVMGetSuccessor(terminator, index);
+        std::vector<LLVMValueRef> phis;
+        for (LLVMValueRef instruction = LLVMGetFirstInstruction(successor);
+             instruction;
+             instruction = LLVMGetNextInstruction(instruction)) {
+            if (LLVMGetInstructionOpcode(instruction) != llvm_phi_opcode)
+                break;
+            phis.push_back(instruction);
+        }
+        for (LLVMValueRef phi : phis) {
+            const unsigned count = LLVMCountIncoming(phi);
+            bool affected = false;
+            for (unsigned edge = 0; edge < count; ++edge)
+                affected |= LLVMGetIncomingBlock(phi, edge) == from;
+            if (!affected)
+                continue;
+            std::vector<LLVMValueRef> values;
+            std::vector<LLVMBasicBlockRef> blocks;
+            for (unsigned edge = 0; edge < count; ++edge) {
+                values.push_back(LLVMGetIncomingValue(phi, edge));
+                LLVMBasicBlockRef block = LLVMGetIncomingBlock(phi, edge);
+                blocks.push_back(block == from ? to : block);
+            }
+            LLVMPositionBuilderBefore(builder, phi);
+            LLVMValueRef rebuilt =
+                LLVMBuildPhi(builder, LLVMTypeOf(phi), "");
+            LLVMInstructionSetDebugLoc(rebuilt,
+                                       LLVMInstructionGetDebugLoc(phi));
+            LLVMAddIncoming(rebuilt, values.data(), blocks.data(), count);
+            LLVMReplaceAllUsesWith(phi, rebuilt);
+            LLVMInstructionEraseFromParent(phi);
+        }
+    }
+}
+
+std::vector<GuardedDevirtualization> devirtualize_precise_indirect_calls(
+    LLVMModuleRef module, const std::vector<IndirectCallTargets> &sites) {
+    static constexpr unsigned llvm_void_type_kind = 0;
+    static constexpr unsigned llvm_int_predicate_eq = 32;
+    LLVMContextRef context = LLVMGetModuleContext(module);
+    std::vector<GuardedDevirtualization> applied;
+
+    for (const IndirectCallTargets &site : sites) {
+        // Only a site the analysis certified: coordinate resolved, nothing
+        // escaped into it, and exactly one function placed there.
+        if (!site.precise || site.field_targets.size() != 1 || !site.call)
+            continue;
+        LLVMValueRef call = site.call;
+        LLVMValueRef target =
+            LLVMGetNamedFunction(module, site.field_targets.front().c_str());
+        if (!devirtualization_is_faithful(call, target))
+            continue;
+
+        LLVMValueRef callee = LLVMGetCalledValue(call);
+        LLVMTypeRef signature = LLVMGetCalledFunctionType(call);
+        LLVMBasicBlockRef entry = LLVMGetInstructionParent(call);
+        LLVMValueRef function = LLVMGetBasicBlockParent(entry);
+
+        std::vector<LLVMValueRef> arguments;
+        for (unsigned index = 0; index < LLVMGetNumArgOperands(call); ++index)
+            arguments.push_back(LLVMGetArgOperand(call, index));
+
+        // Everything after the call becomes the join block, so the call is
+        // the last thing left in the original block.
+        std::vector<LLVMValueRef> trailing;
+        for (LLVMValueRef next = LLVMGetNextInstruction(call); next;
+             next = LLVMGetNextInstruction(next))
+            trailing.push_back(next);
+
+        LLVMBasicBlockRef direct =
+            LLVMAppendBasicBlockInContext(context, function, "ebpfos.direct");
+        LLVMBasicBlockRef indirect = LLVMAppendBasicBlockInContext(
+            context, function, "ebpfos.indirect");
+        LLVMBasicBlockRef join =
+            LLVMAppendBasicBlockInContext(context, function, "ebpfos.join");
+
+        LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+        LLVMPositionBuilderAtEnd(builder, join);
+        for (LLVMValueRef moved : trailing) {
+            LLVMInstructionRemoveFromParent(moved);
+            LLVMInsertIntoBuilder(builder, moved);
+        }
+
+        // The trailing instructions took the terminator with them, so the
+        // successors' phis now point at a block that no longer reaches them.
+        retarget_successor_phis(builder, entry, join);
+
+        LLVMInstructionRemoveFromParent(call);
+        LLVMPositionBuilderAtEnd(builder, entry);
+        LLVMValueRef same = LLVMBuildICmp(builder, llvm_int_predicate_eq,
+                                          callee, target, "ebpfos.is.target");
+        LLVMBuildCondBr(builder, same, direct, indirect);
+
+        LLVMPositionBuilderAtEnd(builder, direct);
+        LLVMValueRef specialized =
+            LLVMBuildCall2(builder, signature, target, arguments.data(),
+                           static_cast<unsigned>(arguments.size()), "");
+        LLVMSetInstructionCallConv(specialized,
+                                   LLVMGetInstructionCallConv(call));
+        // A call in a function with debug info must carry a location, and the
+        // specialized call stands exactly where the original one did.
+        LLVMInstructionSetDebugLoc(specialized,
+                                   LLVMInstructionGetDebugLoc(call));
+        LLVMInstructionSetDebugLoc(same, LLVMInstructionGetDebugLoc(call));
+        LLVMSetTailCallKind(specialized, LLVMGetTailCallKind(call));
+        copy_call_site_attributes(call, specialized, ~0U);   // function
+        copy_call_site_attributes(call, specialized, 0U);    // return
+        for (unsigned index = 1; index <= arguments.size(); ++index)
+            copy_call_site_attributes(call, specialized, index);
+        LLVMBuildBr(builder, join);
+
+        LLVMPositionBuilderAtEnd(builder, indirect);
+        LLVMInsertIntoBuilder(builder, call);
+        LLVMBuildBr(builder, join);
+
+        if (LLVMGetTypeKind(LLVMGetReturnType(signature)) !=
+            llvm_void_type_kind) {
+            LLVMPositionBuilderBefore(builder, LLVMGetFirstInstruction(join));
+            LLVMValueRef merged = LLVMBuildPhi(
+                builder, LLVMGetReturnType(signature), "ebpfos.callee.result");
+            LLVMInstructionSetDebugLoc(merged,
+                                       LLVMInstructionGetDebugLoc(call));
+            // Replace uses before wiring the incoming values, so the phi does
+            // not end up as its own operand.
+            LLVMReplaceAllUsesWith(call, merged);
+            LLVMValueRef incoming[] = {specialized, call};
+            LLVMBasicBlockRef blocks[] = {direct, indirect};
+            LLVMAddIncoming(merged, incoming, blocks, 2);
+        }
+        LLVMDisposeBuilder(builder);
+
+        applied.push_back({site.caller, site.call_instruction_ordinal,
+                           site.field_targets.front()});
+    }
+    return applied;
+}
+
+void emit_guarded_devirtualizations(
+    std::ostream &out, const std::vector<GuardedDevirtualization> &applied) {
+    out << "  \"guarded_devirtualizations\": [\n";
+    for (size_t index = 0; index < applied.size(); ++index) {
+        const GuardedDevirtualization &record = applied[index];
+        const std::string identity =
+            "llvm-guarded-devirtualization:" + record.caller + ":" +
+            std::to_string(record.call_instruction_ordinal);
+        out << "    {\n"
+            << "      \"call_instruction_ordinal\": "
+            << record.call_instruction_ordinal << ",\n"
+            << "      \"caller\": \"" << escape(record.caller) << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"guard\": \"callee-equals-target\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"indirect_edge_preserved\": true,\n"
+            << "      \"relation_kind\": \"guarded-devirtualization\",\n"
+            << "      \"target\": \"" << escape(record.target) << "\",\n"
+            << "      \"transform\": \"guarded-direct-call-specialization\"\n"
+            << "    }" << (index + 1 == applied.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
 }
 
 void emit_indirect_call_targets(
@@ -8441,6 +8708,17 @@ guard_arena_offset(context, builder, relation.null_compare,
   }
 
   inline_source_allocator_forwarders(context, module);
+
+  // Resolve indirect calls before the module is written, so the transformed
+  // IR the rest of the pipeline consumes actually carries the specialized
+  // direct calls rather than a sidecar note about them. The target sets are
+  // computed against the module as analysed and describe that module; the
+  // rewrite only adds the guarded arm, so every site keeps its identity.
+  const std::vector<IndirectCallTargets> indirect_call_targets =
+      discover_indirect_call_targets(module);
+  const std::vector<GuardedDevirtualization> guarded_devirtualizations =
+      devirtualize_precise_indirect_calls(module, indirect_call_targets);
+
   if (LLVMPrintModuleToFile(module, transformed_output.c_str(), &message)) {
     const std::string detail =
         message ? message : "cannot write transformed LLVM IR";
@@ -8616,7 +8894,8 @@ guard_arena_offset(context, builder, relation.null_compare,
   if (!call_closure_root.empty())
     emit_call_closure(sidecar,
                       discover_call_closure(module, call_closure_root));
-  emit_indirect_call_targets(sidecar, discover_indirect_call_targets(module));
+  emit_guarded_devirtualizations(sidecar, guarded_devirtualizations);
+  emit_indirect_call_targets(sidecar, indirect_call_targets);
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
   emit_guarded_pointer_integer_conversions(
       sidecar, guarded_pointer_integer_conversions);

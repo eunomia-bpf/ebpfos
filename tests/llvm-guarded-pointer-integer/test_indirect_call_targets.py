@@ -336,5 +336,283 @@ define void @dispatch(ptr %o) {
             self.assertTrue(site['fail_closed_on_ambiguity'])
 
 
+class GuardedDevirtualizationTests(unittest.TestCase):
+    """Specialising a certified singleton site without trusting the analysis.
+
+    Where a site can only reach one function, the call is still emitted as a
+    load-and-jump: nothing downstream can see the callee, so it cannot be
+    inlined and its frame cannot be counted against the call-depth budget.
+    The rewrite adds a guarded direct arm and keeps the original instruction
+    on the indirect arm, so if the target set were ever wrong -- an
+    unattributable store, or a coordinate split by LLVM renaming a duplicate
+    struct type at link time -- control takes the indirect edge and the
+    original call runs. The transform is therefore correct on its own terms,
+    not on the strength of the analysis; these tests pin both edges.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.path = Path(cls.tmp.name)
+        driver = cls.path / 'driver.cpp'
+        driver.write_text('''#define main existing_main
+#include "ebpfos_pointer_provenance_pass.cpp"
+#undef main
+int main(int argc, char **argv) {
+  LLVMContextRef c = LLVMContextCreate();
+  LLVMMemoryBufferRef b = nullptr; LLVMModuleRef m = nullptr; char *e = nullptr;
+  if (LLVMCreateMemoryBufferWithContentsOfFile(argv[1], &b, &e)) return 2;
+  if (LLVMParseIRInContext(c, b, &m, &e)) { std::cerr << (e ? e : "parse") << "\\n"; return 2; }
+  auto sites = discover_indirect_call_targets(m);
+  auto applied = devirtualize_precise_indirect_calls(m, sites);
+  char *err = nullptr;
+  if (LLVMVerifyModule(m, 2, &err)) { std::cerr << (err ? err : "invalid") << "\\n"; return 4; }
+  std::cerr << "devirtualized=" << applied.size() << "\\n";
+  LLVMPrintModuleToFile(m, argv[2], &err);
+  return 0;
+}
+''')
+        cls.binary = cls.path / 'driver'
+        flags = subprocess.check_output(
+            ['llvm-config', '--cxxflags', '--ldflags'], text=True).split()
+        subprocess.run(['clang++-18', '-std=c++17', '-I', str(PASS.parent),
+                        str(driver), *flags, '-l:libLLVM.so.18.1', '-O1',
+                        '-o', str(cls.binary)], check=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def rewrite(self, body):
+        """Rewrite a module; the driver fails unless the result verifies."""
+        source = self.path / 'module.ll'
+        source.write_text(PRELUDE + body)
+        output = self.path / 'module.out.ll'
+        done = subprocess.run(
+            [str(self.binary), str(source), str(output)],
+            capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        count = int(done.stderr.split('devirtualized=')[1].split()[0])
+        return count, output.read_text()
+
+    SINGLETON = OPS + '''
+define i64 @only(i64 %x) { %r = mul i64 %x, 10 ret i64 %r }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @only, ptr %s
+  ret void
+}
+define i64 @dispatch(ptr %o, i64 %v) {
+entry:
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  %t = add i64 %r, 1
+  ret i64 %t
+}
+'''
+
+    def test_a_certified_singleton_becomes_a_guarded_direct_call(self):
+        count, text = self.rewrite(self.SINGLETON)
+        self.assertEqual(count, 1)
+        self.assertIn('icmp eq ptr %f, @only', text)
+        self.assertIn('call i64 @only(i64 %v)', text)
+
+    def test_the_original_indirect_call_survives_on_the_other_edge(self):
+        _, text = self.rewrite(self.SINGLETON)
+        arm = text.split('ebpfos.indirect:')[1]
+        self.assertIn('call i64 %f(i64 %v)', arm)
+
+    def test_both_edges_produce_the_original_result(self):
+        # The decisive case. Two named struct types with identical layout is
+        # exactly what LLVM produces when it renames a duplicate type at link
+        # time, and this module has both: @impostor is attributed to
+        # struct.other+0, while @dispatch reads through struct.ops+0, so the
+        # analysis certifies @only as the only possible callee -- and is
+        # wrong about the object main actually passes. The guard is what
+        # makes that survivable: control takes the preserved indirect edge
+        # and the real callee runs.
+        body = r"""
+%struct.ops = type { ptr, ptr, i64 }
+%struct.other = type { ptr, ptr, i64 }
+declare i32 @printf(ptr, ...)
+@fmt = private constant [9 x i8] c"%d=%lld\0A\00"
+define i64 @only(i64 %x) { %r = mul i64 %x, 10 ret i64 %r }
+define i64 @impostor(i64 %x) { %r = add i64 %x, 7 ret i64 %r }
+@inst = global %struct.ops { ptr @only, ptr null, i64 0 }
+@other = global %struct.other { ptr @impostor, ptr null, i64 0 }
+define i64 @dispatch(ptr %o, i64 %v) {
+entry:
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  %t = add i64 %r, 1
+  ret i64 %t
+}
+define i32 @main() {
+  %a = call i64 @dispatch(ptr @inst, i64 5)
+  call i32 (ptr, ...) @printf(ptr @fmt, i32 1, i64 %a)
+  %b = call i64 @dispatch(ptr @other, i64 5)
+  call i32 (ptr, ...) @printf(ptr @fmt, i32 2, i64 %b)
+  ret i32 0
+}
+"""
+        count, text = self.rewrite(body)
+        self.assertEqual(count, 1)
+        self.assertIn('icmp eq ptr %f, @only', text)
+        before = subprocess.run(['lli-18', str(self.path / 'module.ll')],
+                                capture_output=True, text=True)
+        after = subprocess.run(['lli-18', str(self.path / 'module.out.ll')],
+                               capture_output=True, text=True)
+        self.assertEqual(before.returncode, 0, before.stderr)
+        self.assertEqual(after.returncode, 0, after.stderr)
+        # 1=51 takes the guarded direct arm; 2=13 is the certified target
+        # being wrong and the indirect arm carrying the real callee.
+        self.assertEqual(before.stdout, '1=51\n2=13\n')
+        self.assertEqual(after.stdout, before.stdout)
+
+    def test_a_site_with_an_escaped_candidate_is_left_alone(self):
+        count, text = self.rewrite(OPS + '''
+declare void @register(ptr)
+define void @known() { ret void }
+define void @loose() { ret void }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @known, ptr %s
+  call void @register(ptr @loose)
+  ret void
+}
+define void @dispatch(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  call void %f()
+  ret void
+}
+''')
+        self.assertEqual(count, 0)
+        self.assertNotIn('ebpfos.is.target', text)
+
+    def test_two_possible_targets_are_left_alone(self):
+        count, _ = self.rewrite(OPS + '''
+define void @first() { ret void }
+define void @second() { ret void }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @first, ptr %s
+  store ptr @second, ptr %s
+  ret void
+}
+define void @dispatch(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  call void %f()
+  ret void
+}
+''')
+        self.assertEqual(count, 0)
+
+    def test_a_declaration_only_target_is_left_alone(self):
+        count, _ = self.rewrite(OPS + '''
+declare void @external()
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @external, ptr %s
+  ret void
+}
+define void @dispatch(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  call void %f()
+  ret void
+}
+''')
+        self.assertEqual(count, 0)
+
+    def test_musttail_is_left_alone_but_tail_is_carried(self):
+        # `tail` is a hint about the callee's use of the caller frame and
+        # stays true of the same callee reached directly. `musttail` demands
+        # the call be immediately followed by a return, which the guard
+        # diamond breaks.
+        must, _ = self.rewrite(OPS + '''
+define void @only(ptr %x) { ret void }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @only, ptr %s
+  ret void
+}
+define void @dispatch(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  musttail call void %f(ptr %o)
+  ret void
+}
+''')
+        self.assertEqual(must, 0)
+        plain, text = self.rewrite(OPS + '''
+define void @only() { ret void }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @only, ptr %s
+  ret void
+}
+define void @dispatch(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  tail call void %f()
+  ret void
+}
+''')
+        self.assertEqual(plain, 1)
+        self.assertIn('tail call void @only()', text)
+
+    def test_a_successor_phi_follows_the_split(self):
+        # Splitting the block moves its terminator, so a phi in a successor
+        # names a predecessor that no longer reaches it. The driver verifies
+        # the module, so a stale edge fails this outright.
+        count, text = self.rewrite(OPS + '''
+define i64 @only(i64 %x) { ret i64 %x }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @only, ptr %s
+  ret void
+}
+define i64 @dispatch(ptr %o, i64 %v, i1 %c) {
+entry:
+  br i1 %c, label %call, label %other
+call:
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  br label %exit
+other:
+  br label %exit
+exit:
+  %m = phi i64 [ %r, %call ], [ 0, %other ]
+  ret i64 %m
+}
+''')
+        self.assertEqual(count, 1)
+        self.assertIn('%ebpfos.join', text.split('exit:')[1])
+        self.assertNotIn('[ %r, %call ]', text)
+
+    def test_call_site_attributes_reach_the_specialized_call(self):
+        count, text = self.rewrite(OPS + '''
+define i64 @only(ptr %p) { ret i64 0 }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @only, ptr %s
+  ret void
+}
+define i64 @dispatch(ptr %o, ptr %p) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(ptr noundef nonnull %p)
+  ret i64 %r
+}
+''')
+        self.assertEqual(count, 1)
+        self.assertIn('call i64 @only(ptr noundef nonnull %p)', text)
+
+
 if __name__ == '__main__':
     unittest.main()
