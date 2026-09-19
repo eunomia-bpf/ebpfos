@@ -105,7 +105,7 @@ static int load_case(int use_may_goto, int *out_fd, int *out_jited, unsigned lon
 		 * may_goto target is never the middle of an LDDW. */
 		int tramp = n;
 		code[n++] = I(BPF_JMP|BPF_JA, 0, 0, 0 /* set below */, 0);
-		code[mg].off = 1; /* target = mg+1: verified encoding */
+		code[mg].off = tramp - (mg + 1); /* target = tramp (idx+1+off) */
 		mg_tramp = tramp;
 	} else {
 		code[n++] = I(BPF_JMP|BPF_JA, 0, 0, L - (n + 1), 0);
@@ -181,14 +181,15 @@ int main(void)
 		puts("MAY_GOTO_PROBE_FAIL: case B did not execute");
 		return 1;
 	}
-	/* Report the walk result without gating on it. This probe's reliable
-	 * claim is the verification half; the walk's arithmetic depends on the
-	 * may_goto exit-offset convention, which I did not resolve, so it is
-	 * measured and printed rather than asserted. Termination of a may_goto
-	 * loop is established separately by probe_may_goto_loop.c. */
+	/* Report the walk result without asserting it. The may_goto convention is
+	 * idx+1+off (cfg.c:563) and is settled; what this probe does NOT isolate is
+	 * its own arena address construction, which is a raw LDDW of the user base
+	 * rather than the canonical store-a-32-bit-offset recipe used by
+	 * tests/arena-pointer-storage. So the node count is printed as information,
+	 * and the asserted claim stays the verification half. Termination of a
+	 * may_goto loop is established by probe_may_goto_loop.c. */
 	retval = tattr.test.retval;
-	printf("B retval=%u visited=%lu of %d (reported, not asserted)\n",
-	       retval, mem_b[1], NODES);
+	printf("B retval=%u visited=%lu (informational)\n", retval, mem_b[1]);
 
 	/* Case A: the same walk with an ordinary backedge, expected REJECTED. */
 	if (load_case(0, &fd_a, &jited_a, &mem_a, &map_a)) return 1;

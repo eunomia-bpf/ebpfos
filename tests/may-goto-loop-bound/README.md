@@ -39,10 +39,15 @@ may_goto; goto L; exit`) whose only exit is the may_goto budget:
 * case B (forward may_goto break-out guard, then the ordinary backedge) must
   VERIFY and produce JIT bytes (`upstream_jited_bytes=174` measured).
 
-Case B's walk result is printed but not asserted: the may_goto exit-offset
-convention (`verifier.c:16961` advances by `off`; the lowered runtime branch
-`fixups.c:1979` lands one instruction later) was not resolved, so this probe
-does not claim the walk's node count.
+Case B's walk result is printed but not asserted, and the reason is not the
+`may_goto` convention. That convention is settled and is `idx + 1 + off` for both
+the verifier and the runtime (`cfg.c:563` pushes `t + insn->off + 1`; measured on
+a four-instruction loop: `off=0` -> `unreachable insn 4`, `off=1` verifies and
+terminates, `off=2` rejected). What this probe does not isolate is its own arena
+address construction: it loads the user base with a raw `LDDW` rather than the
+canonical store-a-32-bit-offset recipe used by `tests/arena-pointer-storage`, so
+the walk's node count is not a mechanism measurement. The asserted claim is the
+verification half; loop termination is established by `probe_may_goto_loop.c`.
 
 ## Encoding contract
 
