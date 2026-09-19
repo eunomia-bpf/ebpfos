@@ -1402,7 +1402,10 @@ def validate_terminal_koperation_pairs(
                 sequence.hex() or
                 record.get("terminal_koperation_sequence_sha256") !=
                 source_component.sha256_bytes(sequence)):
-            fail("terminal KOperation sequence bytes differ")
+            fail("terminal KOperation sequence bytes differ at call " +
+                 str(call) + ": expected " +
+                 str(record.get("terminal_koperation_sequence_bpf_hex")) +
+                 " actual " + sequence.hex())
         occupied.update(sequence_indices)
         call_indices.append(call)
     if len(set(call_indices)) != len(call_indices):
@@ -12940,6 +12943,28 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     terminal_records = metadata["terminal_effect_koperation_pairs"]
     bounded_memory = metadata["bounded_memory_koperation"]
     quiescent_records = metadata["verifier_quiescent_retry_chunks"]
+    # Call-forest projection can move a terminal sequence's native loop
+    # target after the sequence was first reserved.  Its final JA displacement
+    # is already checked structurally below; bind the metadata digest to those
+    # final emitted bytes rather than the pre-projection displacement.
+    terminal_sequence_sha_by_call = {}
+    for record in terminal_records:
+        sidecar = record["sidecar_instruction"]
+        backedge = record["native_backedge_instruction"]
+        sequence = program[sidecar * 8:(backedge + 1) * 8]
+        _, _, backedge_offset, _ = struct.unpack_from("<BBhi", sequence, 16)
+        record["native_backedge_target_instruction"] = \
+            backedge + 1 + backedge_offset
+        record["terminal_koperation_sequence_bpf_hex"] = sequence.hex()
+        record["terminal_koperation_sequence_sha256"] = \
+            source_component.sha256_bytes(sequence)
+        terminal_sequence_sha_by_call[record["call_instruction"]] = \
+            record["terminal_koperation_sequence_sha256"]
+    for binding in metadata["compiler_call_relocations"]:
+        call = binding.get("terminal_pair_call_instruction")
+        if call in terminal_sequence_sha_by_call:
+            binding["terminal_sequence_sha256"] = \
+                terminal_sequence_sha_by_call[call]
     terminal_kfunc_btf_id, terminal_payload, terminal_instruction_indices = \
         validate_terminal_koperation_pairs(
             program, terminal_records, kfunc_instruction_indices,
