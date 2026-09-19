@@ -184,6 +184,12 @@ def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
             entry["reason"] = "the KOperation's emitter owns these bytes"
             unresolved.append(entry)
             continue
+        if reloc.kind == upstream_jit_artifact_kinds()["undescribed"]:
+            # The emitting kernel said it wrote something this table does not
+            # describe. Nothing downstream may assume the rest is complete.
+            entry["reason"] = "the emitting build wrote bytes it cannot describe"
+            unresolved.append(entry)
+            continue
         if not reloc.width:
             entry["reason"] = "the emitted form carries no operand to rebind"
             unresolved.append(entry)
@@ -237,7 +243,9 @@ def upstream_jit_artifact_kinds() -> Mapping[str, int]:
             "arena_base": upstream_jit_artifact.RELOC_ARENA_BASE,
             "koperation_call": upstream_jit_artifact.RELOC_KOP_CALL,
             "arena_user_base": upstream_jit_artifact.RELOC_ARENA_USER_BASE,
-            "percpu_offset": upstream_jit_artifact.RELOC_PERCPU_OFFSET}
+            "percpu_offset": upstream_jit_artifact.RELOC_PERCPU_OFFSET,
+            "private_stack": upstream_jit_artifact.RELOC_PRIV_STACK,
+            "undescribed": upstream_jit_artifact.RELOC_UNDESCRIBED}
 
 
 def unsupported_classes(translated: bytes) -> list[str]:

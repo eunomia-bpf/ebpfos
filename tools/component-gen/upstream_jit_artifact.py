@@ -26,6 +26,8 @@ RELOC_ARENA_BASE = 5
 RELOC_KOP_CALL = 6
 RELOC_ARENA_USER_BASE = 7
 RELOC_PERCPU_OFFSET = 8
+RELOC_PRIV_STACK = 9
+RELOC_UNDESCRIBED = 10
 RELOC_KINDS = {
     RELOC_HELPER_CALL: "helper_call",
     RELOC_KFUNC_CALL: "kfunc_call",
@@ -35,6 +37,8 @@ RELOC_KINDS = {
     RELOC_KOP_CALL: "koperation_call",
     RELOC_ARENA_USER_BASE: "arena_user_base",
     RELOC_PERCPU_OFFSET: "percpu_offset",
+    RELOC_PRIV_STACK: "private_stack",
+    RELOC_UNDESCRIBED: "undescribed_emission",
 }
 
 

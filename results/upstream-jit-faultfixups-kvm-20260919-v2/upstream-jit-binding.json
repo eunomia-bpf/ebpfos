@@ -1,0 +1,5 @@
+{
+ "artifact_kind": "ebpfos-upstream-jit-binding",
+ "format_version": 1,
+ "inputs_absent": "the request manifest or packed program was not retained"
+}
