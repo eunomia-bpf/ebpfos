@@ -322,6 +322,8 @@ selfhost-successor-closure-check:
 	@python3 tests/target-source-closure/test_cache_percpu_state.py
 	@python3 tests/target-source-closure/test_slab_geometry.py
 	@python3 tests/target-source-closure/test_target_component_providers.py
+	@python3 tests/target-upstream-jit-request/test_memset_semantic_boundaries.py
+	@python3 tests/target-upstream-jit-request/test_arena_cast_dedupe_lowering.py
 	@python3 tests/target-source-closure/test_target_koperation_providers.py
 	@python3 tests/target-source-closure/test_target_successor_portals.py
 	@python3 tests/target-source-closure/test_target_successor_verifier.py
