@@ -86,6 +86,47 @@ class ClassifyTest(unittest.TestCase):
         self.assertFalse(report["upstream_execution_claim_allowed"])
 
 
+class RequestPayloadTest(unittest.TestCase):
+    """A digest says the artifact belongs to a request; only the payload says
+    that request carries the program being classified."""
+
+    def request(self, program, *, instruction_count=None, trailer=b""):
+        header = binding.REQUEST_PREFIX.pack(
+            binding.REQUEST_MAGIC, binding.REQUEST_VERSION, 2328,
+            len(program) // 8 if instruction_count is None else instruction_count,
+            0, 2328)
+        return header + bytes(2328 - len(header)) + program + trailer
+
+    def test_a_request_carrying_these_instructions_is_accepted(self):
+        program = insn(0x95) * 3
+        binding.require_request_carries_program(self.request(program), program)
+
+    def test_a_longer_well_formed_request_is_refused(self):
+        program = insn(0x95) * 3
+        with self.assertRaises(binding.BindingError):
+            binding.require_request_carries_program(
+                self.request(program, trailer=insn(0xB7)), program)
+
+    def test_different_instructions_of_the_same_length_are_refused(self):
+        program = insn(0x95) * 3
+        other = insn(0xB7) * 3
+        with self.assertRaises(binding.BindingError):
+            binding.require_request_carries_program(self.request(other), program)
+
+    def test_a_miscounted_request_is_refused(self):
+        program = insn(0x95) * 3
+        with self.assertRaises(binding.BindingError):
+            binding.require_request_carries_program(
+                self.request(program, instruction_count=2), program)
+
+    def test_another_request_abi_is_refused(self):
+        program = insn(0x95)
+        request = bytearray(self.request(program))
+        request[:8] = b"EBPFJITX"
+        with self.assertRaises(binding.BindingError):
+            binding.require_request_carries_program(bytes(request), program)
+
+
 class RuntimeConsumerTest(unittest.TestCase):
     image_sha = "sha256:" + "ab" * 32
 

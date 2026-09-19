@@ -38,12 +38,41 @@ BPF_FUNC_KTIME_GET_NS = 5
 MOV_IMM = (0xB7, 0xB4)
 
 
+REQUEST_MAGIC = b"EBPFJIT1"
+REQUEST_VERSION = 6
+REQUEST_PREFIX = struct.Struct("<8sIIIIQ")
+
+
 class BindingError(ValueError):
     pass
 
 
 def fail(message: str) -> None:
     raise BindingError(message)
+
+
+def require_request_carries_program(request: bytes, program: bytes) -> None:
+    """The request must contain exactly these instructions, not merely hash.
+
+    A digest over the whole request says the artifact belongs to *a* request; it
+    does not say that request carries the program being classified. A longer,
+    unrelated but well-formed request would otherwise be accepted, so the
+    payload is compared byte for byte at the offset the request itself declares.
+    """
+    if len(request) < REQUEST_PREFIX.size:
+        fail("request is too short to carry a program")
+    magic, version, header_bytes, instruction_count, _, program_offset = \
+        REQUEST_PREFIX.unpack_from(request)
+    if magic != REQUEST_MAGIC or version != REQUEST_VERSION:
+        fail("request ABI is not the one this binding reads")
+    if program_offset != header_bytes or header_bytes > len(request):
+        fail("request program offset is not its header end")
+    if instruction_count * 8 != len(program):
+        fail("request instruction count does not match the packed program")
+    if len(request) != program_offset + len(program):
+        fail("request extent does not end with the packed program")
+    if request[program_offset:] != program:
+        fail("request does not carry these instructions")
 
 
 def classify_instruction(program: bytes, index: int) -> str:
@@ -159,10 +188,7 @@ def bind(manifest: Mapping[str, Any], program: bytes, *,
             artifact, request, artifact_sha256=artifact_sha256,
             verifier_source_sha256=verifier_source_sha256,
             jit_source_sha256=jit_source_sha256)
-        if hashlib.sha256(request).hexdigest() != \
-                hashlib.sha256(program).hexdigest() and \
-                len(request) < len(program):
-            fail("the bound request is smaller than the program it should contain")
+        require_request_carries_program(request, program)
         bound = {
             "present": True,
             "artifact_sha256": frozen.sha256,

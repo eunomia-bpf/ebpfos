@@ -105,7 +105,7 @@ _Static_assert(sizeof(struct upstream_jit_artifact) == 456,
 	       "upstream JIT artifact ABI drift");
 _Static_assert(sizeof(struct bpf_jit_exentry) == 16,
 	       "upstream JIT exception ABI drift");
-_Static_assert(sizeof(struct bpf_jit_reloc) == 24,
+_Static_assert(sizeof(struct bpf_jit_reloc) == 72,
 	       "upstream JIT relocation ABI drift");
 _Static_assert(sizeof(struct upstream_jit_function) == 24,
 	       "upstream JIT function ABI drift");

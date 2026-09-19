@@ -150,7 +150,8 @@ def external_dependencies(translated: bytes) -> dict[str, Any]:
 
 def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
                       image_base: int,
-                      bindings: Mapping[int, int] | None = None) -> dict[str, Any]:
+                      bindings: Mapping[int, int] | None = None,
+                      symbols: Mapping[str, int] | None = None) -> dict[str, Any]:
     """Rebind every operand the emitting kernel resolved, or refuse to claim it.
 
     An internal call is recomputed for the new base and must land inside the
@@ -160,6 +161,7 @@ def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
     guessed target is worse than an unenterable segment.
     """
     bindings = dict(bindings or {})
+    symbols = dict(symbols or {})
     applied: list[dict[str, Any]] = []
     unresolved: list[dict[str, Any]] = []
     span = len(buffer)
@@ -194,9 +196,19 @@ def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
             entry["reason"] = "the emitted form carries no operand to rebind"
             unresolved.append(entry)
             continue
-        bound = bindings.get(reloc.value)
+        # A recorded name is the portable binding; the address it had in the
+        # emitting kernel is only a fallback for values that have no name.
+        name = getattr(reloc, "symbol", "")
+        bound = symbols.get(name) if name else None
+        if bound is not None:
+            entry["bound_by_symbol"] = name
+        else:
+            bound = bindings.get(reloc.value)
         if bound is None:
-            entry["reason"] = "no address was supplied for the value the JIT wrote"
+            if name:
+                entry["symbol"] = name
+            entry["reason"] = ("no address was supplied for %s" % name) if name \
+                else "no address was supplied for the value the JIT wrote"
             unresolved.append(entry)
             continue
         if reloc.kind in (upstream_jit_artifact_kinds()["helper_call"],
@@ -288,6 +300,7 @@ def exception_table(frozen: Any, *, compiler_origin: int, image_base: int) \
 
 def placement(frozen: Any, *, image_base: int | None = None,
               bindings: Mapping[int, int] | None = None,
+              symbols: Mapping[str, int] | None = None,
               fault_table_sink: bool = False) -> dict[str, Any]:
     """The whole consumer: bytes to place, plus what blocks entering them."""
     segment = build(frozen.functions, frozen.functions[0].address,
@@ -302,7 +315,7 @@ def placement(frozen: Any, *, image_base: int | None = None,
             fail("relocating a placement needs the address it is placed at")
         relocated = apply_relocations(
             body, frozen, compiler_origin=segment["compiler_origin"],
-            image_base=image_base, bindings=bindings)
+            image_base=image_base, bindings=bindings, symbols=symbols)
     exceptions = exception_table(
         frozen, compiler_origin=segment["compiler_origin"],
         image_base=image_base) if image_base is not None else []

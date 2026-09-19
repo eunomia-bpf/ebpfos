@@ -212,9 +212,9 @@ class RelocationTest(unittest.TestCase):
             "0" * 64, "", 7, (0, 0, 0, 0), bytes(8), translated,
             functions, tuple(relocations), tuple(exceptions), version)
 
-    def reloc(self, kind, offset, value, width=4, function_index=0):
+    def reloc(self, kind, offset, value, width=4, function_index=0, symbol=""):
         return artifact.FrozenRelocation(offset, kind, width, value, 0,
-                                         function_index)
+                                         function_index, symbol)
 
     def test_an_internal_call_is_recomputed_for_the_new_base(self):
         placed = segment.placement(
@@ -280,6 +280,31 @@ class RelocationTest(unittest.TestCase):
                 self.frozen([self.reloc(artifact.RELOC_ARENA_USER_BASE, 8,
                                         value, width=8)]),
                 image_base=0xffffffff90001000, bindings={value: value})
+
+    def test_a_named_target_binds_by_name_not_by_its_old_address(self):
+        frozen = self.frozen([self.reloc(artifact.RELOC_HELPER_CALL, 8,
+                                         0xffffffff81000000,
+                                         symbol="bpf_ktime_get_ns")])
+        base = 0xffffffff90001000
+        placed = segment.placement(frozen, image_base=base,
+                                   symbols={"bpf_ktime_get_ns": base + 0x200},
+                                   fault_table_sink=True)
+        table = placed["record"]["relocation_table"]
+        self.assertEqual(table["applied"][0]["bound_by_symbol"],
+                         "bpf_ktime_get_ns")
+        self.assertEqual(struct.unpack_from("<i", placed["bytes"], 8)[0],
+                         (base + 0x200) - (base + 8 + 4))
+        self.assertTrue(placed["record"]["entry_capable"])
+
+    def test_a_name_nobody_supplied_is_named_in_the_refusal(self):
+        frozen = self.frozen([self.reloc(artifact.RELOC_HELPER_CALL, 8, 1,
+                                         symbol="bpf_ktime_get_ns")])
+        placed = segment.placement(frozen, image_base=0xffffffff90001000,
+                                   fault_table_sink=True)
+        unresolved = placed["record"]["relocation_table"]["unresolved"][0]
+        self.assertEqual(unresolved["symbol"], "bpf_ktime_get_ns")
+        self.assertEqual(unresolved["reason"],
+                         "no address was supplied for bpf_ktime_get_ns")
 
     def test_a_koperation_site_is_never_rebound(self):
         placed = segment.placement(

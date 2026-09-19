@@ -3714,6 +3714,175 @@ long __wrap_syscall(long number, ...)
       request.bpf_must_pointer_registers_before(
           code, owners[0], set(), set(), 1 << 6)
 
+  @unittest.expectedFailure
+  def test_object_pointer_must_provenance_survives_exact_spill_reload(
+      self) -> None:
+    """An authenticated pointer spill must reach a retained callee exactly.
+
+    This is an expected failure until the object-pointer must analysis carries
+    spill-slot state.  Keeping it separate from stack-pointer provenance pins
+    the missing repair without treating an arbitrary scalar reload as a
+    pointer.
+    """
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    caller = b"".join((
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_STX_DW, 10, 0, offset=-8),
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_LDX_DW, 3, 10, offset=-8),
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, immediate=1),
+        instruction(request.BPF_EXIT),
+    ))
+    callee = b"".join((
+        instruction(request.BPF_MOV64_REG, 8, 3),
+        instruction(request.BPF_LDX_W, 0, 8),
+        instruction(request.BPF_EXIT),
+    ))
+    def analyze(caller_body: bytes) -> tuple[
+        dict[int, int], dict[str, int], list[tuple[str, str, int, int]]]:
+      code = caller_body + callee
+      owners = [
+          {"id": "spill-caller", "arena_offset": 0,
+           "bytes": len(caller_body)},
+          {"id": "spill-callee", "arena_offset": len(caller_body),
+           "bytes": len(callee)},
+      ]
+      call_place = len(caller_body) - 2 * 8
+      return request.bpf_call_forest_must_pointer_registers(
+          code, owners,
+          {"spill-caller": {call_place: owners[1]}, "spill-callee": {}},
+          {call_place}, {"spill-caller"}, {0}, set())
+
+    wrong_slot = bytearray(caller)
+    wrong_slot[3 * 8:4 * 8] = instruction(
+        request.BPF_LDX_DW, 3, 10, offset=-16)
+    self.assertEqual(analyze(bytes(wrong_slot))[1]["spill-callee"], 0)
+    scalar_overwrite = bytearray(caller)
+    scalar_overwrite[1 * 8:2 * 8] = instruction(
+        request.BPF_ST_MEM_DW, 10, offset=-8)
+    self.assertEqual(
+        analyze(bytes(scalar_overwrite))[1]["spill-callee"], 0)
+    partial_overwrite = b"".join((
+        caller[:3 * 8],
+        instruction(request.BPF_ST_MEM_W, 10, offset=-4),
+        caller[3 * 8:],
+    ))
+    self.assertEqual(
+        analyze(partial_overwrite)[1]["spill-callee"], 0)
+
+    call_place = 4 * 8
+    before, entries, edges = analyze(caller)
+    self.assertEqual(entries["spill-callee"], 1 << 3)
+    self.assertEqual(
+        edges, [("spill-caller", "spill-callee", call_place, 1 << 3)])
+    self.assertTrue(before[len(caller) + 8] & (1 << 8))
+
+  def test_object_pointer_join_is_must_not_may(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    body = b"".join((
+        instruction(request.BPF_JEQ_IMM, 2, offset=2),
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 6, 0),
+        instruction(request.BPF_MOV64_REG, 3, 6),
+        instruction(request.BPF_EXIT),
+    ))
+    owner = {"id": "may-join", "arena_offset": 0, "bytes": len(body)}
+    before = request.bpf_must_pointer_registers_before(
+        body, owner, {8}, set())
+    self.assertFalse(before[3 * 8] & (1 << 6))
+    self.assertFalse(before[4 * 8] & (1 << 3))
+
+  def test_object_pointer_null_path_clears_must_provenance(self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    body = b"".join((
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 6, 0),
+        instruction(request.BPF_JEQ_IMM, 2, offset=2),
+        instruction(request.BPF_MOV64_IMM, 6, immediate=0),
+        instruction(request.BPF_JA),
+        instruction(request.BPF_MOV64_REG, 3, 6),
+        instruction(request.BPF_EXIT),
+    ))
+    owner = {"id": "null-join", "arena_offset": 0, "bytes": len(body)}
+    before = request.bpf_must_pointer_registers_before(
+        body, owner, {0}, set())
+    self.assertFalse(before[5 * 8] & (1 << 6))
+    self.assertFalse(before[6 * 8] & (1 << 3))
+
+  def test_shared_callee_intersects_object_pointer_caller_identities(
+      self) -> None:
+    def instruction(opcode: int, destination: int = 0, source: int = 0,
+                    offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack(
+          "<BBhi", opcode, destination | source << 4, offset, immediate)
+
+    pointer_caller = b"".join((
+        instruction(request.BPF_CALL,
+                    immediate=request.BPF_FUNC_KTIME_GET_NS),
+        instruction(request.BPF_MOV64_REG, 3, 0),
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, immediate=1),
+        instruction(request.BPF_EXIT),
+    ))
+    null_caller = b"".join((
+        instruction(request.BPF_MOV64_IMM, 3, immediate=0),
+        instruction(request.BPF_CALL,
+                    source=request.BPF_PSEUDO_CALL, immediate=1),
+        instruction(request.BPF_EXIT),
+    ))
+    callee = instruction(request.BPF_EXIT)
+    code = pointer_caller + null_caller + callee
+    owners = [
+        {"id": "pointer-caller", "arena_offset": 0,
+         "bytes": len(pointer_caller)},
+        {"id": "null-caller", "arena_offset": len(pointer_caller),
+         "bytes": len(null_caller)},
+        {"id": "shared-callee",
+         "arena_offset": len(pointer_caller) + len(null_caller),
+         "bytes": len(callee)},
+    ]
+    pointer_call = 2 * 8
+    null_call = len(pointer_caller) + 8
+    sites = {
+        "pointer-caller": {pointer_call: owners[2]},
+        "null-caller": {null_call: owners[2]},
+        "shared-callee": {},
+    }
+    analyze = request.bpf_call_forest_must_pointer_registers
+    _, entries, edges = analyze(
+        code, owners, sites, {pointer_call, null_call},
+        {"pointer-caller", "null-caller"}, {0}, set())
+    self.assertEqual(entries["shared-callee"], 0)
+    self.assertEqual(edges, [
+        ("null-caller", "shared-callee", null_call, 0),
+        ("pointer-caller", "shared-callee", pointer_call, 1 << 3),
+    ])
+
+    _, one_entry, one_edge = analyze(
+        code, owners, sites, {pointer_call},
+        {"pointer-caller", "null-caller"}, {0}, set())
+    self.assertEqual(one_entry["shared-callee"], 1 << 3)
+    self.assertEqual(
+        one_edge,
+        [("pointer-caller", "shared-callee", pointer_call, 1 << 3)])
+
   def test_register_survival_ignores_disjoint_block_clobbers(self) -> None:
     def instruction(opcode: int, destination: int = 0, source: int = 0,
                     offset: int = 0, immediate: int = 0) -> bytes:

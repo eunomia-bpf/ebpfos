@@ -15,7 +15,7 @@ HEADER_V2 = struct.Struct("<8s6I8Q8s32s32s32s65s65s6sII32s")
 HEADER_V3 = struct.Struct("<8s6I8Q8s32s32s32s65s65s6sII32sII32s")
 HEADER = struct.Struct("<8s6I8Q8s32s32s32s65s65s6sII32sII32sII32s")
 FUNCTION = struct.Struct("<QQII")
-RELOCATION = struct.Struct("<IHHQII")
+RELOCATION = struct.Struct("<IHHQII48s")
 EXCEPTION = struct.Struct("<IIII")
 
 RELOC_HELPER_CALL = 1
@@ -62,6 +62,7 @@ class FrozenRelocation:
     value: int
     insn_index: int
     function_index: int
+    symbol: str = ""
 
     @property
     def kind_name(self) -> str:
@@ -176,15 +177,16 @@ def read_artifact(data: bytes, request: bytes, *, artifact_sha256: str,
                 for left, right in zip(ordered, ordered[1:])),
             "native function extents overlap")
     relocations = []
-    for offset, kind, width, value, insn_index, function_index in \
+    for offset, kind, width, value, insn_index, function_index, symbol in \
             RELOCATION.iter_unpack(reloc_table):
         require(kind in RELOC_KINDS and width <= 128 and
                 function_index < len(functions),
                 "invalid relocation record")
         require(offset + max(width, 1) <= len(functions[function_index].code),
                 "relocation lies outside its function")
+        name = symbol.split(b"\0", 1)[0].decode("ascii", "strict")
         relocations.append(FrozenRelocation(offset, kind, width, value,
-                                            insn_index, function_index))
+                                            insn_index, function_index, name))
     exceptions = []
     for insn_offset, fixup, exception_data, function_index in \
             EXCEPTION.iter_unpack(exception_table):
