@@ -1921,27 +1921,46 @@ The sibling consumer fed by the same list regressed with it:
 `verifier_masked_pointer_index_projections` was 4 at v53 and is 0 in
 `tujr-bounded-memory-v6-auth7`.
 
-**The deletion was right for its stated reason and the fix is not to revert it.**
-`07c9c47`'s comment says a load's result is not its container address and that
-verifying a `MOV` and restoring a native load cannot establish allocation
-identity. That is correct, and it is why the substitution half of the old block
-(`program[output_place:...] = BPF_MOV64_REG`) must stay deleted. What the old
-block did *in addition* — publish the typed load's `instruction`,
-`owner_component_identity` and `original_bpf_instruction` so the traversal and
-masked-index projections can authenticate their progress loads — is not a
-substitution, carries no identity claim, and is exactly the input those two
-projections require. The repair is to rebuild that record list from
-`pointer_load_candidates` (still built at line 9050 and still used at 10018 and
-10102) **without** rewriting `program`, so `progress_loads` can match
-`owner_relations` again. Until then every traversal relation is dead metadata,
-and `wake_up_var`'s list walk has no bound.
+**The deletion was right for its stated reason, but the input it removed is
+still required, and a plain revert would be wrong.** `07c9c47`'s comment says a
+load's result is not its container address and that verifying a `MOV` and
+restoring a native load cannot establish allocation identity. That holds, and it
+is why the old block must not simply come back.
 
-Verification to run after that change: the projection count must go from 0 to
-non-zero for an image whose sidecar carries `wake_up_var`'s relation, and the
-`infinite loop detected at insn 64857` must not recur. Note that `wake_up_var`'s
-own relation is *absent* from the current sidecar
-(`.build/selfhost-successor-load-image-bounded-memory-v4/llvm-pointer-provenance.json`
-has 334 traversal relations over 246 functions, none of them `wake_up_var`), so
+The harder fact, checked and not assumed: the traversal projection does not
+merely *consume* the record, it *requires the program to already contain the
+`MOV`*:
+
+```
+target_upstream_jit_request.py:3306-3316
+  placeholder = struct.pack("<BBhi", BPF_MOV64_REG, destination | source << 4, 0, 0)
+  if (... or bytes(program[load["instruction"] * 8:
+                        load["instruction"] * 8 + 8]) != placeholder or ...):
+      continue
+```
+
+So the deleted block did two things that cannot be separated by editing only the
+record: it rewrote the load to a `MOV <dst>, <src>` (carrying the container
+address in the loop register so the verifier sees pointer progress instead of a
+re-load) **and** recorded the original bytes as the native-restoration
+obligation. Re-publishing the record while leaving the load unmodified matches
+nothing and projects nothing.
+
+That is the real tension to resolve, and it is a soundness question, not a
+mechanical one: the placeholder is admissible only where the load's result is
+used as the loop's carried pointer and never dereferenced as the pointee, and
+only with the exact native-restoration obligation attached. The old block
+applied it to *every* `pointer_load_candidates` entry (line 9077), which is what
+`07c9c47` correctly rejected. The scoped repair is to emit the placeholder and
+its record only for the loads that a sidecar traversal/masked-index relation
+actually authenticates as progress loads, so the same word is never both a
+verifier-only `MOV` and an executed dereference base.
+
+Until that is done, every traversal relation is dead metadata and `wake_up_var`'s
+list walk has no bound. Verification to run after the change: the projection
+count must go from 0 to non-zero, and `infinite loop detected at insn 64857`
+must not recur. Note `wake_up_var`'s own relation is *absent* from the current
+sidecar (334 traversal relations over 246 functions, none `wake_up_var`), so
 restoring the input is necessary but may not be sufficient for this exact loop;
 that distinction must be measured, not assumed.
 
