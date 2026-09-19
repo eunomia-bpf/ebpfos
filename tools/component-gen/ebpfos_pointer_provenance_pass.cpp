@@ -8293,6 +8293,63 @@ void emit_guarded_pointer_integer_conversions(
     out << "  ],\n";
 }
 
+void inline_mixed_pointer_context_wrappers(LLVMContextRef context,
+                                           LLVMModuleRef module) {
+  struct Contexts { bool stack = false; bool nonstack = false; };
+  std::map<std::pair<LLVMValueRef, unsigned>, Contexts> contexts;
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call))
+          continue;
+        LLVMValueRef callee = LLVMGetCalledValue(call);
+        if (!callee || !LLVMIsAFunction(callee) ||
+            !LLVMGetFirstBasicBlock(callee) ||
+            LLVMGetNextBasicBlock(LLVMGetFirstBasicBlock(callee)))
+          continue;
+        const unsigned count = std::min(LLVMGetNumArgOperands(call),
+                                        LLVMCountParams(callee));
+        for (unsigned index = 0; index < count; ++index) {
+          if (LLVMGetTypeKind(LLVMTypeOf(LLVMGetParam(callee, index))) != 12)
+            continue;
+          std::vector<LLVMValueRef> seen;
+          std::string argument_class;
+          const std::string identity = call_argument_object_identity(
+              caller, LLVMGetArgOperand(call, index), 0, seen,
+              argument_class);
+          Contexts &value = contexts[{callee, index}];
+          if (identity.rfind("stack:", 0) == 0)
+            value.stack = true;
+          else if (argument_class != "null-constant")
+            value.nonstack = true;
+        }
+      }
+    }
+  }
+  static constexpr char alwaysinline_name[] = "alwaysinline";
+  const unsigned alwaysinline_kind = LLVMGetEnumAttributeKindForName(
+      alwaysinline_name, sizeof(alwaysinline_name) - 1);
+  static constexpr char noinline_name[] = "noinline";
+  const unsigned noinline_kind = LLVMGetEnumAttributeKindForName(
+      noinline_name, sizeof(noinline_name) - 1);
+  if (!alwaysinline_kind)
+    fail("LLVM alwaysinline attribute is unavailable");
+  std::set<LLVMValueRef> marked;
+  for (const auto &entry : contexts) {
+    if (!entry.second.stack || !entry.second.nonstack ||
+        !marked.insert(entry.first.first).second)
+      continue;
+    if (noinline_kind)
+      LLVMRemoveEnumAttributeAtIndex(entry.first.first, ~0U, noinline_kind);
+    LLVMAddAttributeAtIndex(
+        entry.first.first, ~0U,
+        LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+  }
+}
+
 #include "percpu_pointer_lowering.inc"
 #include "atomic_pointer_lowering.inc"
 #include "allocator_forwarding.inc"
@@ -8708,6 +8765,7 @@ guard_arena_offset(context, builder, relation.null_compare,
   }
 
   inline_source_allocator_forwarders(context, module);
+  inline_mixed_pointer_context_wrappers(context, module);
 
   // Resolve indirect calls before the module is written, so the transformed
   // IR the rest of the pipeline consumes actually carries the specialized
