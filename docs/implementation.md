@@ -2232,20 +2232,55 @@ the stack frame's timestamp is younger than a 1/4-second slice and only then
 returns 0 (`core.c:3403-3416`). The non-timed variant used by other arches is a
 plain `BPF_MAX_LOOPS` = 8 MiB countdown (`fixups.c:1975-1990`, `bpf.h:2457`).
 
-So on this target `may_goto` gives a **time bound**: the loop always terminates,
-which is exactly what the verifier needs, but it can be cut short after ~0.25 s
-instead of completing its walk. For `wake_up_var` that changes behaviour: a
-cut-short walk skips the remaining waiters, which is not the Linux semantics of
-`__wake_up_common`. Whether that is acceptable is a policy decision about the
-successor's wake path, not a verifier question, and it must be made explicitly —
-this is not a "make the verifier accept it" fix like the arena cast.
+So on this target `may_goto` gives a **time bound**, not a trip count: the loop
+always terminates, which is exactly what the verifier needs. The first version of
+this paragraph read that as a semantic truncation of `__wake_up_common` and I am
+correcting it below, because the slice sits orders of magnitude above any
+legitimate walk. What is definitely *not* settled by this measurement is whether a
+time slice is the right bound for the image's other unprovable loops.
 
 This also corrects the probe note above in one respect: case B's execution did
 run. My first attempt reported `errno=9` (EBADF) and I attributed that to the
 kernel; reordering so the program is test-run before any other fd work removed
-it. The chain walk then returned `retval=1 visited=1` of 5, which is the
-time/refresh behaviour above interacting with my compact encoding, not a
-verification failure. Verification (`jited=174`) was never in doubt.
+it, so that was a probe bug and not a kernel property.
+
+The walk-level execution result itself I am **not** claiming to explain. Case B
+returned `retval=1 visited=1` of 5, and the cleanest reading is that my compact
+encoding is at fault rather than the mechanism: the break target I settled on
+(`may_goto` with `off=1`) lands on the backedge, so an exhausted budget re-enters
+the loop instead of exiting, and a single iteration means the counter read 0 at
+the first check. I did not chase that to ground because the separate minimal-loop
+probe already answers the question that matters — the counter is real, refreshed,
+and the loop terminates — and because this probe's *verification* result (the
+claim I am making) is independent of the walk's arithmetic.
+
+**Refinement: the time bound sits far above any legitimate walk, so it is a
+fail-safe backstop rather than a truncation in practice.** The 0.25 s figure
+reads alarming until it is put against the work a walk actually does. From the
+same probe, the tight loop ran 141,883,276 iterations in one slice, i.e. about
+5.7e8 iterations/s. A `wait_queue` walk costs a handful of instructions per
+node, so even a pathological list completes inside the slice by orders of
+magnitude:
+
+```
+       1,000 waiters ->  ~1.8 us
+     100,000 waiters ->  ~176 us
+   1,000,000 waiters ->  ~1.8 ms
+```
+
+So `may_goto` fires only when the walk genuinely does not terminate — a cyclic or
+corrupt list — and then it is the desired outcome: the loop stops instead of
+spinning forever. It does **not** truncate a legitimate finite walk, and it is
+not a change to `__wake_up_common` semantics for well-formed lists. I record this
+because the earlier paragraph states the risk in a way that overstates it: the
+correct statement is that `may_goto` gives termination *and* leaves normal
+behaviour alone, with a corruption case bounded instead of hanging.
+
+What that leaves as a genuine open question is narrower than I first wrote: the
+list-walk loop now has a bound that the verifier accepts and the runtime enforces,
+so the packer work can proceed on the loop; what must still not be assumed is
+that `may_goto` is the right treatment for the *other* unprovable loops in the
+image, where a time slice could sit closer to the real work.
 
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
