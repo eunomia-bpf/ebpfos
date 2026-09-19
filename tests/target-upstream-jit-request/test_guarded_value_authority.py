@@ -351,10 +351,10 @@ class ProjectedConstantWalkRefusalTest(unittest.TestCase):
         return bytes(s)
 
     @classmethod
-    def _walk(cls, body, register, cast=frozenset()):
+    def _walk(cls, body, register, cast=frozenset(), place=0):
         owner = {"arena_offset": 0, "bytes": len(body)}
         return request.bpf_projected_constant_is_unobservable(
-            body, owner, 0, register, cast, 0)
+            body, owner, place, register, cast, 0)
 
     def test_user_program_is_refused_at_the_copy_destination(self) -> None:
         """The user's exact 7-instruction program, byte-identical, is
@@ -419,6 +419,71 @@ class ProjectedConstantWalkRefusalTest(unittest.TestCase):
         self.assertNotEqual(orig_regs.get(2, 0), spec_regs.get(2, 0),
                             "runtime pointer equivalence is broken; the "
                             "verifier's acceptance is a type fact only")
+
+    def test_bounded_gep_index_reaching_a_load_base_is_refused(self) -> None:
+        """The kfree-shaped guarded copy, run through the live walk at its
+        copy site.  The mask-bounded GEP index reaches the load base;
+        without an arena cast the walk must refuse - this is the
+        load-offset carry-through the handoff left open, pinned against
+        the predicate rather than only the tracer."""
+        original, _ = _kfree()
+        self.assertFalse(self._walk(original, 2, place=16),
+                         "a bounded GEP index that reaches a bare load "
+                         "base must be refused")
+
+    def test_bounded_gep_index_reaching_a_store_base_is_refused(self) -> None:
+        """Same shape with the index reaching a store base: a store spills
+        the value, so the walk must refuse it too."""
+        store_body = b"".join((
+            _ins(MOV64_REG, dst=6, src=1),
+            _ins(JLT, dst=6, imm=17, off=5),
+            _ins(MOV64_REG, dst=2, src=6),
+            _ins(LSH64_IMM, dst=2, imm=6),
+            _ins(RSH64_IMM, dst=2, imm=12),
+            _ins(AND64_IMM, dst=2, imm=0xfff),
+            _ins(STX_DW, dst=2, src=0, off=0),
+            _ins(EXIT),
+            _ins(EXIT),
+        ))
+        self.assertFalse(self._walk(store_body, 2, place=16),
+                         "a bounded GEP index that reaches a store "
+                         "base must be refused")
+
+    def test_bounded_gep_index_is_admitted_through_an_arena_cast_load(self) -> None:
+        """The same kfree body whose load the packer casts to an arena
+        access: the verifier proves no offset bound through an arena base,
+        so the bounded GEP index is admitted - and only because of the
+        cast.  The tracer pins that the admitted boundary diverges from the
+        original at runtime."""
+        original, specialized = _kfree()
+        cast = frozenset({(6, 2)})   # the load at body index 6, base r2
+        self.assertTrue(self._walk(original, 2, cast, place=16),
+                        "the arena-cast load must admit the bounded "
+                        "GEP index")
+        self.assertFalse(self._walk(original, 2, place=16),
+                         "without the cast the same load refuses")
+        P = 0x4000
+        orig, _ = _trace(original, {1: P})
+        spec, _ = _trace(specialized, {1: P})
+        self.assertEqual(orig[2], _expected_gep_index(P, 6, 12, 0xfff),
+                         "the original carries the bounded GEP index")
+        self.assertEqual(spec[2], 0,
+                         "the projection carries zero")
+        self.assertNotEqual(orig[2], spec[2],
+                            "the admitted boundary is a verifier fact, "
+                            "not runtime value equality")
+
+    def test_offset_variants_of_the_bounded_index_are_still_refused(self) -> None:
+        """Different shift/mask offsets keep the index bounded, and the
+        live walk refuses each one at the load base - the refusal is the
+        generic property, not a pinned constant."""
+        for shift, rshift, mask in ((3, 8, 0xffff), (10, 4, 0xfffff),
+                                    (1, 1, 0xf)):
+            original, _ = _kfree(shift=shift, rshift=rshift, mask=mask)
+            self.assertFalse(self._walk(original, 2, place=16),
+                             f"the bounded index for mask={mask:#x} "
+                             "reaching a load base must be refused")
+
 
 class OmpSidecarAdmissionTest(unittest.TestCase):
     """Pin the contributor sidecar schema admission differential for the guarded key.
