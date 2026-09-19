@@ -53,7 +53,7 @@ def resource(value_size):
 
 def descriptor(name, pol_digest, image_digest, insns, *, domain, use, provider_type,
                abi, context, schema, initial, value_size=0, component_id=None,
-               capability=0, effect=0, contract=None, interface=None):
+               capability=0, effect=0, contract=None, interface=None, elf_digest=None):
     b=bytearray(1024); b[:8]=b"EBPFDES1"; p16(b,8,1); p16(b,10,1024); p32(b,12,1024)
     p32(b,16,1); p32(b,20,domain); p32(b,24,use); p32(b,28,1); p32(b,32,2 if domain==2 else 3)
     b[40:56]=REALM; p64(b,56,1); b[64:96]=pol_digest; b[96:128]=h("component-call-host-policy")
@@ -61,7 +61,7 @@ def descriptor(name, pol_digest, image_digest, insns, *, domain, use, provider_t
     p64(b,168,1); b[176:208]=h("predecessor-policy"); b[208:240]=h("predecessor-content")
     b[240:272]=contract or h("component-call-contract"); b[272:304]=interface or h("component-call-prototype")
     b[304:336]=h("component-call-authority"); b[336:368]=h(name+"-abstract")
-    b[368:400]=h(name+"-concrete"); b[400:432]=h(name+"-elf"); b[432:464]=image_digest
+    b[368:400]=h(name+"-concrete"); b[400:432]=elf_digest; b[432:464]=image_digest
     b[464:496]=initial; p64(b,496,abi); p32(b,504,1); p32(b,508,context); p64(b,512,schema)
     p64(b,520,capability); p64(b,528,effect); p32(b,536,31); p32(b,540,0x210 if domain==2 else 0x410)
     p32(b,544,insns); p32(b,548,1000000); p32(b,552,512); p32(b,556,context); p64(b,568,context)
@@ -91,7 +91,8 @@ def main():
          "bpf_ebpfos_executor_root_publish":("kfunc",a.publish_btf_id)})
     contract=h("component-call-contract"); proto=h("component-call-prototype")
     provider=descriptor("provider",pd,prov_img,prov_n,domain=3,use=12,provider_type=PROVIDER_TYPE,
-        abi=CALL_ABI,context=304,schema=SCHEMA,initial=EMPTY,contract=contract,interface=proto)
+        abi=CALL_ABI,context=304,schema=SCHEMA,initial=EMPTY,contract=contract,interface=proto,
+        elf_digest=hashlib.sha256((a.objects/"provider.bpf.o").read_bytes()).digest())
     provider_content=hashlib.sha256(b"eBPFOS-content-v1\0"+provider).digest()
     def import_manifest(role):
         imp=bytearray(10304); p32(imp,0,1); p32(imp,4,1); imp[32:64]=h("component-call-provenance")
@@ -102,16 +103,19 @@ def main():
         return imp
     imp=import_manifest(ROLE); bad_imp=import_manifest(ROLE ^ 1)
     caller=descriptor("caller",pd,call_img,call_n,domain=2,use=11,provider_type=0x43414c4c45520001,
-        abi=IMPORT_ABI,context=304,schema=IMPORT_SCHEMA,initial=hashlib.sha256(imp).digest(),value_size=len(imp))
+        abi=IMPORT_ABI,context=304,schema=IMPORT_SCHEMA,initial=hashlib.sha256(imp).digest(),value_size=len(imp),
+        elf_digest=hashlib.sha256((a.objects/"caller.bpf.o").read_bytes()).digest())
     invalid=descriptor("caller-invalid",pd,bad_img,bad_n,domain=2,use=11,provider_type=0x43414c4c45520002,
-        abi=IMPORT_ABI,context=304,schema=IMPORT_SCHEMA,initial=hashlib.sha256(bad_imp).digest(),value_size=len(bad_imp))
+        abi=IMPORT_ABI,context=304,schema=IMPORT_SCHEMA,initial=hashlib.sha256(bad_imp).digest(),value_size=len(bad_imp),
+        elf_digest=hashlib.sha256((a.objects/"caller-invalid.bpf.o").read_bytes()).digest())
     root=bytearray(6200); p32(root,0,1); p32(root,4,1); p64(root,8,OBJECT)
     p64(root,24,ROLE); p64(root,32,PROVIDER_TYPE); p64(root,40,SCHEMA)
     root[56:88]=provider_content; root[88:120]=contract; root[6168:6200]=h("component-call-platform")
     root_id=bytes.fromhex("01000000544f4f520000000000000000")
     publisher=descriptor("publisher",pd,pub_img,pub_n,domain=2,use=10,provider_type=PUBLISHER_TYPE,
         abi=ROOT_ABI,context=56,schema=ROOT_SCHEMA,initial=hashlib.sha256(root).digest(),value_size=len(root),
-        component_id=root_id,capability=1<<63,effect=1<<63)
+        component_id=root_id,capability=1<<63,effect=1<<63,
+        elf_digest=hashlib.sha256((a.objects/"publisher.bpf.o").read_bytes()).digest())
     for name,value in (("provider",provider),("caller",caller),("caller-invalid",invalid),("publisher",publisher)):
         (a.output/(name+".descriptor.bin")).write_bytes(value)
         cms(b"eBPFOS-admission-v1\0"+value,a.cert,a.key,a.output/(name+".p7s"))
