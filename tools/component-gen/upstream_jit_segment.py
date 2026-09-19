@@ -35,7 +35,13 @@ from typing import Any, Mapping, Sequence
 
 FORMAT_VERSION = 1
 TRAP = 0xCC
-PAGE_BYTES = 4096
+# The emitter pads some jump targets with emit_align(16) relative to its own
+# image start, but the JIT allocator randomises that start to a 4-byte residue,
+# so those targets are not 16-aligned in absolute terms even in the producing
+# kernel. Alignment is therefore a performance property here, not a correctness
+# one: displacements survive any move. The residue is recorded so a consumer can
+# keep it when it can, and never used to refuse a placement.
+IMAGE_ALIGNMENT = 16
 MAX_SPAN_BYTES = 64 << 20
 INSTRUCTION = struct.Struct("<BBhi")
 BPF_CALL = 0x85
@@ -58,16 +64,15 @@ def build(functions: Sequence[Any], entry_address: int, *,
     """Reproduce the compiler guest's code layout as one contiguous segment."""
     if not functions:
         fail("frozen artifact has no native functions")
-    # The placement must preserve each function's offset within its page, so
-    # every alignment property the JIT relied on survives the move. Relative
-    # displacements survive any delta; page congruence is the stricter one.
+    # Relative displacements survive any move. What a move can cost is the
+    # emitter's 16-byte target padding, which is reported rather than enforced.
     ordered = sorted(functions, key=lambda function: function.address)
     origin = ordered[0].address
     span = ordered[-1].address + len(ordered[-1].code) - origin
     if span <= 0 or span > MAX_SPAN_BYTES:
         fail("native segment span is out of range")
-    if image_base is not None and image_base % PAGE_BYTES != origin % PAGE_BYTES:
-        fail("native segment base does not preserve the compiler page offset")
+    alignment_preserved = image_base is None or \
+        image_base % IMAGE_ALIGNMENT == origin % IMAGE_ALIGNMENT
     buffer = bytearray([TRAP]) * span
     placed = []
     for function in ordered:
@@ -96,6 +101,7 @@ def build(functions: Sequence[Any], entry_address: int, *,
         "code_bytes": sum(len(function.code) for function in ordered),
         "gap_bytes": span - sum(len(function.code) for function in ordered),
         "entry_segment_offset": entry_offset,
+        "emitter_alignment_preserved": alignment_preserved,
         "functions": placed,
         "sha256": hashlib.sha256(bytes(buffer)).hexdigest(),
         **({"image_base": image_base,

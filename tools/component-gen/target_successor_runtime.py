@@ -545,7 +545,7 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
     # The address has to be known before the operands can be rebound for it, so
     # predict where append_segment will put the payload and then check it.
     origin = min(function.address for function in frozen.functions)
-    page_offset = origin % PAGE_BYTES
+    page_offset = origin % upstream_jit_segment.IMAGE_ALIGNMENT
     predicted = align_up(len(buffer), PAGE_BYTES)
     base = virtual_base + predicted + page_offset
     # The image's own arena user base is not a supplied constant: it is the
@@ -572,8 +572,9 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
                             payload, "rx", "upstream-linux-verifier-jit")
     if offset != predicted:
         fail("placed upstream JIT native segment moved after it was rebound")
-    if base % PAGE_BYTES != record["compiler_origin"] % PAGE_BYTES:
-        fail("placed upstream JIT native segment lost its compiler page offset")
+    if base % upstream_jit_segment.IMAGE_ALIGNMENT != \
+            record["compiler_origin"] % upstream_jit_segment.IMAGE_ALIGNMENT:
+        fail("placed upstream JIT native segment lost the emitter's alignment")
     record["supplied_bindings"] = len(bindings)
     record["image_base"] = base
     record["entry_image_address"] = base + record["entry_segment_offset"]
