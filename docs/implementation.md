@@ -1632,10 +1632,11 @@ occurrences of `math between map_value pointer` and `R0 unbounded memory access`
 The conclusion for the fix is unchanged — the copy extent is the critical path —
 but the measurement above it was overstated.
 
-**Where inside the copy component the budget goes (measured).** The copy
-component is now two loops at 133043..133087 (component
-`sha256:5ede26a3…`, 38 canonical / 40 packed insns), and the gate's own
-visit counts name the hot body exactly:
+**Where inside the copy component the budget goes (measured).** Taking the
+component boundary from the manifest rather than from the log (the two index
+spaces differ by the cast-insertion shift): the copy component is
+`sha256:5ede26a3…` at **body 133047, 40 packed instructions** (38 canonical),
+running 133047..133086. The gate's own visit counts name the hot body:
 
 ```
 most-revisited instructions in results/upstream-jit-alignedmemset-kvm-20260918:
@@ -1644,24 +1645,31 @@ most-revisited instructions in results/upstream-jit-alignedmemset-kvm-20260918:
    total evaluated lines  : 30406
 ```
 
-Those are the *word-store* body — `133055: r6 = addr_space_cast(r6,0,1)` then
-`133056..133059: *(u64 *)(r6+0|8|16|24) = r5`, four 8-byte stores per
-iteration. The byte-count register `R3` is entered as
-`scalar(smin=0,smax=umax=0xffffffff)` and seen in the log at
-`0x168a8..0x168bf` (**92328..92351**), i.e. the loop runs on the order of 92k
-iterations; `133044: r5 = r1 ; 133045: r5 &= 7 ; 133046: if r5 != 0 goto +28`
-selects an unaligned byte path, and the aligned path is the wide one that
-verifies.
+Read against the shipped bytes those are the wide (32-byte) body:
 
-Two consequences worth acting on rather than restating:
+```
+133057: r6 = r1
+133058: goto +7
+133059: r6 = addr_space_cast(r6, 0, 1)     <- 2889 visits
+133060..133063: *(u64 *)(r6 +0|8|16|24) = r5   <- 2893 visits each
+133064: r6 += 32
+133065: r4 -= 32
+133066: r0 = r3 ; 133067: r0 += r4
+133068: jgt r0, 31 -> 133059              <- the wide back-edge
+```
 
-* the cost is **~2.9k visits per instruction in a 40-instruction component**,
-  which at ~7.4 instructions per iteration matches the ~92k byte count only if
-  the verifier is unrolling the *word* loop over that span — so the bound, not
-  the body's instruction count, is what has to shrink;
-* `133046` branches on `r1 & 7`, so the loop's trip count and its alignment
-  selector are both derived from the same runtime argument. A proved extent for
-  that argument bounds both at once.
+The byte-count register `R3` enters as
+`scalar(smin=0,smax=umax=0xffffffff)` and is seen in the log at
+`0x168a8..0x168bf` (**92328..92351**), i.e. the loop spans ~92k. `133050:
+r5 = r1 & 7 ; jne r5, 0 -> 133079` selects the unaligned byte path, so the
+aligned wide path is the one that dominates.
+
+Two consequences worth acting on:
+
+* the cost is ~2.9k visits per instruction inside a 40-instruction component, so
+  it is the **trip count** that has to shrink, not the body's instruction count;
+* `133050` branches on `r1 & 7` and the trip count comes from the same argument,
+  so one proved extent on that argument bounds both.
 
 **The primitive is already self-bounding; the cost is the length argument
 (measured).** Read the emitted `memset` primitive itself
