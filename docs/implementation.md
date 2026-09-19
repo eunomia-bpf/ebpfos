@@ -1702,6 +1702,36 @@ exactly the `bounded_scalar_address_offsets` shape, applied to a
 This is worth pinning because the obvious fix ("add a bounds guard to the copy
 loop") is already present and would have been wasted work.
 
+**`bpf_loop` (helper 181) does not bound this, and the lane's revert was right.**
+A concurrent lane tried rewriting the primitive as `bpf_loop`
+(`6a7cd46`) and reverted it the same hour (`328e783`). Read from the verifier,
+the mechanism cannot help here:
+
+```
+verifier.c:11062-11078   case BPF_FUNC_loop:
+                           if (cur_func(env)->callback_depth < regs[BPF_REG_1].umax_value)
+                                   push_callback_call(...)
+                           else
+                                   /* iteration limit reached */
+verifier.c:10047-10111   push_callback_call: push_stack(...);
+                           callback_state->callback_unroll_depth++;
+                           ...->callback_depth++;
+verifier.c:10811-10845   loop_flag_is_zero / update_loop_inline_state:
+                           fit_for_inline = bpf_register_is_null(R4)
+```
+
+`nr_loops` is `R1`, and the verifier unrolls a callback frame per iteration while
+`callback_depth < R1->umax_value`. For this site that range is
+`smin=0,smax=umax=0xffffffff` — unbounded — so the comparison is always true and
+the budget is still consumed one callback per iteration. Inlining (the one path
+that collapses the loop) requires `R4` to be a *known* null, and `bpf_loop`'s
+`nr_loops` still has to be bounded for the unroll to terminate. So the rewrite
+changes which instruction the verifier walks, not how many times.
+
+This is the same conclusion the trip-count measurement reached from the other
+side, and it is why the fix is the length relation and not a loop-construct
+substitution.
+
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
 no write between). Checked against the shipped bytes rather than the argument:
