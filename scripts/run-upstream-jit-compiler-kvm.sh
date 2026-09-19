@@ -137,6 +137,7 @@ clean_log="$STAGE/stdout.clean"
 tr -d '\r' <"$RESULT_DIR/stdout.log" >"$clean_log"
 if [ "$code" -ne 0 ] ||
 	grep -Fq 'EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_FAIL' "$clean_log" ||
+	grep -Eq '^R[0-9]+ invalid mem access ' "$clean_log" ||
 	! grep -Eq 'smp: Brought up 1 node, 4 CPUs|smpboot: Total of 4 processors activated' \
 	"$clean_log" ||
 	! grep -Fq 'EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_PASS' "$clean_log"; then
