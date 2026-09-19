@@ -8421,6 +8421,161 @@ std::vector<ClosedWorldDispatch> lower_indirect_calls_to_closed_dispatch(
     return emitted;
 }
 
+// ---------------------------------------------------------------------------
+// Typed indirect portals.
+//
+// Enumeration only removes an indirect call where the callee provably came
+// from storage this module controls, which on this image is almost nowhere:
+// of the 323 indirect calls reachable from the busybox syscall roots, none
+// load a callee out of sealed storage and 211 load it out of a heap object
+// (obj->ops->fn()). Those calls are staying indirect, and pretending
+// otherwise is how an earlier version of this miscompiled.
+//
+// What can still be done is stop the unverifiable construct from being
+// smeared across the whole program. Every site of a given signature is
+// routed through one portal holding the single remaining indirect call:
+//
+//   define internal i64 @__ebpfos_indirect_portal_N(ptr %callee, i64 %a) {
+//     %r = call i64 %callee(i64 %a)
+//     ret i64 %r
+//   }
+//
+// The site becomes a direct call, which is BPF_K. The program still holds
+// one `callx` per signature instead of one per call site, so the surface
+// the verifier rejects collapses from thousands of scattered instructions
+// to a handful of named, typed functions -- the seam the verifier and
+// packer lanes can work against.
+//
+// This is not a claim that the program verifies. It is the same calls to
+// the same callees; nothing is dropped, substituted or special-cased. It
+// costs one stack frame per indirect call, which counts against the BPF
+// frame budget and is reported so it can be weighed.
+// ---------------------------------------------------------------------------
+
+struct TypedIndirectPortal {
+    std::string portal;
+    std::string signature;
+    unsigned rewritten_sites = 0;
+};
+
+std::vector<TypedIndirectPortal> route_indirect_calls_through_typed_portals(
+    LLVMModuleRef module, std::vector<IndirectCallTargets> &sites) {
+    static constexpr unsigned llvm_void_type_kind = 0;
+    static constexpr unsigned llvm_tail_call_kind_must_tail = 2;
+    LLVMContextRef context = LLVMGetModuleContext(module);
+
+    std::map<LLVMTypeRef, std::vector<IndirectCallTargets *>> calls;
+    for (IndirectCallTargets &site : sites) {
+        if (!site.call)
+            continue;   // already removed by the enumerated dispatch
+        LLVMTypeRef signature = LLVMGetCalledFunctionType(site.call);
+        if (!signature || LLVMIsFunctionVarArg(signature))
+            continue;   // a portal cannot forward a variadic argument list
+        if (LLVMIsAInvokeInst(site.call) ||
+            LLVMGetTailCallKind(site.call) == llvm_tail_call_kind_must_tail)
+            continue;
+        calls[signature].push_back(&site);
+    }
+
+    std::vector<TypedIndirectPortal> emitted;
+    unsigned serial = 0;
+    for (auto &entry : calls) {
+        LLVMTypeRef signature = entry.first;
+        LLVMTypeRef result = LLVMGetReturnType(signature);
+        const unsigned count = LLVMCountParamTypes(signature);
+        std::vector<LLVMTypeRef> original(count);
+        if (count)
+            LLVMGetParamTypes(signature, original.data());
+        std::vector<LLVMTypeRef> parameters(
+            1, LLVMPointerTypeInContext(context, 0));
+        for (LLVMTypeRef parameter : original)
+            parameters.push_back(parameter);
+        LLVMTypeRef portal_type = LLVMFunctionType(
+            result, parameters.data(),
+            static_cast<unsigned>(parameters.size()), 0);
+
+        const std::string portal =
+            "__ebpfos_indirect_portal_" + std::to_string(serial++);
+        LLVMValueRef function =
+            LLVMAddFunction(module, portal.c_str(), portal_type);
+        LLVMSetLinkage(function, 8);   // internal
+        // Without this the BPF backend folds the portal straight back into
+        // every site at -O2 and the indirect call is scattered again. That
+        // is measured on emitted objects, not assumed.
+        {
+            const unsigned noinline =
+                LLVMGetEnumAttributeKindForName("noinline", 8);
+            if (noinline)
+                LLVMAddAttributeAtIndex(
+                    function, ~0U,
+                    LLVMCreateEnumAttribute(context, noinline, 0));
+        }
+
+        LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+        LLVMBasicBlockRef body =
+            LLVMAppendBasicBlockInContext(context, function, "entry");
+        LLVMPositionBuilderAtEnd(builder, body);
+        std::vector<LLVMValueRef> forwarded;
+        for (unsigned index = 0; index < count; ++index)
+            forwarded.push_back(LLVMGetParam(function, index + 1));
+        LLVMValueRef inner =
+            LLVMBuildCall2(builder, signature, LLVMGetParam(function, 0),
+                           forwarded.data(), count, "");
+        if (LLVMGetTypeKind(result) == llvm_void_type_kind)
+            LLVMBuildRetVoid(builder);
+        else
+            LLVMBuildRet(builder, inner);
+
+        unsigned rewritten = 0;
+        for (IndirectCallTargets *site : entry.second) {
+            LLVMValueRef call = site->call;
+            std::vector<LLVMValueRef> arguments(1, LLVMGetCalledValue(call));
+            for (unsigned index = 0; index < LLVMGetNumArgOperands(call);
+                 ++index)
+                arguments.push_back(LLVMGetArgOperand(call, index));
+            LLVMPositionBuilderBefore(builder, call);
+            LLVMValueRef replacement = LLVMBuildCall2(
+                builder, portal_type, function, arguments.data(),
+                static_cast<unsigned>(arguments.size()), "");
+            LLVMInstructionSetDebugLoc(replacement,
+                                       LLVMInstructionGetDebugLoc(call));
+            copy_call_site_attributes(call, replacement, ~0U);
+            copy_call_site_attributes(call, replacement, 0U);
+            for (unsigned index = 1;
+                 index <= LLVMGetNumArgOperands(call); ++index)
+                copy_call_site_attributes(call, replacement, index,
+                                          index + 1);
+            LLVMReplaceAllUsesWith(call, replacement);
+            LLVMInstructionEraseFromParent(call);
+            site->call = nullptr;
+            ++rewritten;
+        }
+        LLVMDisposeBuilder(builder);
+        emitted.push_back({portal, type_text(signature), rewritten});
+    }
+    return emitted;
+}
+
+void emit_typed_indirect_portals(
+    std::ostream &out, const std::vector<TypedIndirectPortal> &emitted) {
+    out << "  \"typed_indirect_portals\": [\n";
+    for (size_t index = 0; index < emitted.size(); ++index) {
+        const TypedIndirectPortal &record = emitted[index];
+        out << "    {\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"llvm-typed-indirect-portal:"
+            << escape(record.portal) << "\",\n"
+            << "      \"indirect_call_preserved\": true,\n"
+            << "      \"portal\": \"" << escape(record.portal) << "\",\n"
+            << "      \"relation_kind\": \"typed-indirect-portal\",\n"
+            << "      \"rewritten_sites\": " << record.rewritten_sites << ",\n"
+            << "      \"signature\": \"" << escape(record.signature) << "\",\n"
+            << "      \"transform\": \"indirect-call-routed-through-portal\"\n"
+            << "    }" << (index + 1 == emitted.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
 void emit_closed_world_dispatch(
     std::ostream &out, const std::vector<ClosedWorldDispatch> &emitted) {
     out << "  \"closed_world_dispatch\": [\n";
@@ -9466,6 +9621,12 @@ guard_arena_offset(context, builder, relation.null_compare,
   // enumerable it removes the indirect call outright, which a guard cannot.
   const std::vector<ClosedWorldDispatch> closed_world_dispatch =
       lower_indirect_calls_to_closed_dispatch(module, indirect_call_targets);
+  // Anything the enumeration could not prove keeps its indirect call, but
+  // routed through one typed portal per signature rather than left scattered
+  // across every site.
+  const std::vector<TypedIndirectPortal> typed_indirect_portals =
+      route_indirect_calls_through_typed_portals(module,
+                                                 indirect_call_targets);
   const std::vector<GuardedDevirtualization> guarded_devirtualizations =
       devirtualize_precise_indirect_calls(module, indirect_call_targets);
 
@@ -9645,6 +9806,7 @@ guard_arena_offset(context, builder, relation.null_compare,
     emit_call_closure(sidecar,
                       discover_call_closure(module, call_closure_root));
   emit_closed_world_dispatch(sidecar, closed_world_dispatch);
+  emit_typed_indirect_portals(sidecar, typed_indirect_portals);
   emit_guarded_devirtualizations(sidecar, guarded_devirtualizations);
   emit_indirect_call_targets(sidecar, indirect_call_targets);
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);

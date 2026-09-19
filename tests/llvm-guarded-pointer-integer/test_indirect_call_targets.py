@@ -1096,5 +1096,190 @@ define i64 @dispatch(i64 %v) {
         self.assertEqual(counts['dispatchers'], 1)
 
 
+class TypedIndirectPortalTests(unittest.TestCase):
+    """Concentrating the call the verifier rejects instead of scattering it.
+
+    Enumeration only removes an indirect call where the callee provably came
+    from storage this module controls, which on the real image is almost
+    nowhere. Those calls stay indirect. What can still be done is route
+    every site of a signature through one portal that performs the single
+    remaining indirect call, so the program holds one `callx` per signature
+    rather than one per site.
+
+    This is not a claim that the program verifies. It is the same calls to
+    the same callees; nothing is dropped, substituted or special-cased.
+    """
+
+    DRIVER = r'''#define main existing_main
+#include "ebpfos_pointer_provenance_pass.cpp"
+#undef main
+int main(int argc, char **argv) {
+  LLVMContextRef c = LLVMContextCreate();
+  LLVMMemoryBufferRef b = nullptr; LLVMModuleRef m = nullptr; char *e = nullptr;
+  if (LLVMCreateMemoryBufferWithContentsOfFile(argv[1], &b, &e)) return 2;
+  if (LLVMParseIRInContext(c, b, &m, &e)) { std::cerr << (e ? e : "parse") << "\n"; return 2; }
+  auto sites = discover_indirect_call_targets(m);
+  auto portals = route_indirect_calls_through_typed_portals(m, sites);
+  char *err = nullptr;
+  if (LLVMVerifyModule(m, 2, &err)) { std::cerr << (err ? err : "invalid") << "\n"; return 4; }
+  unsigned rewritten = 0;
+  for (auto &p : portals) rewritten += p.rewritten_sites;
+  std::cerr << "portals=" << portals.size() << " rewritten=" << rewritten << "\n";
+  LLVMPrintModuleToFile(m, argv[2], &err);
+  return 0;
+}
+'''
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.path = Path(cls.tmp.name)
+        driver = cls.path / 'driver.cpp'
+        driver.write_text(cls.DRIVER)
+        cls.binary = cls.path / 'driver'
+        flags = subprocess.check_output(
+            ['llvm-config', '--cxxflags', '--ldflags'], text=True).split()
+        subprocess.run(['clang++-18', '-std=c++17', '-I', str(PASS.parent),
+                        str(driver), *flags, '-l:libLLVM.so.18.1', '-O1',
+                        '-o', str(cls.binary)], check=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def route(self, body, name='module'):
+        source = self.path / (name + '.ll')
+        source.write_text(PRELUDE + body)
+        output = self.path / (name + '.out.ll')
+        done = subprocess.run([str(self.binary), str(source), str(output)],
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        report = done.stderr.split('portals=')[1].split()
+        return ({'portals': int(report[0]),
+                 'rewritten': int(report[1].split('=')[1])},
+                output.read_text(), source, output)
+
+    CALLER_SUPPLIED = r'''
+%struct.ops = type { ptr, i64 }
+define i64 @local_cb(i64 %x) { %r = mul i64 %x, 10 ret i64 %r }
+@local_table = internal constant %struct.ops { ptr @local_cb, i64 0 }
+define i64 @run(ptr %o, i64 %v) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+'''
+
+    def test_a_callee_from_another_unit_still_runs(self):
+        # The case that broke enumeration. Routing must not care where the
+        # callee came from, because it does not enumerate anything.
+        counts, text, source, output = self.route(self.CALLER_SUPPLIED)
+        self.assertEqual(counts['portals'], 1)
+        self.assertEqual(counts['rewritten'], 1)
+        other = self.path / 'other.ll'
+        other.write_text(PRELUDE + r'''
+%struct.ops = type { ptr, i64 }
+declare i32 @printf(ptr, ...)
+declare i64 @run(ptr, i64)
+@fmt = private constant [12 x i8] c"result=%lld\00"
+define i64 @external_cb(i64 %x) { %r = add i64 %x, 1000 ret i64 %r }
+@their_table = global %struct.ops { ptr @external_cb, i64 0 }
+define i32 @main() {
+  %r = call i64 @run(ptr @their_table, i64 5)
+  call i32 (ptr, ...) @printf(ptr @fmt, i64 %r)
+  ret i32 0
+}
+''')
+
+        def run_linked(first):
+            linked = self.path / 'linked.ll'
+            subprocess.run(['llvm-link-18', str(first), str(other),
+                            '-S', '-o', str(linked)], check=True,
+                           capture_output=True)
+            out = subprocess.run(['lli-18', str(linked)],
+                                 capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            return out.stdout
+
+        self.assertEqual(run_linked(source), 'result=1005')
+        self.assertEqual(run_linked(output), 'result=1005')
+
+    def test_the_indirect_call_survives_exactly_once(self):
+        _, text, _, _ = self.route(self.CALLER_SUPPLIED)
+        # gone from the site
+        site = text.split('define i64 @run')[1].split('\n}')[0]
+        self.assertNotIn('call i64 %f', site)
+        self.assertIn('@__ebpfos_indirect_portal_', site)
+        # and present once, in the portal
+        self.assertEqual(text.count('call i64 %0('), 1)
+
+    def test_the_portal_is_not_inlined_back(self):
+        # Without noinline the BPF backend folds the portal into every site
+        # at -O2 and the indirect call is scattered again; that was measured
+        # on real output, not assumed.
+        _, text, _, _ = self.route(self.CALLER_SUPPLIED)
+        header = [line for line in text.splitlines()
+                  if line.startswith('define internal')
+                  and '@__ebpfos_indirect_portal_' in line][0]
+        group = header.rsplit('#', 1)[1].split()[0]
+        self.assertIn('noinline',
+                      [line for line in text.splitlines()
+                       if line.startswith('attributes #' + group + ' =')][0])
+
+    def test_one_portal_serves_every_site_of_its_signature(self):
+        counts, _, _, _ = self.route(r'''
+%struct.ops = type { ptr, i64 }
+define i64 @a(ptr %o, i64 %v) {
+  %f = load ptr, ptr %o
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+define i64 @b(ptr %o, i64 %v) {
+  %f = load ptr, ptr %o
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+define i64 @c(ptr %o, i64 %v) {
+  %f = load ptr, ptr %o
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['portals'], 1)
+        self.assertEqual(counts['rewritten'], 3)
+
+    def test_a_variadic_signature_is_left_alone(self):
+        # A portal cannot forward a variadic argument list.
+        counts, text, _, _ = self.route(r'''
+define i32 @dispatch(ptr %f, i32 %a) {
+  %r = call i32 (i32, ...) %f(i32 %a, i32 7)
+  ret i32 %r
+}
+''')
+        self.assertEqual(counts['portals'], 0)
+        self.assertIn('call i32 (i32, ...) %f', text)
+
+    def test_musttail_is_left_alone(self):
+        counts, _, _, _ = self.route(r'''
+define void @dispatch(ptr %f) {
+  musttail call void %f(ptr %f)
+  ret void
+}
+''')
+        self.assertEqual(counts['portals'], 0)
+
+    def test_argument_attributes_follow_the_shifted_slot(self):
+        counts, text, _, _ = self.route(r'''
+define i64 @dispatch(ptr %f, ptr %p) {
+  %r = call i64 %f(ptr noundef nonnull %p, i64 noundef 7)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['rewritten'], 1)
+        self.assertIn('ptr noundef nonnull %p', text)
+        self.assertNotIn('i64 noundef nonnull', text)
+
+
 if __name__ == '__main__':
     unittest.main()

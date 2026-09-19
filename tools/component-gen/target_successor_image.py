@@ -2811,6 +2811,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "guarded_pointer_integer_conversions",
                     "arena_owned_pointer_returns",
                     "closed_world_dispatch",
+                    "typed_indirect_portals",
                     "guarded_devirtualizations",
                     "indirect_call_targets",
                     "source_call_closure"}) != {
