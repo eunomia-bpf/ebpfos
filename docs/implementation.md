@@ -2028,6 +2028,42 @@ genuinely cannot be authenticated from the load alone (then they need the
 relation carried some other way). The measurement does not decide between them,
 and the fix must not be a flag flip.
 
+**The volatility conjunct is principled, and the recognizer's own output proves
+it is not an oversight.** The two admissions are asymmetric, and the sidecar shows
+the asymmetry is deliberate:
+
+```
+counted from the sidecar (recognizer output)
+  offset 0,  volatile      107      <- case A: every admitted relation is volatile
+  offset != 0, volatile     26
+  offset != 0, non-volatile 201     <- case B admits non-volatile loads freely
+```
+
+So case B accepts 201 non-volatile progress loads while case A accepts none. The
+reason is what each branch can still prove once the load is admitted:
+
+* **Case B** requires `progress_address` to be a constant `GEP` of the induction
+  with `progress_load_offset_bytes != 0`, and it then checks the offset plus the
+  access width fits inside the GEP source element type
+  (`progress_object_span_bytes`, `:2390-2397`). A non-zero, in-object, constant
+  offset already establishes that the load reads a *designated field* of the
+  object rather than its head word, so `volatile` adds nothing.
+* **Case A** has offset 0 by construction (`progress_address == induction`), so
+  the load reads the object's **first word**. For a `list_head`/`llist_node` that
+  word is the next pointer, but for countless other structs the first word is
+  unrelated data. With the offset pinned to zero, `volatile` is the only
+  remaining signal that distinguishes a kernel `READ_ONCE()` list traversal from
+  an arbitrary first-field read, and it is what keeps a non-list self-loading PHI
+  from being treated as a traversal.
+
+Relaxing it would therefore admit every first-word self-loading `ptr` PHI, and
+the projection that consumes these relations rewrites loop edges — a bound placed
+on the wrong loops. That is the concrete hazard, and it is why the answer to "is
+the conjunct over-conservative" is **no, not on this evidence**: `wake_up_var` is
+excluded for a real reason (its next-pointer read is a plain load, not a
+`READ_ONCE`), and the honest conclusion is that this loop needs `may_goto`, which
+bounds it without needing the recognizer to authenticate a traversal at all.
+
 **The lane's cast fix is exactly the diagnosis and it works; but the same kernel
 commit relaxes an authority check without the compensating guard its sibling
 relies on.** `8693d5161` adds the arena cast the previous notes identified as the
