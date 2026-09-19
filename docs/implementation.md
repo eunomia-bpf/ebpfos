@@ -2118,6 +2118,40 @@ which is a better fit for this loop than the recognizer: it is present on
 not assert anything about object identity. What it does not carry is a trip-count
 bound, which is the per-loop check the criterion above describes.
 
+**Concrete implementation constraint: `may_goto` cannot use the packer's in-place
+edit model, and the forward-guard form is mandatory.** Measured already: a
+*backward* `may_goto` substituted for the backedge itself still dies with
+`infinite loop detected`, so the working form is a forward break-out guard placed
+immediately before the backedge. On `wake_up_var` the tail is a conditional exit
+plus the backedge (file indices from `program.bpf.bin`; the gate log prints these
+two lower, so the file is authoritative here):
+
+```
+64865: (16) JNEw  src=1 dst=0 off=2      ; the "found" exit
+64866: (bf) MOV64 r9 = r1
+64867: (5d) JNE   r9, r8, off=-19        ; the loop backedge -> 64849
+```
+
+so bounding it needs `may_goto T` inserted before 64867 — one instruction more
+than the body has today. That does not fit the packer's model: every mutation it
+makes is a same-length `struct.pack_into` at a fixed place (125 sites), and
+`body_offsets[id]` is assigned once and never recomputed
+(`target_upstream_jit_request.py:8200`). The families that *do* add instructions
+all reserve their slots inside `pack_program` before `body_offsets` is fixed
+(`terminal_sink_reservations`, `read_consistency_retry_reservations`, `:8800-8803`).
+
+So the implementation is not a local rewrite; it is a new reservation family:
+reserve one 8-byte slot per authenticated loop during packing and emit the guard
+into it. That is the same shape as the existing reservation-based projections,
+which is why it is tractable — but it is real work in `pack_program`, not a patch
+to the recognizer.
+
+Unlike those projections, there is **no restoration obligation to record**: the
+guard is additive and the loop keeps its edges, so the executed program is the
+canonical loop *plus* a termination guarantee. The record should instead carry the
+trip-count evidence from the criterion above, because that is what justifies
+leaving the guard in the compiled program rather than undoing it.
+
 **The lane's cast fix is exactly the diagnosis and it works; but the same kernel
 commit relaxes an authority check without the compensating guard its sibling
 relies on.** `8693d5161` adds the arena cast the previous notes identified as the
