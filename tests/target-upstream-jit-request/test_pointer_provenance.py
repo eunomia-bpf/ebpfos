@@ -630,10 +630,10 @@ define i64 @entry(i64 %x) section ".entry" {
       pack(bytes(code))
 
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
-    self.assertEqual(request.FORMAT_VERSION, 5)
+    self.assertEqual(request.FORMAT_VERSION, 6)
     self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 512)
     self.assertEqual(request.MAX_TERMINAL_KOP_PAIRS, 32)
-    self.assertEqual(request.HEADER.size, 2304)
+    self.assertEqual(request.HEADER.size, 2328)
     self.assertEqual(request.VERIFIER_POINTER_RESULT_CALL_FRAMES, 1)
     self.assertEqual(request.VERIFIER_BOUNDED_SCALAR_CALL_FRAMES, 1)
     self.assertEqual(request.MAX_COMPONENT_CALL_DEPTH, 6)
@@ -642,19 +642,21 @@ define i64 @entry(i64 %x) section ".entry" {
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size, 9, 1,
         request.HEADER.size, *([4096] + [0] * 7),
         1, 17, 19, 0, *([3] + [0] * 511),
-        1, terminal_btf_id, terminal_btf_id, *([7] + [0] * 31))
+        1, terminal_btf_id, terminal_btf_id, *([7] + [0] * 31),
+        1, 23, 4096, 8, 0)
     fields = request.HEADER.unpack(packed)
     self.assertEqual(fields[530:533],
                      (1, terminal_btf_id, terminal_btf_id))
     self.assertEqual(fields[533], 7)
+    self.assertEqual(fields[565:], (1, 23, 4096, 8, 0))
     zero_terminal = request.HEADER.pack(
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size, 2, 1,
         request.HEADER.size, *([4096] + [0] * 7),
         1, 17, 19, 0, *([0] * 512),
-        0, 0, 0, *([0] * 32))
+        0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0)
     zero_fields = request.HEADER.unpack(zero_terminal)
     self.assertEqual(zero_fields[530:533], (0, 0, 0))
-    self.assertEqual(zero_fields[533:], (0,) * 32)
+    self.assertEqual(zero_fields[533:], (0,) * 37)
 
   def test_c_compiler_hashes_original_request_before_relocations(self) -> None:
     kernel = next((candidate for candidate in (
@@ -685,7 +687,8 @@ define i64 @entry(i64 %x) section ".entry" {
         len(program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
         1, 17, 19, 0, *([3] + [0] * 511),
-        1, terminal_btf_id, terminal_btf_id, *([1] + [0] * 31))
+        1, terminal_btf_id, terminal_btf_id, *([1] + [0] * 31),
+        0, 0, 0, 0, 0)
     original_request = header + bytes(program)
     zero_terminal_program = b"".join((
         struct.pack("<BBhi", request.BPF_CALL,
@@ -700,14 +703,14 @@ define i64 @entry(i64 %x) section ".entry" {
         len(zero_terminal_program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
         1, 17, 19, 0, *([0] * 512),
-        0, 0, 0, *([0] * 32))
+        0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0)
     zero_terminal_request = zero_terminal_header + zero_terminal_program
     unlisted_terminal_header = request.HEADER.pack(
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
         len(program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
         1, 17, 19, 0, *([3] + [0] * 511),
-        0, 0, 0, *([0] * 32))
+        0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0)
     unlisted_terminal_request = unlisted_terminal_header + bytes(program)
     unlisted_call_program = bytearray(program)
     unlisted_call_program[:8] = struct.pack(
@@ -719,7 +722,8 @@ define i64 @entry(i64 %x) section ".entry" {
         len(zero_terminal_program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
         1, 17, 19, 0, *([0] * 512),
-        0, terminal_btf_id, terminal_btf_id, *([0] * 32))
+        0, terminal_btf_id, terminal_btf_id, *([0] * 32),
+        0, 0, 0, 0, 0)
     malformed_zero_identity_request = (
         malformed_zero_identity_header + zero_terminal_program)
 
