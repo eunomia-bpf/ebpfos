@@ -1,0 +1,198 @@
+"""The native segment is the byte path from the upstream verifier/JIT into the
+runtime image, so what it must get right is the layout: every function keeps its
+distance from the entry and its offset within a page, and nothing is rewritten."""
+import hashlib
+import struct
+import sys
+import types
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/component-gen"))
+import upstream_jit_artifact as artifact
+import upstream_jit_segment as segment
+import target_successor_runtime as runtime
+
+
+def function(address, offset, code):
+    return artifact.FrozenFunction(address, offset, code)
+
+
+class LayoutTest(unittest.TestCase):
+    def test_functions_keep_their_distance_and_gaps_become_traps(self):
+        placed = segment.build(
+            [function(0x1000, 0, b"\x01" * 16), function(0x1030, 16, b"\x02" * 8)],
+            0x1000)
+        self.assertEqual(placed["span_bytes"], 0x38)
+        self.assertEqual(placed["code_bytes"], 24)
+        self.assertEqual(placed["gap_bytes"], 0x38 - 24)
+        body = placed["bytes"]
+        self.assertEqual(body[:16], b"\x01" * 16)
+        self.assertEqual(body[16:0x30], bytes([segment.TRAP]) * (0x30 - 16))
+        self.assertEqual(body[0x30:], b"\x02" * 8)
+        self.assertEqual(placed["functions"][1]["segment_offset"], 0x30)
+
+    def test_the_placement_must_preserve_the_compiler_page_offset(self):
+        functions = [function(0x1028, 0, b"\x90" * 8)]
+        placed = segment.build(functions, 0x1028, image_base=0xffff000000001028)
+        self.assertEqual(placed["functions"][0]["image_address"],
+                         0xffff000000001028)
+        with self.assertRaises(segment.SegmentError):
+            segment.build(functions, 0x1028, image_base=0xffff000000001000)
+
+    def test_overlapping_functions_are_refused(self):
+        with self.assertRaises(segment.SegmentError):
+            segment.build([function(0x1000, 0, b"\x01" * 32),
+                           function(0x1010, 32, b"\x02" * 8)], 0x1000)
+
+    def test_an_entry_outside_the_placed_functions_is_refused(self):
+        with self.assertRaises(segment.SegmentError):
+            segment.build([function(0x1000, 0, b"\x01" * 8)], 0x2000)
+
+    def test_dependencies_name_what_blocks_entry(self):
+        call = lambda src, imm: struct.pack("<BBhi", 0x85, src << 4, 0, imm)
+        ldimm = lambda src: struct.pack("<BBhi", 0x18, src << 4, 0, 7) + bytes(8)
+        translated = call(0, 139574) + call(1, 1) + call(2, 3) + ldimm(2)
+        found = segment.external_dependencies(translated)
+        self.assertEqual(found["absolute_call_sites"], 1)
+        self.assertEqual(found["absolute_call_targets"], [139574])
+        self.assertEqual(found["internal_call_sites"], 1)
+        self.assertEqual(found["kfunc_call_sites"], 1)
+        self.assertEqual(found["pseudo_ldimm64_sites"], {2: 1})
+        self.assertFalse(found["self_contained"])
+
+    def test_a_program_with_only_internal_calls_is_self_contained(self):
+        translated = struct.pack("<BBhi", 0x85, 1 << 4, 0, 1) + bytes(8)
+        self.assertTrue(segment.external_dependencies(translated)["self_contained"])
+
+
+class RealArtifactTest(unittest.TestCase):
+    """Real compiler output. Its request was not retained, so the artifact is
+    decoded directly rather than authenticated here; authentication is covered
+    by test_jit_artifact.py and by the runtime placement test below."""
+    path = ROOT / ("results/upstream-jit-busybox-compiler-20260908-"
+                   "function-layout-v53/upstream-jit-artifact.bin")
+
+    def frozen(self):
+        data = self.path.read_bytes()
+        header = artifact.HEADER.unpack_from(data)
+        count, stride = header[-3], header[-2]
+        table = data[header[2]:header[2] + count * stride]
+        code = data[header[2] + count * stride:
+                    header[2] + count * stride + header[9]]
+        translated = data[header[2] + count * stride + header[9]:]
+        functions = tuple(function(address, offset, code[offset:offset + size])
+                          for address, offset, size, _
+                          in artifact.FUNCTION.iter_unpack(table))
+        return artifact.FrozenArtifact(
+            hashlib.sha256(data).hexdigest(), "", header[5], header[11:15],
+            header[15], translated, functions), functions
+
+    def test_real_jit_output_is_placed_byte_for_byte(self):
+        if not self.path.exists():
+            self.skipTest("the retained compiler artifact is not present")
+        frozen, functions = self.frozen()
+        base = 0xffffffff90800000 + (functions[0].address % 4096)
+        placed = segment.placement(frozen, image_base=base)
+        record, body = placed["record"], placed["bytes"]
+        self.assertEqual(record["code_bytes"], 335)
+        self.assertEqual(record["span_bytes"], 376)
+        self.assertEqual(record["gap_bytes"], 41)
+        self.assertEqual(body[:311], functions[0].code)
+        self.assertEqual(body[311:352], bytes([segment.TRAP]) * 41)
+        self.assertEqual(body[352:376], functions[1].code)
+        for entry, source in zip(record["functions"], functions):
+            self.assertEqual(entry["image_address"] % 4096,
+                             source.address % 4096)
+        self.assertEqual(record["dependencies"]["absolute_call_sites"], 4)
+        self.assertFalse(record["entry_capable"])
+        self.assertIn("absolute helper call targets",
+                      record["dependencies"]["entry_blocked_by"])
+
+
+class RuntimePlacementTest(unittest.TestCase):
+    """Exercises the runtime consumer itself: authentication, placement into the
+    image buffer, and the page-offset invariant it must not lose."""
+    request = b"authenticated request"
+
+    def artifact_bytes(self):
+        code = b"\x11" * 8 + b"\x22" * 8
+        first, second = code[:8], code[8:]
+        translated = struct.pack("<BBhi", 0x85, 1 << 4, 0, 1) + bytes(8)
+        table = (artifact.FUNCTION.pack(0x1028, 0, 8, 0) +
+                 artifact.FUNCTION.pack(0x1048, 8, 8, 0))
+        sha = lambda data: hashlib.sha256(data).digest()
+        verifier = hashlib.sha256(
+            (ROOT / "kernel/kernel/bpf/verifier.c").read_bytes()).hexdigest()
+        jit = hashlib.sha256(
+            (ROOT / "kernel/arch/x86/net/bpf_jit_comp.c").read_bytes()).hexdigest()
+        header = artifact.HEADER.pack(
+            b"EBPFJIT2", 2, artifact.HEADER.size, 1, 1, 7, 0,
+            len(self.request), len(translated), len(code), 0x1028,
+            1, 2, 3, 4, bytes(8), sha(self.request), sha(translated), sha(code),
+            verifier.encode() + b"\0", jit.encode() + b"\0", bytes(6),
+            2, artifact.FUNCTION.size, sha(table))
+        self.assertEqual(first + second, code)
+        return header + table + code + translated
+
+    def place(self, tmp, virtual_base):
+        artifact_path = tmp / "artifact.bin"
+        request_path = tmp / "request.bin"
+        artifact_path.write_bytes(self.artifact_bytes())
+        request_path.write_bytes(self.request)
+        args = types.SimpleNamespace(
+            upstream_jit_artifact=str(artifact_path),
+            upstream_jit_request=str(request_path))
+        buffer, segments = bytearray(b"\0" * 100), []
+        record = runtime.place_upstream_jit_native(
+            args, buffer, segments, virtual_base)
+        return record, buffer, segments
+
+    def test_the_bytes_land_in_the_image_with_their_page_offset(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            record, buffer, segments = self.place(Path(directory),
+                                                  0xffffffff90000000)
+            self.assertEqual(len(segments), 1)
+            self.assertEqual(segments[0]["permissions"], "rx")
+            self.assertEqual(segments[0]["name"], "successor-upstream-jit-native")
+            self.assertEqual(record["image_base"] % 4096, 0x1028 % 4096)
+            self.assertEqual(record["entry_image_address"], record["image_base"])
+            start = segments[0]["virtual_offset"]
+            placed = bytes(buffer[start:start + segments[0]["bytes"]])
+            lead = record["compiler_origin"] % 4096
+            self.assertEqual(placed[:lead], bytes([segment.TRAP]) * lead)
+            first, second = record["functions"]
+            self.assertEqual(
+                placed[lead + first["segment_offset"]:
+                       lead + first["segment_offset"] + first["bytes"]],
+                b"\x11" * 8)
+            self.assertEqual(
+                placed[lead + second["segment_offset"]:
+                       lead + second["segment_offset"] + second["bytes"]],
+                b"\x22" * 8)
+            self.assertEqual(placed[lead + 8:lead + second["segment_offset"]],
+                             bytes([segment.TRAP]) *
+                             (second["segment_offset"] - 8))
+            self.assertTrue(record["entry_capable"])
+
+    def test_no_artifact_places_nothing(self):
+        self.assertIsNone(runtime.place_upstream_jit_native(
+            types.SimpleNamespace(upstream_jit_artifact=None),
+            bytearray(), [], 0))
+
+    def test_an_artifact_without_its_request_is_refused(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "artifact.bin"
+            path.write_bytes(self.artifact_bytes())
+            with self.assertRaises(runtime.RuntimeError):
+                runtime.place_upstream_jit_native(
+                    types.SimpleNamespace(upstream_jit_artifact=str(path),
+                                          upstream_jit_request=None),
+                    bytearray(), [], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

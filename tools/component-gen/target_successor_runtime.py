@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import pathlib
 import re
@@ -510,6 +511,54 @@ def upstream_jit_binding_summary(path: str | None, image_sha: str) \
         "upstream_execution_claim_allowed":
             bool(report.get("upstream_execution_claim_allowed")),
     }
+
+
+
+def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
+                              segments: list[dict[str, Any]],
+                              virtual_base: int) -> dict[str, Any] | None:
+    """Carry the upstream verifier/JIT's own bytes into the runtime image.
+
+    The image defers its authenticated calls to that service and then had no way
+    to receive its output.  This places the frozen functions as one `rx` segment
+    whose page offset matches the compiler guest's, so every intra-program
+    `rel32` and every alignment property survives the move untouched.  Nothing is
+    rewritten: an absolute helper or map operand that the compiler guest resolved
+    stays exactly as the verifier saw it, and the placement record says the
+    segment is not enterable while any of them remain.
+    """
+    if not getattr(args, "upstream_jit_artifact", None):
+        return None
+    if not getattr(args, "upstream_jit_request", None):
+        fail("placing upstream JIT native code needs its request")
+    import upstream_jit_artifact
+    import upstream_jit_segment
+    root = pathlib.Path(__file__).resolve().parents[2]
+    data = pathlib.Path(args.upstream_jit_artifact).read_bytes()
+    frozen = upstream_jit_artifact.read_artifact(
+        data, pathlib.Path(args.upstream_jit_request).read_bytes(),
+        artifact_sha256=hashlib.sha256(data).hexdigest(),
+        verifier_source_sha256=hashlib.sha256(
+            (root / "kernel/kernel/bpf/verifier.c").read_bytes()).hexdigest(),
+        jit_source_sha256=hashlib.sha256(
+            (root / "kernel/arch/x86/net/bpf_jit_comp.c").read_bytes()).hexdigest())
+    placed = upstream_jit_segment.placement(frozen)
+    record = placed["record"]
+    page_offset = record["compiler_origin"] % PAGE_BYTES
+    payload = bytes([upstream_jit_segment.TRAP]) * page_offset + placed["bytes"]
+    offset = append_segment(buffer, segments, "successor-upstream-jit-native",
+                            payload, "rx", "upstream-linux-verifier-jit")
+    base = virtual_base + offset + page_offset
+    if base % PAGE_BYTES != record["compiler_origin"] % PAGE_BYTES:
+        fail("placed upstream JIT native segment lost its compiler page offset")
+    record["image_base"] = base
+    record["entry_image_address"] = base + record["entry_segment_offset"]
+    for function in record["functions"]:
+        function["image_address"] = base + function["segment_offset"]
+    record["segment_virtual_offset"] = offset
+    record["segment_bytes"] = len(payload)
+    record["segment_sha256"] = source_component.sha256_bytes(payload)
+    return record
 
 
 def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
@@ -5755,6 +5804,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "donor_resource": False, "native_fallback": 0,
         "published": False,
     }
+    upstream_jit_native = place_upstream_jit_native(
+        args, buffer, segments, virtual_base)
     runtime_constant_certificates = apply_runtime_constants(
         buffer, layout, runtime_symbol_by_name, virtual_base)
     relocation_certificates.extend(runtime_constant_certificates)
@@ -6305,6 +6356,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     pathlib.Path(__file__).resolve()),
                 "successor_image_manifest_sha256": image_sha,
                 "upstream_jit_binding": upstream_binding,
+                "upstream_jit_native": upstream_jit_native,
                 "portal_manifest_sha256": portal_sha,
                 "verifier_manifest_sha256": verifier_sha,
                 "executor_manifest_sha256": executor_sha,
@@ -6518,6 +6570,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                                          "components_upstream_executable"],
                                      upstream_binding[
                                          "components_projection_divergent"]))),
+                "native": ("the upstream verifier/JIT segment is absent"
+                           if upstream_jit_native is None else
+                           "the upstream verifier/JIT functions are placed at "
+                           "%#x with the compiler page offset preserved; "
+                           "entry_capable=%s%s" % (
+                               upstream_jit_native["image_base"],
+                               upstream_jit_native["entry_capable"],
+                               "" if upstream_jit_native["entry_capable"] else
+                               " because " + ", ".join(
+                                   upstream_jit_native["dependencies"][
+                                       "entry_blocked_by"]) +
+                               " are still compiler-guest references")),
                 "publication": "CPU roots and page tables are not yet switched",
                 "allocator": "compiled SLUB cache/sheaf/vmemmap and Linux buddy/zone/zonelist/PCP state own disjoint successor page intervals",
                 "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; the typed application migration arena is empty until donor state capture",
@@ -6546,6 +6610,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--workload-id")
     parser.add_argument("--output", required=True)
     parser.add_argument("--upstream-jit-binding")
+    parser.add_argument("--upstream-jit-artifact")
+    parser.add_argument("--upstream-jit-request")
     parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
     parser.add_argument("--virtual-base", default="0xffffffff90000000")
     parser.add_argument("--physical-base", default="0x02000000")

@@ -203,6 +203,15 @@ else:
               "inputs_absent": "the request manifest or packed program was not retained"}
 (result / "upstream-jit-binding.json").write_text(
     json.dumps(report, indent=1, sort_keys=True) + "\n")
+# The placeable form of the same authenticated bytes: the runtime image builder
+# takes --upstream-jit-artifact/--upstream-jit-request and places these functions
+# itself, and this record is what says where they went and what still blocks
+# entering them.
+import upstream_jit_segment
+placed = upstream_jit_segment.placement(artifact)
+(result / "upstream-jit-native.bin").write_bytes(placed["bytes"])
+(result / "upstream-jit-native.json").write_text(
+    json.dumps(placed["record"], indent=1, sort_keys=True) + "\n")
 PY
 then
 	printf 'status=failed phase=artifact-read exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
