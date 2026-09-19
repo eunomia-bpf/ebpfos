@@ -16,6 +16,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--role", type=lambda value: int(value, 0),
+                        default=0x43414C4C524F4C45)
     args = parser.parse_args()
     root = pathlib.Path(args.root).resolve()
     source = root / "tools/component-gen/source_component_graph.py"
@@ -46,7 +48,7 @@ attributes #0 = { alwaysinline nounwind }
         threaded.write_text(module.thread_portal_error_ir(source_ir, caller, provider))
         wrapper = stage / "caller.c"
         wrapper.write_text(module.continuation_caller_source(
-            caller, provider, 9, 7, 0x43414C4C524F4C45, 0x43414C4C54455354))
+            caller, provider, 9, 7, args.role, 0x43414C4C54455354))
         run(["clang", "-target", "bpf", "-O2", "-g", "-S", "-emit-llvm",
              str(wrapper), "-o", str(stage / "wrapper.ll")])
         run(["llvm-link", "-S", str(threaded), str(stage / "wrapper.ll"),

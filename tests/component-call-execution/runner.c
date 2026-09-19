@@ -207,6 +207,13 @@ int main(int argc, char **argv)
 	if(invalid<0||seal(control,"caller-invalid",invalid,badmap,&id,&invalid_adm)) goto out;
 	memset(frame.output,0,sizeof(frame.output)); frame.output_size=0;
 	if(test_run(invalid,&frame,sizeof(frame),-ENOENT)) goto out;
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	memcpy(&output,frame.output,8);
+	if(output||frame.output_size) {
+		fprintf(stderr,"failed continuation published output=%llu size=%u\n",
+			(unsigned long long)output,frame.output_size); goto out;
+	}
+#endif
 	memset(&runtime,0,sizeof(runtime)); runtime.admission_fd=provider_adm;
 	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||

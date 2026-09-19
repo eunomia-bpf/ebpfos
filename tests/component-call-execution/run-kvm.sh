@@ -20,10 +20,17 @@ if [ "$mode" = nontail ]; then
 	PYTHONPATH="$root/tools/component-gen" python3 \
 		"$root/tests/component-call-execution/emit-nontail-caller.py" \
 		--root "$root" --output "$work/caller.bpf.o"
+	PYTHONPATH="$root/tools/component-gen" python3 \
+		"$root/tests/component-call-execution/emit-nontail-caller.py" \
+		--root "$root" --role 0x43414c4c524f4c44 \
+		--output "$work/caller-invalid.bpf.o"
 fi
-clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
-	-DCOMPONENT_ROLE=0x43414c4c524f4c44ULL -Wall -Wextra -Werror \
-	-c "$root/tests/component-call-execution/caller.bpf.c" -o "$work/caller-invalid.bpf.o"
+if [ "$mode" != nontail ]; then
+	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+		-DCOMPONENT_ROLE=0x43414c4c524f4c44ULL -Wall -Wextra -Werror \
+		-c "$root/tests/component-call-execution/caller.bpf.c" \
+		-o "$work/caller-invalid.bpf.o"
+fi
 btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
 publish_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_publish\047"{gsub(/[][]/,"",$1);print $1}')
