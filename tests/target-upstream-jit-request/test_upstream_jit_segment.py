@@ -202,14 +202,15 @@ class RelocationTest(unittest.TestCase):
     so a placement can rebind them or refuse."""
     origin = 0x1000
 
-    def frozen(self, relocations):
+    def frozen(self, relocations, exceptions=(), version=4, translated=None):
         code = bytes(64)
         functions = (function(self.origin, 0, code[:32]),
                      function(self.origin + 0x40, 32, code[32:]))
+        if translated is None:
+            translated = struct.pack("<BBhi", 0x85, 1 << 4, 0, 1) + bytes(8)
         return artifact.FrozenArtifact(
-            "0" * 64, "", 7, (0, 0, 0, 0), bytes(8),
-            struct.pack("<BBhi", 0x85, 1 << 4, 0, 1) + bytes(8),
-            functions, tuple(relocations))
+            "0" * 64, "", 7, (0, 0, 0, 0), bytes(8), translated,
+            functions, tuple(relocations), tuple(exceptions), version)
 
     def reloc(self, kind, offset, value, width=4, function_index=0):
         return artifact.FrozenRelocation(offset, kind, width, value, 0,
@@ -261,6 +262,25 @@ class RelocationTest(unittest.TestCase):
                          0xffff888000000000)
         self.assertTrue(placed["record"]["entry_capable"])
 
+    def test_the_arena_user_base_binds_only_its_emitted_high_half(self):
+        value = 0x0000100002000000
+        frozen = self.frozen([self.reloc(artifact.RELOC_ARENA_USER_BASE, 8,
+                                         value)])
+        placed = segment.placement(frozen, image_base=0xffffffff90001000,
+                                   bindings={value: value},
+                                   fault_table_sink=True)
+        self.assertEqual(struct.unpack_from("<I", placed["bytes"], 8)[0],
+                         value >> 32)
+        self.assertTrue(placed["record"]["entry_capable"])
+
+    def test_an_arena_user_base_at_the_wrong_width_is_refused(self):
+        value = 0x0000100002000000
+        with self.assertRaises(segment.SegmentError):
+            segment.placement(
+                self.frozen([self.reloc(artifact.RELOC_ARENA_USER_BASE, 8,
+                                        value, width=8)]),
+                image_base=0xffffffff90001000, bindings={value: value})
+
     def test_a_koperation_site_is_never_rebound(self):
         placed = segment.placement(
             self.frozen([self.reloc(artifact.RELOC_KOP_CALL, 0, 5, width=12)]),
@@ -269,6 +289,39 @@ class RelocationTest(unittest.TestCase):
         self.assertFalse(table["resolved"])
         self.assertEqual(table["unresolved"][0]["reason"],
                          "the KOperation's emitter owns these bytes")
+        self.assertFalse(placed["record"]["entry_capable"])
+
+    def test_an_export_without_a_fixup_table_is_never_enterable(self):
+        placed = segment.placement(
+            self.frozen([self.reloc(artifact.RELOC_INTERNAL_CALL, 4,
+                                    self.origin + 0x40)], version=3),
+            image_base=0xffffffff90001000)
+        self.assertFalse(placed["record"]["entry_capable"])
+        self.assertIn("the export predates the fault fixup table",
+                      placed["record"]["entry_blocked_by"])
+
+    def test_fault_fixups_are_carried_and_block_entry_until_installable(self):
+        exception = artifact.FrozenException(8, 0x1234, 0x5678, 0)
+        frozen = self.frozen([], exceptions=[exception])
+        base = 0xffffffff90001000
+        placed = segment.placement(frozen, image_base=base)
+        carried = placed["record"]["exception_table"][0]
+        self.assertEqual(carried["faulting_address"], base + 8)
+        self.assertEqual(carried["fixup"], 0x1234)
+        self.assertEqual(carried["data"], 0x5678)
+        self.assertFalse(placed["record"]["entry_capable"])
+        self.assertIn("1 fault fixups have nowhere to be installed",
+                      placed["record"]["entry_blocked_by"])
+        installed = segment.placement(frozen, image_base=base,
+                                      fault_table_sink=True)
+        self.assertTrue(installed["record"]["entry_capable"])
+
+    def test_a_tail_call_cannot_be_placed_however_much_resolves(self):
+        translated = struct.pack("<BBhi", 0x8c, 0, 0, 0) + bytes(0)
+        placed = segment.placement(self.frozen([], translated=translated),
+                                   image_base=0xffffffff90001000,
+                                   fault_table_sink=True)
+        self.assertEqual(placed["record"]["unsupported_classes"], ["tail call"])
         self.assertFalse(placed["record"]["entry_capable"])
 
     def test_relocating_without_a_placement_address_is_refused(self):

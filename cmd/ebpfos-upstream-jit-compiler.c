@@ -22,7 +22,7 @@
 #endif
 
 #define REQUEST_VERSION 6U
-#define ARTIFACT_VERSION 3U
+#define ARTIFACT_VERSION 4U
 #define MAX_ARENAS 8U
 #define MAX_KFUNC_RELOCATIONS 512U
 #define MAX_TERMINAL_KOP_PAIRS 32U
@@ -30,7 +30,7 @@
 #define ARTIFACT_F_DONOR_ASSISTED (1U << 0)
 
 static const unsigned char request_magic[8] = "EBPFJIT1";
-static const unsigned char artifact_magic[8] = "EBPFJIT3";
+static const unsigned char artifact_magic[8] = "EBPFJIT4";
 
 struct upstream_jit_request {
 	unsigned char magic[8];
@@ -86,6 +86,12 @@ struct upstream_jit_artifact {
 	uint32_t relocation_count;
 	uint32_t relocation_record_bytes;
 	unsigned char relocations_sha256[32];
+	/* The fault fixups the JIT installed. An image whose accesses can fault
+	 * is not enterable anywhere else without them.
+	 */
+	uint32_t exception_count;
+	uint32_t exception_record_bytes;
+	unsigned char exceptions_sha256[32];
 };
 
 struct upstream_jit_function {
@@ -95,8 +101,10 @@ struct upstream_jit_function {
 	uint32_t reserved;
 };
 
-_Static_assert(sizeof(struct upstream_jit_artifact) == 416,
+_Static_assert(sizeof(struct upstream_jit_artifact) == 456,
 	       "upstream JIT artifact ABI drift");
+_Static_assert(sizeof(struct bpf_jit_exentry) == 16,
+	       "upstream JIT exception ABI drift");
 _Static_assert(sizeof(struct bpf_jit_reloc) == 24,
 	       "upstream JIT relocation ABI drift");
 _Static_assert(sizeof(struct upstream_jit_function) == 24,
@@ -237,7 +245,8 @@ static void cpu_features(uint64_t output[4])
 
 static int program_info(int fd, struct bpf_prog_info *info,
 			void *xlated, void *jited, uint64_t *ksyms,
-			uint32_t *func_lens, struct bpf_jit_reloc *relocs)
+			uint32_t *func_lens, struct bpf_jit_reloc *relocs,
+			struct bpf_jit_exentry *exentries)
 {
 	union bpf_attr attr = { 0 };
 	struct bpf_prog_info query = {
@@ -251,6 +260,8 @@ static int program_info(int fd, struct bpf_prog_info *info,
 		.jited_func_lens = (uint64_t)(uintptr_t)func_lens,
 		.nr_jited_relocs = relocs ? info->nr_jited_relocs : 0,
 		.jited_relocs = (uint64_t)(uintptr_t)relocs,
+		.nr_jited_exentries = exentries ? info->nr_jited_exentries : 0,
+		.jited_exentries = (uint64_t)(uintptr_t)exentries,
 	};
 	int result;
 
@@ -324,7 +335,9 @@ int main(int argc, char **argv)
 	};
 	struct upstream_jit_request *request;
 	struct bpf_jit_reloc *relocs = NULL;
+	struct bpf_jit_exentry *exentries = NULL;
 	size_t relocation_bytes = 0;
+	size_t exception_bytes = 0;
 	struct bpf_prog_info info = { 0 };
 	struct bpf_insn *instructions;
 	struct stat status;
@@ -571,7 +584,8 @@ int main(int argc, char **argv)
 	program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
 	if (program_fd < 0)
 		return fail("upstream-bpf-prog-load", log);
-	if (program_info(program_fd, &info, NULL, NULL, NULL, NULL, NULL) ||
+	if (program_info(program_fd, &info, NULL, NULL, NULL, NULL, NULL,
+			 NULL) ||
 	    !info.id || !info.xlated_prog_len || !info.jited_prog_len)
 		return fail("upstream-program-info", NULL);
 	xlated = mmap(NULL, info.xlated_prog_len, PROT_READ | PROT_WRITE,
@@ -586,6 +600,14 @@ int main(int argc, char **argv)
 			      -1, 0);
 		if (ksyms == MAP_FAILED)
 			return fail("ksym-map", NULL);
+	}
+	if (info.nr_jited_exentries) {
+		exentries = mmap(NULL,
+				 (size_t)info.nr_jited_exentries * sizeof(*exentries),
+				 PROT_READ | PROT_WRITE,
+				 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+		if (exentries == MAP_FAILED)
+			return fail("exentry-map", NULL);
 	}
 	if (info.nr_jited_relocs) {
 		relocs = mmap(NULL, (size_t)info.nr_jited_relocs * sizeof(*relocs),
@@ -602,7 +624,7 @@ int main(int argc, char **argv)
 			return fail("func-lens-map", NULL);
 	}
 	if (program_info(program_fd, &info, xlated, jited, ksyms, func_lens,
-			 relocs))
+			 relocs, exentries))
 		return fail("upstream-artifact-read", NULL);
 	if (!info.nr_jited_ksyms ||
 	    info.nr_jited_ksyms != info.nr_jited_func_lens)
@@ -642,6 +664,10 @@ int main(int argc, char **argv)
 	artifact.relocation_count = info.nr_jited_relocs;
 	artifact.relocation_record_bytes = sizeof(*relocs);
 	sha256(relocs, relocation_bytes, artifact.relocations_sha256);
+	exception_bytes = (size_t)info.nr_jited_exentries * sizeof(*exentries);
+	artifact.exception_count = info.nr_jited_exentries;
+	artifact.exception_record_bytes = sizeof(*exentries);
+	sha256(exentries, exception_bytes, artifact.exceptions_sha256);
 	memcpy(artifact.verifier_source_sha256,
 	       EBPFOS_LINUX_VERIFIER_SOURCE_SHA256, 65);
 	memcpy(artifact.x86_jit_source_sha256,
@@ -652,14 +678,15 @@ int main(int argc, char **argv)
 	    write_all(output_fd, jited, info.jited_prog_len) ||
 	    write_all(output_fd, xlated, info.xlated_prog_len) ||
 	    (relocation_bytes && write_all(output_fd, relocs, relocation_bytes)) ||
+	    (exception_bytes && write_all(output_fd, exentries, exception_bytes)) ||
 	    close(output_fd))
 		return fail("artifact-write", NULL);
 	printf("EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=%u xlated=%u jited=%u "
-	       "ksyms=%u relocs=%u terminal_kop_pairs=%u compiler_calls=1 "
+	       "ksyms=%u relocs=%u exentries=%u terminal_kop_pairs=%u compiler_calls=1 "
 	       "donor_assisted=1 zero_donor=0 "
 	       "business_data_path_donor_entries=0\n",
 	       info.id, info.xlated_prog_len, info.jited_prog_len,
 	       info.nr_jited_ksyms, info.nr_jited_relocs,
-	       request->terminal_kop_pair_count);
+	       info.nr_jited_exentries, request->terminal_kop_pair_count);
 	return 0;
 }

@@ -39,6 +39,7 @@ PAGE_BYTES = 4096
 MAX_SPAN_BYTES = 64 << 20
 INSTRUCTION = struct.Struct("<BBhi")
 BPF_CALL = 0x85
+BPF_TAIL_CALL = 0x8c
 BPF_LD_IMM64 = 0x18
 BPF_PSEUDO_CALL = 1
 BPF_PSEUDO_KFUNC_CALL = 2
@@ -201,6 +202,16 @@ def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
             entry["bound_to"] = bound
             applied.append(entry)
             continue
+        if reloc.kind == upstream_jit_artifact_kinds()["arena_user_base"]:
+            # cast_user ORs only the high half; the low half comes from the
+            # 32-bit arena offset the program already holds.
+            if reloc.width != 4:
+                fail("arena user base operand is not the emitted 32-bit half")
+            struct.pack_into("<I", buffer, site, (bound >> 32) & 0xffffffff)
+            entry["bound_to"] = bound
+            entry["written"] = (bound >> 32) & 0xffffffff
+            applied.append(entry)
+            continue
         if reloc.width == 8:
             struct.pack_into("<Q", buffer, site, bound)
         elif reloc.width == 4:
@@ -224,23 +235,81 @@ def upstream_jit_artifact_kinds() -> Mapping[str, int]:
             "internal_call": upstream_jit_artifact.RELOC_INTERNAL_CALL,
             "pseudo_imm64": upstream_jit_artifact.RELOC_PSEUDO_IMM64,
             "arena_base": upstream_jit_artifact.RELOC_ARENA_BASE,
-            "koperation_call": upstream_jit_artifact.RELOC_KOP_CALL}
+            "koperation_call": upstream_jit_artifact.RELOC_KOP_CALL,
+            "arena_user_base": upstream_jit_artifact.RELOC_ARENA_USER_BASE,
+            "percpu_offset": upstream_jit_artifact.RELOC_PERCPU_OFFSET}
+
+
+def unsupported_classes(translated: bytes) -> list[str]:
+    """Instruction classes whose lowering embeds operands nothing records.
+
+    A tail call's target array and counter are addresses the emitting kernel
+    baked in, and no table names them, so a program containing one cannot be
+    placed however many relocations resolve.
+    """
+    found = []
+    index = 0
+    count = len(translated) // 8
+    while index < count:
+        opcode, registers, _, _ = INSTRUCTION.unpack_from(translated, index * 8)
+        if opcode == BPF_TAIL_CALL:
+            found.append("tail call")
+            break
+        if opcode == BPF_LD_IMM64:
+            index += 1
+        index += 1
+    return found
+
+
+def exception_table(frozen: Any, *, compiler_origin: int, image_base: int) \
+        -> list[dict[str, Any]]:
+    """Carry each fault fixup to the address the placed code will fault at."""
+    entries = []
+    for exception in getattr(frozen, "exceptions", ()):
+        owner = frozen.functions[exception.function_index]
+        offset = owner.address - compiler_origin + exception.insn_offset
+        entries.append({
+            "segment_offset": offset,
+            "faulting_address": image_base + offset,
+            "fixup": exception.fixup,
+            "data": exception.data,
+            "function_index": exception.function_index,
+        })
+    return entries
 
 
 def placement(frozen: Any, *, image_base: int | None = None,
-              bindings: Mapping[int, int] | None = None) -> dict[str, Any]:
+              bindings: Mapping[int, int] | None = None,
+              fault_table_sink: bool = False) -> dict[str, Any]:
     """The whole consumer: bytes to place, plus what blocks entering them."""
     segment = build(frozen.functions, frozen.functions[0].address,
                     image_base=image_base)
     dependencies = external_dependencies(frozen.translated_bpf)
     body = bytearray(segment["bytes"])
     relocated = None
-    if getattr(frozen, "relocations", ()):
+    # From version 3 on the export always carries a table, and an empty one is
+    # a real answer: this program resolved nothing from its kernel.
+    if getattr(frozen, "version", 2) >= 3 or getattr(frozen, "relocations", ()):
         if image_base is None:
             fail("relocating a placement needs the address it is placed at")
         relocated = apply_relocations(
             body, frozen, compiler_origin=segment["compiler_origin"],
             image_base=image_base, bindings=bindings)
+    exceptions = exception_table(
+        frozen, compiler_origin=segment["compiler_origin"],
+        image_base=image_base) if image_base is not None else []
+    unsupported = unsupported_classes(frozen.translated_bpf)
+    blocked: list[str] = list(unsupported)
+    if getattr(frozen, "version", 2) < 4:
+        blocked.append("the export predates the fault fixup table")
+    if relocated is None:
+        blocked.append("the export carries no relocation table")
+    elif not relocated["resolved"]:
+        blocked.append("%d recorded operands are unbound"
+                       % len(relocated["unresolved"]))
+    if exceptions and not fault_table_sink:
+        blocked.append("%d fault fixups have nowhere to be installed"
+                       % len(exceptions))
     record = {key: value for key, value in segment.items() if key != "bytes"}
     record.update({
         "artifact_sha256": frozen.sha256,
@@ -248,11 +317,16 @@ def placement(frozen: Any, *, image_base: int | None = None,
         "program_id": frozen.program_id,
         "translated_bytes": len(frozen.translated_bpf),
         "dependencies": dependencies,
-        # A v2 export cannot say where its absolute operands are, so its
-        # placement is never enterable; a v3 export is enterable exactly when
-        # every recorded operand was rebound.
         "relocation_table": relocated,
-        "entry_capable": bool(relocated and relocated["resolved"]),
+        "exception_table": exceptions,
+        "unsupported_classes": unsupported,
+        # Every dependency class the program actually uses has to be accounted
+        # for. Resolving the recorded operands is necessary and not sufficient:
+        # an export that cannot state its fault fixups, a program whose fixups
+        # have nowhere to be installed, and a class nothing records all keep the
+        # placement out of reach.
+        "entry_blocked_by": blocked,
+        "entry_capable": not blocked,
     })
     record["sha256"] = hashlib.sha256(bytes(body)).hexdigest()
     return {"bytes": bytes(body), "record": record}

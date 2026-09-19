@@ -548,14 +548,24 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
     page_offset = origin % PAGE_BYTES
     predicted = align_up(len(buffer), PAGE_BYTES)
     base = virtual_base + predicted + page_offset
+    # The image's own arena user base is not a supplied constant: it is the
+    # same value the compiler's arena map is mmap'd at, so every arena_user_base
+    # operand the JIT materialised can be bound from the image itself.
     bindings = {}
+    for reloc in getattr(frozen, "relocations", ()):
+        if reloc.kind == upstream_jit_segment.upstream_jit_artifact_kinds()[
+                "arena_user_base"]:
+            bindings[reloc.value] = RUNTIME_LAYOUT_ARENA_USER_BASE
     if getattr(args, "upstream_jit_bindings", None):
         for value, address in json.loads(pathlib.Path(
                 args.upstream_jit_bindings).read_bytes()).items():
             bindings[int(value, 0) if isinstance(value, str) else value] = \
                 int(address, 0) if isinstance(address, str) else address
-    placed = upstream_jit_segment.placement(frozen, image_base=base,
-                                            bindings=bindings)
+    # The image has no fault-fixup installer yet, so a program whose accesses
+    # can fault stays unenterable and says so rather than being waved through.
+    placed = upstream_jit_segment.placement(
+        frozen, image_base=base, bindings=bindings,
+        fault_table_sink=bool(getattr(args, "upstream_jit_fault_sink", False)))
     record = placed["record"]
     payload = bytes([upstream_jit_segment.TRAP]) * page_offset + placed["bytes"]
     offset = append_segment(buffer, segments, "successor-upstream-jit-native",
@@ -1227,9 +1237,9 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
     if {value["path"] for value in directories} != inferred_directories:
         fail("immutable ramfs directory closure differs")
     counts = manifest.get("counts")
-    shared_bytes = sum(len(data) for _, data in regular)
+    data_bytes = sum(size for _, size in extents)
     if counts != {
-            "data_bytes": shared_bytes,
+            "data_bytes": data_bytes,
             "directories": len(directories), "donor_resources": 0,
             "entries": len(table), "files": len(regular),
             "native_fallback": 0, "unknown": 0}:
@@ -1244,12 +1254,16 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
             fail("immutable ramfs manifest file lineage differs")
         source = target_immutable_ramfs.canonical_source_path(
             matches[0].get("source"))
-        expected_files.append({
+        expected = {
             "content_identity": value["content_identity"],
             "mode": value["mode"], "path": value["path"],
             "path_identity": value["path_identity"],
             "source": source.as_posix(),
-        })
+        }
+        if "link" in matches[0]:
+            expected["link"] = target_immutable_ramfs.canonical_ramfs_path(
+                matches[0]["link"])
+        expected_files.append(expected)
     if manifest_files != expected_files:
         fail("immutable ramfs manifest file lineage differs")
 
@@ -1260,11 +1274,16 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
         parent = value["path"].rsplit("/", 1)[0] or "/"
         child_directories[parent] += 1
     data_by_path = {value["path"]: data for value, data in regular}
-    owner_inode = {value["id"]: inode for inode, value in enumerate(table, 1)}
-    extent_owner = {}
+    # Group table entries by amortized extent; table order is sorted by path,
+    # so the first member of each group is the entry that carries the bytes.
+    group_first: dict[tuple[int, int], int] = {}
+    group_size: collections.Counter[tuple[int, int]] = collections.Counter()
     for inode, value in enumerate(table, 1):
-        extent_owner.setdefault(
-            (value.get("image_offset"), value.get("size")), (inode, value))
+        if value["kind"] != "regular":
+            continue
+        key = (value["image_offset"], value["size"])
+        group_first.setdefault(key, inode)
+        group_size[key] += 1
     archive = bytearray()
     for inode, value in enumerate(table, 1):
         path = value["path"]
@@ -1273,24 +1292,17 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
             mode = 0o040000 | value["mode"]
             data = b""
             links = 2 + child_directories[path]
+            entry_inode = inode
         else:
             mode = 0o100000 | value["mode"]
-            owner, owner_value = extent_owner[
-                (value.get("image_offset"), value.get("size"))]
-            if owner == inode:
-                # One newc extent carries the amortized bytes; every other
-                # path in the group is an nlink>=2 zero-length entry that the
-                # compiled initramfs maybe_link() resolves to a real hardlink.
-                links = sum(1 for item in regular
-                            if (item[0].get("image_offset"),
-                                item[0].get("size")) ==
-                            (value.get("image_offset"), value.get("size")))
-                data = data_by_path[path]
-            else:
-                links = 0
-                data = b""
-            inode = owner
-        archive.extend(newc_entry(name, mode, data, inode, links))
+            key = (value["image_offset"], value["size"])
+            # Every member of a link group names the same inode and an
+            # nlink>=2 count so the compiled initramfs maybe_link() resolves
+            # it to a real hardlink; only the first member carries the bytes.
+            entry_inode = group_first[key]
+            links = group_size[key]
+            data = data_by_path[path] if entry_inode == inode else b""
+        archive.extend(newc_entry(name, mode, data, entry_inode, links))
     archive.extend(newc_entry("TRAILER!!!", 0, b"", 0, 1))
     archive_raw = bytes(archive)
     busybox = data_by_path.get("/bin/busybox")
@@ -1326,12 +1338,33 @@ def successor_workload_fixture(path: pathlib.Path, workload_id: str) \
     if (not isinstance(requirements, dict) or set(requirements) != {
             "busybox_applets", "busybox_shell_applet_resolution",
             "ramfs_paths"} or
-            requirements.get("busybox_shell_applet_resolution") != "standalone" or
+            requirements.get("busybox_shell_applet_resolution") !=
+            "PATH-applet-link" or
             not all(isinstance(item, list) and item and
                     all(isinstance(entry, str) and entry for entry in item)
                     for item in (requirements.get("busybox_applets"),
                                  requirements.get("ramfs_paths")))):
         fail("successor workload fixture requirements differ")
+    # A BusyBox shell resolves an applet by executing PATH/<applet>.  Every
+    # applet a declared workload actually invokes through the shell must
+    # therefore exist as its own ramfs path; /bin/busybox itself always must.
+    ramfs_paths = set(requirements["ramfs_paths"])
+    applets = set(requirements["busybox_applets"])
+    invoked: set[str] = set()
+    for item in value.get("workloads", []):
+        execution = item.get("exec") if isinstance(item, dict) else None
+        argv = execution.get("argv") if isinstance(execution, dict) else None
+        if not isinstance(argv, list):
+            continue
+        for token in argv[1:]:
+            if not isinstance(token, str):
+                continue
+            invoked.update(word for word in re.split(r"[^\w.-]+", token)
+                           if word in applets)
+    required = {"/bin/" + name for name in invoked if name != "init"}
+    required.add("/bin/busybox")
+    if not required.issubset(ramfs_paths):
+        fail("successor workload applet paths are absent from the ramfs")
     selected = [item for item in value.get("workloads", [])
                 if isinstance(item, dict) and item.get("id") == workload_id]
     if len(selected) != 1:
@@ -4198,7 +4231,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "oracle": {"stdout": "EBPFOS\n", "exit_status": 0,
                        "stderr": ""},
             "requirements": {"busybox_applets": ["echo"],
-                             "busybox_shell_applet_resolution": "standalone",
+                             "busybox_shell_applet_resolution":
+                                 "PATH-applet-link",
                              "ramfs_paths": ["/bin/busybox"]},
             "runtime_proof": False,
             "fixture_sha256": source_component.stable_id(
@@ -6637,10 +6671,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                                upstream_jit_native["image_base"],
                                upstream_jit_native["entry_capable"],
                                "" if upstream_jit_native["entry_capable"] else
-                               " because " + ", ".join(
-                                   upstream_jit_native["dependencies"][
-                                       "entry_blocked_by"]) +
-                               " are still compiler-guest references")),
+                               " because " + "; ".join(
+                                   upstream_jit_native["entry_blocked_by"]))),
                 "publication": "CPU roots and page tables are not yet switched",
                 "allocator": "compiled SLUB cache/sheaf/vmemmap and Linux buddy/zone/zonelist/PCP state own disjoint successor page intervals",
                 "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; the typed application migration arena is empty until donor state capture",
@@ -6672,6 +6704,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--upstream-jit-artifact")
     parser.add_argument("--upstream-jit-request")
     parser.add_argument("--upstream-jit-bindings")
+    parser.add_argument("--upstream-jit-fault-sink", action="store_true",
+                        help="the image installs the export's fault fixups")
     parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
     parser.add_argument("--virtual-base", default="0xffffffff90000000")
     parser.add_argument("--physical-base", default="0x02000000")
