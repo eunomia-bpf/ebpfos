@@ -55,6 +55,14 @@ declare i64 @provided(i64)
 """
     edge = module.tail_import(valid, caller, provider)
     assert edge["provider"] == "provided"
+    non_tail = valid.replace("ret i64 %2", "%3 = add i64 %2, 1\n  ret i64 %3")
+    continuation = module.scalar_import(non_tail, caller, provider)
+    assert continuation["tail"] is False
+    assert continuation["lowering"] == "linked-llvm-typed-portal-continuation-v1"
+    threaded = module.thread_portal_error_ir(non_tail, caller, provider)
+    assert "define i64 @caller(i64 %0, ptr %ebpfos.portal.error)" in threaded
+    assert "call i64 @provided(i64 %0, ptr %ebpfos.portal.error)" in threaded
+    assert "%3 = add i64 %2, 1" in threaded
     outer = {"name": "outer", "return_type": "i64",
              "argument_types": ["i64"], "argument_values": ["%0"]}
     outer_ir = valid.replace("@caller", "@outer", 1).replace(
@@ -65,8 +73,6 @@ declare i64 @provided(i64)
     assert chain["collapsed_frames"] == 2
     assert chain["live_value_continuations"] == 0
     mutants = {
-        valid.replace("ret i64 %2", "%3 = add i64 %2, 1\n  ret i64 %3"):
-            "return contract mismatch",
         valid.replace("@provided(i64 %0)", "@provided(i64 7)", 1):
             "direct scalar SSA value",
         valid.replace("tail call i64 @provided", "tail call i32 @provided"):
@@ -81,6 +87,43 @@ declare i64 @provided(i64)
             assert expected in str(exc), str(exc)
         else:
             raise AssertionError(f"tail-import mutant passed: {expected}")
+
+
+def compiled_continuation_test(module, clang: str, llvm_link: str) -> None:
+    provider = {"name": "provided", "return_type": "i64",
+                "argument_types": ["i64"]}
+    caller = {"name": "caller", "return_type": "i64",
+              "argument_types": ["i64"], "argument_values": ["%0"]}
+    source_ir = """target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+target triple = "bpf"
+define i64 @caller(i64 %0) #0 {
+  %2 = call i64 @provided(i64 %0)
+  %3 = add i64 %2, 7
+  ret i64 %3
+}
+declare i64 @provided(i64)
+attributes #0 = { alwaysinline nounwind }
+"""
+    with tempfile.TemporaryDirectory(prefix="ebpfos-nontail-compile-") as directory:
+        stage = pathlib.Path(directory)
+        threaded = stage / "caller-continuation.ll"
+        threaded.write_text(module.thread_portal_error_ir(source_ir, caller, provider))
+        wrapper = stage / "caller.c"
+        wrapper.write_text(module.continuation_caller_source(
+            caller, provider, 101, 202, 0x303, 0x404))
+        run([clang, "-target", "bpf", "-O2", "-g", "-S", "-emit-llvm",
+             str(wrapper), "-o", str(stage / "caller-wrapper.ll")])
+        run([llvm_link, "-S", str(threaded), str(stage / "caller-wrapper.ll"),
+             "-o", str(stage / "caller-linked.ll")])
+        linked = (stage / "caller-linked.ll").read_text()
+        final_ir = stage / "caller.ll"
+        final_ir.write_text(module.source_component.inline_export_ir(
+            module.normalize_portable_ir(linked, "caller.ll"), [caller, provider]))
+        run([clang, "-target", "bpf", "-O2", "-g", "-c", str(final_ir),
+             "-o", str(stage / "caller.bpf.o")])
+        record = module.program_record(stage / "caller.bpf.o", module.CALLER_SECTION,
+                                       {module.IMPORT_MAP, module.PORTAL_KFUNC})
+        assert record["instructions"] > 0
 
 
 def main() -> int:
@@ -103,6 +146,7 @@ def main() -> int:
     package = pathlib.Path(args.package).resolve()
     module = load_module(tool)
     llvm_edge_tests(module)
+    compiled_continuation_test(module, args.clang, args.llvm_link)
 
     manifest = json.loads((package / "source-graph.manifest.json").read_text())
     assert manifest["continuation_lowering"]["lowering"] == \
@@ -161,7 +205,7 @@ def main() -> int:
         run([*verify, "--spec", args.spec, "--output", str(changed)],
             "source graph recorded artifact mismatch: caller.contract.json")
 
-    print("SOURCE_COMPONENT_GRAPH_MUTANTS_PASS tail_nontrivial=REJECTED "
+    print("SOURCE_COMPONENT_GRAPH_MUTANTS_PASS non_tail_continuation=PRESERVED "
           "literal_operand=REJECTED signature_mismatch=REJECTED duplicate_import=REJECTED "
           "provider_mismatch=REJECTED stale_binding=REJECTED unresolved_native_address=ABSENT "
           "koperation=0")

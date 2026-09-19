@@ -6,8 +6,9 @@ external edge in extracted LLVM, resolves it against the provider export, and
 lowers the edge to the generic executor-root portal.  No native address or
 unresolved provider relocation is retained in the caller ELF.
 
-This first lowering accepts one exact tail-position scalar import.  Unsupported
-control/data flow fails closed; it is not rewritten into a KOperation.
+The lowering accepts one exact scalar import.  Tail wrappers may be collapsed;
+otherwise the extracted caller is linked with an inlined typed-portal shim so
+LLVM, the upstream verifier, and the JIT retain and execute its continuation.
 """
 
 from __future__ import annotations
@@ -237,6 +238,83 @@ def tail_import(ir: str, caller: Mapping[str, Any], provider: Mapping[str, Any])
             "lowering": "generated-synchronous-executor-root-tail-import-v1"}
 
 
+def scalar_import(ir: str, caller: Mapping[str, Any],
+                  provider: Mapping[str, Any]) -> dict[str, Any]:
+    """Authenticate one argument-preserving scalar edge without erasing its CFG."""
+    functions, globals_, calls, assembly = source_component.llvm_entities(ir)
+    if globals_ or assembly or len(functions) != 1:
+        fail("caller closure is not a stateless single-function component")
+    external = [item for item in calls if item["callee"] != "llvm.dbg.value"]
+    if len(external) != 1:
+        fail("caller must contain one automatically discovered external import")
+    matches = [match for line in ir.splitlines()
+               if (match := LLVM_SCALAR_CALL_RE.match(line))]
+    if len(matches) != 1:
+        fail("caller import is not one direct scalar call")
+    call = matches[0]
+    if (call.group("callee") != provider["name"] or
+            call.group("ret") != provider["return_type"] or
+            caller["return_type"] != provider["return_type"]):
+        fail("caller/provider return contract mismatch")
+    parsed = []
+    for item in source_component.split_arguments(call.group("args")):
+        match = LLVM_VALUE_RE.search(item)
+        if match is None:
+            fail("caller import argument is not a direct scalar SSA value")
+        parsed.append((match.group("type"), match.group("value")))
+    expected = list(zip(provider["argument_types"], caller["argument_values"]))
+    if parsed != expected or caller["argument_types"] != provider["argument_types"]:
+        fail("caller import is not an exact argument-preserving edge")
+    tail = False
+    try:
+        tail_import(ir, caller, provider)
+        tail = True
+    except GraphError:
+        pass
+    return {"caller": caller["name"], "provider": provider["name"],
+            "signature": {"return": provider["return_type"],
+                          "arguments": provider["argument_types"]},
+            "caller_ir_sha256": functions[0]["ir_sha256"],
+            "call_ir_sha256": external[0]["ir_sha256"],
+            "tail": tail,
+            "lowering": ("generated-synchronous-executor-root-tail-import-v1" if tail else
+                         "linked-llvm-typed-portal-continuation-v1")}
+
+
+def thread_portal_error_ir(ir: str, caller: Mapping[str, Any],
+                           provider: Mapping[str, Any]) -> str:
+    """Add an internal error channel while retaining the caller's LLVM body."""
+    edge = scalar_import(ir, caller, provider)
+    if edge["tail"]:
+        fail("tail imports do not require continuation error threading")
+    output = []
+    changed_definition = changed_call = changed_declaration = 0
+    for line in ir.splitlines(keepends=True):
+        definition = source_component.LLVM_DEFINE_RE.match(line.rstrip("\n"))
+        if definition and definition.group("name") == caller["name"]:
+            close = line.rfind(")")
+            if close < 0:
+                fail("caller LLVM definition is malformed")
+            separator = "" if not caller["argument_types"] else ", "
+            line = line[:close] + separator + "ptr %ebpfos.portal.error" + line[close:]
+            changed_definition += 1
+        call = LLVM_SCALAR_CALL_RE.match(line.rstrip("\n"))
+        if call and call.group("callee") == provider["name"]:
+            close = line.rfind(")")
+            line = line[:close] + ", ptr %ebpfos.portal.error" + line[close:]
+            changed_call += 1
+        declaration = LLVM_DECLARE_RE.match(line.rstrip("\n"))
+        if declaration and declaration.group("name") == provider["name"]:
+            close = line.rfind(")")
+            separator = "" if not provider["argument_types"] else ", "
+            line = line[:close] + separator + "ptr" + line[close:]
+            changed_declaration += 1
+        output.append(line)
+    if (changed_definition, changed_call, changed_declaration) != (1, 1, 1):
+        fail("caller continuation LLVM rewrite did not bind one exact edge")
+    return "".join(output)
+
+
 def collapse_tail_chain(
         wrappers: Sequence[tuple[str, Mapping[str, Any]]],
         provider: Mapping[str, Any]) -> dict[str, Any]:
@@ -378,6 +456,94 @@ int {CALLER_SYMBOL}(struct frame *frame)
  /* Observation trailer is outside output_size and is not application state. */
  __builtin_memcpy(frame->output + 8, &call.observed_epoch, 8U);
  __builtin_memcpy(frame->output + 16, &call.provider_prog_id, 4U);
+ return 0;
+}}
+char LICENSE[] SEC(\"license\") = \"GPL\";
+"""
+
+
+def continuation_caller_source(caller: Mapping[str, Any], provider: Mapping[str, Any],
+                               caller_method: int, provider_method: int,
+                               role_type: int, object_id: int | None) -> str:
+    """Define the imported symbol as a portal and enter the original caller."""
+    if object_id is None:
+        fail("linked continuation requires a manifest-bound object identity")
+    input_bytes = len(caller["argument_types"]) * 8
+    object_expression = (f"0x{object_id:016x}ULL" if object_id is not None
+                         else "frame->object_id")
+    object_guard = "" if object_id is not None else " || !frame->object_id"
+    types = [source_component.SCALAR_TYPES[item] for item in provider["argument_types"]]
+    parameters = [f"{value} arg{index}" for index, value in enumerate(types)]
+    parameters.append("int *portal_error")
+    declaration_types = ", ".join(
+        [source_component.SCALAR_TYPES[item] for item in caller["argument_types"]] + ["int *"])
+    staged = []
+    for index in range(len(types)):
+        staged.extend((f" u64 arg{index}_bits = (u64)arg{index};",
+                       f" __builtin_memcpy(call.context.input + {index * 8}, &arg{index}_bits, 8);"))
+    loads = []
+    for index, value in enumerate(types):
+        loads.extend((f" u64 arg{index}_bits;",
+                      f" __builtin_memcpy(&arg{index}_bits, frame->input + {index * 8}, 8);",
+                      f" {value} arg{index} = ({value})arg{index}_bits;"))
+    call_args = ", ".join([f"arg{index}" for index in range(len(types))] + ["&portal_error"])
+    provider_type = source_component.SCALAR_TYPES[provider["return_type"]]
+    caller_type = source_component.SCALAR_TYPES[caller["return_type"]]
+    return f"""/* Generated typed portal linked to the original LLVM continuation. */
+#define SEC(name) __attribute__((section(name), used))
+#define __uint(name, value) int (*name)[value]
+#define __type(name, value) typeof(value) *name
+#define __ksym __attribute__((section(\".ksyms\")))
+typedef unsigned char u8; typedef unsigned int u32; typedef unsigned long long u64;
+struct frame {{ u32 version, flags; u64 method_id, object_id, epoch; u32 input_size, output_capacity;
+ u8 input[128]; int status; u32 output_size; u8 output[128]; }};
+struct import_entry {{ u64 object_id, role_type, provider_type_id, runtime_schema;
+ u64 authority_ceiling, effect_ceiling, call_abi_id; u32 context_size, flags, method_id;
+ u32 discriminator_offset, discriminator_size, reserved; u64 discriminator_value,
+ discriminator_mask; u8 contract_digest[32], prototype_digest[32]; }};
+struct import_manifest {{ u32 version, import_count, flags, reserved; u64 authority_ceiling,
+ effect_ceiling; u8 provenance_digest[32]; struct import_entry imports[64]; }};
+struct portal {{ u32 version, flags; u64 object_id, role_type, expected_epoch, observed_epoch;
+ u32 provider_prog_id, provider_status, context_size, method_id; struct frame context; }};
+_Static_assert(sizeof(struct frame) == 304, \"component frame drift\");
+_Static_assert(sizeof(struct import_manifest) == 10304, \"import manifest drift\");
+struct {{ __uint(type, 2); __uint(max_entries, 1); __type(key, u32);
+ __type(value, struct import_manifest); }} {IMPORT_MAP} SEC(\".maps\");
+static void *(*const map_lookup)(const void *, const void *) = (void *)1;
+extern int {PORTAL_KFUNC}(void *call, u32 size) __ksym;
+extern __attribute__((always_inline)) {caller_type} {caller['name']}({declaration_types});
+__attribute__((always_inline)) {provider_type} {provider['name']}({', '.join(parameters)})
+{{
+ struct portal call = {{}}; const struct import_manifest *manifest; u32 key = 0; int error;
+ manifest = map_lookup(&{IMPORT_MAP}, &key);
+ if (!manifest || manifest->version != 1U) {{ *portal_error = -71; return 0; }}
+ call.version = 1U; call.object_id = {object_expression};
+ call.role_type = 0x{role_type:016x}ULL; call.context_size = sizeof(call.context);
+ call.method_id = {provider_method}U; call.context.version = 1U;
+ call.context.method_id = {provider_method}U; call.context.object_id = call.object_id;
+ call.context.input_size = {input_bytes}U; call.context.output_capacity = 8U;
+{chr(10).join(staged)}
+ error = {PORTAL_KFUNC}(&call, sizeof(call));
+ if (error) {{ *portal_error = error; return 0; }}
+ if (call.provider_status || call.context.status || call.context.output_size != 8U) {{
+  *portal_error = -71; return 0;
+ }}
+ u64 result_bits = 0;
+ __builtin_memcpy(&result_bits, call.context.output, 8U);
+ return ({provider_type})result_bits;
+}}
+SEC(\"{CALLER_SECTION}\")
+int {CALLER_SYMBOL}(struct frame *frame)
+{{
+ int portal_error = 0; {caller_type} result;
+ if (frame->version != 1U || frame->flags || frame->method_id != {caller_method}U{object_guard} ||
+     frame->input_size != {input_bytes}U || frame->output_capacity < 8U) return -22;
+{chr(10).join(loads)}
+ result = {caller['name']}({call_args});
+ if (portal_error) return portal_error;
+ frame->status = 0; frame->output_size = 8U;
+ u64 result_bits = (u64)result;
+ __builtin_memcpy(frame->output, &result_bits, 8U);
  return 0;
 }}
 char LICENSE[] SEC(\"license\") = \"GPL\";
@@ -573,9 +739,16 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             units.append((kind, definition, source, native, extracted, portable, signature))
         provider = units[0][6]
         caller = units[1][6]
-        continuation = collapse_tail_chain(
-            [(units[1][4].read_text(encoding="utf-8"), caller)], provider)
-        edge = continuation["edges"][0]
+        caller_extracted_text = units[1][4].read_text(encoding="utf-8")
+        edge = scalar_import(caller_extracted_text, caller, provider)
+        continuation = (collapse_tail_chain([(caller_extracted_text, caller)], provider)
+                        if edge["tail"] else {
+                            "entry": caller["name"], "terminal_provider": provider["name"],
+                            "edges": [edge], "collapsed_frames": 0,
+                            "signature": edge["signature"],
+                            "lowering": "linked-llvm-typed-portal-continuation-v1",
+                            "live_value_continuations": 1,
+                        })
         provider_iface = interface(spec["provider"]["component_id"], provider)
         caller_iface = interface(spec["caller"]["component_id"], caller)
         provider_method = provider_iface["methods"][0]["method_id"]
@@ -613,16 +786,43 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
         run([str(clang), "-target", "bpf", "-O2", "-g", "-c", provider_ir.name,
              "-o", provider_object.name], stage, "canonical provider BPF build")
 
-        generated_caller = stage / "caller.c"
-        generated_caller.write_text(
-            caller_source(caller, caller_method, provider_method, role_type, object_id),
-            encoding="ascii",
-        )
         caller_object = stage / "caller.bpf.o"
-        run([str(clang), "-target", "bpf", "-O2", "-g",
-             "-fdebug-compilation-dir=/ebpfos-source-stage",
-             "-c", generated_caller.name,
-             "-o", caller_object.name], stage, "generated portal caller BPF build")
+        caller_artifacts = ["caller.c"]
+        generated_caller = stage / "caller.c"
+        if edge["tail"]:
+            generated_caller.write_text(
+                caller_source(caller, caller_method, provider_method, role_type, object_id),
+                encoding="ascii",
+            )
+            run([str(clang), "-target", "bpf", "-O2", "-g",
+                 "-fdebug-compilation-dir=/ebpfos-source-stage", "-c",
+                 generated_caller.name, "-o", caller_object.name], stage,
+                "generated tail portal caller BPF build")
+        else:
+            threaded = stage / "caller-continuation.ll"
+            threaded.write_text(normalize_portable_ir(
+                thread_portal_error_ir(caller_extracted_text, caller, provider),
+                threaded.name), encoding="utf-8")
+            generated_caller.write_text(continuation_caller_source(
+                caller, provider, caller_method, provider_method, role_type, object_id),
+                encoding="ascii")
+            wrapper_ir = stage / "caller-wrapper.ll"
+            run([str(clang), "-target", "bpf", "-O2", "-g",
+                 "-fdebug-compilation-dir=/ebpfos-source-stage", "-S", "-emit-llvm",
+                 generated_caller.name, "-o", wrapper_ir.name], stage,
+                "continuation portal wrapper LLVM build")
+            linked_caller = stage / "caller-linked.ll"
+            run([str(llvm_link), "-S", threaded.name, wrapper_ir.name,
+                 "-o", linked_caller.name], stage, "continuation caller closure link")
+            caller_ir = stage / "caller.ll"
+            caller_ir.write_text(source_component.inline_export_ir(
+                normalize_portable_ir(linked_caller.read_text(encoding="utf-8"), caller_ir.name),
+                [caller, provider]), encoding="utf-8")
+            run([str(clang), "-target", "bpf", "-O2", "-g", "-c", caller_ir.name,
+                 "-o", caller_object.name], stage,
+                "linked LLVM continuation BPF build")
+            caller_artifacts.extend(["caller-continuation.ll", "caller-wrapper.ll",
+                                     "caller-linked.ll", "caller.ll"])
         provider_program = program_record(provider_object, PROVIDER_SECTION, set())
         caller_program = program_record(caller_object, CALLER_SECTION,
                                         {IMPORT_MAP, PORTAL_KFUNC})
@@ -728,7 +928,7 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             "provider.native.ll", "provider.extracted.ll", "provider.portable.ll",
             "caller.native.ll", "caller.extracted.ll", "caller.portable.ll",
             "provider-wrapper.c", "provider-wrapper.ll", "provider-linked.ll",
-            "provider.ll", "provider.bpf.o", "caller.c", "caller.bpf.o",
+            "provider.ll", "provider.bpf.o", *caller_artifacts, "caller.bpf.o",
             "provider.contract.json", "caller.contract.json", "classifications.ndjson",
             "source-graph.generated.h",
         )
