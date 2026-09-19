@@ -65,6 +65,20 @@ This fixture proves nothing about arena object lifetime, and does not claim to:
 its lifetime claim is the reference obligation the verifier tracks, witnessed by
 execution, not an inference from arena bounds.
 
+## Load-only is not acceptance, and the compiler gate kernel can only be load-only
+
+`results/call-semantics-oracle-loadonly-kvm-20260919` runs the same fixture on
+`.build/kernel-x86_64-selfhost-compiler-kvm`, the kernel the compiler gate boots.
+Every case verifies, nothing executes, and the probe exits non-zero with
+`CALL_ORACLE_LOAD_ONLY ... executed_claim_groups=0 load_only_claim_groups=4`:
+that kernel is built with `CONFIG_NET` off, so `BPF_PROG_TEST_RUN` is not
+available and no semantic claim can be established there at all.
+
+So a passing load on the compiler gate kernel is necessarily load-only evidence.
+Execution-backed call semantics have to come from a kernel that can run the
+program — this fixture on `kernel-x86_64-arena-storage`, or the successor image's
+own execution path.
+
 ## Applying it to generated component calls
 
 The four claims are expressed over a call site and arena words, not over any
