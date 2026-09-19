@@ -8376,10 +8376,16 @@ std::vector<ClosedWorldDispatch> lower_indirect_calls_to_closed_dispatch(
                 LLVMBuildRet(builder, direct);
             test = next;
         }
-        // Reached only when the callee is not any function of this type,
-        // which the call was already not allowed to do.
+        // Reached only when sealed storage contains no function of this type,
+        // which the original call was already not allowed to do.  Give the
+        // BPF backend a concrete terminal instruction: LLVM `unreachable` at
+        // the end of a section otherwise lowers to a conditional jump one
+        // instruction past the program, which the upstream verifier rejects.
         LLVMPositionBuilderAtEnd(builder, test);
-        LLVMBuildUnreachable(builder);
+        if (LLVMGetTypeKind(result) == llvm_void_type_kind)
+            LLVMBuildRetVoid(builder);
+        else
+            LLVMBuildRet(builder, LLVMConstNull(result));
 
         // Route every call of this signature through the dispatcher.
         unsigned rewritten = 0;
@@ -9733,6 +9739,12 @@ guard_arena_offset(context, builder, relation.null_compare,
     const ArenaMemberPointer &relation = arena_member_pointers[index];
     const std::string identity = arena_member_pointer_identity(relation);
     std::string source_relation_identity = object_propagation_identity;
+    if (!relation.failure_effect)
+      source_relation_identity =
+          "llvm-source-copied-aggregate:" +
+          relation.source_functions.front() + ":" +
+          name(relation.function) + ":" +
+          std::to_string(relation.source_parameter_index);
     if (relation.parent_load) {
       std::vector<const ArenaMemberPointer *> parents;
       for (const ArenaMemberPointer &candidate : arena_member_pointers)
@@ -9768,8 +9780,11 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"successor-owned-writable-arena\",\n"
             << "      \"object_type\": \""
             << escape(relation.object_type_name) << "\",\n"
-            << "      \"ownership_proof\": "
-               "\"source-mutable-object-call-chain-and-runtime-arena-bound\",\n"
+            << "      \"ownership_proof\": \""
+            << (relation.failure_effect
+                    ? "source-mutable-object-call-chain-and-runtime-arena-bound"
+                    : "source-copied-aggregate-and-runtime-arena-bound")
+            << "\",\n"
             << "      \"relation_kind\": "
                "\"source-arena-member-pointer\",\n"
             << "      \"relocation_symbol\": \""

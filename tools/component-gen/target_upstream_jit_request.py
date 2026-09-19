@@ -551,7 +551,19 @@ def arena_pointer_load_casts(
             for target in successors(index):
                 if not 0 <= target < total:
                     continue
-                edge = (state[0], ()) if target == call_edge else outgoing
+                if target == call_edge:
+                    edge = (
+                        state[0],
+                        tuple(sorted(((depth + 1, offset), value)
+                                     for (depth, offset), value
+                                     in dict(state[1]).items()
+                                     if depth + 1 < UPSTREAM_MAX_CALL_FRAMES)),
+                        tuple(sorted((register, (depth + 1, offset))
+                                     for register, (depth, offset)
+                                     in dict(state[2]).items()
+                                     if depth + 1 < UPSTREAM_MAX_CALL_FRAMES)))
+                else:
+                    edge = outgoing
                 if incoming[target] is None:
                     incoming[target] = edge
                     worklist.append(target)
@@ -7441,17 +7453,21 @@ def load_pointer_provenance(
                 not isinstance(record["object_type"], str) or
                 not record["object_type"].startswith("struct.") or
                 record["object_type"] == record["source_object_type"] or
-                record["ownership_proof"] !=
-                "source-mutable-object-call-chain-and-runtime-arena-bound" or
+                 record["ownership_proof"] not in {
+                     "source-mutable-object-call-chain-and-runtime-arena-bound",
+                     "source-copied-aggregate-and-runtime-arena-bound"} or
                 record["relation_kind"] !=
                 "source-arena-member-pointer" or
                 record["representation"] !=
                 "source-loaded-mutable-object" or
-                record["invalid_pointer_effect"] !=
-                "source-invariant-failure-effect" or
+                 record["invalid_pointer_effect"] not in {
+                     "source-invariant-failure-effect",
+                     "bounded-i32-efault-return"} or
                 not isinstance(record["failure_effect"], str) or
-                not record["failure_effect"].startswith(
-                    "__ebpfos_koperation_") or
+                 not (record["failure_effect"].startswith(
+                          "__ebpfos_koperation_") or
+                      record["failure_effect"] ==
+                          "bounded-i32-efault-return") or
                 not isinstance(record["runtime_arena_bytes"], int) or
                 record["runtime_arena_bytes"] <= 0 or
                 not isinstance(record["runtime_virtual_base"], int) or
@@ -7927,12 +7943,20 @@ def load_pointer_provenance(
     arena_member_lineage = {}
     for record in arena_member_pointers:
         if record["member_pointer_depth"] == 1:
-            if (record["source_relation_identity"] !=
-                    mutable_propagation["identity"] or
-                    record["source_object_type"] !=
-                    mutable_propagation["object_type"] or
-                    record["source_functions"][0] not in
-                    mutable_propagation["consumer_functions"]):
+            copied = record["ownership_proof"] == \
+                "source-copied-aggregate-and-runtime-arena-bound"
+            if ((copied and
+                 (not record["source_relation_identity"].startswith(
+                      "llvm-source-copied-aggregate:") or
+                  record["failure_effect"] !=
+                      "bounded-i32-efault-return")) or
+                (not copied and
+                 (record["source_relation_identity"] !=
+                      mutable_propagation["identity"] or
+                  record["source_object_type"] !=
+                      mutable_propagation["object_type"] or
+                  record["source_functions"][0] not in
+                      mutable_propagation["consumer_functions"]))):
                 fail("arena member-pointer root lineage is invalid")
         else:
             parent = arena_member_lineage.get(

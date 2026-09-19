@@ -846,9 +846,10 @@ define i32 @main() {
         for target in ('@alpha', '@beta', '@gamma'):
             self.assertIn('icmp eq ptr %0, ' + target, arms)
             self.assertIn('call i64 ' + target, arms)
-        # Falling off the end means the callee was not a function of this
-        # type at all, which the call was already not allowed to do.
-        self.assertIn('unreachable', arms)
+        # The exhausted path is impossible for sealed storage. It still gets
+        # a concrete return so the BPF backend does not encode an off-end jump.
+        self.assertIn('ret i64 0', arms)
+        self.assertNotIn('unreachable', arms)
 
     def test_a_signature_with_a_declaration_is_left_alone(self):
         counts, text = self.lower(r'''
