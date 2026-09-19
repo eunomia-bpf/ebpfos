@@ -1,0 +1,29 @@
+[12:14:59] Configuring KUnit Kernel ...
+[12:14:59] Building KUnit Kernel ...
+Populating config with:
+$ make ARCH=x86_64 O=../.build/kunit-component-call-x86c olddefconfig
+Building with:
+$ make all compile_commands.json scripts_gdb ARCH=x86_64 O=../.build/kunit-component-call-x86c --jobs=8
+[12:15:10] Starting KUnit Kernel (1/1)...
+Running tests with:
+$ qemu-system-x86_64 -nodefaults -m 1024 -kernel ../.build/kunit-component-call-x86c/arch/x86/boot/bzImage -append 'kunit.filter_glob=ebpfos-executor-root* kunit.enable=1 console=ttyS0 kunit_shutdown=reboot' -no-reboot -nographic -accel kvm -accel hvf -accel tcg -serial stdio -bios qboot.rom
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: ebpfos-executor-root
+    # module: executor_root
+    1..7
+    ok 1 ebpfos_executor_root_compare_test
+    ok 2 ebpfos_executor_root_retained_binding_test
+    ok 3 ebpfos_executor_root_request_test
+    ok 4 ebpfos_executor_root_call_size_test
+    ok 5 ebpfos_executor_method_test
+    ok 6 ebpfos_executor_provider_run_test
+    ok 7 ebpfos_executor_root_manifest_test
+# ebpfos-executor-root: pass:7 fail:0 skip:0 total:7
+# Totals: pass:7 fail:0 skip:0 total:7
+ok 1 ebpfos-executor-root
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+reboot: Restarting system
+reboot: machine restart
+[12:15:12] Elapsed time: 13.794s total, 0.002s configuring, 11.720s building, 2.071s running
