@@ -8398,6 +8398,89 @@ void inline_mixed_pointer_context_wrappers(LLVMContextRef context,
   }
 }
 
+int direct_parameter_index(LLVMValueRef function, LLVMValueRef value) {
+  static constexpr unsigned llvm_getelementptr_opcode = 29;
+  static constexpr unsigned llvm_bitcast_opcode = 41;
+  static constexpr unsigned llvm_addrspacecast_opcode = 60;
+  std::set<LLVMValueRef> seen;
+  while (value && seen.insert(value).second) {
+    for (unsigned index = 0; index < LLVMCountParams(function); ++index)
+      if (LLVMGetParam(function, index) == value)
+        return static_cast<int>(index);
+    if (!LLVMIsAInstruction(value))
+      return -1;
+    const unsigned opcode = LLVMGetInstructionOpcode(value);
+    if (opcode != llvm_getelementptr_opcode && opcode != llvm_bitcast_opcode &&
+        opcode != llvm_addrspacecast_opcode)
+      return -1;
+    value = LLVMGetOperand(value, 0);
+  }
+  return -1;
+}
+
+void inline_stack_output_calls(LLVMContextRef context, LLVMModuleRef module) {
+  std::map<LLVMValueRef, std::set<unsigned>> output_parameters;
+  for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+       function = LLVMGetNextFunction(function)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || !LLVMGetNumArgOperands(call))
+          continue;
+        LLVMValueRef intrinsic = LLVMGetCalledValue(call);
+        if (!intrinsic || !LLVMIsAFunction(intrinsic))
+          continue;
+        const std::string intrinsic_name = name(intrinsic);
+        if (intrinsic_name.rfind("llvm.memcpy.", 0) != 0 &&
+            intrinsic_name.rfind("llvm.memmove.", 0) != 0 &&
+            intrinsic_name.rfind("llvm.memset.", 0) != 0)
+          continue;
+        const int parameter = direct_parameter_index(
+            function, LLVMGetArgOperand(call, 0));
+        if (parameter >= 0)
+          output_parameters[function].insert(
+              static_cast<unsigned>(parameter));
+      }
+    }
+  }
+  static constexpr char alwaysinline_name[] = "alwaysinline";
+  const unsigned alwaysinline_kind = LLVMGetEnumAttributeKindForName(
+      alwaysinline_name, sizeof(alwaysinline_name) - 1);
+  if (!alwaysinline_kind)
+    fail("LLVM alwaysinline attribute is unavailable");
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call))
+          continue;
+        LLVMValueRef callee = LLVMGetCalledValue(call);
+        const auto outputs = output_parameters.find(callee);
+        if (outputs == output_parameters.end())
+          continue;
+        bool stack_output = false;
+        for (unsigned index : outputs->second) {
+          if (index >= LLVMGetNumArgOperands(call))
+            continue;
+          std::vector<LLVMValueRef> seen;
+          std::string argument_class;
+          const std::string identity = call_argument_object_identity(
+              caller, LLVMGetArgOperand(call, index), 0, seen,
+              argument_class);
+          stack_output |= identity.rfind("stack:", 0) == 0;
+        }
+        if (stack_output)
+          LLVMAddCallSiteAttribute(
+              call, ~0U,
+              LLVMCreateEnumAttribute(context, alwaysinline_kind, 0));
+      }
+    }
+  }
+}
+
 #include "percpu_pointer_lowering.inc"
 #include "atomic_pointer_lowering.inc"
 #include "allocator_forwarding.inc"
@@ -8813,6 +8896,7 @@ guard_arena_offset(context, builder, relation.null_compare,
   }
 
   inline_source_allocator_forwarders(context, module);
+  inline_stack_output_calls(context, module);
   inline_mixed_pointer_context_wrappers(context, module);
 
   // Resolve indirect calls before the module is written, so the transformed
