@@ -2152,6 +2152,33 @@ canonical loop *plus* a termination guarantee. The record should instead carry t
 trip-count evidence from the criterion above, because that is what justifies
 leaving the guard in the compiled program rather than undoing it.
 
+**Reachability checked: the loop's component *is* alias-matched, so the missing
+piece is only the relation, not the plumbing.** This matters because the two
+obstacles are often conflated. In the current request:
+
+```
+wake_up_var component id is in component_identities          yes
+its llvm_function_aliases contains "wake_up_var"             yes
+its component_layout entry                                    64827, 44 canonical / 46 packed
+its traversal relation in the sidecar                        NO (volatility conjunct)
+```
+
+So `owners_by_alias` *does* resolve this component
+(`target_upstream_jit_request.py:2121-2134`), and if the sidecar carried a
+relation for it the projection would reach the body. I briefly measured the
+opposite and it was my lookup error: providers key on `symbol` while the
+projection matches on `aliases`, and the aliases are built from symbols sharing
+an `(arena_offset, bytes)` pair (`canonical_functions`, `:160-177`).
+
+Two consequences:
+
+* the `may_goto` route is not blocked by reachability — its driver can be the
+  same `aliases` match the other projections use, with `mustprogress` as the
+  claim, so it does not need the recognizer to change at all;
+* and if the volatility conjunct were ever relaxed, `wake_up_var` would be
+  projected immediately — which is exactly why that relaxation is a decision
+  about semantics (the 201-vs-0 asymmetry above) and not a plumbing fix.
+
 **The lane's cast fix is exactly the diagnosis and it works; but the same kernel
 commit relaxes an authority check without the compensating guard its sibling
 relies on.** `8693d5161` adds the arena cast the previous notes identified as the
