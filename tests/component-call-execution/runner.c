@@ -95,15 +95,17 @@ int main(int argc, char **argv)
 	const char *provider_object = noop ? "provider-noop.bpf.o" : "provider.bpf.o";
 	const char *provider_name = noop ? "provider-noop" : "provider";
 	const char *publisher_name = noop ? "publisher-noop" : "publisher";
-	int control=-1, provider=-1,publisher=-1,caller=-1,invalid=-1,pubmap=-1,callmap=-1,badmap=-1;
+	int control=-1, provider=-1,publisher=-1,caller=-1,invalid=-1,state_map=-1,pubmap=-1,callmap=-1,badmap=-1;
 	int provider_adm=-1,publisher_adm=-1,caller_adm=-1,invalid_adm=-1; uint32_t provider_id=0,id;
 	struct publish_request publish={.version=1,.object_id=OBJECT,.target_epoch=1,.role_count=1};
 	struct frame frame={.version=1,.method_id=9,.object_id=OBJECT,.input_size=8,.output_capacity=8};
 	struct ebpfos_ioc_admission_runtime_info runtime={.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION};
 	uint64_t input=35,input2=0,output=0,epoch=0; uint32_t observed=0,entries_before=0; int result=1;
 	control=open("/dev/ebpfos",O_RDWR|O_CLOEXEC); if(control<0||activate(control)) goto out;
-	provider=load_program(provider_object,"syscall/ebpfos_component_call",NULL,-1,NULL,0,EBPFOS_BPF_F_COMPONENT);
-	if(provider<0||seal(control,provider_name,provider,-1,&provider_id,&provider_adm)) goto out;
+	if(!noop) { state_map=load_map("provider",8); if(state_map<0) goto out; }
+	provider=load_program(provider_object,"syscall/ebpfos_component_call",
+		noop?NULL:"component_state",state_map,NULL,0,EBPFOS_BPF_F_COMPONENT);
+	if(provider<0||seal(control,provider_name,provider,state_map,&provider_id,&provider_adm)) goto out;
 	pubmap=load_map(publisher_name,6200); if(pubmap<0) goto out;
 	publisher=load_program("publisher.bpf.o","syscall/ebpfos_executor_root_publish","ebpfos_executor_root_manifest",pubmap,
 		"bpf_ebpfos_executor_root_publish",PUBLISH_BTF_ID,EBPFOS_BPF_F_META);
@@ -152,8 +154,13 @@ int main(int argc, char **argv)
 	frame.output_size=0;
 	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
 	memcpy(&output,frame.output,8);
-	if(output!=107||frame.output_size!=8) {
-		fprintf(stderr,"second call output=%llu want 107\n",(unsigned long long)output); goto out;
+	if(output!=108||frame.output_size!=8) {
+		fprintf(stderr,"second call output=%llu want 108\n",(unsigned long long)output); goto out;
+	}
+	{ uint32_t key=0; uint64_t state=0;
+	  if(ebpfos_map_lookup(state_map,&key,&state)||state!=9) {
+		fprintf(stderr,"provider state=%llu want 9\n",(unsigned long long)state); goto out;
+	  }
 	}
 	memset(&runtime,0,sizeof(runtime)); runtime.admission_fd=provider_adm;
 	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
@@ -176,7 +183,13 @@ int main(int argc, char **argv)
 	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
 	   runtime.active_invocations||runtime.invocation_entries!=entries_before) goto out;
-	printf("COMPONENT_CALL_EXECUTION_PASS input=35 output=42 input=100 output=107 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n",provider_id);
+	{ uint32_t key=0; uint64_t state=0;
+	  if(ebpfos_map_lookup(state_map,&key,&state)||state!=10) {
+		fprintf(stderr,"invalid target changed provider state=%llu want 10\n",
+			(unsigned long long)state); goto out;
+	  }
+	}
+	printf("COMPONENT_CALL_EXECUTION_PASS input=35 output=42 input=100 output=108 state=10 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n",provider_id);
 	result=0;
 out:
 	if(result) fprintf(stderr,"COMPONENT_CALL_EXECUTION_FAIL errno=%d %s\n",errno,strerror(errno));
@@ -191,6 +204,7 @@ out:
 	if(badmap>=0) close(badmap);
 	if(callmap>=0) close(callmap);
 	if(pubmap>=0) close(pubmap);
+	if(state_map>=0) close(state_map);
 	if(control>=0) close(control);
 	return result;
 }

@@ -81,7 +81,8 @@ def main():
     ap.add_argument("--publish-btf-id",type=int,required=True); a=ap.parse_args(); a.output.mkdir()
     pol=policy(); pd=hashlib.sha256(b"eBPFOS-policy-v1\0"+pol).digest(); (a.output/"policy.bin").write_bytes(pol)
     cms(b"eBPFOS-policy-v1\0"+pol,a.cert,a.key,a.output/"policy.p7s")
-    prov_img,prov_n=load_image(a.objects/"provider.bpf.o","syscall/ebpfos_component_call",{})
+    prov_img,prov_n=load_image(a.objects/"provider.bpf.o","syscall/ebpfos_component_call",
+        {"component_state":("map",0)})
     noop_img,noop_n=load_image(a.objects/"provider-noop.bpf.o","syscall/ebpfos_component_call",{})
     call_img,call_n=load_image(a.objects/"caller.bpf.o","syscall/ebpfos_component_import_call",
         {"ebpfos_executor_import_manifest":("map",0),"bpf_ebpfos_executor_root_call":("kfunc",a.call_btf_id)})
@@ -91,8 +92,10 @@ def main():
         {"ebpfos_executor_root_manifest":("map",0),
          "bpf_ebpfos_executor_root_publish":("kfunc",a.publish_btf_id)})
     contract=h("component-call-contract"); proto=h("component-call-prototype")
+    state=struct.pack("<Q",7)
     provider=descriptor("provider",pd,prov_img,prov_n,domain=3,use=12,provider_type=PROVIDER_TYPE,
-        abi=CALL_ABI,context=304,schema=SCHEMA,initial=EMPTY,contract=contract,interface=proto,
+        abi=CALL_ABI,context=304,schema=SCHEMA,initial=hashlib.sha256(state).digest(),value_size=8,
+        contract=contract,interface=proto,
         elf_digest=hashlib.sha256((a.objects/"provider.bpf.o").read_bytes()).digest())
     provider_content=hashlib.sha256(b"eBPFOS-content-v1\0"+provider).digest()
     # A provider that is admitted, sealed, published and entered, and produces
@@ -141,6 +144,7 @@ def main():
     (a.output/"caller-invalid.manifest.bin").write_bytes(bad_imp)
     (a.output/"publisher.manifest.bin").write_bytes(root)
     (a.output/"publisher-noop.manifest.bin").write_bytes(noop_root)
+    (a.output/"provider.manifest.bin").write_bytes(state)
     print("COMPONENT_CALL_PACKAGE_PASS provider_insns=%d caller_insns=%d publisher_insns=%d "
           "noop_provider_insns=%d"%(prov_n,call_n,pub_n,noop_n))
 if __name__ == "__main__": main()

@@ -1,0 +1,4 @@
+kernel_commit=7d45bab66
+bzimage_sha256=969a5365b94f1ec13d2fae93513a01e3445a68b289ff9b3e88e7120e1dc15929
+cpus=4
+kvm=enabled
