@@ -80,6 +80,7 @@ EXIT = 0x95           # class 5 (JMP)
 JLT = 0xa5            # class 5, unsigned <
 JEQ = 0x15            # class 5, ==
 JA = 0x05             # class 5, unconditional
+CALL = 0x85          # class 0 (JMP), helper call (args in r1..r5)
 
 MASK64 = 0xFFFFFFFFFFFFFFFF
 
@@ -483,6 +484,40 @@ class ProjectedConstantWalkRefusalTest(unittest.TestCase):
             self.assertFalse(self._walk(original, 2, place=16),
                              f"the bounded index for mask={mask:#x} "
                              "reaching a load base must be refused")
+
+    def test_bounded_gep_index_reaching_a_call_argument_is_refused(self) -> None:
+        """The kfree-shaped GEP index reaches a CALL argument register:
+        the verifier would check the callee's argument against the projected
+        kfree-shaped GEP index reaches a CALL argument register: the
+        verifier would check the callee's argument against the projected
+        constant, so the walk must refuse - the third consumer class of the
+        handoff's rejection set {load base, store base, CALL argument}.
+        A second body with the index in r3 (also an argument register)
+        refuses the same way, pinning the trigger as the argument mask
+        r1..r5 rather than a specific register."""
+        call_body = b"".join((
+            _ins(MOV64_REG, dst=6, src=1),
+            _ins(JLT, dst=6, imm=17, off=5),
+            _ins(MOV64_REG, dst=2, src=6),
+            _ins(LSH64_IMM, dst=2, imm=6),
+            _ins(RSH64_IMM, dst=2, imm=12),
+            _ins(AND64_IMM, dst=2, imm=0xfff),
+            _ins(CALL),
+            _ins(EXIT),
+            _ins(EXIT),
+        ))
+        self.assertFalse(self._walk(call_body, 2, place=16),
+                         "a bounded GEP index that reaches a CALL "
+                         "argument must be refused")
+        r3_body = b"".join((
+            _ins(MOV64_REG, dst=3, src=1),
+            _ins(AND64_IMM, dst=3, imm=0xfff),
+            _ins(CALL),
+            _ins(EXIT),
+        ))
+        self.assertFalse(self._walk(r3_body, 3, place=8),
+                         "the argument mask, not the register, is the "
+                         "rejection trigger")
 
 
 class OmpSidecarAdmissionTest(unittest.TestCase):
