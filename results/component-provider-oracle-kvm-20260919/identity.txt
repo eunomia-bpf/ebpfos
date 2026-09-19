@@ -1,0 +1,5 @@
+cbff4fe70a618b981bff90f5a74cada4df22d40455a3678c946c6e4a4467adaf  tests/component-provider-oracle/probe_component_provider.c
+bc7b3ea6ba2cb9c8e54cb6f1479f6e574bfe1f5e12c38168c20091c918f5aa5f  /tmp/tmp.NUAm04OLUN/root/bin/probe
+28ae990a5f6e0030e303abe9349311fc99b06dae970f8a958336a6eb55db7835  /tmp/tmp.NUAm04OLUN/initramfs.cpio
+e8d41ec09216d5f5293a55187ef9dba5127fa6c6cb7613ba3a44f00f892f9418  .build/kernel-x86_64-arena-storage/arch/x86/boot/bzImage
+1a8efcb166c0226cdfcf4327958c9ef4b0ad9f287e4b375178def1e3a670a445  .build/kernel-x86_64-arena-storage/.config
