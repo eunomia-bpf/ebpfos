@@ -2129,15 +2129,56 @@ fall-through is `emit_movsx_reg(prog, insn->off /* == 1 */, is64, ...)`
 (`bpf_jit_comp.c:1892-1896`), whose `is64` branch handles only `num_bits` 8, 16
 and 32 and emits nothing for `num_bits == 1`. The instruction lowers to no
 bytes, leaving `R1` untouched — while the verifier still sees
-`dst_reg->type = PTR_TO_ARENA` from `verifier.c:15917-15920`.
-
-So the cast is a verifier-only type annotation with no runtime effect, which is
-consistent with the native emit using `R1` directly in `%rdi`: proof and
-execution do not diverge. That is the property the operation needs, and it is
-the same device the 4933 arena casts use.
+`dst_reg->type = PTR_TO_ARENA` from `verifier.c:15917-15920`. So the cast is a
+verifier-only type annotation with no runtime effect, which is consistent with
+the native emit using `R1` directly in `%rdi`: proof and execution do not
+diverge. That is the property the operation needs, and it is the same device the
+4933 arena casts use.
 
 This is not the current gate's blocker in either reading: the gate loads but
 never test-runs, and `auth7`'s log has no filter rejection.
+
+**A generic upstream primitive exists for exactly this loop shape, and it is not
+the one the lane already tried.** The earlier revert was `bpf_loop`
+(helper 181), which cannot help because its `nr_loops` must itself be bounded.
+`may_goto` is different: it is a *pseudo* jump the verifier treats as a loop
+whose trip count it does not have to prove, and the pinned x86 JIT does support
+it.
+
+```
+insn form      BPF_JMP | BPF_JCOND, src_reg = BPF_MAY_GOTO, dst = 0, imm = 0
+               (verifier.c:498-501; validated at verifier.c:19080-19086)
+verifier       check_cond_jmp_op (verifier.c:16948-16962) pushes the fallthrough
+               as a new state, increments may_goto_depth, and jumps. The
+               infinite-loop check then treats a differing may_goto_depth as
+               convergence rather than divergence (states.c:1320-1326), which is
+               precisely the states_equal(EXACT) trap this loop is dying on
+x86 JIT        supported: bpf_jit_supports_timed_may_goto() returns true
+               (bpf_jit_comp.c:4171-4174), and fixups.c:1931-1997 rewrites the
+               pseudo jump into a stack-slot counter (BPF_MAX_TIMED_LOOPS =
+               0xffff, bpf.h:2458) plus arch_bpf_timed_may_goto, so it executes
+               as ordinary BPF after the fixup
+runtime bound  the counter reaches 0 and control falls out; the timed variant
+               also aborts on a 1/4-second slice (core.c:3403-3416)
+```
+
+Why it fits here specifically: `wake_up_var`'s walk has no *provable* trip count
+(it follows `%18 = load ptr, ptr %17` until the callback returns <0 or the entry
+equals the sentinel `%9`), so no relation over the loaded value can bound it.
+`may_goto` does not require one — the verifier stops unrolling because the depth
+differs, and the runtime counter guarantees termination. That makes it a
+plausible bound for this loop *without* the unsound container retag, and without
+any Linux change since the primitive and its x86 support are already in the
+pinned tree.
+
+I have not implemented or measured this; it is recorded as the next candidate
+because it is generic, upstream, and targets the exact failure. What must be
+checked before it can be trusted: that the rewritten counter slot does not
+disturb the component's own frame layout (fixups.c uses `-stack_depth - 8/-16`
+and reserves `stack_depth_extra`), that the loop body's `R7`/`R8`/`R9` state is
+convergent enough for the other `states_equal` uses on this path, and that the
+substitution is driven by the LLVM relation naming the loop (so it is a
+relation-authenticated projection like the others, not a blanket rewrite).
 
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
