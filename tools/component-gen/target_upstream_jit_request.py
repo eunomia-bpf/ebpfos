@@ -1622,7 +1622,8 @@ def bpf_arena_owned_return_call_places(
         selected: Sequence[Mapping[str, Any]],
         direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
         pointer_result_places: set[int],
-        relations: Sequence[Mapping[str, Any]]
+        relations: Sequence[Mapping[str, Any]],
+        runtime_pointer_load_provider_ids: AbstractSet[str] = frozenset()
         ) -> tuple[set[int], set[str]]:
     """Dropped call places whose callee's return is certified arena-owned.
 
@@ -1641,6 +1642,10 @@ def bpf_arena_owned_return_call_places(
     for owner in selected:
         for place, provider in direct_sites.get(owner["id"], {}).items():
             if place not in pointer_result_places:
+                continue
+            if provider.get("id") in runtime_pointer_load_provider_ids:
+                places.add(place)
+                identities.add("runtime-pointer-load:" + provider["id"])
                 continue
             names = list(provider.get("aliases") or [])
             matched = [certified[name] for name in names
@@ -9079,7 +9084,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     arena_owned_return_places, arena_owned_return_identities = \
         bpf_arena_owned_return_call_places(
             selected, direct_sites, pointer_result_places,
-            pointer_provenance.get("arena_owned_pointer_returns", []))
+            pointer_provenance.get("arena_owned_pointer_returns", []),
+            set(pointer_load_providers))
 
     pointer_result_entry = None
     pointer_result_identity = None

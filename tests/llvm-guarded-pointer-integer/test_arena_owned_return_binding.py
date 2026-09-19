@@ -26,11 +26,28 @@ def relation(function, owned=True):
 
 
 class ArenaOwnedReturnBindingTests(unittest.TestCase):
-    def places(self, providers, pointer_result_places, relations):
+    def places(self, providers, pointer_result_places, relations,
+               runtime_pointer_load_provider_ids=frozenset()):
         selected = [{'id': 'caller'}]
         direct_sites = {'caller': providers}
         return request.bpf_arena_owned_return_call_places(
-            selected, direct_sites, set(pointer_result_places), relations)
+            selected, direct_sites, set(pointer_result_places), relations,
+            set(runtime_pointer_load_provider_ids))
+
+    def test_generated_runtime_pointer_load_binds_by_manifest_identity(self):
+        places, identities = self.places(
+            {80: {'id': 'runtime-load', 'aliases': []}}, [80], [],
+            {'runtime-load'})
+        self.assertEqual(places, {80})
+        self.assertEqual(identities,
+                         {'runtime-pointer-load:runtime-load'})
+
+    def test_unlisted_generated_helper_keeps_the_default_model(self):
+        places, identities = self.places(
+            {80: {'id': 'lookalike', 'aliases': [
+                '__ebpfos_generated_runtime_pointer_load_align_8']}},
+            [80], [], set())
+        self.assertEqual((places, identities), (set(), set()))
 
     def test_a_certified_callee_binds_its_site(self):
         places, identities = self.places(
