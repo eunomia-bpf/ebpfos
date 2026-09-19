@@ -1,0 +1,45 @@
+# Real sealed component call, and the negatives it has to survive
+
+`run-kvm.sh <kernel-out> <cert> <key> [mode]` boots the fixture in real KVM:
+a component provider is loaded, sealed and published through the admission
+chain, and a meta caller invokes it with `bpf_ebpfos_executor_root_call`.
+
+```
+default   COMPONENT_CALL_EXECUTION_PASS input=35 output=42 input=100 output=107
+          epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED
+noop      COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0
+          caller_status=-71 provider_prog_id=1 verifier=ADMITTED jit=EXECUTED
+```
+
+`check.sh` is the host-side build/identity check and needs no kernel.
+
+## What the default mode establishes
+
+A real generated call runs end to end: verifier-admitted provider, sealed
+descriptors bound to the exact ELF, published binding, executed JIT, and the
+provider's output and status returned through the caller's frame. Two different
+inputs are asserted (35 -> 42 and 100 -> 107), so a constant or cached answer
+cannot pass; the caller's read-only half must come back unchanged; and the
+invocation counter is compared before and after the wrong-role call, which must
+return `-ENOENT` without entering any provider.
+
+## What the `noop` mode establishes
+
+`provider-noop.bpf.c` is admitted, sealed, published and **actually entered**,
+and it returns the exact status the caller expects (`0x2a`) while writing nothing
+into the call frame. That is the callee-side shape of a `bpf_ktime_get_ns`
+substitution, and the run asserts acceptance rejects it: the caller's frame
+contract fails with `-71` and `output_size` stays 0.
+
+`entered=1` is the load-bearing part. It comes from
+`EBPFOS_IOC_ADMISSION_RUNTIME_INFO` and distinguishes "the provider ran and
+produced nothing" from the `-ENOENT` case, where no provider is entered at all.
+Without it, a status-only mimic and a missing binding would look alike.
+
+Only one root publisher is sealed per boot, which is why the mode is chosen per
+run rather than by republishing inside one boot: the packaged records include a
+`publisher-noop` manifest binding the no-op provider's content digest, and the
+baseline records are untouched.
+
+Evidence: `results/component-call-noop-rejection-kvm-20260919-base` and
+`...-noop`.
