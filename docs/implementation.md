@@ -1732,6 +1732,48 @@ This is the same conclusion the trip-count measurement reached from the other
 side, and it is why the fix is the length relation and not a loop-construct
 substitution.
 
+**The bounded-memset KOperation's bound is real, but its comment misstates where
+it comes from.** A concurrent lane added a verifier-backed bounded memset
+(kernel `6dc1680e6`, parent `397d187`), with this comment on the instantiated
+proof program:
+
+```
+/* R1 is the writable arena pointer, R2 the byte, and R3 the extent.
+ * The final-byte store makes the upstream verifier prove the complete
+ * dynamic span. ... */
+insns[0] = BPF_JMP_IMM(BPF_JGT, BPF_REG_3, (s32)payload, 8);
+insns[1] = BPF_JMP_IMM(BPF_JEQ, BPF_REG_3, 0, 5);
+insns[2] = BPF_MOV64_REG(BPF_REG_4, BPF_REG_1);
+insns[3] = BPF_MOV64_REG(BPF_REG_5, BPF_REG_3);
+insns[4] = BPF_ALU64_IMM(BPF_ADD, BPF_REG_5, -1);
+insns[5] = BPF_ALU64_REG(BPF_ADD, BPF_REG_4, BPF_REG_5);
+insns[6] = BPF_STX_MEM(BPF_B, BPF_REG_4, BPF_REG_2, 0);   /* "final-byte store" */
+```
+
+The final-byte store does **not** prove the span, because the base is derived
+from `R1`, which is `PTR_TO_ARENA`, and the verifier accepts an arena store
+unconditionally:
+
+```
+kernel/kernel/bpf/verifier.c:7165-7168
+  } else if (reg->type == PTR_TO_ARENA) {
+          if (t == BPF_READ && value_regno >= 0)
+                  mark_reg_unknown(env, regs, value_regno);
+  }
+```
+
+There is no `check_buffer_access` and no offset check on that path, so nothing
+about `R1 + R3 - 1` is proved. What actually bounds the operation is `insns[0]`,
+the verifier-visible unsigned compare `R3 > payload`, mirrored at run time in the
+emitted x86 (`cmp imm32,%rdx ; ja failure`, `payload <= S32_MAX` so the
+sign-extended immediate equals the payload). That is a genuine range bound and it
+is verified — it is just a comparison, not a spatial proof, and the comment
+should say so.
+
+Worth recording because the distinction decides what may be relaxed later: if
+someone trusts the comment and removes or weakens `insns[0]` as "redundant with
+the store", the operation loses its only bound.
+
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
 no write between). Checked against the shipped bytes rather than the argument:
