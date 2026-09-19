@@ -2810,6 +2810,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "published_object_roots",
                     "guarded_pointer_integer_conversions",
                     "arena_owned_pointer_returns",
+                    "closed_world_dispatch",
                     "guarded_devirtualizations",
                     "indirect_call_targets",
                     "source_call_closure"}) != {
@@ -2891,7 +2892,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             indirect_call_targets = provenance_payload.get(
                 "indirect_call_targets", [])
             indirect_target_required = {
-                "call_instruction_ordinal", "caller", "devirtualized",
+                "call_instruction_ordinal", "caller",
+                "closed_world_dispatched", "devirtualized",
                 "escaped_targets",
                 "fail_closed_on_ambiguity", "field", "field_resolved",
                 "field_targets", "identity", "ordinal_module", "precise",
@@ -2923,6 +2925,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         # it indexes would silently drift.
                         record["ordinal_module"] != "as-analysed" or
                         not isinstance(record["devirtualized"], bool) or
+                        not isinstance(
+                            record["closed_world_dispatched"], bool) or
+                        # A site is either routed through a dispatcher or
+                        # specialized in place, never both.
+                        (record["closed_world_dispatched"] and
+                         record["devirtualized"]) or
                         # Only a certified singleton can have been rewritten.
                         (record["devirtualized"] and
                          (not record["precise"] or

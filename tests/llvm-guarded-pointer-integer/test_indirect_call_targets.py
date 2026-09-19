@@ -712,5 +712,211 @@ exit:
                           self.located[('two', source_ordinal, 2)])
 
 
+class ClosedWorldDispatchTests(unittest.TestCase):
+    """Turning indirect calls into calls the BPF verifier will accept.
+
+    BPF has no verifiable indirect call: `callx` is BPF_JMP|BPF_CALL|BPF_X
+    and the verifier rejects any BPF_CALL whose source is not BPF_K. So an
+    indirect call is an execution blocker, and guarding one site only adds a
+    verifiable path beside the unverifiable one.
+
+    The lowering needs no trust in the target-set analysis. A value that can
+    legally be called is the address of a function, and a function address
+    only enters the program as a function constant, so the address-taken
+    functions of a signature exhaustively enumerate what a call of that type
+    can reach. Comparing against each and calling it directly is therefore
+    semantics preserving by construction. A signature whose address-taken
+    set includes a declaration is not enumerable -- there is no body to call
+    -- and is left alone rather than given a terminator that would be a lie.
+    """
+
+    DRIVER = r'''#define main existing_main
+#include "ebpfos_pointer_provenance_pass.cpp"
+#undef main
+int main(int argc, char **argv) {
+  LLVMContextRef c = LLVMContextCreate();
+  LLVMMemoryBufferRef b = nullptr; LLVMModuleRef m = nullptr; char *e = nullptr;
+  if (LLVMCreateMemoryBufferWithContentsOfFile(argv[1], &b, &e)) return 2;
+  if (LLVMParseIRInContext(c, b, &m, &e)) { std::cerr << (e ? e : "parse") << "\n"; return 2; }
+  auto sites = discover_indirect_call_targets(m);
+  auto dispatch = lower_indirect_calls_to_closed_dispatch(m, sites);
+  char *err = nullptr;
+  if (LLVMVerifyModule(m, 2, &err)) { std::cerr << (err ? err : "invalid") << "\n"; return 4; }
+  unsigned rewritten = 0, arms = 0;
+  for (auto &d : dispatch) { rewritten += d.rewritten_sites; arms += d.arms; }
+  std::cerr << "dispatchers=" << dispatch.size() << " rewritten=" << rewritten
+            << " arms=" << arms << "\n";
+  LLVMPrintModuleToFile(m, argv[2], &err);
+  return 0;
+}
+'''
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.path = Path(cls.tmp.name)
+        driver = cls.path / 'driver.cpp'
+        driver.write_text(cls.DRIVER)
+        cls.binary = cls.path / 'driver'
+        flags = subprocess.check_output(
+            ['llvm-config', '--cxxflags', '--ldflags'], text=True).split()
+        subprocess.run(['clang++-18', '-std=c++17', '-I', str(PASS.parent),
+                        str(driver), *flags, '-l:libLLVM.so.18.1', '-O1',
+                        '-o', str(cls.binary)], check=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def lower(self, body):
+        source = self.path / 'module.ll'
+        source.write_text(PRELUDE + body)
+        output = self.path / 'module.out.ll'
+        done = subprocess.run([str(self.binary), str(source), str(output)],
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        report = done.stderr.split('dispatchers=')[1].split()
+        return ({'dispatchers': int(report[0]),
+                 'rewritten': int(report[1].split('=')[1]),
+                 'arms': int(report[2].split('=')[1])},
+                output.read_text())
+
+    THREE = r'''
+%struct.ops = type { ptr, i64 }
+declare i32 @printf(ptr, ...)
+@fmt = private constant [9 x i8] c"%d=%lld\0A\00"
+define i64 @alpha(i64 %x) { %r = mul i64 %x, 10 ret i64 %r }
+define i64 @beta(i64 %x)  { %r = add i64 %x, 7  ret i64 %r }
+define i64 @gamma(i64 %x) { %r = sub i64 %x, 3  ret i64 %r }
+@a = global %struct.ops { ptr @alpha, i64 0 }
+@b = global %struct.ops { ptr @beta,  i64 0 }
+@g = global %struct.ops { ptr @gamma, i64 0 }
+define i64 @dispatch(ptr %o, i64 %v) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+define i32 @main() {
+  %x = call i64 @dispatch(ptr @a, i64 5)
+  call i32 (ptr, ...) @printf(ptr @fmt, i32 1, i64 %x)
+  %y = call i64 @dispatch(ptr @b, i64 5)
+  call i32 (ptr, ...) @printf(ptr @fmt, i32 2, i64 %y)
+  %z = call i64 @dispatch(ptr @g, i64 5)
+  call i32 (ptr, ...) @printf(ptr @fmt, i32 3, i64 %z)
+  ret i32 0
+}
+'''
+
+    def test_every_real_callee_still_runs(self):
+        counts, _ = self.lower(self.THREE)
+        self.assertEqual(counts['dispatchers'], 1)
+        self.assertEqual(counts['rewritten'], 1)
+        self.assertEqual(counts['arms'], 3)
+        before = subprocess.run(['lli-18', str(self.path / 'module.ll')],
+                                capture_output=True, text=True)
+        after = subprocess.run(['lli-18', str(self.path / 'module.out.ll')],
+                               capture_output=True, text=True)
+        self.assertEqual(before.returncode, 0, before.stderr)
+        self.assertEqual(after.returncode, 0, after.stderr)
+        self.assertEqual(before.stdout, '1=50\n2=12\n3=2\n')
+        self.assertEqual(after.stdout, before.stdout)
+
+    def test_the_call_the_verifier_rejects_is_gone(self):
+        # callx is what makes these sites unexecutable; the lowering has to
+        # remove it, not merely add a direct path beside it.
+        _, text = self.lower(self.THREE)
+        body = text.split('define i64 @dispatch')[1].split('\n}')[0]
+        self.assertNotIn('call i64 %f', body)
+        self.assertIn('@__ebpfos_indirect_dispatch_', body)
+
+    def test_the_enumeration_covers_every_address_taken_function(self):
+        _, text = self.lower(self.THREE)
+        arms = text.split('@__ebpfos_indirect_dispatch_0(ptr %0, i64 %1)')[1]
+        arms = arms.split('\n}')[0]
+        for target in ('@alpha', '@beta', '@gamma'):
+            self.assertIn('icmp eq ptr %0, ' + target, arms)
+            self.assertIn('call i64 ' + target, arms)
+        # Falling off the end means the callee was not a function of this
+        # type at all, which the call was already not allowed to do.
+        self.assertIn('unreachable', arms)
+
+    def test_a_signature_with_a_declaration_is_left_alone(self):
+        counts, text = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+declare i64 @external(i64)
+define i64 @local(i64 %x) { ret i64 %x }
+@a = global %struct.ops { ptr @local, i64 0 }
+@b = global %struct.ops { ptr @external, i64 0 }
+define i64 @dispatch(ptr %o, i64 %v) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['dispatchers'], 0)
+        self.assertIn('call i64 %f', text)
+
+    def test_musttail_is_left_alone(self):
+        counts, _ = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+define void @only(ptr %x) { ret void }
+@a = global %struct.ops { ptr @only, i64 0 }
+define void @dispatch(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  musttail call void %f(ptr %o)
+  ret void
+}
+''')
+        self.assertEqual(counts['dispatchers'], 0)
+
+    def test_argument_attributes_follow_the_shifted_slot(self):
+        # The dispatcher takes the callee in slot zero, so every parameter
+        # attribute moves one place. Getting this wrong puts nonnull on an
+        # integer, which the IR verifier rejects outright.
+        counts, text = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+define i64 @only(ptr %p, i64 %n) { ret i64 %n }
+@a = global %struct.ops { ptr @only, i64 0 }
+define i64 @dispatch(ptr %o, ptr %p) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(ptr noundef nonnull %p, i64 noundef 7)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['rewritten'], 1)
+        self.assertIn('ptr noundef nonnull %p', text)
+        self.assertNotIn('i64 noundef nonnull', text)
+
+    def test_one_dispatcher_serves_every_site_of_its_signature(self):
+        counts, _ = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+define i64 @alpha(i64 %x) { ret i64 %x }
+define i64 @beta(i64 %x) { ret i64 %x }
+@a = global %struct.ops { ptr @alpha, i64 0 }
+@b = global %struct.ops { ptr @beta, i64 0 }
+define i64 @one(ptr %o, i64 %v) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+define i64 @two(ptr %o, i64 %v) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        # Cost is per signature, not per site: each function has exactly one
+        # type, so the arms do not multiply with call sites.
+        self.assertEqual(counts['dispatchers'], 1)
+        self.assertEqual(counts['rewritten'], 2)
+        self.assertEqual(counts['arms'], 2)
+
+
 if __name__ == '__main__':
     unittest.main()

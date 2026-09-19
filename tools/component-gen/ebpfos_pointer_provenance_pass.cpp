@@ -178,6 +178,13 @@ unsigned long long LLVMGetArrayLength2(LLVMTypeRef);
 LLVMTypeRef LLVMInt32TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt64TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMFunctionType(LLVMTypeRef, LLVMTypeRef *, unsigned, int);
+LLVMTypeRef LLVMPointerTypeInContext(LLVMContextRef, unsigned);
+unsigned LLVMCountParamTypes(LLVMTypeRef);
+void LLVMGetParamTypes(LLVMTypeRef, LLVMTypeRef *);
+void LLVMSetLinkage(LLVMValueRef, unsigned);
+LLVMValueRef LLVMBuildUnreachable(LLVMBuilderRef);
+LLVMValueRef LLVMBuildRet(LLVMBuilderRef, LLVMValueRef);
+char *LLVMPrintTypeToString(LLVMTypeRef);
 LLVMValueRef LLVMConstInt(LLVMTypeRef, unsigned long long, int);
 LLVMBuilderRef LLVMCreateBuilderInContext(LLVMContextRef);
 void LLVMDisposeBuilder(LLVMBuilderRef);
@@ -7366,6 +7373,7 @@ bool function_address_is_taken(LLVMValueRef function);
 struct IndirectCallTargets {
     LLVMValueRef call = nullptr;   // not emitted; the rewrite joins on this
     bool devirtualized = false;    // set if this site was later specialized
+    bool closed_world_dispatched = false;   // routed through a dispatcher
     std::string caller;
     unsigned call_instruction_ordinal = 0;
     std::string field;
@@ -7689,15 +7697,24 @@ struct GuardedDevirtualization {
     unsigned transformed_indirect_call_instruction_ordinal = 0;
 };
 
+// `from_index` and `to_index` differ when the argument list shifts, as it
+// does for a dispatcher that takes the callee in slot zero. Attribute
+// indices are 1-based over parameters, with 0 the return value and ~0 the
+// function itself.
 void copy_call_site_attributes(LLVMValueRef from, LLVMValueRef to,
-                               unsigned index) {
-    const unsigned count = LLVMGetCallSiteAttributeCount(from, index);
+                               unsigned from_index, unsigned to_index) {
+    const unsigned count = LLVMGetCallSiteAttributeCount(from, from_index);
     if (!count)
         return;
     std::vector<LLVMAttributeRef> attributes(count);
-    LLVMGetCallSiteAttributes(from, index, attributes.data());
+    LLVMGetCallSiteAttributes(from, from_index, attributes.data());
     for (LLVMAttributeRef attribute : attributes)
-        LLVMAddCallSiteAttribute(to, index, attribute);
+        LLVMAddCallSiteAttribute(to, to_index, attribute);
+}
+
+void copy_call_site_attributes(LLVMValueRef from, LLVMValueRef to,
+                               unsigned index) {
+    copy_call_site_attributes(from, to, index, index);
 }
 
 bool devirtualization_is_faithful(LLVMValueRef call, LLVMValueRef target) {
@@ -7890,6 +7907,222 @@ std::vector<GuardedDevirtualization> devirtualize_precise_indirect_calls(
     return applied;
 }
 
+// ---------------------------------------------------------------------------
+// Closed-world dispatch for indirect calls.
+//
+// BPF has no verifiable indirect call: `callx` is BPF_JMP|BPF_CALL|BPF_X, and
+// check_insn (verifier.c) rejects any BPF_CALL whose source is not BPF_K with
+// "BPF_CALL uses reserved fields". So every indirect call in the image is an
+// execution blocker, and guarding one site only adds a verifiable path beside
+// the unverifiable one -- it does not remove it.
+//
+// The way out does not require trusting the target-set analysis at all. A
+// value that can legally be called is the address of a function, and a
+// function address can only enter the program as a function constant. So for
+// a given signature, the set of address-taken functions with that type is an
+// exhaustive enumeration of what any call of that type can reach. Comparing
+// against each in turn and calling it directly is therefore semantics
+// preserving by construction, not by analysis.
+//
+// That set is shared, so the cost is per signature rather than per site: each
+// function has exactly one type, so the arms across all dispatchers sum to
+// the number of address-taken functions, not to sites x candidates.
+//
+//   define i64 @__ebpfos_indirect_dispatch_N(ptr %callee, i64 %a) {
+//     %e0 = icmp eq ptr %callee, @f0
+//     br i1 %e0, label %call0, label %test1
+//   call0: %r0 = call i64 @f0(i64 %a)
+//          ret i64 %r0
+//   ...
+//   exhausted:
+//     unreachable        ; only if %callee is not any function of this type,
+//   }                    ; which is already undefined behaviour
+//
+// A signature whose address-taken set contains a declaration is *not*
+// enumerable -- there is no body to call directly, so the chain would not be
+// exhaustive and the terminator would be a lie. Those signatures are left
+// alone and keep their indirect call. The analysis is used only to order the
+// arms, never to justify the terminator.
+// ---------------------------------------------------------------------------
+
+struct ClosedWorldDispatch {
+    std::string dispatcher;
+    std::string signature;
+    unsigned arms = 0;
+    unsigned rewritten_sites = 0;
+};
+
+std::string type_text(LLVMTypeRef type) {
+    char *printed = LLVMPrintTypeToString(type);
+    const std::string text = printed ? printed : "";
+    if (printed)
+        LLVMDisposeMessage(printed);
+    return text;
+}
+
+std::vector<ClosedWorldDispatch> lower_indirect_calls_to_closed_dispatch(
+    LLVMModuleRef module, std::vector<IndirectCallTargets> &sites) {
+    static constexpr unsigned llvm_int_predicate_eq = 32;
+    static constexpr unsigned llvm_void_type_kind = 0;
+    LLVMContextRef context = LLVMGetModuleContext(module);
+
+    std::map<LLVMTypeRef, std::vector<LLVMValueRef>> defined;
+    std::set<LLVMTypeRef> has_declaration;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        if (!function_address_is_taken(function))
+            continue;
+        LLVMTypeRef type = LLVMGlobalGetValueType(function);
+        if (LLVMGetFirstBasicBlock(function))
+            defined[type].push_back(function);
+        else
+            has_declaration.insert(type);
+    }
+    for (auto &entry : defined)
+        std::sort(entry.second.begin(), entry.second.end(),
+                  [](LLVMValueRef left, LLVMValueRef right) {
+                      return name(left) < name(right);
+                  });
+
+    // Which signatures are worth a dispatcher, and which calls to rewrite.
+    // Runs before the guard specialization, because an exhaustive dispatch
+    // removes the indirect call outright where a guard would only add a fast
+    // path beside one. A site handled here has its call erased, so it is
+    // cleared and the later pass skips it.
+    std::map<LLVMTypeRef, std::vector<IndirectCallTargets *>> calls;
+    for (IndirectCallTargets &site : sites) {
+        if (!site.call)
+            continue;
+        LLVMTypeRef type = LLVMGetCalledFunctionType(site.call);
+        if (has_declaration.count(type) || !defined.count(type))
+            continue;   // not enumerable, so not closed
+        // `tail` only promises the callee does not touch the caller's
+        // frame; routing through a dispatcher adds a frame but the marker is
+        // a hint, so it is dropped rather than the site skipped. `musttail`
+        // demands the call be immediately followed by a return, which a
+        // dispatcher call cannot honour.
+        static constexpr unsigned llvm_tail_call_kind_must_tail = 2;
+        if (LLVMIsAInvokeInst(site.call) ||
+            LLVMGetTailCallKind(site.call) == llvm_tail_call_kind_must_tail)
+            continue;
+        calls[type].push_back(&site);
+    }
+
+    std::vector<ClosedWorldDispatch> emitted;
+    unsigned serial = 0;
+    for (auto &entry : calls) {
+        LLVMTypeRef signature = entry.first;
+        const std::vector<LLVMValueRef> &targets = defined[signature];
+        if (targets.empty())
+            continue;
+
+        LLVMTypeRef result = LLVMGetReturnType(signature);
+        std::vector<LLVMTypeRef> parameters(1, LLVMPointerTypeInContext(context, 0));
+        const unsigned count = LLVMCountParamTypes(signature);
+        std::vector<LLVMTypeRef> original(count);
+        if (count)
+            LLVMGetParamTypes(signature, original.data());
+        for (LLVMTypeRef parameter : original)
+            parameters.push_back(parameter);
+        LLVMTypeRef dispatch_type = LLVMFunctionType(
+            result, parameters.data(),
+            static_cast<unsigned>(parameters.size()), 0);
+
+        const std::string dispatcher =
+            "__ebpfos_indirect_dispatch_" + std::to_string(serial++);
+        LLVMValueRef function =
+            LLVMAddFunction(module, dispatcher.c_str(), dispatch_type);
+        LLVMSetLinkage(function, 8);   // internal
+
+        LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+        LLVMValueRef callee = LLVMGetParam(function, 0);
+        std::vector<LLVMValueRef> arguments;
+        for (unsigned index = 0; index < count; ++index)
+            arguments.push_back(LLVMGetParam(function, index + 1));
+
+        LLVMBasicBlockRef test =
+            LLVMAppendBasicBlockInContext(context, function, "entry");
+        for (LLVMValueRef target : targets) {
+            LLVMBasicBlockRef arm = LLVMAppendBasicBlockInContext(
+                context, function, "ebpfos.arm");
+            LLVMBasicBlockRef next = LLVMAppendBasicBlockInContext(
+                context, function, "ebpfos.test");
+            LLVMPositionBuilderAtEnd(builder, test);
+            LLVMValueRef same = LLVMBuildICmp(builder, llvm_int_predicate_eq,
+                                              callee, target, "");
+            LLVMBuildCondBr(builder, same, arm, next);
+            LLVMPositionBuilderAtEnd(builder, arm);
+            LLVMValueRef direct = LLVMBuildCall2(
+                builder, signature, target, arguments.data(), count, "");
+            LLVMSetInstructionCallConv(direct, LLVMGetFunctionCallConv(target));
+            if (LLVMGetTypeKind(result) == llvm_void_type_kind)
+                LLVMBuildRetVoid(builder);
+            else
+                LLVMBuildRet(builder, direct);
+            test = next;
+        }
+        // Reached only when the callee is not any function of this type,
+        // which the call was already not allowed to do.
+        LLVMPositionBuilderAtEnd(builder, test);
+        LLVMBuildUnreachable(builder);
+
+        // Route every call of this signature through the dispatcher.
+        unsigned rewritten = 0;
+        for (IndirectCallTargets *site : entry.second) {
+            LLVMValueRef call = site->call;
+            std::vector<LLVMValueRef> forwarded(1, LLVMGetCalledValue(call));
+            for (unsigned index = 0; index < LLVMGetNumArgOperands(call);
+                 ++index)
+                forwarded.push_back(LLVMGetArgOperand(call, index));
+            LLVMPositionBuilderBefore(builder, call);
+            LLVMValueRef replacement = LLVMBuildCall2(
+                builder, dispatch_type, function, forwarded.data(),
+                static_cast<unsigned>(forwarded.size()), "");
+            LLVMInstructionSetDebugLoc(replacement,
+                                       LLVMInstructionGetDebugLoc(call));
+            // Parameter attributes shift by one: the callee took slot zero.
+            copy_call_site_attributes(call, replacement, ~0U);
+            copy_call_site_attributes(call, replacement, 0U);
+            for (unsigned index = 1;
+                 index <= LLVMGetNumArgOperands(call); ++index)
+                copy_call_site_attributes(call, replacement, index, index + 1);
+            LLVMReplaceAllUsesWith(call, replacement);
+            LLVMInstructionEraseFromParent(call);
+            site->call = nullptr;
+            site->closed_world_dispatched = true;
+            ++rewritten;
+        }
+        LLVMDisposeBuilder(builder);
+
+        emitted.push_back({dispatcher, type_text(signature),
+                           static_cast<unsigned>(targets.size()), rewritten});
+    }
+    return emitted;
+}
+
+void emit_closed_world_dispatch(
+    std::ostream &out, const std::vector<ClosedWorldDispatch> &emitted) {
+    out << "  \"closed_world_dispatch\": [\n";
+    for (size_t index = 0; index < emitted.size(); ++index) {
+        const ClosedWorldDispatch &record = emitted[index];
+        out << "    {\n"
+            << "      \"arms\": " << record.arms << ",\n"
+            << "      \"dispatcher\": \"" << escape(record.dispatcher)
+            << "\",\n"
+            << "      \"enumeration\": \"address-taken-functions-of-signature\",\n"
+            << "      \"exhaustive\": true,\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"llvm-closed-world-dispatch:"
+            << escape(record.dispatcher) << "\",\n"
+            << "      \"relation_kind\": \"closed-world-dispatch\",\n"
+            << "      \"rewritten_sites\": " << record.rewritten_sites << ",\n"
+            << "      \"signature\": \"" << escape(record.signature) << "\",\n"
+            << "      \"transform\": \"indirect-call-to-enumerated-direct-calls\"\n"
+            << "    }" << (index + 1 == emitted.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
 void emit_guarded_devirtualizations(
     std::ostream &out, const std::vector<GuardedDevirtualization> &applied) {
     out << "  \"guarded_devirtualizations\": [\n";
@@ -7932,6 +8165,8 @@ void emit_indirect_call_targets(
             << "      \"call_instruction_ordinal\": "
             << site.call_instruction_ordinal << ",\n"
             << "      \"caller\": \"" << escape(site.caller) << "\",\n"
+            << "      \"closed_world_dispatched\": "
+            << (site.closed_world_dispatched ? "true" : "false") << ",\n"
             << "      \"devirtualized\": "
             << (site.devirtualized ? "true" : "false") << ",\n"
             << "      \"escaped_targets\": "
@@ -8906,6 +9141,10 @@ guard_arena_offset(context, builder, relation.null_compare,
   // rewrite only adds the guarded arm, so every site keeps its identity.
   std::vector<IndirectCallTargets> indirect_call_targets =
       discover_indirect_call_targets(module);
+  // Exhaustive dispatch first: where the signature's address-taken set is
+  // enumerable it removes the indirect call outright, which a guard cannot.
+  const std::vector<ClosedWorldDispatch> closed_world_dispatch =
+      lower_indirect_calls_to_closed_dispatch(module, indirect_call_targets);
   const std::vector<GuardedDevirtualization> guarded_devirtualizations =
       devirtualize_precise_indirect_calls(module, indirect_call_targets);
 
@@ -9084,6 +9323,7 @@ guard_arena_offset(context, builder, relation.null_compare,
   if (!call_closure_root.empty())
     emit_call_closure(sidecar,
                       discover_call_closure(module, call_closure_root));
+  emit_closed_world_dispatch(sidecar, closed_world_dispatch);
   emit_guarded_devirtualizations(sidecar, guarded_devirtualizations);
   emit_indirect_call_targets(sidecar, indirect_call_targets);
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
