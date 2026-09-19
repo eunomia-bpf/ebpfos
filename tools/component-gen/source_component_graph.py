@@ -237,6 +237,41 @@ def tail_import(ir: str, caller: Mapping[str, Any], provider: Mapping[str, Any])
             "lowering": "generated-synchronous-executor-root-tail-import-v1"}
 
 
+def collapse_tail_chain(
+        wrappers: Sequence[tuple[str, Mapping[str, Any]]],
+        provider: Mapping[str, Any]) -> dict[str, Any]:
+    """Authenticate and collapse identity tail wrappers to one typed edge.
+
+    Every removed frame is proven stateless, argument preserving, and an exact
+    return of its sole callee by ``tail_import``.  Consequently the terminal
+    provider observes the same arguments and owns all state effects, and its
+    return is the source entry's return.  Nothing with a live post-call value
+    is accepted by this lowering.
+    """
+    if not wrappers:
+        fail("tail chain must contain a source entry")
+    seen = {provider["name"]}
+    target = provider
+    reversed_edges = []
+    for ir, wrapper in reversed(wrappers):
+        if wrapper["name"] in seen:
+            fail("tail chain is recursive")
+        edge = tail_import(ir, wrapper, target)
+        reversed_edges.append(edge)
+        seen.add(wrapper["name"])
+        target = wrapper
+    edges = list(reversed(reversed_edges))
+    return {
+        "entry": wrappers[0][1]["name"],
+        "terminal_provider": provider["name"],
+        "edges": edges,
+        "collapsed_frames": len(edges),
+        "signature": edges[0]["signature"],
+        "lowering": "source-proven-scalar-tail-chain-to-typed-call-v1",
+        "live_value_continuations": 0,
+    }
+
+
 def interface(component: str, function: Mapping[str, Any]) -> dict[str, Any]:
     export = {**function,
               "dispatch_slot": source_component.dispatch_slot(component, function)}
@@ -538,7 +573,9 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
             units.append((kind, definition, source, native, extracted, portable, signature))
         provider = units[0][6]
         caller = units[1][6]
-        edge = tail_import(units[1][4].read_text(encoding="utf-8"), caller, provider)
+        continuation = collapse_tail_chain(
+            [(units[1][4].read_text(encoding="utf-8"), caller)], provider)
+        edge = continuation["edges"][0]
         provider_iface = interface(spec["provider"]["component_id"], provider)
         caller_iface = interface(spec["caller"]["component_id"], caller)
         provider_method = provider_iface["methods"][0]["method_id"]
@@ -728,7 +765,8 @@ def build(args: argparse.Namespace, output: pathlib.Path) -> dict[str, Any]:
                 "role_type": role_type, "program": provider_program},
             "caller": {"component_id": spec["caller"]["component_id"],
                 "function": caller, "interface": caller_iface, "program": caller_program},
-            "import": import_binding, "edge": edge, "runtime_vectors": vectors,
+            "import": import_binding, "edge": edge,
+            "continuation_lowering": continuation, "runtime_vectors": vectors,
             "whole_image_reconciliation": native_bindings,
             "counts": {"translation_units": 2, "selected_functions": 2,
                        "canonical_bpf": 2, "generated_imports": 1,

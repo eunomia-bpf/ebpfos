@@ -55,6 +55,15 @@ declare i64 @provided(i64)
 """
     edge = module.tail_import(valid, caller, provider)
     assert edge["provider"] == "provided"
+    outer = {"name": "outer", "return_type": "i64",
+             "argument_types": ["i64"], "argument_values": ["%0"]}
+    outer_ir = valid.replace("@caller", "@outer", 1).replace(
+        "@provided", "@caller")
+    chain = module.collapse_tail_chain([(outer_ir, outer), (valid, caller)], provider)
+    assert chain["entry"] == "outer"
+    assert chain["terminal_provider"] == "provided"
+    assert chain["collapsed_frames"] == 2
+    assert chain["live_value_continuations"] == 0
     mutants = {
         valid.replace("ret i64 %2", "%3 = add i64 %2, 1\n  ret i64 %3"):
             "return contract mismatch",
@@ -96,6 +105,9 @@ def main() -> int:
     llvm_edge_tests(module)
 
     manifest = json.loads((package / "source-graph.manifest.json").read_text())
+    assert manifest["continuation_lowering"]["lowering"] == \
+        "source-proven-scalar-tail-chain-to-typed-call-v1"
+    assert manifest["continuation_lowering"]["collapsed_frames"] == 1
     assert manifest["counts"] == {
         "canonical_bpf": 2, "generated_imports": 1, "koperation": 0,
         "remaining_tu_entities_closed": False, "selected_functions": 2,
