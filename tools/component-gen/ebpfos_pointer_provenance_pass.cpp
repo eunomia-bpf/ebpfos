@@ -6454,18 +6454,11 @@ std::vector<ArenaMemberPointer> discover_arena_member_pointers(
         ? unique_invariant_failure_block(current.function, failure_effect)
         : nullptr;
     if (typed_source) {
-      if (!failure_block) {
-        LLVMTypeRef result = LLVMGetReturnType(
-            LLVMGlobalGetValueType(current.function));
-        if (LLVMGetTypeKind(result) != 8 || LLVMGetIntTypeWidth(result) != 32)
-          continue;
-        failure_block = LLVMAppendBasicBlockInContext(
-            context, current.function, "ebpfos.member.pointer.invalid");
-        LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
-        LLVMPositionBuilderAtEnd(builder, failure_block);
-        LLVMBuildRet(builder, LLVMConstInt(result, -14, 1));
-        LLVMDisposeBuilder(builder);
-      }
+      // Return width is not an errno contract.  Reuse only a failure effect
+      // already present in the source CFG; synthesizing -EFAULT here would
+      // alter valid boolean, count, enum, flags, and object-id functions.
+      if (!failure_block || !failure_effect)
+        continue;
       for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(current.function);
            block; block = LLVMGetNextBasicBlock(block)) {
         for (LLVMValueRef load = LLVMGetFirstInstruction(block); load;
@@ -9901,12 +9894,6 @@ guard_arena_offset(context, builder, relation.null_compare,
     const ArenaMemberPointer &relation = arena_member_pointers[index];
     const std::string identity = arena_member_pointer_identity(relation);
     std::string source_relation_identity = object_propagation_identity;
-    if (!relation.failure_effect)
-      source_relation_identity =
-          "llvm-source-copied-aggregate:" +
-          relation.source_functions.front() + ":" +
-          name(relation.function) + ":" +
-          std::to_string(relation.source_parameter_index);
     if (relation.parent_load) {
       std::vector<const ArenaMemberPointer *> parents;
       for (const ArenaMemberPointer &candidate : arena_member_pointers)
@@ -9922,16 +9909,12 @@ guard_arena_offset(context, builder, relation.null_compare,
             << escape(relation.relocation_symbol) << "\",\n"
             << "      \"fail_closed_on_ambiguity\": true,\n"
             << "      \"failure_effect\": \""
-            << escape(relation.failure_effect
-                          ? name(relation.failure_effect)
-                          : "bounded-i32-efault-return") << "\",\n"
+            << escape(name(relation.failure_effect)) << "\",\n"
             << "      \"function\": \""
             << escape(name(relation.function)) << "\",\n"
             << "      \"identity\": \"" << escape(identity) << "\",\n"
             << "      \"invalid_pointer_effect\": \""
-            << (relation.failure_effect
-                    ? "source-invariant-failure-effect"
-                    : "bounded-i32-efault-return") << "\",\n"
+            << "source-invariant-failure-effect\",\n"
             << "      \"load_instruction_ordinal\": "
             << relation.load_instruction_ordinal << ",\n"
             << "      \"member_pointer_depth\": "
@@ -9943,9 +9926,7 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"object_type\": \""
             << escape(relation.object_type_name) << "\",\n"
             << "      \"ownership_proof\": \""
-            << (relation.failure_effect
-                    ? "source-mutable-object-call-chain-and-runtime-arena-bound"
-                    : "source-copied-aggregate-and-runtime-arena-bound")
+            << "source-mutable-object-call-chain-and-runtime-arena-bound"
             << "\",\n"
             << "      \"relation_kind\": "
                "\"source-arena-member-pointer\",\n"

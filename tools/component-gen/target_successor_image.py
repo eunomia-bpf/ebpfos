@@ -3407,21 +3407,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         not record["object_type"].startswith("struct.") or
                         record["object_type"] ==
                         record["source_object_type"] or
-                        record["ownership_proof"] not in {
-                            "source-mutable-object-call-chain-and-runtime-arena-bound",
-                            "source-copied-aggregate-and-runtime-arena-bound"} or
+                        record["ownership_proof"] !=
+                            "source-mutable-object-call-chain-and-runtime-arena-bound" or
                         record["relation_kind"] !=
                         "source-arena-member-pointer" or
                         record["representation"] !=
                         "source-loaded-mutable-object" or
-                        record["invalid_pointer_effect"] not in {
-                            "source-invariant-failure-effect",
-                            "bounded-i32-efault-return"} or
+                        record["invalid_pointer_effect"] !=
+                            "source-invariant-failure-effect" or
                         not isinstance(record["failure_effect"], str) or
-                        not (record["failure_effect"].startswith(
-                                 "__ebpfos_koperation_") or
-                             record["failure_effect"] ==
-                                 "bounded-i32-efault-return") or
+                        not record["failure_effect"].startswith(
+                            "__ebpfos_koperation_") or
                         record["runtime_virtual_base"] !=
                         int(args.llvm_pointer_provenance_runtime_base, 0) or
                         record["runtime_arena_bytes"] !=
@@ -3796,20 +3792,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             arena_member_lineage = {}
             for record in arena_member_pointers:
                 if record["member_pointer_depth"] == 1:
-                    copied = record["ownership_proof"] == \
-                        "source-copied-aggregate-and-runtime-arena-bound"
-                    if ((copied and
-                         (not record["source_relation_identity"].startswith(
-                              "llvm-source-copied-aggregate:") or
-                          record["failure_effect"] !=
-                              "bounded-i32-efault-return")) or
-                        (not copied and
-                         (record["source_relation_identity"] !=
-                              mutable_propagation["identity"] or
-                          record["source_object_type"] !=
-                              mutable_propagation["object_type"] or
-                          record["source_functions"][0] not in
-                              mutable_propagation["consumer_functions"]))):
+                    if (record["source_relation_identity"] !=
+                            mutable_propagation["identity"] or
+                        record["source_object_type"] !=
+                            mutable_propagation["object_type"] or
+                        record["source_functions"][0] not in
+                            mutable_propagation["consumer_functions"]):
                         fail("LLVM arena member-pointer root lineage is invalid")
                 else:
                     parent = arena_member_lineage.get(
