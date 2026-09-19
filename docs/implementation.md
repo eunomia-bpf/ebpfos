@@ -1941,28 +1941,43 @@ target_upstream_jit_request.py:3306-3316
 
 So the deleted block did two things that cannot be separated by editing only the
 record: it rewrote the load to a `MOV <dst>, <src>` (carrying the container
-address in the loop register so the verifier sees pointer progress instead of a
-re-load) **and** recorded the original bytes as the native-restoration
-obligation. Re-publishing the record while leaving the load unmodified matches
-nothing and projects nothing.
+address in the loop register) **and** recorded the original bytes as the
+native-restoration obligation. Re-publishing the record while leaving the load
+unmodified matches nothing and projects nothing — the projection compares the
+8 bytes at `load["instruction"]` against the `MOV` placeholder
+(`target_upstream_jit_request.py:3306-3316`).
 
-That is the real tension to resolve, and it is a soundness question, not a
-mechanical one: the placeholder is admissible only where the load's result is
-used as the loop's carried pointer and never dereferenced as the pointee, and
-only with the exact native-restoration obligation attached. The old block
-applied it to *every* `pointer_load_candidates` entry (line 9077), which is what
-`07c9c47` correctly rejected. The scoped repair is to emit the placeholder and
-its record only for the loads that a sidecar traversal/masked-index relation
-actually authenticates as progress loads, so the same word is never both a
-verifier-only `MOV` and an executed dereference base.
+**Retraction: my first proposal here — re-emit the placeholder for only the
+relation-authenticated progress loads — is unsound and I am withdrawing it.**
+Two facts, both checkable, kill it:
 
-Until that is done, every traversal relation is dead metadata and `wake_up_var`'s
-list walk has no bound. Verification to run after the change: the projection
-count must go from 0 to non-zero, and `infinite loop detected at insn 64857`
-must not recur. Note `wake_up_var`'s own relation is *absent* from the current
-sidecar (334 traversal relations over 246 functions, none `wake_up_var`), so
-restoring the input is necessary but may not be sufficient for this exact loop;
-that distinction must be measured, not assumed.
+1. `07c9c47`'s own `docs/implementation.md` text states the rule: *"do not
+   restore placeholder calls to recover a misleading compiler PASS, or retag the
+   scalar in Python."* What I proposed is precisely the second clause.
+2. The candidate set the placeholder would draw from is not "harmless loop
+   carriers": `pointer_load_candidates` admits a load only when
+   `register_result_is_dereferenced(...)` is **true** (line 9059). In
+   `__lookup_mnt` the progress load's value is used as a pointer base
+   (`%21 = getelementptr ..., ptr %20` before `%30 = load ptr, ptr %20`), so
+   substituting the container address is an *executed* change of a dereference
+   base, not a verifier-only projection.
+
+So "make `verifier_pointer_traversal_projections` non-zero again" is not
+achievable by restoring the deleted input; that input was a retag, and the retag
+is what `07c9c47` correctly removed. The projection mechanism as written
+(`3306-3316`) *requires* the retag, which means the mechanism itself is coupled
+to the unsound device and cannot be revived as-is.
+
+The honest statement of the frontier: the loop bound was previously obtained by
+an unsound substitution, so the *previous* non-zero projection count is not a
+target to restore. `wake_up_var`'s list walk needs a bound that the source/LLVM
+side proves about the real load — a progress relation over the actual loaded
+pointer — and the packer may only publish it if the value it carries is the
+loaded pointer, not the container. That is a source-representation change
+(the relation must make the loop-carried pointer's progress verifier-visible),
+not a packer flag. Note also that `wake_up_var`'s own relation is *absent* from
+the current sidecar (334 traversal relations over 246 functions, none
+`wake_up_var`), so even a sound revival would not by itself bound this loop.
 
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
