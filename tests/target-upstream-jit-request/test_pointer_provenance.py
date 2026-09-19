@@ -341,6 +341,16 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_arena_member_cast_reuses_source_failure_effect(self):
+    source = PASS.read_text()
+    member_discovery = source[
+        source.index("std::vector<ArenaMemberPointer> discover_arena_member_pointers"):
+        source.index("std::string arena_member_pointer_identity")]
+    self.assertIn("if (!failure_block || !failure_effect)", member_discovery)
+    self.assertNotIn("LLVMBuildRet", member_discovery)
+    self.assertNotIn("-14", member_discovery)
+    self.assertNotIn("bounded-i32-efault-return", source)
+
   def test_pointer_load_lowering_preserves_alignment_and_volatility(self):
     source = '''target triple = "bpf"
 @slot = external global ptr
