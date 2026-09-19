@@ -119,8 +119,13 @@ static int load_walk(void)
 	 * deadline. */
 	int mg = n;
 	code[n++] = I(BPF_JMP|BPF_JCOND, 0, BPF_MAY_GOTO, 0, 0);
-	/* real backedge -> loop header */
-	code[n++] = I(BPF_JMP|BPF_JA, 0, 0, L - (n + 1), 0);
+	/* real backedge -> loop header. The offset must come from the index
+	 * this instruction occupies: `L - (n + 1)` inside the push reads n
+	 * unsequenced against the increment, and this toolchain increments
+	 * first, so it targets L - 1 (the count initialisation) and resets the
+	 * visited counter every iteration. */
+	int backedge = n;
+	code[n++] = I(BPF_JMP|BPF_JA, 0, 0, L - (backedge + 1), 0);
 	/* END trampoline: one plain jump to the store/exit tail, so the
 	 * may_goto target is never the middle of an LDDW. */
 	int tramp = n;
