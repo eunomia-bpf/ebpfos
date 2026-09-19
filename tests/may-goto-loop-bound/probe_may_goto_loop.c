@@ -11,7 +11,13 @@ int main(void){
   c[n++]=I(BPF_ALU64|BPF_ADD|BPF_K,0,0,0,1);
   int mg=n;
   c[n++]=I(BPF_JMP|BPF_JCOND,0,BPF_MAY_GOTO,1,0);   /* off=1 -> runtime target mg+2 */
-  c[n++]=I(BPF_JMP|BPF_JA,0,0,L-(n),0);             /* backedge to L */
+  /* backedge to L. The offset must come from the index this instruction
+   * occupies: `L-(n)` inside the push reads n unsequenced against the
+   * increment. It happens to evaluate correctly on this toolchain, but the
+   * sibling probes' `L-(n+1)` form compiled to a target one instruction low
+   * (9bb94a2, 5049ad1), so save the index explicitly. */
+  int backedge=n;
+  c[n++]=I(BPF_JMP|BPF_JA,0,0,L-(backedge+1),0);    /* backedge to L */
   c[n++]=I(BPF_JMP|BPF_EXIT,0,0,0,0);
   (void)mg; (void)n;
   memset(&a,0,sizeof(a)); memset(log_buffer,0,sizeof(log_buffer));
