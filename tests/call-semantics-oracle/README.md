@@ -30,22 +30,25 @@ are always reported separately, and the counts appear as
 | effect multiplicity | three calls leave three increments | zero |
 | target discrimination | the selected admitted target's witness, and only it | — |
 | out-of-set selector | reaches the fallback, calls nothing | — |
+| synchronising effect | an atomic fetch-add whose fetched previous value the caller also sees | both words stay zero |
 | callee-created lifetime | a reference acquired in the callee, released by the caller | rejected at load |
 
 ## Cases and measured result
 
-`results/call-semantics-oracle-kvm-20260919`, `CALL_ORACLE_PASS:
+`results/call-semantics-oracle-kvm-20260919-v3`, `CALL_ORACLE_PASS:
 execution-backed`, `executed_claim_groups=4 load_only_claim_groups=0`:
 
 * `REAL_CALL` — three real `BPF_PSEUDO_CALL`s to a callee: all four claims
   satisfied.
 * `PLACEHOLDER` — **the regression**. The same program with the call site
   rewritten exactly as the packer rewrites it. It loads, and it fails all four
-  claims (`return NOT derived from arguments: 366e4282`, want `aa`). If this case
-  ever satisfies the oracle, the oracle is broken.
+  claims — arguments, return (`42726b94`, want `aa`), mutation, multiplicity and
+  the atomic effect. If this case ever satisfies the oracle, the oracle is
+  broken.
 * `DISPATCH` — a bounds-checked selector loaded from the arena chooses one of two
   admitted targets. Selecting A runs A and not B, selecting B runs B and not A,
-  and selector 7 reaches the fallback with no callee run. This is the shape an
+  running B while asserting A's contract is reported as a mismatch rather than
+  passed, and selector 7 reaches the fallback with no callee run. This is the shape an
   erased indirect call has to take, because a `callx` through a loaded register
   is rejected with `unknown opcode 8d` at processed 0 insns
   (`tests/pointer-lifetime-invariant`).

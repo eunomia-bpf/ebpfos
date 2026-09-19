@@ -41,7 +41,9 @@
 #define S_COUNTER   8
 #define S_FALLBACK  9
 #define S_REFERENCE 10
-#define S_WORDS     12
+#define S_LOCKWORD  11
+#define S_PREVIOUS  12
+#define S_WORDS     14
 
 #define ARG2 0x11
 #define ARG3 0x22
@@ -89,6 +91,13 @@ static int emit_callee(struct bpf_insn *c, int n, unsigned long witness, int cou
 		c[n++] = I(BPF_LDX|BPF_DW|BPF_MEM, 0, 1, S_COUNTER * 8, 0);
 		c[n++] = I(BPF_ALU64|BPF_ADD|BPF_K, 0, 0, 0, 1);
 		c[n++] = I(BPF_STX|BPF_DW|BPF_MEM, 1, 0, S_COUNTER * 8, 0);
+		/* a synchronising effect only the real callee can have: an atomic
+		 * read-modify-write, whose fetched previous value the caller also
+		 * sees. A placeholder leaves both words at zero. */
+		c[n++] = I(BPF_ALU64|BPF_MOV|BPF_K, 0, 0, 0, 1);
+		c[n++] = I(BPF_STX|BPF_ATOMIC|BPF_DW, 1, 0, S_LOCKWORD * 8,
+			   BPF_ADD | BPF_FETCH);
+		c[n++] = I(BPF_STX|BPF_DW|BPF_MEM, 1, 0, S_PREVIOUS * 8, 0);
 	}
 	/* return r2 + r3 + r4 + r5 */
 	c[n++] = I(BPF_ALU64|BPF_MOV|BPF_X, 0, 2, 0, 0);
@@ -325,8 +334,15 @@ static int oracle(const char *name, unsigned long *a, int calls, unsigned long w
 		       name, a[S_COUNTER], calls);
 		bad++;
 	}
-	printf("  %s oracle: %s (%d of 4 claims failed)\n", name,
-	       bad ? "NOT SATISFIED" : "satisfied", bad);
+	if (calls && (a[S_LOCKWORD] != (unsigned long)calls ||
+		      a[S_PREVIOUS] != (unsigned long)calls - 1)) {
+		printf("  %s atomic effect NOT visible: word=%lu fetched=%lu "
+		       "(want %d and %d)\n", name, a[S_LOCKWORD], a[S_PREVIOUS],
+		       calls, calls - 1);
+		bad++;
+	}
+	printf("  %s oracle: %s (%d of %d claims failed)\n", name,
+	       bad ? "NOT SATISFIED" : "satisfied", bad, calls ? 5 : 3);
 	return bad;
 }
 
@@ -426,6 +442,18 @@ int main(void)
 			if (arena[S_WITNESS_A]) {
 				puts("CALL_ORACLE_FAIL: target A ran when B was selected");
 				failures++;
+			}
+			/* the wrong admitted target is detected as such: run B
+			 * while asserting A's contract, and require the oracle
+			 * to report the mismatch rather than pass it. */
+			clear(arena);
+			arena[S_SELECTOR] = 1;
+			run_case("DISPATCH_WRONG_TARGET", fd);
+			if (!oracle("DISPATCH_WRONG_TARGET", arena, 0, WITNESS_A)) {
+				puts("CALL_ORACLE_FAIL: the wrong target satisfied A's contract");
+				failures++;
+			} else {
+				puts("  DISPATCH_WRONG_TARGET correctly fails A's contract");
 			}
 			clear(arena);
 			arena[S_SELECTOR] = 7;
