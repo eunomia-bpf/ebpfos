@@ -2860,6 +2860,64 @@ coordinated readers. No consumer restores a verifier-only rewrite
 (`grep -c manifest cmd/ebpfos-upstream-jit-compiler.c` = 0), so any such
 increment must be runtime-correct, not admission-only.
 
+## Pointer and lifetime obligations of the frontier loop (2026-09-19)
+
+**Measured: the `wake_up_var` loop has no missing pointer or lifetime fact; its
+only unmet obligation is termination.** Every dereference in its cycle is through
+`PTR_TO_ARENA`, and that type carries no verifier obligation at all:
+`check_mem_access` does no bounds or offset check for it
+(`kernel/kernel/bpf/verifier.c:7165`), `check_ptr_alignment` returns 0 (`:5861`),
+any arithmetic is allowed (`:15710`), and `addr_space_cast` turns an arbitrary
+unknown scalar into one (`:15917`). Containment is architectural — the arena
+reserves `SZ_4G + GUARD_SZ` of kernel VA (`kernel/bpf/arena.c:46`) and the JIT
+gives every arena access an exception fixup (`arch/x86/net/bpf_jit_comp.c:2275`,
+`:1513`). So a freed node or a garbage `next` word can only produce another
+contained arena access, which is the same obligation the first iteration already
+discharges. No distinct-node proof and no arena-extent trip bound is needed for
+safety, and neither is sound for termination.
+
+`tests/pointer-lifetime-invariant/` measures this rather than arguing it, in
+real KVM on two kernels. `WILD` dereferences a never-mapped arena offset for read
+and write: the verifier accepts it, the program survives both faults and the load
+yields 0. `WALK` and `WALK_CALL` reproduce the frontier rejection in 21 and 23
+instructions with its exact signature (`cur state` identical to `old state`), the
+second including the in-body call and its exit edge. In invariant mode
+(`BPF_F_EBPFOS_INVARIANTS`, kernel `23aed229f`) both verify, while the same
+programs without the flag are still rejected — and seven negatives stay rejected
+in invariant mode, each for its own memory-safety reason: a growing stack
+pointer, a growing map-value offset, an arena-loaded word used as a map-value
+offset, a second-iteration stack write, an unreleased reference across the
+backedge, and a pointer released in iteration 1 and used in iteration 2.
+Evidence: `results/pointer-lifetime-kvm-20260919-v5` (unpatched, walks execute
+for 6 iterations) and `results/pointer-lifetime-patched-kvm-20260919-v3`.
+
+**Separately, and not about the loop: 6,149 of the verified program's call sites
+are `bpf_ktime_get_ns` placeholders, and 2,414 of them record no obligation.**
+Decoding `.build/tujr-bounded-memory-v6-auth7/program.bpf.bin` against the
+manifest's 7,112 call relocations:
+
+```
+call ktime placeholder  3735 compiler-call    (publication_requires_hash_bound_native_emit)
+                        2150 component-call   (no publication obligation)
+                         264 indirect-component-call (no publication obligation)
+real pseudo-call         476 pointer-result / bounded-memset / bounded-scalar
+```
+
+A component call keeps a real `pseudo-call` only when the callee body is packed
+(`target_upstream_jit_request.py:9459-9498`); every canonical indirect call is
+replaced outright (`:9207-9231`). The frontier cycle's single call is one of
+them: packed 64852 loads `curr->func` into r5, which is then unused, and packed
+64858 is the projected indirect call (`target_register: 5`). `__wake_up_common`
+uses `list_for_each_entry_safe_from` because that callback may unlink and free
+`curr`, so the projection also removes the only intra-loop mutation — which is a
+second reason this cycle's safety is trivially closed, and a warning that a
+*restored* program is not covered by it. `grep` finds no consumer of
+`generated-indirect-component-call-relocation` outside the producer and its
+`docs/tmp` snapshot. The request already reports `execution_ready = False`, so
+this is a statement about what upstream is certifying today, not about a shipped
+program.
+
+
 ## Current TODO (outcome-level)
 
 1. Close actual component admission and artifact integration. The v52 export
