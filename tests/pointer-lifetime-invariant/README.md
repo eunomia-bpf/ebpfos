@@ -103,7 +103,13 @@ inconclusive rather than counting it.
 
 ## Measured
 
-`results/pointer-lifetime-kvm-20260919-v5` — unpatched
+`results/pointer-lifetime-unpatched-final-kvm-20260919` — unpatched
+`kernel-x86_64-arena-storage` with every case, `POINTER_LIFETIME_PROBE_PASS`
+(the invariant-mode cases report the flag as unsupported and run the negatives in
+ordinary mode; `unknown opcode 8d` reproduces there too, so it is not specific to
+the patched kernel). `results/pointer-lifetime-callback-kvm-20260919` — compiler
+kernel with the callback/lock and authority cases.
+`results/pointer-lifetime-kvm-20260919-v5` — earlier unpatched
 `kernel-x86_64-arena-storage`, `POINTER_LIFETIME_PROBE_PASS`, including the
 executed walks. `results/pointer-lifetime-patched-kvm-20260919-v4` — the
 compiler kernel at `23aed229f`, `POINTER_LIFETIME_PROBE_PASS` with three
