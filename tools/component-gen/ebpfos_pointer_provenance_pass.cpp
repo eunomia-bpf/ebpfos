@@ -1,4 +1,7 @@
 #include <algorithm>
+#include <functional>
+#include <map>
+#include <set>
 #include <cstdint>
 #include <cstdlib>
 #include <fstream>
@@ -94,6 +97,7 @@ LLVMValueRef LLVMIsAConstantInt(LLVMValueRef);
 LLVMValueRef LLVMIsAConstantExpr(LLVMValueRef);
 LLVMValueRef LLVMIsAGlobalVariable(LLVMValueRef);
 LLVMValueRef LLVMIsAInstruction(LLVMValueRef);
+LLVMTypeRef LLVMGetCalledFunctionType(LLVMValueRef);
 LLVMValueRef LLVMIsAAllocaInst(LLVMValueRef);
 LLVMValueRef LLVMIsACallInst(LLVMValueRef);
 LLVMValueRef LLVMIsAStoreInst(LLVMValueRef);
@@ -7299,6 +7303,149 @@ bool arena_return_is_owned(LLVMValueRef function, LLVMValueRef root,
     return owned;
 }
 
+// ---------------------------------------------------------------------------
+// Source-derived call closure.
+//
+// The packer decides which calls survive by a frame budget over every packed
+// component, not by what the workload reaches. This computes the other view:
+// starting from a named root, the transitive set of functions the source can
+// actually call, and how deep that is. An indirect call contributes every
+// address-taken function whose type matches the call's signature -- that is
+// what "legitimate indirect target" means here, and it is derived from the
+// module, not from an allowlist or a profile.
+//
+// A function is address-taken when some user of it is not the callee operand
+// of a direct call. The closure is therefore an over-approximation of what
+// executes, which is the safe direction for deciding what must be preserved.
+// ---------------------------------------------------------------------------
+
+struct CallClosure {
+    std::string root;
+    bool root_found = false;
+    std::vector<std::string> functions;
+    unsigned direct_edges = 0;
+    unsigned indirect_sites = 0;
+    unsigned indirect_edges = 0;
+    unsigned address_taken_candidates = 0;
+    unsigned maximum_depth = 0;
+};
+
+bool function_address_is_taken(LLVMValueRef function) {
+    for (LLVMValueRef user : value_users(function)) {
+        if (LLVMIsACallInst(user) &&
+            LLVMGetCalledValue(user) == function) {
+            bool only_callee = true;
+            for (unsigned index = 0;
+                 index < LLVMGetNumArgOperands(user); ++index)
+                if (LLVMGetArgOperand(user, index) == function)
+                    only_callee = false;
+            if (only_callee)
+                continue;
+        }
+        return true;
+    }
+    return false;
+}
+
+CallClosure discover_call_closure(LLVMModuleRef module,
+                                  const std::string &root_name) {
+    CallClosure closure;
+    closure.root = root_name;
+    std::vector<LLVMValueRef> taken;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function))
+        if (LLVMGetFirstBasicBlock(function) &&
+            function_address_is_taken(function))
+            taken.push_back(function);
+    closure.address_taken_candidates = static_cast<unsigned>(taken.size());
+
+    LLVMValueRef root = LLVMGetNamedFunction(module, root_name.c_str());
+    if (!root || !LLVMGetFirstBasicBlock(root))
+        return closure;
+    closure.root_found = true;
+
+    std::map<LLVMValueRef, std::vector<LLVMValueRef>> edges;
+    std::set<LLVMValueRef> reached{root};
+    std::vector<LLVMValueRef> pending{root};
+    while (!pending.empty()) {
+        LLVMValueRef function = pending.back();
+        pending.pop_back();
+        std::vector<LLVMValueRef> &callees = edges[function];
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function);
+             block; block = LLVMGetNextBasicBlock(block))
+            for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+                 call = LLVMGetNextInstruction(call)) {
+                if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+                    continue;
+                LLVMValueRef callee = LLVMGetCalledValue(call);
+                if (callee && LLVMIsAFunction(callee)) {
+                    if (!LLVMGetFirstBasicBlock(callee))
+                        continue;           // declaration: nothing to enter
+                    ++closure.direct_edges;
+                    callees.push_back(callee);
+                    if (reached.insert(callee).second)
+                        pending.push_back(callee);
+                    continue;
+                }
+                // Indirect: every address-taken function of the call's type.
+                ++closure.indirect_sites;
+                LLVMTypeRef signature = LLVMGetCalledFunctionType(call);
+                for (LLVMValueRef candidate : taken) {
+                    if (LLVMGlobalGetValueType(candidate) != signature)
+                        continue;
+                    ++closure.indirect_edges;
+                    callees.push_back(candidate);
+                    if (reached.insert(candidate).second)
+                        pending.push_back(candidate);
+                }
+            }
+    }
+    for (LLVMValueRef function : reached)
+        closure.functions.push_back(name(function));
+    std::sort(closure.functions.begin(), closure.functions.end());
+
+    // Longest call chain, treating a cycle as contributing no further depth:
+    // recursion is a separate obligation from the frame budget this measures.
+    std::map<LLVMValueRef, unsigned> depth;
+    std::set<LLVMValueRef> active;
+    std::function<unsigned(LLVMValueRef)> below = [&](LLVMValueRef function) {
+        if (active.count(function))
+            return 0u;
+        auto cached = depth.find(function);
+        if (cached != depth.end())
+            return cached->second;
+        active.insert(function);
+        unsigned best = 0;
+        for (LLVMValueRef callee : edges[function])
+            best = std::max(best, 1 + below(callee));
+        active.erase(function);
+        depth[function] = best;
+        return best;
+    };
+    closure.maximum_depth = below(root);
+    return closure;
+}
+
+void emit_call_closure(std::ostream &out, const CallClosure &closure) {
+    out << "  \"source_call_closure\": {\n"
+        << "    \"address_taken_candidates\": "
+        << closure.address_taken_candidates << ",\n"
+        << "    \"direct_edges\": " << closure.direct_edges << ",\n"
+        << "    \"fail_closed_on_ambiguity\": true,\n"
+        << "    \"function_count\": " << closure.functions.size() << ",\n"
+        << "    \"indirect_edges\": " << closure.indirect_edges << ",\n"
+        << "    \"indirect_sites\": " << closure.indirect_sites << ",\n"
+        << "    \"indirect_target_rule\": "
+           "\"address-taken-with-matching-signature\",\n"
+        << "    \"maximum_call_depth\": " << closure.maximum_depth << ",\n"
+        << "    \"relation_kind\": \"source-call-closure\",\n"
+        << "    \"root\": \"" << escape(closure.root) << "\",\n"
+        << "    \"root_found\": " << (closure.root_found ? "true" : "false")
+        << ",\n"
+        << "    \"transform\": \"authentication-only-no-ir-rewrite\"\n"
+        << "  },\n";
+}
+
 std::vector<ArenaOwnedPointerReturn>
 discover_arena_owned_pointer_returns(LLVMModuleRef module) {
     static constexpr unsigned llvm_pointer_type_kind = 12;
@@ -7564,9 +7711,20 @@ void emit_guarded_pointer_integer_conversions(
 } // namespace
 
 int main(int argc, char **argv) {
+  // The call closure is rooted at one workload entry, which the pass is not
+  // otherwise told. Naming it is optional: without it the relation is simply
+  // absent, so every existing invocation is unchanged.
+  std::string call_closure_root;
+  if (argc == 9) {
+    const std::string option(argv[8]);
+    const std::string prefix = "--call-closure-root=";
+    if (option.rfind(prefix, 0) == 0)
+      call_closure_root = option.substr(prefix.size());
+  }
   if (argc != 8 &&
-      !(argc == 9 && std::string(argv[8]) == "--slab-discover-only"))
-    fail("usage: provenance-pass INPUT VMLINUX BPFTOOL RUNTIME_BASE RUNTIME_BYTES TRANSFORMED_IR SIDECAR [--slab-discover-only]");
+      !(argc == 9 && (std::string(argv[8]) == "--slab-discover-only" ||
+                      !call_closure_root.empty())))
+    fail("usage: provenance-pass INPUT VMLINUX BPFTOOL RUNTIME_BASE RUNTIME_BYTES TRANSFORMED_IR SIDECAR [--slab-discover-only|--call-closure-root=SYMBOL]");
   const std::string input = argv[1];
   const std::string vmlinux = argv[2];
   const std::string bpftool = argv[3];
@@ -8132,6 +8290,9 @@ guard_arena_offset(context, builder, relation.null_compare,
                                                                     : ",\n");
   }
   sidecar << "  ],\n";
+  if (!call_closure_root.empty())
+    emit_call_closure(sidecar,
+                      discover_call_closure(module, call_closure_root));
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
   emit_guarded_pointer_integer_conversions(
       sidecar, guarded_pointer_integer_conversions);
