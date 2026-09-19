@@ -1598,6 +1598,40 @@ def verified_koperation_sret_result_retry_latch(
     return (*binding, frame_pointer, frame_offset, loop_start)
 
 
+def bpf_arena_owned_return_call_places(
+        selected: Sequence[Mapping[str, Any]],
+        direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
+        pointer_result_places: set[int],
+        relations: Sequence[Mapping[str, Any]]
+        ) -> tuple[set[int], set[str]]:
+    """Dropped call places whose callee's return is certified arena-owned.
+
+    The LLVM `arena-owned-pointer-return` relation certifies, per function,
+    that every value it returns is an object the successor owns. A packed
+    component can stand for several LLVM functions, so a place qualifies only
+    when *every* name it carries is certified: one unanalysed or refused alias
+    means the component can return something whose representation the
+    certificate does not describe, and the site keeps the default model.
+    """
+    certified = {relation["function"]: relation for relation in relations
+                 if isinstance(relation, Mapping) and relation.get(
+                     "arena_owned") is True}
+    places: set[int] = set()
+    identities: set[str] = set()
+    for owner in selected:
+        for place, provider in direct_sites.get(owner["id"], {}).items():
+            if place not in pointer_result_places:
+                continue
+            names = list(provider.get("aliases") or [])
+            matched = [certified[name] for name in names
+                       if name in certified]
+            if not names or len(matched) != len(names):
+                continue
+            places.add(place)
+            identities.update(relation["identity"] for relation in matched)
+    return places, identities
+
+
 def bpf_projected_constant_is_unobservable(
         code: bytes, owner: Mapping[str, Any], place: int, register: int,
         arena_cast_sites: frozenset[tuple[int, int]] = frozenset(),
@@ -8966,8 +9000,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     scalar_pointer_offset_candidates.append(candidate)
                 continue
             pointer_load_candidates.append(candidate)
+    arena_owned_return_places, arena_owned_return_identities = \
+        bpf_arena_owned_return_call_places(
+            selected, direct_sites, pointer_result_places,
+            pointer_provenance.get("arena_owned_pointer_returns", []))
+
     pointer_result_entry = None
     pointer_result_identity = None
+    pointer_result_word_entry = None
+    pointer_result_word_identity = None
     bounded_scalar_entry = None
     bounded_scalar_identity = None
     bounded_scalar_stub = None
@@ -8984,28 +9025,41 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         verifier_terminations += 1
     if pointer_result_places or pointer_result_portal_places:
         pointer_result_entry = len(program)
-        # Model a dropped pointer-returning call by the value the successor
-        # actually returns: a stored pointer word, which is an arena user
-        # address (RUNTIME_LAYOUT_ARENA_USER_BASE + object offset). Handing
-        # back the slot-1 map value instead returns a host ARRAY address,
-        # which is not an equivalent representation across calls or ptrtoint
-        # -- the same reason a certified arena root is materialised as its
-        # successor address. It is also why every object allocated through
-        # this stub reaches __pa() as a PTR_TO_MAP_VALUE and is rejected
-        # doing address arithmetic; a loaded word is a scalar there, and the
-        # existing arena-cast lowering supplies the ADDR_SPACE_CAST wherever
-        # it is dereferenced.
-        placeholder = bytearray(32)
+        # Default model for a dropped pointer-returning call: the slot-1 map
+        # value. It is a host ARRAY address, not the arena user address the
+        # successor stores and passes, so a call site only keeps it when the
+        # callee's return is not certified below.
+        placeholder = bytearray(24)
         placeholder[0] = BPF_LDDW
         placeholder[1] = BPF_PSEUDO_MAP_VALUE << 4
         struct.pack_into("<i", placeholder, 4, 1)
-        placeholder[16] = BPF_LDX_DW
-        placeholder[24] = BPF_EXIT
+        placeholder[16] = BPF_EXIT
         program.extend(placeholder)
         verifier_terminations += 1
         pointer_result_identity = source_component.stable_id(
             "upstream-verifier-pointer-result-component-v1",
             "successor-runtime-layout", 1, 0, bytes(placeholder))
+        if arena_owned_return_places:
+            # Certified model: the callee's LLVM return provenance is
+            # `arena-owned-pointer-return`, so the value it hands back is an
+            # object the successor owns, and the successor holds those as
+            # RUNTIME_LAYOUT_ARENA_USER_BASE + offset -- a stored word. A
+            # loaded word is a scalar for address arithmetic and the existing
+            # arena-cast lowering supplies the ADDR_SPACE_CAST wherever it is
+            # dereferenced. Only sites named by the relation reach this stub.
+            pointer_result_word_entry = len(program)
+            word_placeholder = bytearray(32)
+            word_placeholder[0] = BPF_LDDW
+            word_placeholder[1] = BPF_PSEUDO_MAP_VALUE << 4
+            struct.pack_into("<i", word_placeholder, 4, 1)
+            word_placeholder[16] = BPF_LDX_DW
+            word_placeholder[24] = BPF_EXIT
+            program.extend(word_placeholder)
+            verifier_terminations += 1
+            pointer_result_word_identity = source_component.stable_id(
+                "upstream-verifier-arena-owned-pointer-result-component-v1",
+                "successor-runtime-layout", 1, 0, bytes(word_placeholder),
+                *sorted(arena_owned_return_identities))
 
     program[0] = BPF_MOV64_IMM
     program[8] = BPF_JEQ_IMM
@@ -9115,7 +9169,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     struct.pack_into("<i", program, output_place + 4,
                                      displacement)
                 elif pointer_result:
-                    displacement = (pointer_result_entry - output_place) // 8 - 1
+                    pointer_result_target = (
+                        pointer_result_word_entry
+                        if source_place in arena_owned_return_places
+                        else pointer_result_entry)
+                    displacement = (
+                        pointer_result_target - output_place) // 8 - 1
                     program[output_place + 1] = BPF_PSEUDO_CALL << 4
                     struct.pack_into("<i", program, output_place + 4,
                                      displacement)
@@ -9141,7 +9200,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 elif pointer_result:
                     binding.update({
                         "verifier_placeholder_identity":
-                            pointer_result_identity,
+                            pointer_result_word_identity
+                            if source_place in arena_owned_return_places
+                            else pointer_result_identity,
+                        "arena_owned_return_model":
+                            source_place in arena_owned_return_places,
                         "publication_requires_identity_bound_native_call": True,
                     })
                 calls.append(binding)
@@ -9313,7 +9376,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         struct.pack_into("<i", program, output_place + 4,
                                          displacement)
                     elif pointer_result:
-                        displacement = (pointer_result_entry - output_place) // 8 - 1
+                        pointer_result_target = (
+                            pointer_result_word_entry
+                            if source_place in arena_owned_return_places
+                            else pointer_result_entry)
+                        displacement = (
+                            pointer_result_target - output_place) // 8 - 1
                         program[output_place + 1] = BPF_PSEUDO_CALL << 4
                         struct.pack_into("<i", program, output_place + 4,
                                          displacement)
@@ -9340,7 +9408,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     elif pointer_result:
                         binding.update({
                             "verifier_placeholder_identity":
-                                pointer_result_identity,
+                                pointer_result_word_identity
+                                if source_place in arena_owned_return_places
+                                else pointer_result_identity,
+                            "arena_owned_return_model":
+                                source_place in arena_owned_return_places,
                             "publication_requires_identity_bound_native_call": True,
                         })
                     calls.append(binding)
@@ -11862,6 +11934,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         subprogram_entries.add(bounded_scalar_entry // 8)
     if pointer_result_entry is not None:
         subprogram_entries.add(pointer_result_entry // 8)
+    if pointer_result_word_entry is not None:
+        subprogram_entries.add(pointer_result_word_entry // 8)
     verifier_call_frames = maximum_verifier_call_frames(
         bytes(program), sorted(subprogram_entries),
         {record["instruction"] for record in kfunc_calls})
@@ -11913,6 +11987,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "arena": "successor-runtime-layout", "arena_slot": 1,
             "arena_offset": 0, "native_fallback": 0,
         } if pointer_result_entry is not None else None),
+        "verifier_arena_owned_pointer_result_placeholder": ({
+            "identity": pointer_result_word_identity,
+            "entry_instruction": pointer_result_word_entry // 8,
+            "arena": "successor-runtime-layout", "arena_slot": 1,
+            "arena_offset": 0, "native_fallback": 0,
+            "returned_value": "successor-arena-user-address-word",
+            "source_relation_identities": sorted(
+                arena_owned_return_identities),
+            "bound_call_sites": len(arena_owned_return_places),
+        } if pointer_result_word_entry is not None else None),
         "verifier_bounded_scalar_placeholder": ({
             "identity": bounded_scalar_identity,
             "entry_instruction": bounded_scalar_entry // 8,

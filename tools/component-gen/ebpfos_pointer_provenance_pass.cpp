@@ -7172,104 +7172,131 @@ struct ArenaOwnedPointerReturn {
     std::vector<std::string> callees;
 };
 
-std::string arena_return_provenance(LLVMValueRef function, LLVMValueRef value,
-                                    unsigned depth,
-                                    std::vector<LLVMValueRef> &seen,
-                                    bool &owned,
-                                    std::vector<std::string> &callees) {
-    static constexpr unsigned maximum_return_depth = 4;
+// Walk the whole value graph rather than a bounded prefix: a depth limit
+// refuses deep allocator chains for no reason other than their depth, and a
+// revisit is the same value again, so a cycle through a phi contributes
+// nothing and terminates. `owned` stays true only if no reached value can
+// name memory the successor does not own.
+bool arena_return_is_owned(LLVMValueRef function, LLVMValueRef root,
+                           std::vector<std::string> &callees,
+                           std::vector<std::string> &provenance) {
     static constexpr unsigned llvm_getelementptr_opcode = 29;
     static constexpr unsigned llvm_inttoptr_opcode = 40;
     static constexpr unsigned llvm_bitcast_opcode = 41;
     static constexpr unsigned llvm_addrspacecast_opcode = 60;
-    if (!value || depth > maximum_return_depth ||
-        std::find(seen.begin(), seen.end(), value) != seen.end()) {
-        owned = false;
-        return "unowned-depth-or-cycle";
-    }
-    seen.push_back(value);
-    if (LLVMIsNull(value)) {
-        owned = true;
-        return "null";
-    }
-    if (LLVMIsAGlobalVariable(value)) {
-        owned = true;
-        return "successor-global:" + name(value);
-    }
-    if (LLVMIsAConstantExpr(value)) {
-        const unsigned opcode = LLVMGetConstOpcode(value);
+    // The source's own non-dereferenceable sentinel window. kmalloc returns
+    // ZERO_SIZE_PTR for a zero-size request and every consumer tests it with
+    // ZERO_OR_NULL_PTR, the `< 0x11` guard this pass already authenticates as
+    // a non-NULL guard. Such a value never reaches a dereference, so it
+    // constrains the representation no more than NULL does.
+    static constexpr uint64_t zero_or_null_ptr_limit = 0x11;
+    bool owned = true;
+    std::vector<LLVMValueRef> pending{root};
+    std::vector<LLVMValueRef> seen;
+    auto note = [&provenance](const std::string &text) {
+        provenance.push_back(text);
+    };
+    while (!pending.empty()) {
+        LLVMValueRef value = pending.back();
+        pending.pop_back();
+        if (!value ||
+            std::find(seen.begin(), seen.end(), value) != seen.end())
+            continue;
+        seen.push_back(value);
+        if (LLVMIsNull(value)) {
+            note("null");
+            continue;
+        }
+        if (LLVMIsAGlobalVariable(value)) {
+            note("successor-global:" + name(value));
+            continue;
+        }
+        if (LLVMIsAConstantExpr(value)) {
+            const unsigned opcode = LLVMGetConstOpcode(value);
+            if (opcode == llvm_getelementptr_opcode ||
+                opcode == llvm_bitcast_opcode ||
+                opcode == llvm_addrspacecast_opcode) {
+                pending.push_back(LLVMGetOperand(value, 0));
+                continue;
+            }
+            if (opcode == llvm_inttoptr_opcode &&
+                LLVMIsAConstantInt(LLVMGetOperand(value, 0)) &&
+                LLVMConstIntGetZExtValue(LLVMGetOperand(value, 0)) <
+                    zero_or_null_ptr_limit) {
+                note("zero-or-null-sentinel");
+                continue;
+            }
+            owned = false;
+            note("unowned-constant-opcode:" + std::to_string(opcode));
+            continue;
+        }
+        if (!LLVMIsAInstruction(value)) {
+            owned = false;
+            note("unowned-non-instruction");
+            continue;
+        }
+        bool parameter = false;
+        for (unsigned index = 0; index < LLVMCountParams(function); ++index)
+            if (LLVMGetParam(function, index) == value) {
+                owned = false;
+                note("unowned-parameter:" + std::to_string(index));
+                parameter = true;
+                break;
+            }
+        if (parameter)
+            continue;
+        const unsigned opcode = LLVMGetInstructionOpcode(value);
         if (opcode == llvm_getelementptr_opcode ||
             opcode == llvm_bitcast_opcode ||
-            opcode == llvm_addrspacecast_opcode)
-            return arena_return_provenance(function,
-                                           LLVMGetOperand(value, 0),
-                                           depth + 1, seen, owned, callees);
-        owned = false;
-        return "unowned-constant-opcode:" + std::to_string(opcode);
-    }
-    if (!LLVMIsAInstruction(value)) {
-        owned = false;
-        return "unowned-non-instruction";
-    }
-    const unsigned opcode = LLVMGetInstructionOpcode(value);
-    if (opcode == llvm_getelementptr_opcode ||
-        opcode == llvm_bitcast_opcode || opcode == llvm_addrspacecast_opcode)
-        return arena_return_provenance(function, LLVMGetOperand(value, 0),
-                                       depth + 1, seen, owned, callees);
-    if (opcode == llvm_inttoptr_opcode) {
-        owned = false;
-        return "unowned-computed-address";
-    }
-    if (LLVMIsALoadInst(value)) {
-        // A stored pointer word is an arena user address by construction.
-        owned = true;
-        return "stored-pointer-word";
-    }
-    if (LLVMIsAAllocaInst(value)) {
-        owned = false;
-        return "unowned-stack-slot";
-    }
-    if (LLVMIsACallInst(value)) {
-        LLVMValueRef callee = LLVMGetCalledValue(value);
-        if (!callee || !LLVMIsAFunction(callee)) {
+            opcode == llvm_addrspacecast_opcode) {
+            pending.push_back(LLVMGetOperand(value, 0));
+            continue;
+        }
+        if (opcode == llvm_inttoptr_opcode) {
             owned = false;
-            return "unowned-indirect-call";
+            note("unowned-computed-address");
+            continue;
         }
-        if (!LLVMGetFirstBasicBlock(callee)) {
+        if (LLVMIsALoadInst(value)) {
+            note("stored-pointer-word");
+            continue;
+        }
+        if (LLVMIsAAllocaInst(value)) {
             owned = false;
-            return "unowned-external:" + name(callee);
+            note("unowned-stack-slot");
+            continue;
         }
-        // Conditional on the callee: closed by the fixpoint below, not
-        // assumed here.
-        callees.push_back(name(callee));
-        owned = true;
-        return "call-result:" + name(callee);
+        if (LLVMIsACallInst(value)) {
+            LLVMValueRef callee = LLVMGetCalledValue(value);
+            if (!callee || !LLVMIsAFunction(callee)) {
+                owned = false;
+                note("unowned-indirect-call");
+                continue;
+            }
+            if (!LLVMGetFirstBasicBlock(callee)) {
+                owned = false;
+                note("unowned-external:" + name(callee));
+                continue;
+            }
+            // Conditional on the callee; closed by the fixpoint below.
+            callees.push_back(name(callee));
+            note("call-result:" + name(callee));
+            continue;
+        }
+        if (LLVMIsAPHINode(value)) {
+            for (unsigned index = 0; index < LLVMCountIncoming(value); ++index)
+                pending.push_back(LLVMGetIncomingValue(value, index));
+            continue;
+        }
+        if (LLVMIsASelectInst(value)) {
+            pending.push_back(LLVMGetOperand(value, 1));
+            pending.push_back(LLVMGetOperand(value, 2));
+            continue;
+        }
+        owned = false;
+        note("unowned-opcode:" + std::to_string(opcode));
     }
-    if (LLVMIsAPHINode(value) || LLVMIsASelectInst(value)) {
-        const bool phi = LLVMIsAPHINode(value) != nullptr;
-        const unsigned count = phi ? LLVMCountIncoming(value) : 2U;
-        std::vector<std::string> parts;
-        owned = true;
-        for (unsigned index = 0; index < count; ++index) {
-            LLVMValueRef incoming =
-                phi ? LLVMGetIncomingValue(value, index)
-                    : LLVMGetOperand(value, index + 1);
-            bool part_owned = false;
-            parts.push_back(arena_return_provenance(
-                function, incoming, depth + 1, seen, part_owned, callees));
-            owned = owned && part_owned;
-        }
-        std::sort(parts.begin(), parts.end());
-        parts.erase(std::unique(parts.begin(), parts.end()), parts.end());
-        return join_strings(parts, "|");
-    }
-    for (unsigned index = 0; index < LLVMCountParams(function); ++index)
-        if (LLVMGetParam(function, index) == value) {
-            owned = false;
-            return "unowned-parameter:" + std::to_string(index);
-        }
-    owned = false;
-    return "unowned-opcode:" + std::to_string(opcode);
+    return owned;
 }
 
 std::vector<ArenaOwnedPointerReturn>
@@ -7297,11 +7324,9 @@ discover_arena_owned_pointer_returns(LLVMModuleRef module) {
                 !LLVMGetNumOperands(terminator))
                 continue;
             ++relation.return_count;
-            std::vector<LLVMValueRef> seen;
-            bool owned = false;
-            relation.provenance.push_back(arena_return_provenance(
-                function, LLVMGetOperand(terminator, 0), 0, seen, owned,
-                relation.callees));
+            const bool owned = arena_return_is_owned(
+                function, LLVMGetOperand(terminator, 0), relation.callees,
+                relation.provenance);
             relation.arena_owned = relation.arena_owned && owned;
         }
         if (!relation.return_count)
