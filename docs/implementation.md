@@ -2254,6 +2254,45 @@ probe already answers the question that matters — the counter is real, refresh
 and the loop terminates — and because this probe's *verification* result (the
 claim I am making) is independent of the walk's arithmetic.
 
+**Synthesis: for `wake_up_var` exactly one recognizer conjunct fails, and the
+projection it would gate is not restored before JIT — both facts matter.**
+
+First, the loop is *almost* recognized. It carries the required metadata:
+
+```
+!1492527 = distinct !{!1492527, !1492518, !1492528, !1306745}
+!1306745 = !{!"llvm.loop.mustprogress"}
+```
+
+and `discover_pointer_traversal_loops` requires exactly that
+(`has_mustprogress_loop_metadata`, `ebpfos_pointer_provenance_pass.cpp:2410`). Its
+PHI is `ptr` (`%17 = phi ptr [ %18, %25 ], [ %14, %12 ]`), two incoming values,
+and the progress load is the induction's own value. So of the two admissions, case
+B (constant GEP) does not apply and case A (address == induction) is the right
+one — the **only** conjunct it fails is `LLVMGetVolatile(progress)`
+(`:2381-2384`), because `%18 = load ptr, ptr %17, align 8` is not a volatile
+load. That is a much narrower statement than "the relation is missing": the
+shape, the metadata and the typing are all present; the volatility flag is the
+single gate.
+
+Second, and this is what makes the volatility question load-bearing rather than
+academic: the traversal projection's CFG edit is **not** undone before JIT. The
+verifier restores only KOperation proof regions
+(`restore_kop_proof_regions`, `verifier.c:3545`, called at `:20850`); the
+`neutralized_edge` rewrites the projection makes (`target_upstream_jit_request.py:3209`)
+become part of the program the JIT compiles. Its own record says so indirectly —
+`publication_requires_identity_bound_native_traversal_restoration: True` — and
+grep finds no consumer of that obligation anywhere in the tree.
+
+Consequence, stated as the two options honestly: either the successor's executed
+artifact is canonical BPF (today's state, `execution_ready = False`, the request
+is admission evidence only) and the projection is a pure admission device, or the
+JIT output is meant to execute, in which case a one-pass loop is wrong and the
+restoration obligation must be honoured by something. Whether to relax the
+volatility conjunct therefore depends on which of those is true, not on the
+recognizer alone — and the `may_goto` route avoids the question entirely because
+it bounds the loop *without* rewriting its edges.
+
 **Refinement: the time bound sits far above any legitimate walk, so it is a
 fail-safe backstop rather than a truncation in practice.** The 0.25 s figure
 reads alarming until it is put against the work a walk actually does. From the
