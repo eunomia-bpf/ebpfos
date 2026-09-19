@@ -1,0 +1,1382 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCADD0+7EF0ADD0 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM..c[?7l[2J[0m.Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-65f84d9777-xw9nc) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #2 SMP PREEMPT Tue Sep  8 05:24:42 UTC 2026
+Command line: console=ttyS0,115200 panic=-1 rdinit=/init
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000007ffdffff]  System RAM
+BIOS-e820: [mem 0x000000007ffe0000-0x000000007fffffff]  device reserved
+BIOS-e820: [gap 0x0000000080000000-0x00000000feffbfff]
+BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff]  device reserved
+BIOS-e820: [gap 0x00000000ff000000-0x00000000fffbffff]
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+BIOS-e820: [gap 0x0000000100000000-0x000000fcffffffff]
+BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff]  device reserved
+NX (Execute Disable) protection: active
+APIC: Static calls initialized
+Hypervisor detected: KVM
+last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
+kvm-clock: Using msrs 4b564d01 and 4b564d00
+kvm-clock: using sched offset of 507808158 cycles
+clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+tsc: Detected 2200.000 MHz processor
+last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
+x86/PAT: PAT support disabled because CONFIG_X86_PAT is disabled in the kernel.
+x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+found SMP MP-table at [mem 0x000f5480-0x000f548f]
+Using GB pages for direct mapping
+RAMDISK: [mem 0x7fdd5000-0x7ffdffff]
+ACPI: Early table checksum verification disabled
+ACPI: RSDP 0x00000000000F5290 000014 (v00 BOCHS )
+ACPI: RSDT 0x000000007FFE1D69 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACP 0x000000007FFE1C05 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x000000007FFE0040 001BC5 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACS 0x000000007FFE0000 000040
+ACPI: APIC 0x000000007FFE1C79 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x000000007FFE1D09 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x000000007FFE1D41 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: Reserving FACP table memory at [mem 0x7ffe1c05-0x7ffe1c78]
+ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe1c04]
+ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+ACPI: Reserving APIC table memory at [mem 0x7ffe1c79-0x7ffe1d08]
+ACPI: Reserving HPET table memory at [mem 0x7ffe1d09-0x7ffe1d40]
+ACPI: Reserving WAET table memory at [mem 0x7ffe1d41-0x7ffe1d68]
+ACPI: PM-Timer IO Port: 0x608
+ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+ACPI: Using ACPI (MADT) for SMP configuration information
+ACPI: HPET id: 0x8086a201 base: 0xfed00000
+TSC deadline timer available
+CPU topo: Max. logical packages:   1
+CPU topo: Max. logical nodes:      1
+CPU topo: Num. nodes per package:  1
+CPU topo: Max. logical dies:       1
+CPU topo: Max. dies per package:   1
+CPU topo: Max. threads per core:   1
+CPU topo: Num. cores per package:     4
+CPU topo: Num. threads per package:   4
+CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+kvm-guest: KVM setup pv remote TLB flush
+kvm-guest: setup PV sched yield
+[gap 0x80000000-0xfeffbfff] available for PCI devices
+Booting paravirtualized kernel on KVM
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+Zone ranges:
+  DMA32    [mem 0x0000000000001000-0x000000007ffdffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009efff]
+  node   0: [mem 0x0000000000100000-0x000000007ffdffff]
+Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdffff]
+On node 0, zone DMA32: 1 pages in unavailable ranges
+On node 0, zone DMA32: 97 pages in unavailable ranges
+On node 0, zone DMA32: 32 pages in unavailable ranges
+setup_percpu: NR_CPUS:4 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+percpu: Embedded 38 pages/cpu s124544 r0 d31104 u524288
+Kernel command line: console=ttyS0,115200 panic=-1 rdinit=/init
+random: crng init done
+printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Built 1 zonelists, mobility grouping on.  Total pages: 524158
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1
+rcu: Hierarchical RCU implementation.
+	Trampoline variant of Tasks RCU enabled.
+	Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+NR_IRQS: 4352, nr_irqs: 72, preallocated irqs: 16
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+Console: colour VGA+ 80x25
+printk: legacy console [ttyS0] enabled
+ACPI: Core revision 20251212
+clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+APIC: Switch to symmetric I/O mode setup
+x2apic enabled
+APIC: Switched APIC routing to: physical x2apic
+kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+kvm-guest: setup PV IPIs
+..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1fb633008a4, max_idle_ns: 440795292230 ns
+Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=8800000)
+Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+mitigations: Enabled attack vectors: SMT mitigations: off
+Speculative Store Bypass: Vulnerable
+Spectre V2 : Vulnerable
+RETBleed: Vulnerable
+Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+smpboot: CPU0: AMD EPYC 7R12 48-Core Processor (family: 0x17, model: 0x31, stepping: 0x0)
+Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+... version:                   0
+... bit width:                 48
+... generic counters:          6
+... generic bitmap:            000000000000003f
+... fixed-purpose counters:    0
+... fixed-purpose bitmap:      0000000000000000
+... value mask:                0000ffffffffffff
+... max period:                00007fffffffffff
+... global_ctrl mask:          000000000000003f
+signal: max sigframe size: 1360
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 1000.
+smp: Bringing up secondary CPUs ...
+smpboot: x86: Booting SMP configuration:
+.... node  #0, CPUs:      #1 #2 #3
+smp: Brought up 1 node, 4 CPUs
+smpboot: Total of 4 processors activated (17600.00 BogoMIPS)
+Memory: 2043276K/2096632K available (4901K kernel code, 698K rwdata, 3108K rodata, 728K init, 272K bss, 51204K reserved, 0K cma-reserved)
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+thermal_sys: Registered thermal governor 'step_wise'
+cpuidle: using governor ladder
+Freeing SMP alternatives memory: 12K
+ebpfos-runtime-root: policy-free RCU epoch executor ready
+ACPI: Added _OSI(Module Device)
+ACPI: Added _OSI(Processor Device)
+ACPI: Added _OSI(Processor Aggregator Device)
+ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
+ACPI: Unable to load the System Description Tables
+ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+clocksource: Switched to clocksource kvm-clock
+pnp: PnP ACPI: disabled
+clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb633008a4, max_idle_ns: 440795292230 ns
+Unpacking initramfs...
+platform rtc_cmos: registered fallback platform RTC device
+workingset: timestamp_bits=62 (anon: 58) max_order=19 bucket_order=0 (anon: 0)
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+Freeing initrd memory: 2092K
+i8042: PNP: No PS/2 controller found.
+i8042: Probing ports directly.
+serio: i8042 KBD port at 0x60,0x64 irq 1
+serio: i8042 AUX port at 0x60,0x64 irq 12
+amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+IPI shorthand broadcast: enabled
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+Freeing unused kernel image (initmem) memory: 728K
+Write protecting the kernel read-only data: 10240k
+Freeing unused kernel image (text/rodata gap) memory: 1240K
+Freeing unused kernel image (rodata/data gap) memory: 988K
+Run /init as init process
+case may_goto=1 load_fd=4 errno=0
+--- verifier log ---
+processed 66 insns (limit 1000000) max_states_per_insn 2 total_states 6 peak_states 7 mark_read 0
+
+--- end log ---
+upstream_jited_bytes=174
+B_verified=1 B_jited=174
+arena head=100000000010 node0=100000000020 node1=100000000030 count_slot=0
+B retval=6 visited=6 expected=6
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+case may_goto=0 load_fd=-1 errno=28
+--- verifier log ---
+                     ; R7=7998
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=7998,umin=1) R6=scalar(id=7998,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=7999
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=7999,umin=1) R6=scalar(id=7999,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8000
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8000,umin=1) R6=scalar(id=8000,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8001
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8001,umin=1) R6=scalar(id=8001,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8002
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8002,umin=1) R6=scalar(id=8002,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8003
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8003,umin=1) R6=scalar(id=8003,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8004
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8004,umin=1) R6=scalar(id=8004,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8005
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8005,umin=1) R6=scalar(id=8005,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8006
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8006,umin=1) R6=scalar(id=8006,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8007
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8007,umin=1) R6=scalar(id=8007,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8008
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8008,umin=1) R6=scalar(id=8008,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8009
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8009,umin=1) R6=scalar(id=8009,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8010
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8010,umin=1) R6=scalar(id=8010,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8011
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8011,umin=1) R6=scalar(id=8011,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8012
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8012,umin=1) R6=scalar(id=8012,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8013
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8013,umin=1) R6=scalar(id=8013,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8014
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8014,umin=1) R6=scalar(id=8014,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8015
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8015,umin=1) R6=scalar(id=8015,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8016
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8016,umin=1) R6=scalar(id=8016,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8017
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8017,umin=1) R6=scalar(id=8017,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8018
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8018,umin=1) R6=scalar(id=8018,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8019
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8019,umin=1) R6=scalar(id=8019,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8020
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8020,umin=1) R6=scalar(id=8020,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8021
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8021,umin=1) R6=scalar(id=8021,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8022
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8022,umin=1) R6=scalar(id=8022,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8023
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8023,umin=1) R6=scalar(id=8023,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8024
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8024,umin=1) R6=scalar(id=8024,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8025
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8025,umin=1) R6=scalar(id=8025,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8026
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8026,umin=1) R6=scalar(id=8026,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8027
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8027,umin=1) R6=scalar(id=8027,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8028
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8028,umin=1) R6=scalar(id=8028,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8029
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8029,umin=1) R6=scalar(id=8029,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8030
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8030,umin=1) R6=scalar(id=8030,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8031
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8031,umin=1) R6=scalar(id=8031,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8032
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8032,umin=1) R6=scalar(id=8032,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8033
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8033,umin=1) R6=scalar(id=8033,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8034
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8034,umin=1) R6=scalar(id=8034,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8035
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8035,umin=1) R6=scalar(id=8035,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8036
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8036,umin=1) R6=scalar(id=8036,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8037
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8037,umin=1) R6=scalar(id=8037,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8038
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8038,umin=1) R6=scalar(id=8038,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8039
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8039,umin=1) R6=scalar(id=8039,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8040
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8040,umin=1) R6=scalar(id=8040,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8041
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8041,umin=1) R6=scalar(id=8041,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8042
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8042,umin=1) R6=scalar(id=8042,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8043
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8043,umin=1) R6=scalar(id=8043,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8044
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8044,umin=1) R6=scalar(id=8044,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8045
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8045,umin=1) R6=scalar(id=8045,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8046
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8046,umin=1) R6=scalar(id=8046,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8047
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8047,umin=1) R6=scalar(id=8047,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8048
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8048,umin=1) R6=scalar(id=8048,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8049
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8049,umin=1) R6=scalar(id=8049,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8050
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8050,umin=1) R6=scalar(id=8050,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8051
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8051,umin=1) R6=scalar(id=8051,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8052
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8052,umin=1) R6=scalar(id=8052,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8053
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8053,umin=1) R6=scalar(id=8053,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8054
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8054,umin=1) R6=scalar(id=8054,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8055
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8055,umin=1) R6=scalar(id=8055,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8056
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8056,umin=1) R6=scalar(id=8056,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8057
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8057,umin=1) R6=scalar(id=8057,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8058
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8058,umin=1) R6=scalar(id=8058,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8059
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8059,umin=1) R6=scalar(id=8059,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8060
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8060,umin=1) R6=scalar(id=8060,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8061
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8061,umin=1) R6=scalar(id=8061,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8062
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8062,umin=1) R6=scalar(id=8062,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8063
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8063,umin=1) R6=scalar(id=8063,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8064
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8064,umin=1) R6=scalar(id=8064,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8065
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8065,umin=1) R6=scalar(id=8065,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8066
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8066,umin=1) R6=scalar(id=8066,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8067
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8067,umin=1) R6=scalar(id=8067,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8068
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8068,umin=1) R6=scalar(id=8068,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8069
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8069,umin=1) R6=scalar(id=8069,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8070
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8070,umin=1) R6=scalar(id=8070,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8071
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8071,umin=1) R6=scalar(id=8071,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8072
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8072,umin=1) R6=scalar(id=8072,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8073
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8073,umin=1) R6=scalar(id=8073,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8074
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8074,umin=1) R6=scalar(id=8074,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8075
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8075,umin=1) R6=scalar(id=8075,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8076
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8076,umin=1) R6=scalar(id=8076,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8077
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8077,umin=1) R6=scalar(id=8077,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8078
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8078,umin=1) R6=scalar(id=8078,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8079
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8079,umin=1) R6=scalar(id=8079,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8080
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8080,umin=1) R6=scalar(id=8080,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8081
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8081,umin=1) R6=scalar(id=8081,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8082
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8082,umin=1) R6=scalar(id=8082,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8083
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8083,umin=1) R6=scalar(id=8083,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8084
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8084,umin=1) R6=scalar(id=8084,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8085
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8085,umin=1) R6=scalar(id=8085,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8086
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8086,umin=1) R6=scalar(id=8086,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8087
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8087,umin=1) R6=scalar(id=8087,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8088
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8088,umin=1) R6=scalar(id=8088,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8089
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8089,umin=1) R6=scalar(id=8089,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8090
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8090,umin=1) R6=scalar(id=8090,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8091
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8091,umin=1) R6=scalar(id=8091,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8092
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8092,umin=1) R6=scalar(id=8092,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8093
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8093,umin=1) R6=scalar(id=8093,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8094
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8094,umin=1) R6=scalar(id=8094,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8095
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8095,umin=1) R6=scalar(id=8095,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8096
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8096,umin=1) R6=scalar(id=8096,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8097
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8097,umin=1) R6=scalar(id=8097,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8098
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8098,umin=1) R6=scalar(id=8098,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8099
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8099,umin=1) R6=scalar(id=8099,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8100
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8100,umin=1) R6=scalar(id=8100,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8101
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8101,umin=1) R6=scalar(id=8101,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8102
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8102,umin=1) R6=scalar(id=8102,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8103
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8103,umin=1) R6=scalar(id=8103,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8104
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8104,umin=1) R6=scalar(id=8104,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8105
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8105,umin=1) R6=scalar(id=8105,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8106
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8106,umin=1) R6=scalar(id=8106,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8107
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8107,umin=1) R6=scalar(id=8107,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8108
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8108,umin=1) R6=scalar(id=8108,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8109
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8109,umin=1) R6=scalar(id=8109,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8110
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8110,umin=1) R6=scalar(id=8110,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8111
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8111,umin=1) R6=scalar(id=8111,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8112
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8112,umin=1) R6=scalar(id=8112,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8113
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8113,umin=1) R6=scalar(id=8113,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8114
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8114,umin=1) R6=scalar(id=8114,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8115
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8115,umin=1) R6=scalar(id=8115,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8116
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8116,umin=1) R6=scalar(id=8116,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8117
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8117,umin=1) R6=scalar(id=8117,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8118
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8118,umin=1) R6=scalar(id=8118,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8119
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8119,umin=1) R6=scalar(id=8119,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8120
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8120,umin=1) R6=scalar(id=8120,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8121
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8121,umin=1) R6=scalar(id=8121,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8122
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8122,umin=1) R6=scalar(id=8122,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8123
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8123,umin=1) R6=scalar(id=8123,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8124
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8124,umin=1) R6=scalar(id=8124,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8125
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8125,umin=1) R6=scalar(id=8125,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8126
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8126,umin=1) R6=scalar(id=8126,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(uclocksource: Watchdog remote CPU 3 read timed out
+64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8127
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8127,umin=1) R6=scalar(id=8127,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8128
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8128,umin=1) R6=scalar(id=8128,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8129
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8129,umin=1) R6=scalar(id=8129,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8130
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8130,umin=1) R6=scalar(id=8130,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8131
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8131,umin=1) R6=scalar(id=8131,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8132
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8132,umin=1) R6=scalar(id=8132,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8133
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8133,umin=1) R6=scalar(id=8133,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8134
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8134,umin=1) R6=scalar(id=8134,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8135
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8135,umin=1) R6=scalar(id=8135,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8136
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8136,umin=1) R6=scalar(id=8136,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8137
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8137,umin=1) R6=scalar(id=8137,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8138
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8138,umin=1) R6=scalar(id=8138,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8139
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8139,umin=1) R6=scalar(id=8139,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8140
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8140,umin=1) R6=scalar(id=8140,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8141
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8141,umin=1) R6=scalar(id=8141,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8142
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8142,umin=1) R6=scalar(id=8142,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8143
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8143,umin=1) R6=scalar(id=8143,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8144
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8144,umin=1) R6=scalar(id=8144,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8145
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8145,umin=1) R6=scalar(id=8145,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8146
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8146,umin=1) R6=scalar(id=8146,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8147
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8147,umin=1) R6=scalar(id=8147,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8148
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8148,umin=1) R6=scalar(id=8148,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8149
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8149,umin=1) R6=scalar(id=8149,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8150
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8150,umin=1) R6=scalar(id=8150,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8151
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8151,umin=1) R6=scalar(id=8151,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8152
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8152,umin=1) R6=scalar(id=8152,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8153
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8153,umin=1) R6=scalar(id=8153,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8154
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8154,umin=1) R6=scalar(id=8154,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8155
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8155,umin=1) R6=scalar(id=8155,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8156
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8156,umin=1) R6=scalar(id=8156,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8157
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8157,umin=1) R6=scalar(id=8157,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8158
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8158,umin=1) R6=scalar(id=8158,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8159
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8159,umin=1) R6=scalar(id=8159,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8160
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8160,umin=1) R6=scalar(id=8160,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8161
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8161,umin=1) R6=scalar(id=8161,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8162
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8162,umin=1) R6=scalar(id=8162,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8163
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8163,umin=1) R6=scalar(id=8163,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8164
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8164,umin=1) R6=scalar(id=8164,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8165
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8165,umin=1) R6=scalar(id=8165,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8166
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8166,umin=1) R6=scalar(id=8166,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8167
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8167,umin=1) R6=scalar(id=8167,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8168
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8168,umin=1) R6=scalar(id=8168,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8169
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8169,umin=1) R6=scalar(id=8169,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8170
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8170,umin=1) R6=scalar(id=8170,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8171
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8171,umin=1) R6=scalar(id=8171,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8172
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8172,umin=1) R6=scalar(id=8172,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8173
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8173,umin=1) R6=scalar(id=8173,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8174
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8174,umin=1) R6=scalar(id=8174,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8175
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8175,umin=1) R6=scalar(id=8175,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8176
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8176,umin=1) R6=scalar(id=8176,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8177
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8177,umin=1) R6=scalar(id=8177,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8178
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8178,umin=1) R6=scalar(id=8178,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8179
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8179,umin=1) R6=scalar(id=8179,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8180
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8180,umin=1) R6=scalar(id=8180,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8181
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8181,umin=1) R6=scalar(id=8181,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8182
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8182,umin=1) R6=scalar(id=8182,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8183
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8183,umin=1) R6=scalar(id=8183,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8184
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8184,umin=1) R6=scalar(id=8184,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8185
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8185,umin=1) R6=scalar(id=8185,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8186
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8186,umin=1) R6=scalar(id=8186,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8187
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8187,umin=1) R6=scalar(id=8187,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8188
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8188,umin=1) R6=scalar(id=8188,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8189
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8189,umin=1) R6=scalar(id=8189,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8190
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8190,umin=1) R6=scalar(id=8190,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8191
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8191,umin=1) R6=scalar(id=8191,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8192
+9: (15) if r2 == 0x0 goto pc+3        ; R2=scalar(umin=1)
+10: (bf) r6 = r2                      ; R2=scalar(id=8192,umin=1) R6=scalar(id=8192,umin=1)
+11: (bf) r6 = addr_space_cast(r6, 0, 1)       ; R6=arena
+12: (05) goto pc-6
+7: (79) r2 = *(u64 *)(r6 +0)          ; R2=scalar() R6=arena
+8: (07) r7 += 1                       ; R7=8193
+9: (15) if r2 == 0x0 goto pc+3
+The sequence of 8193 jumps is too complex.
+processed 49160 insns (limit 1000000) max_states_per_insn 4 total_states 821 peak_states 821 mark_read 0
+
+--- end log ---
+A_verified=0 A_jited=0
+MAY_GOTO_BOUND_PROBE_PASS
+probe_exit=0
+reboot: Restarting system
+reboot: machine restart

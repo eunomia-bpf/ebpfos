@@ -99,8 +99,13 @@ static int load_case(int use_may_goto, int *out_fd, int *out_jited, unsigned lon
 		/* may_goto T : when the budget is exhausted, jump to the END
 		 * trampoline; otherwise fall through to the real backedge. */
 		code[n++] = I(BPF_JMP|BPF_JCOND, 0, BPF_MAY_GOTO, 0 /* set below */, 0);
-		/* real backedge -> loop header */
-		code[n++] = I(BPF_JMP|BPF_JA, 0, 0, L - (n + 1), 0);
+		/* real backedge -> loop header. The offset must be computed from
+		 * the index this instruction will occupy: `L - (n + 1)` inside the
+		 * push reads n unsequenced against the increment, and this
+		 * toolchain increments first, so it targets L - 1 (the r7 = 0
+		 * initialisation) and resets the visit counter every iteration. */
+		int backedge = n;
+		code[n++] = I(BPF_JMP|BPF_JA, 0, 0, L - (backedge + 1), 0);
 		/* END trampoline: one plain jump to the store/exit tail, so the
 		 * may_goto target is never the middle of an LDDW. */
 		int tramp = n;
@@ -108,7 +113,8 @@ static int load_case(int use_may_goto, int *out_fd, int *out_jited, unsigned lon
 		code[mg].off = tramp - (mg + 1); /* target = tramp (idx+1+off) */
 		mg_tramp = tramp;
 	} else {
-		code[n++] = I(BPF_JMP|BPF_JA, 0, 0, L - (n + 1), 0);
+		int backedge = n;
+		code[n++] = I(BPF_JMP|BPF_JA, 0, 0, L - (backedge + 1), 0);
 	}
 	/* end: store r7 to base+8 and return it */
 	code[jz].off = n - (jz + 1);
@@ -181,15 +187,22 @@ int main(void)
 		puts("MAY_GOTO_PROBE_FAIL: case B did not execute");
 		return 1;
 	}
-	/* Report the walk result without asserting it. The may_goto convention is
-	 * idx+1+off (cfg.c:563) and is settled; what this probe does NOT isolate is
-	 * its own arena address construction, which is a raw LDDW of the user base
-	 * rather than the canonical store-a-32-bit-offset recipe used by
-	 * tests/arena-pointer-storage. So the node count is printed as information,
-	 * and the asserted claim stays the verification half. Termination of a
-	 * may_goto loop is established by probe_may_goto_loop.c. */
+	/* The walk must run to its natural NULL terminator and visit the whole
+	 * chain. The counter is incremented once per body execution, so a
+	 * complete traversal of the NODES-node chain plus the terminating
+	 * iteration reads NODES + 1. This is a runtime property, not a
+	 * convention check: a backedge that lands on the counter's
+	 * initialisation (L - 1 rather than L) resets it every iteration and
+	 * reports 1, which is how this probe previously mis-measured. */
 	retval = tattr.test.retval;
-	printf("B retval=%u visited=%lu (informational)\n", retval, mem_b[1]);
+	printf("B retval=%u visited=%lu expected=%d\n",
+	       retval, mem_b[1], NODES + 1);
+	if (retval != NODES + 1 || mem_b[1] != NODES + 1) {
+		printf("MAY_GOTO_PROBE_FAIL: walk incomplete "
+		       "(retval=%u visited=%lu expected=%d)\n",
+		       retval, mem_b[1], NODES + 1);
+		return 1;
+	}
 
 	/* Case A: the same walk with an ordinary backedge, expected REJECTED. */
 	if (load_case(0, &fd_a, &jited_a, &mem_a, &map_a)) return 1;

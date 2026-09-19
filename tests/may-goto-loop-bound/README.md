@@ -35,19 +35,27 @@ may_goto; goto L; exit`) whose only exit is the may_goto budget:
 `probe_may_goto.c` — an arena-resident pointer-chasing walk
 (`r2 = *(u64 *)(r6 +0)`; `r6 = addr_space_cast(r2, 0, 1)`; backedge):
 
-* case A (ordinary backedge) must be REJECTED with `infinite loop detected`;
-* case B (forward may_goto break-out guard, then the ordinary backedge) must
-  VERIFY and produce JIT bytes (`upstream_jited_bytes=174` measured).
+- case A (ordinary backedge) must be REJECTED with `infinite loop detected`;
+- case B (forward may_goto break-out guard, then the ordinary backedge) must
+  VERIFY (`upstream_jited_bytes=174` measured) and MUST execute the complete
+  chain: the probe now asserts `retval == visited == NODES + 1` (6 for the
+  5-node chain plus its terminating iteration).
 
-Case B's walk result is printed but not asserted, and the reason is not the
-`may_goto` convention. That convention is settled and is `idx + 1 + off` for both
-the verifier and the runtime (`cfg.c:563` pushes `t + insn->off + 1`; measured on
-a four-instruction loop: `off=0` -> `unreachable insn 4`, `off=1` verifies and
-terminates, `off=2` rejected). What this probe does not isolate is its own arena
-address construction: it loads the user base with a raw `LDDW` rather than the
-canonical store-a-32-bit-offset recipe used by `tests/arena-pointer-storage`, so
-the walk's node count is not a mechanism measurement. The asserted claim is the
-verification half; loop termination is established by `probe_may_goto_loop.c`.
+Case B's count is a real mechanism measurement, and asserting it is what
+caught a defect in this probe: the backedge offset was written
+`I(..., L - (n + 1), ...)` inside the `code[n++]` push, which reads `n`
+unsequenced against the increment. This toolchain increments first, so the
+backedge targeted `L - 1` -- the `r7 = 0` counter initialisation -- and reset
+the visit counter every iteration, reporting `visited=1` for a complete walk.
+`off` is now computed from a saved index (`L - (backedge + 1)`), which targets
+`L` exactly. Raw before/after: `results/maygoto-walk-baseline-20260919`
+(`visited=1`) versus `results/maygoto-probe-backedge-fix-v2-kvm-20260919`
+(`retval=6 visited=6`).
+
+The may_goto convention itself was never in question: it is `idx + 1 + off` for
+both the verifier and the runtime (`cfg.c:563` pushes `t + insn->off + 1`;
+measured on a four-instruction loop: `off=0` -> `unreachable insn 4`, `off=1`
+verifies and terminates, `off=2` rejected).
 
 ## Encoding contract
 
