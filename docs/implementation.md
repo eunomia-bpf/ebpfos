@@ -2056,31 +2056,88 @@ any filter returns true; `btf.c:9063` gates the kop descriptor on
 (`attr.prog_type = BPF_PROG_TYPE_SYSCALL; attr.prog_flags = BPF_F_SLEEPABLE`,
 without `BPF_F_EBPFOS_COMPONENT`).
 
-That relaxation is sound for `ebpfos_kprog_terminal`, whose identical filter body
-says so in a comment: *"An ordinary sleepable syscall program may only freeze
-verifier/JIT output; the generic test-run paths reject it through
-kop_terminal_effect."* The claim holds because the terminal kfunc is
-`KF_NORETURN`, and `verifier.c:3499-3501` sets `kop_terminal_effect` for
-`is_noreturn` regions — the very flag `syscall.c:4816` and `syscall.c:6555` test.
+**Correction: I first wrote that this "relaxes an authority check without the
+compensating guard its sibling relies on" and described a run-time memory-write
+hole. That was overstated and I am withdrawing it.** Two checks I had missed
+close it:
 
-The bounded memset has no such guard: it is not `KF_NORETURN`, so
-`kop_terminal_effect` stays false, and its effect
-`EBPFOS_EFFECT_KPROG_MEMORY_WRITE` is accumulated into
-`prog->aux->ebpfos_kop_effect_mask` (`verifier.c:3531-3532`) which **nothing
-outside `koperation_kunit.c` reads**. Checked all three consumption sites
-(`verifier.c:3186-3187` is the read-back used for re-verification). So a
-non-component sleepable syscall program containing this KOperation passes the
-filter, is not rejected by the test-run guard (`ebpfos_component` false,
-`kop_terminal_effect` false, no `ebpfos_meta`), and reaches
-`bpf_prog_run_pin_on_cpu` with the native `rep stosb` emit — a run-time
-memory-write effect with no authority gate.
+1. The gate is not a component, but the admission path requires a descriptor
+   match. `ebpfos_measure_program` (`admission.c:1197-1212`) rejects
+   `component && !prog->aux->ebpfos_component` and `root && !ebpfos_meta`, then
+   for the component domain requires `bpf_prog_kop_requirements` to return
+   exactly the descriptor's `capability_mask` and `effect_mask`
+   (`admission.c:1233-1240`). So the effect mask is not unread: it is compared
+   against a signed descriptor on the seal path. My grep for consumers stopped
+   at `verifier.c` and `koperation_kunit.c` and missed
+   `kernel/kernel/ebpfos/admission.c`, which is the load-bearing one.
+2. The store is not an amplification over ordinary eBPF. The verifier forces
+   `R1` to be a real pointer: `auth4` measured `R1=scalar` producing
+   `R4 invalid mem access 'scalar'`, and the only producer of `PTR_TO_ARENA` is
+   `addr_space_cast`, which itself requires `prog->aux->arena`
+   (`verifier.c:15893-15897`). The canonical component this KOperation replaces
+   (`successor-code.bin` @4555416) performs the same write as an ordinary
+   bounded BPF loop into the same argument pointer.
 
-This is not the current gate's blocker (the gate loads but never test-runs, and
-its log shows no filter rejection), so it does not change `auth7`'s outcome. It
-is an authority hole introduced by the same commit as the fix, and the fix is to
-give `EBPFOS_EFFECT_KPROG_MEMORY_WRITE` the same treatment as the terminal
-effect — either a run-time guard beside the two `kop_terminal_effect` checks, or
-a filter clause that does not admit the SYSCALL shape without the component seal.
+   Precisely, and this is the part worth being careful about: `insns[1]` bounds
+   the *extent* (`R3 <= 32 MiB`, the arena size) but does **not** confine
+   `R1 + R3` to the arena — `R1` may sit anywhere in the arena, so `R1 + R3`
+   can exceed its end. That is not introduced here: the verifier accepts a
+   `PTR_TO_ARENA` store with no offset check at all (`verifier.c:7165-7168`), so
+   any ordinary arena store in the same program has the same property. The
+   KOperation replaces the *implementation* of a write the same program could
+   already express against the same `R1`/`R3`; it does not widen the authority.
+   I did not attempt to establish whether the arena's runtime fault machinery
+   (`EX_TYPE_BPF`/`FIXUP_ARENA_ACCESS`, `bpf_jit_comp.c:2290-2320`) covers a
+   plain native `rep stosb` that overruns the arena, and I am not claiming it
+   does or does not.
+
+What remains true and is worth keeping: the filter's new clause does admit a
+non-component `BPF_PROG_TYPE_SYSCALL` program (polarity is "true means
+disallowed", `btf.c:8944-8961`, gated at `btf.c:9063`), and for the *terminal*
+kfunc that admission is documented as safe only because `KF_NORETURN` sets
+`kop_terminal_effect` (`verifier.c:3499-3501`) which the test-run guards test
+(`syscall.c:4816`, `:6555`). The bounded memset has no `kop_terminal_effect`.
+So the two filters are not equivalent. The descriptor comparison at
+`admission.c:1233-1240` covers the *sealed* path, and I did not establish that
+sealing is a precondition for `BPF_PROG_TEST_RUN` — the guard at `syscall.c:4816`
+lists only `ebpfos_component`, `kop_terminal_effect` and malformed
+`ebpfos_meta`, so an unsealed non-component SYSCALL program with this
+KOperation appears able to reach `bpf_prog_run_pin_on_cpu`. I am recording that
+as an open question rather than a finding: deciding it needs the arena's runtime
+fault behaviour on a native `rep stosb` overrun, which I did not test, and item 2
+above shows the write is not an amplification over what the same program could
+already express.
+
+**Mechanism, verified end to end, because it decides whether the cast is
+executed.** The proof expansion is *temporary*. The verifier replaces the
+sidecar+call with `instantiate_insn`'s output (`verifier.c:3493-3497`), verifies
+that expansion, and then `restore_kop_proof_regions` (`verifier.c:3545-3590`)
+patches the original sidecar+call words back before JIT ("if the proof expansion
+is not emitted, restore the original" is exactly what it does, including
+fixing up `original[2].off` for the native-backedge variant). So at JIT time the
+program again contains the sidecar and the `BPF_PSEUDO_KOP_CALL`, and the JIT
+takes the native-emit path (`bpf_jit_comp.c:1560-1580` → `emit_x86`) because
+`bpf_kop_has_native_emit` is true for x86 (`bpf.h:1117-1122`). The proof's
+instructions never execute.
+
+That makes the cast's runtime effect the deciding question, and it is **zero**.
+The kernel emits `bf 11 01 00000001`: `code=0xbf`, `dst=src=R1`, `off=1`
+(`BPF_ADDR_SPACE_CAST`), `imm=1`. The JIT's user-cast path requires
+`imm == 1U << 16` (`insn_is_cast_user`, `filter.h:257-262`), so it does not
+match; `insn->off` is 1, not 0, so the plain-mov path does not match either; the
+fall-through is `emit_movsx_reg(prog, insn->off /* == 1 */, is64, ...)`
+(`bpf_jit_comp.c:1892-1896`), whose `is64` branch handles only `num_bits` 8, 16
+and 32 and emits nothing for `num_bits == 1`. The instruction lowers to no
+bytes, leaving `R1` untouched — while the verifier still sees
+`dst_reg->type = PTR_TO_ARENA` from `verifier.c:15917-15920`.
+
+So the cast is a verifier-only type annotation with no runtime effect, which is
+consistent with the native emit using `R1` directly in `%rdi`: proof and
+execution do not diverge. That is the property the operation needs, and it is
+the same device the 4933 arena casts use.
+
+This is not the current gate's blocker in either reading: the gate loads but
+never test-runs, and `auth7`'s log has no filter rejection.
 
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
