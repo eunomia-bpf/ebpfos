@@ -27,7 +27,7 @@ import target_successor_runtime
 import target_successor_image
 
 
-FORMAT_VERSION = 5
+FORMAT_VERSION = 6
 MAGIC = b"EBPFJIT1"
 BPF_JMP = 0x05
 BPF_JMP32 = 0x06
@@ -78,10 +78,12 @@ BPF_PSEUDO_KOP_SIDECAR = 3
 BPF_PSEUDO_KOP_CALL = 4
 BPF_FUNC_KTIME_GET_NS = 5
 STT_FUNC = 2
-HEADER = struct.Struct("<8sIIIIQ8QIIII512I2IQ32I")
+HEADER = struct.Struct("<8sIIIIQ8QIIII512I2IQ32IIIQII")
 MAX_ARENAS = 8
 MAX_KFUNC_RELOCATIONS = 512
 MAX_TERMINAL_KOP_PAIRS = 32
+MEMSET_COMPONENT = "__ebpfos_component_llvm_memset_p0_i64"
+BOUNDED_MEMSET_PAYLOAD_MARKER = 5
 MAX_QUIESCENT_RETRY_CHUNKS = 32
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
 MAX_KOPERATION_INDUCTION_LOOPS = 8192
@@ -432,6 +434,10 @@ def arena_pointer_load_casts(
             target = call_target(index)
             registers[0] = (callee_returns.get(index, PLAIN)
                             if target is not None else PLAIN)
+        elif code == BPF_MOV64_IMM and source == BPF_PSEUDO_KOP_SIDECAR:
+            # Metadata for the following KOperation call is not a register
+            # write, even when its escaped payload uses R10 as the marker.
+            pass
         elif cls in (0x04, 0x07):
             if code == BPF_MOV64_REG:
                 registers[destination] = (
@@ -890,13 +896,17 @@ def terminal_koperation_sidecar(payload: int) -> bytes:
     if (not isinstance(payload, int) or isinstance(payload, bool) or
             not 0 < payload <= 0xffffffff):
         fail("terminal KOperation payload is malformed")
-    offset = (payload >> 4) & 0xffff
+    encoded = payload
+    low = payload & 0xf
+    if BPF_REG_FP < low <= 0xf:
+        encoded = ((payload >> 4) << 8) | (low << 4) | BPF_REG_FP
+    offset = (encoded >> 4) & 0xffff
     if offset >= 1 << 15:
         offset -= 1 << 16
     return struct.pack(
         "<BBhi", BPF_MOV64_IMM,
-        (payload & 0xf) | BPF_PSEUDO_KOP_SIDECAR << 4,
-        offset, payload >> 20)
+        (encoded & 0xf) | BPF_PSEUDO_KOP_SIDECAR << 4,
+        offset, encoded >> 20)
 
 
 def terminal_koperation_sequence(
@@ -1300,7 +1310,8 @@ def bind_read_consistency_retry_koperation_sequences(
 
 def validate_terminal_koperation_pairs(
         program: bytes, records: Sequence[Mapping[str, Any]],
-        kfunc_instruction_indices: Sequence[int]) -> tuple[
+        kfunc_instruction_indices: Sequence[int],
+        bounded_memory_calls: Sequence[int] = ()) -> tuple[
             int, int, list[int]]:
     if (not isinstance(records, Sequence) or isinstance(records, (str, bytes)) or
             len(records) > MAX_TERMINAL_KOP_PAIRS or
@@ -1323,7 +1334,13 @@ def validate_terminal_koperation_pairs(
             any(not isinstance(index, int) or isinstance(index, bool) or
                 index not in instruction_starts
                 for index in pointer_kfunc_indices)):
-        fail("upstream kfunc relocation indices are ambiguous")
+            fail("upstream kfunc relocation indices are ambiguous")
+    bounded_memory_indices = set(bounded_memory_calls)
+    if (len(bounded_memory_indices) != len(bounded_memory_calls) or
+            any(not isinstance(index, int) or isinstance(index, bool) or
+                index not in instruction_starts or index <= 0
+                for index in bounded_memory_indices)):
+        fail("bounded-memory KOperation indices are ambiguous")
     if not records:
         for index in sorted(instruction_starts):
             opcode, registers = struct.unpack_from("<BB", program, index * 8)
@@ -1331,7 +1348,9 @@ def validate_terminal_koperation_pairs(
             if ((opcode == BPF_MOV64_IMM and
                  source == BPF_PSEUDO_KOP_SIDECAR) or
                     (opcode == BPF_CALL and
-                     source == BPF_PSEUDO_KOP_CALL)):
+                     source == BPF_PSEUDO_KOP_CALL)) and \
+                    index not in bounded_memory_indices and \
+                    index + 1 not in bounded_memory_indices:
                 fail("unlisted terminal KOperation pseudo-instruction")
         return 0, 0, []
     btf_ids = {record.get("terminal_kfunc_btf_id") for record in records}
@@ -1398,10 +1417,12 @@ def validate_terminal_koperation_pairs(
         source = registers >> 4
         if (opcode == BPF_MOV64_IMM and
                 source == BPF_PSEUDO_KOP_SIDECAR and
-                index not in listed_sidecars):
+                index not in listed_sidecars and
+                index + 1 not in bounded_memory_indices):
             fail("unlisted terminal KOperation pseudo-instruction")
         if (opcode == BPF_CALL and source == BPF_PSEUDO_KOP_CALL and
-                index not in listed_calls):
+                index not in listed_calls and
+                index not in bounded_memory_indices):
             fail("unlisted terminal KOperation pseudo-instruction")
         if index in listed_backedges:
             continue
@@ -8005,7 +8026,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  pointer_integer_relations: Sequence[Mapping[str, Any]],
                  nonnull_select_pointer_calls: Sequence[Mapping[str, Any]],
                  pointer_provenance: Mapping[str, Any], cpu: int,
-                 percpu_delta: int, root: str) -> tuple[
+                 percpu_delta: int, root: str,
+                 bounded_memset_kfunc_btf_id: int = 0) -> tuple[
                      bytes, dict[str, Any]]:
     functions, by_identity = canonical_functions(symbols)
     starts = [value["arena_offset"] for value in functions]
@@ -8087,6 +8109,25 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 frontier.append(provider)
     selected = [entry] + [value for value in functions
                           if value["id"] in reached and value is not entry]
+    memset_components = [
+        value for value in selected
+        if MEMSET_COMPONENT in value.get("aliases", [])]
+    if (not isinstance(bounded_memset_kfunc_btf_id, int) or
+            isinstance(bounded_memset_kfunc_btf_id, bool) or
+            not 0 <= bounded_memset_kfunc_btf_id <= 0xffffffff):
+        fail("bounded memset KOperation BTF identity is invalid")
+    memset_component = None
+    bounded_memset_places: set[int] = set()
+    if bounded_memset_kfunc_btf_id:
+        if len(memset_components) != 1:
+            fail("canonical bounded memset component is not unique")
+        memset_component = memset_components[0]
+        bounded_memset_places = {
+            place for owner in selected
+            for place, provider in direct_sites[owner["id"]].items()
+            if provider["id"] == memset_component["id"]}
+        if not bounded_memset_places:
+            fail("canonical bounded memset has no reachable call sites")
     selected_by_id = {identity: value for value in selected
                       for identity in value["identities"]}
     portal_by_relocation: dict[str, Mapping[str, Any]] = {}
@@ -8517,7 +8558,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         return {
             place for place, provider
             in direct_sites.get(owner_id, {}).items()
-            if place in bounded_length_places or
+            if place in bounded_memset_places or
+            place in bounded_length_places or
             (pointer_return_provider(selected_by_id[provider["id"]]) and
              place not in kept)} | portal_stub_candidates[owner_id]
 
@@ -8540,7 +8582,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 default=0)
         return frame, below
 
-    preserved_places = set(inter_scc_places - bounded_length_places)
+    preserved_places = set(
+        inter_scc_places - bounded_length_places - bounded_memset_places)
     edge_count = len(preserved_places)
 
     for _ in range(2 * edge_count + 2):
@@ -8627,8 +8670,19 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             entry_offsets[identity] = (0 if value is entry else len(program))
         component_start = len(program)
         canonical_end = component_start + value["bytes"]
-        program.extend(code[value["arena_offset"]:
-                            value["arena_offset"] + value["bytes"]])
+        if memset_component is not None and value["id"] == memset_component["id"]:
+            # The verifier sees the KOperation proof at the shared call stub,
+            # not the source loop. Keep this component as a valid, inert
+            # registration-forest leaf; published callers retain the exact
+            # KOperation sequence and can never enter these verifier-only
+            # bytes.
+            projected = bytearray()
+            for _ in range(value["bytes"] // 8):
+                projected.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
+            program.extend(projected)
+        else:
+            program.extend(code[value["arena_offset"]:
+                                value["arena_offset"] + value["bytes"]])
         last_opcode = program[-8]
         if last_opcode not in (BPF_EXIT, BPF_JA, 0x06):
             program.extend(bytes([BPF_EXIT]) + bytes(7))
@@ -8746,6 +8800,23 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             program.extend(bytes(24))
         for identity in value["identities"]:
             packed_sizes[identity] = len(program) - body_offsets[identity]
+
+    bounded_memset_stub = None
+    bounded_memset_call_instruction = None
+    if bounded_memset_kfunc_btf_id:
+        bounded_memset_stub = len(program)
+        bounded_memset_payload = (
+            runtime_bytes << 4) | BOUNDED_MEMSET_PAYLOAD_MARKER
+        program.extend(terminal_koperation_sidecar(bounded_memset_payload))
+        signed_memset_btf_id = (
+            bounded_memset_kfunc_btf_id
+            if bounded_memset_kfunc_btf_id < 1 << 31 else
+            bounded_memset_kfunc_btf_id - (1 << 32))
+        program.extend(struct.pack(
+            "<BBhi", BPF_CALL, BPF_PSEUDO_KOP_CALL << 4, 0,
+            signed_memset_btf_id))
+        program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
+        bounded_memset_call_instruction = bounded_memset_stub // 8 + 1
 
     component_pointer_result_places = {
         place for owner in selected
@@ -9160,7 +9231,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             else:
                 bounded_scalar = bounded_scalar_by_place.get(source_place)
                 pointer_result = source_place in pointer_result_places
-                if bounded_scalar is not None:
+                bounded_memset = source_place in bounded_memset_places
+                if bounded_memset:
+                    displacement = (
+                        bounded_memset_stub - output_place) // 8 - 1
+                    program[output_place] = BPF_CALL
+                    program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                    struct.pack_into("<h", program, output_place + 2, 0)
+                    struct.pack_into("<i", program, output_place + 4,
+                                     displacement)
+                elif bounded_scalar is not None:
                     displacement = (
                         bounded_scalar_entry - output_place) // 8 - 1
                     program[output_place] = BPF_CALL
@@ -9185,6 +9265,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 binding = {
                     "instruction": output_place // 8,
                     "binding_kind": (
+                        "generated-bounded-memset-koperation-call-relocation"
+                        if bounded_memset else
                         "generated-bounded-scalar-component-call-relocation"
                         if bounded_scalar is not None else
                         "generated-pointer-result-component-call-relocation"
@@ -9194,7 +9276,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "original_call_site": source_place // 8,
                     "native_fallback": 0,
                 }
-                if bounded_scalar is not None:
+                if bounded_memset:
+                    binding.update({
+                        "bounded_memory_kfunc_btf_id":
+                            bounded_memset_kfunc_btf_id,
+                        "bounded_memory_payload": bounded_memset_payload,
+                        "bounded_memory_call_instruction":
+                            bounded_memset_call_instruction,
+                        "publication_retains_hash_bound_koperation": True,
+                    })
+                elif bounded_scalar is not None:
                     binding.update(bounded_scalar_binding(
                         bounded_scalar, owner, output_start, output_place))
                 elif pointer_result:
@@ -9368,7 +9459,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 else:
                     bounded_scalar = bounded_scalar_by_place.get(source_place)
                     pointer_result = source_place in pointer_result_places
-                    if bounded_scalar is not None:
+                    bounded_memset = source_place in bounded_memset_places
+                    if bounded_memset:
+                        displacement = (
+                            bounded_memset_stub - output_place) // 8 - 1
+                        program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                        struct.pack_into("<h", program, output_place + 2, 0)
+                        struct.pack_into("<i", program, output_place + 4,
+                                         displacement)
+                    elif bounded_scalar is not None:
                         displacement = (
                             bounded_scalar_entry - output_place) // 8 - 1
                         program[output_place + 1] = BPF_PSEUDO_CALL << 4
@@ -9393,6 +9492,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "instruction": output_place // 8,
                         "relocation_id": relocation["id"],
                         "binding_kind": (
+                            "generated-bounded-memset-koperation-call-relocation"
+                            if bounded_memset else
                             "generated-bounded-scalar-component-call-relocation"
                             if bounded_scalar is not None else
                             "generated-pointer-result-component-call-relocation"
@@ -9402,7 +9503,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "original_call_site": source_place // 8,
                         "native_fallback": 0,
                     }
-                    if bounded_scalar is not None:
+                    if bounded_memset:
+                        binding.update({
+                            "bounded_memory_kfunc_btf_id":
+                                bounded_memset_kfunc_btf_id,
+                            "bounded_memory_payload": bounded_memset_payload,
+                            "bounded_memory_call_instruction":
+                                bounded_memset_call_instruction,
+                            "publication_retains_hash_bound_koperation": True,
+                        })
+                    elif bounded_scalar is not None:
                         binding.update(bounded_scalar_binding(
                             bounded_scalar, owner, output_start, output_place))
                     elif pointer_result:
@@ -11936,6 +12046,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         subprogram_entries.add(pointer_result_entry // 8)
     if pointer_result_word_entry is not None:
         subprogram_entries.add(pointer_result_word_entry // 8)
+    if bounded_memset_stub is not None:
+        subprogram_entries.add(bounded_memset_stub // 8)
     verifier_call_frames = maximum_verifier_call_frames(
         bytes(program), sorted(subprogram_entries),
         {record["instruction"] for record in kfunc_calls})
@@ -11960,6 +12072,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "component_call_relocations": sum(
             value.get("binding_kind") in {
                 "generated-component-call-relocation",
+                "generated-bounded-memset-koperation-call-relocation",
                 "generated-bounded-scalar-component-call-relocation",
                 "generated-pointer-result-component-call-relocation",
                 "generated-indirect-component-call-relocation"}
@@ -11978,6 +12091,27 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "terminal_effect_koperation_pairs": sorted(
             terminal_effect_pairs,
             key=lambda value: value["call_instruction"]),
+        "bounded_memory_koperation": ({
+            "operation": "memset",
+            "source_component_identity": memset_component["id"],
+            "source_component_alias": MEMSET_COMPONENT,
+            "source_component_sha256": source_component.sha256_bytes(
+                code[memset_component["arena_offset"]:
+                     memset_component["arena_offset"] +
+                     memset_component["bytes"]]),
+            "verifier_stub_instruction": bounded_memset_stub // 8,
+            "call_instruction": bounded_memset_call_instruction,
+            "kfunc_btf_id": bounded_memset_kfunc_btf_id,
+            "payload": bounded_memset_payload,
+            "payload_marker": BOUNDED_MEMSET_PAYLOAD_MARKER,
+            "arena_bound_exclusive": runtime_bytes,
+            "payload_semantics":
+                "successor-runtime-arena-bound-shift4-plus-operation-marker",
+            "call_site_count": len(bounded_memset_places),
+            "verifier_proof": "dynamic-final-byte-write-with-zero-length-path",
+            "publication_retains_hash_bound_koperation": True,
+            "native_fallback": 0,
+        } if memset_component is not None else None),
         "verifier_void_return_abi_normalizations": sorted(
             void_return_normalizations.values(),
             key=lambda value: value["component_body_instruction"]),
@@ -12547,6 +12681,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if runtime_manifest.get("artifact_kind") != \
             "ebpfos-target-successor-runtime-image":
         fail("frozen successor runtime identity is invalid")
+    if runtime_manifest.get("canonical_memset_accelerator_hash_bound") is not True:
+        fail("frozen successor runtime lacks its hash-bound memset contract")
     image_manifest_sha = source_component.sha256_file(image_manifest_path)
     runtime_source_image_sha = runtime_manifest.get("inputs", {}).get(
         "successor_image_manifest_sha256")
@@ -12740,7 +12876,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         pointer_integer_relations,
         nonnull_select_pointer_calls,
         pointer_provenance,
-        args.cpu, percpu["percpu_delta"], args.root)
+        args.cpu, percpu["percpu_delta"], args.root,
+        args.bounded_memset_kfunc_btf_id)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
@@ -12776,10 +12913,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     kfunc_instruction_indices = [
         value["instruction"] for value in kfunc_relocations]
     terminal_records = metadata["terminal_effect_koperation_pairs"]
+    bounded_memory = metadata["bounded_memory_koperation"]
     quiescent_records = metadata["verifier_quiescent_retry_chunks"]
     terminal_kfunc_btf_id, terminal_payload, terminal_instruction_indices = \
         validate_terminal_koperation_pairs(
-            program, terminal_records, kfunc_instruction_indices)
+            program, terminal_records, kfunc_instruction_indices,
+            [bounded_memory["call_instruction"]])
     kfunc_instruction_indices.extend(
         [0] * (MAX_KFUNC_RELOCATIONS - len(kfunc_instruction_indices)))
     terminal_instruction_indices.extend(
@@ -12793,7 +12932,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                          provenance_records[0]["object_btf_id"], 0,
                          *kfunc_instruction_indices,
                          len(terminal_records), terminal_kfunc_btf_id,
-                         terminal_payload, *terminal_instruction_indices)
+                         terminal_payload, *terminal_instruction_indices,
+                         1, bounded_memory["kfunc_btf_id"],
+                         bounded_memory["payload"],
+                         bounded_memory["call_instruction"], 0)
     request = header + program
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-upstream-jit-request-", dir=output.parent))
@@ -12891,6 +13033,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     source_component.sha256_file(resolved_llvm_path),
                 "llvm_pointer_provenance_sha256":
                     source_component.sha256_file(pointer_provenance_path),
+                # The kfunc BTF ids in the sidecar name types in one specific
+                # vmlinux. A gate that boots a different kernel resolves them
+                # to different functions and rejects the program at load with
+                # "kfunc btf_id N is not registered as a KOperation", after a
+                # full boot. Carry the identity so the runner can refuse
+                # before spending one.
+                "llvm_pointer_provenance_vmlinux_sha256":
+                    image_manifest.get("inputs", {}).get(
+                        "llvm_pointer_provenance_vmlinux_sha256"),
                 "adapter_llvm_sha256":
                     source_component.sha256_file(adapter_llvm_path),
                 "generator_sha256": source_component.sha256_file(
@@ -12921,6 +13072,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     :len(terminal_records)],
                 "maximum_pairs": MAX_TERMINAL_KOP_PAIRS,
             },
+            "bounded_memory_koperation_request": bounded_memory,
             "compiler_service": {
                 "kind": "isolated-upstream-linux-bpf-verifier-x86-jit",
                 "business_semantics": 0,
@@ -12963,6 +13115,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--cpu", required=True, type=int)
     parser.add_argument("--root", required=True)
     parser.add_argument("--pointer-provenance", required=True)
+    parser.add_argument("--bounded-memset-kfunc-btf-id", required=True,
+                        type=int)
     parser.add_argument("--output", required=True)
     return parser.parse_args(argv)
 

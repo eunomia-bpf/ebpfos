@@ -23,6 +23,21 @@ test -s "$REQUEST"
 test -s "$REQUEST_MANIFEST"
 test -x "$BUSYBOX"
 test ! -e "$RESULT_DIR"
+
+# The request's kfunc BTF ids name types in one specific vmlinux. Booting a
+# different kernel resolves them to different functions and the program is
+# rejected at load with "kfunc btf_id N is not registered as a KOperation",
+# after a full boot. Refuse here instead of spending one.
+REQUEST_VMLINUX=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["inputs"].get("llvm_pointer_provenance_vmlinux_sha256") or "")' "$REQUEST_MANIFEST")
+if [ -n "$REQUEST_VMLINUX" ]; then
+	ACTUAL_VMLINUX="sha256:$(sha256sum "$VMLINUX" | cut -d' ' -f1)"
+	if [ "$REQUEST_VMLINUX" != "$ACTUAL_VMLINUX" ]; then
+		echo "upstream JIT request was built against $REQUEST_VMLINUX" >&2
+		echo "but this gate boots $ACTUAL_VMLINUX" >&2
+		echo "rebuild the successor image against the booting kernel" >&2
+		exit 1
+	fi
+fi
 for required in \
 	CONFIG_SMP=y CONFIG_NR_CPUS=4 CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y \
 	CONFIG_BPF_JIT_ALWAYS_ON=y CONFIG_DEBUG_INFO_BTF=y \
