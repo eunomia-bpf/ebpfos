@@ -1,0 +1,5 @@
+ca9edfaf177030df441d686d9146323e8ecdb930b0fe22949af8c2e3963c7264  tests/pointer-lifetime-invariant/probe_pointer_lifetime.c
+eb24713a04fa974dbc8c3d6c068cc1c590bda470f6a4568392ece3649ecebbf9  /tmp/tmp.rVLgVllAzR/root/bin/probe
+b6212fcea97ca815d8a58b41056205bed19b91aae5b21787d931a318c68c5201  /tmp/tmp.rVLgVllAzR/initramfs.cpio
+5da06a400cc4016276ab5efcd05192e6fb51d33ec97397a00880cf7ce352b174  .build/kernel-x86_64-selfhost-compiler-kvm/arch/x86/boot/bzImage
+9b7e1d5a4abf9308cfd9f93b5d56475ac165380550256977bd7ab47fac75a05c  .build/kernel-x86_64-selfhost-compiler-kvm/.config

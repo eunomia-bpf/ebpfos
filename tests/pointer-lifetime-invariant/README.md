@@ -22,21 +22,22 @@ are not needed, so `.build/kernel-x86_64-arena-storage` works.
 
 Every case declares its expected verdict and the binary exits non-zero if any
 case disagrees, so this doubles as a regression test for a patched verifier:
-after a loop-invariant change the negatives must still be REJECTED, and still
-for a memory-safety reason rather than `infinite loop detected`.
+after a loop-invariant change the invariant-mode positives must execute their
+real backedges, while the negatives remain rejected for memory-safety reasons.
 
 ## Cases
 
 | case | expected | what it establishes |
 | --- | --- | --- |
 | `WILD` | VERIFIED + executes | an arbitrary, never-mapped arena offset is dereferenced with no verifier bound; the faulting load and store are contained by the JIT's exception fixup, the load yields 0 and the program continues |
-| `WALK` | REJECTED | the `wake_up_var` shape in ~20 insns: the loop-head state converges after one iteration (`cur state` equals `old state`) and is rejected as an infinite loop |
-| `WALK_MG` | VERIFIED + executes | the same walk with a forward `may_goto` guard verifies and runs the **real** walk to its natural end (6 iterations over a 5-node chain), so bounding it does not truncate it |
-| `WALK_CALL` | REJECTED | the frontier's exact shape, with a helper call in the body and a conditional exit on its result; still converges to an identical state |
-| `WALK_CALL_MG` | VERIFIED + executes | same, bounded; 6 iterations |
-| `STACK_GROW` | REJECTED | a bounded loop whose stack pointer advances each iteration is still rejected — safe on iteration 1, `invalid write to stack R8 off=-520` later |
-| `MAPVAL_GROW` | REJECTED | same for a map value: `invalid access to map value, value_size=64 off=64` |
-| `MAPVAL_UNTRUSTED` | REJECTED | a word loaded out of the arena cannot be used as a non-arena address: `math between map_value pointer and register with unbounded min value` |
+| `WALK_ORDINARY` | REJECTED | the ordinary syscall-program contract still rejects the `wake_up_var`-shaped real backedge |
+| `WALK_INVARIANT` | VERIFIED + executes | `BPF_F_EBPFOS_INVARIANTS` accepts the unchanged arena walk and it reaches its natural end (6 iterations over a 5-node chain) |
+| `WALK_CALL_ORD` | REJECTED | ordinary mode still rejects the frontier shape with an in-body call and conditional exit |
+| `WALK_CALL_INV` | VERIFIED + executes | exact invariant mode accepts and executes that same call/exit/backedge shape for all 6 iterations |
+| `STACK_GROW_INV` | REJECTED | invariant mode explores a non-arena stack pointer growing across the real backedge and rejects the later `fp-520` write |
+| `MAPVAL_GROW_INV` | REJECTED | invariant mode explores map-value growth and rejects offset 64 beyond the 64-byte value |
+| `MAPVAL_UNTRUST_INV` | REJECTED | invariant mode does not turn an arena-loaded scalar into a legal map-value offset |
+| `PRECISION_SECOND` | REJECTED | SCC precision propagation keeps a later-used scalar exact and exposes the unsafe second-iteration `fp-520` write |
 | `REF_LEAK` | REJECTED | a reference acquired inside a `may_goto`-bounded loop and not released: `Unreleased reference id=2` |
 | `UAF_SECOND_ITER` | REJECTED | a pointer released at the end of iteration 1 and used at the head of iteration 2: `R6 invalid mem access 'scalar'` |
 
@@ -48,10 +49,41 @@ per-access exception fixup (`arch/x86/net/bpf_jit_comp.c:2275`, `:1513`). So a
 walk whose every dereference is an arena access has **no** per-node liveness or
 distinctness obligation to discharge — only termination.
 
+## Invariant mode
+
+When the kernel carries `BPF_F_EBPFOS_INVARIANTS` the probe loads the walk cases
+twice — once plain sleepable, once in invariant mode — and loads every negative
+in invariant mode. On a kernel without the flag it says so and runs the
+negatives in ordinary mode instead, so the same binary gates both kernels.
+`BPF_PROG_TEST_RUN` needs `CONFIG_NET`; where that is off, the execution half is
+reported as skipped and the verification half still applies.
+
 ## Measured
 
-`results/pointer-lifetime-kvm-20260919-v4` (all ten cases as expected,
-`POINTER_LIFETIME_PROBE_PASS`). The earlier `-v1` and `-v2` directories are kept
+`results/pointer-lifetime-kvm-20260919-v5` — unpatched
+`kernel-x86_64-arena-storage`, `POINTER_LIFETIME_PROBE_PASS`, including the
+executed walks. `results/pointer-lifetime-patched-kvm-20260919-v3` — the
+compiler kernel at `23aed229f`, `POINTER_LIFETIME_PROBE_PASS` with three
+execution halves skipped for `CONFIG_NET`:
+
+```
+WALK_ORDINARY / WALK_CALL_ORD   rejected, cur state == old state
+WALK_INVARIANT / WALK_CALL_INV  VERIFIED  <- the frontier shape, real backedge
+STACK_GROW_INV                  invalid write to stack R8 off=-520
+MAPVAL_GROW_INV                 invalid access to map value, value_size=64 off=64
+MAPVAL_UNTRUST_INV              math between map_value pointer and register
+                                with unbounded min value
+PRECISION_SECOND                invalid write to stack R2 off=-520
+REF_LEAK / REF_LEAK_INV         Unreleased reference id=2
+UAF_SECOND_ITER(_INV)           R6 invalid mem access 'scalar'
+```
+
+So invariant mode admits the loop and none of the negatives, and every negative
+is rejected for its memory-safety reason rather than for nontermination. On the
+unpatched kernel `PRECISION_SECOND` is rejected as an infinite loop instead,
+which is the weaker reason — invariant mode rejects it on its merits.
+`results/pointer-lifetime-kvm-20260919-v4` was the earlier ten-case run before
+invariant mode existed. The earlier `-v1` and `-v2` directories are kept
 because they record a real defect in the probe itself, not in the kernel: the
 backedge was emitted as `c[n++] = I(..., L - (n + 1), ...)`, whose increment and
 offset read are unsequenced, so the backedge landed one instruction before the

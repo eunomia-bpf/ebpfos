@@ -1,0 +1,5 @@
+517e954ef8406901a233e3ad64338badc7cecc1147c4b0ce095f5d770f902adf  tests/pointer-lifetime-invariant/probe_pointer_lifetime.c
+129da18e15cdf8c2980fe85464d8372e2104351335b520d6efb37452963412a3  /tmp/tmp.hVhFokiiU9/root/bin/probe
+b658edad83c7cc1bc529c64f3bf45f38b4df18e562d52fa75941541bef94da20  /tmp/tmp.hVhFokiiU9/initramfs.cpio
+5da06a400cc4016276ab5efcd05192e6fb51d33ec97397a00880cf7ce352b174  .build/kernel-x86_64-selfhost-compiler-kvm/arch/x86/boot/bzImage
+9b7e1d5a4abf9308cfd9f93b5d56475ac165380550256977bd7ab47fac75a05c  .build/kernel-x86_64-selfhost-compiler-kvm/.config

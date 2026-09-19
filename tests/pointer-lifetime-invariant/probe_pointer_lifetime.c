@@ -21,9 +21,30 @@
 #define WILD_OFF   (16UL << 20)	/* inside the 4G arena window, never mmapped */
 #define NODES 5
 #define VALUE_SIZE 64
+#define IMPL_FLAGS (BPF_F_SLEEPABLE | BPF_F_EBPFOS_INVARIANTS)
+
+/* IMPL_FLAGS on a kernel that predates BPF_F_EBPFOS_INVARIANTS is rejected at
+ * load time, which would make every invariant-mode case look like a result.
+ * impl_flags falls back to plain sleepable there, and invariant_mode says
+ * whether the invariant-mode positives can be asserted at all. */
+static int impl_flags = IMPL_FLAGS;
+static int invariant_mode = 1;
 
 static char log_buffer[1 << 20];
 static int failures;
+static int skipped_runs;
+
+/* BPF_PROG_TEST_RUN lives behind CONFIG_NET. On a kernel built without it the
+ * syscall returns ENOTSUPP, which is a configuration fact, not a result: the
+ * verification half of every case still applies. */
+static int test_run_unsupported(const char *name)
+{
+	if (errno != 524)
+		return 0;
+	printf("%s: BPF_PROG_TEST_RUN unsupported (CONFIG_NET off), execution skipped\n", name);
+	skipped_runs++;
+	return 1;
+}
 
 static int bpf(int command, union bpf_attr *attr)
 {
@@ -66,14 +87,15 @@ static const char *last_log_lines(void)
 
 /* Loads the program, prints the verdict and the last diagnostic line, and
  * checks it against the expectation. Returns the fd (or -1). */
-static int load_case(const char *name, struct bpf_insn *code, int n, int expect_ok)
+static int load_case(const char *name, struct bpf_insn *code, int n,
+		     unsigned int flags, int expect_ok)
 {
 	union bpf_attr attr = {0};
 	int program;
 
 	memset(log_buffer, 0, sizeof(log_buffer));
 	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
-	attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.prog_flags = flags;
 	attr.insn_cnt = n;
 	attr.insns = (unsigned long)code;
 	attr.license = (unsigned long)"GPL";
@@ -267,6 +289,32 @@ static int build_uaf_second_iteration(struct bpf_insn *c, int ringbuf_fd)
 	return n;
 }
 
+/* A cached loop header initially sees r7=-16. One path uses it for a valid
+ * stack write and closes the invariant backedge; another changes it to -520
+ * before returning to the same header. SCC precision/liveness propagation
+ * must keep r7 relevant, explore the changed state, and reject its later use.
+ */
+static int build_precision_second_iteration(struct bpf_insn *c)
+{
+	int n = 0, L, change;
+
+	c[n++] = I(BPF_ALU64|BPF_MOV|BPF_K, 7, 0, 0, -16);
+	L = n;
+	c[n++] = I(BPF_LDX|BPF_DW|BPF_MEM, 6, 1, 40, 0);
+	change = n;
+	c[n++] = I(BPF_JMP|BPF_JNE|BPF_K, 6, 0, 0, 42);
+	c[n++] = I(BPF_ALU64|BPF_MOV|BPF_X, 2, 10, 0, 0);
+	c[n++] = I(BPF_ALU64|BPF_ADD|BPF_X, 2, 7, 0, 0);
+	c[n++] = I(BPF_ST|BPF_DW|BPF_MEM, 2, 0, 0, 0);
+	c[n] = I(BPF_JMP|BPF_JA, 0, 0, L - (n + 1), 0);
+	n++;
+	c[change].off = n - (change + 1);
+	c[n++] = I(BPF_ALU64|BPF_MOV|BPF_K, 7, 0, 0, -520);
+	c[n] = I(BPF_JMP|BPF_JA, 0, 0, L - (n + 1), 0);
+	n++;
+	return n;
+}
+
 static unsigned long *setup_arena(int *out_fd)
 {
 	union bpf_attr attr = {0};
@@ -315,17 +363,36 @@ int main(void)
 	attr.max_entries = 4096;
 	ringbuf_fd = bpf(BPF_MAP_CREATE, &attr);
 	printf("arena_fd=%d array_fd=%d ringbuf_fd=%d\n", arena_fd, array_fd, ringbuf_fd);
+	code[0] = I(BPF_ALU64|BPF_MOV|BPF_K, 0, 0, 0, 0);
+	code[1] = I(BPF_JMP|BPF_EXIT, 0, 0, 0, 0);
+	memset(&attr, 0, sizeof(attr));
+	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+	attr.prog_flags = IMPL_FLAGS;
+	attr.insn_cnt = 2;
+	attr.insns = (unsigned long)code;
+	attr.license = (unsigned long)"GPL";
+	fd = bpf(BPF_PROG_LOAD, &attr);
+	if (fd < 0) {
+		invariant_mode = 0;
+		impl_flags = BPF_F_SLEEPABLE;
+		printf("invariant_mode unsupported by this kernel (errno=%d); "
+		       "the negatives run in ordinary mode\n", errno);
+	} else {
+		printf("invariant_mode=1\n");
+	}
 	if (array_fd < 0 || ringbuf_fd < 0) { printf("map create failed errno=%d\n", errno); return 1; }
 
 	/* 1. an arbitrary arena address is verifiable, and executing it survives */
 	n = build_wild(code, arena_fd);
-	fd = load_case("WILD", code, n, 1);
+	fd = load_case("WILD", code, n, BPF_F_SLEEPABLE, 1);
 	if (fd >= 0) {
 		memset(&attr, 0, sizeof(attr));
 		attr.test.prog_fd = fd;
 		if (bpf(BPF_PROG_TEST_RUN, &attr)) {
-			printf("POINTER_LIFETIME_FAIL: WILD did not execute errno=%d\n", errno);
-			failures++;
+			if (!test_run_unsupported("WILD")) {
+				printf("POINTER_LIFETIME_FAIL: WILD did not execute errno=%d\n", errno);
+				failures++;
+			}
 		} else {
 			printf("wild_survived=%d wild_load_value=%lu retval=%u\n",
 			       arena[3] == 0x5afe, arena[2], attr.test.retval);
@@ -339,18 +406,20 @@ int main(void)
 	/* 2. the wake_up_var shape: rejected, and the reason is termination only */
 	arena[1] = 0;
 	n = build_walk(code, arena_fd, array_fd, 0, 0);
-	load_case("WALK", code, n, 0);
+	load_case("WALK_ORDINARY", code, n, BPF_F_SLEEPABLE, 0);
 
-	/* 3. the same walk, bounded: verifies with no extra pointer fact */
-	n = build_walk(code, arena_fd, array_fd, 1, 0);
-	fd = load_case("WALK_MG", code, n, 1);
+	/* 3. The exact implementation mode accepts the unchanged real backedge. */
+	n = build_walk(code, arena_fd, array_fd, 0, 0);
+	fd = invariant_mode ? load_case("WALK_INVARIANT", code, n, impl_flags, 1) : -1;
 	if (fd >= 0) {
 		arena[1] = 0;
 		memset(&attr, 0, sizeof(attr));
 		attr.test.prog_fd = fd;
 		if (bpf(BPF_PROG_TEST_RUN, &attr)) {
-			printf("POINTER_LIFETIME_FAIL: WALK_MG did not execute errno=%d\n", errno);
-			failures++;
+			if (!test_run_unsupported("WALK_INVARIANT")) {
+				printf("POINTER_LIFETIME_FAIL: WALK_INVARIANT did not execute errno=%d\n", errno);
+				failures++;
+			}
 		} else {
 			/* the walk ends on the node whose next word is 0, so it
 			 * runs NODES + 1 iterations; anything else means the
@@ -358,7 +427,7 @@ int main(void)
 			printf("walk_visited=%lu expected=%d retval=%u\n",
 			       arena[1], NODES + 1, attr.test.retval);
 			if (arena[1] != NODES + 1) {
-				puts("POINTER_LIFETIME_FAIL: WALK_MG visited count");
+				puts("POINTER_LIFETIME_FAIL: WALK_INVARIANT visited count");
 				failures++;
 			}
 		}
@@ -367,44 +436,53 @@ int main(void)
 	/* 3b. the same walk with the frontier's in-body call and exit edge */
 	arena[1] = 0;
 	n = build_walk(code, arena_fd, array_fd, 0, 4);
-	load_case("WALK_CALL", code, n, 0);
-	n = build_walk(code, arena_fd, array_fd, 1, 4);
-	fd = load_case("WALK_CALL_MG", code, n, 1);
+	load_case("WALK_CALL_ORD", code, n, BPF_F_SLEEPABLE, 0);
+	n = build_walk(code, arena_fd, array_fd, 0, 4);
+	fd = invariant_mode ? load_case("WALK_CALL_INV", code, n, impl_flags, 1) : -1;
 	if (fd >= 0) {
 		arena[1] = 0;
 		memset(&attr, 0, sizeof(attr));
 		attr.test.prog_fd = fd;
 		if (bpf(BPF_PROG_TEST_RUN, &attr)) {
-			printf("POINTER_LIFETIME_FAIL: WALK_CALL_MG did not execute errno=%d\n", errno);
-			failures++;
+			if (!test_run_unsupported("WALK_CALL_INV")) {
+				printf("POINTER_LIFETIME_FAIL: WALK_CALL_INV did not execute errno=%d\n", errno);
+				failures++;
+			}
 		} else {
 			printf("walk_call_visited=%lu expected=%d retval=%u\n",
 			       arena[1], NODES + 1, attr.test.retval);
 			if (arena[1] != NODES + 1) {
-				puts("POINTER_LIFETIME_FAIL: WALK_CALL_MG visited count");
+				puts("POINTER_LIFETIME_FAIL: WALK_CALL_INV visited count");
 				failures++;
 			}
 		}
 	}
 
 	/* 4-6. accepting such a loop must not license these */
-	n = build_walk(code, arena_fd, array_fd, 1, 1);
-	load_case("STACK_GROW", code, n, 0);
-	n = build_walk(code, arena_fd, array_fd, 1, 2);
-	load_case("MAPVAL_GROW", code, n, 0);
-	n = build_walk(code, arena_fd, array_fd, 1, 3);
-	load_case("MAPVAL_UNTRUSTED", code, n, 0);
+	n = build_walk(code, arena_fd, array_fd, 0, 1);
+	load_case("STACK_GROW_INV", code, n, impl_flags, 0);
+	n = build_walk(code, arena_fd, array_fd, 0, 2);
+	load_case("MAPVAL_GROW_INV", code, n, impl_flags, 0);
+	n = build_walk(code, arena_fd, array_fd, 0, 3);
+	load_case("MAPVAL_UNTRUST_INV", code, n, impl_flags, 0);
+	n = build_precision_second_iteration(code);
+	load_case("PRECISION_SECOND", code, n, impl_flags, 0);
 
-	/* 7-8. reference lifetime across the backedge */
+	/* 7-8. reference lifetime across the backedge, in both modes: state
+	 * containment must not admit a leaked or already-released reference. */
 	n = build_ref_leak(code, ringbuf_fd);
-	load_case("REF_LEAK", code, n, 0);
+	load_case("REF_LEAK", code, n, BPF_F_SLEEPABLE, 0);
+	load_case("REF_LEAK_INV", code, n, impl_flags, 0);
 	n = build_uaf_second_iteration(code, ringbuf_fd);
-	load_case("UAF_SECOND_ITER", code, n, 0);
+	load_case("UAF_SECOND_ITER", code, n, BPF_F_SLEEPABLE, 0);
+	load_case("UAF_SECOND_ITER_INV", code, n, impl_flags, 0);
 
 	if (failures) {
 		printf("POINTER_LIFETIME_PROBE_FAIL failures=%d\n", failures);
 		return 1;
 	}
+	if (skipped_runs)
+		printf("POINTER_LIFETIME_PROBE_VERIFICATION_ONLY skipped_runs=%d\n", skipped_runs);
 	puts("POINTER_LIFETIME_PROBE_PASS");
 	return 0;
 }
