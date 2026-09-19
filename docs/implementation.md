@@ -2091,6 +2091,33 @@ count, or the loop must be one where a time slice is acceptable. That is a
 per-loop decision, and it is the thing to encode in the packer when this is
 implemented — not a blanket rewrite of every `mustprogress` cycle.
 
+**Design point that makes `may_goto` the safer device here: it needs no
+restoration, unlike the traversal projection.** These two mechanisms look similar
+(both are verifier-side edits to a loop's control flow) but differ in exactly the
+property that was worrying above:
+
+```
+traversal projection   removes/retargets feedback edges -> a ONE-PASS loop
+                       must be undone before JIT, and nothing undoes it
+                       (verifier.c restores only KOperation proof regions)
+may_goto               leaves the loop and its edges intact and adds a
+                       break-out guard -> the executed program is the same loop
+                       plus a termination guarantee
+```
+
+So a `may_goto`-bounded loop is correct *as executed*, not merely admissible: the
+JIT runs the real loop, iterating until the natural exit or the budget, and a
+cut-short only happens in the case the criterion above marks as requiring a
+decision. There is no restoration obligation to honour, which removes the open
+question that blocks the traversal route.
+
+That also means the driver for `may_goto` should be a *termination* claim, not a
+traversal-authentication claim. `llvm.loop.mustprogress` is exactly that claim,
+which is a better fit for this loop than the recognizer: it is present on
+`wake_up_var`'s loop, it does not require the load to be `volatile`, and it does
+not assert anything about object identity. What it does not carry is a trip-count
+bound, which is the per-loop check the criterion above describes.
+
 **The lane's cast fix is exactly the diagnosis and it works; but the same kernel
 commit relaxes an authority check without the compensating guard its sibling
 relies on.** `8693d5161` adds the arena cast the previous notes identified as the
