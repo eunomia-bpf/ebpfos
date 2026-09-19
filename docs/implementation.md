@@ -2949,6 +2949,39 @@ Combined with the 2,414 projected call sites that record no obligation at all,
 the restoration story currently has no implementation at either end.
 
 
+## The component provider ABI, and why acceptance cannot be shortcut (2026-09-19)
+
+`bpf_prog_test_run` refuses a component-marked program with `-EPERM`
+(`kernel/bpf/syscall.c`, alongside `kop_terminal_effect` and unadmitted meta
+programs), so a component provider is invocable **only** through
+`bpf_ebpfos_executor_root_call`. Neither a `BPF_PROG_TEST_RUN` shortcut nor a
+KUnit test double installed in a `struct bpf_prog` is on the real invocation
+path, so neither can close acceptance for a generated call; the first execution
+of a real provider is necessarily through a published binding.
+
+Measured on the component flag (`tests/component-provider-oracle/`,
+`results/component-provider-oracle-kvm-20260919-v2`), a provider's whole effect
+surface is plain stores into the writable half of the 304-byte
+`struct ebpfos_component_call_frame` — `status` at offset 168 through 304:
+
+```
+writes below status   eBPFOS component context range crosses a forbidden or
+                      differently-permissioned region
+past the frame end    R1 min value is outside of the allowed memory range
+atomics on the frame  BPF_ATOMIC stores into R1 ctx is not allowed
+any map use           eBPFOS component-call programs are mapless
+```
+
+The frame contract itself is execution-backed on an identical non-component twin:
+`retval=42` as the provider status with all five claims satisfied, while a no-op
+callee fails four of five and a *different* callee fails two of five — it writes
+the same sum but neither the identity witness nor the status, which is the case
+a "something was written" check would wrongly accept. The five claims are memory
+effect present after return, callee identity witness present, arguments
+propagated, return derived from the arguments, and the caller's read-only half
+unmodified. They apply unchanged to the frame returned by a real executor call.
+
+
 ## Current TODO (outcome-level)
 
 1. Close actual component admission and artifact integration. The v52 export
