@@ -62,6 +62,21 @@ negatives in ordinary mode instead, so the same binary gates both kernels.
 `BPF_PROG_TEST_RUN` needs `CONFIG_NET`; where that is off, the execution half is
 reported as skipped and the verification half still applies.
 
+## Authority gates
+
+The invariant flag is admitted only on a sleepable `BPF_PROG_TYPE_SYSCALL`
+program whose `prog_flags` are exactly `BPF_F_EBPFOS_INVARIANTS |
+BPF_F_SLEEPABLE` (`kernel/bpf/syscall.c:2944`), so the probe also loads the
+accepted walk with the flag alone, and with one extra allowed flag
+(`BPF_F_TEST_REG_INVARIANTS`). Both are rejected with EINVAL and an empty
+verifier log, i.e. at the syscall gate rather than during verification, while the
+identical program with exactly the two flags verifies.
+
+The program-type half of that gate is **not** established here: the control
+(the same program, same type, no flag) is rejected too, because this kernel does
+not support `BPF_PROG_TYPE_TRACEPOINT`. The probe prints that the case is
+inconclusive rather than counting it.
+
 ## Measured
 
 `results/pointer-lifetime-kvm-20260919-v5` — unpatched

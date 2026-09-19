@@ -1,0 +1,5 @@
+ab35a781ec68a8ff890241fcedf7c64a2507b6eddf233b771521b6d57c98d883  tests/pointer-lifetime-invariant/probe_pointer_lifetime.c
+7b266ede3d0ea79e64290dc07fa26d53e033878efef079657827663bbc8eae57  /tmp/tmp.NTH1q5piJf/root/bin/probe
+ece47842e8dde4211cf77659171244ccb54af91ac6c219f4bae4af90c710e869  /tmp/tmp.NTH1q5piJf/initramfs.cpio
+5da06a400cc4016276ab5efcd05192e6fb51d33ec97397a00880cf7ce352b174  .build/kernel-x86_64-selfhost-compiler-kvm/arch/x86/boot/bzImage
+9b7e1d5a4abf9308cfd9f93b5d56475ac165380550256977bd7ab47fac75a05c  .build/kernel-x86_64-selfhost-compiler-kvm/.config

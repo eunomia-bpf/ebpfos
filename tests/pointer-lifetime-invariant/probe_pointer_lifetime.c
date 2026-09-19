@@ -29,6 +29,8 @@
  * whether the invariant-mode positives can be asserted at all. */
 static int impl_flags = IMPL_FLAGS;
 static int invariant_mode = 1;
+/* 0 means BPF_PROG_TYPE_SYSCALL; set to check the flag's program-type gate. */
+static int prog_type_override;
 
 static char log_buffer[1 << 20];
 static int failures;
@@ -94,7 +96,8 @@ static int load_case(const char *name, struct bpf_insn *code, int n,
 	int program;
 
 	memset(log_buffer, 0, sizeof(log_buffer));
-	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+	attr.prog_type = prog_type_override ? (unsigned)prog_type_override
+					    : (unsigned)BPF_PROG_TYPE_SYSCALL;
 	attr.prog_flags = flags;
 	attr.insn_cnt = n;
 	attr.insns = (unsigned long)code;
@@ -500,6 +503,26 @@ int main(void)
 	require_reject_reason("UAF_SECOND_ITER", "invalid mem access 'scalar'");
 	load_case("UAF_SECOND_ITER_INV", code, n, impl_flags, 0);
 	require_reject_reason("UAF_SECOND_ITER_INV", "invalid mem access 'scalar'");
+
+	/* 9. The new mode must not widen anyone's authority: the flag is admitted
+	 * only on a sleepable syscall program with exactly those two flags. */
+	if (invariant_mode) {
+		n = build_walk(code, arena_fd, array_fd, 0, 0);
+		load_case("AUTH_NO_SLEEPABLE", code, n, BPF_F_EBPFOS_INVARIANTS, 0);
+		load_case("AUTH_EXTRA_FLAG", code, n,
+			  IMPL_FLAGS | BPF_F_TEST_REG_INVARIANTS, 0);
+		prog_type_override = BPF_PROG_TYPE_TRACEPOINT;
+		load_case("AUTH_OTHER_TYPE", code, n, IMPL_FLAGS, 0);
+		/* control: the same program and type without the flag, so a
+		 * rejection above is attributable to the flag and not to the
+		 * program type being unavailable in this kernel. */
+		fd = load_case("AUTH_OTHER_TYPE_CTL", code, n, 0, 0);
+		prog_type_override = 0;
+		if (fd < 0)
+			puts("AUTH_OTHER_TYPE inconclusive: this kernel rejects the "
+			     "control program type as well, so only the flag-shape "
+			     "gates (AUTH_NO_SLEEPABLE, AUTH_EXTRA_FLAG) are measured");
+	}
 
 	if (failures) {
 		printf("POINTER_LIFETIME_PROBE_FAIL failures=%d\n", failures);
