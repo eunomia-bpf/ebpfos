@@ -2205,20 +2205,47 @@ of an LDDW is refused with `jump into the middle of ldimm64 insn`.
 
 The measured fact is the **verification** half: the same unprovable walk that the
 verifier rejects outright is accepted with a real 174-byte JIT image once the
-guard is present. I did **not** establish the execution half: case B's
-`BPF_PROG_TEST_RUN` returned `errno=9` (EBADF) on this probe kernel even though
-`BPF_OBJ_GET_INFO_BY_FD` read `jited_prog_len=174` from the same fd, so the
-failure is in the probe's test-run path (or that kernel's SYSCALL test-run
-support) and not in the mechanism. Until termination is observed at run time on
-the gate kernel, the runtime-counter guarantee is read from source
-(`BPF_MAX_TIMED_LOOPS` seeded in each subprog prologue, `fixups.c:2538-2570`),
-not measured.
+guard is present. The execution half is measured in the follow-up below.
 
-Consequence for the packer work: `may_goto` is a viable bound for the frontier
-loop and needs no sidecar relation and no Linux change. It still has to be
-emitted as a relation-authenticated projection (the LLVM relation names the
-loop), and the two intermediate failures above are the encoding contract to
-respect.
+Consequence for the packer work: `may_goto` is a viable way to make the frontier
+loop *verify* — no sidecar relation and no Linux change needed — but it is not a
+free fix, because on x86 the bound it installs is a time slice rather than a trip
+count (see the follow-up below). It also still has to be emitted as a
+relation-authenticated projection (the LLVM relation names the loop), and the two
+intermediate encoding failures above are the contract to respect.
+
+**Follow-up: `may_goto` bounds the loop by TIME, not by trip count, and that is a
+semantic decision, not a free fix.** I then isolated the mechanism with a
+three-instruction loop (`r0 = 0; L: r0 += 1; may_goto +1; goto L; exit`) on the
+same kernel:
+
+```
+load_fd=3 errno=0   jited=79   iterations=141883276   (terminated, test-run ok)
+```
+
+141883276 / 65535 = 2165.0 exactly, so the counter is being *refreshed* rather
+than counted down once. That is the x86 timed variant:
+`bpf_jit_supports_timed_may_goto()` returns true (`bpf_jit_comp.c:4171-4174`), so
+`fixups.c:1931-1973` lowers may_goto into a `BPF_MAX_TIMED_LOOPS` = 0xffff
+counter plus a call to `arch_bpf_timed_may_goto`, which re-arms the counter while
+the stack frame's timestamp is younger than a 1/4-second slice and only then
+returns 0 (`core.c:3403-3416`). The non-timed variant used by other arches is a
+plain `BPF_MAX_LOOPS` = 8 MiB countdown (`fixups.c:1975-1990`, `bpf.h:2457`).
+
+So on this target `may_goto` gives a **time bound**: the loop always terminates,
+which is exactly what the verifier needs, but it can be cut short after ~0.25 s
+instead of completing its walk. For `wake_up_var` that changes behaviour: a
+cut-short walk skips the remaining waiters, which is not the Linux semantics of
+`__wake_up_common`. Whether that is acceptable is a policy decision about the
+successor's wake path, not a verifier question, and it must be made explicitly —
+this is not a "make the verifier accept it" fix like the arena cast.
+
+This also corrects the probe note above in one respect: case B's execution did
+run. My first attempt reported `errno=9` (EBADF) and I attributed that to the
+kernel; reordering so the program is test-run before any other fd work removed
+it. The chain walk then returned `retval=1 visited=1` of 5, which is the
+time/refresh behaviour above interacting with my compact encoding, not a
+verification failure. Verification (`jited=174`) was never in doubt.
 
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
