@@ -1833,6 +1833,118 @@ object identity for that argument, not by a per-site rule. An id-only selection
 cannot tell whether the passed word is an arena address or an unrelated u32
 field, which is exactly what `24264` loaded.
 
+**The new frontier after the scalar-base fix is an *unbounded loop*, and its
+cause is that no loop-bounding relation reaches the packer at all.** `auth7`
+gets past both the BTF-id and the scalar-base rejection; the verifier now
+processes 4222 insns and dies at a loop it cannot bound:
+
+```
+64847: (bf) r1 = addr_space_cast(r1, 0, 1)   ; R1=arena
+64848: (61) r7 = *(u32 *)(r1 -24)
+64849: (79) r9 = *(u64 *)(r1 +0)
+64850: (79) r5 = *(u64 *)(r1 -8)
+...
+64865: (5d) if r9 != r8 goto pc-19          ; <- the loop, no visible progress
+infinite loop detected at insn 64857
+cur state: ... R7=scalar(...)
+old state: ... R7=Pscalar(...)
+```
+
+(`results/upstream-jit-bounded-memory-auth7-kvm-20260919/stdout.log`. The two
+states differ only in the *precise* bit, which `regs_exact` cannot see: it
+compares `memcmp(..., offsetof(struct bpf_reg_state, id))`, and `precise` sits
+after `id` at `kernel/include/linux/bpf_verifier.h:202-209`. So the check at
+`kernel/kernel/bpf/states.c:1334-1341` reads them as identical and declares the
+loop infinite.)
+
+The loop is `wake_up_var` (load-image symbol, `successor.resolved.ll:165567`),
+a list walk whose carried load is neither volatile nor offset:
+
+```
+16: %17 = phi ptr [ %18, %25 ], [ %14, %12 ]
+    %18  = load ptr, ptr %17, align 8     ; loop-carried progress load
+...
+25: br i1 %31, label %32, label %16, !llvm.loop !1492527
+```
+
+**Root cause: the traversal relation exists in LLVM but never reaches the
+packer, because its only input is a list that is always empty.** The packer's
+`project_pointer_traversal_loops` (line 2973) builds its candidate set from the
+`pointer_loads` argument:
+
+```
+target_upstream_jit_request.py:3265-3268
+  for load in pointer_loads:
+      loads_by_owner[load["owner_component_identity"]].append(load)
+target_upstream_jit_request.py:3345-3350
+  if (len(progress_loads) != len(owner_relations) or ...):
+      continue
+```
+
+and `pointer_loads` is assigned once, to the empty list, with no producer:
+
+```
+target_upstream_jit_request.py:11323   pointer_loads = []
+target_upstream_jit_request.py:12170   "verifier_pointer_load_relocations": pointer_loads,
+```
+
+`grep` for the name finds only the two signatures, the two `for` loops, that one
+assignment and that one manifest field — nothing appends to it. So
+`len(progress_loads) == 0 != len(owner_relations)` for every owner, every
+relation is skipped, and `verifier_pointer_traversal_projections` is `[]`.
+
+**This is a regression, and it is dated.** The populated producer was deleted by
+`07c9c47` ("preserve actual loaded pointer semantics", 2026-09-08 02:59), which
+replaced this block with `pointer_loads = []`:
+
+```
+for candidate in pointer_load_candidates:
+    ... program[output_place:output_place+8] = BPF_MOV64_REG ...
+    pointer_loads.append({"instruction": output_place // 8,
+                          "owner_component_identity": owner["id"],
+                          "original_bpf_instruction": original.hex(), ...})
+```
+
+The date is in the artifacts, not only in git: the last images with a non-empty
+projection are `...-function-layout-v53` and `...-entry-calls-v54` (52 records
+each; **v53 and v54 are the two most recent completed gates**), and the very next
+images drop to zero together with the load list:
+
+```
+...-function-layout-v53    traversal 52   load_relocations 3241   frozen 209
+...-entry-calls-v54        traversal 52   load_relocations 3192   frozen 209
+...-real-pointer-loads-v55 traversal  0   load_relocations    0   frozen 209
+...-runtime-pointer-loads-v56 traversal 0  load_relocations   0   frozen 0
+```
+
+The sibling consumer fed by the same list regressed with it:
+`verifier_masked_pointer_index_projections` was 4 at v53 and is 0 in
+`tujr-bounded-memory-v6-auth7`.
+
+**The deletion was right for its stated reason and the fix is not to revert it.**
+`07c9c47`'s comment says a load's result is not its container address and that
+verifying a `MOV` and restoring a native load cannot establish allocation
+identity. That is correct, and it is why the substitution half of the old block
+(`program[output_place:...] = BPF_MOV64_REG`) must stay deleted. What the old
+block did *in addition* — publish the typed load's `instruction`,
+`owner_component_identity` and `original_bpf_instruction` so the traversal and
+masked-index projections can authenticate their progress loads — is not a
+substitution, carries no identity claim, and is exactly the input those two
+projections require. The repair is to rebuild that record list from
+`pointer_load_candidates` (still built at line 9050 and still used at 10018 and
+10102) **without** rewriting `program`, so `progress_loads` can match
+`owner_relations` again. Until then every traversal relation is dead metadata,
+and `wake_up_var`'s list walk has no bound.
+
+Verification to run after that change: the projection count must go from 0 to
+non-zero for an image whose sidecar carries `wake_up_var`'s relation, and the
+`infinite loop detected at insn 64857` must not recur. Note that `wake_up_var`'s
+own relation is *absent* from the current sidecar
+(`.build/selfhost-successor-load-image-bounded-memory-v4/llvm-pointer-provenance.json`
+has 334 traversal relations over 246 functions, none of them `wake_up_var`), so
+restoring the input is necessary but may not be sufficient for this exact loop;
+that distinction must be measured, not assumed.
+
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
 no write between). Checked against the shipped bytes rather than the argument:
