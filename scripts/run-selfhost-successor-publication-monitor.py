@@ -132,21 +132,34 @@ def workload_oracle(entries: dict) -> tuple[dict, dict]:
             workload.get("runtime_proof") is not False):
         fail("successor workload lineage is absent")
     oracle = workload.get("oracle")
-    if (not isinstance(oracle, dict) or
-            set(oracle) != {"exit_status", "stderr", "stdout"} or
-            isinstance(oracle.get("exit_status"), bool) or
-            not isinstance(oracle.get("exit_status"), int) or
-            not 0 <= oracle["exit_status"] <= 255 or
-            not isinstance(oracle.get("stdout"), str) or
-            not oracle["stdout"] or
-            not isinstance(oracle.get("stderr"), str) or
-            "\0" in oracle["stdout"] or "\0" in oracle["stderr"]):
+    exec_oracle = (isinstance(oracle, dict) and
+                   set(oracle) == {"exit_status", "stderr", "stdout"} and
+                   not isinstance(oracle.get("exit_status"), bool) and
+                   isinstance(oracle.get("exit_status"), int) and
+                   0 <= oracle["exit_status"] <= 255 and
+                   isinstance(oracle.get("stdout"), str) and
+                   bool(oracle["stdout"]) and
+                   isinstance(oracle.get("stderr"), str) and
+                   "\0" not in oracle["stdout"] and
+                   "\0" not in oracle["stderr"])
+    # A marker oracle is the same contract as an exec oracle without a
+    # separately declared exit status: the workload must emit the marker and
+    # the stage's nonzero exec result is still rejected below.
+    marker_oracle = (isinstance(oracle, dict) and
+                     set(oracle) == {"marker", "runtime_proof"} and
+                     isinstance(oracle.get("marker"), str) and
+                     bool(oracle["marker"]) and "\0" not in oracle["marker"] and
+                     oracle.get("runtime_proof") is False)
+    if not exec_oracle and not marker_oracle:
         fail("successor workload oracle is invalid")
-    if oracle["stderr"]:
+    expected_stdout = (oracle["stdout"] if exec_oracle else oracle["marker"])
+    expected = {"stdout": expected_stdout, "stderr": "",
+                "exit_status": oracle["exit_status"] if exec_oracle else 0}
+    if exec_oracle and oracle["stderr"]:
         fail("successor workload stderr oracle is not observable on UART")
-    if oracle["exit_status"] != 0:
+    if expected["exit_status"] != 0:
         fail("successor nonzero exit status is not observable")
-    return workload, oracle
+    return workload, expected
 
 
 def normalized_uart(raw: bytes) -> str:
@@ -486,18 +499,20 @@ def main() -> int:
             fail("canonical post-publication execution did not complete")
         replacement = entries["replacement_transaction"]
         transaction_words = [0] * 38
-        if not args.expect_successor_workload:
-            transaction_command = (
-                "xp /38gx " +
-                f"{entries['replacement_transaction_state_physical']:#x}")
-            expected_transaction_bytes = 38 * 8
-            transaction_words = parse_memory_qwords(
-                monitor.hmp(transaction_command))
-            if (entries["replacement_transaction_state_bytes"] !=
-                    expected_transaction_bytes or len(transaction_words) != 38):
-                transaction_words = [0] * 38
+        # Both modes observe the same committed transaction state; workload
+        # diagnostics must not report a fabricated epoch.
+        transaction_command = (
+            "xp /38gx " +
+            f"{entries['replacement_transaction_state_physical']:#x}")
+        expected_transaction_bytes = 38 * 8
+        transaction_words = parse_memory_qwords(
+            monitor.hmp(transaction_command))
+        if (entries["replacement_transaction_state_bytes"] !=
+                expected_transaction_bytes or len(transaction_words) != 38):
+            transaction_words = [0] * 38
         if args.expect_successor_workload:
-            assert successor_workload is not None and expected_oracle is not None
+            if successor_workload is None or expected_oracle is None:
+                fail("successor workload oracle is absent")
             launch_words = []
             deadline = time.monotonic() + args.workload_timeout
             while time.monotonic() < deadline:
@@ -891,8 +906,12 @@ def main() -> int:
                 "launch_state": launch_words[0],
                 "exec_launch_result": launch_words[1],
                 "uart_stdout": expected_oracle["stdout"],
-                "fixture_exit_status": expected_oracle["exit_status"],
-                "exit_group_survived": True,
+                # The guest exit status itself is not observable from the
+                # monitor; only the UART oracle and post-workload survival
+                # are.  Keep the declared status labeled as unobserved.
+                "declared_exit_status_not_observed":
+                    expected_oracle["exit_status"],
+                "vm_survived_after_workload_oracle": True,
                 "publication_cpu_flags": [2, 2, 2, 2],
                 "generic_irq_return_recovery": "PASS",
                 "apic_timer_portal": timer_portal,
@@ -910,9 +929,9 @@ def main() -> int:
             print("EBPFOS_SELFHOST_SUCCESSOR_WORKLOAD_KVM_PASS "
                   f"workload={successor_workload['id']} "
                   "cpus=4 flags=2,2,2,2 initramfs_exec=PASS "
-                  "uart_oracle=PASS exit_group=PASS irq_recovery=PASS "
-                  "donor_entry_observations=0 native_fallback=0 "
-                  "execution_ready=0")
+                  "uart_oracle=PASS post_workload_survival=PASS "
+                  "irq_recovery=PASS donor_entry_observations=0 "
+                  "native_fallback=0 execution_ready=0")
             return 0
         if entries["application_state_bytes"] < 264:
             fail("successor application migration state ABI is incomplete")
@@ -1265,17 +1284,21 @@ def main() -> int:
             "successor_execution_steps_advanced": last_steps - first_steps,
             "verified_halt_koperations": entries["halt_koperations"],
             "publication_cpu_flags": [2, 2, 2, 2],
-            "samples": samples,
+            "application_syscall_oracle": (
+                "PASS" if args.application_oracle_address else "NOT_EXECUTED"),
             "donor_entry_observations": 0,
             "native_fallback": 0,
             "execution_ready": 0,
         }
         (output / "publication-oracle.json").write_text(
             json.dumps(oracle, sort_keys=True, separators=(",", ":")) + "\n")
+        application_oracle = ("PASS" if args.application_oracle_address
+                              else "NOT_EXECUTED")
         print("EBPFOS_SELFHOST_SUCCESSOR_PUBLICATION_KVM_PASS "
               f"samples={args.samples} cpus=4 flags=2,2,2,2 "
               "sustained_idle_irq=PASS generic_irq_recovery=PASS "
-              "minimal_getpid_write_uart=PASS irq_continuity=PASS "
+              f"minimal_getpid_write_uart={application_oracle} "
+              "irq_continuity=PASS "
               "donor_entry_observations=0 "
               "native_fallback=0 execution_ready=0")
         return 0

@@ -7966,6 +7966,32 @@ std::vector<ClosedWorldDispatch> lower_indirect_calls_to_closed_dispatch(
     static constexpr unsigned llvm_void_type_kind = 0;
     LLVMContextRef context = LLVMGetModuleContext(module);
 
+    // A declaration can still be an arm. The arm is a direct call, BPF_K
+    // like any other, and if the module already calls that symbol directly
+    // somewhere then naming it here adds no link obligation that did not
+    // already exist. That matters because the blockers on this image are
+    // Linux static-call trampolines (__SCT__*) and x86 assembly entry
+    // points, and 46 of the 86 are already called directly.
+    //
+    // A declaration that is not already direct-called is different: an arm
+    // for it would introduce a fresh undefined symbol the image would have
+    // to resolve, which is worse than leaving the site alone. Those
+    // signatures stay non-enumerable.
+    std::set<std::string> directly_called;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function))
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block))
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+                 instruction;
+                 instruction = LLVMGetNextInstruction(instruction)) {
+                if (!LLVMIsACallInst(instruction))
+                    continue;
+                LLVMValueRef callee = LLVMGetCalledValue(instruction);
+                if (callee && LLVMIsAFunction(callee))
+                    directly_called.insert(name(callee));
+            }
+
     std::map<LLVMTypeRef, std::vector<LLVMValueRef>> defined;
     std::set<LLVMTypeRef> has_declaration;
     for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
@@ -7973,7 +7999,8 @@ std::vector<ClosedWorldDispatch> lower_indirect_calls_to_closed_dispatch(
         if (!function_address_is_taken(function))
             continue;
         LLVMTypeRef type = LLVMGlobalGetValueType(function);
-        if (LLVMGetFirstBasicBlock(function))
+        if (LLVMGetFirstBasicBlock(function) ||
+            directly_called.count(name(function)))
             defined[type].push_back(function);
         else
             has_declaration.insert(type);

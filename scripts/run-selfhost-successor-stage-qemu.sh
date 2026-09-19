@@ -375,7 +375,7 @@ fi
 	printf 'publication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\n'
 	if test "$publication_commit" = 1; then
 		if test "$expect_workload" = 1; then
-			printf 'successor_workload_oracle=PASS\nsuccessor_initramfs_exec=PASS\nsuccessor_exit_group_survived=1\n'
+			printf 'successor_workload_oracle=PASS\nsuccessor_initramfs_exec=PASS\nsuccessor_post_workload_survival=1\n'
 		else
 			printf 'canonical_post_publication_execution=PASS\napplication_migration=SUCCESSOR_OWNED\n'
 		fi

@@ -45,6 +45,11 @@ SELFHOST_SUCCESSOR_RAMFS_INPUT ?= $(ROOT)/tests/target-immutable-ramfs/fixtures/
 SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES ?= $(ROOT)/tests/target-immutable-ramfs/fixtures/workloads.json
 SELFHOST_SUCCESSOR_WORKLOAD_ID ?=
 SELFHOST_SUCCESSOR_EXPECT_WORKLOAD ?= $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),1,0)
+# A workload oracle is only observable after root publication commits, and the
+# stage script runs the publication monitor only in commit mode.  Deriving the
+# default from the workload expectation keeps the declared workload KVM path
+# from passing with business_oracle=NOT_EXECUTED.
+SELFHOST_SUCCESSOR_COMMIT ?= $(SELFHOST_SUCCESSOR_EXPECT_WORKLOAD)
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
@@ -300,7 +305,8 @@ selfhost-successor-stage-image: selfhost-successor-donor-loader
 		"$(SELFHOST_DONOR_OUT)" "$(SELFHOST_DONOR_INITRAMFS)"
 
 selfhost-successor-stage-kvm: selfhost-successor-stage-image
-	@SELFHOST_SUCCESSOR_EXPECT_WORKLOAD="$(SELFHOST_SUCCESSOR_EXPECT_WORKLOAD)" \
+	@SELFHOST_SUCCESSOR_COMMIT="$(SELFHOST_SUCCESSOR_COMMIT)" \
+		SELFHOST_SUCCESSOR_EXPECT_WORKLOAD="$(SELFHOST_SUCCESSOR_EXPECT_WORKLOAD)" \
 		./scripts/run-selfhost-successor-stage-qemu.sh \
 		"$(SELFHOST_DONOR_OUT)" "$(SELFHOST_DONOR_INITRAMFS)" \
 		"$(SELFHOST_STAGE_RESULT)" "$(SELFHOST_SUCCESSOR_RUNTIME)" \

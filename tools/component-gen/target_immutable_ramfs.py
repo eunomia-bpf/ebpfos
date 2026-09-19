@@ -140,20 +140,41 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("ramfs output boundary is invalid")
     descriptor, descriptor_bytes = load_input(input_path)
 
-    files = []
+    entries = []
     seen = set()
     for value in descriptor["files"]:
         if (not isinstance(value, dict) or
-                set(value) != {"mode", "path", "source"}):
+                set(value) not in ({"mode", "path", "source"},
+                                   {"mode", "path", "link"})):
             fail("ramfs file descriptor fields differ")
         path = canonical_ramfs_path(value["path"])
-        source = canonical_source_path(value["source"])
         mode = immutable_mode(value["mode"])
         if path in seen:
             fail(f"duplicate ramfs path: {path}")
         seen.add(path)
-        data = read_regular(input_path.parent, source)
-        files.append((path, source.as_posix(), mode, data))
+        if "source" in value:
+            source = canonical_source_path(value["source"])
+            entries.append({
+                "key": path, "mode": mode, "path": path,
+                "source": source.as_posix(),
+                "data": read_regular(input_path.parent, source),
+            })
+        else:
+            entries.append({
+                "key": canonical_ramfs_path(value["link"]),
+                "link": canonical_ramfs_path(value["link"]),
+                "mode": mode, "path": path,
+            })
+
+    by_path = {value["path"]: value for value in entries}
+    for value in entries:
+        if "link" not in value:
+            continue
+        target = by_path.get(value["key"])
+        if (target is None or "link" in target or
+                target["mode"] != value["mode"]):
+            fail(f"ramfs link {value['path']} is not one regular ramfs file")
+    entries.sort(key=lambda value: value["path"])
 
     directories = {"/"}
     for path in seen:
@@ -190,41 +211,61 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "path": path,
                 "path_identity": path_identity,
             })
-        for path, source, mode, data in sorted(files):
+        # One amortized extent per distinct (content, mode).  An immutable
+        # ramfs may expose the same bytes under several paths, so identical
+        # regular files share an extent and a newc hardlink; this also keeps
+        # the image inside the successor physical reservation.
+        groups: dict[tuple[str, int], dict[str, Any]] = {}
+        for value in entries:
+            target = by_path[value["key"]]
+            key = (source_component.sha256_bytes(target["data"]),
+                   target["mode"])
+            group = groups.setdefault(
+                key, {"content_identity": key[0], "data": target["data"],
+                      "mode": key[1]})
+            value["group"] = key
+            group.setdefault("paths", []).append(value["path"])
+        extents: dict[tuple[str, int], int] = {}
+        for key in sorted(groups):
             image.extend(b"\0" * (-len(image) % ALIGNMENT))
-            offset = len(image)
-            image.extend(data)
+            extents[key] = len(image)
+            image.extend(groups[key]["data"])
+        for value in entries:
+            group = groups[value["group"]]
             path_identity = source_component.sha256_bytes(
-                b"ebpfos-immutable-ramfs-path-v1\0" + path.encode("utf-8"))
-            content_identity = source_component.sha256_bytes(data)
+                b"ebpfos-immutable-ramfs-path-v1\0" + value["path"].encode("utf-8"))
+            content_identity = group["content_identity"]
             identity = source_component.sha256_bytes(source_component.canonical({
                 "artifact_kind": "ebpfos-immutable-ramfs-regular-file",
                 "content_identity": content_identity,
                 "format_version": FORMAT_VERSION,
-                "mode": mode,
+                "mode": value["mode"],
                 "path_identity": path_identity,
             }))
             records.append({
                 "content_identity": content_identity,
                 "donor_resource": False,
                 "id": identity,
-                "image_offset": offset,
+                "image_offset": extents[value["group"]],
                 "immutable": True,
                 "kind": "regular",
-                "mode": mode,
+                "mode": value["mode"],
                 "native_fallback": 0,
                 "owner": "successor-immutable-ramfs",
-                "path": path,
+                "path": value["path"],
                 "path_identity": path_identity,
-                "size": len(data),
+                "size": len(group["data"]),
             })
-            inputs.append({
+            lineage_input = {
                 "content_identity": content_identity,
-                "mode": mode,
-                "path": path,
+                "mode": value["mode"],
+                "path": value["path"],
                 "path_identity": path_identity,
-                "source": source,
-            })
+                "source": by_path[value["key"]]["source"],
+            }
+            if "link" in value:
+                lineage_input["link"] = value["link"]
+            inputs.append(lineage_input)
         records.sort(key=lambda value: value["path"])
 
         image_path = stage / "immutable-ramfs.bin"
@@ -258,11 +299,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "path_lookup": "canonical-absolute-posix",
             },
             "counts": {
-                "data_bytes": sum(len(data) for _, _, _, data in files),
+                "data_bytes": sum(len(group["data"]) for group in groups.values()),
                 "directories": len(directories),
                 "donor_resources": 0,
                 "entries": len(records),
-                "files": len(files),
+                "files": len(entries),
                 "native_fallback": 0,
                 "unknown": 0,
             },

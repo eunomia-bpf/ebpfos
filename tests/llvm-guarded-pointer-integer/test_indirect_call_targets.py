@@ -918,5 +918,33 @@ define i64 @two(ptr %o, i64 %v) {
         self.assertEqual(counts['arms'], 2)
 
 
+    def test_a_declaration_already_called_directly_can_be_an_arm(self):
+        # The blockers on the real image are static-call trampolines and asm
+        # entry points. An arm for one is a direct call like any other, and
+        # if the module already calls that symbol directly then naming it
+        # here adds no link obligation that did not already exist.
+        counts, text = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+declare i64 @trampoline(i64)
+define i64 @local(i64 %x) { ret i64 %x }
+@a = global %struct.ops { ptr @local, i64 0 }
+@b = global %struct.ops { ptr @trampoline, i64 0 }
+define i64 @also_calls_it(i64 %v) {
+  %r = call i64 @trampoline(i64 %v)
+  ret i64 %r
+}
+define i64 @dispatch(ptr %o, i64 %v) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['dispatchers'], 1)
+        self.assertEqual(counts['arms'], 2)
+        self.assertIn('call i64 @trampoline', text)
+        self.assertNotIn('call i64 %f', text.split('@dispatch')[1])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -20,6 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
 HOST_BUSYBOX = pathlib.Path(os.environ.get(
     "EBPFOS_TEST_BUSYBOX", "/usr/bin/busybox")).resolve()
+CHROOT = pathlib.Path(os.environ.get(
+    "EBPFOS_TEST_CHROOT",
+    shutil.which("chroot") or "/usr/sbin/chroot")).resolve()
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "tools/component-gen"))
 SPEC = importlib.util.spec_from_file_location(
@@ -114,30 +117,61 @@ def expect_failure(input_path: pathlib.Path, output: pathlib.Path) -> None:
     raise AssertionError("invalid immutable ramfs input was accepted")
 
 
-def run_busybox_oracle(workload: dict[str, object], temporary: pathlib.Path) -> None:
+def extract_newc(newc: bytes, destination: pathlib.Path) -> pathlib.Path:
+    """Materialize a decoded newc archive, creating real hardlinks."""
+    root = destination / "root"
+    root.mkdir(parents=True)
+    inodes: dict[int, pathlib.Path] = {}
+    for entry in decode_newc(newc):
+        name = entry["name"]
+        if name == "TRAILER!!!":
+            break
+        target = root / ("." if name == "." else name)
+        mode = entry["mode"]
+        if mode & 0o170000 == 0o040000:
+            target.mkdir(parents=True, exist_ok=True)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if entry["inode"] in inodes and not entry["data"]:
+            os.link(inodes[entry["inode"]], target)
+            continue
+        target.write_bytes(entry["data"])
+        os.chmod(target, mode & 0o7777)
+        inodes[entry["inode"]] = target
+    return root
+
+
+def run_busybox_oracle(workload: dict[str, object], root: pathlib.Path) -> None:
+    """Run one declared workload against the archive's own root filesystem.
+
+    PATH points at the extracted /bin, so an applet that the archive does not
+    expose as its own path fails here exactly as it would in the successor.
+    """
     execution = workload["exec"]
     oracle = workload["oracle"]
     assert isinstance(execution, dict) and isinstance(oracle, dict)
     environment = {item.split("=", 1)[0]: item.split("=", 1)[1]
                    for item in execution["env"]}
+    busybox = root / "bin/busybox"
+    assert busybox.is_file() and os.access(busybox, os.X_OK)
     if workload["id"] == "successor-busybox-init":
         assert execution == {
             "argv": ["/init"], "env": ["PATH=/bin"], "path": "/init"}
         assert oracle["runtime_proof"] is False
         result = subprocess.run(
-            [str(HOST_BUSYBOX), "sh", str(FIXTURES / "rcS")],
-            cwd=temporary, env=environment, text=True,
+            [str(busybox), "sh", str(root / "etc/init.d/rcS")],
+            cwd=root, env=environment, text=True,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         assert result.returncode == 0, workload["id"]
         assert result.stdout == oracle["marker"], workload["id"]
         assert result.stderr == "", workload["id"]
         return
     argv = execution["argv"]
-    assert isinstance(argv, list) and argv[0] == "busybox"
-    command = [str(HOST_BUSYBOX)] + [
-        value.replace("/hello", str(temporary / "hello"))
-        for value in argv[1:]]
-    result = subprocess.run(command, cwd=temporary, env=environment, text=True,
+    command = [str(CHROOT), str(root), execution["path"]] + list(argv[1:])
+    # Enter the archive root so absolute paths such as /hello and the
+    # declared PATH=/bin resolve exactly as they do in the successor.
+
+    result = subprocess.run(command, env=environment, text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     assert result.returncode == oracle["exit_status"], workload["id"]
     assert result.stdout == oracle["stdout"], workload["id"]
@@ -179,19 +213,22 @@ def main() -> int:
         ], cwd=ROOT, env=environment, check=True, text=True,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         assert result.stdout == (
-            "TARGET_IMMUTABLE_RAMFS_PASS files=5 bytes=%d "
+            "TARGET_IMMUTABLE_RAMFS_PASS files=%d bytes=%d "
             "donor_resource=false native_fallback=0\n" %
-            manifest["counts"]["data_bytes"])
+            (manifest["counts"]["files"], manifest["counts"]["data_bytes"]))
         assert result.stderr == ""
 
         assert manifest["artifact_kind"] == "ebpfos-target-immutable-ramfs"
+        # /bin/cat, /bin/sh, /bin/wc and /init all name byte-identical
+        # executable content, so the immutable image stores one BusyBox
+        # extent and every alias shares it.
         assert manifest["counts"] == {
-            "data_bytes": 2 * len(busybox_data) + len(hello_data) +
+            "data_bytes": len(busybox_data) + len(hello_data) +
                           len(inittab_data) + len(rc_data),
             "directories": 4,
             "donor_resources": 0,
-            "entries": 9,
-            "files": 5,
+            "entries": 12,
+            "files": 8,
             "native_fallback": 0,
             "unknown": 0,
         }
@@ -208,8 +245,9 @@ def main() -> int:
         records = [json.loads(line) for line in
                    (first / "immutable-ramfs.ndjson").read_text().splitlines()]
         assert [value["path"] for value in records] == [
-            "/", "/bin", "/bin/busybox", "/etc", "/etc/init.d",
-            "/etc/init.d/rcS", "/etc/inittab", "/hello", "/init"]
+            "/", "/bin", "/bin/busybox", "/bin/cat", "/bin/sh", "/bin/wc",
+            "/etc", "/etc/init.d", "/etc/init.d/rcS", "/etc/inittab",
+            "/hello", "/init"]
         directory_records = [value for value in records
                              if value["kind"] == "directory"]
         regular_records = [value for value in records if value["kind"] == "regular"]
@@ -229,7 +267,7 @@ def main() -> int:
             "/init": (busybox_data, 0o555),
         }
         for record in regular_records:
-            data, mode = expected[record["path"]]
+            data, mode = expected.get(record["path"], (busybox_data, 0o555))
             begin = record["image_offset"]
             end = begin + record["size"]
             assert begin % 8 == 0
@@ -237,6 +275,15 @@ def main() -> int:
             assert record["size"] == len(data)
             assert record["mode"] == mode
             assert record["content_identity"] == sha256(data)
+        # Each alt-name applet aliases the /bin/busybox extent byte-for-byte.
+        busybox_extent = next(
+            (value["image_offset"], value["size"])
+            for value in regular_records if value["path"] == "/bin/busybox")
+        for path in ("/bin/cat", "/bin/sh", "/bin/wc"):
+            alias = next(value for value in regular_records
+                         if value["path"] == path)
+            assert (alias["image_offset"], alias["size"]) == busybox_extent
+            assert alias["content_identity"] == sha256(busybox_data)
         for record in records:
             path_identity = sha256(
                 b"ebpfos-immutable-ramfs-path-v1\0" +
@@ -261,13 +308,19 @@ def main() -> int:
             "/bin/busybox": "busybox", "/etc/init.d/rcS": "rcS",
             "/etc/inittab": "inittab", "/hello": "hello", "/init": "busybox",
         }
-        assert manifest["files"] == [{
-            "content_identity": record["content_identity"],
-            "mode": record["mode"],
-            "path": record["path"],
-            "path_identity": record["path_identity"],
-            "source": sources[record["path"]],
-        } for record in regular_records]
+        expected_files = []
+        for record in regular_records:
+            entry = {
+                "content_identity": record["content_identity"],
+                "mode": record["mode"],
+                "path": record["path"],
+                "path_identity": record["path_identity"],
+                "source": sources.get(record["path"], "busybox"),
+            }
+            if record["path"] in ("/bin/cat", "/bin/sh", "/bin/wc"):
+                entry["link"] = "/bin/busybox"
+            expected_files.append(entry)
+        assert manifest["files"] == expected_files
         assert manifest["inputs"]["descriptor_sha256"] == sha256(
             input_path.read_bytes())
         assert manifest["inputs"]["generator_sha256"] == sha256(
@@ -276,7 +329,7 @@ def main() -> int:
             payload = (first / name).read_bytes()
             assert metadata["bytes"] == len(payload)
             assert metadata["sha256"] == sha256(payload)
-        assert manifest["artifacts"]["immutable-ramfs.ndjson"]["records"] == 9
+        assert manifest["artifacts"]["immutable-ramfs.ndjson"]["records"] == 12
 
         newc, initramfs_lineage = RUNTIME.successor_immutable_initramfs(first)
         second_newc, second_lineage = RUNTIME.successor_immutable_initramfs(second)
@@ -284,8 +337,9 @@ def main() -> int:
         assert initramfs_lineage == second_lineage
         newc_records = decode_newc(newc)
         assert [value["name"] for value in newc_records] == [
-            ".", "bin", "bin/busybox", "etc", "etc/init.d",
-            "etc/init.d/rcS", "etc/inittab", "hello", "init", "TRAILER!!!"]
+            ".", "bin", "bin/busybox", "bin/cat", "bin/sh", "bin/wc", "etc",
+            "etc/init.d", "etc/init.d/rcS", "etc/inittab", "hello", "init",
+            "TRAILER!!!"]
         expected_newc = {
             ".": (0o040555, b""), "bin": (0o040555, b""),
             "bin/busybox": (0o100555, busybox_data),
@@ -293,12 +347,23 @@ def main() -> int:
             "etc/init.d/rcS": (0o100555, rc_data),
             "etc/inittab": (0o100444, inittab_data),
             "hello": (0o100444, hello_data),
-            "init": (0o100555, busybox_data),
             "TRAILER!!!": (0, b""),
         }
+        # Byte-identical immutable executables are one link group: the first
+        # path carries the bytes and every alias is a zero-length entry that
+        # the compiled initramfs maybe_link() turns into a real hardlink.
+        alias_names = ("bin/cat", "bin/sh", "bin/wc", "init")
+        for name in alias_names:
+            expected_newc[name] = (0o100555, b"")
         assert all((value["mode"], value["data"]) == expected_newc[value["name"]]
                    for value in newc_records)
-        assert [value["inode"] for value in newc_records[:-1]] == list(range(1, 10))
+        by_name = {value["name"]: value for value in newc_records}
+        busybox_inode = by_name["bin/busybox"]["inode"]
+        group = ("bin/busybox",) + alias_names
+        assert [by_name[name]["inode"] for name in group] == \
+            [busybox_inode] * len(group)
+        assert [by_name[name]["links"] for name in group] == [5] * len(group)
+        assert [by_name[name]["data"] for name in alias_names] == [b""] * len(alias_names)
         assert {value["name"]: value["links"] for value in newc_records
                 if value["mode"] & 0o170000 == 0o040000} == {
                     ".": 4, "bin": 2, "etc": 3, "etc/init.d": 2}
@@ -321,10 +386,10 @@ def main() -> int:
             "format_version": 1,
             "requirements": {
                 "busybox_applets": ["cat", "init", "sh", "wc"],
-                "busybox_shell_applet_resolution": "standalone",
+                "busybox_shell_applet_resolution": "PATH-applet-link",
                 "ramfs_paths": [
-                    "/bin/busybox", "/etc/init.d/rcS", "/etc/inittab",
-                    "/hello", "/init"],
+                    "/bin/busybox", "/bin/cat", "/bin/sh", "/bin/wc",
+                    "/etc/init.d/rcS", "/etc/inittab", "/hello", "/init"],
             },
             "runtime_proof": False,
             "workloads": [
@@ -369,6 +434,7 @@ def main() -> int:
         pipeline = next(value for value in workloads["workloads"]
                         if value["id"] == "busybox-sh-pipeline-wc-hello")
         assert pipeline["oracle"]["stdout"] == f"{len(hello_data)}\n"
+        archive_root = extract_newc(newc, temporary / "archive")
         for workload in workloads["workloads"]:
             selected = RUNTIME.successor_workload_fixture(
                 workloads_path, workload["id"])
@@ -405,7 +471,7 @@ def main() -> int:
                     for value in argv] == workload["exec"]["argv"]
             assert [decode_cstring(launch_raw, value, launch_base)
                     for value in envp] == workload["exec"]["env"]
-            run_busybox_oracle(workload, temporary)
+            run_busybox_oracle(workload, archive_root)
 
         adapter = (ROOT / "tools/component-gen/target-successor-linux-console-adapter.ll").read_text()
         assert "c\"/bin/busybox\\00\"" not in adapter
