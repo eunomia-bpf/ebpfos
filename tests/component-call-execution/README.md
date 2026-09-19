@@ -9,9 +9,16 @@ default   COMPONENT_CALL_EXECUTION_PASS input=35 output=42 input=100 output=107
           epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED
 noop      COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0
           caller_status=-71 provider_prog_id=1 verifier=ADMITTED jit=EXECUTED
+nontail   COMPONENT_NONTAIL_CONTINUATION_PASS input=35 provider=42 caller=49
+          input=100 provider=108 caller=115 state=10 verifier=ADMITTED jit=EXECUTED
 ```
 
 `check.sh` is the host-side build/identity check and needs no kernel.
+
+The `nontail` mode replaces only the caller object with the linked LLVM output
+from `source_component_graph.py`. Its original caller body adds 7 after the
+stateful provider returns, so the oracle distinguishes provider state from the
+post-call live value instead of accepting a tail call or placeholder result.
 
 ## What the default mode establishes
 

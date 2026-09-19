@@ -13,6 +13,14 @@ for name in provider provider-noop caller publisher; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/$name.bpf.c" -o "$work/$name.bpf.o"
 done
+if [ "$mode" = nontail ]; then
+	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -DEBPFOS_NONTAIL_CONTINUATION \
+		-Wall -Wextra -Werror -c "$root/tests/component-call-execution/provider.bpf.c" \
+		-o "$work/provider.bpf.o"
+	PYTHONPATH="$root/tools/component-gen" python3 \
+		"$root/tests/component-call-execution/emit-nontail-caller.py" \
+		--root "$root" --output "$work/caller.bpf.o"
+fi
 clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 	-DCOMPONENT_ROLE=0x43414c4c524f4c44ULL -Wall -Wextra -Werror \
 	-c "$root/tests/component-call-execution/caller.bpf.c" -o "$work/caller-invalid.bpf.o"
@@ -24,6 +32,7 @@ python3 "$root/tests/component-call-execution/package.py" --objects "$work" \
 	--call-btf-id "$call_id" --publish-btf-id "$publish_id"
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DCOMPONENT_CALL_BTF_ID="$call_id" -DCOMPONENT_PUBLISH_BTF_ID="$publish_id" \
+	$(test "$mode" != nontail || printf '%s' '-DEBPFOS_NONTAIL_CONTINUATION') \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-call-execution/runner.c" "$root/cmd/ebpfos-elf.c" \
 	"$root/cmd/ebpfos-sha256.c" -o "$work/runner"

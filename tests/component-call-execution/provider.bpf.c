@@ -33,6 +33,10 @@ int component_provider(struct frame *frame)
 	frame->status = 0;
 	frame->output_size = sizeof(output);
 	__builtin_memcpy(frame->output, &output, sizeof(output));
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	return 0;
+#else
 	return 0x2a;
+#endif
 }
 char LICENSE[] SEC("license") = "GPL";

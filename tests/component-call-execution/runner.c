@@ -138,7 +138,11 @@ int main(int argc, char **argv)
 	}
 	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
 	memcpy(&output,frame.output,8); memcpy(&epoch,frame.output+8,8); memcpy(&observed,frame.output+16,4);
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	if(output!=49||frame.output_size!=8) goto out;
+#else
 	if(output!=5685||epoch!=1||observed!=provider_id||frame.output_size!=8) goto out;
+#endif
 	/* the caller's read-only half must come back exactly as it was sent */
 	if(frame.version!=1||frame.method_id!=9||frame.object_id!=OBJECT||frame.input_size!=8) {
 		fprintf(stderr,"the caller frame's read-only half was modified\n"); goto out;
@@ -147,25 +151,49 @@ int main(int argc, char **argv)
 	if(input2!=input) { fprintf(stderr,"the caller's input was modified\n"); goto out; }
 	runtime.admission_fd=provider_adm;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
-	   runtime.active_invocations||runtime.invocation_entries!=100) goto out;
+	   runtime.active_invocations||runtime.invocation_entries!=
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	   1
+#else
+	   100
+#endif
+	   ) goto out;
 	/* a second call with a different input must produce a different, equally
 	 * derived output: a constant or cached answer must not pass */
 	input=100; memcpy(frame.input,&input,8); memset(frame.output,0,sizeof(frame.output));
 	frame.output_size=0;
 	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
 	memcpy(&output,frame.output,8);
-	if(output!=15750||frame.output_size!=8) {
-		fprintf(stderr,"second call output=%llu want 15750\n",(unsigned long long)output); goto out;
+	if(output!=
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	   115
+#else
+	   15750
+#endif
+	   ||frame.output_size!=8) {
+		fprintf(stderr,"second call output=%llu\n",(unsigned long long)output); goto out;
 	}
 	{ uint32_t key=0; uint64_t state=0;
-	  if(ebpfos_map_lookup(state_map,&key,&state)||state!=207) {
-		fprintf(stderr,"provider state=%llu want 207\n",(unsigned long long)state); goto out;
+	  if(ebpfos_map_lookup(state_map,&key,&state)||state!=
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	     9
+#else
+	     207
+#endif
+	     ) {
+		fprintf(stderr,"unexpected provider state=%llu\n",(unsigned long long)state); goto out;
 	  }
 	}
 	memset(&runtime,0,sizeof(runtime)); runtime.admission_fd=provider_adm;
 	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
-	   runtime.active_invocations||runtime.invocation_entries!=200) goto out;
+	   runtime.active_invocations||runtime.invocation_entries!=
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	   2
+#else
+	   200
+#endif
+	   ) goto out;
 	input=35; memcpy(frame.input,&input,8); memset(frame.output,0,sizeof(frame.output));
 	frame.output_size=0;
 	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
@@ -184,12 +212,23 @@ int main(int argc, char **argv)
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
 	   runtime.active_invocations||runtime.invocation_entries!=entries_before) goto out;
 	{ uint32_t key=0; uint64_t state=0;
-	  if(ebpfos_map_lookup(state_map,&key,&state)||state!=307) {
-		fprintf(stderr,"invalid target changed provider state=%llu want 307\n",
+	  if(ebpfos_map_lookup(state_map,&key,&state)||state!=
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	     10
+#else
+	     307
+#endif
+	     ) {
+		fprintf(stderr,"invalid target changed provider state=%llu\n",
 			(unsigned long long)state); goto out;
 	  }
 	}
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	if(entries_before!=3) { fprintf(stderr,"provider entries=%u want 3\n",entries_before); goto out; }
+	printf("COMPONENT_NONTAIL_CONTINUATION_PASS input=35 provider=42 caller=49 input=100 provider=108 caller=115 state=10 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n");
+#else
 	printf("COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n",provider_id);
+#endif
 	result=0;
 out:
 	if(result) fprintf(stderr,"COMPONENT_CALL_EXECUTION_FAIL errno=%d %s\n",errno,strerror(errno));
