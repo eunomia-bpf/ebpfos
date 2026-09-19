@@ -227,8 +227,8 @@ def main() -> int:
                           len(inittab_data) + len(rc_data),
             "directories": 4,
             "donor_resources": 0,
-            "entries": 12,
-            "files": 8,
+            "entries": 13,
+            "files": 9,
             "native_fallback": 0,
             "unknown": 0,
         }
@@ -245,7 +245,8 @@ def main() -> int:
         records = [json.loads(line) for line in
                    (first / "immutable-ramfs.ndjson").read_text().splitlines()]
         assert [value["path"] for value in records] == [
-            "/", "/bin", "/bin/busybox", "/bin/cat", "/bin/sh", "/bin/wc",
+            "/", "/bin", "/bin/busybox", "/bin/cat", "/bin/echo",
+            "/bin/sh", "/bin/wc",
             "/etc", "/etc/init.d", "/etc/init.d/rcS", "/etc/inittab",
             "/hello", "/init"]
         directory_records = [value for value in records
@@ -279,7 +280,7 @@ def main() -> int:
         busybox_extent = next(
             (value["image_offset"], value["size"])
             for value in regular_records if value["path"] == "/bin/busybox")
-        for path in ("/bin/cat", "/bin/sh", "/bin/wc"):
+        for path in ("/bin/cat", "/bin/echo", "/bin/sh", "/bin/wc"):
             alias = next(value for value in regular_records
                          if value["path"] == path)
             assert (alias["image_offset"], alias["size"]) == busybox_extent
@@ -317,7 +318,7 @@ def main() -> int:
                 "path_identity": record["path_identity"],
                 "source": sources.get(record["path"], "busybox"),
             }
-            if record["path"] in ("/bin/cat", "/bin/sh", "/bin/wc"):
+            if record["path"] in ("/bin/cat", "/bin/echo", "/bin/sh", "/bin/wc"):
                 entry["link"] = "/bin/busybox"
             expected_files.append(entry)
         assert manifest["files"] == expected_files
@@ -329,7 +330,7 @@ def main() -> int:
             payload = (first / name).read_bytes()
             assert metadata["bytes"] == len(payload)
             assert metadata["sha256"] == sha256(payload)
-        assert manifest["artifacts"]["immutable-ramfs.ndjson"]["records"] == 12
+        assert manifest["artifacts"]["immutable-ramfs.ndjson"]["records"] == 13
 
         newc, initramfs_lineage = RUNTIME.successor_immutable_initramfs(first)
         second_newc, second_lineage = RUNTIME.successor_immutable_initramfs(second)
@@ -337,7 +338,8 @@ def main() -> int:
         assert initramfs_lineage == second_lineage
         newc_records = decode_newc(newc)
         assert [value["name"] for value in newc_records] == [
-            ".", "bin", "bin/busybox", "bin/cat", "bin/sh", "bin/wc", "etc",
+            ".", "bin", "bin/busybox", "bin/cat", "bin/echo", "bin/sh",
+            "bin/wc", "etc",
             "etc/init.d", "etc/init.d/rcS", "etc/inittab", "hello", "init",
             "TRAILER!!!"]
         expected_newc = {
@@ -352,7 +354,7 @@ def main() -> int:
         # Byte-identical immutable executables are one link group: the first
         # path carries the bytes and every alias is a zero-length entry that
         # the compiled initramfs maybe_link() turns into a real hardlink.
-        alias_names = ("bin/cat", "bin/sh", "bin/wc", "init")
+        alias_names = ("bin/cat", "bin/echo", "bin/sh", "bin/wc", "init")
         for name in alias_names:
             expected_newc[name] = (0o100555, b"")
         assert all((value["mode"], value["data"]) == expected_newc[value["name"]]
@@ -362,7 +364,8 @@ def main() -> int:
         group = ("bin/busybox",) + alias_names
         assert [by_name[name]["inode"] for name in group] == \
             [busybox_inode] * len(group)
-        assert [by_name[name]["links"] for name in group] == [5] * len(group)
+        assert [by_name[name]["links"] for name in group] == \
+            [len(group)] * len(group)
         assert [by_name[name]["data"] for name in alias_names] == [b""] * len(alias_names)
         assert {value["name"]: value["links"] for value in newc_records
                 if value["mode"] & 0o170000 == 0o040000} == {
@@ -385,14 +388,22 @@ def main() -> int:
             "artifact_kind": "ebpfos-successor-workload-fixtures",
             "format_version": 1,
             "requirements": {
-                "busybox_applets": ["cat", "init", "sh", "wc"],
+                "busybox_applets": ["cat", "echo", "init", "sh", "wc"],
                 "busybox_shell_applet_resolution": "PATH-applet-link",
                 "ramfs_paths": [
-                    "/bin/busybox", "/bin/cat", "/bin/sh", "/bin/wc",
+                    "/bin/busybox", "/bin/cat", "/bin/echo", "/bin/sh",
+                    "/bin/wc",
                     "/etc/init.d/rcS", "/etc/inittab", "/hello", "/init"],
             },
             "runtime_proof": False,
             "workloads": [
+                {
+                    "exec": {"argv": ["busybox", "echo", "EBPFOS"],
+                             "env": ["PATH=/bin"], "path": "/bin/busybox"},
+                    "id": "busybox-echo",
+                    "oracle": {"exit_status": 0, "stderr": "",
+                               "stdout": "EBPFOS\n"},
+                },
                 {
                     "exec": {"argv": ["busybox", "cat", "/hello"],
                              "env": ["PATH=/bin"], "path": "/bin/busybox"},

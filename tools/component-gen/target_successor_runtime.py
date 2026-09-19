@@ -1346,23 +1346,26 @@ def successor_workload_fixture(path: pathlib.Path, workload_id: str) \
                     for item in (requirements.get("busybox_applets"),
                                  requirements.get("ramfs_paths")))):
         fail("successor workload fixture requirements differ")
-    # A BusyBox shell resolves an applet by executing PATH/<applet>.  Every
-    # applet a declared workload actually invokes through the shell must
-    # therefore exist as its own ramfs path; /bin/busybox itself always must.
+    # A BusyBox shell resolves an applet by executing PATH/<applet>, but only
+    # for the script it runs via -c; an applet named directly as argv[0] is
+    # dispatched by BusyBox itself and needs no separate ramfs path.  Require
+    # a path for every applet a declared shell script invokes.  This does not
+    # try to model which applets ash implements as builtins: the archive
+    # exposes them as hardlinks to /bin/busybox, so satisfying the rule costs
+    # a zero-length entry and keeps the contract simple and conservative.
     ramfs_paths = set(requirements["ramfs_paths"])
     applets = set(requirements["busybox_applets"])
     invoked: set[str] = set()
     for item in value.get("workloads", []):
         execution = item.get("exec") if isinstance(item, dict) else None
         argv = execution.get("argv") if isinstance(execution, dict) else None
-        if not isinstance(argv, list):
+        if not isinstance(argv, list) or "-c" not in argv:
             continue
-        for token in argv[1:]:
-            if not isinstance(token, str):
-                continue
-            invoked.update(word for word in re.split(r"[^\w.-]+", token)
-                           if word in applets)
-    required = {"/bin/" + name for name in invoked if name != "init"}
+        for token in argv[argv.index("-c") + 1:]:
+            if isinstance(token, str):
+                invoked.update(word for word in re.split(r"[^\w.-]+", token)
+                               if word in applets)
+    required = {"/bin/" + name for name in invoked}
     required.add("/bin/busybox")
     if not required.issubset(ramfs_paths):
         fail("successor workload applet paths are absent from the ramfs")
