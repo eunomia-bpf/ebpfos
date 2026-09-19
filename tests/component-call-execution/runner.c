@@ -1,0 +1,141 @@
+// SPDX-License-Identifier: MIT
+#include "ebpfos-elf.h"
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/bpf.h>
+#include <linux/ebpfos.h>
+#include <linux/unistd.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+#define ROOT "/opt/component-call"
+#define OBJECT UINT64_C(0x43414c4c54455354)
+#define ROLE UINT64_C(0x43414c4c524f4c45)
+#define CALL_BTF_ID COMPONENT_CALL_BTF_ID
+#define PUBLISH_BTF_ID COMPONENT_PUBLISH_BTF_ID
+
+struct frame { uint32_t version, flags; uint64_t method_id, object_id, epoch;
+	uint32_t input_size, output_capacity; uint8_t input[128]; int32_t status;
+	uint32_t output_size; uint8_t output[128]; };
+struct publish_role { int32_t admission_fd; uint32_t reserved; uint64_t role_type; };
+struct publish_request { uint32_t version, flags; uint64_t object_id, expected_epoch,
+	target_epoch; uint32_t role_count, reserved; struct publish_role roles[1]; };
+
+static int bpf_call(enum bpf_cmd cmd, union bpf_attr *attr)
+{ return syscall(__NR_bpf, cmd, attr, sizeof(*attr)); }
+static void *read_file(const char *path, size_t expected, size_t *size)
+{
+	struct stat st; void *p; int fd=open(path,O_RDONLY|O_CLOEXEC); ssize_t got;
+	if (fd<0 || fstat(fd,&st) || (expected && (size_t)st.st_size!=expected)) return NULL;
+	p=malloc(st.st_size); if (!p) return NULL; got=read(fd,p,st.st_size); close(fd);
+	if (got!=st.st_size) { free(p); return NULL; } *size=st.st_size; return p;
+}
+static int activate(int control)
+{
+	struct ebpfos_ioc_policy_activate req={}; size_t n; void *record, *sig;
+	record=read_file(ROOT "/policy.bin",sizeof(req.record),&n); if(!record) return -1;
+	memcpy(&req.record,record,sizeof(req.record)); free(record);
+	sig=read_file(ROOT "/policy.p7s",0,&n); if(!sig) return -1;
+	req.signature=(uintptr_t)sig; req.signature_size=n;
+	if(ioctl(control,EBPFOS_IOC_POLICY_ACTIVATE,&req)) { perror("policy activate"); free(sig); return -1; }
+	free(sig); return 0;
+}
+static int seal(int control, const char *name, int prog_fd, int map_fd,
+		uint32_t *prog_id, int *admission_fd)
+{
+	struct ebpfos_ioc_admission_seal req={.prog_fd=prog_fd,.map_fd=map_fd,.admission_fd=-1};
+	char path[256]; size_t n; void *p;
+	snprintf(path,sizeof(path),ROOT "/%s.descriptor.bin",name); p=read_file(path,sizeof(req.descriptor),&n);
+	if(!p) return -1;
+	memcpy(&req.descriptor,p,sizeof(req.descriptor));
+	free(p);
+	snprintf(path,sizeof(path),ROOT "/%s.p7s",name); p=read_file(path,0,&n); if(!p) return -1;
+	req.signature=(uintptr_t)p; req.signature_size=n;
+	if(ioctl(control,EBPFOS_IOC_ADMISSION_SEAL,&req)) { fprintf(stderr,"seal %s: %s\n",name,strerror(errno)); free(p); return -1; }
+	free(p); *prog_id=req.prog_id; *admission_fd=req.admission_fd; return 0;
+}
+static int load_map(const char *name, uint32_t value_size)
+{
+	char path[256]; uint32_t key=0; size_t n; void *v; int fd;
+	snprintf(path,sizeof(path),ROOT "/%s.manifest.bin",name); v=read_file(path,value_size,&n); if(!v)return -1;
+	fd=ebpfos_create_array_map(4,value_size,1,0);
+	if(fd<0 || ebpfos_map_update(fd,&key,v,BPF_ANY) || ebpfos_map_freeze(fd)){free(v);return -1;}
+	free(v); return fd;
+}
+static int load_program(const char *object, const char *section, const char *map_symbol,
+		int map_fd, const char *kfunc, uint32_t btf_id, uint32_t flags)
+{
+	struct ebpfos_kfunc_relocation relocation={kfunc,btf_id,EBPFOS_BPF_RELOC_KFUNC};
+	struct ebpfos_program_load_opts opts={.prog_type=BPF_PROG_TYPE_SYSCALL,
+		.prog_flags=BPF_F_SLEEPABLE|flags,.map_symbol=map_symbol,.map_fd=map_fd,
+		.kfuncs=kfunc?&relocation:NULL,.kfunc_count=kfunc?1:0};
+	char path[256]; snprintf(path,sizeof(path),ROOT "/%s",object);
+	return ebpfos_load_program(path,section,&opts);
+}
+static int test_run(int fd, void *context, uint32_t size, int32_t expected)
+{
+	union bpf_attr attr={}; attr.test.prog_fd=fd; attr.test.ctx_in=(uintptr_t)context;
+	attr.test.ctx_size_in=size; if(bpf_call(BPF_PROG_TEST_RUN,&attr)) return -1;
+	return (int32_t)attr.test.retval==expected?0:-1;
+}
+int main(void)
+{
+	int control=-1, provider=-1,publisher=-1,caller=-1,invalid=-1,pubmap=-1,callmap=-1,badmap=-1;
+	int provider_adm=-1,publisher_adm=-1,caller_adm=-1,invalid_adm=-1; uint32_t provider_id=0,id;
+	struct publish_request publish={.version=1,.object_id=OBJECT,.target_epoch=1,.role_count=1};
+	struct frame frame={.version=1,.method_id=9,.object_id=OBJECT,.input_size=8,.output_capacity=8};
+	struct ebpfos_ioc_admission_runtime_info runtime={.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION};
+	uint64_t input=35,output=0,epoch=0; uint32_t observed=0; int result=1;
+	control=open("/dev/ebpfos",O_RDWR|O_CLOEXEC); if(control<0||activate(control)) goto out;
+	provider=load_program("provider.bpf.o","syscall/ebpfos_component_call",NULL,-1,NULL,0,EBPFOS_BPF_F_COMPONENT);
+	if(provider<0||seal(control,"provider",provider,-1,&provider_id,&provider_adm)) goto out;
+	pubmap=load_map("publisher",6200); if(pubmap<0) goto out;
+	publisher=load_program("publisher.bpf.o","syscall/ebpfos_executor_root_publish","ebpfos_executor_root_manifest",pubmap,
+		"bpf_ebpfos_executor_root_publish",PUBLISH_BTF_ID,EBPFOS_BPF_F_META);
+	if(publisher<0||seal(control,"publisher",publisher,pubmap,&id,&publisher_adm)) goto out;
+	publish.roles[0].admission_fd=provider_adm; publish.roles[0].role_type=ROLE;
+	if(test_run(publisher,&publish,sizeof(publish),0)) { perror("publish"); goto out; }
+	callmap=load_map("caller",10304); if(callmap<0) goto out;
+	caller=load_program("caller.bpf.o","syscall/ebpfos_component_import_call","ebpfos_executor_import_manifest",callmap,
+		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,EBPFOS_BPF_F_META);
+	if(caller<0||seal(control,"caller",caller,callmap,&id,&caller_adm)) goto out;
+	memcpy(frame.input,&input,8); if(test_run(caller,&frame,sizeof(frame),0)) goto out;
+	memcpy(&output,frame.output,8); memcpy(&epoch,frame.output+8,8); memcpy(&observed,frame.output+16,4);
+	if(output!=42||epoch!=1||observed!=provider_id||frame.output_size!=8) goto out;
+	runtime.admission_fd=provider_adm;
+	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
+	   runtime.active_invocations||runtime.invocation_entries!=1) goto out;
+	badmap=load_map("caller-invalid",10304); if(badmap<0) goto out;
+	invalid=load_program("caller-invalid.bpf.o","syscall/ebpfos_component_import_call","ebpfos_executor_import_manifest",badmap,
+		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,EBPFOS_BPF_F_META);
+	if(invalid<0||seal(control,"caller-invalid",invalid,badmap,&id,&invalid_adm)) goto out;
+	memset(frame.output,0,sizeof(frame.output)); frame.output_size=0;
+	if(test_run(invalid,&frame,sizeof(frame),-ENOENT)) goto out;
+	memset(&runtime,0,sizeof(runtime)); runtime.admission_fd=provider_adm;
+	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
+	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
+	   runtime.active_invocations||runtime.invocation_entries!=1) goto out;
+	printf("COMPONENT_CALL_EXECUTION_PASS input=35 output=42 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n",provider_id);
+	result=0;
+out:
+	if(result) fprintf(stderr,"COMPONENT_CALL_EXECUTION_FAIL errno=%d %s\n",errno,strerror(errno));
+	if(invalid_adm>=0) close(invalid_adm);
+	if(caller_adm>=0) close(caller_adm);
+	if(publisher_adm>=0) close(publisher_adm);
+	if(provider_adm>=0) close(provider_adm);
+	if(invalid>=0) close(invalid);
+	if(caller>=0) close(caller);
+	if(publisher>=0) close(publisher);
+	if(provider>=0) close(provider);
+	if(badmap>=0) close(badmap);
+	if(callmap>=0) close(callmap);
+	if(pubmap>=0) close(pubmap);
+	if(control>=0) close(control);
+	return result;
+}

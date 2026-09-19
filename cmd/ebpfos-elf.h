@@ -27,11 +27,18 @@ struct ebpfos_program_load_opts {
 	int map_fd;
 	const struct ebpfos_kfunc_relocation *kfuncs;
 	size_t kfunc_count;
+	/* Optional admission identity of the exact BPF_PROG_LOAD image. */
+	uint8_t *load_image_sha256;
+	uint32_t *exact_insn_count;
 };
 
 /* Compute the one bounded verifier-log retry allocation. */
 int ebpfos_verifier_log_retry_size(uint32_t true_size, size_t current_size,
 				    size_t *retry_size);
+
+/* Hash instructions exactly as bpf_prog_calc_tag(), including map-FD zeroing. */
+int ebpfos_measure_load_image(const void *instructions, size_t instruction_count,
+			      uint8_t digest[32]);
 
 /*
  * Load one ELF program section.  The deliberately narrow relocation path
