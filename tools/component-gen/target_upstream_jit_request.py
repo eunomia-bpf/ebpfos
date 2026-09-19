@@ -9581,7 +9581,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         selected_terminal_effects[owner["id"]][
                             "relation"]["identity"]
                 elif pointer_result:
-                    displacement = (pointer_result_entry - output_place) // 8 - 1
+                    arena_result = source_place in strict_pointer_koperation_places
+                    pointer_target = (pointer_result_word_entry
+                                      if arena_result else pointer_result_entry)
+                    displacement = (pointer_target - output_place) // 8 - 1
                     program[output_place] = BPF_CALL
                     program[output_place + 1] = BPF_PSEUDO_CALL << 4
                     struct.pack_into("<i", program, output_place + 4,
@@ -9589,7 +9592,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     binding["binding_kind"] = \
                         "generated-pointer-result-koperation-call-relocation"
                     binding["verifier_placeholder_identity"] = \
-                        pointer_result_identity
+                        (pointer_result_word_identity
+                         if arena_result else pointer_result_identity)
+                    binding["arena_owned_return_model"] = arena_result
                     binding["publication_requires_hash_bound_native_emit"] = True
                 elif source_place in scalar_address_offset_portal_places:
                     program[output_place:output_place + 8] = bytes(
