@@ -446,20 +446,29 @@ def main() -> int:
                 selected, launch_base)
             assert launch_lineage["runtime_proof"] is False
             assert launch_lineage["oracle"] == workload["oracle"]
-            if "stdout" in workload["oracle"]:
-                observed_workload, observed_oracle = MONITOR.workload_oracle({
-                    "successor_workload": launch_lineage})
-                assert observed_workload == launch_lineage
-                assert observed_oracle == workload["oracle"]
+            # Every declared workload must be acceptable to the KVM monitor,
+            # including the marker-oracle one; guarding this behind a stdout
+            # check is what previously hid a monitor/consumer mismatch.
+            observed_workload, observed_oracle = MONITOR.workload_oracle({
+                "successor_workload": launch_lineage})
+            assert observed_workload == launch_lineage
+            expected_stdout = workload["oracle"].get("stdout")
+            if expected_stdout is None:
+                assert workload["oracle"]["marker"] == \
+                    observed_oracle["stdout"]
+                assert observed_oracle["declares_exit_status"] is False
+            else:
+                assert observed_oracle["stdout"] == expected_stdout
+                assert observed_oracle["declares_exit_status"] is True
+                assert observed_oracle["exit_status"] == \
+                    workload["oracle"]["exit_status"]
                 assert MONITOR.normalized_uart(
-                    workload["oracle"]["stdout"].replace(
-                        "\n", "\r\n").encode()) == workload["oracle"]["stdout"]
-                uart = workload["oracle"]["stdout"].replace(
-                    "\n", "\r\n").encode()
-                assert MONITOR.exact_workload_uart(
-                    uart, workload["oracle"]["stdout"])
+                    expected_stdout.replace(
+                        "\n", "\r\n").encode()) == expected_stdout
+                uart = expected_stdout.replace("\n", "\r\n").encode()
+                assert MONITOR.exact_workload_uart(uart, expected_stdout)
                 assert not MONITOR.exact_workload_uart(
-                    b"unexpected\r\n" + uart, workload["oracle"]["stdout"])
+                    b"unexpected\r\n" + uart, expected_stdout)
             assert decode_cstring(
                 launch_raw, launch_lineage["path_address"], launch_base) == \
                 workload["exec"]["path"]
@@ -472,6 +481,84 @@ def main() -> int:
             assert [decode_cstring(launch_raw, value, launch_base)
                     for value in envp] == workload["exec"]["env"]
             run_busybox_oracle(workload, archive_root)
+
+        # The exit-status observation must drive the real reader: a fake QMP
+        # monitor returns the exact task word, so a wrong half-word, a wrong
+        # shift, or an inverted termination test fails here rather than
+        # passing unnoticed.
+        class FakeMonitor:
+            def __init__(self, word: int) -> None:
+                self.word = word
+                self.commands: list[str] = []
+
+            def hmp(self, command: str) -> str:
+                self.commands.append(command)
+                return "0000000000000000: 0x%016x" % self.word
+
+        def observation(exit_state: int, exit_code: int) -> dict:
+            fake = FakeMonitor((exit_code << 32) | exit_state)
+            result = MONITOR.task_exit_observation(fake, 0x1000, 928)
+            assert fake.commands == [f"xp /1gx {0x1000 + 928:#x}"]
+            return result
+
+        # Live task: not terminated, no status recorded yet.
+        live = observation(0, 0)
+        assert live["terminated"] is False and live["exit_status"] == 0
+        # do_exit(): EXIT_ZOMBIE with the syscall's status encoding.
+        zombie = observation(0x20, (0 & 0xff) << 8)
+        assert zombie["terminated"] is True and zombie["exit_status"] == 0
+        assert zombie["exit_state"] == 0x20
+        # A non-zero status must survive the shift exactly.
+        for status in (1, 7, 127, 255):
+            value = observation(0x20, (status & 0xff) << 8)
+            assert value["terminated"] is True
+            assert value["exit_status"] == status
+            # The raw code is kept so a mismatch can be diagnosed.
+            assert value["raw_exit_code"] == (status & 0xff) << 8
+        # EXIT_DEAD alone is still termination.
+        assert observation(0x10, 0)["terminated"] is True
+        # An interrupted-but-live task must not be read as terminated.
+        assert observation(0x01, 0)["terminated"] is False
+
+        # A declared status must be required, and a mismatch refused.
+        MONITOR.require_declared_exit_status(zombie, 0)
+        for diagnostic, declared in ((live, 0), (zombie, 1), (zombie, 3)):
+            try:
+                MONITOR.require_declared_exit_status(diagnostic, declared)
+            except SystemExit:
+                pass
+            else:
+                raise AssertionError(
+                    f"unobserved/mismatched exit was accepted: {diagnostic} "
+                    f"declared={declared}")
+
+        # The offsets come from the compiled layout lineage and must fail
+        # closed for a layout that cannot justify one aligned 64-bit read.
+        layout = temporary / "layout.json"
+        layout.write_text(json.dumps({
+            "task_struct": {"members": {
+                "exit_state": {"offset": 928},
+                "exit_code": {"offset": 932}}}}, sort_keys=True))
+        assert MONITOR.task_exit_offset(layout) == 928
+        for broken in (
+                # exit_code not adjacent to exit_state
+                {"exit_state": {"offset": 928}, "exit_code": {"offset": 936}},
+                # unaligned 64-bit read
+                {"exit_state": {"offset": 4}, "exit_code": {"offset": 8}},
+                # a missing member must fail closed
+                {"exit_state": {"offset": 928}},
+                # non-integer offset
+                {"exit_state": {"offset": "928"}, "exit_code": {"offset": 932}}):
+            bad = temporary / "layout-bad.json"
+            bad.write_text(json.dumps(
+                {"task_struct": {"members": broken}}, sort_keys=True))
+            try:
+                MONITOR.task_exit_offset(bad)
+            except SystemExit:
+                pass
+            else:
+                raise AssertionError(
+                    f"unjustified task layout was accepted: {broken}")
 
         adapter = (ROOT / "tools/component-gen/target-successor-linux-console-adapter.ll").read_text()
         assert "c\"/bin/busybox\\00\"" not in adapter

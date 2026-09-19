@@ -375,7 +375,19 @@ fi
 	printf 'publication_transaction=AUTHENTICATED\npublication_roots=8\npublication_admission=PASS\nsuccessor_owned_state=1\nhandoff_preflight=PASS\nsuccessor_code_cpus=4\nsuccessor_cr3_roundtrip=PASS\nsuccessor_cr3_cpus=4\nsuccessor_root_roundtrip=PASS\nsuccessor_root_cpus=4\nsuccessor_reverification=PASS\nsuccessor_reverified_cpus=4\nsuccessor_component_probe=PASS\nsuccessor_component_cpus=4\n'
 	if test "$publication_commit" = 1; then
 		if test "$expect_workload" = 1; then
-			printf 'successor_workload_oracle=PASS\nsuccessor_initramfs_exec=PASS\nsuccessor_post_workload_survival=1\n'
+			# Both fields come from the monitor's read of the successor task's
+			# real termination state.  A marker workload declares no status and
+			# is not required to terminate, so report what was declared and
+			# what was actually observed instead of a single claimed value.
+			workload_exit=$(python3 -c \
+				'import json,sys
+o = json.load(open(sys.argv[1]))
+declared = o["exit_status_declared"]
+observed = o["observed_exit_status"] if o["observed_task_terminated"] else "NOT_TERMINATED"
+print(f"declared={int(declared)} observed={observed}")' \
+				"$RESULT_DIR/workload-oracle.json")
+			printf 'successor_workload_oracle=PASS\nsuccessor_initramfs_exec=PASS\nsuccessor_exit_status=%s\nsuccessor_post_workload_survival=1\n' \
+				"$workload_exit"
 		else
 			printf 'canonical_post_publication_execution=PASS\napplication_migration=SUCCESSOR_OWNED\n'
 		fi

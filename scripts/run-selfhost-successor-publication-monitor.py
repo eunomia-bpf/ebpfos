@@ -154,7 +154,10 @@ def workload_oracle(entries: dict) -> tuple[dict, dict]:
         fail("successor workload oracle is invalid")
     expected_stdout = (oracle["stdout"] if exec_oracle else oracle["marker"])
     expected = {"stdout": expected_stdout, "stderr": "",
-                "exit_status": oracle["exit_status"] if exec_oracle else 0}
+                "exit_status": oracle["exit_status"] if exec_oracle else 0,
+                # A marker workload declares no exit status; it is a
+                # long-running marker, so its termination is not required.
+                "declares_exit_status": exec_oracle}
     if exec_oracle and oracle["stderr"]:
         fail("successor workload stderr oracle is not observable on UART")
     if expected["exit_status"] != 0:
@@ -168,6 +171,79 @@ def normalized_uart(raw: bytes) -> str:
 
 def exact_workload_uart(raw: bytes, expected: str) -> bool:
     return normalized_uart(raw) == expected
+
+
+# Linux records a task's termination in task_struct.  do_exit() stores
+# its exit_code and sets exit_state; the exit/exit_group syscalls pass
+# `(status & 0xff) << 8`, so the observed status is reproducible from
+# successor-owned state without trusting the fixture.  The two fields are
+# adjacent 32-bit members, so one 64-bit read covers both: exit_state is the
+# low half and exit_code the high half.
+#
+# This observation is only valid because the successor task is not global
+# init: do_exit() panics ("Attempted to kill init!") before storing exit_code
+# when tgid == 1.  The published task carries the captured donor pid/tgid
+# (`capture.app->donor_pid`/`donor_tgid`, installed by the executor), so a
+# future change that made the successor tgid 1 would silently invalidate this
+# check; require_declared_exit_status() would then time out rather than pass.
+EXIT_ZOMBIE = 0x20
+EXIT_DEAD = 0x10
+
+
+def task_exit_offset(layout_path: pathlib.Path) -> int:
+    """Locate the 64-bit word holding task_struct.exit_state and exit_code.
+
+    The offsets come from the same compiled DWARF lineage the runtime is built
+    from, so a layout change fails closed here instead of reading a stale word.
+    """
+    try:
+        value = json.loads(layout_path.read_text())
+    except (OSError, json.JSONDecodeError) as error:
+        fail(f"successor task layout is unreadable: {error}")
+    members = value.get("task_struct", {}).get("members")
+    if not isinstance(members, dict):
+        fail("successor task layout is incomplete")
+    offsets = []
+    for name in ("exit_state", "exit_code"):
+        member = members.get(name)
+        if not isinstance(member, dict) or \
+                isinstance(member.get("offset"), bool) or \
+                not isinstance(member.get("offset"), int):
+            fail(f"successor task layout omits {name}")
+        offsets.append(member["offset"])
+    state_offset, code_offset = offsets
+    if code_offset != state_offset + 4 or state_offset % 8:
+        fail("successor task exit fields are not one adjacent aligned word")
+    return state_offset
+
+
+def task_exit_observation(monitor, boot_task_physical: int,
+                          state_offset: int) -> dict:
+    """Read the successor boot task's termination state and exit status."""
+    words = parse_memory_qwords(monitor.hmp(
+        f"xp /1gx {boot_task_physical + state_offset:#x}"))
+    if len(words) != 1:
+        fail("successor boot task exit state is incomplete")
+    exit_state = words[0] & 0xffffffff
+    raw_exit_code = (words[0] >> 32) & 0xffffffff
+    # exit/exit_group shift the low 8 status bits into bits 8..15, matching
+    # the wait-status encoding, so invert exactly that.
+    return {
+        "exit_state": exit_state,
+        "terminated": bool(exit_state & (EXIT_ZOMBIE | EXIT_DEAD)),
+        "exit_status": (raw_exit_code >> 8) & 0xff,
+        "raw_exit_code": raw_exit_code,
+    }
+
+
+def require_declared_exit_status(diagnostic: dict, expected: int) -> None:
+    if not diagnostic["terminated"]:
+        fail("successor workload task did not terminate: "
+             f"exit_state={diagnostic['exit_state']:#x}")
+    if diagnostic["exit_status"] != expected:
+        fail("successor workload exit status differs: "
+             f"observed={diagnostic['exit_status']} declared={expected} "
+             f"raw_exit_code={diagnostic['raw_exit_code']:#x}")
 
 
 def main() -> int:
@@ -849,6 +925,32 @@ def main() -> int:
                 (output / "busybox-post-launch-stall.json").write_text(
                     json.dumps(diagnostic, sort_keys=True, indent=2) + "\n")
                 fail("successor workload did not emit its exact UART oracle")
+            # Exact completion semantics: when the workload declares an exit
+            # status, that status must be observed from successor-owned task
+            # state rather than assumed from the fixture.  A marker workload
+            # declares no status and is not required to terminate.
+            boot_task_physical = (entries["physical_load_base"] +
+                                  entries["boot_task"] -
+                                  entries["virtual_base"])
+            exit_state_offset = task_exit_offset(
+                pathlib.Path(args.entry_points).resolve().parent /
+                "process-layout-lineage.json")
+            exit_observation = task_exit_observation(
+                monitor, boot_task_physical, exit_state_offset)
+            if expected_oracle["declares_exit_status"]:
+                # Polling on `terminated` is sound for the status read because
+                # do_exit() stores exit_code (kernel/exit.c) before exit_notify()
+                # sets exit_state, so an observed EXIT_ZOMBIE/EXIT_DEAD implies
+                # the code beside it was already written.
+                # The UART oracle and the task's termination share one bounded
+                # workload budget; do not grant a second one.
+                while (not exit_observation["terminated"] and
+                       time.monotonic() < deadline):
+                    time.sleep(0.01)
+                    exit_observation = task_exit_observation(
+                        monitor, boot_task_physical, exit_state_offset)
+                require_declared_exit_status(
+                    exit_observation, expected_oracle["exit_status"])
             busybox_samples = []
             try:
                 for sample_index in range(3):
@@ -906,11 +1008,15 @@ def main() -> int:
                 "launch_state": launch_words[0],
                 "exec_launch_result": launch_words[1],
                 "uart_stdout": expected_oracle["stdout"],
-                # The guest exit status itself is not observable from the
-                # monitor; only the UART oracle and post-workload survival
-                # are.  Keep the declared status labeled as unobserved.
-                "declared_exit_status_not_observed":
-                    expected_oracle["exit_status"],
+                # Observed from successor-owned task_struct.  A marker
+                # workload declares no status, so its termination is reported
+                # rather than required.
+                "exit_status_declared":
+                    expected_oracle["declares_exit_status"],
+                "observed_exit_state": exit_observation["exit_state"],
+                "observed_task_terminated": exit_observation["terminated"],
+                "observed_exit_status": exit_observation["exit_status"],
+                "declared_exit_status": expected_oracle["exit_status"],
                 "vm_survived_after_workload_oracle": True,
                 "publication_cpu_flags": [2, 2, 2, 2],
                 "generic_irq_return_recovery": "PASS",
@@ -929,7 +1035,9 @@ def main() -> int:
             print("EBPFOS_SELFHOST_SUCCESSOR_WORKLOAD_KVM_PASS "
                   f"workload={successor_workload['id']} "
                   "cpus=4 flags=2,2,2,2 initramfs_exec=PASS "
-                  "uart_oracle=PASS post_workload_survival=PASS "
+                  "uart_oracle=PASS exit_status_observed="
+                  f"{exit_observation['exit_status']} "
+                  "post_workload_survival=PASS "
                   "irq_recovery=PASS donor_entry_observations=0 "
                   "native_fallback=0 execution_ready=0")
             return 0
