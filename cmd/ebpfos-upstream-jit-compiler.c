@@ -30,7 +30,7 @@
 #define ARTIFACT_F_DONOR_ASSISTED (1U << 0)
 
 static const unsigned char request_magic[8] = "EBPFJIT1";
-static const unsigned char artifact_magic[8] = "EBPFJIT2";
+static const unsigned char artifact_magic[8] = "EBPFJIT3";
 
 struct upstream_jit_request {
 	unsigned char magic[8];
@@ -79,6 +79,13 @@ struct upstream_jit_artifact {
 	uint32_t function_count;
 	uint32_t function_record_bytes;
 	unsigned char functions_sha256[32];
+	/* Where this kernel's JIT wrote operands only it could resolve. Without
+	 * them the frozen image cannot be placed anywhere else without guessing
+	 * at its bytes, so the export carries them or carries nothing.
+	 */
+	uint32_t relocation_count;
+	uint32_t relocation_record_bytes;
+	unsigned char relocations_sha256[32];
 };
 
 struct upstream_jit_function {
@@ -88,8 +95,10 @@ struct upstream_jit_function {
 	uint32_t reserved;
 };
 
-_Static_assert(sizeof(struct upstream_jit_artifact) == 376,
+_Static_assert(sizeof(struct upstream_jit_artifact) == 416,
 	       "upstream JIT artifact ABI drift");
+_Static_assert(sizeof(struct bpf_jit_reloc) == 24,
+	       "upstream JIT relocation ABI drift");
 _Static_assert(sizeof(struct upstream_jit_function) == 24,
 	       "upstream JIT function ABI drift");
 
@@ -228,7 +237,7 @@ static void cpu_features(uint64_t output[4])
 
 static int program_info(int fd, struct bpf_prog_info *info,
 			void *xlated, void *jited, uint64_t *ksyms,
-			uint32_t *func_lens)
+			uint32_t *func_lens, struct bpf_jit_reloc *relocs)
 {
 	union bpf_attr attr = { 0 };
 	struct bpf_prog_info query = {
@@ -240,6 +249,8 @@ static int program_info(int fd, struct bpf_prog_info *info,
 		.jited_ksyms = (uint64_t)(uintptr_t)ksyms,
 		.nr_jited_func_lens = func_lens ? info->nr_jited_func_lens : 0,
 		.jited_func_lens = (uint64_t)(uintptr_t)func_lens,
+		.nr_jited_relocs = relocs ? info->nr_jited_relocs : 0,
+		.jited_relocs = (uint64_t)(uintptr_t)relocs,
 	};
 	int result;
 
@@ -312,6 +323,8 @@ int main(int argc, char **argv)
 		.flags = ARTIFACT_F_DONOR_ASSISTED,
 	};
 	struct upstream_jit_request *request;
+	struct bpf_jit_reloc *relocs = NULL;
+	size_t relocation_bytes = 0;
 	struct bpf_prog_info info = { 0 };
 	struct bpf_insn *instructions;
 	struct stat status;
@@ -558,7 +571,7 @@ int main(int argc, char **argv)
 	program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
 	if (program_fd < 0)
 		return fail("upstream-bpf-prog-load", log);
-	if (program_info(program_fd, &info, NULL, NULL, NULL, NULL) ||
+	if (program_info(program_fd, &info, NULL, NULL, NULL, NULL, NULL) ||
 	    !info.id || !info.xlated_prog_len || !info.jited_prog_len)
 		return fail("upstream-program-info", NULL);
 	xlated = mmap(NULL, info.xlated_prog_len, PROT_READ | PROT_WRITE,
@@ -574,6 +587,13 @@ int main(int argc, char **argv)
 		if (ksyms == MAP_FAILED)
 			return fail("ksym-map", NULL);
 	}
+	if (info.nr_jited_relocs) {
+		relocs = mmap(NULL, (size_t)info.nr_jited_relocs * sizeof(*relocs),
+			      PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS,
+			      -1, 0);
+		if (relocs == MAP_FAILED)
+			return fail("reloc-map", NULL);
+	}
 	if (info.nr_jited_func_lens) {
 		func_lens = mmap(NULL,
 			(size_t)info.nr_jited_func_lens * sizeof(*func_lens),
@@ -581,7 +601,8 @@ int main(int argc, char **argv)
 		if (func_lens == MAP_FAILED)
 			return fail("func-lens-map", NULL);
 	}
-	if (program_info(program_fd, &info, xlated, jited, ksyms, func_lens))
+	if (program_info(program_fd, &info, xlated, jited, ksyms, func_lens,
+			 relocs))
 		return fail("upstream-artifact-read", NULL);
 	if (!info.nr_jited_ksyms ||
 	    info.nr_jited_ksyms != info.nr_jited_func_lens)
@@ -617,6 +638,10 @@ int main(int argc, char **argv)
 	artifact.function_count = info.nr_jited_ksyms;
 	artifact.function_record_bytes = sizeof(*functions);
 	sha256(functions, function_bytes, artifact.functions_sha256);
+	relocation_bytes = (size_t)info.nr_jited_relocs * sizeof(*relocs);
+	artifact.relocation_count = info.nr_jited_relocs;
+	artifact.relocation_record_bytes = sizeof(*relocs);
+	sha256(relocs, relocation_bytes, artifact.relocations_sha256);
 	memcpy(artifact.verifier_source_sha256,
 	       EBPFOS_LINUX_VERIFIER_SOURCE_SHA256, 65);
 	memcpy(artifact.x86_jit_source_sha256,
@@ -625,13 +650,16 @@ int main(int argc, char **argv)
 	if (output_fd < 0 || write_all(output_fd, &artifact, sizeof(artifact)) ||
 	    write_all(output_fd, functions, function_bytes) ||
 	    write_all(output_fd, jited, info.jited_prog_len) ||
-	    write_all(output_fd, xlated, info.xlated_prog_len) || close(output_fd))
+	    write_all(output_fd, xlated, info.xlated_prog_len) ||
+	    (relocation_bytes && write_all(output_fd, relocs, relocation_bytes)) ||
+	    close(output_fd))
 		return fail("artifact-write", NULL);
 	printf("EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=%u xlated=%u jited=%u "
-	       "ksyms=%u terminal_kop_pairs=%u compiler_calls=1 "
+	       "ksyms=%u relocs=%u terminal_kop_pairs=%u compiler_calls=1 "
 	       "donor_assisted=1 zero_donor=0 "
 	       "business_data_path_donor_entries=0\n",
 	       info.id, info.xlated_prog_len, info.jited_prog_len,
-	       info.nr_jited_ksyms, request->terminal_kop_pair_count);
+	       info.nr_jited_ksyms, info.nr_jited_relocs,
+	       request->terminal_kop_pair_count);
 	return 0;
 }

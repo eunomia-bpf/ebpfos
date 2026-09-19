@@ -76,7 +76,7 @@ class RealArtifactTest(unittest.TestCase):
 
     def frozen(self):
         data = self.path.read_bytes()
-        header = artifact.HEADER.unpack_from(data)
+        header = artifact.HEADER_V2.unpack_from(data)
         count, stride = header[-3], header[-2]
         table = data[header[2]:header[2] + count * stride]
         code = data[header[2] + count * stride:
@@ -127,8 +127,8 @@ class RuntimePlacementTest(unittest.TestCase):
             (ROOT / "kernel/kernel/bpf/verifier.c").read_bytes()).hexdigest()
         jit = hashlib.sha256(
             (ROOT / "kernel/arch/x86/net/bpf_jit_comp.c").read_bytes()).hexdigest()
-        header = artifact.HEADER.pack(
-            b"EBPFJIT2", 2, artifact.HEADER.size, 1, 1, 7, 0,
+        header = artifact.HEADER_V2.pack(
+            b"EBPFJIT2", 2, artifact.HEADER_V2.size, 1, 1, 7, 0,
             len(self.request), len(translated), len(code), 0x1028,
             1, 2, 3, 4, bytes(8), sha(self.request), sha(translated), sha(code),
             verifier.encode() + b"\0", jit.encode() + b"\0", bytes(6),
@@ -175,7 +175,10 @@ class RuntimePlacementTest(unittest.TestCase):
             self.assertEqual(placed[lead + 8:lead + second["segment_offset"]],
                              bytes([segment.TRAP]) *
                              (second["segment_offset"] - 8))
-            self.assertTrue(record["entry_capable"])
+            # A version 2 export carries no relocation table, so it can never
+            # say where its absolute operands are and is never enterable.
+            self.assertFalse(record["entry_capable"])
+            self.assertIsNone(record["relocation_table"])
 
     def test_no_artifact_places_nothing(self):
         self.assertIsNone(runtime.place_upstream_jit_native(
@@ -192,6 +195,86 @@ class RuntimePlacementTest(unittest.TestCase):
                     types.SimpleNamespace(upstream_jit_artifact=str(path),
                                           upstream_jit_request=None),
                     bytearray(), [], 0)
+
+
+class RelocationTest(unittest.TestCase):
+    """A version 3 export says where every operand this kernel resolved lives,
+    so a placement can rebind them or refuse."""
+    origin = 0x1000
+
+    def frozen(self, relocations):
+        code = bytes(64)
+        functions = (function(self.origin, 0, code[:32]),
+                     function(self.origin + 0x40, 32, code[32:]))
+        return artifact.FrozenArtifact(
+            "0" * 64, "", 7, (0, 0, 0, 0), bytes(8),
+            struct.pack("<BBhi", 0x85, 1 << 4, 0, 1) + bytes(8),
+            functions, tuple(relocations))
+
+    def reloc(self, kind, offset, value, width=4, function_index=0):
+        return artifact.FrozenRelocation(offset, kind, width, value, 0,
+                                         function_index)
+
+    def test_an_internal_call_is_recomputed_for_the_new_base(self):
+        placed = segment.placement(
+            self.frozen([self.reloc(artifact.RELOC_INTERNAL_CALL, 4,
+                                    self.origin + 0x40)]),
+            image_base=0xffffffff90001000)
+        table = placed["record"]["relocation_table"]
+        self.assertTrue(table["resolved"])
+        self.assertEqual(table["applied"][0]["displacement"], 0x40 - 4 - 4)
+        self.assertEqual(struct.unpack_from("<i", placed["bytes"], 4)[0],
+                         0x40 - 8)
+        self.assertTrue(placed["record"]["entry_capable"])
+
+    def test_an_internal_target_outside_the_segment_is_refused(self):
+        with self.assertRaises(segment.SegmentError):
+            segment.placement(
+                self.frozen([self.reloc(artifact.RELOC_INTERNAL_CALL, 4,
+                                        self.origin + 0x4000)]),
+                image_base=0xffffffff90001000)
+
+    def test_a_helper_call_is_rebound_only_to_a_supplied_address(self):
+        frozen = self.frozen([self.reloc(artifact.RELOC_HELPER_CALL, 8,
+                                         0xffffffff81000000)])
+        base = 0xffffffff90001000
+        unbound = segment.placement(frozen, image_base=base)
+        self.assertFalse(unbound["record"]["entry_capable"])
+        self.assertEqual(
+            unbound["record"]["relocation_table"]["unresolved"][0]["reason"],
+            "no address was supplied for the value the JIT wrote")
+        bound = segment.placement(
+            frozen, image_base=base,
+            bindings={0xffffffff81000000: 0xffffffff90002000})
+        self.assertTrue(bound["record"]["entry_capable"])
+        site = base + 8
+        self.assertEqual(struct.unpack_from("<i", bound["bytes"], 8)[0],
+                         0xffffffff90002000 - (site + 4))
+
+    def test_an_arena_base_immediate_is_rewritten_at_its_recorded_width(self):
+        frozen = self.frozen([self.reloc(artifact.RELOC_ARENA_BASE, 16,
+                                         0xffffc90000000000, width=8)])
+        placed = segment.placement(
+            frozen, image_base=0xffffffff90001000,
+            bindings={0xffffc90000000000: 0xffff888000000000})
+        self.assertEqual(struct.unpack_from("<Q", placed["bytes"], 16)[0],
+                         0xffff888000000000)
+        self.assertTrue(placed["record"]["entry_capable"])
+
+    def test_a_koperation_site_is_never_rebound(self):
+        placed = segment.placement(
+            self.frozen([self.reloc(artifact.RELOC_KOP_CALL, 0, 5, width=12)]),
+            image_base=0xffffffff90001000)
+        table = placed["record"]["relocation_table"]
+        self.assertFalse(table["resolved"])
+        self.assertEqual(table["unresolved"][0]["reason"],
+                         "the KOperation's emitter owns these bytes")
+        self.assertFalse(placed["record"]["entry_capable"])
+
+    def test_relocating_without_a_placement_address_is_refused(self):
+        with self.assertRaises(segment.SegmentError):
+            segment.placement(
+                self.frozen([self.reloc(artifact.RELOC_HELPER_CALL, 8, 1)]))
 
 
 if __name__ == "__main__":

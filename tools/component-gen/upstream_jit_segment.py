@@ -147,11 +147,100 @@ def external_dependencies(translated: bytes) -> dict[str, Any]:
     }
 
 
-def placement(frozen: Any, *, image_base: int | None = None) -> dict[str, Any]:
+def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
+                      image_base: int,
+                      bindings: Mapping[int, int] | None = None) -> dict[str, Any]:
+    """Rebind every operand the emitting kernel resolved, or refuse to claim it.
+
+    An internal call is recomputed for the new base and must land inside the
+    placed span; a helper, kfunc, arena or map operand is rewritten only to an
+    address the caller supplies for exactly the value the JIT wrote. Anything
+    unbound stays exactly as the verifier saw it and is reported, because a
+    guessed target is worse than an unenterable segment.
+    """
+    bindings = dict(bindings or {})
+    applied: list[dict[str, Any]] = []
+    unresolved: list[dict[str, Any]] = []
+    span = len(buffer)
+    for reloc in getattr(frozen, "relocations", ()):  # v2 artifacts carry none
+        owner = frozen.functions[reloc.function_index]
+        site = owner.address - compiler_origin + reloc.offset
+        site_address = image_base + site
+        entry = {"kind": reloc.kind_name, "segment_offset": site,
+                 "value": reloc.value, "insn_index": reloc.insn_index}
+        if reloc.kind == upstream_jit_artifact_kinds()["internal_call"]:
+            target = reloc.value - compiler_origin
+            if not 0 <= target < span:
+                fail("internal call target lies outside the placed segment")
+            displacement = target - (site + 4)
+            if not -(1 << 31) <= displacement < (1 << 31):
+                fail("internal call displacement does not fit after placement")
+            struct.pack_into("<i", buffer, site, displacement)
+            entry["displacement"] = displacement
+            applied.append(entry)
+            continue
+        if reloc.kind == upstream_jit_artifact_kinds()["koperation_call"]:
+            entry["reason"] = "the KOperation's emitter owns these bytes"
+            unresolved.append(entry)
+            continue
+        if not reloc.width:
+            entry["reason"] = "the emitted form carries no operand to rebind"
+            unresolved.append(entry)
+            continue
+        bound = bindings.get(reloc.value)
+        if bound is None:
+            entry["reason"] = "no address was supplied for the value the JIT wrote"
+            unresolved.append(entry)
+            continue
+        if reloc.kind in (upstream_jit_artifact_kinds()["helper_call"],
+                          upstream_jit_artifact_kinds()["kfunc_call"]):
+            displacement = bound - (site_address + 4)
+            if not -(1 << 31) <= displacement < (1 << 31):
+                fail("bound call target is out of rel32 range from the placement")
+            struct.pack_into("<i", buffer, site, displacement)
+            entry["bound_to"] = bound
+            applied.append(entry)
+            continue
+        if reloc.width == 8:
+            struct.pack_into("<Q", buffer, site, bound)
+        elif reloc.width == 4:
+            if bound >> 32:
+                fail("bound immediate does not fit the emitted 32-bit operand")
+            struct.pack_into("<I", buffer, site, bound)
+        else:
+            fail("unsupported operand width in the relocation table")
+        entry["bound_to"] = bound
+        applied.append(entry)
+    return {"applied": applied, "unresolved": unresolved,
+            "relocations": len(applied) + len(unresolved),
+            "resolved": not unresolved}
+
+
+def upstream_jit_artifact_kinds() -> Mapping[str, int]:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import upstream_jit_artifact
+    return {"helper_call": upstream_jit_artifact.RELOC_HELPER_CALL,
+            "kfunc_call": upstream_jit_artifact.RELOC_KFUNC_CALL,
+            "internal_call": upstream_jit_artifact.RELOC_INTERNAL_CALL,
+            "pseudo_imm64": upstream_jit_artifact.RELOC_PSEUDO_IMM64,
+            "arena_base": upstream_jit_artifact.RELOC_ARENA_BASE,
+            "koperation_call": upstream_jit_artifact.RELOC_KOP_CALL}
+
+
+def placement(frozen: Any, *, image_base: int | None = None,
+              bindings: Mapping[int, int] | None = None) -> dict[str, Any]:
     """The whole consumer: bytes to place, plus what blocks entering them."""
     segment = build(frozen.functions, frozen.functions[0].address,
                     image_base=image_base)
     dependencies = external_dependencies(frozen.translated_bpf)
+    body = bytearray(segment["bytes"])
+    relocated = None
+    if getattr(frozen, "relocations", ()):
+        if image_base is None:
+            fail("relocating a placement needs the address it is placed at")
+        relocated = apply_relocations(
+            body, frozen, compiler_origin=segment["compiler_origin"],
+            image_base=image_base, bindings=bindings)
     record = {key: value for key, value in segment.items() if key != "bytes"}
     record.update({
         "artifact_sha256": frozen.sha256,
@@ -159,9 +248,14 @@ def placement(frozen: Any, *, image_base: int | None = None) -> dict[str, Any]:
         "program_id": frozen.program_id,
         "translated_bytes": len(frozen.translated_bpf),
         "dependencies": dependencies,
-        "entry_capable": dependencies["self_contained"],
+        # A v2 export cannot say where its absolute operands are, so its
+        # placement is never enterable; a v3 export is enterable exactly when
+        # every recorded operand was rebound.
+        "relocation_table": relocated,
+        "entry_capable": bool(relocated and relocated["resolved"]),
     })
-    return {"bytes": segment["bytes"], "record": record}
+    record["sha256"] = hashlib.sha256(bytes(body)).hexdigest()
+    return {"bytes": bytes(body), "record": record}
 
 
 def main(argv: Sequence[str] | None = None) -> int:

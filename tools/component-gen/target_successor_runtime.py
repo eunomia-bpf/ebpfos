@@ -542,15 +542,29 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
             (root / "kernel/kernel/bpf/verifier.c").read_bytes()).hexdigest(),
         jit_source_sha256=hashlib.sha256(
             (root / "kernel/arch/x86/net/bpf_jit_comp.c").read_bytes()).hexdigest())
-    placed = upstream_jit_segment.placement(frozen)
+    # The address has to be known before the operands can be rebound for it, so
+    # predict where append_segment will put the payload and then check it.
+    origin = min(function.address for function in frozen.functions)
+    page_offset = origin % PAGE_BYTES
+    predicted = align_up(len(buffer), PAGE_BYTES)
+    base = virtual_base + predicted + page_offset
+    bindings = {}
+    if getattr(args, "upstream_jit_bindings", None):
+        for value, address in json.loads(pathlib.Path(
+                args.upstream_jit_bindings).read_bytes()).items():
+            bindings[int(value, 0) if isinstance(value, str) else value] = \
+                int(address, 0) if isinstance(address, str) else address
+    placed = upstream_jit_segment.placement(frozen, image_base=base,
+                                            bindings=bindings)
     record = placed["record"]
-    page_offset = record["compiler_origin"] % PAGE_BYTES
     payload = bytes([upstream_jit_segment.TRAP]) * page_offset + placed["bytes"]
     offset = append_segment(buffer, segments, "successor-upstream-jit-native",
                             payload, "rx", "upstream-linux-verifier-jit")
-    base = virtual_base + offset + page_offset
+    if offset != predicted:
+        fail("placed upstream JIT native segment moved after it was rebound")
     if base % PAGE_BYTES != record["compiler_origin"] % PAGE_BYTES:
         fail("placed upstream JIT native segment lost its compiler page offset")
+    record["supplied_bindings"] = len(bindings)
     record["image_base"] = base
     record["entry_image_address"] = base + record["entry_segment_offset"]
     for function in record["functions"]:
@@ -1137,7 +1151,9 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
 
     directories = []
     regular = []
-    cursor = 0
+    # Hardlinked regular files share one amortized image extent.  Collect
+    # each distinct extent, then require them to tile the image exactly.
+    extents: dict[tuple[int, int], tuple[str, int]] = {}
     for value in table:
         path = value.get("path")
         if path != "/":
@@ -1168,12 +1184,20 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
         if (isinstance(offset, bool) or not isinstance(offset, int) or
                 isinstance(size, bool) or not isinstance(size, int) or
                 mode not in target_immutable_ramfs.IMMUTABLE_MODES or
-                offset != align_up(cursor, target_immutable_ramfs.ALIGNMENT) or
-                size < 0 or offset > len(image) or size > len(image) - offset or
-                any(image[cursor:offset])):
+                size < 0 or offset < 0 or offset > len(image) or
+                size > len(image) - offset):
             fail("immutable ramfs regular-file extent differs")
         data = image[offset:offset + size]
         content_identity = source_component.sha256_bytes(data)
+        # Hardlinked regular files alias one amortized image extent; every
+        # path naming that extent must agree on its bytes and mode.
+        key = (offset, size)
+        alias = extents.get(key)
+        if alias is not None:
+            if alias != (content_identity, mode):
+                fail("immutable ramfs hardlink alias differs")
+        else:
+            extents[key] = (content_identity, mode)
         identity = source_component.sha256_bytes(source_component.canonical({
             "artifact_kind": "ebpfos-immutable-ramfs-regular-file",
             "content_identity": content_identity,
@@ -1186,6 +1210,11 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
                 "size": size}:
             fail("immutable ramfs regular-file record differs")
         regular.append((value, data))
+    cursor = 0
+    for (offset, size), _ in sorted(extents.items()):
+        if offset != align_up(cursor, target_immutable_ramfs.ALIGNMENT) or \
+                any(image[cursor:offset]):
+            fail("immutable ramfs extent tiling differs")
         cursor = offset + size
     if cursor != len(image):
         fail("immutable ramfs image has trailing unowned bytes")
@@ -1198,8 +1227,9 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
     if {value["path"] for value in directories} != inferred_directories:
         fail("immutable ramfs directory closure differs")
     counts = manifest.get("counts")
+    shared_bytes = sum(len(data) for _, data in regular)
     if counts != {
-            "data_bytes": sum(len(data) for _, data in regular),
+            "data_bytes": shared_bytes,
             "directories": len(directories), "donor_resources": 0,
             "entries": len(table), "files": len(regular),
             "native_fallback": 0, "unknown": 0}:
@@ -1221,7 +1251,7 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
             "source": source.as_posix(),
         })
     if manifest_files != expected_files:
-        fail("immutable ramfs manifest file ordering differs")
+        fail("immutable ramfs manifest file lineage differs")
 
     child_directories = collections.Counter()
     for value in directories:
@@ -1230,6 +1260,11 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
         parent = value["path"].rsplit("/", 1)[0] or "/"
         child_directories[parent] += 1
     data_by_path = {value["path"]: data for value, data in regular}
+    owner_inode = {value["id"]: inode for inode, value in enumerate(table, 1)}
+    extent_owner = {}
+    for inode, value in enumerate(table, 1):
+        extent_owner.setdefault(
+            (value.get("image_offset"), value.get("size")), (inode, value))
     archive = bytearray()
     for inode, value in enumerate(table, 1):
         path = value["path"]
@@ -1240,8 +1275,21 @@ def successor_immutable_initramfs(directory: pathlib.Path) \
             links = 2 + child_directories[path]
         else:
             mode = 0o100000 | value["mode"]
-            data = data_by_path[path]
-            links = 1
+            owner, owner_value = extent_owner[
+                (value.get("image_offset"), value.get("size"))]
+            if owner == inode:
+                # One newc extent carries the amortized bytes; every other
+                # path in the group is an nlink>=2 zero-length entry that the
+                # compiled initramfs maybe_link() resolves to a real hardlink.
+                links = sum(1 for item in regular
+                            if (item[0].get("image_offset"),
+                                item[0].get("size")) ==
+                            (value.get("image_offset"), value.get("size")))
+                data = data_by_path[path]
+            else:
+                links = 0
+                data = b""
+            inode = owner
         archive.extend(newc_entry(name, mode, data, inode, links))
     archive.extend(newc_entry("TRAILER!!!", 0, b"", 0, 1))
     archive_raw = bytes(archive)
@@ -6623,6 +6671,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--upstream-jit-binding")
     parser.add_argument("--upstream-jit-artifact")
     parser.add_argument("--upstream-jit-request")
+    parser.add_argument("--upstream-jit-bindings")
     parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
     parser.add_argument("--virtual-base", default="0xffffffff90000000")
     parser.add_argument("--physical-base", default="0x02000000")

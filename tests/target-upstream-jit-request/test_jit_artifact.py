@@ -18,8 +18,8 @@ class ArtifactTest(unittest.TestCase):
         table = (artifact.FUNCTION.pack(0x1000, 0, 2, 0) +
                  artifact.FUNCTION.pack(address, offset, size, 0))
         sha = lambda data: hashlib.sha256(data).digest()
-        header = artifact.HEADER.pack(
-            b"EBPFJIT2", 2, artifact.HEADER.size, 1, 1, 7, 0,
+        header = artifact.HEADER_V2.pack(
+            b"EBPFJIT2", 2, artifact.HEADER_V2.size, 1, 1, 7, 0,
             len(self.request), len(translated), len(code), 0x1000,
             1, 2, 3, 4, bytes(8), sha(self.request), sha(translated), sha(code),
             self.verifier.encode() + b"\0", self.jit.encode() + b"\0",
