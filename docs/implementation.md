@@ -2018,6 +2018,70 @@ cannot be authenticated from the load alone (then they need the successor
 relation carried some other way). The measurement does not decide between them,
 and the fix must not be a flag flip.
 
+**The lane's cast fix is exactly the diagnosis and it works; but the same kernel
+commit relaxes an authority check without the compensating guard its sibling
+relies on.** `8693d5161` adds the arena cast the previous notes identified as the
+missing piece:
+
+```
+kernel/kernel/ebpfos/koperation.c:489
+  insns[0] = BPF_RAW_INSN(BPF_ALU64 | BPF_MOV | BPF_X,
+                          BPF_REG_1, BPF_REG_1, BPF_ADDR_SPACE_CAST, 1);
+```
+
+I confirmed it is in the built object (`.build/kernel-x86_64-selfhost-compiler-kvm/
+kernel/ebpfos/koperation.o`, `movabs $0x1000111bf` = `bf 11 01 00000001`), that
+the gate vmlinux (01:54) predates the commit but contains it, and that `auth7`
+therefore ran with it. The log shows it working: `141739: (bf) r1 =
+addr_space_cast(r1, 0, 1) ; R1=arena`, then `141746: (73) *(u8 *)(r4 +0) = r2`
+accepted, with `R3` bounded to `0x2000000` by `insns[1]`. The scalar-base
+rejection is closed.
+
+The authority part is separate. `8693d5161` also replaces the bounded-memory
+kfunc filter:
+
+```
+before   return ebpfos_kprog_domain_filter(prog, own_id);
+         /* = !prog || !prog->aux || !prog->aux->ebpfos_component */
+after    if (!own_id) return 0;
+         if (!prog || !prog->aux) return 1;
+         if (prog->aux->ebpfos_component) return 0;
+         return prog->type != BPF_PROG_TYPE_SYSCALL || !prog->sleepable;
+```
+
+Filter polarity is "true means disallowed" (`btf.c:8944-8961` returns false when
+any filter returns true; `btf.c:9063` gates the kop descriptor on
+`__btf_kfunc_is_allowed`). So the new clause **admits** a non-component
+`BPF_PROG_TYPE_SYSCALL` program, which is exactly what the gate loads
+(`attr.prog_type = BPF_PROG_TYPE_SYSCALL; attr.prog_flags = BPF_F_SLEEPABLE`,
+without `BPF_F_EBPFOS_COMPONENT`).
+
+That relaxation is sound for `ebpfos_kprog_terminal`, whose identical filter body
+says so in a comment: *"An ordinary sleepable syscall program may only freeze
+verifier/JIT output; the generic test-run paths reject it through
+kop_terminal_effect."* The claim holds because the terminal kfunc is
+`KF_NORETURN`, and `verifier.c:3499-3501` sets `kop_terminal_effect` for
+`is_noreturn` regions — the very flag `syscall.c:4816` and `syscall.c:6555` test.
+
+The bounded memset has no such guard: it is not `KF_NORETURN`, so
+`kop_terminal_effect` stays false, and its effect
+`EBPFOS_EFFECT_KPROG_MEMORY_WRITE` is accumulated into
+`prog->aux->ebpfos_kop_effect_mask` (`verifier.c:3531-3532`) which **nothing
+outside `koperation_kunit.c` reads**. Checked all three consumption sites
+(`verifier.c:3186-3187` is the read-back used for re-verification). So a
+non-component sleepable syscall program containing this KOperation passes the
+filter, is not rejected by the test-run guard (`ebpfos_component` false,
+`kop_terminal_effect` false, no `ebpfos_meta`), and reaches
+`bpf_prog_run_pin_on_cpu` with the native `rep stosb` emit — a run-time
+memory-write effect with no authority gate.
+
+This is not the current gate's blocker (the gate loads but never test-runs, and
+its log shows no filter rejection), so it does not change `auth7`'s outcome. It
+is an authority hole introduced by the same commit as the fix, and the fix is to
+give `EBPFOS_EFFECT_KPROG_MEMORY_WRITE` the same treatment as the terminal
+effect — either a run-time guard beside the two `kop_terminal_effect` checks, or
+a filter clause that does not admit the SYSCALL shape without the component seal.
+
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
 no write between). Checked against the shipped bytes rather than the argument:
