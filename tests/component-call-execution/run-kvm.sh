@@ -5,10 +5,11 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 kernel_out=${1:?kernel output with BTF required}
 cert=${2:?admission certificate required}
 key=${3:?admission key required}
+mode=${4:-}
 work=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-real-call.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 bpftool="$root/kernel/tools/bpf/bpftool/bpftool"
-for name in provider caller publisher; do
+for name in provider provider-noop caller publisher; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/$name.bpf.c" -o "$work/$name.bpf.o"
 done
@@ -30,6 +31,7 @@ mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/component-call"
 cp /bin/busybox "$work/root/bin/"; cp "$work/runner" "$work/root/bin/runner"
 cp "$root/tests/component-call-execution/init.sh" "$work/root/init"; chmod +x "$work/root/init"
 cp "$work"/*.bpf.o "$work/root/opt/component-call/"; cp "$work/package"/* "$work/root/opt/component-call/"
+printf '%s' "$mode" >"$work/root/opt/component-call/mode"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) | gzip -9 >"$work/initramfs.gz"
 timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-kernel "$kernel_out/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \

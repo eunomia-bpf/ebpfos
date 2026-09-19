@@ -84,33 +84,88 @@ static int test_run(int fd, void *context, uint32_t size, int32_t expected)
 	attr.test.ctx_size_in=size; if(bpf_call(BPF_PROG_TEST_RUN,&attr)) return -1;
 	return (int32_t)attr.test.retval==expected?0:-1;
 }
-int main(void)
+int main(int argc, char **argv)
 {
+	/* "noop" publishes a provider that is admitted, sealed and entered but
+	 * produces no effect -- the callee-side shape of a placeholder call.
+	 * Real acceptance must reject it, and must do so distinguishably from
+	 * the missing-target case, which is why the invocation counter is read
+	 * in both modes. */
+	const int noop = argc > 1 && !strcmp(argv[1], "noop");
+	const char *provider_object = noop ? "provider-noop.bpf.o" : "provider.bpf.o";
+	const char *provider_name = noop ? "provider-noop" : "provider";
+	const char *publisher_name = noop ? "publisher-noop" : "publisher";
 	int control=-1, provider=-1,publisher=-1,caller=-1,invalid=-1,pubmap=-1,callmap=-1,badmap=-1;
 	int provider_adm=-1,publisher_adm=-1,caller_adm=-1,invalid_adm=-1; uint32_t provider_id=0,id;
 	struct publish_request publish={.version=1,.object_id=OBJECT,.target_epoch=1,.role_count=1};
 	struct frame frame={.version=1,.method_id=9,.object_id=OBJECT,.input_size=8,.output_capacity=8};
 	struct ebpfos_ioc_admission_runtime_info runtime={.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION};
-	uint64_t input=35,output=0,epoch=0; uint32_t observed=0; int result=1;
+	uint64_t input=35,input2=0,output=0,epoch=0; uint32_t observed=0,entries_before=0; int result=1;
 	control=open("/dev/ebpfos",O_RDWR|O_CLOEXEC); if(control<0||activate(control)) goto out;
-	provider=load_program("provider.bpf.o","syscall/ebpfos_component_call",NULL,-1,NULL,0,EBPFOS_BPF_F_COMPONENT);
-	if(provider<0||seal(control,"provider",provider,-1,&provider_id,&provider_adm)) goto out;
-	pubmap=load_map("publisher",6200); if(pubmap<0) goto out;
+	provider=load_program(provider_object,"syscall/ebpfos_component_call",NULL,-1,NULL,0,EBPFOS_BPF_F_COMPONENT);
+	if(provider<0||seal(control,provider_name,provider,-1,&provider_id,&provider_adm)) goto out;
+	pubmap=load_map(publisher_name,6200); if(pubmap<0) goto out;
 	publisher=load_program("publisher.bpf.o","syscall/ebpfos_executor_root_publish","ebpfos_executor_root_manifest",pubmap,
 		"bpf_ebpfos_executor_root_publish",PUBLISH_BTF_ID,EBPFOS_BPF_F_META);
-	if(publisher<0||seal(control,"publisher",publisher,pubmap,&id,&publisher_adm)) goto out;
+	if(publisher<0||seal(control,publisher_name,publisher,pubmap,&id,&publisher_adm)) goto out;
 	publish.roles[0].admission_fd=provider_adm; publish.roles[0].role_type=ROLE;
 	if(test_run(publisher,&publish,sizeof(publish),0)) { perror("publish"); goto out; }
 	callmap=load_map("caller",10304); if(callmap<0) goto out;
 	caller=load_program("caller.bpf.o","syscall/ebpfos_component_import_call","ebpfos_executor_import_manifest",callmap,
 		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,EBPFOS_BPF_F_META);
 	if(caller<0||seal(control,"caller",caller,callmap,&id,&caller_adm)) goto out;
-	memcpy(frame.input,&input,8); if(test_run(caller,&frame,sizeof(frame),0)) goto out;
+	memcpy(frame.input,&input,8);
+	if(noop) {
+		/* The provider returns the status the caller expects and writes
+		 * nothing. The caller's frame contract must reject that, and the
+		 * caller's own frame must be left without an output. */
+		if(test_run(caller,&frame,sizeof(frame),-71)) goto out;
+		memcpy(&output,frame.output,8);
+		if(output||frame.output_size) {
+			fprintf(stderr,"noop provider produced an output\n"); goto out;
+		}
+		/* ... and it must be rejected for producing nothing, not for
+		 * being missing: the provider really was entered. */
+		runtime.admission_fd=provider_adm;
+		if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
+		   runtime.active_invocations||runtime.invocation_entries!=1) goto out;
+		printf("COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0 "
+		       "caller_status=-71 provider_prog_id=%u verifier=ADMITTED jit=EXECUTED\n",
+		       provider_id);
+		result=0; goto out;
+	}
+	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
 	memcpy(&output,frame.output,8); memcpy(&epoch,frame.output+8,8); memcpy(&observed,frame.output+16,4);
 	if(output!=42||epoch!=1||observed!=provider_id||frame.output_size!=8) goto out;
+	/* the caller's read-only half must come back exactly as it was sent */
+	if(frame.version!=1||frame.method_id!=9||frame.object_id!=OBJECT||frame.input_size!=8) {
+		fprintf(stderr,"the caller frame's read-only half was modified\n"); goto out;
+	}
+	memcpy(&input2,frame.input,8);
+	if(input2!=input) { fprintf(stderr,"the caller's input was modified\n"); goto out; }
 	runtime.admission_fd=provider_adm;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
 	   runtime.active_invocations||runtime.invocation_entries!=1) goto out;
+	/* a second call with a different input must produce a different, equally
+	 * derived output: a constant or cached answer must not pass */
+	input=100; memcpy(frame.input,&input,8); memset(frame.output,0,sizeof(frame.output));
+	frame.output_size=0;
+	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
+	memcpy(&output,frame.output,8);
+	if(output!=107||frame.output_size!=8) {
+		fprintf(stderr,"second call output=%llu want 107\n",(unsigned long long)output); goto out;
+	}
+	memset(&runtime,0,sizeof(runtime)); runtime.admission_fd=provider_adm;
+	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
+	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
+	   runtime.active_invocations||runtime.invocation_entries!=2) goto out;
+	input=35; memcpy(frame.input,&input,8); memset(frame.output,0,sizeof(frame.output));
+	frame.output_size=0;
+	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
+	memset(&runtime,0,sizeof(runtime)); runtime.admission_fd=provider_adm;
+	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
+	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)) goto out;
+	entries_before=runtime.invocation_entries;
 	badmap=load_map("caller-invalid",10304); if(badmap<0) goto out;
 	invalid=load_program("caller-invalid.bpf.o","syscall/ebpfos_component_import_call","ebpfos_executor_import_manifest",badmap,
 		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,EBPFOS_BPF_F_META);
@@ -120,8 +175,8 @@ int main(void)
 	memset(&runtime,0,sizeof(runtime)); runtime.admission_fd=provider_adm;
 	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
-	   runtime.active_invocations||runtime.invocation_entries!=1) goto out;
-	printf("COMPONENT_CALL_EXECUTION_PASS input=35 output=42 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n",provider_id);
+	   runtime.active_invocations||runtime.invocation_entries!=entries_before) goto out;
+	printf("COMPONENT_CALL_EXECUTION_PASS input=35 output=42 input=100 output=107 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n",provider_id);
 	result=0;
 out:
 	if(result) fprintf(stderr,"COMPONENT_CALL_EXECUTION_FAIL errno=%d %s\n",errno,strerror(errno));

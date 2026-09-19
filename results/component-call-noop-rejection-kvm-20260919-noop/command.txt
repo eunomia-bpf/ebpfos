@@ -1,0 +1,1 @@
+tests/component-call-execution/run-kvm.sh .build/kunit-component-call-x86c .build/kunit-component-call-cert/cert.pem .build/kunit-component-call-cert/key.pem noop

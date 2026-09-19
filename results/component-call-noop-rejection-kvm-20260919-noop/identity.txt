@@ -1,0 +1,4 @@
+fdb6ebf5cc6a9f7419ddc92c3fb11e367a7ca0c7505ce13a059e304e0dc166e0  tests/component-call-execution/provider-noop.bpf.c
+bdd1107bfc70cc499a3939119d14c7008b5ee84c41608cafe4bddae319492f82  tests/component-call-execution/runner.c
+b678c475239b57bad2713b9fd60688c4d0441d3188318c7475ca3bb73b1e85b4  tests/component-call-execution/package.py
+a902c6a09a1f4e704d1f28b280d6ebe53bc25b34173a56d839977a6b0371caf4  .build/kunit-component-call-x86c/arch/x86/boot/bzImage

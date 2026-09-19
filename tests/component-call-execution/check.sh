@@ -13,7 +13,7 @@ cc -O2 -Wall -Wextra -Werror -I"$root/cmd" \
 "$tmp/test-load-identity"
 PYTHONPYCACHEPREFIX="$tmp/pycache" python3 -m py_compile \
 	"$root/tests/component-call-execution/package.py"
-for name in provider caller publisher; do
+for name in provider provider-noop caller publisher; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/$name.bpf.c" -o "$tmp/$name.bpf.o"
 done
