@@ -1,0 +1,5 @@
+7444d74f5b598c0770449e05b26fe6d116252332f1062c7831430e117c4ca95a  tests/verifier-component-invariant/probe.c
+8755dd722cccbf515df49b0d41de8b91bbb1a76a0bdc58d87d4ff926050fa638  /tmp/tmp.U8ZsRsQUaX/root/bin/probe
+477ee5dabe53b32ee24b4e4027f35b8c68e4b440d263a15daf98788ff2c7032c  /tmp/tmp.U8ZsRsQUaX/initramfs.cpio
+50747c24cba6ad6625a688e0d77ea5ec0288d5a22a4797b9f93bdb22e614e6a4  .build/kernel-x86_64-selfhost-compiler-kvm/arch/x86/boot/bzImage
+9b7e1d5a4abf9308cfd9f93b5d56475ac165380550256977bd7ab47fac75a05c  .build/kernel-x86_64-selfhost-compiler-kvm/.config
