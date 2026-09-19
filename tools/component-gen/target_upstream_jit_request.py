@@ -8593,6 +8593,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     preserved_places = set(
         inter_scc_places - bounded_length_places - bounded_memset_places -
         projected_memset_out_places)
+    # These generated helpers load a successor-owned pointer word from the
+    # runtime arena.  Keeping their real BPF body would make the upstream
+    # verifier classify that word as a scalar.  Verify the call through the
+    # identity-bound arena-word model below and restore the exact native call
+    # at publication, just like other certified pointer-return boundaries.
+    runtime_pointer_load_places = {
+        place for owner in selected
+        for place, provider in direct_sites[owner["id"]].items()
+        if provider.get("id") in pointer_load_providers}
+    preserved_places.difference_update(runtime_pointer_load_places)
     edge_count = len(preserved_places)
 
     for _ in range(2 * edge_count + 2):
