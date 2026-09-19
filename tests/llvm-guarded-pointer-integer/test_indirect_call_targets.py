@@ -788,21 +788,30 @@ declare i32 @printf(ptr, ...)
 define i64 @alpha(i64 %x) { %r = mul i64 %x, 10 ret i64 %r }
 define i64 @beta(i64 %x)  { %r = add i64 %x, 7  ret i64 %r }
 define i64 @gamma(i64 %x) { %r = sub i64 %x, 3  ret i64 %r }
-@a = global %struct.ops { ptr @alpha, i64 0 }
-@b = global %struct.ops { ptr @beta,  i64 0 }
-@g = global %struct.ops { ptr @gamma, i64 0 }
-define i64 @dispatch(ptr %o, i64 %v) {
-  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
-  %f = load ptr, ptr %s
+@a = internal constant %struct.ops { ptr @alpha, i64 0 }
+@b = internal constant %struct.ops { ptr @beta,  i64 0 }
+@g = internal constant %struct.ops { ptr @gamma, i64 0 }
+define i64 @call_a(i64 %v) {
+  %f = load ptr, ptr @a
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+define i64 @call_b(i64 %v) {
+  %f = load ptr, ptr @b
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+define i64 @call_g(i64 %v) {
+  %f = load ptr, ptr @g
   %r = call i64 %f(i64 %v)
   ret i64 %r
 }
 define i32 @main() {
-  %x = call i64 @dispatch(ptr @a, i64 5)
+  %x = call i64 @call_a(i64 5)
   call i32 (ptr, ...) @printf(ptr @fmt, i32 1, i64 %x)
-  %y = call i64 @dispatch(ptr @b, i64 5)
+  %y = call i64 @call_b(i64 5)
   call i32 (ptr, ...) @printf(ptr @fmt, i32 2, i64 %y)
-  %z = call i64 @dispatch(ptr @g, i64 5)
+  %z = call i64 @call_g(i64 5)
   call i32 (ptr, ...) @printf(ptr @fmt, i32 3, i64 %z)
   ret i32 0
 }
@@ -811,7 +820,7 @@ define i32 @main() {
     def test_every_real_callee_still_runs(self):
         counts, _ = self.lower(self.THREE)
         self.assertEqual(counts['dispatchers'], 1)
-        self.assertEqual(counts['rewritten'], 1)
+        self.assertEqual(counts['rewritten'], 3)
         self.assertEqual(counts['arms'], 3)
         before = subprocess.run(['lli-18', str(self.path / 'module.ll')],
                                 capture_output=True, text=True)
@@ -826,7 +835,7 @@ define i32 @main() {
         # callx is what makes these sites unexecutable; the lowering has to
         # remove it, not merely add a direct path beside it.
         _, text = self.lower(self.THREE)
-        body = text.split('define i64 @dispatch')[1].split('\n}')[0]
+        body = text.split('define i64 @call_a')[1].split('\n}')[0]
         self.assertNotIn('call i64 %f', body)
         self.assertIn('@__ebpfos_indirect_dispatch_', body)
 
@@ -846,11 +855,10 @@ define i32 @main() {
 %struct.ops = type { ptr, i64 }
 declare i64 @external(i64)
 define i64 @local(i64 %x) { ret i64 %x }
-@a = global %struct.ops { ptr @local, i64 0 }
-@b = global %struct.ops { ptr @external, i64 0 }
-define i64 @dispatch(ptr %o, i64 %v) {
-  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
-  %f = load ptr, ptr %s
+@a = internal constant %struct.ops { ptr @local, i64 0 }
+@b = internal constant %struct.ops { ptr @external, i64 0 }
+define i64 @dispatch(i64 %v) {
+  %f = load ptr, ptr @a
   %r = call i64 %f(i64 %v)
   ret i64 %r
 }
@@ -862,10 +870,9 @@ define i64 @dispatch(ptr %o, i64 %v) {
         counts, _ = self.lower(r'''
 %struct.ops = type { ptr, i64 }
 define void @only(ptr %x) { ret void }
-@a = global %struct.ops { ptr @only, i64 0 }
+@a = internal constant %struct.ops { ptr @only, i64 0 }
 define void @dispatch(ptr %o) {
-  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
-  %f = load ptr, ptr %s
+  %f = load ptr, ptr @a
   musttail call void %f(ptr %o)
   ret void
 }
@@ -879,10 +886,9 @@ define void @dispatch(ptr %o) {
         counts, text = self.lower(r'''
 %struct.ops = type { ptr, i64 }
 define i64 @only(ptr %p, i64 %n) { ret i64 %n }
-@a = global %struct.ops { ptr @only, i64 0 }
-define i64 @dispatch(ptr %o, ptr %p) {
-  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
-  %f = load ptr, ptr %s
+@a = internal constant %struct.ops { ptr @only, i64 0 }
+define i64 @dispatch(ptr %p) {
+  %f = load ptr, ptr @a
   %r = call i64 %f(ptr noundef nonnull %p, i64 noundef 7)
   ret i64 %r
 }
@@ -896,17 +902,15 @@ define i64 @dispatch(ptr %o, ptr %p) {
 %struct.ops = type { ptr, i64 }
 define i64 @alpha(i64 %x) { ret i64 %x }
 define i64 @beta(i64 %x) { ret i64 %x }
-@a = global %struct.ops { ptr @alpha, i64 0 }
-@b = global %struct.ops { ptr @beta, i64 0 }
-define i64 @one(ptr %o, i64 %v) {
-  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
-  %f = load ptr, ptr %s
+@a = internal constant %struct.ops { ptr @alpha, i64 0 }
+@b = internal constant %struct.ops { ptr @beta, i64 0 }
+define i64 @one(i64 %v) {
+  %f = load ptr, ptr @a
   %r = call i64 %f(i64 %v)
   ret i64 %r
 }
-define i64 @two(ptr %o, i64 %v) {
-  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
-  %f = load ptr, ptr %s
+define i64 @two(i64 %v) {
+  %f = load ptr, ptr @b
   %r = call i64 %f(i64 %v)
   ret i64 %r
 }
@@ -927,15 +931,14 @@ define i64 @two(ptr %o, i64 %v) {
 %struct.ops = type { ptr, i64 }
 declare i64 @trampoline(i64)
 define i64 @local(i64 %x) { ret i64 %x }
-@a = global %struct.ops { ptr @local, i64 0 }
-@b = global %struct.ops { ptr @trampoline, i64 0 }
+@a = internal constant %struct.ops { ptr @local, i64 0 }
+@b = internal constant %struct.ops { ptr @trampoline, i64 0 }
 define i64 @also_calls_it(i64 %v) {
   %r = call i64 @trampoline(i64 %v)
   ret i64 %r
 }
-define i64 @dispatch(ptr %o, i64 %v) {
-  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
-  %f = load ptr, ptr %s
+define i64 @dispatch(i64 %v) {
+  %f = load ptr, ptr @b
   %r = call i64 %f(i64 %v)
   ret i64 %r
 }
@@ -944,6 +947,152 @@ define i64 @dispatch(ptr %o, i64 %v) {
         self.assertEqual(counts['arms'], 2)
         self.assertIn('call i64 @trampoline', text)
         self.assertNotIn('call i64 %f', text.split('@dispatch')[1])
+
+
+    def test_an_externally_supplied_callback_is_left_alone(self):
+        # The enumeration is only exhaustive if the callee cannot have come
+        # from outside. Here it can: @run is public, and a second link unit
+        # hands it a table holding a function whose constant never appears
+        # in the module being transformed. Calling it is well defined, so a
+        # dispatcher built from this module's functions would be a
+        # miscompile -- it would miss the callee and fall into unreachable.
+        unit_a = self.path / 'unit_a.ll'
+        unit_a.write_text(PRELUDE + r'''
+%struct.ops = type { ptr, i64 }
+define i64 @local_cb(i64 %x) { %r = mul i64 %x, 10 ret i64 %r }
+@local_table = internal constant %struct.ops { ptr @local_cb, i64 0 }
+define i64 @run(ptr %o, i64 %v) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        unit_b = self.path / 'unit_b.ll'
+        unit_b.write_text(PRELUDE + r'''
+%struct.ops = type { ptr, i64 }
+declare i32 @printf(ptr, ...)
+declare i64 @run(ptr, i64)
+@fmt = private constant [12 x i8] c"result=%lld\00"
+define i64 @external_cb(i64 %x) { %r = add i64 %x, 1000 ret i64 %r }
+@their_table = global %struct.ops { ptr @external_cb, i64 0 }
+define i32 @main() {
+  %r = call i64 @run(ptr @their_table, i64 5)
+  call i32 (ptr, ...) @printf(ptr @fmt, i64 %r)
+  ret i32 0
+}
+''')
+        lowered = self.path / 'unit_a.out.ll'
+        done = subprocess.run(
+            [str(self.binary), str(unit_a), str(lowered)],
+            capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn('dispatchers=0', done.stderr)
+        # The site keeps its indirect call: unproved is left alone, not
+        # aborted.
+        self.assertIn('call i64 %f', lowered.read_text())
+
+        def run_linked(first):
+            linked = self.path / 'linked.ll'
+            subprocess.run(['llvm-link-18', str(first), str(unit_b),
+                            '-S', '-o', str(linked)], check=True,
+                           capture_output=True)
+            out = subprocess.run(['lli-18', str(linked)],
+                                 capture_output=True, text=True)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            return out.stdout
+
+        self.assertEqual(run_linked(unit_a), 'result=1005')
+        self.assertEqual(run_linked(lowered), 'result=1005')
+
+    def test_a_mutable_table_nothing_writes_is_still_sealed(self):
+        # Not every ops table is marked const. An internal one that the
+        # module never writes and never lets escape still cannot change.
+        counts, _ = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+define i64 @only(i64 %x) { ret i64 %x }
+@t = internal global %struct.ops { ptr @only, i64 0 }
+define i64 @dispatch(i64 %v) {
+  %f = load ptr, ptr @t
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['dispatchers'], 1)
+
+    def test_a_table_the_module_writes_is_not_sealed(self):
+        counts, text = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+define i64 @only(i64 %x) { ret i64 %x }
+define i64 @other(i64 %x) { ret i64 %x }
+@t = internal global %struct.ops { ptr @only, i64 0 }
+define void @install() {
+  store ptr @other, ptr @t
+  ret void
+}
+define i64 @dispatch(i64 %v) {
+  %f = load ptr, ptr @t
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['dispatchers'], 0)
+        self.assertIn('call i64 %f', text)
+
+    def test_a_table_another_unit_can_name_is_not_sealed(self):
+        # External linkage: some other object can write it.
+        counts, text = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+define i64 @only(i64 %x) { ret i64 %x }
+@t = global %struct.ops { ptr @only, i64 0 }
+define i64 @dispatch(i64 %v) {
+  %f = load ptr, ptr @t
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['dispatchers'], 0)
+        self.assertIn('call i64 %f', text)
+
+    def test_a_table_whose_address_escapes_is_not_sealed(self):
+        # Internal and never written here, but a pointer to it is handed
+        # out, so something else can write through it.
+        counts, text = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+declare void @hand_it_over(ptr)
+define i64 @only(i64 %x) { ret i64 %x }
+@t = internal global %struct.ops { ptr @only, i64 0 }
+define void @leak() {
+  call void @hand_it_over(ptr @t)
+  ret void
+}
+define i64 @dispatch(i64 %v) {
+  %f = load ptr, ptr @t
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['dispatchers'], 0)
+        self.assertIn('call i64 %f', text)
+
+    def test_a_constant_table_tolerates_an_escaping_address(self):
+        # A constant cannot be written even through an escaped pointer.
+        counts, _ = self.lower(r'''
+%struct.ops = type { ptr, i64 }
+declare void @hand_it_over(ptr)
+define i64 @only(i64 %x) { ret i64 %x }
+@t = internal constant %struct.ops { ptr @only, i64 0 }
+define void @share() {
+  call void @hand_it_over(ptr @t)
+  ret void
+}
+define i64 @dispatch(i64 %v) {
+  %f = load ptr, ptr @t
+  %r = call i64 %f(i64 %v)
+  ret i64 %r
+}
+''')
+        self.assertEqual(counts['dispatchers'], 1)
 
 
 if __name__ == '__main__':

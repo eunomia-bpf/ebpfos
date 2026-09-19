@@ -184,6 +184,11 @@ void LLVMGetParamTypes(LLVMTypeRef, LLVMTypeRef *);
 void LLVMSetLinkage(LLVMValueRef, unsigned);
 LLVMValueRef LLVMBuildUnreachable(LLVMBuilderRef);
 LLVMValueRef LLVMBuildRet(LLVMBuilderRef, LLVMValueRef);
+int LLVMIsGlobalConstant(LLVMValueRef);
+unsigned LLVMGetLinkage(LLVMValueRef);
+LLVMUseRef LLVMGetFirstUse(LLVMValueRef);
+LLVMUseRef LLVMGetNextUse(LLVMUseRef);
+LLVMValueRef LLVMGetUser(LLVMUseRef);
 char *LLVMPrintTypeToString(LLVMTypeRef);
 LLVMValueRef LLVMConstInt(LLVMTypeRef, unsigned long long, int);
 LLVMBuilderRef LLVMCreateBuilderInContext(LLVMContextRef);
@@ -7960,6 +7965,106 @@ std::string type_text(LLVMTypeRef type) {
     return text;
 }
 
+// Enumerating a signature is only exhaustive if the callee cannot have come
+// from outside this module. That does not hold in general: `run` below is
+// public, so another link unit may hand it a table holding a function whose
+// constant never appears here, and calling it is perfectly well defined.
+//
+//   define i64 @run(ptr %o, i64 %v) {          ; caller supplies %o
+//     %f = load ptr, ptr %o
+//     %r = call i64 %f(i64 %v)
+//
+// A dispatcher built from this module's functions would miss that callee and
+// fall into `unreachable`. So the enumeration needs a *site* proof that the
+// pointer came from storage this module fully controls.
+//
+// Storage qualifies when it is a global with internal or private linkage --
+// no other link unit can name it -- and its contents cannot change from the
+// initializer. That holds two ways:
+//
+//   * the global is constant, so nothing may write it at all; or
+//   * nothing in this module writes it and its address never escapes, so
+//     nothing outside can obtain a pointer to write through either.
+//
+// Anything else keeps its indirect call. An unproved site is left exactly as
+// it was rather than aborted.
+bool global_is_sealed_function_storage(LLVMValueRef global) {
+    const unsigned linkage = LLVMGetLinkage(global);
+    if (linkage != 8 && linkage != 9)   // internal, private
+        return false;
+    if (!LLVMGetInitializer(global))
+        return false;
+    if (LLVMIsGlobalConstant(global))
+        return true;
+
+    // Mutable, so it is sealed only if this module never writes it and never
+    // lets its address reach anything that could.
+    std::vector<LLVMValueRef> pending(1, global);
+    std::vector<LLVMValueRef> seen;
+    while (!pending.empty()) {
+        LLVMValueRef value = pending.back();
+        pending.pop_back();
+        if (std::find(seen.begin(), seen.end(), value) != seen.end())
+            continue;
+        seen.push_back(value);
+        for (LLVMUseRef use = LLVMGetFirstUse(value); use;
+             use = LLVMGetNextUse(use)) {
+            LLVMValueRef user = LLVMGetUser(use);
+            if (!user)
+                return false;
+            if (LLVMIsALoadInst(user))
+                continue;
+            if (LLVMIsAGetElementPtrInst(user) ||
+                (LLVMIsAConstantExpr(user) &&
+                 LLVMGetConstOpcode(user) == 29)) {   // getelementptr
+                pending.push_back(user);
+                continue;
+            }
+            return false;   // a store, a call argument, or something unknown
+        }
+    }
+    return true;
+}
+
+bool sealed_function_storage(LLVMValueRef address,
+                             const std::set<LLVMValueRef> &sealed,
+                             std::vector<LLVMValueRef> &seen) {
+    if (!address ||
+        std::find(seen.begin(), seen.end(), address) != seen.end())
+        return false;
+    seen.push_back(address);
+    if (LLVMIsAGlobalVariable(address))
+        return sealed.count(address) != 0;
+    if (LLVMIsAGetElementPtrInst(address) ||
+        (LLVMIsAConstantExpr(address) && LLVMGetConstOpcode(address) == 29))
+        return sealed_function_storage(LLVMGetOperand(address, 0), sealed,
+                                       seen);
+    if (LLVMIsASelectInst(address))
+        return sealed_function_storage(LLVMGetOperand(address, 1), sealed,
+                                       seen) &&
+               sealed_function_storage(LLVMGetOperand(address, 2), sealed,
+                                       seen);
+    if (LLVMIsAPHINode(address)) {
+        if (!LLVMCountIncoming(address))
+            return false;
+        for (unsigned index = 0; index < LLVMCountIncoming(address); ++index)
+            if (!sealed_function_storage(LLVMGetIncomingValue(address, index),
+                                         sealed, seen))
+                return false;
+        return true;
+    }
+    return false;
+}
+
+bool call_uses_sealed_function_storage(LLVMValueRef call,
+                                       const std::set<LLVMValueRef> &sealed) {
+    LLVMValueRef callee = LLVMGetCalledValue(call);
+    if (!callee || !LLVMIsALoadInst(callee))
+        return false;
+    std::vector<LLVMValueRef> seen;
+    return sealed_function_storage(LLVMGetOperand(callee, 0), sealed, seen);
+}
+
 std::vector<ClosedWorldDispatch> lower_indirect_calls_to_closed_dispatch(
     LLVMModuleRef module, std::vector<IndirectCallTargets> &sites) {
     static constexpr unsigned llvm_int_predicate_eq = 32;
@@ -8016,9 +8121,19 @@ std::vector<ClosedWorldDispatch> lower_indirect_calls_to_closed_dispatch(
     // removes the indirect call outright where a guard would only add a fast
     // path beside one. A site handled here has its call erased, so it is
     // cleared and the later pass skips it.
+    std::set<LLVMValueRef> sealed;
+    for (LLVMValueRef global = LLVMGetFirstGlobal(module); global;
+         global = LLVMGetNextGlobal(global))
+        if (global_is_sealed_function_storage(global))
+            sealed.insert(global);
+
     std::map<LLVMTypeRef, std::vector<IndirectCallTargets *>> calls;
     for (IndirectCallTargets &site : sites) {
         if (!site.call)
+            continue;
+        // Without this the enumeration is not exhaustive: the callee could
+        // have been supplied by another link unit.
+        if (!call_uses_sealed_function_storage(site.call, sealed))
             continue;
         LLVMTypeRef type = LLVMGetCalledFunctionType(site.call);
         if (has_declaration.count(type) || !defined.count(type))
