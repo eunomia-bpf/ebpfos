@@ -208,7 +208,11 @@ else:
 # itself, and this record is what says where they went and what still blocks
 # entering them.
 import upstream_jit_segment
-placed = upstream_jit_segment.placement(artifact)
+# Placed at the address it already has: the export records the layout and the
+# relocation outcome without moving anything. A consumer that places it
+# elsewhere supplies its own base and its own bindings.
+origin = min(function.address for function in artifact.functions)
+placed = upstream_jit_segment.placement(artifact, image_base=origin)
 (result / "upstream-jit-native.bin").write_bytes(placed["bytes"])
 (result / "upstream-jit-native.json").write_text(
     json.dumps(placed["record"], indent=1, sort_keys=True) + "\n")

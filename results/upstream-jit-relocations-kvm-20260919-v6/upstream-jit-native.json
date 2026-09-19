@@ -1,0 +1,62 @@
+{
+ "artifact_sha256": "ce30cac1c50cd8c461702e4ae57cd9843cc17073794b5855ad3f5e7ebe5b0341",
+ "code_bytes": 62,
+ "compiler_origin": 18446744072098938888,
+ "dependencies": {
+  "absolute_call_sites": 1,
+  "absolute_call_targets": [
+   140203
+  ],
+  "entry_blocked_by": [
+   "absolute helper call targets",
+   "pseudo LDIMM64 operands (maps/arena/kfunc addresses)"
+  ],
+  "internal_call_sites": 0,
+  "kfunc_call_sites": 0,
+  "pseudo_ldimm64_sites": {
+   "1": 1
+  },
+  "self_contained": false
+ },
+ "entry_capable": false,
+ "entry_image_address": 18446744072098938888,
+ "entry_segment_offset": 0,
+ "format_version": 1,
+ "functions": [
+  {
+   "bytes": 62,
+   "compiler_address": 18446744072098938888,
+   "image_address": 18446744072098938888,
+   "segment_offset": 0,
+   "sha256": "e951f634da0c7201e08adf64aeee6e8ee62cc611481eca2190d3a3e25c2b58b5"
+  }
+ ],
+ "gap_bytes": 0,
+ "image_base": 18446744072098938888,
+ "program_id": 1,
+ "relocation_table": {
+  "applied": [],
+  "relocations": 2,
+  "resolved": false,
+  "unresolved": [
+   {
+    "insn_index": 4294967295,
+    "kind": "arena_base",
+    "reason": "no address was supplied for the value the JIT wrote",
+    "segment_offset": 16,
+    "value": 18446683600570109952
+   },
+   {
+    "insn_index": 5,
+    "kind": "helper_call",
+    "reason": "no address was supplied for the value the JIT wrote",
+    "segment_offset": 42,
+    "value": 18446744071581653168
+   }
+  ]
+ },
+ "request_sha256": "c00dbcbf5fed2365917ba71e2d35e9ecbb8262834af179565fb9d5f3cef68ee0",
+ "sha256": "e951f634da0c7201e08adf64aeee6e8ee62cc611481eca2190d3a3e25c2b58b5",
+ "span_bytes": 62,
+ "translated_bytes": 80
+}

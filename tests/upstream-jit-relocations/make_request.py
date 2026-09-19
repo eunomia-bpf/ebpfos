@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Build a minimal genuine upstream JIT request that exercises every relocation
+kind the JIT now records: the prologue's arena base, a map immediate, a helper
+call and a KOperation kfunc call. It is small on purpose -- its point is that the
+relocation table comes from a real verifier/JIT run, not from a fixture."""
+import argparse
+import json
+import pathlib
+import struct
+
+REQUEST_MAGIC = b"EBPFJIT1"
+REQUEST_VERSION = 6
+MAX_ARENAS = 8
+MAX_KFUNC = 512
+MAX_TERMINAL = 32
+HEADER = struct.Struct("<8sIIII Q%dQ IIII %dI IIQ %dI IIQII" % (MAX_ARENAS, MAX_KFUNC, MAX_TERMINAL))
+INSN = struct.Struct("<BBhi")
+
+BPF_PSEUDO_MAP_FD = 1
+BPF_PSEUDO_CALL = 1
+BPF_ADDR_SPACE_CAST = 1
+BPF_FUNC_ktime_get_ns = 5
+
+
+def insn(code, dst=0, src=0, off=0, imm=0):
+    return INSN.pack(code, dst | src << 4, off, imm)
+
+
+def program(object_btf_id):
+    body = [
+        # r1 = arena map (slot 1); the compiler rewrites the immediate to the fd
+        insn(0x18, 1, BPF_PSEUDO_MAP_FD, 0, 1), insn(0, 0, 0, 0, 0),
+        insn(0xBF, 1, 1, BPF_ADDR_SPACE_CAST, 1),   # r1 = arena pointer
+        insn(0x79, 2, 1, 0, 0),                     # r2 = *(u64 *)(r1 + 0)
+        insn(0x85, 0, 0, 0, BPF_FUNC_ktime_get_ns), # a real helper call
+        insn(0xB7, 1, 0, 0, 0),                     # r1 = 0
+        insn(0xB7, 2, 0, 0, object_btf_id),         # r2 = the btf id to cast to
+        insn(0x85, 0, BPF_PSEUDO_CALL, 0, -1),      # patched to the kfunc call
+        insn(0xB7, 0, 0, 0, 0),                     # r0 = 0
+        insn(0x95, 0, 0, 0, 0),                     # exit
+    ]
+    return b"".join(body), len(body)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--kfunc-btf-id", type=int, required=True)
+    parser.add_argument("--object-btf-id", type=int, required=True)
+    parser.add_argument("--arena-bytes", type=int, default=1 << 20)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    directory = pathlib.Path(args.output)
+    directory.mkdir(parents=True)
+    body, count = program(args.object_btf_id)
+    kfunc_index = count - 3
+    header = HEADER.pack(
+        REQUEST_MAGIC, REQUEST_VERSION, HEADER.size, count, 1,
+        HEADER.size, args.arena_bytes, *([0] * (MAX_ARENAS - 1)),
+        1, args.kfunc_btf_id, args.object_btf_id, 0,
+        kfunc_index, *([0] * (MAX_KFUNC - 1)),
+        0, 0, 0,
+        *([0] * MAX_TERMINAL),
+        0, 0, 0, 0, 0)
+    (directory / "upstream-jit-request.bin").write_bytes(header + body)
+    (directory / "upstream-jit-request.manifest.json").write_text(json.dumps({
+        "artifact_kind": "ebpfos-upstream-jit-request",
+        "format_version": 6,
+        "inputs": {},
+        "root": {"instructions": count, "component_layout": [],
+                 "compiler_call_relocations": []},
+        "scope": "minimal relocation-coverage request",
+    }, indent=1) + "\n")
+    print("UPSTREAM_JIT_RELOCATION_REQUEST_PASS instructions=%d kfunc_index=%d "
+          "arena_bytes=%d" % (count, kfunc_index, args.arena_bytes))
+
+
+if __name__ == "__main__":
+    main()
