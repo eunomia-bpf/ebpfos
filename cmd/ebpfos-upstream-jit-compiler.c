@@ -548,7 +548,7 @@ int main(int argc, char **argv)
 	if (log == MAP_FAILED)
 		return fail("log-map", NULL);
 	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
-	attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.prog_flags = BPF_F_SLEEPABLE | BPF_F_EBPFOS_INVARIANTS;
 	attr.insn_cnt = request->instruction_count;
 	attr.insns = (uint64_t)(uintptr_t)instructions;
 	attr.license = (uint64_t)(uintptr_t)license;
