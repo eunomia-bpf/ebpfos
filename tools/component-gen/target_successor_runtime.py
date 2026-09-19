@@ -5902,6 +5902,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "__ebpfos_successor_cpu_root_entry"],
             "application_resume": virtual_base + executor_names[
                 "__ebpfos_successor_application_resume"],
+            # Advertised only when the placed native code has no unresolved
+            # compiler-guest reference left, so the image never offers an entry
+            # into code whose absolute operands do not resolve here.
+            "upstream_jit_native_entry": (
+                upstream_jit_native["entry_image_address"]
+                if upstream_jit_native and upstream_jit_native["entry_capable"]
+                else None),
+            "upstream_jit_native_functions": (
+                [value["image_address"]
+                 for value in upstream_jit_native["functions"]]
+                if upstream_jit_native else []),
             "busybox_launch_component":
                 busybox_launch_component["virtual_address"],
             "busybox_launch_component_identity":
