@@ -640,7 +640,6 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
         0x27: "r[dst] *= (u64)(s64)imm; pc += 8;",
         0x2D: "pc = r[dst] > r[src] ? branch(pc, off) : pc + 8;",
         0x2F: "r[dst] *= r[src]; pc += 8;",
-        0x35: "pc = r[dst] >= (u64)(s64)imm ? branch(pc, off) : pc + 8;",
         0x37: "value = (u64)(s64)imm; if (!value) return BAD_DIVIDE; r[dst] /= value; pc += 8;",
         0x3D: "pc = r[dst] >= r[src] ? branch(pc, off) : pc + 8;",
         0x3F: "if (!r[src]) return BAD_DIVIDE; r[dst] /= r[src]; pc += 8;",
@@ -740,7 +739,7 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
         cases[opcode] = body
     counts = opcode_counts or {}
     block_opcodes = opcodes & {
-        0x05, 0x15, 0x1d, 0x25, 0x2d, 0x35, 0x3d, 0x55, 0x5d, 0x65, 0x6d,
+        0x05, 0x15, 0x1d, 0x25, 0x2d, 0x3d, 0x55, 0x5d, 0x65, 0x6d,
         0x7d,
         0x07, 0x0f, 0x1f, 0x27, 0x2f, 0x47, 0x4f, 0x57, 0x5f, 0x67,
         0x6f, 0x77, 0x7f, 0x87, 0xa7, 0xaf, 0xb7, 0xbf, 0xc7, 0xcf,
