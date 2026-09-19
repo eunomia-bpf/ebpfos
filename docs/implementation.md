@@ -2064,6 +2064,33 @@ excluded for a real reason (its next-pointer read is a plain load, not a
 `READ_ONCE`), and the honest conclusion is that this loop needs `may_goto`, which
 bounds it without needing the recognizer to authenticate a traversal at all.
 
+**Criterion for when `may_goto` is a sound bound, from the measured budget.** The
+time slice gives a concrete iteration budget: at the measured 5.7e8 iterations/s
+the slice is about 1.4e8 iterations. That is the line between "backstop" and
+"truncation", and it is checkable per loop:
+
+```
+loop with trip count <= ~1.4e8   -> may_goto is a pure backstop; the loop cannot
+                                    reach exhaustion legitimately
+loop with a larger or unbounded  -> may_goto can cut it short; the bound changes
+  runtime trip count                behaviour and needs an explicit decision
+```
+
+Against the loops already characterized in this file:
+
+* `wake_up_var`'s list walk — trip count is the waiter count, tiny — **safe**.
+* the copy component's length-extent loop — measured `umax` trip count 92,346 —
+  **safe**, three orders of magnitude under the budget.
+* a `mustprogress` loop over an unconstrained runtime length — would be
+  **truncated**, and those must not be treated the same way.
+
+So `mustprogress` is the right *shape* signal for driving `may_goto` (it is what
+the recognizer already requires, and what `wake_up_var` already carries), but it
+is not sufficient on its own: the relation must also carry a bound on the trip
+count, or the loop must be one where a time slice is acceptable. That is a
+per-loop decision, and it is the thing to encode in the packer when this is
+implemented — not a blanket rewrite of every `mustprogress` cycle.
+
 **The lane's cast fix is exactly the diagnosis and it works; but the same kernel
 commit relaxes an authority check without the compensating guard its sibling
 relies on.** `8693d5161` adds the arena cast the previous notes identified as the
