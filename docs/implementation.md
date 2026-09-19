@@ -2917,6 +2917,27 @@ second reason this cycle's safety is trivially closed, and a warning that a
 this is a statement about what upstream is certifying today, not about a shipped
 program.
 
+**Correction to the earlier reading of those bindings:**
+`publication_requires_identity_bound_native_call` is added only in the
+`pointer_result` branch (`target_upstream_jit_request.py:9525-9534`), and those
+bindings keep a real pseudo-call. Every one of the 2,150
+`generated-component-call-relocation` and 264
+`generated-indirect-component-call-relocation` records in this request carries no
+`publication_requires_*` key at all, so building the consumer for that obligation
+would still leave 2,414 projected call sites unaccounted.
+
+**What restoring the callback would cost, measured.** A `callx` (opcode `0x8d`)
+through a register loaded out of the arena — the canonical form of
+`curr->func(...)` — is rejected with `unknown opcode 8d` at *processed 0 insns*,
+in ordinary and invariant mode alike. The real dispatch therefore cannot come
+back as verified BPF; it needs a native/KOperation contract with an actual
+consumer, or a compiler lowering to a verified dispatch over admitted targets.
+`bpf_spin_lock` is reachable from this program type but takes only a
+BTF-declared `struct bpf_spin_lock` field, which is not the arena-resident
+`wq_head->lock` the source takes. Neither is a loop-invariant question: state
+containment cannot cover a call the verifier never saw. Evidence:
+`results/pointer-lifetime-callback-kvm-20260919`.
+
 
 ## Current TODO (outcome-level)
 
