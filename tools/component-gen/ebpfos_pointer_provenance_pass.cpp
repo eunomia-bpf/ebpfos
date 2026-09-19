@@ -7319,6 +7319,329 @@ bool arena_return_is_owned(LLVMValueRef function, LLVMValueRef root,
 // executes, which is the safe direction for deciding what must be preserved.
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Indirect call target sets.
+//
+// Matching an indirect call only by signature answers "which functions could
+// have this type", which on this module is about 160 per site and decides
+// nothing. What the dispatch path needs is which functions actually reach the
+// pointer being called. That is a flow question, and the module is whole, so
+// it can be answered: resolve the called pointer to a struct field, then
+// collect every function stored into that same field anywhere in the module,
+// including through global initializers.
+//
+// Soundness is the constraint, not precision. Two things keep the result an
+// over-approximation rather than a guess:
+//
+//   * a function whose address goes somewhere this analysis cannot attribute
+//     to a field -- passed as an argument, stored through an address it
+//     cannot name, escaped into an opaque constant -- joins the `escaped` set
+//     and is added to every signature-compatible site. It is never dropped.
+//   * a call whose pointer cannot be resolved to a field reports
+//     `field_resolved` false and falls back to the signature bound.
+//
+// So a consumer may always use the emitted set; `precise` only says whether
+// the set is the field's own targets with nothing escaped mixed in.
+// ---------------------------------------------------------------------------
+
+bool function_address_is_taken(LLVMValueRef function);
+
+struct IndirectCallTargets {
+    std::string caller;
+    unsigned call_instruction_ordinal = 0;
+    std::string field;
+    bool field_resolved = false;
+    bool precise = false;
+    unsigned signature_upper_bound = 0;
+    std::vector<std::string> field_targets;
+    std::vector<std::string> escaped_targets;
+};
+
+struct FieldKey {
+    std::string type;
+    uint64_t offset = 0;
+    bool operator<(const FieldKey &other) const {
+        return type != other.type ? type < other.type : offset < other.offset;
+    }
+};
+
+// LLVM synthesises `llvm.used` / `llvm.compiler.used` and the kernel's
+// __ADDRESSABLE() macro emits into `.discard.addressable`. Both exist only to
+// stop the linker dropping a symbol; neither is ever loaded, so a function
+// appearing in one is not evidence that anything calls it indirectly.
+bool global_is_link_level_only(LLVMValueRef global) {
+    const std::string named = name(global);
+    if (named == "llvm.used" || named == "llvm.compiler.used")
+        return true;
+    const char *section = LLVMGetSection(global);
+    return section && std::string(section) == ".discard.addressable";
+}
+
+std::string struct_type_name(LLVMTypeRef type) {
+    static constexpr unsigned llvm_struct_type_kind = 10;
+    if (!type || LLVMGetTypeKind(type) != llvm_struct_type_kind)
+        return "";
+    const char *named = LLVMGetStructName(type);
+    return named ? std::string(named) : "";
+}
+
+// A pointer names a field when it is a constant-index getelementptr into a
+// named struct. Anything else -- a computed index, an unnamed type, a bare
+// pointer -- is left unresolved rather than guessed at.
+bool resolve_field(LLVMModuleRef module, LLVMValueRef address,
+                   FieldKey &key) {
+    if (!address || !LLVMIsAGetElementPtrInst(address))
+        return false;
+    LLVMTypeRef source = LLVMGetGEPSourceElementType(address);
+    // A dispatch table is a global array of function pointers indexed at
+    // runtime -- sys_call_table is the canonical one. The index is not
+    // constant, so there is no single element to name, but the array itself
+    // is a coordinate: every function the module places in it, and nothing
+    // else, can be reached through it.
+    static constexpr unsigned llvm_array_type_kind = 11;
+    LLVMValueRef base = LLVMGetOperand(address, 0);
+    if (base && LLVMIsAGlobalVariable(base) &&
+        LLVMGetTypeKind(source) == llvm_array_type_kind) {
+        key.type = "@" + name(base);
+        key.offset = 0;
+        return true;
+    }
+    const std::string type = struct_type_name(source);
+    if (type.empty())
+        return false;
+    uint64_t offset = 0;
+    if (!constant_gep_byte_offset(module, address, offset))
+        return false;
+    key.type = type;
+    key.offset = offset;
+    return true;
+}
+
+LLVMValueRef stored_function(LLVMValueRef value) {
+    static constexpr unsigned llvm_bitcast_opcode = 41;
+    static constexpr unsigned llvm_addrspacecast_opcode = 60;
+    for (unsigned depth = 0; depth < 4 && value; ++depth) {
+        if (LLVMIsAFunction(value))
+            return value;
+        if (LLVMIsAConstantExpr(value) &&
+            (LLVMGetConstOpcode(value) == llvm_bitcast_opcode ||
+             LLVMGetConstOpcode(value) == llvm_addrspacecast_opcode)) {
+            value = LLVMGetOperand(value, 0);
+            continue;
+        }
+        break;
+    }
+    return nullptr;
+}
+
+// Walk a global's initializer, recording every function it places and the
+// field it places it in. An element whose position cannot be named still
+// records the function, as escaped.
+// `enclosing` / `base` name the position being filled: the nearest named
+// struct containing it and the byte offset within that struct. C anonymous
+// unions and inline arrays lower to literal LLVM types with no name of their
+// own, but a function placed inside one still lands at a fixed offset of the
+// named struct that encloses it -- which is exactly the coordinate a GEP at
+// the call site resolves to. Carrying the pair down keeps those positions
+// attributable instead of escaping them.
+void collect_initializer_functions(
+    LLVMTargetDataRef layout, LLVMTypeRef type, LLVMValueRef constant,
+    std::map<FieldKey, std::set<std::string>> &fields,
+    std::set<std::string> &escaped, unsigned depth,
+    const std::string &enclosing, uint64_t base) {
+    static constexpr unsigned llvm_struct_type_kind = 10;
+    static constexpr unsigned llvm_array_type_kind = 11;
+    if (!constant || depth > 8)
+        return;
+    if (LLVMValueRef function = stored_function(constant)) {
+        if (enclosing.empty())
+            escaped.insert(name(function));
+        else
+            fields[{enclosing, base}].insert(name(function));
+        return;
+    }
+    if (!LLVMIsAConstant(constant))
+        return;
+    const unsigned kind = LLVMGetTypeKind(type);
+    const unsigned operands = LLVMGetNumOperands(constant);
+    if (kind == llvm_struct_type_kind) {
+        // A named struct restarts the coordinate system; a literal one keeps
+        // whatever named struct already encloses it.
+        const std::string named = struct_type_name(type);
+        const std::string inner = named.empty() ? enclosing : named;
+        const uint64_t inner_base = named.empty() ? base : 0;
+        for (unsigned index = 0;
+             index < operands && index < LLVMCountStructElementTypes(type);
+             ++index)
+            collect_initializer_functions(
+                layout, LLVMStructGetTypeAtIndex(type, index),
+                LLVMGetOperand(constant, index), fields, escaped, depth + 1,
+                inner, inner_base + LLVMOffsetOfElement(layout, type, index));
+        return;
+    }
+    if (kind == llvm_array_type_kind) {
+        LLVMTypeRef element_type = LLVMGetElementType(type);
+        const bool array_global = !enclosing.empty() && enclosing[0] == '@';
+        const uint64_t stride =
+            array_global ? 0 : LLVMABISizeOfType(layout, element_type);
+        for (unsigned index = 0; index < operands; ++index)
+            collect_initializer_functions(
+                layout, element_type, LLVMGetOperand(constant, index), fields,
+                escaped, depth + 1, enclosing, base + index * stride);
+        return;
+    }
+    for (unsigned index = 0; index < operands; ++index)
+        if (LLVMValueRef function = stored_function(
+                LLVMGetOperand(constant, index)))
+            escaped.insert(name(function));
+}
+
+std::vector<IndirectCallTargets>
+discover_indirect_call_targets(LLVMModuleRef module) {
+    const LLVMTargetDataRef layout = LLVMGetModuleDataLayout(module);
+    std::map<FieldKey, std::set<std::string>> fields;
+    std::set<std::string> escaped;
+    std::map<LLVMTypeRef, std::vector<std::string>> by_signature;
+
+    for (LLVMValueRef global = LLVMGetFirstGlobal(module); global;
+         global = LLVMGetNextGlobal(global))
+    {
+        if (global_is_link_level_only(global))
+            continue;
+        LLVMTypeRef value_type = LLVMGlobalGetValueType(global);
+        static constexpr unsigned llvm_array_type_kind = 11;
+        const std::string coordinate =
+            LLVMGetTypeKind(value_type) == llvm_array_type_kind
+                ? "@" + name(global)
+                : struct_type_name(value_type);
+        collect_initializer_functions(layout, value_type,
+                                      LLVMGetInitializer(global), fields,
+                                      escaped, 0, coordinate, 0);
+    }
+
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        if (LLVMGetFirstBasicBlock(function) &&
+            function_address_is_taken(function))
+            by_signature[LLVMGlobalGetValueType(function)].push_back(
+                name(function));
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block))
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+                 instruction;
+                 instruction = LLVMGetNextInstruction(instruction)) {
+                if (LLVMIsAStoreInst(instruction)) {
+                    LLVMValueRef target =
+                        stored_function(LLVMGetOperand(instruction, 0));
+                    if (!target)
+                        continue;
+                    FieldKey key;
+                    if (resolve_field(module, LLVMGetOperand(instruction, 1),
+                                      key))
+                        fields[key].insert(name(target));
+                    else
+                        escaped.insert(name(target));   // unattributable
+                    continue;
+                }
+                if (!LLVMIsACallInst(instruction))
+                    continue;
+                // A function handed to a call as data escapes; as the callee
+                // of a direct call it does not.
+                for (unsigned index = 0;
+                     index < LLVMGetNumArgOperands(instruction); ++index)
+                    if (LLVMValueRef argument = stored_function(
+                            LLVMGetArgOperand(instruction, index)))
+                        escaped.insert(name(argument));
+            }
+    }
+
+    // Consumers join on a sorted, duplicate-free set; sorting the candidate
+    // lists once keeps every derived list in that shape.
+    for (auto &entry : by_signature)
+        std::sort(entry.second.begin(), entry.second.end());
+
+    std::vector<IndirectCallTargets> sites;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function))
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block))
+            for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+                 call = LLVMGetNextInstruction(call)) {
+                if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+                    continue;
+                LLVMValueRef callee = LLVMGetCalledValue(call);
+                if (callee && LLVMIsAFunction(callee))
+                    continue;
+                IndirectCallTargets site;
+                site.caller = name(function);
+                site.call_instruction_ordinal =
+                    instruction_ordinal(function, call);
+                LLVMTypeRef signature = LLVMGetCalledFunctionType(call);
+                const std::vector<std::string> &candidates =
+                    by_signature[signature];
+                site.signature_upper_bound =
+                    static_cast<unsigned>(candidates.size());
+                FieldKey key;
+                if (callee && LLVMIsALoadInst(callee) &&
+                    resolve_field(module, LLVMGetOperand(callee, 0), key)) {
+                    site.field_resolved = true;
+                    site.field = key.type + "+" + std::to_string(key.offset);
+                    auto found = fields.find(key);
+                    if (found != fields.end())
+                        site.field_targets.assign(found->second.begin(),
+                                                  found->second.end());
+                    for (const std::string &candidate : candidates)
+                        if (escaped.count(candidate))
+                            site.escaped_targets.push_back(candidate);
+                    site.precise = site.escaped_targets.empty();
+                }
+                sites.push_back(site);
+            }
+    std::sort(sites.begin(), sites.end(),
+              [](const IndirectCallTargets &left,
+                 const IndirectCallTargets &right) {
+                  if (left.caller != right.caller)
+                      return left.caller < right.caller;
+                  return left.call_instruction_ordinal <
+                         right.call_instruction_ordinal;
+              });
+    return sites;
+}
+
+void emit_indirect_call_targets(
+    std::ostream &out, const std::vector<IndirectCallTargets> &sites) {
+    out << "  \"indirect_call_targets\": [\n";
+    for (size_t index = 0; index < sites.size(); ++index) {
+        const IndirectCallTargets &site = sites[index];
+        const std::string identity =
+            "llvm-indirect-call-targets:" + site.caller + ":" +
+            std::to_string(site.call_instruction_ordinal);
+        out << "    {\n"
+            << "      \"call_instruction_ordinal\": "
+            << site.call_instruction_ordinal << ",\n"
+            << "      \"caller\": \"" << escape(site.caller) << "\",\n"
+            << "      \"escaped_targets\": "
+            << json_string_array(site.escaped_targets) << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"field\": \"" << escape(site.field) << "\",\n"
+            << "      \"field_resolved\": "
+            << (site.field_resolved ? "true" : "false") << ",\n"
+            << "      \"field_targets\": "
+            << json_string_array(site.field_targets) << ",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"precise\": " << (site.precise ? "true" : "false")
+            << ",\n"
+            << "      \"relation_kind\": \"indirect-call-targets\",\n"
+            << "      \"signature_upper_bound\": "
+            << site.signature_upper_bound << ",\n"
+            << "      \"target_rule\": "
+               "\"field-stores-and-initializers-plus-escaped\",\n"
+            << "      \"transform\": \"authentication-only-no-ir-rewrite\"\n"
+            << "    }" << (index + 1 == sites.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
 struct CallClosure {
     std::string root;
     bool root_found = false;
@@ -8293,6 +8616,7 @@ guard_arena_offset(context, builder, relation.null_compare,
   if (!call_closure_root.empty())
     emit_call_closure(sidecar,
                       discover_call_closure(module, call_closure_root));
+  emit_indirect_call_targets(sidecar, discover_indirect_call_targets(module));
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
   emit_guarded_pointer_integer_conversions(
       sidecar, guarded_pointer_integer_conversions);

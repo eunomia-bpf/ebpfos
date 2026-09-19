@@ -2810,6 +2810,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "published_object_roots",
                     "guarded_pointer_integer_conversions",
                     "arena_owned_pointer_returns",
+                    "indirect_call_targets",
                     "source_call_closure"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
@@ -2879,6 +2880,63 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     set(pointer_links[0]) != pointer_link_required or
                     not isinstance(records, list) or len(records) != 2):
                 fail("LLVM pointer provenance sidecar is incomplete")
+            # Indirect call target sets are optional -- a module with no
+            # indirect calls emits none -- but when present they are what the
+            # dispatch path narrows against, so their shape is checked here
+            # rather than trusted. The coherence rules matter more than the
+            # key set: a site that resolved no coordinate must not be read as
+            # "no targets", and a site claiming precision must have nothing
+            # escaped folded into it.
+            indirect_call_targets = provenance_payload.get(
+                "indirect_call_targets", [])
+            indirect_target_required = {
+                "call_instruction_ordinal", "caller", "escaped_targets",
+                "fail_closed_on_ambiguity", "field", "field_resolved",
+                "field_targets", "identity", "precise", "relation_kind",
+                "signature_upper_bound", "target_rule", "transform",
+            }
+            if not isinstance(indirect_call_targets, list):
+                fail("LLVM indirect call target sets are malformed")
+            indirect_keys = [
+                (record["caller"], record["call_instruction_ordinal"])
+                for record in indirect_call_targets
+                if isinstance(record, dict) and
+                set(record) == indirect_target_required]
+            if (
+                    len(indirect_keys) != len(indirect_call_targets) or
+                    indirect_keys != sorted(indirect_keys) or
+                    len(set(indirect_keys)) != len(indirect_keys) or
+                    len({record["identity"]
+                         for record in indirect_call_targets}) !=
+                    len(indirect_call_targets) or
+                    any(record["relation_kind"] != "indirect-call-targets" or
+                        record["transform"] !=
+                        "authentication-only-no-ir-rewrite" or
+                        record["target_rule"] !=
+                        "field-stores-and-initializers-plus-escaped" or
+                        record["fail_closed_on_ambiguity"] is not True or
+                        not isinstance(record["field"], str) or
+                        not isinstance(record["field_resolved"], bool) or
+                        not isinstance(record["precise"], bool) or
+                        not isinstance(record["signature_upper_bound"], int) or
+                        not isinstance(record["field_targets"], list) or
+                        not isinstance(record["escaped_targets"], list) or
+                        sorted(set(record["field_targets"])) !=
+                        record["field_targets"] or
+                        sorted(set(record["escaped_targets"])) !=
+                        record["escaped_targets"] or
+                        # An unresolved coordinate carries no target set at
+                        # all; the signature bound stands.
+                        (not record["field_resolved"] and
+                         (record["field"] or record["field_targets"] or
+                          record["escaped_targets"] or record["precise"])) or
+                        # Precision means the field's own stores and nothing
+                        # else, never a narrowing of an unresolved site.
+                        (record["precise"] !=
+                         (record["field_resolved"] and
+                          not record["escaped_targets"]))
+                        for record in indirect_call_targets)):
+                fail("LLVM indirect call target sets are malformed")
             call_depth_keys = [
                 (record["caller_function"],
                  record["call_instruction_ordinal"],
