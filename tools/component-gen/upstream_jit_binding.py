@@ -93,7 +93,7 @@ def classify(program: bytes, manifest: Mapping[str, Any]) -> dict[str, Any]:
     owner = component_index(root["component_layout"])
     totals: dict[str, int] = {}
     by_kind: dict[str, dict[str, int]] = {}
-    projected_components: set[str] = set()
+    projected_components: dict[str, int] = {}
     called_components: set[str] = set()
     obligations: dict[str, int] = {}
     unrecorded = 0
@@ -110,7 +110,8 @@ def classify(program: bytes, manifest: Mapping[str, Any]) -> dict[str, Any]:
         if component:
             called_components.add(component)
             if shape in PROJECTED:
-                projected_components.add(component)
+                projected_components[component] = \
+                    projected_components.get(component, 0) + 1
         keys = [key for key in record if key.startswith("publication_requires")]
         for key in keys:
             obligations[key] = obligations.get(key, 0) + 1
@@ -129,6 +130,12 @@ def classify(program: bytes, manifest: Mapping[str, Any]) -> dict[str, Any]:
             "with_calls": len(called_components),
             "projection_divergent": len(projected_components),
             "upstream_executable": len(called_components) - len(projected_components),
+            # The identities are what a publication step can act on: only the
+            # first list may be sealed as executing what upstream verified.
+            "upstream_executable_identities":
+                sorted(called_components - set(projected_components)),
+            "projected_call_sites_by_component":
+                dict(sorted(projected_components.items())),
         },
         "resolved": projected == 0,
     }
