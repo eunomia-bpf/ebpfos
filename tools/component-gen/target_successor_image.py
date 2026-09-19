@@ -2891,9 +2891,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             indirect_call_targets = provenance_payload.get(
                 "indirect_call_targets", [])
             indirect_target_required = {
-                "call_instruction_ordinal", "caller", "escaped_targets",
+                "call_instruction_ordinal", "caller", "devirtualized",
+                "escaped_targets",
                 "fail_closed_on_ambiguity", "field", "field_resolved",
-                "field_targets", "identity", "precise", "relation_kind",
+                "field_targets", "identity", "ordinal_module", "precise",
+                "relation_kind",
                 "signature_upper_bound", "target_rule", "transform",
             }
             if not isinstance(indirect_call_targets, list):
@@ -2916,6 +2918,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         record["target_rule"] !=
                         "field-stores-and-initializers-plus-escaped" or
                         record["fail_closed_on_ambiguity"] is not True or
+                        # The pass rewrites certified sites before writing the
+                        # module, so an ordinal that did not say which module
+                        # it indexes would silently drift.
+                        record["ordinal_module"] != "as-analysed" or
+                        not isinstance(record["devirtualized"], bool) or
+                        # Only a certified singleton can have been rewritten.
+                        (record["devirtualized"] and
+                         (not record["precise"] or
+                          len(record["field_targets"]) != 1)) or
                         not isinstance(record["field"], str) or
                         not isinstance(record["field_resolved"], bool) or
                         not isinstance(record["precise"], bool) or
@@ -2938,6 +2949,66 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                           not record["escaped_targets"]))
                         for record in indirect_call_targets)):
                 fail("LLVM indirect call target sets are malformed")
+            # Guarded devirtualizations are the one relation that names
+            # positions in the written module as well as the analysed one, so
+            # both coordinate systems are checked here.
+            guarded_devirtualizations = provenance_payload.get(
+                "guarded_devirtualizations", [])
+            devirtualization_required = {
+                "caller", "fail_closed_on_ambiguity", "guard", "identity",
+                "indirect_edge_preserved", "relation_kind",
+                "source_call_instruction_ordinal", "target", "transform",
+                "transformed_direct_call_instruction_ordinal",
+                "transformed_guard_instruction_ordinal",
+                "transformed_indirect_call_instruction_ordinal",
+            }
+            if not isinstance(guarded_devirtualizations, list):
+                fail("LLVM guarded devirtualizations are malformed")
+            devirtualization_keys = [
+                (record["caller"], record["source_call_instruction_ordinal"])
+                for record in guarded_devirtualizations
+                if isinstance(record, dict) and
+                set(record) == devirtualization_required]
+            devirtualized_sites = {
+                (record["caller"], record["call_instruction_ordinal"])
+                for record in indirect_call_targets
+                if record["devirtualized"]}
+            if (
+                    len(devirtualization_keys) !=
+                    len(guarded_devirtualizations) or
+                    len(set(devirtualization_keys)) !=
+                    len(devirtualization_keys) or
+                    len({record["identity"]
+                         for record in guarded_devirtualizations}) !=
+                    len(guarded_devirtualizations) or
+                    # Every rewrite must correspond to a site that reported
+                    # itself rewritten, and vice versa.
+                    set(devirtualization_keys) != devirtualized_sites or
+                    any(record["relation_kind"] !=
+                        "guarded-devirtualization" or
+                        record["transform"] !=
+                        "guarded-direct-call-specialization" or
+                        record["guard"] != "callee-equals-target" or
+                        record["indirect_edge_preserved"] is not True or
+                        record["fail_closed_on_ambiguity"] is not True or
+                        not isinstance(record["target"], str) or
+                        not record["target"] or
+                        any(not isinstance(record[key], int) or
+                            record[key] < 1 for key in (
+                                "source_call_instruction_ordinal",
+                                "transformed_guard_instruction_ordinal",
+                                "transformed_direct_call_instruction_ordinal",
+                                "transformed_indirect_call_instruction_ordinal",
+                            )) or
+                        # The guard precedes both arms, and the appended
+                        # direct arm precedes the appended indirect one.
+                        not (record["transformed_guard_instruction_ordinal"] <
+                             record[
+                                 "transformed_direct_call_instruction_ordinal"]
+                             < record[
+                                 "transformed_indirect_call_instruction_ordinal"])
+                        for record in guarded_devirtualizations)):
+                fail("LLVM guarded devirtualizations are malformed")
             call_depth_keys = [
                 (record["caller_function"],
                  record["call_instruction_ordinal"],

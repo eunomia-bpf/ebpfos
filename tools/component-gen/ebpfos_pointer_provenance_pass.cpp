@@ -7365,6 +7365,7 @@ bool function_address_is_taken(LLVMValueRef function);
 
 struct IndirectCallTargets {
     LLVMValueRef call = nullptr;   // not emitted; the rewrite joins on this
+    bool devirtualized = false;    // set if this site was later specialized
     std::string caller;
     unsigned call_instruction_ordinal = 0;
     std::string field;
@@ -7665,9 +7666,27 @@ discover_indirect_call_targets(LLVMModuleRef module) {
 // ---------------------------------------------------------------------------
 
 struct GuardedDevirtualization {
+    // Held so the transformed-module coordinates can be taken once every
+    // rewrite is done, rather than depending on rewrite order. As the
+    // transform stands the two are equivalent -- new blocks are appended
+    // past the ones an earlier rewrite recorded, so those never move -- but
+    // reading the final module is the property actually wanted, and it
+    // survives someone later inserting blocks instead of appending them.
+    LLVMValueRef guard = nullptr;
+    LLVMValueRef direct_call = nullptr;
+    LLVMValueRef indirect_call = nullptr;
+    LLVMValueRef function = nullptr;
+
     std::string caller;
-    unsigned call_instruction_ordinal = 0;
     std::string target;
+    // Indexes the module as analysed, and joins against every other relation
+    // in the sidecar, which is also emitted against that module.
+    unsigned source_call_instruction_ordinal = 0;
+    // Index the module actually written out, so a consumer can bind to the
+    // guard rather than having to re-derive it.
+    unsigned transformed_guard_instruction_ordinal = 0;
+    unsigned transformed_direct_call_instruction_ordinal = 0;
+    unsigned transformed_indirect_call_instruction_ordinal = 0;
 };
 
 void copy_call_site_attributes(LLVMValueRef from, LLVMValueRef to,
@@ -7750,13 +7769,13 @@ void retarget_successor_phis(LLVMBuilderRef builder, LLVMBasicBlockRef from,
 }
 
 std::vector<GuardedDevirtualization> devirtualize_precise_indirect_calls(
-    LLVMModuleRef module, const std::vector<IndirectCallTargets> &sites) {
+    LLVMModuleRef module, std::vector<IndirectCallTargets> &sites) {
     static constexpr unsigned llvm_void_type_kind = 0;
     static constexpr unsigned llvm_int_predicate_eq = 32;
     LLVMContextRef context = LLVMGetModuleContext(module);
     std::vector<GuardedDevirtualization> applied;
 
-    for (const IndirectCallTargets &site : sites) {
+    for (IndirectCallTargets &site : sites) {
         // Only a site the analysis certified: coordinate resolved, nothing
         // escaped into it, and exactly one function placed there.
         if (!site.precise || site.field_targets.size() != 1 || !site.call)
@@ -7845,8 +7864,28 @@ std::vector<GuardedDevirtualization> devirtualize_precise_indirect_calls(
         }
         LLVMDisposeBuilder(builder);
 
-        applied.push_back({site.caller, site.call_instruction_ordinal,
-                           site.field_targets.front()});
+        GuardedDevirtualization record;
+        record.guard = same;
+        record.direct_call = specialized;
+        record.indirect_call = call;
+        record.function = function;
+        record.caller = site.caller;
+        record.target = site.field_targets.front();
+        record.source_call_instruction_ordinal =
+            site.call_instruction_ordinal;
+        site.devirtualized = true;
+        applied.push_back(record);
+    }
+
+    // Read off the finished module, so these name real positions in the
+    // IR that is about to be written.
+    for (GuardedDevirtualization &record : applied) {
+        record.transformed_guard_instruction_ordinal =
+            instruction_ordinal(record.function, record.guard);
+        record.transformed_direct_call_instruction_ordinal =
+            instruction_ordinal(record.function, record.direct_call);
+        record.transformed_indirect_call_instruction_ordinal =
+            instruction_ordinal(record.function, record.indirect_call);
     }
     return applied;
 }
@@ -7858,18 +7897,24 @@ void emit_guarded_devirtualizations(
         const GuardedDevirtualization &record = applied[index];
         const std::string identity =
             "llvm-guarded-devirtualization:" + record.caller + ":" +
-            std::to_string(record.call_instruction_ordinal);
+            std::to_string(record.source_call_instruction_ordinal);
         out << "    {\n"
-            << "      \"call_instruction_ordinal\": "
-            << record.call_instruction_ordinal << ",\n"
             << "      \"caller\": \"" << escape(record.caller) << "\",\n"
             << "      \"fail_closed_on_ambiguity\": true,\n"
             << "      \"guard\": \"callee-equals-target\",\n"
             << "      \"identity\": \"" << escape(identity) << "\",\n"
             << "      \"indirect_edge_preserved\": true,\n"
             << "      \"relation_kind\": \"guarded-devirtualization\",\n"
+            << "      \"source_call_instruction_ordinal\": "
+            << record.source_call_instruction_ordinal << ",\n"
             << "      \"target\": \"" << escape(record.target) << "\",\n"
-            << "      \"transform\": \"guarded-direct-call-specialization\"\n"
+            << "      \"transform\": \"guarded-direct-call-specialization\",\n"
+            << "      \"transformed_direct_call_instruction_ordinal\": "
+            << record.transformed_direct_call_instruction_ordinal << ",\n"
+            << "      \"transformed_guard_instruction_ordinal\": "
+            << record.transformed_guard_instruction_ordinal << ",\n"
+            << "      \"transformed_indirect_call_instruction_ordinal\": "
+            << record.transformed_indirect_call_instruction_ordinal << "\n"
             << "    }" << (index + 1 == applied.size() ? "\n" : ",\n");
     }
     out << "  ],\n";
@@ -7887,6 +7932,8 @@ void emit_indirect_call_targets(
             << "      \"call_instruction_ordinal\": "
             << site.call_instruction_ordinal << ",\n"
             << "      \"caller\": \"" << escape(site.caller) << "\",\n"
+            << "      \"devirtualized\": "
+            << (site.devirtualized ? "true" : "false") << ",\n"
             << "      \"escaped_targets\": "
             << json_string_array(site.escaped_targets) << ",\n"
             << "      \"fail_closed_on_ambiguity\": true,\n"
@@ -7896,6 +7943,7 @@ void emit_indirect_call_targets(
             << "      \"field_targets\": "
             << json_string_array(site.field_targets) << ",\n"
             << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"ordinal_module\": \"as-analysed\",\n"
             << "      \"precise\": " << (site.precise ? "true" : "false")
             << ",\n"
             << "      \"relation_kind\": \"indirect-call-targets\",\n"
@@ -8772,7 +8820,7 @@ guard_arena_offset(context, builder, relation.null_compare,
   // direct calls rather than a sidecar note about them. The target sets are
   // computed against the module as analysed and describe that module; the
   // rewrite only adds the guarded arm, so every site keeps its identity.
-  const std::vector<IndirectCallTargets> indirect_call_targets =
+  std::vector<IndirectCallTargets> indirect_call_targets =
       discover_indirect_call_targets(module);
   const std::vector<GuardedDevirtualization> guarded_devirtualizations =
       devirtualize_precise_indirect_calls(module, indirect_call_targets);

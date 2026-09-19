@@ -308,6 +308,28 @@ define void @dispatch(ptr %o) {
         self.assertEqual(site['field_targets'], [])
         self.assertEqual(site['escaped_targets'], [])
 
+    def test_a_site_says_which_module_its_ordinal_indexes(self):
+        # The pass rewrites certified sites before writing the module out, so
+        # an ordinal that did not name its coordinate system would silently
+        # point into the wrong module. This driver does not rewrite, so
+        # nothing is marked devirtualized.
+        site = self.only(OPS + '''
+define void @handler() { ret void }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @handler, ptr %s
+  ret void
+}
+define void @dispatch(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  call void %f()
+  ret void
+}
+''')
+        self.assertEqual(site['ordinal_module'], 'as-analysed')
+        self.assertFalse(site['devirtualized'])
+
     def test_every_site_is_addressable_and_carries_its_rule(self):
         sites = self.sites(OPS + '''
 define void @h() { ret void }
@@ -368,6 +390,23 @@ int main(int argc, char **argv) {
   char *err = nullptr;
   if (LLVMVerifyModule(m, 2, &err)) { std::cerr << (err ? err : "invalid") << "\\n"; return 4; }
   std::cerr << "devirtualized=" << applied.size() << "\\n";
+  // Report what actually sits at each recorded transformed ordinal, walking
+  // the written module fresh. A stale coordinate shows up as wrong text.
+  for (auto &r : applied) {
+    unsigned want[3] = {r.transformed_guard_instruction_ordinal,
+                        r.transformed_direct_call_instruction_ordinal,
+                        r.transformed_indirect_call_instruction_ordinal};
+    for (unsigned k = 0; k < 3; ++k) {
+      unsigned n = 0; std::string text = "<none>";
+      for (LLVMBasicBlockRef bb = LLVMGetFirstBasicBlock(r.function); bb;
+           bb = LLVMGetNextBasicBlock(bb))
+        for (LLVMValueRef i = LLVMGetFirstInstruction(bb); i;
+             i = LLVMGetNextInstruction(i))
+          if (++n == want[k]) { char *t = LLVMPrintValueToString(i); text = t; }
+      std::cerr << "AT " << r.caller << " " << r.source_call_instruction_ordinal
+                << " " << k << " " << text << "\\n";
+    }
+  }
   LLVMPrintModuleToFile(m, argv[2], &err);
   return 0;
 }
@@ -393,6 +432,12 @@ int main(int argc, char **argv) {
             capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         count = int(done.stderr.split('devirtualized=')[1].split()[0])
+        self.located = {}
+        for line in done.stderr.splitlines():
+            if not line.startswith('AT '):
+                continue
+            _, caller, ordinal, slot, text = line.split(' ', 4)
+            self.located[(caller, int(ordinal), int(slot))] = text.strip()
         return count, output.read_text()
 
     SINGLETON = OPS + '''
@@ -612,6 +657,59 @@ define i64 @dispatch(ptr %o, ptr %p) {
 ''')
         self.assertEqual(count, 1)
         self.assertIn('call i64 @only(ptr noundef nonnull %p)', text)
+
+
+    def test_recorded_ordinals_locate_the_rewritten_instructions(self):
+        # The sidecar ships beside the *transformed* module, so a coordinate
+        # taken before the rewrite points at the wrong instruction. These are
+        # re-derived by walking the written module.
+        count, _ = self.rewrite(self.SINGLETON)
+        self.assertEqual(count, 1)
+        guard = self.located[('dispatch', 3, 0)]
+        direct = self.located[('dispatch', 3, 1)]
+        indirect = self.located[('dispatch', 3, 2)]
+        self.assertIn('icmp eq ptr', guard)
+        self.assertIn('call i64 @only', direct)
+        self.assertIn('call i64 %f', indirect)
+
+    def test_two_rewrites_in_one_function_both_locate_correctly(self):
+        # Two certified sites in one function, where the second rewrite
+        # splits a block the first one created. Both records must still name
+        # real positions. (Measured: appending the new blocks past the
+        # recorded ones means the first site's instructions do not actually
+        # move, so this does not distinguish per-site from post-pass
+        # coordinates -- it pins that multiple rewrites compose.)
+        count, _ = self.rewrite(OPS + '''
+define i64 @only(i64 %x) { ret i64 %x }
+define void @install(ptr %o) {
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  store ptr @only, ptr %s
+  ret void
+}
+define i64 @two(ptr %o, i64 %v, i1 %c) {
+entry:
+  %s = getelementptr inbounds %struct.ops, ptr %o, i32 0, i32 0
+  %f = load ptr, ptr %s
+  %r1 = call i64 %f(i64 %v)
+  %r2 = call i64 %f(i64 %r1)
+  br i1 %c, label %left, label %right
+left:
+  br label %exit
+right:
+  br label %exit
+exit:
+  %m = phi i64 [ %r2, %left ], [ 0, %right ]
+  ret i64 %m
+}
+''')
+        self.assertEqual(count, 2)
+        for source_ordinal in (3, 4):
+            self.assertIn('icmp eq ptr',
+                          self.located[('two', source_ordinal, 0)])
+            self.assertIn('call i64 @only',
+                          self.located[('two', source_ordinal, 1)])
+            self.assertIn('call i64 %f',
+                          self.located[('two', source_ordinal, 2)])
 
 
 if __name__ == '__main__':
