@@ -86,6 +86,26 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
             self.assertEqual(req.arena_pointer_load_casts(prog), [],
                              f"slot {slot} must not be treated as a pointer word")
 
+    def test_pointer_spilled_in_caller_stack_survives_pseudo_call(self):
+        # vfs_tmpfile passes `struct path *` as caller_fp-16 to may_open.  Its
+        # +8 slot contains an arena dentry pointer.  The frame pointer itself
+        # is already verifier-valid and must not be cast; the loaded dentry
+        # must be cast before dereferencing d_inode.
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(1, 1, 0)
+            + insn(req.BPF_STX_DW, regs_byte(1, req.BPF_REG_FP), -8, 0)
+            + insn(req.BPF_MOV64_REG,
+                   regs_byte(req.BPF_REG_FP, 2), 0, 0)
+            + insn(0x07, regs_byte(0, 2), 0, -16)
+            + insn(req.BPF_CALL,
+                   regs_byte(req.BPF_PSEUDO_CALL, 0), 0, 1)
+            + insn(0x95, 0, 0, 0)
+            + ldx_dword(1, 2, 8)
+            + ldx_dword(1, 1, 48)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(9, 1)])
+
 
 class ArenaPointerLoweringTest(unittest.TestCase):
     def test_binder_and_cast_are_inserted(self):

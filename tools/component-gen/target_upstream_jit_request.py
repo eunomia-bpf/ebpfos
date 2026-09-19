@@ -332,7 +332,10 @@ def arena_pointer_load_casts(
     PLAIN, MPV, ARENA, WORD = 0, 1, 2, 3
     addressable = (MPV, ARENA, WORD)
     STATE_LEN = 11
-    EMPTY = (tuple([PLAIN] * STATE_LEN), ())
+    # Stack facts carry a frame depth.  A pseudo-callee can legally receive a
+    # pointer into its caller's frame, and Linux preserves the spilled pointer
+    # type reached through that argument.
+    EMPTY = (tuple([PLAIN] * STATE_LEN), (), ())
     RANKS = {PLAIN: 0, WORD: 1, MPV: 2, ARENA: 3}
 
     def successors(index: int) -> list[int]:
@@ -400,16 +403,19 @@ def arena_pointer_load_casts(
         cls = code & 0x07
         registers = list(state[0])
         slots = dict(state[1])
+        frames = dict(state[2])
         if code == BPF_LDDW:
             registers[destination] = (
                 WORD if index in scalar_arena_roots else
                 MPV if source == BPF_PSEUDO_MAP_VALUE and immediate in (1, 2)
                 else PLAIN)
+            frames.pop(destination, None)
         elif code == 0x00:
             pass
         elif code in (BPF_LDX_B, BPF_LDX_H, BPF_LDX_W, BPF_LDX_DW):
-            base = (slots.get(off, PLAIN) if source == BPF_REG_FP
-                    else registers[source])
+            frame = ((0, 0) if source == BPF_REG_FP else frames.get(source))
+            base = (slots.get((frame[0], frame[1] + off), PLAIN)
+                    if frame is not None else registers[source])
             # A 64-bit or 32-bit load of a stored pointer word yields the
             # value the addr_space_cast rebuilds into a user-arena address:
             # the pinned x86 JIT (bpf_jit_comp.c insn_is_cast_user) emits
@@ -419,9 +425,12 @@ def arena_pointer_load_casts(
             registers[destination] = (
                 WORD if code in (BPF_LDX_DW, BPF_LDX_W)
                 and base in addressable else PLAIN)
+            frames.pop(destination, None)
         elif code in (BPF_STX_B, BPF_STX_H, BPF_STX_W, BPF_STX_DW):
-            if destination == BPF_REG_FP:
-                slots[off] = registers[source]
+            frame = ((0, 0) if destination == BPF_REG_FP
+                     else frames.get(destination))
+            if frame is not None:
+                slots[(frame[0], frame[1] + off)] = registers[source]
         elif code in (BPF_ST_MEM_W, BPF_ST_MEM_DW, 0x6a, 0x72):
             pass
         elif code == BPF_CALL:
@@ -430,6 +439,7 @@ def arena_pointer_load_casts(
             # only an estimated in-program pseudo-call keeps a class.
             for register in range(1, 6):
                 registers[register] = PLAIN
+                frames.pop(register, None)
             target = call_target(index)
             registers[0] = (callee_returns.get(index, PLAIN)
                             if target is not None else PLAIN)
@@ -441,8 +451,15 @@ def arena_pointer_load_casts(
             if code == BPF_MOV64_REG:
                 registers[destination] = (
                     PLAIN if source == BPF_REG_FP else registers[source])
+                if source == BPF_REG_FP:
+                    frames[destination] = (0, 0)
+                elif source in frames:
+                    frames[destination] = frames[source]
+                else:
+                    frames.pop(destination, None)
             elif code == BPF_MOV64_IMM:
                 registers[destination] = PLAIN
+                frames.pop(destination, None)
             elif (code & 0xf0) in (0x00, 0x10, 0x40, 0x50, 0xa0):
                 # ADD/SUB/OR/AND/XOR preserve the address meaning of their
                 # inputs, so propagate the strongest operand class (implicit).
@@ -453,9 +470,18 @@ def arena_pointer_load_casts(
                     elif candidate == WORD and best == PLAIN:
                         best = WORD
                 registers[destination] = best
+                if destination in frames:
+                    if not (code & 0x08) and (code & 0xf0) in (0x00, 0x10):
+                        depth, displacement = frames[destination]
+                        delta = immediate if (code & 0xf0) == 0x00 else -immediate
+                        frames[destination] = (depth, displacement + delta)
+                    else:
+                        frames.pop(destination, None)
             else:
                 registers[destination] = PLAIN
-        return (tuple(registers), tuple(sorted(slots.items())))
+                frames.pop(destination, None)
+        return (tuple(registers), tuple(sorted(slots.items())),
+                tuple(sorted(frames.items())))
 
     def merge(left, right):
         # Keep the strongest class any reaching path can produce. An extra cast
@@ -465,7 +491,7 @@ def arena_pointer_load_casts(
         registers = tuple(
             a if ranks[a] >= ranks[b] else b
             for a, b in zip(left[0], right[0]))
-        slots: dict[int, int] = {}
+        slots = {}
         right_slots = dict(right[1])
         for offset, value in dict(left[1]).items():
             other = right_slots.get(offset, PLAIN)
@@ -473,7 +499,15 @@ def arena_pointer_load_casts(
         for offset, value in right_slots.items():
             if offset not in slots:
                 slots[offset] = value
-        return (registers, tuple(sorted(slots.items())))
+        left_frames = dict(left[2])
+        right_frames = dict(right[2])
+        frames = {register: pointer for register, pointer in left_frames.items()
+                  if right_frames.get(register, pointer) == pointer}
+        for register, pointer in right_frames.items():
+            if register not in left_frames:
+                frames[register] = pointer
+        return (registers, tuple(sorted(slots.items())),
+                tuple(sorted(frames.items())))
 
     def run(entries: list[int]) -> tuple[list[Any], list[tuple[int, int]]]:
         # Forward propagation from every body entry. Callee bodies are seeded
@@ -496,8 +530,12 @@ def arena_pointer_load_casts(
                 continue
             register = memory_base(index)
             if register is not None and register != BPF_REG_FP:
-                base = (dict(state[1]).get(instructions[index][2], PLAIN)
-                        if register == BPF_REG_FP else state[0][register])
+                frame = ((0, 0) if register == BPF_REG_FP
+                         else dict(state[2]).get(register))
+                # A symbolic frame pointer is already a verifier-valid memory
+                # base.  Its addressed slot class describes the loaded value,
+                # not the base itself, and is consumed by transfer().
+                base = PLAIN if frame is not None else state[0][register]
                 if base == WORD and (index, register) not in seen:
                     seen.add((index, register))
                     found.append((index, register))
