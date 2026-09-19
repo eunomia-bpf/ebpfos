@@ -21,7 +21,7 @@
 #error "pinned Linux x86 JIT source identity is required"
 #endif
 
-#define REQUEST_VERSION 5U
+#define REQUEST_VERSION 6U
 #define ARTIFACT_VERSION 2U
 #define MAX_ARENAS 8U
 #define MAX_KFUNC_RELOCATIONS 512U
@@ -49,6 +49,11 @@ struct upstream_jit_request {
 	uint32_t terminal_kop_btf_id;
 	uint64_t terminal_kop_payload;
 	uint32_t terminal_kop_instruction_indices[MAX_TERMINAL_KOP_PAIRS];
+	uint32_t bounded_memory_kop_count;
+	uint32_t bounded_memory_kop_btf_id;
+	uint64_t bounded_memory_kop_payload;
+	uint32_t bounded_memory_kop_instruction_index;
+	uint32_t bounded_memory_kop_reserved;
 };
 
 struct upstream_jit_artifact {
@@ -88,7 +93,7 @@ _Static_assert(sizeof(struct upstream_jit_artifact) == 376,
 _Static_assert(sizeof(struct upstream_jit_function) == 24,
 	       "upstream JIT function ABI drift");
 
-_Static_assert(sizeof(struct upstream_jit_request) == 2304,
+_Static_assert(sizeof(struct upstream_jit_request) == 2328,
 	       "upstream JIT request ABI drift");
 _Static_assert(offsetof(struct upstream_jit_request,
 		       terminal_kop_pair_count) == 2160,
@@ -102,12 +107,23 @@ _Static_assert(offsetof(struct upstream_jit_request,
 _Static_assert(offsetof(struct upstream_jit_request,
 		       terminal_kop_instruction_indices) == 2176,
 	       "terminal KOperation indices ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       bounded_memory_kop_count) == 2304,
+	       "bounded-memory KOperation count ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       bounded_memory_kop_payload) == 2312,
+	       "bounded-memory KOperation payload ABI drift");
 
 static uint64_t kop_sidecar_payload(const struct bpf_insn *instruction)
 {
-	return (uint64_t)(instruction->dst_reg & 0xf) |
+	uint64_t payload = (uint64_t)(instruction->dst_reg & 0xf) |
 	       ((uint64_t)(uint16_t)instruction->off << 4) |
 	       ((uint64_t)(uint32_t)instruction->imm << 20);
+	uint64_t original_low = (payload >> 4) & 0xf;
+
+	if ((payload & 0xf) == BPF_REG_10 && original_low > BPF_REG_10)
+		return ((payload >> 8) << 4) | original_low;
+	return payload;
 }
 
 static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
@@ -337,6 +353,18 @@ int main(int argc, char **argv)
 	    (request->terminal_kop_pair_count &&
 	     (!request->terminal_kop_btf_id ||
 	      request->terminal_kop_payload != request->terminal_kop_btf_id)) ||
+	    request->bounded_memory_kop_count > 1 ||
+	    (!request->bounded_memory_kop_count &&
+	     (request->bounded_memory_kop_btf_id ||
+	      request->bounded_memory_kop_payload ||
+	      request->bounded_memory_kop_instruction_index)) ||
+	    (request->bounded_memory_kop_count &&
+	     (!request->bounded_memory_kop_btf_id ||
+	      !request->bounded_memory_kop_payload ||
+	      !request->bounded_memory_kop_instruction_index)) ||
+	    (request->bounded_memory_kop_count &&
+	     request->bounded_memory_kop_payload > INT32_MAX) ||
+	    request->bounded_memory_kop_reserved ||
 	    request->program_offset +
 		(uint64_t)request->instruction_count * sizeof(*instructions) !=
 		(uint64_t)status.st_size)
@@ -414,6 +442,25 @@ int main(int argc, char **argv)
 		     (BPF_LD | BPF_DW | BPF_IMM)))
 			return fail("terminal-kop-sequence", NULL);
 	}
+	if (request->bounded_memory_kop_count) {
+		uint32_t call_index =
+			request->bounded_memory_kop_instruction_index;
+		struct bpf_insn *sidecar, *call;
+
+		if (!call_index || call_index >= request->instruction_count)
+			return fail("bounded-memory-kop-index", NULL);
+		sidecar = &instructions[call_index - 1];
+		call = &instructions[call_index];
+		if (sidecar->code != (BPF_ALU64 | BPF_MOV | BPF_K) ||
+		    sidecar->src_reg != BPF_PSEUDO_KOP_SIDECAR ||
+		    kop_sidecar_payload(sidecar) !=
+			request->bounded_memory_kop_payload ||
+		    call->code != (BPF_JMP | BPF_CALL) || call->dst_reg ||
+		    call->src_reg != BPF_PSEUDO_KOP_CALL || call->off ||
+		    (uint32_t)call->imm !=
+			request->bounded_memory_kop_btf_id)
+			return fail("bounded-memory-kop-sequence", NULL);
+	}
 	for (index = 0; index < request->instruction_count; index++) {
 		struct bpf_insn *instruction = &instructions[index];
 		int is_sidecar =
@@ -435,6 +482,11 @@ int main(int argc, char **argv)
 			if (index == call_index + 1)
 				listed_backedge = 1;
 		}
+		if ((is_sidecar && index + 1 ==
+		     request->bounded_memory_kop_instruction_index) ||
+		    (is_call && index ==
+		     request->bounded_memory_kop_instruction_index))
+			listed = 1;
 		if ((is_sidecar || is_call) && !listed)
 			return fail("terminal-kop-unlisted", NULL);
 		if (!listed_backedge &&

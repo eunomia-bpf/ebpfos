@@ -83,7 +83,6 @@ MAX_ARENAS = 8
 MAX_KFUNC_RELOCATIONS = 512
 MAX_TERMINAL_KOP_PAIRS = 32
 MEMSET_COMPONENT = "__ebpfos_component_llvm_memset_p0_i64"
-BOUNDED_MEMSET_PAYLOAD_MARKER = 5
 MAX_QUIESCENT_RETRY_CHUNKS = 32
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
 MAX_KOPERATION_INDUCTION_LOOPS = 8192
@@ -8582,8 +8581,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 default=0)
         return frame, below
 
+    projected_memset_out_places = (
+        set(direct_sites[memset_component["id"]])
+        if memset_component is not None else set())
     preserved_places = set(
-        inter_scc_places - bounded_length_places - bounded_memset_places)
+        inter_scc_places - bounded_length_places - bounded_memset_places -
+        projected_memset_out_places)
     edge_count = len(preserved_places)
 
     for _ in range(2 * edge_count + 2):
@@ -8677,8 +8680,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             # KOperation sequence and can never enter these verifier-only
             # bytes.
             projected = bytearray()
-            for _ in range(value["bytes"] // 8):
-                projected.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
+            for _ in range(value["bytes"] // 8 - 1):
+                projected.extend(struct.pack(
+                    "<BBhi", BPF_MOV64_REG, 0, 0, 0))
+            projected.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
             program.extend(projected)
         else:
             program.extend(code[value["arena_offset"]:
@@ -8805,8 +8810,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     bounded_memset_call_instruction = None
     if bounded_memset_kfunc_btf_id:
         bounded_memset_stub = len(program)
-        bounded_memset_payload = (
-            runtime_bytes << 4) | BOUNDED_MEMSET_PAYLOAD_MARKER
+        bounded_memset_payload = runtime_bytes
         program.extend(terminal_koperation_sidecar(bounded_memset_payload))
         signed_memset_btf_id = (
             bounded_memset_kfunc_btf_id
@@ -9115,20 +9119,25 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             # `arena-owned-pointer-return`, so the value it hands back is an
             # object the successor owns, and the successor holds those as
             # RUNTIME_LAYOUT_ARENA_USER_BASE + offset -- a stored word. A
-            # loaded word is a scalar for address arithmetic and the existing
-            # arena-cast lowering supplies the ADDR_SPACE_CAST wherever it is
-            # dereferenced. Only sites named by the relation reach this stub.
+            # loaded word is authenticated as an arena-owned pointer by this
+            # relation. Rebuild that verifier type at the shared return
+            # boundary so it survives stack copies and helper components;
+            # the as(1)-to-as(0) cast is a runtime no-op for the stored full
+            # address. Only sites named by the relation reach this stub.
             pointer_result_word_entry = len(program)
-            word_placeholder = bytearray(32)
+            word_placeholder = bytearray(40)
             word_placeholder[0] = BPF_LDDW
             word_placeholder[1] = BPF_PSEUDO_MAP_VALUE << 4
             struct.pack_into("<i", word_placeholder, 4, 1)
             word_placeholder[16] = BPF_LDX_DW
-            word_placeholder[24] = BPF_EXIT
+            struct.pack_into(
+                "<BBhi", word_placeholder, 24, BPF_MOV64_REG,
+                BPF_REG_0 | BPF_REG_0 << 4, BPF_ADDR_SPACE_CAST, 1)
+            word_placeholder[32] = BPF_EXIT
             program.extend(word_placeholder)
             verifier_terminations += 1
             pointer_result_word_identity = source_component.stable_id(
-                "upstream-verifier-arena-owned-pointer-result-component-v1",
+                "upstream-verifier-arena-owned-pointer-result-component-v2",
                 "successor-runtime-layout", 1, 0, bytes(word_placeholder),
                 *sorted(arena_owned_return_identities))
 
@@ -12103,7 +12112,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             "call_instruction": bounded_memset_call_instruction,
             "kfunc_btf_id": bounded_memset_kfunc_btf_id,
             "payload": bounded_memset_payload,
-            "payload_marker": BOUNDED_MEMSET_PAYLOAD_MARKER,
             "arena_bound_exclusive": runtime_bytes,
             "payload_semantics":
                 "successor-runtime-arena-bound-shift4-plus-operation-marker",
