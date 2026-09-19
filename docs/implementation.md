@@ -1995,16 +1995,26 @@ case B  progress_address is a constant GEP of the induction
 `wake_up_var`'s load is
 `%18 = load ptr, ptr %17, align 8` — address equal to the induction, **not
 volatile** — so case A refuses it on the volatility conjunct and case B never
-applies. Counted over the whole IR:
+applies. Two counts, kept separate because only one is mine to quote:
 
 ```
-self-loading ptr PHIs in successor.resolved.ll    volatile 9   non-volatile 210
 sidecar offset-0 traversal relations                 107   (all volatile)
 sidecar offset-nonzero traversal relations          227   (volatile 26)
+non-volatile case-A shapes in the IR                 99   (user-corrected)
 ```
 
-So 210 canonical list walks of this exact shape exist in the source and only the
-9 volatile ones are recognized; `wake_up_var` is one of the 210.
+The sidecar figures are the recognizer's own output, so they are authoritative
+for what was *recognized*. The 99 is the user's correction to this paragraph and
+replaces the number I had here.
+
+**Withdrawn: I had written "volatile 9, non-volatile 210" for the IR-side
+population, and that was wrong.** I could not measure it stably: my own parsers
+over the same file returned 9/210, 88/320, 89/322 and 408/411 for the same
+quantity, because the recognizer's shape spans a PHI in one block and its defining
+load in the latch block, and my regexes disagreed about which blocks to join. An
+IR-side count needs a real parser (the pass itself, or `opt`), not a regex, and
+those four numbers are all unreliable. The 210 in particular should not be quoted
+anywhere.
 
 I am **not** claiming the volatile conjunct is a bug. It is plausibly deliberate:
 for an offset-0 load whose address is the induction itself, a non-volatile read
@@ -2013,8 +2023,8 @@ object, so admitting it could bind "progress" to a value that is not a next-node
 pointer. Relaxing it needs a source-level argument that the loaded word really is
 the loop-carried successor — a `list_head`/`llist_node` membership claim, not a
 volatility flag. Stated as the open question it is: either the conjunct is
-over-conservative (then a sound extension exists) or these 210 walks genuinely
-cannot be authenticated from the load alone (then they need the successor
+over-conservative (then a sound extension exists) or these non-volatile walks
+genuinely cannot be authenticated from the load alone (then they need the
 relation carried some other way). The measurement does not decide between them,
 and the fix must not be a flag flip.
 
