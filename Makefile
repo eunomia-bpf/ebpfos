@@ -316,6 +316,7 @@ selfhost-successor-closure-check:
 	@python3 tests/llvm-guarded-pointer-integer/test_arena_cast_dedupe.py
 	@python3 tests/llvm-guarded-pointer-integer/test_arena_owned_pointer_returns.py
 	@python3 tests/llvm-guarded-pointer-integer/test_arena_owned_return_binding.py
+	@python3 tests/llvm-guarded-pointer-integer/test_canonical_loop_body_bases.py
 	@python3 tests/llvm-guarded-pointer-integer/test_projected_constant_observability.py
 	@python3 tests/allocator-forwarding/test_forwarding.py
 	@python3 tests/target-source-closure/test_kmalloc_sizes.py
