@@ -2171,14 +2171,54 @@ plausible bound for this loop *without* the unsound container retag, and without
 any Linux change since the primitive and its x86 support are already in the
 pinned tree.
 
-I have not implemented or measured this; it is recorded as the next candidate
-because it is generic, upstream, and targets the exact failure. What must be
-checked before it can be trusted: that the rewritten counter slot does not
-disturb the component's own frame layout (fixups.c uses `-stack_depth - 8/-16`
-and reserves `stack_depth_extra`), that the loop body's `R7`/`R8`/`R9` state is
-convergent enough for the other `states_equal` uses on this path, and that the
-substitution is driven by the LLVM relation naming the loop (so it is a
-relation-authenticated projection like the others, not a blanket rewrite).
+The encoding contract, however, is not obvious and I got it wrong twice before it
+verified — see the probe result below, which records both failures so they are
+not repeated. What still must be checked before it is trusted in the packer: that
+the rewritten counter slot does not disturb the component's own frame layout
+(`fixups.c` uses `-stack_depth - 8/-16` and reserves `stack_depth_extra`), that
+the loop body's `R7`/`R8`/`R9` state is convergent enough for the other
+`states_equal` uses on this path, and that the substitution is driven by the LLVM
+relation naming the loop (so it is a relation-authenticated projection like the
+others, not a blanket rewrite).
+
+**Probe result: `may_goto` bounds this loop verifier-side, measured in real
+KVM.** I built the loop shape directly and ran it on the pinned line
+(`results/maygoto-bound-probe-kvm-20260919/`, probe source preserved at
+`probe_maygoto.c`, kernel `kernel-x86_64-arena-storage` bzImage, real 4-vCPU
+KVM). The program walks an arena-resident chain
+(`r2 = *(u64 *)(r6 +0)`; `r6 = addr_space_cast(r2, 0, 1)`; backedge) — the same
+shape as `%18 = load ptr, ptr %17`:
+
+```
+case A (ordinary backedge)   infinite loop detected at insn 6        REJECTED
+case B (may_goto guard)      processed 41 insns, jited_bytes=174     VERIFIED
+```
+
+Case B uses the canonical idiom rather than a backward `may_goto`: a *forward*
+`may_goto` break-out guard followed by the ordinary backedge
+(`bpf_experimental.h:211-221` `can_loop`; `fixups.c:1975-1990` lowers it to
+`AX = *(fp+slot); if AX == 0 goto target; AX -= 1; *(fp+slot) = AX`). Two
+intermediate failures are worth keeping because they are the natural mistakes:
+a backward `may_goto` as the backedge itself still dies with
+`infinite loop detected at insn 12`, and a break target that lands in the middle
+of an LDDW is refused with `jump into the middle of ldimm64 insn`.
+
+The measured fact is the **verification** half: the same unprovable walk that the
+verifier rejects outright is accepted with a real 174-byte JIT image once the
+guard is present. I did **not** establish the execution half: case B's
+`BPF_PROG_TEST_RUN` returned `errno=9` (EBADF) on this probe kernel even though
+`BPF_OBJ_GET_INFO_BY_FD` read `jited_prog_len=174` from the same fd, so the
+failure is in the probe's test-run path (or that kernel's SYSCALL test-run
+support) and not in the mechanism. Until termination is observed at run time on
+the gate kernel, the runtime-counter guarantee is read from source
+(`BPF_MAX_TIMED_LOOPS` seeded in each subprog prologue, `fixups.c:2538-2570`),
+not measured.
+
+Consequence for the packer work: `may_goto` is a viable bound for the frontier
+loop and needs no sidecar relation and no Linux change. It still has to be
+emitted as a relation-authenticated projection (the LLVM relation names the
+loop), and the two intermediate failures above are the encoding contract to
+respect.
 
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
