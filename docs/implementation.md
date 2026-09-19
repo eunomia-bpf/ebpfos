@@ -1979,6 +1979,45 @@ not a packer flag. Note also that `wake_up_var`'s own relation is *absent* from
 the current sidecar (334 traversal relations over 246 functions, none
 `wake_up_var`), so even a sound revival would not by itself bound this loop.
 
+**Measured: the sidecar does not authenticate this loop's shape at all, and the
+reason is a deliberated conjunct in the recognizer.** The traversal relation
+`wake_up_var` needs is absent, and the recognizer
+(`ebpfos_pointer_provenance_pass.cpp:2341-2460`) has exactly two admissions for a
+loop-carried `ptr` PHI, both keyed on the shape of the progress load:
+
+```
+case A  progress_address == induction (offset 0)
+        -> requires LLVMGetVolatile(progress)          (:2381-2384)
+case B  progress_address is a constant GEP of the induction
+        -> requires progress_load_offset_bytes != 0    (:2385-2404)
+```
+
+`wake_up_var`'s load is
+`%18 = load ptr, ptr %17, align 8` — address equal to the induction, **not
+volatile** — so case A refuses it on the volatility conjunct and case B never
+applies. Counted over the whole IR:
+
+```
+self-loading ptr PHIs in successor.resolved.ll    volatile 9   non-volatile 210
+sidecar offset-0 traversal relations                 107   (all volatile)
+sidecar offset-nonzero traversal relations          227   (volatile 26)
+```
+
+So 210 canonical list walks of this exact shape exist in the source and only the
+9 volatile ones are recognized; `wake_up_var` is one of the 210.
+
+I am **not** claiming the volatile conjunct is a bug. It is plausibly deliberate:
+for an offset-0 load whose address is the induction itself, a non-volatile read
+is indistinguishable from the loop body's ordinary first-field read of the
+object, so admitting it could bind "progress" to a value that is not a next-node
+pointer. Relaxing it needs a source-level argument that the loaded word really is
+the loop-carried successor — a `list_head`/`llist_node` membership claim, not a
+volatility flag. Stated as the open question it is: either the conjunct is
+over-conservative (then a sound extension exists) or these 210 walks genuinely
+cannot be authenticated from the load alone (then they need the successor
+relation carried some other way). The measurement does not decide between them,
+and the fix must not be a flag flip.
+
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
 no write between). Checked against the shipped bytes rather than the argument:
