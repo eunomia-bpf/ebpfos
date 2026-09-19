@@ -1,9 +1,10 @@
 # Pointer and lifetime obligations of the `wake_up_var` loop
 
 Real-KVM probes that answer one question for the generic loop-invariant work:
-**does the frontier loop have an unmet pointer/lifetime obligation, or is its
-only missing fact termination?** — and then check that accepting such a loop
-would not license anything unsafe.
+**does the frontier loop have an unmet pointer/lifetime obligation?** — and
+then check that invariant-mode containment does not license the covered unsafe
+second iterations. This is a partial-correctness check, not a termination
+proof.
 
 This is a verifier-mechanism diagnostic. It is not compiler output and not
 evidence of BusyBox continuity.
@@ -17,13 +18,15 @@ tests/may-goto-loop-bound/run.sh <kernel-out> <new-result-dir> \
 
 The runner is shared with the sibling `may-goto-loop-bound` probes (same
 initramfs recipe, same assertion on `probe_exit=0`). The kernel needs
-`CONFIG_BPF_SYSCALL`, `CONFIG_BPF_JIT` and `CONFIG_NET`; the eBPFOS KOperations
-are not needed, so `.build/kernel-x86_64-arena-storage` works.
+`CONFIG_BPF_SYSCALL` and `CONFIG_BPF_JIT`; `CONFIG_NET` is needed only for the
+execution half. The eBPFOS KOperations are not needed, so
+`.build/kernel-x86_64-arena-storage` works.
 
 Every case declares its expected verdict and the binary exits non-zero if any
 case disagrees, so this doubles as a regression test for a patched verifier:
 after a loop-invariant change the invariant-mode positives must execute their
-real backedges, while the negatives remain rejected for memory-safety reasons.
+real backedges, while the negatives remain rejected for their asserted
+memory-safety reasons. A rejection for the wrong reason is a test failure.
 
 ## Cases
 
@@ -46,8 +49,9 @@ alignment or lifetime check from the verifier
 (`kernel/kernel/bpf/verifier.c:7165`, `:5861`, `:15710`), and containment comes
 from the 4 GiB + guard VA reservation (`kernel/kernel/bpf/arena.c:46`) plus the
 per-access exception fixup (`arch/x86/net/bpf_jit_comp.c:2275`, `:1513`). So a
-walk whose every dereference is an arena access has **no** per-node liveness or
-distinctness obligation to discharge — only termination.
+walk whose every dereference remains an arena access is memory-contained for
+the accesses covered here. This probe does not prove termination, fairness,
+node distinctness, or subobject lifetime.
 
 ## Invariant mode
 
@@ -62,9 +66,10 @@ reported as skipped and the verification half still applies.
 
 `results/pointer-lifetime-kvm-20260919-v5` — unpatched
 `kernel-x86_64-arena-storage`, `POINTER_LIFETIME_PROBE_PASS`, including the
-executed walks. `results/pointer-lifetime-patched-kvm-20260919-v3` — the
+executed walks. `results/pointer-lifetime-patched-kvm-20260919-v4` — the
 compiler kernel at `23aed229f`, `POINTER_LIFETIME_PROBE_PASS` with three
-execution halves skipped for `CONFIG_NET`:
+execution halves skipped for `CONFIG_NET`, and exact rejection-reason
+assertions enabled:
 
 ```
 WALK_ORDINARY / WALK_CALL_ORD   rejected, cur state == old state

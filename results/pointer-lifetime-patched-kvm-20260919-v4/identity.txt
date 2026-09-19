@@ -1,0 +1,5 @@
+ba06367b0ff7e1c37a4e73b106705f9470229d6c5fcc6daa033c15d5691653ba  tests/pointer-lifetime-invariant/probe_pointer_lifetime.c
+f12f1c55d7f651a7a31d5e838d9706d2f14f4e39113500ae4bb63ab838feb865  /tmp/tmp.mZIruV19po/root/bin/probe
+3bd8caaf278e7d9e1c0c20cca7a43a122e4e85b2716f3931e8e19bf3af9feb48  /tmp/tmp.mZIruV19po/initramfs.cpio
+5da06a400cc4016276ab5efcd05192e6fb51d33ec97397a00880cf7ce352b174  .build/kernel-x86_64-selfhost-compiler-kvm/arch/x86/boot/bzImage
+9b7e1d5a4abf9308cfd9f93b5d56475ac165380550256977bd7ab47fac75a05c  .build/kernel-x86_64-selfhost-compiler-kvm/.config

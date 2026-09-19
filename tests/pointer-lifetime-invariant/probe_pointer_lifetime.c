@@ -115,6 +115,17 @@ static int load_case(const char *name, struct bpf_insn *code, int n,
 	return program;
 }
 
+static void require_reject_reason(const char *name, const char *reason)
+{
+	if (strstr(log_buffer, reason))
+		return;
+	printf("POINTER_LIFETIME_FAIL: %s missing rejection reason %s\n",
+	       name, reason);
+	printf("--- %s verifier log ---\n%s\n--- end log ---\n", name,
+	       log_buffer);
+	failures++;
+}
+
 /* ---- case WILD: an arbitrary arena offset is dereferenced ---------------- *
  * This is the "the next pointer is garbage / the node was freed" case for an
  * arena-resident walk. The verifier imposes no bound; the JIT's exception fixup
@@ -407,6 +418,7 @@ int main(void)
 	arena[1] = 0;
 	n = build_walk(code, arena_fd, array_fd, 0, 0);
 	load_case("WALK_ORDINARY", code, n, BPF_F_SLEEPABLE, 0);
+	require_reject_reason("WALK_ORDINARY", "infinite loop detected");
 
 	/* 3. The exact implementation mode accepts the unchanged real backedge. */
 	n = build_walk(code, arena_fd, array_fd, 0, 0);
@@ -437,6 +449,7 @@ int main(void)
 	arena[1] = 0;
 	n = build_walk(code, arena_fd, array_fd, 0, 4);
 	load_case("WALK_CALL_ORD", code, n, BPF_F_SLEEPABLE, 0);
+	require_reject_reason("WALK_CALL_ORD", "infinite loop detected");
 	n = build_walk(code, arena_fd, array_fd, 0, 4);
 	fd = invariant_mode ? load_case("WALK_CALL_INV", code, n, impl_flags, 1) : -1;
 	if (fd >= 0) {
@@ -461,21 +474,32 @@ int main(void)
 	/* 4-6. accepting such a loop must not license these */
 	n = build_walk(code, arena_fd, array_fd, 0, 1);
 	load_case("STACK_GROW_INV", code, n, impl_flags, 0);
+	require_reject_reason("STACK_GROW_INV", "invalid write to stack");
 	n = build_walk(code, arena_fd, array_fd, 0, 2);
 	load_case("MAPVAL_GROW_INV", code, n, impl_flags, 0);
+	require_reject_reason("MAPVAL_GROW_INV", "invalid access to map value");
 	n = build_walk(code, arena_fd, array_fd, 0, 3);
 	load_case("MAPVAL_UNTRUST_INV", code, n, impl_flags, 0);
+	require_reject_reason("MAPVAL_UNTRUST_INV", "unbounded min value");
 	n = build_precision_second_iteration(code);
 	load_case("PRECISION_SECOND", code, n, impl_flags, 0);
+	if (invariant_mode)
+		require_reject_reason("PRECISION_SECOND", "invalid write to stack");
+	else
+		require_reject_reason("PRECISION_SECOND", "infinite loop detected");
 
 	/* 7-8. reference lifetime across the backedge, in both modes: state
 	 * containment must not admit a leaked or already-released reference. */
 	n = build_ref_leak(code, ringbuf_fd);
 	load_case("REF_LEAK", code, n, BPF_F_SLEEPABLE, 0);
+	require_reject_reason("REF_LEAK", "Unreleased reference");
 	load_case("REF_LEAK_INV", code, n, impl_flags, 0);
+	require_reject_reason("REF_LEAK_INV", "Unreleased reference");
 	n = build_uaf_second_iteration(code, ringbuf_fd);
 	load_case("UAF_SECOND_ITER", code, n, BPF_F_SLEEPABLE, 0);
+	require_reject_reason("UAF_SECOND_ITER", "invalid mem access 'scalar'");
 	load_case("UAF_SECOND_ITER_INV", code, n, impl_flags, 0);
+	require_reject_reason("UAF_SECOND_ITER_INV", "invalid mem access 'scalar'");
 
 	if (failures) {
 		printf("POINTER_LIFETIME_PROBE_FAIL failures=%d\n", failures);
