@@ -1774,6 +1774,65 @@ Worth recording because the distinction decides what may be relaxed later: if
 someone trusts the comment and removes or weakens `insns[0]` as "redundant with
 the store", the operation loses its only bound.
 
+**The bounded-memset KOperation is now reached, and it is rejected because the
+caller's `R1` is a scalar, not an arena pointer.** After the BTF-id mismatch was
+closed (`e947950` plus the `llvm_pointer_provenance_vmlinux_sha256` input), the
+gate got past registration and into the verifier; the frontier moved from
+"processed 0 insns" to a real type rejection at 471 insns
+(`results/upstream-jit-bounded-memory-auth4-kvm-20260919/stdout.log`):
+
+```
+24280: (bf) r1 = r0          ; frame4: R1=scalar(id=35,umin=1)
+24283: (bf) r6 = r0          ; frame4: R6=scalar(id=35,umin=1)
+24284: (85) call pc+117454   ; -> the memset KOperation
+ callee frame5: R1=scalar(id=35,umin=1) R2=0
+                R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+141739: (25) if r3 > 0x2000000 goto pc+8   ; R3 bounded to 0x2000000 -- insns[0] works
+141740: (15) if r3 == 0x0 goto pc+5
+141741: (bf) r4 = r1                       ; r4 = scalar
+141742: (bf) r5 = r3
+141743: (07) r5 += -1
+141744: (0f) r4 += r5                     ; R4=scalar()
+141745: (73) *(u8 *)(r4 +0) = r2
+R4 invalid mem access 'scalar'
+```
+
+So `insns[0]` does its job (the log shows `R3` bounded to `0x2000000`), and the
+rejection is *not* about the extent. It is the base: the proof expansion stores
+through `R4 = R1 + (R3 - 1)`, and `R1` is a plain scalar word. The caller loaded
+it as a raw address word and never converted it:
+
+```
+24262: (18) r1 = 0xffffc9000063fa34   ; map_value(ks=4,vs=33554432)
+24264: (61) r1 = *(u32 *)(r1 +0)      ; scalar -- a u32 field, not a pointer
+...
+24280: (bf) r1 = r0                   ; ./R1 stays scalar into the KOperation
+```
+
+That is the same defect class as the byte-store path above, but one level worse:
+the *operation's own proof program* needs `R1` to be `PTR_TO_ARENA`, because
+`insns[6]` stores through it. The verifier's arena store path
+(`verifier.c:7165`) accepts `PTR_TO_ARENA` unconditionally, but a scalar base
+falls to the `else` at `:7168` and is rejected outright — unlike the earlier
+`map_value` case, where the store was at least a typed pointer.
+
+`addr_space_cast` (`verifier.c:15916-15923`, `off=BPF_ADDR_SPACE_CAST, imm=1`)
+is the only instruction that produces `PTR_TO_ARENA`, and it takes a scalar in
+an `ALU64 MOV`, so the fix shape is available at exactly this point: the call
+site must cast `R1` before the `BPF_CALL` (or the KOperation's proof program must
+be given a cast it can prove, which it cannot do itself because the cast has to
+apply to the *live* register the call passes). The packer emits no such cast for
+this site: `bounded_memset_places` (line ~8113) selects calls purely by provider
+identity (`provider["id"] == memset_component["id"]`), with no check that the
+destination argument is arena-typed.
+
+Consequence for the fix: it is the same `arena_pointer_load_casts` /
+`addr_space_cast` mechanism already applied 4933 times elsewhere, now needed on
+the argument of a memset call site — and it must be driven by the sidecar's
+object identity for that argument, not by a per-site rule. An id-only selection
+cannot tell whether the passed word is an arena address or an unrelated u32
+field, which is exactly what `24264` loaded.
+
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
 no write between). Checked against the shipped bytes rather than the argument:
