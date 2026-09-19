@@ -64,12 +64,21 @@ int component_caller(struct frame *frame)
 	call.context.input_size = sizeof(input);
 	call.context.output_capacity = 8;
 	__builtin_memcpy(call.context.input, frame->input, sizeof(input));
-	error = bpf_ebpfos_executor_root_call(&call, sizeof(call));
-	if (error)
-		return error;
-	if (call.provider_status != 0x2a || call.context.status ||
-	    call.context.output_size != 8)
-		return -71;
+	/* A source call chain is dispatched as sequential admitted edges. This
+	 * keeps kernel/BPF stack depth constant; it is not recursive bpf_prog_run.
+	 */
+	for (u32 edge = 0; edge < 100; edge++) {
+		error = bpf_ebpfos_executor_root_call(&call, sizeof(call));
+		if (error)
+			return error;
+		if (call.provider_status != 0x2a || call.context.status ||
+		    call.context.output_size != 8)
+			return -71;
+		if (edge != 99) {
+			__builtin_memcpy(call.context.input, call.context.output, 8);
+			call.context.output_size = 0;
+		}
+	}
 	frame->status = 0;
 	frame->output_size = 8;
 	__builtin_memcpy(frame->output, call.context.output, 8);
