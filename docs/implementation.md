@@ -2938,6 +2938,16 @@ BTF-declared `struct bpf_spin_lock` field, which is not the arena-resident
 containment cannot cover a call the verifier never saw. Evidence:
 `results/pointer-lifetime-callback-kvm-20260919`.
 
+**And no native-restoration obligation has a consumer anywhere.** All 20
+`publication_requires_*` keys the packer emits were searched across the tracked
+tree outside the producer: `cmd/`, `scripts/`, `components/` and `kernel-module/`
+return nothing for any of them. The apparent hits are
+`tools/component-gen/percpu_read_lowering.py`, which copies a key forward while
+producing another record, and `tests/target-upstream-jit-request/*`, which assert
+the field is present in the request. Neither performs or checks a restoration.
+Combined with the 2,414 projected call sites that record no obligation at all,
+the restoration story currently has no implementation at either end.
+
 
 ## Current TODO (outcome-level)
 
