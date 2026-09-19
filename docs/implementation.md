@@ -1663,6 +1663,37 @@ Two consequences worth acting on rather than restating:
   selector are both derived from the same runtime argument. A proved extent for
   that argument bounds both at once.
 
+**The primitive is already self-bounding; the cost is the length argument
+(measured).** Read the emitted `memset` primitive itself
+(`successor.resolved.ll:792998-793056`):
+
+```
+wide.condition:  %wide.remaining = sub i64 %length, %wide.index
+                 %wide.ready     = icmp uge i64 %wide.remaining, 32
+                 br i1 %wide.ready, label %wide.body, label %word.condition
+word.condition:  %word.ready     = icmp uge i64 %word.remaining, 8
+byte.condition:  %done           = icmp uge i64 %byte.index, %length
+```
+
+So every one of the three loops is *already* guarded by a comparison against
+`%length`, and the loop terminates when the index reaches it. There is no missing
+guard in the primitive and nothing to add there. What the verifier cannot bound is
+`%length` itself.
+
+That reframes the increment. The cost is not that a loop lacks a guard; it is that
+the verifier must unroll a loop whose trip count is an unconstrained argument, and
+the trip count it actually sees is ~92k (`R3` seen at `92328..92351`). Checked
+whether that number is a constant in the source: a scan of every
+`i64 <length>, i1 <flag>` operand in the resolved IR finds **no** length in
+`90000..95000`, while constant memset lengths are all small (252 sites at 16, 76 at
+24, 70 at 32, 36 at 64, 13 at 4096, …). So the 92k bound is a runtime value
+reaching the primitive, and the fix is the relation that bounds *that* argument —
+exactly the `bounded_scalar_address_offsets` shape, applied to a
+`sub i64 <field>, <index>` trip count rather than to a `strlen` result.
+
+This is worth pinning because the obvious fix ("add a bounds guard to the copy
+loop") is already present and would have been wasted work.
+
 **The cast dedup (`c20ce7d`) verified as far as the artifacts prove.** The lane
 dropped 7094 -> 4346 casts by argument (same register, no branch target between,
 no write between). Checked against the shipped bytes rather than the argument:
