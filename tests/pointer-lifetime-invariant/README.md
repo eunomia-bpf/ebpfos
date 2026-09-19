@@ -62,6 +62,30 @@ negatives in ordinary mode instead, so the same binary gates both kernels.
 `BPF_PROG_TEST_RUN` needs `CONFIG_NET`; where that is off, the execution half is
 reported as skipped and the verification half still applies.
 
+## What the projection removed, and whether it can come back
+
+The frontier cycle's single call is the packer's projection of
+`curr->func(curr, mode, wake_flags, key)`: packed instruction 64852 loads
+`curr->func` into r5, 64858 is `call bpf_ktime_get_ns`, and the manifest records
+it as `generated-indirect-component-call-relocation` with `target_register: 5`.
+Two cases ask what the kernel says about the operations that were removed:
+
+* `INDIRECT_CALL` — a `callx` (opcode `0x8d`) through a register loaded out of
+  the arena, i.e. the canonical form of that dispatch. Rejected with
+  `unknown opcode 8d` at **processed 0 insns**, in ordinary and invariant mode
+  alike. So the real callback cannot be restored as verified BPF; it needs a
+  native/KOperation contract with an actual consumer, or a lowering to a
+  verified dispatch over admitted targets.
+* `SPIN_LOCK` — `bpf_spin_lock` on an ordinary array map value. The helper is
+  reachable from this program type, and it rejects with `map '' has to have BTF
+  in order to use bpf_spin_lock`: the only lock upstream will take is a
+  BTF-declared `struct bpf_spin_lock` field, which is not the arena-resident
+  `wq_head->lock` the source takes. (A BTF-typed map with such a field would be
+  accepted; that is a different lock, not this one.)
+
+Neither is a loop-invariant question: no amount of state containment covers a
+call the verifier never saw.
+
 ## Authority gates
 
 The invariant flag is admitted only on a sleepable `BPF_PROG_TYPE_SYSCALL`

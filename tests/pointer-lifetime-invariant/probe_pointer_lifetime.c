@@ -329,6 +329,43 @@ static int build_precision_second_iteration(struct bpf_insn *c)
 	return n;
 }
 
+/* ---- case INDIRECT_CALL: the faithful lowering of the erased callback -----
+ * The frontier loop's only call is `curr->func(curr, ...)`, which the packer
+ * replaces with a helper call. This asks what the kernel says about the
+ * canonical form itself: a callx through a register loaded out of the arena. */
+static int build_indirect_call(struct bpf_insn *c, int arena_fd)
+{
+	int n = 0;
+
+	n = emit_arena_base(c, n, arena_fd, 6);
+	c[n++] = I(BPF_LDX|BPF_DW|BPF_MEM, 5, 6, 0, 0);	/* r5 = arena word */
+	c[n++] = I(0x8d, 5, 0, 0, 0);			/* callx r5 */
+	c[n++] = I(BPF_ALU64|BPF_MOV|BPF_K, 0, 0, 0, 0);
+	c[n++] = I(BPF_JMP|BPF_EXIT, 0, 0, 0, 0);
+	return n;
+}
+
+/* ---- case SPIN_LOCK: the other operation the projection removes ---------- */
+static int build_spin_lock(struct bpf_insn *c, int array_fd)
+{
+	int n = 0, jz;
+
+	c[n++] = I(BPF_ST|BPF_W|BPF_MEM, 10, 0, -4, 0);
+	c[n++] = I(BPF_LD|BPF_DW|BPF_IMM, 1, BPF_PSEUDO_MAP_FD, 0, array_fd);
+	c[n++] = I(0,0,0,0,0);
+	c[n++] = I(BPF_ALU64|BPF_MOV|BPF_X, 2, 10, 0, 0);
+	c[n++] = I(BPF_ALU64|BPF_ADD|BPF_K, 2, 0, 0, -4);
+	c[n++] = I(BPF_JMP|BPF_CALL, 0, 0, 0, BPF_FUNC_map_lookup_elem);
+	jz = n;
+	c[n++] = I(BPF_JMP|BPF_JEQ|BPF_K, 0, 0, 0, 0);
+	c[n++] = I(BPF_ALU64|BPF_MOV|BPF_X, 1, 0, 0, 0);
+	c[n++] = I(BPF_JMP|BPF_CALL, 0, 0, 0, BPF_FUNC_spin_lock);
+	c[jz].off = n - (jz + 1);
+	c[n++] = I(BPF_ALU64|BPF_MOV|BPF_K, 0, 0, 0, 0);
+	c[n++] = I(BPF_JMP|BPF_EXIT, 0, 0, 0, 0);
+	return n;
+}
+
 static unsigned long *setup_arena(int *out_fd)
 {
 	union bpf_attr attr = {0};
@@ -503,6 +540,18 @@ int main(void)
 	require_reject_reason("UAF_SECOND_ITER", "invalid mem access 'scalar'");
 	load_case("UAF_SECOND_ITER_INV", code, n, impl_flags, 0);
 	require_reject_reason("UAF_SECOND_ITER_INV", "invalid mem access 'scalar'");
+
+	/* 8b. The two operations the packer removes from this loop are not
+	 * expressible in verified BPF from this program type, in either mode,
+	 * so nothing the loop invariant proves can cover them. */
+	n = build_indirect_call(code, arena_fd);
+	load_case("INDIRECT_CALL", code, n, BPF_F_SLEEPABLE, 0);
+	if (invariant_mode)
+		load_case("INDIRECT_CALL_INV", code, n, impl_flags, 0);
+	n = build_spin_lock(code, array_fd);
+	load_case("SPIN_LOCK", code, n, BPF_F_SLEEPABLE, 0);
+	if (invariant_mode)
+		load_case("SPIN_LOCK_INV", code, n, impl_flags, 0);
 
 	/* 9. The new mode must not widen anyone's authority: the flag is admitted
 	 * only on a sleepable syscall program with exactly those two flags. */
