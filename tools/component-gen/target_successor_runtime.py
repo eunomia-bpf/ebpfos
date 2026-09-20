@@ -3057,6 +3057,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     percpu_bpf_relocations = 0
     percpu_pointer_root_relocations = 0
     runtime_object_root_relocations = 0
+    runtime_object_root_sites: list[tuple[Mapping[str, Any], int]] = []
     section_offset_relocations = 0
     upstream_compiler_relocations = 0
     mutable_arena_root_relocations = 0
@@ -3105,9 +3106,46 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     value.get("pointer_value_authority") != "unproved" or
                     buffer[place] != BPF_LDDW or buffer[place + 1] & 0xf0 or
                     buffer[place + 8:place + 16] != bytes(8)):
-                fail("per-CPU pointer root deferred relocation is not LLVM certified")
+                fail("per-CPU pointer root relocation is not LLVM certified")
+            # The LLVM sidecar names the per-CPU object; the template cell it
+            # lives in is the operand the verifier and executor translate.  Emit
+            # the template address with the per-CPU source register so the
+            # executor's percpu_lddw yields each CPU's own instance cell.
+            source_symbol = runtime_symbol_by_name.get(
+                value["percpu_source_symbol"])
+            template_start = virtual_base + percpu_template["virtual_offset"]
+            if (source_symbol is None or
+                    source_symbol.get("implementation") != "canonical-bpf" or
+                    source_symbol.get("symbol_type") != whole_image.STT_OBJECT or
+                    source_symbol.get("section") !=
+                    value["percpu_source_section"] or
+                    source_symbol.get("bytes") != value["minimum_bytes"] or
+                    source_symbol.get("donor_resource") is not False or
+                    source_symbol["virtual_address"] < template_start or
+                    source_symbol["virtual_address"] - template_start >=
+                    percpu_template["bytes"]):
+                fail("per-CPU pointer root source is not canonical template state")
+            applied = source_symbol["virtual_address"]
+            buffer[place + 1] = ((
+                target_successor_verifier.PERCPU_LDDW_SRC_REG << 4) |
+                (buffer[place + 1] & 15))
+            write_unsigned(buffer, place + 4, applied, 4,
+                           "per-CPU pointer root LDDW low")
+            write_unsigned(buffer, place + 12, applied >> 32, 4,
+                           "per-CPU pointer root LDDW high")
+            percpu_bpf_relocations += 1
             percpu_pointer_root_relocations += 1
             mutable_arena_root_relocations += 1
+            relocation_certificates.append({
+                "id": value["id"], "isa": "bpf",
+                "place": virtual_base + place,
+                "target": applied, "applied_value": applied,
+                "type": value["relocation"],
+                "resolution": "successor-percpu-pointer-root-lddw-translation",
+                "percpu_translation": True,
+                "percpu_source_symbol": value["percpu_source_symbol"],
+                "native_fallback": 0,
+            })
             continue
         if value.get("runtime_segment") is not None:
             if (portal is not None or provider_record is not None or
@@ -3130,7 +3168,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "llvm-runtime-object-root:" + value["symbol"] or
                     buffer[place] != BPF_LDDW or buffer[place + 1] & 0xf0 or
                     buffer[place + 8:place + 16] != bytes(8)):
-                fail("runtime object root deferred relocation is not LLVM certified")
+                fail("runtime object root relocation is not LLVM certified")
+            # The storage segment this root names is generated later in this
+            # stage, so record the authenticated site and bind it once the
+            # owned extent exists.
+            runtime_object_root_sites.append((value, place))
             runtime_object_root_relocations += 1
             mutable_arena_root_relocations += 1
             continue
@@ -3227,11 +3269,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "target_symbol_ids": [item["id"] for item in section_targets],
             })
         relocation_certificates.append(certificate)
+    # The verifier-visible per-CPU LDDW set is the template-section
+    # relocations plus the LLVM-certified per-CPU pointer roots; both are
+    # emitted with PERCPU_LDDW_SRC_REG and the executor translates either.
     expected_percpu_bpf_relocations = sum(
-        value["type"] == 1 and value.get("percpu_source_symbol") is None and
-        bpf_symbol_record_by_id.get(value["provider_id"], {}).get(
-            "section_id") in percpu_template["section_ids"]
-        for value in bpf_relocations)
+        1 for value in bpf_relocations
+        if value.get("percpu_source_symbol") is not None or (
+            value["type"] == 1 and
+            bpf_symbol_record_by_id.get(value["provider_id"], {}).get(
+                "section_id") in percpu_template["section_ids"]))
     expected_percpu_pointer_root_relocations = sum(
         1 for value in bpf_relocations
         if value.get("percpu_source_symbol") is not None)
@@ -4103,6 +4149,37 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, segments, "successor-pcpu-memblock-bootstrap",
         b"\0" * pcpu_bootstrap_bytes, "rw",
         "successor-compiled-linux-percpu-allocator-state")
+    # The LLVM sidecar bound each runtime object root to one named owned
+    # segment.  Now that those extents exist, resolve every authenticated
+    # relocation site to the object's runtime-layout arena address, which is
+    # the form the executor's resource table admits (and the form Linux
+    # __pa() subtracts page_offset_base from).
+    segment_by_name = {value["name"]: value for value in segments}
+    if len(segment_by_name) != len(segments):
+        fail("successor runtime segment name is ambiguous")
+    for relocation, place in runtime_object_root_sites:
+        segment = segment_by_name.get(relocation["runtime_segment"])
+        if (segment is None or segment.get("permissions") != "rw" or
+                segment.get("donor_resource") is not False or
+                not isinstance(segment.get("bytes"), int) or
+                segment["bytes"] < relocation["minimum_bytes"]):
+            fail("runtime object root storage is not successor-owned state")
+        applied = (RUNTIME_LAYOUT_ARENA_USER_BASE +
+                   segment["virtual_offset"])
+        write_unsigned(buffer, place + 4, applied & 0xffffffff, 4,
+                       "runtime object root LDDW low")
+        write_unsigned(buffer, place + 12, applied >> 32, 4,
+                       "runtime object root LDDW high")
+        relocation_certificates.append({
+            "id": relocation["id"], "isa": "bpf",
+            "place": virtual_base + place,
+            "target": applied, "applied_value": applied,
+            "type": relocation["relocation"],
+            "resolution": "successor-runtime-object-root-arena-address",
+            "runtime_segment": relocation["runtime_segment"],
+            "runtime_segment_identity": segment.get("id"),
+            "native_fallback": 0,
+        })
 
     def info_member(name: str) -> int:
         return pcpu_info_offset + pcpu_alloc_info_layout["members"][name][
@@ -4970,9 +5047,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         not value["name"].startswith("successor-base-") for value in segments)
     primary_resource_count = (layout_resource_count + nonbase_segment_count +
                               2)  # page-table arena and resource table
-    # Each owned range has an authority-preserving direct-map view of the same
-    # physical backing.  It has identical rights and never creates W+X.
-    planned_resource_count = primary_resource_count * 2
+    # Each owned range has three authority-preserving views of the same
+    # physical backing: its own successor address, the Linux direct map, and
+    # the runtime-layout arena user base the LLVM sidecar encodes writable
+    # roots in.  All three have identical rights and never create W+X.
+    planned_resource_count = primary_resource_count * 3
     resource_table_bytes = planned_resource_count * 40
     page_table_pages = 1
     for _ in range(16):
@@ -5099,6 +5178,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             value["owner"],
             HANDOFF_DIRECT_MAP_BASE + physical_base + value["virtual_offset"],
             value["virtual_address"])
+    for value in primary_authority_resources:
+        add_resource(
+            "arena:" + value["name"], value["virtual_offset"],
+            value["bytes"], value["permissions"], value["kind"],
+            value["owner"],
+            RUNTIME_LAYOUT_ARENA_USER_BASE + value["virtual_offset"],
+            value["virtual_address"])
     resource_count = len(authority_resources)
     if resource_count != planned_resource_count:
         fail("successor resource table cardinality is unstable")
@@ -5129,7 +5215,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if (probe_state_symbol is None or
             probe_state_symbol.get("implementation") != "canonical-bpf"):
         fail("successor component probe state symbol is absent")
-    probe_store_address = (probe_state_symbol["virtual_address"] +
+    # The canonical entry loads the per-CPU current_task word and dereferences
+    # the task through it, so the probe's state access is an arena operand:
+    # LLVM stored the task as RUNTIME_LAYOUT_ARENA_USER_BASE + image offset.
+    probe_store_address = (RUNTIME_LAYOUT_ARENA_USER_BASE +
+                           probe_state_symbol["virtual_offset"] +
                            component_probe["store_offset"])
     probe_store_resources = [
         (index, value) for index, value in enumerate(authority_resources)
@@ -5142,6 +5232,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("successor component probe store authority is not unique")
     probe_store_resource_index, probe_store_resource = \
         probe_store_resources[0]
+    # The arena view's own host address must be the task cell the compiled
+    # state places the store in, so the executor resolves the operand to the
+    # same bytes the generator sized.
+    expected_cell = (probe_state_symbol["virtual_address"] +
+                     component_probe["store_offset"])
+    if (probe_store_resource["host_address"] +
+            (probe_store_address - probe_store_resource["virtual_address"]) !=
+            expected_cell):
+        fail("successor component probe store is not the task arena cell")
     component_probe.update({
         "store_address": probe_store_address,
         "store_resource_index": probe_store_resource_index,
@@ -6436,15 +6535,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             }
             if count is not None:
                 artifacts[name]["records"] = count
-        expected_relocations = (len(bpf_relocations) -
-                                percpu_pointer_root_relocations -
-                                runtime_object_root_relocations +
+        expected_relocations = (len(bpf_relocations) +
                                 len(koperation_relocations) +
                                 len(assembly_relocations) +
                                 len(executor_relocations) +
                                 len(runtime_constant_certificates))
         if len(relocation_certificates) != expected_relocations:
-            fail("successor applied relocation cardinality differs")
+            fail("successor applied relocation cardinality differs: "
+                 f"certificates={len(relocation_certificates)} "
+                 f"expected={expected_relocations} "
+                 f"bpf={len(bpf_relocations)} "
+                 f"percpu_lddw={percpu_bpf_relocations} "
+                 f"percpu_pointer_root={percpu_pointer_root_relocations} "
+                 f"runtime_object_root={runtime_object_root_relocations}")
         manifest = {
             "artifact_kind": "ebpfos-target-successor-runtime-image",
             "format_version": FORMAT_VERSION,
@@ -6499,6 +6602,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "relocation_certificates": len(relocation_certificates),
                 "applied_relocations": (len(relocation_certificates) -
                                         upstream_compiler_relocations),
+                "percpu_bpf_relocations": percpu_bpf_relocations,
+                # Every LDDW the verifier and executor must read through the
+                # per-CPU source register: the template-address form plus the
+                # authenticated per-CPU pointer roots.  percpu_bpf_relocations
+                # already includes the pointer roots, so it is the total.
+                "percpu_translated_lddw_relocations": percpu_bpf_relocations,
+                "percpu_pointer_root_relocations":
+                    percpu_pointer_root_relocations,
                 "portals": len(portal_table),
                 "resources": resource_count,
                 "runtime_symbols": len(runtime_symbols),
@@ -6510,9 +6621,6 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "percpu_counter_roots": len(counter_roots),
                 "cpu_topology_masks": len(cpu_topology_state["masks"]),
                 "cpu_topology_counts": len(cpu_topology_state["counts"]),
-                "percpu_bpf_relocations": percpu_bpf_relocations,
-                "percpu_pointer_root_relocations":
-                    percpu_pointer_root_relocations,
                 "runtime_object_root_relocations":
                     runtime_object_root_relocations,
                 "section_offset_relocations": section_offset_relocations,

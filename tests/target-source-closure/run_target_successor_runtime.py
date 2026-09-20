@@ -311,6 +311,21 @@ def main() -> int:
                 for index, name in enumerate(expected_idle_names))):
         raise ValueError("successor generated component KOperation probe differs")
     store_resource_index = component_probe["store_resource_index"]
+    # The canonical entry reads the per-CPU current_task word and dereferences
+    # the task through it, so the probe's state access is an arena operand:
+    # the task word holds RUNTIME_LAYOUT_ARENA_USER_BASE + its image offset.
+    expected_store_address = (
+        target_successor_runtime.RUNTIME_LAYOUT_ARENA_USER_BASE +
+        boot_state["task"]["address"] - base +
+        component_probe["store_offset"])
+    store_arena_resources = [
+        value for value in resources
+        if value["kind"] == 3 and value["rights"] == 3 and
+        value["virtual_address"] <= expected_store_address and
+        component_probe["store_bytes"] <=
+        value["bytes"] - (expected_store_address - value["virtual_address"]) and
+        value["virtual_address"] >=
+        target_successor_runtime.RUNTIME_LAYOUT_ARENA_USER_BASE]
     if (store_resource_index >= len(resources) or
             resources[store_resource_index]["id"] !=
             component_probe.get("store_resource_identity") or
@@ -323,11 +338,10 @@ def main() -> int:
             resources[store_resource_index]["bytes"] -
             (component_probe["store_address"] -
              resources[store_resource_index]["virtual_address"]) or
-            component_probe["store_address"] !=
-            boot_state["task"]["address"] +
-            component_probe["store_offset"] or
-            component_probe["store_resource_identity"] !=
-            boot_state["task"]["resource_identity"]):
+            component_probe["store_address"] != expected_store_address or
+            len(store_arena_resources) != 1 or
+            store_arena_resources[0]["id"] !=
+            component_probe["store_resource_identity"]):
         raise ValueError("successor component state-store authority differs")
     idt_offset = authoritative_entries["idt"] - base
     if len(vector_roots) != 256 or idt_offset < 0 or \
@@ -929,9 +943,12 @@ def main() -> int:
             descriptor_lineage.get("lgdt_koperation_identity") ==
             descriptor_lineage.get("ltr_koperation_identity")):
         raise ValueError("successor compiled CPU descriptor lineage differs")
+    # Every LDDW the verifier/executor must read through the per-CPU source
+    # register, in both its template-address and per-CPU pointer-root forms.
     translated = [value for value in applied_relocations
                   if value.get("percpu_translation") is True]
-    if (len(translated) != manifest["counts"]["percpu_bpf_relocations"] or
+    if (len(translated) !=
+            manifest["counts"]["percpu_translated_lddw_relocations"] or
             not translated):
         raise ValueError("successor per-CPU relocation certificate count differs")
     for value in translated:
@@ -1294,7 +1311,7 @@ int main(int argc, char **argv)
           "component_probe_fuel=%d component_probe_portal=%d "
           "component_probe_portal_abi=%d "
           "component_probe_idle_portal=%d component_probe_idle_portal_abi=%d "
-          "component_probe_descriptor=%s component_probe_store=%x "
+          "component_probe_descriptor=%s component_probe_store=%016x "
           "component_probe_store_resource=%s component_probe_store_bytes=%d "
           "upstream_compiler_relocations_deferred=%d "
           "native_fallback=0" % (

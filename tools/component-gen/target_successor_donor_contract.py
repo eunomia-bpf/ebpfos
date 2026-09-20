@@ -15,6 +15,7 @@ import source_component
 import target_component_graph
 import target_source_closure
 import target_successor_executor
+import target_successor_runtime
 
 
 class ContractError(ValueError):
@@ -272,6 +273,9 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     runtime_symbols = target_component_graph.load_records(
         runtime / "runtime-symbols.ndjson",
         manifest["artifacts"]["runtime-symbols.ndjson"]["records"])
+    resources = target_component_graph.load_records(
+        runtime / "runtime-resources.ndjson",
+        manifest["artifacts"]["runtime-resources.ndjson"]["records"])
     runtime_symbol_by_name = {
         value["name"]: value for value in runtime_symbols if value.get("name")
     }
@@ -405,11 +409,37 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             boot_state.get("published") is not False or
             boot_state.get("donor_resource") is not False or
             boot_state.get("native_fallback") != 0 or
+            # The canonical entry loads the per-CPU current_task word and
+            # dereferences the task through it, so the probe's state access is
+            # an arena operand: LLVM stores the task as
+            # RUNTIME_LAYOUT_ARENA_USER_BASE + its image offset.
             component_probe["store_address"] !=
-            boot_state["task"]["address"] +
+            target_successor_runtime.RUNTIME_LAYOUT_ARENA_USER_BASE +
+            boot_state["task"]["address"] - entries["virtual_base"] +
             component_probe["store_offset"] or
-            component_probe["store_resource_identity"] !=
-            boot_state["task"]["resource_identity"]):
+            component_probe["store_resource_identity"] not in {
+                value["id"] for value in resources}):
+        fail("successor donor contract lacks compiled boot task/MM state")
+    store_resources = [
+        value for value in resources
+        if value["id"] == component_probe["store_resource_identity"]]
+    if (len(store_resources) != 1 or
+            store_resources[0]["kind"] != 3 or
+            store_resources[0]["rights"] != 3 or
+            store_resources[0]["donor_resource"] is not False or
+            store_resources[0]["virtual_address"] >
+            component_probe["store_address"] or
+            component_probe["store_bytes"] >
+            store_resources[0]["bytes"] -
+            (component_probe["store_address"] -
+             store_resources[0]["virtual_address"]) or
+            # The arena view maps the same physical range as the task's own
+            # successor resource, which is the state the compiled image owns.
+            store_resources[0]["host_address"] +
+            (component_probe["store_address"] -
+             store_resources[0]["virtual_address"]) !=
+            boot_state["task"]["address"] +
+            component_probe["store_offset"]):
         fail("successor donor contract lacks compiled boot task/MM state")
     runtime_image = runtime / "successor-runtime.bin"
     image_digest = source_component.sha256_file(runtime_image)
