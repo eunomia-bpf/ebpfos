@@ -19,6 +19,17 @@ STAGE=$(mktemp -d)
 trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
 test -c /dev/kvm
 test ! -e "$RESULT"
+# A request names kernel symbols by BTF id, and those ids belong to one
+# vmlinux.  A request carrying another kernel's ids cannot be loaded, let alone
+# placed, so resolve every name it carries against the kernel about to boot
+# rather than spending a four-vCPU run to be told.  Set
+# EBPFOS_IDENTITY_AUDIT=off for a run whose point IS the refusal.
+if [ "${EBPFOS_IDENTITY_AUDIT:-on}" = off ]; then
+	echo "identity audit off by request" >&2
+else
+	python3 "$ROOT/tests/jit-placement-execution/audit_request_identity.py" \
+		"$REQUEST_DIR/upstream-jit-request.bin" "$KERNEL_OUT/vmlinux"
+fi
 mkdir -p "$RESULT" "$STAGE/root/bin" "$STAGE/root/dev" "$STAGE/root/tmp" \
 	"$STAGE/root/opt/ebpfos"
 cp "$BUSYBOX" "$STAGE/root/bin/busybox"

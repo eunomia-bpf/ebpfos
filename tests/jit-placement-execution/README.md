@@ -172,3 +172,34 @@ This was found the expensive way, on the real 65ff canonical request: one boot
 to learn the sequence check had failed, then the request had to be decoded by
 hand to learn which of the two names was stale. Evidence and the full
 identity audit: `results/jit-publish-idfix2-65ff-kvm-20260920/diagnosis.txt`.
+
+### The request is checked against the kernel before QEMU starts
+
+A request names kernel symbols by BTF id, and a BTF id belongs to one vmlinux.
+`run-publish-kvm.sh` now resolves every name a request carries against
+`<kernel-out>/vmlinux` first, so a request built against a different kernel is
+refused in under a second:
+
+```
+EBPFOS_REQUEST_IDENTITY_WRONG bounded_memory_kop_btf_id=23565 is kind 13 '';
+    FUNC bpf_ebpfos_kprog_bounded_memset is 31969
+```
+
+`audit_request_identity.py <request.bin> <vmlinux>` is the check on its own.
+It covers the three kfunc FUNC ids, the struct id `bpf_rdonly_cast` requires,
+the placeholder imms the service binds itself, and — the one that cost a boot
+and a hand decode — the agreement between a KOperation's header field and the
+imm of its call instruction, which are read by the runtime and the verifier
+respectively and must name the same provider.
+
+Set `EBPFOS_IDENTITY_AUDIT=off` for a run whose point *is* the refusal.
+
+Run over every retained request, it finds one case worth stating: a request
+built against the c90c-era kernel carries `terminal_kop_btf_id=31972`, which in
+this vmlinux is a FUNC — `bpf_ebpfos_map_external_put_rcu`. The verifier's
+"btf_id is not a function" check would pass it. It would have loaded, and
+called the wrong kernel function. Resolving ids by name is what catches that;
+checking that an id is *some* function is not enough.
+
+The audit says nothing about whether a program is correct. A request can pass
+it and still be rejected on its merits, which is the interesting case.
