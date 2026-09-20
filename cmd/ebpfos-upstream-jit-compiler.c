@@ -372,6 +372,51 @@ static int publish_placement(int program_fd, int arena_fd,
 	return 0;
 }
 
+/* A relocation count says how much was rebound; it does not say what. The
+ * kinds are the interesting part, because each one is a different thing the
+ * placement has to know how to move, and a count of 4036 looks identical
+ * whether or not the image contains the one kind that would refuse.
+ */
+static void print_relocation_kinds(const struct bpf_jit_reloc *relocs,
+				   uint32_t count)
+{
+	static const char * const name[] = {
+		[BPF_JIT_RELOC_HELPER_CALL] = "helper_call",
+		[BPF_JIT_RELOC_KFUNC_CALL] = "kfunc_call",
+		[BPF_JIT_RELOC_INTERNAL_CALL] = "internal_call",
+		[BPF_JIT_RELOC_PSEUDO_IMM64] = "pseudo_imm64",
+		[BPF_JIT_RELOC_ARENA_BASE] = "arena_base",
+		[BPF_JIT_RELOC_KOP_CALL] = "kop_call",
+		[BPF_JIT_RELOC_ARENA_USER_BASE] = "arena_user_base",
+		[BPF_JIT_RELOC_PERCPU_OFFSET] = "percpu_offset",
+		[BPF_JIT_RELOC_PRIV_STACK] = "priv_stack",
+		[BPF_JIT_RELOC_UNDESCRIBED] = "undescribed",
+		[BPF_JIT_RELOC_THUNK_JUMP] = "thunk_jump",
+		[BPF_JIT_RELOC_KOP_CALL_PIC] = "kop_call_pic",
+	};
+	uint32_t tally[sizeof(name) / sizeof(name[0])] = { 0 };
+	uint32_t other = 0;
+	uint32_t i;
+
+	if (!relocs)
+		return;
+	for (i = 0; i < count; i++) {
+		uint16_t kind = relocs[i].kind;
+
+		if (kind < sizeof(tally) / sizeof(tally[0]) && name[kind])
+			tally[kind]++;
+		else
+			other++;
+	}
+	printf("EBPFOS_UPSTREAM_JIT_RELOCATION_KINDS total=%u", count);
+	for (i = 0; i < sizeof(tally) / sizeof(tally[0]); i++)
+		if (tally[i])
+			printf(" %s=%u", name[i], tally[i]);
+	if (other)
+		printf(" unnamed=%u", other);
+	printf("\n");
+}
+
 static int fail(const char *phase, const char *log)
 {
 	int error = errno;
@@ -828,6 +873,7 @@ int main(int argc, char **argv)
 					      image, artifact_bytes))
 				return fail("publish", NULL);
 	}
+	print_relocation_kinds(relocs, info.nr_jited_relocs);
 	printf("EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=%u xlated=%u jited=%u "
 	       "ksyms=%u relocs=%u exentries=%u terminal_kop_pairs=%u compiler_calls=1 "
 	       "donor_assisted=1 zero_donor=0 "

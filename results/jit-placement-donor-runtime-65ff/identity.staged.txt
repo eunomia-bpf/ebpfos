@@ -14,7 +14,9 @@ KERNEL (frozen, unchanged; do not rebuild)
 DONOR (the compiler service; the kernel donates the JIT bytes, nothing native
 crosses in from userspace)
   binary          .build/jit-placement-donor-65ff/ebpfos-upstream-jit-compiler
-                  sha256:905022d84b052773e64ad533f752008186cb4679e79459c3ee7f2b12f85a601a
+                  sha256:9b5491c764fa72f44861bbc2838032fa8649277710c160cc80dd627061a805c2
+                  (was 905022d8... before the relocation-kind report was
+                   added; the placement itself is unchanged)
   built by        scripts/build-upstream-jit-compiler.sh kernel <out>
                   from the frozen kernel's own uapi headers and the verifier /
                   x86 JIT source hashes it records at build time
@@ -140,3 +142,41 @@ SYNCHRONIZATION, checked rather than asserted
   .build/kernel-x86_64-jitplace-20f282c95. The two directories are
   interchangeable for a boot, so a result produced against either is comparable
   to every result here.
+
+WHICH RELOCATION KINDS ARE ACTUALLY EXERCISED
+  A relocation count says how much was rebound, not what. Each kind is a
+  different thing the placement has to know how to move, and 4036 looks the
+  same whether or not the image holds the one kind that would refuse. The
+  service now reports the tally, so a placement result says which:
+
+    staged check request  (results/jit-publish-relocation-kinds-20260920)
+      total=4036 helper_call=1 internal_call=1344 pseudo_imm64=1
+      arena_base=1345 thunk_jump=1345
+    KOperation request    (results/jit-publish-relocation-kinds-koperation-20260920)
+      total=4037 ... kop_call_pic=1
+
+  kop_call_pic=1 measured, which is what b3648e0 read off the kernel source.
+  The +1 is now a kind, not an inference.
+
+WHAT THE CANONICAL REQUEST WILL AND WILL NOT NEED
+  Read off the request's own instructions and the kernel's rules, so the
+  admitted run has nothing left that has never been placed:
+
+    addr_space_cast  the canonical program does (dst=0, src=1) 4491 times and
+                     (1, 0) zero times, so ARENA_USER_BASE is unreachable for
+                     it -- there is no cast_user to relocate
+    priv_stack       unreachable on this path at all: the service loads
+                     BPF_PROG_TYPE_SYSCALL, and bpf_enable_priv_stack() returns
+                     NO_PRIV_STACK for every type outside kprobe/tracepoint/
+                     perf_event/raw_tp and recursive tracing/LSM/struct_ops
+    undescribed      the canonical program contains no tail call, which is the
+                     only emission recorded that way
+    kop_call         every registered KOperation declares position_independent,
+                     so the non-PIC kind cannot arise; if one ever did, the
+                     placement refuses with -EOPNOTSUPP
+    kfunc_call       absent even though the request carries eleven
+                     bpf_rdonly_cast sites: the verifier inlines that kfunc, so
+                     no call survives to relocate
+
+  So the kinds the canonical placement will present are the five measured
+  above plus kop_call_pic, all of them exercised 1345 functions deep.
