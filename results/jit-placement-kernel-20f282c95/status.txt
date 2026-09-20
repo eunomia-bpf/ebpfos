@@ -1,0 +1,6 @@
+status=completed
+concurrent_placements=200 runners=3 failures=0 oops=0
+placement_probe=JIT_PLACE_PROBE_PASS
+canonical_scale=functions=1345 jited=591441 relocations=4036 exentries=5377 retval=1344
+koperation=functions=1 relocations=5 retval=1
+kvm_test_unaffected=CONFIG_EBPFOS_JIT_PLACE is not set in .build/kernel-x86_64-target-tiny

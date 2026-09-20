@@ -1,0 +1,13 @@
+# The boot kernel Integration should regenerate the successor image against.
+# Built from the kernel submodule at 20f282c95 with no modification to any code
+# path that build compiles; the config is byte-identical to the previous
+# jit-placement kernel (diff of sorted .config: 0 lines).
+kernel_commit ebpfos/v7.1.8 20f282c95c9d8ce4f4bb1b1e69e5e93cd6dd9e79
+output_directory .build/kernel-x86_64-jitplace-20f282c95
+vmlinux_sha256 c90c169488b1098cb8b360e45b5c789a930a4065fb986cd267ac45f6f03a8793
+bzimage_sha256 fba55e5a6ed8dc0c1476093eed66a41f6bcac706eca20bd10737d126a412a11a
+config_sha256 9fed01d33ddd3ecf6a9de16fd151158a30ecd13f62d1a5693fae327a58c5a67b
+required_config CONFIG_EBPFOS=y CONFIG_EBPFOS_KOPERATION=y CONFIG_EBPFOS_BUILD=y CONFIG_EBPFOS_JIT_PLACE=y CONFIG_NET=y CONFIG_DEBUG_INFO_BTF=y
+runner tests/jit-placement-execution/run-publish-kvm.sh <kernel-out> <compiler> <request-dir> <result-dir> [expected-retval]
+compiler scripts/build-upstream-jit-compiler.sh kernel <out>
+btf_ids_in_this_vmlinux bpf_rdonly_cast=32742 backing_dev_info=31044 bpf_ebpfos_kprog_bounded_memset=31970
