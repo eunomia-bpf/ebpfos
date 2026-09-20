@@ -39,6 +39,7 @@ BPF_LDDW = 0x18
 BPF_EXIT = 0x95
 BPF_ADD64_IMM = 0x07
 BPF_ADD64_REG = 0x0f
+BPF_SUB64_REG = 0x1f
 BPF_LDX_W = 0x61
 BPF_LDX_B = 0x71
 BPF_REG_0 = 0
@@ -3685,6 +3686,128 @@ def project_scalar_pointer_offsets(
     return projections
 
 
+def project_runtime_constants(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        body_offsets: Mapping[str, int], addresses: Sequence[Mapping[str, Any]],
+        runtime_symbols: Sequence[Mapping[str, Any]], runtime_image: bytes,
+        relations: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Project source-authenticated post-init scalar loads for verification."""
+    symbols_by_id = {value.get("id"): value for value in runtime_symbols}
+    owners_by_alias: dict[str, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias].append(owner)
+    grouped: dict[tuple[str, str], list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for relation in relations:
+        matches = owners_by_alias.get(relation["function"], [])
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM runtime-constant component identity is not unique")
+        grouped[(matches[0]["id"], relation["source_global"])].append(
+            relation)
+
+    candidates: dict[tuple[str, str], list[tuple[int, Mapping[str, Any]]]] = \
+        collections.defaultdict(list)
+    for address in addresses:
+        symbol = symbols_by_id.get(address.get("provider_id"))
+        if (not isinstance(symbol, Mapping) or
+                symbol.get("section") != ".data..ro_after_init" or
+                symbol.get("implementation") != "canonical-bpf" or
+                symbol.get("donor_resource") is not False):
+            continue
+        instruction = address["instruction"] + 2
+        place = instruction * 8
+        if place + 8 > len(program):
+            continue
+        opcode, registers, offset, immediate = struct.unpack_from(
+            "<BBhi", program, place)
+        address_register = program[address["instruction"] * 8 + 1] & 15
+        if (opcode not in (BPF_LDX_B, BPF_LDX_H, BPF_LDX_W, BPF_LDX_DW) or
+                registers >> 4 != address_register or offset != 0 or immediate):
+            continue
+        owner_matches = [owner for owner in owners
+                         if body_offsets[owner["id"]] // 8 <= instruction <
+                         (body_offsets[owner["id"]] + owner["bytes"]) // 8]
+        if len(owner_matches) != 1:
+            continue
+        candidates[(owner_matches[0]["id"], symbol["name"])].append(
+            (instruction, symbol))
+
+    projections = []
+    widths = {BPF_LDX_B: 1, BPF_LDX_H: 2, BPF_LDX_W: 4, BPF_LDX_DW: 8}
+    for key, source_relations in sorted(grouped.items()):
+        source_relations = sorted(
+            source_relations, key=lambda value: value["load_instruction_ordinal"])
+        source_candidates = sorted(candidates.get(key, []))
+        if not source_candidates:
+            continue
+        if len(source_candidates) != len(source_relations):
+            continue
+        for relation, (instruction, symbol) in zip(
+                source_relations, source_candidates):
+            place = instruction * 8
+            original = bytes(program[place:place + 8])
+            opcode, registers, _, _ = struct.unpack("<BBhi", original)
+            width = widths[opcode]
+            offset = symbol.get("virtual_offset")
+            if (symbol.get("bytes") != width or
+                    relation["scalar_bits"] != width * 8 or
+                    not isinstance(offset, int) or offset < 0 or
+                    offset + width > len(runtime_image)):
+                fail("authenticated runtime constant binding differs")
+            value = int.from_bytes(runtime_image[offset:offset + width],
+                                   "little")
+            projection_value = value
+            projection_kind = relation["projection_kind"]
+            if projection_kind == "zero-derived-offset":
+                projection_value = relation["projection_value"]
+                if place + 24 > len(program):
+                    continue
+                move = struct.unpack_from("<BBhi", program, place + 8)
+                subtract = struct.unpack_from("<BBhi", program, place + 16)
+                destination = registers & 15
+                minuend = move[1] & 15
+                if (move != (BPF_MOV64_IMM, minuend, 0, projection_value) or
+                        subtract != (BPF_SUB64_REG,
+                                     minuend | destination << 4, 0, 0)):
+                    continue
+            if not -(1 << 31) <= projection_value < (1 << 31):
+                continue
+            destination = registers & 15
+            move_opcode = BPF_MOV32_IMM if width < 8 else BPF_MOV64_IMM
+            specialized = struct.pack(
+                "<BBhi", move_opcode, destination, 0, projection_value)
+            program[place:place + 8] = specialized
+            projections.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-runtime-constant-v1",
+                    relation["identity"], symbol["id"], offset, value,
+                    original, specialized),
+                "source_relation": dict(relation),
+                "source_relation_identity": relation["identity"],
+                "component_identity": key[0],
+                "runtime_symbol_identity": symbol["id"],
+                "runtime_symbol_section": symbol["section"],
+                "runtime_offset": offset,
+                "runtime_value": value,
+                "scalar_bits": width * 8,
+                "instruction": instruction,
+                "projection_kind": projection_kind,
+                "projection_value": projection_value,
+                "original_canonical_bpf_sha256":
+                    source_component.sha256_bytes(original),
+                "verifier_projected_bpf_sha256":
+                    source_component.sha256_bytes(specialized),
+                "publication_requires_identity_bound_native_scalar_load_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+    return projections
+
+
 def bpf_tagged_pointer_lineage_before(
         body: bytes,
         pointer_definitions: Mapping[int, Sequence[str]],
@@ -5516,6 +5639,142 @@ def llvm_pointer_integer_relations(
         value["relation_kind"], value["identity"]))
     if len(relations) != len({value["identity"] for value in relations}):
         fail("LLVM pointer-integer relation is ambiguous")
+    return relations
+
+
+def llvm_runtime_constant_relations(
+        paths: Sequence[pathlib.Path]) -> list[dict[str, Any]]:
+    """Authenticate integer loads from the kernel's post-init constants.
+
+    The relation deliberately comes from resolved LLVM, not a BPF symbol or
+    address heuristic.  Runtime binding later requires the same global's
+    authenticated symbol, section, width, and frozen image bytes.
+    """
+    name = r"[A-Za-z$._][A-Za-z0-9$._-]*"
+    local = r"%[-A-Za-z$._0-9]+"
+    global_definition = re.compile(
+        rf'^@(?P<name>{name})\s*=.*\bglobal\s+i(?P<bits>8|16|32|64)\b.*'
+        r'section\s+"\.data\.\.ro_after_init"')
+    function_definition = re.compile(
+        rf'^define\s+[^@\n]*@(?P<name>{name})\(')
+    assignment = re.compile(rf'^\s*(?P<result>{local})\s*=\s*(?P<body>.+)$')
+    load = re.compile(
+        rf'^load\s+i(?P<bits>8|16|32|64),\s+ptr\s+@(?P<global>{name})'
+        r'(?:,|$)')
+    subtraction = re.compile(
+        rf'^sub(?:\s+\w+)*\s+i(?P<bits>8|16|32|64)\s+'
+        rf'(?P<constant>-?[0-9]+),\s+(?P<value>{local})(?:,|$)')
+    relations: list[dict[str, Any]] = []
+    for path in paths:
+        source_identity = source_component.sha256_file(path)
+        globals_by_name: dict[str, int] = {}
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for line in lines:
+            match = global_definition.match(line)
+            if match:
+                globals_by_name[match.group("name")] = int(match.group("bits"))
+        current = None
+        body: list[str] = []
+
+        def analyze(function: str, function_body: Sequence[str]) -> None:
+            definitions: dict[str, tuple[int, str]] = {}
+            uses: collections.Counter[str] = collections.Counter()
+            for ordinal, line in enumerate(function_body, 1):
+                match = assignment.match(line)
+                result = match.group("result") if match else None
+                for value in re.findall(local, line):
+                    if value != result:
+                        uses[value] += 1
+                if match:
+                    definitions[result] = (ordinal, match.group("body"))
+            operands = {
+                value: tuple(re.findall(local, expression))
+                for value, (_, expression) in definitions.items()}
+            pointer_integers = {
+                value for value, (_, expression) in definitions.items()
+                if expression.startswith("ptrtoint ptr ")}
+
+            def depends(value: str, targets: AbstractSet[str],
+                        seen: set[str] | None = None) -> bool:
+                if value in targets:
+                    return True
+                visited = set() if seen is None else seen
+                if value in visited:
+                    return False
+                visited.add(value)
+                return any(depends(operand, targets, visited)
+                           for operand in operands.get(value, ()))
+
+            for value, (ordinal, expression) in definitions.items():
+                match = load.match(expression)
+                if (match is None or
+                        globals_by_name.get(match.group("global")) !=
+                        int(match.group("bits"))):
+                    continue
+                projection_kind = "exact-frozen-value"
+                projection_value = None
+                derived_ordinal = None
+                for candidate, (candidate_ordinal, candidate_expression) in \
+                        definitions.items():
+                    sub = subtraction.match(candidate_expression)
+                    if (sub is not None and sub.group("value") == value and
+                            int(sub.group("bits")) == int(match.group("bits")) and
+                            uses[value] == 1):
+                        pointer_add = any(
+                            add_expression.startswith("add ") and
+                            any(depends(operand, {candidate})
+                                for operand in operands.get(add_value, ())) and
+                            any(depends(operand, pointer_integers)
+                                for operand in operands.get(add_value, ()))
+                            for add_value, (_, add_expression) in
+                            definitions.items())
+                        if not pointer_add:
+                            continue
+                        projection_kind = "zero-derived-offset"
+                        projection_value = int(sub.group("constant"))
+                        derived_ordinal = candidate_ordinal
+                        break
+                relation = {
+                    "function": function,
+                    "source_artifact_sha256": source_identity,
+                    "source_global": match.group("global"),
+                    "scalar_bits": int(match.group("bits")),
+                    "load_instruction_ordinal": ordinal,
+                    "load_result": value,
+                    "load_use_count": uses[value],
+                    "projection_kind": projection_kind,
+                    "projection_value": projection_value,
+                    "derived_instruction_ordinal": derived_ordinal,
+                    "relation_kind": "post-init-runtime-constant-load",
+                    "transform": "authentication-only-no-ir-rewrite",
+                    "fail_closed_on_ambiguity": True,
+                }
+                relation["identity"] = source_component.stable_id(
+                    "llvm-post-init-runtime-constant-v1", source_identity,
+                    function, ordinal, match.group("global"),
+                    relation["scalar_bits"], projection_kind,
+                    projection_value, derived_ordinal)
+                relations.append(relation)
+
+        for line in lines:
+            match = function_definition.match(line)
+            if match:
+                if current is not None:
+                    fail("LLVM runtime-constant definition is nested")
+                current = match.group("name")
+                body = []
+            elif current is not None and line.startswith("}"):
+                analyze(current, body)
+                current, body = None, []
+            elif current is not None:
+                body.append(line)
+        if current is not None:
+            fail("LLVM runtime-constant definition is unterminated")
+    relations.sort(key=lambda value: (
+        value["function"], value["load_instruction_ordinal"],
+        value["source_global"], value["identity"]))
+    if len(relations) != len({value["identity"] for value in relations}):
+        fail("LLVM runtime-constant relation is ambiguous")
     return relations
 
 
@@ -8257,6 +8516,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  nonnull_select_pointer_calls: Sequence[Mapping[str, Any]],
                  pointer_provenance: Mapping[str, Any], cpu: int,
                  percpu_delta: int, root: str,
+                 runtime_constant_relations: Sequence[Mapping[str, Any]] = (),
                  bounded_memset_kfunc_btf_id: int = 0) -> tuple[
                      bytes, dict[str, Any]]:
     functions, by_identity = canonical_functions(symbols)
@@ -10079,6 +10339,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                      f"symbol={relocation.get('symbol')} "
                      f"provider={relocation.get('provider_id')} "
                      f"provenance={relocation.get('provenance')}")
+    runtime_constant_projections = project_runtime_constants(
+        program, selected, body_offsets, addresses, runtime_symbols,
+        runtime_image, runtime_constant_relations)
     percpu_memory_reads = percpu_read_lowering.lower(
         program, calls, addresses, all_symbols, provider_semantics,
         cpu, percpu_delta, runtime_image_bytes)
@@ -12445,6 +12708,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             bounded_scalar_publication_groups,
         "verifier_scalar_pointer_offset_projections":
             scalar_pointer_offset_projections,
+        "verifier_runtime_constant_projections":
+            runtime_constant_projections,
         "verifier_pointer_load_relocations": pointer_loads,
         "verifier_pointer_traversal_projections":
             pointer_traversal_projections,
@@ -13164,7 +13429,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         nonnull_select_pointer_calls,
         pointer_provenance,
         args.cpu, percpu["percpu_delta"], args.root,
-        args.bounded_memset_kfunc_btf_id)
+        runtime_constant_relations=llvm_runtime_constant_relations(llvm_paths),
+        bounded_memset_kfunc_btf_id=args.bounded_memset_kfunc_btf_id)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
