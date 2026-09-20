@@ -145,6 +145,23 @@ static uint64_t kop_sidecar_payload(const struct bpf_insn *instruction)
 	return payload;
 }
 
+/* A KOperation is named twice in a request: by the header field the runtime
+ * reads and by the imm of the call instruction the verifier reads. They are
+ * resolved against one kernel, so a refresh that updates only one of them
+ * leaves a request whose sequence check cannot be told apart from a malformed
+ * one. The phase alone does not say that, so name the disagreement. */
+static void report_kop_call_id(const char *kind, uint32_t index,
+			       const struct bpf_insn *call, uint32_t btf_id)
+{
+	if (call->src_reg != BPF_PSEUDO_KOP_CALL ||
+	    (uint32_t)call->imm == btf_id)
+		return;
+	fprintf(stderr,
+		"EBPFOS_UPSTREAM_JIT_KOP_CALL_ID_MISMATCH kind=%s index=%u "
+		"call_imm=%u header_btf_id=%u\n",
+		kind, index, (uint32_t)call->imm, btf_id);
+}
+
 static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
 {
 	return (int)syscall(__NR_bpf, command, attr, sizeof(*attr));
@@ -514,7 +531,11 @@ int main(int argc, char **argv)
 		    target > (int64_t)instruction_index - 1 ||
 		    (target && instructions[target - 1].code ==
 		     (BPF_LD | BPF_DW | BPF_IMM)))
+		{
+			report_kop_call_id("terminal", instruction_index, call,
+					   request->terminal_kop_btf_id);
 			return fail("terminal-kop-sequence", NULL);
+		}
 	}
 	if (request->bounded_memory_kop_count) {
 		uint32_t call_index =
@@ -533,7 +554,11 @@ int main(int argc, char **argv)
 		    call->src_reg != BPF_PSEUDO_KOP_CALL || call->off ||
 		    (uint32_t)call->imm !=
 			request->bounded_memory_kop_btf_id)
+		{
+			report_kop_call_id("bounded-memory", call_index, call,
+					   request->bounded_memory_kop_btf_id);
 			return fail("bounded-memory-kop-sequence", NULL);
+		}
 	}
 	for (index = 0; index < request->instruction_count; index++) {
 		struct bpf_insn *instruction = &instructions[index];

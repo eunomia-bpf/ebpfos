@@ -146,3 +146,29 @@ and the symbols are already resolved. Feeding it from a frozen artifact instead
 means resolving each recorded symbol by name in the placing kernel and binding
 the arena from the placing arena, which is exactly what
 `tools/component-gen/upstream_jit_segment.py` already computes.
+
+### A KOperation is named twice, and both names must be refreshed
+
+A request names its KOperation provider by a header field *and* by the imm of
+the call instruction, and both are resolved against one kernel's BTF. When a
+request is regenerated against a different kernel and only one of the two is
+refreshed, the service refuses it — correctly, because the runtime and the
+verifier would be told different providers. The refusal now names the
+disagreement instead of reporting only its phase:
+
+```
+EBPFOS_UPSTREAM_JIT_KOP_CALL_ID_MISMATCH kind=bounded-memory index=137553
+    call_imm=23565 header_btf_id=31969
+EBPFOS_UPSTREAM_JIT_COMPILER_FAIL phase=bounded-memory-kop-sequence errno=0
+```
+
+`run-kop-call-id-mismatch.sh <compiler>` is the regression. It needs no KVM:
+the check runs before any `bpf(2)` call, so the static service binary refuses on
+the host. It generates a coherent request, checks the service says nothing about
+ids, desynchronises the header field alone, and checks both the phase and the
+named disagreement come back.
+
+This was found the expensive way, on the real 65ff canonical request: one boot
+to learn the sequence check had failed, then the request had to be decoded by
+hand to learn which of the two names was stale. Evidence and the full
+identity audit: `results/jit-publish-idfix2-65ff-kvm-20260920/diagnosis.txt`.
