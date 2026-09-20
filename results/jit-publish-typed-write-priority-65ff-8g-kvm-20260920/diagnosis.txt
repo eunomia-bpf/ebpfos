@@ -1,0 +1,24 @@
+.build/tujr-typed-write-priority-65ff on the frozen 65ff placement kernel,
+four vCPUs, real KVM, 8192M guest memory.
+
+NOT PUBLISHED. Request identity passes and the exact effect chain is retained:
+
+  path_init instruction 87594 -> nd_jump_root instruction 89979
+  nd_jump_root instruction 89995 -> set_root instruction 90037
+
+All are real BPF pseudo-calls and none of these components is a forest root.
+The request SHA-256 is
+01b7dd81d007fd5be6c663f991419ab268c781b3c267c8e9923063f278c47d27.
+
+With the former 2048M guest size, verifier-state slabs consume the guest and
+the compiler is OOM-killed with exit 137. With 8192M, the unchanged upstream
+verifier reaches its actual complexity limit in the arena traversal at
+instructions 61828--61884:
+
+  BPF program is too large. Processed 1000001 insn
+  processed 1000001 insns (limit 1000000) max_states_per_insn 4
+  total_states 56971 peak_states 167788 mark_read 0
+  EBPFOS_UPSTREAM_JIT_COMPILER_FAIL phase=upstream-bpf-prog-load errno=28
+
+The wrapper later reaches its 600-second timeout while draining the large
+verifier console log. There is no JIT artifact, placement, or BusyBox result.
