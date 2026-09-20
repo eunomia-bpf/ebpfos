@@ -38,6 +38,23 @@ if [ -n "$REQUEST_VMLINUX" ]; then
 		exit 1
 	fi
 fi
+
+# Matching that sha only proves the request is labelled with this kernel, not
+# that the ids inside it came from this kernel. The 65ff request records the
+# placement vmlinux correctly and still carries bounded_memory_kop_btf_id
+# 23565, which is the compiler kernel's id and a FUNC_PROTO here, so the load
+# dies at instruction 0 with "kernel btf_id 23565 is not a function" after a
+# full boot. Check the ids themselves against the BTF of the vmlinux actually
+# being booted.
+KFUNC_IDENTITY="$ROOT/tests/target-upstream-jit-request/upstream_repro_kfunc_btf_identity.py"
+if [ -r "$KFUNC_IDENTITY" ]; then
+	if ! python3 "$KFUNC_IDENTITY" "$REQUEST" "$VMLINUX" >&2; then
+		echo "upstream JIT request carries a kfunc BTF id that is not a" >&2
+		echo "FUNC in the vmlinux this gate boots; repack the request" >&2
+		echo "against that kernel" >&2
+		exit 1
+	fi
+fi
 for required in \
 	CONFIG_SMP=y CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y \
 	CONFIG_BPF_JIT_ALWAYS_ON=y CONFIG_DEBUG_INFO_BTF=y \
