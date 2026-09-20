@@ -88,6 +88,8 @@ JGE = 0x35            # class 5, unsigned >=
 JEQ = 0x15            # class 5, ==
 JA = 0x05             # class 5, unconditional
 CALL = 0x85          # class 0 (JMP), helper call (args in r1..r5)
+LDDW = 0x18          # class 0, 64-bit immediate (projection's first instr)
+ADD64_IMM = 0x07     # class 7, op 0 (the caller-frame copy step)
 
 MASK64 = 0xFFFFFFFFFFFFFFFF
 
@@ -157,7 +159,7 @@ def _trace(body, reg):
     return regs, count
 
 
-def _trace_memory(body, reg, memory=None):
+def _trace_memory(body, reg, memory=None, lddw_bindings=None):
     """Trace a flat packed program with a shared 64-bit memory model.
 
     A sibling of ``_trace`` that, instead of modelling every memory cell as
@@ -174,6 +176,7 @@ def _trace_memory(body, reg, memory=None):
     """
     regs = {r: v & MASK64 for r, v in reg.items()}
     memory = {} if memory is None else memory
+    lddw_bindings = {} if lddw_bindings is None else lddw_bindings
     count = len(body) // 8
     i = 0
     cont = []
@@ -181,6 +184,12 @@ def _trace_memory(body, reg, memory=None):
         code, ops, off, imm = struct.unpack_from("<BBhi", body, i * 8)
         dst, src = ops & 15, ops >> 4
         cls = code & 0x07
+        if code == LDDW:
+            # 64-bit map-value placeholder: the load materializes its bound
+            # value (or zero when unbound) and occupies two words.
+            regs[dst] = lddw_bindings.get(dst, 0) & MASK64
+            i += 2
+            continue
         if code == CALL and src == request.BPF_PSEUDO_CALL and imm != -1:
             target = i + 1 + imm
             if 0 <= target < count:
@@ -195,6 +204,8 @@ def _trace_memory(body, reg, memory=None):
                 value = imm & 0xffffffff
             elif code == MOV64_REG:
                 value = regs.get(src, 0) & MASK64
+            elif code == ADD64_IMM:
+                value = (base + (imm & 0xffffffff)) & MASK64
             else:
                 value = base
             regs[dst] = value & MASK64
@@ -349,6 +360,60 @@ def _guarded_outparam_program(words, out_disp=40):
         _ins(EXIT),
     ))
     return caller + callee
+
+
+def _caller_stack_self_body(argument, pointee, destination):
+    """The caller-frame self-pointer shape: ``7=argument; 0=0; 2=7;
+    2+=pointee; [7+destination]=2; EXIT``.
+
+    ``argument`` is the entry register proven a stack pointer (r1 or r3);
+    the store's value is the post-ADD value ``argument + pointee``, which
+    follows the input, not a shape constant.
+    """
+    return b"".join((
+        _ins(MOV64_REG, dst=7, src=argument),
+        _ins(MOV64_IMM, dst=0),
+        _ins(MOV64_REG, dst=2, src=7),
+        _ins(ADD64_IMM, dst=2, imm=pointee),
+        _ins(STX_DW, dst=7, src=2, off=destination),
+        _ins(EXIT),
+    ))
+
+
+def _caller_stack_self_join_body():
+    """A two-edge join into the self-pointer sequence:
+    ``0: JLT r9,10 off=2 (fall=A, taken=B); 1: r7=r1 (A); 2: JA off=1;
+    3: r7=r3 (B); 4: r0=0; 5: r2=r7 (copy); 6: r2+=48; 7: [r7+40]=r2;
+    8: EXIT``.  Both edges carry a stack-proven base (r1, r3), but the
+    value at the copy is per-edge: no single argument dominates it.
+    """
+    return b"".join((
+        _ins(JLT, dst=9, off=2, imm=10),
+        _ins(MOV64_REG, dst=7, src=1),
+        _ins(JA, off=1),
+        _ins(MOV64_REG, dst=7, src=3),
+        _ins(MOV64_IMM, dst=0),
+        _ins(MOV64_REG, dst=2, src=7),
+        _ins(ADD64_IMM, dst=2, imm=48),
+        _ins(STX_DW, dst=7, src=2, off=40),
+        _ins(EXIT),
+    ))
+
+def _projected_caller_stack_self_body(body, temporary=2):
+    """The module's specialized projection of the self-pointer sequence.
+
+    Mirrors the committed emission: the 3-instruction original
+    (copy + ADD + STX, 24 bytes starting at the copy) is replaced by the
+    same-length LDDW map-value placeholder + zero word + the original STX,
+    dropping the ADD.  The bound load materializes the post-ADD value.
+    """
+    copy_index = 2  # the copy instruction's index in the canonical body
+    start = copy_index * 8
+    load = struct.pack(
+        "<BBhi", LDDW,
+        temporary | request.BPF_PSEUDO_MAP_VALUE << 4, 0, 1)
+    return (body[:start] + load + bytes(8)
+            + body[start + 16:start + 24] + body[start + 24:])
 
 
 class GuardedValueTracerTest(unittest.TestCase):
@@ -1028,6 +1093,110 @@ class GuardReachPathJoinTest(unittest.TestCase):
         self.assertIsNone(
             request.bpf_nonnull_guard_reaches(body, lineage, 0, 2, 1),
             "a guard that proves r1 >= 0 is not a non-NULL proof")
+
+
+class CallerStackSelfPointerValueTest(unittest.TestCase):
+    """The value and authority side of
+    ``bpf_caller_stack_self_pointer_stores``.
+
+    The committed detector authenticates the canonical sequence
+    ``tmp = base; tmp += constant; *(base + constant) = tmp`` and its
+    *shape* (registers, offsets, a copy that dominates the store, an
+    argument proven a stack pointer on every retained incoming edge).
+    What the shape leaves open is the *value*: the cell written holds
+    the post-ADD value ``base + pointee``, per site and dependent on the
+    caller's frame; and the map-value placeholder the projection emits
+    drops the ADD, so the load materializes the value it lost, not the
+    zero the verifier sees.  These cases pin that value/authority
+    contract by construction (different calling objects, offsets, and a
+    path join), not by a fixed-address golden.
+    """
+
+    @staticmethod
+    def _owner(body):
+        return {"arena_offset": 0, "bytes": len(body)}
+
+    def test_offsets_and_call_object_are_value_fields(self) -> None:
+        """The fired record's value fields track the call object and the
+        offsets, and the materialized store value follows the input."""
+        for argument in (1, 3):
+            for pointee, destination in ((48, 40), (16, 24), (8, 56)):
+                body = _caller_stack_self_body(argument, pointee, destination)
+                owner = self._owner(body)
+                fired = request.bpf_caller_stack_self_pointer_stores(
+                    body, owner, 1 << argument)
+                self.assertEqual(len(fired), 1)
+                self.assertEqual(fired[0]["argument_register"], argument)
+                self.assertEqual(fired[0]["base_register"], 7)
+                self.assertEqual(fired[0]["temporary_register"], 2)
+                self.assertEqual(fired[0]["pointee_offset"], pointee)
+                self.assertEqual(fired[0]["destination_offset"], destination)
+                frame = 0x7000
+                _, _, mem = _trace_memory(
+                    body, {argument: frame, 10: 20})
+                self.assertEqual(mem.get((frame, destination)),
+                                 frame + pointee)
+
+    def test_admissibility_follows_value_provenance_not_shape(self) -> None:
+        """The identical byte sequence fires under a stack-proven argument
+        mask and is refused under no provenance: admissibility is a fact
+        about the value's origin, not about the shape."""
+        body = _caller_stack_self_body(1, 48, 40)
+        owner = self._owner(body)
+        fired = request.bpf_caller_stack_self_pointer_stores(
+            body, owner, 1 << 1)
+        self.assertEqual(len(fired), 1, "stack-proven argument must fire")
+        self.assertEqual(
+            request.bpf_caller_stack_self_pointer_stores(body, owner, 0), [],
+            "identical shape without stack provenance must not fire")
+
+    def test_materialized_value_follows_the_input_value(self) -> None:
+        """The stored cell is the post-ADD value, input-dependent: the
+        publication binding must be per-site, not a fixed constant."""
+        body = _caller_stack_self_body(1, 48, 40)
+        for frame in (0x8000, 0x40000):
+            _, _, mem = _trace_memory(body, {1: frame, 10: 20})
+            self.assertEqual(mem.get((frame, 40)), frame + 48)
+
+    def test_projection_binds_the_post_add_value(self) -> None:
+        """The projection replaces copy+ADD+STX with LDDW+zero+STX: the
+        ADD is dropped, so the map-value placeholder must materialize the
+        post-ADD value to reproduce the original store effect."""
+        body = _caller_stack_self_body(1, 48, 40)
+        frame = 0x8000
+        _, _, mem = _trace_memory(body, {1: frame, 10: 20})
+        self.assertEqual(mem.get((frame, 40)), frame + 48)
+        projected = _projected_caller_stack_self_body(body)
+        self.assertEqual(len(projected), len(body))
+        _, _, mem_bound = _trace_memory(
+            projected, {1: frame, 10: 20},
+            lddw_bindings={2: frame + 48})
+        self.assertEqual(
+            mem_bound.get((frame, 40)), frame + 48,
+            "the bound load must reproduce the original store effect")
+        _, _, mem_unbound = _trace_memory(projected, {1: frame, 10: 20})
+        self.assertEqual(mem_unbound.get((frame, 40)), 0)
+        self.assertNotEqual(
+            mem_unbound.get((frame, 40)), frame + 48,
+            "the verifier-visible load value is not the runtime value: the"
+            " recorded obligation is a value binding, not a shape fact")
+
+    def test_path_join_breaks_admissibility_not_the_value(self) -> None:
+        """With both edges' argument registers proven stack pointers, the
+        per-edge base still kills admissibility (no single origin
+        dominates the copy), while the value keeps following each path."""
+        body = _caller_stack_self_join_body()
+        owner = self._owner(body)
+        self.assertEqual(
+            request.bpf_caller_stack_self_pointer_stores(
+                body, owner, 1 << 1 | 1 << 3), [],
+            "a path-dependent value cannot be attributed to one argument")
+        _, _, mem_fall = _trace_memory(
+            body, {9: 20, 1: 0x1000, 3: 0x2000, 10: 20})
+        self.assertEqual(mem_fall.get((0x1000, 40)), 0x1000 + 48)
+        _, _, mem_taken = _trace_memory(
+            body, {9: 5, 1: 0x1000, 3: 0x2000, 10: 20})
+        self.assertEqual(mem_taken.get((0x2000, 40)), 0x2000 + 48)
 
 
 if __name__ == "__main__":
