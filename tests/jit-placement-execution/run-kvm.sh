@@ -19,7 +19,9 @@ cc -Os -nostdlib -static -Wall -Wextra -Werror \
 	"$PROBE" -lgcc -o "$STAGE/root/bin/probe"
 cp /usr/bin/busybox "$STAGE/root/bin/"
 printf '%s\n' '#!/bin/busybox sh' '/bin/busybox mount -t devtmpfs devtmpfs /dev' \
-	'/bin/probe; echo probe_exit=$?' '/bin/busybox reboot -f' > "$STAGE/root/init"
+	'/bin/probe; echo probe_exit=$?' \
+	'/bin/busybox sync' '/bin/busybox sleep 1' \
+	'/bin/busybox reboot -f' > "$STAGE/root/init"
 chmod +x "$STAGE/root/init"
 (cd "$STAGE/root" && find . -print0 | LC_ALL=C sort -z | \
 	cpio --null -o --format=newc --quiet --owner=0:0) > "$STAGE/initramfs.cpio"

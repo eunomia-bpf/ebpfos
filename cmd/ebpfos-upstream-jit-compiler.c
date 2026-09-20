@@ -776,9 +776,16 @@ int main(int argc, char **argv)
 			memcpy(cursor, exentries, exception_bytes);
 		if (!repeat)
 			return fail("publish-repeat", NULL);
+		/* Naming the arena is a check the runtime makes for callers that
+		 * know which map it is, and this one does: create_arena_map()
+		 * puts the single BPF_ARENA last, every earlier entry being an
+		 * array map. Naming the first would fail a placement that is
+		 * fine as soon as a request carries more than one entry.
+		 */
 		for (attempt = 0; attempt < repeat; attempt++)
 			if (publish_placement(program_fd,
-					      request->arena_count ? maps[0] : -1,
+					      request->arena_count ?
+						      maps[request->arena_count - 1] : -1,
 					      image, artifact_bytes))
 				return fail("publish", NULL);
 	}

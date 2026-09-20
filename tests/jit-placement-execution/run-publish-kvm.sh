@@ -28,6 +28,7 @@ printf '%s\n' '#!/bin/busybox sh' \
 	'/bin/busybox mount -t devtmpfs devtmpfs /dev' \
 	"/bin/ebpfos-upstream-jit-compiler /opt/ebpfos/upstream-jit-request.bin /tmp/artifact.bin --publish $REPEAT" \
 	'echo compiler_exit=$?' \
+	'/bin/busybox sync' '/bin/busybox sleep 1' \
 	'/bin/busybox reboot -f' > "$STAGE/root/init"
 chmod +x "$STAGE/root/init"
 (cd "$STAGE/root" && find . -print0 | LC_ALL=C sort -z | \
