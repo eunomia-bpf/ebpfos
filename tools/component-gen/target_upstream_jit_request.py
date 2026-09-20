@@ -4996,6 +4996,66 @@ def bpf_register_result_is_dereferenced(
     return False
 
 
+def bpf_register_result_is_unused(code: bytes, owner: Mapping[str, Any],
+                                  place: int) -> bool:
+    """Prove that a call's r0 result is killed before any observable use."""
+    start = owner["arena_offset"]
+    size = owner["bytes"]
+    if (not isinstance(start, int) or not isinstance(size, int) or
+            start < 0 or size <= 0 or size & 7 or start + size > len(code) or
+            not start <= place < start + size or place & 7):
+        fail("canonical BPF result-use extent is malformed")
+    body = code[start:start + size]
+    count = len(body) // 8
+    pending = [(place - start) // 8 + 1]
+    seen: set[int] = set()
+    while pending:
+        index = pending.pop()
+        if index in seen:
+            continue
+        seen.add(index)
+        if index == count:
+            return False
+        opcode, registers, offset, _ = struct.unpack_from(
+            "<BBhi", body, index * 8)
+        destination = registers & 15
+        source = registers >> 4
+        instruction_class = opcode & 0x07
+        if opcode == BPF_LDDW:
+            if destination == 0:
+                continue
+            pending.append(index + 2)
+        elif opcode in (BPF_CALL, 0x8d):
+            continue
+        elif instruction_class in (4, 7):
+            if opcode & 0x08 and source == 0:
+                return False
+            if destination == 0:
+                continue
+            pending.append(index + 1)
+        elif instruction_class == 1:
+            if source == 0:
+                return False
+            if destination == 0:
+                continue
+            pending.append(index + 1)
+        elif instruction_class in (2, 3):
+            if destination == 0 or instruction_class == 3 and source == 0:
+                return False
+            pending.append(index + 1)
+        elif instruction_class in (5, 6):
+            if opcode == BPF_EXIT:
+                return False
+            if destination == 0 or opcode & 0x08 and source == 0:
+                return False
+            pending.append(index + 1 + offset)
+            if opcode & 0xf0:
+                pending.append(index + 1)
+        else:
+            pending.append(index + 1)
+    return True
+
+
 def llvm_pointer_globals(paths: Sequence[pathlib.Path]) -> set[str]:
     pattern = re.compile(
         r'^@(?P<name>[A-Za-z$._][A-Za-z0-9$._-]*)\s*=.*\bglobal\s+ptr\b')
@@ -5007,6 +5067,29 @@ def llvm_pointer_globals(paths: Sequence[pathlib.Path]) -> set[str]:
                 if match:
                     names.add(match.group("name"))
     return names
+
+
+def llvm_direct_call_map(paths: Sequence[pathlib.Path]) -> dict[str, set[str]]:
+    """Return direct source call edges from authenticated LLVM definitions."""
+    header = re.compile(r'^define\b.*@(?P<name>[A-Za-z$._][A-Za-z0-9$._-]*)\(')
+    call = re.compile(r'\bcall\b[^@\n]*@(?P<name>[A-Za-z$._][A-Za-z0-9$._-]*)\(')
+    result: dict[str, set[str]] = collections.defaultdict(set)
+    for path in paths:
+        current = None
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                match = header.match(line)
+                if match:
+                    current = match.group("name")
+                    continue
+                if current is None:
+                    continue
+                if line.startswith("}"):
+                    current = None
+                    continue
+                result[current].update(value.group("name")
+                                       for value in call.finditer(line))
+    return dict(result)
 
 
 def llvm_pointer_functions(paths: Sequence[pathlib.Path]) -> set[str]:
@@ -8169,6 +8252,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  pointer_function_names: set[str],
                  llvm_return_profiles: Mapping[str, Mapping[str, Any]],
                  ptrtoint_function_names: set[str],
+                 llvm_call_map: Mapping[str, AbstractSet[str]],
                  pointer_integer_relations: Sequence[Mapping[str, Any]],
                  nonnull_select_pointer_calls: Sequence[Mapping[str, Any]],
                  pointer_provenance: Mapping[str, Any], cpu: int,
@@ -8677,6 +8761,28 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     inter_scc_places = {
         place for place, (owner_id, provider_id) in edge_owners.items()
         if scc_id[owner_id] != scc_id[provider_id]}
+    typed_write_aliases = {
+        relation["caller_function"]
+        for relation in pointer_provenance["typed_aggregate_copies"]}
+    output_producer_aliases = {
+        relation["callee_function"] for relation in
+        pointer_provenance["typed_aggregate_call_outputs"]}
+    prerequisite_aliases: set[str] = set()
+    pending_write_aliases = list(output_producer_aliases)
+    while pending_write_aliases:
+        caller = pending_write_aliases.pop()
+        for callee in llvm_call_map.get(caller, ()):
+            if callee not in typed_write_aliases or callee in prerequisite_aliases:
+                continue
+            prerequisite_aliases.add(callee)
+            pending_write_aliases.append(callee)
+    prerequisite_write_components: set[str] = set()
+    prerequisite_write_components.update(
+        owner["id"] for owner in selected
+        if prerequisite_aliases.intersection(owner.get("aliases", [])))
+    source_write_places = {
+        place for place, (_owner_id, provider_id) in edge_owners.items()
+        if provider_id in prerequisite_write_components}
     in_edges: dict[str, list[tuple[str, int]]] = \
         collections.defaultdict(list)
     out_edges: dict[str, list[tuple[str, int]]] = \
@@ -8742,7 +8848,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     pointer_model_candidates = {
         place for owner in selected
         for place, provider in direct_sites[owner["id"]].items()
-        if pointer_return_provider(provider)}
+        if pointer_return_provider(provider) and
+        not bpf_register_result_is_unused(code, owner, place)}
     certified_pointer_return_places, _ = \
         bpf_arena_owned_return_call_places(
             selected, direct_sites, pointer_model_candidates,
@@ -8781,6 +8888,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 (source, source_place)
                 for source, source_place in in_edges.get(owner_id, [])
                 if source_place in preserved_places and
+                source_place not in source_write_places and
                 frame[source] > required - 1]
             if shreds:
                 for _, source_place in shreds:
@@ -8791,7 +8899,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             # registration prologue); drop the retained outgoing edge whose
             # callee chain is too deep for the frame budget.
             for child, place in retained_out:
-                if frame[owner_id] + 1 + below[child] > max_frame:
+                if (place not in source_write_places and
+                        frame[owner_id] + 1 + below[child] > max_frame):
                     preserved_places.discard(place)
                     resolved = True
             if resolved:
@@ -8987,7 +9096,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     component_pointer_result_places = {
         place for owner in selected
         for place, provider in direct_sites[owner["id"]].items()
-        if pointer_return_provider(provider)}
+        if pointer_return_provider(provider) and
+        not bpf_register_result_is_unused(code, owner, place)}
     pointer_result_places = component_pointer_result_places - preserved_places
     strict_pointer_koperation_places = {
         relocation["target_arena_offset"]
@@ -13049,6 +13159,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         pointer_symbol_ids, pointer_function_names,
         llvm_return_profiles,
         ptrtoint_function_names,
+        llvm_direct_call_map(llvm_paths),
         pointer_integer_relations,
         nonnull_select_pointer_calls,
         pointer_provenance,
