@@ -14,7 +14,7 @@ KERNEL (frozen, unchanged; do not rebuild)
 DONOR (the compiler service; the kernel donates the JIT bytes, nothing native
 crosses in from userspace)
   binary          .build/jit-placement-donor-65ff/ebpfos-upstream-jit-compiler
-                  sha256:9b5491c764fa72f44861bbc2838032fa8649277710c160cc80dd627061a805c2
+                  sha256:55749dd317edb46df619a1a9d43a7202903cb408cf59d055f9df8195d00d229d
                   (was 905022d8... before the relocation-kind report was
                    added; the placement itself is unchanged)
   built by        scripts/build-upstream-jit-compiler.sh kernel <out>
@@ -180,3 +180,34 @@ WHAT THE CANONICAL REQUEST WILL AND WILL NOT NEED
 
   So the kinds the canonical placement will present are the five measured
   above plus kop_call_pic, all of them exercised 1345 functions deep.
+
+HANDING THE ARTIFACT OVER
+  The artifact is written inside the boot that produced it and does not
+  outlive it: the runner writes it to /tmp/artifact.bin in the guest, which
+  goes away at reboot. So there was no way to hand an admitted artifact to
+  anyone -- not even to say which artifact it was. Its identity now leaves by
+  the console:
+
+    EBPFOS_UPSTREAM_JIT_ARTIFACT version=4 bytes=2086833 functions=1345
+      relocations=4036 exentries=5377 jited_bytes=591441
+      jited_address=ffffffffc004300c program_tag=226e29e9325a6bf0
+      request_sha256=b4014189... xlated_sha256=f7f65d36...
+      jited_sha256=760284fe... functions_sha256=d8c11956...
+      relocations_sha256=6c50b8ce... exceptions_sha256=778f23f4...
+
+  These are the digests the runtime authenticates against, so another party can
+  say whether an artifact it holds is this one without holding the bytes.
+  request_sha256 is the request file's own hash (b4014189... here, which is the
+  staged request), so the chain from request to placed image is checkable end
+  to end. Evidence: results/jit-publish-artifact-identity-20260920.
+
+  WHICH DIGESTS ARE STABLE ACROSS BOOTS
+    request_sha256 and xlated_sha256 are properties of the request and the
+    verifier, so they reproduce. jited_sha256, functions_sha256 and
+    jited_address do NOT: the JIT allocator randomises where the image starts,
+    and every rel32 displacement to kernel text is computed from that, so the
+    bytes differ every boot by construction. The same staged request has been
+    loaded at ffffffffc0313010, ffffffffc007500c and ffffffffc02d2010 across
+    the runs recorded here. An artifact is authenticated against the image the
+    kernel already holds, in the boot that holds it -- comparing jited_sha256
+    between boots is not a meaningful check and should not be expected to pass.

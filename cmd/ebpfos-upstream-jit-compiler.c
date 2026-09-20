@@ -372,6 +372,44 @@ static int publish_placement(int program_fd, int arena_fd,
 	return 0;
 }
 
+/* The artifact is written inside the boot that produced it and does not
+ * outlive it, so its identity has to leave by the console or not at all. These
+ * are the digests the runtime authenticates against, so another party can say
+ * whether an artifact it holds is this one without holding the bytes.
+ */
+static void print_hex(const char *label, const unsigned char *bytes,
+		      size_t count)
+{
+	size_t i;
+
+	printf(" %s=", label);
+	for (i = 0; i < count; i++)
+		printf("%02x", bytes[i]);
+}
+
+static void print_artifact_identity(const struct upstream_jit_artifact *a,
+				    size_t bytes)
+{
+	printf("EBPFOS_UPSTREAM_JIT_ARTIFACT version=%u bytes=%lu functions=%u "
+	       "relocations=%u exentries=%u jited_bytes=%lu "
+	       "jited_address=%lx",
+	       a->version, (unsigned long)bytes, a->function_count,
+	       a->relocation_count, a->exception_count,
+	       (unsigned long)a->jited_bytes, (unsigned long)a->jited_address);
+	print_hex("program_tag", a->program_tag, sizeof(a->program_tag));
+	print_hex("request_sha256", a->request_sha256,
+		  sizeof(a->request_sha256));
+	print_hex("xlated_sha256", a->xlated_sha256, sizeof(a->xlated_sha256));
+	print_hex("jited_sha256", a->jited_sha256, sizeof(a->jited_sha256));
+	print_hex("functions_sha256", a->functions_sha256,
+		  sizeof(a->functions_sha256));
+	print_hex("relocations_sha256", a->relocations_sha256,
+		  sizeof(a->relocations_sha256));
+	print_hex("exceptions_sha256", a->exceptions_sha256,
+		  sizeof(a->exceptions_sha256));
+	printf("\n");
+}
+
 /* A relocation count says how much was rebound; it does not say what. The
  * kinds are the interesting part, because each one is a different thing the
  * placement has to know how to move, and a count of 4036 looks identical
@@ -827,6 +865,11 @@ int main(int argc, char **argv)
 	    (exception_bytes && write_all(output_fd, exentries, exception_bytes)) ||
 	    close(output_fd))
 		return fail("artifact-write", NULL);
+	print_artifact_identity(&artifact,
+				sizeof(artifact) + function_bytes +
+					info.jited_prog_len +
+					info.xlated_prog_len +
+					relocation_bytes + exception_bytes);
 	if (argc > 3 && !strcmp(argv[3], "--publish")) {
 		/* Placing once says the mechanism works; placing repeatedly says
 		 * it keeps working, which is what a resident runtime needs from
