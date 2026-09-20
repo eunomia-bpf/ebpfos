@@ -74,3 +74,46 @@ KOPERATION RUNTIME CHECK REQUEST (added after the first staging)
   canonical request carries three of. make_request.py cannot emit the
   sidecar/call/backedge triple they need, so this is the one shape in the
   canonical request that will first be placed when the canonical request is.
+
+CORRECTION, and what the KOperation relocation actually is
+  464ef72's message said the extra relocation "is the KOP_CALL". The kind is
+  KOP_CALL_PIC, which is a different thing, and the difference is the safety
+  property.
+
+  Controlled measurement, the same forest generated with and without the
+  bounded-memset KOperation and nothing else changed:
+
+    results/jit-publish-koperation-control-20260920 (no KOperation)
+        139786 insns  jited=607569  relocations=4036
+    results/jit-publish-koperation-canonical-scale-20260920
+        139792 insns  jited=607611  relocations=4037
+
+  +42 bytes of image, which is the emitter's 40-byte sequence, and exactly one
+  relocation record. arch/x86/net/bpf_jit_comp.c records one per KOperation
+  emission and asks the emitter which kind it is:
+
+      jit_note_reloc(..., movable ? BPF_JIT_RELOC_KOP_CALL_PIC
+                                  : BPF_JIT_RELOC_KOP_CALL, ...)
+
+  KOP_CALL_PIC is the emitter saying its bytes mean the same thing elsewhere,
+  so the placement moves them unchanged. A plain KOP_CALL falls to the default
+  arm of ebpfos_jit_place_reloc() and the placement refuses with -EOPNOTSUPP,
+  which is the point: an emitter that has not said its bytes may move does not
+  get them moved.
+
+  Neither is an address. Both emitters are position-independent by
+  construction -- bounded-memset is 40 bytes of register ops and rel8 jumps,
+  terminal is two bytes, f3 90, a PAUSE.
+
+TERMINAL KOPERATION PAIRS ARE NOT A PLACEMENT RISK
+  464ef72 recorded them as the one shape in the canonical request that would
+  first be placed when the canonical request is. That is still literally true
+  and it is not a risk. All three registered KOperations declare
+  position_independent = true (kernel/kernel/ebpfos/koperation.c:626, 672,
+  721), so a terminal pair records KOP_CALL_PIC exactly as the bounded-memset
+  one does, and the placement's handling of that kind is what the two runs
+  above exercise 1345 functions deep. The emitted bytes are a PAUSE.
+
+  The generator still cannot emit the sidecar/call/backedge triple, so this is
+  read from the kernel source and from the measured KOP_CALL_PIC path, not
+  from a placement of a terminal pair.
