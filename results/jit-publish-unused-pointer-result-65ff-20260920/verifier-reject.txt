@@ -1,0 +1,33 @@
+        ; frame7: R3=16 R5=16
+137498: (07) r5 += -1                 ; frame7: R5=15
+137499: (0f) r4 += r5                 ; frame7: R4=arena R5=15
+137500: (73) *(u8 *)(r4 +0) = r2      ; frame7:
+137501: (b7) r0 = 0                   ; frame7: R0=0
+137502: (05) goto pc+1
+137504: (bf) r0 = r0                  ; frame7: R0=0
+137505: (95) exit
+returning from callee:
+ frame7: R0=0 R10=fp0
+to caller at 88519:
+ frame6: R0=0 R10=fp0
+88519: (05) goto pc+18
+88538: (b7) r0 = 0                    ; frame6: R0=0
+88539: (95) exit
+returning from callee:
+ frame6: R0=0 R10=fp0
+to caller at 102113:
+ frame5: R0=0 R6=0 R10=fp0 fp-8=arena fp-16=0 fp-24=arena fp-32=fp[2]-28
+102113: (56) if w6 != 0x0 goto pc+19          ; frame5: R6=0
+102114: (79) r8 = *(u64 *)(r10 -16)   ; frame5: R8=0 R10=fp0 fp-16=0
+102115: (bf) r1 = r8                  ; frame5: R1=0 R8=0
+102116: (85) call pc-101406
+caller:
+ frame5: R8=0 R10=fp0 fp-8=arena fp-16=0 fp-24=arena fp-32=fp[2]-28
+callee:
+ frame6: R1=0 R10=fp0
+711: frame6: R1=0 R10=fp0
+711: (bf) r6 = r1                     ; frame6: R1=0 R6=0
+712: (79) r7 = *(u64 *)(r6 +8)
+R6 invalid mem access 'scalar'
+processed 1694 insns (limit 1000000) max_states_per_insn 2 total_states 139 peak_states 139 mark_read 0
+

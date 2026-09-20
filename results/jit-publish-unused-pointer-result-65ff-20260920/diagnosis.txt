@@ -1,0 +1,75 @@
+.build/tujr-unused-pointer-result-65ff on the frozen placement kernel
+(090ec7f36, vmlinux 65ff272b...), four vCPUs, real KVM.
+
+NOT PUBLISHED. The request authenticates against this kernel, but the effects
+the 717 reject is about are still severed, so the load fails at the same place
+and there is no placement to report.
+
+IDENTITY: PASSES
+  EBPFOS_REQUEST_IDENTITY_PASS, and the service echoes the four names:
+    kfunc_btf_id=32741  object_btf_id=34342
+    terminal_kop_btf_id=31971  bounded_memory_kop_btf_id=31969
+  All four resolve in this vmlinux, and the KOperation header fields agree
+  with their call instructions' imms. The identity defect of 310787a is gone
+  and stays gone. sha256 of the request:
+    86726897a24a481a808326029bd11b7581cc00c080453a270608ce4d56a2b165
+
+EFFECTS: STILL SEVERED
+  Recomputed with the producer lane's own census
+  (tests/llvm-guarded-pointer-integer/test_severed_call_effects.py), on the
+  two requests' packed programs:
+
+    request                               real  severed  stub share  roots
+    tujr-return-effects-snapshot-65ff-coherent  4155   5610    57.5%    570
+    tujr-unused-pointer-result-65ff             4139   5627    57.6%    565
+
+  Marginally worse, not better: 16 fewer real calls and 17 more stubs.
+
+THE NAMED CHAIN, IN THIS REQUEST
+  Components resolved by their load-image symbol ids, which are the same
+  sha256 the request's component_layout uses:
+
+    path_init       sha256:5af86122...  called      307 insns  3 real, 27 stubs
+    nd_jump_root    sha256:fe8d05b4...  FOREST ROOT  58 insns  1 real,  5 stubs
+    set_root        sha256:d8f955d7...  FOREST ROOT  78 insns  2 real,  8 stubs
+    mnt_want_write  sha256:b0400d4f...  called      119 insns  0 real, 30 stubs
+
+  nd_jump_root and set_root are still promoted to forest roots, which is
+  exactly the severing 077c9de named: a component promoted to a root is no
+  longer called by its original caller, and that call site becomes a
+  bpf_ktime_get_ns stub that sets r0 and touches no memory. So set_root's
+  memcpy into nd->root still never runs, and path_init's `store ptr null`
+  remains the last write to nd->root.mnt.
+
+  They were forest roots in the previous request too. Nothing about this chain
+  changed.
+
+THE REJECT, UNCHANGED IN KIND AND IN CAUSE
+    102114: r8 = *(u64 *)(r10 -16)   ; frame5: R8=0  fp-16=0
+    102115: r1 = r8
+    102116: call pc-101406
+       711: r6 = r1                  ; frame6: R6=0
+       712: r7 = *(u64 *)(r6 +8)
+    R6 invalid mem access 'scalar'
+    processed 1694 insns (limit 1000000)
+
+  The instruction number moved from 717 to 712 only because mnt_want_write's
+  entry moved from 716 to 711; instruction 712 is in the same component, five
+  past its entry, reached the same way, with the same proven zero. Identical
+  state counts: 1694 insns, 139 total_states, 139 peak_states.
+
+NO PLACEMENT RESULT, AND NO DEFECT IN ONE
+  The load never returns a program, so nothing is JITed, exported or placed.
+  No Oops, BUG: or general protection fault. The placement path is not
+  implicated and is not exercised by this run.
+
+WHAT WOULD MAKE THIS REQUEST ADMISSIBLE
+  path_init -> nd_jump_root -> set_root has to survive as real calls. While
+  nd_jump_root and set_root are forest roots, the write that fills
+  nd->path.mnt does not happen, and the verifier is right to refuse the read.
+  Producer-side; this lane did not touch it.
+
+  Everything else is ready: identity passes, and the placement has been
+  exercised at this request's scale and content -- 1345 functions, three
+  arenas, a KOperation, 4037 relocations over five kinds plus KOP_CALL_PIC,
+  5377 fault fixups, placed and retired 20 times in one boot.
