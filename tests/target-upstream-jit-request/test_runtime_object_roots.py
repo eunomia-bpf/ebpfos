@@ -79,7 +79,8 @@ class RuntimeObjectRootsTest(unittest.TestCase):
             "pointer_traversal_loops", "quiescent_retry_chunks",
             "read_consistency_retry_loops", "read_only_pointer_returns",
             "records", "scalar_pointer_offsets", "terminal_effect_calls",
-            "terminal_sink_loops")}
+            "terminal_sink_loops", "typed_aggregate_copies",
+            "typed_aggregate_call_outputs")}
         provenance.update(llvm_sha256="sha256:" + "3" * 64,
                           sidecar_sha256="sha256:" + "4" * 64,
                           mutable_root_relations=[record],
@@ -87,7 +88,7 @@ class RuntimeObjectRootsTest(unittest.TestCase):
                               [record], [segment], 0x100000, 65536))
         args = [code, [symbol], [relocation], [], {}, {}, [], [], [], [], [],
                 bytes(8), 0x100000, 65536, set(), set(), {}, set(), [], [],
-                provenance, 0, 0, "entry"]
+                [], provenance, 0, 0, "entry"]
         program, metadata = request.pack_program(*args)
         address = metadata["address_relocations"][0]
         start = address["instruction"] * 8

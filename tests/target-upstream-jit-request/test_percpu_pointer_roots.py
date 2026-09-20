@@ -134,12 +134,12 @@ define i64 @entry(ptr %unknown) {
             'bounded_scalar_address_offsets','constant_countdown_loops','koperation_induction_loops',
             'masked_pointer_indices','pointer_traversal_loops','quiescent_retry_chunks',
             'read_consistency_retry_loops','read_only_pointer_returns','records','scalar_pointer_offsets',
-            'terminal_effect_calls','terminal_sink_loops')}
+            'terminal_effect_calls','terminal_sink_loops','typed_aggregate_copies','typed_aggregate_call_outputs')}
         provenance.update(llvm_sha256='sha256:'+'3'*64,sidecar_sha256='sha256:'+'4'*64,
                           mutable_root_relations=[record])
         layout = [dict(load_section_id='cpu-section',virtual_offset=64)]
         args = [code,[function,source],[relocation],[],{},{},[],[],[],[],layout,
-                bytes(8192),0x100000,65536,set(),set(),{},set(),[],[],provenance,1,4096,'entry']
+                bytes(8192),0x100000,65536,set(),set(),{},set(),[],[],[],provenance,1,4096,'entry']
         program, metadata = request.pack_program(*args)
         address = metadata['address_relocations'][0]
         start = address['instruction']*8
