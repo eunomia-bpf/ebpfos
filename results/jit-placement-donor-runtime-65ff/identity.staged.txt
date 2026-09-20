@@ -117,3 +117,26 @@ TERMINAL KOPERATION PAIRS ARE NOT A PLACEMENT RISK
   The generator still cannot emit the sidecar/call/backedge triple, so this is
   read from the kernel source and from the measured KOP_CALL_PIC path, not
   from a placement of a terminal pair.
+
+SYNCHRONIZATION, checked rather than asserted
+  tests/jit-placement-execution/verify-donor-path.sh [kernel-out] [donor-dir]
+
+  Two things can invalidate a placement result without any test failing: the
+  service binary drifting from the tree it claims to be built from, and the
+  boot kernel not being the one whose identity was published. Either produces a
+  healthy-looking PUBLISH_PASS that is evidence about something else. The
+  script checks both, plus that the staged requests still name this kernel's
+  symbols, in a few seconds.
+
+  Against current main:
+    vmlinux_sha256  65ff272b...   bzimage_sha256  ee71f7e5...
+    config_sha256   9fed01d3...   compiler_sha256 905022d8...
+    EBPFOS_DONOR_PATH_PASS
+  The service rebuilds byte-for-byte from the tree, so the staged binary is
+  main's own output and not a leftover.
+
+  Integration's own build, .build/kernel-x86_64-jitplace-snapshot-65ff, passes
+  the same check: its vmlinux, bzImage and config are byte-identical to
+  .build/kernel-x86_64-jitplace-20f282c95. The two directories are
+  interchangeable for a boot, so a result produced against either is comparable
+  to every result here.

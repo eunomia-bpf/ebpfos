@@ -203,3 +203,16 @@ checking that an id is *some* function is not enough.
 
 The audit says nothing about whether a program is correct. A request can pass
 it and still be rejected on its merits, which is the interesting case.
+
+### The donor path is checked against main before the run that matters
+
+`verify-donor-path.sh [kernel-out] [donor-dir]` resolves the boot kernel's
+vmlinux, bzImage and config against the published identity, rebuilds the
+compiler service from the tree and compares it byte-for-byte with the staged
+binary, and audits the staged requests. It takes seconds.
+
+Two things can invalidate a placement result without any test failing: the
+service binary drifting from the tree it claims to come from, and the boot
+kernel not being the one whose identity was published. Either produces a
+healthy-looking `PUBLISH_PASS` that is evidence about something other than what
+it says.
