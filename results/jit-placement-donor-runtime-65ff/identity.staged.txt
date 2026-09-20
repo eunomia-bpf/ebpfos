@@ -49,3 +49,28 @@ STATE OF THE CANONICAL REQUEST
   made by hand in 310787a, so it stops exactly where that diagnostic did:
   EACCES at verifier instruction 717 of 1694, on a caller-frame field read
   back as the zero it was initialised with. Producer-side, not placement.
+
+KOPERATION RUNTIME CHECK REQUEST (added after the first staging)
+  .build/jit-placement-donor-65ff/upstream-jit-request-koperation.bin
+  139792 instructions, three arenas, 1345 functions, and a bounded-memset
+  KOperation call, i.e. the canonical request's shape rather than only its
+  size. The plain runtime-check request above carries no KOperation at all,
+  and the only KOperation that had ever been *placed* was a single 123-byte
+  function, so the canonical request would have been the first time a
+  KOP_CALL was relocated across a multi-function image.
+
+  Validated, four vCPUs, real KVM:
+    results/jit-publish-koperation-canonical-scale-20260920
+      PUBLISH_PASS authenticated=1 functions=1345 jited=607611
+      relocations=4037 exentries=5377 retval=1344
+      (4037, one more than the same forest without the KOperation: the
+       KOP_CALL itself)
+    results/jit-publish-koperation-canonical-repeat-20260920
+      the same forest placed, entered and retired 20 times in one boot,
+      20 PUBLISH_PASS, retval=1344 each, place_ns steady at ~130ms
+  Both runner exit 0, no Oops, BUG: or general protection fault.
+
+  Still not covered by any placement: terminal KOperation pairs, which the
+  canonical request carries three of. make_request.py cannot emit the
+  sidecar/call/backedge triple they need, so this is the one shape in the
+  canonical request that will first be placed when the canonical request is.

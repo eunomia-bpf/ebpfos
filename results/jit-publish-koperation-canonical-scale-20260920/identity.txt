@@ -1,0 +1,4 @@
+905022d84b052773e64ad533f752008186cb4679e79459c3ee7f2b12f85a601a  .build/jit-placement-donor-65ff/ebpfos-upstream-jit-compiler
+68f7e514d1bcacfe323b89477ad446c4ac849e986fb2d353d95fd93084d15333  /tmp/req-kop-canonical/upstream-jit-request.bin
+ee71f7e5445afe378295a4f764332b4de333cbcd12a7b90b4ed54208c069ee42  .build/kernel-x86_64-jitplace-20f282c95/arch/x86/boot/bzImage
+9fed01d33ddd3ecf6a9de16fd151158a30ecd13f62d1a5693fae327a58c5a67b  .build/kernel-x86_64-jitplace-20f282c95/.config
