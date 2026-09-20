@@ -2140,6 +2140,112 @@ def register_survives_in_body(body: bytes, first: int, second: int,
     return reached
 
 
+def bpf_caller_stack_self_pointer_stores(
+        code: bytes, owner: Mapping[str, Any],
+        entry_stack_pointer_registers: int,
+        relocation_places: set[int] | frozenset[int] = frozenset()
+        ) -> list[dict[str, Any]]:
+    """Find self-relative pointer stores into an ancestor stack object.
+
+    Linux rejects a callee spilling ``PTR_TO_STACK`` into its caller's frame.
+    LLVM legitimately emits that shape when an aggregate constructor receives
+    a caller alloca and initializes one field to another field of that same
+    object.  Authenticate only the exact canonical sequence ``tmp = base;
+    tmp += constant; *(base + constant) = tmp`` where ``base`` is an unchanged
+    copy of an entry argument proven to be a stack pointer on every retained
+    incoming edge.  No function name, address, or inferred object identity is
+    involved.
+    """
+    start = owner.get("arena_offset")
+    size = owner.get("bytes")
+    if (not isinstance(start, int) or not isinstance(size, int) or
+            start < 0 or size <= 0 or size & 7 or start + size > len(code) or
+            not isinstance(entry_stack_pointer_registers, int) or
+            isinstance(entry_stack_pointer_registers, bool) or
+            entry_stack_pointer_registers & ~0x3e):
+        fail("canonical BPF caller-stack self-pointer extent is malformed")
+    body = code[start:start + size]
+    count = len(body) // 8
+    branch_targets: set[int] = set()
+    index = 0
+    while index < count:
+        opcode, _, offset, immediate = struct.unpack_from(
+            "<BBhi", body, index * 8)
+        if opcode == BPF_LDDW:
+            index += 2
+            continue
+        if opcode & 0x07 in (BPF_JMP, BPF_JMP32) and \
+                opcode not in (BPF_CALL, BPF_EXIT):
+            displacement = immediate if opcode == BPF_JA32 else offset
+            branch_targets.add(index + 1 + displacement)
+        index += 1
+
+    def writes_register(instruction: tuple[int, int, int, int],
+                        register: int) -> bool:
+        opcode, registers, _, _ = instruction
+        instruction_class = opcode & 0x07
+        return ((opcode in (BPF_CALL, 0x8d) and register <= 5) or
+                instruction_class in (0, 1, 4, 7) and
+                registers & 15 == register or
+                instruction_class == 3 and opcode & 0xe0 == 0xc0 and
+                (register == registers >> 4 or register == 0))
+
+    found = []
+    for index in range(count - 2):
+        copy = struct.unpack_from("<BBhi", body, index * 8)
+        add = struct.unpack_from("<BBhi", body, (index + 1) * 8)
+        store = struct.unpack_from("<BBhi", body, (index + 2) * 8)
+        temporary = copy[1] & 15
+        base = copy[1] >> 4
+        if (copy[0] != BPF_MOV64_REG or copy[2:] != (0, 0) or
+                temporary == base or add[0] != BPF_ADD64_IMM or
+                add[1] != temporary or add[2] or
+                store[0] != BPF_STX_DW or store[1] & 15 != base or
+                store[1] >> 4 != temporary or
+                index + 1 in branch_targets or index + 2 in branch_targets):
+            continue
+        origin = None
+        for previous in range(index - 1, -1, -1):
+            instruction = struct.unpack_from(
+                "<BBhi", body, previous * 8)
+            if writes_register(instruction, base):
+                origin = (previous, instruction)
+                break
+        if origin is None:
+            argument = base
+            origin_index = 0
+        else:
+            origin_index, instruction = origin
+            argument = instruction[1] >> 4
+            if (instruction[0] != BPF_MOV64_REG or
+                    instruction[1] & 15 != base or
+                    instruction[2:] != (0, 0)):
+                continue
+        if (argument not in range(1, 6) or
+                not entry_stack_pointer_registers & (1 << argument) or
+                not instruction_dominates_in_body(
+                    body, origin_index, index) or
+                (origin is not None and not register_survives_in_body(
+                    body, origin_index, index, base,
+                    definition_at_first=True))):
+            continue
+        places = {start + current * 8
+                  for current in range(index, index + 3)}
+        if places & relocation_places:
+            continue
+        found.append({
+            "place": start + index * 8,
+            "argument_register": argument,
+            "base_register": base,
+            "temporary_register": temporary,
+            "pointee_offset": add[3],
+            "destination_offset": store[2],
+            "original_sequence": bytes(
+                body[index * 8:(index + 3) * 8]),
+        })
+    return found
+
+
 def bpf_inlined_constant_countdown_candidates(
         body: bytes) -> list[dict[str, int]]:
     """Find exact variable-body lowerings of an inlined countdown call."""
@@ -9407,6 +9513,20 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         bpf_call_forest_must_stack_pointer_registers(
             code, selected, direct_sites, preserved_places,
             set(forest_roots) | {entry["id"]})
+    caller_stack_self_pointer_candidates = []
+    for owner in selected:
+        relocation_places = {
+            relocation["target_arena_offset"]
+            for relocation in owner_relocations[owner["id"]]
+        }
+        for candidate in bpf_caller_stack_self_pointer_stores(
+                code, owner,
+                _stack_pointer_entry_must.get(owner["id"], 0),
+                relocation_places):
+            caller_stack_self_pointer_candidates.append({
+                **candidate,
+                "owner_component_identity": owner["id"],
+            })
     bounded_scalar_address_offsets = \
         bpf_bounded_scalar_address_offset_call_sites(
             selected, direct_sites, preserved_places,
@@ -11901,6 +12021,48 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     pointer_projection_accesses = []
 
+    caller_stack_self_pointer_projections = []
+    for candidate in caller_stack_self_pointer_candidates:
+        owner = selected_by_id[candidate["owner_component_identity"]]
+        output_place = (body_offsets[owner["id"]] + candidate["place"] -
+                        owner["arena_offset"])
+        original = candidate["original_sequence"]
+        if program[output_place:output_place + len(original)] != original:
+            fail("caller-stack self-pointer sequence changed before projection")
+        temporary = candidate["temporary_register"]
+        specialized = b"".join((
+            struct.pack("<BBhi", BPF_LDDW,
+                        temporary | BPF_PSEUDO_MAP_VALUE << 4, 0, 1),
+            bytes(8),
+            original[16:24],
+        ))
+        program[output_place:output_place + len(original)] = specialized
+        caller_stack_self_pointer_projections.append({
+            "identity": source_component.stable_id(
+                "upstream-verifier-caller-stack-self-pointer-projection-v1",
+                owner["id"], candidate["place"],
+                candidate["argument_register"],
+                candidate["base_register"], temporary,
+                candidate["pointee_offset"],
+                candidate["destination_offset"], original, specialized),
+            "component_identity": owner["id"],
+            "instruction": output_place // 8,
+            "argument_register": candidate["argument_register"],
+            "base_register": candidate["base_register"],
+            "temporary_register": temporary,
+            "pointee_offset": candidate["pointee_offset"],
+            "destination_offset": candidate["destination_offset"],
+            "original_canonical_bpf_sha256":
+                source_component.sha256_bytes(original),
+            "verifier_projected_bpf_sha256":
+                source_component.sha256_bytes(specialized),
+            "verifier_projection":
+                "caller-stack-self-pointer-map-value-placeholder",
+            "publication_requires_identity_bound_native_self_pointer_store":
+                True,
+            "native_fallback": 0,
+        })
+
     pointer_copy_scalarizations = []
     refused_pointer_copy_scalarizations = []
     # The arena casts this program will carry. Computed before the
@@ -12742,6 +12904,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             masked_pointer_index_projections,
         "verifier_pointer_projection_accesses":
             pointer_projection_accesses,
+        "verifier_caller_stack_self_pointer_projections":
+            caller_stack_self_pointer_projections,
         "compiler_call_relocations": calls,
         "upstream_kfunc_relocations": kfunc_calls,
         "address_relocations": addresses,
