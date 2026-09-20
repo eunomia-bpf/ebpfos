@@ -133,6 +133,24 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
             req.arena_pointer_load_casts(prog, frozenset({0})),
             [(2, 3), (10, 1)])
 
+    def test_shared_load_normalizes_different_pointer_classes(self):
+        # Linux assigns one pointer type to each memory instruction.  The
+        # shared callee is reached first with a slot-1 map value and then with
+        # an arena word loaded through that map.  Both are addressable, but
+        # their join still requires a cast at the callee load.
+        prog = bytearray(
+            mpv_pair(1)
+            + insn(req.BPF_CALL,
+                   regs_byte(req.BPF_PSEUDO_CALL, 0), 0, 5)
+            + mpv_pair(2)
+            + ldx_dword(1, 2, 0)
+            + insn(req.BPF_CALL,
+                   regs_byte(req.BPF_PSEUDO_CALL, 0), 0, 1)
+            + insn(0x95, 0, 0, 0)
+            + ldx_dword(0, 1, 8)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(8, 1)])
+
 
 class ArenaPointerLoweringTest(unittest.TestCase):
     def test_binder_and_cast_are_inserted(self):
@@ -164,7 +182,10 @@ class ArenaPointerLoweringTest(unittest.TestCase):
             + ldx_dword(1, 2, 1360)
             + insn(req.BPF_JA, 0, -3, 0)
             + insn(0x95, 0, 0, 0))
-        _, old_to_new = req.apply_arena_pointer_lowering(prog, 2)
+        # Pin the remap for the one requested cast.  The scanner may also
+        # normalize the loop-carried map-value/arena-word class at old2.
+        _, old_to_new = req.apply_arena_pointer_lowering(
+            prog, 2, casts=[(3, 2)])
         self.assertEqual(old_to_new, [2, 3, 4, 6, 7, 8])
         # The JA (new index 7) must still land on the LDX r2 instruction
         # (new index 4), not on the cast.

@@ -330,14 +330,31 @@ def arena_pointer_load_casts(
     # a 32-bit move, which would truncate such a value). This is recursive:
     # the current-task word yields the task pointer, whose ->cred field is
     # itself such a word.
-    PLAIN, MPV, ARENA, WORD = 0, 1, 2, 3
-    addressable = (MPV, ARENA, WORD)
+    PLAIN, MPV, ARENA, WORD, MIXED = 0, 1, 2, 3, 4
+    addressable = (MPV, ARENA, WORD, MIXED)
     STATE_LEN = 11
     # Stack facts carry a frame depth.  A pseudo-callee can legally receive a
     # pointer into its caller's frame, and Linux preserves the spilled pointer
     # type reached through that argument.
     EMPTY = (tuple([PLAIN] * STATE_LEN), (), ())
-    RANKS = {PLAIN: 0, WORD: 1, MPV: 2, ARENA: 3}
+    RANKS = {PLAIN: 0, WORD: 1, MPV: 2, ARENA: 3, MIXED: 4}
+
+    def merge_class(left: int, right: int) -> int:
+        """Join address classes without hiding a verifier-visible mismatch.
+
+        Linux records one pointer class for each memory instruction.  A load
+        reached with two different addressable classes therefore needs an
+        explicit address-space cast even though either class is independently
+        dereferenceable.  Keep that fact as MIXED instead of selecting the
+        stronger class and losing the required normalization.
+        """
+        if left == right:
+            return left
+        if left == PLAIN:
+            return right
+        if right == PLAIN:
+            return left
+        return MIXED
 
     def successors(index: int) -> list[int]:
         code, ops, off, immediate = instructions[index]
@@ -466,7 +483,9 @@ def arena_pointer_load_casts(
                 # inputs, so propagate the strongest operand class (implicit).
                 best = PLAIN
                 for candidate in (registers[source], registers[destination]):
-                    if candidate in (MPV, ARENA):
+                    if candidate == MIXED:
+                        best = MIXED
+                    elif candidate in (MPV, ARENA) and best != MIXED:
                         best = candidate
                     elif candidate == WORD and best == PLAIN:
                         best = WORD
@@ -485,18 +504,16 @@ def arena_pointer_load_casts(
                 tuple(sorted(frames.items())))
 
     def merge(left, right):
-        # Keep the strongest class any reaching path can produce. An extra cast
-        # is harmless for a value that really is an arena address, and a missed
-        # one fails closed at verification time.
-        ranks = RANKS
-        registers = tuple(
-            a if ranks[a] >= ranks[b] else b
-            for a, b in zip(left[0], right[0]))
+        # Retain mixed pointer classes: Linux requires a single pointer class
+        # at each memory instruction, so choosing either side would suppress
+        # an address-space cast required at the eventual dereference.
+        registers = tuple(merge_class(a, b)
+                          for a, b in zip(left[0], right[0]))
         slots = {}
         right_slots = dict(right[1])
         for offset, value in dict(left[1]).items():
             other = right_slots.get(offset, PLAIN)
-            slots[offset] = value if ranks[value] >= ranks[other] else other
+            slots[offset] = merge_class(value, other)
         for offset, value in right_slots.items():
             if offset not in slots:
                 slots[offset] = value
@@ -537,7 +554,7 @@ def arena_pointer_load_casts(
                 # base.  Its addressed slot class describes the loaded value,
                 # not the base itself, and is consumed by transfer().
                 base = PLAIN if frame is not None else state[0][register]
-                if base == WORD and (index, register) not in seen:
+                if base in (WORD, MIXED) and (index, register) not in seen:
                     seen.add((index, register))
                     found.append((index, register))
             outgoing = transfer(index, state)
@@ -637,7 +654,7 @@ def arena_pointer_load_casts(
         if register is not None and register != BPF_REG_FP:
             frame = dict(state[2]).get(register)
             base = PLAIN if frame is not None else state[0][register]
-            if base == WORD:
+            if base in (WORD, MIXED):
                 contextual_found.add((index, register))
 
         if instructions[index][0] == BPF_EXIT and context:
