@@ -536,6 +536,7 @@ class OmpSidecarAdmissionTest(unittest.TestCase):
         "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
         "bounded_scalar_address_offsets", "call_depth_reductions",
         "constant_countdown_loops", "module", "exact_aligned_copies",
+        "typed_aggregate_copies", "typed_aggregate_call_outputs",
         "koperation_induction_loops", "masked_pointer_indices",
         "mutable_propagations", "pointer_links", "progress_induction",
         "pointer_traversal_loops", "quiescent_retry_chunks",
