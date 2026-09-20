@@ -188,6 +188,14 @@ def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
             entry["displacement"] = displacement
             applied.append(entry)
             continue
+        if reloc.kind == upstream_jit_artifact_kinds()[
+                "koperation_position_independent"]:
+            # The emitter that owns these bytes says they carry no address, so
+            # the move leaves them alone.
+            entry["reason"] = None
+            entry["position_independent"] = True
+            applied.append(entry)
+            continue
         if reloc.kind == upstream_jit_artifact_kinds()["koperation_call"]:
             entry["reason"] = "the KOperation's emitter owns these bytes"
             unresolved.append(entry)
@@ -263,7 +271,10 @@ def upstream_jit_artifact_kinds() -> Mapping[str, int]:
             "arena_user_base": upstream_jit_artifact.RELOC_ARENA_USER_BASE,
             "percpu_offset": upstream_jit_artifact.RELOC_PERCPU_OFFSET,
             "private_stack": upstream_jit_artifact.RELOC_PRIV_STACK,
-            "undescribed": upstream_jit_artifact.RELOC_UNDESCRIBED}
+            "undescribed": upstream_jit_artifact.RELOC_UNDESCRIBED,
+            "thunk_jump": upstream_jit_artifact.RELOC_THUNK_JUMP,
+            "koperation_position_independent":
+                upstream_jit_artifact.RELOC_KOP_CALL_PIC}
 
 
 def unsupported_classes(translated: bytes) -> list[str]:

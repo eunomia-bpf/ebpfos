@@ -18,6 +18,11 @@ INSN = struct.Struct("<BBhi")
 
 BPF_PSEUDO_MAP_FD = 1
 BPF_PSEUDO_CALL = 1
+BPF_PSEUDO_KOP_SIDECAR = 3
+BPF_PSEUDO_KOP_CALL = 4
+BOUNDED_MEMSET_PAYLOAD = 4096
+# the arena user base the compiler service mmaps slot 1 at
+ARENA_BASE = (1 << 44) + (1 << 25)
 BPF_ADDR_SPACE_CAST = 1
 BPF_FUNC_ktime_get_ns = 5
 
@@ -26,7 +31,15 @@ def insn(code, dst=0, src=0, off=0, imm=0):
     return INSN.pack(code, dst | src << 4, off, imm)
 
 
-def program(object_btf_id, subprogram=False, subprograms=0):
+def sidecar(payload):
+    """The payload the KOperation reads out of its sidecar instruction."""
+    if payload & 0xf == 10 or (payload >> 20) >> 32:
+        raise SystemExit("this payload does not fit the sidecar encoding")
+    return insn(0xB7, payload & 0xf, BPF_PSEUDO_KOP_SIDECAR,
+                (payload >> 4) & 0xffff, payload >> 20)
+
+
+def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0):
     body = [
         # r1 = arena map (slot 1); the compiler rewrites the immediate to the fd
         insn(0x18, 1, BPF_PSEUDO_MAP_FD, 0, 1), insn(0, 0, 0, 0, 0),
@@ -37,6 +50,21 @@ def program(object_btf_id, subprogram=False, subprograms=0):
         insn(0xB7, 2, 0, 0, object_btf_id),         # r2 = the btf id to cast to
         insn(0x85, 0, BPF_PSEUDO_CALL, 0, -1),      # patched to the kfunc call
     ]
+    memset_index = 0
+    if memset_btf_id:
+        # A KOperation call: the verifier sees its instantiated expansion, the
+        # JIT emits the operation's own bytes, and a placement has to carry
+        # those bytes. The extent is zero, so the emitted sequence runs without
+        # touching a page this arena has not faulted in.
+        body += [
+            insn(0x18, 1, 0, 0, ARENA_BASE & 0xffffffff),
+            insn(0, 0, 0, 0, ARENA_BASE >> 32),
+            insn(0xB7, 2, 0, 0, 0),                 # r2 = fill byte
+            insn(0xB7, 3, 0, 0, 0),                 # r3 = extent
+            sidecar(BOUNDED_MEMSET_PAYLOAD),
+        ]
+        memset_index = len(body)
+        body.append(insn(0x85, 0, BPF_PSEUDO_KOP_CALL, 0, memset_btf_id))
     if subprograms:
         # A forest the size of the canonical program's: main threads its value
         # through every subprogram, so each one is really called and each one
@@ -80,7 +108,7 @@ def program(object_btf_id, subprogram=False, subprograms=0):
             insn(0x07, 0, 0, 0, 1),                 # r0 += 1
             insn(0x95, 0, 0, 0, 0),                 # exit
         ]
-    return b"".join(body), len(body)
+    return b"".join(body), len(body), memset_index
 
 
 def main():
@@ -93,11 +121,13 @@ def main():
                         help="call a second function, so the program is split")
     parser.add_argument("--subprograms", type=int, default=0,
                         help="call this many functions, for a forest at scale")
+    parser.add_argument("--memset-btf-id", type=int, default=0,
+                        help="call the bounded memset KOperation by this id")
     args = parser.parse_args()
     directory = pathlib.Path(args.output)
     directory.mkdir(parents=True)
-    body, count = program(args.object_btf_id, args.subprogram,
-                          args.subprograms)
+    body, count, memset_index = program(args.object_btf_id, args.subprogram,
+                                        args.subprograms, args.memset_btf_id)
     # locate the call the request asks to be rebound, instead of counting back
     # from the end and breaking whenever the tail changes
     kfunc_index = -1
@@ -115,7 +145,9 @@ def main():
         kfunc_index, *([0] * (MAX_KFUNC - 1)),
         0, 0, 0,
         *([0] * MAX_TERMINAL),
-        0, 0, 0, 0, 0)
+        1 if args.memset_btf_id else 0, args.memset_btf_id,
+        BOUNDED_MEMSET_PAYLOAD if args.memset_btf_id else 0,
+        memset_index, 0)
     (directory / "upstream-jit-request.bin").write_bytes(header + body)
     (directory / "upstream-jit-request.manifest.json").write_text(json.dumps({
         "artifact_kind": "ebpfos-upstream-jit-request",
@@ -126,9 +158,9 @@ def main():
         "scope": "minimal relocation-coverage request",
     }, indent=1) + "\n")
     print("UPSTREAM_JIT_RELOCATION_REQUEST_PASS instructions=%d kfunc_index=%d "
-          "arena_bytes=%d subprogram=%d subprograms=%d"
+          "arena_bytes=%d subprogram=%d subprograms=%d memset_index=%d"
           % (count, kfunc_index, args.arena_bytes, int(args.subprogram),
-             args.subprograms))
+             args.subprograms, memset_index))
 
 
 if __name__ == "__main__":

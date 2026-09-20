@@ -85,6 +85,37 @@ EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1 functions=2
 moved, and comes back incremented. Evidence:
 `results/jit-publish-split-kvm-20260920`.
 
+### At the canonical program's scale, and with its content
+
+`make_request.py --subprograms N` builds a forest of any width: main threads its
+arena word through every subprogram, so each one is really called and really
+returns, and the returned value says so.
+
+```
+functions=1461 jited=80374 relocations=4384 retval=1460 place_ns=60471450
+functions=1025 jited=56394 relocations=3076 retval=1024 place_ns=37461080
+functions=256  jited=14099 relocations=769  retval=255  place_ns=21548061
+```
+
+1461 is the canonical program's component count. Every function moved, every
+call between them was rebound, and the value still came back having passed
+through all of them. The placement costs two RCU grace periods whatever the
+forest size, which is what the tens of milliseconds are.
+
+`--memset-btf-id <id>` adds a bounded-memset KOperation call, which is the kind
+of content the canonical program carries:
+
+```
+functions=1 jited=123 relocations=5 exentries=1 retval=1
+```
+
+A KOperation sequence used to be refused outright, because only the emitter that
+wrote those bytes can know whether they mean the same thing elsewhere. The three
+emitters now declare that they do -- register and immediate code with rel8 jumps
+inside the sequence -- and the placement carries them unchanged, while still
+refusing a sequence that has not said so. Evidence:
+`results/jit-publish-koperation-kvm-20260920`.
+
 The export is read only to decide whether it describes this program: its magic
 and extents, its function table, its jited digest and bytes against the live
 image, every relocation record against the program's own table, and every fixup
