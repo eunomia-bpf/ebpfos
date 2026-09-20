@@ -400,7 +400,8 @@ int main(int argc, char **argv)
 	int input_fd, output_fd, program_fd;
 	unsigned int index;
 
-	if (argc != 3 && (argc != 4 || strcmp(argv[3], "--publish")))
+	if (argc != 3 &&
+	    ((argc != 4 && argc != 5) || strcmp(argv[3], "--publish")))
 		return fail("arguments", NULL);
 	memset(maps, -1, sizeof(maps));
 	input_fd = open(argv[1], O_RDONLY | O_CLOEXEC);
@@ -743,6 +744,12 @@ int main(int argc, char **argv)
 	    close(output_fd))
 		return fail("artifact-write", NULL);
 	if (argc > 3 && !strcmp(argv[3], "--publish")) {
+		/* Placing once says the mechanism works; placing repeatedly says
+		 * it keeps working, which is what a resident runtime needs from
+		 * the allocator and from kallsyms at this many functions.
+		 */
+		unsigned int repeat = argc > 4 ? (unsigned int)atoi(argv[4]) : 1;
+		unsigned int attempt;
 		size_t artifact_bytes = sizeof(artifact) + function_bytes +
 			info.jited_prog_len + info.xlated_prog_len +
 			relocation_bytes + exception_bytes;
@@ -767,10 +774,13 @@ int main(int argc, char **argv)
 		}
 		if (exception_bytes)
 			memcpy(cursor, exentries, exception_bytes);
-		if (publish_placement(program_fd,
-				      request->arena_count ? maps[0] : -1,
-				      image, artifact_bytes))
-			return fail("publish", NULL);
+		if (!repeat)
+			return fail("publish-repeat", NULL);
+		for (attempt = 0; attempt < repeat; attempt++)
+			if (publish_placement(program_fd,
+					      request->arena_count ? maps[0] : -1,
+					      image, artifact_bytes))
+				return fail("publish", NULL);
 	}
 	printf("EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=%u xlated=%u jited=%u "
 	       "ksyms=%u relocs=%u exentries=%u terminal_kop_pairs=%u compiler_calls=1 "

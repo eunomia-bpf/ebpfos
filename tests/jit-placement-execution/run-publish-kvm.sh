@@ -13,6 +13,7 @@ COMPILER=${2:?upstream JIT compiler required}
 REQUEST_DIR=${3:?upstream JIT request directory required}
 RESULT=${4:?new result directory required}
 EXPECT_RETVAL=${5:-1}
+REPEAT=${6:-1}
 BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
 STAGE=$(mktemp -d)
 trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
@@ -25,7 +26,7 @@ cp "$COMPILER" "$STAGE/root/bin/ebpfos-upstream-jit-compiler"
 cp "$REQUEST_DIR/upstream-jit-request.bin" "$STAGE/root/opt/ebpfos/"
 printf '%s\n' '#!/bin/busybox sh' \
 	'/bin/busybox mount -t devtmpfs devtmpfs /dev' \
-	'/bin/ebpfos-upstream-jit-compiler /opt/ebpfos/upstream-jit-request.bin /tmp/artifact.bin --publish' \
+	"/bin/ebpfos-upstream-jit-compiler /opt/ebpfos/upstream-jit-request.bin /tmp/artifact.bin --publish $REPEAT" \
 	'echo compiler_exit=$?' \
 	'/bin/busybox reboot -f' > "$STAGE/root/init"
 chmod +x "$STAGE/root/init"
@@ -34,11 +35,14 @@ chmod +x "$STAGE/root/init"
 printf '%s\n' "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel $KERNEL_OUT/arch/x86/boot/bzImage -initrd initramfs.cpio -append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot" > "$RESULT/command.txt"
 sha256sum "$COMPILER" "$REQUEST_DIR/upstream-jit-request.bin" \
 	"$KERNEL_OUT/arch/x86/boot/bzImage" "$KERNEL_OUT/.config" > "$RESULT/identity.txt"
-timeout 180 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M \
+timeout 600 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M \
 	-kernel "$KERNEL_OUT/arch/x86/boot/bzImage" -initrd "$STAGE/initramfs.cpio" \
 	-append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot \
 	> "$RESULT/stdout.txt" 2> "$RESULT/stderr.txt"
 grep -q '^compiler_exit=0' "$RESULT/stdout.txt"
+# a placement that breaks the machine must not look like a pass
+! grep -qE '^(Oops|BUG:|general protection fault)' "$RESULT/stdout.txt"
+test "$(grep -c 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS' "$RESULT/stdout.txt")" -eq "$REPEAT"
 # The guest console interleaves kernel messages with this line, so the fields
 # are checked individually rather than as one contiguous string.
 grep -q 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1' "$RESULT/stdout.txt"
