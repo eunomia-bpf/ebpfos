@@ -1307,6 +1307,74 @@ define i64 @dispatch(ptr %f, ptr %p) {
         self.assertNotIn('i64 noundef nonnull', text)
 
 
+    def test_a_signature_that_fills_the_argument_registers_is_not_routed(self):
+        # BPF passes arguments in r1-r5 with no stack argument area. The
+        # portal spends one register on the callee, so a five-argument
+        # signature would need six and the backend rejects it outright with
+        # "stack arguments are not supported". Such a site keeps its
+        # indirect call.
+        counts, text, _, _ = self.route(r'''
+define i64 @five(ptr %f, i64 %a, i64 %b, i64 %c, i64 %d, i64 %e) {
+  %r = call i64 %f(i64 %a, i64 %b, i64 %c, i64 %d, i64 %e)
+  ret i64 %r
+}
+''', 'five')
+        self.assertEqual(counts['portals'], 0)
+        self.assertIn('call i64 %f(i64 %a, i64 %b, i64 %c, i64 %d, i64 %e)',
+                      text)
+
+    def test_a_signature_that_leaves_one_register_free_is_routed(self):
+        counts, _, _, _ = self.route(r'''
+define i64 @four(ptr %f, i64 %a, i64 %b, i64 %c, i64 %d) {
+  %r = call i64 %f(i64 %a, i64 %b, i64 %c, i64 %d)
+  ret i64 %r
+}
+''', 'four')
+        self.assertEqual(counts['portals'], 1)
+
+    def test_an_aggregate_argument_is_counted_in_registers(self):
+        # A by-value aggregate can occupy more than one register, so the
+        # budget has to be counted in registers rather than parameters.
+        # {i64, i64, i64, i64} is four registers; with the callee that is
+        # five, leaving no room for the trailing i64.
+        counts, _, _, _ = self.route(r'''
+%struct.quad = type { i64, i64, i64, i64 }
+define i64 @wide(ptr %f, %struct.quad %q, i64 %t) {
+  %r = call i64 %f(%struct.quad %q, i64 %t)
+  ret i64 %r
+}
+''', 'wide')
+        self.assertEqual(counts['portals'], 0)
+
+    def test_every_generated_portal_compiles_for_bpf(self):
+        # The backend is the authority here, so run it. Before the register
+        # rule this emitted "stack arguments are not supported" and
+        # "too many arguments".
+        # The callee comes from a global so the site functions themselves
+        # stay inside the register budget; otherwise the fixture would be
+        # unbuildable for reasons that have nothing to do with portals.
+        bodies = ['@slot = internal global ptr null']
+        for count in range(0, 6):
+            params = ', '.join('i64 %%a%d' % i for i in range(count))
+            bodies.append(
+                'define i64 @site%d(%s) {\n'
+                '  %%f = load ptr, ptr @slot\n'
+                '  %%r = call i64 %%f(%s)\n'
+                '  ret i64 %%r\n}' % (count, params, params))
+        _, text, _, output = self.route('\n'.join(bodies), 'arity')
+        stripped = self.path / 'arity.bpf.ll'
+        stripped.write_text(
+            '\n'.join(line for line in text.splitlines()
+                       if not line.startswith('target datalayout')
+                       and not line.startswith('target triple')))
+        done = subprocess.run(
+            ['clang-18', '-target', 'bpf', '-mcpu=v3', '-O2', '-c',
+             str(stripped), '-o', str(self.path / 'arity.o')],
+            capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertNotIn('too many arguments', done.stderr)
+        self.assertNotIn('stack arguments are not supported', done.stderr)
+
     def test_a_portal_costs_exactly_one_frame_on_its_path(self):
         # The portal is a real call, so a path through it is one frame
         # deeper. That counts against the BPF budget of 8 and is the honest

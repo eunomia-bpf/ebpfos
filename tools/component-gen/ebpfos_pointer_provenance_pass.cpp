@@ -8736,6 +8736,25 @@ std::vector<ClosedWorldDispatch> lower_indirect_calls_to_closed_dispatch(
 // frame budget and is reported so it can be weighed.
 // ---------------------------------------------------------------------------
 
+// BPF has five argument registers, r1 through r5, and no stack argument
+// area. An argument occupies one register per eight bytes, so an aggregate
+// passed by value can take several.
+static constexpr unsigned bpf_argument_registers = 5;
+
+unsigned call_argument_registers(LLVMModuleRef module, LLVMTypeRef signature) {
+    const LLVMTargetDataRef layout = LLVMGetModuleDataLayout(module);
+    const unsigned count = LLVMCountParamTypes(signature);
+    std::vector<LLVMTypeRef> parameters(count);
+    if (count)
+        LLVMGetParamTypes(signature, parameters.data());
+    unsigned registers = 0;
+    for (LLVMTypeRef parameter : parameters) {
+        const unsigned long long bytes = LLVMABISizeOfType(layout, parameter);
+        registers += static_cast<unsigned>((bytes + 7) / 8);
+    }
+    return registers;
+}
+
 struct TypedIndirectPortal {
     std::string portal;
     std::string signature;
@@ -8755,6 +8774,17 @@ std::vector<TypedIndirectPortal> route_indirect_calls_through_typed_portals(
         LLVMTypeRef signature = LLVMGetCalledFunctionType(site.call);
         if (!signature || LLVMIsFunctionVarArg(signature))
             continue;   // a portal cannot forward a variadic argument list
+        // BPF passes arguments in r1-r5 and has no stack argument area, so a
+        // call needs at most five registers. The portal spends one of them on
+        // the callee, leaving four for the original arguments. A signature
+        // that already fills five cannot be routed -- the backend rejects the
+        // six-argument call outright with "stack arguments are not supported"
+        // -- so it keeps its indirect call unchanged. Counted in registers
+        // rather than parameters, because an aggregate passed by value can
+        // occupy more than one.
+        if (call_argument_registers(module, signature) + 1 >
+            bpf_argument_registers)
+            continue;
         if (LLVMIsAInvokeInst(site.call) ||
             LLVMGetTailCallKind(site.call) == llvm_tail_call_kind_must_tail)
             continue;
