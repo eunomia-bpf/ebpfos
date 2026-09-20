@@ -1,0 +1,18 @@
+Authentic four-vCPU verifier/JIT gate with 8192M guest memory.
+
+Request SHA-256:
+  01a211312d5c508bb34b55e8ee7fe0f645a0012440e7724eb0451213075ae2f1
+Frozen 65ff bzImage SHA-256:
+  ee71f7e5445afe378295a4f764332b4de333cbcd12a7b90b4ed54208c069ee42
+
+The request passes the frozen-kernel identity audit and retains the
+path_init -> nd_jump_root -> set_root call chain. With enough guest memory,
+the unchanged upstream verifier reaches its actual limit rather than being
+OOM-killed:
+
+  BPF program is too large. Processed 1000001 insn
+  processed 1000001 insns (limit 1000000) max_states_per_insn 4
+  total_states 56972 peak_states 167794 mark_read 0
+
+No program was admitted or JITed, so this result does not authorize runtime
+publication or any BusyBox success claim.

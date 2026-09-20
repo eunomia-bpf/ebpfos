@@ -1,0 +1,1 @@
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 8192M -kernel .build/kernel-x86_64-jitplace-snapshot-65ff/arch/x86/boot/bzImage -initrd initramfs.cpio -append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot
