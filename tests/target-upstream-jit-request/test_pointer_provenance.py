@@ -6125,9 +6125,19 @@ entry:
           r"define[^@]*@reject_stack_pointer_identity\([^}]+\}",
           transformed_ir)
       self.assertIsNotNone(stack_identity_body)
-      self.assertRegex(stack_identity_body.group(0),
-                       re.compile(r"call .*@pointer_bucket"))
+      # The stack-derived-pointer negative is a value property, not a
+      # call-boundary shape: the pass inliners may erase the pointer_bucket
+      # boundary, so assert the substance at the payload level (robust to
+      # inlining), not by regex on a transient IR shape.
       self.assertNotIn("ebpfos.identity", stack_identity_body.group(0))
+      self.assertFalse(
+          any(
+              "reject_stack_pointer_identity" in record.get(
+                  "source_functions", [])
+              or record.get("caller_function") ==
+              "reject_stack_pointer_identity"
+              for record in payload["arena_pointer_identities"]),
+          "an arena pointer identity was minted for the stack-derived pointer")
       self.assertIn(read_only_return["relocation_symbol"], transformed_ir)
       bpf_object = tmp_path / "transformed.o"
       subprocess.run(
