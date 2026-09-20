@@ -83,6 +83,8 @@ LDX_DW = 0x79         # class 1 (LDX), 64-bit
 STX_DW = 0x7b         # class 3 (STX), 64-bit
 EXIT = 0x95           # class 5 (JMP)
 JLT = 0xa5            # class 5, unsigned <
+JNE = 0x55            # class 5, !=
+JGE = 0x35            # class 5, unsigned >=
 JEQ = 0x15            # class 5, ==
 JA = 0x05             # class 5, unconditional
 CALL = 0x85          # class 0 (JMP), helper call (args in r1..r5)
@@ -932,6 +934,100 @@ class PseudoCallWriteEffectTest(unittest.TestCase):
         self.assertEqual(zmem[(0, out_disp)], 0,
                          "the created cell holds the written zero, which is "
                          "distinct from an uncreated cell")
+
+
+class GuardReachPathJoinTest(unittest.TestCase):
+    """The required reachability contract is *single-edge*, not set-based:
+    ``bpf_nonnull_guard_reaches`` returns the one packed guard whose
+    non-NULL edge, deleted, disconnects the conversion from the entry.
+
+    A two-guard split - guard A on the high path, guard B on the low
+    path, both crossing the conversion - is *refused* even though every
+    path to the conversion is guarded: no single edge dominates all
+    paths.  The native semantics are safe (a NULL caller is diverted on
+    every path), but the module's contract does not model "a set of
+    guards each crossing a path"; it requires one edge that does.  This
+    pins the executable counterexample against the live predicate, and
+    the single-guard control pins the admitted shape, so a future
+    set-based generalization (or a silent weakening to
+    "some guard dominates one path") is caught.
+    """
+
+    @classmethod
+    def _two_guard_body(cls):
+        """Two disjoint guards on r1, split by value.  The high path
+        (r1 >= 8) crosses guard A; the low path (r1 < 8) crosses guard B;
+        both reach the conversion.  ``JLT r1, 8`` is the split, not a
+        guard: on its non-NULL edge it diverges onto the low path, so it
+        cannot dominate the conversion by itself."""
+        return b"".join((
+            _ins(JLT, dst=1, off=1, imm=8),     # 0: r1 < 8 -> 2 (B); else 1 (A)
+            _ins(JNE, dst=1, off=2, imm=0),     # 1: guard A: r1 != 0 -> 4; else 2
+            _ins(JNE, dst=1, off=1, imm=0),     # 2: guard B: r1 != 0 -> 4; else 3
+            _ins(EXIT),                          # 3: error
+            _ins(MOV64_REG, dst=8, src=1),      # 4: conversion
+            _ins(EXIT),
+        ))
+
+    def test_two_guard_split_is_refused(self) -> None:
+        """Each guard covers a disjoint path; deleting either guard's
+        non-NULL edge still leaves the conversion reachable - no single
+        edge dominates all paths, so the single-edge contract refuses the
+        candidate even though every path to the conversion is guarded."""
+        body = self._two_guard_body()
+        owner = {"id": "t", "aliases": ["t"], "arena_offset": 0,
+                 "bytes": len(body)}
+        lineage = request.bpf_must_pointer_registers_before(
+            body, owner, set(), set(), 1 << 1)
+        conversion = 4
+        self.assertIsNone(
+            request.bpf_nonnull_guard_reaches(
+                body, lineage, 0, conversion, 1),
+            "a two-guard path split has no single dominating edge")
+        self.assertTrue(request.bpf_body_reaches_without_edge(
+            body, conversion, 1, 0),
+            "deleting guard A's non-NULL edge leaves path B open")
+        self.assertTrue(request.bpf_body_reaches_without_edge(
+            body, conversion, 2, 0),
+            "deleting guard B's non-NULL edge leaves path A open")
+
+    def test_single_guard_dominance_is_admitted(self) -> None:
+        """Control: one guard whose non-NULL edge every path crosses is
+        admitted - the single-edge contract's accept case, pinned against
+        the same live predicate."""
+        body = b"".join((
+            _ins(JNE, dst=1, off=1, imm=0),     # 0: r1 != 0 -> 2; else 1
+            _ins(EXIT),                          # 1: error
+            _ins(MOV64_REG, dst=8, src=1),      # 2: conversion
+            _ins(EXIT),
+        ))
+        owner = {"id": "t", "aliases": ["t"], "arena_offset": 0,
+                 "bytes": len(body)}
+        lineage = request.bpf_must_pointer_registers_before(
+            body, owner, set(), set(), 1 << 1)
+        self.assertEqual(
+            request.bpf_nonnull_guard_reaches(body, lineage, 0, 2, 1),
+            0,
+            "a single dominating guard must be admitted")
+
+    def test_under_proofing_guard_is_refused(self) -> None:
+        """A guard whose immediate proves the wrong bound is refused:
+        ``JLT r1, 0`` proves r1 >= 0 on fall-through, not non-NULL
+        (lower bound 1), so the candidate is not admitted even though the
+        guard dominates the conversion."""
+        body = b"".join((
+            _ins(JLT, dst=1, off=2, imm=0),     # 0: r1 < 0 -> 2; else 2
+            _ins(EXIT),                          # 1: error
+            _ins(MOV64_REG, dst=8, src=1),      # 2: conversion
+            _ins(EXIT),
+        ))
+        owner = {"id": "t", "aliases": ["t"], "arena_offset": 0,
+                 "bytes": len(body)}
+        lineage = request.bpf_must_pointer_registers_before(
+            body, owner, set(), set(), 1 << 1)
+        self.assertIsNone(
+            request.bpf_nonnull_guard_reaches(body, lineage, 0, 2, 1),
+            "a guard that proves r1 >= 0 is not a non-NULL proof")
 
 
 if __name__ == "__main__":
