@@ -106,6 +106,33 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
             + insn(0x95, 0, 0, 0))
         self.assertEqual(req.arena_pointer_load_casts(prog), [(9, 1)])
 
+    def test_callee_copy_to_caller_aggregate_survives_return(self):
+        # The callee copies one authenticated arena word between two regions
+        # of its caller's frame.  The returned destination word must retain
+        # its class; neither the caller stack address nor an unrelated scalar
+        # is cast.
+        prog = bytearray(
+            mpv_pair(3)
+            + ldx_dword(3, 3, 0)
+            + insn(req.BPF_STX_DW, regs_byte(3, req.BPF_REG_FP), -8, 0)
+            + insn(req.BPF_MOV64_REG,
+                   regs_byte(req.BPF_REG_FP, 1), 0, 0)
+            + insn(0x07, regs_byte(0, 1), 0, -24)
+            + insn(req.BPF_MOV64_REG,
+                   regs_byte(req.BPF_REG_FP, 2), 0, 0)
+            + insn(0x07, regs_byte(0, 2), 0, -8)
+            + insn(req.BPF_CALL,
+                   regs_byte(req.BPF_PSEUDO_CALL, 0), 0, 3)
+            + ldx_dword(1, req.BPF_REG_FP, -24)
+            + ldx_dword(1, 1, 48)
+            + insn(0x95, 0, 0, 0)
+            + ldx_dword(3, 2, 0)
+            + insn(req.BPF_STX_DW, regs_byte(3, 1), 0, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(
+            req.arena_pointer_load_casts(prog, frozenset({0})),
+            [(2, 3), (10, 1)])
+
 
 class ArenaPointerLoweringTest(unittest.TestCase):
     def test_binder_and_cast_are_inserted(self):

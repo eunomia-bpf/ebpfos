@@ -603,7 +603,82 @@ def arena_pointer_load_casts(
             break
 
     _, casts = run(entry_order)
-    return sorted(casts)
+
+    def returned_state(callee_state, caller_state):
+        """Apply a callee's writes through caller-frame pointers on return."""
+        registers = list(caller_state[0])
+        registers[0] = callee_state[0][0]
+        for register in range(1, 6):
+            registers[register] = PLAIN
+        slots = dict(caller_state[1])
+        for (depth, offset), value in dict(callee_state[1]).items():
+            if depth:
+                slots[(depth - 1, offset)] = value
+        return (tuple(registers), tuple(sorted(slots.items())),
+                caller_state[2])
+
+    # The context-insensitive pass above is enough for register returns and
+    # direct spills.  A source aggregate out-parameter is different: a callee
+    # may write pointer words through a pointer into an ancestor BPF frame, and
+    # the caller reloads them after return.  Follow real pseudo-call/return
+    # edges once, retaining the existing verifier frame limit, so those writes
+    # reach the caller without assigning pointer meaning from a symbol name or
+    # numeric value.  Classes still originate only at authenticated arena/map
+    # roots and are transported by the actual load/store instructions.
+    contextual_incoming = {(0, ()): EMPTY}
+    contextual_worklist = [(0, ())]
+    saved_callers = {}
+    contextual_found = set(casts)
+    while contextual_worklist:
+        index, context = contextual_worklist.pop()
+        state = contextual_incoming[(index, context)]
+        register = memory_base(index)
+        if register is not None and register != BPF_REG_FP:
+            frame = dict(state[2]).get(register)
+            base = PLAIN if frame is not None else state[0][register]
+            if base == WORD:
+                contextual_found.add((index, register))
+
+        if instructions[index][0] == BPF_EXIT and context:
+            call_site = context[-1]
+            caller_key = (call_site, context[:-1])
+            caller_state = saved_callers.get(caller_key)
+            if caller_state is None:
+                continue
+            edges = [(call_site + 1, context[:-1],
+                      returned_state(state, caller_state))]
+        else:
+            call_edge = call_target(index)
+            if call_edge is not None and len(context) + 1 < UPSTREAM_MAX_CALL_FRAMES:
+                caller_key = (index, context)
+                previous = saved_callers.get(caller_key)
+                saved_callers[caller_key] = (state if previous is None
+                                              else merge(previous, state))
+                callee_state = (
+                    state[0],
+                    tuple(sorted(((depth + 1, offset), value)
+                                 for (depth, offset), value
+                                 in dict(state[1]).items()
+                                 if depth + 1 < UPSTREAM_MAX_CALL_FRAMES)),
+                    tuple(sorted((reg, (depth + 1, offset))
+                                 for reg, (depth, offset)
+                                 in dict(state[2]).items()
+                                 if depth + 1 < UPSTREAM_MAX_CALL_FRAMES)))
+                edges = [(call_edge, context + (index,), callee_state)]
+            else:
+                outgoing = transfer(index, state)
+                edges = [(target, context, outgoing)
+                         for target in successors(index)
+                         if 0 <= target < total]
+        for target, target_context, edge in edges:
+            key = (target, target_context)
+            previous = contextual_incoming.get(key)
+            merged = edge if previous is None else merge(previous, edge)
+            if merged != previous:
+                contextual_incoming[key] = merged
+                contextual_worklist.append(key)
+
+    return sorted(contextual_found)
 
 
 def dedupe_arena_pointer_casts(
@@ -5936,8 +6011,9 @@ def validate_exact_aligned_copies(records: Any) -> list[dict[str, Any]]:
                 not record["caller_function"] or
                 not isinstance(record["identity"], str) or
                 not record["identity"] or
-                record["callee_function"] !=
-                "__ebpfos_component_llvm_memcpy_p0_p0_i64" or
+                record["callee_function"] not in {
+                    "__ebpfos_component_llvm_memcpy_p0_p0_i64",
+                    "llvm.memcpy.p0.p0.i64"} or
                 not isinstance(record["call_instruction_ordinal"], int) or
                 isinstance(record["call_instruction_ordinal"], bool) or
                 record["call_instruction_ordinal"] <= 0 or
@@ -6958,7 +7034,8 @@ def load_pointer_provenance(
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
-            "exact_aligned_copies",
+            "exact_aligned_copies", "typed_aggregate_copies",
+            "typed_aggregate_call_outputs",
             "koperation_induction_loops",
             "masked_pointer_indices",
             "mutable_propagations", "pointer_links", "progress_induction",
@@ -6987,6 +7064,14 @@ def load_pointer_provenance(
     validate_bounded_scalar_address_offsets(
         payload["bounded_scalar_address_offsets"])
     validate_exact_aligned_copies(payload["exact_aligned_copies"])
+    try:
+        target_successor_image.validate_typed_aggregate_copies(
+            payload["typed_aggregate_copies"],
+            payload["exact_aligned_copies"])
+        target_successor_image.validate_typed_aggregate_call_outputs(
+            payload["typed_aggregate_call_outputs"])
+    except target_successor_image.ImageError as error:
+        fail(str(error))
     validate_terminal_effect_calls(payload["terminal_effect_calls"])
     validate_terminal_sink_loops(payload["terminal_sink_loops"])
     validate_read_consistency_retry_loops(
@@ -7420,7 +7505,6 @@ def load_pointer_provenance(
     ] if isinstance(arena_member_pointers, list) else []
     if (
             not isinstance(arena_member_pointers, list) or
-            not arena_member_pointers or
             any(not isinstance(record, dict) or
                 set(record) != arena_member_required
                 for record in arena_member_pointers) or
