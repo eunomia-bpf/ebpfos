@@ -12,6 +12,7 @@ KERNEL_OUT=${1:?kernel output required}
 COMPILER=${2:?upstream JIT compiler required}
 REQUEST_DIR=${3:?upstream JIT request directory required}
 RESULT=${4:?new result directory required}
+EXPECT_RETVAL=${5:-1}
 BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
 STAGE=$(mktemp -d)
 trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
@@ -41,4 +42,5 @@ grep -q '^compiler_exit=0' "$RESULT/stdout.txt"
 grep -q 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1 ' "$RESULT/stdout.txt"
 # the program returns what the arena held plus one, so a placed run that says
 # nothing about its input would not produce this
-grep -qE 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS .* retval=1([^0-9]|$)' "$RESULT/stdout.txt"
+grep -qE "EBPFOS_UPSTREAM_JIT_PUBLISH_PASS .* retval=$EXPECT_RETVAL([^0-9]|\$)" \
+	"$RESULT/stdout.txt"

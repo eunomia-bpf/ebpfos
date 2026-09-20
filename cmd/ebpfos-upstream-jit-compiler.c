@@ -345,11 +345,12 @@ static int publish_placement(int program_fd, int arena_fd,
 	close(control);
 	printf("EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=%u functions=%u "
 	       "source=%llx placed=%llx jited=%u relocations=%u exentries=%u "
-	       "retval=%u\n",
+	       "retval=%u place_ns=%llu\n",
 	       request.authenticated, request.functions,
 	       (unsigned long long)request.source_address,
 	       (unsigned long long)request.placed_address, request.jited_bytes,
-	       request.relocations, request.exentries, request.retval);
+	       request.relocations, request.exentries, request.retval,
+	       (unsigned long long)request.place_ns);
 	return 0;
 }
 
