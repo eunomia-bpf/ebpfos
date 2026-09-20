@@ -332,6 +332,7 @@ def arena_pointer_load_casts(
     # itself such a word.
     PLAIN, MPV, ARENA, WORD, MIXED = 0, 1, 2, 3, 4
     addressable = (MPV, ARENA, WORD, MIXED)
+    FRAME_UNKNOWN = 1 << 60
     STATE_LEN = 11
     # Stack facts carry a frame depth.  A pseudo-callee can legally receive a
     # pointer into its caller's frame, and Linux preserves the spilled pointer
@@ -432,8 +433,13 @@ def arena_pointer_load_casts(
             pass
         elif code in (BPF_LDX_B, BPF_LDX_H, BPF_LDX_W, BPF_LDX_DW):
             frame = ((0, 0) if source == BPF_REG_FP else frames.get(source))
-            base = (slots.get((frame[0], frame[1] + off), PLAIN)
-                    if frame is not None else registers[source])
+            if frame is not None:
+                exact = (frame[0], (FRAME_UNKNOWN if frame[1] == FRAME_UNKNOWN
+                                    else frame[1] + off))
+                base = slots.get(
+                    exact, slots.get((frame[0], FRAME_UNKNOWN), PLAIN))
+            else:
+                base = registers[source]
             # A 64-bit or 32-bit load of a stored pointer word yields the
             # value the addr_space_cast rebuilds into a user-arena address:
             # the pinned x86 JIT (bpf_jit_comp.c insn_is_cast_user) emits
@@ -448,7 +454,11 @@ def arena_pointer_load_casts(
             frame = ((0, 0) if destination == BPF_REG_FP
                      else frames.get(destination))
             if frame is not None:
-                slots[(frame[0], frame[1] + off)] = registers[source]
+                slot_offset = (FRAME_UNKNOWN if frame[1] == FRAME_UNKNOWN
+                               else frame[1] + off)
+                key = (frame[0], slot_offset)
+                previous = slots.get(key, PLAIN)
+                slots[key] = merge_class(previous, registers[source])
         elif code in (BPF_ST_MEM_W, BPF_ST_MEM_DW, 0x6a, 0x72):
             pass
         elif code == BPF_CALL:
@@ -493,8 +503,21 @@ def arena_pointer_load_casts(
                 if destination in frames:
                     if not (code & 0x08) and (code & 0xf0) in (0x00, 0x10):
                         depth, displacement = frames[destination]
-                        delta = immediate if (code & 0xf0) == 0x00 else -immediate
-                        frames[destination] = (depth, displacement + delta)
+                        delta = (immediate if (code & 0xf0) == 0x00
+                                 else -immediate)
+                        frames[destination] = (
+                            depth,
+                            FRAME_UNKNOWN if displacement == FRAME_UNKNOWN
+                            else displacement + delta)
+                    elif ((code & 0xf0) == 0x00 and code & 0x08 and
+                          source not in frames):
+                        # A verifier-refined scalar index preserves the stack
+                        # frame but not one statically exact displacement.
+                        # Stores through it feed the frame wildcard slot; a
+                        # later load inherits that class only if it is used as
+                        # a memory base and therefore needs normalization.
+                        depth, _ = frames[destination]
+                        frames[destination] = (depth, FRAME_UNKNOWN)
                     else:
                         frames.pop(destination, None)
             else:

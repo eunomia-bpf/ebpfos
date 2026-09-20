@@ -151,6 +151,30 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
             + insn(0x95, 0, 0, 0))
         self.assertEqual(req.arena_pointer_load_casts(prog), [(8, 1)])
 
+    def test_dynamic_callee_store_marks_caller_frame_pointer_word(self):
+        # A callee writes an arena word through a register-indexed pointer into
+        # its caller's frame.  Static analysis cannot name one exact slot, but
+        # the frame identity survives and the caller's later loaded/dereferenced
+        # word must be normalized.
+        prog = bytearray(
+            mpv_pair(3)
+            + ldx_dword(2, 3, 0)
+            + insn(req.BPF_MOV64_REG,
+                   regs_byte(req.BPF_REG_FP, 1), 0, 0)
+            + insn(0x07, regs_byte(0, 1), 0, -16)
+            + insn(req.BPF_CALL,
+                   regs_byte(req.BPF_PSEUDO_CALL, 0), 0, 3)
+            + ldx_dword(1, req.BPF_REG_FP, -16)
+            + ldx_dword(0, 1, 8)
+            + insn(0x95, 0, 0, 0)
+            + insn(req.BPF_MOV64_REG, regs_byte(1, 6), 0, 0)
+            + insn(req.BPF_MOV64_REG, regs_byte(2, 7), 0, 0)
+            + insn(req.BPF_MOV64_IMM, 3, 0, 0)
+            + insn(req.BPF_ADD64_REG, regs_byte(3, 6), 0, 0)
+            + insn(req.BPF_STX_DW, regs_byte(7, 6), 0, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(7, 1)])
+
 
 class ArenaPointerLoweringTest(unittest.TestCase):
     def test_binder_and_cast_are_inserted(self):
