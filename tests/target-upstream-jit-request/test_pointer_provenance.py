@@ -341,6 +341,89 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_typed_aggregate_copy_schema_binds_every_pointer_field(self):
+    exact = [{
+        "caller_function": "copy_pair",
+        "call_instruction_ordinal": 7,
+        "callee_function": "__ebpfos_component_llvm_memcpy_p0_p0_i64",
+        "copy_length": 24,
+        "destination_alignment": 8,
+        "destination_dereferenceable_bytes": 24,
+        "source_alignment": 8,
+        "source_dereferenceable_bytes": 24,
+    }]
+    relation = {
+        "aggregate_type": (
+            "llvm-abi-aggregate-v1:size=24;pointers=0:8:0,16:8:0"),
+        "call_instruction_ordinal": 7,
+        "callee_function": "__ebpfos_component_llvm_memcpy_p0_p0_i64",
+        "caller_function": "copy_pair",
+        "copy_length": 24,
+        "destination_alignment": 8,
+        "destination_dereferenceable_bytes": 24,
+        "fail_closed_on_ambiguity": True,
+        "identity": (
+            "llvm-typed-aggregate-copy:copy_pair:7->"
+            "__ebpfos_component_llvm_memcpy_p0_p0_i64:24"),
+        "output_parameter_index": -1,
+        "pointer_fields": [
+            {"address_space": 0, "offset": 0, "width": 8},
+            {"address_space": 0, "offset": 16, "width": 8},
+        ],
+        "relation_kind": "typed-aggregate-pointer-copy",
+        "source_alignment": 8,
+        "source_dereferenceable_bytes": 24,
+        "transform": "authentication-only-no-ir-rewrite",
+        "write_effect": "exact-source-pointer-field-copy",
+    }
+    self.assertEqual(
+        successor_image.validate_typed_aggregate_copies([relation], exact),
+        [relation])
+    for fields in (
+        relation["pointer_fields"][:1],
+        list(reversed(relation["pointer_fields"])),
+        relation["pointer_fields"] + [relation["pointer_fields"][0]],
+        [{"address_space": 0, "offset": 24, "width": 8}],
+    ):
+      rejected = dict(relation, pointer_fields=fields)
+      with self.assertRaises(successor_image.ImageError):
+        successor_image.validate_typed_aggregate_copies([rejected], exact)
+
+  def test_typed_aggregate_call_output_binds_callee_copy(self):
+    relation = {
+        "aggregate_type": (
+            "llvm-abi-aggregate-v1:size=16;pointers=0:8:0,8:8:0"),
+        "call_instruction_ordinal": 11,
+        "callee_function": "fill_pair",
+        "caller_function": "consume_pair",
+        "copy_length": 16,
+        "fail_closed_on_ambiguity": True,
+        "identity": (
+            "llvm-typed-aggregate-call-output:consume_pair:11->"
+            "fill_pair:2:7"),
+        "output_parameter_index": 2,
+        "pointer_fields": [
+            {"address_space": 0, "offset": 0, "width": 8},
+            {"address_space": 0, "offset": 8, "width": 8},
+        ],
+        "relation_kind": "typed-aggregate-call-output",
+        "source_copy_instruction_ordinal": 7,
+        "transform": "authentication-only-no-ir-rewrite",
+        "write_effect": "callee-source-exact-pointer-field-copy",
+    }
+    self.assertEqual(
+        successor_image.validate_typed_aggregate_call_outputs([relation]),
+        [relation])
+    for field, value in (
+        ("output_parameter_index", -1),
+        ("source_copy_instruction_ordinal", 0),
+        ("aggregate_type", "llvm-abi-aggregate-v1:size=16;pointers=0:8:0"),
+        ("write_effect", "invented-output"),
+    ):
+      rejected = dict(relation, **{field: value})
+      with self.assertRaises(successor_image.ImageError):
+        successor_image.validate_typed_aggregate_call_outputs([rejected])
+
   def test_arena_member_cast_reuses_source_failure_effect(self):
     source = PASS.read_text()
     member_discovery = source[

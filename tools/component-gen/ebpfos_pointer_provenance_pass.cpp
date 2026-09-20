@@ -173,6 +173,7 @@ LLVMTypeRef LLVMGetElementType(LLVMTypeRef);
 unsigned long long LLVMGetArrayLength2(LLVMTypeRef);
   LLVMTypeRef LLVMGetGEPSourceElementType(LLVMValueRef);
   const char *LLVMGetStructName(LLVMTypeRef);
+  LLVMTypeRef LLVMGetTypeByName2(LLVMContextRef, const char *);
   int LLVMIsAConstant(LLVMValueRef);
   LLVMTypeRef LLVMInt8TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt32TypeInContext(LLVMContextRef);
@@ -956,6 +957,9 @@ struct CallDepthReduction {
     unsigned source_instruction_count = 0;
 };
 
+int direct_parameter_index(LLVMValueRef function, LLVMValueRef value);
+std::string parameter_object_type_name(LLVMValueRef parameter);
+
 struct ReadOnlyPointerReturn {
     LLVMValueRef caller = nullptr;
     LLVMValueRef callee = nullptr;
@@ -1014,6 +1018,15 @@ struct StackLocalCopy {
 };
 
 struct ExactAlignedCopy {
+    struct PointerField {
+      uint64_t offset = 0;
+      uint64_t width = 0;
+      unsigned address_space = 0;
+      bool operator==(const PointerField &other) const {
+        return offset == other.offset && width == other.width &&
+            address_space == other.address_space;
+      }
+    };
     LLVMValueRef caller = nullptr;
     LLVMValueRef callee = nullptr;
     LLVMValueRef call = nullptr;
@@ -1027,6 +1040,20 @@ struct ExactAlignedCopy {
     unsigned load_count = 0;
     unsigned store_count = 0;
     unsigned call_instruction_ordinal = 0;
+    int output_parameter_index = -1;
+    std::vector<PointerField> pointer_fields;
+    std::string aggregate_type_name;
+};
+
+struct TypedAggregateCallOutput {
+  LLVMValueRef caller = nullptr;
+  LLVMValueRef callee = nullptr;
+  unsigned call_instruction_ordinal = 0;
+  unsigned source_copy_instruction_ordinal = 0;
+  unsigned output_parameter_index = 0;
+  uint64_t copy_length = 0;
+  std::string aggregate_type_name;
+  std::vector<ExactAlignedCopy::PointerField> pointer_fields;
 };
 
 struct BoundedScalarAddressOffset {
@@ -4413,12 +4440,111 @@ std::vector<StackLocalCopy> lower_exact_stack_local_copies(
   return relations;
 }
 
-bool analyze_exact_aligned_copy(LLVMValueRef caller, LLVMValueRef call,
+LLVMTypeRef exact_aggregate_pointer_type(LLVMValueRef pointer) {
+  if (LLVMIsAAllocaInst(pointer))
+    return LLVMGetAllocatedType(pointer);
+  if (!LLVMIsAGetElementPtrInst(pointer) || LLVMGetNumOperands(pointer) < 2)
+    return nullptr;
+  LLVMTypeRef type = LLVMGetGEPSourceElementType(pointer);
+  for (unsigned operand_index = 2;
+       operand_index < static_cast<unsigned>(LLVMGetNumOperands(pointer));
+       ++operand_index) {
+    LLVMValueRef index_value = LLVMGetOperand(pointer, operand_index);
+    if (!LLVMIsAConstantInt(index_value))
+      return nullptr;
+    const uint64_t index = LLVMConstIntGetZExtValue(index_value);
+    if (LLVMGetTypeKind(type) == 10) {
+      if (index >= LLVMCountStructElementTypes(type))
+        return nullptr;
+      type = LLVMStructGetTypeAtIndex(type, static_cast<unsigned>(index));
+    } else if (LLVMGetTypeKind(type) == 11) {
+      if (index >= LLVMGetArrayLength2(type))
+        return nullptr;
+      type = LLVMGetElementType(type);
+    } else {
+      return nullptr;
+    }
+  }
+  return type;
+}
+
+bool collect_pointer_fields(
+    LLVMTargetDataRef layout, LLVMTypeRef type, uint64_t base,
+    std::vector<ExactAlignedCopy::PointerField> &fields,
+    unsigned depth = 0) {
+  static constexpr unsigned maximum_depth = 16;
+  static constexpr unsigned maximum_fields = 512;
+  if (!type || depth >= maximum_depth || fields.size() >= maximum_fields)
+    return false;
+  const int kind = LLVMGetTypeKind(type);
+  if (kind == 12) {
+    const uint64_t width = LLVMABISizeOfType(layout, type);
+    if (!width)
+      return false;
+    fields.push_back({base, width, LLVMGetPointerAddressSpace(type)});
+    return true;
+  }
+  if (kind == 10) {
+    const unsigned count = LLVMCountStructElementTypes(type);
+    for (unsigned index = 0; index < count; ++index) {
+      const uint64_t offset = LLVMOffsetOfElement(layout, type, index);
+      if (offset > UINT64_MAX - base ||
+          !collect_pointer_fields(layout,
+              LLVMStructGetTypeAtIndex(type, index), base + offset,
+              fields, depth + 1))
+        return false;
+    }
+    return true;
+  }
+  if (kind == 11) {
+    LLVMTypeRef element = LLVMGetElementType(type);
+    const uint64_t stride = LLVMABISizeOfType(layout, element);
+    const uint64_t count = LLVMGetArrayLength2(type);
+    if (count > maximum_fields)
+      return false;
+    for (uint64_t index = 0; index < count; ++index) {
+      uint64_t offset = 0;
+      if (!checked_stack_local_offset_scale(index, stride, offset) ||
+          offset > UINT64_MAX - base ||
+          !collect_pointer_fields(layout, element, base + offset,
+                                  fields, depth + 1))
+        return false;
+    }
+  }
+  // Scalar and padding-bearing leaves do not contribute pointer fields.
+  return true;
+}
+
+std::string aggregate_layout_identity(
+    LLVMTargetDataRef layout, LLVMTypeRef type,
+    const std::vector<ExactAlignedCopy::PointerField> &fields) {
+  // LLVM may merge distinct source structs with identical storage (for
+  // example, struct path and struct list_head).  A merged IR type name is not
+  // an authenticated source type.  Bind the relation to the actual ABI layout
+  // instead: total extent plus every recursively discovered pointer field.
+  std::ostringstream identity;
+  identity << "llvm-abi-aggregate-v1:size=" << LLVMABISizeOfType(layout, type)
+           << ";pointers=";
+  for (size_t index = 0; index < fields.size(); ++index) {
+    if (index)
+      identity << ',';
+    identity << fields[index].offset << ':' << fields[index].width << ':'
+             << fields[index].address_space;
+  }
+  return identity.str();
+}
+
+bool analyze_exact_aligned_copy(LLVMModuleRef module, LLVMValueRef caller,
+                                LLVMValueRef call,
                                 ExactAlignedCopy &relation) {
   static constexpr char memcpy_name[] =
       "__ebpfos_component_llvm_memcpy_p0_p0_i64";
   LLVMValueRef callee = LLVMGetCalledValue(call);
-  if (!callee || !LLVMIsAFunction(callee) || name(callee) != memcpy_name ||
+  const std::string callee_name = callee && LLVMIsAFunction(callee)
+      ? name(callee) : "";
+  if (!callee || !LLVMIsAFunction(callee) ||
+      (callee_name != memcpy_name &&
+       callee_name != "llvm.memcpy.p0.p0.i64") ||
       !canonical_component_memcpy_signature(callee, call))
     return false;
   LLVMValueRef destination = LLVMGetArgOperand(call, 0);
@@ -4467,6 +4593,41 @@ bool analyze_exact_aligned_copy(LLVMValueRef caller, LLVMValueRef call,
       static_cast<unsigned>(copy_length / exact_aligned_copy_word_width);
   relation.store_count = relation.load_count;
   relation.call_instruction_ordinal = instruction_ordinal(caller, call);
+  LLVMTargetDataRef layout = LLVMGetModuleDataLayout(module);
+  LLVMTypeRef destination_type = exact_aggregate_pointer_type(destination);
+  LLVMTypeRef source_type = exact_aggregate_pointer_type(source);
+  const int output_parameter_index =
+      direct_parameter_index(caller, destination);
+  std::string output_parameter_type_name;
+  if (!destination_type && output_parameter_index >= 0) {
+    output_parameter_type_name = parameter_object_type_name(
+        LLVMGetParam(caller, static_cast<unsigned>(output_parameter_index)));
+    if (!output_parameter_type_name.empty())
+      destination_type = LLVMGetTypeByName2(
+          LLVMGetModuleContext(module), output_parameter_type_name.c_str());
+  }
+  std::vector<ExactAlignedCopy::PointerField> destination_fields;
+  std::vector<ExactAlignedCopy::PointerField> source_fields;
+  const bool destination_exact = destination_type &&
+      LLVMABISizeOfType(layout, destination_type) == copy_length &&
+      collect_pointer_fields(layout, destination_type, 0,
+                             destination_fields);
+  const bool source_exact = source_type &&
+      LLVMABISizeOfType(layout, source_type) == copy_length &&
+      collect_pointer_fields(layout, source_type, 0, source_fields);
+  if (destination_exact && source_exact &&
+      destination_fields != source_fields)
+    return false;
+  if (destination_exact && !destination_fields.empty()) {
+    relation.pointer_fields = std::move(destination_fields);
+    relation.aggregate_type_name = aggregate_layout_identity(
+        layout, destination_type, relation.pointer_fields);
+  } else if (source_exact && !source_fields.empty()) {
+    relation.pointer_fields = std::move(source_fields);
+    relation.aggregate_type_name = aggregate_layout_identity(
+        layout, source_type, relation.pointer_fields);
+  }
+  relation.output_parameter_index = output_parameter_index;
   return relation.call_instruction_ordinal > 0 && relation.load_count > 0;
 }
 
@@ -4482,7 +4643,7 @@ std::vector<ExactAlignedCopy> lower_exact_aligned_copies(
         if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
           continue;
         ExactAlignedCopy relation;
-        if (analyze_exact_aligned_copy(caller, call, relation))
+        if (analyze_exact_aligned_copy(module, caller, call, relation))
           relations.push_back(std::move(relation));
       }
     }
@@ -4509,6 +4670,142 @@ std::vector<ExactAlignedCopy> lower_exact_aligned_copies(
     // chooses their widths and scheduling; do not report source-length guesses.
     relation.load_count = relation.store_count = 0;
   }
+  return relations;
+}
+
+std::vector<ExactAlignedCopy> discover_typed_aggregate_copies(
+    LLVMModuleRef module) {
+  std::vector<ExactAlignedCopy> relations;
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller))
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block))
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+          continue;
+        ExactAlignedCopy relation;
+        if (analyze_exact_aligned_copy(module, caller, call, relation) &&
+            !relation.pointer_fields.empty())
+          relations.push_back(std::move(relation));
+      }
+  std::sort(relations.begin(), relations.end(),
+            [](const ExactAlignedCopy &left,
+               const ExactAlignedCopy &right) {
+              if (name(left.caller) != name(right.caller))
+                return name(left.caller) < name(right.caller);
+              if (left.call_instruction_ordinal !=
+                  right.call_instruction_ordinal)
+                return left.call_instruction_ordinal <
+                       right.call_instruction_ordinal;
+              return name(left.callee) < name(right.callee);
+            });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].caller == relations[index].caller &&
+        relations[index - 1].call_instruction_ordinal ==
+            relations[index].call_instruction_ordinal)
+      fail("eBPFOS typed aggregate copy identity is ambiguous");
+  if (relations.empty())
+    fail("eBPFOS typed aggregate pointer copy is absent");
+  return relations;
+}
+
+std::vector<TypedAggregateCallOutput> discover_typed_aggregate_call_outputs(
+    LLVMModuleRef module) {
+  struct OutputCopy {
+    LLVMValueRef callee;
+    unsigned parameter_index;
+    unsigned instruction_ordinal;
+    uint64_t length;
+  };
+  std::vector<OutputCopy> outputs;
+  for (LLVMValueRef callee = LLVMGetFirstFunction(module); callee;
+       callee = LLVMGetNextFunction(callee))
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(callee); block;
+         block = LLVMGetNextBasicBlock(block))
+      for (LLVMValueRef copy = LLVMGetFirstInstruction(block); copy;
+           copy = LLVMGetNextInstruction(copy)) {
+        if (!LLVMIsACallInst(copy) || LLVMGetNumArgOperands(copy) != 4)
+          continue;
+        LLVMValueRef memcpy = LLVMGetCalledValue(copy);
+        const std::string memcpy_name =
+            memcpy && LLVMIsAFunction(memcpy) ? name(memcpy) : "";
+        if (memcpy_name != "__ebpfos_component_llvm_memcpy_p0_p0_i64" &&
+            memcpy_name != "llvm.memcpy.p0.p0.i64")
+          continue;
+        LLVMValueRef extent = LLVMGetArgOperand(copy, 2);
+        LLVMValueRef is_volatile = LLVMGetArgOperand(copy, 3);
+        const int parameter = direct_parameter_index(
+            callee, LLVMGetArgOperand(copy, 0));
+        if (parameter < 0 || !LLVMIsAConstantInt(extent) ||
+            !LLVMIsAConstantInt(is_volatile) ||
+            LLVMConstIntGetZExtValue(is_volatile))
+          continue;
+        const uint64_t length = LLVMConstIntGetZExtValue(extent);
+        if (length < 8 || length > 512 || length % 8 ||
+            callsite_argument_alignment(copy, 0) < 8 ||
+            callsite_argument_alignment(copy, 1) < 8 ||
+            callsite_argument_dereferenceable_bytes(copy, 0) < length ||
+            callsite_argument_dereferenceable_bytes(copy, 1) < length)
+          continue;
+        outputs.push_back({callee, static_cast<unsigned>(parameter),
+                           instruction_ordinal(callee, copy), length});
+      }
+  std::vector<TypedAggregateCallOutput> relations;
+  LLVMTargetDataRef layout = LLVMGetModuleDataLayout(module);
+  for (LLVMValueRef caller = LLVMGetFirstFunction(module); caller;
+       caller = LLVMGetNextFunction(caller))
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(caller); block;
+         block = LLVMGetNextBasicBlock(block))
+      for (LLVMValueRef call = LLVMGetFirstInstruction(block); call;
+           call = LLVMGetNextInstruction(call)) {
+        if (!LLVMIsACallInst(call) || debug_intrinsic_call(call))
+          continue;
+        LLVMValueRef callee = LLVMGetCalledValue(call);
+        for (const OutputCopy &output : outputs) {
+          if (callee != output.callee ||
+              output.parameter_index >= LLVMGetNumArgOperands(call))
+            continue;
+          LLVMTypeRef type = exact_aggregate_pointer_type(
+              LLVMGetArgOperand(call, output.parameter_index));
+          std::vector<ExactAlignedCopy::PointerField> fields;
+          if (!type || LLVMABISizeOfType(layout, type) != output.length ||
+              !collect_pointer_fields(layout, type, 0, fields) ||
+              fields.empty())
+            continue;
+          relations.push_back({
+              caller, callee, instruction_ordinal(caller, call),
+              output.instruction_ordinal, output.parameter_index,
+              output.length, aggregate_layout_identity(layout, type, fields),
+              std::move(fields)});
+        }
+      }
+  std::sort(relations.begin(), relations.end(),
+            [](const TypedAggregateCallOutput &left,
+               const TypedAggregateCallOutput &right) {
+              if (name(left.caller) != name(right.caller))
+                return name(left.caller) < name(right.caller);
+              if (left.call_instruction_ordinal !=
+                  right.call_instruction_ordinal)
+                return left.call_instruction_ordinal <
+                       right.call_instruction_ordinal;
+              if (left.output_parameter_index != right.output_parameter_index)
+                return left.output_parameter_index <
+                       right.output_parameter_index;
+              return left.source_copy_instruction_ordinal <
+                     right.source_copy_instruction_ordinal;
+            });
+  for (size_t index = 1; index < relations.size(); ++index)
+    if (relations[index - 1].caller == relations[index].caller &&
+        relations[index - 1].call_instruction_ordinal ==
+            relations[index].call_instruction_ordinal &&
+        relations[index - 1].output_parameter_index ==
+            relations[index].output_parameter_index &&
+        relations[index - 1].source_copy_instruction_ordinal ==
+            relations[index].source_copy_instruction_ordinal)
+      fail("eBPFOS typed aggregate call-output identity is ambiguous");
+  if (relations.empty())
+    fail("eBPFOS typed aggregate call output is absent");
   return relations;
 }
 
@@ -6582,8 +6879,6 @@ std::vector<ArenaMemberPointer> discover_arena_member_pointers(
       }
     }
   }
-  if (relations.empty())
-    fail("eBPFOS source-derived arena member pointer is absent");
   std::sort(relations.begin(), relations.end(),
             [](const ArenaMemberPointer &left,
                const ArenaMemberPointer &right) {
@@ -9294,6 +9589,10 @@ int main(int argc, char **argv) {
       module, progress_control, relations.front().lowered_instance_count);
   MutableObjectPropagation object_propagation =
       discover_mutable_object_propagation(module, progress_control);
+  const std::vector<ExactAlignedCopy> typed_aggregate_copies =
+      discover_typed_aggregate_copies(module);
+  const std::vector<TypedAggregateCallOutput> typed_aggregate_call_outputs =
+      discover_typed_aggregate_call_outputs(module);
   expose_mutable_loop_progress(context, object_propagation);
   const std::vector<CallDepthReduction> call_depth_reductions =
       inline_identity_bound_pointer_projections(context, object_propagation);
@@ -10195,6 +10494,105 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"exact-aligned-object-copy\"\n"
             << "    }"
             << (index + 1 == exact_aligned_copies.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"typed_aggregate_copies\": [\n";
+  for (size_t index = 0; index < typed_aggregate_copies.size(); ++index) {
+    const ExactAlignedCopy &relation = typed_aggregate_copies[index];
+    const std::string identity =
+        "llvm-typed-aggregate-copy:" + name(relation.caller) + ":" +
+        std::to_string(relation.call_instruction_ordinal) + "->" +
+        name(relation.callee) + ":" +
+        std::to_string(relation.copy_length);
+    sidecar << "    {\n"
+            << "      \"aggregate_type\": \""
+            << escape(relation.aggregate_type_name) << "\",\n"
+            << "      \"call_instruction_ordinal\": "
+            << relation.call_instruction_ordinal << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(relation.callee)) << "\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.caller)) << "\",\n"
+            << "      \"copy_length\": " << relation.copy_length << ",\n"
+            << "      \"destination_alignment\": "
+            << relation.destination_alignment << ",\n"
+            << "      \"destination_dereferenceable_bytes\": "
+            << relation.destination_dereferenceable_bytes << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"output_parameter_index\": "
+            << relation.output_parameter_index << ",\n"
+            << "      \"pointer_fields\": [";
+    for (size_t field_index = 0;
+         field_index < relation.pointer_fields.size(); ++field_index) {
+      const ExactAlignedCopy::PointerField &field =
+          relation.pointer_fields[field_index];
+      sidecar << (field_index ? ", " : "")
+              << "{\"address_space\":" << field.address_space
+              << ",\"offset\":" << field.offset
+              << ",\"width\":" << field.width << "}";
+    }
+    sidecar << "],\n"
+            << "      \"relation_kind\": "
+               "\"typed-aggregate-pointer-copy\",\n"
+            << "      \"source_alignment\": "
+            << relation.source_alignment << ",\n"
+            << "      \"source_dereferenceable_bytes\": "
+            << relation.source_dereferenceable_bytes << ",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\",\n"
+            << "      \"write_effect\": "
+               "\"exact-source-pointer-field-copy\"\n"
+            << "    }"
+            << (index + 1 == typed_aggregate_copies.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"typed_aggregate_call_outputs\": [\n";
+  for (size_t index = 0; index < typed_aggregate_call_outputs.size(); ++index) {
+    const TypedAggregateCallOutput &relation =
+        typed_aggregate_call_outputs[index];
+    const std::string identity =
+        "llvm-typed-aggregate-call-output:" + name(relation.caller) + ":" +
+        std::to_string(relation.call_instruction_ordinal) + "->" +
+        name(relation.callee) + ":" +
+        std::to_string(relation.output_parameter_index) + ":" +
+        std::to_string(relation.source_copy_instruction_ordinal);
+    sidecar << "    {\n"
+            << "      \"aggregate_type\": \""
+            << escape(relation.aggregate_type_name) << "\",\n"
+            << "      \"call_instruction_ordinal\": "
+            << relation.call_instruction_ordinal << ",\n"
+            << "      \"callee_function\": \""
+            << escape(name(relation.callee)) << "\",\n"
+            << "      \"caller_function\": \""
+            << escape(name(relation.caller)) << "\",\n"
+            << "      \"copy_length\": " << relation.copy_length << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"output_parameter_index\": "
+            << relation.output_parameter_index << ",\n"
+            << "      \"pointer_fields\": [";
+    for (size_t field_index = 0;
+         field_index < relation.pointer_fields.size(); ++field_index) {
+      const ExactAlignedCopy::PointerField &field =
+          relation.pointer_fields[field_index];
+      sidecar << (field_index ? ", " : "")
+              << "{\"address_space\":" << field.address_space
+              << ",\"offset\":" << field.offset
+              << ",\"width\":" << field.width << "}";
+    }
+    sidecar << "],\n"
+            << "      \"relation_kind\": "
+               "\"typed-aggregate-call-output\",\n"
+            << "      \"source_copy_instruction_ordinal\": "
+            << relation.source_copy_instruction_ordinal << ",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\",\n"
+            << "      \"write_effect\": "
+               "\"callee-source-exact-pointer-field-copy\"\n"
+            << "    }"
+            << (index + 1 == typed_aggregate_call_outputs.size()
+                    ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"terminal_effect_calls\": [\n";

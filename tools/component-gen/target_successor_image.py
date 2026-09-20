@@ -421,8 +421,9 @@ def validate_exact_aligned_copies(records: Any) -> list[dict[str, Any]]:
                 not record["caller_function"] or
                 not isinstance(record["identity"], str) or
                 not record["identity"] or
-                record["callee_function"] !=
-                "__ebpfos_component_llvm_memcpy_p0_p0_i64" or
+                record["callee_function"] not in {
+                    "__ebpfos_component_llvm_memcpy_p0_p0_i64",
+                    "llvm.memcpy.p0.p0.i64"} or
                 not isinstance(record["call_instruction_ordinal"], int) or
                 isinstance(record["call_instruction_ordinal"], bool) or
                 record["call_instruction_ordinal"] <= 0 or
@@ -464,6 +465,198 @@ def validate_exact_aligned_copies(records: Any) -> list[dict[str, Any]]:
                 record["write_effect"] != "exact-aligned-object-copy" or
                 record["fail_closed_on_ambiguity"] is not True):
             fail("LLVM exact aligned copy sidecar is not admissible")
+    return records
+
+
+TYPED_AGGREGATE_COPY_REQUIRED = {
+    "aggregate_type", "call_instruction_ordinal", "callee_function",
+    "caller_function", "copy_length", "destination_alignment",
+    "destination_dereferenceable_bytes", "fail_closed_on_ambiguity",
+    "identity", "output_parameter_index", "pointer_fields", "relation_kind", "source_alignment",
+    "source_dereferenceable_bytes", "transform", "write_effect",
+}
+TYPED_AGGREGATE_POINTER_FIELD_REQUIRED = {
+    "address_space", "offset", "width",
+}
+
+
+def typed_aggregate_layout_identity(
+        copy_length: int, fields: list[dict[str, Any]]) -> str:
+    return (f"llvm-abi-aggregate-v1:size={copy_length};pointers=" +
+            ",".join(f"{field['offset']}:{field['width']}:"
+                     f"{field['address_space']}" for field in fields))
+
+
+def validate_typed_aggregate_copies(
+        records: Any, exact_copies: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or not records or
+            any(not isinstance(record, dict) or
+                set(record) != TYPED_AGGREGATE_COPY_REQUIRED
+                for record in records)):
+        fail("LLVM typed aggregate copy sidecar is incomplete")
+    exact = {
+        (record["caller_function"], record["call_instruction_ordinal"],
+         record["callee_function"], record["copy_length"]): record
+        for record in exact_copies
+    }
+    keys = []
+    identities = set()
+    for record in records:
+        key = (record["caller_function"],
+               record["call_instruction_ordinal"],
+               record["callee_function"], record["copy_length"])
+        fields = record["pointer_fields"]
+        exact_record = exact.get(key)
+        expected_identity = (
+            f"llvm-typed-aggregate-copy:{record['caller_function']}:"
+            f"{record['call_instruction_ordinal']}->"
+            f"{record['callee_function']}:{record['copy_length']}")
+        if (not isinstance(record["aggregate_type"], str) or
+                not record["aggregate_type"] or
+                record["callee_function"] not in {
+                    "__ebpfos_component_llvm_memcpy_p0_p0_i64",
+                    "llvm.memcpy.p0.p0.i64"} or
+                record["identity"] != expected_identity or
+                record["identity"] in identities or
+                not isinstance(record["output_parameter_index"], int) or
+                isinstance(record["output_parameter_index"], bool) or
+                record["output_parameter_index"] < -1 or
+                not isinstance(record["copy_length"], int) or
+                isinstance(record["copy_length"], bool) or
+                not 8 <= record["copy_length"] <= 512 or
+                record["copy_length"] % 8 or
+                any(not isinstance(record[field], int) or
+                    isinstance(record[field], bool) or
+                    record[field] < 8 or
+                    record[field] & (record[field] - 1)
+                    for field in ("destination_alignment",
+                                  "source_alignment")) or
+                any(not isinstance(record[field], int) or
+                    isinstance(record[field], bool) or
+                    record[field] < record["copy_length"]
+                    for field in ("destination_dereferenceable_bytes",
+                                  "source_dereferenceable_bytes")) or
+                (exact_record is not None and (
+                    record["destination_alignment"] !=
+                        exact_record["destination_alignment"] or
+                    record["destination_dereferenceable_bytes"] !=
+                        exact_record["destination_dereferenceable_bytes"] or
+                    record["source_alignment"] !=
+                        exact_record["source_alignment"] or
+                    record["source_dereferenceable_bytes"] !=
+                        exact_record["source_dereferenceable_bytes"])) or
+                not isinstance(fields, list) or not fields or
+                any(not isinstance(field, dict) or
+                    set(field) != TYPED_AGGREGATE_POINTER_FIELD_REQUIRED or
+                    not isinstance(field["offset"], int) or
+                    isinstance(field["offset"], bool) or
+                    field["offset"] < 0 or
+                    not isinstance(field["width"], int) or
+                    isinstance(field["width"], bool) or
+                    field["width"] <= 0 or
+                    field["offset"] + field["width"] >
+                        record["copy_length"] or
+                    not isinstance(field["address_space"], int) or
+                    isinstance(field["address_space"], bool) or
+                    not 0 <= field["address_space"] <= 0xffffffff or
+                    field["width"] & (field["width"] - 1)
+                    for field in fields) or
+                [(field["offset"], field["width"], field["address_space"])
+                 for field in fields] != sorted({
+                    (field["offset"], field["width"], field["address_space"])
+                    for field in fields}) or
+                record["aggregate_type"] != typed_aggregate_layout_identity(
+                    record["copy_length"], fields) or
+                record["relation_kind"] !=
+                    "typed-aggregate-pointer-copy" or
+                record["transform"] !=
+                    "authentication-only-no-ir-rewrite" or
+                record["write_effect"] !=
+                    "exact-source-pointer-field-copy" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM typed aggregate copy sidecar is not admissible")
+        keys.append(key)
+        identities.add(record["identity"])
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM typed aggregate copy identity is ambiguous")
+    return records
+
+
+TYPED_AGGREGATE_CALL_OUTPUT_REQUIRED = {
+    "aggregate_type", "call_instruction_ordinal", "callee_function",
+    "caller_function", "copy_length", "fail_closed_on_ambiguity",
+    "identity", "output_parameter_index", "pointer_fields",
+    "relation_kind", "source_copy_instruction_ordinal", "transform",
+    "write_effect",
+}
+
+
+def validate_typed_aggregate_call_outputs(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or not records or
+            any(not isinstance(record, dict) or
+                set(record) != TYPED_AGGREGATE_CALL_OUTPUT_REQUIRED
+                for record in records)):
+        fail("LLVM typed aggregate call-output sidecar is incomplete")
+    keys = []
+    for record in records:
+        fields = record["pointer_fields"]
+        key = (record["caller_function"],
+               record["call_instruction_ordinal"],
+               record["output_parameter_index"],
+               record["source_copy_instruction_ordinal"])
+        expected_identity = (
+            f"llvm-typed-aggregate-call-output:{record['caller_function']}:"
+            f"{record['call_instruction_ordinal']}->"
+            f"{record['callee_function']}:"
+            f"{record['output_parameter_index']}:"
+            f"{record['source_copy_instruction_ordinal']}")
+        if (any(not isinstance(record[field], str) or not record[field]
+                for field in ("aggregate_type", "caller_function",
+                              "callee_function")) or
+                any(not isinstance(record[field], int) or
+                    isinstance(record[field], bool) or record[field] <= 0
+                    for field in ("call_instruction_ordinal",
+                                  "source_copy_instruction_ordinal")) or
+                not isinstance(record["output_parameter_index"], int) or
+                isinstance(record["output_parameter_index"], bool) or
+                record["output_parameter_index"] < 0 or
+                not isinstance(record["copy_length"], int) or
+                isinstance(record["copy_length"], bool) or
+                not 8 <= record["copy_length"] <= 512 or
+                record["copy_length"] % 8 or
+                record["identity"] != expected_identity or
+                not isinstance(fields, list) or not fields or
+                any(not isinstance(field, dict) or
+                    set(field) != TYPED_AGGREGATE_POINTER_FIELD_REQUIRED or
+                    not isinstance(field["offset"], int) or
+                    isinstance(field["offset"], bool) or
+                    field["offset"] < 0 or
+                    not isinstance(field["width"], int) or
+                    isinstance(field["width"], bool) or
+                    field["width"] <= 0 or
+                    field["width"] & (field["width"] - 1) or
+                    field["offset"] + field["width"] >
+                        record["copy_length"] or
+                    not isinstance(field["address_space"], int) or
+                    isinstance(field["address_space"], bool) or
+                    not 0 <= field["address_space"] <= 0xffffffff
+                    for field in fields) or
+                [(field["offset"], field["width"], field["address_space"])
+                 for field in fields] != sorted({
+                    (field["offset"], field["width"], field["address_space"])
+                    for field in fields}) or
+                record["aggregate_type"] != typed_aggregate_layout_identity(
+                    record["copy_length"], fields) or
+                record["relation_kind"] != "typed-aggregate-call-output" or
+                record["transform"] !=
+                    "authentication-only-no-ir-rewrite" or
+                record["write_effect"] !=
+                    "callee-source-exact-pointer-field-copy" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM typed aggregate call-output sidecar is not admissible")
+        keys.append(key)
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM typed aggregate call-output identity is ambiguous")
     return records
 
 
@@ -2643,6 +2836,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "bounded_scalar_address_offsets")
             exact_aligned_copies = provenance_payload.get(
                 "exact_aligned_copies")
+            typed_aggregate_copies = provenance_payload.get(
+                "typed_aggregate_copies")
+            typed_aggregate_call_outputs = provenance_payload.get(
+                "typed_aggregate_call_outputs")
             terminal_effect_calls = provenance_payload.get(
                 "terminal_effect_calls")
             terminal_sink_loops = provenance_payload.get(
@@ -2678,6 +2875,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 bounded_scalar_address_offsets,
                 args.llvm_pointer_provenance_runtime_bytes)
             validate_exact_aligned_copies(exact_aligned_copies)
+            validate_typed_aggregate_copies(
+                typed_aggregate_copies, exact_aligned_copies)
+            validate_typed_aggregate_call_outputs(
+                typed_aggregate_call_outputs)
             validate_terminal_effect_calls(terminal_effect_calls)
             validate_terminal_sink_loops(terminal_sink_loops)
             validate_read_consistency_retry_loops(
@@ -2821,6 +3022,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "call_depth_reductions", "constant_countdown_loops",
                     "module",
                     "exact_aligned_copies",
+                    "typed_aggregate_copies",
+                    "typed_aggregate_call_outputs",
                     "koperation_induction_loops",
                     "masked_pointer_indices",
                     "mutable_propagations", "progress_induction",
@@ -2866,7 +3069,6 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                         set(record) != arena_identity_required
                         for record in arena_pointer_identities) or
                     not isinstance(arena_member_pointers, list) or
-                    not arena_member_pointers or
                     any(not isinstance(record, dict) or
                         set(record) != arena_member_required
                         for record in arena_member_pointers) or
