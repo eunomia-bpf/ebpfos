@@ -47,6 +47,11 @@ authority* correctness of that mechanism, independently of the producer:
   ``tests/llvm-guarded-pointer-integer``.  This lane only pins the schema
   admission differential, the executable value/authority counterexamples, and
   the verifier-side gates the contributor relies on to qualify a candidate.
+* **A callee that fills the caller's out aggregate is indistinguishable
+  from a type-only stub at the scan level.** Neither shape carries a
+  map-value load, so ``arena_pointer_load_casts`` returns the empty
+  verdict on both sides; the write effect is a runtime fact that only the
+  memory-faithful read-back observes.
 
 None of the active production files is owned by this lane; the only new file
 is this one (distinct from ``test_pointer_provenance.py``).
@@ -150,6 +155,76 @@ def _trace(body, reg):
     return regs, count
 
 
+def _trace_memory(body, reg, memory=None):
+    """Trace a flat packed program with a shared 64-bit memory model.
+
+    A sibling of ``_trace`` that, instead of modelling every memory cell as
+    zero, carries a faithful ``(base, offset) -> value`` dict: LDX reads the
+    real stored word, STX writes one, and PSEUDO_CALL pushes the caller's
+    continuation so a callee that fills the caller's out aggregate is
+    observed at the caller's post-call read-back.  The zero-memory model of
+    ``_trace`` cannot tell whether a callee actually executed the write;
+    this one carries the memory through the packed call/return, so the
+    write effect is observable only at the read-back.  Registers, the frame
+    (r10) and the 64-bit word size are shared across the packed
+    caller/callee, exactly as in ``_trace``.  Returns
+    ``(regs, exit_index, memory)``.
+    """
+    regs = {r: v & MASK64 for r, v in reg.items()}
+    memory = {} if memory is None else memory
+    count = len(body) // 8
+    i = 0
+    cont = []
+    while i < count:
+        code, ops, off, imm = struct.unpack_from("<BBhi", body, i * 8)
+        dst, src = ops & 15, ops >> 4
+        cls = code & 0x07
+        if code == CALL and src == request.BPF_PSEUDO_CALL and imm != -1:
+            target = i + 1 + imm
+            if 0 <= target < count:
+                cont.append(i + 1)
+                i = target
+                continue
+            i += 1
+            continue
+        if cls == 7:  # ALU64
+            base = regs.get(dst, 0)
+            if code == MOV64_IMM:
+                value = imm & 0xffffffff
+            elif code == MOV64_REG:
+                value = regs.get(src, 0) & MASK64
+            else:
+                value = base
+            regs[dst] = value & MASK64
+            i += 1
+            continue
+        if cls == 1:  # LDX: a real 64-bit memory read
+            regs[dst] = memory.get((regs.get(src, 0), off), 0) & MASK64
+            i += 1
+            continue
+        if cls == 3:  # STX: a real 64-bit memory write
+            memory[(regs.get(dst, 0), off)] = regs.get(src, 0) & MASK64
+            i += 1
+            continue
+        if cls == 5:  # JMP
+            if code == EXIT:
+                if not cont:
+                    return regs, i, memory
+                i = cont.pop()
+                continue
+            if code == JA:
+                i += 1 + off
+                continue
+            taken = {
+                JLT: regs.get(dst, 0) < imm,
+                JEQ: regs.get(dst, 0) == imm,
+            }.get(code, False)
+            i = i + 1 + off if taken else i + 1
+            continue
+        i += 1
+    return regs, count, memory
+
+
 def _kfree(entry=1, shift=6, rshift=12, mask=0xfff):
     """The packed kfree-shaped body and its zero-projection twin.
 
@@ -199,6 +274,45 @@ def _join_body():
         _ins(LDX_DW, dst=0, src=2, off=-40),
         _ins(EXIT),
     ))
+
+
+def _outparam_program(words, out_disp=40, write_fields=(0, 8), stub=False):
+    """Build a packed caller + out-param callee with a shared 64-bit frame.
+
+    The caller moves the two source words onto the frame, PSEUDO_CALLs the
+    callee (which loads the two words), and reads the out aggregate back
+    from ``[FP+out_disp]`` (field 0 into r5, field 8 into r6) before
+    exiting.  The callee stores its words back to the aggregate at
+    ``[FP+out_disp+field]`` for each field in ``write_fields``, unless
+    ``stub`` (a type-only twin that carries the same argument/shape but
+    writes no field).  ``out_disp`` is the generic out offset, not a fixed
+    address.  Returns the caller + callee bytes; the caller's r5/r6
+    read-back is the runtime observation of the write effect.
+    """
+    callee = b"".join((
+        _ins(LDX_DW, dst=4, src=10, off=-8),
+        _ins(LDX_DW, dst=5, src=10, off=-16),
+    ))
+    if not stub:
+        if 0 in write_fields:
+            callee += _ins(STX_DW, dst=10, src=4, off=out_disp)
+        if 8 in write_fields:
+            callee += _ins(STX_DW, dst=10, src=5, off=out_disp + 8)
+    callee += b"".join((
+        _ins(MOV64_IMM, dst=0, imm=42),
+        _ins(EXIT),
+    ))
+    caller = b"".join((
+        _ins(MOV64_IMM, dst=0, imm=words[0]),
+        _ins(MOV64_IMM, dst=3, imm=words[1]),
+        _ins(STX_DW, dst=10, src=0, off=-8),
+        _ins(STX_DW, dst=10, src=3, off=-16),
+        _ins(CALL, dst=0, src=request.BPF_PSEUDO_CALL, imm=3),
+        _ins(LDX_DW, dst=5, src=10, off=out_disp),
+        _ins(LDX_DW, dst=6, src=10, off=out_disp + 8),
+        _ins(EXIT),
+    ))
+    return caller + callee
 
 
 class GuardedValueTracerTest(unittest.TestCase):
@@ -688,5 +802,66 @@ class ConsumerLineageDifferentialTest(unittest.TestCase):
                                  "a consumer module references " + key +
                                  " and may bridge the restoration "
                                  "obligation: " + rel)
+
+
+class PseudoCallWriteEffectTest(unittest.TestCase):
+    """The write effect of an out-param callee is a runtime fact that the
+    type-level scan cannot see: a type-only stub is indistinguishable at
+    the scan level, but the caller's read-back differs."""
+
+    def _readback(self, body):
+        """The caller's out-aggregate read-back ``(r5, r6)`` under the
+        memory-faithful tracer (field 0 into r5, field 8 into r6)."""
+        regs, _, _ = _trace_memory(body, {})
+        return regs.get(5, 0), regs.get(6, 0)
+
+    def test_scan_verdict_identical_while_write_effect_differs(self) -> None:
+        """The load-bearing pin: the real write and the type-only stub have
+        identical scan verdicts, but their runtime read-backs differ - the
+        write effect is observable only through the read-back."""
+        real = _outparam_program((0x100, 0x200))
+        stub = _outparam_program((0x300, 0x400), stub=True)
+        self.assertEqual(
+            request.arena_pointer_load_casts(bytearray(real)),
+            request.arena_pointer_load_casts(bytearray(stub)),
+            "the scan verdict is a type fact and must match the stub")
+        self.assertEqual(self._readback(real), (0x100, 0x200),
+                         "the callee's write must reach the caller's read-back")
+        self.assertEqual(self._readback(stub), (0, 0),
+                         "a type-only stub writes nothing, so the read-back "
+                         "is the zero-memory model")
+        self.assertNotEqual(self._readback(real), self._readback(stub),
+                         "the write effect must be observable only at the "
+                         "runtime read-back")
+
+    def test_out_disp_offset_variants_stay_observable(self) -> None:
+        """Different out-displacement offsets keep the write effect
+        observable - the observation is not tied to a fixed address."""
+        for out_disp in (40, -48, -56):
+            real = _outparam_program((0x300, 0x400), out_disp=out_disp)
+            stub = _outparam_program((0x300, 0x400), out_disp=out_disp,
+                                     stub=True)
+            self.assertEqual(
+                request.arena_pointer_load_casts(bytearray(real)),
+                request.arena_pointer_load_casts(bytearray(stub)),
+                f"the scan verdict must match at out_disp={out_disp}")
+            self.assertEqual(self._readback(real), (0x300, 0x400),
+                             f"the write must survive at [FP+{out_disp}]")
+
+    def test_partial_write_shape_is_distinguishable(self) -> None:
+        """A callee that writes only out field 0 (leaving field 8 unread)
+        is distinguished from the full-write shape at the read-back - the
+        shape of the write (which fields) is part of the runtime
+        observation."""
+        full = _outparam_program((0x500, 0x600))
+        partial = _outparam_program((0x500, 0x600), write_fields=(0,))
+        self.assertEqual(self._readback(full), (0x500, 0x600))
+        self.assertEqual(self._readback(partial), (0x500, 0),
+                         "only the written out field is observed")
+        self.assertNotEqual(self._readback(full), self._readback(partial),
+                         "the partial write differs from the full write "
+                         "at the read-back")
+
+
 if __name__ == "__main__":
     unittest.main()
