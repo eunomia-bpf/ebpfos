@@ -40,11 +40,12 @@ def sidecar(payload):
 
 
 def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0,
-            filler=0):
+            filler=0, arena_loads=0):
     body = [
         # r1 = arena map (slot 1); the compiler rewrites the immediate to the fd
         insn(0x18, 1, BPF_PSEUDO_MAP_FD, 0, 1), insn(0, 0, 0, 0, 0),
         insn(0xBF, 1, 1, BPF_ADDR_SPACE_CAST, 1),   # r1 = arena pointer
+        insn(0xBF, 7, 1, 0, 0),                     # r7 keeps it across calls
         insn(0x79, 6, 1, 0, 0),                     # r6 = *(u64 *)(r1 + 0)
         insn(0x85, 0, 0, 0, BPF_FUNC_ktime_get_ns), # a real helper call
         insn(0xB7, 1, 0, 0, 0),                     # r1 = 0
@@ -73,13 +74,22 @@ def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0,
         calls = []
         for index in range(subprograms):
             calls.append(insn(0xBF, 1, 0 if index else 6, 0, 0))  # r1 = value
+            if arena_loads:
+                calls.append(insn(0xBF, 2, 7, 0, 0))              # r2 = arena
             calls.append(insn(0x85, 0, BPF_PSEUDO_CALL, 0, 0))    # patched below
         calls.append(insn(0x95, 0, 0, 0, 0))                      # exit
         body += calls
         main_len = len(body)
         for index in range(subprograms):
-            body += [insn(0xBF, 0, 1, 0, 0),            # r0 = r1
-                     insn(0xB7, 2, 0, 0, 0)]            # r2 = 0, so the work
+            body += [insn(0xBF, 0, 1, 0, 0)]            # r0 = r1
+            # Each load through the arena pointer this subprogram was handed
+            # installs a fault fixup of its own, which a placement has to
+            # rebuild where the load now lives. The compiler service never maps
+            # this arena, so every one of them really faults and really lands in
+            # its fixup -- which is the property under test.
+            for load in range(arena_loads):
+                body.append(insn(0x79, 3, 2, load * 8, 0))
+            body += [insn(0xB7, 2, 0, 0, 0)]            # r2 = 0, so the work
             # below reads something this subprogram set: straight-line work, so
             # a subprogram is the size one of the canonical program's
             # components is rather than three instructions
@@ -89,11 +99,14 @@ def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0,
                 insn(0x95, 0, 0, 0, 0),                 # exit
             ]
         # now that the layout is known, aim each call at its subprogram
+        per_call = 3 if arena_loads else 2
         for index in range(subprograms):
-            site = main_len - 1 - 2 * (subprograms - index)
-            target = main_len + (4 + filler if filler else 3) * index
-            body[site + 1] = insn(0x85, 0, BPF_PSEUDO_CALL, 0,
-                                  target - (site + 1) - 1)
+            site = main_len - 1 - per_call * (subprograms - index)
+            stride = (4 if filler else 3) + filler + arena_loads
+            target = main_len + stride * index
+            call_site = site + per_call - 1
+            body[call_site] = insn(0x85, 0, BPF_PSEUDO_CALL, 0,
+                                   target - call_site - 1)
     elif subprogram:
         # a real bpf-to-bpf call, so the program is a forest and the placement
         # has to rebind a call between two functions that both moved
@@ -127,6 +140,8 @@ def main():
                         help="call a second function, so the program is split")
     parser.add_argument("--subprograms", type=int, default=0,
                         help="call this many functions, for a forest at scale")
+    parser.add_argument("--arena-loads", type=int, default=0,
+                        help="arena loads per subprogram, each a fault fixup")
     parser.add_argument("--filler", type=int, default=0,
                         help="instructions of straight-line work per subprogram")
     parser.add_argument("--memset-btf-id", type=int, default=0,
@@ -136,7 +151,7 @@ def main():
     directory.mkdir(parents=True)
     body, count, memset_index = program(args.object_btf_id, args.subprogram,
                                                       args.subprograms, args.memset_btf_id,
-                                        args.filler)
+                                        args.filler, args.arena_loads)
     # locate the call the request asks to be rebound, instead of counting back
     # from the end and breaking whenever the tail changes
     kfunc_index = -1

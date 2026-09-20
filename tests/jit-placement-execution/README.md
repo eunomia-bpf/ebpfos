@@ -102,6 +102,20 @@ call between them was rebound, and the value still came back having passed
 through all of them. The placement costs two RCU grace periods whatever the
 forest size, which is what the tens of milliseconds are.
 
+`--arena-loads N` gives every subprogram N loads through an arena pointer it is
+handed, so the program carries thousands of fault fixups rather than one. The
+compiler service never maps its arena, so **every one of those loads really
+faults** and really lands in its fixup:
+
+```
+functions=1345 jited=591441 relocations=4036 exentries=5377 retval=1344
+place_ns=122284700
+```
+
+5,377 fixups rebuilt at the placed addresses, and the value still threads through
+all 1,344 subprograms. Evidence:
+`results/jit-publish-canonical-fixups-kvm-20260920`.
+
 `--memset-btf-id <id>` adds a bounded-memset KOperation call, which is the kind
 of content the canonical program carries:
 
