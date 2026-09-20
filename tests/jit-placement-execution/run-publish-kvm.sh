@@ -15,6 +15,13 @@ RESULT=${4:?new result directory required}
 EXPECT_RETVAL=${5:-1}
 REPEAT=${6:-1}
 BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
+KVM_MEMORY=${EBPFOS_KVM_MEMORY:-2048M}
+case "$KVM_MEMORY" in
+	*[!0-9KkMmGgTt]*|''|*[KkMmGgTt]*[KkMmGgTt]*|[KkMmGgTt]*)
+		echo "invalid EBPFOS_KVM_MEMORY: $KVM_MEMORY" >&2
+		exit 2
+		;;
+esac
 STAGE=$(mktemp -d)
 trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
 test -c /dev/kvm
@@ -44,10 +51,10 @@ printf '%s\n' '#!/bin/busybox sh' \
 chmod +x "$STAGE/root/init"
 (cd "$STAGE/root" && find . -print0 | LC_ALL=C sort -z | \
 	cpio --null -o --format=newc --quiet --owner=0:0) > "$STAGE/initramfs.cpio"
-printf '%s\n' "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel $KERNEL_OUT/arch/x86/boot/bzImage -initrd initramfs.cpio -append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot" > "$RESULT/command.txt"
+printf '%s\n' "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m $KVM_MEMORY -kernel $KERNEL_OUT/arch/x86/boot/bzImage -initrd initramfs.cpio -append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot" > "$RESULT/command.txt"
 sha256sum "$COMPILER" "$REQUEST_DIR/upstream-jit-request.bin" \
 	"$KERNEL_OUT/arch/x86/boot/bzImage" "$KERNEL_OUT/.config" > "$RESULT/identity.txt"
-timeout 600 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M \
+timeout 600 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m "$KVM_MEMORY" \
 	-kernel "$KERNEL_OUT/arch/x86/boot/bzImage" -initrd "$STAGE/initramfs.cpio" \
 	-append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot \
 	> "$RESULT/stdout.txt" 2> "$RESULT/stderr.txt"
