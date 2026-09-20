@@ -8848,8 +8848,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     pointer_model_candidates = {
         place for owner in selected
         for place, provider in direct_sites[owner["id"]].items()
-        if pointer_return_provider(provider) and
-        not bpf_register_result_is_unused(code, owner, place)}
+        if pointer_return_provider(provider)}
     certified_pointer_return_places, _ = \
         bpf_arena_owned_return_call_places(
             selected, direct_sites, pointer_model_candidates,
@@ -9096,8 +9095,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     component_pointer_result_places = {
         place for owner in selected
         for place, provider in direct_sites[owner["id"]].items()
-        if pointer_return_provider(provider) and
-        not bpf_register_result_is_unused(code, owner, place)}
+        if pointer_return_provider(provider)}
     pointer_result_places = component_pointer_result_places - preserved_places
     strict_pointer_koperation_places = {
         relocation["target_arena_offset"]
@@ -9556,6 +9554,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                         "generated-component-call-relocation"),
                     "target_component_identity": provider["id"],
                     "original_call_site": source_place // 8,
+                    "publication_requires_identity_bound_native_call": True,
                     "native_fallback": 0,
                 }
                 if bounded_memset:
@@ -9783,6 +9782,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                             "generated-component-call-relocation"),
                         "target_component_identity": provider["id"],
                         "original_call_site": source_place // 8,
+                        "publication_requires_identity_bound_native_call": True,
                         "native_fallback": 0,
                     }
                     if bounded_memset:
