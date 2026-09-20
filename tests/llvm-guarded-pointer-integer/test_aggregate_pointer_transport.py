@@ -116,5 +116,59 @@ define void @store_one(ptr %dst, ptr %dentry) {
                          '\n'.join(listing))
 
 
+class MissingWriteVersusLostTagTests(unittest.TestCase):
+    """Telling a write that never happened from a pointer tag that was lost.
+
+    At the failure the mount word is reported as `R1=0` -- a *known* constant
+    zero, not an unknown scalar. That distinction decides the diagnosis, and
+    the two cases lower differently, so it can be checked rather than argued:
+
+      * an explicit `store ptr null` becomes an immediate move and a store,
+        so the verifier records the slot as exactly 0;
+      * a word copied out of memory becomes a load and a store, so the slot
+        inherits whatever the load produced -- and a u64 loaded out of arena
+        memory is an unknown scalar, never a known zero.
+
+    In the 65ff image the mount word's authority chain is
+    `set_root` -> memcpy(nd->root, fs->root, 16) -> `nd_jump_root` ->
+    memcpy(nd->path, nd->root, 16) -> `path_lookupat` -> memcpy(out,
+    nd->path, 16). Every link is an aggregate copy; none writes the mount
+    word from a register. `path_init` also contains one explicit
+    `store ptr null` to nd->root.mnt just before calling nd_jump_root.
+
+    So if any copy in that chain had run, the word would be an unknown
+    scalar. It is a known zero, which means the explicit null is the last
+    write that took effect and the chain did not run on that path. The
+    defect is a missing write, not a lost tag.
+    """
+
+    NULL_STORE = r'''
+define void @explicit_null(ptr %p) {
+  store ptr null, ptr %p, align 8
+  ret void
+}
+'''
+
+    def test_an_explicit_null_lowers_to_an_immediate_the_verifier_knows(self):
+        listing = disassemble(self.NULL_STORE, 'explicit_null')
+        text = '\n'.join(listing)
+        self.assertRegex(text, r'r\d+ = 0x0')
+        self.assertRegex(text, r'\*\(u64 \*\)\(r\d+ \+ 0x0\) = r\d+')
+        # No load: nothing about this store depends on memory, which is why
+        # the resulting slot is a constant and not an unknown scalar.
+        self.assertFalse([line for line in listing
+                          if re.search(r'r\d+ = \*\(u64', line)], text)
+
+    def test_a_copied_word_inherits_the_load_and_cannot_be_a_known_zero(self):
+        listing = disassemble(AGGREGATE, 'copy_out')
+        text = '\n'.join(listing)
+        # Every stored word comes from a load, so the slot's value is
+        # whatever memory held -- unknown for arena, never a tracked constant.
+        self.assertEqual(
+            len([line for line in listing
+                 if re.search(r'r\d+ = \*\(u64', line)]), 2, text)
+        self.assertNotRegex(text, r'r\d+ = 0x0')
+
+
 if __name__ == '__main__':
     unittest.main()
