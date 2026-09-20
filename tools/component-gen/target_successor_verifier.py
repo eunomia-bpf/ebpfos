@@ -82,8 +82,12 @@ def verifier_source(stack_bytes: int, opcodes: set[int], max_call_depth: int,
     allowed = "\n".join(
         f"    case 0x{value:02x}:" for value in sorted(opcodes - {0x00}))
     authority_tag = int(RUNTIME_AUTHORITY_PROFILE.removeprefix("sha256:")[:16], 16)
-    register_writes_guard = " || ".join(
-        f"code == 0x{value:02x}" for value in sorted(REGISTER_WRITES))
+    # Parenthesise the disjunction: it is combined with `&&` below, and `&&`
+    # binds tighter than `||`, so an unparenthesised list would apply the
+    # destination test to only the last opcode and reject every other
+    # register-writing opcode regardless of its destination nibble.
+    register_writes_guard = "(" + " || ".join(
+        f"code == 0x{value:02x}" for value in sorted(REGISTER_WRITES)) + ")"
     return f"""\
 typedef unsigned char u8;
 typedef unsigned int u32;
