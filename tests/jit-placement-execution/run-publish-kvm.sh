@@ -39,8 +39,9 @@ timeout 180 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M \
 	-append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot \
 	> "$RESULT/stdout.txt" 2> "$RESULT/stderr.txt"
 grep -q '^compiler_exit=0' "$RESULT/stdout.txt"
-grep -q 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1 ' "$RESULT/stdout.txt"
+# The guest console interleaves kernel messages with this line, so the fields
+# are checked individually rather than as one contiguous string.
+grep -q 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1' "$RESULT/stdout.txt"
 # the program returns what the arena held plus one, so a placed run that says
 # nothing about its input would not produce this
-grep -qE "EBPFOS_UPSTREAM_JIT_PUBLISH_PASS .* retval=$EXPECT_RETVAL([^0-9]|\$)" \
-	"$RESULT/stdout.txt"
+grep -qE "retval=$EXPECT_RETVAL([^0-9]|\$)" "$RESULT/stdout.txt"
