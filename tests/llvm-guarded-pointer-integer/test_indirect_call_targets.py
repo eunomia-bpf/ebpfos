@@ -1125,6 +1125,28 @@ int main(int argc, char **argv) {
   unsigned rewritten = 0;
   for (auto &p : portals) rewritten += p.rewritten_sites;
   std::cerr << "portals=" << portals.size() << " rewritten=" << rewritten << "\n";
+  // Deepest direct-call chain from argv[3], if given. A portal inserts one
+  // frame on any path that goes through it, which counts against the BPF
+  // call-frame budget.
+  if (argc > 3) {
+    LLVMValueRef root = LLVMGetNamedFunction(m, argv[3]);
+    std::map<LLVMValueRef,int> best; std::set<LLVMValueRef> onstack;
+    std::function<int(LLVMValueRef)> depth = [&](LLVMValueRef f)->int{
+      if (best.count(f)) return best[f];
+      if (onstack.count(f)) return 0;
+      onstack.insert(f);
+      int d = 0;
+      for (LLVMBasicBlockRef bb=LLVMGetFirstBasicBlock(f); bb; bb=LLVMGetNextBasicBlock(bb))
+        for (LLVMValueRef i=LLVMGetFirstInstruction(bb); i; i=LLVMGetNextInstruction(i)) {
+          if (!LLVMIsACallInst(i) || debug_intrinsic_call(i)) continue;
+          LLVMValueRef cal = LLVMGetCalledValue(i);
+          if (cal && LLVMIsAFunction(cal) && LLVMGetFirstBasicBlock(cal))
+            d = std::max(d, depth(cal));
+        }
+      onstack.erase(f); best[f] = d + 1; return d + 1;
+    };
+    std::cerr << "depth=" << (root && LLVMGetFirstBasicBlock(root) ? depth(root) : 0) << "\n";
+  }
   LLVMPrintModuleToFile(m, argv[2], &err);
   return 0;
 }
@@ -1147,17 +1169,21 @@ int main(int argc, char **argv) {
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def route(self, body, name='module'):
+    def route(self, body, name='module', depth_root=None):
         source = self.path / (name + '.ll')
         source.write_text(PRELUDE + body)
         output = self.path / (name + '.out.ll')
-        done = subprocess.run([str(self.binary), str(source), str(output)],
-                              capture_output=True, text=True)
+        command = [str(self.binary), str(source), str(output)]
+        if depth_root:
+            command.append(depth_root)
+        done = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         report = done.stderr.split('portals=')[1].split()
-        return ({'portals': int(report[0]),
-                 'rewritten': int(report[1].split('=')[1])},
-                output.read_text(), source, output)
+        counts = {'portals': int(report[0]),
+                  'rewritten': int(report[1].split('=')[1])}
+        if 'depth=' in done.stderr:
+            counts['depth'] = int(done.stderr.split('depth=')[1].split()[0])
+        return (counts, output.read_text(), source, output)
 
     CALLER_SUPPLIED = r'''
 %struct.ops = type { ptr, i64 }
@@ -1279,6 +1305,43 @@ define i64 @dispatch(ptr %f, ptr %p) {
         self.assertEqual(counts['rewritten'], 1)
         self.assertIn('ptr noundef nonnull %p', text)
         self.assertNotIn('i64 noundef nonnull', text)
+
+
+    def test_a_portal_costs_exactly_one_frame_on_its_path(self):
+        # The portal is a real call, so a path through it is one frame
+        # deeper. That counts against the BPF budget of 8 and is the honest
+        # cost of concentrating the indirect call.
+        body = r'''
+define void @leaf() { ret void }
+define void @mid(ptr %f) {
+  call void %f()
+  ret void
+}
+define void @top(ptr %f) {
+  call void @mid(ptr %f)
+  ret void
+}
+'''
+        counts, _, source, _ = self.route(body, 'depth', depth_root='top')
+        self.assertEqual(counts['portals'], 1)
+        # top -> mid -> portal is three frames; without the portal it is two.
+        self.assertEqual(counts['depth'], 3)
+
+    def test_routing_leaves_a_portal_free_path_alone(self):
+        # A chain with no indirect call must not get deeper just because
+        # portals exist elsewhere in the module.
+        body = r'''
+define void @leaf() { ret void }
+define void @a() { call void @leaf() ret void }
+define void @b() { call void @a() ret void }
+define void @elsewhere(ptr %f) {
+  call void %f()
+  ret void
+}
+'''
+        counts, _, _, _ = self.route(body, 'nodepth', depth_root='b')
+        self.assertEqual(counts['portals'], 1)
+        self.assertEqual(counts['depth'], 3)
 
 
 if __name__ == '__main__':
