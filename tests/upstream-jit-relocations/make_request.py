@@ -40,10 +40,11 @@ def sidecar(payload):
 
 
 def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0,
-            filler=0, arena_loads=0):
+            filler=0, arena_loads=0, arena_slot=1):
     body = [
         # r1 = arena map (slot 1); the compiler rewrites the immediate to the fd
-        insn(0x18, 1, BPF_PSEUDO_MAP_FD, 0, 1), insn(0, 0, 0, 0, 0),
+        # the arena is the request's last entry, as create_arena_map() requires
+        insn(0x18, 1, BPF_PSEUDO_MAP_FD, 0, arena_slot), insn(0, 0, 0, 0, 0),
         insn(0xBF, 1, 1, BPF_ADDR_SPACE_CAST, 1),   # r1 = arena pointer
         insn(0xBF, 7, 1, 0, 0),                     # r7 keeps it across calls
         insn(0x79, 6, 1, 0, 0),                     # r6 = *(u64 *)(r1 + 0)
@@ -102,7 +103,8 @@ def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0,
         per_call = 3 if arena_loads else 2
         for index in range(subprograms):
             site = main_len - 1 - per_call * (subprograms - index)
-            stride = (4 if filler else 3) + filler + arena_loads
+            # r0 = r1, the arena loads, r2 = 0, the filler, r0 += 1, exit
+            stride = 4 + filler + arena_loads
             target = main_len + stride * index
             call_site = site + per_call - 1
             body[call_site] = insn(0x85, 0, BPF_PSEUDO_CALL, 0,
@@ -140,6 +142,9 @@ def main():
                         help="call a second function, so the program is split")
     parser.add_argument("--subprograms", type=int, default=0,
                         help="call this many functions, for a forest at scale")
+    parser.add_argument("--arenas", type=int, default=1,
+                        help="request this many arena entries; the last is the "
+                             "BPF_ARENA and the program references it")
     parser.add_argument("--arena-loads", type=int, default=0,
                         help="arena loads per subprogram, each a fault fixup")
     parser.add_argument("--filler", type=int, default=0,
@@ -151,7 +156,8 @@ def main():
     directory.mkdir(parents=True)
     body, count, memset_index = program(args.object_btf_id, args.subprogram,
                                                       args.subprograms, args.memset_btf_id,
-                                        args.filler, args.arena_loads)
+                                        args.filler, args.arena_loads,
+                                        args.arenas)
     # locate the call the request asks to be rebound, instead of counting back
     # from the end and breaking whenever the tail changes
     kfunc_index = -1
@@ -163,8 +169,10 @@ def main():
     if kfunc_index < 0:
         raise SystemExit("the program carries no kfunc relocation site")
     header = HEADER.pack(
-        REQUEST_MAGIC, REQUEST_VERSION, HEADER.size, count, 1,
-        HEADER.size, args.arena_bytes, *([0] * (MAX_ARENAS - 1)),
+        REQUEST_MAGIC, REQUEST_VERSION, HEADER.size, count, args.arenas,
+        HEADER.size,
+        *([args.arena_bytes] * args.arenas),
+        *([0] * (MAX_ARENAS - args.arenas)),
         1, args.kfunc_btf_id, args.object_btf_id, 0,
         kfunc_index, *([0] * (MAX_KFUNC - 1)),
         0, 0, 0,
@@ -182,9 +190,10 @@ def main():
         "scope": "minimal relocation-coverage request",
     }, indent=1) + "\n")
     print("UPSTREAM_JIT_RELOCATION_REQUEST_PASS instructions=%d kfunc_index=%d "
-          "arena_bytes=%d subprogram=%d subprograms=%d memset_index=%d"
-          % (count, kfunc_index, args.arena_bytes, int(args.subprogram),
-             args.subprograms, memset_index))
+          "arena_bytes=%d arenas=%d subprogram=%d subprograms=%d "
+          "memset_index=%d"
+          % (count, kfunc_index, args.arena_bytes, args.arenas,
+             int(args.subprogram), args.subprograms, memset_index))
 
 
 if __name__ == "__main__":
