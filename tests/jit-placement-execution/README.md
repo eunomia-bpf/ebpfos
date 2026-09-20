@@ -61,15 +61,29 @@ the runtime authenticates that export against the image it already holds, places
 it, rebuilds its fault fixups at the new address, enters it and returns.
 
 ```
-EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1 source=ffffffffc02d5018
-    placed=ffffffffc02d508c jited=81 relocations=4 exentries=1 retval=1
-EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=1 xlated=88 jited=81 ksyms=1
-    relocs=4 exentries=1 ...
+EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1 functions=1
+    source=ffffffffc0242008 placed=ffffffffc024208c jited=81 relocations=4
+    exentries=1 retval=1
 ```
 
 `retval=1` is the program returning what the arena held plus one, so a placed
 run that said nothing about its input could not produce it. Evidence:
 `results/jit-publish-seam-kvm-20260920`.
+
+With `make_request.py --subprogram` the request carries a real bpf-to-bpf call,
+so the verifier splits it and the JIT compiles two functions. The placement has
+to move both and rebind the call between them, which is what the canonical
+monolith needs:
+
+```
+EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1 functions=2
+    source=ffffffffc026d01c placed=ffffffffc026d11c jited=129 relocations=7
+    exentries=1 retval=1
+```
+
+`retval=1` again: the arena word reaches the second function through a call that
+moved, and comes back incremented. Evidence:
+`results/jit-publish-split-kvm-20260920`.
 
 The export is read only to decide whether it describes this program: its magic
 and extents, its function table, its jited digest and bytes against the live

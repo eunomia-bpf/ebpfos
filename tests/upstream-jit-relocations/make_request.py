@@ -26,7 +26,7 @@ def insn(code, dst=0, src=0, off=0, imm=0):
     return INSN.pack(code, dst | src << 4, off, imm)
 
 
-def program(object_btf_id):
+def program(object_btf_id, subprogram=False):
     body = [
         # r1 = arena map (slot 1); the compiler rewrites the immediate to the fd
         insn(0x18, 1, BPF_PSEUDO_MAP_FD, 0, 1), insn(0, 0, 0, 0, 0),
@@ -36,11 +36,27 @@ def program(object_btf_id):
         insn(0xB7, 1, 0, 0, 0),                     # r1 = 0
         insn(0xB7, 2, 0, 0, object_btf_id),         # r2 = the btf id to cast to
         insn(0x85, 0, BPF_PSEUDO_CALL, 0, -1),      # patched to the kfunc call
-        # return what the arena held, so a placed run has something to say
-        insn(0xBF, 0, 6, 0, 0),                     # r0 = r6
-        insn(0x07, 0, 0, 0, 1),                     # r0 += 1
-        insn(0x95, 0, 0, 0, 0),                     # exit
     ]
+    if subprogram:
+        # a real bpf-to-bpf call, so the program is a forest and the placement
+        # has to rebind a call between two functions that both moved
+        body += [
+            insn(0xBF, 1, 6, 0, 0),                 # r1 = r6
+            # a pseudo-call's target is idx + imm + 1, so the subprogram that
+            # follows the caller's exit is one instruction away
+            insn(0x85, 0, BPF_PSEUDO_CALL, 0, 1),
+            insn(0x95, 0, 0, 0, 0),                 # exit with its result
+            insn(0xBF, 0, 1, 0, 0),                 # subprogram: r0 = r1
+            insn(0x07, 0, 0, 0, 1),                 # r0 += 1
+            insn(0x95, 0, 0, 0, 0),                 # exit
+        ]
+    else:
+        # return what the arena held, so a placed run has something to say
+        body += [
+            insn(0xBF, 0, 6, 0, 0),                 # r0 = r6
+            insn(0x07, 0, 0, 0, 1),                 # r0 += 1
+            insn(0x95, 0, 0, 0, 0),                 # exit
+        ]
     return b"".join(body), len(body)
 
 
@@ -50,10 +66,12 @@ def main():
     parser.add_argument("--object-btf-id", type=int, required=True)
     parser.add_argument("--arena-bytes", type=int, default=1 << 20)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--subprogram", action="store_true",
+                        help="call a second function, so the program is split")
     args = parser.parse_args()
     directory = pathlib.Path(args.output)
     directory.mkdir(parents=True)
-    body, count = program(args.object_btf_id)
+    body, count = program(args.object_btf_id, args.subprogram)
     # locate the call the request asks to be rebound, instead of counting back
     # from the end and breaking whenever the tail changes
     kfunc_index = -1
@@ -82,7 +100,8 @@ def main():
         "scope": "minimal relocation-coverage request",
     }, indent=1) + "\n")
     print("UPSTREAM_JIT_RELOCATION_REQUEST_PASS instructions=%d kfunc_index=%d "
-          "arena_bytes=%d" % (count, kfunc_index, args.arena_bytes))
+          "arena_bytes=%d subprogram=%d"
+          % (count, kfunc_index, args.arena_bytes, int(args.subprogram)))
 
 
 if __name__ == "__main__":
