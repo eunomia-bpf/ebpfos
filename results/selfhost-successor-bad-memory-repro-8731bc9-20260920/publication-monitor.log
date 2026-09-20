@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/scripts/run-selfhost-successor-publication-monitor.py", line 1423, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspaces/repository/scripts/run-selfhost-successor-publication-monitor.py", line 352, in main
+    monitor.hmp("info registers -a")
+  File "/workspaces/repository/scripts/run-selfhost-successor-publication-monitor.py", line 68, in hmp
+    value = self.command("human-monitor-command", {"command-line": command})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/scripts/run-selfhost-successor-publication-monitor.py", line 60, in command
+    self.stream.write((json.dumps(request, separators=(",", ":")) +
+  File "/usr/lib/python3.12/socket.py", line 725, in write
+    return self._sock.send(b)
+           ^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

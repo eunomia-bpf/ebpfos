@@ -1,0 +1,5 @@
+{"direction":"receive","value":{"QMP":{"capabilities":["oob"],"version":{"package":"Debian 1:8.2.2+ds-0ubuntu1.18","qemu":{"major":8,"micro":2,"minor":2}}}}}
+{"direction":"send","value":{"execute":"qmp_capabilities","id":1}}
+{"direction":"receive","value":{"id":1,"return":{}}}
+{"direction":"send","value":{"arguments":{"command-line":"info registers -a"},"execute":"human-monitor-command","id":2}}
+{"direction":"send","value":{"execute":"quit","id":3}}
