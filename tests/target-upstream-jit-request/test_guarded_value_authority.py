@@ -315,6 +315,40 @@ def _outparam_program(words, out_disp=40, write_fields=(0, 8), stub=False):
     return caller + callee
 
 
+def _guarded_outparam_program(words, out_disp=40):
+    """An out-param callee whose out writes are NULL/low guarded.
+
+    Like ``_outparam_program``, but the callee guards its two out stores:
+    a ``JLT r4, 8`` on the loaded word diverts past both ``STX`` writes, so
+    on the NULL/low edge the out aggregate is never written and its cells
+    stay uncreated.  This is the nullptr-path twin of the write-effect
+    case: the read-back is the stub's ``(0, 0)``, but the distinguishing
+    authority fact is that the out cells were *never created*, which an
+    unguarded zero write (cells created, holding 0) does not do.  Returns
+    the caller + callee bytes.
+    """
+    callee = b"".join((
+        _ins(LDX_DW, dst=4, src=10, off=-8),
+        _ins(LDX_DW, dst=5, src=10, off=-16),
+        _ins(JLT, dst=4, imm=8, off=2),
+        _ins(STX_DW, dst=10, src=4, off=out_disp),
+        _ins(STX_DW, dst=10, src=5, off=out_disp + 8),
+        _ins(MOV64_IMM, dst=0, imm=42),
+        _ins(EXIT),
+    ))
+    caller = b"".join((
+        _ins(MOV64_IMM, dst=0, imm=words[0]),
+        _ins(MOV64_IMM, dst=3, imm=words[1]),
+        _ins(STX_DW, dst=10, src=0, off=-8),
+        _ins(STX_DW, dst=10, src=3, off=-16),
+        _ins(CALL, dst=0, src=request.BPF_PSEUDO_CALL, imm=3),
+        _ins(LDX_DW, dst=5, src=10, off=out_disp),
+        _ins(LDX_DW, dst=6, src=10, off=out_disp + 8),
+        _ins(EXIT),
+    ))
+    return caller + callee
+
+
 class GuardedValueTracerTest(unittest.TestCase):
     """The core value/authority distinction: verifier acceptance (a type
     fact) vs runtime output equality (the concrete value)."""
@@ -861,6 +895,43 @@ class PseudoCallWriteEffectTest(unittest.TestCase):
         self.assertNotEqual(self._readback(full), self._readback(partial),
                          "the partial write differs from the full write "
                          "at the read-back")
+
+    def test_null_guard_leaves_out_cells_uncreated(self) -> None:
+        """On the NULL/low edge the guard diverts before the out writes, so
+        the out cells are never created - the read-back is the stub's
+        ``(0, 0)`` on every NULL/low word, but the distinguishing authority
+        fact is the *absence* of the cells, which an unguarded zero write
+        (cells created, holding 0) does not produce.  The nullptr-path twin
+        of the write-effect case."""
+        out_disp = 40
+        null = _guarded_outparam_program((0, 0), out_disp)
+        low = _guarded_outparam_program((1, 1), out_disp)
+        live = _guarded_outparam_program((0x100, 0x200), out_disp)
+        unguarded = _outparam_program((0, 0), out_disp)
+        for body in (null, low):
+            self.assertEqual(self._readback(body), (0, 0),
+                             "a NULL/low guard leaves the read-back at the "
+                             "stub value")
+            _, _, mem = _trace_memory(body, {})
+            self.assertNotIn((0, out_disp), mem,
+                             "a NULL/low guard must not create out cell 0")
+            self.assertNotIn((0, out_disp + 8), mem,
+                             "a NULL/low guard must not create out cell 8")
+        _, _, mem = _trace_memory(live, {})
+        self.assertEqual(mem.get((0, out_disp)), 0x100,
+                         "the live edge must create out cell 0 with the "
+                         "real word")
+        self.assertEqual(mem.get((0, out_disp + 8)), 0x200,
+                         "the live edge must create out cell 8 with the "
+                         "real word")
+        _, _, zmem = _trace_memory(unguarded, {})
+        self.assertIn((0, out_disp), zmem,
+                      "an unguarded zero write creates out cell 0")
+        self.assertIn((0, out_disp + 8), zmem,
+                      "an unguarded zero write creates out cell 8")
+        self.assertEqual(zmem[(0, out_disp)], 0,
+                         "the created cell holds the written zero, which is "
+                         "distinct from an uncreated cell")
 
 
 if __name__ == "__main__":
