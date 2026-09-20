@@ -626,8 +626,22 @@ int main(int argc, char **argv)
 	attr.license = (uint64_t)(uintptr_t)license;
 	attr.log_buf = (uint64_t)(uintptr_t)log;
 	attr.log_size = LOG_BYTES;
-	attr.log_level = 1;
+	/* The log is diagnostics. A canonical program's log does not fit any
+	 * fixed buffer -- 142k instructions overflow four megabytes -- and a
+	 * program that verifies must not be rejected for want of log space. So
+	 * load without one, and only ask for the log when there is a failure to
+	 * report.
+	 */
+	attr.log_buf = 0;
+	attr.log_size = 0;
+	attr.log_level = 0;
 	program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+	if (program_fd < 0) {
+		attr.log_buf = (uint64_t)(uintptr_t)log;
+		attr.log_size = LOG_BYTES;
+		attr.log_level = 1;
+		program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+	}
 	if (program_fd < 0)
 		return fail("upstream-bpf-prog-load", log);
 	if (program_info(program_fd, &info, NULL, NULL, NULL, NULL, NULL,

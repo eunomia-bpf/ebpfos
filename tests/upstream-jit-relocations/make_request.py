@@ -39,7 +39,8 @@ def sidecar(payload):
                 (payload >> 4) & 0xffff, payload >> 20)
 
 
-def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0):
+def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0,
+            filler=0):
     body = [
         # r1 = arena map (slot 1); the compiler rewrites the immediate to the fd
         insn(0x18, 1, BPF_PSEUDO_MAP_FD, 0, 1), insn(0, 0, 0, 0, 0),
@@ -77,15 +78,20 @@ def program(object_btf_id, subprogram=False, subprograms=0, memset_btf_id=0):
         body += calls
         main_len = len(body)
         for index in range(subprograms):
+            body += [insn(0xBF, 0, 1, 0, 0),            # r0 = r1
+                     insn(0xB7, 2, 0, 0, 0)]            # r2 = 0, so the work
+            # below reads something this subprogram set: straight-line work, so
+            # a subprogram is the size one of the canonical program's
+            # components is rather than three instructions
+            body += [insn(0x07, 2, 0, 0, 1) for _ in range(filler)]
             body += [
-                insn(0xBF, 0, 1, 0, 0),                 # r0 = r1
                 insn(0x07, 0, 0, 0, 1),                 # r0 += 1
                 insn(0x95, 0, 0, 0, 0),                 # exit
             ]
         # now that the layout is known, aim each call at its subprogram
         for index in range(subprograms):
             site = main_len - 1 - 2 * (subprograms - index)
-            target = main_len + 3 * index
+            target = main_len + (4 + filler if filler else 3) * index
             body[site + 1] = insn(0x85, 0, BPF_PSEUDO_CALL, 0,
                                   target - (site + 1) - 1)
     elif subprogram:
@@ -121,13 +127,16 @@ def main():
                         help="call a second function, so the program is split")
     parser.add_argument("--subprograms", type=int, default=0,
                         help="call this many functions, for a forest at scale")
+    parser.add_argument("--filler", type=int, default=0,
+                        help="instructions of straight-line work per subprogram")
     parser.add_argument("--memset-btf-id", type=int, default=0,
                         help="call the bounded memset KOperation by this id")
     args = parser.parse_args()
     directory = pathlib.Path(args.output)
     directory.mkdir(parents=True)
     body, count, memset_index = program(args.object_btf_id, args.subprogram,
-                                        args.subprograms, args.memset_btf_id)
+                                                      args.subprograms, args.memset_btf_id,
+                                        args.filler)
     # locate the call the request asks to be rebound, instead of counting back
     # from the end and breaking whenever the tail changes
     kfunc_index = -1
