@@ -566,6 +566,16 @@ def main() -> int:
             assert f"@{name} = global ptr null" in adapter
             assert f"load ptr, ptr @{name}" in adapter
 
+        # Every declared workload must be executable by the launch adapter.
+        # An ELF image needs init_elf_binfmt and a #! script such as
+        # /etc/init.d/rcS needs init_script_binfmt; search_binary_handler()
+        # matches only handlers that were actually registered, so a missing
+        # registration makes the workload unsatisfiable rather than failing
+        # loudly.  Assert both are called, not merely declared.
+        for handler in ("init_elf_binfmt", "init_script_binfmt"):
+            assert f"declare i32 @{handler}()" in adapter, handler
+            assert f"call i32 @{handler}()" in adapter, handler
+
         duplicate = write_input(temporary, [
             {"mode": 0o444, "path": "/hello", "source": "hello"},
             {"mode": 0o444, "path": "/hello", "source": "busybox"},

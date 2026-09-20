@@ -26,6 +26,7 @@ declare ptr @unpack_to_rootfs(ptr, i64)
 declare void @flush_delayed_fput()
 declare void @task_work_run()
 declare i32 @init_elf_binfmt()
+declare i32 @init_script_binfmt()
 declare void @pcpu_setup_first_chunk(ptr, ptr)
 declare void @sched_init()
 declare void @__ebpfos_successor_set_task_context(i32, i32)
@@ -131,16 +132,20 @@ populate:
   br i1 %unpack_failed, label %invalid, label %finish_unpack
 
 finish_unpack:
-  ; Match upstream init_flush_fput(): initramfs writers must be fully closed
-  ; before deny_write_access() admits the same inode for exec.
-  call void @flush_delayed_fput()
-  call void @task_work_run()
-  ; Execute the canonical Kbuild .initcall1.init registration component for
-  ; the compiled ELF loader before using the compiled binary-handler list.
-  ; Both registration and load semantics stay in the tinyconfig BPF closure.
+  ; Execute the canonical Kbuild .initcall registration components for the
+  ; compiled binary-handler list before launching.  ELF and script are both
+  ; needed: a workload launched by absolute path may be either an ELF image
+  ; or a #! script (for example /etc/init.d/rcS), and a handler that is
+  ; never registered leaves search_binary_handler() without a match.  Both
+  ; registration and load semantics stay in the BPF closure.
   %elf_init_status = call i32 @init_elf_binfmt()
   %elf_init_failed = icmp ne i32 %elf_init_status, 0
-  br i1 %elf_init_failed, label %elf_init_error, label %launch
+  br i1 %elf_init_failed, label %elf_init_error, label %script_init
+
+script_init:
+  %script_init_status = call i32 @init_script_binfmt()
+  %script_init_failed = icmp ne i32 %script_init_status, 0
+  br i1 %script_init_failed, label %script_init_error, label %launch
 
 launch:
   %launch_path = load ptr, ptr @__ebpfos_successor_launch_path, align 8
@@ -165,6 +170,9 @@ mount_error:
 
 elf_init_error:
   ret i32 %elf_init_status
+
+script_init_error:
+  ret i32 %script_init_status
 
 invalid:
   ret i32 -22
