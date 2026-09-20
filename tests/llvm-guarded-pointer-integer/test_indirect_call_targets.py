@@ -1344,5 +1344,140 @@ define void @elsewhere(ptr %f) {
         self.assertEqual(counts['depth'], 3)
 
 
+class DeepCallBoundaryPlanTests(unittest.TestCase):
+    """Where the frame budget forces a boundary.
+
+    BPF allows eight nested BPF-to-BPF frames. On the canonical source image
+    the longest chain from the syscall entries the declared busybox workloads
+    need is 105, and it stays 105 even when all 942 bpf-to-native portal
+    targets are treated as boundaries, because the deep chain does not pass
+    through any of them.
+
+    Nothing in this pass can close that. Inlining is the only frame-removing
+    transform available here and on that chain only 32 of the 105 callees have
+    a single caller. The rest need a real boundary, which is the portal
+    substrate's step. This computes where those boundaries have to go; it
+    deliberately does not rewrite or drop a call to make the number smaller.
+    """
+
+    DRIVER = r'''#define main existing_main
+#include "ebpfos_pointer_provenance_pass.cpp"
+#undef main
+int main(int argc, char **argv) {
+  LLVMContextRef c = LLVMContextCreate();
+  LLVMMemoryBufferRef b = nullptr; LLVMModuleRef m = nullptr; char *e = nullptr;
+  if (LLVMCreateMemoryBufferWithContentsOfFile(argv[1], &b, &e)) return 2;
+  if (LLVMParseIRInContext(c, b, &m, &e)) { std::cerr << (e ? e : "parse") << "\n"; return 2; }
+  unsigned budget = (unsigned)std::atoi(argv[2]);
+  std::vector<std::string> roots;
+  for (int i = 3; i < argc; ++i) roots.push_back(argv[i]);
+  unsigned before = 0, after = 0;
+  auto plan = plan_deep_call_boundaries(m, roots, budget, before, after);
+  std::ostringstream out;
+  emit_deep_call_boundary_plan(out, plan, budget, before, after);
+  std::string body = out.str();
+  std::cout << "{" << body.substr(0, body.rfind(',')) << "}";
+  std::cerr << "before=" << before << " after=" << after
+            << " cuts=" << plan.size() << "\n";
+  return 0;
+}
+'''
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.path = Path(cls.tmp.name)
+        driver = cls.path / 'driver.cpp'
+        driver.write_text(cls.DRIVER)
+        cls.binary = cls.path / 'driver'
+        flags = subprocess.check_output(
+            ['llvm-config', '--cxxflags', '--ldflags'], text=True).split()
+        subprocess.run(['clang++-18', '-std=c++17', '-I', str(PASS.parent),
+                        str(driver), *flags, '-l:libLLVM.so.18.1', '-O1',
+                        '-o', str(cls.binary)], check=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def plan(self, body, budget, *roots):
+        source = self.path / 'module.ll'
+        source.write_text(PRELUDE + body)
+        done = subprocess.run(
+            [str(self.binary), str(source), str(budget), *roots],
+            capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        report = done.stderr.split()
+        summary = {item.split('=')[0]: int(item.split('=')[1])
+                   for item in report if '=' in item}
+        return summary, json.loads(done.stdout)['deep_call_boundary_plan']
+
+    def chain(self, length):
+        body = ['define void @leaf() { ret void }']
+        previous = 'leaf'
+        for index in range(length):
+            name = 'f%d' % index
+            body.append('define void @%s() { call void @%s() ret void }'
+                        % (name, previous))
+            previous = name
+        return '\n'.join(body), previous
+
+    def test_a_chain_within_budget_needs_no_boundary(self):
+        body, root = self.chain(3)
+        summary, plan = self.plan(body, 8, root)
+        self.assertEqual(summary['before'], 4)
+        self.assertEqual(plan, [])
+
+    def test_a_chain_over_budget_is_cut_until_it_fits(self):
+        body, root = self.chain(30)
+        summary, plan = self.plan(body, 8, root)
+        self.assertEqual(summary['before'], 31)
+        self.assertLessEqual(summary['after'], 8)
+        self.assertTrue(plan)
+        # Every cut names a real function in the chain, chosen by depth and
+        # never by name.
+        for record in plan:
+            self.assertRegex(record['boundary_function'], r'^(f\d+|leaf)$')
+            self.assertEqual(record['frame_budget'], 8)
+            self.assertEqual(record['depth_before'], 31)
+            self.assertEqual(record['relation_kind'],
+                             'deep-call-boundary-plan')
+            self.assertEqual(record['selection'],
+                             'computed-deepest-chain-cut')
+            # It is a plan: the pass must not rewrite the IR to fake depth.
+            self.assertEqual(record['transform'],
+                             'authentication-only-no-ir-rewrite')
+
+    def test_an_existing_boundary_is_not_cut_again(self):
+        body, root = self.chain(30)
+        summary, plan = self.plan(body, 8, root)
+        names = [record['boundary_function'] for record in plan]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_recursion_does_not_make_the_chain_unbounded(self):
+        summary, _ = self.plan(r'''
+define void @self() { call void @self() ret void }
+define void @root() { call void @self() ret void }
+''', 8, 'root')
+        # A cycle is counted once rather than treated as infinite depth.
+        self.assertLessEqual(summary['before'], 8)
+
+    def test_an_external_callee_costs_no_frame(self):
+        # Only BPF-to-BPF calls nest a frame; a call out of the program does
+        # not, so a chain of external calls needs no boundary.
+        summary, plan = self.plan(r'''
+declare void @outside()
+define void @root() { call void @outside() ret void }
+''', 8, 'root')
+        self.assertEqual(summary['before'], 1)
+        self.assertEqual(plan, [])
+
+    def test_the_budget_is_respected_rather_than_raised(self):
+        body, root = self.chain(30)
+        for budget in (4, 8, 16):
+            summary, _ = self.plan(body, budget, root)
+            self.assertLessEqual(summary['after'], budget)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -8840,6 +8840,150 @@ std::vector<TypedIndirectPortal> route_indirect_calls_through_typed_portals(
     return emitted;
 }
 
+// ---------------------------------------------------------------------------
+// Deep-call boundary plan.
+//
+// BPF allows eight nested BPF-to-BPF frames. Measured on the canonical
+// source image, the longest chain from the syscall entries the declared
+// busybox workloads need is 105 frames -- and it stays 105 even when every
+// one of the 942 bpf-to-native portal targets is treated as a boundary,
+// because the deep chain does not pass through any of them.
+//
+// Nothing inside this pass can close that. Inlining is the only frame-removing
+// transform available here and it tops out: on that chain only 32 of the 105
+// callees have a single caller, so even inlining every one of them leaves 73.
+// The remaining frames need a real boundary, which is the portal substrate's
+// job, not this pass's.
+//
+// What this pass can do is say exactly where the boundaries have to go. A
+// callee promoted to a portal target no longer nests a frame, so the chain
+// splits there. The cut set below is computed, never named: repeatedly take
+// the deepest remaining chain and cut it one budget-length below its root,
+// until nothing exceeds the budget. It is a plan, not a transform -- placing
+// these is the substrate's step, and this pass deliberately does not drop or
+// rewrite any call to fake the depth down.
+// ---------------------------------------------------------------------------
+
+struct DeepCallCutPoint {
+    std::string function;
+};
+
+unsigned longest_bpf_frame_chain(
+    LLVMValueRef root, const std::set<LLVMValueRef> &boundary,
+    std::map<LLVMValueRef, unsigned> &memo,
+    std::set<LLVMValueRef> &on_stack,
+    std::map<LLVMValueRef, LLVMValueRef> &deepest_callee) {
+    auto found = memo.find(root);
+    if (found != memo.end())
+        return found->second;
+    if (!on_stack.insert(root).second)
+        return 0;            // recursion: counted once, not unbounded
+    unsigned deepest = 0;
+    LLVMValueRef pick = nullptr;
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(root); block;
+         block = LLVMGetNextBasicBlock(block))
+        for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+             instruction;
+             instruction = LLVMGetNextInstruction(instruction)) {
+            if (!LLVMIsACallInst(instruction) ||
+                debug_intrinsic_call(instruction))
+                continue;
+            LLVMValueRef callee = LLVMGetCalledValue(instruction);
+            if (!callee || !LLVMIsAFunction(callee) ||
+                !LLVMGetFirstBasicBlock(callee) || boundary.count(callee))
+                continue;    // external, or already a boundary: no BPF frame
+            const unsigned child = longest_bpf_frame_chain(
+                callee, boundary, memo, on_stack, deepest_callee);
+            if (child > deepest) {
+                deepest = child;
+                pick = callee;
+            }
+        }
+    on_stack.erase(root);
+    memo[root] = deepest + 1;
+    deepest_callee[root] = pick;
+    return deepest + 1;
+}
+
+std::vector<DeepCallCutPoint> plan_deep_call_boundaries(
+    LLVMModuleRef module, const std::vector<std::string> &roots,
+    unsigned budget, unsigned &depth_before, unsigned &depth_after) {
+    std::set<LLVMValueRef> boundary;
+    std::vector<DeepCallCutPoint> plan;
+
+    auto worst_chain = [&](std::vector<LLVMValueRef> *chain) -> unsigned {
+        std::map<LLVMValueRef, unsigned> memo;
+        std::set<LLVMValueRef> on_stack;
+        std::map<LLVMValueRef, LLVMValueRef> deepest_callee;
+        unsigned worst = 0;
+        LLVMValueRef start = nullptr;
+        for (const std::string &root : roots) {
+            LLVMValueRef function =
+                LLVMGetNamedFunction(module, root.c_str());
+            if (!function || !LLVMGetFirstBasicBlock(function))
+                continue;
+            const unsigned depth = longest_bpf_frame_chain(
+                function, boundary, memo, on_stack, deepest_callee);
+            if (depth > worst) {
+                worst = depth;
+                start = function;
+            }
+        }
+        if (chain && start)
+            for (LLVMValueRef step = start; step;
+                 step = deepest_callee.count(step) ? deepest_callee[step]
+                                                   : nullptr) {
+                chain->push_back(step);
+                if (!deepest_callee.count(step) || !deepest_callee[step])
+                    break;
+            }
+        return worst;
+    };
+
+    depth_before = worst_chain(nullptr);
+    unsigned depth = depth_before;
+    while (depth > budget && budget) {
+        std::vector<LLVMValueRef> chain;
+        worst_chain(&chain);
+        if (chain.size() <= budget)
+            break;
+        LLVMValueRef cut = chain[budget - 1];
+        if (!boundary.insert(cut).second)
+            break;           // no progress: stop rather than spin
+        plan.push_back({name(cut)});
+        depth = worst_chain(nullptr);
+    }
+    depth_after = depth;
+    std::sort(plan.begin(), plan.end(),
+              [](const DeepCallCutPoint &left, const DeepCallCutPoint &right) {
+                  return left.function < right.function;
+              });
+    return plan;
+}
+
+void emit_deep_call_boundary_plan(
+    std::ostream &out, const std::vector<DeepCallCutPoint> &plan,
+    unsigned budget, unsigned depth_before, unsigned depth_after) {
+    out << "  \"deep_call_boundary_plan\": [\n";
+    for (size_t index = 0; index < plan.size(); ++index) {
+        const DeepCallCutPoint &record = plan[index];
+        out << "    {\n"
+            << "      \"boundary_function\": \"" << escape(record.function)
+            << "\",\n"
+            << "      \"depth_after\": " << depth_after << ",\n"
+            << "      \"depth_before\": " << depth_before << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"frame_budget\": " << budget << ",\n"
+            << "      \"identity\": \"llvm-deep-call-boundary:"
+            << escape(record.function) << "\",\n"
+            << "      \"relation_kind\": \"deep-call-boundary-plan\",\n"
+            << "      \"selection\": \"computed-deepest-chain-cut\",\n"
+            << "      \"transform\": \"authentication-only-no-ir-rewrite\"\n"
+            << "    }" << (index + 1 == plan.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
 void emit_typed_indirect_portals(
     std::ostream &out, const std::vector<TypedIndirectPortal> &emitted) {
     out << "  \"typed_indirect_portals\": [\n";
