@@ -119,6 +119,48 @@ class DonorContractTest(unittest.TestCase):
         }])
         return roots, entries
 
+    def test_idle_probe_portal_accepts_any_abi_the_executor_knows(self) -> None:
+        """The idle portal is whatever KOperation the idle path reaches.
+
+        On the canonical image it is an atomic exchange -- `xchgl $0, $1`,
+        `i32(ptr,i32,ptr)` -- which classifies as PORTAL_ABI_DIRECT, and
+        `invoke_portal` executes DIRECT on its fast path. Requiring
+        PORTAL_ABI_DYNAMIC_GS_LOAD64 of it asserted something that was never
+        true of that portal and rejected every runtime built, including ones
+        with no portal transform in them at all.
+        """
+        executor = MODULE.target_successor_executor
+        self.assertIn(executor.PORTAL_ABI_DIRECT, MODULE.KNOWN_PORTAL_ABIS)
+        self.assertIn(executor.PORTAL_ABI_DYNAMIC_GS_LOAD64,
+                      MODULE.KNOWN_PORTAL_ABIS)
+
+    def test_idle_probe_portal_still_rejects_an_unknown_abi(self) -> None:
+        # Relaxing the clause must not turn it into no check at all.
+        self.assertNotIn(-1, MODULE.KNOWN_PORTAL_ABIS)
+        self.assertNotIn(9999, MODULE.KNOWN_PORTAL_ABIS)
+
+    def test_known_abis_are_exactly_the_executor_constants(self) -> None:
+        executor = MODULE.target_successor_executor
+        expected = {
+            value for name, value in vars(executor).items()
+            if name.startswith("PORTAL_ABI_") and isinstance(value, int)
+        }
+        self.assertEqual(set(MODULE.KNOWN_PORTAL_ABIS), expected)
+        self.assertTrue(expected)
+
+    def test_the_state_portal_is_still_required_to_be_a_percpu_load(
+            self) -> None:
+        # Only the idle clause was wrong. The probe's first portal genuinely
+        # is a per-CPU load64 and must stay pinned to it, so the repair is
+        # asymmetric on purpose.
+        source = (ROOT / "tools" / "component-gen" /
+                  "target_successor_donor_contract.py").read_text()
+        self.assertIn(
+            'component_probe.get("portal_abi") !=\n'
+            '            target_successor_executor.'
+            'PORTAL_ABI_DYNAMIC_GS_LOAD64',
+            source)
+
     def test_materializes_one_complete_policy_free_root_transaction(self) -> None:
         roots, entries = self.publication_fixture()
         identity = "sha256:" + "a5" * 32
