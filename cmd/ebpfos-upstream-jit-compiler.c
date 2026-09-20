@@ -644,8 +644,22 @@ int main(int argc, char **argv)
 		attr.log_level = 1;
 		program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
 	}
-	if (program_fd < 0)
+	if (program_fd < 0) {
+		/* A load that fails on a BTF id is almost always a request whose
+		 * ids name a different kernel than the one booted, and the
+		 * verifier only says which id it disliked. Say where each id in
+		 * this request came from, so the mismatch is readable without a
+		 * hunt through the program.
+		 */
+		fprintf(stderr,
+			"EBPFOS_UPSTREAM_JIT_REQUEST_IDS kfunc_btf_id=%u "
+			"object_btf_id=%u terminal_kop_btf_id=%u "
+			"bounded_memory_kop_btf_id=%u\n",
+			request->kfunc_btf_id, request->object_btf_id,
+			request->terminal_kop_btf_id,
+			request->bounded_memory_kop_btf_id);
 		return fail("upstream-bpf-prog-load", log);
+	}
 	if (program_info(program_fd, &info, NULL, NULL, NULL, NULL, NULL,
 			 NULL) ||
 	    !info.id || !info.xlated_prog_len || !info.jited_prog_len)

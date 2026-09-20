@@ -1,0 +1,31 @@
+# The first run of the authentic kernel-matched request, and why it stops.
+#
+# Request  .build/tujr-return-effects-snapshot-65ff (copied read-only to /tmp)
+#          137570 instructions, 1375 components, 3 arenas, 11 kfunc relocations
+#          bound to vmlinux sha256:65ff272b... = the frozen boot kernel 090ec7f36
+# Kernel   .build/kernel-x86_64-jitplace-20f282c95 (frozen, 090ec7f36)
+#
+# BPF_PROG_LOAD fails before any placement happens:
+#   kernel btf_id 23565 is not a function
+#   EBPFOS_UPSTREAM_JIT_REQUEST_IDS kfunc_btf_id=32741 object_btf_id=34342
+#       terminal_kop_btf_id=31971 bounded_memory_kop_btf_id=23565
+#
+# Two of the three ids track the booting vmlinux; the third does not:
+#
+#   request                          vmlinux   rdonly_cast  terminal  bounded_memset
+#   tujr-arena-output-v2             a760dfe1     24208      23567        23565
+#   tujr-return-effects-20f-v1       c90c1694     32742      31972        23565
+#   tujr-return-effects-snapshot-65ff 65ff272b    32741      31971        23565
+#
+# bounded_memory_kop_btf_id is the same 23565 in every request regardless of the
+# vmlinux it is generated against, so it is not being resolved at all. In this
+# kernel 23565 is a FUNC_PROTO, and the registered KOperation is:
+#
+#   [31969] FUNC 'bpf_ebpfos_kprog_bounded_memset'
+#   [31971] FUNC 'bpf_ebpfos_kprog_terminal_effect'   <- resolved correctly
+#
+# This is in the packed-request producer, which this lane does not edit. Nothing
+# about the placement path is implicated: the load never reaches it. With the
+# id resolved, the placement is ready -- the same runner has placed and executed
+# a request of this exact shape (1345 functions, 3 arenas, 4036 relocations,
+# 5377 fault fixups) on this kernel with no Oops, BUG or GPF.

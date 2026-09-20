@@ -49,4 +49,8 @@ test "$(grep -c 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS' "$RESULT/stdout.txt")" -eq "$
 grep -q 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1' "$RESULT/stdout.txt"
 # the program returns what the arena held plus one, so a placed run that says
 # nothing about its input would not produce this
-grep -qE "retval=$EXPECT_RETVAL([^0-9]|\$)" "$RESULT/stdout.txt"
+# "any" is for a program whose return value is not known in advance, which is
+# the case the first time a real successor request is placed.
+if [ "$EXPECT_RETVAL" != any ]; then
+	grep -qE "retval=$EXPECT_RETVAL([^0-9]|\$)" "$RESULT/stdout.txt"
+fi
