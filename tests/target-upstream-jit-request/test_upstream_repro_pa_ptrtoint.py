@@ -51,6 +51,7 @@ The three shapes:
   rule-level reject arm, proving P2 is a real differentiator.
 """
 
+import json
 import re
 import struct
 import subprocess
@@ -266,6 +267,92 @@ class UpstreamPaPtrtointRepro(unittest.TestCase):
     self.assertRegex(
         fn,
         r"known && \(val >= BPF_MAX_VAR_OFF \|\| val <= -BPF_MAX_VAR_OFF\)")
+
+  # ---- the live second instance of the same class (results/, 2026-09-20) --
+
+  def test_the_live_gate_is_the_same_class_at_a_named_offset_object(self):
+    # results/jit-publish-effect-preserving-pointer-summaries-65ff-kvm-20260920
+    # rejects the same stock rule at packed 15783, and this time the addend's
+    # source object is identifiable: offset 7408728 is `page_offset_base`,
+    # 8 bytes, `.data..ro_after_init`, canonical-bpf.  That is the same
+    # generic fact as `pcpu_free_slot` in the state-explosion frontier --
+    # a runtime constant the request never bounds -- so the fix shape is the
+    # same one, not a new symbol-specific case.
+    stdout = (REPO / "results"
+              / "jit-publish-effect-preserving-pointer-summaries-65ff-kvm-20260920"
+              / "stdout.txt")
+    if not stdout.is_file():
+      self.skipTest("the live gate output is not retained")
+    text = stdout.read_text()
+    self.assertIn(
+        "math between map_value pointer and register with unbounded min value "
+        "is not allowed", text)
+
+    symbols = REPO / ".build/selfhost-successor-runtime-snapshot-65ff" \
+        / "runtime-symbols.ndjson"
+    if not symbols.is_file():
+      self.skipTest("the retained runtime symbol table is not present")
+    matches = [json.loads(line) for line in symbols.read_text().splitlines()
+               if json.loads(line).get("virtual_offset") == 7408728]
+    self.assertTrue(matches, "the addend offset must name a runtime object")
+    self.assertEqual(matches[0]["name"], "page_offset_base")
+    self.assertEqual(matches[0]["bytes"], 8)
+    self.assertEqual(matches[0]["section"], ".data..ro_after_init")
+
+  def test_a_bounded_projection_is_required_not_the_raw_value(self):
+    # The decisive difference from the state-explosion frontier, where the fix
+    # can be "materialize the runtime constant".  Here the addend register is
+    # formed as `INT32_MIN - <loaded word>`, and the loaded word is the
+    # runtime's `page_offset_base`.  Whatever its exact value, the *form*
+    # `INT32_MIN - X` with X an unbounded loaded scalar gives smin == S64_MIN,
+    # and materializing X does not help either: the successor's own
+    # `page_offset_base` is a high kernel VA, so `INT32_MIN - X` is far
+    # outside BPF_MAX_VAR_OFF (2^29) and emitting it as an immediate would
+    # fire the known-constant arm of the same rule.  The request therefore
+    # needs a bounded projection of the *offset register*, not the raw value.
+    program = (REPO / ".build/tujr-effect-preserving-pointer-summaries-65ff"
+               / "program.bpf.bin")
+    if not program.is_file():
+      self.skipTest("the retained request program is not present")
+    data = program.read_bytes()
+    words = [struct.unpack_from("<BBhi", data, k)
+             for k in range(0, len(data), 8)]
+    # The addend register is `INT32_MIN - <word loaded from the runtime
+    # layout>`, so its signed range reaches S64_MIN by construction.
+    self.assertEqual(words[15779][0], 0x79)       # r2 = *(u64 *)(r1 + 0)
+    self.assertEqual(words[15780][0], 0xb7)       # r1 = INT32_MIN
+    self.assertEqual(s32(words[15780][3] & 0xffffffff), -2147483648)
+    self.assertEqual(words[15781][0], 0x1f)       # r1 -= r2  -> smin S64_MIN
+    # The same stock rule has a known-constant arm keyed on BPF_MAX_VAR_OFF,
+    # which a materialized high-VA difference would hit.
+    fn = self._function(VERIFIER_C, "check_reg_sane_offset_scalar")
+    self.assertRegex(
+        fn, r"val >= BPF_MAX_VAR_OFF \|\| val <= -BPF_MAX_VAR_OFF")
+    self.assertRegex(VERIFIER_H.read_text(),
+                     r"#define BPF_MAX_VAR_OFF\s+\(1 << 29\)")
+
+  def test_the_live_guard_bounds_the_pointer_not_the_addend(self):
+    # The gate already compares the pointer against a materialized constant
+    # (`if (u32)r6 > 0x7fffffff`), but the rule that fires is the addend's
+    # `smin == S64_MIN` arm, which that guard cannot affect: a pointer guard
+    # says nothing about the *offset register's* signed range.  Pin the
+    # sequence so the distinction stays visible.
+    program = (REPO / ".build/tujr-effect-preserving-pointer-summaries-65ff"
+               / "program.bpf.bin")
+    if not program.is_file():
+      self.skipTest("the retained request program is not present")
+    data = program.read_bytes()
+    words = [struct.unpack_from("<BBhi", data, k)
+             for k in range(0, len(data), 8)]
+    # 15780: r1 = INT32_MIN ; 15781: r1 -= r2 ; 15782: r2 = r6 ; 15783: r2 += r1
+    self.assertEqual(words[15780][0], 0xb7)
+    self.assertEqual(s32(words[15780][3] & 0xffffffff), -2147483648)
+    self.assertEqual(words[15781][0], 0x1f)
+    self.assertEqual(words[15782][0], 0xbf)
+    self.assertEqual(words[15783][0], 0x0f)
+    # The guard immediately before it compares the *pointer* register.
+    self.assertEqual(words[15776][0], 0x2d)       # JMP32 JGT
+    self.assertEqual(words[15776][1] & 0xf, 6)    # r6 = the pointer
 
   @staticmethod
   def _function(path: Path, name: str) -> str:
