@@ -544,7 +544,8 @@ define i64 @launch() {
               "pointer_traversal_loops", "quiescent_retry_chunks",
               "read_consistency_retry_loops", "read_only_pointer_returns",
               "records", "scalar_pointer_offsets", "terminal_effect_calls",
-              "terminal_sink_loops")}
+              "terminal_sink_loops", "typed_aggregate_copies",
+              "typed_aggregate_call_outputs")}
           provenance.update(llvm_sha256="sha256:" + "4" * 64,
                             sidecar_sha256="sha256:" + "5" * 64)
           args = dict(code=code, symbols=symbols,
@@ -558,7 +559,8 @@ define i64 @launch() {
                       runtime_arena_bytes=4096, pointer_symbol_ids=set(),
                       pointer_function_names=set(), llvm_return_profiles={},
                       ptrtoint_function_names=set(), pointer_integer_relations=[],
-                      nonnull_select_pointer_calls=[], pointer_provenance=provenance,
+                      pointer_provenance=provenance,
+                      llvm_call_map={}, nonnull_select_pointer_calls=[],
                       cpu=0, percpu_delta=0, root="entry")
           program, metadata = request.pack_program(**args)
           start = next(item["body_instruction"] * 8 for item in
@@ -596,12 +598,13 @@ define i64 @launch() {
         "pointer_traversal_loops", "quiescent_retry_chunks",
         "read_consistency_retry_loops", "read_only_pointer_returns",
         "records", "scalar_pointer_offsets", "terminal_effect_calls",
-        "terminal_sink_loops")}
+        "terminal_sink_loops", "typed_aggregate_copies",
+        "typed_aggregate_call_outputs")}
     provenance.update(llvm_sha256="sha256:" + "56" * 32,
                       sidecar_sha256="sha256:" + "34" * 32)
     program, metadata = request.pack_program(
         canonical, [symbol], [], [], {}, {}, [], [], [], [], [], b"\0",
-        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [], [],
         provenance, 0, 0, "load_pointee")
     start = metadata["component_layout"][0]["body_instruction"] * 8
     self.assertEqual(program[start:start + len(canonical)], canonical)
@@ -631,12 +634,13 @@ define i64 @launch() {
         "pointer_traversal_loops", "quiescent_retry_chunks",
         "read_consistency_retry_loops", "read_only_pointer_returns",
         "records", "scalar_pointer_offsets", "terminal_effect_calls",
-        "terminal_sink_loops")}
+        "terminal_sink_loops", "typed_aggregate_copies",
+        "typed_aggregate_call_outputs")}
     provenance.update(llvm_sha256="sha256:" + "56" * 32,
                       sidecar_sha256="sha256:" + "34" * 32)
     program, metadata = request.pack_program(
         bytes(code), symbols, relocations, [], {}, {}, [], [], [], [], [], b"\0",
-        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [], [],
         provenance, 0, 0, "f0")
     layout = {value["component_identity"]: value
               for value in metadata["component_layout"]}
@@ -699,14 +703,15 @@ define i64 @entry(i64 %x) section ".entry" {
         "pointer_traversal_loops", "quiescent_retry_chunks",
         "read_consistency_retry_loops", "read_only_pointer_returns",
         "records", "scalar_pointer_offsets", "terminal_effect_calls",
-        "terminal_sink_loops")}
+        "terminal_sink_loops", "typed_aggregate_copies",
+        "typed_aggregate_call_outputs")}
     provenance.update(llvm_sha256="sha256:" + "56" * 32,
                       sidecar_sha256="sha256:" + "34" * 32)
 
     def pack(body):
       return request.pack_program(
           body, symbols, relocations, [], {}, {}, [], [], [], [], [], b"\0",
-          0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+          0xffffffff90000000, 4096, set(), set(), {}, set(), [], [], [],
           provenance, 0, 0, "entry")
 
     program, metadata = pack(bytes(code))
@@ -2627,6 +2632,8 @@ long __wrap_syscall(long number, ...)
         "sidecar_sha256": "sha256:" + "34" * 32,
         "terminal_effect_calls": [],
         "terminal_sink_loops": [relation],
+        "typed_aggregate_copies": [],
+        "typed_aggregate_call_outputs": [],
     }
     symbols = [{
         "id": component_id,
@@ -2640,7 +2647,7 @@ long __wrap_syscall(long number, ...)
     }]
     packed, metadata = request.pack_program(
         canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
-        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [], [],
         provenance, 0, 0, relation["function"])
     terminal_records = metadata["terminal_effect_koperation_pairs"]
     self.assertEqual(len(terminal_records), 1)
@@ -2747,6 +2754,8 @@ long __wrap_syscall(long number, ...)
         "scalar_pointer_offsets": [],
         "sidecar_sha256": "sha256:" + "35" * 32,
         "terminal_effect_calls": [],
+        "typed_aggregate_copies": [],
+        "typed_aggregate_call_outputs": [],
         "terminal_sink_loops": [],
     }
     symbols = [{
@@ -2761,7 +2770,7 @@ long __wrap_syscall(long number, ...)
     }]
     packed, metadata = request.pack_program(
         canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
-        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [],
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [], [],
         provenance, 0, 0, relation["function"])
     terminal_records = metadata["terminal_effect_koperation_pairs"]
     self.assertEqual(len(terminal_records), 1)
@@ -3294,6 +3303,8 @@ long __wrap_syscall(long number, ...)
         "sidecar_sha256": "sha256:" + "34" * 32,
         "terminal_effect_calls": [],
         "terminal_sink_loops": [],
+        "typed_aggregate_copies": [],
+        "typed_aggregate_call_outputs": [],
         "read_consistency_retry_loops": [],
     }
     symbols = [{
@@ -3308,7 +3319,7 @@ long __wrap_syscall(long number, ...)
     }]
     program, metadata = request.pack_program(
         canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
-        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [], provenance,
+        0xffffffff90000000, 4096, set(), set(), {}, set(), [], [], [], provenance,
         0, 0, "f")
     self.assertEqual(metadata["arenas"][0]["bytes"], 4096)
     layout = metadata["component_layout"][0]
@@ -3337,7 +3348,7 @@ long __wrap_syscall(long number, ...)
     normalized, normalized_metadata = request.pack_program(
         canonical, symbols, [], [], {}, {}, [], [], [], [], [], b"\0",
         0xffffffff90000000, 1, set(), set(),
-        {"f": {"function": "f", "returns_void": True}}, set(), [], [],
+        {"f": {"function": "f", "returns_void": True}}, set(), [], [], [],
         provenance, 0, 0, "f")
     normalized_layout = normalized_metadata["component_layout"][0]
     normalized_body = normalized_layout["body_instruction"] * 8
