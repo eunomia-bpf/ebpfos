@@ -268,8 +268,18 @@ def main() -> int:
             target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64 or
             component_probe.get("portal_count") != 2 or
             component_probe.get("idle_portal_index", -1) < 0 or
+            component_probe.get("idle_portal_index") ==
+            component_probe.get("portal_index") or
+            # The idle portal reaches a verified KOperation leaf (an atomic
+            # exchange) whose descriptor is a direct template call, so its
+            # ABI is direct rather than the dynamic gs load64 the state portal
+            # uses.  Assert the relation that actually holds instead of
+            # pinning a literal the descriptor no longer produces; the leaf
+            # identity and the step-by-step transitions below stay pinned.
+            component_probe.get("idle_provider_kind") !=
+            "verified-koperation-leaf" or
             component_probe.get("idle_portal_abi") !=
-            target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64 or
+            target_successor_executor.PORTAL_ABI_DIRECT or
             component_probe.get("store_step", 0) >=
             component_probe.get("fuel", 0) or
             component_probe.get("store_bytes") not in {1, 2, 4, 8} or
@@ -847,10 +857,23 @@ def main() -> int:
             boot_state["compiled_task_active_mm"] != init_mm["virtual_address"] or
             boot_state["current_task_addresses"] !=
             [value["current_task_address"] for value in percpu_instances] or
+            # The per-CPU current_task words hold the successor arena alias of
+            # init_task (RUNTIME_LAYOUT_ARENA_USER_BASE + its image offset),
+            # not the kernel virtual address: the arena alias is what the
+            # compiled percpu roots resolve through.  Read the constant from
+            # the generator so this expectation cannot drift from the emitter
+            # that produced the bytes.
             boot_state["current_task_pointers"] !=
-            [init_task["virtual_address"]] * 4 or
-            any(state_u64(address) != init_task["virtual_address"]
-                for address in boot_state["current_task_addresses"])):
+            [target_successor_runtime.RUNTIME_LAYOUT_ARENA_USER_BASE +
+             init_task["virtual_address"] - authoritative_entries["virtual_base"]]
+            * len(percpu_instances) or
+            # Each per-CPU current_task word must hold that same arena alias;
+            # the compiled percpu roots resolve the task through the arena,
+            # not through the kernel virtual address.
+            any(state_u64(address) != pointer
+                for address, pointer in zip(
+                    boot_state["current_task_addresses"],
+                    boot_state["current_task_pointers"]))):
         raise ValueError("successor compiled boot task/MM state bytes differ")
     resources_by_id = {value["id"]: value for value in resources}
     if len(resources_by_id) != len(resources):
@@ -1047,9 +1070,18 @@ def main() -> int:
         resource["virtual_address"] <= idle_portal_value[0] and
         idle_portal_value[0] - resource["virtual_address"] <
         resource["bytes"]]
+    # Field 3 is the portal's semantic result width: the generator sets it to
+    # the gs access width only for the dynamic-gs ABIs, and leaves it 0 for a
+    # direct leaf such as the idle portal's atomic exchange.  Assert the
+    # relation that holds (the width is the gs width for gs ABIs and 0
+    # otherwise) rather than pinning 8 for every portal.
+    expected_idle_semantic_width = (
+        8 if component_probe["idle_portal_abi"] ==
+        target_successor_executor.PORTAL_ABI_DYNAMIC_GS_LOAD64 else 0)
     if (idle_portal_value[1] !=
             component_probe["idle_descriptor_identity_low"] or
-            idle_portal_value[2] != 0 or idle_portal_value[3] != 8 or
+            idle_portal_value[2] != 0 or
+            idle_portal_value[3] != expected_idle_semantic_width or
             idle_portal_value[4] != component_probe["idle_portal_index"] or
             idle_portal_value[5] != 1 or
             idle_portal_value[6] != component_probe["idle_portal_abi"] or
