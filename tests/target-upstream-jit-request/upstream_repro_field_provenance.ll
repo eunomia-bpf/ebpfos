@@ -23,12 +23,15 @@
 ;
 ; The root cause is NOT a stock-LLVM bug and NOT a stock-verifier bug.  The
 ; stock verifier is *soundly* rejecting a genuine null base.  The zero is a
-; TRANSFORM ARTIFACT: the project packer drops the out-param write effect of
-; path_lookupat on the caller's &path.mnt (the resolved path_lookupat body at
-; successor.resolved.ll:245017 stores only to GEPs of the nameidata %0,
-; never to its out-param %2), so the caller's path.mnt slot reads its
-; zero-initialized value.  The sibling path.dentry IS tracked, which is why
-; only the field-0 (mnt) read is zero.
+; TRANSFORM ARTIFACT: the project packer loses the out-param write effect of
+; path_lookupat on the caller's &path.mnt.  The write IS in the resolved IR --
+; the resolved body ends with the success-only block
+; `llvm.memcpy.p0.p0.i64(ptr %2, ptr %0, i64 16, ...)` at
+; successor.resolved.ll:245197 (block %116), i.e. `*path = nd->path` copies
+; BOTH fields, and that block is the only predecessor that returns 0.  So on
+; the rc==0 path the callee does fill &path, and the caller's proven-zero
+; path.mnt is therefore a lost effect, not source semantics.  The sibling
+; path.dentry stays tracked, which is why only the field-0 (mnt) read is zero.
 ;
 ; This fixture brackets the minimal generic fix.  The shared provider body is
 ; the packed 712-713 shape (unconditional load at argument+8).  The two

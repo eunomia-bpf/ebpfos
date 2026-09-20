@@ -17,12 +17,15 @@ the known-zero base (kernel/bpf/verifier.c:7168-7172, the else branch of
 check_mem_access for a non-pointer base).
 
 Attribution: the zero is a TRANSFORM ARTIFACT, not a stock-LLVM or
-stock-verifier defect.  The project packer drops the out-param write effect
-of path_lookupat on the caller's &path.mnt (the resolved path_lookupat body
-at successor.resolved.ll:245017 stores only to GEPs of the nameidata %0,
-never to its out-param %2), so the caller's path.mnt slot reads its
-zero-initialized value.  The sibling path.dentry is tracked, which is why
-only the field-0 (mnt) read is zero.
+stock-verifier defect.  The project packer loses the out-param write effect
+of path_lookupat on the caller's &path.mnt.  The write IS present in the
+resolved IR: the body's success-only block %116 ends with
+`llvm.memcpy.p0.p0.i64(ptr %2, ptr %0, i64 16, ...)` at
+successor.resolved.ll:245197 (`*path = nd->path`, both fields), and that
+block is the sole predecessor returning 0, so on rc==0 the callee does fill
+&path.  The caller's proven-zero path.mnt is therefore a lost effect, not
+source semantics.  The sibling path.dentry stays tracked, which is why only
+the field-0 (mnt) read is zero.
 
 Whether the load verifies is decided at the callee boundary: the stock-LLVM
 codegen below makes the differentiator visible.
