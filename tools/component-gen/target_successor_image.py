@@ -489,7 +489,7 @@ def typed_aggregate_layout_identity(
 
 def validate_typed_aggregate_copies(
         records: Any, exact_copies: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    if (not isinstance(records, list) or not records or
+    if (not isinstance(records, list) or
             any(not isinstance(record, dict) or
                 set(record) != TYPED_AGGREGATE_COPY_REQUIRED
                 for record in records)):
@@ -592,7 +592,7 @@ TYPED_AGGREGATE_CALL_OUTPUT_REQUIRED = {
 
 
 def validate_typed_aggregate_call_outputs(records: Any) -> list[dict[str, Any]]:
-    if (not isinstance(records, list) or not records or
+    if (not isinstance(records, list) or
             any(not isinstance(record, dict) or
                 set(record) != TYPED_AGGREGATE_CALL_OUTPUT_REQUIRED
                 for record in records)):

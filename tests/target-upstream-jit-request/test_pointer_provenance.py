@@ -341,6 +341,12 @@ def masked_pointer_index_fixture(
 
 
 class PointerProvenanceTest(unittest.TestCase):
+  def test_typed_aggregate_relations_may_be_empty(self):
+    self.assertEqual(
+        successor_image.validate_typed_aggregate_copies([], []), [])
+    self.assertEqual(
+        successor_image.validate_typed_aggregate_call_outputs([]), [])
+
   def test_typed_aggregate_copy_schema_binds_every_pointer_field(self):
     exact = [{
         "caller_function": "copy_pair",

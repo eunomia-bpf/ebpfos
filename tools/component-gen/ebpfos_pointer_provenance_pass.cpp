@@ -4705,8 +4705,6 @@ std::vector<ExactAlignedCopy> discover_typed_aggregate_copies(
         relations[index - 1].call_instruction_ordinal ==
             relations[index].call_instruction_ordinal)
       fail("eBPFOS typed aggregate copy identity is ambiguous");
-  if (relations.empty())
-    fail("eBPFOS typed aggregate pointer copy is absent");
   return relations;
 }
 
@@ -4804,8 +4802,6 @@ std::vector<TypedAggregateCallOutput> discover_typed_aggregate_call_outputs(
         relations[index - 1].source_copy_instruction_ordinal ==
             relations[index].source_copy_instruction_ordinal)
       fail("eBPFOS typed aggregate call-output identity is ambiguous");
-  if (relations.empty())
-    fail("eBPFOS typed aggregate call output is absent");
   return relations;
 }
 
