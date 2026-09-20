@@ -39,7 +39,7 @@ if [ -n "$REQUEST_VMLINUX" ]; then
 	fi
 fi
 for required in \
-	CONFIG_SMP=y CONFIG_NR_CPUS=4 CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y \
+	CONFIG_SMP=y CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y \
 	CONFIG_BPF_JIT_ALWAYS_ON=y CONFIG_DEBUG_INFO_BTF=y \
 	CONFIG_BLK_DEV_INITRD=y CONFIG_BINFMT_ELF=y CONFIG_BINFMT_SCRIPT=y \
 	CONFIG_SERIAL_8250_CONSOLE=y; do
@@ -48,6 +48,17 @@ for required in \
 		exit 2
 	}
 done
+nr_cpus=$(sed -n 's/^CONFIG_NR_CPUS=//p' "$KERNEL_OUT/.config")
+case "$nr_cpus" in
+	''|*[!0-9]*)
+		echo "upstream JIT compiler kernel has invalid CONFIG_NR_CPUS" >&2
+		exit 2
+		;;
+esac
+if [ "$nr_cpus" -lt 4 ]; then
+	echo "upstream JIT compiler kernel supports fewer than four CPUs" >&2
+	exit 2
+fi
 if grep -qx 'CONFIG_EBPFOS=y' "$KERNEL_OUT/.config"; then
 	echo "upstream JIT compiler kernel includes donor control-plane policy" >&2
 	exit 2
