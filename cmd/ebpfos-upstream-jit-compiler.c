@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
+#include <linux/ebpfos.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -308,6 +309,49 @@ static void print_verifier_tail(const char *log, size_t bytes)
 		fputc('\n', stderr);
 }
 
+/* The integration seam: once this kernel has verified and JITed the canonical
+ * program, hand it its own export and let the runtime place it, install its
+ * fault fixups at the new address, enter it and return. The export is only
+ * authenticated against the image this kernel already holds -- no native bytes
+ * cross into the kernel, and nothing here chooses an address or a target.
+ */
+static int publish_placement(int program_fd, int arena_fd,
+			     const void *artifact, size_t artifact_bytes)
+{
+	struct ebpfos_ioc_jit_place request = { 0 };
+	unsigned char context[64];
+	int control;
+
+	memset(context, 0, sizeof(context));
+	control = open("/dev/ebpfos", O_RDWR);
+	if (control < 0) {
+		fprintf(stderr, "EBPFOS_UPSTREAM_JIT_PUBLISH_FAIL phase=control errno=%d\n",
+			errno);
+		return -1;
+	}
+	request.version = EBPFOS_JIT_PLACE_VERSION;
+	request.prog_fd = program_fd;
+	request.arena_map_fd = arena_fd;
+	request.context = (uint64_t)(uintptr_t)context;
+	request.context_size = sizeof(context);
+	request.artifact = (uint64_t)(uintptr_t)artifact;
+	request.artifact_size = artifact_bytes;
+	if (ioctl(control, EBPFOS_IOC_JIT_PLACE, &request)) {
+		fprintf(stderr, "EBPFOS_UPSTREAM_JIT_PUBLISH_FAIL phase=place errno=%d\n",
+			errno);
+		close(control);
+		return -1;
+	}
+	close(control);
+	printf("EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=%u source=%llx "
+	       "placed=%llx jited=%u relocations=%u exentries=%u retval=%u\n",
+	       request.authenticated,
+	       (unsigned long long)request.source_address,
+	       (unsigned long long)request.placed_address, request.jited_bytes,
+	       request.relocations, request.exentries, request.retval);
+	return 0;
+}
+
 static int fail(const char *phase, const char *log)
 {
 	int error = errno;
@@ -353,7 +397,7 @@ int main(int argc, char **argv)
 	int input_fd, output_fd, program_fd;
 	unsigned int index;
 
-	if (argc != 3)
+	if (argc != 3 && (argc != 4 || strcmp(argv[3], "--publish")))
 		return fail("arguments", NULL);
 	memset(maps, -1, sizeof(maps));
 	input_fd = open(argv[1], O_RDONLY | O_CLOEXEC);
@@ -681,6 +725,36 @@ int main(int argc, char **argv)
 	    (exception_bytes && write_all(output_fd, exentries, exception_bytes)) ||
 	    close(output_fd))
 		return fail("artifact-write", NULL);
+	if (argc > 3 && !strcmp(argv[3], "--publish")) {
+		size_t artifact_bytes = sizeof(artifact) + function_bytes +
+			info.jited_prog_len + info.xlated_prog_len +
+			relocation_bytes + exception_bytes;
+		void *image = mmap(NULL, artifact_bytes, PROT_READ | PROT_WRITE,
+				   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+		unsigned char *cursor;
+
+		if (image == MAP_FAILED)
+			return fail("publish-map", NULL);
+		cursor = image;
+		memcpy(cursor, &artifact, sizeof(artifact));
+		cursor += sizeof(artifact);
+		memcpy(cursor, functions, function_bytes);
+		cursor += function_bytes;
+		memcpy(cursor, jited, info.jited_prog_len);
+		cursor += info.jited_prog_len;
+		memcpy(cursor, xlated, info.xlated_prog_len);
+		cursor += info.xlated_prog_len;
+		if (relocation_bytes) {
+			memcpy(cursor, relocs, relocation_bytes);
+			cursor += relocation_bytes;
+		}
+		if (exception_bytes)
+			memcpy(cursor, exentries, exception_bytes);
+		if (publish_placement(program_fd,
+				      request->arena_count ? maps[0] : -1,
+				      image, artifact_bytes))
+			return fail("publish", NULL);
+	}
 	printf("EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=%u xlated=%u jited=%u "
 	       "ksyms=%u relocs=%u exentries=%u terminal_kop_pairs=%u compiler_calls=1 "
 	       "donor_assisted=1 zero_donor=0 "

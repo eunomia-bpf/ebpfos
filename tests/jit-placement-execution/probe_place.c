@@ -78,12 +78,19 @@ static int load_program(const char *name, struct bpf_insn *code, int n)
 	return program;
 }
 
-static int place_and_run(int control, int prog_fd, unsigned char *context,
+static int place_and_run(int control, int prog_fd, int arena_fd,
+			 unsigned char *context,
 			 struct ebpfos_ioc_jit_place *out)
 {
 	struct ebpfos_ioc_jit_place request = {0};
 
 	request.version = EBPFOS_JIT_PLACE_VERSION;
+	/* This probe holds the programs itself rather than an export of them,
+	 * so it asks for the unauthenticated form explicitly, and names the
+	 * arena the placed code must run against.
+	 */
+	request.flags = EBPFOS_JIT_PLACE_F_NO_ARTIFACT;
+	request.arena_map_fd = arena_fd;
 	request.prog_fd = prog_fd;
 	request.context = (unsigned long)context;
 	request.context_size = CONTEXT_BYTES;
@@ -144,7 +151,7 @@ int main(void)
 
 	/* and what it does somewhere else */
 	arena[1] = 0;
-	if (place_and_run(control, worker, context, &placed)) return 1;
+	if (place_and_run(control, worker, map_fd, context, &placed)) return 1;
 	printf("placed source=%llx placed=%llx bytes=%u relocations=%u "
 	       "exentries=%u retval=%u witness=%lx\n",
 	       (unsigned long long)placed.source_address,
@@ -168,7 +175,7 @@ int main(void)
 	n = build_worker(code, map_fd, WILD_OFFSET);
 	wild = load_program("wild", code, n);
 	if (wild < 0) return 1;
-	if (place_and_run(control, wild, context, &wild_placed)) return 1;
+	if (place_and_run(control, wild, map_fd, context, &wild_placed)) return 1;
 	printf("wild placed=%llx retval=%u witness=%lx exentries=%u\n",
 	       (unsigned long long)wild_placed.placed_address,
 	       wild_placed.retval, arena[1], wild_placed.exentries);

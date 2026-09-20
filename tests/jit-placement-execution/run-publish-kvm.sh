@@ -1,0 +1,44 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+#
+# The integration seam end to end: the compiler service verifies and JITs the
+# canonical program in this boot, hands the runtime its own export, and the
+# runtime places it, installs its fault fixups at the new address, enters it and
+# returns. The kernel needs CONFIG_EBPFOS_JIT_PLACE; no native bytes cross into
+# it, because the export is only authenticated against the image it already has.
+set -eu
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+KERNEL_OUT=${1:?kernel output required}
+COMPILER=${2:?upstream JIT compiler required}
+REQUEST_DIR=${3:?upstream JIT request directory required}
+RESULT=${4:?new result directory required}
+BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
+STAGE=$(mktemp -d)
+trap 'rm -rf -- "$STAGE"' EXIT HUP INT TERM
+test -c /dev/kvm
+test ! -e "$RESULT"
+mkdir -p "$RESULT" "$STAGE/root/bin" "$STAGE/root/dev" "$STAGE/root/tmp" \
+	"$STAGE/root/opt/ebpfos"
+cp "$BUSYBOX" "$STAGE/root/bin/busybox"
+cp "$COMPILER" "$STAGE/root/bin/ebpfos-upstream-jit-compiler"
+cp "$REQUEST_DIR/upstream-jit-request.bin" "$STAGE/root/opt/ebpfos/"
+printf '%s\n' '#!/bin/busybox sh' \
+	'/bin/busybox mount -t devtmpfs devtmpfs /dev' \
+	'/bin/ebpfos-upstream-jit-compiler /opt/ebpfos/upstream-jit-request.bin /tmp/artifact.bin --publish' \
+	'echo compiler_exit=$?' \
+	'/bin/busybox reboot -f' > "$STAGE/root/init"
+chmod +x "$STAGE/root/init"
+(cd "$STAGE/root" && find . -print0 | LC_ALL=C sort -z | \
+	cpio --null -o --format=newc --quiet --owner=0:0) > "$STAGE/initramfs.cpio"
+printf '%s\n' "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel $KERNEL_OUT/arch/x86/boot/bzImage -initrd initramfs.cpio -append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot" > "$RESULT/command.txt"
+sha256sum "$COMPILER" "$REQUEST_DIR/upstream-jit-request.bin" \
+	"$KERNEL_OUT/arch/x86/boot/bzImage" "$KERNEL_OUT/.config" > "$RESULT/identity.txt"
+timeout 180 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M \
+	-kernel "$KERNEL_OUT/arch/x86/boot/bzImage" -initrd "$STAGE/initramfs.cpio" \
+	-append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot \
+	> "$RESULT/stdout.txt" 2> "$RESULT/stderr.txt"
+grep -q '^compiler_exit=0' "$RESULT/stdout.txt"
+grep -q 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1 ' "$RESULT/stdout.txt"
+# the program returns what the arena held plus one, so a placed run that says
+# nothing about its input would not produce this
+grep -qE 'EBPFOS_UPSTREAM_JIT_PUBLISH_PASS .* retval=1([^0-9]|$)' "$RESULT/stdout.txt"

@@ -31,12 +31,14 @@ def program(object_btf_id):
         # r1 = arena map (slot 1); the compiler rewrites the immediate to the fd
         insn(0x18, 1, BPF_PSEUDO_MAP_FD, 0, 1), insn(0, 0, 0, 0, 0),
         insn(0xBF, 1, 1, BPF_ADDR_SPACE_CAST, 1),   # r1 = arena pointer
-        insn(0x79, 2, 1, 0, 0),                     # r2 = *(u64 *)(r1 + 0)
+        insn(0x79, 6, 1, 0, 0),                     # r6 = *(u64 *)(r1 + 0)
         insn(0x85, 0, 0, 0, BPF_FUNC_ktime_get_ns), # a real helper call
         insn(0xB7, 1, 0, 0, 0),                     # r1 = 0
         insn(0xB7, 2, 0, 0, object_btf_id),         # r2 = the btf id to cast to
         insn(0x85, 0, BPF_PSEUDO_CALL, 0, -1),      # patched to the kfunc call
-        insn(0xB7, 0, 0, 0, 0),                     # r0 = 0
+        # return what the arena held, so a placed run has something to say
+        insn(0xBF, 0, 6, 0, 0),                     # r0 = r6
+        insn(0x07, 0, 0, 0, 1),                     # r0 += 1
         insn(0x95, 0, 0, 0, 0),                     # exit
     ]
     return b"".join(body), len(body)
@@ -52,7 +54,16 @@ def main():
     directory = pathlib.Path(args.output)
     directory.mkdir(parents=True)
     body, count = program(args.object_btf_id)
-    kfunc_index = count - 3
+    # locate the call the request asks to be rebound, instead of counting back
+    # from the end and breaking whenever the tail changes
+    kfunc_index = -1
+    for index in range(count):
+        code, _, _, immediate = INSN.unpack_from(body, index * 8)
+        if code == 0x85 and immediate == -1:
+            kfunc_index = index
+            break
+    if kfunc_index < 0:
+        raise SystemExit("the program carries no kfunc relocation site")
     header = HEADER.pack(
         REQUEST_MAGIC, REQUEST_VERSION, HEADER.size, count, 1,
         HEADER.size, args.arena_bytes, *([0] * (MAX_ARENAS - 1)),

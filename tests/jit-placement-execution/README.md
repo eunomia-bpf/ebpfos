@@ -52,6 +52,32 @@ and moving that without rebinding lands in the middle of
 `call_depth_return_thunk` — an `int3`, with the program's return value already
 correct in RAX. The displacement is now recorded like any call's.
 
+## The integration seam
+
+`run-publish-kvm.sh <kernel-out> <compiler> <request-dir> <new-result-dir>` runs
+the whole path the integration takes: the compiler service verifies and JITs the
+canonical program in that boot, hands the runtime its own EBPFJIT4 export, and
+the runtime authenticates that export against the image it already holds, places
+it, rebuilds its fault fixups at the new address, enters it and returns.
+
+```
+EBPFOS_UPSTREAM_JIT_PUBLISH_PASS authenticated=1 source=ffffffffc02d5018
+    placed=ffffffffc02d508c jited=81 relocations=4 exentries=1 retval=1
+EBPFOS_UPSTREAM_JIT_COMPILER_PASS program_id=1 xlated=88 jited=81 ksyms=1
+    relocs=4 exentries=1 ...
+```
+
+`retval=1` is the program returning what the arena held plus one, so a placed
+run that said nothing about its input could not produce it. Evidence:
+`results/jit-publish-seam-kvm-20260920`.
+
+The export is read only to decide whether it describes this program: its magic
+and extents, its function table, its jited digest and bytes against the live
+image, every relocation record against the program's own table, and every fixup
+against its exception table. Nothing from it is copied into the placement, so no
+native bytes cross into the kernel. Placing without an export has to be asked for
+explicitly, which is what the probe above does.
+
 ## For the full request
 
 The relocation application, the fixup rebuild and the entry/return path are the
