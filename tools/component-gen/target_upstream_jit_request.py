@@ -137,6 +137,109 @@ def component_entrypoint_prototype_digest(
         "abi": list(abi), "return": dict(result)}))
 
 
+def derive_component_entrypoint_contract(
+        component_identity: str, function_aliases: Sequence[str],
+        abi_profile: Mapping[str, Any], pointer_provenance: Mapping[str, Any],
+        authority_ceiling: Sequence[str]
+        ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Join LLVM-owned argument facts into one typed entrypoint contract.
+
+    This is intentionally a join, not pointer inference.  A writable arena
+    argument needs both a parameter-indexed arena identity and an independent
+    object-span/effect relation for the same source type.  An opaque pointer
+    without that pair is refused even when its LLVM spelling is ``ptr``.
+    """
+    aliases = set(function_aliases)
+    if (not isinstance(component_identity, str) or
+            not component_identity.startswith("sha256:") or not aliases or
+            any(not isinstance(value, str) or not value for value in aliases) or
+            abi_profile.get("function") not in aliases):
+        fail("component entrypoint source identity is ambiguous")
+    arguments = abi_profile.get("arguments")
+    if (not isinstance(arguments, list) or len(arguments) > 5 or
+            any(not isinstance(value, Mapping) for value in arguments)):
+        fail("component entrypoint LLVM ABI is malformed")
+    arena_identities = pointer_provenance.get("arena_pointer_identities", [])
+    span_families = [pointer_provenance.get(key, []) for key in (
+        "records", "mutable_propagations", "pointer_links")]
+    if (any(not isinstance(value, list)
+            for value in [arena_identities, *span_families])):
+        fail("component entrypoint provenance families are malformed")
+    abi = []
+    effects = set()
+    used_relations = []
+    for index, source_argument in enumerate(arguments):
+        if source_argument.get("kind") == "integer":
+            bits = source_argument.get("bits")
+            if type(bits) is not int or not 1 <= bits <= 64:
+                fail("component entrypoint scalar ABI is malformed")
+            abi.append({"index": index, "kind": "integer", "bits": bits})
+            continue
+        if source_argument.get("kind") != "pointer":
+            fail("component entrypoint LLVM ABI is unsupported")
+        identities = [record for record in arena_identities
+                      if isinstance(record, Mapping) and
+                      record.get("source_parameter_index") == index and
+                      aliases.intersection(record.get("source_functions", [])) and
+                      record.get("mutability") ==
+                      "successor-owned-writable-arena" and
+                      record.get("ownership_proof") ==
+                      "source-mutable-object-propagation-call-chain" and
+                      record.get("fail_closed_on_ambiguity") is True]
+        if len(identities) != 1:
+            fail("component entrypoint opaque pointer lacks arena identity")
+        identity = identities[0]
+        spans = [record for family in span_families for record in family
+                 if isinstance(record, Mapping) and
+                 record.get("object_type") == identity.get("object_type") and
+                 record.get("mutability") ==
+                 "successor-owned-writable-arena" and
+                 type(record.get("verifier_object_span")) is int and
+                 record["verifier_object_span"] > 0 and
+                 record.get("runtime_virtual_base") ==
+                 identity.get("runtime_virtual_base") and
+                 record.get("runtime_arena_bytes") ==
+                 identity.get("runtime_arena_bytes") and
+                 record.get("fail_closed_on_ambiguity") is True]
+        extents = {record["verifier_object_span"] for record in spans}
+        if len(extents) != 1:
+            fail("component entrypoint arena extent is ambiguous")
+        writes = {record.get("write_effect") for record in spans
+                  if isinstance(record.get("write_effect"), str)}
+        if not writes:
+            fail("component entrypoint arena effect is unproved")
+        relation_identity = source_component.stable_id(
+            "llvm-entrypoint-arena-argument-v1", component_identity, index,
+            identity["identity"], *sorted(record["identity"] for record in spans))
+        abi.append({
+            "index": index, "kind": "arena-offset",
+            "arena": "successor-runtime-layout", "extent": next(iter(extents)),
+            "writable": True, "relation_identity": relation_identity,
+        })
+        effects.update(writes)
+        used_relations.append({
+            "identity": relation_identity,
+            "source_arena_identity": identity["identity"],
+            "source_span_identities": sorted(
+                record["identity"] for record in spans),
+        })
+    result = ({"kind": "void", "bits": 0}
+              if abi_profile.get("returns_void") is True else
+              {"kind": "integer", "bits": abi_profile.get("return_bits")})
+    contract = {
+        "format": COMPONENT_ENTRYPOINT_CONTRACT_KIND,
+        "component_identity": component_identity,
+        "source_identity": component_identity,
+        "prototype_digest": component_entrypoint_prototype_digest(abi, result),
+        "abi": abi, "return": result,
+        "authority_ceiling": sorted(set(authority_ceiling)),
+        "effect_ceiling": sorted(effects),
+        "fail_closed_on_ambiguity": True, "native_fallback": 0,
+    }
+    contract["contract_digest"] = component_entrypoint_contract_digest(contract)
+    return contract, used_relations
+
+
 def validate_component_entrypoint_contract(
         contract: Mapping[str, Any], component_identities: set[str],
         authenticated_relation_identities: set[str]) \
@@ -14607,10 +14710,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         runtime_constant_relations=llvm_runtime_constant_relations(llvm_paths),
         bounded_memset_kfunc_btf_id=args.bounded_memset_kfunc_btf_id,
         llvm_abi_profiles=llvm_abi_profiles)
-    entrypoint_contract_path = getattr(
-        args, "component_entrypoint_contract", None)
+    entrypoint_contract_path = getattr(args, "component_entrypoint_contract", None)
+    entrypoint_identity = getattr(args, "component_entrypoint_identity", None)
+    if entrypoint_contract_path is not None and entrypoint_identity is not None:
+        fail("component entrypoint contract and derivation are mutually exclusive")
     entrypoint_unit = None
     entrypoint_unit_metadata = None
+    derived_entrypoint_contract = None
     if entrypoint_contract_path is not None:
         contract_path = pathlib.Path(entrypoint_contract_path).resolve()
         contract_bytes = contract_path.read_bytes()
@@ -14619,6 +14725,26 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             fail("component entrypoint contract is not canonical")
         entrypoint_unit, entrypoint_unit_metadata = component_verifier_unit(
             bytes(program), metadata, contract)
+    elif entrypoint_identity is not None:
+        aliases = sorted({value.get("name") for value in symbols
+                          if value.get("id") == entrypoint_identity and
+                          isinstance(value.get("name"), str)})
+        profiles = [llvm_abi_profiles[alias] for alias in aliases
+                    if alias in llvm_abi_profiles]
+        profile_shapes = {source_component.canonical({
+            "arguments": value["arguments"],
+            "return_bits": value["return_bits"],
+            "returns_void": value["returns_void"],
+        }) for value in profiles}
+        if len(profiles) != 1 or len(profile_shapes) != 1:
+            fail("component entrypoint LLVM ABI is ambiguous")
+        derived_entrypoint_contract, relations = \
+            derive_component_entrypoint_contract(
+                entrypoint_identity, aliases, profiles[0], pointer_provenance,
+                ["arena:successor-runtime-layout"])
+        metadata["authenticated_entrypoint_relations"] = relations
+        entrypoint_unit, entrypoint_unit_metadata = component_verifier_unit(
+            bytes(program), metadata, derived_entrypoint_contract)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
@@ -14717,6 +14843,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 entrypoint_unit)
             (stage / "component-verifier-unit.manifest.json").write_bytes(
                 source_component.canonical(entrypoint_unit_metadata))
+        if derived_entrypoint_contract is not None:
+            (stage / "component-entrypoint-contract.json").write_bytes(
+                source_component.canonical(derived_entrypoint_contract))
         if emit_btf:
             (stage / "program.btf.bin").write_bytes(btf)
             (stage / "program.func-info.bin").write_bytes(func_info)
@@ -14828,6 +14957,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     source_component.sha256_file(
                         pathlib.Path(entrypoint_contract_path).resolve())}
                    if entrypoint_contract_path is not None else {}),
+                **({"derived_component_entrypoint_identity": entrypoint_identity}
+                   if entrypoint_identity is not None else {}),
             },
             "root": metadata,
             **({"component_verifier_unit": entrypoint_unit_metadata}
@@ -14879,6 +15010,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         if entrypoint_unit is not None:
             names.extend(["component-verifier-unit.bpf.bin",
                           "component-verifier-unit.manifest.json"])
+        if derived_entrypoint_contract is not None:
+            names.append("component-entrypoint-contract.json")
         if emit_btf:
             names.extend(["program.btf.bin", "program.func-info.bin"])
         for name in names:
@@ -14912,6 +15045,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument(
         "--component-entrypoint-contract",
         help="canonical source-authenticated typed independent-unit contract")
+    parser.add_argument(
+        "--component-entrypoint-identity",
+        help="derive a typed independent-unit contract for this component id")
     parser.add_argument("--output", required=True)
     return parser.parse_args(argv)
 

@@ -49,6 +49,86 @@ def contract(component="sha256:root", abi=None):
 
 
 class ComponentVerifierUnitTest(unittest.TestCase):
+    def test_derives_writable_arena_argument_from_two_source_relations(self):
+        profile = {
+            "function": "source_entry", "returns_void": False,
+            "return_bits": 32,
+            "arguments": [{"kind": "integer", "bits": 32},
+                          {"kind": "pointer", "bits": None}],
+        }
+        identity = {
+            "identity": "llvm:arena-arg", "source_parameter_index": 1,
+            "source_functions": ["source_entry"],
+            "object_type": "struct.object",
+            "mutability": "successor-owned-writable-arena",
+            "ownership_proof": "source-mutable-object-propagation-call-chain",
+            "runtime_virtual_base": 0x100000000,
+            "runtime_arena_bytes": 4096,
+            "fail_closed_on_ambiguity": True,
+        }
+        span = {
+            "identity": "llvm:object-span", "function": "consumer",
+            "object_type": "struct.object", "verifier_object_span": 96,
+            "mutability": "successor-owned-writable-arena",
+            "write_effect": "bounded-object-write",
+            "runtime_virtual_base": 0x100000000,
+            "runtime_arena_bytes": 4096,
+            "fail_closed_on_ambiguity": True,
+        }
+        derived, relations = request.derive_component_entrypoint_contract(
+            "sha256:root", ["source_entry"], profile,
+            {"arena_pointer_identities": [identity], "records": [span],
+             "mutable_propagations": [], "pointer_links": []},
+            ["arena:successor-runtime-layout"])
+        self.assertEqual(derived["abi"][1]["kind"], "arena-offset")
+        self.assertEqual(derived["abi"][1]["extent"], 96)
+        self.assertEqual(derived["effect_ceiling"], ["bounded-object-write"])
+        request.validate_component_entrypoint_contract(
+            derived, {"sha256:root"}, {relations[0]["identity"]})
+
+    def test_derivation_rejects_opaque_pointer_without_source_identity(self):
+        profile = {
+            "function": "source_entry", "returns_void": False,
+            "return_bits": 32,
+            "arguments": [{"kind": "pointer", "bits": None}],
+        }
+        with self.assertRaisesRegex(request.RequestError,
+                                    "lacks arena identity"):
+            request.derive_component_entrypoint_contract(
+                "sha256:root", ["source_entry"], profile,
+                {"arena_pointer_identities": [], "records": [],
+                 "mutable_propagations": [], "pointer_links": []}, [])
+
+    def test_derivation_rejects_conflicting_object_extents(self):
+        profile = {
+            "function": "source_entry", "returns_void": True,
+            "return_bits": None,
+            "arguments": [{"kind": "pointer", "bits": None}],
+        }
+        identity = {
+            "identity": "llvm:arena-arg", "source_parameter_index": 0,
+            "source_functions": ["source_entry"],
+            "object_type": "struct.object",
+            "mutability": "successor-owned-writable-arena",
+            "ownership_proof": "source-mutable-object-propagation-call-chain",
+            "runtime_virtual_base": 1, "runtime_arena_bytes": 4096,
+            "fail_closed_on_ambiguity": True,
+        }
+        spans = [{
+            "identity": f"llvm:span-{extent}",
+            "object_type": "struct.object", "verifier_object_span": extent,
+            "mutability": "successor-owned-writable-arena",
+            "write_effect": "bounded-object-write",
+            "runtime_virtual_base": 1, "runtime_arena_bytes": 4096,
+            "fail_closed_on_ambiguity": True,
+        } for extent in (64, 96)]
+        with self.assertRaisesRegex(request.RequestError,
+                                    "extent is ambiguous"):
+            request.derive_component_entrypoint_contract(
+                "sha256:root", ["source_entry"], profile,
+                {"arena_pointer_identities": [identity], "records": spans,
+                 "mutable_propagations": [], "pointer_links": []}, [])
+
     def fixture(self):
         # Aggregate order is helper, unrelated, root.  The root calls helper;
         # extraction must put root at instruction zero and rebase that call.
