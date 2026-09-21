@@ -1841,19 +1841,25 @@ def static_call_runtime_target(
     configuration_address = configuration_symbol.get("virtual_address")
     configuration_bytes = configuration_symbol.get("bytes")
     field_offset = binding.get("configuration_offset")
+    addressing = binding.get("configuration_addressing")
     if (type(configuration_address) is not int or
             type(configuration_bytes) is not int or
             type(field_offset) is not int or field_offset < 0 or
-            configuration_bytes < 8):
+            configuration_bytes < 8 or addressing not in
+            {"object-slot", "pointer-to-object"}):
         fail("static-call configuration symbol is malformed")
     configuration_place = configuration_address - virtual_base
     if (configuration_place < 0 or configuration_place + 8 > len(buffer) or
-            field_offset > len(buffer) - 8):
+            (addressing == "object-slot" and
+             field_offset > configuration_bytes - 8)):
         fail("static-call configuration address escapes successor runtime")
-    target_base = struct.unpack_from("<Q", buffer, configuration_place)[0]
-    target_place = target_base + field_offset - virtual_base
-    if target_base < virtual_base or target_place < 0 or \
-            target_place + 8 > len(buffer):
+    if addressing == "object-slot":
+        target_place = configuration_place + field_offset
+    else:
+        target_base = struct.unpack_from("<Q", buffer,
+                                         configuration_place)[0]
+        target_place = target_base + field_offset - virtual_base
+    if target_place < 0 or target_place + 8 > len(buffer):
         fail("static-call configured target escapes successor runtime")
     target = struct.unpack_from("<Q", buffer, target_place)[0]
     functions = canonical_functions.get(target, ())
@@ -3141,7 +3147,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             fail("static-call binding metadata is not authenticated")
         if trampoline["name"] in static_binding_by_symbol:
             fail("static-call trampoline has multiple bindings")
-        static_binding_by_symbol[trampoline["name"]] = (binding, configuration)
+        static_binding_by_symbol[trampoline["name"]] = (
+            binding, configuration, trampoline)
     static_template_symbols = {
         value["name"] for value in assembly_symbols
         if value.get("section") == ".static_call.text" and value.get("name")}
@@ -3180,27 +3187,53 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     section_offset_relocations = 0
     upstream_compiler_relocations = 0
     mutable_arena_root_relocations = 0
-    deferred_static_call_relocations = []
-    canonical_functions_by_address = collections.defaultdict(list)
-    for symbol in runtime_symbols:
-        if (symbol["implementation"] == "canonical-bpf" and
-                symbol["symbol_type"] == whole_image.STT_FUNC):
-            canonical_functions_by_address[symbol["virtual_address"]].append(symbol)
     for value in bpf_relocations:
         place = section_place(value)
         portal = portal_by_relocation.get(value["id"])
         provider_record = bpf_symbol_record_by_id.get(value["provider_id"])
         static_binding = static_binding_by_symbol.get(value["symbol"])
         if static_binding is not None:
-            binding, configuration = static_binding
-            if (value["type"] != 10 or value.get("addend") != 0 or
+            binding, configuration, trampoline = static_binding
+            if (value.get("addend") != 0 or
                     value.get("addend_kind") not in {"explicit", "implicit"} or
                     portal is None or portal.get("direction") != "bpf-to-native" or
                     provider_record is not None):
                 fail("static-call trampoline relocation is not a direct portal call")
-            deferred_static_call_relocations.append(
-                (value, place, binding, configuration))
-            continue
+            if value["type"] == 10:
+                # Keep calls routed through the typed portal to the mutable
+                # trampoline.  Projecting the currently configured target
+                # would freeze an upstream static-call slot and lose later
+                # authenticated updates.
+                pass
+            elif value["type"] != 1 or buffer[place] != BPF_LDDW or \
+                    place + 16 > len(buffer) or \
+                    buffer[place + 8:place + 16] != bytes(8):
+                fail("static-call trampoline address relocation is malformed")
+            else:
+                trampoline_runtime = runtime_symbol_by_name.get(
+                    binding["trampoline_symbol"])
+                target = symbol_by_id.get(trampoline["id"])
+                if (target is None or trampoline_runtime is None or
+                        trampoline_runtime.get("id") != trampoline["id"] or
+                        trampoline_runtime.get("virtual_address") != target or
+                        trampoline_runtime.get("implementation") !=
+                        "generated-assembly-semantic" or
+                        trampoline_runtime.get("section") !=
+                        ".static_call.text"):
+                    fail("static-call trampoline runtime address is absent")
+                write_unsigned(buffer, place + 4, target, 4,
+                               "static-call trampoline LDDW low")
+                write_unsigned(buffer, place + 12, target >> 32, 4,
+                               "static-call trampoline LDDW high")
+                relocation_certificates.append({
+                    "id": value["id"], "isa": "bpf",
+                    "place": virtual_base + place, "target": target,
+                    "applied_value": target, "type": value["relocation"],
+                    "resolution": "successor-static-call-trampoline-address",
+                    "trampoline_symbol": binding["trampoline_symbol"],
+                    "percpu_translation": False, "native_fallback": 0,
+                })
+                continue
         deferred = deferred_upstream_kfunc_relocation(
             buffer, place, virtual_base, value)
         if deferred is not None:
@@ -3468,37 +3501,6 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "place": virtual_base + place, "target": target,
             "applied_value": applied, "type": value["relocation"],
             "resolution": resolution, "native_fallback": 0,
-        })
-
-    for value, place, binding, configuration in deferred_static_call_relocations:
-        configuration_runtime = runtime_symbol_by_name.get(
-            binding["configuration_symbol"])
-        if (configuration_runtime is None or
-                configuration_runtime.get("implementation") !=
-                "generated-assembly-semantic" or
-                configuration_runtime.get("id") != configuration["id"] or
-                configuration_runtime.get("virtual_address") !=
-                symbol_by_id.get(configuration["id"])):
-            fail("static-call configuration runtime symbol is absent")
-        target, functions = static_call_runtime_target(
-            buffer, virtual_base, configuration_runtime, binding,
-            canonical_functions_by_address)
-        delta = target - (virtual_base + place + 8)
-        if delta & 7:
-            fail("static-call successor BPF target is not instruction aligned")
-        write_signed(buffer, place + 4, delta // 8, 4, "static-call BPF call")
-        relocation_certificates.append({
-            "id": value["id"], "isa": "bpf", "place": virtual_base + place,
-            "target": target, "applied_value": delta // 8,
-            "type": value["relocation"],
-            "resolution": "successor-static-call-metadata-binding",
-            "configuration_symbol": binding["configuration_symbol"],
-            "configuration_offset": binding["configuration_offset"],
-            "key_symbol": binding["key_symbol"],
-            "trampoline_symbol": binding["trampoline_symbol"],
-            "target_symbols": [item["name"] for item in functions],
-            "target_symbol_ids": [item["id"] for item in functions],
-            "percpu_translation": False, "native_fallback": 0,
         })
 
     executor_section_by_name = {}

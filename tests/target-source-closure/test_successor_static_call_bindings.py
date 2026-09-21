@@ -47,6 +47,7 @@ def main() -> int:
     binding = bindings[0]
     assert binding["configuration_symbol"] == "configured_provider"
     assert binding["configuration_offset"] == 0x10
+    assert binding["configuration_addressing"] == "pointer-to-object"
     assert binding["key_symbol"] == "static_call_key"
     assert binding["trampoline_symbol"] == "static_call_template"
     direct_sequence = (b"\x48\x8b\x15\x00\x00\x00\x00" +
@@ -67,6 +68,7 @@ def main() -> int:
     direct_binding = IMAGE.static_call_bindings(direct)[0]
     assert direct_binding["configuration_symbol"] == "configured_provider"
     assert direct_binding["configuration_offset"] == 16
+    assert direct_binding["configuration_addressing"] == "object-slot"
     immediate_sequence = (b"\x48\xc7\xc7\x00\x00\x00\x00" +
                           b"\x48\xc7\xc6\x00\x00\x00\x00" +
                           b"\x48\xc7\xc2\x00\x00\x00\x00" +
@@ -85,6 +87,7 @@ def main() -> int:
     immediate_binding = IMAGE.static_call_bindings(immediate)[0]
     assert immediate_binding["configuration_symbol"] == "static_call_key"
     assert immediate_binding["configuration_offset"] == 0
+    assert immediate_binding["configuration_addressing"] == "object-slot"
     unsafe_immediate = {**immediate,
                         "relocations": immediate["relocations"][:2] +
                         immediate["relocations"][3:]}
@@ -139,6 +142,22 @@ def main() -> int:
         runtime, base, {"virtual_address": base, "bytes": 8}, binding,
         {base + 64: [{"id": "canonical", "name": "provider"}]})
     assert target == base + 64 and functions[0]["name"] == "provider"
+    direct_runtime = bytearray(128)
+    direct_runtime[16:24] = (base + 64).to_bytes(8, "little")
+    target, functions = RUNTIME.static_call_runtime_target(
+        direct_runtime, base, {"virtual_address": base, "bytes": 24},
+        direct_binding, {base + 64: [{"id": "direct", "name": "provider"}]})
+    assert target == base + 64 and functions[0]["id"] == "direct"
+    unsafe_addressing = {**direct_binding,
+                         "configuration_addressing": "opaque"}
+    try:
+        RUNTIME.static_call_runtime_target(
+            direct_runtime, base, {"virtual_address": base, "bytes": 24},
+            unsafe_addressing, {base + 64: [{"id": "direct"}]})
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("opaque static-call carrier was accepted")
     runtime[32:40] = bytes(8)
     try:
         RUNTIME.static_call_runtime_target(

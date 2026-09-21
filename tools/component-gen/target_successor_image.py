@@ -2154,11 +2154,15 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
     sections = {section["index"]: section for section in parsed["sections"]}
     records = []
     def append_binding(base: Mapping[str, Any], key: Mapping[str, Any],
-                       trampoline: Mapping[str, Any], field_offset: int) -> None:
+                       trampoline: Mapping[str, Any], field_offset: int,
+                       addressing: str) -> None:
+        if addressing not in {"object-slot", "pointer-to-object"}:
+            fail("static-call configuration addressing is invalid")
         if not all(value.get("symbol") for value in (base, key, trampoline)):
             fail("static-call update metadata symbol is absent")
         identity = (
             base["symbol_table_index"], base["symbol_index"], field_offset,
+            addressing,
             key["symbol_table_index"], key["symbol_index"],
             trampoline["symbol_table_index"], trampoline["symbol_index"])
         records.append({
@@ -2168,6 +2172,7 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
             "configuration_symbol_table_index": base["symbol_table_index"],
             "configuration_symbol_index": base["symbol_index"],
             "configuration_offset": field_offset,
+            "configuration_addressing": addressing,
             "key_symbol": key["symbol"],
             "key_symbol_table_index": key["symbol_table_index"],
             "key_symbol_index": key["symbol_index"],
@@ -2266,7 +2271,9 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
                 fail("static-call update does not load a configured target")
             if not direct and field_end != call_offset - 15:
                 fail("static-call update target load is not adjacent")
-        append_binding(base, key, trampoline, field_offset)
+        append_binding(base, key, trampoline, field_offset,
+                       "object-slot" if immediate_update or direct else
+                       "pointer-to-object")
     updates_by_section = collections.defaultdict(list)
     for relocation in parsed["relocations"]:
         if (relocation.get("symbol") == "__static_call_update" and
@@ -2320,7 +2327,7 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
         if not any(owner["value"] <= offset < owner["value"] + owner["size"]
                    for offset in updates_by_section[key["target_index"]]):
             continue
-        append_binding(key, key, trampoline, 0)
+        append_binding(key, key, trampoline, 0, "object-slot")
         already_bound.add(pair)
     seen = {}
     for record in records:
