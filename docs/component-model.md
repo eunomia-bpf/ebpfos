@@ -64,6 +64,27 @@ admission unit on its own. The 1375 subprograms in the current image are
 internal functions; they are grouped into independently loaded programs, and
 each such program is admitted separately.
 
+#### How one entry keeps its closure
+
+An entry and its internal callees are **one verifier unit, one file
+descriptor**: the loader appends the subprograms the entry reaches from the
+object's shared `.text` and relinks them into a single image. Two properties
+follow, and `tests/component-closure-entrypoints` holds both as a regression
+under real KVM:
+
+- the entry keeps only the closure it **reaches**. `entry.one` retains `base`
+  alone (7 instructions) while `.text` holds 11; the `nested` body it never
+  calls stays out, because the verifier rejects an unreachable subprogram.
+  Grafting the whole section onto every entry is therefore not merely wasteful,
+  it is a verifier rejection.
+- several entries of one component share helper bodies **at source**, not at
+  load: each entry gets its own extracted copy, so two entries become two
+  independently admitted programs with distinct program ids, not one.
+
+The loader fails closed on anything that is not a closed, linked closure: a
+FUNC set that does not tile the section, an out-of-range callee, or a call
+whose target was not retained.
+
 ## The typed dispatcher and stable handles
 
 The runtime addresses a live object by a **stable handle**: a binding of
@@ -143,6 +164,12 @@ aggregate image's value is that it measures the verifier against a dense
 multi-component closure at once; its defects (state explosion, jump-sequence
 complexity) are defects of the *stress*, and they are worked down in
 [`verifier-model.md`](verifier-model.md), not in the runtime.
+
+That classification is now enforceable rather than aspirational: the loader
+can build a multi-entrypoint package whose members each retain their own
+closure (`cmd/ebpfos-elf.c`, `tests/component-closure-entrypoints`), so the
+aggregate is no longer the only way to load more than one component body at
+once. It stays a benchmark that measures the verifier against a dense closure.
 
 The rule that keeps the layers from collapsing: **a load/verify/admit
 verdict attaches to one independently loaded program; a publication attaches
