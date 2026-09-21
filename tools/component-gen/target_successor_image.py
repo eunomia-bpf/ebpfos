@@ -918,6 +918,70 @@ MAX_CONSTANT_COUNTDOWN_LOOPS = 8192
 MAX_TERMINAL_SINK_LOOPS = 8192
 
 
+BOUNDED_BYTE_SCAN_LOOP_REQUIRED = {
+    "access_bytes", "backedge_instruction_ordinal",
+    "backedge_successor_index", "bound_compare_instruction_ordinal",
+    "bound_parameter_index", "byte_load_instruction_ordinal",
+    "countdown_decrement", "countdown_decrement_instruction_ordinal",
+    "countdown_phi_instruction_ordinal", "fail_closed_on_ambiguity",
+    "function", "identity", "loop_metadata", "pointer_increment",
+    "pointer_increment_instruction_ordinal", "pointer_parameter_index",
+    "pointer_phi_instruction_ordinal", "relation_kind", "return_semantics",
+    "sentinel_compare_instruction_ordinal", "sentinel_value", "transform",
+}
+
+
+def validate_bounded_byte_scan_loops(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or len(records) > 8192 or
+            any(not isinstance(record, dict) or
+                set(record) != BOUNDED_BYTE_SCAN_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM bounded byte scan sidecar is incomplete")
+    keys = []
+    integer_fields = BOUNDED_BYTE_SCAN_LOOP_REQUIRED - {
+        "fail_closed_on_ambiguity", "function", "identity", "loop_metadata",
+        "relation_kind", "return_semantics", "transform"}
+    for record in records:
+        ordinals = tuple(record[field] for field in (
+            "pointer_phi_instruction_ordinal",
+            "countdown_phi_instruction_ordinal",
+            "byte_load_instruction_ordinal",
+            "sentinel_compare_instruction_ordinal",
+            "pointer_increment_instruction_ordinal",
+            "countdown_decrement_instruction_ordinal",
+            "bound_compare_instruction_ordinal",
+            "backedge_instruction_ordinal"))
+        expected = (
+            "llvm-bounded-byte-sentinel-scan:" + record["function"] +
+            f":ptrarg={record['pointer_parameter_index']}" +
+            f":boundarg={record['bound_parameter_index']}:" +
+            ":".join(str(value) for value in ordinals))
+        if (not record["function"] or
+                any(type(record[field]) is not int for field in integer_fields) or
+                any(value <= 0 for value in ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                record["pointer_parameter_index"] ==
+                record["bound_parameter_index"] or
+                record["access_bytes"] != 1 or
+                record["pointer_increment"] != 1 or
+                record["countdown_decrement"] != 1 or
+                record["sentinel_value"] != 0 or
+                record["backedge_successor_index"] not in {0, 1} or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["relation_kind"] !=
+                "bounded-byte-sentinel-countdown-loop" or
+                record["return_semantics"] != "pointer-distance-from-entry" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True or
+                record["identity"] != expected):
+            fail("LLVM bounded byte scan sidecar is not admissible")
+        keys.append((record["function"], record["backedge_instruction_ordinal"]))
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM bounded byte scan sidecar identity is ambiguous")
+    return records
+
+
 def validate_constant_countdown_loops(
         records: Any) -> list[dict[str, Any]]:
     if (not isinstance(records, list) or
@@ -2976,6 +3040,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "arena_member_pointers")
             bounded_scalar_address_offsets = provenance_payload.get(
                 "bounded_scalar_address_offsets")
+            bounded_byte_scan_loops = provenance_payload.get(
+                "bounded_byte_scan_loops")
             exact_aligned_copies = provenance_payload.get(
                 "exact_aligned_copies")
             typed_aggregate_copies = provenance_payload.get(
@@ -3026,6 +3092,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             validate_read_consistency_retry_loops(
                 read_consistency_retry_loops)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
+            validate_bounded_byte_scan_loops(bounded_byte_scan_loops)
             validate_constant_countdown_loops(constant_countdown_loops)
             validate_koperation_induction_loops(koperation_induction_loops)
             validate_masked_pointer_indices(masked_pointer_indices)
@@ -3160,7 +3227,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "source_call_closure"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
-                    "bounded_scalar_address_offsets",
+                    "bounded_byte_scan_loops", "bounded_scalar_address_offsets",
                     "call_depth_reductions", "constant_countdown_loops",
                     "module",
                     "exact_aligned_copies",
@@ -3179,7 +3246,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "terminal_sink_loops",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v41" or
+                    "ebpfos-llvm-pointer-provenance-v42" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or
@@ -4377,7 +4444,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             assembly_parsed, assembly_load_by_index, assembly_symbols_by_index,
             symbol_name_index(symbols), graph_provider_by_symbol,
             closure_providers)
-        static_bindings = static_call_bindings(assembly_parsed)
+        static_bindings = []
+        for _, assembly_input in assembly_inputs:
+            static_bindings.extend(static_call_bindings(
+                parse_x86_object(assembly_input)))
+        static_bindings.sort(key=lambda value: value["id"])
         runtime_layout, runtime_layout_summary = runtime_section_layout(
             (("canonical-bpf", load_records),
              ("verified-koperation", koperation_load_records),

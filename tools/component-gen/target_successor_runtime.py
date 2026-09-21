@@ -3113,19 +3113,20 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     direct_by_relocation = {value["id"]: value for value in native_direct}
     if len(direct_by_relocation) != len(native_direct):
         fail("native direct relocation identity is duplicated")
-    assembly_symbol_by_index = {
-        (value["symbol_table_index"], value["symbol_index"]): value
-        for value in assembly_symbols}
-    if len(assembly_symbol_by_index) != len(assembly_symbols):
-        fail("assembly symbol table identity is duplicated")
-    static_binding_by_provider = {}
+    assembly_symbols_by_name = collections.defaultdict(list)
+    for value in assembly_symbols:
+        if value.get("name"):
+            assembly_symbols_by_name[value["name"]].append(value)
+    static_binding_by_symbol = {}
     for binding in static_bindings:
-        trampoline = assembly_symbol_by_index.get((
-            binding.get("trampoline_symbol_table_index"),
-            binding.get("trampoline_symbol_index")))
-        configuration = assembly_symbol_by_index.get((
-            binding.get("configuration_symbol_table_index"),
-            binding.get("configuration_symbol_index")))
+        trampoline_matches = assembly_symbols_by_name.get(
+            binding.get("trampoline_symbol"), ())
+        configuration_matches = assembly_symbols_by_name.get(
+            binding.get("configuration_symbol"), ())
+        if len(trampoline_matches) != 1 or len(configuration_matches) != 1:
+            fail("static-call carried symbol is not unique")
+        trampoline = trampoline_matches[0]
+        configuration = configuration_matches[0]
         if (trampoline is None or configuration is None or
                 trampoline.get("name") != binding.get("trampoline_symbol") or
                 configuration.get("name") != binding.get("configuration_symbol") or
@@ -3134,16 +3135,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 binding.get("donor_resource") is not False or
                 binding.get("native_fallback") != 0):
             fail("static-call binding metadata is not authenticated")
-        if trampoline["id"] in static_binding_by_provider:
+        if trampoline["name"] in static_binding_by_symbol:
             fail("static-call trampoline has multiple bindings")
-        static_binding_by_provider[trampoline["id"]] = (binding, configuration)
-    static_template_provider_ids = {
-        value["id"] for value in assembly_symbols
-        if value.get("section") == ".static_call.text"}
+        static_binding_by_symbol[trampoline["name"]] = (binding, configuration)
+    static_template_symbols = {
+        value["name"] for value in assembly_symbols
+        if value.get("section") == ".static_call.text" and value.get("name")}
     static_bpf_relocations = [value for value in bpf_relocations
-                              if value["provider_id"] in
-                              static_template_provider_ids]
-    if any(value["provider_id"] not in static_binding_by_provider
+                              if value["symbol"] in static_template_symbols]
+    if any(value["symbol"] not in static_binding_by_symbol
            for value in static_bpf_relocations):
         fail("reachable copied static-call trampoline has no successor binding")
 
@@ -3186,7 +3186,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         place = section_place(value)
         portal = portal_by_relocation.get(value["id"])
         provider_record = bpf_symbol_record_by_id.get(value["provider_id"])
-        static_binding = static_binding_by_provider.get(value["provider_id"])
+        static_binding = static_binding_by_symbol.get(value["symbol"])
         if static_binding is not None:
             binding, configuration = static_binding
             if (value["type"] != 10 or value.get("addend") != 0 or
