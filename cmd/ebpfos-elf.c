@@ -239,12 +239,444 @@ static const Elf64_Shdr *find_section(const void *data, size_t size,
 	return NULL;
 }
 
+/*
+ * One instruction range of the BPF_PROG_LOAD image.  A component entry owns
+ * its own subprogram closure, so the image is the entry section followed by
+ * the shared BPF-to-BPF closure section; every relocation is resolved against
+ * whichever range actually contains the patched instruction.
+ */
+struct ebpfos_image_section {
+	unsigned int index;
+	size_t offset;
+	size_t count;
+};
+
+static struct bpf_insn *image_instruction(
+	struct bpf_insn *instructions,
+	const struct ebpfos_image_section *sections, size_t section_count,
+	unsigned int index, size_t instruction, size_t *flat_index)
+{
+	size_t position;
+
+	for (position = 0; position < section_count; position++) {
+		if (sections[position].index != index)
+			continue;
+		if (instruction >= sections[position].count)
+			return NULL;
+		*flat_index = sections[position].offset + instruction;
+		return &instructions[*flat_index];
+	}
+	return NULL;
+}
+
+static const char *relocation_symbol_name(const void *data,
+					  const Elf64_Shdr *strings,
+					  const Elf64_Sym *symbol)
+{
+	const char *string_table = (const char *)data + strings->sh_offset;
+	size_t remaining;
+
+	if (symbol->st_name >= strings->sh_size)
+		return NULL;
+	remaining = strings->sh_size - symbol->st_name;
+	if (!memchr(string_table + symbol->st_name, '\0', remaining))
+		return NULL;
+	return string_table + symbol->st_name;
+}
+
+/*
+ * True when the entry section owns a BPF-to-BPF call into `closure_index`.
+ * Only such an entry needs a closure extracted; an entry whose callees were
+ * fully inlined has nothing to retain and must stay a single self-contained
+ * verifier unit.  A malformed relocation table reports "referenced" so the
+ * caller fails closed instead of silently dropping a needed helper.
+ */
+static bool closure_referenced(const void *data, size_t size,
+			       const Elf64_Ehdr *header,
+			       const Elf64_Shdr *sections,
+			       unsigned int entry_index,
+			       unsigned int closure_index)
+{
+	unsigned int i;
+
+	if (!sections)
+		return false;
+	for (i = 0; i < header->e_shnum; i++) {
+		const Elf64_Shdr *relocations = &sections[i];
+		const Elf64_Shdr *symbols;
+		const Elf64_Sym *symbol_table;
+		size_t symbol_count;
+		size_t j;
+
+		if (relocations->sh_type != SHT_REL ||
+		    relocations->sh_info != entry_index)
+			continue;
+		if (relocations->sh_link >= header->e_shnum ||
+		    relocations->sh_entsize != sizeof(Elf64_Rel) ||
+		    relocations->sh_offset > size ||
+		    relocations->sh_size > size - relocations->sh_offset ||
+		    relocations->sh_size % sizeof(Elf64_Rel))
+			return true;
+		symbols = &sections[relocations->sh_link];
+		if (symbols->sh_type != SHT_SYMTAB ||
+		    symbols->sh_entsize != sizeof(Elf64_Sym) ||
+		    symbols->sh_offset > size ||
+		    symbols->sh_size > size - symbols->sh_offset ||
+		    symbols->sh_size % sizeof(Elf64_Sym))
+			return true;
+		symbol_table = (const Elf64_Sym *)((const char *)data +
+						     symbols->sh_offset);
+		symbol_count = symbols->sh_size / sizeof(*symbol_table);
+		for (j = 0; j < relocations->sh_size / sizeof(Elf64_Rel); j++) {
+			const Elf64_Rel *relocation =
+				(const Elf64_Rel *)((const char *)data +
+					relocations->sh_offset) + j;
+			unsigned int symbol_index =
+				ELF64_R_SYM(relocation->r_info);
+
+			if (ELF64_R_TYPE(relocation->r_info) != R_BPF_64_32)
+				continue;
+			if (symbol_index >= symbol_count)
+				return true;
+			if (symbol_table[symbol_index].st_shndx == closure_index)
+				return true;
+		}
+	}
+	return false;
+}
+
+struct ebpfos_closure_function {
+	size_t start;
+	size_t count;
+};
+
+/*
+ * An entrypoint's own copy of the BPF-to-BPF closure it reaches, rebuilt from
+ * the object's shared `.text`.  `map[old]` names where original `.text`
+ * instruction `old` landed, or SIZE_MAX when it is not part of this entry's
+ * closure.
+ */
+struct ebpfos_closure_image {
+	struct bpf_insn *instructions;
+	size_t count;
+	size_t *map;
+	size_t map_count;
+};
+
+static int compare_closure_function(const void *left, const void *right)
+{
+	const struct ebpfos_closure_function *a = left;
+	const struct ebpfos_closure_function *b = right;
+
+	return a->start < b->start ? -1 : a->start != b->start;
+}
+
+static int closure_function_of(const struct ebpfos_closure_function *functions,
+			       size_t function_count, size_t instruction)
+{
+	size_t index;
+
+	for (index = 0; index < function_count; index++)
+		if (instruction >= functions[index].start &&
+		    instruction - functions[index].start < functions[index].count)
+			return (int)index;
+	return -1;
+}
+
+/*
+ * Read the subprogram layout of the closure section from its FUNC symbols.
+ * The functions must exactly tile the section: a gap or overlap means the
+ * object does not describe a closed set of helper bodies, and guessing would
+ * risk admitting an unverified instruction range.
+ */
+static int collect_closure_functions(const void *data, size_t size,
+				     const Elf64_Ehdr *header,
+				     const Elf64_Shdr *sections,
+				     unsigned int closure_index,
+				     size_t closure_count,
+				     struct ebpfos_closure_function *functions,
+				     size_t capacity, size_t *count_out)
+{
+	unsigned int i;
+	size_t count = 0;
+	size_t next = 0;
+	size_t index;
+
+	for (i = 0; i < header->e_shnum; i++) {
+		const Elf64_Shdr *table = &sections[i];
+		const Elf64_Sym *symbols;
+		size_t symbol_count;
+		size_t j;
+
+		if (table->sh_type != SHT_SYMTAB)
+			continue;
+		if (table->sh_entsize != sizeof(Elf64_Sym) ||
+		    table->sh_offset > size ||
+		    table->sh_size > size - table->sh_offset ||
+		    table->sh_size % sizeof(Elf64_Sym))
+			return -1;
+		symbols = (const Elf64_Sym *)((const char *)data +
+					      table->sh_offset);
+		symbol_count = table->sh_size / sizeof(*symbols);
+		for (j = 0; j < symbol_count; j++) {
+			const Elf64_Sym *symbol = &symbols[j];
+
+			if (ELF64_ST_TYPE(symbol->st_info) != STT_FUNC ||
+			    symbol->st_shndx != closure_index || !symbol->st_size)
+				continue;
+			if (symbol->st_value % sizeof(struct bpf_insn) ||
+			    symbol->st_size % sizeof(struct bpf_insn) ||
+			    symbol->st_value / sizeof(struct bpf_insn) >
+				closure_count ||
+			    symbol->st_size / sizeof(struct bpf_insn) >
+				closure_count -
+				symbol->st_value / sizeof(struct bpf_insn))
+				return -1;
+			if (count == capacity)
+				return -1;
+			functions[count].start =
+				symbol->st_value / sizeof(struct bpf_insn);
+			functions[count].count =
+				symbol->st_size / sizeof(struct bpf_insn);
+			count++;
+		}
+	}
+	if (!count)
+		return -1;
+	qsort(functions, count, sizeof(*functions), compare_closure_function);
+	for (index = 0; index < count; index++) {
+		if (functions[index].start != next)
+			return -1;
+		next += functions[index].count;
+	}
+	if (next != closure_count)
+		return -1;
+	*count_out = count;
+	return 0;
+}
+
+/*
+ * Rebuild `closure_index` as only the subprograms the entry section reaches,
+ * relinking every relocatable entry-to-helper call and every helper-to-helper
+ * call into the extracted image.  Each entrypoint therefore keeps its own
+ * helper closure in one verifier unit while the logical component still
+ * publishes one object with many entrypoints.
+ */
+static int build_closure_image(const void *data, size_t size,
+			       const Elf64_Ehdr *header,
+			       const Elf64_Shdr *sections,
+			       unsigned int entry_index,
+			       unsigned int closure_index,
+			       const struct bpf_insn *entry,
+			       size_t entry_count,
+			       const struct bpf_insn *closure,
+			       size_t closure_count,
+			       struct ebpfos_closure_image *image)
+{
+	struct ebpfos_closure_function *functions;
+	bool *reachable;
+	size_t function_count = 0;
+	size_t *queue;
+	size_t head = 0, tail = 0;
+	unsigned int i;
+	size_t index;
+
+	image->instructions = NULL;
+	image->count = 0;
+	image->map = NULL;
+	image->map_count = 0;
+	functions = malloc(closure_count * sizeof(*functions));
+	reachable = calloc(closure_count, sizeof(*reachable));
+	queue = malloc(closure_count * sizeof(*queue));
+	image->map = malloc(closure_count * sizeof(*image->map));
+	image->instructions = malloc(closure_count *
+				     sizeof(*image->instructions));
+	if (!functions || !reachable || !queue || !image->map ||
+	    !image->instructions)
+		goto fail;
+	for (index = 0; index < closure_count; index++)
+		image->map[index] = SIZE_MAX;
+	if (collect_closure_functions(data, size, header, sections,
+				      closure_index, closure_count, functions,
+				      closure_count, &function_count))
+		goto fail;
+
+	/* Seed the reachable set with the entry's own relocatable calls. */
+	for (i = 0; i < header->e_shnum; i++) {
+		const Elf64_Shdr *relocations = &sections[i];
+		const Elf64_Shdr *symbols;
+		const Elf64_Sym *symbol_table;
+		size_t symbol_count;
+		size_t j;
+
+		if (relocations->sh_type != SHT_REL ||
+		    relocations->sh_info != entry_index)
+			continue;
+		if (relocations->sh_link >= header->e_shnum ||
+		    relocations->sh_entsize != sizeof(Elf64_Rel) ||
+		    relocations->sh_offset > size ||
+		    relocations->sh_size > size - relocations->sh_offset ||
+		    relocations->sh_size % sizeof(Elf64_Rel))
+			goto fail;
+		symbols = &sections[relocations->sh_link];
+		if (symbols->sh_type != SHT_SYMTAB ||
+		    symbols->sh_entsize != sizeof(Elf64_Sym) ||
+		    symbols->sh_offset > size ||
+		    symbols->sh_size > size - symbols->sh_offset ||
+		    symbols->sh_size % sizeof(Elf64_Sym))
+			goto fail;
+		symbol_table = (const Elf64_Sym *)((const char *)data +
+						     symbols->sh_offset);
+		symbol_count = symbols->sh_size / sizeof(*symbol_table);
+		for (j = 0; j < relocations->sh_size / sizeof(Elf64_Rel); j++) {
+			const Elf64_Rel *relocation =
+				(const Elf64_Rel *)((const char *)data +
+					relocations->sh_offset) + j;
+			unsigned int symbol_index =
+				ELF64_R_SYM(relocation->r_info);
+			size_t instruction_index;
+			size_t callee;
+			int function;
+
+			if (ELF64_R_TYPE(relocation->r_info) != R_BPF_64_32)
+				continue;
+			if (symbol_index >= symbol_count ||
+			    symbol_table[symbol_index].st_shndx != closure_index)
+				continue;
+			instruction_index = relocation->r_offset /
+					    sizeof(struct bpf_insn);
+			if (instruction_index >= entry_count)
+				goto fail;
+			callee = (size_t)(int64_t)entry[instruction_index].imm + 1;
+			if (callee >= closure_count)
+				goto fail;
+			function = closure_function_of(functions, function_count,
+						       callee);
+			if (function < 0)
+				goto fail;
+			if (!reachable[function]) {
+				reachable[function] = true;
+				queue[tail++] = (size_t)function;
+			}
+		}
+	}
+
+	/* Follow the helper-to-helper calls each reachable body already links. */
+	while (head < tail) {
+		size_t function = queue[head++];
+		size_t position;
+
+		for (position = 0; position < functions[function].count;
+		     position++) {
+			size_t at = functions[function].start + position;
+			int64_t target;
+			int callee;
+
+			if (closure[at].code != (BPF_JMP | BPF_CALL) ||
+			    closure[at].src_reg != BPF_PSEUDO_CALL ||
+			    closure[at].off)
+				continue;
+			/*
+			 * Inside the closure section BPF-to-BPF calls are already
+			 * self-relative in both directions, so follow the raw
+			 * target rather than assuming a sign.
+			 */
+			target = (int64_t)at + 1 + closure[at].imm;
+			if (target < 0 || (uint64_t)target >= closure_count)
+				goto fail;
+			callee = closure_function_of(functions, function_count,
+						     (size_t)target);
+			if (callee < 0)
+				goto fail;
+			if (!reachable[callee]) {
+				reachable[callee] = true;
+				queue[tail++] = (size_t)callee;
+			}
+		}
+	}
+	if (!tail)
+		goto fail;
+
+	/* Assign each retained instruction its new position first. */
+	for (index = 0; index < function_count; index++) {
+		size_t position;
+
+		if (!reachable[index])
+			continue;
+		for (position = 0; position < functions[index].count;
+		     position++) {
+			size_t at = functions[index].start + position;
+
+			image->map[at] = image->count++;
+		}
+	}
+	/*
+	 * Then copy the retained bodies.  Helper-to-helper calls stay
+	 * self-relative and are copied verbatim; the entry-to-helper calls are
+	 * relinked by patch_relocations through this same map.
+	 */
+	for (index = 0; index < function_count; index++) {
+		size_t position;
+
+		if (!reachable[index])
+			continue;
+		for (position = 0; position < functions[index].count;
+		     position++) {
+			size_t at = functions[index].start + position;
+			size_t new = image->map[at];
+
+			if (closure[at].code == (BPF_JMP | BPF_CALL) &&
+			    closure[at].src_reg == BPF_PSEUDO_CALL &&
+			    !closure[at].off) {
+				int64_t target = (int64_t)at + 1 +
+						 closure[at].imm;
+
+				if (target < 0 ||
+				    (uint64_t)target >= closure_count ||
+				    image->map[target] == SIZE_MAX)
+					goto fail;
+			}
+			image->instructions[new] = closure[at];
+		}
+	}
+	image->map_count = closure_count;
+	free(queue);
+	free(reachable);
+	free(functions);
+	return 0;
+
+fail:
+	free(queue);
+	free(reachable);
+	free(functions);
+	free(image->instructions);
+	free(image->map);
+	image->instructions = NULL;
+	image->map = NULL;
+	image->count = 0;
+	image->map_count = 0;
+	return -1;
+}
+
+static void release_closure_image(struct ebpfos_closure_image *image)
+{
+	free(image->instructions);
+	free(image->map);
+	image->instructions = NULL;
+	image->map = NULL;
+	image->count = 0;
+	image->map_count = 0;
+}
+
 static int patch_relocations(const void *data, size_t size,
 			     const Elf64_Ehdr *header,
 			     const Elf64_Shdr *sections,
-			     unsigned int program_index,
 			     struct bpf_insn *instructions,
-			     size_t instruction_count,
+			     size_t total_instructions,
+			     const struct ebpfos_image_section *image_sections,
+			     size_t image_section_count,
+			     const size_t *closure_map,
+			     size_t closure_map_count,
 			     const struct ebpfos_program_load_opts *opts)
 {
 	unsigned int i;
@@ -263,14 +695,19 @@ static int patch_relocations(const void *data, size_t size,
 		const Elf64_Shdr *symbols;
 		const Elf64_Shdr *strings;
 		const Elf64_Sym *symbol_table;
-		const char *string_table;
 		size_t relocation_count;
 		size_t symbol_count;
+		size_t position;
 		size_t j;
+		bool in_image = false;
 
-		if (relocations->sh_info != program_index ||
-		    (relocations->sh_type != SHT_REL &&
-		     relocations->sh_type != SHT_RELA))
+		if (relocations->sh_type != SHT_REL &&
+		    relocations->sh_type != SHT_RELA)
+			continue;
+		for (position = 0; position < image_section_count; position++)
+			if (image_sections[position].index == relocations->sh_info)
+				in_image = true;
+		if (!in_image)
 			continue;
 		if (relocations->sh_type != SHT_REL)
 			return -1;
@@ -295,7 +732,6 @@ static int patch_relocations(const void *data, size_t size,
 
 		symbol_table = (const Elf64_Sym *)((const char *)data +
 						     symbols->sh_offset);
-		string_table = (const char *)data + strings->sh_offset;
 		symbol_count = symbols->sh_size / sizeof(*symbol_table);
 		relocation_count = relocations->sh_size / sizeof(Elf64_Rel);
 		for (j = 0; j < relocation_count; j++) {
@@ -304,46 +740,54 @@ static int patch_relocations(const void *data, size_t size,
 					relocations->sh_offset) + j;
 			unsigned int symbol_index = ELF64_R_SYM(relocation->r_info);
 			unsigned int type = ELF64_R_TYPE(relocation->r_info);
+			const Elf64_Sym *symbol;
 			const char *name;
-			size_t name_remaining;
 			size_t instruction_index;
+			size_t flat_index;
 			size_t kfunc_index;
 
 			if (symbol_index >= symbol_count ||
 			    relocation->r_offset % sizeof(struct bpf_insn))
 				return -1;
-			if (symbol_table[symbol_index].st_name >= strings->sh_size)
-				return -1;
-			name = string_table + symbol_table[symbol_index].st_name;
-			name_remaining = strings->sh_size -
-					 symbol_table[symbol_index].st_name;
-			if (!memchr(name, '\0', name_remaining))
+			symbol = &symbol_table[symbol_index];
+			name = relocation_symbol_name(data, strings, symbol);
+			if (!name)
 				return -1;
 			instruction_index = relocation->r_offset /
 					    sizeof(struct bpf_insn);
 			if (type == R_BPF_64_64 && opts->map_symbol &&
 			    opts->map_fd >= 0 && !strcmp(name, opts->map_symbol)) {
-				if (ELF64_ST_TYPE(symbol_table[symbol_index].st_info) !=
+				struct bpf_insn *map_insn;
+
+				if (ELF64_ST_TYPE(symbol->st_info) !=
 					STT_OBJECT ||
-				    symbol_table[symbol_index].st_shndx == SHN_UNDEF ||
-				    symbol_table[symbol_index].st_shndx >= header->e_shnum ||
-				    instruction_index + 1 >= instruction_count ||
-			    instructions[instruction_index].code !=
-				(BPF_LD | BPF_DW | BPF_IMM) ||
-			    instructions[instruction_index].src_reg != 0 ||
-			    instructions[instruction_index].off != 0 ||
-			    instructions[instruction_index + 1].code != 0 ||
-			    instructions[instruction_index + 1].dst_reg != 0 ||
-			    instructions[instruction_index + 1].src_reg != 0 ||
-			    instructions[instruction_index + 1].off != 0 ||
-			    instructions[instruction_index + 1].imm != 0)
+				    symbol->st_shndx == SHN_UNDEF ||
+				    symbol->st_shndx >= header->e_shnum)
 					return -1;
-				instructions[instruction_index].src_reg = BPF_PSEUDO_MAP_FD;
-				instructions[instruction_index].imm = opts->map_fd;
-				instructions[instruction_index + 1].imm = 0;
+				map_insn = image_instruction(instructions,
+					image_sections, image_section_count,
+					relocations->sh_info, instruction_index,
+					&flat_index);
+				if (!map_insn || flat_index + 1 >= total_instructions ||
+				    map_insn[0].code !=
+					(BPF_LD | BPF_DW | BPF_IMM) ||
+				    map_insn[0].src_reg != 0 ||
+				    map_insn[0].off != 0 ||
+				    map_insn[1].code != 0 ||
+				    map_insn[1].dst_reg != 0 ||
+				    map_insn[1].src_reg != 0 ||
+				    map_insn[1].off != 0 ||
+				    map_insn[1].imm != 0)
+					return -1;
+				map_insn[0].src_reg = BPF_PSEUDO_MAP_FD;
+				map_insn[0].imm = opts->map_fd;
+				map_insn[1].imm = 0;
 				map_patched++;
 			} else if (type == R_BPF_64_32 && opts->kfuncs &&
-				   opts->kfunc_count) {
+				   opts->kfunc_count &&
+				   symbol->st_shndx == SHN_UNDEF) {
+				struct bpf_insn *call_insn;
+
 				for (kfunc_index = 0; kfunc_index < opts->kfunc_count;
 				     kfunc_index++)
 					if (opts->kfuncs[kfunc_index].symbol &&
@@ -358,33 +802,69 @@ static int patch_relocations(const void *data, size_t size,
 				    opts->kfuncs[kfunc_index].call_type !=
 						EBPFOS_BPF_RELOC_KOP)
 					return -1;
-				if (symbol_table[symbol_index].st_shndx != SHN_UNDEF ||
-				    instruction_index >= instruction_count ||
-				    instructions[instruction_index].code !=
-					(BPF_JMP | BPF_CALL) ||
-				    instructions[instruction_index].src_reg !=
-					BPF_PSEUDO_CALL ||
-				    instructions[instruction_index].off ||
-				    instructions[instruction_index].imm != -1)
+				call_insn = image_instruction(instructions,
+					image_sections, image_section_count,
+					relocations->sh_info, instruction_index,
+					&flat_index);
+				if (!call_insn || symbol->st_shndx != SHN_UNDEF ||
+				    call_insn[0].code != (BPF_JMP | BPF_CALL) ||
+				    call_insn[0].src_reg != BPF_PSEUDO_CALL ||
+				    call_insn[0].off ||
+				    call_insn[0].imm != -1)
 					return -1;
 				if (opts->kfuncs[kfunc_index].call_type ==
 				    EBPFOS_BPF_RELOC_KOP) {
-					if (!instruction_index ||
-					    instructions[instruction_index - 1].code !=
+					if (!flat_index ||
+					    instructions[flat_index - 1].code !=
 						(BPF_ALU64 | BPF_MOV | BPF_K) ||
-					    instructions[instruction_index - 1].src_reg !=
+					    instructions[flat_index - 1].src_reg !=
 						BPF_PSEUDO_KOP_SIDECAR)
 						return -1;
-					instructions[instruction_index].src_reg =
+					call_insn[0].src_reg =
 						BPF_PSEUDO_KOP_CALL;
 				} else {
-					instructions[instruction_index].src_reg =
+					call_insn[0].src_reg =
 						BPF_PSEUDO_KFUNC_CALL;
 				}
-				instructions[instruction_index].imm =
-					opts->kfuncs[kfunc_index].btf_id;
+				call_insn[0].imm = opts->kfuncs[kfunc_index].btf_id;
 				kfunc_patched++;
 				kfunc_seen |= 1ULL << kfunc_index;
+			} else if (type == R_BPF_64_32 && image_section_count > 1 &&
+				   symbol->st_shndx ==
+					image_sections[1].index) {
+				/*
+				 * The entry retains only the BPF-to-BPF closure it
+				 * reaches.  LLVM records the callee's index inside
+				 * the object's shared closure section as `imm + 1`,
+				 * so the raw call immediate is
+				 * `callee_index - 1`; the extracted image maps
+				 * that callee to its new position, and the entry
+				 * and its callees form one verifier unit and one
+				 * file descriptor without unreachable helper bodies.
+				 */
+				struct bpf_insn *call_insn;
+				size_t callee;
+				size_t target;
+
+				call_insn = image_instruction(instructions,
+					image_sections, image_section_count,
+					relocations->sh_info, instruction_index,
+					&flat_index);
+				if (!call_insn ||
+				    call_insn[0].code != (BPF_JMP | BPF_CALL) ||
+				    call_insn[0].src_reg != BPF_PSEUDO_CALL ||
+				    call_insn[0].off)
+					return -1;
+				callee = (size_t)call_insn[0].imm + 1;
+				if (!closure_map || callee >= closure_map_count)
+					return -1;
+				target = closure_map[callee];
+				if (target == SIZE_MAX)
+					return -1;
+				call_insn[0].src_reg = BPF_PSEUDO_CALL;
+				call_insn[0].imm = (int32_t)((int64_t)target +
+					(int64_t)image_sections[1].offset -
+					(int64_t)flat_index - 1);
 			} else {
 				return -1;
 			}
@@ -466,12 +946,18 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	const Elf64_Ehdr *header;
 	const Elf64_Shdr *sections;
 	const Elf64_Shdr *program;
+	const Elf64_Shdr *closure;
+	struct ebpfos_image_section image_sections[2];
+	struct ebpfos_closure_image closure_image = { 0 };
+	unsigned int image_count = 0;
 	union bpf_attr attr = { 0 };
 	struct bpf_insn *instructions = NULL;
 	char *log = NULL;
 	size_t log_size = 0;
 	size_t instruction_count;
+	size_t entry_count;
 	unsigned int program_index;
+	unsigned int closure_index = 0;
 	bool log_truncated = false;
 	int fd = -1;
 	int load_errno = 0;
@@ -498,15 +984,67 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 			section);
 		goto out;
 	}
-	instruction_count = program->sh_size / sizeof(struct bpf_insn);
-	instructions = malloc(program->sh_size);
+	entry_count = program->sh_size / sizeof(struct bpf_insn);
+	instruction_count = entry_count;
+	image_sections[image_count].index = program_index;
+	image_sections[image_count].offset = 0;
+	image_sections[image_count].count = entry_count;
+	image_count++;
+
+	/*
+	 * A component entry owns its BPF-to-BPF subprogram closure.  Local
+	 * functions live in the object's shared `.text` section; extract only
+	 * the subprograms this entry reaches, relinked, so the entry and its
+	 * callees reach BPF_PROG_LOAD as one verifier unit and one file
+	 * descriptor.  Unreachable helper bodies are not carried: the verifier
+	 * rejects them as unreachable instructions.
+	 */
+	closure = find_section(data, size, ".text", &closure_index);
+	if (sections && closure && closure_index != program_index &&
+	    closure_referenced(data, size, header, sections, program_index,
+			       closure_index)) {
+		size_t closure_count;
+
+		if (!closure->sh_size ||
+		    closure->sh_size % sizeof(struct bpf_insn)) {
+			errno = ENOEXEC;
+			fprintf(stderr, "%s: malformed BPF-to-BPF closure in %s\n",
+				source, section);
+			goto out;
+		}
+		closure_count = closure->sh_size / sizeof(struct bpf_insn);
+		if (build_closure_image(data, size, header, sections,
+					program_index, closure_index,
+					(const void *)((const char *)data +
+						program->sh_offset),
+					entry_count,
+					(const void *)((const char *)data +
+						closure->sh_offset),
+					closure_count, &closure_image)) {
+			errno = ENOEXEC;
+			fprintf(stderr, "%s: unlinked BPF-to-BPF closure in %s\n",
+				source, section);
+			goto out;
+		}
+		image_sections[image_count].index = closure_index;
+		image_sections[image_count].offset = entry_count;
+		image_sections[image_count].count = closure_image.count;
+		image_count++;
+		instruction_count += closure_image.count;
+	}
+	instructions = malloc(instruction_count * sizeof(struct bpf_insn));
 	if (!instructions)
 		goto out;
 	memcpy(instructions, (const char *)data + program->sh_offset,
 	       program->sh_size);
+	if (image_count > 1)
+		memcpy(instructions + entry_count, closure_image.instructions,
+		       closure_image.count * sizeof(struct bpf_insn));
 	if (!sections || patch_relocations(data, size, header, sections,
-					       program_index, instructions,
-					       instruction_count, opts)) {
+					       instructions, instruction_count,
+					       image_sections, image_count,
+					       closure_image.map,
+					       closure_image.map_count, opts)) {
 		errno = ENOEXEC;
 		fprintf(stderr, "%s: unsupported relocation in section %s\n",
 			source, section);
@@ -574,6 +1112,7 @@ out:
 	record_verifier_diagnostic(opts ? opts->diagnostic : NULL, log, log_size,
 				   attr.log_true_size, load_errno,
 				   fd < 0 && load_errno == ENOSPC);
+	release_closure_image(&closure_image);
 	free(instructions);
 	free(log);
 	if (fd < 0 && load_errno)

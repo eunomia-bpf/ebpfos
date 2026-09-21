@@ -84,6 +84,9 @@ elf-program-set-check:
 selfhost-successor-stage-precondition-check:
 	@./tests/selfhost-successor-stage-preconditions/check.sh
 
+component-closure-entrypoints-check:
+	@./tests/component-closure-entrypoints/check.sh
+
 build: bpf-components
 
 check-submodule:
