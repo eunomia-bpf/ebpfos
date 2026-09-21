@@ -345,6 +345,39 @@ def bounded_byte_scan_fixture(function: str = "bounded_scan") -> dict:
   }
 
 
+def bounded_koperation_word_scan_fixture(
+    function: str = "bounded_word_scan") -> dict:
+  descriptor = "sha256:" + "94" * 32
+  ordinals = tuple(range(2, 12))
+  return {
+      "access_bytes": 8,
+      "backedge_instruction_ordinal": ordinals[9],
+      "backedge_successor_index": 0,
+      "bound_compare_instruction_ordinal": ordinals[6],
+      "bound_parameter_index": 1,
+      "countdown_decrement": 8,
+      "countdown_decrement_instruction_ordinal": ordinals[4],
+      "countdown_phi_instruction_ordinal": ordinals[1],
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "identity": (
+          f"llvm-bounded-koperation-word-scan:{function}:boundarg=1:"
+          f"descriptor={descriptor}:" +
+          ":".join(str(value) for value in ordinals)),
+      "koperation_descriptor_identity": descriptor,
+      "koperation_call_instruction_ordinal": ordinals[7],
+      "offset_increment": 8,
+      "offset_increment_instruction_ordinal": ordinals[5],
+      "offset_phi_instruction_ordinal": ordinals[2],
+      "progress_load_instruction_ordinal": ordinals[8],
+      "relation_kind": "bounded-koperation-word-sentinel-scan",
+      "sentinel_compare_instruction_ordinal": ordinals[3],
+      "sentinel_value": 0,
+      "transform": "authentication-only-no-ir-rewrite",
+      "word_phi_instruction_ordinal": ordinals[0],
+  }
+
+
 def masked_pointer_index_fixture(
     function: str = "masked_ring_lookup") -> dict:
   return {
@@ -2222,6 +2255,85 @@ long __wrap_syscall(long number, ...)
                                 "sidecar is not admissible"):
       request.validate_bounded_byte_scan_loops([
           dict(relation, sentinel_value=1)])
+
+  def test_bounded_koperation_word_scan_projection_is_shape_bound(self) -> None:
+    relation = bounded_koperation_word_scan_fixture()
+    self.assertEqual(
+        request.validate_bounded_koperation_word_scan_loops([relation]),
+        [relation])
+    self.assertEqual(
+        successor_image.validate_bounded_koperation_word_scan_loops(
+            [relation]), [relation])
+
+    def insn(opcode: int, destination: int = 0, source: int = 0,
+             offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack("<BBhi", opcode, destination | source << 4,
+                         offset, immediate)
+
+    canonical = b"".join((
+        insn(request.BPF_JA, offset=11),
+        insn(request.BPF_JLT_IMM, 6, offset=28, immediate=9),
+        insn(request.BPF_MOV64_REG, 0, 0),
+        insn(request.BPF_MOV64_REG, 0, 0),
+        insn(request.BPF_MOV64_REG, 0, 0),
+        insn(request.BPF_MOV64_REG, 0, 0),
+        insn(request.BPF_CALL, immediate=request.BPF_FUNC_KTIME_GET_NS),
+        insn(request.BPF_ADD64_IMM, 9, immediate=8),
+        insn(request.BPF_ADD64_IMM, 6, immediate=-8),
+        insn(request.BPF_LDX_DW, 1, request.BPF_REG_FP, offset=-32),
+        insn(request.BPF_LDX_W, 2, request.BPF_REG_FP, offset=-24),
+        insn(request.BPF_JMP32_JEQ, 2, offset=14, immediate=1),
+        insn(request.BPF_MOV64_REG, 2, 1),
+        insn(request.BPF_LDDW, 3, immediate=-16843009),
+        insn(0, immediate=-16843010),
+        insn(request.BPF_ADD64_REG, 2, 3),
+        insn(request.BPF_XOR64_IMM, 1, immediate=-1),
+        insn(0x5f, 1, 2),
+        insn(0x5f, 1, 8),
+        insn(request.BPF_JEQ_IMM, 1, offset=-19),
+        insn(request.BPF_EXIT),
+    ))
+    owner_id = "sha256:" + "ce" * 32
+    owner = {"id": owner_id, "aliases": [relation["function"]],
+             "bytes": len(canonical)}
+    call = {
+        "instruction": 6,
+        "descriptor_identities": [
+            relation["koperation_descriptor_identity"]],
+        "provider_kind": "verified-koperation-leaf",
+        "native_fallback": 0,
+    }
+    program = bytearray(canonical)
+    projections = request.project_bounded_koperation_word_scan_loops(
+        program, [owner], {owner_id: 0}, [relation], [call],
+        "sha256:" + "12" * 32, "sha256:" + "34" * 32)
+    self.assertEqual(len(projections), 1)
+    self.assertEqual(bytes(program[:8]), insn(request.BPF_JA))
+    self.assertEqual(bytes(program[19 * 8:20 * 8]),
+                     insn(request.BPF_MOV64_REG, 1, 1))
+    self.assertTrue(projections[0][
+        "publication_requires_exact_native_control_flow_restoration"])
+
+    for index, unsafe in (
+        (1, insn(request.BPF_JLT_IMM, 6, offset=28, immediate=8)),
+        (7, insn(request.BPF_ADD64_IMM, 9, immediate=16)),
+        (8, insn(request.BPF_ADD64_IMM, 6, immediate=-16)),
+        (19, insn(request.BPF_JEQ_IMM, 1, offset=-18))):
+      near_miss = bytearray(canonical)
+      near_miss[index * 8:(index + 1) * 8] = unsafe
+      self.assertEqual(
+          request.project_bounded_koperation_word_scan_loops(
+              near_miss, [owner], {owner_id: 0}, [relation], [call],
+              "sha256:" + "12" * 32, "sha256:" + "34" * 32), [])
+    wrong_call = dict(call, descriptor_identities=["sha256:" + "ab" * 32])
+    self.assertEqual(
+        request.project_bounded_koperation_word_scan_loops(
+            bytearray(canonical), [owner], {owner_id: 0}, [relation],
+            [wrong_call], "sha256:" + "12" * 32,
+            "sha256:" + "34" * 32), [])
+    with self.assertRaisesRegex(request.RequestError, "not admissible"):
+      request.validate_bounded_koperation_word_scan_loops([
+          dict(relation, offset_increment=16)])
 
   def test_constant_countdown_projection_is_source_bound(self) -> None:
     relation = constant_countdown_fixture()

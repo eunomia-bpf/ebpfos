@@ -463,6 +463,22 @@ struct BoundedByteScanLoop {
   unsigned backedge_successor_index = 0;
 };
 
+struct BoundedKOperationWordScanLoop {
+  LLVMValueRef function = nullptr;
+  LLVMValueRef word_induction = nullptr;
+  LLVMValueRef remaining_induction = nullptr;
+  LLVMValueRef offset_induction = nullptr;
+  LLVMValueRef sentinel_compare = nullptr;
+  LLVMValueRef remaining_decrement = nullptr;
+  LLVMValueRef offset_increment = nullptr;
+  LLVMValueRef bound_compare = nullptr;
+  LLVMValueRef progress_call = nullptr;
+  LLVMValueRef progress_load = nullptr;
+  LLVMValueRef backedge = nullptr;
+  unsigned bound_parameter_index = 0;
+  unsigned backedge_successor_index = 0;
+};
+
 struct TerminalSinkLoop {
   LLVMValueRef function = nullptr;
   LLVMBasicBlockRef header = nullptr;
@@ -2949,6 +2965,236 @@ std::vector<BoundedByteScanLoop> discover_bounded_byte_scan_loops(
         if (loops[index - 1].function == loops[index].function &&
             loops[index - 1].backedge == loops[index].backedge)
             fail("LLVM bounded byte scan identity is ambiguous");
+    return loops;
+}
+
+std::vector<BoundedKOperationWordScanLoop>
+discover_bounded_koperation_word_scan_loops(LLVMModuleRef module) {
+    static constexpr unsigned llvm_add_opcode = 8;
+    static constexpr unsigned llvm_and_opcode = 23;
+    static constexpr unsigned llvm_xor_opcode = 25;
+    static constexpr unsigned llvm_integer_type_kind = 8;
+    static constexpr unsigned llvm_int_eq_predicate = 32;
+    static constexpr unsigned llvm_int_ult_predicate = 36;
+    static constexpr uint64_t low_bytes = 0xfefefefefefefeffULL;
+    static constexpr uint64_t high_bits = 0x8080808080808080ULL;
+    std::vector<BoundedKOperationWordScanLoop> loops;
+
+    auto constant_is = [](LLVMValueRef value, uint64_t expected) {
+        return LLVMIsAConstantInt(value) &&
+               LLVMConstIntGetZExtValue(value) == expected;
+    };
+    auto binary_with_constant = [&](LLVMValueRef value, unsigned opcode,
+                                    uint64_t expected,
+                                    LLVMValueRef required) {
+        if (!LLVMIsABinaryOperator(value) ||
+            LLVMGetInstructionOpcode(value) != opcode ||
+            LLVMGetNumOperands(value) != 2)
+            return false;
+        return ((LLVMGetOperand(value, 0) == required &&
+                 constant_is(LLVMGetOperand(value, 1), expected)) ||
+                (LLVMGetOperand(value, 1) == required &&
+                 constant_is(LLVMGetOperand(value, 0), expected)));
+    };
+    auto depends_on = [](LLVMValueRef value, LLVMValueRef source) {
+        std::vector<LLVMValueRef> seen;
+        return instruction_value_depends_on(value, source, seen);
+    };
+
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        for (LLVMBasicBlockRef header = LLVMGetFirstBasicBlock(function); header;
+             header = LLVMGetNextBasicBlock(header)) {
+            for (LLVMValueRef word = LLVMGetFirstInstruction(header);
+                 word && LLVMIsAPHINode(word);
+                 word = LLVMGetNextInstruction(word)) {
+                if (LLVMGetTypeKind(LLVMTypeOf(word)) !=
+                        llvm_integer_type_kind ||
+                    LLVMGetIntTypeWidth(LLVMTypeOf(word)) != 64 ||
+                    LLVMCountIncoming(word) != 2)
+                    continue;
+
+                LLVMValueRef sentinel_compare = nullptr;
+                for (LLVMUseRef use = LLVMGetFirstUse(word); use;
+                     use = LLVMGetNextUse(use)) {
+                    LLVMValueRef add = LLVMGetUser(use);
+                    if (!binary_with_constant(add, llvm_add_opcode,
+                                              low_bytes, word))
+                        continue;
+                    for (LLVMUseRef add_use = LLVMGetFirstUse(add); add_use;
+                         add_use = LLVMGetNextUse(add_use)) {
+                        LLVMValueRef final_and = LLVMGetUser(add_use);
+                        if (!LLVMIsABinaryOperator(final_and) ||
+                            LLVMGetInstructionOpcode(final_and) !=
+                                llvm_and_opcode)
+                            continue;
+                        LLVMValueRef other = LLVMGetOperand(final_and, 0) == add
+                            ? LLVMGetOperand(final_and, 1)
+                            : LLVMGetOperand(final_and, 0);
+                        if (!LLVMIsABinaryOperator(other) ||
+                            LLVMGetInstructionOpcode(other) != llvm_xor_opcode)
+                            continue;
+                        LLVMValueRef masked = nullptr;
+                        if (constant_is(LLVMGetOperand(other, 0), high_bits))
+                            masked = LLVMGetOperand(other, 1);
+                        else if (constant_is(LLVMGetOperand(other, 1),
+                                             high_bits))
+                            masked = LLVMGetOperand(other, 0);
+                        if (!masked || !binary_with_constant(
+                                masked, llvm_and_opcode, high_bits, word))
+                            continue;
+                        for (LLVMUseRef and_use = LLVMGetFirstUse(final_and);
+                             and_use; and_use = LLVMGetNextUse(and_use)) {
+                            LLVMValueRef compare = LLVMGetUser(and_use);
+                            if (!LLVMIsAICmpInst(compare) ||
+                                LLVMGetICmpPredicate(compare) !=
+                                    llvm_int_eq_predicate)
+                                continue;
+                            LLVMValueRef zero = LLVMGetOperand(compare, 0) ==
+                                final_and ? LLVMGetOperand(compare, 1) :
+                                            LLVMGetOperand(compare, 0);
+                            if (constant_is(zero, 0))
+                                sentinel_compare = sentinel_compare ? nullptr :
+                                    compare;
+                        }
+                    }
+                }
+                if (!sentinel_compare)
+                    continue;
+
+                for (unsigned progress_index = 0; progress_index < 2;
+                     ++progress_index) {
+                    LLVMValueRef progress_load = LLVMGetIncomingValue(
+                        word, progress_index);
+                    LLVMBasicBlockRef progress_block = LLVMGetIncomingBlock(
+                        word, progress_index);
+                    if (!LLVMIsALoadInst(progress_load) ||
+                        LLVMGetInstructionParent(progress_load) != progress_block)
+                        continue;
+                    LLVMValueRef progress_call = nullptr;
+                    for (LLVMValueRef instruction =
+                             LLVMGetFirstInstruction(progress_block);
+                         instruction; instruction =
+                             LLVMGetNextInstruction(instruction)) {
+                        if (!LLVMIsACallInst(instruction) ||
+                            LLVMGetNumArgOperands(instruction) < 2 ||
+                            generated_koperation_descriptor_identity(
+                                LLVMGetCalledValue(instruction)).empty())
+                            continue;
+                        LLVMValueRef output = LLVMGetOperand(progress_load, 0);
+                        if (LLVMIsAGetElementPtrInst(output) &&
+                            LLVMGetNumOperands(output) >= 1 &&
+                            LLVMGetOperand(output, 0) ==
+                                LLVMGetOperand(instruction, 0))
+                            progress_call = progress_call ? nullptr : instruction;
+                    }
+                    if (!progress_call)
+                        continue;
+                    LLVMValueRef backedge =
+                        LLVMGetBasicBlockTerminator(progress_block);
+                    unsigned successor_index = 0;
+                    unsigned header_edges = 0;
+                    for (unsigned successor = 0;
+                         backedge && successor < LLVMGetNumSuccessors(backedge);
+                         ++successor)
+                        if (LLVMGetSuccessor(backedge, successor) == header) {
+                            successor_index = successor;
+                            ++header_edges;
+                        }
+                    if (header_edges != 1)
+                        continue;
+
+                    LLVMValueRef remaining = nullptr, decrement = nullptr;
+                    LLVMValueRef offset = nullptr, increment = nullptr;
+                    LLVMValueRef bound_compare = nullptr;
+                    unsigned bound_parameter = 0;
+                    for (LLVMValueRef phi = LLVMGetFirstInstruction(header);
+                         phi && LLVMIsAPHINode(phi);
+                         phi = LLVMGetNextInstruction(phi)) {
+                        if (phi == word ||
+                            LLVMGetTypeKind(LLVMTypeOf(phi)) !=
+                                llvm_integer_type_kind ||
+                            LLVMGetIntTypeWidth(LLVMTypeOf(phi)) != 64 ||
+                            LLVMCountIncoming(phi) != 2)
+                            continue;
+                        LLVMValueRef progress = LLVMGetIncomingValue(
+                            phi, progress_index);
+                        if (binary_with_constant(progress, llvm_add_opcode,
+                                                 uint64_t(-8), phi)) {
+                            LLVMValueRef initial = LLVMGetIncomingValue(
+                                phi, 1 - progress_index);
+                            unsigned matches = 0;
+                            for (unsigned parameter = 0;
+                                 parameter < LLVMCountParams(function);
+                                 ++parameter)
+                                if (depends_on(
+                                        initial,
+                                        LLVMGetParam(function, parameter))) {
+                                    bound_parameter = parameter;
+                                    ++matches;
+                                }
+                            if (matches == 1) {
+                                remaining = phi;
+                                decrement = progress;
+                            }
+                        } else if (binary_with_constant(
+                                       progress, llvm_add_opcode, 8, phi) &&
+                                   constant_is(LLVMGetIncomingValue(
+                                                   phi, 1 - progress_index),
+                                               0)) {
+                            offset = phi;
+                            increment = progress;
+                        }
+                    }
+                    LLVMValueRef progress_address =
+                        LLVMGetOperand(progress_call, 1);
+                    if (!remaining || !offset ||
+                        !LLVMIsAGetElementPtrInst(progress_address) ||
+                        LLVMGetNumOperands(progress_address) != 2 ||
+                        LLVMGetOperand(progress_address, 1) != increment)
+                        continue;
+                    for (LLVMUseRef use = LLVMGetFirstUse(remaining); use;
+                         use = LLVMGetNextUse(use)) {
+                        LLVMValueRef compare = LLVMGetUser(use);
+                        if (!LLVMIsAICmpInst(compare) ||
+                            LLVMGetICmpPredicate(compare) !=
+                                llvm_int_ult_predicate)
+                            continue;
+                        LLVMValueRef other = LLVMGetOperand(compare, 0) ==
+                            remaining ? LLVMGetOperand(compare, 1) :
+                                        LLVMGetOperand(compare, 0);
+                        if (!constant_is(other, 9))
+                            continue;
+                        LLVMValueRef branch = LLVMGetNextInstruction(compare);
+                        if (branch && LLVMIsABranchInst(branch) &&
+                            LLVMGetNumSuccessors(branch) == 2 &&
+                            (LLVMGetSuccessor(branch, 0) == progress_block ||
+                             LLVMGetSuccessor(branch, 1) == progress_block))
+                            bound_compare = bound_compare ? nullptr : compare;
+                    }
+                    if (!bound_compare)
+                        continue;
+                    loops.push_back({
+                        function, word, remaining, offset, sentinel_compare,
+                        decrement, increment, bound_compare, progress_call,
+                        progress_load, backedge, bound_parameter,
+                        successor_index});
+                }
+            }
+        }
+    }
+    std::sort(loops.begin(), loops.end(),
+              [](const BoundedKOperationWordScanLoop &left,
+                 const BoundedKOperationWordScanLoop &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  return instruction_ordinal(left.function, left.backedge) <
+                         instruction_ordinal(right.function, right.backedge);
+              });
+    for (size_t index = 1; index < loops.size(); ++index)
+        if (loops[index - 1].function == loops[index].function &&
+            loops[index - 1].backedge == loops[index].backedge)
+            fail("LLVM bounded KOperation word scan identity is ambiguous");
     return loops;
 }
 
@@ -10477,6 +10723,9 @@ guard_arena_offset(context, builder, relation.null_compare,
       discover_constant_countdown_loops(module);
   const std::vector<BoundedByteScanLoop> bounded_byte_scan_loops =
       discover_bounded_byte_scan_loops(module);
+  const std::vector<BoundedKOperationWordScanLoop>
+      bounded_koperation_word_scan_loops =
+          discover_bounded_koperation_word_scan_loops(module);
   inline_nested_constant_countdown_body_calls(
       context, constant_countdown_loops);
   const std::vector<MaskedPointerIndex> masked_pointer_indices =
@@ -11494,6 +11743,85 @@ guard_arena_offset(context, builder, relation.null_compare,
                "\"llvm-loop-carried-ssa-quiescent-exit\"\n"
             << "    }"
             << (index + 1 == quiescent_retry_chunks.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n"
+          << "  \"bounded_koperation_word_scan_loops\": [\n";
+  for (size_t index = 0; index < bounded_koperation_word_scan_loops.size();
+       ++index) {
+    const BoundedKOperationWordScanLoop &relation =
+        bounded_koperation_word_scan_loops[index];
+    const unsigned word = instruction_ordinal(
+        relation.function, relation.word_induction);
+    const unsigned remaining = instruction_ordinal(
+        relation.function, relation.remaining_induction);
+    const unsigned offset = instruction_ordinal(
+        relation.function, relation.offset_induction);
+    const unsigned sentinel = instruction_ordinal(
+        relation.function, relation.sentinel_compare);
+    const unsigned decrement = instruction_ordinal(
+        relation.function, relation.remaining_decrement);
+    const unsigned increment = instruction_ordinal(
+        relation.function, relation.offset_increment);
+    const unsigned bound = instruction_ordinal(
+        relation.function, relation.bound_compare);
+    const unsigned call = instruction_ordinal(
+        relation.function, relation.progress_call);
+    const unsigned load = instruction_ordinal(
+        relation.function, relation.progress_load);
+    const unsigned backedge = instruction_ordinal(
+        relation.function, relation.backedge);
+    const std::string descriptor = generated_koperation_descriptor_identity(
+        LLVMGetCalledValue(relation.progress_call));
+    const std::string identity =
+        "llvm-bounded-koperation-word-scan:" + name(relation.function) +
+        ":boundarg=" + std::to_string(relation.bound_parameter_index) +
+        ":descriptor=" + descriptor + ":" + std::to_string(word) + ":" +
+        std::to_string(remaining) + ":" + std::to_string(offset) + ":" +
+        std::to_string(sentinel) + ":" + std::to_string(decrement) + ":" +
+        std::to_string(increment) + ":" + std::to_string(bound) + ":" +
+        std::to_string(call) + ":" + std::to_string(load) + ":" +
+        std::to_string(backedge);
+    sidecar << "    {\n"
+            << "      \"access_bytes\": 8,\n"
+            << "      \"backedge_instruction_ordinal\": " << backedge
+            << ",\n"
+            << "      \"backedge_successor_index\": "
+            << relation.backedge_successor_index << ",\n"
+            << "      \"bound_compare_instruction_ordinal\": " << bound
+            << ",\n"
+            << "      \"bound_parameter_index\": "
+            << relation.bound_parameter_index << ",\n"
+            << "      \"countdown_decrement\": 8,\n"
+            << "      \"countdown_decrement_instruction_ordinal\": "
+            << decrement << ",\n"
+            << "      \"countdown_phi_instruction_ordinal\": "
+            << remaining << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \"" << escape(name(relation.function))
+            << "\",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"koperation_descriptor_identity\": \""
+            << escape(descriptor) << "\",\n"
+            << "      \"koperation_call_instruction_ordinal\": " << call
+            << ",\n"
+            << "      \"offset_increment\": 8,\n"
+            << "      \"offset_increment_instruction_ordinal\": "
+            << increment << ",\n"
+            << "      \"offset_phi_instruction_ordinal\": " << offset
+            << ",\n"
+            << "      \"progress_load_instruction_ordinal\": " << load
+            << ",\n"
+            << "      \"relation_kind\": "
+               "\"bounded-koperation-word-sentinel-scan\",\n"
+            << "      \"sentinel_compare_instruction_ordinal\": "
+            << sentinel << ",\n"
+            << "      \"sentinel_value\": 0,\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\",\n"
+            << "      \"word_phi_instruction_ordinal\": " << word << "\n"
+            << "    }"
+            << (index + 1 == bounded_koperation_word_scan_loops.size()
+                    ? "\n" : ",\n");
   }
   sidecar << "  ],\n"
           << "  \"bounded_byte_scan_loops\": [\n";

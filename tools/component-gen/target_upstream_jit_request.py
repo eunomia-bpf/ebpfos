@@ -3498,6 +3498,119 @@ def project_bounded_byte_scan_loops(
     return projections
 
 
+def project_bounded_koperation_word_scan_loops(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        body_offsets: Mapping[str, int], relations: Sequence[Mapping[str, Any]],
+        compiler_calls: Sequence[Mapping[str, Any]], sidecar_sha256: str,
+        llvm_sha256: str) -> list[dict[str, Any]]:
+    """Project an LLVM-authenticated, KOperation-backed word scan once."""
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    calls = {record["instruction"]: record for record in compiler_calls}
+    by_owner: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for relation in relations:
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM bounded KOperation word scan component is not unique")
+        by_owner[matches[0]["id"]].append(relation)
+
+    projections = []
+    for owner in owners:
+        owner_relations = sorted(
+            by_owner.get(owner["id"], []),
+            key=lambda value: value["backedge_instruction_ordinal"])
+        if not owner_relations:
+            continue
+        output_start = body_offsets[owner["id"]]
+        base = output_start // 8
+        body = bytes(program[output_start:output_start + owner["bytes"]])
+        candidates = []
+        for initial in range(max(0, len(body) // 8 - 20)):
+            insn = [struct.unpack_from("<BBhi", body, (initial + i) * 8)
+                    for i in range(20)]
+            remaining = insn[1][1] & 15
+            offset = insn[7][1] & 15
+            word = insn[9][1] & 15
+            status = insn[10][1] & 15
+            combined = insn[12][1] & 15
+            constant = insn[13][1] & 15
+            mask = insn[18][1] >> 4
+            call = calls.get(base + initial + 6)
+            if (insn[0] != (BPF_JA, 0, 11, 0) or
+                    insn[1] != (BPF_JLT_IMM, remaining, 28, 9) or
+                    insn[6][0] != BPF_CALL or call is None or
+                    call.get("descriptor_identities") != [
+                        owner_relations[0]["koperation_descriptor_identity"]] or
+                    call.get("provider_kind") != "verified-koperation-leaf" or
+                    call.get("native_fallback") != 0 or
+                    insn[7] != (BPF_ADD64_IMM, offset, 0, 8) or
+                    insn[8] != (BPF_ADD64_IMM, remaining, 0, -8) or
+                    insn[9] != (BPF_LDX_DW, word | BPF_REG_FP << 4, -32, 0) or
+                    insn[10] != (BPF_LDX_W, status | BPF_REG_FP << 4, -24, 0) or
+                    insn[11] != (BPF_JMP32_JEQ, status, 14, 1) or
+                    insn[12] != (BPF_MOV64_REG, combined | word << 4, 0, 0) or
+                    insn[13] != (BPF_LDDW, constant, 0, -16843009) or
+                    insn[14] != (0, 0, 0, -16843010) or
+                    insn[15] != (BPF_ADD64_REG,
+                                 combined | constant << 4, 0, 0) or
+                    insn[16] != (BPF_XOR64_IMM, word, 0, -1) or
+                    insn[17] != (0x5f, word | combined << 4, 0, 0) or
+                    insn[18][0] != 0x5f or (insn[18][1] & 15) != word or
+                    insn[19] != (BPF_JEQ_IMM, word, -19, 0) or
+                    status != combined or
+                    len({remaining, offset, word, status,
+                         constant, mask}) != 6):
+                continue
+            candidates.append(initial)
+        if len(candidates) != len(owner_relations):
+            if candidates:
+                fail("LLVM bounded KOperation word scan BPF mapping is ambiguous")
+            continue
+        for relation, initial in zip(owner_relations, candidates):
+            entry_skip = base + initial
+            backedge = base + initial + 19
+            original_skip = bytes(program[entry_skip * 8:(entry_skip + 1) * 8])
+            original_backedge = bytes(program[backedge * 8:(backedge + 1) * 8])
+            word = struct.unpack_from("<BBhi", original_backedge)[1] & 15
+            projected_skip = struct.pack("<BBhi", BPF_JA, 0, 0, 0)
+            projected_backedge = struct.pack(
+                "<BBhi", BPF_MOV64_REG, word | word << 4, 0, 0)
+            program[entry_skip * 8:(entry_skip + 1) * 8] = projected_skip
+            program[backedge * 8:(backedge + 1) * 8] = projected_backedge
+            projections.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-llvm-bounded-koperation-word-scan-v1",
+                    relation["identity"], owner["id"], sidecar_sha256,
+                    llvm_sha256, original_skip, original_backedge,
+                    projected_skip, projected_backedge),
+                "source_relation_identity": relation["identity"],
+                "source_relation": dict(relation),
+                "source_sidecar_sha256": sidecar_sha256,
+                "resolved_llvm_sha256": llvm_sha256,
+                "component_identity": owner["id"],
+                "entry_skip_instruction": entry_skip,
+                "koperation_call_instruction": base + initial + 6,
+                "backedge_instruction": backedge,
+                "original_entry_skip_bpf_hex": original_skip.hex(),
+                "original_backedge_bpf_hex": original_backedge.hex(),
+                "verifier_projected_entry_skip_bpf_hex":
+                    projected_skip.hex(),
+                "verifier_projected_backedge_bpf_hex":
+                    projected_backedge.hex(),
+                "verifier_projection":
+                    "single-pass-llvm-authenticated-koperation-word-scan",
+                "publication_requires_exact_native_control_flow_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+    return projections
+
+
 def project_pointer_traversal_loops(
         program: bytearray, owners: Sequence[Mapping[str, Any]],
         body_offsets: Mapping[str, int],
@@ -7179,6 +7292,76 @@ def validate_bounded_byte_scan_loops(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+BOUNDED_KOPERATION_WORD_SCAN_REQUIRED = {
+    "access_bytes", "backedge_instruction_ordinal",
+    "backedge_successor_index", "bound_compare_instruction_ordinal",
+    "bound_parameter_index", "countdown_decrement",
+    "countdown_decrement_instruction_ordinal",
+    "countdown_phi_instruction_ordinal", "fail_closed_on_ambiguity",
+    "function", "identity", "koperation_descriptor_identity",
+    "koperation_call_instruction_ordinal", "offset_increment",
+    "offset_increment_instruction_ordinal", "offset_phi_instruction_ordinal",
+    "progress_load_instruction_ordinal", "relation_kind",
+    "sentinel_compare_instruction_ordinal", "sentinel_value", "transform",
+    "word_phi_instruction_ordinal",
+}
+
+
+def validate_bounded_koperation_word_scan_loops(
+        records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or len(records) > 8192 or
+            any(not isinstance(record, dict) or
+                set(record) != BOUNDED_KOPERATION_WORD_SCAN_REQUIRED
+                for record in records)):
+        fail("LLVM bounded KOperation word scan sidecar is incomplete")
+    strings = {"function", "identity", "koperation_descriptor_identity",
+               "relation_kind", "transform"}
+    integers = BOUNDED_KOPERATION_WORD_SCAN_REQUIRED - strings - {
+        "fail_closed_on_ambiguity"}
+    keys = []
+    for record in records:
+        ordinals = tuple(record[field] for field in (
+            "word_phi_instruction_ordinal",
+            "countdown_phi_instruction_ordinal",
+            "offset_phi_instruction_ordinal",
+            "sentinel_compare_instruction_ordinal",
+            "countdown_decrement_instruction_ordinal",
+            "offset_increment_instruction_ordinal",
+            "bound_compare_instruction_ordinal",
+            "koperation_call_instruction_ordinal",
+            "progress_load_instruction_ordinal",
+            "backedge_instruction_ordinal"))
+        expected = (
+            "llvm-bounded-koperation-word-scan:" + record["function"] +
+            f":boundarg={record['bound_parameter_index']}:descriptor=" +
+            record["koperation_descriptor_identity"] + ":" +
+            ":".join(str(value) for value in ordinals))
+        if (any(type(record[field]) is not int for field in integers) or
+                any(not isinstance(record[field], str) or not record[field]
+                    for field in strings) or
+                any(value <= 0 for value in ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                not re.fullmatch(r"sha256:[0-9a-f]{64}",
+                                 record["koperation_descriptor_identity"]) or
+                record["access_bytes"] != 8 or
+                record["countdown_decrement"] != 8 or
+                record["offset_increment"] != 8 or
+                record["sentinel_value"] != 0 or
+                record["backedge_successor_index"] not in {0, 1} or
+                record["relation_kind"] !=
+                "bounded-koperation-word-sentinel-scan" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True or
+                record["identity"] != expected):
+            fail("LLVM bounded KOperation word scan sidecar is not admissible")
+        keys.append((record["function"],
+                     record["backedge_instruction_ordinal"]))
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM bounded KOperation word scan sidecar identity is ambiguous")
+    return records
+
+
 def validate_constant_countdown_loops(
         records: Any) -> list[dict[str, Any]]:
     """Validate source-authenticated finite constant countdown loops."""
@@ -7915,6 +8098,7 @@ def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
     payload.setdefault("bounded_byte_scan_loops", [])
+    payload.setdefault("bounded_koperation_word_scan_loops", [])
     if (set(payload) - {
             "runtime_object_roots", "percpu_pointer_roots",
             "published_object_roots",
@@ -7926,7 +8110,8 @@ def load_pointer_provenance(
             "indirect_call_targets",
             "source_call_closure"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
-            "bounded_byte_scan_loops", "bounded_scalar_address_offsets",
+            "bounded_byte_scan_loops", "bounded_koperation_word_scan_loops",
+            "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
             "exact_aligned_copies", "typed_aggregate_copies",
             "typed_aggregate_call_outputs",
@@ -7972,6 +8157,8 @@ def load_pointer_provenance(
         payload["read_consistency_retry_loops"])
     validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
     validate_bounded_byte_scan_loops(payload["bounded_byte_scan_loops"])
+    validate_bounded_koperation_word_scan_loops(
+        payload["bounded_koperation_word_scan_loops"])
     validate_constant_countdown_loops(payload["constant_countdown_loops"])
     validate_koperation_induction_loops(
         payload["koperation_induction_loops"])
@@ -13024,6 +13211,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             fail("LLVM void return ABI normalization identity differs")
 
     bounded_byte_scan_projections: list[dict[str, Any]] = []
+    bounded_koperation_word_scan_projections: list[dict[str, Any]] = []
 
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
@@ -13356,6 +13544,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             pointer_traversal_projections,
         "verifier_bounded_byte_scan_projections":
             bounded_byte_scan_projections,
+        "verifier_bounded_koperation_word_scan_projections":
+            bounded_koperation_word_scan_projections,
         "verifier_koperation_induction_projections":
             koperation_induction_projections,
         "verifier_constant_countdown_projections":
@@ -13467,6 +13657,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         pointer_provenance["llvm_sha256"])
     metadata["verifier_bounded_byte_scan_projections"] = \
         bounded_byte_scan_projections
+    bounded_koperation_word_scan_projections = \
+        project_bounded_koperation_word_scan_loops(
+            program, final_owners, final_body_offsets,
+            pointer_provenance.get("bounded_koperation_word_scan_loops", []),
+            metadata["compiler_call_relocations"],
+            pointer_provenance["sidecar_sha256"],
+            pointer_provenance["llvm_sha256"])
+    metadata["verifier_bounded_koperation_word_scan_projections"] = \
+        bounded_koperation_word_scan_projections
     return bytes(program), metadata
 
 

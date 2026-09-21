@@ -982,6 +982,75 @@ def validate_bounded_byte_scan_loops(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+BOUNDED_KOPERATION_WORD_SCAN_REQUIRED = {
+    "access_bytes", "backedge_instruction_ordinal",
+    "backedge_successor_index", "bound_compare_instruction_ordinal",
+    "bound_parameter_index", "countdown_decrement",
+    "countdown_decrement_instruction_ordinal",
+    "countdown_phi_instruction_ordinal", "fail_closed_on_ambiguity",
+    "function", "identity", "koperation_descriptor_identity",
+    "koperation_call_instruction_ordinal", "offset_increment",
+    "offset_increment_instruction_ordinal", "offset_phi_instruction_ordinal",
+    "progress_load_instruction_ordinal", "relation_kind",
+    "sentinel_compare_instruction_ordinal", "sentinel_value", "transform",
+    "word_phi_instruction_ordinal",
+}
+
+
+def validate_bounded_koperation_word_scan_loops(
+        records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or len(records) > 8192 or
+            any(not isinstance(record, dict) or
+                set(record) != BOUNDED_KOPERATION_WORD_SCAN_REQUIRED
+                for record in records)):
+        fail("LLVM bounded KOperation word scan sidecar is incomplete")
+    strings = {"function", "identity", "koperation_descriptor_identity",
+               "relation_kind", "transform"}
+    integers = BOUNDED_KOPERATION_WORD_SCAN_REQUIRED - strings - {
+        "fail_closed_on_ambiguity"}
+    keys = []
+    for record in records:
+        ordinals = tuple(record[field] for field in (
+            "word_phi_instruction_ordinal", "countdown_phi_instruction_ordinal",
+            "offset_phi_instruction_ordinal",
+            "sentinel_compare_instruction_ordinal",
+            "countdown_decrement_instruction_ordinal",
+            "offset_increment_instruction_ordinal",
+            "bound_compare_instruction_ordinal",
+            "koperation_call_instruction_ordinal",
+            "progress_load_instruction_ordinal",
+            "backedge_instruction_ordinal"))
+        expected = (
+            "llvm-bounded-koperation-word-scan:" + record["function"] +
+            f":boundarg={record['bound_parameter_index']}:descriptor=" +
+            record["koperation_descriptor_identity"] + ":" +
+            ":".join(str(value) for value in ordinals))
+        if (any(type(record[field]) is not int for field in integers) or
+                any(not isinstance(record[field], str) or not record[field]
+                    for field in strings) or
+                any(value <= 0 for value in ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                not re.fullmatch(r"sha256:[0-9a-f]{64}",
+                                 record["koperation_descriptor_identity"]) or
+                record["access_bytes"] != 8 or
+                record["countdown_decrement"] != 8 or
+                record["offset_increment"] != 8 or
+                record["sentinel_value"] != 0 or
+                record["backedge_successor_index"] not in {0, 1} or
+                record["relation_kind"] !=
+                "bounded-koperation-word-sentinel-scan" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True or
+                record["identity"] != expected):
+            fail("LLVM bounded KOperation word scan sidecar is not admissible")
+        keys.append((record["function"],
+                     record["backedge_instruction_ordinal"]))
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM bounded KOperation word scan sidecar identity is ambiguous")
+    return records
+
+
 def validate_constant_countdown_loops(
         records: Any) -> list[dict[str, Any]]:
     if (not isinstance(records, list) or
@@ -3042,6 +3111,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_payload = json.loads(
                 provenance_sidecar.read_text(encoding="utf-8"))
             provenance_payload.setdefault("bounded_byte_scan_loops", [])
+            provenance_payload.setdefault(
+                "bounded_koperation_word_scan_loops", [])
             records = provenance_payload.get("records")
             call_depth_reductions = provenance_payload.get(
                 "call_depth_reductions")
@@ -3053,6 +3124,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "bounded_scalar_address_offsets")
             bounded_byte_scan_loops = provenance_payload.get(
                 "bounded_byte_scan_loops")
+            bounded_koperation_word_scan_loops = provenance_payload.get(
+                "bounded_koperation_word_scan_loops")
             exact_aligned_copies = provenance_payload.get(
                 "exact_aligned_copies")
             typed_aggregate_copies = provenance_payload.get(
@@ -3104,6 +3177,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 read_consistency_retry_loops)
             validate_quiescent_retry_chunks(quiescent_retry_chunks)
             validate_bounded_byte_scan_loops(bounded_byte_scan_loops)
+            validate_bounded_koperation_word_scan_loops(
+                bounded_koperation_word_scan_loops)
             validate_constant_countdown_loops(constant_countdown_loops)
             validate_koperation_induction_loops(koperation_induction_loops)
             validate_masked_pointer_indices(masked_pointer_indices)
@@ -3238,7 +3313,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "source_call_closure"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
                     "artifact_kind",
-                    "bounded_byte_scan_loops", "bounded_scalar_address_offsets",
+                    "bounded_byte_scan_loops",
+                    "bounded_koperation_word_scan_loops",
+                    "bounded_scalar_address_offsets",
                     "call_depth_reductions", "constant_countdown_loops",
                     "module",
                     "exact_aligned_copies",
