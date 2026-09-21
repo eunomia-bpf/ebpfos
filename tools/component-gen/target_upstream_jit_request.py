@@ -111,6 +111,8 @@ VERIFIER_BOUNDED_SCALAR_CALL_FRAMES = 1
 MAX_COMPONENT_CALL_DEPTH = (UPSTREAM_MAX_CALL_FRAMES - 1 -
                             max(VERIFIER_POINTER_RESULT_CALL_FRAMES,
                                 VERIFIER_BOUNDED_SCALAR_CALL_FRAMES))
+COMPONENT_ENTRYPOINT_CONTRACT_KIND = \
+    "ebpfos-source-authenticated-component-entrypoint-v1"
 
 
 class RequestError(ValueError):
@@ -119,6 +121,248 @@ class RequestError(ValueError):
 
 def fail(message: str) -> None:
     raise RequestError(message)
+
+
+def component_entrypoint_contract_digest(
+        contract: Mapping[str, Any]) -> str:
+    """Digest the authority-bearing part of an entrypoint contract."""
+    unsigned = dict(contract)
+    unsigned.pop("contract_digest", None)
+    return source_component.sha256_bytes(source_component.canonical(unsigned))
+
+
+def component_entrypoint_prototype_digest(
+        abi: Sequence[Mapping[str, Any]], result: Mapping[str, Any]) -> str:
+    return source_component.sha256_bytes(source_component.canonical({
+        "abi": list(abi), "return": dict(result)}))
+
+
+def validate_component_entrypoint_contract(
+        contract: Mapping[str, Any], component_identities: set[str],
+        authenticated_relation_identities: set[str]) \
+        -> dict[str, Any]:
+    """Validate a typed, source-authenticated independent-program boundary.
+
+    The generator deliberately consumes this contract rather than deriving a
+    pointer ABI from opaque LLVM ``ptr`` values.  Pointer-shaped arguments are
+    admitted only as bounded successor-arena offsets or handles whose effects
+    are confined to authenticated KOperation relations.
+    """
+    required = {
+        "abi", "authority_ceiling", "component_identity", "contract_digest",
+        "effect_ceiling", "fail_closed_on_ambiguity", "format",
+        "native_fallback", "prototype_digest", "return", "source_identity",
+    }
+    if not isinstance(contract, Mapping) or set(contract) != required:
+        fail("component entrypoint contract schema changed")
+    component = contract["component_identity"]
+    source_identity = contract["source_identity"]
+    prototype_digest = contract["prototype_digest"]
+    if (component not in component_identities or
+            source_identity != component or
+            not isinstance(prototype_digest, str) or
+            not prototype_digest.startswith("sha256:") or
+            contract["format"] != COMPONENT_ENTRYPOINT_CONTRACT_KIND or
+            contract["fail_closed_on_ambiguity"] is not True or
+            contract["native_fallback"] != 0):
+        fail("component entrypoint identity is not authenticated")
+    for field in ("authority_ceiling", "effect_ceiling"):
+        values = contract[field]
+        if (not isinstance(values, list) or values != sorted(set(values)) or
+                any(not isinstance(value, str) or not value
+                    for value in values)):
+            fail("component entrypoint authority/effect ceiling is malformed")
+    abi = contract["abi"]
+    result = contract["return"]
+    if (not isinstance(abi, list) or len(abi) > 5 or
+            not isinstance(result, Mapping) or
+            set(result) != {"bits", "kind"} or
+            result["kind"] not in {"integer", "void"} or
+            (result["kind"] == "void") != (result["bits"] == 0) or
+            result["kind"] == "integer" and
+            (type(result["bits"]) is not int or
+             not 1 <= result["bits"] <= 64)):
+        fail("component entrypoint return ABI is unsafe")
+    relation_ids = set()
+    for index, argument in enumerate(abi):
+        if not isinstance(argument, Mapping) or argument.get("index") != index:
+            fail("component entrypoint argument ABI is malformed")
+        kind = argument.get("kind")
+        if kind == "integer":
+            if (set(argument) != {"bits", "index", "kind"} or
+                    type(argument.get("bits")) is not int or
+                    not 1 <= argument["bits"] <= 64):
+                fail("component entrypoint scalar ABI is malformed")
+        elif kind == "arena-offset":
+            if (set(argument) != {"arena", "extent", "index", "kind",
+                                  "relation_identity", "writable"} or
+                    argument["arena"] != "successor-runtime-layout" or
+                    type(argument["extent"]) is not int or
+                    not 1 <= argument["extent"] <= 0x7fffffff or
+                    not isinstance(argument["writable"], bool) or
+                    not isinstance(argument["relation_identity"], str) or
+                    not argument["relation_identity"]):
+                fail("component entrypoint arena ABI is malformed")
+            relation_ids.add(argument["relation_identity"])
+        elif kind == "koperation-handle":
+            if (set(argument) != {"bits", "index", "kind",
+                                  "relation_identity"} or
+                    argument["bits"] != 64 or
+                    not isinstance(argument["relation_identity"], str) or
+                    not argument["relation_identity"]):
+                fail("component entrypoint handle ABI is malformed")
+            relation_ids.add(argument["relation_identity"])
+        else:
+            fail("component entrypoint pointer ABI lacks source authority")
+    if len(relation_ids) != sum(
+            argument["kind"] != "integer" for argument in abi):
+        fail("component entrypoint pointer relation is ambiguous")
+    if not relation_ids <= authenticated_relation_identities:
+        fail("component entrypoint pointer relation is not authenticated")
+    if prototype_digest != component_entrypoint_prototype_digest(abi, result):
+        fail("component entrypoint prototype digest differs")
+    if contract["contract_digest"] != \
+            component_entrypoint_contract_digest(contract):
+        fail("component entrypoint contract digest differs")
+    return dict(contract)
+
+
+def component_verifier_unit(
+        program: bytes, metadata: Mapping[str, Any],
+        contract: Mapping[str, Any]) -> tuple[bytes, dict[str, Any]]:
+    """Extract one entrypoint and its exact reachable component closure.
+
+    Components remain byte-for-byte intact except for relative pseudo-call
+    displacements, which are rebased after deterministic closure packing.  A
+    call that does not land on an authenticated component entry is rejected.
+    The returned restoration map binds every emitted instruction to its exact
+    instruction in the already authenticated aggregate program.
+    """
+    if len(program) % 8:
+        fail("component verifier unit program is not instruction aligned")
+    layout = metadata.get("component_layout")
+    if not isinstance(layout, list) or not layout:
+        fail("component verifier unit lacks authenticated layout")
+    by_identity = {}
+    by_entry = {}
+    intervals = []
+    for record in layout:
+        if (not isinstance(record, Mapping) or
+                set(record) != {"body_instruction", "canonical_instructions",
+                                "component_identity", "entry_instruction",
+                                "packed_instructions"}):
+            fail("component verifier unit layout is malformed")
+        identity = record["component_identity"]
+        start = record["entry_instruction"]
+        count = record["packed_instructions"]
+        body = record["body_instruction"]
+        if (not isinstance(identity, str) or identity in by_identity or
+                type(start) is not int or type(count) is not int or
+                type(body) is not int or count <= 0 or
+                not start <= body < start + count or
+                start < 0 or start + count > len(program) // 8 or
+                start in by_entry or body in by_entry):
+            fail("component verifier unit layout is ambiguous")
+        item = dict(record)
+        by_identity[identity] = item
+        by_entry[start] = identity
+        by_entry[body] = identity
+        intervals.append((start, start + count))
+    intervals.sort()
+    if any(left[1] > right[0] for left, right in zip(intervals, intervals[1:])):
+        fail("component verifier unit layout overlaps")
+    relation_identities = set()
+    pending_values = [metadata]
+    while pending_values:
+        value = pending_values.pop()
+        if isinstance(value, Mapping):
+            for key, child in value.items():
+                if (key in {"identity", "relation_identity",
+                            "source_relation_identity"} and
+                        isinstance(child, str)):
+                    relation_identities.add(child)
+                else:
+                    pending_values.append(child)
+        elif isinstance(value, (list, tuple)):
+            pending_values.extend(value)
+    validated = validate_component_entrypoint_contract(
+        contract, set(by_identity), relation_identities)
+    kfuncs = {value.get("instruction") for value in
+              metadata.get("upstream_kfunc_relocations", [])
+              if isinstance(value, Mapping)}
+    edges: dict[str, set[str]] = collections.defaultdict(set)
+    for identity, record in by_identity.items():
+        start = record["entry_instruction"]
+        end = start + record["packed_instructions"]
+        for instruction in range(start, end):
+            opcode, registers, _, immediate = struct.unpack_from(
+                "<BBhi", program, instruction * 8)
+            if (opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or
+                    instruction in kfuncs):
+                continue
+            target = instruction + 1 + immediate
+            callee = by_entry.get(target)
+            if callee is None:
+                fail("component verifier unit call target is not an entry")
+            edges[identity].add(callee)
+    root = validated["component_identity"]
+    reached = set()
+    pending = [root]
+    while pending:
+        identity = pending.pop()
+        if identity in reached:
+            continue
+        reached.add(identity)
+        pending.extend(sorted(edges[identity] - reached, reverse=True))
+    ordered = [root] + sorted(reached - {root},
+                              key=lambda value: by_identity[value][
+                                  "entry_instruction"])
+    old_to_new = {}
+    output = bytearray()
+    unit_layout = []
+    for identity in ordered:
+        record = by_identity[identity]
+        old_start = record["entry_instruction"]
+        count = record["packed_instructions"]
+        new_start = len(output) // 8
+        output.extend(program[old_start * 8:(old_start + count) * 8])
+        for offset in range(count):
+            old_to_new[old_start + offset] = new_start + offset
+        unit_layout.append({
+            "component_identity": identity,
+            "source_entry_instruction": old_start,
+            "unit_entry_instruction": new_start,
+            "packed_instructions": count,
+        })
+    for old_instruction, new_instruction in old_to_new.items():
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", program, old_instruction * 8)
+        if (opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or
+                old_instruction in kfuncs):
+            continue
+        old_target = old_instruction + 1 + immediate
+        if old_target not in old_to_new:
+            fail("component verifier unit closure is incomplete")
+        displacement = old_to_new[old_target] - new_instruction - 1
+        if not -0x80000000 <= displacement <= 0x7fffffff:
+            fail("component verifier unit call displacement overflows")
+        struct.pack_into("<i", output, new_instruction * 8 + 4, displacement)
+    restoration = [old for old, _ in sorted(
+        old_to_new.items(), key=lambda value: value[1])]
+    unit_metadata = {
+        "artifact_kind": "ebpfos-independent-component-verifier-unit-v1",
+        "component_entrypoint_contract": validated,
+        "component_identities": ordered,
+        "component_layout": unit_layout,
+        "instructions": len(output) // 8,
+        "source_program_sha256": source_component.sha256_bytes(program),
+        "unit_program_sha256": source_component.sha256_bytes(bytes(output)),
+        "restoration_instruction_map": restoration,
+        "publication_requires_exact_native_restoration": True,
+        "publication_requires_typed_dispatch": True,
+        "native_fallback": 0,
+    }
+    return bytes(output), unit_metadata
 
 
 def llvm_function_abi_profiles(
@@ -14314,6 +14558,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         runtime_constant_relations=llvm_runtime_constant_relations(llvm_paths),
         bounded_memset_kfunc_btf_id=args.bounded_memset_kfunc_btf_id,
         llvm_abi_profiles=llvm_abi_profiles)
+    entrypoint_contract_path = getattr(
+        args, "component_entrypoint_contract", None)
+    entrypoint_unit = None
+    entrypoint_unit_metadata = None
+    if entrypoint_contract_path is not None:
+        contract_path = pathlib.Path(entrypoint_contract_path).resolve()
+        contract_bytes = contract_path.read_bytes()
+        contract = json.loads(contract_bytes)
+        if source_component.canonical(contract) != contract_bytes:
+            fail("component entrypoint contract is not canonical")
+        entrypoint_unit, entrypoint_unit_metadata = component_verifier_unit(
+            bytes(program), metadata, contract)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
@@ -14407,6 +14663,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     try:
         (stage / "upstream-jit-request.bin").write_bytes(request)
         (stage / "program.bpf.bin").write_bytes(program)
+        if entrypoint_unit is not None:
+            (stage / "component-verifier-unit.bpf.bin").write_bytes(
+                entrypoint_unit)
+            (stage / "component-verifier-unit.manifest.json").write_bytes(
+                source_component.canonical(entrypoint_unit_metadata))
         if emit_btf:
             (stage / "program.btf.bin").write_bytes(btf)
             (stage / "program.func-info.bin").write_bytes(func_info)
@@ -14514,8 +14775,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     source_component.sha256_file(adapter_llvm_path),
                 "generator_sha256": source_component.sha256_file(
                     pathlib.Path(__file__).resolve()),
+                **({"component_entrypoint_contract_sha256":
+                    source_component.sha256_file(
+                        pathlib.Path(entrypoint_contract_path).resolve())}
+                   if entrypoint_contract_path is not None else {}),
             },
             "root": metadata,
+            **({"component_verifier_unit": entrypoint_unit_metadata}
+               if entrypoint_unit_metadata is not None else {}),
             "runtime_state_migration": {
                 "generated_scheduler_relocations": generated_scheduler_relocations,
                 "generated_function_relocations": generated_function_relocations,
@@ -14560,6 +14827,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "unknown": 0, "native_fallback": 0,
         }
         names = ["upstream-jit-request.bin", "program.bpf.bin"]
+        if entrypoint_unit is not None:
+            names.extend(["component-verifier-unit.bpf.bin",
+                          "component-verifier-unit.manifest.json"])
         if emit_btf:
             names.extend(["program.btf.bin", "program.func-info.bin"])
         for name in names:
@@ -14590,6 +14860,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
                         type=int)
     parser.add_argument("--btf-global-functions", action="store_true",
                         help="experimentally attach scalar global FUNC BTF")
+    parser.add_argument(
+        "--component-entrypoint-contract",
+        help="canonical source-authenticated typed independent-unit contract")
     parser.add_argument("--output", required=True)
     return parser.parse_args(argv)
 
