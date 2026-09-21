@@ -121,6 +121,68 @@ def parse_all_registers(text: str) -> list[dict[str, int]]:
     return registers
 
 
+def successor_virtual_to_physical(entries: dict, address: int) -> int:
+    if address < entries["virtual_base"]:
+        fail(f"successor virtual address is below the runtime base: {address:#x}")
+    return entries["physical_load_base"] + address - entries["virtual_base"]
+
+
+def workload_stall_lanes(monitor, entries: dict, cpu: int,
+                         context_words: int) -> dict:
+    executor_virtual = entries["executor_contexts"][cpu]
+    lanes = {
+        "executor_contexts": {
+            "cpu": cpu,
+            "virtual_address": executor_virtual,
+            "physical_address": successor_virtual_to_physical(
+                entries, executor_virtual),
+        },
+        "portal_contexts_physical": {
+            "cpu": cpu,
+            "physical_address": entries["portal_contexts_physical"][cpu],
+        },
+        "transaction_contexts_physical": {
+            "cpu": cpu,
+            "physical_address": entries["transaction_contexts_physical"][cpu],
+        },
+    }
+    for name, lane in lanes.items():
+        words = parse_memory_qwords(monitor.hmp(
+            f"xp /{context_words}gx {lane['physical_address']:#x}"))
+        if len(words) != context_words:
+            fail(f"successor BusyBox {name} is incomplete")
+        lane["words"] = words
+    flags_physical = entries["publication_cpu_flags_physical"]
+    flags = parse_flags(monitor.hmp(f"xp /4gx {flags_physical:#x}"))
+    if len(flags) != 4:
+        fail("successor BusyBox publication_cpu_flags are incomplete")
+    lanes["publication_cpu_flags"] = {
+        "physical_address": flags_physical,
+        "values": flags,
+    }
+    return lanes
+
+
+def format_workload_stall_lanes(lanes: dict) -> str:
+    executor = lanes["executor_contexts"]
+    portal = lanes["portal_contexts_physical"]
+    transaction = lanes["transaction_contexts_physical"]
+    flags = lanes["publication_cpu_flags"]
+    return (
+        "executor_contexts:cpu:{cpu},virtual:{virtual:#x},physical:{physical:#x};"
+        "portal_contexts_physical:cpu:{portal_cpu},physical:{portal_physical:#x};"
+        "transaction_contexts_physical:cpu:{transaction_cpu},physical:{transaction_physical:#x};"
+        "publication_cpu_flags:physical:{flags_physical:#x},values:{flag_values}"
+    ).format(
+        cpu=executor["cpu"], virtual=executor["virtual_address"],
+        physical=executor["physical_address"], portal_cpu=portal["cpu"],
+        portal_physical=portal["physical_address"],
+        transaction_cpu=transaction["cpu"],
+        transaction_physical=transaction["physical_address"],
+        flags_physical=flags["physical_address"],
+        flag_values=[f"{value:#x}" for value in flags["values"]])
+
+
 def workload_oracle(entries: dict) -> tuple[dict, dict]:
     workload = entries.get("successor_workload")
     if (not isinstance(workload, dict) or
@@ -608,15 +670,11 @@ def main() -> int:
                     monitor.hmp("info registers -a"))
                 cpu = 0
                 current = registers[cpu]
-                portal_words = parse_memory_qwords(monitor.hmp(
-                    f"xp /{context_words}gx " +
-                    f"{entries['portal_contexts_physical'][cpu]:#x}"))
-                persistent_physical = entries["transaction_contexts_physical"][cpu]
-                persistent_words = parse_memory_qwords(monitor.hmp(
-                    f"xp /{context_words}gx {persistent_physical:#x}"))
-                if (len(portal_words) != context_words or
-                        len(persistent_words) != context_words):
-                    fail("successor BusyBox launch context is incomplete")
+                lanes = workload_stall_lanes(
+                    monitor, entries, cpu, context_words)
+                portal_words = lanes["portal_contexts_physical"]["words"]
+                persistent_words = lanes[
+                    "transaction_contexts_physical"]["words"]
                 bpf_pc = persistent_words[32] or portal_words[32]
                 virtual = (persistent_words[33] or portal_words[33] or
                            bpf_pc or current["rip"])
@@ -726,6 +784,13 @@ def main() -> int:
                     "native_stack_words": native_stack_words,
                     "task_mm_words": stall_task_mm,
                     "fault_page_walk": stall_page_walk,
+                    "executor_contexts": lanes["executor_contexts"],
+                    "portal_contexts_physical": lanes[
+                        "portal_contexts_physical"],
+                    "transaction_contexts_physical": lanes[
+                        "transaction_contexts_physical"],
+                    "publication_cpu_flags": lanes[
+                        "publication_cpu_flags"],
                     "launch_return_pcs": [
                         persistent_words[context_header_words + index * 6]
                         for index in range(persistent_words[9] & 0xffffffff)],
@@ -742,7 +807,8 @@ def main() -> int:
                      f"root:busybox-canonical-exec,portal:{portal:#x}," +
                      f"object_kind:{object_kind}; " +
                      f"launch_state:{diagnostic['launch_state']}," +
-                     f"launch_result:{diagnostic['launch_result']:#x}")
+                     f"launch_result:{diagnostic['launch_result']:#x}; " +
+                     format_workload_stall_lanes(lanes))
             if launch_words[1]:
                 registers = parse_all_registers(
                     monitor.hmp("info registers -a"))
