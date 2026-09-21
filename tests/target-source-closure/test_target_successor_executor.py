@@ -281,7 +281,8 @@ int main(void)
     __ebpfos_successor_publication_cpu_flags[2] = 2;
     if (__ebpfos_successor_record_native_portal_failure(
             &frame, BAD_MEMORY, &ctx) != BAD_MEMORY ||
-        (s64)__ebpfos_successor_publication_cpu_flags[2] != BAD_MEMORY)
+        __ebpfos_successor_publication_cpu_flags[2] != 2 ||
+        __ebpfos_successor_publication_cpu_failures[2] != BAD_MEMORY)
         return 34;
     __ebpfos_successor_publication_cpu_flags[2] = 2;
     if (__ebpfos_successor_record_native_portal_failure(
@@ -381,7 +382,8 @@ def main() -> int:
     assert "INTERRUPT_ENABLE_PORTAL = 175" in source
     assert "portal->descriptor_identity_low != " \
            "INTERRUPT_ENABLE_IDENTITY_LOW" in source
-    assert "successor_enable_interrupts(executor_ctx)" in source
+    assert "successor_quiesce_inherited_lapic_timer" in source
+    assert "successor_enable_interrupts(ctx)" in source
     assert "__ebpfos_successor_cpu_transaction_contexts[cpu]" in source
     assert "successor_launch_if_ready(u64 cpu)" in source
     assert "ctx = (struct ebpfos_successor_context *)(unsigned long)\n        __ebpfos_successor_cpu_transaction_contexts[cpu];" in source
@@ -390,13 +392,21 @@ def main() -> int:
     assert "__ebpfos_successor_application_resume(application);" in source
     cpu_executor = source[source.index(
         "int __ebpfos_successor_cpu_component_executor(u64 cpu)"):]
+    quiesce = cpu_executor.index(
+        "status = successor_quiesce_inherited_lapic_timer(ctx);")
+    published = cpu_executor.index(
+        "__ebpfos_successor_publication_cpu_flags[cpu] = 2;", quiesce)
+    enable = cpu_executor.index("status = successor_enable_interrupts(ctx);")
     first_launch = cpu_executor.index("status = successor_launch_if_ready(cpu);")
-    assert "successor_enable_interrupts(ctx)" not in cpu_executor[:first_launch]
+    assert quiesce < published < enable < first_launch
     launch = source[source.index("static int successor_launch_if_ready(u64 cpu)"):]
     run_launch = launch.index("status = run(ctx, __ebpfos_successor_launch_entry")
-    enable = launch.index("status = successor_enable_interrupts(executor_ctx);")
     resume = launch.index("__ebpfos_successor_application_resume(application);")
-    assert run_launch < enable < resume
+    assert "successor_enable_interrupts(" not in launch[:resume]
+    assert run_launch < resume
+    assert "volatile s64 __ebpfos_successor_publication_cpu_failures[4];" in source
+    assert ("__ebpfos_successor_publication_cpu_failures[cpu] = status;" in
+            source)
     assert "return -40;" not in source
     assert "nested = ctx->active != 0;" in source
     assert "volatile u32 depth;" in source
@@ -427,7 +437,8 @@ def main() -> int:
            source[loop_start:loop_end]
     assert "ctx->fault_address = address;" in source
     assert "ctx->native_entry_portal = index;" in source
-    assert "__ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status" in source
+    assert "__ebpfos_successor_publication_cpu_failures[cpu] = status" in source
+    assert "__ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status" not in source
     assert '"cmpl $-9, %eax\\n"' in source
     assert '"cmpl $-8, %eax\\n"' in source
     assert "__ebpfos_successor_record_native_portal_failure" in source

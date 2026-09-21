@@ -600,7 +600,9 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
                            tuple[int, int] | None] | None = None,
                        stack_extent_max_probe: int = 0,
                        portal_trampoline_runtime_offset: int = 0,
-                       portal_trampoline_indices: Sequence[int] = ()) -> str:
+                       portal_trampoline_indices: Sequence[int] = (),
+                       lapic_events_template_address: int = 0,
+                       lapic_timer_shutdown_entry: int = 0) -> str:
     if stack_bytes < 512 or stack_bytes & 7:
         fail("successor executor stack frame size is invalid")
     if not 1 <= max_call_depth <= 64 or max_steps < 1:
@@ -619,6 +621,8 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
             any(not isinstance(value, int) or value < 0 or value >= 1 << 31
                 for value in trampoline_indices)):
         fail("successor portal trampoline profile is invalid")
+    if lapic_events_template_address < 0 or lapic_timer_shutdown_entry < 0:
+        fail("successor LAPIC timer quiesce profile is invalid")
     extent_entries = sum(value is not None for value in slots)
     extent_initializers = "\n".join(
         f"    [{index}] = {{ {value[0]}U, {value[1]}U, 0 }},"
@@ -797,6 +801,8 @@ enum {{ STACK_FRAME_BYTES = {stack_bytes}, MAX_CALL_DEPTH = {max_call_depth},
         BPF_PORTAL_TRAMPOLINE_RUNTIME_OFFSET =
             {portal_trampoline_runtime_offset},
         BPF_PORTAL_TRAMPOLINE_COUNT = {len(trampoline_indices)},
+        LAPIC_EVENTS_TEMPLATE_ADDRESS = {lapic_events_template_address}ULL,
+        LAPIC_TIMER_SHUTDOWN_ENTRY = {lapic_timer_shutdown_entry}ULL,
         PERCPU_LDDW_SRC = {target_successor_verifier.PERCPU_LDDW_SRC_REG},
         INTERRUPT_ENABLE_PORTAL = {interrupt_enable_portal} }};
 #define INTERRUPT_ENABLE_IDENTITY_LOW {interrupt_enable_identity_low}ULL
@@ -1421,6 +1427,36 @@ static int bpf_executable(struct ebpfos_successor_context *ctx, u64 target)
 {{ return resolve_cached(ctx, target, 8, RIGHT_R | RIGHT_X,
                          RESOURCE_BPF_CODE,
                          &ctx->fetch_resource_index) ? OK : BAD_EXEC; }}
+
+static int successor_quiesce_inherited_lapic_timer(
+        struct ebpfos_successor_context *ctx)
+{{
+    struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
+    u64 event, handler, shutdown;
+    int status;
+    if (!ctx || !__ebpfos_successor_runtime_virtual_base ||
+        !LAPIC_EVENTS_TEMPLATE_ADDRESS || !LAPIC_TIMER_SHUTDOWN_ENTRY ||
+        LAPIC_EVENTS_TEMPLATE_ADDRESS >
+            (u64)-1 - __ebpfos_successor_runtime_virtual_base ||
+        LAPIC_TIMER_SHUTDOWN_ENTRY >
+            (u64)-1 - __ebpfos_successor_runtime_virtual_base)
+        return BAD_ARGUMENT;
+    event = __ebpfos_successor_runtime_virtual_base +
+        LAPIC_EVENTS_TEMPLATE_ADDRESS;
+    if (ctx->percpu_delta > (u64)-1 - event) return BAD_ARGUMENT;
+    event += ctx->percpu_delta;
+    status = load(ctx, event, 0, &handler, 8);
+    if (status || handler) return status;
+    shutdown = __ebpfos_successor_runtime_virtual_base +
+        LAPIC_TIMER_SHUTDOWN_ENTRY;
+    if (bpf_executable(ctx, shutdown)) return BAD_EXEC;
+    ctx->fuel = MAX_EXECUTOR_STEPS;
+    invocation.arguments[0] = event;
+    status = run(ctx, shutdown, &invocation, 0,
+                 (struct ebpfos_successor_machine *)0);
+    if (status) return status;
+    return (s64)invocation.value ? (int)(s64)invocation.value : OK;
+}}
 
 static int native_executable(struct ebpfos_successor_context *ctx, u64 target)
 {{ return resolve(ctx, target, 1, RIGHT_R | RIGHT_X,
@@ -2242,6 +2278,8 @@ __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_cpu_cr4_shadow_addresses[4];
 __attribute__((section(".data.successor.executor"), used))
 volatile u64 __ebpfos_successor_publication_cpu_flags[4];
+__attribute__((section(".data.successor.executor"), used))
+volatile s64 __ebpfos_successor_publication_cpu_failures[4];
 
 __asm__(
 ".pushsection .text.successor.root,\\042ax\\042,@progbits\\n"
@@ -2347,7 +2385,7 @@ __asm__(
 "call __ebpfos_successor_cpu_component_executor\\n"
 "movslq %eax, %rax\\n"
 "movq 16(%rsp), %rdi\\n"
-"leaq __ebpfos_successor_publication_cpu_flags(%rip), %rdx\\n"
+"leaq __ebpfos_successor_publication_cpu_failures(%rip), %rdx\\n"
 "movq %rax, (%rdx,%rdi,8)\\n"
 "addq $64, %rsp\\n"
 "9: hlt\\n"
@@ -2735,7 +2773,6 @@ static int successor_launch_if_ready(u64 cpu)
 {{
     struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
     struct ebpfos_successor_context *ctx;
-    struct ebpfos_successor_context *executor_ctx;
     int status;
     if (cpu || !__ebpfos_successor_launch_entry) return OK;
     if (!successor_all_cpus_published()) return OK;
@@ -2800,16 +2837,6 @@ static int successor_launch_if_ready(u64 cpu)
         application->user_ss = regs->ss;
         application->user_fs_base = 0;
         application->user_gs_base = 0;
-        /* Keep asynchronous native portals masked until the independent
-         * launch transaction has established the successor lifecycle state.
-         * An interrupt may otherwise enter a canonical component before that
-         * transaction has published its required dynamic state. */
-        executor_ctx = (struct ebpfos_successor_context *)(unsigned long)
-            __ebpfos_successor_cpu_contexts[cpu];
-        if (!executor_ctx || executor_ctx->active || executor_ctx->depth)
-            return BAD_ARGUMENT;
-        status = successor_enable_interrupts(executor_ctx);
-        if (status) return status;
         __asm__ volatile("" : : : "memory");
         __ebpfos_successor_application_resume(application);
     }}
@@ -2914,10 +2941,17 @@ int __ebpfos_successor_cpu_component_executor(u64 cpu)
         return BAD_ARGUMENT;
     status = successor_reverify(ctx);
     if (status) return status;
+    /* Linux handles a pending inherited local APIC timer before its clock
+     * event handler exists by shutting it down.  Do that on every CPU before
+     * CPU0 makes the successor interruptible. */
+    status = successor_quiesce_inherited_lapic_timer(ctx);
+    if (status) return status;
     __ebpfos_successor_publication_cpu_flags[cpu] = 2;
     if (!cpu) {{
         while (!successor_all_cpus_published())
             __asm__ volatile("pause" : : : "memory");
+        status = successor_enable_interrupts(ctx);
+        if (status) return status;
         status = successor_launch_if_ready(cpu);
         if (status) return status;
         status = successor_application_resume_if_ready(cpu);
@@ -3032,7 +3066,7 @@ int __ebpfos_successor_record_native_portal_failure(
     cpu = frame ? cpu_for_stack((u64)(unsigned long)frame) : 4;
 record:
     if (cpu < 4)
-        __ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status;
+        __ebpfos_successor_publication_cpu_failures[cpu] = status;
     return status;
 }}
 
@@ -3143,6 +3177,25 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("executor runtime-layout identity differs")
     runtime_layout = target_component_graph.load_records(
         layout_path, layout_artifact["records"])
+
+    def runtime_symbol_offset(name: str, symbol_type: int) -> int:
+        matches = [value for value in image_symbols
+                   if value.get("name") == name and
+                   value.get("symbol_type") == symbol_type and
+                   value.get("donor_resource") is False]
+        if len(matches) != 1:
+            fail(f"canonical runtime symbol is not unique: {name}")
+        symbol = matches[0]
+        sections = [value for value in runtime_layout
+                    if value.get("load_section_id") == symbol.get("section_id")]
+        if len(sections) != 1 or not isinstance(symbol.get("section_offset"), int):
+            fail(f"canonical runtime symbol layout is absent: {name}")
+        section = sections[0]
+        offset = section["virtual_offset"] + symbol["section_offset"]
+        if (symbol["section_offset"] < 0 or
+                symbol["bytes"] > section["bytes"] - symbol["section_offset"]):
+            fail(f"canonical runtime symbol escapes its section: {name}")
+        return offset
     code_path = image_dir / "successor-code.bin"
     code_artifact = image.get("artifacts", {}).get(code_path.name)
     if (not isinstance(code_artifact, Mapping) or
@@ -3183,6 +3236,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         memcpy_symbol["bytes"])
     memcpy_accelerator_identity_low = int(
         memcpy_accelerator_identity.removeprefix("sha256:")[:16], 16)
+    lapic_events_template_offset = runtime_symbol_offset(
+        "lapic_events", whole_image.STT_OBJECT)
+    lapic_timer_shutdown_offset = runtime_symbol_offset(
+        "lapic_timer_shutdown", whole_image.STT_FUNC)
     portals, portal_sha = authenticated_input(
         portal_dir, "portal-closure.manifest.json",
         "ebpfos-target-successor-portal-closure")
@@ -3260,7 +3317,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         interrupt_enable_identity_low, memset_accelerator_identity_low,
         memcpy_accelerator_identity_low, opcode_counts,
         stack_extent_slots, stack_extent_max_probe,
-        portal_trampoline_runtime_offset, portal_trampoline_indices)
+        portal_trampoline_runtime_offset, portal_trampoline_indices,
+        lapic_events_template_offset, lapic_timer_shutdown_offset)
     families, target_ids = semantic_families(semantics_path, extension_paths)
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-successor-executor-", dir=output.parent))
