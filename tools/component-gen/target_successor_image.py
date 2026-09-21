@@ -2010,6 +2010,100 @@ def load_symbols(parsed: Mapping[str, Any],
     return records, by_index
 
 
+def static_call_bindings(parsed: Mapping[str, Any]) \
+        -> list[dict[str, Any]]:
+    """Extract authenticated static-call updates from x86 relocation metadata.
+
+    The upstream static-call update sequence carries the configured target,
+    key and trampoline as three independent relocations.  Keep that
+    relationship intact instead of copying the donor-patched trampoline.
+    """
+    sections = {section["index"]: section for section in parsed["sections"]}
+    relocation_at = {}
+    for relocation in parsed["relocations"]:
+        key = (relocation["target_index"], relocation["offset"])
+        if key in relocation_at:
+            fail("static-call relocation site is ambiguous")
+        relocation_at[key] = relocation
+    records = []
+    for update in parsed["relocations"]:
+        if update.get("symbol") != "__static_call_update":
+            continue
+        section = sections.get(update["target_index"])
+        if section is None or update["type"] != 4:
+            fail("static-call update relocation is malformed")
+        call_offset = update["offset"]
+        if call_offset < 23 or call_offset > section["size"] - 4:
+            fail("static-call update sequence escapes its section")
+        start = section["offset"]
+        data = parsed["data"][start:start + section["size"]]
+        if data[call_offset - 1] not in {0xe8, 0xe9}:
+            fail("static-call update is not an x86 call or tail jump")
+        key = relocation_at.get((update["target_index"], call_offset - 12))
+        trampoline = relocation_at.get((update["target_index"],
+                                        call_offset - 5))
+        bases = [relocation_at[(update["target_index"], offset)]
+                 for offset in range(call_offset - 26, call_offset - 21)
+                 if (update["target_index"], offset) in relocation_at]
+        if len(bases) != 1 or key is None or trampoline is None:
+            fail("static-call update lacks authenticated metadata")
+        base = bases[0]
+        if (base["type"] != 2 or key["type"] != 11 or
+                trampoline["type"] != 11):
+            fail("static-call update metadata relocation type differs")
+        if (data[base["offset"] - 3:base["offset"]] != b"\x48\x8b\x05" or
+                data[call_offset - 15:call_offset - 12] != b"\x48\xc7\xc7" or
+                data[call_offset - 8:call_offset - 5] != b"\x48\xc7\xc6"):
+            fail("static-call update metadata instruction differs")
+        field_start = base["offset"] + 4
+        field_end = call_offset - 15
+        if data[field_start:field_end] == b"\x48\x8b\x10":
+            field_offset = 0
+        elif data[field_start:field_start + 3] == b"\x48\x8b\x50":
+            field_offset = data[field_start + 3]
+            field_end = field_start + 4
+        elif data[field_start:field_start + 3] == b"\x48\x8b\x90":
+            field_offset = int.from_bytes(
+                data[field_start + 3:field_start + 7], "little")
+            field_end = field_start + 7
+        else:
+            fail("static-call update does not load a configured target")
+        if field_end != call_offset - 15:
+            fail("static-call update target load is not adjacent")
+        if not all(value.get("symbol") for value in (base, key, trampoline)):
+            fail("static-call update metadata symbol is absent")
+        identity = (
+            base["symbol_table_index"], base["symbol_index"], field_offset,
+            key["symbol_table_index"], key["symbol_index"],
+            trampoline["symbol_table_index"], trampoline["symbol_index"])
+        records.append({
+            "id": source_component.stable_id(
+                "tinyconfig-successor-static-call-binding-v1", *identity),
+            "configuration_symbol": base["symbol"],
+            "configuration_symbol_table_index": base["symbol_table_index"],
+            "configuration_symbol_index": base["symbol_index"],
+            "configuration_offset": field_offset,
+            "key_symbol": key["symbol"],
+            "key_symbol_table_index": key["symbol_table_index"],
+            "key_symbol_index": key["symbol_index"],
+            "trampoline_symbol": trampoline["symbol"],
+            "trampoline_symbol_table_index": trampoline["symbol_table_index"],
+            "trampoline_symbol_index": trampoline["symbol_index"],
+            "owner": "successor-static-call-metadata",
+            "donor_resource": False,
+            "native_fallback": 0,
+        })
+    seen = set()
+    for record in records:
+        pair = (record["key_symbol_table_index"], record["key_symbol_index"],
+                record["trampoline_symbol_table_index"],
+                record["trampoline_symbol_index"])
+        if pair in seen:
+            fail("static-call key/trampoline metadata is duplicated")
+        seen.add(pair)
+    return sorted(records, key=lambda value: value["id"])
+
+
 def validate_relocation_site(parsed: Mapping[str, Any],
                              relocation: Mapping[str, Any]) -> None:
     section = parsed["sections"][relocation["target_index"]]
@@ -4283,6 +4377,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             assembly_parsed, assembly_load_by_index, assembly_symbols_by_index,
             symbol_name_index(symbols), graph_provider_by_symbol,
             closure_providers)
+        static_bindings = static_call_bindings(assembly_parsed)
         runtime_layout, runtime_layout_summary = runtime_section_layout(
             (("canonical-bpf", load_records),
              ("verified-koperation", koperation_load_records),
@@ -4321,6 +4416,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (stage / "assembly-load-relocations.ndjson").write_bytes(
             b"".join(source_component.canonical(value)
                      for value in assembly_relocations))
+        (stage / "static-call-bindings.ndjson").write_bytes(
+            b"".join(source_component.canonical(value)
+                     for value in static_bindings))
         (stage / "assembly-object-inputs.ndjson").write_bytes(
             b"".join(source_component.canonical(value)
                      for value, _ in assembly_inputs))
@@ -4355,7 +4453,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "koperation-load-relocations.ndjson",
             *(name + ".bin" for name in KOPERATION_ARENAS),
             "assembly-load-sections.ndjson", "assembly-load-symbols.ndjson",
-            "assembly-load-relocations.ndjson", "assembly-object-inputs.ndjson",
+            "assembly-load-relocations.ndjson", "static-call-bindings.ndjson",
+            "assembly-object-inputs.ndjson",
             *(name + ".bin" for name in ASSEMBLY_ARENAS),
             "runtime-section-layout.ndjson",
             "linker-provider-instances.ndjson", "successor-init-stack.bin",
@@ -4382,6 +4481,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                              len(assembly_load_symbols)),
                             ("assembly-load-relocations.ndjson",
                              len(assembly_relocations)),
+                            ("static-call-bindings.ndjson", len(static_bindings)),
                             ("assembly-object-inputs.ndjson",
                              len(assembly_inputs)),
                             ("runtime-section-layout.ndjson",
@@ -4467,6 +4567,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "assembly_load_sections": len(assembly_load_records),
                 "assembly_load_symbols": len(assembly_load_symbols),
                 "assembly_load_relocations": len(assembly_relocations),
+                "static_call_bindings": len(static_bindings),
                 "runtime_layout_sections": len(runtime_layout),
                 "direct_runtime_pointer_loads": sum(
                     value["loads"] for value in runtime_pointer_loads),
