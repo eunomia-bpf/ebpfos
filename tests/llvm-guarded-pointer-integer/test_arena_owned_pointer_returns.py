@@ -90,6 +90,24 @@ int main(int argc, char **argv) {
         self.assertEqual(records['f']['return_provenance'],
                          ['unowned-computed-address'])
 
+    def test_linux_error_pointer_window_is_a_nondereferenceable_sentinel(self):
+        records = self.owned(
+            'define ptr @f(i1 %c) {\nentry:\n'
+            '  br i1 %c, label %ok, label %error\n'
+            'ok:\n  ret ptr @object\n'
+            'error:\n  %p = inttoptr i64 -4095 to ptr\n  ret ptr %p\n}\n')
+        self.assertTrue(records['f']['arena_owned'])
+        self.assertIn('error-pointer-sentinel',
+                      records['f']['return_provenance'])
+
+    def test_value_below_linux_error_pointer_window_is_refused(self):
+        records = self.owned(
+            'define ptr @f() {\n'
+            '  %p = inttoptr i64 -4096 to ptr\n  ret ptr %p\n}\n')
+        self.assertFalse(records['f']['arena_owned'])
+        self.assertEqual(records['f']['return_provenance'],
+                         ['unowned-computed-address'])
+
     def test_an_external_result_is_refused(self):
         records = self.owned('define ptr @f() {\n'
                              '  %p = call ptr @outside(i64 8)\n  ret ptr %p\n}\n')

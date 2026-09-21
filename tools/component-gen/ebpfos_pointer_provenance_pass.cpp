@@ -8187,6 +8187,15 @@ bool arena_return_is_owned(LLVMValueRef function, LLVMValueRef root,
     // a non-NULL guard. Such a value never reaches a dereference, so it
     // constrains the representation no more than NULL does.
     static constexpr uint64_t zero_or_null_ptr_limit = 0x11;
+    static constexpr int64_t maximum_error_pointer = 4095;
+    const auto is_nondereferenceable_sentinel = [&](LLVMValueRef integer) {
+        if (!LLVMIsAConstantInt(integer))
+            return false;
+        const uint64_t raw = LLVMConstIntGetZExtValue(integer);
+        const int64_t signed_value = LLVMConstIntGetSExtValue(integer);
+        return raw < zero_or_null_ptr_limit ||
+               (signed_value < 0 && signed_value >= -maximum_error_pointer);
+    };
     bool owned = true;
     std::vector<LLVMValueRef> pending{root};
     std::vector<LLVMValueRef> seen;
@@ -8217,10 +8226,10 @@ bool arena_return_is_owned(LLVMValueRef function, LLVMValueRef root,
                 continue;
             }
             if (opcode == llvm_inttoptr_opcode &&
-                LLVMIsAConstantInt(LLVMGetOperand(value, 0)) &&
-                LLVMConstIntGetZExtValue(LLVMGetOperand(value, 0)) <
-                    zero_or_null_ptr_limit) {
-                note("zero-or-null-sentinel");
+                is_nondereferenceable_sentinel(LLVMGetOperand(value, 0))) {
+                note(LLVMConstIntGetSExtValue(LLVMGetOperand(value, 0)) < 0
+                         ? "error-pointer-sentinel"
+                         : "zero-or-null-sentinel");
                 continue;
             }
             owned = false;
@@ -8250,6 +8259,12 @@ bool arena_return_is_owned(LLVMValueRef function, LLVMValueRef root,
             continue;
         }
         if (opcode == llvm_inttoptr_opcode) {
+            if (is_nondereferenceable_sentinel(LLVMGetOperand(value, 0))) {
+                note(LLVMConstIntGetSExtValue(LLVMGetOperand(value, 0)) < 0
+                         ? "error-pointer-sentinel"
+                         : "zero-or-null-sentinel");
+                continue;
+            }
             owned = false;
             note("unowned-computed-address");
             continue;
