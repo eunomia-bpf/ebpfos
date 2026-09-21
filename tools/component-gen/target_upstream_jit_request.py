@@ -12450,21 +12450,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     # so either.  LLVM must express any required admitted-root conversion.
     pointer_loads = []
 
-    bounded_byte_scan_projections = project_bounded_byte_scan_loops(
-        program, selected, body_offsets,
-        pointer_provenance.get("bounded_byte_scan_loops", []),
-        restoration_retry_backedges | quiescent_retry_backedges,
-        pointer_provenance["sidecar_sha256"],
-        pointer_provenance["llvm_sha256"])
-    bounded_byte_scan_backedges = {
-        value["backedge_instruction"]
-        for value in bounded_byte_scan_projections}
-
     pointer_traversal_projections = project_pointer_traversal_loops(
         program, selected, body_offsets, pointer_loads, calls,
         pointer_provenance["pointer_traversal_loops"],
-        restoration_retry_backedges | quiescent_retry_backedges |
-        bounded_byte_scan_backedges,
+        restoration_retry_backedges | quiescent_retry_backedges,
         pointer_provenance["sidecar_sha256"],
         pointer_provenance["llvm_sha256"])
 
@@ -13033,6 +13022,16 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             program, place, binding["stub"], component_start, component_end)
         if bytes(program[place:place + 8]) != binding["normalized"]:
             fail("LLVM void return ABI normalization identity differs")
+
+    # Component exits and all verifier-only rewrites are now materialized.
+    # Bind the source relation against this final canonical BPF shape so the
+    # projection cannot depend on an intermediate packing phase.
+    bounded_byte_scan_projections = project_bounded_byte_scan_loops(
+        program, selected, body_offsets,
+        pointer_provenance.get("bounded_byte_scan_loops", []),
+        restoration_retry_backedges | quiescent_retry_backedges,
+        pointer_provenance["sidecar_sha256"],
+        pointer_provenance["llvm_sha256"])
 
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
