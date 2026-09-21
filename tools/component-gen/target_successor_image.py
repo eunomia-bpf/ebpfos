@@ -2163,7 +2163,9 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
         if update.get("symbol") != "__static_call_update":
             continue
         section = sections.get(update["target_index"])
-        if section is None or update["type"] != 4:
+        if update["type"] != 4:
+            continue
+        if section is None:
             fail("static-call update relocation is malformed")
         call_offset = update["offset"]
         if call_offset < 19 or call_offset > section["size"] - 4:
@@ -2455,15 +2457,13 @@ def authenticated_koperation_object(
 
 
 def parse_x86_object(path: pathlib.Path) -> dict[str, Any]:
-    with whole_image.ElfImage(path, "successor-koperation-object") as image:
+    with whole_image.ElfImage(
+            path, "successor-koperation-object",
+            allow_duplicate_section_names=True) as image:
         if image.machine != whole_image.EM_X86_64 or \
                 image.elf_type != whole_image.ET_REL:
             fail("generated KOperation object is not relocatable x86_64")
         sections = [dict(value) for value in image.sections]
-        section_indices = {value["name"]: value["index"] for value in sections
-                           if value["name"]}
-        if len(section_indices) != len([value for value in sections if value["name"]]):
-            fail("generated KOperation object has duplicate section names")
         symbols = [{
             **value,
             "symbol_table_index": value["table"],
@@ -2471,8 +2471,10 @@ def parse_x86_object(path: pathlib.Path) -> dict[str, Any]:
         } for value in image.symbols]
         relocations = []
         for value in image.relocations:
-            target_index = section_indices.get(value["target_section"])
-            if target_index is None:
+            target_index = value.get("target_section_index")
+            if (not isinstance(target_index, int) or target_index < 0 or
+                    target_index >= len(sections) or
+                    sections[target_index]["name"] != value["target_section"]):
                 fail("generated KOperation relocation target is absent")
             relocations.append({
                 **value,

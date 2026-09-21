@@ -378,7 +378,9 @@ class ElfImage:
                     {
                         "index": index,
                         "table": section["name"],
+                        "table_index": section["index"],
                         "target_section": self.sections[section["info"]]["name"],
+                        "target_section_index": section["info"],
                         "offset": relocation_offset,
                         "type": info & 0xFFFFFFFF,
                         "addend": addend,

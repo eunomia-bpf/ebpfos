@@ -77,6 +77,9 @@ def main() -> int:
     dynamic = {**direct, "data": direct_sequence[:7] + b"\x90" * 14 +
                direct_sequence[-5:]}
     assert IMAGE.static_call_bindings(dynamic) == []
+    address_reference = {**direct, "relocations": [
+        relocation(0, 1, "__static_call_update", 14)]}
+    assert IMAGE.static_call_bindings(address_reference) == []
     base = 0xFFFFFFFF90000000
     runtime = bytearray(128)
     runtime[0:8] = (base + 16).to_bytes(8, "little")
