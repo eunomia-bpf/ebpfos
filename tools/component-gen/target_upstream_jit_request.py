@@ -234,6 +234,22 @@ def program_btf(global_functions: Sequence[Mapping[str, Any]],
     return header + types + strings, func_info
 
 
+def projected_global_btf_functions(
+        component_ids: Iterable[str],
+        scalar_abi_by_component: Mapping[str, Mapping[str, Any]],
+        body_offsets: Mapping[str, int],
+        subprogram_entries: set[int]) -> list[dict[str, Any]]:
+    """Bind source-authenticated ABIs to final packed subprogram entries."""
+    return [{
+        **scalar_abi_by_component[identity],
+        "component_identity": identity,
+        "instruction": body_offsets[identity] // 8,
+        "linkage": "BTF_FUNC_GLOBAL",
+    } for identity in sorted(component_ids,
+                             key=lambda value: body_offsets[value])
+      if body_offsets[identity] // 8 in subprogram_entries]
+
+
 def indirect_call_register(instruction: bytes) -> int:
     """Decode LLVM's old immediate and newer destination-register callx forms."""
     if len(instruction) != 8:
@@ -13044,14 +13060,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if (opcode == BPF_CALL and registers >> 4 == BPF_PSEUDO_CALL and
                 instruction not in kfunc_instruction_set):
             subprogram_entries.add(instruction + 1 + immediate)
-    global_functions = [{
-        **scalar_abi_by_component[identity],
-        "component_identity": identity,
-        "instruction": entry_offsets[identity] // 8,
-        "linkage": "BTF_FUNC_GLOBAL",
-    } for identity in sorted(global_component_ids,
-                             key=lambda value: entry_offsets[value])
-      if entry_offsets[identity] // 8 in subprogram_entries]
+    global_functions = projected_global_btf_functions(
+        global_component_ids, scalar_abi_by_component, body_offsets,
+        subprogram_entries)
     global_entries = {value["instruction"] for value in global_functions}
     verifier_call_frames = maximum_verifier_call_frames(
         bytes(program), sorted(subprogram_entries),

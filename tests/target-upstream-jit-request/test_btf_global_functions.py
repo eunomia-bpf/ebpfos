@@ -83,6 +83,21 @@ define ptr @pointer_return(i64 %a) { ret ptr null }
                              request.BTF_KIND_FUNC])
     self.assertEqual(vlens[-1], request.BTF_FUNC_GLOBAL)
 
+  def test_global_func_info_uses_final_packed_component_offset(self) -> None:
+    profile = {
+        "returns_void": False,
+        "arguments": [{"kind": "integer", "bits": 64}],
+    }
+    functions = request.projected_global_btf_functions(
+        {"component"}, {"component": profile}, {"component": 48 * 8},
+        {0, 48})
+    self.assertEqual(len(functions), 1)
+    self.assertEqual(functions[0]["instruction"], 48)
+    self.assertEqual(functions[0]["component_identity"], "component")
+    _, info = request.program_btf(functions, [0, 48])
+    self.assertEqual([struct.unpack_from("<I", info, offset)[0]
+                      for offset in range(0, len(info), 8)], [0, 48])
+
 
 if __name__ == "__main__":
   unittest.main()
