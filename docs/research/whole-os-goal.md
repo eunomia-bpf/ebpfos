@@ -58,6 +58,37 @@ or partial guest markers. Measure application continuity, abstract-state
 correctness, authority preservation, rollback, and remaining calls into retired
 Linux implementations.
 
+
+## Independent component-verifier unit entry adapter (2026-09-21)
+
+An independent verifier unit extracted from the aggregate is a *component
+provider*, not a bare subprogram: the kernel enters an admitted component with
+`bpf_prog_run(provider, call->context)`, so `r1` is the 304-byte
+`ebpfos_component_call_frame` and `r2..r5` are undefined. The unit's entry
+component (`copy_strings` here) has LLVM ABI `(i32, ptr, ptr)`, so its body's
+first instruction read an argument register the kernel never set and the load
+failed at instruction 0 with `R3 !read_ok`.
+
+`component_verifier_unit` now prepends a typed adapter derived solely from the
+authenticated `component-entrypoint-contract.json`: one `frame->input` load per
+declared argument (8-byte slot per contract index, 32-bit load for a scalar of
+at most 32 bits, 64-bit for a koperation handle or arena offset), emitted in
+descending register order so every load consumes the frame pointer in `r1`
+before argument 1 overwrites it. The adapter is generated dispatch: it is
+recorded as `entry_adapter_*` in the unit manifest and stays out of
+`restoration_instruction_map`. Every projected record (kfunc relocations,
+terminal pairs, bounded-memory KOperation, BTF globals, subprogram entries)
+must be shifted onto the unit's axis by `entry_adapter_instructions`, and the
+adapter owns `func_info` record 0 at offset 0 because the kernel requires the
+first func_info record to be the program entry.
+
+The compiler loads with `BPF_F_SLEEPABLE | BPF_F_EBPFOS_INVARIANTS`, so
+`ebpfos_component` is false and `syscall_prog_is_valid_access` accepts any
+offset below `U16_MAX`; the frame reads verify without changing the load flags.
+Unsupported ABI kinds, unbound pointer arguments, and more arguments than
+registers all fail closed. No function/address special case, invented scalar,
+or verifier change is involved.
+
 Never expose or commit assistant/GitHub credentials. Preserve unrelated work. If a
 dependency or experiment is blocked, continue with the nearest independent
 model, instrumentation, adapter, or test obligation instead of stopping.

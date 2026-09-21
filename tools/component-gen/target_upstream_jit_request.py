@@ -388,6 +388,83 @@ def validate_component_entrypoint_contract(
     return dict(contract)
 
 
+# The kernel enters an admitted component with bpf_prog_run(provider,
+# call->context), so an independent entry program's r1 is its 304-byte
+# ebpfos_component_call_frame and r2..r5 are undefined.  An entry component
+# whose LLVM ABI takes arguments therefore cannot be its own program entry:
+# its first body instruction reads a caller register the kernel never set.
+# Build the typed adapter from the authenticated contract alone -- the same
+# frame->input slots the generated component caller writes -- and fail closed
+# when the contract names an ABI this adapter cannot materialize.
+COMPONENT_FRAME_INPUT_OFFSET = 40   # offsetof(ebpfos_component_call_frame, input)
+COMPONENT_FRAME_INPUT_SLOT_BYTES = 8
+COMPONENT_FRAME_ARGUMENT_REGISTERS = 5
+COMPONENT_FRAME_ARGUMENT_WIDTHS = {
+    "koperation-handle": BPF_LDX_DW,   # a handle is a full 64-bit word
+    "arena-offset": BPF_LDX_DW,        # a runtime-layout pointer word
+}
+
+
+def component_entrypoint_adapter(contract: Mapping[str, Any],
+                                 arena_slot: int | None = None) -> bytes:
+    """Materialize an entry component's typed arguments from its call frame.
+
+    Each declared argument becomes one load from the frame's ``input`` array at
+    the slot its contract index names, into the register that argument's LLVM
+    position selects.  A scalar no wider than 32 bits is loaded as a 32-bit
+    unsigned word: that is the width LLVM gives an ``i32`` argument and the
+    width the authenticated component caller stores.  Loads are emitted in
+    descending register order so that every one consumes the frame pointer in
+    r1 before argument 0 overwrites it.
+
+    ``arena_slot`` names the request arena this unit's code casts into.  The
+    pinned verifier associates an arena with a program only through a map
+    reference in the instruction stream, so a unit that reaches an
+    ``ADDR_SPACE_CAST`` needs one exactly as the aggregate prologue has; the
+    binder is emitted first and its result is overwritten by the argument
+    loads, which is why it needs no reachable consumer of its own.
+    """
+    abi = contract.get("abi")
+    if not isinstance(abi, list):
+        fail("component entrypoint adapter lacks a typed ABI")
+    widths = []
+    for position, argument in enumerate(abi):
+        if (not isinstance(argument, Mapping) or
+                argument.get("index") != position):
+            fail("component entrypoint adapter ABI is not positional")
+        kind = argument.get("kind")
+        if kind == "integer":
+            bits = argument.get("bits")
+            if type(bits) is not int or not 1 <= bits <= 64:
+                fail("component entrypoint adapter scalar ABI is malformed")
+            widths.append(BPF_LDX_W if bits <= 32 else BPF_LDX_DW)
+        elif kind in COMPONENT_FRAME_ARGUMENT_WIDTHS:
+            # A handle or arena offset is one full runtime word.  Its authority
+            # is the authenticated relation the contract bound to this index,
+            # never a width this adapter could invent.
+            if not isinstance(argument.get("relation_identity"), str):
+                fail("component entrypoint adapter handle ABI is unbound")
+            widths.append(COMPONENT_FRAME_ARGUMENT_WIDTHS[kind])
+        else:
+            fail("component entrypoint adapter ABI kind is unsupported")
+    if len(widths) > COMPONENT_FRAME_ARGUMENT_REGISTERS:
+        fail("component entrypoint adapter exceeds the argument registers")
+    output = bytearray()
+    if arena_slot is not None:
+        if type(arena_slot) is not int or not 1 <= arena_slot <= MAX_ARENAS:
+            fail("component entrypoint adapter arena slot is invalid")
+        output.extend(struct.pack(
+            "<BBhi", BPF_LDDW, BPF_PSEUDO_MAP_FD << 4, 0, arena_slot))
+        output.extend(bytes(8))
+    for position in range(len(widths) - 1, -1, -1):
+        output.extend(struct.pack(
+            "<BBhi", widths[position],
+            (position + 1) | (1 << 4),
+            COMPONENT_FRAME_INPUT_OFFSET +
+            position * COMPONENT_FRAME_INPUT_SLOT_BYTES, 0))
+    return bytes(output)
+
+
 def component_verifier_unit(
         program: bytes, metadata: Mapping[str, Any],
         contract: Mapping[str, Any]) -> tuple[bytes, dict[str, Any]]:
@@ -579,9 +656,33 @@ def component_verifier_unit(
     ordered = [root] + sorted(reached - {root},
                               key=lambda value: by_identity[value][
                                   "body_instruction"])
+    # The kernel enters an admitted component with the 304-byte call frame in
+    # r1 and r2..r5 undefined, so the entry component's own body cannot be the
+    # program entry when its contract declares arguments: its first instruction
+    # would read a register the kernel never set.  Prepend the typed adapter so
+    # the body starts with exactly the arguments its authenticated contract
+    # promises, and keep it out of the restoration map: it is generated
+    # dispatch, not restored source bytes.
+    # A unit whose closure reaches an ADDR_SPACE_CAST needs the same arena
+    # association the aggregate prologue carries; one with no cast must not
+    # claim an arena it never uses.
+    closure_casts = any(
+        struct.unpack_from("<BBhi", program, instruction * 8)[0] ==
+        BPF_MOV64_REG and
+        struct.unpack_from("<BBhi", program, instruction * 8)[2] ==
+        BPF_ADDR_SPACE_CAST
+        for record in reached
+        for instruction in range(
+            by_identity[record]["body_instruction"],
+            by_identity[record]["body_instruction"] +
+            by_identity[record]["verifier_instructions"]))
+    adapter = component_entrypoint_adapter(
+        validated,
+        metadata["slot1_arena_pointer_arena_slot"] if closure_casts else None)
     old_to_new = {}
-    output = bytearray()
+    output = bytearray(adapter)
     unit_layout = []
+    adapter_instructions = len(adapter) // 8
     for identity in ordered:
         record = by_identity[identity]
         old_start = record["body_instruction"]
@@ -622,6 +723,10 @@ def component_verifier_unit(
         "source_program_sha256": source_component.sha256_bytes(program),
         "unit_program_sha256": source_component.sha256_bytes(bytes(output)),
         "restoration_instruction_map": restoration,
+        "entry_adapter_instructions": adapter_instructions,
+        "entry_adapter_bpf_hex": adapter.hex(),
+        "entry_adapter_sha256": source_component.sha256_bytes(adapter),
+        "entry_adapter_abi": validated["abi"],
         "publication_requires_exact_native_restoration": True,
         "publication_requires_typed_dispatch": True,
         "native_fallback": 0,
@@ -15027,8 +15132,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     request_subprogram_entries = metadata["btf_subprogram_instructions"]
     if entrypoint_unit is not None:
         restoration = entrypoint_unit_metadata["restoration_instruction_map"]
-        source_to_unit = {source: unit for unit, source in
-                          enumerate(restoration)}
+        # The unit is the entry adapter followed by the restored closure, so a
+        # restored instruction's unit index is its restoration position plus
+        # the adapter.  Every projected record must use the unit's own axis.
+        adapter_instructions = entrypoint_unit_metadata["entry_adapter_instructions"]
+        if (len(restoration) + adapter_instructions !=
+                len(entrypoint_unit) // 8):
+            fail("component verifier unit restoration map is incomplete")
+        source_to_unit = {source: adapter_instructions + unit
+                          for unit, source in enumerate(restoration)}
         if len(source_to_unit) != len(restoration):
             fail("component verifier unit restoration map is ambiguous")
         request_kfunc_relocations = [
@@ -15066,10 +15178,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             {**record, "instruction": source_to_unit[record["instruction"]]}
             for record in metadata["btf_global_functions"]
             if record["instruction"] in source_to_unit]
-        request_subprogram_entries = sorted(
-            record["unit_entry_instruction"] for record in
-            entrypoint_unit_metadata["component_layout"])
+        # The kernel enumerates subprograms from real pseudo-call targets, so
+        # func_info must name exactly those plus the main program entry at 0.
+        # The entry adapter is the main program and the root component body
+        # falls through into it, so the root body is *not* a separate
+        # subprogram however many component bodies the closure holds.
         program = entrypoint_unit
+        request_subprogram_entries = sorted(
+            {0} | {instruction + 1 + immediate
+                   for instruction in range(len(entrypoint_unit) // 8)
+                   for opcode, registers, _, immediate in
+                   [struct.unpack_from("<BBhi",
+                                       entrypoint_unit, instruction * 8)]
+                   if (opcode == BPF_CALL and
+                       registers >> 4 == BPF_PSEUDO_CALL and
+                       instruction not in {
+                           record["instruction"]
+                           for record in request_kfunc_relocations})})
         kfunc_instruction_indices = [
             record["instruction"] for record in request_kfunc_relocations]
         if request_terminal_records:

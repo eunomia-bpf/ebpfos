@@ -217,8 +217,15 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         self.assertEqual(manifest["component_identities"],
                          ["sha256:root", "sha256:helper"])
         self.assertEqual(manifest["restoration_instruction_map"], [4, 5, 0, 1])
-        self.assertEqual(len(unit), 4 * 8)
-        call = struct.unpack_from("<BBhi", unit, 0)
+        # The kernel enters a component with its call frame in r1, so the unit
+        # is the typed adapter followed by the restored closure.  The adapter is
+        # generated dispatch and stays out of the restoration map.
+        adapter = request.component_entrypoint_adapter(
+            manifest["component_entrypoint_contract"])
+        self.assertEqual(manifest["entry_adapter_bpf_hex"], adapter.hex())
+        self.assertEqual(len(unit), len(adapter) + 4 * 8)
+        self.assertEqual(unit[:len(adapter)], adapter)
+        call = struct.unpack_from("<BBhi", unit, len(adapter))
         self.assertEqual(call, (request.BPF_CALL,
                                 request.BPF_PSEUDO_CALL << 4, 0, 1))
         self.assertTrue(manifest["publication_requires_exact_native_restoration"])
@@ -276,7 +283,9 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         }
         unit, manifest = request.component_verifier_unit(
             program, metadata, contract())
-        self.assertEqual(unit, program)
+        adapter = request.component_entrypoint_adapter(
+            manifest["component_entrypoint_contract"])
+        self.assertEqual(unit, adapter + program)
         self.assertEqual(manifest["restoration_instruction_map"],
                          [0, 1, 2, 3])
 
@@ -295,7 +304,8 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         metadata["component_layout"].append(alias)
         unit, manifest = request.component_verifier_unit(
             program, metadata, contract())
-        self.assertEqual(len(unit), 4 * 8)
+        self.assertEqual(len(unit), manifest["entry_adapter_instructions"] * 8 +
+                         4 * 8)
         self.assertEqual(manifest["component_identities"],
                          ["sha256:root", "sha256:helper"])
 
@@ -329,6 +339,83 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                                     "relation is not authenticated"):
             request.component_verifier_unit(program, metadata, unsafe)
 
+    def test_entry_adapter_materializes_the_contracts_typed_arguments(self):
+        """Each declared argument is one frame->input load into its register.
+
+        The kernel enters a component with the 304-byte call frame in r1, so an
+        argument-bearing entry needs a prologue that reads its arguments from
+        the same slots the generated component caller writes.  A 32-bit scalar
+        is a 32-bit load and a 64-bit handle or arena offset is a 64-bit load;
+        the frame pointer must be consumed before argument 1 lands in r1.
+        """
+        adapter = request.component_entrypoint_adapter(contract())
+        self.assertEqual(len(adapter), 3 * 8)
+        loads = [struct.unpack_from("<BBhi", adapter, index * 8)
+                 for index in range(3)]
+        # Emitted in descending register order: r3, r2, r1.
+        self.assertEqual(loads, [
+            (request.BPF_LDX_DW, 3 | 1 << 4, 40 + 2 * 8, 0),
+            (request.BPF_LDX_DW, 2 | 1 << 4, 40 + 1 * 8, 0),
+            (request.BPF_LDX_W, 1 | 1 << 4, 40 + 0 * 8, 0),
+        ])
+
+    def test_entry_adapter_rejects_an_unbound_pointer_argument(self):
+        """A pointer argument without an authenticated relation is refused."""
+        unbound = contract()
+        unbound["abi"] = [{"index": 0, "kind": "arena-offset",
+                           "arena": "successor-runtime-layout", "extent": 8,
+                           "writable": True}]
+        with self.assertRaisesRegex(request.RequestError,
+                                    "adapter handle ABI is unbound"):
+            request.component_entrypoint_adapter(unbound)
+
+    def test_entry_adapter_rejects_an_unsupported_argument_kind(self):
+        unsupported = contract()
+        unsupported["abi"] = [{"index": 0, "kind": "vector", "bits": 64}]
+        with self.assertRaisesRegex(request.RequestError,
+                                    "adapter ABI kind is unsupported"):
+            request.component_entrypoint_adapter(unsupported)
+
+    def test_entry_adapter_rejects_more_arguments_than_registers(self):
+        oversized = contract()
+        oversized["abi"] = [{"index": index, "kind": "integer", "bits": 64}
+                            for index in range(6)]
+        with self.assertRaisesRegex(request.RequestError,
+                                    "exceeds the argument registers"):
+            request.component_entrypoint_adapter(oversized)
+
+    def test_entry_adapter_accepts_a_contract_without_arguments(self):
+        """A no-argument entry needs no prologue and must not be refused."""
+        empty = contract()
+        empty["abi"] = []
+        self.assertEqual(request.component_entrypoint_adapter(empty), b"")
+
+    def test_entry_adapter_binds_the_arena_its_closure_casts_into(self):
+        """An arena cast needs a map reference to associate the arena.
+
+        The pinned verifier rejects ``addr_space_cast`` unless the program has
+        an associated arena, and a program is associated with one only by a map
+        reference in its instruction stream.  The binder is emitted ahead of
+        the argument loads, so it costs no reachable-consumer obligation.
+        """
+        bound = request.component_entrypoint_adapter(contract(), arena_slot=3)
+        self.assertEqual(len(bound), 5 * 8)
+        self.assertEqual(struct.unpack_from("<BBhi", bound, 0),
+                         (request.BPF_LDDW,
+                          request.BPF_PSEUDO_MAP_FD << 4, 0, 3))
+        self.assertEqual(bound[8:16], bytes(8))
+        # The typed loads follow, unchanged by the binder.
+        self.assertEqual(bound[16:], request.component_entrypoint_adapter(
+            contract()))
+
+    def test_entry_adapter_rejects_an_invalid_arena_slot(self):
+        for slot in (0, request.MAX_ARENAS + 1):
+            with self.assertRaisesRegex(request.RequestError,
+                                        "adapter arena slot is invalid"):
+                request.component_entrypoint_adapter(contract(), arena_slot=slot)
+
 
 if __name__ == "__main__":
     unittest.main()
+
+
