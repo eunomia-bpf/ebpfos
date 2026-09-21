@@ -713,6 +713,49 @@ int ebpfos_prepare_program_set(
 	return result;
 }
 
+int ebpfos_admit_and_publish_program_set(
+	struct ebpfos_prepared_program_set *prepared,
+	uint64_t expected_epoch, uint64_t target_epoch,
+	const struct ebpfos_package_admission_ops *ops)
+{
+	ebpfos_package_admission_check_fn checks[4];
+	size_t index;
+	int saved_errno;
+
+	if (!prepared || !prepared->fds || !prepared->count || !ops ||
+	    !ops->check_contract || !ops->check_capabilities ||
+	    !ops->check_state_schema || !ops->check_migration ||
+	    !ops->publish_epoch || expected_epoch == UINT64_MAX ||
+	    target_epoch != expected_epoch + 1) {
+		saved_errno = EINVAL;
+		if (prepared && prepared->fds && prepared->count)
+			ebpfos_discard_prepared_program_set(prepared);
+		errno = saved_errno;
+		return -1;
+	}
+	checks[0] = ops->check_contract;
+	checks[1] = ops->check_capabilities;
+	checks[2] = ops->check_state_schema;
+	checks[3] = ops->check_migration;
+	for (index = 0; index < sizeof(checks) / sizeof(checks[0]); index++) {
+		if (!checks[index](prepared, ops->context))
+			continue;
+		saved_errno = errno ? errno : EACCES;
+		goto rollback;
+	}
+	if (ops->publish_epoch(prepared, expected_epoch, target_epoch,
+			       ops->context)) {
+		saved_errno = errno ? errno : EIO;
+		goto rollback;
+	}
+	return 0;
+
+rollback:
+	ebpfos_discard_prepared_program_set(prepared);
+	errno = saved_errno;
+	return -1;
+}
+
 int ebpfos_load_component_program(const char *path, const char *section)
 {
 	const struct ebpfos_program_load_opts opts = {

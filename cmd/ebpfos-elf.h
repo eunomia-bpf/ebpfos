@@ -66,6 +66,26 @@ struct ebpfos_prepared_program_set {
 	int prepare_errno;
 };
 
+typedef int (*ebpfos_package_admission_check_fn)(
+	const struct ebpfos_prepared_program_set *prepared, void *context);
+typedef int (*ebpfos_package_epoch_publish_fn)(
+	const struct ebpfos_prepared_program_set *prepared,
+	uint64_t expected_epoch, uint64_t target_epoch, void *context);
+
+/*
+ * Adapters for the existing admission and epoch-publication machinery.  This
+ * object owns no registry or epoch state; it only makes the required ordering
+ * explicit around a prepared FD set.
+ */
+struct ebpfos_package_admission_ops {
+	ebpfos_package_admission_check_fn check_contract;
+	ebpfos_package_admission_check_fn check_capabilities;
+	ebpfos_package_admission_check_fn check_state_schema;
+	ebpfos_package_admission_check_fn check_migration;
+	ebpfos_package_epoch_publish_fn publish_epoch;
+	void *context;
+};
+
 /* Compute the one bounded verifier-log retry allocation. */
 int ebpfos_verifier_log_retry_size(uint32_t true_size, size_t current_size,
 				    size_t *retry_size);
@@ -107,6 +127,19 @@ int ebpfos_prepare_program_set(
 	size_t member_count, struct ebpfos_prepared_program_set *prepared);
 void ebpfos_discard_prepared_program_set(
 	struct ebpfos_prepared_program_set *prepared);
+
+/*
+ * Run all package admission checks before invoking the existing atomic epoch
+ * publisher.  Every failure closes the prepared FDs; therefore no partially
+ * admitted member remains owned by the transaction and publish_epoch is never
+ * called after a failed prerequisite.  The supplied publisher must provide
+ * its existing compare-and-publish guarantee: failure leaves expected_epoch
+ * visible, while success moves the whole package to target_epoch atomically.
+ */
+int ebpfos_admit_and_publish_program_set(
+	struct ebpfos_prepared_program_set *prepared,
+	uint64_t expected_epoch, uint64_t target_epoch,
+	const struct ebpfos_package_admission_ops *ops);
 
 int ebpfos_create_array_map(uint32_t key_size, uint32_t value_size,
 			    uint32_t max_entries, uint32_t map_flags);
