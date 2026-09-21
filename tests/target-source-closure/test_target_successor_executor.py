@@ -381,13 +381,22 @@ def main() -> int:
     assert "INTERRUPT_ENABLE_PORTAL = 175" in source
     assert "portal->descriptor_identity_low != " \
            "INTERRUPT_ENABLE_IDENTITY_LOW" in source
-    assert "successor_enable_interrupts(ctx)" in source
+    assert "successor_enable_interrupts(executor_ctx)" in source
     assert "__ebpfos_successor_cpu_transaction_contexts[cpu]" in source
     assert "successor_launch_if_ready(u64 cpu)" in source
     assert "ctx = (struct ebpfos_successor_context *)(unsigned long)\n        __ebpfos_successor_cpu_transaction_contexts[cpu];" in source
     assert "successor_launch_if_ready(cpu, ctx)" not in source
     assert "__ebpfos_successor_exec_pt_regs" in source
     assert "__ebpfos_successor_application_resume(application);" in source
+    cpu_executor = source[source.index(
+        "int __ebpfos_successor_cpu_component_executor(u64 cpu)"):]
+    first_launch = cpu_executor.index("status = successor_launch_if_ready(cpu);")
+    assert "successor_enable_interrupts(ctx)" not in cpu_executor[:first_launch]
+    launch = source[source.index("static int successor_launch_if_ready(u64 cpu)"):]
+    run_launch = launch.index("status = run(ctx, __ebpfos_successor_launch_entry")
+    enable = launch.index("status = successor_enable_interrupts(executor_ctx);")
+    resume = launch.index("__ebpfos_successor_application_resume(application);")
+    assert run_launch < enable < resume
     assert "return -40;" not in source
     assert "nested = ctx->active != 0;" in source
     assert "volatile u32 depth;" in source

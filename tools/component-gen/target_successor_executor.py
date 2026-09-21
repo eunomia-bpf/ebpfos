@@ -2735,6 +2735,7 @@ static int successor_launch_if_ready(u64 cpu)
 {{
     struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
     struct ebpfos_successor_context *ctx;
+    struct ebpfos_successor_context *executor_ctx;
     int status;
     if (cpu || !__ebpfos_successor_launch_entry) return OK;
     if (!successor_all_cpus_published()) return OK;
@@ -2799,6 +2800,16 @@ static int successor_launch_if_ready(u64 cpu)
         application->user_ss = regs->ss;
         application->user_fs_base = 0;
         application->user_gs_base = 0;
+        /* Keep asynchronous native portals masked until the independent
+         * launch transaction has established the successor lifecycle state.
+         * An interrupt may otherwise enter a canonical component before that
+         * transaction has published its required dynamic state. */
+        executor_ctx = (struct ebpfos_successor_context *)(unsigned long)
+            __ebpfos_successor_cpu_contexts[cpu];
+        if (!executor_ctx || executor_ctx->active || executor_ctx->depth)
+            return BAD_ARGUMENT;
+        status = successor_enable_interrupts(executor_ctx);
+        if (status) return status;
         __asm__ volatile("" : : : "memory");
         __ebpfos_successor_application_resume(application);
     }}
@@ -2907,8 +2918,6 @@ int __ebpfos_successor_cpu_component_executor(u64 cpu)
     if (!cpu) {{
         while (!successor_all_cpus_published())
             __asm__ volatile("pause" : : : "memory");
-        status = successor_enable_interrupts(ctx);
-        if (status) return status;
         status = successor_launch_if_ready(cpu);
         if (status) return status;
         status = successor_application_resume_if_ready(cpu);
