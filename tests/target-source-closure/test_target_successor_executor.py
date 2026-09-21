@@ -270,6 +270,24 @@ int main(void)
     ctx.fuel = 1000; frame.rip = 0x3000;
     if (__ebpfos_successor_native_portal_trap(&ctx, &frame) ||
         frame.rax != 9 || frame.rip != 0x3006) return 4;
+    /* A nested native-to-BPF portal owns a full invocation budget and must
+     * preserve the interrupted outer invocation's remaining fuel. */
+    ctx.active = 1; ctx.fuel = 1; frame.rip = 0x3000;
+    if (__ebpfos_successor_native_portal_trap(&ctx, &frame) ||
+        frame.rax != 9 || frame.rip != 0x3006 || ctx.fuel != 1)
+        return 33;
+    ctx.active = 0;
+    __ebpfos_successor_cpu_contexts[2] = (u64)(unsigned long)&ctx;
+    __ebpfos_successor_publication_cpu_flags[2] = 2;
+    if (__ebpfos_successor_record_native_portal_failure(
+            &frame, BAD_MEMORY, &ctx) != BAD_MEMORY ||
+        (s64)__ebpfos_successor_publication_cpu_flags[2] != BAD_MEMORY)
+        return 34;
+    __ebpfos_successor_publication_cpu_flags[2] = 2;
+    if (__ebpfos_successor_record_native_portal_failure(
+            &frame, NOT_PORTAL, &ctx) != NOT_PORTAL ||
+        __ebpfos_successor_publication_cpu_flags[2] != 2)
+        return 35;
     jobs[0].program = 0x1300; jobs[0].program_bytes = 16;
     jobs[0].portal_count = 8; jobs[0].stack_bytes = 2048;
     jobs[0].max_steps = 100000; jobs[0].max_call_depth = 16;
@@ -375,7 +393,8 @@ def main() -> int:
     assert "volatile u32 depth;" in source
     assert "volatile u32 active;" in source
     assert source.count('__asm__ __volatile__("" ::: "memory");') == 6
-    assert "if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;" in source
+    assert "ctx->fuel = MAX_EXECUTOR_STEPS;" in source
+    assert "if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;" not in source
     assert "ctx->fuel = saved_fuel;" in source
     assert "u64 pc = entry, fault_pc = entry" in source
     loop_start = source.index("while (fuel)")
@@ -401,6 +420,8 @@ def main() -> int:
     assert "ctx->native_entry_portal = index;" in source
     assert "__ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status" in source
     assert '"cmpl $-9, %eax\\n"' in source
+    assert '"cmpl $-8, %eax\\n"' in source
+    assert "__ebpfos_successor_record_native_portal_failure" in source
     assert "wrmsr" in source
     assert "lgdtq 0(%rsp)" in source
     assert "ltr %ax" in source
@@ -510,6 +531,12 @@ def main() -> int:
         cpu_executor
     assert "machine->valid" not in cpu_executor
     assert "successor-owned secondary continuation" in cpu_executor
+    trap_start = source.index("int __ebpfos_successor_native_portal_trap(")
+    trap_source = source[trap_start:]
+    assert "ctx->fuel = MAX_EXECUTOR_STEPS;" in trap_source
+    assert "if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;" not in trap_source
+    assert "ctx->fuel = saved_fuel;" in trap_source
+    assert "composition remains bounded by MAX_CALL_DEPTH" in trap_source
     assert '"movq %rsp, %r10\\n"' in source
     assert '"movq %rsi, %cr3\\n"' in source
     assert '"movq %rdx, %rsp\\n"' in source

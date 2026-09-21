@@ -1039,6 +1039,9 @@ void __ebpfos_successor_application_resume(
 void __ebpfos_successor_user_clear_tail(u64 target, u64 result,
                                         u64 fill, u64 count,
                                         u64 destination);
+int __ebpfos_successor_record_native_portal_failure(
+    struct ebpfos_successor_native_frame *frame, int status,
+    struct ebpfos_successor_context *ctx);
 
 static int run(struct ebpfos_successor_context *ctx, u64 entry,
                struct ebpfos_successor_invocation *out, u32 nested,
@@ -2282,9 +2285,23 @@ __asm__(
 "1:\\n"
 "cmpl $-9, %eax\\n"
 "je 2f\\n"
+"cmpl $-8, %eax\\n"
+"je 4f\\n"
+"movq %rsp, %rdi\\n"
+"movl %eax, %esi\\n"
+"xorq %rdx, %rdx\\n"
+"call __ebpfos_successor_record_native_portal_failure\\n"
 "cli\\n"
 "3: hlt\\n"
 "jmp 3b\\n"
+"4:\\n"
+"movq %rsp, %rdi\\n"
+"movl %eax, %esi\\n"
+"xorq %rdx, %rdx\\n"
+"call __ebpfos_successor_record_native_portal_failure\\n"
+"cli\\n"
+"5: hlt\\n"
+"jmp 5b\\n"
 "2:\\n"
 "popq %rax\\n"
 "popq %rdi\\n"
@@ -2988,6 +3005,28 @@ static struct ebpfos_successor_context *context_for_stack(u64 address)
         __ebpfos_successor_cpu_portal_contexts[cpu];
 }}
 
+__attribute__((section(".text.successor.executor"), used, noinline))
+int __ebpfos_successor_record_native_portal_failure(
+        struct ebpfos_successor_native_frame *frame, int status,
+        struct ebpfos_successor_context *ctx)
+{{
+    u32 cpu, kind;
+    if (!status || status == NOT_PORTAL) return status;
+    for (cpu = 0; ctx && cpu < 4; ++cpu) {{
+        for (kind = 0; kind < 3; ++kind) {{
+            u64 candidate = !kind ? __ebpfos_successor_cpu_contexts[cpu] :
+                kind == 1 ? __ebpfos_successor_cpu_portal_contexts[cpu] :
+                __ebpfos_successor_cpu_transaction_contexts[cpu];
+            if (candidate == (u64)(unsigned long)ctx) goto record;
+        }}
+    }}
+    cpu = frame ? cpu_for_stack((u64)(unsigned long)frame) : 4;
+record:
+    if (cpu < 4)
+        __ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status;
+    return status;
+}}
+
 __attribute__((section(".text.successor.executor"), used))
 int __ebpfos_successor_native_portal_trap(
         struct ebpfos_successor_context *ctx,
@@ -2997,12 +3036,11 @@ int __ebpfos_successor_native_portal_trap(
     struct ebpfos_successor_portal *portal;
     u8 *encoding;
     u64 saved_fuel;
-    u32 cpu = 4, index;
+    u32 index;
     u32 nested;
     int status;
     if (!frame) return BAD_ARGUMENT;
     if (!ctx) {{
-        cpu = cpu_for_stack((u64)(unsigned long)frame);
         ctx = context_for_stack((u64)(unsigned long)frame);
     }}
     if (!ctx) return BAD_ARGUMENT;
@@ -3028,14 +3066,19 @@ int __ebpfos_successor_native_portal_trap(
     invocation.value = 0;
     nested = ctx->active != 0;
     saved_fuel = ctx->fuel;
-    if (!nested) ctx->fuel = MAX_EXECUTOR_STEPS;
+    /* A native-to-BPF portal is a separately admitted invocation.  Give it
+     * the same bounded per-invocation budget whether or not it interrupted an
+     * outer executor invocation, then restore the outer remainder.  Sharing
+     * the remainder cannot provide continuation: this hardware trap has no
+     * saved BPF machine to which an OUT_OF_FUEL yield could return.  Recursive
+     * composition remains bounded by MAX_CALL_DEPTH. */
+    ctx->fuel = MAX_EXECUTOR_STEPS;
     status = run(ctx, portal->target, &invocation, nested,
                  (struct ebpfos_successor_machine *)0);
     ctx->fuel = saved_fuel;
     if (status) {{
-        if (cpu < 4)
-            __ebpfos_successor_publication_cpu_flags[cpu] = (u64)(s64)status;
-        return status;
+        return __ebpfos_successor_record_native_portal_failure(
+            frame, status, ctx);
     }}
     frame->rax = invocation.value;
     frame->rip += 6;
