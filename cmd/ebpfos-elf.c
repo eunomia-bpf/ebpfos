@@ -624,6 +624,8 @@ void ebpfos_discard_prepared_program_set(
 	prepared->count = 0;
 	prepared->failed_member = SIZE_MAX;
 	prepared->prepare_errno = 0;
+	prepared->admission_stage = EBPFOS_PACKAGE_ADMISSION_NONE;
+	prepared->admission_errno = 0;
 }
 
 static int prepare_program_set_with_loader(
@@ -638,6 +640,8 @@ static int prepare_program_set_with_loader(
 	if (prepared && !prepared->fds && !prepared->count) {
 		prepared->failed_member = SIZE_MAX;
 		prepared->prepare_errno = 0;
+		prepared->admission_stage = EBPFOS_PACKAGE_ADMISSION_NONE;
+		prepared->admission_errno = 0;
 	}
 	if (!data || !size || !source || !members || !member_count || !prepared ||
 	    prepared->fds || prepared->count || !loader) {
@@ -721,6 +725,18 @@ int ebpfos_admit_and_publish_program_set(
 	ebpfos_package_admission_check_fn checks[4];
 	size_t index;
 	int saved_errno;
+	enum ebpfos_package_admission_stage failed_stage;
+	static const enum ebpfos_package_admission_stage check_stages[] = {
+		EBPFOS_PACKAGE_ADMISSION_CONTRACT,
+		EBPFOS_PACKAGE_ADMISSION_CAPABILITIES,
+		EBPFOS_PACKAGE_ADMISSION_STATE_SCHEMA,
+		EBPFOS_PACKAGE_ADMISSION_MIGRATION,
+	};
+
+	if (prepared) {
+		prepared->admission_stage = EBPFOS_PACKAGE_ADMISSION_NONE;
+		prepared->admission_errno = 0;
+	}
 
 	if (!prepared || !prepared->fds || !prepared->count || !ops ||
 	    !ops->check_contract || !ops->check_capabilities ||
@@ -730,6 +746,8 @@ int ebpfos_admit_and_publish_program_set(
 		saved_errno = EINVAL;
 		if (prepared && prepared->fds && prepared->count)
 			ebpfos_discard_prepared_program_set(prepared);
+		if (prepared)
+			prepared->admission_errno = saved_errno;
 		errno = saved_errno;
 		return -1;
 	}
@@ -741,17 +759,22 @@ int ebpfos_admit_and_publish_program_set(
 		if (!checks[index](prepared, ops->context))
 			continue;
 		saved_errno = errno ? errno : EACCES;
+		failed_stage = check_stages[index];
 		goto rollback;
 	}
 	if (ops->publish_epoch(prepared, expected_epoch, target_epoch,
 			       ops->context)) {
 		saved_errno = errno ? errno : EIO;
+		failed_stage = EBPFOS_PACKAGE_ADMISSION_PUBLICATION;
 		goto rollback;
 	}
+	prepared->admission_stage = EBPFOS_PACKAGE_ADMISSION_COMPLETE;
 	return 0;
 
 rollback:
 	ebpfos_discard_prepared_program_set(prepared);
+	prepared->admission_stage = failed_stage;
+	prepared->admission_errno = saved_errno;
 	errno = saved_errno;
 	return -1;
 }

@@ -189,6 +189,10 @@ int main(void)
 		assert(admission.publish_calls == (admission.fail_at == 4));
 		assert(admission.visible_epoch == 7);
 		assert(!prepared.fds && !prepared.count);
+		assert(prepared.admission_stage ==
+		       (enum ebpfos_package_admission_stage)
+		       (EBPFOS_PACKAGE_ADMISSION_CONTRACT + admission.fail_at));
+		assert(prepared.admission_errno == errno);
 		for (index = 0; index < 3; index++)
 			assert(fd_is_closed(returned_fds[index]));
 	}
@@ -202,6 +206,8 @@ int main(void)
 	assert(admission.calls == 4);
 	assert(admission.publish_calls == 1);
 	assert(admission.visible_epoch == 8);
+	assert(prepared.admission_stage == EBPFOS_PACKAGE_ADMISSION_COMPLETE);
+	assert(!prepared.admission_errno);
 	ebpfos_discard_prepared_program_set(&prepared);
 	return 0;
 }

@@ -53,6 +53,16 @@ struct ebpfos_program_member {
 	const struct ebpfos_program_load_opts *opts;
 };
 
+enum ebpfos_package_admission_stage {
+	EBPFOS_PACKAGE_ADMISSION_NONE = 0,
+	EBPFOS_PACKAGE_ADMISSION_CONTRACT,
+	EBPFOS_PACKAGE_ADMISSION_CAPABILITIES,
+	EBPFOS_PACKAGE_ADMISSION_STATE_SCHEMA,
+	EBPFOS_PACKAGE_ADMISSION_MIGRATION,
+	EBPFOS_PACKAGE_ADMISSION_PUBLICATION,
+	EBPFOS_PACKAGE_ADMISSION_COMPLETE,
+};
+
 /*
  * A verifier-prepared set of program FDs.  This is deliberately not a
  * publication object: callers must finish contract, capability, state-schema,
@@ -64,6 +74,8 @@ struct ebpfos_prepared_program_set {
 	/* SIZE_MAX means no individual member was responsible. */
 	size_t failed_member;
 	int prepare_errno;
+	enum ebpfos_package_admission_stage admission_stage;
+	int admission_errno;
 };
 
 typedef int (*ebpfos_package_admission_check_fn)(
