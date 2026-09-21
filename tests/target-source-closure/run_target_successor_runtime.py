@@ -1323,11 +1323,12 @@ int main(int argc, char **argv)
               component_probe["entry_state"],
               component_probe["data_loads"],
               component_probe["data_stores"],
+              component_probe["portal_abi"],
               component_probe["idle_portal_index"],
               component_probe["idle_portal_abi"],
-               component_probe["descriptor_identity"],
-               component_probe["store_address"],
-               component_probe["store_resource_identity"],
+              component_probe["descriptor_identity"],
+              component_probe["store_address"],
+              component_probe["store_resource_identity"],
                component_probe["store_bytes"],
                deferred_compiler_count
                if manifest.get("upstream_compiler_relocations_deferred")
