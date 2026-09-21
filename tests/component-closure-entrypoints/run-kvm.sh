@@ -17,7 +17,8 @@ clang -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wall -Wextra -Werror \
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-closure-entrypoints/runner.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" -o "$work/runner"
+	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
+	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" -o "$work/runner"
 
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/closure"
 cp /bin/busybox "$work/root/bin/"

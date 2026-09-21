@@ -31,9 +31,16 @@ cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
 	"$root/cmd/ebpfos-sha256.c" -o "$tmp/test-closure"
 "$tmp/test-closure" "$out/clokvm.bpf.o"
 
+cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
+	"$root/tests/component-closure-entrypoints/test-package.c" \
+	"$root/cmd/ebpfos-package.c" "$root/cmd/ebpfos-json.c" \
+	-o "$tmp/test-package"
+"$tmp/test-package"
+
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-closure-entrypoints/runner.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" -o "$tmp/runner"
+	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
+	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" -o "$tmp/runner"
 
 printf '%s\n' 'COMPONENT_CLOSURE_ENTRYPOINTS_CHECK_PASS entries=2 helpers=2 object=ONE'
