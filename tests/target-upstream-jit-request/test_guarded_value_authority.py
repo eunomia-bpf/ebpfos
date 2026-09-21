@@ -1360,5 +1360,136 @@ class TwoObjectTwoConsumerValueSemanticsTest(unittest.TestCase):
         self.assertEqual(fall[2], 0x1234 & 0xffff,
                          "the copy must follow the runtime value, not a frozen constant")
 
+class ComponentBoundaryCompositionTest(unittest.TestCase):
+    """Per-program shape/scan equivalence does not imply cross-program
+    composition: a type-only stub is indistinguishable from the real
+    callee at the scan level, yet every composed fact over the
+    component boundary (a stable handle, a bounded typed result, an
+    effect cell) diverges at the caller's read-back.  The check reuses
+    the packed PSEUDO_CALL caller-frame machinery and the real-memory
+    tracer; no compiler path is re-run here."""
+
+    def _readback(self, body):
+        """The caller's composed observation ``(r5, r6)`` after the
+        pseudo-call returns, under the real-memory tracer."""
+        regs, _, _ = _trace_memory(body, {})
+        return regs.get(5, 0), regs.get(6, 0)
+
+    def test_bounded_args_composed_result_diverges_across_a_stub_boundary(
+            self) -> None:
+        """A real callee that copies bounded typed arguments through the
+        shared frame composes into the caller's read-back, while the
+        type-only stub - identical to the real callee at the shape scan
+        level - writes nothing: the composed result across the
+        component boundary is not implied by the per-program shape."""
+        real = _outparam_program((0x100, 0x200))
+        stub = _outparam_program((0x300, 0x400), stub=True)
+        self.assertEqual(
+            request.arena_pointer_load_casts(bytearray(real)),
+            request.arena_pointer_load_casts(bytearray(stub)),
+            "the shape scan is per-program and cannot see the boundary")
+        self.assertEqual(self._readback(real), (0x100, 0x200),
+                         "the bounded typed result must cross the boundary")
+        self.assertEqual(self._readback(stub), (0, 0),
+                         "the stub writes nothing across the boundary")
+        self.assertNotEqual(
+            self._readback(real), self._readback(stub),
+            "per-program scan success must not imply composed stability")
+
+    def test_caller_owned_handle_is_stable_across_the_boundary(
+            self) -> None:
+        """A handle materialized by the caller on the shared frame
+        survives both a real callee and its type-only twin - stability
+        across the boundary is a composed fact the shape scan cannot
+        carry: the stub replaces every composed fact the real callee
+        produced while the handle itself is untouched."""
+        out_disp = 40
+        handle = 0x2000
+        effect = 0x56
+        real = _outparam_program((handle, effect), out_disp)
+        stub = _outparam_program((handle, 0x00), out_disp, stub=True)
+        self.assertEqual(
+            request.arena_pointer_load_casts(bytearray(real)),
+            request.arena_pointer_load_casts(bytearray(stub)),
+            "a stub and its real callee are per-program shape-equivalent")
+        for body in (real, stub):
+            _, _, mem = _trace_memory(body, {})
+            self.assertEqual(
+                mem.get((0, -8)), handle,
+                "the caller-owned handle word must stay stable across "
+                "the boundary; the callee writes only its bounded "
+                "out-cells, never the caller's own frame words")
+        real_regs, _, real_mem = _trace_memory(real, {})
+        stub_regs, _, stub_mem = _trace_memory(stub, {})
+        self.assertEqual(
+            real_mem.get((0, out_disp)), handle,
+            "the real callee's bounded effect crosses into the out-cell")
+        self.assertIsNone(
+            stub_mem.get((0, out_disp)),
+            "the shape-identical stub creates no composed effect cell")
+        self.assertNotEqual(
+            real_regs.get(5, 0), stub_regs.get(5, 0),
+            "the composed read-back follows the real callee across the "
+            "boundary, not the shape-identical stub")
+
+    def _capability_gated_body(self, out_disp=40, capability=8):
+        """The caller owns frame words ``handle`` at 0, ``effect`` at
+        8, and ``capability`` at 16.  The callee copies effect 1 (the
+        word at 8) to the first out-cell and, only when the capability
+        word at 16 is present, creates effect 2 in the second out-cell:
+        effect creation at the boundary is capability-ordered."""
+        callee = b"".join((
+            _ins(LDX_DW, dst=4, src=10, off=8),
+            _ins(LDX_DW, dst=5, src=10, off=16),
+            _ins(STX_DW, dst=10, src=4, off=out_disp),
+            _ins(LDX_DW, dst=3, src=10, off=16),
+            _ins(JLT, dst=3, imm=8, off=1),
+            _ins(STX_DW, dst=10, src=4, off=out_disp + 8),
+            _ins(MOV64_IMM, dst=0, imm=42),
+            _ins(EXIT),
+        ))
+        caller = b"".join((
+            _ins(MOV64_IMM, dst=5, imm=0x2000),
+            _ins(MOV64_IMM, dst=4, imm=0x55),
+            _ins(MOV64_IMM, dst=2, imm=capability),
+            _ins(STX_DW, dst=10, src=5, off=0),
+            _ins(STX_DW, dst=10, src=4, off=8),
+            _ins(STX_DW, dst=10, src=2, off=16),
+            _ins(CALL, dst=0, src=request.BPF_PSEUDO_CALL, imm=3),
+            _ins(LDX_DW, dst=5, src=10, off=out_disp),
+            _ins(LDX_DW, dst=6, src=10, off=out_disp + 8),
+            _ins(EXIT),
+        ))
+        return caller + callee
+
+    def test_capability_ordering_gates_the_second_effect(
+            self) -> None:
+        """With the capability word present on the frame the callee must
+        create the second effect cell; without it the cell is never
+        created at the boundary - effect ordering is a composed fact
+        the per-program shape scan cannot observe."""
+        out_disp = 40
+        present, _, mem_present = _trace_memory(
+            self._capability_gated_body(out_disp, capability=8), {})
+        absent, _, mem_absent = _trace_memory(
+            self._capability_gated_body(out_disp, capability=0), {})
+        self.assertEqual(present[5], 0x55,
+                         "effect 1 must follow the real callee")
+        self.assertEqual(present[6], 0x55,
+                         "the gated effect must follow the real word")
+        self.assertEqual(
+            mem_present.get((0, out_disp + 8)), 0x55,
+            "the capability must gate the second effect cell")
+        self.assertEqual(absent[5], 0x55,
+                         "effect 1 must still follow the real callee")
+        self.assertNotIn(
+            (0, out_disp + 8), mem_absent,
+            "without the capability the second effect cell must never be "
+            "created at the boundary")
+        self.assertNotEqual(
+            present[6], absent[6],
+            "capability ordering must be a composed fact")
+
+
 if __name__ == "__main__":
     unittest.main()
