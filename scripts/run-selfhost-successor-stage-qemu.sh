@@ -270,7 +270,7 @@ grep -F "handoff_bridge=GENERATED_RX_ALIAS root_publication=NOT_PERFORMED " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_portal_abi=$component_probe_portal_abi component_probe_idle_portal=$component_probe_idle_portal component_probe_idle_portal_abi=$component_probe_idle_portal_abi " \
 	"$RESULT_DIR/runtime-probe.log"
-grep -F "component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_entry_state=$component_probe_entry_state component_probe_data_loads=$component_probe_data_loads component_probe_data_stores=$component_probe_data_stores " \
+grep -F "component_probe_store_bytes=$component_probe_store_bytes component_probe_entry_state=$component_probe_entry_state component_probe_data_loads=$component_probe_data_loads component_probe_data_stores=$component_probe_data_stores " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "component_probe_store=$component_probe_store component_probe_store_resource=$component_probe_store_identity component_probe_store_bytes=$component_probe_store_bytes " \
 	"$RESULT_DIR/runtime-probe.log"
