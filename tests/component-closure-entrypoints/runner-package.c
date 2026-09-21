@@ -40,10 +40,14 @@
 #define SYMBOL_TWO "entry_two"
 #define METHOD_ONE 16U
 #define METHOD_TWO 47U
+/* Stable dispatch handles: the roles the two entrypoints publish as. */
+#define ROLE_ONE 0x43414c4c524f4c45ULL
+#define ROLE_TWO 0x43414c4c524f4c46ULL
 
 struct member_state {
 	const char *section;
 	const char *symbol;
+	uint64_t role_type;
 	uint32_t method;
 	struct ebpfos_program_load_opts opts;
 	uint8_t digest[EBPFOS_PACKAGE_DIGEST_SIZE];
@@ -152,9 +156,12 @@ static void manifest_text(const struct member_state *members, size_t count,
 
 		used += snprintf(output + used, capacity - used,
 				 "%s{\"section\":\"%s\",\"symbol\":\"%s\","
-				 "\"methods\":[%u],\"load_image_sha256\":\"",
+				 "\"role_type\":%llu,\"methods\":[%u],"
+				 "\"load_image_sha256\":\"",
 				 index ? "," : "", member->section,
-				 member->symbol, member->method);
+				 member->symbol,
+				 (unsigned long long)member->role_type,
+				 member->method);
 		for (byte = 0; byte < EBPFOS_PACKAGE_DIGEST_SIZE; byte++)
 			used += snprintf(output + used, capacity - used, "%02x",
 					 member->digest[byte]);
@@ -168,8 +175,8 @@ static void manifest_text(const struct member_state *members, size_t count,
 int main(void)
 {
 	struct member_state members[2] = {
-		{ ENTRY_ONE, SYMBOL_ONE, METHOD_ONE, { 0 }, { 0 }, 0 },
-		{ ENTRY_TWO, SYMBOL_TWO, METHOD_TWO, { 0 }, { 0 }, 0 },
+		{ ENTRY_ONE, SYMBOL_ONE, ROLE_ONE, METHOD_ONE, { 0 }, { 0 }, 0 },
+		{ ENTRY_TWO, SYMBOL_TWO, ROLE_TWO, METHOD_TWO, { 0 }, { 0 }, 0 },
 	};
 	const struct ebpfos_program_member program_members[2] = {
 		{ ENTRY_ONE, &members[0].opts },

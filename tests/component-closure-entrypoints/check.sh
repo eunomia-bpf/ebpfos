@@ -53,3 +53,21 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
 	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" \
 	-o "$tmp/runner-package"
+
+# The package-to-dispatcher ABI bridge is host-checkable: the serializers must
+# satisfy every condition the kernel's validators enforce, byte for byte.
+cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
+	"$root/tests/component-closure-entrypoints/test-dispatch-abi.c" \
+	"$root/cmd/ebpfos-package.c" "$root/cmd/ebpfos-json.c" \
+	-o "$tmp/test-dispatch-abi"
+"$tmp/test-dispatch-abi"
+
+# And the production dispatch runner must build, so a manifest/dispatcher
+# prototype break fails without needing a kernel.
+cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	-DDISPATCH_CALL_BTF_ID=1 -DDISPATCH_PUBLISH_BTF_ID=2 \
+	-I"$root/cmd" -I"$root/kernel/include/uapi" \
+	"$root/tests/component-closure-entrypoints/runner-dispatch.c" \
+	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
+	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" \
+	-o "$tmp/runner-dispatch"

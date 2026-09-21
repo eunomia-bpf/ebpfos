@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/* Only referenced by pointer here; the loader includes the real definition. */
+struct bpf_insn;
+
 /* Mirrors the pinned kernel fork without depending on the host's bpf.h. */
 #define EBPFOS_BPF_F_PROVIDER (1U << 8)
 #define EBPFOS_BPF_F_META (1U << 9)
@@ -123,6 +126,25 @@ int ebpfos_load_program(const char *path, const char *section,
 int ebpfos_load_program_snapshot(const void *data, size_t size,
 				 const char *source, const char *section,
 				 const struct ebpfos_program_load_opts *opts);
+
+/*
+ * Build the exact BPF_PROG_LOAD image for one entrypoint without loading it.
+ *
+ * This is the same code path the loader uses: the entrypoint's reachable
+ * BPF-to-BPF subprogram closure is extracted from the object and appended,
+ * then every relocation is resolved against the resulting image.  It exists so
+ * a package manifest can be measured against, and bound to, the bytes that
+ * will actually be loaded rather than against a second, independent estimate.
+ *
+ * On success the caller owns *instructions and must free it.  On failure
+ * errno is ENOEXEC for a malformed object or an unsupported relocation, EINVAL
+ * for a malformed argument.
+ */
+int ebpfos_build_program_image(const void *data, size_t size,
+			       const char *source, const char *section,
+			       const struct ebpfos_program_load_opts *opts,
+			       struct bpf_insn **instructions,
+			       size_t *instruction_count);
 
 /*
  * Independently verify every member against one immutable ELF snapshot.

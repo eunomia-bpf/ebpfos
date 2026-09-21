@@ -938,11 +938,12 @@ static void record_verifier_diagnostic(
 		diagnostic->capture_truncated = 1;
 }
 
-int ebpfos_load_program_snapshot(const void *data, size_t size,
-				 const char *source, const char *section,
-				 const struct ebpfos_program_load_opts *opts)
+int ebpfos_build_program_image(const void *data, size_t size,
+			       const char *source, const char *section,
+			       const struct ebpfos_program_load_opts *opts,
+			       struct bpf_insn **instructions_out,
+			       size_t *instruction_count_out)
 {
-	static const char license[] = "GPL";
 	const Elf64_Ehdr *header;
 	const Elf64_Shdr *sections;
 	const Elf64_Shdr *program;
@@ -950,28 +951,15 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	struct ebpfos_image_section image_sections[2];
 	struct ebpfos_closure_image closure_image = { 0 };
 	unsigned int image_count = 0;
-	union bpf_attr attr = { 0 };
 	struct bpf_insn *instructions = NULL;
-	char *log = NULL;
-	size_t log_size = 0;
-	size_t instruction_count;
 	size_t entry_count;
-	unsigned int program_index;
+	size_t instruction_count;
+	unsigned int program_index = 0;
 	unsigned int closure_index = 0;
-	bool log_truncated = false;
-	int fd = -1;
-	int load_errno = 0;
+	int rc;
 
-	if (opts && opts->diagnostic) {
-		opts->diagnostic->log_size = 0;
-		opts->diagnostic->kernel_log_true_size = 0;
-		opts->diagnostic->load_errno = 0;
-		opts->diagnostic->kernel_log_truncated = 0;
-		opts->diagnostic->capture_truncated = 0;
-		if (opts->diagnostic->log && opts->diagnostic->log_capacity)
-			opts->diagnostic->log[0] = '\0';
-	}
-	if (!data || !size || !source || !section || !opts) {
+	if (!data || !size || !source || !section || !opts ||
+	    !instructions_out || !instruction_count_out) {
 		errno = EINVAL;
 		return -1;
 	}
@@ -980,9 +968,7 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	if (!program || !program->sh_size ||
 	    program->sh_size % sizeof(struct bpf_insn)) {
 		errno = ENOEXEC;
-		fprintf(stderr, "%s: invalid or missing section %s\n", source,
-			section);
-		goto out;
+		return -1;
 	}
 	entry_count = program->sh_size / sizeof(struct bpf_insn);
 	instruction_count = entry_count;
@@ -1010,7 +996,7 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 			errno = ENOEXEC;
 			fprintf(stderr, "%s: malformed BPF-to-BPF closure in %s\n",
 				source, section);
-			goto out;
+			return -1;
 		}
 		closure_count = closure->sh_size / sizeof(struct bpf_insn);
 		if (build_closure_image(data, size, header, sections,
@@ -1024,7 +1010,7 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 			errno = ENOEXEC;
 			fprintf(stderr, "%s: unlinked BPF-to-BPF closure in %s\n",
 				source, section);
-			goto out;
+			return -1;
 		}
 		image_sections[image_count].index = closure_index;
 		image_sections[image_count].offset = entry_count;
@@ -1033,23 +1019,68 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 		instruction_count += closure_image.count;
 	}
 	instructions = malloc(instruction_count * sizeof(struct bpf_insn));
-	if (!instructions)
-		goto out;
+	if (!instructions) {
+		release_closure_image(&closure_image);
+		return -1;
+	}
 	memcpy(instructions, (const char *)data + program->sh_offset,
 	       program->sh_size);
 	if (image_count > 1)
 		memcpy(instructions + entry_count, closure_image.instructions,
 		       closure_image.count * sizeof(struct bpf_insn));
-	if (!sections || patch_relocations(data, size, header, sections,
+	rc = !sections ? -1 : patch_relocations(data, size, header, sections,
 					       instructions, instruction_count,
 					       image_sections, image_count,
 					       closure_image.map,
-					       closure_image.map_count, opts)) {
+					       closure_image.map_count, opts);
+	release_closure_image(&closure_image);
+	if (rc) {
 		errno = ENOEXEC;
 		fprintf(stderr, "%s: unsupported relocation in section %s\n",
 			source, section);
-		goto out;
+		free(instructions);
+		return -1;
 	}
+	*instructions_out = instructions;
+	*instruction_count_out = instruction_count;
+	return 0;
+}
+
+int ebpfos_load_program_snapshot(const void *data, size_t size,
+				 const char *source, const char *section,
+				 const struct ebpfos_program_load_opts *opts)
+{
+	static const char license[] = "GPL";
+	union bpf_attr attr = { 0 };
+	struct bpf_insn *instructions = NULL;
+	char *log = NULL;
+	size_t log_size = 0;
+	size_t instruction_count = 0;
+	bool log_truncated = false;
+	int fd = -1;
+	int load_errno = 0;
+
+	if (opts && opts->diagnostic) {
+		opts->diagnostic->log_size = 0;
+		opts->diagnostic->kernel_log_true_size = 0;
+		opts->diagnostic->load_errno = 0;
+		opts->diagnostic->kernel_log_truncated = 0;
+		opts->diagnostic->capture_truncated = 0;
+		if (opts->diagnostic->log && opts->diagnostic->log_capacity)
+			opts->diagnostic->log[0] = '\0';
+	}
+	if (!data || !size || !source || !section || !opts) {
+		errno = EINVAL;
+		return -1;
+	}
+	/*
+	 * Build the load image exactly once, through the shared builder, so a
+	 * package manifest that measures the same entrypoint is measuring the
+	 * bytes this load will hand to BPF_PROG_LOAD.
+	 */
+	if (ebpfos_build_program_image(data, size, source, section, opts,
+				       &instructions, &instruction_count))
+		goto out;
 	if (opts->load_image_sha256)
 		ebpfos_measure_load_image(instructions, instruction_count,
 					  opts->load_image_sha256);
@@ -1112,7 +1143,6 @@ out:
 	record_verifier_diagnostic(opts ? opts->diagnostic : NULL, log, log_size,
 				   attr.log_true_size, load_errno,
 				   fd < 0 && load_errno == ENOSPC);
-	release_closure_image(&closure_image);
 	free(instructions);
 	free(log);
 	if (fd < 0 && load_errno)

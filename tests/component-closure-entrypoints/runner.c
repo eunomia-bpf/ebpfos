@@ -35,12 +35,16 @@
 /* Methods are ordinary method ids; the fixture maps one method per entrypoint. */
 #define METHOD_ONE 16U
 #define METHOD_TWO 47U
+/* Stable dispatch handles: the roles the two entrypoints publish as. */
+#define ROLE_ONE 0x43414c4c524f4c45ULL
+#define ROLE_TWO 0x43414c4c524f4c46ULL
 #define EXPECTED_ONE 16
 #define EXPECTED_TWO 47
 
 struct loaded_entry {
 	const char *section;
 	const char *symbol;
+	uint64_t role_type;
 	uint32_t method;
 	int fd;
 	int program_id;
@@ -118,8 +122,10 @@ static void manifest_text(const struct loaded_entry *entries, size_t count,
 
 		used += snprintf(output + used, capacity - used,
 				 "%s{\"section\":\"%s\",\"symbol\":\"%s\","
-				 "\"methods\":[%u],\"load_image_sha256\":\"",
+				 "\"role_type\":%llu,\"methods\":[%u],"
+				 "\"load_image_sha256\":\"",
 				 index ? "," : "", entry->section, entry->symbol,
+				 (unsigned long long)entry->role_type,
 				 entry->method);
 		for (byte = 0; byte < EBPFOS_PACKAGE_DIGEST_SIZE; byte++)
 			used += snprintf(output + used, capacity - used,
@@ -135,8 +141,8 @@ static void manifest_text(const struct loaded_entry *entries, size_t count,
 int main(void)
 {
 	struct loaded_entry entries[2] = {
-		{ ENTRY_ONE, SYMBOL_ONE, METHOD_ONE, -1, 0, { 0 } },
-		{ ENTRY_TWO, SYMBOL_TWO, METHOD_TWO, -1, 0, { 0 } },
+		{ ENTRY_ONE, SYMBOL_ONE, ROLE_ONE, METHOD_ONE, -1, 0, { 0 } },
+		{ ENTRY_TWO, SYMBOL_TWO, ROLE_TWO, METHOD_TWO, -1, 0, { 0 } },
 	};
 	struct ebpfos_package_load_record records[2];
 	struct ebpfos_package package;
