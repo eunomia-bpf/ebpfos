@@ -1,0 +1,24 @@
+Authentic four-vCPU KVM run at parent 76c266a with the regenerated
+executor/runtime/donor chain.  The one-time authenticated component probe is
+unchanged: component probe entry state 145, fuel 25, idle portal 179, idle
+portal ABI 0, store 0x1000026d00ec.  Handoff preflight, state store, idle
+entry and component probe pass on all four CPUs; the guest emits
+EBPFOS_SELFHOST_SUCCESSOR_STAGE_PASS, the stage oracle, and arms root
+publication.
+
+76c266a removed the cold CPUHP prose re-entry from the post-publication loop.
+The prior run's asymmetric root-failure flags [1, -1, -1, 1] from the
+fuel-bounded probe re-entry no longer occur: this run's publication monitor
+reports no root failure at all.  Publication therefore progresses past the
+former frontier.
+
+The run now fails at the next stage: the canonical BusyBox launch stalls with
+launch_state=0, so successor_launch_if_ready never published launch state 1.
+Raw register/memory evidence is in busybox-launch-stall.json and
+monitor.raw.ndjson.  bench values: bpf_pc=0xffffffff90003700 (successor
+runtime object), native_pc=0xffffffff9077f04b, cr2=0x5ad340, cpl=0.
+
+No verifier limit or admission rule was weakened and no native business
+fallback was used.  A stage oracle is not acceptance: echo, cat /hello, shell
+echo+cat, pipeline/wc and successor-busybox-init have not emitted, and the
+original make kvm-test remains unmet.

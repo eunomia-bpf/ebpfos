@@ -1,0 +1,1 @@
+selfhost-publication-monitor: successor BusyBox launch stalled tuple=cpu:0,epoch:0,bpf_pc:0xffffffff90003700,native_pc:0xffffffff9077f04b,virtual:0xffffffff90003700,physical:0x2003700,root:busybox-canonical-exec,portal:0x444,object_kind:successor-runtime-object; launch_state:0,launch_result:0x0
