@@ -3117,11 +3117,15 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     for value in assembly_symbols:
         if value.get("name"):
             assembly_symbols_by_name[value["name"]].append(value)
+    carried_symbols_by_name = collections.defaultdict(list)
+    for value in (*bpf_symbols, *koperation_symbols, *assembly_symbols):
+        if value.get("name"):
+            carried_symbols_by_name[value["name"]].append(value)
     static_binding_by_symbol = {}
     for binding in static_bindings:
         trampoline_matches = assembly_symbols_by_name.get(
             binding.get("trampoline_symbol"), ())
-        configuration_matches = assembly_symbols_by_name.get(
+        configuration_matches = carried_symbols_by_name.get(
             binding.get("configuration_symbol"), ())
         if len(trampoline_matches) != 1 or len(configuration_matches) != 1:
             fail("static-call carried symbol is not unique")
