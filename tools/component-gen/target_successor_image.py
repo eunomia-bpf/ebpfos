@@ -4603,8 +4603,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             b"".join(source_component.canonical(value)
                      for value in static_bindings))
         (stage / "assembly-object-inputs.ndjson").write_bytes(
-            b"".join(source_component.canonical(value)
-                     for value, _ in assembly_inputs))
+            b"".join(source_component.canonical({
+                key: item for key, item in value.items()
+                if key != "metadata_object"
+            }) for value, _ in assembly_inputs))
         (stage / "runtime-section-layout.ndjson").write_bytes(
             b"".join(source_component.canonical(value)
                      for value in runtime_layout))
