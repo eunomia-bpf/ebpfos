@@ -25,6 +25,7 @@
 #endif
 
 #define REQUEST_VERSION 6U
+#define REQUEST_BTF_VERSION 7U
 #define ARTIFACT_VERSION 4U
 #define MAX_ARENAS 8U
 #define MAX_KFUNC_RELOCATIONS 512U
@@ -56,7 +57,7 @@ struct upstream_jit_request {
 	uint32_t bounded_memory_kop_btf_id;
 	uint64_t bounded_memory_kop_payload;
 	uint32_t bounded_memory_kop_instruction_index;
-	uint32_t bounded_memory_kop_reserved;
+	uint32_t program_btf_bytes;
 };
 
 struct upstream_jit_artifact {
@@ -498,7 +499,9 @@ int main(int argc, char **argv)
 	unsigned char request_digest[32];
 	void *input, *log, *xlated, *jited;
 	int maps[MAX_ARENAS];
-	int input_fd, output_fd, program_fd;
+	int input_fd, output_fd, program_fd, btf_fd;
+	void *program_btf, *func_info;
+	uint32_t func_info_count;
 	int silent_load_errno = 0, diagnostic_load_errno = 0;
 	unsigned int index;
 
@@ -516,7 +519,8 @@ int main(int argc, char **argv)
 		return fail("request-map", NULL);
 	request = input;
 	if (memcmp(request->magic, request_magic, sizeof(request_magic)) ||
-	    request->version != REQUEST_VERSION ||
+	    (request->version != REQUEST_VERSION &&
+	     request->version != REQUEST_BTF_VERSION) ||
 	    request->header_bytes != sizeof(*request) ||
 	    request->program_offset != sizeof(*request) ||
 	    !request->instruction_count || request->arena_count > MAX_ARENAS ||
@@ -540,12 +544,22 @@ int main(int argc, char **argv)
 	      !request->bounded_memory_kop_instruction_index)) ||
 	    (request->bounded_memory_kop_count &&
 	     request->bounded_memory_kop_payload > INT32_MAX) ||
-	    request->bounded_memory_kop_reserved ||
+	    (request->version == REQUEST_VERSION && request->program_btf_bytes) ||
 	    request->program_offset +
-		(uint64_t)request->instruction_count * sizeof(*instructions) !=
-		(uint64_t)status.st_size)
+		(uint64_t)request->instruction_count * sizeof(*instructions) +
+		request->program_btf_bytes > (uint64_t)status.st_size ||
+	    ((uint64_t)status.st_size - request->program_offset -
+	     (uint64_t)request->instruction_count * sizeof(*instructions) -
+	     request->program_btf_bytes) % sizeof(struct bpf_func_info))
 		return fail("request-abi", NULL);
 	instructions = (void *)((unsigned char *)input + request->program_offset);
+	program_btf = (unsigned char *)instructions +
+		request->instruction_count * sizeof(*instructions);
+	func_info = (unsigned char *)program_btf + request->program_btf_bytes;
+	func_info_count = ((unsigned char *)input + status.st_size -
+			   (unsigned char *)func_info) / sizeof(struct bpf_func_info);
+	if (request->program_btf_bytes && !func_info_count)
+		return fail("request-func-info", NULL);
 	for (index = 0; index < MAX_KFUNC_RELOCATIONS; index++) {
 		uint32_t instruction_index =
 			request->kfunc_instruction_indices[index];
@@ -731,11 +745,30 @@ int main(int argc, char **argv)
 		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	if (log == MAP_FAILED)
 		return fail("log-map", NULL);
+	btf_fd = -1;
+	if (request->program_btf_bytes) {
+		attr = (union bpf_attr) { 0 };
+		attr.btf = (uint64_t)(uintptr_t)program_btf;
+		attr.btf_size = request->program_btf_bytes;
+		attr.btf_log_buf = (uint64_t)(uintptr_t)log;
+		attr.btf_log_size = LOG_BYTES;
+		attr.btf_log_level = 1;
+		btf_fd = bpf_syscall(BPF_BTF_LOAD, &attr);
+		if (btf_fd < 0)
+			return fail("upstream-btf-load", log);
+	}
+	attr = (union bpf_attr) { 0 };
 	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
 	attr.prog_flags = BPF_F_SLEEPABLE | BPF_F_EBPFOS_INVARIANTS;
 	attr.insn_cnt = request->instruction_count;
 	attr.insns = (uint64_t)(uintptr_t)instructions;
 	attr.license = (uint64_t)(uintptr_t)license;
+	if (btf_fd >= 0) {
+		attr.prog_btf_fd = btf_fd;
+		attr.func_info_rec_size = sizeof(struct bpf_func_info);
+		attr.func_info = (uint64_t)(uintptr_t)func_info;
+		attr.func_info_cnt = func_info_count;
+	}
 	attr.log_buf = (uint64_t)(uintptr_t)log;
 	attr.log_size = LOG_BYTES;
 	/* The log is diagnostics. A canonical program's log does not fit any
@@ -750,6 +783,11 @@ int main(int argc, char **argv)
 	program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
 	if (program_fd < 0) {
 		silent_load_errno = errno;
+		/* BTF_LOAD can leave a successful type dump in this shared
+		 * buffer.  Clear it before asking PROG_LOAD for its own verdict,
+		 * otherwise an early func_info rejection is hidden by stale BTF.
+		 */
+		memset(log, 0, LOG_BYTES);
 		attr.log_buf = (uint64_t)(uintptr_t)log;
 		attr.log_size = LOG_BYTES;
 		attr.log_level = 1;

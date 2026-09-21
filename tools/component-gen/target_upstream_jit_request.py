@@ -28,6 +28,7 @@ import target_successor_image
 
 
 FORMAT_VERSION = 6
+BTF_FORMAT_VERSION = 7
 MAGIC = b"EBPFJIT1"
 BPF_JMP = 0x05
 BPF_JMP32 = 0x06
@@ -80,6 +81,12 @@ BPF_PSEUDO_KOP_CALL = 4
 BPF_FUNC_KTIME_GET_NS = 5
 STT_FUNC = 2
 HEADER = struct.Struct("<8sIIIIQ8QIIII512I2IQ32IIIQII")
+BTF_MAGIC = 0xeb9f
+BTF_KIND_INT = 1
+BTF_KIND_FUNC = 12
+BTF_KIND_FUNC_PROTO = 13
+BTF_FUNC_STATIC = 0
+BTF_FUNC_GLOBAL = 1
 MAX_ARENAS = 8
 MAX_KFUNC_RELOCATIONS = 512
 MAX_TERMINAL_KOP_PAIRS = 32
@@ -112,6 +119,119 @@ class RequestError(ValueError):
 
 def fail(message: str) -> None:
     raise RequestError(message)
+
+
+def llvm_function_abi_profiles(
+        paths: Sequence[pathlib.Path]) -> dict[str, dict[str, Any]]:
+    """Read the verifier-visible scalar ABI from authenticated LLVM defs.
+
+    Opaque pointers deliberately remain ineligible here: a global BPF
+    prototype has to state a concrete accessible extent (or an arena tag),
+    neither of which can be invented from ``ptr``.  Such boundaries keep the
+    existing verifier projection until an LLVM sidecar supplies that contract.
+    """
+    name = r"[A-Za-z$._][A-Za-z0-9$._-]*"
+    definition = re.compile(
+        rf"^define\s+(?P<prefix>[^@\n]*)@(?P<name>{name})\((?P<args>[^)]*)\)")
+    integer = re.compile(r"^i(?P<bits>[1-9][0-9]*)$")
+    profiles: dict[str, dict[str, Any]] = {}
+    for path in paths:
+        source_identity = source_component.sha256_file(path)
+        with path.open(encoding="utf-8") as source:
+            for raw_line in source:
+                line = raw_line.rstrip("\n")
+                match = definition.match(line)
+                if match is None:
+                    continue
+                function = match.group("name")
+                if function in profiles:
+                    fail("LLVM function ABI identity is ambiguous")
+                prefix_tokens = match.group("prefix").split()
+                return_token = next(
+                    (token for token in reversed(prefix_tokens)
+                     if token == "void" or token == "ptr" or
+                     integer.match(token)), None)
+                args = []
+                eligible = return_token == "void" or bool(
+                    return_token and integer.match(return_token))
+                argument_text = match.group("args").strip()
+                if argument_text:
+                    for argument in argument_text.split(","):
+                        token = argument.strip().split()[0]
+                        bits = integer.match(token)
+                        args.append({"kind": "integer" if bits else "pointer"
+                                     if token == "ptr" else "unsupported",
+                                     "bits": int(bits.group("bits")) if bits else None})
+                        eligible = eligible and bits is not None
+                profiles[function] = {
+                    "function": function,
+                    "returns_void": return_token == "void",
+                    "return_bits": (int(integer.match(return_token).group("bits"))
+                                    if return_token and integer.match(return_token)
+                                    else None),
+                    "arguments": args,
+                    "global_scalar_abi_eligible": eligible and len(args) <= 5,
+                    "source_artifact_sha256": source_identity,
+                    "definition_line_sha256": source_component.sha256_bytes(
+                        line.encode()),
+                }
+    return profiles
+
+
+def program_btf(global_functions: Sequence[Mapping[str, Any]],
+                subprogram_entries: Sequence[int] | None = None
+                ) -> tuple[bytes, bytes]:
+    """Build minimal BTF and func_info for scalar-only global subprograms."""
+    strings = bytearray(b"\0")
+    string_offsets: dict[str, int] = {"": 0}
+    types = bytearray()
+    type_count = 0
+
+    def string_offset(value: str) -> int:
+        if value not in string_offsets:
+            string_offsets[value] = len(strings)
+            strings.extend(value.encode() + b"\0")
+        return string_offsets[value]
+
+    def add_type(name: str, kind: int, vlen: int, size_type: int,
+                 extra: bytes = b"") -> int:
+        nonlocal type_count
+        type_count += 1
+        types.extend(struct.pack("<III", string_offset(name),
+                                 kind << 24 | vlen, size_type))
+        types.extend(extra)
+        return type_count
+
+    u64 = add_type("u64", BTF_KIND_INT, 0, 8,
+                   struct.pack("<I", 64))
+    globals_by_instruction = {value["instruction"]: value
+                              for value in global_functions}
+    if len(globals_by_instruction) != len(global_functions):
+        fail("global BTF subprogram instruction is duplicated")
+    entries = sorted(set(subprogram_entries or
+                         ([0] + list(globals_by_instruction))))
+    if not entries or entries[0] != 0:
+        fail("BTF func_info lacks the main program entry")
+    missing_globals = set(globals_by_instruction) - set(entries)
+    if missing_globals:
+        fail("global BTF subprogram is absent from func_info")
+    records = []
+    for index, instruction in enumerate(entries):
+        value = globals_by_instruction.get(instruction)
+        arguments = value["arguments"] if value is not None else []
+        params = b"".join(struct.pack("<II", string_offset(f"arg{slot}"), u64)
+                          for slot, _ in enumerate(arguments))
+        proto = add_type("", BTF_KIND_FUNC_PROTO, len(arguments),
+                         0 if value is not None and value["returns_void"]
+                         else u64, params)
+        linkage = BTF_FUNC_GLOBAL if value is not None else BTF_FUNC_STATIC
+        func = add_type(f"ebpfos_{'global' if value is not None else 'static'}_{index}",
+                        BTF_KIND_FUNC, linkage, proto)
+        records.append((instruction, func))
+    header = struct.pack("<HBBIIIII", BTF_MAGIC, 1, 0, 24, 0, len(types),
+                         len(types), len(strings))
+    func_info = b"".join(struct.pack("<II", *record) for record in records)
+    return header + types + strings, func_info
 
 
 def indirect_call_register(instruction: bytes) -> int:
@@ -208,7 +328,8 @@ def root_function(functions: Sequence[Mapping[str, Any]], root: str) -> Mapping[
 
 def maximum_verifier_call_frames(program: bytes,
                                  subprogram_entries: Sequence[int],
-                                 kfunc_instructions: set[int]) -> int:
+                                 kfunc_instructions: set[int],
+                                 global_entries: set[int] | None = None) -> int:
     if not program or len(program) & 7:
         fail("upstream verifier call graph is not aligned canonical BPF")
     instruction_count = len(program) // 8
@@ -236,6 +357,8 @@ def maximum_verifier_call_frames(program: bytes,
     visiting: set[int] = set()
     depths: dict[int, int] = {}
 
+    globals_set = global_entries or set()
+
     def depth(entry: int) -> int:
         if entry in visiting:
             fail("upstream verifier call graph is recursive")
@@ -244,7 +367,10 @@ def maximum_verifier_call_frames(program: bytes,
         visiting.add(entry)
         value = 1
         for target in edges[entry]:
-            value = max(value, 1 + depth(target))
+            # Upstream resets its consecutive static-frame count at a global
+            # subprogram boundary; mirror that frozen verifier ABI here.
+            value = max(value, (1 if target in globals_set else 1 +
+                                depth(target)))
         visiting.remove(entry)
         depths[entry] = value
         return value
@@ -8757,8 +8883,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  pointer_provenance: Mapping[str, Any], cpu: int,
                  percpu_delta: int, root: str,
                  runtime_constant_relations: Sequence[Mapping[str, Any]] = (),
-                 bounded_memset_kfunc_btf_id: int = 0) -> tuple[
+                 bounded_memset_kfunc_btf_id: int = 0,
+                 llvm_abi_profiles: Mapping[str, Mapping[str, Any]] | None = None
+                 ) -> tuple[
                      bytes, dict[str, Any]]:
+    llvm_abi_profiles = llvm_abi_profiles or {}
     functions, by_identity = canonical_functions(symbols)
     starts = [value["arena_offset"] for value in functions]
     raw_symbols = {value["id"]: value for value in symbols
@@ -8839,6 +8968,19 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 frontier.append(provider)
     selected = [entry] + [value for value in functions
                           if value["id"] in reached and value is not entry]
+    scalar_abi_by_component: dict[str, Mapping[str, Any]] = {}
+    for owner in selected:
+        profiles = [llvm_abi_profiles[alias]
+                    for alias in owner.get("aliases", [])
+                    if alias in llvm_abi_profiles and
+                    llvm_abi_profiles[alias]["global_scalar_abi_eligible"]]
+        identities = {
+            (profile["returns_void"], profile["return_bits"],
+             tuple((argument["kind"], argument["bits"])
+                   for argument in profile["arguments"]))
+            for profile in profiles}
+        if len(identities) == 1:
+            scalar_abi_by_component[owner["id"]] = profiles[0]
     memset_components = [
         value for value in selected
         if MEMSET_COMPONENT in value.get("aliases", [])]
@@ -9419,6 +9561,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if value["id"] != entry["id"] and
         not any(place in preserved_places
                 for _, place in in_edges.get(value["id"], [])))
+    global_component_ids = {
+        provider_id for place, (_owner_id, provider_id) in edge_owners.items()
+        if place in preserved_places and provider_id in scalar_abi_by_component and
+        provider_id != entry["id"]}
     if len(forest_roots) > 0x7fff:
         fail("upstream verifier registration forest exceeds BPF jump range")
 
@@ -12885,18 +13031,31 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 True,
             "native_fallback": 0,
         })
-    subprogram_entries = {offset // 8 for offset in entry_offsets.values()}
-    if bounded_scalar_entry is not None:
-        subprogram_entries.add(bounded_scalar_entry // 8)
-    if pointer_result_entry is not None:
-        subprogram_entries.add(pointer_result_entry // 8)
-    if pointer_result_word_entry is not None:
-        subprogram_entries.add(pointer_result_word_entry // 8)
-    if bounded_memset_stub is not None:
-        subprogram_entries.add(bounded_memset_stub // 8)
+    # BTF func_info must enumerate exactly the subprograms the verifier
+    # discovers from the final instruction stream.  Transformations above can
+    # add or remove shared stubs after component layout is assigned, so derive
+    # the authoritative set from real pseudo-call targets rather than layout
+    # declarations.
+    subprogram_entries = {0}
+    kfunc_instruction_set = {record["instruction"] for record in kfunc_calls}
+    for instruction in range(len(program) // 8):
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", program, instruction * 8)
+        if (opcode == BPF_CALL and registers >> 4 == BPF_PSEUDO_CALL and
+                instruction not in kfunc_instruction_set):
+            subprogram_entries.add(instruction + 1 + immediate)
+    global_functions = [{
+        **scalar_abi_by_component[identity],
+        "component_identity": identity,
+        "instruction": entry_offsets[identity] // 8,
+        "linkage": "BTF_FUNC_GLOBAL",
+    } for identity in sorted(global_component_ids,
+                             key=lambda value: entry_offsets[value])
+      if entry_offsets[identity] // 8 in subprogram_entries]
+    global_entries = {value["instruction"] for value in global_functions}
     verifier_call_frames = maximum_verifier_call_frames(
         bytes(program), sorted(subprogram_entries),
-        {record["instruction"] for record in kfunc_calls})
+        kfunc_instruction_set, global_entries)
     if verifier_call_frames > UPSTREAM_MAX_CALL_FRAMES:
         fail("upstream verifier call-frame limit is exceeded")
     metadata = {
@@ -12911,6 +13070,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "upstream_call_depth_max": max(frame.values()),
         "upstream_call_frames_max": verifier_call_frames,
         "upstream_call_frames_limit": UPSTREAM_MAX_CALL_FRAMES,
+        "btf_global_functions": global_functions,
+        "btf_subprogram_instructions": sorted(subprogram_entries),
         "upstream_pointer_result_call_frames_reserved":
             VERIFIER_POINTER_RESULT_CALL_FRAMES,
         "upstream_bounded_scalar_call_frames_reserved":
@@ -13612,6 +13773,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     pointer_names = llvm_pointer_globals(llvm_paths)
     pointer_function_names = llvm_pointer_functions(llvm_paths)
     llvm_return_profiles = llvm_function_return_profiles(llvm_paths)
+    llvm_abi_profiles = llvm_function_abi_profiles(llvm_paths)
     ptrtoint_function_names = llvm_ptrtoint_functions(llvm_paths)
     pointer_integer_relations = llvm_pointer_integer_relations(llvm_paths)
     nonnull_select_pointer_calls = llvm_nonnull_select_pointer_calls(llvm_paths)
@@ -13728,7 +13890,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         pointer_provenance,
         args.cpu, percpu["percpu_delta"], args.root,
         runtime_constant_relations=llvm_runtime_constant_relations(llvm_paths),
-        bounded_memset_kfunc_btf_id=args.bounded_memset_kfunc_btf_id)
+        bounded_memset_kfunc_btf_id=args.bounded_memset_kfunc_btf_id,
+        llvm_abi_profiles=llvm_abi_profiles)
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
@@ -13797,7 +13960,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     terminal_instruction_indices.extend(
         [0] * (MAX_TERMINAL_KOP_PAIRS -
                len(terminal_instruction_indices)))
-    header = HEADER.pack(MAGIC, FORMAT_VERSION, HEADER.size,
+    emit_btf = bool(getattr(args, "btf_global_functions", False))
+    if emit_btf:
+        btf, func_info = program_btf(metadata["btf_global_functions"],
+                                     metadata["btf_subprogram_instructions"])
+    else:
+        btf, func_info = b"", b""
+    request_version = BTF_FORMAT_VERSION if emit_btf else FORMAT_VERSION
+    header = HEADER.pack(MAGIC, request_version, HEADER.size,
                          len(program) // 8, len(metadata["arenas"]),
                          HEADER.size, *arena_sizes,
                          len(kfunc_relocations),
@@ -13808,13 +13978,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                          terminal_payload, *terminal_instruction_indices,
                          1, bounded_memory["kfunc_btf_id"],
                          bounded_memory["payload"],
-                         bounded_memory["call_instruction"], 0)
-    request = header + program
+                         bounded_memory["call_instruction"], len(btf))
+    request = header + program + btf + func_info
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-upstream-jit-request-", dir=output.parent))
     try:
         (stage / "upstream-jit-request.bin").write_bytes(request)
         (stage / "program.bpf.bin").write_bytes(program)
+        if emit_btf:
+            (stage / "program.btf.bin").write_bytes(btf)
+            (stage / "program.func-info.bin").write_bytes(func_info)
         request_sha256 = source_component.sha256_bytes(request)
         request_identity = source_component.stable_id(
             "upstream-linux-bpf-verifier-x86-jit-request-v4",
@@ -13964,7 +14137,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "publication_ready": False, "execution_ready": False,
             "unknown": 0, "native_fallback": 0,
         }
-        for name in ("upstream-jit-request.bin", "program.bpf.bin"):
+        names = ["upstream-jit-request.bin", "program.bpf.bin"]
+        if emit_btf:
+            names.extend(["program.btf.bin", "program.func-info.bin"])
+        for name in names:
             path = stage / name
             manifest["artifacts"][name] = {
                 "file": name, "bytes": path.stat().st_size,
@@ -13990,6 +14166,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--pointer-provenance", required=True)
     parser.add_argument("--bounded-memset-kfunc-btf-id", required=True,
                         type=int)
+    parser.add_argument("--btf-global-functions", action="store_true",
+                        help="experimentally attach scalar global FUNC BTF")
     parser.add_argument("--output", required=True)
     return parser.parse_args(argv)
 
