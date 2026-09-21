@@ -2166,31 +2166,48 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
         if section is None or update["type"] != 4:
             fail("static-call update relocation is malformed")
         call_offset = update["offset"]
-        if call_offset < 23 or call_offset > section["size"] - 4:
+        if call_offset < 19 or call_offset > section["size"] - 4:
             fail("static-call update sequence escapes its section")
         start = section["offset"]
         data = parsed["data"][start:start + section["size"]]
         if data[call_offset - 1] not in {0xe8, 0xe9}:
             fail("static-call update is not an x86 call or tail jump")
+        # Some ordinary dynamic updates carry their key and trampoline through
+        # predecessor blocks.  They remain part of the assembly semantics, but
+        # are not a source-authenticated configured-target binding.
+        if (data[call_offset - 15:call_offset - 12] != b"\x48\xc7\xc7" or
+                data[call_offset - 8:call_offset - 5] != b"\x48\xc7\xc6"):
+            continue
         key = relocation_at.get((update["target_index"], call_offset - 12))
         trampoline = relocation_at.get((update["target_index"],
                                         call_offset - 5))
-        bases = [relocation_at[(update["target_index"], offset)]
-                 for offset in range(call_offset - 26, call_offset - 21)
-                 if (update["target_index"], offset) in relocation_at]
+        direct_base = relocation_at.get((update["target_index"],
+                                         call_offset - 19))
+        indirect_bases = [
+            relocation_at[(update["target_index"], offset)]
+            for offset in range(call_offset - 26, call_offset - 21)
+            if (update["target_index"], offset) in relocation_at]
+        direct = (direct_base is not None and
+                  data[call_offset - 22:call_offset - 19] == b"\x48\x8b\x15")
+        bases = [direct_base] if direct else indirect_bases
         if len(bases) != 1 or key is None or trampoline is None:
             fail("static-call update lacks authenticated metadata")
         base = bases[0]
         if (base["type"] != 2 or key["type"] != 11 or
                 trampoline["type"] != 11):
             fail("static-call update metadata relocation type differs")
-        if (data[base["offset"] - 3:base["offset"]] != b"\x48\x8b\x05" or
-                data[call_offset - 15:call_offset - 12] != b"\x48\xc7\xc7" or
-                data[call_offset - 8:call_offset - 5] != b"\x48\xc7\xc6"):
+        base_opcode = b"\x48\x8b\x15" if direct else b"\x48\x8b\x05"
+        if data[base["offset"] - 3:base["offset"]] != base_opcode:
             fail("static-call update metadata instruction differs")
         field_start = base["offset"] + 4
         field_end = call_offset - 15
-        if data[field_start:field_end] == b"\x48\x8b\x10":
+        if direct:
+            if not isinstance(base.get("addend"), int):
+                fail("direct static-call configuration addend is absent")
+            field_offset = base["addend"] + 4
+            if field_offset < 0:
+                fail("direct static-call configuration offset is negative")
+        elif data[field_start:field_end] == b"\x48\x8b\x10":
             field_offset = 0
         elif data[field_start:field_start + 3] == b"\x48\x8b\x50":
             field_offset = data[field_start + 3]
@@ -2201,7 +2218,7 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
             field_end = field_start + 7
         else:
             fail("static-call update does not load a configured target")
-        if field_end != call_offset - 15:
+        if not direct and field_end != call_offset - 15:
             fail("static-call update target load is not adjacent")
         if not all(value.get("symbol") for value in (base, key, trampoline)):
             fail("static-call update metadata symbol is absent")

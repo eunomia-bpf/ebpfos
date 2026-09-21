@@ -15,11 +15,11 @@ import target_successor_runtime as RUNTIME  # noqa: E402
 
 
 def relocation(offset: int, relocation_type: int, symbol: str,
-               symbol_index: int) -> dict[str, object]:
+               symbol_index: int, addend: int = 0) -> dict[str, object]:
     return {
         "target_index": 1, "offset": offset, "type": relocation_type,
         "symbol": symbol, "symbol_table_index": 7,
-        "symbol_index": symbol_index,
+        "symbol_index": symbol_index, "addend": addend,
     }
 
 
@@ -49,6 +49,34 @@ def main() -> int:
     assert binding["configuration_offset"] == 0x10
     assert binding["key_symbol"] == "static_call_key"
     assert binding["trampoline_symbol"] == "static_call_template"
+    direct_sequence = (b"\x48\x8b\x15\x00\x00\x00\x00" +
+                       b"\x48\xc7\xc7\x00\x00\x00\x00" +
+                       b"\x48\xc7\xc6\x00\x00\x00\x00" +
+                       b"\xe8\x00\x00\x00\x00")
+    direct = {
+        "data": direct_sequence,
+        "sections": [{"index": 1, "offset": 0,
+                      "size": len(direct_sequence)}],
+        "relocations": [
+            relocation(3, 2, "configured_provider", 11, 12),
+            relocation(10, 11, "static_call_key", 12),
+            relocation(17, 11, "static_call_template", 13),
+            relocation(22, 4, "__static_call_update", 14, -4),
+        ],
+    }
+    direct_binding = IMAGE.static_call_bindings(direct)[0]
+    assert direct_binding["configuration_symbol"] == "configured_provider"
+    assert direct_binding["configuration_offset"] == 16
+    unsafe_direct = {**direct, "data": b"\x48\x8b\x0d" + direct_sequence[3:]}
+    try:
+        IMAGE.static_call_bindings(unsafe_direct)
+    except IMAGE.ImageError:
+        pass
+    else:
+        raise AssertionError("unrecognised direct static-call load was accepted")
+    dynamic = {**direct, "data": direct_sequence[:7] + b"\x90" * 14 +
+               direct_sequence[-5:]}
+    assert IMAGE.static_call_bindings(dynamic) == []
     base = 0xFFFFFFFF90000000
     runtime = bytearray(128)
     runtime[0:8] = (base + 16).to_bytes(8, "little")
