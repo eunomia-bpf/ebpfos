@@ -252,6 +252,42 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                                     "extent can fall through"):
             request.component_verifier_unit(bytes(damaged), metadata, contract())
 
+    def test_accepts_closed_extent_with_terminal_backward_jump(self):
+        # The final physical instruction need not be EXIT.  This bounded CFG
+        # reaches an earlier EXIT through either edge, and its final JA has no
+        # fall-through edge beyond the authenticated subprogram extent.
+        program = (
+            instruction(0x05, offset=1) +
+            instruction(request.BPF_EXIT) +
+            instruction(0x15, offset=-2) +
+            instruction(0x05, offset=-3))
+        metadata = {
+            "component_layout": [{
+                "component_identity": "sha256:root",
+                "entry_instruction": 0, "body_instruction": 0,
+                "canonical_instructions": 4, "packed_instructions": 4,
+            }],
+            "btf_subprogram_instructions": [0],
+            "upstream_kfunc_relocations": [],
+            "authenticated_relations": [
+                {"identity": "kop:user-address"},
+                {"identity": "arena:bprm"},
+            ],
+        }
+        unit, manifest = request.component_verifier_unit(
+            program, metadata, contract())
+        self.assertEqual(unit, program)
+        self.assertEqual(manifest["restoration_instruction_map"],
+                         [0, 1, 2, 3])
+
+    def test_rejects_terminal_jump_outside_authenticated_extent(self):
+        program, metadata = self.fixture()
+        damaged = bytearray(program)
+        damaged[1 * 8:2 * 8] = instruction(0x05, offset=0)
+        with self.assertRaisesRegex(request.RequestError,
+                                    "jump leaves subprogram"):
+            request.component_verifier_unit(bytes(damaged), metadata, contract())
+
     def test_accepts_multiple_authenticated_identities_for_exact_body(self):
         program, metadata = self.fixture()
         alias = dict(metadata["component_layout"][0])

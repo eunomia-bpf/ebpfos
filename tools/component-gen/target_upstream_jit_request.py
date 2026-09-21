@@ -560,10 +560,22 @@ def component_verifier_unit(
         pending.extend(sorted(edges[identity] - reached, reverse=True))
     for identity in reached:
         record = by_identity[identity]
-        final_instruction = (record["body_instruction"] +
-                             record["verifier_instructions"] - 1)
-        if program[final_instruction * 8] != BPF_EXIT:
-            fail("component verifier unit subprogram extent can fall through")
+        start = record["body_instruction"]
+        end = start + record["verifier_instructions"]
+        for instruction in range(start, end):
+            opcode, _, offset, _ = struct.unpack_from(
+                "<BBhi", program, instruction * 8)
+            if opcode == BPF_EXIT:
+                continue
+            jump = opcode & 0x07 in {0x05, 0x06}
+            call = opcode == BPF_CALL
+            unconditional = jump and opcode & 0xf0 == 0
+            if jump and not call:
+                target = instruction + 1 + offset
+                if not start <= target < end:
+                    fail("component verifier unit jump leaves subprogram")
+            if not unconditional and instruction + 1 >= end:
+                fail("component verifier unit subprogram extent can fall through")
     ordered = [root] + sorted(reached - {root},
                               key=lambda value: by_identity[value][
                                   "body_instruction"])
