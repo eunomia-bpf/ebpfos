@@ -89,6 +89,25 @@ Unsupported ABI kinds, unbound pointer arguments, and more arguments than
 registers all fail closed. No function/address special case, invented scalar,
 or verifier change is involved.
 
+### Next frontier: unreached bounded loop in the entry component
+
+With the adapter, func_info and arena association fixed, the unit loads and
+verifies 507,983 instructions before the pinned verifier stops at
+`127: (1d) if r2 == r6 goto pc-47` with `The sequence of 8193 jumps is too
+complex` (`BPF_COMPLEXITY_LIMIT_JMP_SEQ` is 8192 in
+`kernel/kernel/bpf/verifier.c`). Unit pc 127 is aggregate pc 111889 inside
+`copy_strings`, byte-identical in both programs.
+
+This is a genuine frontier, not an artifact of the adapter: no projection
+family in the *aggregate* manifest names instruction 111889 either, and
+`bounded_byte_scan_loops` authentication covers only `strncat`, `strnchrnul`
+and `strnlen`, none of which is a component of this closure. The aggregate
+never reached it because it previously failed much earlier (131131) and
+because the unit is the first standalone program to run this component to
+exhaustion. The next step is to extend the generic bounded-loop projection to
+this authenticated loop shape (or prove no LLVM relation covers it and refuse
+it at compilation rather than at load), not to weaken the verifier.
+
 Never expose or commit assistant/GitHub credentials. Preserve unrelated work. If a
 dependency or experiment is blocked, continue with the nearest independent
 model, instrumentation, adapter, or test obligation instead of stopping.
