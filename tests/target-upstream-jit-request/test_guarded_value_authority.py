@@ -152,6 +152,7 @@ def _trace(body, reg):
             taken = {
                 JLT: regs.get(dst, 0) < imm,
                 JEQ: regs.get(dst, 0) == imm,
+                JNE: regs.get(dst, 0) != imm,
             }.get(opcode, False)
             i = i + 1 + off if taken else i + 1
             continue
@@ -231,6 +232,7 @@ def _trace_memory(body, reg, memory=None, lddw_bindings=None):
             taken = {
                 JLT: regs.get(dst, 0) < imm,
                 JEQ: regs.get(dst, 0) == imm,
+                JNE: regs.get(dst, 0) != imm,
             }.get(code, False)
             i = i + 1 + off if taken else i + 1
             continue
@@ -1198,6 +1200,165 @@ class CallerStackSelfPointerValueTest(unittest.TestCase):
             body, {9: 5, 1: 0x1000, 3: 0x2000, 10: 20})
         self.assertEqual(mem_taken.get((0x2000, 40)), 0x2000 + 48)
 
+def _two_object_join_body():
+    """A two-object join: two proven objects (r1, r3) each reach the
+    guarded conversion copy on a distinct edge, so the copy's value is a
+    pure function of *which* edge ran - not a constant a frozen single
+    value could stand in for.
+
+    Layout: ``0: JLT r9, 10 off=2 (fall=A, taken=B); 1: r7=r1 (A);
+    2: JA off=1; 3: r7=r3 (B); 4: r2=r7 (guarded copy); 5: r2&=0xffff;
+    6: r0=[r2-40]; 7: EXIT``.  Edge A carries r1, edge B carries r3.
+    """
+    return b"".join((
+        _ins(JLT, dst=9, off=2, imm=10),
+        _ins(MOV64_REG, dst=7, src=1),
+        _ins(JA, off=1),
+        _ins(MOV64_REG, dst=7, src=3),
+        _ins(MOV64_REG, dst=2, src=7),
+        _ins(AND64_IMM, dst=2, imm=0xffff),
+        _ins(LDX_DW, dst=0, src=2, off=-40),
+        _ins(EXIT),
+    ))
+
+
+def _two_consumer_body():
+    """One guarded value feeding two consumer GEP shifts.
+
+    Layout: ``0: JNE r1, 0 off=1 (non-NULL edge -> 2; NULL exit -> 1);
+    1: EXIT; 2: r2=r1 (guarded copy); 3: r3=r2; 4: r3<<=4 (consumer A
+    index); 5: r4=r2; 6: r4>>=2 (consumer B index); 7: r5=[r3-40];
+    8: r6=[r4-8]; 9: EXIT``.  Both consumer indices are bounded shifts
+    of the *same* runtime value; they diverge from each other as the
+    value moves.
+    """
+    return b"".join((
+        _ins(JNE, dst=1, off=1, imm=0),
+        _ins(EXIT),
+        _ins(MOV64_REG, dst=2, src=1),
+        _ins(MOV64_REG, dst=3, src=2),
+        _ins(LSH64_IMM, dst=3, imm=4),
+        _ins(MOV64_REG, dst=4, src=2),
+        _ins(RSH64_IMM, dst=4, imm=2),
+        _ins(LDX_DW, dst=5, src=3, off=-40),
+        _ins(LDX_DW, dst=6, src=4, off=-8),
+        _ins(EXIT),
+    ))
+
+
+def _two_offset_body():
+    """The same bounded index read through two consumer offsets.
+
+    Layout: ``0: JNE r1, 0 off=1 (non-NULL edge -> 2; NULL exit -> 1);
+    1: EXIT; 2: r2=r1; 3: r2&=0xffff; 4: r5=[r2-40] (cell A);
+    5: r6=[r2-8] (cell B); 6: EXIT``.  Consumer A and B read distinct
+    ``(index, offset)`` cells of the *same* index value - the offset is
+    what distinguishes them, not the index.
+    """
+    return b"".join((
+        _ins(JNE, dst=1, off=1, imm=0),
+        _ins(EXIT),
+        _ins(MOV64_REG, dst=2, src=1),
+        _ins(AND64_IMM, dst=2, imm=0xffff),
+        _ins(LDX_DW, dst=5, src=2, off=-40),
+        _ins(LDX_DW, dst=6, src=2, off=-8),
+        _ins(EXIT),
+    ))
+
+
+def _guarded_gate_body():
+    """A gate-level body with a JNE non-NULL guard, a guarded copy, and two
+    consumer GEP loads.
+
+    Layout: ``0: JNE r1, 0 off=1 (taken=non-NULL edge, fall=NULL exit);
+    1: EXIT; 2: r2=r1 (guarded copy); 3: r2&=0xffff; 4: r5=[r2-40];
+    5: r6=[r2-8]; 6: EXIT``.  The gate is a single-edge reachability
+    contract over the conversion; the two consumer offsets are downstream
+    of it and do not change the gate's answer.
+    """
+    return b"".join((
+        _ins(JNE, dst=1, off=1, imm=0),
+        _ins(EXIT),
+        _ins(MOV64_REG, dst=2, src=1),
+        _ins(AND64_IMM, dst=2, imm=0xffff),
+        _ins(LDX_DW, dst=5, src=2, off=-40),
+        _ins(LDX_DW, dst=6, src=2, off=-8),
+        _ins(EXIT),
+    ))
+
+
+class TwoObjectTwoConsumerValueSemanticsTest(unittest.TestCase):
+    """The requested generic pointer/integer conversion cases that the
+    committed suite leaves open: two *different* calling objects joining
+    one guarded copy, one guarded value feeding two consumers with
+    divergent shifts, the same index read through two consumer offsets,
+    and the gate's answer when a single guard dominates but the copy is
+    still value-dependent.
+
+    Each test pins a distinct executable fact, reusing this module's
+    value tracer, memory tracer, and the live gate predicates -
+    never re-stating a frozen value.
+    """
+
+    def test_two_objects_join_one_guarded_copy(self) -> None:
+        """Edge A carries r1, edge B carries r3 into the same guarded
+        copy; the copy's value is a pure function of which edge ran."""
+        body = _two_object_join_body()
+        fall, _ = _trace(body, {9: 20, 1: 0x1000, 3: 0x2000})
+        taken, _ = _trace(body, {9: 5, 1: 0x1000, 3: 0x2000})
+        self.assertEqual(fall[2], 0x1000 & 0xffff, "edge A must carry r1")
+        self.assertEqual(taken[2], 0x2000 & 0xffff, "edge B must carry r3")
+        self.assertNotEqual(fall[2], taken[2],
+                            "the join must be value-dependent, not a constant")
+
+    def test_one_value_two_consumers_diverge(self) -> None:
+        """A single guarded value drives two bounded consumer GEP shifts;
+        the shifts diverge from each other as the value moves."""
+        body = _two_consumer_body()
+        low, _ = _trace(body, {1: 0x100})
+        high, _ = _trace(body, {1: 0x1000})
+        self.assertEqual(low[3], (0x100 << 4) & MASK64, "consumer A is <<4")
+        self.assertEqual(low[4], 0x100 >> 2, "consumer B is >>2")
+        self.assertEqual(high[3], (0x1000 << 4) & MASK64, "consumer A is <<4")
+        self.assertEqual(high[4], 0x1000 >> 2, "consumer B is >>2")
+        # The two consumers of the *same* value must diverge from each
+        # other when the value moves; a frozen single value cannot hold
+        # both cells for two inputs.
+        self.assertNotEqual(low[3] ^ low[4], high[3] ^ high[4],
+                            "the consumer divergence must be value-dependent")
+
+    def test_same_index_two_consumer_offsets(self) -> None:
+        """With the same bounded index, two consumer offsets hit distinct
+        (index, offset) memory cells; the offset, not the index,
+        distinguishes them.  The real-memory tracer pins the cells."""
+        body = _two_offset_body()
+        memory = {(0x1000, -40): 0xA, (0x1000, -8): 0xB}
+        regs, _, mem = _trace_memory(body, {1: 0x1000}, memory=memory)
+        self.assertEqual(regs[2], 0x1000 & 0xffff, "the shared index")
+        self.assertEqual(regs[5], 0xA, "consumer A reads the -40 cell")
+        self.assertEqual(regs[6], 0xB, "consumer B reads the -8 cell")
+        self.assertNotEqual(regs[5], regs[6],
+                            "offset must distinguish the two consumers")
+
+    def test_gate_admits_guard_despite_two_consumers(self) -> None:
+        """The gate is a single-edge reachability contract over the
+        conversion: with two consumer loads downstream of a dominating
+        JNE guard, the gate still admits the guard - and the value tracer
+        shows the copy is value-dependent, not a frozen constant.  The
+        consumer offsets do not change the gate's answer."""
+        body = _guarded_gate_body()
+        owner = {"id": "t", "aliases": ["t"], "arena_offset": 0,
+                 "bytes": len(body)}
+        lineage = request.bpf_must_pointer_registers_before(
+            body, owner, set(), set(), 1 << 1)
+        self.assertEqual(
+            request.bpf_nonnull_guard_reaches(body, lineage, 0, 2, 1),
+            0,
+            "a single dominating guard must be admitted even with two consumers")
+        # The value side: the copy is a pure function of the runtime value.
+        fall, _ = _trace(body, {1: 0x1234})
+        self.assertEqual(fall[2], 0x1234 & 0xffff,
+                         "the copy must follow the runtime value, not a frozen constant")
 
 if __name__ == "__main__":
     unittest.main()
