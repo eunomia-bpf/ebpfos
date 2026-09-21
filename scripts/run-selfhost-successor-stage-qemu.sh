@@ -12,17 +12,44 @@ BZIMAGE="$KERNEL_OUT/arch/x86/boot/bzImage"
 LINEAGE="$KERNEL_OUT/ebpfos-target-config-lineage.json"
 RUNTIME_MANIFEST="$RUNTIME/runtime-image.manifest.json"
 SOURCE_ROOT=${SELFHOST_SOURCE_ROOT:-"$ROOT"}
+KVM_DEVICE=${SELFHOST_KVM_DEVICE:-/dev/kvm}
 
-test -c /dev/kvm
-test -s "$BZIMAGE"
-test -s "$INITRAMFS"
-test -s "$RUNTIME/successor-runtime.bin"
-test -s "$RUNTIME_MANIFEST"
-test -s "$CONTRACT/root-publication-transaction.bin"
-test -s "$CONTRACT/donor-contract.manifest.json"
-test -s "$LINEAGE"
-test -d "$SOURCE_ROOT/.git" || git -C "$SOURCE_ROOT" rev-parse --git-dir >/dev/null
-test ! -e "$RESULT_DIR"
+require_precondition()
+{
+	description=$1
+	shift
+	if "$@"; then
+		return 0
+	else
+		status=$?
+	fi
+	printf 'selfhost-successor-stage: precondition failed (status=%d): %s\n' \
+		"$status" "$description" >&2
+	return "$status"
+}
+
+require_precondition "KVM device is a character device: $KVM_DEVICE" \
+	test -c "$KVM_DEVICE"
+require_precondition "donor kernel image is non-empty: $BZIMAGE" \
+	test -s "$BZIMAGE"
+require_precondition "donor initramfs is non-empty: $INITRAMFS" \
+	test -s "$INITRAMFS"
+require_precondition "successor runtime image is non-empty: $RUNTIME/successor-runtime.bin" \
+	test -s "$RUNTIME/successor-runtime.bin"
+require_precondition "successor runtime manifest is non-empty: $RUNTIME_MANIFEST" \
+	test -s "$RUNTIME_MANIFEST"
+require_precondition "publication transaction is non-empty: $CONTRACT/root-publication-transaction.bin" \
+	test -s "$CONTRACT/root-publication-transaction.bin"
+require_precondition "donor contract manifest is non-empty: $CONTRACT/donor-contract.manifest.json" \
+	test -s "$CONTRACT/donor-contract.manifest.json"
+require_precondition "kernel config lineage is non-empty: $LINEAGE" \
+	test -s "$LINEAGE"
+if ! test -d "$SOURCE_ROOT/.git"; then
+	require_precondition "source root is a Git repository: $SOURCE_ROOT" \
+		git -C "$SOURCE_ROOT" rev-parse --git-dir >/dev/null
+fi
+require_precondition "result path does not already exist: $RESULT_DIR" \
+	test ! -e "$RESULT_DIR"
 parent_source_commit=$(git -C "$SOURCE_ROOT" rev-parse HEAD)
 parent_source_tree=$(git -C "$SOURCE_ROOT" rev-parse 'HEAD^{tree}')
 if test -n "$(git -C "$SOURCE_ROOT" status --porcelain --untracked-files=no)"; then
@@ -31,7 +58,8 @@ else
 	parent_tracked_dirty=0
 fi
 if test "${SELFHOST_REQUIRE_CLEAN_SOURCE:-0}" = 1; then
-	test "$parent_tracked_dirty" -eq 0
+	require_precondition "source tree has no tracked changes: $SOURCE_ROOT" \
+		test "$parent_tracked_dirty" -eq 0
 fi
 kernel_source_commit=$(python3 -c '
 import json, sys
