@@ -465,7 +465,7 @@ static int fail(const char *phase, const char *log)
 	fprintf(stderr, "EBPFOS_UPSTREAM_JIT_COMPILER_FAIL phase=%s errno=%d log=",
 		phase, error);
 	if (log)
-		fwrite(log, 1, log_bytes, stderr);
+		fputs("verifier-tail-above", stderr);
 	else
 		fputs("none", stderr);
 	fputc('\n', stderr);
@@ -499,6 +499,7 @@ int main(int argc, char **argv)
 	void *input, *log, *xlated, *jited;
 	int maps[MAX_ARENAS];
 	int input_fd, output_fd, program_fd;
+	int silent_load_errno = 0, diagnostic_load_errno = 0;
 	unsigned int index;
 
 	if (argc != 3 &&
@@ -748,10 +749,14 @@ int main(int argc, char **argv)
 	attr.log_level = 0;
 	program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
 	if (program_fd < 0) {
+		silent_load_errno = errno;
 		attr.log_buf = (uint64_t)(uintptr_t)log;
 		attr.log_size = LOG_BYTES;
 		attr.log_level = 1;
+		attr.log_true_size = 0;
 		program_fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+		if (program_fd < 0)
+			diagnostic_load_errno = errno;
 	}
 	if (program_fd < 0) {
 		/* A load that fails on a BTF id is almost always a request whose
@@ -767,6 +772,12 @@ int main(int argc, char **argv)
 			request->kfunc_btf_id, request->object_btf_id,
 			request->terminal_kop_btf_id,
 			request->bounded_memory_kop_btf_id);
+		fprintf(stderr,
+			"EBPFOS_UPSTREAM_JIT_LOAD_ERRORS silent_errno=%d "
+			"diagnostic_errno=%d log_true_size=%u log_buffer_size=%u\n",
+			silent_load_errno, diagnostic_load_errno,
+			attr.log_true_size, LOG_BYTES);
+		errno = silent_load_errno;
 		return fail("upstream-bpf-prog-load", log);
 	}
 	if (program_info(program_fd, &info, NULL, NULL, NULL, NULL, NULL,
