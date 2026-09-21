@@ -499,6 +499,17 @@ def main() -> int:
     assert '"movq $-1, (%rdx,%rdi,8)\\n"' not in source
     assert '"movq $1, (%rax,%rdi,8)\\n"' in source
     assert '"jmpq *%r9\\n"' in source
+    cpu_executor_start = source.index(
+        "int __ebpfos_successor_cpu_component_executor(u64 cpu)")
+    cpu_executor_end = source.index(
+        "int __ebpfos_successor_cpu_bootstrap(", cpu_executor_start)
+    cpu_executor = source[cpu_executor_start:cpu_executor_end]
+    assert "status = run(ctx, __ebpfos_successor_cpu_entry_target" not in \
+        cpu_executor
+    assert "__ebpfos_successor_publication_cpu_flags[cpu] != 1" in \
+        cpu_executor
+    assert "machine->valid" not in cpu_executor
+    assert "successor-owned secondary continuation" in cpu_executor
     assert '"movq %rsp, %r10\\n"' in source
     assert '"movq %rsi, %cr3\\n"' in source
     assert '"movq %rdx, %rsp\\n"' in source

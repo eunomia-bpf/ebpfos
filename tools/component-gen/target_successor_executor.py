@@ -2876,60 +2876,16 @@ int __ebpfos_successor_cpu_component_probe(u64 cpu)
 __attribute__((section(".text.successor.executor"), used))
 int __ebpfos_successor_cpu_component_executor(u64 cpu)
 {{
-    struct ebpfos_successor_invocation invocation = {{ {{0}}, 0 }};
-    struct ebpfos_successor_machine *machine;
     struct ebpfos_successor_context *ctx;
     int status;
     if (cpu >= 4) return BAD_ARGUMENT;
     ctx = (struct ebpfos_successor_context *)(unsigned long)
         __ebpfos_successor_cpu_contexts[cpu];
-    machine = &__ebpfos_successor_cpu_machines[cpu];
-    if (!ctx || ctx->active || ctx->depth || machine->valid ||
-        machine->reserved) return BAD_ARGUMENT;
+    if (!ctx || ctx->active || ctx->depth ||
+        __ebpfos_successor_publication_cpu_flags[cpu] != 1)
+        return BAD_ARGUMENT;
     status = successor_reverify(ctx);
     if (status) return status;
-    ctx->executed_steps = 0;
-    ctx->portal_invocations = 0;
-    ctx->last_portal = (u64)-1;
-    ctx->last_portal_identity_low = 0;
-    ctx->data_loads = 0;
-    ctx->data_stores = 0;
-    ctx->last_load_address = 0;
-    ctx->last_load_resource_index = (u64)-1;
-    ctx->last_load_bytes = 0;
-    ctx->last_store_address = 0;
-    ctx->last_store_resource_index = (u64)-1;
-    ctx->last_store_before = 0;
-    ctx->last_store_after = 0;
-    ctx->last_store_bytes = 0;
-    /* Same compiled cpu_startup_entry argument as the bounded probe. */
-    invocation.arguments[0] = __ebpfos_successor_cpu_entry_argument;
-    ctx->fuel = __ebpfos_successor_component_probe_fuel;
-    status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
-                 machine);
-    if (status != OUT_OF_FUEL || !machine->valid ||
-        ctx->executed_steps != __ebpfos_successor_component_probe_fuel ||
-        ctx->portal_invocations != 2 ||
-        ctx->last_portal != __ebpfos_successor_component_probe_idle_portal ||
-        ctx->last_portal_identity_low !=
-            __ebpfos_successor_component_probe_idle_descriptor_identity_low ||
-        ctx->data_loads != __ebpfos_successor_component_probe_data_loads ||
-        ctx->data_stores != __ebpfos_successor_component_probe_data_stores ||
-        ctx->last_load_address !=
-            __ebpfos_successor_component_probe_store_address ||
-        ctx->last_store_address !=
-            __ebpfos_successor_component_probe_store_address ||
-        ctx->last_load_resource_index !=
-            __ebpfos_successor_component_probe_store_resource_index ||
-        ctx->last_store_resource_index !=
-            __ebpfos_successor_component_probe_store_resource_index ||
-        ctx->last_load_bytes !=
-            __ebpfos_successor_component_probe_store_bytes ||
-        ctx->last_store_bytes !=
-            __ebpfos_successor_component_probe_store_bytes ||
-        ctx->last_store_after != (ctx->last_store_before |
-            __ebpfos_successor_component_probe_store_or_mask))
-        return status == OUT_OF_FUEL ? -20 : status;
     __ebpfos_successor_publication_cpu_flags[cpu] = 2;
     if (!cpu) {{
         while (!successor_all_cpus_published())
@@ -2941,12 +2897,13 @@ int __ebpfos_successor_cpu_component_executor(u64 cpu)
         status = successor_application_resume_if_ready(cpu);
         if (status) return status;
     }}
+    /* Publication state 1 is written only by the irreversible handoff after
+     * the bounded all-CPU preflight authenticated cpu_startup_entry.  These
+     * CPUs are already online: invoking or resuming that cold CPUHP entry here
+     * would repeat online-only lifecycle transitions whose dynamic objects
+     * are not successor-owned.  Until such state is admitted and migrated,
+     * this executor loop is the successor-owned secondary continuation. */
     for (;;) {{
-        invocation.arguments[0] = __ebpfos_successor_cpu_entry_argument;
-        ctx->fuel = MAX_EXECUTOR_STEPS;
-        status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
-                     machine);
-        if (status != OUT_OF_FUEL) return status;
         status = successor_transaction_step(cpu);
         if (status) return status;
         status = successor_launch_if_ready(cpu);
