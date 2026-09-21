@@ -245,7 +245,7 @@ def component_verifier_unit(
         fail("component verifier unit lacks authenticated layout")
     by_identity = {}
     by_entry = {}
-    intervals = []
+    ranges_by_entry = {}
     for record in layout:
         if (not isinstance(record, Mapping) or
                 set(record) != {"body_instruction", "canonical_instructions",
@@ -253,24 +253,69 @@ def component_verifier_unit(
                                 "packed_instructions"}):
             fail("component verifier unit layout is malformed")
         identity = record["component_identity"]
-        start = record["entry_instruction"]
+        aggregate_entry = record["entry_instruction"]
         count = record["packed_instructions"]
         body = record["body_instruction"]
         if (not isinstance(identity, str) or identity in by_identity or
-                type(start) is not int or type(count) is not int or
+                type(aggregate_entry) is not int or type(count) is not int or
                 type(body) is not int or count <= 0 or
-                not start <= body < start + count or
-                start < 0 or start + count > len(program) // 8 or
-                start in by_entry or body in by_entry):
+                aggregate_entry < 0 or
+                aggregate_entry >= len(program) // 8 or body < 0 or
+                body + count > len(program) // 8):
             fail("component verifier unit layout is ambiguous")
         item = dict(record)
         by_identity[identity] = item
-        by_entry[start] = identity
-        by_entry[body] = identity
-        intervals.append((start, start + count))
-    intervals.sort()
+        signature = (body, count)
+        prior = ranges_by_entry.get(body)
+        if prior is not None and prior != signature:
+            fail("component verifier unit layout is ambiguous")
+        ranges_by_entry[body] = signature
+        by_entry.setdefault(body, identity)
+    intervals = sorted({(body, body + count)
+                        for body, count in ranges_by_entry.values()})
     if any(left[1] > right[0] for left, right in zip(intervals, intervals[1:])):
         fail("component verifier unit layout overlaps")
+    subprogram_entries = metadata.get("btf_subprogram_instructions")
+    if (not isinstance(subprogram_entries, list) or
+            subprogram_entries != sorted(set(subprogram_entries)) or
+            any(type(value) is not int or
+                not 0 <= value < len(program) // 8
+                for value in subprogram_entries)):
+        fail("component verifier unit subprogram closure is malformed")
+    program_identity = source_component.sha256_bytes(program)
+    subprogram_boundaries = sorted(
+        set(subprogram_entries) |
+        {value for interval in intervals for value in interval} |
+        {len(program) // 8})
+    for index, start in enumerate(subprogram_entries):
+        if start in by_entry:
+            continue
+        end = subprogram_boundaries[
+            bisect.bisect_right(subprogram_boundaries, start)]
+        # The main aggregate root can span the entire call forest and is not
+        # an independently callable closure member.  Every other missing BTF
+        # entry is an authenticated generated helper/stub.
+        if start == 0:
+            continue
+        if end <= start or any(start < right and left < end
+                               for left, right in intervals):
+            fail("component verifier unit auxiliary subprogram overlaps")
+        body = program[start * 8:end * 8]
+        identity = source_component.stable_id(
+            "upstream-verifier-generated-subprogram-v1", program_identity,
+            start, source_component.sha256_bytes(body))
+        if identity in by_identity:
+            fail("component verifier unit auxiliary identity is ambiguous")
+        by_identity[identity] = {
+            "component_identity": identity,
+            "entry_instruction": start,
+            "body_instruction": start,
+            "canonical_instructions": end - start,
+            "packed_instructions": end - start,
+        }
+        by_entry[start] = identity
+        ranges_by_entry[start] = (start, end - start)
+        intervals.append((start, end))
     relation_identities = set()
     pending_values = [metadata]
     while pending_values:
@@ -292,7 +337,7 @@ def component_verifier_unit(
               if isinstance(value, Mapping)}
     edges: dict[str, set[str]] = collections.defaultdict(set)
     for identity, record in by_identity.items():
-        start = record["entry_instruction"]
+        start = record["body_instruction"]
         end = start + record["packed_instructions"]
         for instruction in range(start, end):
             opcode, registers, _, immediate = struct.unpack_from(
@@ -304,6 +349,9 @@ def component_verifier_unit(
             callee = by_entry.get(target)
             if callee is None:
                 fail("component verifier unit call target is not an entry")
+            if ranges_by_entry[target] == (start,
+                                           record["packed_instructions"]):
+                callee = identity
             edges[identity].add(callee)
     root = validated["component_identity"]
     reached = set()
@@ -316,13 +364,13 @@ def component_verifier_unit(
         pending.extend(sorted(edges[identity] - reached, reverse=True))
     ordered = [root] + sorted(reached - {root},
                               key=lambda value: by_identity[value][
-                                  "entry_instruction"])
+                                  "body_instruction"])
     old_to_new = {}
     output = bytearray()
     unit_layout = []
     for identity in ordered:
         record = by_identity[identity]
-        old_start = record["entry_instruction"]
+        old_start = record["body_instruction"]
         count = record["packed_instructions"]
         new_start = len(output) // 8
         output.extend(program[old_start * 8:(old_start + count) * 8])
@@ -330,7 +378,8 @@ def component_verifier_unit(
             old_to_new[old_start + offset] = new_start + offset
         unit_layout.append({
             "component_identity": identity,
-            "source_entry_instruction": old_start,
+            "source_entry_instruction": record["entry_instruction"],
+            "source_body_instruction": old_start,
             "unit_entry_instruction": new_start,
             "packed_instructions": count,
         })

@@ -74,6 +74,7 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                  "entry_instruction": 4, "body_instruction": 4,
                  "canonical_instructions": 2, "packed_instructions": 2},
             ],
+            "btf_subprogram_instructions": [0, 2, 4],
             "upstream_kfunc_relocations": [],
             "authenticated_relations": [
                 {"identity": "kop:user-address"},
@@ -114,6 +115,27 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         with self.assertRaisesRegex(request.RequestError,
                                     "call target is not an entry"):
             request.component_verifier_unit(bytes(damaged), metadata, contract())
+
+    def test_accepts_multiple_authenticated_identities_for_exact_body(self):
+        program, metadata = self.fixture()
+        alias = dict(metadata["component_layout"][0])
+        alias["component_identity"] = "sha256:helper-alias"
+        metadata["component_layout"].append(alias)
+        unit, manifest = request.component_verifier_unit(
+            program, metadata, contract())
+        self.assertEqual(len(unit), 4 * 8)
+        self.assertEqual(manifest["component_identities"],
+                         ["sha256:root", "sha256:helper"])
+
+    def test_rejects_alias_with_conflicting_packed_extent(self):
+        program, metadata = self.fixture()
+        alias = dict(metadata["component_layout"][0])
+        alias.update(component_identity="sha256:helper-alias",
+                     packed_instructions=1)
+        metadata["component_layout"].append(alias)
+        with self.assertRaisesRegex(request.RequestError,
+                                    "layout is ambiguous"):
+            request.component_verifier_unit(program, metadata, contract())
 
     def test_rejects_effect_or_digest_amplification(self):
         program, metadata = self.fixture()
