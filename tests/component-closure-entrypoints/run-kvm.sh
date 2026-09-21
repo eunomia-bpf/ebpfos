@@ -1,22 +1,34 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 #
-# Real-KVM proof that one logical component with two entrypoints is loaded as
-# two independently admitted programs, each retaining its own BPF-to-BPF
-# subprogram closure and each executed by the pinned verifier/x86_64 JIT.
+# Real-KVM proof for one logical component with several entrypoints:
+#
+#   default   each entrypoint is loaded as its own independently admitted
+#             program that retains its own BPF-to-BPF subprogram closure, and
+#             typed calls route by method id to the entrypoint serving them;
+#   package   every entrypoint of the package is prepared together, bound to
+#             the manifest, published with one atomic epoch switch, and a
+#             failing stage retains the old epoch and closes every prepared FD.
+#
+# Both modes use the pinned kernel's real verifier and x86_64 JIT.
 set -eu
 
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 kernel_out=${1:?kernel output directory required}
+mode=${2:-default}
 work=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-closure-kvm.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 
 clang -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wall -Wextra -Werror \
 	-c "$root/tests/component-closure-entrypoints/clokvm.bpf.c" \
 	-o "$work/clokvm.bpf.o"
+source="$root/tests/component-closure-entrypoints/runner.c"
+if [ "$mode" = package ]; then
+	source="$root/tests/component-closure-entrypoints/runner-package.c"
+fi
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
-	"$root/tests/component-closure-entrypoints/runner.c" \
+	"$source" \
 	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
 	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" -o "$work/runner"
 

@@ -44,3 +44,12 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" -o "$tmp/runner"
 
 printf '%s\n' 'COMPONENT_CLOSURE_ENTRYPOINTS_CHECK_PASS entries=2 helpers=2 object=ONE'
+
+# The package transaction runner is built here too, so a link or prototype
+# break in the manifest API fails without needing a kernel.
+cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	-I"$root/cmd" -I"$root/kernel/include/uapi" \
+	"$root/tests/component-closure-entrypoints/runner-package.c" \
+	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
+	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" \
+	-o "$tmp/runner-package"
