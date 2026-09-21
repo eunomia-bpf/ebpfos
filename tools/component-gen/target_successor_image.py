@@ -2410,6 +2410,7 @@ def semantic_assembly_objects(
             path = target_koperation_closure.regular_within(
                 kernel_out / record["member"], kernel_out,
                 "Kbuild semantic assembly object")
+            metadata_path = path
         elif origin == "llvm-module-assembly":
             generated = record.get("generated_object")
             if not isinstance(generated, dict):
@@ -2420,6 +2421,13 @@ def semantic_assembly_objects(
             if (source_component.sha256_file(path) != generated.get("sha256") or
                     path.stat().st_size != generated.get("bytes")):
                 fail("module-asm semantic object identity differs")
+            source_path = target_koperation_closure.regular_within(
+                kernel_out / record["member"].removeprefix("module-asm/"),
+                kernel_out, "module-asm source object")
+            if source_component.sha256_file(source_path) != \
+                    record.get("source_object_sha256"):
+                fail("module-asm source object identity differs")
+            metadata_path = source_path
         else:
             continue
         if (record.get("classification") != "koperation-semantic-closure" or
@@ -2429,6 +2437,8 @@ def semantic_assembly_objects(
         result.append(({
             "id": record["id"], "member": record["member"],
             "origin_kind": origin, "object_sha256": record["object_sha256"],
+            "metadata_object": (metadata_path if origin ==
+                                "llvm-module-assembly" else path),
             "bytes": path.stat().st_size,
         }, path))
     result.sort(key=lambda value: (value[0]["origin_kind"], value[0]["member"],
@@ -4446,9 +4456,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             symbol_name_index(symbols), graph_provider_by_symbol,
             closure_providers)
         static_bindings = []
-        for _, assembly_input in assembly_inputs:
+        for assembly_record, assembly_input in assembly_inputs:
             static_bindings.extend(static_call_bindings(
-                parse_x86_object(assembly_input)))
+                parse_x86_object(assembly_record["metadata_object"])))
         static_bindings.sort(key=lambda value: value["id"])
         runtime_layout, runtime_layout_summary = runtime_section_layout(
             (("canonical-bpf", load_records),

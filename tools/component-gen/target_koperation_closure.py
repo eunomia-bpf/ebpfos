@@ -1878,6 +1878,7 @@ def compile_module_asm_unit(
         "sha256": source_component.sha256_file(source_path),
     }
     record["source_unit_id"] = source_record["id"]
+    record["source_object_sha256"] = source_record["object_sha256"]
     record["module_asm_obligations"] = obligations
     return record, instructions
 
