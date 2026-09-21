@@ -5477,7 +5477,7 @@ entry:
       pre_inline_ir = transformed.read_text()
       inlined_ir = inlined.read_text()
       self.assertEqual(
-          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v41")
+          payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v42")
       self.assertEqual(
           request.validate_bounded_byte_scan_loops(
               payload["bounded_byte_scan_loops"]),

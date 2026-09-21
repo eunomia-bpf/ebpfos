@@ -3113,6 +3113,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_payload.setdefault("bounded_byte_scan_loops", [])
             provenance_payload.setdefault(
                 "bounded_koperation_word_scan_loops", [])
+            provenance_payload.setdefault("koperation_pointer_arguments", [])
             records = provenance_payload.get("records")
             call_depth_reductions = provenance_payload.get(
                 "call_depth_reductions")
@@ -3322,6 +3323,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "typed_aggregate_copies",
                     "typed_aggregate_call_outputs",
                     "koperation_induction_loops",
+                    "koperation_pointer_arguments",
                     "masked_pointer_indices",
                     "mutable_propagations", "progress_induction",
                     "pointer_links", "pointer_traversal_loops",
@@ -3333,8 +3335,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "stack_local_initializers", "terminal_effect_calls",
                     "terminal_sink_loops",
                     "quiescent_retry_chunks"} or
-                    provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v41" or
+                    provenance_payload.get("artifact_kind") not in {
+                        "ebpfos-llvm-pointer-provenance-v41",
+                        "ebpfos-llvm-pointer-provenance-v42"} or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

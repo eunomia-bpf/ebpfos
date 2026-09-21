@@ -99,6 +99,29 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                 {"arena_pointer_identities": [], "records": [],
                  "mutable_propagations": [], "pointer_links": []}, [])
 
+    def test_derives_handle_only_from_llvm_koperation_use_closure(self):
+        profile = {
+            "function": "source_entry", "returns_void": True,
+            "return_bits": None,
+            "arguments": [{"kind": "pointer", "bits": None}],
+        }
+        source_relation = {
+            "identity": "llvm-koperation-pointer-argument:source_entry:0",
+            "function": "source_entry", "parameter_index": 0,
+            "descriptor_identities": ["sha256:" + "a" * 64],
+            "effect_ceiling": "authenticated-koperation-memory-access",
+        }
+        derived, relations = request.derive_component_entrypoint_contract(
+            "sha256:root", ["source_entry"], profile,
+            {"koperation_pointer_arguments": [source_relation],
+             "arena_pointer_identities": [], "records": [],
+             "mutable_propagations": [], "pointer_links": []}, [])
+        self.assertEqual(derived["abi"][0]["kind"], "koperation-handle")
+        self.assertEqual(derived["effect_ceiling"],
+                         ["authenticated-koperation-memory-access"])
+        request.validate_component_entrypoint_contract(
+            derived, {"sha256:root"}, {relations[0]["identity"]})
+
     def test_derivation_rejects_conflicting_object_extents(self):
         profile = {
             "function": "source_entry", "returns_void": True,
@@ -193,7 +216,16 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         # entry at instruction 0.
         struct.pack_into("<i", damaged, 4 * 8 + 4, 1 - 4 - 1)
         with self.assertRaisesRegex(request.RequestError,
-                                    "call target is not an entry"):
+                                    "call target lacks BTF entry"):
+            request.component_verifier_unit(bytes(damaged), metadata, contract())
+
+    def test_rejects_component_extent_that_falls_through(self):
+        program, metadata = self.fixture()
+        damaged = bytearray(program)
+        damaged[1 * 8:2 * 8] = instruction(
+            request.BPF_MOV64_IMM, 0, 0, 0)
+        with self.assertRaisesRegex(request.RequestError,
+                                    "extent can fall through"):
             request.component_verifier_unit(bytes(damaged), metadata, contract())
 
     def test_accepts_multiple_authenticated_identities_for_exact_body(self):

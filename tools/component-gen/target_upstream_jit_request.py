@@ -160,10 +160,13 @@ def derive_component_entrypoint_contract(
             any(not isinstance(value, Mapping) for value in arguments)):
         fail("component entrypoint LLVM ABI is malformed")
     arena_identities = pointer_provenance.get("arena_pointer_identities", [])
+    koperation_arguments = pointer_provenance.get(
+        "koperation_pointer_arguments", [])
     span_families = [pointer_provenance.get(key, []) for key in (
         "records", "mutable_propagations", "pointer_links")]
     if (any(not isinstance(value, list)
-            for value in [arena_identities, *span_families])):
+            for value in [arena_identities, koperation_arguments,
+                          *span_families])):
         fail("component entrypoint provenance families are malformed")
     abi = []
     effects = set()
@@ -177,6 +180,31 @@ def derive_component_entrypoint_contract(
             continue
         if source_argument.get("kind") != "pointer":
             fail("component entrypoint LLVM ABI is unsupported")
+        koperation = [record for record in koperation_arguments
+                      if isinstance(record, Mapping) and
+                      record.get("function") in aliases and
+                      record.get("parameter_index") == index]
+        if len(koperation) == 1:
+            source_relation = koperation[0]
+            relation_identity = source_component.stable_id(
+                "llvm-entrypoint-koperation-handle-v1", component_identity,
+                index, source_relation["identity"],
+                *source_relation["descriptor_identities"])
+            abi.append({
+                "index": index, "kind": "koperation-handle", "bits": 64,
+                "relation_identity": relation_identity,
+            })
+            effects.add(source_relation["effect_ceiling"])
+            used_relations.append({
+                "identity": relation_identity,
+                "source_koperation_argument_identity":
+                    source_relation["identity"],
+                "descriptor_identities":
+                    source_relation["descriptor_identities"],
+            })
+            continue
+        if len(koperation) > 1:
+            fail("component entrypoint KOperation handle is ambiguous")
         identities = [record for record in arena_identities
                       if isinstance(record, Mapping) and
                       record.get("source_parameter_index") == index and
@@ -385,21 +413,58 @@ def component_verifier_unit(
                 not 0 <= value < len(program) // 8
                 for value in subprogram_entries)):
         fail("component verifier unit subprogram closure is malformed")
+    # `packed_instructions` is the transformed source body. Verifier lowering
+    # may append a return/address-cast epilogue before the next authenticated
+    # BTF subprogram. The independent unit must retain that entire extent; a
+    # source body ending in CALL is not permission to omit its fallthrough.
+    for record in by_identity.values():
+        body = record["body_instruction"]
+        boundary = bisect.bisect_right(subprogram_entries, body)
+        verifier_end = (subprogram_entries[boundary]
+                        if boundary < len(subprogram_entries)
+                        else len(program) // 8)
+        source_end = body + record["packed_instructions"]
+        if verifier_end < source_end:
+            fail("component verifier unit BTF extent truncates source body")
+        record["verifier_instructions"] = verifier_end - body
+    ranges_by_entry = {}
+    by_entry = {}
+    for identity, record in by_identity.items():
+        body = record["body_instruction"]
+        signature = (body, record["verifier_instructions"])
+        prior = ranges_by_entry.get(body)
+        if prior is not None and prior != signature:
+            fail("component verifier unit layout is ambiguous")
+        ranges_by_entry[body] = signature
+        by_entry.setdefault(body, identity)
+    intervals = sorted({(body, body + count)
+                        for body, count in ranges_by_entry.values()})
+    if any(left[1] > right[0] for left, right in zip(intervals, intervals[1:])):
+        fail("component verifier unit verifier extents overlap")
+    kfuncs = {value.get("instruction") for value in
+              metadata.get("upstream_kfunc_relocations", [])
+              if isinstance(value, Mapping)}
+    call_targets = set()
+    for instruction in range(len(program) // 8):
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", program, instruction * 8)
+        if (opcode == BPF_CALL and registers >> 4 == BPF_PSEUDO_CALL and
+                instruction not in kfuncs):
+            call_targets.add(instruction + 1 + immediate)
     program_identity = source_component.sha256_bytes(program)
     subprogram_boundaries = sorted(
         set(subprogram_entries) |
         {value for interval in intervals for value in interval} |
         {len(program) // 8})
-    for index, start in enumerate(subprogram_entries):
+    for start in sorted(call_targets - set(by_entry)):
+        if start not in subprogram_entries:
+            fail("component verifier unit call target lacks BTF entry")
+        boundary_index = bisect.bisect_right(subprogram_boundaries, start)
+        if boundary_index >= len(subprogram_boundaries):
+            fail("component verifier unit auxiliary extent is unterminated")
         if start in by_entry:
             continue
-        end = subprogram_boundaries[
-            bisect.bisect_right(subprogram_boundaries, start)]
-        # The main aggregate root can span the entire call forest and is not
-        # an independently callable closure member.  Every other missing BTF
-        # entry is an authenticated generated helper/stub.
-        if start == 0:
-            continue
+        end = subprogram_boundaries[boundary_index]
         if end <= start or any(start < right and left < end
                                for left, right in intervals):
             fail("component verifier unit auxiliary subprogram overlaps")
@@ -415,6 +480,7 @@ def component_verifier_unit(
             "body_instruction": start,
             "canonical_instructions": end - start,
             "packed_instructions": end - start,
+            "verifier_instructions": end - start,
         }
         by_entry[start] = identity
         ranges_by_entry[start] = (start, end - start)
@@ -435,13 +501,10 @@ def component_verifier_unit(
             pending_values.extend(value)
     validated = validate_component_entrypoint_contract(
         contract, set(by_identity), relation_identities)
-    kfuncs = {value.get("instruction") for value in
-              metadata.get("upstream_kfunc_relocations", [])
-              if isinstance(value, Mapping)}
     edges: dict[str, set[str]] = collections.defaultdict(set)
     for identity, record in by_identity.items():
         start = record["body_instruction"]
-        end = start + record["packed_instructions"]
+        end = start + record["verifier_instructions"]
         for instruction in range(start, end):
             opcode, registers, _, immediate = struct.unpack_from(
                 "<BBhi", program, instruction * 8)
@@ -453,7 +516,7 @@ def component_verifier_unit(
             if callee is None:
                 fail("component verifier unit call target is not an entry")
             if ranges_by_entry[target] == (start,
-                                           record["packed_instructions"]):
+                                           record["verifier_instructions"]):
                 callee = identity
             edges[identity].add(callee)
     root = validated["component_identity"]
@@ -465,6 +528,12 @@ def component_verifier_unit(
             continue
         reached.add(identity)
         pending.extend(sorted(edges[identity] - reached, reverse=True))
+    for identity in reached:
+        record = by_identity[identity]
+        final_instruction = (record["body_instruction"] +
+                             record["verifier_instructions"] - 1)
+        if program[final_instruction * 8] != BPF_EXIT:
+            fail("component verifier unit subprogram extent can fall through")
     ordered = [root] + sorted(reached - {root},
                               key=lambda value: by_identity[value][
                                   "body_instruction"])
@@ -474,7 +543,7 @@ def component_verifier_unit(
     for identity in ordered:
         record = by_identity[identity]
         old_start = record["body_instruction"]
-        count = record["packed_instructions"]
+        count = record["verifier_instructions"]
         new_start = len(output) // 8
         output.extend(program[old_start * 8:(old_start + count) * 8])
         for offset in range(count):
@@ -485,6 +554,7 @@ def component_verifier_unit(
             "source_body_instruction": old_start,
             "unit_entry_instruction": new_start,
             "packed_instructions": count,
+            "source_packed_instructions": record["packed_instructions"],
         })
     for old_instruction, new_instruction in old_to_new.items():
         opcode, registers, _, immediate = struct.unpack_from(
@@ -8182,6 +8252,48 @@ def validate_koperation_induction_loops(
     return records
 
 
+def validate_koperation_pointer_arguments(
+        records: Any) -> list[dict[str, Any]]:
+    required = {
+        "descriptor_identities", "effect_ceiling",
+        "fail_closed_on_ambiguity", "function", "identity",
+        "parameter_index", "pointer_use_count", "relation_kind", "transform",
+    }
+    if (not isinstance(records, list) or len(records) > 8192 or
+            any(not isinstance(record, dict) or set(record) != required
+                for record in records)):
+        fail("LLVM KOperation pointer-argument sidecar is incomplete")
+    keys = []
+    for record in records:
+        descriptors = record["descriptor_identities"]
+        expected = ("llvm-koperation-pointer-argument:" +
+                    str(record["function"]) + ":" +
+                    str(record["parameter_index"]))
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                type(record["parameter_index"]) is not int or
+                record["parameter_index"] < 0 or
+                type(record["pointer_use_count"]) is not int or
+                record["pointer_use_count"] <= 0 or
+                not isinstance(descriptors, list) or not descriptors or
+                descriptors != sorted(set(descriptors)) or
+                any(re.fullmatch(r"sha256:[0-9a-f]{64}", value) is None
+                    for value in descriptors) or
+                record["effect_ceiling"] !=
+                "authenticated-koperation-memory-access" or
+                record["identity"] != expected or
+                record["relation_kind"] !=
+                "koperation-confined-pointer-argument" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM KOperation pointer-argument sidecar is not admissible")
+        keys.append((record["function"], record["parameter_index"]))
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM KOperation pointer-argument sidecar is ambiguous")
+    return records
+
+
 MASKED_POINTER_INDEX_REQUIRED = {
     "base_pointer_field_offset_bytes",
     "base_pointer_load_instruction_ordinal", "count_bits",
@@ -8495,6 +8607,7 @@ def load_pointer_provenance(
     payload = json.loads(path.read_text())
     payload.setdefault("bounded_byte_scan_loops", [])
     payload.setdefault("bounded_koperation_word_scan_loops", [])
+    payload.setdefault("koperation_pointer_arguments", [])
     if (set(payload) - {
             "runtime_object_roots", "percpu_pointer_roots",
             "published_object_roots",
@@ -8512,6 +8625,7 @@ def load_pointer_provenance(
             "exact_aligned_copies", "typed_aggregate_copies",
             "typed_aggregate_call_outputs",
             "koperation_induction_loops",
+            "koperation_pointer_arguments",
             "masked_pointer_indices",
             "mutable_propagations", "pointer_links", "progress_induction",
             "pointer_traversal_loops", "quiescent_retry_chunks",
@@ -8523,7 +8637,9 @@ def load_pointer_provenance(
             "stack_local_initializers", "terminal_effect_calls",
             "terminal_sink_loops"}:
         fail("pointer provenance sidecar schema changed")
-    if payload["artifact_kind"] != "ebpfos-llvm-pointer-provenance-v41":
+    if payload["artifact_kind"] not in {
+            "ebpfos-llvm-pointer-provenance-v41",
+            "ebpfos-llvm-pointer-provenance-v42"}:
         fail("pointer provenance sidecar kind changed")
     if not isinstance(payload["module"], str):
         fail("pointer provenance module identity is invalid")
@@ -8558,6 +8674,8 @@ def load_pointer_provenance(
     validate_constant_countdown_loops(payload["constant_countdown_loops"])
     validate_koperation_induction_loops(
         payload["koperation_induction_loops"])
+    validate_koperation_pointer_arguments(
+        payload["koperation_pointer_arguments"])
     validate_masked_pointer_indices(payload["masked_pointer_indices"])
     validate_pointer_traversal_loops(payload["pointer_traversal_loops"])
     validate_scalar_pointer_offsets(payload["scalar_pointer_offsets"])

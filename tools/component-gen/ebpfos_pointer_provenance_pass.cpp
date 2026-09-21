@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cctype>
 #include <functional>
 #include <map>
 #include <set>
@@ -10,6 +11,7 @@
 #include <sstream>
 #include <string>
 #include <sys/wait.h>
+#include <tuple>
 #include <unistd.h>
 #include <utility>
 #include <unordered_set>
@@ -8146,6 +8148,117 @@ void classify_pointer_integer_call_sites(
 // chain too deep to follow.
 // ---------------------------------------------------------------------------
 
+struct KOperationPointerArgument {
+    std::string function_name;
+    unsigned parameter_index = 0;
+    unsigned pointer_use_count = 0;
+    std::vector<std::string> descriptor_identities;
+};
+
+std::vector<KOperationPointerArgument>
+discover_koperation_pointer_arguments(LLVMModuleRef module) {
+    static constexpr unsigned llvm_pointer_type_kind = 12;
+    std::vector<KOperationPointerArgument> relations;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        if (!LLVMGetFirstBasicBlock(function))
+            continue;
+        for (unsigned index = 0; index < LLVMCountParams(function); ++index) {
+            LLVMValueRef parameter = LLVMGetParam(function, index);
+            if (LLVMGetTypeKind(LLVMTypeOf(parameter)) != llvm_pointer_type_kind)
+                continue;
+            bool safe = true;
+            unsigned uses = 0;
+            std::vector<std::string> descriptors;
+            std::vector<LLVMValueRef> pending = {parameter};
+            std::unordered_set<LLVMValueRef> visited;
+            while (!pending.empty() && safe) {
+                LLVMValueRef value = pending.back();
+                pending.pop_back();
+                if (!visited.insert(value).second)
+                    continue;
+                for (LLVMUseRef use = LLVMGetFirstUse(value); use;
+                     use = LLVMGetNextUse(use)) {
+                    LLVMValueRef user = LLVMGetUser(use);
+                    ++uses;
+                    const unsigned opcode = LLVMIsAInstruction(user)
+                                                ? LLVMGetInstructionOpcode(user)
+                                                : 0;
+                    if (LLVMIsAGetElementPtrInst(user) || opcode == 41 ||
+                        opcode == 60 ||
+                        LLVMIsAPHINode(user) || LLVMIsASelectInst(user)) {
+                        pending.push_back(user);
+                        continue;
+                    }
+                    if (!LLVMIsACallInst(user)) {
+                        safe = false;
+                        break;
+                    }
+                    LLVMValueRef callee = LLVMGetCalledValue(user);
+                    const std::string callee_name =
+                        callee && LLVMIsAFunction(callee) ? name(callee) : "";
+                    const std::string prefix = "__ebpfos_koperation_";
+                    if (callee_name.rfind(prefix, 0) != 0 ||
+                        callee_name.size() != prefix.size() + 64 ||
+                        !std::all_of(callee_name.begin() + prefix.size(),
+                                     callee_name.end(), [](unsigned char ch) {
+                                         return std::isxdigit(ch) &&
+                                                !std::isupper(ch);
+                                     })) {
+                        safe = false;
+                        break;
+                    }
+                    descriptors.push_back(
+                        "sha256:" + callee_name.substr(prefix.size()));
+                }
+            }
+            std::sort(descriptors.begin(), descriptors.end());
+            descriptors.erase(std::unique(descriptors.begin(), descriptors.end()),
+                              descriptors.end());
+            if (!safe || !uses || descriptors.empty())
+                continue;
+            relations.push_back({name(function), index, uses, descriptors});
+        }
+    }
+    std::sort(relations.begin(), relations.end(),
+              [](const KOperationPointerArgument &left,
+                 const KOperationPointerArgument &right) {
+                  return std::tie(left.function_name, left.parameter_index) <
+                         std::tie(right.function_name, right.parameter_index);
+              });
+    return relations;
+}
+
+void emit_koperation_pointer_arguments(
+    std::ostream &out,
+    const std::vector<KOperationPointerArgument> &relations) {
+    out << "  \"koperation_pointer_arguments\": [\n";
+    for (size_t index = 0; index < relations.size(); ++index) {
+        const KOperationPointerArgument &relation = relations[index];
+        out << "    {\n"
+            << "      \"descriptor_identities\": "
+            << json_string_array(relation.descriptor_identities) << ",\n"
+            << "      \"effect_ceiling\": "
+               "\"authenticated-koperation-memory-access\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \"" << escape(relation.function_name)
+            << "\",\n"
+            << "      \"identity\": \"llvm-koperation-pointer-argument:"
+            << escape(relation.function_name) << ":"
+            << relation.parameter_index << "\",\n"
+            << "      \"parameter_index\": " << relation.parameter_index
+            << ",\n"
+            << "      \"pointer_use_count\": " << relation.pointer_use_count
+            << ",\n"
+            << "      \"relation_kind\": "
+               "\"koperation-confined-pointer-argument\",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\"\n"
+            << "    }" << (index + 1 == relations.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
 struct ArenaOwnedPointerReturn {
     LLVMValueRef function = nullptr;
     std::string function_name;
@@ -10797,6 +10910,8 @@ guard_arena_offset(context, builder, relation.null_compare,
           discover_guarded_pointer_integer_conversions(module);
   const std::vector<ArenaOwnedPointerReturn> arena_owned_pointer_returns =
       discover_arena_owned_pointer_returns(module);
+  const std::vector<KOperationPointerArgument> koperation_pointer_arguments =
+      discover_koperation_pointer_arguments(module);
   std::vector<std::string> certified_arena_pointer_returns;
   for (const ArenaOwnedPointerReturn &relation : arena_owned_pointer_returns)
     if (relation.arena_owned)
@@ -10838,7 +10953,7 @@ guard_arena_offset(context, builder, relation.null_compare,
       name(control_relation.terminating_condition_function) + "=>inline[" +
       control_relation.progress_inline_caller + "]";
   sidecar << "{\n"
-          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v41\",\n"
+          << "  \"artifact_kind\": \"ebpfos-llvm-pointer-provenance-v42\",\n"
           ;
   emit_runtime_object_roots(sidecar, module, runtime_virtual_base, runtime_bytes);
   emit_percpu_pointer_roots(sidecar, percpu_pointer_roots, runtime_virtual_base, runtime_bytes);
@@ -10972,6 +11087,7 @@ guard_arena_offset(context, builder, relation.null_compare,
   emit_typed_indirect_portals(sidecar, typed_indirect_portals);
   emit_guarded_devirtualizations(sidecar, guarded_devirtualizations);
   emit_indirect_call_targets(sidecar, indirect_call_targets);
+  emit_koperation_pointer_arguments(sidecar, koperation_pointer_arguments);
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
   emit_guarded_pointer_integer_conversions(
       sidecar, guarded_pointer_integer_conversions);
