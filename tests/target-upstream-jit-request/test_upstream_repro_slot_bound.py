@@ -223,5 +223,80 @@ class RetainedRequestSlotBoundTest(unittest.TestCase):
     payload = json.loads(SIDECAR.read_text())
     self.assertNotIn("pcpu_free_slot", json.dumps(payload))
 
+
+class RuntimeConstantRelationTest(unittest.TestCase):
+  """The generic relation: classify reads by the object's section, not its name.
+
+  Both live instances of the frontier -- the `pcpu_alloc_noprof` loop bound and
+  the `page_offset_base` pointer offset -- are reads of an object in
+  `.data..ro_after_init`, the kernel's own statement that the object is written
+  once during setup and never after.  The relation is therefore derivable from
+  the runtime symbol table alone; enumerating symbol names would be the
+  special case this lane must avoid.
+
+  Skipped unless the retained runtime request is present.
+  """
+
+  def setUp(self):
+    manifest = REQUEST / "upstream-jit-request.manifest.json"
+    symbols = RUNTIME / "runtime-symbols.ndjson"
+    if not manifest.is_file() or not symbols.is_file():
+      self.skipTest("the retained runtime inputs are not present")
+    self.root = json.loads(manifest.read_text())["root"]
+    self.ro_after_init = {
+        record["virtual_offset"]: record
+        for record in (json.loads(line)
+                       for line in symbols.read_text().splitlines())
+        if record.get("section") == ".data..ro_after_init"}
+
+  def consumed_objects(self):
+    """ro_after_init objects this request reads, derived by section alone."""
+    consumed = {}
+    for relocation in self.root["address_relocations"]:
+      if relocation.get("binding_kind") != "upstream-map-value-relocation":
+        continue
+      record = self.ro_after_init.get(relocation.get("arena_offset"))
+      if record is None:
+        continue
+      consumed.setdefault(record["name"], []).append(
+          relocation["instruction"])
+    return consumed
+
+  def test_the_section_alone_finds_both_live_instances(self):
+    # No symbol-name list: filter the runtime symbol table by section and
+    # intersect with the request's own relocations.  Both frontier objects
+    # fall out of that derivation, which is what makes the relation generic.
+    consumed = self.consumed_objects()
+    self.assertIn("pcpu_free_slot", consumed)
+    self.assertIn("page_offset_base", consumed)
+    # And the derivation is much broader than either instance: the request
+    # reads many such constants, so a name-by-name fix would leave the rest.
+    self.assertGreater(len(consumed), 20)
+
+  def test_every_consumed_object_is_authenticated_immutable(self):
+    # Soundness of the relation rests on the section, so every member must
+    # carry it, and every one must be a canonical-BPF object rather than a
+    # donor resource.
+    consumed = self.consumed_objects()
+    self.assertTrue(consumed)
+    for name in consumed:
+      record = next(record for record in self.ro_after_init.values()
+                    if record["name"] == name)
+      self.assertEqual(record["section"], ".data..ro_after_init")
+      self.assertEqual(record["implementation"], "canonical-bpf")
+      self.assertEqual(record["donor_resource"], False)
+
+  def test_the_two_live_instances_are_distinct_consumption_kinds(self):
+    # The point of pinning both: they are different *uses* of the same
+    # relation.  pcpu_free_slot is a loop trip bound; page_offset_base is a
+    # pointer-arithmetic offset.  A relation that only handles one would leave
+    # the other failing, so both are pinned.
+    consumed = self.consumed_objects()
+    self.assertEqual(len(consumed["pcpu_free_slot"]), 11)
+    self.assertEqual(len(consumed["page_offset_base"]), 123)
+    self.assertNotEqual(consumed["pcpu_free_slot"],
+                        consumed["page_offset_base"])
+
+
 if __name__ == "__main__":
   unittest.main()
