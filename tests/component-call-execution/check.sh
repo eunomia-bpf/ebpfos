@@ -11,6 +11,12 @@ cc -O2 -Wall -Wextra -Werror -I"$root/cmd" \
 	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
 	-o "$tmp/test-load-identity"
 "$tmp/test-load-identity"
+cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	-DCOMPONENT_CALL_BTF_ID=1 -DCOMPONENT_PUBLISH_BTF_ID=2 \
+	-I"$root/cmd" -I"$root/kernel/include/uapi" \
+	"$root/tests/component-call-execution/runner.c" \
+	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
+	-o "$tmp/runner"
 PYTHONPYCACHEPREFIX="$tmp/pycache" python3 -m py_compile \
 	"$root/tests/component-call-execution/package.py"
 for name in provider provider-noop caller publisher; do

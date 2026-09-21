@@ -352,9 +352,9 @@ int main(int argc, char **argv)
 	}
 #ifdef EBPFOS_NONTAIL_CONTINUATION
 	if(entries_before!=3) { fprintf(stderr,"provider entries=%u want 3\n",entries_before); goto out; }
-	printf("COMPONENT_NONTAIL_CONTINUATION_PASS input=35 provider=42 caller=49 input=100 provider=108 caller=115 state=10 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n");
+	printf("COMPONENT_NONTAIL_CONTINUATION_PASS input=35 provider=42 caller=49 input=100 provider=108 caller=115 state=10 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC\n");
 #else
-	printf("COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED\n",provider_id);
+	printf("COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC\n",provider_id);
 #endif
 	result=0;
 out:
