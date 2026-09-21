@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PASS = ROOT / 'tools/component-gen/ebpfos_pointer_provenance_pass.cpp'
 PRELUDE = '''target datalayout = "e-m:e-i64:64-n32:64-S128"
 %object = type { i64, i32, [20 x i8] }
+%other = type { i64, i64, i64, i64 }
 @escaped = global ptr null
 declare void @outside(ptr)
 '''
@@ -71,6 +72,20 @@ int main(int argc, char **argv) {
                          'successor-owned-writable-arena')
         self.assertEqual(by_function['entry']['effect_ceiling'],
                          'bounded-arena-read-write')
+        self.assertEqual(by_function['entry']['object_type'], '%object = type { i64, i32, [20 x i8] }')
+
+    def test_equal_extent_incompatible_forwarded_types_are_rejected(self):
+        records = self.relations(
+            'define void @leaf(ptr %p) {\n'
+            '  %field = getelementptr inbounds %object, ptr %p, i64 0, i32 1\n'
+            '  store i32 7, ptr %field\n  ret void\n}\n'
+            'define void @entry(ptr %p) {\n'
+            '  %field = getelementptr inbounds %other, ptr %p, i64 0, i32 1\n'
+            '  store i64 9, ptr %field\n'
+            '  call void @leaf(ptr %p)\n  ret void\n}\n')
+        by_function = {record['function']: record for record in records}
+        self.assertNotIn('entry', by_function)
+        self.assertIn('leaf', by_function)
 
     def test_dynamic_gep_is_rejected(self):
         records = self.relations(

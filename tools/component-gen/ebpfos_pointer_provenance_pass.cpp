@@ -8415,11 +8415,30 @@ std::vector<ArenaPointerArgument> discover_arena_pointer_arguments(
                                                callee.verifier_object_span);
                 const bool proved = caller.proved || callee.proved;
                 const bool writable = caller.writable || callee.writable;
+                if (caller.verifier_object_span ==
+                        callee.verifier_object_span &&
+                    caller.verifier_object_span != 0 &&
+                    !caller.object_type.empty() &&
+                    !callee.object_type.empty() &&
+                    caller.object_type != callee.object_type) {
+                    admitted[index] = false;
+                    changed = true;
+                    break;
+                }
+                const std::string object_type =
+                    callee.verifier_object_span > caller.verifier_object_span ||
+                            (caller.object_type.empty() &&
+                             callee.verifier_object_span ==
+                                 caller.verifier_object_span)
+                        ? callee.object_type
+                        : caller.object_type;
                 if (span != caller.verifier_object_span ||
-                    proved != caller.proved || writable != caller.writable) {
+                    proved != caller.proved || writable != caller.writable ||
+                    object_type != caller.object_type) {
                     caller.verifier_object_span = span;
                     caller.proved = proved;
                     caller.writable = writable;
+                    caller.object_type = object_type;
                     changed = true;
                 }
             }
