@@ -4637,6 +4637,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         for assembly_record, assembly_input in assembly_inputs:
             static_bindings.extend(static_call_bindings(
                 parse_x86_object(assembly_record["metadata_object"])))
+        static_templates = {
+            value["name"] for value in assembly_load_symbols
+            if value.get("section") == ".static_call.text" and
+            value.get("symbol_type") == whole_image.STT_FUNC and
+            value.get("name")
+        }
+        static_bindings = [
+            binding for binding in static_bindings
+            if binding["trampoline_symbol"] in static_templates
+        ]
         unique_static_bindings = {}
         for binding in static_bindings:
             previous = unique_static_bindings.setdefault(binding["id"], binding)
