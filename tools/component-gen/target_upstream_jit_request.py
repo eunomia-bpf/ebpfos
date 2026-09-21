@@ -1081,6 +1081,12 @@ def remap_arena_pointer_indexes(
                         for position, item in enumerate(value):
                             if (isinstance(item, int) and
                                     not isinstance(item, bool)):
+                                # func_info record zero describes the whole
+                                # program and must stay at instruction zero
+                                # when a reachable arena binder is prepended.
+                                if (key == "btf_subprogram_instructions" and
+                                        position == 0 and item == 0):
+                                    continue
                                 value[position] = advance(
                                     item, f"{key}[{position}]")
                             else:

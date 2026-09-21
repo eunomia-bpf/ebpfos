@@ -105,7 +105,7 @@ define ptr @pointer_return(i64 %a) { ret ptr null }
     }
     request.remap_arena_pointer_indexes(metadata, [2, 3, 4])
     self.assertEqual(metadata["btf_global_functions"][0]["instruction"], 4)
-    self.assertEqual(metadata["btf_subprogram_instructions"], [2, 4])
+    self.assertEqual(metadata["btf_subprogram_instructions"], [0, 4])
 
 
 if __name__ == "__main__":
