@@ -1831,6 +1831,37 @@ def write_unsigned(buffer: bytearray, offset: int, value: int,
         bytes_count, "little")
 
 
+def static_call_runtime_target(
+        buffer: bytes | bytearray, virtual_base: int,
+        configuration_symbol: Mapping[str, Any],
+        binding: Mapping[str, Any],
+        canonical_functions: Mapping[int, Sequence[Mapping[str, Any]]]) \
+        -> tuple[int, Sequence[Mapping[str, Any]]]:
+    """Read one successor-configured static-call target after relocation."""
+    configuration_address = configuration_symbol.get("virtual_address")
+    configuration_bytes = configuration_symbol.get("bytes")
+    field_offset = binding.get("configuration_offset")
+    if (type(configuration_address) is not int or
+            type(configuration_bytes) is not int or
+            type(field_offset) is not int or field_offset < 0 or
+            configuration_bytes < 8):
+        fail("static-call configuration symbol is malformed")
+    configuration_place = configuration_address - virtual_base
+    if (configuration_place < 0 or configuration_place + 8 > len(buffer) or
+            field_offset > len(buffer) - 8):
+        fail("static-call configuration address escapes successor runtime")
+    target_base = struct.unpack_from("<Q", buffer, configuration_place)[0]
+    target_place = target_base + field_offset - virtual_base
+    if target_base < virtual_base or target_place < 0 or \
+            target_place + 8 > len(buffer):
+        fail("static-call configured target escapes successor runtime")
+    target = struct.unpack_from("<Q", buffer, target_place)[0]
+    functions = canonical_functions.get(target, ())
+    if not functions:
+        fail("static-call configured target is not canonical successor BPF")
+    return target, functions
+
+
 def cpu_topology_mask(cpu_count: int, bytes_count: int) -> int:
     if (type(cpu_count) is not int or type(bytes_count) is not int or
             cpu_count <= 0 or bytes_count <= 0 or
@@ -2515,6 +2546,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         image_dir, image, "assembly-load-relocations.ndjson")
     assembly_symbols = records(
         image_dir, image, "assembly-load-symbols.ndjson")
+    static_bindings = records(image_dir, image, "static-call-bindings.ndjson")
     linker_instances = records(
         image_dir, image, "linker-provider-instances.ndjson")
     portal_table = records(portal_dir, portals, "portal-table.ndjson")
@@ -3081,6 +3113,39 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     direct_by_relocation = {value["id"]: value for value in native_direct}
     if len(direct_by_relocation) != len(native_direct):
         fail("native direct relocation identity is duplicated")
+    assembly_symbol_by_index = {
+        (value["symbol_table_index"], value["symbol_index"]): value
+        for value in assembly_symbols}
+    if len(assembly_symbol_by_index) != len(assembly_symbols):
+        fail("assembly symbol table identity is duplicated")
+    static_binding_by_provider = {}
+    for binding in static_bindings:
+        trampoline = assembly_symbol_by_index.get((
+            binding.get("trampoline_symbol_table_index"),
+            binding.get("trampoline_symbol_index")))
+        configuration = assembly_symbol_by_index.get((
+            binding.get("configuration_symbol_table_index"),
+            binding.get("configuration_symbol_index")))
+        if (trampoline is None or configuration is None or
+                trampoline.get("name") != binding.get("trampoline_symbol") or
+                configuration.get("name") != binding.get("configuration_symbol") or
+                trampoline.get("section") != ".static_call.text" or
+                configuration.get("symbol_type") != whole_image.STT_OBJECT or
+                binding.get("donor_resource") is not False or
+                binding.get("native_fallback") != 0):
+            fail("static-call binding metadata is not authenticated")
+        if trampoline["id"] in static_binding_by_provider:
+            fail("static-call trampoline has multiple bindings")
+        static_binding_by_provider[trampoline["id"]] = (binding, configuration)
+    static_template_provider_ids = {
+        value["id"] for value in assembly_symbols
+        if value.get("section") == ".static_call.text"}
+    static_bpf_relocations = [value for value in bpf_relocations
+                              if value["provider_id"] in
+                              static_template_provider_ids]
+    if any(value["provider_id"] not in static_binding_by_provider
+           for value in static_bpf_relocations):
+        fail("reachable copied static-call trampoline has no successor binding")
 
     def section_place(value: Mapping[str, Any]) -> int:
         section = layout_by_id.get(value["target_section_id"])
@@ -3111,10 +3176,27 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     section_offset_relocations = 0
     upstream_compiler_relocations = 0
     mutable_arena_root_relocations = 0
+    deferred_static_call_relocations = []
+    canonical_functions_by_address = collections.defaultdict(list)
+    for symbol in runtime_symbols:
+        if (symbol["implementation"] == "canonical-bpf" and
+                symbol["symbol_type"] == whole_image.STT_FUNC):
+            canonical_functions_by_address[symbol["virtual_address"]].append(symbol)
     for value in bpf_relocations:
         place = section_place(value)
         portal = portal_by_relocation.get(value["id"])
         provider_record = bpf_symbol_record_by_id.get(value["provider_id"])
+        static_binding = static_binding_by_provider.get(value["provider_id"])
+        if static_binding is not None:
+            binding, configuration = static_binding
+            if (value["type"] != 10 or value.get("addend") != 0 or
+                    value.get("addend_kind") not in {"explicit", "implicit"} or
+                    portal is None or portal.get("direction") != "bpf-to-native" or
+                    provider_record is not None):
+                fail("static-call trampoline relocation is not a direct portal call")
+            deferred_static_call_relocations.append(
+                (value, place, binding, configuration))
+            continue
         deferred = deferred_upstream_kfunc_relocation(
             buffer, place, virtual_base, value)
         if deferred is not None:
@@ -3382,6 +3464,37 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "place": virtual_base + place, "target": target,
             "applied_value": applied, "type": value["relocation"],
             "resolution": resolution, "native_fallback": 0,
+        })
+
+    for value, place, binding, configuration in deferred_static_call_relocations:
+        configuration_runtime = runtime_symbol_by_name.get(
+            binding["configuration_symbol"])
+        if (configuration_runtime is None or
+                configuration_runtime.get("implementation") !=
+                "generated-assembly-semantic" or
+                configuration_runtime.get("id") != configuration["id"] or
+                configuration_runtime.get("virtual_address") !=
+                symbol_by_id.get(configuration["id"])):
+            fail("static-call configuration runtime symbol is absent")
+        target, functions = static_call_runtime_target(
+            buffer, virtual_base, configuration_runtime, binding,
+            canonical_functions_by_address)
+        delta = target - (virtual_base + place + 8)
+        if delta & 7:
+            fail("static-call successor BPF target is not instruction aligned")
+        write_signed(buffer, place + 4, delta // 8, 4, "static-call BPF call")
+        relocation_certificates.append({
+            "id": value["id"], "isa": "bpf", "place": virtual_base + place,
+            "target": target, "applied_value": delta // 8,
+            "type": value["relocation"],
+            "resolution": "successor-static-call-metadata-binding",
+            "configuration_symbol": binding["configuration_symbol"],
+            "configuration_offset": binding["configuration_offset"],
+            "key_symbol": binding["key_symbol"],
+            "trampoline_symbol": binding["trampoline_symbol"],
+            "target_symbols": [item["name"] for item in functions],
+            "target_symbol_ids": [item["id"] for item in functions],
+            "percpu_translation": False, "native_fallback": 0,
         })
 
     executor_section_by_name = {}

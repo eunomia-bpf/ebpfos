@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/component-gen"))
 
 import target_successor_image as IMAGE  # noqa: E402
+import target_successor_runtime as RUNTIME  # noqa: E402
 
 
 def relocation(offset: int, relocation_type: int, symbol: str,
@@ -48,6 +49,23 @@ def main() -> int:
     assert binding["configuration_offset"] == 0x10
     assert binding["key_symbol"] == "static_call_key"
     assert binding["trampoline_symbol"] == "static_call_template"
+    base = 0xFFFFFFFF90000000
+    runtime = bytearray(128)
+    runtime[0:8] = (base + 16).to_bytes(8, "little")
+    runtime[32:40] = (base + 64).to_bytes(8, "little")
+    target, functions = RUNTIME.static_call_runtime_target(
+        runtime, base, {"virtual_address": base, "bytes": 8}, binding,
+        {base + 64: [{"id": "canonical", "name": "provider"}]})
+    assert target == base + 64 and functions[0]["name"] == "provider"
+    runtime[32:40] = bytes(8)
+    try:
+        RUNTIME.static_call_runtime_target(
+            runtime, base, {"virtual_address": base, "bytes": 8}, binding,
+            {base + 64: [{"id": "canonical", "name": "provider"}]})
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("non-canonical static-call target was accepted")
     malformed = parsed(b"\x48\x8b\x58\x10")
     try:
         IMAGE.static_call_bindings(malformed)
