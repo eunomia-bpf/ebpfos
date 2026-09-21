@@ -18,12 +18,16 @@ whose BTF id is not a FUNC:
         return -EINVAL;
     }
 
-A request carries three kfunc-call BTF ids (a KOperation call id for the
-bounded-memset provider, one for the terminal-effect provider, and the
-read-only-cast kfunc).  They are resolved against *one* vmlinux, so every one
-of them must be a FUNC in the vmlinux the request is packed against.  This
-module parses the ids straight out of the request header -- at the offsets the
-kernel itself pins with ``_Static_assert(offsetof(...))`` in
+A request can carry up to three kfunc-call BTF ids (a KOperation call id for
+the bounded-memset provider, one for the terminal-effect provider, and the
+read-only-cast kfunc used by every kfunc relocation).  They are resolved
+against *one* vmlinux, so every id a request actually uses must be a FUNC in
+the vmlinux the request is packed against.  An id whose provider is absent --
+a zero kfunc relocation count, a zero bounded-memory count, a zero terminal
+pair count -- must instead be zero: the compiler refuses an identity that
+disagrees with its count in either direction.  This module parses those ids
+and counts straight out of the request header -- at the offsets the kernel
+itself pins with ``_Static_assert(offsetof(...))`` in
 ``cmd/ebpfos-upstream-jit-compiler.c`` -- and checks each against a vmlinux's
 BTF, using the in-tree strict BTF reader (``tools/component-gen/whole_image``)
 so the check needs no ``bpftool``.
@@ -53,13 +57,16 @@ REQUEST_MAGIC = b"EBPFJIT1"
 REQUEST_VERSION = 7
 SUPPORTED_REQUEST_VERSIONS = (6, REQUEST_VERSION)
 REQUEST_BYTES = 2328
+KFUNC_RELOCATION_COUNT_OFFSET = 96    # offsetof(..., kfunc_relocation_count)
 KFUNC_BTF_ID_OFFSET = 100              # offsetof(..., kfunc_btf_id)
 OBJECT_BTF_ID_OFFSET = 104             # offsetof(..., object_btf_id)
 TERMINAL_KOP_BTF_ID_OFFSET = 2164      # _Static_assert(...) == 2164
+TERMINAL_KOP_PAIR_COUNT_OFFSET = 2160
 # bounded_memory_kop_count is pinned at 2304 and bounded_memory_kop_payload at
 # 2312 by _Static_assert(offsetof(...)), so the btf_id field between them sits
 # at 2308; verified against the packed header of the retained requests.
 BOUNDED_MEMORY_KOP_BTF_ID_OFFSET = 2308
+BOUNDED_MEMORY_KOP_COUNT_OFFSET = 2304
 
 # A kfunc call names its callee by a FUNC BTF id.  bpf_rdonly_cast is the
 # upstream kfunc; the two KOperation providers are the registered ->kfuncs in
@@ -80,13 +87,22 @@ def request_identity(data: bytes) -> dict[str, int]:
     version, header_bytes = struct.unpack_from("<II", data, 8)
     if version not in SUPPORTED_REQUEST_VERSIONS or header_bytes != REQUEST_BYTES:
         raise ValueError("unexpected request ABI version")
-    return {field: struct.unpack_from("<I", data, offset)[0]
+    result = {field: struct.unpack_from("<I", data, offset)[0]
             for field, offset in (
                 ("kfunc_btf_id", KFUNC_BTF_ID_OFFSET),
                 ("object_btf_id", OBJECT_BTF_ID_OFFSET),
                 ("terminal_kop_btf_id", TERMINAL_KOP_BTF_ID_OFFSET),
                 ("bounded_memory_kop_btf_id",
                  BOUNDED_MEMORY_KOP_BTF_ID_OFFSET))}
+    result["terminal_kop_pair_count"] = struct.unpack_from(
+        "<I", data, TERMINAL_KOP_PAIR_COUNT_OFFSET)[0]
+    result["bounded_memory_kop_count"] = struct.unpack_from(
+        "<I", data, BOUNDED_MEMORY_KOP_COUNT_OFFSET)[0]
+    result["kfunc_relocation_count"] = struct.unpack_from(
+        "<I", data, KFUNC_RELOCATION_COUNT_OFFSET)[0]
+    result["object_btf_id"] = struct.unpack_from(
+        "<I", data, OBJECT_BTF_ID_OFFSET)[0]
+    return result
 
 
 def func_ids(vmlinux: pathlib.Path) -> dict[str, int]:
@@ -103,9 +119,25 @@ def audit(data: bytes, vmlinux: pathlib.Path) -> dict[str, object]:
     functions = func_ids(pathlib.Path(vmlinux))
     resolved = {field: functions.get(symbol)
                 for field, symbol in KFUNC_SYMBOLS.items()}
+    active = {
+        "kfunc_btf_id": advertised["kfunc_relocation_count"] != 0,
+        "bounded_memory_kop_btf_id":
+            advertised["bounded_memory_kop_count"] != 0,
+        "terminal_kop_btf_id": advertised["terminal_kop_pair_count"] != 0,
+    }
     rejected = {field: advertised[field]
                 for field, symbol in KFUNC_SYMBOLS.items()
-                if resolved[field] != advertised[field]}
+                if ((active[field] and resolved[field] != advertised[field]) or
+                    (not active[field] and advertised[field] != 0))}
+    # A kfunc relocation is the only thing that resolves a canonical
+    # PSEUDO_CALL marker, and object_btf_id is only meaningful beside one.
+    # The compiler refuses the request when the relocation count and the
+    # identity pair disagree in either direction.
+    if ((advertised["kfunc_relocation_count"] == 0 and
+         advertised["object_btf_id"] != 0) or
+            (advertised["kfunc_relocation_count"] != 0 and
+             advertised["object_btf_id"] == 0)):
+        rejected["object_btf_id"] = advertised["object_btf_id"]
     return {"advertised": advertised, "func_ids": resolved,
             "rejected": rejected}
 
@@ -130,7 +162,13 @@ def main(argv: list[str] | None = None) -> int:
     for field, symbol in KFUNC_SYMBOLS.items():
         want = functions[field]
         have = advertised[field]
-        mark = "ok" if want == have else "REJECTED"
+        count_field = ({"kfunc_btf_id": "kfunc_relocation_count",
+                        "terminal_kop_btf_id": "terminal_kop_pair_count",
+                        "bounded_memory_kop_btf_id":
+                            "bounded_memory_kop_count"}.get(field))
+        inactive = count_field is not None and advertised[count_field] == 0
+        mark = "unused" if inactive and have == 0 else \
+            "ok" if want == have else "REJECTED"
         print(f"{field:<28} request={have:<7} FUNC({symbol})={want}  {mark}")
     rejected = result["rejected"]
     if rejected:

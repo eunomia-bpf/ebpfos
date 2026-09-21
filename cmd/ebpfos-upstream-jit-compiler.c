@@ -524,9 +524,12 @@ int main(int argc, char **argv)
 	    request->header_bytes != sizeof(*request) ||
 	    request->program_offset != sizeof(*request) ||
 	    !request->instruction_count || request->arena_count > MAX_ARENAS ||
-	    !request->kfunc_relocation_count ||
 	    request->kfunc_relocation_count > MAX_KFUNC_RELOCATIONS ||
-	    !request->kfunc_btf_id || !request->object_btf_id || request->reserved ||
+	    (!request->kfunc_relocation_count &&
+	     (request->kfunc_btf_id || request->object_btf_id)) ||
+	    (request->kfunc_relocation_count &&
+	     (!request->kfunc_btf_id || !request->object_btf_id)) ||
+	    request->reserved ||
 	    request->terminal_kop_pair_count > MAX_TERMINAL_KOP_PAIRS ||
 	    (!request->terminal_kop_pair_count &&
 	     (request->terminal_kop_btf_id || request->terminal_kop_payload)) ||
@@ -576,6 +579,22 @@ int main(int argc, char **argv)
 			if (request->kfunc_instruction_indices[previous] ==
 			    instruction_index)
 				return fail("kfunc-relocation-duplicate", NULL);
+	}
+	/* A kfunc relocation is the only thing that resolves a canonical
+	 * PSEUDO_CALL marker.  A request that advertises none is therefore
+	 * coherent only if its program carries none: otherwise the marker
+	 * would reach the verifier as an unresolved call.  Refuse that here
+	 * rather than let it fail later with a displaced diagnostic.
+	 */
+	if (!request->kfunc_relocation_count) {
+		for (index = 0; index < request->instruction_count; index++) {
+			const struct bpf_insn *instruction = &instructions[index];
+
+			if (instruction->code == (BPF_JMP | BPF_CALL) &&
+			    instruction->src_reg == BPF_PSEUDO_CALL &&
+			    !instruction->off && instruction->imm == -1)
+				return fail("kfunc-relocation-absent", NULL);
+		}
 	}
 	for (index = 0; index < MAX_TERMINAL_KOP_PAIRS; index++) {
 		uint32_t instruction_index =
