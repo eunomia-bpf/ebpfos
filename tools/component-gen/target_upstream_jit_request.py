@@ -13023,15 +13023,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         if bytes(program[place:place + 8]) != binding["normalized"]:
             fail("LLVM void return ABI normalization identity differs")
 
-    # Component exits and all verifier-only rewrites are now materialized.
-    # Bind the source relation against this final canonical BPF shape so the
-    # projection cannot depend on an intermediate packing phase.
-    bounded_byte_scan_projections = project_bounded_byte_scan_loops(
-        program, selected, body_offsets,
-        pointer_provenance.get("bounded_byte_scan_loops", []),
-        restoration_retry_backedges | quiescent_retry_backedges,
-        pointer_provenance["sidecar_sha256"],
-        pointer_provenance["llvm_sha256"])
+    bounded_byte_scan_projections: list[dict[str, Any]] = []
 
     if not program or len(program) & 7:
         fail("upstream JIT program is not aligned canonical BPF")
@@ -13459,6 +13451,22 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         metadata["slot1_arena_pointer_casts"] = cast_count
         metadata["slot1_arena_pointer_arena_slot"] = arena_slot
         metadata["instructions"] = len(program) // 8
+    final_layout = {
+        record["component_identity"]: record
+        for record in metadata["component_layout"]}
+    final_owners = [
+        dict(owner, bytes=final_layout[owner["id"]]["packed_instructions"] * 8)
+        for owner in selected]
+    final_body_offsets = {
+        identity: record["body_instruction"] * 8
+        for identity, record in final_layout.items()}
+    bounded_byte_scan_projections = project_bounded_byte_scan_loops(
+        program, final_owners, final_body_offsets,
+        pointer_provenance.get("bounded_byte_scan_loops", []), set(),
+        pointer_provenance["sidecar_sha256"],
+        pointer_provenance["llvm_sha256"])
+    metadata["verifier_bounded_byte_scan_projections"] = \
+        bounded_byte_scan_projections
     return bytes(program), metadata
 
 
