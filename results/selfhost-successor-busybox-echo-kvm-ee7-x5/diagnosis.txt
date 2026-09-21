@@ -1,0 +1,32 @@
+Authentic four-vCPU KVM replay using the ee7-x4 runtime, donor contract, and
+donor image with monitor commit b637965.  Raw evidence is retained beside this
+record.  The workload again stalls before launch:
+
+  busybox-launch-stall.json
+    sha256=7a1e23bd3fb71bd2337cd78d424ff6cbd4cbcf6a39b3a9f42156888f6f77045b
+  monitor.raw.ndjson
+    sha256=dd1a3410bad3f4669d18bc7b41e7562b1dba64270ed9e1c4945328cfba4500b2
+
+At the all-published checkpoint, and again at the workload stall, QEMU reports
+CPU0 LVTT=0x000400ec: TSC-deadline mode, vector 236, and not masked.  Thus the
+timer is already armed before CPU0 enables successor interrupts; this rules out
+rearming by the post-STI workload path.  Publication flags remain [2,2,2,2],
+so the separate status-reuse repair is working.
+
+The x4 executor's added shutdown path ran successfully: CPU0 executor lane has
+five portal invocations versus two in ee7-x2.  The admitted canonical
+lapic_timer_shutdown body calls the generated BPF-to-native portals for
+apic_read (537), apic_write (660), and wrmsrq (887) with r1=APIC_LVTT and
+r2=the read value OR APIC_LVT_MASKED|LOCAL_TIMER_VECTOR.  The source-level
+argument contract is therefore correct, but its hardware effect is absent.
+
+The exact cause is the copied static-call template.  In the authenticated x4
+runtime, __SCT__apic_call_read and __SCT__apic_call_write are each the original
+8-byte NULL trampoline (c3 cc 90 90 90 0f b9 cc); direct portal invocation
+returns instead of reaching the configured APIC callback.  Their corresponding
+__SCK__ keys remain { func=0, type=1 }.  The generic missing semantic is
+successor static-call binding, not APIC timer ordering, EOI, portal return, or
+transaction launch state.
+
+Current frontier: launch_state=0 and launch_result=0.  No BusyBox echo, cat,
+shell, pipeline/wc, successor-busybox-init, or make kvm-test oracle completed.
