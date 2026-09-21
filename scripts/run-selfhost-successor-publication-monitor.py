@@ -183,6 +183,11 @@ def format_workload_stall_lanes(lanes: dict) -> str:
         flag_values=[f"{value:#x}" for value in flags["values"]])
 
 
+def lapic_snapshot(monitor) -> str:
+    """Preserve QEMU's per-vCPU LAPIC state without interpreting it."""
+    return monitor.hmp("info lapic")
+
+
 def workload_oracle(entries: dict) -> tuple[dict, dict]:
     workload = entries.get("successor_workload")
     if (not isinstance(workload, dict) or
@@ -418,12 +423,14 @@ def main() -> int:
         flag_command = f"xp /4gx {entries['publication_cpu_flags_physical']:#x}"
         deadline = time.monotonic() + 120
         previous_flags = None
+        publication_lapic = ""
         while time.monotonic() < deadline:
             flags = parse_flags(monitor.hmp(flag_command))
             if flags != previous_flags:
                 monitor.hmp("info registers -a")
                 previous_flags = flags
             if flags == [2, 2, 2, 2]:
+                publication_lapic = lapic_snapshot(monitor)
                 break
             if any(value not in (0, 1, 2) for value in flags):
                 registers = parse_all_registers(
@@ -759,6 +766,7 @@ def main() -> int:
                 error_trace_portals = parse_memory_qwords(monitor.hmp(
                     "xp /64gx " +
                     f"{entries['busybox_error_trace_portals_physical']:#x}"))
+                stall_lapic = lapic_snapshot(monitor)
                 diagnostic = {
                     "cpu": cpu, "epoch": transaction_words[3],
                     "bpf_pc": bpf_pc, "native_pc": current["rip"],
@@ -777,6 +785,8 @@ def main() -> int:
                     "error_trace_depths": error_trace_depths,
                     "error_trace_values": error_trace_values,
                     "error_trace_portals": error_trace_portals,
+                    "publication_lapic": publication_lapic,
+                    "stall_lapic": stall_lapic,
                     "irq_bpf_pc": portal_words[32],
                     "irq_pt_regs_pointer": irq_pt_regs_pointer,
                     "irq_pt_regs": irq_pt_regs,

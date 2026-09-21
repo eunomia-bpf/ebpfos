@@ -42,6 +42,11 @@ def main() -> int:
     assert MONITOR.parse_memory_qwords(hmp_words([0x11, 0x22])) == [0x11, 0x22]
     assert MONITOR.parse_flags(hmp_words([0, 1, 2, 2])) == [0, 1, 2, 2]
 
+    lapic_monitor = Monitor({"info lapic": "CPU[0]: LVT Timer = 0x10000\n"})
+    assert MONITOR.lapic_snapshot(lapic_monitor) == (
+        "CPU[0]: LVT Timer = 0x10000\n")
+    assert lapic_monitor.commands == ["info lapic"]
+
     executor_command = f"xp /{context_words}gx {executor_physical:#x}"
     portal_command = (
         f"xp /{context_words}gx {entries['portal_contexts_physical'][0]:#x}")
