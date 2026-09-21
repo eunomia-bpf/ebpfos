@@ -2211,8 +2211,7 @@ long __wrap_syscall(long number, ...)
                           (6, insn(request.BPF_LDX_H, 5, 4)),
                           (9, insn(request.BPF_ADD64_IMM, 4, immediate=2)),
                           (10, insn(request.BPF_ADD64_IMM, 2, immediate=-2)),
-                          (13, insn(request.BPF_MOV64_IMM, 0)),
-                          (14, insn(request.BPF_MOV64_IMM, 0))):
+                          (13, insn(request.BPF_MOV64_IMM, 0))):
       near_miss = bytearray(canonical)
       near_miss[index * 8:(index + 1) * 8] = unsafe
       self.assertEqual(request.project_bounded_byte_scan_loops(

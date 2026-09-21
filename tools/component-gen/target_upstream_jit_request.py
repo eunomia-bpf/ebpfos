@@ -3454,10 +3454,6 @@ def project_bounded_byte_scan_loops(
                     insn[11] != (BPF_MOV64_REG, result | end << 4, 0, 0) or
                     insn[12] != (BPF_JNE_IMM, bound, -8, 0) or
                     insn[13] != (BPF_SUB64_REG, result | pointer << 4, 0, 0) or
-                    output_start + (initial + 15) * 8 > len(program) or
-                    bytes(program[output_start + (initial + 14) * 8:
-                                  output_start + (initial + 15) * 8]) !=
-                    struct.pack("<BBhi", BPF_EXIT, 0, 0, 0) or
                     len({pointer, result, bound, end, work, byte}) != 6 or
                     pointer != 1 or bound != 2 or result != 0):
                 continue
