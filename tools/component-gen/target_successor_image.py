@@ -2152,76 +2152,9 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
     relationship intact instead of copying the donor-patched trampoline.
     """
     sections = {section["index"]: section for section in parsed["sections"]}
-    relocation_at = {}
-    for relocation in parsed["relocations"]:
-        key = (relocation["target_index"], relocation["offset"])
-        if key in relocation_at:
-            fail("static-call relocation site is ambiguous")
-        relocation_at[key] = relocation
     records = []
-    for update in parsed["relocations"]:
-        if update.get("symbol") != "__static_call_update":
-            continue
-        section = sections.get(update["target_index"])
-        if update["type"] != 4:
-            continue
-        if section is None:
-            fail("static-call update relocation is malformed")
-        call_offset = update["offset"]
-        if call_offset < 19 or call_offset > section["size"] - 4:
-            fail("static-call update sequence escapes its section")
-        start = section["offset"]
-        data = parsed["data"][start:start + section["size"]]
-        if data[call_offset - 1] not in {0xe8, 0xe9}:
-            fail("static-call update is not an x86 call or tail jump")
-        # Some ordinary dynamic updates carry their key and trampoline through
-        # predecessor blocks.  They remain part of the assembly semantics, but
-        # are not a source-authenticated configured-target binding.
-        if (data[call_offset - 15:call_offset - 12] != b"\x48\xc7\xc7" or
-                data[call_offset - 8:call_offset - 5] != b"\x48\xc7\xc6"):
-            continue
-        key = relocation_at.get((update["target_index"], call_offset - 12))
-        trampoline = relocation_at.get((update["target_index"],
-                                        call_offset - 5))
-        direct_base = relocation_at.get((update["target_index"],
-                                         call_offset - 19))
-        indirect_bases = [
-            relocation_at[(update["target_index"], offset)]
-            for offset in range(call_offset - 26, call_offset - 21)
-            if (update["target_index"], offset) in relocation_at]
-        direct = (direct_base is not None and
-                  data[call_offset - 22:call_offset - 19] == b"\x48\x8b\x15")
-        bases = [direct_base] if direct else indirect_bases
-        if len(bases) != 1 or key is None or trampoline is None:
-            fail("static-call update lacks authenticated metadata")
-        base = bases[0]
-        if (base["type"] != 2 or key["type"] != 11 or
-                trampoline["type"] != 11):
-            fail("static-call update metadata relocation type differs")
-        base_opcode = b"\x48\x8b\x15" if direct else b"\x48\x8b\x05"
-        if data[base["offset"] - 3:base["offset"]] != base_opcode:
-            fail("static-call update metadata instruction differs")
-        field_start = base["offset"] + 4
-        field_end = call_offset - 15
-        if direct:
-            if not isinstance(base.get("addend"), int):
-                fail("direct static-call configuration addend is absent")
-            field_offset = base["addend"] + 4
-            if field_offset < 0:
-                fail("direct static-call configuration offset is negative")
-        elif data[field_start:field_end] == b"\x48\x8b\x10":
-            field_offset = 0
-        elif data[field_start:field_start + 3] == b"\x48\x8b\x50":
-            field_offset = data[field_start + 3]
-            field_end = field_start + 4
-        elif data[field_start:field_start + 3] == b"\x48\x8b\x90":
-            field_offset = int.from_bytes(
-                data[field_start + 3:field_start + 7], "little")
-            field_end = field_start + 7
-        else:
-            fail("static-call update does not load a configured target")
-        if not direct and field_end != call_offset - 15:
-            fail("static-call update target load is not adjacent")
+    def append_binding(base: Mapping[str, Any], key: Mapping[str, Any],
+                       trampoline: Mapping[str, Any], field_offset: int) -> None:
         if not all(value.get("symbol") for value in (base, key, trampoline)):
             fail("static-call update metadata symbol is absent")
         identity = (
@@ -2245,15 +2178,159 @@ def static_call_bindings(parsed: Mapping[str, Any]) \
             "donor_resource": False,
             "native_fallback": 0,
         })
-    seen = set()
+    relocation_at = {}
+    for relocation in parsed["relocations"]:
+        key = (relocation["target_index"], relocation["offset"])
+        if key in relocation_at:
+            fail("static-call relocation site is ambiguous")
+        relocation_at[key] = relocation
+    for update in parsed["relocations"]:
+        if update.get("symbol") != "__static_call_update":
+            continue
+        section = sections.get(update["target_index"])
+        if update["type"] != 4:
+            continue
+        if section is None:
+            fail("static-call update relocation is malformed")
+        call_offset = update["offset"]
+        if call_offset < 19 or call_offset > section["size"] - 4:
+            fail("static-call update sequence escapes its section")
+        start = section["offset"]
+        data = parsed["data"][start:start + section["size"]]
+        if data[call_offset - 1] not in {0xe8, 0xe9}:
+            fail("static-call update is not an x86 call or tail jump")
+        immediate_update = (
+            data[call_offset - 22:call_offset - 19] == b"\x48\xc7\xc7" and
+            data[call_offset - 15:call_offset - 12] == b"\x48\xc7\xc6" and
+            data[call_offset - 8:call_offset - 5] == b"\x48\xc7\xc2")
+        configured_update = (
+            data[call_offset - 15:call_offset - 12] == b"\x48\xc7\xc7" and
+            data[call_offset - 8:call_offset - 5] == b"\x48\xc7\xc6")
+        # Updates may carry arguments through predecessor blocks.  They remain
+        # assembly semantics, but do not authenticate a key/trampoline pair.
+        if not immediate_update and not configured_update:
+            continue
+        if immediate_update:
+            key = relocation_at.get((update["target_index"], call_offset - 19))
+            trampoline = relocation_at.get((update["target_index"],
+                                            call_offset - 12))
+            selected = relocation_at.get((update["target_index"],
+                                          call_offset - 5))
+            if (key is None or trampoline is None or selected is None or
+                    key["type"] != 11 or trampoline["type"] != 11 or
+                    selected["type"] != 11):
+                fail("immediate static-call update lacks authenticated metadata")
+            base = key
+            field_offset = 0
+        else:
+            key = relocation_at.get((update["target_index"], call_offset - 12))
+            trampoline = relocation_at.get((update["target_index"],
+                                            call_offset - 5))
+        direct_base = relocation_at.get((update["target_index"],
+                                         call_offset - 19))
+        indirect_bases = [
+            relocation_at[(update["target_index"], offset)]
+            for offset in range(call_offset - 26, call_offset - 21)
+            if (update["target_index"], offset) in relocation_at]
+        direct = (direct_base is not None and
+                  data[call_offset - 22:call_offset - 19] == b"\x48\x8b\x15")
+        if not immediate_update:
+            bases = [direct_base] if direct else indirect_bases
+            if len(bases) != 1 or key is None or trampoline is None:
+                fail("static-call update lacks authenticated metadata")
+            base = bases[0]
+            if (base["type"] != 2 or key["type"] != 11 or
+                    trampoline["type"] != 11):
+                fail("static-call update metadata relocation type differs")
+            base_opcode = b"\x48\x8b\x15" if direct else b"\x48\x8b\x05"
+            if data[base["offset"] - 3:base["offset"]] != base_opcode:
+                fail("static-call update metadata instruction differs")
+            field_start = base["offset"] + 4
+            field_end = call_offset - 15
+            if direct:
+                if not isinstance(base.get("addend"), int):
+                    fail("direct static-call configuration addend is absent")
+                field_offset = base["addend"] + 4
+                if field_offset < 0:
+                    fail("direct static-call configuration offset is negative")
+            elif data[field_start:field_end] == b"\x48\x8b\x10":
+                field_offset = 0
+            elif data[field_start:field_start + 3] == b"\x48\x8b\x50":
+                field_offset = data[field_start + 3]
+                field_end = field_start + 4
+            elif data[field_start:field_start + 3] == b"\x48\x8b\x90":
+                field_offset = int.from_bytes(
+                    data[field_start + 3:field_start + 7], "little")
+                field_end = field_start + 7
+            else:
+                fail("static-call update does not load a configured target")
+            if not direct and field_end != call_offset - 15:
+                fail("static-call update target load is not adjacent")
+        append_binding(base, key, trampoline, field_offset)
+    updates_by_section = collections.defaultdict(list)
+    for relocation in parsed["relocations"]:
+        if (relocation.get("symbol") == "__static_call_update" and
+                relocation.get("type") == 4):
+            updates_by_section[relocation["target_index"]].append(
+                relocation["offset"])
+    functions_by_section = collections.defaultdict(list)
+    for symbol in parsed.get("symbols", ()):
+        if (symbol.get("type") == whole_image.STT_FUNC and
+                symbol.get("size", 0) > 0 and
+                isinstance(symbol.get("section_index"), int)):
+            functions_by_section[symbol["section_index"]].append(symbol)
+    already_bound = {
+        (record["key_symbol_table_index"], record["key_symbol_index"],
+         record["trampoline_symbol_table_index"],
+         record["trampoline_symbol_index"])
+        for record in records
+    }
+    for key in parsed["relocations"]:
+        if (key.get("type") != 11 or key.get("symbol_type") not in
+                {whole_image.STT_NOTYPE, whole_image.STT_OBJECT} or
+                not key.get("symbol")):
+            continue
+        trampoline = relocation_at.get(
+            (key["target_index"], key["offset"] + 7))
+        if (trampoline is None or trampoline.get("type") != 11 or
+                trampoline.get("symbol_type") not in
+                {whole_image.STT_NOTYPE, whole_image.STT_FUNC} or
+                not trampoline.get("symbol") or
+                (trampoline.get("symbol_type") == whole_image.STT_FUNC and
+                 trampoline.get("symbol_section") != ".static_call.text")):
+            continue
+        pair = (key["symbol_table_index"], key["symbol_index"],
+                trampoline["symbol_table_index"],
+                trampoline["symbol_index"])
+        if pair in already_bound:
+            continue
+        section = sections[key["target_index"]]
+        data = parsed["data"][section["offset"]:
+                              section["offset"] + section["size"]]
+        if (data[key["offset"] - 3:key["offset"]] != b"\x48\xc7\xc7" or
+                data[trampoline["offset"] - 3:trampoline["offset"]] !=
+                b"\x48\xc7\xc6"):
+            continue
+        owners = [symbol for symbol in functions_by_section[key["target_index"]]
+                  if symbol["value"] <= key["offset"] <
+                  symbol["value"] + symbol["size"]]
+        if len(owners) != 1:
+            fail("static-call argument pair has ambiguous function extent")
+        owner = owners[0]
+        if not any(owner["value"] <= offset < owner["value"] + owner["size"]
+                   for offset in updates_by_section[key["target_index"]]):
+            continue
+        append_binding(key, key, trampoline, 0)
+        already_bound.add(pair)
+    seen = {}
     for record in records:
         pair = (record["key_symbol_table_index"], record["key_symbol_index"],
                 record["trampoline_symbol_table_index"],
                 record["trampoline_symbol_index"])
-        if pair in seen:
-            fail("static-call key/trampoline metadata is duplicated")
-        seen.add(pair)
-    return sorted(records, key=lambda value: value["id"])
+        previous = seen.setdefault(pair, record)
+        if previous != record:
+            fail("static-call key/trampoline metadata is ambiguous")
+    return sorted(seen.values(), key=lambda value: value["id"])
 
 
 def validate_relocation_site(parsed: Mapping[str, Any],
@@ -4560,7 +4637,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         for assembly_record, assembly_input in assembly_inputs:
             static_bindings.extend(static_call_bindings(
                 parse_x86_object(assembly_record["metadata_object"])))
-        static_bindings.sort(key=lambda value: value["id"])
+        unique_static_bindings = {}
+        for binding in static_bindings:
+            previous = unique_static_bindings.setdefault(binding["id"], binding)
+            if previous != binding:
+                fail("static-call binding identity is ambiguous")
+        static_bindings = sorted(unique_static_bindings.values(),
+                                 key=lambda value: value["id"])
         runtime_layout, runtime_layout_summary = runtime_section_layout(
             (("canonical-bpf", load_records),
              ("verified-koperation", koperation_load_records),

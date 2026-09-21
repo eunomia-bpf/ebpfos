@@ -67,6 +67,57 @@ def main() -> int:
     direct_binding = IMAGE.static_call_bindings(direct)[0]
     assert direct_binding["configuration_symbol"] == "configured_provider"
     assert direct_binding["configuration_offset"] == 16
+    immediate_sequence = (b"\x48\xc7\xc7\x00\x00\x00\x00" +
+                          b"\x48\xc7\xc6\x00\x00\x00\x00" +
+                          b"\x48\xc7\xc2\x00\x00\x00\x00" +
+                          b"\xe9\x00\x00\x00\x00")
+    immediate = {
+        "data": immediate_sequence,
+        "sections": [{"index": 1, "offset": 0,
+                      "size": len(immediate_sequence)}],
+        "relocations": [
+            relocation(3, 11, "static_call_key", 12),
+            relocation(10, 11, "static_call_template", 13),
+            relocation(17, 11, "selected_target", 15),
+            relocation(22, 4, "__static_call_update", 14, -4),
+        ],
+    }
+    immediate_binding = IMAGE.static_call_bindings(immediate)[0]
+    assert immediate_binding["configuration_symbol"] == "static_call_key"
+    assert immediate_binding["configuration_offset"] == 0
+    unsafe_immediate = {**immediate,
+                        "relocations": immediate["relocations"][:2] +
+                        immediate["relocations"][3:]}
+    try:
+        IMAGE.static_call_bindings(unsafe_immediate)
+    except IMAGE.ImageError:
+        pass
+    else:
+        raise AssertionError("unrelocated dynamic target was accepted")
+    hoisted_data = (b"\x48\xc7\xc7\x00\x00\x00\x00" +
+                    b"\x48\xc7\xc6\x00\x00\x00\x00" + b"\x90" * 18 +
+                    b"\x48\xc7\xc2\x00\x00\x00\x00" +
+                    b"\xe8\x00\x00\x00\x00")
+    hoisted = {
+        "data": hoisted_data,
+        "sections": [{"index": 1, "offset": 0, "size": len(hoisted_data)}],
+        "symbols": [{"type": 2, "section_index": 1, "value": 0,
+                     "size": len(hoisted_data)}],
+        "relocations": [
+            relocation(3, 11, "static_call_key", 12),
+            relocation(10, 11, "static_call_template", 13),
+            relocation(35, 11, "selected_target", 15),
+            relocation(40, 4, "__static_call_update", 14, -4),
+        ],
+    }
+    for item in hoisted["relocations"][:2]:
+        item["symbol_type"] = 0
+        item["symbol_section"] = "SHN_UNDEF"
+    hoisted_binding = IMAGE.static_call_bindings(hoisted)[0]
+    assert hoisted_binding["configuration_symbol"] == "static_call_key"
+    outside_extent = {**hoisted, "symbols": [
+        {"type": 2, "section_index": 1, "value": 0, "size": 20}]}
+    assert IMAGE.static_call_bindings(outside_extent) == []
     unsafe_direct = {**direct, "data": b"\x48\x8b\x0d" + direct_sequence[3:]}
     try:
         IMAGE.static_call_bindings(unsafe_direct)
