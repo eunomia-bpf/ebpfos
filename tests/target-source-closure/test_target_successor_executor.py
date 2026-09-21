@@ -484,7 +484,7 @@ def main() -> int:
     assert "status = successor_reverify(ctx);" in source
     assert "__ebpfos_successor_handoff_preflight" in source
     assert "__ebpfos_successor_handoff_publish" in source
-    assert "__ebpfos_successor_publication_cpu_flags" in source
+    assert "volatile u64 __ebpfos_successor_publication_cpu_flags[4]" in source
     assert '"call __ebpfos_successor_cpu_component_executor\\n"' in source
     assert "__ebpfos_successor_publication_cpu_flags[cpu] = 2" in source
     assert "status = successor_transaction_step(cpu);" in source
@@ -494,7 +494,9 @@ def main() -> int:
     assert "state->target = state->source_target;" in source
     assert "state->exact_rollback = 1;" in source
     assert "RESOURCE_ROOT_GRAPH = 10" in source
-    assert '"movq $-1, (%rdx,%rdi,8)\\n"' in source
+    assert '"movslq %eax, %rax\\n"' in source
+    assert '"movq %rax, (%rdx,%rdi,8)\\n"' in source
+    assert '"movq $-1, (%rdx,%rdi,8)\\n"' not in source
     assert '"movq $1, (%rax,%rdi,8)\\n"' in source
     assert '"jmpq *%r9\\n"' in source
     assert '"movq %rsp, %r10\\n"' in source

@@ -2238,7 +2238,7 @@ struct ebpfos_successor_application_state
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_cpu_cr4_shadow_addresses[4];
 __attribute__((section(".data.successor.executor"), used))
-u64 __ebpfos_successor_publication_cpu_flags[4];
+volatile u64 __ebpfos_successor_publication_cpu_flags[4];
 
 __asm__(
 ".pushsection .text.successor.root,\\042ax\\042,@progbits\\n"
@@ -2328,9 +2328,10 @@ __asm__(
 "movq %cr4, %r8\\n"
 "movq %r8, (%r9)\\n"
 "call __ebpfos_successor_cpu_component_executor\\n"
+"movslq %eax, %rax\\n"
 "movq 16(%rsp), %rdi\\n"
 "leaq __ebpfos_successor_publication_cpu_flags(%rip), %rdx\\n"
-"movq $-1, (%rdx,%rdi,8)\\n"
+"movq %rax, (%rdx,%rdi,8)\\n"
 "addq $64, %rsp\\n"
 "9: hlt\\n"
 "jmp 9b\\n"
