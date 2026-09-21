@@ -561,6 +561,104 @@ int ebpfos_load_program(const char *path, const char *section,
 	return fd;
 }
 
+typedef int (*ebpfos_snapshot_loader_fn)(
+	const void *data, size_t size, const char *source, const char *section,
+	const struct ebpfos_program_load_opts *opts);
+
+void ebpfos_discard_prepared_program_set(
+	struct ebpfos_prepared_program_set *prepared)
+{
+	size_t index;
+
+	if (!prepared)
+		return;
+	if (prepared->fds) {
+		for (index = 0; index < prepared->count; index++) {
+			if (prepared->fds[index] >= 0)
+				close(prepared->fds[index]);
+		}
+	}
+	free(prepared->fds);
+	prepared->fds = NULL;
+	prepared->count = 0;
+}
+
+static int prepare_program_set_with_loader(
+	const void *data, size_t size, const char *source,
+	const struct ebpfos_program_member *members, size_t member_count,
+	struct ebpfos_prepared_program_set *prepared,
+	ebpfos_snapshot_loader_fn loader)
+{
+	size_t index;
+	int saved_errno;
+
+	if (!data || !size || !source || !members || !member_count || !prepared ||
+	    prepared->fds || prepared->count || !loader) {
+		errno = EINVAL;
+		return -1;
+	}
+	if (member_count > SIZE_MAX / sizeof(*prepared->fds)) {
+		errno = EOVERFLOW;
+		return -1;
+	}
+	prepared->fds = malloc(member_count * sizeof(*prepared->fds));
+	if (!prepared->fds)
+		return -1;
+	prepared->count = 0;
+	for (index = 0; index < member_count; index++) {
+		if (!members[index].section || !members[index].opts) {
+			errno = EINVAL;
+			goto rollback;
+		}
+		prepared->fds[index] = loader(data, size, source,
+					      members[index].section,
+					      members[index].opts);
+		if (prepared->fds[index] < 0)
+			goto rollback;
+		prepared->count++;
+	}
+	return 0;
+
+rollback:
+	saved_errno = errno;
+	ebpfos_discard_prepared_program_set(prepared);
+	errno = saved_errno;
+	return -1;
+}
+
+int ebpfos_prepare_program_set_snapshot(
+	const void *data, size_t size, const char *source,
+	const struct ebpfos_program_member *members, size_t member_count,
+	struct ebpfos_prepared_program_set *prepared)
+{
+	return prepare_program_set_with_loader(data, size, source, members,
+					      member_count, prepared,
+					      ebpfos_load_program_snapshot);
+}
+
+int ebpfos_prepare_program_set(
+	const char *path, const struct ebpfos_program_member *members,
+	size_t member_count, struct ebpfos_prepared_program_set *prepared)
+{
+	void *data;
+	size_t size = 0;
+	int result;
+
+	if (!path) {
+		errno = EINVAL;
+		return -1;
+	}
+	data = read_file_snapshot(path, &size);
+	if (!data) {
+		perror(path);
+		return -1;
+	}
+	result = ebpfos_prepare_program_set_snapshot(data, size, path, members,
+						     member_count, prepared);
+	free(data);
+	return result;
+}
+
 int ebpfos_load_component_program(const char *path, const char *section)
 {
 	const struct ebpfos_program_load_opts opts = {

@@ -32,6 +32,21 @@ struct ebpfos_program_load_opts {
 	uint32_t *exact_insn_count;
 };
 
+struct ebpfos_program_member {
+	const char *section;
+	const struct ebpfos_program_load_opts *opts;
+};
+
+/*
+ * A verifier-prepared set of program FDs.  This is deliberately not a
+ * publication object: callers must finish contract, capability, state-schema,
+ * and migration admission before making the containing package visible.
+ */
+struct ebpfos_prepared_program_set {
+	int *fds;
+	size_t count;
+};
+
 /* Compute the one bounded verifier-log retry allocation. */
 int ebpfos_verifier_log_retry_size(uint32_t true_size, size_t current_size,
 				    size_t *retry_size);
@@ -57,6 +72,22 @@ int ebpfos_load_program(const char *path, const char *section,
 int ebpfos_load_program_snapshot(const void *data, size_t size,
 				 const char *source, const char *section,
 				 const struct ebpfos_program_load_opts *opts);
+
+/*
+ * Independently verify every member against one immutable ELF snapshot.
+ * On failure, all FDs prepared by this call are closed and *prepared remains
+ * empty.  On success the caller owns the FDs and must eventually discard the
+ * set (including after any later package-admission check fails).
+ */
+int ebpfos_prepare_program_set_snapshot(
+	const void *data, size_t size, const char *source,
+	const struct ebpfos_program_member *members, size_t member_count,
+	struct ebpfos_prepared_program_set *prepared);
+int ebpfos_prepare_program_set(
+	const char *path, const struct ebpfos_program_member *members,
+	size_t member_count, struct ebpfos_prepared_program_set *prepared);
+void ebpfos_discard_prepared_program_set(
+	struct ebpfos_prepared_program_set *prepared);
 
 int ebpfos_create_array_map(uint32_t key_size, uint32_t value_size,
 			    uint32_t max_entries, uint32_t map_flags);
