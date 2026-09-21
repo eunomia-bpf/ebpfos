@@ -1,24 +1,38 @@
-Authentic four-vCPU KVM run at parent 76c266a with the regenerated
-executor/runtime/donor chain.  The one-time authenticated component probe is
-unchanged: component probe entry state 145, fuel 25, idle portal 179, idle
-portal ABI 0, store 0x1000026d00ec.  Handoff preflight, state store, idle
-entry and component probe pass on all four CPUs; the guest emits
-EBPFOS_SELFHOST_SUCCESSOR_STAGE_PASS, the stage oracle, and arms root
-publication.
+Authentic four-vCPU KVM run at parent 76c266a with the executor/runtime/
+donor chain regenerated for that commit.  The one-time authenticated component
+probe is unchanged: entry state 145, fuel 25, idle portal 179, idle portal ABI
+0, store 0x1000026d00ec.  Handoff preflight, state store, idle entry and
+component probe pass on all four CPUs; the guest emits
+EBPFOS_SELFHOST_SUCCESSOR_STAGE_PASS, the stage oracle, and arms publication.
 
-76c266a removed the cold CPUHP prose re-entry from the post-publication loop.
-The prior run's asymmetric root-failure flags [1, -1, -1, 1] from the
-fuel-bounded probe re-entry no longer occur: this run's publication monitor
-reports no root failure at all.  Publication therefore progresses past the
-former frontier.
+ROOT PUBLICATION NOW COMPLETES.  The publication flags observed from
+publication_cpu_flags physically progress 1,1,1,1 -> 2,2,2,2 and the
+publication monitor reports NO root failure.  76c266a removed the cold CPUHP
+re-entry from the post-publication loop, so the former fuel-bounded probe
+re-entry defect (asymmetric flags [1, -1, -1, 1], kthread_unpark(NULL
+cpu_stopper.thread) at 0xffffffff900e31c8) no longer occurs.  This is a real
+advance past that frontier, not a masked one: the removed site was the
+publication path, and no verifier limit, admission rule or semantics check was
+weakened.
 
-The run now fails at the next stage: the canonical BusyBox launch stalls with
-launch_state=0, so successor_launch_if_ready never published launch state 1.
-Raw register/memory evidence is in busybox-launch-stall.json and
-monitor.raw.ndjson.  bench values: bpf_pc=0xffffffff90003700 (successor
-runtime object), native_pc=0xffffffff9077f04b, cr2=0x5ad340, cpl=0.
+The run now stops one stage later, at the canonical BusyBox launch.
+busybox_launch_state never leaves 0, so successor_launch_if_ready never
+published launch state 1 and the launch BPF program never ran.  Evidence:
+
+  portal lane 0 (cpu 0): executed_steps 499999933, portal_invocations 26,
+      last_portal 0x14a, fault_pc 0xffffffff90003700,
+      native_entry_portal 1092, active 0, depth 0
+  transaction lane 0 (cpu 0): executed_steps 0, portal_invocations 0
+  busybox-launch-stall.json: launch_state 0, launch_result 0,
+      native_pc 0xffffffff9077f04b, cr2 0x5ad340, cpl 0
+
+bpf_pc/fault_pc 0xffffffff90003700 resolves inside the compiled component
+sysvec_apic_timer_interrupt (0xffffffff900035e0 + 352), i.e. CPU 0 is
+consuming its very large fuel budget inside the APIC timer interrupt path
+invoked through native portal 1092.  The idle/transaction lanes are idle, so
+launch orchestration is not reached.
 
 No verifier limit or admission rule was weakened and no native business
-fallback was used.  A stage oracle is not acceptance: echo, cat /hello, shell
-echo+cat, pipeline/wc and successor-busybox-init have not emitted, and the
-original make kvm-test remains unmet.
+fallback was used.  A stage oracle is not acceptance: no BusyBox output has
+emitted for echo, cat /hello, shell echo+cat, pipeline/wc or
+successor-busybox-init, and the original make kvm-test remains unmet.
