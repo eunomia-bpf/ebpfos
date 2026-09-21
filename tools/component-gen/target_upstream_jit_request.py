@@ -15019,6 +15019,90 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         validate_terminal_koperation_pairs(
             program, terminal_records, kfunc_instruction_indices,
             [bounded_memory["call_instruction"]])
+    aggregate_program = program
+    request_kfunc_relocations = kfunc_relocations
+    request_terminal_records = terminal_records
+    request_bounded_memory = bounded_memory
+    request_btf_globals = metadata["btf_global_functions"]
+    request_subprogram_entries = metadata["btf_subprogram_instructions"]
+    if entrypoint_unit is not None:
+        restoration = entrypoint_unit_metadata["restoration_instruction_map"]
+        source_to_unit = {source: unit for unit, source in
+                          enumerate(restoration)}
+        if len(source_to_unit) != len(restoration):
+            fail("component verifier unit restoration map is ambiguous")
+        request_kfunc_relocations = [
+            {**record, "instruction": source_to_unit[record["instruction"]]}
+            for record in kfunc_relocations
+            if record["instruction"] in source_to_unit]
+        request_terminal_records = []
+        for record in terminal_records:
+            indices = (record["sidecar_instruction"],
+                       record["call_instruction"],
+                       record["native_backedge_instruction"])
+            present = [value in source_to_unit for value in indices]
+            if any(present) and not all(present):
+                fail("component verifier unit splits terminal KOperation")
+            if all(present):
+                request_terminal_records.append({
+                    **record,
+                    "sidecar_instruction": source_to_unit[indices[0]],
+                    "call_instruction": source_to_unit[indices[1]],
+                    "native_backedge_instruction": source_to_unit[indices[2]],
+                })
+        bounded_call = bounded_memory["call_instruction"]
+        if bounded_call not in source_to_unit:
+            fail("component verifier unit lacks bounded-memory KOperation")
+        request_bounded_memory = {
+            **bounded_memory,
+            "call_instruction": source_to_unit[bounded_call],
+            "call_site_count": sum(
+                record.get("instruction") in source_to_unit and
+                record.get("target_component_identity") ==
+                bounded_memory["source_component_identity"]
+                for record in metadata["compiler_call_relocations"]),
+        }
+        request_btf_globals = [
+            {**record, "instruction": source_to_unit[record["instruction"]]}
+            for record in metadata["btf_global_functions"]
+            if record["instruction"] in source_to_unit]
+        request_subprogram_entries = sorted(
+            record["unit_entry_instruction"] for record in
+            entrypoint_unit_metadata["component_layout"])
+        program = entrypoint_unit
+        kfunc_instruction_indices = [
+            record["instruction"] for record in request_kfunc_relocations]
+        if request_terminal_records:
+            terminal_kfunc_btf_id = request_terminal_records[0][
+                "terminal_kfunc_btf_id"]
+            terminal_payload = request_terminal_records[0]["terminal_payload"]
+            terminal_instruction_indices = [record["call_instruction"]
+                                             for record in
+                                             request_terminal_records]
+        else:
+            terminal_kfunc_btf_id = 0
+            terminal_payload = 0
+            terminal_instruction_indices = []
+    # A kfunc relocation is the only thing that resolves a canonical
+    # PSEUDO_CALL marker (src_reg PSEUDO_CALL, imm -1).  Advertising none is
+    # therefore coherent exactly when the emitted program carries none: a
+    # marker left behind would reach the verifier unresolved, and a kfunc
+    # BTF identity advertised without a relocation would claim a callee the
+    # request never calls.  Fail closed on the first and zero the identity
+    # pair for the second, so the header never states more than the program.
+    unresolved_markers = [
+        instruction for instruction in range(len(program) // 8)
+        if struct.unpack_from("<BBhi", program, instruction * 8)[:2] ==
+        (BPF_CALL, BPF_PSEUDO_CALL << 4) and
+        struct.unpack_from("<BBhi", program, instruction * 8)[2:] == (0, -1)]
+    if unresolved_markers and not request_kfunc_relocations:
+        fail("upstream JIT request has unresolved canonical kfunc calls")
+    if request_kfunc_relocations:
+        request_kfunc_btf_id = provenance_records[0]["kfunc_btf_id"]
+        request_object_btf_id = provenance_records[0]["object_btf_id"]
+    else:
+        request_kfunc_btf_id = 0
+        request_object_btf_id = 0
     kfunc_instruction_indices.extend(
         [0] * (MAX_KFUNC_RELOCATIONS - len(kfunc_instruction_indices)))
     terminal_instruction_indices.extend(
@@ -15026,23 +15110,23 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                len(terminal_instruction_indices)))
     emit_btf = bool(getattr(args, "btf_global_functions", False))
     if emit_btf:
-        btf, func_info = program_btf(metadata["btf_global_functions"],
-                                     metadata["btf_subprogram_instructions"])
+        btf, func_info = program_btf(request_btf_globals,
+                                     request_subprogram_entries)
     else:
         btf, func_info = b"", b""
     request_version = BTF_FORMAT_VERSION if emit_btf else FORMAT_VERSION
     header = HEADER.pack(MAGIC, request_version, HEADER.size,
                          len(program) // 8, len(metadata["arenas"]),
                          HEADER.size, *arena_sizes,
-                         len(kfunc_relocations),
-                         provenance_records[0]["kfunc_btf_id"],
-                         provenance_records[0]["object_btf_id"], 0,
+                         len(request_kfunc_relocations),
+                         request_kfunc_btf_id,
+                         request_object_btf_id, 0,
                          *kfunc_instruction_indices,
-                         len(terminal_records), terminal_kfunc_btf_id,
+                         len(request_terminal_records), terminal_kfunc_btf_id,
                          terminal_payload, *terminal_instruction_indices,
-                         1, bounded_memory["kfunc_btf_id"],
-                         bounded_memory["payload"],
-                         bounded_memory["call_instruction"], len(btf))
+                         1, request_bounded_memory["kfunc_btf_id"],
+                         request_bounded_memory["payload"],
+                         request_bounded_memory["call_instruction"], len(btf))
     request = header + program + btf + func_info
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-upstream-jit-request-", dir=output.parent))
@@ -15050,6 +15134,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         (stage / "upstream-jit-request.bin").write_bytes(request)
         (stage / "program.bpf.bin").write_bytes(program)
         if entrypoint_unit is not None:
+            (stage / "aggregate-program.bpf.bin").write_bytes(
+                aggregate_program)
             (stage / "component-verifier-unit.bpf.bin").write_bytes(
                 entrypoint_unit)
             (stage / "component-verifier-unit.manifest.json").write_bytes(
@@ -15219,7 +15305,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         }
         names = ["upstream-jit-request.bin", "program.bpf.bin"]
         if entrypoint_unit is not None:
-            names.extend(["component-verifier-unit.bpf.bin",
+            names.extend(["aggregate-program.bpf.bin",
+                          "component-verifier-unit.bpf.bin",
                           "component-verifier-unit.manifest.json"])
         if derived_entrypoint_contract is not None:
             names.append("component-entrypoint-contract.json")
