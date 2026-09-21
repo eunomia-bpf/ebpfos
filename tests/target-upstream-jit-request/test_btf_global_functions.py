@@ -30,6 +30,22 @@ class BtfGlobalFunctionTest(unittest.TestCase):
     self.assertIn("bpf_check_btf_info(env, attr, uattr)",
                   (ROOT / "kernel/kernel/bpf/verifier.c").read_text())
 
+  def test_koperation_lowering_preserves_original_btf_layout_check(self) -> None:
+    verifier = (ROOT / "kernel/kernel/bpf/verifier.c").read_text()
+    discover = verifier.index("ret = add_subprog_and_kfunc(env);")
+    authenticate = verifier.index(
+        "ret = check_btf_subprog_layout_before_kop_lowering(env);",
+        discover)
+    lower = verifier.index("ret = lower_kop_proof_regions(env);", authenticate)
+    synchronize = verifier.index(
+        "sync_btf_subprog_layout_after_kop_lowering(env);", lower)
+    normal_btf = verifier.index("ret = bpf_check_btf_info(env, attr, uattr);",
+                                synchronize)
+    self.assertLess(discover, authenticate)
+    self.assertLess(authenticate, lower)
+    self.assertLess(lower, synchronize)
+    self.assertLess(synchronize, normal_btf)
+
   def test_btf_request_version_is_opt_in(self) -> None:
     self.assertEqual(request.FORMAT_VERSION, 6)
     self.assertEqual(request.BTF_FORMAT_VERSION, 7)
