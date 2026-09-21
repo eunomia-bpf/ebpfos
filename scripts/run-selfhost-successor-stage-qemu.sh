@@ -201,6 +201,34 @@ if value not in (1, 2, 4, 8):
     raise SystemExit("invalid generated component probe store width")
 print(value)
 ' "$RUNTIME_MANIFEST")
+component_probe_entry_state=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get("entry_state")
+# The compiled AP bring-up path enters the canonical idle loop with a real
+# cpuhp state.  Zero means the entry argument was left uninitialized, which
+# would make cpuhp_online_idle take its early return and skip the idle
+# portal entirely, so reject it here as well as in the generator.
+if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+    raise SystemExit("generated component probe entry state is unbound")
+print(value)
+' "$RUNTIME_MANIFEST")
+component_probe_data_loads=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get("data_loads")
+if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+    raise SystemExit("generated component probe data loads are absent")
+print(value)
+' "$RUNTIME_MANIFEST")
+component_probe_data_stores=$(python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("component_probe_lineage", {}).get("data_stores")
+if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+    raise SystemExit("generated component probe data stores are absent")
+print(value)
+' "$RUNTIME_MANIFEST")
 deferred_compiler_relocations=$(python3 -c '
 import json, sys
 value = json.load(open(sys.argv[1], encoding="utf-8")).get(
@@ -241,6 +269,8 @@ grep -F "different_digest_replacement=GENERATED_CANONICAL_BPF " \
 grep -F "handoff_bridge=GENERATED_RX_ALIAS root_publication=NOT_PERFORMED " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_portal_abi=$component_probe_portal_abi component_probe_idle_portal=$component_probe_idle_portal component_probe_idle_portal_abi=$component_probe_idle_portal_abi " \
+	"$RESULT_DIR/runtime-probe.log"
+grep -F "component_probe_fuel=$component_probe_fuel component_probe_portal=$component_probe_portal component_probe_entry_state=$component_probe_entry_state component_probe_data_loads=$component_probe_data_loads component_probe_data_stores=$component_probe_data_stores " \
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "component_probe_store=$component_probe_store component_probe_store_resource=$component_probe_store_identity component_probe_store_bytes=$component_probe_store_bytes " \
 	"$RESULT_DIR/runtime-probe.log"
@@ -413,6 +443,9 @@ print(f"declared={int(declared)} observed={observed}")' \
 	printf 'successor_state_store=PASS\nsuccessor_state_cpus=4\ncomponent_probe_store=%s\ncomponent_probe_store_resource=%s\ncomponent_probe_store_identity=%s\ncomponent_probe_store_bytes=%s\n' \
 		"$component_probe_store" "$component_probe_store_resource" \
 		"$component_probe_store_identity" "$component_probe_store_bytes"
+	printf 'component_probe_entry_state=%s\ncomponent_probe_data_loads=%s\ncomponent_probe_data_stores=%s\n' \
+		"$component_probe_entry_state" "$component_probe_data_loads" \
+		"$component_probe_data_stores"
 	printf 'upstream_compiler_relocations_deferred=%s\n' \
 		"$deferred_compiler_relocations"
 	printf 'successor_idle_entry=PASS\nsuccessor_idle_cpus=4\n'

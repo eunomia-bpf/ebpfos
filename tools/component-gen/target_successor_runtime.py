@@ -280,6 +280,8 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
     state_load = None
     state_or_mask = None
     state_store = None
+    data_loads = 0
+    data_stores = 0
     for fuel in range(1, 65):
         visit = (pc, tuple(calls), selected_portal is not None,
                  base_load is not None, state_store is not None)
@@ -378,6 +380,11 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
                     "component_identity": entry["id"],
                     "component_entry": entry["virtual_address"],
                     "fuel": fuel,
+                    # The executor's provenance counters are what the probe
+                    # asserts, so the lineage carries the same loads/stores
+                    # this trace proves are executed.
+                    "data_loads": data_loads,
+                    "data_stores": data_stores,
                     **state_store,
                     "steps": steps,
                     "owner": "generated-successor-root-executor",
@@ -416,6 +423,7 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
                 step["transition"] = "successor-state-load"
                 step["state_offset"] = state_load["offset"]
                 step["state_bytes"] = load_bytes
+            data_loads += 1
             pc += 8
         elif code in {0x44, 0x47}:
             destination = registers & 15
@@ -448,6 +456,7 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
                 "store_or_mask": state_or_mask,
                 "load_step": state_load["step"],
             }
+            data_stores += 1
             pc += 8
         elif code == 0x05:
             step["transition"] = "unconditional-branch"
@@ -1525,6 +1534,39 @@ def dwarf_struct(vmlinux: pathlib.Path, dwarfdump: pathlib.Path,
     return parse_dwarf_struct(result.stdout, name)
 
 
+def dwarf_enumerator(vmlinux: pathlib.Path, dwarfdump: pathlib.Path,
+                     name: str) -> int:
+    """Resolve one compiled C enumerator by name, requiring a single value.
+
+    Linux expresses config- and topology-dependent states as enum constants.
+    Binding a generated input to the compiled constant keeps the number out of
+    this toolchain while still failing closed when the compiled headers and
+    the generator disagree about it.
+    """
+    result = subprocess.run([
+        str(dwarfdump), "--name=" + name, str(vmlinux),
+    ], check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+       text=True, timeout=120)
+    if result.returncode:
+        fail(f"failed to read compiled DWARF enumerator: {name}")
+    pattern = re.compile(r'DW_AT_name\s+\("' + re.escape(name) + r'"\)')
+    values = set()
+    pending = False
+    for line in result.stdout.splitlines():
+        if pattern.search(line):
+            pending = True
+            continue
+        if not pending:
+            continue
+        match = re.search(r"DW_AT_const_value\s+\((-?\d+)\)", line)
+        if match is not None:
+            values.add(int(match.group(1)))
+        pending = False
+    if len(values) != 1:
+        fail(f"compiled DWARF enumerator is absent or ambiguous: {name}")
+    return values.pop()
+
+
 def parse_dwarf_nested_member(output: str, structure_name: str,
                               member_name: str) -> dict[str, Any]:
     """Resolve a member through config-specific anonymous C structures.
@@ -2536,6 +2578,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if len(gfp_bits) != 1 or not 0 <= next(iter(gfp_bits)) < 32:
         fail("compiled GFP compound flag is absent or ambiguous")
     gfp_comp = 1 << next(iter(gfp_bits))
+    # The canonical AP bring-up path enters the idle loop with the compiled
+    # cpuhp state, not with an uninitialized zero.  Resolve that state from the
+    # same DWARF image the component was compiled against instead of naming a
+    # subsystem constant here.
+    cpu_entry_state = dwarf_enumerator(
+        vmlinux, dwarfdump, "CPUHP_AP_ONLINE_IDLE")
+    if not 0 < cpu_entry_state < (1 << 31):
+        fail("compiled CPU online idle state is not a positive int")
     slab_geometry_layouts = {
         name: dwarf_nested_member(vmlinux, dwarfdump, "slab", name,
                                   ("freelist_counters",))["offset"]
@@ -3301,6 +3351,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     component_probe = component_probe_prefix(
         buffer, virtual_base, cpu_entry_component, bpf_portal_offset,
         len(bpf_portal_raw), portal_table, runtime_symbol_by_name)
+    component_probe["entry_state"] = cpu_entry_state
 
     def native_target(value: Mapping[str, Any]) -> tuple[int, str]:
         portal = portal_by_relocation.get(value["id"])
@@ -5320,6 +5371,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "__ebpfos_successor_cpu_ist_stack_lows")
     executor_cpu_ist_stack_highs = executor_names.get(
         "__ebpfos_successor_cpu_ist_stack_highs")
+    executor_cpu_entry_argument = executor_names.get(
+        "__ebpfos_successor_cpu_entry_argument")
+    executor_component_probe_data_loads = executor_names.get(
+        "__ebpfos_successor_component_probe_data_loads")
+    executor_component_probe_data_stores = executor_names.get(
+        "__ebpfos_successor_component_probe_data_stores")
     executor_cpu_cr4_shadow_addresses = executor_names.get(
         "__ebpfos_successor_cpu_cr4_shadow_addresses")
     executor_verifier_entry = executor_names.get(
@@ -5408,6 +5465,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             executor_cpu_entry_target is None or executor_cpu_contexts is None or
             executor_cpu_portal_contexts is None or
             executor_cpu_transaction_contexts is None or
+            executor_cpu_entry_argument is None or
+            executor_component_probe_data_loads is None or
+            executor_component_probe_data_stores is None or
             executor_cpu_stack_lows is None or
             executor_cpu_stack_highs is None or
             executor_cpu_ist_stack_lows is None or
@@ -5471,6 +5531,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         cpu_entry_component["virtual_address"], 8,
         "successor canonical CPU entry target pointer")
     write_unsigned(
+        buffer, executor_cpu_entry_argument, component_probe["entry_state"], 8,
+        "successor compiled canonical CPU entry state")
+    write_unsigned(
         buffer, executor_verifier_entry,
         virtual_base + verifier_symbols["__ebpfos_successor_verify_program"],
         8, "successor verifier component entry pointer")
@@ -5484,6 +5547,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     write_unsigned(
         buffer, executor_component_probe_fuel, component_probe["fuel"], 8,
         "successor generated component probe fuel")
+    write_unsigned(
+        buffer, executor_component_probe_data_loads,
+        component_probe["data_loads"], 8,
+        "successor generated component probe data loads")
+    write_unsigned(
+        buffer, executor_component_probe_data_stores,
+        component_probe["data_stores"], 8,
+        "successor generated component probe data stores")
     write_unsigned(
         buffer, executor_component_probe_portal,
         component_probe["portal_index"], 8,

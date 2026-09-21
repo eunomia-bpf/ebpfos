@@ -2173,6 +2173,12 @@ u64 __ebpfos_successor_verifier_job_count;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_fuel;
 __attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_cpu_entry_argument;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_component_probe_data_loads;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_component_probe_data_stores;
+__attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_portal;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_component_probe_descriptor_identity_low;
@@ -2828,6 +2834,11 @@ int __ebpfos_successor_cpu_component_probe(u64 cpu)
     ctx->last_store_bytes = 0;
     donor_gs = read_gs_base();
     write_gs_base(ctx->percpu_delta);
+    /* The canonical entry declares cpu_startup_entry(enum cpuhp_state), and
+     * the compiled body branches on that argument.  Invoke it the way Linux
+     * does from the AP bring-up path, with the compiled state constant the
+     * generator authenticated, instead of an all-zero invocation. */
+    invocation.arguments[0] = __ebpfos_successor_cpu_entry_argument;
     ctx->fuel = __ebpfos_successor_component_probe_fuel;
     status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
                  (struct ebpfos_successor_machine *)0);
@@ -2841,7 +2852,9 @@ int __ebpfos_successor_cpu_component_probe(u64 cpu)
     if (ctx->last_portal_identity_low !=
         __ebpfos_successor_component_probe_idle_descriptor_identity_low)
         return -23;
-    if (ctx->data_loads != 1 || ctx->data_stores != 1) return -24;
+    if (ctx->data_loads != __ebpfos_successor_component_probe_data_loads ||
+        ctx->data_stores != __ebpfos_successor_component_probe_data_stores)
+        return -24;
     if (ctx->last_load_address !=
         __ebpfos_successor_component_probe_store_address) return -25;
     if (ctx->last_store_address !=
@@ -2888,6 +2901,8 @@ int __ebpfos_successor_cpu_component_executor(u64 cpu)
     ctx->last_store_before = 0;
     ctx->last_store_after = 0;
     ctx->last_store_bytes = 0;
+    /* Same compiled cpu_startup_entry argument as the bounded probe. */
+    invocation.arguments[0] = __ebpfos_successor_cpu_entry_argument;
     ctx->fuel = __ebpfos_successor_component_probe_fuel;
     status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
                  machine);
@@ -2897,7 +2912,8 @@ int __ebpfos_successor_cpu_component_executor(u64 cpu)
         ctx->last_portal != __ebpfos_successor_component_probe_idle_portal ||
         ctx->last_portal_identity_low !=
             __ebpfos_successor_component_probe_idle_descriptor_identity_low ||
-        ctx->data_loads != 1 || ctx->data_stores != 1 ||
+        ctx->data_loads != __ebpfos_successor_component_probe_data_loads ||
+        ctx->data_stores != __ebpfos_successor_component_probe_data_stores ||
         ctx->last_load_address !=
             __ebpfos_successor_component_probe_store_address ||
         ctx->last_store_address !=
@@ -2925,6 +2941,7 @@ int __ebpfos_successor_cpu_component_executor(u64 cpu)
         if (status) return status;
     }}
     for (;;) {{
+        invocation.arguments[0] = __ebpfos_successor_cpu_entry_argument;
         ctx->fuel = MAX_EXECUTOR_STEPS;
         status = run(ctx, __ebpfos_successor_cpu_entry_target, &invocation, 0,
                      machine);

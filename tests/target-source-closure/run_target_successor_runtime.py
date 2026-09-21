@@ -1309,6 +1309,8 @@ int main(int argc, char **argv)
           "different_digest_replacement=GENERATED_CANONICAL_BPF "
           "canonical_component_probe=GENERATED_REVERIFY_THEN_KOPERATION "
           "component_probe_fuel=%d component_probe_portal=%d "
+          "component_probe_entry_state=%d "
+          "component_probe_data_loads=%d component_probe_data_stores=%d "
           "component_probe_portal_abi=%d "
           "component_probe_idle_portal=%d component_probe_idle_portal_abi=%d "
           "component_probe_descriptor=%s component_probe_store=%016x "
@@ -1318,7 +1320,9 @@ int main(int argc, char **argv)
               len(translated), pages, len(verifier_jobs),
               component_probe["fuel"],
               component_probe["portal_index"],
-              component_probe["portal_abi"],
+              component_probe["entry_state"],
+              component_probe["data_loads"],
+              component_probe["data_stores"],
               component_probe["idle_portal_index"],
               component_probe["idle_portal_abi"],
                component_probe["descriptor_identity"],

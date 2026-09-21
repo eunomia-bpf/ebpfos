@@ -469,7 +469,12 @@ def main() -> int:
     assert "__ebpfos_successor_component_probe_portal" in source
     assert "__ebpfos_successor_component_probe_idle_portal" in source
     assert "ctx->portal_invocations != 2" in source
-    assert "ctx->data_loads != 1 || ctx->data_stores != 1" in source
+    assert ("ctx->data_loads != __ebpfos_successor_component_probe_data_loads"
+            in source)
+    assert ("ctx->data_stores != __ebpfos_successor_component_probe_data_stores"
+            in source)
+    assert ("invocation.arguments[0] = __ebpfos_successor_cpu_entry_argument"
+            in source)
     assert "__ebpfos_successor_component_probe_store_address" in source
     assert "__ebpfos_successor_component_probe_store_resource_index" in source
     assert "ctx->last_store_after != (ctx->last_store_before |" in source
