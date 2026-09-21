@@ -170,7 +170,7 @@ class BackEdgeCastLoweringTests(unittest.TestCase):
             instruction(STX_B, 0, 2, offset=0),
             instruction(JA, offset=-6),               # old target 1
         ))
-        count, old_to_new = request.apply_arena_pointer_lowering(
+        count, old_to_new, _ = request.apply_arena_pointer_lowering(
             body, arena_slot=4, casts=[(1, 0)])
         self.assertEqual(count, 1)
         self.assertEqual(old_to_new, [2, 4, 5, 6, 7, 8, 9])
@@ -200,7 +200,7 @@ class BackEdgeCastLoweringTests(unittest.TestCase):
             instruction(STX_B, 0, 2, offset=1),
             instruction(JA, offset=-2),               # old target 5
         ))
-        count, old_to_new = request.apply_arena_pointer_lowering(
+        count, old_to_new, _ = request.apply_arena_pointer_lowering(
             body, arena_slot=4, casts=[(1, 0)])
         self.assertEqual(count, 1)
         self.assertEqual(old_to_new, [2, 4, 5, 6, 7, 8, 9])

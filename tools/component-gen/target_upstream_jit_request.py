@@ -925,7 +925,7 @@ def dedupe_arena_pointer_casts(
 def apply_arena_pointer_lowering(
         program: bytearray, arena_slot: int,
         casts: Sequence[tuple[int, int]] | None = None
-        ) -> tuple[int, list[int]]:
+        ) -> tuple[int, list[int], list[int]]:
     """Bind the address-space-cast arena and lower every pointer-word deref.
 
     Two kinds of instruction are inserted, and the relative displacements of
@@ -947,14 +947,15 @@ def apply_arena_pointer_lowering(
       (probe-validated: tests/arena-pointer-storage/probe_cast_from_mapvalue.c
       mode 0 loads, mode 2 reproduces "invalid mem access 'scalar'").
 
-    Returns ``(cast_count, old_to_new)`` where ``old_to_new`` maps every
-    original 0-based instruction index to its final index, so recorded
-    indices can be advanced by the same insertions.
+    Returns ``(cast_count, old_to_new, landing)``. ``old_to_new`` maps every
+    original instruction to that instruction's final index, while ``landing``
+    maps it to the first inserted instruction that a branch or pseudo-call
+    targeting it must execute.
     """
     total = len(program) // 8
     casts = arena_pointer_load_casts(program) if casts is None else list(casts)
     if not casts:
-        return 0, []
+        return 0, [], []
     if any(not 1 <= index < total for index, _register in casts):
         fail("arena pointer cast insertion index is outside the program")
     instructions = [struct.unpack_from("<BBhi", program, index * 8)
@@ -1012,7 +1013,7 @@ def apply_arena_pointer_lowering(
         rebuilt[old_to_new[old]] = tuple(replaced)
 
     program[:] = b"".join(struct.pack("<BBhi", *value) for value in rebuilt)
-    return len(casts), old_to_new
+    return len(casts), old_to_new, landing
 
 
 # Recorded instruction indices that address the packed program and therefore
@@ -13252,10 +13253,31 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         program, scalar_arena_roots=frozenset(scalar_arena_roots))
     if lowered:
         metadata["arenas"].append(cast_arena)
-        cast_count, old_to_new = apply_arena_pointer_lowering(
+        cast_count, old_to_new, landing = apply_arena_pointer_lowering(
             program, arena_slot,
             dedupe_arena_pointer_casts(program, lowered))
         remap_arena_pointer_indexes(metadata, old_to_new)
+        landing_by_instruction = {
+            old_to_new[index]: landing[index]
+            for index in range(len(old_to_new))
+            if old_to_new[index] != landing[index]
+        }
+        for record in metadata["btf_global_functions"]:
+            record["instruction"] = landing_by_instruction.get(
+                record["instruction"], record["instruction"])
+        remapped_kfuncs = {
+            record["instruction"]
+            for record in metadata["upstream_kfunc_relocations"]
+        }
+        final_subprograms = {0}
+        for instruction in range(len(program) // 8):
+            opcode, registers, _, immediate = struct.unpack_from(
+                "<BBhi", program, instruction * 8)
+            if (opcode == BPF_CALL and
+                    registers >> 4 == BPF_PSEUDO_CALL and
+                    instruction not in remapped_kfuncs):
+                final_subprograms.add(instruction + 1 + immediate)
+        metadata["btf_subprogram_instructions"] = sorted(final_subprograms)
     if cast_count:
         metadata["slot1_arena_pointer_casts"] = cast_count
         metadata["slot1_arena_pointer_arena_slot"] = arena_slot

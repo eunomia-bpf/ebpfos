@@ -179,11 +179,13 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
 class ArenaPointerLoweringTest(unittest.TestCase):
     def test_binder_and_cast_are_inserted(self):
         prog = deref_program()
-        cast_count, old_to_new = req.apply_arena_pointer_lowering(prog, 5)
+        cast_count, old_to_new, landing = req.apply_arena_pointer_lowering(
+            prog, 5)
         self.assertEqual(cast_count, 1)
         # 5 original instructions + 2-instruction binder + 1 cast.
         self.assertEqual(len(prog) // 8, 8)
         self.assertEqual(old_to_new, [2, 3, 4, 6, 7])
+        self.assertEqual(landing, [0, 3, 4, 5, 7])
         # 0:1 are the LDDW PSEUDO_MAP_FD(5) binder (high half is zero).
         self.assertEqual(struct.unpack_from('<BBhi', prog, 0),
                          (0x18, regs_byte(req.BPF_PSEUDO_MAP_FD, 0), 0, 5))
@@ -208,7 +210,7 @@ class ArenaPointerLoweringTest(unittest.TestCase):
             + insn(0x95, 0, 0, 0))
         # Pin the remap for the one requested cast.  The scanner may also
         # normalize the loop-carried map-value/arena-word class at old2.
-        _, old_to_new = req.apply_arena_pointer_lowering(
+        _, old_to_new, _ = req.apply_arena_pointer_lowering(
             prog, 2, casts=[(3, 2)])
         self.assertEqual(old_to_new, [2, 3, 4, 6, 7, 8])
         # The JA (new index 7) must still land on the LDX r2 instruction
@@ -228,7 +230,7 @@ class ArenaPointerLoweringTest(unittest.TestCase):
             + ldx_dword(2, 1, 0)
             + ldx_dword(1, 2, 1360)
             + insn(0x95, 0, 0, 0))
-        _, old_to_new = req.apply_arena_pointer_lowering(prog, 2)
+        _, old_to_new, _ = req.apply_arena_pointer_lowering(prog, 2)
         self.assertEqual(old_to_new, [2, 3, 4, 5, 7, 8])
         code, regs, off, imm = struct.unpack_from('<BBhi', prog, 2 * 8)
         self.assertEqual((code, regs),
@@ -238,7 +240,7 @@ class ArenaPointerLoweringTest(unittest.TestCase):
 
     def test_empty_program_lowering_is_a_noop(self):
         prog = bytearray(insn(0x95, 0, 0, 0))
-        cast_count, old_to_new = req.apply_arena_pointer_lowering(prog, 1)
+        cast_count, old_to_new, _ = req.apply_arena_pointer_lowering(prog, 1)
         self.assertEqual(cast_count, 0)
         self.assertEqual(old_to_new, [])
         self.assertEqual(len(prog) // 8, 1)
