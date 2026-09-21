@@ -3031,6 +3031,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             transformed_ir.replace(linked_ir)
             provenance_payload = json.loads(
                 provenance_sidecar.read_text(encoding="utf-8"))
+            provenance_payload.setdefault("bounded_byte_scan_loops", [])
             records = provenance_payload.get("records")
             call_depth_reductions = provenance_payload.get(
                 "call_depth_reductions")
@@ -3246,7 +3247,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "terminal_sink_loops",
                     "quiescent_retry_chunks"} or
                     provenance_payload.get("artifact_kind") !=
-                    "ebpfos-llvm-pointer-provenance-v42" or
+                    "ebpfos-llvm-pointer-provenance-v41" or
                     not isinstance(call_depth_reductions, list) or
                     not call_depth_reductions or
                     any(not isinstance(record, dict) or

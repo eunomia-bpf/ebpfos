@@ -315,6 +315,36 @@ def constant_countdown_fixture(
   }
 
 
+def bounded_byte_scan_fixture(function: str = "bounded_scan") -> dict:
+  ordinals = (2, 3, 4, 5, 7, 8, 9, 10)
+  return {
+      "access_bytes": 1,
+      "backedge_instruction_ordinal": ordinals[7],
+      "backedge_successor_index": 1,
+      "bound_compare_instruction_ordinal": ordinals[6],
+      "bound_parameter_index": 1,
+      "byte_load_instruction_ordinal": ordinals[2],
+      "countdown_decrement": 1,
+      "countdown_decrement_instruction_ordinal": ordinals[5],
+      "countdown_phi_instruction_ordinal": ordinals[1],
+      "fail_closed_on_ambiguity": True,
+      "function": function,
+      "identity": (
+          f"llvm-bounded-byte-sentinel-scan:{function}:ptrarg=0:boundarg=1:"
+          + ":".join(str(value) for value in ordinals)),
+      "loop_metadata": "llvm.loop.mustprogress",
+      "pointer_increment": 1,
+      "pointer_increment_instruction_ordinal": ordinals[4],
+      "pointer_parameter_index": 0,
+      "pointer_phi_instruction_ordinal": ordinals[0],
+      "relation_kind": "bounded-byte-sentinel-countdown-loop",
+      "return_semantics": "pointer-distance-from-entry",
+      "sentinel_compare_instruction_ordinal": ordinals[3],
+      "sentinel_value": 0,
+      "transform": "authentication-only-no-ir-rewrite",
+  }
+
+
 def masked_pointer_index_fixture(
     function: str = "masked_ring_lookup") -> dict:
   return {
@@ -539,7 +569,8 @@ define i64 @launch() {
                             target_arena="successor-code",
                             target_arena_offset=0, provider_id=symbols[1]["id"])
           provenance = {key: [] for key in (
-              "bounded_scalar_address_offsets", "constant_countdown_loops",
+              "bounded_byte_scan_loops", "bounded_scalar_address_offsets",
+              "constant_countdown_loops",
               "koperation_induction_loops", "masked_pointer_indices",
               "pointer_traversal_loops", "quiescent_retry_chunks",
               "read_consistency_retry_loops", "read_only_pointer_returns",
@@ -593,7 +624,8 @@ define i64 @launch() {
                   bytes=len(canonical), symbol_type=2, bind=1,
                   donor_resource=False)
     provenance = {key: [] for key in (
-        "bounded_scalar_address_offsets", "constant_countdown_loops",
+        "bounded_byte_scan_loops", "bounded_scalar_address_offsets",
+        "constant_countdown_loops",
         "koperation_induction_loops", "masked_pointer_indices",
         "pointer_traversal_loops", "quiescent_retry_chunks",
         "read_consistency_retry_loops", "read_only_pointer_returns",
@@ -629,7 +661,8 @@ define i64 @launch() {
         code.extend(struct.pack("<BBhi", request.BPF_MOV64_IMM, 0, 0, 0))
       code.extend(struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0))
     provenance = {key: [] for key in (
-        "bounded_scalar_address_offsets", "constant_countdown_loops",
+        "bounded_byte_scan_loops", "bounded_scalar_address_offsets",
+        "constant_countdown_loops",
         "koperation_induction_loops", "masked_pointer_indices",
         "pointer_traversal_loops", "quiescent_retry_chunks",
         "read_consistency_retry_loops", "read_only_pointer_returns",
@@ -698,7 +731,8 @@ define i64 @entry(i64 %x) section ".entry" {
     } for relocation in parsed["relocations"] if relocation["type"] == 10]
     self.assertEqual(len(relocations), 1)
     provenance = {key: [] for key in (
-        "bounded_scalar_address_offsets", "constant_countdown_loops",
+        "bounded_byte_scan_loops", "bounded_scalar_address_offsets",
+        "constant_countdown_loops",
         "koperation_induction_loops", "masked_pointer_indices",
         "pointer_traversal_loops", "quiescent_retry_chunks",
         "read_consistency_retry_loops", "read_only_pointer_returns",
@@ -2128,6 +2162,67 @@ long __wrap_syscall(long number, ...)
             {provider_id: wrong_semantics},
             "sha256:" + "78" * 32, "sha256:" + "9a" * 32), [])
 
+  def test_bounded_byte_scan_projection_is_shape_and_source_bound(self) -> None:
+    relation = bounded_byte_scan_fixture()
+    self.assertEqual(request.validate_bounded_byte_scan_loops([relation]),
+                     [relation])
+    self.assertEqual(
+        successor_image.validate_bounded_byte_scan_loops([relation]),
+        [relation])
+
+    def insn(opcode: int, destination: int = 0, source: int = 0,
+             offset: int = 0, immediate: int = 0) -> bytes:
+      return struct.pack("<BBhi", opcode, destination | source << 4,
+                         offset, immediate)
+
+    canonical = b"".join((
+        insn(request.BPF_MOV64_REG, 0, 1),
+        insn(request.BPF_JEQ_IMM, 2, offset=11),
+        insn(request.BPF_MOV64_REG, 3, 1),
+        insn(request.BPF_ADD64_REG, 3, 2),
+        insn(request.BPF_MOV64_REG, 4, 1),
+        insn(request.BPF_MOV64_REG, 4, 4,
+             offset=request.BPF_ADDR_SPACE_CAST, immediate=1),
+        insn(request.BPF_LDX_B, 5, 4),
+        insn(request.BPF_MOV64_REG, 0, 4),
+        insn(request.BPF_JMP32_JEQ, 5, offset=4),
+        insn(request.BPF_ADD64_IMM, 4, immediate=1),
+        insn(request.BPF_ADD64_IMM, 2, immediate=-1),
+        insn(request.BPF_MOV64_REG, 0, 3),
+        insn(request.BPF_JNE_IMM, 2, offset=-8),
+        insn(request.BPF_SUB64_REG, 0, 1),
+        insn(request.BPF_EXIT),
+    ))
+    owner_id = "sha256:" + "bc" * 32
+    owner = {"id": owner_id, "aliases": [relation["function"]],
+             "bytes": len(canonical)}
+    program = bytearray(canonical)
+    projections = request.project_bounded_byte_scan_loops(
+        program, [owner], {owner_id: 0}, [relation], set(),
+        "sha256:" + "12" * 32, "sha256:" + "34" * 32)
+    self.assertEqual(len(projections), 1)
+    self.assertEqual(projections[0]["backedge_instruction"], 12)
+    self.assertEqual(bytes(program[12 * 8:13 * 8]),
+                     insn(request.BPF_MOV64_REG, 2, 2))
+    self.assertTrue(projections[0][
+        "publication_requires_exact_native_control_flow_restoration"])
+
+    for index, unsafe in ((5, insn(request.BPF_MOV64_REG, 4, 4)),
+                          (6, insn(request.BPF_LDX_H, 5, 4)),
+                          (9, insn(request.BPF_ADD64_IMM, 4, immediate=2)),
+                          (10, insn(request.BPF_ADD64_IMM, 2, immediate=-2)),
+                          (13, insn(request.BPF_MOV64_IMM, 0))):
+      near_miss = bytearray(canonical)
+      near_miss[index * 8:(index + 1) * 8] = unsafe
+      self.assertEqual(request.project_bounded_byte_scan_loops(
+          near_miss, [owner], {owner_id: 0}, [relation], set(),
+          "sha256:" + "12" * 32, "sha256:" + "34" * 32), [])
+
+    with self.assertRaisesRegex(request.RequestError,
+                                "sidecar is not admissible"):
+      request.validate_bounded_byte_scan_loops([
+          dict(relation, sentinel_value=1)])
+
   def test_constant_countdown_projection_is_source_bound(self) -> None:
     relation = constant_countdown_fixture()
     self.assertEqual(
@@ -2681,6 +2776,7 @@ long __wrap_syscall(long number, ...)
 
     component_id = "sha256:" + "12" * 32
     provenance = {
+        "bounded_byte_scan_loops": [],
         "bounded_scalar_address_offsets": [],
         "constant_countdown_loops": [],
         "koperation_induction_loops": [],
@@ -2804,6 +2900,7 @@ long __wrap_syscall(long number, ...)
 
     component_id = "sha256:" + "13" * 32
     provenance = {
+        "bounded_byte_scan_loops": [],
         "bounded_scalar_address_offsets": [],
         "constant_countdown_loops": [],
         "koperation_induction_loops": [],
@@ -3353,6 +3450,7 @@ long __wrap_syscall(long number, ...)
     component_id = "sha256:" + "12" * 32
     relation = quiescent_fixture("f")
     provenance = {
+        "bounded_byte_scan_loops": [],
         "bounded_scalar_address_offsets": [],
         "constant_countdown_loops": [],
         "koperation_induction_loops": [],
@@ -4695,6 +4793,47 @@ exit:
   ret void
 }
 
+define i64 @exact_bounded_byte_scan(ptr %start, i64 %bound) {
+entry:
+  %empty = icmp eq i64 %bound, 0
+  br i1 %empty, label %exit, label %loop
+
+loop:
+  %remaining = phi i64 [ %bound, %entry ], [ %decremented, %latch ]
+  %current = phi ptr [ %start, %entry ], [ %next, %latch ]
+  %byte = load i8, ptr %current, align 1
+  %sentinel = icmp eq i8 %byte, 0
+  br i1 %sentinel, label %exit, label %latch
+
+latch:
+  %decremented = add i64 %remaining, -1
+  %next = getelementptr i8, ptr %current, i64 1
+  %exhausted = icmp eq i64 %decremented, 0
+  br i1 %exhausted, label %exit, label %loop, !llvm.loop !999997
+
+exit:
+  %result.ptr = phi ptr [ %start, %entry ], [ %current, %loop ], [ %next, %latch ]
+  %result.int = ptrtoint ptr %result.ptr to i64
+  %start.int = ptrtoint ptr %start to i64
+  %distance = sub i64 %result.int, %start.int
+  ret i64 %distance
+}
+
+define i64 @reject_stride_two_byte_scan(ptr %start, i64 %bound) {
+entry:
+  br label %loop
+loop:
+  %remaining = phi i64 [ %bound, %entry ], [ %decremented, %loop ]
+  %current = phi ptr [ %start, %entry ], [ %next, %loop ]
+  %byte = load i8, ptr %current, align 1
+  %decremented = add i64 %remaining, -1
+  %next = getelementptr i8, ptr %current, i64 2
+  %exhausted = icmp eq i64 %decremented, 0
+  br i1 %exhausted, label %exit, label %loop, !llvm.loop !999997
+exit:
+  ret i64 0
+}
+
 define ptr @exact_loaded_scalar_pointer_offset(i64 %index) {
 entry:
   %slot = getelementptr [4 x i64], ptr @scalar_offsets, i64 0, i64 %index
@@ -5227,6 +5366,14 @@ entry:
       inlined_ir = inlined.read_text()
       self.assertEqual(
           payload["artifact_kind"], "ebpfos-llvm-pointer-provenance-v41")
+      self.assertEqual(
+          request.validate_bounded_byte_scan_loops(
+              payload["bounded_byte_scan_loops"]),
+          payload["bounded_byte_scan_loops"])
+      self.assertEqual(
+          [record["function"]
+           for record in payload["bounded_byte_scan_loops"]],
+          ["exact_bounded_byte_scan"])
       self.assertEqual(
           request.validate_quiescent_retry_chunks(
               payload["quiescent_retry_chunks"]),

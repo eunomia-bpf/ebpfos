@@ -3398,6 +3398,107 @@ def project_koperation_induction_loops(
     return projections
 
 
+def project_bounded_byte_scan_loops(
+        program: bytearray, owners: Sequence[Mapping[str, Any]],
+        body_offsets: Mapping[str, int], relations: Sequence[Mapping[str, Any]],
+        excluded_backedges: set[int], sidecar_sha256: str,
+        llvm_sha256: str) -> list[dict[str, Any]]:
+    """Project an exact LLVM-authenticated bounded byte scan to one pass."""
+    owners_by_alias: dict[str, dict[str, Mapping[str, Any]]] = \
+        collections.defaultdict(dict)
+    for owner in owners:
+        for alias in owner.get("aliases", []):
+            owners_by_alias[alias][owner["id"]] = owner
+    by_owner: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for relation in relations:
+        matches = list(owners_by_alias.get(relation["function"], {}).values())
+        if not matches:
+            continue
+        if len(matches) != 1:
+            fail("LLVM bounded byte scan component is not unique")
+        by_owner[matches[0]["id"]].append(relation)
+
+    projections = []
+    projected: set[int] = set()
+    for owner in owners:
+        owner_relations = sorted(by_owner.get(owner["id"], []),
+                                 key=lambda value:
+                                 value["backedge_instruction_ordinal"])
+        if not owner_relations:
+            continue
+        output_start = body_offsets[owner["id"]]
+        base = output_start // 8
+        body = bytes(program[output_start:output_start + owner["bytes"]])
+        candidates = []
+        for initial in range(max(0, len(body) // 8 - 14)):
+            insn = [struct.unpack_from("<BBhi", body, (initial + i) * 8)
+                    for i in range(15)]
+            pointer = insn[0][1] >> 4
+            result = insn[0][1] & 15
+            bound = insn[1][1] & 15
+            end = insn[2][1] & 15
+            work = insn[4][1] & 15
+            byte = insn[6][1] & 15
+            if (insn[0] != (BPF_MOV64_REG, result | pointer << 4, 0, 0) or
+                    insn[1] != (BPF_JEQ_IMM, bound, 11, 0) or
+                    insn[2] != (BPF_MOV64_REG, end | pointer << 4, 0, 0) or
+                    insn[3] != (BPF_ADD64_REG, end | bound << 4, 0, 0) or
+                    insn[4] != (BPF_MOV64_REG, work | pointer << 4, 0, 0) or
+                    insn[5] != (BPF_MOV64_REG, work | work << 4,
+                                BPF_ADDR_SPACE_CAST, 1) or
+                    insn[6] != (BPF_LDX_B, byte | work << 4, 0, 0) or
+                    insn[7] != (BPF_MOV64_REG, result | work << 4, 0, 0) or
+                    insn[8] != (BPF_JMP32_JEQ, byte, 4, 0) or
+                    insn[9] != (BPF_ADD64_IMM, work, 0, 1) or
+                    insn[10] != (BPF_ADD64_IMM, bound, 0, -1) or
+                    insn[11] != (BPF_MOV64_REG, result | end << 4, 0, 0) or
+                    insn[12] != (BPF_JNE_IMM, bound, -8, 0) or
+                    insn[13] != (BPF_SUB64_REG, result | pointer << 4, 0, 0) or
+                    insn[14] != (BPF_EXIT, 0, 0, 0) or
+                    len({pointer, result, bound, end, work, byte}) != 6 or
+                    pointer != 1 or bound != 2 or result != 0):
+                continue
+            candidates.append(initial)
+        if len(candidates) != len(owner_relations):
+            if candidates:
+                fail("LLVM bounded byte scan BPF mapping is ambiguous")
+            continue
+        for relation, initial in zip(owner_relations, candidates):
+            local_backedge = initial + 12
+            global_backedge = base + local_backedge
+            if global_backedge in excluded_backedges or global_backedge in projected:
+                fail("LLVM bounded byte scan BPF backedge is duplicated")
+            original = body[local_backedge * 8:(local_backedge + 1) * 8]
+            bound = struct.unpack_from("<BBhi", original)[1] & 15
+            specialized = struct.pack(
+                "<BBhi", BPF_MOV64_REG, bound | bound << 4, 0, 0)
+            place = output_start + local_backedge * 8
+            program[place:place + 8] = specialized
+            projected.add(global_backedge)
+            projections.append({
+                "identity": source_component.stable_id(
+                    "upstream-verifier-llvm-bounded-byte-scan-v1",
+                    relation["identity"], owner["id"], sidecar_sha256,
+                    llvm_sha256, original, specialized),
+                "source_relation_identity": relation["identity"],
+                "source_relation": dict(relation),
+                "source_sidecar_sha256": sidecar_sha256,
+                "resolved_llvm_sha256": llvm_sha256,
+                "component_identity": owner["id"],
+                "loop_start_instruction": base + initial + 4,
+                "byte_load_instruction": base + initial + 6,
+                "backedge_instruction": global_backedge,
+                "original_canonical_backedge_bpf_hex": original.hex(),
+                "verifier_projected_backedge_bpf_hex": specialized.hex(),
+                "verifier_projection":
+                    "single-pass-llvm-authenticated-bounded-byte-scan",
+                "publication_requires_exact_native_control_flow_restoration":
+                    True,
+                "native_fallback": 0,
+            })
+    return projections
+
+
 def project_pointer_traversal_loops(
         program: bytearray, owners: Sequence[Mapping[str, Any]],
         body_offsets: Mapping[str, int],
@@ -7015,6 +7116,69 @@ CONSTANT_COUNTDOWN_LOOP_REQUIRED = {
     "loop_metadata", "relation_kind", "transform",
 }
 
+BOUNDED_BYTE_SCAN_LOOP_REQUIRED = {
+    "access_bytes", "backedge_instruction_ordinal",
+    "backedge_successor_index", "bound_compare_instruction_ordinal",
+    "bound_parameter_index", "byte_load_instruction_ordinal",
+    "countdown_decrement", "countdown_decrement_instruction_ordinal",
+    "countdown_phi_instruction_ordinal", "fail_closed_on_ambiguity",
+    "function", "identity", "loop_metadata", "pointer_increment",
+    "pointer_increment_instruction_ordinal", "pointer_parameter_index",
+    "pointer_phi_instruction_ordinal", "relation_kind", "return_semantics",
+    "sentinel_compare_instruction_ordinal", "sentinel_value", "transform",
+}
+
+
+def validate_bounded_byte_scan_loops(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or len(records) > 8192 or
+            any(not isinstance(record, dict) or
+                set(record) != BOUNDED_BYTE_SCAN_LOOP_REQUIRED
+                for record in records)):
+        fail("LLVM bounded byte scan sidecar is incomplete")
+    keys = []
+    integer_fields = BOUNDED_BYTE_SCAN_LOOP_REQUIRED - {
+        "fail_closed_on_ambiguity", "function", "identity", "loop_metadata",
+        "relation_kind", "return_semantics", "transform"}
+    for record in records:
+        ordinals = tuple(record[field] for field in (
+            "pointer_phi_instruction_ordinal",
+            "countdown_phi_instruction_ordinal",
+            "byte_load_instruction_ordinal",
+            "sentinel_compare_instruction_ordinal",
+            "pointer_increment_instruction_ordinal",
+            "countdown_decrement_instruction_ordinal",
+            "bound_compare_instruction_ordinal",
+            "backedge_instruction_ordinal"))
+        expected = (
+            "llvm-bounded-byte-sentinel-scan:" + record["function"] +
+            f":ptrarg={record['pointer_parameter_index']}" +
+            f":boundarg={record['bound_parameter_index']}:" +
+            ":".join(str(value) for value in ordinals))
+        if (not record["function"] or
+                any(type(record[field]) is not int for field in integer_fields) or
+                any(value <= 0 for value in ordinals) or
+                len(set(ordinals)) != len(ordinals) or
+                record["pointer_parameter_index"] ==
+                record["bound_parameter_index"] or
+                record["access_bytes"] != 1 or
+                record["pointer_increment"] != 1 or
+                record["countdown_decrement"] != 1 or
+                record["sentinel_value"] != 0 or
+                record["backedge_successor_index"] not in {0, 1} or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["relation_kind"] !=
+                "bounded-byte-sentinel-countdown-loop" or
+                record["return_semantics"] != "pointer-distance-from-entry" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True or
+                record["identity"] != expected):
+            fail("LLVM bounded byte scan sidecar is not admissible")
+        keys.append((record["function"], record["backedge_instruction_ordinal"]))
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM bounded byte scan sidecar identity is ambiguous")
+    return records
+
 
 def validate_constant_countdown_loops(
         records: Any) -> list[dict[str, Any]]:
@@ -7751,6 +7915,7 @@ def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
+    payload.setdefault("bounded_byte_scan_loops", [])
     if (set(payload) - {
             "runtime_object_roots", "percpu_pointer_roots",
             "published_object_roots",
@@ -7762,7 +7927,7 @@ def load_pointer_provenance(
             "indirect_call_targets",
             "source_call_closure"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
-            "bounded_scalar_address_offsets",
+            "bounded_byte_scan_loops", "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
             "exact_aligned_copies", "typed_aggregate_copies",
             "typed_aggregate_call_outputs",
@@ -7807,6 +7972,7 @@ def load_pointer_provenance(
     validate_read_consistency_retry_loops(
         payload["read_consistency_retry_loops"])
     validate_quiescent_retry_chunks(payload["quiescent_retry_chunks"])
+    validate_bounded_byte_scan_loops(payload["bounded_byte_scan_loops"])
     validate_constant_countdown_loops(payload["constant_countdown_loops"])
     validate_koperation_induction_loops(
         payload["koperation_induction_loops"])
@@ -12285,10 +12451,21 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     # so either.  LLVM must express any required admitted-root conversion.
     pointer_loads = []
 
+    bounded_byte_scan_projections = project_bounded_byte_scan_loops(
+        program, selected, body_offsets,
+        pointer_provenance.get("bounded_byte_scan_loops", []),
+        restoration_retry_backedges | quiescent_retry_backedges,
+        pointer_provenance["sidecar_sha256"],
+        pointer_provenance["llvm_sha256"])
+    bounded_byte_scan_backedges = {
+        value["backedge_instruction"]
+        for value in bounded_byte_scan_projections}
+
     pointer_traversal_projections = project_pointer_traversal_loops(
         program, selected, body_offsets, pointer_loads, calls,
         pointer_provenance["pointer_traversal_loops"],
-        restoration_retry_backedges | quiescent_retry_backedges,
+        restoration_retry_backedges | quiescent_retry_backedges |
+        bounded_byte_scan_backedges,
         pointer_provenance["sidecar_sha256"],
         pointer_provenance["llvm_sha256"])
 
@@ -13187,6 +13364,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "verifier_pointer_load_relocations": pointer_loads,
         "verifier_pointer_traversal_projections":
             pointer_traversal_projections,
+        "verifier_bounded_byte_scan_projections":
+            bounded_byte_scan_projections,
         "verifier_koperation_induction_projections":
             koperation_induction_projections,
         "verifier_constant_countdown_projections":
