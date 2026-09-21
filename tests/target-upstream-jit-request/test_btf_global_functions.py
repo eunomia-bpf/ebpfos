@@ -98,6 +98,15 @@ define ptr @pointer_return(i64 %a) { ret ptr null }
     self.assertEqual([struct.unpack_from("<I", info, offset)[0]
                       for offset in range(0, len(info), 8)], [0, 48])
 
+  def test_arena_lowering_remaps_global_and_func_info_entries_together(self) -> None:
+    metadata = {
+        "btf_global_functions": [{"instruction": 2}],
+        "btf_subprogram_instructions": [0, 2],
+    }
+    request.remap_arena_pointer_indexes(metadata, [2, 3, 4])
+    self.assertEqual(metadata["btf_global_functions"][0]["instruction"], 4)
+    self.assertEqual(metadata["btf_subprogram_instructions"], [2, 4])
+
 
 if __name__ == "__main__":
   unittest.main()

@@ -1034,7 +1034,7 @@ _PACKED_INDEX_FIELDS = frozenset({
 })
 _PACKED_INDEX_LISTS = frozenset({
     "call_instructions", "backedge_instructions",
-    "counter_increment_instructions",
+    "counter_increment_instructions", "btf_subprogram_instructions",
 })
 
 
@@ -1095,8 +1095,7 @@ def remap_arena_pointer_indexes(
             for item in node:
                 visit(item)
 
-    for value in metadata.values():
-        visit(value)
+    visit(metadata)
     return changed
 
 
