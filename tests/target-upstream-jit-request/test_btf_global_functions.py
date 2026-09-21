@@ -11,6 +11,25 @@ import target_upstream_jit_request as request
 
 
 class BtfGlobalFunctionTest(unittest.TestCase):
+  def test_invariant_admission_allows_only_function_btf_metadata(self) -> None:
+    syscall = (ROOT / "kernel/kernel/bpf/syscall.c").read_text()
+    admission = syscall[syscall.index(
+        "Invariant programs use the normal verifier's BTF function contracts"):]
+    match = request.re.search(
+        r"if \(\(attr->prog_flags & BPF_F_EBPFOS_INVARIANTS\) &&\n"
+        r"(?P<rejected>.*?)\)\)\n\s*return -EINVAL;",
+        admission, request.re.S)
+    self.assertIsNotNone(match)
+    rejected = match.group("rejected")
+    for field in ("expected_attach_type", "prog_ifindex", "line_info",
+                  "attach_btf_id", "attach_prog_fd", "core_relos",
+                  "fd_array"):
+      self.assertIn("attr->" + field, rejected)
+    for field in ("prog_btf_fd", "func_info_rec_size", "func_info_cnt"):
+      self.assertNotIn("attr->" + field, rejected)
+    self.assertIn("bpf_check_btf_info(env, attr, uattr)",
+                  (ROOT / "kernel/kernel/bpf/verifier.c").read_text())
+
   def test_btf_request_version_is_opt_in(self) -> None:
     self.assertEqual(request.FORMAT_VERSION, 6)
     self.assertEqual(request.BTF_FORMAT_VERSION, 7)
