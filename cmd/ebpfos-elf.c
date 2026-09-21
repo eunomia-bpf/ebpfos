@@ -431,6 +431,33 @@ int ebpfos_measure_load_image(const void *image, size_t instruction_count,
 	return 0;
 }
 
+static void record_verifier_diagnostic(
+	struct ebpfos_verifier_diagnostic *diagnostic, const char *log,
+	size_t log_capacity, uint32_t kernel_log_true_size, int load_errno,
+	bool kernel_log_truncated)
+{
+	size_t available = log ? strnlen(log, log_capacity) : 0;
+	size_t copied = 0;
+
+	if (!diagnostic)
+		return;
+	diagnostic->load_errno = load_errno;
+	diagnostic->kernel_log_true_size = kernel_log_true_size;
+	diagnostic->kernel_log_truncated = kernel_log_truncated;
+	diagnostic->capture_truncated = 0;
+	diagnostic->log_size = available;
+	if (diagnostic->log && diagnostic->log_capacity) {
+		copied = available;
+		if (copied >= diagnostic->log_capacity)
+			copied = diagnostic->log_capacity - 1;
+		if (copied)
+			memcpy(diagnostic->log, log, copied);
+		diagnostic->log[copied] = '\0';
+	}
+	if (available > copied)
+		diagnostic->capture_truncated = 1;
+}
+
 int ebpfos_load_program_snapshot(const void *data, size_t size,
 				 const char *source, const char *section,
 				 const struct ebpfos_program_load_opts *opts)
@@ -442,13 +469,22 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	union bpf_attr attr = { 0 };
 	struct bpf_insn *instructions = NULL;
 	char *log = NULL;
-	size_t log_size;
+	size_t log_size = 0;
 	size_t instruction_count;
 	unsigned int program_index;
 	bool log_truncated = false;
 	int fd = -1;
 	int load_errno = 0;
 
+	if (opts && opts->diagnostic) {
+		opts->diagnostic->log_size = 0;
+		opts->diagnostic->kernel_log_true_size = 0;
+		opts->diagnostic->load_errno = 0;
+		opts->diagnostic->kernel_log_truncated = 0;
+		opts->diagnostic->capture_truncated = 0;
+		if (opts->diagnostic->log && opts->diagnostic->log_capacity)
+			opts->diagnostic->log[0] = '\0';
+	}
 	if (!data || !size || !source || !section || !opts) {
 		errno = EINVAL;
 		return -1;
@@ -498,7 +534,7 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	attr.log_size = (uint32_t)log_size;
 	attr.log_level = 1;
 	fd = bpf_syscall(BPF_PROG_LOAD, &attr);
-	load_errno = errno;
+	load_errno = fd < 0 ? errno : 0;
 	if (fd < 0 && load_errno == ENOSPC) {
 		size_t next_size;
 
@@ -516,7 +552,7 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 				attr.log_size = (uint32_t)log_size;
 				attr.log_true_size = 0;
 				fd = bpf_syscall(BPF_PROG_LOAD, &attr);
-				load_errno = errno;
+				load_errno = fd < 0 ? errno : 0;
 			}
 		} else {
 			/* Preserve the kernel's truncation errno, not helper errno. */
@@ -533,6 +569,11 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 		errno = load_errno;
 	}
 out:
+	if (fd < 0 && !load_errno)
+		load_errno = errno ? errno : EIO;
+	record_verifier_diagnostic(opts ? opts->diagnostic : NULL, log, log_size,
+				   attr.log_true_size, load_errno,
+				   fd < 0 && load_errno == ENOSPC);
 	free(instructions);
 	free(log);
 	if (fd < 0 && load_errno)
@@ -581,6 +622,8 @@ void ebpfos_discard_prepared_program_set(
 	free(prepared->fds);
 	prepared->fds = NULL;
 	prepared->count = 0;
+	prepared->failed_member = SIZE_MAX;
+	prepared->prepare_errno = 0;
 }
 
 static int prepare_program_set_with_loader(
@@ -592,18 +635,27 @@ static int prepare_program_set_with_loader(
 	size_t index;
 	int saved_errno;
 
+	if (prepared && !prepared->fds && !prepared->count) {
+		prepared->failed_member = SIZE_MAX;
+		prepared->prepare_errno = 0;
+	}
 	if (!data || !size || !source || !members || !member_count || !prepared ||
 	    prepared->fds || prepared->count || !loader) {
 		errno = EINVAL;
+		if (prepared && !prepared->fds && !prepared->count)
+			prepared->prepare_errno = errno;
 		return -1;
 	}
 	if (member_count > SIZE_MAX / sizeof(*prepared->fds)) {
 		errno = EOVERFLOW;
+		prepared->prepare_errno = errno;
 		return -1;
 	}
 	prepared->fds = malloc(member_count * sizeof(*prepared->fds));
-	if (!prepared->fds)
+	if (!prepared->fds) {
+		prepared->prepare_errno = errno;
 		return -1;
+	}
 	prepared->count = 0;
 	for (index = 0; index < member_count; index++) {
 		if (!members[index].section || !members[index].opts) {
@@ -622,6 +674,8 @@ static int prepare_program_set_with_loader(
 rollback:
 	saved_errno = errno;
 	ebpfos_discard_prepared_program_set(prepared);
+	prepared->failed_member = index;
+	prepared->prepare_errno = saved_errno;
 	errno = saved_errno;
 	return -1;
 }

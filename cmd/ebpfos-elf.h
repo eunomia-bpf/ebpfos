@@ -20,6 +20,21 @@ struct ebpfos_kfunc_relocation {
 #define EBPFOS_BPF_RELOC_KFUNC 0U
 #define EBPFOS_BPF_RELOC_KOP 1U
 
+/*
+ * Exact diagnostics from the member's upstream BPF_PROG_LOAD attempt.  The
+ * log is copied verbatim, including the verifier's global-subprogram context;
+ * the loader does not infer or relabel a failing subprogram.
+ */
+struct ebpfos_verifier_diagnostic {
+	char *log;
+	size_t log_capacity;
+	size_t log_size;
+	uint32_t kernel_log_true_size;
+	int load_errno;
+	uint8_t kernel_log_truncated;
+	uint8_t capture_truncated;
+};
+
 struct ebpfos_program_load_opts {
 	uint32_t prog_type;
 	uint32_t prog_flags;
@@ -30,6 +45,7 @@ struct ebpfos_program_load_opts {
 	/* Optional admission identity of the exact BPF_PROG_LOAD image. */
 	uint8_t *load_image_sha256;
 	uint32_t *exact_insn_count;
+	struct ebpfos_verifier_diagnostic *diagnostic;
 };
 
 struct ebpfos_program_member {
@@ -45,6 +61,9 @@ struct ebpfos_program_member {
 struct ebpfos_prepared_program_set {
 	int *fds;
 	size_t count;
+	/* SIZE_MAX means no individual member was responsible. */
+	size_t failed_member;
+	int prepare_errno;
 };
 
 /* Compute the one bounded verifier-log retry allocation. */

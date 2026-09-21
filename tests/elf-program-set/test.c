@@ -41,7 +41,16 @@ static bool fd_is_closed(int fd)
 int main(void)
 {
 	static const unsigned char snapshot = 0;
-	const struct ebpfos_program_load_opts opts = { 0 };
+	static const char verifier_log[] =
+		"12: (85) call pc+1\nfunc#1 @0\ninvalid access\n";
+	char diagnostic_log[24];
+	struct ebpfos_verifier_diagnostic diagnostic = {
+		.log = diagnostic_log,
+		.log_capacity = sizeof(diagnostic_log),
+	};
+	const struct ebpfos_program_load_opts opts = {
+		.diagnostic = &diagnostic,
+	};
 	const struct ebpfos_program_member members[] = {
 		{ "entry/one", &opts },
 		{ "entry/two", &opts },
@@ -60,10 +69,30 @@ int main(void)
 					       fake_loader) == -1);
 	assert(errno == EKEYREJECTED);
 	assert(!prepared.fds && !prepared.count);
+	assert(prepared.failed_member == 2);
+	assert(prepared.prepare_errno == EKEYREJECTED);
 	assert(fd_is_closed(returned_fds[0]));
 	assert(fd_is_closed(returned_fds[1]));
 	assert(!fd_is_closed(returned_fds[2]));
 	close(returned_fds[2]);
+	ebpfos_discard_prepared_program_set(&prepared);
+	assert(prepared.failed_member == SIZE_MAX);
+	assert(!prepared.prepare_errno);
+	assert(ebpfos_load_program_snapshot(&snapshot, sizeof(snapshot), "unit",
+					    "entry/one", &opts) == -1);
+	assert(errno == ENOEXEC);
+	assert(diagnostic.load_errno == ENOEXEC);
+	assert(!diagnostic.log_size);
+
+	record_verifier_diagnostic(&diagnostic, verifier_log,
+		strlen(verifier_log) + 1, (uint32_t)strlen(verifier_log) + 1,
+		EACCES, false);
+	assert(diagnostic.load_errno == EACCES);
+	assert(diagnostic.kernel_log_true_size == strlen(verifier_log) + 1);
+	assert(!diagnostic.kernel_log_truncated);
+	assert(diagnostic.capture_truncated);
+	assert(diagnostic.log_size == strlen(verifier_log));
+	assert(!strncmp(diagnostic.log, "12: (85) call pc+1\nfunc", 23));
 
 	calls = 0;
 	fail_at = (size_t)-1;
@@ -75,6 +104,8 @@ int main(void)
 						members, 3, &prepared,
 						fake_loader));
 	assert(prepared.count == 3);
+	assert(prepared.failed_member == SIZE_MAX);
+	assert(!prepared.prepare_errno);
 	ebpfos_discard_prepared_program_set(&prepared);
 	assert(!prepared.fds && !prepared.count);
 	for (index = 0; index < 3; index++)
