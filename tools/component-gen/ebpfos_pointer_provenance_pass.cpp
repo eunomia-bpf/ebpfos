@@ -8259,6 +8259,226 @@ void emit_koperation_pointer_arguments(
     out << "  ],\n";
 }
 
+struct ArenaPointerArgument {
+    LLVMValueRef function = nullptr;
+    std::string function_name;
+    unsigned parameter_index = 0;
+    bool local_safe = true;
+    bool proved = false;
+    bool writable = false;
+    uint64_t verifier_object_span = 0;
+    std::string object_type;
+    std::vector<std::pair<std::string, unsigned>> dependencies;
+};
+
+std::vector<ArenaPointerArgument> discover_arena_pointer_arguments(
+    LLVMModuleRef module, uint64_t runtime_virtual_base,
+    uint64_t runtime_arena_bytes) {
+    static constexpr unsigned llvm_pointer_type_kind = 12;
+    LLVMTargetDataRef layout = LLVMGetModuleDataLayout(module);
+    std::vector<ArenaPointerArgument> candidates;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        if (!LLVMGetFirstBasicBlock(function))
+            continue;
+        for (unsigned index = 0; index < LLVMCountParams(function); ++index) {
+            LLVMValueRef parameter = LLVMGetParam(function, index);
+            if (LLVMGetTypeKind(LLVMTypeOf(parameter)) != llvm_pointer_type_kind)
+                continue;
+            ArenaPointerArgument relation;
+            relation.function = function;
+            relation.function_name = name(function);
+            relation.parameter_index = index;
+            std::vector<LLVMValueRef> pending = {parameter};
+            std::unordered_set<LLVMValueRef> visited;
+            while (!pending.empty() && relation.local_safe) {
+                LLVMValueRef value = pending.back();
+                pending.pop_back();
+                if (!visited.insert(value).second)
+                    continue;
+                for (LLVMUseRef use = LLVMGetFirstUse(value); use;
+                     use = LLVMGetNextUse(use)) {
+                    LLVMValueRef user = LLVMGetUser(use);
+                    if (LLVMIsAGetElementPtrInst(user)) {
+                        for (unsigned operand = 1;
+                             operand < LLVMGetNumOperands(user); ++operand)
+                            if (!LLVMIsAConstantInt(
+                                    LLVMGetOperand(user, operand)))
+                                relation.local_safe = false;
+                        if (!relation.local_safe)
+                            break;
+                        LLVMTypeRef source = LLVMGetGEPSourceElementType(user);
+                        const uint64_t span = LLVMABISizeOfType(layout, source);
+                        char *printed = LLVMPrintTypeToString(source);
+                        const std::string object = printed ? printed : "";
+                        if (printed)
+                            LLVMDisposeMessage(printed);
+                        if (!span ||
+                            (!relation.object_type.empty() &&
+                             relation.object_type != object &&
+                             span > relation.verifier_object_span)) {
+                            relation.local_safe = false;
+                            break;
+                        }
+                        if (span >= relation.verifier_object_span) {
+                            relation.verifier_object_span = span;
+                            relation.object_type = object;
+                        }
+                        relation.proved = true;
+                        pending.push_back(user);
+                        continue;
+                    }
+                    if (LLVMIsALoadInst(user) &&
+                        LLVMGetOperand(user, 0) == value) {
+                        relation.proved = true;
+                        continue;
+                    }
+                    if (LLVMIsAStoreInst(user)) {
+                        if (LLVMGetOperand(user, 1) == value) {
+                            relation.proved = true;
+                            relation.writable = true;
+                            continue;
+                        }
+                        relation.local_safe = false;
+                        break;
+                    }
+                    if (LLVMIsAICmpInst(user))
+                        continue;
+                    if (LLVMGetInstructionOpcode(user) == 41 ||
+                        LLVMGetInstructionOpcode(user) == 60 ||
+                        LLVMIsAPHINode(user) || LLVMIsASelectInst(user)) {
+                        pending.push_back(user);
+                        continue;
+                    }
+                    if (LLVMIsACallInst(user)) {
+                        LLVMValueRef callee = LLVMGetCalledValue(user);
+                        if (!callee || !LLVMIsAFunction(callee) ||
+                            !LLVMGetFirstBasicBlock(callee)) {
+                            relation.local_safe = false;
+                            break;
+                        }
+                        bool forwarded = false;
+                        for (unsigned argument = 0;
+                             argument < LLVMGetNumArgOperands(user); ++argument)
+                            if (LLVMGetArgOperand(user, argument) == value) {
+                                relation.dependencies.emplace_back(
+                                    name(callee), argument);
+                                forwarded = true;
+                            }
+                        if (forwarded)
+                            continue;
+                    }
+                    relation.local_safe = false;
+                    break;
+                }
+            }
+            std::sort(relation.dependencies.begin(),
+                      relation.dependencies.end());
+            relation.dependencies.erase(
+                std::unique(relation.dependencies.begin(),
+                            relation.dependencies.end()),
+                relation.dependencies.end());
+            candidates.push_back(std::move(relation));
+        }
+    }
+    std::map<std::pair<std::string, unsigned>, size_t> by_key;
+    for (size_t index = 0; index < candidates.size(); ++index)
+        by_key[{candidates[index].function_name,
+                candidates[index].parameter_index}] = index;
+    std::vector<bool> admitted(candidates.size(), true);
+    for (size_t index = 0; index < candidates.size(); ++index)
+        admitted[index] = candidates[index].local_safe;
+    for (bool changed = true; changed;) {
+        changed = false;
+        for (size_t index = 0; index < candidates.size(); ++index) {
+            if (!admitted[index])
+                continue;
+            for (const auto &dependency : candidates[index].dependencies) {
+                auto found = by_key.find(dependency);
+                if (found == by_key.end() || !admitted[found->second]) {
+                    admitted[index] = false;
+                    changed = true;
+                    break;
+                }
+            }
+        }
+    }
+    for (bool changed = true; changed;) {
+        changed = false;
+        for (size_t index = 0; index < candidates.size(); ++index) {
+            if (!admitted[index])
+                continue;
+            for (const auto &dependency : candidates[index].dependencies) {
+                ArenaPointerArgument &callee = candidates[by_key[dependency]];
+                ArenaPointerArgument &caller = candidates[index];
+                const uint64_t span = std::max(caller.verifier_object_span,
+                                               callee.verifier_object_span);
+                const bool proved = caller.proved || callee.proved;
+                const bool writable = caller.writable || callee.writable;
+                if (span != caller.verifier_object_span ||
+                    proved != caller.proved || writable != caller.writable) {
+                    caller.verifier_object_span = span;
+                    caller.proved = proved;
+                    caller.writable = writable;
+                    changed = true;
+                }
+            }
+        }
+    }
+    std::vector<ArenaPointerArgument> relations;
+    for (size_t index = 0; index < candidates.size(); ++index)
+        if (admitted[index] && candidates[index].proved &&
+            candidates[index].verifier_object_span > 0 &&
+            candidates[index].verifier_object_span <= runtime_arena_bytes)
+            relations.push_back(std::move(candidates[index]));
+    std::sort(relations.begin(), relations.end(),
+              [](const ArenaPointerArgument &left,
+                 const ArenaPointerArgument &right) {
+                  return std::tie(left.function_name, left.parameter_index) <
+                         std::tie(right.function_name, right.parameter_index);
+              });
+    return relations;
+}
+
+void emit_arena_pointer_arguments(
+    std::ostream &out, const std::vector<ArenaPointerArgument> &relations,
+    uint64_t runtime_virtual_base, uint64_t runtime_arena_bytes) {
+    out << "  \"arena_pointer_arguments\": [\n";
+    for (size_t index = 0; index < relations.size(); ++index) {
+        const ArenaPointerArgument &relation = relations[index];
+        out << "    {\n"
+            << "      \"effect_ceiling\": \""
+            << (relation.writable ? "bounded-arena-read-write"
+                                  : "bounded-arena-read-only") << "\",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \"" << escape(relation.function_name)
+            << "\",\n"
+            << "      \"identity\": \"llvm-arena-pointer-argument:"
+            << escape(relation.function_name) << ":"
+            << relation.parameter_index << "\",\n"
+            << "      \"mutability\": \""
+            << (relation.writable ? "successor-owned-writable-arena"
+                                  : "successor-owned-read-only-arena")
+            << "\",\n"
+            << "      \"object_type\": \"" << escape(relation.object_type)
+            << "\",\n"
+            << "      \"parameter_index\": " << relation.parameter_index
+            << ",\n"
+            << "      \"relation_kind\": "
+               "\"bounded-arena-pointer-argument\",\n"
+            << "      \"runtime_arena_bytes\": " << runtime_arena_bytes
+            << ",\n"
+            << "      \"runtime_virtual_base\": " << runtime_virtual_base
+            << ",\n"
+            << "      \"transform\": "
+               "\"authentication-only-no-ir-rewrite\",\n"
+            << "      \"verifier_object_span\": "
+            << relation.verifier_object_span << "\n"
+            << "    }" << (index + 1 == relations.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
 struct ArenaOwnedPointerReturn {
     LLVMValueRef function = nullptr;
     std::string function_name;
@@ -10912,6 +11132,9 @@ guard_arena_offset(context, builder, relation.null_compare,
       discover_arena_owned_pointer_returns(module);
   const std::vector<KOperationPointerArgument> koperation_pointer_arguments =
       discover_koperation_pointer_arguments(module);
+  const std::vector<ArenaPointerArgument> arena_pointer_arguments =
+      discover_arena_pointer_arguments(module, runtime_virtual_base,
+                                       runtime_bytes);
   std::vector<std::string> certified_arena_pointer_returns;
   for (const ArenaOwnedPointerReturn &relation : arena_owned_pointer_returns)
     if (relation.arena_owned)
@@ -11088,6 +11311,8 @@ guard_arena_offset(context, builder, relation.null_compare,
   emit_guarded_devirtualizations(sidecar, guarded_devirtualizations);
   emit_indirect_call_targets(sidecar, indirect_call_targets);
   emit_koperation_pointer_arguments(sidecar, koperation_pointer_arguments);
+  emit_arena_pointer_arguments(sidecar, arena_pointer_arguments,
+                               runtime_virtual_base, runtime_bytes);
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
   emit_guarded_pointer_integer_conversions(
       sidecar, guarded_pointer_integer_conversions);

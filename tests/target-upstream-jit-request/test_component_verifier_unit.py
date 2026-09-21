@@ -122,6 +122,30 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         request.validate_component_entrypoint_contract(
             derived, {"sha256:root"}, {relations[0]["identity"]})
 
+    def test_derives_arena_argument_from_complete_llvm_call_closure(self):
+        profile = {
+            "function": "source_entry", "returns_void": True,
+            "return_bits": None,
+            "arguments": [{"kind": "pointer", "bits": None}],
+        }
+        source_relation = {
+            "identity": "llvm-arena-pointer-argument:source_entry:0",
+            "function": "source_entry", "parameter_index": 0,
+            "verifier_object_span": 408,
+            "mutability": "successor-owned-writable-arena",
+            "effect_ceiling": "bounded-arena-read-write",
+        }
+        derived, relations = request.derive_component_entrypoint_contract(
+            "sha256:root", ["source_entry"], profile,
+            {"arena_pointer_arguments": [source_relation],
+             "koperation_pointer_arguments": [],
+             "arena_pointer_identities": [], "records": [],
+             "mutable_propagations": [], "pointer_links": []}, [])
+        self.assertEqual(derived["abi"][0]["extent"], 408)
+        self.assertTrue(derived["abi"][0]["writable"])
+        request.validate_component_entrypoint_contract(
+            derived, {"sha256:root"}, {relations[0]["identity"]})
+
     def test_derivation_rejects_conflicting_object_extents(self):
         profile = {
             "function": "source_entry", "returns_void": True,

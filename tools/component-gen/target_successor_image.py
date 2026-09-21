@@ -3114,6 +3114,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             provenance_payload.setdefault(
                 "bounded_koperation_word_scan_loops", [])
             provenance_payload.setdefault("koperation_pointer_arguments", [])
+            provenance_payload.setdefault("arena_pointer_arguments", [])
             records = provenance_payload.get("records")
             call_depth_reductions = provenance_payload.get(
                 "call_depth_reductions")
@@ -3313,6 +3314,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "indirect_call_targets",
                     "source_call_closure"}) != {
                     "arena_member_pointers", "arena_pointer_identities",
+                    "arena_pointer_arguments",
                     "artifact_kind",
                     "bounded_byte_scan_loops",
                     "bounded_koperation_word_scan_loops",

@@ -160,12 +160,14 @@ def derive_component_entrypoint_contract(
             any(not isinstance(value, Mapping) for value in arguments)):
         fail("component entrypoint LLVM ABI is malformed")
     arena_identities = pointer_provenance.get("arena_pointer_identities", [])
+    arena_arguments = pointer_provenance.get("arena_pointer_arguments", [])
     koperation_arguments = pointer_provenance.get(
         "koperation_pointer_arguments", [])
     span_families = [pointer_provenance.get(key, []) for key in (
         "records", "mutable_propagations", "pointer_links")]
     if (any(not isinstance(value, list)
-            for value in [arena_identities, koperation_arguments,
+            for value in [arena_identities, arena_arguments,
+                          koperation_arguments,
                           *span_families])):
         fail("component entrypoint provenance families are malformed")
     abi = []
@@ -205,6 +207,34 @@ def derive_component_entrypoint_contract(
             continue
         if len(koperation) > 1:
             fail("component entrypoint KOperation handle is ambiguous")
+        direct_arena = [record for record in arena_arguments
+                        if isinstance(record, Mapping) and
+                        record.get("function") in aliases and
+                        record.get("parameter_index") == index]
+        if len(direct_arena) == 1:
+            source_relation = direct_arena[0]
+            relation_identity = source_component.stable_id(
+                "llvm-entrypoint-arena-argument-v2", component_identity,
+                index, source_relation["identity"],
+                source_relation["verifier_object_span"],
+                source_relation["mutability"])
+            writable = source_relation["mutability"] == \
+                "successor-owned-writable-arena"
+            abi.append({
+                "index": index, "kind": "arena-offset",
+                "arena": "successor-runtime-layout",
+                "extent": source_relation["verifier_object_span"],
+                "writable": writable,
+                "relation_identity": relation_identity,
+            })
+            effects.add(source_relation["effect_ceiling"])
+            used_relations.append({
+                "identity": relation_identity,
+                "source_arena_argument_identity": source_relation["identity"],
+            })
+            continue
+        if len(direct_arena) > 1:
+            fail("component entrypoint arena argument is ambiguous")
         identities = [record for record in arena_identities
                       if isinstance(record, Mapping) and
                       record.get("source_parameter_index") == index and
@@ -8294,6 +8324,54 @@ def validate_koperation_pointer_arguments(
     return records
 
 
+def validate_arena_pointer_arguments(records: Any) -> list[dict[str, Any]]:
+    required = {
+        "effect_ceiling", "fail_closed_on_ambiguity", "function", "identity",
+        "mutability", "object_type", "parameter_index", "relation_kind",
+        "runtime_arena_bytes", "runtime_virtual_base", "transform",
+        "verifier_object_span",
+    }
+    if (not isinstance(records, list) or len(records) > 65536 or
+            any(not isinstance(record, dict) or set(record) != required
+                for record in records)):
+        fail("LLVM arena pointer-argument sidecar is incomplete")
+    keys = []
+    for record in records:
+        writable = record["mutability"] == \
+            "successor-owned-writable-arena"
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                type(record["parameter_index"]) is not int or
+                record["parameter_index"] < 0 or
+                type(record["verifier_object_span"]) is not int or
+                not 0 < record["verifier_object_span"] <=
+                record["runtime_arena_bytes"] or
+                type(record["runtime_virtual_base"]) is not int or
+                type(record["runtime_arena_bytes"]) is not int or
+                record["runtime_arena_bytes"] <= 0 or
+                not isinstance(record["object_type"], str) or
+                not record["object_type"] or
+                record["mutability"] not in {
+                    "successor-owned-writable-arena",
+                    "successor-owned-read-only-arena"} or
+                record["effect_ceiling"] !=
+                ("bounded-arena-read-write" if writable else
+                 "bounded-arena-read-only") or
+                record["identity"] !=
+                "llvm-arena-pointer-argument:" + record["function"] + ":" +
+                str(record["parameter_index"]) or
+                record["relation_kind"] !=
+                "bounded-arena-pointer-argument" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM arena pointer-argument sidecar is not admissible")
+        keys.append((record["function"], record["parameter_index"]))
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM arena pointer-argument sidecar is ambiguous")
+    return records
+
+
 MASKED_POINTER_INDEX_REQUIRED = {
     "base_pointer_field_offset_bytes",
     "base_pointer_load_instruction_ordinal", "count_bits",
@@ -8608,6 +8686,7 @@ def load_pointer_provenance(
     payload.setdefault("bounded_byte_scan_loops", [])
     payload.setdefault("bounded_koperation_word_scan_loops", [])
     payload.setdefault("koperation_pointer_arguments", [])
+    payload.setdefault("arena_pointer_arguments", [])
     if (set(payload) - {
             "runtime_object_roots", "percpu_pointer_roots",
             "published_object_roots",
@@ -8619,6 +8698,7 @@ def load_pointer_provenance(
             "indirect_call_targets",
             "source_call_closure"}) != {
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
+            "arena_pointer_arguments",
             "bounded_byte_scan_loops", "bounded_koperation_word_scan_loops",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
@@ -8676,6 +8756,7 @@ def load_pointer_provenance(
         payload["koperation_induction_loops"])
     validate_koperation_pointer_arguments(
         payload["koperation_pointer_arguments"])
+    validate_arena_pointer_arguments(payload["arena_pointer_arguments"])
     validate_masked_pointer_indices(payload["masked_pointer_indices"])
     validate_pointer_traversal_loops(payload["pointer_traversal_loops"])
     validate_scalar_pointer_offsets(payload["scalar_pointer_offsets"])
