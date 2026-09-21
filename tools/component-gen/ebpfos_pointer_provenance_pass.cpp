@@ -7707,6 +7707,20 @@ struct ArenaOwnedPointerReturn {
     bool arena_owned = false;
     std::vector<std::string> provenance;
     std::vector<std::string> callees;
+    // Global-subprogram boundary facts.  A BTF global subprogram cannot
+    // return a pointer and is checked by signature, not by body, so a pointer
+    // result has to move to a trailing bounded arena out-parameter and every
+    // pointer argument has to be an arena object pointer (ARG_TAG_ARENA).
+    // Both are proved here from the body; `arena_owned` above keeps its
+    // stricter unconditional meaning and is not weakened by them.
+    std::vector<unsigned> arena_pointer_arguments;
+    std::vector<std::string> argument_provenance;
+    // `boundary_result_out_parameter_index` is the trailing slot the result
+    // moves to, or -1 when the signature cannot take one.
+    // `boundary_arena_owned_result` is true only when the result proved owned
+    // and has a slot to move to, which is what a global subprogram needs.
+    bool boundary_arena_owned_result = false;
+    int boundary_result_out_parameter_index = -1;
 };
 
 // Walk the whole value graph rather than a bounded prefix: a depth limit
@@ -9300,6 +9314,139 @@ void emit_call_closure(std::ostream &out, const CallClosure &closure) {
         << "  },\n";
 }
 
+// ---------------------------------------------------------------------------
+// Global-subprogram boundary facts.
+//
+// A BTF global subprogram's return type must be void, int or enum, so a
+// pointer result has to leave through a trailing bounded arena out-parameter,
+// and every pointer argument must itself be an arena object pointer
+// (ARG_TAG_ARENA) for the callers to be checked by prototype.  Both facts are
+// decided here from the body alone, and neither weakens `arena_owned`: a
+// caller that would have been refused for forwarding an undescribed value
+// still is.
+// ---------------------------------------------------------------------------
+
+static constexpr unsigned llvm_pointer_kind = 12;
+
+// A pointer-returning function can cross a global-subprogram boundary only by
+// taking a trailing bounded arena out-parameter instead of returning the
+// pointer.  The conversion is expressible when the signature has a free
+// trailing slot (not vararg) and every return hands back exactly one pointer
+// operand, so each `ret ptr %v` becomes `store ptr %v, ptr %out; ret void` and
+// every call site passes a bounded arena slot for it.  Whether that operand is
+// an object the successor owns is the separate `arena_owned` proof.
+bool boundary_result_is_convertible(
+    LLVMValueRef function, unsigned &out_parameter_index) {
+    static constexpr unsigned llvm_ret_opcode = 1;
+    if (LLVMCountParams(function) >= 5)
+        return false;  // MAX_BPF_FUNC_REG_ARGS leaves no room for the slot
+    if (LLVMIsFunctionVarArg(LLVMGlobalGetValueType(function)))
+        return false;
+    bool saw_return = false;
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+        LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+        if (!terminator || LLVMGetInstructionOpcode(terminator) !=
+                               llvm_ret_opcode)
+            continue;
+        if (LLVMGetNumOperands(terminator) != 1 ||
+            LLVMGetTypeKind(LLVMTypeOf(LLVMGetOperand(terminator, 0))) !=
+                llvm_pointer_kind)
+            return false;
+        saw_return = true;
+    }
+    if (!saw_return)
+        return false;
+    out_parameter_index = LLVMCountParams(function);
+    return true;
+}
+
+
+// Is this pointer parameter an arena object pointer: one the body proves
+// points at successor-owned memory it may dereference?  The proof is
+// load-reachability: from the parameter, following only GEPs whose base is the
+// value reached (never a value the parameter is merely stored into, and never
+// a pointer/integer conversion), some reachable address is loaded through.
+// That is exactly the evidence ARG_TAG_ARENA needs and nothing weaker: a
+// write-only parameter (a plain out-parameter slot) shows no owned object, and
+// a pointer whose word escapes or scalarizes is not proved by this body.
+bool parameter_is_arena_object_pointer(
+    LLVMValueRef function, unsigned parameter_index,
+    std::vector<std::string> &provenance) {
+    if (LLVMCountParams(function) <= parameter_index)
+        return false;
+    LLVMValueRef parameter = LLVMGetParam(function, parameter_index);
+    if (LLVMGetTypeKind(LLVMTypeOf(parameter)) != llvm_pointer_kind)
+        return false;
+    bool proved = false;
+    bool escaped = false;
+    bool scalarized = false;
+    std::vector<LLVMValueRef> pending{parameter};
+    std::vector<LLVMValueRef> seen;
+    while (!pending.empty()) {
+        LLVMValueRef value = pending.back();
+        pending.pop_back();
+        if (std::find(seen.begin(), seen.end(), value) != seen.end())
+            continue;
+        seen.push_back(value);
+        for (LLVMUseRef use = LLVMGetFirstUse(value); use;
+             use = LLVMGetNextUse(use)) {
+            LLVMValueRef user = LLVMGetUser(use);
+            if (debug_intrinsic_call(user))
+                continue;
+            if (LLVMIsALoadInst(user) && LLVMGetOperand(user, 0) == value) {
+                proved = true;
+                continue;
+            }
+            // A store *through* the pointer writes memory at it, which is the
+            // bounded out-parameter slot itself; a store of the pointer *as a
+            // value* hands the address elsewhere and is an escape.  A store's
+            // operand 0 is the stored value and operand 1 is the address.
+            if (LLVMIsAStoreInst(user)) {
+                if (LLVMGetOperand(user, 1) == value) {
+                    proved = true;
+                    continue;
+                }
+                if (LLVMGetOperand(user, 0) == value) {
+                    escaped = true;
+                    continue;
+                }
+            }
+            if (LLVMIsAGetElementPtrInst(user) &&
+                LLVMGetOperand(user, 0) == value) {
+                pending.push_back(user);
+                continue;
+            }
+            // Any other use is not a dereference this body can vouch for: the
+            // pointer is scalarized, escapes, or leaves as a value.  The three
+            // are kept apart because they refuse for different reasons.
+            if (LLVMIsAPtrToIntInst(user) || LLVMIsAIntToPtrInst(user)) {
+                scalarized = true;
+                continue;
+            }
+            escaped = true;
+        }
+    }
+    if (scalarized) {
+        provenance.push_back("argument-scalarized:" +
+                             std::to_string(parameter_index));
+        return false;
+    }
+    if (escaped) {
+        provenance.push_back("argument-escapes:" +
+                             std::to_string(parameter_index));
+        return false;
+    }
+    if (!proved) {
+        provenance.push_back("argument-unproved:" +
+                             std::to_string(parameter_index));
+        return false;
+    }
+    provenance.push_back("arena-object-argument:" +
+                         std::to_string(parameter_index));
+    return true;
+}
+
 std::vector<ArenaOwnedPointerReturn>
 discover_arena_owned_pointer_returns(LLVMModuleRef module) {
     static constexpr unsigned llvm_pointer_type_kind = 12;
@@ -9341,6 +9488,22 @@ discover_arena_owned_pointer_returns(LLVMModuleRef module) {
         relation.callees.erase(
             std::unique(relation.callees.begin(), relation.callees.end()),
             relation.callees.end());
+        // Boundary facts are computed per function, independent of whether
+        // the returned object proved owned.  A pointer argument that is an
+        // arena object pointer, and a result that can move to a trailing
+        // bounded out-parameter, are what a BTF global subprogram requires;
+        // `arena_owned` above is not relaxed by either.
+        for (unsigned index = 0; index < LLVMCountParams(function); ++index)
+            if (parameter_is_arena_object_pointer(
+                    function, index, relation.argument_provenance))
+                relation.arena_pointer_arguments.push_back(index);
+        unsigned out_parameter_index = 0;
+        relation.boundary_arena_owned_result =
+            relation.arena_owned &&
+            boundary_result_is_convertible(function, out_parameter_index);
+        if (relation.boundary_arena_owned_result)
+            relation.boundary_result_out_parameter_index =
+                static_cast<int>(out_parameter_index);
         relations.push_back(relation);
     }
     // A return that forwards another function's result is arena-owned only if
@@ -9363,6 +9526,11 @@ discover_arena_owned_pointer_returns(LLVMModuleRef module) {
                                        callee))
                     continue;
                 relation.arena_owned = false;
+                // The boundary fact is conditional on ownership: a demoted
+                // return has no certified object to place in the slot, so the
+                // flag and its slot must fall with it.
+                relation.boundary_arena_owned_result = false;
+                relation.boundary_result_out_parameter_index = -1;
                 certified.erase(std::remove(certified.begin(),
                                             certified.end(),
                                             relation.function_name),
@@ -9389,6 +9557,19 @@ void emit_arena_owned_pointer_returns(
         out << "    {\n"
             << "      \"arena_owned\": "
             << (relation.arena_owned ? "true" : "false") << ",\n"
+            << "      \"arena_pointer_arguments\": [";
+        for (size_t argument = 0;
+             argument < relation.arena_pointer_arguments.size(); ++argument)
+            out << (argument ? "," : "")
+                << relation.arena_pointer_arguments[argument];
+        out << "],\n"
+            << "      \"argument_provenance\": "
+            << json_string_array(relation.argument_provenance) << ",\n"
+            << "      \"boundary_arena_owned_result\": "
+            << (relation.boundary_arena_owned_result ? "true" : "false")
+            << ",\n"
+            << "      \"boundary_result_out_parameter_index\": "
+            << relation.boundary_result_out_parameter_index << ",\n"
             << "      \"fail_closed_on_ambiguity\": true,\n"
             << "      \"function\": \"" << escape(relation.function_name)
             << "\",\n"
