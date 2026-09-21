@@ -878,11 +878,19 @@ POINTER_TRAVERSAL_LOOP_REQUIRED = {
     "backedge_instruction_ordinal", "backedge_successor_index",
     "fail_closed_on_ambiguity", "function", "identity",
     "induction_incoming_count", "induction_phi_instruction_ordinal",
-    "loop_metadata", "progress_access_bytes",
+    "loop_metadata", "progress_kind", "relation_kind", "transform",
+}
+POINTER_LOAD_TRAVERSAL_REQUIRED = POINTER_TRAVERSAL_LOOP_REQUIRED | {
+    "progress_access_bytes",
     "progress_address_instruction_ordinal",
     "progress_load_instruction_ordinal", "progress_load_offset_bytes",
     "progress_load_source", "progress_load_volatile",
-    "progress_object_span_bytes", "relation_kind", "transform",
+    "progress_object_span_bytes",
+}
+POINTER_CALL_TRAVERSAL_REQUIRED = POINTER_TRAVERSAL_LOOP_REQUIRED | {
+    "caller_state_parameter_index", "progress_call_instruction_ordinal",
+    "progress_callee_arena_owned_return", "progress_callee_function",
+    "progress_callee_writes_state_argument", "progress_state_argument_index",
 }
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
 
@@ -1415,16 +1423,14 @@ def validate_masked_pointer_indices(records: Any) -> list[dict[str, Any]]:
 def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     if (not isinstance(records, list) or
             len(records) > MAX_POINTER_TRAVERSAL_LOOPS or
-            any(not isinstance(record, dict) or
-                set(record) != POINTER_TRAVERSAL_LOOP_REQUIRED
+            any(not isinstance(record, dict) or set(record) not in (
+                POINTER_LOAD_TRAVERSAL_REQUIRED,
+                POINTER_CALL_TRAVERSAL_REQUIRED)
                 for record in records)):
         fail("LLVM pointer traversal sidecar is incomplete")
     integer_fields = (
         "backedge_instruction_ordinal", "backedge_successor_index",
         "induction_incoming_count", "induction_phi_instruction_ordinal",
-        "progress_access_bytes", "progress_address_instruction_ordinal",
-        "progress_load_instruction_ordinal", "progress_load_offset_bytes",
-        "progress_object_span_bytes",
     )
     keys = []
     for record in records:
@@ -1435,6 +1441,47 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
                 any(type(record[field]) is not int
                     for field in integer_fields)):
             fail("LLVM pointer traversal sidecar is not admissible")
+        if (record["backedge_instruction_ordinal"] <= 0 or
+                record["backedge_successor_index"] not in (0, 1) or
+                record["induction_incoming_count"] != 2 or
+                record["induction_phi_instruction_ordinal"] <= 0 or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM pointer traversal sidecar is not admissible")
+        if record["progress_kind"] == "state-mutating-arena-pointer-call":
+            call_integer_fields = (
+                "caller_state_parameter_index",
+                "progress_call_instruction_ordinal",
+                "progress_state_argument_index",
+            )
+            expected_identity = (
+                "llvm-pointer-traversal-loop:" + record["function"] +
+                f":{record['induction_phi_instruction_ordinal']}:call:" +
+                f"{record['progress_call_instruction_ordinal']}->" +
+                record["progress_callee_function"] +
+                f":arg{record['progress_state_argument_index']}=caller-arg" +
+                f"{record['caller_state_parameter_index']}:" +
+                f"{record['backedge_instruction_ordinal']}")
+            if (set(record) != POINTER_CALL_TRAVERSAL_REQUIRED or
+                    any(type(record[field]) is not int
+                        for field in call_integer_fields) or
+                    any(record[field] < 0 for field in call_integer_fields) or
+                    record["progress_call_instruction_ordinal"] <= 0 or
+                    not isinstance(record["progress_callee_function"], str) or
+                    not record["progress_callee_function"] or
+                    record["progress_callee_arena_owned_return"] is not True or
+                    record["progress_callee_writes_state_argument"] is not True or
+                    record["relation_kind"] !=
+                    "state-mutating-call-result-pointer-induction-loop" or
+                    record["identity"] != expected_identity or
+                    record["caller_state_parameter_index"] > 0xffffffff or
+                    record["progress_state_argument_index"] > 0xffffffff):
+                fail("LLVM pointer traversal sidecar is not admissible")
+            keys.append((record["function"],
+                         record["backedge_instruction_ordinal"]))
+            continue
         expected_identity = (
             "llvm-pointer-traversal-loop:" + record["function"] +
             f":{record['induction_phi_instruction_ordinal']}:" +
@@ -1464,10 +1511,14 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
             record["progress_address_instruction_ordinal"] <
             record["progress_load_instruction_ordinal"] and
             record["progress_load_offset_bytes"] > 0)
-        if (record["backedge_instruction_ordinal"] <= 0 or
-                record["backedge_successor_index"] not in (0, 1) or
-                record["induction_incoming_count"] != 2 or
-                record["induction_phi_instruction_ordinal"] <= 0 or
+        load_integer_fields = (
+            "progress_access_bytes", "progress_address_instruction_ordinal",
+            "progress_load_instruction_ordinal", "progress_load_offset_bytes",
+            "progress_object_span_bytes",
+        )
+        if (set(record) != POINTER_LOAD_TRAVERSAL_REQUIRED or
+                any(type(record[field]) is not int
+                    for field in load_integer_fields) or
                 record["progress_load_instruction_ordinal"] <= 0 or
                 record["progress_access_bytes"] != 8 or
                 record["progress_load_offset_bytes"] < 0 or
@@ -1476,12 +1527,9 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
                 record["progress_load_offset_bytes"] >
                 record["progress_object_span_bytes"] -
                 record["progress_access_bytes"] or
-                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["progress_kind"] != "pointer-load" or
                 not (direct or bounded_field) or
-                record["transform"] !=
-                "authentication-only-no-ir-rewrite" or
-                record["identity"] != expected_identity or
-                record["fail_closed_on_ambiguity"] is not True):
+                record["identity"] != expected_identity):
             fail("LLVM pointer traversal sidecar is not admissible")
         keys.append((record["function"],
                      record["backedge_instruction_ordinal"]))

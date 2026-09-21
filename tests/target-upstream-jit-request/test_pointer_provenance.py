@@ -1478,6 +1478,7 @@ long __wrap_syscall(long number, ...)
         "induction_incoming_count": 2,
         "induction_phi_instruction_ordinal": 2,
         "loop_metadata": "llvm.loop.mustprogress",
+        "progress_kind": "pointer-load",
         "progress_access_bytes": 8,
         "progress_address_instruction_ordinal": 2,
         "progress_load_instruction_ordinal": 7,
@@ -1517,6 +1518,39 @@ long __wrap_syscall(long number, ...)
         request.RequestError, "pointer-traversal sidecar is not admissible"):
       request.validate_pointer_traversal_loops([malformed])
 
+    call_relation = {
+        "backedge_instruction_ordinal": 12,
+        "backedge_successor_index": 1,
+        "caller_state_parameter_index": 0,
+        "fail_closed_on_ambiguity": True,
+        "function": "walk_call_results",
+        "identity": "llvm-pointer-traversal-loop:walk_call_results:2:call:9->"
+                    "next_owned:arg0=caller-arg0:12",
+        "induction_incoming_count": 2,
+        "induction_phi_instruction_ordinal": 2,
+        "loop_metadata": "llvm.loop.mustprogress",
+        "progress_call_instruction_ordinal": 9,
+        "progress_callee_arena_owned_return": True,
+        "progress_callee_function": "next_owned",
+        "progress_callee_writes_state_argument": True,
+        "progress_kind": "state-mutating-arena-pointer-call",
+        "progress_state_argument_index": 0,
+        "relation_kind":
+            "state-mutating-call-result-pointer-induction-loop",
+        "transform": "authentication-only-no-ir-rewrite",
+    }
+    self.assertEqual(
+        request.validate_pointer_traversal_loops([call_relation]),
+        [call_relation])
+    self.assertEqual(
+        successor_image.validate_pointer_traversal_loops([call_relation]),
+        [call_relation])
+    malformed_call = dict(
+        call_relation, progress_callee_writes_state_argument=False)
+    with self.assertRaisesRegex(
+        request.RequestError, "pointer-traversal sidecar is not admissible"):
+      request.validate_pointer_traversal_loops([malformed_call])
+
     owner_id = "sha256:" + "12" * 32
     original_load = struct.pack(
         "<BBhi", request.BPF_LDX_DW, 8 | 8 << 4, 0, 0)
@@ -1537,7 +1571,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 1,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(len(projected), 1)
     self.assertEqual(projected[0]["pointer_load_identity"], load_id)
@@ -1548,6 +1582,34 @@ long __wrap_syscall(long number, ...)
     self.assertTrue(
         projected[0][
             "publication_requires_identity_bound_native_traversal_restoration"])
+
+    callee_id = "sha256:" + "9a" * 32
+    call_program = bytearray(b"".join((
+        struct.pack("<BBhi", request.BPF_MOV64_REG, 8 | 1 << 4, 0, 0),
+        struct.pack("<BBhi", request.BPF_CALL,
+                    request.BPF_PSEUDO_CALL << 4, 0, 3),
+        struct.pack("<BBhi", request.BPF_JEQ_IMM, 0, 1, 0),
+        struct.pack("<BBhi", request.BPF_JA, 0, -3, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+        struct.pack("<BBhi", request.BPF_EXIT, 0, 0, 0),
+    )))
+    call_projection = request.project_pointer_traversal_loops(
+        call_program,
+        [{"id": owner_id, "aliases": ["walk_call_results"], "bytes": 40},
+         {"id": callee_id, "aliases": ["next_owned"], "bytes": 8}],
+        {owner_id: 0, callee_id: 40}, [],
+        [{"instruction": 1,
+          "binding_kind":
+              "generated-pointer-result-component-call-relocation",
+          "arena_owned_return_model": True,
+          "target_component_identity": callee_id,
+          "relocation_id": "sha256:" + "ab" * 32}],
+        [call_relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
+    self.assertEqual(len(call_projection), 1)
+    self.assertEqual(call_projection[0]["backedge_instructions"], [3])
+    self.assertEqual(
+        call_projection[0]["pointer_progress_callee_function"], "next_owned")
 
     nested_program = bytearray(b"".join((
         struct.pack("<BBhi", request.BPF_JNE_IMM, 1, 5, 0),
@@ -1566,7 +1628,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 2,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(nested_projection[0]["backedge_instructions"], [3, 5])
     self.assertEqual(
@@ -1596,7 +1658,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 1,
           "identity": load_id,
           "original_bpf_instruction": field_load.hex()}],
-        [bounded_relation], set(), "sha256:" + "56" * 32,
+        [], [bounded_relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(len(field_projection), 1)
     self.assertEqual(
@@ -1614,7 +1676,7 @@ long __wrap_syscall(long number, ...)
             [{"owner_component_identity": owner_id, "instruction": 1,
               "identity": load_id,
               "original_bpf_instruction": field_load.hex()}],
-            [relation], set(), "sha256:" + "56" * 32,
+            [], [relation], set(), "sha256:" + "56" * 32,
             "sha256:" + "78" * 32), [])
 
     terminal_program = bytearray(b"".join((
@@ -1632,7 +1694,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 1,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(len(terminal_projection), 1)
     self.assertEqual(
@@ -1653,7 +1715,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 1,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(len(bridged_projection), 1)
     self.assertEqual(
@@ -1681,7 +1743,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 2,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(len(initialized_bridge_projection), 1)
     self.assertEqual(
@@ -1712,7 +1774,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 1,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(
         layout_entry_projection[0]["backedge_instructions"], [3])
@@ -1739,7 +1801,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 3,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(
         forward_latch_projection[0]["backedge_instructions"], [1])
@@ -1764,7 +1826,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 3,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(
         fallthrough_latch_projection[0]["backedge_instructions"], [2])
@@ -1792,7 +1854,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 1,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(rotated_projection[0]["backedge_instructions"], [3])
     self.assertEqual(rotated_projection[0]["loop_start_instructions"], [1])
@@ -1855,7 +1917,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 1,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(len(shared_latch_projection), 1)
     self.assertEqual(
@@ -1890,7 +1952,7 @@ long __wrap_syscall(long number, ...)
         [{"owner_component_identity": owner_id, "instruction": 2,
           "identity": load_id,
           "original_bpf_instruction": original_load.hex()}],
-        [relation], set(), "sha256:" + "56" * 32,
+        [], [relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(len(irreducible_projection), 1)
     self.assertEqual(
@@ -1933,7 +1995,7 @@ long __wrap_syscall(long number, ...)
                     "original_bpf_instruction": field_load.hex()}]
     field_projection = request.project_pointer_traversal_loops(
         field_program, field_owner, {owner_id: 0}, field_loads,
-        [field_relation], set(), "sha256:" + "56" * 32,
+        [], [field_relation], set(), "sha256:" + "56" * 32,
         "sha256:" + "78" * 32)
     self.assertEqual(len(field_projection), 1)
     self.assertEqual(
@@ -1954,7 +2016,8 @@ long __wrap_syscall(long number, ...)
         zero_offset_field_load_program, field_owner, {owner_id: 0},
         [dict(field_loads[0], original_bpf_instruction=struct.pack(
             "<BBhi", request.BPF_LDX_DW, 9 | 1 << 4, 0, 0).hex())],
-        [relation], set(), "sha256:" + "56" * 32, "sha256:" + "78" * 32)
+        [], [relation], set(), "sha256:" + "56" * 32,
+        "sha256:" + "78" * 32)
     self.assertEqual(zero_offset_rejections, [])
     self.assertEqual(
         bytes(zero_offset_field_load_program), field_pristine)
@@ -4661,6 +4724,31 @@ exit:
   ret ptr %next
 }
 
+@owned_traversal_result = internal global i8 0
+
+define ptr @exact_state_mutating_owned_pointer_result(ptr %state) {
+entry:
+  store i64 1, ptr %state, align 8
+  ret ptr @owned_traversal_result
+}
+
+define ptr @exact_call_result_pointer_traversal(ptr %state, ptr %start) {
+entry:
+  br label %loop
+
+loop:
+  %current = phi ptr [ %start, %entry ], [ %next, %continue ]
+  %next = call ptr @exact_state_mutating_owned_pointer_result(ptr %state)
+  %not.null = icmp ne ptr %next, null
+  br i1 %not.null, label %continue, label %exit
+
+continue:
+  br label %loop, !llvm.loop !999997
+
+exit:
+  ret ptr %current
+}
+
 define i64 @exact_koperation_induction(i64 %mask) {
 entry:
   br label %loop
@@ -5233,6 +5321,19 @@ entry:
           relation["function"] ==
           "reject_out_of_bounds_field_pointer_traversal"
           for relation in payload["pointer_traversal_loops"]))
+      call_traversals = [
+          relation for relation in payload["pointer_traversal_loops"]
+          if relation["function"] == "exact_call_result_pointer_traversal"]
+      self.assertEqual(len(call_traversals), 1)
+      self.assertEqual(
+          (call_traversals[0]["progress_kind"],
+           call_traversals[0]["progress_callee_function"],
+           call_traversals[0]["progress_state_argument_index"],
+           call_traversals[0]["caller_state_parameter_index"],
+           call_traversals[0]["progress_callee_arena_owned_return"],
+           call_traversals[0]["progress_callee_writes_state_argument"]),
+          ("state-mutating-arena-pointer-call",
+           "exact_state_mutating_owned_pointer_result", 0, 0, True, True))
       self.assertEqual(
           request.validate_scalar_pointer_offsets(
               payload["scalar_pointer_offsets"]),

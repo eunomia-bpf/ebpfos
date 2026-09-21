@@ -397,8 +397,12 @@ struct PointerTraversalLoop {
   LLVMValueRef induction = nullptr;
   LLVMValueRef progress_address = nullptr;
   LLVMValueRef progress_load = nullptr;
+  LLVMValueRef progress_call = nullptr;
+  LLVMValueRef progress_callee = nullptr;
   LLVMValueRef backedge = nullptr;
   unsigned backedge_successor_index = 0;
+  unsigned progress_state_argument_index = 0;
+  unsigned caller_state_parameter_index = 0;
   uint64_t progress_access_bytes = 0;
   uint64_t progress_load_offset_bytes = 0;
   uint64_t progress_object_span_bytes = 0;
@@ -2398,8 +2402,12 @@ std::vector<QuiescentRetryChunk> discover_quiescent_retry_chunks(
     return chunks;
 }
 
+bool function_writes_parameter(LLVMValueRef function,
+                               unsigned parameter_index);
+
 std::vector<PointerTraversalLoop> discover_pointer_traversal_loops(
-    LLVMModuleRef module) {
+    LLVMModuleRef module,
+    const std::vector<std::string> &arena_owned_pointer_returns) {
     std::vector<PointerTraversalLoop> loops;
     for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
          function = LLVMGetNextFunction(function)) {
@@ -2417,8 +2425,64 @@ std::vector<PointerTraversalLoop> discover_pointer_traversal_loops(
                         LLVMGetIncomingValue(induction, incoming);
                     LLVMBasicBlockRef latch =
                         LLVMGetIncomingBlock(induction, incoming);
-                    if (!progress || !LLVMIsALoadInst(progress) ||
-                        LLVMGetTypeKind(LLVMTypeOf(progress)) != 12 ||
+                    if (!progress ||
+                        LLVMGetTypeKind(LLVMTypeOf(progress)) != 12)
+                        continue;
+                    LLVMValueRef backedge =
+                        LLVMGetBasicBlockTerminator(latch);
+                    if (!backedge || !LLVMIsABranchInst(backedge) ||
+                        !has_mustprogress_loop_metadata(module, backedge))
+                        continue;
+                    unsigned header_edges = 0;
+                    unsigned successor_index = 0;
+                    for (unsigned successor = 0;
+                         successor < LLVMGetNumSuccessors(backedge);
+                         ++successor) {
+                        if (LLVMGetSuccessor(backedge, successor) != header)
+                            continue;
+                        successor_index = successor;
+                        ++header_edges;
+                    }
+                    if (header_edges != 1)
+                        continue;
+                    if (LLVMIsACallInst(progress)) {
+                        LLVMValueRef callee = LLVMGetCalledValue(progress);
+                        if (!callee || !LLVMIsAFunction(callee) ||
+                            !std::binary_search(
+                                arena_owned_pointer_returns.begin(),
+                                arena_owned_pointer_returns.end(),
+                                name(callee)))
+                            continue;
+                        unsigned matched_arguments = 0;
+                        unsigned state_argument_index = 0;
+                        unsigned caller_parameter_index = 0;
+                        for (unsigned argument = 0;
+                             argument < LLVMGetNumArgOperands(progress);
+                             ++argument) {
+                            LLVMValueRef value =
+                                LLVMGetArgOperand(progress, argument);
+                            for (unsigned parameter = 0;
+                                 parameter < LLVMCountParams(function);
+                                 ++parameter) {
+                                if (value != LLVMGetParam(function, parameter) ||
+                                    !function_writes_parameter(callee,
+                                                               argument))
+                                    continue;
+                                state_argument_index = argument;
+                                caller_parameter_index = parameter;
+                                ++matched_arguments;
+                            }
+                        }
+                        if (matched_arguments != 1)
+                            continue;
+                        candidates.push_back(
+                            {function, induction, nullptr, nullptr, progress,
+                             callee, backedge, successor_index,
+                             state_argument_index, caller_parameter_index,
+                             0, 0, 0});
+                        continue;
+                    }
+                    if (!LLVMIsALoadInst(progress) ||
                         LLVMGetNumOperands(progress) != 1)
                         continue;
                     LLVMValueRef progress_address =
@@ -2456,27 +2520,10 @@ std::vector<PointerTraversalLoop> discover_pointer_traversal_loops(
                                     progress_access_bytes)
                             continue;
                     }
-                    LLVMValueRef backedge =
-                        LLVMGetBasicBlockTerminator(latch);
-                    if (!backedge || !LLVMIsABranchInst(backedge) ||
-                        !has_mustprogress_loop_metadata(module, backedge))
-                        continue;
-                    unsigned header_edges = 0;
-                    unsigned successor_index = 0;
-                    for (unsigned successor = 0;
-                         successor < LLVMGetNumSuccessors(backedge);
-                         ++successor) {
-                        if (LLVMGetSuccessor(backedge, successor) != header)
-                            continue;
-                        successor_index = successor;
-                        ++header_edges;
-                    }
-                    if (header_edges != 1)
-                        continue;
                     candidates.push_back(
                         {function, induction, progress_address, progress,
-                         backedge, successor_index, progress_access_bytes,
-                         progress_load_offset_bytes,
+                         nullptr, nullptr, backedge, successor_index, 0, 0,
+                         progress_access_bytes, progress_load_offset_bytes,
                          progress_object_span_bytes});
                 }
             }
@@ -10043,8 +10090,6 @@ guard_arena_offset(context, builder, relation.null_compare,
     LLVMDisposeBuilder(builder);
   }
 
-  const std::vector<PointerTraversalLoop> pointer_traversal_loops =
-      discover_pointer_traversal_loops(module);
   const std::vector<KOperationInductionLoop> koperation_induction_loops =
       discover_koperation_induction_loops(module);
   std::vector<ConstantCountdownLoop> constant_countdown_loops =
@@ -10105,6 +10150,15 @@ guard_arena_offset(context, builder, relation.null_compare,
           discover_guarded_pointer_integer_conversions(module);
   const std::vector<ArenaOwnedPointerReturn> arena_owned_pointer_returns =
       discover_arena_owned_pointer_returns(module);
+  std::vector<std::string> certified_arena_pointer_returns;
+  for (const ArenaOwnedPointerReturn &relation : arena_owned_pointer_returns)
+    if (relation.arena_owned)
+      certified_arena_pointer_returns.push_back(relation.function_name);
+  std::sort(certified_arena_pointer_returns.begin(),
+            certified_arena_pointer_returns.end());
+  const std::vector<PointerTraversalLoop> pointer_traversal_loops =
+      discover_pointer_traversal_loops(
+          module, certified_arena_pointer_returns);
 
   size_t module_size = 0;
   const char *module_data = LLVMGetModuleIdentifier(module, &module_size);
@@ -11322,21 +11376,31 @@ guard_arena_offset(context, builder, relation.null_compare,
     const PointerTraversalLoop &relation = pointer_traversal_loops[index];
     const unsigned induction_ordinal = instruction_ordinal(
         relation.function, relation.induction);
-    const unsigned progress_address_ordinal = instruction_ordinal(
-        relation.function, relation.progress_address);
+    const bool call_progress = relation.progress_call != nullptr;
+    const unsigned progress_address_ordinal = call_progress ? 0 :
+        instruction_ordinal(relation.function, relation.progress_address);
     const unsigned progress_ordinal = instruction_ordinal(
-        relation.function, relation.progress_load);
+        relation.function, call_progress ? relation.progress_call :
+                                           relation.progress_load);
     const unsigned backedge_ordinal = instruction_ordinal(
         relation.function, relation.backedge);
-    const std::string identity =
-        "llvm-pointer-traversal-loop:" + name(relation.function) + ":" +
-        std::to_string(induction_ordinal) + ":" +
-        std::to_string(progress_address_ordinal) + ":" +
-        std::to_string(progress_ordinal) + ":" +
-        std::to_string(backedge_ordinal) + ":" +
-        std::to_string(relation.progress_load_offset_bytes) + "+" +
-        std::to_string(relation.progress_access_bytes) + "/" +
-        std::to_string(relation.progress_object_span_bytes);
+    const std::string identity = call_progress
+        ? "llvm-pointer-traversal-loop:" + name(relation.function) + ":" +
+              std::to_string(induction_ordinal) + ":call:" +
+              std::to_string(progress_ordinal) + "->" +
+              name(relation.progress_callee) + ":arg" +
+              std::to_string(relation.progress_state_argument_index) +
+              "=caller-arg" +
+              std::to_string(relation.caller_state_parameter_index) + ":" +
+              std::to_string(backedge_ordinal)
+        : "llvm-pointer-traversal-loop:" + name(relation.function) + ":" +
+              std::to_string(induction_ordinal) + ":" +
+              std::to_string(progress_address_ordinal) + ":" +
+              std::to_string(progress_ordinal) + ":" +
+              std::to_string(backedge_ordinal) + ":" +
+              std::to_string(relation.progress_load_offset_bytes) + "+" +
+              std::to_string(relation.progress_access_bytes) + "/" +
+              std::to_string(relation.progress_object_span_bytes);
     const bool direct_progress_address =
         relation.progress_address == relation.induction;
     sidecar << "    {\n"
@@ -11352,6 +11416,24 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"induction_phi_instruction_ordinal\": "
             << induction_ordinal << ",\n"
             << "      \"loop_metadata\": \"llvm.loop.mustprogress\",\n"
+            << "      \"progress_kind\": "
+            << (call_progress ? "\"state-mutating-arena-pointer-call\",\n"
+                              : "\"pointer-load\",\n");
+    if (call_progress) {
+      sidecar << "      \"caller_state_parameter_index\": "
+              << relation.caller_state_parameter_index << ",\n"
+              << "      \"progress_call_instruction_ordinal\": "
+              << progress_ordinal << ",\n"
+              << "      \"progress_callee_arena_owned_return\": true,\n"
+              << "      \"progress_callee_function\": \""
+              << escape(name(relation.progress_callee)) << "\",\n"
+              << "      \"progress_callee_writes_state_argument\": true,\n"
+              << "      \"progress_state_argument_index\": "
+              << relation.progress_state_argument_index << ",\n"
+              << "      \"relation_kind\": "
+                 "\"state-mutating-call-result-pointer-induction-loop\",\n";
+    } else {
+      sidecar
             << "      \"progress_access_bytes\": "
             << relation.progress_access_bytes << ",\n"
             << "      \"progress_address_instruction_ordinal\": "
@@ -11372,8 +11454,9 @@ guard_arena_offset(context, builder, relation.null_compare,
             << "      \"relation_kind\": "
             << (direct_progress_address
                     ? "\"volatile-pointer-induction-loop\",\n"
-                    : "\"bounded-field-pointer-induction-loop\",\n")
-            << "      \"transform\": "
+                    : "\"bounded-field-pointer-induction-loop\",\n");
+    }
+    sidecar << "      \"transform\": "
                "\"authentication-only-no-ir-rewrite\"\n"
             << "    }"
             << (index + 1 == pointer_traversal_loops.size() ? "\n" : ",\n");

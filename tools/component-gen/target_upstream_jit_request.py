@@ -3254,6 +3254,7 @@ def project_pointer_traversal_loops(
         program: bytearray, owners: Sequence[Mapping[str, Any]],
         body_offsets: Mapping[str, int],
         pointer_loads: Sequence[Mapping[str, Any]],
+        calls: Sequence[Mapping[str, Any]],
         relations: Sequence[Mapping[str, Any]],
         excluded_backedges: set[int], sidecar_sha256: str,
         llvm_sha256: str) -> list[dict[str, Any]]:
@@ -3551,7 +3552,9 @@ def project_pointer_traversal_loops(
     for owner in owners:
         owner_relations = sorted(
             relations_by_owner.get(owner["id"], []),
-            key=lambda value: value["progress_load_instruction_ordinal"])
+            key=lambda value: value.get(
+                "progress_load_instruction_ordinal",
+                value.get("progress_call_instruction_ordinal", 0)))
         if not owner_relations:
             continue
         output_start = body_offsets[owner["id"]]
@@ -3568,10 +3571,15 @@ def project_pointer_traversal_loops(
                 instruction_count, original_successors, original_reachable)
             if is_cyclic(group, original_successors)]
 
+        load_relations = [relation for relation in owner_relations
+                          if relation["progress_kind"] == "pointer-load"]
+        call_relations = [relation for relation in owner_relations
+                          if relation["progress_kind"] ==
+                          "state-mutating-arena-pointer-call"]
         progress_loads = []
         relation_offsets = {
             relation["progress_load_offset_bytes"]
-            for relation in owner_relations}
+            for relation in load_relations}
         for load in sorted(loads_by_owner.get(owner["id"], []),
                            key=lambda value: value["instruction"]):
             local_instruction = load["instruction"] - instruction_base
@@ -3595,11 +3603,39 @@ def project_pointer_traversal_loops(
                             for group in authenticated_groups)):
                 continue
             progress_loads.append((local_instruction, load, offset))
-        if (len(progress_loads) != len(owner_relations) or
+        if (len(progress_loads) != len(load_relations) or
                 any(offset != relation["progress_load_offset_bytes"]
                     for relation, (_, _, offset) in
-                    zip(owner_relations, progress_loads))):
+                    zip(load_relations, progress_loads))):
             continue
+
+        call_progress = []
+        for relation in call_relations:
+            target_matches = [candidate for candidate in owners
+                              if relation["progress_callee_function"] in
+                              candidate.get("aliases", [])]
+            if len(target_matches) != 1:
+                fail("LLVM pointer-traversal call target is not unique")
+            matches = [binding for binding in calls
+                       if binding.get("binding_kind") ==
+                       "generated-pointer-result-component-call-relocation" and
+                       binding.get("arena_owned_return_model") is True and
+                       binding.get("target_component_identity") ==
+                       target_matches[0]["id"] and
+                       instruction_base <= binding.get("instruction", -1) <
+                       instruction_base + instruction_count]
+            if len(matches) != 1:
+                call_progress = []
+                break
+            call_progress.append((
+                matches[0]["instruction"] - instruction_base,
+                matches[0], relation))
+        if len(call_progress) != len(call_relations):
+            continue
+        progress_points = [
+            (instruction, load, relation)
+            for relation, (instruction, load, _) in
+            zip(load_relations, progress_loads)] + call_progress
 
         trial = bytearray(body)
         killed: list[tuple[int, int, str]] = []
@@ -3612,7 +3648,7 @@ def project_pointer_traversal_loops(
                     instruction_count, successors, reachable)
                 if is_cyclic(group, successors) and any(
                     instruction in group
-                    for instruction, _, _ in progress_loads)]
+                    for instruction, _, _ in progress_points)]
             if not cyclic:
                 break
             kill = None
@@ -3676,8 +3712,7 @@ def project_pointer_traversal_loops(
                 reachable_instructions(bytes(trial)) != instruction_starts):
             continue
 
-        for relation, (progress_instruction, load, _) in zip(
-                owner_relations, progress_loads):
+        for progress_instruction, source_binding, relation in progress_points:
             group = next((candidate for candidate in authenticated_groups
                           if progress_instruction in candidate), None)
             if group is None:
@@ -3706,10 +3741,15 @@ def project_pointer_traversal_loops(
             global_bridges = [
                 instruction_base + index for index in bridges]
             global_bridge_initializations: list[dict[str, Any]] = []
-            projections.append({
+            source_identity = source_binding.get("identity") or \
+                source_binding.get("relocation_id") or source_component.stable_id(
+                    "upstream-verifier-pointer-traversal-source-v1",
+                    source_binding.get("binding_kind", "pointer-load"),
+                    source_binding.get("instruction", progress_instruction))
+            projection = {
                 "identity": source_component.stable_id(
                     "upstream-verifier-llvm-pointer-traversal-v1",
-                    relation["identity"], owner["id"], load["identity"],
+                    relation["identity"], owner["id"], source_identity,
                     sidecar_sha256, llvm_sha256, original_bytes,
                     specialized_bytes, *global_backedges),
                 "source_relation_identity": relation["identity"],
@@ -3717,11 +3757,9 @@ def project_pointer_traversal_loops(
                 "source_sidecar_sha256": sidecar_sha256,
                 "resolved_llvm_sha256": llvm_sha256,
                 "component_identity": owner["id"],
-                "pointer_load_identity": load["identity"],
+                "progress_source_identity": source_identity,
                 "pointer_progress_instruction":
                     instruction_base + progress_instruction,
-                "pointer_progress_load_offset_bytes":
-                    relation["progress_load_offset_bytes"],
                 "backedge_instructions": global_backedges,
                 "loop_start_instructions": global_loop_starts,
                 "forward_bridge_instructions": global_bridges,
@@ -3737,7 +3775,17 @@ def project_pointer_traversal_loops(
                 "publication_requires_identity_bound_native_traversal_restoration":
                     True,
                 "native_fallback": 0,
-            })
+            }
+            if relation["progress_kind"] == "pointer-load":
+                projection["pointer_load_identity"] = source_identity
+                projection["pointer_progress_load_offset_bytes"] = \
+                    relation["progress_load_offset_bytes"]
+            else:
+                projection["pointer_progress_callee_function"] = \
+                    relation["progress_callee_function"]
+                projection["pointer_progress_state_argument_index"] = \
+                    relation["progress_state_argument_index"]
+            projections.append(projection)
     return projections
 
 
@@ -6783,11 +6831,19 @@ POINTER_TRAVERSAL_LOOP_REQUIRED = {
     "backedge_instruction_ordinal", "backedge_successor_index",
     "fail_closed_on_ambiguity", "function", "identity",
     "induction_incoming_count", "induction_phi_instruction_ordinal",
-    "loop_metadata", "progress_access_bytes",
+    "loop_metadata", "progress_kind", "relation_kind", "transform",
+}
+POINTER_LOAD_TRAVERSAL_REQUIRED = POINTER_TRAVERSAL_LOOP_REQUIRED | {
+    "progress_access_bytes",
     "progress_address_instruction_ordinal",
     "progress_load_instruction_ordinal", "progress_load_offset_bytes",
     "progress_load_source", "progress_load_volatile",
-    "progress_object_span_bytes", "relation_kind", "transform",
+    "progress_object_span_bytes",
+}
+POINTER_CALL_TRAVERSAL_REQUIRED = POINTER_TRAVERSAL_LOOP_REQUIRED | {
+    "caller_state_parameter_index", "progress_call_instruction_ordinal",
+    "progress_callee_arena_owned_return", "progress_callee_function",
+    "progress_callee_writes_state_argument", "progress_state_argument_index",
 }
 
 
@@ -7320,16 +7376,14 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
     """Validate LLVM-authenticated loop-carried pointer loads."""
     if (not isinstance(records, list) or
             len(records) > MAX_POINTER_TRAVERSAL_LOOPS or
-            any(not isinstance(record, dict) or
-                set(record) != POINTER_TRAVERSAL_LOOP_REQUIRED
+            any(not isinstance(record, dict) or set(record) not in (
+                POINTER_LOAD_TRAVERSAL_REQUIRED,
+                POINTER_CALL_TRAVERSAL_REQUIRED)
                 for record in records)):
         fail("LLVM pointer-traversal sidecar is incomplete")
     integer_fields = (
         "backedge_instruction_ordinal", "backedge_successor_index",
         "induction_incoming_count", "induction_phi_instruction_ordinal",
-        "progress_access_bytes", "progress_address_instruction_ordinal",
-        "progress_load_instruction_ordinal", "progress_load_offset_bytes",
-        "progress_object_span_bytes",
     )
     if any(
             not isinstance(record["function"], str) or
@@ -7346,6 +7400,45 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
             len({record["identity"] for record in records}) != len(records)):
         fail("LLVM pointer-traversal sidecar is not admissible")
     for record in records:
+        if (record["backedge_instruction_ordinal"] <= 0 or
+                record["backedge_successor_index"] not in (0, 1) or
+                record["induction_incoming_count"] != 2 or
+                record["induction_phi_instruction_ordinal"] <= 0 or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["transform"] !=
+                "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM pointer-traversal sidecar is not admissible")
+        if record["progress_kind"] == "state-mutating-arena-pointer-call":
+            call_integer_fields = (
+                "caller_state_parameter_index",
+                "progress_call_instruction_ordinal",
+                "progress_state_argument_index",
+            )
+            expected_identity = (
+                "llvm-pointer-traversal-loop:" + record["function"] +
+                f":{record['induction_phi_instruction_ordinal']}:call:" +
+                f"{record['progress_call_instruction_ordinal']}->" +
+                record["progress_callee_function"] +
+                f":arg{record['progress_state_argument_index']}=caller-arg" +
+                f"{record['caller_state_parameter_index']}:" +
+                f"{record['backedge_instruction_ordinal']}")
+            if (set(record) != POINTER_CALL_TRAVERSAL_REQUIRED or
+                    any(type(record[field]) is not int
+                        for field in call_integer_fields) or
+                    any(record[field] < 0 for field in call_integer_fields) or
+                    record["progress_call_instruction_ordinal"] <= 0 or
+                    not isinstance(record["progress_callee_function"], str) or
+                    not record["progress_callee_function"] or
+                    record["progress_callee_arena_owned_return"] is not True or
+                    record["progress_callee_writes_state_argument"] is not True or
+                    record["relation_kind"] !=
+                    "state-mutating-call-result-pointer-induction-loop" or
+                    record["identity"] != expected_identity or
+                    record["caller_state_parameter_index"] > 0xffffffff or
+                    record["progress_state_argument_index"] > 0xffffffff):
+                fail("LLVM pointer-traversal sidecar is not admissible")
+            continue
         expected_identity = (
             "llvm-pointer-traversal-loop:" + record["function"] +
             f":{record['induction_phi_instruction_ordinal']}:" +
@@ -7368,17 +7461,21 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
             record["progress_load_source"] ==
             "loop-carried-pointer-constant-gep" and
             type(record["progress_load_volatile"]) is bool and
-            record["relation_kind"] ==
-            "bounded-field-pointer-induction-loop" and
+                record["relation_kind"] ==
+                "bounded-field-pointer-induction-loop" and
             record["progress_address_instruction_ordinal"] !=
             record["induction_phi_instruction_ordinal"] and
             record["progress_address_instruction_ordinal"] <
             record["progress_load_instruction_ordinal"] and
             record["progress_load_offset_bytes"] > 0)
-        if (record["backedge_instruction_ordinal"] <= 0 or
-                record["backedge_successor_index"] not in (0, 1) or
-                record["induction_incoming_count"] != 2 or
-                record["induction_phi_instruction_ordinal"] <= 0 or
+        load_integer_fields = (
+            "progress_access_bytes", "progress_address_instruction_ordinal",
+            "progress_load_instruction_ordinal", "progress_load_offset_bytes",
+            "progress_object_span_bytes",
+        )
+        if (set(record) != POINTER_LOAD_TRAVERSAL_REQUIRED or
+                any(type(record[field]) is not int
+                    for field in load_integer_fields) or
                 record["progress_load_instruction_ordinal"] <= 0 or
                 record["progress_access_bytes"] != 8 or
                 record["progress_load_offset_bytes"] < 0 or
@@ -7387,12 +7484,9 @@ def validate_pointer_traversal_loops(records: Any) -> list[dict[str, Any]]:
                 record["progress_load_offset_bytes"] >
                 record["progress_object_span_bytes"] -
                 record["progress_access_bytes"] or
-                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["progress_kind"] != "pointer-load" or
                 not (direct or bounded_field) or
-                record["transform"] !=
-                "authentication-only-no-ir-rewrite" or
-                record["identity"] != expected_identity or
-                record["fail_closed_on_ambiguity"] is not True):
+                record["identity"] != expected_identity):
             fail("LLVM pointer-traversal sidecar is not admissible")
     return records
 
@@ -12024,7 +12118,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     pointer_loads = []
 
     pointer_traversal_projections = project_pointer_traversal_loops(
-        program, selected, body_offsets, pointer_loads,
+        program, selected, body_offsets, pointer_loads, calls,
         pointer_provenance["pointer_traversal_loops"],
         restoration_retry_backedges | quiescent_retry_backedges,
         pointer_provenance["sidecar_sha256"],
