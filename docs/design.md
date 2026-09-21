@@ -50,6 +50,12 @@ feedback. The target theorem is that local replacement preserves global
 application traces when component guarantees satisfy neighboring assumptions
 and shared-object invariants name every required coordination edge.
 
+The unit each cutover condition is stated at, and how a logical component
+relates to the independently loaded BPF programs that implement it, is in
+[`component-model.md`](component-model.md): a component is a 1..N program
+package, not one program; publication and rollback are atomic epoch switches
+over that package.
+
 ## Host-dependency objective
 
 For workload distribution `W`, define
