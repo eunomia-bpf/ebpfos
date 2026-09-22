@@ -289,6 +289,72 @@ def check_continuation_chain() -> None:
             raise AssertionError("continuation chain admitted " + label)
 
 
+def check_continuation_placement() -> None:
+    """Placement is read-only data and is all-or-nothing."""
+    image_sha = "sha256:" + "7e" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        member = write_entrypoint_member(
+            directory, 1, image_sha, 0x5150, "sha256:" + "11" * 32)
+        path = directory / "set.json"
+        path.write_text(json.dumps([member]))
+        members = RUNTIME.entrypoint_program_set(str(path), image_sha)
+        edges = [{
+            "source_component_identity": "sha256:" + "44" * 32,
+            "destination_component_identity": members[0]["component_identity"],
+            "destination_role_type": members[0]["role_type"],
+            "destination_method_id": members[0]["method_id"],
+            "destination_content_digest": members[0]["content_digest"],
+            "destination_contract_digest": members[0]["contract_digest"],
+            "disposition": RUNTIME.CONTINUATION_DISPOSITION_COMPLETE,
+            "transport_kind": RUNTIME.CONTINUATION_TRANSPORT_SCALAR,
+            "scalar_limits": [0, 0, 0, 0],
+            "boundary_digest": "sha256:" + "aa" * 32,
+        }]
+        edge_path = directory / "edges.json"
+        edge_path.write_text(json.dumps(edges))
+
+        class Args:
+            entrypoint_program_set = str(path)
+            continuation_edges = str(edge_path)
+
+        chain = RUNTIME.resolve_continuation_chain(Args(), members)
+        buffer = bytearray(b"\0" * 64)
+        segments: list = []
+        record = RUNTIME.place_continuation_chain(chain, buffer, segments)
+        assert record["segment_bytes"] == RUNTIME.CONTINUATION_MANIFEST_BYTES
+        assert record["edge_count"] == 1 and "manifest" not in record
+        assert segments[-1]["permissions"] == "r"
+        assert buffer[record["segment_virtual_offset"]:
+                      record["segment_virtual_offset"] + 4] == \
+            struct.pack("<I", RUNTIME.CONTINUATION_ABI_VERSION)
+        # Nothing supplied places nothing.
+        empty = bytearray()
+        assert RUNTIME.place_continuation_chain(None, empty, []) is None
+        assert not empty
+
+        class NoEdges:
+            entrypoint_program_set = str(path)
+            continuation_edges = None
+
+        class NoSet:
+            entrypoint_program_set = None
+            continuation_edges = str(edge_path)
+
+        class Neither:
+            entrypoint_program_set = None
+            continuation_edges = None
+
+        assert RUNTIME.resolve_continuation_chain(Neither(), None) is None
+        for label, args, supplied in (("a set with no chain", NoEdges(), members),
+                                      ("a chain with no set", NoSet(), None)):
+            try:
+                RUNTIME.resolve_continuation_chain(args, supplied)
+            except RUNTIME.RuntimeError:
+                continue
+            raise AssertionError("runtime admitted " + label)
+
+
 def main() -> int:
     base = 0xFFFFFFFF90000000
     image = bytearray(32)
@@ -699,6 +765,7 @@ def main() -> int:
     check_continuation_manifest()
     check_entrypoint_program_set()
     check_continuation_chain()
+    check_continuation_placement()
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
           "section_call_identity=PASS "
           "upstream_kfunc_defer=PASS "
@@ -709,6 +776,7 @@ def main() -> int:
           "cr3_page_tables=PASS "
           "wx_resources=PASS continuation_manifest=PASS "
           "entrypoint_program_set=PASS continuation_chain=PASS "
+          "continuation_placement=PASS "
           "native_fallback=0")
     return 0
 

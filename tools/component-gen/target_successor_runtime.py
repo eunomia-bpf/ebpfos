@@ -836,6 +836,49 @@ def continuation_chain(members: Sequence[Mapping[str, Any]],
     }
 
 
+def resolve_continuation_chain(args: argparse.Namespace,
+                               members: Sequence[Mapping[str, Any]] | None) \
+        -> dict[str, Any] | None:
+    """Read the authenticated crossings and bind them to the published set.
+
+    The set and the edges only mean something together: a set with no chain
+    publishes roles nothing can enter, and a chain with no set names
+    destinations the epoch never contained.  Supplying one without the other
+    is a refusal rather than a half-configured image.
+    """
+    path = getattr(args, "continuation_edges", None)
+    if not path and members is None:
+        return None
+    if not path or members is None:
+        fail("continuation edges and the entrypoint program set need each other")
+    edges = json.loads(pathlib.Path(path).read_bytes())
+    if not isinstance(edges, list):
+        fail("continuation edges are not a list")
+    return continuation_chain(members, edges)
+
+
+def place_continuation_chain(chain: Mapping[str, Any] | None,
+                             buffer: bytearray,
+                             segments: list[dict[str, Any]]) \
+        -> dict[str, Any] | None:
+    """Place the authenticated manifest as read-only image data.
+
+    The manifest is data the kernel reads to authenticate a dispatch, never
+    code, so it is placed `r` and never becomes enterable.  It is placed only
+    after the whole chain authenticated, which is what makes the failure mode
+    all-or-nothing: a refused chain leaves no partial manifest behind.
+    """
+    if chain is None:
+        return None
+    manifest = chain["manifest"]
+    offset = append_segment(buffer, segments, "successor-continuation-manifest",
+                            manifest, "r", "ebpfos-component-continuation")
+    record = {key: value for key, value in chain.items() if key != "manifest"}
+    record["segment_virtual_offset"] = offset
+    record["segment_bytes"] = len(manifest)
+    return record
+
+
 def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
                               segments: list[dict[str, Any]],
                               virtual_base: int) -> dict[str, Any] | None:
@@ -2824,6 +2867,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         fail("runtime inputs are not one authenticated closure chain")
     upstream_binding = upstream_jit_binding_summary(
         getattr(args, "upstream_jit_binding", None), image_sha)
+    entrypoint_programs = entrypoint_program_set(
+        getattr(args, "entrypoint_program_set", None), image_sha)
+    continuation = resolve_continuation_chain(args, entrypoint_programs)
     memset_accelerator_identity = executor.get("inputs", {}).get(
         "canonical_memset_accelerator_identity")
     memset_component_identity = executor.get("inputs", {}).get(
@@ -6494,6 +6540,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     }
     upstream_jit_native = place_upstream_jit_native(
         args, buffer, segments, virtual_base)
+    continuation_chain_record = place_continuation_chain(
+        continuation, buffer, segments)
     runtime_constant_certificates = apply_runtime_constants(
         buffer, layout, runtime_symbol_by_name, virtual_base)
     relocation_certificates.extend(runtime_constant_certificates)
@@ -7060,6 +7108,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "successor_image_manifest_sha256": image_sha,
                 "upstream_jit_binding": upstream_binding,
                 "upstream_jit_native": upstream_jit_native,
+                "component_continuation": continuation_chain_record,
                 "portal_manifest_sha256": portal_sha,
                 "verifier_manifest_sha256": verifier_sha,
                 "executor_manifest_sha256": executor_sha,
@@ -7319,6 +7368,8 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--upstream-jit-artifact")
     parser.add_argument("--upstream-jit-request")
     parser.add_argument("--upstream-jit-bindings")
+    parser.add_argument("--entrypoint-program-set")
+    parser.add_argument("--continuation-edges")
     parser.add_argument("--upstream-jit-fault-sink", action="store_true",
                         help="the image installs the export's fault fixups")
     parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
