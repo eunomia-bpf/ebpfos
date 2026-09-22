@@ -3,7 +3,6 @@
 #include "ebpfos-json.h"
 
 #include <errno.h>
-#include <stdlib.h>
 #include <string.h>
 
 /*
@@ -46,13 +45,16 @@ static int hex_digest(const struct ebpfos_json *json, int token,
 static int copy_name(const struct ebpfos_json *json, int token, char *output,
 		     size_t capacity)
 {
-	size_t length;
+	size_t length, index;
 
 	if (ebpfos_json_string(json, token, output, capacity))
 		return -1;
 	length = strlen(output);
-	if (!length || strcspn(output, " \t") != length)
+	if (!length)
 		return -1;
+	for (index = 0; index < length; index++)
+		if (output[index] == ' ' || output[index] == '\t')
+			return -1;
 	return 0;
 }
 
@@ -282,6 +284,39 @@ static int compare_role_binding(const void *left, const void *right)
 	return a->role_type < b->role_type ? -1 : a->role_type != b->role_type;
 }
 
+/*
+ * The stage links -nostdlib, so qsort is not available.  Both call sites
+ * sort small bounded arrays (at most 16 role rows, at most 128 import rows);
+ * insertion sort produces the same total order deterministically, with no
+ * allocation.  Equal keys, if any, are rejected by the caller's own
+ * duplicate check after the sort.
+ */
+static void package_insertion_sort(void *items, size_t count, size_t size,
+				   int (*compare)(const void *, const void *))
+{
+	size_t position, lower;
+	uint8_t scratch[EBPFOS_PACKAGE_IMPORT_ENTRY_SIZE];
+
+	if (size > sizeof(scratch))
+		return;
+	for (position = 1; position < count; position++) {
+		lower = position;
+		while (lower && compare((const uint8_t *)items +
+					 (lower - 1) * size,
+					 (const uint8_t *)items +
+					 lower * size) > 0) {
+			memcpy(scratch, (const uint8_t *)items +
+			       (lower - 1) * size, size);
+			memcpy((uint8_t *)items + (lower - 1) * size,
+			       (const uint8_t *)items + lower * size,
+			       size);
+			memcpy((uint8_t *)items + lower * size, scratch,
+			       size);
+			lower--;
+		}
+	}
+}
+
 int ebpfos_package_role_bindings(const struct ebpfos_package *package,
 				 const int *fds, size_t fd_count,
 				 struct ebpfos_package_role_binding *roles,
@@ -317,8 +352,8 @@ int ebpfos_package_role_bindings(const struct ebpfos_package *package,
 				return -1;
 			}
 	}
-	qsort(roles, package->entry_count, sizeof(*roles),
-	      compare_role_binding);
+	package_insertion_sort(roles, package->entry_count,
+			       sizeof(*roles), compare_role_binding);
 	*role_count = package->entry_count;
 	return 0;
 }
@@ -497,7 +532,8 @@ int ebpfos_package_import_manifest(const struct ebpfos_package *package,
 		errno = E2BIG;
 		return -1;
 	}
-	qsort(entries, total, sizeof(*entries), compare_import);
+	package_insertion_sort(entries, total, sizeof(*entries),
+			       compare_import);
 	for (index = 0; index < total; index++) {
 		/* The dispatcher binary-searches this table, so the keys must be
 		 * strictly ascending; a repeat would make the search order-
