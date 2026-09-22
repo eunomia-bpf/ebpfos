@@ -19,6 +19,19 @@ preflight = inputs.group(0)
 recipe = match.group(0)
 role_source = makefile
 
+contract_source = re.search(
+    r"^selfhost-successor-contract-source-image:.*?"
+    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
+contract_emitter = re.search(
+    r"^selfhost-successor-entrypoint-contracts:.*?"
+    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
+assert contract_source and contract_emitter
+assert "target_successor_image.py" in contract_source.group(0)
+assert "--entrypoint-continuation-contract-source-image" in \
+    contract_emitter.group(0)
+assert "SELFHOST_SUCCESSOR_ENTRYPOINT_CONTRACTS" in \
+    contract_emitter.group(0)
+
 for variable, option in (
         ("SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT",
          "--entrypoint-role-contract"),
@@ -55,5 +68,6 @@ for source in ("ebpfos-selfhost-stage.c", "ebpfos-elf.c", "ebpfos-package.c",
                "ebpfos-json.c", "ebpfos-sha256.c"):
     assert source in loader
 print("SELFHOST_SUCCESSOR_BUILD_WIRING_PASS programs=required "
-      "continuations=required role_emitter=bound stage_loader=linked "
+      "continuations=required contract_emitter=bound role_emitter=bound "
+      "stage_loader=linked "
       "cpu_count=4 fallback=0")
