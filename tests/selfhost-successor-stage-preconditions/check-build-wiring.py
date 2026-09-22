@@ -8,10 +8,14 @@ import re
 
 root = Path(__file__).resolve().parents[2]
 makefile = (root / "Makefile").read_text()
+inputs = re.search(
+    r"^selfhost-successor-component-inputs:.*?"
+    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
 match = re.search(
     r"^selfhost-successor-runtime:.*?(?=^[^\t#\n][^\n]*:|\Z)",
     makefile, re.MULTILINE | re.DOTALL)
-assert match, "selfhost successor runtime recipe is absent"
+assert inputs and match, "selfhost successor input/runtime target is absent"
+preflight = inputs.group(0)
 recipe = match.group(0)
 
 for variable, option in (
@@ -19,11 +23,11 @@ for variable, option in (
          "--entrypoint-program-set"),
         ("SELFHOST_SUCCESSOR_CONTINUATION_EDGES", "--continuation-edges")):
     assert re.search(rf"^{variable} \?=\s*$", makefile, re.MULTILINE)
-    assert f'test -s "$({variable})"' in recipe
+    assert f'test -s "$({variable})"' in preflight
     assert f'{option} "$({variable})"' in recipe
 
 assert "--cpu-count 4" in recipe
-assert recipe.index("test -s") < recipe.index("target_successor_runtime.py")
-assert "||" in recipe and "exit 2" in recipe
+assert "selfhost-successor-component-inputs" in recipe.splitlines()[0]
+assert "||" in preflight and "exit 2" in preflight
 print("SELFHOST_SUCCESSOR_BUILD_WIRING_PASS programs=required "
       "continuations=required cpu_count=4 fallback=0")

@@ -35,3 +35,20 @@ expected="selfhost-successor-stage: precondition failed (status=1): donor kernel
 test "$(cat "$tmp/stderr")" = "$expected"
 sh -n "$root/scripts/run-selfhost-successor-stage-qemu.sh"
 python3 "$root/tests/selfhost-successor-stage-preconditions/check-build-wiring.py"
+
+set +e
+make -s -C "$root" selfhost-successor-component-inputs \
+	SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET="$tmp/missing-set" \
+	SELFHOST_SUCCESSOR_CONTINUATION_EDGES="$tmp/missing-edges" \
+	>"$tmp/stdout" 2>"$tmp/stderr"
+status=$?
+set -e
+test "$status" -eq 2
+grep -q "authenticated entrypoint program set is required" "$tmp/stderr"
+test ! -s "$tmp/stdout"
+
+printf '[]\n' >"$tmp/program-set.json"
+printf '[]\n' >"$tmp/continuation-edges.json"
+make -s -C "$root" selfhost-successor-component-inputs \
+	SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET="$tmp/program-set.json" \
+	SELFHOST_SUCCESSOR_CONTINUATION_EDGES="$tmp/continuation-edges.json"
