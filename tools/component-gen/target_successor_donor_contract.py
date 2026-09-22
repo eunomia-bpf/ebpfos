@@ -179,7 +179,24 @@ def continuation_contract(manifest: Mapping[str, Any], image: bytes,
         fail("continuation manifest segment disagrees on its edge count")
     if placed_session != session:
         fail("continuation manifest segment is from another program set")
+    # Bind the provider set to the epoch this contract publishes.  The
+    # continuation record carries no epoch of its own, so a set authenticated
+    # for one epoch would otherwise be indistinguishable from the same set
+    # authenticated for the next.  The binding is derived from the epoch and
+    # from every field that names a provider, so changing the epoch, a role, a
+    # method, a component or the session produces a different binding and the
+    # stage refuses the pair.
+    epoch_binding = source_component.stable_id(
+        "ebpfos-successor-continuation-epoch-v1",
+        PUBLICATION_EPOCH,
+        record.get("session_digest"),
+        contract_digest,
+        *(part for index in range(len(role_types))
+          for part in (role_types[index], method_ids[index],
+                       components[index].hex(), contents[index].hex())))
     return {
+        "epoch_binding": digest_bytes(epoch_binding,
+                                      "continuation epoch binding"),
         "segment_offset": offset,
         "segment_address": virtual_base + offset,
         "segment_bytes": segment_bytes,
@@ -733,6 +750,9 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
         header += c_digest_array(
             "ebpfos_successor_continuation_contract_sha256",
             continuation["contract_digest"])
+        header += c_digest_array(
+            "ebpfos_successor_continuation_epoch_binding",
+            continuation["epoch_binding"])
         header += "#endif\n"
         header_path = stage / "successor-donor-contract.h"
         header_path.write_text(header, encoding="ascii")

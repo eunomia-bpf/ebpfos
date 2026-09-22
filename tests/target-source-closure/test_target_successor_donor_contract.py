@@ -463,5 +463,53 @@ class ContinuationContractTest(unittest.TestCase):
         self.refused(continuation_manifest(segment_bytes=MANIFEST_BYTES - 8),
                      "committed kernel size")
 
+    def test_the_epoch_binding_covers_every_provider_field(self) -> None:
+        base = self.derive(continuation_manifest(2))
+        self.assertEqual(len(base["epoch_binding"]), 32)
+
+        # Each field that names a provider must change the binding.
+        for field, value in (("role_type", 0x999),
+                             ("method_id", 0x77),
+                             ("component_identity", digest(0xab)),
+                             ("content_digest", digest(0xcd))):
+            manifest = continuation_manifest(2)
+            manifest["inputs"]["component_continuation"]["roles"][1][field] = \
+                value
+            self.assertNotEqual(
+                self.derive(manifest)["epoch_binding"], base["epoch_binding"],
+                f"{field} does not change the epoch binding")
+
+        # So must the session and the contract the set was derived under.
+        manifest = continuation_manifest(2, session_digest=digest(0x5a))
+        self.assertNotEqual(self.derive(manifest)["epoch_binding"],
+                            base["epoch_binding"])
+        manifest = continuation_manifest(2)
+        manifest["inputs"]["entrypoint_continuation_contract_sha256"] = \
+            digest(0x5b)
+        self.assertNotEqual(self.derive(manifest)["epoch_binding"],
+                            base["epoch_binding"])
+
+    def test_the_epoch_binding_actually_covers_the_epoch(self) -> None:
+        """The epoch is a module constant, so vary it to cover it.
+
+        Without this the binding could omit the epoch entirely and every other
+        test would still pass, because they all derive under one epoch.
+        """
+        manifest = continuation_manifest(2)
+        first = self.derive(manifest)["epoch_binding"]
+        original = MODULE.PUBLICATION_EPOCH
+        try:
+            MODULE.PUBLICATION_EPOCH = original + 1
+            second = self.derive(manifest)["epoch_binding"]
+        finally:
+            MODULE.PUBLICATION_EPOCH = original
+        self.assertNotEqual(first, second,
+                            "the binding does not depend on the epoch")
+
+    def test_the_epoch_binding_is_stable_for_one_set(self) -> None:
+        first = self.derive(continuation_manifest(3))
+        second = self.derive(continuation_manifest(3))
+        self.assertEqual(first["epoch_binding"], second["epoch_binding"])
+
 if __name__ == "__main__":
     unittest.main()
