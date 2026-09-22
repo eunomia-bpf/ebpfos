@@ -432,6 +432,13 @@ def component_entrypoint_adapter(contract: Mapping[str, Any],
     abi = contract.get("abi")
     if not isinstance(abi, list):
         fail("component entrypoint adapter lacks a typed ABI")
+    arena_arguments = {
+        index for index, argument in enumerate(abi)
+        if isinstance(argument, Mapping) and
+        argument.get("kind") == "arena-offset"
+    }
+    if arena_arguments and arena_slot is None:
+        fail("component entrypoint adapter arena argument lacks arena slot")
     widths = []
     for position, argument in enumerate(abi):
         if (not isinstance(argument, Mapping) or
@@ -462,11 +469,15 @@ def component_entrypoint_adapter(contract: Mapping[str, Any],
             "<BBhi", BPF_LDDW, BPF_PSEUDO_MAP_FD << 4, 0, arena_slot))
         output.extend(bytes(8))
     for position in range(len(widths) - 1, -1, -1):
+        register = position + 1
         output.extend(struct.pack(
-            "<BBhi", widths[position],
-            (position + 1) | (1 << 4),
+            "<BBhi", widths[position], register | (1 << 4),
             COMPONENT_FRAME_INPUT_OFFSET +
             position * COMPONENT_FRAME_INPUT_SLOT_BYTES, 0))
+        if position in arena_arguments:
+            output.extend(struct.pack(
+                "<BBhi", BPF_MOV64_REG, register | (register << 4),
+                BPF_ADDR_SPACE_CAST, 1))
     return bytes(output)
 
 # Projection families whose presence proves an iteration shape for a component.
@@ -760,9 +771,12 @@ def component_verifier_unit(
             by_identity[record]["body_instruction"],
             by_identity[record]["body_instruction"] +
             by_identity[record]["verifier_instructions"]))
-    adapter = component_entrypoint_adapter(
-        validated,
-        metadata["slot1_arena_pointer_arena_slot"] if closure_casts else None)
+    adapter_needs_arena = closure_casts or any(
+        argument.get("kind") == "arena-offset"
+        for argument in validated["abi"])
+    adapter_arena_slot = (metadata.get("slot1_arena_pointer_arena_slot")
+                          if adapter_needs_arena else None)
+    adapter = component_entrypoint_adapter(validated, adapter_arena_slot)
     old_to_new = {}
     output = bytearray(adapter)
     unit_layout = []
@@ -811,6 +825,7 @@ def component_verifier_unit(
         "entry_adapter_bpf_hex": adapter.hex(),
         "entry_adapter_sha256": source_component.sha256_bytes(adapter),
         "entry_adapter_abi": validated["abi"],
+        "entry_adapter_arena_slot": adapter_arena_slot,
         "publication_requires_exact_native_restoration": True,
         "publication_requires_typed_dispatch": True,
         "native_fallback": 0,

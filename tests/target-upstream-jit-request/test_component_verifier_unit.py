@@ -248,6 +248,7 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                 {"identity": "kop:user-address"},
                 {"identity": "arena:bprm"},
             ],
+            "slot1_arena_pointer_arena_slot": 1,
         }
         return helper + unrelated + root, metadata
 
@@ -262,7 +263,8 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         # is the typed adapter followed by the restored closure.  The adapter is
         # generated dispatch and stays out of the restoration map.
         adapter = request.component_entrypoint_adapter(
-            manifest["component_entrypoint_contract"])
+            manifest["component_entrypoint_contract"],
+            manifest["entry_adapter_arena_slot"])
         self.assertEqual(manifest["entry_adapter_bpf_hex"], adapter.hex())
         self.assertEqual(len(unit), len(adapter) + 4 * 8)
         self.assertEqual(unit[:len(adapter)], adapter)
@@ -321,11 +323,13 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                 {"identity": "kop:user-address"},
                 {"identity": "arena:bprm"},
             ],
+            "slot1_arena_pointer_arena_slot": 1,
         }
         unit, manifest = request.component_verifier_unit(
             program, metadata, contract())
         adapter = request.component_entrypoint_adapter(
-            manifest["component_entrypoint_contract"])
+            manifest["component_entrypoint_contract"],
+            manifest["entry_adapter_arena_slot"])
         self.assertEqual(unit, adapter + program)
         self.assertEqual(manifest["restoration_instruction_map"],
                          [0, 1, 2, 3])
@@ -389,16 +393,27 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         is a 32-bit load and a 64-bit handle or arena offset is a 64-bit load;
         the frame pointer must be consumed before argument 1 lands in r1.
         """
-        adapter = request.component_entrypoint_adapter(contract())
-        self.assertEqual(len(adapter), 3 * 8)
-        loads = [struct.unpack_from("<BBhi", adapter, index * 8)
-                 for index in range(3)]
-        # Emitted in descending register order: r3, r2, r1.
-        self.assertEqual(loads, [
+        adapter = request.component_entrypoint_adapter(contract(), arena_slot=3)
+        self.assertEqual(len(adapter), 6 * 8)
+        instructions = [struct.unpack_from("<BBhi", adapter, index * 8)
+                        for index in range(6)]
+        # Bind the arena first, then load arguments in descending register
+        # order. The arena word in r3 is typed before the restored body can
+        # dereference it.
+        self.assertEqual(instructions, [
+            (request.BPF_LDDW, request.BPF_PSEUDO_MAP_FD << 4, 0, 3),
+            (0, 0, 0, 0),
             (request.BPF_LDX_DW, 3 | 1 << 4, 40 + 2 * 8, 0),
+            (request.BPF_MOV64_REG, 3 | 3 << 4,
+             request.BPF_ADDR_SPACE_CAST, 1),
             (request.BPF_LDX_DW, 2 | 1 << 4, 40 + 1 * 8, 0),
             (request.BPF_LDX_W, 1 | 1 << 4, 40 + 0 * 8, 0),
         ])
+
+    def test_entry_adapter_rejects_arena_argument_without_arena_slot(self):
+        with self.assertRaisesRegex(request.RequestError,
+                                    "arena argument lacks arena slot"):
+            request.component_entrypoint_adapter(contract())
 
     def test_entry_adapter_rejects_an_unbound_pointer_argument(self):
         """A pointer argument without an authenticated relation is refused."""
@@ -408,7 +423,7 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                            "writable": True}]
         with self.assertRaisesRegex(request.RequestError,
                                     "adapter handle ABI is unbound"):
-            request.component_entrypoint_adapter(unbound)
+            request.component_entrypoint_adapter(unbound, arena_slot=1)
 
     def test_entry_adapter_rejects_an_unsupported_argument_kind(self):
         unsupported = contract()
@@ -440,14 +455,14 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         the argument loads, so it costs no reachable-consumer obligation.
         """
         bound = request.component_entrypoint_adapter(contract(), arena_slot=3)
-        self.assertEqual(len(bound), 5 * 8)
+        self.assertEqual(len(bound), 6 * 8)
         self.assertEqual(struct.unpack_from("<BBhi", bound, 0),
                          (request.BPF_LDDW,
                           request.BPF_PSEUDO_MAP_FD << 4, 0, 3))
         self.assertEqual(bound[8:16], bytes(8))
-        # The typed loads follow, unchanged by the binder.
-        self.assertEqual(bound[16:], request.component_entrypoint_adapter(
-            contract()))
+        self.assertEqual(struct.unpack_from("<BBhi", bound, 3 * 8),
+                         (request.BPF_MOV64_REG, 3 | 3 << 4,
+                          request.BPF_ADDR_SPACE_CAST, 1))
 
     def test_entry_adapter_rejects_an_invalid_arena_slot(self):
         for slot in (0, request.MAX_ARENAS + 1):
@@ -730,5 +745,4 @@ class ComponentVerifierUnitTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
 
