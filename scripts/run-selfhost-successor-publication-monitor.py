@@ -1429,7 +1429,13 @@ def main() -> int:
         oracle = {
             "artifact_kind": "ebpfos-successor-publication-kvm-oracle",
             "format_version": 1,
-            "business_oracle": "PASS",
+            # This run published and sustained execution; it ran no workload.
+            # A publication result is not a workload result, so the business
+            # oracle reports what was executed rather than inheriting the
+            # publication verdict.  --expect-successor-workload produces the
+            # workload oracle, and only that path may claim PASS here.
+            "business_oracle": "NOT_EXECUTED",
+            "workload_oracle": "NOT_EXECUTED",
             "scope": "sustained-compiled-idle-irq-successor-publication",
             "root_publication": "FOUR_CPU_SUCCESSOR_OWNED",
             "canonical_post_publication_execution": "PERSISTENT_EXECUTOR_PASS",
