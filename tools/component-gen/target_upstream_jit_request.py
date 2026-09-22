@@ -6463,6 +6463,21 @@ def llvm_direct_call_map(paths: Sequence[pathlib.Path]) -> dict[str, set[str]]:
     return dict(result)
 
 
+def llvm_external_declarations(paths: Sequence[pathlib.Path]) -> set[str]:
+    """Return functions declared but not defined in authenticated LLVM IR."""
+    name = r"[A-Za-z$._][A-Za-z0-9$._-]*"
+    declaration = re.compile(rf"^declare\b[^@\n]*@(?P<name>{name})\(")
+    defined = set(llvm_function_abi_profiles(paths))
+    declared = set()
+    for path in paths:
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                match = declaration.match(line)
+                if match:
+                    declared.add(match.group("name"))
+    return declared - defined
+
+
 def llvm_pointer_functions(paths: Sequence[pathlib.Path]) -> set[str]:
     pattern = re.compile(
         r'^define\s+[^@\n]*\bptr\s+@(?P<name>[A-Za-z$._][A-Za-z0-9$._-]*)\(')
@@ -8441,7 +8456,8 @@ def continuation_request_bytes(component_id: bytes, boundary_digest: bytes,
 def authenticated_continuation_destinations(
         records: Any, component_aliases: Mapping[str, Sequence[str]],
         scope: Sequence[str] | None = None,
-        call_graph: Mapping[str, AbstractSet[str]] | None = None) \
+        call_graph: Mapping[str, AbstractSet[str]] | None = None,
+        external_declarations: AbstractSet[str] | None = None) \
         -> dict[str, list[str]]:
     """Map a cut's identity to the component it enters, from its own effects.
 
@@ -8452,6 +8468,10 @@ def authenticated_continuation_destinations(
     evidence the destination rests on -- it is not inferred from a name pattern,
     and a cut whose body calls only into itself therefore names no destination
     and is omitted rather than given a plausible one.
+
+    Calls to declarations without a definition in the authenticated IR are
+    external operations, not independently loadable component entrypoints.
+    Their classification comes from the IR, never from a function-name list.
 
     `scope` restricts destinations to the components this program actually
     contains, so an edge can never name a component the image has no role for.
@@ -8507,6 +8527,9 @@ def authenticated_continuation_destinations(
                 # The namespace is LLVM's ABI classification, not a workload
                 # function allowlist; ordinary unresolved callees still fail.
                 if effect["callee"].startswith("llvm."):
+                    continue
+                if (external_declarations is not None and
+                        effect["callee"] in external_declarations):
                     continue
                 fail("continuation destination identity is missing: " +
                      effect["callee"])
@@ -8697,7 +8720,8 @@ def emit_entrypoint_continuation_contracts(
         if not scope:
             fail("entrypoint verifier unit has no source-image component")
     destinations = authenticated_continuation_destinations(
-        records, aliases, scope, llvm_direct_call_map((resolved_path,)))
+        records, aliases, scope, llvm_direct_call_map((resolved_path,)),
+        llvm_external_declarations((resolved_path,)))
     roles = entrypoint_role_designation(records, destinations, aliases)
     edges = continuation_edge_contract(records, aliases, destinations)
     if not roles or not edges:
@@ -10887,7 +10911,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  percpu_delta: int, root: str,
                  runtime_constant_relations: Sequence[Mapping[str, Any]] = (),
                  bounded_memset_kfunc_btf_id: int = 0,
-                 llvm_abi_profiles: Mapping[str, Mapping[str, Any]] | None = None
+                 llvm_abi_profiles: Mapping[str, Mapping[str, Any]] | None = None,
+                 llvm_external_function_declarations:
+                     AbstractSet[str] = frozenset()
                  ) -> tuple[
                      bytes, dict[str, Any]]:
     llvm_abi_profiles = llvm_abi_profiles or {}
@@ -15359,7 +15385,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                             for owner in selected}
     continuation_destinations = authenticated_continuation_destinations(
         metadata["continuation_boundaries"], continuation_aliases,
-        [owner["id"] for owner in selected], llvm_call_map)
+        [owner["id"] for owner in selected], llvm_call_map,
+        llvm_external_function_declarations)
     metadata["continuation_destinations"] = continuation_destinations
     metadata["continuation_edge_contract"] = continuation_edge_contract(
         metadata["continuation_boundaries"], continuation_aliases,
@@ -16014,7 +16041,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         args.cpu, percpu["percpu_delta"], args.root,
         runtime_constant_relations=llvm_runtime_constant_relations(llvm_paths),
         bounded_memset_kfunc_btf_id=args.bounded_memset_kfunc_btf_id,
-        llvm_abi_profiles=llvm_abi_profiles)
+        llvm_abi_profiles=llvm_abi_profiles,
+        llvm_external_function_declarations=
+            llvm_external_declarations(llvm_paths))
     entrypoint_contract_path = getattr(args, "component_entrypoint_contract", None)
     entrypoint_identity = getattr(args, "component_entrypoint_identity", None)
     if entrypoint_contract_path is not None and entrypoint_identity is not None:

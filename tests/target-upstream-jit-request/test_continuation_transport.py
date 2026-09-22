@@ -623,6 +623,23 @@ class ContinuationEdgeContractTest(unittest.TestCase):
         self.assertEqual(request.authenticated_continuation_destinations(
             [boundary], {source: ["source_loop"]}, [source]), {})
 
+    def test_authenticated_external_declaration_is_not_a_component(self):
+        source = "sha256:" + "1a" * 32
+        boundary = record([crossing()], ordered_effects=[
+            direct_call("bpf_iter_num_new")])
+        self.assertEqual(request.authenticated_continuation_destinations(
+            [boundary], {source: ["source_loop"]}, [source],
+            {"source_loop": {"bpf_iter_num_new"}},
+            {"bpf_iter_num_new"}), {})
+
+    def test_external_declarations_are_derived_from_ir(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = pathlib.Path(temporary) / "program.ll"
+            path.write_text("define i32 @inside() { ret i32 0 }\n"
+                            "declare i32 @outside(ptr, i32)\n")
+            self.assertEqual(request.llvm_external_declarations((path,)),
+                             {"outside"})
+
     def test_a_nontransportable_cut_never_claims_a_destination(self):
         source = "sha256:" + "1a" * 32
         live = crossing(unresolved=True, pointer_typed=True, scalar_bits=0,
