@@ -405,6 +405,202 @@ class ContinuationManifestEncodingTest(unittest.TestCase):
                 request.continuation_request_bytes(component, boundary, 1)
 
 
+class KernelValidatorMirror:
+    """A line-by-line mirror of the kernel's continuation manifest predicate.
+
+    Layout tests check that bytes land on the right offsets. They cannot catch a
+    manifest whose fields are laid out correctly but mean something the kernel
+    refuses -- an out-of-vocabulary disposition, a vacuous limit, a nonzero
+    trailing entry. This mirrors `ebpfos_continuation_manifest_validate()` as
+    committed, so an encoder output can be run through the kernel's own decision
+    before it ever reaches a dispatcher.
+
+    The mirror is deliberately written from the kernel source rather than from
+    the encoder, so a change on either side shows up as a disagreement here.
+    """
+
+    VERSION = 1
+    EDGE_SIZE = 192
+    HEADER = 48
+    MAX_ENTRIES = 64
+    SLOTS = 4
+    DISPOSITIONS = (1, 2, 3)
+    SCALAR_TRANSPORT = 1
+
+    @classmethod
+    def accepts(cls, encoded):
+        """Return None when the kernel would accept, else the failing field."""
+        if len(encoded) != cls.HEADER + cls.MAX_ENTRIES * cls.EDGE_SIZE:
+            return "manifest size"
+        version, count, flags, reserved = struct.unpack_from("<IIII", encoded, 0)
+        if version != cls.VERSION:
+            return "version"
+        if not 0 < count <= cls.MAX_ENTRIES:
+            return "edge_count"
+        if flags or reserved:
+            return "header flags"
+        if not any(encoded[16:48]):
+            return "session_digest"
+        prior = 0
+        for index in range(cls.MAX_ENTRIES):
+            at = cls.HEADER + index * cls.EDGE_SIZE
+            edge = encoded[at:at + cls.EDGE_SIZE]
+            if index >= count:
+                # A trailing entry that is not wholly zero means something the
+                # count does not describe.
+                if any(edge):
+                    return "trailing entry %d" % index
+                continue
+            ordinal = struct.unpack_from("<Q", edge, 0)[0]
+            if not ordinal or ordinal == (1 << 64) - 1:
+                return "ordinal %d" % index
+            if index and ordinal <= prior:
+                return "ordinal order %d" % index
+            if not any(edge[8:24]):
+                return "source_component_id %d" % index
+            if not any(edge[24:40]):
+                return "destination_component_id %d" % index
+            if not struct.unpack_from("<Q", edge, 40)[0]:
+                return "destination_role_type %d" % index
+            if not struct.unpack_from("<I", edge, 48)[0]:
+                return "destination_method_id %d" % index
+            if struct.unpack_from("<I", edge, 60)[0]:
+                return "edge reserved %d" % index
+            if struct.unpack_from("<I", edge, 52)[0] not in cls.DISPOSITIONS:
+                return "disposition %d" % index
+            if struct.unpack_from("<I", edge, 56)[0] != cls.SCALAR_TRANSPORT:
+                return "transport_kind %d" % index
+            if not any(edge[96:128]):
+                return "boundary_digest %d" % index
+            if not any(edge[128:160]):
+                return "destination_content_digest %d" % index
+            if not any(edge[160:192]):
+                return "destination_contract_digest %d" % index
+            for slot in range(cls.SLOTS):
+                limit = struct.unpack_from("<Q", edge, 64 + slot * 8)[0]
+                if limit == (1 << 64) - 1:
+                    return "vacuous scalar_limit %d/%d" % (index, slot)
+            prior = ordinal
+        return None
+
+
+class KernelAcceptanceTest(unittest.TestCase):
+    """Every manifest the encoder emits must survive the kernel's own decision.
+
+    This is the soundness property that matters for this slice: the generator
+    must never produce a manifest the dispatcher is bound to reject. Layout
+    correctness alone does not establish it, because a field can be at the right
+    offset and still carry a value the kernel refuses.
+    """
+
+    SESSION = bytes([0x55] * 32)
+
+    def assert_kernel_accepts(self, encoded):
+        self.assertIsNone(KernelValidatorMirror.accepts(encoded))
+
+    def test_a_real_derived_manifest_survives_the_kernel_predicate(self):
+        """The derivation's own limits, encoded, are kernel-acceptable."""
+        encoded = request.continuation_manifest_bytes([edge()], self.SESSION)
+        self.assert_kernel_accepts(encoded)
+        # And the trailing table really is zero, which the kernel checks.
+        self.assertEqual(encoded[48 + 192:], bytes(len(encoded) - 48 - 192))
+
+    def test_every_derived_limit_width_is_kernel_acceptable(self):
+        """Each width the derivation admits produces an acceptable limit.
+
+        The derivation caps widths at 32 bits precisely so the inclusive limit
+        stays below U64_MAX; this asserts the encoded result against the
+        kernel's actual refusal rather than against the cap alone.
+        """
+        for bits in (1, 8, 16, 32):
+            encoded = request.continuation_manifest_bytes(
+                [edge(scalar_limit=[(1 << bits) - 1])], self.SESSION)
+            self.assert_kernel_accepts(encoded)
+
+    def test_a_chain_of_edges_survives_the_kernel_predicate(self):
+        """Multiple edges keep strictly increasing ordinals and zero padding."""
+        edges = [edge(ordinal=index + 1,
+                      scalar_limit=[(1 << 16) - 1])
+                 for index in range(4)]
+        self.assert_kernel_accepts(
+            request.continuation_manifest_bytes(edges, self.SESSION))
+
+    def test_the_encoder_never_emits_a_vacuous_limit(self):
+        """The kernel refuses U64_MAX; the encoder refuses to produce it.
+
+        This is the asymmetry that motivates the 32-bit cap: a 64-bit width has
+        no representable limit, so it is refused at generation instead of
+        reaching the kernel's refusal at dispatch.
+        """
+        with self.assertRaisesRegex(request.RequestError,
+                                    "scalar limit is not representable"):
+            request.continuation_manifest_bytes(
+                [edge(scalar_limit=[(1 << 64) - 1])], self.SESSION)
+        self.assertEqual(
+            KernelValidatorMirror.accepts(request.continuation_manifest_bytes(
+                [edge()], self.SESSION)), None)
+        # Prove the mirror is load-bearing: a vacuous limit really is refused.
+        vacuous = bytearray(
+            request.continuation_manifest_bytes([edge()], self.SESSION))
+        struct.pack_into("<Q", vacuous, 48 + 64, (1 << 64) - 1)
+        self.assertEqual(KernelValidatorMirror.accepts(bytes(vacuous)),
+                         "vacuous scalar_limit 0/0")
+
+    def test_the_mirror_catches_each_field_the_kernel_checks(self):
+        """Each corruption the kernel refuses is detected by the mirror.
+
+        A mirror that accepted everything would make the soundness assertion
+        above vacuous, so each branch is exercised with a minimal corruption.
+        """
+        baseline = request.continuation_manifest_bytes([edge()], self.SESSION)
+        corruptions = [
+            (0, "<I", 2, "version"),
+            (4, "<I", 0, "edge_count"),
+            (4, "<I", 65, "edge_count"),
+            (8, "<I", 1, "header flags"),
+            (48 + 0, "<Q", 0, "ordinal 0"),
+            (48 + 52, "<I", 9, "disposition 0"),
+            (48 + 56, "<I", 2, "transport_kind 0"),
+            (48 + 60, "<I", 1, "edge reserved 0"),
+            (48 + 40, "<Q", 0, "destination_role_type 0"),
+            (48 + 48, "<I", 0, "destination_method_id 0"),
+        ]
+        for offset, fmt, value, expected in corruptions:
+            mutated = bytearray(baseline)
+            struct.pack_into(fmt, mutated, offset, value)
+            self.assertEqual(KernelValidatorMirror.accepts(bytes(mutated)),
+                             expected, expected)
+        # An all-zero identity is refused for each identity field in turn.
+        for start, size, expected in ((8, 16, "source_component_id 0"),
+                                      (24, 16, "destination_component_id 0"),
+                                      (96, 32, "boundary_digest 0"),
+                                      (128, 32, "destination_content_digest 0"),
+                                      (160, 32, "destination_contract_digest 0")):
+            mutated = bytearray(baseline)
+            mutated[48 + start:48 + start + size] = bytes(size)
+            self.assertEqual(KernelValidatorMirror.accepts(bytes(mutated)),
+                             expected, expected)
+        # An all-zero session digest, and a nonzero trailing entry.
+        mutated = bytearray(baseline)
+        mutated[16:48] = bytes(32)
+        self.assertEqual(KernelValidatorMirror.accepts(bytes(mutated)),
+                         "session_digest")
+        mutated = bytearray(baseline)
+        mutated[48 + 192] = 1
+        self.assertEqual(KernelValidatorMirror.accepts(bytes(mutated)),
+                         "trailing entry 1")
+
+    def test_an_ordinal_regression_is_refused_by_the_kernel(self):
+        """Strictly increasing ordinals are the kernel's rule, not a style."""
+        edges = [edge(ordinal=1), edge(ordinal=2)]
+        encoded = bytearray(
+            request.continuation_manifest_bytes(edges, self.SESSION))
+        self.assertIsNone(KernelValidatorMirror.accepts(bytes(encoded)))
+        struct.pack_into("<Q", encoded, 48 + 192, 1)
+        self.assertEqual(KernelValidatorMirror.accepts(bytes(encoded)),
+                         "ordinal order 1")
+
+
 class RealContinuationRecordTest(unittest.TestCase):
     """The decision applied to the real P1 sidecar the pipeline produced.
 
@@ -449,6 +645,53 @@ class RealContinuationRecordTest(unittest.TestCase):
                 self.assertTrue(0 < bits <= 32)
                 self.assertEqual(limit, (1 << bits) - 1)
                 self.assertNotEqual(limit, (1 << 64) - 1)
+
+    def test_real_derived_limits_are_kernel_legal_and_nonzero(self):
+        """Every real limit is one the kernel accepts, and none is zero.
+
+        The encoder is stricter than the kernel on one point: the kernel treats
+        a zero limit as "this slot must be returned as zero", while the encoder
+        refuses zero outright. That is only safe because the derivation never
+        produces one -- a recurrence has a real width, so its limit is at least
+        1. This pins that, so the stricter rule can never silently refuse a real
+        edge.
+        """
+        limits = [limit for value in
+                  request.continuation_transport_candidates(self.records)
+                  for limit in value["scalar_limit"]]
+        self.assertTrue(limits)
+        for limit in limits:
+            self.assertGreater(limit, 0)
+            self.assertLess(limit, (1 << 64) - 1)
+            self.assertLessEqual(limit, (1 << 32) - 1)
+
+    def test_real_candidates_encode_into_a_kernel_accepted_manifest(self):
+        """A real derived chain encodes into bytes the kernel predicate accepts.
+
+        This closes the loop for this slice: real authenticated records become
+        edges, and those edges become a manifest that survives the kernel's own
+        decision rather than being refused at dispatch.
+        """
+        candidates = request.continuation_transport_candidates(self.records)[:3]
+        self.assertTrue(candidates)
+        edges = []
+        for ordinal, candidate in enumerate(candidates, start=1):
+            edges.append({
+                "ordinal": ordinal,
+                "source_component_id": bytes([ordinal & 0xff] * 16),
+                "destination_component_id": bytes([(ordinal + 1) & 0xff] * 16),
+                "destination_role_type": 0x43414c4c524f4c45 + ordinal,
+                "destination_method_id": 16 + ordinal,
+                "disposition": candidate["disposition"],
+                "transport_kind": candidate["transport_kind"],
+                "scalar_limit": list(candidate["scalar_limit"]),
+                "boundary_digest": bytes([0x22] * 32),
+                "destination_content_digest": bytes([0x33] * 32),
+                "destination_contract_digest": bytes([0x44] * 32),
+            })
+        encoded = request.continuation_manifest_bytes(
+            edges, bytes([0x55] * 32))
+        self.assertIsNone(KernelValidatorMirror.accepts(encoded))
 
     def test_real_records_are_all_accounted_for(self):
         """Every authenticated cut is either carried or explained, none dropped."""
