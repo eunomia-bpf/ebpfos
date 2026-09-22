@@ -3421,6 +3421,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "artifact_kind",
                     "bounded_byte_scan_loops",
                     "bounded_koperation_word_scan_loops",
+                    "continuation_boundaries",
                     "bounded_scalar_address_offsets",
                     "call_depth_reductions", "constant_countdown_loops",
                     "module",

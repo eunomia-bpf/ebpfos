@@ -7983,6 +7983,224 @@ def validate_bounded_byte_scan_loops(records: Any) -> list[dict[str, Any]]:
         fail("LLVM bounded byte scan sidecar identity is ambiguous")
     return records
 
+# A continuation boundary authenticates what a decomposition would have to
+# transport across a loop cut.  It is emphatically *not* a bounded-loop proof:
+# it appears in no projection key, discharges no back edge, and changing the
+# emitted program is forbidden.  Its contract is narrower -- every record must
+# be internally consistent and every claim it makes about a crossing value must
+# be one of the three transportable kinds.  A boundary that carries live page
+# or mapping state reports that as unresolved rather than asserting it moves.
+CONTINUATION_BOUNDARY_REQUIRED = {
+    "backedge_instruction_ordinal", "backedge_successor_index",
+    "decomposition_candidate", "early_exit_count",
+    "early_exit_destinations", "early_exit_terminators",
+    "enclosing_backedge_kind", "enclosing_cycle", "entry_edge_count",
+    "fail_closed_on_ambiguity", "function", "header_instruction_ordinal",
+    "identity", "latch_instruction_ordinal", "loop_block_count",
+    "loop_instruction_count", "loop_metadata", "ordered_effects",
+    "relation_kind", "resource_ownership", "transform", "transition_values",
+}
+
+CONTINUATION_CROSSING_VALUE_REQUIRED = {
+    "arena_relative", "definition_instruction_ordinal", "incoming_index",
+    "pointer_typed", "provenance", "relations", "role", "scalar_bits",
+    "scalar_recurrence", "sealed_linear_token", "unresolved", "value_kind",
+}
+
+CONTINUATION_ORDERED_EFFECT_REQUIRED = {
+    "callee", "effect_kind", "first_instruction_ordinal",
+    "mapping_ownership", "resource_release", "site_count", "unresolved",
+}
+
+
+def continuation_boundary_candidates(records: Any) -> list[dict[str, Any]]:
+    """Return the decomposition candidates an authenticated cut admits.
+
+    A candidate exists only when every crossing value is a scalar, an
+    arena-relative offset, or a sealed linear token, and no ordered effect is
+    unresolved.  The live page and local mapping of the current source loop fail
+    that test, so they yield no candidate and stay named obligations.
+    """
+    candidates = []
+    for record in validate_continuation_boundaries(records):
+        if not record["decomposition_candidate"]:
+            continue
+        candidates.append({
+            "identity": record["identity"],
+            "function": record["function"],
+            "header_instruction_ordinal": record["header_instruction_ordinal"],
+            "backedge_instruction_ordinal":
+                record["backedge_instruction_ordinal"],
+            "loop_block_count": record["loop_block_count"],
+            "loop_instruction_count": record["loop_instruction_count"],
+            "early_exit_count": record["early_exit_count"],
+            "early_exit_destinations": list(record["early_exit_destinations"]),
+            "crossing_value_count": len(record["transition_values"]),
+            "ordered_effect_count": len(record["ordered_effects"]),
+            "resource_ownership": record["resource_ownership"],
+            "relation_kind": "continuation-boundary-decomposition-candidate",
+            "discharges_bounded_loop": False,
+            "native_fallback": 0,
+        })
+    return candidates
+
+
+def validate_continuation_boundaries(records: Any) -> list[dict[str, Any]]:
+    if not isinstance(records, list) or len(records) > 8192:
+        fail("LLVM continuation boundary sidecar is incomplete")
+    keys = []
+    for record in records:
+        if (not isinstance(record, dict) or
+                set(record) != CONTINUATION_BOUNDARY_REQUIRED):
+            fail("LLVM continuation boundary sidecar is incomplete")
+        ordinals = (record["header_instruction_ordinal"],
+                    record["latch_instruction_ordinal"],
+                    record["backedge_instruction_ordinal"])
+        expected = (
+            "llvm-continuation-boundary:" + record["function"] + ":" +
+            f"{record['header_instruction_ordinal']}:" +
+            f"{record['backedge_instruction_ordinal']}")
+        values = record["transition_values"]
+        effects = record["ordered_effects"]
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                any(type(value) is not int or value <= 0 for value in ordinals) or
+                # A single-instruction latch block makes its first instruction
+                # and its terminator the same ordinal, so only the header must
+                # differ from the back edge: that pair is what identifies the
+                # cut, and it must stay unique within the function.
+                record["header_instruction_ordinal"] ==
+                record["backedge_instruction_ordinal"] or
+                type(record["loop_block_count"]) is not int or
+                record["loop_block_count"] <= 0 or
+                type(record["loop_instruction_count"]) is not int or
+                record["loop_instruction_count"] <= 0 or
+                type(record["entry_edge_count"]) is not int or
+                record["entry_edge_count"] <= 0 or
+                type(record["early_exit_count"]) is not int or
+                record["early_exit_count"] < 0 or
+                record["backedge_successor_index"] not in {0, 1} or
+                record["loop_metadata"] != "llvm.loop.mustprogress" or
+                record["enclosing_cycle"] not in {True, False} or
+                record["enclosing_backedge_kind"] not in
+                {"none", "conditional", "unconditional"} or
+                record["relation_kind"] != "continuation-boundary" or
+                record["transform"] != "authentication-only-no-ir-rewrite" or
+                record["fail_closed_on_ambiguity"] is not True or
+                record["decomposition_candidate"] not in {True, False} or
+                record["resource_ownership"] not in
+                {"sealed-linear-token", "unresolved-live-resource"} or
+                record["identity"] != expected or
+                not isinstance(values, list) or
+                not isinstance(effects, list)):
+            fail("LLVM continuation boundary sidecar is not admissible")
+        destinations = record["early_exit_destinations"]
+        terminators = record["early_exit_terminators"]
+        if (not isinstance(destinations, list) or
+                not isinstance(terminators, list) or
+                len(destinations) != record["early_exit_count"] or
+                len(terminators) != record["early_exit_count"] or
+                any(type(value) is not int or value <= 0
+                    for value in destinations + terminators)):
+            # One terminator may own several leaving edges, so terminators
+            # repeat; each edge is still counted exactly once.
+            fail("LLVM continuation boundary early exits are inconsistent")
+        for value in values:
+            if (not isinstance(value, dict) or
+                    set(value) != CONTINUATION_CROSSING_VALUE_REQUIRED or
+                    type(value["definition_instruction_ordinal"]) is not int or
+                    value["definition_instruction_ordinal"] < 0 or
+                    value["incoming_index"] not in {0, 1} or
+                    any(value[field] not in {True, False} for field in (
+                        "arena_relative", "pointer_typed",
+                        "scalar_recurrence", "sealed_linear_token",
+                        "unresolved")) or
+                    # Any integer width is a legitimate scalar recurrence,
+                    # including i1 flags; the field is evidence of width, not a
+                    # whitelist of sizes.
+                    type(value["scalar_bits"]) is not int or
+                    not 0 <= value["scalar_bits"] <= 64 or
+                    value["role"] not in
+                    {"cursor", "resource-or-mapping-ownership"} or
+                    value["value_kind"] not in
+                    {"scalar", "arena-relative", "sealed-linear-token",
+                     "live-pointer", "aggregate"} or
+                    not isinstance(value["provenance"], str) or
+                    not value["provenance"] or
+                    not isinstance(value["relations"], list) or
+                    any(not isinstance(item, str) or not item
+                        for item in value["relations"])):
+                fail("LLVM continuation crossing value is malformed")
+            # Exactly one transportable classification, or explicitly
+            # unresolved. A record may never claim both.
+            transportable = [
+                value["scalar_recurrence"], value["arena_relative"],
+                value["sealed_linear_token"]]
+            if value["unresolved"]:
+                if any(transportable) or value["value_kind"] not in {
+                        "live-pointer", "aggregate"}:
+                    fail("LLVM continuation crossing value is inconsistent")
+            elif sum(1 for flag in transportable if flag) != 1:
+                fail("LLVM continuation crossing value is ambiguous")
+            # A pointer-typed recurrence is never a scalar: a scalar
+            # classification is the claim that the value can cross a boundary
+            # as plain data, which is exactly what a pointer may not do.
+            if (value["value_kind"] == "scalar" and
+                    (not value["scalar_recurrence"] or value["scalar_bits"] <= 0
+                     or value["pointer_typed"])):
+                fail("LLVM continuation crossing scalar is inconsistent")
+            if (value["value_kind"] == "arena-relative" and (
+                    not value["arena_relative"] or not value["pointer_typed"])):
+                fail("LLVM continuation crossing arena value is inconsistent")
+        for effect in effects:
+            if (not isinstance(effect, dict) or
+                    set(effect) != CONTINUATION_ORDERED_EFFECT_REQUIRED or
+                    not isinstance(effect["callee"], str) or
+                    effect["effect_kind"] not in
+                    {"direct-call", "indirect-call", "memory-store"} or
+                    # A memory access has no callee and an indirect call has no
+                    # static name, so only a direct call must name one; the
+                    # kind carries the distinction.
+                    (effect["effect_kind"] == "direct-call" and
+                     not effect["callee"]) or
+                    type(effect["first_instruction_ordinal"]) is not int or
+                    effect["first_instruction_ordinal"] <= 0 or
+                    type(effect["site_count"]) is not int or
+                    effect["site_count"] <= 0 or
+                    any(effect[field] not in {True, False} for field in (
+                        "mapping_ownership", "resource_release",
+                        "unresolved"))):
+                fail("LLVM continuation ordered effect is malformed")
+        effect_ordinals = [effect["first_instruction_ordinal"]
+                           for effect in effects]
+        if effect_ordinals != sorted(effect_ordinals) or len(
+                set(effect_ordinals)) != len(effect_ordinals):
+            fail("LLVM continuation ordered effect order is ambiguous")
+        # The candidate flag is derived, never asserted: it must agree with the
+        # values and effects the same record carries.
+        derived = bool(values) and not any(
+            value["unresolved"] for value in values) and not any(
+            effect["unresolved"] for effect in effects)
+        if record["decomposition_candidate"] is not derived:
+            fail("LLVM continuation decomposition claim is unproven")
+        expected_ownership = ("sealed-linear-token" if derived
+                              else "unresolved-live-resource")
+        if record["resource_ownership"] != expected_ownership:
+            fail("LLVM continuation resource ownership claim is unproven")
+        keys.append((record["function"],
+                     record["header_instruction_ordinal"],
+                     record["backedge_instruction_ordinal"]))
+    # Two loops in one function may share a back edge block while differing in
+    # header, so the cut is identified by the whole (function, header, back
+    # edge) triple -- the same triple the record's identity string encodes.
+    if (keys != sorted(keys) or
+            len({(record["function"],
+                  record["header_instruction_ordinal"],
+                  record["backedge_instruction_ordinal"])
+                 for record in records}) != len(records)):
+        fail("LLVM continuation boundary identity is ambiguous")
+    return records
+
 
 BOUNDED_KOPERATION_WORD_SCAN_REQUIRED = {
     "access_bytes", "backedge_instruction_ordinal",
@@ -8882,6 +9100,7 @@ def load_pointer_provenance(
     payload.setdefault("bounded_byte_scan_loops", [])
     payload.setdefault("bounded_koperation_word_scan_loops", [])
     payload.setdefault("koperation_pointer_arguments", [])
+    payload.setdefault("continuation_boundaries", [])
     payload.setdefault("arena_pointer_arguments", [])
     if (set(payload) - {
             "runtime_object_roots", "percpu_pointer_roots",
@@ -8896,6 +9115,7 @@ def load_pointer_provenance(
             "arena_member_pointers", "arena_pointer_identities", "artifact_kind",
             "arena_pointer_arguments",
             "bounded_byte_scan_loops", "bounded_koperation_word_scan_loops",
+            "continuation_boundaries",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
             "exact_aligned_copies", "typed_aggregate_copies",
@@ -8947,6 +9167,7 @@ def load_pointer_provenance(
     validate_bounded_byte_scan_loops(payload["bounded_byte_scan_loops"])
     validate_bounded_koperation_word_scan_loops(
         payload["bounded_koperation_word_scan_loops"])
+    validate_continuation_boundaries(payload["continuation_boundaries"])
     validate_constant_countdown_loops(payload["constant_countdown_loops"])
     validate_koperation_induction_loops(
         payload["koperation_induction_loops"])
@@ -14457,6 +14678,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             pointer_provenance["llvm_sha256"])
     metadata["verifier_bounded_koperation_word_scan_projections"] = \
         bounded_koperation_word_scan_projections
+    # Continuation-boundary authentication is carried into the metadata as
+    # evidence, and only its proven subset becomes a decomposition candidate.
+    # It is deliberately absent from BOUNDED_LOOP_PROJECTION_KEYS: a cut
+    # authenticates what a decomposition would transport, it never discharges
+    # a back edge, so it must not silence a real proof obligation.
+    metadata["continuation_boundaries"] = validate_continuation_boundaries(
+        pointer_provenance.get("continuation_boundaries", []))
+    metadata["continuation_boundary_candidates"] = \
+        continuation_boundary_candidates(metadata["continuation_boundaries"])
     return bytes(program), metadata
 
 
@@ -15482,6 +15712,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             # instead of only in a load-time jump-complexity failure.
             "unproven_bounded_loops":
                 unsatisfied_loops if entrypoint_unit is not None else [],
+            # Authenticated continuation cuts, and the subset whose every
+            # crossing value is transportable.  Recording both keeps the
+            # unresolved live page/mapping obligation visible in the artifact
+            # rather than implied by an absent candidate.  These are evidence
+            # for a later decomposition; they discharge no back edge, which is
+            # why both entries above survive alongside them.
+            "continuation_boundaries":
+                metadata["continuation_boundaries"],
+            "continuation_boundary_candidates":
+                metadata["continuation_boundary_candidates"],
             "runtime_state_migration": {
                 "generated_scheduler_relocations": generated_scheduler_relocations,
                 "generated_function_relocations": generated_function_relocations,

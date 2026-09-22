@@ -466,6 +466,226 @@ class ComponentVerifierUnitTest(unittest.TestCase):
             program, layout, {0: 0, 1: 1, 2: 2},
             {"component_layout": layout}), [])
 
+    def test_both_real_copy_loop_backedges_survive_a_continuation_cut(self):
+        """The unit's two real obligations both survive the new relation.
+
+        The measured unit has one component carrying two backward edges, to
+        unit pc 81 and pc 65. An authenticated continuation cut describes what a
+        decomposition would transport across such a cut; it proves no iteration
+        shape, so both edges must still be reported. A cut whose crossing values
+        are unresolved -- the live page and local mapping of the chunked copy --
+        is exactly that case, and it must not change the obligation count.
+        """
+        program = instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(request.BPF_JA, 0, -2, 0) + \
+            instruction(request.BPF_EXIT, 0, 0, 0) + \
+            instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(request.BPF_JA, 0, -2, 0) + \
+            instruction(request.BPF_EXIT, 0, 0, 0)
+        # Source ordinals in the same shape the unit reports: the first edge
+        # at unit 2 -> 1 and the second at unit 5 -> 4.
+        source_to_unit = {111889: 2, 111843: 1, 111924: 5, 111827: 4}
+        layout = [{"component_identity": "sha256:copy",
+                   "unit_entry_instruction": 0, "packed_instructions": 7}]
+        cut = self.boundary(
+            function="copy_source_loop",
+            identity="llvm-continuation-boundary:copy_source_loop:30:60")
+        metadata = {
+            "component_layout": [{"component_identity": "sha256:copy"}],
+            "continuation_boundaries": [cut],
+            "continuation_boundary_candidates": [],
+        }
+        found = request.component_unit_unproven_loops(
+            program, layout, source_to_unit, metadata)
+        self.assertEqual([value["unit_instruction"] for value in found],
+                         [2, 5])
+        self.assertEqual([value["unit_target_instruction"]
+                          for value in found], [1, 4])
+        self.assertEqual({value["component_identity"] for value in found},
+                         {"sha256:copy"})
+        self.assertEqual([value["source_instruction"] for value in found],
+                         [111889, 111924])
+        self.assertEqual({value["missing_proof"] for value in found},
+                         {"authenticated-bounded-loop-iteration-shape"})
+        # A candidate, even a fully transportable one, is equally not a proof.
+        scalar = self.crossing(
+            pointer_typed=False, provenance="loop-carried-scalar-recurrence",
+            role="cursor", scalar_bits=64, scalar_recurrence=True,
+            unresolved=False, value_kind="scalar")
+        candidate_metadata = {
+            "component_layout": [{"component_identity": "sha256:copy"}],
+            "continuation_boundaries": [self.boundary(
+                decomposition_candidate=True,
+                resource_ownership="sealed-linear-token",
+                ordered_effects=[self.effect(
+                    mapping_ownership=False, resource_release=False,
+                    unresolved=False)],
+                transition_values=[scalar])],
+        }
+        self.assertEqual(
+            [value["unit_instruction"] for value in
+             request.component_unit_unproven_loops(
+                 program, layout, source_to_unit, candidate_metadata)],
+            [2, 5])
+
+    def crossing(self, **overrides):
+        value = {
+            "arena_relative": False, "definition_instruction_ordinal": 3,
+            "incoming_index": 1, "pointer_typed": True,
+            "provenance": "loop-carried-pointer-state", "relations": [],
+            "role": "resource-or-mapping-ownership", "scalar_bits": 0,
+            "scalar_recurrence": False, "sealed_linear_token": False,
+            "unresolved": True, "value_kind": "live-pointer",
+        }
+        value.update(overrides)
+        return value
+
+    def effect(self, **overrides):
+        value = {
+            "callee": "get_arg_page", "effect_kind": "direct-call",
+            "first_instruction_ordinal": 40, "mapping_ownership": True,
+            "resource_release": True, "site_count": 1, "unresolved": True,
+        }
+        value.update(overrides)
+        return value
+
+    def boundary(self, **overrides):
+        value = {
+            "backedge_instruction_ordinal": 60, "backedge_successor_index": 1,
+            "decomposition_candidate": False, "early_exit_count": 1,
+            "early_exit_destinations": [90], "early_exit_terminators": [80],
+            "enclosing_backedge_kind": "none", "enclosing_cycle": False,
+            "entry_edge_count": 1, "fail_closed_on_ambiguity": True,
+            "function": "copy_source_loop", "header_instruction_ordinal": 30,
+            "identity": "llvm-continuation-boundary:copy_source_loop:30:60",
+            "latch_instruction_ordinal": 50, "loop_block_count": 4,
+            "loop_instruction_count": 41,
+            "loop_metadata": "llvm.loop.mustprogress",
+            "ordered_effects": [self.effect()],
+            "relation_kind": "continuation-boundary",
+            "resource_ownership": "unresolved-live-resource",
+            "transform": "authentication-only-no-ir-rewrite",
+            "transition_values": [self.crossing()],
+        }
+        value.update(overrides)
+        return value
+
+    def test_a_continuation_boundary_cannot_discharge_a_bounded_loop(self):
+        """The cut is evidence for decomposition, never a bounded-loop proof.
+
+        `BOUNDED_LOOP_PROJECTION_KEYS` discharges an obligation by component
+        identity alone, so admitting a continuation cut there would silence
+        both of the unit's real backedges while proving no iteration shape.
+        The key must therefore be absent from that tuple, and a component whose
+        only relation is an authenticated cut must still be reported unproven.
+        """
+        self.assertNotIn("continuation_boundaries",
+                         request.BOUNDED_LOOP_PROJECTION_KEYS)
+        self.assertNotIn("continuation_boundary_candidates",
+                         request.BOUNDED_LOOP_PROJECTION_KEYS)
+        # The real unit shape: a backward edge to the header, plus the cut.
+        program = instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(request.BPF_JA, 0, -3, 0) + \
+            instruction(request.BPF_EXIT, 0, 0, 0)
+        layout = [{"component_identity": "sha256:cut",
+                   "unit_entry_instruction": 0, "packed_instructions": 5}]
+        metadata = {
+            "component_layout": [{"component_identity": "sha256:cut"}],
+            "continuation_boundaries": [self.boundary()],
+            "continuation_boundary_candidates": [],
+        }
+        found = request.component_unit_unproven_loops(
+            program, layout, {100 + index: index for index in range(5)},
+            metadata)
+        self.assertEqual([value["unit_instruction"] for value in found], [3])
+        self.assertEqual(found[0]["component_identity"], "sha256:cut")
+        self.assertEqual(found[0]["missing_proof"],
+                         "authenticated-bounded-loop-iteration-shape")
+
+    def test_a_live_mapping_boundary_yields_no_decomposition_candidate(self):
+        """Live page state is reported unresolved, not claimed transportable."""
+        record = self.boundary()
+        records = request.validate_continuation_boundaries([record])
+        self.assertEqual(records, [record])
+        self.assertEqual(
+            request.continuation_boundary_candidates(records), [])
+        self.assertEqual(record["resource_ownership"],
+                         "unresolved-live-resource")
+        self.assertFalse(record["decomposition_candidate"])
+
+    def test_a_fully_transportable_boundary_yields_a_candidate(self):
+        scalar = self.crossing(
+            pointer_typed=False, provenance="loop-carried-scalar-recurrence",
+            role="cursor", scalar_bits=64, scalar_recurrence=True,
+            unresolved=False, value_kind="scalar")
+        record = self.boundary(
+            decomposition_candidate=True,
+            ordered_effects=[self.effect(
+                mapping_ownership=False, resource_release=False,
+                unresolved=False)],
+            resource_ownership="sealed-linear-token",
+            transition_values=[scalar])
+        candidates = request.continuation_boundary_candidates([record])
+        self.assertEqual(len(candidates), 1)
+        self.assertEqual(candidates[0]["crossing_value_count"], 1)
+        self.assertFalse(candidates[0]["discharges_bounded_loop"])
+        self.assertEqual(candidates[0]["native_fallback"], 0)
+        self.assertTrue(candidates[0]["identity"].startswith(
+            "llvm-continuation-boundary:"))
+
+    def test_an_unproven_decomposition_claim_is_refused(self):
+        """The candidate flag is derived; asserting it must fail closed."""
+        with self.assertRaisesRegex(request.RequestError,
+                                    "decomposition claim is unproven"):
+            request.validate_continuation_boundaries(
+                [self.boundary(decomposition_candidate=True)])
+
+    def test_an_unresolved_effect_still_blocks_a_candidate(self):
+        """A call touching live pointer state keeps the cut unresolved."""
+        record = self.boundary(
+            decomposition_candidate=False,
+            ordered_effects=[self.effect()],
+            transition_values=[self.crossing(
+                pointer_typed=False, provenance="loop-carried-scalar",
+                role="cursor", scalar_bits=64, scalar_recurrence=True,
+                unresolved=False, value_kind="scalar")])
+        request.validate_continuation_boundaries([record])
+        self.assertEqual(
+            request.continuation_boundary_candidates([record]), [])
+
+    def test_a_malformed_cut_is_refused(self):
+        base = self.boundary()
+        for broken in (
+                {**base, "loop_block_count": 0},
+                {**base, "entry_edge_count": 0},
+                {**base, "identity": "llvm-continuation-boundary:other:30:60"},
+                {**base, "early_exit_count": 2},
+                {**base, "transform": "ir-rewrite"},
+                {**base, "loop_metadata": "llvm.loop"},
+                {k: v for k, v in base.items() if k != "transition_values"}):
+            with self.assertRaisesRegex(
+                    request.RequestError,
+                    "continuation boundary sidecar is (incomplete|not admissible)"
+                    "|early exits are inconsistent"):
+                request.validate_continuation_boundaries([broken])
+
+    def test_a_crossing_value_may_not_claim_two_kinds(self):
+        record = self.boundary(transition_values=[self.crossing(
+            scalar_recurrence=True, unresolved=False, value_kind="scalar")])
+        with self.assertRaisesRegex(request.RequestError,
+                                    "crossing value is (inconsistent|ambiguous)"
+                                    "|scalar is inconsistent"):
+            request.validate_continuation_boundaries([record])
+
+    def test_cut_identities_must_be_unambiguous(self):
+        record = self.boundary()
+        with self.assertRaisesRegex(request.RequestError,
+                                    "identity is ambiguous"):
+            request.validate_continuation_boundaries([record, dict(record)])
+
 
 if __name__ == "__main__":
     unittest.main()

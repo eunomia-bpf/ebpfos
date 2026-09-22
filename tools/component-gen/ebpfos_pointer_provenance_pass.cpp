@@ -311,6 +311,18 @@ std::string json_string_array(const std::vector<std::string> &values) {
     return out.str();
 }
 
+std::string json_uint_array(const std::vector<unsigned> &values) {
+    std::ostringstream out;
+    out << "[";
+    for (size_t index = 0; index < values.size(); ++index) {
+        if (index)
+            out << ",";
+        out << values[index];
+    }
+    out << "]";
+    return out.str();
+}
+
 unsigned instruction_ordinal(LLVMValueRef function, LLVMValueRef selected) {
   unsigned ordinal = 0;
   for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
@@ -323,6 +335,16 @@ unsigned instruction_ordinal(LLVMValueRef function, LLVMValueRef selected) {
     }
   }
   fail("LLVM provenance instruction is outside its function");
+}
+
+// A loop-carried value is not always an instruction: a header phi may take a
+// constant (a null pointer, a constant expression) on its back edge. Such a
+// value has no defining instruction, and 0 says exactly that rather than
+// pretending to an ordinal it does not have.
+unsigned value_instruction_ordinal(LLVMValueRef function, LLVMValueRef value) {
+  if (!value || !LLVMIsAInstruction(value))
+    return 0;
+  return instruction_ordinal(function, value);
 }
 
 bool reaches_block(LLVMValueRef terminator, LLVMBasicBlockRef target) {
@@ -480,6 +502,68 @@ struct BoundedKOperationWordScanLoop {
   unsigned bound_parameter_index = 0;
   unsigned backedge_successor_index = 0;
 };
+
+// One value a source loop iteration carries across its back edge.  A
+// continuation boundary is admitted only when every crossing value is a
+// scalar, an arena-relative offset, or a sealed linear token; anything else --
+// a live page reference, a local mapping address -- is recorded as an
+// unresolved obligation rather than assumed transportable.
+struct ContinuationCrossingValue {
+  std::string role;
+  std::string value_kind;
+  std::string provenance;
+  unsigned definition_ordinal = 0;
+  unsigned incoming_index = 0;
+  uint64_t scalar_bits = 0;
+  bool pointer_typed = false;
+  bool scalar_recurrence = false;
+  bool arena_relative = false;
+  bool sealed_linear_token = false;
+  bool unresolved = false;
+  std::vector<std::string> relations;
+};
+
+// An ordered effect the loop body performs, with its source multiplicity.  The
+// multiplicity is the number of distinct call sites in the loop body, never a
+// count invented from a bound.
+struct ContinuationOrderedEffect {
+  std::string effect_kind;
+  std::string callee;
+  unsigned first_instruction_ordinal = 0;
+  unsigned site_count = 0;
+  bool mapping_ownership = false;
+  bool resource_release = false;
+  bool unresolved = false;
+};
+
+struct ContinuationBoundary {
+  LLVMValueRef function = nullptr;
+  LLVMBasicBlockRef header = nullptr;
+  LLVMValueRef induction = nullptr;
+  LLVMBasicBlockRef latch = nullptr;
+  LLVMValueRef backedge = nullptr;
+  unsigned header_ordinal = 0;
+  unsigned latch_ordinal = 0;
+  unsigned backedge_ordinal = 0;
+  unsigned backedge_successor_index = 0;
+  unsigned loop_block_count = 0;
+  unsigned loop_instruction_count = 0;
+  unsigned entry_edge_count = 0;
+  unsigned early_exit_count = 0;
+  bool enclosing_cycle = false;
+  std::string enclosing_backedge_kind = "none";
+  std::vector<unsigned> early_exit_ordinals;
+  // "sealed-linear-token" only when every crossing value is transportable and
+  // no effect is unresolved; otherwise the live mapping or resource this loop
+  // holds is named as unresolved rather than assumed movable.
+  std::string resource_ownership = "unresolved-live-resource";
+  bool verified_transportable = false;
+  std::vector<unsigned> exiting_terminator_ordinals;
+  std::vector<unsigned> exit_target_ordinals;
+  std::vector<ContinuationCrossingValue> transition_values;
+  std::vector<ContinuationOrderedEffect> ordered_effects;
+};
+
 
 struct TerminalSinkLoop {
   LLVMValueRef function = nullptr;
@@ -8459,6 +8543,491 @@ std::vector<ArenaPointerArgument> discover_arena_pointer_arguments(
     return relations;
 }
 
+// ---------------------------------------------------------------------------
+// Continuation-boundary authentication.
+//
+// A loop body that the verifier cannot unroll (its trip count is bounded, but
+// the bound exceeds BPF_COMPLEXITY_LIMIT_JMP_SEQ) is not lowered here. What is
+// authenticated instead is what a decomposition would have to transport across
+// a cut: the live recurrences, the pointer provenance, the resource and mapping
+// ownership, the ordered effect set, and every early-exit destination.
+//
+// The record is deliberately allowed to be incomplete. A live page reference
+// or a task-local mapping address has no representation in a caller frame, so
+// it is reported unresolved and the boundary is marked not transportable; that
+// obligation is the input to the later sealed session/token substrate, not
+// something this pass may invent. Nothing here removes a back edge, discharges
+// a bounded-loop obligation, or claims an iteration shape.
+// ---------------------------------------------------------------------------
+
+// Whether a value's own provenance is pure address computation from a given
+// parameter. Only operations that cannot introduce a foreign pointer are
+// followed: a getelementptr, a cast, an integer arithmetic combination, a
+// select, or a header phi. A load or a call is a provenance *break* -- the
+// bytes it returns may hold any pointer at all -- so a value produced by one is
+// never reported as arena-relative. That is what keeps a fresh page reference
+// from being mistaken for the loop's own arena offset.
+bool value_is_address_computation_of(LLVMValueRef value, LLVMValueRef parameter,
+                                     std::vector<LLVMValueRef> &seen,
+                                     unsigned depth = 0) {
+    static constexpr unsigned maximum_provenance_depth = 24;
+    if (!value || depth >= maximum_provenance_depth)
+        return false;
+    if (value == parameter)
+        return true;
+    if (std::find(seen.begin(), seen.end(), value) != seen.end())
+        return false;
+    seen.push_back(value);
+    if (!LLVMIsABinaryOperator(value) && !LLVMIsAPHINode(value) &&
+        !LLVMIsASelectInst(value) && !LLVMIsAGetElementPtrInst(value) &&
+        !LLVMIsAZExtInst(value) && !LLVMIsAPtrToIntInst(value) &&
+        !LLVMIsAIntToPtrInst(value))
+        return false;
+    const unsigned operands = LLVMGetNumOperands(value);
+    for (unsigned index = 0; index < operands; ++index)
+        if (value_is_address_computation_of(LLVMGetOperand(value, index),
+                                            parameter, seen, depth + 1))
+            return true;
+    return false;
+}
+
+// Whether an instruction receives a value computed from a recurrence. This is
+// the question an ordered effect asks, so it traverses the call's own argument
+// list rather than the provenance of its result.
+bool call_consumes_value(LLVMValueRef call, LLVMValueRef recurrence) {
+    if (!call || !recurrence)
+        return false;
+    for (unsigned argument = 0; argument < LLVMGetNumArgOperands(call);
+         ++argument) {
+        std::vector<LLVMValueRef> seen;
+        if (value_is_address_computation_of(
+                LLVMGetArgOperand(call, argument), recurrence, seen))
+            return true;
+    }
+    return false;
+}
+
+// The analysis for one boundary: loop membership, entry and exit edges,
+// enclosing cycle, live recurrences, ordered effects, and the derived
+// transportability verdict. It lives here rather than in the emitter so the
+// discovery result is complete before anything is serialized.
+void analyze_continuation_boundary(ContinuationBoundary &boundary) {
+    static constexpr unsigned llvm_integer_type_kind = 8;
+    static constexpr unsigned llvm_pointer_type_kind = 12;
+    LLVMBasicBlockRef header = boundary.header;
+    LLVMBasicBlockRef latch = boundary.latch;
+        // Loop membership: the atoms that both reach the header and are reached
+        // from it. Fixpoint over successors, no depth limit assumed.
+        std::vector<LLVMBasicBlockRef> members;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(boundary.function);
+             block; block = LLVMGetNextBasicBlock(block))
+            if (block_reaches(block, header) && block_reaches(header, block))
+                members.push_back(block);
+        boundary.loop_block_count =
+            static_cast<unsigned>(members.size());
+        auto is_member = [&](LLVMBasicBlockRef block) {
+            return std::find(members.begin(), members.end(), block) !=
+                   members.end();
+        };
+        unsigned instruction_count = 0;
+        for (LLVMBasicBlockRef block : members)
+            instruction_count += block_instruction_count(block);
+        boundary.loop_instruction_count = instruction_count;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(boundary.function);
+             block; block = LLVMGetNextBasicBlock(block)) {
+            LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+            if (!terminator)
+                continue;
+            for (unsigned successor = 0;
+                 successor < LLVMGetNumSuccessors(terminator); ++successor) {
+                LLVMBasicBlockRef target = LLVMGetSuccessor(terminator, successor);
+                if (!is_member(block) && is_member(target))
+                    ++boundary.entry_edge_count;
+                if (is_member(block) && !is_member(target)) {
+                    ++boundary.early_exit_count;
+                    boundary.exiting_terminator_ordinals.push_back(
+                        instruction_ordinal(boundary.function, terminator));
+                    boundary.exit_target_ordinals.push_back(
+                        instruction_ordinal(
+                            boundary.function,
+                            LLVMGetFirstInstruction(target)));
+                }
+            }
+        }
+        // An enclosing cycle exists when the loop can reach a block outside it
+        // that branches back into it. A plain entry edge (the loop's own
+        // predecessor) is not one: nothing in the loop reaches it. This is the
+        // conservative direction -- nesting is reported, never assumed absent.
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(boundary.function);
+             block; block = LLVMGetNextBasicBlock(block)) {
+            if (is_member(block) || !block_reaches(header, block))
+                continue;
+            LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+            if (!terminator || !LLVMIsABranchInst(terminator))
+                continue;
+            for (unsigned successor = 0;
+                 successor < LLVMGetNumSuccessors(terminator); ++successor) {
+                if (!is_member(LLVMGetSuccessor(terminator, successor)))
+                    continue;
+                boundary.enclosing_cycle = true;
+                boundary.enclosing_backedge_kind =
+                    LLVMGetNumSuccessors(terminator) == 1 ? "unconditional"
+                                                          : "conditional";
+                break;
+            }
+        }
+        // The header incoming that the back edge carries. The induction phi
+        // names it; a header whose induction carries no latch edge is not this
+        // loop's boundary, so the record is refused rather than guessed.
+        unsigned incoming_index = 0;
+        bool latch_incoming_found = false;
+        for (unsigned incoming = 0; incoming < 2; ++incoming)
+            if (LLVMGetIncomingBlock(boundary.induction, incoming) == latch) {
+                incoming_index = incoming;
+                latch_incoming_found = true;
+            }
+        if (!latch_incoming_found)
+            fail("LLVM continuation boundary lacks its latch incoming edge");
+        // Every pointer-typed recurrence this boundary carries, so an ordered
+        // effect can be attributed to the state it actually touches rather
+        // than to the spelling of its callee.
+        std::vector<LLVMValueRef> pointer_recurrences;
+        for (LLVMValueRef phi = LLVMGetFirstInstruction(header);
+             phi && LLVMIsAPHINode(phi); phi = LLVMGetNextInstruction(phi)) {
+            if (LLVMCountIncoming(phi) != 2 ||
+                LLVMGetIncomingBlock(phi, incoming_index) != latch)
+                continue;
+            LLVMValueRef progress = LLVMGetIncomingValue(phi, incoming_index);
+            ContinuationCrossingValue value;
+            value.incoming_index = incoming_index;
+            value.definition_ordinal = value_instruction_ordinal(
+                boundary.function, progress);
+            const unsigned kind = LLVMGetTypeKind(LLVMTypeOf(phi));
+            value.pointer_typed = kind == llvm_pointer_type_kind;
+            if (value.pointer_typed)
+                pointer_recurrences.push_back(progress);
+            if (kind == llvm_integer_type_kind) {
+                value.scalar_bits = LLVMGetIntTypeWidth(LLVMTypeOf(phi));
+                value.scalar_recurrence = true;
+            }
+            // A recurrence is scalar only when the carried value is not a
+            // pointer, and a pointer recurrence is arena-relative only when it
+            // is derived from an authenticated arena-offset parameter. Every
+            // other recurrence of pointer type carries live resource state.
+            bool parameter_derived = false;
+            for (unsigned parameter = 0;
+                 parameter < LLVMCountParams(boundary.function); ++parameter) {
+                std::vector<LLVMValueRef> seen;
+                if (value_is_address_computation_of(
+                        progress, LLVMGetParam(boundary.function, parameter),
+                        seen))
+                    parameter_derived = true;
+            }
+            value.arena_relative = value.pointer_typed && parameter_derived;
+            if (value.pointer_typed && !value.arena_relative) {
+                value.unresolved = true;
+                value.value_kind = "live-pointer";
+                value.provenance = "loop-carried-pointer-state";
+                value.role = "resource-or-mapping-ownership";
+            } else if (value.arena_relative) {
+                value.value_kind = "arena-relative";
+                value.provenance = "authenticated-arena-offset-parameter";
+                value.role = "cursor";
+            } else if (value.scalar_recurrence) {
+                value.value_kind = "scalar";
+                value.provenance = "loop-carried-scalar-recurrence";
+                value.role = "cursor";
+            } else {
+                value.unresolved = true;
+                value.value_kind = "aggregate";
+                value.provenance = "loop-carried-aggregate-state";
+                value.role = "resource-or-mapping-ownership";
+            }
+            if (!value.scalar_recurrence && !value.arena_relative)
+                boundary.verified_transportable = false;
+            boundary.transition_values.push_back(std::move(value));
+        }
+        // Ordered effects: non-debug calls in the loop body in instruction
+        // order, with their distinct source site count. The order and the count
+        // are taken from the body, never from a loop bound.
+        for (LLVMBasicBlockRef block : members) {
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+                 instruction; instruction = LLVMGetNextInstruction(instruction)) {
+                // A memory access onto live pointer state is a state transition
+                // exactly as a call is: the original loop writes user bytes
+                // through its mapped page, and a cut has to preserve that
+                // ordered effect and its ownership. Both are recorded from the
+                // state the instruction actually touches, never from a name.
+                const bool is_call = LLVMIsACallInst(instruction) &&
+                                     !debug_intrinsic_call(instruction);
+                const bool is_store = LLVMIsAStoreInst(instruction);
+                if (!is_call && !is_store)
+                    continue;
+                LLVMValueRef callee = is_call
+                    ? LLVMGetCalledValue(instruction) : nullptr;
+                // A direct call's callee is a function value; anything else is
+                // an indirect call whose target is only known at run time. The
+                // distinction is structural, never a name test, so an unnamed
+                // function pointer is still correctly indirect.
+                const bool direct_call = callee && LLVMIsAFunction(callee);
+                ContinuationOrderedEffect effect;
+                effect.callee = direct_call ? name(callee) : "";
+                effect.first_instruction_ordinal = instruction_ordinal(
+                    boundary.function, instruction);
+                effect.site_count = 1;
+                effect.effect_kind = is_store
+                    ? "memory-store"
+                    : (direct_call ? "direct-call" : "indirect-call");
+                // Ownership and release are attributed from the state the
+                // instruction actually touches, not from its name: an
+                // instruction is a state transition exactly when it consumes a
+                // pointer recurrence this boundary carries. That keeps the
+                // record source-derived and free of a function-name allowlist.
+                bool touches_pointer_state = is_call &&
+                    [&] {
+                        for (LLVMValueRef recurrence : pointer_recurrences)
+                            if (call_consumes_value(instruction, recurrence))
+                                return true;
+                        return false;
+                    }();
+                if (is_store) {
+                    LLVMValueRef address = LLVMGetOperand(instruction, 1);
+                    for (LLVMValueRef recurrence : pointer_recurrences) {
+                        std::vector<LLVMValueRef> seen;
+                        if (value_is_address_computation_of(
+                                address, recurrence, seen))
+                            touches_pointer_state = true;
+                    }
+                }
+                effect.mapping_ownership = touches_pointer_state;
+                effect.resource_release = touches_pointer_state;
+                // A transition that touches live pointer state stays unresolved
+                // until a sealed token owns that state.
+                effect.unresolved = touches_pointer_state;
+                boundary.ordered_effects.push_back(std::move(effect));
+            }
+        }
+        // A boundary is a decomposition candidate only when no crossing value
+        // and no ordered effect is unresolved.  A live page reference or a
+        // task-local mapping address has no representation in a caller frame,
+        // so a boundary that carries one reports the live mapping as
+        // unresolved instead of assuming it transportable.
+        bool any_unresolved = false;
+        for (const ContinuationCrossingValue &value : boundary.transition_values)
+            any_unresolved |= value.unresolved;
+        for (const ContinuationOrderedEffect &effect : boundary.ordered_effects)
+            any_unresolved |= effect.unresolved;
+        boundary.verified_transportable =
+            !boundary.transition_values.empty() && !any_unresolved;
+        boundary.resource_ownership = boundary.verified_transportable
+            ? "sealed-linear-token" : "unresolved-live-resource";
+}
+
+std::vector<ContinuationBoundary> discover_continuation_boundaries(
+    LLVMModuleRef module) {
+    static constexpr unsigned llvm_integer_type_kind = 8;
+    static constexpr unsigned llvm_pointer_type_kind = 12;
+    static constexpr unsigned llvm_add_opcode = 8;
+    std::vector<ContinuationBoundary> boundaries;
+    for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+         function = LLVMGetNextFunction(function)) {
+        if (!LLVMGetFirstBasicBlock(function))
+            continue;
+        for (LLVMBasicBlockRef header = LLVMGetFirstBasicBlock(function);
+             header; header = LLVMGetNextBasicBlock(header)) {
+            std::vector<ContinuationBoundary> candidates;
+            for (LLVMValueRef induction = LLVMGetFirstInstruction(header);
+                 induction; induction = LLVMGetNextInstruction(induction)) {
+                if (!LLVMIsAPHINode(induction) ||
+                    LLVMCountIncoming(induction) != 2)
+                    continue;
+                for (unsigned incoming = 0; incoming < 2; ++incoming) {
+                    LLVMValueRef progress =
+                        LLVMGetIncomingValue(induction, incoming);
+                    LLVMBasicBlockRef latch =
+                        LLVMGetIncomingBlock(induction, incoming);
+                    if (!progress || latch == header)
+                        continue;
+                    LLVMValueRef backedge =
+                        LLVMGetBasicBlockTerminator(latch);
+                    if (!backedge || !LLVMIsABranchInst(backedge) ||
+                        !has_loop_metadata(module, backedge))
+                        continue;
+                    unsigned header_edges = 0;
+                    unsigned successor_index = 0;
+                    for (unsigned successor = 0;
+                         successor < LLVMGetNumSuccessors(backedge);
+                         ++successor) {
+                        if (LLVMGetSuccessor(backedge, successor) != header)
+                            continue;
+                        successor_index = successor;
+                        ++header_edges;
+                    }
+                    if (header_edges != 1)
+                        continue;
+                    // A header may carry several phis for one back edge; the
+                    // boundary is the edge, not the phi, so identical
+                    // (header, latch, back edge) triples collapse to one
+                    // candidate. A header reached by two distinct back edges
+                    // stays ambiguous and is refused below rather than
+                    // guessed between.
+                    bool duplicate = false;
+                    for (const ContinuationBoundary &existing : candidates)
+                        duplicate |= existing.header == header &&
+                                     existing.latch == latch &&
+                                     existing.backedge == backedge;
+                    if (duplicate)
+                        continue;
+                    ContinuationBoundary candidate;
+                    candidate.function = function;
+                    candidate.header = header;
+                    candidate.induction = induction;
+                    candidate.latch = latch;
+                    candidate.backedge = backedge;
+                    candidate.header_ordinal = instruction_ordinal(
+                        function, LLVMGetFirstInstruction(header));
+                    candidate.latch_ordinal = instruction_ordinal(
+                        function, LLVMGetFirstInstruction(latch));
+                    candidate.backedge_ordinal = instruction_ordinal(
+                        function, backedge);
+                    candidate.backedge_successor_index = successor_index;
+                    candidates.push_back(candidate);
+                }
+            }
+            if (candidates.size() == 1)
+                boundaries.push_back(candidates.front());
+        }
+    }
+    std::sort(boundaries.begin(), boundaries.end(),
+              [](const ContinuationBoundary &left,
+                 const ContinuationBoundary &right) {
+                  if (name(left.function) != name(right.function))
+                      return name(left.function) < name(right.function);
+                  // The cut's identity is the whole (header, back edge)
+                  // pair: two loops in one function may share a back edge
+                  // block, so ordering by the back edge alone would leave the
+                  // emitted sequence ambiguous.
+                  if (left.header_ordinal != right.header_ordinal)
+                      return left.header_ordinal < right.header_ordinal;
+                  return left.backedge_ordinal < right.backedge_ordinal;
+              });
+    // Analyze every admitted cut before anything is serialized, so the
+    // discovery result is complete: the emitter only formats it.
+    for (ContinuationBoundary &boundary : boundaries)
+        analyze_continuation_boundary(boundary);
+    return boundaries;
+}
+
+
+void emit_continuation_boundaries(
+    std::ostream &out, const std::vector<ContinuationBoundary> &boundaries) {
+    out << "  \"continuation_boundaries\": [\n";
+    for (size_t index = 0; index < boundaries.size(); ++index) {
+        const ContinuationBoundary &boundary = boundaries[index];
+        const std::string identity =
+            "llvm-continuation-boundary:" + name(boundary.function) + ":" +
+            std::to_string(boundary.header_ordinal) + ":" +
+            std::to_string(boundary.backedge_ordinal);
+        out << "    {\n"
+            << "      \"backedge_instruction_ordinal\": "
+            << boundary.backedge_ordinal << ",\n"
+            << "      \"backedge_successor_index\": "
+            << boundary.backedge_successor_index << ",\n"
+            << "      \"decomposition_candidate\": "
+            << (boundary.verified_transportable ? "true" : "false") << ",\n"
+            << "      \"early_exit_count\": " << boundary.early_exit_count
+            << ",\n"
+            << "      \"early_exit_destinations\": "
+            << json_uint_array(boundary.exit_target_ordinals) << ",\n"
+            << "      \"early_exit_terminators\": "
+            << json_uint_array(boundary.exiting_terminator_ordinals) << ",\n"
+            << "      \"enclosing_backedge_kind\": \""
+            << boundary.enclosing_backedge_kind << "\",\n"
+            << "      \"enclosing_cycle\": "
+            << (boundary.enclosing_cycle ? "true" : "false") << ",\n"
+            << "      \"entry_edge_count\": " << boundary.entry_edge_count
+            << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \"" << escape(name(boundary.function))
+            << "\",\n"
+            << "      \"header_instruction_ordinal\": "
+            << boundary.header_ordinal << ",\n"
+            << "      \"identity\": \"" << escape(identity) << "\",\n"
+            << "      \"latch_instruction_ordinal\": "
+            << boundary.latch_ordinal << ",\n"
+            << "      \"loop_block_count\": " << boundary.loop_block_count
+            << ",\n"
+            << "      \"loop_instruction_count\": "
+            << boundary.loop_instruction_count << ",\n"
+            << "      \"loop_metadata\": \"llvm.loop.mustprogress\",\n"
+            << "      \"ordered_effects\": [\n";
+        for (size_t effect_index = 0;
+             effect_index < boundary.ordered_effects.size(); ++effect_index) {
+            const ContinuationOrderedEffect &effect =
+                boundary.ordered_effects[effect_index];
+            out << "        {\n"
+                << "          \"callee\": \"" << escape(effect.callee)
+                << "\",\n"
+                << "          \"effect_kind\": \"" << effect.effect_kind
+                << "\",\n"
+                << "          \"first_instruction_ordinal\": "
+                << effect.first_instruction_ordinal << ",\n"
+                << "          \"mapping_ownership\": "
+                << (effect.mapping_ownership ? "true" : "false") << ",\n"
+                << "          \"resource_release\": "
+                << (effect.resource_release ? "true" : "false") << ",\n"
+                << "          \"site_count\": " << effect.site_count << ",\n"
+                << "          \"unresolved\": "
+                << (effect.unresolved ? "true" : "false") << "\n"
+                << "        }"
+                << (effect_index + 1 == boundary.ordered_effects.size()
+                        ? "\n" : ",\n");
+        }
+        out << "      ],\n"
+            << "      \"relation_kind\": \"continuation-boundary\",\n"
+            << "      \"resource_ownership\": \""
+            << boundary.resource_ownership << "\",\n"
+            << "      \"transform\": \"authentication-only-no-ir-rewrite\",\n"
+            << "      \"transition_values\": [\n";
+        for (size_t value_index = 0;
+             value_index < boundary.transition_values.size(); ++value_index) {
+            const ContinuationCrossingValue &value =
+                boundary.transition_values[value_index];
+            out << "        {\n"
+                << "          \"arena_relative\": "
+                << (value.arena_relative ? "true" : "false") << ",\n"
+                << "          \"definition_instruction_ordinal\": "
+                << value.definition_ordinal << ",\n"
+                << "          \"incoming_index\": " << value.incoming_index
+                << ",\n"
+                << "          \"pointer_typed\": "
+                << (value.pointer_typed ? "true" : "false") << ",\n"
+                << "          \"provenance\": \"" << escape(value.provenance)
+                << "\",\n"
+                << "          \"relations\": "
+                << json_string_array(value.relations) << ",\n"
+                << "          \"role\": \"" << escape(value.role) << "\",\n"
+                << "          \"scalar_bits\": " << value.scalar_bits << ",\n"
+                << "          \"scalar_recurrence\": "
+                << (value.scalar_recurrence ? "true" : "false") << ",\n"
+                << "          \"sealed_linear_token\": "
+                << (value.sealed_linear_token ? "true" : "false") << ",\n"
+                << "          \"unresolved\": "
+                << (value.unresolved ? "true" : "false") << ",\n"
+                << "          \"value_kind\": \"" << escape(value.value_kind)
+                << "\"\n"
+                << "        }"
+                << (value_index + 1 == boundary.transition_values.size()
+                        ? "\n" : ",\n");
+        }
+        out << "      ]\n"
+            << "    }"
+            << (index + 1 == boundaries.size() ? "\n" : ",\n");
+    }
+    out << "  ],\n";
+}
+
+
 void emit_arena_pointer_arguments(
     std::ostream &out, const std::vector<ArenaPointerArgument> &relations,
     uint64_t runtime_virtual_base, uint64_t runtime_arena_bytes) {
@@ -11163,6 +11732,12 @@ guard_arena_offset(context, builder, relation.null_compare,
   const std::vector<PointerTraversalLoop> pointer_traversal_loops =
       discover_pointer_traversal_loops(
           module, certified_arena_pointer_returns);
+  // Continuation-boundary authentication is emitted after every rewriting
+  // transform above, so the ordinals it reports describe the module the
+  // pipeline actually consumes and the loop it names is the loop the packer
+  // will carry.
+  std::vector<ContinuationBoundary> continuation_boundaries =
+      discover_continuation_boundaries(module);
 
   size_t module_size = 0;
   const char *module_data = LLVMGetModuleIdentifier(module, &module_size);
@@ -11332,6 +11907,7 @@ guard_arena_offset(context, builder, relation.null_compare,
   emit_koperation_pointer_arguments(sidecar, koperation_pointer_arguments);
   emit_arena_pointer_arguments(sidecar, arena_pointer_arguments,
                                runtime_virtual_base, runtime_bytes);
+  emit_continuation_boundaries(sidecar, continuation_boundaries);
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
   emit_guarded_pointer_integer_conversions(
       sidecar, guarded_pointer_integer_conversions);

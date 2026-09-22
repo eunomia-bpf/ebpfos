@@ -127,6 +127,55 @@ page-aligned remainder) and lower it finitely, or to drop this component from
 the unit closure; weakening the verifier or deleting the back edge is not a
 step.
 
+## Continuation-boundary authentication (2026-09-22)
+
+The direct finite-lowering remedy for the `copy_strings` loop was withdrawn
+before it was written. `BOUNDED_LOOP_PROJECTION_KEYS` discharges an obligation
+by *component identity alone*, so a new bounded-loop family naming this
+component would have hidden both of its backward edges while proving no
+iteration shape -- and the loop it would have hidden carries a live page
+reference, a task-local `kmap_local_page` mapping, ordered
+effect/flush/unmap/release sequences, and an early-exit set that a single-pass
+form does not preserve. Two independent reviews (Sol provider decomposition
+and the Opus coordinator) reached the same conclusion from different evidence,
+so it is settled rather than a judgement call.
+
+What landed instead is the first safe patch: **continuation-boundary
+authentication**. The LLVM provenance sidecar now emits, for every
+`llvm.loop.mustprogress` loop, a `continuation_boundaries` record naming the
+source function, the header/latch/back-edge ordinals, the loop's block and
+instruction accounting, its entry-edge count, every early-exit terminator and
+destination, whether an enclosing cycle re-enters it (and whether that edge is
+conditional), the live loop-carried recurrences with their pointer provenance,
+the ordered effect set with each transition's ownership/release/unresolved
+flags, and a derived decomposition verdict. `target_upstream_jit_request.py`
+validates those records and turns only the fully transportable ones into
+`continuation_boundary_candidates`.
+
+The classification is source-derived, never name-based: a recurrence is
+`arena-relative` only when it is pure address computation from the function's
+own parameter (a load or a call is a provenance break, so a freshly allocated
+page is never mistaken for an arena offset), and an ordered effect's ownership
+is attributed from the state the instruction actually receives. For the
+current `copy_strings` IR the live page and local mapping correctly come out
+`unresolved`, so the record reports `unresolved-live-resource` and yields no
+candidate. That unresolved obligation is the truthful input to the later
+sealed session/token substrate.
+
+The relation is deliberately **not** added to `BOUNDED_LOOP_PROJECTION_KEYS`.
+Both `unproven_bounded_loops` entries (unit pc 127 / source 111889, and unit
+pc 162 / source 111924) are preserved, and a focused test asserts that neither
+an authenticated cut nor a full decomposition candidate discharges either
+backedge. The transform is `authentication-only-no-ir-rewrite`: no back edge
+is deleted or retargeted and the emitted program is unchanged.
+
+`P1` provides the authenticated basis for extracting the four roles that follow
+(sealed session/token substrate, argument fetch, page-copy step,
+finalization). Each role lands only when its own program loads; the two
+`unproven_bounded_loops` entries disappear only when the loop no longer exists
+in that form, never because a projection key was widened.
+
 Never expose or commit assistant/GitHub credentials. Preserve unrelated work. If a
 dependency or experiment is blocked, continue with the nearest independent
 model, instrumentation, adapter, or test obligation instead of stopping.
+
