@@ -176,6 +176,9 @@ def deferred_upstream_kfunc_relocation(
         buffer: bytes | bytearray, place: int, virtual_base: int,
         value: Mapping[str, Any]) -> dict[str, Any] | None:
     """Authenticate one canonical call left for the upstream verifier/JIT."""
+    # Pointer-returning kfuncs bind a positive object BTF ID. Control-only
+    # kfuncs such as numeric iterators bind no object type and use zero; the
+    # authenticated image producer is responsible for that classification.
     provenance = value.get("provenance")
     application = value.get("application")
     if (provenance != "llvm-btf-kfunc-provenance" and
@@ -194,7 +197,7 @@ def deferred_upstream_kfunc_relocation(
             not isinstance(value.get("kfunc_btf_id"), int) or
             value["kfunc_btf_id"] <= 0 or
             not isinstance(value.get("object_btf_id"), int) or
-            value["object_btf_id"] <= 0 or place < 0 or place & 7 or
+            value["object_btf_id"] < 0 or place < 0 or place & 7 or
             place + 8 > len(buffer)):
         fail("upstream BTF kfunc relocation identity is malformed")
     instruction = struct.unpack_from("<BBhi", buffer, place)

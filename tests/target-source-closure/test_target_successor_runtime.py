@@ -453,6 +453,22 @@ def main() -> int:
         "compiler_service_required": True,
         "percpu_translation": False, "native_fallback": 0,
     }
+    iterator_relocation = dict(
+        kfunc_relocation,
+        provider_id="llvm-upstream-numeric-iterator-kfunc:bpf_iter_num_next:42",
+        symbol="bpf_iter_num_next", kfunc_btf_id=42, object_btf_id=0)
+    iterator_certificate = RUNTIME.deferred_upstream_kfunc_relocation(
+        kfunc_call, 0, base, iterator_relocation)
+    assert iterator_certificate["kfunc_btf_id"] == 42
+    assert iterator_certificate["object_btf_id"] == 0
+    try:
+        RUNTIME.deferred_upstream_kfunc_relocation(
+            kfunc_call, 0, base,
+            dict(iterator_relocation, object_btf_id=-1))
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("negative object BTF identity was deferred")
     assert kfunc_call == bytearray(struct.pack(
         "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
     malformed_kfunc = bytearray(kfunc_call)

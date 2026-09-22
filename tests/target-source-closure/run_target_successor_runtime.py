@@ -202,7 +202,7 @@ def main() -> int:
                 isinstance(value.get("kfunc_btf_id"), int) and
                 value["kfunc_btf_id"] > 0 and
                 isinstance(value.get("object_btf_id"), int) and
-                value["object_btf_id"] > 0 and
+                value["object_btf_id"] >= 0 and
                 isinstance(value.get("symbol"), str) and
                 value["symbol"] and
                 isinstance(value.get("place"), int) and
