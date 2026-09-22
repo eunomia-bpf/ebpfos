@@ -232,6 +232,98 @@ def workload_oracle(entries: dict) -> tuple[dict, dict]:
     return workload, expected
 
 
+# Every provider the image declares as independently loaded.  Each is a
+# component identity the successor resolved for itself; a workload result is
+# only about the providers that actually served it, so the set is validated
+# before any workload verdict is written rather than after.
+PROVIDER_IDENTITY_KEYS = (
+    "boot_state_identity",
+    "busybox_launch_component_identity",
+    "canonical_memcpy_accelerator_identity",
+    "canonical_memset_accelerator_identity",
+    "handoff_descriptor_identity",
+)
+
+SHA256_IDENTITY = re.compile(r"sha256:[0-9a-f]{64}")
+
+
+def provider_identity_set(entries: dict) -> dict:
+    """The exact independently loaded provider set, or nothing.
+
+    A missing identity and an aliased one are both stale-identity failures: the
+    first means the monitor cannot say which component served the workload, the
+    second means two providers claim to be the same component.  Neither may be
+    softened into a partial set, because a workload oracle that names an
+    unverified provider set is a result about an unknown program.
+    """
+    providers = {}
+    for name in PROVIDER_IDENTITY_KEYS:
+        value = entries.get(name)
+        if not isinstance(value, str) or not SHA256_IDENTITY.fullmatch(value):
+            fail(f"successor provider identity {name} is absent or malformed")
+        providers[name] = value
+    if len(set(providers.values())) != len(providers):
+        fail("successor provider identities are not distinct")
+    return providers
+
+
+# One record per mustprogress loop the decomposition must transport: the
+# back-edge it is anchored on, how many edges enter it, every early exit, and
+# the ordered effects that decide whether a cut is legal there.  A workload
+# that crossed a component boundary without this metadata was not shown to
+# preserve the loop it crossed.
+CONTINUATION_REQUIRED_FIELDS = (
+    "identity",
+    "backedge_instruction_ordinal",
+    "entry_edge_count",
+    "early_exit_count",
+    "early_exit_terminators",
+    "early_exit_destinations",
+    "loop_block_count",
+    "loop_instruction_count",
+    "ordered_effects",
+)
+
+
+def continuation_metadata(entries: dict) -> list:
+    """Continuation boundaries for the workload's components, fully formed."""
+    boundaries = entries.get("continuation_boundaries")
+    if not isinstance(boundaries, list) or not boundaries:
+        fail("successor continuation boundaries are absent")
+    seen = set()
+    for boundary in boundaries:
+        if not isinstance(boundary, dict):
+            fail("successor continuation boundary is not a record")
+        missing = [name for name in CONTINUATION_REQUIRED_FIELDS
+                   if name not in boundary]
+        if missing:
+            fail("successor continuation boundary is incomplete: " +
+                 ",".join(sorted(missing)))
+        identity = boundary["identity"]
+        if not isinstance(identity, str) or not SHA256_IDENTITY.fullmatch(
+                identity):
+            fail("successor continuation boundary identity is malformed")
+        if identity in seen:
+            fail("successor continuation boundary identity is duplicated")
+        seen.add(identity)
+        terminators = boundary["early_exit_terminators"]
+        destinations = boundary["early_exit_destinations"]
+        if (not isinstance(terminators, list) or
+                not isinstance(destinations, list) or
+                not isinstance(boundary["early_exit_count"], int) or
+                isinstance(boundary["early_exit_count"], bool) or
+                len(terminators) != boundary["early_exit_count"] or
+                len(destinations) != boundary["early_exit_count"]):
+            fail("successor continuation early exits are not fully described")
+        if (not isinstance(boundary["entry_edge_count"], int) or
+                isinstance(boundary["entry_edge_count"], bool) or
+                boundary["entry_edge_count"] < 1):
+            fail("successor continuation boundary has no entry edge")
+        if not isinstance(boundary["ordered_effects"], list):
+            fail("successor continuation effect order is absent")
+    return boundaries
+
+
 def normalized_uart(raw: bytes) -> str:
     return raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
 
@@ -355,8 +447,18 @@ def main() -> int:
         fail("runtime entry points are incomplete")
     successor_workload = None
     expected_oracle = None
+    providers = None
+    continuations = None
     if args.expect_successor_workload:
         successor_workload, expected_oracle = workload_oracle(entries)
+        # A workload verdict is a statement about the providers that served it
+        # and about the loops its components had to transport.  Validate both
+        # before the run rather than after: an oracle written against an
+        # unverified provider set names an unknown program, and one written
+        # without continuation boundaries cannot say the loops it crossed were
+        # preserved.  Both fail closed.
+        providers = provider_identity_set(entries)
+        continuations = continuation_metadata(entries)
     context_header_words = entries["executor_context_header_bytes"] // 8
     context_words = entries["executor_context_bytes"] // 8
     if (entries["executor_context_header_bytes"] % 8 or
@@ -1087,6 +1189,12 @@ def main() -> int:
                 "workload_id": successor_workload["id"],
                 "workload_fixture_sha256":
                     successor_workload["fixture_sha256"],
+                # The exact provider set this result is about, and the
+                # continuation boundaries its components carried.
+                "provider_identities": providers,
+                "continuation_boundary_identities": [
+                    boundary["identity"] for boundary in continuations],
+                "continuation_boundary_count": len(continuations),
                 "launch_state": launch_words[0],
                 "exec_launch_result": launch_words[1],
                 "uart_stdout": expected_oracle["stdout"],
