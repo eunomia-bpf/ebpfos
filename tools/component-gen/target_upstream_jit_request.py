@@ -8482,7 +8482,8 @@ def authenticated_continuation_destinations(
         records: Any, component_aliases: Mapping[str, Sequence[str]],
         scope: Sequence[str] | None = None,
         call_graph: Mapping[str, AbstractSet[str]] | None = None,
-        external_declarations: AbstractSet[str] | None = None) \
+        external_declarations: AbstractSet[str] | None = None,
+        unresolved_indirect_portals: AbstractSet[str] | None = None) \
         -> dict[str, list[str]]:
     """Map a cut's identity to the component it enters, from its own effects.
 
@@ -8544,6 +8545,9 @@ def authenticated_continuation_destinations(
                 # The provenance pass observed the source effect, but the
                 # authenticated resolved IR eliminated it. It is not an edge
                 # in the executable closure and cannot designate a provider.
+                continue
+            if (unresolved_indirect_portals is not None and
+                    effect["callee"] in unresolved_indirect_portals):
                 continue
             destination = by_alias.get(effect["callee"])
             if destination is None:
@@ -8697,6 +8701,29 @@ def verifier_unit_component_scope(manifest_name: str) -> list[str]:
     return sorted(identities)
 
 
+def unresolved_typed_indirect_portals(records: Any) -> set[str]:
+    """Return authenticated trampolines whose dynamic targets remain unknown."""
+    if not isinstance(records, list):
+        fail("typed indirect portal sidecar is malformed")
+    names = set()
+    for record in records:
+        if (not isinstance(record, Mapping) or
+                record.get("relation_kind") != "typed-indirect-portal" or
+                record.get("indirect_call_preserved") is not True or
+                record.get("fail_closed_on_ambiguity") is not True or
+                not isinstance(record.get("portal"), str) or
+                not record["portal"] or
+                record.get("identity") !=
+                "llvm-typed-indirect-portal:" + record["portal"] or
+                type(record.get("rewritten_sites")) is not int or
+                record["rewritten_sites"] <= 0):
+            fail("typed indirect portal sidecar is malformed")
+        if record["portal"] in names:
+            fail("typed indirect portal sidecar is ambiguous")
+        names.add(record["portal"])
+    return names
+
+
 def emit_entrypoint_continuation_contracts(
         image_name: str, output_name: str,
         verifier_unit_manifest: str | None = None) -> dict[str, int]:
@@ -8746,7 +8773,9 @@ def emit_entrypoint_continuation_contracts(
             fail("entrypoint verifier unit has no source-image component")
     destinations = authenticated_continuation_destinations(
         records, aliases, scope, llvm_direct_call_map((resolved_path,)),
-        llvm_external_declarations((resolved_path,)))
+        llvm_external_declarations((resolved_path,)),
+        unresolved_typed_indirect_portals(
+            provenance.get("typed_indirect_portals", [])))
     roles = entrypoint_role_designation(records, destinations, aliases)
     edges = continuation_edge_contract(records, aliases, destinations)
     if not roles or not edges:

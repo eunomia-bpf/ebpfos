@@ -632,6 +632,37 @@ class ContinuationEdgeContractTest(unittest.TestCase):
             {"source_loop": {"bpf_iter_num_new"}},
             {"bpf_iter_num_new"}), {})
 
+    def test_unresolved_indirect_portal_is_not_a_destination_role(self):
+        source = "sha256:" + "1a" * 32
+        portal = "sha256:" + "2b" * 32
+        boundary = record([crossing()], ordered_effects=[
+            direct_call("__ebpfos_indirect_portal_4")])
+        self.assertEqual(request.authenticated_continuation_destinations(
+            [boundary], {
+                source: ["source_loop"],
+                portal: ["__ebpfos_indirect_portal_4"],
+            }, [source, portal],
+            {"source_loop": {"__ebpfos_indirect_portal_4"}}, set(),
+            {"__ebpfos_indirect_portal_4"}), {})
+
+    def test_typed_indirect_portal_names_come_from_the_sidecar(self):
+        record = {
+            "fail_closed_on_ambiguity": True,
+            "identity":
+                "llvm-typed-indirect-portal:__ebpfos_indirect_portal_4",
+            "indirect_call_preserved": True,
+            "portal": "__ebpfos_indirect_portal_4",
+            "relation_kind": "typed-indirect-portal",
+            "rewritten_sites": 12,
+            "signature": "void (ptr)",
+            "transform": "indirect-call-routed-through-portal",
+        }
+        self.assertEqual(request.unresolved_typed_indirect_portals([record]),
+                         {"__ebpfos_indirect_portal_4"})
+        record["indirect_call_preserved"] = False
+        with self.assertRaisesRegex(request.RequestError, "sidecar is malformed"):
+            request.unresolved_typed_indirect_portals([record])
+
     def test_external_declarations_are_derived_from_ir(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = pathlib.Path(temporary) / "program.ll"
