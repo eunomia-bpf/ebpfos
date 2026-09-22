@@ -217,6 +217,45 @@ def bind(manifest: Mapping[str, Any], program: bytes, *,
     }
 
 
+def unit_subprogram_entries(manifest: Mapping[str, Any]) -> list[int]:
+    """Derive a unit's complete subprogram entry set from its own manifest.
+
+    The component layout names where each component starts but not the entry
+    adapter that precedes them, so the layout alone does not begin at the
+    program entry and cannot be used as the subprogram set directly.  The
+    adapter is a subprogram like any other and the unit already records its
+    length, so the set is derived here instead of being assembled by hand at
+    every call site, where an omitted adapter would silently shift every
+    extent.
+
+    The coverage identity is checked rather than assumed: the adapter must
+    end exactly where the first component begins, the components must be
+    contiguous, and together they must account for the whole unit.
+    """
+    adapter = manifest.get("entry_adapter_instructions")
+    layout = manifest.get("component_layout")
+    total = manifest.get("instructions")
+    if type(adapter) is not int or adapter <= 0 or \
+            type(total) is not int or total <= 0 or \
+            not isinstance(layout, list) or not layout:
+        fail("unit manifest does not describe its own extents")
+    ordered = sorted(layout, key=lambda record: record["unit_entry_instruction"])
+    cursor = adapter
+    entries = [0]
+    for record in ordered:
+        start = record["unit_entry_instruction"]
+        packed = record["packed_instructions"]
+        if type(start) is not int or type(packed) is not int or packed <= 0:
+            fail("unit component layout does not describe its own extent")
+        if start != cursor:
+            fail("unit components are not contiguous after the entry adapter")
+        entries.append(start)
+        cursor = start + packed
+    if cursor != total:
+        fail("unit components do not account for the whole unit")
+    return entries
+
+
 def subprogram_extents(program: bytes,
                        subprogram_entries: Sequence[int]) -> dict[int, int]:
     """Give every declared subprogram its end, from the entries themselves.

@@ -379,7 +379,67 @@ def check_role_set_cli() -> None:
         assert (published / "entrypoint-program-set.json").is_file()
 
 
+def check_unit_subprogram_entries() -> None:
+    """A unit's subprogram set includes the adapter the layout omits.
+
+    The shape here is the one an authentic unit has: an entry adapter at
+    instruction 0 that the component layout does not name, followed by
+    contiguous components.
+    """
+    manifest = {
+        "entry_adapter_instructions": 5,
+        "instructions": 343,
+        "component_layout": [
+            {"component_identity": "sha256:" + "11" * 32,
+             "unit_entry_instruction": 5, "packed_instructions": 185},
+            {"component_identity": "sha256:" + "22" * 32,
+             "unit_entry_instruction": 190, "packed_instructions": 34},
+            {"component_identity": "sha256:" + "33" * 32,
+             "unit_entry_instruction": 224, "packed_instructions": 119},
+        ],
+    }
+    entries = BINDING.unit_subprogram_entries(manifest)
+    assert entries == [0, 5, 190, 224]
+    # Taking the layout alone would omit the adapter and refuse the unit.
+    try:
+        BINDING.subprogram_extents(b"\0" * 8 * 343, entries[1:])
+    except BINDING.BindingError:
+        pass
+    else:
+        raise AssertionError("a layout without the adapter was accepted")
+    # The order the layout happens to be in does not matter.
+    shuffled = dict(manifest,
+                    component_layout=list(reversed(manifest["component_layout"])))
+    assert BINDING.unit_subprogram_entries(shuffled) == entries
+
+    refusals = (
+        ("a gap after the adapter",
+         dict(manifest, entry_adapter_instructions=4)),
+        ("a gap between components",
+         dict(manifest, component_layout=[
+             dict(manifest["component_layout"][0]),
+             dict(manifest["component_layout"][1],
+                  unit_entry_instruction=191)])),
+        ("components that overrun the unit",
+         dict(manifest, instructions=342)),
+        ("components that underrun the unit",
+         dict(manifest, instructions=344)),
+        ("no adapter", dict(manifest, entry_adapter_instructions=0)),
+        ("no layout", dict(manifest, component_layout=[])),
+        ("a component with no extent",
+         dict(manifest, component_layout=[
+             dict(manifest["component_layout"][0], packed_instructions=0)])),
+    )
+    for label, broken in refusals:
+        try:
+            BINDING.unit_subprogram_entries(broken)
+        except BINDING.BindingError:
+            continue
+        raise AssertionError("unit subprogram entries admitted " + label)
+
+
 def main() -> int:
+    check_unit_subprogram_entries()
     check_role_emitter()
     check_role_set_emitter()
     check_role_set_cli()
@@ -546,7 +606,7 @@ def main() -> int:
             raise AssertionError("a projected role binding was written")
 
     print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
-          "role_emitter=PASS role_set_emitter=PASS "
+          "unit_entries=PASS role_emitter=PASS role_set_emitter=PASS "
           "role_set_cli=PASS "
           "emitted_request_binding=PASS "
           "image_contract_binding=PASS placeholder_refusal=PASS "
