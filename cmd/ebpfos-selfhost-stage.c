@@ -209,6 +209,21 @@ static int validate_publication(const void *data, size_t bytes,
 	const struct ebpfos_runtime_successor_transaction_record *records;
 	unsigned int apic = 0, boot = 0, cpu_mask = 0, handoff = 0, index;
 	unsigned int operand, uart = 0;
+	/*
+	 * The members this transaction publishes are independently loaded
+	 * providers, and the record set has to be coherent about which
+	 * provider each root belongs to.  Every root carries its own identity,
+	 * so two roots sharing one is an aliased member; the four CPU roots
+	 * are four entries into one CPU-entry component, so they must agree on
+	 * that component and on its descriptor; and the CPU-entry, APIC-timer
+	 * and UART providers are different components, so their identities
+	 * must differ.  Collect the identities as the records are walked and
+	 * decide after the loop, because a per-record check cannot see a
+	 * collision with a record it has not reached.
+	 */
+	const unsigned char *cpu_component = NULL, *cpu_descriptor = NULL;
+	const unsigned char *providers[3];
+	unsigned int provider_count = 0, other;
 
 	if (bytes != EBPFOS_SUCCESSOR_PUBLICATION_BYTES ||
 	    bytes < sizeof(*header) || memcmp(header->magic, "EBPFOSRT", 8) ||
@@ -267,6 +282,19 @@ static int validate_publication(const void *data, size_t bytes,
 			    record->operands[15] !=
 				EBPFOS_SUCCESSOR_COMPONENT_PROBE)
 				return -1;
+			if (!cpu_component) {
+				cpu_component = record->component_identity;
+				cpu_descriptor = record->descriptor_identity;
+				providers[provider_count++] = cpu_component;
+			} else if (memcmp(record->component_identity,
+					  cpu_component, EBPFOS_SHA256_SIZE) ||
+				   memcmp(record->descriptor_identity,
+					  cpu_descriptor, EBPFOS_SHA256_SIZE)) {
+				/* Four roots of one component cannot name two
+				 * different components or two descriptors.
+				 */
+				return -1;
+			}
 			cpu_mask |= 1U << record->cpu;
 			break;
 		case EBPFOS_RUNTIME_SUCCESSOR_ROOT_KIND_BOOT_TASK_MM:
@@ -289,12 +317,14 @@ static int validate_publication(const void *data, size_t bytes,
 			    !nonzero_identity(record->component_identity) ||
 			    record->operands[0] != EBPFOS_SUCCESSOR_APIC_TIMER_TARGET)
 				return -1;
+			providers[provider_count++] = record->component_identity;
 			break;
 		case EBPFOS_RUNTIME_SUCCESSOR_ROOT_KIND_UART_PIO:
 			if (record->cpu != UINT32_MAX || uart++ ||
 			    !nonzero_identity(record->component_identity) ||
 			    record->operands[0] != EBPFOS_SUCCESSOR_UART_PIO_TARGET)
 				return -1;
+			providers[provider_count++] = record->component_identity;
 			break;
 		case EBPFOS_RUNTIME_SUCCESSOR_ROOT_KIND_HANDOFF_BRIDGE:
 			if (record->cpu != UINT32_MAX || handoff++ ||
@@ -329,8 +359,29 @@ static int validate_publication(const void *data, size_t bytes,
 			return -1;
 		}
 	}
-	return cpu_mask == 0xf && boot == 1 && apic == 1 && uart == 1 &&
-	       handoff == 1 ? 0 : -1;
+	if (cpu_mask != 0xf || boot != 1 || apic != 1 || uart != 1 ||
+	    handoff != 1)
+		return -1;
+	/* Every root is its own; a repeated root identity means two published
+	 * roots claim to be the same member.
+	 */
+	for (index = 0; index < header->record_count; index++)
+		for (other = index + 1; other < header->record_count; other++)
+			if (!memcmp(records[index].root_identity,
+				    records[other].root_identity,
+				    EBPFOS_SHA256_SIZE))
+				return -1;
+	/* The CPU-entry, APIC-timer and UART components are distinct
+	 * providers, so one identity may not stand for two of them.
+	 */
+	if (provider_count != 3)
+		return -1;
+	for (index = 0; index < provider_count; index++)
+		for (other = index + 1; other < provider_count; other++)
+			if (!memcmp(providers[index], providers[other],
+				    EBPFOS_SHA256_SIZE))
+				return -1;
+	return 0;
 }
 
 int main(int argc, char **argv)
