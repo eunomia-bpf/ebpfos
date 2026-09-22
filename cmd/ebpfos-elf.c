@@ -1236,10 +1236,13 @@ void ebpfos_discard_prepared_program_set(
 		}
 	}
 	free(prepared->fds);
+	free(prepared->bindings);
 	if (prepared->metadata_map_owned)
 		close(prepared->metadata_map_fd);
 	prepared->fds = NULL;
 	prepared->count = 0;
+	prepared->bindings = NULL;
+	prepared->binding_count = 0;
 	prepared->metadata_map_fd = -1;
 	prepared->metadata_map_owned = 0;
 	prepared->failed_member = SIZE_MAX;
@@ -1257,7 +1260,8 @@ static int prepare_program_set_with_loader(
 	size_t index;
 	int saved_errno;
 
-	if (prepared && !prepared->fds && !prepared->count) {
+	if (prepared && !prepared->fds && !prepared->count &&
+	    !prepared->bindings && !prepared->binding_count) {
 		prepared->metadata_map_fd = -1;
 		prepared->failed_member = SIZE_MAX;
 		prepared->prepare_errno = 0;
@@ -1265,7 +1269,8 @@ static int prepare_program_set_with_loader(
 		prepared->admission_errno = 0;
 	}
 	if (!data || !size || !source || !members || !member_count || !prepared ||
-	    prepared->fds || prepared->count || !loader) {
+	    prepared->fds || prepared->count || prepared->bindings ||
+	    prepared->binding_count || !loader) {
 		errno = EINVAL;
 		if (prepared && !prepared->fds && !prepared->count)
 			prepared->prepare_errno = errno;
@@ -1313,7 +1318,8 @@ int ebpfos_prepare_program_artifacts(
 	int saved_errno;
 
 	if (!artifacts || !artifact_count || !prepared || prepared->fds ||
-	    prepared->count || artifact_count > SIZE_MAX / sizeof(*prepared->fds)) {
+	    prepared->count || prepared->bindings || prepared->binding_count ||
+	    artifact_count > SIZE_MAX / sizeof(*prepared->fds)) {
 		errno = EINVAL;
 		if (prepared && !prepared->fds && !prepared->count)
 			ebpfos_discard_prepared_program_set(prepared);
@@ -1541,8 +1547,11 @@ int ebpfos_prepare_continuation_artifacts(
 		{ 0, import_manifest, import_manifest_size },
 		{ 1, continuation_manifest, continuation_manifest_size },
 	};
+	struct ebpfos_prepared_program_binding *bindings;
+	size_t index;
 
-	if (!prepared || prepared->fds || prepared->count ||
+	if (!prepared || prepared->fds || prepared->count || prepared->bindings ||
+	    prepared->binding_count ||
 	    prepared->metadata_map_owned || !import_manifest ||
 	    !import_manifest_size ||
 	    import_manifest_size > EBPFOS_CONTINUATION_MANIFEST_BYTES) {
@@ -1563,6 +1572,32 @@ int ebpfos_prepare_continuation_artifacts(
 		errno = saved_errno;
 		return -1;
 	}
+	bindings = calloc(artifact_count, sizeof(*bindings));
+	if (!bindings) {
+		int saved_errno = errno;
+
+		ebpfos_discard_prepared_program_set(prepared);
+		errno = saved_errno;
+		return -1;
+	}
+	for (index = 0; index < artifact_count; index++) {
+		struct ebpfos_sha256 sha;
+
+		memcpy(bindings[index].component_identity,
+		       artifacts[index].component_identity,
+		       sizeof(bindings[index].component_identity));
+		bindings[index].role_type = artifacts[index].role_type;
+		bindings[index].method_id = artifacts[index].method_id;
+		memcpy(bindings[index].contract_digest,
+		       artifacts[index].contract_digest,
+		       sizeof(bindings[index].contract_digest));
+		ebpfos_sha256_init(&sha);
+		ebpfos_sha256_update(&sha, artifacts[index].data,
+				     artifacts[index].size);
+		ebpfos_sha256_final(&sha, bindings[index].content_digest);
+	}
+	prepared->bindings = bindings;
+	prepared->binding_count = artifact_count;
 	return 0;
 }
 

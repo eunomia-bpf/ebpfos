@@ -63,6 +63,7 @@ struct transaction_context {
 	size_t publish_calls;
 	uint64_t visible_epoch;
 	size_t expected_members;
+	const struct ebpfos_program_artifact *expected_artifacts;
 	bool fds_closed_at_publish;
 	size_t fail_at;
 };
@@ -124,6 +125,8 @@ static int admission_check(const struct ebpfos_prepared_program_set *prepared,
 	/* No routing change may have happened before every check passes. */
 	assert(!context->publish_calls);
 	assert(prepared->count == context->expected_members);
+	assert(prepared->binding_count == context->expected_members);
+	assert(prepared->bindings);
 	assert(prepared->metadata_map_owned);
 	assert(!fd_is_closed(prepared->metadata_map_fd));
 	if (context->checks++ == context->fail_at) {
@@ -141,6 +144,7 @@ static int publish_epoch(const struct ebpfos_prepared_program_set *prepared,
 	size_t index;
 
 	assert(prepared->count == context->expected_members);
+	assert(prepared->binding_count == context->expected_members);
 	/* The transaction runs its four admission stages once over the whole
 	 * prepared set, not once per member. */
 	assert(context->checks == 4U);
@@ -148,6 +152,21 @@ static int publish_epoch(const struct ebpfos_prepared_program_set *prepared,
 	/* Publish is reached only with every prepared FD still open. */
 	for (index = 0; index < prepared->count; index++)
 		assert(!fd_is_closed(prepared->fds[index]));
+	for (index = 0; index < prepared->binding_count; index++) {
+		const struct ebpfos_prepared_program_binding *binding =
+			&prepared->bindings[index];
+		const struct ebpfos_program_artifact *artifact =
+			&context->expected_artifacts[index];
+
+		assert(!memcmp(binding->component_identity,
+			       artifact->component_identity,
+			       sizeof(binding->component_identity)));
+		assert(binding->role_type == artifact->role_type);
+		assert(binding->method_id == artifact->method_id);
+		assert(!memcmp(binding->contract_digest,
+			       artifact->contract_digest,
+			       sizeof(binding->contract_digest)));
+	}
 	context->fds_closed_at_publish = true;
 	context->publish_calls++;
 	if (context->fail_at == (size_t)-2) {
@@ -358,6 +377,7 @@ int main(void)
 	/* --- One atomic publish over the whole member set. --- */
 	memset(&context, 0, sizeof(context));
 	context.expected_members = 2;
+	context.expected_artifacts = artifacts;
 	context.visible_epoch = 7;
 	context.fail_at = (size_t)-1;
 	ops.check_contract = admission_check;
@@ -379,7 +399,8 @@ int main(void)
 		goto out;
 	}
 	if (!fd_is_closed(committed_fds[0]) || !fd_is_closed(committed_fds[1]) ||
-	    !fd_is_closed(committed_map)) {
+	    !fd_is_closed(committed_map) || prepared.bindings ||
+	    prepared.binding_count) {
 		fprintf(stderr, "committed transaction retained caller fds\n");
 		goto out;
 	}
@@ -405,6 +426,7 @@ int main(void)
 		doomed_map = prepared.metadata_map_fd;
 		memset(&context, 0, sizeof(context));
 		context.expected_members = 2;
+		context.expected_artifacts = artifacts;
 		context.visible_epoch = 7;
 		context.fail_at = publish_failed ? (size_t)-2 : stage;
 		ops.context = &context;
@@ -420,7 +442,8 @@ int main(void)
 			goto out;
 		}
 		/* Every prepared FD is closed, so no partial package survives. */
-		if (prepared.fds || prepared.count ||
+		if (prepared.fds || prepared.count || prepared.bindings ||
+		    prepared.binding_count ||
 		    prepared.admission_stage ==
 			EBPFOS_PACKAGE_ADMISSION_COMPLETE) {
 			fprintf(stderr, "stage %zu left a partial package\n",
@@ -452,7 +475,8 @@ int main(void)
 			    artifacts, 2, (const uint8_t[64]) { 1 }, 64,
 			    rejected_manifest, continuation_size, &prepared) ||
 		    errno != EKEYREJECTED || prepared.fds ||
-		    prepared.metadata_map_owned) {
+		    prepared.metadata_map_owned || prepared.bindings ||
+		    prepared.binding_count) {
 			free(rejected_manifest);
 			fprintf(stderr, "manifest mismatch did not roll back\n");
 			goto out;
@@ -472,7 +496,8 @@ int main(void)
 			    rejected, 2, (const uint8_t[64]) { 1 }, 64,
 			    continuation, continuation_size, &prepared) ||
 		    errno != EKEYREJECTED || prepared.fds ||
-		    prepared.metadata_map_owned) {
+		    prepared.metadata_map_owned || prepared.bindings ||
+		    prepared.binding_count) {
 			fprintf(stderr, "member mismatch did not roll back\n");
 			goto out;
 		}
@@ -509,7 +534,7 @@ int main(void)
 	printf("COMPONENT_PACKAGE_TRANSACTION_PASS entrypoints=2 "
 	       "prepare_all_fds=1 members_distinct=1 bind_exact=1 "
 	       "route_by_method=1 publish_atomic=1 rollback_retains_old=1 "
-	       "identity_rollback=1 continuation_exact=1 "
+	       "identity_rollback=1 continuation_exact=1 provider_bindings=exact "
 	       "manifest_rollback=1 member_rollback=1 metadata_frozen=1 fds_closed=1 "
 	       "verifier=ADMITTED jit=FROZEN\n");
 	status = 0;

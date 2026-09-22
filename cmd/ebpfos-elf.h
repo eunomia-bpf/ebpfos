@@ -78,6 +78,15 @@ struct ebpfos_metadata_value {
 	size_t size;
 };
 
+/* Immutable identity paired with one prepared program FD by array index. */
+struct ebpfos_prepared_program_binding {
+	uint8_t component_identity[32];
+	uint64_t role_type;
+	uint32_t method_id;
+	uint8_t content_digest[32];
+	uint8_t contract_digest[32];
+};
+
 enum ebpfos_package_admission_stage {
 	EBPFOS_PACKAGE_ADMISSION_NONE = 0,
 	EBPFOS_PACKAGE_ADMISSION_CONTRACT,
@@ -98,6 +107,8 @@ struct ebpfos_prepared_program_set {
 	size_t count;
 	int metadata_map_fd;
 	uint8_t metadata_map_owned;
+	struct ebpfos_prepared_program_binding *bindings;
+	size_t binding_count;
 	/* SIZE_MAX means no individual member was responsible. */
 	size_t failed_member;
 	int prepare_errno;
