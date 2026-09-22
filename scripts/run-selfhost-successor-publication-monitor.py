@@ -643,18 +643,24 @@ def main() -> int:
         else:
             fail("canonical post-publication execution did not complete")
         replacement = entries["replacement_transaction"]
-        transaction_words = [0] * 38
         # Both modes observe the same committed transaction state; workload
-        # diagnostics must not report a fabricated epoch.
+        # diagnostics must not report a fabricated epoch.  A short read or a
+        # geometry mismatch used to be replaced by 38 zeros, which is exactly
+        # the state an uncommitted transaction has -- so a failed read became
+        # indistinguishable from a real epoch 0 with no commits.  Fail closed
+        # instead: a transaction state that cannot be read is not a
+        # transaction state that says nothing happened.
         transaction_command = (
             "xp /38gx " +
             f"{entries['replacement_transaction_state_physical']:#x}")
         expected_transaction_bytes = 38 * 8
+        if (entries["replacement_transaction_state_bytes"] !=
+                expected_transaction_bytes):
+            fail("successor replacement transaction geometry is invalid")
         transaction_words = parse_memory_qwords(
             monitor.hmp(transaction_command))
-        if (entries["replacement_transaction_state_bytes"] !=
-                expected_transaction_bytes or len(transaction_words) != 38):
-            transaction_words = [0] * 38
+        if len(transaction_words) != 38:
+            fail("successor replacement transaction state is unreadable")
         if args.expect_successor_workload:
             if successor_workload is None or expected_oracle is None:
                 fail("successor workload oracle is absent")
@@ -1097,10 +1103,26 @@ def main() -> int:
                 "publication_cpu_flags": [2, 2, 2, 2],
                 "generic_irq_return_recovery": "PASS",
                 "apic_timer_portal": timer_portal,
-                "different_digest_replacement":
-                    "PRIOR_PUSHED_REGRESSION_NOT_GATED",
-                "exact_transactional_rollback":
-                    "PRIOR_PUSHED_REGRESSION_NOT_GATED",
+                # The epoch switch and the rollback counters are read from
+                # the successor's own committed transaction state rather than
+                # asserted out of scope.  Reporting the measured words keeps
+                # the workload oracle honest about what this run did and did
+                # not exercise: a workload that never replaced anything shows
+                # zero commits, and that is a fact about the run, not a claim
+                # about the mechanism.
+                "replacement_transaction_observed": {
+                    "epoch": transaction_words[3],
+                    "acknowledged_epoch": transaction_words[22:26],
+                    "source_calls": transaction_words[26:30],
+                    "replacement_calls": transaction_words[30:34],
+                    "commits": transaction_words[34],
+                    "rollbacks": transaction_words[35],
+                    "exact_rollback": transaction_words[36],
+                },
+                "different_digest_replacement": (
+                    "OBSERVED" if transaction_words[34] else "NOT_EXERCISED"),
+                "exact_transactional_rollback": (
+                    "OBSERVED" if transaction_words[36] else "NOT_EXERCISED"),
                 "samples": busybox_samples,
                 "donor_entry_observations": 0, "native_fallback": 0,
                 "execution_ready": 0,
@@ -1441,8 +1463,14 @@ def main() -> int:
             "canonical_post_publication_execution": "PERSISTENT_EXECUTOR_PASS",
             "generic_irq_return_recovery": "PASS",
             "apic_timer_portal": timer_portal,
-            "different_digest_replacement": "PRIOR_PUSHED_REGRESSION_NOT_GATED",
-            "exact_transactional_rollback": "PRIOR_PUSHED_REGRESSION_NOT_GATED",
+            # Read from the successor's own committed transaction state,
+            # exactly as the counters reported below it.  Asserting these out
+            # of scope said nothing about the run; reporting what the epoch
+            # and rollback words actually hold says what it exercised.
+            "different_digest_replacement": (
+                "OBSERVED" if transaction_words[34] else "NOT_EXERCISED"),
+            "exact_transactional_rollback": (
+                "OBSERVED" if transaction_words[36] else "NOT_EXERCISED"),
             "replacement_transaction": {
                 "source_identity": replacement["source_identity"],
                 "source_digest": replacement["source_digest"],
