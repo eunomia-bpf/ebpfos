@@ -56,12 +56,22 @@ role_set = re.search(
     r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
 assert role_set, "role program-set target is absent"
 role_recipe = role_set.group(0)
-for value in ("upstream_jit_binding.py --role-set",
+for value in ("bind-successor-role-artifacts.py",
+              "role-artifacts.json",
               "entrypoint-continuation-contract.json",
               "entrypoint-program-set.json",
               "entrypoint-program-members.json",
               "runtime-continuation-edges.json"):
     assert value in role_recipe
+
+role_artifacts = re.search(
+    r"^selfhost-successor-role-artifacts:.*?"
+    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
+assert role_artifacts
+for value in ("build-successor-role-artifacts.py",
+              "SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER",
+              "SELFHOST_SUCCESSOR_COMPILER_OUT"):
+    assert value in role_artifacts.group(0)
 
 loader = (root / "scripts/build-selfhost-successor-donor-loader.sh").read_text()
 for source in ("ebpfos-selfhost-stage.c", "ebpfos-elf.c", "ebpfos-package.c",
