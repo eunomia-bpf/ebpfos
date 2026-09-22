@@ -44,6 +44,44 @@ chmod +x "$work/root/init"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) \
 	| gzip -9 >"$work/initramfs.gz"
 
+console="$work/console.log"
+set +e
 timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-kernel "$kernel_out/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \
-	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
+	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \
+	>"$console" 2>&1
+qemu_status=$?
+set -e
+cat "$console"
+
+if [ "$mode" = package ]; then
+	fail() {
+		printf 'COMPONENT_PACKAGE_TRANSACTION_KVM_FAIL %s\n' "$1"
+		tail -30 "$console"
+		exit 1
+	}
+	[ "$qemu_status" -eq 0 ] || [ "$qemu_status" -eq 124 ] ||
+		fail "qemu_status=$qemu_status"
+	grep -q 'PREPARED syscall/entry.one' "$console" ||
+		fail "first_member_not_loaded"
+	grep -q 'PREPARED syscall/entry.two' "$console" ||
+		fail "second_member_not_loaded"
+	grep -q 'PUBLISHED members=2 expected_epoch=7 target_epoch=8 publish_calls=1' \
+		"$console" || fail "atomic_publish_missing"
+	for stage in 0 1 2 3 4; do
+		grep -q "ROLLBACK stage=$stage visible_epoch=7 published=0" \
+			"$console" || fail "rollback_stage_$stage_missing"
+	done
+	grep -q 'MANIFEST_ROLLBACK errno=EKEYREJECTED published=0 fds=0' \
+		"$console" || fail "manifest_rollback_missing"
+	grep -q 'MEMBER_ROLLBACK errno=EKEYREJECTED published=0 fds=0' \
+		"$console" || fail "member_rollback_missing"
+	grep -q 'IDENTITY_ROLLBACK member=1 errno=EKEYREJECTED metadata_closed=1 partial_closed=1' \
+		"$console" || fail "identity_rollback_missing"
+	grep -q 'COMPONENT_PACKAGE_TRANSACTION_PASS .*continuation_exact=1 .*metadata_frozen=1' \
+		"$console" || fail "pass_token_missing"
+	printf 'COMPONENT_PACKAGE_TRANSACTION_KVM_PASS\n'
+	exit 0
+fi
+
+exit "$qemu_status"
