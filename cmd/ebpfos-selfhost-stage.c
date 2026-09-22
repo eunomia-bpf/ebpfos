@@ -397,15 +397,18 @@ static int load_package_artifacts(
 		fd = open(path, O_RDONLY | O_CLOEXEC);
 		if (fd < 0)
 			goto fail;
-		if (fstat(fd, &status) || !S_ISREG(status.st_mode) ||
-		    status.st_size <= 0 || (uintmax_t)status.st_size > SIZE_MAX ||
-		    (size_t)status.st_size != expected) {
+		if (fstat(fd, &status)) {
 			int saved_errno = errno;
 
-			if (!saved_errno)
-				saved_errno = EKEYREJECTED;
 			close(fd);
 			errno = saved_errno;
+			goto fail;
+		}
+		if (!S_ISREG(status.st_mode) || status.st_size <= 0 ||
+		    (uintmax_t)status.st_size > SIZE_MAX ||
+		    (size_t)status.st_size != expected) {
+			close(fd);
+			errno = EKEYREJECTED;
 			goto fail;
 		}
 		snapshot = malloc(expected);
