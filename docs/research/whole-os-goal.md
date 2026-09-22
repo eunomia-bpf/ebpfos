@@ -99,14 +99,33 @@ complex` (`BPF_COMPLEXITY_LIMIT_JMP_SEQ` is 8192 in
 `copy_strings`, byte-identical in both programs.
 
 This is a genuine frontier, not an artifact of the adapter: no projection
-family in the *aggregate* manifest names instruction 111889 either, and
-`bounded_byte_scan_loops` authentication covers only `strncat`, `strnchrnul`
-and `strnlen`, none of which is a component of this closure. The aggregate
-never reached it because it previously failed much earlier (131131) and
-because the unit is the first standalone program to run this component to
-exhaustion. The next step is to extend the generic bounded-loop projection to
-this authenticated loop shape (or prove no LLVM relation covers it and refuse
-it at compilation rather than at load), not to weaken the verifier.
+family in the *aggregate* manifest names instruction 111889 either. The
+aggregate never reached it because it previously failed much earlier (131131)
+and because the unit is the first standalone program to run this component to
+exhaustion.
+
+Resolved as an explicit proof obligation rather than a projection. The loop is
+`copy_strings`' inner page-chunk copy loop (`kernel/fs/exec.c:481-526`); a
+second loop in the same function (unit pc 162 / aggregate 111924, back to
+111827) is the same shape. `len` *is* bounded at `MAX_ARG_STRLEN` by
+`valid_arg_len`, but `MAX_ARG_STRLEN` is `PAGE_SIZE * 32` = 131072 and the
+verifier's unroll budget is `BPF_COMPLEXITY_LIMIT_JMP_SEQ` = 8192, so the loop
+is bounded yet not unrollable. No pointer-provenance relation names
+`copy_strings` at all -- it carries only `koperation-confined-pointer-argument`
+and `bounded-arena-pointer-argument` -- and it appears in none of the
+bounded-loop families, so the LLVM sidecar proves no iteration shape to lower.
+The `strnlen_user` word scan in the same closure *is* covered and is
+discharged, so the check discriminates.
+
+The generator now reports every backward edge whose owning component no
+bounded-loop projection covers, in the manifest's `unproven_bounded_loops`,
+with the unit and source instruction of the edge and the missing proof. The
+emitted program is unchanged; the obligation is named at compilation instead of
+surfacing as a load-time jump-complexity failure. The next step is to give the
+LLVM pass a relation for this copy loop shape (chunk-wise copy with a
+page-aligned remainder) and lower it finitely, or to drop this component from
+the unit closure; weakening the verifier or deleting the back edge is not a
+step.
 
 Never expose or commit assistant/GitHub credentials. Preserve unrelated work. If a
 dependency or experiment is blocked, continue with the nearest independent
