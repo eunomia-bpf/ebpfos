@@ -76,3 +76,38 @@ validation and discriminator check are not exercised here. When a real
 `bpf_ebpfos_executor_root_call` reaches a published provider, these same five
 claims apply unchanged to the returned frame, with `TWIN_NOOP` and `TWIN_B_AS_A`
 kept as the negative controls.
+
+## The stage's provider consumption, and where it stops
+
+Three checks cover what the selfhost stage does with the donor contract's
+provider set. Two pass; one fails on purpose.
+
+```sh
+# The published roots resolve to one coherent provider set.
+tests/component-provider-oracle/run-publication-provider-set.sh \
+    <donor-contract-dir> <result-dir-with-root-publication-transaction.bin>
+
+# The image's continuation segment agrees with the contract that names it.
+tests/component-provider-oracle/run-continuation-segment.sh <donor-contract-dir>
+
+# Why the providers cannot be prepared. Exits non-zero.
+tests/component-provider-oracle/run-package-link-abi.sh [kernel-dir]
+```
+
+`run-package-link-abi.sh` is a blocker demonstration, not a regression. The
+stage authenticates the provider set it is handed and cannot prepare it,
+for two reasons it measures rather than asserts:
+
+- `cmd/ebpfos-package.c` calls `qsort` (lines 320 and 500) and `strcspn`
+  (line 54). The stage is built `-nostdlib -static` against the kernel's
+  nolibc, which exports neither, so reproducing that link with the stage's own
+  flags leaves both unresolved.
+- `struct ebpfos_runtime_successor_publish` and `..._commit` carry an epoch and
+  a transaction digest and no provider or continuation field, so even a stage
+  that could prepare the set has nowhere to put the binding it verified.
+
+Neither is fixable from this lane: which objects the build links is
+`scripts/build-selfhost-successor-donor-loader.sh`, the two functions belong to
+nolibc and `cmd/ebpfos-package.c`, and the request layout is kernel uapi. The
+test passes and prints `EBPFOS_PACKAGE_LINK_ABI_RESOLVED` once the link
+succeeds.
