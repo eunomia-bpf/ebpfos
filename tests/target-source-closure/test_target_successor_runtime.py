@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "tools/component-gen"))
 
 import target_successor_runtime as RUNTIME  # noqa: E402
 import target_successor_executor as EXECUTOR  # noqa: E402
+import upstream_jit_binding as BINDING  # noqa: E402
 
 
 def kernel_continuation_edge_layout() -> tuple[int, dict[str, int]]:
@@ -135,13 +136,20 @@ def write_entrypoint_member(directory, index, image_sha, role, identity):
     request = directory / ("member%d.request.bin" % index)
     binding = directory / ("member%d.binding.json" % index)
     artifact.write_bytes(bytes((index, 0xA5)) * 64)
-    request.write_bytes(bytes((index, 0x5A)) * 32)
+    program = (bytes((0xB7, 0, 0, 0)) + index.to_bytes(4, "little") +
+               bytes((0x95, 0, 0, 0, 0, 0, 0, 0)))
+    request.write_bytes(BINDING.REQUEST_PREFIX.pack(
+        BINDING.REQUEST_MAGIC, BINDING.REQUEST_VERSION,
+        BINDING.REQUEST_PREFIX.size, len(program) // 8, 0,
+        BINDING.REQUEST_PREFIX.size) + program)
     binding.write_text(json.dumps({
         "artifact_kind": "ebpfos-upstream-jit-binding",
         "format_version": 1,
         "inputs": {"successor_image_manifest_sha256": image_sha,
                    "request_manifest_sha256": "sha256:" + "31" * 32,
-                   "program_sha256": "sha256:" + "32" * 32},
+                   "program_sha256":
+                       RUNTIME.source_component.sha256_bytes(
+                           program).removeprefix("sha256:")},
         "call_sites": {"total": 4, "real_pseudo_call": 4,
                        "placeholder_call": 0, "placeholder_mov": 0},
         "projected_call_sites": 0,
@@ -153,7 +161,7 @@ def write_entrypoint_member(directory, index, image_sha, role, identity):
     }))
     return {"artifact": str(artifact), "request": str(request),
             "binding": str(binding), "component_identity": identity,
-            "contract_digest": "sha256:" + "%02x" % (0xC0 + index) * 32,
+            "contract_digest": "sha256:" + "c0" * 32,
             "method_id": index, "role_type": role}
 
 
@@ -178,6 +186,19 @@ def check_entrypoint_program_set() -> None:
         assert members[0]["content_digest"] == RUNTIME.source_component \
             .sha256_bytes(pathlib.Path(first["artifact"]).read_bytes())
         assert members[0]["binding"]["artifact_bound"] is True
+        package_files = RUNTIME.component_package_files(members)
+        package = json.loads(package_files["component-package.json"])
+        assert sorted(package_files) == [
+            "component-member-000.bpf.bin",
+            "component-member-001.bpf.bin",
+            "component-package.json",
+        ]
+        assert package_files["component-member-000.bpf.bin"] == \
+            members[0]["program"]
+        assert [entry["role_type"] for entry in package["entrypoints"]] == \
+            [0x5150, 0x5151]
+        assert package["entrypoints"][0]["load_image_sha256"] == \
+            RUNTIME.packed_program_load_digest(members[0]["program"]).removeprefix("sha256:")
         digest = RUNTIME.entrypoint_program_set_digest(members)
         assert digest.startswith("sha256:")
         # Order and content are both inside the set identity.

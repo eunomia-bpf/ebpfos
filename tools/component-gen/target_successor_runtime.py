@@ -32,6 +32,7 @@ import target_immutable_ramfs
 import target_source_closure
 import target_successor_executor
 import target_successor_verifier
+import upstream_jit_binding
 import whole_image
 
 
@@ -733,6 +734,12 @@ def entrypoint_program_set(path: str | None, image_sha: str) \
         request = pathlib.Path(member["request"])
         if not artifact.is_file() or not request.is_file():
             fail("entrypoint program artifact or request is absent")
+        request_bytes = request.read_bytes()
+        program = upstream_jit_binding.role_program_request_program(
+            request_bytes)
+        program_digest = source_component.sha256_bytes(program)
+        if len(program) % 8 or not program:
+            fail("entrypoint request carries an invalid packed program")
         # The binding report is what ties a separately verified program to this
         # exact image; `upstream_jit_binding_summary` already refuses a report
         # produced from a different one, so the set reuses it unchanged.
@@ -741,6 +748,9 @@ def entrypoint_program_set(path: str | None, image_sha: str) \
             fail("entrypoint program set member has no binding report")
         if not binding["artifact_bound"]:
             fail("entrypoint program set member has no resolved artifact")
+        if binding["program_sha256"].removeprefix("sha256:") != \
+                program_digest.removeprefix("sha256:"):
+            fail("entrypoint binding names a different packed program")
         resolved.append({
             "component_identity": member["component_identity"],
             "role_type": role,
@@ -751,8 +761,70 @@ def entrypoint_program_set(path: str | None, image_sha: str) \
             "request_digest": source_component.sha256_bytes(
                 request.read_bytes()),
             "binding": binding,
+            "program": program,
         })
     return resolved
+
+
+def packed_program_load_digest(program: bytes) -> str:
+    """Mirror ebpfos_measure_load_image for one packed instruction array."""
+    if not program or len(program) % 8:
+        fail("packed component program has an invalid instruction extent")
+    measured = bytearray(program)
+    map_second = False
+    for offset in range(0, len(measured), 8):
+        code = measured[offset]
+        registers = measured[offset + 1]
+        instruction_offset = int.from_bytes(
+            measured[offset + 2:offset + 4], "little", signed=True)
+        source_register = registers >> 4
+        if (not map_second and code == BPF_LDDW and
+                source_register in {1, 2}):
+            measured[offset + 4:offset + 8] = bytes(4)
+            map_second = True
+        elif (map_second and code == 0 and registers == 0 and
+              instruction_offset == 0):
+            measured[offset + 4:offset + 8] = bytes(4)
+            map_second = False
+        else:
+            map_second = False
+    return source_component.sha256_bytes(bytes(measured))
+
+
+def component_package_files(
+        members: Sequence[Mapping[str, Any]] | None) -> dict[str, bytes]:
+    """Materialize the exact independently verified programs for the stage."""
+    if members is None:
+        return {}
+    if not members:
+        fail("component package names no member")
+    contracts = {member["contract_digest"] for member in members}
+    if len(contracts) != 1:
+        fail("component package members disagree on their contract")
+    entries = []
+    files: dict[str, bytes] = {}
+    for index, member in enumerate(members):
+        program = member.get("program")
+        if not isinstance(program, bytes) or not program or len(program) % 8:
+            fail("component package member has no packed program")
+        name = "component-member-%03d.bpf.bin" % index
+        files[name] = program
+        entries.append({
+            "section": "component-member-%03d" % index,
+            "symbol": "role-%016x" % member["role_type"],
+            "role_type": member["role_type"],
+            "methods": [member["method_id"]],
+            "load_image_sha256": packed_program_load_digest(
+                program).removeprefix("sha256:"),
+            "instructions": len(program) // 8,
+        })
+    files["component-package.json"] = source_component.canonical({
+        "format_version": 1,
+        "component": "successor",
+        "contract_sha256": next(iter(contracts)).removeprefix("sha256:"),
+        "entrypoints": entries,
+    })
+    return files
 
 
 def entrypoint_program_set_digest(members: Sequence[Mapping[str, Any]]) -> str:
@@ -6568,6 +6640,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-successor-runtime-", dir=output.parent))
     try:
+        component_files = component_package_files(entrypoint_programs)
+        for name, content in component_files.items():
+            (stage / name).write_bytes(content)
         runtime_path = stage / "successor-runtime.bin"
         runtime_path.write_bytes(buffer)
         (stage / "successor-executor-probe.bin").write_bytes(probe_buffer)
@@ -7086,6 +7161,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             }
             if count is not None:
                 artifacts[name]["records"] = count
+        for name in sorted(component_files):
+            path = stage / name
+            artifacts[name] = {
+                "file": name,
+                "bytes": path.stat().st_size,
+                "sha256": source_component.sha256_file(path),
+            }
         expected_relocations = (len(bpf_relocations) +
                                 len(koperation_relocations) +
                                 len(assembly_relocations) +

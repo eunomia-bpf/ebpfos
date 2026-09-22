@@ -85,6 +85,21 @@ if [ -n "${SELFHOST_SUCCESSOR_RUNTIME:-}" ] ||
 	mkdir -p "$STAGE/opt/ebpfos"
 	cp "$SELFHOST_SUCCESSOR_RUNTIME/successor-runtime.bin" \
 		"$STAGE/opt/ebpfos/successor-runtime.bin"
+	if [ -s "$SELFHOST_SUCCESSOR_RUNTIME/component-package.json" ]; then
+		cp "$SELFHOST_SUCCESSOR_RUNTIME/component-package.json" \
+			"$STAGE/opt/ebpfos/component-package.json"
+		component_members=0
+		for component_member in \
+			"$SELFHOST_SUCCESSOR_RUNTIME"/component-member-*.bpf.bin; do
+			[ -s "$component_member" ] || continue
+			cp "$component_member" "$STAGE/opt/ebpfos/"
+			component_members=$((component_members + 1))
+		done
+		[ "$component_members" -gt 0 ] || {
+			echo "successor component package has no members" >&2
+			exit 2
+		}
+	fi
 	cp "$SELFHOST_SUCCESSOR_DONOR_CONTRACT/root-publication-transaction.bin" \
 		"$STAGE/opt/ebpfos/root-publication-transaction.bin"
 	cp "$SELFHOST_SUCCESSOR_DONOR_LOADER" \
