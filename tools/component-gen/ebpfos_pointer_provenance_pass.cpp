@@ -180,6 +180,7 @@ unsigned long long LLVMGetArrayLength2(LLVMTypeRef);
   LLVMTypeRef LLVMInt8TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt32TypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMInt64TypeInContext(LLVMContextRef);
+LLVMTypeRef LLVMVoidTypeInContext(LLVMContextRef);
 LLVMTypeRef LLVMFunctionType(LLVMTypeRef, LLVMTypeRef *, unsigned, int);
 LLVMTypeRef LLVMPointerTypeInContext(LLVMContextRef, unsigned);
 unsigned LLVMCountParamTypes(LLVMTypeRef);
@@ -208,6 +209,8 @@ LLVMValueRef LLVMBuildSub(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
                           const char *);
 LLVMValueRef LLVMBuildAdd(LLVMBuilderRef, LLVMValueRef, LLVMValueRef,
                           const char *);
+LLVMValueRef LLVMBuildTrunc(LLVMBuilderRef, LLVMValueRef, LLVMTypeRef,
+                            const char *);
 LLVMValueRef LLVMBuildIntToPtr(LLVMBuilderRef, LLVMValueRef, LLVMTypeRef,
                                const char *);
 LLVMValueRef LLVMBuildICmp(LLVMBuilderRef, unsigned, LLVMValueRef,
@@ -562,6 +565,15 @@ struct ContinuationBoundary {
   std::vector<unsigned> exit_target_ordinals;
   std::vector<ContinuationCrossingValue> transition_values;
   std::vector<ContinuationOrderedEffect> ordered_effects;
+};
+
+struct NumericIteratorLowering {
+  LLVMValueRef function = nullptr;
+  unsigned header_ordinal = 0;
+  unsigned backedge_ordinal = 0;
+  unsigned scalar_bits = 0;
+  uint64_t minimum_progress = 0;
+  unsigned exit_edge_count = 0;
 };
 
 
@@ -8918,6 +8930,297 @@ std::vector<ContinuationBoundary> discover_continuation_boundaries(
     return boundaries;
 }
 
+// Replace a source-authenticated monotone countdown back edge with the
+// upstream numeric-iterator protocol. The source loop and every effect remain
+// in the same function/frame; the iterator contributes verifier convergence
+// only. No pointer or resource is placed in the iterator object.
+std::vector<NumericIteratorLowering> lower_numeric_iterator_countdowns(
+    LLVMContextRef context, LLVMModuleRef module) {
+    static constexpr unsigned llvm_add_opcode = 8;
+    static constexpr unsigned llvm_sub_opcode = 10;
+    static constexpr unsigned llvm_and_opcode = 23;
+    static constexpr unsigned llvm_integer_type_kind = 8;
+    static constexpr unsigned llvm_pointer_type_kind = 12;
+    static constexpr unsigned llvm_int_ne_predicate = 33;
+    static constexpr unsigned llvm_int_eq_predicate = 32;
+    static constexpr unsigned llvm_int_sgt_predicate = 38;
+    std::vector<NumericIteratorLowering> lowered;
+    const std::vector<ContinuationBoundary> boundaries =
+        discover_continuation_boundaries(module);
+    LLVMTypeRef i32 = LLVMInt32TypeInContext(context);
+    LLVMTypeRef i64 = LLVMInt64TypeInContext(context);
+    LLVMTypeRef pointer = LLVMPointerTypeInContext(context, 0);
+    LLVMTypeRef new_parameters[] = {pointer, i32, i32};
+    LLVMTypeRef one_pointer[] = {pointer};
+    LLVMTypeRef new_type = LLVMFunctionType(i32, new_parameters, 3, 0);
+    LLVMTypeRef next_type = LLVMFunctionType(pointer, one_pointer, 1, 0);
+    LLVMTypeRef destroy_type = LLVMFunctionType(
+        LLVMVoidTypeInContext(context), one_pointer, 1, 0);
+    LLVMValueRef iterator_new = LLVMGetNamedFunction(
+        module, "bpf_iter_num_new");
+    LLVMValueRef iterator_next = LLVMGetNamedFunction(
+        module, "bpf_iter_num_next");
+    LLVMValueRef iterator_destroy = LLVMGetNamedFunction(
+        module, "bpf_iter_num_destroy");
+    if (!iterator_new)
+        iterator_new = LLVMAddFunction(module, "bpf_iter_num_new", new_type);
+    if (!iterator_next)
+        iterator_next = LLVMAddFunction(module, "bpf_iter_num_next", next_type);
+    if (!iterator_destroy)
+        iterator_destroy = LLVMAddFunction(
+            module, "bpf_iter_num_destroy", destroy_type);
+
+    for (const ContinuationBoundary &boundary : boundaries) {
+        auto natural_loop_member = [&](LLVMBasicBlockRef candidate) {
+            if (candidate == boundary.header)
+                return true;
+            LLVMBasicBlockRef entry = LLVMGetFirstBasicBlock(boundary.function);
+            const bool dominated = entry == boundary.header ||
+                !block_reaches_avoiding(entry, candidate, boundary.header);
+            return dominated && block_reaches_avoiding(
+                candidate, boundary.latch, boundary.header);
+        };
+        auto normalized_positive = [&](LLVMValueRef value) {
+            if (!LLVMIsASelectInst(value))
+                return false;
+            LLVMValueRef condition = LLVMGetOperand(value, 0);
+            if (!LLVMIsAICmpInst(condition) ||
+                LLVMGetICmpPredicate(condition) != llvm_int_eq_predicate)
+                return false;
+            LLVMValueRef candidate = nullptr;
+            if (LLVMIsAConstantInt(LLVMGetOperand(condition, 0)) &&
+                LLVMConstIntGetZExtValue(LLVMGetOperand(condition, 0)) == 0)
+                candidate = LLVMGetOperand(condition, 1);
+            else if (LLVMIsAConstantInt(LLVMGetOperand(condition, 1)) &&
+                     LLVMConstIntGetZExtValue(LLVMGetOperand(condition, 1)) == 0)
+                candidate = LLVMGetOperand(condition, 0);
+            if (!candidate || LLVMGetOperand(value, 2) != candidate ||
+                !LLVMIsAConstantInt(LLVMGetOperand(value, 1)) ||
+                LLVMConstIntGetZExtValue(LLVMGetOperand(value, 1)) == 0 ||
+                !LLVMIsABinaryOperator(candidate) ||
+                LLVMGetInstructionOpcode(candidate) != llvm_and_opcode)
+                return false;
+            LLVMValueRef mask = nullptr;
+            for (unsigned operand = 0; operand < 2; ++operand)
+                if (LLVMIsAConstantInt(LLVMGetOperand(candidate, operand)))
+                    mask = LLVMGetOperand(candidate, operand);
+            return mask && LLVMConstIntGetZExtValue(mask) > 0 &&
+                   LLVMConstIntGetZExtValue(mask) <= 0x7fffffffULL;
+        };
+        auto guarded_positive = [&](LLVMValueRef phi,
+                                    LLVMBasicBlockRef progress_block) {
+            for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(
+                     boundary.function); block;
+                 block = LLVMGetNextBasicBlock(block)) {
+                LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+                if (!terminator || !LLVMIsABranchInst(terminator) ||
+                    LLVMGetNumSuccessors(terminator) != 2)
+                    continue;
+                LLVMValueRef compare = LLVMGetOperand(terminator, 0);
+                if (!LLVMIsAICmpInst(compare) ||
+                    LLVMGetICmpPredicate(compare) != llvm_int_sgt_predicate ||
+                    LLVMGetOperand(compare, 0) != phi ||
+                    !LLVMIsAConstantInt(LLVMGetOperand(compare, 1)) ||
+                    LLVMConstIntGetZExtValue(LLVMGetOperand(compare, 1)) != 0)
+                    continue;
+                if (natural_loop_member(LLVMGetSuccessor(terminator, 0)) &&
+                    !natural_loop_member(LLVMGetSuccessor(terminator, 1)) &&
+                    block_reaches(LLVMGetSuccessor(terminator, 0),
+                                  progress_block))
+                    return true;
+            }
+            return false;
+        };
+        LLVMValueRef chosen_phi = nullptr;
+        LLVMValueRef chosen_initial = nullptr;
+        unsigned chosen_bits = 0;
+        unsigned matches = 0;
+        for (LLVMValueRef phi = LLVMGetFirstInstruction(boundary.header);
+             phi && LLVMIsAPHINode(phi); phi = LLVMGetNextInstruction(phi)) {
+            LLVMTypeRef type = LLVMTypeOf(phi);
+            if (LLVMGetTypeKind(type) != llvm_integer_type_kind ||
+                LLVMCountIncoming(phi) != 2)
+                continue;
+            unsigned latch_index = 2;
+            for (unsigned index = 0; index < 2; ++index)
+                if (LLVMGetIncomingBlock(phi, index) == boundary.latch)
+                    latch_index = index;
+            if (latch_index == 2)
+                continue;
+            LLVMValueRef progress = LLVMGetIncomingValue(phi, latch_index);
+            LLVMValueRef initial = LLVMGetIncomingValue(phi, 1 - latch_index);
+            // LLVM may schedule the next countdown value in the header when
+            // it dominates the latch (the value still enters the phi solely
+            // from that latch). Requiring textual placement in the latch
+            // would reject the same SSA recurrence after harmless scheduling.
+            if (!LLVMIsABinaryOperator(progress) ||
+                !block_reaches(LLVMGetInstructionParent(progress),
+                               boundary.latch) ||
+                LLVMGetNumOperands(progress) != 2)
+                continue;
+            const unsigned opcode = LLVMGetInstructionOpcode(progress);
+            bool decrement_one = false;
+            if (opcode == llvm_sub_opcode && LLVMGetOperand(progress, 0) == phi &&
+                LLVMIsAConstantInt(LLVMGetOperand(progress, 1)) &&
+                LLVMConstIntGetZExtValue(LLVMGetOperand(progress, 1)) == 1)
+                decrement_one = true;
+            if (opcode == llvm_sub_opcode && LLVMGetOperand(progress, 0) == phi &&
+                LLVMIsACallInst(LLVMGetOperand(progress, 1))) {
+                LLVMValueRef decrement = LLVMGetOperand(progress, 1);
+                LLVMValueRef callee = LLVMGetCalledValue(decrement);
+                LLVMValueRef other = nullptr;
+                if (callee && LLVMIsAFunction(callee) &&
+                    name(callee).rfind("llvm.umin.", 0) == 0 &&
+                    LLVMGetNumArgOperands(decrement) == 2) {
+                    if (LLVMGetArgOperand(decrement, 0) == phi)
+                        other = LLVMGetArgOperand(decrement, 1);
+                    else if (LLVMGetArgOperand(decrement, 1) == phi)
+                        other = LLVMGetArgOperand(decrement, 0);
+                }
+                decrement_one = other && normalized_positive(other) &&
+                    guarded_positive(phi, LLVMGetInstructionParent(progress));
+            }
+            if (opcode == llvm_add_opcode) {
+                LLVMValueRef other = nullptr;
+                if (LLVMGetOperand(progress, 0) == phi)
+                    other = LLVMGetOperand(progress, 1);
+                else if (LLVMGetOperand(progress, 1) == phi)
+                    other = LLVMGetOperand(progress, 0);
+                decrement_one = other && LLVMIsAConstantInt(other) &&
+                    LLVMConstIntGetSExtValue(other) == -1;
+            }
+            if (!decrement_one)
+                continue;
+            const unsigned bits = LLVMGetIntTypeWidth(type);
+            if (bits == 32) {
+                chosen_initial = initial;
+            } else if (bits == 64 && LLVMIsAZExtInst(initial) &&
+                       LLVMGetTypeKind(LLVMTypeOf(LLVMGetOperand(initial, 0))) ==
+                           llvm_integer_type_kind &&
+                       LLVMGetIntTypeWidth(LLVMTypeOf(LLVMGetOperand(initial, 0))) ==
+                           32) {
+                chosen_initial = LLVMGetOperand(initial, 0);
+            } else {
+                continue;
+            }
+            chosen_phi = phi;
+            chosen_bits = bits;
+            ++matches;
+        }
+        if (matches != 1 || !chosen_phi || !chosen_initial ||
+            boundary.entry_edge_count != 1 ||
+            !LLVMIsABranchInst(boundary.backedge) ||
+            LLVMGetNumSuccessors(boundary.backedge) != 2 ||
+            LLVMGetNumOperands(boundary.backedge) < 1)
+            continue;
+
+        LLVMBasicBlockRef preheader = nullptr;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(boundary.function);
+             block; block = LLVMGetNextBasicBlock(block)) {
+            LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+            if (!terminator || block == boundary.latch)
+                continue;
+            for (unsigned successor = 0;
+                 successor < LLVMGetNumSuccessors(terminator); ++successor)
+                if (LLVMGetSuccessor(terminator, successor) == boundary.header) {
+                    if (preheader && preheader != block)
+                        preheader = nullptr;
+                    else
+                        preheader = block;
+                }
+        }
+        if (!preheader)
+            continue;
+
+        LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+        LLVMValueRef entry_first = LLVMGetFirstInstruction(
+            LLVMGetFirstBasicBlock(boundary.function));
+        LLVMPositionBuilderBefore(builder, entry_first);
+        LLVMValueRef iterator = LLVMBuildAlloca(builder, i64,
+                                                "ebpfos.numeric.iterator");
+        LLVMValueRef preheader_terminator = LLVMGetBasicBlockTerminator(preheader);
+        LLVMPositionBuilderBefore(builder, preheader_terminator);
+        LLVMValueRef zero = LLVMConstInt(i32, 0, 0);
+        LLVMValueRef new_arguments[] = {iterator, zero, chosen_initial};
+        LLVMBuildCall2(builder, new_type, iterator_new, new_arguments, 3, "");
+
+        LLVMPositionBuilderBefore(builder, boundary.backedge);
+        LLVMValueRef next_arguments[] = {iterator};
+        LLVMValueRef next = LLVMBuildCall2(
+            builder, next_type, iterator_next, next_arguments, 1,
+            "ebpfos.numeric.next");
+        LLVMValueRef has_next = LLVMBuildICmp(
+            builder, llvm_int_ne_predicate, next, LLVMConstNull(pointer),
+            "ebpfos.numeric.has_next");
+        LLVMValueRef original_condition = LLVMGetOperand(boundary.backedge, 0);
+        LLVMValueRef combined = LLVMBuildAnd(
+            builder, original_condition, has_next,
+            "ebpfos.numeric.source_and_iterator");
+        LLVMSetOperand(boundary.backedge, 0, combined);
+
+        // Every edge leaving the cycle gets its own destroy block. Updating
+        // target phis preserves the source CFG value selection exactly.
+        std::vector<LLVMBasicBlockRef> members;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(boundary.function);
+             block; block = LLVMGetNextBasicBlock(block))
+            if (natural_loop_member(block))
+                members.push_back(block);
+        auto member = [&](LLVMBasicBlockRef block) {
+            return std::find(members.begin(), members.end(), block) !=
+                   members.end();
+        };
+        unsigned exit_edges = 0;
+        for (LLVMBasicBlockRef block : members) {
+            LLVMValueRef terminator = LLVMGetBasicBlockTerminator(block);
+            const unsigned successors = LLVMGetNumSuccessors(terminator);
+            for (unsigned successor = 0; successor < successors; ++successor) {
+                LLVMBasicBlockRef target = LLVMGetSuccessor(terminator, successor);
+                if (member(target))
+                    continue;
+                LLVMBasicBlockRef cleanup = LLVMAppendBasicBlockInContext(
+                    context, boundary.function, "ebpfos.numeric.destroy");
+                LLVMSetSuccessor(terminator, successor, cleanup);
+                for (LLVMValueRef phi = LLVMGetFirstInstruction(target);
+                     phi && LLVMIsAPHINode(phi);) {
+                    LLVMValueRef next_phi = LLVMGetNextInstruction(phi);
+                    const unsigned count = LLVMCountIncoming(phi);
+                    std::vector<LLVMValueRef> values(count);
+                    std::vector<LLVMBasicBlockRef> blocks(count);
+                    bool changed = false;
+                    for (unsigned incoming = 0; incoming < count; ++incoming) {
+                        values[incoming] = LLVMGetIncomingValue(phi, incoming);
+                        blocks[incoming] = LLVMGetIncomingBlock(phi, incoming);
+                        if (blocks[incoming] == block) {
+                            blocks[incoming] = cleanup;
+                            changed = true;
+                        }
+                    }
+                    if (changed) {
+                        LLVMPositionBuilderBefore(builder, phi);
+                        LLVMValueRef replacement = LLVMBuildPhi(
+                            builder, LLVMTypeOf(phi), "ebpfos.numeric.exit");
+                        LLVMAddIncoming(replacement, values.data(),
+                                        blocks.data(), count);
+                        LLVMReplaceAllUsesWith(phi, replacement);
+                        LLVMInstructionEraseFromParent(phi);
+                    }
+                    phi = next_phi;
+                }
+                LLVMPositionBuilderAtEnd(builder, cleanup);
+                LLVMBuildCall2(builder, destroy_type, iterator_destroy,
+                               next_arguments, 1, "");
+                LLVMBuildBr(builder, target);
+                ++exit_edges;
+            }
+        }
+        LLVMDisposeBuilder(builder);
+        lowered.push_back({boundary.function, boundary.header_ordinal,
+                           boundary.backedge_ordinal, chosen_bits, 1,
+                           exit_edges});
+    }
+    return lowered;
+}
+
 
 void emit_continuation_boundaries(
     std::ostream &out, const std::vector<ContinuationBoundary> &boundaries) {
@@ -11705,6 +12008,13 @@ guard_arena_offset(context, builder, relation.null_compare,
   const std::vector<GuardedDevirtualization> guarded_devirtualizations =
       devirtualize_precise_indirect_calls(module, indirect_call_targets);
 
+  // Numeric iterators are an upstream verifier convergence mechanism, not a
+  // semantic projection: source effects and loop-carried pointer ownership
+  // stay in this function, while the authenticated scalar countdown limits
+  // the recognized back edge.
+  const std::vector<NumericIteratorLowering> numeric_iterator_lowerings =
+      lower_numeric_iterator_countdowns(context, module);
+
   if (LLVMPrintModuleToFile(module, transformed_output.c_str(), &message)) {
     const std::string detail =
         message ? message : "cannot write transformed LLVM IR";
@@ -11908,6 +12218,64 @@ guard_arena_offset(context, builder, relation.null_compare,
   emit_arena_pointer_arguments(sidecar, arena_pointer_arguments,
                                runtime_virtual_base, runtime_bytes);
   emit_continuation_boundaries(sidecar, continuation_boundaries);
+  sidecar << "  \"numeric_iterator_lowerings\": [\n";
+  for (size_t index = 0; index < numeric_iterator_lowerings.size(); ++index) {
+    const NumericIteratorLowering &relation = numeric_iterator_lowerings[index];
+    sidecar << "    {\n"
+            << "      \"backedge_instruction_ordinal\": "
+            << relation.backedge_ordinal << ",\n"
+            << "      \"effect_order\": \"source-cfg-preserved\",\n"
+            << "      \"exit_edge_count\": " << relation.exit_edge_count
+            << ",\n"
+            << "      \"fail_closed_on_ambiguity\": true,\n"
+            << "      \"function\": \"" << escape(name(relation.function))
+            << "\",\n"
+            << "      \"header_instruction_ordinal\": "
+            << relation.header_ordinal << ",\n"
+            << "      \"minimum_progress\": "
+            << relation.minimum_progress << ",\n"
+            << "      \"pointer_transport\": \"none-same-frame\",\n"
+            << "      \"relation_kind\": "
+               "\"upstream-numeric-iterator-countdown\",\n"
+            << "      \"scalar_bits\": " << relation.scalar_bits << ",\n"
+            << "      \"transform\": \"llvm-upstream-numeric-iterator\"\n"
+            << "    }"
+            << (index + 1 == numeric_iterator_lowerings.size() ? "\n" : ",\n");
+  }
+  sidecar << "  ],\n";
+  sidecar << "  \"numeric_iterator_kfuncs\": [\n";
+  if (!numeric_iterator_lowerings.empty()) {
+    const char *symbols[] = {"bpf_iter_num_new", "bpf_iter_num_next",
+                             "bpf_iter_num_destroy"};
+    for (unsigned symbol_index = 0; symbol_index < 3; ++symbol_index) {
+      LLVMValueRef function = LLVMGetNamedFunction(module,
+                                                    symbols[symbol_index]);
+      unsigned calls = 0;
+      for (LLVMUseRef use = function ? LLVMGetFirstUse(function) : nullptr;
+           use; use = LLVMGetNextUse(use)) {
+        LLVMValueRef user = LLVMGetUser(use);
+        if (LLVMIsACallInst(user) && LLVMGetCalledValue(user) == function)
+          ++calls;
+      }
+      if (!calls)
+        fail("numeric iterator lowering lost a required kfunc call");
+      const uint32_t id = unique_btf_id(dump, "FUNC", symbols[symbol_index]);
+      sidecar << "    {\n"
+              << "      \"fail_closed_on_ambiguity\": true,\n"
+              << "      \"identity\": \"llvm-upstream-numeric-iterator-kfunc:"
+              << symbols[symbol_index] << ":" << id << "\",\n"
+              << "      \"kfunc_btf_id\": " << id << ",\n"
+              << "      \"kfunc_call_count\": " << calls << ",\n"
+              << "      \"kfunc_symbol\": \"" << symbols[symbol_index]
+              << "\",\n"
+              << "      \"relation_kind\": "
+                 "\"upstream-numeric-iterator-kfunc\",\n"
+              << "      \"relocation_symbol\": \""
+              << symbols[symbol_index] << "\"\n"
+              << "    }" << (symbol_index == 2 ? "\n" : ",\n");
+    }
+  }
+  sidecar << "  ],\n";
   emit_arena_owned_pointer_returns(sidecar, arena_owned_pointer_returns);
   emit_guarded_pointer_integer_conversions(
       sidecar, guarded_pointer_integer_conversions);
