@@ -33,9 +33,11 @@ SELFHOST_SUCCESSOR_VERIFIER ?= $(ROOT)/.build/selfhost-successor-verifier
 SELFHOST_SUCCESSOR_EXECUTOR ?= $(ROOT)/.build/selfhost-successor-executor
 SELFHOST_SUCCESSOR_RUNTIME ?= $(ROOT)/.build/selfhost-successor-runtime
 SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET ?= $(ROOT)/.build/selfhost-successor-role-program-set
-SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM ?=
-SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS ?=
-SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT ?=
+SELFHOST_SUCCESSOR_ROLE_UNIT_DIR ?=
+SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS ?= $(ROOT)/.build/selfhost-successor-role-unit
+SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM ?= $(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS)/unit-program.bin
+SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS ?= $(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS)/unit-subprograms.json
+SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT ?= $(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS)/unit-layout.json
 SELFHOST_SUCCESSOR_ROLE_ARTIFACT_ARGS ?=
 SELFHOST_SUCCESSOR_ROLE_REQUEST_MANIFEST_ARGS ?=
 SELFHOST_SUCCESSOR_VERIFIER_SOURCE_SHA256 ?=
@@ -88,7 +90,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-contract-source-image selfhost-successor-entrypoint-contracts selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-immutable-ramfs selfhost-successor-component-inputs selfhost-successor-role-program-set selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check selfhost-successor-stage-precondition-check elf-program-set-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-contract-source-image selfhost-successor-entrypoint-contracts selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-immutable-ramfs selfhost-successor-component-inputs selfhost-successor-role-unit selfhost-successor-role-program-set selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check selfhost-successor-stage-precondition-check elf-program-set-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -322,7 +324,13 @@ selfhost-successor-component-inputs:
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" || { echo "authenticated entrypoint role contract is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT)" || { echo "authenticated continuation edge contract is required" >&2; exit 2; }
 
-selfhost-successor-role-program-set: selfhost-successor-load-image
+selfhost-successor-role-unit:
+	@test -n "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)" || { echo "SELFHOST_SUCCESSOR_ROLE_UNIT_DIR must name an authenticated component verifier unit" >&2; exit 2; }
+	@python3 scripts/derive-successor-role-unit.py \
+		--unit-directory "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)" \
+		--output "$(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS)"
+
+selfhost-successor-role-program-set: selfhost-successor-load-image selfhost-successor-role-unit
 	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM)" || { echo "authenticated role unit program is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS)" || { echo "authenticated role subprogram table is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT)" || { echo "authenticated role unit layout is required" >&2; exit 2; }
