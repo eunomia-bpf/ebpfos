@@ -28,6 +28,8 @@ SELFHOST_SUCCESSOR_PORTALS ?= $(ROOT)/.build/selfhost-successor-portals
 SELFHOST_SUCCESSOR_VERIFIER ?= $(ROOT)/.build/selfhost-successor-verifier
 SELFHOST_SUCCESSOR_EXECUTOR ?= $(ROOT)/.build/selfhost-successor-executor
 SELFHOST_SUCCESSOR_RUNTIME ?= $(ROOT)/.build/selfhost-successor-runtime
+SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET ?=
+SELFHOST_SUCCESSOR_CONTINUATION_EDGES ?=
 SELFHOST_SUCCESSOR_DONOR_CONTRACT ?= $(ROOT)/.build/selfhost-successor-donor-contract
 SELFHOST_SUCCESSOR_DONOR_LOADER ?= $(ROOT)/.build/selfhost-successor-donor-loader
 SELFHOST_DONOR_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-donor
@@ -282,12 +284,17 @@ selfhost-successor-immutable-ramfs:
 		"$(SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS)"
 
 selfhost-successor-runtime: selfhost-successor-executor $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),selfhost-successor-immutable-ramfs)
+	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" || { echo "authenticated entrypoint program set is required" >&2; exit 2; }
+	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" || { echo "authenticated continuation edges are required" >&2; exit 2; }
 	@python3 tools/component-gen/target_successor_runtime.py \
 		--successor-image "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)" \
 		--portals "$(SELFHOST_SUCCESSOR_PORTALS)" \
 		--verifier "$(SELFHOST_SUCCESSOR_VERIFIER)" \
 		--executor "$(SELFHOST_SUCCESSOR_EXECUTOR)" \
 		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
+		--entrypoint-program-set "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" \
+		--continuation-edges "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" \
+		--cpu-count 4 \
 		--busybox "$(SELFHOST_SUCCESSOR_BUSYBOX)" $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),--immutable-ramfs "$(SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS)" --workload-fixtures "$(SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES)" --workload-id "$(SELFHOST_SUCCESSOR_WORKLOAD_ID)") \
 		--output "$(SELFHOST_SUCCESSOR_RUNTIME)"
 
