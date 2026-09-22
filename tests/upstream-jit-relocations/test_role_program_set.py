@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Check that role programs bind one real artifact per designated role."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+import struct
+import sys
+import tempfile
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/component-gen"))
+
+import upstream_jit_artifact as ARTIFACT  # noqa: E402
+import upstream_jit_binding as BINDING  # noqa: E402
+
+VERIFIER_SHA = "11" * 32
+JIT_SHA = "22" * 32
+
+
+def instruction(opcode: int, registers: int, offset: int, immediate: int) -> bytes:
+    return struct.pack("<BBhi", opcode, registers, offset, immediate)
+
+
+def build_artifact(request: bytes, *, translated: bytes, code: bytes = b"\x90" * 8,
+                   relocation_kind: int | None = None,
+                   version: int = 4, program_id: int = 7,
+                   corrupt_magic: bool = False,
+                   entry_address: int = 0xFFFFFFFFC0000000) -> bytes:
+    """Emit a real artifact in the committed export format."""
+    magic = {3: b"EBPFJIT3", 4: b"EBPFJIT4"}[version]
+    layout = {3: ARTIFACT.HEADER_V3, 4: ARTIFACT.HEADER}[version]
+    table = ARTIFACT.FUNCTION.pack(entry_address, 0, len(code), 0)
+    relocations = b""
+    if relocation_kind is not None:
+        relocations = ARTIFACT.RELOCATION.pack(
+            0, relocation_kind, 8, 0x1234, 0, 0, b"\0" * 48)
+    exceptions = b""
+    head = [
+        magic, version, layout.size, 1, 1, program_id, 0,
+        len(request), len(translated), len(code), entry_address,
+        0, 0, 0, 0, b"\0" * 8,
+        hashlib.sha256(request).digest(),
+        hashlib.sha256(translated).digest(),
+        hashlib.sha256(code).digest(),
+        VERIFIER_SHA.encode() + b"\0", JIT_SHA.encode() + b"\0", bytes(6),
+        1, ARTIFACT.FUNCTION.size, hashlib.sha256(table).digest(),
+        len(relocations) // ARTIFACT.RELOCATION.size, ARTIFACT.RELOCATION.size,
+        hashlib.sha256(relocations).digest(),
+    ]
+    if version >= 4:
+        head += [0, ARTIFACT.EXCEPTION.size, hashlib.sha256(exceptions).digest()]
+    body = layout.pack(*head) + table + code + translated + relocations + \
+        exceptions
+    if corrupt_magic:
+        body = b"EBPFJIT9" + body[8:]
+    return body
+
+
+def contract(identities):
+    """The image-side contract these role programs must bind back to."""
+    roles = [{"component_identity": identity, "role_type": 0x5150 + index,
+              "method_id": index,
+              "contract_digest": "sha256:" + ("%02x" % (0xC0 + index)) * 32}
+             for index, identity in enumerate(identities)]
+    edges = [{"source_component_identity": "sha256:" + "99" * 32,
+              "destination_component_identity": role["component_identity"],
+              "destination_role_type": role["role_type"],
+              "destination_method_id": role["method_id"],
+              "destination_contract_digest": role["contract_digest"]}
+             for role in roles]
+    return {"roles": roles, "edges": edges}
+
+
+def resolve(members, designated):
+    return BINDING.role_program_members(
+        designated, members, verifier_source_sha256=VERIFIER_SHA,
+        jit_source_sha256=JIT_SHA)
+
+
+def main() -> int:
+    first = "sha256:" + "11" * 32
+    second = "sha256:" + "22" * 32
+    real = instruction(0x85, 0x10, 0, 4) + instruction(0x95, 0, 0, 0)
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+
+        def member(index, identity, **artifact_args):
+            request = b"request-%d" % index
+            request_path = directory / ("r%d.bin" % index)
+            artifact_path = directory / ("a%d.bin" % index)
+            request_path.write_bytes(request)
+            artifact_args.setdefault("translated", real)
+            artifact_path.write_bytes(build_artifact(
+                request, code=bytes([0x90 + index]) * 8, **artifact_args))
+            return {"component_identity": identity,
+                    "artifact": str(artifact_path),
+                    "request": str(request_path)}
+
+        designated = contract([first, second])
+        members = [member(1, first), member(2, second)]
+        resolved = resolve(members, designated)
+        assert [value["role_type"] for value in resolved] == [0x5150, 0x5151]
+        # The handle and contract come from the image, the content from disk.
+        assert resolved[0]["contract_digest"] == \
+            designated["roles"][0]["contract_digest"]
+        assert resolved[0]["content_digest"] == "sha256:" + hashlib.sha256(
+            pathlib.Path(members[0]["artifact"]).read_bytes()).hexdigest()
+        assert resolved[0]["request_digest"] != resolved[1]["request_digest"]
+        assert resolved[0]["artifact_version"] == 4
+        assert resolved[0]["native_functions"] == 1
+
+        # A real relocation kind is carried; an undescribed one is refused.
+        described = [member(3, first)]
+        described[0] = member(3, first,
+                              relocation_kind=ARTIFACT.RELOC_ARENA_BASE)
+        one = contract([first])
+        assert resolve(described, one)[0]["relocations"] == 1
+
+        # Version 3 already carries the relocation table, so it is placeable
+        # and is accepted; only an export older than that cannot be placed.
+        assert resolve([member(15, first, version=3)], one)[0][
+            "artifact_version"] == 3
+
+        placeholder = instruction(0x85, 0, 0, BINDING.BPF_FUNC_KTIME_GET_NS) + \
+            instruction(0x95, 0, 0, 0)
+        assert BINDING.role_program_placeholders(placeholder) == 1
+        assert BINDING.role_program_placeholders(real) == 0
+
+        shared = member(9, first)
+        duplicate_artifact = dict(member(10, second),
+                                  artifact=shared["artifact"])
+        duplicate_request = dict(member(11, second), request=shared["request"])
+        refusals = (
+            ("no member", [], designated),
+            ("a missing role", [members[0]], designated),
+            ("an undesignated component",
+             [member(4, "sha256:" + "33" * 32)], one),
+            ("one component twice", [member(5, first), member(6, first)],
+             contract([first])),
+            ("a discard marker",
+             [member(7, first, translated=placeholder)], one),
+            ("an undescribed operand",
+             [member(8, first,
+                     relocation_kind=ARTIFACT.RELOC_UNDESCRIBED)], one),
+            ("an unreadable ABI", [member(12, first, corrupt_magic=True)],
+             one),
+            ("a shared artifact", [shared, duplicate_artifact], designated),
+            ("a shared request", [shared, duplicate_request], designated),
+            ("an absent artifact",
+             [dict(member(13, first), artifact=str(directory / "gone.bin"))],
+             one),
+            ("an incomplete member", [{"component_identity": first}], one),
+        )
+        for label, records, designation in refusals:
+            try:
+                resolve(records, designation)
+            except (BINDING.BindingError, ARTIFACT.ArtifactError, ValueError):
+                continue
+            raise AssertionError("role program set admitted " + label)
+
+        # A role the chain never enters is not a publishable program.
+        unreachable = dict(contract([first]))
+        unreachable["edges"] = [dict(unreachable["edges"][0],
+                                     destination_component_identity=second)]
+        try:
+            resolve([member(14, first)], unreachable)
+        except BINDING.BindingError:
+            pass
+        else:
+            raise AssertionError("role program set admitted an unreached role")
+    print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
+          "image_contract_binding=PASS placeholder_refusal=PASS "
+          "aggregate_reuse_refusal=PASS abi_refusal=PASS native_fallback=0")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

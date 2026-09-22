@@ -216,6 +216,137 @@ def bind(manifest: Mapping[str, Any], program: bytes, *,
     }
 
 
+ROLE_MEMBER_REQUIRED = {"artifact", "component_identity", "request"}
+# Version 2 carries no relocation table, so nothing can say where its absolute
+# operands are and its image cannot be placed.  A role program has to be
+# placeable on its own, so the older ABI is refused here rather than at
+# placement, where the cause would be a missing table rather than an old
+# export.
+ROLE_MINIMUM_ARTIFACT_VERSION = 3
+
+
+def role_program_placeholders(translated: bytes) -> int:
+    """Count the discard markers left in the bytes upstream actually verified.
+
+    The generator replaces a call it cannot lower with `bpf_ktime_get_ns`, so
+    that helper appearing in a role program means the program upstream
+    verified is not the program the component describes.  This reads the
+    artifact's own translated BPF, not a record about it.
+
+    Only the call form is decided here.  A `MOV` immediate is a placeholder
+    only at a site the generator recorded as a call, and this module is not
+    given those sites, so it does not guess at them: `classify` remains the
+    consumer that answers that question against a manifest.
+    """
+    markers = 0
+    for index in range(len(translated) // 8):
+        opcode, registers, _, immediate = INSTRUCTION.unpack_from(
+            translated, index * 8)
+        if (opcode == BPF_CALL and registers >> 4 == 0 and
+                immediate == BPF_FUNC_KTIME_GET_NS):
+            markers += 1
+    return markers
+
+
+def role_program_members(contract: Mapping[str, Any],
+                         members: Sequence[Mapping[str, Any]], *,
+                         verifier_source_sha256: str,
+                         jit_source_sha256: str,
+                         read: Any = None) -> list[dict[str, Any]]:
+    """Materialise one independently verified program per designated role.
+
+    The image designates roles and authenticates the crossings into them, but
+    a designation is not a program.  This binds a real upstream artifact to
+    each one and carries the image's handle and contract digest forward, so
+    what the runtime publishes is the artifact that was actually verified for
+    that role and not an aggregate the roles were carved out of afterwards.
+
+    Every designated role must be present and every member must be reachable
+    as a continuation destination: a role nothing enters cannot be entered
+    after publication either, and admitting one would publish an unreachable
+    program as though the chain were complete.
+    """
+    if read is None:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        import upstream_jit_artifact
+        read = upstream_jit_artifact.read_artifact
+    roles = contract.get("roles")
+    edges = contract.get("edges")
+    if not isinstance(roles, list) or not roles or \
+            not isinstance(edges, list) or not edges:
+        fail("role program set needs an authenticated image contract")
+    by_identity = {role["component_identity"]: role for role in roles}
+    if len(by_identity) != len(roles):
+        fail("image contract designates one component twice")
+    destinations = {edge["destination_component_identity"] for edge in edges}
+    if not isinstance(members, Sequence) or isinstance(members, (str, bytes)):
+        fail("role program members are not a sequence")
+    resolved: list[dict[str, Any]] = []
+    seen_identities: set[str] = set()
+    seen_artifacts: set[str] = set()
+    seen_requests: set[str] = set()
+    for member in members:
+        if not isinstance(member, Mapping) or \
+                set(member) != ROLE_MEMBER_REQUIRED:
+            fail("role program member is incomplete")
+        identity = member["component_identity"]
+        role = by_identity.get(identity)
+        if role is None:
+            fail("role program names a component this image did not designate")
+        if identity not in destinations:
+            fail("role program is not a continuation destination")
+        if identity in seen_identities:
+            fail("role program set binds one component twice")
+        seen_identities.add(identity)
+        artifact_path = pathlib.Path(member["artifact"])
+        request_path = pathlib.Path(member["request"])
+        if not artifact_path.is_file() or not request_path.is_file():
+            fail("role program artifact or request is absent")
+        data = artifact_path.read_bytes()
+        request = request_path.read_bytes()
+        content_digest = "sha256:" + hashlib.sha256(data).hexdigest()
+        request_digest = "sha256:" + hashlib.sha256(request).hexdigest()
+        # Two roles sharing one artifact or one request would be an aggregate
+        # split after the fact, not programs verified independently.
+        if content_digest in seen_artifacts:
+            fail("role program set reuses one artifact for two roles")
+        if request_digest in seen_requests:
+            fail("role program set reuses one request for two roles")
+        seen_artifacts.add(content_digest)
+        seen_requests.add(request_digest)
+        frozen = read(
+            data, request,
+            artifact_sha256=hashlib.sha256(data).hexdigest(),
+            verifier_source_sha256=verifier_source_sha256,
+            jit_source_sha256=jit_source_sha256)
+        if frozen.version < ROLE_MINIMUM_ARTIFACT_VERSION:
+            fail("role program artifact predates the relocation table ABI")
+        undescribed = [relocation for relocation in frozen.relocations
+                       if relocation.kind_name == "undescribed_emission"]
+        if undescribed:
+            fail("role program carries an operand the emitter could not describe")
+        markers = role_program_placeholders(frozen.translated_bpf)
+        if markers:
+            fail("role program still contains a discard marker")
+        resolved.append({
+            "component_identity": identity,
+            "role_type": role["role_type"],
+            "method_id": role["method_id"],
+            "contract_digest": role["contract_digest"],
+            "content_digest": content_digest,
+            "request_digest": request_digest,
+            "artifact": str(artifact_path),
+            "request": str(request_path),
+            "native_functions": len(frozen.functions),
+            "relocations": len(frozen.relocations),
+            "artifact_version": frozen.version,
+        })
+    absent = sorted(set(by_identity) - seen_identities)
+    if absent:
+        fail("image designated a role with no program: " + absent[0])
+    return resolved
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--request-manifest", required=True)
