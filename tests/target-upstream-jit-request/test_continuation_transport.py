@@ -248,6 +248,62 @@ class ContinuationTransportTest(unittest.TestCase):
             request.continuation_transport_candidates([broken])
 
 
+class NumericIteratorKfuncTest(unittest.TestCase):
+    def records(self):
+        values = []
+        for index, symbol in enumerate((
+                "bpf_iter_num_destroy", "bpf_iter_num_new",
+                "bpf_iter_num_next"), 10):
+            values.append({
+                "fail_closed_on_ambiguity": True,
+                "identity": "llvm-upstream-numeric-iterator-kfunc:" +
+                            symbol + ":" + str(index),
+                "kfunc_btf_id": index,
+                "kfunc_call_count": 2,
+                "kfunc_symbol": symbol,
+                "relation_kind": "upstream-numeric-iterator-kfunc",
+                "relocation_symbol": symbol,
+            })
+        return values
+
+    def test_complete_upstream_iterator_vocabulary_is_accepted(self):
+        records = self.records()
+        self.assertEqual(request.validate_numeric_iterator_kfuncs(
+            records, [{"authenticated": True}]), records)
+
+    def test_missing_destroy_is_rejected(self):
+        with self.assertRaisesRegex(request.RequestError,
+                                    "kfunc sidecar is not admissible"):
+            request.validate_numeric_iterator_kfuncs(
+                self.records()[1:], [{"authenticated": True}])
+
+    def test_kfuncs_without_a_lowering_are_rejected(self):
+        with self.assertRaisesRegex(request.RequestError,
+                                    "kfunc sidecar is not admissible"):
+            request.validate_numeric_iterator_kfuncs(self.records(), [])
+
+    def test_canonical_call_is_bound_to_its_individual_btf_id(self):
+        program = bytearray(struct.pack(
+            "<BBhi", request.BPF_CALL, request.BPF_PSEUDO_CALL << 4,
+            0, -1))
+        record = self.records()[0]
+        record["kfunc_btf_id"] = 0xF0000001
+        request.bind_numeric_iterator_kfunc_call(program, 0, record)
+        opcode, registers, offset, immediate = struct.unpack("<BBhi", program)
+        self.assertEqual(opcode, request.BPF_CALL)
+        self.assertEqual(registers >> 4, request.BPF_PSEUDO_KFUNC_CALL)
+        self.assertEqual(offset, 0)
+        self.assertEqual(immediate, 0xF0000001 - (1 << 32))
+
+    def test_noncanonical_call_marker_is_rejected(self):
+        program = bytearray(struct.pack(
+            "<BBhi", request.BPF_CALL, 0, 0, -1))
+        with self.assertRaisesRegex(request.RequestError,
+                                    "relocation is not canonical"):
+            request.bind_numeric_iterator_kfunc_call(
+                program, 0, self.records()[0])
+
+
 def edge(**overrides):
     """One encoded continuation edge, with exact authenticated identities."""
     value = {

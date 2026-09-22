@@ -74,6 +74,7 @@ BPF_JNE_IMM = 0x55
 BPF_JLT_IMM = 0xa5
 BPF_JGE_REG = 0x3d
 BPF_PSEUDO_CALL = 1
+BPF_PSEUDO_KFUNC_CALL = 2
 BPF_PSEUDO_MAP_VALUE = 2
 BPF_PSEUDO_MAP_FD = 1
 BPF_PSEUDO_KOP_SIDECAR = 3
@@ -9609,6 +9610,57 @@ def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+def validate_numeric_iterator_kfuncs(
+        records: Any, lowerings: Any) -> list[dict[str, Any]]:
+    required = {
+        "fail_closed_on_ambiguity", "identity", "kfunc_btf_id",
+        "kfunc_call_count", "kfunc_symbol", "relation_kind",
+        "relocation_symbol",
+    }
+    if (not isinstance(records, list) or
+            bool(records) != bool(lowerings) or
+            any(not isinstance(record, dict) or set(record) != required or
+                record["fail_closed_on_ambiguity"] is not True or
+                record["relation_kind"] !=
+                    "upstream-numeric-iterator-kfunc" or
+                record["kfunc_symbol"] != record["relocation_symbol"] or
+                type(record["kfunc_btf_id"]) is not int or
+                record["kfunc_btf_id"] <= 0 or
+                type(record["kfunc_call_count"]) is not int or
+                record["kfunc_call_count"] <= 0 or
+                record["identity"] !=
+                    "llvm-upstream-numeric-iterator-kfunc:" +
+                    record["kfunc_symbol"] + ":" +
+                    str(record["kfunc_btf_id"])
+                for record in records) or
+            (records and {record["kfunc_symbol"] for record in records} != {
+                "bpf_iter_num_new", "bpf_iter_num_next",
+                "bpf_iter_num_destroy"}) or
+            len({record["identity"] for record in records}) != len(records)):
+        fail("numeric iterator kfunc sidecar is not admissible")
+    return records
+
+
+def bind_numeric_iterator_kfunc_call(
+        program: bytearray, place: int, record: Mapping[str, Any]) -> None:
+    """Bind one authenticated iterator relocation as an upstream kfunc call."""
+    if (place < 0 or place + 8 > len(program) or place & 7 or
+            program[place] != BPF_CALL or
+            program[place + 1] >> 4 != BPF_PSEUDO_CALL or
+            program[place + 2:place + 4] != b"\0\0" or
+            struct.unpack_from("<i", program, place + 4)[0] != -1 or
+            record.get("relation_kind") !=
+                "upstream-numeric-iterator-kfunc" or
+            type(record.get("kfunc_btf_id")) is not int or
+            not 0 < record["kfunc_btf_id"] <= 0xffffffff):
+        fail("numeric iterator kfunc relocation is not canonical")
+    program[place + 1] = BPF_PSEUDO_KFUNC_CALL << 4
+    signed_btf_id = (record["kfunc_btf_id"]
+                     if record["kfunc_btf_id"] < 1 << 31
+                     else record["kfunc_btf_id"] - (1 << 32))
+    struct.pack_into("<i", program, place + 4, signed_btf_id)
+
+
 def load_pointer_provenance(
         path: Path, llvm_path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
@@ -9616,6 +9668,8 @@ def load_pointer_provenance(
     payload.setdefault("bounded_koperation_word_scan_loops", [])
     payload.setdefault("koperation_pointer_arguments", [])
     payload.setdefault("continuation_boundaries", [])
+    payload.setdefault("numeric_iterator_lowerings", [])
+    payload.setdefault("numeric_iterator_kfuncs", [])
     payload.setdefault("arena_pointer_arguments", [])
     if (set(payload) - {
             "runtime_object_roots", "percpu_pointer_roots",
@@ -9633,6 +9687,7 @@ def load_pointer_provenance(
             "continuation_boundaries",
             "bounded_scalar_address_offsets",
             "call_depth_reductions", "constant_countdown_loops", "module",
+            "numeric_iterator_kfuncs", "numeric_iterator_lowerings",
             "exact_aligned_copies", "typed_aggregate_copies",
             "typed_aggregate_call_outputs",
             "koperation_induction_loops",
@@ -9684,6 +9739,14 @@ def load_pointer_provenance(
         payload["bounded_koperation_word_scan_loops"])
     validate_continuation_boundaries(payload["continuation_boundaries"])
     validate_constant_countdown_loops(payload["constant_countdown_loops"])
+    try:
+        target_successor_image.validate_numeric_iterator_lowerings(
+            payload["numeric_iterator_lowerings"])
+    except target_successor_image.ImageError as error:
+        fail(str(error))
+    validate_numeric_iterator_kfuncs(
+        payload["numeric_iterator_kfuncs"],
+        payload["numeric_iterator_lowerings"])
     validate_koperation_induction_loops(
         payload["koperation_induction_loops"])
     validate_koperation_pointer_arguments(
@@ -11986,6 +12049,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     calls = []
     kfunc_calls = []
+    numeric_iterator_calls = []
 
     def bounded_scalar_binding(
             relation: Mapping[str, Any], owner: Mapping[str, Any],
@@ -12260,24 +12324,44 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 records = (pointer_provenance.get("records", []) +
                            pointer_provenance.get(
                                "read_only_pointer_returns", []) +
-                           pointer_provenance.get("published_readonly_casts", []))
+                           pointer_provenance.get("published_readonly_casts", []) +
+                           pointer_provenance.get(
+                               "numeric_iterator_kfuncs", []))
                 matches = [record for record in records
                            if record.get("identity") ==
                            relocation.get("provider_id")]
                 record = matches[0] if len(matches) == 1 else None
+                numeric_iterator = isinstance(record, Mapping) and \
+                    record.get("relation_kind") == \
+                    "upstream-numeric-iterator-kfunc"
                 if (not isinstance(record, Mapping) or
                         relocation.get("symbol") !=
                         record.get("relocation_symbol") or
                         relocation.get("kfunc_btf_id") !=
                         record.get("kfunc_btf_id") or
-                        relocation.get("object_btf_id") !=
-                        record.get("object_btf_id") or
+                        (not numeric_iterator and
+                         relocation.get("object_btf_id") !=
+                         record.get("object_btf_id")) or
                         program[output_place] != BPF_CALL or
                         program[output_place + 1] >> 4 != BPF_PSEUDO_CALL or
                         program[output_place + 2:output_place + 4] != b"\0\0" or
                         struct.unpack_from("<i", program,
                                            output_place + 4)[0] != -1):
                     fail("LLVM BTF kfunc relocation is not canonical")
+                if numeric_iterator:
+                    bind_numeric_iterator_kfunc_call(
+                        program, output_place, record)
+                    numeric_iterator_calls.append({
+                        "instruction": output_place // 8,
+                        "relocation_id": relocation["id"],
+                        "identity": record["identity"],
+                        "symbol": record["kfunc_symbol"],
+                        "kfunc_btf_id": record["kfunc_btf_id"],
+                        "binding_kind":
+                            "llvm-upstream-numeric-iterator-kfunc",
+                        "native_fallback": 0,
+                    })
+                    continue
                 kfunc_calls.append({
                     "instruction": output_place // 8,
                     "relocation_id": relocation["id"],
@@ -15089,6 +15173,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             caller_stack_self_pointer_projections,
         "compiler_call_relocations": calls,
         "upstream_kfunc_relocations": kfunc_calls,
+        "numeric_iterator_kfunc_relocations": numeric_iterator_calls,
         "address_relocations": addresses,
         "frozen_runtime_pointer_relocations": frozen_pointers,
         "frozen_runtime_pointer_loads": frozen_pointer_loads,
