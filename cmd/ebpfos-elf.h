@@ -65,6 +65,10 @@ struct ebpfos_program_artifact {
 	const struct ebpfos_program_load_opts *opts;
 	uint32_t expected_insn_count;
 	uint8_t expected_load_image_sha256[32];
+	uint8_t component_identity[32];
+	uint64_t role_type;
+	uint32_t method_id;
+	uint8_t contract_digest[32];
 };
 
 /* One exact value of the caller's frozen P2 metadata array. */
@@ -199,6 +203,19 @@ int ebpfos_prepare_metadata_map(
 	struct ebpfos_prepared_program_set *prepared, uint32_t value_size,
 	uint32_t max_entries, const struct ebpfos_metadata_value *values,
 	size_t value_count);
+
+/*
+ * Bind the runtime's exact serialized P2 continuation manifest to the same
+ * ordered immutable artifacts this transaction loads.  On success metadata
+ * keys 0 (imports) and 1 (continuations) are frozen in one map before any
+ * member becomes publishable.  A malformed manifest or any identity, handle,
+ * content, contract, or session mismatch fails closed and leaves no owned FD.
+ */
+int ebpfos_prepare_continuation_artifacts(
+	const struct ebpfos_program_artifact *artifacts, size_t artifact_count,
+	const void *import_manifest, size_t import_manifest_size,
+	const void *continuation_manifest, size_t continuation_manifest_size,
+	struct ebpfos_prepared_program_set *prepared);
 
 /*
  * Run all package admission checks before invoking the existing atomic epoch

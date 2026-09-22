@@ -36,6 +36,7 @@
 #include <unistd.h>
 
 #define OBJECT "/opt/closure/clokvm.bpf.o"
+#define CONTINUATION "/opt/closure/continuation.bin"
 #define ENTRY_ONE "syscall/entry.one"
 #define ENTRY_TWO "syscall/entry.two"
 #define SYMBOL_ONE "entry_one"
@@ -45,6 +46,7 @@
 /* Stable dispatch handles: the roles the two entrypoints publish as. */
 #define ROLE_ONE 0x43414c4c524f4c45ULL
 #define ROLE_TWO 0x43414c4c524f4c46ULL
+#define CONTINUATION_BYTES 12336U
 
 struct member_state {
 	const char *section;
@@ -190,30 +192,33 @@ static int measure_member(const void *data, size_t size,
 
 static int prepare_transaction(
 	const struct ebpfos_program_artifact *artifacts, size_t count,
+	const void *continuation, size_t continuation_size,
 	struct ebpfos_prepared_program_set *prepared)
 {
 	static const uint8_t imports[64] = { 1 };
-	static const uint8_t continuations[64] = { 2 };
-	const struct ebpfos_metadata_value metadata[2] = {
-		{ 0, imports, sizeof(imports) },
-		{ 1, continuations, sizeof(continuations) },
-	};
 	uint32_t key = 0;
-	uint8_t value[64];
+	uint8_t *value;
 
-	if (ebpfos_prepare_metadata_map(prepared, sizeof(value), 2,
-					metadata, 2) ||
-	    ebpfos_prepare_program_artifacts(artifacts, count, prepared))
+	if (ebpfos_prepare_continuation_artifacts(
+		    artifacts, count, imports, sizeof(imports), continuation,
+		    continuation_size, prepared))
 		return -1;
 	/* The map is genuinely frozen, not merely marked as prepared. */
-	memset(value, 0xff, sizeof(value));
+	value = malloc(CONTINUATION_BYTES);
+	if (!value) {
+		ebpfos_discard_prepared_program_set(prepared);
+		return -1;
+	}
+	memset(value, 0xff, CONTINUATION_BYTES);
 	errno = 0;
 	if (!ebpfos_map_update(prepared->metadata_map_fd, &key, value, BPF_ANY) ||
 	    errno != EPERM) {
+		free(value);
 		errno = EACCES;
 		ebpfos_discard_prepared_program_set(prepared);
 		return -1;
 	}
+	free(value);
 	return 0;
 }
 
@@ -267,14 +272,18 @@ int main(void)
 	int program_ids[2];
 	int committed_fds[2], committed_map;
 	void *snapshot = NULL;
+	void *continuation = NULL;
 	size_t snapshot_size = 0;
+	size_t continuation_size = 0;
 	size_t index;
 	int status = 1;
 
 	for (index = 0; index < 2; index++)
 		member_opts(&members[index]);
 	snapshot = read_snapshot(OBJECT, &snapshot_size);
-	if (!snapshot)
+	continuation = read_snapshot(CONTINUATION, &continuation_size);
+	if (!snapshot || !continuation ||
+	    continuation_size != CONTINUATION_BYTES)
 		goto out;
 	for (index = 0; index < 2; index++) {
 		if (measure_member(snapshot, snapshot_size, &members[index]))
@@ -287,11 +296,20 @@ int main(void)
 		artifacts[index].expected_insn_count = members[index].instructions;
 		memcpy(artifacts[index].expected_load_image_sha256,
 		       members[index].digest, EBPFOS_PACKAGE_DIGEST_SIZE);
+		memset(artifacts[index].component_identity,
+		       index ? 0x22 : 0x11,
+		       sizeof(artifacts[index].component_identity));
+		artifacts[index].role_type = members[index].role_type;
+		artifacts[index].method_id = members[index].method;
+		memset(artifacts[index].contract_digest,
+		       index ? 0xc2 : 0xc1,
+		       sizeof(artifacts[index].contract_digest));
 	}
 
 	/* --- Prepared package: all FDs, nothing published. --- */
 	memset(&prepared, 0, sizeof(prepared));
-	if (prepare_transaction(artifacts, 2, &prepared)) {
+	if (prepare_transaction(artifacts, 2, continuation,
+				continuation_size, &prepared)) {
 		fprintf(stderr, "prepare failed errno=%d %s\n", errno,
 			strerror(errno));
 		goto out;
@@ -375,7 +393,8 @@ int main(void)
 		int doomed_map;
 
 		memset(&prepared, 0, sizeof(prepared));
-		if (prepare_transaction(artifacts, 2, &prepared)) {
+		if (prepare_transaction(artifacts, 2, continuation,
+					continuation_size, &prepared)) {
 			fprintf(stderr, "rollback prepare failed\n");
 			goto out;
 		}
@@ -419,6 +438,47 @@ int main(void)
 		       stage);
 	}
 
+	/* A manifest/member mismatch fails before publication and owns no FD. */
+	{
+		uint8_t *rejected_manifest = malloc(continuation_size);
+
+		if (!rejected_manifest)
+			goto out;
+		memcpy(rejected_manifest, continuation, continuation_size);
+		rejected_manifest[48 + 128] ^= 1;
+		memset(&prepared, 0, sizeof(prepared));
+		errno = 0;
+		if (!ebpfos_prepare_continuation_artifacts(
+			    artifacts, 2, (const uint8_t[64]) { 1 }, 64,
+			    rejected_manifest, continuation_size, &prepared) ||
+		    errno != EKEYREJECTED || prepared.fds ||
+		    prepared.metadata_map_owned) {
+			free(rejected_manifest);
+			fprintf(stderr, "manifest mismatch did not roll back\n");
+			goto out;
+		}
+		free(rejected_manifest);
+		printf("MANIFEST_ROLLBACK errno=EKEYREJECTED published=0 fds=0\n");
+	}
+
+	{
+		struct ebpfos_program_artifact rejected[2];
+
+		memcpy(rejected, artifacts, sizeof(rejected));
+		rejected[1].contract_digest[0] ^= 1;
+		memset(&prepared, 0, sizeof(prepared));
+		errno = 0;
+		if (!ebpfos_prepare_continuation_artifacts(
+			    rejected, 2, (const uint8_t[64]) { 1 }, 64,
+			    continuation, continuation_size, &prepared) ||
+		    errno != EKEYREJECTED || prepared.fds ||
+		    prepared.metadata_map_owned) {
+			fprintf(stderr, "member mismatch did not roll back\n");
+			goto out;
+		}
+		printf("MEMBER_ROLLBACK errno=EKEYREJECTED published=0 fds=0\n");
+	}
+
 	/* A package identity mismatch is rejected after a real verifier/JIT load,
 	 * and closes the frozen metadata map with the partial program set. */
 	{
@@ -449,7 +509,8 @@ int main(void)
 	printf("COMPONENT_PACKAGE_TRANSACTION_PASS entrypoints=2 "
 	       "prepare_all_fds=1 members_distinct=1 bind_exact=1 "
 	       "route_by_method=1 publish_atomic=1 rollback_retains_old=1 "
-	       "identity_rollback=1 metadata_frozen=1 fds_closed=1 "
+	       "identity_rollback=1 continuation_exact=1 "
+	       "manifest_rollback=1 member_rollback=1 metadata_frozen=1 fds_closed=1 "
 	       "verifier=ADMITTED jit=FROZEN\n");
 	status = 0;
 	goto out;
@@ -457,6 +518,7 @@ int main(void)
 out_prepared:
 	ebpfos_discard_prepared_program_set(&prepared);
 out:
+	free(continuation);
 	free(snapshot);
 	return status;
 }

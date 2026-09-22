@@ -62,6 +62,10 @@ cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
 	-o "$tmp/test-dispatch-abi"
 "$tmp/test-dispatch-abi"
 
+python3 "$root/tests/component-closure-entrypoints/build-continuation-manifest.py" \
+	"$out/clokvm.bpf.o" "$tmp/continuation.bin"
+test "$(wc -c <"$tmp/continuation.bin")" = 12336
+
 # And the production dispatch runner must build, so a manifest/dispatcher
 # prototype break fails without needing a kernel.
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \

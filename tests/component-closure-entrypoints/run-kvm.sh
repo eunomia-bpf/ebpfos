@@ -22,6 +22,8 @@ trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 clang -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wall -Wextra -Werror \
 	-c "$root/tests/component-closure-entrypoints/clokvm.bpf.c" \
 	-o "$work/clokvm.bpf.o"
+python3 "$root/tests/component-closure-entrypoints/build-continuation-manifest.py" \
+	"$work/clokvm.bpf.o" "$work/continuation.bin"
 source="$root/tests/component-closure-entrypoints/runner.c"
 if [ "$mode" = package ]; then
 	source="$root/tests/component-closure-entrypoints/runner-package.c"
@@ -36,6 +38,7 @@ mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/closure"
 cp /bin/busybox "$work/root/bin/"
 cp "$work/runner" "$work/root/bin/runner"
 cp "$work/clokvm.bpf.o" "$work/root/opt/closure/"
+cp "$work/continuation.bin" "$work/root/opt/closure/"
 printf '#!/bin/busybox sh\n/bin/busybox mount -t devtmpfs devtmpfs /dev\n/bin/runner\nstatus=$?\nsync\n/bin/busybox reboot -f\nexit "$status"\n' >"$work/root/init"
 chmod +x "$work/root/init"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) \

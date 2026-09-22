@@ -5,6 +5,7 @@
 #include <elf.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <inttypes.h>
 #include <linux/bpf.h>
 #include <linux/unistd.h>
 #include <stdbool.h>
@@ -37,6 +38,52 @@
 #define EBPFOS_PROVIDER_VERIFIER_LOG_SIZE (16U << 20)
 #define EBPFOS_MAX_VERIFIER_LOG_SIZE (128U << 20)
 #define EBPFOS_VERIFIER_LOG_ALIGN 4096U
+#define EBPFOS_CONTINUATION_MANIFEST_BYTES 12336U
+#define EBPFOS_CONTINUATION_HEADER_BYTES 48U
+#define EBPFOS_CONTINUATION_EDGE_BYTES 192U
+#define EBPFOS_CONTINUATION_EDGE_MAX 64U
+
+static uint32_t load_le32(const uint8_t *value)
+{
+	return (uint32_t)value[0] | (uint32_t)value[1] << 8 |
+	       (uint32_t)value[2] << 16 | (uint32_t)value[3] << 24;
+}
+
+static uint64_t load_le64(const uint8_t *value)
+{
+	return (uint64_t)load_le32(value) |
+	       (uint64_t)load_le32(value + 4) << 32;
+}
+
+static bool bytes_nonzero(const uint8_t *value, size_t size)
+{
+	size_t index;
+
+	for (index = 0; index < size; index++)
+		if (value[index])
+			return true;
+	return false;
+}
+
+static void sha256_text(struct ebpfos_sha256 *sha, const char *text)
+{
+	ebpfos_sha256_update(sha, text, strlen(text));
+}
+
+static void sha256_digest_text(struct ebpfos_sha256 *sha,
+			       const uint8_t digest[32])
+{
+	static const char digits[] = "0123456789abcdef";
+	char text[7 + 64];
+	size_t index;
+
+	memcpy(text, "sha256:", 7);
+	for (index = 0; index < 32; index++) {
+		text[7 + index * 2] = digits[digest[index] >> 4];
+		text[8 + index * 2] = digits[digest[index] & 15];
+	}
+	ebpfos_sha256_update(sha, text, sizeof(text));
+}
 
 int ebpfos_verifier_log_retry_size(uint32_t true_size, size_t current_size,
 				    size_t *retry_size)
@@ -1365,6 +1412,158 @@ fail:
 		close(fd);
 	free(value);
 	return -1;
+}
+
+static int continuation_artifact_digests(
+	const struct ebpfos_program_artifact *artifacts, size_t artifact_count,
+	uint8_t (*content)[32], uint8_t session[32])
+{
+	struct ebpfos_sha256 sha;
+	const uint8_t separator = 0;
+	size_t index, prior;
+	char number[32];
+
+	ebpfos_sha256_init(&sha);
+	sha256_text(&sha, "ebpfos-entrypoint-program-set-v1");
+	for (index = 0; index < artifact_count; index++) {
+		const struct ebpfos_program_artifact *artifact = &artifacts[index];
+		struct ebpfos_sha256 content_sha;
+
+		if (!artifact->data || !artifact->size ||
+		    !bytes_nonzero(artifact->component_identity, 32) ||
+		    !artifact->role_type ||
+		    !bytes_nonzero(artifact->contract_digest, 32))
+			return -1;
+		for (prior = 0; prior < index; prior++)
+			if (!memcmp(artifact->component_identity,
+				    artifacts[prior].component_identity, 32) ||
+			    artifact->role_type == artifacts[prior].role_type)
+				return -1;
+		ebpfos_sha256_init(&content_sha);
+		ebpfos_sha256_update(&content_sha, artifact->data, artifact->size);
+		ebpfos_sha256_final(&content_sha, content[index]);
+		ebpfos_sha256_update(&sha, &separator, sizeof(separator));
+		sha256_digest_text(&sha, artifact->component_identity);
+		ebpfos_sha256_update(&sha, &separator, sizeof(separator));
+		snprintf(number, sizeof(number), "%" PRIu64, artifact->role_type);
+		sha256_text(&sha, number);
+		ebpfos_sha256_update(&sha, &separator, sizeof(separator));
+		snprintf(number, sizeof(number), "%u", artifact->method_id);
+		sha256_text(&sha, number);
+		ebpfos_sha256_update(&sha, &separator, sizeof(separator));
+		sha256_digest_text(&sha, content[index]);
+		ebpfos_sha256_update(&sha, &separator, sizeof(separator));
+		sha256_digest_text(&sha, artifact->contract_digest);
+	}
+	ebpfos_sha256_final(&sha, session);
+	return 0;
+}
+
+static int continuation_manifest_matches(
+	const struct ebpfos_program_artifact *artifacts, size_t artifact_count,
+	const uint8_t *manifest, size_t manifest_size)
+{
+	uint8_t (*content)[32] = NULL;
+	uint8_t session[32];
+	uint32_t edge_count;
+	size_t edge_index, member_index;
+	int result = -1;
+
+	if (!artifacts || !artifact_count || artifact_count > 64 || !manifest ||
+	    manifest_size != EBPFOS_CONTINUATION_MANIFEST_BYTES ||
+	    load_le32(manifest) != 1 || load_le32(manifest + 8) ||
+	    load_le32(manifest + 12))
+		goto reject;
+	edge_count = load_le32(manifest + 4);
+	if (!edge_count || edge_count > EBPFOS_CONTINUATION_EDGE_MAX ||
+	    !bytes_nonzero(manifest + 16, 32))
+		goto reject;
+	content = calloc(artifact_count, sizeof(*content));
+	if (!content)
+		return -1;
+	if (continuation_artifact_digests(artifacts, artifact_count, content,
+					  session) ||
+	    memcmp(session, manifest + 16, sizeof(session)))
+		goto reject;
+	for (edge_index = 0; edge_index < EBPFOS_CONTINUATION_EDGE_MAX;
+	     edge_index++) {
+		const uint8_t *edge = manifest + EBPFOS_CONTINUATION_HEADER_BYTES +
+			edge_index * EBPFOS_CONTINUATION_EDGE_BYTES;
+		bool matched = false;
+
+		if (edge_index >= edge_count) {
+			if (bytes_nonzero(edge, EBPFOS_CONTINUATION_EDGE_BYTES))
+				goto reject;
+			continue;
+		}
+		if (load_le64(edge) != edge_index ||
+		    !bytes_nonzero(edge + 8, 16) ||
+		    !bytes_nonzero(edge + 24, 16) ||
+		    !load_le64(edge + 40) || !load_le32(edge + 48) ||
+		    load_le32(edge + 52) < 1 || load_le32(edge + 52) > 3 ||
+		    load_le32(edge + 56) != 1 || load_le32(edge + 60) ||
+		    !bytes_nonzero(edge + 96, 32))
+			goto reject;
+		for (member_index = 0; member_index < artifact_count;
+		     member_index++) {
+			const struct ebpfos_program_artifact *artifact =
+				&artifacts[member_index];
+
+			if (memcmp(edge + 24, artifact->component_identity, 16))
+				continue;
+			if (matched || load_le64(edge + 40) != artifact->role_type ||
+			    load_le32(edge + 48) != artifact->method_id ||
+			    memcmp(edge + 128, content[member_index], 32) ||
+			    memcmp(edge + 160, artifact->contract_digest, 32))
+				goto reject;
+			matched = true;
+		}
+		if (!matched)
+			goto reject;
+	}
+	result = 0;
+reject:
+	free(content);
+	if (result) {
+		errno = EKEYREJECTED;
+		return -1;
+	}
+	return 0;
+}
+
+int ebpfos_prepare_continuation_artifacts(
+	const struct ebpfos_program_artifact *artifacts, size_t artifact_count,
+	const void *import_manifest, size_t import_manifest_size,
+	const void *continuation_manifest, size_t continuation_manifest_size,
+	struct ebpfos_prepared_program_set *prepared)
+{
+	const struct ebpfos_metadata_value metadata[2] = {
+		{ 0, import_manifest, import_manifest_size },
+		{ 1, continuation_manifest, continuation_manifest_size },
+	};
+
+	if (!prepared || prepared->fds || prepared->count ||
+	    prepared->metadata_map_owned || !import_manifest ||
+	    !import_manifest_size ||
+	    import_manifest_size > EBPFOS_CONTINUATION_MANIFEST_BYTES) {
+		errno = EINVAL;
+		return -1;
+	}
+	if (continuation_manifest_matches(artifacts, artifact_count,
+					  continuation_manifest,
+					  continuation_manifest_size))
+		return -1;
+	if (ebpfos_prepare_metadata_map(prepared,
+					EBPFOS_CONTINUATION_MANIFEST_BYTES, 2,
+					metadata, 2) ||
+	    ebpfos_prepare_program_artifacts(artifacts, artifact_count, prepared)) {
+		int saved_errno = errno;
+
+		ebpfos_discard_prepared_program_set(prepared);
+		errno = saved_errno;
+		return -1;
+	}
+	return 0;
 }
 
 int ebpfos_prepare_program_set_snapshot(
