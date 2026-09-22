@@ -282,9 +282,13 @@ def derive_component_entrypoint_contract(
             "source_span_identities": sorted(
                 record["identity"] for record in spans),
         })
-    result = ({"kind": "void", "bits": 0}
-              if abi_profile.get("returns_void") is True else
-              {"kind": "integer", "bits": abi_profile.get("return_bits")})
+    if abi_profile.get("returns_void") is True:
+        result = {"kind": "void", "bits": 0}
+    else:
+        return_bits = abi_profile.get("return_bits")
+        if type(return_bits) is not int or not 1 <= return_bits <= 64:
+            fail("component entrypoint return ABI is unsupported")
+        result = {"kind": "integer", "bits": return_bits}
     contract = {
         "format": COMPONENT_ENTRYPOINT_CONTRACT_KIND,
         "component_identity": component_identity,

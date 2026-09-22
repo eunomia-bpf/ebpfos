@@ -99,6 +99,18 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                 {"arena_pointer_identities": [], "records": [],
                  "mutable_propagations": [], "pointer_links": []}, [])
 
+    def test_derivation_rejects_unsupported_pointer_return(self):
+        profile = {
+            "function": "source_entry", "returns_void": False,
+            "return_bits": None, "arguments": [],
+        }
+        with self.assertRaisesRegex(request.RequestError,
+                                    "return ABI is unsupported"):
+            request.derive_component_entrypoint_contract(
+                "sha256:root", ["source_entry"], profile,
+                {"arena_pointer_identities": [], "records": [],
+                 "mutable_propagations": [], "pointer_links": []}, [])
+
     def test_derives_handle_only_from_llvm_koperation_use_closure(self):
         profile = {
             "function": "source_entry", "returns_void": True,
