@@ -111,6 +111,35 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                 {"arena_pointer_identities": [], "records": [],
                  "mutable_propagations": [], "pointer_links": []}, [])
 
+    def test_scopes_bounded_memory_koperation_only_when_unit_calls_it(self):
+        record = {
+            "call_instruction": 41,
+            "source_component_identity": "sha256:memset",
+            "call_site_count": 2,
+            "kfunc_btf_id": 9,
+            "payload": 4096,
+        }
+        relocations = [
+            {"instruction": 41,
+             "target_component_identity": "sha256:memset"},
+            {"instruction": 55,
+             "target_component_identity": "sha256:memset"},
+        ]
+        self.assertIsNone(
+            request.component_unit_bounded_memory_koperation(
+                record, {55: 3}, relocations))
+        scoped = request.component_unit_bounded_memory_koperation(
+            record, {41: 7, 55: 3}, relocations)
+        self.assertEqual(scoped["call_instruction"], 7)
+        self.assertEqual(scoped["call_site_count"], 2)
+
+    def test_scoped_bounded_memory_koperation_rejects_bad_metadata(self):
+        with self.assertRaisesRegex(request.RequestError,
+                                    "metadata is malformed"):
+            request.component_unit_bounded_memory_koperation(
+                {"call_instruction": None,
+                 "source_component_identity": "sha256:memset"}, {}, [])
+
     def test_derives_handle_only_from_llvm_koperation_use_closure(self):
         profile = {
             "function": "source_entry", "returns_void": True,

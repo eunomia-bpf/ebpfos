@@ -818,6 +818,27 @@ def component_verifier_unit(
     return bytes(output), unit_metadata
 
 
+def component_unit_bounded_memory_koperation(
+        record: Mapping[str, Any], source_to_unit: Mapping[int, int],
+        compiler_call_relocations: Sequence[Mapping[str, Any]]) \
+        -> dict[str, Any] | None:
+    """Project the optional bounded-memory call into one independent unit."""
+    call = record.get("call_instruction")
+    source = record.get("source_component_identity")
+    if type(call) is not int or not isinstance(source, str):
+        fail("bounded-memory KOperation metadata is malformed")
+    if call not in source_to_unit:
+        return None
+    return {
+        **record,
+        "call_instruction": source_to_unit[call],
+        "call_site_count": sum(
+            relocation.get("instruction") in source_to_unit and
+            relocation.get("target_component_identity") == source
+            for relocation in compiler_call_relocations),
+    }
+
+
 def llvm_function_abi_profiles(
         paths: Sequence[pathlib.Path]) -> dict[str, dict[str, Any]]:
     """Read the verifier-visible scalar ABI from authenticated LLVM defs.
@@ -16200,18 +16221,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         unsatisfied_loops = component_unit_unproven_loops(
             entrypoint_unit, entrypoint_unit_metadata["component_layout"],
             source_to_unit, metadata)
-        bounded_call = bounded_memory["call_instruction"]
-        if bounded_call not in source_to_unit:
-            fail("component verifier unit lacks bounded-memory KOperation")
-        request_bounded_memory = {
-            **bounded_memory,
-            "call_instruction": source_to_unit[bounded_call],
-            "call_site_count": sum(
-                record.get("instruction") in source_to_unit and
-                record.get("target_component_identity") ==
-                bounded_memory["source_component_identity"]
-                for record in metadata["compiler_call_relocations"]),
-        }
+        request_bounded_memory = component_unit_bounded_memory_koperation(
+            bounded_memory, source_to_unit,
+            metadata["compiler_call_relocations"])
         request_btf_globals = [
             {**record, "instruction": source_to_unit[record["instruction"]]}
             for record in metadata["btf_global_functions"]
@@ -16278,6 +16290,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     else:
         btf, func_info = b"", b""
     request_version = BTF_FORMAT_VERSION if emit_btf else FORMAT_VERSION
+    bounded_count = int(request_bounded_memory is not None)
+    bounded_btf_id = (request_bounded_memory["kfunc_btf_id"]
+                      if request_bounded_memory is not None else 0)
+    bounded_payload = (request_bounded_memory["payload"]
+                       if request_bounded_memory is not None else 0)
+    bounded_call = (request_bounded_memory["call_instruction"]
+                    if request_bounded_memory is not None else 0)
     header = HEADER.pack(MAGIC, request_version, HEADER.size,
                          len(program) // 8, len(metadata["arenas"]),
                          HEADER.size, *arena_sizes,
@@ -16287,9 +16306,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                          *kfunc_instruction_indices,
                          len(request_terminal_records), terminal_kfunc_btf_id,
                          terminal_payload, *terminal_instruction_indices,
-                         1, request_bounded_memory["kfunc_btf_id"],
-                         request_bounded_memory["payload"],
-                         request_bounded_memory["call_instruction"], len(btf))
+                         bounded_count, bounded_btf_id, bounded_payload,
+                         bounded_call, len(btf))
     request = header + program + btf + func_info
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-upstream-jit-request-", dir=output.parent))
