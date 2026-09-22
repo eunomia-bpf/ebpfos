@@ -199,9 +199,9 @@ static int emit_success_marker(
 		 */
 		" continuation_segment=AUTHENTICATED"
 		" continuation_providers=%u continuation_edges=%u"
-		/* BOUND only when a published package parsed and matched this
-		 * image's provider set; ABSENT when none is published yet.
-		 * A reader must not have to infer which.
+		/* PUBLISHED only after every package member passed the real
+		 * verifier/JIT path and the runtime root completed one atomic epoch
+		 * switch; ABSENT when no package is present.
 		 */
 		" component_package=%s\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
@@ -220,7 +220,7 @@ static int emit_success_marker(
 		preflight->component_cpus,
 		EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS,
 		EBPFOS_SUCCESSOR_CONTINUATION_EDGES,
-		package_bound ? "BOUND" : "ABSENT");
+		package_bound ? "PUBLISHED" : "ABSENT");
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
 	length += written;
@@ -545,6 +545,80 @@ static int describe_package_artifacts(
 	 */
 	return 0;
 }
+static int publish_prepared_package(
+	int root_fd, const struct ebpfos_package *package,
+	const struct ebpfos_program_artifact *artifacts,
+	const struct ebpfos_prepared_program_set *prepared)
+{
+	struct ebpfos_runtime_root_snapshot before = { 0 };
+	struct ebpfos_runtime_root_snapshot after = { 0 };
+	struct ebpfos_runtime_root_publish request = {
+		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
+		.expected_epoch = 0,
+		.target_epoch = 1,
+	};
+	size_t index;
+
+	if (root_fd < 0 || !package || !artifacts || !prepared ||
+	    !package->entry_count ||
+	    package->entry_count > EBPFOS_RUNTIME_ROOT_MAX_SLOTS ||
+	    prepared->count != package->entry_count || !prepared->fds) {
+		errno = EINVAL;
+		return -1;
+	}
+	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_READ, &before))
+		return -1;
+	/* This loader owns the initial package publication only.  A nonempty
+	 * root already has an owner whose live FDs and epoch must be retained by
+	 * its update manager, not reconstructed from a read-only snapshot.
+	 */
+	if (before.epoch || before.slot_count) {
+		errno = EBUSY;
+		return -1;
+	}
+	request.slot_count = (uint32_t)package->entry_count;
+	for (index = 0; index < package->entry_count; index++) {
+		struct ebpfos_runtime_root_slot *slot = &request.slots[index];
+
+		if (package->entries[index].role_type !=
+			    artifacts[index].role_type ||
+		    (index && package->entries[index - 1].role_type >=
+				     package->entries[index].role_type)) {
+			errno = EKEYREJECTED;
+			return -1;
+		}
+		slot->slot_id = package->entries[index].role_type;
+		slot->prog_fd = prepared->fds[index];
+		if (ebpfos_program_tag(slot->prog_fd, slot->program_tag))
+			return -1;
+		memcpy(slot->image_digest,
+		       artifacts[index].expected_load_image_sha256,
+		       sizeof(slot->image_digest));
+	}
+	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_PUBLISH, &request) ||
+	    ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_READ, &after))
+		return -1;
+	if (after.epoch != request.target_epoch ||
+	    after.slot_count != request.slot_count) {
+		errno = EKEYREJECTED;
+		return -1;
+	}
+	for (index = 0; index < package->entry_count; index++) {
+		if (after.slots[index].slot_id != request.slots[index].slot_id ||
+		    !after.slots[index].prog_id ||
+		    memcmp(after.slots[index].program_tag,
+			   request.slots[index].program_tag,
+			   sizeof(after.slots[index].program_tag)) ||
+		    memcmp(after.slots[index].image_digest,
+			   request.slots[index].image_digest,
+			   sizeof(after.slots[index].image_digest))) {
+			errno = EKEYREJECTED;
+			return -1;
+		}
+	}
+	return 0;
+}
+
 
 static int validate_publication(const void *data, size_t bytes,
 				const unsigned char image_digest[EBPFOS_SHA256_SIZE])
@@ -803,7 +877,7 @@ int main(int argc, char **argv)
 	unsigned char publication_digest[EBPFOS_SHA256_SIZE];
 	struct stat status;
 	void *image, *publication;
-	int image_fd, publication_fd, root_fd;
+	int image_fd, publication_fd, root_fd = -1;
 	size_t component_index;
 	unsigned int cpu;
 
@@ -898,13 +972,25 @@ int main(int argc, char **argv)
 						  component_package.entry_count);
 			return 14;
 		}
+		root_fd = open(ROOT_DEVICE, O_RDWR | O_CLOEXEC);
+		if (root_fd < 0 ||
+		    publish_prepared_package(root_fd, &component_package,
+					     component_artifacts,
+					     &component_prepared)) {
+			fprintf(stderr,
+				"successor component package publication failed errno=%d entries=%zu\n",
+				errno, component_package.entry_count);
+			ebpfos_discard_prepared_program_set(&component_prepared);
+			release_package_artifacts(component_member_snapshots,
+						  component_package.entry_count);
+			return 15;
+		}
 		ebpfos_discard_prepared_program_set(&component_prepared);
 		release_package_artifacts(component_member_snapshots,
 					  component_package.entry_count);
 		fprintf(stderr,
-			"successor component package described entries=%zu; member artifacts are not published yet\n",
+			"successor component package published entries=%zu epoch=1\n",
 			component_package.entry_count);
-		return 15;
 	}
 	if (component_package_bound < 0) {
 		fprintf(stderr,
@@ -945,7 +1031,8 @@ int main(int argc, char **argv)
 		request.cpu_stacks[cpu] = ebpfos_successor_cpu_stacks[cpu];
 		request.cpu_contexts[cpu] = ebpfos_successor_cpu_contexts[cpu];
 	}
-	root_fd = open(ROOT_DEVICE, O_RDWR | O_CLOEXEC);
+	if (root_fd < 0)
+		root_fd = open(ROOT_DEVICE, O_RDWR | O_CLOEXEC);
 	if (root_fd < 0 ||
 	    ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_SUCCESSOR_STAGE, &request) ||
 	    !request.staged || request.mapped_pages != EBPFOS_SUCCESSOR_MAPPED_PAGES ||

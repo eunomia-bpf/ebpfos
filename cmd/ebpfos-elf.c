@@ -115,6 +115,32 @@ static int bpf_syscall(enum bpf_cmd command, union bpf_attr *attr)
 	return (int)syscall(__NR_bpf, command, attr, sizeof(*attr));
 }
 
+int ebpfos_program_tag(int prog_fd, uint8_t tag[8])
+{
+	struct bpf_prog_info info = { 0 };
+	union bpf_attr attr = {
+		.info.bpf_fd = (uint32_t)prog_fd,
+		.info.info_len = sizeof(info),
+		.info.info = (uint64_t)(uintptr_t)&info,
+	};
+
+	if (prog_fd < 0 || !tag) {
+		errno = EINVAL;
+		return -1;
+	}
+	if (bpf_syscall(BPF_OBJ_GET_INFO_BY_FD, &attr))
+		return -1;
+	if (attr.info.info_len < offsetof(struct bpf_prog_info, tag) +
+				 sizeof(info.tag) ||
+	    !info.id || !info.jited_prog_len ||
+	    !bytes_nonzero(info.tag, sizeof(info.tag))) {
+		errno = EKEYREJECTED;
+		return -1;
+	}
+	memcpy(tag, info.tag, sizeof(info.tag));
+	return 0;
+}
+
 int ebpfos_create_array_map(uint32_t key_size, uint32_t value_size,
 			    uint32_t max_entries, uint32_t map_flags)
 {

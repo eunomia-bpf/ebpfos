@@ -262,6 +262,13 @@ int ebpfos_publish_program_set_and_close(
 	uint64_t expected_epoch, uint64_t target_epoch,
 	const struct ebpfos_package_admission_ops *ops);
 
+/*
+ * Read the verifier-assigned tag of a JITed program.  Runtime-root
+ * publication binds this kernel identity to the exact load-image digest the
+ * loader already authenticated.
+ */
+int ebpfos_program_tag(int prog_fd, uint8_t tag[8]);
+
 int ebpfos_create_array_map(uint32_t key_size, uint32_t value_size,
 			    uint32_t max_entries, uint32_t map_flags);
 int ebpfos_map_freeze(int map_fd);
