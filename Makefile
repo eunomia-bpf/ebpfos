@@ -20,6 +20,7 @@ SELFHOST_SUCCESSOR_KOPERATION_CLOSURE ?= $(ROOT)/.build/selfhost-successor-koper
 SELFHOST_SUCCESSOR_COMPONENT_GRAPH ?= $(ROOT)/.build/selfhost-successor-component-graph
 SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS ?= $(ROOT)/.build/selfhost-successor-canonical-providers
 SELFHOST_SUCCESSOR_LOAD_IMAGE ?= $(ROOT)/.build/selfhost-successor-load-image
+SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT ?=
 SELFHOST_SUCCESSOR_COMPILER_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-compiler
 SELFHOST_SUCCESSOR_PROVENANCE_PASS ?= $(ROOT)/.build/selfhost-successor-tools/ebpfos-pointer-provenance
 SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE ?= 0xffffffff90000000
@@ -226,6 +227,7 @@ selfhost-successor-provenance-pass:
 		-o "$(SELFHOST_SUCCESSOR_PROVENANCE_PASS)"
 
 selfhost-successor-load-image: selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass
+	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" || { echo "authenticated entrypoint role contract is required" >&2; exit 2; }
 	@python3 tools/component-gen/target_successor_image.py \
 		--clang-bpf "$(SELFHOST_SUCCESSOR_BPF_CLANG)" \
 		--component-graph "$(SELFHOST_SUCCESSOR_COMPONENT_GRAPH)" \
@@ -237,6 +239,7 @@ selfhost-successor-load-image: selfhost-successor-canonical-providers selfhost-s
 		--llvm-pointer-provenance-vmlinux "$(SELFHOST_SUCCESSOR_COMPILER_OUT)/vmlinux" \
 		--llvm-pointer-provenance-runtime-base "$(SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE)" \
 		--llvm-pointer-provenance-runtime-bytes "$(SELFHOST_SUCCESSOR_RUNTIME_ARENA_BYTES)" \
+		--entrypoint-role-contract "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" \
 		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
 		--output "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)"
 
@@ -284,6 +287,7 @@ selfhost-successor-immutable-ramfs:
 		"$(SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS)"
 
 selfhost-successor-component-inputs:
+	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" || { echo "authenticated entrypoint role contract is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" || { echo "authenticated entrypoint program set is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" || { echo "authenticated continuation edges are required" >&2; exit 2; }
 
