@@ -918,6 +918,121 @@ MAX_CONSTANT_COUNTDOWN_LOOPS = 8192
 MAX_TERMINAL_SINK_LOOPS = 8192
 
 
+NUMERIC_ITERATOR_LOWERING_REQUIRED = {
+    "backedge_instruction_ordinal", "effect_order", "exit_edge_count",
+    "fail_closed_on_ambiguity", "function", "header_instruction_ordinal",
+    "minimum_progress", "pointer_transport", "relation_kind",
+    "scalar_bits", "transform",
+}
+MAX_NUMERIC_ITERATOR_LOWERINGS = 8192
+
+
+def validate_numeric_iterator_lowerings(
+        records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            len(records) > MAX_NUMERIC_ITERATOR_LOWERINGS or
+            any(not isinstance(record, dict) or
+                set(record) != NUMERIC_ITERATOR_LOWERING_REQUIRED
+                for record in records)):
+        fail("LLVM numeric iterator sidecar is incomplete")
+    keys = []
+    integer_fields = {
+        "backedge_instruction_ordinal", "exit_edge_count",
+        "header_instruction_ordinal", "minimum_progress", "scalar_bits",
+    }
+    for record in records:
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                any(type(record[field]) is not int or record[field] <= 0
+                    for field in integer_fields) or
+                record["header_instruction_ordinal"] ==
+                record["backedge_instruction_ordinal"] or
+                record["scalar_bits"] not in {8, 16, 32, 64} or
+                record["minimum_progress"] != 1 or
+                record["effect_order"] != "source-cfg-preserved" or
+                record["pointer_transport"] != "none-same-frame" or
+                record["relation_kind"] !=
+                "upstream-numeric-iterator-countdown" or
+                record["transform"] != "llvm-upstream-numeric-iterator" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM numeric iterator sidecar is not admissible")
+        keys.append((record["function"],
+                     record["header_instruction_ordinal"],
+                     record["backedge_instruction_ordinal"]))
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM numeric iterator sidecar identity is ambiguous")
+    return records
+
+
+NUMERIC_ITERATOR_KFUNC_REQUIRED = {
+    "fail_closed_on_ambiguity", "identity", "kfunc_btf_id",
+    "kfunc_call_count", "kfunc_symbol", "relation_kind",
+    "relocation_symbol",
+}
+NUMERIC_ITERATOR_KFUNC_SYMBOLS = (
+    "bpf_iter_num_new", "bpf_iter_num_next", "bpf_iter_num_destroy")
+
+
+def validate_numeric_iterator_kfuncs(
+        records: Any, lowerings: Sequence[Mapping[str, Any]])         -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or
+            any(not isinstance(record, dict) or
+                set(record) != NUMERIC_ITERATOR_KFUNC_REQUIRED
+                for record in records)):
+        fail("LLVM numeric iterator kfunc sidecar is incomplete")
+    if not lowerings:
+        if records:
+            fail("LLVM numeric iterator kfunc sidecar is not admissible")
+        return records
+    if (len(records) != len(NUMERIC_ITERATOR_KFUNC_SYMBOLS) or
+            tuple(record["kfunc_symbol"] for record in records) !=
+            NUMERIC_ITERATOR_KFUNC_SYMBOLS):
+        fail("LLVM numeric iterator kfunc sidecar is incomplete")
+    expected_calls = (
+        len(lowerings), len(lowerings),
+        sum(record["exit_edge_count"] for record in lowerings))
+    btf_ids = []
+    for record, symbol, call_count in zip(
+            records, NUMERIC_ITERATOR_KFUNC_SYMBOLS, expected_calls):
+        if (type(record["kfunc_btf_id"]) is not int or
+                record["kfunc_btf_id"] <= 0 or
+                type(record["kfunc_call_count"]) is not int or
+                record["kfunc_call_count"] != call_count or
+                record["relocation_symbol"] != symbol or
+                record["relation_kind"] !=
+                "upstream-numeric-iterator-kfunc" or
+                record["identity"] !=
+                "llvm-upstream-numeric-iterator-kfunc:" + symbol + ":" +
+                str(record["kfunc_btf_id"]) or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM numeric iterator kfunc sidecar is not admissible")
+        btf_ids.append(record["kfunc_btf_id"])
+    if len(set(btf_ids)) != len(btf_ids):
+        fail("LLVM numeric iterator kfunc identity is ambiguous")
+    return records
+
+
+def validate_kfunc_relocation_count(record: Mapping[str, Any],
+                                    count: int,
+                                    numeric_iterator_lowerings: Sequence[
+                                        Mapping[str, Any]]) -> None:
+    expected = record.get("kfunc_call_count")
+    if (record.get("relation_kind") ==
+            "upstream-numeric-iterator-kfunc" and
+            record.get("kfunc_symbol") == "bpf_iter_num_destroy"):
+        # LLVM may remove source exit edges proven unreachable after this pass.
+        # It may not create exits, and each retained iterator loop must still
+        # have at least one reachable release.  The BPF verifier independently
+        # checks release on every reachable path.
+        if (type(expected) is not int or
+                count < len(numeric_iterator_lowerings) or count > expected):
+            fail("LLVM BTF kfunc relocation identity is incomplete")
+        return
+    if ((isinstance(expected, int) and count != expected) or
+            (expected is None and count < record["source_call_count"])):
+        fail("LLVM BTF kfunc relocation identity is incomplete")
+
+
 BOUNDED_BYTE_SCAN_LOOP_REQUIRED = {
     "access_bytes", "backedge_instruction_ordinal",
     "backedge_successor_index", "bound_compare_instruction_ordinal",
@@ -3247,6 +3362,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "quiescent_retry_chunks")
             constant_countdown_loops = provenance_payload.get(
                 "constant_countdown_loops")
+            numeric_iterator_lowerings = provenance_payload.get(
+                "numeric_iterator_lowerings")
+            numeric_iterator_kfuncs = provenance_payload.get(
+                "numeric_iterator_kfuncs")
             koperation_induction_loops = provenance_payload.get(
                 "koperation_induction_loops")
             masked_pointer_indices = provenance_payload.get(
@@ -3285,6 +3404,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             validate_bounded_koperation_word_scan_loops(
                 bounded_koperation_word_scan_loops)
             validate_constant_countdown_loops(constant_countdown_loops)
+            validate_numeric_iterator_lowerings(numeric_iterator_lowerings)
+            validate_numeric_iterator_kfuncs(
+                numeric_iterator_kfuncs, numeric_iterator_lowerings)
             validate_koperation_induction_loops(koperation_induction_loops)
             validate_masked_pointer_indices(masked_pointer_indices)
             validate_pointer_traversal_loops(pointer_traversal_loops)
@@ -3424,6 +3546,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "continuation_boundaries",
                     "bounded_scalar_address_offsets",
                     "call_depth_reductions", "constant_countdown_loops",
+                    "numeric_iterator_lowerings",
+                    "numeric_iterator_kfuncs",
                     "module",
                     "exact_aligned_copies",
                     "typed_aggregate_copies",
@@ -4430,6 +4554,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             for record in [*readonly, *read_only_pointer_returns]:
                 provenance_kfuncs.setdefault(
                     record["relocation_symbol"], []).append(record)
+            for record in numeric_iterator_kfuncs:
+                normalized = dict(record)
+                normalized["object_btf_id"] = 0
+                normalized["source_call_count"] = record["kfunc_call_count"]
+                provenance_kfuncs.setdefault(
+                    record["relocation_symbol"], []).append(normalized)
             provenance_roots = {
                 record["arena_root_symbol"]: record for record in mutable}
             provenance_roots[progress_induction["arena_root_symbol"]] = \
@@ -4597,12 +4727,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     value for value in kfunc_relocations
                     if value.get("provider_id") == record["identity"] and
                     value.get("symbol") == record["relocation_symbol"]]
-                expected = record.get("kfunc_call_count")
-                if ((isinstance(expected, int) and
-                     len(matches) != expected) or
-                        (expected is None and
-                         len(matches) < record["source_call_count"])):
-                    fail("LLVM BTF kfunc relocation identity is incomplete")
+                validate_kfunc_relocation_count(
+                    record, len(matches), numeric_iterator_lowerings)
         koperation_object_copy = stage / "successor.koperations.x86_64.o"
         shutil.copyfile(koperation_object, koperation_object_copy)
         koperation_parsed = parse_x86_object(koperation_object_copy)
