@@ -414,6 +414,58 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                                         "adapter arena slot is invalid"):
                 request.component_entrypoint_adapter(contract(), arena_slot=slot)
 
+    def test_unproven_loop_names_its_component_and_source_instruction(self):
+        """A backward edge no relation bounds is reported, not silently kept.
+
+        The unit is the first program to run this closure from instruction 0, so
+        a loop the aggregate never entered becomes a load-time jump-complexity
+        failure with no cause named.  The obligation carries the owning
+        component and the source instruction the edge came from.
+        """
+        # One component: a header, a back edge to it, and an exit.
+        program = instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(0xbf, 0 | 0 << 4, 0, 0) + \
+            instruction(request.BPF_JA, 0, -3, 0) + \
+            instruction(request.BPF_EXIT, 0, 0, 0)
+        layout = [{"component_identity": "sha256:loopy",
+                   "unit_entry_instruction": 0, "packed_instructions": 5}]
+        metadata = {"component_layout": [{"component_identity": "sha256:loopy"}]}
+        source_to_unit = {100 + index: index for index in range(5)}
+        found = request.component_unit_unproven_loops(
+            program, layout, source_to_unit, metadata)
+        self.assertEqual([value["unit_instruction"] for value in found], [3])
+        self.assertEqual(found[0]["unit_target_instruction"], 1)
+        self.assertEqual(found[0]["component_identity"], "sha256:loopy")
+        self.assertEqual(found[0]["source_instruction"], 103)
+        self.assertEqual(found[0]["missing_proof"],
+                         "authenticated-bounded-loop-iteration-shape")
+
+    def test_a_bounded_loop_projection_discharges_the_obligation(self):
+        """A component an authenticated relation covers raises no obligation."""
+        program = instruction(request.BPF_JA, 0, -1, 0) + \
+            instruction(request.BPF_EXIT, 0, 0, 0)
+        layout = [{"component_identity": "sha256:bounded",
+                   "unit_entry_instruction": 0, "packed_instructions": 2}]
+        metadata = {
+            "component_layout": [{"component_identity": "sha256:bounded"}],
+            "verifier_bounded_byte_scan_projections": [
+                {"component_identity": "sha256:bounded",
+                 "backedge_instruction": 0}],
+        }
+        self.assertEqual(request.component_unit_unproven_loops(
+            program, layout, {0: 0, 1: 1}, metadata), [])
+
+    def test_a_forward_branch_is_not_a_loop(self):
+        program = instruction(request.BPF_JA, 0, 1, 0) + \
+            instruction(request.BPF_EXIT, 0, 0, 0) + \
+            instruction(request.BPF_EXIT, 0, 0, 0)
+        layout = [{"component_identity": "sha256:straight",
+                   "unit_entry_instruction": 0, "packed_instructions": 3}]
+        self.assertEqual(request.component_unit_unproven_loops(
+            program, layout, {0: 0, 1: 1, 2: 2},
+            {"component_layout": layout}), [])
+
 
 if __name__ == "__main__":
     unittest.main()

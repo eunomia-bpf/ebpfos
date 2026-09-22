@@ -464,6 +464,85 @@ def component_entrypoint_adapter(contract: Mapping[str, Any],
             position * COMPONENT_FRAME_INPUT_SLOT_BYTES, 0))
     return bytes(output)
 
+# Projection families whose presence proves an iteration shape for a component.
+# Each is an LLVM-authenticated relation the packer already lowers to a finite
+# verifier form; a loop no such relation names has no discharged proof.
+BOUNDED_LOOP_PROJECTION_KEYS = (
+    "verifier_bounded_byte_scan_projections",
+    "verifier_bounded_koperation_word_scan_projections",
+    "verifier_mutable_retry_specializations",
+    "verifier_quiescent_retry_chunks",
+    "verifier_pointer_traversal_projections",
+    "immutable_sentinel_loop_specializations",
+    "terminal_effect_koperation_pairs",
+    "verifier_noreturn_termination_stubs",
+    "verifier_constant_countdown_projections",
+    "verifier_koperation_induction_projections",
+    "verifier_enclosing_countdown_cycle_projections",
+    "verifier_nested_countdown_call_inlinings",
+)
+BOUNDED_LOOP_COMPONENT_FIELDS = (
+    "component_identity", "caller_component_identity",
+    "callee_component_identity", "source_component_identity")
+
+
+def bounded_loop_covered_components(metadata: Mapping[str, Any]) -> set[str]:
+    """Component identities an authenticated bounded-loop relation covers."""
+    covered: set[str] = set()
+    for key in BOUNDED_LOOP_PROJECTION_KEYS:
+        for record in metadata.get(key) or ():
+            if not isinstance(record, Mapping):
+                continue
+            for field in BOUNDED_LOOP_COMPONENT_FIELDS:
+                value = record.get(field)
+                if isinstance(value, str):
+                    covered.add(value)
+    return covered
+
+
+def component_unit_unproven_loops(
+        unit: bytes, unit_layout: Sequence[Mapping[str, Any]],
+        source_to_unit: Mapping[int, int], metadata: Mapping[str, Any]) \
+        -> list[dict[str, Any]]:
+    """Backward edges in one unit that no bounded-loop projection proves.
+
+    The verifier bounds a loop itself unless a projection has already lowered it
+    to a finite form, and its budget is ``BPF_COMPLEXITY_LIMIT_JMP_SEQ``.  A loop
+    whose owning component no relation covers therefore discharges no proof, and
+    the request is refused at load with a jump-complexity error that names no
+    cause.  Return each such edge with its component and source instruction, so
+    the missing proof is reported where it originates.
+    """
+    covered = bounded_loop_covered_components(metadata)
+    unit_to_source = {value: key for key, value in source_to_unit.items()}
+    unproven = []
+    for instruction in range(len(unit) // 8):
+        opcode, _, offset, _ = struct.unpack_from("<BBhi", unit, instruction * 8)
+        if (opcode & 0x07 != BPF_JMP or opcode == BPF_EXIT or
+                opcode & 0xf0 not in (0x00, 0x10, 0x20, 0x30, 0x50, 0x60,
+                                      0xa0, 0xb0, 0xc0, 0xd0)):
+            continue
+        target = instruction + 1 + offset
+        if not 0 <= target <= instruction:
+            continue
+        owner = next((
+            record["component_identity"] for record in unit_layout
+            if record["unit_entry_instruction"] <= instruction <
+            record["unit_entry_instruction"] + record["packed_instructions"]),
+            None)
+        if owner is not None and owner in covered:
+            continue
+        unproven.append({
+            "unit_instruction": instruction,
+            "unit_target_instruction": target,
+            "component_identity": owner,
+            "source_instruction": unit_to_source.get(instruction),
+            "source_target_instruction": unit_to_source.get(target),
+            "missing_proof": "authenticated-bounded-loop-iteration-shape",
+        })
+    return unproven
+
+
 
 def component_verifier_unit(
         program: bytes, metadata: Mapping[str, Any],
@@ -15130,6 +15209,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     request_bounded_memory = bounded_memory
     request_btf_globals = metadata["btf_global_functions"]
     request_subprogram_entries = metadata["btf_subprogram_instructions"]
+    unsatisfied_loops: list[dict[str, Any]] = []
     if entrypoint_unit is not None:
         restoration = entrypoint_unit_metadata["restoration_instruction_map"]
         # The unit is the entry adapter followed by the restored closure, so a
@@ -15162,6 +15242,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     "call_instruction": source_to_unit[indices[1]],
                     "native_backedge_instruction": source_to_unit[indices[2]],
                 })
+        # A unit executes its closure from instruction 0, so every backward edge
+        # in it is a loop the verifier must bound by itself.  The aggregate
+        # carries the same bytes, but a loop the aggregate never entered is
+        # entered here, which is why an unbounded loop surfaces as the unit's
+        # frontier rather than the aggregate's.  Record the exact obligation for
+        # each backward edge no authenticated bounded-loop relation covers, so
+        # the missing proof is named at compilation time instead of appearing as
+        # a load-time jump-complexity failure that names no cause.
+        unsatisfied_loops = component_unit_unproven_loops(
+            entrypoint_unit, entrypoint_unit_metadata["component_layout"],
+            source_to_unit, metadata)
         bounded_call = bounded_memory["call_instruction"]
         if bounded_call not in source_to_unit:
             fail("component verifier unit lacks bounded-memory KOperation")
@@ -15385,6 +15476,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "root": metadata,
             **({"component_verifier_unit": entrypoint_unit_metadata}
                if entrypoint_unit_metadata is not None else {}),
+            # A unit runs its closure from instruction 0, so a backward edge no
+            # authenticated relation bounds is a proof obligation this build has
+            # not discharged.  Naming it here keeps the gap in the artifact
+            # instead of only in a load-time jump-complexity failure.
+            "unproven_bounded_loops":
+                unsatisfied_loops if entrypoint_unit is not None else [],
             "runtime_state_migration": {
                 "generated_scheduler_relocations": generated_scheduler_relocations,
                 "generated_function_relocations": generated_function_relocations,
