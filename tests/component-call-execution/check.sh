@@ -6,6 +6,19 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-call-execution.XXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT HUP INT TERM
 
+for fragment in \
+	"$root/configs/ebpfos-upstream-jit-compiler-kvm-x86_64.config" \
+	"$root/configs/ebpfos-target-tiny-kvm-diagnostic-x86_64.config"; do
+	grep -qx 'CONFIG_X86_IOPL_IOPERM=y' "$fragment"
+	grep -qx 'CONFIG_DEVPORT=y' "$fragment"
+done
+for builder in \
+	"$root/scripts/build-selfhost-successor-compiler-kernel.sh" \
+	"$root/scripts/build-target-tiny.sh"; do
+	grep -q 'CONFIG_X86_IOPL_IOPERM=y' "$builder"
+	grep -q 'CONFIG_DEVPORT=y' "$builder"
+done
+
 cc -O2 -Wall -Wextra -Werror -I"$root/cmd" \
 	"$root/tests/component-call-execution/test-load-identity.c" \
 	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
