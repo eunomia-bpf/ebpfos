@@ -46,8 +46,10 @@ int main(int argc, char **argv) {
   LLVMMemoryBufferRef b = nullptr; LLVMModuleRef m = nullptr; char *e = nullptr;
   if (LLVMCreateMemoryBufferWithContentsOfFile(argv[1], &b, &e)) return 2;
   if (LLVMParseIRInContext(c, b, &m, &e)) { std::cerr << (e ? e : "parse") << "\\n"; return 2; }
+  std::vector<ArenaPointerArgument> arena =
+      discover_arena_pointer_arguments(m, 4294967296ULL, 4096);
   std::vector<ContinuationBoundary> boundaries =
-      discover_continuation_boundaries(m);
+      discover_continuation_boundaries(m, admitted_arena_parameters(arena));
   std::ostringstream out;
   emit_continuation_boundaries(out, boundaries);
   std::string body = out.str();
@@ -268,6 +270,140 @@ exit:
 }
 ''')
         self.assertEqual(records, [])
+
+    # -- the arena verdict is an admission, not a traceback ----------------
+
+    def test_parameter_derived_pointer_is_not_an_arena_offset(self):
+        """Reaching a parameter is not proof of an arena address.
+
+        A cut whose cursor is a user pointer decremented per iteration is
+        address computation from a parameter, and that is all it is: the
+        parameter is not an admitted bounded arena object, so the recurrence
+        carries live resource state. Reporting it as an authenticated arena
+        offset would make an unrelated loop a decomposition candidate whose
+        crossing value the kernel then carries as a scalar cursor.
+        """
+        record = self.only('''
+define i32 @user_walk(ptr %arg, i32 %length) {
+entry:
+  %n = sext i32 %length to i64
+  %start = getelementptr i8, ptr %arg, i64 %n
+  br label %header
+header:
+  %cursor = phi ptr [ %start, %entry ], [ %next, %latch ]
+  %remaining = phi i32 [ %length, %entry ], [ %decremented, %latch ]
+  %more = icmp sgt i32 %remaining, 0
+  br i1 %more, label %body, label %exit
+body:
+  %slot = load volatile i8, ptr %cursor
+  br label %latch
+latch:
+  %decremented = sub nsw i32 %remaining, 1
+  %next = getelementptr i8, ptr %cursor, i64 -1
+  br label %header, !llvm.loop !0
+exit:
+  %result = phi i32 [ 0, %header ]
+  ret i32 %result
+}
+!0 = distinct !{!0, !1}
+!1 = !{!"llvm.loop.mustprogress"}
+''')
+        self.assertFalse(record['decomposition_candidate'])
+        self.assertEqual(record['resource_ownership'],
+                         'unresolved-live-resource')
+        for value in record['transition_values']:
+            self.assertFalse(value['arena_relative'], value)
+        unresolved = [value for value in record['transition_values']
+                      if value['unresolved']]
+        self.assertEqual([value['value_kind'] for value in unresolved],
+                         ['live-pointer'])
+
+    def test_a_recurrence_may_not_merge_an_unadmitted_pointer(self):
+        """A select that can yield a value outside the arena is not an offset.
+
+        The function does own an admitted arena object, so the base arm is
+        proved and a permissive analysis would accept the recurrence. The step
+        arm selects a pointer value the arena analysis never admitted, so the
+        cursor can leave the object it claims to be an offset into, and the
+        recurrence is reported as live resource state instead.
+        """
+        record = self.only('''
+%object = type { i64, i32, [20 x i8] }
+define void @mixed_cursor(ptr %base, i32 %length, ptr %user) {
+entry:
+  %start = getelementptr inbounds %object, ptr %base, i64 0, i32 2, i64 0
+  br label %header
+header:
+  %cursor = phi ptr [ %start, %entry ], [ %next, %latch ]
+  %remaining = phi i32 [ %length, %entry ], [ %decremented, %latch ]
+  %more = icmp sgt i32 %remaining, 0
+  br i1 %more, label %body, label %exit
+body:
+  %slot = load volatile i8, ptr %cursor
+  br label %latch
+latch:
+  %decremented = sub nsw i32 %remaining, 1
+  %adv = getelementptr i8, ptr %cursor, i64 1
+  %swap = icmp eq i32 %decremented, 7
+  %next = select i1 %swap, ptr %user, ptr %adv
+  br label %header, !llvm.loop !0
+exit:
+  ret void
+}
+!0 = distinct !{!0, !1}
+!1 = !{!"llvm.loop.mustprogress"}
+''')
+        self.assertFalse(record['decomposition_candidate'])
+        pointer_values = [value for value in record['transition_values']
+                          if value['pointer_typed']]
+        self.assertTrue(pointer_values)
+        for value in pointer_values:
+            self.assertFalse(value['arena_relative'], value)
+            self.assertTrue(value['unresolved'], value)
+
+    def test_an_admitted_arena_cursor_stays_a_candidate(self):
+        """The stricter rule must still admit a genuine arena offset.
+
+        The induction this pins is what a plain traceback cannot express: the
+        loop's own arm depends on the cursor phi, so the base arm is proved
+        without the hypothesis and the step arm is proved with it. Refusing
+        this case would replace a fabrication with a regression that hides
+        every real cut.
+        """
+        record = self.only('''
+%object = type { i64, i32, [20 x i8] }
+define void @arena_cursor(ptr %base, i32 %length) {
+entry:
+  %start = getelementptr inbounds %object, ptr %base, i64 0, i32 2, i64 0
+  br label %header
+header:
+  %cursor = phi ptr [ %start, %entry ], [ %next, %latch ]
+  %remaining = phi i32 [ %length, %entry ], [ %decremented, %latch ]
+  %more = icmp sgt i32 %remaining, 0
+  br i1 %more, label %body, label %exit
+body:
+  %slot = load volatile i8, ptr %cursor
+  br label %latch
+latch:
+  %decremented = sub nsw i32 %remaining, 1
+  %next = getelementptr i8, ptr %cursor, i64 1
+  br label %header, !llvm.loop !0
+exit:
+  ret void
+}
+!0 = distinct !{!0, !1}
+!1 = !{!"llvm.loop.mustprogress"}
+''')
+        self.assertTrue(record['decomposition_candidate'])
+        self.assertEqual(record['resource_ownership'], 'sealed-linear-token')
+        arena_values = [value for value in record['transition_values']
+                        if value['pointer_typed']]
+        self.assertEqual(len(arena_values), 1, record['transition_values'])
+        self.assertTrue(arena_values[0]['arena_relative'])
+        self.assertFalse(arena_values[0]['unresolved'])
+        self.assertEqual(arena_values[0]['value_kind'], 'arena-relative')
+        self.assertEqual(arena_values[0]['provenance'],
+                         'authenticated-arena-offset-parameter')
 
 
 if __name__ == '__main__':

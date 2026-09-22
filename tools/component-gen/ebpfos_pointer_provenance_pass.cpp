@@ -8603,6 +8603,240 @@ bool value_is_address_computation_of(LLVMValueRef value, LLVMValueRef parameter,
     return false;
 }
 
+// Whether a value is *independently* proved to be an address inside one bounded
+// successor arena: a chain rooted at a single parameter the arena argument
+// analysis admitted, built only from operations that cannot name memory the
+// successor does not own.
+//
+// This is the strict form of the parameter-provenance question, and the
+// difference matters. `value_is_address_computation_of` answers "can this
+// value be traced back to some parameter", which is true of *every* opaque
+// pointer parameter and of an errno sentinel such as `inttoptr(i64 -14)`, a
+// `select` between a cursor and such a sentinel, and `str + len` on a user
+// string. Reporting any of those as an authenticated arena offset would be a
+// fabrication: it would turn an unrelated loop into a `decomposition_candidate`
+// whose crossing value the kernel then carries as a scalar cursor.
+//
+// Two classes are therefore admitted, and nothing else:
+//   * an admitted arena parameter itself;
+//   * a value derived from it by a pure projection (getelementptr,
+//     ptrtoint/inttoptr, bitcast, an address-space cast), a truncating or
+//     widening integer conversion, an integer arithmetic combination, a phi
+//     whose *every* incoming arm is proved, or a select whose *both* value arms
+//     are proved.
+// Two sentinel forms are admitted as well, because they are provably
+// non-dereferenceable and therefore name no object: the null pointer, and the
+// `inttoptr` of a value in the source's own sentinel window (NULL,
+// ZERO_SIZE_PTR and the errno encoding). They let a cursor that reselects an
+// error value stay proved while carrying no resource.
+//
+// A load and a call are proof *breaks*: a loaded word may hold any pointer, and
+// an unknown callee may return one. An alloca, a global or any other parameter
+// is not a successor-arena address and is refused rather than trusted.
+namespace {
+
+bool non_dereferenceable_sentinel(LLVMValueRef integer) {
+    static constexpr uint64_t zero_or_null_ptr_limit = 0x11;
+    static constexpr int64_t maximum_error_pointer = 4095;
+    if (!LLVMIsAConstantInt(integer))
+        return false;
+    const uint64_t raw = LLVMConstIntGetZExtValue(integer);
+    const int64_t signed_value = LLVMConstIntGetSExtValue(integer);
+    return raw < zero_or_null_ptr_limit ||
+           (signed_value < 0 && signed_value >= -maximum_error_pointer);
+}
+
+// A constant expression is a pure projection chain, so it is proved exactly
+// when the value it projects is proved. Only the opcodes that re-derive an
+// address are followed; an arithmetic constant expression is a new address and
+// is therefore not a proven offset. The chain is acyclic and shallow, but a cap
+// keeps a malformed module from recursing without end.
+bool constant_address_is_proved(LLVMValueRef value,
+                                const std::unordered_set<LLVMValueRef> &proved,
+                                unsigned depth = 0) {
+    static constexpr unsigned llvm_getelementptr_opcode = 29;
+    static constexpr unsigned llvm_ptrtoint_opcode = 39;
+    static constexpr unsigned llvm_inttoptr_opcode = 40;
+    static constexpr unsigned llvm_bitcast_opcode = 41;
+    static constexpr unsigned llvm_addrspacecast_opcode = 60;
+    static constexpr unsigned maximum_constant_depth = 16;
+    if (!value || depth >= maximum_constant_depth)
+        return false;
+    if (proved.count(value))
+        return true;
+    if (LLVMIsAConstantExpr(value)) {
+        const unsigned opcode = LLVMGetConstOpcode(value);
+        if (opcode == llvm_getelementptr_opcode ||
+            opcode == llvm_ptrtoint_opcode || opcode == llvm_bitcast_opcode ||
+            opcode == llvm_addrspacecast_opcode)
+            return constant_address_is_proved(LLVMGetOperand(value, 0), proved,
+                                              depth + 1);
+        if (opcode == llvm_inttoptr_opcode &&
+            non_dereferenceable_sentinel(LLVMGetOperand(value, 0)))
+            return true;
+    }
+    return false;
+}
+
+// The set of values in `function` that are proved to be bounded successor-arena
+// addresses, computed as the least fixpoint of the projection rules from
+// `seed` (an admitted arena parameter, a non-dereferenceable sentinel, or the
+// induction hypothesis for one recurrence).
+//
+// A load and a call are proof breaks: a loaded word may hold any pointer and an
+// unknown callee may return one. An alloca, a global and any unadmitted
+// parameter name memory the successor does not own, so they are never seeds and
+// never derived from.
+std::unordered_set<LLVMValueRef> proved_arena_addresses(
+        LLVMValueRef function, const std::unordered_set<LLVMValueRef> &seed) {
+    static constexpr unsigned llvm_getelementptr_opcode = 29;
+    static constexpr unsigned llvm_trunc_opcode = 30;
+    static constexpr unsigned llvm_zext_opcode = 31;
+    static constexpr unsigned llvm_sext_opcode = 32;
+    static constexpr unsigned llvm_ptrtoint_opcode = 39;
+    static constexpr unsigned llvm_inttoptr_opcode = 40;
+    static constexpr unsigned llvm_bitcast_opcode = 41;
+    static constexpr unsigned llvm_addrspacecast_opcode = 60;
+    std::unordered_set<LLVMValueRef> proved = seed;
+    const auto operand_proved = [&](LLVMValueRef operand) {
+        return proved.count(operand) ||
+               constant_address_is_proved(operand, proved);
+    };
+    for (bool changed = true; changed;) {
+        changed = false;
+        for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+             block = LLVMGetNextBasicBlock(block)) {
+            for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+                 instruction; instruction = LLVMGetNextInstruction(instruction)) {
+                if (proved.count(instruction))
+                    continue;
+                if (LLVMIsALoadInst(instruction) ||
+                    LLVMIsAAllocaInst(instruction) ||
+                    LLVMIsACallInst(instruction))
+                    continue;
+                // A null pointer names no object, so a cursor that starts at
+                // one still carries no resource.
+                if (LLVMIsNull(instruction)) {
+                    proved.insert(instruction);
+                    changed = true;
+                    continue;
+                }
+                const unsigned opcode = LLVMGetInstructionOpcode(instruction);
+                bool admitted = false;
+                if (opcode == llvm_getelementptr_opcode ||
+                    opcode == llvm_inttoptr_opcode ||
+                    opcode == llvm_bitcast_opcode ||
+                    opcode == llvm_addrspacecast_opcode ||
+                    opcode == llvm_ptrtoint_opcode ||
+                    opcode == llvm_trunc_opcode ||
+                    opcode == llvm_zext_opcode || opcode == llvm_sext_opcode) {
+                    if (opcode == llvm_inttoptr_opcode &&
+                        non_dereferenceable_sentinel(
+                            LLVMGetOperand(instruction, 0)))
+                        admitted = true;
+                    else
+                        admitted = operand_proved(LLVMGetOperand(instruction, 0));
+                } else if (LLVMIsAPHINode(instruction)) {
+                    // Every arm must itself be proved. Under the induction
+                    // hypothesis the loop's own arm is already in the set, so
+                    // this is the step case; the arms outside the loop are
+                    // checked against the hypothesis-free set by the caller.
+                    const unsigned arms = LLVMCountIncoming(instruction);
+                    admitted = arms > 0;
+                    for (unsigned incoming = 0; admitted && incoming < arms;
+                         ++incoming)
+                        admitted = operand_proved(
+                            LLVMGetIncomingValue(instruction, incoming));
+                } else if (LLVMIsASelectInst(instruction)) {
+                    admitted = operand_proved(LLVMGetOperand(instruction, 1)) &&
+                               operand_proved(LLVMGetOperand(instruction, 2));
+                } else if (LLVMIsABinaryOperator(instruction)) {
+                    admitted = operand_proved(LLVMGetOperand(instruction, 0)) ||
+                               operand_proved(LLVMGetOperand(instruction, 1));
+                }
+                if (admitted) {
+                    proved.insert(instruction);
+                    changed = true;
+                }
+            }
+        }
+    }
+    return proved;
+}
+
+}  // namespace
+
+// Whether one loop-carried pointer recurrence stays inside a bounded successor
+// arena.
+//
+// `induction` is the recurrence carrier (the header phi) and `progress` is the
+// value the back edge feeds it.
+//
+// The proof is per admitted parameter, and it is an induction, because neither
+// a plain traceback nor a global fixpoint can answer the question:
+//
+//   * a traceback to "some parameter" accepts every opaque pointer and every
+//     errno sentinel, which is the fabrication this replaces;
+//   * a fixpoint over all admitted parameters at once accepts a cursor that
+//     can switch between two distinct arena objects, because each arm rescues
+//     the other's seed. Such a value is not an offset into any one object, so
+//     its `extent` would be a bound the value does not actually respect.
+//
+// For one parameter the rule is:
+//
+//   * base case: every entry arm of the phi is a proved address inside that
+//     parameter's object without assuming anything about the recurrence;
+//   * step case: the back-edge value is proved inside the same object when the
+//     phi itself is assumed to be.
+//
+// A recurrence is an arena offset only when exactly one admitted parameter
+// proves it. Zero means live resource state; more than one means the object the
+// offset is relative to is ambiguous, which is refused rather than guessed.
+bool value_is_arena_offset_recurrence(
+        LLVMValueRef induction, LLVMValueRef progress,
+        LLVMValueRef function, const std::vector<unsigned> &arena_parameters) {
+    if (!induction || !progress || !function || arena_parameters.empty())
+        return false;
+    unsigned proofs = 0;
+    for (unsigned parameter : arena_parameters) {
+        if (parameter >= LLVMCountParams(function))
+            continue;
+        std::unordered_set<LLVMValueRef> roots{
+            LLVMGetParam(function, parameter)};
+        // The base case: each incoming arm other than the back edge must stand
+        // on its own. A phi whose only arm is the back edge is not a
+        // recurrence and is refused.
+        const std::unordered_set<LLVMValueRef> without =
+            proved_arena_addresses(function, roots);
+        bool has_entry_arm = false;
+        bool base_case = true;
+        for (unsigned incoming = 0; incoming < LLVMCountIncoming(induction);
+             ++incoming) {
+            LLVMValueRef arm = LLVMGetIncomingValue(induction, incoming);
+            if (arm == progress)
+                continue;
+            has_entry_arm = true;
+            if (!without.count(arm) &&
+                !constant_address_is_proved(arm, without)) {
+                base_case = false;
+                break;
+            }
+        }
+        if (!has_entry_arm || !base_case)
+            continue;
+        // The step case, under the induction hypothesis for this parameter
+        // only.
+        std::unordered_set<LLVMValueRef> hypothesis = roots;
+        hypothesis.insert(induction);
+        const std::unordered_set<LLVMValueRef> with =
+            proved_arena_addresses(function, hypothesis);
+        if (with.count(progress) ||
+            constant_address_is_proved(progress, with))
+            ++proofs;
+    }
+    return proofs == 1;
+}
+
 // Whether an instruction receives a value computed from a recurrence. This is
 // the question an ordered effect asks, so it traverses the call's own argument
 // list rather than the provenance of its result.
@@ -8623,7 +8857,14 @@ bool call_consumes_value(LLVMValueRef call, LLVMValueRef recurrence) {
 // enclosing cycle, live recurrences, ordered effects, and the derived
 // transportability verdict. It lives here rather than in the emitter so the
 // discovery result is complete before anything is serialized.
-void analyze_continuation_boundary(ContinuationBoundary &boundary) {
+//
+// `arena_parameters` maps a function to the parameter indices the arena
+// argument analysis admitted for it. A pointer recurrence is only an arena
+// offset relative to one of those, so the analysis cannot run before that
+// relation exists.
+void analyze_continuation_boundary(
+    ContinuationBoundary &boundary,
+    const std::map<LLVMValueRef, std::vector<unsigned>> &arena_parameters) {
     static constexpr unsigned llvm_integer_type_kind = 8;
     static constexpr unsigned llvm_pointer_type_kind = 12;
     LLVMBasicBlockRef header = boundary.header;
@@ -8723,28 +8964,32 @@ void analyze_continuation_boundary(ContinuationBoundary &boundary) {
                 value.scalar_recurrence = true;
             }
             // A recurrence is scalar only when the carried value is not a
-            // pointer, and a pointer recurrence is arena-relative only when it
-            // is derived from an authenticated arena-offset parameter. Every
-            // other recurrence of pointer type carries live resource state.
-            bool parameter_derived = false;
-            for (unsigned parameter = 0;
-                 parameter < LLVMCountParams(boundary.function); ++parameter) {
-                std::vector<LLVMValueRef> seen;
-                if (value_is_address_computation_of(
-                        progress, LLVMGetParam(boundary.function, parameter),
-                        seen))
-                    parameter_derived = true;
-            }
+            // pointer. A pointer recurrence is arena-relative only when it is
+            // pure address computation from a parameter that the arena
+            // argument analysis independently admitted as a bounded successor
+            // arena object, AND the computation passes only through operations
+            // that cannot invent an address. Reaching a parameter is not
+            // itself that proof: every opaque pointer parameter is reachable,
+            // and `inttoptr(i64 -14)` is an error sentinel rather than an arena
+            // address. Every other pointer recurrence carries live resource
+            // state and is reported unresolved.
+            auto admitted_parameters = arena_parameters.find(boundary.function);
+            const std::vector<unsigned> none;
+            const std::vector<unsigned> &parameters =
+                admitted_parameters == arena_parameters.end()
+                    ? none : admitted_parameters->second;
+            const bool parameter_derived = value_is_arena_offset_recurrence(
+                phi, progress, boundary.function, parameters);
             value.arena_relative = value.pointer_typed && parameter_derived;
-            if (value.pointer_typed && !value.arena_relative) {
+            if (value.arena_relative) {
+                value.value_kind = "arena-relative";
+                value.provenance = "authenticated-arena-offset-parameter";
+                value.role = "cursor";
+            } else if (value.pointer_typed) {
                 value.unresolved = true;
                 value.value_kind = "live-pointer";
                 value.provenance = "loop-carried-pointer-state";
                 value.role = "resource-or-mapping-ownership";
-            } else if (value.arena_relative) {
-                value.value_kind = "arena-relative";
-                value.provenance = "authenticated-arena-offset-parameter";
-                value.role = "cursor";
             } else if (value.scalar_recurrence) {
                 value.value_kind = "scalar";
                 value.provenance = "loop-carried-scalar-recurrence";
@@ -8835,8 +9080,22 @@ void analyze_continuation_boundary(ContinuationBoundary &boundary) {
             ? "sealed-linear-token" : "unresolved-live-resource";
 }
 
+// The parameter indices each function's arena argument analysis admitted, as
+// the boundary analysis consumes them: a pointer recurrence is only an arena
+// offset relative to an admitted parameter of its own function.
+std::map<LLVMValueRef, std::vector<unsigned>> admitted_arena_parameters(
+    const std::vector<ArenaPointerArgument> &relations) {
+    std::map<LLVMValueRef, std::vector<unsigned>> by_function;
+    for (const ArenaPointerArgument &relation : relations)
+        by_function[relation.function].push_back(relation.parameter_index);
+    for (auto &entry : by_function)
+        std::sort(entry.second.begin(), entry.second.end());
+    return by_function;
+}
+
 std::vector<ContinuationBoundary> discover_continuation_boundaries(
-    LLVMModuleRef module) {
+    LLVMModuleRef module,
+    const std::map<LLVMValueRef, std::vector<unsigned>> &arena_parameters) {
     static constexpr unsigned llvm_integer_type_kind = 8;
     static constexpr unsigned llvm_pointer_type_kind = 12;
     static constexpr unsigned llvm_add_opcode = 8;
@@ -8926,7 +9185,7 @@ std::vector<ContinuationBoundary> discover_continuation_boundaries(
     // Analyze every admitted cut before anything is serialized, so the
     // discovery result is complete: the emitter only formats it.
     for (ContinuationBoundary &boundary : boundaries)
-        analyze_continuation_boundary(boundary);
+        analyze_continuation_boundary(boundary, arena_parameters);
     return boundaries;
 }
 
@@ -8945,8 +9204,12 @@ std::vector<NumericIteratorLowering> lower_numeric_iterator_countdowns(
     static constexpr unsigned llvm_int_eq_predicate = 32;
     static constexpr unsigned llvm_int_sgt_predicate = 38;
     std::vector<NumericIteratorLowering> lowered;
+    // This lowering consumes only the cut's own edge accounting, so it is
+    // given no arena parameters: the arena-relative classification is a
+    // property of the emitted record and is computed against the admitted
+    // argument set, not here.
     const std::vector<ContinuationBoundary> boundaries =
-        discover_continuation_boundaries(module);
+        discover_continuation_boundaries(module, {});
     LLVMTypeRef i32 = LLVMInt32TypeInContext(context);
     LLVMTypeRef i64 = LLVMInt64TypeInContext(context);
     LLVMTypeRef pointer = LLVMPointerTypeInContext(context, 0);
@@ -12045,9 +12308,12 @@ guard_arena_offset(context, builder, relation.null_compare,
   // Continuation-boundary authentication is emitted after every rewriting
   // transform above, so the ordinals it reports describe the module the
   // pipeline actually consumes and the loop it names is the loop the packer
-  // will carry.
+  // will carry. It is computed against the same admitted arena arguments the
+  // entrypoint contract is derived from, so a cut's arena-relative verdict and
+  // the argument contract cannot disagree.
   std::vector<ContinuationBoundary> continuation_boundaries =
-      discover_continuation_boundaries(module);
+      discover_continuation_boundaries(
+          module, admitted_arena_parameters(arena_pointer_arguments));
 
   size_t module_size = 0;
   const char *module_data = LLVMGetModuleIdentifier(module, &module_size);
