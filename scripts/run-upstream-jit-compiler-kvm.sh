@@ -59,8 +59,13 @@ for required in \
 	CONFIG_SMP=y CONFIG_BPF_SYSCALL=y CONFIG_BPF_JIT=y \
 	CONFIG_BPF_JIT_ALWAYS_ON=y CONFIG_DEBUG_INFO_BTF=y \
 	CONFIG_BLK_DEV_INITRD=y CONFIG_BINFMT_ELF=y CONFIG_BINFMT_SCRIPT=y \
-	CONFIG_SERIAL_8250_CONSOLE=y; do
+	CONFIG_SERIAL_8250_CONSOLE=y \
+	CONFIG_X86_IOPL_IOPERM=y CONFIG_DEVPORT=y; do
 	grep -qx "$required" "$KERNEL_OUT/.config" || {
+		# The guest returns its compiler result through the isa-debug-exit
+		# port, which userspace may only claim with I/O-port privilege and
+		# the port device present.  Without them the guest can only report
+		# the absent channel after a full boot, so refuse the run instead.
 		echo "upstream JIT compiler kernel lost $required" >&2
 		exit 2
 	}
@@ -91,6 +96,10 @@ cc -O2 -static -Wall -Wextra -Werror \
 cp "$REQUEST" "$STAGE/root/opt/ebpfos/upstream-jit-request.bin"
 cat >"$STAGE/root/init" <<'EOF'
 #!/bin/busybox sh
+# The kernel probes the PS/2 controller asynchronously and prints to this same
+# UART.  A probe line landing inside the base64 artifact block corrupts the
+# decoded bytes, so quiesce the kernel console before emitting any output.
+/bin/busybox dmesg -n 1 2>/dev/null || true
 ulimit -l unlimited >/dev/null 2>&1 || true
 artifact=/tmp/upstream-jit-artifact.bin
 if /bin/ebpfos-upstream-jit-compiler \

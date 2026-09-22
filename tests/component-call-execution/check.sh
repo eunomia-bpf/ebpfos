@@ -18,6 +18,24 @@ for builder in \
 	grep -q 'CONFIG_X86_IOPL_IOPERM=y' "$builder"
 	grep -q 'CONFIG_DEVPORT=y' "$builder"
 done
+# The three KVM gates must each refuse a kernel that cannot provide the exit
+# channel, and must each require the raw guest token *and* the decoded guest
+# status rather than accepting QEMU's own zero.  Those are script invariants:
+# they hold without a boot, and they are what stopped the old
+# reboot-and-exit-zero path from standing in for a workload result.
+for gate in \
+	"$root/scripts/run-selfhost-successor-stage-qemu.sh" \
+	"$root/scripts/run-upstream-jit-compiler-kvm.sh" \
+	"$root/tests/component-call-execution/run-kvm.sh"; do
+	grep -q 'CONFIG_X86_IOPL_IOPERM=y' "$gate"
+	grep -q 'isa-debug-exit' "$gate"
+	grep -qE 'status & 1|code & 1|qemu_status & 1' "$gate"
+done
+grep -q 'EBPFOS_SELFHOST_SUCCESSOR_WORKLOAD_KVM_PASS' \
+	"$root/scripts/run-selfhost-successor-stage-qemu.sh"
+grep -q 'EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_PASS' \
+	"$root/scripts/run-upstream-jit-compiler-kvm.sh"
+grep -q 'workload_token' "$root/tests/component-call-execution/run-kvm.sh"
 
 cc -O2 -Wall -Wextra -Werror -I"$root/cmd" \
 	"$root/tests/component-call-execution/test-load-identity.c" \

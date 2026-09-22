@@ -9,6 +9,16 @@ mode=${4:-}
 work=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-real-call.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 bpftool="$root/kernel/tools/bpf/bpftool/bpftool"
+# The guest returns through the isa-debug-exit port, whose userspace claim
+# needs both the port device and I/O-port privilege in the booted kernel.
+# Without them the run can only stall to its timeout and then fail on the
+# absent channel, so refuse it before spending a boot.
+for required in CONFIG_X86_IOPL_IOPERM=y CONFIG_DEVPORT=y; do
+	grep -qx "$required" "$kernel_out/.config" || {
+		echo "component call kernel lost $required" >&2
+		exit 2
+	}
+done
 for name in provider provider-noop caller publisher; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/$name.bpf.c" -o "$work/$name.bpf.o"

@@ -47,6 +47,16 @@ require_precondition "donor contract manifest is non-empty: $CONTRACT/donor-cont
 	test -s "$CONTRACT/donor-contract.manifest.json"
 require_precondition "kernel config lineage is non-empty: $LINEAGE" \
 	test -s "$LINEAGE"
+require_precondition "donor kernel config is readable: $KERNEL_OUT/.config" \
+	test -s "$KERNEL_OUT/.config"
+# The stage guest returns through the isa-debug-exit port, and userspace may
+# only claim that port when the booted kernel grants I/O-port privilege and
+# exposes the port device.  A kernel without them can only report the absent
+# channel after a full boot, so refuse the run here instead.
+require_precondition "donor kernel grants the guest exit channel (CONFIG_X86_IOPL_IOPERM=y)" \
+	grep -qx 'CONFIG_X86_IOPL_IOPERM=y' "$KERNEL_OUT/.config"
+require_precondition "donor kernel exposes the guest exit device (CONFIG_DEVPORT=y)" \
+	grep -qx 'CONFIG_DEVPORT=y' "$KERNEL_OUT/.config"
 mkdir -p "$EXIT_STAGE/root"
 magic=$(od -An -tx1 -N2 "$INITRAMFS" | tr -d ' \n')
 case "$magic" in
@@ -68,6 +78,10 @@ mkdir -p "$EXIT_STAGE/root/bin"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$SOURCE_ROOT/tests/component-call-execution/guest-debug-exit.c" \
 	-o "$EXIT_STAGE/root/bin/ebpfos-guest-debug-exit"
+# The donor init prints the workload oracle and the stage marker to the same
+# UART the kernel uses for its asynchronous PS/2 probe output, which can land
+# inside a marker line and read as a missing token.  Quiesce the kernel
+# console first, then append the exit-channel endpoints.
 python3 - "$EXIT_STAGE/root/init" <<'PY'
 from pathlib import Path
 import sys
@@ -77,8 +91,13 @@ text = path.read_text()
 parts = text.split("exec /bin/busybox poweroff -f")
 if len(parts) != 3:
     raise SystemExit("donor init must contain exactly two poweroff endpoints")
+header, _, rest = parts[0].partition("\n")
+if not rest:
+    raise SystemExit("donor init must have a script body after its shebang")
 path.write_text(
-    parts[0]
+    header + "\n"
+    + "/bin/busybox dmesg -n 1 2>/dev/null || true\n"
+    + rest
     + "/bin/ebpfos-guest-debug-exit 1\n/bin/busybox poweroff -f"
     + parts[1]
     + "/bin/ebpfos-guest-debug-exit 0\n/bin/busybox poweroff -f"
@@ -423,15 +442,25 @@ else
 fi
 printf '%s\n' "$status" >"$RESULT_DIR/qemu.exit"
 if test "$publication_commit" = 1; then
+	# A committed successor is non-returning: publication hands every CPU to
+	# the successor, the donor init never regains control, and the monitor
+	# stops QEMU over QMP after it has read the raw guest workload token and
+	# the successor task's own termination state.  QEMU's own status is that
+	# `quit` (zero), not a guest exit, so the isa-debug-exit decode below
+	# applies only to the returning physical-stage path.  What the committed
+	# path requires instead is the monitor's pass, which already demands both
+	# the exact UART oracle and the observed successor exit status.
 	test "$monitor_status" -eq 0
+	guest_status=MONITOR_OBSERVED
+else
+	if test $((status & 1)) -ne 1; then
+		printf 'selfhost-successor-stage: guest exit channel absent (qemu status %s)\n' \
+			"$status" >&2
+		exit 1
+	fi
+	guest_status=$(((status - 1) / 2))
+	test "$guest_status" -eq 0
 fi
-if test $((status & 1)) -ne 1; then
-	printf 'selfhost-successor-stage: guest exit channel absent (qemu status %s)\n' \
-		"$status" >&2
-	exit 1
-fi
-guest_status=$(((status - 1) / 2))
-test "$guest_status" -eq 0
 grep -F 'EBPFOS_SELFHOST_SUCCESSOR_STAGE_ORACLE_PASS' \
 	"$RESULT_DIR/stdout.log"
 grep -F "mapped_pages=$mapped_pages idt_vectors=256 cpus=4" \
