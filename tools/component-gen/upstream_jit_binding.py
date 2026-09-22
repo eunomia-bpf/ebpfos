@@ -436,6 +436,7 @@ def role_program_members(contract: Mapping[str, Any],
                          members: Sequence[Mapping[str, Any]], *,
                          verifier_source_sha256: str,
                          jit_source_sha256: str,
+                         emitted: Sequence[Mapping[str, Any]] | None = None,
                          read: Any = None) -> list[dict[str, Any]]:
     """Materialise one independently verified program per designated role.
 
@@ -459,6 +460,16 @@ def role_program_members(contract: Mapping[str, Any],
     if not isinstance(roles, list) or not roles or \
             not isinstance(edges, list) or not edges:
         fail("role program set needs an authenticated image contract")
+    # When the requests were emitted here, the artifact a compiler returns
+    # has to be for the request that role emitted -- not merely for a
+    # well-formed request that happens to hash consistently with itself.
+    # Without this the pairing is the caller's word.
+    emitted_requests: dict[str, str] = {}
+    for record in emitted or ():
+        identity = record["component_identity"]
+        if identity in emitted_requests:
+            fail("emission record names one component twice")
+        emitted_requests[identity] = record["request_digest"]
     by_identity = {role["component_identity"]: role for role in roles}
     if len(by_identity) != len(roles):
         fail("image contract designates one component twice")
@@ -498,6 +509,10 @@ def role_program_members(contract: Mapping[str, Any],
             fail("role program set reuses one request for two roles")
         seen_artifacts.add(content_digest)
         seen_requests.add(request_digest)
+        expected = emitted_requests.get(identity)
+        if expected is not None and expected != request_digest:
+            fail("role program artifact is not for the request this role "
+                 "emitted")
         frozen = read(
             data, request,
             artifact_sha256=hashlib.sha256(data).hexdigest(),
@@ -532,6 +547,9 @@ def role_program_members(contract: Mapping[str, Any],
             "relocations": len(frozen.relocations),
             "artifact_version": frozen.version,
         })
+    unbuilt = sorted(set(emitted_requests) - seen_identities)
+    if unbuilt:
+        fail("a role was emitted but no artifact was bound: " + unbuilt[0])
     absent = sorted(set(by_identity) - seen_identities)
     if absent:
         fail("image designated a role with no program: " + absent[0])

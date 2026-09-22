@@ -226,6 +226,50 @@ def check_role_set_emitter() -> None:
             raise AssertionError("an unreached role was emitted")
 
 
+def check_emission_binds_its_own_requests(directory, member, first, one):
+    """An artifact must be for the request its role actually emitted."""
+    call = lambda target, here: instruction(0x85, 0x10, 0, target - here - 1)
+    exit_ = instruction(0x95, 0, 0, 0)
+    mov = instruction(0xB7, 0, 0, 1)
+    program = call(2, 0) + exit_ + mov + exit_
+    layout = [{"component_identity": first, "unit_entry_instruction": 0}]
+    emitted = BINDING.emit_role_program_set(
+        one, program, [0, 2], layout, directory)
+    emitted_request = pathlib.Path(emitted[0]["request"]).read_bytes()
+
+    # Build the artifact the compiler would return for that exact request.
+    artifact_path = directory / "emitted.artifact.bin"
+    artifact_path.write_bytes(build_artifact(
+        emitted_request, translated=emitted_request[
+            BINDING.REQUEST_PREFIX.size:]))
+    bound = BINDING.role_program_members(
+        one, [{"component_identity": first, "artifact": str(artifact_path),
+               "request": emitted[0]["request"]}],
+        verifier_source_sha256=VERIFIER_SHA, jit_source_sha256=JIT_SHA,
+        emitted=emitted)
+    assert bound[0]["request_digest"] == emitted[0]["request_digest"]
+
+    # A different, well-formed request for the same role is refused.
+    other = member(40, first)
+    try:
+        BINDING.role_program_members(
+            one, [other], verifier_source_sha256=VERIFIER_SHA,
+            jit_source_sha256=JIT_SHA, emitted=emitted)
+    except BINDING.BindingError:
+        pass
+    else:
+        raise AssertionError("an artifact for another request was bound")
+    # A role that was emitted but never bound is refused.
+    try:
+        BINDING.role_program_members(
+            one, [], verifier_source_sha256=VERIFIER_SHA,
+            jit_source_sha256=JIT_SHA, emitted=emitted)
+    except BINDING.BindingError:
+        pass
+    else:
+        raise AssertionError("an emitted role was left unbound")
+
+
 def main() -> int:
     check_role_emitter()
     check_role_set_emitter()
@@ -337,6 +381,9 @@ def main() -> int:
         else:
             raise AssertionError("a role program called outside its export")
 
+        check_emission_binds_its_own_requests(
+            directory, member, first, one)
+
         # The descriptor must be exactly what the runtime consumes.
         image_sha = "sha256:" + "7e" * 32
         manifests = [build_manifest(image_sha), build_manifest(image_sha)]
@@ -390,6 +437,7 @@ def main() -> int:
 
     print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
           "role_emitter=PASS role_set_emitter=PASS "
+          "emitted_request_binding=PASS "
           "image_contract_binding=PASS placeholder_refusal=PASS "
           "aggregate_reuse_refusal=PASS abi_refusal=PASS "
           "self_contained=PASS "
