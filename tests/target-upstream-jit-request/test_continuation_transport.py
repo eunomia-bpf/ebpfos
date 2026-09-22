@@ -25,6 +25,7 @@ import json
 import pathlib
 import struct
 import sys
+import tempfile
 import unittest
 
 
@@ -533,6 +534,45 @@ class ContinuationEdgeContractTest(unittest.TestCase):
                                     "destination identity is missing"):
             request.authenticated_continuation_destinations(
                 [boundary], {source: ["source_loop"]}, [source])
+
+    def test_image_emitter_publishes_one_atomic_nonempty_pair(self):
+        source = "sha256:" + "1a" * 32
+        destination = "sha256:" + "2b" * 32
+        boundary = record([crossing()],
+                          ordered_effects=[direct_call("callee")])
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            image = root / "image"
+            image.mkdir()
+            artifacts = {
+                "load-symbols.ndjson": (
+                    json.dumps({"id": source, "name": "source_loop"}) + "\n" +
+                    json.dumps({"id": destination, "name": "callee"}) + "\n"),
+                "assembly-load-symbols.ndjson": "",
+                "koperation-load-symbols.ndjson": "",
+                "llvm-pointer-provenance.json": json.dumps({
+                    "continuation_boundaries": [boundary]}),
+            }
+            manifest = {"artifact_kind": "ebpfos-target-successor-load-image",
+                        "artifacts": {}}
+            for name, contents in artifacts.items():
+                path = image / name
+                path.write_text(contents)
+                manifest["artifacts"][name] = {
+                    "bytes": path.stat().st_size,
+                    "sha256": request.source_component.sha256_file(path),
+                }
+            (image / "successor-load-image.manifest.json").write_text(
+                json.dumps(manifest))
+            output = root / "contracts"
+            counts = request.emit_entrypoint_continuation_contracts(
+                str(image), str(output))
+            self.assertEqual(counts, {"roles": 1, "edges": 1})
+            roles = json.loads((output / "entrypoint-role-contract.json").read_text())
+            edges = json.loads((output / "continuation-edge-contract.json").read_text())
+            self.assertEqual(roles[0]["component_identity"], destination)
+            self.assertEqual(edges[0]["destination_component_identity"],
+                             destination)
 
 
 class KernelValidatorMirror:

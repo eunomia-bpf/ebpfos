@@ -8595,6 +8595,57 @@ def continuation_edge_contract(
     return records
 
 
+def emit_entrypoint_continuation_contracts(
+        image_name: str, output_name: str) -> dict[str, int]:
+    """Emit the role and edge pair from one authenticated load image.
+
+    This is the bootstrap-safe producer used before the same image is rebuilt
+    with its declarations attached.  It reads only manifest-bound symbols and
+    LLVM continuation records; it neither needs nor invents verifier output.
+    """
+    image = pathlib.Path(image_name).resolve()
+    output = pathlib.Path(output_name).resolve()
+    if output.exists() or output.is_symlink():
+        fail("entrypoint continuation contract output already exists")
+    manifest_path = image / "successor-load-image.manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    if manifest.get("artifact_kind") != "ebpfos-target-successor-load-image":
+        fail("entrypoint continuation source image identity is invalid")
+    symbols = []
+    for name in ("load-symbols.ndjson", "assembly-load-symbols.ndjson",
+                 "koperation-load-symbols.ndjson"):
+        symbols.extend(load_ndjson(authenticated_artifact(
+            image, manifest, name)))
+    provenance_path = authenticated_artifact(
+        image, manifest, "llvm-pointer-provenance.json")
+    provenance = json.loads(provenance_path.read_bytes())
+    records = provenance.get("continuation_boundaries")
+    aliases: dict[str, list[str]] = collections.defaultdict(list)
+    for symbol in symbols:
+        identity = symbol.get("id")
+        alias = symbol.get("name")
+        if isinstance(identity, str) and isinstance(alias, str) and alias:
+            aliases[identity].append(alias)
+    destinations = authenticated_continuation_destinations(
+        records, aliases, list(aliases))
+    roles = entrypoint_role_designation(records, destinations, aliases)
+    edges = continuation_edge_contract(records, aliases, destinations)
+    if not roles or not edges:
+        fail("authenticated entrypoint continuation contract is empty")
+    stage = pathlib.Path(tempfile.mkdtemp(
+        prefix=output.name + ".tmp-", dir=output.parent))
+    try:
+        (stage / "entrypoint-role-contract.json").write_bytes(
+            source_component.canonical(roles))
+        (stage / "continuation-edge-contract.json").write_bytes(
+            source_component.canonical(edges))
+        stage.rename(output)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+    return {"roles": len(roles), "edges": len(edges)}
+
+
 BOUNDED_KOPERATION_WORD_SCAN_REQUIRED = {
     "access_bytes", "backedge_instruction_ordinal",
     "backedge_successor_index", "bound_compare_instruction_ordinal",
@@ -16242,14 +16293,14 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
 
 def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--component-graph", required=True)
-    parser.add_argument("--successor-image", required=True)
-    parser.add_argument("--portals", required=True)
-    parser.add_argument("--runtime-image", required=True)
-    parser.add_argument("--cpu", required=True, type=int)
-    parser.add_argument("--root", required=True)
-    parser.add_argument("--pointer-provenance", required=True)
-    parser.add_argument("--bounded-memset-kfunc-btf-id", required=True,
+    parser.add_argument("--component-graph")
+    parser.add_argument("--successor-image")
+    parser.add_argument("--portals")
+    parser.add_argument("--runtime-image")
+    parser.add_argument("--cpu", type=int)
+    parser.add_argument("--root")
+    parser.add_argument("--pointer-provenance")
+    parser.add_argument("--bounded-memset-kfunc-btf-id",
                         type=int)
     parser.add_argument("--btf-global-functions", action="store_true",
                         help="experimentally attach scalar global FUNC BTF")
@@ -16259,13 +16310,30 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument(
         "--component-entrypoint-identity",
         help="derive a typed independent-unit contract for this component id")
+    parser.add_argument("--entrypoint-continuation-contract-source-image",
+                        help="emit paired contracts from this authenticated image")
     parser.add_argument("--output", required=True)
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.entrypoint_continuation_contract_source_image is None:
+        required = ("component_graph", "successor_image", "portals",
+                    "runtime_image", "cpu", "root", "pointer_provenance",
+                    "bounded_memset_kfunc_btf_id")
+        if any(getattr(args, name) is None for name in required):
+            parser.error("full request generation arguments are required")
+    return args
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     try:
-        manifest = generate(parse_args(sys.argv[1:] if argv is None else argv))
+        args = parse_args(sys.argv[1:] if argv is None else argv)
+        if args.entrypoint_continuation_contract_source_image is not None:
+            counts = emit_entrypoint_continuation_contracts(
+                args.entrypoint_continuation_contract_source_image,
+                args.output)
+            print("TARGET_UPSTREAM_ENTRYPOINT_CONTRACT_PASS roles=%d edges=%d" %
+                  (counts["roles"], counts["edges"]))
+            return 0
+        manifest = generate(args)
     except (RequestError, OSError, UnicodeError, json.JSONDecodeError,
             whole_image.WholeImageError) as error:
         print(f"target-upstream-jit-request: {error}", file=sys.stderr)
