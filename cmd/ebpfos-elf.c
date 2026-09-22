@@ -5,7 +5,6 @@
 #include <elf.h>
 #include <errno.h>
 #include <fcntl.h>
-#include <inttypes.h>
 #include <linux/bpf.h>
 #include <linux/unistd.h>
 #include <stdbool.h>
@@ -410,12 +409,21 @@ struct ebpfos_closure_image {
 	size_t map_count;
 };
 
-static int compare_closure_function(const void *left, const void *right)
+static void sort_closure_functions(struct ebpfos_closure_function *functions,
+				   size_t count)
 {
-	const struct ebpfos_closure_function *a = left;
-	const struct ebpfos_closure_function *b = right;
+	size_t index;
 
-	return a->start < b->start ? -1 : a->start != b->start;
+	for (index = 1; index < count; index++) {
+		struct ebpfos_closure_function value = functions[index];
+		size_t position = index;
+
+		while (position && functions[position - 1].start > value.start) {
+			functions[position] = functions[position - 1];
+			position--;
+		}
+		functions[position] = value;
+	}
 }
 
 static int closure_function_of(const struct ebpfos_closure_function *functions,
@@ -490,7 +498,7 @@ static int collect_closure_functions(const void *data, size_t size,
 	}
 	if (!count)
 		return -1;
-	qsort(functions, count, sizeof(*functions), compare_closure_function);
+	sort_closure_functions(functions, count);
 	for (index = 0; index < count; index++) {
 		if (functions[index].start != next)
 			return -1;
@@ -1451,7 +1459,8 @@ static int continuation_artifact_digests(
 		ebpfos_sha256_update(&sha, &separator, sizeof(separator));
 		sha256_digest_text(&sha, artifact->component_identity);
 		ebpfos_sha256_update(&sha, &separator, sizeof(separator));
-		snprintf(number, sizeof(number), "%" PRIu64, artifact->role_type);
+		snprintf(number, sizeof(number), "%llu",
+			 (unsigned long long)artifact->role_type);
 		sha256_text(&sha, number);
 		ebpfos_sha256_update(&sha, &separator, sizeof(separator));
 		snprintf(number, sizeof(number), "%u", artifact->method_id);
