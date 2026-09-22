@@ -124,6 +124,90 @@ int main(void)
 		failures++;
 	}
 
+	/* The bound package describes the artifacts the transaction loads. */
+	{
+		static char text[8192];
+		/* The program type is the loader's business; this check is
+		 * about what names and authenticates the members, so any
+		 * non-null options object serves.
+		 */
+		static const struct ebpfos_program_load_opts opts = { 0 };
+		struct ebpfos_program_artifact artifacts[EBPFOS_PACKAGE_MAX_ENTRIES];
+		struct ebpfos_package package;
+		int bytes = manifest_for(text, sizeof(text), providers, roles);
+		unsigned slot;
+
+		if (bytes < 0 ||
+		    ebpfos_package_parse(text, (size_t)bytes, &package)) {
+			fprintf(stderr, "FAIL artifacts: manifest setup\n");
+			return 1;
+		}
+		if (describe_package_artifacts(&package, &opts, artifacts,
+					       EBPFOS_PACKAGE_MAX_ENTRIES)) {
+			fprintf(stderr, "FAIL artifacts:describe refused a bound package\n");
+			failures++;
+		}
+		for (slot = 0; slot < providers; slot++) {
+			if (artifacts[slot].role_type !=
+			    ebpfos_successor_continuation_role_types[slot] ||
+			    artifacts[slot].method_id !=
+			    (uint32_t)ebpfos_successor_continuation_method_ids[slot] ||
+			    !artifacts[slot].expected_insn_count ||
+			    memcmp(artifacts[slot].component_identity,
+				   ebpfos_successor_continuation_components[slot],
+				   32) ||
+			    memcmp(artifacts[slot].contract_digest,
+				   ebpfos_successor_continuation_contract_sha256,
+				   32) ||
+			    memcmp(artifacts[slot].expected_load_image_sha256,
+				   package.entries[slot].load_image_sha256, 32)) {
+				fprintf(stderr,
+					"FAIL artifacts: slot %u disagrees with "
+					"its package entry or contract\n", slot);
+				failures++;
+			}
+		}
+		/* describe_package_artifacts does not assume its caller bound
+		 * the package first, so a set of the wrong size is refused on
+		 * its own terms.
+		 */
+		if (providers > 1) {
+			static char small[8192];
+			struct ebpfos_package fewer;
+			int short_bytes = manifest_for(small, sizeof(small),
+						       providers - 1, roles);
+
+			if (short_bytes < 0 ||
+			    ebpfos_package_parse(small, (size_t)short_bytes,
+						 &fewer)) {
+				fprintf(stderr, "FAIL artifacts: short manifest "
+					"setup\n");
+				failures++;
+			} else if (!describe_package_artifacts(
+					   &fewer, &opts, artifacts,
+					   EBPFOS_PACKAGE_MAX_ENTRIES)) {
+				fprintf(stderr, "FAIL artifacts: an unbound "
+					"package of the wrong size was "
+					"described\n");
+				failures++;
+			}
+		}
+
+		/* A capacity smaller than the set is refused, not truncated. */
+		if (!describe_package_artifacts(&package, &opts, artifacts,
+						providers - 1)) {
+			fprintf(stderr, "FAIL artifacts: truncated capacity "
+				"was accepted\n");
+			failures++;
+		}
+		if (!describe_package_artifacts(&package, NULL, artifacts,
+						EBPFOS_PACKAGE_MAX_ENTRIES)) {
+			fprintf(stderr, "FAIL artifacts: absent load options "
+				"were accepted\n");
+			failures++;
+		}
+	}
+
 	if (failures) {
 		fprintf(stderr, "%u package binding checks failed\n", failures);
 		return 1;

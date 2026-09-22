@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: MIT
 #define _GNU_SOURCE
+#include "ebpfos-elf.h"
 #include "ebpfos-package.h"
 #include "ebpfos-sha256.h"
 #include "successor-donor-contract.h"
 
 #include <errno.h>
 #include <fcntl.h>
+#include <linux/bpf.h>
 #include <linux/ebpfos_runtime.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
@@ -350,6 +353,98 @@ static int bind_package_to_contract(const struct ebpfos_package *package)
  */
 #define COMPONENT_PACKAGE_PATH "/opt/ebpfos/component-package.json"
 #define COMPONENT_PACKAGE_MAX_BYTES 65536U
+#define COMPONENT_MEMBER_DIRECTORY "/opt/ebpfos"
+#define COMPONENT_MEMBER_NAME "component-member-%03zu.bpf.bin"
+
+static void release_package_artifacts(void **snapshots, size_t count)
+{
+	size_t index;
+
+	for (index = 0; index < count; index++) {
+		free(snapshots[index]);
+		snapshots[index] = NULL;
+	}
+}
+
+static int load_package_artifacts(
+	const char *directory, struct ebpfos_program_artifact *artifacts,
+	void **snapshots, size_t count)
+{
+	size_t index;
+
+	if (!directory || !artifacts || !snapshots || !count) {
+		errno = EINVAL;
+		return -1;
+	}
+	memset(snapshots, 0, count * sizeof(*snapshots));
+	for (index = 0; index < count; index++) {
+		char path[512];
+		struct stat status;
+		unsigned char *snapshot;
+		size_t offset = 0;
+		size_t expected =
+			(size_t)artifacts[index].expected_insn_count *
+			sizeof(struct bpf_insn);
+		int length;
+		int fd;
+
+		length = snprintf(path, sizeof(path), "%s/" COMPONENT_MEMBER_NAME,
+				  directory, index);
+		if (length < 0 || (size_t)length >= sizeof(path)) {
+			errno = ENAMETOOLONG;
+			goto fail;
+		}
+		fd = open(path, O_RDONLY | O_CLOEXEC);
+		if (fd < 0)
+			goto fail;
+		if (fstat(fd, &status) || !S_ISREG(status.st_mode) ||
+		    status.st_size <= 0 || (uintmax_t)status.st_size > SIZE_MAX ||
+		    (size_t)status.st_size != expected) {
+			int saved_errno = errno;
+
+			if (!saved_errno)
+				saved_errno = EKEYREJECTED;
+			close(fd);
+			errno = saved_errno;
+			goto fail;
+		}
+		snapshot = malloc(expected);
+		if (!snapshot) {
+			int saved_errno = errno;
+
+			close(fd);
+			errno = saved_errno;
+			goto fail;
+		}
+		while (offset < expected) {
+			ssize_t got = read(fd, snapshot + offset,
+					   expected - offset);
+
+			if (got < 0 && errno == EINTR)
+				continue;
+			if (got <= 0) {
+				int saved_errno = got < 0 ? errno : EIO;
+
+				free(snapshot);
+				close(fd);
+				errno = saved_errno;
+				goto fail;
+			}
+			offset += (size_t)got;
+		}
+		close(fd);
+		snapshots[index] = snapshot;
+		artifacts[index].data = snapshot;
+		artifacts[index].size = expected;
+		artifacts[index].source = artifacts[index].section;
+		artifacts[index].format = EBPFOS_PROGRAM_ARTIFACT_PACKED;
+	}
+	return 0;
+
+fail:
+	release_package_artifacts(snapshots, index);
+	return -1;
+}
 
 /*
  * Load the published package and bind it, or say it is not there.
@@ -383,6 +478,69 @@ static int load_component_package(struct ebpfos_package *package)
 	if (bind_package_to_contract(package))
 		return -1;
 	return 1;
+}
+
+/*
+ * Describe the package's members as the independently verified artifacts the
+ * transaction loads.
+ *
+ * Every field the loader authenticates against comes from a source that
+ * already agreed with another: the instruction count and load-image digest
+ * from the package manifest, the role handle from both the manifest and the
+ * contract (bind_package_to_contract refused them if they differed), and the
+ * component identity from the contract's provider set.  Nothing is restated
+ * here, so there is no third description to disagree with the other two.
+ *
+ * The member bytes are the caller's immutable snapshots; this fills only what
+ * names and authenticates them.
+ */
+static int describe_package_artifacts(
+	const struct ebpfos_package *package,
+	const struct ebpfos_program_load_opts *opts,
+	struct ebpfos_program_artifact *artifacts, size_t capacity)
+{
+	size_t index;
+
+	if (!package || !artifacts || !opts ||
+	    package->entry_count > capacity ||
+	    package->entry_count !=
+		    (size_t)EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS)
+		return -1;
+	memset(artifacts, 0, capacity * sizeof(*artifacts));
+	for (index = 0; index < package->entry_count; index++) {
+		const struct ebpfos_package_entry *entry =
+			&package->entries[index];
+
+		/* ebpfos_package_parse refuses an entrypoint with no method
+		 * or a zero instruction count, and it is the only producer of
+		 * this structure, so those are the parser's guarantees rather
+		 * than conditions to re-test here.
+		 */
+		artifacts[index].section = entry->section;
+		artifacts[index].opts = opts;
+		artifacts[index].expected_insn_count = entry->instructions;
+		memcpy(artifacts[index].expected_load_image_sha256,
+		       entry->load_image_sha256,
+		       sizeof(artifacts[index].expected_load_image_sha256));
+		memcpy(artifacts[index].component_identity,
+		       ebpfos_successor_continuation_components[index],
+		       sizeof(artifacts[index].component_identity));
+		memcpy(artifacts[index].contract_digest,
+		       ebpfos_successor_continuation_contract_sha256,
+		       sizeof(artifacts[index].contract_digest));
+		artifacts[index].role_type = entry->role_type;
+		/* One role serves one method here; the package may advertise
+		 * more, and the first is the one this role is published for.
+		 */
+		artifacts[index].method_id = entry->methods[0];
+	}
+	/* The role and method are copied from the package, which
+	 * bind_package_to_contract already refused unless it agreed with the
+	 * contract, so re-comparing them here would compare a value with
+	 * itself.  The caller's ordering is the guarantee; this function does
+	 * not restate it.
+	 */
+	return 0;
 }
 
 static int validate_publication(const void *data, size_t bytes,
@@ -626,6 +784,14 @@ int main(int argc, char **argv)
 		.expected_magic = EBPFOS_SUCCESSOR_HANDOFF_MAGIC,
 		.expected_cpus = EBPFOS_RUNTIME_SUCCESSOR_CPUS,
 	};
+	static const struct ebpfos_program_load_opts component_member_opts = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE,
+	};
+	struct ebpfos_program_artifact
+		component_artifacts[EBPFOS_PACKAGE_MAX_ENTRIES];
+	void *component_member_snapshots[EBPFOS_PACKAGE_MAX_ENTRIES];
+	struct ebpfos_prepared_program_set component_prepared = { 0 };
 	struct ebpfos_package component_package;
 	int component_package_bound;
 	unsigned char digest[EBPFOS_SHA256_SIZE];
@@ -663,6 +829,52 @@ int main(int argc, char **argv)
 		return 12;
 	}
 	component_package_bound = load_component_package(&component_package);
+	if (component_package_bound > 0) {
+		/* A published package names members this transaction must
+		 * load.  Describing them is what turns the manifest into the
+		 * artifact set the loader authenticates, and it runs before
+		 * the first ioctl so a package that cannot be described leaves
+		 * the old epoch untouched.
+		 *
+		 * The immutable member snapshots are loaded and passed through
+		 * the real verifier below. Publication remains a later transaction.
+		 */
+		if (describe_package_artifacts(&component_package,
+					       &component_member_opts,
+					       component_artifacts,
+					       EBPFOS_PACKAGE_MAX_ENTRIES)) {
+			fprintf(stderr,
+				"successor component package artifacts refused errno=%d entries=%zu\n",
+				errno, component_package.entry_count);
+			return 14;
+		}
+		if (load_package_artifacts(
+			    COMPONENT_MEMBER_DIRECTORY, component_artifacts,
+			    component_member_snapshots,
+			    component_package.entry_count)) {
+			fprintf(stderr,
+				"successor component member artifacts failed errno=%d entries=%zu\n",
+				errno, component_package.entry_count);
+			return 14;
+		}
+		if (ebpfos_prepare_program_artifacts(
+			    component_artifacts, component_package.entry_count,
+			    &component_prepared)) {
+			fprintf(stderr,
+				"successor component verifier refused errno=%d member=%zu\n",
+				errno, component_prepared.failed_member);
+			release_package_artifacts(component_member_snapshots,
+						  component_package.entry_count);
+			return 14;
+		}
+		ebpfos_discard_prepared_program_set(&component_prepared);
+		release_package_artifacts(component_member_snapshots,
+					  component_package.entry_count);
+		fprintf(stderr,
+			"successor component package described entries=%zu; member artifacts are not published yet\n",
+			component_package.entry_count);
+		return 15;
+	}
 	if (component_package_bound < 0) {
 		fprintf(stderr,
 			"successor component package refused errno=%d providers=%u\n",
