@@ -15381,8 +15381,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     # destination the role designation published, because both read the same
     # mapping, and a destination outside the program's closure was already
     # excluded when the mapping was built.
-    continuation_aliases = {owner["id"]: list(owner.get("aliases") or ())
-                            for owner in selected}
+    # Resolve source ownership against the complete authenticated image before
+    # applying the selected-program scope. Otherwise a valid image-wide record
+    # owned by an unselected component looks malformed merely because its alias
+    # is absent from the unit, rather than being excluded by the scope below.
+    continuation_aliases = {
+        owner["id"]: list(owner.get("aliases") or ()) for owner in functions}
     continuation_destinations = authenticated_continuation_destinations(
         metadata["continuation_boundaries"], continuation_aliases,
         [owner["id"] for owner in selected], llvm_call_map,
