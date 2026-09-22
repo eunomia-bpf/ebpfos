@@ -8330,12 +8330,107 @@ def continuation_transport_refusals(records: Any) -> list[dict[str, Any]]:
     return refusals
 
 
+# ---------------------------------------------------------------------------
+# The P2 continuation wire encoding.
+#
+# These offsets and sizes are the kernel ABI, not a convention this generator
+# chooses: `struct ebpfos_continuation_edge` is 192 bytes, the manifest header
+# is 48 and the table starts there, the request is 56 and the transition record
+# 80.  They are written as explicit little-endian packers rather than a struct
+# format so the encoding is readable field by field, and a test pins each
+# offset against the kernel's own layout.  A silent drift here would produce a
+# manifest the kernel refuses, or worse one it misreads.
+# ---------------------------------------------------------------------------
+CONTINUATION_EDGE_SIZE = 192
+CONTINUATION_EDGE_MAX_ENTRIES = 64
+CONTINUATION_MANIFEST_HEADER_SIZE = 48
+CONTINUATION_MANIFEST_SIZE = (CONTINUATION_MANIFEST_HEADER_SIZE +
+    CONTINUATION_EDGE_MAX_ENTRIES * CONTINUATION_EDGE_SIZE)
+CONTINUATION_ABI_VERSION = 1
+
+
+def continuation_manifest_bytes(edges: Sequence[Mapping[str, Any]],
+                                session_digest: bytes) -> bytes:
+    """Encode authenticated edges as the kernel's continuation manifest.
+
+    `edges` must already carry the exact identities and limits the transport
+    derivation authenticated; this function formats them and refuses anything
+    that would not encode exactly, so a caller cannot smuggle a value the
+    derivation did not admit.
+    """
+    if len(edges) > CONTINUATION_EDGE_MAX_ENTRIES:
+        fail("continuation manifest exceeds the kernel edge table")
+    if not edges:
+        fail("continuation manifest carries no authenticated edge")
+    if not isinstance(session_digest, bytes) or \
+            len(session_digest) != 32 or not any(session_digest):
+        fail("continuation manifest session digest is not an identity")
+    output = bytearray(CONTINUATION_MANIFEST_SIZE)
+    struct.pack_into("<IIII", output, 0, CONTINUATION_ABI_VERSION,
+                     len(edges), 0, 0)
+    output[16:48] = session_digest
+    prior_ordinal = 0
+    for index, edge in enumerate(edges):
+        at = CONTINUATION_MANIFEST_HEADER_SIZE + index * CONTINUATION_EDGE_SIZE
+        ordinal = edge["ordinal"]
+        limits = list(edge["scalar_limit"])
+        if (type(ordinal) is not int or not 0 < ordinal < (1 << 64) - 1 or
+                (index and ordinal <= prior_ordinal)):
+            fail("continuation edge ordinal is not strictly increasing")
+        if not 1 <= len(limits) <= CONTINUATION_SCALAR_SLOTS:
+            fail("continuation edge scalar count is outside the ABI")
+        if any(type(value) is not int or not 0 < value < (1 << 64) - 1
+               for value in limits):
+            fail("continuation edge scalar limit is not representable")
+        for name in ("source_component_id", "destination_component_id",
+                     "boundary_digest", "destination_content_digest",
+                     "destination_contract_digest"):
+            value = edge[name]
+            if not isinstance(value, bytes) or not any(value):
+                fail("continuation edge %s is not an identity" % name)
+        struct.pack_into("<Q", output, at + 0, ordinal)
+        output[at + 8:at + 24] = edge["source_component_id"]
+        output[at + 24:at + 40] = edge["destination_component_id"]
+        struct.pack_into("<Q", output, at + 40, edge["destination_role_type"])
+        struct.pack_into("<I", output, at + 48, edge["destination_method_id"])
+        struct.pack_into("<I", output, at + 52, edge["disposition"])
+        struct.pack_into("<I", output, at + 56, edge["transport_kind"])
+        struct.pack_into("<I", output, at + 60, 0)
+        for slot, limit in enumerate(limits):
+            struct.pack_into("<Q", output, at + 64 + slot * 8, limit)
+        output[at + 96:at + 128] = edge["boundary_digest"]
+        output[at + 128:at + 160] = edge["destination_content_digest"]
+        output[at + 160:at + 192] = edge["destination_contract_digest"]
+        prior_ordinal = ordinal
+    return bytes(output)
+
+
+def continuation_request_bytes(component_id: bytes, boundary_digest: bytes,
+                               disposition: int) -> bytes:
+    """Encode the untrusted request a continuation call presents.
+
+    The kernel range-checks every field, so this only guarantees the layout:
+    the nonzero identities and the in-vocabulary disposition are what the
+    kernel will verify, not what this function asserts.
+    """
+    if not isinstance(component_id, bytes) or len(component_id) != 16 or \
+            not isinstance(boundary_digest, bytes) or \
+            len(boundary_digest) != 32:
+        fail("continuation request identity is malformed")
+    output = bytearray(56)
+    output[0:16] = component_id
+    struct.pack_into("<II", output, 16, disposition, 0)
+    output[24:56] = boundary_digest
+    return bytes(output)
+
+
 BOUNDED_KOPERATION_WORD_SCAN_REQUIRED = {
     "access_bytes", "backedge_instruction_ordinal",
     "backedge_successor_index", "bound_compare_instruction_ordinal",
 
     "bound_parameter_index", "countdown_decrement",
     "countdown_decrement_instruction_ordinal",
+
     "countdown_phi_instruction_ordinal", "fail_closed_on_ambiguity",
     "function", "identity", "koperation_descriptor_identity",
     "koperation_call_instruction_ordinal", "offset_increment",

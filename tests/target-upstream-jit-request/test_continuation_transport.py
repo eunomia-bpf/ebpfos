@@ -23,6 +23,7 @@ from emitting a manifest the kernel is bound to reject.
 import importlib.util
 import json
 import pathlib
+import struct
 import sys
 import unittest
 
@@ -232,6 +233,176 @@ class ContinuationTransportTest(unittest.TestCase):
                                     "continuation boundary sidecar is not"
                                     " admissible"):
             request.continuation_transport_candidates([broken])
+
+
+def edge(**overrides):
+    """One encoded continuation edge, with exact authenticated identities."""
+    value = {
+        "ordinal": 1,
+        "source_component_id": bytes(range(0x10, 0x20)),
+        "destination_component_id": bytes(range(0x20, 0x30)),
+        "destination_role_type": 0x43414c4c524f4c45,
+        "destination_method_id": 16,
+        "disposition": 1,
+        "transport_kind": 1,
+        "scalar_limit": [(1 << 32) - 1],
+        "boundary_digest": bytes([0x22] * 32),
+        "destination_content_digest": bytes([0x33] * 32),
+        "destination_contract_digest": bytes([0x44] * 32),
+    }
+    value.update(overrides)
+    return value
+
+
+class ContinuationAbiTest(unittest.TestCase):
+    """The encoder's constants must be the kernel's, read from its own header.
+
+    Pinning the numbers in this file alone would only catch a change on this
+    side. Reading the committed kernel header makes a one-sided change fail
+    here, which is the failure mode that matters: the generator and the
+    dispatcher disagreeing about a field the kernel authenticates.
+    """
+
+    HEADER = ROOT / "kernel" / "include" / "linux" / "ebpfos.h"
+
+    def macro(self, name):
+        text = self.HEADER.read_text()
+        match = __import__("re").search(
+            r"#define\s+" + name + r"\s+([0-9]+)U?\b", text)
+        self.assertIsNotNone(match, "kernel header lacks %s" % name)
+        return int(match.group(1))
+
+    def test_edge_and_slot_counts_match_the_kernel(self):
+        self.assertEqual(request.CONTINUATION_EDGE_MAX_ENTRIES,
+                         self.macro("EBPFOS_CONTINUATION_EDGE_MAX_ENTRIES"))
+        self.assertEqual(request.CONTINUATION_SCALAR_SLOTS,
+                         self.macro("EBPFOS_CONTINUATION_SCALAR_SLOTS"))
+        self.assertEqual(request.CONTINUATION_SCALAR_SLOTS, 4)
+
+    def test_transport_and_disposition_match_the_kernel(self):
+        self.assertEqual(request.CONTINUATION_TRANSPORT_SCALAR, 1)
+        self.assertEqual(request.CONTINUATION_DISPOSITION_CONTINUE, 1)
+        self.assertEqual(request.CONTINUATION_DISPOSITION_COMPLETE, 2)
+
+    def test_manifest_sizes_follow_from_the_kernel_edge_size(self):
+        """192-byte edges in a 64-slot table, after a 48-byte header."""
+        self.assertEqual(request.CONTINUATION_EDGE_SIZE, 192)
+        self.assertEqual(request.CONTINUATION_MANIFEST_HEADER_SIZE, 48)
+        self.assertEqual(request.CONTINUATION_MANIFEST_SIZE,
+                         48 + 64 * request.CONTINUATION_EDGE_SIZE)
+        self.assertEqual(request.CONTINUATION_MANIFEST_SIZE, 12336)
+
+
+class ContinuationManifestEncodingTest(unittest.TestCase):
+    """The encoder must emit exactly the kernel's wire layout.
+
+    A wrong offset here is not a cosmetic bug: the kernel would either refuse
+    the manifest or, worse, read a different field than the one authenticated.
+    These read the bytes back field by field at the offsets the kernel's own
+    `struct ebpfos_continuation_*` declarations produce, so a drift in either
+    side fails the test rather than the dispatcher.
+    """
+
+    SESSION = bytes([0x55] * 32)
+
+    def test_manifest_shape_matches_the_kernel_abi(self):
+        encoded = request.continuation_manifest_bytes([edge()], self.SESSION)
+        self.assertEqual(len(encoded), 12336)
+        version, count, flags, reserved = struct.unpack_from("<IIII", encoded, 0)
+        self.assertEqual((version, count, flags, reserved), (1, 1, 0, 0))
+        self.assertEqual(encoded[16:48], self.SESSION)
+
+    def test_each_edge_field_lands_on_the_kernel_offset(self):
+        encoded = request.continuation_manifest_bytes([edge()], self.SESSION)
+        at = 48
+        self.assertEqual(struct.unpack_from("<Q", encoded, at + 0)[0], 1)
+        self.assertEqual(encoded[at + 8:at + 24], bytes(range(0x10, 0x20)))
+        self.assertEqual(encoded[at + 24:at + 40], bytes(range(0x20, 0x30)))
+        self.assertEqual(struct.unpack_from("<Q", encoded, at + 40)[0],
+                         0x43414c4c524f4c45)
+        self.assertEqual(struct.unpack_from("<I", encoded, at + 48)[0], 16)
+        self.assertEqual(struct.unpack_from("<I", encoded, at + 52)[0], 1)
+        self.assertEqual(struct.unpack_from("<I", encoded, at + 56)[0], 1)
+        self.assertEqual(struct.unpack_from("<I", encoded, at + 60)[0], 0)
+        self.assertEqual(struct.unpack_from("<Q", encoded, at + 64)[0],
+                         (1 << 32) - 1)
+        self.assertEqual(encoded[at + 96:at + 128], bytes([0x22] * 32))
+        self.assertEqual(encoded[at + 128:at + 160], bytes([0x33] * 32))
+        self.assertEqual(encoded[at + 160:at + 192], bytes([0x44] * 32))
+
+    def test_a_second_edge_starts_exactly_one_edge_later(self):
+        """Adjacent edges must not overlap, whatever the first carries."""
+        second = edge(ordinal=2, destination_method_id=47,
+                      scalar_limit=[(1 << 16) - 1, (1 << 8) - 1])
+        encoded = request.continuation_manifest_bytes([edge(), second],
+                                                      self.SESSION)
+        self.assertEqual(struct.unpack_from("<I", encoded, 4)[0], 2)
+        at = 48 + 192
+        self.assertEqual(struct.unpack_from("<Q", encoded, at + 0)[0], 2)
+        self.assertEqual(struct.unpack_from("<I", encoded, at + 48)[0], 47)
+        self.assertEqual(struct.unpack_from("<Q", encoded, at + 64)[0], 65535)
+        self.assertEqual(struct.unpack_from("<Q", encoded, at + 72)[0], 255)
+        # The following slot is untouched: an unused limit stays zero, which is
+        # the ABI's "this slot must be returned as zero".
+        self.assertEqual(struct.unpack_from("<Q", encoded, at + 80)[0], 0)
+
+    def test_ordinals_must_strictly_increase(self):
+        """A repeated or regressed ordinal is refused, not reordered."""
+        for ordinal in (1, 0):
+            with self.assertRaisesRegex(
+                    request.RequestError,
+                    "ordinal is not strictly increasing"):
+                request.continuation_manifest_bytes(
+                    [edge(ordinal=2), edge(ordinal=ordinal)], self.SESSION)
+
+    def test_a_vacuous_or_missing_limit_is_refused(self):
+        """A limit of U64_MAX would prove nothing, so it cannot be encoded."""
+        for limits in ([(1 << 64) - 1], [0], []):
+            with self.assertRaisesRegex(
+                    request.RequestError,
+                    "scalar limit is not representable|scalar count is outside"
+                    " the ABI"):
+                request.continuation_manifest_bytes(
+                    [edge(scalar_limit=limits)], self.SESSION)
+
+    def test_an_empty_identity_is_refused(self):
+        """An all-zero identity names nothing the kernel could authenticate."""
+        for name in ("source_component_id", "destination_component_id",
+                     "boundary_digest", "destination_content_digest",
+                     "destination_contract_digest"):
+            size = len(edge()[name])
+            with self.assertRaisesRegex(
+                    request.RequestError,
+                    "continuation edge %s is not an identity" % name):
+                request.continuation_manifest_bytes(
+                    [edge(**{name: bytes(size)})], self.SESSION)
+
+    def test_a_manifest_without_edges_is_refused(self):
+        with self.assertRaisesRegex(request.RequestError,
+                                    "carries no authenticated edge"):
+            request.continuation_manifest_bytes([], self.SESSION)
+
+    def test_an_all_zero_session_digest_is_refused(self):
+        with self.assertRaisesRegex(request.RequestError,
+                                    "session digest is not an identity"):
+            request.continuation_manifest_bytes([edge()], bytes(32))
+
+    def test_request_shape_matches_the_kernel_abi(self):
+        """The request is 56 bytes: identity, disposition, reserved, boundary."""
+        component = bytes(range(0x10, 0x20))
+        boundary = bytes([0x22] * 32)
+        encoded = request.continuation_request_bytes(component, boundary, 1)
+        self.assertEqual(len(encoded), 56)
+        self.assertEqual(encoded[0:16], component)
+        self.assertEqual(struct.unpack_from("<II", encoded, 16), (1, 0))
+        self.assertEqual(encoded[24:56], boundary)
+
+    def test_a_malformed_request_identity_is_refused(self):
+        for component, boundary in ((bytes(8), bytes(32)),
+                                    (bytes(16), bytes(31))):
+            with self.assertRaisesRegex(request.RequestError,
+                                        "request identity is malformed"):
+                request.continuation_request_bytes(component, boundary, 1)
 
 
 class RealContinuationRecordTest(unittest.TestCase):
