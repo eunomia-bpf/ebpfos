@@ -796,12 +796,15 @@ int main(int argc, char **argv)
 	void *component_member_snapshots[EBPFOS_PACKAGE_MAX_ENTRIES];
 	struct ebpfos_prepared_program_set component_prepared = { 0 };
 	struct ebpfos_package component_package;
+	struct ebpfos_package_load_record
+		component_load_records[EBPFOS_PACKAGE_MAX_ENTRIES];
 	int component_package_bound;
 	unsigned char digest[EBPFOS_SHA256_SIZE];
 	unsigned char publication_digest[EBPFOS_SHA256_SIZE];
 	struct stat status;
 	void *image, *publication;
 	int image_fd, publication_fd, root_fd;
+	size_t component_index;
 	unsigned int cpu;
 
 	if (argc > 2 || (argc == 2 && !commit)) {
@@ -866,6 +869,31 @@ int main(int argc, char **argv)
 			fprintf(stderr,
 				"successor component verifier refused errno=%d member=%zu\n",
 				errno, component_prepared.failed_member);
+			release_package_artifacts(component_member_snapshots,
+						  component_package.entry_count);
+			return 14;
+		}
+		for (component_index = 0;
+		     component_index < component_package.entry_count;
+		     component_index++) {
+			component_load_records[component_index].section =
+				component_artifacts[component_index].section;
+			component_load_records[component_index].instructions =
+				component_artifacts[component_index]
+					.expected_insn_count;
+			memcpy(component_load_records[component_index]
+				       .load_image_sha256,
+			       component_artifacts[component_index]
+				       .expected_load_image_sha256,
+			       EBPFOS_PACKAGE_DIGEST_SIZE);
+		}
+		if (ebpfos_package_bind(&component_package,
+					component_load_records,
+					component_package.entry_count)) {
+			fprintf(stderr,
+				"successor component loaded set disagrees with package errno=%d entries=%zu\n",
+				errno, component_package.entry_count);
+			ebpfos_discard_prepared_program_set(&component_prepared);
 			release_package_artifacts(component_member_snapshots,
 						  component_package.entry_count);
 			return 14;
