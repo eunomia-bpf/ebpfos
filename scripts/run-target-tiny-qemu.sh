@@ -45,7 +45,7 @@ else
 	donor_references=NOT_MEASURED
 fi
 cat >"$RESULT_DIR/command.txt" <<EOF
-qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512M -kernel $BZIMAGE -initrd $INITRAMFS -append console=ttyS0\ earlyprintk=serial\ panic=-1 -nographic -no-reboot
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512M -device isa-debug-exit,iobase=0xf4,iosize=0x01 -kernel $BZIMAGE -initrd $INITRAMFS -append console=ttyS0\ earlyprintk=serial\ panic=-1 -nographic -no-reboot
 EOF
 cat >"$RESULT_DIR/identity.txt" <<EOF
 parent_sha=$parent_sha
@@ -71,13 +71,20 @@ EOF
 set +e
 timeout 120 qemu-system-x86_64 \
 	-enable-kvm -cpu host -smp 4 -m 512M \
+	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 	-kernel "$BZIMAGE" -initrd "$INITRAMFS" \
 	-append 'console=ttyS0 earlyprintk=serial panic=-1' \
 	-nographic -no-reboot \
 	>"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
 code=$?
 set -e
-if [ "$code" -ne 0 ] ||
+if [ $((code & 1)) -ne 1 ]; then
+	printf 'status=failed phase=guest-exit-channel qemu_exit=%s\n' \
+		"$code" >"$RESULT_DIR/status.txt"
+	exit 1
+fi
+guest_status=$(((code - 1) / 2))
+if [ "$guest_status" -ne 0 ] ||
 	{ [ "$runtime_root_expected" = 0 ] &&
 	  ! grep -Fq 'EBPFOS_TARGET_TINY_NATIVE_BOOT_DIAGNOSTIC role_closure=NOT_CLAIMED handoff=NOT_PERFORMED' "$RESULT_DIR/stdout.log"; } ||
 	{ [ "$runtime_root_expected" = 1 ] &&
@@ -95,9 +102,11 @@ if [ "$code" -ne 0 ] ||
 	{ [ "$runtime_root_expected" = 1 ] &&
 	  ! tr -d '\r' <"$RESULT_DIR/stdout.log" | grep -qx 'B'; } ||
 	grep -Eq 'WARNING:|BUG:|Oops:|not ok' "$RESULT_DIR/stdout.log"; then
-	printf 'status=failed exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
+	printf 'status=failed qemu_exit=%s guest_exit=%s\n' \
+		"$code" "$guest_status" >"$RESULT_DIR/status.txt"
 	exit 1
 fi
-printf 'status=completed exit=0\n' >"$RESULT_DIR/status.txt"
+printf 'status=completed qemu_exit=%s guest_exit=0\n' \
+	"$code" >"$RESULT_DIR/status.txt"
 printf '%s\n' \
-	"EBPFOS_TARGET_TINY_KVM_PASS cpus=4 acceleration=KVM native_boot=DIAGNOSTIC_ONLY result=$RESULT_DIR"
+	"EBPFOS_TARGET_TINY_KVM_PASS cpus=4 acceleration=KVM guest_status=0 qemu_status=$code native_boot=DIAGNOSTIC_ONLY result=$RESULT_DIR"

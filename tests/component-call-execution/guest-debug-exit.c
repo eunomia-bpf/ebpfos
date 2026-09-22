@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/io.h>
+#include <termios.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -43,6 +44,7 @@ int main(int argc, char **argv)
 	printf("EBPFOS_ISA_DEBUG_EXIT status=%d\n", status);
 	fflush(stdout);
 	sync();
+	(void)tcdrain(STDOUT_FILENO);
 	if (ioperm(0xf4, 1, 1)) {
 		fprintf(stderr, "EBPFOS_ISA_DEBUG_EXIT_UNAVAILABLE errno=%d\n",
 			errno);

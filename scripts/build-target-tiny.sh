@@ -11,6 +11,7 @@ SEED_OUT=${TARGET_TINY_SEED_OUT:-"$OUT-seed"}
 SEED_FRAGMENT="$ROOT/configs/ebpfos-target-tiny-seed-x86_64.config"
 DIAGNOSTIC_FRAGMENT="$ROOT/configs/ebpfos-target-tiny-kvm-diagnostic-x86_64.config"
 LINEAGE_TOOL="$ROOT/tools/component-gen/target_tiny_lineage.py"
+EXIT_HELPER_SOURCE="$ROOT/tests/component-call-execution/guest-debug-exit.c"
 BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
 export KBUILD_BUILD_TIMESTAMP="${KBUILD_BUILD_TIMESTAMP:-1970-01-01}"
 export KBUILD_BUILD_USER="${KBUILD_BUILD_USER:-ebpfos}"
@@ -29,6 +30,7 @@ test -f "$KERNEL/Makefile"
 test -f "$SEED_FRAGMENT"
 test -f "$DIAGNOSTIC_FRAGMENT"
 test -f "$LINEAGE_TOOL"
+test -f "$EXIT_HELPER_SOURCE"
 test -x "$BUSYBOX"
 test ! -L "$OUT"
 test ! -L "$SEED_OUT"
@@ -166,12 +168,15 @@ seed_objects=$(python3 -c 'import json,sys; print(",".join(item["object"].rsplit
 koperation_executor=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["seed_native_nucleus"]["koperation_executor"])' "$OUT/ebpfos-target-config-lineage.json")
 
 cp "$BUSYBOX" "$STAGE/bin/busybox"
+cc -O2 -static -Wall -Wextra -Werror "$EXIT_HELPER_SOURCE" \
+	-o "$STAGE/bin/ebpfos-guest-debug-exit"
 if [ -n "${SELFHOST_SUCCESSOR_RUNTIME:-}" ]; then
 	cp "$ROOT/target/selfhost/init" "$STAGE/init"
 else
 	cp "$ROOT/target/tiny/init" "$STAGE/init"
 fi
-chmod 0755 "$STAGE/init" "$STAGE/bin/busybox"
+chmod 0755 "$STAGE/init" "$STAGE/bin/busybox" \
+	"$STAGE/bin/ebpfos-guest-debug-exit"
 ln -s busybox "$STAGE/bin/sh"
 find "$STAGE" -exec touch -h -d '@0' {} +
 (cd "$STAGE" && find . -print0 | LC_ALL=C sort -z | \
