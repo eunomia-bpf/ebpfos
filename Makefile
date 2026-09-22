@@ -271,6 +271,7 @@ selfhost-successor-load-image: selfhost-successor-canonical-providers selfhost-s
 		--llvm-pointer-provenance-pass "$(SELFHOST_SUCCESSOR_PROVENANCE_PASS)" \
 		--llvm-pointer-provenance-vmlinux "$(SELFHOST_SUCCESSOR_COMPILER_OUT)/vmlinux" \
 		--llvm-pointer-provenance-runtime-base "$(SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE)" \
+		--llvm-pointer-provenance-runtime-bytes "$(SELFHOST_SUCCESSOR_RUNTIME_ARENA_BYTES)" \
 		$(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)),--entrypoint-program "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)/component-verifier-unit.manifest.json",) \
 		--entrypoint-role-contract "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" \
 		--continuation-edge-contract "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT)" \
