@@ -8439,7 +8439,9 @@ def continuation_request_bytes(component_id: bytes, boundary_digest: bytes,
 # disposition, the transport and the scalar limits -- is supplied here.
 def authenticated_continuation_destinations(
         records: Any, component_aliases: Mapping[str, Sequence[str]],
-        scope: Sequence[str] | None = None) -> dict[str, list[str]]:
+        scope: Sequence[str] | None = None,
+        call_graph: Mapping[str, AbstractSet[str]] | None = None) \
+        -> dict[str, list[str]]:
     """Map a cut's identity to the component it enters, from its own effects.
 
     A P1 cut is a loop back edge, so the back edge itself names no destination.
@@ -8469,8 +8471,12 @@ def authenticated_continuation_destinations(
             if prior != identity:
                 fail("continuation component alias is ambiguous")
     allowed = set(scope) if scope is not None else None
+    transportable = {candidate["identity"] for candidate in
+                     continuation_transport_candidates(records)}
     resolved: dict[str, list[str]] = {}
     for record in validate_continuation_boundaries(records):
+        if record["identity"] not in transportable:
+            continue
         source = by_alias.get(record["function"])
         if source is None:
             fail("continuation source identity is missing")
@@ -8478,9 +8484,22 @@ def authenticated_continuation_destinations(
         for effect in record["ordered_effects"]:
             if effect["effect_kind"] != "direct-call" or not effect["callee"]:
                 continue
+            if (call_graph is not None and effect["callee"] not in
+                    call_graph.get(record["function"], set())):
+                # The provenance pass observed the source effect, but the
+                # authenticated resolved IR eliminated it. It is not an edge
+                # in the executable closure and cannot designate a provider.
+                continue
             destination = by_alias.get(effect["callee"])
             if destination is None:
-                fail("continuation destination identity is missing")
+                # LLVM intrinsics are operations in the authenticated IR, not
+                # independently addressable components or continuation roles.
+                # The namespace is LLVM's ABI classification, not a workload
+                # function allowlist; ordinary unresolved callees still fail.
+                if effect["callee"].startswith("llvm."):
+                    continue
+                fail("continuation destination identity is missing: " +
+                     effect["callee"])
             if destination == source:
                 continue
             if allowed is not None and destination not in allowed:
@@ -8618,6 +8637,8 @@ def emit_entrypoint_continuation_contracts(
             image, manifest, name)))
     provenance_path = authenticated_artifact(
         image, manifest, "llvm-pointer-provenance.json")
+    resolved_path = authenticated_artifact(
+        image, manifest, "successor.resolved.ll")
     provenance = json.loads(provenance_path.read_bytes())
     records = provenance.get("continuation_boundaries")
     aliases: dict[str, list[str]] = collections.defaultdict(list)
@@ -8627,7 +8648,7 @@ def emit_entrypoint_continuation_contracts(
         if isinstance(identity, str) and isinstance(alias, str) and alias:
             aliases[identity].append(alias)
     destinations = authenticated_continuation_destinations(
-        records, aliases, list(aliases))
+        records, aliases, list(aliases), llvm_direct_call_map((resolved_path,)))
     roles = entrypoint_role_designation(records, destinations, aliases)
     edges = continuation_edge_contract(records, aliases, destinations)
     if not roles or not edges:
@@ -15166,7 +15187,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                             for owner in selected}
     continuation_destinations = authenticated_continuation_destinations(
         metadata["continuation_boundaries"], continuation_aliases,
-        [owner["id"] for owner in selected])
+        [owner["id"] for owner in selected], llvm_call_map)
     metadata["continuation_destinations"] = continuation_destinations
     metadata["continuation_edge_contract"] = continuation_edge_contract(
         metadata["continuation_boundaries"], continuation_aliases,

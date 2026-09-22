@@ -535,6 +535,23 @@ class ContinuationEdgeContractTest(unittest.TestCase):
             request.authenticated_continuation_destinations(
                 [boundary], {source: ["source_loop"]}, [source])
 
+    def test_llvm_intrinsics_are_not_component_destinations(self):
+        source = "sha256:" + "1a" * 32
+        boundary = record([crossing()], ordered_effects=[
+            direct_call("llvm.assume"), direct_call("llvm.umin.i32", 81)])
+        self.assertEqual(request.authenticated_continuation_destinations(
+            [boundary], {source: ["source_loop"]}, [source]), {})
+
+    def test_a_nontransportable_cut_never_claims_a_destination(self):
+        source = "sha256:" + "1a" * 32
+        live = crossing(unresolved=True, pointer_typed=True, scalar_bits=0,
+                        scalar_recurrence=False, value_kind="live-pointer",
+                        role="resource-or-mapping-ownership")
+        boundary = record([live],
+                          ordered_effects=[direct_call("missing_component")])
+        self.assertEqual(request.authenticated_continuation_destinations(
+            [boundary], {source: ["source_loop"]}, [source]), {})
+
     def test_image_emitter_publishes_one_atomic_nonempty_pair(self):
         source = "sha256:" + "1a" * 32
         destination = "sha256:" + "2b" * 32
@@ -552,6 +569,11 @@ class ContinuationEdgeContractTest(unittest.TestCase):
                 "koperation-load-symbols.ndjson": "",
                 "llvm-pointer-provenance.json": json.dumps({
                     "continuation_boundaries": [boundary]}),
+                "successor.resolved.ll": (
+                    "define i32 @source_loop() {\n"
+                    "  %x = call i32 @callee()\n"
+                    "  ret i32 %x\n}\n"
+                    "declare i32 @callee()\n"),
             }
             manifest = {"artifact_kind": "ebpfos-target-successor-load-image",
                         "artifacts": {}}
@@ -573,6 +595,14 @@ class ContinuationEdgeContractTest(unittest.TestCase):
             self.assertEqual(roles[0]["component_identity"], destination)
             self.assertEqual(edges[0]["destination_component_identity"],
                              destination)
+
+    def test_resolved_call_graph_omits_an_eliminated_source_effect(self):
+        source = "sha256:" + "1a" * 32
+        boundary = record([crossing()],
+                          ordered_effects=[direct_call("source_only_call")])
+        self.assertEqual(request.authenticated_continuation_destinations(
+            [boundary], {source: ["source_loop"]}, [source],
+            {"source_loop": set()}), {})
 
 
 class KernelValidatorMirror:
