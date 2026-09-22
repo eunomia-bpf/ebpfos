@@ -102,6 +102,91 @@ def check_entrypoint_role_contract() -> None:
             raise AssertionError("entrypoint role contract admitted " + label)
 
 
+def check_continuation_edge_contract() -> None:
+    """Crossings must stay inside the closure and match its designations."""
+    inside_a = "sha256:" + "11" * 32
+    inside_b = "sha256:" + "22" * 32
+    outside = "sha256:" + "33" * 32
+    closure = frozenset((inside_a, inside_b))
+    closure_sha = "sha256:" + "ab" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        role_path = directory / "roles.json"
+        role_path.write_text(json.dumps([
+            {"component_identity": inside_a, "role_type": 0x5150,
+             "method_id": 0},
+            {"component_identity": inside_b, "role_type": 0x5151,
+             "method_id": 1}]))
+        roles = IMAGE.entrypoint_role_contract(
+            str(role_path), closure, closure_sha)
+        edge_path = directory / "edges.json"
+
+        def authenticate(records, designated=roles):
+            edge_path.write_text(json.dumps(records))
+            return IMAGE.continuation_edge_contract(
+                str(edge_path), designated, closure)
+
+        crossing = {
+            "source_component_identity": inside_a,
+            "destination_component_identity": inside_b,
+            "disposition": RUNTIME.CONTINUATION_DISPOSITION_CONTINUE,
+            "transport_kind": RUNTIME.CONTINUATION_TRANSPORT_SCALAR,
+            "scalar_limits": [131072, 4096, 0, 0],
+            "boundary_digest": "sha256:" + "aa" * 32,
+        }
+        contract = authenticate([crossing])
+        edge = contract["edges"][0]
+        # The handle and contract come from the designation, not the caller.
+        assert edge["destination_role_type"] == 0x5151
+        assert edge["destination_method_id"] == 1
+        assert edge["destination_contract_digest"] == roles[1]["contract_digest"]
+        # A role nothing enters is reported rather than dropped.
+        assert contract["unreached_roles"] == [inside_a]
+        assert contract["contract_digest"].startswith("sha256:")
+        assert IMAGE.continuation_edge_contract(None, roles, closure) is None
+
+        # The same crossing declared against another image yields a different
+        # contract, because the designation it resolves to is closure-bound.
+        other = IMAGE.entrypoint_role_contract(
+            str(role_path), closure, "sha256:" + "cd" * 32)
+        assert authenticate([crossing], other)["contract_digest"] != \
+            contract["contract_digest"]
+
+        refusals = (
+            ("no crossing", []),
+            ("a source outside the image",
+             [dict(crossing, source_component_identity=outside)]),
+            ("an undesignated destination",
+             [dict(crossing, destination_component_identity=outside)]),
+            ("a self crossing",
+             [dict(crossing, destination_component_identity=inside_a,
+                   source_component_identity=inside_a)]),
+            ("raw pointer transport", [dict(crossing, transport_kind=2)]),
+            ("an unknown disposition", [dict(crossing, disposition=9)]),
+            ("the wrong slot count",
+             [dict(crossing, scalar_limits=[1, 2, 3])]),
+            ("a malformed boundary digest",
+             [dict(crossing, boundary_digest="sha256:beef")]),
+            ("a repeated crossing", [crossing, dict(crossing)]),
+            ("an incomplete record",
+             [{key: value for key, value in crossing.items()
+               if key != "disposition"}]),
+        )
+        for label, records in refusals:
+            try:
+                authenticate(records)
+            except (IMAGE.ImageError, RUNTIME.RuntimeError, ValueError):
+                continue
+            raise AssertionError("continuation edge contract admitted " + label)
+        # Edges without designated roles are refused outright.
+        try:
+            authenticate([crossing], None)
+        except IMAGE.ImageError:
+            pass
+        else:
+            raise AssertionError("continuation edges bound no designated role")
+
+
 def main() -> int:
     bindings = IMAGE.static_call_bindings(parsed())
     assert len(bindings) == 1
@@ -244,6 +329,7 @@ def main() -> int:
     else:
         raise AssertionError("missing static-call configuration was accepted")
     check_entrypoint_role_contract()
+    check_continuation_edge_contract()
     return 0
 
 

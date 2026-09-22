@@ -4786,6 +4786,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             getattr(args, "entrypoint_role_contract", None),
             frozenset(value["id"] for value in symbols),
             graph_manifest_sha)
+        entrypoint_continuation = continuation_edge_contract(
+            getattr(args, "continuation_edge_contract", None),
+            entrypoint_roles,
+            frozenset(value["id"] for value in symbols))
         manifest = {
             "artifact_kind": "ebpfos-target-successor-load-image",
             "format_version": FORMAT_VERSION,
@@ -4804,6 +4808,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     pathlib.Path(target_source_closure.__file__).resolve()),
                 "component_graph_manifest_sha256": graph_manifest_sha,
                 "entrypoint_role_contract": entrypoint_roles,
+                "continuation_edge_contract": entrypoint_continuation,
                 "canonical_provider_manifest_sha256": source_component.sha256_file(
                     providers_dir / "canonical-provider-closure.manifest.json"),
                 "koperation_closure_manifest_sha256": source_component.sha256_file(
@@ -4935,6 +4940,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--llvm-pointer-provenance-runtime-base")
     parser.add_argument("--llvm-pointer-provenance-runtime-bytes", type=int)
     parser.add_argument("--entrypoint-role-contract")
+    parser.add_argument("--continuation-edge-contract")
     parser.add_argument("--successor-stack-arena-bytes", type=int, required=True)
     return parser.parse_args(argv)
 
@@ -5013,6 +5019,115 @@ def entrypoint_role_contract(path: str | None, symbol_identities: frozenset,
                 identity, role_type, method_id, closure_sha),
         })
     return roles
+
+
+CONTINUATION_EDGE_CONTRACT_REQUIRED = {
+    "boundary_digest", "destination_component_identity", "disposition",
+    "scalar_limits", "source_component_identity", "transport_kind",
+}
+
+
+def continuation_edge_contract(path: str | None,
+                               roles: Sequence[Mapping[str, Any]] | None,
+                               symbol_identities: frozenset) \
+        -> dict[str, Any] | None:
+    """Authenticate the crossings this closure allows into its roles.
+
+    The image cannot know an artifact's content digest -- the role programs do
+    not exist yet -- so it authenticates everything that is a property of the
+    closure: that both endpoints are components it contains, that the
+    destination is a designated role, and that the handle and contract the
+    edge claims are the ones this image declared.  The runtime later completes
+    each edge with the content of the artifact actually bound.
+
+    Because the contract digest is closure-bound, an edge carried over from
+    another image fails that comparison here instead of being serialised into
+    a manifest the kernel would refuse with no indication of which stage
+    introduced the mismatch.
+    """
+    if not path:
+        return None
+    if not roles:
+        fail("continuation edges need this image's designated roles")
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import target_successor_runtime
+
+    records = json.loads(pathlib.Path(path).read_bytes())
+    if not isinstance(records, list) or not records:
+        fail("continuation edge contract authenticates no crossing")
+    if len(records) > target_successor_runtime.CONTINUATION_EDGE_MAX_ENTRIES:
+        fail("continuation edge contract exceeds the kernel edge bound")
+    by_identity = {role["component_identity"]: role for role in roles}
+    edges: list[dict[str, Any]] = []
+    seen: set[tuple] = set()
+    for record in records:
+        if not isinstance(record, Mapping) or \
+                set(record) != CONTINUATION_EDGE_CONTRACT_REQUIRED:
+            fail("continuation edge contract record is incomplete")
+        if record["transport_kind"] != \
+                target_successor_runtime.CONTINUATION_TRANSPORT_SCALAR:
+            fail("continuation edge transport is not the kernel's scalar "
+                 "transport")
+        if record["disposition"] not in \
+                target_successor_runtime.CONTINUATION_DISPOSITIONS:
+            fail("continuation edge disposition is not a kernel disposition")
+        source = record["source_component_identity"]
+        destination = record["destination_component_identity"]
+        target_successor_runtime.continuation_component_id(
+            source, "continuation source identity")
+        target_successor_runtime.continuation_digest(
+            record["boundary_digest"], "continuation boundary digest")
+        if source not in symbol_identities:
+            fail("continuation edge leaves a component outside this load image")
+        role = by_identity.get(destination)
+        if role is None:
+            fail("continuation edge enters a component this image did not "
+                 "designate")
+        if source == destination:
+            fail("continuation edge crosses from a component to itself")
+        limits = record["scalar_limits"]
+        if (not isinstance(limits, Sequence) or
+                isinstance(limits, (str, bytes)) or
+                len(limits) !=
+                target_successor_runtime.CONTINUATION_SCALAR_SLOTS or
+                any(type(value) is not int or not 0 <= value < (1 << 64)
+                    for value in limits)):
+            fail("continuation edge scalar limits are not the kernel's slot set")
+        key = (source, destination, role["method_id"])
+        if key in seen:
+            fail("continuation edge contract repeats one crossing")
+        seen.add(key)
+        edges.append({
+            "source_component_identity": source,
+            "destination_component_identity": destination,
+            "destination_role_type": role["role_type"],
+            "destination_method_id": role["method_id"],
+            "destination_contract_digest": role["contract_digest"],
+            "disposition": record["disposition"],
+            "transport_kind": record["transport_kind"],
+            "scalar_limits": list(limits),
+            "boundary_digest": record["boundary_digest"],
+        })
+    unreached = sorted(role["component_identity"] for role in roles
+                       if role["component_identity"] not in
+                       {edge["destination_component_identity"]
+                        for edge in edges})
+    return {
+        "edges": edges,
+        # A designated role no crossing enters is recorded, not dropped: the
+        # image published it and saying nothing reaches it keeps that visible.
+        "unreached_roles": unreached,
+        "contract_digest": source_component.stable_id(
+            "ebpfos-continuation-edge-contract-v1",
+            *(part for edge in edges
+              for part in (edge["source_component_identity"],
+                           edge["destination_component_identity"],
+                           edge["destination_role_type"],
+                           edge["destination_method_id"],
+                           edge["destination_contract_digest"],
+                           edge["disposition"],
+                           edge["boundary_digest"]))),
+    }
 
 
 def main(argv: Sequence[str] | None = None) -> int:
