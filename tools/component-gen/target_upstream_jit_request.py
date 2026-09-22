@@ -16496,7 +16496,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                     :len(terminal_records)],
                 "maximum_pairs": MAX_TERMINAL_KOP_PAIRS,
             },
-            "bounded_memory_koperation_request": bounded_memory,
+            "bounded_memory_koperation_request": request_bounded_memory,
             "compiler_service": {
                 "kind": "isolated-upstream-linux-bpf-verifier-x86-jit",
                 "business_semantics": 0,
