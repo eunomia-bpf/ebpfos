@@ -833,6 +833,53 @@ def component_verifier_unit(
     return bytes(output), unit_metadata
 
 
+def component_verifier_request_root(
+        metadata: Mapping[str, Any], unit_metadata: Mapping[str, Any],
+        source_to_unit: Mapping[int, int]) -> dict[str, Any]:
+    """Describe the independently loaded program on its own instruction axis.
+
+    The aggregate metadata remains useful source evidence, but it cannot be the
+    ``root`` of a request whose payload is one verifier unit: consumers would
+    classify aggregate call sites against a much shorter program.  Keep only
+    the unit's own layout and the aggregate call records whose instructions
+    were restored into it, remapped to unit coordinates.
+    """
+    instructions = unit_metadata.get("instructions")
+    if type(instructions) is not int or instructions <= 0:
+        fail("component verifier request instruction count is invalid")
+    layout = []
+    for record in unit_metadata.get("component_layout", []):
+        entry = record.get("unit_entry_instruction")
+        extent = record.get("packed_instructions")
+        identity = record.get("component_identity")
+        if (not isinstance(identity, str) or type(entry) is not int or
+                type(extent) is not int or entry < 0 or extent <= 0 or
+                entry + extent > instructions):
+            fail("component verifier request layout is invalid")
+        layout.append({
+            "component_identity": identity,
+            "body_instruction": entry,
+            "packed_instructions": extent,
+        })
+    if not layout:
+        fail("component verifier request layout is empty")
+    relocations = [
+        {**record, "instruction": source_to_unit[record["instruction"]]}
+        for record in metadata.get("compiler_call_relocations", [])
+        if record.get("instruction") in source_to_unit
+    ]
+    if any(not 0 <= record["instruction"] < instructions
+           for record in relocations):
+        fail("component verifier request call relocation is outside the unit")
+    return {
+        "instructions": instructions,
+        "component_identities": unit_metadata["component_identities"],
+        "component_layout": layout,
+        "compiler_call_relocations": relocations,
+        "native_fallback": 0,
+    }
+
+
 def component_unit_bounded_memory_koperation(
         record: Mapping[str, Any], source_to_unit: Mapping[int, int],
         compiler_call_relocations: Sequence[Mapping[str, Any]]) \
@@ -16460,6 +16507,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 group["program_canonical_bpf_sha256"],
                 group["verifier_placeholder_identity"],
                 group["resolved_llvm_sha256"], *identity_parts)
+        request_root = metadata
+        aggregate_root = None
+        if entrypoint_unit is not None:
+            request_root = component_verifier_request_root(
+                metadata, entrypoint_unit_metadata, source_to_unit)
+            aggregate_root = metadata
         manifest = {
             "artifact_kind": "ebpfos-upstream-linux-bpf-jit-request",
             "format_version": FORMAT_VERSION,
@@ -16499,7 +16552,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 **({"derived_component_entrypoint_identity": entrypoint_identity}
                    if entrypoint_identity is not None else {}),
             },
-            "root": metadata,
+            "root": request_root,
+            **({"aggregate_root": aggregate_root}
+               if aggregate_root is not None else {}),
             **({"component_verifier_unit": entrypoint_unit_metadata}
                if entrypoint_unit_metadata is not None else {}),
             # A unit runs its closure from instruction 0, so a backward edge no

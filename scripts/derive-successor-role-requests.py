@@ -76,8 +76,9 @@ def main(argv: list[str] | None = None) -> int:
     entries = binding.unit_subprogram_entries(unit_manifest)
     extents = binding.subprogram_extents(program, entries)
     mapping = unit_to_aggregate(unit_manifest)
+    aggregate_root = aggregate.get("aggregate_root", aggregate["root"])
     relocations = {record["instruction"]: record
-                   for record in aggregate["root"]["compiler_call_relocations"]
+                   for record in aggregate_root["compiler_call_relocations"]
                    if isinstance(record.get("instruction"), int)}
     provenance = aggregate["inputs"].get("llvm_pointer_provenance_vmlinux_sha256")
 

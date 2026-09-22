@@ -470,6 +470,31 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                                         "adapter arena slot is invalid"):
                 request.component_entrypoint_adapter(contract(), arena_slot=slot)
 
+    def test_request_root_uses_the_independent_units_instruction_axis(self):
+        metadata = {"compiler_call_relocations": [
+            {"instruction": 42, "binding_kind": "kept"},
+            {"instruction": 99, "binding_kind": "outside"},
+        ]}
+        unit = {
+            "instructions": 9,
+            "component_identities": ["sha256:root"],
+            "component_layout": [{
+                "component_identity": "sha256:root",
+                "unit_entry_instruction": 4,
+                "packed_instructions": 5,
+            }],
+        }
+        root = request.component_verifier_request_root(
+            metadata, unit, {42: 6})
+        self.assertEqual(root["instructions"], 9)
+        self.assertEqual(root["compiler_call_relocations"], [
+            {"instruction": 6, "binding_kind": "kept"}])
+        self.assertEqual(root["component_layout"], [{
+            "component_identity": "sha256:root",
+            "body_instruction": 4,
+            "packed_instructions": 5,
+        }])
+
     def test_unproven_loop_names_its_component_and_source_instruction(self):
         """A backward edge no relation bounds is reported, not silently kept.
 
@@ -745,4 +770,3 @@ class ComponentVerifierUnitTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
