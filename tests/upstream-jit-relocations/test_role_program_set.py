@@ -99,7 +99,63 @@ def resolve(members, designated):
         jit_source_sha256=JIT_SHA)
 
 
+def check_role_emitter() -> None:
+    """A role is its entry plus the callees that entry can actually reach."""
+    call = lambda target, here: instruction(0x85, 0x10, 0, target - here - 1)
+    exit_ = instruction(0x95, 0, 0, 0)
+    mov = instruction(0xB7, 0, 0, 1)
+    # 0..1 entry (calls the leaf at 6), 2..5 unreachable, 6..7 leaf.
+    program = (call(6, 0) + exit_ +
+               mov + mov + mov + exit_ +
+               mov + exit_)
+    entries = [0, 2, 6]
+    assert BINDING.role_reachable_closure(program, 0, entries) == [0, 6]
+    assert BINDING.role_reachable_closure(program, 2, entries) == [2]
+
+    emitted = BINDING.emit_role_program(program, 0, entries)
+    # The unreachable subprogram is not carried, so the role is 4 not 8.
+    assert emitted["instructions"] == 4
+    assert emitted["source_subprograms"] == [0, 6]
+    assert emitted["subprogram_entries"] == [0, 2]
+    # The call was rewritten for the new position, not copied verbatim.
+    _, _, _, immediate = struct.unpack_from("<BBhi", emitted["program"], 0)
+    assert immediate == 1
+    _, _, _, original = struct.unpack_from("<BBhi", program, 0)
+    assert original == 5
+    # The leaf body survives byte for byte.
+    assert emitted["program"][16:32] == program[48:64]
+
+    request = BINDING.emit_role_request(emitted["program"])
+    assert BINDING.role_program_request_program(request) == emitted["program"]
+
+    escaping = call(99, 0) + exit_ + mov + exit_
+    marker = (instruction(0x85, 0, 0, BINDING.BPF_FUNC_KTIME_GET_NS) + exit_ +
+              mov + exit_)
+    refusals = (
+        ("a call outside the declared subprograms", escaping, 0, [0, 2]),
+        ("a discard marker in the closure", marker, 0, [0, 2]),
+        ("an entry that is not a subprogram", program, 1, entries),
+        ("unsorted subprogram entries", program, 0, [0, 6, 2]),
+        ("entries that miss the program entry", program, 2, [2, 6]),
+        ("an entry outside the program", program, 0, [0, 2, 600]),
+    )
+    for label, body, entry, declared in refusals:
+        try:
+            BINDING.emit_role_program(body, entry, declared)
+        except BINDING.BindingError:
+            continue
+        raise AssertionError("role emitter admitted " + label)
+    for label, body in (("a misaligned program", b"\x00" * 6),
+                        ("an empty program", b"")):
+        try:
+            BINDING.emit_role_request(body)
+        except BINDING.BindingError:
+            continue
+        raise AssertionError("role request admitted " + label)
+
+
 def main() -> int:
+    check_role_emitter()
     first = "sha256:" + "11" * 32
     second = "sha256:" + "22" * 32
     real = instruction(0x85, 0x10, 0, 4) + instruction(0x95, 0, 0, 0)
@@ -260,6 +316,7 @@ def main() -> int:
             raise AssertionError("a projected role binding was written")
 
     print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
+          "role_emitter=PASS "
           "image_contract_binding=PASS placeholder_refusal=PASS "
           "aggregate_reuse_refusal=PASS abi_refusal=PASS "
           "self_contained=PASS "

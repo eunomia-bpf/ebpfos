@@ -216,6 +216,121 @@ def bind(manifest: Mapping[str, Any], program: bytes, *,
     }
 
 
+def subprogram_extents(program: bytes,
+                       subprogram_entries: Sequence[int]) -> dict[int, int]:
+    """Give every declared subprogram its end, from the entries themselves.
+
+    A subprogram runs until the next one starts, so the extents come from the
+    declared entry set rather than from a separate length the caller could
+    state inconsistently with it.
+    """
+    if len(program) % 8:
+        fail("packed program is not instruction aligned")
+    total = len(program) // 8
+    entries = sorted(set(subprogram_entries))
+    if list(entries) != list(subprogram_entries):
+        fail("subprogram entries are not sorted and unique")
+    if not entries or entries[0] != 0:
+        fail("subprogram entries do not start at the program entry")
+    if any(not 0 <= entry < total for entry in entries):
+        fail("subprogram entry lies outside the packed program")
+    bounds = entries[1:] + [total]
+    return dict(zip(entries, bounds))
+
+
+def role_reachable_closure(program: bytes, entry: int,
+                           subprogram_entries: Sequence[int]) -> list[int]:
+    """Every subprogram the role's entry can actually reach, entry first.
+
+    This is what makes the emitted program independently loadable: a role is
+    its entry plus the BPF-to-BPF callees that entry can reach, so the result
+    is complete by construction rather than by a boundary drawn around it
+    afterwards.  A call to something the unit never declared a subprogram is
+    an escaping call and refuses the role outright.
+    """
+    extents = subprogram_extents(program, subprogram_entries)
+    if entry not in extents:
+        fail("role entry is not a declared subprogram")
+    ordered = [entry]
+    pending = [entry]
+    seen = {entry}
+    while pending:
+        start = pending.pop(0)
+        for index in range(start, extents[start]):
+            opcode, registers, _, immediate = INSTRUCTION.unpack_from(
+                program, index * 8)
+            if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL:
+                continue
+            target = index + 1 + immediate
+            if target not in extents:
+                fail("role program calls outside the unit's subprograms")
+            if target in seen:
+                continue
+            seen.add(target)
+            ordered.append(target)
+            pending.append(target)
+    return ordered
+
+
+def emit_role_program(program: bytes, entry: int,
+                      subprogram_entries: Sequence[int]) -> dict[str, Any]:
+    """Pack a role's entry and its reachable closure as one program.
+
+    The entry is placed first so the emitted program starts where the role
+    does, and every displacement is rewritten for the new positions.  A call
+    whose target was not copied is refused rather than left pointing at
+    whatever now occupies that offset.
+    """
+    extents = subprogram_extents(program, subprogram_entries)
+    closure = role_reachable_closure(program, entry, subprogram_entries)
+    placement: dict[int, int] = {}
+    emitted = bytearray()
+    for start in closure:
+        placement[start] = len(emitted) // 8
+        emitted.extend(program[start * 8:extents[start] * 8])
+    old_to_new: dict[int, int] = {}
+    for start in closure:
+        for offset in range(extents[start] - start):
+            old_to_new[start + offset] = placement[start] + offset
+    for old_index, new_index in old_to_new.items():
+        opcode, registers, branch, immediate = INSTRUCTION.unpack_from(
+            program, old_index * 8)
+        if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL:
+            continue
+        target = old_index + 1 + immediate
+        if target not in placement:
+            fail("role program closure does not carry a call target")
+        displacement = placement[target] - new_index - 1
+        if not -0x80000000 <= displacement <= 0x7FFFFFFF:
+            fail("role program call displacement overflows")
+        INSTRUCTION.pack_into(emitted, new_index * 8, opcode, registers,
+                              branch, displacement)
+    markers = role_program_placeholders(bytes(emitted))
+    if markers:
+        fail("role program closure carries a discard marker")
+    return {
+        "program": bytes(emitted),
+        "instructions": len(emitted) // 8,
+        "subprogram_entries": sorted(placement.values()),
+        "source_subprograms": list(closure),
+    }
+
+
+def emit_role_request(program: bytes) -> bytes:
+    """Wrap an emitted role program in the request ABI that carries it."""
+    if not program or len(program) % 8:
+        fail("role program is not instruction aligned")
+    header = REQUEST_PREFIX.size
+    request = REQUEST_PREFIX.pack(
+        REQUEST_MAGIC, REQUEST_VERSION, header, len(program) // 8, 0,
+        header) + program
+    # The reader this request is written for is the one in this module, so
+    # prove the round trip here instead of discovering a disagreement in the
+    # consumer.
+    require_request_carries_program(request, program)
+    return request
+
+
 ROLE_MEMBER_REQUIRED = {"artifact", "component_identity", "request"}
 # Version 2 carries no relocation table, so nothing can say where its absolute
 # operands are and its image cannot be placed.  A role program has to be
