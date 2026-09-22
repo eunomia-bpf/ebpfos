@@ -405,6 +405,109 @@ class ContinuationManifestEncodingTest(unittest.TestCase):
                 request.continuation_request_bytes(component, boundary, 1)
 
 
+class ContinuationEdgeContractTest(unittest.TestCase):
+    """The contract the image stage consumes must match its schema exactly.
+
+    The image authenticates every edge it is handed, so the producer has to
+    supply precisely the closure-bound facts and nothing else: the destination
+    role, method and contract digest belong to the image, because only the image
+    knows which components it designated as roles. A producer that guessed them
+    would be asserting something it cannot know.
+    """
+
+    def test_schema_matches_the_consumer_exactly(self):
+        """Adding or omitting a field here would fail the image validator."""
+        self.assertEqual(
+            request.CONTINUATION_EDGE_CONTRACT_REQUIRED,
+            {"boundary_digest", "destination_component_identity",
+             "disposition", "scalar_limits", "source_component_identity",
+             "transport_kind"})
+
+    def test_no_authenticated_destination_yields_no_edges(self):
+        """An unproved destination must not be invented.
+
+        A P1 cut is a loop back edge and carries no destination component, so
+        the honest contract is empty. Filling it with a plausible destination
+        would state where control transfers without evidence.
+        """
+        self.assertEqual(
+            request.authenticated_continuation_destinations({}), {})
+        self.assertEqual(request.continuation_edge_contract(
+            [record([crossing()])], {"sha256:a": ["source_loop"]}, {}), [])
+
+    def test_a_proved_destination_emits_a_complete_record(self):
+        """With a destination, the record carries every required field."""
+        boundary = record([crossing(scalar_bits=16)])
+        source = "sha256:" + "1a" * 32
+        destination = "sha256:" + "2b" * 32
+        emitted = request.continuation_edge_contract(
+            [boundary], {source: ["source_loop"]},
+            {boundary["identity"]: destination})
+        self.assertEqual(len(emitted), 1)
+        edge = emitted[0]
+        self.assertEqual(set(edge), request.CONTINUATION_EDGE_CONTRACT_REQUIRED)
+        self.assertEqual(edge["source_component_identity"], source)
+        self.assertEqual(edge["destination_component_identity"], destination)
+        self.assertEqual(edge["transport_kind"], 1)
+        self.assertEqual(edge["disposition"], 1)
+        # The consumer validates exactly the kernel's slot set, so the list is
+        # padded with the ABI's unused-slot value rather than truncated.
+        self.assertEqual(edge["scalar_limits"], [(1 << 16) - 1, 0, 0, 0])
+        self.assertTrue(edge["boundary_digest"].startswith("sha256:"))
+
+    def test_a_self_crossing_is_omitted_rather_than_emitted(self):
+        """The image refuses a self-crossing, so it is not produced."""
+        boundary = record([crossing()])
+        identity = "sha256:" + "1a" * 32
+        self.assertEqual(request.continuation_edge_contract(
+            [boundary], {identity: ["source_loop"]},
+            {boundary["identity"]: identity}), [])
+
+    def test_a_cut_outside_the_closure_is_omitted(self):
+        """An endpoint the closure does not contain cannot be named."""
+        boundary = record([crossing()])
+        self.assertEqual(request.continuation_edge_contract(
+            [boundary], {"sha256:" + "1a" * 32: ["other_function"]},
+            {boundary["identity"]: "sha256:" + "2b" * 32}), [])
+
+    def test_refused_cuts_never_reach_the_contract(self):
+        """A cut P2 cannot transport has no edge, whatever destinations exist."""
+        live = crossing(unresolved=True, value_kind="live-pointer",
+                        scalar_recurrence=False, scalar_bits=0,
+                        pointer_typed=True, role="resource-or-mapping-ownership")
+        boundary = record([live])
+        self.assertEqual(request.continuation_edge_contract(
+            [boundary], {"sha256:" + "1a" * 32: ["source_loop"]},
+            {boundary["identity"]: "sha256:" + "2b" * 32}), [])
+
+    def test_an_ambiguous_destination_is_refused(self):
+        """Two different components for one boundary is not a decision."""
+        boundary = record([crossing()])
+        provenance = {"continuation_boundary_destinations": [
+            {"boundary_identity": boundary["identity"],
+             "destination_component_identity": "sha256:" + "2b" * 32},
+            {"boundary_identity": boundary["identity"],
+             "destination_component_identity": "sha256:" + "3c" * 32},
+        ]}
+        with self.assertRaisesRegex(request.RequestError,
+                                    "destination is ambiguous"):
+            request.authenticated_continuation_destinations(provenance)
+
+    def test_a_malformed_destination_record_is_refused(self):
+        for provenance in (
+                {"continuation_boundary_destinations": [
+                    {"boundary_identity": "", "destination_component_identity":
+                     "sha256:" + "2b" * 32}]},
+                {"continuation_boundary_destinations": [
+                    {"boundary_identity": "b:1",
+                     "destination_component_identity": "not-a-digest"}]},
+                {"continuation_boundary_destinations": ["not-a-mapping"]},
+                {"continuation_boundary_destinations": "not-a-list"}):
+            with self.assertRaisesRegex(
+                    request.RequestError, "continuation boundary destination"):
+                request.authenticated_continuation_destinations(provenance)
+
+
 class KernelValidatorMirror:
     """A line-by-line mirror of the kernel's continuation manifest predicate.
 

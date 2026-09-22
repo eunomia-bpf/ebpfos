@@ -8263,6 +8263,12 @@ def continuation_transport_candidates(records: Any) -> list[dict[str, Any]]:
             "identity": record["identity"],
             "function": record["function"],
             "ordinal": record["header_instruction_ordinal"],
+            # The boundary digest is the cut's own authenticated identity,
+            # digested.  It is derived rather than chosen so that two cuts can
+            # never claim the same boundary, and so a chain assembled from two
+            # different cuts fails the kernel's boundary comparison.
+            "boundary_digest": source_component.stable_id(
+                "llvm-continuation-boundary-digest-v1", record["identity"]),
             "header_instruction_ordinal": record["header_instruction_ordinal"],
             "backedge_instruction_ordinal":
                 record["backedge_instruction_ordinal"],
@@ -8422,6 +8428,98 @@ def continuation_request_bytes(component_id: bytes, boundary_digest: bytes,
     struct.pack_into("<II", output, 16, disposition, 0)
     output[24:56] = boundary_digest
     return bytes(output)
+
+
+# The schema the image stage validates a continuation edge contract against.
+# Its field set is the consumer's exact set, so the producer must not add or
+# omit one. The destination role, method and contract digest are deliberately
+# absent: only the image knows which components it designated as roles and what
+# contract each one implements, so it resolves those itself. What is a property
+# of the authenticated cut -- the two endpoint identities, the boundary, the
+# disposition, the transport and the scalar limits -- is supplied here.
+def authenticated_continuation_destinations(
+        pointer_provenance: Mapping[str, Any]) -> dict[str, str]:
+    """Map a cut's identity to the component identity it enters, if proved.
+
+    A P1 continuation cut is a loop back edge: it targets its own function's
+    header, so it carries no destination component at all -- its crossing values
+    reference no relation and name no component identity. A cross-component
+    destination exists only once a decomposition has established which
+    entrypoint a step reaches, and that mapping is not produced here.
+
+    Returning an empty mapping is therefore the truthful answer, not a
+    placeholder: inventing a destination would be an unauthenticated claim about
+    where control transfers, which is precisely what the edge contract exists to
+    prevent. When a later stage authenticates destinations, it supplies them
+    here and the emitter starts producing edges without any other change.
+    """
+    destinations = pointer_provenance.get(
+        "continuation_boundary_destinations", [])
+    if not isinstance(destinations, list):
+        fail("continuation boundary destinations are malformed")
+    resolved: dict[str, str] = {}
+    for record in destinations:
+        if not isinstance(record, Mapping):
+            fail("continuation boundary destination is malformed")
+        identity = record.get("boundary_identity")
+        destination = record.get("destination_component_identity")
+        if not isinstance(identity, str) or not identity:
+            fail("continuation boundary destination names no boundary")
+        if not isinstance(destination, str) or                 not destination.startswith("sha256:"):
+            fail("continuation boundary destination names no component")
+        if identity in resolved and resolved[identity] != destination:
+            fail("continuation boundary destination is ambiguous")
+        resolved[identity] = destination
+    return resolved
+
+
+CONTINUATION_EDGE_CONTRACT_REQUIRED = {
+    "boundary_digest", "destination_component_identity", "disposition",
+    "scalar_limits", "source_component_identity", "transport_kind",
+}
+
+
+def continuation_edge_contract(
+        candidates: Any,
+        component_identities: Mapping[str, Sequence[str]],
+        destinations: Mapping[str, str]) -> list[dict[str, Any]]:
+    """Emit the continuation edge contract the image stage consumes.
+
+    `component_identities` maps a component identity to the function aliases it
+    owns, and `destinations` maps a cut's authenticated identity to the
+    component identity that cut enters. Both come from the same closure the
+    image was built from, so a cut can only name endpoints that closure
+    contains -- an identity test, never a name test.
+
+    A cut whose endpoints are the same component is omitted rather than emitted:
+    the image refuses a self-crossing, so producing one would fail a later stage
+    for a reason this stage can state now. A cut with no authenticated
+    destination is likewise omitted and stays visible in the refusal list.
+    """
+    by_alias: dict[str, str] = {}
+    for identity, aliases in component_identities.items():
+        for alias in aliases or ():
+            by_alias.setdefault(alias, identity)
+    records = []
+    for candidate in continuation_transport_candidates(candidates):
+        source = by_alias.get(candidate["function"])
+        destination = destinations.get(candidate["identity"])
+        if source is None or destination is None or destination == source:
+            continue
+        limits = list(candidate["scalar_limit"])
+        # The consumer validates exactly the kernel's slot set, so a cut with
+        # fewer crossings is padded with the ABI's "unused slot" value rather
+        # than truncated.
+        limits.extend([0] * (CONTINUATION_SCALAR_SLOTS - len(limits)))
+        records.append({
+            "source_component_identity": source,
+            "destination_component_identity": destination,
+            "boundary_digest": candidate["boundary_digest"],
+            "disposition": candidate["disposition"],
+            "transport_kind": candidate["transport_kind"],
+            "scalar_limits": limits,
+        })
+    return records
 
 
 BOUNDED_KOPERATION_WORD_SCAN_REQUIRED = {
@@ -14920,6 +15018,25 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         continuation_transport_candidates(metadata["continuation_boundaries"])
     metadata["continuation_transport_refusals"] = \
         continuation_transport_refusals(metadata["continuation_boundaries"])
+    # The edge contract joins each transportable cut to the component it enters.
+    # A loop cut's back edge targets its own header, so a cut names a
+    # cross-component destination only once a decomposition has established
+    # which entrypoint each step reaches; until such a mapping is authenticated
+    # this is empty, which is the truthful state rather than a fabricated edge.
+    # A P1 cut is a loop back edge, and a back edge targets its own function's
+    # header, so a cut carries no authenticated cross-component destination: its
+    # crossing values reference no relation and name no component. The
+    # destination becomes authenticated only once a decomposition establishes
+    # which entrypoint each step reaches, which is exactly the artifact this
+    # stage does not yet have. The contract is therefore emitted from the
+    # destinations that *are* authenticated -- none -- and its emptiness is
+    # recorded rather than filled with a fabricated edge, because an invented
+    # destination would be an unauthenticated claim about where control goes.
+    metadata["continuation_edge_contract"] = continuation_edge_contract(
+        metadata["continuation_boundaries"],
+        {owner["id"]: list(owner.get("aliases") or ())
+         for owner in selected},
+        authenticated_continuation_destinations(pointer_provenance))
     return bytes(program), metadata
 
 
@@ -15822,6 +15939,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         if derived_entrypoint_contract is not None:
             (stage / "component-entrypoint-contract.json").write_bytes(
                 source_component.canonical(derived_entrypoint_contract))
+        # The edge contract is what the image stage consumes to authenticate
+        # the crossings into its designated roles.  It is emitted even when no
+        # crossing can be named yet, so the artifact's absence of edges is
+        # recorded rather than left to be inferred from a missing file.
+        (stage / "continuation-edge-contract.json").write_bytes(
+            source_component.canonical(metadata[
+                "continuation_edge_contract"]))
         if emit_btf:
             (stage / "program.btf.bin").write_bytes(btf)
             (stage / "program.func-info.bin").write_bytes(func_info)
