@@ -154,8 +154,81 @@ def check_role_emitter() -> None:
         raise AssertionError("role request admitted " + label)
 
 
+def check_role_set_emitter() -> None:
+    """Emission is driven by the image's roles and the unit's entries."""
+    call = lambda target, here: instruction(0x85, 0x10, 0, target - here - 1)
+    exit_ = instruction(0x95, 0, 0, 0)
+    mov = instruction(0xB7, 0, 0, 1)
+    # 0..1 first role (calls the shared leaf), 2..3 second role (distinct
+    # body, also calls it), 4..5 the shared leaf.
+    program = (call(4, 0) + exit_ +
+               mov + call(4, 3) +
+               mov + exit_)
+    entries = [0, 2, 4]
+    first = "sha256:" + "11" * 32
+    second = "sha256:" + "22" * 32
+    designated = contract([first, second])
+    layout = [{"component_identity": first, "unit_entry_instruction": 0},
+              {"component_identity": second, "unit_entry_instruction": 2}]
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        emitted = BINDING.emit_role_program_set(
+            designated, program, entries, layout, directory)
+        assert [record["role_type"] for record in emitted] == [0x5150, 0x5151]
+        # Each role carries the shared leaf: both are independently loadable.
+        assert [record["instructions"] for record in emitted] == [4, 4]
+        assert emitted[0]["source_subprograms"] == [0, 4]
+        assert emitted[1]["source_subprograms"] == [2, 4]
+        # Distinct bodies mean distinct artifacts and distinct requests.
+        assert emitted[0]["program_digest"] != emitted[1]["program_digest"]
+        assert emitted[0]["request_digest"] != emitted[1]["request_digest"]
+        for record in emitted:
+            body = pathlib.Path(record["program"]).read_bytes()
+            request = pathlib.Path(record["request"]).read_bytes()
+            assert BINDING.role_program_request_program(request) == body
+            assert record["contract_digest"].startswith("sha256:")
+
+        # Two roles over one entry are the same program under two handles.
+        same = [{"component_identity": first, "unit_entry_instruction": 0},
+                {"component_identity": second, "unit_entry_instruction": 0}]
+        try:
+            BINDING.emit_role_program_set(
+                designated, program, entries, same, directory)
+        except BINDING.BindingError:
+            pass
+        else:
+            raise AssertionError("two roles emitted the same program")
+
+        refusals = (
+            ("a role with no entry in the unit", designated, layout[:1]),
+            ("a unit naming one component twice", designated,
+             layout + [dict(layout[0])]),
+            ("a layout without entries", designated, []),
+        )
+        for label, designation, records in refusals:
+            try:
+                BINDING.emit_role_program_set(
+                    designation, program, entries, records, directory)
+            except BINDING.BindingError:
+                continue
+            raise AssertionError("role set emission admitted " + label)
+
+        # A designated role the chain never enters is not emitted.
+        unreached = dict(designated)
+        unreached["edges"] = [edge for edge in designated["edges"]
+                              if edge["destination_component_identity"] == first]
+        try:
+            BINDING.emit_role_program_set(
+                unreached, program, entries, layout, directory)
+        except BINDING.BindingError:
+            pass
+        else:
+            raise AssertionError("an unreached role was emitted")
+
+
 def main() -> int:
     check_role_emitter()
+    check_role_set_emitter()
     first = "sha256:" + "11" * 32
     second = "sha256:" + "22" * 32
     real = instruction(0x85, 0x10, 0, 4) + instruction(0x95, 0, 0, 0)
@@ -316,7 +389,7 @@ def main() -> int:
             raise AssertionError("a projected role binding was written")
 
     print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
-          "role_emitter=PASS "
+          "role_emitter=PASS role_set_emitter=PASS "
           "image_contract_binding=PASS placeholder_refusal=PASS "
           "aggregate_reuse_refusal=PASS abi_refusal=PASS "
           "self_contained=PASS "

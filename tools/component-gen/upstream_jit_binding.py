@@ -331,6 +331,75 @@ def emit_role_request(program: bytes) -> bytes:
     return request
 
 
+def emit_role_program_set(contract: Mapping[str, Any], program: bytes,
+                          subprogram_entries: Sequence[int],
+                          unit_layout: Sequence[Mapping[str, Any]],
+                          directory: Any) -> list[dict[str, Any]]:
+    """Emit one program and one request per designated role.
+
+    The image says which components are roles; the unit says where each of
+    them starts.  Emitting from both means a role's program is the closure of
+    the entry the unit authenticated for that identity, so nothing here picks
+    a boundary of its own.
+
+    Two roles that emit byte-identical programs are refused.  That is not a
+    packing detail: identical bytes mean the two roles are the same program
+    under two handles, so publishing both would claim two independently
+    verified members where only one exists.
+    """
+    roles = contract.get("roles")
+    edges = contract.get("edges")
+    if not isinstance(roles, list) or not roles or \
+            not isinstance(edges, list) or not edges:
+        fail("role emission needs an authenticated image contract")
+    entry_by_identity: dict[str, int] = {}
+    for record in unit_layout:
+        identity = record.get("component_identity")
+        entry = record.get("unit_entry_instruction")
+        if not isinstance(identity, str) or type(entry) is not int:
+            fail("unit layout does not name a component entry")
+        if identity in entry_by_identity:
+            fail("unit layout names one component twice")
+        entry_by_identity[identity] = entry
+    destinations = {edge["destination_component_identity"] for edge in edges}
+    directory = pathlib.Path(directory)
+    emitted: list[dict[str, Any]] = []
+    seen_programs: dict[bytes, str] = {}
+    for role in roles:
+        identity = role["component_identity"]
+        if identity not in destinations:
+            fail("designated role is not a continuation destination")
+        entry = entry_by_identity.get(identity)
+        if entry is None:
+            fail("designated role has no entry in this unit")
+        built = emit_role_program(program, entry, subprogram_entries)
+        body = built["program"]
+        duplicate = seen_programs.get(body)
+        if duplicate is not None:
+            fail("two designated roles emit the same program")
+        seen_programs[body] = identity
+        request = emit_role_request(body)
+        stem = "role-%016x" % role["role_type"]
+        program_path = directory / (stem + ".program.bin")
+        request_path = directory / (stem + ".request.bin")
+        program_path.write_bytes(body)
+        request_path.write_bytes(request)
+        emitted.append({
+            "component_identity": identity,
+            "role_type": role["role_type"],
+            "method_id": role["method_id"],
+            "contract_digest": role["contract_digest"],
+            "entry_instruction": entry,
+            "instructions": built["instructions"],
+            "source_subprograms": built["source_subprograms"],
+            "program": str(program_path),
+            "request": str(request_path),
+            "program_digest": "sha256:" + hashlib.sha256(body).hexdigest(),
+            "request_digest": "sha256:" + hashlib.sha256(request).hexdigest(),
+        })
+    return emitted
+
+
 ROLE_MEMBER_REQUIRED = {"artifact", "component_identity", "request"}
 # Version 2 carries no relocation table, so nothing can say where its absolute
 # operands are and its image cannot be placed.  A role program has to be
