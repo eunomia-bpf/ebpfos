@@ -102,6 +102,119 @@ def check_entrypoint_role_contract() -> None:
             raise AssertionError("entrypoint role contract admitted " + label)
 
 
+def check_entrypoint_program_scope_is_authenticated() -> None:
+    """A program's component set comes from the unit's own evidence."""
+    first = "sha256:" + "11" * 32
+    second = "sha256:" + "22" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        path = directory / "unit.json"
+
+        def scope(manifest):
+            path.write_text(json.dumps(manifest))
+            return IMAGE.entrypoint_program_scope(str(path))
+
+        # A unit whose identities and layout agree is one program.
+        assert scope({
+            "artifact_kind":
+                "ebpfos-independent-component-verifier-unit-v1",
+            "component_identities": [first, second],
+            "component_layout": [{"component_identity": first},
+                                 {"component_identity": second}],
+        }) == frozenset((first, second))
+        # No program named at all is not an error: the scope is optional and
+        # its absence means the caller did not supply one.
+        assert IMAGE.entrypoint_program_scope(None) is None
+        refusals = (
+            ("another artifact kind", {
+                "artifact_kind": "something-else",
+                "component_identities": [first],
+                "component_layout": [{"component_identity": first}]}),
+            ("no components", {
+                "artifact_kind":
+                    "ebpfos-independent-component-verifier-unit-v1",
+                "component_identities": [],
+                "component_layout": [{"component_identity": first}]}),
+            ("a layout that disagrees", {
+                "artifact_kind":
+                    "ebpfos-independent-component-verifier-unit-v1",
+                "component_identities": [first],
+                "component_layout": [{"component_identity": second}]}),
+            ("a malformed identity", {
+                "artifact_kind":
+                    "ebpfos-independent-component-verifier-unit-v1",
+                "component_identities": ["sha256:11"],
+                "component_layout": [{"component_identity": "sha256:11"}]}),
+        )
+        for label, manifest in refusals:
+            try:
+                scope(manifest)
+            except (IMAGE.ImageError, ValueError):
+                continue
+            raise AssertionError("entrypoint program scope admitted " + label)
+
+
+def check_roles_are_bounded_by_the_program() -> None:
+    """A role outside the published program is refused, not truncated.
+
+    The kernel binds one role list per independently verified program.  A
+    contract derived from a whole image can name more components than that
+    program contains -- and more than the ABI has slots for -- so the
+    program's own authenticated component set is what bounds the designation.
+    """
+    inside = "sha256:" + "11" * 32
+    outside = "sha256:" + "22" * 32
+    closure = frozenset((inside, outside))
+    closure_sha = "sha256:" + "ab" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        path = pathlib.Path(raw) / "roles.json"
+        path.write_text(json.dumps([
+            {"component_identity": inside, "role_type": 0x5150,
+             "method_id": 0},
+            {"component_identity": outside, "role_type": 0x5151,
+             "method_id": 0}]))
+        # Without a program scope both components are admissible, because the
+        # image does contain both.
+        assert len(IMAGE.entrypoint_role_contract(
+            str(path), closure, closure_sha)) == 2
+        # Scoped to a program containing only one of them, the other is
+        # refused rather than silently dropped from the list.
+        try:
+            IMAGE.entrypoint_role_contract(
+                str(path), closure, closure_sha, frozenset((inside,)))
+        except IMAGE.ImageError:
+            pass
+        else:
+            raise AssertionError(
+                "a role outside the published program was admitted")
+
+
+def check_the_bound_refuses_an_oversized_program() -> None:
+    """A program exceeding the kernel's slots fails closed.
+
+    The bound is applied to the designation itself, so an oversized contract
+    is refused where the cause is still visible instead of being cut down to
+    the first slots.
+    """
+    closure = frozenset("sha256:" + "%064x" % (0x10 + value)
+                        for value in range(0, 70))
+    closure_sha = "sha256:" + "ab" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        path = pathlib.Path(raw) / "roles.json"
+        path.write_text(json.dumps([
+            {"component_identity": identity, "role_type": 0x5150 + index,
+             "method_id": 0}
+            for index, identity in enumerate(sorted(closure))]))
+        try:
+            IMAGE.entrypoint_role_contract(
+                str(path), closure, closure_sha, closure)
+        except (IMAGE.ImageError, RUNTIME.RuntimeError, ValueError):
+            pass
+        else:
+            raise AssertionError(
+                "an oversized role contract was admitted")
+
+
 def check_continuation_edge_contract() -> None:
     """Crossings must stay inside the closure and match its designations."""
     inside_a = "sha256:" + "11" * 32
@@ -125,7 +238,6 @@ def check_continuation_edge_contract() -> None:
             edge_path.write_text(json.dumps(records))
             return IMAGE.continuation_edge_contract(
                 str(edge_path), designated, closure)
-
         crossing = {
             "source_component_identity": inside_a,
             "destination_component_identity": inside_b,
@@ -185,7 +297,28 @@ def check_continuation_edge_contract() -> None:
             pass
         else:
             raise AssertionError("continuation edges bound no designated role")
-
+        # A contract carrying more crossings than the ABI has slots is refused
+        # rather than truncated: the kernel publishes one slot per edge, so a
+        # shortened list would silently drop authenticated crossings.  The
+        # sources are made distinct so every record is a genuine crossing
+        # rather than a repeat of another.
+        crowded = [
+            dict(crossing,
+                 source_component_identity="sha256:" +
+                     "%032x" % (0x41 + n) + "%032x" % (0x42 + n),
+                 boundary_digest="sha256:" +
+                     "%032x" % (0x51 + n) + "%032x" % (0x52 + n))
+            for n in range(RUNTIME.CONTINUATION_EDGE_MAX_ENTRIES + 1)]
+        crowded_closure = closure | frozenset(
+            record["source_component_identity"] for record in crowded)
+        edge_path.write_text(json.dumps(crowded))
+        try:
+            IMAGE.continuation_edge_contract(
+                str(edge_path), roles, crowded_closure)
+        except IMAGE.ImageError:
+            pass
+        else:
+            raise AssertionError("an oversized crossing set was published")
 
 def check_image_contract_binds_the_runtime_chain() -> None:
     """An image-authenticated crossing must bind only under its own contract.
@@ -393,6 +526,9 @@ def main() -> int:
     else:
         raise AssertionError("missing static-call configuration was accepted")
     check_entrypoint_role_contract()
+    check_entrypoint_program_scope_is_authenticated()
+    check_roles_are_bounded_by_the_program()
+    check_the_bound_refuses_an_oversized_program()
     check_continuation_edge_contract()
     check_image_contract_binds_the_runtime_chain()
     return 0

@@ -256,6 +256,7 @@ selfhost-successor-contract-source-image: selfhost-successor-canonical-providers
 selfhost-successor-entrypoint-contracts: selfhost-successor-contract-source-image
 	@python3 tools/component-gen/target_upstream_jit_request.py \
 		--entrypoint-continuation-contract-source-image "$(SELFHOST_SUCCESSOR_CONTRACT_SOURCE_IMAGE)" \
+		$(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)),--entrypoint-verifier-unit-manifest "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)/component-verifier-unit.manifest.json",) \
 		--output "$(SELFHOST_SUCCESSOR_ENTRYPOINT_CONTRACTS)"
 
 selfhost-successor-load-image: selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-entrypoint-contracts
@@ -270,7 +271,7 @@ selfhost-successor-load-image: selfhost-successor-canonical-providers selfhost-s
 		--llvm-pointer-provenance-pass "$(SELFHOST_SUCCESSOR_PROVENANCE_PASS)" \
 		--llvm-pointer-provenance-vmlinux "$(SELFHOST_SUCCESSOR_COMPILER_OUT)/vmlinux" \
 		--llvm-pointer-provenance-runtime-base "$(SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE)" \
-		--llvm-pointer-provenance-runtime-bytes "$(SELFHOST_SUCCESSOR_RUNTIME_ARENA_BYTES)" \
+		$(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)),--entrypoint-program "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)/component-verifier-unit.manifest.json",) \
 		--entrypoint-role-contract "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" \
 		--continuation-edge-contract "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT)" \
 		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \

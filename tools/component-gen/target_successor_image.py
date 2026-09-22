@@ -4907,11 +4907,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             value["provider_kind"] for value in remaining_records)
         # Designated roles are checked against the symbols this image
         # actually contains, so a contract naming anything else is
-        # refused before it can be recorded as part of the closure.
+        # refused before it can be recorded as part of the closure.  They are
+        # additionally bounded to the components of the authenticated
+        # entrypoint program this image publishes: the kernel binds one role
+        # list per program, so a designation from another program could never
+        # be bound in this epoch even though the image does contain it.
+        entrypoint_program_components = entrypoint_program_scope(
+            getattr(args, "entrypoint_program", None))
         entrypoint_roles = entrypoint_role_contract(
             getattr(args, "entrypoint_role_contract", None),
             frozenset(value["id"] for value in symbols),
-            graph_manifest_sha)
+            graph_manifest_sha, entrypoint_program_components)
         entrypoint_continuation = continuation_edge_contract(
             getattr(args, "continuation_edge_contract", None),
             entrypoint_roles,
@@ -5091,6 +5097,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--llvm-pointer-provenance-runtime-base")
     parser.add_argument("--llvm-pointer-provenance-runtime-bytes", type=int)
     parser.add_argument("--entrypoint-role-contract")
+    parser.add_argument("--entrypoint-program")
     parser.add_argument("--continuation-edge-contract")
     parser.add_argument("--successor-stack-arena-bytes", type=int, required=True)
     return parser.parse_args(argv)
@@ -5114,8 +5121,50 @@ def entrypoint_role_contract_digest(component_identity: str, role_type: int,
         role_type, method_id)
 
 
+def entrypoint_program_scope(path: str | None) -> frozenset[str] | None:
+    """Read the components one authenticated entrypoint program contains.
+
+    An independently verified component verifier unit is what makes a
+    continuation program closed: it is one entrypoint plus the exact component
+    closure the pinned verifier admitted for it.  Its `component_identities`
+    and `component_layout` are the authenticated evidence for which components
+    that program may publish as roles, so a role set is bounded by a property
+    of the program rather than by a count chosen here.
+
+    The two records are required to agree: a unit whose identity list and
+    layout name different components does not describe one program, and
+    accepting either half would let a designation name a component the
+    verified closure never contained.
+    """
+    if not path:
+        return None
+    manifest = json.loads(pathlib.Path(path).read_bytes())
+    if manifest.get("artifact_kind") != \
+            "ebpfos-independent-component-verifier-unit-v1":
+        fail("entrypoint program manifest is not an authenticated unit")
+    identities = manifest.get("component_identities")
+    layout = manifest.get("component_layout")
+    if (not isinstance(identities, list) or not identities or
+            not isinstance(layout, list) or not layout):
+        fail("entrypoint program component evidence is absent")
+    layout_identities = [record.get("component_identity")
+                         for record in layout if isinstance(record, Mapping)]
+    if (any(not isinstance(value, str) or not value.startswith("sha256:") or
+            len(value) != 71 for value in identities) or
+            len(layout_identities) != len(layout) or
+            any(not isinstance(value, str) for value in layout_identities)):
+        fail("entrypoint program component evidence is malformed")
+    if (len(set(identities)) != len(identities) or
+            len(set(layout_identities)) != len(layout_identities) or
+            set(identities) != set(layout_identities)):
+        fail("entrypoint program components disagree with their layout")
+    return frozenset(identities)
+
+
 def entrypoint_role_contract(path: str | None, symbol_identities: frozenset,
-                             closure_sha: str) -> list[dict[str, Any]] | None:
+                             closure_sha: str,
+                             program_scope: frozenset[str] | None = None) \
+        -> list[dict[str, Any]] | None:
     """Designate closure components as independently verified entrypoints.
 
     This stage does not build the role programs; it declares which components
@@ -5124,6 +5173,15 @@ def entrypoint_role_contract(path: str | None, symbol_identities: frozenset,
     rather than surfacing later as an artifact that cannot be bound to
     anything, and each role's contract digest is derived from the closure so a
     designation cannot be replayed against a different image.
+
+    `program_scope` is the component set of the authenticated entrypoint
+    program these roles belong to.  When it is supplied, a designation outside
+    that program is refused: the kernel's role list is published per program,
+    so a role the program does not contain could never be bound in its epoch.
+    The bound is therefore the program's authenticated component set -- an
+    identity test against evidence -- rather than a count, and a role contract
+    that would exceed the kernel's slot count is refused by the per-program
+    construction that produced it rather than truncated here.
     """
     if not path:
         return None
@@ -5137,8 +5195,6 @@ def entrypoint_role_contract(path: str | None, symbol_identities: frozenset,
     records = json.loads(pathlib.Path(path).read_bytes())
     if not isinstance(records, list) or not records:
         fail("entrypoint role contract designates no component")
-    if len(records) > target_successor_runtime.CONTINUATION_EDGE_MAX_ENTRIES:
-        fail("entrypoint role contract exceeds the kernel edge bound")
     roles: list[dict[str, Any]] = []
     seen_roles: set[int] = set()
     seen_identities: set[str] = set()
@@ -5156,6 +5212,8 @@ def entrypoint_role_contract(path: str | None, symbol_identities: frozenset,
             identity, "entrypoint role identity")
         if identity not in symbol_identities:
             fail("entrypoint role names a component outside this load image")
+        if program_scope is not None and identity not in program_scope:
+            fail("entrypoint role names a component outside this program")
         if identity in seen_identities:
             fail("entrypoint role contract designates one component twice")
         if role_type in seen_roles:
@@ -5169,6 +5227,13 @@ def entrypoint_role_contract(path: str | None, symbol_identities: frozenset,
             "contract_digest": entrypoint_role_contract_digest(
                 identity, role_type, method_id, closure_sha),
         })
+    # The kernel publishes one role list per epoch, and that list is bounded by
+    # the ABI's slot count. A contract assembled from a whole image can exceed
+    # it while every individual program stays well inside, so the overflow is
+    # refused here -- where the reason is still the program it was built from
+    # -- instead of being truncated to fit.
+    if len(roles) > target_successor_runtime.CONTINUATION_EDGE_MAX_ENTRIES:
+        fail("entrypoint role contract exceeds the kernel edge bound")
     return roles
 
 
