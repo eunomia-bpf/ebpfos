@@ -9610,6 +9610,49 @@ def validate_scalar_pointer_offsets(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+NUMERIC_ITERATOR_LOWERING_REQUIRED = {
+    "backedge_instruction_ordinal", "effect_order", "exit_edge_count",
+    "fail_closed_on_ambiguity", "function", "header_instruction_ordinal",
+    "minimum_progress", "pointer_transport", "relation_kind",
+    "scalar_bits", "transform",
+}
+
+
+def validate_numeric_iterator_lowerings(records: Any) -> list[dict[str, Any]]:
+    if (not isinstance(records, list) or len(records) > 8192 or
+            any(not isinstance(record, dict) or
+                set(record) != NUMERIC_ITERATOR_LOWERING_REQUIRED
+                for record in records)):
+        fail("LLVM numeric iterator sidecar is incomplete")
+    keys = []
+    for record in records:
+        integer_fields = (
+            "backedge_instruction_ordinal", "exit_edge_count",
+            "header_instruction_ordinal", "minimum_progress", "scalar_bits")
+        if (not isinstance(record["function"], str) or
+                not record["function"] or
+                any(type(record[field]) is not int or record[field] <= 0
+                    for field in integer_fields) or
+                record["header_instruction_ordinal"] ==
+                    record["backedge_instruction_ordinal"] or
+                record["scalar_bits"] not in {8, 16, 32, 64} or
+                record["minimum_progress"] != 1 or
+                record["effect_order"] != "source-cfg-preserved" or
+                record["pointer_transport"] != "none-same-frame" or
+                record["relation_kind"] !=
+                    "upstream-numeric-iterator-countdown" or
+                record["transform"] !=
+                    "llvm-upstream-numeric-iterator" or
+                record["fail_closed_on_ambiguity"] is not True):
+            fail("LLVM numeric iterator sidecar is not admissible")
+        keys.append((record["function"],
+                     record["header_instruction_ordinal"],
+                     record["backedge_instruction_ordinal"]))
+    if keys != sorted(keys) or len(keys) != len(set(keys)):
+        fail("LLVM numeric iterator sidecar identity is ambiguous")
+    return records
+
+
 def validate_numeric_iterator_kfuncs(
         records: Any, lowerings: Any) -> list[dict[str, Any]]:
     required = {
@@ -9739,11 +9782,7 @@ def load_pointer_provenance(
         payload["bounded_koperation_word_scan_loops"])
     validate_continuation_boundaries(payload["continuation_boundaries"])
     validate_constant_countdown_loops(payload["constant_countdown_loops"])
-    try:
-        target_successor_image.validate_numeric_iterator_lowerings(
-            payload["numeric_iterator_lowerings"])
-    except target_successor_image.ImageError as error:
-        fail(str(error))
+    validate_numeric_iterator_lowerings(payload["numeric_iterator_lowerings"])
     validate_numeric_iterator_kfuncs(
         payload["numeric_iterator_kfuncs"],
         payload["numeric_iterator_lowerings"])

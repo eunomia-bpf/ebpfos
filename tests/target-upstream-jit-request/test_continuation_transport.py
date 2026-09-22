@@ -249,6 +249,23 @@ class ContinuationTransportTest(unittest.TestCase):
 
 
 class NumericIteratorKfuncTest(unittest.TestCase):
+    def lowering(self, **overrides):
+        value = {
+            "backedge_instruction_ordinal": 20,
+            "effect_order": "source-cfg-preserved",
+            "exit_edge_count": 2,
+            "fail_closed_on_ambiguity": True,
+            "function": "generic_countdown",
+            "header_instruction_ordinal": 10,
+            "minimum_progress": 1,
+            "pointer_transport": "none-same-frame",
+            "relation_kind": "upstream-numeric-iterator-countdown",
+            "scalar_bits": 32,
+            "transform": "llvm-upstream-numeric-iterator",
+        }
+        value.update(overrides)
+        return value
+
     def records(self):
         values = []
         for index, symbol in enumerate((
@@ -268,8 +285,16 @@ class NumericIteratorKfuncTest(unittest.TestCase):
 
     def test_complete_upstream_iterator_vocabulary_is_accepted(self):
         records = self.records()
+        self.assertEqual(request.validate_numeric_iterator_lowerings(
+            [self.lowering()]), [self.lowering()])
         self.assertEqual(request.validate_numeric_iterator_kfuncs(
             records, [{"authenticated": True}]), records)
+
+    def test_pointer_transport_claim_is_rejected(self):
+        with self.assertRaisesRegex(request.RequestError,
+                                    "sidecar is not admissible"):
+            request.validate_numeric_iterator_lowerings([
+                self.lowering(pointer_transport="raw-pointer")])
 
     def test_missing_destroy_is_rejected(self):
         with self.assertRaisesRegex(request.RequestError,
