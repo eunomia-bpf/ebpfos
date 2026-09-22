@@ -677,6 +677,101 @@ def upstream_jit_binding_summary(path: str | None, image_sha: str) \
 
 
 
+ENTRYPOINT_PROGRAM_SET_REQUIRED = {
+    "artifact", "binding", "component_identity", "contract_digest",
+    "method_id", "request", "role_type",
+}
+
+
+def entrypoint_program_set(path: str | None, image_sha: str) \
+        -> list[dict[str, Any]] | None:
+    """Authenticate independently verified entrypoint programs as one set.
+
+    Each member is its own upstream-verified program with its own request,
+    artifact and binding report, so the set is not a re-packing of one
+    mega-program: it is the several programs the kernel will bind to roles and
+    publish in a single epoch.  Every member is authenticated against *this*
+    image before any of them is usable, and a single bad member refuses the
+    whole set rather than yielding a partially bound package the kernel would
+    have to reject role by role.
+
+    The returned order is the order the caller recorded, which is also the
+    order the continuation manifest assigns ordinals in, so a handle here and
+    an edge there name the same member.
+    """
+    if not path:
+        return None
+    members = json.loads(pathlib.Path(path).read_bytes())
+    if not isinstance(members, list) or not members:
+        fail("entrypoint program set names no program")
+    if len(members) > CONTINUATION_EDGE_MAX_ENTRIES:
+        fail("entrypoint program set exceeds the kernel edge bound")
+    resolved: list[dict[str, Any]] = []
+    roles: set[int] = set()
+    identities: set[str] = set()
+    for member in members:
+        if not isinstance(member, Mapping) or \
+                set(member) != ENTRYPOINT_PROGRAM_SET_REQUIRED:
+            fail("entrypoint program set member is incomplete")
+        role = member["role_type"]
+        method = member["method_id"]
+        if (type(role) is not int or not 0 < role < (1 << 64) or
+                type(method) is not int or not 0 <= method < (1 << 32)):
+            fail("entrypoint program role binding is out of range")
+        if role in roles:
+            fail("entrypoint program set binds one role twice")
+        roles.add(role)
+        # Validating the identity through the edge decoder keeps one notion of
+        # a component id: a member the manifest could not name is refused here
+        # rather than at serialisation, where the cause would be less clear.
+        continuation_component_id(
+            member["component_identity"], "entrypoint component identity")
+        if member["component_identity"] in identities:
+            fail("entrypoint program set repeats one component identity")
+        identities.add(member["component_identity"])
+        artifact = pathlib.Path(member["artifact"])
+        request = pathlib.Path(member["request"])
+        if not artifact.is_file() or not request.is_file():
+            fail("entrypoint program artifact or request is absent")
+        # The binding report is what ties a separately verified program to this
+        # exact image; `upstream_jit_binding_summary` already refuses a report
+        # produced from a different one, so the set reuses it unchanged.
+        binding = upstream_jit_binding_summary(member["binding"], image_sha)
+        if binding is None:
+            fail("entrypoint program set member has no binding report")
+        if not binding["artifact_bound"]:
+            fail("entrypoint program set member has no resolved artifact")
+        resolved.append({
+            "component_identity": member["component_identity"],
+            "role_type": role,
+            "method_id": method,
+            "contract_digest": member["contract_digest"],
+            "content_digest": source_component.sha256_bytes(
+                artifact.read_bytes()),
+            "request_digest": source_component.sha256_bytes(
+                request.read_bytes()),
+            "binding": binding,
+        })
+    return resolved
+
+
+def entrypoint_program_set_digest(members: Sequence[Mapping[str, Any]]) -> str:
+    """Name the exact set, so an edge cannot be replayed against another one.
+
+    The kernel compares the manifest's session digest, so it has to cover every
+    member's identity, handle and content.  Reordering the members or swapping
+    one artifact produces a different digest and therefore a different session.
+    """
+    if not members:
+        fail("entrypoint program set digest needs at least one member")
+    return source_component.stable_id(
+        "ebpfos-entrypoint-program-set-v1",
+        *(part for member in members
+          for part in (member["component_identity"], member["role_type"],
+                       member["method_id"], member["content_digest"],
+                       member["contract_digest"])))
+
+
 def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
                               segments: list[dict[str, Any]],
                               virtual_base: int) -> dict[str, Any] | None:

@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
 import struct
+import tempfile
 import sys
 
 
@@ -125,6 +127,96 @@ def check_continuation_manifest() -> None:
         except RUNTIME.RuntimeError:
             continue
         raise AssertionError("continuation manifest admitted " + label)
+
+
+def write_entrypoint_member(directory, index, image_sha, role, identity):
+    """Write one member's real request, artifact and binding report."""
+    artifact = directory / ("member%d.artifact.bin" % index)
+    request = directory / ("member%d.request.bin" % index)
+    binding = directory / ("member%d.binding.json" % index)
+    artifact.write_bytes(bytes((index, 0xA5)) * 64)
+    request.write_bytes(bytes((index, 0x5A)) * 32)
+    binding.write_text(json.dumps({
+        "artifact_kind": "ebpfos-upstream-jit-binding",
+        "format_version": 1,
+        "inputs": {"successor_image_manifest_sha256": image_sha,
+                   "request_manifest_sha256": "sha256:" + "31" * 32,
+                   "program_sha256": "sha256:" + "32" * 32},
+        "call_sites": {"total": 4, "real_pseudo_call": 4,
+                       "placeholder_call": 0, "placeholder_mov": 0},
+        "projected_call_sites": 0,
+        "projected_call_sites_without_obligation": 0,
+        "resolved": True,
+        "artifact": {"present": True},
+        "components": {"upstream_executable": 1, "projection_divergent": 0},
+        "upstream_execution_claim_allowed": True,
+    }))
+    return {"artifact": str(artifact), "request": str(request),
+            "binding": str(binding), "component_identity": identity,
+            "contract_digest": "sha256:" + "%02x" % (0xC0 + index) * 32,
+            "method_id": index, "role_type": role}
+
+
+def check_entrypoint_program_set() -> None:
+    """An independently verified set binds stable handles or none at all."""
+    image_sha = "sha256:" + "7e" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        first = write_entrypoint_member(
+            directory, 1, image_sha, 0x5150, "sha256:" + "11" * 32)
+        second = write_entrypoint_member(
+            directory, 2, image_sha, 0x5151, "sha256:" + "22" * 32)
+        path = directory / "set.json"
+
+        def resolve(members):
+            path.write_text(json.dumps(members))
+            return RUNTIME.entrypoint_program_set(str(path), image_sha)
+
+        members = resolve([first, second])
+        assert [member["role_type"] for member in members] == [0x5150, 0x5151]
+        # The content digest is taken from the artifact actually on disk.
+        assert members[0]["content_digest"] == RUNTIME.source_component \
+            .sha256_bytes(pathlib.Path(first["artifact"]).read_bytes())
+        assert members[0]["binding"]["artifact_bound"] is True
+        digest = RUNTIME.entrypoint_program_set_digest(members)
+        assert digest.startswith("sha256:")
+        # Order and content are both inside the set identity.
+        assert RUNTIME.entrypoint_program_set_digest(
+            list(reversed(members))) != digest
+        swapped = dict(members[0], content_digest="sha256:" + "ee" * 32)
+        assert RUNTIME.entrypoint_program_set_digest(
+            [swapped, members[1]]) != digest
+
+        other = "sha256:" + "7f" * 32
+        refusals = (
+            ("no member", []),
+            ("a duplicate role",
+             [first, dict(second, role_type=first["role_type"])]),
+            ("a repeated identity",
+             [first, dict(second,
+                          component_identity=first["component_identity"])]),
+            ("an unbound role", [dict(first, role_type=0)]),
+            ("a missing artifact",
+             [dict(first, artifact=str(directory / "absent.bin"))]),
+            ("a truncated identity",
+             [dict(first, component_identity="sha256:11")]),
+            ("an incomplete member",
+             [{key: value for key, value in first.items() if key != "binding"}]),
+        )
+        for label, members in refusals:
+            try:
+                resolve(members)
+            except (RUNTIME.RuntimeError, ValueError):
+                continue
+            raise AssertionError("entrypoint program set admitted " + label)
+        # A member bound to a different successor image refuses the whole set.
+        path.write_text(json.dumps([first, second]))
+        try:
+            RUNTIME.entrypoint_program_set(str(path), other)
+        except RUNTIME.RuntimeError:
+            pass
+        else:
+            raise AssertionError("entrypoint program set crossed images")
 
 
 def main() -> int:
@@ -535,6 +627,7 @@ def main() -> int:
     else:
         raise AssertionError("overflowing PC32 relocation was admitted")
     check_continuation_manifest()
+    check_entrypoint_program_set()
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
           "section_call_identity=PASS "
           "upstream_kfunc_defer=PASS "
@@ -544,6 +637,7 @@ def main() -> int:
           "compiled_different_digest_replacement=PASS "
           "cr3_page_tables=PASS "
           "wx_resources=PASS continuation_manifest=PASS "
+          "entrypoint_program_set=PASS "
           "native_fallback=0")
     return 0
 
