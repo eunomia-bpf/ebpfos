@@ -8483,7 +8483,8 @@ def authenticated_continuation_destinations(
         scope: Sequence[str] | None = None,
         call_graph: Mapping[str, AbstractSet[str]] | None = None,
         external_declarations: AbstractSet[str] | None = None,
-        unresolved_indirect_portals: AbstractSet[str] | None = None) \
+        unresolved_indirect_portals: AbstractSet[str] | None = None,
+        destination_scope: Sequence[str] | None = None) \
         -> dict[str, list[str]]:
     """Map a cut's identity to the component it enters, from its own effects.
 
@@ -8518,6 +8519,8 @@ def authenticated_continuation_destinations(
             if prior != identity:
                 fail("continuation component alias is ambiguous")
     allowed = set(scope) if scope is not None else None
+    allowed_destinations = (set(destination_scope)
+                            if destination_scope is not None else None)
     transportable = {candidate["identity"] for candidate in
                      continuation_transport_candidates(records)}
     resolved: dict[str, list[str]] = {}
@@ -8566,6 +8569,9 @@ def authenticated_continuation_destinations(
                 continue
             if allowed is not None and destination not in allowed:
                 fail("continuation destination is outside the closure")
+            if (allowed_destinations is not None and
+                    destination not in allowed_destinations):
+                continue
             destinations.add(destination)
         if destinations:
             resolved[record["identity"]] = sorted(destinations)
@@ -8761,21 +8767,22 @@ def emit_entrypoint_continuation_contracts(
             image_identities.add(identity)
         if isinstance(identity, str) and isinstance(alias, str) and alias:
             aliases[identity].append(alias)
-    scope = list(aliases)
+    destination_scope = None
     if verifier_unit_manifest is not None:
         unit_scope = verifier_unit_component_scope(verifier_unit_manifest)
         # Generated adapter/helper subprograms can be components of the unit
         # without being source-image symbols. They own no source continuation
-        # record and therefore cannot be an endpoint here. The contract scope
-        # is the exact intersection; at least one source component must remain.
-        scope = sorted(set(unit_scope) & image_identities)
-        if not scope:
-            fail("entrypoint verifier unit has no source-image component")
+        # record and therefore cannot be a role. The full image authenticates
+        # callers while this exact intersection selects independently verified
+        # destination programs.
+        destination_scope = sorted(set(unit_scope) & image_identities)
+        if not destination_scope:
+            fail("entrypoint verifier unit has no source-image role")
     destinations = authenticated_continuation_destinations(
-        records, aliases, scope, llvm_direct_call_map((resolved_path,)),
+        records, aliases, None, llvm_direct_call_map((resolved_path,)),
         llvm_external_declarations((resolved_path,)),
         unresolved_typed_indirect_portals(
-            provenance.get("typed_indirect_portals", [])))
+            provenance.get("typed_indirect_portals", [])), destination_scope)
     roles = entrypoint_role_designation(records, destinations, aliases)
     edges = continuation_edge_contract(records, aliases, destinations)
     if not roles or not edges:

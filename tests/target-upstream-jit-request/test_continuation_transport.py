@@ -725,6 +725,23 @@ class ContinuationEdgeContractTest(unittest.TestCase):
             self.assertEqual(edges[0]["destination_component_identity"],
                              destination)
 
+            unit = root / "destination-unit.json"
+            unit.write_text(json.dumps({
+                "artifact_kind":
+                    "ebpfos-independent-component-verifier-unit-v1",
+                "component_identities": [destination],
+                "component_layout": [
+                    {"component_identity": destination},
+                ],
+            }))
+            scoped_output = root / "scoped-contracts"
+            scoped_counts = request.emit_entrypoint_continuation_contracts(
+                str(image), str(scoped_output), str(unit))
+            self.assertEqual(scoped_counts, {"roles": 1, "edges": 1})
+            self.assertEqual(json.loads(
+                (scoped_output / "entrypoint-role-contract.json").read_text()
+            )[0]["component_identity"], destination)
+
     def test_resolved_call_graph_omits_an_eliminated_source_effect(self):
         source = "sha256:" + "1a" * 32
         boundary = record([crossing()],
@@ -759,6 +776,23 @@ class ContinuationEdgeContractTest(unittest.TestCase):
             })
         self.assertEqual(resolved, {
             records[0]["identity"]: [destination],
+        })
+
+    def test_destination_scope_keeps_the_authenticated_external_caller(self):
+        source = "sha256:" + "1a" * 32
+        destination = "sha256:" + "2b" * 32
+        other = "sha256:" + "3c" * 32
+        boundary = record([crossing()], function="source_loop",
+                          ordered_effects=[direct_call("destination", 80),
+                                           direct_call("other", 81)])
+        aliases = {source: ["source_loop"],
+                   destination: ["destination"], other: ["other"]}
+        resolved = request.authenticated_continuation_destinations(
+            [boundary], aliases, None,
+            {"source_loop": {"destination", "other"}}, set(), set(),
+            [destination])
+        self.assertEqual(resolved, {
+            boundary["identity"]: [destination],
         })
 
     def test_unit_scope_still_rejects_an_in_scope_escape(self):
