@@ -604,6 +604,62 @@ class ContinuationEdgeContractTest(unittest.TestCase):
             [boundary], {source: ["source_loop"]}, [source],
             {"source_loop": set()}), {})
 
+    def test_unit_scope_ignores_unrelated_image_boundaries(self):
+        """An image-wide record cannot add an edge to a closed unit."""
+        inside = "sha256:" + "1a" * 32
+        destination = "sha256:" + "2b" * 32
+        outside = "sha256:" + "3c" * 32
+        outside_destination = "sha256:" + "4d" * 32
+        records = [
+            record([crossing()], function="inside",
+                   identity="llvm-continuation-boundary:inside:46:120",
+                   ordered_effects=[direct_call("destination")]),
+            record([crossing()], function="outside",
+                   identity="llvm-continuation-boundary:outside:46:120",
+                   ordered_effects=[direct_call("outside_destination")]),
+        ]
+        aliases = {
+            inside: ["inside"], destination: ["destination"],
+            outside: ["outside"],
+            outside_destination: ["outside_destination"],
+        }
+        resolved = request.authenticated_continuation_destinations(
+            records, aliases, [inside, destination], {
+                "inside": {"destination"},
+                "outside": {"outside_destination"},
+            })
+        self.assertEqual(resolved, {
+            records[0]["identity"]: [destination],
+        })
+
+    def test_unit_scope_still_rejects_an_in_scope_escape(self):
+        """Scoping never hides a call that escapes the selected program."""
+        source = "sha256:" + "1a" * 32
+        outside = "sha256:" + "2b" * 32
+        boundary = record([crossing()],
+                          ordered_effects=[direct_call("outside")])
+        with self.assertRaisesRegex(request.RequestError,
+                                    "outside the closure"):
+            request.authenticated_continuation_destinations(
+                [boundary], {source: ["source_loop"], outside: ["outside"]},
+                [source], {"source_loop": {"outside"}})
+
+    def test_unit_manifest_scope_requires_identity_layout_agreement(self):
+        identity = "sha256:" + "1a" * 32
+        with tempfile.TemporaryDirectory() as temporary:
+            path = pathlib.Path(temporary) / "unit.json"
+            path.write_text(json.dumps({
+                "artifact_kind":
+                    "ebpfos-independent-component-verifier-unit-v1",
+                "component_identities": [identity],
+                "component_layout": [{
+                    "component_identity": "sha256:" + "2b" * 32,
+                }],
+            }))
+            with self.assertRaisesRegex(request.RequestError,
+                                        "disagrees with layout"):
+                request.verifier_unit_component_scope(str(path))
+
 
 class KernelValidatorMirror:
     """A line-by-line mirror of the kernel's continuation manifest predicate.

@@ -8480,6 +8480,15 @@ def authenticated_continuation_destinations(
         source = by_alias.get(record["function"])
         if source is None:
             fail("continuation source identity is missing")
+        # An independently verified unit is a closed program, not a view over
+        # every loop in the source image. Once a caller supplies that unit's
+        # authenticated component identity set, records owned by components
+        # outside it are not candidate edges of this program. Filter at the
+        # source before inspecting effects: otherwise an unrelated image-wide
+        # loop can make a valid unit fail merely because its destination is
+        # (correctly) absent from the unit.
+        if allowed is not None and source not in allowed:
+            continue
         destinations = set()
         for effect in record["ordered_effects"]:
             if effect["effect_kind"] != "direct-call" or not effect["callee"]:
@@ -8614,8 +8623,34 @@ def continuation_edge_contract(
     return records
 
 
+def verifier_unit_component_scope(manifest_name: str) -> list[str]:
+    """Read the exact component set authenticated by one verifier unit."""
+    manifest = json.loads(pathlib.Path(manifest_name).read_bytes())
+    if manifest.get("artifact_kind") != \
+            "ebpfos-independent-component-verifier-unit-v1":
+        fail("entrypoint verifier unit identity is invalid")
+    identities = manifest.get("component_identities")
+    layout = manifest.get("component_layout")
+    if (not isinstance(identities, list) or not identities or
+            not isinstance(layout, list) or not layout or
+            any(not isinstance(identity, str) or
+                not identity.startswith("sha256:") or len(identity) != 71
+                for identity in identities) or
+            any(not isinstance(record, dict) or
+                not isinstance(record.get("component_identity"), str)
+                for record in layout)):
+        fail("entrypoint verifier unit component scope is malformed")
+    layout_identities = [record["component_identity"] for record in layout]
+    if (len(set(identities)) != len(identities) or
+            len(set(layout_identities)) != len(layout_identities) or
+            set(identities) != set(layout_identities)):
+        fail("entrypoint verifier unit component scope disagrees with layout")
+    return sorted(identities)
+
+
 def emit_entrypoint_continuation_contracts(
-        image_name: str, output_name: str) -> dict[str, int]:
+        image_name: str, output_name: str,
+        verifier_unit_manifest: str | None = None) -> dict[str, int]:
     """Emit the role and edge pair from one authenticated load image.
 
     This is the bootstrap-safe producer used before the same image is rebuilt
@@ -8642,13 +8677,26 @@ def emit_entrypoint_continuation_contracts(
     provenance = json.loads(provenance_path.read_bytes())
     records = provenance.get("continuation_boundaries")
     aliases: dict[str, list[str]] = collections.defaultdict(list)
+    image_identities: set[str] = set()
     for symbol in symbols:
         identity = symbol.get("id")
         alias = symbol.get("name")
+        if isinstance(identity, str):
+            image_identities.add(identity)
         if isinstance(identity, str) and isinstance(alias, str) and alias:
             aliases[identity].append(alias)
+    scope = list(aliases)
+    if verifier_unit_manifest is not None:
+        unit_scope = verifier_unit_component_scope(verifier_unit_manifest)
+        # Generated adapter/helper subprograms can be components of the unit
+        # without being source-image symbols. They own no source continuation
+        # record and therefore cannot be an endpoint here. The contract scope
+        # is the exact intersection; at least one source component must remain.
+        scope = sorted(set(unit_scope) & image_identities)
+        if not scope:
+            fail("entrypoint verifier unit has no source-image component")
     destinations = authenticated_continuation_destinations(
-        records, aliases, list(aliases), llvm_direct_call_map((resolved_path,)))
+        records, aliases, scope, llvm_direct_call_map((resolved_path,)))
     roles = entrypoint_role_designation(records, destinations, aliases)
     edges = continuation_edge_contract(records, aliases, destinations)
     if not roles or not edges:
@@ -16333,6 +16381,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
         help="derive a typed independent-unit contract for this component id")
     parser.add_argument("--entrypoint-continuation-contract-source-image",
                         help="emit paired contracts from this authenticated image")
+    parser.add_argument(
+        "--entrypoint-verifier-unit-manifest",
+        help="scope paired contracts to this authenticated verifier unit")
     parser.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     if args.entrypoint_continuation_contract_source_image is None:
@@ -16350,7 +16401,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.entrypoint_continuation_contract_source_image is not None:
             counts = emit_entrypoint_continuation_contracts(
                 args.entrypoint_continuation_contract_source_image,
-                args.output)
+                args.output, args.entrypoint_verifier_unit_manifest)
             print("TARGET_UPSTREAM_ENTRYPOINT_CONTRACT_PASS roles=%d edges=%d" %
                   (counts["roles"], counts["edges"]))
             return 0
