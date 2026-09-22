@@ -30,8 +30,16 @@ SELFHOST_SUCCESSOR_PORTALS ?= $(ROOT)/.build/selfhost-successor-portals
 SELFHOST_SUCCESSOR_VERIFIER ?= $(ROOT)/.build/selfhost-successor-verifier
 SELFHOST_SUCCESSOR_EXECUTOR ?= $(ROOT)/.build/selfhost-successor-executor
 SELFHOST_SUCCESSOR_RUNTIME ?= $(ROOT)/.build/selfhost-successor-runtime
-SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET ?=
-SELFHOST_SUCCESSOR_CONTINUATION_EDGES ?=
+SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET ?= $(ROOT)/.build/selfhost-successor-role-program-set
+SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM ?=
+SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS ?=
+SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT ?=
+SELFHOST_SUCCESSOR_ROLE_ARTIFACT_ARGS ?=
+SELFHOST_SUCCESSOR_ROLE_REQUEST_MANIFEST_ARGS ?=
+SELFHOST_SUCCESSOR_VERIFIER_SOURCE_SHA256 ?=
+SELFHOST_SUCCESSOR_JIT_SOURCE_SHA256 ?=
+SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/entrypoint-program-members.json
+SELFHOST_SUCCESSOR_CONTINUATION_EDGES ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/runtime-continuation-edges.json
 SELFHOST_SUCCESSOR_DONOR_CONTRACT ?= $(ROOT)/.build/selfhost-successor-donor-contract
 SELFHOST_SUCCESSOR_DONOR_LOADER ?= $(ROOT)/.build/selfhost-successor-donor-loader
 SELFHOST_DONOR_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-donor
@@ -78,7 +86,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-immutable-ramfs selfhost-successor-component-inputs selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check selfhost-successor-stage-precondition-check elf-program-set-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-immutable-ramfs selfhost-successor-component-inputs selfhost-successor-role-program-set selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check selfhost-successor-stage-precondition-check elf-program-set-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 
 all: build
 
@@ -291,10 +299,30 @@ selfhost-successor-immutable-ramfs:
 selfhost-successor-component-inputs:
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" || { echo "authenticated entrypoint role contract is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT)" || { echo "authenticated continuation edge contract is required" >&2; exit 2; }
+
+selfhost-successor-role-program-set: selfhost-successor-load-image
+	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM)" || { echo "authenticated role unit program is required" >&2; exit 2; }
+	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS)" || { echo "authenticated role subprogram table is required" >&2; exit 2; }
+	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT)" || { echo "authenticated role unit layout is required" >&2; exit 2; }
+	@test -n "$(SELFHOST_SUCCESSOR_ROLE_ARTIFACT_ARGS)" || { echo "independently verified role artifacts are required" >&2; exit 2; }
+	@test -n "$(SELFHOST_SUCCESSOR_ROLE_REQUEST_MANIFEST_ARGS)" || { echo "role request manifests are required" >&2; exit 2; }
+	@test -n "$(SELFHOST_SUCCESSOR_VERIFIER_SOURCE_SHA256)" -a -n "$(SELFHOST_SUCCESSOR_JIT_SOURCE_SHA256)" || { echo "verifier and JIT source identities are required" >&2; exit 2; }
+	@python3 tools/component-gen/upstream_jit_binding.py --role-set \
+		--image-contract "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)/entrypoint-continuation-contract.json" \
+		--unit-program "$(SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM)" \
+		--unit-subprograms "$(SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS)" \
+		--unit-layout "$(SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT)" \
+		--image-manifest-sha256 "sha256:$$(sha256sum "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)/successor-load-image.manifest.json" | awk '{print $$1}')" \
+		$(SELFHOST_SUCCESSOR_ROLE_ARTIFACT_ARGS) \
+		$(SELFHOST_SUCCESSOR_ROLE_REQUEST_MANIFEST_ARGS) \
+		--verifier-source-sha256 "$(SELFHOST_SUCCESSOR_VERIFIER_SOURCE_SHA256)" \
+		--jit-source-sha256 "$(SELFHOST_SUCCESSOR_JIT_SOURCE_SHA256)" \
+		--output-directory "$(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)"
+	@python3 -c 'import json,pathlib,sys; out=pathlib.Path(sys.argv[1]); envelope=json.loads((out/"entrypoint-program-set.json").read_bytes()); contract=json.loads(pathlib.Path(sys.argv[2]).read_bytes()); members=envelope["members"]; by_id={m["component_identity"]:m for m in members}; edges=[dict(e,destination_content_digest=by_id[e["destination_component_identity"]]["content_digest"]) for e in contract["edges"]]; (out/"entrypoint-program-members.json").write_text(json.dumps(members,sort_keys=True,separators=(",",":"))); (out/"runtime-continuation-edges.json").write_text(json.dumps(edges,sort_keys=True,separators=(",",":")))' "$(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)" "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)/entrypoint-continuation-contract.json"
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" || { echo "authenticated entrypoint program set is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" || { echo "authenticated continuation edges are required" >&2; exit 2; }
 
-selfhost-successor-runtime: selfhost-successor-component-inputs selfhost-successor-executor $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),selfhost-successor-immutable-ramfs)
+selfhost-successor-runtime: selfhost-successor-component-inputs selfhost-successor-role-program-set selfhost-successor-executor $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),selfhost-successor-immutable-ramfs)
 	@python3 tools/component-gen/target_successor_runtime.py \
 		--successor-image "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)" \
 		--portals "$(SELFHOST_SUCCESSOR_PORTALS)" \
