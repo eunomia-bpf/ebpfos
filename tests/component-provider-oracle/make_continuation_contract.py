@@ -41,8 +41,12 @@ def section(manifest_bytes: int) -> str:
     text += CONTRACT.c_u64_table(
         "ebpfos_successor_continuation_role_types",
         [0x100 + index for index in range(PROVIDERS)])
+    # cmd/ebpfos-package.c rejects method id 0 (parse_methods), so a contract
+    # publishing one could never be published; the fixture uses ids the real
+    # parser accepts.
     text += CONTRACT.c_u64_table(
-        "ebpfos_successor_continuation_method_ids", list(range(PROVIDERS)))
+        "ebpfos_successor_continuation_method_ids",
+        [index + 1 for index in range(PROVIDERS)])
     text += CONTRACT.c_digest_table(
         "ebpfos_successor_continuation_components",
         [bytes([0x10 + index]) * 32 for index in range(PROVIDERS)])

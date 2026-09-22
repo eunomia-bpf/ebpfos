@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #define _GNU_SOURCE
+#include "ebpfos-package.h"
 #include "ebpfos-sha256.h"
 #include "successor-donor-contract.h"
 
@@ -122,6 +123,7 @@ static int append_sha256(char *line, size_t capacity, size_t *length,
 }
 
 static int emit_success_marker(
+	int package_bound,
 	const struct ebpfos_runtime_successor_stage *request,
 	const struct ebpfos_runtime_successor_preflight *preflight,
 	const unsigned char image_digest[EBPFOS_SHA256_SIZE],
@@ -193,7 +195,12 @@ static int emit_success_marker(
 		 * against the contract's session digest before staging.
 		 */
 		" continuation_segment=AUTHENTICATED"
-		" continuation_providers=%u continuation_edges=%u\n",
+		" continuation_providers=%u continuation_edges=%u"
+		/* BOUND only when a published package parsed and matched this
+		 * image's provider set; ABSENT when none is published yet.
+		 * A reader must not have to infer which.
+		 */
+		" component_package=%s\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
 		preflight->root_register_cpus, preflight->reverified_cpus,
 		preflight->koperation_cpus,
@@ -209,7 +216,8 @@ static int emit_success_marker(
 		preflight->idle_entry_cpus,
 		preflight->component_cpus,
 		EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS,
-		EBPFOS_SUCCESSOR_CONTINUATION_EDGES);
+		EBPFOS_SUCCESSOR_CONTINUATION_EDGES,
+		package_bound ? "BOUND" : "ABSENT");
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
 	length += written;
@@ -284,6 +292,97 @@ static int validate_continuation(const void *image)
 			return -1;
 	}
 	return 0;
+}
+
+/*
+ * Bind a parsed package to the provider set the donor contract publishes.
+ *
+ * The contract names the roles this image publishes, in ascending order, one
+ * per provider; `ebpfos_package_role_bindings` requires the package to present
+ * the same roles in the same order before it will build the publish request.
+ * Checking the two against each other here means the package the stage is
+ * about to prepare is the one the image was authenticated for, rather than a
+ * package that merely parses.
+ *
+ * The role correspondence is what both ABIs define, so it is what is enforced.
+ * The contract also carries a content digest per provider and the package
+ * carries load_image_sha256 per entrypoint; those are not compared, because
+ * nothing on main yet states that they are digests of the same bytes.  When
+ * the authentic role contract lands and defines that correspondence, the
+ * comparison belongs here -- asserting it now would either be a guess that
+ * holds or a guess that refuses a valid contract.
+ */
+static int bind_package_to_contract(const struct ebpfos_package *package)
+{
+	size_t index;
+
+	if (!package || package->entry_count !=
+	    (size_t)EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS)
+		return -1;
+	for (index = 0; index < package->entry_count; index++) {
+		if (package->entries[index].role_type !=
+		    ebpfos_successor_continuation_role_types[index])
+			return -1;
+		/* One role, one provider: the publisher requires strictly
+		 * ascending roles and will refuse a repeated one, so a package
+		 * that disagrees here cannot be published under this contract.
+		 */
+		if (index && package->entries[index].role_type <=
+		    package->entries[index - 1].role_type)
+			return -1;
+		if (!package->entries[index].method_count)
+			return -1;
+		/* cmd/ebpfos-package.c refuses method id 0, so a contract
+		 * publishing one names a provider that can never be parsed
+		 * into a package and therefore never published.  Refusing it
+		 * here says so at the stage rather than at parse time, where
+		 * it would read as a malformed document.
+		 */
+		if (!ebpfos_successor_continuation_method_ids[index])
+			return -1;
+	}
+	return 0;
+}
+
+/* Beside the image and the publication transaction the contract already names.
+ * The authentic role contract is not published yet; when it is, it lands here
+ * and the stage binds it with no further change.
+ */
+#define COMPONENT_PACKAGE_PATH "/opt/ebpfos/component-package.json"
+#define COMPONENT_PACKAGE_MAX_BYTES 65536U
+
+/*
+ * Load the published package and bind it, or say it is not there.
+ *
+ * Returns 1 when a package was loaded and bound, 0 when none is published, and
+ * -1 when one is published that this image was not authenticated for.  The
+ * three are kept apart deliberately: an absent package and a refused one must
+ * never read the same, and neither may read as a bound one.
+ */
+static int load_component_package(struct ebpfos_package *package)
+{
+	static char text[COMPONENT_PACKAGE_MAX_BYTES];
+	struct stat status;
+	ssize_t got;
+	int fd;
+
+	fd = open(COMPONENT_PACKAGE_PATH, O_RDONLY | O_CLOEXEC);
+	if (fd < 0)
+		return 0;
+	if (fstat(fd, &status) || status.st_size <= 0 ||
+	    (size_t)status.st_size > sizeof(text)) {
+		close(fd);
+		return -1;
+	}
+	got = read(fd, text, (size_t)status.st_size);
+	close(fd);
+	if (got != (ssize_t)status.st_size)
+		return -1;
+	if (ebpfos_package_parse(text, (size_t)got, package))
+		return -1;
+	if (bind_package_to_contract(package))
+		return -1;
+	return 1;
 }
 
 static int validate_publication(const void *data, size_t bytes,
@@ -527,6 +626,8 @@ int main(int argc, char **argv)
 		.expected_magic = EBPFOS_SUCCESSOR_HANDOFF_MAGIC,
 		.expected_cpus = EBPFOS_RUNTIME_SUCCESSOR_CPUS,
 	};
+	struct ebpfos_package component_package;
+	int component_package_bound;
 	unsigned char digest[EBPFOS_SHA256_SIZE];
 	unsigned char publication_digest[EBPFOS_SHA256_SIZE];
 	struct stat status;
@@ -560,6 +661,13 @@ int main(int argc, char **argv)
 			errno, EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS,
 			EBPFOS_SUCCESSOR_CONTINUATION_EDGES);
 		return 12;
+	}
+	component_package_bound = load_component_package(&component_package);
+	if (component_package_bound < 0) {
+		fprintf(stderr,
+			"successor component package refused errno=%d providers=%u\n",
+			errno, EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS);
+		return 13;
 	}
 	request.user_address = (uint64_t)(uintptr_t)image;
 	memcpy(request.image_sha256, digest, sizeof(digest));
@@ -652,7 +760,8 @@ int main(int argc, char **argv)
 			preflight_request.published);
 		return 7;
 	}
-	if (emit_success_marker(&request, &preflight_request, digest,
+	if (emit_success_marker(component_package_bound, &request,
+				&preflight_request, digest,
 				publication_digest)) {
 		fprintf(stderr, "successor success marker write failed errno=%d\n",
 			errno);
