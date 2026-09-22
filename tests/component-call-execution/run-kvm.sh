@@ -43,12 +43,51 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-call-execution/runner.c" "$root/cmd/ebpfos-elf.c" \
 	"$root/cmd/ebpfos-sha256.c" -o "$work/runner"
+cc -O2 -static -Wall -Wextra -Werror \
+	"$root/tests/component-call-execution/guest-debug-exit.c" \
+	-o "$work/guest-debug-exit"
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/component-call"
 cp /bin/busybox "$work/root/bin/"; cp "$work/runner" "$work/root/bin/runner"
+cp "$work/guest-debug-exit" "$work/root/bin/guest-debug-exit"
 cp "$root/tests/component-call-execution/init.sh" "$work/root/init"; chmod +x "$work/root/init"
 cp "$work"/*.bpf.o "$work/root/opt/component-call/"; cp "$work/package"/* "$work/root/opt/component-call/"
 printf '%s' "$mode" >"$work/root/opt/component-call/mode"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) | gzip -9 >"$work/initramfs.gz"
-timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
+set +e
+exit_device='-device isa-debug-exit,iobase=0xf4,iosize=0x01'
+qemu_timeout=90
+if [ "$mode" = no-exit-channel ]; then
+	exit_device=
+	qemu_timeout=10
+fi
+# exit_device is either the fixed isa-debug-exit tuple or empty for the
+# fail-closed real-KVM negative test.
+# shellcheck disable=SC2086
+timeout "$qemu_timeout" qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
+	$exit_device \
 	-kernel "$kernel_out/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \
-	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
+	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \
+	>"$work/console.log" 2>&1
+qemu_status=$?
+set -e
+cat "$work/console.log"
+case "$mode" in
+	noop) workload_token=COMPONENT_CALL_NOOP_REJECTED_PASS ;;
+	nontail) workload_token=COMPONENT_NONTAIL_CONTINUATION_PASS ;;
+	*) workload_token=COMPONENT_CALL_EXECUTION_PASS ;;
+esac
+if ! grep -Fq "$workload_token" "$work/console.log"; then
+	echo "COMPONENT_CALL_EXECUTION_EXIT_FAIL workload_token=absent" >&2
+	exit 1
+fi
+if [ $((qemu_status & 1)) -ne 1 ]; then
+	echo "COMPONENT_CALL_EXECUTION_EXIT_FAIL channel=absent qemu_status=$qemu_status" >&2
+	exit 1
+fi
+guest_status=$(((qemu_status - 1) / 2))
+if [ "$guest_status" -ne 0 ]; then
+	echo "COMPONENT_CALL_EXECUTION_EXIT_FAIL guest_status=$guest_status qemu_status=$qemu_status" >&2
+	exit 1
+fi
+printf 'COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=%s\n' \
+	"$qemu_status"

@@ -14,6 +14,9 @@ RUNTIME_MANIFEST="$RUNTIME/runtime-image.manifest.json"
 SOURCE_ROOT=${SELFHOST_SOURCE_ROOT:-"$ROOT"}
 KVM_DEVICE=${SELFHOST_KVM_DEVICE:-/dev/kvm}
 
+EXIT_STAGE=$(mktemp -d /tmp/ebpfos-stage-exit.XXXXXX)
+trap 'rm -rf -- "$EXIT_STAGE"' EXIT HUP INT TERM
+
 require_precondition()
 {
 	description=$1
@@ -44,6 +47,56 @@ require_precondition "donor contract manifest is non-empty: $CONTRACT/donor-cont
 	test -s "$CONTRACT/donor-contract.manifest.json"
 require_precondition "kernel config lineage is non-empty: $LINEAGE" \
 	test -s "$LINEAGE"
+mkdir -p "$EXIT_STAGE/root"
+magic=$(od -An -tx1 -N2 "$INITRAMFS" | tr -d ' \n')
+case "$magic" in
+	1f8b)
+		gzip -cd "$INITRAMFS" | (cd "$EXIT_STAGE/root" && cpio -id --quiet)
+		;;
+	3037)
+		(cd "$EXIT_STAGE/root" && cpio -id --quiet) <"$INITRAMFS"
+		;;
+	*)
+		printf 'selfhost-successor-stage: unsupported initramfs encoding for guest exit channel: %s\n' \
+			"$magic" >&2
+		exit 2
+		;;
+esac
+require_precondition "donor init exists for guest exit integration" \
+	test -f "$EXIT_STAGE/root/init"
+mkdir -p "$EXIT_STAGE/root/bin"
+cc -O2 -static -Wall -Wextra -Werror \
+	"$SOURCE_ROOT/tests/component-call-execution/guest-debug-exit.c" \
+	-o "$EXIT_STAGE/root/bin/ebpfos-guest-debug-exit"
+python3 - "$EXIT_STAGE/root/init" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text()
+parts = text.split("exec /bin/busybox poweroff -f")
+if len(parts) != 3:
+    raise SystemExit("donor init must contain exactly two poweroff endpoints")
+path.write_text(
+    parts[0]
+    + "/bin/ebpfos-guest-debug-exit 1\n/bin/busybox poweroff -f"
+    + parts[1]
+    + "/bin/ebpfos-guest-debug-exit 0\n/bin/busybox poweroff -f"
+    + parts[2]
+)
+PY
+(cd "$EXIT_STAGE/root" && find . -print0 | LC_ALL=C sort -z | \
+	cpio --null -o --format=newc --quiet --owner=0:0 --reproducible \
+	>"$EXIT_STAGE/exit-integrated.cpio")
+BOOT_INITRAMFS="$EXIT_STAGE/initramfs"
+case "$magic" in
+	1f8b)
+		gzip -9 -n <"$EXIT_STAGE/exit-integrated.cpio" >"$BOOT_INITRAMFS"
+		;;
+	3037)
+		cp "$EXIT_STAGE/exit-integrated.cpio" "$BOOT_INITRAMFS"
+		;;
+esac
 if ! test -d "$SOURCE_ROOT/.git"; then
 	require_precondition "source root is a Git repository: $SOURCE_ROOT" \
 		git -C "$SOURCE_ROOT" rev-parse --git-dir >/dev/null
@@ -330,10 +383,11 @@ if test "$publication_commit" = 1; then
 	# shellcheck disable=SC2086
 	qemu-system-x86_64 \
 		-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
+		-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 		$qemu_debug_args \
 		-serial "file:$RESULT_DIR/stdout.log" -monitor none \
 		-qmp "unix:$qmp_socket,server=on,wait=off" \
-		-kernel "$BZIMAGE" -initrd "$INITRAMFS" \
+		-kernel "$BZIMAGE" -initrd "$BOOT_INITRAMFS" \
 		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=24M@32M ebpfos_successor_commit=1' \
 		-no-reboot >"$RESULT_DIR/qemu.stdout.log" \
 		2>"$RESULT_DIR/stderr.log" &
@@ -360,7 +414,8 @@ else
 	set +e
 	timeout 120 qemu-system-x86_64 \
 		-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
-		-serial stdio -monitor none -kernel "$BZIMAGE" -initrd "$INITRAMFS" \
+		-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
+		-serial stdio -monitor none -kernel "$BZIMAGE" -initrd "$BOOT_INITRAMFS" \
 		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=24M@32M' \
 		-no-reboot >"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
 	status=$?
@@ -370,7 +425,13 @@ printf '%s\n' "$status" >"$RESULT_DIR/qemu.exit"
 if test "$publication_commit" = 1; then
 	test "$monitor_status" -eq 0
 fi
-test "$status" -eq 0
+if test $((status & 1)) -ne 1; then
+	printf 'selfhost-successor-stage: guest exit channel absent (qemu status %s)\n' \
+		"$status" >&2
+	exit 1
+fi
+guest_status=$(((status - 1) / 2))
+test "$guest_status" -eq 0
 grep -F 'EBPFOS_SELFHOST_SUCCESSOR_STAGE_ORACLE_PASS' \
 	"$RESULT_DIR/stdout.log"
 grep -F "mapped_pages=$mapped_pages idt_vectors=256 cpus=4" \
@@ -412,7 +473,7 @@ if test "$publication_commit" = 1; then
 fi
 {
 	printf 'kernel_sha256=%s\n' "$(sha256sum "$BZIMAGE" | awk '{print $1}')"
-	printf 'initramfs_sha256=%s\n' "$(sha256sum "$INITRAMFS" | awk '{print $1}')"
+	printf 'initramfs_sha256=%s\n' "$(sha256sum "$BOOT_INITRAMFS" | awk '{print $1}')"
 	printf 'runtime_sha256=%s\n' "$(sha256sum "$RUNTIME/successor-runtime.bin" | awk '{print $1}')"
 	printf 'runtime_manifest_sha256=%s\n' "$(sha256sum "$RUNTIME_MANIFEST" | awk '{print $1}')"
 	printf 'publication_transaction_sha256=%s\n' "$(sha256sum "$CONTRACT/root-publication-transaction.bin" | awk '{print $1}')"
@@ -423,6 +484,7 @@ fi
 	printf 'parent_tracked_dirty=%s\n' "$parent_tracked_dirty"
 	printf 'kernel_source_commit=%s\n' "$kernel_source_commit"
 	printf 'qemu_exit=%s\n' "$status"
+	printf 'guest_exit=%s\n' "$guest_status"
 	printf 'mapped_pages=%s\n' "$mapped_pages"
 	printf 'percpu_instances=%s\n' "$percpu_instances"
 	printf 'percpu_bpf_relocations=%s\n' "$percpu_relocations"

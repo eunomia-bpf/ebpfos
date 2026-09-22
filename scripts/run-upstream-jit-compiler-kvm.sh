@@ -85,6 +85,9 @@ mkdir -p "$STAGE/root/bin" "$STAGE/root/opt/ebpfos" \
 	"$STAGE/root/tmp" "$RESULT_DIR"
 cp "$BUSYBOX" "$STAGE/root/bin/busybox"
 cp "$COMPILER" "$STAGE/root/bin/ebpfos-upstream-jit-compiler"
+cc -O2 -static -Wall -Wextra -Werror \
+	"$ROOT/tests/component-call-execution/guest-debug-exit.c" \
+	-o "$STAGE/root/bin/guest-debug-exit"
 cp "$REQUEST" "$STAGE/root/opt/ebpfos/upstream-jit-request.bin"
 cat >"$STAGE/root/init" <<'EOF'
 #!/bin/busybox sh
@@ -98,16 +101,19 @@ if /bin/ebpfos-upstream-jit-compiler \
 	/bin/busybox base64 "$artifact"
 	echo EBPFOS_UPSTREAM_JIT_ARTIFACT_END
 	echo EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_PASS
+	code=0
 else
 	code=$?
 	echo "EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_FAIL exit=$code"
 fi
 /bin/busybox sync
-/bin/busybox reboot -f
-while :; do :; done
+/bin/guest-debug-exit "$code"
+echo EBPFOS_ISA_DEBUG_EXIT_RETURNED
+/bin/busybox poweroff -f
 EOF
 chmod 0755 "$STAGE/root/init" "$STAGE/root/bin/busybox" \
-	"$STAGE/root/bin/ebpfos-upstream-jit-compiler"
+	"$STAGE/root/bin/ebpfos-upstream-jit-compiler" \
+	"$STAGE/root/bin/guest-debug-exit"
 find "$STAGE/root" -exec touch -h -d '@0' {} +
 (cd "$STAGE/root" && find . -print0 | LC_ALL=C sort -z | \
 	cpio --null -o --format=newc --quiet --owner=0:0 --reproducible \
@@ -129,7 +135,7 @@ request_sha=$(sha256sum "$REQUEST" | awk '{print $1}')
 manifest_sha=$(sha256sum "$REQUEST_MANIFEST" | awk '{print $1}')
 initramfs_sha=$(sha256sum "$STAGE/initramfs.cpio" | awk '{print $1}')
 cat >"$RESULT_DIR/command.txt" <<EOF
-qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel $BZIMAGE -initrd initramfs.cpio -append console=ttyS0\ panic=-1\ rdinit=/init -nographic -no-reboot
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -device isa-debug-exit,iobase=0xf4,iosize=0x01 -kernel $BZIMAGE -initrd initramfs.cpio -append console=ttyS0\ panic=-1\ rdinit=/init -nographic -no-reboot
 EOF
 cat >"$RESULT_DIR/identity.txt" <<EOF
 parent_sha=$parent_sha
@@ -154,6 +160,7 @@ cp "$REQUEST_MANIFEST" "$RESULT_DIR/upstream-jit-request.manifest.json"
 set +e
 timeout 600 qemu-system-x86_64 \
 	-enable-kvm -cpu host -smp 4 -m 2048M \
+	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 	-kernel "$BZIMAGE" -initrd "$STAGE/initramfs.cpio" \
 	-append 'console=ttyS0 panic=-1 rdinit=/init' \
 	-nographic -no-reboot \
@@ -163,13 +170,20 @@ set -e
 
 clean_log="$STAGE/stdout.clean"
 tr -d '\r' <"$RESULT_DIR/stdout.log" >"$clean_log"
-if [ "$code" -ne 0 ] ||
+if [ $((code & 1)) -ne 1 ]; then
+	printf 'status=failed phase=guest-exit-channel exit=1 qemu_exit=%s\n' \
+		"$code" >"$RESULT_DIR/status.txt"
+	exit 1
+fi
+guest_status=$(((code - 1) / 2))
+if [ "$guest_status" -ne 0 ] ||
 	grep -Fq 'EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_FAIL' "$clean_log" ||
 	grep -Eq '^R[0-9]+ invalid mem access ' "$clean_log" ||
 	! grep -Eq 'smp: Brought up 1 node, 4 CPUs|smpboot: Total of 4 processors activated' \
 	"$clean_log" ||
 	! grep -Fq 'EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_PASS' "$clean_log"; then
-	printf 'status=failed phase=guest-or-qemu exit=1 qemu_exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
+	printf 'status=failed phase=guest-or-qemu exit=1 qemu_exit=%s guest_exit=%s\n' \
+		"$code" "$guest_status" >"$RESULT_DIR/status.txt"
 	exit 1
 fi
 metadata=$(sed -n 's/^EBPFOS_UPSTREAM_JIT_ARTIFACT_BEGIN //p' "$clean_log")
@@ -250,7 +264,7 @@ then
 	printf 'status=failed phase=artifact-read exit=%s\n' "$code" >"$RESULT_DIR/status.txt"
 	exit 1
 fi
-printf 'status=completed exit=%s artifact_bytes=%s artifact_sha256=%s\n' \
-	"$code" "$actual_bytes" "$actual_sha" >"$RESULT_DIR/status.txt"
+printf 'status=completed exit=%s guest_exit=%s artifact_bytes=%s artifact_sha256=%s\n' \
+	"$code" "$guest_status" "$actual_bytes" "$actual_sha" >"$RESULT_DIR/status.txt"
 printf '%s\n' \
 	"EBPFOS_UPSTREAM_JIT_COMPILER_KVM_PASS cpus=4 acceleration=KVM artifact_bytes=$actual_bytes artifact_sha256=$actual_sha result=$RESULT_DIR"

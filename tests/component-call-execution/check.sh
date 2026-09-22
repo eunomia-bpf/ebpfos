@@ -11,6 +11,9 @@ cc -O2 -Wall -Wextra -Werror -I"$root/cmd" \
 	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
 	-o "$tmp/test-load-identity"
 "$tmp/test-load-identity"
+cc -O2 -static -Wall -Wextra -Werror \
+	"$root/tests/component-call-execution/guest-debug-exit.c" \
+	-o "$tmp/guest-debug-exit"
 cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DCOMPONENT_CALL_BTF_ID=1 -DCOMPONENT_PUBLISH_BTF_ID=2 \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
