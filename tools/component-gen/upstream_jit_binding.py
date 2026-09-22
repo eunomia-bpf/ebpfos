@@ -25,6 +25,7 @@ import bisect
 import hashlib
 import json
 import pathlib
+import shutil
 import struct
 import sys
 from typing import Any, Mapping, Sequence
@@ -654,18 +655,164 @@ def role_program_descriptor(members: Sequence[Mapping[str, Any]],
     return described
 
 
+def keyed_path(value: str) -> tuple[str, str]:
+    """Split an `identity=path` argument without splitting the path."""
+    identity, separator, path = value.partition("=")
+    if not separator or not identity or not path:
+        fail("expected an identity=path argument")
+    return identity, path
+
+
+def emit_role_program_set_atomically(
+        contract: Mapping[str, Any], program: bytes,
+        subprogram_entries: Sequence[int],
+        unit_layout: Sequence[Mapping[str, Any]],
+        artifacts: Mapping[str, str],
+        request_manifests: Mapping[str, Mapping[str, Any]],
+        image_manifest_sha256: str, output: Any, *,
+        verifier_source_sha256: str,
+        jit_source_sha256: str) -> dict[str, Any]:
+    """Publish a whole role set, or publish nothing.
+
+    Every file this produces is written into a staging directory that is
+    renamed into place only after the last member has been emitted, bound and
+    reported.  A member whose artifact is absent, is for another request, or
+    still carries a projection therefore leaves no publishable set behind
+    rather than a directory that looks like one with a role missing.
+    """
+    output = pathlib.Path(output)
+    if output.exists():
+        fail("role program set output already exists")
+    stage = output.with_name(output.name + ".staging")
+    shutil.rmtree(stage, ignore_errors=True)
+    stage.mkdir(parents=True)
+    try:
+        emitted = emit_role_program_set(
+            contract, program, subprogram_entries, unit_layout, stage)
+        members = []
+        manifests = []
+        for record in emitted:
+            identity = record["component_identity"]
+            artifact = artifacts.get(identity)
+            if artifact is None:
+                fail("no upstream export was supplied for a designated role")
+            manifest = request_manifests.get(identity)
+            if manifest is None:
+                fail("no request manifest was supplied for a designated role")
+            members.append({"component_identity": identity,
+                            "artifact": artifact,
+                            "request": record["request"]})
+            manifests.append(manifest)
+        bound = role_program_members(
+            contract, members,
+            verifier_source_sha256=verifier_source_sha256,
+            jit_source_sha256=jit_source_sha256, emitted=emitted)
+        described = role_program_descriptor(
+            bound, manifests, image_manifest_sha256, stage,
+            verifier_source_sha256=verifier_source_sha256,
+            jit_source_sha256=jit_source_sha256)
+        # Everything was written under the staging name, so the paths the
+        # records carry would be stale the moment the directory is renamed.
+        # Rewrite them to where the files will actually be before the
+        # manifest is written, so a published set never names a path that
+        # only existed while it was being built.
+        def published_path(value: str) -> str:
+            path = pathlib.Path(value)
+            if path.parent != stage:
+                return value
+            return str(output / path.name)
+
+        for record in emitted:
+            for key in ("program", "request"):
+                record[key] = published_path(record[key])
+        for record in described:
+            for key in ("artifact", "request", "binding"):
+                record[key] = published_path(record[key])
+        set_manifest = {
+            "artifact_kind": "ebpfos-entrypoint-program-set",
+            "format_version": FORMAT_VERSION,
+            "generator_sha256": hashlib.sha256(
+                pathlib.Path(__file__).resolve().read_bytes()).hexdigest(),
+            "successor_image_manifest_sha256": image_manifest_sha256,
+            "image_contract_digest": contract.get("contract_digest"),
+            "members": described,
+            "emitted": [
+                {key: value for key, value in record.items()
+                 if key != "program"} for record in emitted],
+        }
+        (stage / "entrypoint-program-set.json").write_bytes(
+            json.dumps(set_manifest, indent=1, sort_keys=True).encode() + b"\n")
+        stage.rename(output)
+        return set_manifest
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def main_role_set(args: argparse.Namespace) -> int:
+    """Emit, bind and publish one entrypoint program set."""
+    for name in ("image_contract", "unit_program", "unit_subprograms",
+                 "unit_layout", "image_manifest_sha256", "output_directory",
+                 "verifier_source_sha256", "jit_source_sha256"):
+        if not getattr(args, name, None):
+            fail("emitting a role set needs --" + name.replace("_", "-"))
+    contract = json.loads(pathlib.Path(args.image_contract).read_bytes())
+    program = pathlib.Path(args.unit_program).read_bytes()
+    subprograms = json.loads(pathlib.Path(args.unit_subprograms).read_bytes())
+    layout = json.loads(pathlib.Path(args.unit_layout).read_bytes())
+    artifacts = dict(keyed_path(value) for value in args.artifact_for)
+    manifests = {
+        identity: json.loads(pathlib.Path(path).read_bytes())
+        for identity, path in (keyed_path(value)
+                               for value in args.role_request_manifest)}
+    published = emit_role_program_set_atomically(
+        contract, program, subprograms, layout, artifacts, manifests,
+        args.image_manifest_sha256, args.output_directory,
+        verifier_source_sha256=args.verifier_source_sha256,
+        jit_source_sha256=args.jit_source_sha256)
+    print("EBPFOS_UPSTREAM_JIT_ROLE_SET members=%d instructions=%s "
+          "image=%s contract=%s output=%s"
+          % (len(published["members"]),
+             ",".join(str(record["instructions"])
+                      for record in published["emitted"]),
+             published["successor_image_manifest_sha256"],
+             published["image_contract_digest"],
+             args.output_directory))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--request-manifest", required=True)
-    parser.add_argument("--program", required=True)
+    # `--role-set` emits and binds a whole entrypoint program set; without it
+    # the module keeps classifying one aggregate program as before.  Both
+    # modes are this one entrypoint so there is no second runner to keep in
+    # step with the ABI and the checks above.
+    parser.add_argument("--role-set", action="store_true")
+    parser.add_argument("--image-contract")
+    parser.add_argument("--unit-program")
+    parser.add_argument("--unit-subprograms")
+    parser.add_argument("--unit-layout")
+    parser.add_argument("--image-manifest-sha256")
+    parser.add_argument("--artifact-for", action="append", default=[],
+                        metavar="IDENTITY=PATH")
+    parser.add_argument("--role-request-manifest", action="append",
+                        default=[], metavar="IDENTITY=PATH")
+    parser.add_argument("--output-directory")
+    parser.add_argument("--request-manifest")
+    parser.add_argument("--program")
     parser.add_argument("--artifact")
     parser.add_argument("--request")
     parser.add_argument("--artifact-sha256")
     parser.add_argument("--verifier-source-sha256")
     parser.add_argument("--jit-source-sha256")
-    parser.add_argument("--output", required=True)
+    parser.add_argument("--output")
     parser.add_argument("--require-resolved", action="store_true")
     args = parser.parse_args(argv)
+    if args.role_set:
+        return main_role_set(args)
+    if not args.request_manifest or not args.program or not args.output:
+        fail("classifying one program needs its request manifest, program "
+             "and output")
     manifest_bytes = pathlib.Path(args.request_manifest).read_bytes()
     manifest = json.loads(manifest_bytes)
     program = pathlib.Path(args.program).read_bytes()

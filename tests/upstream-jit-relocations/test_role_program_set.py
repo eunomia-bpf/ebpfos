@@ -270,9 +270,119 @@ def check_emission_binds_its_own_requests(directory, member, first, one):
         raise AssertionError("an emitted role was left unbound")
 
 
+def run_cli(arguments):
+    """Run the module's real entrypoint the way a build would."""
+    import subprocess
+    return subprocess.run(
+        [sys.executable, str(ROOT / "tools/component-gen/upstream_jit_binding.py")]
+        + arguments, capture_output=True, text=True)
+
+
+def check_role_set_cli() -> None:
+    """The CLI publishes a whole set atomically or leaves nothing behind."""
+    call = lambda target, here: instruction(0x85, 0x10, 0, target - here - 1)
+    exit_ = instruction(0x95, 0, 0, 0)
+    mov = instruction(0xB7, 0, 0, 1)
+    program = (call(4, 0) + exit_ + mov + call(4, 3) + mov + exit_)
+    entries = [0, 2, 4]
+    first = "sha256:" + "11" * 32
+    second = "sha256:" + "22" * 32
+    designated = contract([first, second])
+    layout = [{"component_identity": first, "unit_entry_instruction": 0},
+              {"component_identity": second, "unit_entry_instruction": 2}]
+    image_sha = "sha256:" + "7e" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        inputs = directory / "inputs"
+        inputs.mkdir()
+        (inputs / "contract.json").write_text(json.dumps(designated))
+        (inputs / "unit.bin").write_bytes(program)
+        (inputs / "subprograms.json").write_text(json.dumps(entries))
+        (inputs / "layout.json").write_text(json.dumps(layout))
+        (inputs / "manifest.json").write_text(
+            json.dumps(build_manifest(image_sha)))
+
+        # The compiler is run on the requests the emitter produces, so learn
+        # them first; re-running the emitter must reproduce them exactly.
+        scratch = directory / "scratch"
+        scratch.mkdir()
+        emitted = BINDING.emit_role_program_set(
+            designated, program, entries, layout, scratch)
+        artifacts = {}
+        for record in emitted:
+            request = pathlib.Path(record["request"]).read_bytes()
+            path = inputs / ("%016x.artifact.bin" % record["role_type"])
+            path.write_bytes(build_artifact(
+                request,
+                translated=request[BINDING.REQUEST_PREFIX.size:],
+                code=bytes([0x90 + record["role_type"] % 7]) * 8))
+            artifacts[record["component_identity"]] = path
+
+        def invoke(output, supplied):
+            arguments = [
+                "--role-set",
+                "--image-contract", str(inputs / "contract.json"),
+                "--unit-program", str(inputs / "unit.bin"),
+                "--unit-subprograms", str(inputs / "subprograms.json"),
+                "--unit-layout", str(inputs / "layout.json"),
+                "--image-manifest-sha256", image_sha,
+                "--output-directory", str(output),
+                "--verifier-source-sha256", VERIFIER_SHA,
+                "--jit-source-sha256", JIT_SHA,
+            ]
+            for identity in supplied:
+                arguments += ["--artifact-for",
+                              "%s=%s" % (identity, artifacts[identity])]
+            for identity in (first, second):
+                arguments += ["--role-request-manifest",
+                              "%s=%s" % (identity, inputs / "manifest.json")]
+            return arguments
+
+        published = directory / "set"
+        result = run_cli(invoke(published, (first, second)))
+        assert result.returncode == 0, result.stderr
+        assert "EBPFOS_UPSTREAM_JIT_ROLE_SET members=2" in result.stdout
+        manifest = json.loads(
+            (published / "entrypoint-program-set.json").read_bytes())
+        assert manifest["artifact_kind"] == "ebpfos-entrypoint-program-set"
+        assert manifest["successor_image_manifest_sha256"] == image_sha
+        assert len(manifest["members"]) == 2
+        # The published set is what the runtime consumes, unmodified.
+        sys.path.insert(0, str(ROOT / "tools/component-gen"))
+        import target_successor_runtime as RUNTIME
+        set_path = published / "runtime-set.json"
+        set_path.write_text(json.dumps(manifest["members"]))
+        bound = RUNTIME.entrypoint_program_set(str(set_path), image_sha)
+        assert [value["role_type"] for value in bound] == [0x5150, 0x5151]
+        for member in manifest["members"]:
+            assert pathlib.Path(member["binding"]).is_file()
+            assert pathlib.Path(member["request"]).is_file()
+
+        # One member missing must leave nothing publishable behind.
+        partial = directory / "partial"
+        result = run_cli(invoke(partial, (first,)))
+        assert result.returncode == 2, result.stdout
+        assert "no upstream export was supplied" in result.stderr
+        assert not partial.exists()
+        assert not partial.with_name(partial.name + ".staging").exists()
+
+        # A member whose export is for another request also publishes nothing.
+        swapped = directory / "swapped"
+        artifacts[second] = artifacts[first]
+        result = run_cli(invoke(swapped, (first, second)))
+        assert result.returncode == 2, result.stdout
+        assert not swapped.exists()
+
+        # Refusing to overwrite an existing set keeps the first publication.
+        result = run_cli(invoke(published, (first, second)))
+        assert result.returncode == 2
+        assert (published / "entrypoint-program-set.json").is_file()
+
+
 def main() -> int:
     check_role_emitter()
     check_role_set_emitter()
+    check_role_set_cli()
     first = "sha256:" + "11" * 32
     second = "sha256:" + "22" * 32
     real = instruction(0x85, 0x10, 0, 4) + instruction(0x95, 0, 0, 0)
@@ -437,6 +547,7 @@ def main() -> int:
 
     print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
           "role_emitter=PASS role_set_emitter=PASS "
+          "role_set_cli=PASS "
           "emitted_request_binding=PASS "
           "image_contract_binding=PASS placeholder_refusal=PASS "
           "aggregate_reuse_refusal=PASS abi_refusal=PASS "
