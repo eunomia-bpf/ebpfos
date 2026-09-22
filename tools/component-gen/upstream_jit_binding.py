@@ -42,6 +42,7 @@ MOV_IMM = (0xB7, 0xB4)
 REQUEST_MAGIC = b"EBPFJIT1"
 REQUEST_VERSION = 6
 REQUEST_PREFIX = struct.Struct("<8sIIIIQ")
+REQUEST_ARENA_PREFIX = struct.Struct("<8sIIIIQ8Q")
 
 
 class BindingError(ValueError):
@@ -358,14 +359,40 @@ def emit_role_program(program: bytes, entry: int,
     }
 
 
-def emit_role_request(program: bytes) -> bytes:
+def emit_role_request(program: bytes,
+                      template: bytes | None = None) -> bytes:
     """Wrap an emitted role program in the request ABI that carries it."""
     if not program or len(program) % 8:
         fail("role program is not instruction aligned")
-    header = REQUEST_PREFIX.size
-    request = REQUEST_PREFIX.pack(
-        REQUEST_MAGIC, REQUEST_VERSION, header, len(program) // 8, 0,
-        header) + program
+    if template is None:
+        header_bytes = REQUEST_PREFIX.size
+        request = REQUEST_PREFIX.pack(
+            REQUEST_MAGIC, REQUEST_VERSION, header_bytes, len(program) // 8,
+            0, header_bytes) + program
+    else:
+        if len(template) < REQUEST_ARENA_PREFIX.size:
+            fail("role request template is shorter than its arena header")
+        fields = REQUEST_ARENA_PREFIX.unpack_from(template)
+        magic, version, header_bytes, old_instructions, arena_count, offset = \
+            fields[:6]
+        if (magic != REQUEST_MAGIC or version != REQUEST_VERSION or
+                offset != header_bytes or
+                header_bytes < REQUEST_ARENA_PREFIX.size or
+                len(template) != header_bytes + old_instructions * 8):
+            fail("role request template extent is invalid")
+        if arena_count > 8 or any(not value for value in fields[6:6 + arena_count]):
+            fail("role request template arena set is invalid")
+        # A role request can preserve the unit's arena environment without
+        # inheriting unrelated relocation coordinates.  Non-zero bytes after
+        # the arena prefix mean the template carries kfunc, terminal, bounded
+        # memory or BTF metadata which needs its own role-axis remapping.
+        if any(template[REQUEST_ARENA_PREFIX.size:header_bytes]):
+            fail("role request template carries unsupported relocation metadata")
+        header = bytearray(header_bytes)
+        REQUEST_ARENA_PREFIX.pack_into(
+            header, 0, magic, version, header_bytes, len(program) // 8,
+            arena_count, header_bytes, *fields[6:])
+        request = bytes(header) + program
     # The reader this request is written for is the one in this module, so
     # prove the round trip here instead of discovering a disagreement in the
     # consumer.
@@ -376,7 +403,9 @@ def emit_role_request(program: bytes) -> bytes:
 def emit_role_program_set(contract: Mapping[str, Any], program: bytes,
                           subprogram_entries: Sequence[int],
                           unit_layout: Sequence[Mapping[str, Any]],
-                          directory: Any) -> list[dict[str, Any]]:
+                          directory: Any,
+                          request_template: bytes | None = None) \
+        -> list[dict[str, Any]]:
     """Emit one program and one request per designated role.
 
     The image says which components are roles; the unit says where each of
@@ -420,7 +449,7 @@ def emit_role_program_set(contract: Mapping[str, Any], program: bytes,
         if duplicate is not None:
             fail("two designated roles emit the same program")
         seen_programs[body] = identity
-        request = emit_role_request(body)
+        request = emit_role_request(body, request_template)
         stem = "role-%016x" % role["role_type"]
         program_path = directory / (stem + ".program.bin")
         request_path = directory / (stem + ".request.bin")

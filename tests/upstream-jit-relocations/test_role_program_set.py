@@ -226,6 +226,35 @@ def check_role_set_emitter() -> None:
             raise AssertionError("an unreached role was emitted")
 
 
+def check_typed_role_preserves_its_arena_request_environment() -> None:
+    """A typed root keeps instruction zero and the arena map declaration."""
+    lddw = instruction(0x18, 0x10, 0, 1) + bytes(8)
+    cast = instruction(0xBF, 0x11, 1, 1)
+    load = instruction(0x61, 0x11, 0, 0)
+    exit_ = instruction(0x95, 0, 0, 0)
+    program = lddw + cast + load + exit_
+    identity = "sha256:" + "33" * 32
+    designated = contract([identity])
+    arena_header = bytearray(BINDING.REQUEST_ARENA_PREFIX.size)
+    BINDING.REQUEST_ARENA_PREFIX.pack_into(
+        arena_header, 0, BINDING.REQUEST_MAGIC, BINDING.REQUEST_VERSION,
+        len(arena_header), len(program) // 8, 1, len(arena_header),
+        4096, 0, 0, 0, 0, 0, 0, 0)
+    template = bytes(arena_header) + program
+    with tempfile.TemporaryDirectory() as raw:
+        emitted = BINDING.emit_role_program_set(
+            designated, program, [0],
+            [{"component_identity": identity,
+              "unit_entry_instruction": 0}], pathlib.Path(raw),
+            request_template=template)
+        assert emitted[0]["instructions"] == len(program) // 8
+        request = pathlib.Path(emitted[0]["request"]).read_bytes()
+        fields = BINDING.REQUEST_ARENA_PREFIX.unpack_from(request)
+        assert fields[3] == len(program) // 8
+        assert fields[4] == 1 and fields[6] == 4096
+        assert BINDING.role_program_request_program(request) == program
+
+
 def check_emission_binds_its_own_requests(directory, member, first, one):
     """An artifact must be for the request its role actually emitted."""
     call = lambda target, here: instruction(0x85, 0x10, 0, target - here - 1)
@@ -451,6 +480,7 @@ def main() -> int:
     check_unit_subprogram_entries()
     check_role_emitter()
     check_role_set_emitter()
+    check_typed_role_preserves_its_arena_request_environment()
     check_role_set_cli()
     first = "sha256:" + "11" * 32
     second = "sha256:" + "22" * 32

@@ -43,9 +43,13 @@ def role_layout(closure, unit_manifest, extents, placement):
     """Name which component owns each copied region of the role program."""
     owner = {record["unit_entry_instruction"]: record["component_identity"]
              for record in unit_manifest["component_layout"]}
+    root_identity = unit_manifest["component_identities"][0]
     layout = []
     for start in closure:
         identity = owner.get(start)
+        if identity is None and start == 0 and \
+                unit_manifest["entry_adapter_instructions"]:
+            identity = root_identity
         if identity is None:
             # The entry adapter is not a component; it is still copied, and
             # saying so keeps the layout total rather than leaving a hole a
@@ -84,11 +88,16 @@ def main(argv: list[str] | None = None) -> int:
 
     output = pathlib.Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
+    root_identity = unit_manifest["component_identities"][0]
     layout = [{"component_identity": record["component_identity"],
-               "unit_entry_instruction": record["unit_entry_instruction"]}
+               "unit_entry_instruction":
+                   0 if (record["component_identity"] == root_identity and
+                         unit_manifest["entry_adapter_instructions"]) else
+                   record["unit_entry_instruction"]}
               for record in unit_manifest["component_layout"]]
     emitted = binding.emit_role_program_set(
-        contract, program, entries, layout, output)
+        contract, program, entries, layout, output,
+        request_template=(unit / "upstream-jit-request.bin").read_bytes())
 
     described = []
     for record in emitted:
