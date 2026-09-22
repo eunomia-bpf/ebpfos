@@ -428,10 +428,14 @@ def check_unit_subprogram_entries() -> None:
         ],
     }
     entries = BINDING.unit_subprogram_entries(manifest)
-    assert entries == [0, 5, 190, 224]
-    # Taking the layout alone would omit the adapter and refuse the unit.
+    assert entries == [0, 190, 224]
+    # Taking the layout alone would omit the adapter and main body and refuse
+    # the unit.
     try:
-        BINDING.subprogram_extents(b"\0" * 8 * 343, entries[1:])
+        BINDING.subprogram_extents(
+            b"\0" * 8 * 343,
+            [record["unit_entry_instruction"]
+             for record in manifest["component_layout"]])
     except BINDING.BindingError:
         pass
     else:

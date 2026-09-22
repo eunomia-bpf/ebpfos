@@ -244,14 +244,17 @@ def unit_subprogram_entries(manifest: Mapping[str, Any]) -> list[int]:
     ordered = sorted(layout, key=lambda record: record["unit_entry_instruction"])
     cursor = adapter
     entries = [0]
-    for record in ordered:
+    for index, record in enumerate(ordered):
         start = record["unit_entry_instruction"]
         packed = record["packed_instructions"]
         if type(start) is not int or type(packed) is not int or packed <= 0:
             fail("unit component layout does not describe its own extent")
         if start != cursor:
             fail("unit components are not contiguous after the entry adapter")
-        if start:
+        # With an adapter, the first component body is reached by fall-through
+        # from instruction zero.  It is part of the main program, not another
+        # subprogram entry; only later component bodies may be call targets.
+        if start and not (adapter and index == 0 and start == adapter):
             entries.append(start)
         cursor = start + packed
     if cursor != total:
