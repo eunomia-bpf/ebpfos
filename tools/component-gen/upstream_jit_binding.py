@@ -347,6 +347,104 @@ def role_program_members(contract: Mapping[str, Any],
     return resolved
 
 
+def role_program_request_program(request: bytes) -> bytes:
+    """Take the packed program out of the request that carries it.
+
+    The request declares where its payload starts and how long it is, so the
+    program does not have to be supplied a second time alongside it.  Passing
+    both would allow a caller to classify one program while binding an
+    artifact built from another.
+    """
+    if len(request) < REQUEST_PREFIX.size:
+        fail("request is too short to carry a program")
+    magic, version, header_bytes, instruction_count, _, program_offset = \
+        REQUEST_PREFIX.unpack_from(request)
+    if magic != REQUEST_MAGIC or version != REQUEST_VERSION:
+        fail("request ABI is not the one this binding reads")
+    if program_offset != header_bytes or \
+            len(request) != program_offset + instruction_count * 8:
+        fail("request extent does not end with the packed program")
+    return request[program_offset:]
+
+
+def role_program_binding(member: Mapping[str, Any],
+                         manifest: Mapping[str, Any],
+                         image_manifest_sha256: str, *,
+                         verifier_source_sha256: str,
+                         jit_source_sha256: str) -> dict[str, Any]:
+    """Report one role's own binding against the image it was built for.
+
+    The runtime refuses a report produced from a different successor image, so
+    the report has to be per role and has to name that image.  Producing it
+    here, from the role's own request manifest and the artifact already
+    authenticated for it, is what lets the runtime bind the role without
+    re-deriving anything.
+
+    A role whose program still has a projected call site is refused rather
+    than reported: the aggregate binding may honestly record projections
+    because the aggregate is diagnostic, but a role program is something the
+    epoch publishes as executable, and publishing a projection as one would
+    claim upstream verified a program it did not.
+    """
+    artifact = pathlib.Path(member["artifact"]).read_bytes()
+    request = pathlib.Path(member["request"]).read_bytes()
+    report = bind(
+        manifest, role_program_request_program(request),
+        manifest_sha256=member["request_digest"].removeprefix("sha256:"),
+        artifact=artifact, request=request,
+        artifact_sha256=hashlib.sha256(artifact).hexdigest(),
+        verifier_source_sha256=verifier_source_sha256,
+        jit_source_sha256=jit_source_sha256)
+    named = report["inputs"]["successor_image_manifest_sha256"]
+    if named != image_manifest_sha256:
+        fail("role program request was built for a different successor image")
+    if not report["resolved"]:
+        fail("role program binding still reports a projected call site")
+    if not report["artifact"]["present"]:
+        fail("role program binding resolved no artifact")
+    if report["artifact"]["artifact_sha256"] != \
+            member["content_digest"].removeprefix("sha256:"):
+        fail("role program binding names a different artifact")
+    return report
+
+
+def role_program_descriptor(members: Sequence[Mapping[str, Any]],
+                            manifests: Sequence[Mapping[str, Any]],
+                            image_manifest_sha256: str,
+                            directory: Any, *,
+                            verifier_source_sha256: str,
+                            jit_source_sha256: str) -> list[dict[str, Any]]:
+    """Write each role's binding report and describe the set for the runtime.
+
+    The result is exactly what the runtime's entrypoint program set consumes:
+    one record per role naming its artifact, its request, its own binding
+    report, and the handle and contract digest the image designated.
+    """
+    if len(members) != len(manifests):
+        fail("each role program needs its own request manifest")
+    directory = pathlib.Path(directory)
+    described: list[dict[str, Any]] = []
+    for member, manifest in zip(members, manifests):
+        report = role_program_binding(
+            member, manifest, image_manifest_sha256,
+            verifier_source_sha256=verifier_source_sha256,
+            jit_source_sha256=jit_source_sha256)
+        binding_path = directory / (
+            "role-%016x.binding.json" % member["role_type"])
+        binding_path.write_bytes(
+            json.dumps(report, sort_keys=True, separators=(",", ":")).encode())
+        described.append({
+            "component_identity": member["component_identity"],
+            "role_type": member["role_type"],
+            "method_id": member["method_id"],
+            "contract_digest": member["contract_digest"],
+            "artifact": member["artifact"],
+            "request": member["request"],
+            "binding": str(binding_path),
+        })
+    return described
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--request-manifest", required=True)

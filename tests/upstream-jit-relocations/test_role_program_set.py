@@ -60,6 +60,23 @@ def build_artifact(request: bytes, *, translated: bytes, code: bytes = b"\x90" *
     return body
 
 
+def build_request(program: bytes) -> bytes:
+    """Emit a request in the ABI the binding reads, carrying this program."""
+    header = BINDING.REQUEST_PREFIX.size
+    return BINDING.REQUEST_PREFIX.pack(
+        BINDING.REQUEST_MAGIC, BINDING.REQUEST_VERSION, header,
+        len(program) // 8, 0, header) + program
+
+
+def build_manifest(image_sha: str) -> dict:
+    """The role's own request manifest, with no call site to project."""
+    return {
+        "request_identity": "sha256:" + "5e" * 32,
+        "inputs": {"successor_image_manifest_sha256": image_sha},
+        "root": {"compiler_call_relocations": [], "component_layout": []},
+    }
+
+
 def contract(identities):
     """The image-side contract these role programs must bind back to."""
     roles = [{"component_identity": identity, "role_type": 0x5150 + index,
@@ -89,7 +106,9 @@ def main() -> int:
         directory = pathlib.Path(raw)
 
         def member(index, identity, **artifact_args):
-            request = b"request-%d" % index
+            program = artifact_args.pop("program", None) or (
+                instruction(0xB7, 0, 0, index) + instruction(0x95, 0, 0, 0))
+            request = build_request(program)
             request_path = directory / ("r%d.bin" % index)
             artifact_path = directory / ("a%d.bin" % index)
             request_path.write_bytes(request)
@@ -172,9 +191,61 @@ def main() -> int:
             pass
         else:
             raise AssertionError("role program set admitted an unreached role")
+        # The descriptor must be exactly what the runtime consumes.
+        image_sha = "sha256:" + "7e" * 32
+        manifests = [build_manifest(image_sha), build_manifest(image_sha)]
+        described = BINDING.role_program_descriptor(
+            resolved, manifests, image_sha, directory,
+            verifier_source_sha256=VERIFIER_SHA, jit_source_sha256=JIT_SHA)
+        sys.path.insert(0, str(ROOT / "tools/component-gen"))
+        import target_successor_runtime as RUNTIME
+        assert {key for record in described for key in record} == \
+            RUNTIME.ENTRYPOINT_PROGRAM_SET_REQUIRED
+        set_path = directory / "set.json"
+        set_path.write_text(json.dumps(described))
+        bound = RUNTIME.entrypoint_program_set(str(set_path), image_sha)
+        assert [value["role_type"] for value in bound] == [0x5150, 0x5151]
+        # The runtime recomputes the content digest and must reach the same
+        # value this module bound the role's contract to.
+        assert bound[0]["content_digest"] == resolved[0]["content_digest"]
+        assert bound[0]["contract_digest"] == resolved[0]["contract_digest"]
+        report = json.loads(pathlib.Path(described[0]["binding"]).read_bytes())
+        assert report["inputs"]["successor_image_manifest_sha256"] == image_sha
+        assert report["upstream_execution_claim_allowed"] is True
+        # A report built for another image is refused by this module, before
+        # the runtime ever compares it.
+        try:
+            BINDING.role_program_descriptor(
+                resolved[:1], [build_manifest("sha256:" + "7f" * 32)],
+                image_sha, directory,
+                verifier_source_sha256=VERIFIER_SHA, jit_source_sha256=JIT_SHA)
+        except BINDING.BindingError:
+            pass
+        else:
+            raise AssertionError("a cross-image role binding was written")
+        # A projected call site refuses the role rather than reporting it.
+        projected = build_manifest(image_sha)
+        projected["root"]["compiler_call_relocations"] = [
+            {"instruction": 0, "binding_kind": "generated-component-call"}]
+        projected["root"]["component_layout"] = [
+            {"component_identity": first, "body_instruction": 0,
+             "packed_instructions": 2}]
+        marked = member(20, first, program=placeholder)
+        marked_set = resolve([marked], one)
+        try:
+            BINDING.role_program_descriptor(
+                marked_set, [projected], image_sha, directory,
+                verifier_source_sha256=VERIFIER_SHA,
+                jit_source_sha256=JIT_SHA)
+        except BINDING.BindingError:
+            pass
+        else:
+            raise AssertionError("a projected role binding was written")
+
     print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
           "image_contract_binding=PASS placeholder_refusal=PASS "
-          "aggregate_reuse_refusal=PASS abi_refusal=PASS native_fallback=0")
+          "aggregate_reuse_refusal=PASS abi_refusal=PASS "
+          "runtime_descriptor=PASS native_fallback=0")
     return 0
 
 
