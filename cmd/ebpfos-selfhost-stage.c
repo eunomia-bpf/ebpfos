@@ -188,7 +188,12 @@ static int emit_success_marker(
 		 * distinct.  A reader cannot otherwise tell this run from one
 		 * that only checked the operands.
 		 */
-		" publication_provider_set=BOUND publication_providers=3\n",
+		" publication_provider_set=BOUND publication_providers=3"
+		/* The continuation segment this image carries, authenticated
+		 * against the contract's session digest before staging.
+		 */
+		" continuation_segment=AUTHENTICATED"
+		" continuation_providers=%u continuation_edges=%u\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
 		preflight->root_register_cpus, preflight->reverified_cpus,
 		preflight->koperation_cpus,
@@ -202,7 +207,9 @@ static int emit_success_marker(
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_RESOURCE,
 		(unsigned long long)EBPFOS_SUCCESSOR_COMPONENT_PROBE_STORE_BYTES,
 		preflight->idle_entry_cpus,
-		preflight->component_cpus);
+		preflight->component_cpus,
+		EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS,
+		EBPFOS_SUCCESSOR_CONTINUATION_EDGES);
 	if (written < 0 || length + (size_t)written >= sizeof(line))
 		return -1;
 	length += written;
@@ -210,6 +217,73 @@ static int emit_success_marker(
 		return -1;
 	return write(STDOUT_FILENO, oracle, sizeof(oracle) - 1) ==
 		       (ssize_t)(sizeof(oracle) - 1) ? 0 : -1;
+}
+
+/*
+ * The continuation manifest the image carries, and the provider set it
+ * describes.  The donor contract exports where that segment is, how big it is,
+ * which session it was built for, and the epoch the set is bound to; the image
+ * carries the segment itself.  Checking one against the other here is what
+ * makes the stage's later publication a statement about the providers this
+ * image actually holds rather than about a description of them.
+ *
+ * The placed manifest's header is four 32-bit words followed by the 32-byte
+ * session digest of the program set it was built for, so a segment left behind
+ * by another image names a session this contract does not.
+ */
+#define CONTINUATION_HEADER_EDGE_OFFSET 4U
+#define CONTINUATION_HEADER_SESSION_OFFSET 16U
+#define CONTINUATION_HEADER_BYTES 48U
+
+static int validate_continuation(const void *image)
+{
+	const unsigned char *segment;
+	uint32_t edges;
+	unsigned int index;
+
+	if (EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_BYTES <
+		    CONTINUATION_HEADER_BYTES ||
+	    EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_OFFSET >
+		    EBPFOS_SUCCESSOR_IMAGE_BYTES -
+		    EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_BYTES)
+		return -1;
+	if (!EBPFOS_SUCCESSOR_CONTINUATION_EDGES ||
+	    !EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS)
+		return -1;
+	segment = (const unsigned char *)image +
+		EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_OFFSET;
+	memcpy(&edges, segment + CONTINUATION_HEADER_EDGE_OFFSET, sizeof(edges));
+	if (edges != EBPFOS_SUCCESSOR_CONTINUATION_EDGES)
+		return -1;
+	/* The bytes in the image must name the session the contract does. */
+	if (memcmp(segment + CONTINUATION_HEADER_SESSION_OFFSET,
+		   ebpfos_successor_continuation_session_digest,
+		   EBPFOS_SHA256_SIZE))
+		return -1;
+	/* The contract and epoch bindings are what a later publication is
+	 * checked against, so an absent one is refused here rather than
+	 * carried forward as if it had been verified.
+	 */
+	if (!nonzero_identity(ebpfos_successor_continuation_contract_sha256) ||
+	    !nonzero_identity(ebpfos_successor_continuation_epoch_binding) ||
+	    !nonzero_identity(ebpfos_successor_continuation_session_digest))
+		return -1;
+	/* The provider set is published by ascending role, and one role is
+	 * served by one provider, so a repeated or out-of-order role means the
+	 * set is not the one the contract authenticated.
+	 */
+	for (index = 0; index < EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS; index++) {
+		if (index &&
+		    ebpfos_successor_continuation_role_types[index] <=
+		    ebpfos_successor_continuation_role_types[index - 1])
+			return -1;
+		if (!nonzero_identity(
+			    ebpfos_successor_continuation_components[index]) ||
+		    !nonzero_identity(
+			    ebpfos_successor_continuation_contents[index]))
+			return -1;
+	}
+	return 0;
 }
 
 static int validate_publication(const void *data, size_t bytes,
@@ -475,6 +549,17 @@ int main(int argc, char **argv)
 	if (image == MAP_FAILED || digest_image(image, request.image_bytes, digest)) {
 		fprintf(stderr, "successor image digest failed errno=%d\n", errno);
 		return 2;
+	}
+	/* Before the first ioctl, so a refused provider set returns while the
+	 * old epoch still stands: nothing below this point has been asked to
+	 * stage, admit or commit anything.
+	 */
+	if (validate_continuation(image)) {
+		fprintf(stderr,
+			"successor continuation provider set failed errno=%d providers=%u edges=%u\n",
+			errno, EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS,
+			EBPFOS_SUCCESSOR_CONTINUATION_EDGES);
+		return 12;
 	}
 	request.user_address = (uint64_t)(uintptr_t)image;
 	memcpy(request.image_sha256, digest, sizeof(digest));
