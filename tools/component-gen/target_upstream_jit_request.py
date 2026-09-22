@@ -8202,9 +8202,138 @@ def validate_continuation_boundaries(records: Any) -> list[dict[str, Any]]:
     return records
 
 
+# The four scalar slots the kernel ABI fixes.  A record that carries more
+# crossing values than this cannot be represented at all, so it is refused
+# rather than silently truncated.
+CONTINUATION_SCALAR_SLOTS = 4
+
+# The kernel refuses a scalar limit of U64_MAX because such a limit would be
+# vacuous -- every value would satisfy it, so the bound would prove nothing.
+# A 64-bit crossing value therefore has no representable limit, which is why it
+# is refused here instead of being given a limit the kernel would reject.
+CONTINUATION_MAX_SCALAR_BITS = 32
+
+CONTINUATION_TRANSPORT_SCALAR = 1
+CONTINUATION_DISPOSITION_CONTINUE = 1
+CONTINUATION_DISPOSITION_COMPLETE = 2
+
+
+def continuation_transport_candidates(records: Any) -> list[dict[str, Any]]:
+    """Turn an authenticated mapping-free cut into a P2 transition.
+
+    This is a *filter*, not an inference.  A record qualifies only when every
+    crossing value is already authenticated as a bounded scalar recurrence that
+    the kernel's scalar transport can carry:
+
+      * every value is resolved (an unresolved live page or mapping is exactly
+        what P2 must not carry),
+      * every value is a scalar recurrence -- an arena-relative offset is not
+        admissible yet, because an offset is only an offset once an
+        authenticated arena identity and extent bound it, and carrying the name
+        before the proof would claim more than the ABI can enforce,
+      * every scalar is at most 32 bits, so its inclusive limit is
+        representable without reaching the vacuous U64_MAX the kernel refuses,
+      * the count fits the kernel's four fixed slots.
+
+    Nothing here names a function, an address or a bound: the qualification is
+    a property of the authenticated record.
+    """
+    candidates = []
+    for record in validate_continuation_boundaries(records):
+        values = record["transition_values"]
+        if (not record["decomposition_candidate"] or not values or
+                len(values) > CONTINUATION_SCALAR_SLOTS):
+            continue
+        admissible = True
+        limits = []
+        for value in values:
+            if (value["unresolved"] or value["value_kind"] != "scalar" or
+                    not value["scalar_recurrence"] or
+                    value["arena_relative"] or
+                    value["sealed_linear_token"] or
+                    type(value["scalar_bits"]) is not int or
+                    not 0 < value["scalar_bits"] <=
+                    CONTINUATION_MAX_SCALAR_BITS):
+                admissible = False
+                break
+            limits.append((1 << value["scalar_bits"]) - 1)
+        if not admissible:
+            continue
+        candidates.append({
+            "identity": record["identity"],
+            "function": record["function"],
+            "ordinal": record["header_instruction_ordinal"],
+            "header_instruction_ordinal": record["header_instruction_ordinal"],
+            "backedge_instruction_ordinal":
+                record["backedge_instruction_ordinal"],
+            "scalar_bits": [value["scalar_bits"] for value in values],
+            "scalar_limit": limits,
+            "transport_kind": CONTINUATION_TRANSPORT_SCALAR,
+            "disposition": CONTINUATION_DISPOSITION_CONTINUE,
+            "loop_block_count": record["loop_block_count"],
+            "loop_instruction_count": record["loop_instruction_count"],
+            "early_exit_count": record["early_exit_count"],
+            "relation_kind": "continuation-transport-candidate",
+            "discharges_bounded_loop": False,
+            "native_fallback": 0,
+        })
+    return candidates
+
+
+def continuation_transport_refusals(records: Any) -> list[dict[str, Any]]:
+    """Name why each authenticated cut cannot yet cross, one reason per record.
+
+    A refused record is not a failure of this build: it is an obligation this
+    build reports instead of hiding.  Returning the reason keeps the gap in the
+    artifact, so a boundary that is mapping-free but carries a value P2 cannot
+    transport is distinguishable from one that still holds a live mapping.
+    """
+    refusals = []
+    for record in validate_continuation_boundaries(records):
+        values = record["transition_values"]
+        if record["decomposition_candidate"] and values and \
+                len(values) <= CONTINUATION_SCALAR_SLOTS and \
+                continuation_transport_candidates([record]):
+            continue
+        # The reason is chosen from the most specific fact first, so a cut is
+        # never explained by a coarser one than the evidence supports: a cut
+        # with no crossings is not "an unresolved resource", and a 64-bit
+        # scalar is not "non-scalar".
+        if not values:
+            reason = "no-crossing-values"
+        elif not record["decomposition_candidate"]:
+            # P1's own authenticated verdict is the authoritative reason: a
+            # record it refuses is refused for what it says it holds, not for
+            # a coarser guess this function could make from the same fields.
+            reason = record["resource_ownership"]
+        elif len(values) > CONTINUATION_SCALAR_SLOTS:
+            reason = "too-many-crossing-values"
+        elif any(value["value_kind"] != "scalar" for value in values):
+            reason = "non-scalar-transport-unauthenticated"
+        elif any(type(value["scalar_bits"]) is not int or
+                 not 0 < value["scalar_bits"] <= CONTINUATION_MAX_SCALAR_BITS
+                 for value in values):
+            reason = "scalar-limit-unrepresentable"
+        else:
+            reason = "not-transportable"
+        refusals.append({
+            "identity": record["identity"],
+            "function": record["function"],
+            "header_instruction_ordinal": record["header_instruction_ordinal"],
+            "backedge_instruction_ordinal":
+                record["backedge_instruction_ordinal"],
+            "resource_ownership": record["resource_ownership"],
+            "missing_proof": reason,
+            "relation_kind": "continuation-transport-refusal",
+            "native_fallback": 0,
+        })
+    return refusals
+
+
 BOUNDED_KOPERATION_WORD_SCAN_REQUIRED = {
     "access_bytes", "backedge_instruction_ordinal",
     "backedge_successor_index", "bound_compare_instruction_ordinal",
+
     "bound_parameter_index", "countdown_decrement",
     "countdown_decrement_instruction_ordinal",
     "countdown_phi_instruction_ordinal", "fail_closed_on_ambiguity",
@@ -14687,6 +14816,15 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         pointer_provenance.get("continuation_boundaries", []))
     metadata["continuation_boundary_candidates"] = \
         continuation_boundary_candidates(metadata["continuation_boundaries"])
+    # The subset of authenticated cuts that P2 can actually carry, and the
+    # reason each remaining cut cannot yet cross.  Both are emitted: a refused
+    # cut is an obligation this build reports, not a silent omission, so a
+    # mapping-free boundary carrying a value P2 cannot transport stays
+    # distinguishable from one that still holds a live mapping.
+    metadata["continuation_transport_candidates"] = \
+        continuation_transport_candidates(metadata["continuation_boundaries"])
+    metadata["continuation_transport_refusals"] = \
+        continuation_transport_refusals(metadata["continuation_boundaries"])
     return bytes(program), metadata
 
 
@@ -15722,6 +15860,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 metadata["continuation_boundaries"],
             "continuation_boundary_candidates":
                 metadata["continuation_boundary_candidates"],
+            # The cuts P2 can actually transport, and why the rest cannot yet.
+            "continuation_transport_candidates":
+                metadata["continuation_transport_candidates"],
+            "continuation_transport_refusals":
+                metadata["continuation_transport_refusals"],
             "runtime_state_migration": {
                 "generated_scheduler_relocations": generated_scheduler_relocations,
                 "generated_function_relocations": generated_function_relocations,
