@@ -178,7 +178,17 @@ static int emit_success_marker(
 		"component_probe_store_bytes=%llu "
 		"successor_idle_entry=PASS successor_idle_cpus=%u "
 		"successor_component_probe=PASS successor_component_cpus=%u "
-		"root_publication=NOT_PERFORMED execution_ready=0\n",
+		"root_publication=NOT_PERFORMED execution_ready=0"
+		/* Appended after every field the stage gate matches by exact
+		 * adjacency, so the new evidence cannot displace an existing
+		 * pair.  It records what validate_publication() bound: the
+		 * published roots resolved to one coherent provider set, the
+		 * CPU roots agreeing on their component and descriptor, every
+		 * root identity distinct, and the three provider components
+		 * distinct.  A reader cannot otherwise tell this run from one
+		 * that only checked the operands.
+		 */
+		" publication_provider_set=BOUND publication_providers=3\n",
 		preflight->observed_cpus, preflight->cr3_switched_cpus,
 		preflight->root_register_cpus, preflight->reverified_cpus,
 		preflight->koperation_cpus,
