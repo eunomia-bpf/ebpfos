@@ -21,12 +21,14 @@ recipe = match.group(0)
 for variable, option in (
         ("SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT",
          "--entrypoint-role-contract"),
+        ("SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT",
+         "--continuation-edge-contract"),
         ("SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET",
          "--entrypoint-program-set"),
         ("SELFHOST_SUCCESSOR_CONTINUATION_EDGES", "--continuation-edges")):
     assert re.search(rf"^{variable} \?=\s*$", makefile, re.MULTILINE)
     assert f'test -s "$({variable})"' in preflight
-    target = makefile if variable.endswith("ROLE_CONTRACT") else recipe
+    target = makefile if variable.endswith("CONTRACT") else recipe
     assert f'{option} "$({variable})"' in target
 
 assert "--cpu-count 4" in recipe

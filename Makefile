@@ -21,6 +21,7 @@ SELFHOST_SUCCESSOR_COMPONENT_GRAPH ?= $(ROOT)/.build/selfhost-successor-componen
 SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS ?= $(ROOT)/.build/selfhost-successor-canonical-providers
 SELFHOST_SUCCESSOR_LOAD_IMAGE ?= $(ROOT)/.build/selfhost-successor-load-image
 SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT ?=
+SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT ?=
 SELFHOST_SUCCESSOR_COMPILER_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-compiler
 SELFHOST_SUCCESSOR_PROVENANCE_PASS ?= $(ROOT)/.build/selfhost-successor-tools/ebpfos-pointer-provenance
 SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE ?= 0xffffffff90000000
@@ -240,6 +241,7 @@ selfhost-successor-load-image: selfhost-successor-canonical-providers selfhost-s
 		--llvm-pointer-provenance-runtime-base "$(SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE)" \
 		--llvm-pointer-provenance-runtime-bytes "$(SELFHOST_SUCCESSOR_RUNTIME_ARENA_BYTES)" \
 		--entrypoint-role-contract "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" \
+		--continuation-edge-contract "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT)" \
 		--successor-stack-arena-bytes "$(SELFHOST_SUCCESSOR_STACK_ARENA_BYTES)" \
 		--output "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)"
 
@@ -288,6 +290,7 @@ selfhost-successor-immutable-ramfs:
 
 selfhost-successor-component-inputs:
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT)" || { echo "authenticated entrypoint role contract is required" >&2; exit 2; }
+	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT)" || { echo "authenticated continuation edge contract is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" || { echo "authenticated entrypoint program set is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" || { echo "authenticated continuation edges are required" >&2; exit 2; }
 

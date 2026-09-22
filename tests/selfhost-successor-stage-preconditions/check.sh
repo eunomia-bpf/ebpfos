@@ -39,6 +39,7 @@ python3 "$root/tests/selfhost-successor-stage-preconditions/check-build-wiring.p
 set +e
 make -s -C "$root" selfhost-successor-component-inputs \
 	SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT="$tmp/missing-roles" \
+	SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT="$tmp/missing-edge-contract" \
 	SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET="$tmp/missing-set" \
 	SELFHOST_SUCCESSOR_CONTINUATION_EDGES="$tmp/missing-edges" \
 	>"$tmp/stdout" 2>"$tmp/stderr"
@@ -51,7 +52,9 @@ test ! -s "$tmp/stdout"
 printf '[]\n' >"$tmp/program-set.json"
 printf '[]\n' >"$tmp/continuation-edges.json"
 printf '[]\n' >"$tmp/entrypoint-roles.json"
+printf '[]\n' >"$tmp/continuation-edge-contract.json"
 make -s -C "$root" selfhost-successor-component-inputs \
 	SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT="$tmp/entrypoint-roles.json" \
+	SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT="$tmp/continuation-edge-contract.json" \
 	SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET="$tmp/program-set.json" \
 	SELFHOST_SUCCESSOR_CONTINUATION_EDGES="$tmp/continuation-edges.json"
