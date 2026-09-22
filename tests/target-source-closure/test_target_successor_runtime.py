@@ -219,6 +219,76 @@ def check_entrypoint_program_set() -> None:
             raise AssertionError("entrypoint program set crossed images")
 
 
+def check_continuation_chain() -> None:
+    """Every crossing must resolve inside the set the epoch publishes."""
+    image_sha = "sha256:" + "7e" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        first = write_entrypoint_member(
+            directory, 1, image_sha, 0x5150, "sha256:" + "11" * 32)
+        second = write_entrypoint_member(
+            directory, 2, image_sha, 0x5151, "sha256:" + "22" * 32)
+        path = directory / "set.json"
+        path.write_text(json.dumps([first, second]))
+        members = RUNTIME.entrypoint_program_set(str(path), image_sha)
+        target = members[1]
+
+        def edge(**overrides):
+            base = {
+                "source_component_identity": members[0]["component_identity"],
+                "destination_component_identity":
+                    target["component_identity"],
+                "destination_role_type": target["role_type"],
+                "destination_method_id": target["method_id"],
+                "destination_content_digest": target["content_digest"],
+                "destination_contract_digest": target["contract_digest"],
+                "disposition": RUNTIME.CONTINUATION_DISPOSITION_CONTINUE,
+                "transport_kind": RUNTIME.CONTINUATION_TRANSPORT_SCALAR,
+                "scalar_limits": [131072, 4096, 0, 0],
+                "boundary_digest": "sha256:" + "aa" * 32,
+            }
+            base.update(overrides)
+            return base
+
+        chain = RUNTIME.continuation_chain(members, [edge()])
+        assert len(chain["manifest"]) == RUNTIME.CONTINUATION_MANIFEST_BYTES
+        assert chain["edge_count"] == 1 and chain["member_count"] == 2
+        assert chain["session_digest"] == \
+            RUNTIME.entrypoint_program_set_digest(members)
+        # The session digest the kernel compares is in the packed header.
+        assert chain["manifest"][16:48] == bytes.fromhex(
+            chain["session_digest"].removeprefix("sha256:"))
+        # A published member no edge reaches is reported, not hidden.
+        assert chain["unreached_members"] == [members[0]["component_identity"]]
+        assert [role["reached_by_edge"] for role in chain["roles"]] == \
+            [False, True]
+
+        refusals = (
+            ("a destination outside the set",
+             edge(destination_component_identity="sha256:" + "33" * 32)),
+            ("a mismatched role handle",
+             edge(destination_role_type=0x5150)),
+            ("a mismatched method", edge(destination_method_id=9)),
+            ("a mismatched content digest",
+             edge(destination_content_digest="sha256:" + "ee" * 32)),
+            ("a mismatched contract digest",
+             edge(destination_contract_digest="sha256:" + "ee" * 32)),
+        )
+        for label, broken in refusals:
+            try:
+                RUNTIME.continuation_chain(members, [broken])
+            except RUNTIME.RuntimeError:
+                continue
+            raise AssertionError("continuation chain admitted " + label)
+        for label, args in (("no crossing", (members, [])),
+                            ("no published set", ([], [edge()]))):
+            try:
+                RUNTIME.continuation_chain(*args)
+            except RUNTIME.RuntimeError:
+                continue
+            raise AssertionError("continuation chain admitted " + label)
+
+
 def main() -> int:
     base = 0xFFFFFFFF90000000
     image = bytearray(32)
@@ -628,6 +698,7 @@ def main() -> int:
         raise AssertionError("overflowing PC32 relocation was admitted")
     check_continuation_manifest()
     check_entrypoint_program_set()
+    check_continuation_chain()
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
           "section_call_identity=PASS "
           "upstream_kfunc_defer=PASS "
@@ -637,7 +708,7 @@ def main() -> int:
           "compiled_different_digest_replacement=PASS "
           "cr3_page_tables=PASS "
           "wx_resources=PASS continuation_manifest=PASS "
-          "entrypoint_program_set=PASS "
+          "entrypoint_program_set=PASS continuation_chain=PASS "
           "native_fallback=0")
     return 0
 

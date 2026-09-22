@@ -772,6 +772,70 @@ def entrypoint_program_set_digest(members: Sequence[Mapping[str, Any]]) -> str:
                        member["contract_digest"])))
 
 
+def continuation_chain(members: Sequence[Mapping[str, Any]],
+                       edges: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Bind authenticated crossings to the published set, or bind nothing.
+
+    An edge names a destination by identity, role and method, and the kernel
+    will resolve it inside the published bundle.  So every edge here has to
+    resolve to a member of *this* set and agree with that member's handle and
+    content, otherwise the image would publish a chain whose destination is a
+    program the epoch never contained.
+
+    The source endpoint is deliberately not required to be a member: a
+    crossing may leave a component that stays inside the aggregate while its
+    destination is an independently verified role.  The destination is what
+    the kernel dispatches to, and that is what is pinned.
+    """
+    if not members:
+        fail("continuation chain has no published program set")
+    by_identity = {member["component_identity"]: member for member in members}
+    if len(by_identity) != len(members):
+        fail("continuation chain set repeats one component identity")
+    bound = []
+    for edge in edges:
+        if not isinstance(edge, Mapping):
+            fail("continuation chain edge is not a record")
+        destination = edge.get("destination_component_identity")
+        member = by_identity.get(destination)
+        if member is None:
+            fail("continuation chain edge leaves the published program set")
+        if edge.get("destination_role_type") != member["role_type"] or \
+                edge.get("destination_method_id") != member["method_id"]:
+            fail("continuation chain edge disagrees with the member's handle")
+        if edge.get("destination_content_digest") != \
+                member["content_digest"] or \
+                edge.get("destination_contract_digest") != \
+                member["contract_digest"]:
+            fail("continuation chain edge disagrees with the member's content")
+        bound.append(edge)
+    if not bound:
+        fail("continuation chain authenticates no crossing")
+    session_digest = entrypoint_program_set_digest(members)
+    manifest = continuation_manifest_bytes(bound, session_digest)
+    # Reachability is recorded, not assumed: a member no authenticated edge
+    # reaches is still published, and saying so keeps a silently unreachable
+    # role visible instead of reading as a working chain.
+    reached = {edge["destination_component_identity"] for edge in bound}
+    return {
+        "manifest": manifest,
+        "session_digest": session_digest,
+        "edge_count": len(bound),
+        "member_count": len(members),
+        "manifest_sha256": source_component.sha256_bytes(manifest),
+        "roles": [{"role_type": member["role_type"],
+                   "method_id": member["method_id"],
+                   "component_identity": member["component_identity"],
+                   "content_digest": member["content_digest"],
+                   "reached_by_edge":
+                       member["component_identity"] in reached}
+                  for member in members],
+        "unreached_members": sorted(
+            member["component_identity"] for member in members
+            if member["component_identity"] not in reached),
+    }
+
+
 def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
                               segments: list[dict[str, Any]],
                               virtual_base: int) -> dict[str, Any] | None:
