@@ -56,6 +56,8 @@ struct member_state {
 	struct ebpfos_program_load_opts opts;
 	uint8_t digest[EBPFOS_PACKAGE_DIGEST_SIZE];
 	uint32_t instructions;
+	struct bpf_insn *image;
+	size_t image_size;
 };
 
 struct transaction_context {
@@ -205,7 +207,8 @@ static int measure_member(const void *data, size_t size,
 		return -1;
 	}
 	member->instructions = (uint32_t)instruction_count;
-	free(instructions);
+	member->image = instructions;
+	member->image_size = instruction_count * sizeof(*instructions);
 	return 0;
 }
 
@@ -278,8 +281,10 @@ static void manifest_text(const struct member_state *members, size_t count,
 int main(void)
 {
 	struct member_state members[2] = {
-		{ ENTRY_ONE, SYMBOL_ONE, ROLE_ONE, METHOD_ONE, { 0 }, { 0 }, 0 },
-		{ ENTRY_TWO, SYMBOL_TWO, ROLE_TWO, METHOD_TWO, { 0 }, { 0 }, 0 },
+		{ ENTRY_ONE, SYMBOL_ONE, ROLE_ONE, METHOD_ONE,
+		  { 0 }, { 0 }, 0, NULL, 0 },
+		{ ENTRY_TWO, SYMBOL_TWO, ROLE_TWO, METHOD_TWO,
+		  { 0 }, { 0 }, 0, NULL, 0 },
 	};
 	struct ebpfos_program_artifact artifacts[2] = {};
 	struct ebpfos_package package;
@@ -323,6 +328,24 @@ int main(void)
 		memset(artifacts[index].contract_digest,
 		       index ? 0xc2 : 0xc1,
 		       sizeof(artifacts[index].contract_digest));
+	}
+	for (index = 0; index < 2; index++) {
+		int fd = ebpfos_load_packed_program_snapshot(
+			members[index].image, members[index].image_size, OBJECT,
+			members[index].section, &members[index].opts);
+
+		if (fd < 0 || prepared_program_id(fd, &program_ids[index])) {
+			int saved_errno = errno;
+
+			if (fd >= 0)
+				close(fd);
+			errno = saved_errno;
+			goto out;
+		}
+		printf("PACKED_PREPARED %s prog_id=%d insns=%u\n",
+		       members[index].section, program_ids[index],
+		       members[index].instructions);
+		close(fd);
 	}
 
 	/* --- Prepared package: all FDs, nothing published. --- */
@@ -544,6 +567,8 @@ out_prepared:
 	ebpfos_discard_prepared_program_set(&prepared);
 out:
 	free(continuation);
+	for (index = 0; index < 2; index++)
+		free(members[index].image);
 	free(snapshot);
 	return status;
 }

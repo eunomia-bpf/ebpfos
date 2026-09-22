@@ -1205,6 +1205,110 @@ out:
 	return fd;
 }
 
+int ebpfos_load_packed_program_snapshot(
+	const void *data, size_t size, const char *source, const char *entrypoint,
+	const struct ebpfos_program_load_opts *opts)
+{
+	static const char license[] = "GPL";
+	union bpf_attr attr = { 0 };
+	const struct bpf_insn *instructions = data;
+	char *log = NULL;
+	size_t log_size = 0;
+	size_t instruction_count;
+	bool log_truncated = false;
+	int fd = -1;
+	int load_errno = 0;
+
+	if (opts && opts->diagnostic) {
+		opts->diagnostic->log_size = 0;
+		opts->diagnostic->kernel_log_true_size = 0;
+		opts->diagnostic->load_errno = 0;
+		opts->diagnostic->kernel_log_truncated = 0;
+		opts->diagnostic->capture_truncated = 0;
+		if (opts->diagnostic->log && opts->diagnostic->log_capacity)
+			opts->diagnostic->log[0] = '\0';
+	}
+	if (!data || !size || size % sizeof(*instructions) || !source ||
+	    !entrypoint || !opts) {
+		load_errno = EINVAL;
+		goto out;
+	}
+	instruction_count = size / sizeof(*instructions);
+	if (!instruction_count || instruction_count > UINT32_MAX) {
+		load_errno = EOVERFLOW;
+		goto out;
+	}
+	if (opts->load_image_sha256 &&
+	    ebpfos_measure_load_image(instructions, instruction_count,
+				      opts->load_image_sha256)) {
+		load_errno = errno ? errno : EINVAL;
+		goto out;
+	}
+	if (opts->exact_insn_count)
+		*opts->exact_insn_count = (uint32_t)instruction_count;
+
+	log_size = opts->prog_flags &
+		(EBPFOS_BPF_F_PROVIDER | EBPFOS_BPF_F_META) ?
+		EBPFOS_PROVIDER_VERIFIER_LOG_SIZE :
+		EBPFOS_DEFAULT_VERIFIER_LOG_SIZE;
+	log = calloc(1, log_size);
+	if (!log) {
+		load_errno = errno;
+		goto out;
+	}
+	attr.prog_type = opts->prog_type;
+	attr.prog_flags = opts->prog_flags;
+	attr.insn_cnt = (uint32_t)instruction_count;
+	attr.insns = (uint64_t)(uintptr_t)instructions;
+	attr.license = (uint64_t)(uintptr_t)license;
+	attr.log_buf = (uint64_t)(uintptr_t)log;
+	attr.log_size = (uint32_t)log_size;
+	attr.log_level = 1;
+	fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+	load_errno = fd < 0 ? errno : 0;
+	if (fd < 0 && load_errno == ENOSPC) {
+		size_t next_size;
+
+		if (!ebpfos_verifier_log_retry_size(attr.log_true_size, log_size,
+						    &next_size)) {
+			char *next_log = calloc(1, next_size);
+
+			if (!next_log) {
+				load_errno = errno;
+			} else {
+				free(log);
+				log = next_log;
+				log_size = next_size;
+				attr.log_buf = (uint64_t)(uintptr_t)log;
+				attr.log_size = (uint32_t)log_size;
+				attr.log_true_size = 0;
+				fd = bpf_syscall(BPF_PROG_LOAD, &attr);
+				load_errno = fd < 0 ? errno : 0;
+			}
+		} else {
+			load_errno = ENOSPC;
+		}
+	}
+	if (fd < 0) {
+		log_truncated = load_errno == ENOSPC;
+		fprintf(stderr,
+			"BPF_PROG_LOAD %s/%s: %s (log=%zu true=%u verifier_log=%s)\n%s\n",
+			source, entrypoint, strerror(load_errno), log_size,
+			attr.log_true_size,
+			log_truncated ? "TRUNCATED" : "COMPLETE", log);
+	}
+out:
+	if (fd < 0 && !load_errno)
+		load_errno = errno ? errno : EIO;
+	record_verifier_diagnostic(opts ? opts->diagnostic : NULL, log, log_size,
+				   attr.log_true_size, load_errno,
+				   fd < 0 && load_errno == ENOSPC);
+	free(log);
+	if (fd < 0 && load_errno)
+		errno = load_errno;
+	return fd;
+}
+
 int ebpfos_load_program(const char *path, const char *section,
 			const struct ebpfos_program_load_opts *opts)
 {
@@ -1358,9 +1462,21 @@ int ebpfos_prepare_program_artifacts(
 		opts = *artifact->opts;
 		opts.load_image_sha256 = digest;
 		opts.exact_insn_count = &instructions;
-		prepared->fds[index] = ebpfos_load_program_snapshot(
-			artifact->data, artifact->size, artifact->source,
-			artifact->section, &opts);
+		switch (artifact->format) {
+		case EBPFOS_PROGRAM_ARTIFACT_ELF:
+			prepared->fds[index] = ebpfos_load_program_snapshot(
+				artifact->data, artifact->size, artifact->source,
+				artifact->section, &opts);
+			break;
+		case EBPFOS_PROGRAM_ARTIFACT_PACKED:
+			prepared->fds[index] = ebpfos_load_packed_program_snapshot(
+				artifact->data, artifact->size, artifact->source,
+				artifact->section, &opts);
+			break;
+		default:
+			errno = EINVAL;
+			goto rollback;
+		}
 		if (prepared->fds[index] < 0)
 			goto rollback;
 		prepared->count++;

@@ -96,6 +96,11 @@ static void open_prepared_set(struct ebpfos_prepared_program_set *prepared)
 int main(void)
 {
 	static const unsigned char snapshot = 0;
+	static const struct bpf_insn packed[] = {
+		{ .code = BPF_ALU64 | BPF_MOV | BPF_K, .dst_reg = BPF_REG_0,
+		  .imm = 0 },
+		{ .code = BPF_JMP | BPF_EXIT },
+	};
 	static const char verifier_log[] =
 		"12: (85) call pc+1\nfunc#1 @0\ninvalid access\n";
 	char diagnostic_log[24];
@@ -104,6 +109,15 @@ int main(void)
 		.log_capacity = sizeof(diagnostic_log),
 	};
 	const struct ebpfos_program_load_opts opts = {
+		.diagnostic = &diagnostic,
+	};
+	uint8_t expected_packed_digest[32];
+	uint8_t observed_packed_digest[32] = { 0 };
+	uint32_t observed_packed_count = 0;
+	const struct ebpfos_program_load_opts packed_opts = {
+		.prog_type = BPF_PROG_TYPE_SOCKET_FILTER,
+		.load_image_sha256 = observed_packed_digest,
+		.exact_insn_count = &observed_packed_count,
 		.diagnostic = &diagnostic,
 	};
 	const struct ebpfos_program_member members[] = {
@@ -121,6 +135,7 @@ int main(void)
 		.publish_epoch = publish_epoch,
 		.context = &admission,
 	};
+	int packed_fd;
 	size_t index;
 
 	for (index = 0; index < 3; index++) {
@@ -147,6 +162,40 @@ int main(void)
 	assert(errno == ENOEXEC);
 	assert(diagnostic.load_errno == ENOEXEC);
 	assert(!diagnostic.log_size);
+	assert(!ebpfos_measure_load_image(packed,
+					  sizeof(packed) / sizeof(packed[0]),
+					  expected_packed_digest));
+	assert(ebpfos_load_packed_program_snapshot(
+		       packed, sizeof(packed) - 1, "packed", "entry/raw",
+		       &packed_opts) == -1);
+	assert(errno == EINVAL && diagnostic.load_errno == EINVAL);
+	packed_fd = ebpfos_load_packed_program_snapshot(
+		packed, sizeof(packed), "packed", "entry/raw", &packed_opts);
+	assert(observed_packed_count == sizeof(packed) / sizeof(packed[0]));
+	assert(!memcmp(observed_packed_digest, expected_packed_digest,
+		       sizeof(expected_packed_digest)));
+	if (packed_fd >= 0)
+		close(packed_fd);
+	else
+		assert(diagnostic.load_errno != 0);
+	{
+		struct ebpfos_program_artifact unknown = {
+			.data = packed,
+			.size = sizeof(packed),
+			.source = "packed",
+			.section = "entry/raw",
+			.opts = &packed_opts,
+			.format = (enum ebpfos_program_artifact_format)99,
+			.expected_insn_count = 2,
+		};
+
+		memcpy(unknown.expected_load_image_sha256,
+		       expected_packed_digest, sizeof(expected_packed_digest));
+		assert(ebpfos_prepare_program_artifacts(&unknown, 1, &prepared) == -1);
+		assert(errno == EINVAL && prepared.failed_member == 0 &&
+		       prepared.prepare_errno == EINVAL);
+		ebpfos_discard_prepared_program_set(&prepared);
+	}
 
 	record_verifier_diagnostic(&diagnostic, verifier_log,
 		strlen(verifier_log) + 1, (uint32_t)strlen(verifier_log) + 1,

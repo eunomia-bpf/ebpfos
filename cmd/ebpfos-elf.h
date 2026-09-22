@@ -56,6 +56,11 @@ struct ebpfos_program_member {
 	const struct ebpfos_program_load_opts *opts;
 };
 
+enum ebpfos_program_artifact_format {
+	EBPFOS_PROGRAM_ARTIFACT_ELF = 0,
+	EBPFOS_PROGRAM_ARTIFACT_PACKED = 1,
+};
+
 /* One independently emitted package member, already held in immutable memory. */
 struct ebpfos_program_artifact {
 	const void *data;
@@ -63,6 +68,7 @@ struct ebpfos_program_artifact {
 	const char *source;
 	const char *section;
 	const struct ebpfos_program_load_opts *opts;
+	enum ebpfos_program_artifact_format format;
 	uint32_t expected_insn_count;
 	uint8_t expected_load_image_sha256[32];
 	uint8_t component_identity[32];
@@ -161,6 +167,15 @@ int ebpfos_load_program(const char *path, const char *section,
 int ebpfos_load_program_snapshot(const void *data, size_t size,
 				 const char *source, const char *section,
 				 const struct ebpfos_program_load_opts *opts);
+
+/*
+ * Load an already packed BPF instruction image from immutable caller-owned
+ * memory.  Unlike the ELF entrypoint above this performs no section lookup or
+ * relocation: these exact bytes are measured and handed to BPF_PROG_LOAD.
+ */
+int ebpfos_load_packed_program_snapshot(
+	const void *data, size_t size, const char *source, const char *entrypoint,
+	const struct ebpfos_program_load_opts *opts);
 
 /*
  * Build the exact BPF_PROG_LOAD image for one entrypoint without loading it.
