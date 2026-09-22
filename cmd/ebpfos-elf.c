@@ -1189,8 +1189,12 @@ void ebpfos_discard_prepared_program_set(
 		}
 	}
 	free(prepared->fds);
+	if (prepared->metadata_map_owned)
+		close(prepared->metadata_map_fd);
 	prepared->fds = NULL;
 	prepared->count = 0;
+	prepared->metadata_map_fd = -1;
+	prepared->metadata_map_owned = 0;
 	prepared->failed_member = SIZE_MAX;
 	prepared->prepare_errno = 0;
 	prepared->admission_stage = EBPFOS_PACKAGE_ADMISSION_NONE;
@@ -1207,6 +1211,7 @@ static int prepare_program_set_with_loader(
 	int saved_errno;
 
 	if (prepared && !prepared->fds && !prepared->count) {
+		prepared->metadata_map_fd = -1;
 		prepared->failed_member = SIZE_MAX;
 		prepared->prepare_errno = 0;
 		prepared->admission_stage = EBPFOS_PACKAGE_ADMISSION_NONE;
@@ -1250,6 +1255,115 @@ rollback:
 	prepared->failed_member = index;
 	prepared->prepare_errno = saved_errno;
 	errno = saved_errno;
+	return -1;
+}
+
+int ebpfos_prepare_program_artifacts(
+	const struct ebpfos_program_artifact *artifacts, size_t artifact_count,
+	struct ebpfos_prepared_program_set *prepared)
+{
+	size_t index;
+	int saved_errno;
+
+	if (!artifacts || !artifact_count || !prepared || prepared->fds ||
+	    prepared->count || artifact_count > SIZE_MAX / sizeof(*prepared->fds)) {
+		errno = EINVAL;
+		if (prepared && !prepared->fds && !prepared->count)
+			ebpfos_discard_prepared_program_set(prepared);
+		return -1;
+	}
+	prepared->failed_member = SIZE_MAX;
+	prepared->prepare_errno = 0;
+	prepared->admission_stage = EBPFOS_PACKAGE_ADMISSION_NONE;
+	prepared->admission_errno = 0;
+	prepared->fds = malloc(artifact_count * sizeof(*prepared->fds));
+	if (!prepared->fds) {
+		if (prepared->metadata_map_owned)
+			ebpfos_discard_prepared_program_set(prepared);
+		return -1;
+	}
+	for (index = 0; index < artifact_count; index++) {
+		const struct ebpfos_program_artifact *artifact = &artifacts[index];
+		struct ebpfos_program_load_opts opts;
+		uint8_t digest[32];
+		uint32_t instructions = 0;
+
+		if (!artifact->data || !artifact->size || !artifact->source ||
+		    !artifact->section || !artifact->opts ||
+		    !artifact->expected_insn_count) {
+			errno = EINVAL;
+			goto rollback;
+		}
+		opts = *artifact->opts;
+		opts.load_image_sha256 = digest;
+		opts.exact_insn_count = &instructions;
+		prepared->fds[index] = ebpfos_load_program_snapshot(
+			artifact->data, artifact->size, artifact->source,
+			artifact->section, &opts);
+		if (prepared->fds[index] < 0)
+			goto rollback;
+		prepared->count++;
+		if (instructions != artifact->expected_insn_count ||
+		    memcmp(digest, artifact->expected_load_image_sha256,
+			   sizeof(digest))) {
+			errno = EKEYREJECTED;
+			goto rollback;
+		}
+	}
+	return 0;
+
+rollback:
+	saved_errno = errno ? errno : EIO;
+	ebpfos_discard_prepared_program_set(prepared);
+	prepared->failed_member = index;
+	prepared->prepare_errno = saved_errno;
+	errno = saved_errno;
+	return -1;
+}
+
+int ebpfos_prepare_metadata_map(
+	struct ebpfos_prepared_program_set *prepared, uint32_t value_size,
+	uint32_t max_entries, const struct ebpfos_metadata_value *values,
+	size_t value_count)
+{
+	uint8_t *value = NULL;
+	size_t index;
+	int fd = -1;
+
+	if (!prepared || prepared->metadata_map_owned || !value_size ||
+	    !max_entries || !values || !value_count || value_count > max_entries) {
+		errno = EINVAL;
+		return -1;
+	}
+	value = calloc(1, value_size);
+	if (!value)
+		return -1;
+	fd = ebpfos_create_array_map(sizeof(uint32_t), value_size, max_entries, 0);
+	if (fd < 0)
+		goto fail;
+	for (index = 0; index < value_count; index++) {
+		if (!values[index].data || !values[index].size ||
+		    values[index].size > value_size ||
+		    values[index].key >= max_entries) {
+			errno = EINVAL;
+			goto fail;
+		}
+		memset(value, 0, value_size);
+		memcpy(value, values[index].data, values[index].size);
+		if (ebpfos_map_update(fd, &values[index].key, value, BPF_ANY))
+			goto fail;
+	}
+	if (ebpfos_map_freeze(fd))
+		goto fail;
+	free(value);
+	prepared->metadata_map_fd = fd;
+	prepared->metadata_map_owned = 1;
+	return 0;
+
+fail:
+	if (fd >= 0)
+		close(fd);
+	free(value);
 	return -1;
 }
 
@@ -1346,6 +1460,25 @@ rollback:
 	prepared->admission_errno = saved_errno;
 	errno = saved_errno;
 	return -1;
+}
+
+int ebpfos_publish_program_set_and_close(
+	struct ebpfos_prepared_program_set *prepared,
+	uint64_t expected_epoch, uint64_t target_epoch,
+	const struct ebpfos_package_admission_ops *ops)
+{
+	int result;
+	int saved_errno;
+
+	result = ebpfos_admit_and_publish_program_set(
+		prepared, expected_epoch, target_epoch, ops);
+	saved_errno = result ? errno : 0;
+	/* The publisher holds its own references after commit.  These descriptors
+	 * belong only to this transaction and must not escape either outcome. */
+	ebpfos_discard_prepared_program_set(prepared);
+	if (result)
+		errno = saved_errno;
+	return result;
 }
 
 int ebpfos_load_component_program(const char *path, const char *section)

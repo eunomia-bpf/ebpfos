@@ -29,8 +29,10 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/syscall.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 #define OBJECT "/opt/closure/clokvm.bpf.o"
@@ -62,6 +64,30 @@ struct transaction_context {
 	bool fds_closed_at_publish;
 	size_t fail_at;
 };
+
+static void *read_snapshot(const char *path, size_t *size)
+{
+	struct stat status;
+	void *data;
+	ssize_t got;
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+
+	if (fd < 0 || fstat(fd, &status) || status.st_size <= 0)
+		return NULL;
+	data = malloc((size_t)status.st_size);
+	if (!data) {
+		close(fd);
+		return NULL;
+	}
+	got = read(fd, data, (size_t)status.st_size);
+	close(fd);
+	if (got != status.st_size) {
+		free(data);
+		return NULL;
+	}
+	*size = (size_t)status.st_size;
+	return data;
+}
 
 static int bpf(enum bpf_cmd command, union bpf_attr *attr)
 {
@@ -96,6 +122,8 @@ static int admission_check(const struct ebpfos_prepared_program_set *prepared,
 	/* No routing change may have happened before every check passes. */
 	assert(!context->publish_calls);
 	assert(prepared->count == context->expected_members);
+	assert(prepared->metadata_map_owned);
+	assert(!fd_is_closed(prepared->metadata_map_fd));
 	if (context->checks++ == context->fail_at) {
 		errno = EKEYREJECTED;
 		return -1;
@@ -138,6 +166,57 @@ static void member_opts(struct member_state *member)
 	member->opts.exact_insn_count = &member->instructions;
 }
 
+static int measure_member(const void *data, size_t size,
+			  struct member_state *member)
+{
+	struct bpf_insn *instructions = NULL;
+	size_t instruction_count = 0;
+
+	if (ebpfos_build_program_image(data, size, OBJECT, member->section,
+				       &member->opts, &instructions,
+				       &instruction_count))
+		return -1;
+	if (instruction_count > UINT32_MAX ||
+	    ebpfos_measure_load_image(instructions, instruction_count,
+				      member->digest)) {
+		free(instructions);
+		errno = EOVERFLOW;
+		return -1;
+	}
+	member->instructions = (uint32_t)instruction_count;
+	free(instructions);
+	return 0;
+}
+
+static int prepare_transaction(
+	const struct ebpfos_program_artifact *artifacts, size_t count,
+	struct ebpfos_prepared_program_set *prepared)
+{
+	static const uint8_t imports[64] = { 1 };
+	static const uint8_t continuations[64] = { 2 };
+	const struct ebpfos_metadata_value metadata[2] = {
+		{ 0, imports, sizeof(imports) },
+		{ 1, continuations, sizeof(continuations) },
+	};
+	uint32_t key = 0;
+	uint8_t value[64];
+
+	if (ebpfos_prepare_metadata_map(prepared, sizeof(value), 2,
+					metadata, 2) ||
+	    ebpfos_prepare_program_artifacts(artifacts, count, prepared))
+		return -1;
+	/* The map is genuinely frozen, not merely marked as prepared. */
+	memset(value, 0xff, sizeof(value));
+	errno = 0;
+	if (!ebpfos_map_update(prepared->metadata_map_fd, &key, value, BPF_ANY) ||
+	    errno != EPERM) {
+		errno = EACCES;
+		ebpfos_discard_prepared_program_set(prepared);
+		return -1;
+	}
+	return 0;
+}
+
 /* Build the manifest text from the identities the loader measured. */
 static void manifest_text(const struct member_state *members, size_t count,
 			  char *output, size_t capacity)
@@ -178,10 +257,7 @@ int main(void)
 		{ ENTRY_ONE, SYMBOL_ONE, ROLE_ONE, METHOD_ONE, { 0 }, { 0 }, 0 },
 		{ ENTRY_TWO, SYMBOL_TWO, ROLE_TWO, METHOD_TWO, { 0 }, { 0 }, 0 },
 	};
-	const struct ebpfos_program_member program_members[2] = {
-		{ ENTRY_ONE, &members[0].opts },
-		{ ENTRY_TWO, &members[1].opts },
-	};
+	struct ebpfos_program_artifact artifacts[2] = {};
 	struct ebpfos_package package;
 	struct ebpfos_package_load_record records[2];
 	struct transaction_context context;
@@ -189,15 +265,33 @@ int main(void)
 	struct ebpfos_prepared_program_set prepared;
 	char manifest[4096];
 	int program_ids[2];
+	int committed_fds[2], committed_map;
+	void *snapshot = NULL;
+	size_t snapshot_size = 0;
 	size_t index;
 	int status = 1;
 
 	for (index = 0; index < 2; index++)
 		member_opts(&members[index]);
+	snapshot = read_snapshot(OBJECT, &snapshot_size);
+	if (!snapshot)
+		goto out;
+	for (index = 0; index < 2; index++) {
+		if (measure_member(snapshot, snapshot_size, &members[index]))
+			goto out;
+		artifacts[index].data = snapshot;
+		artifacts[index].size = snapshot_size;
+		artifacts[index].source = OBJECT;
+		artifacts[index].section = members[index].section;
+		artifacts[index].opts = &members[index].opts;
+		artifacts[index].expected_insn_count = members[index].instructions;
+		memcpy(artifacts[index].expected_load_image_sha256,
+		       members[index].digest, EBPFOS_PACKAGE_DIGEST_SIZE);
+	}
 
 	/* --- Prepared package: all FDs, nothing published. --- */
 	memset(&prepared, 0, sizeof(prepared));
-	if (ebpfos_prepare_program_set(OBJECT, program_members, 2, &prepared)) {
+	if (prepare_transaction(artifacts, 2, &prepared)) {
 		fprintf(stderr, "prepare failed errno=%d %s\n", errno,
 			strerror(errno));
 		goto out;
@@ -254,42 +348,34 @@ int main(void)
 	ops.check_migration = admission_check;
 	ops.publish_epoch = publish_epoch;
 	ops.context = &context;
-	if (ebpfos_admit_and_publish_program_set(&prepared, 7, 8, &ops)) {
+	for (index = 0; index < 2; index++)
+		committed_fds[index] = prepared.fds[index];
+	committed_map = prepared.metadata_map_fd;
+	if (ebpfos_publish_program_set_and_close(&prepared, 7, 8, &ops)) {
 		fprintf(stderr, "package publish failed errno=%d\n", errno);
 		goto out;
 	}
 	if (context.publish_calls != 1 || context.visible_epoch != 8 ||
-	    !context.fds_closed_at_publish ||
-	    prepared.admission_stage != EBPFOS_PACKAGE_ADMISSION_COMPLETE) {
+	    !context.fds_closed_at_publish) {
 		fprintf(stderr, "package publish did not commit atomically\n");
 		goto out;
 	}
-	/* On success the caller still owns every member FD: the published
-	 * programs are kept alive by those descriptors, so they must still be
-	 * open and must still be the routed programs. */
-	for (index = 0; index < 2; index++) {
-		int id = 0;
-
-		if (fd_is_closed(prepared.fds[index]) ||
-		    prepared_program_id(prepared.fds[index], &id) ||
-		    id != program_ids[index]) {
-			fprintf(stderr, "published member %zu was released\n",
-				index);
-			goto out_prepared;
-		}
+	if (!fd_is_closed(committed_fds[0]) || !fd_is_closed(committed_fds[1]) ||
+	    !fd_is_closed(committed_map)) {
+		fprintf(stderr, "committed transaction retained caller fds\n");
+		goto out;
 	}
 	printf("PUBLISHED members=2 expected_epoch=7 target_epoch=8 "
-	       "publish_calls=1 fds_retained=2\n");
-	ebpfos_discard_prepared_program_set(&prepared);
+	       "publish_calls=1 fds_closed=3\n");
 
 	/* --- Rollback: a failing stage retains the old package. --- */
 	for (size_t stage = 0; stage <= 4; stage++) {
 		bool publish_failed = stage == 4;
 		int doomed[2];
+		int doomed_map;
 
 		memset(&prepared, 0, sizeof(prepared));
-		if (ebpfos_prepare_program_set(OBJECT, program_members, 2,
-					       &prepared)) {
+		if (prepare_transaction(artifacts, 2, &prepared)) {
 			fprintf(stderr, "rollback prepare failed\n");
 			goto out;
 		}
@@ -297,13 +383,14 @@ int main(void)
 		 * can be checked for leaks rather than assumed. */
 		for (index = 0; index < 2; index++)
 			doomed[index] = prepared.fds[index];
+		doomed_map = prepared.metadata_map_fd;
 		memset(&context, 0, sizeof(context));
 		context.expected_members = 2;
 		context.visible_epoch = 7;
 		context.fail_at = publish_failed ? (size_t)-2 : stage;
 		ops.context = &context;
-		if (!ebpfos_admit_and_publish_program_set(&prepared, 7, 8,
-							  &ops)) {
+		if (!ebpfos_publish_program_set_and_close(&prepared, 7, 8,
+						       &ops)) {
 			fprintf(stderr, "stage %zu unexpectedly published\n",
 				stage);
 			goto out;
@@ -322,7 +409,8 @@ int main(void)
 			goto out;
 		}
 		/* Rollback must release every FD the failed attempt opened. */
-		if (!fd_is_closed(doomed[0]) || !fd_is_closed(doomed[1])) {
+		if (!fd_is_closed(doomed[0]) || !fd_is_closed(doomed[1]) ||
+		    !fd_is_closed(doomed_map)) {
 			fprintf(stderr, "stage %zu leaked a prepared fd\n",
 				stage);
 			goto out;
@@ -331,9 +419,37 @@ int main(void)
 		       stage);
 	}
 
+	/* A package identity mismatch is rejected after a real verifier/JIT load,
+	 * and closes the frozen metadata map with the partial program set. */
+	{
+		struct ebpfos_program_artifact rejected[2];
+		int metadata_fd;
+
+		memcpy(rejected, artifacts, sizeof(rejected));
+		rejected[1].expected_load_image_sha256[0] ^= 1;
+		memset(&prepared, 0, sizeof(prepared));
+		if (ebpfos_prepare_metadata_map(&prepared, 64, 2,
+			(const struct ebpfos_metadata_value[]) {
+				{ 0, (const uint8_t[64]) { 1 }, 64 },
+				{ 1, (const uint8_t[64]) { 2 }, 64 },
+			}, 2))
+			goto out;
+		metadata_fd = prepared.metadata_map_fd;
+		errno = 0;
+		if (!ebpfos_prepare_program_artifacts(rejected, 2, &prepared) ||
+		    errno != EKEYREJECTED || prepared.fds || prepared.count ||
+		    !fd_is_closed(metadata_fd)) {
+			fprintf(stderr, "identity mismatch did not roll back\n");
+			goto out;
+		}
+		printf("IDENTITY_ROLLBACK member=1 errno=EKEYREJECTED "
+		       "metadata_closed=1 partial_closed=1\n");
+	}
+
 	printf("COMPONENT_PACKAGE_TRANSACTION_PASS entrypoints=2 "
 	       "prepare_all_fds=1 members_distinct=1 bind_exact=1 "
 	       "route_by_method=1 publish_atomic=1 rollback_retains_old=1 "
+	       "identity_rollback=1 metadata_frozen=1 fds_closed=1 "
 	       "verifier=ADMITTED jit=FROZEN\n");
 	status = 0;
 	goto out;
@@ -341,5 +457,6 @@ int main(void)
 out_prepared:
 	ebpfos_discard_prepared_program_set(&prepared);
 out:
+	free(snapshot);
 	return status;
 }

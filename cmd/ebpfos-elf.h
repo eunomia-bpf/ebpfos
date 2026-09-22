@@ -56,6 +56,24 @@ struct ebpfos_program_member {
 	const struct ebpfos_program_load_opts *opts;
 };
 
+/* One independently emitted package member, already held in immutable memory. */
+struct ebpfos_program_artifact {
+	const void *data;
+	size_t size;
+	const char *source;
+	const char *section;
+	const struct ebpfos_program_load_opts *opts;
+	uint32_t expected_insn_count;
+	uint8_t expected_load_image_sha256[32];
+};
+
+/* One exact value of the caller's frozen P2 metadata array. */
+struct ebpfos_metadata_value {
+	uint32_t key;
+	const void *data;
+	size_t size;
+};
+
 enum ebpfos_package_admission_stage {
 	EBPFOS_PACKAGE_ADMISSION_NONE = 0,
 	EBPFOS_PACKAGE_ADMISSION_CONTRACT,
@@ -74,6 +92,8 @@ enum ebpfos_package_admission_stage {
 struct ebpfos_prepared_program_set {
 	int *fds;
 	size_t count;
+	int metadata_map_fd;
+	uint8_t metadata_map_owned;
 	/* SIZE_MAX means no individual member was responsible. */
 	size_t failed_member;
 	int prepare_errno;
@@ -163,6 +183,24 @@ void ebpfos_discard_prepared_program_set(
 	struct ebpfos_prepared_program_set *prepared);
 
 /*
+ * Load independently emitted members from caller-owned immutable snapshots.
+ * Every loaded image must match its authenticated instruction count and digest;
+ * any mismatch closes the complete partial set and fails with EKEYREJECTED.
+ */
+int ebpfos_prepare_program_artifacts(
+	const struct ebpfos_program_artifact *artifacts, size_t artifact_count,
+	struct ebpfos_prepared_program_set *prepared);
+
+/*
+ * Materialize the exact P2 metadata records in one array map and freeze it.
+ * The prepared set owns the returned map and closes it with every other FD.
+ */
+int ebpfos_prepare_metadata_map(
+	struct ebpfos_prepared_program_set *prepared, uint32_t value_size,
+	uint32_t max_entries, const struct ebpfos_metadata_value *values,
+	size_t value_count);
+
+/*
  * Run all package admission checks before invoking the existing atomic epoch
  * publisher.  Every failure closes the prepared FDs; therefore no partially
  * admitted member remains owned by the transaction and publish_epoch is never
@@ -171,6 +209,12 @@ void ebpfos_discard_prepared_program_set(
  * visible, while success moves the whole package to target_epoch atomically.
  */
 int ebpfos_admit_and_publish_program_set(
+	struct ebpfos_prepared_program_set *prepared,
+	uint64_t expected_epoch, uint64_t target_epoch,
+	const struct ebpfos_package_admission_ops *ops);
+
+/* Publish transactionally, then release every caller-owned program/map FD. */
+int ebpfos_publish_program_set_and_close(
 	struct ebpfos_prepared_program_set *prepared,
 	uint64_t expected_epoch, uint64_t target_epoch,
 	const struct ebpfos_package_admission_ops *ops);
