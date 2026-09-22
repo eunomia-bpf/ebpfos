@@ -412,6 +412,16 @@ def check_unit_subprogram_entries() -> None:
                     component_layout=list(reversed(manifest["component_layout"])))
     assert BINDING.unit_subprogram_entries(shuffled) == entries
 
+    no_adapter = {
+        "entry_adapter_instructions": 0,
+        "instructions": 7,
+        "component_layout": [
+            {"component_identity": "sha256:" + "44" * 32,
+             "unit_entry_instruction": 0, "packed_instructions": 7},
+        ],
+    }
+    assert BINDING.unit_subprogram_entries(no_adapter) == [0]
+
     refusals = (
         ("a gap after the adapter",
          dict(manifest, entry_adapter_instructions=4)),
@@ -424,7 +434,6 @@ def check_unit_subprogram_entries() -> None:
          dict(manifest, instructions=342)),
         ("components that underrun the unit",
          dict(manifest, instructions=344)),
-        ("no adapter", dict(manifest, entry_adapter_instructions=0)),
         ("no layout", dict(manifest, component_layout=[])),
         ("a component with no extent",
          dict(manifest, component_layout=[
