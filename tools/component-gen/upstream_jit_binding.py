@@ -744,7 +744,8 @@ def emit_role_program_set_atomically(
         request_manifests: Mapping[str, Mapping[str, Any]],
         image_manifest_sha256: str, output: Any, *,
         verifier_source_sha256: str,
-        jit_source_sha256: str) -> dict[str, Any]:
+        jit_source_sha256: str,
+        request_template: bytes | None = None) -> dict[str, Any]:
     """Publish a whole role set, or publish nothing.
 
     Every file this produces is written into a staging directory that is
@@ -761,7 +762,8 @@ def emit_role_program_set_atomically(
     stage.mkdir(parents=True)
     try:
         emitted = emit_role_program_set(
-            contract, program, subprogram_entries, unit_layout, stage)
+            contract, program, subprogram_entries, unit_layout, stage,
+            request_template=request_template)
         members = []
         manifests = []
         for record in emitted:

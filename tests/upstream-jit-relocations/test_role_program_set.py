@@ -242,10 +242,11 @@ def check_typed_role_preserves_its_arena_request_environment() -> None:
         4096, 0, 0, 0, 0, 0, 0, 0)
     template = bytes(arena_header) + program
     with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
         emitted = BINDING.emit_role_program_set(
             designated, program, [0],
             [{"component_identity": identity,
-              "unit_entry_instruction": 0}], pathlib.Path(raw),
+              "unit_entry_instruction": 0}], directory,
             request_template=template)
         assert emitted[0]["instructions"] == len(program) // 8
         request = pathlib.Path(emitted[0]["request"]).read_bytes()
@@ -253,6 +254,33 @@ def check_typed_role_preserves_its_arena_request_environment() -> None:
         assert fields[3] == len(program) // 8
         assert fields[4] == 1 and fields[6] == 4096
         assert BINDING.role_program_request_program(request) == program
+
+        # The atomic publisher must emit the same typed request.  Otherwise
+        # the compiler artifact above can pass independently and then fail to
+        # bind only because publication silently rebuilt a prefix-only request.
+        artifact = directory / "typed.artifact.bin"
+        artifact.write_bytes(build_artifact(request, translated=program))
+        image_sha = "sha256:" + "7e" * 32
+        manifest = {
+            "request_identity": identity,
+            "inputs": {"successor_image_manifest_sha256": image_sha},
+            "root": {"compiler_call_relocations": [],
+                     "component_layout": [], "instructions": 4},
+        }
+        published = BINDING.emit_role_program_set_atomically(
+            designated, program, [0],
+            [{"component_identity": identity,
+              "unit_entry_instruction": 0}],
+            {identity: str(artifact)}, {identity: manifest}, image_sha,
+            directory / "typed-set",
+            verifier_source_sha256=VERIFIER_SHA,
+            jit_source_sha256=JIT_SHA,
+            request_template=template)
+        assert published["emitted"][0]["request_digest"] == \
+            "sha256:" + hashlib.sha256(request).hexdigest()
+        emitted_request = pathlib.Path(
+            published["members"][0]["request"]).read_bytes()
+        assert BINDING.REQUEST_ARENA_PREFIX.unpack_from(emitted_request)[4] == 1
 
 
 def check_emission_binds_its_own_requests(directory, member, first, one):

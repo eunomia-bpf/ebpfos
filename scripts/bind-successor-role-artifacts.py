@@ -22,12 +22,27 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifact-index", required=True)
     parser.add_argument("--image-contract", required=True)
-    parser.add_argument("--unit-program", required=True)
-    parser.add_argument("--unit-subprograms", required=True)
-    parser.add_argument("--unit-layout", required=True)
+    parser.add_argument("--unit-directory", required=True)
     parser.add_argument("--image-manifest", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
+    unit = pathlib.Path(args.unit_directory)
+    unit_manifest = json.loads(
+        (unit / "component-verifier-unit.manifest.json").read_bytes())
+    program = (unit / "component-verifier-unit.bpf.bin").read_bytes()
+    subprograms = binding.unit_subprogram_entries(unit_manifest)
+    root_identity = unit_manifest["component_identities"][0]
+    layout = [
+        {
+            "component_identity": record["component_identity"],
+            "unit_entry_instruction": (
+                0 if (record["component_identity"] == root_identity and
+                      unit_manifest["entry_adapter_instructions"])
+                else record["unit_entry_instruction"]),
+        }
+        for record in unit_manifest["component_layout"]
+    ]
+    request_template = (unit / "upstream-jit-request.bin").read_bytes()
     records = json.loads(pathlib.Path(args.artifact_index).read_bytes())
     artifacts, manifests = {}, {}
     for record in records:
@@ -47,13 +62,12 @@ def main() -> int:
         manifests[identity] = described
     published = binding.emit_role_program_set_atomically(
         json.loads(pathlib.Path(args.image_contract).read_bytes()),
-        pathlib.Path(args.unit_program).read_bytes(),
-        json.loads(pathlib.Path(args.unit_subprograms).read_bytes()),
-        json.loads(pathlib.Path(args.unit_layout).read_bytes()),
+        program, subprograms, layout,
         artifacts, manifests, "sha256:" + sha(pathlib.Path(args.image_manifest)),
         args.output,
         verifier_source_sha256=sha(ROOT / "kernel/kernel/bpf/verifier.c"),
-        jit_source_sha256=sha(ROOT / "kernel/arch/x86/net/bpf_jit_comp.c"))
+        jit_source_sha256=sha(ROOT / "kernel/arch/x86/net/bpf_jit_comp.c"),
+        request_template=request_template)
     print("EBPFOS_SUCCESSOR_ROLE_SET_BOUND members=%d output=%s" %
           (len(published["members"]), args.output))
     return 0
