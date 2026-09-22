@@ -4909,6 +4909,31 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "native_fallback": "forbidden",
             },
         }
+        # The contract is written as its own artifact so the runtime
+        # consumes the handles and contract digests this image
+        # derived, rather than a descriptor restating them.  A
+        # restatement could differ, and the difference would only
+        # surface at dispatch; reading the image's own bytes removes
+        # that second source of truth entirely.  It is written inside
+        # the staging directory, so a later failure discards it with
+        # the rest of the image instead of leaving a contract behind
+        # for an image that was never published.
+        if entrypoint_continuation is not None:
+            contract_bytes = source_component.canonical({
+                "artifact_kind": "ebpfos-entrypoint-continuation-contract",
+                "format_version": FORMAT_VERSION,
+                "component_graph_manifest_sha256": graph_manifest_sha,
+                "roles": entrypoint_roles,
+                "edges": entrypoint_continuation["edges"],
+                "unreached_roles":
+                    entrypoint_continuation["unreached_roles"],
+                "contract_digest":
+                    entrypoint_continuation["contract_digest"],
+            })
+            (stage / "entrypoint-continuation-contract.json"
+             ).write_bytes(contract_bytes)
+            manifest["inputs"]["entrypoint_continuation_contract_sha256"] = \
+                source_component.sha256_bytes(contract_bytes)
         (stage / "successor-load-image.manifest.json").write_bytes(
             source_component.canonical(manifest))
         stage.rename(output)

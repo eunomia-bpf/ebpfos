@@ -187,6 +187,70 @@ def check_continuation_edge_contract() -> None:
             raise AssertionError("continuation edges bound no designated role")
 
 
+def check_image_contract_binds_the_runtime_chain() -> None:
+    """An image-authenticated crossing must bind only under its own contract.
+
+    The image derives a role's contract digest from its closure and the
+    runtime refuses an edge whose destination contract disagrees with the
+    member it binds.  Together those two checks are what stop a role
+    designated for one image from being bound in another, so exercise them as
+    one path rather than trusting each half separately.
+    """
+    inside_a = "sha256:" + "11" * 32
+    inside_b = "sha256:" + "22" * 32
+    closure = frozenset((inside_a, inside_b))
+    closure_sha = "sha256:" + "ab" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        role_path = directory / "roles.json"
+        role_path.write_text(json.dumps([
+            {"component_identity": inside_b, "role_type": 0x5151,
+             "method_id": 1}]))
+        roles = IMAGE.entrypoint_role_contract(
+            str(role_path), closure, closure_sha)
+        edge_path = directory / "edges.json"
+        edge_path.write_text(json.dumps([{
+            "source_component_identity": inside_a,
+            "destination_component_identity": inside_b,
+            "disposition": RUNTIME.CONTINUATION_DISPOSITION_COMPLETE,
+            "transport_kind": RUNTIME.CONTINUATION_TRANSPORT_SCALAR,
+            "scalar_limits": [0, 0, 0, 0],
+            "boundary_digest": "sha256:" + "aa" * 32,
+        }]))
+        contract = IMAGE.continuation_edge_contract(
+            str(edge_path), roles, closure)
+        edge = dict(contract["edges"][0])
+
+        member = {
+            "component_identity": inside_b,
+            "role_type": roles[0]["role_type"],
+            "method_id": roles[0]["method_id"],
+            "contract_digest": roles[0]["contract_digest"],
+            "content_digest": "sha256:" + "5c" * 32,
+        }
+        edge["destination_content_digest"] = member["content_digest"]
+        chain = RUNTIME.continuation_chain([member], [edge])
+        assert chain["edge_count"] == 1
+        assert len(chain["manifest"]) == RUNTIME.CONTINUATION_MANIFEST_BYTES
+        # The contract digest the image derived is what the kernel receives.
+        body = chain["manifest"][RUNTIME.CONTINUATION_MANIFEST_HEADER.size:]
+        assert body[160:192] == bytes.fromhex(
+            roles[0]["contract_digest"].removeprefix("sha256:"))
+
+        # The same role designated against another closure does not bind.
+        stale = IMAGE.entrypoint_role_contract(
+            str(role_path), closure, "sha256:" + "cd" * 32)
+        assert stale[0]["contract_digest"] != roles[0]["contract_digest"]
+        try:
+            RUNTIME.continuation_chain(
+                [dict(member, contract_digest=stale[0]["contract_digest"])],
+                [edge])
+        except RUNTIME.RuntimeError:
+            pass
+        else:
+            raise AssertionError("a cross-image role contract was bound")
+
+
 def main() -> int:
     bindings = IMAGE.static_call_bindings(parsed())
     assert len(bindings) == 1
@@ -330,6 +394,7 @@ def main() -> int:
         raise AssertionError("missing static-call configuration was accepted")
     check_entrypoint_role_contract()
     check_continuation_edge_contract()
+    check_image_contract_binds_the_runtime_chain()
     return 0
 
 
