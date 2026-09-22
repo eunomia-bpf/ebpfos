@@ -89,7 +89,7 @@ def c_u64_table(name: str, values: Sequence[int]) -> str:
     return f"static const uint64_t {name}[{len(values)}] = {{ {body} }};\n"
 
 
-def continuation_contract(manifest: Mapping[str, Any], image_bytes: int,
+def continuation_contract(manifest: Mapping[str, Any], image: bytes,
                           virtual_base: int) -> dict[str, Any]:
     """The image's own continuation record, or nothing usable.
 
@@ -117,6 +117,7 @@ def continuation_contract(manifest: Mapping[str, Any], image_bytes: int,
             fail(f"continuation {name} is malformed")
     if not segment_bytes:
         fail("continuation manifest segment is empty")
+    image_bytes = len(image)
     if offset + segment_bytes > image_bytes:
         fail("continuation manifest segment lies outside the image")
     edges = record.get("edge_count")
@@ -159,6 +160,25 @@ def continuation_contract(manifest: Mapping[str, Any], image_bytes: int,
                                      "continuation provider content"))
     if role_types != sorted(role_types):
         fail("continuation provider set is not ordered by role")
+    # Authenticate the record against the bytes the image actually carries,
+    # not against itself.  The placed manifest embeds the session digest of
+    # the program set it was built for, so a record copied from another image
+    # -- or left behind by an earlier one -- names a session the segment does
+    # not, and is refused here rather than at dispatch.
+    session = digest_bytes(record.get("session_digest"),
+                           "continuation session")
+    header = target_successor_runtime.CONTINUATION_MANIFEST_HEADER
+    if segment_bytes != target_successor_runtime.CONTINUATION_MANIFEST_BYTES:
+        fail("continuation manifest segment is not the committed kernel size")
+    placed = image[offset:offset + segment_bytes]
+    version, placed_edges, _first, _second, placed_session = header.unpack_from(
+        placed, 0)
+    if version != target_successor_runtime.CONTINUATION_ABI_VERSION:
+        fail("continuation manifest segment has an unknown ABI version")
+    if placed_edges != edges:
+        fail("continuation manifest segment disagrees on its edge count")
+    if placed_session != session:
+        fail("continuation manifest segment is from another program set")
     return {
         "segment_offset": offset,
         "segment_address": virtual_base + offset,
@@ -169,8 +189,7 @@ def continuation_contract(manifest: Mapping[str, Any], image_bytes: int,
         "method_ids": method_ids,
         "components": components,
         "contents": contents,
-        "session_digest": digest_bytes(record.get("session_digest"),
-                                       "continuation session"),
+        "session_digest": session,
         "contract_digest": digest_bytes(contract_digest,
                                         "continuation contract"),
     }
@@ -563,7 +582,7 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     # bounds yields no contract at all, rather than one describing the part
     # that happened to parse.
     continuation = continuation_contract(
-        manifest, runtime_image.stat().st_size, entries["virtual_base"])
+        manifest, runtime_image.read_bytes(), entries["virtual_base"])
     header = """\
 /* Generated from one authenticated self-host successor runtime image. */
 #ifndef EBPFOS_SUCCESSOR_DONOR_CONTRACT_H

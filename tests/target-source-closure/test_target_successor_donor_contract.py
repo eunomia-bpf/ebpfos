@@ -288,6 +288,11 @@ class DonorContractTest(unittest.TestCase):
             MODULE.generate(runtime, self.temporary / "output")
 
 
+import target_successor_runtime as _runtime  # noqa: E402
+
+MANIFEST_BYTES = _runtime.CONTINUATION_MANIFEST_BYTES
+
+
 def digest(seed: int) -> str:
     return "sha256:" + f"{seed:02x}" * 32
 
@@ -303,7 +308,7 @@ def continuation_manifest(providers: int = 2, **overrides: object) -> dict:
     } for index in range(providers)]
     record = {
         "segment_virtual_offset": 0x1000,
-        "segment_bytes": 512,
+        "segment_bytes": MANIFEST_BYTES,
         "edge_count": max(providers - 1, 1),
         "member_count": providers,
         "roles": roles,
@@ -322,20 +327,46 @@ class ContinuationContractTest(unittest.TestCase):
     IMAGE_BYTES = 0x8000
     VIRTUAL_BASE = 0xffffffff90000000
 
-    def derive(self, manifest: dict) -> dict:
-        return MODULE.continuation_contract(
-            manifest, self.IMAGE_BYTES, self.VIRTUAL_BASE)
+    def image_for(self, manifest: dict) -> bytearray:
+        """An image carrying the manifest segment the record describes."""
+        import target_successor_runtime as runtime
+        record = manifest.get("inputs", {}).get("component_continuation")
+        image = bytearray(self.IMAGE_BYTES)
+        if not isinstance(record, dict):
+            return image
+        offset = record.get("segment_virtual_offset")
+        session = record.get("session_digest")
+        if not isinstance(offset, int) or isinstance(offset, bool):
+            return image
+        if not isinstance(session, str) or len(session) != 71:
+            return image
+        placed = bytearray(runtime.CONTINUATION_MANIFEST_HEADER.pack(
+            runtime.CONTINUATION_ABI_VERSION,
+            record.get("edge_count") if isinstance(
+                record.get("edge_count"), int) else 0,
+            0, 0, bytes.fromhex(session.removeprefix("sha256:"))))
+        placed.extend(bytes(runtime.CONTINUATION_MANIFEST_BYTES - len(placed)))
+        if 0 <= offset and offset + len(placed) <= len(image):
+            image[offset:offset + len(placed)] = placed
+        return image
 
-    def refused(self, manifest: dict, needle: str) -> None:
+    def derive(self, manifest: dict, image: bytes | None = None) -> dict:
+        return MODULE.continuation_contract(
+            manifest,
+            bytes(self.image_for(manifest) if image is None else image),
+            self.VIRTUAL_BASE)
+
+    def refused(self, manifest: dict, needle: str,
+                image: bytes | None = None) -> None:
         with self.assertRaisesRegex(MODULE.ContractError, needle):
-            self.derive(manifest)
+            self.derive(manifest, image)
 
     def test_binds_the_segment_and_the_provider_set(self) -> None:
         contract = self.derive(continuation_manifest(3))
         self.assertEqual(contract["segment_offset"], 0x1000)
         self.assertEqual(contract["segment_address"],
                          self.VIRTUAL_BASE + 0x1000)
-        self.assertEqual(contract["segment_bytes"], 512)
+        self.assertEqual(contract["segment_bytes"], MANIFEST_BYTES)
         self.assertEqual(contract["member_count"], 3)
         self.assertEqual(contract["role_types"], [0x100, 0x101, 0x102])
         self.assertEqual(contract["method_ids"], [0, 1, 2])
@@ -402,6 +433,35 @@ class ContinuationContractTest(unittest.TestCase):
         self.refused(continuation_manifest(session_digest="sha256:short"),
                      "continuation session")
 
+    def test_a_segment_from_another_program_set_is_refused(self) -> None:
+        manifest = continuation_manifest(2)
+        image = self.image_for(manifest)
+        # One byte of the placed session digest differs: the record names a
+        # session these bytes were not built for.
+        offset = manifest["inputs"]["component_continuation"][
+            "segment_virtual_offset"]
+        image[offset + 16] ^= 0xff
+        self.refused(manifest, "from another program set", bytes(image))
+
+    def test_a_segment_disagreeing_on_its_edge_count_is_refused(self) -> None:
+        manifest = continuation_manifest(2)
+        image = self.image_for(manifest)
+        offset = manifest["inputs"]["component_continuation"][
+            "segment_virtual_offset"]
+        image[offset + 4] ^= 0x7f
+        self.refused(manifest, "edge count", bytes(image))
+
+    def test_an_unknown_segment_abi_is_refused(self) -> None:
+        manifest = continuation_manifest(2)
+        image = self.image_for(manifest)
+        offset = manifest["inputs"]["component_continuation"][
+            "segment_virtual_offset"]
+        image[offset] = 0xfe
+        self.refused(manifest, "ABI version", bytes(image))
+
+    def test_a_segment_of_the_wrong_size_is_refused(self) -> None:
+        self.refused(continuation_manifest(segment_bytes=MANIFEST_BYTES - 8),
+                     "committed kernel size")
 
 if __name__ == "__main__":
     unittest.main()
