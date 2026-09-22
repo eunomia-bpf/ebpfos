@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
 import sys
+import tempfile
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -39,6 +41,65 @@ def parsed(target_load: bytes = b"\x48\x8b\x50\x10") -> dict[str, object]:
             relocation(26, 4, "__static_call_update", 14),
         ],
     }
+
+
+def check_entrypoint_role_contract() -> None:
+    """Role designation must stay inside this closure and be unambiguous."""
+    inside_a = "sha256:" + "11" * 32
+    inside_b = "sha256:" + "22" * 32
+    outside = "sha256:" + "33" * 32
+    closure = frozenset((inside_a, inside_b))
+    closure_sha = "sha256:" + "ab" * 32
+    with tempfile.TemporaryDirectory() as raw:
+        path = pathlib.Path(raw) / "roles.json"
+
+        def designate(records):
+            path.write_text(json.dumps(records))
+            return IMAGE.entrypoint_role_contract(
+                str(path), closure, closure_sha)
+
+        first = {"component_identity": inside_a, "role_type": 0x5150,
+                 "method_id": 0}
+        second = {"component_identity": inside_b, "role_type": 0x5151,
+                  "method_id": 1}
+        roles = designate([first, second])
+        assert [role["role_type"] for role in roles] == [0x5150, 0x5151]
+        assert roles[0]["contract_digest"] == \
+            IMAGE.entrypoint_role_contract_digest(
+                inside_a, 0x5150, 0, closure_sha)
+        # The digest is closure-bound, so the same role against another image
+        # is a different contract.
+        assert IMAGE.entrypoint_role_contract_digest(
+            inside_a, 0x5150, 0, "sha256:" + "cd" * 32) != \
+            roles[0]["contract_digest"]
+        # Handle and method are both inside the contract.
+        assert IMAGE.entrypoint_role_contract_digest(
+            inside_a, 0x5151, 0, closure_sha) != roles[0]["contract_digest"]
+        assert IMAGE.entrypoint_role_contract_digest(
+            inside_a, 0x5150, 1, closure_sha) != roles[0]["contract_digest"]
+        # Nothing designated places nothing.
+        assert IMAGE.entrypoint_role_contract(None, closure, closure_sha) is None
+
+        refusals = (
+            ("no designation", []),
+            ("a component outside the image",
+             [{"component_identity": outside, "role_type": 0x5150,
+               "method_id": 0}]),
+            ("one component twice", [first, dict(second,
+                                                 component_identity=inside_a)]),
+            ("one handle twice", [first, dict(second, role_type=0x5150)]),
+            ("an unbound handle", [dict(first, role_type=0)]),
+            ("an out-of-range method", [dict(first, method_id=1 << 32)]),
+            ("a truncated identity",
+             [dict(first, component_identity="sha256:11")]),
+            ("an incomplete designation", [{"component_identity": inside_a}]),
+        )
+        for label, records in refusals:
+            try:
+                designate(records)
+            except (IMAGE.ImageError, ValueError):
+                continue
+            raise AssertionError("entrypoint role contract admitted " + label)
 
 
 def main() -> int:
@@ -182,6 +243,7 @@ def main() -> int:
         pass
     else:
         raise AssertionError("missing static-call configuration was accepted")
+    check_entrypoint_role_contract()
     return 0
 
 

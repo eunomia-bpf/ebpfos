@@ -4779,6 +4779,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             value["relocation"] for value in relocations)
         provider_counts = collections.Counter(
             value["provider_kind"] for value in remaining_records)
+        # Designated roles are checked against the symbols this image
+        # actually contains, so a contract naming anything else is
+        # refused before it can be recorded as part of the closure.
+        entrypoint_roles = entrypoint_role_contract(
+            getattr(args, "entrypoint_role_contract", None),
+            frozenset(value["id"] for value in symbols),
+            graph_manifest_sha)
         manifest = {
             "artifact_kind": "ebpfos-target-successor-load-image",
             "format_version": FORMAT_VERSION,
@@ -4796,6 +4803,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 "target_source_closure_sha256": source_component.sha256_file(
                     pathlib.Path(target_source_closure.__file__).resolve()),
                 "component_graph_manifest_sha256": graph_manifest_sha,
+                "entrypoint_role_contract": entrypoint_roles,
                 "canonical_provider_manifest_sha256": source_component.sha256_file(
                     providers_dir / "canonical-provider-closure.manifest.json"),
                 "koperation_closure_manifest_sha256": source_component.sha256_file(
@@ -4926,8 +4934,85 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--llvm-pointer-provenance-vmlinux")
     parser.add_argument("--llvm-pointer-provenance-runtime-base")
     parser.add_argument("--llvm-pointer-provenance-runtime-bytes", type=int)
+    parser.add_argument("--entrypoint-role-contract")
     parser.add_argument("--successor-stack-arena-bytes", type=int, required=True)
     return parser.parse_args(argv)
+
+
+ENTRYPOINT_ROLE_REQUIRED = {"component_identity", "method_id", "role_type"}
+
+
+def entrypoint_role_contract_digest(component_identity: str, role_type: int,
+                                    method_id: int, closure_sha: str) -> str:
+    """Name a role binding for exactly this closure.
+
+    The digest covers the closure it was declared against, so a role contract
+    carried over from another load image names a different value and every
+    later stage that compares it refuses.  That is what makes a stale or
+    cross-image role detectable without any stage having to re-derive the
+    closure it came from.
+    """
+    return source_component.stable_id(
+        "ebpfos-entrypoint-role-contract-v1", closure_sha, component_identity,
+        role_type, method_id)
+
+
+def entrypoint_role_contract(path: str | None, symbol_identities: frozenset,
+                             closure_sha: str) -> list[dict[str, Any]] | None:
+    """Designate closure components as independently verified entrypoints.
+
+    This stage does not build the role programs; it declares which components
+    of *this* closure are allowed to become them and under which handle.  A
+    designation naming a component the image does not contain is refused here
+    rather than surfacing later as an artifact that cannot be bound to
+    anything, and each role's contract digest is derived from the closure so a
+    designation cannot be replayed against a different image.
+    """
+    if not path:
+        return None
+    # One definition of a component id: the runtime already decodes the
+    # descriptor's 16-byte identity for the kernel's continuation edges, and a
+    # second, differently-strict decoder here could designate a role the
+    # manifest could not then name.
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import target_successor_runtime
+
+    records = json.loads(pathlib.Path(path).read_bytes())
+    if not isinstance(records, list) or not records:
+        fail("entrypoint role contract designates no component")
+    if len(records) > target_successor_runtime.CONTINUATION_EDGE_MAX_ENTRIES:
+        fail("entrypoint role contract exceeds the kernel edge bound")
+    roles: list[dict[str, Any]] = []
+    seen_roles: set[int] = set()
+    seen_identities: set[str] = set()
+    for record in records:
+        if not isinstance(record, Mapping) or \
+                set(record) != ENTRYPOINT_ROLE_REQUIRED:
+            fail("entrypoint role designation is incomplete")
+        identity = record["component_identity"]
+        role_type = record["role_type"]
+        method_id = record["method_id"]
+        if (type(role_type) is not int or not 0 < role_type < (1 << 64) or
+                type(method_id) is not int or not 0 <= method_id < (1 << 32)):
+            fail("entrypoint role handle is out of range")
+        target_successor_runtime.continuation_component_id(
+            identity, "entrypoint role identity")
+        if identity not in symbol_identities:
+            fail("entrypoint role names a component outside this load image")
+        if identity in seen_identities:
+            fail("entrypoint role contract designates one component twice")
+        if role_type in seen_roles:
+            fail("entrypoint role contract binds one handle twice")
+        seen_identities.add(identity)
+        seen_roles.add(role_type)
+        roles.append({
+            "component_identity": identity,
+            "role_type": role_type,
+            "method_id": method_id,
+            "contract_digest": entrypoint_role_contract_digest(
+                identity, role_type, method_id, closure_sha),
+        })
+    return roles
 
 
 def main(argv: Sequence[str] | None = None) -> int:
