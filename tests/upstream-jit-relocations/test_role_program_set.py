@@ -29,6 +29,7 @@ def build_artifact(request: bytes, *, translated: bytes, code: bytes = b"\x90" *
                    relocation_kind: int | None = None,
                    version: int = 4, program_id: int = 7,
                    corrupt_magic: bool = False,
+                   relocation_value: int = 0x1234,
                    entry_address: int = 0xFFFFFFFFC0000000) -> bytes:
     """Emit a real artifact in the committed export format."""
     magic = {3: b"EBPFJIT3", 4: b"EBPFJIT4"}[version]
@@ -37,7 +38,7 @@ def build_artifact(request: bytes, *, translated: bytes, code: bytes = b"\x90" *
     relocations = b""
     if relocation_kind is not None:
         relocations = ARTIFACT.RELOCATION.pack(
-            0, relocation_kind, 8, 0x1234, 0, 0, b"\0" * 48)
+            0, relocation_kind, 8, relocation_value, 0, 0, b"\0" * 48)
     exceptions = b""
     head = [
         magic, version, layout.size, 1, 1, program_id, 0,
@@ -191,6 +192,22 @@ def main() -> int:
             pass
         else:
             raise AssertionError("role program set admitted an unreached role")
+        # A call that stays inside this export is self-contained; one that
+        # leaves it has no callee once the set is split into programs.
+        inside = member(30, first,
+                        relocation_kind=ARTIFACT.RELOC_INTERNAL_CALL,
+                        relocation_value=0xFFFFFFFFC0000000)
+        assert resolve([inside], one)[0]["relocations"] == 1
+        outside = member(31, first,
+                         relocation_kind=ARTIFACT.RELOC_INTERNAL_CALL,
+                         relocation_value=0xFFFFFFFFD0000000)
+        try:
+            resolve([outside], one)
+        except BINDING.BindingError:
+            pass
+        else:
+            raise AssertionError("a role program called outside its export")
+
         # The descriptor must be exactly what the runtime consumes.
         image_sha = "sha256:" + "7e" * 32
         manifests = [build_manifest(image_sha), build_manifest(image_sha)]
@@ -245,6 +262,7 @@ def main() -> int:
     print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
           "image_contract_binding=PASS placeholder_refusal=PASS "
           "aggregate_reuse_refusal=PASS abi_refusal=PASS "
+          "self_contained=PASS "
           "runtime_descriptor=PASS native_fallback=0")
     return 0
 

@@ -325,6 +325,13 @@ def role_program_members(contract: Mapping[str, Any],
                        if relocation.kind_name == "undescribed_emission"]
         if undescribed:
             fail("role program carries an operand the emitter could not describe")
+        # A role is loaded as its own program, so a call that leaves this
+        # export has no callee once the set is split apart.
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        import upstream_jit_artifact as _artifact_module
+        escaping = _artifact_module.self_contained_violations(frozen)
+        if escaping:
+            fail("role program is not self-contained: " + escaping[0])
         markers = role_program_placeholders(frozen.translated_bpf)
         if markers:
             fail("role program still contains a discard marker")

@@ -204,3 +204,29 @@ def read_artifact(data: bytes, request: bytes, *, artifact_sha256: str,
                           (cpu0, cpu1, cpu2, cpu3), tag, translated,
                           tuple(functions), tuple(relocations),
                           tuple(exceptions), version_number)
+
+
+def self_contained_violations(artifact: FrozenArtifact) -> list[str]:
+    """Name every operand that stops this export standing on its own.
+
+    An aggregate may call out of any one function because the callee is
+    elsewhere in the same program.  A role program is loaded as its own BPF
+    program, so an internal call that lands outside the functions this export
+    actually carries has no callee after the split and cannot be placed
+    independently, whatever the emitting kernel resolved it to.
+
+    Reported rather than raised: the caller decides whether an export is being
+    read as one member of an aggregate or as a program in its own right.
+    """
+    extents = [(function.address, function.address + len(function.code))
+               for function in artifact.functions]
+    violations = []
+    for relocation in artifact.relocations:
+        if relocation.kind != RELOC_INTERNAL_CALL:
+            continue
+        if not any(start <= relocation.value < end for start, end in extents):
+            violations.append(
+                "internal call at function %d offset %d targets %#x outside "
+                "this export" % (relocation.function_index, relocation.offset,
+                                 relocation.value))
+    return violations
