@@ -472,6 +472,160 @@ def component_probe_prefix(buffer: bytes | bytearray, virtual_base: int,
     fail("canonical CPU entry idle KOperation exceeds probe bound")
 
 
+# The committed kernel continuation ABI, mirrored exactly from
+# `kernel/include/linux/ebpfos.h`.  The runtime serialises what the kernel
+# authenticates, so every constant here is a copy of a committed one rather
+# than a runtime-side choice: a divergence must fail the load instead of being
+# reinterpreted on either side.
+CONTINUATION_ABI_VERSION = 1
+CONTINUATION_DISPOSITION_CONTINUE = 1
+CONTINUATION_DISPOSITION_COMPLETE = 2
+CONTINUATION_DISPOSITION_ERROR = 3
+CONTINUATION_DISPOSITIONS = frozenset((
+    CONTINUATION_DISPOSITION_CONTINUE,
+    CONTINUATION_DISPOSITION_COMPLETE,
+    CONTINUATION_DISPOSITION_ERROR,
+))
+# Scalar is the only transport the kernel defines.  A crossing that would carry
+# a live page or a local mapping is therefore not representable here, which is
+# what keeps `kmap_local_page` lifetime out of the continuation entirely.
+CONTINUATION_TRANSPORT_SCALAR = 1
+CONTINUATION_EDGE_MAX_ENTRIES = 64
+CONTINUATION_SCALAR_SLOTS = 4
+CONTINUATION_COMPONENT_ID_BYTES = 16
+CONTINUATION_DIGEST_BYTES = 32
+CONTINUATION_EDGE = struct.Struct(
+    "<Q16s16sQIIII" + "Q" * CONTINUATION_SCALAR_SLOTS + "32s32s32s")
+CONTINUATION_MANIFEST_HEADER = struct.Struct("<IIII32s")
+CONTINUATION_MANIFEST_BYTES = (CONTINUATION_MANIFEST_HEADER.size +
+                               CONTINUATION_EDGE_MAX_ENTRIES *
+                               CONTINUATION_EDGE.size)
+if CONTINUATION_EDGE.size != 192 or CONTINUATION_MANIFEST_BYTES != 12336:
+    fail("continuation ABI layout does not match the committed kernel struct")
+
+
+def continuation_component_id(identity: Any, label: str) -> bytes:
+    """Return the descriptor's 16-byte component id for a closure identity.
+
+    The image already narrows a `sha256:` closure identity to its leading
+    hex when it needs a machine word (`int(identity[:16], 16)` for the
+    canonical accelerator identity lows).  The kernel descriptor carries
+    `component_id` as 16 bytes and says a 64-bit alias would name a different
+    identity, so the same prefix convention is taken one step wider here
+    rather than a second, narrower identity being invented for the edge.
+    """
+    if not isinstance(identity, str) or not identity.startswith("sha256:"):
+        fail("continuation " + label + " is not a closure identity")
+    digits = identity.removeprefix("sha256:")
+    if len(digits) != 2 * CONTINUATION_DIGEST_BYTES:
+        fail("continuation " + label + " is not a sha256 identity")
+    try:
+        value = bytes.fromhex(digits[:2 * CONTINUATION_COMPONENT_ID_BYTES])
+    except ValueError:
+        fail("continuation " + label + " is not hexadecimal")
+    # The kernel refuses an all-zero identity, so refuse to emit one.
+    if not any(value):
+        fail("continuation " + label + " is the zero identity")
+    return value
+
+
+def continuation_digest(value: Any, label: str) -> bytes:
+    """Return an exact 32-byte digest the kernel will compare verbatim."""
+    if not isinstance(value, str):
+        fail("continuation " + label + " is not recorded")
+    digits = value.removeprefix("sha256:")
+    if len(digits) != 2 * CONTINUATION_DIGEST_BYTES:
+        fail("continuation " + label + " is not a sha256 digest")
+    try:
+        return bytes.fromhex(digits)
+    except ValueError:
+        fail("continuation " + label + " is not hexadecimal")
+    return b""
+
+
+def continuation_edge_bytes(edge: Mapping[str, Any], ordinal: int) -> bytes:
+    """Serialise one authenticated continuation edge, fail-closed.
+
+    Every field is required and every value is checked against the committed
+    kernel bounds before it is packed.  Nothing is defaulted: an edge that does
+    not name its destination role, method, disposition and digests is a refusal
+    rather than a partially-filled record the kernel would then reject with far
+    less context.
+    """
+    required = {
+        "boundary_digest", "destination_component_identity",
+        "destination_contract_digest", "destination_content_digest",
+        "destination_method_id", "destination_role_type", "disposition",
+        "scalar_limits", "source_component_identity", "transport_kind",
+    }
+    if not isinstance(edge, Mapping) or set(edge) != required:
+        fail("continuation edge record is incomplete")
+    if edge["transport_kind"] != CONTINUATION_TRANSPORT_SCALAR:
+        fail("continuation edge transport is not the kernel's scalar transport")
+    if edge["disposition"] not in CONTINUATION_DISPOSITIONS:
+        fail("continuation edge disposition is not a kernel disposition")
+    role = edge["destination_role_type"]
+    method = edge["destination_method_id"]
+    if (type(role) is not int or not 0 < role < (1 << 64) or
+            type(method) is not int or not 0 <= method < (1 << 32)):
+        fail("continuation edge destination binding is out of range")
+    limits = edge["scalar_limits"]
+    if (not isinstance(limits, Sequence) or isinstance(limits, (str, bytes)) or
+            len(limits) != CONTINUATION_SCALAR_SLOTS or
+            any(type(value) is not int or not 0 <= value < (1 << 64)
+                for value in limits)):
+        fail("continuation edge scalar limits are not the kernel's slot set")
+    source = continuation_component_id(
+        edge["source_component_identity"], "source component identity")
+    destination = continuation_component_id(
+        edge["destination_component_identity"],
+        "destination component identity")
+    if source == destination:
+        fail("continuation edge crosses from a component to itself")
+    return CONTINUATION_EDGE.pack(
+        ordinal, source, destination, role, method, edge["disposition"],
+        CONTINUATION_TRANSPORT_SCALAR, 0, *limits,
+        continuation_digest(edge["boundary_digest"], "boundary digest"),
+        continuation_digest(edge["destination_content_digest"],
+                            "destination content digest"),
+        continuation_digest(edge["destination_contract_digest"],
+                            "destination contract digest"))
+
+
+def continuation_manifest_bytes(edges: Sequence[Mapping[str, Any]],
+                                session_digest: str) -> bytes:
+    """Serialise the authenticated continuation manifest for this image.
+
+    Ordinals are assigned here, densely and in the order the caller
+    authenticated, so the manifest cannot carry a gap or a duplicate that the
+    kernel would have to interpret.  Unused edge slots stay zero, which the
+    kernel reads as absent rather than as a permissive wildcard.
+    """
+    if not isinstance(edges, Sequence) or isinstance(edges, (str, bytes)):
+        fail("continuation manifest edges are not a sequence")
+    if not edges:
+        fail("continuation manifest carries no authenticated edge")
+    if len(edges) > CONTINUATION_EDGE_MAX_ENTRIES:
+        fail("continuation manifest exceeds the kernel edge bound")
+    packed = bytearray(CONTINUATION_MANIFEST_HEADER.pack(
+        CONTINUATION_ABI_VERSION, len(edges), 0, 0,
+        continuation_digest(session_digest, "session digest")))
+    seen = set()
+    for ordinal, edge in enumerate(edges):
+        key = (edge.get("source_component_identity"),
+               edge.get("destination_component_identity"),
+               edge.get("destination_method_id"))
+        if key in seen:
+            fail("continuation manifest repeats one authenticated crossing")
+        seen.add(key)
+        packed.extend(continuation_edge_bytes(edge, ordinal))
+    packed.extend(bytes(CONTINUATION_EDGE.size *
+                        (CONTINUATION_EDGE_MAX_ENTRIES - len(edges))))
+    if len(packed) != CONTINUATION_MANIFEST_BYTES:
+        fail("continuation manifest is not the committed kernel size")
+    return bytes(packed)
+
+
 def upstream_jit_binding_summary(path: str | None, image_sha: str) \
         -> dict[str, Any] | None:
     """Consume the upstream compiler's binding report for this exact image.

@@ -15,6 +15,118 @@ import target_successor_runtime as RUNTIME  # noqa: E402
 import target_successor_executor as EXECUTOR  # noqa: E402
 
 
+def kernel_continuation_edge_layout() -> tuple[int, dict[str, int]]:
+    """Derive the edge offsets from the committed kernel header itself.
+
+    The runtime mirrors `struct ebpfos_continuation_edge` by hand, so this
+    reads the committed declaration and recomputes the C layout rather than
+    trusting the mirror.  If the kernel struct is reordered or widened, the
+    packing below stops matching and this test fails instead of the image
+    silently handing the kernel a differently-shaped manifest.
+    """
+    header = (ROOT / "kernel/include/linux/ebpfos.h").read_text()
+    start = header.index("struct ebpfos_continuation_edge {")
+    body = header[start:header.index("\n};", start)]
+    widths = {"u64": 8, "u32": 4, "u8": 1}
+    offset = 0
+    offsets: dict[str, int] = {}
+    for line in body.splitlines()[1:]:
+        field = line.split("/*")[0].strip().rstrip(";")
+        if not field or " " not in field:
+            continue
+        kind, name = field.split(None, 1)
+        if kind not in widths:
+            continue
+        count = 1
+        if "[" in name:
+            name, _, extent = name.partition("[")
+            extent = extent.rstrip("]")
+            count = (RUNTIME.CONTINUATION_SCALAR_SLOTS
+                     if not extent.isdigit() else int(extent))
+        width = widths[kind]
+        offset += -offset % width
+        offsets[name] = offset
+        offset += width * count
+    return offset + -offset % 8, offsets
+
+
+def check_continuation_manifest() -> None:
+    """The serialised manifest must be byte-exact for the committed ABI."""
+    size, offsets = kernel_continuation_edge_layout()
+    assert size == RUNTIME.CONTINUATION_EDGE.size, (size, offsets)
+    source = "sha256:" + "11" * 32
+    destination = "sha256:" + "22" * 32
+    edge = {
+        "source_component_identity": source,
+        "destination_component_identity": destination,
+        "destination_role_type": 0x5150,
+        "destination_method_id": 3,
+        "disposition": RUNTIME.CONTINUATION_DISPOSITION_CONTINUE,
+        "transport_kind": RUNTIME.CONTINUATION_TRANSPORT_SCALAR,
+        "scalar_limits": [131072, 4096, 0, 0],
+        "boundary_digest": "sha256:" + "aa" * 32,
+        "destination_content_digest": "sha256:" + "bb" * 32,
+        "destination_contract_digest": "sha256:" + "cc" * 32,
+    }
+    manifest = RUNTIME.continuation_manifest_bytes(
+        [edge], "sha256:" + "dd" * 32)
+    assert len(manifest) == RUNTIME.CONTINUATION_MANIFEST_BYTES
+    version, count, flags, reserved = struct.unpack_from("<IIII", manifest, 0)
+    assert (version, count, flags, reserved) == (
+        RUNTIME.CONTINUATION_ABI_VERSION, 1, 0, 0)
+    body = manifest[RUNTIME.CONTINUATION_MANIFEST_HEADER.size:]
+    # Each value must land at the offset the committed kernel header implies.
+    assert struct.unpack_from("<Q", body, offsets["ordinal"])[0] == 0
+    assert body[offsets["source_component_id"]:
+                offsets["source_component_id"] + 16] == \
+        bytes.fromhex("11" * 16)
+    assert body[offsets["destination_component_id"]:
+                offsets["destination_component_id"] + 16] == \
+        bytes.fromhex("22" * 16)
+    assert struct.unpack_from(
+        "<Q", body, offsets["destination_role_type"])[0] == 0x5150
+    assert struct.unpack_from(
+        "<I", body, offsets["destination_method_id"])[0] == 3
+    assert struct.unpack_from("<I", body, offsets["transport_kind"])[0] == \
+        RUNTIME.CONTINUATION_TRANSPORT_SCALAR
+    assert struct.unpack_from("<I", body, offsets["reserved"])[0] == 0
+    assert struct.unpack_from(
+        "<Q", body, offsets["scalar_limit"])[0] == 131072
+    assert body[offsets["boundary_digest"]:
+                offsets["boundary_digest"] + 32] == bytes.fromhex("aa" * 32)
+    # Unused slots stay zero so the kernel reads them as absent.
+    assert not any(manifest[RUNTIME.CONTINUATION_MANIFEST_HEADER.size +
+                            RUNTIME.CONTINUATION_EDGE.size:])
+    refusals = (
+        ("raw pointer transport", dict(edge, transport_kind=2)),
+        ("unknown disposition", dict(edge, disposition=9)),
+        ("truncated identity", dict(edge, source_component_identity="sha256:11")),
+        ("zero identity",
+         dict(edge, source_component_identity="sha256:" + "00" * 32)),
+        ("self crossing",
+         dict(edge, destination_component_identity=source)),
+        ("unbound role", dict(edge, destination_role_type=0)),
+        ("wrong slot count", dict(edge, scalar_limits=[1, 2, 3])),
+        ("short digest", dict(edge, boundary_digest="sha256:beef")),
+    )
+    for label, broken in refusals:
+        try:
+            RUNTIME.continuation_manifest_bytes(
+                [broken], "sha256:" + "dd" * 32)
+        except RUNTIME.RuntimeError:
+            continue
+        raise AssertionError("continuation manifest admitted " + label)
+    for label, edges in (("no edge", []),
+                         ("over the kernel bound",
+                          [edge] * (RUNTIME.CONTINUATION_EDGE_MAX_ENTRIES + 1)),
+                         ("a repeated crossing", [edge, dict(edge)])):
+        try:
+            RUNTIME.continuation_manifest_bytes(edges, "sha256:" + "dd" * 32)
+        except RUNTIME.RuntimeError:
+            continue
+        raise AssertionError("continuation manifest admitted " + label)
+
+
 def main() -> int:
     base = 0xFFFFFFFF90000000
     image = bytearray(32)
@@ -422,6 +534,7 @@ def main() -> int:
         pass
     else:
         raise AssertionError("overflowing PC32 relocation was admitted")
+    check_continuation_manifest()
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
           "section_call_identity=PASS "
           "upstream_kfunc_defer=PASS "
@@ -430,7 +543,8 @@ def main() -> int:
           "generated_component_koperation_probe=PASS "
           "compiled_different_digest_replacement=PASS "
           "cr3_page_tables=PASS "
-          "wx_resources=PASS native_fallback=0")
+          "wx_resources=PASS continuation_manifest=PASS "
+          "native_fallback=0")
     return 0
 
 
