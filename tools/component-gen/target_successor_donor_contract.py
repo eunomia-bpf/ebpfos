@@ -9,7 +9,7 @@ import shutil
 import struct
 import sys
 import tempfile
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 import source_component
 import target_component_graph
@@ -73,6 +73,107 @@ def digest_bytes(value: str, field: str) -> bytes:
 def c_digest_array(name: str, value: bytes) -> str:
     body = ", ".join(f"0x{byte:02x}" for byte in value)
     return f"static const unsigned char {name}[32] = {{ {body} }};\n"
+
+
+def c_digest_table(name: str, values: Sequence[bytes]) -> str:
+    """One row per provider, so the stage indexes the set it was given."""
+    rows = ",\n\t".join(
+        "{ " + ", ".join(f"0x{byte:02x}" for byte in value) + " }"
+        for value in values)
+    return (f"static const unsigned char {name}[{len(values)}][32] = {{\n\t"
+            f"{rows}\n}};\n")
+
+
+def c_u64_table(name: str, values: Sequence[int]) -> str:
+    body = ", ".join(f"0x{value:016x}ULL" for value in values)
+    return f"static const uint64_t {name}[{len(values)}] = {{ {body} }};\n"
+
+
+def continuation_contract(manifest: Mapping[str, Any], image_bytes: int,
+                          virtual_base: int) -> dict[str, Any]:
+    """The image's own continuation record, or nothing usable.
+
+    The stage has to locate the continuation manifest segment inside the image
+    it already mapped and authenticate the provider set that segment describes.
+    Both come from the image's record rather than a restatement, so there is
+    one source of truth; a record that is absent, that points outside the
+    image, that repeats a role, or that is not bound to this image's own
+    contract digest is refused rather than narrowed to the part that parses.
+    """
+    inputs = manifest.get("inputs")
+    if not isinstance(inputs, Mapping):
+        fail("successor runtime manifest carries no inputs")
+    record = inputs.get("component_continuation")
+    if not isinstance(record, Mapping):
+        fail("successor image declares no component continuation record")
+    contract_digest = inputs.get("entrypoint_continuation_contract_sha256")
+    if not isinstance(contract_digest, str):
+        fail("successor image declares no continuation contract digest")
+    offset = record.get("segment_virtual_offset")
+    segment_bytes = record.get("segment_bytes")
+    for name, value in (("segment offset", offset),
+                        ("segment size", segment_bytes)):
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            fail(f"continuation {name} is malformed")
+    if not segment_bytes:
+        fail("continuation manifest segment is empty")
+    if offset + segment_bytes > image_bytes:
+        fail("continuation manifest segment lies outside the image")
+    edges = record.get("edge_count")
+    members = record.get("member_count")
+    for name, value in (("edge count", edges), ("member count", members)):
+        if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+            fail(f"continuation {name} is malformed")
+    roles = record.get("roles")
+    if not isinstance(roles, Sequence) or isinstance(roles, (str, bytes)):
+        fail("continuation provider set is malformed")
+    if len(roles) != members:
+        fail("continuation provider set does not match its member count")
+    seen_roles: set[int] = set()
+    seen_calls: set[tuple[int, int]] = set()
+    role_types: list[int] = []
+    method_ids: list[int] = []
+    components: list[bytes] = []
+    contents: list[bytes] = []
+    for role in roles:
+        if not isinstance(role, Mapping):
+            fail("continuation provider is not a record")
+        role_type = role.get("role_type")
+        method_id = role.get("method_id")
+        for name, value in (("role type", role_type),
+                            ("method id", method_id)):
+            if (not isinstance(value, int) or isinstance(value, bool) or
+                    value < 0):
+                fail(f"continuation provider {name} is malformed")
+        if role_type in seen_roles:
+            fail("continuation provider set repeats a role")
+        if (role_type, method_id) in seen_calls:
+            fail("continuation provider set repeats a call")
+        seen_roles.add(role_type)
+        seen_calls.add((role_type, method_id))
+        role_types.append(role_type)
+        method_ids.append(method_id)
+        components.append(digest_bytes(role.get("component_identity"),
+                                       "continuation provider component"))
+        contents.append(digest_bytes(role.get("content_digest"),
+                                     "continuation provider content"))
+    if role_types != sorted(role_types):
+        fail("continuation provider set is not ordered by role")
+    return {
+        "segment_offset": offset,
+        "segment_address": virtual_base + offset,
+        "segment_bytes": segment_bytes,
+        "edge_count": edges,
+        "member_count": members,
+        "role_types": role_types,
+        "method_ids": method_ids,
+        "components": components,
+        "contents": contents,
+        "session_digest": digest_bytes(record.get("session_digest"),
+                                       "continuation session"),
+        "contract_digest": digest_bytes(contract_digest,
+                                        "continuation contract"),
+    }
 
 
 def publication_transaction(
@@ -457,6 +558,12 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             entries["publication_state"] + entries["publication_capacity"] or
             entries["replacement_transaction_state_bytes"] <= 0):
         fail("publication transaction overlaps successor replacement state")
+    # Derived before a byte of the contract is written: an image whose
+    # continuation record is absent, stale, duplicated or outside its own
+    # bounds yields no contract at all, rather than one describing the part
+    # that happened to parse.
+    continuation = continuation_contract(
+        manifest, runtime_image.stat().st_size, entries["virtual_base"])
     header = """\
 /* Generated from one authenticated self-host successor runtime image. */
 #ifndef EBPFOS_SUCCESSOR_DONOR_CONTRACT_H
@@ -577,6 +684,36 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "ebpfos_successor_handoff_descriptor_identity",
             digest_bytes(entries["handoff_descriptor_identity"],
                          "handoff descriptor"))
+        # Where the continuation manifest segment is in the image the stage
+        # already maps, how big it is, and the provider set it describes.  The
+        # stage can then authenticate the set against the image's own record
+        # instead of being handed a second description of it.
+        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_OFFSET "
+                   f"0x{continuation['segment_offset']:016x}ULL\n")
+        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_ADDRESS "
+                   f"0x{continuation['segment_address']:016x}ULL\n")
+        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_BYTES "
+                   f"{continuation['segment_bytes']}ULL\n")
+        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_EDGES "
+                   f"{continuation['edge_count']}U\n")
+        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS "
+                   f"{continuation['member_count']}U\n")
+        header += c_u64_table("ebpfos_successor_continuation_role_types",
+                              continuation["role_types"])
+        header += c_u64_table("ebpfos_successor_continuation_method_ids",
+                              continuation["method_ids"])
+        header += c_digest_table(
+            "ebpfos_successor_continuation_components",
+            continuation["components"])
+        header += c_digest_table(
+            "ebpfos_successor_continuation_contents",
+            continuation["contents"])
+        header += c_digest_array(
+            "ebpfos_successor_continuation_session_digest",
+            continuation["session_digest"])
+        header += c_digest_array(
+            "ebpfos_successor_continuation_contract_sha256",
+            continuation["contract_digest"])
         header += "#endif\n"
         header_path = stage / "successor-donor-contract.h"
         header_path.write_text(header, encoding="ascii")

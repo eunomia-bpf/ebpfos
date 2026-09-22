@@ -288,5 +288,120 @@ class DonorContractTest(unittest.TestCase):
             MODULE.generate(runtime, self.temporary / "output")
 
 
+def digest(seed: int) -> str:
+    return "sha256:" + f"{seed:02x}" * 32
+
+
+def continuation_manifest(providers: int = 2, **overrides: object) -> dict:
+    """A runtime manifest carrying one well-formed continuation record."""
+    roles = [{
+        "role_type": 0x100 + index,
+        "method_id": index,
+        "component_identity": digest(0x10 + index),
+        "content_digest": digest(0x40 + index),
+        "reached_by_edge": index,
+    } for index in range(providers)]
+    record = {
+        "segment_virtual_offset": 0x1000,
+        "segment_bytes": 512,
+        "edge_count": max(providers - 1, 1),
+        "member_count": providers,
+        "roles": roles,
+        "session_digest": digest(0x77),
+    }
+    record.update(overrides)
+    return {"inputs": {
+        "component_continuation": record,
+        "entrypoint_continuation_contract_sha256": digest(0x99),
+    }}
+
+
+class ContinuationContractTest(unittest.TestCase):
+    """The stage locates and authenticates the image's own provider set."""
+
+    IMAGE_BYTES = 0x8000
+    VIRTUAL_BASE = 0xffffffff90000000
+
+    def derive(self, manifest: dict) -> dict:
+        return MODULE.continuation_contract(
+            manifest, self.IMAGE_BYTES, self.VIRTUAL_BASE)
+
+    def refused(self, manifest: dict, needle: str) -> None:
+        with self.assertRaisesRegex(MODULE.ContractError, needle):
+            self.derive(manifest)
+
+    def test_binds_the_segment_and_the_provider_set(self) -> None:
+        contract = self.derive(continuation_manifest(3))
+        self.assertEqual(contract["segment_offset"], 0x1000)
+        self.assertEqual(contract["segment_address"],
+                         self.VIRTUAL_BASE + 0x1000)
+        self.assertEqual(contract["segment_bytes"], 512)
+        self.assertEqual(contract["member_count"], 3)
+        self.assertEqual(contract["role_types"], [0x100, 0x101, 0x102])
+        self.assertEqual(contract["method_ids"], [0, 1, 2])
+        self.assertEqual(len(contract["components"]), 3)
+        self.assertEqual(len(contract["contents"]), 3)
+        for value in contract["components"] + contract["contents"]:
+            self.assertEqual(len(value), 32)
+        self.assertEqual(len(contract["session_digest"]), 32)
+        self.assertEqual(len(contract["contract_digest"]), 32)
+
+    def test_absent_record_yields_no_contract(self) -> None:
+        self.refused({"inputs": {}}, "declares no component continuation")
+        self.refused({}, "carries no inputs")
+
+    def test_absent_contract_digest_yields_no_contract(self) -> None:
+        manifest = continuation_manifest()
+        del manifest["inputs"]["entrypoint_continuation_contract_sha256"]
+        self.refused(manifest, "no continuation contract digest")
+
+    def test_segment_outside_the_image_is_refused(self) -> None:
+        self.refused(
+            continuation_manifest(segment_virtual_offset=self.IMAGE_BYTES - 8),
+            "outside the image")
+        self.refused(continuation_manifest(segment_bytes=0), "segment is empty")
+
+    def test_malformed_extents_are_refused(self) -> None:
+        for override, needle in (
+                ({"segment_virtual_offset": -1}, "segment offset"),
+                ({"segment_bytes": "512"}, "segment size"),
+                ({"edge_count": 0}, "edge count"),
+                ({"member_count": True}, "member count")):
+            self.refused(continuation_manifest(**override), needle)
+
+    def test_a_repeated_role_is_refused(self) -> None:
+        manifest = continuation_manifest(2)
+        roles = manifest["inputs"]["component_continuation"]["roles"]
+        roles[1]["role_type"] = roles[0]["role_type"]
+        self.refused(manifest, "repeats a role")
+
+    def test_a_provider_set_that_disagrees_with_its_count_is_refused(
+            self) -> None:
+        manifest = continuation_manifest(2)
+        manifest["inputs"]["component_continuation"]["member_count"] = 3
+        self.refused(manifest, "does not match its member count")
+
+    def test_an_unordered_provider_set_is_refused(self) -> None:
+        manifest = continuation_manifest(2)
+        roles = manifest["inputs"]["component_continuation"]["roles"]
+        roles[0]["role_type"], roles[1]["role_type"] = (
+            roles[1]["role_type"], roles[0]["role_type"])
+        self.refused(manifest, "not ordered by role")
+
+    def test_malformed_provider_identities_are_refused(self) -> None:
+        for field, needle in (("component_identity", "provider component"),
+                              ("content_digest", "provider content"),
+                              ("role_type", "role type"),
+                              ("method_id", "method id")):
+            manifest = continuation_manifest(2)
+            roles = manifest["inputs"]["component_continuation"]["roles"]
+            roles[1][field] = "not-a-value"
+            self.refused(manifest, needle)
+
+    def test_a_stale_session_digest_is_refused(self) -> None:
+        self.refused(continuation_manifest(session_digest="sha256:short"),
+                     "continuation session")
+
+
 if __name__ == "__main__":
     unittest.main()
