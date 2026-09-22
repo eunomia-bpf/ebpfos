@@ -24,6 +24,26 @@ tests="$root/tests/component-closure-entrypoints"
 work=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-dispatch-kvm.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 
+trust_fail() {
+	printf 'COMPONENT_PACKAGE_DISPATCH_TRUST_FAIL %s\n' "$1" >&2
+	exit 1
+}
+
+embedded_cert="$kernel_out/kernel/ebpfos/ebpfos_x509_certificate_list"
+[ -s "$embedded_cert" ] || trust_fail "embedded_certificate_missing"
+openssl x509 -in "$cert" -outform DER -out "$work/supplied-cert.der" \
+	2>/dev/null || trust_fail "supplied_certificate_invalid"
+cmp -s "$embedded_cert" "$work/supplied-cert.der" ||
+	trust_fail "certificate_mismatch"
+openssl x509 -in "$cert" -pubkey -noout 2>/dev/null |
+	openssl pkey -pubin -outform DER -out "$work/cert-public.der" \
+	2>/dev/null || trust_fail "certificate_public_key_invalid"
+openssl pkey -in "$key" -pubout -outform DER -out "$work/key-public.der" \
+	2>/dev/null || trust_fail "private_key_invalid"
+cmp -s "$work/cert-public.der" "$work/key-public.der" ||
+	trust_fail "private_key_mismatch"
+printf 'COMPONENT_PACKAGE_DISPATCH_TRUST_PASS identity=embedded-root\n'
+
 for name in dispatch caller-dispatch; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -I"$root/components/include" \
 		-Wall -Wextra -Werror -c "$tests/$name.bpf.c" \
