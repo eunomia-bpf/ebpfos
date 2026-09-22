@@ -91,6 +91,18 @@ def record(crossings, **overrides):
     return boundary
 
 
+def direct_call(callee, ordinal=80):
+    return {
+        "callee": callee,
+        "effect_kind": "direct-call",
+        "first_instruction_ordinal": ordinal,
+        "mapping_ownership": False,
+        "resource_release": False,
+        "site_count": 1,
+        "unresolved": False,
+    }
+
+
 class ContinuationTransportTest(unittest.TestCase):
     def test_scalar_cut_becomes_a_bounded_transport_candidate(self):
         """A resolved 32-bit cursor carries its width as an inclusive limit."""
@@ -430,8 +442,9 @@ class ContinuationEdgeContractTest(unittest.TestCase):
         the honest contract is empty. Filling it with a plausible destination
         would state where control transfers without evidence.
         """
-        self.assertEqual(
-            request.authenticated_continuation_destinations({}), {})
+        source = "sha256:" + "1a" * 32
+        self.assertEqual(request.authenticated_continuation_destinations(
+            [record([crossing()])], {source: ["source_loop"]}, [source]), {})
         self.assertEqual(request.continuation_edge_contract(
             [record([crossing()])], {"sha256:a": ["source_loop"]}, {}), [])
 
@@ -442,7 +455,7 @@ class ContinuationEdgeContractTest(unittest.TestCase):
         destination = "sha256:" + "2b" * 32
         emitted = request.continuation_edge_contract(
             [boundary], {source: ["source_loop"]},
-            {boundary["identity"]: destination})
+            {boundary["identity"]: [destination]})
         self.assertEqual(len(emitted), 1)
         edge = emitted[0]
         self.assertEqual(set(edge), request.CONTINUATION_EDGE_CONTRACT_REQUIRED)
@@ -461,14 +474,16 @@ class ContinuationEdgeContractTest(unittest.TestCase):
         identity = "sha256:" + "1a" * 32
         self.assertEqual(request.continuation_edge_contract(
             [boundary], {identity: ["source_loop"]},
-            {boundary["identity"]: identity}), [])
+            {boundary["identity"]: [identity]}), [])
 
-    def test_a_cut_outside_the_closure_is_omitted(self):
+    def test_a_cut_outside_the_closure_is_refused(self):
         """An endpoint the closure does not contain cannot be named."""
         boundary = record([crossing()])
-        self.assertEqual(request.continuation_edge_contract(
-            [boundary], {"sha256:" + "1a" * 32: ["other_function"]},
-            {boundary["identity"]: "sha256:" + "2b" * 32}), [])
+        with self.assertRaisesRegex(request.RequestError,
+                                    "source identity is missing"):
+            request.continuation_edge_contract(
+                [boundary], {"sha256:" + "1a" * 32: ["other_function"]},
+                {boundary["identity"]: ["sha256:" + "2b" * 32]})
 
     def test_refused_cuts_never_reach_the_contract(self):
         """A cut P2 cannot transport has no edge, whatever destinations exist."""
@@ -478,34 +493,46 @@ class ContinuationEdgeContractTest(unittest.TestCase):
         boundary = record([live])
         self.assertEqual(request.continuation_edge_contract(
             [boundary], {"sha256:" + "1a" * 32: ["source_loop"]},
-            {boundary["identity"]: "sha256:" + "2b" * 32}), [])
+            {boundary["identity"]: ["sha256:" + "2b" * 32]}), [])
 
-    def test_an_ambiguous_destination_is_refused(self):
-        """Two different components for one boundary is not a decision."""
-        boundary = record([crossing()])
-        provenance = {"continuation_boundary_destinations": [
-            {"boundary_identity": boundary["identity"],
-             "destination_component_identity": "sha256:" + "2b" * 32},
-            {"boundary_identity": boundary["identity"],
-             "destination_component_identity": "sha256:" + "3c" * 32},
-        ]}
+    def test_an_ambiguous_alias_is_refused(self):
+        """One symbol cannot authenticate two different components."""
+        source = "sha256:" + "1a" * 32
+        other = "sha256:" + "2b" * 32
         with self.assertRaisesRegex(request.RequestError,
-                                    "destination is ambiguous"):
-            request.authenticated_continuation_destinations(provenance)
+                                    "component alias is ambiguous"):
+            request.authenticated_continuation_destinations(
+                [record([crossing()])],
+                {source: ["source_loop"], other: ["source_loop"]})
 
-    def test_a_malformed_destination_record_is_refused(self):
-        for provenance in (
-                {"continuation_boundary_destinations": [
-                    {"boundary_identity": "", "destination_component_identity":
-                     "sha256:" + "2b" * 32}]},
-                {"continuation_boundary_destinations": [
-                    {"boundary_identity": "b:1",
-                     "destination_component_identity": "not-a-digest"}]},
-                {"continuation_boundary_destinations": ["not-a-mapping"]},
-                {"continuation_boundary_destinations": "not-a-list"}):
-            with self.assertRaisesRegex(
-                    request.RequestError, "continuation boundary destination"):
-                request.authenticated_continuation_destinations(provenance)
+    def test_multiple_authenticated_destinations_emit_matching_roles_and_edges(self):
+        source = "sha256:" + "1a" * 32
+        first = "sha256:" + "2b" * 32
+        second = "sha256:" + "3c" * 32
+        aliases = {source: ["source_loop"], first: ["callee_a"],
+                   second: ["callee_b"]}
+        boundary = record([crossing()], ordered_effects=[
+            direct_call("callee_b", 81), direct_call("callee_a", 82)])
+        destinations = request.authenticated_continuation_destinations(
+            [boundary], aliases, list(aliases))
+        self.assertEqual(destinations[boundary["identity"]], [first, second])
+        edges = request.continuation_edge_contract(
+            [boundary], aliases, destinations)
+        roles = request.entrypoint_role_designation(
+            [boundary], destinations, aliases)
+        self.assertEqual([edge["destination_component_identity"]
+                          for edge in edges], [first, second])
+        self.assertEqual([role["component_identity"] for role in roles],
+                         [first, second])
+
+    def test_a_missing_direct_callee_identity_is_refused(self):
+        source = "sha256:" + "1a" * 32
+        boundary = record([crossing()],
+                          ordered_effects=[direct_call("not_in_closure")])
+        with self.assertRaisesRegex(request.RequestError,
+                                    "destination identity is missing"):
+            request.authenticated_continuation_destinations(
+                [boundary], {source: ["source_loop"]}, [source])
 
 
 class KernelValidatorMirror:
