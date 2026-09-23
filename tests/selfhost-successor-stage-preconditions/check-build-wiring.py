@@ -41,10 +41,16 @@ for variable, option in (
          "--entrypoint-program-set"),
         ("SELFHOST_SUCCESSOR_CONTINUATION_EDGES", "--continuation-edges")):
     assert re.search(rf"^{variable} \?=.*$", makefile, re.MULTILINE)
-    check_target = preflight if variable.endswith("CONTRACT") else role_source
-    assert f'test -s "$({variable})"' in check_target
     target = makefile if variable.endswith("CONTRACT") else recipe
     assert f'{option} "$({variable})"' in target
+
+load_image = re.search(
+    r"^selfhost-successor-load-image:.*?"
+    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
+assert load_image
+load_recipe = load_image.group(0)
+assert "$(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR))" in load_recipe
+assert "authenticated entrypoint role contract is required" not in load_recipe
 
 assert "--cpu-count 4" in recipe
 assert "selfhost-successor-component-inputs" in recipe.splitlines()[0]
