@@ -7026,12 +7026,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             # compiler-guest reference left, so the image never offers an entry
             # into code whose absolute operands do not resolve here.
             "upstream_jit_native_entry": (
-                upstream_jit_native["entry_image_address"]
-                if upstream_jit_native and upstream_jit_native["entry_capable"]
-                else None),
+                next((member["entry_image_address"] for member in placed_members
+                      if member["entry_capable"]), None)
+                if upstream_jit_native else None),
             "upstream_jit_native_functions": (
-                [value["image_address"]
-                 for value in upstream_jit_native["functions"]]
+                [value["image_address"] for member in placed_members
+                 for value in member["functions"]]
                 if upstream_jit_native else []),
             "busybox_launch_component":
                 busybox_launch_component["virtual_address"],
@@ -7720,14 +7720,11 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                                          "components_projection_divergent"]))),
                 "native": ("the upstream verifier/JIT segment is absent"
                            if upstream_jit_native is None else
-                           "the upstream verifier/JIT functions are placed at "
-                           "%#x with the compiler page offset preserved; "
-                           "entry_capable=%s%s" % (
-                               upstream_jit_native["image_base"],
-                               upstream_jit_native["entry_capable"],
-                               "" if upstream_jit_native["entry_capable"] else
-                               " because " + "; ".join(
-                                   upstream_jit_native["entry_blocked_by"]))),
+                           "the upstream verifier/JIT functions are placed "
+                           "in %d independent segment(s), %d enterable" % (
+                               len(placed_members),
+                               sum(bool(member["entry_capable"])
+                                   for member in placed_members))),
                 "publication": "CPU roots and page tables are not yet switched",
                 "allocator": "compiled SLUB cache/sheaf/vmemmap and Linux buddy/zone/zonelist/PCP state own disjoint successor page intervals",
                 "process_mm": "the compiled init_task/init_mm/init_stack root is successor-owned and init_mm.pgd is rebound; the typed application migration arena is empty until donor state capture",
