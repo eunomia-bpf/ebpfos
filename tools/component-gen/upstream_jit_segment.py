@@ -154,6 +154,36 @@ def external_dependencies(translated: bytes) -> dict[str, Any]:
     }
 
 
+def dead_pseudo_map_load(translated: bytes, index: int) -> bool:
+    """Recognize a map load overwritten on its sole straight-line exit."""
+    count = len(translated) // 8
+    if index < 1 or index >= count:
+        return False
+    code, registers, _, _ = INSTRUCTION.unpack_from(
+        translated, (index - 1) * 8)
+    continuation = INSTRUCTION.unpack_from(translated, index * 8)
+    if (code != BPF_LD_IMM64 or registers >> 4 != 1 or
+            continuation[:3] != (0, 0, 0)):
+        return False
+    destination = registers & 15
+    for position in range(index + 1, count):
+        code, registers, _, _ = INSTRUCTION.unpack_from(
+            translated, position * 8)
+        dst, src = registers & 15, registers >> 4
+        if code in (0xb4, 0xb7):  # MOV32/MOV64 immediate
+            if dst == destination:
+                return True
+        elif code in (0xbc, 0xbf, 0x61, 0x69, 0x71, 0x79):
+            # MOV register or LDX reads src and overwrites dst.
+            if src == destination:
+                return False
+            if dst == destination:
+                return True
+        else:
+            return False
+    return False
+
+
 def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
                       image_base: int,
                       bindings: Mapping[int, int] | None = None,
@@ -218,6 +248,16 @@ def apply_relocations(buffer: bytearray, frozen: Any, *, compiler_origin: int,
             entry["bound_by_symbol"] = name
         else:
             bound = bindings.get(reloc.value)
+        if (bound is None and
+                reloc.width == 8 and
+                reloc.kind == upstream_jit_artifact_kinds()["pseudo_imm64"] and
+                dead_pseudo_map_load(frozen.translated_bpf, reloc.insn_index)):
+            # The verifier needs this reachable map load to associate its
+            # arena, but its value is overwritten before any BPF use.  The
+            # upstream JIT's unchanged movabs cannot affect execution.
+            entry["unobservable"] = True
+            applied.append(entry)
+            continue
         if bound is None:
             if name:
                 entry["symbol"] = name

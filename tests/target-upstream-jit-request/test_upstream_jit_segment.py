@@ -362,6 +362,31 @@ class RelocationTest(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<i", bound["bytes"], 8)[0],
                          0xffffffff90002000 - (site + 4))
 
+    def test_unbound_map_load_is_ignored_only_if_overwritten_before_use(self):
+        insn = lambda code, regs=0, off=0, imm=0: struct.pack(
+            "<BBhi", code, regs, off, imm)
+        binder = insn(0x18, 0x10, imm=3) + bytes(8)
+        overwrite = insn(0xb4, imm=1)
+        exit_insn = insn(0x95)
+        reloc = artifact.FrozenRelocation(
+            16, artifact.RELOC_PSEUDO_IMM64, 8,
+            0xffff8880005f7800, 1, 0, "map:anon")
+        cases = (
+            ("dead", insn(0x79, 0x11, 40) + overwrite, True),
+            ("read", insn(0xbc, 0x01) + overwrite, False),
+            ("branch", insn(0x05, off=1) + overwrite, False),
+        )
+        for name, middle, safe in cases:
+            with self.subTest(name=name):
+                frozen = self.frozen(
+                    [reloc], translated=binder + middle + exit_insn)
+                placed = segment.placement(
+                    frozen, image_base=0xffffffff90001000)
+                self.assertEqual(placed["record"]["entry_capable"], safe)
+                table = placed["record"]["relocation_table"]
+                self.assertEqual(bool(table["applied"]), safe)
+                self.assertEqual(bool(table["unresolved"]), not safe)
+
     def test_an_arena_base_immediate_is_rewritten_at_its_recorded_width(self):
         frozen = self.frozen([self.reloc(artifact.RELOC_ARENA_BASE, 16,
                                          0xffffc90000000000, width=8)])
