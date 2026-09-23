@@ -232,67 +232,39 @@ int main(void)
 			failures++;
 		}
 
-		/* A root this package already owns advances by one. */
+		/* A root that already has an owner is refused, including one
+		 * whose slot ids and count match this package: role numbers
+		 * are not proof that this loader holds those live FDs.
+		 */
 		memset(&before, 0, sizeof(before));
 		before.epoch = 7;
 		before.slot_count = providers;
 		for (slot = 0; slot < providers; slot++)
 			before.slots[slot].slot_id =
 				package.entries[slot].role_type;
-		if (plan_publication_epoch(&before, &package, &expected_epoch,
-					   &target_epoch) ||
-		    expected_epoch != 7 || target_epoch != 8) {
-			fprintf(stderr, "FAIL epoch: owned root is not 7->8\n");
-			failures++;
-		}
-
-		/* A root carrying somebody else's role is not republished. */
-		before.slots[providers - 1].slot_id ^= 0x4000;
 		if (!plan_publication_epoch(&before, &package, &expected_epoch,
 					    &target_epoch) || errno != EBUSY) {
-			fprintf(stderr, "FAIL epoch: a foreign role was "
-				"republished over\n");
+			fprintf(stderr, "FAIL epoch: a root with a matching "
+				"slot set was republished over\n");
 			failures++;
 		}
-		before.slots[providers - 1].slot_id ^= 0x4000;
 
-		/* Nor one carrying a different number of them. */
-		before.slot_count = providers + 1;
-		if (!plan_publication_epoch(&before, &package, &expected_epoch,
-					    &target_epoch) || errno != EBUSY) {
-			fprintf(stderr, "FAIL epoch: a wider root was "
-				"republished over\n");
-			failures++;
-		}
-		before.slot_count = providers;
-
-		/* Slots without an epoch, and an epoch without slots, are
-		 * states this loader does not know how to succeed.
+		/* An epoch without slots, and slots without an epoch, are both
+		 * roots with an owner.
 		 */
-		before.epoch = 0;
-		if (!plan_publication_epoch(&before, &package, &expected_epoch,
-					    &target_epoch) || errno != EBUSY) {
-			fprintf(stderr, "FAIL epoch: slots without an epoch "
-				"were accepted\n");
-			failures++;
-		}
-		before.epoch = 7;
 		before.slot_count = 0;
 		if (!plan_publication_epoch(&before, &package, &expected_epoch,
 					    &target_epoch) || errno != EBUSY) {
 			fprintf(stderr, "FAIL epoch: an epoch without slots "
-				"was accepted\n");
+				"was published over\n");
 			failures++;
 		}
-
-		/* The successor of the last epoch does not exist. */
-		before.epoch = UINT64_MAX;
+		before.epoch = 0;
 		before.slot_count = providers;
 		if (!plan_publication_epoch(&before, &package, &expected_epoch,
-					    &target_epoch) ||
-		    errno != EOVERFLOW) {
-			fprintf(stderr, "FAIL epoch: the last epoch was "
-				"advanced\n");
+					    &target_epoch) || errno != EBUSY) {
+			fprintf(stderr, "FAIL epoch: slots without an epoch "
+				"were published over\n");
 			failures++;
 		}
 	}

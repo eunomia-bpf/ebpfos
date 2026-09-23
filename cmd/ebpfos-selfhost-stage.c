@@ -556,13 +556,20 @@ static int describe_package_artifacts(
 /*
  * Decide which epoch transition this package may publish.
  *
- * The initial publication onto an empty root is 0 -> 1.  A root that already
- * carries slots has an owner, and republishing over it would drop that owner's
- * live FDs -- unless the owner is this package, which is the case a real chain
- * hits every time it republishes its own entrypoints.  So a non-empty root is
- * accepted only when the package publishes exactly the roles already there:
- * same count, same slot ids.  Anything else belongs to someone else and is
- * refused rather than overwritten.
+ * Only the initial publication onto an empty root, 0 -> 1.
+ *
+ * A previous version of this function also republished onto a non-empty root
+ * when the slot ids and count matched the package, treating that as proof the
+ * root was this package's own.  It is not: slot ids are role numbers, and a
+ * different publisher may hold the same roles with different live program FDs.
+ * The per-slot program_tag and image_digest do not close the gap either, since
+ * another process publishing the same bytes produces the same values.  Nothing
+ * the root reports identifies the publisher that owns its FDs, so republishing
+ * risks dropping live FDs belonging to someone else.
+ *
+ * Republication belongs to whoever holds those FDs.  This loader performs the
+ * initial publication of one complete entrypoint set, which is what the
+ * BusyBox bootstrap needs, and refuses a root that already has an owner.
  *
  * Returns 0 with the transition filled, or -1 with errno set.
  */
@@ -571,40 +578,21 @@ static int plan_publication_epoch(
 	const struct ebpfos_package *package,
 	uint64_t *expected_epoch, uint64_t *target_epoch)
 {
-	size_t index;
-
+	/* EBPFOS_PACKAGE_MAX_ENTRIES is 16 and the root carries 20 slots, so a
+	 * parsed package cannot overrun the request; the parser's bound is the
+	 * guarantee rather than a condition to re-test here.
+	 */
 	if (!before || !package || !expected_epoch || !target_epoch ||
-	    !package->entry_count ||
-	    package->entry_count > EBPFOS_RUNTIME_ROOT_MAX_SLOTS) {
+	    !package->entry_count) {
 		errno = EINVAL;
 		return -1;
 	}
-	if (!before->epoch && !before->slot_count) {
-		*expected_epoch = 0;
-		*target_epoch = 1;
-		return 0;
-	}
-	/* A published root without an epoch, or an epoch without slots, is not
-	 * a state this loader knows how to succeed; neither is a root whose
-	 * slot count this package does not match.
-	 */
-	if (!before->epoch || !before->slot_count ||
-	    before->slot_count != (uint32_t)package->entry_count) {
+	if (before->epoch || before->slot_count) {
 		errno = EBUSY;
 		return -1;
 	}
-	for (index = 0; index < package->entry_count; index++)
-		if (before->slots[index].slot_id !=
-		    package->entries[index].role_type) {
-			errno = EBUSY;
-			return -1;
-		}
-	if (before->epoch == UINT64_MAX) {
-		errno = EOVERFLOW;
-		return -1;
-	}
-	*expected_epoch = before->epoch;
-	*target_epoch = before->epoch + 1;
+	*expected_epoch = 0;
+	*target_epoch = 1;
 	return 0;
 }
 
