@@ -266,6 +266,30 @@ class RuntimePlacementTest(unittest.TestCase):
                 with self.assertRaises(runtime.RuntimeError):
                     self.place_set(Path(directory), list(members))
 
+    def frozen_with_exception(self):
+        """An export whose one function records a probe-memory fault fixup."""
+        base = 0xffffffffc0000000
+        return artifact.FrozenArtifact(
+            sha256="0" * 64, request_sha256="1" * 64, program_id=7,
+            cpu_features=(0, 0, 0, 0), program_tag=b"\0" * 8,
+            translated_bpf=struct.pack("<BBhi", 0x95, 0, 0, 0),
+            functions=(artifact.FrozenFunction(base, 0, b"\x90" * 16),),
+            relocations=(),
+            exceptions=(artifact.FrozenException(8, 0x80707008, 0, 0),),
+            version=4)
+
+    def test_a_member_with_a_fixup_stays_blocked_on_it(self):
+        # Placement must keep naming the fixup as a blocker for as long as no
+        # handler consults one; this is the regression that would let an
+        # unrecoverable program read as enterable.
+        placed = segment.placement(
+            self.frozen_with_exception(), image_base=0xffffffff90000000,
+            fault_table_sink=False)
+        self.assertFalse(placed["record"]["entry_capable"])
+        self.assertTrue(any("fault fixups" in reason for reason in
+                            placed["record"]["entry_blocked_by"]))
+        self.assertEqual(len(placed["record"]["exception_table"]), 1)
+
     def test_no_artifact_places_nothing(self):
         self.assertIsNone(runtime.place_upstream_jit_native(
             types.SimpleNamespace(upstream_jit_artifact=None),

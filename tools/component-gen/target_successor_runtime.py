@@ -1094,13 +1094,12 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
     members_path = getattr(args, "upstream_jit_artifact_set", None)
     if single and members_path:
         fail("place either one upstream JIT artifact or a published set")
-    fault_sink = bool(getattr(args, "upstream_jit_fault_sink", False))
     bindings_path = getattr(args, "upstream_jit_bindings", None)
     if single:
         if not getattr(args, "upstream_jit_request", None):
             fail("placing upstream JIT native code needs its request")
         return place_one_upstream_jit_artifact(
-            single, args.upstream_jit_request, bindings_path, fault_sink,
+            single, args.upstream_jit_request, bindings_path, False,
             buffer, segments, virtual_base, "successor-upstream-jit-native")
     if not members_path:
         return None
@@ -1108,7 +1107,7 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
     placed = []
     for member in members:
         record = place_one_upstream_jit_artifact(
-            member["artifact"], member["request"], bindings_path, fault_sink,
+            member["artifact"], member["request"], bindings_path, False,
             buffer, segments, virtual_base,
             "successor-upstream-jit-native-%016x" % member["role_type"])
         record["component_identity"] = member["component_identity"]
@@ -7583,8 +7582,6 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--upstream-jit-artifact-set")
     parser.add_argument("--entrypoint-program-set")
     parser.add_argument("--continuation-edges")
-    parser.add_argument("--upstream-jit-fault-sink", action="store_true",
-                        help="the image installs the export's fault fixups")
     parser.add_argument("--dwarfdump", default="/usr/bin/llvm-dwarfdump")
     parser.add_argument("--virtual-base", default="0xffffffff90000000")
     parser.add_argument("--physical-base", default="0x02000000")
