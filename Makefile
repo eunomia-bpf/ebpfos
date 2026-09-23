@@ -90,6 +90,7 @@ RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
 .PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-contract-source-image selfhost-successor-entrypoint-contracts selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-immutable-ramfs selfhost-successor-component-inputs selfhost-successor-role-unit selfhost-successor-role-requests selfhost-successor-role-artifacts selfhost-successor-role-program-set selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check selfhost-successor-stage-precondition-check elf-program-set-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: kvm-test-busybox-check
 
 all: build
 
@@ -173,7 +174,16 @@ target-tiny-runtime-kvm: target-tiny-runtime-image
 		"$(TARGET_TINY_OUT)" "$(TARGET_TINY_INITRAMFS)" \
 		"$(TARGET_TINY_RESULT)"
 
-kvm-test: target-tiny-runtime-kvm
+# Repository acceptance gate: each declared successor BusyBox workload must run
+# in a real four-vCPU successor KVM guest and produce its own observed workload
+# oracle.  The runner stops at the first workload that fails, so the gate only
+# passes when every workload executed the successor implementation and emitted
+# the exact application bytes.  Proxy or diagnostic-only evidence cannot pass.
+kvm-test:
+	@./scripts/run-kvm-test-busybox.sh
+
+kvm-test-busybox-check:
+	@./tests/kvm-test-busybox/check.sh
 
 selfhost-successor-kbuild: check-submodule
 	@JOBS="$(JOBS)" ./scripts/build-selfhost-successor-closure.sh \
