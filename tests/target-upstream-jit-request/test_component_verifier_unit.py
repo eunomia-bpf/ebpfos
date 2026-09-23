@@ -392,6 +392,56 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         self.assertEqual(entries["sha256:unrelated"],
                          entries["sha256:helper"] + 2)
 
+    def test_shared_fallthrough_tail_is_not_a_second_subprogram_entry(self):
+        # The first callee falls into the second, while the root also calls
+        # the second directly.  Packing each component once makes the first
+        # callee end before another BPF-to-BPF entry; upstream rejects it.
+        first = instruction(request.BPF_MOV64_REG, 3 | 3 << 4,
+                            request.BPF_ADDR_SPACE_CAST, 1)
+        tail = instruction(request.BPF_MOV64_IMM, 0, 0, 7) + instruction(
+            request.BPF_EXIT)
+        root = (
+            instruction(request.BPF_CALL, request.BPF_PSEUDO_CALL << 4,
+                        immediate=0 - 3 - 1) +
+            instruction(request.BPF_CALL, request.BPF_PSEUDO_CALL << 4,
+                        immediate=1 - 4 - 1) +
+            instruction(request.BPF_EXIT))
+        metadata = {
+            "component_layout": [
+                {"component_identity": "sha256:first",
+                 "entry_instruction": 0, "body_instruction": 0,
+                 "canonical_instructions": 1, "packed_instructions": 1},
+                {"component_identity": "sha256:tail",
+                 "entry_instruction": 1, "body_instruction": 1,
+                 "canonical_instructions": 2, "packed_instructions": 2},
+                {"component_identity": "sha256:root",
+                 "entry_instruction": 3, "body_instruction": 3,
+                 "canonical_instructions": 3, "packed_instructions": 3},
+            ],
+            "btf_subprogram_instructions": [0, 1, 3],
+            "upstream_kfunc_relocations": [],
+            "authenticated_relations": [
+                {"identity": "kop:user-address"},
+                {"identity": "arena:bprm"},
+            ],
+            "slot1_arena_pointer_arena_slot": 1,
+        }
+        unit, manifest = request.component_verifier_unit(
+            first + tail + root, metadata, contract("sha256:root"))
+        restoration = manifest["restoration_instruction_map"]
+        self.assertEqual(restoration.count(1), 2)
+        entries = {0}
+        for index in range(len(unit) // 8):
+            opcode, registers, _, immediate = struct.unpack_from(
+                "<BBhi", unit, index * 8)
+            if (opcode == request.BPF_CALL and
+                    registers >> 4 == request.BPF_PSEUDO_CALL):
+                entries.add(index + 1 + immediate)
+        for entry in sorted(entries)[1:]:
+            previous, _, _, _ = struct.unpack_from(
+                "<BBhi", unit, (entry - 1) * 8)
+            self.assertIn(previous, (request.BPF_EXIT, 0x05))
+
     def test_rejects_a_chain_that_never_terminates(self):
         # The guard's real subject: a component that falls through with
         # nothing after it has no end at all and cannot be placed.
@@ -587,10 +637,11 @@ class ComponentVerifierUnitTest(unittest.TestCase):
             }],
         }
         root = request.component_verifier_request_root(
-            metadata, unit, {42: 6})
+            metadata, unit, {42: [6, 7]})
         self.assertEqual(root["instructions"], 9)
         self.assertEqual(root["compiler_call_relocations"], [
-            {"instruction": 6, "binding_kind": "kept"}])
+            {"instruction": 6, "binding_kind": "kept"},
+            {"instruction": 7, "binding_kind": "kept"}])
         self.assertEqual(root["component_layout"], [{
             "component_identity": "sha256:root",
             "body_instruction": 4,
@@ -614,9 +665,9 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         layout = [{"component_identity": "sha256:loopy",
                    "unit_entry_instruction": 0, "packed_instructions": 5}]
         metadata = {"component_layout": [{"component_identity": "sha256:loopy"}]}
-        source_to_unit = {100 + index: index for index in range(5)}
+        restoration = [100 + index for index in range(5)]
         found = request.component_unit_unproven_loops(
-            program, layout, source_to_unit, metadata)
+            program, layout, restoration, 0, metadata)
         self.assertEqual([value["unit_instruction"] for value in found], [3])
         self.assertEqual(found[0]["unit_target_instruction"], 1)
         self.assertEqual(found[0]["component_identity"], "sha256:loopy")
@@ -637,7 +688,7 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                  "backedge_instruction": 0}],
         }
         self.assertEqual(request.component_unit_unproven_loops(
-            program, layout, {0: 0, 1: 1}, metadata), [])
+            program, layout, [0, 1], 0, metadata), [])
 
     def test_a_forward_branch_is_not_a_loop(self):
         program = instruction(request.BPF_JA, 0, 1, 0) + \
@@ -646,7 +697,7 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         layout = [{"component_identity": "sha256:straight",
                    "unit_entry_instruction": 0, "packed_instructions": 3}]
         self.assertEqual(request.component_unit_unproven_loops(
-            program, layout, {0: 0, 1: 1, 2: 2},
+            program, layout, [0, 1, 2], 0,
             {"component_layout": layout}), [])
 
     def test_both_real_copy_loop_backedges_survive_a_continuation_cut(self):
@@ -668,7 +719,8 @@ class ComponentVerifierUnitTest(unittest.TestCase):
             instruction(request.BPF_EXIT, 0, 0, 0)
         # Source ordinals in the same shape the unit reports: the first edge
         # at unit 2 -> 1 and the second at unit 5 -> 4.
-        source_to_unit = {111889: 2, 111843: 1, 111924: 5, 111827: 4}
+        restoration = [111800, 111843, 111889, 111801,
+                       111827, 111924, 111802]
         layout = [{"component_identity": "sha256:copy",
                    "unit_entry_instruction": 0, "packed_instructions": 7}]
         cut = self.boundary(
@@ -680,7 +732,7 @@ class ComponentVerifierUnitTest(unittest.TestCase):
             "continuation_boundary_candidates": [],
         }
         found = request.component_unit_unproven_loops(
-            program, layout, source_to_unit, metadata)
+            program, layout, restoration, 0, metadata)
         self.assertEqual([value["unit_instruction"] for value in found],
                          [2, 5])
         self.assertEqual([value["unit_target_instruction"]
@@ -709,7 +761,7 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         self.assertEqual(
             [value["unit_instruction"] for value in
              request.component_unit_unproven_loops(
-                 program, layout, source_to_unit, candidate_metadata)],
+                 program, layout, restoration, 0, candidate_metadata)],
             [2, 5])
 
     def crossing(self, **overrides):
@@ -781,7 +833,7 @@ class ComponentVerifierUnitTest(unittest.TestCase):
             "continuation_boundary_candidates": [],
         }
         found = request.component_unit_unproven_loops(
-            program, layout, {100 + index: index for index in range(5)},
+            program, layout, [100 + index for index in range(5)], 0,
             metadata)
         self.assertEqual([value["unit_instruction"] for value in found], [3])
         self.assertEqual(found[0]["component_identity"], "sha256:cut")

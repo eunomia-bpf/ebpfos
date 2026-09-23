@@ -464,8 +464,14 @@ def check_unit_subprogram_entries() -> None:
              "unit_entry_instruction": 224, "packed_instructions": 119},
         ],
     }
-    entries = BINDING.unit_subprogram_entries(manifest)
+    body = bytearray(343 * 8)
+    body[5 * 8:6 * 8] = instruction(0x85, 0x10, 0, 190 - 5 - 1)
+    body[6 * 8:7 * 8] = instruction(0x85, 0x10, 0, 224 - 6 - 1)
+    entries = BINDING.unit_subprogram_entries(manifest, bytes(body))
     assert entries == [0, 190, 224]
+    body[6 * 8:7 * 8] = b"\0" * 8
+    assert BINDING.unit_subprogram_entries(manifest, bytes(body)) == [0, 190]
+    body[6 * 8:7 * 8] = instruction(0x85, 0x10, 0, 224 - 6 - 1)
     # Taking the layout alone would omit the adapter and main body and refuse
     # the unit.
     try:
@@ -480,7 +486,7 @@ def check_unit_subprogram_entries() -> None:
     # The order the layout happens to be in does not matter.
     shuffled = dict(manifest,
                     component_layout=list(reversed(manifest["component_layout"])))
-    assert BINDING.unit_subprogram_entries(shuffled) == entries
+    assert BINDING.unit_subprogram_entries(shuffled, bytes(body)) == entries
 
     no_adapter = {
         "entry_adapter_instructions": 0,
@@ -490,7 +496,8 @@ def check_unit_subprogram_entries() -> None:
              "unit_entry_instruction": 0, "packed_instructions": 7},
         ],
     }
-    assert BINDING.unit_subprogram_entries(no_adapter) == [0]
+    assert BINDING.unit_subprogram_entries(
+        no_adapter, b"\0" * 7 * 8) == [0]
 
     refusals = (
         ("a gap after the adapter",
@@ -511,7 +518,7 @@ def check_unit_subprogram_entries() -> None:
     )
     for label, broken in refusals:
         try:
-            BINDING.unit_subprogram_entries(broken)
+            BINDING.unit_subprogram_entries(broken, bytes(body))
         except BINDING.BindingError:
             continue
         raise AssertionError("unit subprogram entries admitted " + label)

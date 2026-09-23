@@ -518,8 +518,8 @@ def bounded_loop_covered_components(metadata: Mapping[str, Any]) -> set[str]:
 
 def component_unit_unproven_loops(
         unit: bytes, unit_layout: Sequence[Mapping[str, Any]],
-        source_to_unit: Mapping[int, int], metadata: Mapping[str, Any]) \
-        -> list[dict[str, Any]]:
+        restoration: Sequence[int], adapter_instructions: int,
+        metadata: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Backward edges in one unit that no bounded-loop projection proves.
 
     The verifier bounds a loop itself unless a projection has already lowered it
@@ -530,7 +530,9 @@ def component_unit_unproven_loops(
     the missing proof is reported where it originates.
     """
     covered = bounded_loop_covered_components(metadata)
-    unit_to_source = {value: key for key, value in source_to_unit.items()}
+    unit_to_source = {
+        adapter_instructions + index: source
+        for index, source in enumerate(restoration)}
     unproven = []
     for instruction in range(len(unit) // 8):
         opcode, _, offset, _ = struct.unpack_from("<BBhi", unit, instruction * 8)
@@ -893,7 +895,9 @@ def component_verifier_unit(
                     fail("component verifier unit jump leaves subprogram")
             if not unconditional and instruction + 1 >= end:
                 fail("component verifier unit subprogram extent can fall through")
-    ordered = [root] + sorted(reached - {root},
+    entry_identities = {root} | {
+        callee for caller in reached for callee in edges[caller]}
+    ordered = [root] + sorted(entry_identities - {root},
                               key=lambda value: by_identity[value][
                                   "body_instruction"])
     # The kernel enters an admitted component with the 304-byte call frame in
@@ -922,58 +926,65 @@ def component_verifier_unit(
     adapter_arena_slot = (metadata.get("slot1_arena_pointer_arena_slot")
                           if adapter_needs_arena else None)
     adapter = component_entrypoint_adapter(validated, adapter_arena_slot)
-    old_to_new = {}
     output = bytearray(adapter)
     unit_layout = []
+    restoration = []
     adapter_instructions = len(adapter) // 8
+    entry_new = {}
     for identity in ordered:
-        record = by_identity[identity]
-        old_start = record["body_instruction"]
-        count = record["verifier_instructions"]
-        new_start = len(output) // 8
-        output.extend(program[old_start * 8:(old_start + count) * 8])
-        for offset in range(count):
-            old_to_new[old_start + offset] = new_start + offset
-        unit_layout.append({
-            "component_identity": identity,
-            "source_entry_instruction": record["entry_instruction"],
-            "source_body_instruction": old_start,
-            "unit_entry_instruction": new_start,
-            "packed_instructions": count,
-            "source_packed_instructions": record["packed_instructions"],
-        })
+        entry_new[identity] = len(output) // 8
+        cloned_suffix = False
+        for member in component_chain(program, by_identity, by_entry, identity):
+            record = by_identity[member]
+            old_start = record["body_instruction"]
+            count = record["verifier_instructions"]
+            new_start = len(output) // 8
+            output.extend(program[old_start * 8:(old_start + count) * 8])
+            restoration.extend(range(old_start, old_start + count))
+            # A directly called fall-through successor must have its own
+            # subprogram. Its copy here keeps shared-register fall-through
+            # semantics; only its own fragment is an independent call target.
+            if member in entry_identities and member != identity:
+                cloned_suffix = True
+            if cloned_suffix:
+                unit_layout[-1]["packed_instructions"] += count
+            else:
+                unit_layout.append({
+                    "component_identity": member,
+                    "source_entry_instruction": record["entry_instruction"],
+                    "source_body_instruction": old_start,
+                    "unit_entry_instruction": new_start,
+                    "packed_instructions": count,
+                    "source_packed_instructions": record["packed_instructions"],
+                })
     restored_component_calls: list[int] = []
-    for old_instruction, new_instruction in old_to_new.items():
+    for offset, old_instruction in enumerate(restoration):
+        new_instruction = adapter_instructions + offset
         opcode, registers, _, immediate = struct.unpack_from(
             "<BBhi", program, old_instruction * 8)
         if (opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or
                 old_instruction in kfuncs):
             recorded = discarded_component_calls.get(old_instruction)
-            if recorded is None or recorded not in by_identity:
+            if recorded is None:
                 continue
-            # The callee is in the unit because the edge above pulled it in,
-            # so the call the aggregate had to discard is restored here as the
-            # real BPF-to-BPF call the source made.  One instruction replaces
-            # one instruction, so nothing else in the layout moves.
-            old_target = by_identity[recorded]["body_instruction"]
-            if old_target not in old_to_new:
+            target = entry_new.get(recorded)
+            if target is None:
                 fail("component verifier unit closure is incomplete")
-            displacement = old_to_new[old_target] - new_instruction - 1
+            displacement = target - new_instruction - 1
             if not -0x80000000 <= displacement <= 0x7fffffff:
                 fail("component verifier unit call displacement overflows")
             struct.pack_into("<BBhi", output, new_instruction * 8,
                              BPF_CALL, BPF_PSEUDO_CALL << 4, 0, displacement)
             restored_component_calls.append(new_instruction)
             continue
-        old_target = old_instruction + 1 + immediate
-        if old_target not in old_to_new:
+        callee = by_entry.get(old_instruction + 1 + immediate)
+        target = entry_new.get(callee)
+        if target is None:
             fail("component verifier unit closure is incomplete")
-        displacement = old_to_new[old_target] - new_instruction - 1
+        displacement = target - new_instruction - 1
         if not -0x80000000 <= displacement <= 0x7fffffff:
             fail("component verifier unit call displacement overflows")
         struct.pack_into("<i", output, new_instruction * 8 + 4, displacement)
-    restoration = [old for old, _ in sorted(
-        old_to_new.items(), key=lambda value: value[1])]
     # Every direct component call whose callee could be a unit member is now
     # a real call, so none may be left as a marker.  The closure walk is what
     # guarantees that, and a change to it would otherwise regress silently --
@@ -981,7 +992,8 @@ def component_verifier_unit(
     # unlowered is classified rather than counted, so the artifact states the
     # obligation instead of leaving it to be rediscovered by disassembly.
     remaining: dict[str, int] = {}
-    for old_instruction, new_instruction in old_to_new.items():
+    for offset, old_instruction in enumerate(restoration):
+        new_instruction = adapter_instructions + offset
         opcode, registers, _, immediate = struct.unpack_from(
             "<BBhi", output, new_instruction * 8)
         if not (opcode == BPF_CALL and registers >> 4 == 0 and
@@ -1003,7 +1015,9 @@ def component_verifier_unit(
         # stated rather than having to be rediscovered by disassembly.
         "restored_component_calls": sorted(restored_component_calls),
         "unlowered_call_relocations": dict(sorted(remaining.items())),
-        "component_identities": ordered,
+        "component_identities": [root] + sorted(
+            reached - {root},
+            key=lambda value: by_identity[value]["body_instruction"]),
         "component_layout": unit_layout,
         "instructions": len(output) // 8,
         "source_program_sha256": source_component.sha256_bytes(program),
@@ -1023,7 +1037,7 @@ def component_verifier_unit(
 
 def component_verifier_request_root(
         metadata: Mapping[str, Any], unit_metadata: Mapping[str, Any],
-        source_to_unit: Mapping[int, int]) -> dict[str, Any]:
+        source_to_units: Mapping[int, Sequence[int]]) -> dict[str, Any]:
     """Describe the independently loaded program on its own instruction axis.
 
     The aggregate metadata remains useful source evidence, but it cannot be the
@@ -1052,9 +1066,9 @@ def component_verifier_request_root(
     if not layout:
         fail("component verifier request layout is empty")
     relocations = [
-        {**record, "instruction": source_to_unit[record["instruction"]]}
+        {**record, "instruction": unit}
         for record in metadata.get("compiler_call_relocations", [])
-        if record.get("instruction") in source_to_unit
+        for unit in source_to_units.get(record.get("instruction"), ())
     ]
     if any(not 0 <= record["instruction"] < instructions
            for record in relocations):
@@ -16476,28 +16490,33 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         if (len(restoration) + adapter_instructions !=
                 len(entrypoint_unit) // 8):
             fail("component verifier unit restoration map is incomplete")
-        source_to_unit = {source: adapter_instructions + unit
-                          for unit, source in enumerate(restoration)}
-        if len(source_to_unit) != len(restoration):
-            fail("component verifier unit restoration map is ambiguous")
+        source_to_units: dict[int, list[int]] = collections.defaultdict(list)
+        for unit, source in enumerate(restoration):
+            source_to_units[source].append(adapter_instructions + unit)
+        source_to_unit = {
+            source: units[0] for source, units in source_to_units.items()}
         request_kfunc_relocations = [
-            {**record, "instruction": source_to_unit[record["instruction"]]}
+            {**record, "instruction": unit}
             for record in kfunc_relocations
-            if record["instruction"] in source_to_unit]
+            for unit in source_to_units.get(record["instruction"], ())]
         request_terminal_records = []
         for record in terminal_records:
             indices = (record["sidecar_instruction"],
                        record["call_instruction"],
                        record["native_backedge_instruction"])
-            present = [value in source_to_unit for value in indices]
-            if any(present) and not all(present):
+            copies = [source_to_units.get(value, ()) for value in indices]
+            if any(copies) and (not all(copies) or
+                                len({len(value) for value in copies}) != 1):
                 fail("component verifier unit splits terminal KOperation")
-            if all(present):
+            for sidecar, call, backedge in zip(*copies):
+                if (call - sidecar != indices[1] - indices[0] or
+                        backedge - call != indices[2] - indices[1]):
+                    fail("component verifier unit splits terminal KOperation")
                 request_terminal_records.append({
                     **record,
-                    "sidecar_instruction": source_to_unit[indices[0]],
-                    "call_instruction": source_to_unit[indices[1]],
-                    "native_backedge_instruction": source_to_unit[indices[2]],
+                    "sidecar_instruction": sidecar,
+                    "call_instruction": call,
+                    "native_backedge_instruction": backedge,
                 })
         # A unit executes its closure from instruction 0, so every backward edge
         # in it is a loop the verifier must bound by itself.  The aggregate
@@ -16509,14 +16528,18 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         # a load-time jump-complexity failure that names no cause.
         unsatisfied_loops = component_unit_unproven_loops(
             entrypoint_unit, entrypoint_unit_metadata["component_layout"],
-            source_to_unit, metadata)
+            restoration, adapter_instructions, metadata)
+        if (bounded_memory is not None and
+                len(source_to_units.get(
+                    bounded_memory.get("call_instruction"), ())) > 1):
+            fail("component verifier unit duplicates bounded-memory KOperation")
         request_bounded_memory = component_unit_bounded_memory_koperation(
             bounded_memory, source_to_unit,
             metadata["compiler_call_relocations"])
         request_btf_globals = [
-            {**record, "instruction": source_to_unit[record["instruction"]]}
+            {**record, "instruction": unit}
             for record in metadata["btf_global_functions"]
-            if record["instruction"] in source_to_unit]
+            for unit in source_to_units.get(record["instruction"], ())]
         # The kernel enumerates subprograms from real pseudo-call targets, so
         # func_info must name exactly those plus the main program entry at 0.
         # The entry adapter is the main program and the root component body
@@ -16702,7 +16725,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         aggregate_root = None
         if entrypoint_unit is not None:
             request_root = component_verifier_request_root(
-                metadata, entrypoint_unit_metadata, source_to_unit)
+                metadata, entrypoint_unit_metadata, source_to_units)
             aggregate_root = metadata
         manifest = {
             "artifact_kind": "ebpfos-upstream-linux-bpf-jit-request",

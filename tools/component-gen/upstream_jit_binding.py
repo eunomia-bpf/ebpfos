@@ -218,21 +218,13 @@ def bind(manifest: Mapping[str, Any], program: bytes, *,
     }
 
 
-def unit_subprogram_entries(manifest: Mapping[str, Any]) -> list[int]:
-    """Derive a unit's complete subprogram entry set from its own manifest.
+def unit_subprogram_entries(manifest: Mapping[str, Any],
+                            program: bytes) -> list[int]:
+    """Derive subprogram entries from actual local calls, not component layout.
 
-    The component layout names where each component starts but not the entry
-    adapter that can precede them.  A typed ABI or arena binding makes that
-    adapter the program at instruction 0; a zero-argument unit needs no adapter
-    and its root component is itself the program at instruction 0.  The unit
-    records the adapter length, so the complete subprogram set is derived here
-    instead of being assembled by hand at every call site, where an omitted
-    adapter would silently shift every
-    extent.
-
-    The coverage identity is checked rather than assumed: the adapter must
-    end exactly where the first component begins, the components must be
-    contiguous, and together they must account for the whole unit.
+    A component boundary may be a fall-through continuation.  Only an actual
+    BPF-to-BPF call target begins a second subprogram; instruction zero remains
+    the program entry, including any adapter.
     """
     adapter = manifest.get("entry_adapter_instructions")
     layout = manifest.get("component_layout")
@@ -241,25 +233,36 @@ def unit_subprogram_entries(manifest: Mapping[str, Any]) -> list[int]:
             type(total) is not int or total <= 0 or \
             not isinstance(layout, list) or not layout:
         fail("unit manifest does not describe its own extents")
+    if len(program) != total * 8:
+        fail("unit program and manifest disagree on their extent")
     ordered = sorted(layout, key=lambda record: record["unit_entry_instruction"])
     cursor = adapter
-    entries = [0]
-    for index, record in enumerate(ordered):
+    layout_entries = set()
+    for record in ordered:
         start = record["unit_entry_instruction"]
         packed = record["packed_instructions"]
         if type(start) is not int or type(packed) is not int or packed <= 0:
             fail("unit component layout does not describe its own extent")
         if start != cursor:
             fail("unit components are not contiguous after the entry adapter")
-        # With an adapter, the first component body is reached by fall-through
-        # from instruction zero.  It is part of the main program, not another
-        # subprogram entry; only later component bodies may be call targets.
-        if start and not (adapter and index == 0 and start == adapter):
-            entries.append(start)
+        layout_entries.add(start)
         cursor = start + packed
     if cursor != total:
         fail("unit components do not account for the whole unit")
-    return entries
+    entries = {0}
+    for index in range(total):
+        opcode, registers, _, immediate = INSTRUCTION.unpack_from(
+            program, index * 8)
+        if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL:
+            continue
+        # An unresolved kfunc relocation uses a self-call sentinel.
+        if immediate == -1:
+            continue
+        target = index + 1 + immediate
+        if target not in layout_entries:
+            fail("unit local call does not target a component entry")
+        entries.add(target)
+    return sorted(entries)
 
 
 def subprogram_extents(program: bytes,

@@ -37,10 +37,8 @@ def main(argv: list[str] | None = None) -> int:
         if not required.is_file():
             raise SystemExit("authenticated unit is missing %s" % required.name)
     manifest = json.loads(manifest_path.read_bytes())
-    entries = binding.unit_subprogram_entries(manifest)
     body = program.read_bytes()
-    if len(body) // 8 != manifest["instructions"]:
-        raise SystemExit("unit program and manifest disagree on their extent")
+    entries = binding.unit_subprogram_entries(manifest, body)
     layout = [{"component_identity": record["component_identity"],
                "unit_entry_instruction": record["unit_entry_instruction"]}
               for record in sorted(
