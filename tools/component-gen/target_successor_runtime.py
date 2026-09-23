@@ -978,10 +978,12 @@ def place_continuation_chain(chain: Mapping[str, Any] | None,
     return record
 
 
-def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
-                              segments: list[dict[str, Any]],
-                              virtual_base: int) -> dict[str, Any] | None:
-    """Carry the upstream verifier/JIT's own bytes into the runtime image.
+def place_one_upstream_jit_artifact(
+        artifact_path: str, request_path: str, bindings_path: str | None,
+        fault_sink: bool, buffer: bytearray,
+        segments: list[dict[str, Any]], virtual_base: int,
+        segment_name: str) -> dict[str, Any]:
+    """Carry one upstream verifier/JIT export's own bytes into the image.
 
     The image defers its authenticated calls to that service and then had no way
     to receive its output.  This places the frozen functions as one `rx` segment
@@ -991,16 +993,12 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
     stays exactly as the verifier saw it, and the placement record says the
     segment is not enterable while any of them remain.
     """
-    if not getattr(args, "upstream_jit_artifact", None):
-        return None
-    if not getattr(args, "upstream_jit_request", None):
-        fail("placing upstream JIT native code needs its request")
     import upstream_jit_artifact
     import upstream_jit_segment
     root = pathlib.Path(__file__).resolve().parents[2]
-    data = pathlib.Path(args.upstream_jit_artifact).read_bytes()
+    data = pathlib.Path(artifact_path).read_bytes()
     frozen = upstream_jit_artifact.read_artifact(
-        data, pathlib.Path(args.upstream_jit_request).read_bytes(),
+        data, pathlib.Path(request_path).read_bytes(),
         artifact_sha256=hashlib.sha256(data).hexdigest(),
         verifier_source_sha256=hashlib.sha256(
             (root / "kernel/kernel/bpf/verifier.c").read_bytes()).hexdigest(),
@@ -1020,19 +1018,19 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
         if reloc.kind == upstream_jit_segment.upstream_jit_artifact_kinds()[
                 "arena_user_base"]:
             bindings[reloc.value] = RUNTIME_LAYOUT_ARENA_USER_BASE
-    if getattr(args, "upstream_jit_bindings", None):
+    if bindings_path:
         for value, address in json.loads(pathlib.Path(
-                args.upstream_jit_bindings).read_bytes()).items():
+                bindings_path).read_bytes()).items():
             bindings[int(value, 0) if isinstance(value, str) else value] = \
                 int(address, 0) if isinstance(address, str) else address
     # The image has no fault-fixup installer yet, so a program whose accesses
     # can fault stays unenterable and says so rather than being waved through.
     placed = upstream_jit_segment.placement(
         frozen, image_base=base, bindings=bindings,
-        fault_table_sink=bool(getattr(args, "upstream_jit_fault_sink", False)))
+        fault_table_sink=bool(fault_sink))
     record = placed["record"]
     payload = bytes([upstream_jit_segment.TRAP]) * page_offset + placed["bytes"]
-    offset = append_segment(buffer, segments, "successor-upstream-jit-native",
+    offset = append_segment(buffer, segments, segment_name,
                             payload, "rx", "upstream-linux-verifier-jit")
     if offset != predicted:
         fail("placed upstream JIT native segment moved after it was rebound")
@@ -1048,6 +1046,88 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
     record["segment_bytes"] = len(payload)
     record["segment_sha256"] = source_component.sha256_bytes(payload)
     return record
+
+
+def upstream_jit_native_members(path: str) -> list[dict[str, Any]]:
+    """Read the published set whose natives the image is to place."""
+    members = json.loads(pathlib.Path(path).read_bytes())
+    if not isinstance(members, list) or not members:
+        fail("upstream JIT native set names no member")
+    seen: set[str] = set()
+    for member in members:
+        if not isinstance(member, Mapping):
+            fail("upstream JIT native member is not a record")
+        for key in ("artifact", "component_identity", "request", "role_type"):
+            if key not in member:
+                fail("upstream JIT native member is incomplete")
+        identity = member["component_identity"]
+        if identity in seen:
+            fail("upstream JIT native set names one component twice")
+        seen.add(identity)
+        for key in ("artifact", "request"):
+            if not pathlib.Path(member[key]).is_file():
+                fail("upstream JIT native member %s is absent" % key)
+    return members
+
+
+def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
+                              segments: list[dict[str, Any]],
+                              virtual_base: int) -> dict[str, Any] | None:
+    """Place every independently verified entrypoint's native code.
+
+    Each member is placed as its own `rx` segment at its own page offset,
+    exactly as a lone artifact is.  That is what keeps the JIT's own semantics
+    intact across a set: every intra-program `rel32` stays inside the export
+    that emitted it, each export keeps the alignment the compiler guest gave
+    it, and one member's fault-fixup state cannot be satisfied by another's.
+    Merging them into a shared segment would break all three.
+
+    A set is therefore N independent placements rather than a packed one, and
+    the members are placed in the order the set publishes them so the image
+    layout follows the published order rather than a filesystem one.
+    """
+    single = getattr(args, "upstream_jit_artifact", None)
+    members_path = getattr(args, "upstream_jit_artifact_set", None)
+    if single and members_path:
+        fail("place either one upstream JIT artifact or a published set")
+    fault_sink = bool(getattr(args, "upstream_jit_fault_sink", False))
+    bindings_path = getattr(args, "upstream_jit_bindings", None)
+    if single:
+        if not getattr(args, "upstream_jit_request", None):
+            fail("placing upstream JIT native code needs its request")
+        return place_one_upstream_jit_artifact(
+            single, args.upstream_jit_request, bindings_path, fault_sink,
+            buffer, segments, virtual_base, "successor-upstream-jit-native")
+    if not members_path:
+        return None
+    members = upstream_jit_native_members(members_path)
+    placed = []
+    for member in members:
+        record = place_one_upstream_jit_artifact(
+            member["artifact"], member["request"], bindings_path, fault_sink,
+            buffer, segments, virtual_base,
+            "successor-upstream-jit-native-%016x" % member["role_type"])
+        record["component_identity"] = member["component_identity"]
+        record["role_type"] = member["role_type"]
+        placed.append(record)
+    entry_capable = [record for record in placed
+                     if record.get("entry_capable")]
+    return {
+        "members": placed,
+        "member_count": len(placed),
+        "entry_capable_members": len(entry_capable),
+        "native_bytes": sum(record["segment_bytes"] for record in placed),
+        # Saying how many members can actually be entered, and what blocks
+        # the rest, keeps a set that placed cleanly but has no enterable
+        # program from reading as one that does.
+        "entry_image_addresses": [
+            {"component_identity": record["component_identity"],
+             "role_type": record["role_type"],
+             "entry_image_address": record.get("entry_image_address"),
+             "entry_capable": bool(record.get("entry_capable")),
+             "entry_blocked_by": record.get("entry_blocked_by")}
+            for record in placed],
+    }
 
 
 def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
@@ -7496,6 +7576,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--upstream-jit-artifact")
     parser.add_argument("--upstream-jit-request")
     parser.add_argument("--upstream-jit-bindings")
+    parser.add_argument("--upstream-jit-artifact-set")
     parser.add_argument("--entrypoint-program-set")
     parser.add_argument("--continuation-edges")
     parser.add_argument("--upstream-jit-fault-sink", action="store_true",

@@ -43,7 +43,6 @@ SELFHOST_SUCCESSOR_ROLE_ARTIFACTS ?= $(ROOT)/.build/selfhost-successor-role-arti
 SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER ?=
 SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/entrypoint-program-members.json
 SELFHOST_SUCCESSOR_CONTINUATION_EDGES ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/runtime-continuation-edges.json
-SELFHOST_SUCCESSOR_ROLE_NATIVE_ARGS ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/role-native-args
 SELFHOST_SUCCESSOR_DONOR_CONTRACT ?= $(ROOT)/.build/selfhost-successor-donor-contract
 SELFHOST_SUCCESSOR_DONOR_LOADER ?= $(ROOT)/.build/selfhost-successor-donor-loader
 SELFHOST_DONOR_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-donor
@@ -358,9 +357,6 @@ selfhost-successor-role-program-set: selfhost-successor-load-image selfhost-succ
 	@test -s "$(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/entrypoint-program-set.json" || { echo "authenticated role set envelope is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" || { echo "authenticated entrypoint program set is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" || { echo "authenticated continuation edges are required" >&2; exit 2; }
-	@python3 scripts/successor-role-native-args.py \
-		--members "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" \
-		--output "$(SELFHOST_SUCCESSOR_ROLE_NATIVE_ARGS)"
 
 selfhost-successor-runtime: selfhost-successor-role-program-set selfhost-successor-component-inputs selfhost-successor-executor $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),selfhost-successor-immutable-ramfs)
 	@python3 tools/component-gen/target_successor_runtime.py \
@@ -371,7 +367,7 @@ selfhost-successor-runtime: selfhost-successor-role-program-set selfhost-success
 		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
 		--entrypoint-program-set "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" \
 		--continuation-edges "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" \
-		$$(cat "$(SELFHOST_SUCCESSOR_ROLE_NATIVE_ARGS)") \
+		--upstream-jit-artifact-set "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" \
 		--cpu-count 4 \
 		--busybox "$(SELFHOST_SUCCESSOR_BUSYBOX)" $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),--immutable-ramfs "$(SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS)" --workload-fixtures "$(SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES)" --workload-id "$(SELFHOST_SUCCESSOR_WORKLOAD_ID)") \
 		--output "$(SELFHOST_SUCCESSOR_RUNTIME)"

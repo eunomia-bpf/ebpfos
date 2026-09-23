@@ -182,6 +182,89 @@ class RuntimePlacementTest(unittest.TestCase):
             self.assertFalse(record["entry_capable"])
             self.assertIsNone(record["relocation_table"])
 
+    def place_set(self, tmp, members, virtual_base=0xffffffff90000000):
+        import json
+        artifact_path = tmp / "artifact.bin"
+        request_path = tmp / "request.bin"
+        artifact_path.write_bytes(self.artifact_bytes())
+        request_path.write_bytes(self.request)
+        for member in members:
+            member.setdefault("artifact", str(artifact_path))
+            member.setdefault("request", str(request_path))
+        members_path = tmp / "members.json"
+        members_path.write_text(json.dumps(members))
+        args = types.SimpleNamespace(
+            upstream_jit_artifact=None,
+            upstream_jit_artifact_set=str(members_path))
+        buffer, segments = bytearray(b"\0" * 100), []
+        record = runtime.place_upstream_jit_native(
+            args, buffer, segments, virtual_base)
+        return record, buffer, segments
+
+    def test_every_published_member_gets_its_own_segment(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            record, buffer, segments = self.place_set(Path(directory), [
+                {"component_identity": "sha256:" + "11" * 32,
+                 "role_type": 0x5150},
+                {"component_identity": "sha256:" + "22" * 32,
+                 "role_type": 0x5151}])
+            # Two independent rx placements, not one packed segment: each
+            # keeps its own page offset and its own base, which is what makes
+            # every intra-program rel32 stay inside the export that emitted it.
+            self.assertEqual(len(segments), 2)
+            self.assertEqual([value["permissions"] for value in segments],
+                             ["rx", "rx"])
+            self.assertEqual([value["name"] for value in segments],
+                             ["successor-upstream-jit-native-0000000000005150",
+                              "successor-upstream-jit-native-0000000000005151"])
+            self.assertEqual(record["member_count"], 2)
+            self.assertEqual(len(record["members"]), 2)
+            first, second = record["members"]
+            self.assertNotEqual(first["image_base"], second["image_base"])
+            self.assertTrue(first["emitter_alignment_preserved"])
+            self.assertTrue(second["emitter_alignment_preserved"])
+            # The published order is the image order.
+            self.assertEqual([value["role_type"] for value in record["members"]],
+                             [0x5150, 0x5151])
+            self.assertEqual(
+                record["native_bytes"],
+                sum(value["bytes"] for value in segments))
+            # A version 2 export can never say where its operands are, so no
+            # member is entry capable and the set says so rather than
+            # reporting a clean placement as a usable one.
+            self.assertEqual(record["entry_capable_members"], 0)
+            self.assertEqual(
+                [value["entry_capable"] for value in
+                 record["entry_image_addresses"]], [False, False])
+            for value in record["entry_image_addresses"]:
+                self.assertTrue(value["entry_blocked_by"])
+
+    def test_one_artifact_and_a_set_together_are_refused(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "artifact.bin"
+            path.write_bytes(self.artifact_bytes())
+            with self.assertRaises(runtime.RuntimeError):
+                runtime.place_upstream_jit_native(
+                    types.SimpleNamespace(
+                        upstream_jit_artifact=str(path),
+                        upstream_jit_request=str(path),
+                        upstream_jit_artifact_set=str(path)),
+                    bytearray(), [], 0)
+
+    def test_a_malformed_member_set_is_refused(self):
+        import tempfile
+        for members in ([],
+                        [{"component_identity": "sha256:" + "11" * 32,
+                          "role_type": 1},
+                         {"component_identity": "sha256:" + "11" * 32,
+                          "role_type": 2}],
+                        [{"role_type": 1}]):
+            with tempfile.TemporaryDirectory() as directory:
+                with self.assertRaises(runtime.RuntimeError):
+                    self.place_set(Path(directory), list(members))
+
     def test_no_artifact_places_nothing(self):
         self.assertIsNone(runtime.place_upstream_jit_native(
             types.SimpleNamespace(upstream_jit_artifact=None),
