@@ -358,16 +358,16 @@ selfhost-successor-role-program-set: selfhost-successor-load-image selfhost-succ
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" || { echo "authenticated entrypoint program set is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" || { echo "authenticated continuation edges are required" >&2; exit 2; }
 
-selfhost-successor-runtime: selfhost-successor-role-program-set selfhost-successor-component-inputs selfhost-successor-executor $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),selfhost-successor-immutable-ramfs)
+selfhost-successor-runtime: selfhost-successor-executor $(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)),selfhost-successor-role-program-set selfhost-successor-component-inputs) $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),selfhost-successor-immutable-ramfs)
 	@python3 tools/component-gen/target_successor_runtime.py \
 		--successor-image "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)" \
 		--portals "$(SELFHOST_SUCCESSOR_PORTALS)" \
 		--verifier "$(SELFHOST_SUCCESSOR_VERIFIER)" \
 		--executor "$(SELFHOST_SUCCESSOR_EXECUTOR)" \
 		--kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
-		--entrypoint-program-set "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" \
-		--continuation-edges "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" \
-		--upstream-jit-artifact-set "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" \
+		$(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)),--entrypoint-program-set "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)") \
+		$(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)),--continuation-edges "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)") \
+		$(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)),--upstream-jit-artifact-set "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)") \
 		--cpu-count 4 \
 		--busybox "$(SELFHOST_SUCCESSOR_BUSYBOX)" $(if $(strip $(SELFHOST_SUCCESSOR_WORKLOAD_ID)),--immutable-ramfs "$(SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS)" --workload-fixtures "$(SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES)" --workload-id "$(SELFHOST_SUCCESSOR_WORKLOAD_ID)") \
 		--output "$(SELFHOST_SUCCESSOR_RUNTIME)"
