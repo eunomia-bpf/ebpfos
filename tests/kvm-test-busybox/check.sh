@@ -38,7 +38,7 @@ for argument in "$@"; do
 		SELFHOST_SUCCESSOR_COMMIT=*) commit=${argument#*=} ;;
 	esac
 done
-test "$build" = "$SELFHOST_KVM_TEST_RUNS/build/$workload"
+test "$build" = "${SELFHOST_SUCCESSOR_BUILD_ROOT:-$SELFHOST_KVM_TEST_RUNS/build}/$workload"
 printf 'workload=%s expect=%s commit=%s result=%s\n' \
 	"$workload" "$expect" "$commit" "$result" >>"$log"
 test "$workload" != busybox-cat-hello || exit "${KVM_TEST_STUB_FAIL:-0}"
@@ -61,6 +61,10 @@ test "$(wc -l <"$log")" -eq 2
 grep -q '^workload=busybox-echo expect=1 commit=1 result=.*/runs/busybox-echo$' "$log"
 grep -q '^workload=busybox-cat-hello expect=1 commit=1 result=.*/runs/busybox-cat-hello$' "$log"
 grep -q 'EBPFOS_KVM_TEST_BUSYBOX_PASS workloads=2 ' "$tmp/stdout"
+
+: >"$log"
+SELFHOST_SUCCESSOR_BUILD_ROOT="$tmp/external-build" run >"$tmp/stdout" 2>"$tmp/stderr"
+test "$(wc -l <"$log")" -eq 2
 
 # An ambient SELFHOST_SUCCESSOR_COMMIT=0 must not demote the run: the command
 # line pin wins over the exported default.

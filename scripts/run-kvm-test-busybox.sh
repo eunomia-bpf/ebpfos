@@ -10,6 +10,7 @@ set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 FIXTURES=${SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES:-$ROOT/tests/target-immutable-ramfs/fixtures/workloads.json}
 RUNS=${SELFHOST_KVM_TEST_RUNS:-$ROOT/results/kvm-test-busybox-$(date -u +%Y%m%dT%H%M%SZ)}
+BUILD_ROOT=${SELFHOST_SUCCESSOR_BUILD_ROOT:-$RUNS/build}
 
 test -s "$FIXTURES"
 workloads=$(python3 -c '
@@ -28,7 +29,7 @@ for workload in $workloads; do
 	make -s -C "$ROOT" selfhost-successor-stage-kvm \
 		SELFHOST_SUCCESSOR_WORKLOAD_ID="$workload" \
 		SELFHOST_SUCCESSOR_EXPECT_WORKLOAD=1 SELFHOST_SUCCESSOR_COMMIT=1 \
-		SELFHOST_SUCCESSOR_BUILD_ROOT="$RUNS/build/$workload" \
+		SELFHOST_SUCCESSOR_BUILD_ROOT="$BUILD_ROOT/$workload" \
 		SELFHOST_STAGE_RESULT="$RUNS/$workload"
 	count=$((count + 1))
 done
