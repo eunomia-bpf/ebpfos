@@ -28,14 +28,17 @@ workload=
 result=
 expect=
 commit=
+build=
 for argument in "$@"; do
 	case $argument in
 		SELFHOST_SUCCESSOR_WORKLOAD_ID=*) workload=${argument#*=} ;;
 		SELFHOST_STAGE_RESULT=*) result=${argument#*=} ;;
+		SELFHOST_SUCCESSOR_BUILD_ROOT=*) build=${argument#*=} ;;
 		SELFHOST_SUCCESSOR_EXPECT_WORKLOAD=*) expect=${argument#*=} ;;
 		SELFHOST_SUCCESSOR_COMMIT=*) commit=${argument#*=} ;;
 	esac
 done
+test "$build" = "$SELFHOST_KVM_TEST_RUNS/build/$workload"
 printf 'workload=%s expect=%s commit=%s result=%s\n' \
 	"$workload" "$expect" "$commit" "$result" >>"$log"
 test "$workload" != busybox-cat-hello || exit "${KVM_TEST_STUB_FAIL:-0}"
