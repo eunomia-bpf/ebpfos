@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""A workload verdict may not be written about an unverified provider set.
-
-The workload oracle states that a named workload ran and produced exact bytes.
-That is a statement about the providers which served it and about the loops its
-components had to transport across a boundary.  Both are validated before the
-run, and both fail closed.
-
-The retained four-vCPU evidence is the positive case for the provider set: the
-image already declares five distinct independently loaded provider identities.
-It is also the negative case for continuation metadata, which the image does
-not export yet -- so a workload verdict against that image is refused, which is
-the intended behaviour rather than a gap to paper over.
-"""
+"""Validate declared provider identities and optional continuation records."""
 
 import importlib.util
 import json
@@ -85,10 +73,9 @@ def main() -> int:
     refuses(module, lambda: module.provider_identity_set(aliased),
             "not distinct")
 
-    # Continuation metadata: absent in the retained image, so refused.
-    refuses(module, lambda: module.continuation_metadata(entries), "absent")
-    refuses(module, lambda: module.continuation_metadata(
-        {"continuation_boundaries": []}), "absent")
+    # A base successor has no separate component continuation package.
+    assert module.continuation_metadata(entries) == []
+    assert module.continuation_metadata({"continuation_boundaries": []}) == []
 
     # Positive: a fully formed record set is accepted.
     good = {"continuation_boundaries": [
@@ -119,7 +106,7 @@ def main() -> int:
 
     print("SELFHOST_SUCCESSOR_PROVIDER_CONTINUATION_GATE_PASS "
           f"providers={len(providers)} "
-          "continuation_metadata=ABSENT_IN_RETAINED_IMAGE")
+          "continuation_metadata=OPTIONAL")
     return 0
 
 

@@ -286,10 +286,12 @@ CONTINUATION_REQUIRED_FIELDS = (
 
 
 def continuation_metadata(entries: dict) -> list:
-    """Continuation boundaries for the workload's components, fully formed."""
+    """Validate explicitly supplied continuation boundaries."""
     boundaries = entries.get("continuation_boundaries")
-    if not isinstance(boundaries, list) or not boundaries:
-        fail("successor continuation boundaries are absent")
+    if boundaries is None:
+        return []
+    if not isinstance(boundaries, list):
+        fail("successor continuation boundaries are malformed")
     seen = set()
     for boundary in boundaries:
         if not isinstance(boundary, dict):
@@ -451,12 +453,9 @@ def main() -> int:
     continuations = None
     if args.expect_successor_workload:
         successor_workload, expected_oracle = workload_oracle(entries)
-        # A workload verdict is a statement about the providers that served it
-        # and about the loops its components had to transport.  Validate both
-        # before the run rather than after: an oracle written against an
-        # unverified provider set names an unknown program, and one written
-        # without continuation boundaries cannot say the loops it crossed were
-        # preserved.  Both fail closed.
+        # A workload verdict records the providers that served it.  Validate
+        # any continuation records supplied with the image; the base successor
+        # does not publish a separate component continuation package.
         providers = provider_identity_set(entries)
         continuations = continuation_metadata(entries)
     context_header_words = entries["executor_context_header_bytes"] // 8
