@@ -1202,7 +1202,7 @@ def main() -> int:
                 "continuation_boundary_count": len(continuations),
                 "launch_state": launch_words[0],
                 "exec_launch_result": launch_words[1],
-                "uart_stdout": expected_oracle["stdout"],
+                "uart_stdout": serial_text,
                 # Observed from successor-owned task_struct.  A marker
                 # workload declares no status, so its termination is reported
                 # rather than required.
