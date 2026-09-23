@@ -2619,6 +2619,19 @@ def successor_direct_map_aliases(
     return aliases
 
 
+def successor_arena_aliases(
+        segments: Sequence[Mapping[str, Any]], virtual_base: int,
+        physical_base: int, permission_overrides: Mapping[int, str]) -> list[dict[str, Any]]:
+    """Map arena pointers stored in BPF state to their physical backing."""
+    return [{
+        "virtual_address": RUNTIME_LAYOUT_ARENA_USER_BASE + offset,
+        "physical_address": physical_base + offset,
+        "permissions": value["permissions"],
+        "owners": ["successor-runtime-layout-arena"],
+    } for offset, value in sorted(mapped_pages(
+        segments, virtual_base, permission_overrides).items())]
+
+
 def page_mappings(
         segments: Sequence[Mapping[str, Any]], virtual_base: int,
         physical_base: int, permission_overrides: Mapping[int, str],
@@ -5676,9 +5689,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         planned_direct_aliases = successor_direct_map_aliases(
             planned_segments, virtual_base, physical_base,
             permission_overrides, handoff_aliases)
+        planned_arena_aliases = successor_arena_aliases(
+            planned_segments, virtual_base, physical_base,
+            permission_overrides)
         required_pages = page_table_page_count(
             planned_segments, virtual_base, permission_overrides,
-            planned_direct_aliases)
+            [*planned_direct_aliases, *planned_arena_aliases])
         if required_pages == page_table_pages:
             break
         page_table_pages = required_pages
@@ -6243,10 +6259,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     direct_map_aliases = successor_direct_map_aliases(
         segments, virtual_base, physical_base, permission_overrides,
         handoff_aliases)
+    arena_aliases = successor_arena_aliases(
+        segments, virtual_base, physical_base, permission_overrides)
     page_table_raw, page_mappings, successor_cr3 = instantiate_page_tables(
         segments, virtual_base, physical_base, page_table_offset,
         page_table_pages * PAGE_BYTES, permission_overrides,
-        direct_map_aliases)
+        [*direct_map_aliases, *arena_aliases])
     buffer[page_table_offset:page_table_offset + len(page_table_raw)] = \
         page_table_raw
 

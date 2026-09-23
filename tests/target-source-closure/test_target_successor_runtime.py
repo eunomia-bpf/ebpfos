@@ -783,6 +783,18 @@ def main() -> int:
                    "successor-handoff-bridge-alias"],
     }
 
+    arena_aliases = RUNTIME.successor_arena_aliases(
+        page_segments, base, 0x2000000, {})
+    arena_tables_count = RUNTIME.page_table_page_count(
+        page_segments, base, {}, [*direct_aliases, *arena_aliases])
+    _, arena_mappings, _ = RUNTIME.instantiate_page_tables(
+        page_segments, base, 0x2000000, 12288,
+        arena_tables_count * 4096, {}, [*direct_aliases, *arena_aliases])
+    assert any(value["virtual_address"] ==
+               RUNTIME.RUNTIME_LAYOUT_ARENA_USER_BASE + 4096 and
+               value["physical_address"] == 0x2001000 and
+               value["permissions"] == "rw" for value in arena_mappings)
+
     def alias_table_value(physical: int, index: int) -> int:
         offset = physical - alias_cr3 + index * 8
         return struct.unpack_from("<Q", alias_tables, offset)[0]
