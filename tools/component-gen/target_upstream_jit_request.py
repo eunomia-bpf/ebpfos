@@ -560,6 +560,60 @@ def component_unit_unproven_loops(
 
 
 
+def component_falls_through(program: bytes,
+                            record: Mapping[str, Any]) -> bool:
+    """Whether a component's last instruction continues past its own end."""
+    last = record["body_instruction"] + record["verifier_instructions"] - 1
+    opcode, _, _, _ = struct.unpack_from("<BBhi", program, last * 8)
+    if opcode == BPF_EXIT:
+        return False
+    return not (opcode & 0x07 in {0x05, 0x06} and opcode & 0xf0 == 0)
+
+
+def fall_through_successor(program: bytes,
+                           by_identity: Mapping[str, Mapping[str, Any]],
+                           by_entry: Mapping[int, str],
+                           identity: str) -> str | None:
+    """The component control reaches by falling out of this one.
+
+    Two fifths of the aggregate's components end without a terminating
+    instruction: the compiler laid them out so control continues into the
+    next one, and that successor is part of the same subprogram rather than
+    a separate call target.  Naming the successor is what lets such a
+    component be admitted at all; refusing every one of them would keep the
+    majority of authenticated component calls permanently discarded.
+    """
+    record = by_identity.get(identity)
+    if record is None or not component_falls_through(program, record):
+        return None
+    after = record["body_instruction"] + record["verifier_instructions"]
+    return by_entry.get(after)
+
+
+def component_chain(program: bytes,
+                    by_identity: Mapping[str, Mapping[str, Any]],
+                    by_entry: Mapping[int, str], identity: str) \
+        -> list[str] | None:
+    """The whole subprogram this component starts, or None if it runs out.
+
+    A chain ends at the first component that terminates.  If one falls
+    through and nothing follows it, the subprogram has no end and cannot be
+    placed, so the caller is told rather than being handed a partial chain.
+    """
+    chain = [identity]
+    seen = {identity}
+    while True:
+        successor = fall_through_successor(
+            program, by_identity, by_entry, chain[-1])
+        if successor is None:
+            return chain if not component_falls_through(
+                program, by_identity[chain[-1]]) else None
+        if successor in seen:
+            return None
+        seen.add(successor)
+        chain.append(successor)
+
+
 def unit_admissible_closure(program: bytes,
                             by_identity: Mapping[str, Mapping[str, Any]],
                             by_entry: Mapping[int, str],
@@ -583,12 +637,12 @@ def unit_admissible_closure(program: bytes,
         record = by_identity.get(identity)
         if record is None:
             return False
+        chain = component_chain(program, by_identity, by_entry, identity)
+        if chain is None:
+            return False
+        pending.extend(chain[1:])
         start = record["body_instruction"]
         end = start + record["verifier_instructions"]
-        final, _, _, _ = struct.unpack_from("<BBhi", program, (end - 1) * 8)
-        unconditional = final & 0x07 in {0x05, 0x06} and final & 0xf0 == 0
-        if final != BPF_EXIT and not unconditional:
-            return False
         for instruction in range(start, end):
             opcode, registers, _, immediate = struct.unpack_from(
                 "<BBhi", program, instruction * 8)
@@ -803,11 +857,25 @@ def component_verifier_unit(
             continue
         reached.add(identity)
         pending.extend(sorted(edges[identity] - reached, reverse=True))
+        # A component that falls through is only half a subprogram; the rest
+        # of its chain has to come with it or the unit would end a member in
+        # the middle of the control flow the compiler laid out.
+        successor = fall_through_successor(
+            program, by_identity, by_entry, identity)
+        if successor is not None and successor not in reached:
+            pending.append(successor)
     for identity in reached:
         record = by_identity[identity]
         start = record["body_instruction"]
-        end = start + record["verifier_instructions"]
-        for instruction in range(start, end):
+        chain = component_chain(program, by_identity, by_entry, identity)
+        if chain is None or any(value not in reached for value in chain):
+            fail("component verifier unit subprogram chain is incomplete")
+        tail = by_identity[chain[-1]]
+        # The subprogram is the whole chain, so a jump may cross a component
+        # boundary inside it and only the chain's own end may not fall out.
+        end = tail["body_instruction"] + tail["verifier_instructions"]
+        for instruction in range(start,
+                                 start + record["verifier_instructions"]):
             opcode, _, offset, _ = struct.unpack_from(
                 "<BBhi", program, instruction * 8)
             if opcode == BPF_EXIT:

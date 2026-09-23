@@ -357,14 +357,37 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                                     "call target lacks BTF entry"):
             request.component_verifier_unit(bytes(damaged), metadata, contract())
 
-    def test_rejects_component_extent_that_falls_through(self):
+    def test_a_component_that_falls_through_carries_its_successor(self):
+        # Falling out of a component's own extent is how the aggregate lays
+        # out a subprogram spanning several components: 525 of the 543 such
+        # components in the real aggregate are themselves live pseudo-call
+        # targets.  The subprogram is the whole chain, so the successor is
+        # admitted with it rather than the callee being refused.
         program, metadata = self.fixture()
         damaged = bytearray(program)
         damaged[1 * 8:2 * 8] = instruction(
             request.BPF_MOV64_IMM, 0, 0, 0)
-        with self.assertRaisesRegex(request.RequestError,
-                                    "extent can fall through"):
-            request.component_verifier_unit(bytes(damaged), metadata, contract())
+        unit, manifest = request.component_verifier_unit(
+            bytes(damaged), metadata, contract())
+        self.assertIn("sha256:unrelated", manifest["component_identities"])
+        entries = {record["component_identity"]:
+                   record["unit_entry_instruction"]
+                   for record in manifest["component_layout"]}
+        # The chain stays contiguous, so control still reaches the successor.
+        self.assertEqual(entries["sha256:unrelated"],
+                         entries["sha256:helper"] + 2)
+
+    def test_rejects_a_chain_that_never_terminates(self):
+        # The guard's real subject: a component that falls through with
+        # nothing after it has no end at all and cannot be placed.
+        program, metadata = self.fixture()
+        damaged = bytearray(program)
+        # The last component in the program: nothing follows it to continue
+        # into, so its chain has no end.
+        damaged[5 * 8:6 * 8] = instruction(request.BPF_MOV64_IMM, 0, 0, 0)
+        with self.assertRaises(request.RequestError):
+            request.component_verifier_unit(bytes(damaged), metadata,
+                                            contract())
 
     def test_accepts_closed_extent_with_terminal_backward_jump(self):
         # The final physical instruction need not be EXIT.  This bounded CFG
