@@ -560,6 +560,48 @@ def component_unit_unproven_loops(
 
 
 
+def unit_admissible_closure(program: bytes,
+                            by_identity: Mapping[str, Mapping[str, Any]],
+                            by_entry: Mapping[int, str],
+                            kfuncs: Any, root: str) -> bool:
+    """Whether a component and all it reaches could be unit members.
+
+    A unit member must be an independently placeable subprogram, so every
+    component in the closure has to end in a terminating instruction rather
+    than falling into whatever the aggregate happened to place after it.  The
+    walk follows the calls that already exist; a call still carrying a discard
+    marker is not followed, because restoring that one is a separate question
+    answered the same way.
+    """
+    pending = [root]
+    seen: set[str] = set()
+    while pending:
+        identity = pending.pop()
+        if identity in seen:
+            continue
+        seen.add(identity)
+        record = by_identity.get(identity)
+        if record is None:
+            return False
+        start = record["body_instruction"]
+        end = start + record["verifier_instructions"]
+        final, _, _, _ = struct.unpack_from("<BBhi", program, (end - 1) * 8)
+        unconditional = final & 0x07 in {0x05, 0x06} and final & 0xf0 == 0
+        if final != BPF_EXIT and not unconditional:
+            return False
+        for instruction in range(start, end):
+            opcode, registers, _, immediate = struct.unpack_from(
+                "<BBhi", program, instruction * 8)
+            if (opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or
+                    instruction in kfuncs):
+                continue
+            callee = by_entry.get(instruction + 1 + immediate)
+            if callee is None:
+                return False
+            pending.append(callee)
+    return True
+
+
 def component_verifier_unit(
         program: bytes, metadata: Mapping[str, Any],
         contract: Mapping[str, Any]) -> tuple[bytes, dict[str, Any]]:
@@ -703,6 +745,34 @@ def component_verifier_unit(
             pending_values.extend(value)
     validated = validate_component_entrypoint_contract(
         contract, set(by_identity), relation_identities)
+    # A component call the aggregate could not lower was replaced by a discard
+    # marker, so it carries no pseudo-call and the closure walk below cannot
+    # see it.  The relocation that recorded the substitution still names the
+    # callee, and that name is authenticated, so the edge is taken from there
+    # instead of the callee being dropped from the unit and its call left as a
+    # marker the unit can never emit.
+    discarded_component_calls: dict[int, str] = {}
+    for value in metadata.get("compiler_call_relocations", []) or ():
+        instruction = value.get("instruction")
+        callee = value.get("target_component_identity")
+        if not isinstance(instruction, int) or not isinstance(callee, str):
+            continue
+        if callee not in by_identity or instruction in kfuncs:
+            continue
+        # Restoring the call admits the callee and everything the callee
+        # itself reaches, and a unit member has to be a subprogram: the unit
+        # already refuses one whose extent can fall through.  So the whole
+        # closure is checked, not just the callee -- admitting a terminating
+        # callee that reaches a falling-through one would only move the
+        # obstruction from the discarded call to the closure check.
+        if not unit_admissible_closure(program, by_identity, by_entry,
+                                       kfuncs, callee):
+            continue
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", program, instruction * 8)
+        if (opcode == BPF_CALL and registers >> 4 == 0 and
+                immediate == BPF_FUNC_KTIME_GET_NS):
+            discarded_component_calls[instruction] = callee
     edges: dict[str, set[str]] = collections.defaultdict(set)
     for identity, record in by_identity.items():
         start = record["body_instruction"]
@@ -712,6 +782,9 @@ def component_verifier_unit(
                 "<BBhi", program, instruction * 8)
             if (opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or
                     instruction in kfuncs):
+                recorded = discarded_component_calls.get(instruction)
+                if recorded is not None:
+                    edges[identity].add(recorded)
                 continue
             target = instruction + 1 + immediate
             callee = by_entry.get(target)
@@ -797,11 +870,28 @@ def component_verifier_unit(
             "packed_instructions": count,
             "source_packed_instructions": record["packed_instructions"],
         })
+    restored_component_calls: list[int] = []
     for old_instruction, new_instruction in old_to_new.items():
         opcode, registers, _, immediate = struct.unpack_from(
             "<BBhi", program, old_instruction * 8)
         if (opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or
                 old_instruction in kfuncs):
+            recorded = discarded_component_calls.get(old_instruction)
+            if recorded is None or recorded not in by_identity:
+                continue
+            # The callee is in the unit because the edge above pulled it in,
+            # so the call the aggregate had to discard is restored here as the
+            # real BPF-to-BPF call the source made.  One instruction replaces
+            # one instruction, so nothing else in the layout moves.
+            old_target = by_identity[recorded]["body_instruction"]
+            if old_target not in old_to_new:
+                fail("component verifier unit closure is incomplete")
+            displacement = old_to_new[old_target] - new_instruction - 1
+            if not -0x80000000 <= displacement <= 0x7fffffff:
+                fail("component verifier unit call displacement overflows")
+            struct.pack_into("<BBhi", output, new_instruction * 8,
+                             BPF_CALL, BPF_PSEUDO_CALL << 4, 0, displacement)
+            restored_component_calls.append(new_instruction)
             continue
         old_target = old_instruction + 1 + immediate
         if old_target not in old_to_new:
@@ -815,6 +905,10 @@ def component_verifier_unit(
     unit_metadata = {
         "artifact_kind": "ebpfos-independent-component-verifier-unit-v1",
         "component_entrypoint_contract": validated,
+        # Every call the aggregate had to discard and this unit restored as a
+        # real BPF-to-BPF call, so the difference between the two programs is
+        # stated rather than having to be rediscovered by disassembly.
+        "restored_component_calls": sorted(restored_component_calls),
         "component_identities": ordered,
         "component_layout": unit_layout,
         "instructions": len(output) // 8,

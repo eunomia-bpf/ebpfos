@@ -252,6 +252,70 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         }
         return helper + unrelated + root, metadata
 
+    def discarded_fixture(self, target):
+        """A root whose only component call was replaced by a discard marker."""
+        root = instruction(request.BPF_CALL, 0, 0,
+                           request.BPF_FUNC_KTIME_GET_NS) + \
+            instruction(request.BPF_EXIT)
+        good = instruction(0xb7) + instruction(request.BPF_EXIT)
+        # This one ends without terminating, so it can never be a unit member.
+        falls_through = instruction(0xb7) + instruction(0xb7)
+        metadata = {
+            "component_layout": [
+                {"component_identity": "sha256:root", "entry_instruction": 0,
+                 "body_instruction": 0, "canonical_instructions": 2,
+                 "packed_instructions": 2},
+                {"component_identity": "sha256:good", "entry_instruction": 2,
+                 "body_instruction": 2, "canonical_instructions": 2,
+                 "packed_instructions": 2},
+                {"component_identity": "sha256:falls", "entry_instruction": 4,
+                 "body_instruction": 4, "canonical_instructions": 2,
+                 "packed_instructions": 2},
+            ],
+            "btf_subprogram_instructions": [0, 2, 4],
+            "upstream_kfunc_relocations": [],
+            "authenticated_relations": [
+                {"identity": "kop:user-address"}, {"identity": "arena:bprm"}],
+            "slot1_arena_pointer_arena_slot": 1,
+            "compiler_call_relocations": [
+                {"instruction": 0,
+                 "binding_kind": "generated-component-call-relocation",
+                 "target_component_identity": target}],
+        }
+        return root + good + falls_through, metadata
+
+    def test_a_discarded_component_call_is_restored_to_a_real_call(self):
+        program, metadata = self.discarded_fixture("sha256:good")
+        unit, manifest = request.component_verifier_unit(
+            program, metadata, contract())
+        # The callee is pulled into the closure and the marker becomes the
+        # BPF-to-BPF call the source made.
+        self.assertEqual(manifest["component_identities"],
+                         ["sha256:root", "sha256:good"])
+        restored = manifest["restored_component_calls"]
+        self.assertEqual(len(restored), 1)
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", unit, restored[0] * 8)
+        self.assertEqual(opcode, request.BPF_CALL)
+        self.assertEqual(registers >> 4, request.BPF_PSEUDO_CALL)
+        # It lands on the callee's own entry in the packed unit.
+        entry = {record["component_identity"]:
+                 record["unit_entry_instruction"]
+                 for record in manifest["component_layout"]}
+        self.assertEqual(restored[0] + 1 + immediate, entry["sha256:good"])
+
+    def test_a_callee_that_falls_through_is_left_discarded(self):
+        program, metadata = self.discarded_fixture("sha256:falls")
+        unit, manifest = request.component_verifier_unit(
+            program, metadata, contract())
+        # Admitting it would only move the obstruction into the closure
+        # check, so the call stays a marker and stays an obligation.
+        self.assertEqual(manifest["component_identities"], ["sha256:root"])
+        self.assertEqual(manifest["restored_component_calls"], [])
+        body = manifest["entry_adapter_instructions"]
+        self.assertEqual(struct.unpack_from("<BBhi", unit, body * 8)[3],
+                         request.BPF_FUNC_KTIME_GET_NS)
+
     def test_extracts_exact_reachable_closure_and_restoration_map(self):
         program, metadata = self.fixture()
         unit, manifest = request.component_verifier_unit(
