@@ -377,9 +377,14 @@ class ContinuationContractTest(unittest.TestCase):
         self.assertEqual(len(contract["session_digest"]), 32)
         self.assertEqual(len(contract["contract_digest"]), 32)
 
-    def test_absent_record_yields_no_contract(self) -> None:
-        self.refused({"inputs": {}}, "declares no component continuation")
+    def test_base_image_needs_no_continuation_contract(self) -> None:
+        self.assertIsNone(self.derive({"inputs": {}}))
         self.refused({}, "carries no inputs")
+
+    def test_dangling_contract_digest_is_refused(self) -> None:
+        self.refused({"inputs": {
+            "entrypoint_continuation_contract_sha256": digest(9),
+        }}, "declares no component continuation")
 
     def test_absent_contract_digest_yields_no_contract(self) -> None:
         manifest = continuation_manifest()

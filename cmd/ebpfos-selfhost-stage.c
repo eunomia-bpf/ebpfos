@@ -250,21 +250,29 @@ static int validate_continuation(const void *image)
 {
 	const unsigned char *segment;
 	uint32_t edges;
+	const unsigned int configured_edges =
+		EBPFOS_SUCCESSOR_CONTINUATION_EDGES;
+	const unsigned int provider_count =
+		EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS;
 	unsigned int index;
 
+	/* A base successor publishes no additional component program set.  It
+	 * therefore has no continuation segment to authenticate; absence on both
+	 * sides is the complete state, not a missing contract. */
+	if (!configured_edges && !provider_count)
+		return 0;
+	if (!configured_edges || !provider_count)
+		return -1;
 	if (EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_BYTES <
 		    CONTINUATION_HEADER_BYTES ||
 	    EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_OFFSET >
 		    EBPFOS_SUCCESSOR_IMAGE_BYTES -
 		    EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_BYTES)
 		return -1;
-	if (!EBPFOS_SUCCESSOR_CONTINUATION_EDGES ||
-	    !EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS)
-		return -1;
 	segment = (const unsigned char *)image +
 		EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_OFFSET;
 	memcpy(&edges, segment + CONTINUATION_HEADER_EDGE_OFFSET, sizeof(edges));
-	if (edges != EBPFOS_SUCCESSOR_CONTINUATION_EDGES)
+	if (edges != configured_edges)
 		return -1;
 	/* The bytes in the image must name the session the contract does. */
 	if (memcmp(segment + CONTINUATION_HEADER_SESSION_OFFSET,
@@ -283,7 +291,7 @@ static int validate_continuation(const void *image)
 	 * served by one provider, so a repeated or out-of-order role means the
 	 * set is not the one the contract authenticated.
 	 */
-	for (index = 0; index < EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS; index++) {
+	for (index = 0; index < provider_count; index++) {
 		if (index &&
 		    ebpfos_successor_continuation_role_types[index] <=
 		    ebpfos_successor_continuation_role_types[index - 1])

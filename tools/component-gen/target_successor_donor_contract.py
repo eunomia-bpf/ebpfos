@@ -90,7 +90,7 @@ def c_u64_table(name: str, values: Sequence[int]) -> str:
 
 
 def continuation_contract(manifest: Mapping[str, Any], image: bytes,
-                          virtual_base: int) -> dict[str, Any]:
+                          virtual_base: int) -> dict[str, Any] | None:
     """The image's own continuation record, or nothing usable.
 
     The stage has to locate the continuation manifest segment inside the image
@@ -104,9 +104,11 @@ def continuation_contract(manifest: Mapping[str, Any], image: bytes,
     if not isinstance(inputs, Mapping):
         fail("successor runtime manifest carries no inputs")
     record = inputs.get("component_continuation")
+    contract_digest = inputs.get("entrypoint_continuation_contract_sha256")
+    if record is None and contract_digest is None:
+        return None
     if not isinstance(record, Mapping):
         fail("successor image declares no component continuation record")
-    contract_digest = inputs.get("entrypoint_continuation_contract_sha256")
     if not isinstance(contract_digest, str):
         fail("successor image declares no continuation contract digest")
     offset = record.get("segment_virtual_offset")
@@ -720,39 +722,54 @@ def generate(runtime: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
             "ebpfos_successor_handoff_descriptor_identity",
             digest_bytes(entries["handoff_descriptor_identity"],
                          "handoff descriptor"))
-        # Where the continuation manifest segment is in the image the stage
-        # already maps, how big it is, and the provider set it describes.  The
-        # stage can then authenticate the set against the image's own record
-        # instead of being handed a second description of it.
-        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_OFFSET "
-                   f"0x{continuation['segment_offset']:016x}ULL\n")
-        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_ADDRESS "
-                   f"0x{continuation['segment_address']:016x}ULL\n")
-        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_BYTES "
-                   f"{continuation['segment_bytes']}ULL\n")
-        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_EDGES "
-                   f"{continuation['edge_count']}U\n")
-        header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS "
-                   f"{continuation['member_count']}U\n")
-        header += c_u64_table("ebpfos_successor_continuation_role_types",
-                              continuation["role_types"])
-        header += c_u64_table("ebpfos_successor_continuation_method_ids",
-                              continuation["method_ids"])
-        header += c_digest_table(
-            "ebpfos_successor_continuation_components",
-            continuation["components"])
-        header += c_digest_table(
-            "ebpfos_successor_continuation_contents",
-            continuation["contents"])
-        header += c_digest_array(
-            "ebpfos_successor_continuation_session_digest",
-            continuation["session_digest"])
-        header += c_digest_array(
-            "ebpfos_successor_continuation_contract_sha256",
-            continuation["contract_digest"])
-        header += c_digest_array(
-            "ebpfos_successor_continuation_epoch_binding",
-            continuation["epoch_binding"])
+        if continuation is None:
+            header += "#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_OFFSET 0ULL\n"
+            header += "#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_ADDRESS 0ULL\n"
+            header += "#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_BYTES 0ULL\n"
+            header += "#define EBPFOS_SUCCESSOR_CONTINUATION_EDGES 0U\n"
+            header += "#define EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS 0U\n"
+            header += "static const uint64_t ebpfos_successor_continuation_role_types[1] = { 0 };\n"
+            header += "static const uint64_t ebpfos_successor_continuation_method_ids[1] = { 0 };\n"
+            for name in ("components", "contents"):
+                header += ("static const unsigned char "
+                           f"ebpfos_successor_continuation_{name}[1][32] = {{ {{ 0 }} }};\n")
+            for name in ("session_digest", "contract_sha256",
+                         "epoch_binding"):
+                header += ("static const unsigned char "
+                           f"ebpfos_successor_continuation_{name}[32] = {{ 0 }};\n")
+        else:
+            # The optional program set is authenticated only when the image
+            # actually carries one.  A base successor has no second package
+            # to publish and therefore needs no synthetic empty contract.
+            header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_OFFSET "
+                       f"0x{continuation['segment_offset']:016x}ULL\n")
+            header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_ADDRESS "
+                       f"0x{continuation['segment_address']:016x}ULL\n")
+            header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_SEGMENT_BYTES "
+                       f"{continuation['segment_bytes']}ULL\n")
+            header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_EDGES "
+                       f"{continuation['edge_count']}U\n")
+            header += (f"#define EBPFOS_SUCCESSOR_CONTINUATION_PROVIDERS "
+                       f"{continuation['member_count']}U\n")
+            header += c_u64_table("ebpfos_successor_continuation_role_types",
+                                  continuation["role_types"])
+            header += c_u64_table("ebpfos_successor_continuation_method_ids",
+                                  continuation["method_ids"])
+            header += c_digest_table(
+                "ebpfos_successor_continuation_components",
+                continuation["components"])
+            header += c_digest_table(
+                "ebpfos_successor_continuation_contents",
+                continuation["contents"])
+            header += c_digest_array(
+                "ebpfos_successor_continuation_session_digest",
+                continuation["session_digest"])
+            header += c_digest_array(
+                "ebpfos_successor_continuation_contract_sha256",
+                continuation["contract_digest"])
+            header += c_digest_array(
+                "ebpfos_successor_continuation_epoch_binding",
+                continuation["epoch_binding"])
         header += "#endif\n"
         header_path = stage / "successor-donor-contract.h"
         header_path.write_text(header, encoding="ascii")
