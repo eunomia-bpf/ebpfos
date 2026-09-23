@@ -393,6 +393,8 @@ def check_continuation_placement() -> None:
 
 
 def main() -> int:
+    check_placed_fault_sink_probe()
+    check_placed_fault_region_publication()
     base = 0xFFFFFFFF90000000
     image = bytearray(32)
     value = RUNTIME.x86_apply(
@@ -849,6 +851,195 @@ def main() -> int:
           "continuation_placement=PASS "
           "native_fallback=0")
     return 0
+
+
+def check_placed_fault_region_publication() -> None:
+    """A placed set's fixups are published into the image that runs them.
+
+    After handoff no donor adds the regions at run time, so the records, the
+    entries and the list linking them all have to be in the image already.
+    The layout mirrors struct ebpfos_jit_fault_region as the kernel header
+    declares it.
+    """
+    layout = {
+        "region": {"structure_bytes": 64},
+        "node": {"offset": 0},
+        "start": {"offset": 16},
+        "end": {"offset": 24},
+        "extable": {"offset": 32},
+        "num_exentries": {"offset": 40},
+    }
+    virtual_base = 0xffffffff90000000
+    buffer = bytearray(0x4000)
+    segments: list[dict] = []
+    symbols = {
+        "ebpfos_jit_fault_regions": {
+            "virtual_address": virtual_base + 0x100,
+            "virtual_offset": 0x100, "bytes": 16},
+        "ebpfos_jit_static_fault_regions": {
+            "virtual_address": virtual_base + 0x200,
+            "virtual_offset": 0x200, "bytes": 64 * 8},
+    }
+    first_base = virtual_base + 0x1000
+    second_base = virtual_base + 0x2000
+    placed = [
+        {"image_base": first_base, "span_bytes": 0x800,
+         "component_identity": "one",
+         # deliberately out of address order: search_extable binary-searches
+         "exception_table": [
+             {"faulting_address": first_base + 0x40, "fixup": 0x11,
+              "data": 0x22},
+             {"faulting_address": first_base + 0x10, "fixup": 0x33,
+              "data": 0x44}]},
+        {"image_base": second_base, "span_bytes": 0x400,
+         "component_identity": "two",
+         "exception_table": [
+             {"faulting_address": second_base + 0x20, "fixup": 0x55,
+              "data": 0x66}]},
+        {"image_base": virtual_base + 0x3000, "span_bytes": 0x100,
+         "component_identity": "three", "exception_table": []},
+    ]
+    result = RUNTIME.publish_placed_fault_regions(
+        placed, buffer, segments, virtual_base, symbols, layout)
+    assert result is not None
+    assert result["region_count"] == 2 and result["entries"] == 3, \
+        "a placement without fixups must not take a region"
+    first, second = result["regions"]
+
+    table_offset = first["table_address"] - virtual_base
+    first_insn = struct.unpack_from("<i", buffer, table_offset)[0]
+    second_insn = struct.unpack_from("<i", buffer, table_offset + 12)[0]
+    # Emitted in address order, each insn relative to its own location.
+    assert first["table_address"] + first_insn == first_base + 0x10, \
+        "first entry does not point at the lower faulting address"
+    assert first["table_address"] + 12 + second_insn == first_base + 0x40, \
+        "entries are not in address order"
+    # EX_TYPE_BPF packs bitfields here, not addresses: they move verbatim.
+    assert struct.unpack_from("<I", buffer, table_offset + 4)[0] == 0x33
+    assert struct.unpack_from("<I", buffer, table_offset + 8)[0] == 0x44
+
+    for index, (region, base, span) in enumerate(
+            ((first, first_base, 0x800), (second, second_base, 0x400))):
+        at = 0x200 + index * 64
+        assert struct.unpack_from("<Q", buffer, at + 16)[0] == base
+        assert struct.unpack_from("<Q", buffer, at + 24)[0] == base + span
+        assert struct.unpack_from("<Q", buffer, at + 32)[0] == \
+            region["table_address"]
+        assert region["region_end"] == base + span
+
+    # Walking the published list from the head has to reach every record once
+    # and come back, exactly as list_for_each_entry_rcu() would.
+    head_address = symbols["ebpfos_jit_fault_regions"]["virtual_address"]
+    walked = []
+    node = struct.unpack_from("<Q", buffer, 0x100)[0]
+    while node != head_address:
+        walked.append(node)
+        assert len(walked) <= 4, "the published region list does not close"
+        node = struct.unpack_from("<Q", buffer, node - virtual_base)[0]
+    assert walked == [region["region_address"] for region in result["regions"]], \
+        "the published list does not reach the published records in order"
+    # And the back links match, so a removal from either end stays consistent.
+    back = []
+    node = struct.unpack_from("<Q", buffer, 0x108)[0]
+    while node != head_address:
+        back.append(node)
+        assert len(back) <= 4, "the published region list does not close back"
+        node = struct.unpack_from("<Q", buffer, node - virtual_base + 8)[0]
+    assert back == list(reversed(walked)), "published list back links disagree"
+
+    # A set with no fixups at all publishes nothing.
+    assert RUNTIME.publish_placed_fault_regions(
+        [{"image_base": first_base, "span_bytes": 0x100,
+          "exception_table": []}], bytearray(0x1000), [], virtual_base,
+        symbols, layout) is None
+
+    # An image without the list cannot publish into it.
+    try:
+        RUNTIME.publish_placed_fault_regions(
+            placed, bytearray(0x4000), [], virtual_base, {}, layout)
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("publication into an image with no list head")
+
+    # A fixup outside the code it belongs to is a mis-carried address.
+    try:
+        RUNTIME.publish_placed_fault_regions(
+            [{"image_base": first_base, "span_bytes": 0x20,
+              "exception_table": [{"faulting_address": first_base + 0x40,
+                                   "fixup": 0, "data": 0}]}],
+            bytearray(0x4000), [], virtual_base, symbols, layout)
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("a fault entry outside its own code was published")
+
+    # More regions than the image reserved storage for is refused.
+    try:
+        RUNTIME.publish_placed_fault_regions(
+            placed[:2] * 5, bytearray(0x4000), [], virtual_base, symbols,
+            layout)
+    except RUNTIME.RuntimeError:
+        pass
+    else:
+        raise AssertionError("more regions than reserved storage were published")
+
+
+def check_placed_fault_sink_probe() -> None:
+    """The sink is live only when the image's fault path reaches the search.
+
+    Carrying the registry symbols is not enough: an image whose
+    search_exception_tables() never calls ebpfos_jit_search_extables() would
+    register regions nothing consults, so a placement must stay unenterable.
+    """
+    virtual_base = 0xffffffff90000000
+    buffer = bytearray(0x4000)
+    symbols = {
+        "ebpfos_jit_search_extables": {
+            "virtual_address": virtual_base + 0x2000,
+            "virtual_offset": 0x2000, "bytes": 0x80},
+        "ebpfos_jit_fault_regions": {
+            "virtual_address": virtual_base + 0x100,
+            "virtual_offset": 0x100, "bytes": 16},
+        "ebpfos_jit_static_fault_regions": {
+            "virtual_address": virtual_base + 0x200,
+            "virtual_offset": 0x200, "bytes": 64 * 8},
+        "search_exception_tables": {
+            "virtual_address": virtual_base + 0x1000,
+            "virtual_offset": 0x1000, "bytes": 0x20},
+    }
+    # An image whose fault path does not reach the search has no sink, even
+    # with every registry symbol present and the search right there.
+    buffer[0x1000:0x1020] = b"\x90" * 0x20
+    assert RUNTIME.placed_fault_sink(buffer, symbols) is None, \
+        "inert bytes were accepted as a fault fixup sink"
+
+    # The real shape: a rel32 tail jump from the fault path to the search.
+    at = 0x1000 + 0x10
+    displacement = (symbols["ebpfos_jit_search_extables"]["virtual_address"] -
+                    (virtual_base + at + 5))
+    buffer[at] = 0xe9
+    buffer[at + 1:at + 5] = struct.pack("<i", displacement)
+    sink = RUNTIME.placed_fault_sink(buffer, symbols)
+    assert sink is not None and sink["call_offset"] == 0x10, \
+        "the image's own tail jump to the search was not found"
+    assert sink["search_extables"] == virtual_base + 0x2000
+    assert sink["native_fallback"] == 0 and sink["donor_resource"] is False
+
+    # A jump that lands somewhere else is not this sink.
+    buffer[at + 1:at + 5] = struct.pack("<i", displacement + 4)
+    assert RUNTIME.placed_fault_sink(buffer, symbols) is None, \
+        "a branch to another target was accepted as the sink"
+
+    # Missing any half of the registry leaves no sink either.
+    buffer[at + 1:at + 5] = struct.pack("<i", displacement)
+    for absent in ("ebpfos_jit_fault_regions",
+                   "ebpfos_jit_static_fault_regions",
+                   "ebpfos_jit_search_extables", "search_exception_tables"):
+        partial = {name: value for name, value in symbols.items()
+                   if name != absent}
+        assert RUNTIME.placed_fault_sink(buffer, partial) is None, \
+            "a sink was claimed without " + absent
 
 
 if __name__ == "__main__":

@@ -1074,9 +1074,158 @@ def upstream_jit_native_members(path: str) -> list[dict[str, Any]]:
     return members
 
 
+def placed_fault_sink(buffer: bytearray,
+                      symbol_by_name: Mapping[str, Mapping[str, Any]]) \
+        -> dict[str, Any] | None:
+    """Say whether this image can really fix up a fault in placed code.
+
+    Three things have to be true of the image itself, not of the donor that
+    built it: it carries the placed-region registry, it carries the search that
+    walks it, and its own search_exception_tables() reaches that search.  The
+    last one is what separates a live sink from inert bytes, so it is decided
+    by reading the image's fault path rather than by the symbols being present.
+    """
+    search = symbol_by_name.get("ebpfos_jit_search_extables")
+    head = symbol_by_name.get("ebpfos_jit_fault_regions")
+    records = symbol_by_name.get("ebpfos_jit_static_fault_regions")
+    tables = symbol_by_name.get("search_exception_tables")
+    if search is None or head is None or records is None or tables is None:
+        return None
+    target = search["virtual_address"]
+    start = tables["virtual_offset"]
+    body = bytes(buffer[start:start + tables["bytes"]])
+    for index in range(max(0, len(body) - 4)):
+        # A direct rel32 call or tail jump; either one routes the fault here.
+        if body[index] not in (0xe8, 0xe9):
+            continue
+        displacement = struct.unpack_from("<i", body, index + 1)[0]
+        if tables["virtual_address"] + index + 5 + displacement == target:
+            return {
+                "search_exception_tables": tables["virtual_address"],
+                "search_extables": target,
+                "call_offset": index,
+                "opcode": body[index],
+                "list_head": head["virtual_address"],
+                "region_storage_bytes": records["bytes"],
+                "owner": "ebpfos-placed-fault-sink",
+                "donor_resource": False, "native_fallback": 0,
+            }
+    return None
+
+
+def publish_placed_fault_regions(
+        placed_records: Sequence[Mapping[str, Any]], buffer: bytearray,
+        segments: list[dict[str, Any]], virtual_base: int,
+        symbol_by_name: Mapping[str, Mapping[str, Any]],
+        layout: Mapping[str, Mapping[str, Any]]) -> dict[str, Any] | None:
+    """Publish placed fault fixups into the image that will run them.
+
+    The donor adds a placed region to ebpfos_jit_fault_regions at run time,
+    from the placement ioctl, and search_exception_tables() reaches it there
+    through ebpfos_jit_search_extables().  After handoff there is no donor: the
+    successor executes its own image, with its own copy of that list, and
+    nothing running would ever populate it.  So each placement's region is
+    published statically here -- its entries are materialized as image data, a
+    reserved ebpfos_jit_fault_region record is filled, and the records are
+    linked into the list head -- which is what makes the fixups survive the
+    handoff and lets a fault inside placed code be fixed up rather than kill
+    the successor.
+
+    Returns the published record, or None when no placement has a fixup.
+    """
+    faulting = [record for record in placed_records
+                if record.get("exception_table")]
+    if not faulting:
+        return None
+    head = symbol_by_name.get("ebpfos_jit_fault_regions")
+    records = symbol_by_name.get("ebpfos_jit_static_fault_regions")
+    if head is None or records is None:
+        fail("the successor image carries no placed-fault region list")
+    region_bytes = layout["region"]["structure_bytes"]
+    if region_bytes * len(faulting) > records["bytes"]:
+        fail("placed-fault regions do not fit their reserved storage")
+
+    head_address = head["virtual_address"]
+    node_offset = layout["node"]["offset"]
+    published = []
+    for slot, placed_record in enumerate(faulting):
+        entries = placed_record["exception_table"]
+        segment_address = placed_record["image_base"]
+        # search_extable() binary-searches, so the entries are emitted in
+        # address order and each insn is made relative to its own location.
+        ordered = sorted(entries, key=lambda entry: entry["faulting_address"])
+        entry_bytes = 12
+        table_offset = append_segment(
+            buffer, segments,
+            "successor-placed-fault-extable-%d" % slot,
+            bytes(entry_bytes * len(ordered)), "r",
+            "ebpfos-placed-fault-extable")
+        table_address = virtual_base + table_offset
+        for index, entry in enumerate(ordered):
+            at = table_offset + index * entry_bytes
+            insn_address = table_address + index * entry_bytes
+            if not segment_address <= entry["faulting_address"] < \
+                    segment_address + placed_record["span_bytes"]:
+                fail("a placed fault entry falls outside its own code")
+            write_unsigned(buffer, at,
+                           (entry["faulting_address"] - insn_address) &
+                           0xffffffff, 4, "placed fault entry insn")
+            # For EX_TYPE_BPF the fixup and data words are not addresses: the
+            # JIT packs the faulting instruction length, the destination
+            # register and the arena offset into them, so they move verbatim.
+            write_unsigned(buffer, at + 4, entry["fixup"] & 0xffffffff, 4,
+                           "placed fault entry fixup")
+            write_unsigned(buffer, at + 8, entry["data"] & 0xffffffff, 4,
+                           "placed fault entry data")
+
+        record_offset = records["virtual_offset"] + slot * region_bytes
+        record_address = records["virtual_address"] + slot * region_bytes
+        write_unsigned(buffer, record_offset + layout["start"]["offset"],
+                       segment_address, 8, "placed fault region start")
+        write_unsigned(buffer, record_offset + layout["end"]["offset"],
+                       segment_address + placed_record["span_bytes"], 8,
+                       "placed fault region end")
+        write_unsigned(buffer, record_offset + layout["extable"]["offset"],
+                       table_address, 8, "placed fault region table")
+        write_unsigned(buffer,
+                       record_offset + layout["num_exentries"]["offset"],
+                       len(ordered), 8, "placed fault region count")
+        published.append({
+            "entries": len(ordered),
+            "table_address": table_address,
+            "region_address": record_address,
+            "region_start": segment_address,
+            "region_end": segment_address + placed_record["span_bytes"],
+            "component_identity": placed_record.get("component_identity"),
+        })
+
+    # One closed circular list: head -> r0 -> ... -> rN-1 -> head, so a walk
+    # from either direction reaches every published record exactly once.
+    nodes = [head_address] + [value["region_address"] + node_offset
+                              for value in published]
+    for index, node in enumerate(nodes):
+        at = (head["virtual_offset"] if index == 0
+              else records["virtual_offset"] +
+              (index - 1) * region_bytes + node_offset)
+        write_unsigned(buffer, at, nodes[(index + 1) % len(nodes)], 8,
+                       "placed fault list next")
+        write_unsigned(buffer, at + 8, nodes[index - 1], 8,
+                       "placed fault list prev")
+    return {
+        "regions": published,
+        "region_count": len(published),
+        "entries": sum(value["entries"] for value in published),
+        "list_head": head_address,
+        "owner": "ebpfos-placed-fault-region-publication",
+        "donor_resource": False, "native_fallback": 0,
+    }
+
+
 def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
                               segments: list[dict[str, Any]],
-                              virtual_base: int) -> dict[str, Any] | None:
+                              virtual_base: int,
+                              fault_sink: bool = False) \
+        -> dict[str, Any] | None:
     """Place every independently verified entrypoint's native code.
 
     Each member is placed as its own `rx` segment at its own page offset,
@@ -1099,7 +1248,7 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
         if not getattr(args, "upstream_jit_request", None):
             fail("placing upstream JIT native code needs its request")
         return place_one_upstream_jit_artifact(
-            single, args.upstream_jit_request, bindings_path, False,
+            single, args.upstream_jit_request, bindings_path, fault_sink,
             buffer, segments, virtual_base, "successor-upstream-jit-native")
     if not members_path:
         return None
@@ -1107,7 +1256,7 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
     placed = []
     for member in members:
         record = place_one_upstream_jit_artifact(
-            member["artifact"], member["request"], bindings_path, False,
+            member["artifact"], member["request"], bindings_path, fault_sink,
             buffer, segments, virtual_base,
             "successor-upstream-jit-native-%016x" % member["role_type"])
         record["component_identity"] = member["component_identity"]
@@ -6739,8 +6888,32 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "donor_resource": False, "native_fallback": 0,
         "published": False,
     }
+    # Whether a placed program may be entered depends on whether this image
+    # can fix up its faults, so the sink is decided before the placement is.
+    fault_sink = placed_fault_sink(buffer, runtime_symbol_by_name)
     upstream_jit_native = place_upstream_jit_native(
-        args, buffer, segments, virtual_base)
+        args, buffer, segments, virtual_base, fault_sink is not None)
+    placed_fault_publication = None
+    if upstream_jit_native is not None:
+        placed_members = upstream_jit_native.get("members",
+                                                 [upstream_jit_native])
+        if any(record.get("exception_table") for record in placed_members):
+            if fault_sink is None:
+                fail("placed code faults but this image has no fixup sink")
+            region_layout = {
+                name: dwarf_nested_member(
+                    vmlinux, dwarfdump, "ebpfos_jit_fault_region", name)
+                for name in ("node", "start", "end", "extable",
+                             "num_exentries")}
+            region_layout["region"] = region_layout["node"]
+            placed_fault_publication = publish_placed_fault_regions(
+                placed_members, buffer, segments, virtual_base,
+                runtime_symbol_by_name, region_layout)
+            if placed_fault_publication is None:
+                fail("placed fault fixups were not published into the image")
+        upstream_jit_native["fault_sink"] = fault_sink
+        upstream_jit_native["placed_fault_publication"] = \
+            placed_fault_publication
     continuation_chain_record = place_continuation_chain(
         continuation, buffer, segments)
     runtime_constant_certificates = apply_runtime_constants(
