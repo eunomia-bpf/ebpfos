@@ -732,7 +732,7 @@ def entrypoint_program_set(path: str | None, image_sha: str) \
         fail("entrypoint program set exceeds the kernel edge bound")
     resolved: list[dict[str, Any]] = []
     roles: set[int] = set()
-    identities: set[str] = set()
+    handles: set[tuple[str, int]] = set()
     for member in members:
         if not isinstance(member, Mapping) or \
                 set(member) != ENTRYPOINT_PROGRAM_SET_REQUIRED:
@@ -750,9 +750,10 @@ def entrypoint_program_set(path: str | None, image_sha: str) \
         # rather than at serialisation, where the cause would be less clear.
         continuation_component_id(
             member["component_identity"], "entrypoint component identity")
-        if member["component_identity"] in identities:
-            fail("entrypoint program set repeats one component identity")
-        identities.add(member["component_identity"])
+        handle = (member["component_identity"], method)
+        if handle in handles:
+            fail("entrypoint program set repeats one component method")
+        handles.add(handle)
         artifact = pathlib.Path(member["artifact"])
         request = pathlib.Path(member["request"])
         if not artifact.is_file() or not request.is_file():
@@ -884,15 +885,17 @@ def continuation_chain(members: Sequence[Mapping[str, Any]],
     """
     if not members:
         fail("continuation chain has no published program set")
-    by_identity = {member["component_identity"]: member for member in members}
-    if len(by_identity) != len(members):
-        fail("continuation chain set repeats one component identity")
+    by_handle = {(member["component_identity"], member["method_id"]): member
+                 for member in members}
+    if len(by_handle) != len(members):
+        fail("continuation chain set repeats one component method")
     bound = []
     for edge in edges:
         if not isinstance(edge, Mapping):
             fail("continuation chain edge is not a record")
         destination = edge.get("destination_component_identity")
-        member = by_identity.get(destination)
+        method = edge.get("destination_method_id")
+        member = by_handle.get((destination, method))
         if member is None:
             fail("continuation chain edge leaves the published program set")
         if edge.get("destination_role_type") != member["role_type"] or \
@@ -911,7 +914,8 @@ def continuation_chain(members: Sequence[Mapping[str, Any]],
     # Reachability is recorded, not assumed: a member no authenticated edge
     # reaches is still published, and saying so keeps a silently unreachable
     # role visible instead of reading as a working chain.
-    reached = {edge["destination_component_identity"] for edge in bound}
+    reached = {(edge["destination_component_identity"],
+                edge["destination_method_id"]) for edge in bound}
     return {
         "manifest": manifest,
         "session_digest": session_digest,
@@ -923,11 +927,11 @@ def continuation_chain(members: Sequence[Mapping[str, Any]],
                    "component_identity": member["component_identity"],
                    "content_digest": member["content_digest"],
                    "reached_by_edge":
-                       member["component_identity"] in reached}
+                       (member["component_identity"], member["method_id"]) in reached}
                   for member in members],
         "unreached_members": sorted(
             member["component_identity"] for member in members
-            if member["component_identity"] not in reached),
+            if (member["component_identity"], member["method_id"]) not in reached),
     }
 
 

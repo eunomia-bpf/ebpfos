@@ -207,15 +207,21 @@ def check_entrypoint_program_set() -> None:
         swapped = dict(members[0], content_digest="sha256:" + "ee" * 32)
         assert RUNTIME.entrypoint_program_set_digest(
             [swapped, members[1]]) != digest
+        same_component = dict(second,
+                              component_identity=first["component_identity"])
+        shared = resolve([first, same_component])
+        assert len(shared) == 2
+        assert [member["component_identity"] for member in shared] == \
+            [first["component_identity"]] * 2
 
         other = "sha256:" + "7f" * 32
         refusals = (
             ("no member", []),
             ("a duplicate role",
              [first, dict(second, role_type=first["role_type"])]),
-            ("a repeated identity",
-             [first, dict(second,
-                          component_identity=first["component_identity"])]),
+            ("a duplicate component method",
+             [first, dict(second, component_identity=first["component_identity"],
+                          method_id=first["method_id"])]),
             ("an unbound role", [dict(first, role_type=0)]),
             ("a missing artifact",
              [dict(first, artifact=str(directory / "absent.bin"))]),
@@ -282,6 +288,16 @@ def check_continuation_chain() -> None:
         # A published member no edge reaches is reported, not hidden.
         assert chain["unreached_members"] == [members[0]["component_identity"]]
         assert [role["reached_by_edge"] for role in chain["roles"]] == \
+            [False, True]
+        shared = dict(members[1],
+                      component_identity=members[0]["component_identity"])
+        shared_members = [members[0], shared]
+        shared_edge = edge(
+            source_component_identity="sha256:" + "33" * 32,
+            destination_component_identity=shared["component_identity"])
+        shared_chain = RUNTIME.continuation_chain(
+            shared_members, [shared_edge])
+        assert [role["reached_by_edge"] for role in shared_chain["roles"]] == \
             [False, True]
 
         refusals = (
