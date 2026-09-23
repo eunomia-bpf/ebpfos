@@ -14,40 +14,41 @@ TARGET_TINY_SOURCE_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-source
 TARGET_TINY_RUNTIME_IMAGE_OUT ?= $(ROOT)/.build/target-tiny/runtime-image
 TARGET_TINY_RUNTIME_RUNNER_OUT ?= $(ROOT)/.build/target-tiny/ebpfos-target-root-test
 SELFHOST_SUCCESSOR_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-successor
-SELFHOST_SUCCESSOR_INVENTORY ?= $(ROOT)/.build/selfhost-successor-kbuild-closure
-SELFHOST_SUCCESSOR_CLOSURE ?= $(ROOT)/.build/selfhost-successor-llvm-closure
-SELFHOST_SUCCESSOR_KOPERATION_CLOSURE ?= $(ROOT)/.build/selfhost-successor-koperation-closure
-SELFHOST_SUCCESSOR_COMPONENT_GRAPH ?= $(ROOT)/.build/selfhost-successor-component-graph
-SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS ?= $(ROOT)/.build/selfhost-successor-canonical-providers
-SELFHOST_SUCCESSOR_LOAD_IMAGE ?= $(ROOT)/.build/selfhost-successor-load-image
-SELFHOST_SUCCESSOR_CONTRACT_SOURCE_IMAGE ?= $(ROOT)/.build/selfhost-successor-contract-source-image
-SELFHOST_SUCCESSOR_ENTRYPOINT_CONTRACTS ?= $(ROOT)/.build/selfhost-successor-entrypoint-contracts
+SELFHOST_SUCCESSOR_BUILD_ROOT ?= $(ROOT)/.build
+SELFHOST_SUCCESSOR_INVENTORY ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-kbuild-closure
+SELFHOST_SUCCESSOR_CLOSURE ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-llvm-closure
+SELFHOST_SUCCESSOR_KOPERATION_CLOSURE ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-koperation-closure
+SELFHOST_SUCCESSOR_COMPONENT_GRAPH ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-component-graph
+SELFHOST_SUCCESSOR_CANONICAL_PROVIDERS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-canonical-providers
+SELFHOST_SUCCESSOR_LOAD_IMAGE ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-load-image
+SELFHOST_SUCCESSOR_CONTRACT_SOURCE_IMAGE ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-contract-source-image
+SELFHOST_SUCCESSOR_ENTRYPOINT_CONTRACTS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-entrypoint-contracts
 SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT ?= $(SELFHOST_SUCCESSOR_ENTRYPOINT_CONTRACTS)/entrypoint-role-contract.json
 SELFHOST_SUCCESSOR_CONTINUATION_EDGE_CONTRACT ?= $(SELFHOST_SUCCESSOR_ENTRYPOINT_CONTRACTS)/continuation-edge-contract.json
 SELFHOST_SUCCESSOR_COMPILER_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-compiler
 SELFHOST_SUCCESSOR_PROVENANCE_PASS ?= $(ROOT)/.build/selfhost-successor-tools/ebpfos-pointer-provenance
 SELFHOST_SUCCESSOR_RUNTIME_VIRTUAL_BASE ?= 0xffffffff90000000
 SELFHOST_SUCCESSOR_RUNTIME_ARENA_BYTES ?= 33554432
-SELFHOST_SUCCESSOR_PORTALS ?= $(ROOT)/.build/selfhost-successor-portals
-SELFHOST_SUCCESSOR_VERIFIER ?= $(ROOT)/.build/selfhost-successor-verifier
-SELFHOST_SUCCESSOR_EXECUTOR ?= $(ROOT)/.build/selfhost-successor-executor
-SELFHOST_SUCCESSOR_RUNTIME ?= $(ROOT)/.build/selfhost-successor-runtime
-SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET ?= $(ROOT)/.build/selfhost-successor-role-program-set
+SELFHOST_SUCCESSOR_PORTALS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-portals
+SELFHOST_SUCCESSOR_VERIFIER ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-verifier
+SELFHOST_SUCCESSOR_EXECUTOR ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-executor
+SELFHOST_SUCCESSOR_RUNTIME ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-runtime
+SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-role-program-set
 SELFHOST_SUCCESSOR_ROLE_UNIT_DIR ?=
-SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS ?= $(ROOT)/.build/selfhost-successor-role-unit
+SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-role-unit
 SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM ?= $(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS)/unit-program.bin
 SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS ?= $(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS)/unit-subprograms.json
 SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT ?= $(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS)/unit-layout.json
-SELFHOST_SUCCESSOR_ROLE_REQUESTS ?= $(ROOT)/.build/selfhost-successor-role-requests
-SELFHOST_SUCCESSOR_ROLE_ARTIFACTS ?= $(ROOT)/.build/selfhost-successor-role-artifacts
+SELFHOST_SUCCESSOR_ROLE_REQUESTS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-role-requests
+SELFHOST_SUCCESSOR_ROLE_ARTIFACTS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-role-artifacts
 SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER ?=
 SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/entrypoint-program-members.json
 SELFHOST_SUCCESSOR_CONTINUATION_EDGES ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/runtime-continuation-edges.json
-SELFHOST_SUCCESSOR_DONOR_CONTRACT ?= $(ROOT)/.build/selfhost-successor-donor-contract
-SELFHOST_SUCCESSOR_DONOR_LOADER ?= $(ROOT)/.build/selfhost-successor-donor-loader
-SELFHOST_DONOR_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-donor
-SELFHOST_DONOR_SEED_OUT ?= $(ROOT)/.build/kernel-x86_64-selfhost-donor-seed
-SELFHOST_DONOR_INITRAMFS ?= $(ROOT)/.build/selfhost-donor/initramfs.cpio.gz
+SELFHOST_SUCCESSOR_DONOR_CONTRACT ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-donor-contract
+SELFHOST_SUCCESSOR_DONOR_LOADER ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-donor-loader
+SELFHOST_DONOR_OUT ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/kernel-x86_64-selfhost-donor
+SELFHOST_DONOR_SEED_OUT ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/kernel-x86_64-selfhost-donor-seed
+SELFHOST_DONOR_INITRAMFS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-donor/initramfs.cpio.gz
 SELFHOST_STAGE_RESULT ?= $(ROOT)/results/selfhost-successor-stage-$(shell date -u +%Y%m%dT%H%M%SZ)
 SELFHOST_SUCCESSOR_STACK_ARENA_BYTES ?= 32768
 SELFHOST_SUCCESSOR_BPF_CLANG ?= /usr/bin/clang
@@ -55,7 +56,7 @@ SELFHOST_SUCCESSOR_BPF_FRAME_BYTES ?= 2048
 SELFHOST_SUCCESSOR_MAX_CALL_DEPTH ?= 16
 SELFHOST_SUCCESSOR_MAX_STEPS ?= 250000000
 SELFHOST_SUCCESSOR_BUSYBOX ?= /usr/bin/busybox
-SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS ?= $(ROOT)/.build/selfhost-successor-immutable-ramfs
+SELFHOST_SUCCESSOR_IMMUTABLE_RAMFS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-immutable-ramfs
 SELFHOST_SUCCESSOR_RAMFS_INPUT ?= $(ROOT)/tests/target-immutable-ramfs/fixtures/ramfs-input.json
 SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES ?= $(ROOT)/tests/target-immutable-ramfs/fixtures/workloads.json
 SELFHOST_SUCCESSOR_WORKLOAD_ID ?=
@@ -191,6 +192,7 @@ selfhost-successor-kbuild: check-submodule
 		"$(KERNEL)" "$(SELFHOST_SUCCESSOR_OUT)"
 
 selfhost-successor-inventory: selfhost-successor-kbuild
+	@mkdir -p "$(SELFHOST_SUCCESSOR_BUILD_ROOT)"
 	@python3 tools/component-gen/target_source_inventory.py \
 		--kernel "$(KERNEL)" --kernel-out "$(SELFHOST_SUCCESSOR_OUT)" \
 		--output "$(SELFHOST_SUCCESSOR_INVENTORY)" --all-kbuild
