@@ -445,33 +445,38 @@ def main() -> int:
         kfunc_call, 0, base, kfunc_relocation)
     assert certificate == {
         "id": kfunc_id, "isa": "bpf", "place": base,
-        "applied_value": -1, "type": "R_BPF_64_32",
-        "resolution": "upstream-linux-verifier-jit-kfunc-deferred",
+        "applied_value": 0, "type": "R_BPF_64_32",
+        "resolution": "successor-bpf-rdonly-cast-identity",
         "provider_id": "llvm-identity-bound-read-only-pointer:dentry",
         "symbol": "__ebpfos_bpf_rdonly_cast_dentry",
         "kfunc_btf_id": 16577, "object_btf_id": 18172,
-        "compiler_service_required": True,
+        "compiler_service_required": False,
         "percpu_translation": False, "native_fallback": 0,
     }
+    assert kfunc_call == bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_MOV64_REG, 0x10, 0, 0))
+    iterator_call = bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
     iterator_relocation = dict(
         kfunc_relocation,
         provider_id="llvm-upstream-numeric-iterator-kfunc:bpf_iter_num_next:42",
         symbol="bpf_iter_num_next", kfunc_btf_id=42, object_btf_id=0)
     iterator_certificate = RUNTIME.deferred_upstream_kfunc_relocation(
-        kfunc_call, 0, base, iterator_relocation)
+        iterator_call, 0, base, iterator_relocation)
+    assert iterator_certificate["compiler_service_required"] is True
     assert iterator_certificate["kfunc_btf_id"] == 42
     assert iterator_certificate["object_btf_id"] == 0
     try:
         RUNTIME.deferred_upstream_kfunc_relocation(
-            kfunc_call, 0, base,
+            iterator_call, 0, base,
             dict(iterator_relocation, object_btf_id=-1))
     except RUNTIME.RuntimeError:
         pass
     else:
         raise AssertionError("negative object BTF identity was deferred")
-    assert kfunc_call == bytearray(struct.pack(
+    assert iterator_call == bytearray(struct.pack(
         "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
-    malformed_kfunc = bytearray(kfunc_call)
+    malformed_kfunc = bytearray(iterator_call)
     struct.pack_into("<i", malformed_kfunc, 4, 16577)
     try:
         RUNTIME.deferred_upstream_kfunc_relocation(
@@ -483,7 +488,7 @@ def main() -> int:
     mismatched_kfunc = dict(kfunc_relocation, application="runtime")
     try:
         RUNTIME.deferred_upstream_kfunc_relocation(
-            kfunc_call, 0, base, mismatched_kfunc)
+            iterator_call, 0, base, mismatched_kfunc)
     except RUNTIME.RuntimeError:
         pass
     else:
@@ -817,7 +822,7 @@ def main() -> int:
     check_continuation_placement()
     print("TARGET_SUCCESSOR_RUNTIME_PASS relocation_math=PASS "
           "section_call_identity=PASS "
-          "upstream_kfunc_defer=PASS "
+          "upstream_kfunc_identity_and_defer=PASS "
           "mutable_arena_root=PASS "
           "compiled_idt_primitives=PASS dwarf_nested_layout=PASS "
           "generated_component_koperation_probe=PASS "

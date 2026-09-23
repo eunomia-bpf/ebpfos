@@ -39,6 +39,7 @@ import whole_image
 FORMAT_VERSION = 1
 PAGE_BYTES = 4096
 BPF_CALL = 0x85
+BPF_MOV64_REG = 0xbf
 BPF_LDDW = 0x18
 BPF_PSEUDO_CALL = 1
 # Must mirror cmd/ebpfos-upstream-jit-compiler.c create_arena_map(): the
@@ -203,6 +204,25 @@ def deferred_upstream_kfunc_relocation(
     instruction = struct.unpack_from("<BBhi", buffer, place)
     if instruction != (BPF_CALL, BPF_PSEUDO_CALL << 4, 0, -1):
         fail("upstream BTF kfunc relocation placeholder is not canonical")
+    if (value["symbol"].startswith("__ebpfos_bpf_rdonly_cast_") and
+            value["provider_id"].startswith((
+                "llvm-identity-bound-read-only-pointer:",
+                "llvm-identity-bound-read-only-pointer-return:",
+                "llvm-pointer-chain:"))):
+        # kernel/bpf/helpers.c bpf_rdonly_cast() returns obj__ign unchanged.
+        # Materialize that runtime behavior; the BTF type check belongs to
+        # admission, while a call -1 would recurse in the successor executor.
+        struct.pack_into("<BBhi", buffer, place, BPF_MOV64_REG, 0x10, 0, 0)
+        return {
+            "id": value["id"], "isa": "bpf", "place": virtual_base + place,
+            "applied_value": 0, "type": value["relocation"],
+            "resolution": "successor-bpf-rdonly-cast-identity",
+            "provider_id": value["provider_id"], "symbol": value["symbol"],
+            "kfunc_btf_id": value["kfunc_btf_id"],
+            "object_btf_id": value["object_btf_id"],
+            "compiler_service_required": False,
+            "percpu_translation": False, "native_fallback": 0,
+        }
     return {
         "id": value["id"], "isa": "bpf",
         "place": virtual_base + place,
@@ -3687,7 +3707,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             if portal is not None or provider_record is not None:
                 fail("upstream BTF kfunc relocation has a runtime provider")
             relocation_certificates.append(deferred)
-            upstream_compiler_relocations += 1
+            if deferred["compiler_service_required"]:
+                upstream_compiler_relocations += 1
             continue
         if "published_role" in value:
             matches = [r for r in published_certificates if r["identity"] == value["provider_id"]]
@@ -5481,7 +5502,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         sheaves_address = (virtual_base + cache_state_offset +
                            plan["sheaves_offset"])
         sheaf_address = virtual_base + cache_state_offset + plan["sheaf_offset"]
-        object_base = (HANDOFF_DIRECT_MAP_BASE + physical_base +
+        object_base = (RUNTIME_LAYOUT_ARENA_USER_BASE +
                        allocator_arena_offset + plan["object_arena_offset"])
         write_unsigned(buffer, cache_member(plan, "cpu_sheaves"),
                        sheaves_address, 8, "successor cache CPU sheaves")
