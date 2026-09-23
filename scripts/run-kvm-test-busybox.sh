@@ -28,6 +28,7 @@ for workload in $workloads; do
 	make -s -C "$ROOT" selfhost-successor-stage-kvm \
 		SELFHOST_SUCCESSOR_WORKLOAD_ID="$workload" \
 		SELFHOST_SUCCESSOR_EXPECT_WORKLOAD=1 SELFHOST_SUCCESSOR_COMMIT=1 \
+		SELFHOST_SUCCESSOR_BUILD_ROOT="$RUNS/build/$workload" \
 		SELFHOST_STAGE_RESULT="$RUNS/$workload"
 	count=$((count + 1))
 done
