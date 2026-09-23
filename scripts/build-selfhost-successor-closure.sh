@@ -38,7 +38,8 @@ for required in \
 	CONFIG_SERIAL_8250=y CONFIG_SERIAL_8250_CONSOLE=y \
 	CONFIG_EXPERT=y CONFIG_PROCESSOR_SELECT=y \
 	CONFIG_CPU_SUP_INTEL=y CONFIG_RD_GZIP=y \
-	CONFIG_DEBUG_INFO=y CONFIG_DEBUG_INFO_DWARF4=y; do
+	CONFIG_DEBUG_INFO=y CONFIG_DEBUG_INFO_DWARF4=y \
+	CONFIG_EBPFOS_JIT_FAULT_REGIONS=y; do
 	grep -qx "$required" "$OUT/.config" || {
 		echo "selfhost successor config lost $required" >&2
 		exit 2
