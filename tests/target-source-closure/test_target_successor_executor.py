@@ -18,7 +18,7 @@ import target_koperation_closure as KOPERATIONS  # noqa: E402
 
 
 def executable_harness() -> None:
-    opcodes = {0x00, 0x07, 0x18, 0x79, 0x7B, 0x85, 0x95, 0xB7, 0xBF}
+    opcodes = {0x00, 0x07, 0x18, 0x79, 0x7B, 0x85, 0x95, 0xB4, 0xB7, 0xBC, 0xBF, 0xC4, 0xDE}
     source = EXECUTOR.interpreter_source(
         opcodes, 2048, 16, 100000, 0, 0x123456789abcdef0,
         0xaabbccddeeff0011,
@@ -31,7 +31,7 @@ static u64 native_add(u64 a, u64 b, u64 c, u64 d, u64 e)
 
 int main(void)
 {{
-    static u8 code[0x320] = {{
+    static u8 code[0x380] = {{
         [0x000] = 0xb7, [0x001] = 0x01, [0x004] = 5,
         [0x008] = 0xb7, [0x009] = 0x02, [0x00c] = 7,
         [0x010] = 0x85, [0x011] = 0xf0,
@@ -313,6 +313,27 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1000, &invocation) !=
         BAD_PORTAL) return 18;
+    code[0x320] = 0xb4; code[0x321] = 0x01;
+    code[0x324] = 0xff; code[0x325] = 0xff;
+    code[0x326] = 0xff; code[0x327] = 0xff;
+    code[0x328] = 0xb4; code[0x329] = 0x02; code[0x32c] = 2;
+    code[0x330] = 0xde; code[0x331] = 0x21; code[0x332] = 2;
+    code[0x338] = 0xb7; code[0x33c] = 99;
+    code[0x340] = 0x95;
+    code[0x348] = 0xb7; code[0x34c] = 1;
+    code[0x350] = 0x95;
+    ctx.fuel = 1000; invocation.value = 0;
+    if (__ebpfos_successor_root_executor(&ctx, 0x1320, &invocation) ||
+        invocation.value != 1) return 36;
+    code[0x360] = 0xb4; code[0x361] = 0x01;
+    code[0x364] = 0xfe; code[0x365] = 0xff;
+    code[0x366] = 0xff; code[0x367] = 0xff;
+    code[0x368] = 0xc4; code[0x369] = 0x01; code[0x36c] = 1;
+    code[0x370] = 0xbc; code[0x371] = 0x10;
+    code[0x378] = 0x95;
+    ctx.fuel = 1000; invocation.value = 0;
+    if (__ebpfos_successor_root_executor(&ctx, 0x1360, &invocation) ||
+        invocation.value != 0xffffffffULL) return 37;
     return 0;
 }}
 """
@@ -398,7 +419,7 @@ def main() -> int:
         "__ebpfos_successor_publication_cpu_flags[cpu] = 2;", quiesce)
     enable = cpu_executor.index("status = successor_enable_interrupts(ctx);")
     first_launch = cpu_executor.index("status = successor_launch_if_ready(cpu);")
-    assert quiesce < published < enable < first_launch
+    assert quiesce < published < first_launch < enable
     launch = source[source.index("static int successor_launch_if_ready(u64 cpu)"):]
     run_launch = launch.index("status = run(ctx, __ebpfos_successor_launch_entry")
     resume = launch.index("__ebpfos_successor_application_resume(application);")

@@ -703,8 +703,8 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
         0xAC: "r[dst] = (u32)(r[dst] ^ r[src]); pc += 8;",
         0xB4: "r[dst] = (u32)imm; pc += 8;",
         0xBC: "r[dst] = (u32)r[src]; pc += 8;",
-        0xC4: "r[dst] = (u32)(((s64)(u32)r[dst]) >> ((u32)imm & 31)); pc += 8;",
-        0xCC: "r[dst] = (u32)(((s64)(u32)r[dst]) >> (r[src] & 31)); pc += 8;",
+        0xC4: "r[dst] = (u32)(((s64)(s32)(u32)r[dst]) >> ((u32)imm & 31)); pc += 8;",
+        0xCC: "r[dst] = (u32)(((s64)(s32)(u32)r[dst]) >> (r[src] & 31)); pc += 8;",
         0xA5: "pc = r[dst] < (u64)(s64)imm ? branch(pc, off) : pc + 8;",
         0xAD: "pc = r[dst] < r[src] ? branch(pc, off) : pc + 8;",
         0xBD: "pc = r[dst] <= r[src] ? branch(pc, off) : pc + 8;",
@@ -718,15 +718,15 @@ def interpreter_source(opcodes: set[int], stack_bytes: int,
         0x3E: "pc = ((u32)r[dst] >= (u32)r[src]) ? branch(pc, off) : pc + 8;",
         0x56: "pc = ((u32)r[dst] != (u32)imm) ? branch(pc, off) : pc + 8;",
         0x5E: "pc = ((u32)r[dst] != (u32)r[src]) ? branch(pc, off) : pc + 8;",
-        0x66: "pc = ((s64)(u32)r[dst] > (s64)(u32)imm) ? branch(pc, off) : pc + 8;",
-        0x6E: "pc = ((s64)(u32)r[dst] > (s64)(u32)r[src]) ? branch(pc, off) : pc + 8;",
-        0x7E: "pc = ((s64)(u32)r[dst] >= (s64)(u32)r[src]) ? branch(pc, off) : pc + 8;",
+        0x66: "pc = ((s32)(u32)r[dst] > (s32)(u32)imm) ? branch(pc, off) : pc + 8;",
+        0x6E: "pc = ((s32)(u32)r[dst] > (s32)(u32)r[src]) ? branch(pc, off) : pc + 8;",
+        0x7E: "pc = ((s32)(u32)r[dst] >= (s32)(u32)r[src]) ? branch(pc, off) : pc + 8;",
         0xA6: "pc = ((u32)r[dst] < (u32)imm) ? branch(pc, off) : pc + 8;",
         0xAE: "pc = ((u32)r[dst] < (u32)r[src]) ? branch(pc, off) : pc + 8;",
         0xBE: "pc = ((u32)r[dst] <= (u32)r[src]) ? branch(pc, off) : pc + 8;",
-        0xC6: "pc = ((s64)(u32)r[dst] < (s64)(u32)imm) ? branch(pc, off) : pc + 8;",
-        0xCE: "pc = ((s64)(u32)r[dst] < (s64)(u32)r[src]) ? branch(pc, off) : pc + 8;",
-        0xDE: "pc = ((s64)(u32)r[dst] <= (s64)(u32)r[src]) ? branch(pc, off) : pc + 8;",
+        0xC6: "pc = ((s32)(u32)r[dst] < (s32)(u32)imm) ? branch(pc, off) : pc + 8;",
+        0xCE: "pc = ((s32)(u32)r[dst] < (s32)(u32)r[src]) ? branch(pc, off) : pc + 8;",
+        0xDE: "pc = ((s32)(u32)r[dst] <= (s32)(u32)r[src]) ? branch(pc, off) : pc + 8;",
         0xC3: "if (bpf_load(ctx, r[dst], off, &value, 4)) return BAD_MEMORY; if (imm == 1) { u64 old = value; value = old + r[src]; if (bpf_store(ctx, r[dst], off, value, 4)) return BAD_MEMORY; r[src] = old; } else if (imm == 0) { value = value + r[src]; if (bpf_store(ctx, r[dst], off, value, 4)) return BAD_MEMORY; } else return BAD_OPCODE; pc += 8;",
         0xDB: "if (bpf_load(ctx, r[dst], off, &value, 8)) return BAD_MEMORY; if (imm == 0xf1) { u64 old = value; u64 n = (old == r[0]) ? r[src] : old; if (bpf_store(ctx, r[dst], off, n, 8)) return BAD_MEMORY; r[0] = old; } else if (imm == 1) { u64 old = value; value = old + r[src]; if (bpf_store(ctx, r[dst], off, value, 8)) return BAD_MEMORY; r[src] = old; } else if (imm == 0) { value = value + r[src]; if (bpf_store(ctx, r[dst], off, value, 8)) return BAD_MEMORY; } else return BAD_OPCODE; pc += 8;",
     }
@@ -764,6 +764,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long long u64;
+typedef signed int s32;
 typedef long long s64;
 
 enum {{ RIGHT_R = {RIGHT_READ}, RIGHT_W = {RIGHT_WRITE}, RIGHT_X = {RIGHT_EXECUTE} }};
