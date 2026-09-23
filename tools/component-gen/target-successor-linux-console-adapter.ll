@@ -132,6 +132,10 @@ populate:
   br i1 %unpack_failed, label %invalid, label %finish_unpack
 
 finish_unpack:
+  ; Match init_flush_fput() before executing a binary written by unpack.
+  call void @flush_delayed_fput()
+  call void @task_work_run()
+
   ; Execute the canonical Kbuild .initcall registration components for the
   ; compiled binary-handler list before launching.  ELF and script are both
   ; needed: a workload launched by absolute path may be either an ELF image

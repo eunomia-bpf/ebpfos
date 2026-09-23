@@ -2078,6 +2078,33 @@ def arena_for(section: Mapping[str, Any]) -> str:
     return "successor-constant"
 
 
+def executable_section_bytes(parsed: Mapping[str, Any],
+                             section: Mapping[str, Any], data: bytes) -> bytes:
+    # LLVM may align adjacent BPF functions with non-instruction filler.
+    # Only symbol-free, unrelocated gaps are padding; the loaded and verified
+    # image must contain valid BPF instructions even in unreachable slots.
+    functions = sorted((symbol["value"], symbol["value"] + symbol["size"])
+                       for symbol in parsed["symbols"]
+                       if symbol["section_index"] == section["index"] and
+                       symbol["type"] == whole_image.STT_FUNC and
+                       symbol["size"] > 0)
+    output = bytearray(data)
+    for (_, end), (start, _) in zip(functions, functions[1:]):
+        if start <= end:
+            continue
+        if end & 7 or start & 7 or start > len(output):
+            fail("BPF function padding is not instruction-aligned")
+        if any(symbol["section_index"] == section["index"] and
+               end <= symbol["value"] < start
+               for symbol in parsed["symbols"]) or any(
+                   relocation["target_index"] == section["index"] and
+                   end <= relocation["offset"] < start
+                   for relocation in parsed["relocations"]):
+            fail("BPF function gap contains a symbol or relocation")
+        output[end:start] = b"\x95\0\0\0\0\0\0\0" * ((start - end) // 8)
+    return bytes(output)
+
+
 def pack_arenas(parsed: Mapping[str, Any], stage: pathlib.Path) \
         -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     buffers = {name: bytearray() for name in ARENAS}
@@ -2096,6 +2123,8 @@ def pack_arenas(parsed: Mapping[str, Any], stage: pathlib.Path) \
             data = parsed["data"][start:start + section["size"]]
             if len(data) != section["size"]:
                 fail(f"successor section bytes are truncated: {section['name']}")
+            if section["flags"] & whole_image.SHF_EXECINSTR:
+                data = executable_section_bytes(parsed, section, data)
         buffers[arena].extend(data)
         records.append({
             "id": source_component.stable_id(
