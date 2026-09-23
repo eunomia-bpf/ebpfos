@@ -208,6 +208,95 @@ int main(void)
 		}
 	}
 
+	/* Which epoch transition a package may publish. */
+	{
+		static char text[8192];
+		struct ebpfos_package package;
+		struct ebpfos_runtime_root_snapshot before;
+		uint64_t expected_epoch, target_epoch;
+		int bytes = manifest_for(text, sizeof(text), providers, roles);
+		unsigned slot;
+
+		if (bytes < 0 ||
+		    ebpfos_package_parse(text, (size_t)bytes, &package)) {
+			fprintf(stderr, "FAIL epoch: manifest setup\n");
+			return 1;
+		}
+
+		/* An empty root is the initial publication. */
+		memset(&before, 0, sizeof(before));
+		if (plan_publication_epoch(&before, &package, &expected_epoch,
+					   &target_epoch) ||
+		    expected_epoch != 0 || target_epoch != 1) {
+			fprintf(stderr, "FAIL epoch: empty root is not 0->1\n");
+			failures++;
+		}
+
+		/* A root this package already owns advances by one. */
+		memset(&before, 0, sizeof(before));
+		before.epoch = 7;
+		before.slot_count = providers;
+		for (slot = 0; slot < providers; slot++)
+			before.slots[slot].slot_id =
+				package.entries[slot].role_type;
+		if (plan_publication_epoch(&before, &package, &expected_epoch,
+					   &target_epoch) ||
+		    expected_epoch != 7 || target_epoch != 8) {
+			fprintf(stderr, "FAIL epoch: owned root is not 7->8\n");
+			failures++;
+		}
+
+		/* A root carrying somebody else's role is not republished. */
+		before.slots[providers - 1].slot_id ^= 0x4000;
+		if (!plan_publication_epoch(&before, &package, &expected_epoch,
+					    &target_epoch) || errno != EBUSY) {
+			fprintf(stderr, "FAIL epoch: a foreign role was "
+				"republished over\n");
+			failures++;
+		}
+		before.slots[providers - 1].slot_id ^= 0x4000;
+
+		/* Nor one carrying a different number of them. */
+		before.slot_count = providers + 1;
+		if (!plan_publication_epoch(&before, &package, &expected_epoch,
+					    &target_epoch) || errno != EBUSY) {
+			fprintf(stderr, "FAIL epoch: a wider root was "
+				"republished over\n");
+			failures++;
+		}
+		before.slot_count = providers;
+
+		/* Slots without an epoch, and an epoch without slots, are
+		 * states this loader does not know how to succeed.
+		 */
+		before.epoch = 0;
+		if (!plan_publication_epoch(&before, &package, &expected_epoch,
+					    &target_epoch) || errno != EBUSY) {
+			fprintf(stderr, "FAIL epoch: slots without an epoch "
+				"were accepted\n");
+			failures++;
+		}
+		before.epoch = 7;
+		before.slot_count = 0;
+		if (!plan_publication_epoch(&before, &package, &expected_epoch,
+					    &target_epoch) || errno != EBUSY) {
+			fprintf(stderr, "FAIL epoch: an epoch without slots "
+				"was accepted\n");
+			failures++;
+		}
+
+		/* The successor of the last epoch does not exist. */
+		before.epoch = UINT64_MAX;
+		before.slot_count = providers;
+		if (!plan_publication_epoch(&before, &package, &expected_epoch,
+					    &target_epoch) ||
+		    errno != EOVERFLOW) {
+			fprintf(stderr, "FAIL epoch: the last epoch was "
+				"advanced\n");
+			failures++;
+		}
+	}
+
 	if (failures) {
 		fprintf(stderr, "%u package binding checks failed\n", failures);
 		return 1;

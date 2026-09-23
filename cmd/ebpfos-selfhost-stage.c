@@ -553,6 +553,61 @@ static int describe_package_artifacts(
 	 */
 	return 0;
 }
+/*
+ * Decide which epoch transition this package may publish.
+ *
+ * The initial publication onto an empty root is 0 -> 1.  A root that already
+ * carries slots has an owner, and republishing over it would drop that owner's
+ * live FDs -- unless the owner is this package, which is the case a real chain
+ * hits every time it republishes its own entrypoints.  So a non-empty root is
+ * accepted only when the package publishes exactly the roles already there:
+ * same count, same slot ids.  Anything else belongs to someone else and is
+ * refused rather than overwritten.
+ *
+ * Returns 0 with the transition filled, or -1 with errno set.
+ */
+static int plan_publication_epoch(
+	const struct ebpfos_runtime_root_snapshot *before,
+	const struct ebpfos_package *package,
+	uint64_t *expected_epoch, uint64_t *target_epoch)
+{
+	size_t index;
+
+	if (!before || !package || !expected_epoch || !target_epoch ||
+	    !package->entry_count ||
+	    package->entry_count > EBPFOS_RUNTIME_ROOT_MAX_SLOTS) {
+		errno = EINVAL;
+		return -1;
+	}
+	if (!before->epoch && !before->slot_count) {
+		*expected_epoch = 0;
+		*target_epoch = 1;
+		return 0;
+	}
+	/* A published root without an epoch, or an epoch without slots, is not
+	 * a state this loader knows how to succeed; neither is a root whose
+	 * slot count this package does not match.
+	 */
+	if (!before->epoch || !before->slot_count ||
+	    before->slot_count != (uint32_t)package->entry_count) {
+		errno = EBUSY;
+		return -1;
+	}
+	for (index = 0; index < package->entry_count; index++)
+		if (before->slots[index].slot_id !=
+		    package->entries[index].role_type) {
+			errno = EBUSY;
+			return -1;
+		}
+	if (before->epoch == UINT64_MAX) {
+		errno = EOVERFLOW;
+		return -1;
+	}
+	*expected_epoch = before->epoch;
+	*target_epoch = before->epoch + 1;
+	return 0;
+}
+
 static int publish_prepared_package(
 	int root_fd, const struct ebpfos_package *package,
 	const struct ebpfos_program_artifact *artifacts,
@@ -562,8 +617,6 @@ static int publish_prepared_package(
 	struct ebpfos_runtime_root_snapshot after = { 0 };
 	struct ebpfos_runtime_root_publish request = {
 		.version = EBPFOS_RUNTIME_ROOT_ABI_VERSION,
-		.expected_epoch = 0,
-		.target_epoch = 1,
 	};
 	size_t index;
 
@@ -576,13 +629,17 @@ static int publish_prepared_package(
 	}
 	if (ioctl(root_fd, EBPFOS_RUNTIME_ROOT_IOC_READ, &before))
 		return -1;
-	/* This loader owns the initial package publication only.  A nonempty
-	 * root already has an owner whose live FDs and epoch must be retained by
-	 * its update manager, not reconstructed from a read-only snapshot.
-	 */
-	if (before.epoch || before.slot_count) {
-		errno = EBUSY;
-		return -1;
+	{
+		/* The request's epochs are __u64 in the uapi; take the plan
+		 * through matching storage rather than aliasing them.
+		 */
+		uint64_t expected_epoch, target_epoch;
+
+		if (plan_publication_epoch(&before, package, &expected_epoch,
+					   &target_epoch))
+			return -1;
+		request.expected_epoch = expected_epoch;
+		request.target_epoch = target_epoch;
 	}
 	request.slot_count = (uint32_t)package->entry_count;
 	for (index = 0; index < package->entry_count; index++) {

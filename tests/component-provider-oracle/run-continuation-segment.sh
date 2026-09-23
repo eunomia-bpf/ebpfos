@@ -41,6 +41,7 @@ cc -Wall -Wextra -Werror -O1 \
 	-I"$ROOT/cmd" -I"$WORK/contract" -I"$WORK" \
 	-o "$WORK/test" \
 	"$ROOT/tests/component-provider-oracle/test_continuation_segment.c" \
+	"$ROOT/cmd/ebpfos-elf.c" \
 	"$ROOT/cmd/ebpfos-package.c" "$ROOT/cmd/ebpfos-json.c" \
 	"$ROOT/cmd/ebpfos-sha256.c"
 "$WORK/test"
