@@ -43,7 +43,10 @@ class Qmp:
 
     def _read(self) -> dict:
         while True:
-            line = self.stream.readline()
+            try:
+                line = self.stream.readline()
+            except OSError as error:
+                fail(f"QMP transport died while reading: {error}")
             if not line:
                 fail("QMP disconnected")
             value = json.loads(line)
@@ -57,8 +60,11 @@ class Qmp:
         if arguments is not None:
             request["arguments"] = arguments
         self._record("send", request)
-        self.stream.write((json.dumps(request, separators=(",", ":")) +
-                           "\n").encode())
+        try:
+            self.stream.write((json.dumps(request, separators=(",", ":")) +
+                               "\n").encode())
+        except OSError as error:
+            fail(f"QMP transport died while writing {execute}: {error}")
         response = self._read()
         if response.get("id") != self.sequence or "error" in response:
             fail(f"QMP command failed: {execute}")
