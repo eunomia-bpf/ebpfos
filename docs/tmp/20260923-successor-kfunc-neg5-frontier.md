@@ -55,11 +55,37 @@ deferred sites, over exactly **3** distinct kfuncs:
 
 `struct bpf_iter_num_kern { s64 cur, end; }` (16 bytes) is the state layout.
 
+## Why the executor cannot resolve it
+`target_successor_executor.py` has no branch for `BPF_PSEUDO_CALL` with
+`imm == -1`; `call_instruction` maps every `src == 1` call to
+`target = pc + 8 + imm*8` and hands it to `enter()`. There is likewise no
+numeric-iterator portal: `bpf_iter_num_new/next/destroy` appear in neither
+`portal-table.ndjson` nor `koperation-load-symbols.ndjson` nor
+`component-graph/providers.ndjson`. So the deferred placeholder has no runtime
+provider at all.
+
+The gated runtime declares exactly that:
+`runtime-image.manifest.json.inputs.upstream_jit_binding = None`,
+`upstream_jit_native = None`, `upstream_compiler_relocations_deferred = True`.
+That gate was produced with an empty `SELFHOST_SUCCESSOR_ROLE_UNIT_DIR`, i.e.
+without the independently verified entrypoint program set that carries the
+upstream compiler's resolution of these kfuncs.
+
+## Fix shape
+`bpf_iter_num_*` is control/state-only and has exact upstream semantics, so the
+deferred sites resolve to either
+(a) three verified KOperation portals implementing the lifecycle against the
+16-byte `struct bpf_iter_num_kern { s64 cur, end; }`, or
+(b) a successor-owned lowering recorded per site.
+Either way the placeholder `(0x85, 0x10, 0, -1)` must no longer reach
+`call_instruction`'s generic pseudo-call path.
+
+Existing machinery to build on: `NUMERIC_ITERATOR_KFUNC_SYMBOLS` /
+`validate_numeric_iterator_kfuncs()` (target_successor_image.py:967-1012),
+`NUMERIC_ITERATOR_LOWERING_REQUIRED` (921-964), and
+`deferred_upstream_kfunc_relocation()` (target_successor_runtime.py:176-236).
+Earlier commits landed by the lane: `61351b8`, `2ad9fda`, `8078547`, `c60653c`.
+
 ## Status
-The lane is already addressing this class: commits
-`61351b8 runtime: defer control-only BTF kfuncs`,
-`2ad9fda generator: bind authenticated numeric iterator kfuncs`,
-`8078547 compiler: lower authenticated countdowns to numeric iterators`,
-`c60653c image: admit authenticated numeric iterator lifecycle`.
-The next authoritative gate is the 4-vCPU workload KVM run after that batch is
-implementation-complete.
+The next authoritative gate is the 4-vCPU workload KVM run once the
+numeric-iterator binding is implementation-complete.
