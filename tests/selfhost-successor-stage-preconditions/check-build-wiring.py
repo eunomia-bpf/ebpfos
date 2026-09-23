@@ -59,10 +59,16 @@ role_recipe = role_set.group(0)
 for value in ("bind-successor-role-artifacts.py",
               "role-artifacts.json",
               "entrypoint-continuation-contract.json",
-              "entrypoint-program-set.json",
+              "--unit-directory",
+              "SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET",
+              "SELFHOST_SUCCESSOR_CONTINUATION_EDGES"):
+    assert value in role_recipe
+
+binding = (root / "tools/component-gen/upstream_jit_binding.py").read_text()
+for value in ("entrypoint-program-set.json",
               "entrypoint-program-members.json",
               "runtime-continuation-edges.json"):
-    assert value in role_recipe
+    assert value in binding
 
 role_artifacts = re.search(
     r"^selfhost-successor-role-artifacts:.*?"

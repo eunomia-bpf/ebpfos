@@ -817,6 +817,30 @@ def emit_role_program_set_atomically(
         }
         (stage / "entrypoint-program-set.json").write_bytes(
             json.dumps(set_manifest, indent=1, sort_keys=True).encode() + b"\n")
+        # These are the two files the runtime consumes.  Produce them inside
+        # the same staging directory as the authenticated envelope so a crash
+        # cannot expose members without their continuation edges (or vice
+        # versa).  The descriptor deliberately omits content_digest because
+        # the runtime recomputes it; edges need the digest up front, so take it
+        # from the already authenticated member set rather than the envelope.
+        (stage / "entrypoint-program-members.json").write_bytes(
+            json.dumps(described, sort_keys=True,
+                       separators=(",", ":")).encode())
+        bound_by_identity = {
+            member["component_identity"]: member for member in bound
+        }
+        runtime_edges = []
+        for edge in contract["edges"]:
+            destination = bound_by_identity.get(
+                edge["destination_component_identity"])
+            if destination is None:
+                fail("continuation edge has no bound destination program")
+            runtime_edges.append(dict(
+                edge,
+                destination_content_digest=destination["content_digest"]))
+        (stage / "runtime-continuation-edges.json").write_bytes(
+            json.dumps(runtime_edges, sort_keys=True,
+                       separators=(",", ":")).encode())
         stage.rename(output)
         return set_manifest
     except BaseException:

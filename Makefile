@@ -347,19 +347,17 @@ selfhost-successor-role-artifacts: selfhost-successor-role-requests
 		--output "$(SELFHOST_SUCCESSOR_ROLE_ARTIFACTS)"
 
 selfhost-successor-role-program-set: selfhost-successor-load-image selfhost-successor-role-unit selfhost-successor-role-artifacts
-	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM)" || { echo "authenticated role unit program is required" >&2; exit 2; }
-	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS)" || { echo "authenticated role subprogram table is required" >&2; exit 2; }
-	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT)" || { echo "authenticated role unit layout is required" >&2; exit 2; }
+	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)/component-verifier-unit.manifest.json" || { echo "authenticated role unit manifest is required" >&2; exit 2; }
+	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)/component-verifier-unit.bpf.bin" || { echo "authenticated role unit program is required" >&2; exit 2; }
+	@test -s "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)/upstream-jit-request.bin" || { echo "authenticated role request template is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_ROLE_ARTIFACTS)/role-artifacts.json" || { echo "independently verified role artifact index is required" >&2; exit 2; }
 	@python3 scripts/bind-successor-role-artifacts.py \
 		--artifact-index "$(SELFHOST_SUCCESSOR_ROLE_ARTIFACTS)/role-artifacts.json" \
 		--image-contract "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)/entrypoint-continuation-contract.json" \
-		--unit-program "$(SELFHOST_SUCCESSOR_ROLE_UNIT_PROGRAM)" \
-		--unit-subprograms "$(SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS)" \
-		--unit-layout "$(SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT)" \
+		--unit-directory "$(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR)" \
 		--image-manifest "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)/successor-load-image.manifest.json" \
 		--output "$(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)"
-	@python3 -c 'import json,pathlib,sys; out=pathlib.Path(sys.argv[1]); envelope=json.loads((out/"entrypoint-program-set.json").read_bytes()); contract=json.loads(pathlib.Path(sys.argv[2]).read_bytes()); members=envelope["members"]; by_id={m["component_identity"]:m for m in members}; edges=[dict(e,destination_content_digest=by_id[e["destination_component_identity"]]["content_digest"]) for e in contract["edges"]]; (out/"entrypoint-program-members.json").write_text(json.dumps(members,sort_keys=True,separators=(",",":"))); (out/"runtime-continuation-edges.json").write_text(json.dumps(edges,sort_keys=True,separators=(",",":")))' "$(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)" "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)/entrypoint-continuation-contract.json"
+	@test -s "$(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/entrypoint-program-set.json" || { echo "authenticated role set envelope is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET)" || { echo "authenticated entrypoint program set is required" >&2; exit 2; }
 	@test -s "$(SELFHOST_SUCCESSOR_CONTINUATION_EDGES)" || { echo "authenticated continuation edges are required" >&2; exit 2; }
 

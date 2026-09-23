@@ -281,6 +281,15 @@ def check_typed_role_preserves_its_arena_request_environment() -> None:
         emitted_request = pathlib.Path(
             published["members"][0]["request"]).read_bytes()
         assert BINDING.REQUEST_ARENA_PREFIX.unpack_from(emitted_request)[4] == 1
+        runtime_members = json.loads(
+            (directory / "typed-set/entrypoint-program-members.json")
+            .read_bytes())
+        runtime_edges = json.loads(
+            (directory / "typed-set/runtime-continuation-edges.json")
+            .read_bytes())
+        assert runtime_members == published["members"]
+        assert runtime_edges[0]["destination_content_digest"] == \
+            "sha256:" + hashlib.sha256(artifact.read_bytes()).hexdigest()
 
 
 def check_emission_binds_its_own_requests(directory, member, first, one):
