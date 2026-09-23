@@ -16890,7 +16890,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print("TARGET_UPSTREAM_JIT_REQUEST_PASS components=%d instructions=%d "
           "compiler_calls=%d donor_assisted=1 zero_donor=0 "
           "business_data_path_donor_entries_required=0" % (
-              root["components"], root["instructions"],
+              len(root["component_identities"]), root["instructions"],
               len(root["compiler_call_relocations"])))
     return 0
 
