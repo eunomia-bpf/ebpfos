@@ -43,9 +43,13 @@ changing the paper's RQs or promoting intermediate compiler attempts to results.
 ## Bootstrap KVM preflight
 
 The canonical entrypoint is `make kvm-test`. It must use `/dev/kvm`, the pinned
-kernel submodule, real loaded BPF programs, and guest operations. Raw stdout,
-stderr, command, status, kernel configuration, and commit identities belong
-under `results/<run-id>/`.
+kernel submodule, real loaded BPF programs, and guest operations. It runs each
+declared successor BusyBox workload in a real four-vCPU successor guest and
+accepts only on that workload's observed `workload-oracle.json` (exact guest
+UART bytes, observed exit status, zero donor entries, zero native fallback).
+Host-side, diagnostic-only, or publication-only results cannot pass. Raw
+stdout, stderr, command, status, kernel configuration, and commit identities
+belong under `results/<run-id>/`.
 
 Current evidence:
 
