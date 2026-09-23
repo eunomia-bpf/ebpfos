@@ -1069,10 +1069,12 @@ def component_verifier_request_root(
 
 
 def component_unit_bounded_memory_koperation(
-        record: Mapping[str, Any], source_to_unit: Mapping[int, int],
+        record: Mapping[str, Any] | None, source_to_unit: Mapping[int, int],
         compiler_call_relocations: Sequence[Mapping[str, Any]]) \
         -> dict[str, Any] | None:
     """Project the optional bounded-memory call into one independent unit."""
+    if record is None:
+        return None
     call = record.get("call_instruction")
     source = record.get("source_component_identity")
     if type(call) is not int or not isinstance(source, str):
@@ -16456,7 +16458,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     terminal_kfunc_btf_id, terminal_payload, terminal_instruction_indices = \
         validate_terminal_koperation_pairs(
             program, terminal_records, kfunc_instruction_indices,
-            [bounded_memory["call_instruction"]])
+            ([bounded_memory["call_instruction"]]
+             if bounded_memory is not None else []))
     aggregate_program = program
     request_kfunc_relocations = kfunc_relocations
     request_terminal_records = terminal_records

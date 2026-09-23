@@ -111,6 +111,11 @@ class ComponentVerifierUnitTest(unittest.TestCase):
                 {"arena_pointer_identities": [], "records": [],
                  "mutable_propagations": [], "pointer_links": []}, [])
 
+    def test_absent_bounded_memory_koperation_is_optional(self):
+        self.assertIsNone(
+            request.component_unit_bounded_memory_koperation(
+                None, {}, []))
+
     def test_scopes_bounded_memory_koperation_only_when_unit_calls_it(self):
         record = {
             "call_instruction": 41,
