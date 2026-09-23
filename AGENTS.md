@@ -128,6 +128,29 @@ User: "我觉得改 verifier 也行, 你具体思考一下怎么做, 和底下�
 
 ## Product Path and Boundaries
 
+### Minimal concepts and checks (2026-09-22)
+
+User: "以后明确记录, 不允许加任何额外的概念和 check, 记录到对应的文件".
+
+- Do not add an identity layer, role, contract, digest, gate, manifest field,
+  or validation pass when an existing runtime fact, type, verifier result, or
+  lifecycle boundary already expresses the same property. New concepts and
+  checks require a concrete failure that cannot be represented by the existing
+  model; otherwise reuse the existing fact or delete the duplicate layer.
+- Prefer one routing authority and the smallest ABI. Independently verified
+  programs are addressed directly as entrypoints and published by FD in an
+  epoch; do not re-express the same selection as component identity, role type,
+  method id, and multiple content or contract digests.
+- Validation must guard a real trust or correctness boundary. Do not hash or
+  cross-check locally generated artifacts merely to prove that one stage read
+  the file another stage just wrote. The upstream verifier validates the
+  actual program submitted for loading; publication uses that admitted program
+  FD. Add no parallel "verified bytes" identity unless a demonstrated external
+  substitution boundary makes it necessary.
+- When simplifying an existing path, delete obsolete producers, consumers,
+  fields, fixtures, and tests. Do not preserve a redundant concept under a new
+  name or replace one mandatory gate with another.
+
 - Minimize the `ebpfos-linux` delta. Keep componentization, LLVM/source
   transformation, manifests, generated roots, admission, orchestration, and
   workloads in this parent repository or generated artifacts. This includes
