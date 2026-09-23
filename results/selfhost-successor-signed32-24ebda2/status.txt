@@ -1,0 +1,15 @@
+status=failed
+phase=publication-stall
+exit=1
+qemu_exit=0
+publication_monitor_exit=1
+commit=24ebda2
+root=busybox-canonical-exec
+launch_state=1
+launch_result=0
+portal=511
+error_trace_count=2
+error_trace_depths=7,9
+error_trace_portals=49,49
+first_error_value=-34
+business_oracle=NOT_EXECUTED

@@ -1,0 +1,6 @@
+commit=24ebda2c14376f35d596dd4f4697a4f71c5f9790
+request_sha256/executor:
+f353f387715743394a9d2cacf6e951595dfb302fd5f970dbf02ef85ecb2d18cf  .build/selfhost-successor-executor-signed32-24ebda2/successor-executor.c
+25b71f027cbb5be229ec21f4fd3beac6d52aeb367a5d7c199cf2bc386dde226b  .build/selfhost-successor-runtime-signed32-24ebda2/successor-runtime.bin
+c04a49f1f17ccc43a705836a59c623c6b13115dfa86e01a2ad7a377c20d77a22  .build/selfhost-successor-donor-loader-signed32-24ebda2
+2192fb956fadee7991c34808f37d8dcc2b9906bd7576fbc0892bf1d919b37301  .build/kernel-x86_64-selfhost-donor-signed32-24ebda2/arch/x86/boot/bzImage
