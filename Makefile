@@ -180,7 +180,8 @@ target-tiny-runtime-kvm: target-tiny-runtime-image
 # passes when every workload executed the successor implementation and emitted
 # the exact application bytes.  Proxy or diagnostic-only evidence cannot pass.
 kvm-test:
-	@./scripts/run-kvm-test-busybox.sh
+	@SELFHOST_KVM_TEST_RUNS="$(RESULTS)/$(RUN_ID)" \
+		./scripts/run-kvm-test-busybox.sh
 
 kvm-test-busybox-check:
 	@./tests/kvm-test-busybox/check.sh
