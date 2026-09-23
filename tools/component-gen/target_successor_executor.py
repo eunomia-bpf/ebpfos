@@ -2950,9 +2950,12 @@ int __ebpfos_successor_cpu_component_executor(u64 cpu)
     if (!cpu) {{
         while (!successor_all_cpus_published())
             __asm__ volatile("pause" : : : "memory");
-        status = successor_enable_interrupts(ctx);
-        if (status) return status;
+        /* Launch once while the inherited interrupt state is still quiet.
+         * Enabling interrupts first can enter the timer portal before this
+         * CPU reaches the workload entry. */
         status = successor_launch_if_ready(cpu);
+        if (status) return status;
+        status = successor_enable_interrupts(ctx);
         if (status) return status;
         status = successor_application_resume_if_ready(cpu);
         if (status) return status;
