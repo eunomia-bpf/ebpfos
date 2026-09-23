@@ -1014,10 +1014,14 @@ def place_one_upstream_jit_artifact(
     # same value the compiler's arena map is mmap'd at, so every arena_user_base
     # operand the JIT materialised can be bound from the image itself.
     bindings = {}
+    kinds = upstream_jit_segment.upstream_jit_artifact_kinds()
     for reloc in getattr(frozen, "relocations", ()):
-        if reloc.kind == upstream_jit_segment.upstream_jit_artifact_kinds()[
-                "arena_user_base"]:
+        if reloc.kind == kinds["arena_user_base"]:
             bindings[reloc.value] = RUNTIME_LAYOUT_ARENA_USER_BASE
+        elif reloc.kind == kinds["arena_base"]:
+            # Kernel-side arena offsets address the image's primary mapping;
+            # the same offsets have a user-side alias in successor_arena_aliases.
+            bindings[reloc.value] = virtual_base
     if bindings_path:
         for value, address in json.loads(pathlib.Path(
                 bindings_path).read_bytes()).items():

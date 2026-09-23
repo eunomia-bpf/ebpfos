@@ -7,6 +7,7 @@ import sys
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/component-gen"))
@@ -346,6 +347,32 @@ class RelocationTest(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<Q", placed["bytes"], 16)[0],
                          0xffff888000000000)
         self.assertTrue(placed["record"]["entry_capable"])
+
+    def test_runtime_binds_the_arena_kernel_base_to_its_primary_mapping(self):
+        import tempfile
+        frozen = self.frozen([
+            self.reloc(artifact.RELOC_ARENA_BASE, 16,
+                       0xffffc90000000000, width=8)])
+        virtual_base = 0xffffffff90000000
+        with tempfile.TemporaryDirectory() as directory:
+            artifact_path = Path(directory) / "artifact.bin"
+            request_path = Path(directory) / "request.bin"
+            artifact_path.write_bytes(b"artifact")
+            request_path.write_bytes(b"request")
+            buffer, segments = bytearray(), []
+            with mock.patch.object(artifact, "read_artifact",
+                                   return_value=frozen):
+                record = runtime.place_one_upstream_jit_artifact(
+                    str(artifact_path), str(request_path), None, False,
+                    buffer, segments, virtual_base, "jit")
+        self.assertTrue(record["entry_capable"])
+        self.assertEqual(
+            record["relocation_table"]["applied"][0]["bound_to"],
+            virtual_base)
+        self.assertEqual(
+            struct.unpack_from("<Q", buffer,
+                               record["segment_virtual_offset"] + 16)[0],
+            virtual_base)
 
     def test_the_arena_user_base_binds_only_its_emitted_high_half(self):
         value = 0x0000100002000000
