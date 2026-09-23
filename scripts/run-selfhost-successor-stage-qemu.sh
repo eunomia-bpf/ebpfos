@@ -376,6 +376,9 @@ grep -F "component_probe_store=$component_probe_store component_probe_store_reso
 	"$RESULT_DIR/runtime-probe.log"
 grep -F "upstream_compiler_relocations_deferred=$deferred_compiler_relocations " \
 	"$RESULT_DIR/runtime-probe.log"
+successor_image_bytes=$(stat -c %s "$RUNTIME/successor-runtime.bin")
+successor_reserve_mib=$(( (successor_image_bytes + 1048575) / 1048576 ))
+successor_reserve="ebpfos_successor=${successor_reserve_mib}M@32M"
 publication_commit=${SELFHOST_SUCCESSOR_COMMIT:-0}
 expect_workload=${SELFHOST_SUCCESSOR_EXPECT_WORKLOAD:-0}
 if test -n "${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:-}"; then
@@ -407,7 +410,7 @@ if test "$publication_commit" = 1; then
 		-serial "file:$RESULT_DIR/stdout.log" -monitor none \
 		-qmp "unix:$qmp_socket,server=on,wait=off" \
 		-kernel "$BZIMAGE" -initrd "$BOOT_INITRAMFS" \
-		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=24M@32M ebpfos_successor_commit=1' \
+		-append "console=ttyS0 earlyprintk=serial panic=-1 $successor_reserve ebpfos_successor_commit=1" \
 		-no-reboot >"$RESULT_DIR/qemu.stdout.log" \
 		2>"$RESULT_DIR/stderr.log" &
 	qemu_pid=$!
@@ -435,7 +438,7 @@ else
 		-enable-kvm -cpu host -smp 4 -m 512M -nodefaults -display none \
 		-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 		-serial stdio -monitor none -kernel "$BZIMAGE" -initrd "$BOOT_INITRAMFS" \
-		-append 'console=ttyS0 earlyprintk=serial panic=-1 ebpfos_successor=24M@32M' \
+		-append "console=ttyS0 earlyprintk=serial panic=-1 $successor_reserve" \
 		-no-reboot >"$RESULT_DIR/stdout.log" 2>"$RESULT_DIR/stderr.log"
 	status=$?
 	set -e
