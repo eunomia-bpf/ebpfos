@@ -1091,20 +1091,27 @@ def placed_fault_sink(buffer: bytearray,
     tables = symbol_by_name.get("search_exception_tables")
     if search is None or head is None or records is None or tables is None:
         return None
+    if (search.get("implementation") != "canonical-bpf" or
+            tables.get("implementation") != "canonical-bpf"):
+        return None
     target = search["virtual_address"]
     start = tables["virtual_offset"]
     body = bytes(buffer[start:start + tables["bytes"]])
-    for index in range(max(0, len(body) - 4)):
-        # A direct rel32 call or tail jump; either one routes the fault here.
-        if body[index] not in (0xe8, 0xe9):
+    if len(body) % 8:
+        return None
+    for instruction in range(len(body) // 8):
+        opcode, registers, _, displacement = struct.unpack_from(
+            "<BBhi", body, instruction * 8)
+        # These functions are canonical BPF, not x86 text.
+        if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL:
             continue
-        displacement = struct.unpack_from("<i", body, index + 1)[0]
-        if tables["virtual_address"] + index + 5 + displacement == target:
+        if (tables["virtual_address"] +
+                (instruction + 1 + displacement) * 8 == target):
             return {
                 "search_exception_tables": tables["virtual_address"],
                 "search_extables": target,
-                "call_offset": index,
-                "opcode": body[index],
+                "call_offset": instruction * 8,
+                "opcode": opcode,
                 "list_head": head["virtual_address"],
                 "region_storage_bytes": records["bytes"],
                 "owner": "ebpfos-placed-fault-sink",

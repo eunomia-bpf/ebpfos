@@ -997,7 +997,8 @@ def check_placed_fault_sink_probe() -> None:
     symbols = {
         "ebpfos_jit_search_extables": {
             "virtual_address": virtual_base + 0x2000,
-            "virtual_offset": 0x2000, "bytes": 0x80},
+            "virtual_offset": 0x2000, "bytes": 0x80,
+            "implementation": "canonical-bpf"},
         "ebpfos_jit_fault_regions": {
             "virtual_address": virtual_base + 0x100,
             "virtual_offset": 0x100, "bytes": 16},
@@ -1006,33 +1007,33 @@ def check_placed_fault_sink_probe() -> None:
             "virtual_offset": 0x200, "bytes": 64 * 8},
         "search_exception_tables": {
             "virtual_address": virtual_base + 0x1000,
-            "virtual_offset": 0x1000, "bytes": 0x20},
+            "virtual_offset": 0x1000, "bytes": 0x20,
+            "implementation": "canonical-bpf"},
     }
     # An image whose fault path does not reach the search has no sink, even
     # with every registry symbol present and the search right there.
-    buffer[0x1000:0x1020] = b"\x90" * 0x20
     assert RUNTIME.placed_fault_sink(buffer, symbols) is None, \
         "inert bytes were accepted as a fault fixup sink"
 
-    # The real shape: a rel32 tail jump from the fault path to the search.
+    # The placed canonical BPF body calls the search with a pseudo-call.
     at = 0x1000 + 0x10
-    displacement = (symbols["ebpfos_jit_search_extables"]["virtual_address"] -
-                    (virtual_base + at + 5))
-    buffer[at] = 0xe9
-    buffer[at + 1:at + 5] = struct.pack("<i", displacement)
+    displacement = ((symbols["ebpfos_jit_search_extables"]["virtual_address"] -
+                     (virtual_base + at + 8)) // 8)
+    struct.pack_into("<BBhi", buffer, at, RUNTIME.BPF_CALL,
+                     RUNTIME.BPF_PSEUDO_CALL << 4, 0, displacement)
     sink = RUNTIME.placed_fault_sink(buffer, symbols)
     assert sink is not None and sink["call_offset"] == 0x10, \
-        "the image's own tail jump to the search was not found"
+        "the image's own BPF pseudo-call to the search was not found"
     assert sink["search_extables"] == virtual_base + 0x2000
     assert sink["native_fallback"] == 0 and sink["donor_resource"] is False
 
-    # A jump that lands somewhere else is not this sink.
-    buffer[at + 1:at + 5] = struct.pack("<i", displacement + 4)
+    # A call that lands somewhere else is not this sink.
+    struct.pack_into("<i", buffer, at + 4, displacement + 1)
     assert RUNTIME.placed_fault_sink(buffer, symbols) is None, \
         "a branch to another target was accepted as the sink"
 
     # Missing any half of the registry leaves no sink either.
-    buffer[at + 1:at + 5] = struct.pack("<i", displacement)
+    struct.pack_into("<i", buffer, at + 4, displacement)
     for absent in ("ebpfos_jit_fault_regions",
                    "ebpfos_jit_static_fault_regions",
                    "ebpfos_jit_search_extables", "search_exception_tables"):
