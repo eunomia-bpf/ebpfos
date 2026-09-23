@@ -315,6 +315,16 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         body = manifest["entry_adapter_instructions"]
         self.assertEqual(struct.unpack_from("<BBhi", unit, body * 8)[3],
                          request.BPF_FUNC_KTIME_GET_NS)
+        # What stays unlowered is classified in the artifact, so the
+        # obligation is stated rather than left to be counted by disassembly.
+        self.assertEqual(manifest["unlowered_call_relocations"],
+                         {"generated-component-call-relocation": 1})
+
+    def test_a_restored_closure_reports_nothing_unlowered(self):
+        program, metadata = self.discarded_fixture("sha256:good")
+        _, manifest = request.component_verifier_unit(
+            program, metadata, contract())
+        self.assertEqual(manifest["unlowered_call_relocations"], {})
 
     def test_extracts_exact_reachable_closure_and_restoration_map(self):
         program, metadata = self.fixture()

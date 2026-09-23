@@ -806,6 +806,10 @@ def component_verifier_unit(
     # instead of the callee being dropped from the unit and its call left as a
     # marker the unit can never emit.
     discarded_component_calls: dict[int, str] = {}
+    relocation_by_instruction: dict[int, Mapping[str, Any]] = {
+        value["instruction"]: value
+        for value in metadata.get("compiler_call_relocations", []) or ()
+        if isinstance(value.get("instruction"), int)}
     for value in metadata.get("compiler_call_relocations", []) or ():
         instruction = value.get("instruction")
         callee = value.get("target_component_identity")
@@ -970,6 +974,27 @@ def component_verifier_unit(
         struct.pack_into("<i", output, new_instruction * 8 + 4, displacement)
     restoration = [old for old, _ in sorted(
         old_to_new.items(), key=lambda value: value[1])]
+    # Every direct component call whose callee could be a unit member is now
+    # a real call, so none may be left as a marker.  The closure walk is what
+    # guarantees that, and a change to it would otherwise regress silently --
+    # which is exactly how these markers accumulated before.  What remains
+    # unlowered is classified rather than counted, so the artifact states the
+    # obligation instead of leaving it to be rediscovered by disassembly.
+    remaining: dict[str, int] = {}
+    for old_instruction, new_instruction in old_to_new.items():
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", output, new_instruction * 8)
+        if not (opcode == BPF_CALL and registers >> 4 == 0 and
+                immediate == BPF_FUNC_KTIME_GET_NS):
+            continue
+        record = relocation_by_instruction.get(old_instruction) or {}
+        kind = record.get("binding_kind", "unrecorded")
+        remaining[kind] = remaining.get(kind, 0) + 1
+        callee = record.get("target_component_identity")
+        if callee is not None and unit_admissible_closure(
+                program, by_identity, by_entry, kfuncs, callee):
+            fail("component verifier unit left an admissible component call "
+                 "discarded")
     unit_metadata = {
         "artifact_kind": "ebpfos-independent-component-verifier-unit-v1",
         "component_entrypoint_contract": validated,
@@ -977,6 +1002,7 @@ def component_verifier_unit(
         # real BPF-to-BPF call, so the difference between the two programs is
         # stated rather than having to be rediscovered by disassembly.
         "restored_component_calls": sorted(restored_component_calls),
+        "unlowered_call_relocations": dict(sorted(remaining.items())),
         "component_identities": ordered,
         "component_layout": unit_layout,
         "instructions": len(output) // 8,
