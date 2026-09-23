@@ -362,7 +362,44 @@ static int bind_package_to_contract(const struct ebpfos_package *package)
 #define COMPONENT_PACKAGE_PATH "/opt/ebpfos/component-package.json"
 #define COMPONENT_PACKAGE_MAX_BYTES 65536U
 #define COMPONENT_MEMBER_DIRECTORY "/opt/ebpfos"
-#define COMPONENT_MEMBER_NAME "component-member-%03zu.bpf.bin"
+#define COMPONENT_MEMBER_PREFIX "component-member-"
+#define COMPONENT_MEMBER_SUFFIX ".bpf.bin"
+
+/*
+ * Locate a member by the section its package entry declares.
+ *
+ * Members used to be located by ordinal, which made the build and this loader
+ * share an ordering contract that neither states.  A package whose entries and
+ * member files disagree on order would pair the wrong bytes with a role, and
+ * the only thing that would notice is the load-image digest comparison in
+ * ebpfos_package_bind -- late, and reported as a disagreeing set rather than
+ * as a member that was never where this loader looked.  The section is the
+ * name both sides already agree on, so it is what the path is built from.
+ *
+ * ebpfos_package_parse only refuses spaces and tabs in a name, so a section
+ * may contain anything else, including a path separator.  A member path is a
+ * single file in one directory: a section that would leave that directory, or
+ * name a hidden file, or not fit, is refused rather than resolved.
+ */
+static int member_path(char *path, size_t capacity, const char *directory,
+		       const char *section)
+{
+	size_t index;
+	int length;
+
+	if (!path || !directory || !section || !*section)
+		return -1;
+	if (section[0] == '.')
+		return -1;
+	for (index = 0; section[index]; index++)
+		if (section[index] == '/')
+			return -1;
+	length = snprintf(path, capacity, "%s/" COMPONENT_MEMBER_PREFIX "%s"
+			  COMPONENT_MEMBER_SUFFIX, directory, section);
+	if (length < 0 || (size_t)length >= capacity)
+		return -1;
+	return 0;
+}
 
 static void release_package_artifacts(void **snapshots, size_t count)
 {
@@ -393,14 +430,13 @@ static int load_package_artifacts(
 		size_t expected =
 			(size_t)artifacts[index].expected_insn_count *
 			sizeof(struct bpf_insn);
-		int length;
 		int fd;
 
-		length = snprintf(path, sizeof(path), "%s/" COMPONENT_MEMBER_NAME,
-				  directory, index);
-		if (length < 0 || (size_t)length >= sizeof(path)) {
+		if (member_path(path, sizeof(path), directory,
+				artifacts[index].section)) {
 			errno = ENAMETOOLONG;
-			goto fail;
+			release_package_artifacts(snapshots, count);
+			return -1;
 		}
 		fd = open(path, O_RDONLY | O_CLOEXEC);
 		if (fd < 0)

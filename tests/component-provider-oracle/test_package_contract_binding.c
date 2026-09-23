@@ -269,6 +269,63 @@ int main(void)
 		}
 	}
 
+	/* Members are located by the section their entry declares. */
+	{
+		char path[512];
+		char small[40];
+
+		if (member_path(path, sizeof(path), "/opt/ebpfos", "role0") ||
+		    strcmp(path,
+			   "/opt/ebpfos/component-member-role0.bpf.bin")) {
+			fprintf(stderr, "FAIL member_path: %s\n", path);
+			failures++;
+		}
+		/* A section is one file in one directory. */
+		if (!member_path(path, sizeof(path), "/opt/ebpfos",
+				 "../../etc/passwd")) {
+			fprintf(stderr, "FAIL member_path: a traversing "
+				"section was resolved\n");
+			failures++;
+		}
+		if (!member_path(path, sizeof(path), "/opt/ebpfos",
+				 "sub/role")) {
+			fprintf(stderr, "FAIL member_path: a section with a "
+				"separator was resolved\n");
+			failures++;
+		}
+		if (!member_path(path, sizeof(path), "/opt/ebpfos", ".hidden")) {
+			fprintf(stderr, "FAIL member_path: a hidden section "
+				"was resolved\n");
+			failures++;
+		}
+		if (!member_path(path, sizeof(path), "/opt/ebpfos", "")) {
+			fprintf(stderr, "FAIL member_path: an empty section "
+				"was resolved\n");
+			failures++;
+		}
+		/* A path that does not fit is refused, not truncated. */
+		if (!member_path(small, sizeof(small), "/opt/ebpfos",
+				 "a-very-long-section-name-that-will-not-fit")) {
+			fprintf(stderr, "FAIL member_path: an overlong path "
+				"was truncated\n");
+			failures++;
+		}
+		/* Two different sections never name one file. */
+		{
+			char first[512], second[512];
+
+			if (member_path(first, sizeof(first), "/opt/ebpfos",
+					"roleA") ||
+			    member_path(second, sizeof(second), "/opt/ebpfos",
+					"roleB") ||
+			    !strcmp(first, second)) {
+				fprintf(stderr, "FAIL member_path: two "
+					"sections share a file\n");
+				failures++;
+			}
+		}
+	}
+
 	if (failures) {
 		fprintf(stderr, "%u package binding checks failed\n", failures);
 		return 1;
