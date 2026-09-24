@@ -77,6 +77,21 @@ def main(argv: list[str] | None = None) -> int:
     program = (unit / "component-verifier-unit.bpf.bin").read_bytes()
     contract = json.loads(pathlib.Path(args.image_contract).read_bytes())
 
+    # The unit records the load image its aggregate was built from, and the
+    # caller names the image whose contract designates the roles.  If those
+    # differ, the component identities in each were minted by a different
+    # closure and binding one to the other would produce a role set for an
+    # image that never contained it.  Today that surfaces only as "designated
+    # role has no entry in this unit", which is true but says nothing about
+    # why; where identities happened to overlap it would not surface at all.
+    built_from = (aggregate.get("inputs") or {}).get(
+        "successor_image_manifest_sha256")
+    if built_from and built_from != args.image_manifest_sha256:
+        raise SystemExit(
+            "unit was built from successor image %s but the contract names "
+            "%s; the two closures mint different component identities"
+            % (built_from, args.image_manifest_sha256))
+
     entries = binding.unit_subprogram_entries(unit_manifest, program)
     extents = binding.subprogram_extents(program, entries)
     mapping = unit_to_aggregate(unit_manifest)

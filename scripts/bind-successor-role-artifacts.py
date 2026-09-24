@@ -49,6 +49,19 @@ def main() -> int:
     # runtime's own placer does not honour.
     image_manifest = pathlib.Path(args.image_manifest).read_bytes()
     described_image = json.loads(image_manifest)
+    # The unit's aggregate records which load image minted its component
+    # identities.  Binding a unit from one image against another's manifest
+    # would place a role set for a closure that image never contained, and
+    # the placement base read below would be the wrong image's.
+    aggregate_manifest = unit / "upstream-jit-request.manifest.json"
+    if aggregate_manifest.is_file():
+        built_from = (json.loads(aggregate_manifest.read_bytes()).get(
+            "inputs") or {}).get("successor_image_manifest_sha256")
+        named = "sha256:" + hashlib.sha256(image_manifest).hexdigest()
+        if built_from and built_from != named:
+            binding.fail(
+                "unit was built from successor image %s but %s was named"
+                % (built_from, named))
     image_base = binding.parsed_image_base(
         described_image.get("inputs", {}).get(
             "llvm_pointer_provenance_runtime_base"))
