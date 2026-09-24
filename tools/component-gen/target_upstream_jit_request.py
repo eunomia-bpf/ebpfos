@@ -6639,7 +6639,8 @@ def bpf_register_result_is_dereferenced(
         code: bytes, selected_by_id: Mapping[str, Mapping[str, Any]],
         direct_sites: Mapping[str, Mapping[int, Mapping[str, Any]]],
         owner: Mapping[str, Any], place: int, result_register: int,
-        pointer_add_must: Mapping[int, int] | None = None) -> bool:
+        pointer_add_must: Mapping[int, int] | None = None,
+        body_cache: dict[str, bytes] | None = None) -> bool:
     stack_slot_count = 64
     stack_unknown = 1 << 30
 
@@ -6667,7 +6668,7 @@ def bpf_register_result_is_dereferenced(
     pending = [(owner["id"], initial, 1 << result_register, 0,
                 tuple(stack_offsets))]
     seen = set()
-    bodies: dict[str, bytes] = {}
+    bodies = {} if body_cache is None else body_cache
     while pending:
         owner_id, index, aliases, stack_aliases, stack_offsets_value = \
             pending.pop()
@@ -6747,7 +6748,7 @@ def bpf_register_result_is_dereferenced(
                      pointers & (1 << source)))
                 if joined and bpf_register_result_is_dereferenced(
                         code, selected_by_id, direct_sites, current,
-                        start + offset, destination):
+                        start + offset, destination, body_cache=bodies):
                     return True
             updated = aliases & ~(1 << destination)
             operation = opcode & 0xf0
@@ -11851,12 +11852,13 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             return bool(fields & {"ptr", "i64"})
         fail("KOperation portal has an unsupported result ABI")
 
+    bodies: dict[str, bytes] = {}
     def register_result_is_dereferenced(
             owner: Mapping[str, Any], place: int, result_register: int,
             pointer_add_must: Mapping[int, int] | None = None) -> bool:
         return bpf_register_result_is_dereferenced(
             code, selected_by_id, direct_sites, owner, place,
-            result_register, pointer_add_must)
+            result_register, pointer_add_must, body_cache=bodies)
     # Keep the verifier-visible call chains within upstream MAX_CALL_FRAMES.
     # A canonical PSEUDO_CALL edge is retained while the deepest verifier
     # frame that can execute through it fits the frame budget, so the
