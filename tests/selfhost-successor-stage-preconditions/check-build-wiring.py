@@ -5,32 +5,48 @@
 from pathlib import Path
 import re
 
+def target_block(text, name, message):
+    """Every line of a target, including repeated declarations and lines
+    guarded by a surrounding make conditional."""
+    collected = []
+    found = False
+    for line in text.splitlines(keepends=True):
+        if line.startswith(name + ":"):
+            found = True
+        elif not found:
+            continue
+        elif not (line.startswith(("\t", "#")) or not line.strip() or
+                  re.match(r"^(?:ifeq|ifneq|else|endif)\b", line)):
+            break
+        collected.append(line)
+    assert found, message
+    return "".join(collected)
+
 
 root = Path(__file__).resolve().parents[2]
 makefile = (root / "Makefile").read_text()
-inputs = re.search(
-    r"^selfhost-successor-component-inputs:.*?"
-    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
-match = re.search(
-    r"^selfhost-successor-runtime:.*?(?=^[^\t#\n][^\n]*:|\Z)",
-    makefile, re.MULTILINE | re.DOTALL)
-assert inputs and match, "selfhost successor input/runtime target is absent"
-preflight = inputs.group(0)
-recipe = match.group(0)
+inputs = target_block(
+    makefile, "selfhost-successor-component-inputs",
+    "selfhost successor input target is absent")
+runtime = target_block(
+    makefile, "selfhost-successor-runtime",
+    "selfhost successor runtime target is absent")
+assert inputs and runtime, "selfhost successor input/runtime target is absent"
+preflight = inputs
+recipe = runtime
 role_source = makefile
 
-contract_source = re.search(
-    r"^selfhost-successor-contract-source-image:.*?"
-    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
-contract_emitter = re.search(
-    r"^selfhost-successor-entrypoint-contracts:.*?"
-    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
+contract_source = target_block(
+    makefile, "selfhost-successor-contract-source-image",
+    "contract source image target is absent")
+contract_emitter = target_block(
+    makefile, "selfhost-successor-entrypoint-contracts",
+    "entrypoint contract emitter target is absent")
 assert contract_source and contract_emitter
-assert "target_successor_image.py" in contract_source.group(0)
+assert "target_successor_image.py" in contract_source
 assert "--entrypoint-continuation-contract-source-image" in \
-    contract_emitter.group(0)
-assert "SELFHOST_SUCCESSOR_ENTRYPOINT_CONTRACTS" in \
-    contract_emitter.group(0)
+    contract_emitter
+assert "SELFHOST_SUCCESSOR_ENTRYPOINT_CONTRACTS" in contract_emitter
 
 for variable, option in (
         ("SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT",
@@ -44,11 +60,9 @@ for variable, option in (
     target = makefile if variable.endswith("CONTRACT") else recipe
     assert f'{option} "$({variable})"' in target
 
-load_image = re.search(
-    r"^selfhost-successor-load-image:.*?"
-    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
-assert load_image
-load_recipe = load_image.group(0)
+load_recipe = target_block(
+    makefile, "selfhost-successor-load-image",
+    "selfhost successor load image target is absent")
 assert "$(if $(strip $(SELFHOST_SUCCESSOR_ROLE_UNIT_DIR))" in load_recipe
 assert "authenticated entrypoint role contract is required" not in load_recipe
 
@@ -57,11 +71,9 @@ assert "selfhost-successor-component-inputs" in recipe.splitlines()[0]
 assert "selfhost-successor-role-program-set" in recipe.splitlines()[0]
 assert "||" in preflight and "exit 2" in preflight
 
-role_set = re.search(
-    r"^selfhost-successor-role-program-set:.*?"
-    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
-assert role_set, "role program-set target is absent"
-role_recipe = role_set.group(0)
+role_recipe = target_block(
+    makefile, "selfhost-successor-role-program-set",
+    "role program-set target is absent")
 for value in ("bind-successor-role-artifacts.py",
               "role-artifacts.json",
               "entrypoint-continuation-contract.json",
@@ -76,14 +88,13 @@ for value in ("entrypoint-program-set.json",
               "runtime-continuation-edges.json"):
     assert value in binding
 
-role_artifacts = re.search(
-    r"^selfhost-successor-role-artifacts:.*?"
-    r"(?=^[^\t#\n][^\n]*:|\Z)", makefile, re.MULTILINE | re.DOTALL)
-assert role_artifacts
+role_artifacts = target_block(
+    makefile, "selfhost-successor-role-artifacts",
+    "role artifacts target is absent")
 for value in ("build-successor-role-artifacts.py",
               "SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER",
               "SELFHOST_SUCCESSOR_COMPILER_OUT"):
-    assert value in role_artifacts.group(0)
+    assert value in role_artifacts
 
 loader = (root / "scripts/build-selfhost-successor-donor-loader.sh").read_text()
 for source in ("ebpfos-selfhost-stage.c", "ebpfos-elf.c", "ebpfos-package.c",
