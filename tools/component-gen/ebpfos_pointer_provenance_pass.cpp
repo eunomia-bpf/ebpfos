@@ -245,6 +245,8 @@ void LLVMAddIncoming(LLVMValueRef, LLVMValueRef *, LLVMBasicBlockRef *,
                      unsigned);
 void LLVMSetSuccessor(LLVMValueRef, unsigned, LLVMBasicBlockRef);
 void LLVMSetOperand(LLVMValueRef, unsigned, LLVMValueRef);
+int LLVMIsInBounds(LLVMValueRef);
+unsigned long long LLVMConstIntGetZExtValue(LLVMValueRef);
 void LLVMSetSection(LLVMValueRef, const char *);
 void LLVMReplaceAllUsesWith(LLVMValueRef, LLVMValueRef);
 void LLVMInstructionRemoveFromParent(LLVMValueRef);
@@ -5456,6 +5458,68 @@ bool unique_block_predecessor(LLVMValueRef function,
     }
   }
   return predecessors == 1;
+}
+
+// An `inbounds` GEP into a fixed-extent array is LLVM's own statement that
+// the index stays inside that array: an index at or past the end makes the
+// result poison, so every defined execution already satisfies the bound.
+// The BPF verifier cannot re-derive that once the index has been through
+// memory -- a u32 loaded from a map value is a fully unknown scalar -- and
+// then refuses the dependent access as unbounded.
+//
+// Masking the index to the array's extent re-states the bound the compiler
+// already proved.  It changes nothing in any defined execution and is not a
+// range check bolted on: for a power-of-two extent the mask is exact, so an
+// in-range index is returned unchanged and only an execution that was
+// already undefined can observe a difference.
+size_t bound_fixed_extent_array_indexes(LLVMContextRef context,
+                                        LLVMModuleRef module) {
+  LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  size_t bounded = 0;
+  for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
+       function = LLVMGetNextFunction(function)) {
+    for (LLVMBasicBlockRef block = LLVMGetFirstBasicBlock(function); block;
+         block = LLVMGetNextBasicBlock(block)) {
+      for (LLVMValueRef instruction = LLVMGetFirstInstruction(block);
+           instruction;) {
+        LLVMValueRef current = instruction;
+        instruction = LLVMGetNextInstruction(instruction);
+        if (!LLVMIsAGetElementPtrInst(current) || !LLVMIsInBounds(current))
+          continue;
+        LLVMTypeRef source = LLVMGetGEPSourceElementType(current);
+        // 11 is LLVMArrayTypeKind.
+        if (!source || LLVMGetTypeKind(source) != 11)
+          continue;
+        unsigned long long extent = LLVMGetArrayLength2(source);
+        if (extent < 2 || (extent & (extent - 1)))
+          continue;
+        // `[N x T]` is indexed as (pointer, 0, element): anything else is a
+        // different shape and is left alone rather than guessed at.
+        if (LLVMGetNumOperands(current) != 3)
+          continue;
+        LLVMValueRef outer = LLVMGetOperand(current, 1);
+        LLVMValueRef element = LLVMGetOperand(current, 2);
+        if (!outer || !element || !LLVMIsAConstantInt(outer) ||
+            LLVMConstIntGetZExtValue(outer) != 0)
+          continue;
+        // A constant index already carries its own bound.
+        if (LLVMIsAConstant(element))
+          continue;
+        LLVMTypeRef element_type = LLVMTypeOf(element);
+        if (!element_type || LLVMGetTypeKind(element_type) != 8)
+          continue;
+        LLVMPositionBuilderBefore(builder, current);
+        LLVMValueRef mask =
+            LLVMConstInt(element_type, extent - 1, 0);
+        LLVMValueRef masked =
+            LLVMBuildAnd(builder, element, mask, "ebpfos.extent.index");
+        LLVMSetOperand(current, 2, masked);
+        ++bounded;
+      }
+    }
+  }
+  LLVMDisposeBuilder(builder);
+  return bounded;
 }
 
 bool analyze_bounded_scalar_address_offset(
@@ -11987,6 +12051,10 @@ int main(int argc, char **argv) {
       lower_exact_stack_local_copies(context, module);
   const std::vector<ExactAlignedCopy> exact_aligned_copies =
       lower_exact_aligned_copies(context, module);
+  // The count is deliberately not published in the sidecar: its schema is a
+  // contract with the request generator, and the transform needs no consumer
+  // there -- the bound it restores is carried by the emitted instruction.
+  (void)bound_fixed_extent_array_indexes(context, module);
   const std::vector<BoundedScalarAddressOffset>
       bounded_scalar_address_offsets =
           discover_bounded_scalar_address_offsets(module, runtime_bytes);
