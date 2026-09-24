@@ -510,10 +510,11 @@ CONTINUATION_DISPOSITIONS = frozenset((
     CONTINUATION_DISPOSITION_COMPLETE,
     CONTINUATION_DISPOSITION_ERROR,
 ))
-# Scalar is the only transport the kernel defines.  A crossing that would carry
-# a live page or a local mapping is therefore not representable here, which is
-# what keeps `kmap_local_page` lifetime out of the continuation entirely.
+# Only bounded scalars and shared arena ranges cross programs.  A live page or
+# local mapping is not representable: `kmap_local_page` cannot outlive the
+# provider invocation that established it.
 CONTINUATION_TRANSPORT_SCALAR = 1
+CONTINUATION_TRANSPORT_ARENA_RANGE = 2
 CONTINUATION_EDGE_MAX_ENTRIES = 64
 CONTINUATION_SCALAR_SLOTS = 4
 CONTINUATION_COMPONENT_ID_BYTES = 16
@@ -584,8 +585,10 @@ def continuation_edge_bytes(edge: Mapping[str, Any], ordinal: int) -> bytes:
     }
     if not isinstance(edge, Mapping) or set(edge) != required:
         fail("continuation edge record is incomplete")
-    if edge["transport_kind"] != CONTINUATION_TRANSPORT_SCALAR:
-        fail("continuation edge transport is not the kernel's scalar transport")
+    if edge["transport_kind"] not in (
+            CONTINUATION_TRANSPORT_SCALAR,
+            CONTINUATION_TRANSPORT_ARENA_RANGE):
+        fail("continuation edge transport is unsupported")
     if edge["disposition"] not in CONTINUATION_DISPOSITIONS:
         fail("continuation edge disposition is not a kernel disposition")
     role = edge["destination_role_type"]
@@ -599,6 +602,9 @@ def continuation_edge_bytes(edge: Mapping[str, Any], ordinal: int) -> bytes:
             any(type(value) is not int or not 0 <= value < (1 << 64)
                 for value in limits)):
         fail("continuation edge scalar limits are not the kernel's slot set")
+    if (edge["transport_kind"] == CONTINUATION_TRANSPORT_ARENA_RANGE and
+            not 0 < limits[1] <= limits[0] < (1 << 64) - 1):
+        fail("continuation arena range bounds are invalid")
     source = continuation_component_id(
         edge["source_component_identity"], "source component identity")
     destination = continuation_component_id(
@@ -608,7 +614,7 @@ def continuation_edge_bytes(edge: Mapping[str, Any], ordinal: int) -> bytes:
         fail("continuation edge crosses from a component to itself")
     return CONTINUATION_EDGE.pack(
         ordinal, source, destination, role, method, edge["disposition"],
-        CONTINUATION_TRANSPORT_SCALAR, 0, *limits,
+        edge["transport_kind"], 0, *limits,
         continuation_digest(edge["boundary_digest"], "boundary digest"),
         continuation_digest(edge["destination_content_digest"],
                             "destination content digest"),

@@ -101,7 +101,7 @@ def check_continuation_manifest() -> None:
     assert not any(manifest[RUNTIME.CONTINUATION_MANIFEST_HEADER.size +
                             RUNTIME.CONTINUATION_EDGE.size:])
     refusals = (
-        ("raw pointer transport", dict(edge, transport_kind=2)),
+        ("unknown transport", dict(edge, transport_kind=3)),
         ("unknown disposition", dict(edge, disposition=9)),
         ("truncated identity", dict(edge, source_component_identity="sha256:11")),
         ("zero identity",
@@ -289,6 +289,13 @@ def check_continuation_chain() -> None:
         assert chain["unreached_members"] == [members[0]["component_identity"]]
         assert [role["reached_by_edge"] for role in chain["roles"]] == \
             [False, True]
+        arena_chain = RUNTIME.continuation_chain(members, [edge(
+            transport_kind=RUNTIME.CONTINUATION_TRANSPORT_ARENA_RANGE)])
+        packed = RUNTIME.CONTINUATION_EDGE.unpack_from(
+            arena_chain["manifest"], RUNTIME.CONTINUATION_MANIFEST_HEADER.size)
+        assert packed[6] == RUNTIME.CONTINUATION_TRANSPORT_ARENA_RANGE
+        assert packed[7] == 0
+        assert packed[8:10] == (131072, 4096)
         shared = dict(members[1],
                       component_identity=members[0]["component_identity"])
         shared_members = [members[0], shared]
@@ -317,6 +324,14 @@ def check_continuation_chain() -> None:
             except RUNTIME.RuntimeError:
                 continue
             raise AssertionError("continuation chain admitted " + label)
+        for limits in ([0, 0, 0, 0], [4096, 4097, 0, 0]):
+            try:
+                RUNTIME.continuation_chain(members, [edge(
+                    transport_kind=RUNTIME.CONTINUATION_TRANSPORT_ARENA_RANGE,
+                    scalar_limits=limits)])
+            except RUNTIME.RuntimeError:
+                continue
+            raise AssertionError("continuation chain admitted invalid arena range")
         for label, args in (("no crossing", (members, [])),
                             ("no published set", ([], [edge()]))):
             try:

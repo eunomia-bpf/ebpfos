@@ -5309,10 +5309,10 @@ def continuation_edge_contract(path: str | None,
         if not isinstance(record, Mapping) or \
                 set(record) != CONTINUATION_EDGE_CONTRACT_REQUIRED:
             fail("continuation edge contract record is incomplete")
-        if record["transport_kind"] != \
-                target_successor_runtime.CONTINUATION_TRANSPORT_SCALAR:
-            fail("continuation edge transport is not the kernel's scalar "
-                 "transport")
+        if record["transport_kind"] not in (
+                target_successor_runtime.CONTINUATION_TRANSPORT_SCALAR,
+                target_successor_runtime.CONTINUATION_TRANSPORT_ARENA_RANGE):
+            fail("continuation edge transport is unsupported")
         if record["disposition"] not in \
                 target_successor_runtime.CONTINUATION_DISPOSITIONS:
             fail("continuation edge disposition is not a kernel disposition")
@@ -5338,6 +5338,10 @@ def continuation_edge_contract(path: str | None,
                 any(type(value) is not int or not 0 <= value < (1 << 64)
                     for value in limits)):
             fail("continuation edge scalar limits are not the kernel's slot set")
+        if (record["transport_kind"] ==
+                target_successor_runtime.CONTINUATION_TRANSPORT_ARENA_RANGE and
+                not 0 < limits[1] <= limits[0] < (1 << 64) - 1):
+            fail("continuation arena range bounds are invalid")
         key = (source, destination, role["method_id"])
         if key in seen:
             fail("continuation edge contract repeats one crossing")
