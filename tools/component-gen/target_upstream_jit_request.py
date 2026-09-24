@@ -1977,6 +1977,9 @@ def arena_pointer_load_casts(
         # site is recorded while the *owning* state is being transferred, so a
         # site is never reported from a state the transfer did not observe.
         incoming: list[Any] = [None] * total
+        # A conflict is unknown, not a fact that a later single edge may
+        # reintroduce. Keep it per program point so loops converge.
+        frame_conflicts: dict[int, set[int]] = collections.defaultdict(set)
         found: list[tuple[int, int]] = []
         seen: set[tuple[int, int]] = set()
         worklist: list[int] = []
@@ -2029,7 +2032,17 @@ def arena_pointer_load_casts(
                     incoming[target] = edge
                     worklist.append(target)
                     continue
+                left_frames = dict(incoming[target][2])
+                right_frames = dict(edge[2])
+                blocked = frame_conflicts[target]
+                blocked.update(
+                    register for register in left_frames.keys() & right_frames.keys()
+                    if left_frames[register] != right_frames[register])
                 merged = merge(incoming[target], edge)
+                if blocked:
+                    merged = (merged[0], merged[1], tuple(
+                        (register, pointer) for register, pointer in merged[2]
+                        if register not in blocked))
                 if merged != incoming[target]:
                     incoming[target] = merged
                     worklist.append(target)
