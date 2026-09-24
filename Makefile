@@ -41,7 +41,7 @@ SELFHOST_SUCCESSOR_ROLE_UNIT_SUBPROGRAMS ?= $(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUT
 SELFHOST_SUCCESSOR_ROLE_UNIT_LAYOUT ?= $(SELFHOST_SUCCESSOR_ROLE_UNIT_INPUTS)/unit-layout.json
 SELFHOST_SUCCESSOR_ROLE_REQUESTS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-role-requests
 SELFHOST_SUCCESSOR_ROLE_ARTIFACTS ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-role-artifacts
-SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER ?=
+SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/ebpfos-upstream-jit-compiler
 SELFHOST_SUCCESSOR_ENTRYPOINT_PROGRAM_SET ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/entrypoint-program-members.json
 SELFHOST_SUCCESSOR_CONTINUATION_EDGES ?= $(SELFHOST_SUCCESSOR_ROLE_PROGRAM_SET)/runtime-continuation-edges.json
 SELFHOST_SUCCESSOR_DONOR_CONTRACT ?= $(SELFHOST_SUCCESSOR_BUILD_ROOT)/selfhost-successor-donor-contract
@@ -244,6 +244,11 @@ selfhost-successor-compiler-kernel: bpftool
 		./scripts/build-selfhost-successor-compiler-kernel.sh \
 		"$(KERNEL)" "$(SELFHOST_SUCCESSOR_COMPILER_OUT)"
 
+.PHONY: selfhost-successor-upstream-jit-compiler
+selfhost-successor-upstream-jit-compiler:
+	@./scripts/build-upstream-jit-compiler.sh \
+		"$(KERNEL)" "$(SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER)"
+
 selfhost-successor-provenance-pass:
 	@mkdir -p "$(dir $(SELFHOST_SUCCESSOR_PROVENANCE_PASS))"
 	@clang++ -std=c++17 \
@@ -348,7 +353,7 @@ selfhost-successor-role-requests: selfhost-successor-load-image selfhost-success
 		--image-manifest-sha256 "sha256:$$(sha256sum "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)/successor-load-image.manifest.json" | awk '{print $$1}')" \
 		--output "$(SELFHOST_SUCCESSOR_ROLE_REQUESTS)"
 
-selfhost-successor-role-artifacts: selfhost-successor-role-requests
+selfhost-successor-role-artifacts: selfhost-successor-role-requests selfhost-successor-upstream-jit-compiler
 	@test -x "$(SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER)" || { echo "upstream JIT compiler is required" >&2; exit 2; }
 	@python3 scripts/build-successor-role-artifacts.py \
 		--role-requests "$(SELFHOST_SUCCESSOR_ROLE_REQUESTS)" \
