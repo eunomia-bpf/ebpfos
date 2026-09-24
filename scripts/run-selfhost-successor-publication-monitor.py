@@ -273,6 +273,51 @@ def provider_identity_set(entries: dict) -> dict:
     return providers
 
 
+# The placed upstream verifier/JIT natives this image can actually enter.
+#
+# A workload oracle is a statement about the programs that produced the bytes.
+# An image that placed no native code produced them with the successor's own
+# executor instead, so the very same UART output would be a result about a
+# different program.  The set is therefore read before any verdict, and a
+# workload PASS is refused without it.
+#
+# Advertising a malformed set is worse than advertising none: it names an entry
+# that no placed function backs.  That fails closed here rather than at the
+# verdict, because nothing downstream could tell the two apart.
+def placed_native_program_set(entries: dict) -> dict | None:
+    """The enterable placed-native set, or None when none can be entered."""
+    if ("upstream_jit_native_entry" not in entries and
+            "upstream_jit_native_functions" not in entries):
+        # An image built before the placement path existed states neither, and
+        # an unstated set is not an enterable one.  Reading it as "none" rather
+        # than as malformed keeps those runs' publication diagnostics readable
+        # while still denying them a workload PASS.
+        return None
+    entry = entries.get("upstream_jit_native_entry")
+    functions = entries.get("upstream_jit_native_functions")
+    if not isinstance(functions, list):
+        fail("successor placed native function set is malformed")
+    if any(isinstance(value, bool) or not isinstance(value, int) or value <= 0
+           for value in functions):
+        fail("successor placed native function address is malformed")
+    if len(set(functions)) != len(functions):
+        fail("successor placed native functions are not distinct")
+    if entry is None:
+        # Placement can emit functions and still advertise no entry, when an
+        # operand of theirs stayed unresolved.  That is a complete answer and
+        # not a partial set: nothing placed here may be entered.
+        return None
+    if isinstance(entry, bool) or not isinstance(entry, int):
+        fail("successor placed native entry is malformed")
+    if entry not in functions:
+        fail("successor placed native entry is not a placed function")
+    base = entries.get("virtual_base")
+    if isinstance(base, bool) or not isinstance(base, int) or entry < base:
+        fail("successor placed native entry is outside the image")
+    return {"entry": entry, "function_count": len(functions),
+            "functions": sorted(functions)}
+
+
 # One record per mustprogress loop the decomposition must transport: the
 # back-edge it is anchored on, how many edges enter it, every early exit, and
 # the ordered effects that decide whether a cut is legal there.  A workload
@@ -457,6 +502,9 @@ def main() -> int:
     expected_oracle = None
     providers = None
     continuations = None
+    # Read for every run, workload or not, so no run can stay silent about
+    # whether the image it exercised carried enterable placed native code.
+    placed_natives = placed_native_program_set(entries)
     if args.expect_successor_workload:
         successor_workload, expected_oracle = workload_oracle(entries)
         # A workload verdict records the providers that served it.  Validate
@@ -1187,6 +1235,13 @@ def main() -> int:
                 for sample in busybox_samples for lane in sample["lanes"])
             if not irq_observed or not irq_recovered:
                 fail("successor BusyBox IRQ execution did not recover")
+            # The launch may reach its oracle bytes through the successor's
+            # own executor.  That is a real run, and it is not this claim: a
+            # workload PASS names the upstream verifier/JIT programs the image
+            # placed, so without an enterable one there is no PASS to write.
+            if placed_natives is None:
+                fail("successor workload entered no placed upstream JIT "
+                     "native program")
             oracle = {
                 "artifact_kind": "ebpfos-successor-workload-kvm-oracle",
                 "format_version": 1, "business_oracle": "PASS",
@@ -1197,6 +1252,11 @@ def main() -> int:
                 # The exact provider set this result is about, and the
                 # continuation boundaries its components carried.
                 "provider_identities": providers,
+                # The placed programs this result is about, bound to the
+                # entry the image advertised for them.
+                "placed_native_entry": placed_natives["entry"],
+                "placed_native_function_count":
+                    placed_natives["function_count"],
                 "continuation_boundary_identities": [
                     boundary["identity"] for boundary in continuations],
                 "continuation_boundary_count": len(continuations),
@@ -1571,6 +1631,12 @@ def main() -> int:
             # workload oracle, and only that path may claim PASS here.
             "business_oracle": "NOT_EXECUTED",
             "workload_oracle": "NOT_EXECUTED",
+            # Stated on every run: a publication that placed no enterable
+            # native program could never have produced a workload result.
+            "placed_native_entry": (
+                placed_natives["entry"] if placed_natives else None),
+            "placed_native_function_count": (
+                placed_natives["function_count"] if placed_natives else 0),
             "scope": "sustained-compiled-idle-irq-successor-publication",
             "root_publication": "FOUR_CPU_SUCCESSOR_OWNED",
             "canonical_post_publication_execution": "PERSISTENT_EXECUTOR_PASS",
