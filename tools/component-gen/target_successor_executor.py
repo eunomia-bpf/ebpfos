@@ -2838,6 +2838,9 @@ static int successor_launch_if_ready(u64 cpu)
     if (!ctx || ctx->active || ctx->depth) return BAD_ARGUMENT;
     if (bpf_executable(ctx, __ebpfos_successor_launch_entry))
         return BAD_EXEC;
+    if (!__ebpfos_successor_launch_jit_entry ||
+        !__ebpfos_successor_launch_jit_insnsi)
+        return BAD_EXEC;
     __ebpfos_successor_launch_state = 1;
     __ebpfos_successor_first_error_pc = 0;
     __ebpfos_successor_first_error_value = 0;
@@ -2847,9 +2850,6 @@ static int successor_launch_if_ready(u64 cpu)
     /* The long-lived CPU machine resumes the generated idle component.  A
      * distinct canonical launch must start at its own verified entry rather
      * than accidentally resuming that machine's saved PC/register file. */
-    if (!__ebpfos_successor_launch_jit_entry ||
-        !__ebpfos_successor_launch_jit_insnsi)
-        return BAD_EXEC;
     {{
         u32 native_result = 0;
         /* The authenticated launch root is i32() and starts with R1=0. */
