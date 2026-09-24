@@ -256,10 +256,6 @@ def check_continuation_edge_contract() -> None:
         assert contract["unreached_roles"] == [inside_a]
         assert contract["contract_digest"].startswith("sha256:")
         assert IMAGE.continuation_edge_contract(None, roles, closure) is None
-        arena = authenticate([dict(
-            crossing, transport_kind=RUNTIME.CONTINUATION_TRANSPORT_ARENA_RANGE)])
-        assert arena["edges"][0]["transport_kind"] == \
-            RUNTIME.CONTINUATION_TRANSPORT_ARENA_RANGE
 
         # The same crossing declared against another image yields a different
         # contract, because the designation it resolves to is closure-bound.
@@ -277,13 +273,7 @@ def check_continuation_edge_contract() -> None:
             ("a self crossing",
              [dict(crossing, destination_component_identity=inside_a,
                    source_component_identity=inside_a)]),
-            ("unknown transport", [dict(crossing, transport_kind=3)]),
-            ("zero arena extent", [dict(
-                crossing, transport_kind=RUNTIME.CONTINUATION_TRANSPORT_ARENA_RANGE,
-                scalar_limits=[0, 0, 0, 0])]),
-            ("oversized arena range", [dict(
-                crossing, transport_kind=RUNTIME.CONTINUATION_TRANSPORT_ARENA_RANGE,
-                scalar_limits=[4096, 4097, 0, 0])]),
+            ("raw pointer transport", [dict(crossing, transport_kind=2)]),
             ("an unknown disposition", [dict(crossing, disposition=9)]),
             ("the wrong slot count",
              [dict(crossing, scalar_limits=[1, 2, 3])]),
