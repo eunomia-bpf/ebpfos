@@ -353,7 +353,10 @@ selfhost-successor-role-requests: selfhost-successor-load-image selfhost-success
 		--image-manifest-sha256 "sha256:$$(sha256sum "$(SELFHOST_SUCCESSOR_LOAD_IMAGE)/successor-load-image.manifest.json" | awk '{print $$1}')" \
 		--output "$(SELFHOST_SUCCESSOR_ROLE_REQUESTS)"
 
-selfhost-successor-role-artifacts: selfhost-successor-role-requests selfhost-successor-upstream-jit-compiler
+ifeq ($(origin SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER),file)
+selfhost-successor-role-artifacts: selfhost-successor-upstream-jit-compiler
+endif
+selfhost-successor-role-artifacts: selfhost-successor-role-requests
 	@test -x "$(SELFHOST_SUCCESSOR_UPSTREAM_JIT_COMPILER)" || { echo "upstream JIT compiler is required" >&2; exit 2; }
 	@python3 scripts/build-successor-role-artifacts.py \
 		--role-requests "$(SELFHOST_SUCCESSOR_ROLE_REQUESTS)" \
