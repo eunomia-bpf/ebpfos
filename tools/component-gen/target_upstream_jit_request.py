@@ -13747,6 +13747,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 "original_instruction": bytes(body[index * 8:
                                                    index * 8 + 8]),
             })
+        typed_pointer_loads = {
+            (candidate["place"], candidate["destination_register"],
+             candidate["source_register"])
+            for candidate in loads_by_owner[owner["id"]]}
         for index in range(4, owner["bytes"] // 8):
             place = start + index * 8
             pointer_copy, dereference_copy, load, mask, merge = [
@@ -13756,11 +13760,6 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             base = pointer_copy[1] >> 4
             dereference = dereference_copy[1] & 15
             tag = load[1] & 15
-            typed_pointer_loads = {
-                (candidate["place"],
-                 candidate["destination_register"],
-                 candidate["source_register"])
-                for candidate in loads_by_owner[owner["id"]]}
             pointer_place = place - 32
             dereference_place = place - 24
             projected_pointer_pair = (
