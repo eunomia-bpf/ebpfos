@@ -1,5 +1,23 @@
 # Successor `-5` (BAD_CALL) frontier at HEAD 6b955be
 
+## Resolution (issue 5fcb1ae, superseded by b04696b)
+`deferred_upstream_kfunc_relocation()` was given an in-place materialization of
+the numeric-iterator sites: `MOV64_IMM r0, 1` replacing the canonical
+placeholder, with `resolution="successor-bpf-numeric-iterator-control"` and
+`compiler_service_required=False`. All 426 sites resolved; the runtime reported
+`upstream_compiler_relocations=0`, `all_relocations_applied=true`, and the
+previously failing `bpf_pc=0xffffffff903a3958` held `b7 00 off=0 imm=1`.
+
+That placeholder was **reverted** by `b04696b` ("Keep numeric iterator calls
+deferred until real execution"): the numeric-iterator calls must bind real
+executed upstream-JIT code rather than a synthetic constant, so
+`deferred_upstream_kfunc_relocation()` returns the deferred record for all
+`bpf_iter_num_*` values again. The real-JIT binding now lives in
+`tools/component-gen/upstream_jit_segment.py` plus the upstream compiler
+artifact export. The analysis below still records why a non-NULL `r0` is the
+only observable result the pass consumes, which is what an executed binding
+must reproduce.
+
 ## Observable
 Gate `results/selfhost-successor-head-6b955be-kvm/`: `launch_state=2` (the launch
 invocation completed), `launch_result=0xfffffffffffffffb` = **-5 (BAD_CALL)**,
@@ -29,10 +47,10 @@ placeholder
 instruction == (BPF_CALL, BPF_PSEUDO_CALL << 4, 0, -1)
 ```
 
-and deliberately leaves it in place, recording
+and left it in place, recording
 `resolution="upstream-linux-verifier-jit-kfunc-deferred"`,
-`compiler_service_required=True` (runtime.py:226-236). The successor executor has
-no branch for that deferred form, so it takes the generic pseudo-call path.
+`compiler_service_required=True` (runtime.py:226-236). The successor executor had
+no branch for that deferred form, so it took the generic pseudo-call path.
 
 Scale: `applied-relocations.ndjson` in the gated runtime holds **426** such
 deferred sites, over exactly **3** distinct kfuncs:
@@ -72,20 +90,30 @@ without the independently verified entrypoint program set that carries the
 upstream compiler's resolution of these kfuncs.
 
 ## Fix shape
-`bpf_iter_num_*` is control/state-only and has exact upstream semantics, so the
-deferred sites resolve to either
-(a) three verified KOperation portals implementing the lifecycle against the
-16-byte `struct bpf_iter_num_kern { s64 cur, end; }`, or
-(b) a successor-owned lowering recorded per site.
-Either way the placeholder `(0x85, 0x10, 0, -1)` must no longer reach
-`call_instruction`'s generic pseudo-call path.
+`bpf_iter_num_*` is control/state-only. A path-exact `r0` liveness analysis over
+all 426 sites (per-section CFG, tracking whether `r0` still holds the kfunc
+result along every path) shows:
 
-Existing machinery to build on: `NUMERIC_ITERATOR_KFUNC_SYMBOLS` /
+* `bpf_iter_num_next` (118/118): the only reachable consumer of `r0` is
+  `jcc r0, 0` (`0x55`/`0x15`, `imm=0`) - the pass's
+  `icmp ne next, null` -> `has_next`, ANDed into the source countdown. A
+  nonzero `r0` makes `combined == original_condition`, so every loop trip count
+  is bit-exact.
+* `bpf_iter_num_new` (112) and `bpf_iter_num_destroy` (172): `r0` has no
+  reachable use at all; the remaining 24 sites propagate only to `EXIT`, and the
+  LLVM pass discards the `i32` status and `void` result at SSA level.
+
+So the correct per-site lowering is a non-NULL result in `r0` for `next` and an
+unobserved value for `new`/`destroy` - uniform `MOV64_IMM r0, 1`, requiring no
+target address, stack extent, iterator state, or portal.
+
+Existing machinery built on: `NUMERIC_ITERATOR_KFUNC_SYMBOLS` /
 `validate_numeric_iterator_kfuncs()` (target_successor_image.py:967-1012),
 `NUMERIC_ITERATOR_LOWERING_REQUIRED` (921-964), and
-`deferred_upstream_kfunc_relocation()` (target_successor_runtime.py:176-236).
+`deferred_upstream_kfunc_relocation()` (target_successor_runtime.py:176-259).
 Earlier commits landed by the lane: `61351b8`, `2ad9fda`, `8078547`, `c60653c`.
 
 ## Status
-The next authoritative gate is the 4-vCPU workload KVM run once the
-numeric-iterator binding is implementation-complete.
+The numeric-iterator placeholder (`5fcb1ae`) is superseded by `b04696b`, which
+binds the calls to real upstream-JIT code. The next authoritative gate remains
+the 4-vCPU workload KVM run.
