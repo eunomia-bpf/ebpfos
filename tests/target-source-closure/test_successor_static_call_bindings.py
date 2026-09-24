@@ -215,6 +215,40 @@ def check_the_bound_refuses_an_oversized_program() -> None:
                 "an oversized role contract was admitted")
 
 
+def check_roles_are_bounded_by_the_package_not_the_edge_manifest() -> None:
+    """A role costs a package entry, so the package's bound is the one.
+
+    The continuation manifest's 64-entry limit belongs to its edges.  Using
+    it for roles admitted four times as many as any package can publish, so a
+    contract could pass this stage and be unpublishable later with nothing
+    left to say why.
+    """
+    assert IMAGE.PACKAGE_MAX_ROLE_ENTRIES == 16
+    closure_sha = "sha256:" + "ab" * 32
+
+    def designate(count):
+        # Leading bytes must be non-zero: the identity decoder refuses an
+        # all-zero component id, as the kernel does.
+        records = [{"component_identity": "sha256:%02x%062x" % (index, index),
+                    "role_type": 0x5150 + index, "method_id": 0}
+                   for index in range(1, count + 1)]
+        closure = frozenset(r["component_identity"] for r in records)
+        with tempfile.TemporaryDirectory() as raw:
+            path = pathlib.Path(raw) / "roles.json"
+            path.write_text(json.dumps(records))
+            return IMAGE.entrypoint_role_contract(
+                str(path), closure, closure_sha, None)
+
+    assert len(designate(IMAGE.PACKAGE_MAX_ROLE_ENTRIES)) == 16
+    try:
+        designate(IMAGE.PACKAGE_MAX_ROLE_ENTRIES + 1)
+    except IMAGE.ImageError:
+        pass
+    else:
+        raise AssertionError("more roles than a package can publish were "
+                             "admitted")
+
+
 def check_continuation_edge_contract() -> None:
     """Crossings must stay inside the closure and match its designations."""
     inside_a = "sha256:" + "11" * 32
@@ -530,6 +564,7 @@ def main() -> int:
     check_roles_are_bounded_by_the_program()
     check_the_bound_refuses_an_oversized_program()
     check_continuation_edge_contract()
+    check_roles_are_bounded_by_the_package_not_the_edge_manifest()
     check_image_contract_binds_the_runtime_chain()
     return 0
 

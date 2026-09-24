@@ -5140,6 +5140,10 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+# Mirrors EBPFOS_PACKAGE_MAX_ENTRIES in cmd/ebpfos-package.h: one published
+# role occupies one package entry.
+PACKAGE_MAX_ROLE_ENTRIES = 16
+
 ENTRYPOINT_ROLE_REQUIRED = {"component_identity", "method_id", "role_type"}
 
 
@@ -5269,8 +5273,15 @@ def entrypoint_role_contract(path: str | None, symbol_identities: frozenset,
     # it while every individual program stays well inside, so the overflow is
     # refused here -- where the reason is still the program it was built from
     # -- instead of being truncated to fit.
-    if len(roles) > target_successor_runtime.CONTINUATION_EDGE_MAX_ENTRIES:
-        fail("entrypoint role contract exceeds the kernel edge bound")
+    #
+    # The bound is the package's, not the continuation manifest's: a role is
+    # published as one `struct ebpfos_package_entry`, of which a package holds
+    # EBPFOS_PACKAGE_MAX_ENTRIES, while the 64-entry limit belongs to the
+    # manifest's edges.  Using the edge bound here accepted four times as many
+    # roles as any package can carry, so a contract could pass this stage and
+    # then be unpublishable with nothing left to say why.
+    if len(roles) > PACKAGE_MAX_ROLE_ENTRIES:
+        fail("entrypoint role contract exceeds the package role bound")
     return roles
 
 
