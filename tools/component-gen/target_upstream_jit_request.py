@@ -16433,6 +16433,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     symbols = (load_ndjson(symbols_path) +
                load_ndjson(assembly_symbols_path) +
                load_ndjson(koperation_symbols_path))
+    entrypoint_contract_path = getattr(args, "component_entrypoint_contract", None)
+    entrypoint_identity = getattr(args, "component_entrypoint_identity", None)
+    if entrypoint_contract_path is not None and entrypoint_identity is not None:
+        fail("component entrypoint contract and derivation are mutually exclusive")
+    entrypoint_aliases = None
+    if entrypoint_identity is not None:
+        entrypoint_aliases = sorted({value.get("name") for value in symbols
+                                     if value.get("id") == entrypoint_identity and
+                                     isinstance(value.get("name"), str)})
+        if not entrypoint_aliases:
+            fail("component entrypoint LLVM ABI is ambiguous")
     pointer_load_providers: dict[str, Mapping[str, Any]] = {}
     for record in image_manifest.get("generated_runtime_pointer_loads", []):
         identity = record.get("provider_id")
@@ -16586,10 +16597,6 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         llvm_abi_profiles=llvm_abi_profiles,
         llvm_external_function_declarations=
             llvm_external_declarations(llvm_paths))
-    entrypoint_contract_path = getattr(args, "component_entrypoint_contract", None)
-    entrypoint_identity = getattr(args, "component_entrypoint_identity", None)
-    if entrypoint_contract_path is not None and entrypoint_identity is not None:
-        fail("component entrypoint contract and derivation are mutually exclusive")
     entrypoint_unit = None
     entrypoint_unit_metadata = None
     derived_entrypoint_contract = None
@@ -16602,10 +16609,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         entrypoint_unit, entrypoint_unit_metadata = component_verifier_unit(
             bytes(program), metadata, contract)
     elif entrypoint_identity is not None:
-        aliases = sorted({value.get("name") for value in symbols
-                          if value.get("id") == entrypoint_identity and
-                          isinstance(value.get("name"), str)})
-        profiles = [llvm_abi_profiles[alias] for alias in aliases
+        profiles = [llvm_abi_profiles[alias] for alias in entrypoint_aliases
                     if alias in llvm_abi_profiles]
         profile_shapes = {source_component.canonical({
             "arguments": value["arguments"],
@@ -16616,7 +16620,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             fail("component entrypoint LLVM ABI is ambiguous")
         derived_entrypoint_contract, relations = \
             derive_component_entrypoint_contract(
-                entrypoint_identity, aliases, profiles[0], pointer_provenance,
+                entrypoint_identity, entrypoint_aliases, profiles[0], pointer_provenance,
                 ["arena:successor-runtime-layout"])
         metadata["authenticated_entrypoint_relations"] = relations
         entrypoint_unit, entrypoint_unit_metadata = component_verifier_unit(
