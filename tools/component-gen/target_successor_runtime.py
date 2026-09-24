@@ -5959,6 +5959,22 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         args, buffer, segments, virtual_base, fault_sink is not None)
     publish_upstream_jit_programs(
         buffer, executor_names, entrypoint_programs, upstream_jit_native)
+    placed_fault_publication = None
+    if upstream_jit_native is not None and fault_sink is not None:
+        placed_members = upstream_jit_native.get("members",
+                                                 [upstream_jit_native])
+        if any(record.get("exception_table") for record in placed_members):
+            region_layout = {
+                name: dwarf_nested_member(
+                    vmlinux, dwarfdump, "ebpfos_jit_fault_region", name)
+                for name in ("node", "start", "end", "extable",
+                             "num_exentries")}
+            region_layout["region"] = region_layout["node"]
+            placed_fault_publication = publish_placed_fault_regions(
+                placed_members, buffer, segments, virtual_base,
+                runtime_symbol_by_name, region_layout)
+    continuation_chain_record = place_continuation_chain(
+        continuation, buffer, segments)
 
     idt_offset = idt_lineage["idt_virtual_address"] - virtual_base
     if idt_offset & (PAGE_BYTES - 1):
@@ -6945,29 +6961,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "donor_resource": False, "native_fallback": 0,
         "published": False,
     }
-    placed_fault_publication = None
     if upstream_jit_native is not None:
         placed_members = upstream_jit_native.get("members",
                                                  [upstream_jit_native])
         if any(record.get("exception_table") for record in placed_members):
             if fault_sink is None:
                 fail("placed code faults but this image has no fixup sink")
-            region_layout = {
-                name: dwarf_nested_member(
-                    vmlinux, dwarfdump, "ebpfos_jit_fault_region", name)
-                for name in ("node", "start", "end", "extable",
-                             "num_exentries")}
-            region_layout["region"] = region_layout["node"]
-            placed_fault_publication = publish_placed_fault_regions(
-                placed_members, buffer, segments, virtual_base,
-                runtime_symbol_by_name, region_layout)
             if placed_fault_publication is None:
                 fail("placed fault fixups were not published into the image")
         upstream_jit_native["fault_sink"] = fault_sink
         upstream_jit_native["placed_fault_publication"] = \
             placed_fault_publication
-    continuation_chain_record = place_continuation_chain(
-        continuation, buffer, segments)
     runtime_constant_certificates = apply_runtime_constants(
         buffer, layout, runtime_symbol_by_name, virtual_base)
     relocation_certificates.extend(runtime_constant_certificates)

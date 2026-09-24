@@ -423,6 +423,13 @@ def main() -> int:
     check_placed_fault_sink_probe()
     check_placed_fault_region_publication()
     check_upstream_jit_publication()
+    generator = (ROOT / "tools/component-gen/target_successor_runtime.py").read_text()
+    generator = generator.split("def generate(", 1)[1]
+    authority = generator.index("primary_resource_count =")
+    for placement in ("upstream_jit_native = place_upstream_jit_native(",
+                      "placed_fault_publication = publish_placed_fault_regions(",
+                      "continuation_chain_record = place_continuation_chain("):
+        assert generator.index(placement) < authority
     base = 0xFFFFFFFF90000000
     image = bytearray(32)
     value = RUNTIME.x86_apply(
