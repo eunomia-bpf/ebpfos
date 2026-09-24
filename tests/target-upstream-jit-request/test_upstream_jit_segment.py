@@ -157,7 +157,14 @@ class RuntimePlacementTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             record, buffer, segments = self.place(Path(directory),
                                                   0xffffffff90000000)
-            self.assertEqual(len(segments), 1)
+            self.assertEqual(len(segments), 2)
+            self.assertEqual(segments[1]["permissions"], "r")
+            self.assertEqual(record["insnsi_bytes"], 16)
+            self.assertEqual(record["insnsi_image_address"],
+                             0xffffffff90000000 + segments[1]["virtual_offset"])
+            start = segments[1]["virtual_offset"]
+            self.assertEqual(bytes(buffer[start:start + 16]),
+                             struct.pack("<BBhi", 0x85, 1 << 4, 0, 1) + bytes(8))
             self.assertEqual(segments[0]["permissions"], "rx")
             self.assertEqual(segments[0]["name"], "successor-upstream-jit-native")
             self.assertTrue(record["emitter_alignment_preserved"])
@@ -213,12 +220,14 @@ class RuntimePlacementTest(unittest.TestCase):
             # Two independent rx placements, not one packed segment: each
             # keeps its own page offset and its own base, which is what makes
             # every intra-program rel32 stay inside the export that emitted it.
-            self.assertEqual(len(segments), 2)
+            self.assertEqual(len(segments), 4)
             self.assertEqual([value["permissions"] for value in segments],
-                             ["rx", "rx"])
+                             ["rx", "r", "rx", "r"])
             self.assertEqual([value["name"] for value in segments],
                              ["successor-upstream-jit-native-0000000000005150",
-                              "successor-upstream-jit-native-0000000000005151"])
+                              "successor-upstream-jit-native-0000000000005150-translated",
+                              "successor-upstream-jit-native-0000000000005151",
+                              "successor-upstream-jit-native-0000000000005151-translated"])
             self.assertEqual(record["member_count"], 2)
             self.assertEqual(len(record["members"]), 2)
             first, second = record["members"]
@@ -230,7 +239,7 @@ class RuntimePlacementTest(unittest.TestCase):
                              [0x5150, 0x5151])
             self.assertEqual(
                 record["native_bytes"],
-                sum(value["bytes"] for value in segments))
+                sum(value["bytes"] for value in segments if value["permissions"] == "rx"))
             # A version 2 export can never say where its operands are, so no
             # member is entry capable and the set says so rather than
             # reporting a clean placement as a usable one.

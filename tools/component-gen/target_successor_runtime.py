@@ -1049,6 +1049,12 @@ def place_one_upstream_jit_artifact(
     record["segment_virtual_offset"] = offset
     record["segment_bytes"] = len(payload)
     record["segment_sha256"] = source_component.sha256_bytes(payload)
+    instructions_offset = append_segment(
+        buffer, segments, segment_name + "-translated",
+        frozen.translated_bpf, "r", "upstream-linux-verifier-jit")
+    # bpf_func(ctx, insnsi) uses the verifier's translated instruction stream.
+    record["insnsi_image_address"] = virtual_base + instructions_offset
+    record["insnsi_bytes"] = len(frozen.translated_bpf)
     return record
 
 

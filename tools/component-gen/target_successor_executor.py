@@ -1463,6 +1463,29 @@ static int native_executable(struct ebpfos_successor_context *ctx, u64 target)
 {{ return resolve(ctx, target, 1, RIGHT_R | RIGHT_X,
                   RESOURCE_NATIVE_CODE) ? OK : BAD_EXEC; }}
 
+/* The upstream kernel calls prog->bpf_func(ctx, prog->insnsi).  An admitted
+ * entrypoint supplies those operands; this bridge does not select a role. */
+struct bpf_insn;
+typedef unsigned int (*upstream_jit_fn)(
+    const void *, const struct bpf_insn *);
+
+__attribute__((section(".text.successor.executor"), used, noinline))
+int __ebpfos_successor_invoke_upstream_jit(
+        struct ebpfos_successor_context *ctx, u64 entry, u64 insnsi,
+        const void *program_ctx, u32 *result)
+{{
+    const u8 *instructions;
+    upstream_jit_fn invoke;
+    if (!ctx || !result || !entry || !insnsi ||
+        native_executable(ctx, entry))
+        return BAD_EXEC;
+    instructions = resolve(ctx, insnsi, 8, RIGHT_R, RESOURCE_ANY);
+    if (!instructions) return BAD_EXEC;
+    invoke = (upstream_jit_fn)(unsigned long)entry;
+    *result = invoke(program_ctx, (const struct bpf_insn *)instructions);
+    return OK;
+}}
+
 static int indexed_executable(struct ebpfos_successor_context *ctx,
                               u64 target, u32 kind, u32 resource_index)
 {{

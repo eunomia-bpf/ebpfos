@@ -29,6 +29,10 @@ def executable_harness() -> None:
 static u64 native_add(u64 a, u64 b, u64 c, u64 d, u64 e)
 {{ return a + b + c + d + e; }}
 
+static unsigned int native_jit(const void *program_ctx,
+                               const struct bpf_insn *insnsi)
+{{ return *(const u32 *)program_ctx + *(const u8 *)insnsi; }}
+
 int main(void)
 {{
     static u8 code[0x380] = {{
@@ -334,6 +338,22 @@ int main(void)
     ctx.fuel = 1000; invocation.value = 0;
     if (__ebpfos_successor_root_executor(&ctx, 0x1360, &invocation) ||
         invocation.value != 0xffffffffULL) return 37;
+    {{
+        u32 input = 40, jit_result = 0;
+        u8 translated[8] = {{2}};
+        u64 entry = (u64)(unsigned long)&native_jit;
+        resources[4] = (struct ebpfos_successor_resource){{
+            0xe000, sizeof(translated), translated, 1, RIGHT_R, RESOURCE_DATA}};
+        resources[5] = (struct ebpfos_successor_resource){{
+            entry, 1, (u8 *)(unsigned long)entry, 1,
+            RIGHT_R | RIGHT_X, RESOURCE_NATIVE_CODE}};
+        if (__ebpfos_successor_invoke_upstream_jit(
+                &ctx, entry, 0xe000, &input, &jit_result) ||
+            jit_result != 42) return 38;
+        if (__ebpfos_successor_invoke_upstream_jit(
+                &ctx, 0x1000, 0xe000, &input, &jit_result) != BAD_EXEC)
+            return 39;
+    }}
     return 0;
 }}
 """
