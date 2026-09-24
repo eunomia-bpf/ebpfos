@@ -30,7 +30,7 @@ def main() -> int:
     unit_manifest = json.loads(
         (unit / "component-verifier-unit.manifest.json").read_bytes())
     program = (unit / "component-verifier-unit.bpf.bin").read_bytes()
-    subprograms = binding.unit_subprogram_entries(unit_manifest)
+    subprograms = binding.unit_subprogram_entries(unit_manifest, program)
     root_identity = unit_manifest["component_identities"][0]
     layout = [
         {

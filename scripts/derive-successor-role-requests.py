@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     program = (unit / "component-verifier-unit.bpf.bin").read_bytes()
     contract = json.loads(pathlib.Path(args.image_contract).read_bytes())
 
-    entries = binding.unit_subprogram_entries(unit_manifest)
+    entries = binding.unit_subprogram_entries(unit_manifest, program)
     extents = binding.subprogram_extents(program, entries)
     mapping = unit_to_aggregate(unit_manifest)
     aggregate_root = aggregate.get("aggregate_root", aggregate["root"])
