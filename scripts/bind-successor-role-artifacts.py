@@ -43,6 +43,17 @@ def main() -> int:
         for record in unit_manifest["component_layout"]
     ]
     request_template = (unit / "upstream-jit-request.bin").read_bytes()
+    # The base the image will place its code at, recorded by the image builder
+    # that chose it.  A role's recorded operands can only be rebound where the
+    # code actually lands, so binding without it would report a claim the
+    # runtime's own placer does not honour.
+    image_manifest = pathlib.Path(args.image_manifest).read_bytes()
+    described_image = json.loads(image_manifest)
+    image_base = binding.parsed_image_base(
+        described_image.get("inputs", {}).get(
+            "llvm_pointer_provenance_runtime_base"))
+    if image_base is None:
+        binding.fail("the successor image manifest names no placement base")
     records = json.loads(pathlib.Path(args.artifact_index).read_bytes())
     artifacts, manifests = {}, {}
     for record in records:
@@ -63,11 +74,12 @@ def main() -> int:
     published = binding.emit_role_program_set_atomically(
         json.loads(pathlib.Path(args.image_contract).read_bytes()),
         program, subprograms, layout,
-        artifacts, manifests, "sha256:" + sha(pathlib.Path(args.image_manifest)),
+        artifacts, manifests,
+        "sha256:" + hashlib.sha256(image_manifest).hexdigest(),
         args.output,
         verifier_source_sha256=sha(ROOT / "kernel/kernel/bpf/verifier.c"),
         jit_source_sha256=sha(ROOT / "kernel/arch/x86/net/bpf_jit_comp.c"),
-        request_template=request_template)
+        request_template=request_template, image_base=image_base)
     print("EBPFOS_SUCCESSOR_ROLE_SET_BOUND members=%d output=%s" %
           (len(published["members"]), args.output))
     return 0

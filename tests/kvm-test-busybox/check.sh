@@ -29,6 +29,7 @@ result=
 expect=
 commit=
 build=
+role=
 for argument in "$@"; do
 	case $argument in
 		SELFHOST_SUCCESSOR_WORKLOAD_ID=*) workload=${argument#*=} ;;
@@ -36,11 +37,15 @@ for argument in "$@"; do
 		SELFHOST_SUCCESSOR_BUILD_ROOT=*) build=${argument#*=} ;;
 		SELFHOST_SUCCESSOR_EXPECT_WORKLOAD=*) expect=${argument#*=} ;;
 		SELFHOST_SUCCESSOR_COMMIT=*) commit=${argument#*=} ;;
+		SELFHOST_SUCCESSOR_ROLE_UNIT_DIR=*) role=${argument#*=} ;;
 	esac
 done
 test "$build" = "${SELFHOST_SUCCESSOR_BUILD_ROOT:-$SELFHOST_KVM_TEST_RUNS/build}/$workload"
-printf 'workload=%s expect=%s commit=%s result=%s\n' \
-	"$workload" "$expect" "$commit" "$result" >>"$log"
+# The authenticated role unit must reach the stage on the command line, so the
+# gate cannot silently fall back to the interpreter-only runtime.
+test "$role" = "$SELFHOST_SUCCESSOR_ROLE_UNIT_DIR"
+printf 'workload=%s expect=%s commit=%s role=%s result=%s\n' \
+	"$workload" "$expect" "$commit" "$role" "$result" >>"$log"
 test "$workload" != busybox-cat-hello || exit "${KVM_TEST_STUB_FAIL:-0}"
 SH
 chmod +x "$stub/make"
@@ -58,9 +63,17 @@ run () {
 # the gate pins the observed-oracle mode on the command line.
 run >"$tmp/stdout" 2>"$tmp/stderr"
 test "$(wc -l <"$log")" -eq 2
-grep -q '^workload=busybox-echo expect=1 commit=1 result=.*/runs/busybox-echo$' "$log"
-grep -q '^workload=busybox-cat-hello expect=1 commit=1 result=.*/runs/busybox-cat-hello$' "$log"
+grep -q '^workload=busybox-echo expect=1 commit=1 role= result=.*/runs/busybox-echo$' "$log"
+grep -q '^workload=busybox-cat-hello expect=1 commit=1 role= result=.*/runs/busybox-cat-hello$' "$log"
 grep -q 'EBPFOS_KVM_TEST_BUSYBOX_PASS workloads=2 ' "$tmp/stdout"
+
+# A role unit given to the gate reaches every workload's stage, so the accepted
+# chain's independently verified entrypoints are what the gate measures.
+unit="$tmp/role-unit"
+mkdir -p "$unit"
+: >"$log"
+SELFHOST_SUCCESSOR_ROLE_UNIT_DIR="$unit" run >"$tmp/stdout" 2>"$tmp/stderr"
+test "$(grep -c "^workload=.* role=$unit result=" "$log")" -eq 2
 
 : >"$log"
 SELFHOST_SUCCESSOR_BUILD_ROOT="$tmp/external-build" run >"$tmp/stdout" 2>"$tmp/stderr"

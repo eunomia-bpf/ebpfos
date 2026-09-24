@@ -38,6 +38,13 @@ BPF_PSEUDO_KFUNC_CALL = 2
 BPF_FUNC_KTIME_GET_NS = 5
 MOV_IMM = (0xB7, 0xB4)
 
+# The arena's user-side alias: the successor runtime-layout base, which is also
+# the address the compiler guest creates its arena map at (EBPFOS_ARENA_BASE plus
+# one slot stride).  A recorded `arena_user_base` operand is rebased to this,
+# while a recorded `arena_base` operand is rebased to wherever the image places
+# the code -- the same two rules the runtime's placer applies.
+ARENA_USER_BASE = (1 << 44) + (1 << 25)
+
 
 REQUEST_MAGIC = b"EBPFJIT1"
 REQUEST_VERSION = 6
@@ -172,11 +179,35 @@ def classify(program: bytes, manifest: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def placement_bindings(frozen: Any, image_base: int | None) -> dict[int, int]:
+    """The addresses the successor's own placer supplies for recorded operands.
+
+    Two recorded kinds name a place rather than a kernel object.  The arena's
+    user-side alias is fixed for every successor image, so it is known even
+    before the image exists.  The image's own arena base is wherever the code
+    lands, so it can only be supplied by a caller that is placing the code; a
+    caller that is not placing anything supplies nothing for it, and a
+    recorded operand with no address stays unresolved rather than being bound
+    to a place the code will not occupy.
+    """
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import upstream_jit_artifact
+    resolved: dict[int, int] = {}
+    for relocation in frozen.relocations:
+        name = upstream_jit_artifact.RELOC_KINDS.get(relocation.kind)
+        if name == "arena_user_base":
+            resolved[relocation.value] = ARENA_USER_BASE
+        elif name == "arena_base" and image_base is not None:
+            resolved[relocation.value] = image_base
+    return resolved
+
+
 def bind(manifest: Mapping[str, Any], program: bytes, *,
          manifest_sha256: str, artifact: bytes | None = None,
          request: bytes | None = None, artifact_sha256: str | None = None,
          verifier_source_sha256: str | None = None,
-         jit_source_sha256: str | None = None) -> dict[str, Any]:
+         jit_source_sha256: str | None = None, image_base: int | None = None,
+         bindings: Mapping[int, int] | None = None) -> dict[str, Any]:
     report = classify(program, manifest)
     inputs = manifest.get("inputs", {})
     bound: dict[str, Any] = {"present": False}
@@ -186,11 +217,34 @@ def bind(manifest: Mapping[str, Any], program: bytes, *,
             fail("binding an artifact needs its request and source identities")
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
         import upstream_jit_artifact
+        import upstream_jit_segment
         frozen = upstream_jit_artifact.read_artifact(
             artifact, request, artifact_sha256=artifact_sha256,
             verifier_source_sha256=verifier_source_sha256,
             jit_source_sha256=jit_source_sha256)
         require_request_carries_program(request, program)
+        # The claim that upstream verified the code this image runs is only
+        # sound if the operands the emitting kernel resolved can be rebound
+        # where the code is placed.  Count the projected call sites, then
+        # actually relocate the frozen bytes at the placement address, so an
+        # operand with no address is a failure and not an assumption.
+        # A caller that is not placing the code has not said where it goes, so
+        # `apply_relocations` gets the artifact's own address purely to keep
+        # its position-independent arithmetic consistent; the bindings decide
+        # what actually resolves.
+        base = frozen.functions[0].address if image_base is None else image_base
+        supplied = dict(bindings) if bindings is not None else \
+            placement_bindings(frozen, image_base)
+        try:
+            segment = upstream_jit_segment.build(
+                frozen.functions, frozen.functions[0].address)
+            relocated = upstream_jit_segment.apply_relocations(
+                bytearray(segment["bytes"]), frozen,
+                compiler_origin=segment["compiler_origin"], image_base=base,
+                bindings=supplied)
+        except (upstream_jit_segment.SegmentError,
+                upstream_jit_artifact.ArtifactError) as error:
+            fail(str(error))
         bound = {
             "present": True,
             "artifact_sha256": frozen.sha256,
@@ -199,6 +253,9 @@ def bind(manifest: Mapping[str, Any], program: bytes, *,
             "translated_bytes": len(frozen.translated_bpf),
             "native_functions": len(frozen.functions),
             "native_bytes": sum(len(function.code) for function in frozen.functions),
+            "placement_image_base": base,
+            "translated_relocations_resolved": relocated["resolved"],
+            "translated_relocations_unresolved": relocated["unresolved"],
         }
     return {
         "artifact_kind": "ebpfos-upstream-jit-binding",
@@ -214,7 +271,9 @@ def bind(manifest: Mapping[str, Any], program: bytes, *,
         },
         "artifact": bound,
         **report,
-        "upstream_execution_claim_allowed": report["resolved"] and bound["present"],
+        "upstream_execution_claim_allowed":
+            report["resolved"] and bound["present"] and
+            bound["translated_relocations_resolved"],
     }
 
 
@@ -659,7 +718,8 @@ def role_program_binding(member: Mapping[str, Any],
                          manifest: Mapping[str, Any],
                          image_manifest_sha256: str, *,
                          verifier_source_sha256: str,
-                         jit_source_sha256: str) -> dict[str, Any]:
+                         jit_source_sha256: str,
+                         image_base: int | None = None) -> dict[str, Any]:
     """Report one role's own binding against the image it was built for.
 
     The runtime refuses a report produced from a different successor image, so
@@ -682,7 +742,7 @@ def role_program_binding(member: Mapping[str, Any],
         artifact=artifact, request=request,
         artifact_sha256=hashlib.sha256(artifact).hexdigest(),
         verifier_source_sha256=verifier_source_sha256,
-        jit_source_sha256=jit_source_sha256)
+        jit_source_sha256=jit_source_sha256, image_base=image_base)
     named = report["inputs"]["successor_image_manifest_sha256"]
     if named != image_manifest_sha256:
         fail("role program request was built for a different successor image")
@@ -701,7 +761,8 @@ def role_program_descriptor(members: Sequence[Mapping[str, Any]],
                             image_manifest_sha256: str,
                             directory: Any, *,
                             verifier_source_sha256: str,
-                            jit_source_sha256: str) -> list[dict[str, Any]]:
+                            jit_source_sha256: str,
+                            image_base: int | None = None) -> list[dict[str, Any]]:
     """Write each role's binding report and describe the set for the runtime.
 
     The result is exactly what the runtime's entrypoint program set consumes:
@@ -716,7 +777,7 @@ def role_program_descriptor(members: Sequence[Mapping[str, Any]],
         report = role_program_binding(
             member, manifest, image_manifest_sha256,
             verifier_source_sha256=verifier_source_sha256,
-            jit_source_sha256=jit_source_sha256)
+            jit_source_sha256=jit_source_sha256, image_base=image_base)
         binding_path = directory / (
             "role-%016x.binding.json" % member["role_type"])
         binding_path.write_bytes(
@@ -741,6 +802,27 @@ def keyed_path(value: str) -> tuple[str, str]:
     return identity, path
 
 
+def parsed_image_base(value: Any) -> int | None:
+    """Read a placement base written as a number or as a hexadecimal string.
+
+    A manifest records the base as text, a caller on the command line may write
+    it either way, so both spellings land on the one integer the relocation
+    step needs.  An absent base keeps the artifact's own address as the
+    placement address.
+    """
+    if value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        return int(text, 0)
+    except ValueError:
+        fail("image base is not an integer: " + text)
+
+
 def emit_role_program_set_atomically(
         contract: Mapping[str, Any], program: bytes,
         subprogram_entries: Sequence[int],
@@ -750,7 +832,8 @@ def emit_role_program_set_atomically(
         image_manifest_sha256: str, output: Any, *,
         verifier_source_sha256: str,
         jit_source_sha256: str,
-        request_template: bytes | None = None) -> dict[str, Any]:
+        request_template: bytes | None = None,
+        image_base: int | None = None) -> dict[str, Any]:
     """Publish a whole role set, or publish nothing.
 
     Every file this produces is written into a staging directory that is
@@ -790,8 +873,7 @@ def emit_role_program_set_atomically(
         described = role_program_descriptor(
             bound, manifests, image_manifest_sha256, stage,
             verifier_source_sha256=verifier_source_sha256,
-            jit_source_sha256=jit_source_sha256)
-        # Everything was written under the staging name, so the paths the
+            jit_source_sha256=jit_source_sha256, image_base=image_base)
         # records carry would be stale the moment the directory is renamed.
         # Rewrite them to where the files will actually be before the
         # manifest is written, so a published set never names a path that
@@ -873,7 +955,8 @@ def main_role_set(args: argparse.Namespace) -> int:
         contract, program, subprograms, layout, artifacts, manifests,
         args.image_manifest_sha256, args.output_directory,
         verifier_source_sha256=args.verifier_source_sha256,
-        jit_source_sha256=args.jit_source_sha256)
+        jit_source_sha256=args.jit_source_sha256,
+        image_base=parsed_image_base(args.image_base))
     print("EBPFOS_UPSTREAM_JIT_ROLE_SET members=%d instructions=%s "
           "image=%s contract=%s output=%s"
           % (len(published["members"]),
@@ -897,6 +980,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--unit-subprograms")
     parser.add_argument("--unit-layout")
     parser.add_argument("--image-manifest-sha256")
+    parser.add_argument("--image-base")
     parser.add_argument("--artifact-for", action="append", default=[],
                         metavar="IDENTITY=PATH")
     parser.add_argument("--role-request-manifest", action="append",

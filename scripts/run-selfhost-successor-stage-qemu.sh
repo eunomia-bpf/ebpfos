@@ -140,6 +140,22 @@ if not isinstance(value, str) or len(value) != 40:
     raise SystemExit("invalid kernel source commit in config lineage")
 print(value)
 ' "$LINEAGE")
+# A runtime built without the authenticated role program set carries no native
+# code at all: every independently verified entrypoint is missing and its
+# upstream-resolved kfuncs stay deferred.  Such a runtime is the successor
+# interpreter alone, so recording its workload as the accepted chain would
+# measure the wrong implementation.  The manifest's own placed-native record is
+# the authority, and it is checked before the numeric closure probes so a
+# runtime that is the wrong implementation is refused on identity, not on a
+# count it happens to satisfy.
+require_precondition "successor runtime carries independently verified upstream JIT native code" \
+	python3 -c '
+import json, sys
+value = json.load(open(sys.argv[1], encoding="utf-8")).get(
+    "inputs", {}).get("upstream_jit_native")
+if not isinstance(value, dict) or not value:
+    raise SystemExit("successor runtime has no upstream JIT native code")
+' "$RUNTIME_MANIFEST"
 mapped_pages=$(python3 -c '
 import json, sys
 manifest = json.load(open(sys.argv[1], encoding="utf-8"))

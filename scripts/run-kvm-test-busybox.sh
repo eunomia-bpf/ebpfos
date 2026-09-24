@@ -11,6 +11,12 @@ ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 FIXTURES=${SELFHOST_SUCCESSOR_WORKLOAD_FIXTURES:-$ROOT/tests/target-immutable-ramfs/fixtures/workloads.json}
 RUNS=${SELFHOST_KVM_TEST_RUNS:-$ROOT/results/kvm-test-busybox-$(date -u +%Y%m%dT%H%M%SZ)}
 BUILD_ROOT=${SELFHOST_SUCCESSOR_BUILD_ROOT:-$RUNS/build}
+# The accepted chain is the independently verified one: the authenticated role
+# unit supplies the upstream compiler's resolution of every entrypoint.  Without
+# it the runtime is the successor interpreter alone and the stage refuses it.
+# Pin whatever unit this run was given onto every workload's command line so an
+# ambient value cannot vary between workloads in one gate run.
+ROLE_UNIT_DIR=${SELFHOST_SUCCESSOR_ROLE_UNIT_DIR:-}
 
 test -s "$FIXTURES"
 workloads=$(python3 -c '
@@ -30,6 +36,7 @@ for workload in $workloads; do
 		SELFHOST_SUCCESSOR_WORKLOAD_ID="$workload" \
 		SELFHOST_SUCCESSOR_EXPECT_WORKLOAD=1 SELFHOST_SUCCESSOR_COMMIT=1 \
 		SELFHOST_SUCCESSOR_BUILD_ROOT="$BUILD_ROOT/$workload" \
+		SELFHOST_SUCCESSOR_ROLE_UNIT_DIR="$ROLE_UNIT_DIR" \
 		SELFHOST_STAGE_RESULT="$RUNS/$workload"
 	count=$((count + 1))
 done

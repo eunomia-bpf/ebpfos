@@ -524,6 +524,111 @@ def check_unit_subprogram_entries() -> None:
         raise AssertionError("unit subprogram entries admitted " + label)
 
 
+def check_only_rebound_operands_allow_execution(directory, member, first, one):
+    """An export claims execution only where its operands can be rebound.
+
+    Counting projected call sites says the program has nothing left that
+    upstream did not verify; it does not say the operands upstream resolved
+    have an address in this image.  A recorded arena base is the placer's own
+    address, so until a caller names it the export is verified but not placed,
+    and the claim has to follow.  The arena's user-side alias is fixed for
+    every successor image, so it never needs a caller to supply it.
+    """
+    image_sha = "sha256:" + "7e" * 32
+    positioned = member(50, first,
+                        relocation_kind=ARTIFACT.RELOC_ARENA_BASE,
+                        relocation_value=0xFFFFC90002029000)
+    request = pathlib.Path(positioned["request"]).read_bytes()
+    program = BINDING.role_program_request_program(request)
+    artifact = pathlib.Path(positioned["artifact"]).read_bytes()
+    manifest = build_manifest(image_sha)
+
+    def report(**named):
+        return BINDING.bind(
+            manifest, program,
+            manifest_sha256=hashlib.sha256(request).hexdigest(),
+            artifact=artifact, request=request,
+            artifact_sha256=hashlib.sha256(artifact).hexdigest(),
+            verifier_source_sha256=VERIFIER_SHA, jit_source_sha256=JIT_SHA,
+            **named)
+
+    unplaced = report()
+    assert unplaced["resolved"] and unplaced["artifact"]["present"]
+    assert unplaced["artifact"]["translated_relocations_resolved"] is False
+    assert unplaced["upstream_execution_claim_allowed"] is False
+    assert [entry["kind"] for entry
+            in unplaced["artifact"]["translated_relocations_unresolved"]] == \
+        ["arena_base"]
+    placed = report(image_base=0xFFFFFFFF90000000)
+    assert placed["artifact"]["translated_relocations_resolved"] is True
+    assert placed["upstream_execution_claim_allowed"] is True
+    # A caller that names the operands itself never has to name a base.
+    assert report(bindings={0xFFFFC90002029000: 0xFFFFFFFF90000000})[
+        "upstream_execution_claim_allowed"] is True
+    # The placer's two rules are this module's, not a second convention.
+    assert BINDING.ARENA_USER_BASE == (1 << 44) + (1 << 25)
+
+    # The role set writes whatever the binding reports, so it has to hand the
+    # placer's base on or publish a claim the runtime's own placer will not
+    # honour.
+    bound = resolve([positioned], one)
+    for base, claim in ((None, False), (0xFFFFFFFF90000000, True)):
+        described = BINDING.role_program_descriptor(
+            bound, [manifest], image_sha, directory,
+            verifier_source_sha256=VERIFIER_SHA, jit_source_sha256=JIT_SHA,
+            image_base=base)
+        written = json.loads(
+            pathlib.Path(described[0]["binding"]).read_bytes())
+        assert written["upstream_execution_claim_allowed"] is claim, base
+
+    # The CLI is the module's other consumer, and the same flag reaches it.
+    with tempfile.TemporaryDirectory() as raw:
+        inputs = pathlib.Path(raw)
+        (inputs / "contract.json").write_text(json.dumps(one))
+        (inputs / "program.bin").write_bytes(program)
+        (inputs / "subprograms.json").write_text(json.dumps([0]))
+        (inputs / "layout.json").write_text(json.dumps(
+            [{"component_identity": first, "unit_entry_instruction": 0}]))
+        (inputs / "manifest.json").write_text(json.dumps(manifest))
+        scratch = inputs / "scratch"
+        scratch.mkdir()
+        emitted = BINDING.emit_role_program_set(
+            one, program, [0],
+            [{"component_identity": first, "unit_entry_instruction": 0}],
+            scratch)
+        artifact_path = inputs / "role.artifact.bin"
+        emitted_request = pathlib.Path(emitted[0]["request"]).read_bytes()
+        artifact_path.write_bytes(build_artifact(
+            emitted_request, translated=program,
+            relocation_kind=ARTIFACT.RELOC_ARENA_BASE,
+            relocation_value=0xFFFFC90002029000))
+        for base, claim in (("0xffffffff90000000", True), (None, False)):
+            output = inputs / ("set-%s" % (base or "unbased"))
+            arguments = [
+                "--role-set",
+                "--image-contract", str(inputs / "contract.json"),
+                "--unit-program", str(inputs / "program.bin"),
+                "--unit-subprograms", str(inputs / "subprograms.json"),
+                "--unit-layout", str(inputs / "layout.json"),
+                "--image-manifest-sha256", image_sha,
+                "--output-directory", str(output),
+                "--verifier-source-sha256", VERIFIER_SHA,
+                "--jit-source-sha256", JIT_SHA,
+                "--artifact-for", "%s=%s" % (first, artifact_path),
+                "--role-request-manifest",
+                "%s=%s" % (first, inputs / "manifest.json"),
+            ]
+            if base is not None:
+                arguments += ["--image-base", base]
+            result = run_cli(arguments)
+            assert result.returncode == 0, result.stderr
+            set_manifest = json.loads(
+                (output / "entrypoint-program-set.json").read_bytes())
+            written = json.loads(
+                pathlib.Path(set_manifest["members"][0]["binding"]).read_bytes())
+            assert written["upstream_execution_claim_allowed"] is claim, base
+
+
 def main() -> int:
     check_unit_subprogram_entries()
     check_role_emitter()
@@ -691,6 +796,9 @@ def main() -> int:
             pass
         else:
             raise AssertionError("a projected role binding was written")
+
+        check_only_rebound_operands_allow_execution(
+            directory, member, first, one)
 
     print("UPSTREAM_JIT_ROLE_PROGRAM_SET_PASS per_role_artifacts=PASS "
           "unit_entries=PASS role_emitter=PASS role_set_emitter=PASS "
