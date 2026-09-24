@@ -308,7 +308,8 @@ def role_reachable_closure(program: bytes, entry: int,
         for index in range(start, extents[start]):
             opcode, registers, _, immediate = INSTRUCTION.unpack_from(
                 program, index * 8)
-            if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL:
+            if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or \
+                    immediate == -1:
                 continue
             target = index + 1 + immediate
             if target not in extents:
@@ -344,7 +345,8 @@ def emit_role_program(program: bytes, entry: int,
     for old_index, new_index in old_to_new.items():
         opcode, registers, branch, immediate = INSTRUCTION.unpack_from(
             program, old_index * 8)
-        if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL:
+        if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL or \
+                immediate == -1:
             continue
         target = old_index + 1 + immediate
         if target not in placement:

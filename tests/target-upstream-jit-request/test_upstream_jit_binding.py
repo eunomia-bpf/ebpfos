@@ -86,6 +86,31 @@ class ClassifyTest(unittest.TestCase):
         self.assertFalse(report["upstream_execution_claim_allowed"])
 
 
+class RoleProgramTest(unittest.TestCase):
+    def test_unresolved_kfunc_self_call_is_not_a_subprogram_edge(self):
+        program = b"".join([
+            insn(0x85, src=1, imm=2),  # call the second subprogram
+            insn(0xB7),
+            insn(0x95),
+            insn(0x85, src=1, imm=-1),  # unresolved kfunc relocation
+            insn(0xB7),
+            insn(0x95),
+        ])
+        manifest = {
+            "entry_adapter_instructions": 0,
+            "instructions": 6,
+            "component_layout": [
+                {"unit_entry_instruction": 0, "packed_instructions": 3},
+                {"unit_entry_instruction": 3, "packed_instructions": 3},
+            ],
+        }
+        entries = binding.unit_subprogram_entries(manifest, program)
+        self.assertEqual(entries, [0, 3])
+        role = binding.emit_role_program(program, 0, entries)
+        self.assertEqual(role["source_subprograms"], [0, 3])
+        self.assertEqual(role["program"], program)
+
+
 class RequestPayloadTest(unittest.TestCase):
     """A digest says the artifact belongs to a request; only the payload says
     that request carries the program being classified."""
