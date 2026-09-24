@@ -15071,8 +15071,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
 
     # The admission above rested on the casts this program will carry. Writing
     # the projections must not change them, or a base admitted as arena could
-    # ship uncast.
-    if frozenset(arena_pointer_load_casts(
+    # ship uncast. Without any admitted projection, the program is unchanged.
+    if pointer_copy_scalarizations and frozenset(arena_pointer_load_casts(
             program,
             scalar_arena_roots=frozenset(scalar_arena_roots))) != arena_cast_sites:
         fail("arena pointer casts changed under the verifier projections")
