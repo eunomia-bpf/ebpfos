@@ -621,7 +621,7 @@ define i64 @launch() {
                       applied_relocations=[], runtime_layout=[],
                       runtime_image=bytes(8), runtime_virtual_base=0x100000,
                       runtime_arena_bytes=4096, pointer_symbol_ids=set(),
-                      pointer_function_names=set(), llvm_return_profiles={},
+                      pointer_function_names={"loader"}, llvm_return_profiles={},
                       ptrtoint_function_names=set(), pointer_integer_relations=[],
                       pointer_provenance=provenance,
                       llvm_call_map={}, nonnull_select_pointer_calls=[],

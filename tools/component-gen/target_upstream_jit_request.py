@@ -12023,21 +12023,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     preserved_places = set(
         inter_scc_places - bounded_length_places - bounded_memset_places -
         projected_memset_out_places)
-    # Keeping an arena-owned pointer-returning callee's real BPF body can make
-    # the upstream verifier classify a loaded/global address as a scalar or a
-    # host map value.  Force every LLVM-certified return boundary (including
-    # generated runtime pointer loads) through the identity-bound arena-word
-    # model below; publication still restores the exact native call.
-    pointer_model_candidates = {
-        place for owner in selected
-        for place, provider in direct_sites[owner["id"]].items()
-        if pointer_return_provider(provider)}
-    certified_pointer_return_places, _ = \
-        bpf_arena_owned_return_call_places(
-            selected, direct_sites, pointer_model_candidates,
-            pointer_provenance.get("arena_owned_pointer_returns", []),
-            set(pointer_load_providers))
-    preserved_places.difference_update(certified_pointer_return_places)
+    # Preserve real pointer producers and consumers in the same verifier unit.
+    # Only a concrete call-frame overflow may cut an edge below; a verifier
+    # projection must not stand in for the executed pointer-producing body.
     edge_count = len(preserved_places)
 
     for _ in range(2 * edge_count + 2):
