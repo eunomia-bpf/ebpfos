@@ -356,10 +356,19 @@ int main(void)
         __ebpfos_successor_jit_program_count = 1;
         __ebpfos_successor_jit_programs[0].entry = entry;
         __ebpfos_successor_jit_programs[0].insnsi = 0xe000;
+        __ebpfos_successor_jit_programs[0].role_type = 0x51;
+        __ebpfos_successor_jit_programs[0].method_id = 7;
         if (__ebpfos_successor_invoke_published_jit(
                 &ctx, 0, &input, &jit_result) || jit_result != 42) return 40;
         if (__ebpfos_successor_invoke_published_jit(
                 &ctx, 1, &input, &jit_result) != BAD_EXEC) return 41;
+        if (__ebpfos_successor_invoke_published_role(
+                &ctx, 0x51, 7, &input, &jit_result) ||
+            jit_result != 42) return 42;
+        if (__ebpfos_successor_invoke_published_role(
+                &ctx, 0x52, 7, &input, &jit_result) != BAD_EXEC) return 43;
+        if (__ebpfos_successor_invoke_published_role(
+                &ctx, 0x51, 8, &input, &jit_result) != BAD_EXEC) return 44;
     }}
     return 0;
 }}

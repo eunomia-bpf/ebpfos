@@ -395,6 +395,7 @@ def check_continuation_placement() -> None:
 def check_upstream_jit_publication() -> None:
     program = {
         "component_identity": "sha256:" + "1" * 64, "role_type": 1,
+        "method_id": 7,
         "content_digest": "sha256:" + "a" * 64,
         "request_digest": "sha256:" + "b" * 64}
     record = {
@@ -404,16 +405,17 @@ def check_upstream_jit_publication() -> None:
         "entry_image_address": 0x1000, "insnsi_image_address": 0x2000}
     names = {"__ebpfos_successor_jit_program_count": 8,
              "__ebpfos_successor_jit_programs": 16}
-    buffer = bytearray(40)
+    buffer = bytearray(56)
     RUNTIME.publish_upstream_jit_programs(
         buffer, names, [program], {"members": [record]})
-    assert struct.unpack_from("<QQQ", buffer, 8) == (1, 0x1000, 0x2000)
+    assert struct.unpack_from("<QQQQI", buffer, 8) == (
+        1, 0x1000, 0x2000, 1, 7)
     for bad in ({**record, "role_type": 2},
                 {**record, "entry_capable": False,
                  "entry_blocked_by": ["unbound operand"]}):
         try:
             RUNTIME.publish_upstream_jit_programs(
-                bytearray(40), names, [program], {"members": [bad]})
+                bytearray(56), names, [program], {"members": [bad]})
         except RUNTIME.RuntimeError:
             continue
         raise AssertionError("invalid JIT ordinal was published")
