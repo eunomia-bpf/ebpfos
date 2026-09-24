@@ -475,10 +475,11 @@ def main() -> int:
     first_launch = cpu_executor.index("status = successor_launch_if_ready(cpu);")
     assert quiesce < published < first_launch < enable
     launch = source[source.index("static int successor_launch_if_ready(u64 cpu)"):]
-    run_launch = launch.index("status = run(ctx, __ebpfos_successor_launch_entry")
+    run_launch = launch.index("status = __ebpfos_successor_invoke_upstream_jit(")
     resume = launch.index("__ebpfos_successor_application_resume(application);")
     assert "successor_enable_interrupts(" not in launch[:resume]
     assert run_launch < resume
+    assert "run(ctx, __ebpfos_successor_launch_entry" not in launch
     assert "volatile s64 __ebpfos_successor_publication_cpu_failures[4];" in source
     assert ("__ebpfos_successor_publication_cpu_failures[cpu] = status;" in
             source)
