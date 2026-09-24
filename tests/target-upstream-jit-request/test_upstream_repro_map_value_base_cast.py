@@ -39,6 +39,8 @@ JIT, or LLVM change is required.
 """
 
 import ast
+import bisect
+import collections
 import pathlib
 import struct
 import unittest
@@ -66,7 +68,7 @@ def load_scan():
         if (isinstance(node, ast.FunctionDef)
                 and node.name == "arena_pointer_load_casts"):
             chunks.append(ast.unparse(node))
-    exec_globals = {"struct": struct, "Any": object}
+    exec_globals = {"struct": struct, "Any": object, "bisect": bisect, "collections": collections}
     exec(compile("\n".join(chunks), "scan", "exec"), exec_globals)
     return exec_globals["arena_pointer_load_casts"]
 
