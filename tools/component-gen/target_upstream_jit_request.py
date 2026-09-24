@@ -1379,6 +1379,63 @@ def _component_verifier_unit(
     }
     return bytes(output), unit_metadata
 
+def lower_component_verifier_unit_arena_pointer_words(
+        unit: bytes, unit_metadata: Mapping[str, Any], arena_slot: int
+        ) -> tuple[bytes, dict[str, Any]]:
+    """Apply the aggregate's pointer-word lowering to an admitted unit.
+
+    Its typed entry adapter can establish an arena pointer that the aggregate
+    scanner could not see. Keep every unit-coordinate record on the emitted
+    instruction axis, including instructions with no aggregate source.
+    """
+    program = bytearray(unit)
+    casts = dedupe_arena_pointer_casts(
+        program, arena_pointer_load_casts(program))
+    if not casts:
+        return unit, dict(unit_metadata)
+    old_total = len(program) // 8
+    old_adapter = unit_metadata["entry_adapter_instructions"]
+    sources = unit_metadata["restoration_instruction_map"]
+    if len(sources) + old_adapter != old_total:
+        fail("component verifier unit restoration map is incomplete")
+    count, old_to_new, landing = apply_arena_pointer_lowering(
+        program, arena_slot, casts,
+        bind_arena=unit_metadata["entry_adapter_arena_slot"] is None)
+    new_total = len(program) // 8
+    new_adapter = landing[old_adapter]
+    restoration = [None] * (new_total - new_adapter)
+    for offset, source in enumerate(sources):
+        restoration[old_to_new[old_adapter + offset] - new_adapter] = source
+    layout = []
+    for record in unit_metadata["component_layout"]:
+        start = record["unit_entry_instruction"]
+        end = start + record["packed_instructions"]
+        new_start = landing[start]
+        new_end = landing[end] if end < old_total else new_total
+        layout.append({**record, "unit_entry_instruction": new_start,
+                       "packed_instructions": new_end - new_start})
+    if (layout[0]["unit_entry_instruction"] != new_adapter or
+            sum(value["packed_instructions"] for value in layout) !=
+            new_total - new_adapter):
+        fail("component verifier unit arena lowering lost its layout")
+    adapter = bytes(program[:new_adapter * 8])
+    lowered = dict(unit_metadata)
+    lowered.update({
+        "component_layout": layout,
+        "instructions": new_total,
+        "unit_program_sha256": source_component.sha256_bytes(bytes(program)),
+        "restoration_instruction_map": restoration,
+        "restored_component_calls": [
+            old_to_new[value]
+            for value in unit_metadata["restored_component_calls"]],
+        "entry_adapter_instructions": new_adapter,
+        "entry_adapter_bpf_hex": adapter.hex(),
+        "entry_adapter_sha256": source_component.sha256_bytes(adapter),
+        "entry_adapter_arena_slot": arena_slot,
+        "unit_arena_pointer_casts": count,
+    })
+    return bytes(program), lowered
+
 
 def component_verifier_request_root(
         metadata: Mapping[str, Any], unit_metadata: Mapping[str, Any],
@@ -2300,7 +2357,8 @@ def dedupe_arena_pointer_casts(
 
 def apply_arena_pointer_lowering(
         program: bytearray, arena_slot: int,
-        casts: Sequence[tuple[int, int]] | None = None
+        casts: Sequence[tuple[int, int]] | None = None,
+        bind_arena: bool = True
         ) -> tuple[int, list[int], list[int]]:
     """Bind the address-space-cast arena and lower every pointer-word deref.
 
@@ -2308,9 +2366,9 @@ def apply_arena_pointer_lowering(
     every jump and pseudo call are recomputed so each keeps its original
     target:
 
-    * one reachable ``LDDW r0 = PSEUDO_MAP_FD(arena_slot)`` binder at the head
-      of the program. The pinned verifier attaches the arena to the program
-      only when the map is loaded (``verifier.c`` ``check_map_prog_compatibility``
+    * unless the entry adapter already binds it, one reachable ``LDDW r0 =
+      PSEUDO_MAP_FD(arena_slot)`` binder at the head. The verifier attaches
+      the arena only when the map is loaded (``verifier.c`` ``check_map_prog_compatibility``
       requires it), and ``BPF_ADDR_SPACE_CAST`` is rejected without it
       ("addr_space_cast insn can only be used in a program that has an
       associated arena"). The binder must be reachable because unreachable
@@ -2336,9 +2394,11 @@ def apply_arena_pointer_lowering(
         fail("arena pointer cast insertion index is outside the program")
     instructions = [struct.unpack_from("<BBhi", program, index * 8)
                     for index in range(total)]
-    insertions: dict[int, list[tuple[int, int, int, int]]] = {
-        0: [(BPF_LDDW, (BPF_PSEUDO_MAP_FD << 4) | BPF_REG_0, 0, arena_slot),
-            (0, 0, 0, 0)]}
+    insertions: dict[int, list[tuple[int, int, int, int]]] = {}
+    if bind_arena:
+        insertions[0] = [
+            (BPF_LDDW, (BPF_PSEUDO_MAP_FD << 4) | BPF_REG_0, 0, arena_slot),
+            (0, 0, 0, 0)]
     for index, destination in casts:
         if not 0 <= destination <= 10:
             fail("arena pointer cast register is not a general register")
@@ -16916,6 +16976,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         metadata["authenticated_entrypoint_relations"] = relations
         entrypoint_unit, entrypoint_unit_metadata = component_verifier_unit(
             bytes(program), metadata, derived_entrypoint_contract)
+    if entrypoint_unit is not None:
+        arena_slot = metadata.get(
+            "slot1_arena_pointer_arena_slot", len(metadata["arenas"]) + 1)
+        entrypoint_unit, entrypoint_unit_metadata = \
+            lower_component_verifier_unit_arena_pointer_words(
+                entrypoint_unit, entrypoint_unit_metadata, arena_slot)
+        if entrypoint_unit_metadata.get("unit_arena_pointer_casts") and \
+                arena_slot > len(metadata["arenas"]):
+            if arena_slot > MAX_ARENAS:
+                fail("component verifier unit exceeds the arena map limit")
+            metadata["arenas"].append({
+                "name": "successor-arena-address-space-cast",
+                "slot": arena_slot, "bytes": provenance_arena_bytes})
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]

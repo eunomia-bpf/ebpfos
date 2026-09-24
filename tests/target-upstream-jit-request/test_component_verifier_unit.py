@@ -49,6 +49,43 @@ def contract(component="sha256:root", abi=None):
 
 
 class ComponentVerifierUnitTest(unittest.TestCase):
+    def test_unit_casts_loaded_arena_words_and_remaps_source_indexes(self):
+        adapter = b"".join((
+            instruction(request.BPF_LDDW, 0x10, immediate=2),
+            instruction(0),
+            instruction(request.BPF_LDX_DW, 0x11, offset=40),
+            instruction(request.BPF_MOV64_REG, 0x11, offset=1, immediate=1),
+        ))
+        body = b"".join((
+            instruction(request.BPF_MOV64_REG, 0x16),
+            instruction(request.BPF_LDX_DW, 0x61, offset=40),
+            instruction(request.BPF_LDX_DW, 0x12, offset=56),
+            instruction(request.BPF_EXIT),
+        ))
+        unit = adapter + body
+        metadata = {
+            "component_layout": [{
+                "component_identity": "sha256:root",
+                "unit_entry_instruction": 4, "packed_instructions": 4}],
+            "entry_adapter_instructions": 4,
+            "entry_adapter_arena_slot": 2,
+            "restoration_instruction_map": [10, 11, 12, 13],
+            "restored_component_calls": [],
+        }
+        lowered, record = \
+            request.lower_component_verifier_unit_arena_pointer_words(
+                unit, metadata, 2)
+        self.assertEqual(len(lowered) // 8, 9)
+        self.assertEqual(lowered[:len(adapter)], adapter)
+        self.assertEqual(record["unit_arena_pointer_casts"], 1)
+        self.assertEqual(record["entry_adapter_instructions"], 4)
+        self.assertEqual(record["component_layout"][0]["packed_instructions"], 5)
+        self.assertEqual(record["restoration_instruction_map"],
+                         [10, 11, None, 12, 13])
+        self.assertEqual(request.arena_pointer_load_casts(bytearray(lowered)),
+                         [])
+
+
     def test_derives_writable_arena_argument_from_two_source_relations(self):
         profile = {
             "function": "source_entry", "returns_void": False,
