@@ -616,6 +616,117 @@ def component_chain(program: bytes,
         chain.append(successor)
 
 
+def kernel_subprogram_entries(program: bytes) -> list[int]:
+    """The partition the kernel itself derives, by its own rule.
+
+    `bpf_check()` enumerates subprograms from every `BPF_PSEUDO_CALL` target
+    plus instruction 0, and it applies no exclusion list while doing so: a
+    relocation this generator still considers unresolved is, to the kernel,
+    simply a call.  Deriving the partition the same way is what lets the unit
+    be checked against the boundaries the kernel will really use rather than
+    against the ones the request declares.
+    """
+    entries = {0}
+    for instruction in range(len(program) // 8):
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", program, instruction * 8)
+        if opcode == BPF_CALL and registers >> 4 == BPF_PSEUDO_CALL:
+            entries.add(instruction + 1 + immediate)
+    return sorted(entries)
+
+
+def subprogram_falls_through(program: bytes, last_instruction: int) -> bool:
+    """Whether control leaves a subprogram's last instruction into the next.
+
+    `check_subprogs()` accepts an exit, an unconditional jump, or a no-return
+    kfunc call there and rejects everything else with `last insn is not an
+    exit or jmp` (kernel/kernel/bpf/verifier.c:3753-3762).  A kfunc call is
+    the one ending this cannot decide from the bytes, so it is left alone.
+    """
+    opcode = program[last_instruction * 8]
+    if opcode in (BPF_EXIT, BPF_JA, BPF_JA32):
+        return False
+    registers = program[last_instruction * 8 + 1]
+    return not (opcode == BPF_CALL and registers >> 4 == BPF_PSEUDO_KFUNC_CALL)
+
+
+def terminate_fall_through_subprograms(
+        program: bytearray, restoration: list[int], adapter_instructions: int,
+        layout: list[dict[str, Any]], call_sites: list[int]) \
+        -> tuple[bytearray, list[int], list[dict[str, Any]], list[int], int]:
+    """Make every fall-through across a subprogram boundary explicit.
+
+    The compiler laid components out so that control runs from one into the
+    next, and the aggregate keeps that: a body ending in a move is followed by
+    the body it continues into.  A unit turns some of those successors into
+    call targets -- a restored component call, or a relocation still carrying
+    its self-referential placeholder -- and the kernel will not let one
+    subprogram flow into another, however the boundary arose.
+
+    Neither dropping the boundary nor rewriting the predecessor would preserve
+    what the compiler wrote.  Say the fall-through instead: `goto +0` transfers
+    control to the following instruction, which is exactly where control was
+    already going, and it is a terminator the kernel accepts.  Every index the
+    insertion moves is remapped, including each call's own displacement, so the
+    unit means what it meant before.
+    """
+    entries = kernel_subprogram_entries(bytes(program))
+    count = len(program) // 8
+    if entries and entries[-1] >= count:
+        fail("component verifier unit call target leaves the program")
+    insert_after = [
+        end - 1 for end in entries[1:] + [count]
+        if end - 1 >= 0 and subprogram_falls_through(bytes(program), end - 1)
+        and end < count]
+    if not insert_after:
+        return program, restoration, layout, call_sites, 0
+    if len(restoration) + adapter_instructions != count:
+        fail("component verifier unit restoration map is incomplete")
+    pending = set(insert_after)
+    moved = {}
+    output = bytearray()
+    mapped_restoration: list[int] = []
+    for instruction in range(count):
+        moved[instruction] = len(output) // 8
+        output.extend(program[instruction * 8:(instruction + 1) * 8])
+        restored = instruction - adapter_instructions
+        if restored >= 0:
+            mapped_restoration.append(restoration[restored])
+        if instruction in pending:
+            # The inserted jump belongs to the extent it terminates, so it
+            # carries that instruction's own source index rather than
+            # inventing one, and the map stays as long as the program.
+            output.extend(struct.pack("<BBhi", BPF_JA, 0, 0, 0))
+            if restored >= 0:
+                mapped_restoration.append(restoration[restored])
+            else:
+                fail("component verifier unit adapter cannot fall through")
+    moved[count] = len(output) // 8
+    # Rebind every call to the instruction it already named.
+    for instruction in range(count):
+        opcode, registers, offset, immediate = struct.unpack_from(
+            "<BBhi", program, instruction * 8)
+        if opcode != BPF_CALL or registers >> 4 != BPF_PSEUDO_CALL:
+            continue
+        target = moved[instruction + 1 + immediate]
+        displacement = target - moved[instruction] - 1
+        if not -0x80000000 <= displacement <= 0x7fffffff:
+            fail("component verifier unit call displacement overflows")
+        struct.pack_into("<i", output, moved[instruction] * 8 + 4,
+                         displacement)
+    mapped_layout = []
+    for record in layout:
+        start = record["unit_entry_instruction"]
+        end = start + record["packed_instructions"]
+        mapped_layout.append({
+            **record,
+            "unit_entry_instruction": moved[start],
+            "packed_instructions": moved[end] - moved[start],
+        })
+    return (output, mapped_restoration, mapped_layout,
+            [moved[site] for site in call_sites], len(insert_after))
+
+
 def unit_admissible_closure(program: bytes,
                             by_identity: Mapping[str, Mapping[str, Any]],
                             by_entry: Mapping[int, str],
@@ -1169,6 +1280,18 @@ def _component_verifier_unit(
             fail("component verifier unit call closure does not converge")
         return _component_verifier_unit(
             program, metadata, contract, restored_sources)
+    # The closure is settled, so the unit's real call targets are settled too.
+    # Only now can the boundaries the kernel will derive be known, and a
+    # fall-through across one of them made explicit.
+    (output, restoration, unit_layout, restored_component_calls,
+     inserted_terminators) = terminate_fall_through_subprograms(
+        output, restoration, adapter_instructions, unit_layout,
+        restored_component_calls)
+    for start, end in zip(kernel_subprogram_entries(bytes(output)),
+                          kernel_subprogram_entries(bytes(output))[1:] +
+                          [len(output) // 8]):
+        if end > start and subprogram_falls_through(bytes(output), end - 1):
+            fail("component verifier unit subprogram still falls through")
     unit_metadata = {
         "artifact_kind": "ebpfos-independent-component-verifier-unit-v1",
         "component_entrypoint_contract": validated,
@@ -1185,6 +1308,9 @@ def _component_verifier_unit(
         "source_program_sha256": source_component.sha256_bytes(program),
         "unit_program_sha256": source_component.sha256_bytes(bytes(output)),
         "restoration_instruction_map": restoration,
+        # Jumps inserted so a compiler fall-through survives a boundary the
+        # unit introduced.  Reported rather than left to disassembly.
+        "inserted_fall_through_terminators": inserted_terminators,
         "entry_adapter_instructions": adapter_instructions,
         "entry_adapter_bpf_hex": adapter.hex(),
         "entry_adapter_sha256": source_component.sha256_bytes(adapter),
@@ -1709,6 +1835,11 @@ def arena_pointer_load_casts(
         destination = ops & 0xf
         source = ops >> 4
         cls = code & 0x07
+        # Control flow, exits, and the second half of LDDW do not mutate any
+        # register, spill, or frame fact. Preserve the state object itself.
+        if code in (0x00, BPF_EXIT) or (
+                cls in (BPF_JMP, BPF_JMP32) and code != BPF_CALL):
+            return state
         registers = list(state[0])
         slots = dict(state[1])
         frames = dict(state[2])

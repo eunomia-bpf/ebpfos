@@ -29,6 +29,7 @@ BPF_JMP_JA = 0x05
 BPF_JMP32_JA = 0x06
 TERMINATING = (BPF_JMP_EXIT, BPF_JMP_JA, BPF_JMP32_JA)
 BPF_JMP_CALL = 0x85
+BPF_PSEUDO_CALL = 1
 
 
 def subprogram_bounds(entries: list[int], instruction_count: int) \
@@ -69,15 +70,33 @@ def unterminated_subprograms(program: bytes, entries: list[int]) -> list[dict]:
     return findings
 
 
+def kernel_partition(program: bytes) -> list[int]:
+    """The subprogram entries the kernel derives, by its own rule.
+
+    `bpf_check()` enumerates them from every `BPF_PSEUDO_CALL` target plus
+    instruction 0, and applies no exclusion list: a relocation the generator
+    still considers unresolved is a call as far as the partition goes.  The
+    unit's own `component_layout` is a different partition and checking
+    against it answers a different question.
+    """
+    entries = {0}
+    for instruction in range(len(program) // 8):
+        opcode = program[instruction * 8]
+        source_register = program[instruction * 8 + 1] >> 4
+        if opcode == BPF_JMP_CALL and source_register == BPF_PSEUDO_CALL:
+            entries.add(instruction + 1 + int.from_bytes(
+                program[instruction * 8 + 4:instruction * 8 + 8],
+                "little", signed=True))
+    return sorted(entries)
+
+
 def check_unit(directory: pathlib.Path) -> list[dict]:
     program = (directory / "component-verifier-unit.bpf.bin").read_bytes()
     manifest = json.loads(
         (directory / "component-verifier-unit.manifest.json").read_bytes())
-    entries = [value["unit_entry_instruction"]
-               for value in manifest["component_layout"]]
     if manifest["instructions"] != len(program) // 8:
         raise SystemExit("verifier unit manifest disagrees with its program")
-    return unterminated_subprograms(program, entries)
+    return unterminated_subprograms(program, kernel_partition(program))
 
 
 def encode(opcode: int, dst: int = 0, src: int = 0,
@@ -140,8 +159,25 @@ def self_test() -> None:
         raise AssertionError("accepted a partial instruction")
 
 
+def partition_self_test() -> None:
+    """The partition follows calls, not the unit's own component records."""
+    call_forward = encode(BPF_JMP_CALL, src=BPF_PSEUDO_CALL, imm=1)
+    assert kernel_partition(call_forward + EXIT + MOV64_REG + EXIT) == [0, 2]
+    # A self-referential placeholder names its own address, so it starts a
+    # subprogram and orphans whatever fell into it.
+    self_call = encode(BPF_JMP_CALL, src=BPF_PSEUDO_CALL, imm=-1)
+    assert kernel_partition(MOV64_REG + self_call + EXIT) == [0, 1]
+    assert unterminated_subprograms(
+        MOV64_REG + self_call + EXIT, kernel_partition(
+            MOV64_REG + self_call + EXIT))[0]["last_opcode"] == 0xBF
+    # A kfunc call is not a pseudo call and starts nothing.
+    kfunc = encode(BPF_JMP_CALL, src=2, imm=99)
+    assert kernel_partition(kfunc + EXIT) == [0]
+
+
 def main(argv: list[str]) -> int:
     self_test()
+    partition_self_test()
     status = 0
     for name in argv:
         directory = pathlib.Path(name)
