@@ -33,6 +33,10 @@ static unsigned int native_jit(const void *program_ctx,
                                const struct bpf_insn *insnsi)
 {{ return *(const u32 *)program_ctx + *(const u8 *)insnsi; }}
 
+static unsigned int native_jit_noarg(const void *program_ctx,
+                                     const struct bpf_insn *insnsi)
+{{ return program_ctx ? 0 : 40 + *(const u8 *)insnsi; }}
+
 int main(void)
 {{
     static u8 code[0x380] = {{
@@ -360,6 +364,29 @@ int main(void)
                 &ctx, 0, &input, &jit_result) || jit_result != 42) return 40;
         if (__ebpfos_successor_invoke_published_jit(
                 &ctx, 1, &input, &jit_result) != BAD_EXEC) return 41;
+    }}
+    {{
+        u8 launch_insnsi[8] = {{2}};
+        u64 entry = (u64)(unsigned long)&native_jit_noarg;
+        u32 cpu;
+        resources[4] = (struct ebpfos_successor_resource){{
+            0xe000, sizeof(launch_insnsi), launch_insnsi, 1,
+            RIGHT_R, RESOURCE_DATA}};
+        resources[5] = (struct ebpfos_successor_resource){{
+            entry, 1, (u8 *)(unsigned long)entry, 1,
+            RIGHT_R | RIGHT_X, RESOURCE_NATIVE_CODE}};
+        for (cpu = 0; cpu < 4; ++cpu)
+            __ebpfos_successor_publication_cpu_flags[cpu] = 2;
+        __ebpfos_successor_cpu_transaction_contexts[0] =
+            (u64)(unsigned long)&ctx;
+        __ebpfos_successor_launch_entry = 0x1300;
+        __ebpfos_successor_launch_state = 0;
+        __ebpfos_successor_launch_jit_entry = entry;
+        __ebpfos_successor_launch_jit_insnsi = 0xe000;
+        ctx.active = 0; ctx.depth = 0;
+        if (successor_launch_if_ready(0) != 42 ||
+            __ebpfos_successor_launch_result != 42 ||
+            __ebpfos_successor_launch_state != 2) return 45;
     }}
     return 0;
 }}

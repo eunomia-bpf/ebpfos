@@ -419,10 +419,51 @@ def check_upstream_jit_publication() -> None:
         raise AssertionError("invalid JIT ordinal was published")
 
 
+def check_direct_jit_launch() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        directory = pathlib.Path(raw)
+        request = directory / "upstream-jit-request.bin"
+        manifest = directory / "upstream-jit-request.manifest.json"
+        request.write_bytes(b"verified request")
+        identity = "sha256:" + "6" * 64
+        manifest.write_text(json.dumps({
+            "artifacts": {"upstream-jit-request.bin": {
+                "sha256": RUNTIME.source_component.sha256_file(request)}},
+            "aggregate_root": {
+                "root_symbol": RUNTIME.BUSYBOX_LAUNCH_SYMBOL,
+                "root_component_identity": identity},
+        }))
+        binding = {
+            "request_manifest_sha256":
+                RUNTIME.source_component.sha256_file(manifest),
+            "upstream_execution_claim_allowed": True,
+            "projected_call_sites": 0,
+        }
+        placed = {"entry_capable": True, "entry_image_address": 0x1000,
+                  "insnsi_image_address": 0x2000}
+        assert RUNTIME.direct_jit_launch(
+            str(request), binding, placed, {"id": identity}) == {
+                "entry": 0x1000, "insnsi": 0x2000}
+        assert RUNTIME.direct_jit_launch(
+            str(request), binding, placed, {"id": "other"}) is None
+        assert RUNTIME.direct_jit_launch(
+            str(request), {**binding, "projected_call_sites": 1},
+            placed, {"id": identity}) is None
+        request.write_bytes(b"substituted request")
+        try:
+            RUNTIME.direct_jit_launch(
+                str(request), binding, placed, {"id": identity})
+        except RUNTIME.RuntimeError:
+            pass
+        else:
+            raise AssertionError("substituted JIT launch request was admitted")
+
+
 def main() -> int:
     check_placed_fault_sink_probe()
     check_placed_fault_region_publication()
     check_upstream_jit_publication()
+    check_direct_jit_launch()
     generator = (ROOT / "tools/component-gen/target_successor_runtime.py").read_text()
     generator = generator.split("def generate(", 1)[1]
     authority = generator.index("primary_resource_count =")

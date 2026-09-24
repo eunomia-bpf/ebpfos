@@ -1330,6 +1330,38 @@ def publish_upstream_jit_programs(
                    "published JIT program count")
 
 
+def direct_jit_launch(request_path: str | None,
+                      binding: Mapping[str, Any] | None,
+                      placed: Mapping[str, Any] | None,
+                      launch_component: Mapping[str, Any]) \
+        -> dict[str, int] | None:
+    """Use a single verified launch entry only when its existing root agrees."""
+    if (not request_path or binding is None or placed is None or
+            "members" in placed or not placed.get("entry_capable") or
+            not binding.get("upstream_execution_claim_allowed") or
+            binding.get("projected_call_sites") != 0):
+        return None
+    request = pathlib.Path(request_path)
+    manifest_path = request.with_name("upstream-jit-request.manifest.json")
+    if not manifest_path.is_file():
+        return None
+    manifest = json.loads(manifest_path.read_bytes())
+    artifact = manifest.get("artifacts", {}).get(
+        "upstream-jit-request.bin", {})
+    if (binding.get("request_manifest_sha256") !=
+            source_component.sha256_file(manifest_path) or
+            artifact.get("sha256") != source_component.sha256_file(request)):
+        fail("launch JIT root is not bound to the verified request")
+    root = manifest.get("aggregate_root", {})
+    if (root.get("root_symbol") != BUSYBOX_LAUNCH_SYMBOL or
+            root.get("root_component_identity") != launch_component["id"]):
+        return None
+    return {
+        "entry": placed["entry_image_address"],
+        "insnsi": placed["insnsi_image_address"],
+    }
+
+
 def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
         -> dict[str, Any]:
     """Derive the Linux per-CPU unit from the compiled section closure."""
@@ -5957,6 +5989,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     fault_sink = placed_fault_sink(buffer, runtime_symbol_by_name)
     upstream_jit_native = place_upstream_jit_native(
         args, buffer, segments, virtual_base, fault_sink is not None)
+    jit_launch = direct_jit_launch(
+        getattr(args, "upstream_jit_request", None),
+        upstream_binding, upstream_jit_native, busybox_launch_component)
     publish_upstream_jit_programs(
         buffer, executor_names, entrypoint_programs, upstream_jit_native)
     placed_fault_publication = None
@@ -6520,6 +6555,13 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         buffer, executor_launch_entry,
         busybox_launch_component["virtual_address"], 8,
         "successor canonical BusyBox launch entry")
+    if jit_launch is not None:
+        write_unsigned(
+            buffer, executor_names["__ebpfos_successor_launch_jit_entry"],
+            jit_launch["entry"], 8, "successor direct JIT launch entry")
+        write_unsigned(
+            buffer, executor_names["__ebpfos_successor_launch_jit_insnsi"],
+            jit_launch["insnsi"], 8, "successor direct JIT instructions")
     write_unsigned(
         buffer, executor_transaction_source_target,
         replacement_component["source_address"], 8,

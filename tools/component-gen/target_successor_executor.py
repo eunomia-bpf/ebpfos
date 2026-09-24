@@ -2308,6 +2308,10 @@ u64 __ebpfos_successor_jit_program_count;
 __attribute__((section(".data.successor.executor"), used))
 struct ebpfos_successor_jit_program __ebpfos_successor_jit_programs[64];
 __attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_launch_jit_entry;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_launch_jit_insnsi;
+__attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_pid_number_address;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_launch_entry;
@@ -2843,8 +2847,18 @@ static int successor_launch_if_ready(u64 cpu)
     /* The long-lived CPU machine resumes the generated idle component.  A
      * distinct canonical launch must start at its own verified entry rather
      * than accidentally resuming that machine's saved PC/register file. */
-    status = run(ctx, __ebpfos_successor_launch_entry, &invocation, 0,
-                 (struct ebpfos_successor_machine *)0);
+    if (__ebpfos_successor_launch_jit_entry) {{
+        u32 native_result = 0;
+        /* The authenticated launch root is i32() and starts with R1=0. */
+        status = __ebpfos_successor_invoke_upstream_jit(
+            ctx, __ebpfos_successor_launch_jit_entry,
+            __ebpfos_successor_launch_jit_insnsi,
+            (const void *)0, &native_result);
+        if (!status) invocation.value = native_result;
+    }} else {{
+        status = run(ctx, __ebpfos_successor_launch_entry, &invocation, 0,
+                     (struct ebpfos_successor_machine *)0);
+    }}
     __ebpfos_successor_error_trace_active = 0;
     __ebpfos_successor_launch_result = status ? (s64)status :
         (s64)invocation.value;
