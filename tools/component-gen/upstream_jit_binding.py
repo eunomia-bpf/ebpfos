@@ -84,10 +84,22 @@ def require_request_carries_program(request: bytes, program: bytes) -> None:
         fail("request does not carry these instructions")
 
 
+def relocation_index(program: bytes, instruction: Any) -> int:
+    """Validate one recorded relocation index against the verified program.
+
+    A malformed index must never be dropped: a projected site that disappears
+    from the totals would turn an unresolved program into a "resolved" report
+    and licence an upstream-execution claim.
+    """
+    if not isinstance(instruction, int) or isinstance(instruction, bool) or \
+            instruction < 0 or (instruction + 1) * 8 > len(program):
+        fail("call relocation lies outside the packed program")
+    return instruction
+
+
 def classify_instruction(program: bytes, index: int) -> str:
     """Name what the verified program actually contains at one call site."""
-    if (index + 1) * 8 > len(program):
-        fail("call relocation lies outside the packed program")
+    index = relocation_index(program, index)
     opcode, registers, offset, immediate = INSTRUCTION.unpack_from(program, index * 8)
     source = registers >> 4
     if opcode == BPF_CALL and source == BPF_PSEUDO_CALL:
@@ -110,6 +122,20 @@ PROJECTED = ("placeholder_call", "placeholder_mov")
 
 def component_index(layout: Sequence[Mapping[str, Any]]):
     """Map a packed instruction to the component whose body contains it."""
+    if not isinstance(layout, Sequence) or isinstance(layout, (str, bytes)):
+        fail("component layout is not a sequence")
+    for entry in layout:
+        if not isinstance(entry, Mapping):
+            fail("component layout entry is not a record")
+        identity = entry.get("component_identity")
+        if not isinstance(identity, str) or not identity:
+            fail("component layout entry names no component identity")
+        body = entry.get("body_instruction")
+        if not isinstance(body, int) or isinstance(body, bool) or body < 0:
+            fail("component layout entry has no packable body instruction")
+        packed = entry.get("packed_instructions")
+        if not isinstance(packed, int) or isinstance(packed, bool) or packed <= 0:
+            fail("component layout entry has no packable instruction extent")
     ordered = sorted(layout, key=lambda value: value["body_instruction"])
     starts = [value["body_instruction"] for value in ordered]
 
@@ -136,9 +162,9 @@ def classify(program: bytes, manifest: Mapping[str, Any]) -> dict[str, Any]:
     obligations: dict[str, int] = {}
     unrecorded = 0
     for record in relocations:
-        instruction = record.get("instruction")
-        if not isinstance(instruction, int):
-            continue
+        if not isinstance(record, Mapping):
+            fail("call relocation is not a record")
+        instruction = relocation_index(program, record.get("instruction"))
         kind = record.get("binding_kind", "unknown")
         shape = classify_instruction(program, instruction)
         totals[shape] = totals.get(shape, 0) + 1

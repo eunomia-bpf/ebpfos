@@ -78,6 +78,70 @@ class ClassifyTest(unittest.TestCase):
             binding.classify(self.program(), self.manifest(
                 [{"instruction": 99, "binding_kind": "k"}], []))
 
+    def test_a_negative_index_is_a_hard_failure(self):
+        """`unpack_from` would otherwise read the last instruction and report
+        that shape for a site the generator never recorded."""
+        with self.assertRaises(binding.BindingError):
+            binding.classify_instruction(self.program(), -1)
+        with self.assertRaises(binding.BindingError):
+            binding.classify(self.program(), self.manifest(
+                [{"instruction": -1, "binding_kind": "k"}], []))
+
+    def test_a_boolean_index_is_a_hard_failure(self):
+        """`isinstance(True, int)` holds, so a bool would index a real site."""
+        with self.assertRaises(binding.BindingError):
+            binding.classify(self.program(), self.manifest(
+                [{"instruction": True, "binding_kind": "k"}], []))
+        with self.assertRaises(binding.BindingError):
+            binding.classify(self.program(), self.manifest(
+                [{"instruction": False, "binding_kind": "k"}], []))
+
+    def test_a_malformed_index_cannot_erase_a_projected_site(self):
+        """A dropped record shrinks the totals, so a program that still carries
+        a placeholder would report `resolved` and licence an execution claim."""
+        layout = [{"component_identity": "sha256:a", "body_instruction": 0,
+                   "packed_instructions": 6, "entry_instruction": 0,
+                   "canonical_instructions": 6}]
+        with self.assertRaises(binding.BindingError):
+            binding.classify(self.program(), self.manifest(
+                [{"instruction": "2", "binding_kind": "k"}], layout))
+        with self.assertRaises(binding.BindingError):
+            binding.classify(self.program(), self.manifest(
+                [{"binding_kind": "k"}], layout))
+        with self.assertRaises(binding.BindingError):
+            binding.classify(self.program(), self.manifest([7], layout))
+
+    def test_a_malformed_layout_record_is_a_hard_failure(self):
+        for entry in ({"component_identity": "sha256:a", "body_instruction": "0",
+                       "packed_instructions": 2},
+                      {"component_identity": "sha256:a", "body_instruction": 0},
+                      {"component_identity": "sha256:a", "body_instruction": -1,
+                       "packed_instructions": 2},
+                      {"component_identity": "sha256:a", "body_instruction": 0,
+                       "packed_instructions": 0},
+                      {"component_identity": "sha256:a", "body_instruction": 0,
+                       "packed_instructions": True},
+                      {"body_instruction": 0, "packed_instructions": 2},
+                      "sha256:a"):
+            with self.assertRaises(binding.BindingError):
+                binding.classify(self.program(), self.manifest(
+                    [{"instruction": 1, "binding_kind": "k"}], [entry]))
+
+    def test_a_site_the_compiler_inlined_remains_accepted(self):
+        """Real programs record call relocations whose verified bytes are
+        neither a call nor a placeholder; that is a legitimate inlined site,
+        not a malformed index, and must stay accepted."""
+        inlined = b"".join([insn(0x79, 0xA5, 0, -128, 0), insn(0x95)])
+        layout = [{"component_identity": "sha256:a", "body_instruction": 0,
+                   "packed_instructions": 2, "entry_instruction": 0,
+                   "canonical_instructions": 2}]
+        report = binding.classify(inlined, self.manifest(
+            [{"instruction": 0, "binding_kind":
+              "generated-component-call-relocation"}], layout))
+        self.assertEqual(report["call_sites"], {"total": 1, "other": 1})
+        self.assertEqual(report["components"]["upstream_executable"], 1)
+        self.assertTrue(report["resolved"])
+
     def test_a_report_without_an_artifact_cannot_claim_upstream_execution(self):
         report = binding.bind(self.manifest([], []), self.program(),
                               manifest_sha256="0" * 64)
