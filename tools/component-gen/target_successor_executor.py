@@ -898,10 +898,7 @@ struct ebpfos_successor_context {{
 }};
 
 struct ebpfos_successor_invocation {{ u64 arguments[5]; u64 value; }};
-struct ebpfos_successor_jit_program {{
-    u64 entry, insnsi, role_type;
-    u32 method_id, reserved;
-}};
+struct ebpfos_successor_jit_program {{ u64 entry, insnsi; }};
 extern u64 __ebpfos_successor_jit_program_count;
 extern struct ebpfos_successor_jit_program
     __ebpfos_successor_jit_programs[64];
@@ -1506,28 +1503,6 @@ int __ebpfos_successor_invoke_published_jit(
     program = &__ebpfos_successor_jit_programs[ordinal];
     return __ebpfos_successor_invoke_upstream_jit(
         ctx, program->entry, program->insnsi, frame, result);
-}}
-
-/* Select by the admitted role and method, never by an assumed set order. */
-__attribute__((section(".text.successor.executor"), used, noinline))
-int __ebpfos_successor_invoke_published_role(
-        struct ebpfos_successor_context *ctx, u64 role_type, u32 method_id,
-        const void *frame, u32 *result)
-{{
-    u32 ordinal;
-    if (!ctx || !frame || !result || !role_type ||
-        __ebpfos_successor_jit_program_count > 64)
-        return BAD_EXEC;
-    for (ordinal = 0;
-         ordinal < __ebpfos_successor_jit_program_count; ++ordinal) {{
-        const struct ebpfos_successor_jit_program *program =
-            &__ebpfos_successor_jit_programs[ordinal];
-        if (program->role_type == role_type &&
-            program->method_id == method_id)
-            return __ebpfos_successor_invoke_published_jit(
-                ctx, ordinal, frame, result);
-    }}
-    return BAD_EXEC;
 }}
 
 

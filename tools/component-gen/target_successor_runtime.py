@@ -1320,16 +1320,12 @@ def publish_upstream_jit_programs(
         if not record["entry_capable"]:
             fail("published JIT member is not enterable: " +
                  ", ".join(record["entry_blocked_by"]))
-        write_unsigned(buffer, entries_offset + ordinal * 32,
+        write_unsigned(buffer, entries_offset + ordinal * 16,
                        record["entry_image_address"], 8,
                        "published JIT entry")
-        write_unsigned(buffer, entries_offset + ordinal * 32 + 8,
+        write_unsigned(buffer, entries_offset + ordinal * 16 + 8,
                        record["insnsi_image_address"], 8,
                        "published JIT instructions")
-        write_unsigned(buffer, entries_offset + ordinal * 32 + 16,
-                       program["role_type"], 8, "published JIT role")
-        write_unsigned(buffer, entries_offset + ordinal * 32 + 24,
-                       program["method_id"], 4, "published JIT method")
     write_unsigned(buffer, count_offset, len(records), 8,
                    "published JIT program count")
 
