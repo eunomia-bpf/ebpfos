@@ -396,7 +396,9 @@ def check_upstream_jit_publication() -> None:
     program = {
         "component_identity": "sha256:" + "1" * 64, "role_type": 1,
         "content_digest": "sha256:" + "a" * 64,
-        "request_digest": "sha256:" + "b" * 64}
+        "request_digest": "sha256:" + "b" * 64,
+        "binding": {"upstream_execution_claim_allowed": True,
+                    "projected_call_sites": 0}}
     record = {
         "component_identity": program["component_identity"], "role_type": 1,
         "artifact_sha256": "a" * 64, "request_sha256": "b" * 64,
@@ -417,6 +419,19 @@ def check_upstream_jit_publication() -> None:
         except RUNTIME.RuntimeError:
             continue
         raise AssertionError("invalid JIT ordinal was published")
+
+    for binding in (
+            {"upstream_execution_claim_allowed": False,
+             "projected_call_sites": 0},
+            {"upstream_execution_claim_allowed": True,
+             "projected_call_sites": 1}):
+        try:
+            RUNTIME.publish_upstream_jit_programs(
+                bytearray(40), names, [{**program, "binding": binding}],
+                {"members": [record]})
+        except RUNTIME.RuntimeError:
+            continue
+        raise AssertionError("projected JIT member was published")
 
 
 def check_direct_jit_launch() -> None:

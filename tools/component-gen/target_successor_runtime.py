@@ -1317,6 +1317,9 @@ def publish_upstream_jit_programs(
                 program["request_digest"].removeprefix("sha256:") !=
                 record["request_sha256"].removeprefix("sha256:")):
             fail("placed JIT member differs from its published ordinal")
+        if (not program["binding"]["upstream_execution_claim_allowed"] or
+                program["binding"]["projected_call_sites"] != 0):
+            fail("published JIT member still contains projected calls")
         if not record["entry_capable"]:
             fail("published JIT member is not enterable: " +
                  ", ".join(record["entry_blocked_by"]))
