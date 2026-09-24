@@ -70,20 +70,41 @@ def unterminated_subprograms(program: bytes, entries: list[int]) -> list[dict]:
     return findings
 
 
-def kernel_partition(program: bytes) -> list[int]:
+def unresolved_kfunc_sites(program: bytes) -> set[int]:
+    """Sites the compiler guest rewrites before the kernel ever sees them.
+
+    An upstream kfunc relocation is left encoded as `(call, pseudo, 0, -1)` --
+    a call to its own address -- and the guest rewrites it to
+    `BPF_PSEUDO_KFUNC_CALL` before `bpf_prog_load`
+    (cmd/ebpfos-upstream-jit-compiler.c:726-739).  Counting one as a call
+    target describes a program nobody loads, which is how six subprograms once
+    got counted where the kernel sees one.
+    """
+    sites = set()
+    for instruction in range(len(program) // 8):
+        if (program[instruction * 8] == BPF_JMP_CALL and
+                program[instruction * 8 + 1] >> 4 == BPF_PSEUDO_CALL and
+                program[instruction * 8 + 2:instruction * 8 + 4] == b"\0\0" and
+                int.from_bytes(program[instruction * 8 + 4:instruction * 8 + 8],
+                               "little", signed=True) == -1):
+            sites.add(instruction)
+    return sites
+
+
+def kernel_partition(program: bytes, kfunc_sites=()) -> list[int]:
     """The subprogram entries the kernel derives, by its own rule.
 
     `bpf_check()` enumerates them from every `BPF_PSEUDO_CALL` target plus
-    instruction 0, and applies no exclusion list: a relocation the generator
-    still considers unresolved is a call as far as the partition goes.  The
-    unit's own `component_layout` is a different partition and checking
-    against it answers a different question.
+    instruction 0.  The unit's own `component_layout` is a different partition
+    and checking against it answers a different question.
     """
+    excluded = set(kfunc_sites)
     entries = {0}
     for instruction in range(len(program) // 8):
         opcode = program[instruction * 8]
         source_register = program[instruction * 8 + 1] >> 4
-        if opcode == BPF_JMP_CALL and source_register == BPF_PSEUDO_CALL:
+        if (opcode == BPF_JMP_CALL and source_register == BPF_PSEUDO_CALL and
+                instruction not in excluded):
             entries.add(instruction + 1 + int.from_bytes(
                 program[instruction * 8 + 4:instruction * 8 + 8],
                 "little", signed=True))
@@ -96,7 +117,8 @@ def check_unit(directory: pathlib.Path) -> list[dict]:
         (directory / "component-verifier-unit.manifest.json").read_bytes())
     if manifest["instructions"] != len(program) // 8:
         raise SystemExit("verifier unit manifest disagrees with its program")
-    return unterminated_subprograms(program, kernel_partition(program))
+    return unterminated_subprograms(
+        program, kernel_partition(program, unresolved_kfunc_sites(program)))
 
 
 def encode(opcode: int, dst: int = 0, src: int = 0,
@@ -163,13 +185,16 @@ def partition_self_test() -> None:
     """The partition follows calls, not the unit's own component records."""
     call_forward = encode(BPF_JMP_CALL, src=BPF_PSEUDO_CALL, imm=1)
     assert kernel_partition(call_forward + EXIT + MOV64_REG + EXIT) == [0, 2]
-    # A self-referential placeholder names its own address, so it starts a
-    # subprogram and orphans whatever fell into it.
+    # A self-referential encoding is an unresolved kfunc relocation, not a
+    # call: the guest rewrites it, so it is no boundary and orphans nothing.
     self_call = encode(BPF_JMP_CALL, src=BPF_PSEUDO_CALL, imm=-1)
-    assert kernel_partition(MOV64_REG + self_call + EXIT) == [0, 1]
+    program = MOV64_REG + self_call + EXIT
+    assert unresolved_kfunc_sites(program) == {1}
+    assert kernel_partition(program) == [0, 1], "raw partition"
+    assert kernel_partition(program, unresolved_kfunc_sites(program)) == [0]
     assert unterminated_subprograms(
-        MOV64_REG + self_call + EXIT, kernel_partition(
-            MOV64_REG + self_call + EXIT))[0]["last_opcode"] == 0xBF
+        program, kernel_partition(program,
+                                  unresolved_kfunc_sites(program))) == []
     # A kfunc call is not a pseudo call and starts nothing.
     kfunc = encode(BPF_JMP_CALL, src=2, imm=99)
     assert kernel_partition(kfunc + EXIT) == [0]
