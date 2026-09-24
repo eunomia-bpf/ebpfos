@@ -11988,15 +11988,21 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 portal_by_relocation[relocation["id"]]) is None}
         for owner in selected}
 
-    def pseudo_stub_out_places(owner_id: str,
-                               kept: set[int]) -> set[int]:
-        return {
-            place for place, provider
-            in direct_sites.get(owner_id, {}).items()
-            if place in bounded_memset_places or
-            place in bounded_length_places or
-            (pointer_return_provider(selected_by_id[provider["id"]]) and
-             place not in kept)} | portal_stub_candidates[owner_id]
+    fixed_pseudo_stub_out = {
+        owner["id"]: bool(portal_stub_candidates[owner["id"]]) or any(
+            place in bounded_memset_places or place in bounded_length_places
+            for place in direct_sites.get(owner["id"], ()))
+        for owner in selected}
+    pointer_result_out_places = {
+        owner["id"]: tuple(
+            place for place, provider in direct_sites.get(owner["id"], {}).items()
+            if pointer_return_provider(selected_by_id[provider["id"]]))
+        for owner in selected}
+
+    pointer_result_place_owner = {
+        place: owner_id
+        for owner_id, places in pointer_result_out_places.items()
+        for place in places}
 
     def execution_frames(kept: set[int]) -> tuple[dict[str, int],
                                                   dict[str, int]]:
@@ -12013,7 +12019,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             below[node] = max(
                 [1 + below[child] for child, place
                  in out_edges.get(node, []) if place in kept] +
-                ([1] if pseudo_stub_out_places(node, kept) else []),
+                ([1] if active_pseudo_stub_out[node] else []),
                 default=0)
         return frame, below
 
@@ -12023,6 +12029,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     preserved_places = set(
         inter_scc_places - bounded_length_places - bounded_memset_places -
         projected_memset_out_places)
+    # Kept calls only shrink, so a newly dropped pointer result makes its
+    # owner's pseudo stub active for every later frame calculation.
+    active_pseudo_stub_out = {
+        owner_id: fixed_pseudo_stub_out[owner_id] or
+        any(place not in preserved_places for place in places)
+        for owner_id, places in pointer_result_out_places.items()}
+
+    def discard_preserved(place: int) -> None:
+        preserved_places.discard(place)
+        owner_id = pointer_result_place_owner.get(place)
+        if owner_id is not None:
+            active_pseudo_stub_out[owner_id] = True
     # Preserve real pointer producers and consumers in the same verifier unit.
     # Only a concrete call-frame overflow may cut an edge below; a verifier
     # projection must not stand in for the executed pointer-producing body.
@@ -12043,7 +12061,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 if place in preserved_places]
             if retained_out:
                 max_below = max(below[child] for child, _ in retained_out)
-            elif pseudo_stub_out_places(owner_id, preserved_places):
+            elif active_pseudo_stub_out[owner_id]:
                 max_below = 0
             else:
                 continue
@@ -12062,7 +12080,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 frame[source] > required - 1]
             if shreds:
                 for _, source_place in shreds:
-                    preserved_places.discard(source_place)
+                    discard_preserved(source_place)
                 resolved = True
                 break
             # The owner cannot be lowered (its frame comes from the
@@ -12071,7 +12089,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             for child, place in retained_out:
                 if (place not in source_write_places and
                         frame[owner_id] + 1 + below[child] > max_frame):
-                    preserved_places.discard(place)
+                    discard_preserved(place)
                     resolved = True
             if resolved:
                 break
