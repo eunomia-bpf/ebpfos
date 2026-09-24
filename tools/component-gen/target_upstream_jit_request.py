@@ -1918,22 +1918,39 @@ def arena_pointer_load_casts(
         index for index, instruction in enumerate(instructions)
         if instruction[0] == BPF_EXIT]
 
+    # A return estimate can change only when a pseudo-call reached by that
+    # entry changes its own return estimate. Keep the actual reached call sites
+    # from each run so unchanged entries need not be reanalyzed every round.
+    return_cache: dict[int, tuple[int, tuple[int, ...], int]] = {}
+    call_revision: dict[int, int] = {index: 0 for index in call_sites}
+    revision = 0
+
     for _ in range(len(call_sites) + 1):
         changed = False
         for entry in entry_order:
             callers = callers_by_target.get(entry, ())
             if not callers:
                 continue
-            callee_incoming, _ = run([entry])
-            exit_class = PLAIN
-            for index in exit_instructions:
-                state = callee_incoming[index]
-                if state is None:
-                    continue
-                exit_class = max(exit_class, state[0][0], key=RANKS.__getitem__)
+            cached = return_cache.get(entry)
+            if cached is not None and not any(
+                    call_revision[site] > cached[2] for site in cached[1]):
+                exit_class = cached[0]
+            else:
+                callee_incoming, _ = run([entry])
+                exit_class = PLAIN
+                for index in exit_instructions:
+                    state = callee_incoming[index]
+                    if state is None:
+                        continue
+                    exit_class = max(exit_class, state[0][0], key=RANKS.__getitem__)
+                reached_calls = tuple(
+                    site for site in call_sites if callee_incoming[site] is not None)
+                return_cache[entry] = (exit_class, reached_calls, revision)
             for caller in callers:
                 if callee_returns[caller] != exit_class:
                     callee_returns[caller] = exit_class
+                    revision += 1
+                    call_revision[caller] = revision
                     changed = True
         if not changed:
             break
