@@ -14644,15 +14644,24 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     if restoration_retry_backedges & quiescent_retry_backedges:
         fail("LLVM quiescent-retry backedge entered a restoration path")
 
+    incoming_by_provider: dict[str, list[tuple[Mapping[str, Any], int]]] = \
+        collections.defaultdict(list)
+    for owner in selected:
+        for place, target in direct_sites[owner["id"]].items():
+            incoming_by_provider[target["id"]].append((owner, place))
+    resource_addresses_by_instruction: dict[int, list[Mapping[str, Any]]] = \
+        collections.defaultdict(list)
+    for value in addresses:
+        if value.get("binding_kind") == \
+                "upstream-bounded-immutable-resource-relocation":
+            resource_addresses_by_instruction[value["instruction"]].append(value)
     sentinel_loop_specializations = []
     for provider in selected:
         output_start = body_offsets[provider["id"]]
         packed_bytes = packed_sizes[provider["id"]]
         if packed_bytes != provider["bytes"]:
             continue
-        incoming = [(owner, place) for owner in selected
-                    for place, target in direct_sites[owner["id"]].items()
-                    if target["id"] == provider["id"]]
+        incoming = incoming_by_provider[provider["id"]]
         if not incoming:
             continue
         resources = []
@@ -14683,10 +14692,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 resources = []
                 break
             default = struct.unpack_from("<i", program, call_place - 4)[0]
-            matches = [value for value in addresses
-                       if value["instruction"] == call_instruction - 4 and
-                       value.get("binding_kind") ==
-                       "upstream-bounded-immutable-resource-relocation"]
+            matches = resource_addresses_by_instruction[call_instruction - 4]
             if len(matches) != 1:
                 resources = []
                 break
