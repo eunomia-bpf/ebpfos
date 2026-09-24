@@ -6667,6 +6667,7 @@ def bpf_register_result_is_dereferenced(
     pending = [(owner["id"], initial, 1 << result_register, 0,
                 tuple(stack_offsets))]
     seen = set()
+    bodies: dict[str, bytes] = {}
     while pending:
         owner_id, index, aliases, stack_aliases, stack_offsets_value = \
             pending.pop()
@@ -6679,7 +6680,10 @@ def bpf_register_result_is_dereferenced(
         if current is None:
             fail("canonical BPF result use enters an unselected component")
         start = current["arena_offset"]
-        body = code[start:start + current["bytes"]]
+        body = bodies.get(owner_id)
+        if body is None:
+            body = code[start:start + current["bytes"]]
+            bodies[owner_id] = body
         count = len(body) // 8
         if index == count:
             continue
