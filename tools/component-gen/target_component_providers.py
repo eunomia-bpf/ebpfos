@@ -171,53 +171,21 @@ undefined:
 
 def memory_provider(symbol: str, source: str) -> str:
     if source == "llvm.memset.p0.i64":
+        # The BPF verifier retains pointer provenance through typed byte
+        # stores, but not through a runtime pointer-to-integer alignment test.
         return f"""\
 define dso_local void @{symbol}(ptr %destination, i8 %value, i64 %length, i1 %isvolatile) {{
 entry:
-  %value64 = zext i8 %value to i64
-  %pattern = mul i64 %value64, 72340172838076673
-  %destination.bits = ptrtoint ptr %destination to i64
-  %destination.low = and i64 %destination.bits, 7
-  %destination.aligned = icmp eq i64 %destination.low, 0
-  br i1 %destination.aligned, label %wide.condition, label %byte.condition
-wide.condition:
-  %wide.index = phi i64 [ 0, %entry ], [ %wide.next, %wide.body ]
-  %wide.remaining = sub i64 %length, %wide.index
-  %wide.ready = icmp uge i64 %wide.remaining, 32
-  br i1 %wide.ready, label %wide.body, label %word.condition
-wide.body:
-  %wide.target.0 = getelementptr i8, ptr %destination, i64 %wide.index
-  store volatile i64 %pattern, ptr %wide.target.0, align 8
-  %wide.index.8 = add i64 %wide.index, 8
-  %wide.target.8 = getelementptr i8, ptr %destination, i64 %wide.index.8
-  store volatile i64 %pattern, ptr %wide.target.8, align 8
-  %wide.index.16 = add i64 %wide.index, 16
-  %wide.target.16 = getelementptr i8, ptr %destination, i64 %wide.index.16
-  store volatile i64 %pattern, ptr %wide.target.16, align 8
-  %wide.index.24 = add i64 %wide.index, 24
-  %wide.target.24 = getelementptr i8, ptr %destination, i64 %wide.index.24
-  store volatile i64 %pattern, ptr %wide.target.24, align 8
-  %wide.next = add i64 %wide.index, 32
-  br label %wide.condition
-word.condition:
-  %word.index = phi i64 [ %wide.index, %wide.condition ], [ %word.next, %word.body ]
-  %word.remaining = sub i64 %length, %word.index
-  %word.ready = icmp uge i64 %word.remaining, 8
-  br i1 %word.ready, label %word.body, label %byte.condition
-word.body:
-  %word.target = getelementptr i8, ptr %destination, i64 %word.index
-  store volatile i64 %pattern, ptr %word.target, align 8
-  %word.next = add i64 %word.index, 8
-  br label %word.condition
-byte.condition:
-  %byte.index = phi i64 [ 0, %entry ], [ %word.index, %word.condition ], [ %byte.next, %byte.body ]
-  %done = icmp uge i64 %byte.index, %length
-  br i1 %done, label %exit, label %byte.body
-byte.body:
-  %byte.target = getelementptr i8, ptr %destination, i64 %byte.index
-  store volatile i8 %value, ptr %byte.target, align 1
-  %byte.next = add i64 %byte.index, 1
-  br label %byte.condition
+  br label %condition
+condition:
+  %index = phi i64 [ 0, %entry ], [ %next, %body ]
+  %done = icmp uge i64 %index, %length
+  br i1 %done, label %exit, label %body
+body:
+  %target = getelementptr i8, ptr %destination, i64 %index
+  store volatile i8 %value, ptr %target, align 1
+  %next = add i64 %index, 1
+  br label %condition
 exit:
   ret void
 }}
