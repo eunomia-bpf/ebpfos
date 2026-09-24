@@ -16924,30 +16924,6 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         pointer_provenance["records"] +
         pointer_provenance["read_only_pointer_returns"] +
         pointer_provenance.get("published_readonly_casts", []))
-    provenance_by_identity = {
-        value["identity"]: value for value in provenance_records}
-    exact_provenance_records = pointer_provenance["records"]
-    derived_provenance_records = (
-        pointer_provenance["read_only_pointer_returns"] +
-        pointer_provenance.get("published_readonly_casts", []))
-    if (not kfunc_relocations or
-            len(kfunc_relocations) > MAX_KFUNC_RELOCATIONS or
-            len(provenance_by_identity) != len(provenance_records) or
-            any(value["identity"] not in provenance_by_identity or
-                value["kfunc_btf_id"] !=
-                provenance_by_identity[value["identity"]]["kfunc_btf_id"] or
-                value["object_btf_id"] !=
-                provenance_by_identity[value["identity"]]["object_btf_id"]
-                for value in kfunc_relocations) or
-            any(sum(value["identity"] == record["identity"]
-                    for value in kfunc_relocations) !=
-                record["kfunc_call_count"]
-                for record in exact_provenance_records) or
-            not any(sum(value["identity"] == record["identity"]
-                        for value in kfunc_relocations) >=
-                    record["source_call_count"]
-                    for record in derived_provenance_records)):
-        fail("upstream kfunc relocation closure is incomplete")
     kfunc_instruction_indices = [
         value["instruction"] for value in kfunc_relocations]
     terminal_records = metadata["terminal_effect_koperation_pairs"]
@@ -17076,6 +17052,43 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             terminal_kfunc_btf_id = 0
             terminal_payload = 0
             terminal_instruction_indices = []
+    # The authenticated provenance describes the whole image; a verifier unit
+    # only owes closure for the components and relocations it actually emits.
+    selected_ids = set(
+        (entrypoint_unit_metadata or metadata)["component_identities"])
+    selected_names = {
+        value["name"] for value in symbols
+        if value.get("id") in selected_ids and
+        isinstance(value.get("name"), str)}
+    provenance_by_identity = {
+        value["identity"]: value for value in provenance_records}
+    exact_provenance_records = [
+        value for value in pointer_provenance["records"]
+        if value.get("function") in selected_names]
+    derived_provenance_records = [
+        value for value in (
+            pointer_provenance["read_only_pointer_returns"] +
+            pointer_provenance.get("published_readonly_casts", []))
+        if value.get("caller_function", value.get("function")) in
+        selected_names]
+    if (len(request_kfunc_relocations) > MAX_KFUNC_RELOCATIONS or
+            len(provenance_by_identity) != len(provenance_records) or
+            any(value["identity"] not in provenance_by_identity or
+                value["kfunc_btf_id"] !=
+                provenance_by_identity[value["identity"]]["kfunc_btf_id"] or
+                value["object_btf_id"] !=
+                provenance_by_identity[value["identity"]]["object_btf_id"]
+                for value in request_kfunc_relocations) or
+            any(sum(value["identity"] == record["identity"]
+                    for value in request_kfunc_relocations) !=
+                record["kfunc_call_count"]
+                for record in exact_provenance_records) or
+            (derived_provenance_records and
+             not any(sum(value["identity"] == record["identity"]
+                         for value in request_kfunc_relocations) >=
+                     record["source_call_count"]
+                     for record in derived_provenance_records))):
+        fail("upstream kfunc relocation closure is incomplete")
     # A kfunc relocation is the only thing that resolves a canonical
     # PSEUDO_CALL marker (src_reg PSEUDO_CALL, imm -1).  Advertising none is
     # therefore coherent exactly when the emitted program carries none: a
