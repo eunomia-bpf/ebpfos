@@ -245,7 +245,6 @@ void LLVMAddIncoming(LLVMValueRef, LLVMValueRef *, LLVMBasicBlockRef *,
                      unsigned);
 void LLVMSetSuccessor(LLVMValueRef, unsigned, LLVMBasicBlockRef);
 void LLVMSetOperand(LLVMValueRef, unsigned, LLVMValueRef);
-int LLVMIsInBounds(LLVMValueRef);
 unsigned long long LLVMConstIntGetZExtValue(LLVMValueRef);
 void LLVMSetSection(LLVMValueRef, const char *);
 void LLVMReplaceAllUsesWith(LLVMValueRef, LLVMValueRef);
@@ -5460,18 +5459,14 @@ bool unique_block_predecessor(LLVMValueRef function,
   return predecessors == 1;
 }
 
-// An `inbounds` GEP into a fixed-extent array is LLVM's own statement that
-// the index stays inside that array: an index at or past the end makes the
-// result poison, so every defined execution already satisfies the bound.
-// The BPF verifier cannot re-derive that once the index has been through
-// memory -- a u32 loaded from a map value is a fully unknown scalar -- and
-// then refuses the dependent access as unbounded.
+// An array GEP's static extent does not bound its index, even with `inbounds`:
+// LLVM allows one-past pointers and indexes into larger allocations. Restrict
+// this transform to a complete global array allocation whose derived pointer
+// is used only by direct loads. Such a load outside the allocation is
+// undefined; all defined loads already have an index in [0, extent).
 //
-// Masking the index to the array's extent re-states the bound the compiler
-// already proved.  It changes nothing in any defined execution and is not a
-// range check bolted on: for a power-of-two extent the mask is exact, so an
-// in-range index is returned unchanged and only an execution that was
-// already undefined can observe a difference.
+// A power-of-two mask leaves every defined index unchanged and makes the
+// bound visible to the BPF verifier after a map-backed global-state reload.
 size_t bound_fixed_extent_array_indexes(LLVMContextRef context,
                                         LLVMModuleRef module) {
   LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
@@ -5484,11 +5479,14 @@ size_t bound_fixed_extent_array_indexes(LLVMContextRef context,
            instruction;) {
         LLVMValueRef current = instruction;
         instruction = LLVMGetNextInstruction(instruction);
-        if (!LLVMIsAGetElementPtrInst(current) || !LLVMIsInBounds(current))
+        if (!LLVMIsAGetElementPtrInst(current))
           continue;
         LLVMTypeRef source = LLVMGetGEPSourceElementType(current);
         // 11 is LLVMArrayTypeKind.
         if (!source || LLVMGetTypeKind(source) != 11)
+          continue;
+        LLVMValueRef base = LLVMGetOperand(current, 0);
+        if (!base || !LLVMIsAGlobalVariable(base))
           continue;
         unsigned long long extent = LLVMGetArrayLength2(source);
         if (extent < 2 || (extent & (extent - 1)))
@@ -5507,6 +5505,18 @@ size_t bound_fixed_extent_array_indexes(LLVMContextRef context,
           continue;
         LLVMTypeRef element_type = LLVMTypeOf(element);
         if (!element_type || LLVMGetTypeKind(element_type) != 8)
+          continue;
+        bool only_direct_loads = false;
+        for (LLVMUseRef use = LLVMGetFirstUse(current); use;
+             use = LLVMGetNextUse(use)) {
+          LLVMValueRef user = LLVMGetUser(use);
+          if (!LLVMIsALoadInst(user) || LLVMGetOperand(user, 0) != current) {
+            only_direct_loads = false;
+            break;
+          }
+          only_direct_loads = true;
+        }
+        if (!only_direct_loads)
           continue;
         LLVMPositionBuilderBefore(builder, current);
         LLVMValueRef mask =
