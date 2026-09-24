@@ -253,8 +253,7 @@ def scalar_import(ir: str, caller: Mapping[str, Any],
         fail("caller import is not one direct scalar call")
     call = matches[0]
     if (call.group("callee") != provider["name"] or
-            call.group("ret") != provider["return_type"] or
-            caller["return_type"] != provider["return_type"]):
+            call.group("ret") != provider["return_type"]):
         fail("caller/provider return contract mismatch")
     parsed = [source_component.scalar_type(item, "import argument")
               for item in source_component.split_arguments(call.group("args"))]

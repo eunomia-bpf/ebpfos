@@ -178,6 +178,36 @@ attributes #0 = { alwaysinline nounwind }
              str(stage / "caller.ll"), "-o", str(stage / "caller.bpf.o")])
         assert module.program_record(stage / "caller.bpf.o", module.CALLER_SECTION,
                                      {module.IMPORT_MAP, module.PORTAL_KFUNC})["instructions"] > 0
+    narrowed_provider = {"name": "provided", "return_type": "i32",
+                         "argument_types": ["i64"]}
+    narrowed_ir = """target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+target triple = "bpf"
+define i64 @caller(i64 %0) #0 {
+  %result = call i32 @provided(i64 %0)
+  %wide = zext i32 %result to i64
+  %continued = add i64 %wide, 1
+  ret i64 %continued
+}
+declare i32 @provided(i64)
+attributes #0 = { alwaysinline nounwind }
+"""
+    with tempfile.TemporaryDirectory(prefix="ebpfos-narrowed-import-") as directory:
+        stage = pathlib.Path(directory)
+        (stage / "caller-continuation.ll").write_text(
+            module.thread_portal_error_ir(narrowed_ir, caller, narrowed_provider))
+        (stage / "caller.c").write_text(module.continuation_caller_source(
+            caller, narrowed_provider, 101, 202, 0x303, 0x404))
+        run([clang, "-target", "bpf", "-O2", "-g", "-S", "-emit-llvm",
+             str(stage / "caller.c"), "-o", str(stage / "wrapper.ll")])
+        run([llvm_link, "-S", str(stage / "caller-continuation.ll"),
+             str(stage / "wrapper.ll"), "-o", str(stage / "linked.ll")])
+        (stage / "caller.ll").write_text(module.source_component.inline_export_ir(
+            module.normalize_portable_ir((stage / "linked.ll").read_text(), "caller.ll"),
+            [caller, narrowed_provider]))
+        run([clang, "-target", "bpf", "-O2", "-g", "-c",
+             str(stage / "caller.ll"), "-o", str(stage / "caller.bpf.o")])
+        assert module.program_record(stage / "caller.bpf.o", module.CALLER_SECTION,
+                                     {module.IMPORT_MAP, module.PORTAL_KFUNC})["instructions"] > 0
 
 
 def main() -> int:

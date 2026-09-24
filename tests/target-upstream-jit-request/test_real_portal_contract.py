@@ -103,17 +103,23 @@ def _caller_ir(width, op="add"):
                 f"  %r = call {w} @provided({w} %arg, i32 7)\n"
                 f"  %p = add {w} %r, 1\n"
                 f"  ret {w} %p\n")
+    elif op == "widen":
+        body = (f"  %r = call i32 @provided({w} %0)\n"
+                f"  %wide = zext i32 %r to {w}\n"
+                f"  %p = add {w} %wide, 1\n"
+                f"  ret {w} %p\n")
     else:
         raise ValueError(op)
     return (f"define {w} @caller({w} %0) #0 {{\n{body}}}\n"
-            f"declare {w} @provided({w}{', i32' if op == 'computed' else ''})\n"
+            f"declare {'i32' if op == 'widen' else w} @provided({w}"
+            f"{', i32' if op == 'computed' else ''})\n"
             f"attributes #0 = {{ alwaysinline nounwind }}\n")
 
 
 def _specs(width, op="add"):
     caller = {"name": "caller", "return_type": width,
               "argument_types": [width], "argument_values": ["%0"]}
-    provider = {"name": "provided", "return_type": width,
+    provider = {"name": "provided", "return_type": "i32" if op == "widen" else width,
                 "argument_types": [width] + (["i32"] if op == "computed" else [])}
     return caller, provider
 
@@ -289,8 +295,8 @@ class RealPortalContractTest(unittest.TestCase):
                 # deep-call transport carries the *provider* method instead.
                 self.assertEqual(harness.obs.method_id, PROVIDER_METHOD)
                 self.assertEqual(harness.obs.role_type, ROLE_TYPE)
-    def test_computed_two_argument_import_is_marshaled_and_resumed(self) -> None:
 
+    def test_computed_two_argument_import_is_marshaled_and_resumed(self) -> None:
         harness = _Harness("continuation", "i64", op="computed")
         for arg in (0, 35, 1000):
             expected = (arg + 2) * PROVIDER_A + PROVIDER_B + 7 + 1
@@ -298,6 +304,14 @@ class RealPortalContractTest(unittest.TestCase):
             self.assertEqual(harness.obs.ctx_input_size, 16)
             self.assertEqual(harness.obs.in0, arg + 2)
             self.assertEqual(harness.obs.in1, 7)
+
+    def test_provider_narrow_return_is_widened_by_original_caller(self) -> None:
+        harness = _Harness("continuation", "i64", op="widen")
+        for arg in (0, 35, 0x100000001):
+            live = (arg * PROVIDER_A + PROVIDER_B) & 0xffffffff
+            self.assertEqual(harness.run(arg), live + 1)
+            self.assertEqual(harness.obs.in0, arg)
+            self.assertEqual(harness.obs.ctx_input_size, 8)
 
     def test_continuation_preserves_a_masked_gep_postcall_value(self) -> None:
         # A masked GEP-style post-call value is the most obviously non-trivial
