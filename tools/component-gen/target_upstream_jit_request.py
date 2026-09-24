@@ -1911,18 +1911,24 @@ def arena_pointer_load_casts(
     # from whichever caller reaches it, so different call sites can see
     # different exit classes.
     callee_returns: dict[int, int] = {index: PLAIN for index in call_sites}
+    callers_by_target: dict[int, list[int]] = collections.defaultdict(list)
+    for index in call_sites:
+        callers_by_target[call_target(index)].append(index)
+    exit_instructions = [
+        index for index, instruction in enumerate(instructions)
+        if instruction[0] == BPF_EXIT]
+
     for _ in range(len(call_sites) + 1):
         changed = False
         for entry in entry_order:
-            callers = [index for index in call_sites
-                       if call_target(index) == entry]
+            callers = callers_by_target.get(entry, ())
             if not callers:
                 continue
             callee_incoming, _ = run([entry])
             exit_class = PLAIN
-            for index in range(total):
+            for index in exit_instructions:
                 state = callee_incoming[index]
-                if state is None or instructions[index][0] != BPF_EXIT:
+                if state is None:
                     continue
                 exit_class = max(exit_class, state[0][0], key=RANKS.__getitem__)
             for caller in callers:
