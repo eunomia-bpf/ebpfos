@@ -658,9 +658,123 @@ def unit_admissible_closure(program: bytes,
     return True
 
 
+def component_unit_call_graph(sites: Sequence[tuple[int, int]]) \
+        -> tuple[list[int], dict[int, set[int]]]:
+    """The subprogram call graph the kernel will build for assembled calls.
+
+    The kernel enumerates a subprogram from the entry function and from every
+    real pseudo-call target, and attributes a call site to the last of those
+    that starts at or before it.  A unit's call sites therefore already name
+    the whole graph; no separate node model is needed.
+    """
+    entries = {0}
+    for _, target in sites:
+        entries.add(target)
+    order = sorted(entries)
+    edges: dict[int, set[int]] = collections.defaultdict(set)
+    for site, target in sites:
+        edges[order[bisect.bisect_right(order, site) - 1]].add(target)
+    return order, edges
+
+
+def component_unit_call_frames(order: Sequence[int],
+                               edges: Mapping[int, set[int]]) \
+        -> tuple[bool, int, list[int]]:
+    """Whether a unit call graph is acyclic, and its longest subprogram chain.
+
+    A cycle is what the kernel rejects as a recursive call; the chain length is
+    the frame count it accumulates, which ``MAX_CALL_FRAMES`` bounds.  Both are
+    decided here rather than left to the load, because the kernel's message for
+    either names no cause.  Return whether the graph is acyclic, the longest
+    chain, and the order the nodes were settled in, which is topological when
+    the graph has no cycle.
+    """
+    nodes = set(order)
+    indegree = collections.Counter({value: 0 for value in nodes})
+    for targets in edges.values():
+        for target in targets:
+            indegree[target] += 1
+    pending = collections.deque(
+        value for value in order if indegree[value] == 0)
+    depth = {value: 1 for value in nodes}
+    settled: list[int] = []
+    while pending:
+        caller = pending.popleft()
+        settled.append(caller)
+        for target in edges.get(caller, ()):
+            depth[target] = max(depth[target], depth[caller] + 1)
+            indegree[target] -= 1
+            if indegree[target] == 0:
+                pending.append(target)
+    if len(settled) != len(nodes):
+        return False, 0, settled
+    return True, max(depth.values()), settled
+
+
+def component_unit_call_restores(
+        fixed: Sequence[tuple[int, int]],
+        candidates: Sequence[tuple[int, int, int]]) \
+        -> tuple[set[int], set[int]]:
+    """Which discarded component calls the assembled unit can still afford.
+
+    Restoring a discarded call adds an edge the aggregate never carried, so the
+    unit's call graph is not the aggregate's and its recursion and frame budget
+    have to be re-decided from the calls the unit will really emit.  ``fixed``
+    is the graph the packing loop already produced; each candidate is one
+    discarded call that could join it, named by the unit instruction it sits at
+    and the unit entry it would call.  Take candidates in increasing order of
+    the chain they already sit under, so the cheapest restores are spent first,
+    and drop any that would make the graph recursive or push its longest chain
+    past ``MAX_CALL_FRAMES``.  Return the kept and skipped unit instructions,
+    so a skipped restore can keep its discard marker instead of becoming the
+    load-time failure the guard exists to prevent.
+    """
+    order, edges = component_unit_call_graph(fixed)
+    _, _, settled = component_unit_call_frames(order, edges)
+    below = {value: 1 for value in order}
+    for caller in reversed(settled):
+        below[caller] = 1 + max(
+            (below[target] for target in edges.get(caller, ())), default=0)
+    kept: set[int] = set()
+    skipped: set[int] = set()
+    graph = list(fixed)
+    entries = set(order)
+    for site, target, _ in sorted(
+            candidates, key=lambda item: (below.get(item[1], 1), item[0])):
+        graph.append((site, target))
+        existing_entry = target in entries
+        if existing_entry:
+            caller = order[bisect.bisect_right(order, site) - 1]
+            prior_edge = target in edges.get(caller, ())
+            edges.setdefault(caller, set()).add(target)
+            candidate_order, candidate_edges = order, edges
+        else:
+            candidate_order, candidate_edges = component_unit_call_graph(graph)
+        admitted, depth, _ = component_unit_call_frames(
+            candidate_order, candidate_edges)
+        if admitted and depth <= UPSTREAM_MAX_CALL_FRAMES:
+            kept.add(site)
+            if not existing_entry:
+                order, edges = candidate_order, candidate_edges
+                entries.add(target)
+        else:
+            graph.pop()
+            if existing_entry and not prior_edge:
+                edges[caller].remove(target)
+            skipped.add(site)
+    return kept, skipped
+
+
 def component_verifier_unit(
         program: bytes, metadata: Mapping[str, Any],
         contract: Mapping[str, Any]) -> tuple[bytes, dict[str, Any]]:
+    return _component_verifier_unit(program, metadata, contract, None)
+
+
+def _component_verifier_unit(
+        program: bytes, metadata: Mapping[str, Any],
+        contract: Mapping[str, Any],
+        allowed_discarded_calls: set[int] | None) -> tuple[bytes, dict[str, Any]]:
     """Extract one entrypoint and its exact reachable component closure.
 
     Components remain byte-for-byte intact except for relative pseudo-call
@@ -817,6 +931,9 @@ def component_verifier_unit(
         callee = value.get("target_component_identity")
         if not isinstance(instruction, int) or not isinstance(callee, str):
             continue
+        if (allowed_discarded_calls is not None and
+                instruction not in allowed_discarded_calls):
+            continue
         if callee not in by_identity or instruction in kfuncs:
             continue
         # Restoring the call admits the callee and everything the callee
@@ -957,6 +1074,35 @@ def component_verifier_unit(
                     "packed_instructions": count,
                     "source_packed_instructions": record["packed_instructions"],
                 })
+    # Restoring a discarded call adds an edge the aggregate had already given
+    # up, so the unit's call graph is not the aggregate's and its recursion and
+    # frame budget have to be decided from the calls the unit will really emit.
+    # The kernel checks both before it retires a single instruction, and its
+    # message for either names no cause, so an edge the unit cannot afford
+    # stays the discard marker it already is instead of becoming that failure.
+    fixed_calls: list[tuple[int, int]] = []
+    restore_candidates: list[tuple[int, int, int]] = []
+    for offset, old_instruction in enumerate(restoration):
+        new_instruction = adapter_instructions + offset
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", program, old_instruction * 8)
+        if (opcode == BPF_CALL and registers >> 4 == BPF_PSEUDO_CALL and
+                old_instruction not in kfuncs):
+            target = entry_new.get(by_entry.get(
+                old_instruction + 1 + immediate))
+            if target is None:
+                fail("component verifier unit closure is incomplete")
+            fixed_calls.append((new_instruction, target))
+            continue
+        recorded = discarded_component_calls.get(old_instruction)
+        if recorded is None:
+            continue
+        target = entry_new.get(recorded)
+        if target is None:
+            fail("component verifier unit closure is incomplete")
+        restore_candidates.append((new_instruction, target, old_instruction))
+    restore_kept, restore_skipped = component_unit_call_restores(
+        fixed_calls, restore_candidates)
     restored_component_calls: list[int] = []
     for offset, old_instruction in enumerate(restoration):
         new_instruction = adapter_instructions + offset
@@ -967,9 +1113,9 @@ def component_verifier_unit(
             recorded = discarded_component_calls.get(old_instruction)
             if recorded is None:
                 continue
-            target = entry_new.get(recorded)
-            if target is None:
-                fail("component verifier unit closure is incomplete")
+            if new_instruction not in restore_kept:
+                continue
+            target = entry_new[recorded]
             displacement = target - new_instruction - 1
             if not -0x80000000 <= displacement <= 0x7fffffff:
                 fail("component verifier unit call displacement overflows")
@@ -1003,10 +1149,26 @@ def component_verifier_unit(
         kind = record.get("binding_kind", "unrecorded")
         remaining[kind] = remaining.get(kind, 0) + 1
         callee = record.get("target_component_identity")
-        if callee is not None and unit_admissible_closure(
-                program, by_identity, by_entry, kfuncs, callee):
+        if (callee is not None and
+                old_instruction in discarded_component_calls and
+                new_instruction not in restore_skipped and
+                unit_admissible_closure(program, by_identity, by_entry,
+                                       kfuncs, callee)):
             fail("component verifier unit left an admissible component call "
                  "discarded")
+    # The tentative closure above includes callees of calls that could be
+    # restored. A call rejected by the real BPF subprogram graph must not leave
+    # its callee's independent body in the unit: the kernel would attribute
+    # that dead body's calls to the preceding subprogram and invent recursion.
+    active_calls = set(discarded_component_calls).intersection(restoration)
+    restored_sources = {
+        restoration[site - adapter_instructions]
+        for site in restored_component_calls}
+    if restored_sources != active_calls:
+        if not restored_sources < active_calls:
+            fail("component verifier unit call closure does not converge")
+        return _component_verifier_unit(
+            program, metadata, contract, restored_sources)
     unit_metadata = {
         "artifact_kind": "ebpfos-independent-component-verifier-unit-v1",
         "component_entrypoint_contract": validated,

@@ -325,6 +325,43 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         self.assertEqual(manifest["unlowered_call_relocations"],
                          {"generated-component-call-relocation": 1})
 
+    def test_rejected_call_does_not_leave_orphan_subprogram_body(self):
+        # Restoring root -> callee would close a real cycle with callee ->
+        # root. The callee is not reachable after that restore is rejected;
+        # retaining its body would make the kernel assign its call to root.
+        program = (
+            instruction(request.BPF_CALL,
+                        immediate=request.BPF_FUNC_KTIME_GET_NS) +
+            instruction(request.BPF_EXIT) +
+            instruction(request.BPF_CALL, request.BPF_PSEUDO_CALL << 4,
+                        immediate=-3) +
+            instruction(request.BPF_EXIT))
+        metadata = {
+            "component_layout": [
+                {"component_identity": "sha256:root",
+                 "entry_instruction": 0, "body_instruction": 0,
+                 "canonical_instructions": 2, "packed_instructions": 2},
+                {"component_identity": "sha256:callee",
+                 "entry_instruction": 2, "body_instruction": 2,
+                 "canonical_instructions": 2, "packed_instructions": 2},
+            ],
+            "btf_subprogram_instructions": [0, 2],
+            "upstream_kfunc_relocations": [],
+            "authenticated_relations": [
+                {"identity": "kop:user-address"}, {"identity": "arena:bprm"}],
+            "slot1_arena_pointer_arena_slot": 1,
+            "compiler_call_relocations": [{
+                "instruction": 0,
+                "binding_kind": "generated-component-call-relocation",
+                "target_component_identity": "sha256:callee"}],
+        }
+        unit, manifest = request.component_verifier_unit(
+            program, metadata, contract())
+        self.assertEqual(manifest["component_identities"], ["sha256:root"])
+        self.assertEqual(len(unit) // 8,
+                         manifest["entry_adapter_instructions"] + 2)
+        self.assertEqual(manifest["restored_component_calls"], [])
+
     def test_a_restored_closure_reports_nothing_unlowered(self):
         program, metadata = self.discarded_fixture("sha256:good")
         _, manifest = request.component_verifier_unit(
