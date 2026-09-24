@@ -898,6 +898,10 @@ struct ebpfos_successor_context {{
 }};
 
 struct ebpfos_successor_invocation {{ u64 arguments[5]; u64 value; }};
+struct ebpfos_successor_jit_program {{ u64 entry, insnsi; }};
+extern u64 __ebpfos_successor_jit_program_count;
+extern struct ebpfos_successor_jit_program
+    __ebpfos_successor_jit_programs[64];
 struct ebpfos_successor_native_frame {{
     u64 rax, rdi, rsi, rdx, rcx, r8, r9, rip;
 }};
@@ -1485,6 +1489,22 @@ int __ebpfos_successor_invoke_upstream_jit(
     *result = invoke(program_ctx, (const struct bpf_insn *)instructions);
     return OK;
 }}
+/* Ordinal is the published entrypoint-program-set position, not a new role
+ * namespace.  The caller owns the typed frame and admission decision. */
+__attribute__((section(".text.successor.executor"), used, noinline))
+int __ebpfos_successor_invoke_published_jit(
+        struct ebpfos_successor_context *ctx, u32 ordinal,
+        const void *frame, u32 *result)
+{{
+    const struct ebpfos_successor_jit_program *program;
+    if (!frame || __ebpfos_successor_jit_program_count > 64 ||
+        ordinal >= __ebpfos_successor_jit_program_count)
+        return BAD_EXEC;
+    program = &__ebpfos_successor_jit_programs[ordinal];
+    return __ebpfos_successor_invoke_upstream_jit(
+        ctx, program->entry, program->insnsi, frame, result);
+}}
+
 
 static int indexed_executable(struct ebpfos_successor_context *ctx,
                               u64 target, u32 kind, u32 resource_index)
@@ -2283,6 +2303,10 @@ __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_task_pid_address;
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_task_tgid_address;
+__attribute__((section(".data.successor.executor"), used))
+u64 __ebpfos_successor_jit_program_count;
+__attribute__((section(".data.successor.executor"), used))
+struct ebpfos_successor_jit_program __ebpfos_successor_jit_programs[64];
 __attribute__((section(".data.successor.executor"), used))
 u64 __ebpfos_successor_pid_number_address;
 __attribute__((section(".data.successor.executor"), used))

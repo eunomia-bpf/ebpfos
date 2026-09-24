@@ -1295,6 +1295,41 @@ def place_upstream_jit_native(args: argparse.Namespace, buffer: bytearray,
     }
 
 
+def publish_upstream_jit_programs(
+        buffer: bytearray, executor_names: Mapping[str, int],
+        programs: Sequence[Mapping[str, Any]] | None,
+        placed: Mapping[str, Any] | None) -> None:
+    """Bind the existing program-set ordinal to its verified JIT operands."""
+    if programs is None:
+        return
+    records = placed.get("members") if placed is not None else None
+    if not isinstance(records, list) or len(records) != len(programs):
+        fail("placed JIT members differ from the entrypoint program set")
+    count_offset = executor_names.get("__ebpfos_successor_jit_program_count")
+    entries_offset = executor_names.get("__ebpfos_successor_jit_programs")
+    if count_offset is None or entries_offset is None or len(records) > 64:
+        fail("successor JIT program array is absent or too small")
+    for ordinal, (program, record) in enumerate(zip(programs, records)):
+        if (program["component_identity"] != record["component_identity"] or
+                program["role_type"] != record["role_type"] or
+                program["content_digest"].removeprefix("sha256:") !=
+                record["artifact_sha256"].removeprefix("sha256:") or
+                program["request_digest"].removeprefix("sha256:") !=
+                record["request_sha256"].removeprefix("sha256:")):
+            fail("placed JIT member differs from its published ordinal")
+        if not record["entry_capable"]:
+            fail("published JIT member is not enterable: " +
+                 ", ".join(record["entry_blocked_by"]))
+        write_unsigned(buffer, entries_offset + ordinal * 16,
+                       record["entry_image_address"], 8,
+                       "published JIT entry")
+        write_unsigned(buffer, entries_offset + ordinal * 16 + 8,
+                       record["insnsi_image_address"], 8,
+                       "published JIT instructions")
+    write_unsigned(buffer, count_offset, len(records), 8,
+                   "published JIT program count")
+
+
 def percpu_template_layout(layout: Sequence[Mapping[str, Any]]) \
         -> dict[str, Any]:
     """Derive the Linux per-CPU unit from the compiled section closure."""
@@ -5922,6 +5957,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     fault_sink = placed_fault_sink(buffer, runtime_symbol_by_name)
     upstream_jit_native = place_upstream_jit_native(
         args, buffer, segments, virtual_base, fault_sink is not None)
+    publish_upstream_jit_programs(
+        buffer, executor_names, entrypoint_programs, upstream_jit_native)
 
     idt_offset = idt_lineage["idt_virtual_address"] - virtual_base
     if idt_offset & (PAGE_BYTES - 1):

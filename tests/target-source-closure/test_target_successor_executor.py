@@ -353,6 +353,13 @@ int main(void)
         if (__ebpfos_successor_invoke_upstream_jit(
                 &ctx, 0x1000, 0xe000, &input, &jit_result) != BAD_EXEC)
             return 39;
+        __ebpfos_successor_jit_program_count = 1;
+        __ebpfos_successor_jit_programs[0].entry = entry;
+        __ebpfos_successor_jit_programs[0].insnsi = 0xe000;
+        if (__ebpfos_successor_invoke_published_jit(
+                &ctx, 0, &input, &jit_result) || jit_result != 42) return 40;
+        if (__ebpfos_successor_invoke_published_jit(
+                &ctx, 1, &input, &jit_result) != BAD_EXEC) return 41;
     }}
     return 0;
 }}

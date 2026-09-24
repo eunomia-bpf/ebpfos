@@ -392,9 +392,37 @@ def check_continuation_placement() -> None:
             raise AssertionError("runtime admitted " + label)
 
 
+def check_upstream_jit_publication() -> None:
+    program = {
+        "component_identity": "sha256:" + "1" * 64, "role_type": 1,
+        "content_digest": "sha256:" + "a" * 64,
+        "request_digest": "sha256:" + "b" * 64}
+    record = {
+        "component_identity": program["component_identity"], "role_type": 1,
+        "artifact_sha256": "a" * 64, "request_sha256": "b" * 64,
+        "entry_capable": True, "entry_blocked_by": [],
+        "entry_image_address": 0x1000, "insnsi_image_address": 0x2000}
+    names = {"__ebpfos_successor_jit_program_count": 8,
+             "__ebpfos_successor_jit_programs": 16}
+    buffer = bytearray(40)
+    RUNTIME.publish_upstream_jit_programs(
+        buffer, names, [program], {"members": [record]})
+    assert struct.unpack_from("<QQQ", buffer, 8) == (1, 0x1000, 0x2000)
+    for bad in ({**record, "role_type": 2},
+                {**record, "entry_capable": False,
+                 "entry_blocked_by": ["unbound operand"]}):
+        try:
+            RUNTIME.publish_upstream_jit_programs(
+                bytearray(40), names, [program], {"members": [bad]})
+        except RUNTIME.RuntimeError:
+            continue
+        raise AssertionError("invalid JIT ordinal was published")
+
+
 def main() -> int:
     check_placed_fault_sink_probe()
     check_placed_fault_region_publication()
+    check_upstream_jit_publication()
     base = 0xFFFFFFFF90000000
     image = bytearray(32)
     value = RUNTIME.x86_apply(
@@ -849,6 +877,7 @@ def main() -> int:
           "wx_resources=PASS continuation_manifest=PASS "
           "entrypoint_program_set=PASS continuation_chain=PASS "
           "continuation_placement=PASS "
+          "upstream_jit_publication=PASS "
           "native_fallback=0")
     return 0
 
