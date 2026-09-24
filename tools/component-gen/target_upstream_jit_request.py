@@ -13619,9 +13619,9 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             destination = registers & 15
             source = registers >> 4
-            if (register_result_is_dereferenced(
-                    owner, place, destination) or
-                    not pointer_copy_is_integerized(body, index, destination)):
+            if (not pointer_copy_is_integerized(body, index, destination) or
+                    register_result_is_dereferenced(
+                        owner, place, destination)):
                 continue
             candidate = None
             for load in reversed(loads_by_owner[owner["id"]]):
