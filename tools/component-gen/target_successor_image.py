@@ -4943,14 +4943,22 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         # be bound in this epoch even though the image does contain it.
         entrypoint_program_components = entrypoint_program_scope(
             getattr(args, "entrypoint_program", None))
+        # A designation is checked against every symbol set this image
+        # publishes, not just the main one.  The producer of the contract
+        # reads load, assembly and KOperation symbols together, so checking
+        # against a narrower set here refuses components the image does
+        # contain: on the coherent v1 closure that is 103 of 471 roles, all
+        # of them assembly- or KOperation-defined.
+        image_component_identities = frozenset(
+            value["id"] for value in
+            (*symbols, *assembly_load_symbols, *koperation_load_symbols))
         entrypoint_roles = entrypoint_role_contract(
             getattr(args, "entrypoint_role_contract", None),
-            frozenset(value["id"] for value in symbols),
+            image_component_identities,
             graph_manifest_sha, entrypoint_program_components)
         entrypoint_continuation = continuation_edge_contract(
             getattr(args, "continuation_edge_contract", None),
-            entrypoint_roles,
-            frozenset(value["id"] for value in symbols))
+            entrypoint_roles, image_component_identities)
         manifest = {
             "artifact_kind": "ebpfos-target-successor-load-image",
             "format_version": FORMAT_VERSION,
