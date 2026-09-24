@@ -240,7 +240,7 @@ def tail_import(ir: str, caller: Mapping[str, Any], provider: Mapping[str, Any])
 
 def scalar_import(ir: str, caller: Mapping[str, Any],
                   provider: Mapping[str, Any]) -> dict[str, Any]:
-    """Authenticate one argument-preserving scalar edge without erasing its CFG."""
+    """Authenticate one typed scalar edge without erasing its CFG or call arguments."""
     functions, globals_, calls, assembly = source_component.llvm_entities(ir)
     if globals_ or assembly or len(functions) != 1:
         fail("caller closure is not a stateless single-function component")
@@ -256,15 +256,10 @@ def scalar_import(ir: str, caller: Mapping[str, Any],
             call.group("ret") != provider["return_type"] or
             caller["return_type"] != provider["return_type"]):
         fail("caller/provider return contract mismatch")
-    parsed = []
-    for item in source_component.split_arguments(call.group("args")):
-        match = LLVM_VALUE_RE.search(item)
-        if match is None:
-            fail("caller import argument is not a direct scalar SSA value")
-        parsed.append((match.group("type"), match.group("value")))
-    expected = list(zip(provider["argument_types"], caller["argument_values"]))
-    if parsed != expected or caller["argument_types"] != provider["argument_types"]:
-        fail("caller import is not an exact argument-preserving edge")
+    parsed = [source_component.scalar_type(item, "import argument")
+              for item in source_component.split_arguments(call.group("args"))]
+    if parsed != provider["argument_types"]:
+        fail("caller/provider argument contract mismatch")
     tail = False
     try:
         tail_import(ir, caller, provider)
@@ -468,7 +463,8 @@ def continuation_caller_source(caller: Mapping[str, Any], provider: Mapping[str,
     """Define the imported symbol as a portal and enter the original caller."""
     if object_id is None:
         fail("linked continuation requires a manifest-bound object identity")
-    input_bytes = len(caller["argument_types"]) * 8
+    caller_input_bytes = len(caller["argument_types"]) * 8
+    provider_input_bytes = len(provider["argument_types"]) * 8
     object_expression = (f"0x{object_id:016x}ULL" if object_id is not None
                          else "frame->object_id")
     object_guard = "" if object_id is not None else " || !frame->object_id"
@@ -482,11 +478,14 @@ def continuation_caller_source(caller: Mapping[str, Any], provider: Mapping[str,
         staged.extend((f" u64 arg{index}_bits = (u64)arg{index};",
                        f" __builtin_memcpy(call.context.input + {index * 8}, &arg{index}_bits, 8);"))
     loads = []
-    for index, value in enumerate(types):
+    for index, value in enumerate(
+            source_component.SCALAR_TYPES[item] for item in caller["argument_types"]):
         loads.extend((f" u64 arg{index}_bits;",
                       f" __builtin_memcpy(&arg{index}_bits, frame->input + {index * 8}, 8);",
                       f" {value} arg{index} = ({value})arg{index}_bits;"))
-    call_args = ", ".join([f"arg{index}" for index in range(len(types))] + ["&portal_error"])
+    call_args = ", ".join(
+        [f"arg{index}" for index in range(len(caller["argument_types"]))]
+        + ["&portal_error"])
     provider_type = source_component.SCALAR_TYPES[provider["return_type"]]
     caller_type = source_component.SCALAR_TYPES[caller["return_type"]]
     return f"""/* Generated typed portal linked to the original LLVM continuation. */
@@ -521,7 +520,7 @@ __attribute__((always_inline)) {provider_type} {provider['name']}({', '.join(par
  call.role_type = 0x{role_type:016x}ULL; call.context_size = sizeof(call.context);
  call.method_id = {provider_method}U; call.context.version = 1U;
  call.context.method_id = {provider_method}U; call.context.object_id = call.object_id;
- call.context.input_size = {input_bytes}U; call.context.output_capacity = 8U;
+ call.context.input_size = {provider_input_bytes}U; call.context.output_capacity = 8U;
 {chr(10).join(staged)}
  error = {PORTAL_KFUNC}(&call, sizeof(call));
  if (error) {{ *portal_error = error; return 0; }}
@@ -537,7 +536,7 @@ int {CALLER_SYMBOL}(struct frame *frame)
 {{
  int portal_error = 0; {caller_type} result;
  if (frame->version != 1U || frame->flags || frame->method_id != {caller_method}U{object_guard} ||
-     frame->input_size != {input_bytes}U || frame->output_capacity < 8U) return -22;
+     frame->input_size != {caller_input_bytes}U || frame->output_capacity < 8U) return -22;
 {chr(10).join(loads)}
  result = {caller['name']}({call_args});
  if (portal_error) return portal_error;

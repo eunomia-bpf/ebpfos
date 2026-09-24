@@ -98,17 +98,23 @@ def _caller_ir(width, op="add"):
                 "end:\n"
                 f"  %ps = phi {w} [ %p1, %lo ], [ %p2, %hi ]\n"
                 f"  ret {w} %ps\n")
+    elif op == "computed":
+        body = (f"  %arg = add {w} %0, 2\n"
+                f"  %r = call {w} @provided({w} %arg, i32 7)\n"
+                f"  %p = add {w} %r, 1\n"
+                f"  ret {w} %p\n")
     else:
         raise ValueError(op)
     return (f"define {w} @caller({w} %0) #0 {{\n{body}}}\n"
-            f"declare {w} @provided({w})\n"
+            f"declare {w} @provided({w}{', i32' if op == 'computed' else ''})\n"
             f"attributes #0 = {{ alwaysinline nounwind }}\n")
 
 
-def _specs(width):
+def _specs(width, op="add"):
     caller = {"name": "caller", "return_type": width,
               "argument_types": [width], "argument_values": ["%0"]}
-    provider = {"name": "provided", "return_type": width, "argument_types": [width]}
+    provider = {"name": "provided", "return_type": width,
+                "argument_types": [width] + (["i32"] if op == "computed" else [])}
     return caller, provider
 
 
@@ -119,7 +125,7 @@ _STUB_PRELUDE = ('#include <string.h>\n'
                  'extern void *host_map_lookup(const void *, const void *);\n')
 _STUB_TRANSPORT = f'''
 struct probe_obs {{ u64 object_id, ctx_object_id, method_id, ctx_method_id, role_type;
- u64 ctx_input_size, ctx_output_capacity, in0; int called; }};
+ u64 ctx_input_size, ctx_output_capacity, in0, in1; int called; }};
 struct probe_obs g_obs;
 static struct import_manifest MANIFEST;
 int g_error = 0, g_provider_status = 0, g_context_status = 0, g_output_size = 8;
@@ -144,11 +150,13 @@ int bpf_ebpfos_executor_root_call(void *callp, u32 size) {{
   g_obs.ctx_input_size = p->context.input_size;
   g_obs.ctx_output_capacity = p->context.output_capacity;
   __builtin_memcpy(&g_obs.in0, p->context.input, 8);
+  g_obs.in1 = 0;
+  if (p->context.input_size >= 16) __builtin_memcpy(&g_obs.in1, p->context.input + 8, 8);
   if (g_error) return g_error;
   p->provider_status = (u32)g_provider_status;
   p->context.status = (u32)g_context_status;
   p->context.output_size = (u32)g_output_size;
-  u64 live = g_obs.in0 * {PROVIDER_A}ULL + {PROVIDER_B}ULL;
+  u64 live = g_obs.in0 * {PROVIDER_A}ULL + {PROVIDER_B}ULL + g_obs.in1;
   u64 value = (g_kind == 1) ? g_output_value : live;
   if (g_output_size >= 8) __builtin_memcpy(p->context.output, &value, 8);
   return 0;
@@ -181,7 +189,7 @@ class _Portal:
         key = (kind, width, op, object_id)
         if key in cls._cache:
             return cls._cache[key]
-        caller, provider = _specs(width)
+        caller, provider = _specs(width, op)
         if kind == "tail":
             # The tail portal returns the transport output directly; no caller
             # value core is threaded, so the post-call op lives in the caller
@@ -262,6 +270,7 @@ class _Observations(ctypes.Structure):
                 ("method_id", ctypes.c_uint64), ("ctx_method_id", ctypes.c_uint64),
                 ("role_type", ctypes.c_uint64), ("ctx_input_size", ctypes.c_uint64),
                 ("ctx_output_capacity", ctypes.c_uint64), ("in0", ctypes.c_uint64),
+                ("in1", ctypes.c_uint64),
                 ("called", ctypes.c_int)]
 
 
@@ -280,6 +289,15 @@ class RealPortalContractTest(unittest.TestCase):
                 # deep-call transport carries the *provider* method instead.
                 self.assertEqual(harness.obs.method_id, PROVIDER_METHOD)
                 self.assertEqual(harness.obs.role_type, ROLE_TYPE)
+    def test_computed_two_argument_import_is_marshaled_and_resumed(self) -> None:
+
+        harness = _Harness("continuation", "i64", op="computed")
+        for arg in (0, 35, 1000):
+            expected = (arg + 2) * PROVIDER_A + PROVIDER_B + 7 + 1
+            self.assertEqual(harness.run(arg), expected)
+            self.assertEqual(harness.obs.ctx_input_size, 16)
+            self.assertEqual(harness.obs.in0, arg + 2)
+            self.assertEqual(harness.obs.in1, 7)
 
     def test_continuation_preserves_a_masked_gep_postcall_value(self) -> None:
         # A masked GEP-style post-call value is the most obviously non-trivial
