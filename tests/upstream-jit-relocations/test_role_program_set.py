@@ -30,6 +30,7 @@ def build_artifact(request: bytes, *, translated: bytes, code: bytes = b"\x90" *
                    version: int = 4, program_id: int = 7,
                    corrupt_magic: bool = False,
                    relocation_value: int = 0x1234,
+                   relocation_width: int = 8,
                    entry_address: int = 0xFFFFFFFFC0000000) -> bytes:
     """Emit a real artifact in the committed export format."""
     magic = {3: b"EBPFJIT3", 4: b"EBPFJIT4"}[version]
@@ -38,7 +39,8 @@ def build_artifact(request: bytes, *, translated: bytes, code: bytes = b"\x90" *
     relocations = b""
     if relocation_kind is not None:
         relocations = ARTIFACT.RELOCATION.pack(
-            0, relocation_kind, 8, relocation_value, 0, 0, b"\0" * 48)
+            0, relocation_kind, relocation_width, relocation_value, 0, 0,
+            b"\0" * 48)
     exceptions = b""
     head = [
         magic, version, layout.size, 1, 1, program_id, 0,
@@ -535,18 +537,19 @@ def check_only_rebound_operands_allow_execution(directory, member, first, one):
     every successor image, so it never needs a caller to supply it.
     """
     image_sha = "sha256:" + "7e" * 32
+    manifest = build_manifest(image_sha)
+    manifest_sha = hashlib.sha256(json.dumps(manifest).encode()).hexdigest()
     positioned = member(50, first,
                         relocation_kind=ARTIFACT.RELOC_ARENA_BASE,
                         relocation_value=0xFFFFC90002029000)
     request = pathlib.Path(positioned["request"]).read_bytes()
     program = BINDING.role_program_request_program(request)
     artifact = pathlib.Path(positioned["artifact"]).read_bytes()
-    manifest = build_manifest(image_sha)
 
     def report(**named):
         return BINDING.bind(
             manifest, program,
-            manifest_sha256=hashlib.sha256(request).hexdigest(),
+            manifest_sha256=manifest_sha,
             artifact=artifact, request=request,
             artifact_sha256=hashlib.sha256(artifact).hexdigest(),
             verifier_source_sha256=VERIFIER_SHA, jit_source_sha256=JIT_SHA,
@@ -565,8 +568,21 @@ def check_only_rebound_operands_allow_execution(directory, member, first, one):
     # A caller that names the operands itself never has to name a base.
     assert report(bindings={0xFFFFC90002029000: 0xFFFFFFFF90000000})[
         "upstream_execution_claim_allowed"] is True
-    # The placer's two rules are this module's, not a second convention.
-    assert BINDING.ARENA_USER_BASE == (1 << 44) + (1 << 25)
+    # The arena's user-side alias is fixed for every successor image, so an
+    # export that only carries it is placed without any caller input.
+    alias = member(51, first,
+                   relocation_kind=ARTIFACT.RELOC_ARENA_USER_BASE,
+                   relocation_value=0xFFFFC90002029000, relocation_width=4)
+    alias_artifact = pathlib.Path(alias["artifact"]).read_bytes()
+    alias_request = pathlib.Path(alias["request"]).read_bytes()
+    aliased = BINDING.bind(
+        manifest, BINDING.role_program_request_program(alias_request),
+        manifest_sha256=manifest_sha,
+        artifact=alias_artifact, request=alias_request,
+        artifact_sha256=hashlib.sha256(alias_artifact).hexdigest(),
+        verifier_source_sha256=VERIFIER_SHA, jit_source_sha256=JIT_SHA)
+    assert aliased["artifact"]["translated_relocations_resolved"] is True
+    assert aliased["upstream_execution_claim_allowed"] is True
 
     # The role set writes whatever the binding reports, so it has to hand the
     # placer's base on or publish a claim the runtime's own placer will not
@@ -807,7 +823,8 @@ def main() -> int:
           "image_contract_binding=PASS placeholder_refusal=PASS "
           "aggregate_reuse_refusal=PASS abi_refusal=PASS "
           "self_contained=PASS "
-          "runtime_descriptor=PASS native_fallback=0")
+          "runtime_descriptor=PASS placement_binding=PASS "
+          "native_fallback=0")
     return 0
 
 
