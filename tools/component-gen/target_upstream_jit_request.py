@@ -2375,6 +2375,29 @@ def bind_verifier_noreturn_stub(program: bytearray, place: int, stub: int,
     return displacement
 
 
+# The one payload value that names an operation with no operands, matching
+# EBPFOS_KPROG_COMPILER_BARRIER_PAYLOAD in kernel/ebpfos/koperation.c.
+COMPILER_BARRIER_PAYLOAD = 1
+
+
+def compiler_barrier_portal(portal: Mapping[str, Any] | None) -> bool:
+    """Whether this portal's provider is Linux's compiler barrier.
+
+    `barrier()` is an empty asm with a memory clobber, no operands and no
+    result.  That shape is what the operation *is*, so it is recognised by it
+    rather than by the generated `__ebpfos_koperation_<hash>` symbol, which
+    names one build.  `barrier_data()` carries the same empty template but
+    takes a pointer, and its argument profile keeps it out.
+    """
+    if portal is None:
+        return False
+    descriptor = portal.get("semantic_descriptor") or {}
+    return (descriptor.get("template") == "" and
+            "~{memory}" in (descriptor.get("constraints") or "") and
+            descriptor.get("argument_profile") == [] and
+            descriptor.get("signature") == "void()")
+
+
 def terminal_koperation_sidecar(payload: int) -> bytes:
     if (not isinstance(payload, int) or isinstance(payload, bool) or
             not 0 < payload <= 0xffffffff):
@@ -11429,6 +11452,7 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  percpu_delta: int, root: str,
                  runtime_constant_relations: Sequence[Mapping[str, Any]] = (),
                  bounded_memset_kfunc_btf_id: int = 0,
+                 compiler_barrier_kfunc_btf_id: int = 0,
                  llvm_abi_profiles: Mapping[str, Mapping[str, Any]] | None = None,
                  llvm_external_function_declarations:
                      AbstractSet[str] = frozenset()
@@ -12309,6 +12333,25 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
         bounded_memset_call_instruction = bounded_memset_stub // 8 + 1
 
+    # The barrier's own KOperation stub.  A portal site is one instruction and
+    # the sequence needs two, so the site calls this subprogram exactly as a
+    # pointer-result site calls its own: the operation happens in the callee
+    # and the call site keeps its place.
+    compiler_barrier_stub = None
+    compiler_barrier_entry = None
+    if compiler_barrier_kfunc_btf_id:
+        compiler_barrier_stub = len(program)
+        program.extend(terminal_koperation_sidecar(COMPILER_BARRIER_PAYLOAD))
+        signed_barrier_btf_id = (
+            compiler_barrier_kfunc_btf_id
+            if compiler_barrier_kfunc_btf_id < 1 << 31 else
+            compiler_barrier_kfunc_btf_id - (1 << 32))
+        program.extend(struct.pack(
+            "<BBhi", BPF_CALL, BPF_PSEUDO_KOP_CALL << 4, 0,
+            signed_barrier_btf_id))
+        program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
+        compiler_barrier_entry = compiler_barrier_stub // 8
+
     component_pointer_result_places = {
         place for owner in selected
         for place, provider in direct_sites[owner["id"]].items()
@@ -13074,7 +13117,18 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     "descriptor_identities": portal["descriptor_identities"],
                     "native_fallback": 0,
                 }
-                if source_place in terminal_effect_source_places:
+                if (compiler_barrier_entry is not None and
+                        compiler_barrier_portal(portal)):
+                    displacement = (
+                        compiler_barrier_entry - output_place // 8 - 1)
+                    program[output_place] = BPF_CALL
+                    program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                    struct.pack_into("<i", program, output_place + 4,
+                                     displacement)
+                    binding["binding_kind"] = \
+                        "generated-compiler-barrier-koperation-call-relocation"
+                    binding["koperation_payload"] = COMPILER_BARRIER_PAYLOAD
+                elif source_place in terminal_effect_source_places:
                     binding["binding_kind"] = \
                         "generated-terminal-effect-koperation-call-relocation"
                     binding["source_relation_identity"] = \
@@ -16624,6 +16678,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         args.cpu, percpu["percpu_delta"], args.root,
         runtime_constant_relations=llvm_runtime_constant_relations(llvm_paths),
         bounded_memset_kfunc_btf_id=args.bounded_memset_kfunc_btf_id,
+        compiler_barrier_kfunc_btf_id=args.compiler_barrier_kfunc_btf_id or 0,
         llvm_abi_profiles=llvm_abi_profiles,
         llvm_external_function_declarations=
             llvm_external_declarations(llvm_paths))
@@ -17115,6 +17170,9 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
     parser.add_argument("--pointer-provenance")
     parser.add_argument("--bounded-memset-kfunc-btf-id",
                         type=int)
+    parser.add_argument("--compiler-barrier-kfunc-btf-id", type=int,
+                        help="BTF id of bpf_ebpfos_kprog_compiler_barrier, so "
+                             "portal calls to Linux's barrier() lower to it")
     parser.add_argument("--btf-global-functions", action="store_true",
                         help="experimentally attach scalar global FUNC BTF")
     parser.add_argument(
