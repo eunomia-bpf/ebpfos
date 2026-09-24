@@ -222,11 +222,33 @@ exit:
   ret void
 }}
 """
-    if source not in {"llvm.memcpy.p0.p0.i64", "llvm.memmove.p0.p0.i64"}:
+    if source == "llvm.memcpy.p0.p0.i64":
+        # Runtime pointer-to-integer alignment checks erase BPF pointer
+        # provenance. memcpy has no overlap requirement, so a typed byte
+        # copy is correct at every alignment without scalarizing either
+        # pointer.
+        return f"""\
+define dso_local void @{symbol}(ptr %destination, ptr %source, i64 %length, i1 %isvolatile) {{
+entry:
+  br label %condition
+condition:
+  %index = phi i64 [ 0, %entry ], [ %next, %body ]
+  %done = icmp uge i64 %index, %length
+  br i1 %done, label %exit, label %body
+body:
+  %source.byte = getelementptr i8, ptr %source, i64 %index
+  %value = load volatile i8, ptr %source.byte, align 1
+  %destination.byte = getelementptr i8, ptr %destination, i64 %index
+  store volatile i8 %value, ptr %destination.byte, align 1
+  %next = add i64 %index, 1
+  br label %condition
+exit:
+  ret void
+}}
+"""
+    if source != "llvm.memmove.p0.p0.i64":
         fail(f"unsupported canonical memory provider: {source}")
-    direction = ("icmp eq i1 false, true"
-                 if source == "llvm.memcpy.p0.p0.i64" else
-                 "icmp ugt ptr %destination, %source")
+    direction = "icmp ugt ptr %destination, %source"
     return f"""\
 define dso_local void @{symbol}(ptr %destination, ptr %source, i64 %length, i1 %isvolatile) {{
 entry:
