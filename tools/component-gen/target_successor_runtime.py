@@ -5917,6 +5917,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             "resolution": "llvm-published-boot-object-" + binding["role"],
             "published_object": binding, "percpu_translation": False, "native_fallback": 0})
 
+    # Native code and its translated instruction stream must exist before
+    # page-table geometry and resource authority are planned.
+    fault_sink = placed_fault_sink(buffer, runtime_symbol_by_name)
+    upstream_jit_native = place_upstream_jit_native(
+        args, buffer, segments, virtual_base, fault_sink is not None)
+
     idt_offset = idt_lineage["idt_virtual_address"] - virtual_base
     if idt_offset & (PAGE_BYTES - 1):
         fail("compiled successor IDT is not page aligned")
@@ -6038,7 +6044,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                  value["permissions"] == "rx")):
             kind = 1
         elif (name == "successor-x86-portals" or
-              (name.startswith("successor-executor:") and
+              (name.startswith((
+                  "successor-executor:", "successor-upstream-jit-native")) and
                value["permissions"] == "rx")):
             kind = 2
         elif name in {"successor-executor-bpf-stack", "successor-cpu-stacks"}:
@@ -6901,11 +6908,6 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         "donor_resource": False, "native_fallback": 0,
         "published": False,
     }
-    # Whether a placed program may be entered depends on whether this image
-    # can fix up its faults, so the sink is decided before the placement is.
-    fault_sink = placed_fault_sink(buffer, runtime_symbol_by_name)
-    upstream_jit_native = place_upstream_jit_native(
-        args, buffer, segments, virtual_base, fault_sink is not None)
     placed_fault_publication = None
     if upstream_jit_native is not None:
         placed_members = upstream_jit_native.get("members",
