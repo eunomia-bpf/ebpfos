@@ -457,6 +457,18 @@ def check_direct_jit_launch() -> None:
             pass
         else:
             raise AssertionError("substituted JIT launch request was admitted")
+        members = [
+            {"entry_image_address": 0x3000, "insnsi_image_address": 0x4000},
+            {"entry_image_address": 0x5000, "insnsi_image_address": 0x6000},
+        ]
+        programs = [{"component_identity": "other"},
+                    {"component_identity": identity}]
+        assert RUNTIME.direct_jit_launch(
+            None, None, {"members": members}, {"id": identity}, programs) == {
+                "entry": 0x5000, "insnsi": 0x6000}
+        assert RUNTIME.direct_jit_launch(
+            None, None, {"members": members}, {"id": "missing"},
+            programs) is None
 
 
 def main() -> int:

@@ -1333,11 +1333,20 @@ def publish_upstream_jit_programs(
 def direct_jit_launch(request_path: str | None,
                       binding: Mapping[str, Any] | None,
                       placed: Mapping[str, Any] | None,
-                      launch_component: Mapping[str, Any]) \
+                      launch_component: Mapping[str, Any],
+                      programs: Sequence[Mapping[str, Any]] | None = None) \
         -> dict[str, int] | None:
-    """Use a single verified launch entry only when its existing root agrees."""
+    """Select the verified launch entry from its existing program placement."""
+    if placed is not None and "members" in placed:
+        for program, record in zip(programs or (), placed["members"]):
+            if program["component_identity"] == launch_component["id"]:
+                return {
+                    "entry": record["entry_image_address"],
+                    "insnsi": record["insnsi_image_address"],
+                }
+        return None
     if (not request_path or binding is None or placed is None or
-            "members" in placed or not placed.get("entry_capable") or
+            not placed.get("entry_capable") or
             not binding.get("upstream_execution_claim_allowed") or
             binding.get("projected_call_sites") != 0):
         return None
@@ -5989,11 +5998,12 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     fault_sink = placed_fault_sink(buffer, runtime_symbol_by_name)
     upstream_jit_native = place_upstream_jit_native(
         args, buffer, segments, virtual_base, fault_sink is not None)
-    jit_launch = direct_jit_launch(
-        getattr(args, "upstream_jit_request", None),
-        upstream_binding, upstream_jit_native, busybox_launch_component)
     publish_upstream_jit_programs(
         buffer, executor_names, entrypoint_programs, upstream_jit_native)
+    jit_launch = direct_jit_launch(
+        getattr(args, "upstream_jit_request", None),
+        upstream_binding, upstream_jit_native, busybox_launch_component,
+        entrypoint_programs)
     placed_fault_publication = None
     if upstream_jit_native is not None and fault_sink is not None:
         placed_members = upstream_jit_native.get("members",
