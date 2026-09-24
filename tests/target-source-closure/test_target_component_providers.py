@@ -100,6 +100,10 @@ def main() -> int:
     assert "%backing = alloca" not in ir
     assert "__ebpfos_component_vararg_backing_" in ir
     assert 'section ".data..percpu", align 16' in ir
+    move_ir = PROVIDERS.memory_provider("memory_move", "llvm.memmove.p0.p0.i64")
+    assert "ptrtoint ptr %destination" not in move_ir
+    assert "ptrtoint ptr %source" not in move_ir
+    assert "load volatile i8" in move_ir
 
     with tempfile.TemporaryDirectory(prefix="ebpfos-provider-test-") as directory:
         source = pathlib.Path(directory) / "providers.ll"

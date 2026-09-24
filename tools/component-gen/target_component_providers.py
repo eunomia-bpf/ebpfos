@@ -220,29 +220,12 @@ exit:
     return f"""\
 define dso_local void @{symbol}(ptr %destination, ptr %source, i64 %length, i1 %isvolatile) {{
 entry:
-  %destination.bits = ptrtoint ptr %destination to i64
-  %source.bits = ptrtoint ptr %source to i64
-  %align.bits = or i64 %destination.bits, %source.bits
-  %align.low = and i64 %align.bits, 7
-  %aligned = icmp eq i64 %align.low, 0
   %backward = {direction}
   br i1 %backward, label %backward.entry, label %forward.entry
 forward.entry:
-  br i1 %aligned, label %forward.word.condition, label %forward.byte.condition
-forward.word.condition:
-  %forward.word.index = phi i64 [ 0, %forward.entry ], [ %forward.word.next, %forward.word.body ]
-  %forward.remaining = sub i64 %length, %forward.word.index
-  %forward.word.ready = icmp uge i64 %forward.remaining, 8
-  br i1 %forward.word.ready, label %forward.word.body, label %forward.byte.condition
-forward.word.body:
-  %forward.word.source = getelementptr i8, ptr %source, i64 %forward.word.index
-  %forward.word.value = load volatile i64, ptr %forward.word.source, align 8
-  %forward.word.target = getelementptr i8, ptr %destination, i64 %forward.word.index
-  store volatile i64 %forward.word.value, ptr %forward.word.target, align 8
-  %forward.word.next = add i64 %forward.word.index, 8
-  br label %forward.word.condition
+  br label %forward.byte.condition
 forward.byte.condition:
-  %forward.byte.index = phi i64 [ 0, %forward.entry ], [ %forward.word.index, %forward.word.condition ], [ %forward.byte.next, %forward.byte.body ]
+  %forward.byte.index = phi i64 [ 0, %forward.entry ], [ %forward.byte.next, %forward.byte.body ]
   %forward.done = icmp uge i64 %forward.byte.index, %length
   br i1 %forward.done, label %exit, label %forward.byte.body
 forward.byte.body:
@@ -253,20 +236,9 @@ forward.byte.body:
   %forward.byte.next = add i64 %forward.byte.index, 1
   br label %forward.byte.condition
 backward.entry:
-  br i1 %aligned, label %backward.word.condition, label %backward.byte.condition
-backward.word.condition:
-  %backward.word.index = phi i64 [ %length, %backward.entry ], [ %backward.word.next, %backward.word.body ]
-  %backward.word.ready = icmp uge i64 %backward.word.index, 8
-  br i1 %backward.word.ready, label %backward.word.body, label %backward.byte.condition
-backward.word.body:
-  %backward.word.next = sub i64 %backward.word.index, 8
-  %backward.word.source = getelementptr i8, ptr %source, i64 %backward.word.next
-  %backward.word.value = load volatile i64, ptr %backward.word.source, align 8
-  %backward.word.target = getelementptr i8, ptr %destination, i64 %backward.word.next
-  store volatile i64 %backward.word.value, ptr %backward.word.target, align 8
-  br label %backward.word.condition
+  br label %backward.byte.condition
 backward.byte.condition:
-  %backward.byte.index = phi i64 [ %length, %backward.entry ], [ %backward.word.index, %backward.word.condition ], [ %backward.byte.next, %backward.byte.body ]
+  %backward.byte.index = phi i64 [ %length, %backward.entry ], [ %backward.byte.next, %backward.byte.body ]
   %backward.done = icmp eq i64 %backward.byte.index, 0
   br i1 %backward.done, label %exit, label %backward.byte.body
 backward.byte.body:
