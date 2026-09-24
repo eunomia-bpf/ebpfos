@@ -1897,9 +1897,14 @@ def arena_pointer_load_casts(
             pass
         elif cls in (0x04, 0x07):
             if code == BPF_MOV64_REG:
+                existing_cast = (destination == source and off == 1
+                                 and immediate == 1)
                 registers[destination] = (
+                    ARENA if existing_cast else
                     PLAIN if source == BPF_REG_FP else registers[source])
-                if source == BPF_REG_FP:
+                if existing_cast:
+                    frames.pop(destination, None)
+                elif source == BPF_REG_FP:
                     frames[destination] = (0, 0)
                 elif source in frames:
                     frames[destination] = frames[source]

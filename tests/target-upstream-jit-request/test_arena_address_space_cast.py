@@ -47,6 +47,16 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
         self.assertEqual(req.arena_pointer_load_casts(deref_program()),
                          [(3, 2)])
 
+    def test_existing_cast_is_not_repeated_but_loaded_word_still_is(self):
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_MOV64_REG, regs_byte(2, 2), 1, 1)
+            + ldx_dword(3, 2, 8)
+            + ldx_dword(0, 3, 16)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(5, 3)])
+
     def test_exit_only_program_has_no_casts(self):
         prog = bytearray(insn(0x95, 0, 0, 0))
         self.assertEqual(req.arena_pointer_load_casts(prog), [])
