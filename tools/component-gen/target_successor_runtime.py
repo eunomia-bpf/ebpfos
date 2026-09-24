@@ -223,6 +223,28 @@ def deferred_upstream_kfunc_relocation(
             "compiler_service_required": False,
             "percpu_translation": False, "native_fallback": 0,
         }
+    if (value["symbol"].startswith("bpf_iter_num_") and
+            value["object_btf_id"] == 0 and
+            value["provider_id"].startswith(
+                "llvm-upstream-numeric-iterator-kfunc:")):
+        # kernel/bpf/bpf_iter.c bpf_iter_num_new/next/destroy place no
+        # pointer or resource in the iterator object; the LLVM lowering
+        # keeps each source loop and its effects in the same frame and
+        # consumes only `bpf_iter_num_next(...) != NULL` as verifier
+        # convergence.  Materialize a non-NULL result in r0, which is the
+        # sole reachable use: `new`'s i32 status and `destroy`'s void
+        # result are discarded by the pass.
+        struct.pack_into("<BBhi", buffer, place, 0xB7, 0x00, 0, 1)
+        return {
+            "id": value["id"], "isa": "bpf", "place": virtual_base + place,
+            "applied_value": 0, "type": value["relocation"],
+            "resolution": "successor-bpf-numeric-iterator-control",
+            "provider_id": value["provider_id"], "symbol": value["symbol"],
+            "kfunc_btf_id": value["kfunc_btf_id"],
+            "object_btf_id": value["object_btf_id"],
+            "compiler_service_required": False,
+            "percpu_translation": False, "native_fallback": 0,
+        }
     return {
         "id": value["id"], "isa": "bpf",
         "place": virtual_base + place,
