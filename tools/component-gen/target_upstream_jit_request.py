@@ -11565,6 +11565,23 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             return None
         return semantics
 
+    def compiler_only_barrier(portal: Mapping[str, Any]) -> bool:
+        semantics = provider_semantics.get(portal.get("provider_id"))
+        return (portal.get("provider_kind") == "verified-koperation-leaf" and
+                portal.get("native_fallback") == 0 and
+                isinstance(semantics, Mapping) and
+                portal.get("semantic_descriptor") == semantics and
+                portal.get("descriptor_identities") ==
+                [semantics.get("descriptor_identity")] and
+                semantics.get("abi") == "direct" and
+                semantics.get("signature") == "void()" and
+                semantics.get("qualifiers") == "sideeffect" and
+                semantics.get("template") == "" and
+                semantics.get("arguments") == [] and
+                semantics.get("constraints") in (
+                    "~{memory},~{dirflag},~{fpsr},~{flags}",
+                    "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"))
+
     def cfg_reachable_with_terminations(
             owner: Mapping[str, Any], terminations: set[int]) -> bool:
         start = owner["arena_offset"]
@@ -12865,6 +12882,12 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                     binding["source_relation_identity"] = \
                         selected_terminal_effects[owner["id"]][
                             "relation"]["identity"]
+                elif compiler_only_barrier(portal):
+                    # Empty inline asm constrains the source compiler only.
+                    # The ordered BPF instruction stream has no runtime effect.
+                    program[output_place:output_place + 8] = \
+                        struct.pack("<BBhi", BPF_JA, 0, 0, 0)
+                    continue
                 elif pointer_result:
                     arena_result = source_place in strict_pointer_koperation_places
                     pointer_target = (pointer_result_word_entry
