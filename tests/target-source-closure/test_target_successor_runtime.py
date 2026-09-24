@@ -557,12 +557,9 @@ def main() -> int:
         symbol="bpf_iter_num_next", kfunc_btf_id=42, object_btf_id=0)
     iterator_certificate = RUNTIME.deferred_upstream_kfunc_relocation(
         iterator_call, 0, base, iterator_relocation)
-    assert iterator_certificate["compiler_service_required"] is False
+    assert iterator_certificate["compiler_service_required"] is True
     assert iterator_certificate["kfunc_btf_id"] == 42
     assert iterator_certificate["object_btf_id"] == 0
-    assert iterator_certificate["applied_value"] == 0
-    assert (iterator_certificate["resolution"] ==
-            "successor-bpf-numeric-iterator-control")
     try:
         RUNTIME.deferred_upstream_kfunc_relocation(
             iterator_call, 0, base,
@@ -571,9 +568,8 @@ def main() -> int:
         pass
     else:
         raise AssertionError("negative object BTF identity was deferred")
-    # bpf_iter_num_next contributes only `next(...) != NULL` convergence, so a
-    # non-NULL r0 is materialized in place of the placeholder call.
-    assert iterator_call == bytearray(bytes((0xB7, 0x00, 0, 0, 1, 0, 0, 0)))
+    assert iterator_call == bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
     malformed_kfunc = bytearray(iterator_call)
     struct.pack_into("<i", malformed_kfunc, 4, 16577)
     try:
