@@ -13611,6 +13611,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     for owner in selected:
         start = owner["arena_offset"]
         body = code[start:start + owner["bytes"]]
+        load_sources = {load["destination_register"]
+                        for load in loads_by_owner[owner["id"]]}
+        guarded_alias = any(guarded_conversions_by_alias.get(alias)
+                            for alias in owner.get("aliases", []))
         for index in range(owner["bytes"] // 8):
             place = start + index * 8
             opcode, registers, offset, immediate = struct.unpack_from(
@@ -13619,6 +13623,17 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 continue
             destination = registers & 15
             source = registers >> 4
+            tagged_lineage = tagged_pointer_lineage_by_owner.get(
+                owner["id"], {}).get(index)
+            if (source not in load_sources and not guarded_alias and
+                    not (tagged_lineage and tagged_lineage[source]) and
+                    not any(
+                        pointer_argument_lineage[owner["id"]][
+                            binding["argument_register"]].get(place, 0) &
+                        (1 << source)
+                        for binding in pointer_argument_bindings_by_callee[
+                            owner["id"]])):
+                continue
             if (not pointer_copy_is_integerized(body, index, destination) or
                     register_result_is_dereferenced(
                         owner, place, destination)):
