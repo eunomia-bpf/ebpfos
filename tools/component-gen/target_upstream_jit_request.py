@@ -1670,8 +1670,9 @@ def arena_pointer_load_casts(
         # the fall-through (verifier.c CFG check), so a callee's fallthrough
         # continues at the next body, never inside another body.
         step = 2 if code == BPF_LDDW else 1
-        following = min((candidate for candidate in entry_order
-                         if candidate > index), default=None)
+        next_entry = bisect.bisect_right(entry_order, index)
+        following = (entry_order[next_entry]
+                     if next_entry < len(entry_order) else None)
         if following is not None and index + step >= following:
             return [index + step, following]
         return [index + step]
