@@ -362,6 +362,38 @@ class ComponentVerifierUnitTest(unittest.TestCase):
         self.assertEqual(manifest["unlowered_call_relocations"],
                          {"generated-component-call-relocation": 1})
 
+    def test_final_cfg_prunes_uncalled_members_and_rebases_calls(self):
+        # A dead member following EXIT is not a subprogram call target.
+        program = bytearray(b"".join((
+            instruction(request.BPF_CALL, request.BPF_PSEUDO_CALL << 4,
+                        immediate=3),
+            instruction(request.BPF_EXIT),
+            instruction(request.BPF_MOV64_IMM, immediate=7),
+            instruction(request.BPF_EXIT),
+            instruction(request.BPF_EXIT),
+        )))
+        layout = [
+            {"component_identity": "sha256:root",
+             "unit_entry_instruction": 0, "packed_instructions": 2},
+            {"component_identity": "sha256:dead",
+             "unit_entry_instruction": 2, "packed_instructions": 2},
+            {"component_identity": "sha256:callee",
+             "unit_entry_instruction": 4, "packed_instructions": 1},
+        ]
+        unit, restoration, kept, calls = \
+            request.prune_unreachable_unit_members(
+                program, list(range(5)), 0, layout, [], set())
+        self.assertEqual(restoration, [0, 1, 4])
+        self.assertEqual([entry["component_identity"] for entry in kept],
+                         ["sha256:root", "sha256:callee"])
+        self.assertEqual(kept[1]["unit_entry_instruction"], 2)
+        self.assertEqual(calls, [])
+        self.assertEqual(
+            unit, instruction(request.BPF_CALL,
+                              request.BPF_PSEUDO_CALL << 4, immediate=1) +
+                  instruction(request.BPF_EXIT) +
+                  instruction(request.BPF_EXIT))
+
     def test_rejected_call_does_not_leave_orphan_subprogram_body(self):
         # Restoring root -> callee would close a real cycle with callee ->
         # root. The callee is not reachable after that restore is rejected;

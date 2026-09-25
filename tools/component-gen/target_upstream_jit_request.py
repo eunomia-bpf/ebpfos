@@ -776,6 +776,109 @@ def clone_fall_through_successors(
     fail("component verifier unit fall-through repair did not converge")
 
 
+def prune_unreachable_unit_members(
+        program: bytearray, restoration: list[int],
+        adapter_instructions: int, layout: list[dict[str, Any]],
+        call_sites: list[int], kfunc_instructions: Collection[int]
+        ) -> tuple[bytearray, list[int], list[dict[str, Any]], list[int]]:
+    """Remove whole members the final emitted BPF control flow never enters."""
+    count = len(program) // 8
+    if len(restoration) + adapter_instructions != count:
+        fail("component verifier unit restoration map is incomplete")
+    kfuncs = set(kfunc_instructions)
+    reachable: set[int] = set()
+    pending = [0]
+    while pending:
+        instruction = pending.pop()
+        if instruction in reachable:
+            continue
+        if not 0 <= instruction < count:
+            fail("component verifier unit control flow leaves program")
+        reachable.add(instruction)
+        opcode, registers, offset, immediate = struct.unpack_from(
+            "<BBhi", program, instruction * 8)
+        if opcode == BPF_LDDW:
+            if instruction + 1 >= count or program[(instruction + 1) * 8]:
+                fail("component verifier unit has truncated wide immediate")
+            reachable.add(instruction + 1)
+            pending.append(instruction + 2)
+        elif opcode == BPF_EXIT:
+            continue
+        elif opcode & 0x07 in (BPF_JMP, BPF_JMP32):
+            operation = opcode & 0xf0
+            if operation == 0x80:
+                pending.append(instruction + 1)
+                if (opcode == BPF_CALL and
+                        registers >> 4 == BPF_PSEUDO_CALL and
+                        instruction not in kfuncs):
+                    pending.append(instruction + 1 + immediate)
+            elif operation == 0x90:
+                continue
+            else:
+                pending.append(instruction + 1 +
+                               (immediate if opcode == BPF_JA32 else offset))
+                if operation:
+                    pending.append(instruction + 1)
+        else:
+            pending.append(instruction + 1)
+    if len(reachable) == count:
+        return program, restoration, layout, call_sites
+    if any(value not in reachable for value in range(adapter_instructions)):
+        fail("component verifier unit adapter is not fully reachable")
+    ordered_layout = sorted(layout, key=lambda value: value[
+        "unit_entry_instruction"])
+    kept = list(range(adapter_instructions))
+    cursor = adapter_instructions
+    remaining_layout = []
+    for record in ordered_layout:
+        start = record["unit_entry_instruction"]
+        end = start + record["packed_instructions"]
+        if start != cursor or end > count:
+            fail("component verifier unit layout does not partition program")
+        cursor = end
+        live = sum(value in reachable for value in range(start, end))
+        if not live:
+            continue
+        if live != end - start:
+            fail("component verifier unit has partially unreachable member")
+        remaining_layout.append(record)
+        kept.extend(range(start, end))
+    if cursor != count:
+        fail("component verifier unit layout does not partition program")
+    moved = {old: new for new, old in enumerate(kept)}
+    output = bytearray(b"".join(
+        program[old * 8:(old + 1) * 8] for old in kept))
+    for old, new in moved.items():
+        opcode, registers, offset, immediate = struct.unpack_from(
+            "<BBhi", program, old * 8)
+        if (opcode == BPF_CALL and
+                registers >> 4 == BPF_PSEUDO_CALL and old not in kfuncs):
+            target = old + 1 + immediate
+            if target not in moved:
+                fail("component verifier unit pruned a live call target")
+            struct.pack_into("<i", output, new * 8 + 4,
+                             moved[target] - new - 1)
+        elif (opcode & 0x07 in (BPF_JMP, BPF_JMP32) and
+              opcode & 0xf0 not in (0x80, 0x90)):
+            target = old + 1 + (immediate if opcode == BPF_JA32 else offset)
+            if target not in moved:
+                fail("component verifier unit pruned a live jump target")
+            displacement = moved[target] - new - 1
+            if opcode == BPF_JA32:
+                struct.pack_into("<i", output, new * 8 + 4, displacement)
+            else:
+                if not -0x8000 <= displacement <= 0x7fff:
+                    fail("component verifier unit jump displacement overflows")
+                struct.pack_into("<h", output, new * 8 + 2, displacement)
+    return (output,
+            [restoration[old - adapter_instructions]
+             for old in kept if old >= adapter_instructions],
+            [{**record, "unit_entry_instruction":
+              moved[record["unit_entry_instruction"]]}
+             for record in remaining_layout],
+            [moved[site] for site in call_sites if site in moved])
+
+
 def unit_admissible_closure(program: bytes,
                             by_identity: Mapping[str, Mapping[str, Any]],
                             by_entry: Mapping[int, str],
@@ -1343,6 +1446,27 @@ def _component_verifier_unit(
      fall_through_repair) = clone_fall_through_successors(
         output, restoration, adapter_instructions, unit_layout,
         restored_component_calls, unit_kfunc_instructions)
+    unit_kfunc_instructions = {
+        adapter_instructions + offset
+        for offset, old_instruction in enumerate(restoration)
+        if old_instruction in kfuncs}
+    (output, restoration, unit_layout,
+     restored_component_calls) = prune_unreachable_unit_members(
+        output, restoration, adapter_instructions, unit_layout,
+        restored_component_calls, unit_kfunc_instructions)
+    unit_kfunc_instructions = {
+        adapter_instructions + offset
+        for offset, old_instruction in enumerate(restoration)
+        if old_instruction in kfuncs}
+    remaining = {}
+    for offset, old_instruction in enumerate(restoration):
+        opcode, registers, _, immediate = struct.unpack_from(
+            "<BBhi", output, (adapter_instructions + offset) * 8)
+        if (opcode == BPF_CALL and registers >> 4 == 0 and
+                immediate == BPF_FUNC_KTIME_GET_NS):
+            record = relocation_by_instruction.get(old_instruction) or {}
+            kind = record.get("binding_kind", "unrecorded")
+            remaining[kind] = remaining.get(kind, 0) + 1
     final_entries = kernel_subprogram_entries(
         bytes(output), unit_kfunc_instructions)
     for end in final_entries[1:] + [len(output) // 8]:
@@ -1357,7 +1481,7 @@ def _component_verifier_unit(
         "restored_component_calls": sorted(restored_component_calls),
         "unlowered_call_relocations": dict(sorted(remaining.items())),
         "component_identities": [root] + sorted(
-            reached - {root},
+            {value["component_identity"] for value in unit_layout} - {root},
             key=lambda value: by_identity[value]["body_instruction"]),
         "component_layout": unit_layout,
         "instructions": len(output) // 8,
