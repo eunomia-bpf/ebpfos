@@ -1975,22 +1975,28 @@ def arena_pointer_load_casts(
     #   WORD  - an arena address held as a scalar. It must be cast to
     #           PTR_TO_ARENA before it is used as a memory base, otherwise the
     #           dereference is rejected with "invalid mem access 'scalar'".
+    #   ZERO  - a register that is provably the literal 0.  Linux deliberately
+    #           dereferences a null pointer here: ma_pivots() returns NULL for
+    #           a maple_dense node (lib/maple_tree.c:582-583) and
+    #           -fno-delete-null-pointer-checks (kernel/Makefile:925) keeps the
+    #           pivots[0] load (lib/maple_tree.c:2032); the verifier rejects
+    #           that base as "invalid mem access 'scalar'"
+    #           (verifier.c:7189-7192).  Casting it is faithful: the pinned x86
+    #           JIT (bpf_jit_comp.c insn_is_cast_user) returns exactly zero
+    #           when the lower 32 bits are zero, so the dereference still
+    #           faults on NULL exactly as native Linux does.  ZERO is the
+    #           identity of pointer addition, so X + 0 keeps X's class.
     #
     # A WORD is cast lazily, immediately before the instruction that
-    # dereferences it, so a value that is only used arithmetically, compared or
-    # stored as data keeps its exact 64-bit value (the imm==1 cast compiles to
-    # a 32-bit move, which would truncate such a value). This is recursive:
-    # the current-task word yields the task pointer, whose ->cred field is
-    # itself such a word.
-    PLAIN, MPV, ARENA, WORD, MIXED = 0, 1, 2, 3, 4
-    addressable = (MPV, ARENA, WORD, MIXED)
+    PLAIN, MPV, ARENA, WORD, MIXED, ZERO = 0, 1, 2, 3, 4, 5
+    addressable = (MPV, ARENA, WORD, MIXED, ZERO)
     FRAME_UNKNOWN = 1 << 60
     STATE_LEN = 11
     # Stack facts carry a frame depth.  A pseudo-callee can legally receive a
     # pointer into its caller's frame, and Linux preserves the spilled pointer
     # type reached through that argument.
     EMPTY = (tuple([PLAIN] * STATE_LEN), (), ())
-    RANKS = {PLAIN: 0, WORD: 1, MPV: 2, ARENA: 3, MIXED: 4}
+    RANKS = {PLAIN: 0, ZERO: 1, WORD: 2, MPV: 3, ARENA: 4, MIXED: 5}
 
     def merge_class(left: int, right: int) -> int:
         """Join address classes without hiding a verifier-visible mismatch.
@@ -1999,13 +2005,19 @@ def arena_pointer_load_casts(
         reached with two different addressable classes therefore needs an
         explicit address-space cast even though either class is independently
         dereferenceable.  Keep that fact as MIXED instead of selecting the
-        stronger class and losing the required normalization.
+        stronger class and losing the required normalization.  ZERO joins with
+        any other non-plain class to that class, and every non-plain class
+        needs a cast at a dereference, so no join loses a required cast.
         """
         if left == right:
             return left
         if left == PLAIN:
             return right
         if right == PLAIN:
+            return left
+        if left == ZERO:
+            return right
+        if right == ZERO:
             return left
         return MIXED
 
@@ -2148,21 +2160,35 @@ def arena_pointer_load_casts(
                     frames[destination] = frames[source]
                 else:
                     frames.pop(destination, None)
-            elif code == BPF_MOV64_IMM:
-                registers[destination] = PLAIN
+            elif code in (BPF_MOV64_IMM, BPF_MOV32_IMM):
+                # A literal zero is how the C front end writes the null
+                # pointer Linux still dereferences (see ZERO above).
+                registers[destination] = ZERO if immediate == 0 else PLAIN
                 frames.pop(destination, None)
             elif (code & 0xf0) in (0x00, 0x10, 0x40, 0x50, 0xa0):
                 # ADD/SUB/OR/AND/XOR preserve the address meaning of their
                 # inputs, so propagate the strongest operand class (implicit).
+                # A provable literal zero is the identity of that arithmetic,
+                # so it must not promote the result: "scalar + 0" and
+                # "frame-pointer + 0" stay scalars.  Without this, the ADD
+                # below would turn the caller-frame pointer in
+                # test_dynamic_callee_store_marks_caller_frame_pointer_word
+                # into a WORD, and the cast inserted for it would truncate the
+                # stack frame pointer to 32 bits.
+                operands = (registers[source], registers[destination])
                 best = PLAIN
-                for candidate in (registers[source], registers[destination]):
+                for candidate in operands:
                     if candidate == MIXED:
                         best = MIXED
                     elif candidate in (MPV, ARENA) and best != MIXED:
                         best = candidate
                     elif candidate == WORD and best == PLAIN:
                         best = WORD
-                registers[destination] = best
+                if code & 0x08:
+                    zero_result = operands[0] == ZERO and operands[1] == ZERO
+                else:
+                    zero_result = immediate == 0 and operands[1] == ZERO
+                registers[destination] = ZERO if zero_result else best
                 if destination in frames:
                     if not (code & 0x08) and (code & 0xf0) in (0x00, 0x10):
                         depth, displacement = frames[destination]
@@ -2243,7 +2269,7 @@ def arena_pointer_load_casts(
                 # base.  Its addressed slot class describes the loaded value,
                 # not the base itself, and is consumed by transfer().
                 base = PLAIN if frame is not None else state[0][register]
-                if base in (WORD, MIXED) and (index, register) not in seen:
+                if base in (WORD, MIXED, ZERO) and (index, register) not in seen:
                     seen.add((index, register))
                     found.append((index, register))
             outgoing = transfer(index, state)
@@ -2376,7 +2402,7 @@ def arena_pointer_load_casts(
         if register is not None and register != BPF_REG_FP:
             frame = dict(state[2]).get(register)
             base = PLAIN if frame is not None else state[0][register]
-            if base in (WORD, MIXED):
+            if base in (WORD, MIXED, ZERO):
                 contextual_found.add((index, register))
 
         if instructions[index][0] == BPF_EXIT and context:

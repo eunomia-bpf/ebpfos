@@ -62,14 +62,52 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
         self.assertEqual(req.arena_pointer_load_casts(prog), [])
 
     def test_plain_scalar_base_needs_no_cast(self):
-        # r2 is an immediate scalar, not an arena word: no cast.
+        # r2 is a nonzero immediate scalar, not an arena word: no cast.
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_MOV64_IMM, 2, 0, 7)
+            + ldx_dword(1, 2, 8)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
+    def test_literal_null_base_is_cast(self):
+        # Linux deliberately dereferences a null pointer here: ma_pivots()
+        # returns NULL for a maple_dense node (lib/maple_tree.c:582-583) and
+        # -fno-delete-null-pointer-checks (kernel/Makefile:925) keeps the
+        # pivots[0] load (lib/maple_tree.c:2032, in mtree_range_walk).  The
+        # verifier rejects that base as "invalid mem access 'scalar'"
+        # (verifier.c:7189-7192), so the literal-zero base must be cast.
         prog = bytearray(
             mpv_pair(1)
             + ldx_dword(2, 1, 0)
             + insn(req.BPF_MOV64_IMM, 2, 0, 0)
             + ldx_dword(1, 2, 8)
             + insn(0x95, 0, 0, 0))
-        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(4, 2)])
+
+    def test_literal_zero_is_arithmetic_identity(self):
+        # "scalar + 0" is still a scalar: the zero must not promote the other
+        # operand, or the promoted base would receive a cast that truncates it
+        # to 32 bits.  "0 + 0" stays a provable zero and is cast on use.
+        plain_plus_zero = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_MOV64_IMM, 2, 0, 7)
+            + insn(req.BPF_MOV64_IMM, 3, 0, 0)
+            + insn(req.BPF_ADD64_REG, regs_byte(3, 2), 0, 0)
+            + ldx_dword(1, 2, 8)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(plain_plus_zero), [])
+        zero_plus_zero = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_MOV64_IMM, 2, 0, 0)
+            + insn(req.BPF_MOV64_IMM, 3, 0, 0)
+            + insn(req.BPF_ADD64_REG, regs_byte(3, 2), 0, 0)
+            + ldx_dword(1, 2, 8)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(zero_plus_zero), [(6, 2)])
 
     def test_slot2_map_value_word_dereference_is_found(self):
         # The strcmp exec path passes a word loaded through the slot-2
@@ -82,6 +120,26 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
             + ldx_dword(1, 2, 0)
             + insn(0x95, 0, 0, 0))
         self.assertEqual(req.arena_pointer_load_casts(prog), [(3, 2)])
+
+    def test_literal_null_base_lowering_inserts_addr_space_cast(self):
+        # The emitted cast is MOV64_REG dst,dst with off=BPF_ADDR_SPACE_CAST
+        # and imm=1, immediately before the null-base dereference.  The JIT's
+        # insn_is_cast_user returns exactly zero for a zero lower word, so the
+        # dereference still faults on NULL as in native Linux.
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_MOV64_IMM, 2, 0, 0)
+            + ldx_dword(1, 2, 8)
+            + insn(0x95, 0, 0, 0))
+        cast_count, old_to_new, _landing = req.apply_arena_pointer_lowering(
+            prog, 5)
+        # old_to_new[4] is the deref (old index 3 is the LDDW high half), so
+        # the cast sits one slot before it.
+        self.assertEqual(struct.unpack_from(
+            '<BBhi', prog, (old_to_new[4] - 1) * 8),
+            (req.BPF_MOV64_REG, regs_byte(2, 2),
+             req.BPF_ADDR_SPACE_CAST, 1))
 
     def test_other_map_value_slots_need_no_cast(self):
         # Slot 3 (pcpu allocation info) and slot 4 (dynamic percpu arena)
