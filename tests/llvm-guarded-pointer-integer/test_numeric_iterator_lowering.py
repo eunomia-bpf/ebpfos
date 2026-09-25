@@ -88,6 +88,35 @@ exit:
         self.assertIn("store volatile i32 7, ptr %object", output)
         self.assertIn("ebpfos.numeric.source_and_iterator", output)
 
+    def test_false_successor_backedge_stops_when_iterator_exhausts(self):
+        count, output = self.lower(r'''
+define i32 @work(i32 %count, ptr %object) {
+entry:
+  %positive = icmp sgt i32 %count, 0
+  br i1 %positive, label %preheader, label %exit
+preheader:
+  %wide = zext i32 %count to i64
+  br label %header
+header:
+  %remaining = phi i64 [ %wide, %preheader ], [ %next, %latch ]
+  %next = add i64 %remaining, -1
+  store volatile i32 7, ptr %object
+  br label %latch
+latch:
+  %done = icmp eq i64 %remaining, 1
+  br i1 %done, label %exit, label %header, !llvm.loop !0
+exit:
+  ret i32 0
+}
+!0 = distinct !{!0, !1}
+!1 = !{!"llvm.loop.mustprogress"}
+''')
+        self.assertEqual(count, 1)
+        self.assertIn("ebpfos.numeric.exhausted", output)
+        self.assertIn("ebpfos.numeric.source_or_exhausted", output)
+        self.assertIn("br i1 %ebpfos.numeric.source_or_exhausted", output)
+        self.assertNotIn("ebpfos.numeric.source_and_iterator", output)
+
     def test_nonunit_progress_is_not_lowered(self):
         count, output = self.lower(r'''
 define i32 @work(i32 %count) {

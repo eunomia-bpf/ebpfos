@@ -9490,9 +9490,19 @@ std::vector<NumericIteratorLowering> lower_numeric_iterator_countdowns(
             builder, llvm_int_ne_predicate, next, LLVMConstNull(pointer),
             "ebpfos.numeric.has_next");
         LLVMValueRef original_condition = LLVMGetOperand(boundary.backedge, 0);
-        LLVMValueRef combined = LLVMBuildAnd(
-            builder, original_condition, has_next,
-            "ebpfos.numeric.source_and_iterator");
+        LLVMValueRef combined;
+        if (boundary.backedge_successor_index == 0) {
+            combined = LLVMBuildAnd(
+                builder, original_condition, has_next,
+                "ebpfos.numeric.source_and_iterator");
+        } else {
+            LLVMValueRef exhausted = LLVMBuildICmp(
+                builder, llvm_int_eq_predicate, next, LLVMConstNull(pointer),
+                "ebpfos.numeric.exhausted");
+            combined = LLVMBuildOr(
+                builder, original_condition, exhausted,
+                "ebpfos.numeric.source_or_exhausted");
+        }
         LLVMSetOperand(boundary.backedge, 0, combined);
 
         // Every edge leaving the cycle gets its own destroy block. Updating
