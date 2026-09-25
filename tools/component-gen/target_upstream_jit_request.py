@@ -11845,7 +11845,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                  compiler_barrier_kfunc_btf_id: int = 0,
                  llvm_abi_profiles: Mapping[str, Mapping[str, Any]] | None = None,
                  llvm_external_function_declarations:
-                     AbstractSet[str] = frozenset()
+                     AbstractSet[str] = frozenset(),
+                 independent_unit_requested: bool = False
                  ) -> tuple[
                      bytes, dict[str, Any]]:
     llvm_abi_profiles = llvm_abi_profiles or {}
@@ -16116,7 +16117,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     verifier_call_frames = maximum_verifier_call_frames(
         bytes(program), sorted(subprogram_entries),
         kfunc_instruction_set, global_entries)
-    if verifier_call_frames > UPSTREAM_MAX_CALL_FRAMES:
+    if (verifier_call_frames > UPSTREAM_MAX_CALL_FRAMES and
+            not independent_unit_requested):
         fail("upstream verifier call-frame limit is exceeded")
     metadata = {
         "root_component_identity": entry["id"],
@@ -17071,7 +17073,9 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         compiler_barrier_kfunc_btf_id=args.compiler_barrier_kfunc_btf_id or 0,
         llvm_abi_profiles=llvm_abi_profiles,
         llvm_external_function_declarations=
-            llvm_external_declarations(llvm_paths))
+            llvm_external_declarations(llvm_paths),
+        independent_unit_requested=(entrypoint_contract_path is not None or
+                                    entrypoint_identity is not None))
     entrypoint_unit = None
     entrypoint_unit_metadata = None
     derived_entrypoint_contract = None
@@ -17113,6 +17117,19 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
             metadata["arenas"].append({
                 "name": "successor-arena-address-space-cast",
                 "slot": arena_slot, "bytes": provenance_arena_bytes})
+        source_kfuncs = {record["instruction"] for record in
+                         metadata["upstream_kfunc_relocations"]}
+        adapter_instructions = entrypoint_unit_metadata[
+            "entry_adapter_instructions"]
+        unit_kfuncs = {adapter_instructions + offset
+                       for offset, source in enumerate(entrypoint_unit_metadata[
+                           "restoration_instruction_map"])
+                       if source in source_kfuncs}
+        if maximum_verifier_call_frames(
+                entrypoint_unit, kernel_subprogram_entries(
+                    entrypoint_unit, unit_kfuncs), unit_kfuncs
+                ) > UPSTREAM_MAX_CALL_FRAMES:
+            fail("upstream verifier call-frame limit is exceeded")
     arena_sizes = [0] * MAX_ARENAS
     for arena in metadata["arenas"]:
         arena_sizes[arena["slot"] - 1] = arena["bytes"]
