@@ -57,6 +57,23 @@ require_precondition "donor kernel grants the guest exit channel (CONFIG_X86_IOP
 	grep -qx 'CONFIG_X86_IOPL_IOPERM=y' "$KERNEL_OUT/.config"
 require_precondition "donor kernel exposes the guest exit device (CONFIG_DEVPORT=y)" \
 	grep -qx 'CONFIG_DEVPORT=y' "$KERNEL_OUT/.config"
+publication_commit=${SELFHOST_SUCCESSOR_COMMIT:-0}
+expect_workload=${SELFHOST_SUCCESSOR_EXPECT_WORKLOAD:-0}
+case "$expect_workload" in
+	0) workload_monitor_arg= ;;
+	1) workload_monitor_arg=--expect-successor-workload ;;
+	*) echo "invalid SELFHOST_SUCCESSOR_EXPECT_WORKLOAD" >&2; exit 2 ;;
+esac
+# A workload oracle is only observable after root publication commits: only the
+# committed path runs the publication monitor, and only the monitor reads the
+# successor task's own UART and termination state.  A declared workload in the
+# returning physical-stage path would otherwise skip that monitor entirely and
+# still emit the workload pass token, so refuse the combination before the run
+# creates any result path.
+if test "$expect_workload" = 1 && test "$publication_commit" != 1; then
+	printf 'selfhost-successor-stage: a declared workload requires SELFHOST_SUCCESSOR_COMMIT=1\n' >&2
+	exit 2
+fi
 mkdir -p "$EXIT_STAGE/root"
 magic=$(od -An -tx1 -N2 "$INITRAMFS" | tr -d ' \n')
 case "$magic" in
@@ -395,16 +412,6 @@ grep -F "upstream_compiler_relocations_deferred=$deferred_compiler_relocations "
 successor_image_bytes=$(stat -c %s "$RUNTIME/successor-runtime.bin")
 successor_reserve_mib=$(( (successor_image_bytes + 1048575) / 1048576 ))
 successor_reserve="ebpfos_successor=${successor_reserve_mib}M@32M"
-publication_commit=${SELFHOST_SUCCESSOR_COMMIT:-0}
-expect_workload=${SELFHOST_SUCCESSOR_EXPECT_WORKLOAD:-0}
-if test -n "${SELFHOST_SUCCESSOR_BUSYBOX_ECHO:-}"; then
-	expect_workload=1
-fi
-case "$expect_workload" in
-	0) workload_monitor_arg= ;;
-	1) workload_monitor_arg=--expect-successor-workload ;;
-	*) echo "invalid SELFHOST_SUCCESSOR_EXPECT_WORKLOAD" >&2; exit 2 ;;
-esac
 if test "$publication_commit" = 1; then
 	# AF_UNIX paths are limited to 107 usable bytes on Linux.  Evidence paths
 	# intentionally carry the milestone identity and can exceed that limit, so
@@ -541,7 +548,7 @@ fi
 	printf 'boot_mm_roots=%s\n' "$boot_mm_roots"
 	printf 'handoff_bridge_roots=%s\n' "$handoff_bridge_roots"
 	printf 'cpus=4\nphysical_stage=PASS\n'
-	if test "$publication_commit" = 1; then
+	if test "$expect_workload" = 1; then
 		printf 'business_oracle=PASS\n'
 	else
 		printf 'business_oracle=NOT_EXECUTED\n'

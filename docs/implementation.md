@@ -3003,8 +3003,8 @@ unmodified. They apply unchanged to the frame returned by a real executor call.
 2. Successor image plus real four-vCPU KVM `/bin/busybox echo EBPFOS` PASS.
    Oracle: a fresh real four-vCPU successor run with guest UART `EBPFOS`,
    continued execution after `exit_group`, and the publication monitor
-   `EBPFOS_SELFHOST_SUCCESSOR_BUSYBOX_ECHO_KVM_PASS` result supported by raw
-   serial output and monitor samples in `results/<run>/busybox-oracle.json`.
+   `EBPFOS_SELFHOST_SUCCESSOR_WORKLOAD_KVM_PASS` result supported by raw
+   serial output and monitor samples in `results/<run>/workload-oracle.json`.
    The upstream-JIT compiler gate emits `status=completed` and an artifact;
    that compiler-only result is not BusyBox success. Commit and push the
    workload evidence and artifacts.

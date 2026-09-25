@@ -19,12 +19,23 @@ BUILD_ROOT=${SELFHOST_SUCCESSOR_BUILD_ROOT:-$RUNS/build}
 ROLE_UNIT_DIR=${SELFHOST_SUCCESSOR_ROLE_UNIT_DIR:-}
 
 test -s "$FIXTURES"
+# Each id becomes a result path and a Make variable, so an id carrying
+# whitespace would split into several bogus workloads and a duplicated id would
+# run the same workload twice into the same result directory.  Reject both here,
+# where the fixture is still the only thing being trusted, and emit one id per
+# line so no read below depends on their not containing spaces.
 workloads=$(python3 -c '
 import json, sys
 value = json.load(open(sys.argv[1], encoding="utf-8"))
 assert value.get("artifact_kind") == "ebpfos-successor-workload-fixtures"
 assert value.get("runtime_proof") is False
-print(" ".join(item["id"] for item in value["workloads"]))
+ids = [item["id"] for item in value["workloads"]]
+for workload in ids:
+    assert isinstance(workload, str) and workload
+    assert not any(character.isspace() for character in workload)
+    assert not workload.startswith("-")
+assert len(set(ids)) == len(ids)
+sys.stdout.write("".join(f"{workload}\n" for workload in ids))
 ' "$FIXTURES")
 test -n "$workloads"
 

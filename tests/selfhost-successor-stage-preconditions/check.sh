@@ -93,6 +93,22 @@ set -e
 test "$status" -eq 1
 test "$(tail -n 1 "$tmp/stderr")" = "invalid successor mapped_pages"
 
+# A declared workload is only observable through the publication monitor, which
+# runs only on the committed path.  Asking for workload evidence without a
+# committing run would otherwise return the returning-path pass token with no
+# workload oracle at all, so it must be refused before a result path exists.
+set +e
+SELFHOST_KVM_DEVICE=/dev/null \
+SELFHOST_SUCCESSOR_EXPECT_WORKLOAD=1 SELFHOST_SUCCESSOR_COMMIT=0 \
+	"$root/scripts/run-selfhost-successor-stage-qemu.sh" \
+	"$native/kernel" "$native/initramfs" "$native/result-half-armed" \
+	"$native/runtime" "$native/contract" >"$tmp/stdout" 2>"$tmp/stderr"
+status=$?
+set -e
+test "$status" -eq 2
+test "$(cat "$tmp/stderr")" = "selfhost-successor-stage: a declared workload requires SELFHOST_SUCCESSOR_COMMIT=1"
+test ! -s "$tmp/stdout"
+test ! -e "$native/result-half-armed"
 set +e
 make -s -C "$root" selfhost-successor-component-inputs \
 	SELFHOST_SUCCESSOR_ENTRYPOINT_ROLE_CONTRACT="$tmp/missing-roles" \

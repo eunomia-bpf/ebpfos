@@ -108,4 +108,23 @@ test "$status" -ne 0
 test ! -s "$log"
 ! grep -q EBPFOS_KVM_TEST_BUSYBOX_PASS "$tmp/stdout"
 
+# An id carrying whitespace would word-split into several bogus workloads, and a
+# duplicated id would run the same workload twice into one result directory.
+# Both are fixture defects, so the gate must refuse without invoking a stage.
+for malformed in \
+	'[{"id":"busybox echo"}]' \
+	'[{"id":"busybox-echo"},{"id":"busybox-echo"}]' \
+	'[{"id":""}]'; do
+	: >"$log"
+	printf '{"artifact_kind":"ebpfos-successor-workload-fixtures","runtime_proof":false,"workloads":%s}\n' \
+		"$malformed" >"$fixtures"
+	set +e
+	run >"$tmp/stdout" 2>"$tmp/stderr"
+	status=$?
+	set -e
+	test "$status" -ne 0
+	test ! -s "$log"
+	! grep -q EBPFOS_KVM_TEST_BUSYBOX_PASS "$tmp/stdout"
+done
+
 printf 'EBPFOS_KVM_TEST_BUSYBOX_WIRING_PASS workloads=2 fail_closed=1 pinned=1\n'

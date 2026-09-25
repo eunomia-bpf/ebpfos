@@ -75,7 +75,7 @@ Purpose: a tiny, factual handoff removed the instant a busybox echo PASS lands
   - `scripts/run-selfhost-successor-stage-qemu.sh` + publication monitor are
     the BusyBox KVM gate; BusyBox echoes live in
     `/bin/busybox echo` (already in the backend initramfs) as
-    `EBPFOS_SELFHOST_SUCCESSOR_BUSYBOX_ECHO_KVM_PASS`.
+    `EBPFOS_SELFHOST_SUCCESSOR_WORKLOAD_KVM_PASS`.
 
 ## Env facts that just bit us
 
