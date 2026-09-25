@@ -42,6 +42,13 @@ BPF_CALL = 0x85
 BPF_MOV64_REG = 0xbf
 BPF_LDDW = 0x18
 BPF_PSEUDO_CALL = 1
+# The canonical numeric-iterator kfuncs and the two verified in-section
+# helper copies the image carries for them.  The names are the published
+# image ABI of target_successor_image, quoted here to keep this module free
+# of a runtime import cycle back into the image producer.
+NUMERIC_ITERATOR_KFUNC_SYMBOLS = (
+    "bpf_iter_num_new", "bpf_iter_num_next", "bpf_iter_num_destroy")
+NUMERIC_ITERATOR_HELPER_PREFIX = "__ebpfos_successor_iter_num_"
 # Must mirror cmd/ebpfos-upstream-jit-compiler.c create_arena_map(): the
 # runtime-layout arena is manifest slot 1 (index 0), mmap'd at
 # EBPFOS_ARENA_BASE + 1 * EBPFOS_ARENA_SLOT_STRIDE. Stored task pointers are
@@ -173,9 +180,35 @@ def bpf_implicit_data_addend(buffer: bytes | bytearray, place: int,
     fail("BPF relocation type has no implicit data-addend semantics")
 
 
+def numeric_iterator_helper_symbol(
+        symbol: str, runtime_symbol_by_name: Mapping[str, Any] | None,
+        section_id: Any) -> Mapping[str, Any] | None:
+    """Select the helper copy hosted by the call site's own section."""
+    if runtime_symbol_by_name is None or not isinstance(section_id, str):
+        return None
+    suffix = symbol.removeprefix("bpf_iter_num_")
+    matches = []
+    for candidate in (NUMERIC_ITERATOR_HELPER_PREFIX + suffix,
+                      NUMERIC_ITERATOR_HELPER_PREFIX + suffix + ".init"):
+        record = runtime_symbol_by_name.get(candidate)
+        if record is None or record.get("section_id") != section_id:
+            continue
+        if (record.get("implementation") != "canonical-bpf" or
+                record.get("symbol_type") != whole_image.STT_FUNC or
+                not isinstance(record.get("bytes"), int) or
+                record["bytes"] <= 0):
+            fail("numeric iterator helper copy is not canonical BPF")
+        matches.append(record)
+    if len(matches) > 1:
+        fail("numeric iterator helper copy is ambiguous")
+    return matches[0] if matches else None
+
+
 def deferred_upstream_kfunc_relocation(
         buffer: bytes | bytearray, place: int, virtual_base: int,
-        value: Mapping[str, Any]) -> dict[str, Any] | None:
+        value: Mapping[str, Any],
+        runtime_symbol_by_name: Mapping[str, Any] | None = None
+        ) -> dict[str, Any] | None:
     """Authenticate one canonical call left for the upstream verifier/JIT."""
     # Pointer-returning kfuncs bind a positive object BTF ID. Control-only
     # kfuncs such as numeric iterators bind no object type and use zero; the
@@ -223,6 +256,35 @@ def deferred_upstream_kfunc_relocation(
             "compiler_service_required": False,
             "percpu_translation": False, "native_fallback": 0,
         }
+    if (value["symbol"] in NUMERIC_ITERATOR_KFUNC_SYMBOLS and
+            value["object_btf_id"] == 0 and
+            value["provider_id"] ==
+            "llvm-upstream-numeric-iterator-kfunc:%s:%d" %
+            (value["symbol"], value["kfunc_btf_id"])):
+        # The image carries the canonical numeric-iterator implementation as
+        # two verified in-section helper copies.  Redirect this call to the
+        # copy hosted by the same executable section instead of deferring it
+        # to the upstream verifier, which the successor executor cannot reach.
+        helper = numeric_iterator_helper_symbol(
+            value["symbol"], runtime_symbol_by_name,
+            value.get("target_section_id"))
+        if helper is not None:
+            delta = helper["virtual_address"] - (virtual_base + place + 8)
+            if delta & 7 or not -(1 << 31) <= delta // 8 < (1 << 31):
+                fail("numeric iterator helper redirect is not instruction aligned")
+            struct.pack_into("<BBhi", buffer, place, BPF_CALL,
+                             BPF_PSEUDO_CALL << 4, 0, delta // 8)
+            return {
+                "id": value["id"], "isa": "bpf",
+                "place": virtual_base + place,
+                "applied_value": delta // 8, "type": value["relocation"],
+                "resolution": "successor-bpf-numeric-iterator-identity",
+                "provider_id": value["provider_id"], "symbol": value["symbol"],
+                "kfunc_btf_id": value["kfunc_btf_id"],
+                "object_btf_id": value["object_btf_id"],
+                "compiler_service_required": False,
+                "percpu_translation": False, "native_fallback": 0,
+            }
     return {
         "id": value["id"], "isa": "bpf",
         "place": virtual_base + place,
@@ -4030,7 +4092,7 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 })
                 continue
         deferred = deferred_upstream_kfunc_relocation(
-            buffer, place, virtual_base, value)
+            buffer, place, virtual_base, value, runtime_symbol_by_name)
         if deferred is not None:
             if portal is not None or provider_record is not None:
                 fail("upstream BTF kfunc relocation has a runtime provider")

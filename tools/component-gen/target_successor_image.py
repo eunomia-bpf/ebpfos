@@ -972,6 +972,251 @@ NUMERIC_ITERATOR_KFUNC_REQUIRED = {
 NUMERIC_ITERATOR_KFUNC_SYMBOLS = (
     "bpf_iter_num_new", "bpf_iter_num_next", "bpf_iter_num_destroy")
 
+# The canonical implementation of the three numeric-iterator kfuncs the
+# upstream BTF provenance pass leaves as relocation-free canonical calls.
+# Two copies are needed because a runtime redirect is an in-section direct
+# call: one for the sites hosted by .text and one for those in .init.text.
+# They are appended to the linked module after the provenance transform so
+# those call sites keep their authenticated kfunc relocations, and they are
+# compiled by the same clang/LLVM path as every other canonical component.
+NUMERIC_ITERATOR_HELPER_IR = """
+%struct.it = type { i32, i32 }
+
+define dso_local i32 @__ebpfos_successor_iter_num_new(ptr noundef %0, i32 noundef %1, i32 noundef %2) {
+  %4 = alloca i32, align 4
+  %5 = alloca ptr, align 8
+  %6 = alloca i32, align 4
+  %7 = alloca i32, align 4
+  store ptr %0, ptr %5, align 8
+  store i32 %1, ptr %6, align 4
+  store i32 %2, ptr %7, align 4
+  %8 = load i32, ptr %6, align 4
+  %9 = load i32, ptr %7, align 4
+  %10 = icmp sgt i32 %8, %9
+  br i1 %10, label %11, label %16
+
+11:                                               ; preds = %3
+  %12 = load ptr, ptr %5, align 8
+  %13 = getelementptr inbounds %struct.it, ptr %12, i32 0, i32 0
+  store i32 0, ptr %13, align 8
+  %14 = load ptr, ptr %5, align 8
+  %15 = getelementptr inbounds %struct.it, ptr %14, i32 0, i32 1
+  store i32 0, ptr %15, align 4
+  store i32 -22, ptr %4, align 4
+  br label %36
+
+16:                                               ; preds = %3
+  %17 = load i32, ptr %7, align 4
+  %18 = sext i32 %17 to i64
+  %19 = load i32, ptr %6, align 4
+  %20 = sext i32 %19 to i64
+  %21 = sub nsw i64 %18, %20
+  %22 = icmp sgt i64 %21, 8388608
+  br i1 %22, label %23, label %28
+
+23:                                               ; preds = %16
+  %24 = load ptr, ptr %5, align 8
+  %25 = getelementptr inbounds %struct.it, ptr %24, i32 0, i32 0
+  store i32 0, ptr %25, align 8
+  %26 = load ptr, ptr %5, align 8
+  %27 = getelementptr inbounds %struct.it, ptr %26, i32 0, i32 1
+  store i32 0, ptr %27, align 4
+  store i32 -7, ptr %4, align 4
+  br label %36
+
+28:                                               ; preds = %16
+  %29 = load i32, ptr %6, align 4
+  %30 = sub nsw i32 %29, 1
+  %31 = load ptr, ptr %5, align 8
+  %32 = getelementptr inbounds %struct.it, ptr %31, i32 0, i32 0
+  store i32 %30, ptr %32, align 8
+  %33 = load i32, ptr %7, align 4
+  %34 = load ptr, ptr %5, align 8
+  %35 = getelementptr inbounds %struct.it, ptr %34, i32 0, i32 1
+  store i32 %33, ptr %35, align 4
+  store i32 0, ptr %4, align 4
+  br label %36
+
+36:                                               ; preds = %28, %23, %11
+  %37 = load i32, ptr %4, align 4
+  ret i32 %37
+}
+
+define dso_local i64 @__ebpfos_successor_iter_num_next(ptr noundef %0) {
+  %2 = alloca i64, align 8
+  %3 = alloca ptr, align 8
+  %4 = alloca i32, align 4
+  %5 = alloca i32, align 4
+  store ptr %0, ptr %3, align 8
+  %6 = load ptr, ptr %3, align 8
+  %7 = getelementptr inbounds %struct.it, ptr %6, i32 0, i32 0
+  %8 = load i32, ptr %7, align 8
+  store i32 %8, ptr %4, align 4
+  %9 = load i32, ptr %4, align 4
+  %10 = add nsw i32 %9, 1
+  store i32 %10, ptr %5, align 4
+  %11 = load i32, ptr %5, align 4
+  %12 = sext i32 %11 to i64
+  %13 = load ptr, ptr %3, align 8
+  %14 = getelementptr inbounds %struct.it, ptr %13, i32 0, i32 1
+  %15 = load i32, ptr %14, align 4
+  %16 = sext i32 %15 to i64
+  %17 = icmp sge i64 %12, %16
+  br i1 %17, label %18, label %23
+
+18:                                               ; preds = %1
+  %19 = load ptr, ptr %3, align 8
+  %20 = getelementptr inbounds %struct.it, ptr %19, i32 0, i32 0
+  store i32 0, ptr %20, align 8
+  %21 = load ptr, ptr %3, align 8
+  %22 = getelementptr inbounds %struct.it, ptr %21, i32 0, i32 1
+  store i32 0, ptr %22, align 4
+  store i64 0, ptr %2, align 8
+  br label %27
+
+23:                                               ; preds = %1
+  %24 = load i32, ptr %5, align 4
+  %25 = load ptr, ptr %3, align 8
+  %26 = getelementptr inbounds %struct.it, ptr %25, i32 0, i32 0
+  store i32 %24, ptr %26, align 8
+  store i64 1, ptr %2, align 8
+  br label %27
+
+27:                                               ; preds = %23, %18
+  %28 = load i64, ptr %2, align 8
+  ret i64 %28
+}
+
+define dso_local void @__ebpfos_successor_iter_num_destroy(ptr noundef %0) {
+  %2 = alloca ptr, align 8
+  store ptr %0, ptr %2, align 8
+  %3 = load ptr, ptr %2, align 8
+  %4 = getelementptr inbounds %struct.it, ptr %3, i32 0, i32 0
+  store i32 0, ptr %4, align 8
+  %5 = load ptr, ptr %2, align 8
+  %6 = getelementptr inbounds %struct.it, ptr %5, i32 0, i32 1
+  store i32 0, ptr %6, align 4
+  ret void
+}
+
+define dso_local i32 @__ebpfos_successor_iter_num_new.init(ptr noundef %0, i32 noundef %1, i32 noundef %2) section ".init.text" {
+  %4 = alloca i32, align 4
+  %5 = alloca ptr, align 8
+  %6 = alloca i32, align 4
+  %7 = alloca i32, align 4
+  store ptr %0, ptr %5, align 8
+  store i32 %1, ptr %6, align 4
+  store i32 %2, ptr %7, align 4
+  %8 = load i32, ptr %6, align 4
+  %9 = load i32, ptr %7, align 4
+  %10 = icmp sgt i32 %8, %9
+  br i1 %10, label %11, label %16
+
+11:                                               ; preds = %3
+  %12 = load ptr, ptr %5, align 8
+  %13 = getelementptr inbounds %struct.it, ptr %12, i32 0, i32 0
+  store i32 0, ptr %13, align 8
+  %14 = load ptr, ptr %5, align 8
+  %15 = getelementptr inbounds %struct.it, ptr %14, i32 0, i32 1
+  store i32 0, ptr %15, align 4
+  store i32 -22, ptr %4, align 4
+  br label %36
+
+16:                                               ; preds = %3
+  %17 = load i32, ptr %7, align 4
+  %18 = sext i32 %17 to i64
+  %19 = load i32, ptr %6, align 4
+  %20 = sext i32 %19 to i64
+  %21 = sub nsw i64 %18, %20
+  %22 = icmp sgt i64 %21, 8388608
+  br i1 %22, label %23, label %28
+
+23:                                               ; preds = %16
+  %24 = load ptr, ptr %5, align 8
+  %25 = getelementptr inbounds %struct.it, ptr %24, i32 0, i32 0
+  store i32 0, ptr %25, align 8
+  %26 = load ptr, ptr %5, align 8
+  %27 = getelementptr inbounds %struct.it, ptr %26, i32 0, i32 1
+  store i32 0, ptr %27, align 4
+  store i32 -7, ptr %4, align 4
+  br label %36
+
+28:                                               ; preds = %16
+  %29 = load i32, ptr %6, align 4
+  %30 = sub nsw i32 %29, 1
+  %31 = load ptr, ptr %5, align 8
+  %32 = getelementptr inbounds %struct.it, ptr %31, i32 0, i32 0
+  store i32 %30, ptr %32, align 8
+  %33 = load i32, ptr %7, align 4
+  %34 = load ptr, ptr %5, align 8
+  %35 = getelementptr inbounds %struct.it, ptr %34, i32 0, i32 1
+  store i32 %33, ptr %35, align 4
+  store i32 0, ptr %4, align 4
+  br label %36
+
+36:                                               ; preds = %28, %23, %11
+  %37 = load i32, ptr %4, align 4
+  ret i32 %37
+}
+
+define dso_local i64 @__ebpfos_successor_iter_num_next.init(ptr noundef %0) section ".init.text" {
+  %2 = alloca i64, align 8
+  %3 = alloca ptr, align 8
+  %4 = alloca i32, align 4
+  %5 = alloca i32, align 4
+  store ptr %0, ptr %3, align 8
+  %6 = load ptr, ptr %3, align 8
+  %7 = getelementptr inbounds %struct.it, ptr %6, i32 0, i32 0
+  %8 = load i32, ptr %7, align 8
+  store i32 %8, ptr %4, align 4
+  %9 = load i32, ptr %4, align 4
+  %10 = add nsw i32 %9, 1
+  store i32 %10, ptr %5, align 4
+  %11 = load i32, ptr %5, align 4
+  %12 = sext i32 %11 to i64
+  %13 = load ptr, ptr %3, align 8
+  %14 = getelementptr inbounds %struct.it, ptr %13, i32 0, i32 1
+  %15 = load i32, ptr %14, align 4
+  %16 = sext i32 %15 to i64
+  %17 = icmp sge i64 %12, %16
+  br i1 %17, label %18, label %23
+
+18:                                               ; preds = %1
+  %19 = load ptr, ptr %3, align 8
+  %20 = getelementptr inbounds %struct.it, ptr %19, i32 0, i32 0
+  store i32 0, ptr %20, align 8
+  %21 = load ptr, ptr %3, align 8
+  %22 = getelementptr inbounds %struct.it, ptr %21, i32 0, i32 1
+  store i32 0, ptr %22, align 4
+  store i64 0, ptr %2, align 8
+  br label %27
+
+23:                                               ; preds = %1
+  %24 = load i32, ptr %5, align 4
+  %25 = load ptr, ptr %3, align 8
+  %26 = getelementptr inbounds %struct.it, ptr %25, i32 0, i32 0
+  store i32 %24, ptr %26, align 8
+  store i64 1, ptr %2, align 8
+  br label %27
+
+27:                                               ; preds = %23, %18
+  %28 = load i64, ptr %2, align 8
+  ret i64 %28
+}
+
+define dso_local void @__ebpfos_successor_iter_num_destroy.init(ptr noundef %0) section ".init.text" {
+  %2 = alloca ptr, align 8
+  store ptr %0, ptr %2, align 8
+  %3 = load ptr, ptr %2, align 8
+  %4 = getelementptr inbounds %struct.it, ptr %3, i32 0, i32 0
+  store i32 0, ptr %4, align 8
+  %5 = load ptr, ptr %2, align 8
+  %6 = getelementptr inbounds %struct.it, ptr %5, i32 0, i32 1
+  store i32 0, ptr %6, align 4
+  ret void
+}
+"""
+
 
 def validate_numeric_iterator_kfuncs(
         records: Any, lowerings: Sequence[Mapping[str, Any]])         -> list[dict[str, Any]]:
@@ -4619,6 +4864,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                 provenance_roots[record["arena_root_symbol"]] = record
             for record in published_roots.cast_records(published):
                 provenance_kfuncs[record["relocation_symbol"]] = [record]
+        with linked_ir.open("a", encoding="utf-8") as handle:
+            handle.write(NUMERIC_ITERATOR_HELPER_IR)
         inlined_ir = linked_ir.with_suffix(".inlined.ll")
         # Materialize the identity-bound and mixed-pointer-context inlining
         # selected by the provenance pass. Each clone remains checked using

@@ -587,6 +587,64 @@ def main() -> int:
     assert iterator_certificate["compiler_service_required"] is True
     assert iterator_certificate["kfunc_btf_id"] == 42
     assert iterator_certificate["object_btf_id"] == 0
+    redirected_call = bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
+    helper_address = base + 0x400
+    runtime_symbols = {
+        "__ebpfos_successor_iter_num_next": {
+            "virtual_address": helper_address,
+            "section_id": "sha256:" + "ab" * 32,
+            "implementation": "canonical-bpf",
+            "symbol_type": 2, "bytes": 0x30,
+        },
+        "__ebpfos_successor_iter_num_next.init": {
+            "virtual_address": base + 0x800,
+            "section_id": "sha256:" + "cd" * 32,
+            "implementation": "canonical-bpf",
+            "symbol_type": 2, "bytes": 0x30,
+        },
+    }
+    redirected_relocation = dict(
+        iterator_relocation,
+        target_section_id="sha256:" + "ab" * 32)
+    redirected_certificate = RUNTIME.deferred_upstream_kfunc_relocation(
+        redirected_call, 0, base, redirected_relocation, runtime_symbols)
+    delta = (helper_address - (base + 8)) // 8
+    assert redirected_certificate == {
+        "id": kfunc_id, "isa": "bpf", "place": base,
+        "applied_value": delta, "type": "R_BPF_64_32",
+        "resolution": "successor-bpf-numeric-iterator-identity",
+        "provider_id":
+            "llvm-upstream-numeric-iterator-kfunc:bpf_iter_num_next:42",
+        "symbol": "bpf_iter_num_next",
+        "kfunc_btf_id": 42, "object_btf_id": 0,
+        "compiler_service_required": False,
+        "percpu_translation": False, "native_fallback": 0,
+    }
+    assert redirected_call == bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, delta))
+    other_section_call = bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
+    other_section = RUNTIME.deferred_upstream_kfunc_relocation(
+        other_section_call, 0, base,
+        dict(iterator_relocation, target_section_id="sha256:" + "cd" * 32),
+        runtime_symbols)
+    assert other_section["resolution"] == \
+        "successor-bpf-numeric-iterator-identity"
+    assert other_section["compiler_service_required"] is False
+    assert struct.unpack_from("<i", other_section_call, 4)[0] == \
+        (base + 0x800 - (base + 8)) // 8
+    absent_section_call = bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
+    absent = RUNTIME.deferred_upstream_kfunc_relocation(
+        absent_section_call, 0, base,
+        dict(iterator_relocation, target_section_id="sha256:" + "ef" * 32),
+        runtime_symbols)
+    assert absent["resolution"] == \
+        "upstream-linux-verifier-jit-kfunc-deferred"
+    assert absent["compiler_service_required"] is True
+    assert absent_section_call == bytearray(struct.pack(
+        "<BBhi", RUNTIME.BPF_CALL, RUNTIME.BPF_PSEUDO_CALL << 4, 0, -1))
     try:
         RUNTIME.deferred_upstream_kfunc_relocation(
             iterator_call, 0, base,
