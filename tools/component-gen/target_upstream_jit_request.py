@@ -63,6 +63,11 @@ BPF_MOV32_REG = 0xbc
 BPF_MOV64_REG = 0xbf
 BPF_REG_FP = 10
 BPF_AND64_IMM = 0x57
+# The `code & 0xf0` operand field of BPF_OR/BPF_AND/BPF_XOR. A pointer-class
+# <<destination>> of one of these ops is verifier-illegal for every pointer
+# type except PTR_TO_ARENA (verifier.c adjust_reg_min_max_vals), so it needs
+# the same addr_space_cast normalization the pointer-word dereferences get.
+BPF_BITWISE_ALU_OPS = (0x40, 0x50, 0xa0)
 BPF_ST_MEM_W = 0x62
 BPF_STX_W = 0x63
 BPF_STX_B = 0x73
@@ -2080,6 +2085,20 @@ def arena_pointer_load_casts(
             return ops & 0xf
         return None
 
+    def bitwise_operand(index: int) -> int | None:
+        # A pointer-class destination of BPF_AND/BPF_OR/BPF_XOR is rejected by
+        # the verifier ("R%d bitwise operator %s on pointer prohibited",
+        # verifier.c adjust_reg_min_max_vals) for every pointer type but
+        # PTR_TO_ARENA, whose class admits any ALU op. Slot-1/slot-2 pointers
+        # (MPV) reach such a mask as an offset_in_page() test; the cast widens
+        # the operand's class so the mask the source computes stays executed.
+        code, ops, _off, _immediate = instructions[index]
+        if code & 0x07 not in (0x04, 0x07):
+            return None
+        if code & 0xf0 not in BPF_BITWISE_ALU_OPS:
+            return None
+        return ops & 0xf
+
     def transfer(index: int, state):
         code, ops, off, immediate = instructions[index]
         destination = ops & 0xf
@@ -2272,6 +2291,11 @@ def arena_pointer_load_casts(
                 if base in (WORD, MIXED, ZERO) and (index, register) not in seen:
                     seen.add((index, register))
                     found.append((index, register))
+            masked = bitwise_operand(index)
+            if (masked is not None and state[0][masked] in (MPV, MIXED)
+                    and (index, masked) not in seen):
+                seen.add((index, masked))
+                found.append((index, masked))
             outgoing = transfer(index, state)
             # A pseudo-call edge hands the callee the caller's live registers
             # as its arguments and a fresh stack frame (verifier.c
@@ -2404,6 +2428,9 @@ def arena_pointer_load_casts(
             base = PLAIN if frame is not None else state[0][register]
             if base in (WORD, MIXED, ZERO):
                 contextual_found.add((index, register))
+        masked = bitwise_operand(index)
+        if masked is not None and state[0][masked] in (MPV, MIXED):
+            contextual_found.add((index, masked))
 
         if instructions[index][0] == BPF_EXIT and context:
             call_site = context[-1]
@@ -2436,6 +2463,7 @@ def arena_pointer_load_casts(
                 edges = [(target, context, outgoing)
                          for target in successors(index)
                          if 0 <= target < total]
+
         for target, target_context, edge in edges:
             key = (target, target_context)
             previous = contextual_incoming.get(key)

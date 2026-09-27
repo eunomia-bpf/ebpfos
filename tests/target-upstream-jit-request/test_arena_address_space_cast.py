@@ -121,6 +121,64 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
             + insn(0x95, 0, 0, 0))
         self.assertEqual(req.arena_pointer_load_casts(prog), [(3, 2)])
 
+    def test_slot1_pointer_word_masked_by_bitwise_op_is_found(self):
+        # offset_in_page(addr) on a slot-1 pointer: r4 is PTR_TO_MAP_VALUE
+        # straight out of the LDDW and `r4 &= 4095` is rejected ("R4 bitwise
+        # operator &= on pointer prohibited").  The arena class admits any ALU
+        # op, so the same cast normalizes the masked operand.  The following
+        # `== 0` compare is untouched: PTR_TO_ARENA is not in reg_not_null, so
+        # the verifier keeps exploring both branches exactly as for a scalar.
+        prog = bytearray(
+            mpv_pair(4)
+            + insn(req.BPF_AND64_IMM, 4, 0, 4095)
+            + insn(req.BPF_JEQ_IMM, 4, 0, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(2, 4)])
+
+    def test_bitwise_op_on_scalar_word_needs_no_cast(self):
+        # A word *loaded* from a slot-1 pointer (WORD) is a scalar: masking a
+        # scalar is legal, so only the whole unloaded pointer (MPV) needs the
+        # cast.  The two classes must stay distinct.
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_AND64_IMM, 2, 0, 4095)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
+    def test_bitwise_op_on_plain_scalar_needs_no_cast(self):
+        # A mask on an ordinary scalar must not collect a cast: only the
+        # authenticated pointer classes are verifier-illegal as operands.
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_MOV64_IMM, 2, 0, 1234)
+            + insn(req.BPF_AND64_IMM, 2, 0, 4095)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
+    def test_bitwise_op_on_source_register_needs_no_cast(self):
+        # `r2 &= r3` is illegal too, but the reject names the destination and
+        # the cast is inserted for the destination register only; a scalar
+        # source must not produce a second site.
+        prog = bytearray(
+            mpv_pair(2)
+            + insn(req.BPF_MOV64_IMM, 3, 0, 4095)
+            + insn(0x5f, regs_byte(3, 2), 0, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(3, 2)])
+
+    def test_bitwise_op_on_arena_register_needs_no_cast(self):
+        # An already-cast arena register admits any ALU op; the class carried
+        # through the bitwise op stays ARENA and must not collect again.
+        prog = bytearray(
+            mpv_pair(1)
+            + ldx_dword(2, 1, 0)
+            + insn(req.BPF_MOV64_REG, regs_byte(2, 2), 1, 1)
+            + insn(req.BPF_AND64_IMM, 2, 0, 4095)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
     def test_literal_null_base_lowering_inserts_addr_space_cast(self):
         # The emitted cast is MOV64_REG dst,dst with off=BPF_ADDR_SPACE_CAST
         # and imm=1, immediately before the null-base dereference.  The JIT's
