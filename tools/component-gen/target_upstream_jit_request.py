@@ -74,6 +74,11 @@ BPF_STX_B = 0x73
 BPF_STX_H = 0x6b
 BPF_ST_MEM_DW = 0x7a
 BPF_STX_DW = 0x7b
+# Store classes narrower than a register whose stack slot holds a word.  A
+# pointer-class source there is rejected (check_stack_write_fixed_off), so a
+# word produced from an arena pointer must be scalarized first.
+BPF_NARROW_STORES = frozenset(
+    (BPF_STX_B, BPF_STX_H, BPF_STX_W, BPF_ST_MEM_W, 0x6a, 0x72))
 BPF_JEQ_IMM = 0x15
 BPF_JGT_IMM = 0x25
 BPF_JGT_REG = 0x2d
@@ -1522,6 +1527,7 @@ def lower_component_verifier_unit_arena_pointer_words(
         program, arena_pointer_load_casts(program))
     if not casts:
         return unit, dict(unit_metadata)
+    word_scalarizations = arena_pointer_word_scalarizations(program, casts)
     old_total = len(program) // 8
     old_adapter = unit_metadata["entry_adapter_instructions"]
     sources = unit_metadata["restoration_instruction_map"]
@@ -1529,7 +1535,8 @@ def lower_component_verifier_unit_arena_pointer_words(
         fail("component verifier unit restoration map is incomplete")
     count, old_to_new, landing = apply_arena_pointer_lowering(
         program, arena_slot, casts,
-        bind_arena=unit_metadata["entry_adapter_arena_slot"] is None)
+        bind_arena=unit_metadata["entry_adapter_arena_slot"] is None,
+        word_scalarizations=word_scalarizations)
     new_total = len(program) // 8
     new_adapter = landing[old_adapter]
     restoration = [None] * (new_total - new_adapter)
@@ -2533,14 +2540,99 @@ def dedupe_arena_pointer_casts(
     return kept
 
 
+def arena_pointer_word_scalarizations(
+        program: bytearray,
+        casts: Sequence[tuple[int, int]]) -> set[tuple[int, int]]:
+    """Casts whose masked word must be scalarized before a narrow store.
+
+    ``arena_pointer_load_casts`` casts the operand of a bitwise ALU op so a
+    pointer-class mask stays legal. The verifier keeps ``PTR_TO_ARENA`` as the
+    result of arithmetic on an arena operand (``verifier.c``
+    ``adjust_reg_min_max_vals``), so a following 8/16/32-bit stack spill of
+    that register is rejected by ``check_stack_write_fixed_off`` ("invalid
+    size of register spill"): only a full 8-byte spill may carry a pointer
+    word. The tier's own arithmetic produces such words the legal way -- a
+    32-bit ``BPF_MOV`` from an arena register is a scalar (``verifier.c``
+    ``check_alu_op``: ``mark_reg_unknown`` then ``zext_32_to_64``) and can be
+    masked and spilled freely -- so the cast stays and a 32-bit scalarizing
+    move of the masked register follows it.
+
+    The site is proved safe from the instruction stream alone: after the mask
+    the register reaches exactly one narrow stack store and is then dead until
+    it is written again. Anything else -- an intervening write, a pointer use
+    after the store, or any control flow the scan cannot walk -- keeps the
+    cast alone, so this only ever removes a pointer class from a word that is
+    stored as a word.
+    """
+    total = len(program) // 8
+    instructions = [struct.unpack_from("<BBhi", program, index * 8)
+                    for index in range(total)]
+    sites: set[tuple[int, int]] = set()
+    for position, register in casts:
+        if 1 <= position < total:
+            opcode, registers, _offset, _immediate = instructions[position]
+            if (opcode & 0x07 in (0x04, 0x07) and
+                    opcode & 0xf0 in BPF_BITWISE_ALU_OPS and
+                    registers & 0xf == register):
+                if _masked_word_stored(instructions, total, position, register):
+                    sites.add((position, register))
+    return sites
+
+
+def _masked_word_stored(instructions, total: int, position: int,
+                        register: int) -> bool:
+    """True when ``register`` is masked, stored to one narrow frame slot, dead.
+
+    The masked word is the register's live value until its first read, so a
+    mask the program recomputes after that read reaches a different slot.  A
+    call reads r1-r5 as scalar arguments; any later write, or a second narrow
+    store, ends the proof.
+    """
+    index = position + 1
+    stored = False
+    while index < total:
+        opcode, registers, _offset, _immediate = instructions[index]
+        if opcode == BPF_LDDW:
+            index += 2
+            continue
+        if opcode in (BPF_CALL, 0x8d):
+            if register <= 5:                    # a call reads r1-r5, then clobbers them
+                return stored
+            index += 1
+            continue
+        if opcode & 0x07 in (BPF_JMP, BPF_JMP32):    # jumps and exit
+            return False
+        if opcode & 0x07 == 3:                   # STX: base=registers&0xf, src=registers>>4
+            if registers >> 4 == register:
+                if (registers & 0xf != BPF_REG_FP or
+                        opcode not in BPF_NARROW_STORES):
+                    return False                 # not the proved narrow frame slot
+                stored = True
+            index += 1
+            continue
+        if opcode & 0x07 == 4:                   # ALU: dst=registers&0xf, src=registers>>4
+            if opcode & 0xf0 == 0xb0 and registers >> 4 == register:
+                return False                     # a move reads it as source
+            if registers & 0xf != register:
+                index += 1
+                continue
+            if opcode & 0xf0 == 0xb0 and registers >> 4 == register:
+                index += 1                       # a self-move keeps the value
+                continue
+            return stored                        # any other write ends the value
+        index += 1
+    return False
+
+
 def apply_arena_pointer_lowering(
         program: bytearray, arena_slot: int,
         casts: Sequence[tuple[int, int]] | None = None,
-        bind_arena: bool = True
+        bind_arena: bool = True,
+        word_scalarizations: Sequence[tuple[int, int]] | None = None
         ) -> tuple[int, list[int], list[int]]:
     """Bind the address-space-cast arena and lower every pointer-word deref.
 
-    Two kinds of instruction are inserted, and the relative displacements of
+    Three kinds of instruction are inserted, and the relative displacements of
     every jump and pseudo call are recomputed so each keeps its original
     target:
 
@@ -2558,6 +2650,13 @@ def apply_arena_pointer_lowering(
       into a ``PTR_TO_ARENA`` so the following field access is legal
       (probe-validated: tests/arena-pointer-storage/probe_cast_from_mapvalue.c
       mode 0 loads, mode 2 reproduces "invalid mem access 'scalar'").
+    * for each site in ``word_scalarizations``, one 32-bit ``BPF_ALU|BPF_MOV|BPF_X
+      w<dst> <- w<dst>`` after the masked bitwise op, which turns its
+      ``PTR_TO_ARENA`` result into the ``SCALAR_VALUE`` a narrow stack spill
+      requires (``check_stack_write_fixed_off``). A 32-bit move from an arena
+      source is itself a scalar (``check_alu_op`` marks it unknown and zero
+      extends it), so the word reaches the store as the program's own
+      arithmetic computed it.
 
     Returns ``(cast_count, old_to_new, landing)``. ``old_to_new`` maps every
     original instruction to that instruction's final index, while ``landing``
@@ -2570,6 +2669,9 @@ def apply_arena_pointer_lowering(
         return 0, [], []
     if any(not 1 <= index < total for index, _register in casts):
         fail("arena pointer cast insertion index is outside the program")
+    sites = {} if word_scalarizations is None else dict(word_scalarizations)
+    if not set(sites) <= {index for index, _register in casts}:
+        fail("arena pointer word scalarization is not an arena pointer cast")
     instructions = [struct.unpack_from("<BBhi", program, index * 8)
                     for index in range(total)]
     insertions: dict[int, list[tuple[int, int, int, int]]] = {}
@@ -2583,10 +2685,15 @@ def apply_arena_pointer_lowering(
         insertions.setdefault(index, []).append(
             (BPF_MOV64_REG, (destination << 4) | destination,
              BPF_ADDR_SPACE_CAST, 1))
+    appended: dict[int, tuple[int, int, int, int]] = {
+        index: (BPF_MOV32_REG, (register << 4) | register, 0, 0)
+        for index, register in sites.items()}
 
     rebuilt: list[tuple[int, int, int, int]] = []
     old_to_new = [0] * total
     landing = [0] * total
+    # A word scalarization is appended after its own mask, so a branch that
+    # targets any instruction still lands on that instruction unchanged.
     for old in range(total):
         if insertions.get(old):
             # A branch targeting this instruction must execute the inserted
@@ -2598,6 +2705,8 @@ def apply_arena_pointer_lowering(
         if not insertions.get(old):
             landing[old] = len(rebuilt)
         rebuilt.append(instructions[old])
+        if old in appended:
+            rebuilt.append(appended[old])
 
     for old in range(total):
         code, registers, off, immediate = instructions[old]
@@ -16356,10 +16465,11 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     lowered = arena_pointer_load_casts(
         program, scalar_arena_roots=frozenset(scalar_arena_roots))
     if lowered:
+        casts = dedupe_arena_pointer_casts(program, lowered)
+        word_scalarizations = arena_pointer_word_scalarizations(program, casts)
         metadata["arenas"].append(cast_arena)
         cast_count, old_to_new, landing = apply_arena_pointer_lowering(
-            program, arena_slot,
-            dedupe_arena_pointer_casts(program, lowered))
+            program, arena_slot, casts, word_scalarizations=word_scalarizations)
         remap_arena_pointer_indexes(metadata, old_to_new)
         landing_by_instruction = {
             old_to_new[index]: landing[index]

@@ -384,6 +384,80 @@ class ArenaPointerLoweringTest(unittest.TestCase):
             req.apply_arena_pointer_lowering(prog, 2)
 
 
+    def test_masked_pointer_word_stored_narrow_is_scalarized(self):
+        # old: 0 MPV low, 1 MPV high, 2 `r4 &= 4095` (the cast site), 3
+        # STX_W *(u32*)(r10-64) = r4, 4 call ktime_get_ns (reads r1-r5),
+        # 5 EXIT.  The cast must stay, it is what makes the mask legal, and
+        # its masked word must become a scalar before the narrow spill or the
+        # pinned verifier rejects it with "invalid size of register spill".
+        prog = bytearray(
+            mpv_pair(4)
+            + insn(req.BPF_AND64_IMM, regs_byte(0, 4), 0, 4095)
+            + insn(req.BPF_STX_W, regs_byte(4, req.BPF_REG_FP), -64, 0)
+            + insn(req.BPF_CALL, regs_byte(0, 0), 0, req.BPF_FUNC_KTIME_GET_NS)
+            + insn(0x95, 0, 0, 0))
+        casts = req.arena_pointer_load_casts(prog)
+        self.assertEqual(casts, [(2, 4)])
+        self.assertEqual(req.arena_pointer_word_scalarizations(prog, casts),
+                         {(2, 4)})
+        _, old_to_new, _ = req.apply_arena_pointer_lowering(
+            prog, 1, casts, word_scalarizations={(2, 4)})
+        mask = old_to_new[2]
+        self.assertEqual(struct.unpack_from('<BBhi', prog, mask * 8),
+                         (req.BPF_AND64_IMM, regs_byte(0, 4), 0, 4095))
+        self.assertEqual(struct.unpack_from('<BBhi', prog, (mask + 1) * 8),
+                         (req.BPF_MOV32_REG, regs_byte(4, 4), 0, 0))
+
+    def test_word_read_as_pointer_load_is_not_scalarized(self):
+        # The masked word feeds a dereference, so it must stay a pointer.
+        prog = bytearray(
+            mpv_pair(4)
+            + insn(req.BPF_AND64_IMM, regs_byte(0, 4), 0, 4095)
+            + insn(req.BPF_LDX_DW, regs_byte(4, 1), 8, 0)
+            + insn(0x95, 0, 0, 0))
+        casts = req.arena_pointer_load_casts(prog)
+        self.assertEqual(casts, [(2, 4)])
+        self.assertEqual(req.arena_pointer_word_scalarizations(prog, casts),
+                         set())
+
+    def test_word_masked_then_jumped_over_is_not_scalarized(self):
+        # A branch before the narrow spill means the store is not on every
+        # path from the mask, so the proof declines.
+        prog = bytearray(
+            mpv_pair(4)
+            + insn(req.BPF_AND64_IMM, regs_byte(0, 4), 0, 4095)
+            + insn(req.BPF_JEQ_IMM, 4, 1, 0)
+            + insn(req.BPF_STX_W, regs_byte(4, req.BPF_REG_FP), -64, 0)
+            + insn(0x95, 0, 0, 0))
+        casts = req.arena_pointer_load_casts(prog)
+        self.assertEqual(req.arena_pointer_word_scalarizations(prog, casts),
+                         set())
+
+    def test_word_stored_wide_is_not_scalarized(self):
+        # A full-width spill keeps its pointer class; only a narrow slot
+        # rejects it.
+        prog = bytearray(
+            mpv_pair(4)
+            + insn(req.BPF_AND64_IMM, regs_byte(0, 4), 0, 4095)
+            + insn(req.BPF_STX_DW, regs_byte(4, req.BPF_REG_FP), -64, 0)
+            + insn(req.BPF_CALL, regs_byte(0, 0), 0, req.BPF_FUNC_KTIME_GET_NS)
+            + insn(0x95, 0, 0, 0))
+        casts = req.arena_pointer_load_casts(prog)
+        self.assertEqual(req.arena_pointer_word_scalarizations(prog, casts),
+                         set())
+
+    def test_word_scalarization_rejects_an_uncast_site(self):
+        # The proof is bound to the cast set the program actually carries.
+        prog = bytearray(
+            mpv_pair(4)
+            + insn(req.BPF_AND64_IMM, regs_byte(0, 4), 0, 4095)
+            + insn(req.BPF_STX_W, regs_byte(4, req.BPF_REG_FP), -64, 0)
+            + insn(0x95, 0, 0, 0))
+        with self.assertRaises(req.RequestError):
+            req.apply_arena_pointer_lowering(
+                prog, 1, [(2, 4)], word_scalarizations={(3, 4)})
+
+
 class ArenaPointerIndexRemapTest(unittest.TestCase):
     def test_packed_indices_advance_and_counts_do_not(self):
         # old_to_new for the pseudo-call shape above.
@@ -425,7 +499,6 @@ class ArenaPointerIndexRemapTest(unittest.TestCase):
         self.assertEqual(
             req.remap_arena_pointer_indexes(metadata, []), 0)
         self.assertEqual(metadata["component"]["instruction"], 0)
-
 
 if __name__ == '__main__':
     unittest.main()
