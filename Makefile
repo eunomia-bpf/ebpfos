@@ -90,7 +90,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-contract-source-image selfhost-successor-entrypoint-contracts selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-immutable-ramfs selfhost-successor-component-inputs selfhost-successor-role-unit selfhost-successor-role-requests selfhost-successor-role-artifacts selfhost-successor-role-program-set selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check selfhost-successor-stage-precondition-check elf-program-set-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check source-state-component-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
+.PHONY: all build check-submodule kernel-image bpftool libbpf bpf-components target-tiny-image target-tiny-kvm target-tiny-components target-tiny-source-image target-tiny-source-kvm target-tiny-runtime-image target-tiny-runtime-kvm selfhost-successor-kbuild selfhost-successor-inventory selfhost-successor-closure selfhost-successor-koperation-closure selfhost-successor-component-graph selfhost-successor-canonical-providers selfhost-successor-compiler-kernel selfhost-successor-provenance-pass selfhost-successor-contract-source-image selfhost-successor-entrypoint-contracts selfhost-successor-load-image selfhost-successor-portals selfhost-successor-verifier selfhost-successor-executor selfhost-successor-immutable-ramfs selfhost-successor-component-inputs selfhost-successor-role-unit selfhost-successor-role-requests selfhost-successor-role-artifacts selfhost-successor-role-program-set selfhost-successor-runtime selfhost-successor-runtime-probe selfhost-successor-donor-contract selfhost-successor-donor-loader selfhost-successor-stage-image selfhost-successor-stage-kvm selfhost-successor-closure-check selfhost-successor-stage-precondition-check elf-program-set-check kvm-test koperation-check koperation-donor-check mvp-closure-check mvp-root-check source-component-check source-component-graph-check whole-image-coverage whole-image-root-plan whole-image-koperation-proof whole-image-page-batch whole-image-page-runtime-proof
 .PHONY: kvm-test-busybox-check
 
 all: build
@@ -481,12 +481,6 @@ source-component-graph-check:
 		SOURCE_COMPONENT_GRAPH_INVENTORY="$(WHOLE_IMAGE_OUT)/entities.ndjson" \
 		SOURCE_COMPONENT_GRAPH_OUT="$(BPF_OUT)/source-graphs/linux-zstd-error" \
 		BPFTOOL="$(BPFTOOL)" ./tests/source-component-graph/check.sh
-
-source-state-component-check:
-	@SOURCE_STATE_KERNEL_OUT="$(KERNEL_OUT)" \
-		SOURCE_STATE_INVENTORY="$(WHOLE_IMAGE_OUT)/entities.ndjson" \
-		SOURCE_STATE_OUT="$(BPF_OUT)/source-state/linux-lib-bitrev" \
-		BPFTOOL="$(BPFTOOL)" ./tests/source-state-component/check.sh
 
 whole-image-coverage:
 	@KERNEL_OUT="$(KERNEL_OUT)" BPF_OUT="$(BPF_OUT)" \

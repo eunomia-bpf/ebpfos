@@ -1654,132 +1654,6 @@ def artifact_record(path: pathlib.Path, records: int) -> dict[str, Any]:
     return {"file": path.name, "sha256": sha256_file(path), "records": records, "bytes": path.stat().st_size}
 
 
-def source_state_component_binding(
-    manifest_path: pathlib.Path,
-    manifest: Mapping[str, Any],
-    vmlinux_sha256: str,
-) -> tuple[str, dict[str, Any], dict[str, Any]]:
-    package = manifest_path.parent
-    artifacts = manifest.get("artifacts")
-    inputs = manifest.get("inputs")
-    state = manifest.get("state_schema")
-    required = {
-        "classifications.ndjson", "contract.json", "source.native.ll",
-        "source-state.bpf.o", "state-arena.bin",
-    }
-    if (
-        manifest.get("artifact_kind") != "ebpfos-source-state-component-package"
-        or manifest.get("format_version") != 2
-        or not isinstance(manifest.get("component_id"), str)
-        or not manifest["component_id"]
-        or not isinstance(artifacts, dict)
-        or not required <= set(artifacts)
-        or not isinstance(inputs, dict)
-        or inputs.get("kernel_vmlinux_sha256") != vmlinux_sha256
-        or not isinstance(state, dict)
-        or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(inputs.get("source_sha256")))
-        or not isinstance(state.get("global"), str)
-        or not state["global"]
-        or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(state.get("schema_sha256")))
-    ):
-        fail(f"source-state package identity is incompatible: {manifest_path}")
-    for name, record in artifacts.items():
-        path = package / name
-        if (
-            not isinstance(name, str)
-            or pathlib.PurePath(name).name != name
-            or not isinstance(record, dict)
-            or set(record) != {"sha256", "bytes"}
-            or not path.is_file()
-            or path.is_symlink()
-            or record["sha256"] != sha256_file(path)
-            or record["bytes"] != path.stat().st_size
-        ):
-            fail(f"source-state artifact identity mismatch: {path}")
-    contract_path = package / "contract.json"
-    contract = load_json(contract_path)
-    if (
-        contract_path.read_bytes() != canonical_bytes(contract)
-        or contract.get("artifact_kind") != "ebpfos-generated-component-contract"
-        or contract.get("component_id") != manifest["component_id"]
-        or contract.get("implementation") != "canonical-bpf"
-        or contract.get("state_schema") != [state]
-        or not isinstance(contract.get("capabilities"), list)
-        or not isinstance(contract.get("effects"), list)
-        or any(not isinstance(item, str) or not item
-               for item in contract.get("capabilities", []) + contract.get("effects", []))
-    ):
-        fail(f"source-state contract is malformed: {contract_path}")
-    arena = (package / "state-arena.bin").read_bytes()
-    native = inputs.get("inventory_entity")
-    if (
-        not arena
-        or state.get("initializer_sha256") != sha256_bytes(arena)
-        or not isinstance(native, dict)
-        or native.get("source_image_sha256") != vmlinux_sha256
-        or native.get("entity_sha256") != sha256_bytes(arena)
-        or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(native.get("entity_id")))
-        or not isinstance(native.get("address"), int)
-        or native.get("size") != len(arena)
-    ):
-        fail(f"source-state arena/native identity differs: {manifest_path}")
-    try:
-        lines = (package / "classifications.ndjson").read_text(
-            encoding="ascii"
-        ).splitlines(keepends=True)
-        classification = json.loads(lines[0]) if len(lines) == 1 else None
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        raise WholeImageError(
-            f"cannot read source-state classification {manifest_path}: {exc}"
-        ) from exc
-    if len(lines) != 1:
-        fail(f"source-state package must classify one exact state entity: {manifest_path}")
-    if (
-        not isinstance(classification, dict)
-        or canonical_bytes(classification).decode("ascii") != lines[0]
-        or classification.get("kind") != "state"
-        or classification.get("classification") != "canonical-bpf"
-        or classification.get("entity_id") != native["entity_id"]
-        or classification.get("entity_sha256") != native["entity_sha256"]
-        or classification.get("source_image_sha256") != vmlinux_sha256
-        or classification.get("state_schema_sha256") != state.get("schema_sha256")
-        or classification.get("lowering") != "source-llvm-typed-readonly-arena-v1"
-        or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(classification.get("ir_sha256")))
-    ):
-        fail(f"source-state classification differs from exact state: {manifest_path}")
-    package_sha256 = sha256_file(manifest_path)
-    provenance = {
-        "component_id": manifest["component_id"],
-        "manifest_sha256": package_sha256,
-        "source_sha256": inputs["source_sha256"],
-        "source_ir_sha256": artifacts["source.native.ll"]["sha256"],
-        "state_ir_sha256": classification["ir_sha256"],
-        "bpf_object_sha256": artifacts["source-state.bpf.o"]["sha256"],
-        "contract_sha256": artifacts["contract.json"]["sha256"],
-        "state_schema_sha256": state["schema_sha256"],
-        "state_arena_sha256": artifacts["state-arena.bin"]["sha256"],
-        "native_entity_sha256": native["entity_sha256"],
-        "native_address": native["address"],
-        "native_size": native["size"],
-    }
-    binding = {
-        "name": state["global"],
-        "entity_kind": "state",
-        "lowering": classification["lowering"],
-        "proof_status": "verifier-admission-and-state-migration-required",
-        "classification_source": "source-state-package-v2",
-        "provenance": provenance,
-        "capabilities": sorted(set(contract["capabilities"])),
-        "effects": sorted(set(contract["effects"])),
-    }
-    input_record = {
-        "component_id": manifest["component_id"],
-        "manifest_sha256": package_sha256,
-        "entity_ids": [native["entity_id"]],
-    }
-    return native["entity_id"], binding, input_record
-
-
 def source_component_bindings(
     packages: Sequence[str], vmlinux_sha256: str
 ) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
@@ -1794,7 +1668,6 @@ def source_component_bindings(
             candidates = [
                 path for path in (
                     package / "source-component.manifest.json",
-                    package / "source-state.manifest.json",
                 ) if path.is_file() and not path.is_symlink()
             ]
             if len(candidates) != 1:
@@ -1808,15 +1681,6 @@ def source_component_bindings(
         manifest = load_json(manifest_path)
         if manifest_path.read_bytes() != canonical_bytes(manifest):
             fail(f"source-component manifest is not canonical: {manifest_path}")
-        if manifest.get("artifact_kind") == "ebpfos-source-state-component-package":
-            entity_id, binding, input_record = source_state_component_binding(
-                manifest_path, manifest, vmlinux_sha256
-            )
-            if entity_id in bindings:
-                fail(f"multiple source components bind whole-image entity {entity_id}")
-            bindings[entity_id] = binding
-            inputs.append(input_record)
-            continue
         artifacts = manifest.get("artifacts")
         required_artifacts = {
             "source.ll",

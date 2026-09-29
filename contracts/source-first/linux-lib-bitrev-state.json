@@ -1,1 +1,0 @@
-{"artifact_kind":"ebpfos-source-state-component-input","component_id":"linux.lib.bitrev.state","format_version":1,"runtime_vectors":[{"expected":0,"index":0},{"expected":1,"index":128},{"expected":128,"index":1},{"expected":255,"index":255}],"state_export":{"global":"byte_rev_table"},"translation_unit":{"command":"lib/.bitrev.o.cmd","source":"lib/bitrev.c"}}
