@@ -114,6 +114,7 @@ if /bin/ebpfos-upstream-jit-compiler \
 else
 	code=$?
 	echo "EBPFOS_UPSTREAM_JIT_COMPILER_KVM_GUEST_FAIL exit=$code"
+	/bin/busybox dmesg | /bin/busybox grep -i -E 'out of memory|killed process|oom' || true
 fi
 /bin/busybox sync
 /bin/guest-debug-exit "$code"
@@ -144,7 +145,7 @@ request_sha=$(sha256sum "$REQUEST" | awk '{print $1}')
 manifest_sha=$(sha256sum "$REQUEST_MANIFEST" | awk '{print $1}')
 initramfs_sha=$(sha256sum "$STAGE/initramfs.cpio" | awk '{print $1}')
 cat >"$RESULT_DIR/command.txt" <<EOF
-qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -device isa-debug-exit,iobase=0xf4,iosize=0x01 -kernel $BZIMAGE -initrd initramfs.cpio -append console=ttyS0\ panic=-1\ rdinit=/init -nographic -no-reboot
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 8192M -device isa-debug-exit,iobase=0xf4,iosize=0x01 -kernel $BZIMAGE -initrd initramfs.cpio -append console=ttyS0\ panic=-1\ rdinit=/init -nographic -no-reboot
 EOF
 cat >"$RESULT_DIR/identity.txt" <<EOF
 parent_sha=$parent_sha
@@ -168,7 +169,7 @@ cp "$REQUEST_MANIFEST" "$RESULT_DIR/upstream-jit-request.manifest.json"
 
 set +e
 timeout 600 qemu-system-x86_64 \
-	-enable-kvm -cpu host -smp 4 -m 2048M \
+	-enable-kvm -cpu host -smp 4 -m 8192M \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 	-kernel "$BZIMAGE" -initrd "$STAGE/initramfs.cpio" \
 	-append 'console=ttyS0 panic=-1 rdinit=/init' \
