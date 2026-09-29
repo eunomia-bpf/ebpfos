@@ -1,0 +1,7 @@
+Raw probe stdout (/tmp/probe_depth.py, 2026-09-29):
+PROBE max_frames=9 program_len=1659928 called_at_line=16307
+PROBE max_frames=9 program_len=538976 called_at_line=17319
+PROBE fail site line=17323 message='upstream verifier call-frame limit is exceeded'
+PROBE RequestError after 580.7s: upstream verifier call-frame limit is exceeded
+PROBE total 580.9s
+PROBE_EXIT=0
