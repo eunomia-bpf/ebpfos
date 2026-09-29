@@ -8,6 +8,9 @@ typedef unsigned long long u64;
 struct { __uint(type, 2); __uint(max_entries, 1); __type(key, u32);
 	__type(value, u64); } component_state SEC(".maps");
 static void *(*const map_lookup)(const void *, const void *) = (void *)1;
+#ifdef EBPFOS_CANONICAL_NSECS
+extern u64 nsecs_to_jiffies64(u64);
+#endif
 struct frame {
 	u32 version, flags; u64 method_id, object_id, epoch;
 	u32 input_size, output_capacity; u8 input[128];
@@ -28,7 +31,11 @@ int component_provider(struct frame *frame)
 	state = map_lookup(&component_state, &key);
 	if (!state)
 		return 2;
+#ifdef EBPFOS_CANONICAL_NSECS
+	output = nsecs_to_jiffies64(input) + *state;
+#else
 	output = input + *state;
+#endif
 	(*state)++;
 	frame->status = 0;
 	frame->output_size = sizeof(output);

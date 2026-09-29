@@ -23,10 +23,34 @@ for name in provider provider-noop caller publisher; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/$name.bpf.c" -o "$work/$name.bpf.o"
 done
-if [ "$mode" = nontail ]; then
+if [ "$mode" = nontail ] || [ "$mode" = canonical-nsecs ]; then
+	if [ "$mode" = canonical-nsecs ]; then
+		canonical_ir=${5:?resolved canonical successor LLVM required}
+		test -s "$canonical_ir"
+		canonical_manifest=$(dirname -- "$canonical_ir")/successor-load-image.manifest.json
+		expected_ir_sha=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["artifacts"]["successor.resolved.ll"]["sha256"])' "$canonical_manifest")
+		test "$expected_ir_sha" = "sha256:$(sha256sum "$canonical_ir" | cut -d' ' -f1)"
+		printf 'COMPONENT_CANONICAL_NSECS_SOURCE_PASS resolved_llvm=%s\n' "$expected_ir_sha"
+		llvm-extract-18 --func=nsecs_to_jiffies64 -S "$canonical_ir" \
+			-o "$work/canonical-nsecs.ll"
+		opt-18 --strip-debug --strip-named-metadata -S "$work/canonical-nsecs.ll" \
+			-o "$work/canonical-nsecs-stripped.ll"
+		clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
+			-DEBPFOS_NONTAIL_CONTINUATION -DEBPFOS_CANONICAL_NSECS \
+			-S -emit-llvm "$root/tests/component-call-execution/provider.bpf.c" \
+			-o "$work/provider-wrapper.ll"
+		llvm-link-18 -S "$work/provider-wrapper.ll" \
+			"$work/canonical-nsecs-stripped.ll" -o "$work/provider-linked.ll"
+		opt-18 --force-attribute=nsecs_to_jiffies64:alwaysinline \
+			-passes='forceattrs,always-inline' -S "$work/provider-linked.ll" \
+			-o "$work/provider-inlined.ll"
+		clang -target bpf -O2 -g -c "$work/provider-inlined.ll" \
+			-o "$work/provider.bpf.o"
+	else
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -DEBPFOS_NONTAIL_CONTINUATION \
 		-Wall -Wextra -Werror -c "$root/tests/component-call-execution/provider.bpf.c" \
 		-o "$work/provider.bpf.o"
+	fi
 	PYTHONPATH="$root/tools/component-gen" python3 \
 		"$root/tests/component-call-execution/emit-nontail-caller.py" \
 		--root "$root" --output "$work/caller.bpf.o"
@@ -35,7 +59,7 @@ if [ "$mode" = nontail ]; then
 		--root "$root" --role 0x43414c4c524f4c44 \
 		--output "$work/caller-invalid.bpf.o"
 fi
-if [ "$mode" != nontail ]; then
+if [ "$mode" != nontail ] && [ "$mode" != canonical-nsecs ]; then
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 		-DCOMPONENT_ROLE=0x43414c4c524f4c44ULL -Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/caller.bpf.c" \
@@ -49,7 +73,8 @@ python3 "$root/tests/component-call-execution/package.py" --objects "$work" \
 	--call-btf-id "$call_id" --publish-btf-id "$publish_id"
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DCOMPONENT_CALL_BTF_ID="$call_id" -DCOMPONENT_PUBLISH_BTF_ID="$publish_id" \
-	$(test "$mode" != nontail || printf '%s' '-DEBPFOS_NONTAIL_CONTINUATION') \
+	$(test "$mode" != nontail && test "$mode" != canonical-nsecs || printf '%s' '-DEBPFOS_NONTAIL_CONTINUATION') \
+	$(test "$mode" != canonical-nsecs || printf '%s' '-DEBPFOS_CANONICAL_NSECS') \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-call-execution/runner.c" "$root/cmd/ebpfos-elf.c" \
 	"$root/cmd/ebpfos-sha256.c" -o "$work/runner"
@@ -84,6 +109,7 @@ cat "$work/console.log"
 case "$mode" in
 	noop) workload_token=COMPONENT_CALL_NOOP_REJECTED_PASS ;;
 	nontail) workload_token=COMPONENT_NONTAIL_CONTINUATION_PASS ;;
+	canonical-nsecs) workload_token=COMPONENT_CANONICAL_NSECS_CALL_PASS ;;
 	*) workload_token=COMPONENT_CALL_EXECUTION_PASS ;;
 esac
 if ! grep -Fq "$workload_token" "$work/console.log"; then

@@ -11,6 +11,9 @@ noop      COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0
           caller_status=-71 provider_prog_id=1 verifier=ADMITTED jit=EXECUTED
 nontail   COMPONENT_NONTAIL_CONTINUATION_PASS input=35 provider=42 caller=49
           input=100 provider=108 caller=115 state=10 verifier=ADMITTED jit=EXECUTED
+canonical-nsecs COMPONENT_CANONICAL_NSECS_CALL_PASS input=8000000 provider=9
+          caller=16 input=40000000 provider=18 caller=25 state=10
+          verifier=ADMITTED jit=EXECUTED
 ```
 
 `check.sh` is the host-side build/identity check and needs no kernel.
@@ -19,6 +22,13 @@ The `nontail` mode replaces only the caller object with the linked LLVM output
 from `source_component_graph.py`. Its original caller body adds 7 after the
 stateful provider returns, so the oracle distinguishes provider state from the
 post-call live value instead of accepting a tail call or placeholder result.
+
+`run-kvm.sh <kernel-out> <cert> <key> canonical-nsecs <successor.resolved.ll>`
+authenticates the resolved LLVM against its image manifest, extracts the real
+`nsecs_to_jiffies64` body, and inlines it into a separately admitted provider.
+The caller makes the same real component call and continues afterward. This
+proves one canonical scalar component path, not BusyBox or general successor
+publication.
 
 ## What the default mode establishes
 

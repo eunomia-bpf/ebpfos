@@ -19,6 +19,17 @@
 #define ROLE UINT64_C(0x43414c4c524f4c45)
 #define CALL_BTF_ID COMPONENT_CALL_BTF_ID
 #define PUBLISH_BTF_ID COMPONENT_PUBLISH_BTF_ID
+#ifdef EBPFOS_CANONICAL_NSECS
+#define FIRST_INPUT UINT64_C(8000000)
+#define SECOND_INPUT UINT64_C(40000000)
+#define FIRST_OUTPUT UINT64_C(16)
+#define SECOND_OUTPUT UINT64_C(25)
+#else
+#define FIRST_INPUT UINT64_C(35)
+#define SECOND_INPUT UINT64_C(100)
+#define FIRST_OUTPUT UINT64_C(49)
+#define SECOND_OUTPUT UINT64_C(115)
+#endif
 
 struct frame { uint32_t version, flags; uint64_t method_id, object_id, epoch;
 	uint32_t input_size, output_capacity; uint8_t input[128]; int32_t status;
@@ -200,7 +211,7 @@ int main(int argc, char **argv)
 	struct ebpfos_prepared_program_set provider_set={};
 	struct package_admission_context package={.admission_fd=-1};
 	struct ebpfos_ioc_admission_runtime_info runtime={.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION};
-	uint64_t input=35,input2=0,output=0,epoch=0; uint32_t observed=0,entries_before=0; int result=1;
+	uint64_t input=FIRST_INPUT,input2=0,output=0,epoch=0; uint32_t observed=0,entries_before=0; int result=1;
 	control=open("/dev/ebpfos",O_RDWR|O_CLOEXEC); if(control<0||activate(control)) goto out;
 	if(!noop) { state_map=load_map("provider",8); if(state_map<0) goto out; }
 	{
@@ -259,7 +270,7 @@ int main(int argc, char **argv)
 	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
 	memcpy(&output,frame.output,8); memcpy(&epoch,frame.output+8,8); memcpy(&observed,frame.output+16,4);
 #ifdef EBPFOS_NONTAIL_CONTINUATION
-	if(output!=49||frame.output_size!=8) goto out;
+	if(output!=FIRST_OUTPUT||frame.output_size!=8) goto out;
 #else
 	if(output!=5685||epoch!=1||observed!=provider_id||frame.output_size!=8) goto out;
 #endif
@@ -280,13 +291,13 @@ int main(int argc, char **argv)
 	   ) goto out;
 	/* a second call with a different input must produce a different, equally
 	 * derived output: a constant or cached answer must not pass */
-	input=100; memcpy(frame.input,&input,8); memset(frame.output,0,sizeof(frame.output));
+	input=SECOND_INPUT; memcpy(frame.input,&input,8); memset(frame.output,0,sizeof(frame.output));
 	frame.output_size=0;
 	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
 	memcpy(&output,frame.output,8);
 	if(output!=
 #ifdef EBPFOS_NONTAIL_CONTINUATION
-	   115
+	   SECOND_OUTPUT
 #else
 	   15750
 #endif
@@ -314,7 +325,7 @@ int main(int argc, char **argv)
 	   200
 #endif
 	   ) goto out;
-	input=35; memcpy(frame.input,&input,8); memset(frame.output,0,sizeof(frame.output));
+	input=FIRST_INPUT; memcpy(frame.input,&input,8); memset(frame.output,0,sizeof(frame.output));
 	frame.output_size=0;
 	if(test_run(caller,&frame,sizeof(frame),0)) goto out;
 	memset(&runtime,0,sizeof(runtime)); runtime.admission_fd=provider_adm;
@@ -352,7 +363,11 @@ int main(int argc, char **argv)
 	}
 #ifdef EBPFOS_NONTAIL_CONTINUATION
 	if(entries_before!=3) { fprintf(stderr,"provider entries=%u want 3\n",entries_before); goto out; }
+#ifdef EBPFOS_CANONICAL_NSECS
+	printf("COMPONENT_CANONICAL_NSECS_CALL_PASS input=8000000 provider=9 caller=16 input=40000000 provider=18 caller=25 state=10 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC\n");
+#else
 	printf("COMPONENT_NONTAIL_CONTINUATION_PASS input=35 provider=42 caller=49 input=100 provider=108 caller=115 state=10 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC\n");
+#endif
 #else
 	printf("COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=%u invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC\n",provider_id);
 #endif
