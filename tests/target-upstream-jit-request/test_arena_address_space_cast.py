@@ -179,6 +179,71 @@ class ArenaPointerLoadCastScanTest(unittest.TestCase):
             + insn(0x95, 0, 0, 0))
         self.assertEqual(req.arena_pointer_load_casts(prog), [])
 
+    def test_slot1_pointer_word_subtracting_a_scalar_word_is_found(self):
+        # `r8 -= r0` where r8 is a slot-1 map value and r0 a 64-bit word
+        # loaded through it (an arena address with an unprovable minimum) is
+        # rejected by `check_reg_sane_offset_scalar`: "math between map_value
+        # pointer and register with unbounded min value is not allowed".  The
+        # cast on the *destination* makes r8 PTR_TO_ARENA, whose class admits
+        # any ALU op, and the pinned x86 JIT lowers the imm==1 cast to a
+        # 32-bit zero-extending self mov, so the executed value is the same.
+        prog = bytearray(
+            mpv_pair(8)
+            + ldx_dword(0, 8, 0)
+            + insn(req.BPF_SUB64_REG, regs_byte(0, 8), 0, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [(3, 8)])
+
+    def test_subtracting_a_constant_scalar_needs_no_cast(self):
+        # A constant scalar is the ZERO class and the verifier bounds it, so
+        # `r8 -= 8` is legal as written; casting it would needlessly truncate
+        # a provably-zero value to 32 bits.
+        prog = bytearray(
+            mpv_pair(8)
+            + ldx_dword(0, 8, 0)
+            + insn(req.BPF_MOV64_IMM, 0, 0, 8)
+            + insn(req.BPF_SUB64_REG, regs_byte(0, 8), 0, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
+    def test_subtracting_from_an_already_cast_arena_register_needs_no_cast(self):
+        # An already-cast destination admits any ALU op already.
+        prog = bytearray(
+            mpv_pair(8)
+            + ldx_dword(0, 8, 0)
+            + insn(req.BPF_MOV64_REG, regs_byte(8, 8), 1, 1)
+            + insn(req.BPF_SUB64_REG, regs_byte(0, 8), 0, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
+    def test_subtracting_from_a_plain_scalar_needs_no_cast(self):
+        # A subtraction on plain scalars is not pointer arithmetic.
+        prog = bytearray(
+            mpv_pair(8)
+            + ldx_dword(0, 8, 0)
+            + insn(req.BPF_MOV64_IMM, 8, 0, 4096)
+            + insn(req.BPF_SUB64_REG, regs_byte(0, 8), 0, 0)
+            + insn(0x95, 0, 0, 0))
+        self.assertEqual(req.arena_pointer_load_casts(prog), [])
+
+    def test_subtraction_lowering_places_the_cast_immediately_before_it(self):
+        # The destination cast is emitted at `insertions[site]`, hence one
+        # slot before the untouched SUB and after the loop-carried write.
+        prog = bytearray(
+            mpv_pair(8)
+            + ldx_dword(0, 8, 0)
+            + insn(req.BPF_SUB64_REG, regs_byte(0, 8), 0, 0)
+            + insn(req.BPF_MOV64_REG, regs_byte(8, 0), 0, 0)
+            + insn(0x95, 0, 0, 0))
+        count, old_to_new, _ = req.apply_arena_pointer_lowering(prog, 5)
+        self.assertEqual(count, 1)
+        sub = old_to_new[3]
+        self.assertEqual(struct.unpack_from('<BBhi', prog, (sub - 1) * 8),
+                         (req.BPF_MOV64_REG, regs_byte(8, 8),
+                          req.BPF_ADDR_SPACE_CAST, 1))
+        self.assertEqual(struct.unpack_from('<BBhi', prog, sub * 8),
+                         (req.BPF_SUB64_REG, regs_byte(0, 8), 0, 0))
+
     def test_literal_null_base_lowering_inserts_addr_space_cast(self):
         # The emitted cast is MOV64_REG dst,dst with off=BPF_ADDR_SPACE_CAST
         # and imm=1, immediately before the null-base dereference.  The JIT's

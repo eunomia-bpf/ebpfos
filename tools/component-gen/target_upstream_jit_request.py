@@ -2106,6 +2106,24 @@ def arena_pointer_load_casts(
             return None
         return ops & 0xf
 
+    def subtract_destination(index: int) -> tuple[int, int] | None:
+        # A ``dst -= src`` whose destination is a slot-1/slot-2 map value and
+        # whose source is an arena address held as a scalar.  The verifier's
+        # pointer arithmetic admits the source only when its minimum is
+        # bounded (``check_reg_sane_offset_scalar`` rejects ``smin == S64_MIN``
+        # with "math between map_value pointer and register with unbounded min
+        # value is not allowed"), and a runtime arena offset read through the
+        # layout has no provable bound.  Casting the *destination* turns it
+        # into ``PTR_TO_ARENA``, whose class admits any ALU operation with no
+        # bound check at all (``adjust_reg_min_max_vals``), and the pinned x86
+        # JIT lowers the ``imm == 1`` cast to a 32-bit zero-extending self mov
+        # (``fixups.c``), so the executed value is the source's own arithmetic.
+        code, ops, _off, _immediate = instructions[index]
+        if code != BPF_SUB64_REG:
+            return None
+        return ops & 0xf, ops >> 4
+
+
     def transfer(index: int, state):
         code, ops, off, immediate = instructions[index]
         destination = ops & 0xf
@@ -2303,6 +2321,12 @@ def arena_pointer_load_casts(
                     and (index, masked) not in seen):
                 seen.add((index, masked))
                 found.append((index, masked))
+            subtracted = subtract_destination(index)
+            if (subtracted is not None and state[0][subtracted[0]] == MPV
+                    and state[0][subtracted[1]] in (WORD, MIXED)
+                    and (index, subtracted[0]) not in seen):
+                seen.add((index, subtracted[0]))
+                found.append((index, subtracted[0]))
             outgoing = transfer(index, state)
             # A pseudo-call edge hands the callee the caller's live registers
             # as its arguments and a fresh stack frame (verifier.c
@@ -2438,6 +2462,10 @@ def arena_pointer_load_casts(
         masked = bitwise_operand(index)
         if masked is not None and state[0][masked] in (MPV, MIXED):
             contextual_found.add((index, masked))
+        subtracted = subtract_destination(index)
+        if (subtracted is not None and state[0][subtracted[0]] == MPV
+                and state[0][subtracted[1]] in (WORD, MIXED)):
+            contextual_found.add((index, subtracted[0]))
 
         if instructions[index][0] == BPF_EXIT and context:
             call_site = context[-1]
@@ -2478,7 +2506,6 @@ def arena_pointer_load_casts(
             if merged != previous:
                 contextual_incoming[key] = merged
                 contextual_worklist.append(key)
-
     return sorted(contextual_found)
 
 
