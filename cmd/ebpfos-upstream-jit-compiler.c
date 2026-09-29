@@ -473,6 +473,44 @@ static int fail(const char *phase, const char *log)
 	return 1;
 }
 
+/* Execute a scalar-ABI component through the kernel's real test-run path.
+ * The authenticated independent-unit adapter reads argument zero at ctx+40.
+ * This is an opt-in execution oracle; ordinary compiler requests are unchanged.
+ */
+static int test_scalar_component(int program_fd, const char *input_text,
+				 const char *expected_text)
+{
+	uint64_t context[6] = { 0 };
+	union bpf_attr attr = { 0 };
+	char *end;
+	unsigned long long input, expected;
+
+	errno = 0;
+	input = strtoull(input_text, &end, 0);
+	if (errno || !input_text[0] || *end)
+		return fail("test-scalar-input", NULL);
+	errno = 0;
+	expected = strtoull(expected_text, &end, 0);
+	if (errno || !expected_text[0] || *end || expected > UINT32_MAX)
+		return fail("test-scalar-expected", NULL);
+	context[5] = input;
+	attr.test.prog_fd = program_fd;
+	attr.test.ctx_in = (uint64_t)(uintptr_t)context;
+	attr.test.ctx_size_in = sizeof(context);
+	if (bpf_syscall(BPF_PROG_TEST_RUN, &attr))
+		return fail("test-scalar-run", NULL);
+	if (attr.test.retval != expected) {
+		fprintf(stderr,
+			"EBPFOS_COMPONENT_SCALAR_EXEC_FAIL input=%llu expected=%llu actual=%u\n",
+			input, expected, attr.test.retval);
+		errno = ERANGE;
+		return fail("test-scalar-result", NULL);
+	}
+	printf("EBPFOS_COMPONENT_SCALAR_EXEC_PASS input=%llu result=%u verifier=ADMITTED jit=EXECUTED\n",
+	       input, attr.test.retval);
+	return 0;
+}
+
 int main(int argc, char **argv)
 {
 	static const char license[] = "GPL";
@@ -506,7 +544,8 @@ int main(int argc, char **argv)
 	unsigned int index;
 
 	if (argc != 3 &&
-	    ((argc != 4 && argc != 5) || strcmp(argv[3], "--publish")))
+	    ((argc != 4 && argc != 5) || strcmp(argv[3], "--publish")) &&
+	    (argc != 8 || strcmp(argv[3], "--test-scalar")))
 		return fail("arguments", NULL);
 	memset(maps, -1, sizeof(maps));
 	input_fd = open(argv[1], O_RDONLY | O_CLOEXEC);
@@ -939,6 +978,11 @@ int main(int argc, char **argv)
 					info.jited_prog_len +
 					info.xlated_prog_len +
 					relocation_bytes + exception_bytes);
+	if (argc == 8 && !strcmp(argv[3], "--test-scalar")) {
+		if (test_scalar_component(program_fd, argv[4], argv[5]) ||
+		    test_scalar_component(program_fd, argv[6], argv[7]))
+			return 1;
+	}
 	if (argc > 3 && !strcmp(argv[3], "--publish")) {
 		/* Placing once says the mechanism works; placing repeatedly says
 		 * it keeps working, which is what a resident runtime needs from

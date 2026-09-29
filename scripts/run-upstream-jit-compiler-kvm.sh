@@ -7,6 +7,10 @@ KERNEL_OUT=${1:?compiler kernel output required}
 COMPILER=${2:?upstream JIT compiler required}
 REQUEST_DIR=${3:?upstream JIT request directory required}
 RESULT_DIR=${4:?result directory required}
+if [ "$#" -ne 4 ] && [ "$#" -ne 8 ]; then
+	echo "usage: $0 KERNEL_OUT COMPILER REQUEST_DIR RESULT_DIR [INPUT1 EXPECTED1 INPUT2 EXPECTED2]" >&2
+	exit 2
+fi
 BUSYBOX=${BUSYBOX:-/usr/bin/busybox}
 BZIMAGE="$KERNEL_OUT/arch/x86/boot/bzImage"
 VMLINUX="$KERNEL_OUT/vmlinux"
@@ -94,6 +98,12 @@ cc -O2 -static -Wall -Wextra -Werror \
 	"$ROOT/tests/component-call-execution/guest-debug-exit.c" \
 	-o "$STAGE/root/bin/guest-debug-exit"
 cp "$REQUEST" "$STAGE/root/opt/ebpfos/upstream-jit-request.bin"
+if [ "$#" -eq 8 ]; then
+	for value in "$5" "$6" "$7" "$8"; do
+		case "$value" in ''|*[!0-9]*) echo "scalar test values must be decimal" >&2; exit 2 ;; esac
+	done
+	printf '%s %s %s %s\n' "$5" "$6" "$7" "$8" >"$STAGE/root/opt/ebpfos/test-scalar"
+fi
 cat >"$STAGE/root/init" <<'EOF'
 #!/bin/busybox sh
 # The kernel probes the PS/2 controller asynchronously and prints to this same
@@ -102,8 +112,13 @@ cat >"$STAGE/root/init" <<'EOF'
 /bin/busybox dmesg -n 1 2>/dev/null || true
 ulimit -l unlimited >/dev/null 2>&1 || true
 artifact=/tmp/upstream-jit-artifact.bin
+set --
+if [ -s /opt/ebpfos/test-scalar ]; then
+	read input1 expected1 input2 expected2 </opt/ebpfos/test-scalar
+	set -- --test-scalar "$input1" "$expected1" "$input2" "$expected2"
+fi
 if /bin/ebpfos-upstream-jit-compiler \
-	/opt/ebpfos/upstream-jit-request.bin "$artifact"; then
+	/opt/ebpfos/upstream-jit-request.bin "$artifact" "$@"; then
 	set -- $(/bin/busybox sha256sum "$artifact")
 	bytes=$(/bin/busybox wc -c <"$artifact")
 	echo "EBPFOS_UPSTREAM_JIT_ARTIFACT_BEGIN bytes=$bytes sha256=$1"
