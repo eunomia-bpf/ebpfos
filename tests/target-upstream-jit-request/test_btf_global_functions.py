@@ -47,8 +47,8 @@ class BtfGlobalFunctionTest(unittest.TestCase):
     self.assertLess(synchronize, normal_btf)
 
   def test_btf_request_version_is_opt_in(self) -> None:
-    self.assertEqual(request.FORMAT_VERSION, 6)
-    self.assertEqual(request.BTF_FORMAT_VERSION, 7)
+    self.assertEqual(request.FORMAT_VERSION, 8)
+    self.assertEqual(request.BTF_FORMAT_VERSION, 9)
 
   def test_llvm_scalar_abi_is_source_authenticated(self) -> None:
     with tempfile.TemporaryDirectory() as directory:

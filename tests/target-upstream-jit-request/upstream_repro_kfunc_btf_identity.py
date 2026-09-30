@@ -54,9 +54,10 @@ import whole_image  # noqa: E402
 # are the C struct offsets the kernel compiler asserts at build time; the
 # compiler prints exactly these fields as EBPFOS_UPSTREAM_JIT_REQUEST_IDS.
 REQUEST_MAGIC = b"EBPFJIT1"
-REQUEST_VERSION = 7
-SUPPORTED_REQUEST_VERSIONS = (6, REQUEST_VERSION)
-REQUEST_BYTES = 2328
+LEGACY_REQUEST_BYTES = 2328
+REQUEST_VERSION = 8
+SUPPORTED_REQUEST_VERSIONS = (6, 7, 8, 9)
+REQUEST_BYTES = 4392
 KFUNC_RELOCATION_COUNT_OFFSET = 96    # offsetof(..., kfunc_relocation_count)
 KFUNC_BTF_ID_OFFSET = 100              # offsetof(..., kfunc_btf_id)
 OBJECT_BTF_ID_OFFSET = 104             # offsetof(..., object_btf_id)
@@ -80,12 +81,13 @@ KFUNC_SYMBOLS = {
 
 def request_identity(data: bytes) -> dict[str, int]:
     """The kfunc-call BTF ids the request asks its target kernel to resolve."""
-    if len(data) < REQUEST_BYTES:
+    if len(data) < LEGACY_REQUEST_BYTES:
         raise ValueError("request shorter than its fixed header")
     if data[:8] != REQUEST_MAGIC:
         raise ValueError("not an upstream JIT request")
     version, header_bytes = struct.unpack_from("<II", data, 8)
-    if version not in SUPPORTED_REQUEST_VERSIONS or header_bytes != REQUEST_BYTES:
+    if version not in SUPPORTED_REQUEST_VERSIONS or (
+            header_bytes not in (LEGACY_REQUEST_BYTES, REQUEST_BYTES)):
         raise ValueError("unexpected request ABI version")
     result = {field: struct.unpack_from("<I", data, offset)[0]
             for field, offset in (

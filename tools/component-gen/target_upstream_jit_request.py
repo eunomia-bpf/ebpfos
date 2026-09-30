@@ -27,8 +27,8 @@ import target_successor_runtime
 import target_successor_image
 
 
-FORMAT_VERSION = 6
-BTF_FORMAT_VERSION = 7
+FORMAT_VERSION = 8
+BTF_FORMAT_VERSION = 9
 MAGIC = b"EBPFJIT1"
 BPF_JMP = 0x05
 BPF_JMP32 = 0x06
@@ -94,7 +94,7 @@ BPF_PSEUDO_KOP_SIDECAR = 3
 BPF_PSEUDO_KOP_CALL = 4
 BPF_FUNC_KTIME_GET_NS = 5
 STT_FUNC = 2
-HEADER = struct.Struct("<8sIIIIQ8QIIII512I2IQ32IIIQII")
+HEADER = struct.Struct("<8sIIIIQ8QIIII512I2IQ32IIIQIIQI512II")
 BTF_MAGIC = 0xeb9f
 BTF_KIND_INT = 1
 BTF_KIND_FUNC = 12
@@ -104,6 +104,7 @@ BTF_FUNC_GLOBAL = 1
 MAX_ARENAS = 8
 MAX_KFUNC_RELOCATIONS = 512
 MAX_TERMINAL_KOP_PAIRS = 32
+MAX_COMPILER_BARRIER_KOP_SITES = 512
 MEMSET_COMPONENT = "__ebpfos_component_llvm_memset_p0_i64"
 MAX_QUIESCENT_RETRY_CHUNKS = 32
 MAX_POINTER_TRAVERSAL_LOOPS = 8192
@@ -2786,6 +2787,7 @@ _PACKED_INDEX_FIELDS = frozenset({
 _PACKED_INDEX_LISTS = frozenset({
     "call_instructions", "backedge_instructions",
     "counter_increment_instructions", "btf_subprogram_instructions",
+    "compiler_barrier_kop_instruction_indices",
 })
 
 
@@ -3013,6 +3015,39 @@ def terminal_koperation_sequence(
     displacement = target_instruction - backedge_instruction - 1
     if not -(1 << 15) <= displacement <= -3:
         fail("terminal KOperation native backedge exceeds BPF jump range")
+    return (terminal_koperation_sidecar(payload) +
+            struct.pack("<BBhi", BPF_CALL,
+                        BPF_PSEUDO_KOP_CALL << 4, 0, signed_btf_id) +
+            struct.pack("<BBhi", BPF_JA, 0, displacement, 0))
+
+
+def compiler_barrier_koperation_sequence(
+        sidecar_instruction: int, target_instruction: int,
+        kfunc_btf_id: int, payload: int) -> bytes:
+    """Compiler-barrier bridge slot: sidecar + KOP_CALL + backedge-JA.
+
+    Identical to `terminal_koperation_sequence` except that the barrier's
+    payload is a fixed discriminator (`COMPILER_BARRIER_PAYLOAD`) that does
+    NOT equal the leaf KOperation's BTF id; the backedge returns to the
+    instruction after the compiler-barrier call site (`target_instruction`,
+    the resume point the original PSEUDO_CALL would have fallen into), not
+    to the site itself (which would re-enter the forward jump) nor to EXIT.
+    """
+    if (not isinstance(sidecar_instruction, int) or
+            isinstance(sidecar_instruction, bool) or
+            not isinstance(target_instruction, int) or
+            isinstance(target_instruction, bool) or
+            not 0 <= target_instruction <= sidecar_instruction or
+            not isinstance(kfunc_btf_id, int) or
+            isinstance(kfunc_btf_id, bool) or
+            not 0 < kfunc_btf_id <= 0xffffffff):
+        fail("compiler-barrier KOperation sequence identity is malformed")
+    signed_btf_id = (kfunc_btf_id if kfunc_btf_id < 1 << 31 else
+                     kfunc_btf_id - (1 << 32))
+    backedge_instruction = sidecar_instruction + 2
+    displacement = target_instruction - backedge_instruction - 1
+    if not -(1 << 15) <= displacement <= -3:
+        fail("compiler-barrier KOperation native backedge exceeds BPF jump range")
     return (terminal_koperation_sidecar(payload) +
             struct.pack("<BBhi", BPF_CALL,
                         BPF_PSEUDO_KOP_CALL << 4, 0, signed_btf_id) +
@@ -3397,7 +3432,8 @@ def bind_read_consistency_retry_koperation_sequences(
 def validate_terminal_koperation_pairs(
         program: bytes, records: Sequence[Mapping[str, Any]],
         kfunc_instruction_indices: Sequence[int],
-        bounded_memory_calls: Sequence[int] = ()) -> tuple[
+        bounded_memory_calls: Sequence[int] = (),
+        compiler_barrier_calls: Sequence[int] = ()) -> tuple[
             int, int, list[int]]:
     if (not isinstance(records, Sequence) or isinstance(records, (str, bytes)) or
             len(records) > MAX_TERMINAL_KOP_PAIRS or
@@ -3427,6 +3463,12 @@ def validate_terminal_koperation_pairs(
                 index not in instruction_starts or index <= 0
                 for index in bounded_memory_indices)):
         fail("bounded-memory KOperation indices are ambiguous")
+    compiler_barrier_indices = set(compiler_barrier_calls)
+    if (len(compiler_barrier_indices) != len(compiler_barrier_calls) or
+            any(not isinstance(index, int) or isinstance(index, bool) or
+                index not in instruction_starts
+                for index in compiler_barrier_indices)):
+        fail("compiler-barrier KOperation indices are ambiguous")
     if not records:
         for index in sorted(instruction_starts):
             opcode, registers = struct.unpack_from("<BB", program, index * 8)
@@ -3436,7 +3478,9 @@ def validate_terminal_koperation_pairs(
                     (opcode == BPF_CALL and
                      source == BPF_PSEUDO_KOP_CALL)) and \
                     index not in bounded_memory_indices and \
-                    index + 1 not in bounded_memory_indices:
+                    index + 1 not in bounded_memory_indices and \
+                    index not in compiler_barrier_indices and \
+                    index + 1 not in compiler_barrier_indices:
                 fail("unlisted terminal KOperation pseudo-instruction")
         return 0, 0, []
     btf_ids = {record.get("terminal_kfunc_btf_id") for record in records}
@@ -3507,11 +3551,14 @@ def validate_terminal_koperation_pairs(
         if (opcode == BPF_MOV64_IMM and
                 source == BPF_PSEUDO_KOP_SIDECAR and
                 index not in listed_sidecars and
-                index + 1 not in bounded_memory_indices):
+                index + 1 not in bounded_memory_indices and
+                index not in compiler_barrier_indices and
+                index + 1 not in compiler_barrier_indices):
             fail("unlisted terminal KOperation pseudo-instruction")
         if (opcode == BPF_CALL and source == BPF_PSEUDO_KOP_CALL and
                 index not in listed_calls and
-                index not in bounded_memory_indices):
+                index not in bounded_memory_indices and
+                index not in compiler_barrier_indices):
             fail("unlisted terminal KOperation pseudo-instruction")
         if index in listed_backedges:
             continue
@@ -12755,6 +12802,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         collections.defaultdict(list)
     read_consistency_retry_reservations: dict[str, list[int]] = \
         collections.defaultdict(list)
+    compiler_barrier_slot_reservations: dict[str, list[int]] = \
+        collections.defaultdict(list)
+    compiler_barrier_slot_cursor: dict[str, int] = \
+        collections.defaultdict(int)
     verifier_terminations = 0
     program = bytearray(prologue_bytes)
     for value in selected:
@@ -12895,6 +12946,24 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             read_consistency_retry_reservations[value["id"]].append(
                 len(program))
             program.extend(bytes(24))
+        if (compiler_barrier_kfunc_btf_id and
+                # Bridge a site at edge-count >= UPSTREAM_MAX_CALL_FRAMES - 1:
+                # an un-bridged PSEUDO_CALL hop to the KOP leaf adds one
+                # measured frame on top of the owner's edge count (the leaf's
+                # own KOP_CALL is a PSEUDO_KOP_CALL, not a counted
+                # PSEUDO_CALL), so a site at edge-count 7 measures 9 frames
+                # and trips the limit.
+                frame.get(value["id"], 0) >=
+                UPSTREAM_MAX_CALL_FRAMES - 1):
+            cb_sites = [
+                rel for rel in owner_relocations[value["id"]]
+                if rel.get("relocation") == "R_BPF_64_32" and
+                rel.get("id") in portal_by_relocation and
+                compiler_barrier_portal(portal_by_relocation[rel["id"]])]
+            for _ in cb_sites:
+                compiler_barrier_slot_reservations[value["id"]].append(
+                    len(program))
+                program.extend(bytes(24))
         for identity in value["identities"]:
             packed_sizes[identity] = len(program) - body_offsets[identity]
 
@@ -12918,6 +12987,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
     # the sequence needs two, so the site calls this subprogram exactly as a
     # pointer-result site calls its own: the operation happens in the callee
     # and the call site keeps its place.
+    compiler_barrier_kop_instruction_indices: list[int] = []
+
     compiler_barrier_stub = None
     compiler_barrier_entry = None
     if compiler_barrier_kfunc_btf_id:
@@ -12932,6 +13003,8 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
             signed_barrier_btf_id))
         program.extend(struct.pack("<BBhi", BPF_EXIT, 0, 0, 0))
         compiler_barrier_entry = compiler_barrier_stub // 8
+        compiler_barrier_kop_instruction_indices.append(
+            compiler_barrier_entry + 1)
 
     component_pointer_result_places = {
         place for owner in selected
@@ -13700,15 +13773,48 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
                 }
                 if (compiler_barrier_entry is not None and
                         compiler_barrier_portal(portal)):
-                    displacement = (
-                        compiler_barrier_entry - output_place // 8 - 1)
-                    program[output_place] = BPF_CALL
-                    program[output_place + 1] = BPF_PSEUDO_CALL << 4
-                    struct.pack_into("<i", program, output_place + 4,
-                                     displacement)
-                    binding["binding_kind"] = \
-                        "generated-compiler-barrier-koperation-call-relocation"
-                    binding["koperation_payload"] = COMPILER_BARRIER_PAYLOAD
+                    if (frame[owner["id"]] >=
+                            UPSTREAM_MAX_CALL_FRAMES - 1):
+                        cursor = compiler_barrier_slot_cursor[owner["id"]]
+                        slot = compiler_barrier_slot_reservations[
+                            owner["id"]][cursor]
+                        compiler_barrier_slot_cursor[owner["id"]] = \
+                            cursor + 1
+                        site_insn = output_place // 8
+                        slot_insn = slot // 8
+                        forward = slot_insn - site_insn - 1
+                        if not 0 <= forward < 1 << 15:
+                            fail(
+                                "compiler-barrier bridge exceeds BPF "
+                                "jump range")
+                        program[output_place:output_place + 8] = \
+                            struct.pack("<BBhi", BPF_JA, 0, forward, 0)
+                        program[slot:slot + 24] = \
+                            compiler_barrier_koperation_sequence(
+                                slot_insn, site_insn + 1,
+                                compiler_barrier_kfunc_btf_id,
+                                COMPILER_BARRIER_PAYLOAD)
+                        compiler_barrier_kop_instruction_indices.append(
+                            slot_insn + 1)
+                        binding["binding_kind"] = \
+                            ("generated-compiler-barrier-koperation-bridge"
+                             "-relocation")
+                        binding["koperation_payload"] = \
+                            COMPILER_BARRIER_PAYLOAD
+                        binding["compiler_barrier_bridge_slot_instruction"] = \
+                            slot_insn
+                    else:
+                        displacement = (
+                            compiler_barrier_entry - output_place // 8 - 1)
+                        program[output_place] = BPF_CALL
+                        program[output_place + 1] = BPF_PSEUDO_CALL << 4
+                        struct.pack_into("<i", program, output_place + 4,
+                                         displacement)
+                        binding["binding_kind"] = \
+                            "generated-compiler-barrier-koperation-call-" \
+                            "relocation"
+                        binding["koperation_payload"] = \
+                            COMPILER_BARRIER_PAYLOAD
                 elif source_place in terminal_effect_source_places:
                     binding["binding_kind"] = \
                         "generated-terminal-effect-koperation-call-relocation"
@@ -16480,6 +16586,10 @@ def pack_program(code: bytes, symbols: Sequence[Mapping[str, Any]],
         "bounded_immutable_resource_relocations":
             bounded_immutable_resources,
     }
+    metadata["compiler_barrier_kop_instruction_indices"] = \
+        compiler_barrier_kop_instruction_indices
+    metadata["compiler_barrier_kfunc_btf_id"] = \
+        compiler_barrier_kfunc_btf_id
     # The address-space-cast arena is a dedicated map appended as the LAST
     # request entry; the in-guest compiler creates exactly that entry as
     # BPF_MAP_TYPE_ARENA at the successor runtime-layout user base, and every
@@ -17360,13 +17470,16 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         validate_terminal_koperation_pairs(
             program, terminal_records, kfunc_instruction_indices,
             ([bounded_memory["call_instruction"]]
-             if bounded_memory is not None else []))
+             if bounded_memory is not None else []),
+            list(metadata.get("compiler_barrier_kop_instruction_indices", [])))
     aggregate_program = program
     request_kfunc_relocations = kfunc_relocations
     request_terminal_records = terminal_records
     request_bounded_memory = bounded_memory
     request_btf_globals = metadata["btf_global_functions"]
     request_subprogram_entries = metadata["btf_subprogram_instructions"]
+    request_cb_indices = list(
+        metadata["compiler_barrier_kop_instruction_indices"])
     unsatisfied_loops: list[dict[str, Any]] = []
     if entrypoint_unit is not None:
         restoration = entrypoint_unit_metadata["restoration_instruction_map"]
@@ -17423,6 +17536,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
         request_bounded_memory = component_unit_bounded_memory_koperation(
             bounded_memory, source_to_unit,
             metadata["compiler_call_relocations"])
+        request_cb_indices = [
+            unit
+            for index in metadata["compiler_barrier_kop_instruction_indices"]
+            for unit in source_to_units.get(index, ())]
         request_btf_globals = [
             {**record, "instruction": unit}
             for record in metadata["btf_global_functions"]
@@ -17533,6 +17650,17 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                        if request_bounded_memory is not None else 0)
     bounded_call = (request_bounded_memory["call_instruction"]
                     if request_bounded_memory is not None else 0)
+    cb_indices = list(request_cb_indices)
+    cb_btf_id = int(metadata.get("compiler_barrier_kfunc_btf_id", 0))
+    cb_payload = COMPILER_BARRIER_PAYLOAD if cb_btf_id else 0
+    cb_count = len(cb_indices)
+    if cb_count > MAX_COMPILER_BARRIER_KOP_SITES:
+        fail("compiler-barrier KOperation site count exceeds the ABI limit")
+    if cb_indices:
+        cb_indices = cb_indices + [0] * (
+            MAX_COMPILER_BARRIER_KOP_SITES - len(cb_indices))
+    else:
+        cb_indices = [0] * MAX_COMPILER_BARRIER_KOP_SITES
     header = HEADER.pack(MAGIC, request_version, HEADER.size,
                          len(program) // 8, len(metadata["arenas"]),
                          HEADER.size, *arena_sizes,
@@ -17543,7 +17671,10 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
                          len(request_terminal_records), terminal_kfunc_btf_id,
                          terminal_payload, *terminal_instruction_indices,
                          bounded_count, bounded_btf_id, bounded_payload,
-                         bounded_call, len(btf))
+                         bounded_call,
+                         cb_count, cb_payload, cb_btf_id,
+                         *cb_indices,
+                         len(btf))
     request = header + program + btf + func_info
     stage = pathlib.Path(tempfile.mkdtemp(
         prefix=".target-upstream-jit-request-", dir=output.parent))

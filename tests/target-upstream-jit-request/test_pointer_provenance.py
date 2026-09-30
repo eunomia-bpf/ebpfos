@@ -801,10 +801,10 @@ define i64 @entry(i64 %x) section ".entry" {
       pack(bytes(code))
 
   def test_request_abi_carries_canonical_kfunc_closure(self) -> None:
-    self.assertEqual(request.FORMAT_VERSION, 6)
+    self.assertEqual(request.FORMAT_VERSION, 8)
     self.assertEqual(request.MAX_KFUNC_RELOCATIONS, 512)
     self.assertEqual(request.MAX_TERMINAL_KOP_PAIRS, 32)
-    self.assertEqual(request.HEADER.size, 2328)
+    self.assertEqual(request.HEADER.size, 4392)
     self.assertEqual(request.VERIFIER_POINTER_RESULT_CALL_FRAMES, 1)
     self.assertEqual(request.VERIFIER_BOUNDED_SCALAR_CALL_FRAMES, 1)
     self.assertEqual(request.MAX_COMPONENT_CALL_DEPTH, 6)
@@ -814,20 +814,23 @@ define i64 @entry(i64 %x) section ".entry" {
         request.HEADER.size, *([4096] + [0] * 7),
         1, 17, 19, 0, *([3] + [0] * 511),
         1, terminal_btf_id, terminal_btf_id, *([7] + [0] * 31),
-        1, 23, 4096, 8, 0)
+    1, 23, 4096, 8, 0, 0, 0, *([0] * 512), 0)
     fields = request.HEADER.unpack(packed)
     self.assertEqual(fields[530:533],
                      (1, terminal_btf_id, terminal_btf_id))
     self.assertEqual(fields[533], 7)
-    self.assertEqual(fields[565:], (1, 23, 4096, 8, 0))
+    self.assertEqual(fields[565:569], (1, 23, 4096, 8))
+    self.assertEqual(fields[569:572], (0, 0, 0))
+    self.assertEqual(fields[572:1084], (0,) * 512)
+    self.assertEqual(fields[1084], 0)
     zero_terminal = request.HEADER.pack(
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size, 2, 1,
         request.HEADER.size, *([4096] + [0] * 7),
         1, 17, 19, 0, *([0] * 512),
-        0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0)
+    0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0, 0, 0, *([0] * 512), 0)
     zero_fields = request.HEADER.unpack(zero_terminal)
     self.assertEqual(zero_fields[530:533], (0, 0, 0))
-    self.assertEqual(zero_fields[533:], (0,) * 37)
+    self.assertEqual(zero_fields[533:], (0,) * 552)
 
   def test_c_compiler_hashes_original_request_before_relocations(self) -> None:
     kernel = next((candidate for candidate in (
@@ -859,7 +862,7 @@ define i64 @entry(i64 %x) section ".entry" {
         *([8] + [0] * 7),
         1, 17, 19, 0, *([3] + [0] * 511),
         1, terminal_btf_id, terminal_btf_id, *([1] + [0] * 31),
-        0, 0, 0, 0, 0)
+    0, 0, 0, 0, 0, 0, 0, *([0] * 512), 0)
     original_request = header + bytes(program)
     zero_terminal_program = b"".join((
         struct.pack("<BBhi", request.BPF_CALL,
@@ -874,14 +877,14 @@ define i64 @entry(i64 %x) section ".entry" {
         len(zero_terminal_program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
         1, 17, 19, 0, *([0] * 512),
-        0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0)
+    0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0, 0, 0, *([0] * 512), 0)
     zero_terminal_request = zero_terminal_header + zero_terminal_program
     unlisted_terminal_header = request.HEADER.pack(
         request.MAGIC, request.FORMAT_VERSION, request.HEADER.size,
         len(program) // 8, 1, request.HEADER.size,
         *([8] + [0] * 7),
         1, 17, 19, 0, *([3] + [0] * 511),
-        0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0)
+    0, 0, 0, *([0] * 32), 0, 0, 0, 0, 0, 0, 0, *([0] * 512), 0)
     unlisted_terminal_request = unlisted_terminal_header + bytes(program)
     unlisted_call_program = bytearray(program)
     unlisted_call_program[:8] = struct.pack(
@@ -894,7 +897,7 @@ define i64 @entry(i64 %x) section ".entry" {
         *([8] + [0] * 7),
         1, 17, 19, 0, *([0] * 512),
         0, terminal_btf_id, terminal_btf_id, *([0] * 32),
-        0, 0, 0, 0, 0)
+    0, 0, 0, 0, 0, 0, 0, *([0] * 512), 0)
     malformed_zero_identity_request = (
         malformed_zero_identity_header + zero_terminal_program)
 
@@ -2816,6 +2819,37 @@ long __wrap_syscall(long number, ...)
       request.bind_terminal_effect_koperation_pair(
           bytearray(canonical + bytes(8)), 0, 0, 24,
           relation["kfunc_btf_id"], relation["payload"] + 1)
+
+  def test_compiler_barrier_kop_channel_recognized_by_completeness_net(self) -> None:
+    # A KOP pseudo-instruction pair that belongs to neither a terminal pair
+    # nor the bounded-memset pair is admitted only through the dedicated
+    # compiler-barrier channel.  Listing its KOP_CALL index recognizes it;
+    # leaving it unlisted still trips the completeness net, and a malformed
+    # index is rejected fail-closed.
+    sequence = request.compiler_barrier_koperation_sequence(
+        0, 0, 27632, request.COMPILER_BARRIER_PAYLOAD)
+    program = bytearray(sequence + struct.pack(
+        "<BBhi", request.BPF_EXIT, 0, 0, 0))
+    self.assertEqual(len(sequence), 24)
+    self.assertEqual(len(program), 32)
+    # The pair's KOP_CALL is instruction 1; listing it passes the net.
+    self.assertEqual(
+        request.validate_terminal_koperation_pairs(
+            bytes(program), [], [], [], [1]),
+        (0, 0, []))
+    # Unlisted, the same bytes are an unlisted KOperation pseudo-instruction.
+    with self.assertRaisesRegex(
+            request.RequestError,
+            "unlisted terminal KOperation pseudo-instruction"):
+      request.validate_terminal_koperation_pairs(
+          bytes(program), [], [], [], [])
+    # An out-of-range or duplicated index is ambiguous, not dropped silently.
+    for malformed in ([7], [1, 1]):
+      with self.assertRaisesRegex(
+              request.RequestError,
+              "compiler-barrier KOperation indices are ambiguous"):
+        request.validate_terminal_koperation_pairs(
+            bytes(program), [], [], [], malformed)
 
   def test_terminal_sink_maps_to_one_exact_native_backedge(self) -> None:
     relation = terminal_sink_fixture()

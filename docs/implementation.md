@@ -2982,6 +2982,57 @@ propagated, return derived from the arguments, and the caller's read-only half
 unmodified. They apply unchanged to the frame returned by a real executor call.
 
 
+## Critical-only end-slot KOP bridge and cb channel (2026-09-30)
+
+The successor-gate launch-root closure tripped the upstream
+`MAX_CALL_FRAMES=8` check at depth 9 (branch-b classification,
+`results/successor-gate-ab7bbbc2b-cf9-20260930/`). This increment resolves
+that blocker generator-side with a safety-preserving bridge, zero kernel delta.
+
+- **Critical-only end-slot KOP bridge**: only the PSEUDO_CALL sites whose
+  owner frame is `frame[owner] >= UPSTREAM_MAX_CALL_FRAMES - 1` (i.e. >= 7,
+  lockstep at reservation and emission) are bridged. Each such owner reserves
+  a per-site 24-byte end slot immediately after its body (sidecar + KOP_CALL +
+  backedge BPF_JA); the PSEUDO_CALL is rewritten in place to a forward BPF_JA
+  to the slot, and the backedge BPF_JA targets `site_insn + 1` (the resume
+  point), not `site_insn`. All other PSEUDO_CALL sites are untouched.
+  Measured packed depth drops 9 -> 8.
+- **Dedicated `compiler_barrier_kop_*` request channel** (v8 ABI): a new
+  top-level `compiler_barrier_kop_instruction_indices` list (512 entries)
+  records each KOP_CALL slot instruction. The channel is wired into
+  `validate_terminal_koperation_pairs` (5th parameter) with uniqueness +
+  `in instruction_starts` validation, and through the unit-axis cb projection
+  (aggregate default; unit-axis remap; pack).
+- **Root cause of the stale single aggregate cb index**: the new top-level
+  list was missing from `_PACKED_INDEX_LISTS`, so
+  `remap_arena_pointer_indexes` never advanced it after
+  `apply_arena_pointer_lowering` inserted instructions; the recorded
+  pre-lowering KOP_CALL slots went stale (`180353` landed on an LDDW
+  continuation, post-lowering `213775`-axis `186168`). The one-line fix
+  registers `"compiler_barrier_kop_instruction_indices"` in
+  `_PACKED_INDEX_LISTS` (`tools/component-gen/target_upstream_jit_request.py`).
+  Sibling channels (terminal/bounded) were already safe because they record via
+  per-record fields in `_PACKED_INDEX_FIELDS`.
+- **C-compiler arena-map host limit**: `.build/ebpfos-upstream-jit-compiler`
+  on the host container (vanilla `6.8.0-124-generic`, no CAP_SYS_ADMIN/CAP_BPF)
+  passes all static validation (`request-abi`, `kfunc-relocation`,
+  `terminal-kop`, `bounded-memory`, the `compiler-barrier` per-site sequence
+  checks, and the completeness net) then stops at the live
+  `bpf(BPF_MAP_CREATE, BPF_MAP_TYPE_ARENA)` (`:848`): `EPERM`
+  (`errno=1`), and the arena `mmap(MAP_FIXED @ 0x100002000000)` -> `EACCES`.
+  The arena-map + JIT-relocation phase requires the BPF_ARENA-capable
+  successor kernel `ab7bbbc2b` in the KVM guest, not the host. This is an
+  environment constraint, not a defect in the bridge.
+
+Evidence: `results/successor-gate-ab7bbbc2b-bridge-20260930/` (producer PASS
+line, unit-axis request `cb_count=7` with all 7 cb KOP_CALL indices on
+`opcode=0x85`, the C-compiler static-validation log, and the README).
+
+Measurement caveat: the 9-vs-8 depth measurement is a bounded fail-closed
+generator check (`maximum_verifier_call_frames` on the packed unit), NOT a
+verifier run. It is not evidence that a frozen verifier accepted or rejected
+the program; that evidence comes from the KVM-gate run.
+
 ## Current TODO (outcome-level)
 
 1. Close actual component admission and artifact integration. The v52 export

@@ -24,12 +24,13 @@
 #error "pinned Linux x86 JIT source identity is required"
 #endif
 
-#define REQUEST_VERSION 6U
-#define REQUEST_BTF_VERSION 7U
+#define REQUEST_VERSION 8U
+#define REQUEST_BTF_VERSION 9U
 #define ARTIFACT_VERSION 4U
 #define MAX_ARENAS 8U
 #define MAX_KFUNC_RELOCATIONS 512U
 #define MAX_TERMINAL_KOP_PAIRS 32U
+#define MAX_COMPILER_BARRIER_KOP_SITES 512U
 #define LOG_BYTES (4U * 1024U * 1024U)
 #define ARTIFACT_F_DONOR_ASSISTED (1U << 0)
 
@@ -57,6 +58,10 @@ struct upstream_jit_request {
 	uint32_t bounded_memory_kop_btf_id;
 	uint64_t bounded_memory_kop_payload;
 	uint32_t bounded_memory_kop_instruction_index;
+	uint32_t compiler_barrier_kop_count;
+	uint64_t compiler_barrier_kop_payload;
+	uint32_t compiler_barrier_kop_btf_id;
+	uint32_t compiler_barrier_kop_instruction_indices[MAX_COMPILER_BARRIER_KOP_SITES];
 	uint32_t program_btf_bytes;
 };
 
@@ -114,7 +119,7 @@ _Static_assert(sizeof(struct bpf_jit_reloc) == 72,
 _Static_assert(sizeof(struct upstream_jit_function) == 24,
 	       "upstream JIT function ABI drift");
 
-_Static_assert(sizeof(struct upstream_jit_request) == 2328,
+_Static_assert(sizeof(struct upstream_jit_request) == 4392,
 	       "upstream JIT request ABI drift");
 _Static_assert(offsetof(struct upstream_jit_request,
 		       terminal_kop_pair_count) == 2160,
@@ -134,6 +139,21 @@ _Static_assert(offsetof(struct upstream_jit_request,
 _Static_assert(offsetof(struct upstream_jit_request,
 		       bounded_memory_kop_payload) == 2312,
 	       "bounded-memory KOperation payload ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       compiler_barrier_kop_count) == 2324,
+	       "compiler-barrier KOperation count ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       compiler_barrier_kop_payload) == 2328,
+	       "compiler-barrier KOperation payload ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       compiler_barrier_kop_btf_id) == 2336,
+	       "compiler-barrier KOperation BTF ID ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       compiler_barrier_kop_instruction_indices) == 2340,
+	       "compiler-barrier KOperation indices ABI drift");
+_Static_assert(offsetof(struct upstream_jit_request,
+		       program_btf_bytes) == 4388,
+	       "program BTF byte count ABI drift");
 
 static uint64_t kop_sidecar_payload(const struct bpf_insn *instruction)
 {
@@ -586,6 +606,13 @@ int main(int argc, char **argv)
 	      !request->bounded_memory_kop_instruction_index)) ||
 	    (request->bounded_memory_kop_count &&
 	     request->bounded_memory_kop_payload > INT32_MAX) ||
+	    request->compiler_barrier_kop_count > MAX_COMPILER_BARRIER_KOP_SITES ||
+	    (!request->compiler_barrier_kop_count &&
+	     (request->compiler_barrier_kop_btf_id ||
+	      request->compiler_barrier_kop_payload)) ||
+	    (request->compiler_barrier_kop_count &&
+	     (!request->compiler_barrier_kop_btf_id ||
+	      !request->compiler_barrier_kop_payload)) ||
 	    (request->version == REQUEST_VERSION && request->program_btf_bytes) ||
 	    request->program_offset +
 		(uint64_t)request->instruction_count * sizeof(*instructions) +
@@ -717,6 +744,37 @@ int main(int argc, char **argv)
 			return fail("bounded-memory-kop-sequence", NULL);
 		}
 	}
+	if (request->compiler_barrier_kop_count) {
+		for (index = 0; index < MAX_COMPILER_BARRIER_KOP_SITES; index++) {
+			uint32_t call_index =
+				request->compiler_barrier_kop_instruction_indices[index];
+			struct bpf_insn *sidecar, *call;
+
+			if (index >= request->compiler_barrier_kop_count) {
+				if (call_index)
+					return fail("compiler-barrier-kop-padding", NULL);
+				continue;
+			}
+			if (!call_index || call_index >= request->instruction_count)
+				return fail("compiler-barrier-kop-index", NULL);
+			sidecar = &instructions[call_index - 1];
+			call = &instructions[call_index];
+			if (sidecar->code != (BPF_ALU64 | BPF_MOV | BPF_K) ||
+			    sidecar->src_reg != BPF_PSEUDO_KOP_SIDECAR ||
+			    kop_sidecar_payload(sidecar) !=
+				request->compiler_barrier_kop_payload ||
+			    call->code != (BPF_JMP | BPF_CALL) || call->dst_reg ||
+			    call->src_reg != BPF_PSEUDO_KOP_CALL || call->off ||
+			    (uint32_t)call->imm !=
+				request->compiler_barrier_kop_btf_id)
+			{
+				report_kop_call_id("compiler-barrier", call_index,
+						    call,
+						    request->compiler_barrier_kop_btf_id);
+				return fail("compiler-barrier-kop-sequence", NULL);
+			}
+		}
+	}
 	for (index = 0; index < request->instruction_count; index++) {
 		struct bpf_insn *instruction = &instructions[index];
 		int is_sidecar =
@@ -725,7 +783,7 @@ int main(int argc, char **argv)
 		int is_call = instruction->code == (BPF_JMP | BPF_CALL) &&
 			instruction->src_reg == BPF_PSEUDO_KOP_CALL;
 		int listed = 0, listed_backedge = 0;
-		unsigned int pair;
+		unsigned int pair, site;
 
 		for (pair = 0; pair < request->terminal_kop_pair_count; pair++) {
 			uint32_t call_index =
@@ -743,6 +801,14 @@ int main(int argc, char **argv)
 		    (is_call && index ==
 		     request->bounded_memory_kop_instruction_index))
 			listed = 1;
+		for (site = 0; site < request->compiler_barrier_kop_count; site++) {
+			uint32_t call_index =
+				request->compiler_barrier_kop_instruction_indices[site];
+
+			if ((is_sidecar && index == call_index - 1) ||
+			    (is_call && index == call_index))
+				listed = 1;
+		}
 		if ((is_sidecar || is_call) && !listed)
 			return fail("terminal-kop-unlisted", NULL);
 		if (!listed_backedge &&
