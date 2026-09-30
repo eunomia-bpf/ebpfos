@@ -1,0 +1,152 @@
+{
+  "artifact_kind": "ebpfos-successor-gate-call-frame-chain-evidence",
+  "date": "2026-09-30",
+  "gate_lane": "ab7bbbc2b",
+  "upstream_max_call_frames": 8,
+  "measured_max_frames": 9,
+  "shortfall": 1,
+  "trip_site": "tools/component-gen/target_upstream_jit_request.py:17319-17323",
+  "unit_bytes_len": 538976,
+  "unit_bytes_sha256": "sha256:7e25e49b9a790a3f03213231330c236f4fc021001b5b936c365746f0cb186310",
+  "tool_unit_program_sha256": "sha256:7e25e49b9a790a3f03213231330c236f4fc021001b5b936c365746f0cb186310",
+  "path_edges_recorded": true,
+  "start_entry": 0,
+  "depths": [
+    {
+      "entry": 0,
+      "depth": 9
+    },
+    {
+      "entry": 41101,
+      "depth": 8
+    },
+    {
+      "entry": 24536,
+      "depth": 7
+    },
+    {
+      "entry": 25076,
+      "depth": 6
+    },
+    {
+      "entry": 21546,
+      "depth": 5
+    },
+    {
+      "entry": 22268,
+      "depth": 4
+    },
+    {
+      "entry": 19653,
+      "depth": 3
+    },
+    {
+      "entry": 2729,
+      "depth": 2
+    },
+    {
+      "entry": 67361,
+      "depth": 1
+    }
+  ],
+  "chain": [
+    {
+      "frame": 1,
+      "unit_instruction": 0,
+      "symbol": "entry-adapter",
+      "note": "entrypoint adapter (2 insns); dispatch root __ebpfos_successor_linux_busybox_echo_launch"
+    },
+    {
+      "frame": 2,
+      "unit_instruction": 41101,
+      "symbol": "kernel_execve",
+      "component_identity": "sha256:3fbf240479c989ee6486cff6a5fbab4ae69c86116127ab3d3c60ca9339e744a2"
+    },
+    {
+      "frame": 3,
+      "unit_instruction": 24536,
+      "symbol": "alloc_bprm",
+      "component_identity": "sha256:f33fbc70ba97d3c89f61d9b2634e15fb991347712db5599e05390fe29911de87"
+    },
+    {
+      "frame": 4,
+      "unit_instruction": 25076,
+      "symbol": "free_bprm",
+      "component_identity": "sha256:ac8753379ea8f2010bfeebfbab082b4a55021b4a963d41c59e533d404cc533f6"
+    },
+    {
+      "frame": 5,
+      "unit_instruction": 21546,
+      "symbol": "mmput",
+      "component_identity": "sha256:92c3ec1129dfac479a1f9facf5c3e1c04d48aefe93d7b3fa57364dcde224a8c8"
+    },
+    {
+      "frame": 6,
+      "unit_instruction": 22268,
+      "symbol": "exit_mmap",
+      "component_identity": "sha256:8dbcfaaca7689d29fbd08c1a3faaed4184c96a0932b98e921d045604e6329d0c"
+    },
+    {
+      "frame": 7,
+      "unit_instruction": 19653,
+      "symbol": "mas_find",
+      "component_identity": "sha256:4adebf0399eb47af1a15e5ed359042ca02c905f04c087d8e497ee0a534a376e8"
+    },
+    {
+      "frame": 8,
+      "unit_instruction": 2729,
+      "symbol": "mas_state_walk",
+      "component_identity": "sha256:8e3e3a7085b76214ad911e23c4e15ba931e2f2a850c32f08e6bf0af037c36e82"
+    },
+    {
+      "frame": 9,
+      "unit_instruction": 67361,
+      "symbol": "compiler-barrier-KOperation-leaf",
+      "component_identity": "sha256:266d51fc00e0d898bad0c41e3991f90be78e954e6726d8b3683fee585945fa71",
+      "instructions": [
+        "mov r3, r1 (0xb7 31 00 00 00 00 00 00)",
+        "call compiler-barrier-kfunc (0x85 40 00 00 imm=27632)",
+        "exit (0x95)"
+      ],
+      "kfunc_btf_id": 27632,
+      "note": "3-instruction terminal-effect leaf; shared KOperation called by 100+ owners; absent from all symbol tables"
+    }
+  ],
+  "classification": "branch-b-essential-semantic-chain",
+  "classification_rationale": {
+    "only_existing_reduction_lever": "LLVM sidecar call_depth_reductions (identity-bound-read-only-pointer-projection, <=16 insns, read-only, unique load-use)",
+    "sidecar_active_reductions": "3 total, all inode_to_bdi in writeback path (__mark_inode_dirty, inode_io_list_del, writeback_single_inode)",
+    "execve_chain_reductions": 0,
+    "frame9_type": "terminal-effect compiler-barrier KOperation leaf (kfunc btf-id 27632); NOT a read-only pointer projection",
+    "matches_existing_pattern": false,
+    "note": "Closure depth measured AFTER the 3 sidecar reductions already applied; the 9-deep chain is irreducible under existing generator levers"
+  },
+  "workloads_affected": [
+    "busybox-echo",
+    "busybox-cat-hello",
+    "busybox-sh-cat-hello",
+    "busybox-sh-pipeline-wc-hello",
+    "successor-busybox-init"
+  ],
+  "all_dispatch_via": "/bin/busybox argv-dispatch through single launch symbol busybox_echo_launch",
+  "measurement_caveat": "Bounded fail-closed generator check (maximum_verifier_call_frames), NOT a verifier run; do not promote to a proof",
+  "all_max_frames_calls": [
+    {
+      "index": 0,
+      "bytes": 1659928,
+      "entries": 2473,
+      "value": 9,
+      "globals": 395,
+      "caller_line": 16307
+    },
+    {
+      "index": 1,
+      "bytes": 538976,
+      "entries": 1022,
+      "value": 9,
+      "globals": null,
+      "caller_line": 17319
+    }
+  ],
+  "anomalies": []
+}
