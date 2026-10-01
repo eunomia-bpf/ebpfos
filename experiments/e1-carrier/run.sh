@@ -22,7 +22,7 @@ python3 "$LANE/extract.py" "$RUN/generated_poll.c" pipe_poll
 python3 "$LANE/extract.py" "$RUN/generated_release.c" put_pipe_info pipe_release
 python3 "$LANE/extract.py" "$RUN/generated_read.c" anon_pipe_get_page anon_pipe_put_page anon_pipe_buf_release pipe_readable pipe_update_tail anon_pipe_read
 python3 "$LANE/extract.py" "$RUN/generated_write.c" anon_pipe_get_page anon_pipe_put_page is_packetized pipe_writable anon_pipe_write
-python3 "$LANE/extract.py" "$RUN/generated_component.c" anon_pipe_get_page anon_pipe_put_page is_packetized pipe_writable anon_pipe_write anon_pipe_buf_release pipe_readable pipe_update_tail anon_pipe_read
+python3 "$LANE/extract.py" "$RUN/generated_component.c" anon_pipe_get_page anon_pipe_put_page is_packetized pipe_writable anon_pipe_write anon_pipe_buf_release pipe_readable pipe_update_tail anon_pipe_read pipe_poll put_pipe_info pipe_release
 E1_EFFECT_FLAG=
 if [ "${E1_USE_L1_EFFECTS:-0}" = 1 ]; then E1_EFFECT_FLAG=-DE1_USE_L1_EFFECTS; fi
 for name in ${E1_CASES:-poll release read write}; do
@@ -47,6 +47,8 @@ if [ "${E1_COMPONENT:-0}" = 1 ]; then
 fi
 if [ "${E1_EXECUTE:-0}" = 1 ]; then
   test -n "${E1_LIBBPF_A:-}"
+  "$CLANG" -target bpf -O2 -g -DE1_USE_L1_EFFECTS -I "$LANE" -I "$RUN" \
+    -c "$LANE/entry_component.c" -o "$RUN/rootfs/component.o"
   gcc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
     -I "$ROOT/kernel/include/uapi" -I "$ROOT/kernel/tools/lib" \
     -o "$RUN/rootfs/e1-execute" "$LANE/execute.c" \

@@ -82,9 +82,9 @@ The service probe log is `results/e1-phase2-service-probes2-20261001/guest.log`:
 
 The L1 kernel now has a generic, handle-keyed service object in `kernel/kernel/ebpfos/services.c`, with a native route API in `include/linux/ebpfos_services.h`. It adds **13 typed kfuncs**: lock/unlock (2), wait sequence/wait/wake/poll (4), bounded iterator copy in/out (2), signal pending/delivery (2), fasync notification (1), and logical handle ref get/put (2). Native attach/detach, scope, poll, and fasync registration functions bind effects to a live route. This is 529 lines of kernel C (including a 74-line conditional KUnit block) plus a 28-line header; the non-KUnit kernel object has 3,998 bytes of `.text`, 200 bytes of data, and 64 bytes of BSS (`results/e1-services-kvm-20261001/production-size-final.txt`). The services contain no pipe-specific code. `SERVICES.md` gives the route call contract.
 
-`l1_effects.h` is a **harness-only** adapter. It maps the former lock, wait, wake, poll, fasync, signal and iterator-copy stand-ins to those imports. Copy stages eight bytes at a time through an initialized BPF stack word; it never passes an arena offset to a kernel copy routine. The source's void lock/wake/fasync/signal calls have no way to report a service error; the adapter assumes the native route established a valid scope and still needs a generated error path for semantic equivalence. It also creates synthetic pipe state in each entrypoint. It is not a componentizer output and cannot yet implement a persistent Linux pipe object.
+`l1_effects.h` is a **harness-only** adapter. It maps the former lock, wait, wake, poll, fasync, signal and iterator-copy stand-ins to those imports. Copy stages eight bytes at a time through an initialized BPF stack word; it never passes an arena offset to a kernel copy routine. The source's void lock/wake/fasync/signal calls have no way to report a service error; the adapter assumes the native route established a valid scope and still needs a generated error path for semantic equivalence. The separate single-handle entry below supplies persistent arena state. It is not a componentizer output.
 
-The baseline harness still passes unchanged on stock upstream 7.1.8 (`results/e1-phase3-baseline-final-20261001/guest.log`) and on a 7.1.8-based L1 KVM image (`results/e1-services-kvm-20261001/baseline/guest.log`). The effects-mode objects compile, and the ordinary loader on that L1 image rejects all four at the admitted-component kfunc filter (`results/e1-services-kvm-20261001/effects-diagnostic-final2/guest.log`); this confirms symbol resolution and isolation of the service API, **not** execution of a pipe component. Persistent arena state and an E1 guest adapter for lane D's `tools/difftest` are still required for the Linux-pipe differential run; no divergence result is claimed.
+The baseline harness still passes unchanged on stock upstream 7.1.8 (`results/e1-phase3-baseline-final-20261001/guest.log`) and on a 7.1.8-based L1 KVM image (`results/e1-services-kvm-20261001/baseline/guest.log`). In this historical phase 3 diagnostic, the ordinary loader rejected four effects-mode objects at the then-current admitted-component kfunc filter (`results/e1-services-kvm-20261001/effects-diagnostic-final2/guest.log`). The later admitted provider and differential run are reported below.
 
 The service KUnit suite ran in a real four-vCPU, 3072 MiB KVM guest: two tests passed with zero failures (`results/e1-services-kvm-20261001/kunit-guest/guest.log:416–423`). They exercise exact-handle scope checks, lock/unlock and leaked-lock cleanup, wait sequence/wake, logical refcount underflow, and iterator copy through a kernel-vector iterator. They do not execute a pipe component or user-buffer copy. R's newer route (`3edb90a78`) uses the live iterator scope and resolves the earlier frame-copy conflict.
 
@@ -192,10 +192,9 @@ A user `mmap` of the leased arena at its configured address fails with
 `EBUSY` (errno 16). `make kvm-test` passed all four KVM suites on this image
 (`results/e1-lease-20261001/kvm-test-20261001T101643Z/`).
 
-This is a verifier load, **not pipe execution**. The entry still covers only
-read/write and synthesizes its own empty object; poll, release, transfer of a
-live Linux pipe and the D differential adapter are pending. Arena-SFI gives
-isolation, not verification or semantic correctness.
+This was a verifier load before the routed execution below. The entry
+initializes an empty pipe object in its arena; transfer of a live Linux pipe
+remains outside this harness. Arena-SFI gives isolation, not verification.
 
 ## First routed execution
 
@@ -209,7 +208,45 @@ trace or live-state migration. A prior run returned `EPROTO` because the
 harness's synthetic `iov_iter.count` did not decrease after the native copy
 service consumed bytes (`results/e1-lease-20261001/execute-smoke/guest.log`);
 `l1_effects.h` now keeps those counts consistent. Poll, close/release,
-blocking waits and buffer wraparound remain to be tested against Linux.
+blocking waits and buffer wraparound remained untested in this smoke run.
+
+## Routed Linux differential
+
+`run-difftest.sh` compiles one admitted provider from the extracted Linux
+`anon_pipe_read`, `anon_pipe_write`, `pipe_poll`, `pipe_release` and ring helper
+bodies. The E1 adapter seals and publishes it, then routes both FDs of a new
+pipe through the generic L1 file-ops route. The arena's fixed first page
+holds the pipe across calls. The route provides scoped file flags and typed
+effects; poll and release run the extracted source bodies. The harness still
+constructs an **empty** pipe by hand and supports one handle only. It is
+neither the automatic componentizer nor live-state migration.
+
+In a real 4-vCPU, 3072 MiB KVM guest, the 100-operation seed-7 trace produced
+byte-identical logs for a real Linux pipe and the component **inside the same
+guest**: `results/e1-lease-20261001/diff-100-guest/guest.log` reports
+`E1_LINUX_RC=0`, `E1_PROVIDER_LOAD_PASS insns=1279` and `E1_DIFF_RC=0`. Its
+`root/bin/trace.txt` has 100 operations including 8192-byte writes, reads,
+poll, closing both ends, and operations after close; exact image/object/trace
+SHA-256s are adjacent. A focused EOF trace also passes after initializing
+Linux's `r_counter`/`w_counter` to one:
+`results/e1-lease-20261001/diff-edge-guest/guest.log` reports
+`E1_LINUX_RC=0`, `E1_PROVIDER_LOAD_PASS insns=1279` and `E1_DIFF_RC=0`. The 12-operation
+trace first exposed poll readiness `0x4` versus Linux `0x5` when poll was
+still native (`results/e1-lease-20261001/diff-short2/guest.log`); routing the
+extracted poll body resolved it. The final five-byte routed smoke passes at
+`results/e1-lease-20261001/smoke-extended/guest.log`.
+
+These runs used the 7.1.8-based L1 guest image
+`7.1.8-00136-g80a2c5e38b73-dirty`, SHA-256
+`9c6ca2972e0a66721a068e8a0308d0066bf1ec6a07eda4d9cc2906bd2eda65b3`.
+The `-dirty` suffix records concurrent uncommitted kernel changes in the
+shared build; the source commit containing the lease is `80a2c5e38`. The
+stock upstream 7.1.8 result above is the carrier/verifier feasibility
+measurement; these L1 runs test typed services and semantic replay. The
+first EOF and long traces match, but this bounded test does not establish
+general pipe equivalence. In particular, live-state import, multiple
+handles, FIFO open, packet/watch-queue modes and exhaustive concurrency
+remain outside the experiment. Arena-SFI is isolation, not verification.
 
 ## Reproduction
 

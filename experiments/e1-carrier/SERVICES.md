@@ -31,13 +31,9 @@ notifies poll registrations and waits for RCU readers before freeing queues.
 
 The kfunc set is restricted to admitted, sleepable syscall components. The
 effect scope is required at runtime. The services are per effect kind and
-contain no pipe-specific operation. The E1 regex harness still needs a real
-route context and persistent arena state before it can be compared with a
-Linux pipe. The current native route calls providers for read/write only; its
-release still invokes Linux, and poll/fasync are not routed. Generic methods
-for those effects are needed to exercise the entire pipe object. Lane D has
-started `tools/difftest`, but its component adapter and KVM runner are not yet
-present; do not claim differential execution until those paths run.
+contain no pipe-specific operation. The E1 regex harness now uses the native
+route and persistent arena state for read/write/poll/release replay against a
+Linux pipe. The KVM evidence and remaining scope limits are in `README.md`.
 
 The verifier-facing declaration is
 `include/linux/ebpfos_services.h:ebpfos_effect_kfunc_allowed(u32 btf_id)`.
@@ -55,6 +51,6 @@ ordinary map. A safe arena resource model is needed before a provider can
 own persistent arena pipe state.
 
 R's `3edb90a78` route uses the caller's live iterator within the effect
-scope. E1's read/write entries now mirror the canonical call frame, but
-still allocate fresh synthetic pipe state per call. They remain
-admission probes until persistent state and the route package are wired.
+scope. E1's single-handle entry keeps its synthetic pipe state in the leased
+arena across calls; the admitted route executes it in the KVM differential
+run reported in `README.md`.

@@ -19,6 +19,7 @@ extern int bpf_ebpfos_effect_signal(unsigned long, int) __ksym;
 extern int bpf_ebpfos_effect_fasync(unsigned long, int, int) __ksym;
 extern int bpf_ebpfos_effect_ref_get(unsigned long) __ksym;
 extern int bpf_ebpfos_effect_ref_put(unsigned long) __ksym;
+extern unsigned int bpf_ebpfos_effect_file_flags(unsigned long) __ksym;
 static __attribute__((always_inline)) inline void e1_effect_void(int result)
 {
   /* The native route supplies a valid scope; source void calls lack errors. */

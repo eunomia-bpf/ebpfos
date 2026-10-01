@@ -14,6 +14,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
+#include "execute.h"
 
 #define E1_ARENA_TYPE 33
 #define E1_BASE (1ULL << 44)
@@ -84,7 +85,7 @@ static void descriptor_init(struct ebpfos_component_desc_v1 *d,
 	d->resource.map_extra = E1_BASE;
 }
 
-int main(void)
+int e1_start(int ends[2])
 {
 	struct bpf_map_create_opts create = {
 		.sz = sizeof(create), .map_flags = BPF_F_MMAPABLE,
@@ -102,9 +103,7 @@ int main(void)
 	struct bpf_object *object;
 	struct bpf_program *program;
 	struct bpf_map *map;
-	char data[6] = {};
-	int control, route_fd, policy_fd, arena_fd, ends[2];
-	ssize_t written, received;
+	int control, route_fd, policy_fd, arena_fd;
 
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
 	if (control < 0 || ioctl(control, EBPFOS_IOC_POLICY_STATUS, &policy))
@@ -127,7 +126,8 @@ int main(void)
 	close(arena_fd);
 	if (bpf_object__load(object))
 		return fail("provider load");
-	printf("E1_PROVIDER_LOAD_PASS insns=%zu\n", bpf_program__insn_cnt(program));
+	fprintf(stderr, "E1_PROVIDER_LOAD_PASS insns=%zu\n",
+		bpf_program__insn_cnt(program));
 	if (bpf_program__insn_cnt(program) > 1000000)
 		return fail("instruction count");
 	admission.prog_fd = bpf_program__fd(program);
@@ -136,25 +136,38 @@ int main(void)
 			(uint32_t)bpf_program__insn_cnt(program));
 	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &admission))
 		return fail("seal");
-	printf("E1_SEAL_PASS admission=%d\n", admission.admission_fd);
+	fprintf(stderr, "E1_SEAL_PASS admission=%d\n", admission.admission_fd);
 	publish.roles[0].admission_fd = admission.admission_fd;
 	publish.roles[0].role_type = E1_ROLE;
 	if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &publish))
 		return fail("publish");
-	puts("E1_PUBLISH_PASS");
+	fputs("E1_PUBLISH_PASS\n", stderr);
 	if (pipe2(ends, O_NONBLOCK))
 		return fail("pipe2");
 	route_fd = open("/dev/ebpfos-route", O_RDWR | O_CLOEXEC);
 	if (route_fd < 0)
 		return fail("route open");
 	for (int i = 0; i < 2; i++) {
-		if (route(route_fd, ends[i], EBPFOS_FOPS_ROUTE_IOC_ATTACH, 0) ||
+		if (route(route_fd, ends[i], EBPFOS_FOPS_ROUTE_IOC_ATTACH,
+			  EBPFOS_FOPS_ROUTE_F_EXTENDED) ||
 		    route(route_fd, ends[i], EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0) ||
 		    route(route_fd, ends[i], EBPFOS_FOPS_ROUTE_IOC_SWITCH,
 			  EBPFOS_FOPS_ROUTE_F_COMPONENT) ||
 		    route(route_fd, ends[i], EBPFOS_FOPS_ROUTE_IOC_RESUME, 0))
 			return fail(i ? "write route" : "read route");
 	}
+	return 0;
+}
+
+#ifndef E1_ADAPTER_ONLY
+int main(void)
+{
+	int ends[2];
+	char data[6] = {};
+	ssize_t written, received;
+
+	if (e1_start(ends))
+		return 1;
 	written = write(ends[1], "hello", 5);
 	printf("E1_WRITE ret=%zd errno=%d\n", written, written < 0 ? errno : 0);
 	received = read(ends[0], data, 5);
@@ -165,3 +178,4 @@ int main(void)
 	puts("E1_EXECUTE_PASS");
 	return 0;
 }
+#endif

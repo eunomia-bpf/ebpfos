@@ -16,5 +16,7 @@
 - Real KVM service KUnit: `results/e1-services-kvm-20261001/kunit-guest/guest.log`, 2 pass/0 fail. E1 effects-mode objects compile but ordinary BPF loading is correctly denied by component admission filter.
 - Kernel `80a2c5e38` replaces state hashing and frozen ARRAY admission with an exclusive map lease, pushed and pinned by parent `b485376`. `make kvm-test` passes 4/4 in real KVM: `results/e1-lease-20261001/kvm-test-20261001T101643Z/`.
 - KVM routed execution passes: `results/e1-lease-20261001/execute-count-fix/guest.log` seals and publishes the arena provider, routes both pipe fds, writes 5 bytes and reads identical `hello`. The earlier `EPROTO` came from a synthetic iterator count bug, now fixed.
-- No full Linux-vs-compat differential result yet. Poll, close/release, waits, wraparound and live-state import are untested. Arena-SFI is isolation, not verification.
-- Next: adapt D's pipe trace, compare full results and fix or classify divergences.
+- E1 routed adapter passes D's 100-operation Linux-vs-compat trace with both sides in the same KVM guest: `results/e1-lease-20261001/diff-100-guest/guest.log` (`E1_LINUX_RC=0`, `E1_DIFF_RC=0`), including read/write/poll/release and operations after close. A focused writer-close, readiness and EOF trace also passes: `results/e1-lease-20261001/diff-edge-guest/guest.log`.
+- Final extended smoke passes: `results/e1-lease-20261001/smoke-extended/guest.log`. Earlier native-poll divergence is preserved at `results/e1-lease-20261001/diff-short2/guest.log`.
+- Outcome: stock verifier admits the reduced source bodies; typed L1 services and an exclusive arena lease support a single-handle routed pipe differential pass. Arena-SFI is isolation, not verification. The regex harness is not the automatic componentizer.
+- Next: live Linux-pipe state import, multiple handles, FIFO/watch/packet modes and concurrency require componentizer/route work; no general equivalence claim.
