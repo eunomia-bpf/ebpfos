@@ -9,6 +9,11 @@ definition. Each has one synthetic socket-filter entry that calls the selected
 global BPF subprogram. Its zero arguments are visible to the stock verifier.
 The probe loads programs but does not attach or execute them.
 
+`--scoped-imports --l1` applies Z's typed import pass and loads admitted
+sleepable syscall probes against the repository kernel. `--source-inventory`
+keeps target source functions that `-O2` normally inlines; it is a separate
+inventory and is not used in the original 64-function comparison.
+
 `results/f-current-kernel-20261001/` contains the four-vCPU KVM run on the
 repository's Linux 7.1.8+ image. `per-function.tsv` has one row per mode and
 function, with first failure, verifier instructions processed when available,
@@ -24,3 +29,10 @@ per-function mode, but none of those 27 reach the verifier. This experiment
 therefore does not isolate closure size as the reason for rejection. It tests
 verifier admission only, not component semantics or takeover. No arena safety
 claim follows; arena compat would provide isolation, not verification.
+
+The scoped-import repeat at `results/f-l1-scoped-20261001/` retained 4/64
+verified per mode. A generic L1 memory-barrier effect then resolved the
+remaining barrier import in two poll functions; the four-case KVM diagnostic
+at `results/f-barrier-smoke-20261001/` reached the stock verifier, which
+rejected their indirect callback instruction (`unknown opcode 8d`). No poll
+verification or component execution is claimed.

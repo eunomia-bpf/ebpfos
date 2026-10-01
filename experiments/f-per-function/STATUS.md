@@ -9,6 +9,11 @@
 - Outcome: 4/64 verified in each mode, 5/64 verifier rejected in each mode,
   55/64 blocked before verification. All five rejections are pointer/argument
   type failures. Twenty-seven closures grew; none reached verification.
-- Next: provide typed cross-function boundaries and generic L1 imports, then
-  rerun the same paired matrix to test closure-size effects. The current
-  import barrier prevents that causal conclusion.
+- Scoped L1 repeat: `results/f-l1-scoped-20261001/` remains 4/64 verified;
+  scoped iterator and file-flag imports lower, but earlier imports block load.
+- Generic barrier effect: kernel `30939ab4c`, arch mapping; four poll probes
+  in `results/f-barrier-smoke-20261001/` reach stock verifier and reject
+  indirect `callx` (`unknown opcode 8d`, 0 processed).
+- Next: rerun full matrix with barrier image; carry owned arena pointers and
+  foreign handles across calls only after a typed contract exists. Native
+  locks and object allocation still lack equivalent L1 imports.

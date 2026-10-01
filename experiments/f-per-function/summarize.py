@@ -43,7 +43,8 @@ def category(reason):
         ("pointer or argument type", ("type=", "arg#", "expected=", "ptr_", "pointer")),
         ("stack", ("stack", "invalid write to stack", "invalid read from stack")),
         ("loop or jump", ("loop", "jump", "back-edge")),
-        ("unsupported operation", ("not supported", "not allowed", "unknown func")),
+        ("unsupported operation", ("not supported", "not allowed", "unknown func",
+                                   "unknown opcode")),
         ("instruction limit", ("too many insn", "processed", "complexity")),
     ):
         if any(word in reason for word in words):

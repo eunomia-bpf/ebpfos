@@ -43,7 +43,8 @@ public:
                                       {PointerType::get(ctx, 0)}, false);
     Function *entry = Function::Create(entryTy, GlobalValue::ExternalLinkage,
                                        "f_probe_entry", module);
-    entry->setSection("socket");
+    const char *entrySection = std::getenv("F_ENTRY_SECTION");
+    entry->setSection(entrySection ? entrySection : "socket");
     entry->getArg(0)->setName("ctx");
     if (DISubprogram *original = target->getSubprogram()) {
       auto *integer = DIBasicType::get(ctx, dwarf::DW_TAG_base_type,

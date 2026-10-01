@@ -51,6 +51,8 @@ def main():
     parser.add_argument("--f-mode", choices=("closure", "function"),
                         help="F lane: select one source function for a verifier probe")
     parser.add_argument("--f-function", help="F lane: source function to probe")
+    parser.add_argument("--f-entry-section", choices=("socket", "syscall"),
+                        default="socket", help="F lane: probe program type")
     parser.add_argument("--arena", action="store_true", help="move E2-owned scalar field accesses to arena AS1")
     parser.add_argument("--imports", action="store_true",
                         help="lower supported typed imports to scoped L1 services")
@@ -63,6 +65,8 @@ def main():
     parser.add_argument("--crossings", type=pathlib.Path,
                         help="E2 exact-crossings TSV (default: repository eventfd result)")
     parser.add_argument("--cpu", default="v3", help="LLVM BPF CPU (default: v3)")
+    parser.add_argument("--preserve-functions", action="store_true",
+                        help="keep source functions as separate definitions")
     args = parser.parse_args()
     if (args.package or args.arena or args.imports) and not args.plugin:
         parser.error("--package, --arena and --imports require --plugin")
@@ -112,6 +116,8 @@ def main():
         "-include", str(source / "include/linux/compiler-version.h"),
         "-include", str(source / "include/linux/kconfig.h"),
     ]
+    if args.preserve_functions:
+        command.append("-fno-inline")
     if args.unit == "brd":
         command.append("-DMODULE")
     if generated:
@@ -142,6 +148,7 @@ def main():
     if args.f_mode:
         env["F_COMPONENT_MODE"] = args.f_mode
         env["F_COMPONENT_FUNCTION"] = args.f_function
+        env["F_ENTRY_SECTION"] = args.f_entry_section
     if args.arena:
         anchor_class, anchor_field = args.anchor.split(".", 1)
         env["Z_COMPONENT_ARENA"] = "1"

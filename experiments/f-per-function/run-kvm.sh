@@ -7,6 +7,15 @@ mkdir -p "$run/rootfs/bin" "$run/rootfs/proc" "$run/rootfs/sys" "$run/rootfs/dev
 gcc -O2 -Wall -I "$root/kernel/tools/lib" -o "$run/rootfs/f-load" \
   "$root/experiments/f-per-function/load.c" -l:libbpf.so.1 -lelf -lz
 gcc -O2 -static -o "$run/rootfs/f-exit" "$root/experiments/e1-carrier/exit.c"
+if [ "${F_USE_L1:-0}" = 1 ]; then
+  gcc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+    -I "$root/kernel/include/uapi" -o "$run/rootfs/f-activate" \
+    "$root/experiments/e1-carrier/activate.c"
+  PYTHONPATH="$root/tests/component-call-execution" python3 -c \
+    'import package,sys; open(sys.argv[1],"wb").write(package.policy())' \
+    "$run/rootfs/policy.bin"
+  : > "$run/rootfs/component_mode"
+fi
 cp /usr/bin/busybox "$run/rootfs/bin/busybox"
 ln -sf busybox "$run/rootfs/bin/sh"
 ldd "$run/rootfs/f-load" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
@@ -34,8 +43,13 @@ export PATH=/bin:/usr/bin
 export E1_LOG_LEVEL=2
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
 printf 'F_GUEST_BEGIN\n'
 /bin/busybox uname -a
+if [ -f /component_mode ]; then
+  /f-activate || { printf 'F_POLICY_FAIL\n'; /f-exit; }
+  export E1_COMPONENT=1
+fi
 for key in $(/bin/busybox cat /cases); do
   printf 'F_CASE_BEGIN %s\n' "$key"
   /f-load "/objects/$key.o"
