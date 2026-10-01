@@ -63,9 +63,8 @@ clang -target bpf -O2 -g -D__TARGET_ARCH_x86 $caller_flags \
 	-o "$work/caller-invalid.bpf.o"
 btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
-python3 "$root/tests/component-call-execution/package.py" --objects "$work" \
-	--output "$work/package" \
-	--call-btf-id "$call_id"
+python3 "$root/tests/component-call-execution/package.py" \
+	--output "$work/package"
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DCOMPONENT_CALL_BTF_ID="$call_id" \
 	$(test "$mode" != nontail && test "$mode" != canonical-nsecs || printf '%s' '-DEBPFOS_NONTAIL_CONTINUATION') \

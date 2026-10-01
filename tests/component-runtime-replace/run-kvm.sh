@@ -40,13 +40,9 @@ btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
 test -n "$call_id"
 python3 "$root/tests/component-call-execution/package.py" \
-	--objects "$work/a" --output "$work/package-a" \
-	--object-id 0x43414c4c54455354 \
-	--call-btf-id "$call_id"
+	--output "$work/package-a"
 python3 "$root/tests/component-call-execution/package.py" \
-	--objects "$work/b" --output "$work/package-b" \
-	--object-id 0x43414c4c54455355 \
-	--call-btf-id "$call_id"
+	--output "$work/package-b"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -pthread \
 	-D__EXPORTED_HEADERS__ -DCALL_BTF_ID="$call_id" \
 	-I"$root/cmd" \
