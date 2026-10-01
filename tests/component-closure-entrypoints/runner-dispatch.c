@@ -127,21 +127,15 @@ static int seal(int control, const char *name, int prog_fd, int map_fd,
 	return 0;
 }
 
-/*
- * Load one non-component program and report the exact instruction count handed
- * to BPF_PROG_LOAD.  The descriptor's exact_insn_count must equal it, because
- * the kernel compares the two at seal time.
- */
+/* Report the caller's loaded instruction count as a diagnostic. */
 static int load_program(const char *object, const char *section,
 			const char *map_symbol, int map_fd, const char *kfunc,
-			uint32_t btf_id, uint32_t flags, const char *label,
-			uint8_t measured[32])
+			uint32_t btf_id, uint32_t flags, const char *label)
 {
 	struct ebpfos_kfunc_relocation relocation = {
 		kfunc, btf_id, EBPFOS_BPF_RELOC_KFUNC
 	};
 	uint32_t exact = 0;
-	uint8_t digest[32];
 	struct ebpfos_program_load_opts opts = {
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
 		.prog_flags = BPF_F_SLEEPABLE | flags,
@@ -150,18 +144,12 @@ static int load_program(const char *object, const char *section,
 		.kfuncs = kfunc ? &relocation : NULL,
 		.kfunc_count = kfunc ? 1 : 0,
 		.exact_insn_count = &exact,
-		.load_image_sha256 = digest,
 	};
 	char path[256];
 	int fd;
 
-	/*
-	 * Report the load image for the userspace diagnostic.
-	 */
 	snprintf(path, sizeof(path), ROOT "/%s", object);
 	fd = ebpfos_load_program(path, section, &opts);
-	if (fd >= 0 && measured)
-		memcpy(measured, digest, sizeof(digest));
 	if (fd >= 0)
 		printf("LOADED %s insns=%u\n", label, exact);
 	return fd;
@@ -286,7 +274,7 @@ int main(void)
 	caller = load_program("caller.bpf.o",
 			      "syscall/ebpfos_dispatch_caller", NULL, -1,
 			      "bpf_ebpfos_executor_root_call", CALL_BTF_ID,
-			      0, "caller", NULL);
+			      0, "caller");
 	if (caller < 0)
 		goto out;
 
@@ -339,13 +327,8 @@ int main(void)
 	 * Rollback: attempt a replacement of the live epoch and require that a
 	 * refused publication leaves the published epoch untouched.
 	 *
-	 * The replacement is refused for a real reason rather than a fabricated
-	 * one: the kernel binds a replacement to the predecessor binding it
-	 * names, and this generation names none.  The assertions are that the
-	 * publish fails with the predecessor mismatch, that the old epoch is
-	 * still the live one, and that the same calls still resolve to the same
-	 * sealed programs -- failure closes the new FDs and retains the old
-	 * component, rather than degrading it.
+	 * The consumed admission grants cannot be published a second time.
+	 * Refusal must leave the old epoch and both roles unchanged.
 	 */
 	{
 		struct ebpfos_ioc_root_publish request = {

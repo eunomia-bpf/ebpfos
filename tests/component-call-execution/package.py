@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Emit the minimal provider admission descriptor for the call oracles."""
+"""Emit minimal typed provider descriptors for component call oracles."""
 import argparse
 import pathlib
 import struct
@@ -17,13 +17,16 @@ def descriptor():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=pathlib.Path, required=True)
-    output = parser.parse_args().output
+    parser.add_argument("--names", nargs="+",
+                        default=["provider", "provider-v2", "provider-noop"])
+    args = parser.parse_args()
+    output = args.output
     output.mkdir()
     wire = descriptor()
-    for name in ("provider", "provider-v2", "provider-noop"):
+    for name in args.names:
         (output / f"{name}.descriptor.bin").write_bytes(wire)
     (output / "provider.manifest.bin").write_bytes(struct.pack("<Q", 7))
-    print("COMPONENT_CALL_PACKAGE_PASS descriptors=3 state=7")
+    print(f"COMPONENT_CALL_PACKAGE_PASS descriptors={len(args.names)} state=7")
 
 
 if __name__ == "__main__":

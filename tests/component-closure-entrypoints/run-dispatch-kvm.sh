@@ -4,10 +4,9 @@
 # Real-KVM proof that the production typed dispatcher routes one component
 # package's methods through its published roles.
 #
-# Two entrypoints of ONE object are sealed and published as two component roles
-# of one object.  The caller loads the import manifest that the package
-# manifest emitted, and every call goes through
-# bpf_ebpfos_executor_root_call with a typed 304-byte frame:
+# Two entrypoints of ONE object are sealed and published as two component roles.
+# Every call goes through bpf_ebpfos_executor_root_call with a typed
+# 304-byte frame:
 #
 #   role A / method 16 must reach entry.one  -> 5*3+1 = 16
 #   role B / method 47 must reach entry.two  -> 5*5+2 = 27
@@ -33,28 +32,8 @@ btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
 test -n "$call_id"
 
-contract=$(python3 -c 'import hashlib;print(hashlib.sha256(b"dispatch-contract").hexdigest())')
-prototype=$(python3 -c 'import hashlib;print(hashlib.sha256(b"dispatch-prototype").hexdigest())')
-object_id=$((0x43414c4c54455354))
-provider_type=$((0x43414c4c50524f56))
-schema=$((0x43414c4c5343484d))
-call_abi=$((0x454243414c4c0001))
-
-cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	-I"$root/cmd" -I"$root/kernel/include/uapi" \
-	"$tests/emit-dispatch-package.c" "$root/cmd/ebpfos-package.c" \
-	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" \
-	"$root/cmd/ebpfos-elf.c" -o "$work/emit"
-
-# The manifest is measured from the object with the loader's own builder, then
-# bound back to it, so the routing table and the published roles cannot drift.
-printf 'syscall/dispatch_entry_one dispatch_entry_one %d 16\n' "$((0x43414c4c524f4c45))" >"$work/specs.txt"
-printf 'syscall/dispatch_entry_two dispatch_entry_two %d 47\n' "$((0x43414c4c524f4c46))" >>"$work/specs.txt"
-"$work/emit" measure "$work/dispatch.bpf.o" "$object_id" "$provider_type" \
-	"$schema" "$call_abi" "$contract" "$prototype" 0 0 \
-	"$work/package.json" "$work/specs.txt"
-python3 "$tests/build-dispatch-package.py" --objects "$work" \
-	--output "$work/package" --package-manifest "$work/package.json"
+python3 "$root/tests/component-call-execution/package.py" \
+	--output "$work/package" --names entry-one entry-two
 
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DDISPATCH_CALL_BTF_ID="$call_id" \

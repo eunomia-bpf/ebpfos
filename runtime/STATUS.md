@@ -11,15 +11,17 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 6/6 PASS at
-  `results/kvm-test-20261001T224801Z/`; build log at
-  `results/r-minimal-descriptor-20261001/fresh/make-kvm-test.log`.
+  `results/kvm-test-20261001T225859Z/`; build log at
+  `results/r-direct-dispatch-20261001/make-kvm-test.log`.
 - Active call package generation now emits only the typed ABI descriptor and
   initial state. Targeted call, noop and stateful replace guests passed at
   `results/r-minimal-descriptor-20261001/` on the last built KVM image.
+- Two roles from one ELF now publish and route with the same minimal descriptor
+  in KVM; raw guest output is `results/r-direct-dispatch-20261001/guest2/`.
 - BTF-generated struct_ops candidates for `file_operations` and
   `net_device_ops` do not load (`ENOTSUPP`); L1 remains the recommended route.
   KVM comparison is in `runtime/structops-eval/README.md`.
 - `docs/component-model.md` and `docs/design.md` now describe direct
   publication, the state lease, stock verification and kernel-side routing.
-- Next: retire legacy manifest identity tooling used only by the closure
-  tests while preserving their reachable-subprogram KVM oracle.
+- Next: add the two-role direct publication oracle to `make kvm-test`, then
+  retire legacy manifest identity tooling from the closure tests.
