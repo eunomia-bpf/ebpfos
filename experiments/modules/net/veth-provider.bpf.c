@@ -20,6 +20,9 @@ extern int bpf_ebpfos_effect_net_native_xmit(u64 handle) __ksym;
 #ifdef M2_VETH_SOURCE
 extern int veth_get_iflink(void *dev_handle);
 #endif
+#ifdef M2_VETH_SOURCE_XMIT
+extern int veth_xmit(void *skb_handle, void *dev_handle);
+#endif
 
 SEC("syscall/ebpfos_component_call")
 int veth_provider(struct net_frame *frame)
@@ -40,9 +43,16 @@ int veth_provider(struct net_frame *frame)
 	if (frame->method_id != 1 || frame->input_size != sizeof(u64))
 		return 22;
 	mode = bpf_ebpfos_effect_net_peer_rx_mode(frame->object_id);
-	frame->status = mode < 0 ? (int)mode : mode ?
-		bpf_ebpfos_effect_net_native_xmit(frame->object_id) :
-		bpf_ebpfos_effect_net_peer_forward(frame->object_id);
+#ifdef M2_VETH_SOURCE_XMIT
+	if (mode == 0) {
+		int result = veth_xmit((void *)(unsigned long)frame->object_id,
+				       (void *)(unsigned long)frame->object_id);
+		frame->status = result == 0 || result == 1 ? 0 : result;
+	} else
+#endif
+		frame->status = mode < 0 ? (int)mode : mode ?
+			bpf_ebpfos_effect_net_native_xmit(frame->object_id) :
+			bpf_ebpfos_effect_net_peer_forward(frame->object_id);
 	frame->output_size = 0;
 	return 0;
 }

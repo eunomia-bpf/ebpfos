@@ -32,7 +32,21 @@ EFFECTS_SOURCE = ("bpf_ebpfos_effect_net_skb_len",
 EFFECTS_VETH = ("bpf_ebpfos_effect_net_peer_forward",
                 "bpf_ebpfos_effect_net_peer_rx_mode",
                 "bpf_ebpfos_effect_net_native_xmit")
-EFFECTS_VETH_SOURCE = EFFECTS_VETH + ("bpf_ebpfos_effect_net_peer_ifindex",)
+EFFECTS_VETH_SOURCE = (
+    "bpf_ebpfos_effect_net_consume_skb",
+    "bpf_ebpfos_effect_net_native_xmit",
+    "bpf_ebpfos_effect_net_peer_forward_plain",
+    "bpf_ebpfos_effect_net_peer_ifindex",
+    "bpf_ebpfos_effect_net_peer_rx_mode",
+    "bpf_ebpfos_effect_net_private_atomic64_add",
+    "bpf_ebpfos_effect_net_skb_headlen",
+    "bpf_ebpfos_effect_net_skb_len",
+    "bpf_ebpfos_effect_net_skb_might_realloc",
+    "bpf_ebpfos_effect_net_skb_pull_tail",
+    "bpf_ebpfos_effect_net_skb_queue_mapping",
+    "bpf_ebpfos_effect_net_swstats_tx_add",
+    "bpf_ebpfos_effect_net_tx_timestamp",
+)
 
 
 def btf_id(raw, symbol):

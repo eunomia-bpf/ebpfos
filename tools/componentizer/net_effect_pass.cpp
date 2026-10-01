@@ -37,8 +37,15 @@ public:
         "bpf_ebpfos_effect_net_carrier_set", i32, i64, i32);
     FunctionCallee peerIfindex = module.getOrInsertFunction(
         "bpf_ebpfos_effect_net_peer_ifindex", i64, i64);
+    FunctionCallee forwardPlain = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_net_peer_forward_plain", i32, i64);
+    FunctionCallee swstats = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_net_swstats_tx_add", i32, i64, i32, i32);
+    FunctionCallee privateAtomic = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_net_private_atomic64_add", i32, i64, i32, i64);
     for (FunctionCallee effect : {length, stats, timestamp, consume,
-                                  statsRead, carrierSet, peerIfindex})
+                                  statsRead, carrierSet, peerIfindex,
+                                  forwardPlain, swstats, privateAtomic})
       cast<Function>(effect.getCallee())->setSection(".ksyms");
 
     for (StringRef name : selected) {
@@ -51,10 +58,11 @@ public:
     entry->addFnAttr(Attribute::AlwaysInline);
     std::vector<Instruction *> erase;
     Value *handle = nullptr;
+    Value *device = name == "veth_xmit" ? entry->getArg(1) : entry->getArg(0);
     for (Instruction &instruction : instructions(*entry)) {
       IRBuilder<> builder(&instruction);
       if (!handle)
-        handle = builder.CreatePtrToInt(entry->getArg(0), i64);
+        handle = builder.CreatePtrToInt(device, i64);
       if (auto *load = dyn_cast<LoadInst>(&instruction)) {
         auto *gep = dyn_cast<GetElementPtrInst>(load->getPointerOperand());
         if (!gep) continue;
@@ -75,14 +83,29 @@ public:
           Value *value = builder.CreatePtrToInt(gep->getPointerOperand(), i64);
           load->replaceAllUsesWith(builder.CreateTrunc(value, load->getType()));
           erase.push_back(load);
+        } else if (name == "veth_xmit" &&
+                   record->getName() == "struct.veth_rq" && field == 1) {
+          /* The dispatch gate retains the NAPI owner in the native module. */
+          load->replaceAllUsesWith(ConstantPointerNull::get(
+              cast<PointerType>(load->getType())));
+          erase.push_back(load);
         }
       } else if (auto *call = dyn_cast<CallInst>(&instruction)) {
         Function *target = call->getCalledFunction();
         if (!target) continue;
         if (target->isIntrinsic()) continue;
         StringRef api = target->getName();
-        if (api == "netdev_priv" && call->arg_size() == 1) {
-          call->replaceAllUsesWith(entry->getArg(0));
+        if (name == "veth_xmit" &&
+            api == "bpf_ebpfos_effect_net_peer_forward_xmit") {
+          Value *result = builder.CreateCall(forwardPlain, {handle});
+          Value *success = builder.CreateICmpEQ(result, ConstantInt::get(i32, 0));
+          call->replaceAllUsesWith(builder.CreateSelect(
+              success, ConstantInt::get(i32, 0), ConstantInt::get(i32, 1)));
+          erase.push_back(call);
+        } else if (api.starts_with("bpf_ebpfos_effect_")) {
+          continue;
+        } else if (api == "netdev_priv" && call->arg_size() == 1) {
+          call->replaceAllUsesWith(call->getArgOperand(0));
           erase.push_back(call);
         } else if (api == "__rcu_read_lock" ||
                    api == "rcu_read_unlock") {
@@ -90,10 +113,32 @@ public:
         } else if (api == "dev_lstats_add" && call->arg_size() == 2) {
           builder.CreateCall(stats, {handle, call->getArgOperand(1)});
           erase.push_back(call);
+        } else if (name == "veth_xmit" &&
+                   api == "dev_sw_netstats_tx_add" && call->arg_size() == 3) {
+          builder.CreateCall(swstats, {handle, call->getArgOperand(1),
+                                       call->getArgOperand(2)});
+          erase.push_back(call);
+        } else if (name == "veth_xmit" && api == "arch_atomic64_add" &&
+                   call->arg_size() == 2) {
+          StructType *priv = StructType::getTypeByName(context, "struct.veth_priv");
+          if (!priv) report_fatal_error("veth private layout missing");
+          uint64_t offset = module.getDataLayout().getStructLayout(priv)->getElementOffset(1);
+          builder.CreateCall(privateAtomic,
+              {handle, ConstantInt::get(i32, offset), call->getArgOperand(0)});
+          erase.push_back(call);
+        } else if (name == "veth_xmit" &&
+                   (api == "kasan_check_write" || api == "kcsan_check_access")) {
+          if (!call->use_empty())
+            report_fatal_error("foreign access instrumentation has users");
+          erase.push_back(call);
         } else if (api == "skb_tx_timestamp" && call->arg_size() == 1) {
           builder.CreateCall(timestamp, {handle});
           erase.push_back(call);
         } else if (api == "consume_skb" && call->arg_size() == 1) {
+          builder.CreateCall(consume, {handle});
+          erase.push_back(call);
+        } else if ((api == "kfree_skb" ||
+                    api == "dev_kfree_skb_any") && call->arg_size() == 1) {
           builder.CreateCall(consume, {handle});
           erase.push_back(call);
         } else if (api == "dev_lstats_read" && call->arg_size() == 3) {
@@ -104,6 +149,9 @@ public:
           builder.CreateCall(carrierSet,
               {handle, ConstantInt::get(i32, api == "netif_carrier_on")});
           erase.push_back(call);
+        } else if (name == "veth_xmit") {
+          /* Specialization and ordinary DCE remove advanced-path calls. */
+          continue;
         } else {
           report_fatal_error("unlowered kernel call in selected net method: " +
                              api);

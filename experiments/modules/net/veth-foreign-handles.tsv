@@ -1,0 +1,13 @@
+# Root and crossing contract for the unchanged veth_xmit closure.
+root	veth_xmit	0	skb
+field	sk_buff	len	read	bpf_ebpfos_effect_net_skb_len
+call	skb_might_realloc	bpf_ebpfos_effect_net_skb_might_realloc
+call	skb_headlen	bpf_ebpfos_effect_net_skb_headlen
+call	__pskb_pull_tail	bpf_ebpfos_effect_net_skb_pull_tail
+call	skb_get_queue_mapping	bpf_ebpfos_effect_net_skb_queue_mapping
+call	kfree_skb	bpf_ebpfos_effect_net_consume_skb
+call	skb_tx_timestamp	bpf_ebpfos_effect_net_tx_timestamp
+call	veth_skb_is_eligible_for_gro	bpf_ebpfos_effect_net_peer_gro_eligible
+call	veth_forward_skb	bpf_ebpfos_effect_net_peer_forward_xmit
+call	dev_kfree_skb_any	bpf_ebpfos_effect_net_consume_skb
+call	__skb_push	bpf_ebpfos_effect_net_skb_push

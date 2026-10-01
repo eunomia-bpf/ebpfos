@@ -27,11 +27,24 @@
 
 #ifdef M2_VETH
 static const char *const effect_names[] = {
+#ifdef M2_VETH_SOURCE
+	"bpf_ebpfos_effect_net_consume_skb",
+	"bpf_ebpfos_effect_net_native_xmit",
+	"bpf_ebpfos_effect_net_peer_forward_plain",
+	"bpf_ebpfos_effect_net_peer_ifindex",
+	"bpf_ebpfos_effect_net_peer_rx_mode",
+	"bpf_ebpfos_effect_net_private_atomic64_add",
+	"bpf_ebpfos_effect_net_skb_headlen",
+	"bpf_ebpfos_effect_net_skb_len",
+	"bpf_ebpfos_effect_net_skb_might_realloc",
+	"bpf_ebpfos_effect_net_skb_pull_tail",
+	"bpf_ebpfos_effect_net_skb_queue_mapping",
+	"bpf_ebpfos_effect_net_swstats_tx_add",
+	"bpf_ebpfos_effect_net_tx_timestamp",
+#else
 	"bpf_ebpfos_effect_net_peer_forward",
 	"bpf_ebpfos_effect_net_peer_rx_mode",
 	"bpf_ebpfos_effect_net_native_xmit",
-#ifdef M2_VETH_SOURCE
-	"bpf_ebpfos_effect_net_peer_ifindex",
 #endif
 };
 #elif defined(M2_SOURCE_PROVIDER)
