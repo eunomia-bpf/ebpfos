@@ -32,6 +32,11 @@ globals, without cloning the entire linked module. A direct callee defined in
 the same LTO link unit is included; external declarations and indirect calls
 are counted as donor edges. Module-level x86 assembly is excluded from a
 function slice; calls into assembly-defined symbols remain donor edges.
+Native lifetime sections on selected definitions are mapped to BPF `.text`,
+`.data` or `.rodata`. This only changes object placement: the instructions,
+initializers and direct-call structure are preserved. Other Linux data
+sections, including per-CPU and tracepoint state, remain visible to the
+normal compiler and loader failure path.
 `run.py` streams selected units into a bounded compiler queue and checkpoints
 coverage. `--resume` continues a partial run.
 
