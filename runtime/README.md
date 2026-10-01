@@ -21,6 +21,16 @@ names an admitted provider FD. The ioctl copies a bounded request, verifies
 root privilege, stages the bundle, then swaps the handle's active pointer.
 No BPF publisher program or manifest is involved.
 
+An admitted provider may reference several state maps. Open or create every
+map before loading the program, pass each map symbol and FD through
+`ebpfos_program_load_opts.maps`, then seal with `map_count` and `map_fds` in
+`struct ebpfos_ioc_admission_seal`. `map_fds` points to an array of `int32_t`
+FDs that remains valid for the ioctl. The array must name every map the
+verified program actually uses, once each; the kernel leases all of them as
+one admission. For a provider with one map, `map_count = 0` retains the
+existing `map_fd` form. A provider with no maps uses `map_fd = -1`.
+There is no policy activation step: root seals and publishes directly.
+
 ## Kernel dispatch boundary for E3
 
 An object stores its stable handle, not a provider pointer. At the object's

@@ -112,8 +112,7 @@ diagnostic baseline objects still load on stock 7.1.8 in KVM
 
 `run.sh` can make an admitted-load diagnostic with
 `E1_USE_L1_EFFECTS=1 E1_COMPONENT=1` and
-`E1_KERNEL_IMAGE`/`E1_KERNEL_CONFIG` pointing at the L1 build. It activates
-the existing component-call test policy once in the guest and sets the
+`E1_KERNEL_IMAGE`/`E1_KERNEL_CONFIG` pointing at the L1 build. It sets the
 sleepable component load flags for each object. This tests verifier admission;
 it does not publish a provider package or invoke the pipe route. The selected
 kernel config is copied beside the raw guest log.
