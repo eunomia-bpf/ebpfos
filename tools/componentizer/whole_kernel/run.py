@@ -299,11 +299,17 @@ def main():
             raise RuntimeError(f"split failed at {start}")
         selected = [row for row in csv.DictReader((chunk / "functions.tsv").open(),
                                                   delimiter="\t")
-                    if row["unit"] and row["id"] not in completed]
+                    if start <= int(row["id"]) < start + count
+                    and row["id"] not in completed]
+        valid = [row for row in selected if row["unit"]]
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             batch = list(pool.map(lambda row: compile_unit(
                 row, out, plugins, args.bound_pairs.resolve(),
-                args.p_table.resolve(), runtime, form_rules, classify), selected))
+                args.p_table.resolve(), runtime, form_rules, classify), valid))
+        batch.extend(dict(row, bpf_codegen="fail", guest_load="not_run",
+                          verified="not_run", first_failure="split_invalid_ir",
+                          koperation_classes="", evidence=str(chunk / "split.log"))
+                     for row in selected if not row["unit"])
         for row in batch:
             row["link_unit"] = args.link_unit
             row.pop("unit", None)

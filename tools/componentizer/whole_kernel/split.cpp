@@ -117,10 +117,14 @@ int main(int argc, char **argv) {
         if (candidate.isDeclaration() && candidate.use_empty())
           candidate.eraseFromParent();
       }
-      if (verifyModule(*clone, &errs())) return 2;
-      raw_fd_ostream output(unit, ec, sys::fs::OF_None);
-      if (ec) { errs() << ec.message() << '\n'; return 1; }
-      WriteBitcodeToFile(*clone, output);
+      if (verifyModule(*clone, &errs())) {
+        errs() << "invalid unit " << index << ' ' << function->getName() << '\n';
+        unit.clear();
+      } else {
+        raw_fd_ostream output(unit, ec, sys::fs::OF_None);
+        if (ec) { errs() << ec.message() << '\n'; return 1; }
+        WriteBitcodeToFile(*clone, output);
+      }
     }
     manifest << index << '\t' << function->getName() << '\t' << file << '\t'
              << internalCalls << '\t' << donorCalls << '\t'
