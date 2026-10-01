@@ -155,6 +155,14 @@ generation, no matching of specific IR or instruction shapes, no regex over C
 source on the product path; Python is limited to orchestration, reports and
 tests. Experiment harnesses may cut corners but must say so.
 
+Architecture-neutral input comes from an arch port, not from lowering x86
+inline assembly: a small `ebpf` arch layer (in the spirit of LKL's
+`arch/lkl` or `ARCH=um`) reuses `asm-generic`, maps atomics and barriers to
+compiler builtins the BPF backend supports, and maps `current`, per-CPU data,
+preemption, IRQ flags, locks and waits to typed L1 service imports. Unmodified
+subsystem C is then compiled with `-target bpf` against that arch. The size
+of this arch layer is the fixed cost of componentizing new subsystems.
+
 ## Experiments that decide the design
 
 Each runs in a real 4-vCPU KVM guest where execution matters.
