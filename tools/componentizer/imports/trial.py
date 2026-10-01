@@ -14,7 +14,7 @@ import resource
 import shlex
 import subprocess
 
-from compile_in import compile_commands, compile_ir, symbol_index
+from compile_in import compile_commands, compile_ir, linked_objects, symbol_index
 
 
 def run(command, log, env=None):
@@ -325,7 +325,7 @@ def main():
         parser.error("global subprogram pass build failed; see subprogram-build.log")
     build_path = args.build.resolve() if args.build else None
     commands = compile_commands(build_path) if build_path else None
-    definitions = symbol_index(commands) if commands else None
+    definitions = symbol_index(commands, members=linked_objects(build_path)) if commands else None
     with args.bindings.open() as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     imports = collections.defaultdict(set)

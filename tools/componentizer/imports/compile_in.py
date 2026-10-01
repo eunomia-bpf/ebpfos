@@ -30,9 +30,18 @@ def compile_commands(build):
     return commands
 
 
-def symbol_index(commands, imports=None):
-    files = sorted(commands)
-    definitions = collections.defaultdict(set)
+def linked_objects(build):
+    """Leaf objects selected by Kbuild for this vmlinux link."""
+    archive = build / "vmlinux.a"
+    if not archive.is_file():
+        return None
+    members = subprocess.check_output(["llvm-ar", "t", str(archive)], text=True)
+    return {pathlib.Path(name).resolve() for name in members.splitlines()}
+
+
+def symbol_index(commands, imports=None, members=None):
+    files = sorted(obj for obj in commands if members is None or obj in members)
+    candidates = collections.defaultdict(lambda: collections.defaultdict(set))
     for start in range(0, len(files), 128):
         result = subprocess.run(["llvm-nm", "-A", "--defined-only",
                                  *map(str, files[start:start + 128])],
@@ -46,7 +55,12 @@ def symbol_index(commands, imports=None):
                 continue
             if fields[-2] not in {"T", "W"}:
                 continue
-            definitions[fields[-1]].add(pathlib.Path(path))
+            candidates[fields[-1]][fields[-2]].add(pathlib.Path(path))
+    # The linker selects a strong definition over any weak fallback. Multiple
+    # strong (or weak-only) definitions remain ambiguous; never guess an owner.
+    definitions = collections.defaultdict(set)
+    for name, kinds in candidates.items():
+        definitions[name] = kinds["T"] or kinds["W"]
     return definitions
 
 
@@ -77,7 +91,8 @@ def main():
     with args.bindings.open() as stream:
         imports = {row["import"] for row in csv.DictReader(stream, delimiter="\t")}
     commands = compile_commands(args.build.resolve())
-    definitions = symbol_index(commands, imports)
+    members = linked_objects(args.build.resolve())
+    definitions = symbol_index(commands, imports, members)
     with (args.out / "providers.tsv").open("w") as stream:
         stream.write("import\tresolution\tsource\tobject\n")
         for name in sorted(imports):
@@ -94,7 +109,8 @@ def main():
     counts = collections.Counter("same_build_c" if len(definitions[name]) == 1
                                  else "ambiguous_definition" if definitions[name]
                                  else "no_same_build_c" for name in imports)
-    print(f"leaf C objects={len(commands)} imports={len(imports)} "
+    print(f"leaf C objects={len(commands)} linked={len(members) if members is not None else 'unknown'} "
+          f"imports={len(imports)} "
           + " ".join(f"{key}={value}" for key, value in sorted(counts.items())))
     if args.compile:
         selected = sorted({next(iter(definitions[name])) for name in imports
