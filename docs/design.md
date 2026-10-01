@@ -1,5 +1,8 @@
 # Design
 
+The measured compilation choices and the recommended build algorithm are in
+[`algorithm.md`](algorithm.md).
+
 ## Principle
 
 Object identity and application-visible abstract state persist;
