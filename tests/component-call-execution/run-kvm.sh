@@ -3,9 +3,7 @@
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 kernel_out=${1:?kernel output with BTF required}
-cert=${2:?admission certificate required}
-key=${3:?admission key required}
-mode=${4:-}
+mode=${2:-}
 work=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-real-call.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 bpftool="$root/kernel/tools/bpf/bpftool/bpftool"
@@ -25,7 +23,7 @@ for name in provider provider-noop caller publisher; do
 done
 if [ "$mode" = nontail ] || [ "$mode" = canonical-nsecs ]; then
 	if [ "$mode" = canonical-nsecs ]; then
-		canonical_ir=${5:?resolved canonical successor LLVM required}
+		canonical_ir=${3:?resolved canonical successor LLVM required}
 		test -s "$canonical_ir"
 		canonical_manifest=$(dirname -- "$canonical_ir")/successor-load-image.manifest.json
 		expected_ir_sha=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["artifacts"]["successor.resolved.ll"]["sha256"])' "$canonical_manifest")
@@ -69,7 +67,7 @@ btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
 publish_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_publish\047"{gsub(/[][]/,"",$1);print $1}')
 python3 "$root/tests/component-call-execution/package.py" --objects "$work" \
-	--output "$work/package" --cert "$cert" --key "$key" \
+	--output "$work/package" \
 	--call-btf-id "$call_id" --publish-btf-id "$publish_id"
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DCOMPONENT_CALL_BTF_ID="$call_id" -DCOMPONENT_PUBLISH_BTF_ID="$publish_id" \

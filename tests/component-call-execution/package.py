@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Build the signed admission records for the focused real component call."""
-import argparse, hashlib, pathlib, struct, subprocess, sys
+"""Build admission records for the focused real component call."""
+import argparse, hashlib, pathlib, struct
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools/component-gen"))
-import elf_audit
+from elf_image import parse_elf
 
 REALM = bytes.fromhex("43414c4c455845435554494f4e303031")
 KERNEL_ABI = bytes.fromhex("30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a8089803df83b")
@@ -21,7 +19,7 @@ def p32(b, o, v): struct.pack_into("<I", b, o, v)
 def p64(b, o, v): struct.pack_into("<Q", b, o, v)
 
 def load_image(path, section, relocations):
-    parsed = elf_audit.parse_elf(path)
+    parsed = parse_elf(path)
     sec = parsed["section_by_name"][section]
     image = bytearray(parsed["data"][sec["offset"]:sec["offset"] + sec["size"]])
     for rel in parsed["relocations"]:
@@ -68,19 +66,11 @@ def descriptor(name, pol_digest, image_digest, insns, *, domain, use, provider_t
     if value_size: p32(b,564,1); b[576:672]=resource(value_size)
     return bytes(b)
 
-def cms(payload, cert, key, output):
-    raw=output.with_suffix(".payload"); raw.write_bytes(payload)
-    subprocess.run(["openssl","cms","-sign","-binary","-noattr","-nosmimecap","-md","sha256",
-                    "-in",str(raw),"-signer",str(cert),"-inkey",str(key),"-outform","DER","-out",str(output)],check=True)
-    raw.unlink()
-
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--objects",type=pathlib.Path,required=True)
-    ap.add_argument("--output",type=pathlib.Path,required=True); ap.add_argument("--cert",type=pathlib.Path,required=True)
-    ap.add_argument("--key",type=pathlib.Path,required=True); ap.add_argument("--call-btf-id",type=int,required=True)
+    ap.add_argument("--output",type=pathlib.Path,required=True); ap.add_argument("--call-btf-id",type=int,required=True)
     ap.add_argument("--publish-btf-id",type=int,required=True); a=ap.parse_args(); a.output.mkdir()
     pol=policy(); pd=hashlib.sha256(b"eBPFOS-policy-v1\0"+pol).digest(); (a.output/"policy.bin").write_bytes(pol)
-    cms(b"eBPFOS-policy-v1\0"+pol,a.cert,a.key,a.output/"policy.p7s")
     prov_img,prov_n=load_image(a.objects/"provider.bpf.o","syscall/ebpfos_component_call",
         {"component_state":("map",0)})
     noop_img,noop_n=load_image(a.objects/"provider-noop.bpf.o","syscall/ebpfos_component_call",{})
@@ -139,7 +129,6 @@ def main():
                        ("publisher",publisher),("provider-noop",noop),
                        ("publisher-noop",noop_publisher)):
         (a.output/(name+".descriptor.bin")).write_bytes(value)
-        cms(b"eBPFOS-admission-v1\0"+value,a.cert,a.key,a.output/(name+".p7s"))
     (a.output/"caller.manifest.bin").write_bytes(imp)
     (a.output/"caller-invalid.manifest.bin").write_bytes(bad_imp)
     (a.output/"publisher.manifest.bin").write_bytes(root)

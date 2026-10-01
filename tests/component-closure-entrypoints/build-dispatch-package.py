@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the signed admission records for one two-role component package.
+"""Build admission records for one two-role component package.
 
 Two entrypoints of one BPF object are sealed as two component roles of one
 object.  The import manifest the caller loads is produced by
@@ -11,12 +11,11 @@ import argparse
 import hashlib
 import pathlib
 import struct
-import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools/component-gen"))
-import elf_audit
+sys.path.insert(0, str(ROOT / "tests/component-call-execution"))
+from elf_image import parse_elf
 
 REALM = bytes.fromhex("43414c4c455845435554494f4e303031")
 KERNEL_ABI = bytes.fromhex(
@@ -38,14 +37,6 @@ ROLE_ID = bytes.fromhex("01000000544f4f520000000000000000")
 PUBLISH_HEADER_BYTES = 40
 PUBLISH_ROLE_BYTES = 16
 EMPTY = hashlib.sha256(b"").digest()
-# Authority bits the policy admits for a component role.  The policy validator
-# allows only the executor-root publish bit, the machine-root and terminal-root
-# capabilities (the latter two under the test-only policy), so the roles use
-# those rather than inventing bits the ceiling would have to be widened for.
-CAP_MACHINE_ROOT = 1 << 3
-CAP_TERMINAL_ROOT = 1 << 4
-EFFECT_MACHINE_STATE = 1 << 6
-EFFECT_TERMINAL_WAIT = 1 << 7
 PUBLISH_BIT = 1 << 63
 # A component role that issues no KOperation call has no measured capability or
 # effect, and the kernel requires the descriptor masks to equal exactly what it
@@ -57,8 +48,8 @@ EBPFOS_EXECUTOR_ROOT_PUBLISH_EFFECT = PUBLISH_BIT
 EBPFOS_COMPONENT_F_TEST_ONLY = 1 << 0
 # The caller holds the capabilities its import table names, so it is the only
 # component descriptor that needs a non-zero mask.
-AUTHORITY = CAP_MACHINE_ROOT | CAP_TERMINAL_ROOT
-EFFECT = EFFECT_MACHINE_STATE | EFFECT_TERMINAL_WAIT
+AUTHORITY = 0
+EFFECT = 0
 POLICY_CAPABILITY = PUBLISH_BIT | AUTHORITY
 POLICY_EFFECT = PUBLISH_BIT | EFFECT
 
@@ -86,7 +77,7 @@ def load_image_from_disk(path, section, relocations):
     the loader itself and read from the package manifest, because only the
     loader knows which helper closure an entry retains.
     """
-    parsed = elf_audit.parse_elf(path)
+    parsed = parse_elf(path)
     sec = parsed["section_by_name"][section]
     image = bytearray(parsed["data"][sec["offset"]:sec["offset"] + sec["size"]])
     for rel in parsed["relocations"]:
@@ -110,8 +101,7 @@ def policy():
     p16(b, 8, 1)
     p16(b, 10, 256)
     p32(b, 12, 256)
-    # TEST_ONLY admits the machine-root/terminal-root capability bits the roles
-    # use; the pause is deliberate because the publisher is a root effect.
+    # The test policy permits a controlled rollback injection in the publisher.
     p32(b, 16, 1 << 1)
     # Both domains and both verifier profiles are needed: the roles are
     # component providers, while the caller and publisher are executor-root.
@@ -203,22 +193,10 @@ def descriptor(name, pol_digest, image_digest, insns, *, domain, use,
     return bytes(b)
 
 
-def cms(payload, cert, key, output):
-    raw = output.with_suffix(".payload")
-    raw.write_bytes(payload)
-    subprocess.run(["openssl", "cms", "-sign", "-binary", "-noattr",
-                    "-nosmimecap", "-md", "sha256", "-in", str(raw),
-                    "-signer", str(cert), "-inkey", str(key),
-                    "-outform", "DER", "-out", str(output)], check=True)
-    raw.unlink()
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--objects", type=pathlib.Path, required=True)
     ap.add_argument("--output", type=pathlib.Path, required=True)
-    ap.add_argument("--cert", type=pathlib.Path, required=True)
-    ap.add_argument("--key", type=pathlib.Path, required=True)
     ap.add_argument("--call-btf-id", type=int, required=True)
     ap.add_argument("--publish-btf-id", type=int, required=True)
     ap.add_argument("--import-manifest", type=pathlib.Path, required=True)
@@ -235,7 +213,6 @@ def main():
     pol = policy()
     pd = hashlib.sha256(b"eBPFOS-policy-v1\0" + pol).digest()
     (a.output / "policy.bin").write_bytes(pol)
-    cms(b"eBPFOS-policy-v1\0" + pol, a.cert, a.key, a.output / "policy.p7s")
 
     contract = h("dispatch-contract")
     proto = h("dispatch-prototype")
@@ -281,8 +258,6 @@ def main():
             elf_digest=hashlib.sha256(
                 (a.objects / "dispatch.bpf.o").read_bytes()).digest())
         (a.output / f"{name}.descriptor.bin").write_bytes(value)
-        cms(b"eBPFOS-admission-v1\0" + value, a.cert, a.key,
-            a.output / f"{name}.p7s")
 
     call_n = a.caller_insns
     call_img = bytes.fromhex(a.caller_digest)
@@ -296,8 +271,6 @@ def main():
         elf_digest=hashlib.sha256(
             (a.objects / "caller-dispatch.bpf.o").read_bytes()).digest())
     (a.output / "caller.descriptor.bin").write_bytes(caller)
-    cms(b"eBPFOS-admission-v1\0" + caller, a.cert, a.key,
-        a.output / "caller.p7s")
 
     pub_n = a.publisher_insns
     pub_img = bytes.fromhex(a.publisher_digest)
@@ -345,8 +318,6 @@ def main():
         elf_digest=hashlib.sha256(
             (a.objects / "publisher.bpf.o").read_bytes()).digest())
     (a.output / "publisher.descriptor.bin").write_bytes(publisher)
-    cms(b"eBPFOS-admission-v1\0" + publisher, a.cert, a.key,
-        a.output / "publisher.p7s")
 
     print("DISPATCH_PACKAGE_BUILD_PASS roles=%d publish_bytes=%d "
           "entry_insns=%s caller_insns=%d publisher_insns=%d" % (

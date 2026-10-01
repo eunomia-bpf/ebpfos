@@ -49,13 +49,11 @@ static void *read_file(const char *path, size_t expected, size_t *size)
 }
 static int activate(int control)
 {
-	struct ebpfos_ioc_policy_activate req={}; size_t n; void *record, *sig;
+	struct ebpfos_ioc_policy_activate req={}; size_t n; void *record;
 	record=read_file(ROOT "/policy.bin",sizeof(req.record),&n); if(!record) return -1;
 	memcpy(&req.record,record,sizeof(req.record)); free(record);
-	sig=read_file(ROOT "/policy.p7s",0,&n); if(!sig) return -1;
-	req.signature=(uintptr_t)sig; req.signature_size=n;
-	if(ioctl(control,EBPFOS_IOC_POLICY_ACTIVATE,&req)) { perror("policy activate"); free(sig); return -1; }
-	free(sig); return 0;
+	if(ioctl(control,EBPFOS_IOC_POLICY_ACTIVATE,&req)) { perror("policy activate"); return -1; }
+	return 0;
 }
 static int seal(int control, const char *name, int prog_fd, int map_fd,
 		uint32_t *prog_id, int *admission_fd)
@@ -66,10 +64,8 @@ static int seal(int control, const char *name, int prog_fd, int map_fd,
 	if(!p) return -1;
 	memcpy(&req.descriptor,p,sizeof(req.descriptor));
 	free(p);
-	snprintf(path,sizeof(path),ROOT "/%s.p7s",name); p=read_file(path,0,&n); if(!p) return -1;
-	req.signature=(uintptr_t)p; req.signature_size=n;
-	if(ioctl(control,EBPFOS_IOC_ADMISSION_SEAL,&req)) { fprintf(stderr,"seal %s: %s\n",name,strerror(errno)); free(p); return -1; }
-	free(p); *prog_id=req.prog_id; *admission_fd=req.admission_fd; return 0;
+	if(ioctl(control,EBPFOS_IOC_ADMISSION_SEAL,&req)) { fprintf(stderr,"seal %s: %s\n",name,strerror(errno)); return -1; }
+	*prog_id=req.prog_id; *admission_fd=req.admission_fd; return 0;
 }
 static int load_map(const char *name, uint32_t value_size)
 {

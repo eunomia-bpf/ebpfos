@@ -108,24 +108,17 @@ static int activate(int control)
 {
 	struct ebpfos_ioc_policy_activate request = { 0 };
 	size_t size;
-	void *record, *signature;
+	void *record;
 
 	record = read_file(ROOT "/policy.bin", sizeof(request.record), &size);
 	if (!record)
 		return -1;
 	memcpy(&request.record, record, sizeof(request.record));
 	free(record);
-	signature = read_file(ROOT "/policy.p7s", 0, &size);
-	if (!signature)
-		return -1;
-	request.signature = (uintptr_t)signature;
-	request.signature_size = size;
 	if (ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &request)) {
 		perror("policy activate");
-		free(signature);
 		return -1;
 	}
-	free(signature);
 	return 0;
 }
 
@@ -147,18 +140,10 @@ static int seal(int control, const char *name, int prog_fd, int map_fd,
 		return -1;
 	memcpy(&request.descriptor, payload, sizeof(request.descriptor));
 	free(payload);
-	snprintf(path, sizeof(path), ROOT "/%s.p7s", name);
-	payload = read_file(path, 0, &size);
-	if (!payload)
-		return -1;
-	request.signature = (uintptr_t)payload;
-	request.signature_size = size;
 	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &request)) {
 		fprintf(stderr, "seal %s: %s\n", name, strerror(errno));
-		free(payload);
 		return -1;
 	}
-	free(payload);
 	*program_id = request.prog_id;
 	*admission_fd = request.admission_fd;
 	return 0;
@@ -227,9 +212,8 @@ static int load_program(const char *object, const char *section,
 
 /*
  * Report the kernel's own program identity next to the descriptor's committed
- * values.  A seal rejection returns the same EKEYREJECTED for a stale image, an
- * oversized context, or a bad signature, so a failure needs the offending field
- * named rather than inferred.  pinfo.tag is the first 8 bytes of the kernel's
+ * values. A seal rejection can report the same error for a stale image or
+ * a mismatched map, so name the offending field. pinfo.tag is the first 8 bytes of the kernel's
  * program digest, which the descriptor commits in full as load_image_sha256.
  */
 static void describe_program(int fd, const char *label, const char *desc_path,
@@ -277,9 +261,7 @@ static void describe_program(int fd, const char *label, const char *desc_path,
 
 /*
  * The kernel hashes the frozen resource map and compares it to the descriptor's
- * initial_map_sha256 before it considers the signature.  Ask for the same hash
- * so a map mismatch cannot masquerade as a signature failure in the shared
- * EKEYREJECTED return.
+ * initial_map_sha256. Ask for the same hash to diagnose a seal rejection.
  */
 static void describe_map(int map_fd, const char *desc_path)
 {

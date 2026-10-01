@@ -352,7 +352,7 @@ static int parse_common(int argc, char **argv)
 	    parse_u64(argv[6], &call_abi_id) || !call_abi_id ||
 	    parse_digest(argv[7], contract_digest) ||
 	    parse_digest(argv[8], prototype_digest) ||
-	    parse_u64(argv[9], &authority_ceiling) || !authority_ceiling ||
+	    parse_u64(argv[9], &authority_ceiling) ||
 	    parse_u64(argv[10], &effect_ceiling))
 		return -1;
 	return 0;

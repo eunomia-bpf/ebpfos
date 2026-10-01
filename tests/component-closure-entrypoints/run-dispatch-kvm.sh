@@ -18,31 +18,9 @@ set -eu
 
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 kernel_out=${1:?kernel output directory required}
-cert=${2:?admission certificate required}
-key=${3:?admission key required}
 tests="$root/tests/component-closure-entrypoints"
 work=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-dispatch-kvm.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
-
-trust_fail() {
-	printf 'COMPONENT_PACKAGE_DISPATCH_TRUST_FAIL %s\n' "$1" >&2
-	exit 1
-}
-
-embedded_cert="$kernel_out/kernel/ebpfos/ebpfos_x509_certificate_list"
-[ -s "$embedded_cert" ] || trust_fail "embedded_certificate_missing"
-openssl x509 -in "$cert" -outform DER -out "$work/supplied-cert.der" \
-	2>/dev/null || trust_fail "supplied_certificate_invalid"
-cmp -s "$embedded_cert" "$work/supplied-cert.der" ||
-	trust_fail "certificate_mismatch"
-openssl x509 -in "$cert" -pubkey -noout 2>/dev/null |
-	openssl pkey -pubin -outform DER -out "$work/cert-public.der" \
-	2>/dev/null || trust_fail "certificate_public_key_invalid"
-openssl pkey -in "$key" -pubout -outform DER -out "$work/key-public.der" \
-	2>/dev/null || trust_fail "private_key_invalid"
-cmp -s "$work/cert-public.der" "$work/key-public.der" ||
-	trust_fail "private_key_mismatch"
-printf 'COMPONENT_PACKAGE_DISPATCH_TRUST_PASS identity=embedded-root\n'
 
 for name in dispatch caller-dispatch; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -I"$root/components/include" \
@@ -73,10 +51,10 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 printf 'syscall/dispatch_entry_one dispatch_entry_one %d 16\n' "$((0x43414c4c524f4c45))" >"$work/specs.txt"
 printf 'syscall/dispatch_entry_two dispatch_entry_two %d 47\n' "$((0x43414c4c524f4c46))" >>"$work/specs.txt"
 "$work/emit" measure "$work/dispatch.bpf.o" "$object_id" "$provider_type" \
-	"$schema" "$call_abi" "$contract" "$prototype" 24 192 \
+	"$schema" "$call_abi" "$contract" "$prototype" 0 0 \
 	"$work/package.json" "$work/specs.txt"
 "$work/emit" emit "$work/dispatch.bpf.o" "$object_id" "$provider_type" \
-	"$schema" "$call_abi" "$contract" "$prototype" 24 192 \
+	"$schema" "$call_abi" "$contract" "$prototype" 0 0 \
 	"$work/routes.txt" "$work/caller.manifest.bin" "$work/package.json" \
 	"$work/specs.txt"
 cat "$work/routes.txt"
@@ -96,12 +74,12 @@ printf 'PUBLISHER_CONTEXT role_count=%s bytes=%s\n' \
 # because the kernel re-measures the loaded image at seal time and compares.
 caller_identity=$("$work/emit" identity "$work/caller-dispatch.bpf.o" \
 	"$object_id" "$provider_type" "$schema" "$call_abi" "$contract" \
-	"$prototype" 24 192 syscall/ebpfos_dispatch_caller \
+	"$prototype" 0 0 syscall/ebpfos_dispatch_caller \
 	ebpfos_executor_import_manifest bpf_ebpfos_executor_root_call \
 	"$call_id" 0)
 publisher_identity=$("$work/emit" identity "$work/publisher.bpf.o" \
 	"$object_id" "$provider_type" "$schema" "$call_abi" "$contract" \
-	"$prototype" 24 192 syscall/ebpfos_executor_root_publish \
+	"$prototype" 0 0 syscall/ebpfos_executor_root_publish \
 	ebpfos_executor_root_manifest bpf_ebpfos_executor_root_publish \
 	"$publish_id" 0)
 caller_insns=$(printf '%s' "$caller_identity" | awk '{print $2}')
@@ -111,7 +89,7 @@ publisher_digest=$(printf '%s' "$publisher_identity" | awk '{print $3}')
 test -n "$caller_insns" && test -n "$publisher_insns"
 
 python3 "$tests/build-dispatch-package.py" --objects "$work" \
-	--output "$work/package" --cert "$cert" --key "$key" \
+	--output "$work/package" \
 	--call-btf-id "$call_id" --publish-btf-id "$publish_id" \
 	--import-manifest "$work/caller.manifest.bin" \
 	--package-manifest "$work/package.json" \

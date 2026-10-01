@@ -6,6 +6,10 @@ ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 KERNEL=${1:-"$ROOT/kernel"}
 JOBS=${2:-$(nproc)}
 OUT=${KERNEL_OUT:-"$ROOT/.build/kernel-x86_64"}
+case "$OUT" in
+	/*) ;;
+	*) OUT="$ROOT/$OUT" ;;
+esac
 mkdir -p "$OUT"
 make -C "$KERNEL" O="$OUT" x86_64_defconfig
 "$KERNEL/scripts/kconfig/merge_config.sh" -m -O "$OUT" "$OUT/.config" \
