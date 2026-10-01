@@ -32,13 +32,15 @@ def generate(types: dict[int, tuple[str, list[str]]]) -> str:
         found = re.match(r"\s*'([^']+)' type_id=(\d+) bits_offset=(\d+)", line)
         if found:
             members[found.group(1)] = int(found.group(2))
-    methods = ("read_iter", "write_iter", "write", "poll", "release")
+    methods = ("read_iter", "write_iter", "write", "poll", "release",
+               "read", "llseek")
     if any(method not in members for method in methods):
         raise ValueError("file_operations lacks the component contract methods")
     if members["read_iter"] != members["write_iter"]:
         raise ValueError("read_iter and write_iter no longer share one BTF prototype")
     for method, argument_count in (("read_iter", 2), ("write_iter", 2),
-                                   ("write", 4), ("poll", 2), ("release", 2)):
+                                   ("write", 4), ("poll", 2), ("release", 2),
+                                   ("read", 4), ("llseek", 3)):
         pointer = types[members[method]][0]
         found = re.match(r"PTR .* type_id=(\d+)", pointer)
         if not found:
@@ -56,6 +58,8 @@ def generate(types: dict[int, tuple[str, list[str]]]) -> str:
 #define EBPFOS_FOPS_ROUTE_WRITE_METHODS(X) X(write, 3)
 #define EBPFOS_FOPS_ROUTE_POLL_METHODS(X) X(poll, 4)
 #define EBPFOS_FOPS_ROUTE_RELEASE_METHODS(X) X(release, 5)
+#define EBPFOS_FOPS_ROUTE_READ_METHODS(X) X(read, 6)
+#define EBPFOS_FOPS_ROUTE_LLSEEK_METHODS(X) X(llseek, 7)
 /* Keep the original iterator-only route source compatible. */
 #define EBPFOS_FOPS_ROUTE_METHODS(X) EBPFOS_FOPS_ROUTE_ITER_METHODS(X)
 #endif

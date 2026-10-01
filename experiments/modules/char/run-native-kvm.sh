@@ -64,5 +64,7 @@ grep -q '^M3_CHAR_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_CHAR_ORACLE_RC=0' "$RUN/guest.log"
 if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
     grep -q '^M3_STOCK_VERIFIER_PASS' "$RUN/guest.log"
-    grep -q '^M3_FULL_SOURCE_TAKEOVER_PASS' "$RUN/guest.log"
+    grep -q '^M3_SOURCE_TAKEOVER_PASS name=null' "$RUN/guest.log"
+    grep -q '^M3_SOURCE_TAKEOVER_PASS name=full' "$RUN/guest.log"
+    grep -q '^M3_FAULT_FALLBACK_PASS name=zero' "$RUN/guest.log"
 fi

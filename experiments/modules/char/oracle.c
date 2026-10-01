@@ -26,9 +26,17 @@ static int read_exact(const char *path, void *buffer, size_t size)
     return got == (ssize_t)size ? 0 : -1;
 }
 
-static int load_and_publish(int control)
+static int activate_policy(int control)
 {
     struct ebpfos_ioc_policy_activate policy = {};
+
+    return read_exact("/opt/m3/policy.bin", &policy.record,
+                      sizeof(policy.record)) ||
+           ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &policy);
+}
+
+static int load_and_publish(int control, uint64_t handle, uint64_t role)
+{
     struct ebpfos_ioc_admission_seal seal = {
         .map_fd = -1, .admission_fd = -1,
     };
@@ -41,15 +49,11 @@ static int load_and_publish(int control)
         .map_fd = -1, .diagnostic = &diagnostic,
     };
     struct ebpfos_ioc_root_publish publish = {
-        .version = 1, .object_id = UINT64_C(0xe4000003),
+        .version = 1, .object_id = handle,
         .target_epoch = 1, .role_count = 1,
-        .roles = {{.role_type = UINT64_C(0xe4000103)}},
+        .roles = {{.role_type = role}},
     };
 
-    if (read_exact("/opt/m3/policy.bin", &policy.record,
-                   sizeof(policy.record)) ||
-        ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &policy))
-        return -1;
     seal.prog_fd = ebpfos_load_program("/opt/m3/char-provider.bpf.o",
         "syscall/ebpfos_component_call", &options);
     if (seal.prog_fd < 0) {
@@ -119,7 +123,10 @@ int main(void)
     int route = open("/dev/ebpfos-route", O_RDWR | O_CLOEXEC);
 #ifdef M3_SOURCE_PROVIDER
     int control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
-    if (control < 0) { perror("M3_CONTROL_OPEN"); return 1; }
+    if (control < 0 || activate_policy(control)) {
+        perror("M3_POLICY");
+        return 1;
+    }
 #endif
 
     if (route < 0) {
@@ -146,42 +153,63 @@ int main(void)
         printf("M3_NATIVE_ROUTE name=%s linux_entries=%llu\n", names[i],
                (unsigned long long)request.linux_entries);
 #ifdef M3_SOURCE_PROVIDER
-        if (i == 2) {
+        {
             uint64_t native_before = request.linux_entries;
             char payload[8] = {};
 
-            if (load_and_publish(control) ||
-                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
+            if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
                            &request) ||
                 route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH,
                            EBPFOS_FOPS_ROUTE_F_COMPONENT, &request) ||
                 route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0,
-                           &request)) {
-                perror("M3_PUBLISH_OR_SWITCH");
-                return 1;
-            }
-            errno = 0;
-            ssize_t result = write(fd, payload, sizeof(payload));
-            int error = errno;
-            printf("M3_COMPONENT_WRITE name=full count=%zd errno=%d\n",
-                   result, error);
-            if (result != -1 || error != ENOSPC ||
+                           &request) || exercise(names[i], fd) ||
                 route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0,
                            &request) ||
-                request.linux_entries != native_before) {
-                perror("M3_COMPONENT_RESULT");
+                request.linux_entries <= native_before) {
+                perror("M3_FAULT_FALLBACK");
                 return 1;
             }
-            if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
-                           &request) ||
-                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH, 0,
-                           &request) ||
-                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0,
-                           &request)) {
-                perror("M3_RETURN_NATIVE");
-                return 1;
+            printf("M3_FAULT_FALLBACK_PASS name=%s linux_entries=%llu\n",
+                   names[i], (unsigned long long)request.linux_entries);
+            if (i != 1) {
+                native_before = request.linux_entries;
+                if (load_and_publish(control, request.handle, request.role) ||
+                    route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
+                               &request) ||
+                    route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH,
+                               EBPFOS_FOPS_ROUTE_F_COMPONENT, &request) ||
+                    route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0,
+                               &request)) {
+                    perror("M3_PUBLISH_OR_SWITCH");
+                    return 1;
+                }
+                if (i == 0) {
+                    if (exercise(names[i], fd)) return 1;
+                } else {
+                    errno = 0;
+                    ssize_t result = write(fd, payload, sizeof(payload));
+                    int error = errno;
+                    off_t position = lseek(fd, 123, SEEK_SET);
+                    printf("M3_COMPONENT_FULL count=%zd errno=%d pos=%lld\n",
+                           result, error, (long long)position);
+                    if (result != -1 || error != ENOSPC || position != 0)
+                        return 1;
+                }
+                if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0,
+                               &request) ||
+                    request.linux_entries != native_before)
+                    return 1;
+                if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
+                               &request) ||
+                    route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH, 0,
+                               &request) ||
+                    route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0,
+                               &request)) {
+                    perror("M3_RETURN_NATIVE");
+                    return 1;
+                }
+                printf("M3_SOURCE_TAKEOVER_PASS name=%s\n", names[i]);
             }
-            puts("M3_FULL_SOURCE_TAKEOVER_PASS");
         }
 #endif
         if (!request.linux_entries ||

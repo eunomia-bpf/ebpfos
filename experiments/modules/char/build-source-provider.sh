@@ -8,7 +8,8 @@ mkdir -p "$OUT"
 OUT=$(CDPATH='' cd -- "$OUT" && pwd)
 python3 "$ROOT/tools/componentizer/arch/ebpf/compile-source.py" \
     drivers/char/mem.c --out "$OUT/source" > "$OUT/front-end.log"
-llvm-extract -func=read_iter_null -func=write_full -S \
+llvm-extract -func=read_iter_null -func=read_null -func=write_null \
+    -func=write_full -func=null_lseek -S \
     "$OUT/source/source.ll" -o "$OUT/methods.ll"
 clang -target bpf -O2 -g -emit-llvm -c \
     "$ROOT/experiments/modules/char/provider-wrapper.c" \
