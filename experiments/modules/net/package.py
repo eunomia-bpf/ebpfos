@@ -29,6 +29,7 @@ EFFECTS_SOURCE = ("bpf_ebpfos_effect_net_skb_len",
                   "bpf_ebpfos_effect_net_carrier_set",
                   "bpf_ebpfos_effect_net_validate_addr",
                   "bpf_ebpfos_effect_net_set_mac_addr")
+EFFECTS_VETH = ("bpf_ebpfos_effect_net_peer_forward",)
 
 
 def btf_id(raw, symbol):
@@ -44,25 +45,28 @@ def main():
     parser.add_argument("--output", type=pathlib.Path, required=True)
     parser.add_argument("--btf", type=pathlib.Path, required=True)
     parser.add_argument("--source", action="store_true")
+    parser.add_argument("--veth", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     raw = args.btf.read_text()
-    effects = EFFECTS_SOURCE if args.source else EFFECTS_CLEAN
+    effects = EFFECTS_VETH if args.veth else (
+        EFFECTS_SOURCE if args.source else EFFECTS_CLEAN)
     ids = {name: btf_id(raw, name) for name in effects}
     (args.output / "effect-ids.bin").write_bytes(struct.pack(
         "<" + str(len(ids)) + "I", *ids.values()))
     pol = policy()
     digest = hashlib.sha256(b"eBPFOS-policy-v1\0" + pol).digest()
     (args.output / "policy.bin").write_bytes(pol)
-    object_path = args.objects / "dummy-provider.bpf.o"
+    driver = "veth" if args.veth else "dummy"
+    object_path = args.objects / (driver + "-provider.bpf.o")
     image, insns = load_image(object_path,
         "syscall/ebpfos_component_call", {name: ("kfunc", ident)
                                         for name, ident in ids.items()})
-    provider = descriptor("m2-dummy", digest, image, insns,
+    provider = descriptor("m2-" + driver, digest, image, insns,
         domain=3, use=12, provider_type=PROVIDER_TYPE,
         abi=CALL_ABI, context=304, schema=SCHEMA,
         initial=hashlib.sha256(b"").digest(), contract=CONTRACT,
-        interface=INTERFACE, component_id=h("m2-dummy")[:16],
+        interface=INTERFACE, component_id=h("m2-" + driver)[:16],
         elf_digest=hashlib.sha256(object_path.read_bytes()).digest())
     (args.output / "provider.descriptor.bin").write_bytes(provider)
     print(f"M2_PACKAGE provider_insns={insns}")

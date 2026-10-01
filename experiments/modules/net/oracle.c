@@ -20,7 +20,11 @@
 #define HANDLE UINT64_C(0xe3000001)
 #define ROLE UINT64_C(0xe3000002)
 
-#ifdef M2_SOURCE_PROVIDER
+#ifdef M2_VETH
+static const char *const effect_names[] = {
+	"bpf_ebpfos_effect_net_peer_forward",
+};
+#elif defined(M2_SOURCE_PROVIDER)
 static const char *const effect_names[] = {
 	"bpf_ebpfos_effect_net_skb_len",
 	"bpf_ebpfos_effect_net_lstats_add",
@@ -84,7 +88,11 @@ static int route_op(int route, unsigned long command,
 static int packets(void)
 {
 	char text[64] = {};
+#ifdef M2_VETH
+	int fd = open("/sys/class/net/ve0/statistics/tx_packets", O_RDONLY);
+#else
 	int fd = open("/sys/class/net/dummy0/statistics/tx_packets", O_RDONLY);
+#endif
 	ssize_t count = fd < 0 ? -1 : read(fd, text, sizeof(text) - 1);
 	if (fd >= 0) close(fd);
 	return count > 0 ? atoi(text) : -1;
@@ -93,14 +101,26 @@ static int packets(void)
 static int send_five(const char *phase)
 {
 	int before = packets();
+#ifdef M2_VETH
+	int status = system("/bin/busybox ping -I ve0 -c 5 -W 1 10.18.0.2 >/dev/null 2>&1");
+#else
 	int status = system("/bin/busybox ping -I dummy0 -c 5 -W 1 198.51.100.2 >/dev/null 2>&1");
+#endif
 	int after = packets();
 	printf("M2_TRAFFIC phase=%s before=%d after=%d ping_status=%d\n",
 	       phase, before, after, status);
-	return before < 0 || after != before + 5 ? -1 : 0;
+#ifdef M2_VETH
+	/* A neighbor refresh can add one ARP frame across a cutover. */
+	if (before < 0 || after < before + 5 || after > before + 6)
+		return -1;
+	if (status) return -1;
+#else
+	if (before < 0 || after != before + 5) return -1;
+#endif
+	return 0;
 }
 
-#ifdef M2_SOURCE_PROVIDER
+#if defined(M2_SOURCE_PROVIDER) && !defined(M2_VETH)
 static int exercise_dummy_ops(void)
 {
 	const char *const commands[] = {
@@ -133,6 +153,9 @@ int main(void)
 	struct ebpfos_kfunc_relocation effects[EFFECT_COUNT] = {};
 	struct ebpfos_netdev_route_request net = {
 		.handle = HANDLE, .role = ROLE,
+#ifdef M2_VETH
+		.method_mask = 1ULL << 1,
+#endif
 	};
 	struct ebpfos_ioc_root_publish publication = {
 		.version = 1, .object_id = HANDLE, .target_epoch = 1,
@@ -149,7 +172,13 @@ int main(void)
 		       sizeof(activation.record)) ||
 	    ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &activation))
 		return fail("policy");
-	net.ifindex = if_nametoindex("dummy0");
+	net.ifindex = if_nametoindex(
+#ifdef M2_VETH
+		"ve0"
+#else
+		"dummy0"
+#endif
+	);
 	if (!net.ifindex || route_op(route, EBPFOS_NETDEV_ROUTE_IOC_ATTACH, &net))
 		return fail("attach");
 	if (send_five("native")) return fail("native traffic");
@@ -167,7 +196,13 @@ int main(void)
 	       (unsigned long long)net.linux_entries,
 	       (unsigned long long)net.component_entries,
 	       (unsigned long long)net.faults);
-	if (after_fault != baseline + 5 || !net.faults)
+	if (
+#ifdef M2_VETH
+	    after_fault < baseline + 5 || after_fault > baseline + 6 ||
+#else
+	    after_fault != baseline + 5 ||
+#endif
+	    !net.faults)
 		return fail("fault counters");
 	if (read_exact(ROOT "/effect-ids.bin", ids, sizeof(ids)))
 		return fail("BTF IDs");
@@ -181,7 +216,12 @@ int main(void)
 	options.kfuncs = effects;
 	options.kfunc_count = EFFECT_COUNT;
 	options.diagnostic = &diagnostic;
-	provider = ebpfos_load_program(ROOT "/dummy-provider.bpf.o",
+	provider = ebpfos_load_program(ROOT
+#ifdef M2_VETH
+		"/veth-provider.bpf.o",
+#else
+		"/dummy-provider.bpf.o",
+#endif
 		"syscall/ebpfos_component_call", &options);
 	if (provider < 0) {
 		printf("M2_STOCK_VERIFIER_FAIL size=%zu errno=%d\n%s\n",
@@ -208,9 +248,21 @@ int main(void)
 	       (unsigned long long)net.linux_entries,
 	       (unsigned long long)net.component_entries,
 	       (unsigned long long)net.faults);
-	if (after_component != after_fault + 5 || net.component_entries < 5)
+	if (
+#ifdef M2_VETH
+	    after_component < after_fault + 5 ||
+	    after_component > after_fault + 6 ||
+#else
+	    after_component != after_fault + 5 ||
+#endif
+	    net.component_entries < 5)
 		return fail("component counters");
-#ifdef M2_SOURCE_PROVIDER
+#ifdef M2_VETH
+	if (net.method_mask != (1ULL << 1) ||
+	    net.method_entries[1] < 5 || net.faults != 1)
+		return fail("veth route counters");
+#endif
+#if defined(M2_SOURCE_PROVIDER) && !defined(M2_VETH)
 	if (exercise_dummy_ops() ||
 	    route_op(route, EBPFOS_NETDEV_ROUTE_IOC_STATS, &net))
 		return fail("dummy ops");
@@ -234,7 +286,14 @@ int main(void)
 	    send_five("return-native") ||
 	    route_op(route, EBPFOS_NETDEV_ROUTE_IOC_DETACH, &net))
 		return fail("return native");
-	if (packets() != after_component + 5)
+	if (
+#ifdef M2_VETH
+	    packets() < after_component + 5 ||
+	    packets() > after_component + 6
+#else
+	    packets() != after_component + 5
+#endif
+	)
 		return fail("final packets");
 	printf("M2_ORACLE_PASS packets=%d fault_rollback=1 component_entries=%llu\n",
 	       packets(), (unsigned long long)net.component_entries);

@@ -76,4 +76,28 @@ compile-time kernel base.
 
 Veth's whole-source BPF object remains diagnostic: packed imports and foreign
 skb/netdev, NAPI, XDP, page-pool, and peer state need typed effects and
-ownership lowering. No veth component was loaded or switched in KVM.
+ownership lowering. A separate hand-written L3 control provider now exercises
+one generic peer-forward effect. The effect resolves the peer through the
+registered `ndo_get_peer_dev` callback under RCU, checks that the peer's
+GRO/NAPI and XDP paths are inactive, then transfers the skb with the core
+forwarding API and updates software TX stats. If those paths are active, the
+effect leaves the skb pending and the route faults back to the native method.
+The page pool remains entirely in kernel-owned NAPI/XDP state.
+
+`run-veth-takeover-kvm.sh` disables GRO on the receiving peer and routes only
+`ndo_start_xmit` using the generated method mask; other veth ops remain native.
+The real four-vCPU raw run is
+`results/m2-net-20261001/veth-peer-final-kvm-2/guest.log`: the stock verifier
+accepted the 16-instruction control provider. Five namespace pings succeeded
+in each of the native, absent-provider fault rollback, component and native
+return phases; five xmit calls entered the component and one fault was counted.
+TX counters rose from 2 to 23, allowing one additional ARP frame during the
+fault transition. The run demonstrates bounded ordinary-path traffic across
+replacement. It is not a source-derived `veth_xmit` takeover or active
+NAPI/XDP/page-pool replacement. Arena compat provides isolation, not
+verification.
+
+| Driver | New effect kinds in this step | Arch headers added | Kernel route/service cost | Provider and oracle cost |
+|---|---:|---:|---:|---:|
+| dummy, six-method expansion | 4 | 0 | 151 route lines, 63 service lines, 1 UAPI line | 81 BPF instructions; source wrapper and lowering pass changes in `bee4065` |
+| veth, ordinary-path control | 1 peer-forward | 0 | 13 route lines, 37 service lines, 1 UAPI line | 29-line/895-byte provider, 29-line/755-byte GRO helper, 75-line KVM script |

@@ -6,6 +6,7 @@ ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 RUN=${M2_RUN:-"$ROOT/results/m2-native-$(date -u +%Y%m%dT%H%M%SZ)"}
 IMAGE=${M2_IMAGE:-"$ROOT/.build/kernel-x86_64/arch/x86/boot/bzImage"}
 BUILD=${M2_BUILD:-"$ROOT/.build/kernel-x86_64"}
+MODULE_BUILD=${M2_MODULE_BUILD:-$BUILD}
 mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/sbin" "$RUN/rootfs/dev" \
     "$RUN/rootfs/proc" "$RUN/rootfs/sys" "$RUN/rootfs/run/netns"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
@@ -14,8 +15,8 @@ ln -s busybox "$RUN/rootfs/bin/sh"
 cp /usr/sbin/ip "$RUN/rootfs/sbin/ip"
 if [ -n "${M2_EXTRA_BIN:-}" ]; then cp "$M2_EXTRA_BIN" "$RUN/rootfs/bin/route-control"; fi
 if [ -n "${M2_EXTRA_TREE:-}" ]; then cp -a "$M2_EXTRA_TREE"/. "$RUN/rootfs"/; fi
-cp "$BUILD/drivers/net/dummy.ko" "$RUN/rootfs/dummy.ko"
-cp "$BUILD/drivers/net/veth.ko" "$RUN/rootfs/veth.ko"
+cp "$MODULE_BUILD/drivers/net/dummy.ko" "$RUN/rootfs/dummy.ko"
+cp "$MODULE_BUILD/drivers/net/veth.ko" "$RUN/rootfs/veth.ko"
 # A stale module/vmlinux BTF mismatch was observed in native-kvm-2. Keep the
 # raw module BTF by default; retain the diagnostic workaround for comparison.
 if [ "${M2_STRIP_BTF:-0}" = 1 ]; then
