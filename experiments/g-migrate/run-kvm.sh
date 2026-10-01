@@ -60,6 +60,11 @@ if [ "${G_ARENA:-0}" = 1 ]; then
     "$root/tools/componentizer/migrate/live_arena.c" \
     "$root/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
     -lelf -lz -lzstd -o "$run/root/bin/g-arena"
+  if [ -n "${G_CUTOVER_HOST_BIN:-}" ]; then
+    cp "$G_CUTOVER_HOST_BIN" "$run/root/bin/g-provider"
+    printf '%s\n' "${G_CUTOVER_TARGET:-eventfd}" \
+      > "$run/root/g-provider-target"
+  fi
 fi
 cc -O2 -static -Wall -Wextra -Werror \
   "$root/experiments/g-migrate/guest-exit.c" -o "$run/root/bin/g-exit"
@@ -84,7 +89,11 @@ if [ "$rc" -eq 0 ] && [ -x /bin/g-quiesce ]; then
   echo "G_QUIESCE_RC $rc"
 fi
 if [ "$rc" -eq 0 ] && [ -x /bin/g-arena ]; then
-  /bin/g-arena
+  if [ -x /bin/g-provider ]; then
+    /bin/g-arena /bin/g-provider "$(cat /g-provider-target)"
+  else
+    /bin/g-arena
+  fi
   rc=$?
   echo "G_ARENA_RC $rc"
 fi
@@ -114,5 +123,13 @@ if [ "${G_QUIESCE:-0}" = 1 ]; then
   grep -q 'G_QUIESCE pipe blocked_writer=1 drained=1' "$run/guest.log"
 fi
 if [ "${G_ARENA:-0}" = 1 ]; then
-  grep -q '^G_LIVE_ARENA_PASS native_retained=1' "$run/guest.log"
+  if [ -n "${G_CUTOVER_HOST_BIN:-}" ]; then
+    if [ "${G_EXPECT_PROVIDER_ABORT:-0}" = 1 ]; then
+      grep -q '^G_PROVIDER_ABORT_PASS' "$run/guest.log"
+    else
+      grep -q '^G_PROVIDER_CUTOVER_PASS' "$run/guest.log"
+    fi
+  else
+    grep -q '^G_LIVE_ARENA_PASS native_retained=1' "$run/guest.log"
+  fi
 fi

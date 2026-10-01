@@ -11,6 +11,7 @@
 #include <string.h>
 #include <sys/eventfd.h>
 #include <sys/ioctl.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #include "live.h"
 #include "../../tools/componentizer/migrate/live_arena.h"
@@ -69,7 +70,34 @@ out:
 	return rc;
 }
 
-int main(void)
+static int run_loader(const char *path, const char *target,
+		      const struct gm_live_arena *live, int event, int pipefd[2],
+		      int event_control, int pipe_control,
+		      uint32_t event_root, uint32_t pipe_root)
+{
+	char numbers[9][24];
+	int values[7] = {live->arena_fd, live->roots_fd, event, pipefd[0],
+		pipefd[1], event_control, pipe_control};
+	pid_t child;
+	int status;
+
+	for (int i = 0; i < 7; i++)
+		snprintf(numbers[i], sizeof(numbers[i]), "%d", values[i]);
+	snprintf(numbers[7], sizeof(numbers[7]), "%u", event_root);
+	snprintf(numbers[8], sizeof(numbers[8]), "%u", pipe_root);
+	child = fork();
+	if (child < 0) return -1;
+	if (!child) {
+		execl(path, path, target, numbers[0], numbers[1], numbers[2],
+		      numbers[3], numbers[4], numbers[5], numbers[6],
+		      numbers[7], numbers[8], (char *)NULL);
+		_exit(127);
+	}
+	if (waitpid(child, &status, 0) != child) return -1;
+	return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+}
+
+int main(int argc, char **argv)
 {
 	static const char payload[] = "buffered-data";
 	struct gm_live_arena live;
@@ -80,6 +108,14 @@ int main(void)
 	char received[sizeof(payload)] = {};
 	int route = -1, event_control = -1, pipe_control = -1;
 	int event = -1, pipefd[2] = {-1, -1}, rc = 1;
+	int loader_result = 0, takeover = 0;
+	const char *target = argc == 3 ? argv[2] : "both";
+	int event_target = !strcmp(target, "eventfd") || !strcmp(target, "both");
+	int pipe_target = !strcmp(target, "pipe") || !strcmp(target, "both");
+	struct ebpfos_fops_route_request stats = {};
+
+	if (argc > 3 || (argc == 3 && !event_target && !pipe_target))
+		return 2;
 
 	if (gm_live_arena_open(&live, 1024)) { perror("arena open"); return 1; }
 	if (gm_live_arena_reserve(&live, BLOB_BYTES, &event_origin) ||
@@ -123,6 +159,26 @@ int main(void)
 	       event_req.used, pipe_req.used);
 	if (gm_live_arena_unmap(&live) || verify_probe(&live, expected))
 		goto out;
+	if (argc > 1) {
+		loader_result = run_loader(argv[1], target, &live, event, pipefd,
+					   event_control, pipe_control,
+					   event_req.root_offset,
+					   pipe_req.root_offset);
+		if (!loader_result) {
+			if ((event_target && route_call(route, event, 1001,
+				EBPFOS_FOPS_ROUTE_IOC_SWITCH,
+				EBPFOS_FOPS_ROUTE_F_COMPONENT)) ||
+			    (pipe_target &&
+			     (route_call(route, pipefd[0], 1002,
+					EBPFOS_FOPS_ROUTE_IOC_SWITCH,
+					EBPFOS_FOPS_ROUTE_F_COMPONENT) ||
+			      route_call(route, pipefd[1], 1002,
+					EBPFOS_FOPS_ROUTE_IOC_SWITCH,
+					EBPFOS_FOPS_ROUTE_F_COMPONENT))))
+				goto out;
+			takeover = 1;
+		}
+	}
 	if (route_call(route, event, 1001, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0) ||
 	    route_call(route, pipefd[0], 1002, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0) ||
 	    route_call(route, pipefd[1], 1002, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0))
@@ -131,13 +187,44 @@ int main(void)
 	    read(pipefd[0], received, sizeof(payload) - 1) !=
 	    sizeof(payload) - 1 ||
 	    memcmp(received, payload, sizeof(payload) - 1)) goto out;
-	puts("G_LIVE_ARENA_PASS native_retained=1");
+	if (takeover) {
+		if (event_target) {
+			uint64_t one = 1;
+			if (write(event, &one, sizeof(one)) != sizeof(one) ||
+			    read(event, &count, sizeof(count)) != sizeof(count) ||
+			    count != one) goto out;
+		}
+		if (pipe_target) {
+			char byte = 'Z', copied = 0;
+			if (write(pipefd[1], &byte, 1) != 1 ||
+			    read(pipefd[0], &copied, 1) != 1 ||
+			    copied != byte) goto out;
+		}
+		if (event_target) {
+			stats = (struct ebpfos_fops_route_request){
+				.fd = event, .handle = 1001, .role = 1};
+			if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_STATS, &stats) ||
+			    stats.linux_entries) goto out;
+		}
+		if (pipe_target) {
+			stats = (struct ebpfos_fops_route_request){
+				.fd = pipefd[0], .handle = 1002, .role = 1};
+			if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_STATS, &stats) ||
+			    stats.linux_entries) goto out;
+			stats.fd = pipefd[1];
+			if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_STATS, &stats) ||
+			    stats.linux_entries) goto out;
+		}
+		printf("G_PROVIDER_CUTOVER_PASS target=%s state_equal=1\n", target);
+	} else if (argc > 1) {
+		printf("G_PROVIDER_ABORT_PASS target=%s loader_rc=%d native_retained=1\n",
+		       target, loader_result);
+	}
+	if (!takeover) puts("G_LIVE_ARENA_PASS native_retained=1");
 	rc = 0;
 out:
 	if (rc) perror("G_LIVE_ARENA_FAIL");
-	if (event_control >= 0) { ioctl(event_control, G_RELEASE); close(event_control); }
-	if (pipe_control >= 0) { ioctl(pipe_control, G_RELEASE); close(pipe_control); }
-	if (route >= 0) {
+	if (route >= 0 && !takeover) {
 		if (event >= 0) {
 			route_call(route, event, 1001, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0);
 			route_call(route, event, 1001, EBPFOS_FOPS_ROUTE_IOC_DETACH, 0);
@@ -152,6 +239,9 @@ out:
 	}
 	if (event >= 0) close(event);
 	for (int i = 0; i < 2; i++) if (pipefd[i] >= 0) close(pipefd[i]);
+	if (event_control >= 0) { ioctl(event_control, G_RELEASE); close(event_control); }
+	if (pipe_control >= 0) { ioctl(pipe_control, G_RELEASE); close(pipe_control); }
+	if (route >= 0 && takeover) close(route);
 	free(event_blob);
 	free(pipe_blob);
 	gm_live_arena_close(&live);

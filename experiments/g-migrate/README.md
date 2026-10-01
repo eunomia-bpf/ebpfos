@@ -71,6 +71,25 @@ both staged map FDs, publish its admitted roles, switch the gated route, and
 resume. On an import or publication failure, it should retain native routing,
 discard the candidate maps and release the export session.
 
+The arena oracle accepts an optional loader via `G_CUTOVER_HOST_BIN` and
+`G_CUTOVER_TARGET=eventfd|pipe|both`. It copies the loader into the guest and
+passes, in order, the target, arena FD, roots FD, eventfd FD, both pipe FDs,
+both export-control FDs, and both absolute root offsets. The loader must
+reuse the staged map FDs, admit and publish the requested roles, and return
+zero only after publication. The parent then switches the gated routes,
+resumes them, checks eventfd count and pipe bytes through the provider, and
+exercises new read/write calls without native fallback. It keeps donor
+sessions until routed FDs close. On a loader failure, it resumes native and
+discards the candidate maps. Reverse migration from a mutated provider to
+native is not implemented; the success path closes the routed FDs instead of
+switching stale native state back in.
+
+The failure path ran in four-vCPU KVM with an injected loader exit 42 for
+eventfd (`results/g-migrate-20261001T120910Z/`) and pipe
+(`results/g-migrate-20261001T120928Z/`). Both retained the native data after
+abort. The provider-success path is wired but has not executed because Z's
+eventfd and pipe providers are not yet loadable.
+
 `sh experiments/g-migrate/run-char-smoke.sh` reuses M3's source-derived
 `drivers/char/mem.c` provider as the stateless publication oracle. In
 `results/g-migrate-m3-cutover-20261001T120431Z/m3/guest.log`, all three

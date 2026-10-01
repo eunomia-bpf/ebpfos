@@ -26,10 +26,13 @@
   `mem.c` provider takes over null/zero/full; a failed replacement publish
   leaves a gated null FD on the compiled provider, then it returns to native.
   Four-vCPU KVM, stock verifier.
+- Optional Z loader path stages both maps, publishes under the gate, then
+  switches and checks component I/O; loader failure aborts to native in KVM:
+  `results/g-migrate-20261001T120910Z/` (eventfd), `...T120928Z/` (pipe).
 - Limit: this is native-route quiesce/abort, not a compiled-provider cutover.
   Z's committed status has eventfd ELF `OPEN_FAIL -95`; W's generated wait
   path is untested here. Foreign handles remain in the export control session
   and need typed L1 resolution across provider retirement.
   Arena compat safety is isolation, not verification.
-- Next: reuse both staged map FDs in Z's loadable provider; publish and switch
-  only after import succeeds, retain the donor session through retirement.
+- Next: connect Z's loadable provider to the optional loader command and run
+  the success path; retain donor sessions through provider retirement.
