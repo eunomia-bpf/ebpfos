@@ -58,9 +58,3 @@ diagnostics) with raw output under `results/<run>/` (untracked). Add no check,
 gate, signature, identity binding or provenance list that does not protect a
 real safety property or catch a real observed bug; delete such checks when
 found.
-
-## Research skills
-
-Shared skills are pinned via the `research-skills` submodule and linked into
-`.agents/skills` and `.claude/skills`; keep one upstream implementation.
-Research reviews are evidence, never task authority.

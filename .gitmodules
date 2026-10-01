@@ -3,7 +3,3 @@
 	url = https://github.com/eunomia-bpf/ebpfos-linux.git
 	branch = ebpfos/v7.1.8
 	shallow = true
-[submodule "research-skills"]
-	path = research-skills
-	url = https://github.com/yunwei37/academic-writing-skills.git
-	branch = master

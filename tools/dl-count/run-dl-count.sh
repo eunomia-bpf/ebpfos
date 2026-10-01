@@ -11,12 +11,12 @@ clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 	-I"$kernel_out/tools/bpf/resolve_btfids/libbpf/include" \
 	-I"$root/kernel/tools/lib" -I/usr/include/x86_64-linux-gnu \
 	-Wall -Wextra -Werror -Wno-unused-parameter \
-	-c "$root/experiments/e3-replace/dl-count.bpf.c" \
+	-c "$root/tools/dl-count/dl-count.bpf.c" \
 	-o "$run/root/opt/e3/dl-count.bpf.o"
 cc -O2 -static -Wall -Wextra -Werror -I"$root/kernel/tools/lib" \
 	-I"$kernel_out/tools/bpf/resolve_btfids/libbpf/include" \
-	"$root/experiments/e3-replace/dl-count.c" \
-	"$root/experiments/e3-replace/dl-count-test.c" \
+	"$root/tools/dl-count/dl-count.c" \
+	"$root/tools/dl-count/dl-count-test.c" \
 	"$root/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
 	-lelf -lz -lzstd -o "$run/root/bin/dl-count-test"
 cc -O2 -static -Wall -Wextra -Werror \
