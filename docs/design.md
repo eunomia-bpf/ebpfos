@@ -183,6 +183,32 @@ coverage of this subset over all modules and object classes of a kernel build,
 and the per-subsystem cost of every service added to grow it, are the
 headline measurements of problem 2.
 
+### Discovery, composition and granularity
+
+Components are discovered from registered ops tables (BTF function-pointer
+structs and their initializers), module boundaries (exported symbols), the
+syscall table and callback registrations (timers, workqueues, notifiers, IRQ
+handlers). Composition is automatic: each component's imports are matched by
+symbol and BTF type to other components' exports or to L1 services, forming
+the component graph `G`.
+
+Granularity has three levels: the unit of replacement is one object class's
+implementation or one module; the unit of verification is one BPF program per
+entry (ops slot) with its subprogram closure; the unit of publication is the
+package of all entries of a class, published and rolled back atomically. The
+planner starts at class/module level, splits by entry when verifier limits are
+exceeded, and merges classes that share heavily mutated state.
+
+### Self-improving compilation loop
+
+Each round compiles the whole target tree, records where every component
+stops (codegen, verifier, differential test), clusters failures by pattern,
+and adds only generic lowering rules or L1 services that cover every instance
+of a pattern — never a per-function case, never weaker verification, never
+bytecode rewriting that hides structure. A rule is kept only if whole-tree
+pass coverage rises and differential results do not regress. The coverage
+curve over rounds is the measure of progress.
+
 ## Prior systems we build on
 
 - **KSplit** (OSDI'22) automates shared-state and synchronization analysis to
