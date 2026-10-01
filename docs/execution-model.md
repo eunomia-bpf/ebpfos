@@ -1,6 +1,6 @@
 # BPF execution and linking in the pinned kernel
 
-Source studied: `kernel` at `a9f8be595b782f23bfabdf6bbff7273d7a27ffde` (x86-64 JIT). References below are paths and line numbers in that gitlink. This is a code study, not a latency measurement.
+Source studied: `kernel` at `dfec4419af130d5687fabf01600f77e622a07df4` (x86-64 JIT). References below are paths and line numbers in that gitlink. This is a code study, not a latency measurement.
 
 ## One invocation and its context
 
