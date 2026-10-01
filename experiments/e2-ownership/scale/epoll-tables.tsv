@@ -1,0 +1,6 @@
+module	table	slot	target	resolution
+fs/eventpoll.c	eventpoll_fops	2	noop_llseek	table
+fs/eventpoll.c	eventpoll_fops	9	ep_eventpoll_poll	table
+fs/eventpoll.c	eventpoll_fops	10	ep_eventpoll_ioctl	table
+fs/eventpoll.c	eventpoll_fops	15	ep_eventpoll_release	table
+fs/eventpoll.c	eventpoll_fops	27	ep_show_fdinfo	table

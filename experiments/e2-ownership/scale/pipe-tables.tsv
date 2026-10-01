@@ -1,0 +1,17 @@
+module	table	slot	target	resolution
+fs/pipe.c	pipeanon_fops	5	anon_pipe_read	table
+fs/pipe.c	pipeanon_fops	6	anon_pipe_write	table
+fs/pipe.c	pipeanon_fops	9	pipe_poll	table
+fs/pipe.c	pipeanon_fops	10	pipe_ioctl	table
+fs/pipe.c	pipeanon_fops	13	fifo_open	table
+fs/pipe.c	pipeanon_fops	15	pipe_release	table
+fs/pipe.c	pipeanon_fops	17	pipe_fasync	table
+fs/pipe.c	pipeanon_fops	22	iter_file_splice_write	table
+fs/pipe.c	pipefifo_fops	5	fifo_pipe_read	table
+fs/pipe.c	pipefifo_fops	6	fifo_pipe_write	table
+fs/pipe.c	pipefifo_fops	9	pipe_poll	table
+fs/pipe.c	pipefifo_fops	10	pipe_ioctl	table
+fs/pipe.c	pipefifo_fops	13	fifo_open	table
+fs/pipe.c	pipefifo_fops	15	pipe_release	table
+fs/pipe.c	pipefifo_fops	17	pipe_fasync	table
+fs/pipe.c	pipefifo_fops	22	iter_file_splice_write	table

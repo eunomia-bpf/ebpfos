@@ -1,0 +1,6 @@
+module	table	slot	target	resolution
+fs/timerfd.c	timerfd_fops	2	noop_llseek	table
+fs/timerfd.c	timerfd_fops	5	timerfd_read_iter	table
+fs/timerfd.c	timerfd_fops	9	timerfd_poll	table
+fs/timerfd.c	timerfd_fops	15	timerfd_release	table
+fs/timerfd.c	timerfd_fops	27	timerfd_show	table

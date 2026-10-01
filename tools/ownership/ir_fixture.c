@@ -1,5 +1,6 @@
 struct pipe_inode_info { unsigned head, tail; };
 struct file_operations { unsigned (*read)(struct pipe_inode_info *); };
+struct proto_ops { unsigned (*sendmsg)(struct pipe_inode_info *); };
 extern void mutex_lock(void *);
 extern void mutex_unlock(void *);
 extern void consume(unsigned *);
@@ -15,6 +16,7 @@ unsigned e2_read(struct pipe_inode_info *pipe)
 }
 
 const struct file_operations e2_fops = { .read = e2_read };
+const struct proto_ops e2_proto_ops = { .sendmsg = e2_read };
 
 unsigned *e2_saved;
 

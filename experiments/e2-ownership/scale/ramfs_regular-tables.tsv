@@ -1,0 +1,11 @@
+module	table	slot	target	resolution
+fs/ramfs/file-mmu.c	ramfs_file_operations	2	generic_file_llseek	table
+fs/ramfs/file-mmu.c	ramfs_file_operations	5	generic_file_read_iter	table
+fs/ramfs/file-mmu.c	ramfs_file_operations	6	generic_file_write_iter	table
+fs/ramfs/file-mmu.c	ramfs_file_operations	16	noop_fsync	table
+fs/ramfs/file-mmu.c	ramfs_file_operations	19	ramfs_mmu_get_unmapped_area	table
+fs/ramfs/file-mmu.c	ramfs_file_operations	22	iter_file_splice_write	table
+fs/ramfs/file-mmu.c	ramfs_file_operations	23	filemap_splice_read	table
+fs/ramfs/file-mmu.c	ramfs_file_operations	33	generic_file_mmap_prepare	table
+fs/ramfs/file-mmu.c	ramfs_file_inode_operations	13	simple_setattr	table
+fs/ramfs/file-mmu.c	ramfs_file_inode_operations	14	simple_getattr	table

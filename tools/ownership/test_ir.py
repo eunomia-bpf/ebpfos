@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory() as directory:
     assert any("\tescape\t" in s and "\ttail\tconsume\t" in s for s in lines)
     assert any("\thelper\t" in s and "\ttail\t" in s and "\tconsume\t" in s for s in lines)
     assert any("\ttable\t" in s and "\te2_fops\t0\te2_read" in s for s in lines)
+    assert any("\ttable\t" in s and "\te2_proto_ops\t0\te2_read" in s for s in lines)
     assert any("\taccess\t" in s and "candidate:mutex" in s for s in lines)
     assert any("\taccess\t" in s and "\te2_forward\tpipe_inode_info\ttail\tW\texact\t" in s for s in lines)
 print("IR field, escape, table and lock candidate: OK")

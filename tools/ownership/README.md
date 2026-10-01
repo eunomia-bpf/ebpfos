@@ -1,0 +1,46 @@
+# E2 LLVM ownership analysis
+
+`ir_pass.cpp` is a new pass-manager plugin loaded by Clang with
+`-fpass-plugin` during ordinary kernel Kbuild. It records typed GEP/TBAA
+fields, exact loads/stores, AA may-alias candidates, MemorySSA use/def,
+pointer escapes, helper may-modref, direct call edges, candidate lock/RCU
+scopes, and constant operation-table slots. `scale_report.py` slices those IR
+records for the object catalog in `OBJECTS`; it does not parse C source.
+
+Build the plugin with `sh tools/ownership/build-ir-pass.sh /tmp/ownership.so`.
+The small fixture runs with `python3 tools/ownership/test_ir.py
+/tmp/ownership.so`. For a configured pinned kernel build, pass
+`KCFLAGS=-fpass-plugin=/tmp/ownership.so` and
+`E2_OWNERSHIP_DIR=/absolute/raw/dir` to Kbuild, then run
+`python3 tools/ownership/scale_report.py /absolute/raw/dir
+experiments/e2-ownership/scale`. The phase 3 run used an archive of the parent
+gitlink and `LLVM=1`, `nice -n 10`, `-j6`; the exact config and build log are
+under `results/e2-scale-20261001/`.
+
+Each `<object>.tsv` row is an **exact IR memory operation** on a core struct
+inside its owner module or a private struct outside it. `may_alias_candidates`
+in `summary.tsv` are excluded from crossing counts. A candidate lock/RCU
+scope means acquire dominance and release postdominance were observed; lock
+identity, interprocedural scope, and the correctness of a future transaction
+are not established. File/dir variants may include the same helper and must
+not be summed as independent unique operations. A missing table means its
+initializer was in another object or was supplied as a pointer at runtime.
+
+## Contract consumed by lane Z
+
+`experiments/e2-ownership/contract.yaml` keeps schema `e2-draft-1`.
+Top-level keys are `version`, `evidence`, and `transaction_families`.
+Each family name is a stable transaction identifier and has:
+
+| Key | Meaning |
+|---|---|
+| `exact_ir_operations` | Static exact IR operation count used to motivate grouping, not a call budget. |
+| `state` | Fields the transaction must coordinate. |
+| `calls` | Proposed typed handle calls; names are a contract skeleton. |
+| `invariant` | Required atomic state relation to preserve. |
+| `synchronization` | Candidate scope or unresolved obligation, when supplied. |
+
+Consumers should treat this as a proposal, not generated component code.
+Phase 3 retains the existing file and version unchanged; its per-object TSVs
+use `transaction_family` names for exploratory grouping. A future contract
+extension should add families without changing the meaning of existing keys.

@@ -25,6 +25,8 @@ using namespace llvm;
 
 namespace {
 const char *classes[] = {"pipe_inode_info", "pipe_buffer", "shmem_inode_info",
+                         "eventfd_ctx", "timerfd_ctx", "signalfd_ctx",
+                         "eventpoll", "epitem", "unix_sock", "sock", "socket",
                          "file", "inode", "folio", "page", "task_struct",
                          "address_space"};
 
@@ -157,6 +159,11 @@ bool dynamicCrossing(StringRef module, StringRef cls, const Instruction &I) {
   if ((module.ends_with("/fs/splice.c") && file.ends_with("/fs/splice.c")) ||
       (module.ends_with("/mm/filemap.c") && file.ends_with("/mm/filemap.c")))
     return cls == "pipe_inode_info" || cls == "pipe_buffer";
+  if ((module.ends_with("/fs/eventfd.c") || module.ends_with("/fs/timerfd.c") ||
+       module.ends_with("/fs/eventpoll.c") || module.ends_with("/net/unix/af_unix.c")) &&
+      file.ends_with(sys::path::filename(module)))
+    return cls == "file" || cls == "inode" || cls == "task_struct" ||
+           cls == "sock" || cls == "socket";
   return false;
 }
 
@@ -192,7 +199,11 @@ public:
       if (!G.hasInitializer() || !G.getValueType()->isStructTy()) continue;
       auto *S = cast<StructType>(G.getValueType());
       StringRef type = S->hasName() ? S->getName() : StringRef();
-      if (!type.contains("file_operations") && !type.contains("pipe_buf_operations"))
+      if (!type.contains("file_operations") && !type.contains("pipe_buf_operations") &&
+          !type.contains("inode_operations") && !type.contains("proto_ops") &&
+          !type.contains("address_space_operations") &&
+          !type.contains("vm_operations_struct") &&
+          !type.contains("dentry_operations"))
         continue;
       const auto *init = dyn_cast<ConstantStruct>(G.getInitializer());
       if (!init) continue;
@@ -201,6 +212,10 @@ public:
         if (const auto *fn = dyn_cast<Function>(v))
           out << "E2IR\ttable\t" << clean(M.getSourceFileName()) << '\t'
                  << clean(G.getName()) << '\t' << i << '\t' << clean(fn->getName()) << '\n';
+        else if (!isa<ConstantPointerNull>(v) && !isa<UndefValue>(v) &&
+                 !isa<PoisonValue>(v) && v->getType()->isPointerTy())
+          out << "E2IR\ttable_unresolved\t" << clean(M.getSourceFileName()) << '\t'
+                 << clean(G.getName()) << '\t' << i << "\t<non-function-constant>\n";
       }
     }
     const DataLayout &DL = M.getDataLayout();
@@ -361,6 +376,8 @@ public:
                     << "\t<stored-pointer>\t" << location(I) << '\t' << scope(active) << '\n';
           if (auto *C = dyn_cast<CallBase>(&I)) {
             std::string name = calleeName(*C);
+            out << "E2IR\tcall\t" << clean(M.getSourceFileName()) << '\t'
+                << clean(F.getName()) << '\t' << clean(name) << '\n';
             for (const Field &field : fields) {
               bool related = false;
               for (const Use &arg : C->args()) {

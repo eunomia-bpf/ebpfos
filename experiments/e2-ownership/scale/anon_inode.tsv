@@ -1,0 +1,10 @@
+object	crossing_kind	module	function	struct	field	direction	confidence	location	scope_candidate	memory_ssa	transaction_family
+anon_inode	shared_core	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_flags	R	exact	source/fs/anon_inodes.c:122	-	use	inode_mapping
+anon_inode	shared_core	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_flags	W	exact	source/fs/anon_inodes.c:122	-	def	inode_mapping
+anon_inode	shared_core	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_op	W	exact	source/fs/anon_inodes.c:123	-	def	inode_mapping
+anon_inode	shared_core	fs/anon_inodes.c	__anon_inode_getfile	inode	i_mapping	R	exact	source/fs/anon_inodes.c:171	-	use	inode_mapping
+anon_inode	shared_core	fs/anon_inodes.c	__anon_inode_getfile	file	f_mapping	W	exact	source/fs/anon_inodes.c:171	-	def	file_binding
+anon_inode	shared_core	fs/anon_inodes.c	__anon_inode_getfile	file	private_data	W	exact	source/fs/anon_inodes.c:173	-	def	file_binding
+anon_inode	shared_core	fs/anon_inodes.c	anon_inode_getfile_fmode	file	f_mode	R	exact	source/fs/anon_inodes.c:234	-	use	file_binding
+anon_inode	shared_core	fs/anon_inodes.c	anon_inode_getfile_fmode	file	f_mode	W	exact	source/fs/anon_inodes.c:234	-	def	file_binding
+anon_inode	shared_core	fs/anon_inodes.c	anon_inode_init	inode	i_op	W	exact	source/fs/anon_inodes.c:354	-	def	inode_mapping

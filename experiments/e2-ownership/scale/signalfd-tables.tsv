@@ -1,0 +1,6 @@
+module	table	slot	target	resolution
+fs/signalfd.c	signalfd_fops	2	noop_llseek	table
+fs/signalfd.c	signalfd_fops	5	signalfd_read_iter	table
+fs/signalfd.c	signalfd_fops	9	signalfd_poll	table
+fs/signalfd.c	signalfd_fops	15	signalfd_release	table
+fs/signalfd.c	signalfd_fops	27	signalfd_show_fdinfo	table

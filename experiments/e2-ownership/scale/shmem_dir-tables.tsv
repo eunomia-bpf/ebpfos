@@ -1,0 +1,13 @@
+module	table	slot	target	resolution
+mm/shmem.c	shmem_dir_inode_operations	0	simple_lookup	table
+mm/shmem.c	shmem_dir_inode_operations	5	shmem_create	table
+mm/shmem.c	shmem_dir_inode_operations	6	shmem_link	table
+mm/shmem.c	shmem_dir_inode_operations	7	shmem_unlink	table
+mm/shmem.c	shmem_dir_inode_operations	8	shmem_symlink	table
+mm/shmem.c	shmem_dir_inode_operations	9	shmem_mkdir	table
+mm/shmem.c	shmem_dir_inode_operations	10	shmem_rmdir	table
+mm/shmem.c	shmem_dir_inode_operations	11	shmem_mknod	table
+mm/shmem.c	shmem_dir_inode_operations	12	shmem_rename2	table
+mm/shmem.c	shmem_dir_inode_operations	14	shmem_getattr	table
+mm/shmem.c	shmem_dir_inode_operations	20	shmem_tmpfile	table
+mm/shmem.c	shmem_dir_inode_operations	25	shmem_get_offset_ctx	table

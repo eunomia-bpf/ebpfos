@@ -1,0 +1,11 @@
+object	crossing_kind	module	function	struct	field	direction	confidence	location	scope_candidate	memory_ssa	transaction_family
+timerfd	shared_core	fs/timerfd.c	timerfd_read_iter	file	private_data	R	exact	source/fs/timerfd.c:265	-	use	file_binding
+timerfd	shared_core	fs/timerfd.c	timerfd_read_iter	file	f_flags	R	exact	source/fs/timerfd.c:273	spin_lock,candidate:spin	use	file_binding
+timerfd	shared_core	fs/timerfd.c	timerfd_read_iter	task_struct	__state	W	exact	source/fs/timerfd.c:276	candidate:spin	def	task_context
+timerfd	shared_core	fs/timerfd.c	timerfd_poll	file	private_data	R	exact	source/fs/timerfd.c:248	-	use	file_binding
+timerfd	shared_core	fs/timerfd.c	timerfd_release	file	private_data	R	exact	source/fs/timerfd.c:234	-	use	file_binding
+timerfd	shared_core	fs/timerfd.c	timerfd_show	file	private_data	R	exact	source/fs/timerfd.c:324	-	use	file_binding
+timerfd	shared_core	fs/timerfd.c	do_timerfd_settime	file	f_op	R	exact	source/fs/timerfd.c:458	-	use	file_binding
+timerfd	shared_core	fs/timerfd.c	do_timerfd_settime	file	private_data	R	exact	source/fs/timerfd.c:461	-	use	file_binding
+timerfd	shared_core	fs/timerfd.c	do_timerfd_gettime	file	f_op	R	exact	source/fs/timerfd.c:522	-	use	file_binding
+timerfd	shared_core	fs/timerfd.c	do_timerfd_gettime	file	private_data	R	exact	source/fs/timerfd.c:524	-	use	file_binding

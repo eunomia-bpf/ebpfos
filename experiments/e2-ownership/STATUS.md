@@ -5,4 +5,5 @@
 - Dynamic raw: `results/e2-kvm-20261001T081017Z/`; real 4-vCPU, 2 GiB KVM, six 4096-byte syscall checks pass, trace 300/300 entries. Counts: pipe write/read 2/1, tmpfs write/read 11/6, splice file→pipe/pipe→file 24/33.
 - Limits: 2,655 AA may-alias and 16,764 helper may-modref records are candidates; only 33/330 boundary-view exact records have candidate lock scopes; interprocedural ownership/RCU remain unresolved. Counts are a precursor to `D_L`, not actual retired-provider calls.
 - Blocker sequence: image link `asm_ebpfos_runtime_irq_vector` undefined; first KVM no serial console; second KVM no trace site records (format section absent); third KVM produced measured counts. Reported for coordinator review; stop further guest workaround line.
-- Next: coordinator can use the typed contract skeleton and site counts to prioritize lock/RCU and escape analysis before automatic rewriting.
+- Phase 3 static: pinned gitlink `b19450ad...`, 13 selected Kbuild objects, `CONFIG_TMPFS=y`, `CONFIG_UNIX=y`; 12 object variants, 571 crossing rows (526 unique sites), 36 per-object family instances; 89/571 candidate scoped. Raw: `results/e2-scale-20261001/ir/`, `kbuild-2.log`; per-object TSVs in `scale/`.
+- Phase 3 next: finish instrumented KVM image and measure eventfd, timerfd, epoll, Unix socket syscall paths; then revise scale verdict.

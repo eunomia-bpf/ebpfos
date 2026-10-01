@@ -1,0 +1,11 @@
+module	table	slot	target	resolution
+fs/ramfs/inode.c	ramfs_dir_inode_operations	0	simple_lookup	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	5	ramfs_create	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	6	simple_link	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	7	simple_unlink	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	8	ramfs_symlink	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	9	ramfs_mkdir	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	10	simple_rmdir	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	11	ramfs_mknod	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	12	simple_rename	table
+fs/ramfs/inode.c	ramfs_dir_inode_operations	20	ramfs_tmpfile	table

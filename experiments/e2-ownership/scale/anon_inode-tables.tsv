@@ -1,0 +1,4 @@
+module	table	slot	target	resolution
+fs/anon_inodes.c	anon_inode_operations	13	anon_inode_setattr	table
+fs/anon_inodes.c	anon_inode_operations	14	anon_inode_getattr	table
+fs/anon_inodes.c	anon_inodefs_dentry_operations	9	anon_inodefs_dname	table

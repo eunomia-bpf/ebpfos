@@ -1,0 +1,14 @@
+object	crossing_kind	module	function	struct	field	direction	confidence	location	scope_candidate	memory_ssa	transaction_family
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	i_ino	W	exact	source/fs/ramfs/inode.c:63	-	def	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	exact	source/fs/ramfs/inode.c:65	-	use	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	address_space	a_ops	W	exact	source/fs/ramfs/inode.c:65	-	def	folio_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	exact	source/fs/ramfs/inode.c:66	-	use	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	exact	source/fs/ramfs/inode.c:67	-	use	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	exact	source/fs/ramfs/inode.c:74	-	def	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	exact	source/fs/ramfs/inode.c:75	-	def	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	exact	source/fs/ramfs/inode.c:78	-	def	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	exact	source/fs/ramfs/inode.c:79	-	def	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	exact	source/fs/ramfs/inode.c:85	-	def	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_symlink	inode	i_sb	R	exact	source/fs/ramfs/inode.c:142	-	use	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_mknod	inode	i_sb	R	exact	source/fs/ramfs/inode.c:101	-	use	inode_mapping
+ramfs_dir	shared_core	fs/ramfs/inode.c	ramfs_tmpfile	inode	i_sb	R	exact	source/fs/ramfs/inode.c:172	-	use	inode_mapping

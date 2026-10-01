@@ -230,3 +230,48 @@ unrelated eBPFOS IRQ symbol; (2) the first KVM run had no serial console;
 section was missing. The third KVM run produced the counts above. This
 sequence is recorded for coordinator review; no further guest workaround is
 being pursued in this lane.
+
+## Phase 3: wider object sample
+
+The plugin was run inside ordinary Kbuild on 13 selected objects from an
+archive of parent gitlink `b19450ad770d57c7da489c62ff2adb014d4801b2`.
+The real config has `CONFIG_TMPFS=y`, `CONFIG_UNIX=y`, and debug info. Build
+used Clang/LLVM 18.1.3, `nice -n 10`, and `-j6`. Raw IR, config, and logs are
+in `results/e2-scale-20261001/`. Each object has a crossing TSV and an ops
+table TSV in [`scale/`](scale/); [`summary.tsv`](scale/summary.tsv) is the
+machine-readable summary. The original [`contract.yaml`](contract.yaml)
+retains its `e2-draft-1` format for lane Z, documented in
+[`tools/ownership/README.md`](../../tools/ownership/README.md).
+
+| Object | Owned private struct(s) | Exact crossings | Families | Scope candidates | Ops slots resolved / unresolved / table missing |
+|---|---|---:|---:|---:|---:|
+| Pipe | `pipe_inode_info`, `pipe_buffer` | 192 | 6 | 15 | 16 / 0 / 0 |
+| Eventfd | `eventfd_ctx` | 25 | 2 | 10 | 6 / 0 / 0 |
+| Timerfd | `timerfd_ctx` | 10 | 2 | 2 | 5 / 0 / 0 |
+| Signalfd | `signalfd_ctx` | 23 | 2 | 9 | 5 / 0 / 0 |
+| Epoll | `eventpoll`, `epitem` | 31 | 4 | 9 | 5 / 0 / 0 |
+| Anonymous inode | shared VFS state | 9 | 2 | 0 | 3 / 0 / 0 |
+| Ramfs regular | shared VFS state | 13 | 2 | 0 | 10 / 0 / 0 |
+| Ramfs directory | shared VFS state | 13 | 2 | 0 | 10 / 0 / 0 |
+| Shmem regular | `shmem_inode_info` | 48 | 4 | 10 | 18 / 0 / 0 |
+| Shmem directory | `shmem_inode_info` | 60 | 3 | 5 | 12 / 0 / 1 |
+| Secretmem | shared VFS/MM state | 9 | 3 | 0 | 7 / 0 / 0 |
+| Unix socket | `unix_sock` | 138 | 4 | 29 | 49 / 0 / 0 |
+
+These 12 slices contain 571 exact crossing rows grouped into 36 per-object
+transaction-family instances (526 unique IR sites after removing overlap).
+Only 89/571 rows (15.6%) have a candidate lock/RCU scope. The pass also
+emits 4,709 AA may-alias candidates, which are excluded from exact counts.
+The missing shmem-directory table is `shmem_dir_operations`, supplied by
+shared VFS code rather than defined in `mm/shmem.c`; anonymous inode file
+operations are passed to its factory at runtime. Ramfs has no private inode
+state; its regular and directory rows share setup helpers and are intentionally
+overlapping. Shmem regular/directory rows use reachability from their ops
+table entries; shared helpers appear in both.
+
+The sample supports automating *discovery* and a first grouping for many
+objects, especially self-contained fd types. It does not establish automatic
+componentization at scale: shared VFS/MM structures, indirect operation
+tables, pointer escape, and mostly unknown synchronization still require
+semantic ownership decisions. The family collapse is a proposed API surface,
+not a proof that each family can be atomic or lifetime-safe.

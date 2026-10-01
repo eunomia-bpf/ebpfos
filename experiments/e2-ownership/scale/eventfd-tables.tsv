@@ -1,0 +1,7 @@
+module	table	slot	target	resolution
+fs/eventfd.c	eventfd_fops	2	noop_llseek	table
+fs/eventfd.c	eventfd_fops	4	eventfd_write	table
+fs/eventfd.c	eventfd_fops	5	eventfd_read	table
+fs/eventfd.c	eventfd_fops	9	eventfd_poll	table
+fs/eventfd.c	eventfd_fops	15	eventfd_release	table
+fs/eventfd.c	eventfd_fops	27	eventfd_show_fdinfo	table
