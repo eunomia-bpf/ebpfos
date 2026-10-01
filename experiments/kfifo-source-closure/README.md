@@ -32,3 +32,33 @@ stateful C: a semantic lowering for bit scans and a verifier-compatible
 bounded memory-copy lowering. Neither is solved by hand-writing kfifo
 methods or by increasing verifier budgets. The raw run is
 `results/kfifo-source-closure-20261001-final/` (untracked).
+
+## One source method in KVM
+
+`run-kvm.sh` goes one stage further for `__kfifo_out_linear`. It links the
+BPF code emitted from the unchanged Linux C function with a small
+experiment-only syscall entry that stores a `struct __kfifo` in an ARRAY map.
+It removes the source object's unrelated Linux `.export_symbol` metadata and
+unused symbol entries for linking; it compares the `.text` bytes before and
+after this cleanup. The source method's BPF instructions are unchanged.
+
+Run:
+
+```sh
+sh experiments/kfifo-source-closure/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-source-linear-<run>
+```
+
+The four-vCPU KVM run in `results/kfifo-source-linear-final-20261001/` loaded
+the linked object as a component program. With `in=6`, `out=2`, `mask=7`,
+the unchanged source method returned `(count=2, tail=2)` for a 2-byte limit
+and `(count=4, tail=2)` for a 10-byte limit. The guest reported
+`KFIFO_SOURCE_METHOD_PASS`; `console.log`, object and image hashes, compiler
+logs, and unchanged `.text` byte dumps are in the result.
+
+This is a **single source-derived stateful method** with a hand-written
+experiment entry. It does not compile `__kfifo_init`, `__kfifo_in` or
+`__kfifo_out`; it uses map fields, never dereferences the `data` pointer,
+does not migrate a live kernel FIFO, and is not an automatically generated
+complete object. The metadata cleanup is diagnostic build plumbing, not a
+product componentizer step. Arena compat isolation is not involved in this
+ARRAY-map run.
