@@ -32,4 +32,6 @@ The extended file route was booted from committed kernel `39affdc71` in a real f
 
 Executing the generic root-map probe exposed a collision: the first arena allocation can have offset zero, which was also the missing-root sentinel (`results/z-arena-root-kvm-20261001/guest6/guest.log`, `RETVAL 2`). The component now retains that first page as a guard page and allocates the handle root on a nonzero offset. The same real KVM guest then loaded and ran create/lookup/remove successfully (`guest7/guest.log`, `TEST_RESULT 0 RETVAL 0`). The pass now hoists root lookup and its missing-root return to each retained function entry, before Linux's lock acquisition; `results/z-eventfd-root-entry-20261001/` verifies the linked IR and emits the BPF ELF. This probe tests root-map execution, not eventfd behavior or full arena field access.
 
+The next probe uses the same upstream address-space cast emitted by the pass and writes/reads an arena field before removing the root. `results/z-arena-root-kvm-20261001/guest8/guest.log` records `LOAD_RESULT 0` and `TEST_RESULT 0 RETVAL 0` on the stock verifier and BPF execution path. Eventfd itself has not loaded.
+
 Earlier pipe experiments and the separate pinned x86 Kbuild pass run remain in git history and `results/z-*20261001/`. Pipe is now the second target.
