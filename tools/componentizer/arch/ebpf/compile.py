@@ -45,7 +45,7 @@ def main():
     parser.add_argument("--generated", type=pathlib.Path,
                         help="optional Kbuild tree for generated UAPI headers")
     parser.add_argument("--out", type=pathlib.Path, required=True)
-    parser.add_argument("--plugin", type=pathlib.Path)
+    parser.add_argument("--plugin", type=pathlib.Path, action="append")
     parser.add_argument("--object", action="store_true", help="diagnostic backend attempt")
     parser.add_argument("--package", action="store_true", help="select unit entry closure in LLVM")
     parser.add_argument("--f-mode", choices=("closure", "function"),
@@ -60,6 +60,8 @@ def main():
                         help="typed native anchor for the owned object")
     parser.add_argument("--owned-fields", type=pathlib.Path,
                         help="E2 owned-state TSV (default: repository result)")
+    parser.add_argument("--crossings", type=pathlib.Path,
+                        help="E2 exact-crossings TSV (default: repository eventfd result)")
     parser.add_argument("--cpu", default="v3", help="LLVM BPF CPU (default: v3)")
     args = parser.parse_args()
     if (args.package or args.arena or args.imports) and not args.plugin:
@@ -117,8 +119,8 @@ def main():
             "-I", str(generated / "include/generated/uapi")]
     generate_headers(source, out, command)
     command += ["-MD", "-MF", str(out / (args.unit + ".d"))]
-    if args.plugin:
-        command.append("-fpass-plugin=" + str(args.plugin.resolve()))
+    for plugin in args.plugin or ():
+        command.append("-fpass-plugin=" + str(plugin.resolve()))
     command += ["-c" if args.object else "-S"]
     if not args.object:
         command.append("-emit-llvm")
@@ -135,6 +137,8 @@ def main():
         env["Z_COMPONENT_PACKAGE"] = "1"
     if args.imports:
         env["Z_COMPONENT_IMPORTS"] = "1"
+        crossings = args.crossings or root / "experiments/e2-ownership/scale" / (args.unit + ".tsv")
+        env["Z_CROSSINGS"] = str(crossings.resolve())
     if args.f_mode:
         env["F_COMPONENT_MODE"] = args.f_mode
         env["F_COMPONENT_FUNCTION"] = args.f_function

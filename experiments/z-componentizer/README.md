@@ -34,4 +34,6 @@ Executing the generic root-map probe exposed a collision: the first arena alloca
 
 The next probe uses the same upstream address-space cast emitted by the pass and writes/reads an arena field before removing the root. `results/z-arena-root-kvm-20261001/guest8/guest.log` records `LOAD_RESULT 0` and `TEST_RESULT 0 RETVAL 0` on the stock verifier and BPF execution path. Eventfd itself has not loaded.
 
+The import pass also reads E2's exact-crossings table and replaces the two retained `file.f_flags` loads with `bpf_ebpfos_effect_file_flags(handle)`. Kernel `0f137cdfc` provides that scoped service; the service object built in `results/z-file-flags-build-retry-20261001.log`. The first object build hit a transient Clang 18 parser crash (`results/z-file-flags-build-20261001.log`); a single-job retry passed. Because other lanes edited the shared `services.c` before staging, the kernel commit also includes their block-page service changes. `results/z-file-flags-20261001/` contains verified linked IR and backend ELF with two typed file imports and the iterator import. This object has not been loaded, and file flags still require the new L1 guest image.
+
 Earlier pipe experiments and the separate pinned x86 Kbuild pass run remain in git history and `results/z-*20261001/`. Pipe is now the second target.

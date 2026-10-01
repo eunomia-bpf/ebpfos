@@ -275,8 +275,12 @@ public:
     FunctionCallee copyToIter = module.getOrInsertFunction(
         "bpf_ebpfos_effect_copy_to_iter",
         FunctionType::get(i64, {i64, ptr, i32}, false));
+    FunctionCallee fileFlags = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_file_flags",
+        FunctionType::get(i32, {i64}, false));
     cast<Function>(current.getCallee())->setSection(".ksyms");
     cast<Function>(copyToIter.getCallee())->setSection(".ksyms");
+    cast<Function>(fileFlags.getCallee())->setSection(".ksyms");
     SmallVector<CallInst *, 8> sites;
     for (Function &function : module)
       if (!function.isDeclaration())
@@ -315,6 +319,56 @@ public:
       call->eraseFromParent();
       report << "scoped_kfunc\n";
       ++converted;
+    }
+    std::set<std::string> flagReaders;
+    if (const char *crossings = std::getenv("Z_CROSSINGS")) {
+      std::ifstream input(crossings);
+      for (std::string line; std::getline(input, line); ) {
+        std::stringstream cells(line);
+        std::string object, kind, source, function, cls, field;
+        std::getline(cells, object, '\t');
+        std::getline(cells, kind, '\t');
+        std::getline(cells, source, '\t');
+        std::getline(cells, function, '\t');
+        std::getline(cells, cls, '\t');
+        std::getline(cells, field, '\t');
+        if (object == unit && kind == "shared_core" && cls == "file" &&
+            field == "f_flags")
+          flagReaders.insert(function);
+      }
+    }
+    if (auto index = fieldIndex(module, "file", "f_flags")) {
+      SmallVector<GetElementPtrInst *, 8> fields;
+      for (Function &function : module)
+        if (flagReaders.count(function.getName().str()))
+          for (Instruction &instruction : instructions(function)) {
+            auto *gep = dyn_cast<GetElementPtrInst>(&instruction);
+            if (!gep || objectClass(gep->getSourceElementType()) != "file" ||
+                gep->getNumIndices() != 2)
+              continue;
+            auto *field = dyn_cast<ConstantInt>(gep->getOperand(2));
+            if (field && field->getZExtValue() == *index)
+              fields.push_back(gep);
+          }
+      for (GetElementPtrInst *gep : fields) {
+        SmallVector<LoadInst *, 4> loads;
+        for (User *user : gep->users())
+          if (auto *load = dyn_cast<LoadInst>(user))
+            if (load->getPointerOperand() == gep && load->getType() == i32)
+              loads.push_back(load);
+        for (LoadInst *load : loads) {
+          IRBuilder<> builder(load);
+          Value *handle = builder.CreateCall(current);
+          CallInst *replacement = builder.CreateCall(fileFlags, {handle});
+          replacement->setDebugLoc(load->getDebugLoc());
+          load->replaceAllUsesWith(replacement);
+          load->eraseFromParent();
+          report << gep->getFunction()->getName()
+                 << "\tfile.f_flags\tscoped_kfunc\n";
+          ++converted;
+        }
+        if (gep->use_empty()) gep->eraseFromParent();
+      }
     }
     errs() << "componentizer: lowered " << converted
            << " scoped iterator imports\n";

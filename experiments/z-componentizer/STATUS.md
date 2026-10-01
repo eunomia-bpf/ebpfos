@@ -13,6 +13,6 @@
 - IR root report: `results/z-eventfd-roots-20261001/`; all 11 BPF entry GEPs (nine under x86 Kbuild) for owned state start at native `file.private_data`. No arena offset/handle origin exists yet.
 - Arena pass: `results/z-arena-roots-20261001/` builds linked BPF ELF: five E2-selected scalar-field accesses moved to AS1; a component hash map holds handle→arena offset, and missing roots return an error. No native-pointer cast. Other native uses need imports.
 - Root-map probe: `results/z-arena-root-kvm-20261001/guest8/guest.log` loads and executes create/lookup, AS1 field write/read, and remove on stock Linux 7.1.8 in four-vCPU KVM (`TEST_RESULT 0 RETVAL 0`). First-page offset zero collision was fixed with a component guard page.
-- Import pass: `results/z-eventfd-imports-20261001/` lowers the bounded `_copy_to_iter` call to scoped `bpf_ebpfos_effect_copy_to_iter`; IR verifies and BPF codegen succeeds. Remaining imports include IRQ lock, wait/wake, task/file fields, and lifetime.
+- Import pass: `results/z-file-flags-20261001/` lowers bounded `_copy_to_iter` and both E2 `file.f_flags` loads to scoped kfuncs; IR verifies and BPF codegen succeeds. Kernel `0f137cdfc` adds the file-flags service. Remaining imports include IRQ lock, wait/wake, task fields, and lifetime.
 - Root guard now runs at each retained function entry, before any source lock; `results/z-eventfd-root-entry-20261001/` verifies IR and emits BPF ELF.
 - Next: those imports, migration, loop/entry lowering, then stock-verifier load. Arena compat gives isolation, not verification.
