@@ -14,7 +14,7 @@ struct ebpfos_runtime_package {
 	void *context;
 };
 
-/* Export owns data until release_state; import must copy any data it keeps. */
+/* Release an export's chunk after success or failure; import copies kept data. */
 struct ebpfos_state_chunk {
 	void *data;
 	size_t size;
@@ -28,6 +28,7 @@ struct ebpfos_contract_ops {
 	int (*quiesce)(uint64_t handle, uint64_t expected_epoch, void *context);
 	/* Reopen the kernel call gate after commit or rollback. */
 	void (*resume)(uint64_t handle, void *context);
+	/* State hooks are all present or all absent for a stateless contract. */
 	/* old_package is NULL for the first Linux-to-component migration. */
 	int (*export_state)(const struct ebpfos_runtime_package *old_package,
 			    struct ebpfos_state_chunk *chunk, void *context);

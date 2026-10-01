@@ -20,6 +20,7 @@ static atomic_uint completed;
 static atomic_uint mixed;
 static int gate_closed;
 static uint8_t schema[32] = { 1, 2, 3 };
+static unsigned int partial_releases;
 
 static int admit(const struct ebpfos_runtime_package *package, void *unused)
 {
@@ -84,6 +85,26 @@ static void release_state(struct ebpfos_state_chunk *chunk, void *unused)
 	free(chunk->data);
 }
 
+static int export_partial(const struct ebpfos_runtime_package *old,
+	struct ebpfos_state_chunk *chunk, void *unused)
+{
+	(void)old;
+	(void)unused;
+	chunk->data = malloc(8);
+	assert(chunk->data);
+	chunk->size = 8;
+	errno = EFAULT;
+	return -1;
+}
+
+static void release_partial(struct ebpfos_state_chunk *chunk, void *unused)
+{
+	(void)unused;
+	assert(chunk->data && chunk->size == 8);
+	free(chunk->data);
+	partial_releases++;
+}
+
 static int publish(uint64_t handle, uint64_t old, uint64_t next,
 	const struct ebpfos_runtime_package *package, void *unused)
 {
@@ -142,6 +163,10 @@ int main(void)
 	struct ebpfos_runtime_package v3 = { "v3", fd3, 2, &p3 };
 	struct ebpfos_contract_ops ops = { admit, quiesce, resume, export_state,
 		import_state, abort_import, release_state, publish, call, NULL };
+	struct ebpfos_contract_ops stateless = {
+		.admit = admit, .quiesce = quiesce, .resume = resume,
+		.publish = publish,
+	};
 	struct ebpfos_handle_info info;
 	pthread_t thread;
 
@@ -174,6 +199,29 @@ int main(void)
 				   NULL, &(size_t){ 0 }) == -1);
 	assert(errno == ENOTSUP);
 	ebpfos_runtime_destroy(runtime);
-	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1");
+
+	/* A stateless contract needs no dummy migration callbacks or schema. */
+	runtime = ebpfos_runtime_create();
+	assert(runtime);
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, NULL, &stateless));
+	assert(!ebpfos_runtime_replace(runtime, HANDLE, 0, &v1));
+	assert(!ebpfos_runtime_replace(runtime, HANDLE, 1, &v2));
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 2 && info.package == &v2);
+	ebpfos_runtime_destroy(runtime);
+
+	/* An exporter that faults after allocation still releases its chunk. */
+	ops.export_state = export_partial;
+	ops.release_state = release_partial;
+	runtime = ebpfos_runtime_create();
+	assert(runtime);
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, schema, &ops));
+	errno = 0;
+	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
+	assert(errno == EFAULT && partial_releases == 1 && !gate_closed);
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 0 && !info.package);
+	ebpfos_runtime_destroy(runtime);
+	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 partial_export_released=1");
 	return 0;
 }

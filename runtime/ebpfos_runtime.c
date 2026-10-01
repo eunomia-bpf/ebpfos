@@ -72,10 +72,18 @@ int ebpfos_runtime_register(struct ebpfos_runtime *runtime, uint64_t handle,
 {
 	struct object *objects, *object;
 	size_t capacity;
-	if (!runtime || !handle || !contract_id || !schema_hash || !ops ||
+	int stateful;
+	if (!runtime || !handle || !contract_id || !ops ||
 	    !ops->admit || !ops->quiesce || !ops->resume ||
-	    !ops->export_state || !ops->import_state ||
-	    !ops->abort_import || !ops->release_state || !ops->publish) {
+	    !ops->publish) {
+		errno = EINVAL;
+		return -1;
+	}
+	stateful = !!(ops->export_state || ops->import_state ||
+		      ops->abort_import || ops->release_state);
+	if (stateful && (!schema_hash || !ops->export_state ||
+			 !ops->import_state || !ops->abort_import ||
+			 !ops->release_state)) {
 		errno = EINVAL;
 		return -1;
 	}
@@ -98,7 +106,8 @@ int ebpfos_runtime_register(struct ebpfos_runtime *runtime, uint64_t handle,
 	memset(object, 0, sizeof(*object));
 	object->handle = handle;
 	object->contract_id = contract_id;
-	memcpy(object->schema_hash, schema_hash, 32);
+	if (stateful)
+		memcpy(object->schema_hash, schema_hash, 32);
 	object->ops = *ops;
 	pthread_mutex_unlock(&runtime->lock);
 	return 0;
@@ -185,7 +194,7 @@ int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
 	const struct ebpfos_runtime_package *old;
 	struct ebpfos_state_chunk chunk = {};
 	uint8_t schema_hash[32];
-	int imported = 0, quiesced = 0, result = -1, saved_errno;
+	int exported = 0, imported = 0, quiesced = 0, result = -1, saved_errno;
 	if (!runtime || !package || !package->program_fds ||
 	    !package->program_count || expected_epoch == UINT64_MAX) {
 		errno = EINVAL;
@@ -213,15 +222,18 @@ int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
 	if (ops.quiesce(handle, expected_epoch, ops.context))
 		goto finish;
 	quiesced = 1;
-	if (ops.export_state(old, &chunk, ops.context))
-		goto finish;
-	if (memcmp(chunk.schema_hash, schema_hash, 32)) {
-		errno = EPROTO;
-		goto finish;
+	if (ops.export_state) {
+		exported = 1;
+		if (ops.export_state(old, &chunk, ops.context))
+			goto finish;
+		if (memcmp(chunk.schema_hash, schema_hash, 32)) {
+			errno = EPROTO;
+			goto finish;
+		}
+		imported = 1;
+		if (ops.import_state(package, &chunk, ops.context))
+			goto finish;
 	}
-	imported = 1;
-	if (ops.import_state(package, &chunk, ops.context))
-		goto finish;
 	if (ops.publish(handle, expected_epoch, expected_epoch + 1,
 			package, ops.context))
 		goto finish;
@@ -233,9 +245,9 @@ int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
 	result = 0;
 finish:
 	saved_errno = errno;
-	if (result && imported && ops.abort_import)
+	if (result && imported)
 		ops.abort_import(package, ops.context);
-	if (chunk.data)
+	if (exported)
 		ops.release_state(&chunk, ops.context);
 	if (quiesced)
 		ops.resume(handle, ops.context);

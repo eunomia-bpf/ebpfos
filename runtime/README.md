@@ -11,6 +11,9 @@ candidate, and invokes `publish` for one compare-and-publish transaction. The
 schema hash is an application migration check, not a kernel privilege check.
 On an import or publish failure, `abort_import` discards candidate state and
 `resume` reopens the old epoch. The control FD also reopens its gate on close.
+For a stateless contract, pass a null schema hash at registration and omit all
+four state hooks (`export_state`, `import_state`, `abort_import`,
+`release_state`); replacement then moves directly from quiesce to publish.
 `ebpfos_runtime_call` is only a test and diagnostic entry. A control-plane
 client may omit `ops.call`; a diagnostic call then returns `ENOTSUP`.
 
