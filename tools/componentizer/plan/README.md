@@ -141,6 +141,9 @@ The strict table leaves every unsupported inline asm form unlowered and
 visible to the backend. A BPF ELF emitted by the whole-tree round is still
 only codegen evidence until it has a typed entry, import bindings, verifier
 acceptance, and a live takeover.
+`koperation_smoke.py` compiles every ready measured asm form through this pass
+and checks the emitted BPF pseudo-call encodings; it is a compiler diagnostic,
+not a verifier run.
 The real KVM guest loader reached no verifier program in round 1: 20 objects
 could not resolve external BTF, two used unsupported extern sections, one
 lacked a BPF program type, and one contained no recognized program. A
