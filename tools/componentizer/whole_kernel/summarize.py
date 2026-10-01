@@ -41,6 +41,10 @@ def main():
                    and row["verified"] == "not_run"]
         if pending:
             raise RuntimeError(f"guest load pending for {len(pending)} {name} functions")
+        interrupted = [row for row in rows if row["first_failure"] in
+                       ("guest_run_failed", "guest_case_missing")]
+        if interrupted:
+            raise RuntimeError(f"retry {len(interrupted)} interrupted guest cases in {name}")
         for batch in (folder / "guests").glob("*/kernel-image.sha256"):
             if batch.read_text().split()[0] != metadata["image_sha256"]:
                 raise RuntimeError(f"guest image mismatch in {batch}")
