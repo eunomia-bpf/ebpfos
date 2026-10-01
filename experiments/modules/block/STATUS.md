@@ -17,12 +17,11 @@
   no `memcpy`/`memset` imports (`results/m1-20261001/brd-arch-string/`). The
   ELF still has no arena-owned state or BPF program entry and retains raw
   Linux pointer imports.
-- Real 4-vCPU KVM loader diagnostic: libbpf rejects the ELF at
-  `__register_blkdev` missing BTF (`OPEN_FAIL -2`); the stock verifier was
-  not reached. Raw log: `results/m1-bpf-load-20261001/guest.log`.
+- Full-source ELF still stops in libbpf before verifier on native
+  `__register_blkdev` (`results/m1-bpf-load-20261001/guest.log`).
 - Shared arch addition: `asm/string.h`, 47 lines / 1,066 bytes. M1-only arch
-  additions: 0; L1 services: 0. The lane-local compiler and runner are
-  diagnostics.
+  additions: 0. Block L1 additions: 3 bio kfuncs plus scope; the effect block
+  is 62 lines / 1,898 bytes, UAPI segment type 13 lines / 266 bytes.
 - Generated `block_device_operations.submit_bio` route runs with the native
   module's control plane. Real 4-vCPU KVM direct I/O stayed active across a
   native-to-native quiesce/switch/resume; 512 pages compared and 1,024 routed
@@ -30,7 +29,10 @@
 - `llvm-extract` isolated the unchanged `submit_bio` closure (3 definitions,
   19 declarations) at `results/m1-20261001/brd-arch-string/brd-submit.ll`.
   Bio/page/xarray accesses are still direct Linux pointer operations.
-- Next: cut the closure into arena-owned `brd_device` state and typed block
-  effects for bio iteration, backing pages/xarray, and lock handles. Then
-  admit a provider on the stock verifier and switch the route to it with
-  checksum-preserving rollback. Arena compat gives isolation, not verification.
+- A component-flagged probe using all three bio kfuncs loads on the stock
+  verifier in real 4-vCPU KVM (`results/m1-effect-20261001T093612Z/guest.log`).
+  It is an admission probe, not a `brd` provider.
+- Next: lower xarray/backing-page and lock crossings into typed handles, put
+  `brd_device` state in arena, then load the unchanged data-path closure and
+  switch/rollback under checksummed I/O. Arena compat gives isolation, not
+  verification.
