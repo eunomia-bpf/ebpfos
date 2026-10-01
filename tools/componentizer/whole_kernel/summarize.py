@@ -82,6 +82,9 @@ def main():
         f"Config SHA-256: `{metadata['config_sha256']}`. "
         f"Linked IR SHA-256: `{metadata['vmlinux_ir_sha256']}`. "
         f"F/P/U/arena pass revision: `{revision}`.",
+        "The generic guest runner's `kernel-head.txt` samples the concurrently "
+        "changing shared checkout; each batch's `kernel-image.sha256` instead "
+        "identifies the actual boot image and is checked against the build input.",
         "",
         f"**Global baseline: {total:,} defined functions; {bpf:,} compiled "
         f"to BPF; {verified:,} accepted by the guest verifier.**",
