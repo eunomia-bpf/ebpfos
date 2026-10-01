@@ -13,6 +13,7 @@ from btf import BTF
 from plan import resolve
 from seal import seal
 from wrapper import block_wrapper, file_wrapper, net_wrapper
+from x86_frontend import lower_closure, source_ir
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -42,18 +43,35 @@ def foreign_contract(target):
     return matches[0] if matches else None
 
 
-def link_object(methods, wrapper, output, folder):
-    run(["clang", "-target", "bpf", "-O2", "-g", "-emit-llvm", "-c",
+def link_object(methods, wrapper, output, folder, abi_plugin=None):
+    run(["clang", "-target", "bpf", *(["-fshort-wchar"] if abi_plugin else []),
+         "-O2", "-g", "-emit-llvm", "-c",
          wrapper, "-o", folder / "wrapper.bc"], folder / "wrapper.log")
-    run(["llvm-link", *methods, folder / "wrapper.bc", "-o",
+    inputs = [*methods, folder / "wrapper.bc"]
+    if abi_plugin:
+        runtime = folder / "arena.ll"
+        run(["clang", "-target", "bpf", "-fshort-wchar", "-O2", "-g",
+             "-S", "-emit-llvm", "-x", "c",
+             ROOT / "experiments/modules/net/arena-runtime.h", "-o", runtime],
+            folder / "arena.log")
+        inputs.append(runtime)
+    run(["llvm-link", *inputs, "-o",
          folder / "linked.bc"], folder / "link.log")
-    run(["opt", "-passes=default<O2>,verify", folder / "linked.bc",
+    optimized_input = folder / "linked.bc"
+    if abi_plugin:
+        run(["opt", "-load-pass-plugin=" + str(abi_plugin),
+             "-passes=ebpfos-arena-abi,verify", optimized_input,
+             "-o", folder / "abi.bc"], folder / "abi.log")
+        optimized_input = folder / "abi.bc"
+    run(["opt", "-passes=default<O2>,verify", optimized_input,
          "-o", folder / "optimized.bc"], folder / "opt.log")
     run(["llc", "-march=bpf", "-filetype=obj", folder / "optimized.bc",
          "-o", output], folder / "llc.log")
     imports = subprocess.check_output(["llvm-nm", "-u", str(output)], text=True)
     unknown = [line.split()[-1] for line in imports.splitlines()
-               if not line.split()[-1].startswith("bpf_ebpfos_effect_")]
+               if not line.split()[-1].startswith(("bpf_ebpfos_effect_",
+                                                    "bpf_ebpfos_import_",
+                                                    "bpf_arena_"))]
     if unknown:
         raise ValueError(f"unresolved non-effect imports: {unknown}")
 
@@ -94,15 +112,28 @@ def build(args):
     if len({plan["source"] for plan in plans}) != 1:
         raise ValueError("grouped tables must share a source translation unit")
     source_dir = out / "source"
-    compiler = [sys.executable,
-                ROOT / "tools/componentizer/arch/ebpf/compile-source.py",
-                source, "--opt", "0", "--out", source_dir]
-    saved = (args.build / Path(source).parent /
-             ("." + Path(source).stem + ".o.cmd"))
-    if saved.exists():
-        compiler += ["--kbuild-build", args.build]
-    run(compiler, out / "source-compile.log")
-    source_ir = source_dir / "source.ll"
+    if args.frontend == "x86":
+        if not args.x86_plugin or not args.import_plugin or not args.bound_pairs:
+            raise ValueError("x86 frontend needs P plugin and U bound import inputs")
+        if args.source_ir:
+            input_ir = args.source_ir.resolve()
+        else:
+            if not args.x86_build:
+                raise ValueError("x86 frontend needs --source-ir or --x86-build")
+            input_ir = source_ir(source, args.x86_build.resolve(), source_dir,
+                                 args.x86_plugin.resolve())
+            if input_ir is None:
+                raise ValueError(f"x86 IR compile failed for {source}")
+    else:
+        compiler = [sys.executable,
+                    ROOT / "tools/componentizer/arch/ebpf/compile-source.py",
+                    source, "--opt", "0", "--out", source_dir]
+        saved = (args.build / Path(source).parent /
+                 ("." + Path(source).stem + ".o.cmd"))
+        if saved.exists():
+            compiler += ["--kbuild-build", args.build]
+        run(compiler, out / "source-compile.log")
+        input_ir = source_dir / "source.ll"
     target_names = sorted({item["target"] for plan in plans
                            for item in plan["methods"]
                            if not item["target"].startswith("eth_")})
@@ -115,10 +146,20 @@ def build(args):
     method_ir = []
     advanced = False
     if plans[0]["ops_type"] == "file_operations":
+        if args.frontend == "x86":
+            closures = [lower_closure(input_ir, target,
+                                      out / "methods" / target,
+                                      args.x86_plugin.resolve(),
+                                      args.import_plugin.resolve(),
+                                      args.bound_pairs.resolve())
+                        for target in target_names]
+            input_ir = out / "file-closures.ll"
+            run(["llvm-link", *closures, "-S", "-o", input_ir],
+                out / "file-closures.log")
         effects = out / "effects.ll"
         env = dict(os.environ, EBPFOS_EFFECT_ENTRIES=",".join(target_names))
         run(["opt", "-load-pass-plugin=" + str(effect_plugin),
-             "-passes=ebpfos-iterator-effects,verify", "-S", source_ir,
+             "-passes=ebpfos-iterator-effects,verify", "-S", input_ir,
              "-o", effects], out / "effect-lowering.log", env)
         methods = out / "methods.ll"
         run(["llvm-extract", *("-func=" + name for name in target_names),
@@ -132,8 +173,14 @@ def build(args):
             folder.mkdir(parents=True, exist_ok=True)
             isolated = folder / "isolated.ll"
             try:
-                run(["llvm-extract", "-func=" + target, "-S", source_ir,
-                     "-o", isolated], folder / "extract.log")
+                if args.frontend == "x86":
+                    isolated = lower_closure(input_ir, target, folder,
+                                             args.x86_plugin.resolve(),
+                                             args.import_plugin.resolve(),
+                                             args.bound_pairs.resolve())
+                else:
+                    run(["llvm-extract", "-func=" + target, "-S", input_ir,
+                         "-o", isolated], folder / "extract.log")
                 foreign = foreign_contract(target)
                 if foreign:
                     if contract_plugin is None:
@@ -176,7 +223,8 @@ def build(args):
             target_ir = [ir for ir in method_ir
                          if ir.parent.name == item["target"]]
             try:
-                link_object(target_ir, folder / "wrapper.c", folder / "probe.bpf.o", folder)
+                link_object(target_ir, folder / "wrapper.c", folder / "probe.bpf.o", folder,
+                            args.abi_plugin if args.frontend == "x86" else None)
                 good.append(item)
             except (subprocess.CalledProcessError, ValueError) as error:
                 (folder / "unsupported.txt").write_text(str(error) + "\n")
@@ -187,7 +235,8 @@ def build(args):
         raise ValueError("no route method can be packaged")
     result = make_plan(plans, out, args.handle_base, advanced)
     object_path = out / "generated.bpf.o"
-    link_object(method_ir, out / "wrapper.c", object_path, out)
+    link_object(method_ir, out / "wrapper.c", object_path, out,
+                args.abi_plugin if args.frontend == "x86" else None)
     seal(object_path, args.btf, out / "package-plan.json", out / "package")
     print(f"PACKAGE_BUILD tables={result['table']} methods={len(result['methods'])} "
           f"mask=0x{result['method_mask']:x} package={out / 'package'}")
@@ -202,6 +251,13 @@ def main():
     parser.add_argument("--route-header", type=Path, required=True)
     parser.add_argument("--handle-base", type=lambda value: int(value, 0))
     parser.add_argument("--build", type=Path, required=True)
+    parser.add_argument("--frontend", choices=("arch", "x86"), default="arch")
+    parser.add_argument("--x86-build", type=Path)
+    parser.add_argument("--source-ir", type=Path)
+    parser.add_argument("--x86-plugin", type=Path)
+    parser.add_argument("--import-plugin", type=Path)
+    parser.add_argument("--bound-pairs", type=Path)
+    parser.add_argument("--abi-plugin", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     build(parser.parse_args())
 
