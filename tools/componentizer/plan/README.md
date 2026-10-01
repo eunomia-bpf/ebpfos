@@ -213,3 +213,17 @@ native extern sections, one lacks program type, and one has no program. In
 `ns_file_operations`, the next loader stop is `may_see_all_namespaces`.
 The binder is optional in `x86_codegen_round.py` through `--import-plugin`
 and `--bound-pairs`; it does not rename unbound imports.
+
+Round 10 specializes direct calls to variadic declarations with more than
+five arguments into generated fixed-signature imports, then uses M2's arena
+ABI packer. The generated symbol includes a stable hash of the argument
+types. `P_X86_VARIADIC_RECORD` records the native symbol, fixed signature,
+and packed field offsets; the committed `x86-round-10/variadic-imports.tsv`
+lists 20 uses and 13 distinct generated signatures. They are **unbound**
+until a typed wrapper can reproduce the native format and pointer semantics.
+Codegen rises to 39/139 (proc mountinfo and timerfd), with no lost success;
+the first-stop call-ABI cluster falls to 23. KVM attempted all 39 and still
+reached no verifier or takeover: 34 miss external BTF, three have native
+extern sections, one lacks program type, and one has no program. A separate
+byte-exchange trial did not increase codegen: LLVM 18 BPF rejects 8-bit
+atomic exchange. Its rule was removed.

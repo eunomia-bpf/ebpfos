@@ -17,8 +17,10 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 #include <cstdlib>
+#include <fstream>
 #include <map>
 #include <set>
+#include <string>
 
 using namespace llvm;
 
@@ -465,6 +467,62 @@ struct AggregateImports : PassInfoMixin<AggregateImports> {
     return PreservedAnalyses::none();
   }
 };
+
+struct VariadicImports : PassInfoMixin<VariadicImports> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    std::ofstream record;
+    if (const char *path = std::getenv("P_X86_VARIADIC_RECORD")) {
+      record.open(path);
+      if (!record) report_fatal_error("cannot write variadic import contract");
+      record << "symbol\tnative_symbol\tfixed_signature\targument_offsets\n";
+    }
+    unsigned changed = 0;
+    for (Function &F : M)
+      for (BasicBlock &B : F)
+        for (Instruction &I : make_early_inc_range(B)) {
+          auto *call = dyn_cast<CallInst>(&I);
+          if (!call || call->arg_size() <= 5) continue;
+          Function *target = call->getCalledFunction();
+          if (!target || !target->isDeclaration() || !target->isVarArg() ||
+              target->isIntrinsic() || call->getType()->isAggregateType()) continue;
+          SmallVector<Type *> types;
+          SmallVector<Value *> args;
+          for (Use &arg : call->args()) {
+            types.push_back(arg->getType());
+            args.push_back(arg.get());
+          }
+          FunctionType *fixed = FunctionType::get(call->getType(), types, false);
+          std::string signature;
+          raw_string_ostream output(signature);
+          fixed->print(output);
+          output.flush();
+          uint64_t hash = 14695981039346656037ULL;
+          for (char byte : signature) {
+            hash ^= static_cast<unsigned char>(byte);
+            hash *= 1099511628211ULL;
+          }
+          std::string name = ("__ebpfos_variadic_" + target->getName()).str() +
+                             "_" + std::to_string(hash);
+          if (record) {
+            StructType *shape = StructType::get(M.getContext(), types);
+            const StructLayout *layout = M.getDataLayout().getStructLayout(shape);
+            record << name << '\t' << target->getName().str() << '\t' << signature << '\t';
+            for (unsigned index = 0; index < types.size(); ++index)
+              record << (index ? "," : "") << layout->getElementOffset(index);
+            record << '\n';
+          }
+          FunctionCallee import = M.getOrInsertFunction(name, fixed);
+          IRBuilder<> builder(call);
+          CallInst *replacement = builder.CreateCall(import, args);
+          replacement->setDebugLoc(call->getDebugLoc());
+          if (!call->getType()->isVoidTy()) call->replaceAllUsesWith(replacement);
+          call->eraseFromParent();
+          ++changed;
+        }
+    errs() << "P_X86_VARIADIC changed=" << changed << '\n';
+    return PreservedAnalyses::none();
+  }
+};
 }
 
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
@@ -475,6 +533,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }
                 if (name == "p-x86-lower") { MPM.addPass(Lower()); return true; }
                 if (name == "p-x86-aggregate-imports") { MPM.addPass(AggregateImports()); return true; }
+                if (name == "p-x86-variadic-imports") { MPM.addPass(VariadicImports()); return true; }
                 return false;
               }); }};
 }

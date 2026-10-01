@@ -1,0 +1,21 @@
+component	symbol	native_symbol	fixed_signature	argument_offsets	binding
+fs/autofs/dev-ioctl.c:_dev_ioctl_fops	__ebpfos_variadic__printk_16923131171370098888	_printk	i32 (ptr, i32, ptr, i32, i32, i32, i32, i32)	0,8,16,24,28,32,36,40	unbound
+fs/eventpoll.c:eventpoll_fops	__ebpfos_variadic_seq_printf_18372114464742379923	seq_printf	void (ptr, ptr, i32, i32, i64, i64, i64, i32)	0,8,16,20,24,32,40,48	unbound
+fs/ext4/dir.c:ext4_dir_operations	__ebpfos_variadic___ext4_error_file_7295831470773267709	__ext4_error_file	void (ptr, ptr, i32, i64, ptr, ptr, i32, i32, i32, i32, i32)	0,8,16,24,32,40,48,52,56,60,64	unbound
+fs/ext4/dir.c:ext4_dir_operations	__ebpfos_variadic___ext4_error_inode_18064982918967033439	__ext4_error_inode	void (ptr, ptr, i32, i64, i32, ptr, ptr, i32, i32, i32, i32, i32)	0,8,16,24,32,40,48,56,60,64,68,72	unbound
+fs/ext4/dir.c:ext4_dir_operations	__ebpfos_variadic___ext4_msg_14263824329006966925	__ext4_msg	void (ptr, ptr, ptr, ptr, i32, i64, ptr)	0,8,16,24,32,40,48	unbound
+fs/ext4/dir.c:ext4_dir_operations	__ebpfos_variadic___ext4_error_file_10504102742241439494	__ext4_error_file	void (ptr, ptr, i32, i64, ptr, i64)	0,8,16,24,32,40	unbound
+fs/inode.c:mgts_fops	__ebpfos_variadic_seq_printf_10362660198634330274	seq_printf	void (ptr, ptr, i64, i64, i64, i64)	0,8,16,24,32,40	unbound
+fs/proc/base.c:proc_task_operations	__ebpfos_variadic_seq_printf_16648412987397904390	seq_printf	void (ptr, ptr, i32, i64, i64, i64, i64, i64, i64, i64, i64)	0,8,16,24,32,40,48,56,64,72,80	unbound
+fs/proc/base.c:proc_task_operations	__ebpfos_variadic_seq_printf_3872227714817324933	seq_printf	void (ptr, ptr, i64, i64, i64, i64, i64, i64, i64)	0,8,16,24,32,40,48,56,64	unbound
+fs/proc/base.c:proc_tgid_base_operations	__ebpfos_variadic_seq_printf_16648412987397904390	seq_printf	void (ptr, ptr, i32, i64, i64, i64, i64, i64, i64, i64, i64)	0,8,16,24,32,40,48,56,64,72,80	unbound
+fs/proc/base.c:proc_tgid_base_operations	__ebpfos_variadic_seq_printf_3872227714817324933	seq_printf	void (ptr, ptr, i64, i64, i64, i64, i64, i64, i64)	0,8,16,24,32,40,48,56,64	unbound
+fs/proc/base.c:proc_tgid_base_operations	__ebpfos_variadic_seq_printf_3872227714817324933	seq_printf	void (ptr, ptr, i64, i64, i64, i64, i64, i64, i64)	0,8,16,24,32,40,48,56,64	unbound
+fs/proc/base.c:proc_tid_base_operations	__ebpfos_variadic_seq_printf_16648412987397904390	seq_printf	void (ptr, ptr, i32, i64, i64, i64, i64, i64, i64, i64, i64)	0,8,16,24,32,40,48,56,64,72,80	unbound
+fs/proc/base.c:proc_tid_base_operations	__ebpfos_variadic_seq_printf_3872227714817324933	seq_printf	void (ptr, ptr, i64, i64, i64, i64, i64, i64, i64)	0,8,16,24,32,40,48,56,64	unbound
+fs/proc/fd.c:proc_fdinfo_file_operations	__ebpfos_variadic_seq_printf_13132342784817972660	seq_printf	void (ptr, ptr, i64, i32, i32, i64)	0,8,16,24,28,32	unbound
+fs/proc/fd.c:proc_fdinfo_operations	__ebpfos_variadic_seq_printf_13132342784817972660	seq_printf	void (ptr, ptr, i64, i32, i32, i64)	0,8,16,24,28,32	unbound
+fs/proc_namespace.c:proc_mountinfo_operations	__ebpfos_variadic_seq_printf_7064513849922719334	seq_printf	void (ptr, ptr, i32, i32, i32, i32)	0,8,16,20,24,28	unbound
+fs/timerfd.c:timerfd_fops	__ebpfos_variadic_seq_printf_1867924513090243661	seq_printf	void (ptr, ptr, i32, i64, i32, i64, i64, i64, i64)	0,8,16,24,32,40,48,56,64	unbound
+fs/userfaultfd.c:userfaultfd_dev_fops	__ebpfos_variadic_seq_printf_15271579488547006180	seq_printf	void (ptr, ptr, i64, i64, i64, i32, i64)	0,8,16,24,32,40,48	unbound
+fs/userfaultfd.c:userfaultfd_fops	__ebpfos_variadic_seq_printf_15271579488547006180	seq_printf	void (ptr, ptr, i64, i64, i64, i32, i64)	0,8,16,24,32,40,48	unbound

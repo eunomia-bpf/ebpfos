@@ -1,0 +1,10 @@
+stop_reason	components
+unmapped_inline_asm	53
+unpackaged_object	37
+bpf_call_abi	30
+backend_cannot_select	7
+x86_register_constraint	4
+builtin_memcpy	3
+backend_error	2
+signed_division	2
+bpf_return_abi	1

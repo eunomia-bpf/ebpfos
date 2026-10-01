@@ -49,7 +49,8 @@ def failure(text):
 
 
 def build_one(target, roots, ir, plugin, table, out, abi_plugin=None, arena_map_ir=None,
-              aggregate_imports=False, import_plugin=None, bound_pairs=None):
+              aggregate_imports=False, import_plugin=None, bound_pairs=None,
+              variadic_imports=False):
     kind, name, sources = target
     unit = out / "components" / name.replace(":", "_")
     unit.mkdir(parents=True, exist_ok=True)
@@ -66,10 +67,16 @@ def build_one(target, roots, ir, plugin, table, out, abi_plugin=None, arena_map_
         source = unit / "linked.ll"
     env = os.environ.copy()
     env.update(P_X86_ROOTS=",".join(roots), P_X86_TABLE=str(table))
+    if variadic_imports:
+        env["P_X86_VARIADIC_RECORD"] = str((unit / "variadic-imports.tsv").resolve())
     first_ir = unit / ("pre-abi.ll" if abi_plugin else "lowered.ll")
     passes = "p-x86-closure,globaldce,p-x86-lower"
     if aggregate_imports:
-        passes += ",p-x86-aggregate-imports,globaldce"
+        passes += ",p-x86-aggregate-imports"
+    if variadic_imports:
+        passes += ",p-x86-variadic-imports"
+    if aggregate_imports or variadic_imports:
+        passes += ",globaldce"
     command = ["opt", "-load-pass-plugin=" + str(plugin),
                "-passes=" + passes + ",verify", "-S", str(source),
                "-o", str(first_ir)]
@@ -139,6 +146,8 @@ def main():
                    help="BPF IR for the generic component arena map")
     p.add_argument("--aggregate-imports", action="store_true",
                    help="lower by-value aggregate imports to pointer ABI")
+    p.add_argument("--variadic-imports", action="store_true",
+                   help="specialize declaration varargs by argument types before arena ABI packing")
     p.add_argument("--import-plugin", type=pathlib.Path,
                    help="U's BTF-typed binding pass for generated import pairs")
     p.add_argument("--bound-pairs", type=pathlib.Path,
@@ -167,7 +176,8 @@ def main():
                                                       a.arena_map_ir.resolve() if a.arena_map_ir else None,
                                                       a.aggregate_imports,
                                                       a.import_plugin.resolve() if a.import_plugin else None,
-                                                      a.bound_pairs.resolve() if a.bound_pairs else None), targets))
+                                                      a.bound_pairs.resolve() if a.bound_pairs else None,
+                                                      a.variadic_imports), targets))
     with (out / "coverage.tsv").open("w") as file:
         writer = csv.writer(file, delimiter="\t", lineterminator="\n")
         writer.writerow(("kind", "component", "sources", "requested_entries", "local_entries",
