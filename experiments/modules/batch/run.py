@@ -25,23 +25,27 @@ FIXTURES = (
      }, "runner": "experiments/modules/char/run-native-kvm.sh",
      "env": {"M3_SOURCE_PROVIDER": "1", "M3_BUILD": "{build}",
              "M3_RUN": "{run}/char-kvm"}, "verifier": "M3_STOCK_VERIFIER_PASS",
-     "object": "char-provider.bpf.o"},
+     "object": "char-provider.bpf.o", "ops_type": "file_operations",
+     "handle_base": "0xe4000001"},
     {"name": "dummy", "targets": {"drivers/net/dummy": "M2_ORACLE_PASS"},
      "runner": "experiments/modules/net/run-takeover-kvm.sh",
      "env": {"M2_SOURCE_PROVIDER": "1", "M2_BUILD": "{build}",
              "M2_VMLINUX": "{build}/vmlinux", "M2_RUN": "{run}/dummy-kvm"},
-     "verifier": "M2_STOCK_VERIFIER_PASS", "object": "dummy-provider.bpf.o"},
+     "verifier": "M2_STOCK_VERIFIER_PASS", "object": "dummy-provider.bpf.o",
+     "ops_type": "net_device_ops"},
     {"name": "veth", "targets": {"drivers/net/veth": "M2_ORACLE_PASS"},
      "runner": "experiments/modules/net/run-veth-takeover-kvm.sh",
      "env": {"M2_VETH_SOURCE": "1", "M2_BUILD": "{build}",
              "M2_VMLINUX": "{build}/vmlinux", "M2_RUN": "{run}/veth-kvm"},
-     "verifier": "M2_STOCK_VERIFIER_PASS", "object": "veth-provider.bpf.o"},
+     "verifier": "M2_STOCK_VERIFIER_PASS", "object": "veth-provider.bpf.o",
+     "ops_type": "net_device_ops"},
     {"name": "null_blk", "targets": {
         "drivers/block/null_blk": "M3_NULL_SOURCE_TAKEOVER_PASS"},
      "runner": "experiments/modules/null_blk/run-native-kvm.sh",
      "env": {"M3_SOURCE_PROVIDER": "1", "M3_BUILD": "{build}",
              "M3_RUN": "{run}/null_blk-kvm"},
-     "verifier": "M3_NULL_STOCK_VERIFIER_PASS", "object": "null-provider.bpf.o"},
+     "verifier": "M3_NULL_STOCK_VERIFIER_PASS", "object": "null-provider.bpf.o",
+     "ops_type": "blk_mq_ops"},
 )
 
 
@@ -213,12 +217,82 @@ def probe_package(row, source, build, plugin, config, run):
     return reason, folder
 
 
-def run_fixture(fixture, run, build):
+def fixture_package(fixture, candidates, run, build, btf):
+    """Build from the table slots associated with a workload fixture."""
+    by_object = {row["object"]: row for row in candidates}
+    targets = [by_object[name] for name in fixture["targets"] if name in by_object]
+    if not targets:
+        raise ValueError(f"fixture {fixture['name']} has no planner candidate")
+    sources = {source_of(row) for row in targets}
+    if len(sources) != 1:
+        raise ValueError(f"fixture {fixture['name']} spans multiple sources")
+    source = sources.pop()
+    ops_type = fixture["ops_type"]
+    if any(row["kind"] == "file_class" for row in targets):
+        tables = [row["object"].split(":", 1)[1] for row in targets]
+    else:
+        contract = ROOT / "experiments/p-planner/contract.yaml"
+        import yaml
+        objects = yaml.safe_load(contract.read_text())["objects"].values()
+        tables = [item["table"] for item in objects
+                  if item.get("source") == source and
+                  any(entry["type"] == "struct." + ops_type
+                      for entry in item.get("entry_slots", []))]
+        if not tables:
+            text = (ROOT / "kernel" / source).read_text()
+            tables = re.findall(r"\bstruct\s+" + ops_type +
+                                r"\s+(\w+)\s*=\s*\{", text)
+        if len(tables) != 1:
+            raise ValueError(f"expected one {ops_type} table in {source}: {tables}")
+    route = {"file_operations": "fops", "net_device_ops": "netdev",
+             "blk_mq_ops": "mqops"}[ops_type]
+    folder = run / "packages" / fixture["name"]
+    folder.mkdir(parents=True, exist_ok=True)
+    command = [sys.executable,
+               str(ROOT / "tools/componentizer/package/build.py"),
+               "--btf", str(btf), "--contract",
+               str(ROOT / "experiments/p-planner/contract.yaml"),
+               "--source", source, "--route-header",
+               str(ROOT / "kernel/kernel/ebpfos" /
+                   (route + "-route-generated.h")),
+               "--build", str(build), "--out", str(folder)]
+    for table in tables:
+        command += ["--table", table]
+    if "handle_base" in fixture:
+        command += ["--handle-base", fixture["handle_base"]]
+    (folder / "batch-command.json").write_text(json.dumps(command, indent=2) + "\n")
+    with (folder / "batch-runner.log").open("w") as log:
+        code = subprocess.run(command, cwd=ROOT, stdout=log,
+                              stderr=subprocess.STDOUT, timeout=180).returncode
+    return folder / "package" if code == 0 else None
+
+
+def check_module_versions(candidates, build):
+    """Catch the observed shared-build image/module version mismatch."""
+    release = re.search(r'UTS_RELEASE "([^"]+)"',
+                        (build / "include/generated/utsrelease.h").read_text())[1]
+    for row in candidates:
+        if row["kind"] != "module":
+            continue
+        module = build / (module_object_path(row["object"])[:-2] + ".ko")
+        if not module.exists():
+            continue
+        vermagic = subprocess.check_output(
+            ["modinfo", "-F", "vermagic", str(module)], text=True).split()[0]
+        if vermagic != release:
+            raise RuntimeError(f"incoherent shared build: {module} has {vermagic}; "
+                               f"boot image expects {release}")
+
+
+def run_fixture(fixture, run, build, package=None):
     folder = run / (fixture["name"] + "-kvm")
     folder.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.update({key: value.format(run=run, build=build)
                 for key, value in fixture["env"].items()})
+    if package:
+        env[("M3" if fixture["name"] == "char" else "M2") +
+            "_GENERATED_PACKAGE_DIR"] = str(package)
     command = ["sh", str(ROOT / fixture["runner"])]
     (folder / "batch-command.json").write_text(json.dumps(
         {"argv": command, "env": fixture["env"]}, indent=2) + "\n")
@@ -245,6 +319,8 @@ def main():
     parser.add_argument("--compile-only", action="store_true")
     parser.add_argument("--prepare-build", action="store_true",
                         help="enable missing listed modules in the shared build")
+    parser.add_argument("--generated-packages", action="store_true",
+                        help="build all workload packages with the generic ops generator")
     args = parser.parse_args()
     run, build = args.run.resolve(), args.build.resolve()
     if run.exists() and any(run.iterdir()):
@@ -300,9 +376,23 @@ def main():
         compiled[source] = (ok, "" if ok else first_compile_error(logs), folder)
         print(f"compile {source}: {'pass' if ok else compiled[source][1]}", flush=True)
     fixture_results = {}
+    packages = {}
     if not args.compile_only:
+        if args.generated_packages:
+            check_module_versions(candidates, build)
+            btf = run / "btf.raw"
+            with btf.open("w") as output:
+                subprocess.run([str(ROOT / "kernel/tools/bpf/bpftool/bpftool"),
+                                "btf", "dump", "file", str(build / "vmlinux"),
+                                "format", "raw"], stdout=output, check=True)
         for fixture in FIXTURES:
-            fixture_results[fixture["name"]] = run_fixture(fixture, run, build)
+            package = (fixture_package(fixture, candidates, run, build, btf)
+                       if args.generated_packages else None)
+            packages[fixture["name"]] = package
+            if args.generated_packages and package is None:
+                print(f"package {fixture['name']}: unsupported", flush=True)
+                continue
+            fixture_results[fixture["name"]] = run_fixture(fixture, run, build, package)
             print(f"kvm {fixture['name']}: rc={fixture_results[fixture['name']][0]}",
                   flush=True)
     rows = []
@@ -338,7 +428,9 @@ def main():
             code, guest, runner = fixture_results[fixture["name"]]
             fixture_folder = run / (fixture["name"] + "-kvm")
             result["evidence"] += ";" + str(fixture_folder.relative_to(ROOT))
-            package = fixture_folder / "source-provider" / fixture["object"]
+            package = (packages[fixture["name"]] / "provider.bpf.o"
+                       if args.generated_packages else
+                       fixture_folder / "source-provider" / fixture["object"])
             result["package_compile"] = ("pass" if package.exists() and
                 package.read_bytes()[:4] == b"\x7fELF" else "fail")
             result["load"] = "pass" if fixture["verifier"] in guest else "fail"
@@ -351,6 +443,10 @@ def main():
                     else "fixture_build_or_boot")
             elif result["takeover"] == "fail":
                 result["first_failure"] = "kvm_oracle"
+        elif args.generated_packages and fixture and packages.get(fixture["name"]) is None:
+            result["first_failure"] = "generated_package_unsupported"
+            result["evidence"] += ";" + str((run / "packages" /
+                fixture["name"]).relative_to(ROOT))
         elif not args.compile_only and not result["first_failure"]:
             result["first_failure"] = "no_component_package"
         if shared in ("excluded", "absent_from_vmlinux"):
