@@ -45,3 +45,7 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
   byte stream. Host `check.sh` passes all kinds with the buggy adapter
   caught; real 4-vCPU KVM runs of all three kinds show 0 divergences.
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
+- Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
+- G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
+- F (`e7401d8`): closure vs per-function both verify 4/64 — size is not the bottleneck; imports (mutex 12, spinlock 7, folio 4) and cross-function pointer types are.
+- Shared blockers now assigned: spinlock sections (Z + E1), mutex (W), foreign-object handles (M1, used by M2/F), arch-port gaps for the whole-tree loop (P), arena VMA lease bug (M1).
