@@ -44,7 +44,7 @@ int main(void)
 	struct ebpfos_restricted_irq_event_request request = {.prog_fd = -1};
 	struct bpf_object *fault, *source;
 	struct bpf_program *program;
-	unsigned long long native_before, component_before;
+	unsigned long long native_before, native_mode, component_before;
 	int fd, control;
 
 	setvbuf(stdout, NULL, _IONBF, 0);
@@ -101,6 +101,27 @@ int main(void)
 	    !request.hardirq_entries || request.faults)
 		return 1;
 	component_before = request.component_entries;
+	if (ioctl(fd, HPET_IE_OFF, 0) || ioctl(fd, HPET_DPI, 0) ||
+	    ioctl(fd, HPET_IE_ON, 0) || workload(fd, "nonperiodic_native") ||
+	    command(control, EBPFOS_RESTRICTED_IRQ_EVENT_STATS, &request))
+		return 1;
+	printf("M3_HPET_MODE_NATIVE native=%llu component=%llu active=%u\n",
+	       request.native_entries, request.component_entries, request.active);
+	if (request.native_entries <= native_before ||
+	    request.component_entries != component_before || !request.active)
+		return 1;
+	native_mode = request.native_entries;
+	if (ioctl(fd, HPET_IE_OFF, 0) || ioctl(fd, HPET_EPI, 0) ||
+	    ioctl(fd, HPET_IE_ON, 0) || workload(fd, "periodic_component") ||
+	    command(control, EBPFOS_RESTRICTED_IRQ_EVENT_STATS, &request))
+		return 1;
+	printf("M3_HPET_MODE_COMPONENT native=%llu component=%llu active=%u\n",
+	       request.native_entries, request.component_entries, request.active);
+	if (request.native_entries != native_mode ||
+	    request.component_entries <= component_before || !request.active ||
+	    request.faults)
+		return 1;
+	component_before = request.component_entries;
 	request.active = 0;
 	if (command(control, EBPFOS_RESTRICTED_IRQ_EVENT_SWITCH, &request) ||
 	    workload(fd, "return_native") ||
@@ -108,7 +129,7 @@ int main(void)
 		return 1;
 	printf("M3_HPET_RETURN native=%llu component=%llu\n",
 	       request.native_entries, request.component_entries);
-	if (request.native_entries <= native_before ||
+	if (request.native_entries <= native_mode ||
 	    request.component_entries != component_before ||
 	    command(control, EBPFOS_RESTRICTED_IRQ_EVENT_DETACH, &request))
 		return 1;

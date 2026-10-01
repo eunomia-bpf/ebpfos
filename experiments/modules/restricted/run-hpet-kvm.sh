@@ -34,7 +34,7 @@ cp "$RUN/oracle" "$RUN/rootfs/bin/oracle"
 cp "$RUN/exit" "$RUN/rootfs/exit"
 cp "$RUN/irq/restricted.bpf.o" "$RUN/rootfs/source.bpf.o"
 cp "$RUN/fault.bpf.o" "$RUN/rootfs/"
-ln -s busybox "$RUN/rootfs/bin/sh"
+ln -sf busybox "$RUN/rootfs/bin/sh"
 cat > "$RUN/rootfs/init" <<'INIT'
 #!/bin/sh
 export PATH=/bin
@@ -47,7 +47,9 @@ printf 'M3_HPET_GUEST_RC=%s\n' "$status"
 /exit "$status"
 INIT
 chmod +x "$RUN/rootfs/init"
-mknod "$RUN/rootfs/dev/console" c 5 1
+if [ ! -e "$RUN/rootfs/dev/console" ]; then
+    mknod "$RUN/rootfs/dev/console" c 5 1
+fi
 (cd "$RUN/rootfs" && find . -print | cpio -o -H newc \
     2> "$RUN/cpio.log" | gzip -1 > "$RUN/initramfs.cpio.gz")
 set +e

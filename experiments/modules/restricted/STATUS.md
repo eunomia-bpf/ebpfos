@@ -22,6 +22,9 @@
   64 hard IRQs with zero new native entries and zero faults. Context filter:
   zero imports. Raw: `results/m3-hpet-live-20261001T204457Z/`; cost and
   mode boundary: `hpet-summary.md`.
+- With the route still active, a live change to nonperiodic HPET ran 63
+  interrupts natively. Restoring periodic mode ran 64 more in the component;
+  native entries stayed fixed. The final rollback reached 191 native entries.
 - All restricted providers used the stock verifier. Arena isolation was not
   used. No verifier semantics, limits or bytecode structure changed.
 - Next generic step: exercise the IRQ event effect on a second callback,
