@@ -1,8 +1,9 @@
-# Kernel delta at 94afd875d
+# Kernel delta at ef0680eb0
 
-Upstream base: Linux `v7.1.8` (`25c76bea8`). Pushed submodule branch:
-`ebpfos/v7.1.8` at `94afd875d`. The parent `kernel` gitlink is updated with
-this report so lanes R and E3 can rebuild against this revision.
+Upstream base: Linux `v7.1.8` (`25c76bea8`). The parent `kernel` gitlink pins
+the pushed `ebpfos/v7.1.8` commit `ef0680eb0`, so lanes R and E3 can rebuild
+against this revision. A concurrent lane advanced the branch afterward; the
+parent gitlink remains the L1-only revision.
 
 ## Remaining changes versus upstream
 
@@ -21,12 +22,13 @@ widening, caller-stack link tracking, JIT relocation/placement and fault path,
 continuation transport/dispatch, generated machine-root and compiler-barrier
 KOperations, and the experimental KOperation ioctl. Also removed PKCS7 admission
 signatures, the trusted keyring, certificate parser/build objects and the
-non-semantic kernel-ABI, ELF-nonzero and provenance-nonzero checks. No verifier
+non-semantic kernel-ABI, ELF-nonzero and provenance-nonzero checks, plus the
+unused `EBPFOS_KUNIT_TEST` Kconfig option. No verifier
 budget or safety analysis was loosened.
 
 ## Verification
 
-- Build: `KERNEL_OUT=.build/kernel-K-substrate scripts/build-kernel-image.sh kernel 8`, raw `results/K-2026-10-01/build-94afd.log`.
+- Build: `KERNEL_OUT=.build/kernel-K-substrate scripts/build-kernel-image.sh kernel 8`, raw `results/K-2026-10-01/build-94afd.log`. This built `94afd875d`; `ef0680eb0` only removes an unused Kconfig option.
 - Four-vCPU KVM component call: `tests/component-call-execution/run-kvm.sh .build/kernel-K-substrate`, raw `results/K-2026-10-01/component-call-94afd.log`; verifies real provider execution, transactional admission and atomic epoch publication.
 - Four-vCPU KVM two-role package: `tests/component-closure-entrypoints/run-dispatch-kvm.sh .build/kernel-K-substrate`, raw `results/K-2026-10-01/component-dispatch-94afd.log`; verifies both routes and retained predecessor on refused replacement.
 - Four-vCPU KVM provider probe: `tests/may-goto-loop-bound/run.sh .build/kernel-K-substrate results/K-2026-10-01/provider-94afd tests/component-provider-oracle/probe_component_provider.c`; provider admission is load-only by kernel policy, while the frame twin executes. It does not by itself prove provider execution.
