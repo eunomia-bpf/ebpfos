@@ -25,7 +25,8 @@ def main():
     wire = descriptor()
     for name in args.names:
         (output / f"{name}.descriptor.bin").write_bytes(wire)
-    (output / "provider.manifest.bin").write_bytes(struct.pack("<Q", 7))
+    if "provider" in args.names:
+        (output / "provider.state.bin").write_bytes(struct.pack("<Q", 7))
     print(f"COMPONENT_CALL_PACKAGE_PASS descriptors={len(args.names)} state=7")
 
 

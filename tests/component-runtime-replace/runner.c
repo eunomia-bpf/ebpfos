@@ -162,11 +162,11 @@ static void prepare_version(struct object *object, unsigned int number,
 			    uint64_t initial_state)
 {
 	struct version *version = &object->versions[number - 1];
-	char name[64], manifest[80];
+	char name[64], state_file[80];
 	const char *suffix = number == 1 ? "" : "-v2";
 	snprintf(name, sizeof(name), "provider%s", suffix);
-	snprintf(manifest, sizeof(manifest), "%s.manifest.bin", name);
-	version->state_map = number == 1 ? map(object, manifest, 8) :
+	snprintf(state_file, sizeof(state_file), "%s.state.bin", name);
+	version->state_map = number == 1 ? map(object, state_file, 8) :
 		map_bytes(&initial_state, sizeof(initial_state), 1);
 	version->provider_fd = program(object, "provider.bpf.o",
 		"syscall/ebpfos_component_call", "component_state",

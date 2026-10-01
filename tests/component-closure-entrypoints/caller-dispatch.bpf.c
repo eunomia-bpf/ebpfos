@@ -4,8 +4,8 @@
  *
  * The role and method are taken from the caller's own input, so a single
  * caller program exercises the package's routing table: the kernel looks up
- * (object_id, role_type, method_id) in the frozen import manifest and only
- * then checks the sealed provider.  A pair the package does not publish has no
+ * (object_id, role_type, method_id) in the published role bundle and routes
+ * to its sealed provider. A pair the package does not publish has no
  * route, which is what makes this a routing test rather than a single happy
  * path.
  *

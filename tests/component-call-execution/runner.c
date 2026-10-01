@@ -59,7 +59,7 @@ static int seal(int control, const char *name, int prog_fd, int map_fd,
 static int load_map(const char *name, uint32_t value_size)
 {
 	char path[256]; uint32_t key=0; size_t n; void *v; int fd;
-	snprintf(path,sizeof(path),ROOT "/%s.manifest.bin",name); v=read_file(path,value_size,&n); if(!v)return -1;
+	snprintf(path,sizeof(path),ROOT "/%s.state.bin",name); v=read_file(path,value_size,&n); if(!v)return -1;
 	fd=ebpfos_create_array_map(4,value_size,1,0);
 	if(fd<0 || ebpfos_map_update(fd,&key,v,BPF_ANY) || ebpfos_map_freeze(fd)){free(v);return -1;}
 	free(v); return fd;
