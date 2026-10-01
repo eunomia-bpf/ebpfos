@@ -135,12 +135,15 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
     body += byte;
     if (i == 7) body += "\n";
   }
-  body += "\n# $1 $2";
-  if (arguments.size() == 3) body += " $3";
+  if (!arguments.empty()) {
+    body += "\n# $1 $2";
+    if (arguments.size() == 3) body += " $3";
+  }
   SmallVector<Type *> types;
   for (Value *argument : arguments) types.push_back(argument->getType());
   FunctionType *type = FunctionType::get(builder.getIntNTy(bits), types, false);
   InlineAsm *operation = InlineAsm::get(type, body,
+      arguments.empty() ? "={r0},~{memory}" :
       arguments.size() == 3 ? "={r0},{r1},{r2},{r3},~{memory}" :
                               "={r0},{r1},{r2},~{memory}", true);
   return builder.CreateCall(operation, arguments);
@@ -208,6 +211,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned bit64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_BIT64_BTF_ID"))
       bit64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned barrierBtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_COMPILER_BARRIER_BTF_ID"))
+      barrierBtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -231,7 +237,11 @@ struct Lower : PassInfoMixin<Lower> {
               all_of(call->args(), [](const Use &arg) { return isa<Constant>(arg.get()); })) {
             call->eraseFromParent(); ++changed; continue;
           }
-          if (rule == "kop_xadd64" && isa<CallInst>(call) && kopBtfId &&
+          if (rule == "kop_compiler_barrier" && isa<CallInst>(call) &&
+              barrierBtfId && call->arg_empty() && call->getType()->isVoidTy()) {
+            emitKoperation(builder, barrierBtfId, barrierBtfId, {}, 64);
+            call->eraseFromParent(); ++changed; continue;
+          } else if (rule == "kop_xadd64" && isa<CallInst>(call) && kopBtfId &&
               call->arg_size() == 3 && call->getType()->isIntegerTy(64) &&
               call->getArgOperand(0)->stripPointerCasts() ==
                   call->getArgOperand(2)->stripPointerCasts()) {

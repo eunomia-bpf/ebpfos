@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--atomic-id", type=int, required=True)
     parser.add_argument("--atomic32-id", type=int)
     parser.add_argument("--bit64-id", type=int)
+    parser.add_argument("--barrier-id", type=int)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -74,6 +75,8 @@ def main():
         env["P_X86_KOP_ATOMIC32_BTF_ID"] = str(args.atomic32_id)
     if args.bit64_id:
         env["P_X86_KOP_BIT64_BTF_ID"] = str(args.bit64_id)
+    if args.barrier_id:
+        env["P_X86_KOP_COMPILER_BARRIER_BTF_ID"] = str(args.barrier_id)
     with (out / "lower.log").open("w") as log:
         subprocess.run(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
                         "-passes=p-x86-lower,verify", "-S", str(source),
@@ -89,13 +92,16 @@ def main():
         ids.append(args.atomic32_id)
     if args.bit64_id:
         ids.append(args.bit64_id)
+    if args.barrier_id:
+        ids.append(args.barrier_id)
     expected = {id_: bytes((0x85, 0x40, 0, 0)) + id_.to_bytes(4, "little")
                 for id_ in ids}
     counts = {id_: obj.count(code) for id_, code in expected.items()}
     print(f"ready_forms={len(rows)} xadd_calls={counts[args.xadd_id]} "
           f"atomic64_calls={counts[args.atomic_id]} "
           f"atomic32_calls={counts.get(args.atomic32_id, 0)} "
-          f"bit64_calls={counts.get(args.bit64_id, 0)}")
+          f"bit64_calls={counts.get(args.bit64_id, 0)} "
+          f"barrier_calls={counts.get(args.barrier_id, 0)}")
     if len(rows) != sum(counts.values()):
         raise SystemExit("KOperation call count differs from ready forms")
 

@@ -1,0 +1,13 @@
+{
+  "source": "drivers/block/null_blk/main.c",
+  "module": "null_blk",
+  "header": "null_blk.h",
+  "callback": "nullb_bwtimer_fn",
+  "owner_type": "nullb",
+  "device_type": "nullb_device",
+  "device_field": "dev",
+  "queue_field": "q",
+  "counter_field": "cur_bytes",
+  "timer_field": "bw_timer",
+  "rate_field": "mbps"
+}

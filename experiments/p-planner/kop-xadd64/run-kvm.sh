@@ -18,6 +18,10 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
 	-o "$out/rootfs/bin/probe-bit" \
 	"$root/experiments/p-planner/kop-xadd64/probe-bit.c" \
 	-l:libbpf.so.1 -lelf -lz
+cc -std=c11 -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
+	-o "$out/rootfs/bin/probe-barrier" \
+	"$root/experiments/p-planner/kop-xadd64/probe-barrier.c" \
+	-l:libbpf.so.1 -lelf -lz
 cp /bin/busybox "$out/rootfs/bin/busybox"
 ldd "$out/rootfs/bin/probe" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
@@ -40,6 +44,9 @@ echo P_KOP_FAMILY_RC=$family_rc
 /bin/probe-bit
 bit_rc=$?
 echo P_KOP_BIT_RC=$bit_rc
+/bin/probe-barrier
+barrier_rc=$?
+echo P_KOP_BARRIER_RC=$barrier_rc
 echo P_KOP_GUEST_END
 /bin/busybox sync
 /bin/busybox devmem 0xf4 8 0 2>/dev/null || true
@@ -62,4 +69,5 @@ echo "$qemu_rc" > "$out/qemu-exit-code.txt"
 grep -q 'P_KOP_PROBE_RC=0' "$out/guest.log"
 grep -q 'P_KOP_FAMILY_RC=0' "$out/guest.log"
 grep -q 'P_KOP_BIT_RC=0' "$out/guest.log"
+grep -q 'P_KOP_BARRIER_RC=0' "$out/guest.log"
 grep -q 'P_KOP_GUEST_END' "$out/guest.log"

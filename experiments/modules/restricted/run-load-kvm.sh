@@ -4,14 +4,20 @@ set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 BUILD=${M3_BUILD:-"$ROOT/.build/m3-nullblk-x86_64"}
 CONTRACT=${M3_CONTRACT:-"$ROOT/experiments/modules/restricted/nbd.json"}
-EXPECTED=$(python3 -c 'import json,sys; print(1 + ("timer_callback" in json.load(open(sys.argv[1]))))' "$CONTRACT")
 RUN=${M3_RUN:-"$ROOT/results/m3-restricted-load-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/dev"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 test -r /dev/kvm
 test -r "$BUILD/arch/x86/boot/bzImage"
-python3 "$ROOT/tools/componentizer/context/build_block_completion.py" \
-    "$CONTRACT" --out "$RUN/provider" > "$RUN/provider-build.log"
+if [ -n "${M3_OBJECT:-}" ]; then
+    OBJECT=$M3_OBJECT
+    EXPECTED=${M3_EXPECTED:-1}
+else
+    EXPECTED=$(python3 -c 'import json,sys; print(1 + ("timer_callback" in json.load(open(sys.argv[1]))))' "$CONTRACT")
+    python3 "$ROOT/tools/componentizer/context/build_block_completion.py" \
+        "$CONTRACT" --out "$RUN/provider" > "$RUN/provider-build.log"
+    OBJECT="$RUN/provider/restricted.bpf.o"
+fi
 cc -O2 -static -Wall -Wextra -D__EXPORTED_HEADERS__ \
     -I"$ROOT/kernel/include/uapi" \
     -I"$BUILD/tools/bpf/resolve_btfids/libbpf/include" \
@@ -22,7 +28,7 @@ cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/exit"
 cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
 cp "$RUN/load" "$RUN/rootfs/bin/load"
 cp "$RUN/exit" "$RUN/rootfs/exit"
-cp "$RUN/provider/restricted.bpf.o" "$RUN/rootfs/restricted.bpf.o"
+cp "$OBJECT" "$RUN/rootfs/restricted.bpf.o"
 ln -s busybox "$RUN/rootfs/bin/sh"
 cat > "$RUN/rootfs/init" <<'INIT'
 #!/bin/sh
