@@ -4,12 +4,13 @@
 set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 BUILD=${M2_BUILD:-"$ROOT/.build/kernel-x86_64"}
+KERNEL_SOURCE=${M2_KERNEL_SOURCE:-"$ROOT/kernel"}
 VMLINUX=${M2_VMLINUX:-"$BUILD/vmlinux"}
 RUN=${M2_RUN:-"$ROOT/results/m2-takeover-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p "$RUN/objects" "$RUN/records" "$RUN/overlay/bin" "$RUN/overlay/opt/m2"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 test -r /dev/kvm
-nice -n 10 make -C "$ROOT/kernel" O="$BUILD" headers_install \
+nice -n 10 make -C "$KERNEL_SOURCE" O="$BUILD" headers_install \
     INSTALL_HDR_PATH="$RUN/headers" > "$RUN/headers.log" 2>&1
 "$ROOT/kernel/tools/bpf/bpftool/bpftool" btf dump file "$VMLINUX" \
     format raw > "$RUN/btf.raw"

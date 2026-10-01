@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Try unchanged network driver C with Z's BPF arch port (front-end diagnostic)."""
 import argparse
+import os
 import pathlib
 import shlex
 import subprocess
@@ -16,12 +17,13 @@ def main():
     args = parser.parse_args()
 
     root = pathlib.Path(__file__).resolve().parents[3]
+    kernel = pathlib.Path(os.environ.get("M2_KERNEL_SOURCE", root / "kernel")).resolve()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     arch = out / "arch"
     # Z's front end creates the asm-generic overlay and target-generated headers.
     scaffold = ["python3", str(root / "tools/componentizer/arch/ebpf/compile.py"),
-                "--source", str(root / "kernel"), "--unit", "eventfd",
+                "--source", str(kernel), "--unit", "eventfd",
                 "--out", str(arch)]
     if args.object:
         scaffold.append("--object")
@@ -49,12 +51,11 @@ def main():
             "-include", str(root / "experiments/modules/net/arena-runtime.h"),
             "-fpass-plugin=" + str(args.abi_plugin.resolve())]
     command[command.index("-MF") + 1] = str(out / (args.driver + ".d"))
-    command[-3] = str(root / "kernel/drivers/net" / (args.driver + ".c"))
+    command[-3] = str(kernel / "drivers/net" / (args.driver + ".c"))
     command[-1] = str(out / (args.driver + (".o" if args.object else ".ll")))
     (out / "command.txt").write_text(shlex.join(command) + "\n")
     env = None
     if args.abi_plugin:
-        import os
         env = dict(os.environ, EBPFOS_ARENA_ABI="1")
     with (out / "compile.log").open("w") as log:
         result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
