@@ -3,7 +3,8 @@ The pinned kernel is based on Linux 7.1.8. Its L1 delta retains component
 call entry, package admission, epoch publication, and generic terminal
 effects while leaving the upstream one-million-instruction verifier limit
 intact (\texttt{configs/KERNEL-DELTA.md}, parent kernel gitlink
-\texttt{ef0680eb0}). The runtime drives prepare, publication, drain, and
+\texttt{ef0680eb0}, report commit \texttt{554d10e}). The runtime drives
+prepare, publication, drain, and
 rollback through a common control API. A real four-vCPU KVM run exercised
 provider calls and two-role package routing on the reduced L1 kernel
 (\texttt{results/K-2026-10-01/component-call-94afd.log} and
@@ -18,11 +19,25 @@ verified IR and a BPF ELF. The BPF-arch inventory found 49 owned
 \texttt{eventfd\_ctx} GEPs, 18 candidate foreign GEPs, 13 sync candidates,
 and seven allocation candidates
 (\texttt{experiments/z-componentizer/README.md},
+report commit \texttt{806a4a0},
 \texttt{results/z-eventfd-arch-final-20261001/}). Those are IR sites, not
 verified boundary conversions. A later pass converted five owned access
 sites to arena-address-space GEPs, and an arena-root probe loaded under the
 stock verifier in KVM; the complete eventfd ELF still has unresolved
 imports and has not reached verifier admission or takeover.
+An additional generic root-map probe executed create, lookup, arena-field
+write/read, and remove in KVM under the stock verifier
+(\url{results/z-arena-root-kvm-20261001/guest8/guest.log}, commit
+\texttt{806a4a0}). This tests the lowered access pattern, not eventfd.
+
+The network lane compiled unchanged \texttt{drivers/net/dummy.c}, extracted
+\texttt{dummy\_xmit}, and lowered four foreign operations to typed L1
+effects. The 22-instruction provider passed the stock verifier in KVM;
+five transmitted packets used its entry between native fallback and native
+rollback (\texttt{experiments/modules/net/README.md}, commit
+\texttt{e75d6a7}, \url{results/m2-net-20261001/takeover-source-final/guest.log}).
+This is source-derived takeover of one method. Module initialization,
+remaining ops slots, and kernel-owned device state stayed native.
 
 The file-operation route was tested in KVM at kernel commit
 \texttt{39affdc71}: a live eventfd completed write, poll, and read through
@@ -35,6 +50,7 @@ loaded on the stock upstream Linux 7.1.8 verifier in four-vCPU KVM. The
 largest processed counts were 584 for read and 4,159 for write, with static
 summed frame maxima of 112 and 88 bytes respectively
 (\texttt{experiments/e1-carrier/README.md},
+report commit \texttt{001b6e6},
 \texttt{results/e1-phase2-final2-20261001/guest.log}). No pipe workload
 executed through those loaded entries, and twelve of eighteen boundary
 operation kinds remained diagnostic stubs at that stage.

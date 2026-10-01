@@ -18,9 +18,10 @@ isolation, not verification of their internal memory safety. Each generated
 program must still pass the stock BPF verifier. Clean replacements use stricter
 typed state and share the same component contract. Current measurements show
 stock-verifier admission of reduced pipe entry bodies, an ownership inventory
-across twelve object classes, and KVM execution of the L1 component-call
-substrate. They do not yet show automatically generated takeover of a live
-object or semantic equivalence. This paper defines the replacement contract,
+across twelve object classes, KVM execution of the L1 component-call
+substrate, and source-derived takeover of one \texttt{dummy} transmit method.
+They do not yet show takeover of an entire live object or semantic
+equivalence. This paper defines the replacement contract,
 compiler architecture, and experiments needed to establish those claims.
 \end{abstract}
 
@@ -50,11 +51,11 @@ the prototype's measured boundaries and an evaluation plan. The central
 experimental claim---automatic stock-verifier admission followed by live
 takeover and semantic continuity---remains open.
 
-\IfFileExists{background.tex}{\input{background}}{}
-\IfFileExists{model.tex}{\input{model}}{}
-\IfFileExists{componentizer.tex}{\input{componentizer}}{}
-\IfFileExists{implementation.tex}{\input{implementation}}{}
-\IfFileExists{evaluation.tex}{\input{evaluation}}{}
-\IfFileExists{related.tex}{\input{related}}{}
-\IfFileExists{limitations.tex}{\input{limitations}}{}
+\input{background}
+\input{model}
+\input{componentizer}
+\input{implementation}
+\input{evaluation}
+\input{related}
+\input{limitations}
 \end{document}

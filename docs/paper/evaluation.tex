@@ -12,6 +12,10 @@ Question & Measured observation & Scope and evidence \\
 Can Linux control flow load? & Reduced pipe poll/release/read/write entries
 pass the stock upstream 7.1.8 verifier; read/write process 584/4,159
 instructions. & KVM load only; E1 README and raw guest log. \\
+Can a source-derived method run? & A 22-instruction \texttt{dummy\_xmit}
+provider passed the stock verifier; five packets traversed its route, with
+native fallback and rollback around it. & KVM method takeover, not module
+ownership; M2 README and raw guest log. \\
 Can boundaries be found? & Twelve object-class slices yield 571 exact
 crossing rows in 36 families; 89 rows have candidate lock/RCU scope.
 & LLVM 18.1.3, kernel gitlink \texttt{b19450ad7}; E2 README and raw tables. \\
@@ -29,10 +33,12 @@ not verification. A load result is not an application result.}
 
 The underlying raw directories are \url{results/e1-phase2-final2-20261001/},
 \url{results/e2-scale-20261001/},
-\url{results/e2-kvm-20261001T083144Z/}, and
+\url{results/e2-kvm-20261001T083144Z/},
+\url{results/m2-net-20261001/takeover-source-final/}, and
 \url{results/K-2026-10-01/}. They are untracked run artifacts, with
 methods and identities recorded in the corresponding E1, E2, and kernel-delta
-reports.
+reports (report commits \texttt{001b6e6}, \texttt{46d1853},
+\texttt{e75d6a7}, and \texttt{554d10e}, respectively).
 
 For a workload distribution $W$, the host-dependency metric is
 \begin{equation}

@@ -17,7 +17,7 @@ and verifier memory exhaustion at 516,970 peak states. Attempts included a
 4M budget increase, an approximately 4.9k-line verifier fork, and bytecode
 rewrites. These are observations of the abandoned route, not mechanisms in
 this design (retrospective, \texttt{docs/history/successor-retrospective.md},
-2026-10-01).
+commit \texttt{2c22453}, 2026-10-01).
 
 The design therefore uses an arena for L2 compatibility state. Arena pointer
 arithmetic confines accesses to the component's private memory, permitting
@@ -32,5 +32,6 @@ The second obstacle is finding a boundary. In twelve object-class slices,
 field-level analysis counted 571 exact cross-owner access sites, grouped into
 36 transaction families; only 89 sites (15.6\%) had a candidate static lock
 or RCU scope (\texttt{experiments/e2-ownership/README.md}, kernel commit
-\texttt{338c22f4f}). Thus a registered ops table identifies possible entries,
+\texttt{338c22f4f}, report commit \texttt{46d1853}). Thus a registered ops
+table identifies possible entries,
 but it neither partitions state nor establishes a safe migration boundary.

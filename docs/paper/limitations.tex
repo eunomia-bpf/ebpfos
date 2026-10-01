@@ -1,5 +1,5 @@
 \section{Limitations and Open Questions}
-The central outcome is pending. The current eventfd BPF ELF is a compiler
+Whole-object takeover remains pending. The current eventfd BPF ELF is a compiler
 diagnostic with unresolved lock, wait, lifetime, and core-object imports; it
 has not loaded as a component or taken over a live eventfd. The reduced E1
 pipe entries pass the stock verifier only with synthetic state and diagnostic
@@ -9,6 +9,9 @@ expected an ordinary array state map
 (\url{experiments/e1-carrier/README.md},
 \url{results/e1-persistent-local-libbpf-kvm-20261001/guest.log}).
 That is an integration blocker, not evidence of semantic pipe execution.
+The source-derived \texttt{dummy} method executed in KVM, but its remaining
+methods and object state stayed native; it does not establish complete
+component ownership or migration.
 
 Arena memory permits untyped in-component pointers and silent faults, so
 compat components have isolation rather than verified memory safety.

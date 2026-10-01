@@ -2,7 +2,7 @@
 
 all: main.pdf
 
-main.pdf: main.tex
+main.pdf: main.tex background.tex model.tex componentizer.tex implementation.tex evaluation.tex related.tex limitations.tex
 	pdflatex -interaction=nonstopmode -halt-on-error main.tex
 	pdflatex -interaction=nonstopmode -halt-on-error main.tex
 
