@@ -54,3 +54,6 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 - `null_blk` no-storage takeover from unchanged source in KVM with zero new effects and zero arch headers (M3, `results/m3-nullblk-native-20261001T121028Z`).
 - G: live eventfd/pipe state exported into Z's arena roots; compiled `mem.c` provider publish, failed-publication rollback and return to native (`b680bc3`).
 - M1: arena lease close-path fix (kernel `7c786b7f4`) and foreign-object handle pass; brd waits for U (30 unresolved crossing kinds).
+- U round 1 (`12078e0`, `13848cf`): 117 distinct imports across eventfd/pipe/brd/dummy, BTF prototypes for most, wrappers generated, but 0 bound automatically — BTF lacks ownership, lifetime, sleepability and lock semantics. Round 2 derives them from kernel annotations (`__acquires`/`__releases`, might_sleep reachability, `DEFINE_FREE`/get-put) with a guard-token acquire/release protocol.
+- M2: unchanged `veth_xmit` compiled through the foreign-handle pass; plain/GRO/XDP traffic across takeover and rollback in KVM (clean-image rerun pending).
+- F rerun (`21dc55c`): still 4/64 in both modes; waiting on U's bound imports.
