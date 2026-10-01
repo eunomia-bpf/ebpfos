@@ -29,12 +29,12 @@ class BTF:
             return self.name(self.referenced(type_id))
         if kind.startswith("PTR "):
             return self.name(self.referenced(type_id)) + "*"
-        match = re.match(r"(?:STRUCT|UNION|ENUM|TYPEDEF|INT) '([^']+)'", kind)
+        match = re.match(r"(?:STRUCT|UNION|ENUM|ENUM64|FWD|TYPEDEF|INT) '([^']+)'", kind)
         if match:
             return match[1]
         raise ValueError(f"unsupported BTF type {type_id}: {kind}")
 
-    def ops(self, struct_name):
+    def ops(self, struct_name, selected=None):
         matches = [type_id for type_id, (kind, _) in self.types.items()
                    if kind.startswith(f"STRUCT '{struct_name}' ")]
         if len(matches) != 1:
@@ -45,6 +45,8 @@ class BTF:
             if not match:
                 continue
             member, type_id, offset = match[1], int(match[2]), int(match[3])
+            if selected is not None and member not in selected:
+                continue
             if not self.types[type_id][0].startswith("PTR "):
                 continue
             proto_id = self.referenced(type_id)

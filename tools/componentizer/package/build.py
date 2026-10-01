@@ -12,7 +12,7 @@ import sys
 from btf import BTF
 from plan import resolve
 from seal import seal
-from wrapper import file_wrapper, net_wrapper
+from wrapper import block_wrapper, file_wrapper, net_wrapper
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -73,6 +73,8 @@ def make_plan(plans, out, handle_base=None, advanced=False):
     elif result["ops_type"] == "file_operations" and handle_base is not None:
         wrapper = file_wrapper(plans, handle_base)
         result["handle_base"] = handle_base
+    elif result["ops_type"] in ("block_device_operations", "blk_mq_ops") and len(plans) == 1:
+        wrapper = block_wrapper(plans[0])
     else:
         raise ValueError(f"no canonical call-frame ABI for {result['ops_type']}")
     (out / "package-plan.json").write_text(json.dumps(result, indent=2) + "\n")
@@ -104,11 +106,12 @@ def build(args):
     target_names = sorted({item["target"] for plan in plans
                            for item in plan["methods"]
                            if not item["target"].startswith("eth_")})
-    plugin_source = ("tools/componentizer/iter_effect_pass.cpp"
-                     if plans[0]["ops_type"] == "file_operations" else
-                     "tools/componentizer/net_effect_pass.cpp")
+    plugin_source = ({"file_operations": "tools/componentizer/iter_effect_pass.cpp",
+                      "net_device_ops": "tools/componentizer/net_effect_pass.cpp"}
+                     .get(plans[0]["ops_type"]))
     effect_plugin = out / "effect-pass.so"
-    plugin(plugin_source, effect_plugin, out / "effect-pass-build.log")
+    if plugin_source:
+        plugin(plugin_source, effect_plugin, out / "effect-pass-build.log")
     method_ir = []
     advanced = False
     if plans[0]["ops_type"] == "file_operations":
@@ -121,7 +124,8 @@ def build(args):
         run(["llvm-extract", *("-func=" + name for name in target_names),
              "-S", effects, "-o", methods], out / "extract.log")
         method_ir.append(methods)
-    elif plans[0]["ops_type"] == "net_device_ops":
+    elif plans[0]["ops_type"] in ("net_device_ops", "block_device_operations",
+                                  "blk_mq_ops"):
         contract_plugin = None
         for target in target_names:
             folder = out / "methods" / target
@@ -146,12 +150,14 @@ def build(args):
                            item["name"] == "ndo_start_xmit"
                            for item in plans[0]["methods"]):
                         advanced = True
-                lowered = folder / "effects.ll"
-                env = dict(os.environ, EBPFOS_NET_ENTRIES=target)
-                run(["opt", "-load-pass-plugin=" + str(effect_plugin),
-                     "-passes=ebpfos-net-effects,verify", "-S", isolated,
-                     "-o", lowered], folder / "effects.log", env)
-                method_ir.append(lowered)
+                if plans[0]["ops_type"] == "net_device_ops":
+                    lowered = folder / "effects.ll"
+                    env = dict(os.environ, EBPFOS_NET_ENTRIES=target)
+                    run(["opt", "-load-pass-plugin=" + str(effect_plugin),
+                         "-passes=ebpfos-net-effects,verify", "-S", isolated,
+                         "-o", lowered], folder / "effects.log", env)
+                    isolated = lowered
+                method_ir.append(isolated)
             except (subprocess.CalledProcessError, ValueError) as error:
                 (folder / "unsupported.txt").write_text(str(error) + "\n")
                 for plan in plans:
@@ -164,7 +170,9 @@ def build(args):
             folder = out / "probes" / item["name"]
             folder.mkdir(parents=True, exist_ok=True)
             one = dict(plans[0], methods=[item])
-            (folder / "wrapper.c").write_text(net_wrapper(one, advanced))
+            wrapper = (net_wrapper(one, advanced) if one["ops_type"] == "net_device_ops"
+                       else block_wrapper(one))
+            (folder / "wrapper.c").write_text(wrapper)
             target_ir = [ir for ir in method_ir
                          if ir.parent.name == item["target"]]
             try:

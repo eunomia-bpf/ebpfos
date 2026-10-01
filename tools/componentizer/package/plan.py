@@ -25,7 +25,7 @@ def planner_table(contract, table):
 def source_table(source, table):
     """Discover a table omitted from P's selected four-object cut."""
     text = Path(source).read_text()
-    match = re.search(r"\bstruct\s+(\w+)\s+" + re.escape(table) +
+    match = re.search(r"\bstruct\s+(\w+)\s+(?:__\w+\s+)*" + re.escape(table) +
                       r"\s*=\s*\{(.*?)\n\};", text, re.S)
     if not match:
         raise ValueError(f"cannot find initializer for {table} in {source}")
@@ -59,7 +59,8 @@ def resolve(btf, contract, table, route_header, source=None):
         origin = "planner"
     methods = route_methods(route_header)
     resolved = []
-    for member in btf.ops(struct_name):
+    selected = set(methods) | {"ndo_" + name for name in methods}
+    for member in btf.ops(struct_name, selected):
         target = slots.get(member["slot"], {}).get("target") if slots is not None else targets.get(member["name"])
         if not target:
             continue

@@ -81,6 +81,37 @@ char LICENSE[] SEC("license") = "GPL";
 '''
 
 
+def block_wrapper(plan):
+    """Adapters for the two published block route frame layouts."""
+    ops_type = plan["ops_type"]
+    if ops_type == "block_device_operations":
+        member, result, args, input_size = "submit_bio", "void", "void *", 16
+        statement = "{target}(handle);\n        frame->status = 0;"
+    elif ops_type == "blk_mq_ops":
+        member, result, args, input_size = "queue_rq", "unsigned char", "void *, void *", 24
+        statement = "frame->status = {target}(handle, handle);"
+    else:
+        raise ValueError(f"no block frame ABI for {ops_type}")
+    methods = plan["methods"]
+    if len(methods) != 1 or methods[0]["name"] != member:
+        raise ValueError(f"expected one {ops_type}.{member} route method")
+    target = methods[0]["target"]
+    return FRAME + f'''extern {result} {target}({args});
+SEC("syscall/ebpfos_component_call")
+int ops_provider(struct frame *frame)
+{{
+    if (frame->version != 1 || !frame->object_id ||
+        frame->method_id != {methods[0]['method_id']} ||
+        frame->input_size != {input_size}) return 22;
+    void *handle = (void *)(unsigned long)frame->object_id;
+    {statement.format(target=target)}
+    frame->output_size = 0;
+    return 0;
+}}
+char LICENSE[] SEC("license") = "GPL";
+'''
+
+
 def file_wrapper(plans, handle_base):
     """One provider dispatches a contiguous group of file-class handles."""
     by_id = {}

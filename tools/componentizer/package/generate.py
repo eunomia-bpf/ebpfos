@@ -7,7 +7,7 @@ from pathlib import Path
 
 from btf import BTF
 from plan import resolve
-from wrapper import file_wrapper, net_wrapper
+from wrapper import block_wrapper, file_wrapper, net_wrapper
 
 
 def main():
@@ -21,8 +21,6 @@ def main():
     parser.add_argument("--route-header", type=Path, required=True)
     parser.add_argument("--handle-base", type=lambda value: int(value, 0),
                         help="first object handle for grouped file classes")
-    parser.add_argument("--method", action="append",
-                        help="route member to include; default is every planned member")
     parser.add_argument("--advanced-native", action="store_true",
                         help="net xmit uses the registered native handle in advanced receive mode")
     parser.add_argument("--out", type=Path, required=True)
@@ -33,13 +31,6 @@ def main():
              for table in args.table]
     if len({plan["ops_type"] for plan in plans}) != 1:
         parser.error("grouped tables must share one ops type")
-    if args.method:
-        selected = set(args.method)
-        for plan in plans:
-            plan["methods"] = [item for item in plan["methods"]
-                               if item["name"].removeprefix("ndo_") in selected]
-            plan["method_mask"] = sum(1 << item["method_id"]
-                                      for item in plan["methods"])
     result = dict(plans[0])
     if len(plans) > 1:
         result["tables"] = [plan["table"] for plan in plans]
@@ -53,6 +44,8 @@ def main():
     elif result["ops_type"] == "file_operations" and args.handle_base is not None:
         wrapper = file_wrapper(plans, args.handle_base)
         result["handle_base"] = args.handle_base
+    elif result["ops_type"] in ("block_device_operations", "blk_mq_ops") and len(plans) == 1:
+        wrapper = block_wrapper(plans[0])
     else:
         wrapper = None
     (args.out / "package-plan.json").write_text(json.dumps(result, indent=2) + "\n")

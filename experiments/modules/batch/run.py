@@ -245,7 +245,7 @@ def fixture_package(fixture, candidates, run, build, btf):
         if len(tables) != 1:
             raise ValueError(f"expected one {ops_type} table in {source}: {tables}")
     route = {"file_operations": "fops", "net_device_ops": "netdev",
-             "blk_mq_ops": "mqops"}[ops_type]
+             "block_device_operations": "bops", "blk_mq_ops": "mqops"}[ops_type]
     folder = run / "packages" / fixture["name"]
     folder.mkdir(parents=True, exist_ok=True)
     command = [sys.executable,
@@ -282,6 +282,28 @@ def check_module_versions(candidates, build):
         if vermagic != release:
             raise RuntimeError(f"incoherent shared build: {module} has {vermagic}; "
                                f"boot image expects {release}")
+
+
+def candidate_package(row, source, run, build, btf):
+    """Probe a non-fixture candidate with the same generated package path."""
+    if row["kind"] == "file_class":
+        ops_type = "file_operations"
+    else:
+        import yaml
+        objects = yaml.safe_load((ROOT / "experiments/p-planner/contract.yaml")
+                                 .read_text())["objects"].values()
+        types = {entry["type"].removeprefix("struct.") for item in objects
+                 if item.get("source") == source
+                 for entry in item.get("entry_slots", [])}
+        if len(types) != 1:
+            return None, None
+        ops_type = types.pop()
+    fixture = {"name": row["object"].replace("/", "_").replace(":", "_"),
+               "targets": {row["object"]: ""}, "ops_type": ops_type}
+    if ops_type == "file_operations":
+        fixture["handle_base"] = "0xe4000001"
+    package = fixture_package(fixture, [row], run, build, btf)
+    return package, run / "packages" / fixture["name"]
 
 
 def run_fixture(fixture, run, build, package=None):
@@ -420,10 +442,20 @@ def main():
             if class_folder != folder:
                 result["evidence"] += ";" + str(class_folder.relative_to(ROOT))
             result["first_failure"] = class_problem
-        if not fixture and result["tu_compile"] == "pass" and not result["first_failure"]:
-            reason, probe_folder = probe_package(row, source, build, plugin, config, run)
-            result["first_failure"] = reason
-            result["evidence"] += ";" + str(probe_folder.relative_to(ROOT))
+        if not fixture and result["tu_compile"] == "pass":
+            if args.generated_packages:
+                package, package_folder = candidate_package(row, source, run, build, btf)
+                if package_folder:
+                    result["evidence"] += ";" + str(package_folder.relative_to(ROOT))
+                result["package_compile"] = "pass" if package else "fail"
+                if package:
+                    result["first_failure"] = result["first_failure"] or "no_live_oracle"
+                elif not result["first_failure"]:
+                    result["first_failure"] = "generated_package_build"
+            elif not result["first_failure"]:
+                reason, probe_folder = probe_package(row, source, build, plugin, config, run)
+                result["first_failure"] = reason
+                result["evidence"] += ";" + str(probe_folder.relative_to(ROOT))
         if fixture and fixture["name"] in fixture_results:
             code, guest, runner = fixture_results[fixture["name"]]
             fixture_folder = run / (fixture["name"] + "-kvm")
