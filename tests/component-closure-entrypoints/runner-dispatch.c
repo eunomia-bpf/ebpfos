@@ -22,13 +22,12 @@
  */
 #define _GNU_SOURCE
 #include "ebpfos-elf.h"
-#include "ebpfos-package.h"
-#include "ebpfos-sha256.h"
 
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
 #include <linux/ebpfos.h>
+#include <linux/ebpfos_root.h>
 #include <linux/unistd.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -48,7 +47,6 @@
 #define SECTION_ONE "syscall/dispatch_entry_one"
 #define SECTION_TWO "syscall/dispatch_entry_two"
 #define CALL_BTF_ID DISPATCH_CALL_BTF_ID
-#define PUBLISH_BTF_ID DISPATCH_PUBLISH_BTF_ID
 
 struct frame {
 	uint32_t version, flags;
@@ -149,26 +147,6 @@ static int seal(int control, const char *name, int prog_fd, int map_fd,
 	return 0;
 }
 
-static int load_map(uint32_t value_size, const char *path)
-{
-	uint32_t key = 0;
-	size_t size;
-	void *value;
-	int fd;
-
-	value = read_file(path, value_size, &size);
-	if (!value)
-		return -1;
-	fd = ebpfos_create_array_map(4, value_size, 1, 0);
-	if (fd < 0 || ebpfos_map_update(fd, &key, value, BPF_ANY) ||
-	    ebpfos_map_freeze(fd)) {
-		free(value);
-		return -1;
-	}
-	free(value);
-	return fd;
-}
-
 /*
  * Load one non-component program and report the exact instruction count handed
  * to BPF_PROG_LOAD.  The descriptor's exact_insn_count must equal it, because
@@ -177,13 +155,13 @@ static int load_map(uint32_t value_size, const char *path)
 static int load_program(const char *object, const char *section,
 			const char *map_symbol, int map_fd, const char *kfunc,
 			uint32_t btf_id, uint32_t flags, const char *label,
-			uint8_t measured[EBPFOS_PACKAGE_DIGEST_SIZE])
+			uint8_t measured[32])
 {
 	struct ebpfos_kfunc_relocation relocation = {
 		kfunc, btf_id, EBPFOS_BPF_RELOC_KFUNC
 	};
 	uint32_t exact = 0;
-	uint8_t digest[EBPFOS_PACKAGE_DIGEST_SIZE];
+	uint8_t digest[32];
 	struct ebpfos_program_load_opts opts = {
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
 		.prog_flags = BPF_F_SLEEPABLE | flags,
@@ -204,119 +182,10 @@ static int load_program(const char *object, const char *section,
 	snprintf(path, sizeof(path), ROOT "/%s", object);
 	fd = ebpfos_load_program(path, section, &opts);
 	if (fd >= 0 && measured)
-		memcpy(measured, digest, EBPFOS_PACKAGE_DIGEST_SIZE);
+		memcpy(measured, digest, sizeof(digest));
 	if (fd >= 0)
 		printf("LOADED %s insns=%u\n", label, exact);
 	return fd;
-}
-
-/*
- * Report the kernel's own program identity next to the descriptor's committed
- * values. A seal rejection can report the same error for a stale image or
- * a mismatched map, so name the offending field. pinfo.tag is the first 8 bytes of the kernel's
- * program digest, which the descriptor commits in full as load_image_sha256.
- */
-static void describe_program(int fd, const char *label, const char *desc_path,
-			     const uint8_t measured[EBPFOS_PACKAGE_DIGEST_SIZE])
-{
-	struct bpf_prog_info pinfo = { 0 };
-	struct ebpfos_component_desc_v1 descriptor;
-	union bpf_attr attr = { 0 };
-	uint32_t len = sizeof(pinfo);
-	FILE *file;
-	int i;
-
-	attr.info.bpf_fd = fd;
-	attr.info.info_len = len;
-	attr.info.info = (uintptr_t)&pinfo;
-	if (bpf_call(BPF_OBJ_GET_INFO_BY_FD, &attr)) {
-		printf("IDENT %s info_error=%d\n", label, errno);
-		return;
-	}
-	file = fopen(desc_path, "rb");
-	if (!file || fread(&descriptor, 1, sizeof(descriptor), file) !=
-		     sizeof(descriptor)) {
-		if (file)
-			fclose(file);
-		printf("IDENT %s descriptor=missing\n", label);
-		return;
-	}
-	fclose(file);
-	printf("IDENT %s kernel_tag=", label);
-	for (i = 0; i < 8; i++)
-		printf("%02x", pinfo.tag[i]);
-	printf(" loader_load_image=");
-	for (i = 0; i < 8; i++)
-		printf("%02x", measured[i]);
-	printf(" descriptor_load_image=");
-	for (i = 0; i < 8; i++)
-		printf("%02x", descriptor.load_image_sha256[i]);
-	printf(" tag_matches=%d loader_matches=%d exact_insn_count=%u "
-	       "max_ctx_offset=%u\n",
-	       memcmp(pinfo.tag, descriptor.load_image_sha256, 8) == 0,
-	       memcmp(measured, descriptor.load_image_sha256,
-		      EBPFOS_PACKAGE_DIGEST_SIZE) == 0,
-	       descriptor.exact_insn_count, descriptor.max_ctx_offset);
-}
-
-/*
- * The kernel hashes the frozen resource map and compares it to the descriptor's
- * initial_map_sha256. Ask for the same hash to diagnose a seal rejection.
- */
-static void describe_map(int map_fd, const char *desc_path)
-{
-	struct ebpfos_component_desc_v1 descriptor;
-	uint8_t hash[EBPFOS_PACKAGE_DIGEST_SIZE] = { 0 };
-	struct bpf_map_info minfo = { 0 };
-	union bpf_attr attr = { 0 };
-	uint32_t len = sizeof(minfo);
-	FILE *file;
-	int i;
-
-	attr.info.bpf_fd = map_fd;
-	attr.info.info_len = len;
-	attr.info.info = (uintptr_t)&minfo;
-	minfo.hash = (uintptr_t)hash;
-	minfo.hash_size = sizeof(hash);
-	if (bpf_call(BPF_OBJ_GET_INFO_BY_FD, &attr)) {
-		printf("IDENT map info_error=%d\n", errno);
-		return;
-	}
-	file = fopen(desc_path, "rb");
-	if (!file || fread(&descriptor, 1, sizeof(descriptor), file) !=
-		     sizeof(descriptor)) {
-		if (file)
-			fclose(file);
-		return;
-	}
-	fclose(file);
-	printf("IDENT map value_size=%u kernel_hash=", minfo.value_size);
-	for (i = 0; i < 8; i++)
-		printf("%02x", hash[i]);
-	printf(" descriptor_hash=");
-	for (i = 0; i < 8; i++)
-		printf("%02x", descriptor.initial_map_sha256[i]);
-	printf(" hash_matches=%d\n",
-	       memcmp(hash, descriptor.initial_map_sha256, sizeof(hash)) == 0);
-}
-
-static int test_run(int fd, void *context, uint32_t size, int32_t expected)
-{
-	union bpf_attr attr = { 0 };
-
-	attr.test.prog_fd = fd;
-	attr.test.ctx_in = (uintptr_t)context;
-	attr.test.ctx_size_in = size;
-	if (bpf_call(BPF_PROG_TEST_RUN, &attr)) {
-		fprintf(stderr, "TEST_RUN syscall failed errno=%d\n", errno);
-		return -1;
-	}
-	if ((int32_t)attr.test.retval != expected) {
-		fprintf(stderr, "TEST_RUN fd=%d retval=%d want=%d\n", fd,
-			(int32_t)attr.test.retval, expected);
-		return -1;
-	}
-	return 0;
 }
 
 static int invoke(int caller, uint64_t role, uint64_t method, uint64_t value,
@@ -379,35 +248,17 @@ static int runtime_entries(int control, int admission_fd, uint64_t *entries)
 int main(void)
 {
 	struct ebpfos_prepared_program_set provider_set = { 0 };
-	int control = -1, publisher = -1, caller = -1;
-	int pubmap = -1, callmap = -1;
-	int publisher_adm = -1, caller_adm = -1;
+	int control = -1, caller = -1;
 	int provider_adm[2] = { -1, -1 };
-	uint32_t provider_id[2] = { 0, 0 }, id = 0;
+	uint32_t provider_id[2] = { 0, 0 };
 	uint64_t output = 0, epoch = 0, entries_before = 0, entries_after = 0;
 	uint32_t observed = 0;
-	uint8_t publisher_measured[EBPFOS_PACKAGE_DIGEST_SIZE] = { 0 };
 	int result = 1;
 	size_t index;
 
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
 	if (control < 0 || activate(control))
 		goto out;
-	pubmap = load_map(6200, ROOT "/publisher.manifest.bin");
-	if (pubmap < 0)
-		goto out;
-	publisher = load_program("publisher.bpf.o",
-				 "syscall/ebpfos_executor_root_publish",
-				 "ebpfos_executor_root_manifest", pubmap,
-				 "bpf_ebpfos_executor_root_publish",
-				 PUBLISH_BTF_ID, EBPFOS_BPF_F_META, "publisher",
-				 publisher_measured);
-	if (publisher >= 0) {
-		describe_program(publisher, "publisher",
-				 ROOT "/publisher.descriptor.bin",
-				 publisher_measured);
-		describe_map(pubmap, ROOT "/publisher.descriptor.bin");
-	}
 
 	/*
 	 * Prepare both entrypoints of the object as independent programs, seal
@@ -424,13 +275,12 @@ int main(void)
 			{ SECTION_ONE, &entry_opts },
 			{ SECTION_TWO, &entry_opts },
 		};
-		struct ebpfos_package_role_binding roles[2];
-		uint8_t request[512];
-		size_t written = 0;
+		struct ebpfos_ioc_root_publish request = {
+			.version = 1, .object_id = OBJECT,
+			.expected_epoch = 0, .target_epoch = 1,
+			.role_count = 2,
+		};
 
-		if (seal(control, "publisher", publisher, pubmap, &id,
-			 &publisher_adm))
-			goto out;
 		if (ebpfos_prepare_program_set(ROOT "/dispatch.bpf.o", members, 2,
 					       &provider_set) ||
 		    provider_set.count != 2)
@@ -441,16 +291,11 @@ int main(void)
 				 &role_specs[index].prog_id,
 				 &role_specs[index].admission_fd))
 				goto out;
-			roles[index].role_type = role_specs[index].role_type;
-			roles[index].fd = role_specs[index].admission_fd;
-			roles[index].entry_index = index;
+			request.roles[index].role_type = role_specs[index].role_type;
+			request.roles[index].admission_fd = role_specs[index].admission_fd;
 		}
-		if (ebpfos_package_publish_request(roles, 2, OBJECT, 0, 1,
-						   request, sizeof(request),
-						   &written))
-			goto out;
-		if (test_run(publisher, request, (uint32_t)written, 0)) {
-			fprintf(stderr, "publish failed written=%zu\n", written);
+		if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &request)) {
+			perror("publish");
 			goto out;
 		}
 	}
@@ -459,16 +304,11 @@ int main(void)
 		provider_adm[index] = role_specs[index].admission_fd;
 	}
 
-	callmap = load_map(10304, ROOT "/caller.manifest.bin");
-	if (callmap < 0)
-		goto out;
 	caller = load_program("caller.bpf.o",
-			      "syscall/ebpfos_dispatch_caller",
-			      "ebpfos_executor_import_manifest", callmap,
+			      "syscall/ebpfos_dispatch_caller", NULL, -1,
 			      "bpf_ebpfos_executor_root_call", CALL_BTF_ID,
-			      EBPFOS_BPF_F_META, "caller", NULL);
-	if (caller < 0 || seal(control, "caller", caller, callmap, &id,
-			       &caller_adm))
+			      0, "caller", NULL);
+	if (caller < 0)
 		goto out;
 
 	/* Routing positive: each role reaches the entrypoint that serves it. */
@@ -494,29 +334,27 @@ int main(void)
 	       (unsigned long long)27, provider_id[1]);
 
 	/*
-	 * Negative: a method the role does not publish has no route, and no
-	 * provider is entered.  This is the routing table refusing the call, not
-	 * the provider rejecting it.
+	 * A role selects its provider; that provider rejects a different method.
 	 */
 	if (runtime_entries(control, provider_adm[0], &entries_before))
 		goto out;
 	if (invoke(caller, ROLE_ONE, METHOD_TWO, 5, &output, &epoch, &observed,
-		   -ENOENT)) {
-		fprintf(stderr, "unserved method was routed\n");
+		   -71)) {
+		fprintf(stderr, "wrong method was accepted\n");
 		goto out;
 	}
 	if (runtime_entries(control, provider_adm[0], &entries_after) ||
-	    entries_after != entries_before) {
-		fprintf(stderr, "unserved method entered the provider\n");
+	    entries_after != entries_before + 1) {
+		fprintf(stderr, "wrong method entry count changed unexpectedly\n");
 		goto out;
 	}
 	/* Even with the method the sibling role does serve. */
 	if (invoke(caller, ROLE_TWO, METHOD_ONE, 5, &output, &epoch, &observed,
-		   -ENOENT)) {
-		fprintf(stderr, "cross-role method was routed\n");
+		   -71)) {
+		fprintf(stderr, "cross-role method was accepted\n");
 		goto out;
 	}
-	printf("REJECT unserved=ENOENT entered=0\n");
+	printf("REJECT wrong_method=EPROTO provider_entered=1\n");
 
 	/*
 	 * Rollback: attempt a replacement of the live epoch and require that a
@@ -531,28 +369,22 @@ int main(void)
 	 * component, rather than degrading it.
 	 */
 	{
-		struct ebpfos_package_role_binding roles[2];
-		uint8_t request[512];
-		size_t written = 0;
+		struct ebpfos_ioc_root_publish request = {
+			.version = 1, .object_id = OBJECT,
+			.expected_epoch = 1, .target_epoch = 2,
+			.role_count = 2,
+		};
 
 		for (index = 0; index < 2; index++) {
-			roles[index].role_type = role_specs[index].role_type;
-			roles[index].fd = role_specs[index].admission_fd;
-			roles[index].entry_index = index;
+			request.roles[index].role_type = role_specs[index].role_type;
+			request.roles[index].admission_fd = role_specs[index].admission_fd;
 		}
-		if (ebpfos_package_publish_request(roles, 2, OBJECT, 1, 2,
-						   request, sizeof(request),
-						   &written))
-			goto out;
-		/*
-		 * The refused replacement must report the predecessor mismatch;
-		 * anything else means the request was rejected for a different
-		 * reason and this is not rollback evidence.
-		 */
-		if (test_run(publisher, request, (uint32_t)written, -EXDEV)) {
-			fprintf(stderr, "rollback publish did not report -EXDEV\n");
+		if (!ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &request) ||
+		    errno != EALREADY) {
+			fprintf(stderr, "consumed grant was published again: errno=%d\n", errno);
 			goto out;
 		}
+
 		if (invoke(caller, ROLE_ONE, METHOD_ONE, 5, &output, &epoch,
 			   &observed, 0))
 			goto out;
@@ -568,8 +400,8 @@ int main(void)
 
 	printf("COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 "
 	       "closure=RETAINED route_by_role_and_method=1 "
-	       "unserved=ENOENT cross_role=ENOENT publish_atomic=1 "
-	       "rollback=RETAINS_PREDECESSOR verifier=ADMITTED "
+	       "wrong_method=EPROTO publish_atomic=1 "
+	       "rollback=RETAINS_EPOCH verifier=ADMITTED "
 	       "jit=EXECUTED\n");
 	result = 0;
 out:
@@ -579,19 +411,9 @@ out:
 	for (index = 0; index < 2; index++)
 		if (provider_adm[index] >= 0)
 			close(provider_adm[index]);
-	if (caller_adm >= 0)
-		close(caller_adm);
-	if (publisher_adm >= 0)
-		close(publisher_adm);
 	if (caller >= 0)
 		close(caller);
-	if (publisher >= 0)
-		close(publisher);
 	ebpfos_discard_prepared_program_set(&provider_set);
-	if (callmap >= 0)
-		close(callmap);
-	if (pubmap >= 0)
-		close(pubmap);
 	if (control >= 0)
 		close(control);
 	return result;

@@ -15,7 +15,6 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests/component-call-execution"))
-from elf_image import parse_elf
 
 REALM = bytes.fromhex("43414c4c455845435554494f4e303031")
 KERNEL_ABI = bytes.fromhex(
@@ -68,31 +67,6 @@ def p32(b, o, v):
 
 def p64(b, o, v):
     struct.pack_into("<Q", b, o, v)
-
-
-def load_image_from_disk(path, section, relocations):
-    """Image digest/count for a program whose relocations are all map/kfunc.
-
-    Component entrypoints do not use this path: their identity is measured by
-    the loader itself and read from the package manifest, because only the
-    loader knows which helper closure an entry retains.
-    """
-    parsed = parse_elf(path)
-    sec = parsed["section_by_name"][section]
-    image = bytearray(parsed["data"][sec["offset"]:sec["offset"] + sec["size"]])
-    for rel in parsed["relocations"]:
-        if rel["target_index"] != sec["index"]:
-            continue
-        kind, value = relocations[rel["symbol"].encode()]
-        off = rel["offset"]
-        if kind == "map":
-            image[off + 1] = (image[off + 1] & 0x0F) | 0x10
-            struct.pack_into("<i", image, off + 4, 0)
-            struct.pack_into("<i", image, off + 12, 0)
-        else:
-            image[off + 1] = (image[off + 1] & 0x0F) | 0x20
-            struct.pack_into("<i", image, off + 4, value)
-    return hashlib.sha256(image).digest(), len(image) // 8
 
 
 def policy():
@@ -197,16 +171,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--objects", type=pathlib.Path, required=True)
     ap.add_argument("--output", type=pathlib.Path, required=True)
-    ap.add_argument("--call-btf-id", type=int, required=True)
-    ap.add_argument("--publish-btf-id", type=int, required=True)
-    ap.add_argument("--import-manifest", type=pathlib.Path, required=True)
     ap.add_argument("--package-manifest", type=pathlib.Path, required=True)
     # Measured by the loader's own builder; the kernel re-measures at seal and
     # compares, so these cannot be recomputed here.
-    ap.add_argument("--caller-insns", type=int, required=True)
-    ap.add_argument("--caller-digest", required=True)
-    ap.add_argument("--publisher-insns", type=int, required=True)
-    ap.add_argument("--publisher-digest", required=True)
     a = ap.parse_args()
     a.output.mkdir()
 
@@ -216,13 +183,6 @@ def main():
 
     contract = h("dispatch-contract")
     proto = h("dispatch-prototype")
-
-    # The import manifest is produced from the package manifest, not written
-    # here; this builder only delivers it and binds the caller to its digest.
-    imp = a.import_manifest.read_bytes()
-    if len(imp) != 10304:
-        raise SystemExit(f"import manifest size {len(imp)} != 10304")
-    (a.output / "caller.manifest.bin").write_bytes(imp)
 
     # Each entrypoint is its own component role; both share contract and
     # prototype, so the import table can describe either with one ceiling.
@@ -259,71 +219,7 @@ def main():
                 (a.objects / "dispatch.bpf.o").read_bytes()).digest())
         (a.output / f"{name}.descriptor.bin").write_bytes(value)
 
-    call_n = a.caller_insns
-    call_img = bytes.fromhex(a.caller_digest)
-    caller = descriptor(
-        "caller", pd, call_img, call_n, domain=2, use=11,
-        provider_type=0x43414C4C45520001, abi=IMPORT_ABI, context=304,
-        schema=IMPORT_SCHEMA, initial=hashlib.sha256(imp).digest(),
-        value_size=len(imp), capability=AUTHORITY, effect=EFFECT,
-        exact_insn=a.caller_insns, image_hex=a.caller_digest,
-        capability_extra=EBPFOS_COMPONENT_F_TEST_ONLY,
-        elf_digest=hashlib.sha256(
-            (a.objects / "caller-dispatch.bpf.o").read_bytes()).digest())
-    (a.output / "caller.descriptor.bin").write_bytes(caller)
-
-    pub_n = a.publisher_insns
-    pub_img = bytes.fromhex(a.publisher_digest)
-    # One manifest role per published role: the kernel validates each entry
-    # against the sealed provider's own identity, so both roles are emitted at
-    # their exact struct offsets rather than at one hand-placed block.
-    root = bytearray(6200)
-    p32(root, 0, 1)
-    p32(root, 4, 2)
-    p64(root, 8, OBJECT)
-    # The kernel requires the manifest ceiling to equal the union of the role
-    # authorities it measures; these roles issue no KOperation call, so the
-    # measured union is zero and the manifest must say zero.
-    p64(root, 16, 0)
-    contents = []
-    base = 24
-    for offset, name, role in ((0, "entry-one", 0x43414C4C524F4C45),
-                               (1, "entry-two", 0x43414C4C524F4C46)):
-        at = base + offset * 96
-        desc = (a.output / f"{name}.descriptor.bin").read_bytes()
-        content = hashlib.sha256(b"eBPFOS-content-v1\0" + desc).digest()
-        contents.append(content)
-        p64(root, at, role)
-        p64(root, at + 8, PROVIDER_TYPE)
-        p64(root, at + 16, SCHEMA)
-        p64(root, at + 24, ROLE_AUTHORITY)
-        root[at + 32:at + 64] = content
-        root[at + 64:at + 96] = contract
-    # platform_digest trails the 64 role slots
-    plat = 24 + 64 * 96
-    root[plat:plat + 32] = h("dispatch-platform")
-    (a.output / "publisher.manifest.bin").write_bytes(root)
-
-    role_count = len(entries)
-    publish_bytes = PUBLISH_HEADER_BYTES + role_count * PUBLISH_ROLE_BYTES
-    publisher = descriptor(
-        "publisher", pd, pub_img, pub_n, domain=2, use=10,
-        provider_type=PUBLISHER_TYPE, abi=ROOT_ABI, context=publish_bytes,
-        schema=ROOT_SCHEMA, initial=hashlib.sha256(root).digest(),
-        value_size=len(root), component_id=ROLE_ID,
-        capability=EBPFOS_EXECUTOR_ROOT_PUBLISH_CAPABILITY,
-        effect=EBPFOS_EXECUTOR_ROOT_PUBLISH_EFFECT,
-        exact_insn=a.publisher_insns, image_hex=a.publisher_digest,
-        capability_extra=EBPFOS_COMPONENT_F_TEST_ONLY,
-        elf_digest=hashlib.sha256(
-            (a.objects / "publisher.bpf.o").read_bytes()).digest())
-    (a.output / "publisher.descriptor.bin").write_bytes(publisher)
-
-    print("DISPATCH_PACKAGE_BUILD_PASS roles=%d publish_bytes=%d "
-          "entry_insns=%s caller_insns=%d publisher_insns=%d" % (
-              role_count, publish_bytes,
-              ",".join(str(item[2]) for item in entries), call_n, pub_n))
-
+    print("DISPATCH_PACKAGE_BUILD_PASS roles=%d" % len(entries))
 
 if __name__ == "__main__":
     main()
