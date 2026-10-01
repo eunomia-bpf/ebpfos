@@ -13,27 +13,21 @@
 - Real 4-vCPU `make kvm-test`: 7/7 PASS at
   `results/kvm-test-20261001T232900Z/`; build log at
   `results/r-state-seed-20261001/make-kvm-test.log`.
-- Active call package generation now emits only the typed ABI descriptor and
-  initial state. Targeted call, noop and stateful replace guests passed at
-  `results/r-minimal-descriptor-20261001/` on the last built KVM image.
-- Two roles from one ELF now publish and route with the same minimal descriptor
-  in KVM; raw guest output is `results/r-direct-dispatch-20261001/guest2/`.
-- Closure host extraction and the retained `run-kvm.sh package` entry pass
-  with direct publication; raw logs: `results/r-closure-retained-20261001/`.
+- The last built pinned image also ran the seven guests 7/7 after the loader
+  relocation change: `results/r-relocation-options-20261001/guest/`.
+- Call, noop, replacement and two-role packages use minimal typed descriptors
+  and direct publication. Closure and ELF host checks pass at
+  `results/r-relocation-options-20261001/`.
 - Deleted unused package/JSON/continuation identity tooling and its old
   closure fixtures; `make component-closure-entrypoints-check` still passes.
 - Removed the unused ELF artifact digest/manifest/policy callback path while
   keeping image measurements as optional loader diagnostics;
   `make elf-program-set-check` passes.
-- Removed the dead BPF manifest publisher and duplicate load-identity test;
-  active call tests now name the eight-byte map seed `provider.state.bin`.
-- `ebpfosctl status` reports UAPI fields without rejecting optional features;
-  CLI build: `results/r-ctl-status-20261001/build.log`.
+- The ELF loader accepts shared map/kfunc declaration lists with unused
+  entries, including more than 64 kfunc names; unresolved relocations still
+  fail. Active map seeds are state data, not manifests.
 - BTF-generated struct_ops candidates for `file_operations` and
   `net_device_ops` do not load (`ENOTSUPP`); L1 remains the recommended route.
   KVM comparison is in `runtime/structops-eval/README.md`.
-- `docs/component-model.md` and `docs/design.md` now describe direct
-  publication, the state lease, stock verification and kernel-side routing.
-- The seven-test suite includes two-role direct publication and refused
-  replacement. Next: audit remaining active loader/control-plane code for
-  obsolete signed-admission assumptions without changing verifier behavior.
+- Next: audit remaining active control-plane code for obsolete signed-admission
+  assumptions without changing verifier behavior.

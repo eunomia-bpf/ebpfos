@@ -81,9 +81,9 @@ int ebpfos_measure_load_image(const void *instructions, size_t instruction_count
 
 /*
  * Load one ELF program section.  The deliberately narrow relocation path
- * accepts references to one caller-created map identity and a finite exact set
- * of caller-resolved vmlinux kfunc identities. A program may reference that
- * same map more than once; every relocation must name one declared identity.
+ * resolves map and vmlinux kfunc relocations from caller-supplied symbol/FD
+ * and symbol/BTF-ID lists. A caller may share the lists across entrypoints;
+ * every relocation in the selected entrypoint must still resolve.
  */
 int ebpfos_load_program(const char *path, const char *section,
 			const struct ebpfos_program_load_opts *opts);

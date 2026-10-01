@@ -14,6 +14,9 @@ mkdir -p "$out"
 clang -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wall -Wextra -Werror \
 	-c "$root/tests/component-closure-entrypoints/clokvm.bpf.c" \
 	-o "$out/clokvm.bpf.o"
+clang -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wall -Wextra -Werror \
+	-c "$root/tests/component-closure-entrypoints/caller-dispatch.bpf.c" \
+	-o "$out/caller-dispatch.bpf.o"
 
 # The object must carry one shared closure and two entrypoints, so the test
 # cannot pass by the compiler inlining every helper into its caller.
@@ -29,7 +32,7 @@ test "$helpers" = 2
 cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
 	"$root/tests/component-closure-entrypoints/test-closure.c" \
 	"$root/cmd/ebpfos-sha256.c" -o "$tmp/test-closure"
-"$tmp/test-closure" "$out/clokvm.bpf.o"
+"$tmp/test-closure" "$out/clokvm.bpf.o" "$out/caller-dispatch.bpf.o"
 
 # The direct two-role guest runner must still link against the current UAPI.
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \

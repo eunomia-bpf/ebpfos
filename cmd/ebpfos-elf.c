@@ -688,15 +688,6 @@ static int patch_relocations(const void *data, size_t size,
 			     const struct ebpfos_program_load_opts *opts)
 {
 	unsigned int i;
-	unsigned int map_patched = 0;
-	unsigned int kfunc_patched = 0;
-	uint64_t kfunc_seen = 0;
-	uint64_t kfunc_required;
-
-	if (opts->kfunc_count > 64)
-		return -1;
-	kfunc_required = opts->kfunc_count == 64 ? UINT64_MAX :
-		((1ULL << opts->kfunc_count) - 1);
 
 	for (i = 0; i < header->e_shnum; i++) {
 		const Elf64_Shdr *relocations = &sections[i];
@@ -800,7 +791,6 @@ static int patch_relocations(const void *data, size_t size,
 				map_insn[0].src_reg = BPF_PSEUDO_MAP_FD;
 				map_insn[0].imm = map_fd;
 				map_insn[1].imm = 0;
-				map_patched++;
 			} else if (type == R_BPF_64_32 && opts->kfuncs &&
 				   opts->kfunc_count &&
 				   symbol->st_shndx == SHN_UNDEF) {
@@ -845,8 +835,6 @@ static int patch_relocations(const void *data, size_t size,
 						BPF_PSEUDO_KFUNC_CALL;
 				}
 				call_insn[0].imm = opts->kfuncs[kfunc_index].btf_id;
-				kfunc_patched++;
-				kfunc_seen |= 1ULL << kfunc_index;
 			} else if (type == R_BPF_64_32 && image_section_count > 1 &&
 				   symbol->st_shndx ==
 					image_sections[1].index) {
@@ -888,10 +876,7 @@ static int patch_relocations(const void *data, size_t size,
 			}
 		}
 	}
-	return ((opts->map_symbol || opts->map_count) ? !map_patched : map_patched) ||
-	       (opts->kfunc_count ? !kfunc_patched ||
-				      kfunc_seen != kfunc_required :
-				     kfunc_patched) ? -1 : 0;
+	return 0;
 }
 
 int ebpfos_measure_load_image(const void *image, size_t instruction_count,

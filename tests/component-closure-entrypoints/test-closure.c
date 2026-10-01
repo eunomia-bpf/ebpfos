@@ -137,8 +137,9 @@ int main(int argc, char **argv)
 	static const size_t nested_and_base[] =
 		{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
-	if (argc != 2) {
-		fprintf(stderr, "usage: %s <clokvm.bpf.o>\n", argv[0]);
+	if (argc != 3) {
+		fprintf(stderr, "usage: %s <clokvm.bpf.o> <caller-dispatch.bpf.o>\n",
+			argv[0]);
 		return 1;
 	}
 	read_object(argv[1]);
@@ -146,6 +147,26 @@ int main(int argc, char **argv)
 		sizeof(base_only) / sizeof(base_only[0]));
 	extract(ENTRY_TWO, 2, NESTED_INSNS + BASE_INSNS, nested_and_base,
 		sizeof(nested_and_base) / sizeof(nested_and_base[0]));
+	/* Shared relocation lists can contain imports used by other entrypoints.
+	 * The selected closure only needs its own relocations to resolve. */
+	{
+		struct ebpfos_kfunc_relocation imports[65] = {
+			{ .symbol = "other_entry_import", .btf_id = 1 },
+		};
+		struct ebpfos_program_load_opts opts = {
+			.map_symbol = "other_entry_map",
+			.map_fd = 3,
+			.kfuncs = imports,
+			.kfunc_count = 65,
+		};
+		struct bpf_insn *image = NULL;
+		size_t count = 0;
+
+		assert(!ebpfos_build_program_image(object_image, object_size,
+			"closure", ENTRY_ONE, &opts, &image, &count));
+		assert(image && count > BASE_INSNS);
+		free(image);
+	}
 
 	/*
 	 * The negative this change is about: an entry must not graft the whole
@@ -198,8 +219,23 @@ int main(int argc, char **argv)
 		}
 	}
 
+	/* A real import in the selected entrypoint still needs a binding. */
+	free(object_image);
+	read_object(argv[2]);
+	{
+		const struct ebpfos_program_load_opts opts = { .map_fd = -1 };
+		struct bpf_insn *image = NULL;
+		size_t count = 0;
+
+		assert(ebpfos_build_program_image(object_image, object_size,
+			"caller", "syscall/ebpfos_dispatch_caller", &opts,
+			&image, &count) == -1);
+		assert(errno == ENOEXEC && !image);
+	}
+
 	printf("COMPONENT_CLOSURE_ENTRYPOINTS_HOST_PASS "
 	       "entry_one_helpers=1 entry_two_helpers=2 shared_helper=1 "
-	       "unreachable_excluded=1 fail_closed=1\n");
+	       "unreachable_excluded=1 fail_closed=1 "
+	       "unused_imports_allowed=1 unresolved_import_rejected=1\n");
 	return 0;
 }
