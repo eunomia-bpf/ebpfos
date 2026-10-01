@@ -32,9 +32,9 @@
   entries) and return to native (native count 32). The same image reran HPET.
   Raw: `results/m3-vconsole-live-20261001T211758Z/`; cost and boundary:
   `virtio-console-summary.md`. Zero new effects or arch headers.
-- All restricted providers used the stock verifier. Arena isolation was not
-  used. No verifier semantics, limits or bytecode structure changed.
-- Virtqueue scan: 12 callbacks; nine compile with IR registration stores,
-  three lack Kbuild commands. Eight need import binding and live validation.
-  Raw: `results/m3-vq-inventory-20261001/automated/`; summary:
-  `virtqueue-inventory-summary.md`. Next: source-matched effect and live route.
+- Stock verifier throughout; no arena isolation, verifier changes or bytecode hiding.
+- Virtqueue scan: nine callbacks have IR stores in the shared config; three
+  lack Kbuild commands. Isolated Kbuild adds virtio-rng's callback store.
+  Raw: `results/m3-vq-rng-20261001/inventory/`; see
+  `virtqueue-inventory-summary.md` and `virtio-rng-selection.md`. Next:
+  generic completion effect and live owner route for virtio-rng.

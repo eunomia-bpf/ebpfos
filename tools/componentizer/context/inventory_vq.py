@@ -50,6 +50,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--source", action="append", help="limit scan to this kernel-relative C source")
     args = parser.parse_args()
     build = args.build.resolve()
     out = args.out.resolve()
@@ -62,6 +63,8 @@ def main():
     for root in DRIVER_ROOTS:
         for path in sorted((ROOT / "kernel" / root).rglob("*.c")):
             source = path.relative_to(ROOT / "kernel").as_posix()
+            if args.source and source not in args.source:
+                continue
             text = path.read_text(errors="replace")
             if not FIND_VQ.search(text):
                 continue
