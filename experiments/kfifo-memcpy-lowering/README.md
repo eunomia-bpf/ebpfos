@@ -96,3 +96,25 @@ method case, not a persistent or automatically owned object. A global high
 inline threshold is only an experimental lever; a production algorithm
 would have to choose specialization sites from ownership and range facts
 and measure its code-size cost across many methods.
+
+## Two source methods on one FIFO
+
+`run-roundtrip-kvm.sh` extracts both expanded methods from their unchanged
+Linux C closures, links them with an experiment entry at LLVM IR level,
+inlines them, and repeats generic dynamic-memcpy lowering after optimization.
+The entry writes to a 16-byte FIFO with `__kfifo_in`, reads from the **same
+FIFO** with `__kfifo_out`, and checks every returned byte plus the FIFO
+counters. The user-space runner checks the result for eight request lengths.
+
+```sh
+sh experiments/kfifo-memcpy-lowering/run-roundtrip-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-roundtrip-<run>
+```
+
+`results/kfifo-memcpy-roundtrip-20261001/` records
+`KFIFO_ROUNDTRIP_EXEC_PASS methods=2 cases=8` in four-vCPU KVM. The guest
+runner was linked from the loader source at commit `59f89c7`, copied only
+into the untracked result directory, because the shared checkout's loader
+files were being changed concurrently. The copied sources and their hashes
+are in the result. This is a two-method, one-entry, **stack-local** FIFO;
+it does not persist state across calls, migrate a live FIFO, or establish
+complete object ownership. Arena compat isolation is not involved.

@@ -5,6 +5,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 clang_build=${1:?Clang Kbuild output required}
 result=$(realpath -m "${2:?result directory required}")
 mkdir -p "$result"
+: > "$result/summary.txt"
 clang++-19 -std=c++17 -fPIC -shared -O2 \
 	$(llvm-config-19 --cxxflags) \
 	"$root/experiments/kfifo-memcpy-lowering/expand_memcpy.cpp" \
