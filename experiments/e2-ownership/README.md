@@ -122,6 +122,54 @@ whole-kernel graph; additional users in `io_uring`, drivers, modules or
 other configurations may increase the crossing count. These are lower bounds
 for this configuration and source set, not a proof of ownership isolation.
 
-No guest execution is claimed. This is a host Clang analysis; no verifier or
+Phase 1 claims no guest execution. This is a host Clang analysis; no verifier or
 arena safety claim follows from it. Arena compat components provide
 isolation, not verification.
+
+## Phase 2: LLVM IR inside Kbuild
+
+The normal Kbuild compiled seven objects from an **archive of the parent
+repository's pinned kernel gitlink** `8c22fefe7184f8e855bb08bc61dcd30fae043f5f`.
+The archive and its build are under `results/e2-ir-20261001/`. Its real
+`.config` has `CONFIG_TMPFS=y`, `CONFIG_SHMEM=y`, `CONFIG_DEBUG_INFO=y`,
+`CONFIG_KPROBES=y`, and `CONFIG_KPROBE_EVENTS=y`. The build used `LLVM=1`,
+`-j6`, `nice -n 10`, and
+`KCFLAGS=-fpass-plugin=/workspaces/repository/results/e2-ir-20261001/ownership.so`.
+The plugin is [`ir_pass.cpp`](../../tools/ownership/ir_pass.cpp), registered at
+the LLVM new pass manager pipeline start. It reads typed GEPs and Clang TBAA
+offsets, AA alias results, MemorySSA memory-use/def classes, DWARF field
+names, `file_operations`/`pipe_buf_operations` initializers, explicit field
+address escapes, and lock/wait/RCU call sites. The operation table resolution
+is in [`ir-tables.tsv`](ir-tables.tsv). Lock scopes are *candidates* based on
+dominance and postdominance of acquire/release calls; they do not yet verify
+lock object identity or all control-flow paths.
+
+[`ir-crossings.tsv`](ir-crossings.tsv) records all classified IR memory
+operations in the owner source files; [`ir-counts.tsv`](ir-counts.tsv) separates
+TBAA/direct-pointer `exact` records from AA `may-alias` candidates. The exact
+counts are **IR memory operations**, not unique C sites or runtime calls.
+Header inline operations are excluded from these boundary counts because
+their ownership and source provenance need separate treatment.
+
+| Boundary crossing kind | Exact IR operations | May-alias candidates |
+|---|---:|---:|
+| Pipe private state used outside `fs/pipe.c` | 133 | 1,089 |
+| Pipe owner importing core objects | 59 | 563 |
+| Shmem owner importing core objects | 130 | 990 |
+| Shmem owner importing pipe state | 8 | 13 |
+
+The shmem-to-pipe eight are also included in pipe's 133 foreign operations;
+there are **322 distinct exact IR operations** across the two proposed
+boundaries. [`contract.yaml`](contract.yaml) groups them into seven typed
+transaction families: pipe ring, pipe liveness, pipe buffer transfer, file
+binding, inode mapping, folio mapping, and task context. This is a proposal,
+not a generated implementation or a proof that the operations can be made
+atomic. The AA candidates are deliberately excluded from the 322 because
+they can include false matches. Conversely, pointer flows through memory and
+indirect helpers are not completely resolved, so 322 is not a complete
+crossing count.
+
+The IR fixture test checks field zero, an address passed to a helper, an
+operation-table initializer, and a mutex scope candidate. Raw compiler
+outputs are in `results/e2-ir-20261001/pinned-ir/` and
+`pinned-kbuild.log`. Guest execution and dynamic frequency are pending.

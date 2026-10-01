@@ -1,0 +1,303 @@
+#include "llvm/Analysis/AliasAnalysis.h"
+#include "llvm/Analysis/MemorySSA.h"
+#include "llvm/Analysis/PostDominators.h"
+#include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/IR/Dominators.h"
+#include "llvm/IR/DebugInfo.h"
+#include "llvm/IR/DebugLoc.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/IR/Module.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/raw_ostream.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/Path.h"
+
+#include <cstdlib>
+#include <map>
+#include <memory>
+#include <string>
+#include <vector>
+
+using namespace llvm;
+
+namespace {
+const char *classes[] = {"pipe_inode_info", "pipe_buffer", "shmem_inode_info",
+                         "file", "inode", "folio", "page", "task_struct",
+                         "address_space"};
+
+std::string clean(StringRef s) {
+  std::string v = s.str();
+  for (char &c : v)
+    if (c == '\t' || c == '\n' || c == '\r') c = ' ';
+  return v;
+}
+
+std::string className(Type *T) {
+  auto *S = dyn_cast<StructType>(T);
+  if (!S || !S->hasName()) return {};
+  StringRef name = S->getName();
+  if (name.starts_with("struct.")) name = name.drop_front(7);
+  if (name.starts_with("union.")) name = name.drop_front(6);
+  for (const char *c : classes)
+    if (name == c || name.starts_with((Twine(c) + ".").str())) return c;
+  return {};
+}
+
+std::string className(StringRef name) {
+  if (name.starts_with("struct.")) name = name.drop_front(7);
+  for (const char *c : classes)
+    if (name == c || name.starts_with((Twine(c) + ".").str())) return c;
+  return {};
+}
+
+std::string fieldName(const std::map<std::string, DICompositeType *> &types,
+                      StringRef cls, uint64_t bits) {
+  auto it = types.find(cls.str());
+  if (it == types.end()) return (Twine("@bit") + Twine(bits)).str();
+  std::string name;
+  uint64_t best = 0;
+  for (DINode *n : it->second->getElements()) {
+    auto *field = dyn_cast<DIDerivedType>(n);
+    if (!field || field->getTag() != dwarf::DW_TAG_member) continue;
+    if (field->getOffsetInBits() <= bits &&
+        (name.empty() || field->getOffsetInBits() >= best)) {
+      best = field->getOffsetInBits();
+      name = field->getName().str();
+    }
+  }
+  return name.empty() ? (Twine("@bit") + Twine(bits)).str() : name;
+}
+
+std::string calleeName(const CallBase &C) {
+  if (const Function *F = C.getCalledFunction()) return F->getName().str();
+  if (const auto *F = dyn_cast<Function>(C.getCalledOperand()->stripPointerCasts()))
+    return F->getName().str();
+  return "<indirect>";
+}
+
+std::string location(const Instruction &I) {
+  if (const DebugLoc &D = I.getDebugLoc())
+    return (Twine(D->getFilename()) + ":" + Twine(D.getLine())).str();
+  return "<no-debug>";
+}
+
+std::string scope(const std::vector<std::string> &active) {
+  if (active.empty()) return "-";
+  std::string out;
+  for (const auto &v : active) {
+    if (!out.empty()) out += ",";
+    out += v;
+  }
+  return out;
+}
+
+std::pair<std::string, bool> syncKind(StringRef name) {
+  if (name.contains("rcu_read_lock")) return {"rcu", true};
+  if (name.contains("rcu_read_unlock")) return {"rcu", false};
+  if (name.contains("mutex_lock") || name == "pipe_lock") return {"mutex", true};
+  if (name.contains("mutex_unlock") || name == "pipe_unlock") return {"mutex", false};
+  if (name.contains("spin_lock")) return {"spin", true};
+  if (name.contains("spin_unlock")) return {"spin", false};
+  if (name.contains("prepare_to_wait")) return {"wait", true};
+  if (name.contains("finish_wait")) return {"wait", false};
+  return {};
+}
+
+void transition(std::vector<std::string> &active, StringRef name) {
+  const char *pairs[][2] = {{"mutex_lock", "mutex_unlock"},
+                             {"spin_lock", "spin_unlock"},
+                             {"_raw_spin_lock", "_raw_spin_unlock"},
+                             {"rcu_read_lock", "rcu_read_unlock"},
+                             {"prepare_to_wait", "finish_wait"}};
+  for (const auto &pair : pairs) {
+    if (name.contains(pair[0])) active.push_back(pair[0]);
+    if (name.contains(pair[1])) {
+      for (auto it = active.rbegin(); it != active.rend(); ++it)
+        if (*it == pair[0]) {
+          active.erase(std::next(it).base());
+          break;
+        }
+    }
+  }
+}
+
+struct Field {
+  const Value *pointer;
+  std::string cls, name;
+  uint64_t offset;
+  LocationSize size;
+};
+
+std::pair<std::string, uint64_t> tbaaField(const Instruction &I) {
+  MDNode *tag = I.getMetadata(LLVMContext::MD_tbaa);
+  if (!tag || tag->getNumOperands() < 3) return {};
+  auto *base = dyn_cast<MDNode>(tag->getOperand(0));
+  auto *offset = dyn_cast<ConstantAsMetadata>(tag->getOperand(2));
+  if (!base || !offset || base->getNumOperands() == 0) return {};
+  auto *name = dyn_cast<MDString>(base->getOperand(0));
+  auto *number = dyn_cast<ConstantInt>(offset->getValue());
+  if (!name || !number) return {};
+  return {className(name->getString()), number->getZExtValue() * 8};
+}
+
+class OwnershipPass : public PassInfoMixin<OwnershipPass> {
+public:
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
+    std::unique_ptr<raw_fd_ostream> file;
+    raw_ostream *output = &errs();
+    if (const char *dir = std::getenv("E2_OWNERSHIP_DIR")) {
+      SmallString<256> path(dir);
+      sys::path::append(path, sys::path::filename(M.getSourceFileName()) + ".tsv");
+      std::error_code error;
+      file = std::make_unique<raw_fd_ostream>(path, error, sys::fs::OF_None);
+      if (!error) output = file.get();
+      else errs() << "E2IR\terror\t" << path << '\t' << error.message() << '\n';
+    }
+    raw_ostream &out = *output;
+    auto &FAM = MAM.getResult<FunctionAnalysisManagerModuleProxy>(M).getManager();
+    std::map<std::string, DICompositeType *> types;
+    DebugInfoFinder finder;
+    finder.processModule(M);
+    for (DIType *T : finder.types()) {
+      auto *C = dyn_cast<DICompositeType>(T);
+      if (C && C->getTag() == dwarf::DW_TAG_structure_type && !C->getName().empty() &&
+          C->getElements().size() != 0)
+        types[C->getName().str()] = C;
+    }
+    for (GlobalVariable &G : M.globals()) {
+      if (!G.hasInitializer() || !G.getValueType()->isStructTy()) continue;
+      auto *S = cast<StructType>(G.getValueType());
+      StringRef type = S->hasName() ? S->getName() : StringRef();
+      if (!type.contains("file_operations") && !type.contains("pipe_buf_operations"))
+        continue;
+      const auto *init = dyn_cast<ConstantStruct>(G.getInitializer());
+      if (!init) continue;
+      for (unsigned i = 0; i < init->getNumOperands(); ++i) {
+        const Value *v = init->getOperand(i)->stripPointerCasts();
+        if (const auto *fn = dyn_cast<Function>(v))
+          out << "E2IR\ttable\t" << clean(M.getSourceFileName()) << '\t'
+                 << clean(G.getName()) << '\t' << i << '\t' << clean(fn->getName()) << '\n';
+      }
+    }
+    const DataLayout &DL = M.getDataLayout();
+    for (Function &F : M) {
+      if (F.isDeclaration()) continue;
+      auto &AA = FAM.getResult<AAManager>(F);
+      auto &MSSA = FAM.getResult<MemorySSAAnalysis>(F).getMSSA();
+      auto &DT = FAM.getResult<DominatorTreeAnalysis>(F);
+      auto &PDT = FAM.getResult<PostDominatorTreeAnalysis>(F);
+      std::vector<std::pair<CallBase *, std::string>> acquires, releases;
+      for (BasicBlock &B : F)
+        for (Instruction &I : B)
+          if (auto *C = dyn_cast<CallBase>(&I)) {
+            auto [kind, acquire] = syncKind(calleeName(*C));
+            if (!kind.empty()) (acquire ? acquires : releases).push_back({C, kind});
+          }
+      std::vector<Field> fields;
+      for (BasicBlock &B : F)
+        for (Instruction &I : B)
+          if (auto *G = dyn_cast<GetElementPtrInst>(&I)) {
+            std::string cls = className(G->getSourceElementType());
+            if (cls.empty()) continue;
+            APInt offset(DL.getIndexTypeSizeInBits(G->getType()), 0);
+            if (!G->accumulateConstantOffset(DL, offset)) continue;
+            uint64_t bits = offset.getZExtValue() * 8;
+            fields.push_back({G, cls, fieldName(types, cls, bits), bits,
+                              LocationSize::precise(DL.getTypeStoreSize(G->getResultElementType()))});
+          }
+      for (BasicBlock &B : F) {
+        std::vector<std::string> active;
+        for (Instruction &I : B) {
+          const Value *ptr = nullptr;
+          StringRef direction;
+          LocationSize size = LocationSize::beforeOrAfterPointer();
+          if (auto *L = dyn_cast<LoadInst>(&I)) {
+            ptr = L->getPointerOperand(); direction = "R";
+            size = LocationSize::precise(DL.getTypeStoreSize(L->getType()));
+          } else if (auto *S = dyn_cast<StoreInst>(&I)) {
+            ptr = S->getPointerOperand(); direction = "W";
+            size = LocationSize::precise(DL.getTypeStoreSize(S->getValueOperand()->getType()));
+          } else if (auto *A = dyn_cast<AtomicRMWInst>(&I)) {
+            ptr = A->getPointerOperand(); direction = "RW";
+            size = LocationSize::precise(DL.getTypeStoreSize(A->getValOperand()->getType()));
+          } else if (auto *C = dyn_cast<AtomicCmpXchgInst>(&I)) {
+            ptr = C->getPointerOperand(); direction = "RW";
+            size = LocationSize::precise(DL.getTypeStoreSize(C->getCompareOperand()->getType()));
+          }
+          std::string mssa = "-";
+          if (auto *MA = MSSA.getMemoryAccess(&I))
+            mssa = isa<MemoryDef>(MA) ? "def" : isa<MemoryUse>(MA) ? "use" : "phi";
+          if (ptr) {
+            std::string guarded = scope(active);
+            for (const auto &[acquire, kind] : acquires) {
+              if (!DT.dominates(acquire, &I)) continue;
+              for (const auto &[release, releaseKind] : releases) {
+                if (releaseKind != kind ||
+                    !PDT.dominates(release->getParent(), I.getParent())) continue;
+                if (release->getParent() == I.getParent() && !DT.dominates(&I, release))
+                  continue;
+                if (guarded != "-") guarded += ',';
+                else guarded.clear();
+                guarded += "candidate:" + kind;
+                break;
+              }
+            }
+            std::map<std::pair<std::string, std::string>, bool> matches;
+            auto [tbaaClass, tbaaBits] = tbaaField(I);
+            if (!tbaaClass.empty()) {
+              matches[{tbaaClass, fieldName(types, tbaaClass, tbaaBits)}] = true;
+            } else {
+              for (const Field &field : fields) {
+                bool exact = ptr->stripPointerCasts() == field.pointer;
+                AliasResult alias = AA.alias(ptr, size, field.pointer, field.size);
+                if (!exact && alias == AliasResult::NoAlias) continue;
+                auto key = std::make_pair(field.cls, field.name);
+                matches[key] = matches[key] || exact;
+              }
+            }
+            for (const auto &[key, exact] : matches) {
+              // AA matches remain candidates, never asserted as exact fields.
+              out << "E2IR\taccess\t" << clean(M.getSourceFileName()) << '\t'
+                     << clean(F.getName()) << '\t' << key.first << '\t' << key.second
+                     << '\t' << direction << '\t' << (exact ? "exact" : "may-alias")
+                     << '\t' << location(I) << '\t' << guarded << '\t' << mssa << '\n';
+            }
+          }
+          if (auto *C = dyn_cast<CallBase>(&I)) {
+            std::string name = calleeName(*C);
+            for (const Field &field : fields) {
+              for (const Use &arg : C->args()) {
+                if (arg.get()->stripPointerCasts() == field.pointer) {
+                  out << "E2IR\tescape\t" << clean(M.getSourceFileName()) << '\t'
+                         << clean(F.getName()) << '\t' << field.cls << '\t' << field.name
+                         << '\t' << clean(name) << '\t' << location(I) << '\t'
+                         << scope(active) << '\n';
+                  break;
+                }
+              }
+            }
+            if (StringRef(name).contains("lock") || StringRef(name).contains("wait") ||
+                StringRef(name).contains("rcu"))
+              out << "E2IR\tsync\t" << clean(M.getSourceFileName()) << '\t'
+                     << clean(F.getName()) << '\t' << clean(name) << '\t'
+                     << location(I) << '\t' << scope(active) << '\n';
+            transition(active, name);
+          }
+        }
+      }
+    }
+    return PreservedAnalyses::all();
+  }
+};
+} // namespace
+
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION, "e2-ownership", LLVM_VERSION_STRING,
+          [](PassBuilder &PB) {
+            PB.registerPipelineStartEPCallback(
+                [](ModulePassManager &MPM, OptimizationLevel) {
+                  MPM.addPass(OwnershipPass());
+                });
+          }};
+}

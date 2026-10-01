@@ -1,0 +1,41 @@
+# Proposed API families from exact IR field operations, not implemented code.
+# Each call takes a stable handle and must validate epoch/capability at L1.
+version: e2-draft-1
+evidence: ir-counts.tsv
+transaction_families:
+  pipe_ring:
+    exact_ir_operations: 14
+    state: [head, tail, ring_size, max_usage, bufs]
+    calls: [reserve_slots, commit_slots, peek_slots]
+    invariant: "0 <= head - tail <= max_usage <= ring_size"
+    synchronization: "ring mutex/wait mapping unresolved"
+  pipe_liveness:
+    exact_ir_operations: 36
+    state: [readers, writers, files, rd_wait, wr_wait, fasync_readers, fasync_writers]
+    calls: [endpoint_change, wait_readable, wait_writable, wake]
+    invariant: "wait registration and wakeup must share the state transition epoch"
+  pipe_buffer_transfer:
+    exact_ir_operations: 83
+    state: [page, offset, len, flags, ops, private]
+    calls: [acquire_buffer, transfer_buffer, release_buffer]
+    invariant: "buffer reference and page ownership move together"
+  file_binding:
+    exact_ir_operations: 43
+    state: [f_inode, f_mapping, f_mode, f_flags, f_pos, private_data]
+    calls: [get_binding, update_position, release_binding]
+    invariant: "open file description identity survives replacement"
+  inode_mapping:
+    exact_ir_operations: 125
+    state: [i_size, i_mapping, i_sb, i_lock, i_mode]
+    calls: [read_inode_snapshot, update_size_mapping]
+    invariant: "size and mapping change at one linearization point"
+  folio_mapping:
+    exact_ir_operations: 12
+    state: [i_pages, nrpages, folio]
+    calls: [lookup_pin_folio, insert_folio, release_folio]
+    invariant: "folio lifetime covers every consuming call"
+  task_context:
+    exact_ir_operations: 9
+    state: [cred, personality, mm]
+    calls: [get_task_context]
+    invariant: "snapshot matches one task epoch"
