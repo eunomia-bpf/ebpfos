@@ -1,0 +1,40 @@
+\section{Prototype Implementation}
+The pinned kernel is based on Linux 7.1.8. Its L1 delta retains component
+call entry, package admission, epoch publication, and generic terminal
+effects while leaving the upstream one-million-instruction verifier limit
+intact (\texttt{configs/KERNEL-DELTA.md}, parent kernel gitlink
+\texttt{ef0680eb0}). The runtime drives prepare, publication, drain, and
+rollback through a common control API. A real four-vCPU KVM run exercised
+provider calls and two-role package routing on the reduced L1 kernel
+(\texttt{results/K-2026-10-01/component-call-94afd.log} and
+\texttt{component-dispatch-94afd.log}; build \texttt{94afd875d}). This is
+substrate evidence, not Linux-object handoff.
+
+The current componentizer compiles unchanged \texttt{fs/eventfd.c} through
+Clang 18.1.3's BPF target with an out-of-tree arch overlay. The eventfd
+front end uses 18 local arch headers (322 lines) and 50 generic headers;
+LLVM passes inventory owned fields, retain selected ops closures, and emit
+verified IR and a BPF ELF. The BPF-arch inventory found 49 owned
+\texttt{eventfd\_ctx} GEPs, 18 candidate foreign GEPs, 13 sync candidates,
+and seven allocation candidates
+(\texttt{experiments/z-componentizer/README.md},
+\texttt{results/z-eventfd-arch-final-20261001/}). Those are IR sites, not
+verified boundary conversions. A later pass converted five owned access
+sites to arena-address-space GEPs, and an arena-root probe loaded under the
+stock verifier in KVM; the complete eventfd ELF still has unresolved
+imports and has not reached verifier admission or takeover.
+
+The file-operation route was tested in KVM at kernel commit
+\texttt{39affdc71}: a live eventfd completed write, poll, and read through
+Linux fallback, then detached and closed
+(\texttt{results/z-route-kvm-20261001/guest2/guest.log}). This establishes
+routing and fallback only. The E1 pipe harness copies selected Linux
+function bodies but also applies regex substitutions, reduced types, and
+stubs; it is a carrier experiment, not componentizer output. Four entries
+loaded on the stock upstream Linux 7.1.8 verifier in four-vCPU KVM. The
+largest processed counts were 584 for read and 4,159 for write, with static
+summed frame maxima of 112 and 88 bytes respectively
+(\texttt{experiments/e1-carrier/README.md},
+\texttt{results/e1-phase2-final2-20261001/guest.log}). No pipe workload
+executed through those loaded entries, and twelve of eighteen boundary
+operation kinds remained diagnostic stubs at that stage.
