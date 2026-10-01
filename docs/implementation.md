@@ -10,6 +10,11 @@ Demo 1 first: BusyBox keeps its pipe fds while the pipe goes Linux → clean
 V1 → V2 → faulting V3 rolled back (E3 + R, no compat tier). Then the first
 compat component is `fs/eventfd.c` (Z), not pipe (25 vs 192 crossings).
 
+Modules are a second componentization track: their imports are exported
+kernel symbols (`nm -u`) and their exports are registered ops tables, so the
+boundary is explicit. Shared kernel build: `.build/kernel-x86_64`
+(`scripts/build-kernel-image.sh`, minimal KVM config, ~4 min clean).
+
 ## Lanes (2026-10-01)
 
 | Lane | Owner | Paths owned | Outcome | Oracle |
@@ -22,6 +27,8 @@ compat component is `fs/eventfd.c` (Z), not pipe (25 vs 192 crossings).
 | C | contributor | `components/clean/eventfd/` | Verifier-strict clean eventfd component (E3 owns the clean pipe component) | Loads on the stock verifier; differential test vs Linux on the same operation traces |
 | Z | assistant | `tools/componentizer/`, `experiments/z-componentizer/` | Componentizer prototype: in-Kbuild LLVM passes turn unmodified `fs/pipe.c` into an arena compat component using E2's boundary and E1's idioms | Generated pipe component loads on the stock verifier in KVM with no hand-written per-function shim |
 | D | contributor | `tools/difftest/` | Reusable pipe differential tester (trace generator, Linux runner, component adapter, comparator) | Linux-vs-Linux zero divergence; a buggy adapter is caught |
+| M1 | assistant | `experiments/modules/block/` | Module track: unmodified `brd`, then `null_blk`, through the arch port to a compat component; live takeover of its ops | dd/fs workload on /dev/ram0 keeps consistent data across component takeover and rollback |
+| M2 | assistant | `experiments/modules/net/` | Module track: unmodified `dummy`, then `veth` | Traffic continues across takeover of `net_device_ops` and rollback |
 
 Top-level `Makefile`, `README.md`, `AGENTS.md` and `docs/` belong to the
 coordinator.
