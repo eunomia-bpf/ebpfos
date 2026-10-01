@@ -8,12 +8,14 @@ Architecture: [`design.md`](design.md).
 
 | Lane | Owner | Paths owned | Outcome | Oracle |
 |---|---|---|---|---|
-| K | assistant | `kernel/` (except E3's route files), `configs/` | Kernel delta reduced to the L1 substrate; detour verifier changes reverted forward | Kernel builds; component-call/package/epoch KVM tests pass on the reduced kernel; detour list empty |
+| K (done) | assistant | `kernel/`, `configs/` | Kernel delta reduced to the L1 substrate; detour verifier changes reverted forward | Kernel builds; component-call/package/epoch KVM tests pass on the reduced kernel; detour list empty |
 | R | assistant | `runtime/`, `cmd/`, `contracts/`, kernel per-handle routing + quiesce (`kernel/kernel/ebpfos/`, incl. `fops_route_dispatch.c`) | L1 runtime API: handle registry, package admission, epoch publish, export/import, drain, rollback | KVM test: publish V1→V2 of a provider package, rollback on injected failure, no mixed-epoch call |
 | E1 | assistant | `experiments/e1-carrier/` | Linux `fs/pipe.c` object class compiled to arena BPF with `may_goto`, loaded on the stock verifier | Complete blocker list with raw verifier logs; per-function pass/fail table |
 | E2 | assistant | `experiments/e2-ownership/`, `tools/ownership/` | Cross-subsystem access graph for pipe and tmpfs regular files | Table of struct fields × accessing functions × subsystems; count of crossings that must become handles |
 | E3 | assistant | `experiments/e3-replace/`, generic `file_operations` interposition (generated route table, f_op swap); uses R's per-handle dispatch | BusyBox keeps open fds while the object implementation goes Linux → eBPF V1 → V2, faulting V3 rolls back | KVM run: same PID/FD/OFD/inode, no lost/duplicated op, zero post-cutover entries into retired code |
 | C | contributor | `components/clean/` | Verifier-strict clean implementation of the pipe buffer / tmpfs file object used by E3 | Loads on the stock verifier; differential test vs Linux on the same operation traces |
+| Z | assistant | `tools/componentizer/`, `experiments/z-componentizer/` | Componentizer prototype: in-Kbuild LLVM passes turn unmodified `fs/pipe.c` into an arena compat component using E2's boundary and E1's idioms | Generated pipe component loads on the stock verifier in KVM with no hand-written per-function shim |
+| D | contributor | `tools/difftest/` | Reusable pipe differential tester (trace generator, Linux runner, component adapter, comparator) | Linux-vs-Linux zero divergence; a buggy adapter is caught |
 
 Top-level `Makefile`, `README.md`, `AGENTS.md` and `docs/` belong to the
 coordinator.
@@ -38,3 +40,7 @@ coordinator.
 - 2026-10-01: `make kvm-test` rebuilt by R (`cdcade3`) and passing in real
   4-vCPU KVM on the reduced kernel: component call, transactional package
   admission, atomic epoch publish, no-op provider rejection.
+- 2026-10-01: K done (`554d10e`, kernel `ef0680eb0`, see `configs/KERNEL-DELTA.md`):
+  kernel delta is L1-only, unsigned admission, 1M upstream complexity limit;
+  KVM component-call, two-role dispatch and provider probes pass. Lanes Z and
+  D added; C moved to local-large.
