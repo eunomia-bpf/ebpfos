@@ -2,7 +2,9 @@
 """Inventory unresolved imports in P's successfully generated x86 IR objects."""
 import argparse
 import csv
+import gzip
 import pathlib
+import re
 import subprocess
 
 
@@ -26,6 +28,8 @@ def main():
     parser.add_argument("objects", type=pathlib.Path)
     parser.add_argument("vmlinux", type=pathlib.Path)
     parser.add_argument("output", type=pathlib.Path)
+    parser.add_argument("--live-ir", action="store_true",
+                        help="count IR references after omitting module asm metadata")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     objects = sorted(args.objects.glob("components/**/component.o"))
@@ -39,7 +43,30 @@ def main():
                str(args.output / "bindings.tsv"),
                str(args.output / "candidates.c")]
     for obj in objects:
-        command.extend([obj.parent.name, str(obj)])
+        if args.live_ir:
+            ir = obj.with_name("lowered.ll")
+            if ir.exists():
+                source_text = ir.read_text()
+            else:
+                with gzip.open(str(ir) + ".gz", "rt") as stream:
+                    source_text = stream.read()
+            provided = set(re.findall(r'^declare [^\n]*@([^\s(]+)\([^\n]*section "\.ksyms"',
+                                      source_text, re.MULTILINE))
+            inventory = "\n".join(line for line in source_text.splitlines()
+                                  if not line.startswith("module asm ")) + "\n"
+            bitcode = args.output / (obj.parent.name + ".bc")
+            subprocess.run(["llvm-as", "-o", str(bitcode)], input=inventory,
+                           text=True, check=True)
+            symbols = subprocess.run(["llvm-nm", "-u", str(bitcode)],
+                                     text=True, capture_output=True, check=True)
+            bitcode.unlink()
+            imports = args.output / (obj.parent.name + ".imports")
+            imports.write_text("\n".join(name for name in
+                                         (line.split()[-1] for line in symbols.stdout.splitlines())
+                                         if name not in provided) + "\n")
+            command.extend([obj.parent.name, str(imports)])
+        else:
+            command.extend([obj.parent.name, str(obj)])
     subprocess.run(command, check=True)
     with (args.output / "bindings.tsv").open() as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))

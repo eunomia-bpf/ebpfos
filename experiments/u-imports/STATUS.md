@@ -1,29 +1,22 @@
-# U status
+# U status (2026-10-01)
 
-- P x86-IR switch: `p-inventory.py` inventories the 37 round-8 codegen
-  objects against the running vmlinux BTF. Raw
-  `results/u-imports-p-20261001/`: 431 unresolved occurrences, 259 names;
-  204 distinct pointer-prototype candidates, 14 scalar candidates,
-  8 aggregate/variadic args, 9 aggregate returns, 19 missing FUNC BTF,
-  5 without global symbols. Candidate status is not an admitted binding.
-- P's round-9 KVM retry with U's fget/fput binder still has 33 missing
-  external BTF loader stops and zero verifier entries. U reproduced this in
-  `results/u-imports-p-kvm-20261001/` on a real four-vCPU KVM guest.
-- Current work: resolve those imports by transitive same-build C compile-in;
-  count KOperation and donor-dependent stops. Native wrappers are transitional.
-- Leaf Kbuild object index (`results/u-imports-compile-in-20261001/`):
-  235/259 imports have one C definition in this build, across 62 sources;
-  3 have ambiguous definitions and 21 have none. These are definition
-  candidates, not successful BPF compile-in or verifier admission.
-- Automatically bound: `fget`/`fput` (2/117 baseline names), from
-  `DEFINE_FREE(fput)` plus get/put naming and matching BTF types. Generated
-  kernel wrappers (`b61e18ebf`, filter fix `77f43346b`) use KF_ACQUIRE,
-  KF_RELEASE and KF_RET_NULL. LLVM import lowering preserves their BTF names.
-- Four-vCPU KVM verifier: balanced reference probe loads; leaked reference
-  fails `Unreleased reference id=2`. Raw
-  `results/u-imports-ref-filter-kvm-20261001/guest.log`. Probe not attached.
-- Four-unit admission retry: `results/u-imports-admission-20261001/guest.log`.
-  Eventfd reaches `.spinlock.text`, pipe `mutex_lock`, brd `xas_load`;
-  dummy source provider fails on net effect BTF, full unit lacks an entry.
-  None of the four components loaded or executed.
-- Arena compat provides isolation, not verification.
+- P's 37 x86-IR codegen objects have 346 live unresolved occurrences,
+  175 distinct names, after excluding module-asm metadata and prebound
+  `.ksyms` imports. Raw `results/u-imports-p-live-20261001/`.
+- Same-build C compile-in: 60 provider translation units compiled from P's
+  saved Clang Kbuild commands. Their linked closures define 324/346 import
+  occurrences (164 names); global DCE removes six more. Sixteen remain
+  external. Raw `results/u-imports-live-{providers,trial}-20261001/`.
+- First expansion exposes machine-asm sites in 32 closures. Ramfs reaches
+  `arch_get_unmapped_area{,_topdown}` in a second C expansion, then hits
+  eight more asm sites and six-argument ABI codegen. Final: 33 KOperation
+  candidate closures, four BPF ELFs. See `P-COMPILE-IN.md`.
+- Four-vCPU KVM on those four: zero verifier programs. Two fail extern BTF,
+  one lacks a typed program section, one has no recognized program. Raw
+  `results/u-imports-final-kvm-20261001/guest.log`. No takeover/execution.
+- Transitive frontier includes 137 distinct C state symbols whose writable
+  instances lack admitted arena roots. No new donor or compiled-export
+  bindings were made. Native wrappers remain a counted transition.
+- Next: P supplies generic KOperation lowerings and entry packaging; U
+  continues compile-in once those frontiers pass codegen. Arena compat
+  supplies isolation, not verification.

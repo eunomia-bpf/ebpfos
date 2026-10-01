@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Link same-build C providers into P closures and retry BPF codegen."""
+import argparse
+import collections
+import concurrent.futures
+import csv
+import gzip
+import os
+import pathlib
+import re
+import resource
+import shlex
+import subprocess
+
+
+def run(command, log, env=None):
+    with log.open("w") as stream:
+        return subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT,
+                              env=env, check=False,
+                              preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CORE, (0, 0))).returncode == 0
+
+
+def defined(ir, name):
+    return re.search(r"^define .*@" + re.escape(name) + r"\(",
+                     ir, re.MULTILINE) is not None
+
+
+def roots(ir):
+    return re.findall(r"^define (?!internal |private )[^\n]*@([^\s(]+)\(",
+                      ir, re.MULTILINE)
+
+
+def read_ir(path):
+    if path.exists():
+        return path.read_text()
+    with gzip.open(str(path) + ".gz", "rt") as stream:
+        return stream.read()
+
+
+def build_one(unit, p_round, imports, providers, compiled, out, table, arena, extra_ir):
+    original = p_round / "components" / unit
+    target = out / "components" / unit
+    key = unit.name
+    target.mkdir(parents=True, exist_ok=True)
+    lower_command = shlex.split((original / "lower-command.txt").read_text())
+    source = lower_command[lower_command.index("-S") + 1]
+    own_source = str(source).split("/sources/", 1)[-1].removesuffix("/source.ll") + ".c"
+    if not pathlib.Path(source).exists():
+        substitute = target / "source.ll"
+        substitute.write_text(read_ir(pathlib.Path(source)))
+        source = str(substitute)
+    provider_ir = sorted({compiled[providers[name]["object"]]["ir"]
+                          for name in imports[key]
+                          if providers[name]["resolution"] == "same_build_c"
+                          and compiled[providers[name]["object"]]["status"] == "compiled"
+                          and not providers[name]["source"].endswith("/" + own_source)})
+    provider_ir = sorted(set(provider_ir) | set(map(str, extra_ir)))
+    linked = target / "linked.ll"
+    if not run(["llvm-link", source, *provider_ir, "-S", "-o", str(linked)],
+               target / "link.log"):
+        return unit, "link_failed", 0, 0, 0
+    plugin = next(word.split("=", 1)[1] for word in lower_command
+                  if word.startswith("-load-pass-plugin="))
+    passes = next(word.split("=", 1)[1] for word in lower_command
+                  if word.startswith("-passes="))
+    native = target / "native-closure.ll"
+    env = {**os.environ, "P_X86_ROOTS": ",".join(roots(read_ir(original / "pre-abi.ll"))),
+           "P_X86_TABLE": str(table.resolve())}
+    if not run(["opt", "-load-pass-plugin=" + plugin, "-passes=" + passes,
+                "-S", str(linked), "-o", str(native)], target / "lower.log", env):
+        return unit, "lower_failed", 0, 0, 0
+    text = native.read_text()
+    resolved = sum(defined(text, name) for name in imports[key])
+    with (target / "imports.tsv").open("w") as stream:
+        stream.write("import\tstatus\n")
+        for name in sorted(imports[key]):
+            stream.write(f"{name}\t{'compiled' if defined(text, name) else 'remaining'}\n")
+    bitcode = target / "native-closure.bc"
+    # Module asm export/initcall records can name symbols that code never calls.
+    # Strip those lines only from this inventory copy, never from codegen IR.
+    inventory = "\n".join(line for line in text.splitlines()
+                          if not line.startswith("module asm ")) + "\n"
+    with (target / "assemble.log").open("w") as log:
+        assembled = subprocess.run(["llvm-as", "-o", str(bitcode)], input=inventory,
+                                   text=True, stdout=log, stderr=subprocess.STDOUT)
+    if assembled.returncode == 0:
+        scan = subprocess.run(["llvm-nm", "-u", str(bitcode)], text=True,
+                              capture_output=True)
+        if scan.returncode:
+            # llvm-nm cannot parse modules with some still-unlowered x86 asm.
+            names = set(re.findall(r"^declare [^\n]*@([^\s(]+)\(", text,
+                                   re.MULTILINE))
+            names.update(re.findall(r'^@([^\s=]+) = external ', text,
+                                    re.MULTILINE))
+            (target / "frontier-method.txt").write_text("IR declarations; llvm-nm failed\n")
+        else:
+            names = {line.split()[-1] for line in scan.stdout.splitlines()}
+            (target / "frontier-method.txt").write_text("llvm-nm after omitting module asm from inventory\n")
+        with (target / "frontier.tsv").open("w") as stream:
+            stream.write("import\n")
+            for name in sorted(names):
+                stream.write(name + "\n")
+    # Unlowered inline assembly and x86 intrinsics are KOperation candidates.
+    inline_asm = len(re.findall(r"\b(?:call|callbr)\b[^\n]*\basm\b", text))
+    intrinsics = len(set(re.findall(r"@llvm\.(?:x86|read_register|write_register)[^\s(]*", text)))
+    abi_linked = target / "abi-linked.ll"
+    if not run(["llvm-link", str(native), str(arena), "-S", "-o", str(abi_linked)],
+               target / "abi-link.log"):
+        return unit, "abi_link_failed", resolved, inline_asm, intrinsics
+    abi_command = shlex.split((original / "abi-command.txt").read_text())
+    abi_plugin = next(word.split("=", 1)[1] for word in abi_command
+                      if word.startswith("-load-pass-plugin="))
+    lowered = target / "lowered.ll"
+    if not run(["opt", "-load-pass-plugin=" + abi_plugin,
+                "-passes=ebpfos-arena-abi,verify", "-S", str(abi_linked),
+                "-o", str(lowered)], target / "abi.log"):
+        return unit, "abi_failed", resolved, inline_asm, intrinsics
+    obj = target / "component.o"
+    if not run(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+                str(lowered), "-o", str(obj)], target / "codegen.log"):
+        return unit, "codegen_failed", resolved, inline_asm, intrinsics
+    return unit, "codegen_pass", resolved, inline_asm, intrinsics
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--p-round", type=pathlib.Path, required=True)
+    parser.add_argument("--bindings", type=pathlib.Path, required=True)
+    parser.add_argument("--providers", type=pathlib.Path, required=True)
+    parser.add_argument("--compiled", type=pathlib.Path, required=True)
+    parser.add_argument("--table", type=pathlib.Path, required=True)
+    parser.add_argument("--arena", type=pathlib.Path, required=True)
+    parser.add_argument("--out", type=pathlib.Path, required=True)
+    parser.add_argument("--unit", help="retry one component path relative to components/")
+    parser.add_argument("--extra-ir", type=pathlib.Path, action="append", default=[],
+                        help="IR provider reached by the next recursive frontier")
+    parser.add_argument("--compact", action="store_true",
+                        help="remove regenerated intermediate IR after recording outcomes")
+    args = parser.parse_args()
+    with args.bindings.open() as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    imports = collections.defaultdict(set)
+    for row in rows:
+        imports[row["unit"]].add(row["import"])
+    with args.providers.open() as stream:
+        providers = {row["import"]: row for row in csv.DictReader(stream, delimiter="\t")}
+    with args.compiled.open() as stream:
+        compiled = {row["object"]: row for row in csv.DictReader(stream, delimiter="\t")}
+    units = sorted(path.parent.relative_to(args.p_round / "components")
+                   for path in (args.p_round / "components").glob("**/component.o"))
+    if args.unit:
+        units = [unit for unit in units if str(unit) == args.unit]
+        if not units:
+            parser.error("--unit does not name a codegen object")
+    args.out.mkdir(parents=True, exist_ok=True)
+    def build(unit):
+        return build_one(unit, args.p_round, imports, providers, compiled,
+                         args.out, args.table, args.arena, args.extra_ir)
+    if args.compact:
+        results = []
+        for unit in units:
+            results.append(build(unit))
+            for path in (args.out / "components" / unit).glob("*.ll"):
+                path.unlink()
+            for path in (args.out / "components" / unit).glob("*.bc"):
+                path.unlink()
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(build, units))
+    with (args.out / "coverage.tsv").open("w") as stream:
+        stream.write("unit\tstatus\tresolved_original_imports\tremaining_original_imports\tinline_asm_calls\tx86_intrinsics\n")
+        for unit, status, resolved, assembly, intrinsics in results:
+            stream.write(f"{unit}\t{status}\t{resolved}\t{len(imports[unit.name]) - resolved}"
+                         f"\t{assembly}\t{intrinsics}\n")
+    counts = collections.Counter(row[1] for row in results)
+    print(f"objects={len(results)} resolved occurrences={sum(row[2] for row in results)} "
+          + " ".join(f"{key}={value}" for key, value in sorted(counts.items())))
+
+
+if __name__ == "__main__":
+    main()

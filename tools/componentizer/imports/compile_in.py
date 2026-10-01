@@ -6,6 +6,7 @@ aggregate is never mistaken for the C translation unit that owns a symbol.
 """
 import argparse
 import collections
+import concurrent.futures
 import csv
 import pathlib
 import shlex
@@ -49,11 +50,28 @@ def symbol_index(commands, imports):
     return definitions
 
 
+def compile_ir(build, out, obj, source, words):
+    target = out / "providers" / obj.relative_to(build)
+    target = target.with_suffix(".ll")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    command = [word for word in words if not word.startswith(("-Wp,-MMD", "-fpass-plugin="))]
+    command[0] = "clang"
+    command.remove("-c")
+    command.extend(["-S", "-emit-llvm"])
+    command[command.index("-o") + 1] = str(target)
+    with target.with_suffix(".log").open("w") as log:
+        result = subprocess.run(command, cwd=build, stdout=log,
+                                stderr=subprocess.STDOUT)
+    return obj, source, target, "compiled" if result.returncode == 0 else "clang_failed"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=pathlib.Path, required=True)
     parser.add_argument("--bindings", type=pathlib.Path, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
+    parser.add_argument("--compile", action="store_true",
+                        help="compile unique C providers to x86 LLVM IR")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with args.bindings.open() as stream:
@@ -78,6 +96,19 @@ def main():
                                  else "no_same_build_c" for name in imports)
     print(f"leaf C objects={len(commands)} imports={len(imports)} "
           + " ".join(f"{key}={value}" for key, value in sorted(counts.items())))
+    if args.compile:
+        selected = sorted({next(iter(definitions[name])) for name in imports
+                           if len(definitions[name]) == 1})
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(lambda obj: compile_ir(args.build.resolve(), args.out.resolve(),
+                                                            obj, *commands[obj]), selected))
+        with (args.out / "provider-compile.tsv").open("w") as stream:
+            stream.write("object\tsource\tir\tstatus\n")
+            for row in results:
+                stream.write("\t".join(map(str, row)) + "\n")
+        print(f"provider units={len(results)} "
+              + " ".join(f"{key}={value}" for key, value in
+                         sorted(collections.Counter(row[-1] for row in results).items())))
 
 
 if __name__ == "__main__":
