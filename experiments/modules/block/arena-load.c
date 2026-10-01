@@ -62,6 +62,25 @@ int main(int argc, char **argv)
             }
         }
     }
+    if (getenv("M1_RELEASE_ARENA_MMAP")) {
+        void *mapping;
+        size_t size;
+
+        err = bpf_object__prepare(obj);
+        if (err) {
+            fprintf(stderr, "PREPARE_FAIL %d\n", err);
+            return 1;
+        }
+        mapping = bpf_map__initial_value(map, &size);
+        size = (size_t)bpf_map__max_entries(map) * (size_t)sysconf(_SC_PAGESIZE);
+        if (!mapping || munmap(mapping, size)) {
+            fprintf(stderr, "ARENA_UNMAP_FAIL errno=%d\n", errno);
+            return 1;
+        }
+        printf("ARENA_UNMAP_OK bytes=%zu\n", size);
+        fflush(stdout);
+        /* libbpf still owns the address; exit without bpf_object__close(). */
+    }
     err = bpf_object__load(obj);
     printf("VERIFIER_LOG_BEGIN\n%s\nVERIFIER_LOG_END\n", verifier_log);
     fflush(stdout);
@@ -95,6 +114,7 @@ int main(int argc, char **argv)
         if (mapping != MAP_FAILED)
             munmap(mapping, 64 * 4096);
     }
-    bpf_object__close(obj);
+    if (!getenv("M1_RELEASE_ARENA_MMAP"))
+        bpf_object__close(obj);
     return err ? 1 : 0;
 }

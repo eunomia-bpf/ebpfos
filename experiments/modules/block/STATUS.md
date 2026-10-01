@@ -34,7 +34,7 @@
   (`results/m1-effect-20261001T101733Z/`); unflagged execution preserves its
   value across two calls (`results/m1-effect-20261001T101725Z/`). The L1
   image has uncommitted admission edits; component dispatch is untested.
-- Blocked: source-derived lowering lacks brd anchor/page handling, and L1's
-  arena global initializer leaves a writable-map count after `munmap`.
-  Next: fix those boundaries, migrate pages, then run checksummed takeover.
+- Arena VMA writable accounting fixed in kernel `7c786b7f4`; an unmapped
+  `.addr_space.1` component loads in KVM: `results/m1-lease-20261001/kvm/guest.log`.
+- Source-derived brd anchor/page lowering and checksum takeover remain.
   Arena compat isolates; it does not verify.

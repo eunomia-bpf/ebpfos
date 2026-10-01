@@ -23,7 +23,12 @@ if [ -n "${M1_TEST_RUN:-}" ]; then
   loader="$root/experiments/modules/block/arena-load.c"
   touch "$run/root/test-run"
 else
-  loader="$root/experiments/e1-carrier/load.c"
+  if [ -n "${M1_RELEASE_ARENA_MMAP:-}" ]; then
+    loader="$root/experiments/modules/block/arena-load.c"
+    touch "$run/root/release-arena-mmap"
+  else
+    loader="$root/experiments/e1-carrier/load.c"
+  fi
 fi
 cc -O2 -Wall -I"$root/kernel/tools/lib" \
   -o "$run/root/e1-load" "$loader" "$@"
@@ -54,6 +59,8 @@ echo M1_EFFECT_GUEST_BEGIN
 if [ -e /component ]; then
   if [ -e /test-run ]; then
     E1_COMPONENT=1 M1_TEST_RUN=1 /e1-load /effect-probe.o
+  elif [ -e /release-arena-mmap ]; then
+    E1_COMPONENT=1 M1_RELEASE_ARENA_MMAP=1 /e1-load /effect-probe.o
   else
     E1_COMPONENT=1 /e1-load /effect-probe.o
   fi
