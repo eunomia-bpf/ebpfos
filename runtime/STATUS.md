@@ -29,6 +29,7 @@
 - Recommendation: keep L1 for mem and dummy. No struct_ops target timing is
   available because neither candidate loads. The component times include
   provider and effect-service work; see `structops-eval/README.md`.
-- Next: develop a non-sleepable L1 entry for IRQ/softirq providers with
-  context-safe services; revisit struct_ops only if upstream registers these
-  types with live-object lifetime and update support.
+- Next: define an upstream-compatible non-sleepable provider entry for
+  IRQ/softirq. Current syscall-type providers are sleepable and the gate can
+  wait; do not route interrupt calls through it. Revisit struct_ops only if
+  upstream registers these types with live-object lifetime/update support.
