@@ -98,18 +98,37 @@ public:
       uint64_t pages = (frameSize + 4095) / 4096;
       if (pages > UINT32_MAX) continue;
 
-      IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+      Instruction *bodyStart = &*function.getEntryBlock().getFirstInsertionPt();
+      while (isa<AllocaInst>(bodyStart) || bodyStart->isDebugOrPseudoInst())
+        bodyStart = bodyStart->getNextNode();
+      IRBuilder<> entry(bodyStart);
       Value *frame = entry.CreateCall(alloc,
           {arena, ConstantPointerNull::get(arenaPtr),
            ConstantInt::get(i32, pages), ConstantInt::getSigned(i32, -1),
            ConstantInt::get(i64, 0)}, "ebpfos.frame");
+      BasicBlock *body = function.getEntryBlock().splitBasicBlock(
+          bodyStart, "ebpfos.arena.body");
+      BasicBlock *failure = BasicBlock::Create(context, "ebpfos.arena.nomem",
+                                               &function, body);
+      function.getEntryBlock().getTerminator()->eraseFromParent();
+      IRBuilder<> branch(&function.getEntryBlock());
+      branch.CreateCondBr(branch.CreateIsNotNull(frame), body, failure);
+      IRBuilder<> fail(failure);
+      Type *result = function.getReturnType();
+      if (result->isVoidTy())
+        fail.CreateRetVoid();
+      else if (result->isIntegerTy())
+        fail.CreateRet(ConstantInt::getSigned(result, -12));
+      else
+        fail.CreateRet(Constant::getNullValue(result));
+      IRBuilder<> bodyBuilder(&*body->getFirstInsertionPt());
       for (const MovedLocal &local : moved) {
-        Value *slot = entry.CreateInBoundsGEP(i8, frame,
+        Value *slot = bodyBuilder.CreateInBoundsGEP(i8, frame,
             ConstantInt::get(i64, local.offset));
         // Arena pointers are 32-bit offsets. Materialize the offset before
         // using the LLVM 18 BPF backend's ordinary kernel pointer address.
-        Value *offset = entry.CreateTrunc(entry.CreatePtrToInt(slot, i64), i32);
-        Value *pointer = entry.CreateIntToPtr(entry.CreateZExt(offset, i64),
+        Value *offset = bodyBuilder.CreateTrunc(bodyBuilder.CreatePtrToInt(slot, i64), i32);
+        Value *pointer = bodyBuilder.CreateIntToPtr(bodyBuilder.CreateZExt(offset, i64),
                                              kernelPtr);
         local.alloca->replaceAllUsesWith(pointer);
       }
@@ -135,6 +154,7 @@ public:
         old->eraseFromParent();
       }
       for (BasicBlock &block : function)
+        if (&block != failure)
         if (auto *ret = dyn_cast<ReturnInst>(block.getTerminator())) {
           IRBuilder<> builder(ret);
           builder.CreateCall(free, {arena, frame, ConstantInt::get(i32, pages)});
