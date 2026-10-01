@@ -17,10 +17,14 @@ static int bpf_call(int command, union bpf_attr *attr)
 static int run_method(int fd, uint32_t method)
 {
 	union bpf_attr attr = {};
+	struct {
+		uint32_t method;
+		uint32_t delta;
+	} request = { method, 0 };
 
 	attr.test.prog_fd = fd;
-	attr.test.ctx_in = (uintptr_t)&method;
-	attr.test.ctx_size_in = sizeof(method);
+	attr.test.ctx_in = (uintptr_t)&request;
+	attr.test.ctx_size_in = sizeof(request);
 	if (bpf_call(BPF_PROG_TEST_RUN, &attr)) {
 		printf("ATOMIC_RUN_FAIL method=%u errno=%d\n", method, errno);
 		return -1;
@@ -43,6 +47,7 @@ int main(void)
 	};
 	union bpf_attr attr = {};
 	int map, program, init, first, second, after_add, old_sub, final;
+	int zero_add_before, zero_add_after;
 
 	attr.map_type = BPF_MAP_TYPE_ARENA;
 	attr.max_entries = 1;
@@ -65,14 +70,18 @@ int main(void)
 	first = run_method(program, 2);
 	second = run_method(program, 2);
 	after_add = run_method(program, 3);
+	zero_add_before = run_method(program, 5);
 	old_sub = run_method(program, 4);
 	final = run_method(program, 3);
-	printf("ATOMIC_RESULT init=%d first=%d second=%d after_add=%d old_sub=%d final=%d\n",
-		init, first, second, after_add, old_sub, final);
+	zero_add_after = run_method(program, 5);
+	printf("ATOMIC_RESULT init=%d first=%d second=%d after_add=%d zero_before=%d old_sub=%d final=%d zero_after=%d\n",
+		init, first, second, after_add, zero_add_before, old_sub,
+		final, zero_add_after);
 	close(program);
 	close(map);
 	if (init || first != 11 || second != 12 || after_add != 13 ||
-	    old_sub != 13 || final != 12)
+	    zero_add_before != 13 || old_sub != 13 || final != 12 ||
+	    zero_add_after != 12)
 		return 1;
 	puts("ATOMIC_RMW_PASS");
 	return 0;

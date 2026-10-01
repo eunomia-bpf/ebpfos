@@ -33,3 +33,28 @@ Raw runs: `results/arena-atomic-rmw-clang18-final-20261001/` and
 serial one-word feasibility check, not a concurrent refcount correctness
 test, a Linux object takeover, or a general compiler fix. Arena isolation is
 not verification.
+
+## Zero-delta read variant
+
+The same provider also has a fifth method that attempts to read the old word
+with an atomic operation. Pass `dynamic` or `constant` as the script's fourth
+argument. The script snapshots `bzImage` and vmlinux together before looking
+up the kfunc ID because the shared build directory can change during a run.
+
+With the 2026-10-01 kernel image identified in the following raw results,
+Clang 19 turned the literal `__sync_fetch_and_add(word, 0)` into
+`atomic_fetch_or(0)`. The verifier rejected it with `BPF_ATOMIC stores into
+R2 arena is not allowed`. A zero delta supplied through the test-run context
+produced `atomic_fetch_add` instead. The component loaded and returned 13
+before decrement and 12 afterward, matching the ordinary reads without
+changing the value. Clang 18 also passed the dynamic variant.
+
+Raw runs: `results/arena-atomic-constantzero-final-clang19-20261001/`,
+`results/arena-atomic-dynamiczero-final-clang19-20261001/`, and
+`results/arena-atomic-dynamiczero-final-clang18-20261001/`. The two final Clang 19
+runs use the same kernel image and vmlinux hashes. The failed literal-zero
+variant is an observed instruction-selection and verifier interaction, not
+evidence that all arena atomic reads are impossible. Fetch-add with zero has
+read/modify/write semantics and stronger ordering than a relaxed atomic
+load; this experiment does not establish it as a drop-in replacement for
+Linux refcount reads or prove concurrent correctness.

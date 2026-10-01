@@ -52,6 +52,13 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
   total exceeded 16384 B returned only the first 16384 B because the
   provider's read budget was `steps = 4` pages with a 16384-byte clamp
   (raised to 16 pages / 65536 B; `results/m3-char-difftest-{fix2,seed99}/`).
+- Layer-4 assembly inventory (contributor duty, `1460542`): `experiments/a-asm`
+  scans the x86 assembly surface layer 4 must cover — 148 `.S` files / 1809
+  distinct forms / 23279 occurrences and 162 `.c/.h` files with inline asm /
+  936 forms / 1440 sites. Per-class totals reconcile with per-file and grand
+  totals; primitive classes (entry, interrupt, context_switch, page_table,
+  msr, atomics, barriers, percpu, fpu_simd, io_port, string_ops, syscall,
+  time, crypto) sum to 8877, mostly from `.S` entry and crypto/FPU.
 - Generated-package differential (contributor duty, `a4f0b07`): the auto-generated char
   package (`tools/componentizer/package/build.py` from unchanged
   `drivers/char/mem.c`, `null+zero+full` fops, mask `0xce`) takes over

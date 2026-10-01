@@ -36,6 +36,7 @@ static __attribute__((always_inline)) u64 __arena *arena_word(u64 __arena *ptr)
 
 struct request {
 	u32 method;
+	u32 delta;
 };
 
 SEC("syscall/atomic_rmw")
@@ -60,6 +61,12 @@ int atomic_rmw(struct request *request)
 		return (int)*word;
 	if (request->method == 4)
 		return (int)__sync_fetch_and_sub(word, 1);
+	if (request->method == 5)
+#ifdef ZERO_CONST
+		return (int)__sync_fetch_and_add(word, 0);
+#else
+		return (int)__sync_fetch_and_add(word, request->delta);
+#endif
 	return 99;
 }
 
