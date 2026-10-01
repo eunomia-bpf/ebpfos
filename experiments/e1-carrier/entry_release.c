@@ -1,5 +1,6 @@
 #include "pipe_shim.h"
 #include "arena_entry.h"
+#include "arena_services.h"
 #include "generated_release.c"
 SEC("socket") int e1_pipe_release(void *ctx) {
   struct pipe_inode_info __arena *pipe = e1_alloc(1);

@@ -107,7 +107,7 @@ noinline void e1_wake(unsigned long __arena __arg_arena *w, unsigned int mask) {
 noinline void e1_fasync(unsigned long __arena __arg_arena *f, int sig, int reason) { asm volatile("" : : "r"(f), "r"(sig), "r"(reason) : "memory"); }
 noinline void e1_spin_lock(unsigned long __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
 noinline void e1_spin_unlock(unsigned long __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
-noinline void e1_free_pipe(struct pipe_inode_info __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
+noinline void e1_free_pipe(struct pipe_inode_info __arena __arg_arena *p);
 #define mutex_lock e1_mutex_lock
 #define mutex_unlock e1_mutex_unlock
 #define poll_wait(f,w,t) e1_poll_wait((f), &(w)->lock, (t))

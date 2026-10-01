@@ -85,6 +85,8 @@ for name in names:
     body = body.replace('copy_page_to_iter(buf->page,', 'copy_page_to_iter(E1_LOAD_ARENA(buf->page),')
     body = body.replace('copy_page_from_iter(buf->page,', 'copy_page_from_iter(E1_LOAD_ARENA(buf->page),')
     body = re.sub(r'(struct (?:pipe_inode_info|pipe_buffer|file|kiocb|iov_iter|inode|page) __arena \*([A-Za-z_]\w*)\s*=\s*[^;]*->[^;]*;)', r'\1 E1_CAST_KERN(\2);', body)
+    if name == 'pipe_update_tail':
+        body = '#undef pipe_buf_release\n#define pipe_buf_release anon_pipe_buf_release\n' + body
     if name == 'anon_pipe_read':
         body = outline_read(body)
     if name in ('pipe_readable', 'pipe_update_tail'):

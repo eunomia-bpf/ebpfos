@@ -2,24 +2,24 @@
 
 ## Scope and identity
 
-This is a **feasibility harness**, not the automatic componentizer. `extract.py` copies selected function bodies from `kernel/fs/pipe.c`, applies regex pointer annotations, adds arena pointer casts after loads, moves the anonymous pipe operations table into arena state, and inserts the upstream `may_goto` encoding at the top of the two unbounded loops. `pipe_shim.h` provides reduced types and diagnostic service stubs. It does **not** preserve full Linux semantics or cover pipe construction, FIFO open, all buffer operations, watch queues, splice, or the full `free_pipe_info` closure. The four entrypoints and listed ring helpers are the measured scope.
+This is a **feasibility harness**, not the automatic componentizer. `extract.py` copies selected function bodies from `kernel/fs/pipe.c`, uses regex type substitution for arena pointers, adds casts after loads, outlines the read loop body into a tagged global BPF function, and inserts the upstream `may_goto`/`cond_break` encoding. `pipe_shim.h` supplies reduced types and diagnostic service stubs. This does **not** preserve full Linux semantics or cover pipe construction, FIFO open, watch queues, splice, or the complete destruction and external-call closure. The four entrypoints and listed ring helpers are the measured scope.
 
-The authoritative run is `results/e1-upstream-tags2-20261001/guest.log` (untracked). It used a real KVM guest, 4 vCPUs, 3072 MiB RAM, upstream Linux **7.1.8** from `https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.1.8.tar.xz`, tar SHA-256 `ff01dcb449279d5b4cfccdb01fee639cf5ff1803f1749a77844dd33915422c49`, image SHA-256 `a37a323d57d4440f7b0a674541203878cc3d936717d1fda524a1cbfc2991e8b9`. Guest identity: `KERNEL 7.1.8 #1 SMP PREEMPT Thu Oct  1 07:43:39 UTC 2026`. Compiler: Ubuntu clang 18.1.3, `-target bpf -O2 -g`; guest loader: libbpf 1.3.0. The upstream and pinned `fs/pipe.c` files have the same SHA-256, `5f676fe4c7900ee436172b057e88f486307785bf9096ee2c2e8bda2ca9e8ecf7`. The tarball, config, compiled objects, generated C, and raw logs are under that result directory. The older `.build/kernel-a673b1cc7-*` image has verifier detours; its diagnostic log is **invalid for E1**.
+The final admission run is `results/e1-phase2-final2-20261001/guest.log` (untracked); service probes are in `results/e1-phase2-service-probes2-20261001/guest.log`. Both used a real KVM guest, 4 vCPUs, 3072 MiB RAM, with the **stock upstream Linux 7.1.8 verifier** from `https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.1.8.tar.xz`. Tar SHA-256: `ff01dcb449279d5b4cfccdb01fee639cf5ff1803f1749a77844dd33915422c49`; image SHA-256: `a37a323d57d4440f7b0a674541203878cc3d936717d1fda524a1cbfc2991e8b9`; guest: `KERNEL 7.1.8 #1 SMP PREEMPT Thu Oct  1 07:43:39 UTC 2026`. Compiler: Ubuntu clang 18.1.3, `-target bpf -O2 -g`; guest loader: libbpf 1.3.0. Upstream and pinned `fs/pipe.c` match SHA-256 `5f676fe4c7900ee436172b057e88f486307785bf9096ee2c2e8bda2ca9e8ecf7`. Raw directories contain generated C, objects, config, and logs. The older `.build/kernel-a673b1cc7-*` image has verifier detours; its diagnostic log is **invalid for E1**.
 
 ## Function results
 
 | Linux body and included helpers | Stock verifier result | Raw evidence |
 |---|---|---|
-| `pipe_poll` | **Pass**, 122 processed insns | `guest.log:203–213` |
-| `pipe_release`, `put_pipe_info` | **Pass**, 145 processed insns | `guest.log:214–224` |
-| `anon_pipe_read`, `pipe_readable`, `pipe_update_tail`, anonymous page get/put/release | **Pass** after outlining the loop step into tagged global functions, 537 processed insns | `results/e1-phase2-read-outline-tags-20261001/guest.log:203–214` |
-| `anon_pipe_write`, `pipe_writable`, anonymous page get/put, packet check | **Pass** after making arena allocator helper static, 3730 processed insns | `results/e1-phase2-write-static-20261001/guest.log:203–214` |
+| `pipe_poll` | **Pass**, 122 processed insns | final `guest.log:203–212` |
+| `pipe_release`, `put_pipe_info` | **Pass**, 264 processed insns with arena-local pipe/page free | final `guest.log:214–223` |
+| `anon_pipe_read`, `pipe_readable`, `pipe_update_tail`, `anon_pipe_buf_release`, anonymous page get/put | **Pass**, 584 processed insns after outlining the loop step into tagged global functions | final `guest.log:225–234` |
+| `anon_pipe_write`, `pipe_writable`, `is_packetized`, anonymous page get/put | **Pass**, 4159 processed insns with a static allocator helper | final `guest.log:236–245` |
 
-The pass results establish verifier admission of these reduced, stubbed bodies only. They are not evidence of pipe behavior. Arena-SFI provides **isolation, not verification**: arena contents and pointers remain untyped to the verifier, and silent fault behavior can mask errors.
+These are verifier-load results for reduced, stubbed bodies, not pipe execution or semantic equivalence. Arena-SFI provides **isolation, not verification**: arena contents and pointers remain untyped to the verifier, and silent fault behavior can mask errors.
 
 ## Classified blockers and excerpts
 
-The phase 1 read/write admission oracle failed in three upstream runs with distinct blockers. The former stop rule was removed; phase 2 continues with upstream-supported source idioms.
+The phase 1 read/write admission oracle exposed these stock-verifier blockers; phase 2 used ordinary source codegen changes, without changing the verifier or hiding bytecode structure.
 
 | Run | Read blocker | Write blocker | Raw log |
 |---|---|---|---|
@@ -40,25 +40,43 @@ Caller passes invalid args into func#5 ('e1_alloc_page')
 processed 291 insns (limit 1000000) max_states_per_insn 0 total_states 21 peak_states 21 mark_read 0
 ```
 
-The read load returned `-28`; the verifier log explicitly names the 8193-jump limit, so this is classified as verifier complexity rather than a claim of successful analysis. The write load returned `-22`. Prior raw excerpts include `R9 invalid mem access 'scalar'` in run 1 and `R1 type=arena expected=fp; Caller passes invalid args into func#1 ('e1_mutex_lock')` in run 2. No verifier budget, semantics, or kernel source was changed.
+The read load returned `-28`; the write load returned `-22`. Prior excerpts include `R9 invalid mem access 'scalar'` in run 1 and `R1 type=arena expected=fp; Caller passes invalid args into func#1 ('e1_mutex_lock')` in run 2. Tagging arena arguments, outlining the read loop body, and making the allocator helper static resolved these admission blockers. The `may_goto`/`cond_break` loop remains visible in the generated BPF; no verifier budget, semantics, or kernel source was changed.
 
 | Requested class | Observation |
 |---|---|
-| 512-byte stack | No stack-limit rejection reached; not a pass claim. |
-| Eight call frames | No call-depth rejection reached; not a pass claim. |
-| Complexity | Read fails at 8193 jumps despite one `may_goto` at the loop head. |
-| Unsupported instruction or atomic | No such rejection observed in compiled entrypoints; code paths behind other blockers remain untested. |
-| Arena | Explicit casts are needed after pointer loads from arena; arena pointer return from `e1_alloc_page` subprogram is rejected. |
-| Locking | Lock and wake operations are typed no-op stand-ins; real lock semantics were not tested. |
-| Import resolution | No non-arena service kfunc was resolved; all external services are diagnostic local stubs. |
+| 512-byte stack | No stack-limit rejection. Final object uses at most 64 B/read subprogram and 88 B/write subprogram by `r10` offset scan. |
+| Eight call frames | No call-depth rejection. Final object has at most four read frames and two write frames along BPF-to-BPF calls. |
+| Complexity | Original read reached the 8193-jump sequence limit; outlined final read passes at 584 processed insns, and write at 4159. |
+| Unsupported instruction or atomic | Clang 18 BPF backend cannot select atomic load/fetch-sub on the arena page refcount (raw compiler logs below). |
+| Arena | Explicit casts are needed after pointer loads; arena pointer return from a global helper is rejected. Direct `bpf_copy_from_user` into an arena pointer and `bpf_res_spin_lock` on an arena lock are rejected. |
+| Locking | A map-value `bpf_res_spin_lock` works, but the pipe mutex and arena lock have no demonstrated stock equivalent. |
+| Program-type restrictions | Syscall `bpf_probe_write_user` and socket/syscall `bpf_send_signal` are rejected; neither supplies the needed pipe effect here. |
+
+For the final read/write objects, scanning the compiled BPF `r10` accesses and BPF-to-BPF call relocations in `results/e1-phase2-final2-20261001/{read,write}.objdump.txt` gives these **static object** figures (not a verifier-reported stack peak):
+
+| Entry | Largest frame | Longest call chain | Largest summed frames on a call chain | Verifier complexity |
+|---|---:|---:|---:|---|
+| Read | 64 B (`e1_read_step`) | 4 frames (`e1_pipe_read → e1_read_step → pipe_update_tail → e1_put_page`) | 112 B | 584 processed, max states/insn 3, total 48, peak 48 |
+| Write | 88 B (`e1_pipe_write`) | 2 frames | 88 B | 4159 processed, max states/insn 9, total 198, peak 224 |
 
 ## Service boundary inventory
 
-The source adaptation names **18 service operations**: mutex lock/unlock (2), poll registration (1), wakeup (1), async notification (1), spin lock/unlock (2), pipe destruction (1), page allocation/refcount/put (3), buffer release/confirm (2), iterator copy in/out (2), wait (1), signal pending (1), and signal delivery (1). `e1_alloc_page` maps to `bpf_arena_alloc_pages`. Page count and put now use arena-local reference state and `bpf_arena_free_pages`; their non-atomic decrement requires the component lock, which is still a stub. The other 15 are typed diagnostic stand-ins, not working imports. The guest resolves two real upstream arena kfuncs, `bpf_arena_alloc_pages` and `bpf_arena_free_pages`, in the page-service variant (`results/e1-phase2-page-free-20261001/guest.log`). Clang 18.1.3 rejected atomic loads and fetch-sub in address space 1; raw compiler failures are in `results/e1-phase2-page-service-20261001/write.clang.log` and `results/e1-phase2-page-volatile-20261001/write.clang.log`. These crossings still need typed runtime services for a real component. The anonymous buffer operations table is moved into the arena but is not initialized to working callbacks; release/confirm are stubs.
+The source adaptation names **18 operations at the component boundary**: mutex lock/unlock (2), poll registration (1), wakeup (1), async notification (1), spin lock/unlock (2), pipe destruction (1), page allocation/refcount/put (3), buffer release/confirm (2), iterator copy in/out (2), wait (1), signal pending (1), and signal delivery (1). They are operation kinds, not measured runtime crossing counts. The guest resolves the real upstream `bpf_arena_alloc_pages` and `bpf_arena_free_pages` kfuncs. The final harness handles six kinds locally or partly locally: page allocation/count/put, one-page pipe destruction, and anonymous buffer release/confirm. **Twelve kinds remain diagnostic no-op or fixed-return stubs**, listed below; a real component would need typed runtime imports or a different host integration for them.
 
-## Verdict and next decision
+| Operation kind | Current evidence and needed boundary |
+|---|---|
+| Page alloc/count/put; anonymous buffer release/confirm | Arena allocation/free load on stock 7.1.8. The source `anon_pipe_buf_release` is used; anonymous confirm returns success locally. Refcount decrement is non-atomic and needs a working component lock. Clang 18.1.3 failed to select atomic load and fetch-sub on arena state: `Cannot select: ... AtomicLoad ... addrspace 1` and `Cannot select: ... AtomicLoadSub`. Raw compiler logs: `results/e1-phase2-page-service-20261001/write.clang.log`, `results/e1-phase2-page-volatile-20261001/write.clang.log`. |
+| Pipe destruction | Local code frees ring pages, a one-page buffer allocation, temporary pages, and the pipe arena page; the Linux user accounting, UID and watch-queue effects are outside this reduced scope. It is not a complete `free_pipe_info` implementation. |
+| Spin lock/unlock (2), mutex lock/unlock (2) | Stock `bpf_res_spin_lock`/unlock load on a map value (26 processed insns), but the arena-pointer variant fails `arg#0 doesn't point to map value or allocated object`. A map-value spin lock does not implement a Linux sleeping mutex or preserve all state inside one arena. L1 needs an arena-capable lock and a sleep/wait contract. |
+| Iterator copy in/out (2) | In a syscall program, `bpf_copy_from_user` into a stack buffer loads (6 insns); into an arena pointer fails `R1 type=arena expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_, ctx`. `bpf_probe_write_user` fails `program of this type cannot use helper bpf_probe_write_user#36`. Full `iov_iter` copy and the return/partial-copy semantics need a typed L1 service or an explicitly staged implementation; the stub does neither. |
+| Poll registration, wakeup, async notification, wait (4) | No upstream arena-aware pipe waitqueue/poll/fasync equivalent was demonstrated. These remain typed L1 runtime crossings. |
+| Signal pending and delivery (2) | Pending check remains a stub. `bpf_send_signal` in socket and syscall write variants fails `program of this type cannot use helper bpf_send_signal#109`; signal delivery needs a typed host crossing. |
 
-**A whole pipe compat component is not yet demonstrated viable on stock eBPF 7.1.8.** The reduced poll, release, and write bodies load; read and write now load after source-level outlining and a static allocator helper, respectively. Semantic services remain diagnostic stubs. Both phase 1 blockers were harness codegen choices. There is no measured basis for a single minimal upstreamable kernel change: the earlier jump-sequence and arena-return failures were resolved in the harness, while real lock, copy, page, and wake semantics remain untested. Raising verifier limits or rewriting bytecode to conceal structure is excluded. Phase 2 will replace available service stubs and measure the full read/write load metrics.
+The service probe log is `results/e1-phase2-service-probes2-20261001/guest.log`: stack user-copy PASS, user-write FAIL, arena user-copy FAIL, map lock PASS, arena lock FAIL, socket signal FAIL. A syscall write variant also rejected signal delivery in `results/e1-phase2-signal-syscall-20261001/guest.log`. These probes establish only the named helper and argument restrictions on this kernel/program type.
+
+## Verdict
+
+**The stock 7.1.8 verifier admits the reduced pipe read/write control flow, but a whole semantic pipe compat component is not yet viable on stock eBPF alone.** Both phase 1 admission blockers were harness codegen choices. Stack, call depth and complexity are comfortably below their limits after outlining. The decisive remaining gaps are the Linux service boundary: arena locking and sleeping waits, iterator copy in both directions, wake/poll/fasync, signal effects, and out-of-scope object accounting/lifecycle. No single verifier change addresses these; the minimal upstreamable direction is a small set of typed, policy-free L1 runtime imports for effects that cannot be expressed through stock helpers, especially arena-aware lock/wait and iterator/user-copy services. Their exact interface and safety contract require a real implementation and KVM semantic test before claiming viability. The arena supplies **isolation, not verification**. `mm/shmem.c` was not attempted because the pipe object still has these unresolved semantic crossings.
 
 ## Reproduction
 
