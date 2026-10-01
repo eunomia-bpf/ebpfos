@@ -21,6 +21,7 @@ sha256sum kernel/lib/kfifo.c "$saved" "$frontend" "$pass" "$table" \
 clang --version | head -1 > "$result/tools.txt"
 opt --version | head -1 >> "$result/tools.txt"
 llc --version | head -1 >> "$result/tools.txt"
+llc-19 --version | head -1 >> "$result/tools.txt"
 python3 "$frontend" --source lib/kfifo.c --build "$build" --out "$result" \
 	> "$result/frontend.log" 2>&1
 test -f "$source_ir"
@@ -50,6 +51,14 @@ for entry in __kfifo_init __kfifo_in __kfifo_out \
 	codegen_status=$?
 	set -e
 	printf '%s codegen_status=%s\n' "$entry" "$codegen_status" \
+		>> "$result/summary.txt"
+	set +e
+	llc-19 -march=bpf -filetype=obj "$result/$entry/lowered.ll" \
+		-o "$result/$entry/provider-llvm19.o" \
+		> "$result/$entry/codegen-llvm19.log" 2>&1
+	codegen19_status=$?
+	set -e
+	printf '%s codegen19_status=%s\n' "$entry" "$codegen19_status" \
 		>> "$result/summary.txt"
 done
 cat "$result/summary.txt"

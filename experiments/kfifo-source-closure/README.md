@@ -33,6 +33,12 @@ bounded memory-copy lowering. Neither is solved by hand-writing kfifo
 methods or by increasing verifier budgets. The raw run is
 `results/kfifo-source-closure-20261001-final/` (untracked).
 
+LLVM 19.1.1's BPF backend was run on the same LLVM IR closures in
+`results/kfifo-source-closure-matrix-20261001/`. Its six codegen outcomes
+matched LLVM 18.1.3 exactly: `bsrq` and dynamic `memcpy` still failed; the
+other three closures emitted objects. This version check does not rule out
+other compilers or later LLVM releases.
+
 ## One source method in KVM
 
 `run-kvm.sh` goes one stage further for `__kfifo_out_linear`. It links the
