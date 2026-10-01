@@ -204,6 +204,9 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(copy, function, map,
                         CloneFunctionChangeType::DifferentModule, returns);
+      // CloneFunctionInto copies the native function section. The body is a
+      // BPF subprogram called by the synthetic entry, so use libbpf's text.
+      copy->setSection(".text");
     }
   }
   return result;
