@@ -8,10 +8,10 @@
 - Admission leases every state map actually used by a provider. Legacy policy
   activation/status ioctls and UAPI are gone.
 - Real 4-vCPU KVM `make kvm-test`: 6/6 PASS at
-  `results/kvm-test-20261001T222353Z/`; raw build log at
-  `results/r-irq-stream-20261001/full/make-kvm-test.log`.
-- Seal now ignores inert descriptor flags, code-format/profile declarations
-  and reserved metadata; the guest proved this while enforcing both map leases.
+  `results/kvm-test-20261001T223342Z/`; raw build log at
+  `results/r-replace-no-digest-20261001/full/make-kvm-test.log`.
+- The stateful replace oracle no longer recomputes inert state/content hashes;
+  seal ignores self-declared metadata while enforcing actual map leases.
 - Removed unused graph/admission transaction helpers, identity snapshot and
   duplicated binding metadata; root stage/consume/burn remains.
 - The IRQ call entry uses the per-handle try-lease and holds RCU until exit;
@@ -36,5 +36,5 @@
 - Recommendation: keep L1 for mem and dummy. No struct_ops target timing is
   available because neither candidate loads. The component times include
   provider and effect-service work; see `structops-eval/README.md`.
-- Next: bind a real IRQ object when it has a contract-specific retry
-  policy; stateful migration remains covered by the replace oracle.
+- Next: remove the unused policy/image digest fields from active package
+  generation; a live IRQ boundary still needs a contract-specific retry policy.

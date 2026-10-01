@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 #include "ebpfos-elf.h"
-#include "ebpfos-sha256.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
@@ -91,14 +90,6 @@ static int run(int fd, void *context, size_t size, int expected)
 	return (int32_t)attr.test.retval == expected ? 0 : -1;
 }
 
-static void digest(const void *value, size_t size, uint8_t out[32])
-{
-	struct ebpfos_sha256 sha;
-	ebpfos_sha256_init(&sha);
-	ebpfos_sha256_update(&sha, value, size);
-	ebpfos_sha256_final(&sha, out);
-}
-
 static int map_bytes(const void *value, size_t size, int freeze)
 {
 	uint32_t key = 0;
@@ -146,8 +137,7 @@ static int program(const struct object *object, const char *filename,
 }
 
 static int seal(const struct object *object, const char *name,
-		int program_fd, int map_fd, uint32_t *program_id,
-		const uint8_t *map_digest, uint8_t *content_digest)
+		int program_fd, int map_fd, uint32_t *program_id)
 {
 	struct ebpfos_ioc_admission_seal request = {
 		.prog_fd = program_fd, .map_fd = map_fd, .admission_fd = -1
@@ -161,17 +151,6 @@ static int seal(const struct object *object, const char *name,
 	descriptor = read_file(filename, sizeof(request.descriptor));
 	memcpy(&request.descriptor, descriptor, sizeof(request.descriptor));
 	free(descriptor);
-	if (map_digest)
-		memcpy(request.descriptor.initial_map_sha256, map_digest, 32);
-	if (content_digest) {
-		struct ebpfos_sha256 sha;
-		ebpfos_sha256_init(&sha);
-		ebpfos_sha256_update(&sha, "eBPFOS-content-v1",
-				     sizeof("eBPFOS-content-v1"));
-		ebpfos_sha256_update(&sha, &request.descriptor,
-				     sizeof(request.descriptor));
-		ebpfos_sha256_final(&sha, content_digest);
-	}
 	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &request))
 		fail(name);
 	*program_id = request.prog_id;
@@ -184,7 +163,6 @@ static void prepare_version(struct object *object, unsigned int number,
 {
 	struct version *version = &object->versions[number - 1];
 	char name[64], manifest[80];
-	uint8_t state_digest[32];
 	const char *suffix = number == 1 ? "" : "-v2";
 	snprintf(name, sizeof(name), "provider%s", suffix);
 	snprintf(manifest, sizeof(manifest), "%s.manifest.bin", name);
@@ -193,10 +171,8 @@ static void prepare_version(struct object *object, unsigned int number,
 	version->provider_fd = program(object, "provider.bpf.o",
 		"syscall/ebpfos_component_call", "component_state",
 		version->state_map, NULL, 0, EBPFOS_BPF_F_COMPONENT);
-	digest(&initial_state, sizeof(initial_state), state_digest);
 	version->provider_admission = seal(object, name, version->provider_fd,
-		version->state_map, &version->provider_id,
-		number == 1 ? NULL : state_digest, NULL);
+		version->state_map, &version->provider_id);
 }
 
 static void publish(struct object *object, unsigned int number)
