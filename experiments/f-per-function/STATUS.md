@@ -33,6 +33,7 @@
 - Full route matrix: `results/f-poll-matrix-20261001/` (four-vCPU KVM):
   both modes 4/64 verified, 7/64 rejected (all pointer/argument), 53/64 open.
 - Awaiting applicable Z spin, W mutex, and M1 foreign-object lowerings for
-  this matrix. M1's generic contract pass (`76e6705`) has landed, but no
-  brd contract or anchor/page lowering; rerun each paired matrix when its
-  matching source lowering lands. Native AS0 pointers cannot be tagged arena.
+  this matrix. M1's generic pass (`76e6705`) has no brd contract or
+  anchor/page lowering; Z and M1 now wait on U's uniform import ABI.
+  Rerun each paired matrix when its source lowering lands. Native AS0
+  pointers cannot be tagged arena.
