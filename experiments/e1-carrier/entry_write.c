@@ -1,6 +1,6 @@
 #include "pipe_shim.h"
 #include "arena_entry.h"
-noinline struct page __arena *e1_alloc_page(unsigned int flags) { return e1_alloc(1); }
+static noinline struct page __arena *e1_alloc_page(unsigned int flags) { return e1_alloc(1); }
 #include "generated_write.c"
 SEC("socket") int e1_pipe_write(void *ctx) {
   struct pipe_inode_info __arena *pipe = e1_alloc(1);

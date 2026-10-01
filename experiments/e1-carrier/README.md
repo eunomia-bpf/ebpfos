@@ -13,13 +13,13 @@ The authoritative run is `results/e1-upstream-tags2-20261001/guest.log` (untrack
 | `pipe_poll` | **Pass**, 122 processed insns | `guest.log:203–213` |
 | `pipe_release`, `put_pipe_info` | **Pass**, 145 processed insns | `guest.log:214–224` |
 | `anon_pipe_read`, `pipe_readable`, `pipe_update_tail`, anonymous page get/put/release | **Fail**, jump sequence complexity | `guest.log:225–34591` |
-| `anon_pipe_write`, `pipe_writable`, anonymous page get/put, packet check | **Fail**, arena-returning subprogram | `guest.log:34592–34846` |
+| `anon_pipe_write`, `pipe_writable`, anonymous page get/put, packet check | **Pass** after making arena allocator helper static, 3730 processed insns | `results/e1-phase2-write-static-20261001/guest.log:203–214` |
 
 The pass results establish verifier admission of these reduced, stubbed bodies only. They are not evidence of pipe behavior. Arena-SFI provides **isolation, not verification**: arena contents and pointers remain untyped to the verifier, and silent fault behavior can mask errors.
 
 ## Classified blockers and excerpts
 
-The same read/write admission oracle failed in three upstream runs with distinct blockers. Per `AGENTS.md`, E1 stops here rather than adding another workaround.
+The phase 1 read/write admission oracle failed in three upstream runs with distinct blockers. The former stop rule was removed; phase 2 continues with upstream-supported source idioms.
 
 | Run | Read blocker | Write blocker | Raw log |
 |---|---|---|---|
@@ -58,7 +58,7 @@ The source adaptation names **18 service operations**: mutex lock/unlock (2), po
 
 ## Verdict and next decision
 
-**A whole pipe compat component is not demonstrated viable on stock eBPF 7.1.8.** The reduced poll and release bodies load, while read and write fail for separate verifier limitations before semantic services are implemented. There is no measured basis for a single minimal upstreamable kernel change: read has a jump-sequence limit, write has arena return typing, and real lock, copy, page, and wake semantics remain untested. Raising verifier limits or rewriting bytecode to conceal structure is excluded. A coordinator decision is needed before extending this line or attempting `mm/shmem.c`.
+**A whole pipe compat component is not yet demonstrated viable on stock eBPF 7.1.8.** The reduced poll, release, and write bodies load; read still fails, and semantic services remain diagnostic stubs. The phase 1 global arena-return blocker was a harness codegen choice: a static helper allowed write to load. There is no measured basis for a single minimal upstreamable kernel change: read has a jump-sequence limit, write has arena return typing, and real lock, copy, page, and wake semantics remain untested. Raising verifier limits or rewriting bytecode to conceal structure is excluded. Phase 2 will measure read after source-level outlining and then replace available service stubs.
 
 ## Reproduction
 

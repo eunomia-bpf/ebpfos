@@ -124,7 +124,7 @@ noinline void e1_free_pipe(struct pipe_inode_info __arena __arg_arena *p) { asm 
 #define GFP_HIGHUSER 0x1
 #define __GFP_ACCOUNT 0x2
 #define current 0
-noinline struct page __arena __arg_arena *e1_alloc_page(unsigned int flags);
+static noinline struct page __arena __arg_arena *e1_alloc_page(unsigned int flags);
 noinline int e1_page_count(struct page __arena __arg_arena *p) { int n=1; asm volatile("" : "+r"(n) : "r"(p)); return n; }
 noinline void e1_put_page(struct page __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
 noinline void e1_pipe_buf_release(struct pipe_inode_info __arena __arg_arena *p, struct pipe_buffer __arena __arg_arena *b) { asm volatile("" : : "r"(p),"r"(b) : "memory"); }
