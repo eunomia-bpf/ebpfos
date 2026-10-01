@@ -5,6 +5,11 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 clang_build=${1:?Clang Kbuild output required}
 kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
+opt_level=${4:-O2}
+case "$opt_level" in
+	O2|O3) ;;
+	*) printf 'unsupported LLVM optimization level: %s\n' "$opt_level" >&2; exit 2 ;;
+esac
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
@@ -30,7 +35,7 @@ llvm-extract-19 --func=__kfifo_out -S \
 llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
-opt-19 -inline-threshold=10000 -passes='default<O2>' -S \
+opt-19 -inline-threshold=10000 -passes="default<$opt_level>" -S \
 	"$result/linked.ll" -o "$result/inlined.ll"
 opt-19 -load-pass-plugin="$result/compiler/expand_memcpy.so" \
 	-passes=expand-dynamic-memcpy -S "$result/inlined.ll" \
@@ -88,6 +93,7 @@ set -e
 grep 'KFIFO_PERSISTENT' "$result/console.log" > "$result/summary.txt" || true
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 printf 'build_mode=llvm_inline\n' >> "$result/summary.txt"
+printf 'opt_level=%s\n' "$opt_level" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 grep -Eq 'KFIFO_PERSISTENT_LOAD_REJECT|KFIFO_PERSISTENT_EXEC_PASS' \

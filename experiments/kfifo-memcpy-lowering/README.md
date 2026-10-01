@@ -143,3 +143,10 @@ runtime counters and request checks in this compilation. **No persistent
 FIFO operation executed.** This probes map-backed owned state without
 touching arena pointer storage; it does not establish full state ownership
 or justify loosening verifier rules.
+
+The same script accepts `O3` as a fourth argument for a controlled standard
+LLVM optimization comparison. `results/kfifo-memcpy-persistent-o3-20261001/`
+used the same kernel image as the O2 run and produced an identical BPF
+object hash. The stock verifier rejected it at the same stack read. Raising
+LLVM's ordinary optimization level alone therefore did not recover the
+missing copy bound in this case.
