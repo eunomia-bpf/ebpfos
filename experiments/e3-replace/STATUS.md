@@ -8,9 +8,10 @@
 - Read-only BTF pipe ring metadata and ordered `tee` byte export passed in
   4-vCPU KVM: `results/e3-20261001T090607Z/`. The fixture does not migrate.
 - Clean pipe V1/V2 provider and bounded frozen-map importer compile with
-  Clang BPF. R's L1 service kfunc allowlist is committed in kernel
-  `e5f1ed9f6`; E3's effect-scoped route is being built in isolated
+  Clang BPF. Effect-scoped route kernel `3edb90a78` built in isolated
   `.build/e3-demo1-kernel` (`results/e3-demo1-20261001/isolated-kernel-build.log`).
+  V1 with seven L1 effect kfuncs loaded on its stock verifier in 4-vCPU KVM:
+  `results/e3-provider-20261001T091921Z/`.
 - Guest D_L kprobes on native pipe, shmem and tty file-operation entry points
   passed a real 4-vCPU KVM baseline fixture: pipe read/write=1/1, tmpfs
   read/write=1/1, tty write=1, plus expected releases;
