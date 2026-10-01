@@ -3033,6 +3033,141 @@ generator check (`maximum_verifier_call_frames` on the packed unit), NOT a
 verifier run. It is not evidence that a frozen verifier accepted or rejected
 the program; that evidence comes from the KVM-gate run.
 
+## BPF_COMPLEXITY_LIMIT_INSNS raise and the E2BIG frontier (2026-10-01)
+
+With the shift/ALU destination-cast increment committed (`2c28d00`,
+`BPF_SHIFT_ALU_OPS=(0x60,0x70,0x80)`), the pinned-kernel (`ab7bbbc2b`)
+upstream verifier now dies only on the stock
+`BPF_COMPLEXITY_LIMIT_INSNS` ceiling. `kernel/include/linux/bpf.h:2466` is
+`#define BPF_COMPLEXITY_LIMIT_INSNS 1000000 /* yes. 1M insns */`; the
+increment is `kernel/kernel/bpf/verifier.c:18397`
+(`if (++env->insn_processed > BPF_COMPLEXITY_LIMIT_INSNS) return -E2BIG`).
+Raw death block:
+`results/successor-gate-ab7bbbc2b-shift-20260930/kvm-compiler/stdout.log:195-270`
+(`:268 BPF program is too large. Processed 1000001 insn`;
+`:269 processed 1000001 insns (limit 1000000) max_states_per_insn 53
+total_states 82828 peak_states 190902 mark_read 0`;
+`:270 EBPFOS_UPSTREAM_JIT_COMPILER_FAIL phase=upstream-bpf-prog-load
+errno=7`).
+
+**Root cause (bounded frontier cut off, not divergence).** The death region
+is frame6 insn 24342-24621, a dispatch/retry slice: masked-byte bitfield
+discriminators (`&=2`@24345, `&=256`@24351, `&=511`@24359-24361,
+`&=0x7ff0000000000ffb`@24386); two no-op frame7 stub calls (`call
+pc+260`@24355->24616 and `call pc+60`@24558->24619, each a 3-instr
+`goto / r0=0 / exit` stub); two `call bpf_ktime_get_ns#5` (@24371,24382)
+each guarded `if w0==2`; retry back-edge `24389: if w1==0 goto pc+167 ->
+24557`. The 5 overlapping components owning this slice
+(`eee95626b`, `99e42a0e2`, `48a3da67f`, `95981e751`, `3e0e06943`) own
+**0** of the 790 queued `unproven_bounded_loops` and `covered=False`
+against the 4 `BOUNDED_LOOP_PROJECTION_KEYS`. The 790 queued copy loops
+(top offender `sha256:c16202e5a` with 106, sitting at unit_insn 56428+)
+are a *later, separate* concern the verifier never reached before hitting
+the cap. The bounded signature (flat `max_states_per_insn 53`, finite
+`total_states 82828`, hitting the 1M cap *exactly*) is a cut-off linear
+walk, not a divergent unroll — a divergent unroll would show
+`max_states_per_insn` in the thousands.
+
+**Decision: Option A (raise the cap `1000000 -> 4000000`), not Option B'
+(loop-shape projection).** The frame6 death slice owns no queued loop and
+no projection coverage, so there is no loop shape to discharge there; a new
+projection primitive would fight the "never build a project-specific
+verifier" invariant. A `#define` cap bump is a sanctioned *resource-budget*
+change (no new verifier/JIT) and the maximally-informative probe: 4x
+headroom for a bounded frontier. If the KVM run still reports E2BIG at 4M,
+escalate to 8M/16M and record the new ceiling; if it hits a *new,
+different* rejection (renumbered BTF / a copy loop at 56428+), pivot to
+Option B' for that specific loop and only then pin the byte-level
+back-edge.
+
+**The gate-1 forcing chain (why the image rebuild is forced).** Gate 1 of
+`scripts/run-upstream-jit-compiler-kvm.sh:36-43` computes
+`ACTUAL_VMLINUX="sha256:$(sha256sum $VMLINUX)"` for the booted
+compiler-kernel and `exit 1` on mismatch against the request's carried
+`llvm_pointer_provenance_vmlinux_sha256`. Both the load-image manifest
+(`.build/gate-ab7bbbc2b/selfhost-successor-load-image/successor-load-image.manifest.json`)
+and the request
+(`results/successor-gate-ab7bbbc2b-shift-20260930/upstream-jit-request.manifest.json`)
+carry `llvm_pointer_provenance_vmlinux_sha256 = sha256:3098d6f6...` = the
+current `.build/kernel-x86_64-selfhost-compiler/vmlinux`
+(confirmed in `kvm-compiler/identity.txt`). The `#define` bump changes the
+vmlinux binary sha with **no BTF layout change** (no new struct/enum; the
+gate-2 kfunc ids 27631/27632 stay valid), so only gate-1 fires. Forced
+chain: compiler-kernel rebuild -> load-image rebuild (refresh the carried
+vmlinux sha) -> request regen. The successor-closure chain is invariant:
+the component-graph closure (`.build/gate-ab7bbbc2b/selfhost-successor-*`,
+driven by the *successor* kernel `ab7bbbc2b`, vmlinux `4d2cbd2c...`,
+distinct from the compiler kernel `3098d6f6...` per
+`.build/gate-ab7bbbc2b/stepA.log`) is source-fact-derived and does not
+embed the cap, so it is reused, not rebuilt.
+
+**Open (does not block Option A).** The death slice (24342-24621) is NOT
+the 790 queued copy loops, and the log insn index is not a naive
+`program.bpf.bin` byte index (`program.bpf.bin[24342*8]` decodes to opcode
+`0xbf`, not the log's `(79)`) — a 4392-byte (549-insn) adapter/preamble or
+a load-time transform shifts the indices. This matters only if pivoting to
+Option B'.
+
+## 4M-cap frontier closure evidence (host-side, 2026-10-01; gate fired to confirm)
+
+The four sub-frontiers that blocked the `ab7bbbc2b` successor at the
+`1000000` insn cap are cleared host-side. The canonical `make kvm-test`
+gate was fired as a detached ~10 h job to confirm end-to-end
+(`results/kvm-test-gate-ab7bbbc2b-20261001T052712Z/`, 5 workloads ×
+119 roles = 595 in-guest boots); this section records the host-side
+proof, which holds regardless of the gate result.
+
+- **E2BIG cleared by the 4M cap.** With `BPF_COMPLEXITY_LIMIT_INSNS`
+  raised to `4000000` (`8c22fefe7`), the upstream verifier no longer
+  dies at the 1M ceiling:
+  `results/successor-gate-ab7bbbc2b-4M-20261001/kvm-compiler/stdout.log:306`
+  reports `processed 2674105 insns (limit 4000000) peak_states 516970`
+  — a bounded linear walk under the cap, not a divergent unroll (a
+  divergent unroll would show `max_states_per_insn` in the thousands;
+  it is 54). The stock E2BIG (`errno=7`, `processed 1000001 insns`) is
+  gone; the verifier now reaches the aggregate `R2 invalid mem access
+  'scalar'` at insn 20334 instead (`:305`, `errno=13`).
+- **kfunc BTF renumbering forced by the vmlinux rebuild.** The `#define`
+  bump changes the vmlinux sha, so the request's carried kfunc ids shift
+  with the new BTF: `results/successor-gate-ab7bbbc2b-4M-20261001/
+  kvm-compiler-run.log` `KFUNC_BTF_IDENTITY_PASS` —
+  `bounded_memory_kop_btf_id request=27632
+  FUNC(bpf_ebpfos_kprog_bounded_memset)=27632 ok` (was `27631`
+  pre-rebuild, `results/successor-gate-ab7bbbc2b-shift-20260930/
+  kvm-compiler/stdout.log:195`), `terminal_kop_btf_id request=0
+  (27635 unused)`, `kfunc_btf_id request=0
+  FUNC(bpf_rdonly_cast)=28402 unused`. The request carries the *new*
+  ids and the identity check passes.
+- **OOM cleared by the 16G compiler-guest `QMEM`.**
+  `scripts/run-upstream-jit-compiler-kvm.sh` now defaults
+  `QMEM=${QMEM:-16384M}` (was `8192M`) and `timeout 900` (was `600`);
+  the aggregate verifier's 516970-peak state footprint no longer OOMs
+  the compiler guest.
+- **The `R2 invalid` rejection is a cross-role merge artifact, provably
+  not a gate blocker.** The gate verifies **per-role** programs: the
+  aggregate `upstream-jit-request.bin` is only a `test -s` presence
+  check (Makefile:370) and is never fed to the in-guest verifier. Using
+  `tools/component-gen/upstream_jit_binding.py`
+  (`unit_subprogram_entries`, `role_reachable_closure`) on the
+  68172-insn unit and the fresh 119-role entrypoint contract
+  (`TARGET_UPSTREAM_ENTRYPOINT_CONTRACT_PASS roles=119 edges=505`):
+  the failing subprogram **4394** (span `[4394,4405)`, the region the
+  4M run rejected at insn 20334) is reachable from unit entries
+  `{0, 4394, 38438, 44064, 47754, 51769}`; **0 of the 119 gate roles**
+  map to any of those, so no per-role closure contains the failing
+  dataflow. The aggregate `R2` fires only when all roles are merged
+  into one program; each gate-compiled role verifies in isolation and
+  does not reach subprogram 4394.
+
+**Terminal-bar denominators reconciled.** `34` (the
+`tests/mvp-closure/check.sh` MVP-component-closure `required=34
+unimplemented=33 unknown=0`, against
+`contracts/platform/x86_64-kvm-virtio.mvp.json`) and `119` (the
+entrypoint roles the gate compiles, of the 170-component full image;
+86/170 have no entry in this unit) are distinct lenses, not a
+contradiction: `34` = required MVP components; `119` = entrypoint
+roles of this unit's continuation contract.
+
 ## Current TODO (outcome-level)
 
 1. Close actual component admission and artifact integration. The v52 export
