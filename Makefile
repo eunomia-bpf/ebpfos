@@ -32,14 +32,13 @@ libbpf: check-submodule
 	@mkdir -p "$(LIBBPF_OUT)"
 	@$(MAKE) -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
 
-# Canonical execution gate: component runtime tests in a real 4-vCPU KVM guest.
-# Owned by lane R (docs/implementation.md); not yet rebuilt for the new design.
+# Component runtime diagnostics and real component calls in 4-vCPU KVM guests.
 kvm-test:
-	@echo "kvm-test: being rebuilt by lane R, see docs/implementation.md" >&2; exit 2
+	@nice -n 10 $(MAKE) JOBS=4 kernel-image
+	@./runtime/kvm-test.sh "$(KERNEL_OUT)" "$(RESULTS)/kvm-test-$(shell date -u +%Y%m%dT%H%M%SZ)"
 
 elf-program-set-check:
 	@./tests/elf-program-set/check.sh
 
 component-closure-entrypoints-check:
 	@./tests/component-closure-entrypoints/check.sh
-

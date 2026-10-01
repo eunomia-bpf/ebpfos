@@ -19,5 +19,8 @@
   stored handle.
 - Host diagnostic: `tests/component-runtime/check.sh` passes 100,000 calls,
   V1→V2 state migration and V3 import-fault rollback; this is not KVM evidence.
-- Raw KVM evidence: pending under `results/`.
+- 4-vCPU KVM diagnostics pass on `kernel-K-substrate` image:
+  `results/kvm-test-20261001T0810Z/` (runtime control, real component call,
+  no-op rejection; Linux 7.1.8-00108-gdea06cf1fbbe-dirty). This does not
+  prove live kernel object replacement.
 - Next: run real KVM V1/V2/faulting V3 oracle after the kernel route/gate lands.

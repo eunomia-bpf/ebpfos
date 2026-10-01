@@ -1,0 +1,25 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+kernel_out=${1:?kernel output directory required}
+result=${2:?result directory required}
+mkdir -p "$result"
+failed=0
+run_test() {
+	name=$1
+	shift
+	if "$@" >"$result/$name.log" 2>&1; then
+		printf 'PASS %s raw=%s\n' "$name" "$result/$name.log"
+	else
+		printf 'FAIL %s raw=%s\n' "$name" "$result/$name.log"
+		failed=1
+	fi
+}
+run_test runtime-control "$root/tests/component-runtime/run-kvm.sh" \
+	"$kernel_out" "$result/runtime-control"
+run_test component-call "$root/tests/component-call-execution/run-kvm.sh" \
+	"$kernel_out"
+run_test component-call-noop "$root/tests/component-call-execution/run-kvm.sh" \
+	"$kernel_out" noop
+exit "$failed"
